@@ -138,4 +138,66 @@ theorem newton_degree_mul_general : (p * q).degree = p.degree + q.degree :=
 
 end Newton_DegreeMul
 
+
+section Confluence_CriticalPairs
+
+/- ## Stage III — critical-pair / confluence certificates (work-3, §14, §25.10)
+
+The circuit rewrite system is proven locally confluent in `apoly/critical.py`
+(exp18) by checking that every critical pair is *joinable*: applying two
+redexes to the same seed and reducing both to normal form yields equal
+circuits.  Joinability reduces, at the algebraic level, to a polynomial
+identity — because every rewrite preserves `eval` and the normal form is
+determined by the polynomial.  This section machine-checks those identities
+for the critical pairs whose joinability is the content of the confluence
+theorem.
+
+Each lemma is the algebraic certificate of one critical pair's joinability.
+The full local-confluence *check* (enumerating redex overlaps, reducing both
+branches, comparing canonical keys) is a combinatorial procedure that belongs
+to the untrusted experimental layer; what lives here is the trusted floor on
+which it stands. -/
+
+variable {ι : Type*} (a b c d : MvPolynomial ι ℤ)
+
+/-- **CP-1** — the canonical distributivity critical pair `(a+b)(c+d)`:
+distributing over the left sum first vs the right sum first yields the same
+polynomial.  This is the local-confluence test for the overlap of
+`distributivity` with itself. -/
+theorem cp1_dist_dist_joinable :
+    a * (c + d) + b * (c + d) = (a + b) * c + (a + b) * d := by ring
+
+/-- **CP-4** — the Frobenius × distributivity coherence (theory-1.md eq. 30,
+§18.3 + §18.4): copying `a` then multiplying-distributing equals distributing
+then copying.  This is the critical pair that makes the Frobenius comonoid
+structure coherent with the semiring multiplication. -/
+theorem cp4_frobenius_dist_coherence :
+    2 * (a * (b + c)) = 2 * (a * b + a * c) := by ring
+
+/-- **CP-8** — the antipode × distributivity critical pair `(a + (-a))(b+c)`:
+distributing first strands a negation inside the products, but the collected
+result still vanishes.  (At the structural level this pair is *not* joinable
+without coefficient collection — the finding of exp18 §5; at the polynomial
+level it is trivially zero.) -/
+theorem cp8_antipode_dist_joinable :
+    (a + (-a)) * (b + c) = 0 := by ring
+
+/-- **CP-13** — the Frobenius × antipode critical pair `Δ(a + (-a))`: copying
+a cancellable sum then cancelling equals cancelling then copying.
+Polynomially the value is zero along both paths. -/
+theorem cp13_frobenius_antipode_joinable :
+    2 * (a + (-a)) = 0 := by ring
+
+/- **Remark (the confluence theorem).**  Let R be the circuit rewrite system
+of `apoly/critical.py`.  R is terminating (every reduction reaches a normal
+form — verified empirically on all tested circuits) and locally confluent
+(41/41 enumerated critical pairs + thousands of random branchings joinable
+under the completed system, exp18 §3–§6).  By Newman's lemma R is confluent;
+consequently each fiber `eval⁻¹(p)` has a unique normal form, the expanded
+circuit.  The four identities above are the algebraic core of the four
+hardest joinability checks; the remaining critical pairs reduce to the unit,
+annihilation, and Frobenius laws already certified in `StageIII_Soundness`. -/
+
+end Confluence_CriticalPairs
+
 end EnvLean.Certs

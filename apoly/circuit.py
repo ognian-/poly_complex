@@ -142,6 +142,12 @@ class Circuit:
         for nid, node in sorted(self.nodes.items()):
             if nid in keep:
                 c.nodes[nid] = node
+        # nodes were assigned directly (bypassing add_node), so the counter
+        # must be advanced past them — otherwise the next add_node reuses id 0
+        # and silently corrupts the graph.  (Same hazard work-2 §2.1 fixed
+        # for copy(); prune/replace have the same shape.)
+        start = (max(c.nodes) + 1) if c.nodes else 0
+        object.__setattr__(c, "_ctr", itertools.count(start))
         return c
 
 
@@ -413,14 +419,26 @@ def from_polynomial(p: sp.Expr) -> Circuit:
 # ---- sound rewrites (each preserves eval) -------------------------------
 
 def _replace_node(c: Circuit, nid: int, with_id: int) -> Circuit:
-    """Rewire: every reference to ``nid`` becomes ``with_id``; drop ``nid``."""
+    """Rewire: every reference to ``nid`` becomes ``with_id``; drop ``nid``.
+
+    Only the *id-reference* args of add/mul/neg/copy/delete nodes are rewired;
+    the payload args of var (name) and const (integer value) are passed through
+    untouched.  Conflating the two corrupts e.g. ``const(1)`` when ``nid == 1``
+    (the value 1 would be silently rewritten to ``with_id``) — the payload /
+    reference distinction work-2 §1.1 flagged, here enforced via ``_ID_OPS``."""
     out = Circuit(outputs=list(c.outputs))
     for k, node in c.nodes.items():
         if k == nid:
             continue
-        new_args = tuple(with_id if a == nid else a for a in node.args)
+        if node.op in _ID_OPS:
+            new_args = tuple(with_id if a == nid else a for a in node.args)
+        else:
+            new_args = node.args  # payload (const value / var name), not an id
         out.nodes[k] = Node(node.op, new_args)
     out.outputs = [with_id if o == nid else o for o in out.outputs]
+    # advance the counter past directly-assigned nodes (see prune()).
+    start = (max(out.nodes) + 1) if out.nodes else 0
+    object.__setattr__(out, "_ctr", itertools.count(start))
     return out
 
 

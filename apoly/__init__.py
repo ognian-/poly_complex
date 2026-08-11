@@ -106,6 +106,18 @@ from .critical import (
     POSITIVE_SEED_BUILDERS as CRITICAL_POSITIVE_SEEDS,
     NEG_SEED_BUILDERS as CRITICAL_NEG_SEEDS,
 )
+from .squier import (
+    SquierComplex,
+    reduce_path,
+    build_squier_complex,
+    chain_boundaries,
+    homology as squier_homology,
+    betti1,
+    is_simply_connected,
+    critical_triples,
+    homology_of_seeds,
+    SYZYGY_SEEDS,
+)
 
 __all__ = [
     "Label",
@@ -179,4 +191,15 @@ __all__ = [
     "COMPLETION_RULES",
     "CRITICAL_POSITIVE_SEEDS",
     "CRITICAL_NEG_SEEDS",
+    # Stage III — categorified confluence / Squier π₁ analysis (work-4)
+    "SquierComplex",
+    "reduce_path",
+    "build_squier_complex",
+    "chain_boundaries",
+    "squier_homology",
+    "betti1",
+    "is_simply_connected",
+    "critical_triples",
+    "homology_of_seeds",
+    "SYZYGY_SEEDS",
 ]

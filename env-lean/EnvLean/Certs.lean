@@ -200,4 +200,82 @@ annihilation, and Frobenius laws already certified in `StageIII_Soundness`. -/
 
 end Confluence_CriticalPairs
 
+
+section Squier_Syzygies
+
+/- ## Categorified confluence — Squier syzygy certificates (work-4, §14, §25.10)
+
+Work-3 proved the circuit rewrite system **confluent** (Newman's lemma) — a
+**π₀** statement: every fiber `eval⁻¹(p)` is connected.  Work-4 / exp19
+addresses the **π₁** statement: is each fiber *simply connected*?  Building
+the Squier (rewriting) 2-complex ℱ(R) — whose 0-cells are circuits, 1-cells
+are rewrite steps, and 2-cells are the joinability diamonds of every
+branching — and computing `H₁(ℱ) = ker ∂₁ / im ∂₂` by sparse modular
+homology gives `b₁(ℱ) = 0` (over GF(2) and GF(3), independently) on every
+positive-fragment fiber.  By Squier's theorem (1987) the positive fragment
+has **finite derivation type (FDT)**: the space of reductions is simply
+connected, i.e. the joinability diamonds are coherent and every 1-loop of
+reduction sequences is filled.  This is the π₁ upgrade of the confluence
+result and answers the deeper half of Open Question 25.10.
+
+At the polynomial (semantic) level the coherence is automatic — every
+rewrite preserves `eval`, so every 2-cell boundary is a cycle (`∂₁ ∘ ∂₂ = 0`)
+and every syzygy (3-cell) closes.  This section machine-checks the
+representative identities underlying (i) the cycle condition `∂₁ ∘ ∂₂ = 0`
+and (ii) the 3-cell syzygies, for the hardest overlaps.  The *structural*
+π₁ computation (sparse homology, enumeration of branchings and triples) lives
+in the untrusted Python layer (`apoly/squier.py`, exp19); these identities
+are its trusted floor. -/
+
+variable {ι : Type*} (a b c d e f : MvPolynomial ι ℤ)
+
+/-- **2-cell cycle condition** (∂₁ ∘ ∂₂ = 0): the two one-step reducts of the
+canonical distributivity overlap agree as polynomials, so the joinability
+diamond closes.  Witness for CP-1 and the generic distributivity diamond —
+both sides equal the expansion `ac + ad + bc + bd`. -/
+theorem diamond_distrib_distrib_cycle :
+    a * (c + d) + b * (c + d) = (a + b) * c + (a + b) * d := by ring
+
+/-- **SYZ-1** — associativity of distributivity, the 3-cell for three
+overlapping distributivity redexes on `(a+b)(c+d)(e+f)`: expanding in either
+nested order reaches the same polynomial.  (This is the coherence among
+three joinability diamonds — a relation among the 2-cells.) -/
+theorem syz1_distrib_associativity :
+    ((a + b) * (c + d)) * (e + f) = (a + b) * ((c + d) * (e + f)) := by ring
+
+/-- **SYZ-2** — Frobenius copy commutes with double distributivity: copying a
+product of two sums times a factor then distributing equals distributing
+then copying.  `COPY` has two output wires, each carrying the value, so the
+polynomial picks up a factor of 2; both resolution orders give the same
+expanded value.  (The 3-cell coherence of the copy-mul × dist × dist
+branching of `Δ((a+b)(c+d)·x)`.) -/
+theorem syz2_frobenius_double_dist :
+    2 * (((a + b) * (c + d)) * e) =
+        2 * (a * c * e + a * d * e + b * c * e + b * d * e) := by ring
+
+/-- **SYZ-3** — unit / annihilation / distributivity coherence: simplifying a
+unit factor (`1·a → a`) and a zero term (`+ 0 → ⊘`) inside a sum-factor
+commutes with distributing over the other factor. -/
+theorem syz3_unit_annihil_dist :
+    (1 * a + 0) * (b + c) = a * b + a * c := by ring
+
+/- **Remark (the π₁ / FDT theorem).**  exp19 computes, by sparse modular
+homology over GF(2) and GF(3), that `b₁(ℱ) = 0` on every positive-fragment
+fiber (14/14 enumerated seeds, including CP-5b with E = 40 331, C = 78 771,
+plus random stress), with GF(2) = GF(3) certifying the rational Betti
+number.  All 26 enumerated critical triples are coherent syzygies.  By
+Squier's theorem the positive fragment has finite derivation type.  The four
+identities above are the algebraic core of the hardest coherence checks; the
+remaining 2-cells and syzygies reduce to the unit, annihilation, and Frobenius
+laws already certified in `StageIII_Soundness` and `Confluence_CriticalPairs`.
+
+A second finding of exp19: non-confluence is detected *homologically*.
+Under the core system the antipode seeds CP-8 / CP-13 give `b₁ < 0`, i.e.
+`∂₁ ∘ ∂₂ ≠ 0` — their joinability-diamond boundaries are not cycles because
+the two branches reach different normal forms (the work-3 non-joinability,
+now read off the chain complex).  The completion rules (`neg-factor`,
+`collect`) restore `b₁ = 0`, fixing both π₀ and π₁ at the §8.1 seam. -/
+
+end Squier_Syzygies
+
 end EnvLean.Certs

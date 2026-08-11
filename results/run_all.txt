@@ -1,0 +1,341 @@
+================================================================
+Experiment 01 — Canonical examples (§1.3, §1.4)
+================================================================
+
+(a+b) pyramid:  Phi = a + b
+  face-by-face contributions:
+    (a, 0, 1)  ->  0
+    (b, 1, 0)  ->  0
+    (1, a, 0)  ->  0
+    (1, 0, b)  ->  0
+    (1, b, 1)  ->  b
+    (1, 1, a)  ->  a
+  sum = a + b    expected a+b    OK=True
+
+(a+1) pyramid:  Phi = a + 1    expected a+1    OK=True
+
+§1.4 realize(ab+ac+b):  Phi = a*b + a*c + b    OK=True
+  active faces = 3 (l1 norm = 3)
+
+
+================================================================
+Experiment 02 — Realization theorem & active-face minimality
+================================================================
+
+polynomial                 l1 | glued realization
+------------------------------------------------------------------------
+  a + b                     2 | verts=9 faces=10 active=2    Phi_ok=True active_min=True [OK]
+  ab + ac + b               3 | verts=14 faces=16 active=3   Phi_ok=True active_min=True [OK]
+  a^2 - 3*b*c + 1           5 | verts=21 faces=25 active=5   Phi_ok=True active_min=True [OK]
+  a^7 - 3*b*c + 1           5 | verts=26 faces=30 active=5   Phi_ok=True active_min=True [OK]
+  abcd                      1 | verts=9 faces=9 active=1     Phi_ok=True active_min=True [OK]
+  a^2*b - 5*c*d + 7        13 | verts=42 faces=54 active=13  Phi_ok=True active_min=True [OK]
+  x1*x2*x3*x4*x5*x6*x7      1 | verts=12 faces=12 active=1   Phi_ok=True active_min=True [OK]
+  2*a - 3*b + 4*c - 5      14 | verts=40 faces=53 active=14  Phi_ok=True active_min=True [OK]
+  (a+b+c)^2                 9 | verts=39 faces=47 active=9   Phi_ok=True active_min=True [OK]
+
+Proposition 4.1:  glued monomial-pyramid realization attains
+  A(K) = sum_alpha |[X^alpha] p|  (active-face minimum).
+  All cases above meet the lower bound exactly.
+
+
+================================================================
+Experiment 03 — Ring operations (§7)
+================================================================
+
+§7.1 addition (eq. 9):
+  Phi(K)=a*b + c  Phi(L)=a - b
+  disjoint_union: Phi=a*b + a - b + c  eq.9 OK=True
+  zero_port_glue: Phi=a*b + a - b + c  eq.9 OK=True  (connected carrier)
+
+§7.2 gluing correction (eq. 10):
+  Phi(P)=a*b, Phi(Q)=a*b, glued patch value Phi(P)=a*b
+  Phi(K cup_P L) = 0
+  expected Phi(K)+Phi(L)-2*Phi(P) = 0   eq.10 OK=True
+  (note: gluing along ab removes both ab faces -> value drops by 2ab)
+
+§7.5 multiplication (eq. 14):
+  Phi(A)=a*b + c  Phi(B)=a + b
+  Phi(A (x) B) = a**2*b + a*b**2 + a*c + b*c   eq.14 OK=True
+  expected = a**2*b + a*b**2 + a*c + b*c
+  signature convolution Phi(cA*cB) = a**2*b + a*b**2 + a*c + b*c   signature-level OK=True
+
+§7.4 negation:  Phi(K)=a*b - c  Phi(-K)=-a*b + c   OK=True
+
+
+================================================================
+Experiment 04 — Distributivity & loss of syntax (§8)
+================================================================
+
+  LHS  = A (x) (B oplus C)   realizes a*(b+c)
+  RHS  = (A (x) B) oplus (A (x) C)   realizes ab + ac
+  Phi(LHS) = a*b + a*c
+  Phi(RHS) = a*b + a*c
+  eq.16 holds (same polynomial): True
+
+  But as RAW complexes the two sides are structurally different:
+    LHS: verts=11 boundary_faces=12 active=2
+    RHS: verts=14 boundary_faces=14 active=2
+
+  Proposition 4.1 caveat (§8.1): the face-sum invariant forgets
+  factorization.  Both sides have active-face count =
+    |a(b+c)|_coeff,1 = |ab+ac|_coeff,1 = 2
+  which is the expanded-normal-form minimum.  Compression of
+  a(b+c) below 2 active faces is impossible in this semantics.
+  -> A separate circuit layer is required to represent factorization.
+
+
+================================================================
+Experiment 05 — Topology does not classify algebra (§5, §6)
+================================================================
+
+§5.1  SAME topology (3-ball, boundary S^2), DIFFERENT polynomial:
+  a+b             Phi=a + b             H_*={0: 0, 1: 0, 2: Z}  euler=2
+  ab+ac+b         Phi=a*b + a*c + b     H_*={0: 0, 1: 0, 2: Z}  euler=2
+  a^7-3bc+1       Phi=a**7 - 3*b*c + 1  H_*={0: 0, 1: 0, 2: Z}  euler=2
+  -> Homotopy equivalent carriers; ordinary homology cannot
+     distinguish the three polynomials (§5.1).
+
+§5.2  SAME polynomial, DIFFERENT topology:
+  K (3-ball realizing ab):       H_*={0: 0, 1: 0, 2: Z}   euler=2
+  S^3 (closed 3-mfld, bdry=0):   H_*={0: 0, 1: 0, 2: 0, 3: Z}   (H_3 = Z)
+  Phi(K) = a*b,  Phi(K oplus S^3) = a*b  (S^3 adds no boundary faces)
+  eq.9: Phi(K oplus S^3) = Phi(K) + Phi(S^3) = Phi(K) + 0 = Phi(K)
+  -> Same polynomial, different topology (§5.2).
+
+§6  Decorated cohomology:  <[mu_K],[S]> = Phi(K)  (eq. 7)
+  a+b             cup=a + b   Phi=a + b   OK=True
+  ab+ac+b         cup=a*b + a*c + b   Phi=a*b + a*c + b   OK=True
+  a^7-3bc+1       cup=a**7 - 3*b*c + 1   Phi=a**7 - 3*b*c + 1   OK=True
+  ab              cup=a*b   Phi=a*b   OK=True
+
+
+================================================================
+Experiment 06 — Subdivision obstruction & remedies (§10, §11)
+================================================================
+
+§10.1  Stellar subdivision defect  D = m(F) - t*sum x_i x_{i+1}:
+  face a (degree 1)     t=-1:3*a + 2        t=0:a        t=1:-a - 2          any_zero=False
+  face ab (degree 2)    t=-1:2*a*b + a + b + 2 t=0:a*b      t=1:-a - b - 2      any_zero=False
+  face abc (degree 3)   t=-1:a*b*c + a*b + a + b*c + c + 2 t=0:a*b*c    t=1:a*b*c - a*b - a - b*c - c - 2  any_zero=False
+  face abcd (degree 4)  t=-1:a*b*c*d + a*b + a + b*c + c*d + d + 2 t=0:a*b*c*d  t=1:a*b*c*d - a*b - a - b*c - c*d - d - 2  any_zero=False
+  -> For degree >= 2 no t in {-1,0,1} makes the stellar subdivision
+     value-preserving (eq. 20 is unsolvable).  Matches §10.1.
+
+§10.2  Degree obstruction (Prop 10.1):
+  Barycentric subdivision of a polygon: every child triangle meets
+  <= 1 original vertex -> max child degree q = 1.
+  Stellar (central fan): q = 2.
+  A face of variable degree d > q cannot be value-preserving.
+    d=2, q=1 (barycentric): IMPOSSIBLE (d>q)
+    d=3, q=2 (stellar): IMPOSSIBLE (d>q)
+    d=4, q=2 (stellar): IMPOSSIBLE (d>q)
+
+§10.3  Exact conservation law  m(F) = sum m(child)  (eq. 21):
+  zero-face stays zero         parent=[a,b,0]        -> conservation residual = 0
+  pad with 1, kill the rest    parent=[a,b]          -> conservation residual = 0
+  two -1 vertices, sign preserved parent=[a,b]          -> conservation residual = 0
+  one child keeps monomial     parent=[a,b,c,d]      -> conservation residual = 0
+  signed cancellation pair     parent=[a,b]          -> conservation residual = 0
+
+§11.3  Correction complex:
+  Scenario: we stellar-subdivide the 'ab' face with t=1, which
+  changes its contribution from ab to (a + b).  Defect = ab - (a+b).
+  Attach a correction complex realizing -(ab - (a+b)) = ab + a + b
+  via a zero port -> total value restored.
+  before subdivision: Phi = a*b
+  after  subdivision: Phi = a*b + a + b + 2    defect = -a - b - 2
+  correction complex realizes: -a - b - 2
+  after attaching correction: Phi = a*b   restored OK = True
+  (geometric cost: correction adds 13 vertices, 4 active faces)
+
+
+================================================================
+Experiment 07 — Local-move survey (§9, §10.3)
+================================================================
+
+(A) Subdivision moves:  face  <->  triangulation/fan of same disk
+    Conservation law (eq. 21):  prod(parent) = sum m(child)
+    ------------------------------------------------------------
+    parent (a,b,c)        -> 0 move(s)
+    parent (a,b,c,d)      -> 0 move(s)
+    parent (a,b,1,1)      -> 0 move(s)
+    parent (a,0,b)        -> 1 move(s)
+        [a∅b] <-> [∅a∅+∅∅b+∅ba]
+    parent (a,b,0)        -> 1 move(s)
+        [ab∅] <-> [∅ab+∅b∅+∅∅a]
+    parent (0,1,1)        -> 1 move(s)
+        [∅··] <-> [∅∅·+∅··+∅·∅]
+    parent (1,1,1)        -> 0 move(s)
+    parent (a,a,b,b)      -> 0 move(s)
+
+(B) Triangulation <-> triangulation moves on a fixed interface
+    (both sides fill the same outer cycle; compare relative Phi)
+    ------------------------------------------------------------
+    interface triangle (a,b,c)       triang-only: 0 move(s);  +1-vertex-fan: 0 move(s)
+    interface quad (a,b,c,d)         triang-only: 0 move(s);  +1-vertex-fan: 0 move(s)
+    interface pentagon (a,b,c,d,e)   triang-only: 0 move(s);  +1-vertex-fan: 0 move(s)
+    interface quad (a,b,1,1)         triang-only: 0 move(s);  +1-vertex-fan: 0 move(s)
+
+Conclusion:
+  * Variable-only interfaces admit NO nontrivial value-preserving
+    triangulation move (Prop 10.1: degree obstruction).
+  * Moves appear only where a 0-vertex is present (zero regions):
+    the only universally valid local rules are zero-face splits,
+    1-padding insertions, and signed cancellation pairs (§10.3).
+  * Active (variable-carrying) faces are geometrically RIGID under
+    the face-sum semantics -> remedies of §11 are necessary to
+    allow re-triangulation while preserving Phi.
+
+
+================================================================
+Experiment 08 — Newton polytopes & signed measure (§20)
+================================================================
+
+§20.2  eq. 35:  Newt(K (x) L) = Newt(K) + Newt(L)
+    --------------------------------------------------------
+    K=(a+b)      L=(a^2 - b*c)   vars=['a', 'b', 'c']
+        Newt(K) = [(0, 1, 0), (1, 0, 0)]
+        Newt(L) = [(0, 1, 1), (2, 0, 0)]
+        Newt(K*L)      = [(0, 2, 1), (1, 1, 1), (2, 1, 0), (3, 0, 0)]
+        Newt(K)+Newt(L)= [(0, 2, 1), (1, 1, 1), (2, 1, 0), (3, 0, 0)]   eq.35 OK = True
+    K=(a*b+c)    L=(a-b)         vars=['a', 'b', 'c']
+        Newt(K) = [(0, 0, 1), (1, 1, 0)]
+        Newt(L) = [(0, 1, 0), (1, 0, 0)]
+        Newt(K*L)      = [(0, 1, 1), (1, 0, 1), (1, 2, 0), (2, 1, 0)]
+        Newt(K)+Newt(L)= [(0, 1, 1), (1, 0, 1), (1, 2, 0), (2, 1, 0)]   eq.35 OK = True
+    K=(a+b+c)    L=(a+b+c)       vars=['a', 'b', 'c']
+        Newt(K) = [(0, 0, 1), (0, 1, 0), (1, 0, 0)]
+        Newt(L) = [(0, 0, 1), (0, 1, 0), (1, 0, 0)]
+        Newt(K*L)      = [(0, 0, 2), (0, 2, 0), (2, 0, 0)]
+        Newt(K)+Newt(L)= [(0, 0, 2), (0, 2, 0), (2, 0, 0)]   eq.35 OK = True
+
+§20.2  eq. 36:  Newt(K oplus L) subseteq conv(Newt(K) u Newt(L))
+    Cancellation example: K = ab+c, L = -c  -> K+L = ab.
+    --------------------------------------------------------
+    Newt(K)        = [(0, 0, 1), (1, 1, 0)]   (K realizes ab+c)
+    Newt(L)        = [(0, 0, 1)]   (L realizes -c)
+    Newt(K oplus L)= [(1, 1, 0)]   (K+L = ab)
+    conv(supp K u supp L) = [(0, 0, 1), (1, 1, 0)]
+    strict containment (cancellation shrank polytope): True
+
+§20.1  Signed atomic measure view of c_K:
+    Phi = a**2 - 3*b*c + 1
+    c_K as (exponent, signed-mass) atoms:
+        +1 . delta_(('a', 2),)
+        -3 . delta_(('b', 1), ('c', 1))
+        +1 . delta_()
+    -> Phi is exactly the generating function of this measure.
+
+
+================================================================
+Experiment 09 — Normal-form completeness & randomized fuzz (§2, §13)
+================================================================
+
+  Ran 400 random complexes (valence 3-5, mixed labels).
+    check 'value': 0/400 failures
+    check 'signature_phi': 0/400 failures
+    check 'normal_form_iff': 0/400 failures
+
+  Prop 2.1 / eq. 23 — N(K)=N(L) <=> Phi(K)=Phi(L):
+    K1 (realize) and K2 (hand-built) both realize a+b:
+      Phi(K1)=a + b  Phi(K2)=a + b  same Phi = True
+      N(K1) == N(K2): True   (eq. 23 holds)
+
+  Ring-law fuzz on realized complexes:
+    over 120 random triples of polynomials:
+      eq9_add   : 120/120 pass
+      eq14_mul  : 120/120 pass
+      eq16_dist : 120/120 pass
+      neg       : 120/120 pass
+
+
+================================================================
+Experiment 10 — Simplicial degree obstruction (§4.2)
+================================================================
+
+  Exhaustive single-triangle monomials (3 verts from {-1,0,1,a,b,c,d}):
+    35 distinct monomials;  max total degree = 3
+    monomial a     as a single active triangle: YES
+    monomial ab    as a single active triangle: YES
+    monomial abc   as a single active triangle: YES
+    monomial abcd  as a single active triangle: NO  (degree obstruction)
+
+  §4.2 conclusion: a pure-simplicial encoding cannot realize abcd.
+  The pyramid encoding uses a polygonal base face (valence 4) for
+  abcd, evading the obstruction.  Verify it works:
+    monomial_pyramid([a,b,c,d]):  Phi = a*b*c*d   base valence = 7
+
+
+================================================================
+Experiment 11 — Fiber rigidity & connectivity (§25.1, §25.10)
+================================================================
+
+Target polynomial:  p = a*b   (one active monomial)
+  realization                       verts  faces active  Phi=ab?
+  pyramid(ab)                           7      7      1  True
+  pyramid(ab) + zero-scaffold          10      8      1  True
+  hand-built ab                         5      4      1  True
+  all realize a*b: True
+  all have canonical signature {ab:+1}: True
+  (Prop 2.1: equal Phi  <=>  equal signature, so signatures coincide.)
+
+  Move-connectivity probe:
+    For each variant, every ACTIVE face has variable-only labels.
+    exp07 showed such faces admit 0 value-preserving subdivision
+    moves.  Therefore no Stage-I local move can transform one
+    variant into another without first adding/removing scaffolding.
+    -> The fiber F_{ab} is DISCONNECTED under face-sum local moves;
+       connecting it requires the §11 remedies (macrofaces,
+       independent weights, or correction complexes) or the §18
+       circuit/hypergraph rewrite layer.
+
+  Active-face / scaffolding ratio across variants:
+    pyramid(ab)                      active=1 scaffolding(zero)=6
+    pyramid(ab) + zero-scaffold      active=1 scaffolding(zero)=7
+    hand-built ab                    active=1 scaffolding(zero)=3
+
+  Random fiber sampling for p = a+b+c:
+    50/50 glued realizations evaluate to a+b+c
+    distinct (reduced) signatures: 1
+    -> signature collapses all of them to one canonical form (eq. 23).
+
+
+================================================================
+Experiment 12 — Active-face vs circuit-size separation (§8.1, §25.5)
+================================================================
+
+  p_n = (a+b+c)^n
+    n | |p_n|_coeff,1 (active faces) | circuit size (factored) | circuit size (expanded)
+  ------------------------------------------------------------------------------------
+    1 |                          3 |                      1 |                      1
+    2 |                          9 |                      1 |                      4
+    3 |                         27 |                      1 |                      8
+    4 |                         81 |                      1 |                     13
+    5 |                        243 |                      1 |                     19
+    6 |                        729 |                      1 |                     26
+
+  Active-face minimum grows as 3^n ( multinomial expansion ).
+  The FACTORED circuit stays O(n): one add of 3 inputs, then n
+  chained multiplies.  Compression by factorization is impossible
+  in the face-sum layer (Prop 4.1) but trivial in a circuit layer
+  -> the separation that motivates Stage III (§8.1, §18).
+
+  §11.3  Correction-complex cost vs stellar-subdivision defect:
+  Stellar-subdivide a degree-d face with t=1; the defect polynomial
+  D = m(F) - sum m(child); correcting costs |D|_{coeff,1} active faces.
+  face       | defect D                           |  |D|_coeff,1
+  ----------------------------------------------------------------
+  a          | -a - 2                             |            3
+  ab         | -a - b - 2                         |            4
+  abc        | a*b*c - a*b - a - b*c - c - 2      |            7
+  abcd       | a*b*c*d - a*b - a - b*c - c*d - d - 2 |            8
+  abcde      | a*b*c*d*e - a*b - a - b*c - c*d - d*e - e - 2 |            9
+  abcdef     | a*b*c*d*e*f - a*b - a - b*c - c*d - d*e - e*f - f - 2 |           10
+
+  The correction cost grows roughly linearly in the face degree d
+  (a stellar fan of an n-gon creates ~n nonzero lower-degree terms).
+  This is the geometric-growth drawback of §11.3 in numbers:
+  a cheap re-triangulation may demand a large correction complex.
+
+

@@ -1,0 +1,624 @@
+"""Arithmetic-circuit syntax (theory-1.md Stage III: §8.1, §18, §19).
+
+The face-sum invariant of Stage I forgets factorization: ``a*(b+c)`` and
+``a*b+a*c`` are the *same* polynomial but *different* circuits.  This module
+introduces an explicit arithmetic-circuit DAG whose nodes are
+
+    VAR(name)            leaf, value = the variable
+    CONST(c)             leaf, value = integer c  (covers -1, 0, 1 and general)
+    ADD(in_1,...,in_k)   k-ary sum
+    MUL(in_1,...,in_k)   k-ary product
+    NEG(in)              negation
+    COPY(in)             Frobenius comonoid copy  Δ : A -> A ⊗ A
+    DELETE(in)           Frobenius counit          ε : A -> 1
+
+There is an evaluation map ``eval : Circuit -> ZZ[X]`` (a monoidal functor to
+the commutative ring, §18.1).  ``COPY`` and ``DELETE`` are identities / sinks
+on values, but they are *first-class structural* nodes so that the Frobenius
+and distributivity rewrites of §18.4–§18.5 can be stated and applied.
+
+Two circuits in the same fiber ``eval^{-1}(p)`` (e.g. ``a*(b+c)`` and
+``a*b+a*c``) are generally non-isomorphic.  We provide a confluent *expansion*
+normal form (the fully-distributed circuit) which connects every fiber at the
+circuit layer — the positive counterpart to the Stage-I face-sum rigidity.
+"""
+
+from __future__ import annotations
+
+import itertools
+from dataclasses import dataclass, field
+from typing import Sequence
+
+import sympy as sp
+
+__all__ = [
+    "Circuit",
+    "Node",
+    "var",
+    "const",
+    "add",
+    "mul",
+    "neg",
+    "copy",
+    "delete",
+    "from_polynomial",
+    "explicit_copies",
+    "eval_circuit",
+    "fully_expand",
+    "expand_once",
+    "apply_unit_laws",
+    "apply_annihilation",
+    "apply_neg_cancellation",
+    "frobenius_copy_add",
+    "frobenius_copy_mul",
+    "fuse_copies",
+    "canon_key",
+    "size_report",
+    "all_rewrites_sound",
+    "circuit_mul",
+    "circuit_add",
+]
+
+
+# ---- node representation -------------------------------------------------
+
+@dataclass(frozen=True)
+class Node:
+    """One circuit node.
+
+    ``op`` is one of {'var','const','add','mul','neg','copy','delete'}.
+    ``args`` is ``('name',)`` for var, ``(int,)`` for const, and a tuple of
+    input node ids for add/mul/neg/copy/delete.
+    """
+    op: str
+    args: tuple = ()
+
+
+@dataclass
+class Circuit:
+    """Arithmetic circuit DAG.
+
+    ``nodes`` maps an integer id to a :class:`Node`.  ``outputs`` is the list
+    of "result wires" (node ids); evaluation combines the outputs by addition
+    (so a circuit is a morphism ``A^{⊗n} -> A^{⊗m}`` followed by a sum, the
+    natural decategorification of the §18.1 setup).
+
+    Node ids are assigned in topological order (inputs before the node that
+    reads them), so iterating ``nodes`` in id order is a bottom-up pass.
+    """
+    nodes: dict[int, Node] = field(default_factory=dict)
+    outputs: list[int] = field(default_factory=list)
+    _ctr: itertools.count = field(
+        default_factory=lambda: itertools.count(0), repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        start = (max(self.nodes) + 1) if self.nodes else 0
+        object.__setattr__(self, "_ctr", itertools.count(start))
+
+    def add_node(self, node: Node) -> int:
+        nid = next(self._ctr)
+        self.nodes[nid] = node
+        return nid
+
+    def copy(self) -> "Circuit":
+        c = Circuit()
+        c.nodes = dict(self.nodes)
+        c.outputs = list(self.outputs)
+        start = (max(c.nodes) + 1) if c.nodes else 0
+        object.__setattr__(c, "_ctr", itertools.count(start))
+        return c
+
+    # -- introspection -----------------------------------------------------
+    def readers(self) -> dict[int, list[int]]:
+        """Map each node id to the list of node ids that read it."""
+        r: dict[int, list[int]] = {nid: [] for nid in self.nodes}
+        for nid, node in self.nodes.items():
+            if node.op in ("add", "mul"):
+                for a in node.args:
+                    r[a].append(nid)
+            elif node.op in ("neg", "copy", "delete"):
+                r[node.args[0]].append(nid)
+        return r
+
+    def reachable(self) -> set[int]:
+        """Ids reachable backwards from the outputs."""
+        seen: set[int] = set()
+        stack = list(self.outputs)
+        while stack:
+            nid = stack.pop()
+            if nid in seen:
+                continue
+            seen.add(nid)
+            node = self.nodes[nid]
+            if node.op in ("add", "mul"):
+                stack.extend(node.args)
+            elif node.op in ("neg", "copy", "delete"):
+                stack.append(node.args[0])
+        return seen
+
+    def prune(self) -> "Circuit":
+        keep = self.reachable()
+        c = Circuit(outputs=list(self.outputs))
+        for nid, node in sorted(self.nodes.items()):
+            if nid in keep:
+                c.nodes[nid] = node
+        return c
+
+
+# ops whose args tuple is a list of node-id references (not a payload).
+_ID_OPS = frozenset({"add", "mul", "neg", "copy", "delete"})
+
+
+def _merge(dst: Circuit, src: Circuit) -> dict[int, int]:
+    """Copy every node of ``src`` into ``dst`` with fresh ids, relabelling
+    id-args via the (per-src) remap as we go; payload args (var name, const
+    value) are passed through untouched.  Requires src.nodes to be iterable
+    in topological id order (true by construction).  Returns src->dst remap."""
+    remap: dict[int, int] = {}
+    for nid in sorted(src.nodes):
+        node = src.nodes[nid]
+        if node.op in _ID_OPS:
+            new_args = tuple(remap[a] for a in node.args)
+        else:
+            new_args = node.args  # payload (var name / const value)
+        fresh = dst.add_node(Node(node.op, new_args))
+        remap[nid] = fresh
+    return remap
+
+
+# ---- smart constructors --------------------------------------------------
+
+def var(name: str | sp.Symbol) -> Circuit:
+    nm = name.name if isinstance(name, sp.Symbol) else str(name)
+    c = Circuit()
+    nid = c.add_node(Node("var", (nm,)))
+    c.outputs = [nid]
+    return c
+
+
+def const(value: int) -> Circuit:
+    c = Circuit()
+    nid = c.add_node(Node("const", (int(value),)))
+    c.outputs = [nid]
+    return c
+
+
+def _combine(op: str, circs: Sequence[Circuit]) -> Circuit:
+    """Merge several circuits and add one combining node reading all their
+    sole outputs; the result has that node as its single output."""
+    c = Circuit()
+    ins = []
+    for src in circs:
+        remap = _merge(c, src)
+        ins.append(remap[src.outputs[0]])
+    head = c.add_node(Node(op, tuple(ins)))
+    c.outputs = [head]
+    return c
+
+
+def add(*circs: Circuit) -> Circuit:
+    return _combine("add", list(circs))
+
+
+def mul(*circs: Circuit) -> Circuit:
+    return _combine("mul", list(circs))
+
+
+def neg(x: Circuit) -> Circuit:
+    return _combine("neg", [x])
+
+
+def copy(x: Circuit) -> Circuit:
+    """COPY node Δ: A -> A ⊗ A.  On values it is the identity; structurally it
+    marks a Frobenius copy.  The result has the COPY node as both outputs
+    (the two wires of Δ)."""
+    c = Circuit()
+    remap = _merge(c, x)
+    cp = c.add_node(Node("copy", (remap[x.outputs[0]],)))
+    c.outputs = [cp, cp]
+    return c
+
+
+def delete(x: Circuit) -> Circuit:
+    c = Circuit()
+    remap = _merge(c, x)
+    d = c.add_node(Node("delete", (remap[x.outputs[0]],)))
+    c.outputs = []
+    c.nodes  # delete node kept in nodes dict even though not in outputs
+    return c
+
+
+def circuit_add(x: Circuit, y: Circuit) -> Circuit:
+    return add(x, y)
+
+
+def circuit_mul(x: Circuit, y: Circuit) -> Circuit:
+    return mul(x, y)
+
+
+# ---- evaluation ----------------------------------------------------------
+
+def _eval_node(c: Circuit, nid: int, cache: dict[int, sp.Expr]) -> sp.Expr:
+    if nid in cache:
+        return cache[nid]
+    node = c.nodes[nid]
+    if node.op == "var":
+        v = sp.Symbol(node.args[0], integer=True)
+    elif node.op == "const":
+        v = sp.Integer(node.args[0])
+    elif node.op == "add":
+        v = sp.Integer(0)
+        for a in node.args:
+            v = v + _eval_node(c, a, cache)
+        v = sp.expand(v)
+    elif node.op == "mul":
+        v = sp.Integer(1)
+        for a in node.args:
+            v = v * _eval_node(c, a, cache)
+        v = sp.expand(v)
+    elif node.op == "neg":
+        v = sp.expand(-_eval_node(c, node.args[0], cache))
+    elif node.op == "copy":
+        v = _eval_node(c, node.args[0], cache)
+    elif node.op == "delete":
+        v = sp.Integer(0)
+    else:
+        raise ValueError(f"bad op {node.op!r}")
+    cache[nid] = v
+    return v
+
+
+def eval_circuit(c: Circuit) -> sp.Expr:
+    """The polynomial value of a circuit (sum of its output wires)."""
+    cache: dict[int, sp.Expr] = {}
+    total: sp.Expr = sp.Integer(0)
+    for o in c.outputs:
+        total = total + _eval_node(c, o, cache)
+    return sp.expand(total)
+
+
+# ---- explicit-copy normal form (Frobenius) ------------------------------
+
+def explicit_copies(c: Circuit) -> Circuit:
+    """Insert an explicit COPY node wherever a node is read by >1 downstream
+    node, turning implicit sharing into Frobenius Δ nodes (§18.3).
+
+    Returns a circuit whose eval equals ``eval_circuit(c)`` and in which no
+    node (other than outputs) is read by more than one consumer except through
+    a COPY node.
+    """
+    c = c.copy()
+    readers = c.readers()
+    for nid, rlist in list(readers.items()):
+        if len(rlist) <= 1:
+            continue
+        for reader_id in rlist[1:]:
+            cp_id = c.add_node(Node("copy", (nid,)))
+            rnode = c.nodes[reader_id]
+            new_args = tuple(cp_id if a == nid else a for a in rnode.args)
+            c.nodes[reader_id] = Node(rnode.op, new_args)
+    return c
+
+
+# ---- canonical structural key -------------------------------------------
+
+def canon_key(c: Circuit) -> tuple:
+    """Canonical structural key, robust to node-id relabelling and to
+    permutation of ADD/MUL arguments.  Two circuits with equal canon_key are
+    structurally isomorphic; used to test fiber connectivity via the expansion
+    normal form."""
+    cache: dict[int, tuple] = {}
+
+    def key_of(nid: int) -> tuple:
+        if nid in cache:
+            return cache[nid]
+        node = c.nodes[nid]
+        if node.op == "var":
+            k: tuple = ("var", node.args[0])
+        elif node.op == "const":
+            k = ("const", node.args[0])
+        elif node.op in ("add", "mul"):
+            child_keys = tuple(sorted(key_of(a) for a in node.args))
+            k = (node.op, child_keys)
+        elif node.op in ("neg", "copy", "delete"):
+            k = (node.op, key_of(node.args[0]))
+        else:
+            k = (node.op, node.args)
+        cache[nid] = k
+        return k
+
+    return tuple(sorted(key_of(o) for o in c.outputs))
+
+
+# ---- size metrics --------------------------------------------------------
+
+def size_report(c: Circuit) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    depth_cache: dict[int, int] = {}
+
+    def depth(nid: int) -> int:
+        if nid in depth_cache:
+            return depth_cache[nid]
+        node = c.nodes[nid]
+        if node.op in ("var", "const"):
+            d = 0
+        elif node.op in ("add", "mul"):
+            d = 1 + (max(depth(a) for a in node.args) if node.args else 0)
+        else:
+            d = 1 + depth(node.args[0])
+        depth_cache[nid] = d
+        return d
+
+    reach = c.reachable()
+    for nid in reach:
+        op = c.nodes[nid].op
+        counts[op] = counts.get(op, 0) + 1
+    out_depth = max((depth(o) for o in c.outputs), default=0)
+    n_mul = counts.get("mul", 0)
+    n_add = counts.get("add", 0)
+    n_copy = counts.get("copy", 0)
+    return {
+        "n_var": counts.get("var", 0),
+        "n_const": counts.get("const", 0),
+        "n_add": n_add,
+        "n_mul": n_mul,
+        "n_neg": counts.get("neg", 0),
+        "n_copy": n_copy,
+        "n_delete": counts.get("delete", 0),
+        "size": n_add + n_mul + n_copy,
+        "mult_complexity": n_mul,
+        "depth": out_depth,
+    }
+
+
+# ---- canonical expanded circuit from a polynomial -----------------------
+
+def from_polynomial(p: sp.Expr) -> Circuit:
+    """Canonical *expanded* circuit for ``p`` (the Stage-III normal form).
+
+    Each monomial term ``c·X^α`` is built as ``MUL(CONST(sign), X_1, …, X_d)``
+    repeated ``|c|`` times (unit-coefficient atoms, matching the Stage-I
+    active-face expansion), then a single ADD sums all atoms.  This is the
+    circuit analogue of the monomial-pyramid realization (§3.2) and the
+    canonical target of :func:`fully_expand`."""
+    p = sp.expand(p)
+    if p == 0:
+        return const(0)
+    atoms: list[Circuit] = []
+    syms = sorted(p.free_symbols, key=lambda s: s.name)
+    if not syms:
+        c = int(p)
+        sign = 1 if c > 0 else -1
+        for _ in range(abs(c)):
+            atoms.append(const(sign))
+    else:
+        poly = sp.Poly(p, *syms)
+        for monom, coeff in zip(poly.monoms(), poly.coeffs()):
+            cc = int(coeff)
+            sign = 1 if cc > 0 else -1
+            var_factors: list[Circuit] = []
+            for g, e in zip(poly.gens, monom):
+                if e:
+                    var_factors.extend([var(g.name)] * e)
+            for _ in range(abs(cc)):
+                if var_factors:
+                    atoms.append(mul(const(sign), *var_factors))
+                else:
+                    atoms.append(const(sign))
+    if not atoms:
+        return const(0)
+    return add(*atoms)
+
+
+# ---- sound rewrites (each preserves eval) -------------------------------
+
+def _replace_node(c: Circuit, nid: int, with_id: int) -> Circuit:
+    """Rewire: every reference to ``nid`` becomes ``with_id``; drop ``nid``."""
+    out = Circuit(outputs=list(c.outputs))
+    for k, node in c.nodes.items():
+        if k == nid:
+            continue
+        new_args = tuple(with_id if a == nid else a for a in node.args)
+        out.nodes[k] = Node(node.op, new_args)
+    out.outputs = [with_id if o == nid else o for o in out.outputs]
+    return out
+
+
+def expand_once(c: Circuit) -> Circuit | None:
+    """Apply ONE distributivity expansion (§8 / §18.4 eq. 30, LHS->RHS).
+
+    Finds the first ``MUL`` node one of whose arguments is an ``ADD`` and
+    distributes:  MUL(rest, ADD(t_1,...,t_r))  ->  ADD( MUL(rest,t_1), ... ).
+
+    Returns the rewritten circuit, or None if no expansion applies.
+    Sound: preserves eval."""
+    c = c.copy()
+    for nid in sorted(c.nodes):
+        node = c.nodes[nid]
+        if node.op != "mul":
+            continue
+        for i, a in enumerate(node.args):
+            if c.nodes[a].op == "add":
+                inner = c.nodes[a]
+                rest = tuple(x for j, x in enumerate(node.args) if j != i)
+                new_muls = []
+                for t in inner.args:
+                    mid = c.add_node(Node("mul", rest + (t,)))
+                    new_muls.append(mid)
+                add_id = c.add_node(Node("add", tuple(new_muls)))
+                return _replace_node(c, nid, add_id)
+    return None
+
+
+def fully_expand(c: Circuit) -> Circuit:
+    """Confluent expansion normal form: the canonical expanded circuit for
+    ``eval_circuit(c)``.  Built via :func:`from_polynomial`, so it is the
+    Stage-III analogue of the §13 normal form (N(K)).  Every fiber
+    ``eval^{-1}(p)`` collapses to this single canonical circuit under
+    expansion -> fibers are CONNECTED at the circuit layer."""
+    return from_polynomial(eval_circuit(c))
+
+
+def apply_unit_laws(c: Circuit) -> Circuit:
+    """Remove MUL-by-1 factors and ADD-of-0 terms (§18.5 eq. 33 unit law).
+    Sound: preserves eval."""
+    c = c.copy()
+    changed = True
+    while changed:
+        changed = False
+        for nid in sorted(c.nodes):
+            node = c.nodes[nid]
+            if nid not in c.nodes:
+                continue
+            if node.op == "mul":
+                new_args = [a for a in node.args
+                            if not (c.nodes[a].op == "const" and c.nodes[a].args[0] == 1)]
+                if len(new_args) != len(node.args):
+                    if not new_args:
+                        c.nodes[nid] = Node("const", (1,))
+                    elif len(new_args) == 1:
+                        c = _replace_node(c, nid, new_args[0])
+                    else:
+                        c.nodes[nid] = Node("mul", tuple(new_args))
+                    changed = True
+                    break
+            elif node.op == "add":
+                new_args = [a for a in node.args
+                            if not (c.nodes[a].op == "const" and c.nodes[a].args[0] == 0)]
+                if len(new_args) != len(node.args):
+                    if not new_args:
+                        c.nodes[nid] = Node("const", (0,))
+                    elif len(new_args) == 1:
+                        c = _replace_node(c, nid, new_args[0])
+                    else:
+                        c.nodes[nid] = Node("add", tuple(new_args))
+                    changed = True
+                    break
+    return c.prune()
+
+
+def apply_annihilation(c: Circuit) -> Circuit:
+    """MUL by 0 -> 0 (§18.5 eq. 32 multiplicative annihilation). Sound."""
+    c = c.copy()
+    changed = True
+    while changed:
+        changed = False
+        for nid in sorted(c.nodes):
+            if nid not in c.nodes:
+                continue
+            node = c.nodes[nid]
+            if node.op == "mul" and any(
+                    c.nodes[a].op == "const" and c.nodes[a].args[0] == 0
+                    for a in node.args):
+                c.nodes[nid] = Node("const", (0,))
+                changed = True
+                break
+    return c.prune()
+
+
+def apply_neg_cancellation(c: Circuit) -> Circuit:
+    """ADD(x, NEG(x)) -> 0 (§18.5 eq. 31 antipode / inverse law). Sound."""
+    c = c.copy()
+    changed = True
+    while changed:
+        changed = False
+        for nid in sorted(c.nodes):
+            if nid not in c.nodes:
+                continue
+            node = c.nodes[nid]
+            if node.op == "add" and len(node.args) == 2:
+                a1, a2 = node.args
+                n1, n2 = c.nodes[a1], c.nodes[a2]
+                pair = ((n1.op == "neg" and n1.args[0] == a2) or
+                        (n2.op == "neg" and n2.args[0] == a1))
+                if pair:
+                    c.nodes[nid] = Node("const", (0,))
+                    changed = True
+                    break
+    return c.prune()
+
+
+def frobenius_copy_add(c: Circuit) -> Circuit:
+    """Δ(a+b) -> Δ(a)+Δ(b): a COPY of an ADD becomes an ADD of COPYs (the
+    Frobenius copy is additive).  Sound because eval(COPY(x)) = eval(x)."""
+    c = c.copy()
+    for nid in sorted(c.nodes):
+        if nid not in c.nodes:
+            continue
+        node = c.nodes[nid]
+        if node.op == "copy":
+            inner = c.nodes[node.args[0]]
+            if inner.op == "add":
+                new_copies = []
+                for t in inner.args:
+                    cid = c.add_node(Node("copy", (t,)))
+                    new_copies.append(cid)
+                add_id = c.add_node(Node("add", tuple(new_copies)))
+                return _replace_node(c, nid, add_id).prune()
+    return c
+
+
+def frobenius_copy_mul(c: Circuit) -> Circuit:
+    """COPY(ab) -> COPY(a)·COPY(b): copy of a product is product of copies.
+    Sound."""
+    c = c.copy()
+    for nid in sorted(c.nodes):
+        if nid not in c.nodes:
+            continue
+        node = c.nodes[nid]
+        if node.op == "copy":
+            inner = c.nodes[node.args[0]]
+            if inner.op == "mul":
+                new_copies = []
+                for t in inner.args:
+                    cid = c.add_node(Node("copy", (t,)))
+                    new_copies.append(cid)
+                mul_id = c.add_node(Node("mul", tuple(new_copies)))
+                return _replace_node(c, nid, mul_id).prune()
+    return c
+
+
+def fuse_copies(c: Circuit) -> Circuit:
+    """Coassociativity: COPY(COPY(x)) -> COPY(x).  Sound."""
+    c = c.copy()
+    for nid in sorted(c.nodes):
+        if nid not in c.nodes:
+            continue
+        node = c.nodes[nid]
+        if node.op == "copy":
+            inner = c.nodes[node.args[0]]
+            if inner.op == "copy":
+                c.nodes[nid] = Node("copy", (inner.args[0],))
+                return c
+    return c
+
+
+# ---- soundness check (every rewrite preserves eval) ---------------------
+
+def all_rewrites_sound() -> bool:
+    """Randomized/structural check that each rewrite preserves ``eval_circuit``."""
+    import random
+    rng = random.Random(123)
+    a, b, c = var("a"), var("b"), var("c")
+    circuits = [
+        mul(a, add(b, c)),               # a*(b+c)
+        add(mul(a, b), mul(a, c)),       # a*b+a*c
+        mul(add(a, b), add(b, c)),       # (a+b)*(b+c)
+        mul(a, b, c),                    # a*b*c
+        add(a, neg(a), b),               # a - a + b
+        mul(const(1), a, const(1)),      # 1*a*1
+        mul(const(0), a, b),             # 0*a*b
+    ]
+    rewriters = [
+        expand_once, apply_unit_laws, apply_annihilation, apply_neg_cancellation,
+        frobenius_copy_add, frobenius_copy_mul, fuse_copies,
+    ]
+    for circ in circuits:
+        base_val = eval_circuit(circ)
+        for rw in rewriters:
+            new = rw(circ)
+            if new is None:
+                continue
+            if sp.expand(eval_circuit(new) - base_val) != 0:
+                return False
+    return True

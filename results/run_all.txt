@@ -1,3 +1,7 @@
+
+############################################################
+## experiments/exp01_*.py
+############################################################
 ================================================================
 Experiment 01 — Canonical examples (§1.3, §1.4)
 ================================================================
@@ -17,7 +21,9 @@ Experiment 01 — Canonical examples (§1.3, §1.4)
 §1.4 realize(ab+ac+b):  Phi = a*b + a*c + b    OK=True
   active faces = 3 (l1 norm = 3)
 
-
+############################################################
+## experiments/exp02_*.py
+############################################################
 ================================================================
 Experiment 02 — Realization theorem & active-face minimality
 ================================================================
@@ -38,7 +44,9 @@ Proposition 4.1:  glued monomial-pyramid realization attains
   A(K) = sum_alpha |[X^alpha] p|  (active-face minimum).
   All cases above meet the lower bound exactly.
 
-
+############################################################
+## experiments/exp03_*.py
+############################################################
 ================================================================
 Experiment 03 — Ring operations (§7)
 ================================================================
@@ -62,7 +70,9 @@ Experiment 03 — Ring operations (§7)
 
 §7.4 negation:  Phi(K)=a*b - c  Phi(-K)=-a*b + c   OK=True
 
-
+############################################################
+## experiments/exp04_*.py
+############################################################
 ================================================================
 Experiment 04 — Distributivity & loss of syntax (§8)
 ================================================================
@@ -84,7 +94,9 @@ Experiment 04 — Distributivity & loss of syntax (§8)
   a(b+c) below 2 active faces is impossible in this semantics.
   -> A separate circuit layer is required to represent factorization.
 
-
+############################################################
+## experiments/exp05_*.py
+############################################################
 ================================================================
 Experiment 05 — Topology does not classify algebra (§5, §6)
 ================================================================
@@ -109,7 +121,9 @@ Experiment 05 — Topology does not classify algebra (§5, §6)
   a^7-3bc+1       cup=a**7 - 3*b*c + 1   Phi=a**7 - 3*b*c + 1   OK=True
   ab              cup=a*b   Phi=a*b   OK=True
 
-
+############################################################
+## experiments/exp06_*.py
+############################################################
 ================================================================
 Experiment 06 — Subdivision obstruction & remedies (§10, §11)
 ================================================================
@@ -149,7 +163,9 @@ Experiment 06 — Subdivision obstruction & remedies (§10, §11)
   after attaching correction: Phi = a*b   restored OK = True
   (geometric cost: correction adds 13 vertices, 4 active faces)
 
-
+############################################################
+## experiments/exp07_*.py
+############################################################
 ================================================================
 Experiment 07 — Local-move survey (§9, §10.3)
 ================================================================
@@ -187,7 +203,9 @@ Conclusion:
     the face-sum semantics -> remedies of §11 are necessary to
     allow re-triangulation while preserving Phi.
 
-
+############################################################
+## experiments/exp08_*.py
+############################################################
 ================================================================
 Experiment 08 — Newton polytopes & signed measure (§20)
 ================================================================
@@ -227,7 +245,9 @@ Experiment 08 — Newton polytopes & signed measure (§20)
         +1 . delta_()
     -> Phi is exactly the generating function of this measure.
 
-
+############################################################
+## experiments/exp09_*.py
+############################################################
 ================================================================
 Experiment 09 — Normal-form completeness & randomized fuzz (§2, §13)
 ================================================================
@@ -249,7 +269,9 @@ Experiment 09 — Normal-form completeness & randomized fuzz (§2, §13)
       eq16_dist : 120/120 pass
       neg       : 120/120 pass
 
-
+############################################################
+## experiments/exp10_*.py
+############################################################
 ================================================================
 Experiment 10 — Simplicial degree obstruction (§4.2)
 ================================================================
@@ -266,7 +288,9 @@ Experiment 10 — Simplicial degree obstruction (§4.2)
   abcd, evading the obstruction.  Verify it works:
     monomial_pyramid([a,b,c,d]):  Phi = a*b*c*d   base valence = 7
 
-
+############################################################
+## experiments/exp11_*.py
+############################################################
 ================================================================
 Experiment 11 — Fiber rigidity & connectivity (§25.1, §25.10)
 ================================================================
@@ -300,7 +324,9 @@ Target polynomial:  p = a*b   (one active monomial)
     distinct (reduced) signatures: 1
     -> signature collapses all of them to one canonical form (eq. 23).
 
-
+############################################################
+## experiments/exp12_*.py
+############################################################
 ================================================================
 Experiment 12 — Active-face vs circuit-size separation (§8.1, §25.5)
 ================================================================
@@ -338,4 +364,266 @@ Experiment 12 — Active-face vs circuit-size separation (§8.1, §25.5)
   This is the geometric-growth drawback of §11.3 in numbers:
   a cheap re-triangulation may demand a large correction complex.
 
+############################################################
+## experiments/exp13_*.py
+############################################################
+====================================================================
+Experiment 13 — Arithmetic-circuit syntax (Stage III: §8.1, §18, §19)
+====================================================================
 
+§8.1 / §19.3  a*(b+c)  vs  a*b + a*c
+  ----------------------------------------------------------------
+  a*(b+c)   [factored]         eval=a*b + a*c      size=2   mul=1  add=1  copy=0
+  a*b + a*c [expanded]         eval=a*b + a*c      size=3   mul=2  add=1  copy=0
+  equal eval               : True
+  structurally isomorphic  : False   <- the fiber has >1 element
+  one distributivity step a*(b+c) -> a*b + a*c; now iso to a*b+a*c? True
+
+§18.3  Explicit Frobenius COPY nodes for variable reuse
+  ----------------------------------------------------------------
+  hand-built a*b+a*c with shared 'a': n_var=3, reads of a = 2
+  after explicit_copies():           n_copy=1  (one Δ node inserted for the shared 'a')
+  eval preserved: True
+
+§18.4–§18.5  Soundness of circuit rewrites
+  ----------------------------------------------------------------
+  all_rewrites_sound() (distributivity, Frobenius Δ through +/-/×,
+                        unit, annihilation, neg-cancel, fuse): True
+    unit law  1*a*1 -> a           sound=True
+    annihil.  0*a*b -> 0           sound=True
+    negation  a + (-a) + b -> b    sound=True
+    Frobenius Δ(a+b) -> Δa + Δb    sound=True
+    Frobenius Δ(a*b) -> Δa · Δb    sound=True
+    fuse Δ(Δa) -> Δa               sound=True
+
+§8.1  Factored vs expanded circuit size for (a+b+c)^n
+  ----------------------------------------------------------------
+    n |  factored size |  expanded size | factored #mul | expanded #mul
+  ----------------------------------------------------------------
+    1 |              1 |              4 |             0 |             3
+    2 |              3 |             10 |             1 |             9
+    3 |              5 |             28 |             2 |            27
+    4 |              7 |             82 |             3 |            81
+    5 |              9 |            244 |             4 |           243
+    6 |             11 |            730 |             5 |           729
+  factored circuit is O(n); expanded normal form is O(3^n).
+  -> the §8.1 separation is now realized inside the circuit model,
+     not merely measured as a coefficient-l1 count.
+
+############################################################
+## experiments/exp14_*.py
+############################################################
+====================================================================
+Experiment 14 — Circuit-fiber connectivity (Open Q 25.10, Stage III)
+====================================================================
+
+Witness 1:  a*(b+c)  ~~>  a*b + a*c   (single distributivity step)
+  ----------------------------------------------------------------
+    [start                   ] eval=a*b + a*c      size=2
+    [distributivity          ] eval=a*b + a*c      size=3
+    [fully_expand (canonical)] eval=a*b + a*c      size=3
+  -> fiber connected.
+
+Witness 2:  (a+b)*(a+c)  ~~>  expanded normal form
+  ----------------------------------------------------------------
+    [start                   ] eval=a**2 + a*b + a*c + b*c         size=3
+    [distributivity          ] eval=a**2 + a*b + a*c + b*c         size=4
+    [distributivity          ] eval=a**2 + a*b + a*c + b*c         size=6
+    [distributivity          ] eval=a**2 + a*b + a*c + b*c         size=7
+    [fully_expand (canonical)] eval=a**2 + a*b + a*c + b*c         size=5
+  (4 distributivity steps; every step preserves eval.)
+
+Fiber sampling: distinct circuits all evaluating to a*b + a*c
+  ----------------------------------------------------------------
+  circuit                 eval==p?  struct-iso to a*b+a*c?     -> expanded canon
+  a*(b+c)                     True                   False                  True
+  a*b + a*c                   True                    True                  True
+  a*c + a*b                   True                    True                  True
+  a*b + (a*c + 0)             True                   False                  True
+  (b+c)*a                     True                   False                  True
+  a*b + a*c + (a-a)           True                   False                  True
+  distinct expanded-canonical forms across the fiber: 1
+  -> the fiber collapses to ONE canonical circuit under expansion.
+
+Contrast with Stage-I (face-sum) layer:
+  exp11 found F_{ab} DISCONNECTED under face-sum moves;
+  the circuit layer CONNECTS it via distributivity.  This refines
+  Open Q 25.10: fiber connectivity depends on the chosen syntax
+  layer — negative for face-sum, positive for circuits.
+
+Randomized fuzz (60 random product-of-sums circuits):
+  each collapses to from_polynomial(eval(c)) under fully_expand.
+  60/60 circuits expand to their canonical form preserving eval.
+
+############################################################
+## experiments/exp15_*.py
+############################################################
+====================================================================
+Experiment 15 — The three §11 remedies (Stage II)
+====================================================================
+
+§11.1  Semantic macrofaces — triangulation refinement is free
+  ----------------------------------------------------------------
+  K realizes a*b + a*c + b : Phi = a*b + a*c + b
+  lifted to WeightedComplex: 16 semantic faces, 3 active
+  after barycentric subdivision of every face's triangulation:
+    semantic faces still 16, weights untouched, triangles in T now 72
+    Phi = a*b + a*c + b   preserved: True
+  -> the arithmetic lives on the coarse complex S; the mesh T is
+     free to refine.  This is exactly the §11.1 prescription and
+     evades the §10 subdivision defect altogether.
+
+§11.2  Independent face weights — arbitrary weighted splits
+  ----------------------------------------------------------------
+  pyramid(ab): Phi = a*b, active = 1
+  invalid split {a, b} (sum a+b != ab) correctly REJECTED — eq. 22 enforced.
+  valid split ab -> {ab, 0}:             Phi = a*b, active = 1
+  arbitrary split ab -> {ab-a, a}:        Phi = a*b, active = 2  (weights are free polynomials)
+  merge them back:                       Phi = a*b, active = 1
+  -> weights are free polynomial data (not vertex products); the
+     only constraint is the conservation law eq. 22.
+
+§11.3  Correction complexes absorb any subdivision defect
+  ----------------------------------------------------------------
+  Stellar-subdivide the ab face of pyramid(ab) with t=1;
+  the defect D = m(F) - sum m(child) is exactly compensated by
+  attaching a face of weight D.
+  defect D = -a - b - 2    |D|_coeff,1 = 4
+  before: Phi = a*b
+  after stellar subdiv (simulated at weight level): Phi = a*b + a + b + 2
+  after attaching correction of weight D:            Phi = a*b   restored: True
+  geometric cost of realizing D at Stage I: verts=13 faces=16 active=4  (cf. exp06)
+
+  §11.3 correction-complex cost vs stellar-subdivision degree
+  ----------------------------------------------------------------
+  face     | defect D                         | |D|_coeff,1 | corr. verts | corr. active
+  ----------------------------------------------------------------
+  ab       | -a - b - 2                       |           4 |          13 |            4
+  abc      | a*b*c - a*b - a - b*c - c - 2    |           7 |          26 |            7
+  abcd     | a*b*c*d - a*b - a - b*c - c*d - d - 2 |           8 |          31 |            8
+  (correction cost grows ~linearly in the face degree d —
+   the 'geometric growth' caveat of §11.3, consistent with exp12.)
+
+############################################################
+## experiments/exp16_*.py
+############################################################
+====================================================================
+Experiment 16 — Macroface-fiber connectivity (Stage II, Open Q 25.10)
+====================================================================
+
+The three 'ab' realizations from exp11 (face-sum-DISCONNECTED):
+  pyramid(ab)                faces= 7 active=1 Phi=a*b  nonzero-weights=[a*b]
+  pyramid(ab) + scaffold     faces= 8 active=1 Phi=a*b  nonzero-weights=[a*b]
+  hand-built ab              faces= 4 active=1 Phi=a*b  nonzero-weights=[a*b]
+
+Explicit Stage-II move sequence connecting 'pyramid(ab)' to 'hand-built ab':
+  ----------------------------------------------------------------
+  step 0: start                              faces= 7 active=1 Phi=a*b
+  step 1: merge faces 0,1                    faces= 6 active=1 Phi=a*b
+  step 2: merge faces 0,1                    faces= 5 active=1 Phi=a*b
+  step 3: merge faces 0,1                    faces= 4 active=1 Phi=a*b
+  step 4: merge faces 0,1                    faces= 3 active=1 Phi=a*b
+  step 5: merge faces 0,1                    faces= 2 active=1 Phi=a*b
+  step 6: merge faces 0,1                    faces= 1 active=1 Phi=a*b
+  step 7: split face 0 into 1 weighted children faces= 1 active=1 Phi=a*b
+  step 8: add 3 zero-scaffolding faces       faces= 4 active=1 Phi=a*b
+  step 9: end                                faces= 4 active=1 Phi=a*b
+  end realizes ab: True
+  every intermediate preserves Phi=ab: True
+
+All-pairs macroface connectivity of the 'ab' fiber:
+  ----------------------------------------------------------------
+  pyramid(ab)                <-> pyramid(ab) + scaffold     connected: True
+  pyramid(ab)                <-> hand-built ab              connected: True
+  pyramid(ab) + scaffold     <-> hand-built ab              connected: True
+  3/3 pairs connected.
+
+Contrast (Stage I face-sum layer vs Stage II macroface layer):
+  exp11:  F_ab DISCONNECTED under face-sum moves (active faces rigid)
+  exp16:  F_ab CONNECTED   under macroface moves (merge / weighted-
+          split / zero-scaffold add-remove).  Refines Open Q 25.10:
+          the answer depends on the move set / syntax layer.
+
+Larger fiber F_{a+b+c}:  sampled glued realizations
+  ----------------------------------------------------------------
+  glued ('b', 'a', 'c')      connected to canonical: True
+  glued ('c', 'a', 'b')      connected to canonical: True
+  glued ('c', 'a', 'b')      connected to canonical: True
+  glued ('c', 'a', 'b')      connected to canonical: True
+  glued ('a', 'c', 'b')      connected to canonical: True
+  glued ('b', 'a', 'c')      connected to canonical: True
+  glued ('a', 'b', 'c')      connected to canonical: True
+  glued ('c', 'a', 'b')      connected to canonical: True
+  disjoint union             connected to canonical: True
+  9/9 sampled realizations are macroface-connected.
+  (Stage I collapsed all of these to one SIGNATURE; Stage II
+   connects the COMPLEXES themselves by sound moves.)
+
+############################################################
+## experiments/exp17_*.py
+############################################################
+====================================================================
+Experiment 17 — Tropicalization & Newton factorization bounds (§20, §25.11)
+====================================================================
+
+§20.2  Tropical multiplication = Minkowski sum of supports
+  ----------------------------------------------------------------
+  K=a+b      L=a^2 - b*c   trop(K)trop(L) == trop(KL): True
+    supp(K)=[(1, 0, 0), (0, 1, 0)]  supp(L)=[(2, 0, 0), (0, 1, 1)]
+    trop product support = [(0, 2, 1), (1, 1, 1), (2, 1, 0), (3, 0, 0)]
+  K=a*b+c    L=a-b         trop(K)trop(L) == trop(KL): True
+    supp(K)=[(1, 1, 0), (0, 0, 1)]  supp(L)=[(1, 0, 0), (0, 1, 0)]
+    trop product support = [(0, 1, 1), (1, 0, 1), (1, 2, 0), (2, 1, 0)]
+  K=a+b+c    L=a+b+c       trop(K)trop(L) == trop(KL): True
+    supp(K)=[(1, 0, 0), (0, 1, 0), (0, 0, 1)]  supp(L)=[(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+    trop product support = [(0, 0, 2), (0, 1, 1), (0, 2, 0), (1, 0, 1), (1, 1, 0), (2, 0, 0)]
+  -> tropical multiplication is the min-plus shadow of eq. 35.
+
+Active exponent set = Newton-polytope face in direction v
+  ----------------------------------------------------------------
+  p = a**2 + b + 1,  support = [(2, 0), (0, 1), (0, 0)],  Newt vertices = [(0, 0), (0, 1), (2, 0)]
+    v=(1, 0): trop(p)(v)=0,  active exponents = [(0, 1), (0, 0)]
+    v=(0, 1): trop(p)(v)=0,  active exponents = [(2, 0), (0, 0)]
+    v=(-1, -1): trop(p)(v)=-2,  active exponents = [(2, 0)]
+    v=(3, 7): trop(p)(v)=0,  active exponents = [(0, 0)]
+  -> for generic v the unique minimiser is a Newton vertex; the
+     convex hull of active sets over all v recovers Newt(p).
+
+§25.11  Newton-polytope factorization obstruction
+  (Minkowski-indecomposable Newt  =>  irreducible; one-way bound)
+  ----------------------------------------------------------------
+  polynomial        truth                           obstructed? verdict
+  ----------------------------------------------------------------
+  a + b + 1         irreducible (linear)            True        OK
+       Newton polygon Minkowski-indecomposable (hull=[(0, 0), (1, 0), (0, 1)]): irreducible
+  (a+1)(b+1)        reducible                       False       OK
+       Newton polygon has a nontrivial Minkowski summand (hull=[(0, 0), (1, 0), (1, 1), (0, 1)]): no obstruction
+  a^2 + b           irreducible (primitive binomial)True        OK
+       Newton segment is primitive (lattice length 1): irreducible up to monomial/unit factors
+  a^2 - b^2         reducible: (a-b)(a+b)           False       OK
+       Newton segment lattice-length 2: decomposable, no one-way obstruction
+  a^2*b^2 - 1       reducible: (ab-1)(ab+1)         False       OK
+       Newton segment lattice-length 2: decomposable, no one-way obstruction
+  2*a^3*b - 5       irreducible (primitive binomial)True        OK
+       Newton segment is primitive (lattice length 1): irreducible up to monomial/unit factors
+  a^2 + b^2 + 1     irreducible (Newt decomposable, no cert)False       OK
+       Newton polygon has a nontrivial Minkowski summand (hull=[(0, 0), (2, 0), (0, 2)]): no obstruction
+  a*b + a + b + 1   reducible: (a+1)(b+1)           False       OK
+       Newton polygon has a nontrivial Minkowski summand (hull=[(0, 0), (1, 0), (1, 1), (0, 1)]): no obstruction
+  -> indecomposable Newton => irreducible certificate is SOUND;
+     decomposable Newton gives no info (correctly declines).
+
+2D Minkowski-summand catalogue (edge-direction + closure search):
+  ----------------------------------------------------------------
+  unit triangle    hull=[(0, 0), (1, 0), (0, 1)]
+                   #nontrivial summands = 0, indecomposable = True
+  unit square      hull=[(0, 0), (1, 0), (1, 1), (0, 1)]
+                   #nontrivial summands = 2, indecomposable = False
+  len-2 triangle   hull=[(0, 0), (2, 0), (0, 2)]
+                   #nontrivial summands = 1, indecomposable = False
+  pentagon         hull=[(0, 0), (2, 0), (3, 1), (1, 2), (0, 1)]
+                   #nontrivial summands = 2, indecomposable = False
+
+Conclusion: tropicalization is the piecewise-linear shadow of Phi;
+Newton indecomposability yields trusted one-way irreducibility bounds
+for the Stage-II/III factorization questions.

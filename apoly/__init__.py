@@ -236,6 +236,16 @@ from .squier import (
     homology3_of_seeds,
     SYZYGY_SEEDS,
 )
+from .braided import (
+    Q as _Q_param,
+    eval_q,
+    skew_key,
+    skew_to_comm,
+    cross_inv,
+    find_swap_redexes,
+    apply_swap,
+    swap_changes_key,
+)
 
 __all__ = [
     "Label",
@@ -424,4 +434,13 @@ __all__ = [
     "face_triangulation_defects",
     "carrier_face_label_seq",
     "carrier_face_move_analysis",
+    # Stage V — braided / skew refinement of the circuit fiber
+    # (theory §17, §25.7, §25.8; audit step 5, work-12)
+    "eval_q",
+    "skew_key",
+    "skew_to_comm",
+    "cross_inv",
+    "find_swap_redexes",
+    "apply_swap",
+    "swap_changes_key",
 ]

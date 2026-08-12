@@ -1,4 +1,9 @@
-"""Arithmetic polyhedral complexes — Stage I scalar-face theory (theory-1.md §1–§13).
+"""Arithmetic polyhedral complexes — Stages I–III plus the geometric carrier
+(theory-1.md §1–§14, §18, §21; audit-1.md §3 / §7 step 1).
+
+Stage I (scalar-face, §1–§13) and Stage III (circuit rewrite system, §8.1, §14,
+§18) are algebraic; the :mod:`apoly.cell` carrier layer (audit "Stage II.5")
+adds the explicit 3-cell geometry that the Stage-I boundary-face model omits.
 
 Labels
 ------
@@ -106,6 +111,36 @@ from .critical import (
     COMPLETION_RULES,
     POSITIVE_SEED_BUILDERS as CRITICAL_POSITIVE_SEEDS,
     NEG_SEED_BUILDERS as CRITICAL_NEG_SEEDS,
+)
+from .cell import (
+    CellComplex,
+    ConeCell,
+    cyclic_canon,
+    face_incidence,
+    internal_faces,
+    nonmanifold_faces,
+    is_pseudomanifold,
+    is_closed_surface,
+    has_boundary,
+    to_simplicial_full,
+    to_simplicial_boundary,
+    homology_full,
+    homology_boundary,
+    is_contractible,
+    boundary_is_sphere,
+    is_pl_3ball,
+    is_closed_3sphere,
+    to_arith_complex,
+    derived_boundary_matches,
+    monomial_pyramid_cell,
+    tetrahedron_cell,
+    sphere3_cell,
+    glue_cells,
+    disjoint_union_cells,
+    find_zero_port_cell,
+    zero_port_glue_cells,
+    glue_chain_cells,
+    realize_glued_cell,
 )
 from .squier import (
     SquierComplex,
@@ -222,4 +257,35 @@ __all__ = [
     "homology3_of_seeds",
     "critical_triples",
     "SYZYGY_SEEDS",
+    # Stage II.5 — geometric carrier (audit-1.md §3, work-7)
+    "CellComplex",
+    "ConeCell",
+    "cyclic_canon",
+    "face_incidence",
+    "internal_faces",
+    "nonmanifold_faces",
+    "is_pseudomanifold",
+    "is_closed_surface",
+    "has_boundary",
+    "to_simplicial_full",
+    "to_simplicial_boundary",
+    "homology_full",
+    "homology_boundary",
+    "is_contractible",
+    "boundary_is_sphere",
+    "is_pl_3ball",
+    "is_closed_3sphere",
+    "to_arith_complex",
+    "derived_boundary_matches",
+    "monomial_pyramid_cell",
+    "tetrahedron_cell",
+    "sphere3_cell",
+    "glue_cells",
+    "disjoint_union_cells",
+    "find_zero_port_cell",
+    "zero_port_glue_cells",
+    "glue_chain_cells",
+    "realize_glued_cell",
+    # audit-1.md §4.5 housekeeping: expose the squier seed-homology helper
+    "homology_of_seeds",
 ]

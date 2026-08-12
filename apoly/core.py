@@ -226,20 +226,20 @@ class ArithComplex:
 def verts_cycle_canon(verts: Sequence[int]) -> tuple[int, ...]:
     """Canonical cyclic ordering of a polygon's vertex list.
 
-    Rotate so the smallest id is first; among the two rotations keep the one
-    whose second id is smaller (fixes orientation up to reversal, which is
-    irrelevant for the unsigned face monomial m(F)).
+    Rotation- and reversal-invariant: returns the lexicographically smallest
+    cyclic reading of the vertex tuple, taken over both directions.  Orientation
+    is irrelevant for the unsigned face monomial m(F), so this canonical form
+    identifies a face up to rotation and reversal.
     """
     n = len(verts)
     if n == 0:
         return ()
+    if n == 1:
+        return (verts[0],)
+    if n == 2:
+        return tuple(sorted(verts))
     start = min(range(n), key=lambda i: verts[i])
-    rot = tuple(verts[(start + i) % n] for i in range(n))
-    rev = rot[::-1]
-    # canonical direction
-    cand = [rot, rot[0:1] + rot[1:][::-1]]
-    # actually rev may not start with min; rebuild properly
-    a = rot
+    a = tuple(verts[(start + i) % n] for i in range(n))
     b = tuple(verts[(start - i) % n] for i in range(n))
     return min(a, b)
 

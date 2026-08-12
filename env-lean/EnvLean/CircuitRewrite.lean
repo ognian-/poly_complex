@@ -76,7 +76,7 @@ inductive Circuit (σ : Type*) where
   | mul   : Circuit σ → Circuit σ → Circuit σ
   | neg   : Circuit σ → Circuit σ
   | copy  : Circuit σ → Circuit σ
-  deriving Repr
+  deriving Repr, DecidableEq
 
 open Circuit
 

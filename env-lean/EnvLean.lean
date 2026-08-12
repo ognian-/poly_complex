@@ -2,3 +2,4 @@ import EnvLean.Basic
 import EnvLean.Certs
 import EnvLean.CircuitRewrite
 import EnvLean.Confluence
+import EnvLean.Squier

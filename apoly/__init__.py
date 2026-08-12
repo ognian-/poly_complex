@@ -1,9 +1,15 @@
-"""Arithmetic polyhedral complexes — Stages I–III plus the geometric carrier
-(theory-1.md §1–§14, §18, §21; audit-1.md §3 / §7 step 1).
+"""Arithmetic polyhedral complexes — Stages I–III plus the geometric carrier,
+carrier Morse theory, and categorification (theory-1.md §1–§14, §18, §21, §25.9;
+audit-1.md §3 / §7 steps 1 & 6).
 
 Stage I (scalar-face, §1–§13) and Stage III (circuit rewrite system, §8.1, §14,
 §18) are algebraic; the :mod:`apoly.cell` carrier layer (audit "Stage II.5")
 adds the explicit 3-cell geometry that the Stage-I boundary-face model omits.
+:mod:`apoly.morse` (theory §21) lifts discrete and algebraic Morse theory to
+the carrier — acyclic matching, relative reduction, and the algebraic Morse
+transfer of the arithmetic cocycle (eq. 37).  :mod:`apoly.cat` (theory §25.9)
+categorifies ``Phi`` as the Euler characteristic of a multigraded face-resolution
+complex ``CatPhi(K)``.
 
 Labels
 ------
@@ -141,6 +147,31 @@ from .cell import (
     zero_port_glue_cells,
     glue_chain_cells,
     realize_glued_cell,
+)
+from .morse import (
+    CellularBoundary,
+    orient_boundary,
+    cellular_boundary,
+    arithmetic_cocycle,
+    hasse_acyclic_matching,
+    is_acyclic_matching,
+    morse_reduce,
+    MorseReduction,
+    algebraic_morse_transfer,
+    relative_acyclic_matching,
+    active_faces,
+    morse_homology,
+)
+from .cat import (
+    CatPhi,
+    CatLabel,
+    cat_label,
+    cat_face,
+    cat_phi,
+    euler_characteristic,
+    betti_table,
+    total_degree_specialization,
+    distinguishes_equal_phi,
 )
 from .squier import (
     SquierComplex,
@@ -288,4 +319,27 @@ __all__ = [
     "realize_glued_cell",
     # audit-1.md §4.5 housekeeping: expose the squier seed-homology helper
     "homology_of_seeds",
+    # carrier Morse theory (theory §21.1–§21.4, work-8)
+    "CellularBoundary",
+    "orient_boundary",
+    "cellular_boundary",
+    "arithmetic_cocycle",
+    "hasse_acyclic_matching",
+    "is_acyclic_matching",
+    "morse_reduce",
+    "MorseReduction",
+    "algebraic_morse_transfer",
+    "relative_acyclic_matching",
+    "active_faces",
+    "morse_homology",
+    # categorification of Phi (theory §25.9, work-8)
+    "CatPhi",
+    "CatLabel",
+    "cat_label",
+    "cat_face",
+    "cat_phi",
+    "euler_characteristic",
+    "betti_table",
+    "total_degree_specialization",
+    "distinguishes_equal_phi",
 ]

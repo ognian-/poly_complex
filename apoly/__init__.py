@@ -1,6 +1,7 @@
 """Arithmetic polyhedral complexes — Stages I–III plus the geometric carrier,
-carrier Morse theory, and categorification (theory-1.md §1–§14, §18, §21, §25.9;
-audit-1.md §3 / §7 steps 1 & 6).
+carrier Morse theory, categorification, and the secondary-polytope / incidence-
+generated move layer (theory-1.md §1–§15, §18, §21, §25.6, §25.9; audit-1.md
+§3 / §7 steps 1, 3, 4 & 6).
 
 Stage I (scalar-face, §1–§13) and Stage III (circuit rewrite system, §8.1, §14,
 §18) are algebraic; the :mod:`apoly.cell` carrier layer (audit "Stage II.5")
@@ -188,6 +189,28 @@ from .cat import (
     total_degree_specialization,
     distinguishes_equal_phi,
 )
+from .secondary import (
+    triangulations_convex_ngon,
+    catalan,
+    n_triangulations,
+    triangulation_diagonals,
+    triangulation_triangles,
+    chords_cross,
+    flip_graph,
+    flip_quadrilateral,
+    triangulation_value,
+    flip_defect,
+    arithmetic_preserving_flips,
+    phi_equivalence_classes,
+    preserving_flip_components,
+    generates_value_preserving,
+    generation_report,
+    secondary_polytope_2faces,
+    cycle_coherence,
+    face_triangulation_defects,
+    carrier_face_label_seq,
+    carrier_face_move_analysis,
+)
 from .squier import (
     SquierComplex,
     reduce_path,
@@ -371,4 +394,26 @@ __all__ = [
     "circuit_triangulations",
     "arithmetic_defect",
     "orlik_solomon",
+    # secondary polytope / incidence-generated moves (theory §15.3, §25.6;
+    # audit step 4, work-10)
+    "triangulations_convex_ngon",
+    "catalan",
+    "n_triangulations",
+    "triangulation_diagonals",
+    "triangulation_triangles",
+    "chords_cross",
+    "flip_graph",
+    "flip_quadrilateral",
+    "triangulation_value",
+    "flip_defect",
+    "arithmetic_preserving_flips",
+    "phi_equivalence_classes",
+    "preserving_flip_components",
+    "generates_value_preserving",
+    "generation_report",
+    "secondary_polytope_2faces",
+    "cycle_coherence",
+    "face_triangulation_defects",
+    "carrier_face_label_seq",
+    "carrier_face_move_analysis",
 ]

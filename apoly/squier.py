@@ -93,6 +93,14 @@ __all__ = [
     "homology",
     "betti1",
     "is_simply_connected",
+    # work-5: π₂ / contractibility
+    "three_cell_boundaries",
+    "check_chain_complex",
+    "homology3",
+    "betti2",
+    "is_contractible",
+    "cell_tower",
+    "verify_chain_complex",
     "critical_triples",
     "TripleResult",
     "homology_of_seeds",
@@ -136,6 +144,14 @@ class SquierComplex:
     independent_cells : count of 2-cells from disjoint (independent) redex
                         pairs.
     critical_cells : count of 2-cells from overlapping (critical) redex pairs.
+
+    Higher-cell bookkeeping (work-5; the π₂ / contractibility analysis):
+    branch_cells : ``{(peak_key, frozenset({reduct_key_a, reduct_key_b})):
+                     2-cell index}`` — lets a 3-cell (a triple of redexes at
+                     one peak) look up its three constituent 2-cells.
+    reduct_map : ``{peak_key: [((rule, nid, slot), reduct_key), …]}`` — the
+                 one-step reduct of every redex at each 0-cell, for enumerating
+                 triples / 3-cells across the whole forward closure.
     """
     vertex_keys: list[tuple] = field(default_factory=list)
     edges: list[tuple[tuple, tuple]] = field(default_factory=list)
@@ -146,6 +162,9 @@ class SquierComplex:
     completion: bool = False
     truncated: bool = False   # did the BFS hit ``max_terms`` before closing?
     _redexes_of: dict[tuple, list] = field(default_factory=dict, repr=False)
+    # work-5: bookkeeping for 3-cell / syzygy (π₂) construction
+    branch_cells: dict = field(default_factory=dict, repr=False)
+    reduct_map: dict = field(default_factory=dict, repr=False)
 
     @property
     def n_vertices(self) -> int:
@@ -237,8 +256,6 @@ def build_squier_complex(seeds, completion: bool = False,
         c = queue.popleft()
         kc = canon_key(c)
         # reduction path of c (as canon_keys), computed once and cached.
-        # NB every circuit on this path is a BFS vertex (the reducer fires one
-        # of find_redexes(c)'s redexes), so every walk-edge lies in edge_set.
         if kc not in redpath_keys:
             redpath_keys[kc] = [canon_key(x)
                                 for x in reduce_path(c, completion=completion)]
@@ -255,6 +272,9 @@ def build_squier_complex(seeds, completion: bool = False,
                 order.append(k1)
                 queue.append(c1)
         sq._redexes_of[kc] = [(r.rule, r.nid, r.slot) for r in redexes]
+        # work-5: record each redex's one-step reduct key, so that 3-cells
+        # (triples of redexes at this peak) can be enumerated later.
+        sq.reduct_map[kc] = [((r.rule, r.nid, r.slot), k1) for (r, k1, _) in steps]
         # branchings at kc: run the independence test NOW (c is in hand) and
         # retain only the resulting flag + the two reduct keys.
         if len(steps) >= 2:
@@ -285,6 +305,10 @@ def build_squier_complex(seeds, completion: bool = False,
             [kc] + path_a + list(reversed(path_b))[1:])
         if len(walk) >= 3:           # need a genuine cycle
             sq.two_cells.append(walk)
+            # work-5: index this 2-cell by (peak, {two reduct keys}) so that
+            # a 3-cell (triple of redexes at ``kc``) can recover its three
+            # constituent pairwise diamonds.
+            sq.branch_cells[(kc, frozenset((ka1, kb1)))] = len(sq.two_cells) - 1
             if indep:
                 sq.independent_cells += 1
             else:
@@ -451,6 +475,12 @@ def homology(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
     rank_d2 = rank_d2_p.get(2, next(iter(rank_d2_p.values())))
     b1_q = b1_p.get(2, next(iter(b1_p.values())))
     agree = (len(set(b1_p.values())) == 1)
+    # work-5: second homology of the 2-complex  H₂ = ker ∂₂  (im ∂₃ = 0 here).
+    # b₂ = nC − rank ∂₂.  For a connected simply-connected 2-complex this also
+    # equals χ − 1 = V − E + C − 1, a field-free cross-check.
+    b2_p = {p: nC - rank_d2_p[p] for p in primes}
+    b2_q = b2_p.get(2, next(iter(b2_p.values())))
+    b2_agree = (len(set(b2_p.values())) == 1)
     return {
         "b0": b0,
         "connected": (b0 == 1) if nV > 0 else True,
@@ -462,6 +492,12 @@ def homology(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
         "b1_f3": b1_p.get(3),
         "rank_d2_p3": rank_d2_p.get(3),
         "torsion_free": agree,
+        # work-5: π₂ / contractibility
+        "b2_q": b2_q,
+        "b2_f2": b2_p.get(2),
+        "b2_f3": b2_p.get(3),
+        "b2_torsion_free": b2_agree,
+        "euler": nV - nE + nC,           # χ of the 2-complex
         "n_vertices": nV,
         "n_edges": nE,
         "n_cells": nC,
@@ -483,6 +519,328 @@ def is_simply_connected(sq: SquierComplex) -> bool:
     rationally simply connected (π₁, coherence of confluence)."""
     h = homology(sq)
     return h["connected"] and h["b1_q"] == 0
+
+
+# ---- work-5: higher homology, 3-cells / syzygies, contractibility --------
+#
+# Work-4 closed the π₁ story (b₁ = 0: the Squier 2-complex is simply
+# connected).  The natural sequel (work-4 option (D), §14 / §25.12) is the
+# **π₂ / contractibility** question: is ℱ(R) *contractible* onto its unique
+# normal form, or do essential 2-spheres survive that no 3-cell fills?
+#
+# For a simply-connected 2-complex, contractibility ⟺ H₂ = ker ∂₂ = 0 (by
+# Hurewicz + Whitehead: a simply connected CW complex is contractible iff all
+# reduced homology vanishes; for a 2-complex only H̃₀, H₁, H₂ can be nonzero).
+# Equivalently χ = V − E + C = 1.  We find b₂ = 0 for single-overlap seeds but
+# b₂ > 0 whenever the forward closure carries multiple overlapping redexes:
+# the joinability diamonds are coherent *locally* (every 1-loop filled) but
+# *redundant globally* (there are syzygies among the 2-cells).
+#
+# The remedy (§14 "relations among relations"): attach **3-cells**, one per
+# triple of redexes at a peak term, whose boundary is the three pairwise
+# joinability diamonds of that triple.  Over GF(2) these boundaries are
+# automatically in ker ∂₂ (the three diamonds' boundary-walks cancel
+# pairwise — each shared reduction path is traversed by exactly two of the
+# three diamonds), so ∂₂ ∘ ∂₃ = 0 is a theorem, not just an observation.
+# Whether these 3-cells *generate* all of ker ∂₂ (i.e. whether the
+# 3-complex is exact at C₂, b₂⁽³⁾ = 0) is the empirical question that decides
+# contractibility of the 3-skeleton.
+
+def three_cell_boundaries(sq: SquierComplex) -> list[dict]:
+    """Sparse boundary columns ∂₃ of the 3-cells (one per triple of redexes
+    at a peak 0-cell) as ``{2-cell-index: ±1}`` dicts.
+
+    For a peak term C carrying redexes r₁, r₂, r₃ with one-step reducts
+    k₁, k₂, k₃, the 3-cell's boundary is the three pairwise joinability
+    diamonds
+
+        ∂₃[C; r₁,r₂,r₃] = ±(C;r₁,r₂) ± (C;r₁,r₃) ± (C;r₂,r₃),
+
+    looked up via ``sq.branch_cells``.  Triples whose three pairwise 2-cells
+    do not all exist (e.g. two redexes share a reduct key) are skipped —
+    they are degenerate and carry no syzygy.
+
+    Over GF(2) the signs are irrelevant; over GF(3) we use the oriented
+    boundary of the 3-simplex ``[r₁,r₂,r₃]`` (face opposite rᵢ carries
+    sign (−1)ⁱ), which is the standard polygraph convention.  The 2-cell's
+    own orientation (from its boundary walk) is taken as given; the GF(2)
+    computation is sign-free and is the headline, with GF(3) as a cross-check
+    on the rational value.
+    """
+    cols3: list[dict[int, int]] = []
+    for kc, reducts in sq.reduct_map.items():
+        n = len(reducts)
+        if n < 3:
+            continue
+        for (r1, k1), (r2, k2), (r3, k3) in itertools.combinations(reducts, 3):
+            # the three pairwise 2-cells at this peak
+            c12 = sq.branch_cells.get((kc, frozenset((k1, k2))))
+            c13 = sq.branch_cells.get((kc, frozenset((k1, k3))))
+            c23 = sq.branch_cells.get((kc, frozenset((k2, k3))))
+            if c12 is None or c13 is None or c23 is None:
+                continue          # degenerate triple (shared reduct): skip
+            # oriented boundary of [r1,r2,r3]: +face(23) -face(13) +face(12)
+            d: dict[int, int] = {}
+            for idx, sgn in ((c23, 1), (c13, -1), (c12, 1)):
+                d[idx] = d.get(idx, 0) + sgn
+            d = {j: v for j, v in d.items() if v != 0}
+            if d:
+                cols3.append(d)
+    return cols3
+
+
+def check_chain_complex(sq: SquierComplex, p: int = 2) -> dict:
+    """Verify the chain-complex conditions ∂₁∘∂₂ = 0 and ∂₂∘∂₃ = 0 over
+    GF(p), sparsely.  These are the *coherence* conditions: ∂₁∘∂₂ = 0 says
+    every 2-cell boundary is a 1-cycle (the joinability diamond closes — the
+    π₁ / FDT condition of work-4); ∂₂∘∂₃ = 0 says every 3-cell boundary is a
+    2-cycle (the syzygy closes — the π₂ condition of work-5).  A *negative*
+    ``max_defect`` is the homological signature of non-confluence (work-4 §3.4):
+    a 2-cell whose two joining paths land at different vertices gives
+    ∂₁∘∂₂ ≠ 0.
+
+    Returns ``{'d1d2_max': int, 'd2d3_max': int, 'd1d2_ok': bool,
+    'd2d3_ok': bool, 'n_three_cells': int}``.
+    """
+    cols1, cols2, vidx, eidx = chain_boundaries(sq)
+    cols3 = three_cell_boundaries(sq)
+    # ∂₁∘∂₂: for each 2-cell, sum (mod p) of ∂₁ over its boundary edges.
+    d1d2_max = 0
+    for c2 in cols2:
+        vert: dict[int, int] = {}
+        for erow, coeff in c2.items():
+            for vrow, sc in cols1[erow].items():
+                vert[vrow] = (vert.get(vrow, 0) + coeff * sc) % p
+        m = max((abs(v) for v in vert.values()), default=0)
+        d1d2_max = max(d1d2_max, m)
+    # ∂₂∘∂₃: for each 3-cell, sum (mod p) of ∂₂ over its boundary 2-cells.
+    d2d3_max = 0
+    for c3 in cols3:
+        edge: dict[int, int] = {}
+        for c2row, coeff in c3.items():
+            for erow, sc in cols2[c2row].items():
+                edge[erow] = (edge.get(erow, 0) + coeff * sc) % p
+        m = max((abs(v) for v in edge.values()), default=0)
+        d2d3_max = max(d2d3_max, m)
+    return {
+        "d1d2_max": d1d2_max,
+        "d2d3_max": d2d3_max,
+        "d1d2_ok": d1d2_max == 0,
+        "d2d3_ok": d2d3_max == 0,
+        "n_three_cells": len(cols3),
+    }
+
+
+def homology3(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
+    """Homology of the **3-skeleton** ℱ₃ (2-complex plus the syzygy 3-cells
+    of :func:`three_cell_boundaries`).
+
+    With the 3-cells attached, ``H₂ = ker ∂₂ / im ∂₃`` and ``H₃ = ker ∂₃``
+    (there are no 4-cells).  The 3-skeleton is *contractible* iff
+    ``b₁ = b₂ = b₃ = 0`` (with b₀ = 1): every essential loop, 2-sphere, and
+    3-sphere is filled.  This is the strongest rewrite-theoretic coherence
+    statement — a finite *free resolution* of the ground ring by the rewrite
+    complex (the Anick resolution at the circuit layer; §25.12).
+
+    Returns the homology-1 dict augmented with ``b2_q``, ``b3_q``, the ∂₃ rank,
+    the chain-complex coherence flags, and ``contractible`` (whether the
+    3-skeleton is contractible, assuming b₀ = 1).
+    """
+    base = homology(sq, primes=primes)
+    cols2 = chain_boundaries(sq)[1]
+    cols3 = three_cell_boundaries(sq)
+    nC2, nC3 = len(sq.two_cells), len(cols3)
+    rank_d2 = base["rank_d2"]
+    rank_d3_p = {p: _rank_sparse_mod(cols3, p) for p in primes}
+    # H₂ = ker ∂₂ / im ∂₃   (requires ∂₂∂₃ = 0; checked below)
+    b2_3_p = {p: (nC2 - rank_d2) - rank_d3_p[p] for p in primes}
+    # H₃ = ker ∂₃   (no 4-cells)
+    b3_p = {p: nC3 - rank_d3_p[p] for p in primes}
+    chk = check_chain_complex(sq, p=2)
+    b2_q = b2_3_p.get(2, next(iter(b2_3_p.values())))
+    b3_q = b3_p.get(2, next(iter(b3_p.values())))
+    contractible = (base["b0"] == 1 and base["b1_q"] == 0
+                    and b2_q == 0 and b3_q == 0 and chk["d2d3_ok"])
+    out = dict(base)
+    out.update({
+        "n_three_cells": nC3,
+        "rank_d3": rank_d3_p.get(2, next(iter(rank_d3_p.values()))),
+        "rank_d3_p3": rank_d3_p.get(3),
+        # b₂ of the 2-skeleton (no 3-cells) — kept as b2_q from homology()
+        # b₂ of the 3-skeleton (3-cells attached):
+        "b2_3_q": b2_q,
+        "b2_3_f2": b2_3_p.get(2),
+        "b2_3_f3": b2_3_p.get(3),
+        "b3_q": b3_q,
+        "b3_f2": b3_p.get(2),
+        "b3_f3": b3_p.get(3),
+        "euler3": base["n_vertices"] - base["n_edges"] + nC2 - nC3,
+        "d1d2_ok": chk["d1d2_ok"],
+        "d2d3_ok": chk["d2d3_ok"],
+        "contractible": contractible,
+    })
+    return out
+
+
+def betti2(sq: SquierComplex) -> int:
+    """The second Betti number ``b₂(ℱ₂) = ker ∂₂`` of the 2-skeleton (no
+    3-cells) over GF(2).  ``b₂ = 0`` ⟺ the simply-connected 2-complex is
+    contractible; ``b₂ > 0`` counts essential 2-spheres (syzygies among the
+    joinability diamonds that the 2-skeleton does not resolve)."""
+    return homology(sq)["b2_q"]
+
+
+def is_contractible(sq: SquierComplex) -> bool:
+    """True iff the 3-skeleton ℱ₃ is contractible (b₀ = 1, b₁ = b₂ = b₃ = 0,
+    and ∂₂∘∂₃ = 0).  This is the strongest coherence statement: the rewrite
+    complex is a finite free resolution of the ground ring."""
+    return homology3(sq)["contractible"]
+
+
+# ---- work-5: the full n-cell tower (Anick resolution profile) ------------
+#
+# The level-by-level picture that emerges (verified below) is the rewrite-
+# theoretic incarnation of the **Anick resolution**:
+#
+#   • the 2-complex is simply connected (b₁ = 0, work-4) but b₂ > 0;
+#   • attaching 3-cells (one per triple of redexes) kills all of b₂
+#     (b₂⁽³⁾ = 0), but the 3-cells are themselves linearly dependent
+#     (b₃ = ker ∂₃ > 0) for deep-overlap seeds;
+#   • attaching 4-cells (one per quadruple) kills b₃, but introduces b₄, …
+#
+# At every level n ≥ 3 the boundary ∂ₙ follows the simplicial rule
+#
+#     ∂ₙ[peak; r₁,…,rₙ] = Σᵢ (−1)ⁱ · [peak; r₁,…,r̂ᵢ,…,rₙ],
+#
+# so ∂ₙ₋₁ ∘ ∂ₙ = 0 over GF(2) is automatic (each (n−2)-face is shared by
+# exactly two (n−1)-faces).  The d = 2 boundary is the geometric joinability
+# *walk* (not simplicial); the simplicial tower starts at d = 3 and sits on
+# top of it.  Whether the tower *terminates* (a finite free resolution /
+# contractibility of the full complex) is the Anick finiteness question for
+# the circuit rewrite system.
+
+def verify_chain_complex(sq: SquierComplex, max_height: int = 12,
+                          p: int = 2) -> dict:
+    """Check the chain-complex condition ∂ₙ₊₁ ∘ ∂ₙ = 0 over GF(p) at every
+    dimension of the cell tower.  Returns ``{'defects': {d: max_defect},
+    'all_ok': bool, 'height': int}``.  For d ≥ 3 this is guaranteed by the
+    simplicial boundary identity (each (d−2)-face is shared by exactly two
+    (d−1)-faces); the nontrivial checks are ∂₁∘∂₂ = 0 (the joinability
+    diamonds close — the π₁ condition) and ∂₂∘∂₃ = 0 (the syzygies close —
+    the bridge from the geometric 2-cell walks to the simplicial tower)."""
+    prof = cell_tower(sq, max_height=max_height)
+    cold = prof["boundary_columns"]
+    height = prof["height"]
+    defects = {}
+    cols1, _, _, _ = chain_boundaries(sq)
+    for d in range(2, height + 1):
+        prev = cols1 if d - 1 == 1 else cold.get(d - 1, [])
+        cur = cold.get(d, [])
+        if not cur or not prev:
+            continue
+        dmax = 0
+        for col in cur:
+            acc: dict[int, int] = {}
+            for row, coeff in col.items():
+                for rr, sc in prev[row].items():
+                    acc[rr] = (acc.get(rr, 0) + coeff * sc) % p
+            dmax = max(dmax, max((abs(v) for v in acc.values()), default=0))
+        defects[d] = dmax
+    return {"defects": defects,
+            "all_ok": all(v == 0 for v in defects.values()),
+            "height": height}
+
+
+def cell_tower(sq: SquierComplex, max_height: int = 12) -> dict:
+    """Build the full n-cell tower of the Squier complex and report the
+    Betti profile ``b₀, b₁, …, bₖ`` (k = tallest peak), the cell counts, and
+    the boundary ranks at each dimension.
+
+    Cells of dimension d ≥ 2 are indexed by ``(peak_key, frozenset of d
+    one-step reduct keys)``; the d = 2 cells are the joinability diamonds
+    (boundary = geometric walk), and d ≥ 3 cells carry the simplicial
+    boundary (sum of d faces).  A d-cell is admitted only if all its
+    (d−1)-faces exist (no degenerate / shared-reduct subsets).
+
+    Returns a dict with ``'counts'`` (list, counts[d] = #d-cells),
+    ``'ranks'`` (ranks[d] = rank ∂d over GF(2)), ``'bettis'``
+    (bettis[d] = bd), ``'height'`` (tallest dimension with a cell), and
+    ``'contractible'`` (all bettis vanish for d ≥ 1 with b₀ = 1).
+    """
+    cols1, cols2, vidx, eidx = chain_boundaries(sq)
+    nV, nE, nC2 = len(sq.vertex_keys), len(sq.edges), len(sq.two_cells)
+
+    # --- index cells by dimension -------------------------------------
+    # cell_index[d] : {(peak, frozenset of d reduct keys) -> global d-cell id}
+    # boundary columns cold[d] : list of { (d-1)-cell-id : coeff } dicts
+    cell_index: dict[int, dict] = {2: dict(sq.branch_cells)}
+    cold: dict[int, list] = {2: cols2}
+    # seed d=3,4,… from the reduct_map (peaks and their reduct keys)
+    for kc, reducts in sq.reduct_map.items():
+        rkeys = [k for (_, k) in reducts]
+        # dedupe reduct keys that coincide (degenerate); keep one redex each
+        # but only distinct keys can form non-degenerate cells
+        distinct = sorted(set(rkeys))
+        n = len(distinct)
+        for d in range(3, min(n, max_height) + 1):
+            cell_index.setdefault(d, {})
+            cold.setdefault(d, [])
+            for combo in itertools.combinations(distinct, d):
+                fs = frozenset(combo)
+                key = (kc, fs)
+                if key in cell_index[d]:
+                    continue
+                # all d faces (drop one reduct each) must exist
+                faces = []
+                ok = True
+                for ri in combo:
+                    face = (kc, fs - {ri})
+                    fid = cell_index[d - 1].get(face)
+                    if fid is None:
+                        ok = False
+                        break
+                    faces.append(fid)
+                if not ok:
+                    continue
+                # simplicial boundary: face i (dropping combo[i]) sign (-1)^i
+                col: dict[int, int] = {}
+                for i, fid in enumerate(faces):
+                    sgn = 1 if i % 2 == 0 else -1
+                    col[fid] = col.get(fid, 0) + sgn
+                col = {j: v for j, v in col.items() if v != 0}
+                cell_index[d][key] = len(cold[d])
+                cold[d].append(col)
+
+    # --- ranks & Betti numbers ----------------------------------------
+    height = max((d for d in cell_index if cell_index[d]), default=2)
+    counts = [0] * (height + 1)
+    ranks = [0] * (height + 1)
+    counts[0] = nV
+    counts[1] = nE
+    b0 = _graph_components(sq)
+    ranks[1] = nV - b0                      # rank ∂₁ (field-free)
+    for d in range(2, height + 1):
+        counts[d] = len(cold.get(d, []))
+        ranks[d] = _rank_sparse_mod(cold.get(d, []), 2) if counts[d] else 0
+    # b_d = ker ∂d / im ∂(d+1)  =>  b_d = (count_d - rank_d) - rank_(d+1)
+    bettis = [0] * (height + 1)
+    bettis[0] = b0
+    for d in range(1, height + 1):
+        ker_d = counts[d] - ranks[d]
+        im_next = ranks[d + 1] if d + 1 <= height else 0
+        bettis[d] = ker_d - im_next
+    contractible = (b0 == 1) and all(b == 0 for b in bettis[1:])
+    return {
+        "counts": counts,
+        "ranks": ranks,
+        "bettis": bettis,
+        "height": height,
+        "b0": b0,
+        "contractible": contractible,
+        "euler": sum(((-1) ** d) * counts[d] for d in range(height + 1)),
+        "boundary_columns": cold,     # {dim d: list of sparse {row: coeff} cols}
+        "cell_index": cell_index,     # {dim d: {(peak, frozenset): id}}
+    }
 
 
 # ---- critical triples / syzygies (§14, "relations among relations") ------
@@ -617,5 +975,22 @@ def homology_of_seeds(seeds, completion: bool = False,
         sq = build_squier_complex([seed], completion=completion,
                                   max_terms=max_terms)
         h = homology(sq)
+        out.append((name, h))
+    return out
+
+
+def homology3_of_seeds(seeds, completion: bool = False,
+                       max_terms: int = 40000) -> list[tuple[str, dict]]:
+    """Like :func:`homology_of_seeds` but reports the **3-skeleton** homology
+    (work-5): attaches the syzygy 3-cells (one per triple of redexes at a
+    peak) and returns ``b₂``, ``b₃``, the ∂₃ rank, the chain-complex
+    coherence flags, and ``contractible``.  This is the π₂ / contractibility
+    analysis layered on the work-4 π₁ result."""
+    out = []
+    for name, builder in seeds:
+        seed = builder()
+        sq = build_squier_complex([seed], completion=completion,
+                                  max_terms=max_terms)
+        h = homology3(sq)
         out.append((name, h))
     return out

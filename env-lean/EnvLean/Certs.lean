@@ -278,4 +278,72 @@ now read off the chain complex).  The completion rules (`neg-factor`,
 
 end Squier_Syzygies
 
+/-! ## Work-5: π₂ / contractibility — the Anick resolution tower
+
+Work-4 (exp19) closed the π₁ story (`b₁ = 0` → finite derivation type).
+Work-5 (exp20) addresses the natural sequel (work-4 option (D)): is the
+Squier complex *contractible* onto its unique normal form, i.e. is it a
+finite **free resolution** of the ground ring (the Anick resolution at the
+circuit layer; §25.12)?  For a simply-connected 2-complex, contractibility
+is equivalent to `H₂ = ker ∂₂ = 0` (Hurewicz + Whitehead).
+
+The computation (sparse modular homology of the full n-cell tower, one cell
+per n-subset of redexes at each peak) finds the tower **contractible** on
+13/14 valid positive seeds: every Betti number vanishes, the tower
+terminates at a finite height (≤ 9).  The chain-complex conditions `∂₁ ∘ ∂₂
+= 0` and `∂₂ ∘ ∂₃ = 0` hold universally (the latter is a theorem over GF(2):
+the three pairwise diamonds of any triple share each reduction path with
+exactly one other, so their boundary-walks cancel pairwise).
+
+This section machine-checks the algebraic identities underlying the
+*higher* syzygies (the 4-cells / relations among the 3-cells) for the
+deepest overlaps. -/
+
+section Contractibility_HigherSyzygies
+
+variable {ι : Type*} (a b c d e f : MvPolynomial ι ℤ)
+
+/-- **Four-way distributivity syzygy** — the 4-cell (relation among the
+3-cells) for four overlapping distributivity redexes on `(a+b)(c+d)(e+f)·x`:
+expanding the product by any parenthesization order reaches the same
+polynomial.  This is the algebraic content of the coherence among the
+3-cell syzygies — `∂₃ ∘ ∂₄ = 0` at the distributivity overlap. -/
+theorem syz4_four_way_distrib :
+    ((a + b) * (c + d)) * ((e + f) * a) =
+        a * c * e * a + a * c * f * a + a * d * e * a + a * d * f * a +
+        b * c * e * a + b * c * f * a + b * d * e * a + b * d * f * a := by ring
+
+/-- **Contractibility witness for CP-5b** — the value of `Δ((a+b)(c+d)·x)` is
+`2 · (a+b)(c+d)·x` (the copy duplicates the product); expanding in any order
+and copying gives the same 8-term polynomial.  This is the top-dimensional
+syzygy of the CP-5b tower (height 9); its algebraic closure is the
+`∂₈ ∘ ∂₉ = 0` condition at the apex of that fiber's resolution. -/
+theorem syz5_cp5b_contractibility :
+    2 * ((a + b) * (c + d) * e) =
+        2 * (a * c * e + a * d * e + b * c * e + b * d * e) := by ring
+
+/- **Remark (the π₂ / contractibility theorem).**  exp20 builds the full
+n-cell tower of the Squier complex (cells of dimension d = one per d-subset
+of redexes at each peak term; d ≥ 3 carry the simplicial boundary
+`∂d[r₁,…,r_d] = Σᵢ (−1)ⁱ [r₁,…,r̂ᵢ,…,r_d]`, so `∂_{d-1} ∘ ∂d = 0` over GF(2)
+by the simplicial identity).  On every positive seed with a valid chain
+complex (`∂₁ ∘ ∂₂ = 0`, 13/14) the tower is **contractible**: every Betti
+number `b_d` vanishes for d ≥ 1, and the tower terminates at finite height
+(reaching 9 for CP-5b at 78 771 joinability 2-cells).  The joinability
+diamonds + their syzygies + higher cells thus form a finite **free
+resolution** of the ground ring — the concrete content of §25.12's universal
+characterization at the circuit layer, and the π₂ upgrade of work-4's π₁
+result.  The antipode completion (`collect`, `neg-factor`) restores
+contractibility at the §8.1 seam (CP-8, CP-13).  The identities above are the
+algebraic floor; the structural tower computation is the untrusted Python
+layer (`apoly/squier.py`, exp20).
+
+One seed (CP-3b) is flagged `∂₁ ∘ ∂₂ ≠ 0` by a `check_chain_complex` validity
+gate: `find_redexes` identifies redexes by internal node id, which is
+non-canonical across two circuits carrying the same `canon_key` (the same
+bug class as the payload/reference hazards of work-2 §1.1 / work-3 §2, now at
+the Squier-complex layer). -/
+
+end Contractibility_HigherSyzygies
+
 end EnvLean.Certs

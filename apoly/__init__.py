@@ -114,8 +114,16 @@ from .squier import (
     homology as squier_homology,
     betti1,
     is_simply_connected,
+    three_cell_boundaries,
+    check_chain_complex,
+    homology3 as squier_homology3,
+    betti2,
+    is_contractible,
+    cell_tower,
+    verify_chain_complex,
     critical_triples,
     homology_of_seeds,
+    homology3_of_seeds,
     SYZYGY_SEEDS,
 )
 
@@ -199,7 +207,15 @@ __all__ = [
     "squier_homology",
     "betti1",
     "is_simply_connected",
+    # Stage III — π₂ / contractibility / Anick tower (work-5)
+    "three_cell_boundaries",
+    "check_chain_complex",
+    "squier_homology3",
+    "betti2",
+    "is_contractible",
+    "cell_tower",
+    "verify_chain_complex",
+    "homology3_of_seeds",
     "critical_triples",
-    "homology_of_seeds",
     "SYZYGY_SEEDS",
 ]

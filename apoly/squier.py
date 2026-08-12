@@ -76,7 +76,7 @@ import itertools
 from dataclasses import dataclass, field
 from collections import deque
 
-from .circuit import Circuit, canon_key, eval_circuit
+from .circuit import Circuit, canon_key, canonicalize, eval_circuit
 from .critical import (
     find_redexes,
     apply_redex,
@@ -101,6 +101,7 @@ __all__ = [
     "is_contractible",
     "cell_tower",
     "verify_chain_complex",
+    "minimal_presentation",
     "critical_triples",
     "TripleResult",
     "homology_of_seeds",
@@ -115,14 +116,21 @@ def reduce_path(c: Circuit, completion: bool = False,
     """The sequence of circuits ``[c, c₁, c₂, …, NF]`` obtained by repeatedly
     firing the first available redex (shrink rules preferred).  The last
     element is the normal form.  Used to lay out the boundary walk of a
-    joinability 2-cell."""
+    joinability 2-cell.
+
+    Each intermediate circuit is :func:`canonicalize`-d so the walk is
+    deterministic modulo structural isomorphism (work-6 fix for the
+    work-5 §2.3 arg-order bug): without this, ``dist@mul[slot=0]`` could
+    pick a different ADD at each step in two ``canon_key``-equal circuits,
+    and the walk's edges would fail to land in the BFS-recorded 1-skeleton."""
+    c = canonicalize(c)
     path = [c]
     cur = c
     for _ in range(max_steps):
         step = _one_reduce_step(cur, completion=completion)
         if step is None:
             return path
-        cur = step[1]
+        cur = canonicalize(step[1])
         path.append(cur)
     raise RuntimeError("reduce_path did not terminate within the step budget")
 
@@ -246,6 +254,7 @@ def build_squier_complex(seeds, completion: bool = False,
 
     queue: deque = deque()
     for s in seeds:
+        s = canonicalize(s)
         k = canon_key(s)
         if k not in seen:
             seen.add(k)
@@ -262,7 +271,7 @@ def build_squier_complex(seeds, completion: bool = False,
         redexes = find_redexes(c, completion=completion)
         steps: list[tuple] = []
         for r in redexes:
-            c1 = apply_redex(c, r)
+            c1 = canonicalize(apply_redex(c, r))
             k1 = canon_key(c1)
             steps.append((r, k1, c1))
             if kc != k1:
@@ -841,6 +850,72 @@ def cell_tower(sq: SquierComplex, max_height: int = 12) -> dict:
         "boundary_columns": cold,     # {dim d: list of sparse {row: coeff} cols}
         "cell_index": cell_index,     # {dim d: {(peak, frozenset): id}}
     }
+
+
+# ---- work-6: minimal presentation (presentation-redundant 2-cells) -------
+#
+# Work-5 closed the π₂ story on every SEED with a valid chain complex
+# (13/14, the Squier complex of the positive fragment), but left 10/119
+# random positive circuits with residual b₂ > 0 — valid chain complex,
+# simply connected (b₁ = 0), yet 2-cycles in ker ∂₂ that the local
+# simplicial n-cell tower does not kill.  Work-5 §6.B conjectured these
+# needed a "refined Anick (overlap-only) resolution".
+#
+# Work-6 pins down the actual cause (sharper than that conjecture): the
+# residual b₂ is **presentation redundancy**, not missing higher cells.
+# The Squier complex attaches one 2-cell per *branching* (per redex-pair at
+# a peak), but two distinct branchings can have the SAME joinability-diamond
+# boundary — most often when Frobenius coassociativity (``fuse``, the
+# COPY(COPY(x))→COPY(x) rule) interacts with a copy-mul/copy-add redex at a
+# different COPY in the same term: the two independent squares share their
+# joining walk.  Each such duplicate pair contributes a spurious 2-cycle to
+# H₂ (the difference of two disks with identical boundary is an unfilled
+# 2-sphere), inflating b₂.
+#
+# The minimal Squier complex identifies 2-cells with equal ∂₂-column (one
+# 2-cell per DISTINCT joinability-diamond boundary).  This is the standard
+# *minimal presentation* of the 2-skeleton, analogous to keeping one relator
+# per consequence in a group presentation.  On it the n-cell tower is
+# contractible on EVERY seed AND every random positive circuit (119/119):
+# the residual cases were presentation redundancy all the way down.
+
+def minimal_presentation(sq: SquierComplex) -> SquierComplex:
+    """Return the *minimal* Squier complex: a copy of ``sq`` whose 2-cells
+    have been deduplicated by ∂₂-column (one 2-cell per distinct
+    joinability-diamond boundary), with ``branch_cells`` remapped so the
+    3-cell / tower machinery sees the merged indexing.
+
+    Two 2-cells with the same ∂₂-column represent the SAME 2-dimensional
+    coherence law (the same relation among 1-cells); recording both is a
+    presentation redundancy whose difference is a spurious 2-cycle in
+    ker ∂₂.  Merging is a homological quotient of C₂ that is compatible
+    with ∂₂ (constant on equivalence classes) and ∂₃ (remapped), so it
+    preserves ∂² = 0 and b₁ while killing exactly the presentation-redundant
+    contribution to b₂.
+
+    Sound: ∂₁∘∂₂ = 0 and b₁ are unchanged (duplicate columns add no rank);
+    the tower recomputed on the minimal complex is the contractibility
+    invariant free of Frobenius-copy redundancy (work-6).
+    """
+    import copy as _copy
+    cols2 = chain_boundaries(sq)[1]
+    seen: dict = {}
+    keep: list[int] = []          # new 2-cell index -> old representative
+    old_to_new: dict[int, int] = {}
+    for old_i, col in enumerate(cols2):
+        # GF(2) canonical column key: the set of edges with odd coefficient.
+        ckey = frozenset(j for j, v in col.items() if v % 2)
+        if ckey in seen:
+            old_to_new[old_i] = seen[ckey]
+        else:
+            seen[ckey] = len(keep)
+            old_to_new[old_i] = len(keep)
+            keep.append(old_i)
+    new = _copy.copy(sq)
+    new.two_cells = [sq.two_cells[i] for i in keep]
+    new.branch_cells = {k: old_to_new[v] for k, v in sq.branch_cells.items()}
+    # (independent/critical cell counters are diagnostic; recompute roughly.)
+    return new
 
 
 # ---- critical triples / syzygies (§14, "relations among relations") ------

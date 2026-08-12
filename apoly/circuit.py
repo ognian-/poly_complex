@@ -53,6 +53,7 @@ __all__ = [
     "frobenius_copy_mul",
     "fuse_copies",
     "canon_key",
+    "canonicalize",
     "size_report",
     "all_rewrites_sound",
     "circuit_mul",
@@ -334,6 +335,74 @@ def canon_key(c: Circuit) -> tuple:
         return k
 
     return tuple(sorted(key_of(o) for o in c.outputs))
+
+
+def canonicalize(c: Circuit) -> Circuit:
+    """Return a copy of ``c`` with ADD/MUL arguments sorted by their child
+    ``canon_key`` and node ids reassigned in canonical structural
+    (reachable-from-outputs, post-order) order.
+
+    Two circuits with equal ``canon_key`` canonicalize to circuits with
+    **identical** node structure (same ids, same arg order).  This makes every
+    position-indexed redex tag ``(rule, nid, slot)`` refer to the same
+    structural position in any ``canon_key``-equal circuit — so the rewrite
+    system is well-defined on ``canon_key`` classes, and ``reduce_path`` /
+    ``apply_redex`` are deterministic modulo structural isomorphism.
+
+    This is the fix for the arg-order / numbering non-canonicity that work-5
+    §2.3 / §6.A located: without it, ``dist@mul[slot=0]`` could distribute
+    over a *different* ADD in two isomorphic circuits (the construction-order
+    args of ADD/MUL are arbitrary, while ``canon_key`` sorts them), breaking
+    ``∂₁ ∘ ∂₂ = 0`` on the Squier complex of CP-3b.  Canonicalizing the arg
+    order — and the node numbering along with it — removes that ambiguity:
+    slot 0 is always the canonically-first ADD.
+
+    Sound: reordering the (commutative) ADD/MUL args and relabelling node ids
+    preserves both ``eval_circuit`` and ``canon_key``.  Unreachable nodes
+    (none in normal use; ``prune`` already removes them) are dropped.
+    """
+    kcache: dict[int, tuple] = {}
+
+    def key(nid: int) -> tuple:
+        if nid in kcache:
+            return kcache[nid]
+        node = c.nodes[nid]
+        if node.op in ("add", "mul"):
+            k = (node.op, tuple(sorted(key(a) for a in node.args)))
+        elif node.op in ("neg", "copy", "delete"):
+            k = (node.op, key(node.args[0]))
+        else:
+            k = (node.op, node.args)
+        kcache[nid] = k
+        return k
+
+    out = Circuit()
+    remap: dict[int, int] = {}
+
+    def build(nid: int) -> int:
+        if nid in remap:
+            return remap[nid]
+        node = c.nodes[nid]
+        if node.op in ("add", "mul"):
+            # sort children by their canonical key so slot indices become
+            # structural (independent of construction order).  Stable sort
+            # keeps identical-key children in input order, but identical-key
+            # subtrees canonicalize identically (induction on key), so the
+            # resulting node dict is a function of canon_key alone.
+            children = sorted(node.args, key=key)
+            new_args = tuple(build(ch) for ch in children)
+        elif node.op in ("neg", "copy", "delete"):
+            new_args = (build(node.args[0]),)
+        else:
+            new_args = node.args   # payload (var name / const value)
+        fresh = out.add_node(Node(node.op, new_args))
+        remap[nid] = fresh
+        return fresh
+
+    for o in c.outputs:
+        build(o)
+    out.outputs = [remap[o] for o in c.outputs]
+    return out
 
 
 # ---- size metrics --------------------------------------------------------

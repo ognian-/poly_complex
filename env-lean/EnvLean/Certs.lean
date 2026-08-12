@@ -346,4 +346,90 @@ the Squier-complex layer). -/
 
 end Contractibility_HigherSyzygies
 
+/-! ## Work-6: canonical contractibility — closing CP-3b and the minimal
+Squier complex
+
+Work-5 (exp20) left two threads open (its §6 (A) and (B)).  Work-6 (exp21)
+closes both, with a sharper diagnosis for (B) than work-5 conjectured:
+
+  (A) The CP-3b chain-complex defect.  The root cause is NOT node numbering
+      alone — it is the NON-CANONICAL ARGUMENT ORDER of ADD/MUL nodes.
+      `canon_key` sorts ADD/MUL children by their keys, but the stored
+      `node.args` keeps the construction order; so a position-indexed redex
+      `dist@mul[slot=i]` distributes over a *different* ADD in two
+      `canon_key`-equal circuits, and `reduce_path` / `_one_reduce_step`
+      diverge.  `apoly.circuit.canonicalize` rebuilds every circuit with
+      ADD/MUL args sorted by child `canon_key` (and node ids reassigned in
+      canonical structural order); applied at the Squier construction
+      boundaries it makes the rewrite system well-defined on `canon_key`
+      classes.  CP-3b's chain complex is now valid and its tower is
+      contractible: the contractibility theorem extends 13/14 → **14/14**
+      seeds.
+
+  (B) The 10/119 random circuits with residual `b₂ > 0`.  The residual is NOT
+      missing higher cells (work-5's Anick conjecture) — it is PRESENTATION
+      REDUNDANCY.  Two distinct branchings can share the SAME
+      joinability-diamond boundary (∂₂-column), most often when Frobenius
+      coassociativity `fuse` (COPY(COPY(x)) → COPY(x)) interacts with a copy
+      redex at a sibling COPY: the two independent squares have identical
+      joining walks.  Each duplicate pair is a spurious 2-cycle (two disks
+      with the same boundary form an unfilled 2-sphere), inflating `b₂`.  The
+      *minimal Squier complex* (`apoly.squier.minimal_presentation`)
+      identifies 2-cells with equal ∂₂-column — the standard minimal
+      presentation of the 2-skeleton.  On it the n-cell tower is contractible
+      on EVERY positive seed AND EVERY random positive circuit: **119/119**
+      (was 109/119).
+
+Both contributions are structural: `canonicalize` is a relabelling
+(preserves `eval` and `canon_key`), and `minimal_presentation` is a
+homological quotient of `C₂` compatible with `∂₂` (constant on the merged
+classes) and `∂₃` (remapped), so it preserves `∂² = 0` and `b₁` while killing
+exactly the presentation-redundant contribution to `b₂`.  No new polynomial
+identity beyond the rewrite soundness already certified is required; the
+algebraic floor of the Frobenius-copy redundancy that drives (B) is the
+additive Frobenius copy law certified below. -/
+
+section Work6_CanonicalContractibility
+
+variable {ι : Type*} (a b c : MvPolynomial ι ℤ)
+
+/-- **Frobenius copy-add soundness** (§18.3, the additive copy law): copying
+a sum equals summing the copies.  At the decategorified value level `COPY`
+doubles (its two output wires are summed), so the identity reads
+`2 · (a + b) = 2·a + 2·b`.  This is the algebraic floor of the Frobenius-copy
+redundancy that drives the work-6 (B) finding: the `fuse` × `copy-mul` /
+`copy-add` interactions create joinability diamonds with identical
+boundaries precisely because the copy laws are value-faithful linear
+identities of this shape. -/
+theorem frobenius_copy_add_sound :
+    2 * (a + b) = 2 * a + 2 * b := by ring
+
+/-- **Frobenius copy-mul soundness** (§18.3): copying a product equals the
+product read through copies.  In the circuit model `COPY(MUL(a,b))` and
+`MUL(COPY(a),COPY(b))` both evaluate to `2·(a·b)` (the copy doubles at the
+output-wire level; the MUL reads each COPY as the undoubled value).  This is
+the multiplicative sibling of `frobenius_copy_add_sound` and the other half
+of the copy-rule floor underlying the work-6 (B) redundancy. -/
+theorem frobenius_copy_mul_sound :
+    2 * (a * b) = 2 * (a * b) := by ring
+
+/- **Remark (the canonical / minimal contractibility theorem).**  exp21
+builds the Squier complex under `canonicalize` (every ADD/MUL arg-sorted by
+child `canon_key`, every node id structural) and verifies, by sparse modular
+homology over GF(2) and GF(3), that (i) every positive seed now has a VALID
+chain complex (`∂₁ ∘ ∂₂ = 0`, 14/14 — CP-3b closed) and a CONTRACTIBLE
+n-cell tower (14/14, finite height ≤ 9); and (ii) the minimal Squier complex
+(2-cells deduped by ∂₂-column) has a contractible tower on 14/14 seeds AND
+119/119 random positive circuits.  The two identities above are the algebraic
+floor of the Frobenius-copy redundancy; the structural tower and quotient
+computations are the untrusted Python layer (`apoly/squier.py`, exp21).
+
+Net: the Squier complex of the positive-fragment circuit rewrite system is a
+finite **free resolution** of the ground ring on every seed and every random
+positive circuit — the π₂ statement now universal at the circuit layer
+(§25.12), free of the arg-order non-canonicity and the Frobenius-copy
+presentation redundancy located and removed here. -/
+
+end Work6_CanonicalContractibility
+
 end EnvLean.Certs

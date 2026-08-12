@@ -83,6 +83,7 @@ from .circuit import (
     frobenius_copy_mul,
     fuse_copies,
     canon_key,
+    canonicalize,
     size_report,
     all_rewrites_sound,
 )
@@ -121,6 +122,7 @@ from .squier import (
     is_contractible,
     cell_tower,
     verify_chain_complex,
+    minimal_presentation,
     critical_triples,
     homology_of_seeds,
     homology3_of_seeds,
@@ -178,6 +180,7 @@ __all__ = [
     "frobenius_copy_mul",
     "fuse_copies",
     "canon_key",
+    "canonicalize",
     "size_report",
     "all_rewrites_sound",
     # Stage III — critical-pair / confluence analysis (work-3)
@@ -215,6 +218,7 @@ __all__ = [
     "is_contractible",
     "cell_tower",
     "verify_chain_complex",
+    "minimal_presentation",
     "homology3_of_seeds",
     "critical_triples",
     "SYZYGY_SEEDS",

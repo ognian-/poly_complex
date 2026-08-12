@@ -162,6 +162,21 @@ from .morse import (
     active_faces,
     morse_homology,
 )
+from .incidence import (
+    IncPlane,
+    realize_incidence,
+    eval_incidence,
+    distributivity_incidence_theorem,
+    bracket as incidence_bracket,
+    grassmann_plucker,
+    incidence_constraint_add,
+    incidence_equivalent,
+    circuits_affine,
+    circuits_linear,
+    circuit_triangulations,
+    arithmetic_defect,
+    orlik_solomon,
+)
 from .cat import (
     CatPhi,
     CatLabel,
@@ -342,4 +357,18 @@ __all__ = [
     "betti_table",
     "total_degree_specialization",
     "distinguishes_equal_phi",
+    # point-incidence geometry (theory §15, Stage IV; audit step 3, work-9)
+    "IncPlane",
+    "realize_incidence",
+    "eval_incidence",
+    "distributivity_incidence_theorem",
+    "incidence_bracket",
+    "grassmann_plucker",
+    "incidence_constraint_add",
+    "incidence_equivalent",
+    "circuits_affine",
+    "circuits_linear",
+    "circuit_triangulations",
+    "arithmetic_defect",
+    "orlik_solomon",
 ]

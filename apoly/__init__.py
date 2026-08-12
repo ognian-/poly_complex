@@ -76,6 +76,10 @@ from .construct import (
 from .circuit import (
     Circuit,
     Node,
+    Var,
+    Const,
+    Op,
+    remap_refs,
     var,
     const,
     add,
@@ -265,6 +269,10 @@ __all__ = [
     # Stage III — circuit layer
     "Circuit",
     "Node",
+    "Var",
+    "Const",
+    "Op",
+    "remap_refs",
     "var",
     "const",
     "add",

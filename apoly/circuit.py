@@ -34,6 +34,10 @@ import sympy as sp
 __all__ = [
     "Circuit",
     "Node",
+    "Var",
+    "Const",
+    "Op",
+    "remap_refs",
     "var",
     "const",
     "add",
@@ -62,17 +66,77 @@ __all__ = [
 
 
 # ---- node representation -------------------------------------------------
+#
+# audit-1.md §4.4 / §7(2): the recurring payload/reference hazard.  The old
+# ``Node`` was an untyped ``dataclass`` whose ``args`` tuple held EITHER a
+# payload (a var-name string / a const int) OR a tuple of node-id references,
+# distinguished only by the ``op`` string.  Every direct-assignment code path
+# was a chance to conflate them — and it bit five times (work-1 §2, work-2
+# §1.1, work-3 §2, work-5 §2.3, plus the work-8 carrier gradient-path
+# analogue), each time under scaling pressure.
+#
+# The fix is structural: payload and id-references now live on DIFFERENT
+# *types*.  ``Var`` and ``Const`` carry only a payload and have NO id field
+# at all (accessing ``.args`` on one is an ``AttributeError``); only ``Op``
+# carries id-references (``.args``).  Id-rewiring is centralized in ONE
+# function (:func:`remap_refs`) that pattern-matches on ``Op`` and is a
+# no-op on ``Var``/``Const`` — so there is no code path that can rewrite a
+# payload as an id, because the payload is not in a field ``remap_refs``
+# reads.  The conflation is now a type error, not a silent bug.
+
 
 @dataclass(frozen=True)
-class Node:
-    """One circuit node.
+class Var:
+    """A variable leaf.  ``name`` is a payload; this node has NO id-references."""
+    name: str
 
-    ``op`` is one of {'var','const','add','mul','neg','copy','delete'}.
-    ``args`` is ``('name',)`` for var, ``(int,)`` for const, and a tuple of
-    input node ids for add/mul/neg/copy/delete.
-    """
+    @property
+    def op(self) -> str:
+        return "var"
+
+
+@dataclass(frozen=True)
+class Const:
+    """An integer constant leaf.  ``value`` is a payload; NO id-references."""
+    value: int
+
+    @property
+    def op(self) -> str:
+        return "const"
+
+
+@dataclass(frozen=True)
+class Op:
+    """An operation node.  ``op`` is one of {add,mul,neg,copy,delete};
+    ``args`` is a tuple of input node-id references (and NOTHING else)."""
     op: str
-    args: tuple = ()
+    args: tuple[int, ...] = ()
+
+
+# The circuit-node variant type.  ``Var``/``Const`` are payload-only (no
+# id-references); ``Op`` is the only variant carrying id-references.  Kept as
+# an alias so downstream type hints and ``isinstance(n, (Var, Const, Op))``
+# checks read naturally; the old untyped ``Node(op, args)`` constructor is
+# GONE — use ``Var`` / ``Const`` / ``Op`` directly.
+Node = Var | Const | Op
+
+
+def remap_refs(node: Node, mapping: dict[int, int]) -> Node:
+    """Rewrite the id-reference ``.args`` of an ``Op`` node via ``mapping``;
+    pass ``Var``/``Const`` through UNTOUCHED (they have no id-references).
+
+    This is the SINGLE function in the circuit layer that touches node-id
+    references.  Because ``Var.name`` and ``Const.value`` are not in a field
+    this function reads, conflating an id with a payload is *impossible* here
+    — the structural retirement of the audit-1.md §4.4 hazard.  Every former
+    ``if node.op in _ID_OPS: <rewire args> else: <passthrough payload>``
+    branch (``_merge``, ``_replace_node``, ``explicit_copies``,
+    ``canonicalize``) is now a call to this function, with no payload branch
+    left to get wrong.
+    """
+    if isinstance(node, Op):
+        return Op(node.op, tuple(mapping.get(a, a) for a in node.args))
+    return node
 
 
 @dataclass
@@ -152,23 +216,20 @@ class Circuit:
         return c
 
 
-# ops whose args tuple is a list of node-id references (not a payload).
-_ID_OPS = frozenset({"add", "mul", "neg", "copy", "delete"})
+# (Removed) ``_ID_OPS = frozenset({...})`` — the payload/reference distinction
+# is now enforced by the type system: only ``Op`` has ``.args``, so there is
+# no set of op-strings to maintain in lock-step with the rewiring code.
 
 
 def _merge(dst: Circuit, src: Circuit) -> dict[int, int]:
     """Copy every node of ``src`` into ``dst`` with fresh ids, relabelling
-    id-args via the (per-src) remap as we go; payload args (var name, const
-    value) are passed through untouched.  Requires src.nodes to be iterable
-    in topological id order (true by construction).  Returns src->dst remap."""
+    id-references via the (per-src) remap; payload leaves (``Var``/``Const``)
+    are copied verbatim by :func:`remap_refs`.  Requires ``src.nodes`` to be
+    iterable in topological id order (true by construction).  Returns the
+    src->dst id remap."""
     remap: dict[int, int] = {}
     for nid in sorted(src.nodes):
-        node = src.nodes[nid]
-        if node.op in _ID_OPS:
-            new_args = tuple(remap[a] for a in node.args)
-        else:
-            new_args = node.args  # payload (var name / const value)
-        fresh = dst.add_node(Node(node.op, new_args))
+        fresh = dst.add_node(remap_refs(src.nodes[nid], remap))
         remap[nid] = fresh
     return remap
 
@@ -178,14 +239,14 @@ def _merge(dst: Circuit, src: Circuit) -> dict[int, int]:
 def var(name: str | sp.Symbol) -> Circuit:
     nm = name.name if isinstance(name, sp.Symbol) else str(name)
     c = Circuit()
-    nid = c.add_node(Node("var", (nm,)))
+    nid = c.add_node(Var(nm))
     c.outputs = [nid]
     return c
 
 
 def const(value: int) -> Circuit:
     c = Circuit()
-    nid = c.add_node(Node("const", (int(value),)))
+    nid = c.add_node(Const(int(value)))
     c.outputs = [nid]
     return c
 
@@ -198,7 +259,7 @@ def _combine(op: str, circs: Sequence[Circuit]) -> Circuit:
     for src in circs:
         remap = _merge(c, src)
         ins.append(remap[src.outputs[0]])
-    head = c.add_node(Node(op, tuple(ins)))
+    head = c.add_node(Op(op, tuple(ins)))
     c.outputs = [head]
     return c
 
@@ -221,7 +282,7 @@ def copy(x: Circuit) -> Circuit:
     (the two wires of Δ)."""
     c = Circuit()
     remap = _merge(c, x)
-    cp = c.add_node(Node("copy", (remap[x.outputs[0]],)))
+    cp = c.add_node(Op("copy", (remap[x.outputs[0]],)))
     c.outputs = [cp, cp]
     return c
 
@@ -229,7 +290,7 @@ def copy(x: Circuit) -> Circuit:
 def delete(x: Circuit) -> Circuit:
     c = Circuit()
     remap = _merge(c, x)
-    d = c.add_node(Node("delete", (remap[x.outputs[0]],)))
+    d = c.add_node(Op("delete", (remap[x.outputs[0]],)))
     c.outputs = []
     c.nodes  # delete node kept in nodes dict even though not in outputs
     return c
@@ -250,9 +311,9 @@ def _eval_node(c: Circuit, nid: int, cache: dict[int, sp.Expr]) -> sp.Expr:
         return cache[nid]
     node = c.nodes[nid]
     if node.op == "var":
-        v = sp.Symbol(node.args[0], integer=True)
+        v = sp.Symbol(node.name, integer=True)
     elif node.op == "const":
-        v = sp.Integer(node.args[0])
+        v = sp.Integer(node.value)
     elif node.op == "add":
         v = sp.Integer(0)
         for a in node.args:
@@ -300,10 +361,11 @@ def explicit_copies(c: Circuit) -> Circuit:
         if len(rlist) <= 1:
             continue
         for reader_id in rlist[1:]:
-            cp_id = c.add_node(Node("copy", (nid,)))
-            rnode = c.nodes[reader_id]
-            new_args = tuple(cp_id if a == nid else a for a in rnode.args)
-            c.nodes[reader_id] = Node(rnode.op, new_args)
+            cp_id = c.add_node(Op("copy", (nid,)))
+            # route the local id-substitution through the centralized
+            # remap_refs: only Op .args are touched; Var/Const readers never
+            # occur (readers() lists only add/mul/neg/copy/delete consumers).
+            c.nodes[reader_id] = remap_refs(c.nodes[reader_id], {nid: cp_id})
     return c
 
 
@@ -320,10 +382,10 @@ def canon_key(c: Circuit) -> tuple:
         if nid in cache:
             return cache[nid]
         node = c.nodes[nid]
-        if node.op == "var":
-            k: tuple = ("var", node.args[0])
-        elif node.op == "const":
-            k = ("const", node.args[0])
+        if isinstance(node, Var):
+            k: tuple = ("var", node.name)
+        elif isinstance(node, Const):
+            k = ("const", node.value)
         elif node.op in ("add", "mul"):
             child_keys = tuple(sorted(key_of(a) for a in node.args))
             k = (node.op, child_keys)
@@ -367,12 +429,14 @@ def canonicalize(c: Circuit) -> Circuit:
         if nid in kcache:
             return kcache[nid]
         node = c.nodes[nid]
-        if node.op in ("add", "mul"):
+        if isinstance(node, Var):
+            k = ("var", (node.name,))
+        elif isinstance(node, Const):
+            k = ("const", (node.value,))
+        elif node.op in ("add", "mul"):
             k = (node.op, tuple(sorted(key(a) for a in node.args)))
-        elif node.op in ("neg", "copy", "delete"):
+        else:  # neg / copy / delete
             k = (node.op, key(node.args[0]))
-        else:
-            k = (node.op, node.args)
         kcache[nid] = k
         return k
 
@@ -383,19 +447,25 @@ def canonicalize(c: Circuit) -> Circuit:
         if nid in remap:
             return remap[nid]
         node = c.nodes[nid]
+        if isinstance(node, Var):
+            fresh = out.add_node(Var(node.name))
+            remap[nid] = fresh
+            return fresh
+        if isinstance(node, Const):
+            fresh = out.add_node(Const(node.value))
+            remap[nid] = fresh
+            return fresh
+        # Op: sort children by their canonical key so slot indices become
+        # structural (independent of construction order).  Stable sort keeps
+        # identical-key children in input order, but identical-key subtrees
+        # canonicalize identically (induction on key), so the resulting node
+        # dict is a function of canon_key alone.
         if node.op in ("add", "mul"):
-            # sort children by their canonical key so slot indices become
-            # structural (independent of construction order).  Stable sort
-            # keeps identical-key children in input order, but identical-key
-            # subtrees canonicalize identically (induction on key), so the
-            # resulting node dict is a function of canon_key alone.
             children = sorted(node.args, key=key)
             new_args = tuple(build(ch) for ch in children)
-        elif node.op in ("neg", "copy", "delete"):
+        else:  # neg / copy / delete
             new_args = (build(node.args[0]),)
-        else:
-            new_args = node.args   # payload (var name / const value)
-        fresh = out.add_node(Node(node.op, new_args))
+        fresh = out.add_node(Op(node.op, new_args))
         remap[nid] = fresh
         return fresh
 
@@ -490,20 +560,19 @@ def from_polynomial(p: sp.Expr) -> Circuit:
 def _replace_node(c: Circuit, nid: int, with_id: int) -> Circuit:
     """Rewire: every reference to ``nid`` becomes ``with_id``; drop ``nid``.
 
-    Only the *id-reference* args of add/mul/neg/copy/delete nodes are rewired;
-    the payload args of var (name) and const (integer value) are passed through
-    untouched.  Conflating the two corrupts e.g. ``const(1)`` when ``nid == 1``
-    (the value 1 would be silently rewritten to ``with_id``) — the payload /
-    reference distinction work-2 §1.1 flagged, here enforced via ``_ID_OPS``."""
+    Only the id-reference ``.args`` of ``Op`` nodes are rewired, via the
+    centralized :func:`remap_refs`; ``Var``/``Const`` payloads are structurally
+    never touched (they have no ``.args``).  This retires the audit-1.md §4.4
+    conflation that bit when ``nid == 1`` silently rewrote a ``const(1)``
+    payload value into an id — that code path no longer exists, because a
+    payload value lives in ``Const.value``, a field ``remap_refs`` does not
+    read."""
+    mapping = {nid: with_id}
     out = Circuit(outputs=list(c.outputs))
     for k, node in c.nodes.items():
         if k == nid:
             continue
-        if node.op in _ID_OPS:
-            new_args = tuple(with_id if a == nid else a for a in node.args)
-        else:
-            new_args = node.args  # payload (const value / var name), not an id
-        out.nodes[k] = Node(node.op, new_args)
+        out.nodes[k] = remap_refs(node, mapping)
     out.outputs = [with_id if o == nid else o for o in out.outputs]
     # advance the counter past directly-assigned nodes (see prune()).
     start = (max(out.nodes) + 1) if out.nodes else 0
@@ -530,9 +599,9 @@ def expand_once(c: Circuit) -> Circuit | None:
                 rest = tuple(x for j, x in enumerate(node.args) if j != i)
                 new_muls = []
                 for t in inner.args:
-                    mid = c.add_node(Node("mul", rest + (t,)))
+                    mid = c.add_node(Op("mul", rest + (t,)))
                     new_muls.append(mid)
-                add_id = c.add_node(Node("add", tuple(new_muls)))
+                add_id = c.add_node(Op("add", tuple(new_muls)))
                 return _replace_node(c, nid, add_id)
     return None
 
@@ -559,26 +628,28 @@ def apply_unit_laws(c: Circuit) -> Circuit:
                 continue
             if node.op == "mul":
                 new_args = [a for a in node.args
-                            if not (c.nodes[a].op == "const" and c.nodes[a].args[0] == 1)]
+                            if not (isinstance(c.nodes[a], Const)
+                                    and c.nodes[a].value == 1)]
                 if len(new_args) != len(node.args):
                     if not new_args:
-                        c.nodes[nid] = Node("const", (1,))
+                        c.nodes[nid] = Const(1)
                     elif len(new_args) == 1:
                         c = _replace_node(c, nid, new_args[0])
                     else:
-                        c.nodes[nid] = Node("mul", tuple(new_args))
+                        c.nodes[nid] = Op("mul", tuple(new_args))
                     changed = True
                     break
             elif node.op == "add":
                 new_args = [a for a in node.args
-                            if not (c.nodes[a].op == "const" and c.nodes[a].args[0] == 0)]
+                            if not (isinstance(c.nodes[a], Const)
+                                    and c.nodes[a].value == 0)]
                 if len(new_args) != len(node.args):
                     if not new_args:
-                        c.nodes[nid] = Node("const", (0,))
+                        c.nodes[nid] = Const(0)
                     elif len(new_args) == 1:
                         c = _replace_node(c, nid, new_args[0])
                     else:
-                        c.nodes[nid] = Node("add", tuple(new_args))
+                        c.nodes[nid] = Op("add", tuple(new_args))
                     changed = True
                     break
     return c.prune()
@@ -595,9 +666,9 @@ def apply_annihilation(c: Circuit) -> Circuit:
                 continue
             node = c.nodes[nid]
             if node.op == "mul" and any(
-                    c.nodes[a].op == "const" and c.nodes[a].args[0] == 0
+                    isinstance(c.nodes[a], Const) and c.nodes[a].value == 0
                     for a in node.args):
-                c.nodes[nid] = Node("const", (0,))
+                c.nodes[nid] = Const(0)
                 changed = True
                 break
     return c.prune()
@@ -619,7 +690,7 @@ def apply_neg_cancellation(c: Circuit) -> Circuit:
                 pair = ((n1.op == "neg" and n1.args[0] == a2) or
                         (n2.op == "neg" and n2.args[0] == a1))
                 if pair:
-                    c.nodes[nid] = Node("const", (0,))
+                    c.nodes[nid] = Const(0)
                     changed = True
                     break
     return c.prune()
@@ -638,9 +709,9 @@ def frobenius_copy_add(c: Circuit) -> Circuit:
             if inner.op == "add":
                 new_copies = []
                 for t in inner.args:
-                    cid = c.add_node(Node("copy", (t,)))
+                    cid = c.add_node(Op("copy", (t,)))
                     new_copies.append(cid)
-                add_id = c.add_node(Node("add", tuple(new_copies)))
+                add_id = c.add_node(Op("add", tuple(new_copies)))
                 return _replace_node(c, nid, add_id).prune()
     return c
 
@@ -658,9 +729,9 @@ def frobenius_copy_mul(c: Circuit) -> Circuit:
             if inner.op == "mul":
                 new_copies = []
                 for t in inner.args:
-                    cid = c.add_node(Node("copy", (t,)))
+                    cid = c.add_node(Op("copy", (t,)))
                     new_copies.append(cid)
-                mul_id = c.add_node(Node("mul", tuple(new_copies)))
+                mul_id = c.add_node(Op("mul", tuple(new_copies)))
                 return _replace_node(c, nid, mul_id).prune()
     return c
 
@@ -675,7 +746,7 @@ def fuse_copies(c: Circuit) -> Circuit:
         if node.op == "copy":
             inner = c.nodes[node.args[0]]
             if inner.op == "copy":
-                c.nodes[nid] = Node("copy", (inner.args[0],))
+                c.nodes[nid] = Op("copy", (inner.args[0],))
                 return c
     return c
 

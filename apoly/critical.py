@@ -68,7 +68,8 @@ from typing import Callable
 import sympy as sp
 
 from .circuit import (
-    Circuit, Node, canon_key, eval_circuit, _replace_node,
+    Circuit, Node, Var, Const, Op, remap_refs,
+    canon_key, eval_circuit, _replace_node,
 )
 
 
@@ -81,10 +82,10 @@ def canon_key_of_subtree(c: Circuit, nid: int) -> tuple:
         if i in cache:
             return cache[i]
         node = c.nodes[i]
-        if node.op == "var":
-            k: tuple = ("var", node.args[0])
-        elif node.op == "const":
-            k = ("const", node.args[0])
+        if isinstance(node, Var):
+            k: tuple = ("var", node.name)
+        elif isinstance(node, Const):
+            k = ("const", node.value)
         elif node.op in ("add", "mul"):
             k = (node.op, tuple(sorted(key_of(a) for a in node.args)))
         elif node.op in ("neg", "copy", "delete"):
@@ -171,7 +172,7 @@ COMPLETION_RULES = frozenset({
 
 def _is_const(c: Circuit, nid: int, value: int) -> bool:
     n = c.nodes[nid]
-    return n.op == "const" and n.args[0] == value
+    return isinstance(n, Const) and n.value == value
 
 
 def find_redexes(c: Circuit, completion: bool = False) -> list[Redex]:
@@ -303,20 +304,20 @@ def apply_redex(c: Circuit, redex: Redex) -> Circuit:
         add_child = c.nodes[node.args[i]]
         terms = add_child.args
         rest = tuple(x for j, x in enumerate(node.args) if j != i)
-        new_muls = [c.add_node(Node("mul", rest + (t,))) for t in terms]
-        add_id = c.add_node(Node("add", tuple(new_muls)))
+        new_muls = [c.add_node(Op("mul", rest + (t,))) for t in terms]
+        add_id = c.add_node(Op("add", tuple(new_muls)))
         return _replace_node(c, nid, add_id).prune()
 
     if rule == "copy-add":
         inner = c.nodes[node.args[0]]  # ADD
-        new_copies = [c.add_node(Node("copy", (t,))) for t in inner.args]
-        add_id = c.add_node(Node("add", tuple(new_copies)))
+        new_copies = [c.add_node(Op("copy", (t,))) for t in inner.args]
+        add_id = c.add_node(Op("add", tuple(new_copies)))
         return _replace_node(c, nid, add_id).prune()
 
     if rule == "copy-mul":
         inner = c.nodes[node.args[0]]  # MUL
-        new_copies = [c.add_node(Node("copy", (t,))) for t in inner.args]
-        mul_id = c.add_node(Node("mul", tuple(new_copies)))
+        new_copies = [c.add_node(Op("copy", (t,))) for t in inner.args]
+        mul_id = c.add_node(Op("mul", tuple(new_copies)))
         return _replace_node(c, nid, mul_id).prune()
 
     if rule == "fuse":
@@ -324,7 +325,7 @@ def apply_redex(c: Circuit, redex: Redex) -> Circuit:
         return _replace_node(c, nid, inner.args[0]).prune()
 
     if rule == "annihil":
-        zero = c.add_node(Node("const", (0,)))
+        zero = c.add_node(Const(0))
         return _replace_node(c, nid, zero).prune()
 
     if rule == "unit-mul":
@@ -376,8 +377,8 @@ def apply_redex(c: Circuit, redex: Redex) -> Circuit:
 
     if rule == "neg-factor":
         # NEG(x) -> MUL(CONST(-1), x)
-        mone = c.add_node(Node("const", (-1,)))
-        mul_id = c.add_node(Node("mul", (mone, node.args[0])))
+        mone = c.add_node(Const(-1))
+        mul_id = c.add_node(Op("mul", (mone, node.args[0])))
         return _replace_node(c, nid, mul_id).prune()
 
     if rule == "copy-const":
@@ -385,20 +386,20 @@ def apply_redex(c: Circuit, redex: Redex) -> Circuit:
         return _replace_node(c, nid, node.args[0]).prune()
 
     if rule == "const-fold-mul":
-        consts = [a for a in node.args if c.nodes[a].op == "const"]
+        consts = [a for a in node.args if isinstance(c.nodes[a], Const)]
         prod = 1
         for a in consts:
-            prod *= c.nodes[a].args[0]
-        keep = tuple(a for a in node.args if c.nodes[a].op != "const")
-        folded = c.add_node(Node("const", (prod,)))
+            prod *= c.nodes[a].value
+        keep = tuple(a for a in node.args if not isinstance(c.nodes[a], Const))
+        folded = c.add_node(Const(prod))
         new_args = keep + (folded,) if keep else (folded,)
         return _set_args(c, nid, "mul", new_args)
 
     if rule == "const-fold-add":
-        consts = [a for a in node.args if c.nodes[a].op == "const"]
-        s = sum(c.nodes[a].args[0] for a in consts)
-        keep = tuple(a for a in node.args if c.nodes[a].op != "const")
-        folded = c.add_node(Node("const", (s,)))
+        consts = [a for a in node.args if isinstance(c.nodes[a], Const)]
+        s = sum(c.nodes[a].value for a in consts)
+        keep = tuple(a for a in node.args if not isinstance(c.nodes[a], Const))
+        folded = c.add_node(Const(s))
         new_args = keep + (folded,) if keep else (folded,)
         return _set_args(c, nid, "add", new_args)
 
@@ -413,12 +414,12 @@ def _set_args(c: Circuit, nid: int, op: str, new_args: tuple) -> Circuit:
     add/mul, replace with the unit (0 for add, 1 for mul); if it becomes
     1-arity, splice to its single argument.  Sound."""
     if not new_args:
-        unit = c.add_node(Node("const", (0 if op == "add" else 1,)))
+        unit = c.add_node(Const(0 if op == "add" else 1))
         return _replace_node(c, nid, unit).prune()
     if len(new_args) == 1:
         return _replace_node(c, nid, new_args[0]).prune()
     c = c.copy()
-    c.nodes[nid] = Node(op, new_args)
+    c.nodes[nid] = Op(op, new_args)
     return c.prune()
 
 
@@ -439,8 +440,8 @@ def _atom_view(c: Circuit, nid: int
     is not collectable at this level (ADD, or MUL containing a nested
     ADD/MUL — those need flatten/dist first)."""
     node = c.nodes[nid]
-    if node.op == "const":
-        return (node.args[0], (), [])
+    if isinstance(node, Const):
+        return (node.value, (), [])
     if node.op in ("var", "copy", "neg"):
         # singleton tuple, matching the mul convention so a bare atom X and a
         # 1·X / (-1)·X MUL share the same core_key and cancel under collect.
@@ -450,8 +451,8 @@ def _atom_view(c: Circuit, nid: int
         atoms: list[int] = []
         for a in node.args:
             an = c.nodes[a]
-            if an.op == "const":
-                coeff *= an.args[0]
+            if isinstance(an, Const):
+                coeff *= an.value
             elif an.op in ("var", "copy", "neg"):
                 atoms.append(a)
             else:
@@ -508,13 +509,13 @@ def _collect_at(c: Circuit, add_nid: int) -> Circuit:
             continue  # the group cancels — drop it
         atoms = template[core_key]
         if not atoms:
-            new_children.append(c.add_node(Node("const", (coeff,))))
+            new_children.append(c.add_node(Const(coeff)))
         elif len(atoms) == 1 and coeff == 1:
             new_children.append(atoms[0])  # bare atom, no const wrapper needed
         else:
-            cc = c.add_node(Node("const", (coeff,)))
+            cc = c.add_node(Const(coeff))
             new_children.append(
-                c.add_node(Node("mul", tuple([cc] + list(atoms)))))
+                c.add_node(Op("mul", tuple([cc] + list(atoms)))))
     new_children.extend(nonmono)
     return _set_args(c, add_nid, "add", tuple(new_children))
 

@@ -27,7 +27,7 @@ from apoly.circuit import (
     explicit_copies, fully_expand, expand_once,
     apply_unit_laws, apply_annihilation, apply_neg_cancellation,
     frobenius_copy_add, frobenius_copy_mul, fuse_copies,
-    all_rewrites_sound, Circuit, Node,
+    all_rewrites_sound, Circuit, Var, Op,
 )
 
 A, B, C = var("a"), var("b"), var("c")
@@ -65,12 +65,12 @@ def main():
     print("  " + "-" * 64)
     # build a DAG that genuinely SHARES the variable a between two muls
     shared = Circuit()
-    a_id = shared.add_node(Node("var", ("a",)))
-    b_id = shared.add_node(Node("var", ("b",)))
-    c_id = shared.add_node(Node("var", ("c",)))
-    m1 = shared.add_node(Node("mul", (a_id, b_id)))
-    m2 = shared.add_node(Node("mul", (a_id, c_id)))   # shares a_id
-    out = shared.add_node(Node("add", (m1, m2)))
+    a_id = shared.add_node(Var("a"))
+    b_id = shared.add_node(Var("b"))
+    c_id = shared.add_node(Var("c"))
+    m1 = shared.add_node(Op("mul", (a_id, b_id)))
+    m2 = shared.add_node(Op("mul", (a_id, c_id)))   # shares a_id
+    out = shared.add_node(Op("add", (m1, m2)))
     shared.outputs = [out]
     print(f"  hand-built a*b+a*c with shared 'a': "
           f"n_var={size_report(shared)['n_var']}, "

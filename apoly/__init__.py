@@ -380,6 +380,10 @@ from .completeness import (
     are_label_iso,
     explore_ball_graph,
     BallGraph,
+    # fast canonical form via nauty (work-33)
+    build_colored_bipartite,
+    canonical_key_fast,
+    are_label_iso_fast,
     phi_fibers,
     components,
     fiber_component_report,
@@ -698,6 +702,10 @@ __all__ = [
     "apply_move",
     "canonical_key",
     "are_label_iso",
+    # fast canonical form via nauty (work-33)
+    "build_colored_bipartite",
+    "canonical_key_fast",
+    "are_label_iso_fast",
     "explore_ball_graph",
     "BallGraph",
     "phi_fibers",

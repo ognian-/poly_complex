@@ -88,6 +88,10 @@ __all__ = [
     # canonical form / iso
     "canonical_key",
     "are_label_iso",
+    # fast canonical form via nauty (work-33)
+    "build_colored_bipartite",
+    "canonical_key_fast",
+    "are_label_iso_fast",
     # graph exploration
     "explore_ball_graph",
     "BallGraph",
@@ -246,6 +250,120 @@ def are_label_iso(B1: TetBall, B2: TetBall) -> bool:
 
 
 # ----------------------------------------------------------------------
+# Fast canonical form via nauty (work-33; the direct sequel to work-32)
+# ----------------------------------------------------------------------
+#
+# :func:`canonical_key` is a *complete* invariant under label-preserving iso,
+# but its cost is ``prod_i |class_i|!`` permutations — factorial in the size of
+# each same-label vertex class.  work-32 showed this is the single bottleneck
+# blocking (a) measuring the core-connection constant ``C(Phi)`` beyond
+# ``Phi = 8`` (the ``Phi = 10`` fixed point has 7 all-1 vertices => 5040
+# perms/node), (b) the symbol-alphabet extension, and (c) exhaustive
+# enumeration past budget 7.
+#
+# The fix is to replace the factorial brute force with a graph-canonical-
+# labelling algorithm (nauty, via Sage's ``Graph.canonical_label``).  The
+# reduction is the standard one: a labelled simplicial complex is encoded as a
+# COLOURED BIPARTITE INCIDENCE GRAPH —
+#
+#   * one graph-node per complex vertex, coloured by its label;
+#   * one graph-node per tetrahedron, coloured with a distinguished "tet"
+#     colour;
+#   * an edge ``v -- t`` iff vertex ``v`` lies in tetrahedron ``t`` —
+#
+# and a label-preserving complex isomorphism is EXACTLY a colour-preserving
+# graph isomorphism of this bipartite graph.  Nauty computes a canonical form
+# of a coloured graph in roughly polynomial time (individualisation-refinement),
+# removing the factorial.
+#
+# :func:`canonical_key_fast` is a drop-in replacement for :func:`canonical_key`:
+# a complete invariant with the same equality relation, verified to induce the
+# IDENTICAL equivalence relation on the whole budget-6/8 graph (exp48 §C).
+#
+# This is a computational tool, not a theorem: it does not by itself resolve
+# the open math (does ``C(Phi)`` stay bounded?).  But it removes the
+# computational obstruction work-32 characterized, so that question becomes
+# MEASURABLE (exp48 §E).  The construction is in :mod:`apoly.completeness`
+# because it is the canonical form the move graph quotients by.
+
+
+def build_colored_bipartite(B: TetBall):
+    """Encode ``B`` as a coloured bipartite (vertex | tetrahedron) graph.
+
+    Returns ``(G, partition, vids, vidx, lcolor, tet_color)`` where
+
+      * ``G``           a :class:`sage.graphs.graph.Graph`;
+      * ``partition``   list of colour classes (a list of graph-node id lists),
+                        one per distinct label then one for the tet-nodes —
+                        the initial colouring ``canonical_label`` respects;
+      * ``vids``        ``sorted(B.labels)`` (complex vertex ids in graph order);
+      * ``vidx``        ``{complex vertex id -> graph node index 0..V-1}``;
+      * ``lcolor``      ``{label -> colour index}`` (constants before variables,
+                        via :func:`apoly.core.lab_sort_key`);
+      * ``tet_color``   the colour index of the tetrahedron nodes.
+
+    A label-preserving isomorphism of TetBalls is exactly a colour-preserving
+    isomorphism of this bipartite graph (vertex-nodes map to vertex-nodes of
+    the same label colour, tet-nodes to tet-nodes, incidence preserved).
+    """
+    from sage.graphs.graph import Graph
+    distinct = sorted(set(B.labels.values()), key=_lbl_tok)
+    lcolor = {l: i for i, l in enumerate(distinct)}
+    tet_color = len(distinct)            # one more colour, distinct from labels
+    vids = sorted(B.labels)
+    vidx = {v: i for i, v in enumerate(vids)}
+    V = len(vids)
+    T = len(B.tets)
+    G = Graph()
+    G.add_edges((vidx[v], V + ti) for ti, tet in enumerate(B.tets) for v in tet)
+    # colour classes: one per label (over the vertex-nodes), then the tet-nodes
+    partition = [[] for _ in range(tet_color + 1)]
+    for i, v in enumerate(vids):
+        partition[lcolor[B.labels[v]]].append(i)
+    for ti in range(T):
+        partition[tet_color].append(V + ti)
+    return G, partition, vids, vidx, lcolor, tet_color
+
+
+def canonical_key_fast(B: TetBall) -> tuple:
+    """Complete invariant of ``B`` under label-preserving isomorphism — the
+    nauty-backed replacement for :func:`canonical_key`.
+
+    Two TetBalls are label-preserving-isomorphic iff their fast keys are equal.
+    Computed by canonical-labelling the coloured bipartite incidence graph of
+    ``B`` (:func:`build_colored_bipartite`) and serialising the canonical
+    coloured structure: the sorted list of ``(canonical vertex-id, label-colour)``
+    pairs plus the sorted list of canonical tetrahedra (each a sorted 4-tuple of
+    canonical vertex-ids).  This pair rebuilds the canonical coloured bipartite
+    graph uniquely, hence is a complete invariant.
+
+    Cost is nauty's (roughly polynomial) individualisation-refinement on a
+    graph of ``V + T`` nodes, INDEPENDENT of the label-class sizes — so it does
+    not pay the ``prod_i |class_i|!`` of :func:`canonical_key`.  On the
+    ``Phi = 10`` all-1 fixed point (5040 perms for the brute-force key) it is
+    ~100x faster (exp48 §D).
+    """
+    G, partition, vids, vidx, lcolor, _tet_color = build_colored_bipartite(B)
+    _canon, cert = G.canonical_label(partition=partition, certificate=True)
+    V = len(vids)
+    # canonical coloured incidence structure.  We record the ACTUAL LABEL of
+    # each canonical vertex-id (not the local colour index — that is
+    # per-complex and would merge e.g. T(1,1,1,1) with T(0,0,0,0), which are
+    # both "4 vertex-nodes of colour 0" locally but carry different labels).
+    # Sorting by ``cert[i]`` (a bijection onto the canonical ids) is total.
+    canon_vlabels = tuple(sorted(
+        (cert[i], B.labels[vids[i]]) for i in range(V)))
+    canon_tets = tuple(sorted(
+        tuple(sorted(cert[vidx[v]] for v in tet)) for tet in B.tets))
+    return (canon_vlabels, canon_tets)
+
+
+def are_label_iso_fast(B1: TetBall, B2: TetBall) -> bool:
+    """``True`` iff ``B1`` and ``B2`` are label-preserving isomorphic (fast)."""
+    return canonical_key_fast(B1) == canonical_key_fast(B2)
+
+
+# ----------------------------------------------------------------------
 # Graph exploration
 # ----------------------------------------------------------------------
 
@@ -291,7 +409,9 @@ def explore_ball_graph(seed: TetBall, alphabet: Sequence, *,
                        max_verts: int, max_tets: int,
                        max_nodes: int = 2000,
                        verify_ball: bool = True,
-                       interior_label: int = INTERIOR_LABEL) -> BallGraph:
+                       interior_label: int = INTERIOR_LABEL,
+                       key_fn: Callable[[TetBall], object] = canonical_key
+                       ) -> BallGraph:
     """BFS over the ball-preserving move graph from ``seed``.
 
     Stops when ``max_nodes`` distinct canonical nodes have been found, or the
@@ -299,11 +419,16 @@ def explore_ball_graph(seed: TetBall, alphabet: Sequence, *,
     Each newly discovered node is cross-checked to be a 3-ball
     (``verify_ball``); an implementation bug that produced a non-ball would
     raise here.
+
+    ``key_fn`` is the canonical-form routine used to quotient nodes (default
+    :func:`canonical_key`, the brute-force complete invariant).  Pass
+    :func:`canonical_key_fast` for the nauty-backed variant — essential once
+    same-label vertex classes grow past ~6 (work-33 / exp48 §D–§E).
     """
     g = BallGraph(alphabet=tuple(alphabet), max_verts=max_verts,
                   max_tets=max_tets)
     g.nodes, g.dist, g.edges, g.adj, g.phi = {}, {}, [], defaultdict(list), {}
-    seed_key = canonical_key(seed)
+    seed_key = key_fn(seed)
     g.seed_key = seed_key
     g.nodes[seed_key] = seed
     g.dist[seed_key] = 0
@@ -323,7 +448,7 @@ def explore_ball_graph(seed: TetBall, alphabet: Sequence, *,
                 continue
             if B2.num_verts() > max_verts:
                 continue
-            k2 = canonical_key(B2)
+            k2 = key_fn(B2)
             # record the (directed) edge + defect
             if mv.is_interior():
                 defect = sp.Integer(0)
@@ -688,13 +813,19 @@ def fixed_point(B: TetBall, *, max_steps: int = 500) -> TetBall:
     return fp
 
 
-def fixed_point_key(B: TetBall, *, max_steps: int = 500):
-    """``canonical_key(fixed_point(B))`` -- the complete collapse-core invariant.
+def fixed_point_key(B: TetBall, *, max_steps: int = 500,
+                        key_fn: Callable[[TetBall], object] = canonical_key):
+    """``key_fn(fixed_point(B))`` -- the complete collapse-core invariant.
 
     Two balls ``K, L`` with the same fixed-point key share a collapse-core and
     connect by the clean same-core linear bound ``max(|K|, |L|)`` (work-32 §D):
-    each reduces to the common core, and the core-connection piece vanishes."""
-    return canonical_key(fixed_point(B, max_steps=max_steps))
+    each reduces to the common core, and the core-connection piece vanishes.
+
+    ``key_fn`` defaults to :func:`canonical_key`; pass
+    :func:`canonical_key_fast` once same-label vertex classes grow past ~6
+    (work-33).  When measuring a graph built with the fast key, pass the same
+    ``key_fn`` so the fixed-point keys land in ``g.nodes``."""
+    return key_fn(fixed_point(B, max_steps=max_steps))
 
 
 def share_core(K: TetBall, L: TetBall) -> bool:
@@ -704,32 +835,64 @@ def share_core(K: TetBall, L: TetBall) -> bool:
     return fixed_point_key(K) == fixed_point_key(L)
 
 
-def core_connection_bound(g: BallGraph) -> dict:
+def core_connection_bound(g: BallGraph, *,
+                          key_fn: Callable[[TetBall], object] = canonical_key
+                          ) -> dict:
     """The fixed-point connection constant ``C`` for graph ``g``.
 
     Computes, over ALL pairs of distinct fixed points reachable in ``g``
     (across every ``Phi``-fiber), the maximum (shortest-path) intermediate
     tetrahedron count.  This is the constant in the constructive linear bound
     ``max(|K|, |L|, C)`` (work-32 §C).  Within the exhaustive budget-6/8 graph
-    (47 fixed points) ``C == 5``.
+    (47 fixed points) ``C == 5``; with the nauty key the exhaustive
+    budget-7/10 graph (219 fixed points, ``Phi <= 10``) gives ``C == 6``
+    (work-33 §E).
 
-    Returns a dict ``{C, n_fixed_points, fixed_point_sizes, n_pairs}``.
-    """
-    fps = {fixed_point_key(B) for B in g.nodes.values()}
+    ``key_fn`` must match the key used to build ``g`` (default
+    :func:`canonical_key`; pass :func:`canonical_key_fast` for graphs built
+    with the nauty key).  Returns a dict
+    ``{C, n_fixed_points, fixed_point_sizes, n_pairs, max_phi}``."""
+    fps = {fixed_point_key(B, key_fn=key_fn) for B in g.nodes.values()}
     fps = [k for k in fps if k in g.nodes]
+    # one BFS per fixed point (not one per pair): for each source we compute,
+    # for every other fixed point, the max-intermediate along the (parent-
+    # pointer) shortest path — exactly :func:`find_path`'s semantics, batched.
+    # This is O(#fps * (V+E)) instead of O(#fps^2 * (V+E)); essential once the
+    # fixed-point count grows past ~50 (work-33 §E: 219 fps at budget 7/10).
+    tset = set(fps)
     cmax = 0
     npairs = 0
-    for i in range(len(fps)):
-        for j in range(i + 1, len(fps)):
-            p = find_path(g, fps[i], fps[j])
-            if p is not None:
-                npairs += 1
-                cmax = max(cmax, max_intermediate_size(g, p))
+    for src in fps:
+        prev: dict = {src: None}
+        dq = deque([src])
+        while dq:
+            u = dq.popleft()
+            for v, _kind, _d in g.adj[u]:
+                if v not in prev:
+                    prev[v] = u
+                    dq.append(v)
+        for t in fps:
+            if t == src or t not in prev:
+                continue
+            # reconstruct the shortest path src -> t (max-intermediate is
+            # order-independent, so no reverse needed)
+            mi = g.nodes[t].num_tets()
+            cur = t
+            while prev[cur] is not None:
+                cur = prev[cur]
+                mi = max(mi, g.nodes[cur].num_tets())
+            npairs += 1
+            cmax = max(cmax, mi)
+    npairs //= 2                       # each unordered pair counted twice
     sizes = {}
+    max_phi = 0
     for k in fps:
-        sizes[g.nodes[k].num_tets()] = sizes.get(g.nodes[k].num_tets(), 0) + 1
+        nt = g.nodes[k].num_tets()
+        sizes[nt] = sizes.get(nt, 0) + 1
+        max_phi = max(max_phi, int(sp.expand(P.phi_tet(g.nodes[k]))))
     return {"C": cmax, "n_fixed_points": len(fps),
-            "fixed_point_sizes": dict(sorted(sizes.items())), "n_pairs": npairs}
+            "fixed_point_sizes": dict(sorted(sizes.items())),
+            "n_pairs": npairs, "max_phi": max_phi}
 
 
 def constructive_max_intermediate(g: BallGraph, K: TetBall, L: TetBall) -> int | None:

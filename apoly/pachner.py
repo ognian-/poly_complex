@@ -50,6 +50,21 @@ derives a consistent boundary orientation on demand.  The Pachner moves
 themselves need no orientation (they are PL moves), so this module stores
 tetrahedra as un-oriented vertex 4-sets and recovers orientation only where
 the state sum (6j-symbol weights) requires it.
+
+Scope note on Pachner invariance (refined by exp50 / §25.3).  The BARE state
+sum ``prod_T w(edges(T))`` is invariant under the 2<->3 move iff ``w``
+satisfies the pentagon identity (the load-bearing condition derived below).
+Full Pachner invariance (also the 1<->4 move) additionally requires the
+per-interior-vertex quantum-dimension normalization ``D^{-2} = |G|^{-1}``;
+without it the 1<->4 move of the bare sum is invariant only for the degenerate
+monochromatic weights (exp50 §C).  For ``Phi`` itself (the boundary
+specialization) the picture is starker: NO symmetric face-weight extending
+``m(F)=prod ell(v)`` is stellar-subdivision-invariant in characteristic != 3
+-- the only stellar-invariant face-weights are alternating (the Vandermonde
+``prod_{i<j}(x_i-x_j)``); the nontrivial enrichments live at the BULK
+(tetrahedral-weight) layer, classified for the 0/1 alphabet as the 9
+pentagon solutions of exp50 §B (incl. the Z/2 Dijkgraaf-Witten
+flat-connection weight).
 """
 
 from __future__ import annotations

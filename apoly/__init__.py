@@ -280,6 +280,32 @@ from .bdist import (
     DIST_SEEDS,
 )
 
+# Stage V (explicit-Δ braided Frobenius algebra) — making the eq. 30 crossing
+# observable (theory §18.3, §18.4 eq. 30, §18.6; the direct sequel to work-27)
+from .bfrob import (
+    BFMono,
+    bf_delta,
+    bf_counit,
+    bf_cross,
+    bf_merge,
+    bf_key,
+    bf_identity,
+    coassociative,
+    counit_law,
+    cocommutative,
+    eq30_stage1,
+    eq30_rhs_tensor,
+    eq30_lhs_tensor,
+    eq30_crossing_observable,
+    eq30_descent,
+    commutative_addition_kills_eq30,
+    frobenius_law_braid,
+    special_frobenius_braid,
+    hypergraph_kills_cocommutativity,
+    dist_records_crossing,
+    BFROB_SEEDS,
+)
+
 __all__ = [
     "Label",
     "Mono",
@@ -511,4 +537,27 @@ __all__ = [
     "eq30_crossing_nontrivial",
     "cocommutative_delta",
     "DIST_SEEDS",
+    # Stage V (explicit-Δ braided Frobenius algebra) — the eq. 30 crossing
+    # made observable (theory §18.3, §18.4 eq. 30, §18.6; work-28)
+    "BFMono",
+    "bf_delta",
+    "bf_counit",
+    "bf_cross",
+    "bf_merge",
+    "bf_key",
+    "bf_identity",
+    "coassociative",
+    "counit_law",
+    "cocommutative",
+    "eq30_stage1",
+    "eq30_rhs_tensor",
+    "eq30_lhs_tensor",
+    "eq30_crossing_observable",
+    "eq30_descent",
+    "commutative_addition_kills_eq30",
+    "frobenius_law_braid",
+    "special_frobenius_braid",
+    "hypergraph_kills_cocommutativity",
+    "dist_records_crossing",
+    "BFROB_SEEDS",
 ]

@@ -280,6 +280,25 @@ from .bdist import (
     DIST_SEEDS,
 )
 
+# Stage V (braided-Frobenius Squier complex) — the homological measurement
+# of the braided-Frobenius coherence (theory §14, §16, §18.4 eq. 30, §25.10;
+# the characterized sequel to work-28 / :mod:`apoly.bfrob`)
+from .bfsquier import (
+    BFComplex,
+    build_bf_complex,
+    bf_homology,
+    bf_generators,
+    attach_cells,
+    coassoc_measurement,
+    counit_measurement,
+    yang_baxter_measurement,
+    cocommutativity_homset,
+    frobenius_special_quotient,
+    distributivity_characterization,
+    coherence_classification,
+    BFSQUIER_SEEDS,
+)
+
 # Stage V (explicit-Δ braided Frobenius algebra) — making the eq. 30 crossing
 # observable (theory §18.3, §18.4 eq. 30, §18.6; the direct sequel to work-27)
 from .bfrob import (

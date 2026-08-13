@@ -27,29 +27,44 @@ machinery.  Two findings make it tractable and pin down its exact content:
       boundary conservation law (eq. 21) is the local avatar of this global
       telescope; there is no extra arithmetic obstruction to overcome.
 
-  (2) THE ONLY GENUINE INVARIANT is the label structure of the
-      NON-COLLAPSIBLE boundary vertices.
+  (2) THERE IS NO LABEL-STRUCTURE OBSTRUCTION — §25.2 holds for BOTH the
+      constant and the symbol alphabet (verified exhaustively to budget
+      v6/t8, exp49).
 
       Every ball-preserving move either preserves the boundary vertex set
-      (interior 1<->4, 2<->3) or adds / removes a COLLAPSIBLE boundary vertex
-      (boundary 1<->3 stellar and inverses).  No move relabels a surviving
-      vertex.  A boundary vertex is collapsible by a 3->1 move only when its
-      three incident boundary triangles share a single bulk apex
-      (:func:`apoly.pachner.find_boundary_3_1_vertices`) — the *original*
-      vertices of a single tetrahedron never satisfy this (each has three
-      distinct bulk apices), so their labels are path-invariants.  Consequently:
+      (interior 1<->4, 2<->3) or adds / removes a boundary vertex (boundary
+      1<->3 stellar and inverses).  No move relabels a surviving vertex, and a
+      boundary vertex is collapsible by a 3->1 move only when its three
+      incident boundary triangles share a single bulk apex
+      (:func:`apoly.pachner.find_boundary_3_1_vertices`).  An early draft of
+      this module predicted that the labels of the *non-collapsible* boundary
+      vertices (in particular the four original vertices of a single
+      tetrahedron) would therefore be path-invariants, fragmenting the
+      Phi-fiber and making §25.2 *false* for a symbol alphabet.  THIS
+      PREDICTION IS REFUTED, in two stages:
 
-        * with a constant alphabet {0,1} all same-label vertices are identified
-          by the canonical form (:func:`canonical_key`), the invariant is
-          trivial, and §25.2 reduces to plain connectivity of the move graph;
-        * with a symbol alphabet, Phi(K)=Phi(L) does NOT in general force K, L
-          into the same component (exhibited in exp46 §E) — §25.2 as literally
-          stated is *false* in general; the true statement must quotient by, or
-          fix, the non-collapsible boundary labels.
+        * for the constant alphabet {0,1} (work-31 / exp46 §D): the path
+          T(1,1,1,1) -> T(0,0,0,0) in 8 moves shows a boundary stellar
+          subdivision (b1->3) changes the original vertices' bulk-incidence
+          and MAKES them collapsible, so their labels are not path-invariants;
+        * for the symbol alphabet {0,1,a,b} (work-34 / exp49): the same
+          mechanism — (b1->3 add a labelled vertex, b3->1 collapse a
+          now-collapsible original vertex) — trades boundary labels while
+          preserving Phi up to a path-defect that telescopes to zero.  All
+          665 polynomial Phi-fibers of the exhaustive v6/t8 graph are
+          CONNECTED (10485 nodes, 1 component), and 1 921 161 of 1 955 883
+          Phi-equal pairs have DIFFERENT boundary-label-multisets yet are all
+          reachable — the boundary label structure is not an invariant in
+          EITHER alphabet.  The strong version holds too, with the SAME
+          constructive linear bound max(|K|,|L|) + C, C = 5 (0 violations /
+          3000 pairs), and reduce_ball preserves Phi on symbol labels
+          (200/200).
 
-The module builds the ball-preserving move graph (BFS within a vertex / tet
-budget, modulo label-preserving isomorphism — :func:`canonical_key`), partitions
-it by Phi, and tests Phi-equal reachability — the operational form of §25.2.
+      The module therefore builds the ball-preserving move graph (BFS within a
+      vertex / tet budget, modulo label-preserving isomorphism —
+      :func:`canonical_key` or :func:`canonical_key_fast`), partitions it by
+      Phi, and tests Phi-equal reachability — the operational form of §25.2 —
+      for EITHER alphabet.
 
 Move set (all six directions, so the graph is undirected and connectivity is
 well-defined):
@@ -738,6 +753,27 @@ def reachability_report(g: BallGraph, targets: list[TetBall]) -> dict:
 _COLLAPSE_ORDER = ("4-1", "3-2", "b3-1")
 
 
+def _phi_l1(phi: sp.Expr) -> int:
+    """The L1-norm of ``Phi`` — sum of absolute values of its coefficients.
+
+    An ALPHABET-INDEPENDENT notion of the "size" of ``Phi`` used where the
+    constant-alphabet code used ``int(Phi)`` (which raises once ``Phi`` is a
+    polynomial).  For the constant alphabet ``{0,1}`` ``Phi`` is a
+    non-negative integer and its L1-norm EQUALS that integer, so this is
+    backward-compatible (``Phi=10 -> 10``).  For a symbol alphabet ``Phi`` is
+    a polynomial (e.g. ``2*a**2*b + 2*a*b**2 -> 4``) and the L1-norm is a
+    meaningful size invariant (it counts, with multiplicity, the boundary
+    triangles that carry a nonzero label product).
+    """
+    e = sp.expand(phi)
+    if not e.free_symbols:                       # constant alphabet: Phi is an int
+        return abs(int(e))
+    poly = sp.Poly(e)
+    if poly.is_zero:
+        return 0
+    return int(sum(abs(c) for c in poly.coeffs()))
+
+
 def _collapse_candidates(B: TetBall) -> list[tuple[str, object]]:
     """All admissible collapsing moves on ``B``, interior-first.
 
@@ -889,13 +925,21 @@ def core_connection_bound(g: BallGraph, *,
     for k in fps:
         nt = g.nodes[k].num_tets()
         sizes[nt] = sizes.get(nt, 0) + 1
-        max_phi = max(max_phi, int(sp.expand(P.phi_tet(g.nodes[k]))))
+        # max over the L1-norm of Phi (sum of |coefficients|) — an
+        # alphabet-independent "size" of Phi.  For the constant alphabet
+        # {0,1} Phi is a non-negative integer and its L1-norm EQUALS that
+        # integer, so this is backward-compatible with work-32/work-33
+        # (e.g. Phi=10 -> L1=10).  For a symbol alphabet Phi is a polynomial
+        # (e.g. 2*a**2*b + 2*a*b**2 -> L1=4) and int() would raise.
+        max_phi = max(max_phi, _phi_l1(P.phi_tet(g.nodes[k])))
     return {"C": cmax, "n_fixed_points": len(fps),
             "fixed_point_sizes": dict(sorted(sizes.items())),
             "n_pairs": npairs, "max_phi": max_phi}
 
 
-def constructive_max_intermediate(g: BallGraph, K: TetBall, L: TetBall) -> int | None:
+def constructive_max_intermediate(g: BallGraph, K: TetBall, L: TetBall, *,
+                                  key_fn: Callable[[TetBall], object] = canonical_key
+                                  ) -> int | None:
     """Max intermediate of the constructive path ``K -> fp(K) -> fp(L) -> L``.
 
     The path is assembled from three bounded pieces (work-32 §E):
@@ -909,12 +953,16 @@ def constructive_max_intermediate(g: BallGraph, K: TetBall, L: TetBall) -> int |
     constructive LINEAR upper bound on the strong §25.2: within the
     exhaustive budget-6/8 graph it is ``<= max(|K|, |L|) + C`` with ``C = 5``,
     verified on all 14 782 Phi-equal pairs (0 violations).
+
+    ``key_fn`` must match the key used to build ``g`` (default
+    :func:`canonical_key`; pass :func:`canonical_key_fast` for graphs built
+    with the nauty key, including symbol-alphabet graphs — work-34).
     """
     fpK, pK = reduce_ball(K)
     fpL, pL = reduce_ball(L)
     redmax = max(max(b.num_tets() for b in pK), max(b.num_tets() for b in pL))
-    kK = canonical_key(fpK)
-    kL = canonical_key(fpL)
+    kK = key_fn(fpK)
+    kL = key_fn(fpL)
     if kK == kL:
         return redmax                       # same core: connection vanishes
     if kK not in g.nodes or kL not in g.nodes:

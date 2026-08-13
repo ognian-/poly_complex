@@ -355,6 +355,7 @@ from .pachner import (
     find_4_1_vertices,
     is_valid_1_4,
     is_valid_2_3,
+    is_valid_3_2,
     boundary_1_3,
     boundary_3_1,
     find_boundary_3_1_vertices,
@@ -365,6 +366,31 @@ from .pachner import (
     pentagon_pair,
     biedenharn_elliott_holds,
     transfer_macroface_weights,
+)
+
+# §25.2 Ball-preserving completeness (theory-1.md §25.2; audit-1.md §5 / §7;
+# the direct sequel to work-30 / apoly.pachner).  Builds the ball-preserving
+# move graph, makes the §25.2 reachability question computational, and
+# verifies the telescope identity + small-case connectivity.
+from .completeness import (
+    Move,
+    enum_moves,
+    apply_move,
+    canonical_key,
+    are_label_iso,
+    explore_ball_graph,
+    BallGraph,
+    phi_fibers,
+    components,
+    fiber_component_report,
+    telescope_defect,
+    path_total_defect,
+    find_path,
+    max_intermediate_size,
+    phi_equal_pairs,
+    phi_equal_reachable,
+    sample_verify_ball,
+    reachability_report,
 )
 
 __all__ = [

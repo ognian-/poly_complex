@@ -93,6 +93,7 @@ __all__ = [
     "find_4_1_vertices",
     "is_valid_1_4",
     "is_valid_2_3",
+    "is_valid_3_2",
     # boundary moves + the conservation law (eq. 21)
     "boundary_1_3",
     "boundary_3_1",
@@ -560,8 +561,20 @@ def find_2_3_pairs(B: TetBall) -> list[frozenset]:
 
 
 def find_3_2_edges(B: TetBall) -> list[frozenset]:
-    """Internal edges eligible for a 3->2 move (contained in exactly 3 tets
-    whose five vertices form a triangular bipyramid)."""
+    """Internal edges eligible (PL-valid) for a 3->2 move: contained in exactly
+    3 tets whose five vertices form a triangular bipyramid, **and** whose
+    resulting equatorial face is not already a face of another tet.
+
+    The second condition is the symmetric PL-admissibility guard to
+    :func:`is_valid_2_3` (whose apex edge must be *new*): collapsing the 3 tets
+    around ``edge`` produces a new internal face ``{a,b,c}`` shared by the two
+    replacement tets.  If ``{a,b,c}`` were already a face of some *other* tet,
+    it would then lie in three tetrahedra and the result would be
+    non-manifold.  (Surfaced by the work-31 completeness enumeration: without
+    this guard a 3->2 on a non-2->3-originating configuration silently produces
+    a non-ball — the §12 instance of the recurring as-defined/as-needed
+    correction, here at the inverse move.)
+    """
     etets: dict[frozenset, list[frozenset]] = defaultdict(list)
     for t in B.tets:
         for e in _edges_of(t):
@@ -582,9 +595,43 @@ def find_3_2_edges(B: TetBall) -> list[frozenset]:
         expected = [frozenset(ends | {a, b}),
                     frozenset(ends | {b, c}),
                     frozenset(ends | {c, a})]
-        if set(ts) == set(expected):
-            out.append(e)
+        if set(ts) != set(expected):
+            continue
+        # PL-admissibility guard (symmetric to is_valid_2_3): the new
+        # equatorial face {a,b,c} must not already be a face of any tet.
+        if not is_valid_3_2(B, e):
+            continue
+        out.append(e)
     return out
+
+
+def is_valid_3_2(B: TetBall, edge: frozenset) -> bool:
+    """``edge`` is the spine of a PL-valid 3->2 move.
+
+    Holds iff ``edge`` is contained in exactly 3 tetrahedra forming a
+    triangular bipyramid (equator ``{a,b,c}``) **and** the resulting internal
+    face ``{a,b,c}`` is not already a face of any tetrahedron of ``B`` (the
+    guard preventing the move from producing a triangle in three tetrahedra).
+    """
+    e = frozenset(edge)
+    ts = [t for t in B.tets if e <= t]
+    if len(ts) != 3:
+        return False
+    verts = frozenset().union(*ts)
+    if len(verts) != 5:
+        return False
+    ends = set(e)
+    others = sorted(verts - ends)
+    if len(others) != 3:
+        return False
+    a, b, c = others
+    equator = frozenset({a, b, c})
+    # the equatorial face must not be a face of ANY tet (the 3 around `edge`
+    # do not contain it; any other tet containing it would collide).
+    for t in B.tets:
+        if equator <= t:
+            return False
+    return True
 
 
 def pachner_3_2(B: TetBall, edge: frozenset) -> TetBall:
@@ -593,7 +640,9 @@ def pachner_3_2(B: TetBall, edge: frozenset) -> TetBall:
     e = frozenset(edge)
     cand = [ee for ee in find_3_2_edges(B) if ee == e]
     if not cand:
-        raise ValueError(f"{edge} is not the spine of a 2->3 subdivision")
+        raise ValueError(f"{edge} is not the spine of a PL-valid 3->2 site "
+                         f"(not a 3-around-an-edge bipyramid, or its "
+                         f"equatorial face is already shared)")
     ts = [t for t in B.tets if e <= t]
     p, q = sorted(e)
     others = sorted(frozenset().union(*ts) - e)
@@ -637,13 +686,21 @@ def boundary_1_3(B: TetBall, tri: frozenset, label_new: Label = 1) -> TetBall:
 
 
 def find_boundary_3_1_vertices(B: TetBall) -> list[tuple[int, frozenset]]:
-    """Boundary vertices of degree exactly 3 eligible for a 3->1 collapse.
+    """Boundary vertices of degree exactly 3 eligible (PL-valid) for a 3->1
+    collapse.
 
     A boundary vertex ``v`` whose three incident boundary triangles are
     ``{v,a,b},{v,b,c},{v,c,a}`` (forming one larger triangle ``{a,b,c}``) and
     whose bulk is the three tetrahedra ``{p,v,a,b},{p,v,b,c},{p,v,c,a}`` for a
     single interior apex ``p``.  Collapsing recovers the single bulk tet
     ``{p,a,b,c}`` and the single boundary triangle ``{a,b,c}``.
+
+    **PL-admissibility guard** (symmetric to the stellar-subdivision
+    precondition): the resulting outer triangle ``{a,b,c}`` must not already
+    be a face of any tetrahedron of ``B``.  If it were, the collapse would
+    either turn a boundary face internal (shrinking the boundary — in the
+    extreme closing it up into a 3-sphere) or create a non-manifold face in
+    three tetrahedra.  (Surfaced by the work-31 completeness enumeration.)
     """
     bt = set(boundary_triangles(B))
     # boundary vertex -> incident boundary triangles
@@ -664,12 +721,14 @@ def find_boundary_3_1_vertices(B: TetBall) -> list[tuple[int, frozenset]]:
                     frozenset({v, c, a})]
         if set(tris) != set(expected):
             continue
+        # PL-admissibility guard: the outer ring {a,b,c} must not already be
+        # a face of any tet (else the collapse closes / corrupts the boundary).
+        if any(ring <= t for t in B.tets):
+            continue
         # bulk: three tets {p,v,a,b},{p,v,b,c},{p,v,c,a} with one common apex p
         bulk = [tet for tet in B.tets if v in tet]
         if len(bulk) != 3:
             continue
-        apices = [tet - tri for tet, tri in zip(bulk, [
-            frozenset({v, a, b}), frozenset({v, b, c}), frozenset({v, c, a})])]
         # each bulk tet must be {apex, v, <two ring verts>}
         ok = all(len(tet - {v} - ring) == 1 for tet in bulk)
         if not ok:

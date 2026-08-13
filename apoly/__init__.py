@@ -391,6 +391,14 @@ from .completeness import (
     phi_equal_reachable,
     sample_verify_ball,
     reachability_report,
+    # the strong version of §25.2 (work-32: intermediate-size bounds)
+    reduce_ball,
+    reduction_max_intermediate,
+    fixed_point,
+    fixed_point_key,
+    share_core,
+    core_connection_bound,
+    constructive_max_intermediate,
 )
 
 __all__ = [
@@ -684,4 +692,30 @@ __all__ = [
     "pentagon_pair",
     "biedenharn_elliott_holds",
     "transfer_macroface_weights",
+    # §25.2 Ball-preserving completeness + the STRONG version
+    # (theory §25.2; work-31 the literal question, work-32 the strong version)
+    "enum_moves",
+    "apply_move",
+    "canonical_key",
+    "are_label_iso",
+    "explore_ball_graph",
+    "BallGraph",
+    "phi_fibers",
+    "components",
+    "fiber_component_report",
+    "telescope_defect",
+    "path_total_defect",
+    "find_path",
+    "max_intermediate_size",
+    "phi_equal_pairs",
+    "phi_equal_reachable",
+    "sample_verify_ball",
+    "reachability_report",
+    "reduce_ball",
+    "reduction_max_intermediate",
+    "fixed_point",
+    "fixed_point_key",
+    "share_core",
+    "core_connection_bound",
+    "constructive_max_intermediate",
 ]

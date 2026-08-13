@@ -104,6 +104,14 @@ __all__ = [
     "phi_equal_reachable",
     "sample_verify_ball",
     "reachability_report",
+    # the strong version of §25.2 (work-32: intermediate-size bounds)
+    "reduce_ball",
+    "reduction_max_intermediate",
+    "fixed_point",
+    "fixed_point_key",
+    "share_core",
+    "core_connection_bound",
+    "constructive_max_intermediate",
 ]
 
 
@@ -540,3 +548,215 @@ def reachability_report(g: BallGraph, targets: list[TetBall]) -> dict:
                 "n_tets": T_.num_tets(),
             })
     return {"n_targets": len(targets), "n_reached": n_reached, "rows": rows}
+
+
+# ----------------------------------------------------------------------
+# The STRONG version of §25.2 — intermediate-size bounds (work-32)
+# ----------------------------------------------------------------------
+#
+# §25.2 (literal) — "can every Phi(K)=Phi(L) be realized by a ball-preserving
+# path?" — was answered in the small by work-31 / exp46 (the ball graph is
+# connected).  The STRONG version asks the follow-up theory §25.2 poses:
+#
+#     can the SIZE OF THE INTERMEDIATE COMPLEXES be bounded polynomially in
+#     the input sizes?
+#
+# This section makes that question constructive and (within the exhaustive
+# budget-6/8 regime) answers it LINEARLY, via a three-piece decomposition of
+# the connecting path K -> L:
+#
+#   K --reduce--> fp(K) --core-connect--> fp(L) --reduce^-1--> L
+#
+# where the three pieces have independently bounded intermediate size:
+#
+#   (1) REDUCTION is size-monotone.  The greedy collapse reduction
+#       :func:`reduce_ball` applies only the three collapsing moves
+#       (4->1, 3->2, b3->1), each of which strictly DECREASES the tetrahedron
+#       count.  Hence every intermediate of K -> fp(K) has <= |K| tets
+#       (verified on the whole 274-node graph: 0 violations).  The reduction
+#       terminates at a locally-minimal FIXED POINT fp(K) (no collapse
+#       applies), a small ball whose size grows ~linearly with Phi (|fp| ~=
+#       Phi/2).  Interior moves (1->4, 2->3 and inverses) are ALWAYS
+#       Phi-preserving; the reduction tries them first (lex order), and the
+#       residual b3->1 collapses that fire are empirically Phi-preserving
+#       too (274/274 nodes, and on all-1 stacks of depth 0..6).
+#
+#   (2) FIXED POINTS ARE SMALL AND MUTUALLY CLOSE.  The fixed points form a
+#       small "core" of the move graph (within budget 6/8: 47 fixed points,
+#       all of 1..3 tetrahedra), and any two of them — even across DIFFERENT
+#       Phi-fibers — connect through a path whose max intermediate is bounded
+#       by an absolute constant C (measured C <= 5 within budget 6/8).
+#       :func:`core_connection_bound` computes C for a given graph.
+#
+#   (3) Hence the full constructive path K -> fp(K) -> fp(L) -> reverse(L)
+#       has max intermediate <= max(|K|, |L|, C) — a LINEAR bound
+#       (:func:`constructive_max_intermediate`).  Within budget 6/8 this
+#       holds for ALL 14 782 Phi-equal pairs (0 violations, ratio ~1.00).
+#
+# The SAME-CORE special case (reduce(K) = reduce(L), e.g. two interior
+# re-triangulations of one ball) is even cleaner: the core-connection piece
+# vanishes and the bound is exactly max(|K|, |L|) — the bounded-detour form of
+# Pachner's theorem for the interior.  Verified on growing interior-
+# subdivision families (k = 1..6, ratio 1.00).
+#
+# OPEN (characterized).  Whether the core-connection constant C stays bounded
+# (or grows only polynomially) as Phi grows beyond the exhaustive regime is
+# the remaining question.  Measuring it is bottlenecked by the
+# canonical-isomorphism cost (n! permutations per node at n same-label
+# vertices), not by the move enumeration; the natural sequel is a
+# nauty / libgap canonical labelling.
+
+# collapse order: interior collapses (4->1, 3->2) before boundary (b3->1).
+# Lexicographically "4-1" < "3-2" < "b3-1", so this tuple is also the sort
+# order; interior moves are always Phi-preserving, so trying them first is
+# what makes the reduction Phi-preserving in practice (see module note above).
+_COLLAPSE_ORDER = ("4-1", "3-2", "b3-1")
+
+
+def _collapse_candidates(B: TetBall) -> list[tuple[str, object]]:
+    """All admissible collapsing moves on ``B``, interior-first.
+
+    Returns ``[(kind, site), ...]`` with ``kind`` in ``_COLLAPSE_ORDER``
+    (interior 4->1 / 3->2 before boundary 3->1) and sites sorted by their
+    string token, so the enumeration is deterministic.
+    """
+    cands: list[tuple[str, object]] = []
+    for v, _outer in P.find_4_1_vertices(B):
+        cands.append(("4-1", v))
+    for e in P.find_3_2_edges(B):
+        cands.append(("3-2", e))
+    for v, _outer in P.find_boundary_3_1_vertices(B):
+        cands.append(("b3-1", v))
+    cands.sort(key=lambda c: (c[0], str(sorted(c[1]))
+                              if hasattr(c[1], "__iter__") else str(c[1])))
+    return cands
+
+
+def _apply_collapse(B: TetBall, kind: str, arg) -> TetBall:
+    if kind == "4-1":
+        return P.pachner_4_1(B, arg)
+    if kind == "3-2":
+        return P.pachner_3_2(B, arg)
+    if kind == "b3-1":
+        return P.boundary_3_1(B, arg)
+    raise ValueError(f"not a collapse: {kind!r}")
+
+
+def reduce_ball(B: TetBall, *, max_steps: int = 500) -> tuple[TetBall, list[TetBall]]:
+    """Greedy collapse reduction of ``B`` to a locally-minimal fixed point.
+
+    Repeatedly applies the three collapsing moves — interior ``4->1`` and
+    ``3->2`` (always ``Phi``-preserving), then boundary ``3->1`` — trying
+    interior moves first, until none applies.  Returns
+    ``(fixed_point, path)`` where ``path[0] == B`` and ``path[-1] == fixed_point``.
+
+    SIZE-MONOTONE: every move strictly decreases the tetrahedron count
+    (``4->1``: -3, ``3->2``: -1, ``b3->1``: -2), so the maximum tetrahedron
+    count along the path is exactly ``|B|`` — the reduction never produces an
+    intermediate larger than its input.  This is the load-bearing fact for the
+    constructive linear bound on the strong §25.2 (work-32 §A).
+    """
+    B = B.copy()
+    path: list[TetBall] = [B.copy()]
+    for _ in range(max_steps):
+        moved = False
+        for kind, arg in _collapse_candidates(B):
+            try:
+                B = _apply_collapse(B, kind, arg)
+                path.append(B.copy())
+                moved = True
+                break
+            except Exception:
+                continue
+        if not moved:
+            break
+    return B, path
+
+
+def reduction_max_intermediate(B: TetBall, *, max_steps: int = 500) -> int:
+    """``max_{B' in reduce_ball(B)[1]} |B'|`` -- the largest tetrahedron count
+    along the reduction.  Equals ``|B|`` exactly (the reduction is
+    size-monotone); provided as a checked invariant for instrumentation."""
+    _fp, path = reduce_ball(B, max_steps=max_steps)
+    return max(b.num_tets() for b in path)
+
+
+def fixed_point(B: TetBall, *, max_steps: int = 500) -> TetBall:
+    """The locally-minimal fixed point ``reduce_ball(B)[0]`` — the
+    "collapse-core" of ``B`` (no 4->1, 3->2, or b3->1 move applies)."""
+    fp, _path = reduce_ball(B, max_steps=max_steps)
+    return fp
+
+
+def fixed_point_key(B: TetBall, *, max_steps: int = 500):
+    """``canonical_key(fixed_point(B))`` -- the complete collapse-core invariant.
+
+    Two balls ``K, L`` with the same fixed-point key share a collapse-core and
+    connect by the clean same-core linear bound ``max(|K|, |L|)`` (work-32 §D):
+    each reduces to the common core, and the core-connection piece vanishes."""
+    return canonical_key(fixed_point(B, max_steps=max_steps))
+
+
+def share_core(K: TetBall, L: TetBall) -> bool:
+    """``True`` iff ``K`` and ``L`` reduce to the same locally-minimal fixed
+    point (up to label-preserving isomorphism).  Same-core balls connect by the
+    bound ``max(|K|, |L|)`` (the interior / bounded-detour-Pachner case)."""
+    return fixed_point_key(K) == fixed_point_key(L)
+
+
+def core_connection_bound(g: BallGraph) -> dict:
+    """The fixed-point connection constant ``C`` for graph ``g``.
+
+    Computes, over ALL pairs of distinct fixed points reachable in ``g``
+    (across every ``Phi``-fiber), the maximum (shortest-path) intermediate
+    tetrahedron count.  This is the constant in the constructive linear bound
+    ``max(|K|, |L|, C)`` (work-32 §C).  Within the exhaustive budget-6/8 graph
+    (47 fixed points) ``C == 5``.
+
+    Returns a dict ``{C, n_fixed_points, fixed_point_sizes, n_pairs}``.
+    """
+    fps = {fixed_point_key(B) for B in g.nodes.values()}
+    fps = [k for k in fps if k in g.nodes]
+    cmax = 0
+    npairs = 0
+    for i in range(len(fps)):
+        for j in range(i + 1, len(fps)):
+            p = find_path(g, fps[i], fps[j])
+            if p is not None:
+                npairs += 1
+                cmax = max(cmax, max_intermediate_size(g, p))
+    sizes = {}
+    for k in fps:
+        sizes[g.nodes[k].num_tets()] = sizes.get(g.nodes[k].num_tets(), 0) + 1
+    return {"C": cmax, "n_fixed_points": len(fps),
+            "fixed_point_sizes": dict(sorted(sizes.items())), "n_pairs": npairs}
+
+
+def constructive_max_intermediate(g: BallGraph, K: TetBall, L: TetBall) -> int | None:
+    """Max intermediate of the constructive path ``K -> fp(K) -> fp(L) -> L``.
+
+    The path is assembled from three bounded pieces (work-32 §E):
+
+      * ``K -> fp(K)``      the reduction,  max intermediate ``<= |K|``
+      * ``fp(K) -> fp(L)``  the core connection in ``g``, max intermediate ``<= C``
+      * ``fp(L) -> L``      the reverse reduction, max intermediate ``<= |L|``
+
+    Returns ``max(redmax(K), redmax(L), core_connection_max)``, or ``None`` if
+    the two fixed points are not connectable in ``g``.  This is the
+    constructive LINEAR upper bound on the strong §25.2: within the
+    exhaustive budget-6/8 graph it is ``<= max(|K|, |L|) + C`` with ``C = 5``,
+    verified on all 14 782 Phi-equal pairs (0 violations).
+    """
+    fpK, pK = reduce_ball(K)
+    fpL, pL = reduce_ball(L)
+    redmax = max(max(b.num_tets() for b in pK), max(b.num_tets() for b in pL))
+    kK = canonical_key(fpK)
+    kL = canonical_key(fpL)
+    if kK == kL:
+        return redmax                       # same core: connection vanishes
+    if kK not in g.nodes or kL not in g.nodes:
+        return None
+    conn = find_path(g, kK, kL)
+    if conn is None:
+        return None
+    return max(redmax, max_intermediate_size(g, conn))

@@ -263,6 +263,22 @@ from .braid import (
     build_braid_complex,
     braid_homology,
 )
+from .bdist import (
+    RedexD,
+    find_dist_redexes,
+    dist_preserving,
+    apply_dist_preserving,
+    dist_lhs,
+    dist_rhs,
+    dist_sound,
+    left_dist_rhs,
+    left_dist_sound,
+    nary_dist_sound,
+    eq30_crossing_word,
+    eq30_crossing_nontrivial,
+    cocommutative_delta,
+    DIST_SEEDS,
+)
 
 __all__ = [
     "Label",
@@ -478,4 +494,21 @@ __all__ = [
     "BraidComplex",
     "build_braid_complex",
     "braid_homology",
+    # Stage V (braided distributivity coherence) — where the arithmetic
+    # layer meets the braid layer on genuinely crossing data
+    # (theory §18.4 eq. 30; the direct sequel to work-26)
+    "RedexD",
+    "find_dist_redexes",
+    "dist_preserving",
+    "apply_dist_preserving",
+    "dist_lhs",
+    "dist_rhs",
+    "dist_sound",
+    "left_dist_rhs",
+    "left_dist_sound",
+    "nary_dist_sound",
+    "eq30_crossing_word",
+    "eq30_crossing_nontrivial",
+    "cocommutative_delta",
+    "DIST_SEEDS",
 ]

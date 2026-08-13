@@ -246,6 +246,23 @@ from .braided import (
     apply_swap,
     swap_changes_key,
 )
+from .braid import (
+    eval_braid,
+    braided_key,
+    braided_to_comm,
+    braided_sound,
+    cross as braid_cross,
+    cross_inv as braid_cross_inv,
+    block_sum,
+    block_cross,
+    braid_nf_key,
+    mono_key,
+    find_cross_redexes,
+    apply_cross,
+    BraidComplex,
+    build_braid_complex,
+    braid_homology,
+)
 
 __all__ = [
     "Label",
@@ -443,4 +460,22 @@ __all__ = [
     "find_swap_redexes",
     "apply_swap",
     "swap_changes_key",
+    # Stage V (genuine braid layer) — crossing-recording circuits and the
+    # braid group B_k as circuit monodromy (theory §16, §17.2, §18.4/§18.6,
+    # §25.7, §25.8; work-26)
+    "eval_braid",
+    "braided_key",
+    "braided_to_comm",
+    "braided_sound",
+    "braid_cross",
+    "braid_cross_inv",
+    "block_sum",
+    "block_cross",
+    "braid_nf_key",
+    "mono_key",
+    "find_cross_redexes",
+    "apply_cross",
+    "BraidComplex",
+    "build_braid_complex",
+    "braid_homology",
 ]

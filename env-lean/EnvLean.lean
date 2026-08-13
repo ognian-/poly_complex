@@ -7,3 +7,4 @@ import EnvLean.Squier3
 import EnvLean.SquierGeneral
 import EnvLean.SquierGeneralAcyclic
 import EnvLean.SquierGeneralAugmented
+import EnvLean.SquierGeneralAcyclicPredicate

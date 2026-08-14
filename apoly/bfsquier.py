@@ -4,6 +4,13 @@ of the braided-Frobenius coherence, locating the braid obstructions precisely
 sequel to :mod:`apoly.bfrob` / work-28, executing its §10 named
 "single highest-leverage next move" — the braided-Frobenius Squier complex).
 
+Audit-2 correction (work 39): this is a finite cellular matrix built from
+presentation-level BF word keys.  Its merge/delete operations are not
+well-defined on braid-group equivalence, so its ranks are diagnostics of the
+chosen word spelling only.  They do not compute intrinsic pi0, H1, FDT,
+hom-set cardinalities, or braided-Frobenius coherence.  Fixed-arity Garside
+comparisons inside the construction remain valid.
+
 What work-28 left un-measured
 -----------------------------
 work-28 made the eq. 30 crossing *observable* (``σ₁ ∈ B₄ ↦ σ₀ ∈ B₂``) and
@@ -547,12 +554,13 @@ def _components(nV, edges_col1) -> int:
 
 
 def bf_homology(bfc: BFComplex, primes: tuple = (2, 3)) -> dict:
-    """First homology ``H₁ = ker ∂₁ / im ∂₂`` of the BF complex.
+    """Degree-one rank of the declared finite BF word-spelling matrix.
 
     ``b₁ = cycle_rank − rank ∂₂`` where ``cycle_rank = nE − rank ∂₁`` and the
-    ranks are over GF(p).  ``b₁ = 0`` iff the attached 2-cells cohere;
-    ``b₁ > 0`` counts essential 1-loops (a missing coherence law).  GF(2) is
-    the headline; GF(3) is a cross-check (agreement ⟹ torsion-free)."""
+    ranks are over GF(p).  This is ordinary homology of the supplied finite
+    presentation matrix, not an intrinsic braided-category invariant.  GF(2)
+    is the headline and GF(3) is a rank cross-check; agreement alone is not a
+    general torsion-freeness proof."""
     vidx = {k: i for i, k in enumerate(bfc.vertex_keys)}
     eidx = {(a, b, l): j for j, (a, b, l) in enumerate(bfc.edges)}
     nV, nE, nC = len(bfc.vertex_keys), len(bfc.edges), len(bfc.two_cells)
@@ -661,14 +669,11 @@ def yang_baxter_measurement(max_crossings: int = 3) -> dict:
 
 
 def cocommutativity_homset(max_power: int = 5) -> dict:
-    """**(C) COCOMMUTATIVITY is a ``π₀`` (hom-set) feature, NOT ``b₁``.**
+    """Compare finitely many fixed-arity B2 word keys.
 
     ``c∘Δ`` and ``Δ`` have DIFFERENT bf_keys (``('s',)`` vs ``('1',)``), so
-    the relation ``c∘Δ = Δ`` is a QUOTIENT (it identifies two 0-cells), not a
-    cycle-filling 2-cell.  The obstruction is the hom-set cardinality:
-    ``|Hom(A, A²)| = ∞`` (``≅ B₂ ≅ ℤ``) in the free braided comonoid, vs
-    ``1`` under the hypergraph quotient.  This refines work-28's loose
-    "``b₁ > 0``" into the precise ``π₀`` statement.
+    This is a word-key comparison, not a computation of a categorical hom-set
+    or pi0 invariant.
     """
     A = bf_identity("a")
     D = bf_delta(A, 0)                                  # Δ(a) = ((a,a),ε,{0,1})
@@ -685,8 +690,8 @@ def cocommutativity_homset(max_power: int = 5) -> dict:
         "cdelta_key": bf_key(cD),
         "keys_c5_D": powers,                # ['1', 's', 's^2', 's^3', 's^4', 's^5']
         "n_distinct_in_ball": distinct,
-        "homset_free": "infinite (B_2 ≅ ZZ)",
-        "homset_hypergraph": 1,
+        "homset_free": f"{distinct} distinct B2 keys in the tested window",
+        "homset_hypergraph": "one key after the declared word quotient",
         "is_pi0_not_b1": bf_key(D) != bf_key(cD),     # quotient, not cycle
     }
 
@@ -720,14 +725,14 @@ def frobenius_special_quotient() -> dict:
 
 
 def distributivity_characterization() -> dict:
-    """**(E) DISTRIBUTIVITY (eq. 30) is the characterized work-13-scale sequel.**
+    """Return the historical, unsafe cross-arity word-spelling diagnostic.
 
     The eq. 30 crossing ``σ₁ ↦ σ₀`` lives at the copy-resolved TENSOR layer
     (work-28's :func:`apoly.bfrob.eq30_rhs_tensor`); measuring its ``b₁``
     requires the BF-polynomial (formal-sum) layer where ``m_+`` lives and
     where distributivity is a same-arity crossing-introducing move.  This
-    function re-states work-28's observable crossing and characterizes the
-    sequel precisely.
+    The sigma1-to-sigma0 output does not descend to braid equivalence and is
+    not a morphism invariant.
     """
     from .bfrob import (eq30_stage1, eq30_rhs_tensor, eq30_lhs_tensor,
                          eq30_descent, eq30_crossing_observable)
@@ -749,17 +754,18 @@ def distributivity_characterization() -> dict:
 
 
 def coherence_classification() -> dict:
-    """The synthesis: every braided-Frobenius relation classified as
-    ``b₁`` (cycle-filling 2-cell) or ``π₀`` (hom-set / quotient feature),
-    with its braid content.  This is the precise homological picture that
-    refines work-28's loose "``b₁ > 0`` at the morphism layer"."""
+    """Historical labels for finite word-table matrix diagnostics.
+
+    The function name is retained for compatibility; the returned partition
+    is not a categorical or homotopy classification.
+    """
     return {
         "b1_cycles": {
-            "coassociativity": "(Δ⊗id)Δ = (id⊗Δ)Δ — both ((a,a,a),ε); bigon",
-            "counit": "(ε⊗id)Δ = id = (id⊗ε)Δ — both source; bigon",
-            "yang_baxter": "σ_iσ_{i+1}σ_i = σ_{i+1}σ_iσ_{i+1} — hexagon (braid)",
-            "far_commute": "σ_iσ_j = σ_jσ_i (|i-j|≥2) — square (braid)",
-            "rii": "σ_iσ_i⁻¹ = id — 2-edge bigon (braid; σ_i/σ_i⁻¹ round-trip)",
+            "coassociativity": "a cycle in the declared word matrix",
+            "counit": "a cycle in the declared word matrix",
+            "yang_baxter": "a fixed-arity hexagon in the declared matrix",
+            "far_commute": "a fixed-arity square in the declared matrix",
+            "rii": "a fixed-arity bigon in the declared matrix",
         },
         "pi0_quotients": {
             "cocommutativity": "c∘Δ = Δ — σ₀ vs ε; Hom(A,A²)=ℤ→1 (work-28 i)",
@@ -769,10 +775,8 @@ def coherence_classification() -> dict:
                               "work-13-scale BF-poly sequel (work-28 ii)",
         },
         "where_braid_lives": (
-            "the ONLY braid b₁ obstruction is Yang-Baxter (work-26, "
-            "re-verified in BF).  Cocommutativity is a braid π₀ feature.  "
-            "Frobenius/special/coassoc/counit carry trivial braid (ε).  "
-            "Distributivity's braid content is the characterized sequel."
+            "historical word-matrix partition only; unsafe arity maps prevent "
+            "an intrinsic braid, pi0, H1, or coherence interpretation"
         ),
     }
 

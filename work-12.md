@@ -2,6 +2,15 @@
 # (audit-1.md §7(5) / §17 / §25.7 / §25.8; the step work-11 §6 named as the
 # "single highest-leverage move made available" by the Node variant refactor)
 
+> **Audit-2 correction (work 39).**  The “universal-contractible circuit
+> fiber,” `pi0`, `FDT`, and Anick-tower premise repeated in this historical log
+> is retracted.  The old finite matrices are ambient presentation diagnostics;
+> vanishing finite-field Betti numbers do not prove simple connectivity or
+> finite derivation type, and the simplex tower is not an Anick resolution.
+> The valid content here is the exact quantum-plane evaluation and the finite
+> symmetric-word computations at fixed arity.  It supplies neither a complete
+> evaluation-fiber classification nor intrinsic monodromy of such a fiber.
+
 This log takes the step every rewrite-system work log since work-3 has pointed
 at and every stage has deferred: **deform the commutativity seam** the
 π₀/π₁/π₂ coherence theorems are proved modulo, and **measure how the
@@ -13,15 +22,12 @@ verbatim:
 > confluence machinery is in place, and the experiment is well-posed and
 > falsifiable.  That is the natural content of the next work log.
 
-The seam is precisely located.  The circuit fiber is, by work-3..6,
-**universal contractible**: for every polynomial `p` the fiber
-`eval⁻¹(p)` is connected (π₀, confluence 41/41), simply connected (π₁,
-`b₁ = 0`, FDT 14/14 + 120/120), and contractible (π₂, the Anick tower
-14/14 + 119/119).  Every one of those theorems is proved *modulo*
-commutativity — which is not an explicit rewrite rule but an **implicit
-quotient**: `apoly.circuit.canon_key` sorts the arguments of every ADD/MUL
-node, so `mul(a,b,c)` and `mul(c,b,a)` are the *same* 0-cell of the Squier
-complex.  Deform that quotient and the theorems must be re-read.
+The seam is precisely located in the **historical finite presentation**.
+`apoly.circuit.canon_key` sorts the arguments of every ADD/MUL node, so
+`mul(a,b,c)` and `mul(c,b,a)` have the same stored key.  The earlier logs read
+finite connectivity and homology of that presentation as universal fiber
+contractibility; that inference is invalid, but deforming this explicit
+commutativity quotient remains a well-posed finite calculation.
 
 The deformation is the **Manin quantum plane** (theory §17.3, §25.8):
 replace the commutative ring `ℤ[X]` by the skew ring in which adjacent

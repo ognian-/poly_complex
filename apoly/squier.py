@@ -1,73 +1,39 @@
-"""Categorified confluence — the Squier 2-complex of the circuit rewrite
-system (Stage III; theory-1.md §14, §25.10, §25.12).
+"""Finite rewrite-closure chain experiments (historical ``Squier`` API).
 
-Work-3 / exp18 turned the circuit-fiber connectivity statement into a
-*rewrite-theoretic* theorem: the rewrite system R is terminating and locally
-confluent (41/41 critical pairs + thousands of random branchings joinable
-under the completed system), hence by Newman's lemma R is **confluent** —
-each fiber ``eval⁻¹(p)`` has a unique normal form.  That is a **π₀**
-statement: every fiber is *connected* (one connected component).
+.. warning:: Audit-2 correction (stage 39)
 
-This module addresses the natural sequel — the **π₁** statement: is each
-fiber *simply connected*?  Equivalently, are the joinability diamonds of the
-critical pairs *coherent*, or do "essential" 1-loops survive that no 2-cell
-fills?  In higher-dimensional-rewriting language (Squier 1987; Brown 1992;
-Lafont & Métayer), this is exactly the question of **finite derivation type
-(FDT)**: the deeper half of Open Question 25.10.
+   This module does **not** construct the genuine polygraphic/Squier complex
+   of the circuit presentation.  It is retained, with its executable API, as
+   a finite exploratory chain model for the work-4--work-6 experiments.
 
-The Squier complex
-------------------
-For a rewrite system R on terms we build the **Squier (rewriting) 2-complex**
-ℱ(R):
+   In particular, ``edges`` are deduplicated *undirected endpoint pairs*.
+   They forget the rule label and redex occurrence, collapse parallel rewrite
+   steps, and discard rewrite loops.  ``two_cells`` are vertex walks chosen by
+   a deterministic reduction strategy, not pairs of typed rewrite paths.
+   Branchings with the same one-step reduct are skipped.  The higher
+   ``cell_tower`` is the simplex on subsets of distinct reduct endpoints; it
+   is an ambient redex-subset construction, not an Anick or polygraphic
+   resolution.
 
-    0-cells : terms (circuits), identified by structural ``canon_key``;
-    1-cells : single rewrite steps  C --rule--> C'   (undirected for topology);
-    2-cells : for every *branching*  C --r1--> C1 ,  C --r2--> C2
-              (a term carrying two redexes), the **joinability diamond**
-              whose boundary is the closed walk
+   The matrix routines compute homology over the requested finite fields.
+   Vanishing ``H1`` does not imply a trivial fundamental group, simple
+   connectivity, or finite derivation type.  Likewise, vanishing sampled
+   Betti numbers does not prove topological contractibility.  The legacy keys
+   ``b1_q``, ``is_simply_connected``, and ``is_contractible`` are preserved
+   for compatibility, but their names must be read as finite-field diagnostic
+   flags only.
 
-                  C → C1 →* NF  =  NF ←* C2 ← C ,
+   Finally, distinct 2-cells with the same cellular boundary must not in
+   general be identified: their difference can be a genuine 2-cycle, to be
+   killed only by an explicit 3-cell.  ``minimal_presentation`` performs that
+   historical quotient and is not a homotopy-preserving simplification.
 
-              where NF is the (unique, by confluence) common normal form.
-
-The 2-cells come in two kinds — **independent branchings** (the two redexes
-sit on disjoint sub-terms and commute: the diamond is a literal square) and
-**critical branchings** (the two redexes overlap: the genuine coherence
-cells).  We include *both*, since the independent cells are what make
-disjoint rewrites commute topologically.
-
-The invariant
--------------
-We compute the first homology
-
-    H₁(ℱ) = ker ∂₁ / im ∂₂ ,
-
-i.e. the first Betti number
-
-    b₁ = |E| − rank ∂₁ − rank ∂₂
-
-(over ℚ; cross-checked mod 2).  ``b₁ = 0`` means the joinability diamonds are
-coherent: every 1-loop of reduction sequences is filled by the 2-cells, so
-the fiber is (rationally) simply connected — the π₁ statement that turns
-confluence into a *coherence theorem*.  ``b₁ > 0`` pinpoints an essential
-1-loop, i.e. a missing coherence law; that loop is a candidate carrier of
-monodromy once the braid structure (Stage V, §17, §25.7) is added.
-
-Critical triples / syzygies (§14)
----------------------------------
-For every term carrying ≥ 3 redexes there are several resolution orders; the
-*coherence among the joinability diamonds* (a 3-cell / syzygy) is the next
-categorical level.  :func:`critical_triples` enumerates these overlaps and
-:func:`triple_is_syzygy` checks that the 2-cells already fill the resulting
-2-sphere — i.e. that the system has no essential 2-loops at this level either.
-This is the concrete content of §14's "relations among relations" for the
-circuit layer, and a step toward the universal characterization of §25.12.
-
-Termination + finiteness
-------------------------
-The forward-rewrite closure of any seed is finite (R is terminating: every
-reduction path reaches a normal form), so ℱ restricted to a fiber is a
-finite 2-complex and its homology is computed exactly by Gaussian elimination.
+What remains valid is narrower: the code deterministically explores selected
+forward closures, records endpoint-level incidence data, verifies chain
+identities for the constructed matrices, and reports finite-field ranks.  No
+global termination, exhaustive critical-pair theorem, equality with a full
+evaluation fiber, FDT theorem, or contractibility theorem follows from those
+computations.
 """
 
 from __future__ import annotations
@@ -93,7 +59,7 @@ __all__ = [
     "homology",
     "betti1",
     "is_simply_connected",
-    # work-5: π₂ / contractibility
+    # work-5: legacy higher-chain diagnostics
     "three_cell_boundaries",
     "check_chain_complex",
     "homology3",
@@ -115,8 +81,8 @@ def reduce_path(c: Circuit, completion: bool = False,
                 max_steps: int = 4000) -> list[Circuit]:
     """The sequence of circuits ``[c, c₁, c₂, …, NF]`` obtained by repeatedly
     firing the first available redex (shrink rules preferred).  The last
-    element is the normal form.  Used to lay out the boundary walk of a
-    joinability 2-cell.
+    element is the normal form.  Used to lay out the legacy endpoint-level
+    closed-list column associated with a branching.
 
     Each intermediate circuit is :func:`canonicalize`-d so the walk is
     deterministic modulo structural isomorphism (work-6 fix for the
@@ -135,12 +101,17 @@ def reduce_path(c: Circuit, completion: bool = False,
     raise RuntimeError("reduce_path did not terminate within the step budget")
 
 
-# ---- Squier 2-complex construction --------------------------------------
+# ---- legacy endpoint-level construction ---------------------------------
 
 @dataclass
 class SquierComplex:
-    """The Squier rewriting 2-complex of a circuit rewrite system, restricted
-    to the forward-rewrite closure of a set of seeds.
+    """Historical endpoint-level chain model on a finite forward closure.
+
+    This is not a faithful polygraph: a genuine 1-cell would retain its rule
+    and redex occurrence, including parallel steps and loops.  Here those
+    steps are collapsed to undirected endpoint pairs.  A genuine 2-cell would
+    retain two parallel rewrite paths; here it is stored only as a vertex
+    walk.  The class name is preserved for API compatibility.
 
     Attributes
     ----------
@@ -153,10 +124,10 @@ class SquierComplex:
                         pairs.
     critical_cells : count of 2-cells from overlapping (critical) redex pairs.
 
-    Higher-cell bookkeeping (work-5; the π₂ / contractibility analysis):
+    Higher-cell bookkeeping (work-5's ambient redex-subset experiment):
     branch_cells : ``{(peak_key, frozenset({reduct_key_a, reduct_key_b})):
-                     2-cell index}`` — lets a 3-cell (a triple of redexes at
-                     one peak) look up its three constituent 2-cells.
+                     2-column index}`` — lets an ambient triple-subset column
+                     look up its three pairwise endpoint columns.
     reduct_map : ``{peak_key: [((rule, nid, slot), reduct_key), …]}`` — the
                  one-step reduct of every redex at each 0-cell, for enumerating
                  triples / 3-cells across the whole forward closure.
@@ -170,7 +141,7 @@ class SquierComplex:
     completion: bool = False
     truncated: bool = False   # did the BFS hit ``max_terms`` before closing?
     _redexes_of: dict[tuple, list] = field(default_factory=dict, repr=False)
-    # work-5: bookkeeping for 3-cell / syzygy (π₂) construction
+    # work-5: bookkeeping for ambient triple-subset columns
     branch_cells: dict = field(default_factory=dict, repr=False)
     reduct_map: dict = field(default_factory=dict, repr=False)
 
@@ -219,8 +190,7 @@ def _are_independent(seed: Circuit, ra, rb) -> bool:
 
 def build_squier_complex(seeds, completion: bool = False,
                           max_terms: int = 200000) -> SquierComplex:
-    """Build the Squier 2-complex of the (completed or core) rewrite system
-    restricted to the forward-rewrite closure of ``seeds``.
+    """Build the legacy endpoint-level complex on a forward rewrite closure.
 
     Steps:
       1. BFS over forward one-step reducts (identified by ``canon_key``) until
@@ -229,12 +199,23 @@ def build_squier_complex(seeds, completion: bool = False,
       2. Record every one-step rewrite as an (undirected, canonically
          oriented) 1-cell.
       3. For every 0-cell carrying ≥ 2 redexes and every unordered pair of
-         redexes, attach the joinability 2-cell whose boundary walk is
-         ``C → C₁ →* NF ←* C₂ ← C``.
+         redexes, record an endpoint-level cyclic list intended to have the
+         shape ``C → C₁ →* NF ←* C₂ ← C``.
 
-    The forward closure is finite because the rewrite system terminates; every
-    0-cell reduces to a unique normal form (confluence, work-3), so the two
-    joining paths share the terminal vertex ``NF``.
+    The routine *attempts* to close the finite search below ``max_terms`` and
+    records ``truncated=True`` if it does not.  Its joining paths use the
+    deterministic :func:`reduce_path` strategy and therefore presuppose that
+    the explored branches terminate at the same endpoint; it does not check
+    that equality.  If terminal keys differ, the cyclic list contains a
+    non-rewrite adjacency and :func:`chain_boundaries` preserves the legacy
+    behavior of omitting an adjacency absent from ``sq.edges``.  The function
+    does not prove termination, confluence, or exhaustiveness of critical
+    pairs.
+
+    Edges with equal endpoints or parallel occurrence labels are lost, and a
+    same-target branching is skipped.  Consequently this object must not be
+    used as a presentation of the fundamental group of the genuine rewrite
+    fiber.
 
     **Memory.**  ``Circuit`` objects are held only transiently in the BFS
     queue; we retain *only* canonical structural keys (vertices), undirected
@@ -281,8 +262,8 @@ def build_squier_complex(seeds, completion: bool = False,
                 order.append(k1)
                 queue.append(c1)
         sq._redexes_of[kc] = [(r.rule, r.nid, r.slot) for r in redexes]
-        # work-5: record each redex's one-step reduct key, so that 3-cells
-        # (triples of redexes at this peak) can be enumerated later.
+        # Work-5: record each redex's one-step reduct key so endpoint subsets
+        # can be enumerated later.
         sq.reduct_map[kc] = [((r.rule, r.nid, r.slot), k1) for (r, k1, _) in steps]
         # branchings at kc: run the independence test NOW (c is in hand) and
         # retain only the resulting flag + the two reduct keys.
@@ -292,7 +273,9 @@ def build_squier_complex(seeds, completion: bool = False,
                     ra, ka1, _ = steps[i]
                     rb, kb1, _ = steps[j]
                     if ka1 == kb1:
-                        continue   # both redexes rewrite identically: no loop
+                        # Legacy endpoint collapse omits this occurrence-level
+                        # branching; it need not be polygraphically trivial.
+                        continue
                     branchings.append(
                         (kc, ka1, kb1, _are_independent(c, ra, rb)))
 
@@ -300,7 +283,7 @@ def build_squier_complex(seeds, completion: bool = False,
     sq.vertex_keys = order
     sq.edges = sorted(edge_set)
 
-    # attach the joinability 2-cells from the cached reduction paths
+    # Record endpoint-level closed lists from the cached reduction paths.
     sq.independent_cells = 0
     sq.critical_cells = 0
     for kc, ka1, kb1, indep in branchings:
@@ -312,11 +295,10 @@ def build_squier_complex(seeds, completion: bool = False,
         # closed walk:  kc → ka1 →* NF ←* kb1 ← kc
         walk = _drop_adjacent_dups(
             [kc] + path_a + list(reversed(path_b))[1:])
-        if len(walk) >= 3:           # need a genuine cycle
+        if len(walk) >= 3:           # retain a nontrivial closed-list column
             sq.two_cells.append(walk)
-            # work-5: index this 2-cell by (peak, {two reduct keys}) so that
-            # a 3-cell (triple of redexes at ``kc``) can recover its three
-            # constituent pairwise diamonds.
+            # Work-5: index this column by (peak, {two reduct keys}) so an
+            # ambient triple-subset column can recover its three pair faces.
             sq.branch_cells[(kc, frozenset((ka1, kb1)))] = len(sq.two_cells) - 1
             if indep:
                 sq.independent_cells += 1
@@ -337,8 +319,8 @@ def _drop_adjacent_dups(walk: list[tuple]) -> list[tuple]:
 
 # ---- sparse chain complex & modular rank --------------------------------
 #
-# The Squier 2-complex is a *cell* complex whose 2-cells are joinability
-# diamonds — polygonal disks whose boundary walks can revisit vertices (when
+# The legacy endpoint model has chosen closed-list boundary walks that can
+# revisit vertices (when
 # the two reduction paths share intermediate circuits).  That rules out a
 # naive simplicial-triangulation hand-off to gudhi/phat: fan triangulation of
 # a non-simple walk mis-dedups triangles as sets and so does not reproduce
@@ -351,7 +333,7 @@ def _drop_adjacent_dups(walk: list[tuple]) -> list[tuple]:
 
 
 def chain_boundaries(sq: SquierComplex):
-    """Sparse boundary columns of the Squier 2-complex.
+    """Sparse boundary columns of the endpoint-collapsed chain model.
 
     Returns ``(cols1, cols2, vidx, eidx)`` where:
       * ``vidx`` / ``eidx`` map vertex / edge keys to integer indices;
@@ -364,7 +346,10 @@ def chain_boundaries(sq: SquierComplex):
     The sparse column format is the natural unit for these boundary matrices
     (each column has only a handful of nonzeros) and feeds directly into
     :func:`_rank_sparse_mod`.  We deliberately avoid any dense
-    ``nE × nC`` array.
+    ``nE × nC`` array.  For compatibility, an adjacency in a stored list
+    that has no endpoint edge in ``sq.edges`` is omitted; thus on an
+    unjoinable/truncated input ``cols2`` need not be the literal boundary of
+    a typed rewrite-path pair.
     """
     vidx = {k: i for i, k in enumerate(sq.vertex_keys)}
     eidx = {e: i for i, e in enumerate(sq.edges)}
@@ -378,8 +363,7 @@ def chain_boundaries(sq: SquierComplex):
             e = (min(a, b), max(a, b))
             j = eidx.get(e)
             if j is None:
-                # boundary uses an edge not in the 1-skeleton: shouldn't happen
-                # for a forward-closed complex; skip defensively
+                # Legacy behavior: omit non-recorded endpoint adjacency.
                 continue
             sign = 1 if (a, b) == e else -1
             d[j] = d.get(j, 0) + sign
@@ -391,13 +375,12 @@ def _rank_sparse_mod(columns, p: int) -> int:
     """Row-echelon rank over GF(p) of a sparse integer matrix given by its
     *columns* (each a ``{row: coeff}`` dict).  Sparse Gaussian elimination
     with normalized pivots; operates only on the nonzero structure, so it is
-    fast and low-memory for the extremely sparse boundary matrices of a Squier
-    complex.  Reduces mod p lazily; a column is dropped once it vanishes.
+    fast and low-memory for the extremely sparse boundary matrices of this
+    model.  Reduces mod p lazily; a column is dropped once it vanishes.
 
-    One prime is enough for an exact Betti number *given a cross-check*
-    (below); we compute over GF(2) and GF(3) and report agreement, which
-    certifies the rational Betti number unless H₁ carries simultaneous 2- and
-    3-torsion — astronomically unlikely for these complexes.
+    Each returned rank is exact over its stated field.  Agreement over GF(2)
+    and GF(3) is only a cross-check; it neither computes integral homology nor
+    certifies absence of torsion at other primes.
     """
     pivot: dict[int, dict[int, int]] = {}   # row -> normalized pivot column
     rank = 0
@@ -447,9 +430,13 @@ def _graph_components(sq: SquierComplex) -> int:
 
 
 def homology(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
-    """Compute the first homology ``H₁(ℱ) = ker ∂₁ / im ∂₂`` of the Squier
-    complex, exactly (sparse, over GF(p) for two primes) plus the graph
-    connectivity for ``b₀``.
+    """Compute homology of the constructed chain model over finite fields.
+
+    The field computations are exact, but the complex itself is the
+    endpoint-collapsed model described in the module warning.  With the
+    default primes, historical key ``b1_q`` is the GF(2) headline value; if
+    2 is omitted it uses the first requested prime.  It is **never** a
+    rational computation.
 
     Returns a dict::
 
@@ -457,11 +444,11 @@ def homology(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
           'connected'    : bool,  # b₀ == 1 ?
           'cycle_rank'   : int,   # dim ker ∂₁ = nE − rank ∂₁ = E − V + b₀
           'rank_d1'      : int,   # rank ∂₁ = V − b₀   (exact, field-free)
-          'rank_d2'      : int,   # rank ∂₂ over GF(2)
-          'b1_q'         : int,   # first Betti number (GF(2) headline)
+          'rank_d2'      : int,   # GF(2) by default; else first requested p
+          'b1_q'         : int,   # same field convention; never Q
           'b1_f2'        : int,   # b₁ over GF(2)
           'b1_f3'        : int,   # b₁ over GF(3)   (independent cross-check)
-          'torsion_free' : bool,  # do GF(2) and GF(3) agree on b₁?
+          'torsion_free' : bool,  # legacy name: requested-field agreement
           'n_vertices'   : int,
           'n_edges'      : int,
           'n_cells'      : int,
@@ -470,7 +457,8 @@ def homology(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
 
     ``b₀`` and ``rank ∂₁`` come from graph connectivity (exact over ℤ).
     ``rank ∂₂`` is computed sparsely over GF(2) (headline) and GF(3)
-    (cross-check); agreement certifies the rational Betti number.  This is
+    (cross-check); agreement does not certify rational or integral homology.
+    This is
     orders of magnitude faster and lighter than dense fraction-free
     elimination — the entire POSITIVE + NEG run completes in seconds.
     """
@@ -484,9 +472,8 @@ def homology(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
     rank_d2 = rank_d2_p.get(2, next(iter(rank_d2_p.values())))
     b1_q = b1_p.get(2, next(iter(b1_p.values())))
     agree = (len(set(b1_p.values())) == 1)
-    # work-5: second homology of the 2-complex  H₂ = ker ∂₂  (im ∂₃ = 0 here).
-    # b₂ = nC − rank ∂₂.  For a connected simply-connected 2-complex this also
-    # equals χ − 1 = V − E + C − 1, a field-free cross-check.
+    # Work-5 legacy second-homology diagnostic for this displayed 2-term
+    # endpoint model: H₂ = ker ∂₂ because no ∂₃ is included here.
     b2_p = {p: nC - rank_d2_p[p] for p in primes}
     b2_q = b2_p.get(2, next(iter(b2_p.values())))
     b2_agree = (len(set(b2_p.values())) == 1)
@@ -501,7 +488,7 @@ def homology(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
         "b1_f3": b1_p.get(3),
         "rank_d2_p3": rank_d2_p.get(3),
         "torsion_free": agree,
-        # work-5: π₂ / contractibility
+        # work-5: legacy GF(p) higher-homology diagnostics
         "b2_q": b2_q,
         "b2_f2": b2_p.get(2),
         "b2_f3": b2_p.get(3),
@@ -516,65 +503,57 @@ def homology(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
 
 
 def betti1(sq: SquierComplex) -> int:
-    """The first Betti number ``b₁(ℱ)`` over ℚ — the headline invariant.
-    ``b₁ = 0`` ⟺ the Squier complex is rationally simply connected ⟺
-    the joinability diamonds are coherent (no essential 1-loop)."""
+    """Return the default GF(2) first-Betti diagnostic ``b1_q``.
+
+    Vanishing is an abelian finite-field statement only; it does not imply
+    simple connectivity, trivial ``π₁``, coherence, or FDT.
+    """
     return homology(sq)["b1_q"]
 
 
 def is_simply_connected(sq: SquierComplex) -> bool:
-    """True iff the Squier complex has ``b₁ = 0`` (over ℚ) AND the 1-skeleton
-    is connected — i.e. the fiber is both connected (π₀, confluence) and
-    rationally simply connected (π₁, coherence of confluence)."""
+    """Legacy predicate: connected 1-skeleton and ``H₁(-; GF(2)) = 0``.
+
+    Despite its preserved name, this does **not** test simple connectivity or
+    a fundamental group.  It also does not establish confluence or FDT.
+    """
     h = homology(sq)
     return h["connected"] and h["b1_q"] == 0
 
 
-# ---- work-5: higher homology, 3-cells / syzygies, contractibility --------
+# ---- work-5: ambient redex-subset higher-chain experiment ----------------
 #
-# Work-4 closed the π₁ story (b₁ = 0: the Squier 2-complex is simply
-# connected).  The natural sequel (work-4 option (D), §14 / §25.12) is the
-# **π₂ / contractibility** question: is ℱ(R) *contractible* onto its unique
-# normal form, or do essential 2-spheres survive that no 3-cell fills?
-#
-# For a simply-connected 2-complex, contractibility ⟺ H₂ = ker ∂₂ = 0 (by
-# Hurewicz + Whitehead: a simply connected CW complex is contractible iff all
-# reduced homology vanishes; for a 2-complex only H̃₀, H₁, H₂ can be nonzero).
-# Equivalently χ = V − E + C = 1.  We find b₂ = 0 for single-overlap seeds but
-# b₂ > 0 whenever the forward closure carries multiple overlapping redexes:
-# the joinability diamonds are coherent *locally* (every 1-loop filled) but
-# *redundant globally* (there are syzygies among the 2-cells).
-#
-# The remedy (§14 "relations among relations"): attach **3-cells**, one per
-# triple of redexes at a peak term, whose boundary is the three pairwise
-# joinability diamonds of that triple.  Over GF(2) these boundaries are
-# automatically in ker ∂₂ (the three diamonds' boundary-walks cancel
-# pairwise — each shared reduction path is traversed by exactly two of the
-# three diamonds), so ∂₂ ∘ ∂₃ = 0 is a theorem, not just an observation.
-# Whether these 3-cells *generate* all of ker ∂₂ (i.e. whether the
-# 3-complex is exact at C₂, b₂⁽³⁾ = 0) is the empirical question that decides
-# contractibility of the 3-skeleton.
+# These higher columns are generated combinatorially from subsets of distinct
+# one-step reduct *endpoints*.  They do not retain redex occurrences or typed
+# faces, and hence are not certified polygraphic syzygies or an Anick
+# resolution.  Their finite-field homology remains useful experimental data;
+# its former π₂/contractibility interpretation is retracted.
 
 def three_cell_boundaries(sq: SquierComplex) -> list[dict]:
-    """Sparse boundary columns ∂₃ of the 3-cells (one per triple of redexes
-    at a peak 0-cell) as ``{2-cell-index: ±1}`` dicts.
+    """Sparse ∂₃ columns of the ambient reduct-endpoint simplex model.
 
-    For a peak term C carrying redexes r₁, r₂, r₃ with one-step reducts
-    k₁, k₂, k₃, the 3-cell's boundary is the three pairwise joinability
-    diamonds
+    These columns are indexed by triples of recorded distinct reduct
+    endpoints whose three pairwise cells exist.  This is not an enumeration
+    of genuine polygraphic 3-cells: occurrence labels and face witnesses have
+    already been discarded.
+
+    For a peak term C carrying recorded redexes r₁, r₂, r₃ with distinct
+    one-step reduct endpoints k₁, k₂, k₃, the constructed column uses the
+    three pairwise endpoint columns
 
         ∂₃[C; r₁,r₂,r₃] = ±(C;r₁,r₂) ± (C;r₁,r₃) ± (C;r₂,r₃),
 
-    looked up via ``sq.branch_cells``.  Triples whose three pairwise 2-cells
-    do not all exist (e.g. two redexes share a reduct key) are skipped —
-    they are degenerate and carry no syzygy.
+    looked up via ``sq.branch_cells``.  Triples whose three pairwise columns
+    do not all exist (e.g. two redexes share a reduct key) are skipped.  That
+    is an implementation convention, not a theorem that the omitted
+    occurrence-level branching is degenerate.
 
     Over GF(2) the signs are irrelevant; over GF(3) we use the oriented
     boundary of the 3-simplex ``[r₁,r₂,r₃]`` (face opposite rᵢ carries
-    sign (−1)ⁱ), which is the standard polygraph convention.  The 2-cell's
-    own orientation (from its boundary walk) is taken as given; the GF(2)
-    computation is sign-free and is the headline, with GF(3) as a cross-check
-    on the rational value.
+    sign (−1)ⁱ), an arbitrary simplex-orientation convention for this
+    endpoint model.  The closed-list column's orientation is taken as given.
+    GF(2) is sign-free and GF(3) is another finite-field check; neither
+    computes a rational or polygraphic invariant.
     """
     cols3: list[dict[int, int]] = []
     for kc, reducts in sq.reduct_map.items():
@@ -587,7 +566,7 @@ def three_cell_boundaries(sq: SquierComplex) -> list[dict]:
             c13 = sq.branch_cells.get((kc, frozenset((k1, k3))))
             c23 = sq.branch_cells.get((kc, frozenset((k2, k3))))
             if c12 is None or c13 is None or c23 is None:
-                continue          # degenerate triple (shared reduct): skip
+                continue          # incomplete under endpoint-key convention
             # oriented boundary of [r1,r2,r3]: +face(23) -face(13) +face(12)
             d: dict[int, int] = {}
             for idx, sgn in ((c23, 1), (c13, -1), (c12, 1)):
@@ -600,13 +579,11 @@ def three_cell_boundaries(sq: SquierComplex) -> list[dict]:
 
 def check_chain_complex(sq: SquierComplex, p: int = 2) -> dict:
     """Verify the chain-complex conditions ∂₁∘∂₂ = 0 and ∂₂∘∂₃ = 0 over
-    GF(p), sparsely.  These are the *coherence* conditions: ∂₁∘∂₂ = 0 says
-    every 2-cell boundary is a 1-cycle (the joinability diamond closes — the
-    π₁ / FDT condition of work-4); ∂₂∘∂₃ = 0 says every 3-cell boundary is a
-    2-cycle (the syzygy closes — the π₂ condition of work-5).  A *negative*
-    ``max_defect`` is the homological signature of non-confluence (work-4 §3.4):
-    a 2-cell whose two joining paths land at different vertices gives
-    ∂₁∘∂₂ ≠ 0.
+    GF(p), sparsely.  These are chain identities for the constructed
+    endpoint/subset matrices, not π₁, FDT, π₂, or coherence theorems.
+    Since this implementation stores only already-closed vertex walks, a
+    passing ``d1d2_ok`` cannot diagnose confluence; it mostly confirms the
+    incidence bookkeeping and telescoping identity.
 
     Returns ``{'d1d2_max': int, 'd2d3_max': int, 'd1d2_ok': bool,
     'd2d3_ok': bool, 'n_three_cells': int}``.
@@ -641,19 +618,18 @@ def check_chain_complex(sq: SquierComplex, p: int = 2) -> dict:
 
 
 def homology3(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
-    """Homology of the **3-skeleton** ℱ₃ (2-complex plus the syzygy 3-cells
-    of :func:`three_cell_boundaries`).
+    """Finite-field homology of the legacy 3-dimensional chain model.
 
     With the 3-cells attached, ``H₂ = ker ∂₂ / im ∂₃`` and ``H₃ = ker ∂₃``
-    (there are no 4-cells).  The 3-skeleton is *contractible* iff
-    ``b₁ = b₂ = b₃ = 0`` (with b₀ = 1): every essential loop, 2-sphere, and
-    3-sphere is filled.  This is the strongest rewrite-theoretic coherence
-    statement — a finite *free resolution* of the ground ring by the rewrite
-    complex (the Anick resolution at the circuit layer; §25.12).
+    (there are no 4-cells).  The returned ``contractible`` field is a legacy
+    boolean meaning only that the sampled finite-field Betti numbers vanish
+    and the displayed chain identities pass.  Acyclicity over sampled fields
+    does not prove topological contractibility, and this construction is not
+    an Anick/free resolution.
 
     Returns the homology-1 dict augmented with ``b2_q``, ``b3_q``, the ∂₃ rank,
-    the chain-complex coherence flags, and ``contractible`` (whether the
-    3-skeleton is contractible, assuming b₀ = 1).
+    the chain-identity flags, and ``contractible`` (the preserved name for
+    the finite-field vanishing predicate described above).
     """
     base = homology(sq, primes=primes)
     cols2 = chain_boundaries(sq)[1]
@@ -693,40 +669,27 @@ def homology3(sq: SquierComplex, primes: tuple = (2, 3)) -> dict:
 
 def betti2(sq: SquierComplex) -> int:
     """The second Betti number ``b₂(ℱ₂) = ker ∂₂`` of the 2-skeleton (no
-    3-cells) over GF(2).  ``b₂ = 0`` ⟺ the simply-connected 2-complex is
-    contractible; ``b₂ > 0`` counts essential 2-spheres (syzygies among the
-    joinability diamonds that the 2-skeleton does not resolve)."""
+    3-cells) over GF(2).  It is a homology dimension for the constructed
+    endpoint model; it does not by itself classify ``π₂`` or
+    contractibility."""
     return homology(sq)["b2_q"]
 
 
 def is_contractible(sq: SquierComplex) -> bool:
-    """True iff the 3-skeleton ℱ₃ is contractible (b₀ = 1, b₁ = b₂ = b₃ = 0,
-    and ∂₂∘∂₃ = 0).  This is the strongest coherence statement: the rewrite
-    complex is a finite free resolution of the ground ring."""
+    """Return the legacy finite-field acyclicity flag from :func:`homology3`.
+
+    Despite its preserved name, this is not a topological contractibility or
+    free-resolution test.
+    """
     return homology3(sq)["contractible"]
 
 
-# ---- work-5: the full n-cell tower (Anick resolution profile) ------------
+# ---- work-5: ambient reduct-subset simplex tower --------------------------
 #
-# The level-by-level picture that emerges (verified below) is the rewrite-
-# theoretic incarnation of the **Anick resolution**:
-#
-#   • the 2-complex is simply connected (b₁ = 0, work-4) but b₂ > 0;
-#   • attaching 3-cells (one per triple of redexes) kills all of b₂
-#     (b₂⁽³⁾ = 0), but the 3-cells are themselves linearly dependent
-#     (b₃ = ker ∂₃ > 0) for deep-overlap seeds;
-#   • attaching 4-cells (one per quadruple) kills b₃, but introduces b₄, …
-#
-# At every level n ≥ 3 the boundary ∂ₙ follows the simplicial rule
-#
-#     ∂ₙ[peak; r₁,…,rₙ] = Σᵢ (−1)ⁱ · [peak; r₁,…,r̂ᵢ,…,rₙ],
-#
-# so ∂ₙ₋₁ ∘ ∂ₙ = 0 over GF(2) is automatic (each (n−2)-face is shared by
-# exactly two (n−1)-faces).  The d = 2 boundary is the geometric joinability
-# *walk* (not simplicial); the simplicial tower starts at d = 3 and sits on
-# top of it.  Whether the tower *terminates* (a finite free resolution /
-# contractibility of the full complex) is the Anick finiteness question for
-# the circuit rewrite system.
+# At dimension d >= 3 this attaches the ordinary simplicial boundary to
+# d-element subsets of distinct reduct endpoints.  The construction is useful
+# for matrix experiments, but it is not an Anick resolution and has no proved
+# implication for the homotopy type of the genuine rewrite polygraph.
 
 def verify_chain_complex(sq: SquierComplex, max_height: int = 12,
                           p: int = 2) -> dict:
@@ -734,9 +697,9 @@ def verify_chain_complex(sq: SquierComplex, max_height: int = 12,
     dimension of the cell tower.  Returns ``{'defects': {d: max_defect},
     'all_ok': bool, 'height': int}``.  For d ≥ 3 this is guaranteed by the
     simplicial boundary identity (each (d−2)-face is shared by exactly two
-    (d−1)-faces); the nontrivial checks are ∂₁∘∂₂ = 0 (the joinability
-    diamonds close — the π₁ condition) and ∂₂∘∂₃ = 0 (the syzygies close —
-    the bridge from the geometric 2-cell walks to the simplicial tower)."""
+    (d−1)-faces).  The low-dimensional checks confirm telescoping of the
+    stored closed lists and compatibility with the ambient reduct-subset
+    columns.  Neither identity computes a homotopy group."""
     prof = cell_tower(sq, max_height=max_height)
     cold = prof["boundary_columns"]
     height = prof["height"]
@@ -761,20 +724,21 @@ def verify_chain_complex(sq: SquierComplex, max_height: int = 12,
 
 
 def cell_tower(sq: SquierComplex, max_height: int = 12) -> dict:
-    """Build the full n-cell tower of the Squier complex and report the
+    """Build the ambient reduct-subset simplex tower and report its
     Betti profile ``b₀, b₁, …, bₖ`` (k = tallest peak), the cell counts, and
     the boundary ranks at each dimension.
 
-    Cells of dimension d ≥ 2 are indexed by ``(peak_key, frozenset of d
-    one-step reduct keys)``; the d = 2 cells are the joinability diamonds
-    (boundary = geometric walk), and d ≥ 3 cells carry the simplicial
-    boundary (sum of d faces).  A d-cell is admitted only if all its
-    (d−1)-faces exist (no degenerate / shared-reduct subsets).
+    Columns of dimension d ≥ 2 are indexed by ``(peak_key, frozenset of d
+    one-step reduct keys)``; the d = 2 columns are the stored endpoint-level
+    closed walks, and d ≥ 3 columns carry the ambient simplicial boundary
+    (sum of d faces).  A d-column is admitted only if all its
+    (d−1)-faces exist under the endpoint-key convention.
 
     Returns a dict with ``'counts'`` (list, counts[d] = #d-cells),
     ``'ranks'`` (ranks[d] = rank ∂d over GF(2)), ``'bettis'``
     (bettis[d] = bd), ``'height'`` (tallest dimension with a cell), and
-    ``'contractible'`` (all bettis vanish for d ≥ 1 with b₀ = 1).
+    ``'contractible'`` (legacy name for vanishing computed GF(2) Betti
+    numbers with ``b₀ = 1``; not a topological conclusion).
     """
     cols1, cols2, vidx, eidx = chain_boundaries(sq)
     nV, nE, nC2 = len(sq.vertex_keys), len(sq.edges), len(sq.two_cells)
@@ -787,8 +751,8 @@ def cell_tower(sq: SquierComplex, max_height: int = 12) -> dict:
     # seed d=3,4,… from the reduct_map (peaks and their reduct keys)
     for kc, reducts in sq.reduct_map.items():
         rkeys = [k for (_, k) in reducts]
-        # dedupe reduct keys that coincide (degenerate); keep one redex each
-        # but only distinct keys can form non-degenerate cells
+        # Endpoint collapse deduplicates coincident reduct keys, even when
+        # they arose from distinct rule/redex occurrences.
         distinct = sorted(set(rkeys))
         n = len(distinct)
         for d in range(3, min(n, max_height) + 1):
@@ -852,50 +816,23 @@ def cell_tower(sq: SquierComplex, max_height: int = 12) -> dict:
     }
 
 
-# ---- work-6: minimal presentation (presentation-redundant 2-cells) -------
+# ---- work-6: unsafe same-boundary quotient (legacy API) ------------------
 #
-# Work-5 closed the π₂ story on every SEED with a valid chain complex
-# (13/14, the Squier complex of the positive fragment), but left 10/119
-# random positive circuits with residual b₂ > 0 — valid chain complex,
-# simply connected (b₁ = 0), yet 2-cycles in ker ∂₂ that the local
-# simplicial n-cell tower does not kill.  Work-5 §6.B conjectured these
-# needed a "refined Anick (overlap-only) resolution".
-#
-# Work-6 pins down the actual cause (sharper than that conjecture): the
-# residual b₂ is **presentation redundancy**, not missing higher cells.
-# The Squier complex attaches one 2-cell per *branching* (per redex-pair at
-# a peak), but two distinct branchings can have the SAME joinability-diamond
-# boundary — most often when Frobenius coassociativity (``fuse``, the
-# COPY(COPY(x))→COPY(x) rule) interacts with a copy-mul/copy-add redex at a
-# different COPY in the same term: the two independent squares share their
-# joining walk.  Each such duplicate pair contributes a spurious 2-cycle to
-# H₂ (the difference of two disks with identical boundary is an unfilled
-# 2-sphere), inflating b₂.
-#
-# The minimal Squier complex identifies 2-cells with equal ∂₂-column (one
-# 2-cell per DISTINCT joinability-diamond boundary).  This is the standard
-# *minimal presentation* of the 2-skeleton, analogous to keeping one relator
-# per consequence in a group presentation.  On it the n-cell tower is
-# contractible on EVERY seed AND every random positive circuit (119/119):
-# the residual cases were presentation redundancy all the way down.
+# Distinct 2-cells with the same attaching boundary can form a genuine
+# 2-sphere.  Identifying them is not a presentation simplification unless an
+# explicit 3-cell supplies the identification.  The routine below is retained
+# only to reproduce the historical matrix quotient; its former "minimal
+# presentation" and contractibility interpretation is retracted.
 
 def minimal_presentation(sq: SquierComplex) -> SquierComplex:
-    """Return the *minimal* Squier complex: a copy of ``sq`` whose 2-cells
-    have been deduplicated by ∂₂-column (one 2-cell per distinct
-    joinability-diamond boundary), with ``branch_cells`` remapped so the
-    3-cell / tower machinery sees the merged indexing.
+    """Apply the historical quotient that merges equal GF(2) ∂₂ columns.
 
-    Two 2-cells with the same ∂₂-column represent the SAME 2-dimensional
-    coherence law (the same relation among 1-cells); recording both is a
-    presentation redundancy whose difference is a spurious 2-cycle in
-    ker ∂₂.  Merging is a homological quotient of C₂ that is compatible
-    with ∂₂ (constant on equivalence classes) and ∂₃ (remapped), so it
-    preserves ∂² = 0 and b₁ while killing exactly the presentation-redundant
-    contribution to b₂.
-
-    Sound: ∂₁∘∂₂ = 0 and b₁ are unchanged (duplicate columns add no rank);
-    the tower recomputed on the minimal complex is the contractibility
-    invariant free of Frobenius-copy redundancy (work-6).
+    The function name is preserved for compatibility.  This operation changes
+    ``C₂`` and can kill genuine ``H₂``: equal attaching maps do not make two
+    disks the same cell.  Use it only to reproduce work-6's quotient matrix,
+    not as a homotopy-preserving minimal presentation.  A sound elimination
+    would require explicit elementary collapses or 3-cells witnessing each
+    identification.
     """
     import copy as _copy
     cols2 = chain_boundaries(sq)[1]
@@ -918,34 +855,33 @@ def minimal_presentation(sq: SquierComplex) -> SquierComplex:
     return new
 
 
-# ---- critical triples / syzygies (§14, "relations among relations") ------
+# ---- sampled triple-order endpoint checks (legacy syzygy API) ------------
 
 @dataclass
 class TripleResult:
-    """Outcome of resolving three overlapping redexes in two different orders.
+    """Endpoint result for two sampled orders of three initial redexes.
 
     For a seed with redexes r₁, r₂, r₃, fixing one redex to fire *last*
-    leaves two orders for the first two; the two resulting circuits reduce to
-    the unique normal form (confluence).  The *syzygy* question is whether the
-    two resolution orders give *the same joining diamond* — equivalently,
-    whether the 2-cells already cohere.  Polynomially this is automatic (every
-    path preserves eval); structurally it is the content of the π₁ check."""
+    leaves two orders for the first two.  The legacy ``all_syz`` flag records
+    whether the two sampled resolution orders reduce to the same terminal
+    ``canon_key``.
+    This is an endpoint/normal-form check, not equality of 2-cells, a syzygy
+    certificate, or a ``π₁`` computation."""
     name: str
     n_redexes: int
     n_triples: int          # number of unordered redex-triples examined
-    all_syz: bool           # do all triples cohere (same joining NFs)?
+    all_syz: bool           # legacy name: did sampled terminal keys agree?
 
 
 def critical_triples(seeds, completion: bool = False) -> list[TripleResult]:
     """Enumerate, for every seed carrying ≥ 3 redexes, all unordered triples
-    of redexes and check the **syzygy** condition: resolving the triple by two
-    different total orders (within each order, redexes fire one at a time and
-    the intermediate is reduced) reaches the same normal form.
+    of redexes and compute the legacy endpoint-agreement flag: resolve the
+    triple by two sampled total orders (within each order, redexes fire one at
+    a time and the intermediate is reduced), then compare terminal keys.
 
-    This is the 3-cell / "relation among relations" level of §14.  When every
-    triple coheres, the 2-cells (joinability diamonds) form a simply-connected
-    2-skeleton on these overlaps — there is no essential 2-loop, i.e. no
-    missing coherence law among the three rules.
+    This checks equality of sampled terminal normal-form keys only.  It does
+    not compare rewrite paths modulo 2-cells and therefore does not establish
+    a relation among relations, simple connectivity, or absence of 2-loops.
     """
     out: list[TripleResult] = []
     for name, builder in seeds:
@@ -989,7 +925,7 @@ def critical_triples(seeds, completion: bool = False) -> list[TripleResult]:
     return out
 
 
-# ---- seeds that carry ≥3 redexes (for the syzygy experiment) ------------
+# ---- seeds that carry ≥3 redexes (endpoint-order experiment) ------------
 
 from .circuit import var, const, add, mul, neg, copy  # noqa: E402
 from .critical import (  # noqa: E402
@@ -1003,8 +939,8 @@ _A = var("a"); _B = var("b"); _C = var("c"); _D = var("d")
 
 def _syz_three_factors() -> Circuit:
     """(a+b)(c+d)(e+f): three ADD factors under one MUL — three overlapping
-    distributivity redexes.  The syzygy: distributing in any order reaches
-    the same fully-expanded form (an associativity-of-distributivity cell)."""
+    distributivity redexes; a candidate for comparing terminal keys after
+    different sampled distribution orders."""
     return mul(add(_A, _B), add(_C, _D), add(var("e"), var("f")))
 
 
@@ -1024,8 +960,8 @@ def _syz_fuse_copy_add_copy() -> Circuit:
     return copy(copy(add(_A, _B, _C)))
 
 
-# Syzygy-candidate seeds: built to carry ≥3 overlapping redexes, so that the
-# 3-cell / syzygy analysis is non-trivial.  (POSITIVE_SEED_BUILDERS already
+# Triple-order candidate seeds: built to carry ≥3 overlapping redexes, so
+# the endpoint-agreement experiment is non-trivial.  (POSITIVE_SEED_BUILDERS already
 # contains several multi-redex seeds; we add a few deeper ones here.)
 SYZYGY_SEEDS = [
     ("SYZ-1 (a+b)(c+d)(e+f)        [dist × dist × dist]",
@@ -1041,9 +977,9 @@ SYZYGY_SEEDS = [
 
 def homology_of_seeds(seeds, completion: bool = False,
                        max_terms: int = 40000) -> list[tuple[str, dict]]:
-    """Build the Squier complex of each seed *individually* and report its
-    homology.  (Each seed's forward closure is its own fiber-fragment; the
-    headline is the per-fiber ``b₁``.)"""
+    """Build the endpoint-level model of each seed separately and report its
+    finite-field homology diagnostics.  A forward closure is only a sampled
+    fragment, not a proved full evaluation fiber."""
     out = []
     for name, builder in seeds:
         seed = builder()
@@ -1056,11 +992,12 @@ def homology_of_seeds(seeds, completion: bool = False,
 
 def homology3_of_seeds(seeds, completion: bool = False,
                        max_terms: int = 40000) -> list[tuple[str, dict]]:
-    """Like :func:`homology_of_seeds` but reports the **3-skeleton** homology
-    (work-5): attaches the syzygy 3-cells (one per triple of redexes at a
-    peak) and returns ``b₂``, ``b₃``, the ∂₃ rank, the chain-complex
-    coherence flags, and ``contractible``.  This is the π₂ / contractibility
-    analysis layered on the work-4 π₁ result."""
+    """Like :func:`homology_of_seeds`, with ambient triple-subset columns.
+
+    Returns finite-field ``b₂``/``b₃`` diagnostics, the ∂₃ rank,
+    chain-identity flags, and the legacy ``contractible`` boolean.  These are
+    not π₂ or topological-contractibility computations.
+    """
     out = []
     for name, builder in seeds:
         seed = builder()

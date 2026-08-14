@@ -8,7 +8,15 @@ set_option linter.style.header false
 
 /-! # Work-17: the general simplicial identity `∂² = 0` and the
 dimension-parameteric Squier chain complex (audit-1.md §4.3 / §7 step 7,
-the unification prong; work-16 §6 item (7g)) -/
+the unification prong; work-16 §6 item (7g))
+
+**Audit-2 correction (stage 39).**  Despite the historical module/name, the
+formal complex here is the full ambient simplex on all lists of circuits:
+`Simplex σ := List (Circuit σ)`.  Its generators are not restricted to rewrite
+occurrences, parallel rewrite paths, critical branchings, or higher
+polygraphic cells.  The general `∂² = 0` theorem is the ordinary simplicial
+identity for that ambient complex; it is not a classification, coherence, or
+Squier/Anick-generation theorem. -/
 
 namespace EnvLean.SquierGeneral
 

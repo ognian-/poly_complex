@@ -2,6 +2,14 @@
 # the `Node` variant-type refactor and the unblocking of Stage V
 # (audit-1.md §4.4 / §7 step 2)
 
+> **Audit-2 correction (work 39).**  The Node variant refactor and its
+> payload/reference regressions remain valid.  The repeated confluence, FDT,
+> Anick, contractibility, universal-fiber, and monodromy claims below were
+> inherited from works 3--6 and are retracted: the critical-pair list was not
+> mechanically exhaustive, finite-field homology does not determine `pi1`,
+> and the redex-subset tower is an ambient simplex presentation.  All such
+> totals below are historical regression labels, not theorem evidence.
+
 This log takes the step the retrospective audit ranks as **the hygiene
 prerequisite for the largest remaining research frontier**, and which every
 rewrite-system work log since work-3 has named, deferred, and re-flagged:

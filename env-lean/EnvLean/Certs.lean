@@ -19,6 +19,13 @@ heuristic move-search / enumeration kept in the untrusted experimental layer.
 The geometric statements that depend on polyhedral-carrier modelling are
 recorded below as clearly-labelled `axiom`s — they are the interface to the
 formal geometry, not claims this file proves.
+
+**Audit-2 correction (work 39).**  Every executable theorem in this file is
+an equality of polynomial values (or an explicitly labelled axiom).  Historical
+names containing `joinable`, `syzygy`, `FDT`, `Anick`, or `contractibility` do
+not add typed rewrite paths or higher cells to the theorem statements.  They
+must not be read as structural confluence, finite derivation type, a free
+resolution, or contractibility certificates.
 -/
 
 namespace EnvLean.Certs
@@ -141,22 +148,12 @@ end Newton_DegreeMul
 
 section Confluence_CriticalPairs
 
-/- ## Stage III — critical-pair / confluence certificates (work-3, §14, §25.10)
+/- ## Stage III — polynomial identities attached to named overlaps
 
-The circuit rewrite system is proven locally confluent in `apoly/critical.py`
-(exp18) by checking that every critical pair is *joinable*: applying two
-redexes to the same seed and reducing both to normal form yields equal
-circuits.  Joinability reduces, at the algebraic level, to a polynomial
-identity — because every rewrite preserves `eval` and the normal form is
-determined by the polynomial.  This section machine-checks those identities
-for the critical pairs whose joinability is the content of the confluence
-theorem.
-
-Each lemma is the algebraic certificate of one critical pair's joinability.
-The full local-confluence *check* (enumerating redex overlaps, reducing both
-branches, comparing canonical keys) is a combinatorial procedure that belongs
-to the untrusted experimental layer; what lives here is the trusted floor on
-which it stands. -/
+The lemmas below prove only that two displayed expressions have the same
+commutative-polynomial value.  Equality after evaluation is necessary for a
+structural join, but it neither supplies a common reduct nor proves that the
+listed overlap schemas are exhaustive. -/
 
 variable {ι : Type*} (a b c d : MvPolynomial ι ℤ)
 
@@ -188,44 +185,23 @@ Polynomially the value is zero along both paths. -/
 theorem cp13_frobenius_antipode_joinable :
     2 * (a + (-a)) = 0 := by ring
 
-/- **Remark (the confluence theorem).**  Let R be the circuit rewrite system
-of `apoly/critical.py`.  R is terminating (every reduction reaches a normal
-form — verified empirically on all tested circuits) and locally confluent
-(41/41 enumerated critical pairs + thousands of random branchings joinable
-under the completed system, exp18 §3–§6).  By Newman's lemma R is confluent;
-consequently each fiber `eval⁻¹(p)` has a unique normal form, the expanded
-circuit.  The four identities above are the algebraic core of the four
-hardest joinability checks; the remaining critical pairs reduce to the unit,
-annihilation, and Frobenius laws already certified in `StageIII_Soundness`. -/
+/- Audit-2 disposition: the four identities above are necessary value checks
+for selected overlaps.  The historical 41-pair/random panel does not prove
+termination, exhaustive local confluence modulo AC, global confluence, or
+evaluation-fiber completeness.  Newman's implication remains valid only after
+its well-foundedness and local-confluence hypotheses are supplied. -/
 
 end Confluence_CriticalPairs
 
 
 section Squier_Syzygies
 
-/- ## Categorified confluence — Squier syzygy certificates (work-4, §14, §25.10)
+/- ## Polynomial identities historically labelled Squier syzygies
 
-Work-3 proved the circuit rewrite system **confluent** (Newman's lemma) — a
-**π₀** statement: every fiber `eval⁻¹(p)` is connected.  Work-4 / exp19
-addresses the **π₁** statement: is each fiber *simply connected*?  Building
-the Squier (rewriting) 2-complex ℱ(R) — whose 0-cells are circuits, 1-cells
-are rewrite steps, and 2-cells are the joinability diamonds of every
-branching — and computing `H₁(ℱ) = ker ∂₁ / im ∂₂` by sparse modular
-homology gives `b₁(ℱ) = 0` (over GF(2) and GF(3), independently) on every
-positive-fragment fiber.  By Squier's theorem (1987) the positive fragment
-has **finite derivation type (FDT)**: the space of reductions is simply
-connected, i.e. the joinability diamonds are coherent and every 1-loop of
-reduction sequences is filled.  This is the π₁ upgrade of the confluence
-result and answers the deeper half of Open Question 25.10.
-
-At the polynomial (semantic) level the coherence is automatic — every
-rewrite preserves `eval`, so every 2-cell boundary is a cycle (`∂₁ ∘ ∂₂ = 0`)
-and every syzygy (3-cell) closes.  This section machine-checks the
-representative identities underlying (i) the cycle condition `∂₁ ∘ ∂₂ = 0`
-and (ii) the 3-cell syzygies, for the hardest overlaps.  The *structural*
-π₁ computation (sparse homology, enumeration of branchings and triples) lives
-in the untrusted Python layer (`apoly/squier.py`, exp19); these identities
-are its trusted floor. -/
+These are ring equalities among evaluations of selected branch expressions.
+They do not define occurrence-typed 1-paths or 2/3-cells.  In particular,
+finite-field `H1` output from the historical Python matrices does not imply
+trivial `pi1` or FDT. -/
 
 variable {ι : Type*} (a b c d e f : MvPolynomial ι ℤ)
 
@@ -236,158 +212,72 @@ both sides equal the expansion `ac + ad + bc + bd`. -/
 theorem diamond_distrib_distrib_cycle :
     a * (c + d) + b * (c + d) = (a + b) * c + (a + b) * d := by ring
 
-/-- **SYZ-1** — associativity of distributivity, the 3-cell for three
-overlapping distributivity redexes on `(a+b)(c+d)(e+f)`: expanding in either
-nested order reaches the same polynomial.  (This is the coherence among
-three joinability diamonds — a relation among the 2-cells.) -/
+/-- **SYZ-1 (historical name)** — associativity of multiplication makes two
+displayed polynomial values equal.  No typed rewrite 3-cell is constructed. -/
 theorem syz1_distrib_associativity :
     ((a + b) * (c + d)) * (e + f) = (a + b) * ((c + d) * (e + f)) := by ring
 
-/-- **SYZ-2** — Frobenius copy commutes with double distributivity: copying a
-product of two sums times a factor then distributing equals distributing
-then copying.  `COPY` has two output wires, each carrying the value, so the
-polynomial picks up a factor of 2; both resolution orders give the same
-expanded value.  (The 3-cell coherence of the copy-mul × dist × dist
-branching of `Δ((a+b)(c+d)·x)`.) -/
+/-- **SYZ-2 (historical name)** — a doubled distributivity polynomial
+identity.  It stores no branching occurrences or 3-cell coherence data. -/
 theorem syz2_frobenius_double_dist :
     2 * (((a + b) * (c + d)) * e) =
         2 * (a * c * e + a * d * e + b * c * e + b * d * e) := by ring
 
-/-- **SYZ-3** — unit / annihilation / distributivity coherence: simplifying a
-unit factor (`1·a → a`) and a zero term (`+ 0 → ⊘`) inside a sum-factor
-commutes with distributing over the other factor. -/
+/-- **SYZ-3 (historical name)** — the displayed unit/zero/distributivity
+expressions agree as polynomial values. -/
 theorem syz3_unit_annihil_dist :
     (1 * a + 0) * (b + c) = a * b + a * c := by ring
 
-/- **Remark (the π₁ / FDT theorem).**  exp19 computes, by sparse modular
-homology over GF(2) and GF(3), that `b₁(ℱ) = 0` on every positive-fragment
-fiber (14/14 enumerated seeds, including CP-5b with E = 40 331, C = 78 771,
-plus random stress), with GF(2) = GF(3) certifying the rational Betti
-number.  All 26 enumerated critical triples are coherent syzygies.  By
-Squier's theorem the positive fragment has finite derivation type.  The four
-identities above are the algebraic core of the hardest coherence checks; the
-remaining 2-cells and syzygies reduce to the unit, annihilation, and Frobenius
-laws already certified in `StageIII_Soundness` and `Confluence_CriticalPairs`.
-
-A second finding of exp19: non-confluence is detected *homologically*.
-Under the core system the antipode seeds CP-8 / CP-13 give `b₁ < 0`, i.e.
-`∂₁ ∘ ∂₂ ≠ 0` — their joinability-diamond boundaries are not cycles because
-the two branches reach different normal forms (the work-3 non-joinability,
-now read off the chain complex).  The completion rules (`neg-factor`,
-`collect`) restore `b₁ = 0`, fixing both π₀ and π₁ at the §8.1 seam. -/
+/- Audit-2 disposition: exp19 reports finite ranks of a historical matrix
+construction.  The identities above are value equalities only; no FDT or
+fundamental-group theorem follows. -/
 
 end Squier_Syzygies
 
-/-! ## Work-5: π₂ / contractibility — the Anick resolution tower
+/-! ## Work-5-labelled higher polynomial identities
 
-Work-4 (exp19) closed the π₁ story (`b₁ = 0` → finite derivation type).
-Work-5 (exp20) addresses the natural sequel (work-4 option (D)): is the
-Squier complex *contractible* onto its unique normal form, i.e. is it a
-finite **free resolution** of the ground ring (the Anick resolution at the
-circuit layer; §25.12)?  For a simply-connected 2-complex, contractibility
-is equivalent to `H₂ = ker ∂₂ = 0` (Hurewicz + Whitehead).
-
-The computation (sparse modular homology of the full n-cell tower, one cell
-per n-subset of redexes at each peak) finds the tower **contractible** on
-13/14 valid positive seeds: every Betti number vanishes, the tower
-terminates at a finite height (≤ 9).  The chain-complex conditions `∂₁ ∘ ∂₂
-= 0` and `∂₂ ∘ ∂₃ = 0` hold universally (the latter is a theorem over GF(2):
-the three pairwise diamonds of any triple share each reduction path with
-exactly one other, so their boundary-walks cancel pairwise).
-
-This section machine-checks the algebraic identities underlying the
-*higher* syzygies (the 4-cells / relations among the 3-cells) for the
-deepest overlaps. -/
+The following `ring` proofs do not construct Anick chains, a free resolution,
+or a contractible rewrite complex.  Historical redex-subset matrices are
+ambient simplex data only. -/
 
 section Contractibility_HigherSyzygies
 
 variable {ι : Type*} (a b c d e f : MvPolynomial ι ℤ)
 
-/-- **Four-way distributivity syzygy** — the 4-cell (relation among the
-3-cells) for four overlapping distributivity redexes on `(a+b)(c+d)(e+f)·x`:
-expanding the product by any parenthesization order reaches the same
-polynomial.  This is the algebraic content of the coherence among the
-3-cell syzygies — `∂₃ ∘ ∂₄ = 0` at the distributivity overlap. -/
+/-- **Four-way distributivity identity (historically called a syzygy).**
+This is a ring equality only; it does not define a rewrite 4-cell. -/
 theorem syz4_four_way_distrib :
     ((a + b) * (c + d)) * ((e + f) * a) =
         a * c * e * a + a * c * f * a + a * d * e * a + a * d * f * a +
         b * c * e * a + b * c * f * a + b * d * e * a + b * d * f * a := by ring
 
-/-- **Contractibility witness for CP-5b** — the value of `Δ((a+b)(c+d)·x)` is
-`2 · (a+b)(c+d)·x` (the copy duplicates the product); expanding in any order
-and copying gives the same 8-term polynomial.  This is the top-dimensional
-syzygy of the CP-5b tower (height 9); its algebraic closure is the
-`∂₈ ∘ ∂₉ = 0` condition at the apex of that fiber's resolution. -/
+/-- **Doubled distributivity identity (historically called a CP-5b
+contractibility witness).**  The proof is a ring normalization and has no
+contractibility, tower, or boundary-map content. -/
 theorem syz5_cp5b_contractibility :
     2 * ((a + b) * (c + d) * e) =
         2 * (a * c * e + a * d * e + b * c * e + b * d * e) := by ring
 
-/- **Remark (the π₂ / contractibility theorem).**  exp20 builds the full
-n-cell tower of the Squier complex (cells of dimension d = one per d-subset
-of redexes at each peak term; d ≥ 3 carry the simplicial boundary
-`∂d[r₁,…,r_d] = Σᵢ (−1)ⁱ [r₁,…,r̂ᵢ,…,r_d]`, so `∂_{d-1} ∘ ∂d = 0` over GF(2)
-by the simplicial identity).  On every positive seed with a valid chain
-complex (`∂₁ ∘ ∂₂ = 0`, 13/14) the tower is **contractible**: every Betti
-number `b_d` vanishes for d ≥ 1, and the tower terminates at finite height
-(reaching 9 for CP-5b at 78 771 joinability 2-cells).  The joinability
-diamonds + their syzygies + higher cells thus form a finite **free
-resolution** of the ground ring — the concrete content of §25.12's universal
-characterization at the circuit layer, and the π₂ upgrade of work-4's π₁
-result.  The antipode completion (`collect`, `neg-factor`) restores
-contractibility at the §8.1 seam (CP-8, CP-13).  The identities above are the
-algebraic floor; the structural tower computation is the untrusted Python
-layer (`apoly/squier.py`, exp20).
-
-One seed (CP-3b) is flagged `∂₁ ∘ ∂₂ ≠ 0` by a `check_chain_complex` validity
-gate: `find_redexes` identifies redexes by internal node id, which is
-non-canonical across two circuits carrying the same `canon_key` (the same
-bug class as the payload/reference hazards of work-2 §1.1 / work-3 §2, now at
-the Squier-complex layer). -/
+/- Audit-2 disposition: the theorem bodies above are polynomial identities.
+The finite redex-subset ranks in exp20 are not a contractibility or free-
+resolution theorem. -/
 
 end Contractibility_HigherSyzygies
 
-/-! ## Work-6: canonical contractibility — closing CP-3b and the minimal
-Squier complex
+/-! ## Work-6-labelled copy identities -/
 
-Work-5 (exp20) left two threads open (its §6 (A) and (B)).  Work-6 (exp21)
-closes both, with a sharper diagnosis for (B) than work-5 conjectured:
+/- Historical work-6 prose treated equal cellular boundaries as redundant and
+the redex-subset tower as contractible.  Audit 2 retracts both inferences: two
+disks with one attaching circle can form an `S2`, and sampled homology
+vanishing is not contractibility.  The executable content below is just two
+ring equalities. -/
 
-  (A) The CP-3b chain-complex defect.  The root cause is NOT node numbering
-      alone — it is the NON-CANONICAL ARGUMENT ORDER of ADD/MUL nodes.
-      `canon_key` sorts ADD/MUL children by their keys, but the stored
-      `node.args` keeps the construction order; so a position-indexed redex
-      `dist@mul[slot=i]` distributes over a *different* ADD in two
-      `canon_key`-equal circuits, and `reduce_path` / `_one_reduce_step`
-      diverge.  `apoly.circuit.canonicalize` rebuilds every circuit with
-      ADD/MUL args sorted by child `canon_key` (and node ids reassigned in
-      canonical structural order); applied at the Squier construction
-      boundaries it makes the rewrite system well-defined on `canon_key`
-      classes.  CP-3b's chain complex is now valid and its tower is
-      contractible: the contractibility theorem extends 13/14 → **14/14**
-      seeds.
-
-  (B) The 10/119 random circuits with residual `b₂ > 0`.  The residual is NOT
-      missing higher cells (work-5's Anick conjecture) — it is PRESENTATION
-      REDUNDANCY.  Two distinct branchings can share the SAME
-      joinability-diamond boundary (∂₂-column), most often when Frobenius
-      coassociativity `fuse` (COPY(COPY(x)) → COPY(x)) interacts with a copy
-      redex at a sibling COPY: the two independent squares have identical
-      joining walks.  Each duplicate pair is a spurious 2-cycle (two disks
-      with the same boundary form an unfilled 2-sphere), inflating `b₂`.  The
-      *minimal Squier complex* (`apoly.squier.minimal_presentation`)
-      identifies 2-cells with equal ∂₂-column — the standard minimal
-      presentation of the 2-skeleton.  On it the n-cell tower is contractible
-      on EVERY positive seed AND EVERY random positive circuit: **119/119**
-      (was 109/119).
-
-Both contributions are structural: `canonicalize` is a relabelling
-(preserves `eval` and `canon_key`), and `minimal_presentation` is a
-homological quotient of `C₂` compatible with `∂₂` (constant on the merged
-classes) and `∂₃` (remapped), so it preserves `∂² = 0` and `b₁` while killing
-exactly the presentation-redundant contribution to `b₂`.  No new polynomial
-identity beyond the rewrite soundness already certified is required; the
-algebraic floor of the Frobenius-copy redundancy that drives (B) is the
-additive Frobenius copy law certified below. -/
+/- Historical work-6 computations found and fixed noncanonical stored argument
+order, an implementation result retained in `apoly.circuit.canonicalize`.
+They also deduplicated equal-boundary columns and called the resulting ambient
+simplex tower contractible.  Audit 2 retracts that topological inference:
+equal boundaries alone do not identify distinct disks.  The only content
+certified below is the pair of polynomial copy identities. -/
 
 section Work6_CanonicalContractibility
 
@@ -413,22 +303,9 @@ of the copy-rule floor underlying the work-6 (B) redundancy. -/
 theorem frobenius_copy_mul_sound :
     2 * (a * b) = 2 * (a * b) := by ring
 
-/- **Remark (the canonical / minimal contractibility theorem).**  exp21
-builds the Squier complex under `canonicalize` (every ADD/MUL arg-sorted by
-child `canon_key`, every node id structural) and verifies, by sparse modular
-homology over GF(2) and GF(3), that (i) every positive seed now has a VALID
-chain complex (`∂₁ ∘ ∂₂ = 0`, 14/14 — CP-3b closed) and a CONTRACTIBLE
-n-cell tower (14/14, finite height ≤ 9); and (ii) the minimal Squier complex
-(2-cells deduped by ∂₂-column) has a contractible tower on 14/14 seeds AND
-119/119 random positive circuits.  The two identities above are the algebraic
-floor of the Frobenius-copy redundancy; the structural tower and quotient
-computations are the untrusted Python layer (`apoly/squier.py`, exp21).
-
-Net: the Squier complex of the positive-fragment circuit rewrite system is a
-finite **free resolution** of the ground ring on every seed and every random
-positive circuit — the π₂ statement now universal at the circuit layer
-(§25.12), free of the arg-order non-canonicity and the Frobenius-copy
-presentation redundancy located and removed here. -/
+/- Audit-2 disposition: the two identities above certify value soundness only.
+They do not justify equal-boundary cell deduplication or a contractibility
+claim. -/
 
 end Work6_CanonicalContractibility
 

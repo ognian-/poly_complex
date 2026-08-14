@@ -2,6 +2,17 @@
 # (theory-1.md §25.2; audit-1.md §5 / §7; the direct sequel to work-33,
 # executing the next logical scope)
 
+> **Audit-2 correction (work 39).**  “Every polynomial `Phi`-fiber is
+> connected” applies only to nodes already discovered by the one-seed BFS and
+> is tautological for the unfiltered stored graph.  The symbol-alphabet paths
+> are valuable explicit witnesses, but many use individually `Phi`-changing
+> moves whose defects merely telescope.  They establish balanced-debt
+> reachability in a finite component, not edgewise arithmetic completeness.
+> All later “exhaustive,” “literal,” and “resolved” wording is historical and
+> is restricted by this correction to queue-exhausted one-seed components.
+> The repeated `exp46 25/25` totals below are likewise historical at this
+> log's revision; the corrected work-39 regression has 27 checks.
+
 `work-33` removed the factorial isomorphism bottleneck (a nauty-backed
 `canonical_key_fast`) and, in its phase gate, named the single highest-leverage
 next move unambiguously:

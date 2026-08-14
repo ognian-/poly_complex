@@ -1,5 +1,13 @@
 # Work log — Newman's lemma, unique normal forms, and the `b₁ = 0` statement
 
+> **Audit-2 correction (work 39).**  The abstract Newman and unique-normal-form
+> implications remain valid.  The declared `Squier2CellO`, however, accepts
+> arbitrary formal 1-chains having a prescribed total boundary; it has no
+> ordered-path, composability, occurrence, or critical-branching field.
+> Consequently `universalCycleFillerO` fills every cycle and
+> `b1_zero_tautological` proves exactness by construction.  That exactness is
+> not the open Squier generation theorem and carries no FDT content.
+
 This log takes the step I recommended in the work-22 review: *finish `b₁ = 0`
 on the now-correct `RewriteO σ`*.  Digging into it surfaced — and this is the
 honest headline — that `b₁ = 0` is **not** actually "close," and I should not

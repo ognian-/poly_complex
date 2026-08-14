@@ -7,8 +7,15 @@ set_option linter.style.header false
 /-! # Work-22: the oriented, terminating rewrite subsystem
 (audit-1.md §7 step 7; work-21 §6 item (7f) prerequisite (a): termination)
 
-Work-21 built the **genuine Squier chain complex** on the correct (rewrite-graph)
-1-skeleton, proved `∂₁ ∘ ∂₂ = 0` and the degree-`0` fiber theorem, and named the
+**Audit-2 correction (work 39).**  Work 21 corrected the 1-skeleton to genuine
+rewrite steps but retained an oversized equal-boundary 2-generator.  Its later
+`universalCycleFiller` bounds every formal cycle by definition.  The cycle
+below is therefore unfilled only by the occurrence-specific critical cells
+available at this stage; the formal filler does not turn it into an FDT
+theorem.
+
+Work-21 built a rewrite-step chain complex on the corrected (rewrite-graph)
+1-skeleton, proved `∂₁ ∘ ∂₂ = 0` and the degree-`0` evaluation map, and named the
 single highest-leverage sequel as the **generation theorem `b₁ = 0`** (Squier's
 finite-derivation-type theorem, the content of (7f)).  Work-21 §6 was explicit
 about the two prerequisites:
@@ -34,9 +41,11 @@ that must be corrected before `b₁ = 0` can even be *stated*:
 >
 > (`rewrite_dist_collect_cycle`).  Consequently `Rewrite σ` is **not
 > well-founded** (`rewrite_not_wellFounded`): the relation has no normal forms,
-> `ReflTransGen` is not antisymmetric, and the generation theorem
-> `ker ∂₁ = im ∂₂` is *false* on this 1-skeleton — the cycle is a `1`-cycle not
-> bounded by any `2`-cell.  The same defect recurs for the associativity pairs
+> `ReflTransGen` is not antisymmetric, and the relation cannot be
+> well-founded.  The cycle is not bounded by
+> any occurrence-typed critical cell supplied here, although the later
+> oversized equal-boundary type admits it formally.  The same inverse-rule
+> defect recurs for the associativity pairs
 > `flatten_add_l`/`flatten_add_r` and `flatten_mul_l`/`flatten_mul_r`.
 
 This is the exact analogue of work-21's correction of work-15's 1-skeleton: the
@@ -94,12 +103,13 @@ The headline:
 > `sorry`: the theorems proved are exactly those stated.
 
 **Why this is the load-bearing next step.**  With the non-termination of the
-as-defined relation on record, the generation theorem `b₁ = 0` (work-21's
-target) is *re-stated* against `RewriteO σ` (or its terminating completion),
-not `RewriteC σ`.  The genuine Squier complex of work-21 must be re-built on
-the `RewriteO σ` 1-skeleton (the `RewriteStep` carrier restricted to oriented
-steps) before `b₁ = 0` is even well-posed — the natural sequel (§6).  All proofs
-are over `ℤ`-modules / any ring. -/
+as-defined relation on record, any non-tautological FDT or Squier-homology
+claim must instead use `RewriteO σ` (or a terminating completion), not
+`RewriteC σ`, and occurrence-typed 2-cells rather than work-21's unrestricted
+equal-boundary generators.  Constructing that corrected complex and proving
+its termination/branching hypotheses remain open; the existing oversized
+complex has `b₁ = 0` only through the later universal filler.  All proofs are
+over `ℤ`-modules / any ring. -/
 
 namespace EnvLean.Termination
 

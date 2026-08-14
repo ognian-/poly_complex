@@ -1,5 +1,5 @@
 """Arithmetic polyhedral complexes — Stages I–III plus the geometric carrier,
-carrier Morse theory, categorification, and the secondary-polytope / incidence-
+carrier Morse theory, graded presentation data, and the secondary/incidence-
 generated move layer (theory-1.md §1–§15, §18, §21, §25.6, §25.9; audit-1.md
 §3 / §7 steps 1, 3, 4 & 6).
 
@@ -8,9 +8,9 @@ Stage I (scalar-face, §1–§13) and Stage III (circuit rewrite system, §8.1, 
 adds the explicit 3-cell geometry that the Stage-I boundary-face model omits.
 :mod:`apoly.morse` (theory §21) lifts discrete and algebraic Morse theory to
 the carrier — acyclic matching, relative reduction, and the algebraic Morse
-transfer of the arithmetic cocycle (eq. 37).  :mod:`apoly.cat` (theory §25.9)
-categorifies ``Phi`` as the Euler characteristic of a multigraded face-resolution
-complex ``CatPhi(K)``.
+transfer of the arithmetic cocycle (eq. 37).  :mod:`apoly.cat` records a
+multigraded zero-differential face presentation ``CatPhi(K)`` whose Euler
+characteristic is ``Phi``; it is not move-invariant homology.
 
 Labels
 ------
@@ -137,6 +137,10 @@ from .cell import (
     to_simplicial_boundary,
     homology_full,
     homology_boundary,
+    has_trivial_reduced_homology,
+    boundary_has_sphere_homology,
+    passes_homology_ball_screen,
+    passes_homology_3sphere_screen,
     is_contractible,
     boundary_is_sphere,
     is_pl_3ball,
@@ -227,7 +231,7 @@ from .squier import (
     check_chain_complex,
     homology3 as squier_homology3,
     betti2,
-    is_contractible,
+    is_contractible as squier_is_contractible,
     cell_tower,
     verify_chain_complex,
     minimal_presentation,
@@ -280,9 +284,9 @@ from .bdist import (
     DIST_SEEDS,
 )
 
-# Stage V (braided-Frobenius Squier complex) — the homological measurement
-# of the braided-Frobenius coherence (theory §14, §16, §18.4 eq. 30, §25.10;
-# the characterized sequel to work-28 / :mod:`apoly.bfrob`)
+# Historical BF word-spelling matrices.  The exported names are compatibility
+# APIs only: generatorwise arity maps do not descend to braid equivalence, so
+# these are not intrinsic homology/coherence classifiers (audit 2, work 39).
 from .bfsquier import (
     BFComplex,
     build_bf_complex,
@@ -299,8 +303,8 @@ from .bfsquier import (
     BFSQUIER_SEEDS,
 )
 
-# Stage V (explicit-Δ braided Frobenius algebra) — making the eq. 30 crossing
-# observable (theory §18.3, §18.4 eq. 30, §18.6; the direct sequel to work-27)
+# Historical explicit-copy word transformations.  Fixed-arity braid keys are
+# valid; cross-arity outputs are presentation-only and unsafe.
 from .bfrob import (
     BFMono,
     bf_delta,
@@ -342,6 +346,7 @@ from .pachner import (
     interior_vertices,
     interior_edges,
     phi_tet,
+    passes_homology_ball_screen as tet_passes_homology_ball_screen,
     is_ball,
     ball_record,
     boundary_label_multiset,
@@ -368,10 +373,8 @@ from .pachner import (
     transfer_macroface_weights,
 )
 
-# §25.2 Ball-preserving completeness (theory-1.md §25.2; audit-1.md §5 / §7;
-# the direct sequel to work-30 / apoly.pachner).  Builds the ball-preserving
-# move graph, makes the §25.2 reachability question computational, and
-# verifies the telescope identity + small-case connectivity.
+# §25.2 one-seed ball-move exploration.  Connectivity of the stored BFS graph
+# is by construction; independent targets are bounded positive witnesses.
 from .completeness import (
     Move,
     enum_moves,
@@ -403,6 +406,23 @@ from .completeness import (
     share_core,
     core_connection_bound,
     constructive_max_intermediate,
+)
+
+# Audit-2 semantic ledger: exact edgewise, quotient, and balanced-debt status.
+from .semantics import (
+    EdgeSemantics,
+    PathSemantics,
+    PathAssessment,
+    classify_edge,
+    assess_path,
+    debt_profile,
+)
+from .sixj import (
+    TETRAHEDRON_EDGES,
+    SIXJ_ARGUMENT_TO_EDGE,
+    geometric_tetrahedral_edge_group,
+    sixj_tetrahedral_argument_group,
+    sixj_tetrahedral_edge_group,
 )
 
 __all__ = [
@@ -482,7 +502,7 @@ __all__ = [
     "COMPLETION_RULES",
     "CRITICAL_POSITIVE_SEEDS",
     "CRITICAL_NEG_SEEDS",
-    # Stage III — categorified confluence / Squier π₁ analysis (work-4)
+    # Historical Squier-style cellular matrices (not a π₁/FDT certificate)
     "SquierComplex",
     "reduce_path",
     "build_squier_complex",
@@ -490,19 +510,19 @@ __all__ = [
     "squier_homology",
     "betti1",
     "is_simply_connected",
-    # Stage III — π₂ / contractibility / Anick tower (work-5)
+    # Historical higher incidence tower (not an Anick resolution theorem)
     "three_cell_boundaries",
     "check_chain_complex",
     "squier_homology3",
     "betti2",
-    "is_contractible",
+    "squier_is_contractible",
     "cell_tower",
     "verify_chain_complex",
     "minimal_presentation",
     "homology3_of_seeds",
     "critical_triples",
     "SYZYGY_SEEDS",
-    # Stage II.5 — geometric carrier (audit-1.md §3, work-7)
+    # Stage II.5 — explicit carrier plus incidence/homology screens
     "CellComplex",
     "ConeCell",
     "cyclic_canon",
@@ -516,6 +536,10 @@ __all__ = [
     "to_simplicial_boundary",
     "homology_full",
     "homology_boundary",
+    "has_trivial_reduced_homology",
+    "boundary_has_sphere_homology",
+    "passes_homology_ball_screen",
+    "passes_homology_3sphere_screen",
     "is_contractible",
     "boundary_is_sphere",
     "is_pl_3ball",
@@ -533,7 +557,7 @@ __all__ = [
     "realize_glued_cell",
     # audit-1.md §4.5 housekeeping: expose the squier seed-homology helper
     "homology_of_seeds",
-    # carrier Morse theory (theory §21.1–§21.4, work-8)
+    # carrier Morse theory and presentation-level CatPhi tables
     "CellularBoundary",
     "orient_boundary",
     "cellular_boundary",
@@ -546,7 +570,7 @@ __all__ = [
     "relative_acyclic_matching",
     "active_faces",
     "morse_homology",
-    # categorification of Phi (theory §25.9, work-8)
+    # presentation-level graded lift of Phi (historical CatPhi API)
     "CatPhi",
     "CatLabel",
     "cat_label",
@@ -636,8 +660,7 @@ __all__ = [
     "eq30_crossing_nontrivial",
     "cocommutative_delta",
     "DIST_SEEDS",
-    # Stage V (explicit-Δ braided Frobenius algebra) — the eq. 30 crossing
-    # made observable (theory §18.3, §18.4 eq. 30, §18.6; work-28)
+    # Historical explicit-copy word transformations (presentation-only)
     "BFMono",
     "bf_delta",
     "bf_counit",
@@ -673,6 +696,7 @@ __all__ = [
     "interior_vertices",
     "interior_edges",
     "phi_tet",
+    "tet_passes_homology_ball_screen",
     "is_ball",
     "ball_record",
     "boundary_label_multiset",
@@ -696,8 +720,7 @@ __all__ = [
     "pentagon_pair",
     "biedenharn_elliott_holds",
     "transfer_macroface_weights",
-    # §25.2 Ball-preserving completeness + the STRONG version
-    # (theory §25.2; work-31 the literal question, work-32 the strong version)
+    # §25.2 one-seed ball-move exploration and bounded path measurements
     "enum_moves",
     "apply_move",
     "canonical_key",
@@ -726,4 +749,17 @@ __all__ = [
     "share_core",
     "core_connection_bound",
     "constructive_max_intermediate",
+    # audit-2 move-semantics ledger
+    "EdgeSemantics",
+    "PathSemantics",
+    "PathAssessment",
+    "classify_edge",
+    "assess_path",
+    "debt_profile",
+    # convention-correct tetrahedral 6j symmetry
+    "TETRAHEDRON_EDGES",
+    "SIXJ_ARGUMENT_TO_EDGE",
+    "geometric_tetrahedral_edge_group",
+    "sixj_tetrahedral_argument_group",
+    "sixj_tetrahedral_edge_group",
 ]

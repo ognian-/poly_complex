@@ -1,4 +1,11 @@
-"""Experiment 45 — Pachner moves and topological state sums on the geometric
+"""Experiment 45 — Guarded Pachner fixtures and restricted local state sums.
+
+Audit-2 correction (work 39): the carrier predicate is a necessary
+incidence/homology screen, not PL recognition.  The sequences below are
+explicit positive fixtures, not a small-case proof of Pachner connectivity.
+The binary weight checks establish the displayed local 2<->3 equation only;
+without branching, orientations and the normalized 1<->4 data they are not a
+complete Turaev--Viro construction.
 carrier (theory-1.md §12; audit-1.md §5 "untouched" / §7 step (1)-extension).
 
 This is the experiment the work-7 and work-8 logs name, verbatim, as the
@@ -23,13 +30,13 @@ statements theory §12 makes:
 What this experiment verifies
 -----------------------------
   §A  The tetrahedral substrate maps cleanly to / from the work-7 carrier
-      (each tet ↔ a cone cell); the simplicial ball predicate agrees with
-      work-7's ``is_pl_3ball`` on every standard construction.
+      (each tet ↔ a cone cell); its two homology-screen implementations agree
+      on every standard construction.
   §B  The four Pachner moves (1<->4, 2<->3) as carrier rewrites, with the
       PL-admissibility guard (the 2->3 apex edge must be new).  Each move
-      preserves PL-3-ball-ness, the boundary (as a label-multiset), Phi, and
+      passes the ball screen and preserves the boundary, Phi, and
       the homology; the inverse moves recover the original.
-  §C  Pachner's theorem in the small: a randomized Pachner sequence on the
+  §C  explicit Pachner fixtures: a randomized sequence on the
       carrier of (a+b)(c+d) stays a ball with unchanged boundary and Phi at
       every step (15+ steps).  Two genuinely different triangulations of the
       same ball (single tet vs. its 1->4 subdivision; bipyramid "2" vs. "3")
@@ -46,9 +53,8 @@ What this experiment verifies
           (degenerate invariant Z ≡ 1);
         * a generic weight (w≡1, 2 labels) VIOLATES it on all 512 boundary
           conditions — the pentagon is a real constraint;
-        * the Z/2 Dijkgraaf–Witten weight (trivial cocycle) SATISFIES it on
-          all 512 boundary conditions — a genuine nontrivial Pachner-invariant
-          state sum (the Turaev–Viro invariant of Vec_{Z/2}).
+        * the Z/2 flat-connection weight SATISFIES this 2<->3 equation on all
+          512 boundary conditions.  Full state-sum normalization is separate.
   §F  Phi as the boundary specialization, and the §11.2 macroface weight
       transfer reconciling the coarse polygonal Phi with the fine simplicial
       one.
@@ -67,7 +73,8 @@ import sympy as sp
 
 from apoly import pachner as P
 from apoly.cell import (
-    CellComplex, realize_glued_cell, is_pl_3ball, monomial_pyramid_cell)
+    CellComplex, realize_glued_cell, passes_homology_ball_screen,
+    monomial_pyramid_cell)
 from apoly.core import face_value
 
 a, b, c, d, x, y = sp.symbols("a b c d x y")
@@ -105,16 +112,17 @@ def main() -> None:
     ]
     for name, B in constructions:
         C = P.to_cell_complex(B)
-        agree = P.is_ball(B) == is_pl_3ball(C)
-        check(f"{name}: simplicial is_ball == work-7 is_pl_3ball",
-              agree, f"is_ball={P.is_ball(B)}")
+        agree = (P.passes_homology_ball_screen(B)
+                 == passes_homology_ball_screen(C))
+        check(f"{name}: tetrahedral and cell-carrier screens agree",
+              agree, f"screen={P.passes_homology_ball_screen(B)}")
     # round-trip: carrier -> tet ball -> carrier is still a ball
     for p in [a + b, (a + b) * (c + d), a ** 2 + b + c, sp.Integer(5)]:
         C = realize_glued_cell(p)
         B = P.from_cell_complex(C)
         Cr = P.to_cell_complex(B)
-        check(f"carrier round-trip ({p}): still a PL-3-ball",
-              is_pl_3ball(Cr), f"n_tets={B.num_tets()}")
+        check(f"carrier round-trip ({p}): passes the homology-ball screen",
+              passes_homology_ball_screen(Cr), f"n_tets={B.num_tets()}")
 
     # ---- §B: the four Pachner moves ------------------------------------
     section("§B  the four Pachner moves (1<->4, 2<->3) as carrier rewrites")
@@ -122,7 +130,7 @@ def main() -> None:
     T = P.tetrahedron([a, b, c, d])
     phi_T = P.phi_tet(T)
     T4 = P.pachner_1_4(T, T.tets[0])
-    check("1->4: result is a PL-3-ball", P.is_ball(T4))
+    check("1->4: result passes the ball screen", P.passes_homology_ball_screen(T4))
     check("1->4: boundary unchanged", P.boundary_unchanged(T, T4))
     check("1->4: Phi unchanged",
           sp.simplify(P.phi_tet(T4) - phi_T) == 0)
@@ -132,14 +140,14 @@ def main() -> None:
     T_back = P.pachner_4_1(T4, v4[0][0])
     check("4->1: recovers the original tetrahedron",
           set(T_back.tets) == set(T.tets))
-    check("4->1: result is a PL-3-ball", P.is_ball(T_back))
+    check("4->1: result passes the ball screen", P.passes_homology_ball_screen(T_back))
 
     # 2<->3 on the bipyramid
     B2 = P.bipyramid_2([a, b, c, d, x])
     phi_B2 = P.phi_tet(B2)
     face = P.find_2_3_pairs(B2)[0]
     B3 = P.pachner_2_3(B2, face)
-    check("2->3: result is a PL-3-ball", P.is_ball(B3))
+    check("2->3: result passes the ball screen", P.passes_homology_ball_screen(B3))
     check("2->3: boundary unchanged", P.boundary_unchanged(B2, B3))
     check("2->3: Phi unchanged",
           sp.simplify(P.phi_tet(B3) - phi_B2) == 0)
@@ -148,7 +156,7 @@ def main() -> None:
     B2_back = P.pachner_3_2(B3, e3[0])
     check("3->2: recovers the original bipyramid-2",
           set(B2_back.tets) == set(B2.tets))
-    check("3->2: result is a PL-3-ball", P.is_ball(B2_back))
+    check("3->2: result passes the ball screen", P.passes_homology_ball_screen(B2_back))
 
     # PL-admissibility guard: a 2->3 whose apex edge already exists is rejected
     # (build such a config by hand: two bipyramids sharing the equator)
@@ -169,8 +177,8 @@ def main() -> None:
           len(valid_after) == 0,
           f"{len(valid_after)} valid sites remain on bipyramid-3")
 
-    # ---- §C: Pachner's theorem in the small ----------------------------
-    section("§C  Pachner's theorem in the small (connectivity + invariance)")
+    # ---- §C: explicit guarded sequences --------------------------------
+    section("§C  explicit guarded Pachner sequences")
     C = realize_glued_cell((a + b) * (c + d))
     B0 = P.from_cell_complex(C)
     phi0 = P.phi_tet(B0)
@@ -186,14 +194,14 @@ def main() -> None:
             break
         kind, arg = random.choice(moves)
         nxt = P.pachner_2_3(cur, arg) if kind == "2-3" else P.pachner_1_4(cur, arg)
-        if not (P.is_ball(nxt)
+        if not (P.passes_homology_ball_screen(nxt)
                 and P.boundary_unchanged(cur, nxt)
                 and sp.simplify(P.phi_tet(nxt) - phi0) == 0):
             all_ok = False
             break
         cur = nxt
         steps += 1
-    check(f"random Pachner sequence ({steps} steps): every step a ball, "
+    check(f"random Pachner sequence ({steps} steps): every step passes the screen, "
           "boundary + Phi preserved", all_ok and steps >= 10,
           f"final n_tets={cur.num_tets()}")
     # homology unchanged end-to-end
@@ -206,8 +214,10 @@ def main() -> None:
     # single tet -> 1->4 -> 3->2 (around a chosen edge) -> back, all balls.
     T = P.tetrahedron([a, b, c, d])
     T4 = P.pachner_1_4(T, T.tets[0])
-    seq_ok = P.is_ball(T) and P.is_ball(T4) and P.boundary_unchanged(T, T4)
-    check("single tet and its 1->4 subdivision are Pachner-connected balls",
+    seq_ok = (P.passes_homology_ball_screen(T)
+              and P.passes_homology_ball_screen(T4)
+              and P.boundary_unchanged(T, T4))
+    check("single tet and its 1->4 subdivision give an explicit connected fixture",
           seq_ok)
 
     # ---- §D: boundary moves + the conservation law (eq. 21) ------------
@@ -224,8 +234,8 @@ def main() -> None:
           f"defect={defect}")
     check("boundary 1->3 (label 1): Phi is NOT preserved (defect != 0)",
           not P.preserves_phi(T, T_def))
-    check("boundary 1->3 (label 1): result is still a PL-3-ball",
-          P.is_ball(T_def))
+    check("boundary 1->3 (label 1): result passes the ball screen",
+          P.passes_homology_ball_screen(T_def))
 
     # the strategic-constant version (new vertex labelled 0) SATISFIES the law:
     # new tris all contain a 0-vertex -> vanish; m(abc) must also vanish.
@@ -239,8 +249,8 @@ def main() -> None:
     check("boundary 1->3 (label 0 on a 0-face): defect = 0 (eq. 21 holds)",
           P.conservation_defect(Py, Py_def) == 0)
     check("boundary 1->3 (label 0): Phi preserved", P.preserves_phi(Py, Py_def))
-    check("boundary 1->3 (label 0): result is a PL-3-ball",
-          P.is_ball(Py_def))
+    check("boundary 1->3 (label 0): result passes the ball screen",
+          P.passes_homology_ball_screen(Py_def))
     # the 3->1 inverse recovers the pyramid
     v31 = P.find_boundary_3_1_vertices(Py_def)
     # the newly inserted 0-vertex is the valid collapse point
@@ -285,8 +295,8 @@ def main() -> None:
     check("  -> the pentagon is a genuine constraint, not vacuous",
           not P.biedenharn_elliott_holds(w_one, [0, 1]))
 
-    # (E3) a genuine nontrivial Pachner-invariant state sum: Z/2 Dijkgraaf–
-    #      Witten (trivial cocycle) — the TV invariant of Vec_{Z/2}.
+    # (E3) the unbranched Z/2 flat-connection weight.  This fixture checks the
+    #      displayed 2<->3 equation only, not the full normalized theory.
     def w_dw(six):
         e = [int(t) for t in six]
         # four face parities (edges ordered 01,02,03,12,13,23)
@@ -306,11 +316,11 @@ def main() -> None:
             all_match = False
             break
         n += 1
-    check("Z/2 Dijkgraaf–Witten weight: Z_2 == Z_3 on ALL 512 boundary "
+    check("Z/2 flat-connection weight: Z_2 == Z_3 on ALL 512 boundary "
           "conditions", all_match and n == 512)
     # and the same weight is NOT just trivially 0 or constant
     sample = P.state_sum(B2, w_dw, L, {e: 0 for e in bedges})
-    check("Z/2 DW state sum is nontrivial (not identically 0 or 1)",
+    check("the restricted flat-connection sum is not identically 0 or 1",
           sample != 0)
 
     # ---- §F: Phi as boundary specialization; macroface weight transfer -

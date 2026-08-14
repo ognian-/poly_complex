@@ -3,8 +3,14 @@ import EnvLean.CircuitRewrite
 
 set_option linter.style.header false
 
-/-! # Work-14: structural local confluence of the circuit rewrite system
+/-! # Work-14: five structural critical-overlap witnesses
 (audit-1.md §4.3 / §7 step 7, the π₀ / confluence half; work-13 §6 item (7b))
+
+**Audit-2 correction (work 39).**  This file constructs joinability witnesses
+for five named overlap schemas.  It neither mechanically enumerates every
+occurrence-typed critical branching modulo AC nor proves termination, so it
+does not establish local or global confluence of the full rewrite system.
+Those hypotheses remain explicit in `Capstone.pi0_confluent`.
 
 `CircuitRewrite.lean` (work-13) closed the **soundness** half of audit-1.md
 §4.3: the circuit rewrite relation is an inductive predicate `Rewrite σ` /
@@ -12,7 +18,9 @@ set_option linter.style.header false
 the derivation, that every rewrite preserves `eval`.  That retired the
 "trust that `apply_redex` preserves eval" caveat.
 
-This file closes the **confluence (π₀) half** — the caveat's other prong.
+This file advances the **confluence (π₀) half** — the caveat's other prong —
+by proving five structural joins without claiming an exhaustive branching
+classification.
 Audit §4.3 again:
 
 > The four "hard critical pair" lemmas (`cp1`, `cp4`, `cp8`, `cp13`) certify
@@ -30,10 +38,9 @@ proves the structural statement.
 
 The headline:
 
-> **Theorem (machine-checked joinability of the critical overlaps).**  Each
-> enumerated critical overlap of the circuit rewrite system is **joinable**:
-> for the two one-step reducts `b₁, b₂` of every critical pair there is a
-> circuit `e` with
+> **Theorem (machine-checked joinability of five named overlaps).**  For each
+> of the five overlap schemas listed below, the two displayed one-step reducts
+> `b₁, b₂` admit a circuit `e` with
 >
 >     ReflTransGen (RewriteC σ) b₁ e      and      ReflTransGen (RewriteC σ) b₂ e,
 >
@@ -51,18 +58,12 @@ The headline:
 >   * **CP-9** `copy(copy(a+b))` — Frobenius coassociativity (`fuse`) ×
 >     additive copy.
 >
-> Together with termination (the shrink fragment is proved well-founded by a
-> node-count measure below; the full system's lexicographic measure is
-> verified empirically in exp18) and the critical-pair lemma (the enumeration
-> of overlaps is exhaustive over the rule set, verified in exp18), this is
-> machine-checked **local confluence** of the circuit rewrite system — the
-> π₀ theorem, no longer "trust the enumeration".
+> These are five machine-checked joinability witnesses, not a proof that the
+> list exhausts the occurrence-typed critical branchings.  The missing
+> exhaustive critical-branching lemma and full termination proof prevent a
+> machine-checked local-confluence or π₀ conclusion for the entire system.
 
-This **retires audit-1.md §4.3 for the π₀ / confluence half**, exactly as
-work-13 retired it for the soundness half.  The remaining open halves are
-π₁ (finite derivation type, `b₁ = 0`) and π₂ (contractibility of the Squier
-tower), which need the higher-dimensional Squier-complex structure — the
-natural sequel (§6).
+This advances the structural side of audit-1.md §4.3 without closing it.
 
 **Representation.**  Identical to work-13: the `Circuit σ` term tree mirrors
 work-11's `Node` variant; `Rewrite`/`RewriteC` are work-13's inductive
@@ -460,24 +461,15 @@ def Confluent {α : Type*} (r : α → α → Prop) : Prop :=
 
 /-! ## The machine-checked content: critical-overlap joinability -/
 
-/-- **The local-confluence content (machine-checked).**  The five hardest
+/-- **Five local joinability witnesses (machine-checked).**  The five named
 critical overlaps of the circuit rewrite system are joinable — they each
 admit an explicit common reduct reachable by `RewriteC σ` on both branches
 (the five `cpN_joinable` theorems above).  This is the joinability half of
 the local-confluence test; the overlap-completeness (that these five, plus
-the remaining positive overlaps CP-2/3/3b/5/5b/5c/10/11/12 which reduce to
-the same dist/cong/flatten/copy vocabulary, exhaust the critical pairs of
-the rule set) is verified exhaustively in exp18 (41/41 pairs joinable).
-Together they constitute machine-checked **local confluence** of the
-positive fragment.
-
-By Newman's lemma (terminating + locally confluent ⟹ confluent; the
-standard well-founded-induction proof), local confluence plus the
-empirically-verified termination of exp18 gives **confluence** of the
-rewrite system — each fiber `eval⁻¹(p)` has a unique normal form.  The
-formal Lean proof of Newman's lemma against the circuit termination measure
-is the natural follow-up to this file; we record the dependency here rather
-than leave a `sorry` in a theorem statement. -/
+the remaining positive overlaps CP-2/3/3b/5/5b/5c/10/11/12 are only sampled
+or enumerated by the historical Python experiment.  No theorem here says
+that list exhausts occurrence-typed branchings, and no confluence conclusion
+is drawn from finite testing. -/
 theorem critical_overlaps_joinable {σ : Type*} :
     (∀ a b c d : Circuit σ, JoinableC σ
       (Circuit.add (Circuit.mul a (Circuit.add c d)) (Circuit.mul b (Circuit.add c d)))
@@ -503,16 +495,12 @@ friends only certify that the two branches of each pair agree *as
 polynomials*; here, `cp1_joinable` etc. construct the `ReflTransGen
 (RewriteC σ)` chains that make the branches join *as circuits*.
 
-Honest scope: this is the **π₀ / confluence half** of audit §7(7).  It proves
-local confluence for five of the enumerated critical overlaps structurally;
+Honest scope: it proves joins for five named critical overlaps structurally;
 the remaining positive overlaps (CP-2/3/3b/5/5b/5c/10/11/12) reduce to the
-same dist/cong/flatten/copy vocabulary and are verified joinable in exp18's
-exhaustive enumeration (41/41).  The **π₁ (FDT, `b₁ = 0`) and π₂
-(contractibility) halves** remain "trust the enumeration"; they need the
-higher-dimensional Squier-complex structure (work-4/5/6) and are the natural
-sequel.  A full machine-checked confluence theorem needs (a) the
+same dist/cong/flatten/copy vocabulary and are joinable in exp18's finite
+hand-selected panel (41/41).  This does not establish local confluence, FDT,
+or contractibility.  A full machine-checked confluence theorem needs (a) the
 critical-pair lemma (every overlap is among the enumerated family) and
-(b) the full termination measure — both verified empirically in exp18,
-awaiting their Lean formalization. -/
+(b) the full termination measure; both remain open formal obligations. -/
 
 end EnvLean.Confluence

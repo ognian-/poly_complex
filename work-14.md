@@ -2,6 +2,14 @@
 # rewrite system (audit-1.md §4.3 / §7 step 7, the π₀ / confluence half;
 # work-13 §6 item (7b))
 
+> **Audit-2 correction (work 39).**  The Lean file proves explicit joins for
+> five named overlaps only.  It neither enumerates all occurrence-typed
+> critical branchings modulo AC nor proves `LocallyConfluent` for the full
+> relation.  Consequently the historical claims below that audit §4.3 or the
+> `pi0`/confluence half was retired are withdrawn.  The retained theorem is
+> exactly: `cp1`, `cp4`, `cp6`, `cp7`, and `cp9` have the displayed join
+> witnesses; exp18 is a finite Python diagnostic, not a completeness proof.
+
 Work-13 took the step every structural theorem since work-3 rested on and no
 Lean file established: it defined the circuit rewrite relation inductively
 (`Rewrite σ` / `RewriteC σ` in `EnvLean/CircuitRewrite.lean`) and proved,
@@ -47,11 +55,9 @@ This log takes that step.  The headline:
 > `swap_mul` genuinely requires commutativity; `swap_add` is free — the
 > CP-1 join lives in the any-ring world.
 
-This **retires audit-1.md §4.3 for the π₀ / confluence half**, exactly as
-work-13 retired it for the soundness half.  The remaining open halves are
-π₁ (finite derivation type, `b₁ = 0`) and π₂ (contractibility of the Squier
-tower), which need the higher-dimensional Squier-complex structure of
-work-4/5/6 — the natural sequel (§6).
+This supplies five structural join witnesses.  Full local confluence,
+confluence, finite derivation type, and higher contractibility remain separate
+open obligations.
 
 Everything below was produced with **Environment C** (Lean 4 v4.33.0 +
 Mathlib v4.33.0) for the formalization and **Environment A** (conda

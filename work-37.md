@@ -2,6 +2,20 @@
 # (theory-1.md §25.3 / §12; the direct sequel to work-36, executing the
 # next logical scope named in work-36's phase gate §11(i))
 
+> **Audit-2 correction (work 39).**  This log exactly solves normalized
+> associator equations for two *fixed multiplicity-free* rules,
+> `1*1=0` and `1*1=0+1`.  It obtains the two pointed cocycles and the
+> Fibonacci/Yang--Lee roots for those rules.  It does not derive the exclusion
+> of all other based rings `X^2=1+nX`, nor impose rigidity/duality, pivotal,
+> spherical, braided, or ribbon axioms.  It therefore agrees with a known
+> slice of the rank-two classification but is not a from-scratch
+> classification of all rank-two fusion categories.  Raw fixed-gauge `F`
+> tables are also not a projection to work-36's restricted scheme.  Every
+> stronger “complete/Ostrik/from scratch/projection” claim below is historical
+> and superseded by this scope statement.
+> The repeated `exp51 26/26` totals below are historical at this log's
+> revision; the corrected nonradical-scheme regression now has 28 checks.
+
 `work-36` solved §25.3's pentagon variety **under the tetrahedral-symmetry
 assumption** (the weight `w : {0,1}⁶ → ℂ` constant on `S₄`-orbits) and found,
 as its headline, that the symmetric variety is a **finite set of exactly 20

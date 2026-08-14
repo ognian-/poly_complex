@@ -1,39 +1,43 @@
 """Experiment 40 — Cross-check of the phase-1 capstone
 (`env-lean/EnvLean/Capstone.lean`, work-25).
 
+Audit-2 correction (work 39).  The capstone theorem is conditional on explicit
+``WellFounded`` and ``LocallyConfluent`` arguments.  Four pure joins plus one
+CP-1 join modulo AC neither construct those global hypotheses nor prove the
+Huet bridge.  Thus the experiment cross-checks the displayed implications and
+finite seeds; it does not prove full-system confluence or evaluation-fiber
+classification.
+
 Work-25 assembles the π₀ theorem for the circuit system: the oriented
 `RewriteO σ` rewrite system, if terminating and locally confluent, is
 confluent and has unique normal forms (`Generation.newman` +
 `confluent_unique_normal_form`, specialized to `RewriteO σ`).  The capstone
-packages the five critical-pair local-confluence instances over the oriented
-system:
+packages five named joinability instances over the oriented system:
 
   * CP-4/6/7/9 join in *pure* `RewriteO σ` (`cp4/cp6/cp7/cp9_joinableO` —
     every rule used is an oriented constructor: `unit_mul_l`, `annihil_l`,
     `unit_add_l`, `dist_l`, `copy_add`, `copy_mul`, `fuse`, congruence);
   * CP-1 joins only *modulo* `CanonRel` (work-24's `cp1_modulo_ac_join`).
 
-The two premises of the π₀ theorem are characterized: termination
-(`hwf` — work-22's open expansion-measure half, empirically verified) and
-local confluence (the five `cpN` instances + the Huet confluence-modulo-AC
-bridge).
+The two premises of the π₀ theorem remain explicit: termination (`hwf`) and
+local confluence (`hlc`).  Neither the finite panel nor the five named joins
+constructs them; a genuine modulo-AC result additionally needs exhaustive
+occurrence-typed branching and coherence theorems.
 
 This experiment cross-checks that content against the Python system:
 
   [1] **Oriented-fragment joinability of CP-4/6/7/9** — in the core fragment
       (`completion=False`, the pure oriented `reduce_circuit` with no
       canonicalization), CP-4/6/7/9 are joinable and CP-1 is *not* (it is the
-      sole local-confluence obstruction on the oriented 1-skeleton).  This is
-      the empirical content of "the four CPs need only oriented rules; CP-1
-      needs AC."
-  [2] **CP-1 closed by canonicalization** — with `completion=True`
-      (canonicalization interleaved), every critical pair is joinable,
-      including CP-1.
-  [3] **The π₀ payoff: unique normal forms** — with completion + termination,
-      every eval-fiber has a unique normal form (confluence).
-  [4] **`b₁ = 0` regression** — the generation theorem's *conclusion* holds on
-      representative seeds (the input to its proof — convergence — is now
-      characterized by the capstone).
+      only named schema in that five-case package that uses AC).  This is not
+      a classification of all branchings.
+  [2] **CP-1 closed by canonicalization** — with `completion=True`, all 41
+      members of the hand-selected finite panel are joinable.
+  [3] **Conditional π₀ consequence on finite probes** — the sampled reduct
+      graphs reach a common normal form; the universal implication itself is
+      the conditional Lean theorem.
+  [4] **Finite `b₁ = 0` regression** — six represented finite complexes have
+      vanishing rational `b₁`; this is neither FDT nor a generation theorem.
 """
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -93,7 +97,7 @@ def check_five_cps_joinable():
     for name, v in results.items():
         print(f"    {name} joinable (canon_key-equal NFs): {v}")
     ok = (n_ok == len(cps))
-    print(f"    => the five CPs are locally confluent modulo AC "
+    print(f"    => the five named joins are verified modulo AC "
           f"(`oriented_local_confluence_modulo_ac`): {'PASS' if ok else 'FAIL'}")
     return ok
 
@@ -116,7 +120,7 @@ def check_canonicalization_gap():
     print(f"    obstructions are the neg-cancel layer (excluded from RewriteO): {neg_layer}")
     ok = res_comp['all_joinable'] and neg_layer and \
         (res_comp['n_joinable'] > res_core['n_joinable'])
-    print(f"    => canonicalization + completion make every overlap joinable: "
+    print(f"    => canonicalization + completion join all 41 panel members: "
           f"{'PASS' if ok else 'FAIL'}")
     return ok
 
@@ -162,8 +166,8 @@ def check_pi0_unique_nf():
                 n_uniq += 1
     ok = (n_term == len(seeds)) and (n_uniq == n_fib)
     print(f"    seeds reaching a normal form (termination): {n_term}/{len(seeds)}")
-    print(f"    eval-fibers with a unique NF (confluence):   {n_uniq}/{n_fib}")
-    print(f"    => π₀: terminating + confluent ⟹ unique normal forms: "
+    print(f"    sampled reduct graphs with one NF:           {n_uniq}/{n_fib}")
+    print(f"    => finite probes agree with the conditional π₀ theorem: "
           f"{'PASS' if ok else 'FAIL'}")
     return ok
 
@@ -172,7 +176,7 @@ def check_pi0_unique_nf():
 # [4] b₁ = 0 regression (the generation theorem's conclusion)
 # ---------------------------------------------------------------------------
 def check_b1_zero():
-    banner(4, "b₁ = 0 regression — the generation-theorem conclusion holds")
+    banner(4, "finite b₁ = 0 regression — no FDT conclusion")
     reps = [(n, b) for n, b in cr.POSITIVE_SEED_BUILDERS[:6]]
     n_ok = 0
     for name, bd in reps:
@@ -182,7 +186,7 @@ def check_b1_zero():
             n_ok += 1
     ok = (n_ok == len(reps))
     print(f"    representative seeds with b₁ = 0: {n_ok}/{len(reps)}")
-    print(f"    => the generation-theorem conclusion holds (input = convergence, now characterized): "
+    print(f"    => these six finite represented complexes have rational b₁=0 only: "
           f"{'PASS' if ok else 'FAIL'}")
     return ok
 
@@ -196,8 +200,8 @@ def main():
                    check_five_cps_joinable()))
     checks.append(("canonicalization closes the gap",
                    check_canonicalization_gap()))
-    checks.append(("π₀ unique normal forms", check_pi0_unique_nf()))
-    checks.append(("b₁ = 0 regression", check_b1_zero()))
+    checks.append(("finite normal-form probes", check_pi0_unique_nf()))
+    checks.append(("finite rational b₁ regression", check_b1_zero()))
     print("\n" + "=" * 72)
     all_ok = all(ok for _, ok in checks)
     for name, ok in checks:

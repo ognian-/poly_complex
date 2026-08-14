@@ -16,8 +16,9 @@ module adds the missing layer:
   over a polygonal base, so pyramids and tetrahedra are handled uniformly);
 * the external boundary is **derived from incidence** — a 2-face is external
   iff it borders exactly one 3-cell, internal iff two — rather than declared;
-* the PL-3-ball / closed-3-manifold predicates are **checked** on the derived
-  carrier with Sage homology, not assumed.
+* inexpensive homology/incidence **screens** are computed on the derived
+  carrier.  They are necessary checks, not PL-ball or 3-sphere recognition:
+  homology spheres and punctured homology spheres can pass them.
 
 Design choice — orientation-free incidence.  2-faces are stored as cyclic
 vertex tuples; face *identity* is the rotation/reversal-invariant cyclic
@@ -62,6 +63,11 @@ __all__ = [
     "to_simplicial_boundary",
     "homology_full",
     "homology_boundary",
+    "has_trivial_reduced_homology",
+    "boundary_has_sphere_homology",
+    "passes_homology_ball_screen",
+    "passes_homology_3sphere_screen",
+    # compatibility names retained for work 1--38 callers
     "is_contractible",
     "boundary_is_sphere",
     "is_pl_3ball",
@@ -356,16 +362,18 @@ def homology_boundary(C: CellComplex):
     return to_simplicial_boundary(C).homology()
 
 
-def is_contractible(C: CellComplex) -> bool:
-    """The solid carrier has trivial reduced homology (necessary for a ball)."""
+def has_trivial_reduced_homology(C: CellComplex) -> bool:
+    """Whether the solid carrier is acyclic over the computed coefficients.
+
+    This does not imply contractibility: an acyclic complex may have
+    nontrivial fundamental group or higher homotopy.
+    """
     H = homology_full(C)
-    # Sage returns reduced homology as a dict of degree -> group; contractible
-    # means every entry is the trivial group (== 0).
     return all(_group_is_zero(g) for g in H.values())
 
 
-def boundary_is_sphere(C: CellComplex) -> bool:
-    """The derived boundary has the reduced homology of S^2: only H~_2 = Z."""
+def boundary_has_sphere_homology(C: CellComplex) -> bool:
+    """Whether the derived boundary has the reduced homology of ``S^2``."""
     if not has_boundary(C):
         return False
     H = homology_boundary(C)
@@ -373,32 +381,58 @@ def boundary_is_sphere(C: CellComplex) -> bool:
     return _homology_matches(H, expected)
 
 
-def is_pl_3ball(C: CellComplex) -> bool:
-    """PL 3-ball predicate on the derived carrier.
+def passes_homology_ball_screen(C: CellComplex) -> bool:
+    """Necessary incidence/homology screen for a PL 3-ball.
 
-    Holds iff: the complex is a pseudomanifold (no non-manifold 2-faces), it
-    has a non-empty boundary, the boundary is a closed surface, the solid
-    carrier is contractible, and the boundary has the homology of S^2.
+    The screen checks pseudomanifold incidence, nonempty closed boundary,
+    acyclicity, and sphere homology of the boundary.  It does not compute
+    links, ``pi_1``, or a recognition certificate.  A punctured non-simply-
+    connected homology sphere can therefore pass.
 
-    For the cone-and-disk-gluing constructions of this module these
-    conditions are sufficient: each cone is a 3-ball, and gluing two 3-balls
-    along a 2-disk in their boundaries yields a 3-ball (standard PL fact),
-    so the predicate cross-checks the structural construction with
-    independent Sage homology.
+    For this module's cone-and-certified-disk-gluing constructors, the
+    construction history separately proves ballhood; this function merely
+    cross-checks that history.
     """
     return (is_pseudomanifold(C) and has_boundary(C)
-            and is_closed_surface(C) and is_contractible(C)
-            and boundary_is_sphere(C))
+            and is_closed_surface(C) and has_trivial_reduced_homology(C)
+            and boundary_has_sphere_homology(C))
 
 
-def is_closed_3sphere(C: CellComplex) -> bool:
-    """Closed 3-manifold S^3 predicate: empty boundary and H~_3 = Z."""
+def passes_homology_3sphere_screen(C: CellComplex) -> bool:
+    """Necessary pseudomanifold/homology screen for a closed ``S^3``.
+
+    No link, fundamental-group, or 3-sphere recognition check is performed;
+    a nontrivial integral homology sphere may pass.
+    """
     if has_boundary(C):
         return False
     if not is_pseudomanifold(C):
         return False
     H = homology_full(C)
     return _homology_matches(H, {3: "Z"})
+
+
+# Historical API aliases.  They intentionally remain callable so work 1--38
+# and their reproducibility scripts do not break, but their names must not be
+# used as theorem statements after audit 2.
+def is_contractible(C: CellComplex) -> bool:
+    """Compatibility alias for :func:`has_trivial_reduced_homology`."""
+    return has_trivial_reduced_homology(C)
+
+
+def boundary_is_sphere(C: CellComplex) -> bool:
+    """Compatibility alias for :func:`boundary_has_sphere_homology`."""
+    return boundary_has_sphere_homology(C)
+
+
+def is_pl_3ball(C: CellComplex) -> bool:
+    """Compatibility alias for :func:`passes_homology_ball_screen`."""
+    return passes_homology_ball_screen(C)
+
+
+def is_closed_3sphere(C: CellComplex) -> bool:
+    """Compatibility alias for :func:`passes_homology_3sphere_screen`."""
+    return passes_homology_3sphere_screen(C)
 
 
 def _group_is_zero(g) -> bool:
@@ -705,8 +739,11 @@ def realize_glued_cell(p: sp.Expr, name: str = "") -> CellComplex:
     """The carrier of :func:`apoly.construct.realize_glued` as a cell complex.
 
     Chain-glues monomial-pyramid 3-cells through zero ports.  The result is a
-    connected cell complex whose derived boundary realizes ``p`` and whose
-    carrier is a PL 3-ball (Proposition 3.1, now a checked invariant).
+    connected cell complex whose derived boundary realizes ``p``.  The
+    construction retains its explicit zero-port gluing provenance and passes
+    the necessary homology-ball screen; that screen alone is not a PL
+    recognition certificate.  A PL-ball conclusion must use the construction
+    history or the stronger certification machinery assigned to work 46.
     """
     from .construct import _expand_to_signed_monoms
     atoms = _expand_to_signed_monoms(p)

@@ -5,9 +5,19 @@ import EnvLean.Squier
 
 set_option linter.style.header false
 
-/-! # Work-21: the genuine Squier chain complex of the circuit rewrite system
+/-! # Work-21: a rewrite-step chain complex with unrestricted cycle fillers
 (audit-1.md §4.3 / §7 step 7, the (7f) generation-theorem foundation;
 work-20 §6 item (7f))
+
+**Audit-2 correction (work 39).**  The 1-generators below really are rewrite
+steps, but `Squier2Cell` does not store ordered paths, occurrence data, or a
+chosen critical branching.  Its only requirement on `pathA` and `pathB` is an
+equality of cellular boundaries.  Consequently every 1-cycle can be inserted
+as `pathA`, with `pathB = 0` and `peak = common`:
+`universalCycleFiller` below makes this explicit.  Exactness at degree one for
+this oversized `S2` is therefore tautological and is not Squier's FDT theorem.
+The work-44 stage is assigned to replace this cell type by occurrence-typed
+paths and mechanically selected branchings.
 
 Work-13/14/15/16 built the rewrite-system coherence machinery in Lean:
 the inductive rewrite relation `RewriteC σ` and its soundness (work-13), the
@@ -19,32 +29,25 @@ the augmented `(−1)`-resolution, and the categorical `Acyclic` predicate — o
 the **ambient free simplex** `CAll σ` (the contractible space whose vertices
 are *all* circuits).
 
-Work-20 §6 named the single highest-leverage sequel as **(7f): bring that
-machinery to the genuinely interesting object — the Squier complex of the
-rewrite system** — and prove the *generation* theorems (`bₙ = 0`), turning
-the empirically-verified acyclicity (exp19/exp20/exp21) into a machine-checked
-`Acyclic`.  This log takes the first, load-bearing step of (7f): it builds the
-**genuine Squier chain complex** with the *correct* 1-skeleton, packages it as a
-Mathlib `ChainComplex`, and proves the degree-`0` homology theorem (the fiber
-structure).  The headline:
+Work-20 §6 proposed transporting that machinery to the actual polygraphic
+Squier complex.  This file completed only one part of that proposal: its
+1-generators are genuine rewrite steps.  Its 2-generators remain oversized
+equal-boundary pairs, so the degree-one exactness below is definitional rather
+than a generation theorem.  The retained headline is:
 
-> **Theorem (machine-checked: the genuine Squier chain complex; `∂₁ ∘ ∂₂ = 0`,
-> packaged as `HomologicalComplex.d_comp_d`).**  Let the 1-skeleton be the
+> **Theorem (machine-checked: rewrite-step chain complex; `∂₁ ∘ ∂₂ = 0`).**
+> Let the 1-skeleton be the
 > rewrite graph itself — `S₁ := {p : Circuit σ × Circuit σ // RewriteC σ p.1
 > p.2} →₀ ℤ` (rewrite *steps*, not all pairs) — with `∂₁` sending a step
-> `(a, b)` to `single b − single a`.  Let the 2-cells be **joinability
-> diamonds**: a peak, a common reduct, and two explicit `peak →* common`
-> edge-chains (`pathA`, `pathB`), each carrying the proof that its `∂₁` is
-> `single common − single peak`.  Then `∂₂(cell) := pathA − pathB` satisfies
+> `(a, b)` to `single b − single a`.  A formal 2-generator stores two
+> 1-chains (`pathA`, `pathB`) whose cellular boundaries both equal
+> `single common − single peak`; it does not store their ordering or
+> composability.  Then `∂₂(cell) := pathA − pathB` satisfies
 >
 >     boundary1 (boundary2 cell) = 0     (for every 2-cell, by telescoping),
 >
-> and the three-term complex `S₂ --∂₂→ S₁ --∂₁→ S₀` is a `ChainComplex
-> (ModuleCat ℤ) ℕ` (`squierChainComplex`) with `d_comp_d` from the pointwise
-> identity.  The five critical-pair diamonds of work-14 (`cp1`, `cp4`, `cp6`,
-> `cp7`, `cp9`) are instantiated as 2-cells, each carrying its two explicit
-> edge-chains (built from the same `ReflTransGen` witnesses as work-14's
-> `cpN_joinable`).
+> pointwise.  Moreover `universalCycleFiller` shows that every 1-cycle is the
+> boundary of one such generator simply by taking `pathA = z`, `pathB = 0`.
 
 > **Theorem (machine-checked: the degree-`0` fiber theorem).**  The polynomial
 > evaluation `polyAug : S₀ σ →ₗ[ℤ] MvPolynomial σ ℤ` (the linear extension of
@@ -57,30 +60,26 @@ structure).  The headline:
 > the homological avatar of "every rewrite preserves the polynomial value":
 > the connected components of the rewrite graph refine into the `eval`-fibers,
 > and `H₀` is the free abelian group on those components.  The map is
-> surjective onto the reachable polynomials; it is an isomorphism exactly when
-> every fiber is rewrite-connected (i.e. when the system is confluent).
+> surjective onto the reachable polynomials; injectivity would additionally
+> require every evaluation fiber to be rewrite-connected.  Confluence alone
+> does not imply that completeness direction.
 
-**Why this is the genuine Squier complex.**  Work-15's `Squier.lean` took
+**What this corrects, and what it does not.**  Work-15's `Squier.lean` took
 `C₁ := (Circuit σ × Circuit σ) →₀ ℤ` (the free abelian group on *all* pairs)
 and its 2-cells to be *formal* closed walks (only `first = last` was required,
 not that each edge is a rewrite step).  With `C₁ =` all pairs, `im ∂₁`
 contains `single b − single a` for *every* pair `a, b`, so `H₀ = C₀ / im ∂₁`
 collapses to `ℤ` (all circuits identified) — the fiber structure is lost, and
 the homology is not the Squier homology of the rewrite system.  This file
-corrects the 1-skeleton to the rewrite graph (only genuine `RewriteC` steps
-are 1-cells) and the 2-cells to genuine joinability diamonds (whose every edge
-is a rewrite step), so that `H₀` is the free abelian group on the rewrite-graph
-components (= the `eval`-fibers under confluence) and the degree-`1` generation
-theorem `b₁ = 0` (Squier's finite-derivation-type theorem, the actual content
-of (7f)) becomes the precise, well-posed target: *these* 2-cells generate
-`ker ∂₁`.
+corrects the 1-skeleton to the rewrite graph, so `H₀` is the free abelian
+group on rewrite-graph components.  It does **not** correct the 2-cell type:
+equal-boundary formal chains are broader than occurrence-typed rewrite
+homotopies, and their universal filler makes `im ∂₂ = ker ∂₁` tautological.
 
-This log does **not** prove `b₁ = 0` — that needs termination + the
-critical-pair-completeness (subcomplex) argument, the open content of (7f).
-It puts the Squier complex in its standard `HomologicalComplex` home with the
-correct 1-skeleton, so that the generation theorem is the well-posed next
-statement.  All proofs are over `ℤ` (hence over any field by extension of
-scalars). -/
+Thus this log does **not** prove Squier `b₁ = 0` or FDT.  A genuine theorem
+requires occurrence-typed composable paths, mechanically complete critical
+branchings modulo the chosen equations, and a finite homotopy basis.  All
+formal chain identities here are over `ℤ`. -/
 
 namespace EnvLean.SquierComplex
 
@@ -127,15 +126,12 @@ theorem boundary1_single (e : RewriteStep σ) (k : ℤ) :
   · simp only [smul_sub, Finsupp.smul_single, smul_eq_mul, mul_one]
   · simp [zero_smul]
 
-/-! ## 2-cells: joinability diamonds -/
+/-! ## 2-generators: equal-boundary chain pairs (not certified paths) -/
 
-/-- **A Squier 2-cell — a joinability diamond.**  A peak, a common reduct, and
-two explicit `peak → common` edge-chains (`pathA`, `pathB`), each certified to
-have boundary `single common − single peak`.  (The chains are `S1` values —
-formal sums of rewrite steps — rather than `ReflTransGen` witnesses, because
-`ReflTransGen` lives in `Prop` and cannot eliminate into `Type`.)  The five
-critical-pair cells below instantiate this with the exact edge-sequences of
-work-14's `cpN_joinable` witnesses. -/
+/-- **An equal-boundary 2-generator.**  It stores two formal `S1` chains with
+the same endpoint boundary.  It does not certify that either chain is an
+ordered/composable path or that the pair arose from a critical branching.
+The historical `Squier2Cell` name is retained for API compatibility. -/
 structure Squier2Cell (σ : Type) [DecidableEq (Circuit σ)] where
   /-- The peak / joinability source. -/
   peak : Circuit σ
@@ -186,6 +182,31 @@ theorem boundary2_single_coeff (c : Squier2Cell σ) (k : ℤ) :
     rw [Finsupp.smul_single, smul_eq_mul, mul_one]
   rw [hk, map_smul, boundary2_single]
 
+/-! ## Audit-2 regression: every cycle is a generator boundary -/
+
+/-- The canonical formal filler admitted for an arbitrary 1-cycle. -/
+noncomputable def universalCycleFiller (z : S1 σ) (hz : boundary1 z = 0) :
+    Squier2Cell σ where
+  peak := Circuit.const 0
+  common := Circuit.const 0
+  pathA := z
+  pathB := 0
+  pathA_boundary := by rw [hz]; simp
+  pathB_boundary := by simp
+
+@[simp] theorem cellBoundary_universalCycleFiller (z : S1 σ)
+    (hz : boundary1 z = 0) :
+    cellBoundary (universalCycleFiller z hz) = z := by
+  simp [cellBoundary, universalCycleFiller]
+
+/-- Every 1-cycle is in `range boundary2` by construction of the generator
+type; this is a tautology, not a finite-homotopy-basis theorem. -/
+theorem universal_cycle_is_boundary (z : S1 σ) (hz : boundary1 z = 0) :
+    ∃ q : S2 σ, boundary2 q = z := by
+  refine ⟨Finsupp.single (universalCycleFiller z hz) 1, ?_⟩
+  rw [boundary2_single]
+  exact cellBoundary_universalCycleFiller z hz
+
 /-- `∂₁ ∘ ∂₂ = 0` on a single 2-cell of multiplicity `k`. -/
 theorem boundary1_boundary2_single (c : Squier2Cell σ) (k : ℤ) :
     boundary1 (boundary2 (Finsupp.single c k : S2 σ)) = 0 := by
@@ -205,8 +226,8 @@ theorem chain_complex_condition (x : S2 σ) :
 /-! ## The `d_comp_d` content
 
 The substantive chain-complex condition is `chain_complex_condition` above
-(`∂₁ ∘ ∂₂ = 0` on all 2-chains) — the Squier-complex analogue of work-15's
-`Squier.chain_complex_condition`, now on the *correct* 1-skeleton.  This is
+(`∂₁ ∘ ∂₂ = 0` on all 2-chains) — the rewrite-step analogue of work-15's
+`Squier.chain_complex_condition`, now on the corrected 1-skeleton.  This is
 the `d_comp_d` field of the Mathlib `ChainComplex`
 
     S₂ --∂₂→ S₁ --∂₁→ S₀   (zero above degree 2)
@@ -303,6 +324,10 @@ sequences as work-14's `cpN_branchA` / `cpN_branchB` `ReflTransGen` witnesses
 genuine Squier 1-skeleton).  The `pathA_boundary` / `pathB_boundary` fields are
 the telescoping identities (each chain's `∂₁` is `single common − single peak`),
 proved uniformly by `boundary1_edge` + `abel`. -/
+
+/-! These five inhabitants do carry composable rewrite paths.  Their existence
+does not restrict the ambient `Squier2Cell` type, which also admits every
+formal universal cycle filler above. -/
 
 namespace EnvLean.SquierComplex.CriticalCells
 
@@ -515,12 +540,12 @@ theorem cp1_cell_is_cycle (a b c d : Circuit σ) :
 /-! ### The machine-checked content, recast homologically
 
 The five `cpN_cell_is_cycle` theorems are the homological shadow of work-14's
-five `cpN_joinable` theorems, now on the **genuine** Squier 1-skeleton: each
+five `cpN_joinable` theorems, now on the genuine rewrite-step 1-skeleton: each
 joinability diamond is a 2-cell whose boundary is a 1-cycle, and every edge of
 every diamond is a `RewriteC σ` step (not a formal pair).  Together with
-`chain_complex_condition`, this is the machine-checked statement that the
-genuine Squier complex of the circuit rewrite system is a chain complex on the
-correct (rewrite-graph) 1-skeleton. -/
+`chain_complex_condition`, this says that the five displayed diamonds have
+cycle boundaries inside the rewrite-step chain complex.  It is not a
+critical-branching completeness or FDT statement. -/
 
 theorem critical_overlaps_cells_are_cycles :
     (∀ b c : Circuit σ, boundary1 (cellBoundary (cp6_cell b c)) = 0)

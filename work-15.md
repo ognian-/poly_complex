@@ -2,6 +2,18 @@
 # confluent fragment (audit-1.md §4.3 / §7 step 7, the π₁ / finite-derivation-
 # type half; work-14 §6 item (7c))
 
+> [!CAUTION]
+> **Audit-2 correction (stage 39, 2026-08-14).** This is a historical work
+> log, not a current theorem statement. The Lean telescoping identities remain
+> valid, but `Squier.lean` does not type its 1-chain generators as rewrite
+> occurrences: `C1` is free on every ordered pair of circuits, and
+> `Squier2Cell` stores a closed vertex list without a `WalkValid` field.
+> Consequently the formal theorem is “the boundary of an arbitrary closed
+> walk has zero boundary,” not a construction of the genuine polygraphic
+> Squier complex. The claims that this closes a π₁/FDT half are retracted.
+> In particular, `b₁=0` in the historical finite-field matrices does not imply
+> trivial `π₁`, simple connectivity, or finite derivation type.
+
 Work-14 took the highest-leverage move it named and retired audit-1.md §4.3
 for the **π₀ / confluence half**: the five hardest critical overlaps are
 **joinable in Lean** (`Confluence.lean`), each with explicit

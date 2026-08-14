@@ -1,4 +1,10 @@
-"""Experiment 23 — Carrier discrete Morse theory and the categorification of Phi.
+"""Experiment 23 — Carrier Morse theory and presentation-level CatPhi data.
+
+Audit-2 correction (work 39): ``CatPhi`` has zero differential and no chain
+maps for the arithmetic moves.  Its Euler characteristic is exactly ``Phi``,
+but its table changes under insertion/cancellation of opposite-sign
+generators.  Section E therefore compares presentations; it does not establish
+a move-invariant categorification.  The carrier Morse results are separate.
 
 This is the experiment for audit-1.md §7 step (6) — the work log work-7.md named
 as "the single highest-leverage move made available" by the carrier and "the
@@ -30,12 +36,12 @@ What this experiment verifies
       product of its remaining vertex labels — the bridge from vertex-product
       complexes to polynomially weighted cell complexes.
 
-  §E  Categorification of Phi (§25.9).  CatPhi(K) is a multigraded
+  §E  Presentation-level lift of Phi.  CatPhi(K) is a multigraded
       face-resolution complex (chain complex, d=0) whose multigraded Euler
       characteristic is Phi(K), verified on every 5.1 polynomial.  Its
       multigraded Betti table refines Phi; two carriers with EQUAL Phi but
-      different face decompositions have DIFFERENT CatPhi — the §25.9
-      distinguishing question answered positively.
+      different face decompositions can have DIFFERENT CatPhi tables.  This
+      witnesses presentation dependence, not invariant distinguishing power.
 
   §F  Random stress: N random polynomials -> for each, eq. 37 holds, chi(CatPhi)
       == Phi, and H(M) == H(C) (homotopy type preserved by the Morse matching).
@@ -98,11 +104,11 @@ def _full_homology(cb):
 
 def main():
     print("=" * 66)
-    print("Experiment 23 — Carrier Morse theory + categorification (§21, §25.9)")
+    print("Experiment 23 — Carrier Morse theory + presentation-level CatPhi")
     print("=" * 66)
     print("Runs on the work-7 carrier (apoly.cell).  apoly.morse adds acyclic")
     print("matching, relative reduction, and the algebraic transfer (eq. 37);")
-    print("apoly.cat categorifies Phi as chi of a multigraded face complex.")
+    print("apoly.cat records a graded face presentation with chi = Phi.")
 
     cases = [("a", a), ("a+b", a + b), ("ab", a * b),
              ("ab+ac+b", a * b + a * c + b),
@@ -196,9 +202,9 @@ def main():
     print(f"       vertex-product complexes -> polynomially weighted complexes. "
           f"({'found' if found_poly else 'none in this example'})")
 
-    # ---- §E categorification of Phi (§25.9) -----------------------------
-    print("\n§E  Categorification CatPhi(K) (§25.9): chi(CatPhi) == Phi,")
-    print("    and CatPhi refines Phi (distinguishes equal-Phi carriers):")
+    # ---- §E presentation-level graded lift of Phi ----------------------
+    print("\n§E  Presentation-level CatPhi(K): chi(CatPhi) == Phi,")
+    print("    while the table can distinguish chosen face presentations:")
     allE = True
     for name, p in cases:
         C = realize_glued_cell(p)
@@ -210,7 +216,7 @@ def main():
         print(f"  [{'OK' if ok else 'X '}] {name:<12} chi(CatPhi)={str(chi):<20} == Phi={str(phi):<20}")
     print(f"  -> chi(CatPhi(K)) == Phi(K) on all {len(cases)}"
           if allE else "  -> FAILURES above")
-    print("\n    §25.9 distinguishing power — equal Phi, different CatPhi:")
+    print("\n    presentation dependence — equal Phi, different CatPhi:")
     K1 = glue_chain_cells([monomial_pyramid_cell([a, b], sign=+1),
                            monomial_pyramid_cell([a, b], sign=+1)], name="2x(+ab)")
     K2 = glue_chain_cells(
@@ -222,9 +228,9 @@ def main():
     print(f"      K1 CatPhi Betti: {betti_table(cat_phi(K1))}")
     print(f"      K2 CatPhi Betti: {betti_table(cat_phi(K2))}")
     print(f"      Phi-equal={phi_eq}, CatPhi-equal={cat_eq} -> "
-          f"categorification DISTINGUISHES them: {phi_eq and not cat_eq}")
-    print(f"    -> §25.9 answer: YES, the categorified invariant (multigraded")
-    print(f"       Betti table) distinguishes complexes with equal Phi but")
+          f"graded tables distinguish presentations: {phi_eq and not cat_eq}")
+    print(f"    -> This is not move-invariant homology: the multigraded")
+    print(f"       table distinguishes face presentations with equal Phi but")
     print(f"       different face decompositions (here: 2 faces vs 3+1 faces).")
 
     # ---- §F random stress ----------------------------------------------
@@ -262,20 +268,21 @@ def main():
     print(f"    eq. 37 <mu_M,z_M>==Phi:   {n_eq37}/{n_nz}")
     print(f"    chi(CatPhi)==Phi:         {n_chi}/{n_nz}")
     print(f"    H(M)==H(C) (homotopy):    {n_hom}/{n_nz}")
-    print(f"    -> Morse transfer, categorification, and homotopy preservation"
+    print(f"    -> Morse transfer, graded-presentation identity, and homotopy preservation"
           if n_eq37 == n_chi == n_hom == n_nz else "    -> FAILURES above")
     print(f"       all hold on every random carrier.")
 
     print("\n" + "=" * 66)
-    print("Conclusion: carrier Morse theory (§21.1–§21.4) and the categorification")
-    print("of Phi (§25.9) now live on a real cell complex.  Discrete Morse")
+    print("Conclusion: carrier Morse theory (§21.1–§21.4) and graded CatPhi")
+    print("presentation data live on a real cell complex.  Discrete Morse")
     print("reduction preserves the homotopy type of dK; the algebraic transfer")
     print("conserves <mu,z>=Phi through any acyclic matching (eq. 37, verified"); 
     print("exactly); relative reduction freezes the active faces so Phi is")
     print("visibly kept; a reduced critical 2-cell carries a polynomial weight")
-    print("(§21.4); and CatPhi(K) categorifies Phi as its Euler characteristic,")
-    print("refining it enough to distinguish equal-Phi carriers.  This realizes")
-    print("audit-1.md §7 step (6) — the highest-leverage move the carrier made")
+    print("(§21.4); and CatPhi(K) has Phi as its Euler characteristic while")
+    print("retaining presentation data.  Move-invariant categorification remains")
+    print("open until explicit chain maps and homotopies are supplied.")
+    print("The carrier Morse portion realizes the geometric part the carrier made")
     print("available (work-7.md §6).")
     print("=" * 66)
 

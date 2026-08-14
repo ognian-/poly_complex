@@ -2,6 +2,13 @@
 # operator, and checked PL-3-ball predicates (audit-1.md §3 / §7 step 1,
 # "Stage II.5")
 
+> **Audit-2 correction (work 39).**  The routines historically named
+> `is_contractible`, `is_pl_3ball`, and `is_closed_3sphere` compute incidence
+> and homology screens, not recognition.  A homology sphere (or its puncture)
+> can pass while having nontrivial fundamental group.  The honest APIs are now
+> `has_trivial_reduced_homology`, `passes_homology_ball_screen`, and
+> `passes_homology_3sphere_screen`; old names remain compatibility aliases.
+
 This log acts on the retrospective audit (`audit-1.md`).  The audit's
 **central** finding (its §3) is that the entire geometric half of the theory
 rests on a flat boundary-face list with no 3-cells: `apoly.core.ArithComplex`

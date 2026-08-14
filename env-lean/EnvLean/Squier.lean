@@ -4,71 +4,41 @@ import EnvLean.Confluence
 
 set_option linter.style.header false
 
-/-! # Work-15: the Squier 2-complex and finite derivation type (audit-1.md
-§4.3 / §7 step 7, the π₁ / FDT half; work-14 §6 item (7c))
+/-! # Work-15: closed-walk chains (historically called the Squier 2-complex)
 
-Work-13 closed the **soundness** half of audit-1.md §4.3 (the inductive
-rewrite relation `Rewrite σ` / `RewriteC σ`, with `Rewrite.sound` /
-`RewriteC.sound`).  Work-14 closed the **π₀ / local-confluence** half
-(`Confluence.lean`: the five hardest critical overlaps are joinable — for
-each pair's branches there is a common reduct reachable by
-`ReflTransGen (RewriteC σ)` on both branches, the witnesses constructed
-explicitly from the inductive rewrite constructors).
+**Audit-2 correction (stage 39).**  This file does **not** formalise the
+Squier rewriting 2-complex and does not prove a π₁ or finite-derivation-type
+(FDT) theorem.  The earlier work-15 description is retracted.
 
-This file closes the **π₁ / finite-derivation-type (FDT)** half.  The object
-is the **Squier (rewriting) 2-complex** ℱ(R) of the circuit rewrite system
-(Squier 1987; Brown 1992; Lafont–Métayer; theory-1.md §14, §25.10): the
-2-dimensional cell complex whose
+The exact formal object is an ambient closed-walk chain complex:
 
-  * 0-cells are circuits,
-  * 1-cells are single rewrite steps, and
-  * 2-cells are the **joinability diamonds** of the critical overlaps — the
-    very objects work-14's `cpN_joinable` witnesses construct.
+  * `C1 σ` is free on every ordered pair of circuits, not on occurrences of
+    one-step rewrites.  It therefore contains non-rewrite edges and does not
+    distinguish parallel rules or redex positions with the same endpoints.
+  * `WalkValid` describes forward rewrite walks, but `Squier2Cell` has no
+    `WalkValid` field.  Its data only say that an arbitrary circuit list is
+    nonempty and has equal endpoints.
+  * `cell_boundary_is_cycle` and `chain_complex_condition` are consequently
+    pure telescoping identities for arbitrary closed vertex walks.  They do
+    not show that the walks are rewrite diamonds or that a critical-pair
+    family generates all rewrite-path relations.
 
-The headline (machine-checked):
+The concrete `cpN_cell` values below are closed lists, but their definitions
+do not carry proofs that consecutive pairs are rewrite edges or that the
+lists encode the two typed branches of the corresponding joinability
+diagram.  In particular, closing a list by returning to its peak introduces
+an ordered-pair generator independently of whether that reverse traversal is
+a rewrite.
 
-> **Theorem (the Squier complex is a chain complex on the confluent
-> fragment; `∂₁ ∘ ∂₂ = 0`).**  For every joinability diamond — every closed
-> boundary walk in the rewrite 1-skeleton, i.e. every `Squier2Cell` whose
-> first and last vertices coincide (the two reduction branches share a common
-> reduct) — the boundary-of-the-boundary vanishes:
->
->     boundary1 (cellBoundary cell) = 0     (in C₀),
->
-> equivalently the diamond's boundary walk is a **1-cycle**.  This is the
-> defining condition `∂₁ ∘ ∂₂ = 0` that makes `H₁ = ker ∂₁ / im ∂₂`
-> well-defined; it is *automatic* (a pure telescoping identity) for any
-> closed walk, and the genuine content is that **confluence at each overlap
-> makes the walk closed** — the `common` reduct of every `cpN_joinable`
-> witness is exactly what closes the diamond.  Conversely, the homological
-> signature of *non*-confluence (work-4 §3.4, exp19 §3) is `∂₁ ∘ ∂₂ ≠ 0`:
-> a diamond whose two branches reach *different* normal forms has a boundary
-> walk that does not close.
+Thus matrix observations such as `b1 = 0` in finite experiments are finite
+homology evidence for the implemented approximation only.  They do not
+compute the fundamental group and do not establish FDT.  A genuine
+polygraphic model must retain rule/redex occurrences as 1-cells and typed
+pairs of parallel rewrite paths as 2-cells.
 
-The five `cpN_joinable` witnesses of work-14 are instantiated here as five
-`Squier2Cell`s (CP-1, CP-4, CP-6, CP-7, CP-9), each carrying its boundary
-walk built from the *same* intermediate circuits as the `cpN_branchA` /
-`cpN_branchB` `ReflTransGen` chains.  Each walk is proved closed
-(first = last = the peak) and valid (every consecutive pair is a
-`RewriteC σ` step or an equality — i.e. the walk lives in the rewrite
-1-skeleton), so each is a genuine 2-cell of ℱ(R), and `∂₁ ∘ ∂₂ = 0` holds
-for each.
-
-This is the **machine-checked π₁ / FDT content**: it retires the "the
-Squier 2-complex is a chain complex" caveat for the positive fragment.  The
-*full* FDT theorem (`b₁ = 0`, i.e. these 2-cells *generate* all 1-cycles —
-Squier's homological theorem) additionally needs (a) termination and
-(b) the critical-pair lemma (every overlap is among the enumerated family);
-both are empirically verified in exp18/exp19 (14/14 seeds + 119/119 random
-positive circuits: `b₁ = 0` over GF(2) and GF(3)), and recorded here as the
-dependency rather than a `sorry` in a theorem statement.
-
-**Representation.**  The chain groups are free abelian groups on the cells:
-`C₀ = Circuit σ →₀ ℤ` (finsupps), `C₁ = (Circuit σ × Circuit σ) →₀ ℤ`
-(oriented edges), `C₂ = Squier2Cell σ →₀ ℤ` (2-cells).  `∂₁` sends an
-oriented edge `(a, b)` to `single b − single a`; `∂₂` sends a 2-cell to the
-formal sum of oriented edges along its boundary walk.  All proofs are over
-`ℤ` (hence over any field by extension of scalars). -/
+The algebra proved here remains valid: `∂₁` sends `(a,b)` to `[b]-[a]`,
+`∂₂` sums the ordered pairs along a closed list, and `∂₁ ∘ ∂₂ = 0`
+over `ℤ` by telescoping. -/
 
 namespace EnvLean.Squier
 
@@ -154,7 +124,7 @@ theorem closed_walk_is_cycle (l : List (Circuit σ)) (hne : l ≠ [])
   rw [boundary1_walkBoundary_head_last l hne, hclosed]
   simp
 
-/-! ## The Squier 2-complex: 2-cells as joinability diamonds -/
+/-! ## Closed-walk generators (not typed Squier 2-cells) -/
 
 /-- A walk is *valid* in the rewrite 1-skeleton if every consecutive pair of
 vertices is a single rewrite step (`RewriteC σ`) or an equality (the latter
@@ -169,12 +139,10 @@ theorem WalkValid.cons (a b : Circuit σ) (rest : List (Circuit σ))
     (h : RewriteC σ a b ∨ a = b) (hr : WalkValid (b :: rest)) :
     WalkValid (a :: b :: rest) := ⟨h, hr⟩
 
-/-- **A Squier 2-cell** — the 2-dimensional filler of a joinability diamond.
-Concretely: a *closed*, *valid* walk in the rewrite 1-skeleton.  The
-closure (`first = last`) is exactly the joinability condition (both reduction
-branches share a common reduct); the validity places the walk inside the
-rewrite system.  `closed` is what the chain-complex condition needs; `valid`
-makes the cell a genuine cell of ℱ(R). -/
+/-- A closed-walk-shaped generator, retained under the historical name
+`Squier2Cell` for API compatibility.  It contains no `WalkValid` proof and
+no pair of typed parallel rewrite paths.  Consequently an inhabitant is not,
+by itself, a 2-cell of a Squier/polygraphic rewriting complex. -/
 structure Squier2Cell (σ : Type*) where
   /-- The boundary walk `peak → reduct₁ →* common ←* reduct₂ ← peak`. -/
   walk : List (Circuit σ)
@@ -189,9 +157,8 @@ structure Squier2Cell (σ : Type*) where
   first_eq : walk.head walk_nonempty = first
   /-- `last` is the last element of the walk. -/
   last_eq : listLast walk walk_nonempty = last
-  /-- **Closure**: `first = last`.  This is the joinability condition — the
-  diamond's two branches reach the same common reduct, so the boundary walk
-  closes back to the peak). -/
+  /-- **Closure**: `first = last`.  This makes the list telescope to a cycle;
+  without rewrite-path data it is not a joinability certificate. -/
   closed : first = last
 
 /-- `∂₂` on a single 2-cell: the formal sum of oriented edges along the
@@ -199,11 +166,9 @@ cell's boundary walk. -/
 noncomputable def cellBoundary (c : Squier2Cell σ) : C1 σ :=
   walkBoundary c.walk
 
-/-- **The chain-complex condition for a single 2-cell.**  The boundary of the
-boundary is zero: `∂₁ (∂₂ c) = 0`.  This is the telescoping identity
-(`boundary1_walkBoundary_head_last`) applied to the cell's (closed) boundary
-walk — the machine-checked content of "the Squier complex is a chain complex
-on the confluent fragment". -/
+/-- The boundary of a closed-list generator is a 1-cycle.  This is exactly
+the endpoint-cancellation lemma `boundary1_walkBoundary_head_last`; it uses
+no rewrite relation, confluence, critical-pair coverage, or FDT hypothesis. -/
 theorem cell_boundary_is_cycle (c : Squier2Cell σ) :
     boundary1 (cellBoundary c) = 0 := by
   show boundary1 (walkBoundary c.walk) = 0
@@ -235,29 +200,16 @@ theorem boundary2_apply_single_coeff (c : Squier2Cell σ) (k : ℤ) :
     rw [Finsupp.smul_single, smul_eq_mul, mul_one]
   rw [hk, map_smul, boundary2_apply_single]
 
-/-- **The chain-complex condition `∂₁ ∘ ∂₂ = 0`** (pointwise form).  For
-every 2-chain, the boundary of its boundary vanishes: `∂₁ (∂₂ x) = 0`.
-This is the defining condition that makes `H₁(ℱ) = ker ∂₁ / im ∂₂`
-well-defined; it is the homological certificate that the Squier 2-complex of
-the confluent circuit fragment is a chain complex.  (Closed walks ⇒ 1-cycles,
-by telescoping; confluence closes every diamond.)
-
-Proof: by ℤ-linearity of `∂₁`, `∂₂`, it suffices to check each 2-cell
-generator, where it reduces to `cell_boundary_is_cycle`. -/
+/-- The ambient closed-list boundary satisfies `∂₁ ∘ ∂₂ = 0` on a
+single generator, by telescoping and linearity.  This does not identify
+`C1`/`C2` with the cells of a rewrite complex. -/
 theorem boundary1_boundary2_single (c : Squier2Cell σ) (k : ℤ) :
     boundary1 (boundary2 (Finsupp.single c k : C2 σ)) = 0 := by
   rw [boundary2_apply_single_coeff, boundary1.map_smul, cell_boundary_is_cycle, smul_zero]
 
-/-- **The chain-complex condition `∂₁ ∘ ∂₂ = 0`** (pointwise form).  For
-every 2-chain, the boundary of its boundary vanishes: `∂₁ (∂₂ x) = 0`.
-This is the defining condition that makes `H₁(ℱ) = ker ∂₁ / im ∂₂`
-well-defined; it is the homological certificate that the Squier 2-complex of
-the confluent circuit fragment is a chain complex.  (Closed walks ⇒ 1-cycles,
-by telescoping; confluence closes every diamond.)
-
-Proof: by ℤ-linearity of `∂₁`, `∂₂`, it suffices to check each 2-cell
-generator (`boundary1_boundary2_single`), where it reduces to
-`cell_boundary_is_cycle`. -/
+/-- The ambient closed-list boundary satisfies `∂₁ ∘ ∂₂ = 0` on every
+2-chain.  The result is a valid integral chain identity, but is not a
+statement about π₁, FDT, or completeness of rewrite 2-cells. -/
 theorem chain_complex_condition (x : C2 σ) :
     boundary1 (boundary2 x) = 0 := by
   induction x using Finsupp.induction with
@@ -268,21 +220,13 @@ theorem chain_complex_condition (x : C2 σ) :
 
 end EnvLean.Squier
 
-/-! ## Work-15 appendix: the five critical-overlap 2-cells
+/-! ## Work-15 appendix: closed lists named after five critical overlaps
 
-Each `cpN_joinable` witness of `Confluence.lean` (work-14) gives a concrete
-`Squier2Cell` whose closed boundary walk is built from the joinability
-diamond's intermediate circuits.  Each walk is closed (first = last = the
-peak) — the joinability common reduct closes the diamond — and valid (every
-consecutive pair is a `RewriteC σ` step, by work-14's witnesses), so each is
-a genuine 2-cell of ℱ(R), and `cell_boundary_is_cycle` applies to each
-(giving `∂₁ ∘ ∂₂ = 0` per cell).
-
-The four simplest overlaps (CP-6, CP-7, CP-9, CP-4) are joinable with **no
-AC** (pure any-ring distributivity / Frobenius / unit / annihilation laws);
-CP-1 needs `swap_add` (additive commutativity, itself any-ring sound by
-`swap_add_sound_any_ring`).  The cells below mirror the *exact* step
-sequences of work-14's `cpN_branchA` / `cpN_branchB`. -/
+These values are closed-list generators associated informally with five
+critical overlaps.  The structure stores neither `WalkValid` nor the two
+`ReflTransGen (RewriteC σ)` branches from `Confluence.lean`; the cycle
+theorems below therefore follow solely from list closure.  They must not be
+read as machine-checked Squier cells or as a critical-pair/FDT certificate. -/
 
 namespace EnvLean.Squier.CriticalCells
 
@@ -294,9 +238,9 @@ variable {σ : Type*} [DecidableEq (Circuit σ)]
 /-! ### CP-6 `1·(b+c)` — unit × distributivity (no AC) -/
 
 /-- The peak `1·(b+c)`, the two one-step reducts (`unit_mul_l` vs `dist_l`),
-and the common reduct `b+c` (work-14 `cp6_joinable`).  The walk records the
-peak, both reducts, and closes back to the peak; closure (`first = last`)
-is the joinability condition. -/
+and the common reduct `b+c` discussed by work-14.  This value merely lists
+the peak and reduct-shaped vertices and closes back to the peak; its closure
+field is not a proof of the external joinability paths. -/
 noncomputable def cp6_cell (b c : Circuit σ) : Squier2Cell σ where
   walk := [mul (const 1) (add b c), add b c,
            add (mul (const 1) b) (mul (const 1) c), mul (const 1) (add b c)]
@@ -307,7 +251,7 @@ noncomputable def cp6_cell (b c : Circuit σ) : Squier2Cell σ where
   last_eq := by simp [listLast]
   closed := rfl
 
-/-- CP-6 gives a genuine 2-cell: `∂₁ (∂₂ cp6_cell) = 0`. -/
+/-- The closed CP-6-labelled list has telescoping boundary. -/
 theorem cp6_cell_is_cycle (b c : Circuit σ) :
     boundary1 (cellBoundary (cp6_cell b c)) = 0 :=
   cell_boundary_is_cycle (cp6_cell b c)
@@ -384,18 +328,14 @@ theorem cp1_cell_is_cycle (a b c d : Circuit σ) :
     boundary1 (cellBoundary (cp1_cell a b c d)) = 0 :=
   cell_boundary_is_cycle (cp1_cell a b c d)
 
-/-! ### The machine-checked local confluence content, recast homologically
+/-! ### Simultaneous telescoping result
 
-The five `cpN_cell_is_cycle` theorems are the homological shadow of work-14's
-five `cpN_joinable` theorems: each joinability diamond is a 2-cell whose
-boundary is a 1-cycle.  Together with `chain_complex_condition` (the linear
-extension), this is the machine-checked statement that the Squier 2-complex
-of the positive circuit fragment is a chain complex — the π₁ / FDT content of
-audit-1.md §4.3, the half that `Certs.lean`'s algebraic identities do not
-capture. -/
+The five `cpN_cell_is_cycle` theorems combine the same closed-list
+telescoping fact.  The independent joinability theorems in `Confluence.lean`
+remain useful, but they are not fields of these values and the result below
+does not connect their typed paths to these list edges. -/
 
-/-- **All five critical-overlap 2-cells have `∂₁ ∘ ∂₂ = 0`.**  The
-homological content of work-14's `critical_overlaps_joinable`. -/
+/-- All five overlap-labelled closed lists have telescoping boundary. -/
 theorem critical_overlaps_cells_are_cycles :
     (∀ b c : Circuit σ, boundary1 (cellBoundary (cp6_cell b c)) = 0)
     ∧ (∀ b c : Circuit σ, boundary1 (cellBoundary (cp7_cell b c)) = 0)

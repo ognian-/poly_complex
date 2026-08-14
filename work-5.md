@@ -1,6 +1,12 @@
 # Work log — π₂ and contractibility: the Anick resolution tower of the
 # circuit Squier complex (Stage III, §14 / §21.5 / Open Q 25.10, 25.12)
 
+> **Audit-2 correction (work 39).**  The cell on every compatible redex subset
+> is a clique/simplex completion, not the standard Anick overlap-chain
+> resolution.  Vanishing finite-field homology on bounded closures does not
+> prove contractibility or a free resolution.  Those names and conclusions are
+> retracted; the computed chain identities remain valid for the object built.
+
 This file continues `work-4.md`, which proved the circuit rewrite system's
 Squier 2-complex **simply connected** (b₁ = 0 over GF(2) and GF(3) on every
 positive-fragment seed + 119/119 random circuits — by Squier's theorem,

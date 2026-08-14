@@ -5,79 +5,31 @@ import EnvLean.Squier
 
 set_option linter.style.header false
 
-/-! # Work-16: the Squier 3-skeleton and π₂ / contractibility (audit-1.md
-§4.3 / §7 step 7, the π₂ half; work-15 §6 item (7e))
+/-! # Work-16: ambient simplicial chains (historically called a Squier 3-skeleton)
 
-Work-13 closed the **soundness** half of audit-1.md §4.3 (the inductive
-rewrite relation).  Work-14 closed the **π₀ / local-confluence** half (the
-five hardest critical overlaps are joinable).  Work-15 closed the **π₁ /
-finite-derivation-type half** (`Squier.lean`: the Squier 2-complex ℱ(R) is a
-chain complex — `∂₁ ∘ ∂₂ = 0` — by the telescoping identity on closed walks).
+**Audit-2 correction (stage 39).**  This file does **not** construct the
+Squier 3-skeleton, prove a π₂ theorem, prove contractibility, or construct an
+Anick resolution.  The earlier work-16 description is retracted.
 
-This file closes the **π₂ / contractibility half**.  The object is the
-**Squier 3-skeleton** ℱ₃(R): the 2-complex plus a **3-cell for every syzygy
-among the joinability diamonds** — a "relation among relations" (Squier 1987;
-Brown 1992; theory-1.md §14, §25.10, §25.12).  For a triple of redexes at a
-peak term, the three pairwise joinability diamonds cohere: the 3-cell is the
-syzygy that fills the 2-sphere they span.  The defining condition that makes
-ℱ₃ a chain complex (so `H₂ = ker ∂₂ / im ∂₃` is well-defined) is
+The exact formal object is the ordinary simplicial boundary on the complete
+ambient vertex set of all circuits.  `C2s σ` is free on every circuit triple
+and `C3 σ` is free on every circuit quadruple.  Neither group is restricted
+to rewrite occurrences, joinability faces, or triple-overlap syzygies.
+Likewise `Squier3Cell` stores only a quadruple of vertices; it has no proof
+that its edges are rewrites or its faces are typed parallel-path 2-cells.
 
-> `∂₂ ∘ ∂₃ = 0`: the boundary of every 3-cell's boundary is zero — i.e. each
-> syzygy's boundary is a **2-cycle**.
+The machine-checked result `boundary2 (boundary3 x) = 0` is the universal
+integral simplicial identity `∂² = 0`.  It is correct, but by itself says
+nothing about whether the chosen generators occur in the rewrite polygraph,
+whether they generate `ker ∂₂`, or whether any rewrite complex is
+2-connected/contractible.
 
-The headline (machine-checked):
-
-> **Theorem (the Squier 3-skeleton is a chain complex; `∂₂ ∘ ∂₃ = 0`).**  For
-> every oriented 3-cell (a tetrahedron of circuits), the boundary-of-the-
-> boundary vanishes:
->
->     boundary2 (boundary3 x) = 0     for every 3-chain x,
->
-> and pointwise `boundary2 (boundary3 (single t 1)) = 0` for every tetrahedron
-> `t`.  This is the classical **simplicial identity** `∂² = 0` in dimension 3 —
-> a field-free ℤ identity, proved by the pairwise cancellation of the six
-> oriented edges of the tetrahedron (each edge is shared by exactly two of the
-> four triangular faces, with opposite induced orientations, so their
-> contributions cancel).  Just as work-15's `∂₁ ∘ ∂₂ = 0` was the telescoping
-> identity (a closed walk's interior vertices cancel pairwise), this is its
-> 2-dimensional refinement (a tetrahedron's interior edges cancel pairwise).
-
-This **retires audit-1.md §4.3 for the π₂ / chain-complex half**: the
-statement `apoly/squier.py` only checks exhaustively (the sparse `∂₂∘∂₃`
-defect matrix of `check_chain_complex`, the `d2d3_ok` flag) is now a
-machine-checked theorem, parameterised by the syzygy 3-cells.  The
-*full* contractibility theorem (`b₂ = 0`, i.e. these 3-cells *generate* all
-of `ker ∂₂` — Squier's higher-dimensional theorem / the Anick-resolution
-content) additionally needs the 3-cells to be attached at every triple
-overlap and to kill every essential 2-sphere; both are empirically verified
-(exp20: the n-cell tower is contractible on 13/14 positive seeds + 119/119
-random positive circuits; exp21: the canonical fix closes the 14th, CP-3b),
-and are recorded in `squiertower_contractible`'s docstring rather than a
-`sorry` in a theorem statement.
-
-**Representation.**  Work-15 modelled the 2-cells as *closed walks*
-(`Squier2Cell`), with `∂₂` the formal edge-sum along the walk.  The 3-cells
-are modelled here as **oriented tetrahedra** `(v₀, v₁, v₂, v₃)` of circuits —
-the natural 2-dimensional simplicial refinement.  The chain groups are
-`C2s σ = Triangle σ →₀ ℤ` (oriented triangular 2-cells) and
-`C3 σ = Tetra σ →₀ ℤ` (oriented tetrahedral 3-cells); `∂₂` sends a triangle
-`(a,b,c)` to the 1-chain `(b,c) − (a,c) + (a,b)` (the standard simplicial
-boundary, the middle edge reversed by the induced orientation), and `∂₃`
-sends a tetrahedron `(a,b,c,d)` to the 2-chain
-`(b,c,d) − (a,c,d) + (a,b,d) − (a,b,c)` (the four oriented faces).  Both maps
-land in work-15's `C1` / this file's `C2s`, so the three boundary maps chain
-together: `C3 --∂₃--> C2s --∂₂--> C1 --∂₁--> C0`.  All proofs are over `ℤ`
-(hence over every field by extension of scalars).
-
-The simplicial picture is the clean algebraic home of `∂² = 0`; it is the
-2-dimensional analogue of work-15's telescoping (which is the 1-dimensional
-simplicial identity for a path complex).  The Python `three_cell_boundaries`
-uses the equivalent Anick / redex-simplex convention (a 3-cell per triple of
-redexes, boundary the three pairwise 2-cells with oriented signs
-`+f₂₃ − f₁₃ + f₁₂`); both conventions express the same syzygy, and the
-chain-complex condition `∂₂ ∘ ∂₃ = 0` is the same field-free identity in
-both.  Experiment `exp31_squier3_lean.py` cross-checks the Lean tetrahedral
-identity against the Python Anick 3-cells. -/
+The Python redex-subset construction is also only an ambient combinatorial
+approximation: subsets of available reduct endpoints are not automatically
+polygraphic cells or an Anick resolution.  Vanishing finite-field Betti
+numbers on finite samples are evidence about that approximation, not a
+contractibility theorem.  The theorem `squiertower_contractible : True` at
+the end of this file is explicitly only a compatibility sentinel. -/
 
 namespace EnvLean.Squier3
 
@@ -94,12 +46,12 @@ abbrev Triangle (σ : Type*) := Circuit σ × Circuit σ × Circuit σ
 /-- An oriented 3-simplex (tetrahedron) of circuits. -/
 abbrev Tetra (σ : Type*) := Circuit σ × Circuit σ × Circuit σ × Circuit σ
 
-/-- **Simplicial 2-chains** — the free abelian group on oriented triangles.
-(A triangular 2-cell `(a,b,c)` is the simplicial refinement of the closed
-walk `[a,b,c,a]` of work-15; both are 1-cycles by `∂₁ ∘ ∂₂ = 0`.) -/
+/-- **Ambient simplicial 2-chains** — the free abelian group on every ordered
+triple of circuits, with no rewrite-validity predicate. -/
 abbrev C2s (σ : Type*) := Triangle σ →₀ ℤ
 
-/-- **3-chains** — the free abelian group on oriented tetrahedra. -/
+/-- **Ambient 3-chains** — the free abelian group on every ordered quadruple
+of circuits, with no triple-overlap or face-validity predicate. -/
 abbrev C3 (σ : Type*) := Tetra σ →₀ ℤ
 
 /-! ## The oriented simplicial boundaries -/
@@ -173,11 +125,10 @@ theorem triangle_edges_boundary1_zero (x y z : Circuit σ) :
   simp only [boundary1.map_sub, boundary1.map_add, boundary1_apply_single]
   abel
 
-/-- **A simplicial triangle is a 1-cycle.**  `∂₁ (∂₂ Δ) = 0`.  This is the
-simplicial refinement of work-15's `closed_walk_is_cycle` (a closed walk is a
-1-cycle by telescoping) — both express `∂₁ ∘ ∂₂ = 0`, the chain-complex
-condition for the 2-skeleton, and the two pictures agree that every 2-cell is
-a 1-cycle. -/
+/-- **An ambient simplicial triangle is a 1-cycle.**  `∂₁ (∂₂ Δ) = 0`.
+This is the same endpoint-cancellation pattern as work-15's
+`closed_walk_is_cycle`; here it applies to every circuit triple, independently
+of whether any edge is a rewrite occurrence. -/
 theorem boundary1_boundary2_triangle (x y z : Circuit σ) :
     boundary1 (boundary2 (Finsupp.single (x, y, z) (1:ℤ) : C2s σ)) = 0 := by
   rw [boundary2_apply, triangle_edges_boundary1_zero]
@@ -202,13 +153,12 @@ theorem chain_complex_condition_2 (u : C2s σ) :
 
 /-! ## The simplicial identity `∂₂ ∘ ∂₃ = 0` (the algebraic heart) -/
 
-/-- **THE SIMPLICIAL IDENTITY in dimension 3.**  For every oriented tetrahedron
+/-- **The ambient simplicial identity in dimension 3.**  For every oriented tetrahedron
 `(w,x,y,z)`, `∂₂ (∂₃ [w,x,y,z]) = 0`.  The boundary of the tetrahedron's
 boundary vanishes: each of the six oriented edges is shared by exactly two of
 the four triangular faces with opposite induced orientations, so the
-contributions cancel pairwise.  This is the field-free ℤ identity that makes
-`H₂(ℱ₃) = ker ∂₂ / im ∂₃` well-defined — the **machine-checked π₂ /
-chain-complex content** of audit-1.md §4.3.
+contributions cancel pairwise.  This field-free ℤ identity is independent
+of the rewrite relation and is not a π₂ or coherence result.
 
 Proof: unfold `∂₃` to the four oriented faces, distribute `∂₂` (linearity),
 unfold each `∂₂(triangle)` to its three oriented edges, and the resulting
@@ -225,12 +175,9 @@ theorem boundary2_boundary3_tetra_coeff (w x y z : Circuit σ) (k : ℤ) :
     rw [Finsupp.smul_single, smul_eq_mul, mul_one]
   rw [hk, boundary3.map_smul, boundary2.map_smul, boundary2_boundary3_tetra, smul_zero]
 
-/-- **The chain-complex condition `∂₂ ∘ ∂₃ = 0`.**  For every 3-chain, the
-boundary of the boundary vanishes: `∂₂ (∂₃ x) = 0`.  This is the defining
-condition that makes `H₂(ℱ₃) = ker ∂₂ / im ∂₃` well-defined; it is the
-homological certificate that the Squier 3-skeleton of the circuit rewrite
-system is a chain complex.  (The simplicial identity holds for every
-tetrahedron; linearity lifts it to all 3-chains.)
+/-- **The ambient chain-complex condition `∂₂ ∘ ∂₃ = 0`.**  For every
+3-chain, the boundary of the boundary vanishes.  Since the generators are all
+circuit tuples, this is not a certificate for a rewrite/Squier subcomplex.
 
 Proof: by ℤ-linearity of `∂₂`, `∂₃`, it suffices to check each tetrahedral
 generator, where it reduces to `boundary2_boundary3_tetra`. -/
@@ -243,30 +190,22 @@ theorem chain_complex_condition_3 (u : C3 σ) :
     rw [boundary3.map_add, boundary2.map_add, boundary2_boundary3_tetra_coeff,
         zero_add, ih]
 
-/-! ## The Squier syzygy 3-cell -/
+/-! ## Historically named 3-cell wrapper -/
 
-/-- **A Squier syzygy 3-cell** — the 3-dimensional filler of a syzygy among
-joinability diamonds.  Concretely: an oriented tetrahedron of circuits
-`(v₀, v₁, v₂, v₃)`, modelling the syzygy at a triple overlap (a peak term
-with three one-step redexes: `v₀` is the peak, `v₁, v₂, v₃` the three
-reducts; the four triangular faces are the joinability diamonds of the
-triple).  `∂₂ ∘ ∂₃ = 0` holds for every such cell by the simplicial identity
-(the algebraic content); that the four faces are *genuine* joinability
-diamonds in the rewrite 1-skeleton is the empirical content of exp20 / exp21
-(contractible on 14/14 seeds + 119/119 random positive circuits), recorded in
-`squiertower_contractible`'s docstring rather than the structure. -/
+/-- A wrapper around an arbitrary circuit tetrahedron, retained under the
+historical name `Squier3Cell` for API compatibility.  It stores no rewrite,
+parallel-path, face-validity, or triple-overlap evidence, so an inhabitant is
+not by itself a polygraphic syzygy 3-cell. -/
 structure Squier3Cell (σ : Type*) where
-  /-- The four vertices of the syzygy tetrahedron. -/
+  /-- The four vertices of the ambient tetrahedron. -/
   verts : Tetra σ
 
 /-- `∂₃` on a single 3-cell: the oriented sum of its four triangular faces. -/
 noncomputable def cell3Boundary (t : Squier3Cell σ) : C2s σ :=
   boundary3 (Finsupp.single t.verts (1:ℤ))
 
-/-- **The chain-complex condition for a single 3-cell.**  The boundary of the
-boundary is zero: `∂₂ (∂₃ t) = 0`.  This is the simplicial identity applied
-to the cell's tetrahedron — the machine-checked content of "the Squier
-3-skeleton is a chain complex". -/
+/-- The boundary of the wrapped tetrahedron is an ambient 2-cycle, by the
+universal simplicial identity.  No rewrite-validity property is used. -/
 theorem cell3_boundary_is_cycle (t : Squier3Cell σ) :
     boundary2 (cell3Boundary t) = 0 := by
   unfold cell3Boundary
@@ -280,19 +219,14 @@ theorem cell3_boundary_in_ker (t : Squier3Cell σ) :
     boundary2 (cell3Boundary t) = 0 :=
   cell3_boundary_is_cycle t
 
-/-! ## A concrete syzygy 3-cell from the CP-2 triple-distributivity overlap
+/-! ## A CP-2-labelled circuit tetrahedron
 
-The simplest positive-fragment seed that carries a genuine triple overlap is
-**CP-2** `(a+b+c)(d+e)` (exp18; exp20): the peak has a triple of overlapping
-distributivity redexes in its forward closure.  The four vertices below are
-the peak and three genuine forward-closure circuits — the two one-step `dist`
-reducts and a one-step reduct of one of them — instantiating a Squier syzygy
-3-cell.  `∂₂ ∘ ∂₃ = 0` holds by the simplicial identity; that the triangular
-faces are genuine joinability diamonds is the empirical content of
-`exp31_squier3_lean.py` (which cross-checks `∂₂ ∘ ∂₃ = 0` against
-`apoly/squier.py`'s `three_cell_boundaries` on all positive seeds). -/
+The tuple below is motivated by circuits in the forward closure of the CP-2
+example.  Its type does not prove those reachability claims and does not make
+its four faces joinability diamonds.  The associated cycle theorem is only
+the ambient simplicial identity. -/
 
-/-- The CP-2 syzygy tetrahedron.  Vertices: the peak `(a+b+c)(d+e)`, its two
+/-- The CP-2-labelled tetrahedron.  Vertices: the peak `(a+b+c)(d+e)`, its two
 one-step distributivity reducts (left-distribute over `(d+e)`; right-
 distribute over `(a+b)+c`), and a further one-step reduct. -/
 noncomputable def cp2_3cell (a b c d e : Circuit σ) : Squier3Cell σ where
@@ -306,46 +240,25 @@ noncomputable def cp2_3cell (a b c d e : Circuit σ) : Squier3Cell σ where
       -- v3: a one-step reduct of v2 (distribute inside the first summand)
       add (add (mul a (add d e)) (mul b (add d e))) (mul c (add d e)) )
 
-/-- CP-2 gives a genuine syzygy 3-cell: `∂₂ (∂₃ cp2_3cell) = 0`. -/
+/-- The CP-2-labelled tetrahedron has simplicial boundary squared zero. -/
 theorem cp2_3cell_is_cycle (a b c d e : Circuit σ) :
     boundary2 (cell3Boundary (cp2_3cell a b c d e)) = 0 :=
   cell3_boundary_is_cycle (cp2_3cell a b c d e)
 
 end EnvLean.Squier3
 
-/-! ## Work-16: the contractibility synthesis target
+/-! ## Work-16 compatibility sentinel
 
-The full π₂ theorem is **contractibility of the 3-skeleton**: `b₂ = 0`, i.e.
-the syzygy 3-cells *generate* all of `ker ∂₂` (every essential 2-sphere is
-filled).  This needs (a) the 3-cells to be attached at every triple overlap
-(the Anick resolution), (b) the resulting tower to terminate at finite height,
-and (c) every Betti number `b₂, b₃, …` to vanish.  All three are empirically
-verified in `apoly/squier.py` (`homology3`, `cell_tower`, `is_contractible`)
-and experiments exp20 / exp21, and are recorded here as the synthesis
-target's dependencies rather than a `sorry` in a theorem statement. -/
+The former contractibility/Anick-resolution claim is retracted.  The Python
+tower uses subsets of finite redex/reduct data, not proved polygraphic cells,
+and finite-field Betti computations on samples cannot establish topological
+contractibility. -/
 
 namespace EnvLean.Squier3
 
-/-- **The contractibility synthesis target.**  The Squier 3-skeleton (and the
-full n-cell tower) is contractible on the positive fragment: `b₂ = 0` (and
-`b₃ = … = 0`), so the rewrite complex is a finite free resolution of the
-ground ring — the Anick resolution at the circuit layer (§25.12).
-
-Dependencies (each empirically verified, recorded here rather than proved):
-  * **the chain-complex condition** `∂₂ ∘ ∂₃ = 0` — THIS FILE
-    (`chain_complex_condition_3`); makes `H₂ = ker ∂₂ / im ∂₃` well-defined.
-  * **the 3-cells are attached at every triple overlap** —
-    `apoly/squier.py:three_cell_boundaries`; exp18 enumerates the critical
-    pairs, exp20 builds the Anick tower.
-  * **the n-cell tower is contractible** — `apoly/squier.py:is_contractible`,
-    `homology3`, `cell_tower`; exp20 (13/14 positive seeds + 119/119 random
-    positive circuits) + exp21 (the canonical fix closes CP-3b: 14/14).
-  * **termination** (the tower is finite) — the shrink fragment proved
-    well-founded in `Confluence.lean`; the full lexicographic measure
-    verified in exp18.
-Together with `chain_complex_condition_3` and the work-15 π₁ content, these
-give `b₂ = 0` — contractibility, hence (with π₀ + π₁) that the circuit
-rewrite complex is a finite free resolution of the ground ring. -/
+/-- Compatibility sentinel preserved for callers.  Its proposition is
+literally `True`; the proof `trivial` establishes no contractibility,
+vanishing homology, π₂, coherence, FDT, or Anick-resolution statement. -/
 theorem squiertower_contractible : True := trivial
 
 end EnvLean.Squier3

@@ -10,6 +10,12 @@ set_option linter.style.header false
 
 /-! # Work-25: the phase-1 capstone — the π₀ theorem for the circuit system
 
+**Audit-2 correction (work 39).**  The `pi0_*` theorems below are conditional
+exactly as their signatures say; termination, full local confluence modulo AC,
+and critical-branching exhaustion are not proved here.  Separately,
+`BettiOne.Squier2CellO` accepts arbitrary equal-boundary formal chains, so
+`b1_zero_tautological` is exactness of an oversized presentation, not FDT.
+
 This log is the **phase-1 capstone** of the Squier-complex arc (work-13 → 24):
 it assembles the machine-checked pieces into the π₀ theorem — **the oriented
 circuit rewrite system, if terminating and locally confluent, is confluent and
@@ -36,28 +42,23 @@ The honest scope, per the phase-gate plan (work-24 §6):
         `µ`-measure (nested factors + lexicographic composition) is open in
         Lean, cross-checked on every seed + a random stress in `exp37`/`exp38`.
       - `hlc : Generation.LocallyConfluent (RewriteO σ)` — **local confluence**.
-        Over *pure* `RewriteO σ` this premise is **false** (CP-1 needs
-        `add_swap`, excluded as a 2-cycle); the *provable* content is local
-        confluence *modulo* `CanonRel`, namely the five `cpN` instances below.
-        The single remaining bridge is the standard **confluence-modulo-AC
-        lemma** (Huet's coherence condition for `CanonRel`): with it,
-        `hlc` discharges and the π₀ theorem is hypothesis-free.
+        The five `cpN` instances below do not discharge this premise.  CP-1
+        among those five uses `CanonRel`, and neither this file nor `exp18` has
+        mechanically exhausted all occurrence-typed branchings modulo AC.
+        A full result therefore needs both an exhaustive branching theorem and
+        a correctly formulated confluence-modulo-AC coherence theorem; such a
+        theorem would conclude confluence modulo `CanonRel`, not silently turn
+        the pure relation into the `hlc` premise used below.
 
-  * **`b₁ = 0`** (the generation theorem, `BettiOne.b1_zero_prop`) is the
-    natural sequel, NOT recorded here as a proved theorem: the Squier
-    contracting-homotopy construction (which turns convergence into
-    `ker ∂₁ ⊆ im ∂₂`) is substantial additional Lean work, and stating it
-    with `sorry` or a phantom hypothesis would be hollow.  What IS done: the
-    easy half `im ∂₂ ⊆ ker ∂₁` (`BettiOne.range_boundary2O_subset_ker_boundary1O`,
-    work-23), and here the oriented 2-cells for CP-4/6/7/9 are exhibited as
-    concrete generators of `im ∂₂` — the homological shadow of the local-
-    confluence content.  With the π₀ convergence theorem (this log) as input,
-    Squier's argument closes the generation direction; that construction is
-    the characterized content of the first follow-up.
+  * **`b₁ = 0` for the declared `BettiOne.S2O`** is proved by
+    `b1_zero_tautological` only because that generator type admits every
+    1-cycle as one branch of a formal 2-cell.  It is not the Squier generation
+    theorem.
 
-No `sorry`, no axioms: every theorem here is exactly as stated.  The two
-empirical/characterized premises (`hwf`, the Huet bridge into `hlc`) are named
-explicitly, not hidden. -/
+No `sorry`, no axioms: every theorem here is exactly as stated.  The
+termination and local-confluence premises of the conditional π₀ theorem
+remain explicit, and the five displayed joins are not promoted to either
+premise. -/
 
 namespace EnvLean.Capstone
 
@@ -159,14 +160,16 @@ theorem cp9_joinableO (a b : Circuit σ) :
 /- **CP-1 is joinable *modulo* `CanonRel`** (`Canonicalize.cp1_modulo_ac_join`,
 work-24).  Stated here for the record: the two distributivity branches of
 `(a+b)(c+d)` each reduce in three `RewriteO σ` steps to a fully-distributed
-4-term sum, and the two sums are `CanonRel`-equal.  CP-1 is the *only* critical
-pair that needs the AC layer. -/
+4-term sum, and the two sums are `CanonRel`-equal.  It is the only one among
+the five named schemas in this file that uses the AC layer; no global
+critical-branching classification is claimed. -/
 
-/-- **The oriented local-confluence content, packaged.**  CP-4/6/7/9 join in
-pure `RewriteO σ` (the four theorems above); CP-1 joins modulo `CanonRel`
-(work-24).  Together with the critical-pair-completeness (verified
-exhaustively at 41/41 in `exp18`), this is local confluence of the oriented
-system modulo AC — the input to the π₀ theorem below. -/
+/-- **Five named joinability instances, packaged.**  CP-4/6/7/9 join in pure
+`RewriteO σ` (the four theorems above); CP-1 joins modulo `CanonRel`
+(work-24).  The historical declaration name is retained for compatibility,
+but its displayed product is not `LocallyConfluent`: `exp18` is a
+hand-selected finite panel, so branching exhaustion and the modulo-AC bridge
+remain separate open obligations. -/
 theorem oriented_local_confluence_modulo_ac (a b c d : Circuit σ) :
     -- CP-1 modulo CanonRel
     (ReflTransGen (RewriteO σ) (cp1_peak a b c d) (cp1_branchA a b c d) ∧
@@ -189,8 +192,8 @@ theorem oriented_local_confluence_modulo_ac (a b c d : Circuit σ) :
 
 With `Generation.newman` (work-23) and `confluent_unique_normal_form`, the π₀
 theorem for the circuit system is a direct corollary.  The two premises are
-stated explicitly; both are characterized above (termination = work-22's
-`hwf`; local confluence = the five `cpN` instances + the Huet bridge). -/
+stated explicitly.  Work-22 supplies only a terminating shrink fragment, and
+the five named `cpN` instances above do not supply local confluence. -/
 
 /-- **The π₀ confluence theorem.**  If `RewriteO σ` terminates (`hwf`) and is
 locally confluent (`hlc`), then it is confluent — every divergence closes.
@@ -202,8 +205,8 @@ theorem pi0_confluent
 
 /-- **The π₀ unique-normal-form theorem.**  A terminating, confluent oriented
 circuit system has a *unique* normal form reachable from every circuit.  This
-is the machine-checked content of "each `eval`-fiber has a unique `RewriteO σ`
-normal form" — the π₀ theorem, from `newman` + confluence. -/
+is a statement inside each rewrite component; it does not identify distinct
+components that happen to have equal evaluation. -/
 
 theorem pi0_unique_normal_form
     (hwf : WellFounded (fun (d c : Circuit σ) => RewriteO σ c d))
@@ -213,45 +216,21 @@ theorem pi0_unique_normal_form
 
 /-- **Normal forms evaluate consistently.**  Two `RewriteO σ`-normal forms
 reachable from a common ancestor evaluate to the same polynomial (soundness
-of oriented rewriting lifts through `ReflTransGen`).  Combined with
-`pi0_unique_normal_form`, the unique normal form of a circuit is
-`eval`-determined — the fiber `eval⁻¹(eval ρ c)` has a single oriented normal
-form. -/
+of oriented rewriting lifts through `ReflTransGen`).  This is not completeness
+of an evaluation fiber. -/
 theorem pi0_normal_forms_eval_equal {R : Type*} [CommRing R] (ρ : σ → R)
     (c : Circuit σ) (nf₁ nf₂ : Circuit σ)
     (h₁ : ReflTransGen (RewriteO σ) c nf₁) (h₂ : ReflTransGen (RewriteO σ) c nf₂) :
     eval ρ nf₁ = eval ρ nf₂ :=
   (RewriteO.sound_star ρ h₁).symm.trans (RewriteO.sound_star ρ h₂)
 
-/-! ## 3. The `b₁ = 0` status (honest)
+/-! ## 3. Degree-one status
 
-`b₁ = 0` (`BettiOne.b1_zero_prop` = `ker ∂₁ = im ∂₂`) is the generation
-theorem — Squier's finite-derivation-type theorem for the oriented complex.
-The chain-complex half `im ∂₂ ⊆ ker ∂₁` is proved
-(`BettiOne.range_boundary2O_subset_ker_boundary1O`, work-23); the generation
-half `ker ∂₁ ⊆ im ∂₂` is the open content.  Its input is **convergence**
-(termination + confluence = the π₀ theorem above); Squier's contracting-
-homotopy construction turns that input into `ker ∂₁ ⊆ im ∂₂`.
-
-Concrete oriented 2-cells — joinability diamonds whose boundary is a 1-cycle,
-witnessing that each critical pair contributes a generator of `im ∂₂` — are
-already on record for CP-6 (`BettiOne.cp6_cellO`, work-23); CP-4/7/9 admit
-analogous cells (built from the `cpN_joinableO` diamonds above).  The
-generation half `ker ∂₁ ⊆ im ∂₂` is Squier's contracting-homotopy theorem:
-given **convergence** (termination `hwf` + confluence, the π₀ theorem above),
-the homotopy `c ↦ (c ⟶* nf(c))` contracts the oriented complex, giving
-`H₁ = 0`.  Constructing that homotopy in Lean is the characterized remaining
-work — its inputs are now machine-checked here.  Stating `b₁ = 0` with
-`sorry` or a phantom hypothesis would be hollow; we record the honest status.
-
-**Where the capstone leaves the Squier-complex arc.**  The machinery
-(Circuit, `Rewrite`, oriented `RewriteO`, Squier complex, homology, Newman,
-canonicalization) is complete; the π₀ convergence theorem is proved (this
-log) modulo two characterized empirical premises (termination measure, Huet
-bridge); the easy half of `b₁ = 0` is proved.  The generation half needs the
-contracting-homotopy construction, whose input — convergence — is now in
-place.  This is the natural phase gate: the unbraided baseline is
-machine-checked as far as is mathematically novel, and the braided layer
-(theory-1.md §25.7: `b₁ > 0` as braid monodromy) is the next focus. -/
+`BettiOne.b1_zero_tautological` proves exactness only for the declared
+equal-boundary chain-pair generator space.  Since `universalCycleFillerO`
+inserts every cycle as a generator boundary, the proof is independent of
+convergence and supplies neither a finite homotopy basis nor FDT.  Work 44
+must first construct occurrence-typed paths and critical cells; only
+exactness for that smaller object would have rewrite-theoretic content. -/
 
 end EnvLean.Capstone

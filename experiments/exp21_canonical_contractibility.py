@@ -1,6 +1,13 @@
 """Experiment 21 — canonical contractibility: closing CP-3b and the minimal
 Squier complex (work-6; theory-1.md §14, §21.5, §25.10, §25.12).
 
+Audit-2 correction (work 39).  Canonical argument ordering repairs a concrete
+matrix inconsistency, but the resulting redex-subset simplex tower is still an
+ambient presentation complex, not an Anick resolution or a proof that
+evaluation fibers are contractible.  Universal and homotopical claims in the
+historical narrative/output are withdrawn; the exact finite matrix results
+remain reproducible.
+
 Work-5 / exp20 closed the π₂ / contractibility story on 13/14 positive-
 fragment seeds and 109/119 random circuits.  It left two threads open
 (work-5 §6):

@@ -12,9 +12,13 @@ theorem) as the single highest-leverage sequel.  Work-22 corrected the
 `dist`/`collect` and `flatten` 2-cycles) — and carved out the oriented,
 sound subsystem `RewriteO σ`, proving its shrink fragment well-founded.
 
-This log takes the next step: it machine-checks the **logical bridge** that
-turns (termination ∧ local confluence) into (confluence ∧ `b₁ = 0`).  The
-headline is **Newman's lemma**, proved in full generality for any abstract
+**Audit-2 correction (work 39).**  This file proves the abstract implication
+from termination plus local confluence to confluence and unique normal forms
+inside each rewrite component.  It does not prove those premises for the
+circuit relation, identify equal-evaluation components, or imply `b₁ = 0` or
+FDT.
+
+The headline is **Newman's lemma**, proved in full generality for any abstract
 rewrite system by well-founded induction — the engine behind every
 "terminating + locally confluent ⟹ confluent" claim in the project
 (previously only *cited* in `Confluence.lean`, here an actual theorem). -/
@@ -84,10 +88,9 @@ theorem newman {α : Type*} {r : α → α → Prop}
 /-! ## Confluence corollaries: unique normal forms (the π₀ payoff)
 
 Termination (well-foundedness) alone guarantees every element reduces to
-*some* normal form; confluence (from Newman) guarantees it is *unique*.  This
-is the precise content of "each fiber `eval⁻¹(p)` has a unique normal form"
-— the π₀ theorem, now machine-checked from first principles (well-foundedness
-+ local confluence, no enumeration trust). -/
+*some* normal form; confluence (from Newman) guarantees it is *unique* among
+normal forms reachable from that source.  It does not say that unrelated
+sources with equal evaluation share a normal form. -/
 
 /-- `nf` is an `r`-normal form: no `r`-step leaves it. -/
 def IsNormalForm {α : Type*} (r : α → α → Prop) (nf : α) : Prop :=

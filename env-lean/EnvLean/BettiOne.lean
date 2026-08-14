@@ -7,15 +7,25 @@ import EnvLean.Generation
 
 set_option linter.style.header false
 
-/-! # Work-23: the oriented Squier complex and the `b₁ = 0` statement
+/-! # Work-23: the oriented rewrite-step complex and its oversized `S2`
 (audit-1.md §4.3 / §7 step 7, the (7f) generation theorem; work-21 §6 item (7f))
 
-Work-21 built the genuine Squier chain complex on the `RewriteC σ` 1-skeleton;
-work-22 showed that skeleton is **non-terminating** (the `dist`/`collect` and
-`flatten` 2-cycles), so the generation theorem `b₁ = 0` (`ker ∂₁ = im ∂₂`) is
-*false* there and must be re-stated against the oriented, sound subsystem
-`RewriteO σ`.  This file builds that **oriented** complex, states `b₁ = 0`
-precisely on it, and proves the chain-complex half (`im ∂₂ ⊆ ker ∂₁`).
+**Audit-2 correction (work 39).**  `Squier2CellO` repeats work 21's decisive
+typing defect: `pathA` and `pathB` are arbitrary formal 1-chains constrained
+only by their total boundary.  They need not be composable paths or selected
+critical cells.  Thus every cycle has the formal filler
+`universalCycleFillerO`, and exactness at degree one is true by construction,
+independently of termination or confluence.  It must not be interpreted as
+FDT.  The valid content retained here is the abstract Newman lemma and the
+rewrite-step boundary algebra.
+
+Work-21 corrected the 1-skeleton to genuine `RewriteC σ` steps, but its
+ambient 2-generator remained oversized.  Work-22 separately proved that the
+rewrite relation is non-terminating because of literal inverse-rule cycles.
+Restricting the 1-skeleton to `RewriteO σ` is useful for studying an oriented
+relation, but the `Squier2CellO` type below still admits arbitrary formal cycle
+fillers.  Accordingly its exactness cannot state whether an occurrence-typed
+polygraphic complex has `b₁ = 0`.
 
 The headline, combined with `Generation.newman` (this log):
 
@@ -23,30 +33,23 @@ The headline, combined with `Generation.newman` (this log):
 > rewrite system, **well-foundedness + local confluence ⟹ confluence**
 > (`Generation.newman`), and **terminating + confluent ⟹ unique normal forms**
 > (`Generation.confluent_unique_normal_form`).  These are the π₀ theorems,
-> proved by well-founded induction — no enumeration trust.  The `b₁ = 0`
-> generation theorem (`ker ∂₁ ⊆ im ∂₂`) is Squier's finite-derivation-type
-> theorem, reduced by Squier's argument to exactly these two prerequisites.
+> proved by well-founded induction — no enumeration trust.  Applying these
+> abstract implications to the circuit relation still requires separately
+> proved global hypotheses and does not by itself construct a homotopy basis.
 
-> **Theorem (machine-checked: the oriented chain complex).**  The oriented
-> Squier complex `S₂ᴼ --∂₂→ S₁ᴼ --∂₁→ S₀` (1-cells = `RewriteO σ` steps)
+> **Theorem (machine-checked: the oriented rewrite-step chain complex).**  The
+> formal complex `S₂ᴼ --∂₂→ S₁ᴼ --∂₁→ S₀` (1-cells = `RewriteO σ` steps)
 > satisfies `∂₁ ∘ ∂₂ = 0` (`chain_complex_conditionO`), giving the easy half
-> of `b₁ = 0`, `im ∂₂ ⊆ ker ∂₁` (`range_boundary2O_subset_ker_boundary1O`).
-> The hard half, `ker ∂₁ ⊆ im ∂₂` (generation), is the open content, reduced
-> to (termination of `RewriteO σ`) + (local confluence), empirically verified
-> in `exp38` (this log).
+> `im ∂₂ ⊆ ker ∂₁` (`range_boundary2O_subset_ker_boundary1O`).
+> Conversely, `universalCycleFillerO` gives `ker ∂₁ ⊆ im ∂₂` immediately
+> from the permissive generator type.  That equality is
+> `b1_zero_tautological`, not a generation or FDT theorem.
 
-**Scope (honest).**  Closing `b₁ = 0` fully in Lean needs three things, two of
-them work-22's open content: (a) the full `µ`-measure termination of `RewriteO σ`
-(work-22 proved the shrink fragment; the expansion fragment's nested-factor
-multiset decrease is open); (b) local confluence of `RewriteO σ` — work-14
-proved five critical overlaps (CP-1/4/6/7/9), but CP-1's join needs additive
-commutativity (`swap_add`), which is *excluded* from `RewriteO` (it is its own
-2-cycle); the Python rewrite system resolves this by `canon_key` sorting
-(canonical normal forms), not a `swap` rule.  So the genuinely terminating,
-confluent system is `RewriteO σ` + canonicalization, whose Lean model is the
-natural sequel.  This log proves the **bridge** (`newman`, unique normal forms)
-and the **chain-complex half** of `b₁ = 0` on the oriented complex, and
-cross-checks the full `b₁ = 0` empirically (`exp38`). -/
+**Scope.**  The full `µ`-measure termination of `RewriteO σ`, mechanical
+critical-branching completeness modulo AC, and occurrence-typed homotopy cells
+remain separate obligations.  This file proves the abstract Newman bridge,
+rewrite-step boundary identities, and tautological exactness of its declared
+oversized 2-generator type.  Exp38 is finite evidence only. -/
 
 namespace EnvLean.BettiOne
 
@@ -58,11 +61,11 @@ variable {σ : Type} [DecidableEq (Circuit σ)]
 /-! ## The oriented chain groups (1-skeleton = `RewriteO σ` steps)
 
 This mirrors work-21's `SquierComplex`, but with the 1-skeleton restricted to
-**oriented** steps `RewriteO σ` (work-22) — the relation against which `b₁ = 0`
-is well-posed.  Every oriented step is a `RewriteC σ` step
+**oriented** steps `RewriteO σ` (work-22).  Every oriented step is a `RewriteC σ` step
 (`RewriteO.to_rewriteC`), so the oriented complex embeds into work-21's complex;
 the point of the restriction is that `RewriteO σ` is a candidate for termination
-(the `dist`/`collect` 2-cycle is absent). -/
+(the `dist`/`collect` 2-cycle is absent).  It does not repair the 2-generator
+typing defect. -/
 
 /-- 0-chains: the free abelian group on circuits (as in work-21). -/
 abbrev S0O (σ : Type) [DecidableEq (Circuit σ)] := Circuit σ →₀ ℤ
@@ -97,11 +100,10 @@ theorem boundary1O_single (e : RewriteStepO σ) (k : ℤ) :
   · simp only [smul_sub, Finsupp.smul_single, smul_eq_mul, mul_one]
   · simp [zero_smul]
 
-/-! ## Oriented 2-cells and `∂₂` -/
+/-! ## Oriented equal-boundary 2-generators and `∂₂` -/
 
-/-- **An oriented Squier 2-cell** — a joinability diamond whose every edge is an
-oriented (`RewriteO σ`) step.  (Same shape as work-21's `Squier2Cell`, but over
-the oriented 1-skeleton.) -/
+/-- An equal-boundary pair of oriented 1-chains.  Despite the historical
+name, the fields do not certify path order, composability, or critical origin. -/
 structure Squier2CellO (σ : Type) [DecidableEq (Circuit σ)] where
   peak : Circuit σ
   common : Circuit σ
@@ -123,6 +125,36 @@ theorem cell_boundaryO_is_cycle (c : Squier2CellO σ) :
 noncomputable def boundary2O : S2O σ →ₗ[ℤ] S1O σ :=
   Finsupp.lift (S1O σ) ℤ (Squier2CellO σ) cellBoundaryO
 
+theorem boundary2O_single (c : Squier2CellO σ) :
+    boundary2O (Finsupp.single c (1 : ℤ) : S2O σ) = cellBoundaryO c := by
+  show (Finsupp.lift (S1O σ) ℤ (Squier2CellO σ) _) _ = _
+  rw [Finsupp.lift_apply, Finsupp.sum_single_index]
+  · simp only [one_smul]
+  · simp [zero_smul]
+
+/-- The formal filler admitted for any cycle by the oversized generator type. -/
+noncomputable def universalCycleFillerO (z : S1O σ) (hz : boundary1O z = 0) :
+    Squier2CellO σ where
+  peak := Circuit.const 0
+  common := Circuit.const 0
+  pathA := z
+  pathB := 0
+  pathA_boundary := by rw [hz]; simp
+  pathB_boundary := by simp
+
+@[simp] theorem cellBoundaryO_universalCycleFillerO (z : S1O σ)
+    (hz : boundary1O z = 0) :
+    cellBoundaryO (universalCycleFillerO z hz) = z := by
+  simp [cellBoundaryO, universalCycleFillerO]
+
+/-- Every oriented 1-cycle is a boundary solely because every such cycle is
+accepted as a 2-generator. -/
+theorem universal_cycle_is_boundaryO (z : S1O σ) (hz : boundary1O z = 0) :
+    ∃ q : S2O σ, boundary2O q = z := by
+  refine ⟨Finsupp.single (universalCycleFillerO z hz) 1, ?_⟩
+  rw [boundary2O_single]
+  exact cellBoundaryO_universalCycleFillerO z hz
+
 /-- **The chain-complex condition `∂₁ ∘ ∂₂ = 0`** on the oriented complex. -/
 theorem chain_complex_conditionO (x : S2O σ) :
     boundary1O (boundary2O x) = 0 := by
@@ -140,12 +172,11 @@ theorem chain_complex_conditionO (x : S2O σ) :
       · simp [zero_smul]
     rw [this, boundary1O.map_smul, cell_boundaryO_is_cycle, smul_zero, zero_add, ih]
 
-/-! ## The `b₁ = 0` statement
+/-! ## Exactness of the oversized complex
 
-`b₁ = 0` is exactness at degree 1: `ker ∂₁ = im ∂₂`.  The chain-complex
-condition gives `im ∂₂ ⊆ ker ∂₁` (proven below); the reverse `ker ∂₁ ⊆ im ∂₂`
-is the generation direction (Squier's theorem), the open content reduced to
-(termination of `RewriteO σ`) + (local confluence). -/
+For this declared `S2O`, exactness is tautological: one inclusion is the chain
+condition and the other is `universal_cycle_is_boundaryO`.  This is not
+Squier's finite-derivation-type theorem. -/
 
 /-- **The easy half of `b₁ = 0`: `im ∂₂ ⊆ ker ∂₁`.**  The boundary of a
 boundary is zero, so the range of `∂₂` lies in the kernel of `∂₁`. -/
@@ -157,21 +188,20 @@ theorem range_boundary2O_subset_ker_boundary1O :
   obtain ⟨y, rfl⟩ := LinearMap.mem_range.mp hx
   exact chain_complex_conditionO y
 
-/- **The generation direction `ker ∂₁ ⊆ im ∂₂`** — Squier's finite-derivation-
-type theorem, the hard half of `b₁ = 0`.  Reduced by Squier's argument to
-(termination of `RewriteO σ`) + (local confluence); the confluence half is
-`Generation.newman` (this log), the termination half is work-22's
-`RewriteShrink.wellFounded` + the open expansion measure.  Empirically verified
-on every seed + a random stress in `exp38`.  (Stated, not proved in Lean: the
-full Lean proof is the natural sequel, once the `µ`-measure termination and the
-canonicalized local confluence land.) -/
-
-/-- **`b₁ = 0`** for the oriented circuit Squier complex: exactness at degree 1.
-The `⊇` inclusion is `range_boundary2O_subset_ker_boundary1O` (proven); the `⊆`
-inclusion is the generation theorem (open). -/
+/-- Exactness for the declared equal-boundary generator space.  The name is
+retained, but its truth is formal cycle filling and has no FDT meaning. -/
 def b1_zero_prop : Prop :=
   LinearMap.range (boundary2O : S2O σ →ₗ[ℤ] S1O σ) =
     LinearMap.ker (boundary1O : S1O σ →ₗ[ℤ] S0O σ)
+
+/-- The tautological exactness theorem for the oversized `S2O`. -/
+theorem b1_zero_tautological : b1_zero_prop (σ := σ) := by
+  apply le_antisymm
+  · exact range_boundary2O_subset_ker_boundary1O
+  · intro z hz
+    rw [LinearMap.mem_ker] at hz
+    obtain ⟨q, hq⟩ := universal_cycle_is_boundaryO z hz
+    exact LinearMap.mem_range.mpr ⟨q, hq⟩
 
 /-! ## Example: CP-6 `1·(b+c)` as an oriented 2-cell
 

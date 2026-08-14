@@ -7,6 +7,12 @@ set_option linter.style.header false
 
 /-! # Work-24: the canonicalization layer (audit-1.md §7 step 7f-c; work-23 §6)
 
+**Audit-2 correction (work 39).**  The executable theorem closes CP-1 modulo
+the declared AC relation and proves AC soundness.  It does not enumerate all
+critical branchings, establish the global local-confluence premise, or prove
+termination/confluence for the full circuit system.  The historical global
+claim later in this introduction is retracted by this notice.
+
 Work-23 proved **Newman's lemma** (`Generation.newman`) and **unique normal
 forms** (`confluent_unique_normal_form`) as fully general ARS theorems, built
 the oriented Squier complex on the work-22 object `RewriteO σ`, and proved the
@@ -58,13 +64,11 @@ The supporting headline:
 > "the canonicalization layer (sorting ADD/MUL children) preserves the
 > polynomial value."
 
-With this, the oriented system `RewriteO σ` plus the AC-reconciliation
-`CanonRel` is locally confluent on **every** critical pair (CP-1 by this log;
-CP-4/6/7/9 by work-14's pure-`RewriteO` overlaps).  Combined with work-22's
-termination (shrink proven well-founded; expansion empirically verified) and
-`Generation.newman` (work-23), this yields confluence and unique normal forms
-for the circuit system — the π₀ theorem.  No `sorry`: the AC-reconciliation is
-genuinely machine-checked here. -/
+Thus CP-1 is reconciled modulo `CanonRel`, and four other named overlaps have
+explicit joins elsewhere.  Applying `Generation.newman` globally would still
+require a mechanical all-overlaps lemma modulo AC and full well-foundedness;
+neither is proved here.  No `sorry`: every retained theorem is exactly as
+stated. -/
 
 namespace EnvLean.Canonicalize
 

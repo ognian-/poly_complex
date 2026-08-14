@@ -1,11 +1,17 @@
-"""Critical-pair / confluence analysis of the circuit rewrite system.
+"""Finite critical-pair diagnostics for the circuit rewrite system.
+
+Audit-2 correction (work 39): the supplied seed list is hand selected, not a
+mechanical occurrence-typed enumeration modulo AC.  ``all_joinable`` means
+all pairs in that finite list joined under this implementation.  Termination
+of the full expanding system and local/global confluence remain unproved, and
+confluence would classify descendants of a common ancestor rather than all
+equal-evaluation presentations.
 
 This module addresses Open Question 25.10 ("Coherence of the rewrite system")
 and the §14 "higher-dimensional rewrite theory" program for the *circuit* layer
-(Stage III).  Work-2 / exp14 proved that :func:`apoly.circuit.fully_expand`
-reaches a *canonical* expanded circuit, so every fiber ``eval^{-1}(p)`` is
-connected *as a set*.  The remaining question — the one that turns that
-set-level statement into a rewrite-theoretic theorem — is **local confluence**
+(Stage III).  Work-2 / exp14 observed that :func:`apoly.circuit.fully_expand`
+reaches a canonical expanded circuit on tested inputs.  The structural
+question is **local confluence**
 of the actual rewrite system
 
     R = { distributivity, Frobenius Δ through + and ×,
@@ -35,21 +41,19 @@ argument-multiset equality built into :func:`canon_key` it gives a canonical
 form modulo associativity+commutativity of ADD and MUL — the natural quotient
 for a commutative-ring circuit model.
 
-Termination
------------
+Termination status
+------------------
 The shrink rules (annihil, neg-cancel, unit, fuse, flatten) strictly decrease
-node count.  ``dist`` and the Frobenius copy rules expand, but they terminate
-because the measure
+node count.  ``dist`` and the Frobenius copy rules expand.  The historical
+candidate measure
 
     µ(c) = ( #MUL-nodes-that-have-an-ADD-descendant ,
              lexicographic multiset of ADD-subtree sizes under each MUL )
 
-strictly decreases in the well-founded lexicographic/multiset ordering: every
-``dist`` step removes one MUL-over-ADD redex and creates MULs over *strictly
-smaller* ADD-free factors.  (Equivalently: ``dist`` orients the polynomial-ring
-rewriting under a recursive-path order with precedence ADD > MUL, a standard
-terminating AC-rewriting of ℤ[X].)  Empirically :func:`reduce_circuit`
-terminates on every circuit we have thrown at it (see exp18).
+has only been proved for restricted atomic/shrink cases; a per-rule decrease
+for nested expanding factors is not established.  Empirically
+:func:`reduce_circuit` terminates on the finite exp18 panel and random samples.
+That bounded observation is not a termination theorem.
 
 Public entry points
 -------------------
@@ -636,9 +640,10 @@ def critical_pair_joinable(seed: Circuit, ra: Redex, rb: Redex,
 # ---- enumeration of the standard critical pairs --------------------------
 #
 # A *critical pair* is an overlap of two rewrite redexes on one circuit.
-# We enumerate a finite family of *seed* circuits designed to exhibit every
-# such overlap among the seven rules.  Each seed is built from atoms so that
-# the overlaps are genuine (not artifacts of sharing).
+# We enumerate a hand-selected finite family of *seed* circuits representing
+# important overlaps among the seven rules.  Each listed overlap is genuine
+# (not an artifact of sharing), but the list is not an AC-unification or
+# occurrence-completeness theorem.
 
 from .circuit import var, const, add, mul, neg, copy  # noqa: E402
 
@@ -743,7 +748,7 @@ def _seed_copy_const() -> Circuit:
 
 
 # Seeds split by which rule-family they exercise.
-#   POSITIVE = no NEG nodes: the confluence THEOREM holds here.
+#   POSITIVE = no NEG nodes: the finite panel joined in the historical run.
 #   ANTIFOPE  = uses NEG: the frontier where the 7-rule system fails and the
 #              completion rules are needed.
 POSITIVE_SEED_BUILDERS = [
@@ -817,7 +822,7 @@ def enumerate_critical_pairs(seeds=None, completion: bool = False
 
 
 def local_confluence_check(seeds=None, completion: bool = False) -> dict:
-    """Run the full local-confluence test over every critical pair in ``seeds``.
+    """Run the finite joinability test over every pair found in ``seeds``.
 
     Returns a dict with::
 
@@ -827,9 +832,9 @@ def local_confluence_check(seeds=None, completion: bool = False) -> dict:
           'non_joinable'      : list[CriticalPairResult],
           'per_seed'          : [(name, n_pairs, all_joinable), ...] }.
 
-    By Newman's lemma, ``all_joinable == True`` together with termination
-    (verified separately) implies the rewrite system is *confluent* — hence
-    the expanded circuit is the unique normal form of each eval-fiber.
+    ``all_joinable`` has exactly this finite-seed scope.  Applying Newman's
+    lemma to the full system would additionally require proved termination
+    and an exhaustive critical-branching theorem, neither supplied here.
     """
     blocks = enumerate_critical_pairs(seeds=seeds, completion=completion)
     per_seed = []

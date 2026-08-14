@@ -1,6 +1,13 @@
 """Experiment 19 — Categorified confluence: the Squier complex and π₁ of
 circuit fibers (Stage III; theory-1.md §14, §25.10, §25.12).
 
+Audit-2 correction (work 39).  This computes homology of bounded, generated
+finite cellular matrices.  Even simultaneous vanishing over GF(2) and GF(3)
+does not determine a nonabelian fundamental group and is not a finite
+homotopy-basis/FDT certificate.  The earlier confluence premise was also based
+on a nonexhaustive critical-pair panel.  All ``pi1``, ``simply connected``,
+and ``FDT`` output labels below are historical names for these finite ranks.
+
 Work-2 / exp14 proved every circuit fiber ``eval⁻¹(p)`` is *connected* as a
 set (one canonical expanded normal form); work-3 / exp18 promoted that to a
 *rewrite-theoretic* theorem — the rewrite system R is terminating and locally

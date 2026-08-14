@@ -1,6 +1,12 @@
 """Experiment 39 — Cross-check of the canonicalization layer
 (`env-lean/EnvLean/Canonicalize.lean`, work-24).
 
+Audit-2 correction (work 39).  The formal result closes one named CP-1 pair
+modulo the declared AC relation.  It does not mechanically enumerate all
+critical branchings modulo AC and therefore does not establish local
+confluence or confluence of the full oriented system.  Finite Python checks
+below retain exactly that bounded scope.
+
 Work-24 formalizes the AC-canonicalization layer that closes the single
 local-confluence obstruction (CP-1) located in work-23.  The Lean content:
 

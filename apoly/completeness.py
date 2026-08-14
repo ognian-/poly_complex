@@ -1,5 +1,4 @@
-"""Ball-preserving completeness (theory-1.md §25.2; audit-1.md §5 / §7; the
-direct sequel to work-30 / :mod:`apoly.pachner`).
+"""One-seed ball-move exploration (theory-1.md §25.2; work 31--34).
 
 §25.2 asks:
 
@@ -9,10 +8,10 @@ direct sequel to work-30 / :mod:`apoly.pachner`).
 
 (A stronger version asks for a polynomial bound on the intermediate sizes.)
 
-This module makes that question *computational* on the work-30 Pachner
-machinery.  Two findings make it tractable and pin down its exact content:
+This module makes that question computational on the work-30 Pachner
+machinery.  Audit 2 corrected two interpretations of the resulting data:
 
-  (1) THE DEFECT TELESCOPES — §25.2 is pure graph-reachability.
+  (1) THE DEFECT TELESCOPES, BUT THAT DOES NOT MAKE EACH EDGE SOUND.
 
       For a move m : B -> B' the conservation defect is
       Delta(m) = Phi(B) - Phi(B')   (:func:`apoly.pachner.conservation_defect`).
@@ -20,16 +19,13 @@ machinery.  Two findings make it tractable and pin down its exact content:
 
           sum_i Delta(m_i) = Phi(B_0) - Phi(B_n) = Phi(K) - Phi(L).
 
-      Hence  Phi(K) = Phi(L)  <=>  the path's total defect is zero — and this
-      holds for EVERY path, automatically.  So §25.2 does *not* impose a
-      separate "the defects must cancel" constraint beyond Phi-equality: it is
-      exactly **graph-reachability** in the ball-preserving move graph.  The
-      boundary conservation law (eq. 21) is the local avatar of this global
-      telescope; there is no extra arithmetic obstruction to overcome.
+      Hence equal-Phi endpoints make the total defect zero automatically.  A
+      path with nonzero intermediate defects is a *balanced-debt* path, not a
+      path of valid arithmetic rules as defined edgewise in theory §9.  The
+      edgewise-sound, quotient-sound, and balanced-debt problems are distinct;
+      :mod:`apoly.semantics` keeps them separate.
 
-  (2) THERE IS NO LABEL-STRUCTURE OBSTRUCTION — §25.2 holds for BOTH the
-      constant and the symbol alphabet (verified exhaustively to budget
-      v6/t8, exp49).
+  (2) THE SEARCH IS A ONE-SEED BFS, NOT A BOUNDED COMPLETENESS ENUMERATION.
 
       Every ball-preserving move either preserves the boundary vertex set
       (interior 1<->4, 2<->3) or adds / removes a boundary vertex (boundary
@@ -51,20 +47,22 @@ machinery.  Two findings make it tractable and pin down its exact content:
           mechanism — (b1->3 add a labelled vertex, b3->1 collapse a
           now-collapsible original vertex) — trades boundary labels while
           preserving Phi up to a path-defect that telescopes to zero.  All
-          665 polynomial Phi-fibers of the exhaustive v6/t8 graph are
-          CONNECTED (10485 nodes, 1 component), and 1 921 161 of 1 955 883
+          665 polynomial Phi-fibers in the v6/t8 reachable component are
+          connected (10485 nodes), and 1 921 161 of 1 955 883
           Phi-equal pairs have DIFFERENT boundary-label-multisets yet are all
           reachable — the boundary label structure is not an invariant in
-          EITHER alphabet.  The strong version holds too, with the SAME
-          constructive linear bound max(|K|,|L|) + C, C = 5 (0 violations /
-          3000 pairs), and reduce_ball preserves Phi on symbol labels
-          (200/200).
+          either alphabet.  A candidate bound ``max(|K|,|L|)+C`` with ``C=5``
+          had no violations in 3000 sampled pairs inside that component; this
+          is finite evidence, not a universal strong-completeness result.
+          ``reduce_ball`` preserved ``Phi`` on 200/200 sampled symbol labels.
 
-      The module therefore builds the ball-preserving move graph (BFS within a
-      vertex / tet budget, modulo label-preserving isomorphism —
-      :func:`canonical_key` or :func:`canonical_key_fast`), partitions it by
-      Phi, and tests Phi-equal reachability — the operational form of §25.2 —
-      for EITHER alphabet.
+      The module builds the portion of the ball-preserving move graph reachable
+      from one seed (BFS within a vertex/tet budget, modulo label-preserving
+      isomorphism -- :func:`canonical_key` or :func:`canonical_key_fast`).
+      Its connectedness is true by construction.  The independently built
+      targets are useful positive witnesses, but the code does not enumerate
+      every ball in the stated budget and does not prove completeness or a
+      universal path-size bound.
 
 Move set (all six directions, so the graph is undirected and connectivity is
 well-defined):
@@ -76,9 +74,11 @@ well-defined):
     boundary  1->3  (stellar-subdivide a boundary tri)   Phi changes by Delta
     boundary  3->1  (collapse a degree-3 boundary vertex) Phi changes by -Delta
 
-Every one of these is a ball-preserving PL move (work-30 §B); the graph's nodes
-are therefore all 3-balls by construction, and :func:`is_ball` is used as a
-cross-checking assertion on each newly discovered node.
+Every move is intended as a ball-preserving PL move and is guarded by the
+local incidence conditions implemented in :mod:`apoly.pachner`.  The optional
+node check is :func:`apoly.pachner.passes_homology_ball_screen`, a necessary
+homology/incidence screen rather than a PL-recognition certificate.  Certified
+histories and stronger carrier detectors are kept as a separate obligation.
 """
 
 from __future__ import annotations
@@ -384,7 +384,11 @@ def are_label_iso_fast(B1: TetBall, B2: TetBall) -> bool:
 
 @dataclass
 class BallGraph:
-    """The ball-preserving move graph reachable from a seed.
+    """The ball-preserving move graph reachable from a single seed.
+
+    Every stored node has a path to ``seed_key`` by construction.  Thus one
+    component, and reachability of every stored pair, are search invariants and
+    not evidence that an ambient bounded universe is connected.
 
     Attributes
     ----------
@@ -409,6 +413,12 @@ class BallGraph:
     alphabet: tuple = ()
     max_verts: int = 0
     max_tets: int = 0
+    # Search provenance.  This graph is never an enumeration of the ambient
+    # class of all balls within the numerical caps.
+    scope: str = "seed_component"
+    truncated: bool = False
+    search_exhausted: bool = False
+    ambient_universe_enumerated: bool = False
 
     def num_nodes(self) -> int:
         return len(self.nodes)
@@ -431,15 +441,18 @@ def explore_ball_graph(seed: TetBall, alphabet: Sequence, *,
 
     Stops when ``max_nodes`` distinct canonical nodes have been found, or the
     reachable set within the ``max_verts`` / ``max_tets`` budget is exhausted.
-    Each newly discovered node is cross-checked to be a 3-ball
-    (``verify_ball``); an implementation bug that produced a non-ball would
-    raise here.
+    With ``verify_ball=True``, each newly discovered node is required to pass
+    :func:`apoly.pachner.passes_homology_ball_screen`.  This catches many
+    incidence errors but is not PL-ball recognition; certified histories and
+    stronger detectors are separate evidence.
 
     ``key_fn`` is the canonical-form routine used to quotient nodes (default
     :func:`canonical_key`, the brute-force complete invariant).  Pass
     :func:`canonical_key_fast` for the nauty-backed variant — essential once
     same-label vertex classes grow past ~6 (work-33 / exp48 §D–§E).
     """
+    if max_nodes < 1:
+        raise ValueError("max_nodes must be positive")
     g = BallGraph(alphabet=tuple(alphabet), max_verts=max_verts,
                   max_tets=max_tets)
     g.nodes, g.dist, g.edges, g.adj, g.phi = {}, {}, [], defaultdict(list), {}
@@ -448,9 +461,10 @@ def explore_ball_graph(seed: TetBall, alphabet: Sequence, *,
     g.nodes[seed_key] = seed
     g.dist[seed_key] = 0
     g.phi[seed_key] = P.phi_tet(seed)
-    if verify_ball and not P.is_ball(seed):
-        raise AssertionError("seed is not a 3-ball")
+    if verify_ball and not P.passes_homology_ball_screen(seed):
+        raise AssertionError("seed fails the homology-ball screen")
     queue = deque([seed_key])
+    hit_node_cap = max_nodes == 1
     while queue and len(g.nodes) < max_nodes:
         k = queue.popleft()
         B = g.nodes[k]
@@ -473,16 +487,19 @@ def explore_ball_graph(seed: TetBall, alphabet: Sequence, *,
             g.adj[k].append((k2, mv.kind, defect))
             g.adj[k2].append((k, _inverse_kind(mv.kind), -defect))
             if k2 not in g.nodes:
-                if verify_ball and not P.is_ball(B2):
+                if verify_ball and not P.passes_homology_ball_screen(B2):
                     raise AssertionError(
-                        f"move {mv.kind} produced a non-ball from a ball:\n"
+                        f"move {mv.kind} failed the homology-ball screen:\n"
                         f"  from {k}\n  to   {k2}")
                 g.nodes[k2] = B2
                 g.dist[k2] = g.dist[k] + 1
                 g.phi[k2] = P.phi_tet(B2)
                 queue.append(k2)
                 if len(g.nodes) >= max_nodes:
+                    hit_node_cap = True
                     break
+    g.truncated = hit_node_cap
+    g.search_exhausted = not hit_node_cap and not queue
     return g
 
 
@@ -504,7 +521,11 @@ def phi_fibers(g: BallGraph) -> dict[sp.Expr, list[object]]:
 
 
 def components(g: BallGraph) -> list[set]:
-    """Connected components of the (undirected) move graph."""
+    """Connected components of the stored graph.
+
+    For an unmodified :func:`explore_ball_graph` result this is necessarily one
+    component.  The function remains useful for caller-created subgraphs.
+    """
     seen: set = set()
     comps: list[set] = []
     for start in g.nodes:
@@ -615,11 +636,10 @@ def phi_equal_pairs(g: BallGraph) -> list[tuple]:
 
 
 def phi_equal_reachable(g: BallGraph) -> dict:
-    """Of the Phi-equal non-isomorphic pairs, how many are reachable by a
-    ball-preserving path (every intermediate a ball)?
+    """Reachability among Phi-equal pairs already stored in ``g``.
 
-    Returns a dict with counts and the list of unreachable pairs (if any —
-    the honest negative evidence for §25.2).
+    A one-seed BFS makes every such pair reachable by construction.  This is a
+    consistency query, not an ambient completeness test.
     """
     pairs = phi_equal_pairs(g)
     reachable = 0
@@ -637,22 +657,24 @@ def phi_equal_reachable(g: BallGraph) -> dict:
 
 
 # ----------------------------------------------------------------------
-# Independent-target reachability (the non-tautological completeness test)
+# Independent-target reachability (a non-tautological positive-target probe)
 # ----------------------------------------------------------------------
 
 def sample_verify_ball(g: BallGraph, n: int, rng=None) -> list:
-    """Cross-check ``is_ball`` on a random sample of ``n`` discovered nodes.
+    """Run the homology-ball screen on ``n`` sampled discovered nodes.
 
     The move guards make ball-preservation provable, so the large enumerations
     run with ``verify_ball=False``; this helper recovers the independent
-    Sage-homology cross-check on a sample, catching any residual guard gap.
-    Returns the list of non-ball keys found (empty iff the sample is clean).
+    Sage-homology cross-check on a sample, catching many residual guard gaps.
+    Passing it does not recognize a PL ball.  The returned keys are precisely
+    those that fail the necessary screen.
     """
     import random as _r
     rng = rng or _r.Random(0)
     keys = list(g.nodes.keys())
     sample = rng.sample(keys, min(n, len(keys)))
-    bad = [k for k in sample if not P.is_ball(g.nodes[k])]
+    bad = [k for k in sample
+           if not P.passes_homology_ball_screen(g.nodes[k])]
     return bad
 
 
@@ -662,10 +684,11 @@ def reachability_report(g: BallGraph, targets: list[TetBall]) -> dict:
     the seed, and — if reachable — the max intermediate tetrahedron count along
     a shortest connecting path (the quantity the *strong* §25.2 bounds).
 
-    This is the non-tautological completeness test: the targets are built
+    This is a non-tautological positive-target probe: the targets are built
     without reference to the move graph (single tets, bipyramids,
     ``realize_glued`` carriers, ...), so their reachability is genuine
-    evidence for / against §25.2 rather than a BFS artefact.
+    positive evidence rather than a BFS artefact.  It is not a completeness
+    test because the target panel is not an ambient enumeration.
     """
     rows = []
     n_reached = 0
@@ -694,16 +717,17 @@ def reachability_report(g: BallGraph, targets: list[TetBall]) -> dict:
 # The STRONG version of §25.2 — intermediate-size bounds (work-32)
 # ----------------------------------------------------------------------
 #
-# §25.2 (literal) — "can every Phi(K)=Phi(L) be realized by a ball-preserving
-# path?" — was answered in the small by work-31 / exp46 (the ball graph is
-# connected).  The STRONG version asks the follow-up theory §25.2 poses:
+# §25.2 asks whether every Phi-equal pair of balls can be joined by a
+# ball-preserving path.  Work 31--34 supplied bounded positive witnesses and
+# path-size measurements, not even a bounded universal answer: their graph is
+# generated by a one-seed BFS and is connected by construction.  The functions
+# below measure candidate constructive bounds inside that selected component.
 #
 #     can the SIZE OF THE INTERMEDIATE COMPLEXES be bounded polynomially in
 #     the input sizes?
 #
-# This section makes that question constructive and (within the exhaustive
-# budget-6/8 regime) answers it LINEARLY, via a three-piece decomposition of
-# the connecting path K -> L:
+# This section studies a candidate construction inside the reachable
+# budget-6/8 component, via a three-piece decomposition of a path K -> L:
 #
 #   K --reduce--> fp(K) --core-connect--> fp(L) --reduce^-1--> L
 #
@@ -814,8 +838,8 @@ def reduce_ball(B: TetBall, *, max_steps: int = 500) -> tuple[TetBall, list[TetB
     SIZE-MONOTONE: every move strictly decreases the tetrahedron count
     (``4->1``: -3, ``3->2``: -1, ``b3->1``: -2), so the maximum tetrahedron
     count along the path is exactly ``|B|`` — the reduction never produces an
-    intermediate larger than its input.  This is the load-bearing fact for the
-    constructive linear bound on the strong §25.2 (work-32 §A).
+    intermediate larger than its input.  This is one exact ingredient in work
+    32's candidate bound inside a selected component.
     """
     B = B.copy()
     path: list[TetBall] = [B.copy()]
@@ -878,9 +902,9 @@ def core_connection_bound(g: BallGraph, *,
 
     Computes, over ALL pairs of distinct fixed points reachable in ``g``
     (across every ``Phi``-fiber), the maximum (shortest-path) intermediate
-    tetrahedron count.  This is the constant in the constructive linear bound
-    ``max(|K|, |L|, C)`` (work-32 §C).  Within the exhaustive budget-6/8 graph
-    (47 fixed points) ``C == 5``; with the nauty key the exhaustive
+    tetrahedron count.  This is the measured middle constant in the candidate
+    bound ``max(|K|, |L|, C)`` (work-32 §C).  Within the reachable budget-6/8
+    component (47 fixed points) ``C == 5``; with the nauty key the reachable
     budget-7/10 graph (219 fixed points, ``Phi <= 10``) gives ``C == 6``
     (work-33 §E).
 
@@ -950,9 +974,10 @@ def constructive_max_intermediate(g: BallGraph, K: TetBall, L: TetBall, *,
 
     Returns ``max(redmax(K), redmax(L), core_connection_max)``, or ``None`` if
     the two fixed points are not connectable in ``g``.  This is the
-    constructive LINEAR upper bound on the strong §25.2: within the
-    exhaustive budget-6/8 graph it is ``<= max(|K|, |L|) + C`` with ``C = 5``,
-    verified on all 14 782 Phi-equal pairs (0 violations).
+    candidate path bound inside ``g``.  In the reachable budget-6/8 component
+    it is ``<= max(|K|, |L|) + C`` with ``C = 5`` on all 14 782 stored
+    Phi-equal pairs (0 violations).  This is not a universal strong-§25.2
+    upper bound.
 
     ``key_fn`` must match the key used to build ``g`` (default
     :func:`canonical_key`; pass :func:`canonical_key_fast` for graphs built

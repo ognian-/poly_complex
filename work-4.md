@@ -1,5 +1,10 @@
 # Work log — Categorified confluence: the Squier complex and π₁ of circuit fibers (Stage III, §14 / Open Q 25.10)
 
+> **Audit-2 correction (work 39).**  The reported `b1=0` values are homology
+> computations on finite complexes.  They do not imply simple connectivity,
+> and they are not the definition of finite derivation type.  A nontrivial
+> perfect fundamental group has `H1=0`; `exp54` retains this counterexample.
+
 This file continues `work-3.md`, which proved the circuit rewrite system
 **confluent** (Newman's lemma: 41/41 critical pairs + thousands of random
 branchings joinable under the completed system).  Confluence is a **π₀**

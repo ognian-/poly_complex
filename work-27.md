@@ -1,5 +1,15 @@
 # Work log — the braided distributivity coherence: where the arithmetic layer meets the braid layer on genuinely crossing data
 
+> **Audit-2 correction (work 39).**  `apoly.bdist` computes a chosen
+> fixed-arity braid-word/polynomial presentation.  Those values verify exact
+> word identities in the represented braid groups, but they do not construct
+> the free braided monoidal category, prove a universal categorical
+> distributivity law, or make the untyped copy/merge maps into morphisms.
+> In particular, later generatorwise arity reindexing fails Yang--Baxter.  All
+> occurrences below of “the free braided category/model” and categorical
+> universality are historical labels for this presentation-level diagnostic;
+> the typed PROP/PROB replacement is assigned to work 45.
+
 This log executes the single highest-leverage next move named by `work-26` §9 —
 the **braided distributivity coherence** (theory-1.md §18.4 eq. 30) — and is
 the direct, characterized sequel to work-26's exploration-stage first cut of

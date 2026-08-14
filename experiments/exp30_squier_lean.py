@@ -1,6 +1,13 @@
 """Experiment 30 — Cross-check of the Lean Squier 2-complex / finite-derivation-
 type formalization (`env-lean/EnvLean/Squier.lean`, work-15).
 
+Audit-2 correction (work 39).  ``boundary ∘ boundary = 0`` here is a
+telescoping identity for the supplied formal walks.  The historical cell type
+does not require occurrence-typed composable rewrite paths, and this check
+does not prove confluence, simple connectivity, a finite homotopy basis, or
+FDT.  A nonzero composite diagnoses malformed boundary data, not by itself a
+homological signature of nonconfluence.
+
 Work-14 (exp29) cross-checked `Confluence.lean`'s **π₀ / joinability** theorems
 (`cp1_joinable`, …, `cp9_joinable`).  This experiment cross-checks `Squier.lean`'s
 **π₁ / finite-derivation-type** content: the Squier 2-complex ℱ(R) is a chain

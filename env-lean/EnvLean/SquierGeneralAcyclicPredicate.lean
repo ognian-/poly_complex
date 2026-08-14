@@ -9,6 +9,13 @@ set_option linter.style.header false
 resolution's per-degree `LinearMap.ker = LinearMap.range` exactness to the
 Mathlib `HomologicalComplex.Acyclic` (audit-1.md §4.3 / work-19 §6 item (7i′))
 
+**Audit-2 correction (stage 39).**  The categorical `Acyclic` term packaged
+here applies to the augmented **ambient free-simplex** complex of work-17–19.
+It does not turn that object into the Squier rewrite subcomplex, show that the
+cone homotopy preserves genuine rewrite cells, or prove a polygraphic/Anick
+resolution.  The historical claim that this closes the Squier caveat is
+retracted.
+
 Work-17 proved the structural `∂² = 0`; work-18 promoted it to the per-degree
 exactness `ker ∂_{n+1} = im ∂_{n+2}` (every positive-degree cycle is a boundary,
 via the explicit contracting homotopy); work-19 completed the augmented
@@ -61,13 +68,12 @@ The headline:
 > `H̃_n(CAll σ) = 0` (every `n ≥ -1`) that work-17/work-18/work-19 established,
 > now stated as a single categorical predicate on the packaged `ChainComplex`.
 
-This **closes the audit-1.md §4.3 caveat** ("the headline theorems are not
-machine-checked … they rest on exhaustive Python enumeration") for the
-augmented-resolution half of the Squier story: the augmented free-simplex
-chain complex's acyclicity is now a single `Acyclic` term in Lean, not a
-`LinearMap.ker = LinearMap.range` conjunction restated by hand.  The Squier
-*subcomplex* generation theorems (Squier's `b_n = 0`, the actual content of
-the rewrite-system coherence) remain the next frontier (work-19 §6 item (7f)). -/
+Precisely, this closes the categorical-packaging task for the ambient
+free-simplex complex: its acyclicity is a single `Acyclic` term rather than a
+`LinearMap.ker = LinearMap.range` conjunction restated by hand.  It does not
+close the Squier rewrite-subcomplex caveat; occurrence-level cells,
+restriction of the contraction, and generation/coherence theorems remain
+unformalised. -/
 
 namespace EnvLean.SquierGeneralAcyclicPredicate
 

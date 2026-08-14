@@ -1,6 +1,16 @@
 # Work log — The STRONG version of §25.2 (theory-1.md §25.2; the direct sequel
 # to work-31, executing the next logical scope)
 
+> **Audit-2 correction (work 39).**  The reported linear intermediate-size
+> bounds are measurements/constructions inside the selected one-seed component.
+> They are not a universal strong-completeness theorem, because the ambient
+> bounded class was never enumerated and the paths may incur semantic debt.
+> Later phrases such as “resolved linearly in the exhaustive regime” mean only
+> an exact finite computation on that stored component and are superseded as
+> theorem statements.
+> The repeated `exp46 25/25` totals below are historical at this log's
+> revision; the corrected work-39 regression has 27 checks.
+
 `work-31` made §25.2 *computational* and answered the **literal** question
 (is every `Φ(K)=Φ(L)` realized by a ball-preserving path? — yes, in the small,
 the ball graph is connected, all 14 782 pairs reachable).  Its phase gate named

@@ -2,6 +2,12 @@
 (theory-1.md §25.3; audit-1.md §5 / §7; the direct sequel to work-34 / exp49,
 executing the next logical scope named by work-34's phase gate §12).
 
+Audit-2 correction (work 39): Part A exhausts only polynomials of total degree
+at most three over characteristic zero.  Its Vandermonde line is the first
+member of a larger all-degree coboundary family, not an all-degree
+classification.  Part B exhausts only binary 0/1 orbit-constant weights in
+the unweighted restricted ansatz; it is not categorical moduli.
+
 work-34 resolved §25.2 (ball-preserving completeness) for BOTH alphabets and
 in its phase gate named the single highest-leverage next move unambiguously:
 

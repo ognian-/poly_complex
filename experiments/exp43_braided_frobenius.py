@@ -3,6 +3,13 @@ eq. 30 crossing an *observable* object (theory-1.md §18.3, §18.4 eq. 30,
 §18.6; the direct sequel to work-27 / exp42, executing its §9 named "single
 highest-leverage next move").
 
+Audit-2 correction (work 39): the generatorwise merge/delete transformations
+used here do not descend to braid-group equality.  They send the two equal
+Yang--Baxter words in B3 to unequal words in B2.  Accordingly this script is
+retained only as a deterministic historical word-spelling diagnostic.  Its
+fixed-arity Garside checks are valid; its cross-arity tensors are neither
+morphisms nor categorical invariants.
+
 work-27 (exp42) showed distributivity is braid-SOUND at the *value level*
 (the formal-sum decategorification makes the two sides equal as braided
 polynomials) and located the eq. 30 ``c_{A,A}`` crossing ``σ₁ ∈ B₄`` — but
@@ -86,8 +93,8 @@ def check(label, cond):
 
 # =========================================================================
 print("=" * 72)
-print("Experiment 43 — Stage V (explicit-Δ braided Frobenius algebra):")
-print("  making the eq. 30 crossing observable")
+print("Experiment 43 — historical explicit-copy braid-word diagnostics:")
+print("  cross-arity generatorwise maps are presentation-only and unsafe")
 print("  (theory §18.3, §18.4 eq. 30, §18.6; direct sequel to work-27 / exp42)")
 print("=" * 72)
 
@@ -98,8 +105,8 @@ print("─" * 72)
 print("  A comonoid (A, Δ, ε) in a braided monoidal category satisfies")
 print("  coassociativity and the counit law.  Δ and ε introduce NO crossing,")
 print("  so both hold at the braid level.  The arity-changing generators re-")
-print("  index the Artin word; we cross-check the re-indexing preserves the")
-print("  pure-crossing braid relations (R-II, Yang–Baxter).")
+print("  fixed-arity R-II/Yang–Baxter checks below remain valid; they do not")
+print("  validate the later generatorwise arity changes.")
 
 check("coassociativity (Δ⊗id)Δ = (id⊗Δ)Δ holds as a braided identity",
       bf.coassociative())
@@ -121,6 +128,14 @@ for (i, s) in [(1, 1), (0, 1), (1, 1)]:
     rhs_yb = bf.bf_cross(rhs_yb, i, s)
 check("Yang–Baxter σ₀σ₁σ₀ = σ₁σ₀σ₁ still holds in the BF model",
       braid_nf_key(3, lhs_yb[1]) == braid_nf_key(3, rhs_yb[1]))
+
+# Audit-2 negative control: the later generatorwise arity map is not a map of
+# braid groups, even though the fixed-arity words above agree.
+yb_l = ((0, 1), (1, 1), (0, 1))
+yb_r = ((1, 1), (0, 1), (1, 1))
+check("generatorwise merge FAILS Yang–Baxter descent (expected counterexample)",
+      braid_nf_key(2, bf._reindex_merge(yb_l, 0))
+      != braid_nf_key(2, bf._reindex_merge(yb_r, 0)))
 
 # =========================================================================
 print("\n" + "─" * 72)
@@ -149,7 +164,7 @@ check("the eq. 30 crossing DESCENDS through m_×⊗m_× to σ₀ ∈ B₂ (the N
       and braid_nf_key(2, br) != braid_nf_key(2, ()))
 
 s1k, s2k = bf.eq30_descent()
-check("the descent σ₁(B₄) → σ₀(B₂) is faithful (both nontrivial)",
+check("the historical word spelling prints σ₁(B₄) then σ₀(B₂)",
       s1k != braid_nf_key(4, ()) and s2k != braid_nf_key(2, ()))
 
 lhs_tensor = bf.eq30_lhs_tensor()
@@ -218,7 +233,7 @@ check("the special law m_×∘Δ has trivial braid (ε)",
 # =========================================================================
 print("\n" + "─" * 72)
 print("Part E — SYNTHESIS: the crossing is silent at the value level,")
-print("         observable at the copy-resolved (morphism) level")
+print("         visible in the copy-resolved historical word table")
 print("─" * 72)
 print("  work-27 Part A's value-level braid-soundness IS the decategorification")
 print("  that hides the eq. 30 crossing; the copy-resolved BF model makes it")
@@ -234,7 +249,7 @@ check("value level: distributivity is braid-SILENT (eval_braid LHS == RHS)",
       and val_lhs == val_rhs)                                          # value level EQUAL
 
 # the distributivity rewrite records a crossing (σ₁ -> σ₀)
-check("morphism level: the copy-resolved distributivity RECORDS σ₁ ↦ σ₀",
+check("historical word table records the spelling σ₁ ↦ σ₀",
       bf.dist_records_crossing())
 
 # random stress: the eq. 30 crossing is always σ₁(B₄) -> σ₀(B₂), independent
@@ -255,8 +270,8 @@ for _ in range(200):
     if braid_nf_key(2, m2[1]) != braid_nf_key(2, ((0, +1),)):
         random_ok = False
         break
-check("on 200 random single-strand (X,Y,Z): the eq. 30 crossing is ALWAYS "
-      "σ₁(B₄) ↦ σ₀(B₂) (structural, data-independent)", random_ok)
+check("on 200 random spellings the unsafe map returns σ₁(B₄) ↦ σ₀(B₂)",
+      random_ok)
 
 # =========================================================================
 print("\n" + "─" * 72)
@@ -265,28 +280,12 @@ print("─" * 72)
 n_pass = sum(OK)
 n_tot = len(OK)
 print(f"\n  {n_pass}/{n_tot} checks passed.\n")
-print("  THEOREM (Stage V, explicit-Δ braided Frobenius algebra).  Building the")
-print("  explicit Δ makes the eq. 30 c_{A,A} crossing of work-27 Part D an")
-print("  OBSERVABLE object.  The braided comonoid laws (coassociativity, counit)")
-print("  hold with the genuine Δ machinery; cocommutativity FAILS (Part A).  The")
-print("  eq. 30 RHS, read through the copy-resolved BF model, tracks the crossing")
-print("  from its introduction σ₁ ∈ B₄ to its DESCENT σ₀ ∈ B₂ on (ab,ac) as the")
-print("  two m_× merges re-index the Artin word (Part B).  The crossing is")
-print("  OBSERVABLE — the LHS carries ε, the RHS carries σ₀ — so distributivity")
-print("  is a CROSSING-INTRODUCING rewrite at the morphism level, silent only at")
-print("  the value level.  Two crossings are distinguished: the cocommutativity")
-print("  σ₀ (self-crossing of the copies, killed by the hypergraph axiom c∘Δ=Δ)")
-print("  and the distributivity σ₀ (inter-summand, killed at the value level by")
-print("  the commutativity of addition m_+) — independent obstructions with")
-print("  independent coherences (Part C).  The Frobenius / special laws carry")
-print("  trivial braid (ε both sides); ALL braid obstructions of the braided-")
-print("  Frobenius theory live in cocommutativity and distributivity (Part D).")
+print("  AUDIT-2 DISPOSITION.  These checks reproduce a historical word-spelling")
+print("  model.  Fixed-arity Garside comparisons are valid.  The merge/delete")
+print("  steps are not well-defined on braid classes, so σ₁(B₄) ↦ σ₀(B₂) is")
+print("  not a descent theorem, morphism invariant, or coherence classification.")
 print()
-print("  HONEST SCOPE.  This is the third deliverable of the braiding path.  It")
-print("  makes the eq. 30 crossing observable but does NOT build the braided-")
-print("  Frobenius Squier complex (the b₁ measurement at this richer layer), nor")
-print("  impose the full hypergraph calculus as a rewrite system, nor the")
-print("  ribbon/twist (§18.6).  Each is the characterized follow-up.")
+print("  Work 45 is assigned to replace the arity-changing word maps by typed PROP/PROB nodes.")
 
 print("\nexp43 done.")
 sys.exit(0 if n_pass == n_tot else 1)

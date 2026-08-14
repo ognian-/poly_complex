@@ -8,7 +8,7 @@ This is the audit's repeatedly-deferred "Stage IV" step.  It exercises the four
   §C  the four gadgets verified symbolically (§15.1)
   §D  bracket ring, Grassmann–Plücker relations, the incidence ideal (§15.2)
   §E  oriented-matroid circuits and the arithmetic defect (§15.3)
-  §F  an Orlik–Solomon-type second invariant (§15.4)
+  §F  the Orlik–Solomon NBC Betti vector (§15.4)
   §G  comparison to the circuit normal form (w3–w6)
   §H  random stress
 
@@ -196,19 +196,22 @@ def section_E():
 
 
 def section_F():
-    banner("§F — an Orlik–Solomon-type second invariant (§15.4)")
+    banner("§F — the Orlik–Solomon NBC Betti vector (§15.4)")
     print("  Where Phi records products of scalar labels, the Orlik–Solomon algebra\n"
           "  records dependencies among the incidence constraints (hyperplane circuits).\n")
     for name, normals in [
         ("A2 braid arrangement (3 lines)", [(1, 0), (0, 1), (1, 1)]),
-        ("A3 braid arrangement (4 lines, rank 2)", [(1, 0), (0, 1), (1, 1), (1, -1)]),
+        ("four-line rank-2 arrangement", [(1, 0), (0, 1), (1, 1), (1, -1)]),
         ("generic 4 lines (rank 2)", [(1, 0), (0, 1), (2, 1), (3, 1)]),
+        ("A3 braid arrangement (6 planes)",
+         [(1, -1, 0), (1, 0, -1), (1, 0, 0),
+          (0, 1, -1), (0, 1, 0), (0, 0, 1)]),
     ]:
         r = orlik_solomon(normals)
         print(f"  {name:38s}: {r['n_hyperplanes']} hyperplanes, "
-              f"{len(r['circuits'])} circuits, beta1={r['beta1']}")
-    print("\n  beta1 (the number of independent circuit relations) is a second\n"
-          "  invariant alongside Phi: it sees incidence *dependencies*, not labels.")
+              f"{len(r['circuits'])} circuits, betti={r['betti']}")
+    print("\n  The NBC Betti vector is a second invariant alongside Phi: it sees\n"
+          "  incidence dependencies, not labels.  For U(2,n) it is (1,n,n-1).")
 
 
 def section_G():

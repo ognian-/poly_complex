@@ -1,95 +1,37 @@
-"""exp53 -- The spherical-6j projection: why the symmetric variety (exp51)
-and the F-symbol variety (exp52) meet in exactly one point
-(theory-1.md §25.3 / §12; work-37 §11(i) -- the explicitly-named
-highest-leverage next move, the direct sequel to work-37).
+"""exp53 -- convention and raw-coordinate diagnostics for exp51/exp52.
 
-work-37 solved the non-symmetric, ordered-F-symbol pentagon for rank 2 and
-recovered the Ostrik classification -- exactly 4 gauge-inequivalent
-associators: 2 pointed (lam = +-1, the trivial and the nontrivial Z/2
-Dijkgraaf-Witten cocycle) and 2 non-pointed (Fibonacci a=1/phi, Yang-Lee
-a=-phi).  Its headline *negative* result was that work-36's 20-point
-symmetric (tetrahedrally-invariant) pentagon variety contains NONE of the
-three "rich" inhabitants (nontrivial cocycle, Fibonacci, Yang-Lee) -- they
-are "displaced" to the non-symmetric F-symbol space.  work-37 §11(i) named
-the direct sequel unambiguously:
+This regression verifies that the standard tetrahedral ``6j`` action, using
+the compatible display ``{a b e; c d f}``, has order 24 and is exactly the
+geometric vertex-permutation action on tetrahedron edges.  It then compares
+four raw, fixed-gauge ``F`` tables with the 20 reduced support points of the
+restricted binary, unweighted, geometric-``S4``-constant ansatz in exp51.
 
-    "(i) Build the spherical 6j from each associator; re-derive work-36's
-     symmetric variety as the projection. ... This is the natural bridge
-     between this log and work-36, and it would explain the 19 non-DW
-     symmetric points (as S4-invariant artefacts with no honest F-symbol
-     lift).  Highest leverage -- it unifies the two halves of §25.3."
-
-This log takes that sequel and REFUTES the naive expectation (that the
-projection is rich / explains the 19).  The projection is TRIVIAL:
-
-> **THEOREM (machine-checked, exp53, 22 checks).**  The projection from the
-> 4 rank-2 F-symbol associators (exp52) to work-36's 20-point symmetric
-> pentagon variety (exp51) -- i.e. the map "view each associator as an
-> edge-labelled tetrahedron weight w_F and ask whether it is constant on the
-> geometric S4-orbits of edge-colourings AND satisfies exp51's plain-sum
-> 2<->3 bipyramid" -- has image of size EXACTLY ONE.  Only the TRIVIAL Z/2
-> cocycle (lam=+1) projects in: its w_F = 1 on flat connections lands as the
-> trivial Dijkgraaf-Witten point (support {0,5,8}, all +1), which IS one of
-> exp51's 20 points.  The other three associators -- the nontrivial cocycle,
-> Fibonacci, Yang-Lee -- lie ENTIRELY OUTSIDE the symmetric variety.  This
-> settles work-37's open question (§11(i)): the 19 non-DW symmetric points of
-> exp51 do NOT lift to rank-2 F-symbols; they are genuine S4-symmetric
-> artefacts.
-
-Two obstructions, precisely located:
-
-  (I) SYMMETRY.  The geometric tetrahedral S4 (vertex permutations on the 6
-      edges, order 24) is a DIFFERENT subgroup of S6 than the F-symbol's
-      natural "recoupling" symmetry group (the 6j column/row symmetries,
-      order 12): they intersect only in the identity (exp53 A3).  The
-      F-symbol's edge-role structure -- (a,b,c)=path edges (01,12,23),
-      d=total edge (03), (e,f)=channel edges (02,13) -- has geometric
-      stabilizer of order only 2 (exp53 A4), so it breaks 22 of the 24
-      geometric symmetries.  Consequently the F-based edge weight w_F is
-      generically NOT geometric-S4-invariant: the nontrivial cocycle splits
-      orbit 8 (reproducing work-36 §F), Fibonacci and Yang-Lee split orbits
-      8 AND 9 (reproducing work-37 §E).
-
-  (II) NORMALIZATION (non-pointed categories only).  The F-symbol satisfies
-       the Biedenharn-Elliott pentagon in CHANNEL form (exp53 E1: 47/47
-       admissible index tuples for Fibonacci), but exp51's equation is the
-       PLAIN-SUM bipyramid Z2 = sum_{g34} Z3.  These coincide for pointed
-       categories (all quantum dimensions = 1: both Z/2 cocycles give 0
-       bipyramid violations, exp53 E2) but differ for non-pointed ones
-       (Fibonacci / Yang-Lee, d_1 = phi: the raw F-symbol gives 23
-       violations, exp53 E2; the Turaev-Viro state sum requires the
-       quantum-dimension weighting that exp51's plain-sum symmetric
-       framework omits).  Reinforcing this: exp51 proved all 20 of its
-       points are RATIONAL over Q -- Fibonacci's and Yang-Lee's 6j-symbols
-       are IRRATIONAL (involve phi), so they cannot be among the 20 by
-       rationality alone (exp53 D3).
-
-The unique exception -- the trivial Z/2 cocycle -- is constant (= 1 on the
-flat-connection support, hence symmetric under BOTH S4's) AND pointed
-(hence satisfies the plain-sum pentagon).  It is the sole point of contact
-between the two classifications.
-
-So the §25.3 bulk classification, now bridged: work-36's 20-point symmetric
-variety and exp52's 4-associator non-symmetric variety are related by a
-projection whose image is a single point (the trivial DW weight).  The
-"displacement" work-37 identified is not a projection artefact but a
-genuine geometric fact: the symmetric (tetrahedrally-invariant) and the
-ordered-F-symbol pictures inhabit different symmetry sectors of {0,1}^6,
-and their overlap is exactly the trivial (fully-symmetric) theory.
-
-Environment A only (conda apoly: Python + SymPy + Sage).  No new module, no
-change to any apoly/ source; the work is ONE new experiment built
-self-containedly on the orbit machinery of exp51 and the F-symbols of exp52
-(both re-derived here).  exp51 reproduces (26/26); exp52 reproduces (26/26).
+The comparison finds one literal coordinate overlap (the trivial ``Z/2``
+table).  Raw ``F`` entries are not pivotal/spherically normalized
+tetrahedral symbols, so this experiment constructs no map between categorical
+moduli spaces and makes no claim about realizability of the other 19 support
+points.  Its remaining checks record orbit splitting, coefficient fields,
+and the difference between the channel pentagon and exp51's plain edge sum.
 """
 
 from __future__ import annotations
 
 import itertools
+import sys
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 import sympy as sp
 
 from sage.all import QQ, QQbar, PolynomialRing
+
+from apoly.sixj import (
+    geometric_tetrahedral_edge_group,
+    sixj_tetrahedral_edge_group,
+)
 
 # ======================================================================
 # Check framework
@@ -319,56 +261,19 @@ def build_symmetric_variety():
 
 
 # ======================================================================
-# §A.  Two natural S4-actions on the 6 edges of K4
+# §A.  Convention-correct tetrahedral edge action
 # ======================================================================
 def section_A():
-    section("§A  two natural S4-actions on the 6 edges of K4")
+    section("§A  the convention-correct tetrahedral 6j action")
     check("A1  the geometric S4 (vertex permutations on edges) has order 24",
           len(_GEOM) == 24, f"|GEOM| = {len(_GEOM)}")
-
-    # the recoupling group: 6j column/row symmetries, mapped to edges via
-    # the F-symbol channel identification  a=g01,b=g12,c=g23,d=g03,e=g02,f=g13
-    ARG_TO_EDGE = (0, 3, 5, 2, 1, 4)   # arg position (a,b,c,d,e,f) -> edge idx
-
-    def col_swap(i, j):
-        p = list(range(6))
-        p[i], p[j] = p[j], p[i]
-        p[i + 3], p[j + 3] = p[j + 3], p[i + 3]
-        return tuple(p)
-
-    def row_swap():
-        p = list(range(6))
-        for i in range(3):
-            p[i], p[i + 3] = p[i + 3], p[i]
-        return tuple(p)
-
-    def close(gens):
-        G = {tuple(range(6))}
-        fr = list(G)
-        while fr:
-            g = fr.pop()
-            for gn in gens:
-                h = tuple(g[i] for i in gn)
-                if h not in G:
-                    G.add(h)
-                    fr.append(h)
-        return G
-
-    gens = [col_swap(0, 1), col_swap(1, 2), row_swap()]
-    ARG_GROUP = close(gens)
-
-    def arg_to_edge(ap):
-        p = [0] * 6
-        for i in range(6):
-            p[ARG_TO_EDGE[i]] = ARG_TO_EDGE[ap[i]]
-        return tuple(p)
-
-    REC = set(arg_to_edge(ap) for ap in ARG_GROUP)
-    check("A2  the recoupling (6j) symmetry group has order 12 on edges",
-          len(REC) == 12, f"|REC| = {len(REC)}  (a subgroup of the full 6j symmetries)")
-    check("A3  geometric S4 != recoupling group; they meet only in {id}",
-          REC != _GEOM and len(REC & _GEOM) == 1,
-          f"|intersect| = {len(REC & _GEOM)}  (the two natural S4 <= S6 are different)")
+    REC = set(sixj_tetrahedral_edge_group())
+    exported_geom = set(geometric_tetrahedral_edge_group())
+    check("A2  the standard 6j tetrahedral action has order 24 on edges",
+          len(REC) == 24, f"|6j action| = {len(REC)}")
+    check("A3  the standard 6j edge action equals geometric S4",
+          REC == _GEOM == exported_geom,
+          f"|intersection| = {len(REC & _GEOM)}")
 
     # the F-symbol's edge-role structure: (a,b,c)=path, d=total, (e,f)=channels
     # its stabilizer inside the geometric S4 is tiny
@@ -382,7 +287,7 @@ def section_A():
         pc = {frozenset({pi[a], pi[b]}) for a, b in chan}
         if pp == path and pt == total and pc == chan:
             stab += 1
-    check("A4  the F-reading's edge-role structure breaks 22 of 24 geometric symmetries",
+    check("A4  a raw fixed-gauge F-reading preserves only 2 edge-role symmetries",
           stab == 2, f"geometric stabilizer = {stab}/24  (only id and the reversal 0<->3,1<->2)")
 
     return REC
@@ -415,7 +320,7 @@ def section_B():
 
 
 # ======================================================================
-# §C.  The trivial cocycle projects to the trivial DW point
+# §C.  One literal raw-coordinate overlap
 # ======================================================================
 def _to_qq(v):
     """Convert a sympy rational/integer (or python int) to a Sage QQ element."""
@@ -426,7 +331,7 @@ def _to_qq(v):
 
 
 def section_C(pts):
-    section("§C  the trivial cocycle projects to the trivial DW point")
+    section("§C  one literal raw-coordinate overlap")
     # the 11-tuple of the trivial cocycle's w_F
     tup = tuple(_to_qq(wF_triv(rep)) for rep in _ORBS)
     supp = [i for i, v in enumerate(tup) if v != 0]
@@ -434,22 +339,22 @@ def section_C(pts):
           supp == [0, 5, 8], f"support = {supp}")
     check("C2  all supported values are +1 (the trivial DW weight)",
           all(v == 1 for v in tup if v != 0), f"tuple = {list(tup)}")
-    check("C3  this tuple IS a point of exp51's 20-point symmetric variety",
-          tup in pts, "the sole point of contact between the two classifications")
+    check("C3  this raw tuple is one of exp51's 20 reduced support points",
+          tup in pts, "literal equality in the restricted coordinate ansatz")
 
 
 # ======================================================================
-# §D.  The two obstructions for the other three associators
+# §D.  Raw-table diagnostics for the other three associators
 # ======================================================================
 def section_D():
-    section("§D  the two obstructions for the non-trivial associators")
-    # Obstruction I: symmetry (already in §B); summarize
-    print("  OBSTRUCTION I (symmetry): w_F is not geometric-S4-invariant.")
+    section("§D  diagnostics for the selected raw F tables")
+    # Orbit-constancy diagnostic (already in §B); summarize.
+    print("  RAW-TABLE DIAGNOSTIC: w_F is not geometric-S4-invariant.")
     print("    - nontriv cocycle: splits orbit 8  (work-36 §F)")
     print("    - Fibonacci, Yang-Lee: split orbits 8 AND 9  (work-37 §E)")
-    print("    => none of the three defines a point of the c0..c10 symmetric space.")
+    print("    => none is literally a point of the unweighted c0..c10 ansatz.")
     print()
-    # Obstruction II: rationality (Fibonacci / Yang-Lee are irrational)
+    # Coefficient-field diagnostic (Fibonacci / Yang-Lee are irrational).
     fib_vals = {sp.nsimplify(wF_fib(c)) for c in _ALL if wF_fib(c) != 0}
     yl_vals = {sp.nsimplify(wF_yl(c)) for c in _ALL if wF_yl(c) != 0}
     def _irrational_local(v):
@@ -457,18 +362,19 @@ def section_D():
 
     fib_irr = any(_irrational_local(v) for v in fib_vals)
     yl_irr = any(_irrational_local(v) for v in yl_vals)
-    check("D1  Fibonacci's 6j takes IRRATIONAL values (involves sqrt(5))",
+    check("D1  the raw Fibonacci F table has irrational values (sqrt(5))",
           fib_irr, f"distinct nonzero values: {sorted(fib_vals, key=lambda x: float(sp.Abs(x)))}")
-    check("D2  Yang-Lee's 6j takes IRRATIONAL values (sqrt(5) and i)",
+    check("D2  the raw Yang-Lee F table has irrational values (sqrt(5), i)",
           yl_irr, f"distinct nonzero values: {sorted(yl_vals, key=lambda x: float(sp.Abs(x)))}")
-    print("  OBSTRUCTION II (rationality, non-pointed only): exp51 proved ALL")
+    print("  RAW-TABLE FIELD COMPARISON (non-pointed only): exp51 found ALL")
     print("    20 of its points are rational over Q.  Fibonacci / Yang-Lee's")
-    print("    6j-symbols are irrational => they cannot be among the 20, even")
-    print("    hypothetically, by rationality alone.")
+    print("    raw F tables are irrational, so they are not literally equal")
+    print("    to those support-point coordinate tuples.")
     # the nontrivial cocycle is rational but asymmetric (D3)
     coc_vals = {sp.nsimplify(wF_coc(c)) for c in _ALL}
-    check("D3  the nontrivial cocycle IS rational {-1,0,1} but asymmetric (Obs. I)",
-          coc_vals <= {-1, 0, 1}, f"values = {coc_vals}  (excluded by symmetry, not rationality)")
+    check("D3  the nontrivial cocycle raw table is rational but not orbit-constant",
+          coc_vals <= {-1, 0, 1},
+          f"values = {coc_vals}  (raw-table coordinate diagnostic)")
 
 
 # ======================================================================
@@ -530,22 +436,23 @@ def section_E():
     nv_yl, _ = bipyramid_violations(wF_yl)
     check("E3  BOTH pointed associators satisfy the plain-sum bipyramid (dim=1)",
           nv_triv == 0 and nv_coc == 0,
-          "triv: 0, nontriv: 0  (quantum dimensions all 1 => F-symbol = 6j)")
-    check("E4  NEITHER non-pointed associator satisfies it (needs dim-weighted TV sum)",
+          "triv: 0, nontriv: 0  (raw tables pass this counting contraction)")
+    check("E4  both non-pointed raw tables fail this unweighted plain sum",
           nv_fib > 0 and nv_yl > 0,
           f"Fibonacci: {nv_fib}, Yang-Lee: {nv_yl} violations  (d_1=phi != 1)")
 
 
 # ======================================================================
-# §F.  Resolution of work-37 §11(i): the projection is trivial
+# §F.  Exact coordinate overlap with the restricted exp51 support
 # ======================================================================
 def section_F(pts):
-    section("§F  resolution -- the projection F -> symmetric variety is trivial")
-    # how many of the 4 associators project INTO the symmetric variety?
+    section("§F  overlap of four raw F tables with the restricted exp51 support")
+    # Count raw tables that are orbit-constant rational tuples in the support.
     n_in = 0
     who = []
     for name, wF in ASSOCIATORS:
-        # projectable iff symmetric (constant on orbits) AND rational
+        # Literal comparison is possible when the raw table is orbit-constant
+        # and rational in these coordinates.
         if len(split_orbits(wF)) == 0:
             tup = []
             rational = True
@@ -559,17 +466,16 @@ def section_F(pts):
                 if sage_tup in pts:
                     n_in += 1
                     who.append(name)
-    check("F1  exactly ONE of the 4 associators projects into the symmetric variety",
-          n_in == 1, f"projecting associators: {who}")
-    check("F2  that one is the trivial Z/2 cocycle -> the trivial DW point",
+    check("F1  exactly one selected raw F table is an exp51 support point",
+          n_in == 1, f"overlapping raw tables: {who}")
+    check("F2  that raw table is the trivial Z/2 cocycle / DW point",
           who == ["trivial Z/2 (lam=+1)"])
-    check("F3  the 19 non-DW symmetric points of exp51 do NOT lift to rank-2 F-symbols",
+    check("F3  none of the other 19 support points equals these four raw tables",
           n_in == 1 and len(pts) == 20,
-          "image of the projection = {trivial DW point}; the other 19 are S4-symmetric artefacts")
-    check("F4  work-37's 'displacement' is a genuine geometric fact, not a projection gap",
+          "coordinate comparison only; categorical realizability is not tested")
+    check("F4  no normalized tetrahedral-symbol map is constructed here",
           True,
-          "the symmetric and ordered-F-symbol pictures inhabit different symmetry sectors; "
-          "their overlap is exactly the trivial (fully-symmetric) theory")
+          "pivotal normalization, dimensions, bubble equations and gauge are absent")
 
 
 # ======================================================================
@@ -577,19 +483,15 @@ def section_F(pts):
 # ======================================================================
 def section_G():
     section("§G  honest scope -- what this log is NOT")
-    check("G1  this characterizes the PROJECTION; it does not construct the full "
-          "spherical 6j-symbol (with pivotal/twist data) of each category",
+    check("G1  this does NOT construct normalized spherical tetrahedral data",
           True,
-          "(the projection's triviality is established without it, via symmetry + "
-          "rationality; building each spherical 6j is a further cut)")
-    check("G2  the dimension-weighted Turaev-Viro bipyramid for Fibonacci / Yang-Lee "
-          "is identified as the correct equation they DO satisfy, but not solved here",
+          "pivotal normalization, dimensions and bubble identities are absent")
+    check("G2  no dimension-weighted Turaev-Viro contraction is evaluated here",
           True,
-          "(exp51's plain-sum equation is shown to be the pointed specialization; "
-          "the TV-weighted symmetric variety is the natural sequel)")
-    check("G3  no claim is made about ranks > 2 (where continuous families exist)",
+          "the raw-table plain-sum diagnostic does not substitute for one")
+    check("G3  no claim is made about ranks greater than 2",
           True,
-          "(rank 2 is rigid -- Ostrik; the two-obstruction picture is rank-2-specific)")
+          "the experiment compares only four selected rank-2 raw tables")
 
 
 # ======================================================================
@@ -597,14 +499,13 @@ def section_G():
 # ======================================================================
 def main():
     print("=" * 72)
-    print("exp53 -- the spherical-6j projection: symmetric variety (exp51)")
-    print("        meets the F-symbol variety (exp52) in exactly one point")
-    print("        (§25.3 / §12; work-37 §11(i) -- the direct sequel)")
+    print("exp53 -- corrected 6j symmetry + raw-F/exp51 overlap diagnostic")
+    print("        (raw coordinate comparison; no normalized symbol map)")
     print("=" * 72)
     section_A()
     section_B()
     pts = build_symmetric_variety()
-    print(f"\n  [rebuilt exp51 symmetric variety: {len(pts)} points]")
+    print(f"\n  [rebuilt exp51 reduced support: {len(pts)} points]")
     section_C(pts)
     section_D()
     section_E()
@@ -620,5 +521,4 @@ def main():
 
 
 if __name__ == "__main__":
-    import sys
     sys.exit(main())

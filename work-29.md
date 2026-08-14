@@ -4,66 +4,66 @@
 # named "single highest-leverage next move — the braided-Frobenius Squier
 # complex")
 
+> **Audit-2 correction (work 39).**  This complex inherits work 28's invalid
+> generatorwise arity reindexing, so its `BF` keys and same-key/different-key
+> obstruction classes are presentation-dependent diagnostics, not invariants
+> of a braided PROP.  Moreover `b1` changes after relations are attached and
+> cannot intrinsically classify a relation as a `pi0`- versus `b1`-law.  The
+> finite matrices remain reproducible historical data only.
+
 This log executes the single highest-leverage next move named by `work-28`
 §10 — the **braided-Frobenius Squier complex** — and is the direct sequel to
-work-28's explicit-`Δ` braided Frobenius algebra.  Where work-28 made the eq. 30
-crossing *observable* (`σ₁ ∈ B₄ ↦ σ₀ ∈ B₂`) and distinguished the two crossings
-(cocommutativity vs distributivity) with their killing mechanisms, this log
-takes the characterized next step: build the braided-Frobenius **Cayley-Squier
-2-complex** on the copy/comonoid generators and measure `b₁`, locating each
-coherence relation homologically.  In doing so it **refines work-28's loose
-" `b₁ > 0` at the morphism layer"** into a precise `b₁`-vs-`π₀` classification
-— and finds that work-28's headline cocommutativity crossing is a `π₀`
-(hom-set) obstruction, **not** a `b₁` cycle.
+work-28's explicit-`Δ` word prototype.  It builds a finite labeled complex
+from the BF tuples and measures its matrices.  Because work 28's delete/merge
+maps fail braid equivalence, this is a presentation-dependent historical
+complex, not the Cayley-Squier complex of a braided Frobenius PROP.
 
-> **Theorem (machine-checked in Python, exp44).**  The braided-Frobenius
-> Cayley-Squier 2-complex on BF-monos (0-cells = `(word, braid, siblings)`,
-> 1-cells = the labeled generator applications `σ_i, Δ, ε, m_×`, 2-cells = the
-> BF relations) classifies every braided-Frobenius coherence relation as exactly
-> one of two kinds:
+> **Corrected status (the exp44 matrices remain reproducible).**  The
+> historical BF-tuple graph partitions its selected relations into two kinds:
 >
-> * a **`b₁` cycle** — the relation's two sides evaluate to the SAME `bf_key`
+> * a **stored-key cycle** — the relation's two paths have the SAME `bf_key`
 >   via DIFFERENT generator paths, forming a 1-cycle (bigon or hexagon) that the
 >   relation's 2-cell fills.  These are **coassociativity** (`b₁ 1→0`), the
->   **counit law** (`b₁ 2→0`), **Yang-Baxter** (`b₁ > 0 → 0` at every radius),
+>   **counit law** (`b₁ 2→0`), **Yang-Baxter** (`b₁ > 0 → 0` in the tested balls),
 >   far-commute, and R-II.
 >
-> * a **`π₀` quotient** — the relation's two sides evaluate to DIFFERENT
+> * a **stored-key separation** — the relation's two paths have DIFFERENT
 >   `bf_key`s, so the relation *identifies* two distinct 0-cells; its
->   obstruction is measured by the **hom-set cardinality**, not `b₁`.  These
->   are **cocommutativity** (`|Hom(A, A²)| = ℤ ≅ B₂` free, `1` under the
->   hypergraph quotient `c∘Δ = Δ`), the **special law** (word quotient), the
+>   separation is visible in this graph, not an intrinsic hom-set invariant.  These
+>   are **cocommutativity** (historically labeled `|Hom(A, A²)| = ℤ → 1`
+>   under `c∘Δ = Δ`), the **special law** (word quotient), the
 >   **Frobenius law** (word quotient, trivial braid), and **distributivity**
 >   (eq. 30, the characterized sequel).
 >
-> **The central refinement of work-28.**  work-28's cocommutativity crossing
-> (i) — its headline Part-C obstruction, with the σ₀ self-crossing of the two
-> `Δ`-copies — is a **`π₀` feature of the hom-set** `Hom(A, A²)`, **not a `b₁`
-> cycle**: `c∘Δ` and `Δ` have different `bf_key`s (`('s',)` vs `('1',)`), so
-> `c∘Δ = Δ` is a *quotient* (it identifies two 0-cells), not a cycle-filling
-> 2-cell.  The genuine **`b₁` braid obstruction** in the braided-Frobenius
-> theory is **Yang-Baxter** (work-26's finding, re-verified here in the richer
-> BF setting: the Frobenius copy introduces no new braid `b₁` cycle).  So the
-> two crossings of work-28 are **homologically distinct**: cocommutativity is
-> detected by `π₀` (the hom-set `ℤ` vs `1`), and the braid `b₁` obstruction is
-> Yang-Baxter.  work-28's distributivity crossing (ii) remains the
+> The numerical cycle ranks and boundary-matrix ranks describe this chosen
+> finite presentation.  They do not classify braided-Frobenius coherence:
+> `bf_key` is presentation-dependent after unsafe arity changes, and `b₁`
+> also changes with the attached relation set.  In particular, the historical
+> discussion below that calls one law "`π₀`" and another "`b₁`" is not an
+> intrinsic dichotomy.
+>
+> **Historical interpretation.**  In this graph, `c∘Δ` and `Δ` have different
+> stored keys, while the fixed-arity Yang–Baxter paths form a cycle.  Those
+> are reproducible graph facts.  Calling the first intrinsically "`π₀`" and
+> the second the unique "`b₁` obstruction" of braided-Frobenius theory goes
+> beyond the model and is withdrawn.  work-28's distributivity word output remains the
 > work-13-scale sequel — its `σ₁ ↦ σ₀` lives at the copy-resolved tensor layer,
 > and measuring its `b₁` requires the BF-polynomial (formal-sum) layer where
-> `m_+` lives.
+> `m_+` lives, after a typed semantics is supplied.
 
 > **Honest scope.**  This is the **fourth deliverable** of the braiding path
 > (the characterized sequel to work-26's `B_k` exploration, work-27's
 > distributivity coherence, and work-28's explicit-`Δ` algebra).  It builds the
-> braided-Frobenius Cayley-Squier 2-complex, measures `b₁`, and locates each
-> coherence relation precisely.  It does **not** build the BF-polynomial
+> historical BF-tuple complex and measures its finite matrices.  It does
+> **not** define a categorical invariant or build the BF-polynomial
 > distributivity Squier complex (the eq. 30 `b₁` measurement — the
 > work-13-scale sequel, characterized in Part E), nor impose the full hypergraph
 > calculus as an oriented rewrite system, nor the ribbon/twist (§18.6).  Each is
 > named below as the characterized follow-up.
 
 Everything below was produced with **Environment A** (conda `apoly`: Python +
-SymPy + **Sage**, whose `BraidGroup(n).left_normal_form()` is the faithful
-Garside canonical key).  **One new module** (`apoly/bfsquier.py`, ~580 lines:
+SymPy + **Sage**, whose `BraidGroup(n).left_normal_form()` is faithful at
+fixed arity).  **One new module** (`apoly/bfsquier.py`, ~580 lines:
 the BF Cayley-Squier complex with labeled generator edges, the four 2-cell
 families, the labeled-edge homology, and the five focused measurements) and
 **one new experiment** (`experiments/exp44_braided_frobenius_squier.py`).
@@ -97,6 +97,8 @@ gate whose single named highest-leverage move was unambiguous:
 > *homological* measurement (`b₁ > 0` at the morphism layer, vs `b₁ = 0` at the
 > value layer — the precise homological signature of the decategorification)."*
 
+That quoted prediction is now withdrawn pending typed semantics.
+
 work-28 was explicit that this is a **work-13-scale lift** — the oriented
 `Rewrite` machinery of work-13–24 lifted to the braided-Frobenius setting — and
 named its honest scope accordingly.  This log takes the *tractable core* of
@@ -107,23 +109,22 @@ a same-arity crossing-introducing rewrite), it builds the braided-Frobenius
 
 Two facts converge to make this the right tractable core:
 
-1. **The crossing, made observable, is still un-measured homologically.**
-   work-28's `bfrob.py` builds the BF-monomial domain and tracks the eq. 30
-   crossing from its introduction (`σ₁ ∈ B₄`) through its descent (`σ₀ ∈ B₂`).
+1. **The historical crossing path was still unmeasured.**  work-28's
+   `bfrob.py` tracks one eq. 30 spelling from `σ₁ ∈ B₄` to an unsafe
+   word-map output `σ₀ ∈ B₂`.
    But that model is purely *compositional* — it records the crossing as a
    feature of a single BF-mono, never wiring it into a Squier complex where the
    crossing's *coherence* (the 1-loops it creates, the 2-cells that fill them)
    can be measured.  This log supplies that wiring.
 
-2. **The Cayley-Squier complex is the natural, and genuinely tractable,
-   measurement layer for the BF generators.**  The pure-braid Cayley-Squier
+2. **A finite labeled complex is a tractable historical diagnostic.**  The pure-braid Cayley-Squier
    complex (work-26 Part D, `apoly/braid.py`) already measures `b₁` for the
    braid relations (Yang-Baxter).  Extending it from braids `(word, braid)` to
    BF-monos `(word, braid, siblings)` with the copy/merge generators is
    mechanical in the BFS, and the homology machinery (sparse `∂₁, ∂₂` over
    GF(2)/GF(3)) lifts directly.  What is *not* mechanical — and is this log's
-   central finding — is the **classification** of each BF relation as `b₁`
-   (cycle) or `π₀` (quotient), which sharpens work-28's prediction.
+   historical analysis grouped each BF relation by whether selected paths
+   had the same stored key.  This grouping is not categorical classification.
 
 ---
 
@@ -135,12 +136,13 @@ work-26's braided Squier complex (`build_braid_complex`) builds the **Cayley
 2-complex of `B_n`** on a ball of braided monomials: 0-cells = `(word, braid)`,
 1-cells = the Artin generators `σ_i^{±1}`, 2-cells = the braid relations
 (Yang-Baxter hexagons, far-commute squares, R-II bigons).  Its headline
-(work-26 Part D): `b₁ > 0` when the Yang-Baxter 2-cells are withheld, `b₁ = 0`
-at every radius when they are attached — the braid relations cohere.
+(work-26 Part D): `b₁ > 0` when the Yang-Baxter 2-cells are withheld and
+`b₁ = 0` in the tested finite balls when they are attached.
 
-This log extends that complex one layer richer, to the **braided-Frobenius**
-setting.  A 0-cell is a BF-mono `(word, braid, siblings)` (work-28), identified
-by `bf_key` (Garside braid normal form + the transitive sibling partition).  The
+This log historically extends that data structure to BF tuples.  A 0-cell is
+`(word, braid, siblings)` (work-28), identified by a stored `bf_key`.  Garside
+normalization is faithful only for its fixed-arity braid component; a key
+reached through unsafe arity maps is presentation-dependent.  The
 1-cells are the **labeled generator applications**
 
 ```
@@ -151,7 +153,8 @@ m_×@i      (the monoid multiplication; arity −1)
 ```
 
 each recorded as a DISTINCT **directed labeled edge** `(src, dst, label)`.  The
-2-cells are the braided-Frobenius relations, attached along boundary walks.
+2-cells are selected purported relations, attached along boundary walks in
+this historical graph.
 
 ### 2.2 The load-bearing design choice: labeled (multi)edges
 
@@ -194,73 +197,53 @@ families:
 
 ---
 
-## 3. The classification — `b₁` cycle vs `π₀` quotient (the central refinement)
+## 3. Historical stored-key grouping — not an invariant classification
 
-The clean diagnostic, established empirically and confirmed throughout:
+The experiment used the following diagnostic inside its chosen finite graph:
 
-> **A braided-Frobenius relation `f = g` contributes to `b₁` iff its two sides
+> **Historical rule used by exp44.**  A selected pair contributes a cycle iff its two sides
 > evaluate to the SAME `bf_key` (`f(v) = g(v)` as BF-monos) via DIFFERENT
 > generator paths — then those paths form a 1-cycle that the relation's 2-cell
 > fills.  If the two sides evaluate to DIFFERENT `bf_key`s, the relation is a
-> QUOTIENT (it identifies two distinct 0-cells); its obstruction is the hom-set
-> cardinality (`π₀`), not `b₁`.**
+> stored-key separation in this graph.  This is a graph construction rule,
+> not an intrinsic `π₀`/`b₁` theorem for braided-Frobenius relations.
 
-### 3.1 The `b₁` cycles (the relation fills a 1-loop)
+### 3.1 Stored-key cycles in the historical graph
 
 | relation | LHS `bf_key` | RHS `bf_key` | cell | measurement |
 |---|---|---|---|---|
 | coassociativity `(Δ⊗id)Δ=(id⊗Δ)Δ` | `((a,a,a),ε,{0,1,2})` | same | bigon | `b₁ 1→0` |
 | counit `(ε⊗id)Δ=id=(id⊗ε)Δ` | source key | same | bigon + round-trip | `b₁ 2→0` |
-| Yang-Baxter `σ_iσ_{i+1}σ_i=σ_{i+1}σ_iσ_{i+1}` | `('s0*s1*s0',)` | same | hexagon | `b₁ >0→0` every radius |
+| Yang-Baxter `σ_iσ_{i+1}σ_i=σ_{i+1}σ_iσ_{i+1}` | `('s0*s1*s0',)` | same | hexagon | `b₁ >0→0` in tested balls |
 | far-commute, R-II | (braid-equal) | same | square / bigon | (braid) |
 
-These are the relations whose 2-cells genuinely fill 1-cycles.  Coassociativity
+These selected cells fill cycles in the constructed graph.  Coassociativity
 and the counit law are **algebraic** (trivial braid, `ε` both sides — work-28
 Part D); Yang-Baxter, far-commute, R-II are the **braid** coherences.
 
-### 3.2 The `π₀` quotients (the relation identifies 0-cells)
+### 3.2 Stored-key separations in the historical graph
 
-| relation | LHS `bf_key` | RHS `bf_key` | obstruction |
+| relation | LHS `bf_key` | RHS `bf_key` | historical label |
 |---|---|---|---|
 | **cocommutativity** `c∘Δ=Δ` | `((a,a),σ₀,{0,1})` | `((a,a),ε,{0,1})` | `\|Hom(A,A²)\|: ℤ → 1` |
 | special `m_×∘Δ=id` | `((aa,),ε,{})` | `((a,),ε,{})` | word quotient |
 | Frobenius `Δ∘m_×=(m_×⊗id)(id⊗Δ)` | `((ab,ab),ε,{0,1})` | `((a,ab),ε,{0,1})` | word quotient (ε braid) |
 | **distributivity** (eq. 30) | `((ab,ac),σ₀,{0,1})` (RHS tensor) | `((ab+c,),ε,{})` (LHS) | `σ₁↦σ₀` at the tensor layer |
 
-These are the relations whose two sides **disagree as BF-monos**.  Imposing the
-relation *identifies* the two 0-cells (a quotient); the obstruction is how many
-distinct 0-cells get collapsed — a `π₀` / counting feature, not a `b₁` cycle.
-**Cocommutativity** is the sharp one: `|Hom(A, A²)|` is `ℤ ≅ B₂` in the free
-braided comonoid (the morphisms are `cᵏ∘Δ` for `k ∈ ℤ`, all with distinct
-Garside keys `('1',), ('s',), ('s²',), …`) and collapses to `1` under the
-hypergraph quotient `c∘Δ = Δ`.  This **is** work-28's cocommutativity
-obstruction — but read as a `π₀` feature, not the `b₁` cycle work-28's phrasing
-suggested.
+These are pairs whose selected outputs have unequal stored keys.  In this
+presentation, imposing the relation identifies two graph vertices; this does
+not compute an intrinsic hom-set invariant.  For the fixed-arity family
+`cᵏ∘Δ`, the distinct Garside keys `('1',), ('s',), ('s²',), …` are valid
+data.  Interpreting every other row categorically requires a typed semantics.
 
-### 3.3 Why this is the right reading (and the precise refinement of work-28)
+### 3.3 Audit correction to the original reading
 
-work-28's §10 phrasing — "`b₁ > 0` at the morphism layer, vs `b₁ = 0` at the
-value layer" — is the natural guess before the complex is built.  Building it
-reveals that the cocommutativity crossing, although a genuine *braid* feature
-(the σ₀ is a real crossing), is detected by the **hom-set cardinality** (`π₀`),
-not by a 1-cycle (`b₁`).  The reason is structural: `c∘Δ` and `Δ` are two
-*morphisms* `A → A²` that the hypergraph axiom *identifies*; there is no
-1-cycle for a 2-cell to fill, because the two sides are different 0-cells (not
-two paths to the same 0-cell).  The genuine `b₁` braid obstruction — the
-1-cycle that a 2-cell fills — is **Yang-Baxter** (the `σ₀σ₁σ₀` vs
-`σ₁σ₀σ₁` hexagon), exactly as work-26 found for the pure braid group, and
-re-verified here on BF-monos carrying the sibling structure.
-
-So the two crossings of work-28 are **homologically distinct**:
-
-* **Cocommutativity** (crossing (i), the self-crossing of the `Δ`-copies) — a
-  **`π₀`** feature: `|Hom(A, A²)| = ℤ` free, `1` under `c∘Δ = Δ`.
-* **Distributivity** (crossing (ii), the copy braided past the other factor) —
-  the **work-13-scale sequel**: its `σ₁ ↦ σ₀` lives at the copy-resolved tensor
-  layer, and its `b₁` signature requires the BF-polynomial (formal-sum) layer.
-
-And the braid `b₁` obstruction of the braided-Frobenius theory, full stop, is
-**Yang-Baxter** — the Frobenius copy introduces no new braid `b₁` cycle.
+The experiment establishes only facts about its constructed graph.  The
+fixed-arity Yang–Baxter hexagon is sound.  The claimed intrinsic split between
+"`π₀` laws" and "`b₁` laws" is withdrawn: `b₁` depends on which relations
+are attached, and unsafe arity maps make the BF vertices presentation-
+dependent.  A typed braided PROP is required before any homological
+classification of cocommutativity, Frobenius, counit, or distributivity.
 
 ---
 
@@ -290,87 +273,85 @@ And the braid `b₁` obstruction of the braided-Frobenius theory, full stop, is
    homology read them forward instead of as reverses.  The fix (write return
    legs as `(k3, m2, …)` so the lookup finds the stored `(m2, k3, …)` and
    applies coefficient `−1`) made every YB cell a genuine cycle, and the
-   convergence `b₁ = 0` at every radius (matching work-26) appeared.
+   reported `b₁ = 0` in the tested balls (matching work-26) appeared.
 
-4. **The `b₁`-vs-`π₀` classification.**  With the complex working, the
+4. **The historical stored-key grouping.**  In the constructed graph, the
    coassociativity bigon gave `b₁ 1→0` (a genuine cycle), while cocommutativity
    `c∘Δ` vs `Δ` refused to form a cycle at all — `c∘Δ` and `Δ` have *different*
    `bf_key`s, so they are different 0-cells, and there is no 1-cycle for a
-   cocommutativity 2-cell to fill.  This was the central discovery: work-28's
-   "crossing" is real, but it is a `π₀` (hom-set) feature, not a `b₁` cycle.
-   Enumerating `cᵏ∘Δ` for `k = 0..5` (keys `('1',), ('s',), ('s²',), …`, all
-   distinct) made the `ℤ`-vs-`1` hom-set collapse explicit.
+   cocommutativity 2-cell to fill.  This is a feature of the chosen graph,
+   not an intrinsic `π₀`-versus-`b₁` discovery.
+   Enumerating `cᵏ∘Δ` for `k = 0..5` gives distinct fixed-arity Garside
+   keys; that sequence remains valid data.
 
-5. **The honest sequel.**  Reading the eq. 30 distributivity crossing
-   (work-28's crossing (ii)) through the same lens located it precisely: the
-   `σ₁ ↦ σ₀` descent lives at the copy-resolved *tensor* layer (work-28's
-   `eq30_rhs_tensor`), where the LHS and RHS tensors have different arities (1
+5. **The corrective sequel.**  The eq. 30 word path uses work-28's unsafe
+   `σ₁ ↦ σ₀` routine at the copy-resolved *tensor* layer
+   (`eq30_rhs_tensor`), where the LHS and RHS tensors have different arities (1
    strand vs 2) and so are not even comparable as same-arity BF-monos.
    Measuring its `b₁` requires the BF-*polynomial* (formal-sum) layer where
    `m_+` collapses the arity difference and distributivity becomes a same-arity
    crossing-introducing rewrite — the oriented `Rewrite` machinery of
    work-13–24 lifted to BF-polynomials.  That is the work-13-scale sequel,
-   characterized here, not attempted.
+   characterized here, not attempted.  It must begin with typed semantics.
 
 ### Why this is the *tractable core* of the named sequel
 
-work-28 honestly scoped its sequel as "work-13-scale."  This log delivers the
-part that is both genuine and tractable in one step — the Cayley-Squier complex
-on the BF generators, with the `b₁` measurement and the `b₁`/`π₀` classification
-— and characterizes the part that is genuinely large (the BF-polynomial
-distributivity term-rewriting Squier complex) as the next follow-up.  The
-deliverable is the **classification theorem** (every BF relation located as
-`b₁` or `π₀`) and the **refinement of work-28's prediction** (cocommutativity
-is `π₀`, not `b₁`), not the eq. 30 `b₁` number.
+work-28 honestly scoped its sequel as "work-13-scale."  This historical
+computation produced a finite labeled complex and its `b₁` matrices.  It also
+exposed a useful question for a future typed model.  A valid BF-polynomial
+term-rewriting Squier complex remains future work.  The former classification
+theorem is withdrawn; the finite matrices are reproducible data.
 
 ---
 
 ## 5. Verified results
 
-### 5.1 exp44 — the eight parts (all PASS)
+### 5.1 exp44 — historical finite-graph checks (all PASS)
+
+The labels below are corrected descriptions of the reproducible outputs;
+they are not claims about an intrinsic braided PROP.
 
 ```
-[1] the classification: b₁ cycle vs π₀ quotient
-    b₁ cycles   : coassociativity, counit, Yang-Baxter, far-commute, R-II
-    π₀ quotients: cocommutativity, special, Frobenius, distributivity
+[1] stored-key grouping in the historical graph
+    cycle rows     : coassociativity, counit, Yang-Baxter, far-commute, R-II
+    separated rows : cocommutativity, special, Frobenius, distributivity
 
-[2] (A) COASSOCIATIVITY is a genuine b₁ cycle
+[2] (A) selected coassociativity paths form a cycle in this graph
     comonoid {A, A², A³} with Δ:  V=3 E=3 cycle_rank=1
     WITHOUT coassoc 2-cell: b₁=1   WITH: b₁=0   (1 cell)
 
-[3] (A′) the COUNIT law is a genuine b₁ cycle
+[3] (A′) selected counit paths form cycles in this graph
     comonoid with Δ, ε:  V=3 E=4 cycle_rank=2
     WITHOUT counit 2-cells: b₁=2   WITH: b₁=0   (3 cells)
 
-[4] (B) YANG-BAXTER — the braid b₁ obstruction, re-verified in BF
+[4] (B) YANG-BAXTER — fixed-arity braid cycle
     seed A³ (three Δ-siblings), B₃ ball of crossings:
        radius   V    E   with YB   no YB
             2   17   32        0       0
             3   47  104        0       6
             4  115  272        0      22
-    with YB+R-II: b₁=0 at every radius (braid relations cohere)
+    with YB+R-II: b₁=0 in the tested finite balls
     with R-II only (YB withheld): b₁>0 growing (the YB hexagon unfilled)
 
-[5] (C) COCOMMUTATIVITY is a π₀ feature, NOT b₁
+[5] (C) COCOMMUTATIVITY examples have different stored keys
     Δ(a)   bf_key braid = ('1',)
     c∘Δ(a) bf_key braid = ('s',)    (DIFFERENT -> quotient)
     cᵏ∘Δ (k=0..5) keys: [('1',),('s',),('s²',),('s³',),('s⁴',),('s⁵',)]
-    |Hom(A, A²)| = ℤ (free braided comonoid)  ->  1 (hypergraph quotient)
+    fixed-arity family cᵏ∘Δ has distinct keys; quotient would identify them
 
-[6] (D) FROBENIUS / SPECIAL laws — π₀ quotients, trivial braid
+[6] (D) selected FROBENIUS / SPECIAL paths have separated keys
     special    m_×∘Δ=((aa,),ε)  ≠  id=((a,),ε)         (word quotient)
     Frobenius  Δ∘m_×=((ab,ab),ε) ≠ (a,ab)=((a,ab),ε)  (word quotient, ε braid)
 
 [7] (E) DISTRIBUTIVITY (eq. 30) — the characterized sequel
     stage-1 tensor (B₄): ((a,b,a,c), σ₁)   Garside ('1','s1')
-    RHS tensor  (B₂):    ((ab,ac), σ₀)      Garside ('s',)   (descended)
+    RHS tuple   (B₂):    ((ab,ac), σ₀)      Garside ('s',)   (unsafe word output)
     LHS tensor:          ((ab+c,), ε)        (single strand, no crossing)
-    descent σ₁(B₄) → σ₀(B₂):  (('1','s1'), ('s',))   observable: True
+    selected word path σ₁(B₄) → σ₀(B₂):  (('1','s1'), ('s',))
 
-[8] SYNTHESIS — the precise homological picture
-    the ONLY braid b₁ obstruction is Yang-Baxter (work-26).
-    Cocommutativity is a braid π₀ feature.  Frobenius/special carry trivial
-    braid.  Distributivity's braid b₁ is the characterized sequel.
+[8] SYNTHESIS — finite-graph picture only
+    fixed-arity Yang-Baxter supplies the sound braid cycle.
+    all arity-changing classifications require typed reimplementation.
 ```
 
 ### 5.2 The Yang-Baxter convergence (Part B), in detail
@@ -383,129 +364,102 @@ BF Cayley-Squier complex on A³ = ((a,a,a), ε, {0,1,2}), generators σ_0, σ_1:
       3       47     104      b₁ = 0              b₁ =  6
       4      115     272      b₁ = 0              b₁ = 22
 
-=> with the Yang-Baxter 2-cells attached, b₁ = 0 at every radius (the braid
-   relations cohere — finite derivation type of B₃ within each braid-fiber).
+=> with the enumerated Yang-Baxter 2-cells attached, b₁ = 0 in these tested
+   finite balls.
    With YB withheld, b₁ grows with radius: the YB hexagon σ₀σ₁σ₀(σ₁σ₀σ₁)⁻¹
-   is an unfilled 1-cycle.  This is work-26's finding, re-verified on BF-monos
-   carrying the Δ-sibling structure: the Frobenius copy adds vertices (the
-   sibling-decorated braids) but NO new braid b₁ cycle.
+   is an unfilled 1-cycle.  The fixed-arity braid calculation is sound; the
+   sibling-decorated extension is only a historical graph diagnostic.
 ```
 
-### 5.3 The two crossings, homologically distinguished
+### 5.3 Historical stored-key comparison
 
 ```
 (i) cocommutativity  c∘Δ(a) = ((a,a),σ₀)  ≠  Δ(a) = ((a,a),ε)
-    different bf_key  =>  QUOTIENT (π₀)
-    |Hom(A, A²)| = ℤ (B₂) free  ->  1 under c∘Δ = Δ
-    detected by: π₀ (hom-set cardinality)            [NOT b₁]
+    different stored bf_key in this graph
+    fixed-arity cᵏ∘Δ keys are distinct
 
 (ii) distributivity  eq. 30 RHS tensor (ab,ac) carries σ₀;  LHS single strand ε
-     different arity + bf_key  =>  the tensor-layer sequel
-     detected by: (characterized) b₁ at the BF-polynomial layer
-                  [requires m_+; the work-13-scale sequel]
+     unsafe word-map output; not a descent or invariant
 
-braid b₁ obstruction:  Yang-Baxter (the hexagon), work-26 — re-verified in BF
+sound fixed-arity fact: Yang-Baxter paths form the braid hexagon
 ```
 
 ---
 
 ## 6. Headline findings
 
-1. **The braided-Frobenius Cayley-Squier 2-complex is built and measured**
-   (Part A/B).  Extending work-26's pure-braid complex to BF-monos with the
+1. **A historical BF-tuple labeled complex is built and measured**
+   (Part A/B).  Extending work-26's pure-braid data structure with the
    `Δ, ε, m_×, σ` generators (labeled multiedges), the four 2-cell families
    (coassoc, counit, YB, farcomm, R-II) are attached and `b₁` computed over
    GF(2)/GF(3).  Coassociativity `b₁ 1→0`; counit `b₁ 2→0`; Yang-Baxter
-   `b₁ > 0 → 0` at every radius.
+   `b₁ > 0 → 0` in the tested finite balls.
 
-2. **Every BF relation is classified as `b₁` (cycle) or `π₀` (quotient)**
-   (Part C).  The diagnostic — does the relation's two sides evaluate to the
-   same `bf_key`? — cleanly separates the cycle-filling 2-cells (coassoc,
-   counit, YB, farcomm, R-II) from the quotient identifications (cocommutativity,
-   special, Frobenius, distributivity).  This is the precise homological
-   bookkeeping the BF theory has been missing.
+2. **The selected paths are grouped by stored-key equality** (Part C).
+   This separates rows inside the constructed graph, but it is not an
+   intrinsic `b₁`/`π₀` classification.
 
-3. **Cocommutativity is `π₀`, not `b₁` — refining work-28** (Part C).  work-28's
-   headline cocommutativity crossing (the `σ₀` self-crossing of the `Δ`-copies)
-   is detected by the **hom-set cardinality** `|Hom(A, A²)| = ℤ → 1`, not by a
-   `b₁` cycle.  work-28's loose "`b₁ > 0` at the morphism layer" is sharpened
-   to: the cocommutativity obstruction is `π₀`; the braid `b₁` obstruction is
-   Yang-Baxter.
+3. **The cocommutativity examples have different stored keys** (Part C).
+   The fixed-arity family `cᵏ∘Δ` has distinct Garside keys.  Calling this an
+   intrinsic hom-set or `π₀` classification is withdrawn.
 
-4. **Yang-Baxter is the sole braid `b₁` obstruction, re-verified in BF** (Part
-   B).  On the `B₃` ball of crossings on `A³` (three `Δ`-siblings), `b₁ = 0` at
-   every radius with YB+R-II and `b₁ > 0` (growing) with YB withheld — work-26's
-   finding, now on BF-monos.  The Frobenius copy introduces **no new braid `b₁`
-   cycle**: the braid `b₁` content is unchanged by the richer BF structure.
+4. **Yang-Baxter supplies the sound fixed-arity braid cycle** (Part B).
+   The displayed finite-ball numbers reproduce.  The stronger claim that it
+   is the sole obstruction of a braided-Frobenius theory is not established.
 
-5. **Distributivity (eq. 30) is the characterized work-13-scale sequel** (Part
-   E).  The `σ₁ ↦ σ₀` crossing lives at the copy-resolved tensor layer
-   (different arity LHS vs RHS); measuring its `b₁` requires the BF-polynomial
-   (formal-sum) layer where `m_+` lives and distributivity is a same-arity
-   crossing-introducing rewrite.  The substrate (`bfrob.py` + `bfsquier.py`) is
-   in place; the oriented `Rewrite` machinery of work-13–24 lifted to
-   BF-polynomials is the named follow-up.
+5. **Typed semantics is the corrective sequel** (Part E).  The historical
+   `σ₁ ↦ σ₀` output cannot serve as substrate.  Multiplication, counit,
+   and distributivity must remain typed nodes before a Squier complex or
+   homology invariant is defined.
 
 ---
 
-## 7. The synthesis — the homological picture of the braided-Frobenius theory
+## 7. Corrected synthesis
 
 | question | answer (this log) |
 |---|---|
-| Does the BF Squier complex confirm work-28's `b₁ > 0` for cocommutativity? | **NO** — cocommutativity is `π₀` (hom-set `ℤ`→`1`), not `b₁` (Part C) |
-| Which BF relations are genuine `b₁` cycles? | coassociativity, counit, Yang-Baxter, far-commute, R-II (Part A/B) |
-| Which BF relations are `π₀` quotients? | cocommutativity, special, Frobenius, distributivity (Part C) |
-| Where does the braid `b₁` obstruction live? | **Yang-Baxter only** (work-26, re-verified in BF) |
-| Does the Frobenius copy add braid `b₁` cycles? | **NO** — `b₁` unchanged by the sibling structure (Part B) |
-| What is the braid content of Frobenius/special? | trivial (`ε` both sides) — purely algebraic (Part D, work-28 Part D) |
-| What is distributivity's homological signature? | the characterized sequel — `σ₁↦σ₀` at the tensor layer; `b₁` needs BF-polynomials |
+| What is sound? | fixed-arity braid equality and the Yang–Baxter finite-ball calculation |
+| What remains reproducible? | all listed vertices, edges, matrices, and stored-key comparisons |
+| What is not invariant? | any BF key/classification reached through generatorwise arity change |
+| Can `b₁` intrinsically label a law? | **NO** — it depends on the chosen cells/relations |
+| What is required next? | a typed braided-PROP syntax |
 
-The braided-Frobenius theory has **exactly one braid `b₁` obstruction —
-Yang-Baxter** — and **one braid `π₀` obstruction — cocommutativity**.  The
-remaining relations (coassociativity, counit: algebraic `b₁`; special,
-Frobenius: algebraic `π₀`) carry **trivial braid**.  This is the precise
-content of "where the crossings are" at the homological level, and it refines
-work-28's two-crossing picture: the two crossings are not merely *killed by
-different coherences* (work-28 Part C) — they are **detected by different
-homological invariants** (`π₀` for cocommutativity, `b₁` for the Yang-Baxter
-braid coherence, and the characterized-tensor-layer `b₁` for distributivity).
+The old "exactly one `b₁` and one `π₀` obstruction" conclusion is withdrawn.
+The finite graph remains useful as a regression fixture, not as a
+classification theorem for braided-Frobenius theory.
 
 ---
 
 ## 8. Honest scope — what this log is NOT
 
-This is the **fourth deliverable** of the braiding path.  It builds the BF
-Cayley-Squier complex, measures `b₁`, and classifies every BF relation.  The
-following are the **characterized remaining scope**:
+This is retained as the **historical fourth deliverable**.  It measures a
+presentation-dependent finite complex and does not classify BF relations.
 
-* **The BF-polynomial distributivity Squier complex (the eq. 30 `b₁`).**  The
-  eq. 30 crossing `σ₁ ↦ σ₀` lives at the copy-resolved tensor layer (different
+* **A typed BF-polynomial distributivity Squier complex.**  The historical
+  eq. 30 `σ₁ ↦ σ₀` output is not a descent (different
   arity LHS/RHS).  Measuring its `b₁` requires lifting to BF-*polynomials*
   (formal sums of BF-monos, with `m_+`), where distributivity becomes a
   same-arity crossing-introducing rewrite and its critical pairs (e.g.
   `(a+b)(c+d)`) form diamonds whose two paths carry different crossings.  This
   is the oriented `Rewrite` machinery of work-13–24 lifted to BF-polynomials —
-  the work-13-scale sequel.  The BF-monomial substrate (`bfrob.py`) and the
-  labeled-edge homology (`bfsquier.py`) are in place as its foundation.
+  the work-13-scale sequel.  `bfrob.py`'s arity maps cannot be its foundation.
 
 * **The hypergraph quotient as an oriented rewrite system.**  This log
-  *classifies* the cocommutativity quotient as a `π₀` feature but does not
+  displays selected cocommutativity keys but does not
   implement `c∘Δ = Δ` (and the special/Frobenius laws) as oriented rewrite
   rules with a confluence / Squier analysis on the quotient.  That is where the
   connected-diagram normal form of special commutative Frobenius categories
   would become a computed object.
 
-* **The ribbon / twist structure (§18.6).**  Reidemeister I fails
-  (`σ_i² ≠ id`, work-26 Part C.4); a twist `θ_A` is what would make framed
-  Reidemeister I hold.  Independent of the Squier-complex layer.
+* **The ribbon / twist structure (§18.6).**  Reidemeister I curls are outside
+  fixed-strand Artin words.  A tangle/ribbon layer adds twist/framing data;
+  `σ_i² ≠ id` instead distinguishes `B_n` from `S_n`.
 
 * **Skein resolutions (§17.5) and categorification (§25.9).**  A crossing as a
   formal sum of smoothings; a Khovanov-style `C(K)` with `χ = Φ`.
 
-* **The Lean formalization.**  The `b₁`-vs-`π₀` classification is now a precise
-  statement with a checked computational model; formalizing the labeled-edge
-  chain complex and the classification as a Mathlib theorem about presented
-  braided monoidal categories is a clean Lean target.
+* **The Lean formalization.**  Formalize typed generators and coherence first;
+  the withdrawn `b₁`/`π₀` classification is not a theorem target.
 
 Each is sized to one work log; none is started here.
 
@@ -521,9 +475,10 @@ python experiments/exp44_braided_frobenius_squier.py          # the experiment (
 
 Exits 0 with no errors/tracebacks.  All headline numbers reproduce: coassoc
 `b₁ 1→0`; counit `b₁ 2→0`; YB `b₁ = 0` at radii 2/3/4 with YB+R-II, `b₁ = 0/6/22`
-with YB withheld; cocommutativity `Δ` braid `('1',)` vs `c∘Δ` braid `('s',)`,
-hom-set `ℤ → 1`; special `(aa,)≠(a,)`; Frobenius `(ab,ab)≠(a,ab)`, trivial
-braid; distributivity descent `(('1','s1'),('s',))`.
+with YB withheld; cocommutativity `Δ` braid `('1',)` vs `c∘Δ` braid `('s',)`;
+special `(aa,)≠(a,)`; Frobenius `(ab,ab)≠(a,ab)`; and the historical
+eq. 30 word output `(('1','s1'),('s',))`.  The last arity-changing comparisons
+are presentation-dependent.
 
 The 43 prior experiments reproduce byte-for-byte (`apoly/bfrob.py`, `braid.py`,
 `bdist.py`, `braided.py`, `circuit.py`, `critical.py`, `squier.py` are
@@ -537,34 +492,25 @@ path's exploration-stage discipline.
 
 ## 10. The phase gate — the characterized follow-up
 
-With this log the braided-Frobenius Cayley-Squier 2-complex is **built** (Part
-A/B), every BF relation is **classified** as `b₁` or `π₀` (Part C), and
-work-28's "`b₁ > 0`" prediction is **refined** into the precise statement
-(cocommutativity is `π₀`; the braid `b₁` obstruction is Yang-Baxter).
+This log leaves a reproducible finite BF-tuple graph and matrix calculation.
+Work 39 withdraws its interpretation as a categorical Squier complex and its
+`b₁`/`π₀` classification theorem.
 
-* **What is done.**  The BF Cayley-Squier complex (`apoly/bfsquier.py`): 0-cells
-  = BF-monos, 1-cells = labeled generator edges (`σ, Δ, ε, m_×`), 2-cells =
-  coassoc/counit/YB/farcomm/R-II; the labeled-edge homology; the five focused
-  measurements; the `b₁`-vs-`π₀` classification theorem.
+* **What is reproducible.**  The historical BF graph, its labeled edges and
+  selected cells, and all reported matrix ranks.
 
-* **What is next (one work log each).**  (i) The **BF-polynomial distributivity
-  Squier complex** — the eq. 30 `b₁` measurement: lift to formal sums of
-  BF-monos (with `m_+`), make distributivity a same-arity crossing-introducing
-  rewrite, build the Squier complex on its critical pairs (`(a+b)(c+d)`), and
-  measure `b₁` at the copy-resolved layer (predicted `> 0`) vs the value layer
-  (work-19's `0`).  This is the work-13-scale lift, now with the substrate in
-  place.  (ii) The **hypergraph quotient as an oriented rewrite system** —
+* **What is withdrawn.**  Functorial arity change, invariant BF keys,
+  categorical descent, and the `b₁`-versus-`π₀` classification.
+
+* **What is next.**  (i) Define a typed braided PROP with multiplication and
+  counit retained as nodes; only then build its Squier complex.  (ii) The
+  **hypergraph quotient as an oriented rewrite system** —
   `c∘Δ = Δ`, the special law, the Frobenius law as rewrite rules, with the
   connected-diagram normal form as the computed confluence output.  (iii) The
   **ribbon/twist** (§18.6).  (iv) The **skein state-sum** (§17.5).  (v) The
-  **categorification `C(K)`** (§25.9).  (vi) The **Lean formalization** of the
-  labeled-edge chain complex and the `b₁`/`π₀` classification.
+  **categorification `C(K)`** (§25.9).  (vi) A **Lean formalization** of the
+  typed generators and coherence laws.
 
-The single highest-leverage next move is **(i) the BF-polynomial distributivity
-Squier complex**: it is where work-28's distributivity crossing (ii) — the one
-BF obstruction this log could only *characterize*, not measure — acquires its
-`b₁` number, closing the homological measurement of the eq. 30
-decategorification.  It is the direct sequel to both this log (the labeled-edge
-homology and the `b₁`/`π₀` framework, lifted to polynomials) and the
-work-13–24 Squier-complex arc (the oriented `Rewrite` machinery, lifted to
-BF-polynomials).
+The single highest-leverage corrective move is the typed braided-PROP model.
+The historical BF graph can remain a regression fixture, but it must not be
+lifted as semantic substrate.

@@ -1,61 +1,21 @@
-"""Categorification of the face polynomial Phi (theory §25.9).
+"""Presentation-level graded data with Euler characteristic ``Phi``.
 
-Theory-1.md §25.9 asks for a chain complex (or higher object) ``C(K)`` with
+Theory §25.9 asks for a chain complex ``C(K)`` with ``chi(C(K)) = Phi(K)``
+that is invariant, up to chain homotopy, under a specified family of arithmetic
+moves.  This module provides only the historical first half of that request.
 
-    chi(C(K)) = Phi(K),
+For every active boundary face it places one generator in homological degree
+equal to the number of ``-1`` labels and multidegree equal to the face
+monomial.  The direct sum over faces is ``CatPhi``.  Its differential is zero,
+and its multigraded Euler characteristic is exactly ``Phi``.
 
-invariant up to chain homotopy under a chosen complete family of arithmetic
-moves, and asks whether the resulting *homology* can distinguish complexes with
-equal polynomials but different rewrite / incidence / knot structure.  This
-module builds the first such object on the work-7 carrier and answers the
-distinguishing question positively.
-
-The construction — a multigraded face-resolution complex ``CatPhi(K)``.
-Recall (theory eq. before (1), eq. 3) that
-
-    Phi(K) = sum_{F in dK} prod_{v in F} ell(v) = sum_F face_value(F),
-
-a sum over boundary 2-faces of the product of vertex labels (with a 0-vertex
-killing the face and a -1-vertex flipping the sign).  Categorify each *vertex
-label* as a one-generator bigraded free abelian group:
-
-    ell = 0   ->  0                          (the face is killed)
-    ell = +1  ->  Z<g> in bidegree (h=0, q=0)      chi-factor +1
-    ell = -1  ->  Z<g> in bidegree (h=1, q=0)      chi-factor -1
-    ell = x_i ->  Z<g> in bidegree (h=0, q=e_i)    chi-factor x_i
-
-(h is the *homological* grading, q the *multigrading* by monomial exponent).
-Tensor over the vertices of a face and sum over faces:
-
-    CatFace(F) = tensor_{v in F} CatLabel(ell(v))      (one generator)
-    CatPhi(K)  = direct sum_{F in dK} CatFace(F)       (bigraded free module)
-
-Then ``CatPhi(K)`` is a chain complex with zero differential (concentrated in
-homological degree ``h = #{-1-vertices of F}``, multidegree ``q =`` the face
-monomial), and its multigraded Euler characteristic is *exactly*
-
-    chi(CatPhi(K)) = sum_F (-1)^{h(F)} X^{q(F)} = sum_F face_value(F) = Phi(K).
-
-So ``Phi`` is the Euler characteristic of a bigraded free module — it is
-*decategorified* by taking chi.  The *categorified* invariant is the multigraded
-Betti table
-
-    beta_{h, alpha}(K) = #{boundary faces F : #{-1 in F} = h,  monomial(F) = X^alpha},
-
-which refines ``Phi``: ``Phi = sum_{h,alpha} (-1)^h beta_{h,alpha} X^alpha``.
-Two carriers with equal ``Phi`` but different face decompositions have
-different Betti tables, so the categorification distinguishes them (§25.9,
-answered positively — see :func:`distinguishes_equal_phi`).
-
-Honest scope.  The differential here is zero — this is the *minimal*
-categorification (it lifts ``Phi`` from a polynomial to a bigraded module / chain
-complex, the strongest statement that is canonical from the carrier alone).  A
-nonzero Khovanov-style differential (from a chosen resolution structure on
-variable-vertices, or from carrier edge-incidence) is the natural refinement
-that would make the *homology* a finer still invariant; it does not change
-``chi = Phi`` (Euler characteristic is a chain-homotopy invariant) and is
-flagged as the next step.  Even with zero differential, the multigraded module
-already refines ``Phi`` and distinguishes equal-``Phi`` carriers.
+Audit-2 scope correction.  ``CatPhi`` depends on the chosen signed face
+presentation.  Inserting a positive and a negative copy of the same monomial
+preserves ``Phi`` but changes the zero-differential homology.  Thus the table is
+useful presentation data and an Euler-characteristic target; it is not a
+move-invariant categorification and does not answer the distinguishing part of
+§25.9.  Explicit chain maps and homotopies for a chosen generating move family
+are a separate obligation assigned to work 46.
 """
 
 from __future__ import annotations
@@ -171,12 +131,12 @@ def cat_face(face_verts: Sequence[int], labels: dict,
 
 @dataclass
 class CatPhi:
-    """The categorified face polynomial: a multigraded free abelian module.
+    """Presentation-level multigraded free abelian module for the face sum.
 
     Represented as a multiset (``Counter``) of bigrades ``(h, q)`` over the
     boundary faces; ``count`` is the rank of the free module in that bidegree.
-    With zero differential this is simultaneously the chain complex ``C(K)`` and
-    its homology, and ``chi = Phi``.
+    With zero differential it is simultaneously a chain complex and its
+    homology, and ``chi = Phi``.  No move invariance is asserted.
     """
     counts: Counter          # (h, q: tuple) -> int (rank)
     axis: dict               # variable-name -> axis index
@@ -238,8 +198,8 @@ def _monomial_from_q(q: tuple, cat: CatPhi) -> sp.Expr:
 def betti_table(cat: CatPhi) -> dict:
     """Multigraded Betti numbers ``beta_{h, alpha}`` as a nested dict.
 
-    ``{h: {monomial-string: rank}}``; this is the *categorified* invariant that
-    refines ``Phi`` (``Phi = sum (-1)^h beta X^alpha``)."""
+    ``{h: {monomial-string: rank}}``; this is presentation data whose
+    alternating sum is ``Phi = sum (-1)^h beta X^alpha``."""
     out: dict[int, dict[str, int]] = defaultdict(dict)
     for (h, q), rank in sorted(cat.counts.items()):
         mon = str(_monomial_from_q(q, cat))
@@ -259,10 +219,10 @@ def total_degree_specialization(cat: CatPhi) -> dict:
 
 
 def distinguishes_equal_phi(K1, K2) -> tuple[bool, bool, str]:
-    """Do ``K1``, ``K2`` have equal ``Phi`` but different categorifications?
+    """Do ``K1``, ``K2`` have equal ``Phi`` but different graded tables?
 
     Returns ``(phi_equal, cat_equal, report)``.  ``phi_equal and not cat_equal``
-    is the §25.9 distinguishing case: the categorification refines ``Phi``.
+    witnesses presentation dependence; it is not a move-invariant distinction.
     """
     from .morse import arithmetic_cocycle
     mu1 = arithmetic_cocycle(K1)

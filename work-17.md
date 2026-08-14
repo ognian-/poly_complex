@@ -2,6 +2,16 @@
 Squier complex on the confluent fragment (audit-1.md §4.3 / §7 step 7, the
 unification prong; work-16 §6 item (7g))
 
+> [!CAUTION]
+> **Audit-2 correction (stage 39, 2026-08-14).** The machine-checked theorem
+> here is the simplicial identity for `Simplex σ := List (Circuit σ)`: the
+> ambient full simplex on all circuit lists. It is not restricted to actual
+> rewrite edges, rewrite occurrences, critical branchings, or polygraphic
+> cells. Thus `∂²=0` is valid algebra, but it does not establish Squier
+> coherence, `π₁`, FDT, an Anick resolution, or contractibility of an
+> evaluation fiber. Historical references below to the “general Squier
+> complex” must be read as references to this ambient simplex only.
+
 Work-15 proved the **π₁** half: the Squier 2-complex ℱ(R) is a chain complex,
 `∂₁ ∘ ∂₂ = 0`, by the telescoping identity on closed walks (`Squier.lean`).
 Work-16 proved the **π₂** half: the Squier 3-skeleton ℱ₃(R) is a chain complex,

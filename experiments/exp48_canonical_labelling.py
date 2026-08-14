@@ -2,8 +2,9 @@
 (theory-1.md §25.2; the direct sequel to work-32 / exp47, executing the next
 logical scope).
 
-work-32 made the STRONG version of §25.2 constructive and resolved it LINEARLY
-within the exhaustive budget-6/8 regime (C = 5).  Its phase gate named the
+Audit-2 correction: work 32 measured a candidate bound inside a one-seed
+component; it did not resolve strong §25.2.  The canonical-labeling equivalence
+and performance results here remain valid.  Historically its phase gate named the
 single highest-leverage direct sequel unambiguously:
 
 > work-32 §12: "The single highest-leverage next move is (i) the FAST CANONICAL
@@ -31,7 +32,7 @@ Sections
   §A  confirm the bottleneck (perm counts + brute-force timing)
   §B  the nauty labeller — self-consistency (iso-invariance under relabeling)
   §C  EQUIVALENCE with the brute-force key (the rigorous correctness check)
-  §D  the speedup — per-node (Phi=10 fp) and end-to-end (budget 7/10)
+  §D  the speedup — per-node and a queue-exhausted seed component (budget 7/10)
   §E  the research payoff — C(Phi) measured in the previously-bottlenecked regime
   §F  honest scope — budget 8 is partially enumerated; growth characterization
 """
@@ -173,7 +174,7 @@ def main() -> None:
           f"OLD {1000*t_old:.1f} ms -> NEW {1000*t_new:.2f} ms "
           f"({t_old/t_new:.0f}x)")
     # end-to-end: reproduce work-32's "v7/t10 capped at 4000 in 24s" with the
-    # OLD key, then show the FAST key FULLY enumerates it (no cap hit).
+    # OLD key, then show the FAST key exhausts that seed's queue (no cap hit).
     t0 = time.perf_counter()
     g7_old = C.explore_ball_graph(seed, [0, 1], max_verts=7, max_tets=10,
                                   max_nodes=4000, verify_ball=False,
@@ -185,12 +186,12 @@ def main() -> None:
                               max_nodes=100000, verify_ball=False,
                               key_fn=C.canonical_key_fast)
     t_new_v7 = time.perf_counter() - t0
-    fully = (g7.num_nodes() < 100000)
+    fully = g7.search_exhausted and not g7.truncated
     check("OLD key: v7/t10 is CAPPED at the 4000-node frontier (work-32 §6)",
           capped, f"{g7_old.num_nodes()} nodes in {t_old_v7:.1f}s (cap hit)")
-    check("FAST key: v7/t10 is FULLY ENUMERATED (no cap)",
+    check("FAST key: v7/t10 seed component exhausts its queue (no cap)",
           fully, f"{g7.num_nodes()} nodes, {g7.num_edges()} edges in "
-          f"{t_new_v7:.1f}s — the previously-iso-bottlenecked frontier")
+          f"{t_new_v7:.1f}s; no ambient ball universe was enumerated")
 
     # ---- §E: the research payoff — C(Phi) at higher Phi ---------------
     section("§E  C(Phi) measured in the previously-bottlenecked regime")
@@ -205,7 +206,7 @@ def main() -> None:
           f"C={cb68['C']}, {cb68['n_fixed_points']} fps, "
           f"{cb68['n_pairs']} pairs, sizes {cb68['fixed_point_sizes']}, "
           f"max_Phi={cb68['max_phi']}")
-    # NEW: budget 7/10 (fully enumerated with the fast key)
+    # NEW: budget 7/10 (queue-exhausted for this seed with the fast key)
     cb7 = C.core_connection_bound(g7, key_fn=C.canonical_key_fast)
     check("NEW v7/t10: C measured at Phi <= 10 (previously iso-bottlenecked)",
           cb7["n_fixed_points"] > cb68["n_fixed_points"]
@@ -255,9 +256,9 @@ def main() -> None:
     # budget 8 exceeds the node budget even with the fast key (v8/t12 hit
     # 100k nodes in ~3 min in a probe); characterize, do not claim.
     print("  [INFO] budget v8/t12 exceeds 100k nodes even with the fast key")
-    print("         (a probe hit the 100k cap in ~3 min); exhaustive enum at")
+    print("         (a probe hit the 100k cap in ~3 min); queue exhaustion at")
     print("         budget 8 remains out of reach — the fast key moved the")
-    print("         exhaustive frontier from budget 6 to budget 7, not to 8.")
+    print("         queue-exhaustion frontier from budget 6 to budget 7, not to 8.")
     # the two data points so far: characterize the (slow) growth.
     print("  [INFO] C(Phi) data so far: (Phi<=8 -> 5), (Phi<=10 -> "
           f"{cb7['C']}).  Growth +{cb7['C']-5} per +2 Phi over the first step.")

@@ -2,6 +2,13 @@
 `b₁ = 0` generation theorem (`env-lean/EnvLean/Generation.lean` +
 `env-lean/EnvLean/BettiOne.lean`, work-23).
 
+Audit-2 correction (work 39).  Newman's lemma is valid only under its explicit
+well-foundedness and local-confluence hypotheses; finite paths and a selected
+critical-pair panel do not discharge them.  Moreover the historical oriented
+2-generator type admits every equal-boundary chain pair, so its ``b1=0`` is
+now exposed as ``b1_zero_tautological``, not a Squier/FDT theorem.  Runtime
+headings below retain historical names for reproducibility.
+
 Work-21 built the genuine Squier chain complex; work-22 carved out the
 oriented, sound subsystem `RewriteO σ` (excluding the `dist`/`collect` and
 `flatten` inverse pairs that make `Rewrite σ` non-terminating) and proved its

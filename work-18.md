@@ -3,6 +3,16 @@ chain complex: the explicit contracting homotopy `∂h + h∂ = id` and the
 exactness `ker ∂ = im ∂` (audit-1.md §4.3 / work-17 §6 item (7h), the
 contracting-homotopy / exactness prong)
 
+> [!CAUTION]
+> **Audit-2 correction (stage 39, 2026-08-14).** The cone contraction proved
+> here is correct only for the ambient full simplex on arbitrary lists of
+> circuits. Its cone operator freely prepends any circuit and need not remain
+> inside a rewrite-occurrence subcomplex. It therefore supplies no contraction
+> of a genuine Squier/evaluation fiber. All transfers below from ambient
+> acyclicity to `b₁=0`, FDT, an Anick resolution, or rewrite-complex
+> contractibility are retracted; those require an occurrence-typed polygraph
+> and a coherent contraction internal to it.
+
 Work-17 proved the **structural** half of the chain-complex condition — the
 general simplicial identity `∂² = 0` (the "easy" inclusion `im ∂ ⊆ ker ∂`) —
 for the augmented simplicial chain complex `CAll σ` of the circuit rewrite

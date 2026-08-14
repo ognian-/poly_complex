@@ -4,6 +4,15 @@ per-degree `LinearMap.ker = LinearMap.range` exactness of work-18/work-19 to
 the standard `HomologicalComplex.Acyclic` (audit-1.md §4.3 / work-19 §6 item
 (7i′), the Mathlib-plumbing capstone prong)
 
+> [!CAUTION]
+> **Audit-2 correction (stage 39, 2026-08-14).** The categorical `Acyclic`
+> term is a correct packaging of the ambient full-simplex resolution from
+> work-17--19. It is not an `Acyclic` proof for the actual rewrite polygraph:
+> its simplices are arbitrary circuit lists rather than typed rewrite paths.
+> Accordingly this result does not close the Squier/FDT caveat and has no
+> implication for simple connectivity or contractibility of evaluation
+> fibers. Those historical interpretations below are retracted.
+
 Work-17 proved the structural `∂² = 0`; work-18 promoted it to the per-degree
 exactness `ker ∂_{n+1} = im ∂_{n+2}` (every positive-degree cycle is a
 boundary, via the explicit contracting homotopy `h := prependV v₀`); work-19

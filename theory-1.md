@@ -284,7 +284,31 @@ Thus algebraic equivalence can be checked without studying the geometry of the c
 
 ---
 
-### 2.3 Three different notions of equality
+### 2.3 Universal property among signed face-local valuations
+
+Let (A) be an abelian group.  Suppose an invariant (v) is additive under
+disjoint union of signed face occurrences, changes sign under orientation
+reversal, and the contribution of a positive face depends only on its exponent
+vector (alpha).  If that contribution is (w(alpha)), then
+
+[
+v(K)=\sum_F\varepsilon_Fw(\alpha_F)
+    =\sum_\alpha c_K(\alpha)w(\alpha).
+]
+
+Thus (v) factors uniquely through the signed signature
+(c_K\in\mathbb Z^{(\mathcal M)}).  This is a theorem about additive,
+sign-cancelling, face-local valuations only; incidence, gluing, ordering,
+topology, and path data lie outside its hypotheses.  If a move system is
+complete on every observed (\Phi)-fiber and an invariant is constant on every
+move edge, then on that observed image it also factors through (\Phi).  A
+candidate distinguishing equal-(\Phi) presentations must therefore violate
+invariance, completeness, or face locality rather than evade the
+factorization.
+
+---
+
+### 2.4 Three different notions of equality
 
 The intended coefficient ring must be specified.
 
@@ -534,6 +558,54 @@ for any closed (3)-complex (M), while the topology generally changes.
 If nonmanifold carriers are allowed, one can make a connected example by attaching a closed complex at a vertex. If carriers are restricted to (3)-balls, all carriers are already homotopy equivalent, so ordinary topology becomes completely unable to distinguish terms.
 
 Thus ordinary homotopy or homology is neither a sound nor a complete invariant of polynomial equality.
+
+---
+
+### 5.3 Exact carrier certificates and a finite-gauge separator
+
+For a finite pure tetrahedral (3)-complex, local manifold structure can be
+certified combinatorially rather than inferred from homology.  The implemented
+certificate constructs every link and requires
+
+* each vertex link to be a combinatorial (S^2) or (D^2);
+* each edge link to be a combinatorial (S^1) or an interval;
+* every triangle incidence to be one or two;
+* the boundary types to agree with whether the complex is closed.
+
+The surface tests use connectivity, edge incidence, all local graph links,
+Euler characteristic, and boundary components.  They certify the boundary of
+the (4)-simplex as closed and a tetrahedron as a manifold with boundary, while
+rejecting three tetrahedra sharing one face.
+
+Local links plus integral homology still do not recognize (S^3).  Sage's
+(16)-vertex, (90)-tetrahedron Poincare homology sphere and the boundary of the
+(4)-simplex both have
+
+[
+H_0=H_3=\mathbb Z,\qquad H_1=H_2=0,
+]
+
+with all vertex links (S^2) and all edge links (S^1).  Their fundamental
+groups have orders (120) and (1), respectively.  Exhaustive substitution of
+the actual Sage relators into (A_5) gives
+
+[
+|\operatorname{Hom}(\pi_1\Sigma,A_5)|=121,
+\qquad
+|\operatorname{Hom}(1,A_5)|=1.
+]
+
+Thus the connected trivial-cocycle finite-gauge invariant
+
+[
+Z_{A_5,1}(M)=\frac{|\operatorname{Hom}(\pi_1M,A_5)|}{60}
+]
+
+takes values (121/60) and (1/60) and separates this homology-sphere pair.
+This is a detector, not an arbitrary (3)-sphere or (3)-ball recognition
+algorithm.  Independently supplied (1\leftrightarrow4) and
+(2\leftrightarrow3) histories can also be replayed as construction
+certificates, but no search for such a history is claimed.
 
 ---
 
@@ -1049,6 +1121,93 @@ When auxiliary labels are restricted to a finite set, this is a finite search. I
 
 ---
 
+### 9.3 Edgewise soundness, quotient soundness, and semantic debt
+
+These are three different notions and must not be conflated.  For an oriented
+move edge (e:K\to L), put
+
+[
+D(e)=\Phi(K)-\Phi(L).
+]
+
+* The edge is **edgewise sound** when (D(e)=0) in the declared coefficient
+  ring.
+* It is **quotient-sound modulo (I)** when (D(e)\in I), checked by an exact
+  normal form for the specified ideal.
+* A path may instead incur **semantic debt**.  If its edge defects are
+  (D_1,\ldots,D_r), its debt profile is
+  [
+  h_j=\sum_{i=1}^jD_i.
+  ]
+  It is balanced when (h_r=0), even if some (D_i\neq0).
+
+The identity
+
+[
+\sum_i D_i=\Phi(K)-\Phi(L)
+]
+
+is a telescope.  Thus equal endpoint values make every connecting path
+balanced, but do not make its individual moves valid arithmetic rules.  The
+three cases are represented explicitly in `apoly/semantics.py`; later
+minimax-debt constructions use the whole profile rather than erasing it.
+
+On any move graph this defect is the exact (1)-cochain (d\Phi): its integral
+around every graph cycle is zero.  Given a norm on polynomials, the semantic
+debt height of a path is the maximum norm of its partial sums.  For the
+hexagon with labels ([1,a,b,1,1,1]), the two equal-signature triangulations
+(T_0,T_9) have no zero-defect flip path, while exact bottleneck search gives
+minimax debt height (2).  All six pentagonal and three commuting-square faces
+have telescoping boundary sum zero.  Exactness is not a higher-coherence
+theorem: it gives scalar cycle cancellation, not a filler cell.
+
+---
+
+### 9.4 Defect quotients
+
+For a specified finite scalar rule family (\mathcal R) in a parameter ring
+(P), let
+
+[
+I_{\mathcal R}=\langle D_r:r\in\mathcal R\rangle,
+\qquad
+A_{\mathcal R}=P/I_{\mathcal R}.
+\tag{18a}
+]
+
+Every supplied rule is quotient-sound in (A_{\mathcal R}), and the residue
+class ([\Phi(K)]) is the universal scalar value relative to precisely those
+relations: any specialization annihilating all (D_r) factors through the
+quotient.  This construction does not make the original rules sound in (P),
+nor does it assert geometric completeness or higher coherence.
+
+For a field (k), the (k)-points of
+(\operatorname{Spec}(A_{\mathcal R}\otimes k)) are exactly the scalar
+parameter specializations annihilating the supplied defects.  Local rings,
+tangent spaces, and obstruction orders describe infinitesimal behavior only
+when they are actually computed; Section 12.1 supplies one such complete
+local-Artin calculation, while defect syzygies and free resolutions remain
+open.
+
+For the complete 14-vertex hexagon flip graph with labels
+([1,a,b,1,1,1]), its 21 oriented edges yield six distinct nonzero defects in
+(\mathbb Q[a,b]).  Exact Groebner reduction gives
+
+[
+I_{\mathcal R}=\langle a-1,b-1\rangle,
+\qquad
+[\Phi(T)]=4\quad\text{for every one of the 14 triangulations}.
+\tag{18b}
+]
+
+This is a classification of the scalar quotient for that selected finite
+graph.  It is not a rule-scheme ideal for other polygons or contexts, and no
+syzygy or free-resolution classification of its defects has been supplied.
+The richer nonreduced pentagon quotient, its local Artin rings, and its
+ideal-valued state sums are treated separately in Section 12.1.
+
+---
+
 ## 10. Why ordinary subdivision usually fails
 
 ### 10.1 Stellar subdivision of a polygon
@@ -1158,6 +1317,40 @@ Valid examples include:
 
 ---
 
+### 10.4 All-degree oriented stellar weights
+
+There is a complete answer for a different enrichment: a strictly alternating
+polynomial weight (m(a,b,c)) on an oriented triangle satisfying
+
+[
+m(a,b,c)=m(v,a,b)+m(v,b,c)+m(v,c,a).
+]
+
+Setting (v=0) gives (m=\delta g) with (g(x,y)=m(0,x,y)); conversely every
+strictly alternating edge polynomial (g) satisfies the stellar identity after
+the six new-vertex terms cancel.  In total degree at most (D), a basis is
+
+[
+m_{p,q}(a,b,c)=
+\det\begin{pmatrix}1&1&1\\a^p&b^p&c^p\\a^q&b^q&c^q\end{pmatrix},
+\qquad p>q\geq1,\quad p+q\leq D,
+]
+
+and
+
+[
+\dim S_{\leq D}=\left\lfloor\frac{(D-1)^2}{4}\right\rfloor.
+]
+
+No division is used, so the theorem holds in every characteristic when
+strict diagonal vanishing is included in “alternating.”  In characteristic
+two the sign of orientation reversal is invisible, although the diagonal
+condition remains essential.  Since every such (m) is a coboundary, its sum
+on every closed oriented simplicial boundary is zero by cochain Stokes.  The
+degree-three Vandermonde is merely the first basis vector (m_{2,1}).
+
+---
+
 ## 11. Three robust ways to make subdivision compatible
 
 ### 11.1 Semantic macrofaces
@@ -1227,6 +1420,28 @@ Because every polynomial has a monomial-pyramid realization, every subdivision d
 
 ---
 
+### 11.4 First tensorial boundary escape
+
+The face-only scalar no-go does not apply to a boundary state space with
+nontrivial multiplication and coproduct.  For
+(A=k[x]/(x^2-\alpha x-\beta)), the unique nondegenerate normalized-special
+rank-two Frobenius counit is the regular trace:
+
+[
+\epsilon(1)=2,\qquad \epsilon(x)=\alpha,
+\qquad \alpha^2+4\beta\neq0.
+]
+
+The inverse Frobenius pairing defines the adjoint coproduct; unit,
+associativity, both counit equations, coassociativity, both Frobenius
+identities, and (\mu\Delta=\operatorname{id}) then hold.  In characteristic
+two this reads (\epsilon(1)=0) and (\alpha\neq0).  This is a rigorous
+tensorial escape from independent face scalars, but no observable map from
+(\Phi) to this state space and no Turaev--Viro boundary condition is presently
+implied.
+
+---
+
 ## 12. Pachner moves and topological state sums
 
 Pachner moves relate triangulations of the same PL manifold. In dimension (3), the elementary interior moves are the (1\leftrightarrow4) and (2\leftrightarrow3) moves. Pachner’s theorem concerns the PL topology of triangulations, not arbitrary label-dependent arithmetic evaluations. ([ScienceDirect][1])
@@ -1247,7 +1462,202 @@ that solve the Pachner equations.}
 }
 ]
 
-The present face polynomial would then appear as a boundary specialization or decategorified sector of a genuinely topological state sum.
+The present face polynomial could appear as a boundary specialization or
+decategorified sector only after an explicit boundary observable, state, and
+verified pairing have been constructed.  None is implied merely by solving
+the bulk Pachner equations.
+
+The computations currently available have a narrower scope.  For binary edge
+labels, a geometric-(S_4)-constant scalar tetrahedron weight and an unweighted
+internal-label sum give a zero-dimensional but **nonreduced** pentagon scheme:
+its scheme length is (113), while its reduced support consists of (20)
+rational points.  This is not the moduli problem of spherical or fusion
+categories: branching, quantum dimensions, units, bubbles, pivotal data,
+gauge, and the (1\leftrightarrow4) normalization must also be supplied.  In
+particular, a raw fixed-gauge (F)-table is not automatically a spherical
+(6j)-symbol.  The convention-correct tetrahedral action has order (24) and is
+the geometric action of vertex permutations on the six edges; the historical
+order-(12) action and the resulting one-point "projection" claim are
+withdrawn.
+
+Separately, the ordered pentagon equations have been solved for the two fixed
+multiplicity-free rules (X^2=1) and (X^2=1+X), in a stated unit normalization
+and multiplicity-free gauge.  They give the two pointed cocycles and the
+Fibonacci/Yang--Lee associator roots.  On the nonpointed branch, writing
+
+[
+F^{XXX}_X=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+]
+
+the remaining basis change acts by
+((b,c)\mapsto(rb,r^{-1}c)) and fixes (a,d,bc).  The equations give
+
+[
+d=-a,\qquad bc=a,\qquad e_0=1,\qquad a^2+a-1=0,
+]
+
+so the gauge-invariant quotient is
+(\mathbb C[a]/(a^2+a-1)).  The slice (b=c) has four coordinate points, with
+its residual (\mathbb Z/2) identifying them into the two Fibonacci and
+Yang--Lee gauge orbits.  This agrees with the two declared fixed rules; it
+does not itself exclude all rules (X^2=1+nX) or supply rigid, pivotal,
+spherical, braided, or ribbon structure.
+
+### 12.1 Scheme-theoretic pentagon and ideal state sums
+
+Let
+
+[
+A=\mathbb Q[c_0,\ldots,c_{10}]/I_{\mathrm{pent}}
+]
+
+be the restricted binary, unweighted pentagon algebra above.  Its length is
+(113), while its reduced quotient has length (20).  The complete local Artin
+types, grouped by local Hilbert function, are
+
+[
+\begin{array}{c|ccccc}
+H& (1,11,20,9,1)&(1,7,6,1)&(1,3,1)&(1,1)&(1)\\
+\text{number of support points}&1&2&5&4&8.
+\end{array}
+]
+
+Their lengths sum to (42+2\cdot15+5\cdot5+4\cdot2+8=113).
+After centering at a support point, every primary component is a
+square-free-face basis with the squares of its degree-one generators killed.
+Thus its tangent cone, nilpotency index, socle and complete multiplication
+law are read from one finite simplicial face set.
+
+The nilpotents contain information invisible at every reduced point.  For the
+one-tetrahedron boundary amplitude (W=c_1), the class
+
+[
+\xi=W^2-\frac12W
+]
+
+has nonzero normal form (c_9c_{10}-c_1/2) in (A), satisfies (\xi^2=0), and
+evaluates to zero at all twenty reduced support points.  Hence reduced point
+evaluation is not faithful on the ideal-valued theory.
+
+The normalized (1\leftrightarrow4) equations must be imposed without dividing
+by a possibly zero boundary amplitude.  If (Z_1(b)) and (Z_4(b)) denote the
+one- and four-tetrahedron contractions for a boundary coloring
+(b\in\{0,1\}^6), the exact polynomial cut is
+
+[
+K=I_{\mathrm{pent}}\mathbb Q[\nu]
+  +\langle\nu Z_1(b)-Z_4(b):b\in\{0,1\}^6\rangle.
+]
+
+The sixty-four equations reduce by tetrahedral symmetry to eleven, but the
+zero-amplitude equations remain part of the ideal.  The unsaturated cut has a
+zero-tensor line and a length-(42) embedded component at its origin.  After
+saturation by the irrelevant ideal ((c_0,\ldots,c_{10})), the nonzero cut is
+radical of length (15): three points have (\nu=1), twelve have (\nu=2), and
+the four other nonzero pentagon points fail the full cut.  In particular, the
+full normalized nonzero ansatz kills all the nilpotent directions detected by
+(\xi); their survival belongs to the pentagon-only ideal theory.
+
+The fifteen surviving coordinate points collapse further when classified by
+closed partition functions.  For a closed combinatorial 3-manifold (M), put
+(b_0=|\pi_0M|) and (h(M)=|H^1(M;\mathbb F_2)|).  Their induced functions are
+
+[
+1\quad(6\text{ points}),\qquad
+2^{b_0}\quad(1\text{ point}),\qquad
+2^{-b_0}h(M)\quad(4\text{ points}),\qquad
+h(M)\quad(4\text{ points}).
+]
+
+Thus local tensor coordinates substantially overcount the four invariants in
+this restricted full-Pachner cut.  These functions still do not constitute a
+classification of spherical fusion categories: branching, dimensions,
+bubbles, pivotal data and gauge are absent from this ansatz.
+
+### 12.2 A genuine rank-two spherical projection
+
+For the positive Fibonacci spherical datum, let the simples be (0,\tau), with
+
+[
+\tau^2=0+\tau,qquad d_0=1,qquad d_\tau=\varphi,qquad
+D^2=1+\varphi^2=\varphi+2.
+]
+
+Both objects are self-dual and the canonical positive Fibonacci pivotal
+structure is supplied as input (not reconstructed here from pivotal axioms).
+In the
+unit-normalized symmetric trivalent gauge, the nontrivial associator block is
+
+[
+F^{\tau\tau\tau}_{\tau}=
+\begin{pmatrix}
+\varphi^{-1}&\varphi^{-1/2}\\
+\varphi^{-1/2}&-\varphi^{-1}
+\end{pmatrix}.
+]
+
+With the project convention
+((a,b,c,d,e,f)=(g_{01},g_{12},g_{23},g_{03},g_{02},g_{13})), the spherical
+tetrahedral tensor is
+
+[
+\operatorname{Tet}(a,b,c,d,e,f)
+=\frac{(F^{abc}_d)_{ef}}{\sqrt{d_e d_f}}.
+]
+
+This relation is invertible on every admissible channel.  Unlike the raw
+fixed-gauge (F)-table, the resulting tensor is invariant under all (24)
+geometric tetrahedral transformations.  It satisfies the dimension-weighted
+(2\leftrightarrow3) identity on all (2^9) binary boundary labelings, the
+bubble relation
+
+[
+\sum_f d_f\operatorname{Tet}(e,f)\operatorname{Tet}(e',f)
+=\frac{\delta_{e,e'}}{d_e},
+]
+
+and the (D^{-2})-normalized (1\leftrightarrow4) identity on all (2^6)
+tetrahedron boundaries.  Forgetting the internal factor (d_x) breaks (40) of
+the (512) bipyramid equations.  Fibonacci therefore solves the enlarged
+spherical equations but is not a point of the restricted unweighted scheme
+of Section 12.1.
+
+The two pointed (\mathbb Z/2) theories require a different, branched
+description.  Their normalized cocycles are
+
+[
+\omega_\epsilon(a,b,c)=(-1)^{\epsilon abc},qquad \epsilon\in\{0,1\}.
+]
+
+They satisfy the normalized cocycle equation and the oriented
+(2\leftrightarrow3) and (1\leftrightarrow4) identities; reversing a
+tetrahedron uses the inverse weight.  The nontrivial cocycle is not required
+to be constant under unbranched geometric (S_4).  Normalized 2-cochain gauge
+does not change (\omega(1,1,1)), so the two signs give the two pointed
+cohomology classes.
+
+For a connected closed oriented 3-manifold, their induced partition
+functions are
+
+[
+Z_\epsilon(M)=\frac12\sum_{\alpha\in H^1(M;\mathbb F_2)}
+(-1)^{\epsilon\langle\alpha^3,[M]\rangle}.
+]
+
+The profiles agree on (S^3), (S^2\times S^1), (T^3), and an integral
+homology sphere, but (\mathbb{RP}^3) separates them: the values are (1) and
+(0).  This classifies the two pointed local data by an induced invariant, not
+by coordinates.
+
+The displayed Fibonacci value on (T^3) uses the standard external theorem
+that Fibonacci is modular and that its Drinfeld center is
+(\mathrm{Fib}\boxtimes\mathrm{Fib}^{\mathrm{rev}}); the braiding and center are
+not constructed in this stage.
+
+No observable (O_\ell), TV boundary vector, or verified pairing
+((\Phi(K)=\langle O_\ell,Z(M)\rangle)) has been constructed.  The spherical
+projection and Pachner identities do not supply that boundary map
+automatically.
 
 ---
 
@@ -1356,6 +1766,80 @@ If the rule system is sound and complete, the connected components are indexed b
 ]
 
 Polygraphs provide a formal setting in which generators, rewrite rules, critical branchings, identities among relations, and higher coherence cells are treated uniformly. ([arXiv][3])
+
+The current implementation establishes only selected layers of this program.
+Rule soundness and the cellular identities
+(\partial_1\partial_2=0) and (\partial_2\partial_3=0) do not by themselves
+prove termination, confluence, simple connectivity, or finite derivation
+type.  The formal (\pi_0) capstone is conditional on well-foundedness and
+local confluence.  Likewise, vanishing (H_1) over sampled fields does not imply
+(\pi_1=1), and equal cellular boundaries do not justify deleting one of two
+distinct (2)-cells unless an explicit (3)-cell relates them.  The historical
+redex-subset simplices are ambient incidence complexes, not an Anick
+resolution of the evaluation fiber.  Genuine occurrence-level polygraphic
+fibers and their critical branchings therefore remain a separate
+construction.
+
+There is a second, definition-level issue in the work-21/work-23 chain
+models.  Their formal (2)-generator stores two arbitrary (1)-chains with equal
+cellular boundary; it does not store ordered, composable paths or an
+occurrence-typed branching.  Hence any (1)-cycle (z) is admitted as the first
+chain against the zero chain at a constant endpoint.  The Lean declarations
+`universalCycleFiller` and `universalCycleFillerO` expose this directly.  Thus
+(`\operatorname{im}\partial_2=\ker\partial_1`) for those oversized generator types is true by
+construction and has no FDT or finite-homotopy-basis content.
+
+### 14.1 A genuine finite polygraphic fiber
+
+There is now one exact occurrence-level replacement for those ambient
+models.  Let (U_{4,3}) be the AC quotient of expressions over
+({x,0,1}) with constructors (\mathrm{ADD},\mathrm{MUL}), at most four leaves,
+and at most three constructor nodes.  Direct bidegree enumeration and an
+independent binary-grafting closure give the same (383) AC classes.  Exactly
+(50) evaluate to (x).
+
+For the four oriented zero, unit, absorbing-zero, and distributivity laws,
+the induced fiber contains (111) occurrence-typed internal edges.  They lie
+over only (81) endpoint pairs, so endpoint deduplication would erase (30)
+genuine occurrences.  A further (24) sound distributivity steps leave the
+declared bounds; they are recorded as exits and are not silently included in
+the finite theorem.
+
+Every unordered pair of internal outgoing occurrences is enumerated.  The
+(83) branchings consist of (77) overlapping joins and six disjoint commuting
+squares.  Each attached 2-cell stores two composable directed rewrite paths
+with the same endpoint; no cell is manufactured from an arbitrary cycle or
+deleted merely because another cell has the same cellular boundary.
+
+For the resulting finite 2-complex (X_x), two different maximal-tree
+presentations both Tietze-reduce to the trivial group, while Smith normal form
+gives
+
+[
+H_0(X_x;\mathbb Z)=\mathbb Z,\qquad
+H_1(X_x;\mathbb Z)=0,\qquad
+H_2(X_x;\mathbb Z)=\mathbb Z^{21}.
+]
+
+All (83) relative cell attachments satisfy their exact integral long
+sequences.  On the actual 82-cell subcomplex selected by a nontrivial sign
+character, ordinary ranks are ((1,1,21)) and the twisted rational dimensions
+are ((0,0,21)).  Thus the local-coefficient calculation is performed on a
+genuine intermediate complex, not on an ambient filler.
+
+The deterministic paths (\eta_c:c\to x) reach the unique internal normal
+object, and all (111) loops
+
+[
+e;\eta_{\mathrm{target}(e)};\eta_{\mathrm{source}(e)}^{-1}
+]
+
+are nullhomotopic in (X_x).  This is not a coherent contraction: no chosen
+2-morphisms or higher coherences are supplied, and the nonzero (H_2) already
+obstructs contractibility.  Nor does the finite calculation prove global AC
+critical-pair completeness, termination, confluence, or finite derivation
+type.  It instead fixes the exact object on which the reported invariants are
+valid.
 
 A central research question is therefore not merely whether two complexes have the same polynomial, but whether the kernel congruence
 
@@ -1513,6 +1997,45 @@ This suggests a second invariant alongside (\Phi):
 
 This is more relevant than the ordinary homology of the polyhedral carrier when the geometry of point-line dependence is part of the semantics.
 
+For the represented circuit matroid, the implemented computation now uses
+no-broken-circuit sets.  Its exact test cases are
+
+[
+U_{2,3}: (1,3,2),\qquad
+U_{2,4}: (1,4,3),\qquad
+A_3: (1,6,11,6).
+]
+
+Here the first Betti number of a simple central arrangement is the number of
+hyperplanes, not the number of circuits.  These vectors are finite exact
+matroid computations; coefficient-sensitive reciprocal-linear relations
+require the separate Orlik--Terao layer.
+
+For an exact represented circuit relation
+(\sum_{i\in C}\lambda_i a_i=0), that layer uses the coefficient-sensitive
+polynomial
+
+[
+D_\lambda=\sum_{i\in C}\lambda_i
+\prod_{j\in C\setminus\{i\}}x_j.
+]
+
+On the algebraic torus,
+(D_\lambda=(\prod_jx_j)\sum_i\lambda_i/x_i), so simultaneous circuit
+vanishing is equivalent to the reciprocal vector ((1/x_i)) lying in the row
+space of the representation matrix.  For the represented four-column example
+in work 40, the NBC initial complex has Hilbert series
+((1+2t)/(1-t)^2) and degree counts (1,4,7,10,13,16,19).  The equations and
+torus locus depend on the circuit coefficients; the NBC complex and Hilbert
+series depend only on the ordered underlying matroid supports.  Exact subset
+ranks identify that support matroid as (U_{2,4}), with
+
+[
+T_M(x,y)=x^2+2x+2y+y^2,
+\qquad
+\chi_M(q)=q^2-4q+3.
+]
+
 ---
 
 ### 15.5 Realization complexity
@@ -1559,6 +2082,53 @@ If the evaluation data vary in a local system, one can seek a monodromy represen
 ]
 
 Two complexes may therefore encode the same polynomial while having different realization-space topology or monodromy.
+
+---
+
+### 16.1 Colored braid action groupoids
+
+The exponent vector of a monomial fixes color multiplicities but not an order
+of its colored strands.  For a positive multiplicity vector
+(
+\alpha=(\alpha_c)_c
+) of total arity (n), let (O_\alpha) be the set of color words with that
+content.  The fixed-arity braid action gives the transitive action groupoid
+
+[
+O_\alpha // B_n.
+]
+
+For the block-ordered base word, the isotropy group is the inverse image of
+the Young subgroup.  Thus, with (P_n) the pure braid group,
+
+[
+B_\alpha=\pi^{-1}\!\left(\prod_c S_{\alpha_c}\right),
+\qquad
+1\longrightarrow P_n\longrightarrow B_\alpha
+\longrightarrow\prod_cS_{\alpha_c}\longrightarrow1.
+\tag{26a}
+]
+
+This classifies the stabilizer for every finite multiplicity vector: it is
+(B_n) in the monochromatic case, (P_n) when all colors are distinct, and the
+displayed intermediate preimage otherwise.  The proof uses adjacent
+transposition lifts in a fixed (B_n); no strand is deleted or merged.
+
+A signed face can consequently be refined from the scalar monomial
+to a colored-groupoid term
+
+[
+\epsilon_F[\beta_F]X^{\alpha_F}.
+]
+
+Coefficientwise forgetting of the braid arrow recovers (\Phi) exactly.  It
+is linear, and it is multiplicative for the separate external block tensor;
+it is not claimed to be multiplicative for internal groupoid composition.
+This refinement is genuinely finer: on the color word ((x,x,y)), the identity
+and the pure braid (\sigma_1^2) both forget to (x^2y), while their labeled pure
+linking vectors are respectively ((0,0,0)) and ((1,0,0)).  The separator is
+based and component-labeled; forgetting those labels requires the usual
+additional quotient.
 
 ---
 
@@ -1612,6 +2182,39 @@ R_{23}R_{12}R_{23}.
 Equation (28) is the Yang–Baxter equation.
 
 Reidemeister I requires a compatible twist or framing operator.
+
+Consequently, (\sigma_i^2\neq1) in the braid group distinguishes genuine
+braiding from its symmetric-group quotient; it is not a failure of
+Reidemeister I.  Braid words also have a fixed arity.  Deleting or merging a
+strand generator-by-generator does not in general define a homomorphism
+(B_n\to B_{n-1}); the Yang--Baxter relation already gives a counterexample.
+Arity-changing copy, merge, unit, and deletion operations must instead be
+typed nodes in a braided PROP/PROB, with braid naturality equations.
+
+#### Fixed-arity Alexander specialization
+
+One exact link specialization is already available without constructing a
+ribbon category.  For a fixed-arity braid (\beta\in B_n), (n\ge2), let
+(\overline B_{\mathrm{red}}(\beta)) be its reduced Burau matrix and set
+
+[
+\widehat\Delta_\beta(t)
+=
+\frac{1-t}{1-t^n}
+\det\!\left(I-\overline B_{\mathrm{red}}(\beta)\right).
+\tag{28a}
+]
+
+After normalization only by Laurent units (\pm t^k), exact computation gives
+the unknot from (\sigma_1\in B_2), the trefoil polynomial
+(t^2-t+1) from (\sigma_1^3), and the unknot from either
+(\sigma_1\sigma_2) or (\sigma_2\sigma_1) in (B_3).  Split braid closures
+remain zero.  Artin relations, conjugation, and five examples under each sign
+of Markov stabilization have been checked exactly.  This is a convention-fixed
+finite verification of the displayed specialization, not a classification of
+colored links.  Writhe supplies a useful negative control: it changes by
+(+1) or (-1) under the two Markov stabilizations and hence is not an unframed
+oriented-link invariant.
 
 ---
 
@@ -1724,6 +2327,58 @@ A proposed construction is:
 Khovanov’s construction is the main precedent: it assigns a bigraded cohomology theory to links whose graded Euler characteristic recovers the Jones polynomial and whose invariance is proved through Reidemeister moves. ([arXiv][10])
 
 An arithmetic version could distinguish complexes with the same (\Phi) but different resolution or factorization structures.
+
+A graded table with zero differential and Euler characteristic (\Phi) is only
+presentation data.  Opposite-sign generators can be introduced or cancelled
+without preserving its homology.  Calling such a table a move-invariant
+categorification requires explicit chain maps and homotopies for the chosen
+generating moves; those maps are an additional theorem, not a consequence of
+the Euler characteristic identity.
+
+### 17.7 The minimal coefficientwise cancellation complex
+
+One exact repair is available for the smallest explicitly named move family.
+For a monomial degree (q), let (P_q) and (N_q) count the even- and odd-parity
+generators of the historical table, and put (r_q=\min(P_q,N_q)).  Define
+
+[
+C_1(q)=\mathbb Z^{N_q}
+\xrightarrow{\operatorname{diag}(I_{r_q},0)}
+C_0(q)=\mathbb Z^{P_q}.
+]
+
+The direct sum over (q) has
+
+[
+\chi_q=P_q-N_q=[X^q]\Phi,
+]
+
+[
+H_0(q)=\mathbb Z^{\max(P_q-N_q,0)},
+\qquad
+H_1(q)=\mathbb Z^{\max(N_q-P_q,0)}.
+\tag{29a}
+]
+
+Adding one opposite-sign pair is literally stabilization by the contractible
+block (\mathbb Z\xrightarrow{1}\mathbb Z).  Integral inclusion (i),
+projection (p), and homotopy (h) satisfy
+
+[
+pi=\operatorname{id},
+\qquad
+dh+hd=\operatorname{id}-ip.
+]
+
+Degree-preserving basis reorderings are explicit chain isomorphisms obtained
+by conjugating each differential.  Consequently pair insertion/removal and
+such reorderings preserve the complex up to displayed chain homotopy.
+
+This minimal complex factors through the coefficients of (\Phi), so it cannot
+also distinguish equal-(\Phi) presentations.  It supplies no chain maps for
+arbitrary face rewrites, braids, or Pachner moves.  A geometric refinement
+would require an additional filtration or differential and a separately
+certified generating move relation.
 
 ---
 
@@ -1956,6 +2611,60 @@ This may be a better syntax for polynomial expressions:
 * (\otimes) represents multiplication;
 * distributivity is categorical coherence;
 * a separate copying structure handles repeated variables.
+
+### 18.8 An executed typed arithmetic fragment
+
+The required arity changes can be represented without projecting braid words
+between different groups.  Take the natural numbers as wire objects and use
+typed generators
+
+[
+\mu_+,\mu_\times:2\to1,
+\qquad
+\Delta:1\to2,
+\qquad
+\epsilon:1\to0,
+\qquad
+S:1\to1,
+\qquad
+c^{\pm1}:2\to2,
+\qquad
+\theta:1\to1.
+]
+
+Tensor adds arities and composition requires an exactly matching interface.
+Fixed-arity braid diagrams are compared by Garside normal form.  A separate
+cartesian evaluator lands in the polynomial-map target
+
+[
+\operatorname{Hom}(n,m)=\mathbb Z[x_0,\ldots,x_{n-1}]^m
+]
+
+and interprets the generators as addition, multiplication, copying, deletion,
+negation, exchange, and the identity twist.  Under this evaluator the
+implemented ring/copy equations hold, while the braid equations remain
+imposed in their fixed-arity quotient.
+
+There are no nullary (0\to1) constant generators in this syntax.  Hence its
+kernel quotient is only the generated nonunital polynomial image, not the
+whole Lawvere theory of unital commutative rings.  The displayed target is a
+known scalar semantics, not a universality or surjectivity theorem.
+
+For example, distributivity is the complete typed path
+
+[
+3\xrightarrow{\Delta\otimes1\otimes1}4
+\xrightarrow{1\otimes c\otimes1}4
+\xrightarrow{\mu_\times\otimes\mu_\times}2
+\xrightarrow{\mu_+}1,
+]
+
+equal in the cartesian quotient to
+(3\xrightarrow{1\otimes\mu_+}2\xrightarrow{\mu_\times}1).
+No generator is silently deleted during that comparison.  This establishes a
+type-safe signature and the declared semantic quotients; it does not establish
+a complete PROP word problem, special Frobenius or ribbon coherence, or a
+universal categorical characterization.
 
 ---
 
@@ -2193,6 +2902,32 @@ This gives a direct bridge from the polyhedral carrier to a second, algebraic po
 
 ---
 
+### 20.3 Signed-signature toric fibers
+
+Choose a finite list of oriented candidate faces and put their signed monomial
+signatures into the columns of an integer matrix (B_\ell).  Nonnegative
+integer presentations with a fixed signature (b) form the toric fiber
+
+[
+\{u\in\mathbb N^N:B_\ell u=b\}.
+]
+
+When every column has a single entry (+1) or (-1), the primitive conformal
+kernel moves are exactly support-two swaps: (e_i-e_j) between columns of the
+same sign and row, and (e_i+e_j) between opposite signs in one row.  These are
+the Graver basis up to sign.  A smaller Markov basis is obtained from spanning
+trees inside the signed row classes.
+
+For all positive triangles of the labeled hexagon ([1,a,b,1,1,1]),
+(B_\ell) has shape (4\times20), rank (4), and kernel rank (16).  The fiber of
+the signature (1,1,1,1) has (576) algebraic points, connected by a 16-move
+Markov basis, but only two points are actual polygon triangulations.  Their
+difference decomposes into four Graver swaps, and every proper intermediate
+is non-geometric.  Thus toric-fiber connectivity is an algebraic
+classification tool, not a realization theorem.
+
+---
+
 ## 21. Discrete Morse theory
 
 ### 21.1 Ordinary Morse reduction is not automatically semantic
@@ -2362,19 +3097,41 @@ A critical loop may signal:
 
 The different theories address different layers of the construction.
 
-| Layer                | Main object                     | Natural equivalence                        | What it detects                          |                            |                               |
-| -------------------- | ------------------------------- | ------------------------------------------ | ---------------------------------------- | -------------------------- | ----------------------------- |
-| Carrier topology     | Polyhedral space (              | K                                          | )                                        | Homotopy or PL equivalence | Holes, handles, manifold type |
-| Arithmetic semantics | Signed monomial signature (c_K) | Equality in (\mathbb Z[X])                 | Polynomial value                         |                            |                               |
-| Decorated topology   | ((\partial K,[\mu_K]))          | Homotopy preserving the cohomology class   | Topology plus arithmetic class           |                            |                               |
-| Incidence geometry   | Point-line realization          | Projective or oriented-matroid equivalence | Geometric dependencies                   |                            |                               |
-| Circuit syntax       | Operation graph                 | Semiring or ring rewrites                  | Factorization and variable reuse         |                            |                               |
-| Embedded wiring      | Knotted graph or tangle         | Ambient isotopy                            | Braiding and knotting                    |                            |                               |
-| Ribbon semantics     | Morphism in a ribbon category   | Categorical equality                       | Quantum or braided refinements           |                            |                               |
-| Tensor semantics     | Contracted tensor network       | Gauge and tensor identities                | Factorization and contraction complexity |                            |                               |
-| Rewrite homotopy     | Higher rewrite complex          | Paths and higher homotopies                | Proofs and coherence                     |                            |                               |
+| Layer | Main object | Natural equivalence | What it detects |
+|---|---|---|---|
+| Carrier topology | Polyhedral or simplicial space (K) | homotopy or PL equivalence | holes, manifold type, local links and (\pi_1) |
+| Arithmetic semantics | signed monomial signature (c_K) | equality in (\mathbb Z[X]) | the scalar polynomial value |
+| Defect algebra | rule ideal (I_{\mathcal R}) and quotient (A_{\mathcal R}) | equality modulo supplied defects | universal scalar specializations, components and infinitesimal structure when computed |
+| Toric semantics | signature matrix and nonnegative fiber | Markov/Graver connectivity | algebraic presentations of one signature and geometric-lift obstructions |
+| Decorated topology | ((\partial K,[\mu_K])) | homotopy preserving the cohomology class | topology together with the arithmetic class |
+| Incidence geometry | represented matroid and realization space | projective or oriented-matroid equivalence | dependencies, reciprocal equations and realization monodromy |
+| Circuit syntax | operation graph | semiring or ring rewrites | factorization and variable reuse |
+| Colored wiring | action groupoid (O_\alpha//B_n) | fixed-arity Garside equality | isotropy, pure linking and braid information lost by (\Phi) |
+| Typed scalar semantics | arity-typed diagrams and polynomial-map evaluator | declared braid and evaluator-kernel quotients | safe arity change and displayed ring/copy identities |
+| State-sum semantics | spherical tensors or branched cocycles | gauge plus Pachner identities | closed-manifold partition functions |
+| Rewrite homotopy | genuine polygraphic complex | paths, 2-cells and higher homotopies | proofs, nonabelian invariants and coherence obstructions |
+| Categorified semantics | chain or filtered complex | explicit chain homotopy for named moves | coefficient homology and, in future refinements, presentation geometry |
 
 The main lesson is that these equivalences should not be conflated.
+
+Across the algebraic rows there is a recurring classification passage
+
+[
+\boxed{
+\text{presentation}
+\longrightarrow
+\text{defect or toric ideal}
+\longrightarrow
+\text{quotient scheme or groupoid}
+\longrightarrow
+\text{local rings, syzygies, or induced invariants}.
+}
+]
+
+Each arrow requires its own evidence.  A computed support is not a local
+scheme, algebraic fiber connectivity is not geometric connectivity, and a
+coordinate gauge slice is not the quotient until its residual action is
+accounted for.
 
 In particular:
 
@@ -2514,6 +3271,14 @@ if and only if (K) and (L) are connected by those moves?
 
 The semantic equality problem is decidable by coefficient comparison, but it is not clear whether its geometric kernel admits a finite local presentation.
 
+There is now one exact algebraic benchmark.  For every signed-unit signature
+matrix, support-two swaps form the Graver basis and a spanning tree in each
+signed row gives a finite Markov basis.  In the selected hexagon fiber this
+connects all (576) nonnegative lattice points, while the two realizable
+triangulations are disconnected by the atomic moves.  Thus finite algebraic
+generation is solved for that matrix class; finite generation by moves that
+remain inside the geometric realization subspace is still open.
+
 ---
 
 ## 25.2 Ball-preserving completeness
@@ -2529,6 +3294,24 @@ Can every equality
 between (3)-ball complexes be realized by a sequence of local moves for which every intermediate carrier remains a (3)-ball?
 
 A stronger version asks whether the size of intermediate complexes can be bounded polynomially in the input sizes.
+
+The existing computation explores only the part of the guarded move graph
+reachable by a breadth-first search from one seed under fixed vertex and
+tetrahedron budgets.  Its stored connectedness is therefore true by
+construction; it is not an enumeration of all ball complexes within those
+budgets.  Independently constructed targets inside the component are useful
+positive witnesses, and the measured path sizes are finite data, not a
+completeness theorem or a polynomial bound.  Moreover, the carrier predicate
+used there is an incidence/homology screen: a punctured non-simply-connected
+homology sphere can pass it.  Link, fundamental-group, recognition, or
+certified-history evidence must be stated separately.
+
+Those evidence types are now separated in one exact panel: local links and
+the supplied inverse Pachner histories are certified, and the Poincare
+homology sphere is distinguished from the standard sphere by (\pi_1) and the
+(A_5) finite-gauge count.  This repairs the old predicate's diagnostic scope;
+it does not answer ball-preserving completeness or provide an independent
+global recognizer.
 
 ---
 
@@ -2548,6 +3331,16 @@ that are invariant under:
 * all (3)-dimensional Pachner moves.
 
 One approach is to solve the associated local polynomial or tensor equations. Another is to characterize the relevant categorical structures, perhaps as special cases of spherical or fusion-category state sums.
+
+Any classification must record whether it concerns a reduced support, a
+nonreduced scheme, a gauge quotient, or the invariant induced on closed
+manifolds.  Counting coordinate solutions alone does not classify the
+resulting topological invariants.  The current binary symmetric computation is
+the restricted length-(113) scheme with (20) support points described in
+Section 12.  The convention-fixed Fibonacci datum and the two branched
+(\mathbb Z/2) theories of Section 12.2 solve their own enlarged local axioms,
+but remain separate from that restricted scheme because no common gauge-moduli
+map or boundary pairing has been established.
 
 ---
 
@@ -2598,6 +3391,12 @@ If not, what additional incidence structures are needed?
 
 A related question is whether the (2)-faces of a secondary polytope generate all coherence relations among regular flip sequences relevant to the arithmetic evaluation.
 
+The selected hexagon makes the obstruction concrete: its equal-signature
+endpoint difference decomposes into four Graver swaps, but every proper
+intermediate vector fails the exact triangulation filter.  The needed new
+object is therefore a geometric lift gadget for an algebraic Markov move, not
+another proof of connectivity of the ambient toric fiber.
+
 ---
 
 ## 25.7 Realization-space monodromy
@@ -2630,6 +3429,14 @@ Which face-ordering conventions and crossing operators yield a coherent extensio
 
 Which ribbon categories have a decategorification equal to the original commutative (\Phi) while still distinguishing embedded or braided realizations?
 
+At the fixed-arity level, the colored action groupoid already gives such a
+strictly finer intermediate object: the identity and (\sigma_1^2) on
+((x,x,y)) both forget to (x^2y) and are separated by labeled pure linking.
+The typed diagram fragment also prevents the old generatorwise arity deletion
+error.  What remains open here is a noncommutative/ribbon semantic functor with
+balancing, duality and a complete set of coherence relations, not the basic
+colored stabilizer classification.
+
 ---
 
 ## 25.9 Categorification
@@ -2651,6 +3458,14 @@ Possible resolution directions include:
 * incidence circuit resolutions.
 
 Can the resulting homology distinguish complexes with equal polynomials but different rewrite, incidence, or knot structures?
+
+The coefficientwise cancellation complex of Section 17.7 answers the
+move-invariance prerequisite for pair insertion/removal and basis reordering,
+but also proves a limitation: its homology is determined by the absolute
+coefficients of (\Phi).  It therefore cannot distinguish equal-(\Phi)
+presentations.  The open categorification problem is now specifically to add
+filtered geometric data and certify chain equivalences for a richer, explicitly
+chosen move family.
 
 ---
 
@@ -2675,6 +3490,14 @@ Questions include:
 * Which critical loops represent missing coherence laws?
 * Which loops instead encode genuine braid or realization-space monodromy?
 
+For the complete finite grammar (U_{(4,3)}) and its (x)-fiber, these questions
+have one exact answer: the genuine (50)-object, (111)-edge, (83)-cell complex
+has trivial (\pi_1) and integral homology
+((\mathbb Z,0,\mathbb Z^{21})); every normal-section edge loop is
+nullhomotopic, but the nonzero (H_2) obstructs contractibility.  This finite
+theorem supplies neither unrestricted fiber connectivity nor finite
+derivation type, so the questions remain open globally.
+
 ---
 
 ## 25.11 Newton polytopes and tropical bounds
@@ -2698,6 +3521,12 @@ Potential directions include:
 ---
 
 ## 25.12 A universal categorical characterization
+
+The scalar target is no longer mysterious: typed diagrams have an exact
+evaluator into polynomial maps, and fixed-arity braids have a separate
+Garside quotient.  Because the present signature has no nullary constants,
+its polynomial semantic image is not even the whole Lawvere theory; neither
+semantic map proves a universal property for geometric arithmetic syntax.
 
 Find a category (\mathsf{UAPoly}) with the following universal property:
 
@@ -2732,6 +3561,31 @@ A concrete computational system could include:
 
 A formal proof assistant implementation could separate trusted algebraic verification from heuristic geometric search. This would make experimental discovery of new local rules mathematically reliable.
 
+---
+
+# 26. Theorem status and reproducibility discipline
+
+The mathematical object, its hypotheses, its quantifiers, and its evidence
+are part of every claim.  In particular, the following labels are not
+interchangeable:
+
+| label | meaning in this theory |
+|---|---|
+| proved | a derivation or checked formal proof covers the stated scope |
+| computed | an exact exhaustive computation covers a named finite object |
+| finite evidence | a bounded search or sample, with no universal conclusion |
+| conditional | the implication is proved but named hypotheses remain obligations |
+| screen | necessary tests that do not constitute recognition |
+| refuted or retracted | a deterministic counterexample or definition error invalidates the old wording |
+
+The live human-readable coverage map is `audit-2-coverage.md`.  The parallel
+machine-readable ledger is `theorem-ledger.json`; every record has a stable
+identifier, status, object, hypotheses, quantifiers, scope, evidence, and
+permitted wording.  `experiments/exp54_definition_ledger.py` validates that
+schema and freezes the minimal counterexamples behind the principal
+downgrades.  Later computations extend the ledger rather than silently
+promoting finite evidence to a theorem.
+
 [1]: https://www.sciencedirect.com/science/article/pii/S0195669813800807/pdf?md5=204dba04ef359a4be96f4c4b18159f2d&pid=1-s2.0-S0195669813800807-main.pdf "https://www.sciencedirect.com/science/article/pii/S0195669813800807/pdf?md5=204dba04ef359a4be96f4c4b18159f2d&pid=1-s2.0-S0195669813800807-main.pdf"
 [2]: https://www.pdmi.ras.ru/~olegviro/6j.pdf "https://www.pdmi.ras.ru/~olegviro/6j.pdf"
 [3]: https://arxiv.org/abs/0910.4538 "https://arxiv.org/abs/0910.4538"
@@ -2748,4 +3602,3 @@ A formal proof assistant implementation could separate trusted algebraic verific
 [14]: https://www.sciencedirect.com/science/article/pii/S0001870897916509/pdf?md5=9c1ef44df828757a17fed369dcfae815&pid=1-s2.0-S0001870897916509-main.pdf&utm_source=chatgpt.com "Morse Theory for Cell Complexes"
 [15]: https://webhomes.maths.ed.ac.uk/~v1ranick/papers/skoldberg.pdf "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/skoldberg.pdf"
 [16]: https://arxiv.org/pdf/1712.09495 "https://arxiv.org/pdf/1712.09495"
-

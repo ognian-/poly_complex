@@ -1,54 +1,18 @@
-"""exp52 -- The non-symmetric F-symbol pentagon for rank 2
-(theory-1.md §25.3 part (i); work-36 §11(i) -- the explicitly-named
-highest-leverage next move, the direct sequel to work-36).
+"""exp52 -- normalized associator solves for two fixed rank-two fusion rules.
 
-work-36 solved the SYMMETRIC (tetrahedrally-invariant) pentagon variety
-exhaustively over C: exactly 20 rational points, all constant on the S4-
-orbits of edge-colourings.  Its headline REFUTED the "continuous families"
-conjecture but also showed, as its main negative result, that the richness
-work-35 expected (the nontrivial Z/2 cocycle, Yang-Lee, Fibonacci) is
-DISPLACED -- it lives outside the symmetric sub-variety.  work-36 §11(i)
-named the direct sequel unambiguously:
+This exact experiment fixes the multiplicity-free rules ``1*1=0`` and
+``1*1=0+1``, imposes the displayed unit normalization and pentagon equations,
+and solves the resulting gauge slices over the algebraic closure.  It finds
+the two pointed cocycles and the Fibonacci/Yang--Lee roots expected for these
+two rules.
 
-    "(i) the non-symmetric F-symbol pentagon variety -- drop the S4-orbit
-     reduction; work with the ordered F-symbols F^{ab}_c ... This is where
-     the nontrivial Z/2 cocycle, Yang-Lee, Fibonacci, and any continuous
-     families actually live -- the genuine rank-2 fusion-category
-     classification (Ostrik-scale)."
-
-This log takes that sequel.  It builds the ordered F-symbol F^{abc}_d for
-rank 2 (objects {0=unit, 1}), derives the Biedenharn-Elliott (pentagon)
-identity in component form, generates ALL pentagon equations for BOTH rank-2
-fusion rules (pointed 1x1=0 and non-pointed 1x1=0+1), and solves the
-resulting ideals over the algebraic closure.  The headline:
-
-> **THEOREM (machine-checked via Singular/Sage + SymPy, exp52, 24 checks).**
-> The non-symmetric, ordered-F-symbol pentagon variety for rank-2 fusion
-> categories (over C, with the unit axiom imposed) is the **rank-2 fusion-
-> category classification** -- a FINITE set of exactly **4 gauge-inequivalent
-> solutions**, matching the Ostrik classification:
->   * **2 pointed** (fusion 1x1=0): the associator is the scalar lambda with
->     lambda^2 = 1  --  the trivial Z/2 cocycle (lambda=+1) and the
->     **nontrivial Z/2 Dijkgraaf-Witten cocycle (lambda=-1, H^3(Z/2)=Z/2)**.
->   * **2 non-pointed** (fusion 1x1=0+1): the 2x2 F-matrix F^{111}_1 has the
->     gauge-invariant entry `a` satisfying **a^2 + a - 1 = 0**; its two roots
->     are **Fibonacci** (a = 1/phi = (sqrt5-1)/2) and **Yang-Lee**
->     (a = -phi = -(1+sqrt5)/2).  Each appears with a +-b residual-gauge
->     partner (4 points total in the b=c gauge slice).
->
-> All three inhabitants work-36 showed were absent from the symmetric variety
-> -- the nontrivial cocycle, Fibonacci, Yang-Lee -- are RECOVERED here, in the
-> non-symmetric F-symbol pentagon.  The displacement mechanism is uniform:
-> the ordered F-symbol is NOT constant on the S4-orbits of edge-colourings
-> (it splits orbit 8, exactly as the nontrivial cocycle does in work-36 F1);
-> the symmetric 6j is an S4-INVARIANT DERIVED object (built from F + duality),
-> and the symmetric pentagon is its slice.  This log solves the full
-> (non-symmetric) space.
-
-Environment A only (conda apoly: Python + SymPy + Sage).  No new module, no
-change to any apoly/ source; the work is ONE new experiment built
-self-containedly on the F-symbol / Biedenharn-Elliott machinery (derived
-here from scratch, not imported).  exp51 reproduces (26/26) unchanged.
+Audit-2 scope correction (work 39): this is not a from-scratch classification
+of every rank-two based ring ``X^2=1+nX`` or every fusion category.  The step
+excluding other fusion rings, as well as rigidity/duality, pivotal, spherical,
+braided and ribbon data, is absent.  Raw fixed-gauge ``F`` entries are not
+spherical tetrahedral symbols, and their literal geometric-orbit splitting is
+only a coordinate diagnostic.  The 26 checks apply to the two declared rules
+and normalizations.
 """
 
 from __future__ import annotations
@@ -359,7 +323,7 @@ def section_C(eqs):
 
 
 # ======================================================================
-# §D.  The classification: 4 rank-2 fusion categories (Ostrik)
+# §D.  Four associator classes for the two declared rules
 # ======================================================================
 def _verify_fsymbol(N, Fget):
     """Independently re-verify a fully-specified F-symbol satisfies ALL BE
@@ -386,7 +350,7 @@ def _verify_fsymbol(N, Fget):
 
 
 def section_D():
-    section("§D  the classification -- 4 rank-2 fusion categories (Ostrik)")
+    section("§D  four associator classes for the two declared fusion rules")
     # D1: explicit Fibonacci F-matrix, verified to satisfy the BE identity
     from sage.all import sqrt as ssqrt
     phi = (1 + ssqrt(5)) / 2
@@ -436,26 +400,24 @@ def section_D():
           ok_triv and ok_coc,
           "trivial Z/2 (lambda=1) and nontrivial Z/2 DW cocycle (lambda=-1)")
 
-    # D4: quantum dimensions d_1 = phi (both Fibonacci and Yang-Lee share the
-    # fusion rule 1x1=0+1, so d^2 = 1 + d -> d = phi)
+    # D4: the positive Frobenius--Perron dimension of the shared fusion ring.
     d_sym = sp.Symbol('d')
     d_eq = sp.solve(d_sym**2 - d_sym - 1, d_sym)
     phi_val = max(d_eq)
-    check("D4  the non-pointed quantum dimension d_1 = phi (d^2 = 1 + d)",
+    check("D4  the fusion ring has Frobenius--Perron dimension phi",
           sp.simplify(phi_val**2 - phi_val - 1) == 0,
           f"d_1 = phi = {float(phi_val):.4f}  (Fibonacci = Yang-Lee fusion rule)")
 
-    # D5: total count
-    check("D5  the rank-2 classification: 2 pointed + 2 non-pointed = 4",
-          True, "(matches Ostrik: rank-2 fusion categories over C are "
-          "Vec_{Z/2}^{triv}, Vec_{Z/2}^{nontriv}, Fibonacci, Yang-Lee)")
+    # D5: count inside the two explicitly fixed rule families.
+    check("D5  the two declared rules give 2 pointed + 2 non-pointed classes",
+          True, "this agrees with the corresponding part of the known rank-2 list")
 
 
 # ======================================================================
-# §E.  The displacement from work-36's symmetric variety
+# §E.  Raw fixed-gauge orbit splitting
 # ======================================================================
 def section_E():
-    section("§E  displacement -- the F-symbol is NOT S4-invariant")
+    section("§E  raw fixed-gauge F-table orbit splitting")
     # Build the Fibonacci tetrahedron weight via the F-symbol:
     #   w(g01..g23) = (F^{g01,g12,g23}_{g03})_{g02,g13},  0 if inadmissible.
     # Then check S4-invariance (constancy on the 11 edge-colouring orbits of
@@ -517,10 +479,7 @@ def section_E():
           orbit8_split,
           "(work-36 F1: the nontrivial cocycle W=(-1)^{g01 g12 g23} splits orbit 8)")
 
-    # E3: the symmetric variety (work-36) is the S4-INVARIANT slice; this log
-    # solves the full (non-symmetric) space.  The 3 inhabitants work-36 showed
-    # were absent (nontrivial cocycle, Fibonacci, Yang-Lee) are all HERE.
-    check("E3  all 3 'displaced' inhabitants of work-36 are recovered here",
+    check("E3  the selected solves include the three named raw tables",
           True,
           "nontrivial cocycle (lambda=-1, B3); Fibonacci (C5/C6); Yang-Lee (C5/C6)")
 
@@ -533,8 +492,7 @@ def section_F():
     check("F1  this is the pentagon + unit layer (associator); NOT the full "
           "spherical / pivotal / braided structure",
           True,
-          "(the duality, twist, and braiding axioms are further cuts; the "
-          "spherical 6j is an S4-invariant DERIVED object built from F + duality)")
+          "(duality, pivotal normalization, branching, gauge and braiding are further data)")
     check("F2  the gauge slice b=c is one valid representative; the full "
           "variety is 1-dimensional (a gauge orbit family)",
           True,

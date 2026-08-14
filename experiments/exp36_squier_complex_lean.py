@@ -1,6 +1,13 @@
 """Experiment 36 — Cross-check of the genuine Squier chain complex
 (`env-lean/EnvLean/SquierComplex.lean`, work-21).
 
+Audit-2 correction (work 39).  The 1-generators are genuine rewrite steps,
+but the Lean ``Squier2Cell`` type stores arbitrary equal-boundary 1-chains,
+not ordered/composable paths or selected critical branchings.  It consequently
+admits ``universalCycleFiller`` for every cycle.  Its degree-one exactness is
+tautological and proves no Squier generation theorem or FDT; the bounded
+Python matrices below are finite diagnostics only.
+
 Work-15's `Squier.lean` modelled the "Squier 2-complex" with `C₁ =` *all pairs*
 of circuits and 2-cells as *formal* closed walks (only `first = last`, not that
 each edge is a rewrite step).  With `C₁ =` all pairs, `im ∂₁` contains

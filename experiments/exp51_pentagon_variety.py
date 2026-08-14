@@ -1,4 +1,4 @@
-"""exp51 -- The full C-valued pentagon variety (§25.3 part (i); the direct
+"""exp51 -- The binary unweighted geometric-S4 pentagon scheme (§25.3 part (i)).
 sequel to work-35 §B, executing the next logical scope named in work-35's
 phase gate §11(i)).
 
@@ -9,36 +9,34 @@ scope §D / phase-gate §11(i) named the open sequel:
 
     "(i) the full C-valued pentagon variety -- a Groebner description of the
      11-unknown / 74-equation system, characterizing the continuous families
-     and the further discrete solutions beyond 0/1 (= the rank-2 spherical-
-     fusion classification; the natural follow-up to the §3 exhaustive 0/1
-     layer)."
+     and the further discrete solutions beyond 0/1 in this restricted tensor
+     ansatz."
 
 This log takes that sequel.  The 74 distinct cubic pentagon equations of
 work-35 (in the 11 S4-orbit-values c0..c10 of {0,1}^6 edge-colourings of K4)
 define an ideal I in Q[c0..c10].  The headline splits cleanly and REFUTES the
 "continuous families" expectation of work-35 §6:
 
-> **THEOREM (machine-checked via Singular/Sage + SymPy, exp51, 22 checks).**
-> The C-valued, tetrahedrally-symmetric, rank-2 pentagon variety is
-> **0-dimensional** -- it is a FINITE set of **exactly 20 points, ALL rational
-> over Q (no irrational / no continuous-family points)**.  The 20 decompose as
+> **EXACT FINITE SCHEME COMPUTATION (Singular/Sage + SymPy).**
+> The binary-edge, unweighted-contraction, geometric-S4-constant pentagon
+> scheme is **0-dimensional and nonreduced**: its quotient has length 113 and
+> its reduced support consists of **exactly 20 rational points**.  The support decomposes as
 > **9 (the 0/1 layer of exp50) + 4 (the 1/2-family, a (Z/2)^2 coset around the
 > constant 1/2) + 7 (signed-integer {-1,0,1} points)**.  Under the **full-
-> Pachner cut** (2<->3 pentagon AND the 1<->4 normalized identity), **15 of
-> the 20** are full-Pachner invariants (the trivial Z/2 DW weight and the
-> whole 1/2-family among them); only the 5 "mixed-degenerate" points fail.
-> The **nontrivial Z/2 DW cocycle (H^3(Z/2)=Z/2) is NOT in the variety** --
-> its 6j-symbol W=(-1)^{g01 g12 g23} is NOT constant on S4-orbits (it splits
-> orbit 8), so the tetrahedral-symmetry assumption places it outside; the
-> variety's "signed flat-connection" point (support {0,5,8}, c5=-1) is a
-> different, symmetric object.
+> Pachner diagnostic**, **15 of the 20 reduced points** have a singleton
+> recorded `Z1/Z4_bare` ratio on cases with nonzero denominator (the trivial
+> Z/2 flat-connection weight and the whole 1/2-family among them).  This is a
+> candidate scalar-normalization test, not a general state-sum classification.
+> The raw ordered nontrivial Z/2 cocycle table
+> `W=(-1)^{g01 g12 g23}` is not constant on geometric S4-orbits (it splits
+> orbit 8), so it is not literally a point of this 11-coordinate ansatz.
 
-So the §25.3 bulk question, solved over C and under tetrahedral symmetry: the
-local weight systems extending the face-product and invariant under all
-Pachner moves form a FINITE set (15 full-Pachner solutions, not a continuum),
-all rational.  There are no Yang-Lee / Fibonacci-type points (those lack
-tetrahedral 6j-symmetry); the "richness" work-35 attributed to the bulk is,
-under tetrahedral symmetry, discrete even over C.
+This is not the general spherical-6j or fusion-category moduli problem: it has
+no quantum-dimension weighting, branching, pivotal normalization, bubble
+equations, or gauge quotient.  Absence from these 20 reduced support points is
+therefore not a categorical no-go statement.  Work 42 analyzes the full local
+scheme and normalized 1<->4 cut; work 43 is assigned to construct correctly normalized
+spherical and branched examples.
 
 Environment A only (conda apoly: Python + SymPy + Sage).  No new module, no
 change to any apoly/ source; the work is ONE new experiment built on
@@ -159,10 +157,10 @@ def check(label: str, cond: bool, detail: str = "") -> None:
 
 
 # ======================================================================
-# §A.  The ideal: dimension 0, 20 primary components, instant Groebner.
+# §A.  The ideal: dimension 0, nonreduced length 113, 20 support points.
 # ======================================================================
 def section_A(R, cs, I):
-    section("§A  the ideal -- dimension 0, 20 rational points, instant Groebner")
+    section("§A  the ideal -- dimension 0, length 113, nonreduced")
     eqs = I.gens()
     degs = {}
     for e in eqs:
@@ -172,7 +170,7 @@ def section_A(R, cs, I):
           len(eqs) == 74 and max(degs) == 3,
           f"#gens={len(eqs)}, by degree={degs}")
     dim = I.dimension()
-    check("A2  the variety is 0-DIMENSIONAL (no continuous families)",
+    check("A2  the restricted scheme is 0-dimensional",
           dim == 0, f"dim(I) = {dim}")
     t0 = time.time()
     G = I.groebner_basis()
@@ -183,27 +181,40 @@ def section_A(R, cs, I):
     t0 = time.time()
     dec = I.primary_decomposition()
     dt = time.time() - t0
-    # dimension-0 radical ideal -> each primary component is a maximal ideal = a point
-    all_max = all(J.dimension() == 0 for J in dec)
-    check("A4  primary decomposition = 20 maximal ideals (one per point)",
-          len(dec) == 20 and all_max,
-          f"#components={len(dec)}, all dim-0={all_max}, %.2fs" % dt)
+    all_dim0 = all(J.dimension() == 0 for J in dec)
+    check("A4  primary decomposition has 20 zero-dimensional components",
+          len(dec) == 20 and all_dim0,
+          f"#components={len(dec)}, all dim-0={all_dim0}, %.2fs" % dt)
+
+    # Audit-2 regression: zero-dimensional primary does NOT mean maximal.
+    # Twelve components are nonreduced thickenings of their support points.
+    rad = I.radical()
+    length_I = I.vector_space_dimension()
+    length_rad = rad.vector_space_dimension()
+    check("A5  the ideal is NONRADICAL: length 113 versus reduced length 20",
+          I != rad and length_I == 113 and length_rad == 20,
+          f"length(I)={length_I}, length(rad I)={length_rad}")
+    local_lengths = sorted(J.vector_space_dimension() for J in dec)
+    expected = sorted([42] + [15] * 2 + [5] * 5 + [2] * 4 + [1] * 8)
+    check("A6  local lengths are 42^1, 15^2, 5^5, 2^4, 1^8",
+          local_lengths == expected,
+          f"lengths={local_lengths}; reduced={local_lengths.count(1)}/20")
 
 
 # ======================================================================
-# §B.  Variety enumeration over QQbar: exactly 20 points, ALL rational.
+# §B.  Reduced-support enumeration over QQbar: 20 rational points.
 # ======================================================================
 def section_B(R, cs, I):
-    section("§B  variety over QQbar -- exactly 20 points, ALL rational")
+    section("§B  reduced support over QQbar -- 20 rational points")
     V = I.variety(ring=QQbar)
     pts = [tuple(QQ(pt[cs[i]]) for i in range(_NO)) for pt in V]  # all in QQ
-    check("B1  the variety has exactly 20 points over QQbar",
+    check("B1  the reduced support has exactly 20 points over QQbar",
           len(pts) == 20, f"#points={len(pts)}")
     # rationality: every coordinate lies in Q (no irrational algebraic points)
     all_rat = all(all(v in QQ for v in p) for p in pts)
-    check("B2  every point is rational over Q (NO irrational points)",
+    check("B2  every reduced-support coordinate is rational over Q",
           all_rat,
-          "=> no Yang-Lee / Fibonacci-type points (those lack tetrahedral symmetry)")
+          "a fact about this restricted coordinate ansatz only")
     # the 9 known 0/1 points of exp50 are among the 20
     n01 = sum(1 for p in pts if all(v == 0 or v == 1 for v in p))
     check("B3  the 9 exp50 0/1 points are a subset (the 0/1 layer is recovered)",
@@ -218,10 +229,10 @@ def section_B(R, cs, I):
 
 
 # ======================================================================
-# §C.  Classification: 9 (0/1) + 4 (1/2-family) + 7 (signed integer).
+# §C.  Coordinate partition: 9 binary + 4 half + 7 signed integral.
 # ======================================================================
 def section_C(pts):
-    section("§C  classification -- 9 (0/1) + 4 (1/2-family) + 7 (signed integer)")
+    section("§C  support partition -- 9 binary + 4 half + 7 signed integral")
     HALF = QQ(1) / QQ(2)
     b01, bhalf, bint = [], [], []
     for p in pts:
@@ -231,7 +242,7 @@ def section_C(pts):
             bhalf.append(p)
         elif all(v in ZZ for v in p):
             bint.append(p)
-    check("C1  the 20 points split as 9 + 4 + 7",
+    check("C1  the 20 support points split as 9 + 4 + 7",
           len(b01) == 9 and len(bhalf) == 4 and len(bint) == 7,
           f"0/1={len(b01)}, 1/2-family={len(bhalf)}, signed-int={len(bint)}")
 
@@ -240,14 +251,14 @@ def section_C(pts):
         return frozenset(i for i in range(_NO) if p[i] != 0)
     dw = (QQ(1), QQ(0), QQ(0), QQ(0), QQ(0), QQ(1), QQ(0), QQ(0), QQ(1),
           QQ(0), QQ(0))
-    check("C2  the trivial Z/2 DW weight (support {0,5,8}) is among the 20",
+    check("C2  the trivial Z/2 flat-connection tuple is in the support",
           dw in pts, f"DW = {list(dw)}")
 
     # the constant 1/2 weight is an ISOLATED point (not a family)
     const_half = tuple(HALF for _ in range(_NO))
     check("C3  the constant-1/2 weight is a variety point (isolated, dim-0)",
           const_half in pts,
-          "=> it is an isolated point, NOT a continuous family (refutes work-35 §6)")
+          "one of four isolated half-integral support points")
 
     # the 1/2-family: 4 points forming a (Z/2)^2 coset (sign-twists on
     # orbit-pairs {2,5} and {4,7})
@@ -313,7 +324,7 @@ def section_D(pts):
 
 
 # ======================================================================
-# §E.  The full-Pachner cut: 2<->3 pentagon AND 1<->4 normalized.
+# §E.  Scalar-ratio diagnostic for the recorded 1<->4 contractions.
 # ======================================================================
 def _ratio_set(pt):
     """The set of Z1/Z4^bare ratios over the 64 boundary labellings of the
@@ -339,34 +350,34 @@ def _ratio_set(pt):
 
 
 def section_E(pts):
-    section("§E  the full-Pachner cut -- 2<->3 pentagon AND 1<->4 normalized")
-    normalizable = []          # constant Z1/Z4 ratio (=> full Pachner with nu)
+    section("§E  scalar 1<->4 ratio diagnostic in the restricted ansatz")
+    normalizable = []          # singleton recorded Z1/Z4 ratio
     ratios_by_pt = []
     for p in pts:
         r = _ratio_set(p)
         ratios_by_pt.append(r)
         if len(r) == 1:
             normalizable.append((p, next(iter(r))))
-    check("E1  15 of the 20 pentagon solutions are full-Pachner-normalizable",
+    check("E1  15 support points have a singleton recorded Z1/Z4 ratio",
           len(normalizable) == 15,
-          f"normalizable={len(normalizable)} / 20 (constant Z1/Z4 ratio)")
+          f"singleton-ratio={len(normalizable)} / 20")
 
-    # the normalization constants nu = 1/ratio that appear
+    # Candidate scalar constants nu = 1/ratio that appear.
     nus = sorted({QQ(1) / r for _, r in normalizable})
-    check("E2  only two normalization constants appear: nu in {1, 2}",
+    check("E2  the candidate scalar values are nu in {1, 2}",
           set(nus) == {QQ(1), QQ(2)},
           f"nu-values = {nus}  (nu=1: monochromatic-degenerate; nu=2: DW/1/2-family)")
 
-    # the 5 NON-normalizable points (mixed-degenerate + zero)
+    # The five points without a singleton recorded ratio set.
     def support(p):
         return frozenset(i for i in range(_NO) if p[i] != 0)
     nonnorm = [p for p in pts if len(ratios_by_pt[pts.index(p)]) != 1]
     nonnorm_supports = sorted([sorted(support(p)) for p in nonnorm])
-    check("E3  the 5 non-Pachner points are the mixed-degenerate + zero",
+    check("E3  five points lack a singleton recorded ratio set",
           len(nonnorm) == 5,
           f"non-Pachner supports = {nonnorm_supports}")
 
-    # the trivial DW and the whole 1/2-family are full-Pachner (ratio 1/2)
+    # The trivial flat tuple and whole 1/2-family have recorded ratio 1/2.
     HALF = QQ(1) / QQ(2)
     dw = (QQ(1), QQ(0), QQ(0), QQ(0), QQ(0), QQ(1), QQ(0), QQ(0), QQ(1),
           QQ(0), QQ(0))
@@ -379,17 +390,16 @@ def section_E(pts):
                and all(len(ratios_by_pt[pts.index(p)]) == 1
                        and next(iter(ratios_by_pt[pts.index(p)])) == HALF
                        for p in half_family))
-    check("E4  the trivial DW weight and the entire 1/2-family are full-Pachner "
-          "(ratio 1/2 -> nu=2)",
+    check("E4  the trivial flat tuple and 1/2-family have recorded ratio 1/2",
           dw_ok and half_ok,
-          "DW ratio=1/2; 1/2-family ratios all 1/2")
+          "candidate nu=2 in this scalar diagnostic")
 
 
 # ======================================================================
-# §F.  The nontrivial Z/2 DW cocycle is NOT in the variety.
+# §F.  Raw ordered-cocycle orbit diagnostic.
 # ======================================================================
 def section_F():
-    section("§F  the nontrivial Z/2 DW cocycle is NOT tetrahedrally symmetric")
+    section("§F  raw ordered-cocycle orbit diagnostic")
     # The nontrivial H^3(Z/2,U(1))=Z/2 cocycle representative omega(a,b,c)=(-1)^{abc}.
     # The DW weight on the ORDERED tet [0,1,2,3] is W=omega(g01,g12,g23), which
     # depends on vertex ordering.  Test constancy on S4-orbits of the induced
@@ -406,12 +416,12 @@ def section_F():
         o = _OI[_canon(col)]
         orbit_W[o].add(omega(col[0], col[3], col[5]))   # g01, g12, g23
     symmetric = all(len(v) == 1 for v in orbit_W.values())
-    check("F1  the nontrivial cocycle W=(-1)^{g01 g12 g23} is NOT S4-invariant",
+    check("F1  the raw ordered table W=(-1)^{g01 g12 g23} splits orbit 8",
           not symmetric,
           f"orbit 8 takes W-values {sorted(orbit_W[8])} (split)")
-    check("F2  => the nontrivial Z/2 DW cocycle is OUTSIDE the symmetric variety",
+    check("F2  that raw table is not a literal point of the 11-coordinate ansatz",
           not symmetric,
-          "its 6j carries the vertex ordering; tetrahedral symmetry is lost")
+          "branching, gauge and spherical normalization are not tested")
 
     # The trivial cocycle omega=1 IS symmetric (weight = 1 on all flat = orbit
     # support {0,5,8}) -- confirming the trivial DW IS in the variety.
@@ -424,9 +434,9 @@ def section_F():
         orbit_W0[o].add(1)
     trivial_symmetric = all(len(v) == 1 for v in orbit_W0.values()) \
         and set(orbit_W0) == {0, 5, 8}
-    check("F3  the trivial cocycle (omega=1) IS symmetric -- support {0,5,8}",
+    check("F3  the trivial raw table is orbit-constant on support {0,5,8}",
           trivial_symmetric,
-          "=> trivial DW is the only pointed Z/2 theory in the symmetric variety")
+          "a literal support-coordinate statement only")
 
 
 # ======================================================================
@@ -434,21 +444,16 @@ def section_F():
 # ======================================================================
 def section_G():
     section("§G  honest scope -- what this log is NOT")
-    # G1: no irrational points => no non-pointed rank-2 categories under symmetry
-    check("G1  the variety has NO irrational points (verified in B2)",
+    check("G1  the reduced support has no irrational coordinates (B2)",
           True,
-          "=> Yang-Lee / Fibonacci (irrational 6j) are absent: they lack "
-          "tetrahedral 6j-symmetry; the non-tetrahedrally-symmetric variety is "
-          "the open sequel")
-    check("G2  this is the pentagon + Pachner layer; NOT the full fusion-category "
-          "axiom set",
+          "this is a statement about the restricted unweighted tensor ansatz, "
+          "not about normalized spherical 6j symbols")
+    check("G2  this is NOT the full fusion-category axiom/moduli problem",
           True,
-          "(unit / orthogonality F-symbol identities beyond pentagon+Pachner are "
-          "the next cut -- a separate log)")
-    check("G3  the nontrivial cocycle would require breaking tetrahedral symmetry "
-          "(a distinguished vertex ordering)",
+          "dimensions, branching, unit/bubble/pivotal equations and gauge are absent")
+    check("G3  the raw nontrivial cocycle representative is branching-dependent",
           True,
-          "=> the F-symbol (not assumed symmetric) variety is where it lives")
+          "its failure of raw orbit constancy is not a categorical exclusion")
 
 
 # ======================================================================
@@ -456,8 +461,8 @@ def section_G():
 # ======================================================================
 def main():
     print("=" * 72)
-    print("exp51 -- the full C-valued pentagon variety (§25.3 part (i))")
-    print("        the direct sequel to work-35 §B (the 0/1 layer)")
+    print("exp51 -- restricted binary unweighted geometric-S4 pentagon scheme")
+    print("        scheme structure + reduced-support diagnostics")
     print("=" * 72)
     R, cs, I = build_ideal()
     section_A(R, cs, I)

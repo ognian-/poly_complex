@@ -32,8 +32,9 @@ Substrate — the tetrahedral 3-ball.  The 3-dimensional Pachner moves are
 inherently *simplicial*: they operate on tetrahedra.  Every tetrahedron is a
 cone over its opposite triangular face, so a tetrahedral complex maps cleanly
 to / from the work-7 :class:`~apoly.cell.CellComplex` (each tet → one
-:class:`~apoly.cell.ConeCell`).  The carrier's PL-3-ball predicate, incidence,
-and homology therefore apply unchanged.  ``Phi`` on a tetrahedral ball is the
+:class:`~apoly.cell.ConeCell`).  The carrier's incidence and homology screens
+therefore apply unchanged; they are not PL-recognition predicates.  ``Phi``
+on a tetrahedral ball is the
 *simplicial* face polynomial
 
     Phi(B) = sum_{T in dB} prod_{v in T} ell(v)        (sum over boundary tris)
@@ -58,13 +59,12 @@ Full Pachner invariance (also the 1<->4 move) additionally requires the
 per-interior-vertex quantum-dimension normalization ``D^{-2} = |G|^{-1}``;
 without it the 1<->4 move of the bare sum is invariant only for the degenerate
 monochromatic weights (exp50 §C).  For ``Phi`` itself (the boundary
-specialization) the picture is starker: NO symmetric face-weight extending
-``m(F)=prod ell(v)`` is stellar-subdivision-invariant in characteristic != 3
--- the only stellar-invariant face-weights are alternating (the Vandermonde
-``prod_{i<j}(x_i-x_j)``); the nontrivial enrichments live at the BULK
-(tetrahedral-weight) layer, classified for the 0/1 alphabet as the 9
-pentagon solutions of exp50 §B (incl. the Z/2 Dijkgraaf-Witten
-flat-connection weight).
+specialization), exp50 proves only the total-degree-``<=3`` statement over
+characteristic zero: the kernel is the Vandermonde line and its symmetric
+part is zero.  Vandermonde is not the all-degree answer; work 41 constructs
+the full coboundary family.  At the bulk layer exp50 exhausts only the binary
+0/1, geometric-S4-constant, unweighted ansatz (9 points), not spherical or
+categorical moduli.
 """
 
 from __future__ import annotations
@@ -94,6 +94,7 @@ __all__ = [
     "interior_vertices",
     "interior_edges",
     "phi_tet",
+    "passes_homology_ball_screen",
     "is_ball",
     "ball_record",
     "boundary_label_multiset",
@@ -277,7 +278,7 @@ def to_cell_complex(B: TetBall):
 
     Each tetrahedron becomes one cone cell (apex = its smallest vertex, base =
     the opposite triangle); lateral triangles are materialised and deduped by
-    face identity, so incidence and the PL-3-ball predicate carry over.
+    face identity, so the incidence and homology screens carry over.
     """
     from .cell import CellComplex
     C = CellComplex(name=B.name)
@@ -379,14 +380,15 @@ def _group_is_zero(g) -> bool:
             return g == 0
 
 
-def is_ball(B: TetBall) -> bool:
-    """PL 3-ball predicate on the tetrahedral carrier.
+def passes_homology_ball_screen(B: TetBall) -> bool:
+    """Necessary incidence/homology screen for a tetrahedral PL 3-ball.
 
-    Holds iff the complex is a closed pseudomanifold with boundary (every
+    Checks that the complex is a pseudomanifold with boundary (every
     triangle in at most two tets; some boundary triangles), the boundary is a
-    closed orientable surface with the homology of ``S^2``, and the solid
-    carrier is contractible.  Independent of the work-7 cone-cell embedding
-    and cross-checked against :func:`apoly.cell.is_pl_3ball` in the experiment.
+    closed surface with the homology of ``S^2``, and the solid carrier is
+    acyclic.  It does not check links, ``pi_1``, or recognize a 3-ball.  A
+    punctured homology sphere can pass.  For objects produced by certified
+    Pachner histories, that history supplies the separate PL certificate.
     """
     fc = face_counts(B)
     if any(n > 2 for n in fc.values()):
@@ -410,12 +412,18 @@ def is_ball(B: TetBall) -> bool:
     return realized == {2: "Z"}         # boundary is S^2
 
 
+def is_ball(B: TetBall) -> bool:
+    """Compatibility alias for :func:`passes_homology_ball_screen`."""
+    return passes_homology_ball_screen(B)
+
+
 def ball_record(B: TetBall) -> dict:
-    """Snapshot of the carrier invariants: ball?, homology, Phi, cell counts."""
+    """Snapshot of homology-screen data, ``Phi``, and cell counts."""
     bt = boundary_triangles(B)
     return {
         "name": B.name,
-        "is_ball": is_ball(B),
+        "passes_homology_ball_screen": passes_homology_ball_screen(B),
+        "is_ball": is_ball(B),  # historical field name
         "H_solid": _homology_dict(_simplicial_complex_solid(B)),
         "H_boundary": _homology_dict(_simplicial_complex_boundary(B)),
         "phi": phi_tet(B),

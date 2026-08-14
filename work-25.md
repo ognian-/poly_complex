@@ -1,5 +1,15 @@
 # Work log — the phase-1 capstone: the π₀ theorem for the circuit system
 
+> **Audit-2 correction (work 39).**  The Lean capstone is conditional exactly
+> as its signature says: it assumes well-foundedness and local confluence.
+> Full termination with nested expansion, exhaustive critical branchings
+> modulo AC, and the Huet bridge are not proved.  Unique normal forms reachable
+> from a common ancestor do not imply one rewrite component per polynomial
+> evaluation fiber.  In addition, `BettiOne.S2O` is an unrestricted
+> equal-boundary chain-pair space, so its degree-one exactness is tautological
+> (`b1_zero_tautological`) rather than an FDT theorem.  Empirical success is
+> retained as finite evidence only.
+
 This log is the **phase-1 capstone** of the Squier-complex arc (work-13 → 24),
 executing the phase-gate plan from work-24 §6 and the strategic review that
 preceded it.  It assembles the machine-checked pieces into the **π₀ theorem**

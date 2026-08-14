@@ -2,6 +2,12 @@
 arithmetic layer meets the braid layer on genuinely crossing data
 (theory-1.md §18.4 eq. 30; the direct sequel to work-26 / exp41).
 
+Audit-2 correction (work 39).  This checks a selected fixed-arity
+braid-word/polynomial presentation.  It does not construct the free braided
+monoidal category or establish a universal categorical distributivity law;
+untyped copy/merge operations cannot support that conclusion.  The exact
+fixed-arity word equalities and the position-preserving rewrite tests remain.
+
 work-26 (exp41) realized the genuine braid group ``B_k`` at the monomial /
 braided-rig level and located the braid monodromy in ``π₀`` (the ``B_k`` deck
 on braid-fibers), with ``b₁ = 0`` within each braid-fiber once the
@@ -442,9 +448,9 @@ print("─" * 72)
 n_pass = sum(OK)
 n_tot = len(OK)
 print(f"\n  {n_pass}/{n_tot} checks passed.\n")
-print("  THEOREM (Stage V, braided distributivity coherence).  The arithmetic")
+print("  CHECKED PRESENTATION-LEVEL DISTRIBUTIVITY.  The arithmetic")
 print("  equation a·(b+c) = a·b + a·c (theory §18.4 eq. 30 LHS) holds as a")
-print("  BRAIDED-POLYNOMIAL IDENTITY in the free braided monoidal category")
+print("  BRAIDED-POLYNOMIAL IDENTITY in the chosen fixed-arity value presentation")
 print("  (Part A: right-, left-, and n-ary; 500/500 + 500/500 + 300/300).  The")
 print("  braid-fiber change work-26 measured for `dist` is a property of the")
 print("  reference implementation's arg-append relocation, NOT of distributivity;")
@@ -454,7 +460,7 @@ print("  distribution orders with NO braid relations required (Part C).  The ful
 print("  categorical c_{A,A} of eq. 30 is the genuine Artin generator σ_1 in B_4")
 print("  (the copy of a braided past b), hidden at the value level by the")
 print("  formal-sum decategorification; the copy Δ is not cocommutative in the")
-print("  free model (Part D).")
+print("  presentation model (Part D).  No free-category universal property is claimed.")
 print()
 print("  HONEST SCOPE.  This is the second deliverable of the braiding path.  It")
 print("  does NOT build the full braided-circuit Squier complex (the b₁ measurement")

@@ -2,6 +2,15 @@
 # and distributivity as a projective theorem
 # (audit-1.md §7 step 3 / theory-1.md §15, "Stage IV")
 
+> **Audit-2 correction (work 39).**  `beta1 = number of circuits` was not an
+> Orlik–Solomon Betti number.  The implementation now uses the
+> no-broken-circuit basis: three simple central rank-two lines have Betti
+> vector `(1,3,2)`, and four have `(1,4,3)`.  The four-line example is no
+> longer called the `A3` braid arrangement.  The actual six-hyperplane `A3`
+> braid arrangement has `(1,6,11,6)`.  All later circuit-count `beta1` claims
+> in this historical log are superseded; `exp24` and `exp54` preserve the
+> corrected regressions.
+
 This log takes the step the retrospective audit ranks as **highest publishability
 per the unanimous recommendation of work-2 through work-6** and had, until now,
 deferred at every single one of them: Stage IV, the point-incidence geometry of
@@ -56,9 +65,10 @@ The headline:
 >   diagonal flip is `abc − abd + acd − bcd`, **nonzero generically** — the
 >   §10 subdivision obstruction restated exactly in circuit language.
 >
-> * **§15.4 — an Orlik–Solomon-type second invariant.**  The OS algebra of the
->   `A₂` and `A₃` braid arrangements is built from the linear circuits of the
->   normal configuration (`β₁ = 1` and `β₁ = 4`); it records incidence
+> * **§15.4 — the Orlik–Solomon NBC Betti vector.**  The OS algebra is built
+>   from circuit boundaries and its Betti numbers from the no-broken-circuit
+>   basis.  The `A2` braid arrangement has `(b0,b1,b2)=(1,3,2)`; the actual
+>   `A3` arrangement (six rank-three hyperplanes) has `(1,6,11,6)`.  It records incidence
 >   *dependencies* where `Φ` records label *products* — the second invariant the
 >   theory pairs with `Φ`.
 
@@ -91,7 +101,7 @@ theory eq. 3 / 7) is already certified in `Certs.lean`.  Captured output:
 | §15.2 | bracket `[ijk]=det`, Grassmann–Plücker relations | `bracket`, `grassmann_plucker` |
 | §15.2, eq. 24 | incidence ideal `J_inc`; `Φ(K)−Φ(L) ∈ J_inc` | `incidence_constraint_add`, `incidence_equivalent` |
 | §15.3, eq. 25 | oriented-matroid circuits; arithmetic defect `D_C` | `circuits_affine`, `circuit_triangulations`, `arithmetic_defect` |
-| §15.4 | Orlik–Solomon-type second invariant | `orlik_solomon`, `circuits_linear` |
+| §15.4 | Orlik–Solomon NBC Betti vector | `orlik_solomon`, `circuits_linear` |
 
 The library imports as `import apoly`; the new API is re-exported from
 `apoly/__init__.py`.
@@ -257,14 +267,14 @@ sized to one log.
    `abc − abd + acd − bcd`, **nonzero generically** — the precise statement, in
    circuit language, of why "subdivision usually fails" (theory §10).
 
-9. **The Orlik–Solomon invariant (§15.4).**  Where `Φ` records products of scalar
+9. **The Orlik–Solomon invariant (§15.4, corrected by work 39).**  Where `Φ` records products of scalar
    labels, the OS algebra records *dependencies* among incidence constraints.  I
    build it from the **linear** circuits of a hyperplane arrangement's normal
    vectors (`circuits_linear`, as opposed to the affine circuits of §15.3): each
    circuit `S` contributes the OS generator `∂(e_S) = Σ_{i∈S} (−1)^j e_{S\i}`.
-   For the braid arrangements `A₂` (3 lines) and `A₃` (4 lines, rank 2) this
-   gives `β₁ = 1` and `β₁ = 4` — a second, label-independent invariant alongside
-   `Φ`.
+   The NBC subsets give the graded dimensions.  Three simple rank-two lines
+   have `(1,3,2)`, four simple rank-two lines have `(1,4,3)`, and the actual
+   `A3` braid arrangement (six rank-three hyperplanes) has `(1,6,11,6)`.
 
 10. **Comparison to the circuit normal form.**  The audit asks for the incidence
     proof-normal-form to be "compared against the circuit normal form of w3–w6".
@@ -372,17 +382,16 @@ incidence facts.
 * **5-point configuration (square + interior point):** 3 circuits — 2 collinear
   triples and 1 bistellar (size-4) circuit — distinguished by size.
 
-### 3.6 §F — an Orlik–Solomon-type second invariant (§15.4)
+### 3.6 §F — the Orlik–Solomon NBC Betti vector (§15.4)
 
-| arrangement | hyperplanes | circuits | `β₁` |
-|---|---|---|---|
-| `A₂` braid (3 lines) | 3 | 1 | 1 |
-| `A₃` braid (4 lines, rank 2) | 4 | 4 | 4 |
-| generic 4 lines (rank 2) | 4 | 4 | 4 |
+| arrangement | hyperplanes | circuits | OS Betti vector |
+|---|---:|---:|---|
+| `A2` braid | 3 | 1 | `(1,3,2)` |
+| four simple rank-two lines | 4 | 4 | `(1,4,3)` |
+| actual `A3` braid arrangement | 6 | 7 | `(1,6,11,6)` |
 
-`β₁` (the number of independent linear-circuit relations of the normals) is a
-second invariant alongside `Φ`: it sees incidence *dependencies*, independent of
-the scalar labels `Φ` multiplies.
+The full NBC Betti vector is a second invariant alongside `Phi`; `beta1` is
+not the circuit count.
 
 ### 3.7 §G — comparison to the circuit normal form (w3–w6)
 
@@ -427,7 +436,7 @@ Distributivity `a*(b+c) == a*b+a*c`, two normal forms for the same fiber:
    language of oriented-matroid circuits and bistellar flips.
 
 5. **A second invariant alongside `Φ` (§15.4).**  The Orlik–Solomon algebra
-   (`β₁` from the linear circuits of the normals) records incidence dependencies
+   (NBC Betti vector from the circuit matroid) records incidence dependencies
    where `Φ` records label products — the pairing the theory prescribes.
 
 6. **No Lean and no Julia were needed.**  The work is projective geometry plus

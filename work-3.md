@@ -1,5 +1,12 @@
 # Work log — Circuit critical-pair / confluence analysis (Stage III, §14 / Open Q 25.10)
 
+> **Audit-2 correction (work 39).**  This log's critical-pair list is a
+> hand-selected seed panel, not an exhaustive AC-unification result.  Random
+> testing cannot prove overlap completeness or termination.  Retain the
+> explicit joinability witnesses and soundness checks; retract the universal
+> confluence/FDT wording unless the work-44 stage supplies a mechanical
+> branching analysis.
+
 This file continues `work-2.md`, which built the circuit layer
 (`apoly/circuit.py`, exp13–exp14) and proved that `fully_expand` reaches a
 *canonical* expanded circuit — so every fiber `eval⁻¹(p)` is connected *as a

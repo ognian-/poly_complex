@@ -1,6 +1,12 @@
 """Experiment 27 — Stage V: the braided / skew refinement of the circuit fiber
 (theory-1.md §17, §25.7, §25.8; audit-1.md §7(5); work-11 §6).
 
+Audit-2 correction (work 39).  This is an exact quantum-plane and finite
+permutation-word calculation.  It does not establish universal
+contractibility of the commutative evaluation fiber, nor intrinsic fiber
+monodromy: the stored symmetric-word splitting is presentation data.  Later
+braid computations retain genuine fixed-arity Garside equality only.
+
 The commutative circuit fiber is, by work-3..6, **universal contractible**:
 for every polynomial ``p`` the circuit fiber ``eval^{-1}(p)`` is connected
 (π₀), simply connected (π₁ = 0), and contractible (π₂ = 0).  That story rests

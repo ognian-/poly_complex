@@ -1,5 +1,14 @@
 # Work log — the canonicalization layer (closing CP-1 modulo AC)
 
+> **Audit-2 correction (work 39).**  The explicit CP-1 `CanonRel` witness and
+> AC soundness theorem are retained.  They cover one named overlap, not a
+> mechanical enumeration of all occurrence-typed critical branchings modulo
+> AC, and therefore do not establish local confluence of the full system.
+> Moreover the downstream work-23 `S2O` accepts every equal-boundary formal
+> chain pair and fills every cycle tautologically; it cannot turn this witness
+> into an FDT theorem.  The work-44 stage is assigned to supply the actual
+> polygraphic cell type.
+
 This log executes the single highest-leverage move named in work-23 §6 item
 (7f-c): **the canonicalization layer** — the one piece standing between the
 oriented system `RewriteO σ` and local confluence.  Work-23 located the

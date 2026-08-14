@@ -2,6 +2,15 @@
 # (theory-1.md §25.2; audit-1.md §5 / §7; the direct sequel to work-32,
 # executing the next logical scope)
 
+> **Audit-2 correction (work 39).**  Fast canonical labeling is retained as a
+> correct isomorphism tool.  The resulting larger one-seed BFS is still
+> connected by construction; its constants and growth data are finite
+> measurements inside that component, not completeness bounds for all balls.
+> “Exhaustive frontier” below means that this seed's queue exhausted before the
+> node cap; it does not mean an ambient enumeration of all budgeted balls.
+> The repeated `exp46 25/25` totals below are historical at this log's
+> revision; the corrected work-39 regression has 27 checks.
+
 `work-32` made the STRONG version of §25.2 constructive and resolved it
 linearly within the exhaustive budget-6/8 regime (the core-connection constant
 `C = 5`).  Its phase gate named the single highest-leverage direct sequel

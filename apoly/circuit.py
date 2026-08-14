@@ -17,10 +17,12 @@ the commutative ring, §18.1).  ``COPY`` and ``DELETE`` are identities / sinks
 on values, but they are *first-class structural* nodes so that the Frobenius
 and distributivity rewrites of §18.4–§18.5 can be stated and applied.
 
-Two circuits in the same fiber ``eval^{-1}(p)`` (e.g. ``a*(b+c)`` and
-``a*b+a*c``) are generally non-isomorphic.  We provide a confluent *expansion*
-normal form (the fully-distributed circuit) which connects every fiber at the
-circuit layer — the positive counterpart to the Stage-I face-sum rigidity.
+Two circuits with the same evaluation (e.g. ``a*(b+c)`` and ``a*b+a*c``) are
+generally non-isomorphic.  :func:`fully_expand` supplies a deterministic
+normalization procedure for represented inputs, but neither this module nor
+the finite critical-pair experiments prove that one rewrite component equals
+an entire evaluation fiber.  Audit 2 keeps rule soundness and leaves that
+completeness question to work 44.
 """
 
 from __future__ import annotations
@@ -607,11 +609,14 @@ def expand_once(c: Circuit) -> Circuit | None:
 
 
 def fully_expand(c: Circuit) -> Circuit:
-    """Confluent expansion normal form: the canonical expanded circuit for
-    ``eval_circuit(c)``.  Built via :func:`from_polynomial`, so it is the
-    Stage-III analogue of the §13 normal form (N(K)).  Every fiber
-    ``eval^{-1}(p)`` collapses to this single canonical circuit under
-    expansion -> fibers are CONNECTED at the circuit layer."""
+    """Canonical expanded *presentation* of ``eval_circuit(c)``.
+
+    This function evaluates ``c`` and reconstructs a circuit via
+    :func:`from_polynomial`; it does not return or certify a sequence of the
+    declared rewrite rules from ``c`` to that presentation.  Equal evaluations
+    therefore receive the same output, but no rewrite-fiber connectivity or
+    confluence conclusion follows from this semantic normalizer alone.
+    """
     return from_polynomial(eval_circuit(c))
 
 

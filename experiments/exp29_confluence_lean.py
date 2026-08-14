@@ -1,6 +1,12 @@
 """Experiment 29 — Cross-check of the Lean local-confluence formalization
 (`env-lean/EnvLean/Confluence.lean`, work-14).
 
+Audit-2 correction (work 39).  The Lean/Python replay certifies explicit
+joins for five named overlaps only.  No mechanical enumeration proves those
+overlaps complete modulo AC, so this is not a proof of ``LocallyConfluent`` or
+global confluence for the full relation.  Historical ``confluence half``
+labels below mean only the five displayed witnesses.
+
 Work-13 (exp28) cross-checked `CircuitRewrite.lean`'s **soundness** theorems
 (`Rewrite.sound` / `RewriteC.sound`) against the Python `apply_redex`.  This
 experiment cross-checks `Confluence.lean`'s **joinability** theorems

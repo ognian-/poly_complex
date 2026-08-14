@@ -1,6 +1,12 @@
 """Experiment 18 — Critical-pair / confluence analysis of the circuit rewrite
 system (Stage III; Open Q 25.10 "finite derivation type"; §14).
 
+Audit-2 correction (work 39).  The pairs below are a hand-selected finite
+panel plus random tests, not an exhaustive occurrence/AC-unification of the
+rewrite relation.  They therefore do not prove termination, local confluence,
+global confluence, or finite derivation type.  Runtime labels using those
+terms are retained as historical diagnostics for the enumerated panel.
+
 Work-2 / exp14 proved that :func:`apoly.circuit.fully_expand` reaches a
 *canonical* expanded circuit, so every fiber ``eval^{-1}(p)`` is connected *as a
 set*.  This experiment turns that set-level statement into a rewrite-theoretic

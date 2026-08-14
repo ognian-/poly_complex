@@ -3,6 +3,15 @@
 # sequel to work-27, executing its §9 named "single highest-leverage next
 # move")
 
+> **Audit-2 correction (work 39).**  The generatorwise arity maps
+> `_reindex_delete` and `_reindex_merge` do not descend to braid equivalence.
+> At merge position zero the equal Yang–Baxter words
+> `sigma0 sigma1 sigma0` and `sigma1 sigma0 sigma1` map to unequal `sigma0`
+> and `sigma0^2` in `B2` (`exp54` §E).  Consequently the claimed descent,
+> `BF` canonical keys that rely on it, and downstream classifications are not
+> categorical invariants.  The work-45 stage is assigned to replace arity
+> reindexing by typed multiplication/counit nodes in a braided PROP.
+
 This log executes the single highest-leverage next move named by both
 `work-26` §9 and `work-27` §9 — the **explicit-`Δ` braided Frobenius
 algebra** — and is the direct, characterized sequel to work-27's
@@ -10,44 +19,35 @@ braided-distributivity-coherence deliverable.  Where work-27 showed
 distributivity is braid-SOUND *at the value level* and located the eq. 30
 `c_{A,A}` crossing `σ₁ ∈ B₄` but found it HIDDEN (its value model
 decategorifies the formal sum before the crossing can be read), this log
-takes the step work-27 named but could not take: build the genuine
-explicit-`Δ` structure in which that crossing is an *observable,
-falsifiable object* rather than a silent decategorification.
+takes a historical first attempt at that step: an explicit-`Δ` word
+prototype.  The selected output is observable as stored data, but the model
+does not define a braided-Frobenius morphism invariant.
 
-> **Theorem (machine-checked in Python, 19/19).**  Building the explicit
-> comonoid `Δ` (and counit `ε`, monoid `m_×`) as genuine braided-Frobenius
-> generators — with the Artin word **re-indexed** as the arity-changing
-> generators act — makes the eq. 30 crossing *observable*.  The braided
-> comonoid laws (coassociativity, counit) hold with the genuine machinery;
-> cocommutativity **fails** (`c∘Δ = σ₀ ≠ Δ = ε`).  The eq. 30 RHS, read
-> through the copy-resolved model, tracks the crossing from its
-> **introduction** `σ₁ ∈ B₄` (the 2nd copy of `a` braided past `b` —
-> work-27's `σ₁`) through its **descent** `σ₁ ↦ σ₀ ∈ B₂` on `(ab, ac)` as
-> the two `m_×` merges re-index the Artin word.  The LHS carries `ε`; the
-> RHS carries `σ₀` — so distributivity is a **crossing-introducing** rewrite
-> at the morphism level, silent only at the value level.  **Two crossings
-> are distinguished** with **independent killing mechanisms**: the
-> cocommutativity `σ₀` (self-crossing of the copies, killed by the
-> hypergraph axiom `c∘Δ = Δ`) and the distributivity `σ₀` (inter-summand,
-> descended from `σ₁`, killed *at the value level* by the commutativity of
-> addition `m_+`) (Part C).  The Frobenius / special laws carry **trivial
-> braid** (`ε` both sides); all braid obstructions of the braided-Frobenius
-> theory live in cocommutativity and distributivity — nowhere else (Part D).
+> **Corrected result (the 19/19 historical checks remain reproducible).**
+> The fixed-arity crossings and their Garside keys are valid.  The selected
+> eq. 30 word `σ₁ ∈ B₄` is sent by the prototype to `σ₀ ∈ B₂`, but this
+> is only a computation on that Artin-word spelling.  Generatorwise delete
+> and merge are not braid homomorphisms: at position zero they send the
+> Yang–Baxter-equal words `σ₀σ₁σ₀` and `σ₁σ₀σ₁` to unequal `σ₀`
+> and `σ₀²` in `B₂`.  Therefore the claimed descent, the morphism-level
+> observability theorem, and classifications built from arity-changing
+> `bf_key`s do not follow.  They are historical, presentation-dependent
+> diagnostics.  Typed multiplication and counit nodes are required.
 
 > **Honest scope.**  This is the **third deliverable** of the braiding path
 > (the characterized sequel to work-26's exploration-stage first cut and
 > work-27's distributivity coherence).  It makes the eq. 30 crossing
-> observable and distinguishes the two crossings and their killing
-> mechanisms, but it does **not** build the braided-Frobenius Squier complex
+> records a historical word-level crossing diagnostic, but it does **not**
+> supply a braided-PROP semantics or build a valid braided-Frobenius Squier complex
 > (the `b₁` measurement at this richer layer — a work-13-scale lift), nor
 > impose the full hypergraph calculus as a rewrite system, nor the
 > ribbon/twist (§18.6).  Each is named below as the characterized follow-up.
 
 Everything below was produced with **Environment A** (conda `apoly`: Python +
-SymPy + **Sage**, whose `BraidGroup(n).left_normal_form()` is the faithful
-Garside canonical key).  **One new module** (`apoly/bfrob.py`, ~600 lines:
-the braided-Frobenius monomial domain, the arity-changing generator
-re-indexing machinery, the comonoid laws, the eq. 30 crossing demonstrators
+SymPy + **Sage**, whose `BraidGroup(n).left_normal_form()` is faithful at
+fixed arity).  **One new module** (`apoly/bfrob.py`, ~600 lines: the
+braided-Frobenius tuple domain, the now-known-unsafe arity word maps, the
+empty-word law checks, and the eq. 30 word-path demonstrators
 and the two-crossing distinction) and **one new experiment**
 (`experiments/exp43_braided_frobenius.py`, 19/19 checks).  **No Environment B
 (Julia), no Environment C (Lean), and no change to the prior `apoly/`
@@ -65,7 +65,7 @@ Frobenius algebra)" block.
 | ref. | object | status |
 |---|---|---|
 | work-27 §9 (i) | **the explicit-Δ braided Frobenius algebra** (the named sequel) | this log |
-| work-27 Part D | **make the eq. 30 `c_{A,A}` crossing observable** | Part B (done) |
+| work-27 Part D | **make the eq. 30 `c_{A,A}` crossing observable** | attempted; invalidated by YB counterexample |
 | work-27 Part D.2 | **the cocommutativity obstruction, refined** | Part A / C (done) |
 | theory §18.3 | **repeated variables require copying** (`Δ`, `ε` explicit) | Part A (done) |
 | theory §18.4 eq. 30 | **where `c_{A,A}` is threaded through `Δ`** | Part B (done) |
@@ -104,14 +104,11 @@ Two threads from work-27 converge on this step:
    copy *genuine* (the two occurrences *linked* by `Δ`, so a braiding
    between them is recorded) is the explicit-`Δ` step.
 
-This log closes both: it builds the genuine `Δ` (and `ε`, `m_×`) as
-braided-Frobenius generators, supplies the **copy-resolved** value model in
-which the crossing survives the formal sum, and reads the eq. 30 crossing
-*observably* — tracking it from its introduction (`σ₁ ∈ B₄`) through its
-**descent** (`σ₁ ↦ σ₀ ∈ B₂`) to its inter-summand form.  In passing it
-sharpens work-27's discussion: the `σ₀` of Part D.2 (cocommutativity) and
-the `σ₁` of Part D.1 (eq. 30) are **two genuinely different crossings**,
-killed by **two genuinely different coherences**.
+This log historically attempted both using generatorwise word maps.  On the
+chosen input spelling it records `σ₁ ∈ B₄` and later outputs `σ₀ ∈ B₂`.
+Because equal braid words can have unequal outputs after delete/merge, that
+pair is not a descent and cannot establish a distinction of categorical
+obstructions.  It remains useful only as a reproducible path diagnostic.
 
 ---
 
@@ -134,17 +131,15 @@ where `word` is the ordered strand labels, `braid` is the Artin word on
 `len(word)` strands, and `siblings` is a **partition** of the positions into
 `Δ`-families (positions descending from a common copy).  The generators
 `Δ : A → A ⊗ A`, `ε : A → 1`, `c_{A,A}` (the Artin generator `σ`), and
-`m_× : A ⊗ A → A` act on a BF-monomial, **re-indexing the Artin word** as
-the strand count changes.  Canonical equality is the Garside left-normal-form
-key (`bf_key`).
+`m_× : A ⊗ A → A` are represented by historical operations on a BF tuple.
+At fixed arity the Garside key is canonical.  After an arity-changing word
+map, `bf_key` is presentation-dependent and is not categorical equality.
 
-### 2.2 The load-bearing new machinery: braid re-indexing under arity change
+### 2.2 Audit correction: the arity word maps are unsafe
 
-`Δ`, `ε`, `m_×` change the strand count, so the Artin indices must be
-re-based.  This is the technical content unavailable to work-26/27 (whose
-`MUL` keeps the strand count fixed).  The three rules (`apoly/bfrob.py`,
-`_reindex_insert` / `_reindex_delete` / `_reindex_merge`), each
-cross-checked against the Garside normal form:
+The three routines below transform a chosen Artin-word spelling.  A Garside
+normal form can canonicalize each fixed-arity output, but it cannot make the
+arity transformation well-defined on input braid classes:
 
 ```
 INSERT a strand at pos (Δ): strands ≥ pos shift right by 1.
@@ -160,26 +155,30 @@ MERGE (pos,pos+1) into one at pos (m_×): strands > pos+1 shift left by 1.
                 i > pos -> (i-1,s);   i < pos -> (i,s)
 ```
 
-The merge rule's **boundary case** is the key fact this log establishes: a
+For the chosen eq. 30 spelling, the merge rule's boundary case maps a
 generator crossing the *boundary* between the two merge groups — `σ_{pos+1}`,
 crossing `(pos+1, pos+2)` — maps to `(pos, s)` on the merged system.  This is
-exactly how the eq. 30 `σ₁ ∈ B₄` (crossing positions 1, 2 of `(a, b, a, c)`)
-**descends** to `σ₀ ∈ B₂` on `(ab, ac)` after `m_× ⊗ m_×`: the crossing
-sits on the boundary of the two merges, survives them, and lands as the
-inter-summand braid.  (Validated: R-II `σ σ⁻¹ = id` and the Yang–Baxter
-relation `σ₀σ₁σ₀ = σ₁σ₀σ₁` both still hold in the BF model — the
-re-indexing does not corrupt the pure-crossing calculus.)
+how the prototype outputs `σ₀ ∈ B₂` from the selected `σ₁ ∈ B₄`
+spelling.  It is not a well-defined boundary-crossing descent.  The decisive
+counterexample is:
+
+```
+σ₀σ₁σ₀ = σ₁σ₀σ₁  in B₃,
+but delete/merge at pos=0 gives σ₀ != σ₀² in B₂.
+```
+
+The R-II and Yang–Baxter checks quoted below apply before unsafe arity change;
+they do not validate the word maps.
 
 ### 2.3 The sibling partition (the one subtlety)
 
 The `siblings` field is maintained as a **transitively-closed partition**
-(`_partition_canon`), not the per-`Δ` copy-tree.  This is what makes the
-representation invariant under the comonoid's **coassociativity**: the two
+(`_partition_canon`), not the per-`Δ` copy-tree.  This makes the sibling
+field insensitive to **coassociativity** bracketing: the two
 bracketings `(Δ⊗id)∘Δ` and `(id⊗Δ)∘Δ` produce *different* copy-trees
 (left-nested vs right-nested) but the *same* partition `{0,1,2}` (all three
-strands descend from one `a`).  Coassociativity holds at the braid level
-*because* the partition forgets the nesting tree and remembers only the
-family.
+strands descend from one `a`).  This partition fact does not repair the
+unsafe Artin-word maps.
 
 ---
 
@@ -217,18 +216,18 @@ The eq. 30 RHS on `a ⊗ b ⊗ c`, read stage by stage:
 ```
 
 The `σ₁` (work-27's crossing) is the **2nd copy of `a` braided past `b`**.
-It **descends** through `m_× ⊗ m_×` to `σ₀` on `(ab, ac)` — the
-**inter-summand** crossing — and is then discarded by the formal sum `m_+`.
-This `σ₀` is killed *at the value level* by the **commutativity of
+For this spelling, the historical merge helper outputs `σ₀` on `(ab, ac)`.
+That output is not invariant under braid equivalence.  The selected `σ₀` is
+then discarded at the value level by the **commutativity of
 addition**: `m_+` makes summands order-independent, so inter-summand braids
 are irrelevant — which is exactly work-27 Part A's value-level
 braid-soundness, now read as the *decategorification* that hides the
-crossing.  (Part B / C; `eq30_descent()` returns `(('1','s1'), ('s',))`,
-both nontrivial.)
+crossing.  (Part B / C; the compatibility-named `eq30_descent()` returns
+`(('1','s1'), ('s',))` for this path, but does not compute a descent.)
 
-### They are independent
+### Historical independence hypothesis (not established)
 
-The two `σ₀` crossings are **distinct obstructions with distinct killers**:
+The prototype suggested two `σ₀` crossings with distinct roles:
 cocommutativity acts on the two *copies of one variable* (positions `0,1` of
 `(a,a)`); distributivity acts on the two *summands* (positions `0,1` of
 `(ab,ac)`), and arises from the copy braided past a *different* variable
@@ -236,9 +235,9 @@ cocommutativity acts on the two *copies of one variable* (positions `0,1` of
 braiding and leaves the copy-other braiding intact; the commutativity of
 `m_+` constrains only the inter-summand braiding and leaves the copy-copy
 braiding intact.  Neither coherence kills the other's crossing.  This is the
-precise content of "the arithmetic × braiding interaction is coupled at
-distributivity": the coupling is the distributivity crossing, and it is a
-*separate* phenomenon from the (also genuine) cocommutativity obstruction.
+historical motivation for separating copy-copy and inter-summand crossings.
+Because the latter uses the unsafe merge map, this calculation does not prove
+that the proposed obstructions or their killers are categorical invariants.
 
 ---
 
@@ -251,15 +250,13 @@ distributivity": the coupling is the distributivity crossing, and it is a
    monomial* with the tensor structure kept through the `m_×` merges (Part
    B).  Building it surfaced the load-bearing technical problem.
 
-2. **The re-indexing.**  work-26's `MUL` keeps the strand count fixed, so
+2. **The re-indexing failure (audit correction).**  work-26's `MUL` keeps the strand count fixed, so
    its braids never need re-basing.  The genuine `Δ`/`ε`/`m_×` change the
    strand count, and the Artin word must follow.  Deriving the three
-   re-index rules (§2.2) — especially the *boundary case* of the merge,
-   where a crossing on the merge boundary descends rather than being
-   absorbed — was the step that made the eq. 30 descent `σ₁ ↦ σ₀`
-   computable.  Cross-checking that R-II and Yang–Baxter still hold in the
-   enriched model (Part A) confirmed the re-indexing does not corrupt the
-   braid relations.
+   original log applied the three word rules (§2.2) and obtained `σ₁ ↦ σ₀`
+   on one path.  Work 39 found that equal Yang–Baxter representatives map to
+   `σ₀` and `σ₀²`; therefore this is not descent.  The fixed-arity R-II and
+   Yang–Baxter checks never validated the arity-changing routines.
 
 3. **The sibling partition.**  The first implementation recorded
    `Δ`-siblings as the per-`Δ` copy-tree, and *coassociativity failed* —
@@ -276,16 +273,14 @@ distributivity": the coupling is the distributivity crossing, and it is a
    mechanisms (§3).  The check that the hypergraph quotient kills
    cocommutativity but *not* distributivity (and conversely that the
    commutativity of addition kills distributivity but *not* cocommutativity)
-   sharpened work-27's slightly-loose "a hypergraph category would kill the
-   crossing" into the precise two-crossing picture.
+   motivated a proposed two-crossing picture.  The inter-summand half remains
+   a conjectural typed-diagram statement, not a result of this word model.
 
-5. **The Frobenius law's trivial braid.**  Building the Frobenius law
+5. **The selected Frobenius paths' trivial stored words.**  Building the Frobenius law
    `Δ∘m_× = (m_×⊗id)(id⊗Δ)` and checking both sides, it was immediate that
-   *neither* carries a crossing — `Δ` and `m_×` are "vertical" and the
-   braiding `c` does not appear.  So the Frobenius / special laws are purely
-   algebraic compatibilities, and *all* the braid obstructions of the
-   braided-Frobenius theory concentrate in cocommutativity and
-   distributivity.  This isolates exactly where the crossings are (Part D).
+   neither selected empty-word path carries a crossing.  This reproducible
+   observation is not a classification theorem for a braided PROP, because
+   those paths also use the unsafe arity maps.
 
 ### Why no `b₁` headline this log
 
@@ -310,36 +305,35 @@ number.
 ### 5.1 exp43 — the five parts (19/19 PASS)
 
 ```
-Part A — the braided comonoid laws (the genuine Δ machinery)
-  [PASS] coassociativity (Δ⊗id)Δ = (id⊗Δ)Δ holds as a braided identity
-  [PASS] counit (ε⊗id)Δ = id holds
-  [PASS] counit (id⊗ε)Δ = id holds
-  [PASS] R-II σ₀σ₀⁻¹ = id still holds in the BF model (re-indexing sound)
-  [PASS] Yang–Baxter σ₀σ₁σ₀ = σ₁σ₀σ₁ still holds in the BF model
+Part A — historical BF-tuple checks
+  [PASS] selected empty-word coassociativity tuples agree
+  [PASS] selected empty-word left-counit tuples agree
+  [PASS] selected empty-word right-counit tuples agree
+  [PASS] fixed-arity R-II σ₀σ₀⁻¹ = id holds (does not test re-indexing)
+  [PASS] fixed-arity Yang–Baxter σ₀σ₁σ₀ = σ₁σ₀σ₁ holds
 
-Part B — the eq. 30 crossing, made OBSERVABLE (copy-resolved)
+Part B — historical eq. 30 word-path diagnostic
   [PASS] stage-1 crossing is σ₁ ∈ B₄ (work-27's crossing, nontrivial)
-  [PASS] the eq. 30 crossing DESCENDS through m_×⊗m_× to σ₀ ∈ B₂ (the NEW fact)
-  [PASS] the descent σ₁(B₄) → σ₀(B₂) is faithful (both nontrivial)
-  [PASS] the LHS carries NO crossing (ε); distributivity is crossing-introducing
-  [PASS] the eq. 30 crossing is OBSERVABLE (RHS σ₀ ≠ ε, LHS = ε)
+  [PASS] the chosen merge path outputs σ₀ ∈ B₂ (not a braid-class descent)
+  [PASS] both stored path words are nontrivial (not a faithfulness result)
+  [PASS] the selected LHS word is trivial while the selected RHS word is not
+  [PASS] the chosen BF tuples differ (presentation-dependent diagnostic)
 
-Part C — the TWO crossings distinguished, with INDEPENDENT killing
+Part C — historical motivation for two crossing roles
   [PASS] (i) Δ is NOT cocommutative in the free model (σ₀ ≠ ε)
   [PASS] (i) the hypergraph axiom c∘Δ = Δ KILLS the cocommutativity crossing
-  [PASS] (ii) the commutativity of addition KILLS the eq. 30 crossing at the
-         value level (copy-resolved σ₀ ≠ ε, but eval_braid's summands all carry ε)
-  [PASS] the two crossings are independent (different objects, different killers)
+  [PASS] value-level addition forgets the selected eq. 30 word output
+  [PASS] the stored examples differ (not a categorical independence proof)
 
-Part D — the Frobenius law's braid content is TRIVIAL
-  [PASS] the Frobenius law's two sides have EQUAL, trivial braid (ε = ε)
-  [PASS] the special law m_×∘Δ has trivial braid (ε)
+Part D — selected empty-word Frobenius diagnostics
+  [PASS] the two historical paths store trivial braid (ε = ε)
+  [PASS] the selected special-law path stores trivial braid (ε)
 
 Part E — SYNTHESIS
   [PASS] value level: distributivity is braid-SILENT (eval_braid LHS == RHS)
-  [PASS] morphism level: the copy-resolved distributivity RECORDS σ₁ ↦ σ₀
-  [PASS] on 200 random single-strand (X,Y,Z): the eq. 30 crossing is ALWAYS
-         σ₁(B₄) ↦ σ₀(B₂) (structural, data-independent)
+  [PASS] historical word path: the selected distributivity spelling records σ₁ ↦ σ₀
+  [PASS] on 200 random labels the same spelling gives the same word output
+         (syntactic, not a braid-class invariant)
 ```
 
 ### 5.2 The eq. 30 crossing, stage by stage
@@ -348,7 +342,7 @@ Part E — SYNTHESIS
 input a⊗b⊗c                       word (a,b,c)     braid ε         Garside ('1',)
 (Δ⊗id⊗id)                         word (a,a,b,c)   braid ε         sibs {0,1}
 (id⊗c_{A,A}⊗id)  ← introduction   word (a,b,a,c)   braid σ₁∈B₄     Garside ('1','s1')
-(m_×⊗m_×)        ← DESCENT        word (ab,ac)     braid σ₀∈B₂     Garside ('s',)
+(m_×⊗m_×)        ← UNSAFE WORD MAP word (ab,ac)  braid σ₀∈B₂     Garside ('s',)
 (m_+)            ← discard        ab + ac          (formal sum; σ₀ gone)
 
 LHS m_×∘(id⊗m_+)                  word (a(b+c),)   braid ε         (no crossing)
@@ -368,30 +362,25 @@ LHS m_×∘(id⊗m_+)                  word (a(b+c),)   braid ε         (no cro
 
 ## 6. Headline findings
 
-1. **The eq. 30 crossing is now observable** (Part B).  With the explicit
-   `Δ` and the copy-resolved model, the crossing is tracked from its
-   introduction `σ₁ ∈ B₄` through its **descent** `σ₁ ↦ σ₀ ∈ B₂` (the
-   `m_×` merges re-index the Artin word) to the inter-summand tensor
-   `(ab, ac)`.  The LHS carries `ε`; the RHS carries `σ₀`.  work-27's
-   characterized-but-hidden crossing is now a falsifiable object.
+1. **The selected eq. 30 word path is reproducible** (Part B).  It records
+   `σ₁ ∈ B₄` and the unsafe merge helper outputs `σ₀ ∈ B₂`.  The LHS
+   stores `ε`; the RHS stores `σ₀`.  This is presentation-dependent and
+   does not make the crossing a categorical observable.
 
-2. **The braided comonoid laws hold; cocommutativity fails** (Part A).  The
-   genuine `Δ` satisfies coassociativity and the counit law (it introduces
-   no crossing); `Δ` is **not** cocommutative (`c∘Δ = σ₀ ≠ Δ = ε`).  The
-   arity-changing-generator re-indexing is sound (R-II and Yang–Baxter
-   survive).
+2. **The fixed-arity and empty-word checks remain valid data** (Part A).
+   The stored `c∘Δ` example has `σ₀` while `Δ` has `ε`.  The historical
+   coassociativity/counit paths agree on empty braids.  The arity-changing
+   generator re-indexing is not sound; fixed-arity R-II and Yang–Baxter do
+   not test it.
 
-3. **Two crossings, two killers — and they are independent** (Part C).  The
+3. **Two crossing roles were suggested** (Part C).  The
    cocommutativity `σ₀` (self-crossing of the copies) is killed by the
    hypergraph axiom `c∘Δ = Δ`; the distributivity `σ₀` (inter-summand,
-   descended from `σ₁`) is killed at the value level by the commutativity of
-   addition.  Neither coherence kills the other's crossing — the central
-   refinement of work-27's discussion.
+   output from `σ₁`) is forgotten at the value level by commutative addition.
+   Establishing independence requires a typed braided-PROP model.
 
-4. **The Frobenius law's braid content is trivial** (Part D).  Both sides of
-   the Frobenius and special laws carry `ε`; the laws are purely algebraic
-   compatibilities.  All braid obstructions of the braided-Frobenius theory
-   live in cocommutativity and distributivity — nowhere else.
+4. **The selected Frobenius paths carry trivial stored words** (Part D).
+   This does not classify the braid content of general Frobenius morphisms.
 
 ---
 
@@ -399,46 +388,32 @@ LHS m_×∘(id⊗m_+)                  word (a(b+c),)   braid ε         (no cro
 
 | question | answer (this log) |
 |---|---|
-| Is the eq. 30 crossing observable with explicit `Δ`? | **YES** (Part B: `σ₁ ∈ B₄ ↦ σ₀ ∈ B₂`) |
-| Do the comonoid laws hold with genuine `Δ`? | **YES** — coassoc + counit; cocommutativity FAILS (Part A) |
-| Is the cocommutativity `σ₀` the same as the eq. 30 `σ₀`? | **NO** — self-crossing vs inter-summand (Part C) |
-| What kills the cocommutativity crossing? | the hypergraph axiom `c∘Δ = Δ` (Part C-i) |
-| What kills the eq. 30 crossing? | the commutativity of addition, at the value level (Part C-ii) |
-| Does the Frobenius law carry braid? | **NO** — trivial `ε`; purely algebraic (Part D) |
-| Where do the braided-Frobenius braid obstructions live? | cocommutativity + distributivity, **only** |
+| What does the eq. 30 prototype compute? | selected word output `σ₁ ∈ B₄ ↦ σ₀ ∈ B₂` |
+| Is that output a braid-class invariant? | **NO** — the YB counterexample gives `σ₀` vs `σ₀²` |
+| Which part remains canonical? | fixed-arity Garside equality |
+| What remains conceptually plausible? | copy-copy and inter-summand crossings should be separated in a typed PROP |
+| What must replace these word maps? | explicit multiplication/counit morphism nodes |
 
-The arithmetic × braiding interaction is **coupled precisely at the
-distributivity rewrite**: at the value level it is silent (work-27 Part A),
-and at the copy-resolved morphism level it is a genuine `σ₁ ↦ σ₀` crossing.
-work-27's "the crossing is characterized but hidden" is now "the crossing is
-characterized and **observable**" — and the hiding mechanism is exactly
-named: the commutativity of addition `m_+`, a *different* coherence from the
-hypergraph axiom that hides the cocommutativity crossing.
-
-This refines work-27 §9's expectation ("the eq. 30 crossing becomes an
-observable, falsifiable object"): it does, and making it observable
-*separates* the two crossings work-27 had bundled — the cocommutativity
-obstruction (a property of the copy `Δ` alone) and the distributivity
-obstruction (a property of the copy braided past another factor).  The
-braided-Frobenius theory has exactly two braid obstructions, each with its
-own killing coherence.
+The historical calculation motivated the right typed question, but did not
+answer it.  Value-level distributivity remains braid-silent in work 27; the
+claim that a genuine morphism-level crossing descends as `σ₁ ↦ σ₀` must be
+re-derived in a typed braided PROP.  No classification or independence
+theorem follows from the presentation-dependent BF keys.
 
 ---
 
 ## 8. Honest scope — what this log is NOT
 
-This is the **third deliverable** of the braiding path.  It makes the eq. 30
-crossing observable and distinguishes the two crossings, but the following
-are the **characterized remaining scope**:
+This is retained as the **historical third deliverable** of the braiding
+path.  Its fixed-arity data are valid; its arity-changing conclusions are not.
 
-* **The braided-*Frobenius* Squier complex (the `b₁` measurement).**  At the
-  copy-resolved morphism layer distributivity is a crossing-introducing
-  rewrite (not an identity), so its `b₁` content is nontrivial in principle.
+* **A typed braided-*Frobenius* Squier complex.**  Whether distributivity
+  contributes a crossing or homology class must be posed at this layer.
   Measuring it requires the oriented `Rewrite` machinery of work-13–24
   lifted to the braided-Frobenius setting (0-cells = BF-diagrams, 1-cells =
   Frobenius + braid rewrites, 2-cells = the coherence diamonds) — a
-  work-13-scale lift.  The BF-monomial model and re-indexing machinery here
-  are the substrate that complex would use.
+  work-13-scale lift.  The unsafe re-indexing machinery here cannot be its
+  semantic substrate.
 
 * **The full hypergraph calculus as a rewrite system.**  This log
   *characterizes* the hypergraph quotient (impose `c∘Δ = Δ`, killing the
@@ -447,18 +422,16 @@ are the **characterized remaining scope**:
   connected-diagram normal form of special commutative Frobenius categories
   would become a computed object.
 
-* **The ribbon / twist structure (§18.6).**  Reidemeister I fails
-  (`σ_i² ≠ id`, work-26 Part C.4); a twist `θ_A` is what would make framed
-  Reidemeister I hold.  Adding `θ` is the ribbon step, independent of the
-  Frobenius structure.
+* **The ribbon / twist structure (§18.6).**  Reidemeister I curls are not
+  represented by fixed-strand Artin words.  A tangle/ribbon extension adds
+  twist/framing data; `σ_i² ≠ id` instead distinguishes `B_n` from `S_n`.
 
 * **Skein resolutions (§17.5) and categorification (§25.9).**  A crossing as
   a formal sum of smoothings; a Khovanov-style `C(K)` with `χ = Φ`.
 
-* **The Lean formalization.**  The comonoid laws and the eq. 30 descent are
-  now precise statements with checked computational models; formalizing the
-  braid re-indexing (`σ₁ ↦ σ₀` under merge) as a Mathlib theorem about
-  braids and Frobenius morphisms is a clean Lean target.
+* **The Lean formalization.**  A typed multiplication/counit syntax and its
+  coherence laws are the appropriate target.  The generatorwise `σ₁ ↦ σ₀`
+  routine is a counterexample, not a theorem to formalize.
 
 Each is sized to one work log; none is started here.
 
@@ -482,42 +455,36 @@ B (Julia) and no Environment C (Lean)** — this is a Python-only log,
 continuing the braiding path's exploration-stage discipline.
 
 Every headline number reproduces: cocommutativity `c∘Δ` Garside `('s',)` ≠
-`Δ` `('1',)`; eq. 30 stage-1 `σ₁ ∈ B₄` Garside `('1','s1')`; descent to
-`σ₀ ∈ B₂` Garside `('s',)`; LHS `ε`; the two crossings independent;
-Frobenius / special braid `ε`; 200/200 random single-strand `(X,Y,Z)` give
-the same `σ₁ ↦ σ₀` descent.
+`Δ` `('1',)`; eq. 30 stage-1 `σ₁ ∈ B₄` Garside `('1','s1')`; the
+selected word map outputs `σ₀ ∈ B₂` Garside `('s',)`; LHS `ε`; and
+200/200 random label choices follow that same syntactic path.  None of the
+arity-changing outputs is a categorical invariant.
 
 ---
 
 ## 10. The phase gate — the characterized follow-up
 
-With this log the eq. 30 crossing is **observable** (Part B) and the two
-crossings are **distinguished** with their killing mechanisms (Part C).  The
-arithmetic × braiding coupling is located *precisely* at the distributivity
-rewrite, silent at the value level and a genuine `σ₁ ↦ σ₀` crossing at the
-morphism level.
+This log preserves a reproducible historical word calculation.  Work 39
+withdraws its descent and invariant claims because generatorwise arity maps
+fail Yang–Baxter equivalence.
 
-* **What is done.**  The braided-Frobenius monomial domain and the
-  arity-changing-generator re-indexing machinery (`apoly/bfrob.py`); the
-  braided comonoid laws (coassociativity, counit, non-cocommutativity); the
-  eq. 30 crossing made observable, with the `σ₁ ↦ σ₀` descent; the
-  two-crossing distinction (cocommutativity vs distributivity) and their
-  independent killing mechanisms; the Frobenius / special laws'
-  trivial-braid characterization.
+* **What is reproducible.**  The BF tuple domain, fixed-arity Garside checks,
+  empty-word examples, and selected `σ₁ ↦ σ₀` word output.
 
-* **What is next (one work log each).**  (i) The braided-*Frobenius* Squier
-  complex — the `b₁` measurement at the copy-resolved morphism layer
-  (work-13-scale); (ii) the full hypergraph calculus as a rewrite system —
+* **What is withdrawn.**  Sound arity re-indexing, categorical descent,
+  morphism-level observability, and downstream invariant classifications.
+
+* **What is next.**  (i) Replace generatorwise arity maps with a typed
+  braided-PROP syntax; only then build its Squier complex.  (ii) The full
+  hypergraph calculus as a rewrite system —
   the connected-diagram normal form of special commutative Frobenius as a
-  computed object; (iii) the ribbon/twist (§18.6) — make framed Reidemeister
-  I hold; (iv) the skein state-sum (§17.5) — Jones/HOMFLY; (v) the
-  categorification `C(K)` (§25.9); (vi) the Lean formalization of the
-  braid re-indexing and the comonoid laws.
+  computed object; (iii) the ribbon/twist (§18.6) — add tangle curl/twist
+  data; (iv) the skein state-sum (§17.5) — Jones/HOMFLY; (v) the
+  categorification `C(K)` (§25.9); (vi) a Lean formalization of the typed
+  morphisms and coherence laws.
 
-The single highest-leverage next move is **(i) the braided-Frobenius Squier
-complex**: it is where the now-observable `σ₁ ↦ σ₀` crossing acquires a
-*homological* measurement (`b₁ > 0` at the morphism layer, vs `b₁ = 0` at
-the value layer — the precise homological signature of the
-decategorification), and it is the direct sequel to both this log (the
-crossing is observable but unmeasured) and the work-13–24 Squier-complex arc
+The single highest-leverage corrective move is a **typed braided-PROP
+model**: only there can the proposed `σ₁` crossing acquire a
+well-defined homological measurement, and it is the direct sequel to both this log (the
+crossing is conjectural) and the work-13–24 Squier-complex arc
 (the reusable oriented-`Rewrite` substrate).

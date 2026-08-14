@@ -3,6 +3,16 @@
 # moves)
 # (audit-1.md §4.1 / §7 step 4 / theory-1.md §15.3 + §25.6)
 
+> **Audit-2 correction (work 39).**  The exact computations below establish
+> the stated triangulation counts, flip graph, individual defects, and
+> telescoping around the tested pentagonal faces.  They do **not** prove that
+> pentagons alone generate every coherence relation.  Already for the
+> hexagon, the associahedron has commuting-square 2-faces as well as six
+> pentagons.  Thus “all coherence” below is historical wording: the valid
+> statement is the cellular telescoping identity on the explicitly enumerated
+> pentagon and square boundaries; a generation theorem would require the full
+> secondary-polytope 2-skeleton.
+
 This log takes the step work-9 names, in its closing paragraph, as "the single
 highest-leverage move made available by [the incidence] log" and "the natural
 content of the next work log": bridge the work-7 carrier to the work-9
@@ -55,9 +65,9 @@ The headline:
 >   between triangulations in different `D_C = 0` components is realised by a
 >   *canceling-defect* path lying on such a 2-face — not by elementary
 >   zero-defect flips.  This is theory §25.6's second sentence ("whether the
->   2-faces of a secondary polytope generate all coherence relations") made
->   concrete: they generate the *coherence*, but the coherence is cancellation,
->   not preservation.
+>   2-faces of a secondary polytope generate coherence relations") made
+>   concrete for the enumerated 2-faces: their boundary defects telescope, but
+>   no global generation claim follows from the pentagon sample alone.
 >
 > * **What §25.6 therefore needs.**  On a fixed vertex set the bistellar circuit
 >   flips are provably insufficient.  The missing ingredient is **stellar
@@ -236,8 +246,10 @@ sub-problems.
    canceling-defect path `T₀ → T₁ → T₃ → T₉` lies on such a 2-face.  This is
    §25.6's second sentence ("whether the 2-faces of a secondary polytope
    generate all coherence relations among regular flip sequences") made
-   concrete: the 2-faces *do* generate the coherence, but the coherence is
+   concrete only on the enumerated pentagonal cycles: those cycles carry
    *cancellation of nonzero defects*, not *vanishing of individual defects*.
+   The hexagon also has commuting-square faces, so no global generation
+   theorem follows from the pentagon enumeration.
    That distinction is exactly why the `D_C = 0` subgraph is too fine to
    capture `Φ`-equivalence.
 

@@ -3,20 +3,18 @@ group ``B_k`` as circuit monodromy (theory-1.md §16, §17.2, §17.4, §18.4
 eq. 30, §18.6, §25.7, §25.8; work-25 §6; audit-1.md §7(5)).
 
 The companion module :mod:`apoly.braided` (work-12 / exp27) deformed the
-commutativity seam of the circuit fiber to the **Manin quantum plane**
-``b·a = q·a·b`` and measured the response: the universal-contractible
-commutative fiber splits into several *skew-fibers* along commutativity, the
-split is localized exactly at the AC rewrites, and the ``S_k`` deck action on
-ordered realizations is the §25.7 monodromy.  But because an adjacent-factor
+commutativity seam to the **Manin quantum plane** ``b·a = q·a·b`` and measured
+presentation-level skew values.  Audit 2 retracts the old universal-fiber and
+intrinsic-monodromy interpretation.  Because an adjacent-factor
 *swap* on the n-ary circuit is involutive (``s_i² = id`` — there is nowhere
 to "record" a crossing), that layer is the **symmetric** quotient ``S_k``,
 not the braid group ``B_k``.  exp27's honest scope names the gap:
 
-    "genuine braid / Reidemeister monodromy (σ_i² ≠ id, R-matrix,
+    "genuine braid monodromy (σ_i² ≠ id, R-matrix,
      over/under-crossings) requires crossing-recording circuits ...
 
-This module is that genuine braid layer.  The deformation is the **free
-braided monoidal category** on the arithmetic generators: a circuit carries
+This module is that genuine braid layer.  At each fixed output arity ``n``,
+the deformation uses the braid group ``B_n``: a circuit carries
 an *ordered* tuple of output strands, and a crossing ``σ_i`` is recorded as
 **data** — it appends an Artin generator to a braid word living in ``B_n``
 (``n`` = #strands).  Because the braid word strictly accumulates,
@@ -43,8 +41,8 @@ monomials, stored as a ``dict`` keyed by the canonical braided-monomial key
 (the word + the Garside left-normal-form of the braid, computed by Sage).  This
 is the precise ``B_k``-analogue of :mod:`apoly.braided`'s skew-polynomial.
 
-The braided evaluation :func:`eval_braid` is a (lax-)monoidal functor from the
-circuit syntax to braided polynomials:
+The presentation map :func:`eval_braid` sends circuit syntax to braided
+polynomial data as follows:
 
     VAR(a)        ↦ { (("a",), ε) : 1 }
     CONST(c)      ↦ { ((),        ε) : c }    (scalar — no strand)
@@ -64,10 +62,12 @@ the parent MUL placing it at the correct absolute strand index).
 
 Faithfulness / the word problem
 -------------------------------
-The braid group has solvable word problem; we use Sage's
+For each fixed strand count ``n``, the braid group has solvable word problem;
+we use Sage's
 ``BraidGroup(n).left_normal_form()`` (Garside's left-greedy normal form) as
-the canonical key.  This is *fully faithful*: two Artin words are equal in
-``B_n`` iff their Garside normal forms agree.  (Cross-checked in :data:`exp41`
+the canonical key.  This is a complete equality test at that fixed arity: two Artin
+words are equal in ``B_n`` iff their Garside normal forms agree.  It does not
+by itself define maps between different braid groups.  (Cross-checked in :data:`exp41`
 against the underlying permutation, the exponent sum, and the Burau matrix.)
 
 What this module is NOT (honest scope)
@@ -174,7 +174,9 @@ def artin_to_sage(n: int, word: tuple[tuple[int, int], ...]):
 def braid_nf_key(n: int, word: tuple[tuple[int, int], ...]) -> tuple:
     """The canonical (Garside left-normal-form) key of an Artin word in ``B_n``.
 
-    Fully faithful: two words are equal in ``B_n`` iff their keys are equal.
+    At fixed arity ``n``, two words are equal in ``B_n`` iff their keys are
+    equal.  This function compares elements of one braid group; it supplies
+    no arity-changing map ``B_n -> B_m``.
     For ``n <= 1`` the braid group is trivial and the key is ``()``; for
     ``n >= 2`` the identity braid (empty Artin word) has key ``('1',)``,
     matching Sage's ``left_normal_form`` so that a ``σ_i σ_i^{-1}``-reduced
@@ -329,8 +331,8 @@ def eval_braid(c: Circuit) -> BraidedPoly:
             # The genuine braided Frobenius copy — Δ threading the braiding
             # ``c_{A,A}`` through (theory §18.4 eq. 30, §18.6) — is the ribbon
             # scope; here Δ is the sound identity-on-values reading, so the
-            # braided evaluation is a faithful decategorification of the
-            # commutative one (every σ_i forgotten).
+            # forgetting every sigma_i recovers the commutative value on this
+            # presentation; no categorical faithfulness claim is intended.
             v = dict(go(node.args[0]))
         elif node.op == "delete":
             v = empty_poly()        # counit: the value is discarded
@@ -467,7 +469,9 @@ def braided_sound(c: Circuit) -> bool:
 def cross(a: Circuit, b: Circuit) -> Circuit:
     """A positive crossing ``σ`` of the two input blocks (the braiding
     ``c_{A,B}``).  Records a crossing as *data* (an ``Op('cross', ...)`` node)
-    so that ``σ_i² ≠ id`` — two crossings are a distinct 0-cell from zero."""
+    so that ``σ_i² ≠ id`` — two crossings are a distinct 0-cell from zero.
+    This is the braid-group-versus-symmetric-group distinction, not a
+    Reidemeister-I statement."""
     from .circuit import _merge
     c = Circuit()
     ra = _merge(c, a)
@@ -535,16 +539,19 @@ def apply_cross(c: Circuit, mul_nid: int, slot: int, sign: int = +1
 #       is a 2-cell filling the YB hexagon at every vertex.
 #   • far-commute       σ_i σ_j = σ_j σ_i  (|i−j| ≥ 2)  is a 2-cell (a square).
 #   • Reidemeister II   σ_i σ_i⁻¹ = id      is a 2-cell (a bigon).
-#   • Reidemeister I    σ_i² ≠ id           is NOT a relation (no 2-cell) —
-#       framing is not free; this is the defining ``B_k``-vs-``S_k`` gap.
+#   • symmetric quotient σ_i² = id              is NOT a braid relation.
+#       Its absence is the defining ``B_n``-vs-``S_n`` distinction.
 #
-# The homological content: with the YB + far-commute + R-II 2-cells attached,
-# the Cayley 2-complex of ``B_n`` is simply connected (``b₁ = 0``) — the
-# braid relations are *coherent*.  WITHOUT them the YB / R-II loops are
-# unfilled 1-cycles: ``b₁ > 0`` is the homological signature of the missing
-# Yang–Baxter coherence.  :func:`build_braid_complex` builds this complex on
-# a finite ball (braids of bounded word-length) so ``b₁`` is computable by
-# sparse Gaussian elimination (over GF(2), cross-checked GF(3)).
+# Reidemeister I is different: it creates/removes a curl in a tangle diagram.
+# Fixed-strand monotone Artin braid words contain no such curl, so R-I is not
+# expressible in this complex.  A tangle/ribbon extension represents it using
+# twist/framing data.
+#
+# :func:`build_braid_complex` builds finite balls in this presentation complex.
+# Their computed ``b₁`` is a finite-window diagnostic: withholding YB cells
+# leaves visible cycles, while attaching the enumerated braid-relation cells
+# fills them in the tested balls.  This finite calculation is not, by itself,
+# a proof of global simple connectivity.
 
 
 @dataclass
@@ -771,10 +778,10 @@ def braid_homology(bc: BraidComplex, primes: tuple = (2, 3)) -> dict:
     """First homology ``H₁ = ker ∂₁ / im ∂₂`` of the braided complex.
 
     Returns a dict with ``b0`` (components), ``b1_q`` (the headline Betti
-    number over GF(2)), GF(2)/GF(3) cross-checks, and cell counts.  ``b₁ = 0``
-    iff the braid relations cohere (every 1-loop filled); ``b₁ > 0`` counts
-    essential 1-loops — the homological signature of missing braid coherence
-    (Yang–Baxter / Reidemeister)."""
+    number over GF(2)), GF(2)/GF(3) cross-checks, and cell counts for this
+    finite complex.  ``b₁`` diagnoses cycles left unfilled by the enumerated
+    cells in the chosen ball; it does not by itself prove global coherence or
+    simple connectivity."""
     vidx = {k: i for i, k in enumerate(bc.vertex_keys)}
     eidx = {e: j for j, e in enumerate(bc.edges)}
     nV, nE, nC = len(bc.vertex_keys), len(bc.edges), len(bc.two_cells)

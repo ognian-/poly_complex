@@ -1,6 +1,11 @@
 # Work log — canonical contractibility: closing CP-3b and the minimal
 # Squier complex (Stage III, §14 / §21.5 / §25.10 / §25.12)
 
+> **Audit-2 correction (work 39).**  Two 2-cells with the same attaching
+> boundary cannot be deduplicated without a 3-cell identifying them: together
+> they can carry a genuine 2-cycle.  The historical minimization therefore
+> changes homotopy in general.  `exp54` keeps the rank-one `H2` counterexample.
+
 This file continues `work-5.md`, which proved the circuit rewrite system's
 Squier **n-cell tower contractible** on 13/14 positive-fragment seeds (every
 Betti number vanishes, finite height ≤ 9 — a finite **free resolution** of the

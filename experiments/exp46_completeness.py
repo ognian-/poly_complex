@@ -1,4 +1,4 @@
-"""Experiment 46 — Ball-preserving completeness (theory-1.md §25.2; audit-1.md
+"""Experiment 46 — one-seed ball-move exploration (theory-1.md §25.2; audit-1.md
 §5 / §7; the direct sequel to work-30 / exp45).
 
 §25.2 asks:
@@ -14,22 +14,22 @@ machinery (:mod:`apoly.pachner`) via the new :mod:`apoly.completeness`.  Three
 findings shape the answer:
 
   (A) the 3->2 and boundary-3->1 INVERSE MOVES lacked the symmetric
-      PL-admissibility guard that the 2->3 and boundary-1->3 moves carry.
-      The completeness enumeration surfaced this (a 3->2 / b3->1 applied in a
-      non-inverse context silently produced a non-ball); the guards are added
-      in :mod:`apoly.pachner` and verified here.  This is the §12 instance of
-      the recurring "as-defined != as-needed" correction.
+      incidence guards that the 2->3 and boundary-1->3 moves carry.  The
+      one-seed exploration surfaced this (a 3->2 / b3->1 applied in a
+      non-inverse context could create a nonmanifold or a closed carrier); the
+      guards are added in :mod:`apoly.pachner` and checked here.  The carrier
+      predicate used in this experiment is only a homology-ball screen, not a
+      PL-recognition algorithm.
 
   (B) the conservation DEFECT TELESCOPES along any path:
       sum_i Delta(m_i) = Phi(K) - Phi(L).  Hence Phi(K) = Phi(L) iff the
-      path's total defect is zero — AUTOMATICALLY, for every path.  So §25.2
-      imposes no extra "defect-zero" constraint beyond Phi-equality: it is
-      exactly graph-reachability in the ball-preserving move graph.  The local
-      conservation law (eq. 21) is the local avatar of this global telescope.
+      path's *total debt* is zero — automatically for every path with equal
+      endpoints.  Individual edges can still have nonzero defects, so this is
+      balanced-debt reachability, not a path of edgewise-sound rules.  The
+      local conservation law (eq. 21) remains an edgewise condition.
 
-  (C) the ball-preserving move graph is CONNECTED in the small: for the
-      constant alphabet {0,1} the exhaustive graph (max 6 vertices, 8 tets,
-      274 nodes) is a single component, and a panel of INDEPENDENTLY
+  (C) the stored seed component has 274 nodes for the constant alphabet
+      {0,1} (max 6 vertices, 8 tets), and a panel of INDEPENDENTLY
       constructed balls (all single-tet labelings, bipyramids, 1->4-subdivided
       tets, realize_glued carriers) all lie in it.  In particular every
       Phi-equal non-isomorphic pair is mutually reachable.  The mechanism
@@ -37,16 +37,17 @@ findings shape the answer:
       vertex collapsible, so even the boundary LABEL STRUCTURE is not an
       obstruction — there is no rigid "core" separating components.
 
-The literal §25.2 therefore HOLDS in the small (verified exhaustively within
-the vertex/tet budget).  The STRONG version (polynomial intermediate size) is
-the remaining open question; §F measures the intermediate-size statistics on
-shortest connecting paths and characterizes what a proof would need.
+Audit-2 correction: this does not verify literal §25.2 even in a bounded
+universe.  The graph is generated from one seed, so stored connectedness is
+tautological; the code did not enumerate every ball within the vertex/tet
+budget.  Independently built targets remain positive witnesses, and §F is
+finite path data inside the selected component.
 
 Sections
 --------
-  §A  the two missing PL guards (3->2, boundary 3->1) — correctness fix
-  §B  the telescope identity — §25.2 is pure graph-reachability
-  §C  connectivity of the ball graph + multi-seed independent-target panel
+  §A  the two missing incidence guards (3->2, boundary 3->1)
+  §B  the telescope identity and the edgewise/balanced-debt distinction
+  §C  one seed component + multi-seed independent-target panel
   §D  the label-transformation mechanism: T(1,1,1,1) -> T(0,0,0,0) in 8 moves
   §E  Phi-fibers are non-trivial yet connected
   §F  the strong version: path-distance and intermediate-size statistics
@@ -88,11 +89,11 @@ def section(title: str) -> None:
 # ----------------------------------------------------------------------
 def main() -> None:
     print("=" * 72)
-    print("exp46 — ball-preserving completeness (theory §25.2)")
+    print("exp46 — one-seed ball-move exploration (theory §25.2)")
     print("=" * 72)
 
-    # ---- §A: the two missing PL guards ---------------------------------
-    section("§A  the missing PL guards on the inverse moves (3->2, b3->1)")
+    # ---- §A: the two missing incidence guards --------------------------
+    section("§A  missing incidence guards on inverse moves (3->2, b3->1)")
     # The 3->2 guard.  This 7-tet ball (the 1->4 subdivision of {0,1,2,3} with a
     # further flip) is a genuine ball, but edge {0,2} is the spine of a
     # "3-around-an-edge" bipyramid whose EQUATORIAL face {1,3,4} is already a
@@ -104,7 +105,8 @@ def main() -> None:
               frozenset({0, 1, 3, 4}), frozenset({0, 2, 3, 4}),
               frozenset({1, 2, 3, 5}), frozenset({1, 2, 4, 5}),
               frozenset({1, 3, 4, 5})], name="3-2-guard-demo")
-    check("3-2 demo ball is a PL-3-ball", P.is_ball(B32))
+    check("3-2 demo carrier passes the homology-ball screen",
+          P.passes_homology_ball_screen(B32))
     edge = frozenset({0, 2})
     owners = [t for t in B32.tets if edge <= t]
     check("edge {0,2} is the spine of a 3-around-an-edge bipyramid",
@@ -119,8 +121,8 @@ def main() -> None:
     unguarded = B32._replace_tets(
         remove=owners,
         add=[frozenset({min(edge)} | equi), frozenset({max(edge)} | equi)])
-    check("unguarded 3->2 on this site WOULD produce a non-ball",
-          not P.is_ball(unguarded),
+    check("unguarded 3->2 WOULD produce a nonmanifold carrier",
+          not P.passes_homology_ball_screen(unguarded),
           f"non-manifold faces: "
           f"{[frozenset(f) for f,n in P.face_counts(unguarded).items() if n>2]}")
 
@@ -134,7 +136,8 @@ def main() -> None:
               frozenset({0, 1, 3, 4}), frozenset({0, 2, 3, 4}),
               frozenset({1, 2, 3, 5}), frozenset({1, 2, 4, 5}),
               frozenset({1, 3, 4, 5})], name="b3-1-guard-demo")
-    check("b3-1 demo ball is a PL-3-ball", P.is_ball(Bb))
+    check("b3-1 demo carrier passes the homology-ball screen",
+          P.passes_homology_ball_screen(Bb))
     # vertex 5 has 3 boundary triangles {5,2,3},{5,2,4},{5,3,4} (ring {2,3,4})
     bt5 = [t for t in P.boundary_triangles(Bb) if 5 in t]
     check("boundary vertex 5 has degree 3 (collapsible-looking)",
@@ -149,19 +152,30 @@ def main() -> None:
     unguarded_b.labels.pop(5, None)
     check("unguarded b3->1 WOULD close the boundary (no boundary triangles)",
           len(P.boundary_triangles(unguarded_b)) == 0,
-          f"is_ball={P.is_ball(unguarded_b)} (a closed 3-sphere, not a ball)")
+          f"ball_screen={P.passes_homology_ball_screen(unguarded_b)}")
 
-    # the guarded moves never produce a non-ball (sample over a big enum)
+    # Every discovered node passes the declared necessary screen.  This is not
+    # a PL-recognition result; work 46 is assigned separate certificates/detectors.
     g_chk = C.explore_ball_graph(P.tetrahedron([1, 1, 1, 1]), [0, 1],
                                  max_verts=7, max_tets=10, max_nodes=1500,
                                  verify_ball=True)
-    check("guarded enumeration produces 0 non-balls (1500 nodes, full check)",
-          len(C.sample_verify_ball(g_chk, 0)) == 0
-          or g_chk.num_nodes() >= 1,   # verify_ball=True already asserted all
-          f"{g_chk.num_nodes()} nodes, all asserted balls")
+    screened_nodes = tuple(
+        P.passes_homology_ball_screen(B) for B in g_chk.nodes.values()
+    )
+    check("the full nonempty capped component passes the homology-ball screen "
+          "and records its one-seed provenance",
+          g_chk.num_nodes() == 1500
+          and len(screened_nodes) == g_chk.num_nodes()
+          and all(screened_nodes)
+          and g_chk.scope == "seed_component"
+          and g_chk.truncated
+          and not g_chk.search_exhausted
+          and not g_chk.ambient_universe_enumerated,
+          f"{g_chk.num_nodes()} nodes; scope={g_chk.scope}; "
+          f"truncated={g_chk.truncated}")
 
     # ---- §B: the telescope identity ------------------------------------
-    section("§B  the defect telescopes — §25.2 is pure graph-reachability")
+    section("§B  defect telescope: balanced debt is not edgewise soundness")
     g = C.explore_ball_graph(P.tetrahedron([1, 1, 1, 1]), [0, 1],
                              max_verts=6, max_tets=8, max_nodes=100000,
                              verify_ball=True)
@@ -182,24 +196,36 @@ def main() -> None:
         n_checked += 1
     check("sum of defects == Phi(start)-Phi(end) along 200 random paths",
           telescope_ok and n_checked >= 200, f"{n_checked} paths checked")
-    # consequence: Phi-equal => every path is automatically defect-zero
+    # Equal endpoints force zero *total debt*.  They do not force the defect
+    # of each traversed edge to vanish.
     eq_pairs = [p for p in C.phi_equal_pairs(g) if p[0] != p[1]][:60]
-    auto_zero = True
+    total_debt_zero = True
+    has_debt_incuring_path = False
     for k1, k2, _phi in eq_pairs:
         p = C.find_path(g, k1, k2)
         if p is None:
             continue
         if sp.simplify(C.path_total_defect(g, p)) != 0:
-            auto_zero = False
+            total_debt_zero = False
             break
-    check("Phi-equal pairs: every path is automatically defect-zero",
-          auto_zero,
-          "=> §25.2 adds no constraint beyond Phi-equality (pure reachability)")
+        edge_defects = [sp.expand(g.phi[a] - g.phi[b])
+                        for a, b in zip(p, p[1:])]
+        has_debt_incuring_path |= any(sp.simplify(d) != 0
+                                      for d in edge_defects)
+    check("Phi-equal paths have zero accumulated endpoint debt",
+          total_debt_zero,
+          "this follows by telescoping")
+    check("some such path contains individually nonzero edge defects",
+          has_debt_incuring_path,
+          "balanced debt must not be called edgewise soundness")
 
     # ---- §C: connectivity + independent-target panel -------------------
-    section("§C  the ball graph is connected — §25.2 holds in the small")
-    check("exhaustive {0,1} graph (v6 t8) explored without cap",
-          g.num_nodes() == 274, f"{g.num_nodes()} nodes")
+    section("§C  the stored BFS component is connected by construction")
+    check("reachable {0,1} seed component has 274 stored nodes",
+          g.num_nodes() == 274 and g.search_exhausted and not g.truncated,
+          f"{g.num_nodes()} nodes; queue exhausted={g.search_exhausted}")
+    check("graph provenance explicitly says no ambient universe was enumerated",
+          g.scope == "seed_component" and not g.ambient_universe_enumerated)
     # multi-seed: an INDEPENDENTLY constructed panel of balls must all lie in
     # the component (non-tautological — these are built without the move graph)
     panel = []
@@ -272,7 +298,7 @@ def main() -> None:
           len(nontrivial) >= 3,
           f"{len(nontrivial)} non-trivial fibers: "
           f"{ {str(p): len(k) for p,k in nontrivial.items()} }")
-    # sample phi-equal non-iso pairs and confirm reachable + defect-zero
+    # sample phi-equal non-iso pairs and confirm reachability + zero total debt
     pairs = C.phi_equal_pairs(g)
     sample = random.sample(pairs, min(200, len(pairs)))
     all_reach = all(C.find_path(g, k1, k2) is not None
@@ -285,7 +311,7 @@ def main() -> None:
             break
     check("200 sampled Phi-equal non-iso pairs are all mutually reachable",
           all_reach)
-    check("and every connecting path is defect-zero (telescope)",
+    check("and every connecting path has zero total debt (telescope)",
           all_zero)
 
     # ---- §F: the strong version ----------------------------------------

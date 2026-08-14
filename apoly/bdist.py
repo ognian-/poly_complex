@@ -1,10 +1,14 @@
-"""Stage V (braided distributivity coherence) — where the arithmetic layer
+"""Stage V finite braided-value distributivity diagnostics
 meets the braid layer on genuinely crossing data (theory-1.md §18.4 eq. 30;
 the direct sequel to :mod:`apoly.braid` / work-26).
 
-work-26 realized the genuine braid group ``B_k`` at the *monomial* /
-braided-rig level and located the braid monodromy in ``π₀`` (the ``B_k`` deck
-on braid-fibers).  Its §9 named the single highest-leverage next move as the
+Audit-2 correction (work 39): fixed-arity Garside word equality is genuine,
+but these presentation-valued computations do not define a free braided
+category, intrinsic ``pi0`` monodromy, or cross-arity categorical descent.
+The retained claims are exact equalities of the implemented fixed-arity value
+tables and a diagnosis of argument relocation.
+
+work-26 realized braid words at the monomial value level.  Its §9 named the
 **braided distributivity coherence** — the place where the arithmetic layer
 (work-1 → 6, work-13 → 24) and the braid layer (work-26) first interact on
 genuinely crossing data.  This module is that step.
@@ -15,13 +19,13 @@ The two findings
 
     a·(b + c)  =  a·b + a·c                                 (theory eq. 30, LHS)
 
-holds as a **braided-polynomial identity** in the free braided monoidal
-category: :func:`apoly.braid.eval_braid` gives *equal* braided values for
+holds as an identity in the implemented braided-polynomial value table:
+:func:`apoly.braid.eval_braid` gives *equal* braided values for
 ``mul(X, add(Y, Z))`` and ``add(mul(X, Y), mul(X, Z))`` for every ``X, Y, Z``
 (right-, left-, and n-ary; cross-checked on the critical-pair seeds + random
-stress).  The arithmetic identity records **no crossing** at the value level
-— distributivity coheres in any braided monoidal category, independently of
-the braid relations.
+stress).  The arithmetic identity records no crossing in this chosen value
+table.  No universal statement about every braided monoidal category follows
+without a typed categorical interpretation of the generators.
 
 **(2) The localization, resolved.**  work-26 Part D.4 found the *reference*
 ``dist`` rewrite (in :mod:`apoly.critical`) **changes** the braid-fiber and
@@ -44,21 +48,19 @@ ordering.  The position-preserving orientation is the braided-correct one.
 
 Where ``c_{A,A}`` lives (theory §18.4 eq. 30)
 ---------------------------------------------
-The full categorical distributivity (eq. 30) is
+The intended categorical distributivity equation (eq. 30) is
 
     m_× ∘ (id ⊗ m_+)  =  m_+ ∘ (m_× ⊗ m_×) ∘ (id ⊗ c_{A,A} ⊗ id) ∘ (Δ ⊗ id ⊗ id).
 
-The RHS threads the **braiding** ``c_{A,A}`` of the copied first factor past
-the second.  In the braided-monomial value model (no explicit ``Δ`` / sharing)
-this crossing is **invisible**: the two occurrences of ``a`` in ``ab + ac``
-are independent strands, and the formal-sum addition discards any
-inter-summand braid.  :func:`eq30_crossing_word` exhibits the crossing
-explicitly on the pre-``m_+`` tensor — it is the genuine Artin generator
-``σ_1`` in ``B_4`` (the copy of ``a`` braided past ``b``) — and
-:func:`cocommutative_delta` shows the copy is **not** cocommutative in the
-free model (``c_{A,A} ∘ Δ ≠ Δ``).  The crossing is real; the value-level
-soundness (finding 1) is the *decategorification* that hides it.  Making it
-visible requires explicit ``Δ`` with inter-summand braid tracking — the
+The RHS would thread the braiding ``c_{A,A}`` of the copied first factor past
+the second in a typed model.  This module has no explicit ``Δ`` / sharing:
+the two occurrences of ``a`` in ``ab + ac`` are independent strands, and the
+formal-sum addition discards inter-summand data.  The helper
+:func:`eq30_crossing_word` records the intended pre-``m_+`` Artin word
+``σ_1`` in ``B_4``; :func:`cocommutative_delta` merely compares that chosen
+word spelling with the identity.  Neither helper constructs the categorical
+maps in the displayed equation.  Making them well-defined requires explicit
+typed ``Δ`` and inter-summand braid tracking — the
 braided-Frobenius extension, characterized as the remaining scope.
 
 Honest scope
@@ -191,12 +193,12 @@ def dist_rhs(x: Circuit, y: Circuit, z: Circuit) -> Circuit:
 
 
 def dist_sound(x: Circuit, y: Circuit, z: Circuit) -> bool:
-    """Does right-distributivity hold as a BRAIDED identity?
+    """Do the two right-distributivity presentations have equal table values?
 
     ``eval_braid(a·(b+c)) == eval_braid(a·b + a·c)`` — the two circuits have
-    equal braided-polynomial value (hence equal braid-fiber).  This is the
-    defining soundness: distributivity coheres in any braided monoidal
-    category, recording no crossing at the value level."""
+    equal implemented braided-polynomial value.  This is exact for the chosen
+    fixed-arity table; it is not a universal categorical soundness theorem.
+    """
     return braided_key(dist_lhs(x, y, z)) == braided_key(dist_rhs(x, y, z))
 
 
@@ -263,20 +265,19 @@ def eq30_crossing_nontrivial() -> bool:
 
 
 def cocommutative_delta() -> tuple[bool, tuple, tuple]:
-    """Is the copy ``Δ`` cocommutative in the free braided model?
+    """Compare two fixed-arity presentation keys for ``Δ`` and ``c∘Δ``.
 
     Returns ``(is_cocommutative, delta_key, cdelta_key)`` where
 
       ``delta_key  = braid-NF key of Δ(a)           = ((a,a), ε)``
       ``cdelta_key = braid-NF key of c_{A,A}(Δ(a))  = ((a,a), σ_0)``
 
-    In the FREE braided monoidal category with a comonoid, ``Δ`` is NOT
-    cocommutative: ``c_{A,A} ∘ Δ = ((a,a), σ_0) ≠ Δ = ((a,a), ε)``.  A
-    hypergraph (special commutative Frobenius) category IMPOSES
-    ``c ∘ Δ = Δ`` as a coherence, which is exactly what kills the eq. 30
-    crossing and makes the explicit-``Δ`` distributivity braid-sound.  The
-    free model here does not impose it, so the crossing persists (and is
-    hidden only by the value-level decategorification)."""
+    The implemented keys differ: ``((a,a), σ_0) ≠ ((a,a), ε)``.  This is
+    presentation-level evidence that the selected table has not imposed a
+    cocommutativity relation.  It is not a construction or universal-property
+    theorem for the free braided monoidal category.  A typed PROP/PROB is the
+    separate work-45 obligation.
+    """
     n = 2
     delta_word = ("a", "a")
     delta_braid: tuple = ()
@@ -317,7 +318,7 @@ def _a_bc_d() -> Circuit:
 
 def _abcd_3ary() -> Circuit:
     """(a+b+c)(d+e) — k-ary × k-ary distributivity: the joinability of the
-    many distribution orders is the n-ary confluence check."""
+    sampled distribution orders is a finite n-ary agreement check."""
     return mul(add(var("a"), var("b"), var("c")), add(var("d"), var("e")))
 
 

@@ -1,6 +1,16 @@
 # Work log — carrier Morse theory and the categorification of Φ
 # (audit-1.md §7 step 6 / theory-1.md §21.1–§21.4, §25.9)
 
+> **Audit-2 correction (work 39).**  The carrier Morse transfer remains a
+> separate checked result.  The object historically called `CatPhi` has zero
+> differential and records the chosen signed face presentation.  Although
+> `chi(CatPhi)=Phi`, opposite-sign generator insertion/cancellation preserves
+> `Phi` and can change its homology.  It is therefore presentation-level
+> graded data, not a move-invariant categorification.  The work-46 stage is
+> assigned to construct the missing chain maps and homotopies for a specified
+> move family.  All later
+> claims in this historical log that it already answers §25.9 are superseded.
+
 This log takes the next step the retrospective audit ranks as **highest
 leverage now that the carrier exists**.  Work-7.md built the geometric carrier
 (`apoly.cell`) — explicit cone 3-cells, an incidence-derived boundary, checked

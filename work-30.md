@@ -3,6 +3,14 @@
 # the step work-7 and work-8 each named verbatim as the carrier's natural
 # consumer, executing the next logical scope after work-29)
 
+> **Audit-2 correction (work 39).**  The predicates historically called
+> `is_ball` and `is_pl_3ball` are incidence/homology screens, not PL
+> recognition.  The finite guarded Pachner sequences remain explicit positive
+> fixtures.  The binary unweighted tensor check establishes a local 2<->3
+> equation only; it is not a full Turaev--Viro construction without branching,
+> orientations, dimensions, bubbles/units, gauge and normalized 1<->4 data.
+> All stronger carrier and state-sum wording below is superseded by this note.
+
 This log acts on the retrospective audit (`audit-1.md`) by taking its **last
 genuinely-untouched §5 theory section** — §12, *Pachner moves and topological
 state sums* — and realizing it on the work-7 carrier.  It is the next logical

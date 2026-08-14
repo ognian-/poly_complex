@@ -1,6 +1,13 @@
 """Experiment 20 — π₂ / contractibility of the Squier complex: the Anick
 resolution tower (Stage III; theory-1.md §14, §21.5, §25.10, §25.12).
 
+Audit-2 correction (work 39).  The generated redex-subset simplices are an
+ambient finite incidence complex, not Anick chains of the rewrite system.
+Their finite Betti numbers neither prove Squier finite derivation type nor
+contractibility of an evaluation homotopy fiber.  ``Anick``, ``pi2``, and
+``contractible`` runtime labels below are retained only to reproduce the
+historical computation.
+
 Work-4 / exp19 closed the **π₁** story: the Squier 2-complex ℱ(R⁺) of the
 positive-fragment rewrite system is simply connected (b₁ = 0 over GF(2) and
 GF(3)) on every positive-fragment seed + 119/119 random circuits — by

@@ -2,6 +2,16 @@
 # (theory-1.md §25.3; audit-1.md §5 / §7; the direct sequel to work-34,
 # executing the next logical scope)
 
+> **Audit-2 correction (work 39).**  The boundary solve in this log is only
+> the total-degree-`<=3`, characteristic-zero polynomial ansatz.  Vandermonde
+> spans that degree-three slice; it is not the only stellar solution in all
+> degrees.  The all-degree solutions form a coboundary family with dimension
+> `floor((D-1)^2/4)` through degree `D`, handled in work 41.  The bulk result is
+> likewise the finite binary, geometric-`S4`-constant, unweighted 0/1 solve,
+> not a spherical fusion or TV classification.  Counts below are historical
+> at the revision recorded by this log: in particular its `exp46 25/25` is
+> now the corrected 27-check regression.
+
 `work-34` resolved §25.2 (ball-preserving completeness) for both the constant
 and the symbol alphabet and, in its phase gate, named the single highest-
 leverage next move unambiguously:

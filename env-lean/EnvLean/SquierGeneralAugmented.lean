@@ -8,6 +8,13 @@ set_option linter.style.header false
 `ε : CS 0 σ →ₗ[ℤ] ℤ` and the full reduced homology `H̃_n = 0` for `n ≥ -1`
 (audit-1.md §4.3 / work-18 §6 item (7i))
 
+**Audit-2 correction (stage 39).**  This is the augmented chain complex of
+the full ambient simplex on arbitrary circuit lists, not an augmented Squier
+or Anick resolution.  Its exactness is valid for that ambient object only;
+the file supplies no restriction theorem for actual rewrite occurrences or
+higher polygraphic cells, and therefore no rewrite-complex contractibility
+or classification result.
+
 Work-17 proved the general simplicial identity `∂² = 0` on the augmented
 simplicial chain complex `CAll σ` (the structural half `im ∂ ⊆ ker ∂`), by the
 cone recursion `∂(v :: rest) = [rest] − v · ∂(rest)` and the cone identity

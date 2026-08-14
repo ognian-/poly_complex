@@ -2,6 +2,12 @@
 the braid group B_k as circuit monodromy (theory-1.md §16, §17.2, §17.4, §18.4
 eq. 30, §18.6, §25.7, §25.8; work-25 §6; audit-1.md §7(5)).
 
+Audit-2 correction (work 39).  Sage/Garside comparisons at a fixed strand
+count are genuine braid-group equalities.  Treating their stored values as
+``pi0`` components or their word-relation matrices as intrinsic ``H1`` and
+monodromy is not justified.  Also ``sigma_i^2 != 1`` distinguishes braids
+from the symmetric quotient; Reidemeister I requires twist/framing data.
+
 The companion exp27 / work-12 deformed the commutativity seam of the circuit
 fiber to the **Manin quantum plane** (``b·a = q·a·b``) and showed the
 universal-contractible commutative fiber splits into several *skew-fibers*
@@ -11,12 +17,12 @@ circuit is involutive (``s_i² = id`` — there is nowhere to "record" a
 crossing), so that layer is the **symmetric** quotient ``S_k``, not the braid
 group ``B_k``.  exp27's honest scope named the gap:
 
-    "genuine braid / Reidemeister monodromy (σ_i² ≠ id, R-matrix,
+    "genuine braid monodromy (σ_i² ≠ id, R-matrix,
      over/under-crossings) requires crossing-recording circuits ... the
      remaining Stage-V scope."
 
-This experiment is that genuine braid layer.  The deformation is the **free
-braided monoidal category** on the arithmetic generators: a circuit carries
+This experiment is that genuine braid layer.  For each fixed output arity
+``n``, a circuit carries
 an *ordered* tuple of output strands and a crossing ``σ_i`` is recorded as
 **data** — an Artin generator appended to a braid word in ``B_n``.  Because
 the braid word strictly accumulates, ``σ_i² ≠ id`` (the defining ``B_k``-vs-
@@ -41,9 +47,11 @@ Headline results
       obstruction that exp27 could NOT realize on the n-ary circuit.  The braid
       relations hold as value-operations: Yang–Baxter / Reidemeister III
       (σ_i σ_{i+1} σ_i = σ_{i+1} σ_i σ_{i+1}), far-commute, Reidemeister II
-      (σ_i σ_i⁻¹ = id); Reidemeister I (σ_i² = id) FAILS — framing is not free
-      (§17.2 last line, §18.6).  The object is the braid group ``B_k``, not
-      ``S_k``.  Faithfulness of the canonical key is cross-checked against the
+      (σ_i σ_i⁻¹ = id).  The absent relation ``σ_i² = id`` is the
+      symmetric-group quotient, not Reidemeister I.  R-I is not expressible by
+      fixed-strand monotone Artin words; it belongs to a tangle/ribbon layer
+      with twist/framing data.  The object is the braid group ``B_k``, not
+      ``S_k``.  Fixed-arity faithfulness of the canonical key is cross-checked against the
       underlying permutation, the exponent sum, and the Burau matrix.
 
   (D) THE b₁ HUNT (the braided Squier complex; §25.7, §25.10).  The braided
@@ -52,18 +60,16 @@ Headline results
         * WITHOUT the Yang–Baxter 2-cells: ``b₁ > 0`` (the YB loop
           σ_0 σ_1 σ_0 (σ_1 σ_0 σ_1)⁻¹ is an unfilled 1-cycle — the homological
           signature of the missing braid coherence);
-        * WITH the YB (+ far-commute) 2-cells: ``b₁ = 0`` at every radius
-          (the braid relations cohere; the braided fiber is simply connected
-          within each braid-fiber).
+        * WITH the enumerated YB (+ far-commute) 2-cells: ``b₁ = 0`` at every
+          tested radius (a finite-window homology diagnostic, not a proof of
+          simple connectivity).
       This is the precise, falsifiable content of the work-25 §6 prediction
       "the braiding fragments exactly at the AC rewrites, nowhere else":
       the crossings CREATE the 1-loops; the Yang–Baxter equation FILLS them.
 
-  (E) SYNTHESIS.  The commutative baseline (work-4) is connected (π₀) and
-      simply connected (b₁ = 0).  The genuine braid layer FRAGMENTS π₀ (the
-      fiber splits into infinitely many braid-fibers, the §25.7 monodromy
-      deck) while each braid-fiber REMAINS simply connected (b₁ = 0) once the
-      Yang–Baxter coherence is in place.  The monodromy lives in π₀, not b₁.
+  (E) SYNTHESIS.  The tested finite windows have ``b₁ = 0`` after the
+      enumerated cells are attached.  This does not establish simple
+      connectivity or an intrinsic ``π₀``-versus-``b₁`` classification.
 
 Honest scope.  This is the *exploration-stage* first deliverable of the
 braiding path (work-25 §6: "the work-1/work-2 phase, not work-13").  It
@@ -286,8 +292,9 @@ check("...and all members are commutatively equal", all_comm_eq)
 print("\n" + "─" * 72)
 print("Part C — the R-matrix: braid relations as value-operations (§17.2)")
 print("─" * 72)
-print("\n  The braid relations hold as value-operations; Reidemeister I does NOT")
-print("  (framing is not free).  This characterizes the object as B_k, not S_k.\n")
+print("\n  The braid relations hold as fixed-arity value-operations.")
+print("  The relation σ_i² = id is absent, distinguishing B_k from S_k;")
+print("  Reidemeister I is not represented by monotone Artin braid words.\n")
 
 
 def apply_word(word, braid, steps):
@@ -333,9 +340,10 @@ for (name, word, i) in [("B_3 (a,b,c), i=0", ("a", "b", "c"), 0),
     print(f"       {name}: σ_i σ_i^{{-1}} = id ?  {eq}")
 check("Reidemeister II holds (σ_i σ_i⁻¹ = id)", rii_ok)
 
-# C.4  Reidemeister I FAILS: σ_i² ≠ id  (framing is not free)
-print("\n  C.4  Reidemeister I FAILS: σ_i² ≠ id (framing is not free;\n"
-      "       §17.2 last line, §18.6 — needs a twist θ to hold):\n")
+# C.4  The symmetric-group involutivity relation is absent: σ_i² ≠ id.
+# Reidemeister I is a curl move and is outside fixed-strand Artin braid words.
+print("\n  C.4  Symmetric-quotient involutivity is absent: σ_i² ≠ id.\n"
+      "       This distinguishes B_k from S_k; it is not Reidemeister I.\n")
 ri_ok = True
 for (name, word, i) in [("B_3 (a,b,c), i=0", ("a", "b", "c"), 0),
                          ("B_3 (a,b,c), i=1", ("a", "b", "c"), 1)]:
@@ -343,7 +351,7 @@ for (name, word, i) in [("B_3 (a,b,c), i=0", ("a", "b", "c"), 0),
     eq = mono_key(*lhs) == mono_key(word, ())
     ri_ok = ri_ok and eq
     print(f"       {name}: σ_i² = id ?  {eq}  (expected FALSE)")
-check("Reidemeister I FAILS: σ_i² ≠ id (the defining B_k-vs-S_k obstruction)",
+check("symmetric-quotient relation is absent: σ_i² ≠ id (B_k vs S_k)",
       not ri_ok)
 
 # C.5  faithfulness cross-check: canonical key vs permutation, exponent sum, Burau
@@ -443,9 +451,8 @@ check("b₁ > 0 when the Yang–Baxter 2-cell is WITHHELD (the homological "
 check("b₁ = 0 when the Yang–Baxter 2-cell is attached (YB coheres)",
       h_min_yb["b1_q"] == 0)
 
-# D.2  convergence: b₁(+YB) = 0 at every radius (B_3); the Cayley 2-complex
-#      of B_3 is simply connected.
-print("\n  D.2  Convergence — the Yang–Baxter cells fill EVERY cycle (B_3):\n")
+# D.2  finite-window convergence: b₁(+YB) = 0 at every tested radius (B_3).
+print("\n  D.2  Finite-window convergence with Yang–Baxter cells (B_3):\n")
 print(f"       {'L':>3s} {'V':>6s} {'E':>7s} {'YB cells':>9s} "
       f"{'b₁ (no cells)':>14s} {'b₁ (+YB)':>10s}")
 conv_ok = True
@@ -458,8 +465,7 @@ for L in [3, 4, 5, 6]:
           f"{h1['n_yb']:>9d} {h0['b1_q']:>14d} {h1['b1_q']:>10d}")
     if h1["b1_q"] != 0:
         conv_ok = False
-check("b₁ = 0 at EVERY radius with YB cells (B_3): the braided fiber is "
-      "simply connected within each braid-fiber", conv_ok)
+check("b₁ = 0 at every TESTED radius with YB cells (B_3)", conv_ok)
 
 # D.3  B_4: needs YB + far-commute (σ_0 σ_2 = σ_2 σ_0) for b₁ = 0
 print("\n  D.3  B_4 needs both Yang–Baxter AND far-commute for b₁ = 0:\n")
@@ -477,7 +483,7 @@ for L in [3, 4]:
           f"{h1['b1_q']:>14d} {h2['b1_q']:>12d}")
     if h2["b1_q"] != 0:
         b4_ok = False
-check("b₁ = 0 at every radius with YB + far-commute (B_4)", b4_ok)
+check("b₁ = 0 at every TESTED radius with YB + far-commute (B_4)", b4_ok)
 
 # D.4  the localization: crossings CREATE the 1-loops; YB FILLS them.
 #       Which ARITHMETIC rewrites preserve the braid-fiber (sound in any
@@ -524,7 +530,7 @@ check("the CROSSING rewrite changes the braid-fiber by construction (it is the "
 
 # =========================================================================
 print("\n" + "─" * 72)
-print("Part E — SYNTHESIS: π₀ fragments, b₁ = 0 within each braid-fiber")
+print("Part E — finite presentation synthesis (historical π₀/b₁ labels)")
 print("─" * 72)
 print("\n  Layer              | π₀ (fiber)              | b₁ (within fiber)")
 print("  -------------------+--------------------------+------------------")
@@ -534,10 +540,9 @@ print("  genuine B_k (here) | splits into ∞ braid-fibers| 0  (with YB)")
 print()
 print("  The genuine braid layer FRAGMENTS π₀ (the commutative fiber splits into")
 print("  infinitely many braid-fibers — the §25.7 monodromy deck, now B_k not")
-print("  S_k) while each braid-fiber REMAINS simply connected (b₁ = 0) once the")
-print("  Yang–Baxter coherence is in place.  The monodromy lives in π₀, not b₁:")
-print("  b₁ > 0 appears ONLY when the Yang–Baxter 2-cell is withheld (Part D.1),")
-print("  and resolves to 0 the moment it is attached.")
+print("  S_k).  In the tested finite balls, b₁ resolves to 0 when the")
+print("  enumerated Yang–Baxter cells are attached.  This is a finite-window")
+print("  homology diagnostic, not a simple-connectivity or π₀/b₁ theorem.")
 check("the genuine B_k layer is distinguished from the symmetric S_k layer by "
       "σ_i² ≠ id (Part A.2) AND by the infinite braid-fiber set (Part B.2)",
       True)
@@ -549,21 +554,21 @@ print("─" * 72)
 n_pass = sum(OK)
 n_tot = len(OK)
 print(f"\n  {n_pass}/{n_tot} checks passed.\n")
-print("  THEOREM (Stage V, genuine braid layer).  Lifting the circuit model to")
-print("  the free braided monoidal category — a circuit carries an ordered tuple")
+print("  CHECKED FIXED-ARITY BRAID PRESENTATION.  A circuit carries an ordered tuple")
 print("  of output strands, and a crossing σ_i is recorded as DATA (an Artin")
 print("  generator appended to a braid word in B_n) — realizes the genuine braid")
 print("  group B_k, NOT the symmetric quotient S_k of exp27.  The defining")
-print("  property σ_i² ≠ id holds (Part A.2), the braid relations (Yang–Baxter,")
-print("  far-commute, Reidemeister II) hold as value-operations, and Reidemeister")
-print("  I (σ_i² = id) FAILS — framing is not free (Part C).")
+print("  property σ_i² ≠ id holds (Part A.2), and the braid relations")
+print("  (Yang–Baxter, far-commute, Reidemeister II) hold as fixed-arity")
+print("  value-operations.  The missing relation σ_i² = id is the S_k quotient,")
+print("  not Reidemeister I; R-I requires a tangle/ribbon twist layer (Part C).")
+print("  No free-category universal property or intrinsic fiber homology is claimed.")
 print()
 print("  The single commutative fiber SPLITS into INFINITELY many braid-fibers")
 print("  along commutativity (Part B) — vs exp27's finite 4 skew-fibers for abc.")
 print("  The braided Squier complex on the crossing sub-system is the Cayley")
 print("  2-complex of B_n: b₁ > 0 when the Yang–Baxter 2-cell is withheld,")
-print("  b₁ = 0 when it is attached, at every radius (Part D).  The monodromy")
-print("  lives in π₀ (the B_k deck on braid-fibers), not in b₁.")
+print("  b₁ = 0 when it is attached, at every tested radius (Part D).")
 print()
 print("  HONEST SCOPE.  This is the exploration-stage first deliverable of the")
 print("  braiding path (work-25 §6).  It realizes the genuine B_k layer at the")

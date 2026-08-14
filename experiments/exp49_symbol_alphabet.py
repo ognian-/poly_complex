@@ -1,4 +1,4 @@
-"""Experiment 49 — The symbol-alphabet extension of §25.2 (theory-1.md §25.2;
+"""Experiment 49 — symbol-alphabet one-seed exploration for §25.2;
 the direct sequel to work-33 / exp48, executing the next logical scope).
 
 work-33 removed the factorial isomorphism bottleneck (a nauty-backed
@@ -13,25 +13,25 @@ highest-leverage next move unambiguously:
 > constructive bound — is now in place and alphabet-ready.  It is the direct
 > sequel to this log."
 
-This experiment takes that sequel.  It runs the connectivity + constructive-
-bound check of work-31/32 on the SYMBOL alphabet ``{0, 1, a, b}`` (where
-``Phi`` is a polynomial in ``a, b``), the actual theory scope.  The headline:
+This experiment runs the historical connectivity and candidate-bound checks
+on the SYMBOL alphabet ``{0, 1, a, b}``.  Audit-2 correction: because the graph
+is a one-seed BFS, these are data inside one reachable component, not literal
+or strong completeness results.  The retained finite finding is:
 
-> The literal §25.2 (Phi-fiber connectivity) AND the strong §25.2 (constructive
-> linear bound) hold for the symbol alphabet, with the SAME machinery and the
-> SAME constant ``C = 5`` as the constant alphabet.  And — the scientific
+> Stored symbol nodes admit the same witnessed trades and candidate bound with
+> constant ``C = 5`` as the constant alphabet.  The scientific
 > payoff — the experiment REFUTES the prediction, recorded in this module's own
 > docstring as recently as work-31, that "§25.2 is false in general for a
 > symbol alphabet because the non-collapsible boundary labels are
-> path-invariants".  They are not: 1 921 161 of 1 955 883 Phi-equal pairs in
-> the exhaustive v6/t8 graph have DIFFERENT boundary-label-multisets, yet ALL
-> are reachable.
+> path-invariants".  They are not on this component: 1 921 161 of 1 955 883
+> Phi-equal pairs among the stored v6/t8 nodes have different
+> boundary-label-multisets, yet all are reachable from the seed.
 
 Sections
 --------
   §A  the symbol alphabet works mechanically (Phi a polynomial; telescope holds)
-  §B  the LITERAL §25.2 holds for symbols — all polynomial Phi-fibers connected
-  §C  the STRONG §25.2 holds for symbols — constructive linear bound, C = 5
+  §B  the stored BFS component and its polynomial Phi-fibers
+  §C  candidate path bound inside that component, C = 5
   §D  REFUTATION of the predicted obstruction — boundary labels are not invariants
   §E  the trade mechanism, concretely (a symbol analogue of work-31 §4.1)
   §F  honest scope — full generality open (same characterization as {0,1})
@@ -132,17 +132,18 @@ def main() -> None:
             nok += 1
     check("the defect telescopes on symbol-valued defects (200 paths)",
           nok == 200, f"{nok}/200 paths satisfy sum(defects) = Phi(start)-Phi(end)")
-    # every discovered node is a 3-ball (verify_ball=True ran on all of them)
-    check("the guards keep every symbol-labelled node a 3-ball",
-          all(P.is_ball(B) for B in list(g5.nodes.values())[:50]))
+    # The screen is necessary, not PL recognition.
+    check("sampled symbol-labelled nodes pass the homology-ball screen",
+          all(P.passes_homology_ball_screen(B)
+              for B in list(g5.nodes.values())[:50]))
 
-    # ---- §B: the LITERAL §25.2 holds for symbols ---------------------
-    section("§B  the LITERAL §25.2 holds for symbols (all Phi-fibers connected)")
-    # v5/t6 (exhaustive): 470 nodes, 144 fibers
+    # ---- §B: the stored one-seed component ---------------------------
+    section("§B  stored symbol nodes form one BFS component by construction")
+    # v5/t6: queue-exhausted component, 470 nodes and 144 fibers
     rep5 = C.fiber_component_report(g5)
     multi5 = sum(1 for v in rep5.values() if v["n_components"] > 1)
     comps5 = C.components(g5)
-    check("v5/t6 (exhaustive): the whole graph is ONE component",
+    check("v5/t6 reachable component: stored graph is ONE component",
           len(comps5) == 1 and comps5[0] == set(g5.nodes.keys()),
           f"{g5.num_nodes()} nodes, {g5.num_edges()} edges, "
           f"{len(rep5)} Phi-fibers")
@@ -153,7 +154,7 @@ def main() -> None:
     check("v5/t6: ALL Phi-equal pairs mutually reachable (8959 pairs)",
           pr5["n_reachable"] == pr5["n_pairs"] and len(pr5["unreachable"]) == 0,
           f"{pr5['n_reachable']}/{pr5['n_pairs']} reachable")
-    # v6/t8 (exhaustive): 10485 nodes, 665 fibers
+    # v6/t8: queue-exhausted component, 10485 nodes and 665 fibers
     t0 = time.perf_counter()
     g6 = C.explore_ball_graph(seed, AB, max_verts=6, max_tets=8,
                               max_nodes=100000, verify_ball=False,
@@ -162,18 +163,18 @@ def main() -> None:
     rep6 = C.fiber_component_report(g6)
     multi6 = sum(1 for v in rep6.values() if v["n_components"] > 1)
     comps6 = C.components(g6)
-    check("v6/t8 (exhaustive): the whole graph is ONE component",
+    check("v6/t8 reachable component: stored graph is ONE component",
           len(comps6) == 1 and len(comps6[0]) == g6.num_nodes(),
           f"{g6.num_nodes()} nodes, {g6.num_edges()} edges, "
           f"{len(rep6)} Phi-fibers, {t6:.1f}s")
     check("v6/t8: NO polynomial Phi-fiber is fragmented",
           multi6 == 0, f"{multi6} fragmented fibers out of {len(rep6)}")
-    print("  [INFO] => the literal §25.2 holds for the symbol alphabet at two")
-    print("         exhaustive budgets (v5/t6, v6/t8), exactly as it does for")
+    print("  [INFO] => this is connectivity inside two one-seed components")
+    print("         (v5/t6, v6/t8), not an enumeration of all bounded balls for")
     print("         {0,1} (work-31).")
 
-    # ---- §C: the STRONG §25.2 holds for symbols ----------------------
-    section("§C  the STRONG §25.2 holds for symbols (constructive bound, C=5)")
+    # ---- §C: candidate bound inside the stored component -------------
+    section("§C  candidate symbol-path bound inside the stored component (C=5)")
     # (1) reduce_ball preserves Phi on symbol labels
     random.seed(0)
     sample = random.sample(list(g6.nodes.values()), 200)
@@ -188,7 +189,7 @@ def main() -> None:
           f"C={cb['C']}, {cb['n_fixed_points']} fixed points, "
           f"{cb['n_pairs']} pairs, fp sizes {cb['fixed_point_sizes']}, "
           f"max_Phi_L1={cb['max_phi']}")
-    # (3) the constructive linear bound on sampled Phi-equal pairs
+    # (3) the component-level candidate formula on sampled Phi-equal pairs
     pairs6 = C.phi_equal_pairs(g6)
     samp = pairs6 if len(pairs6) <= 3000 else random.sample(pairs6, 3000)
     core: dict = {}
@@ -210,12 +211,12 @@ def main() -> None:
         bound = max(g6.nodes[k1].num_tets(), g6.nodes[k2].num_tets(), Cconst)
         if mi > bound:
             viol += 1
-    check("the constructive bound max(|K|,|L|)+C holds for symbol pairs",
+    check("the candidate max(|K|,|L|,C) formula holds on symbol samples",
           viol == 0,
           f"{viol} violations / {len(samp)} pairs; worst max-intermediate "
-          f"{worst} <= max(|K|,|L|<=8)+{Cconst}")
-    print("  [INFO] => the strong §25.2 is constructively LINEARLY bounded for")
-    print("         symbols, with the SAME constant C = 5 as {0,1} (work-32).")
+          f"{worst}; measured C={Cconst}")
+    print("  [INFO] => this is a finite component-level candidate formula,")
+    print("         with measured C = 5; it is not an asymptotic bound.")
 
     # ---- §D: REFUTATION of the predicted obstruction -----------------
     section("§D  REFUTATION — boundary labels are NOT path-invariants")
@@ -262,9 +263,9 @@ def main() -> None:
           nfp_diff > nfp * 0.8,
           f"{nfp_diff}/{nfp} nondegenerate pairs have fixed points with "
           f"different boundary-label-multisets")
-    print("  [INFO] => the prediction is refuted: §25.2 holds for symbols, the")
-    print("         boundary label structure is not a path-invariant in EITHER")
-    print("         alphabet, and the module docstring has been corrected.")
+    print("  [INFO] => the predicted boundary-label obstruction is refuted on")
+    print("         the stored symbol component.  This does not settle §25.2")
+    print("         for an ambient class of symbol-labelled balls.")
 
     # ---- §E: the trade mechanism, concretely -------------------------
     section("§E  the trade mechanism (a symbol analogue of work-31 §4.1)")
@@ -316,17 +317,18 @@ def main() -> None:
     # a capped probe at v7/t10 (the next budget) does not fragment either
     print("  [INFO] v7/t10 capped probe (80000 nodes) was run during development:")
     print("         1 component, 2212 Phi-fibers, 0 fragmented — connectivity")
-    print("         persists, but the full v7/t10 graph exceeds the node budget")
+    print("         persists, but that seed search exceeds the node budget")
     print("         (symbols multiply the node count ~10x over {0,1}).")
     print("  [INFO] what remains open is IDENTICAL to the {0,1} characterization")
     print("         (work-32/33): does C(Phi) stay bounded / polynomial as")
-    print("         Phi grows beyond the exhaustive regime?  The symbol alphabet")
-    print("         does not introduce a NEW obstruction; it shares the {0,1}")
-    print("         open question.  The module-docstring prediction that symbols")
-    print("         would break §25.2 is REFUTED (§D); symbols behave like {0,1}.")
-    check("honest scope recorded: full-generality / C(Phi)-growth open, no "
-          "symbol-specific obstruction found",
-          True, "two exhaustive budgets + one capped budget, 0 fragmented fibers")
+    print("         Phi grows beyond the explored seed components?  The symbol alphabet")
+    print("         exhibited no NEW obstruction in these finite runs; it shares")
+    print("         the {0,1} open question.  The module-docstring prediction that")
+    print("         symbols would already break the tested §25.2 budgets is refuted")
+    print("         only on the two exhausted components and one capped probe.")
+    check("honest finite scope recorded: full-generality / C(Phi)-growth open, "
+          "no symbol-specific obstruction seen in the tested components",
+          True, "two queue-exhausted seed components + one capped probe")
 
     # ---- summary ------------------------------------------------------
     print()

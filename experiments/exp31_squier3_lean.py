@@ -1,6 +1,12 @@
 """Experiment 31 — Cross-check of the Lean Squier 3-skeleton / π₂ /
 contractibility formalization (`env-lean/EnvLean/Squier3.lean`, work-16).
 
+Audit-2 correction (work 39).  The verified ``∂²=0`` identity is the
+ordinary oriented-simplex cancellation in an ambient finite incidence
+complex.  It supplies neither occurrence-typed rewrite 3-cells nor a theorem
+about Squier ``pi2``, contractibility, coherence, FDT, or an Anick resolution.
+Those words in later historical output are presentation labels only.
+
 Work-15 / exp30 cross-checked `Squier.lean`'s **π₁ / finite-derivation-type**
 content (the Squier 2-complex is a chain complex: `∂₁ ∘ ∂₂ = 0`, by the
 telescoping identity on closed walks).  Work-15 §6 named the single

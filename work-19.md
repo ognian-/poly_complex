@@ -3,6 +3,15 @@ augmentation layer `ε : CS 0 σ →ₗ[ℤ] ℤ` and the full reduced homology
 `H̃_n = 0` for `n ≥ -1` (audit-1.md §4.3 / work-18 §6 item (7i), the
 augmentation-layer prong)
 
+> [!CAUTION]
+> **Audit-2 correction (stage 39, 2026-08-14).** The augmented resolution and
+> its exactness are those of the ambient free simplex on all circuits, not of
+> the rewrite-occurrence/Squier subcomplex. The Lean augmentation, cone, and
+> exactness proofs remain valid for that stated ambient object. They do not
+> prove that critical diamonds generate cycles, do not compute `π₁`, and do
+> not establish FDT, an Anick resolution, or contractibility of an evaluation
+> fiber.
+
 Work-17 proved the **structural** chain-complex condition `∂² = 0` (the
 inclusion `im ∂ ⊆ ker ∂`) for the augmented simplicial chain complex `CAll σ`.
 Work-18 promoted the cone identity to a genuine **contracting homotopy**

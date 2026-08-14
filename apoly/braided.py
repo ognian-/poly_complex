@@ -1,16 +1,16 @@
-"""Stage V — the braided / skew refinement of the circuit fiber
+"""Stage V — the presentation-level skew refinement of circuit values
 (theory-1.md §17, §25.7, §25.8; audit-1.md §7(5); work-11 §6).
 
-The commutative circuit layer (Stages I–III, :mod:`apoly.circuit`,
-:mod:`apoly.critical`, :mod:`apoly.squier`) has, by work-3..6, a **universal
-contractible** fiber: for every polynomial ``p`` the circuit fiber
-``eval^{-1}(p)`` is connected (π₀), simply connected (π₁ = 0), and
-contractible (π₂ = 0).  That story rests on a single seam that the work logs
-have named in every stage since work-3 and never disturbed: **commutativity is
-quotiented in implicitly**, by :func:`apoly.circuit.canon_key` sorting the
+Audit-2 correction (work 39): work 3--6 did not establish universal
+connectivity, simple connectivity, FDT, or contractibility of evaluation
+fibers.  This module's retained result is narrower: its exact skew evaluation
+can distinguish selected ordered presentations, and the symmetric group acts
+on explicit ordered words.  No rewrite-groupoid monodromy theorem follows.
+
+Commutativity is quotiented in by :func:`apoly.circuit.canon_key` sorting the
 arguments of every ADD/MUL node.  Two circuits that differ only by factor order
 — ``mul(a,b,c)`` and ``mul(c,b,a)`` — are the *same* 0-cell of the Squier
-complex.  The π₀/π₁/π₂ theorems are proved *modulo* that quotient.
+complex representation.
 
 This module deforms the seam and measures what happens.  The deformation is the
 **Manin quantum plane** (theory §17.3, §25.8): replace the commutative
@@ -23,9 +23,10 @@ and recover the commutative theory at ``q = 1``.  Every existing rewrite
 (distributivity, unit, annihilation, negation, Frobenius copy, flatten,
 collect, const-fold) is a ring identity, hence **sound in the skew ring for
 every q**; only *commutativity* — exchanging two adjacent factors — fails to be
-sound for ``q != 1``.  So the skew value partitions the single commutative
-fiber into several **skew-fibers**, and the symmetric group ``S_k`` acts on
-them by permuting factors — a concrete monodromy representation (§25.7).
+sound for ``q != 1``.  So the skew value partitions the tested commutative
+presentations into skew value classes, and the symmetric group ``S_k`` acts
+on explicit factor orderings.  Calling this intrinsic monodromy would require
+a proved semantic groupoid action, which is not supplied here.
 
 This log delivers the *symmetric* (q-skew) layer rigorously and identifies the
 *genuine braid* (Reidemeister / ``sigma_i^2 != id``) layer as the remaining

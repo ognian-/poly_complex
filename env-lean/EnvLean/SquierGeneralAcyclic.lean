@@ -6,6 +6,12 @@ set_option linter.style.header false
 /-! # Work-18: the augmented acyclicity — the explicit contracting homotopy
 (audit-1.md §4.3 / work-17 §6 item (7h))
 
+**Audit-2 correction (stage 39).**  The contraction proved here is for the
+full ambient simplex on arbitrary circuit lists.  Prepending a base circuit
+stays in that ambient simplex automatically, but no theorem says it preserves
+a subcomplex of actual rewrite/polygraphic cells.  Hence the exactness below
+does not prove that a Squier complex is acyclic or contractible.
+
 Work-17 proved `∂² = 0` on the augmented simplicial chain complex `CAll σ`
 (the "easy" half of a chain complex: `im ∂ ⊆ ker ∂`), by the cone recursion
 `∂(v :: rest) = [rest] − v · ∂(rest)` and its **cone identity**

@@ -9,3 +9,13 @@ import EnvLean.SquierGeneralAcyclic
 import EnvLean.SquierGeneralAugmented
 import EnvLean.SquierGeneralAcyclicPredicate
 import EnvLean.SquierComplex
+import EnvLean.Termination
+import EnvLean.Generation
+import EnvLean.Canonicalize
+import EnvLean.BettiOne
+import EnvLean.Capstone
+import EnvLean.Termination
+import EnvLean.Generation
+import EnvLean.Canonicalize
+import EnvLean.BettiOne
+import EnvLean.Capstone

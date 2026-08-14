@@ -1,6 +1,16 @@
 # Work log — the **oriented, terminating rewrite subsystem**
 (audit-1.md §7 step 7; work-21 §6 item (7f) prerequisite (a): termination)
 
+> **Audit-2 correction (work 39).**  The genuine two-step
+> distribute/collect cycle below is unfilled by the occurrence-specific
+> critical cells then supplied.  Later `SquierComplex.S2` and `BettiOne.S2O`,
+> however, allowed *arbitrary equal-boundary 1-chains* as a formal 2-generator;
+> their `universalCycleFiller` therefore fills this and every cycle by
+> definition.  That tautological exactness does not contradict the genuine
+> obstruction and proves no Squier generation or FDT theorem.  “Not bounded
+> by any 2-cell” below must be read as “not bounded by any typed rewrite
+> homotopy cell provided at this stage.”
+
 Work-21 built the **genuine Squier chain complex** on the correct (rewrite-graph)
 1-skeleton, proved `∂₁ ∘ ∂₂ = 0` and the degree-`0` fiber theorem, and named the
 single highest-leverage sequel as the **generation theorem `b₁ = 0`** (Squier's

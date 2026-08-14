@@ -2,6 +2,17 @@
 (audit-1.md §4.3 / §7 step 7, the (7f) generation-theorem foundation; work-20
 §6 item (7f))
 
+> **Audit-2 correction (work 39).**  This log does repair the rewrite
+> 1-skeleton relative to the older ambient simplex, and its boundary identities
+> remain useful.  Its descended map `polyAugH0 : H0 -> Z[X]` proves soundness;
+> it is not proved injective or surjective and hence is not a degree-zero fiber
+> isomorphism.  A second defect is decisive: `Squier2Cell` stores arbitrary
+> formal 1-chains constrained only to have the same cellular boundary.  They
+> need not be ordered/composable paths or selected critical branchings.  Thus
+> every cycle is a boundary via `universalCycleFiller` by construction.  This
+> oversized complex does not state the generation theorem or FDT; those and
+> evaluation-fiber classification remain open for occurrence-typed cells.
+
 Work-13/14/15/16 built the rewrite-system coherence machinery in Lean — the
 inductive rewrite relation `RewriteC σ` and its soundness (work-13), the
 joinability of the five hardest critical overlaps (work-14), the "Squier

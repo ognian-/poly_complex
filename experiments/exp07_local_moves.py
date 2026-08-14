@@ -52,36 +52,25 @@ def main():
     print("\n(B) Triangulation <-> triangulation moves on a fixed interface")
     print("    (both sides fill the same outer cycle; compare relative Phi)")
     print("    " + "-" * 60)
-    ifaces = [
-        ("(a,b,c)",       (a, b, c)),
-        ("(a,b,c,d)",     (a, b, c, d)),
-        ("(a,b,c,d,e)",   (a, b, c, d, e := a),),  # placeholder, fixed below
-    ]
-    fixed = [
-        ("triangle (a,b,c)",   (a, b, c)),
-        ("quad (a,b,c,d)",     (a, b, c, d)),
-        ("pentagon (a,b,c,d,e)", (sp.Symbol("e", integer=True), a, b, c, d)),
-        ("quad (a,b,1,1)",     (a, b, 1, 1)),
-    ]
     e = sp.Symbol("e", integer=True)
-    fixed = [
+    interfaces = [
         ("triangle (a,b,c)",     (a, b, c)),
         ("quad (a,b,c,d)",       (a, b, c, d)),
         ("pentagon (a,b,c,d,e)", (a, b, c, d, e)),
         ("quad (a,b,1,1)",       (a, b, 1, 1)),
     ]
-    for name, iface in fixed:
+    for name, iface in interfaces:
         ms = discover_moves(iface, AUX, max_internal=0)
         # also try with one internal vertex
         ms1 = discover_moves(iface, AUX, max_internal=1)
         print(f"    interface {name:<22} triang-only: {len(ms)} move(s);  +1-vertex-fan: {len(ms1)} move(s)")
 
     print("\nConclusion:")
-    print("  * Variable-only interfaces admit NO nontrivial value-preserving")
-    print("    triangulation move (Prop 10.1: degree obstruction).")
-    print("  * Moves appear only where a 0-vertex is present (zero regions):")
-    print("    the only universally valid local rules are zero-face splits,")
-    print("    1-padding insertions, and signed cancellation pairs (§10.3).")
+    print("  * On this declared finite grid, variable-only interfaces admit no")
+    print("    nontrivial value-preserving triangulation move; Prop 10.1 gives")
+    print("    the separate symbolic degree obstruction.")
+    print("  * In this grid, moves appear only where a 0-vertex is present")
+    print("    (zero regions); the observed rules are zero-face splits.")
     print("  * Active (variable-carrying) faces are geometrically RIGID under")
     print("    the face-sum semantics -> remedies of §11 are necessary to")
     print("    allow re-triangulation while preserving Phi.")

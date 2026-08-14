@@ -244,6 +244,12 @@ def chords_cross(ac: tuple[int, int], bd: tuple[int, int]) -> bool:
     """
     a, c = sorted(ac)
     b, d = sorted(bd)
+    # Chords incident at a boundary vertex meet at that endpoint; they do not
+    # cross in the polygon interior.  The interleaving test alone misclassifies
+    # the nested case (a,c), (b,c) because one strict interval membership is
+    # true and the shared endpoint membership is false.
+    if {a, c} & {b, d}:
+        return False
     return (a < b < c) != (a < d < c)
 
 

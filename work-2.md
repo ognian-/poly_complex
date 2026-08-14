@@ -1,5 +1,17 @@
 # Work log — Stage II & III of *theory-1.md* (Geometric rewrite theory and circuit syntax)
 
+> **Audit-3 correction (Work 47).**  The original version of this log called
+> equality of final `Phi` values literal macroface endpoint connectivity and
+> described Open Question 25.10 as settled across three layers.  That was too
+> broad.  The repaired macro API now supplies typed reversible certificates
+> whose replay reaches the requested endpoint under an explicit structural
+> equivalence (name, face order, labels, expanded weights, and triangulation),
+> and inverse replay returns to the source.  This is a theorem about the
+> deliberately broad weighted-macroface calculus; it is not connectivity by
+> Stage-I geometric moves.  Exp14 establishes normalization for its declared
+> circuit fragment and finite panel, not unrestricted evaluation-fiber
+> connectivity.  The latter has its own open ledger record.
+
 This file continues `work-1.md`, which completed **Stage I** (the scalar-face
 core: signature, realization, ring operations, local-move rigidity).  Stage I
 ended on four sharp openers, recorded in its §6:
@@ -17,13 +29,13 @@ ended on four sharp openers, recorded in its §6:
   trusted algebraic core.
 
 This log records that **all four threads build cleanly and that each yields a
-concrete, falsifiable result**.  The headline is a clean resolution of Open
-Question 25.10 across syntax layers:
+concrete, falsifiable result**.  With the Work-47 correction, the exact
+connectivity headline is:
 
-> **The fiber `F_p` is disconnected at the face-sum layer (Stage I),
-> connected at the macroface layer (Stage II), and connected at the circuit
-> layer (Stage III) — by a single confluent move (distributivity) whose
-> canonical normal form is the expanded circuit.**
+> **The displayed face-sum examples are disconnected under the Stage-I move
+> set; equal-value weighted macroface objects are connected under the declared
+> broad typed calculus; and the displayed circuit fragment normalizes by
+> distributivity.  No unrestricted evaluation-fiber theorem follows.**
 
 Everything below was produced with **Environment A** (`conda apoly`) plus
 **Environment C** (Lean 4.33 + Mathlib v4.33.0) for the certificates.  Three
@@ -39,11 +51,11 @@ modifying any of its verified behaviour.
 | theory ref. | object | implemented as |
 |---|---|---|
 | §8.1, §18.1–§18.5 | arithmetic-circuit DAG, `eval` functor, Frobenius `Δ`/`ε`, sound rewrites | `apoly.circuit` + exp13 |
-| §8.1, §14, §25.10 | circuit-fiber connectivity (expansion normal form) | `apoly.circuit.fully_expand` + exp14 |
+| §8.1, §14, §25.10 | expansion normal form on the declared circuit fragment/panel | `apoly.circuit.fully_expand` + exp14 |
 | §11.1 | semantic macrofaces (two-layer S → T) | `apoly.macro.barycentric_subdivide_triangulation` + exp15 |
 | §11.2 | independent face weights (eq. 22) | `apoly.macro.split_face_weighted` / `merge_faces` + exp15 |
 | §11.3 | correction complexes as a first-class move | `apoly.macro.attach_correction` + exp15 |
-| §25.10 | macroface-fiber connectivity (positive result) | `apoly.macro.connectivity_sequence` + exp16 |
+| §25.10 | certified endpoint replay in the broad weighted-macroface calculus | `apoly.macro.certified_connectivity_sequence` + corrected exp16 |
 | §20.2 | tropicalization, Minkowski sum of supports | `apoly.tropical` + exp17 |
 | §25.11 | Newton-polytope factorization obstruction | `apoly.tropical.factorization_obstructed` + exp17 |
 | §25.13 | trusted algebraic certificates | `env-lean/EnvLean/Certs.lean` |
@@ -86,7 +98,8 @@ independent polynomial weight `μ(F) ∈ ZZ[X]`.  I made
 (`from_arith`) sets `μ(F) = m(F)`; the §11.2 split operation *only* checks the
 conservation law `Σ μ(F_i) = μ(F)` (eq. 22) and is free to assign arbitrary
 polynomial weights.  This is the cohomological "transfer" view of §11.2 made
-literal, and it is what makes the fiber connect (§3.4).
+literal.  Together with the explicit typed decoration/zero/name moves added in
+Work 47, it gives the broad macroface endpoint paths of §3.4.
 
 ### 1.3 Tropicalization is dropped-coefficient; Newton obstruction is a lattice search
 
@@ -187,10 +200,9 @@ The factored circuit is `O(n)`; the expanded normal form is `O(3^n)`.  Where
 Stage I could only measure this as a coefficient-ℓ¹ count, the circuit layer
 realizes it as a genuine size difference between two morphisms. ✔ §8.1.
 
-### 3.2 Circuit-fiber connectivity (Open Q 25.10) — exp14
+### 3.2 Circuit normalization on the declared fragment — exp14
 
-This is the Stage-III headline.  **The circuit fiber is connected**, by a
-single confluent move:
+The displayed Stage-III panel normalizes by distributivity:
 
 * `a*(b+c)` reaches `a*b+a*c` in **one** distributivity step.
 * `(a+b)*(a+c)` reaches its expanded normal form `a²+ab+ac+bc` in **4**
@@ -202,12 +214,12 @@ single confluent move:
 * **60/60** random product-of-sums circuits expand to their canonical form
   preserving `eval`.
 
-This is the positive counterpart to Stage I: exp11 found `F_{ab}` *disconnected*
-under face-sum moves; exp14 finds the *same* polynomial's circuit-fiber
-*connected*.  **Open Question 25.10 is layer-dependent**: negative at the
-face-sum layer, positive at the circuit layer.  The connecting move is
-distributivity (§8 / §18.4 eq. 30), and the canonical normal form is the
-expanded circuit — the Stage-III analogue of the §13 normal form `N(K)`.
+This is a positive counterpart to the displayed Stage-I example.  On the
+declared generated fragment, the connecting move is distributivity (§8 /
+§18.4 eq. 30), and the canonical output is the expanded circuit — the
+Stage-III analogue of the §13 normal form `N(K)`.  The 60 random cases are
+finite evidence; this experiment does not prove connectivity of every pair in
+an unrestricted evaluation fiber or completeness of the full rewrite system.
 
 ### 3.3 The three §11 remedies (Stage II) — exp15
 
@@ -237,27 +249,30 @@ weighted-macroface object, and each is checked on a concrete polyhedron.
 
 ✔ §11.3, with the "geometric growth" caveat quantified.
 
-### 3.4 Macroface-fiber connectivity (Open Q 25.10, Stage II) — exp16
+### 3.4 Certified macroface endpoint replay (Stage II) — corrected exp16
 
-The Stage-I fiber-rigidity result (exp11) is *reversed* once §11 remedies are
-admitted as moves.  The three structurally distinct `ab` realizations of exp11
-— `pyramid(ab)`, `pyramid(ab)+scaffold`, and the hand-built `ab` — all lift to
-`WeightedComplex`es with the same nonzero-weight multiset `{ab}`.  An explicit
-sound move sequence (merge-all → weighted-split → add zero-scaffolding)
-connects any pair:
+The three structurally distinct `ab` realizations of exp11 — `pyramid(ab)`,
+`pyramid(ab)+scaffold`, and the hand-built `ab` — all lift to
+`WeightedComplex`es with value `ab`.  Work 47 replaces the historical
+value-only check with typed certificates: merges retain both discarded
+decorations, splits retain their parent, zero-face insertion/removal is
+explicit, and permutation, redecoration, and rename are first-class moves.
+Forward replay reaches the requested structural endpoint and inverse replay
+returns to the source, preserving `Phi` at every step.
 
 ```
 pyramid(ab)  --(6 merges)--> 1 face, weight ab
-            --(weighted split)--> 1 face, weight ab
-            --(add 3 zero-scaffolds)--> hand-built ab   [Φ = ab throughout]
+            --(decorated split)--> hand-built faces
+            --(explicit rename)--> hand-built ab   [Φ = ab throughout]
 ```
 
 **3/3 pairs connected.**  Sampling the larger fiber `F_{a+b+c}` (8 glued
 realizations with shuffled monomial order + 1 disjoint realization):
-**9/9** are macroface-connected to the canonical form.  Stage I collapsed all
-of these to one *signature*; Stage II connects the *complexes themselves* by
-sound moves.  This is the second resolution of Open Q 25.10: **connected at
-the macroface layer**.
+**9/9** certificates reach the chosen endpoint and replay inversely.  The
+underlying construction handles every finite equal-value `WeightedComplex`
+accepted by this deliberately broad move system, including repeated/zero
+weights and geometry changes.  It does not turn these moves into local
+polyhedral moves and does not close unrestricted evaluation connectivity.
 
 ### 3.5 Tropicalization & Newton factorization bounds (§20, §25.11) — exp17
 
@@ -304,9 +319,9 @@ trusted algebraic core underpinning every Stage-II/III equality:
   `p = q ↔ ∀ n, p.coeff n = q.coeff n`, via `Mathlib.Polynomial.ext_iff`.
 * **Prop 4.1 (algebraic half)** — `coeffL1` defined as a finite sum of
   `natAbs` coefficients; `coeffL1_stabilises` proven (the ℓ¹-norm is
-  well-defined beyond `natDegree`).  The geometric lower bound is recorded as
-  a *labelled axiom*, marking the algebra/geometry boundary honestly rather
-  than pretending to prove a statement that needs the carrier model.
+  well-defined beyond `natDegree`).  The geometric lower bound needs a typed
+  carrier model and is not declared as an axiom.  The former `True → True`
+  placeholder is quarantined as a deprecated non-propositional `Unit` marker.
 * **§20.2 eq. 35 (1D shadow)** — `newton_degree_mul` and
   `newton_degree_mul_general`: `(p*q).natDegree = p.natDegree + q.natDegree`
   (over `ℤ`), the one-variable Minkowski law.
@@ -319,20 +334,18 @@ and enumeration-based search remains in the Python layer.
 
 ## 4. Headline findings
 
-1. **Open Question 25.10 is layer-dependent, and now answered at three
-   layers.**  The fiber `F_p` is **disconnected** at the face-sum layer
-   (Stage I, exp11), **connected** at the macroface layer (Stage II, exp16),
-   and **connected** at the circuit layer (Stage III, exp14).  Each connecting
-   move set is explicit and sound: merge/weighted-split/zero-scaffold
-   (macroface), distributivity with the expanded-circuit normal form
-   (circuit).
+1. **The syntax layer changes the available connectivity witnesses, but the
+   unrestricted question remains open.**  Exp11 gives disconnected Stage-I
+   examples; corrected exp16 gives exact two-way endpoint certificates in a
+   deliberately broad weighted-macroface calculus; exp14 normalizes its
+   declared circuit fragment and finite panel.  These scoped results do not
+   prove unrestricted evaluation-fiber connectivity.
 
 2. **The Stage-I rigidity is precisely the cost of forgetting syntax.**  Face-sum
-   semantics remembers only the expanded polynomial; that is *why* its fibers
-   are rigid.  Re-introducing either geometric weights (§11.2) or explicit
-   circuit nodes (§18) restores connectivity — the two remedies are dual: one
-   keeps the geometry and frees the weights, the other keeps the algebra and
-   frees the factorization.
+   semantics remembers only the expanded polynomial; the displayed fibers are
+   rigid under the declared Stage-I moves.  Independent weights (§11.2) and
+   explicit circuit nodes (§18) supply broader scoped transformations, but
+   neither result is silently promoted to the unrestricted rewrite theory.
 
 3. **The exp12 separation is now a circuit-theoretic fact.**  `(a+b+c)^6` is a
    circuit of size 11 factored and 730 expanded.  The face-sum layer is
@@ -404,11 +417,11 @@ The Stage II/III picture sharpens the boundary of the remaining work:
   Khovanov-style cube of resolutions (§17.6) is the categorification candidate.
 
 * **Formal geometry in Lean (§25.13).**  `Certs.lean` proves the algebraic
-  half of Prop 4.1 and states the geometric half as an axiom.  A full
-  formalization would define the arithmetic-complex structure in Lean and
-  discharge that axiom — closing the last algebra/geometry seam and turning
-  the macroface-fiber connectivity of exp16 into a theorem rather than an
-  experiment.
+  half of Prop 4.1.  It deliberately does not postulate the geometric half: a
+  full formalization must first define arithmetic complexes and then state and
+  prove the carrier lower bound with those typed hypotheses.  Macroface
+  endpoint replay is currently a checked constructive Python contract, not a
+  Lean theorem about geometric carriers.
 
 * **Confluence & critical pairs at the circuit layer.**  `fully_expand` gives
   a confluent normal form, but the *full* rewrite theory (distributivity +

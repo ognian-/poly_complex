@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_after_work": 46,
+  "updated_after_work": 67,
   "status_vocabulary": [
     "proved",
     "computed",
@@ -71,7 +71,7 @@
     "sixj.fibonacci-spherical-projection": ["apoly/spherical.py", "experiments/exp58_spherical_dw.py", "work-43.md"],
     "dw.z2-branched-cocycles": ["apoly/spherical.py", "experiments/exp58_spherical_dw.py", "work-43.md"],
     "statesum.rank-two-induced-panel": ["apoly/spherical.py", "experiments/exp58_spherical_dw.py", "work-43.md"],
-    "boundary.phi-tv-pairing": ["experiments/exp58_spherical_dw.py", "work-43.md"],
+    "boundary.phi-tv-pairing": ["apoly/boundary_state.py", "experiments/exp73_boundary_pairing.py", "work-58.md"],
     "rewrite.finite-occurrence-fiber": ["apoly/polygraph.py", "experiments/exp59_rewrite_fiber.py", "work-44.md"],
     "rewrite.finite-polygraphic-invariants": ["apoly/polygraph.py", "experiments/exp59_rewrite_fiber.py", "work-44.md"],
     "rewrite.finite-normal-section": ["apoly/polygraph.py", "experiments/exp59_rewrite_fiber.py", "work-44.md"],
@@ -84,7 +84,26 @@
     "carrier.local-link-certificates": ["apoly/certification.py", "experiments/exp61_cat_carrier.py", "work-46.md"],
     "carrier.certified-pachner-history": ["apoly/certification.py", "experiments/exp61_cat_carrier.py", "work-46.md"],
     "carrier.poincare-a5-separator": ["apoly/certification.py", "experiments/exp61_cat_carrier.py", "work-46.md"],
-    "carrier.global-recognition": ["apoly/certification.py", "experiments/exp61_cat_carrier.py", "work-46.md"]
+    "carrier.global-recognition": ["apoly/certification.py", "apoly/recognition.py", "apoly/global_recognition.py", "experiments/exp75_recognition_backend.py", "experiments/exp76_global_recognition.py", "work-60.md", "work-61.md"],
+    "macro.literal-endpoint-replay": ["apoly/macro.py", "experiments/exp62_contracts.py", "work-47.md"],
+    "newton.exact-affine-hull": ["apoly/newton.py", "experiments/exp62_contracts.py", "work-47.md"],
+    "rewrite.unrestricted-evaluation-connectivity": ["audit-3.md", "audit-3-coverage.md", "work-47.md"],
+    "rewrite.persistent-higher-cells": ["apoly/rewrite_tower.py", "experiments/exp64_rewrite_tower.py", "work-49.md", "apoly/polygraph3.py", "experiments/exp65_rewrite_3coherence.py", "work-50.md"],
+    "rewrite.four-rule-ac-convergence": ["apoly/ac_rewrite.py", "env-lean/EnvLean/ACRewrite.lean", "experiments/exp66_ac_termination.py", "work-51.md", "apoly/ac_completion.py", "env-lean/EnvLean/ACCompletion.lean", "experiments/exp67_ac_completion.py", "work-52.md"],
+    "rewrite.four-rule-fdt": ["apoly/ac_rewrite.py", "env-lean/EnvLean/ACRewrite.lean", "experiments/exp66_ac_termination.py", "work-51.md", "apoly/ac_completion.py", "env-lean/EnvLean/ACCompletion.lean", "experiments/exp67_ac_completion.py", "work-52.md"],
+    "defect.hexagon-syzygies": ["apoly/defect_resolution.py", "experiments/exp68_defect_resolution.py", "work-53.md"],
+    "incidence.orlik-terao-closure": ["apoly/defect_resolution.py", "experiments/exp68_defect_resolution.py", "work-53.md"],
+    "toric.geometric-lifts": ["apoly/geometric_lifts.py", "experiments/exp69_geometric_lifts.py", "work-54.md"],
+    "polytope.hexagon-persistence": ["apoly/polytope_invariants.py", "apoly/secondary.py", "experiments/exp70_secondary_persistence.py", "work-55.md"],
+    "category.unital-lawvere": ["apoly/lawvere.py", "experiments/exp63_lawvere.py", "env-lean/EnvLean/Lawvere.lean", "work-48.md"],
+    "category.rank-two-ribbon-fixed": ["apoly/rank2_braiding.py", "experiments/exp71_rank2_ribbon.py", "work-56.md"],
+    "category.rank-two-ribbon-modular": ["apoly/rank2_braiding.py", "experiments/exp71_rank2_ribbon.py", "work-56.md", "apoly/modular.py", "experiments/exp72_modular_tube.py", "work-57.md"],
+    "categorification.filtered-geometric": ["apoly/filtered_cat.py", "experiments/exp74_filtered_categorification.py", "work-59.md"],
+    "deformation.quantum-plane-hochschild": ["apoly/deformation.py", "experiments/exp79_hochschild.py", "work-64.md"],
+    "realization.u24-pgl-monodromy": ["apoly/realization_scheme.py", "apoly/realization_monodromy.py", "experiments/exp80_realization_monodromy.py", "work-65.md"],
+    "complexity.minimal-geometry-circuit": ["apoly/complexity.py", "apoly/newton.py", "apoly/morse.py", "env-lean/EnvLean/CarrierSignature.lean", "experiments/exp81_geometry_complexity.py", "work-66.md"],
+    "category.uapoly-universality": ["apoly/uapoly.py", "env-lean/EnvLean/UAPoly.lean", "experiments/exp82_uapoly_capstone.py", "work-67.md", "theory-1.md"],
+    "ball-search.bounded-universe-classification": ["apoly/ball_census.py", "experiments/exp77_ball_census.py", "work-62.md", "apoly/ball_kernel.py", "experiments/exp78_ball_kernel.py", "work-63.md"]
   },
   "records": [
     {
@@ -484,13 +503,13 @@
     {
       "id": "boundary.phi-tv-pairing",
       "status": "open",
-      "object": "a boundary observable pairing the face polynomial Phi with a TV state-space vector",
-      "hypotheses": ["an explicit boundary condition or module-category object", "a constructed observable O_l", "a verified cylinder projector and pairing"],
-      "quantifiers": "not established for any nontrivial monomial boundary example",
-      "scope": "the rank-two Frobenius boundary algebra and spherical bulk data do not automatically define a map from Phi labels to TV boundary labels",
-      "evidence": ["experiments/exp58_spherical_dw.py", "work-43.md §7"],
-      "permitted_wording": "a Phi-to-TV boundary pairing remains an explicit open construction",
-      "forbidden_wording": "Phi is already a boundary specialization of the constructed TV theory"
+      "object": "a boundary observable pairing the formal face polynomial Phi with a TV state-space vector without collapsing its independent scalar labels",
+      "hypotheses": ["an explicit spherical boundary algebra or module object and marked boundary state space", "a label dictionary that distinguishes scalar zero, tensor-unit simple 0, and independent formal variables", "cylinder projectors, triangulation intertwiners, boundary vectors, a natural observable, and gluing over the quantified family"],
+      "quantifiers": "the regular A=1 simple-label ansatz is computed for every finite signed monomial family in ZZ[a,b], but the desired formal pairing remains unconstructed beyond that obstructed ansatz",
+      "scope": "for Fibonacci and pointed Z/2 regular boundaries, the declared fusion-ring state and dimension observable give exactly f(d_X,d_X), obey basis naturality and gluing, and cannot recover formal f(a,b) because a-b lies in the state-map kernel; the exact Fibonacci state and pairing kernel is <a-b,b^2-b-1>, while pointed state and pairing kernels are respectively <a-b,b^2-1> and <a-1,b-1>; other boundary algebras, module categories, markings, and observables remain open",
+      "evidence": ["apoly/boundary_state.py", "experiments/exp73_boundary_pairing.py", "work-58.md"],
+      "permitted_wording": "the regular-simple boundary ansatz has exact projectors and a natural gluing pairing, but it only gives the categorical-dimension specialization and is obstructed from realizing formal Phi",
+      "forbidden_wording": "Phi is a TV boundary state by definition, the regular-simple obstruction excludes all boundary conditions, or a one-dimensional unmarked sphere encodes an independent monomial family"
     },
     {
       "id": "rewrite.finite-occurrence-fiber",
@@ -626,14 +645,223 @@
     },
     {
       "id": "carrier.global-recognition",
+      "status": "proved",
+      "object": "total PL 3-sphere and 3-ball recognition on the advertised finite abstract-simplicial class",
+      "hypotheses": ["a nonempty finite connected abstract simplicial tetrahedral complex passing the exact Work-46 combinatorial 3-manifold gate", "the PL ball-capping and Schoenflies equivalence", "the pinned Regina 7.4.1 complete S3 recognition theorem through the independently reviewed Work-60 bridge"],
+      "quantifiers": "every valid closed or real-boundary complex in the advertised finite abstract-simplicial input class, without a size or Pachner-depth bound",
+      "scope": "closed inputs use the trusted total S3 backend; real-boundary inputs are balls exactly when they have one certified S2 boundary and their replayed simplicial cone cap is recognized as S3; the separate bounded Pachner API remains three-valued and generalized, ideal, self-identified, malformed, or singular triangulations are outside this API",
+      "evidence": ["apoly/certification.py", "apoly/recognition.py", "apoly/global_recognition.py", "experiments/exp75_recognition_backend.py", "experiments/exp76_global_recognition.py", "work-60.md", "work-61.md"],
+      "permitted_wording": "relative to the pinned complete Regina S3 theorem and the stated PL capping theorem, S3 and B3 are decided on every input in the advertised abstract-simplicial class",
+      "forbidden_wording": "the project emits a verified normal-surface proof trace, recognizes generalized or ideal triangulations, or proves bounded Pachner search complete"
+    },
+    {
+      "id": "macro.literal-endpoint-replay",
+      "status": "proved",
+      "object": "certified connectivity of finite weighted macroface presentations with literal structural endpoints",
+      "hypotheses": ["finite ordered valid semantic-face lists", "supported scalar/text label data or finite tuple/list composites, canonicalized recursively to immutable decorations", "equal expanded polynomial values", "the declared broad macro move family of merge, split, zero insertion/removal, permutation, rename, and redecoration"],
+      "quantifiers": "every pair of finite valid WeightedComplex objects with equal Phi",
+      "scope": "structural endpoint equality means literal name, face order, canonicalized vertex labels, and triangulations plus exact expanded-polynomial weights; every typed certificate retains immutable discarded data, replays, and inverts; unsupported custom mutable label objects are rejected; this is not geometric locality or unrestricted rewrite connectivity",
+      "evidence": ["apoly/macro.py", "experiments/exp62_contracts.py", "work-47.md"],
+      "permitted_wording": "the declared weighted macroface fiber is connected by replayable reversible certificates reaching the requested structural endpoint",
+      "forbidden_wording": "equal Phi implies connectivity by the project's geometric or unrestricted rewrite moves"
+    },
+    {
+      "id": "newton.exact-affine-hull",
+      "status": "proved",
+      "object": "fail-closed exact Newton hull and affine-dimension contract",
+      "hypotheses": ["finite integral support in a fixed exponent-coordinate order", "Sage Polyhedron over QQ as the explicitly trusted exact backend"],
+      "quantifiers": "every support accepted by the exact API",
+      "scope": "sparse exponents, rational hull construction, integral returned vertices, ambient dimension, and affine dimension use exact arithmetic; empty dimension is -1 and point dimension is 0; no floating fallback or extension-complexity theorem is included",
+      "evidence": ["apoly/newton.py", "experiments/exp62_contracts.py", "work-47.md"],
+      "permitted_wording": "relative to the named exact Sage backend, the Newton API returns the exact lattice hull and declared affine/ambient dimensions or fails closed",
+      "forbidden_wording": "the historical floating Qhull and rounded LP path was exact"
+    },
+    {
+      "id": "rewrite.unrestricted-evaluation-connectivity",
       "status": "open",
-      "object": "recognition of an arbitrary triangulated 3-sphere or 3-ball",
-      "hypotheses": ["an independently supplied finite triangulation"],
-      "quantifiers": "arbitrary inputs",
-      "scope": "local links, homology, pi1 presentations, finite-target detectors, and supplied-history replay are useful certificates but do not form a complete global recognizer",
-      "evidence": ["apoly/certification.py", "experiments/exp61_cat_carrier.py", "work-46.md §11"],
-      "permitted_wording": "arbitrary sphere/ball recognition remains open in this project",
-      "forbidden_wording": "the Work-46 certificate API recognizes every 3-sphere or 3-ball"
+      "object": "connectivity classification of unrestricted fibers of arithmetic evaluation",
+      "hypotheses": ["the full declared syntax and move presentation", "equality of polynomial evaluations"],
+      "quantifiers": "all terms or geometric presentations in the unrestricted declared object",
+      "scope": "finite fibers, one macroface move category, and a scoped four-rule convergence theorem do not establish the converse from equal evaluation to rewrite connectivity",
+      "evidence": ["audit-3.md", "audit-3-coverage.md", "work-47.md"],
+      "permitted_wording": "unrestricted evaluation-fiber connectivity remains open",
+      "forbidden_wording": "a bounded or macroface connectivity result classifies every evaluation fiber"
+    },
+    {
+      "id": "rewrite.persistent-higher-cells",
+      "status": "computed",
+      "object": "natural occurrence-level 3-cells in the stable bounded rewrite tower",
+      "hypotheses": ["the Work-49 nearest-join stable cell tower", "the declared U_(4,3), U_(5,3), and U_(5,4) x-fibers", "tower-stable lex-first normal paths", "only replayable nondegenerate natural spherical comparisons are attached"],
+      "quantifiers": "every edge, genuine branching disk, 2-cycle, and retained Work-49 class in the three named finite stages",
+      "scope": "candidate counts are 83, 580, 845; degenerate comparisons are 62, 344, 506; attached natural 3-cells are 21, 236, 339; their integral boundary columns form bases of ker(d2), so ordinary and selected gauge-equivalent sign-transport H2 and H3 vanish at every stage; all 21 original persistent classes have explicit natural fillings; removing one attached cell yields H2=Z separated by a primitive dual cocycle; this is bounded cellular 3-coherence, not unrestricted coherent normalization or FDT",
+      "evidence": ["apoly/rewrite_tower.py", "experiments/exp64_rewrite_tower.py", "work-49.md", "apoly/polygraph3.py", "experiments/exp65_rewrite_3coherence.py", "work-50.md"],
+      "permitted_wording": "in the three declared bounded rewrite complexes, replayable normalization-natural spheres form an exact integral basis of every identity-among-relations module and are stable under the stated inclusions",
+      "forbidden_wording": "the bounded natural spheres prove global coherent normalization, unrestricted evaluation connectivity, or finite derivation type"
+    },
+    {
+      "id": "rewrite.four-rule-ac-convergence",
+      "status": "open",
+      "object": "termination and confluence modulo AC of the four-rule binary semiring fragment",
+      "hypotheses": ["the raw binary term algebra on variables, constants 0 and 1, and binary ADD and MUL", "the explicit congruence generated only by associativity and commutativity of ADD and MUL", "the contextual orientation add-zero, mul-one, mul-zero, and distributive expansion only"],
+      "quantifiers": "all raw binary terms and all contextual steps modulo the declared AC congruence",
+      "scope": "Work 51 proves global termination; Work 52 symbolically enumerates and joins all 814 strict rewrite/rewrite critical origins, but the formal modulo-equations bridge remains open at the x+0 add-zero/add-commutativity peak because no convergent oriented E or rewrite/equation coherence family was supplied",
+      "evidence": ["apoly/ac_rewrite.py", "env-lean/EnvLean/ACRewrite.lean", "experiments/exp66_ac_termination.py", "work-51.md", "apoly/ac_completion.py", "env-lean/EnvLean/ACCompletion.lean", "experiments/exp67_ac_completion.py", "work-52.md"],
+      "permitted_wording": "the exact four-rule relation globally terminates and every occurrence-complete strict rewrite/rewrite critical origin computed modulo AC joins; convergence remains open pending the proof-level rewrite/equation bridge",
+      "forbidden_wording": "strict AC-class endpoint joins, termination, or a bounded normal-form scan alone prove local confluence or convergence modulo the explicit equation proofs"
+    },
+    {
+      "id": "rewrite.four-rule-fdt",
+      "status": "open",
+      "object": "finite coherent homotopy basis for the four-rule binary semiring presentation modulo AC",
+      "hypotheses": ["the scoped four-rule convergence theorem", "a convergent oriented modulo polygraph E presenting the explicit ADD/MUL AC equations", "all strict rewrite/rewrite and rewrite/equation generating confluences", "a coherent extension S(E), E-normalization, and diconvergence in Dupont--Malbos Corollary 6.2.4"],
+      "quantifiers": "the exact four-rule raw binary presentation and proof paths modulo its four declared AC equations",
+      "scope": "Work 52 verifies the finite strict AC-unifier and join inputs but retains the selected size-minimal missing rewrite/equation square x+0; Work 51's symmetric AC congruence is not the convergent oriented E required by the named coherent-completion theorem, and no S(E) or finite coherent basis is constructed",
+      "evidence": ["apoly/ac_rewrite.py", "env-lean/EnvLean/ACRewrite.lean", "experiments/exp66_ac_termination.py", "work-51.md", "apoly/ac_completion.py", "env-lean/EnvLean/ACCompletion.lean", "experiments/exp67_ac_completion.py", "work-52.md"],
+      "permitted_wording": "the scoped FDT record remains open at an explicit coherent-modulo-equations hypothesis, despite the complete strict critical join calculation",
+      "forbidden_wording": "termination plus strict critical endpoint joinability supplies the finite Squier basis or finite derivation type"
+    },
+    {
+      "id": "defect.hexagon-syzygies",
+      "status": "computed",
+      "object": "occurrence-level, six-generator, and minimal free resolutions of the selected hexagon defect ideal, with graph-cycle comparison maps",
+      "hypotheses": ["the fixed 14-vertex labelled hexagon flip graph", "all 21 oriented edge occurrences and the six exact signed nonzero defects", "coefficient ring QQ[a,b]", "standard homogenisation QQ[a,b,h] with all variables of degree one"],
+      "quantifiers": "every vertex, edge occurrence, graph cycle, and associahedral two-face of the selected finite flip graph",
+      "scope": "exact raw, compressed, and minimal resolutions and integral comparison maps; graph boundaries and scalar syzygies are not promoted to polygraphic coherence cells",
+      "evidence": ["apoly/defect_resolution.py", "experiments/exp68_defect_resolution.py", "work-53.md"],
+      "permitted_wording": "the selected defect ideal has exact raw, compressed, and minimal resolutions; its eight graph-cycle directions inject into raw syzygies, have rank-three compressed image, and miss the essential Koszul direction",
+      "forbidden_wording": "algebraic syzygies or associahedral face boundaries are automatically rewrite 2-cells or 3-cells, or the selected comparison classifies other graphs"
+    },
+    {
+      "id": "incidence.orlik-terao-closure",
+      "status": "computed",
+      "object": "scheme-theoretic reciprocal closure of the fixed represented U_(2,4) circuit ideal",
+      "hypotheses": ["A=[[1,0,1,1],[0,1,2,3]] over QQ", "all four coefficient-sensitive circuit polynomials", "saturation by x0*x1*x2*x3"],
+      "quantifiers": "the one fixed represented-matroid scheme",
+      "scope": "equality of the circuit ideal, its torus saturation, and the inverse-graph elimination closure; not an arbitrary-matroid theorem",
+      "evidence": ["apoly/defect_resolution.py", "experiments/exp68_defect_resolution.py", "work-53.md"],
+      "permitted_wording": "the fixed represented U_(2,4) circuit ideal is prime of dimension two, already coordinate-product saturated, and equals the independently eliminated reciprocal closure",
+      "forbidden_wording": "this one example proves a scheme-closure theorem or realization-space classification for arbitrary matroids"
+    },
+    {
+      "id": "toric.geometric-lifts",
+      "status": "computed",
+      "object": "bounded geometric lift classification of the four Graver swaps and T0--T9 in the selected hexagon",
+      "hypotheses": ["boundary labels [1,a,b,1,1,1]", "the combinatorial disk grammar with named interior vertices 6 and 7", "auxiliary labels {-1,0,1}, at most two auxiliary vertices, and at most eight faces", "reversible 2<->2 flips and stellar 1<->3 moves", "literal core incidence and full-face polynomial equality for a lift"],
+      "quantifiers": "all 9,590 carriers, all 72,282 directed move occurrences, all four fixed Graver swaps, and both selected endpoint lifts",
+      "scope": "complete classification inside the declared finite grammar; geometry-only balanced paths are distinct from edgewise-exact paths",
+      "evidence": ["apoly/geometric_lifts.py", "experiments/exp69_geometric_lifts.py", "work-54.md"],
+      "permitted_wording": "none of the three proper Graver intermediates has a carrier lift in the declared grammar; T0 is isolated in its exact component, while the shortest balanced geometric endpoint path is the three-flip debt-height-two path",
+      "forbidden_wording": "the bounded no-lift result proves failure of arbitrary geometric generation, stellar or macroface lifts, signed gadgets, or paths outside the declared grammar"
+    },
+    {
+      "id": "polytope.hexagon-persistence",
+      "status": "computed",
+      "object": "exact GKZ secondary polytope, signature image and target slice, normalized interval fiber polytope, and lower-star merge invariants of the selected labelled hexagon",
+      "hypotheses": ["the fixed rational convex realization ((0,0),(2,0),(3,1),(2,3),(0,3),(-1,1)) with normalized triangle areas", "labels [1,a,b,1,1,1] and all 14 polygon triangulations with their 21 flips", "the signature target (1,1,1,1), projection h(z)=sum_i 2^i z_i, and normalized edge-section integral convention", "raw and centered rational specialization (a,b)=(2,5), plus the separately declared coefficient-l1 debt filtration", "exact batched lower-star ties over QQ"],
+      "quantifiers": "all 14 triangulations, 21 flips, nine distinct signatures, 576 vertices of the selected nonnegative target slice, nine monotone source-sink paths, ten potential-equality walls, and every sublevel of the three declared finite filtrations",
+      "scope": "computes exact dimensions, facets, active normal rows, the named normalized Billera-Sturmfels interval fiber polytope, H0 barcodes, merge quotients, and Work-53 syzygy comparisons; minimum extension complexity, other realizations, labels, projections, absolute-debt chambers, arbitrary Reeb graphs, and higher fillers remain open",
+      "evidence": ["apoly/polytope_invariants.py", "apoly/secondary.py", "experiments/exp70_secondary_persistence.py", "work-55.md"],
+      "permitted_wording": "the selected labelled hexagon has the computed exact GKZ, signature-slice, normalized interval-fiber-polytope, and declared lower-star persistence invariants",
+      "forbidden_wording": "a graph potential alone is a fiber polytope, the displayed facets are minimum-size extensions, the result classifies arbitrary labels or realizations, or a scalar cycle supplies a higher coherence cell"
+    },
+    {
+      "id": "category.unital-lawvere",
+      "status": "proved",
+      "object": "unital cartesian integer-polynomial semantic-kernel quotient",
+      "hypotheses": ["natural-number input and output arities", "finite tuples in ZZ[x0,...,x_(n-1)]", "the separate CartesianDiagram signature with nullary zero and one, arithmetic, copy, deletion, and finite cartesian permutations", "kernel equivalence defined by exact polynomial-tuple evaluation"],
+      "quantifiers": "all finite n,m, every tuple in ZZ[x0,...,x_(n-1)]^m, and every well-typed CartesianDiagram in the declared syntax",
+      "scope": "constructive Python reification and structural derivations prove evaluator/reifier identities; the Lean finite-variable theorem proves polynomial and tuple reification plus quotient normalization; the 18 displayed equations are sound but their syntactic completeness is explicitly undetermined; genuine braid crossings remain separate",
+      "evidence": ["apoly/lawvere.py", "experiments/exp63_lawvere.py", "env-lean/EnvLean/Lawvere.lean", "work-48.md"],
+      "permitted_wording": "the declared unital cartesian semantic-kernel quotient is exactly normalized by finite tuples of integer polynomials",
+      "forbidden_wording": "the displayed equations present every braided, Frobenius, ribbon, or geometric relation or solve those word problems"
+    },
+    {
+      "id": "category.rank-two-ribbon-fixed",
+      "status": "computed",
+      "object": "gauge-orbit classification of pivotal, spherical, braided, and ribbon data for four fixed rank-two associators",
+      "hypotheses": ["the normalized pointed Z/2 associators lambda=+1,-1 and the fixed Fibonacci and Yang-Lee associators", "the exact embedded fields QQ, QQ(i), and L=QQ(zeta_5,b_F,b_Y)", "unit-normalized multiplicity-free vertex gauge with the stated pivotal and square-root conventions"],
+      "quantifiers": "all 8 braided and all 12 ribbon gauge orbits over the four fixed associators; both complete hexagon families; all 20 Work-42 support points under the declared partial raw-coordinate map",
+      "scope": "classifies only the four fixed associators; it stops at the ribbon gauge-orbit split, while the separate Work-57 modular record supplies the completed modular or premodular disposition; the Work-42 map is literal raw-coordinate overlap rather than categorical realizability",
+      "evidence": ["apoly/rank2_braiding.py", "experiments/exp71_rank2_ribbon.py", "work-56.md"],
+      "permitted_wording": "the four fixed associators have 8 braided and 12 ribbon gauge classes, split into 4 degenerate and 8 modular-candidate ribbon classes, with the stated stabilizers and exact Galois and reverse actions",
+      "forbidden_wording": "all rank-two based rings are classified, this record alone proves modularity, or the other 19 Work-42 points are categorically unrealizable"
+    },
+    {
+      "id": "category.rank-two-ribbon-modular",
+      "status": "computed",
+      "object": "fixed-rule braided, ribbon, modular or premodular, center, FS, and closed-invariant package",
+      "hypotheses": ["the two normalized pointed Z/2 associators and the fixed Fibonacci and Yang-Lee associators", "the exact Work-56 fields, pivotal roots, gauge groups, braidings, twists, and equivalence relation", "the convention-fixed oriented tetrahedral and RT surgery normalizations recorded in Works 56-57"],
+      "quantifiers": "all 12 ribbon gauge orbits over the four fixed associators, their six spherical inputs, and every entry of the explicitly named finite local-move, link, and manifold panels",
+      "scope": "8 direct rows are modular and 4 pointed lambda=+1 rows remain degenerate or premodular; every row has an exact four-simple Drinfeld-center or tube profile, second FS indicators, right and left trefoil values, and a closed TV panel; direct Verlinde and RT surgery are used only on the 8 nonsingular rows; no arbitrary rank-two or Morita classification",
+      "evidence": ["apoly/rank2_braiding.py", "experiments/exp71_rank2_ribbon.py", "work-56.md", "apoly/modular.py", "experiments/exp72_modular_tube.py", "work-57.md"],
+      "permitted_wording": "for the four fixed associators, all retained ribbon orbits have exact modular or premodular dispositions and exact center, FS, trefoil, and closed TV profiles in the declared conventions",
+      "forbidden_wording": "all rank-two based rings, modular categories, tube algebras, Morita classes, local systems, or closed 3-manifold invariants are classified"
+    },
+    {
+      "id": "categorification.filtered-geometric",
+      "status": "computed",
+      "object": "objectwise integral filtered functor on the named thin zero-defect flip groupoid M0",
+      "hypotheses": ["the 14 labelled hexagon triangulations and the four directed zero-defect generator occurrences with literal face bijections", "the direct-sum coefficient, reduced Work-49/50, and reduced Work-53 occurrence complexes", "the absolute T0-anchored semantic-height filtration and declared Tietze pair"],
+      "quantifiers": "all 14 objects, 18 morphisms, 26 functor-composition laws, both predecessor naturality families, and every equal-Phi cross-component pair of M0",
+      "scope": "constructs exact integral bicomplexes, filtered generator maps and homotopies, E0/E1/E2 pages, and an objectwise filtered Tietze retraction; exactly three equal-Phi pairs are strict cross-component separators; all nonzero-defect flips, the full connected flip graph, nonidentity loops, monodromy, and every other move family are excluded",
+      "evidence": ["apoly/filtered_cat.py", "experiments/exp74_filtered_categorification.py", "work-59.md"],
+      "permitted_wording": "on the finite category M0, the declared objectwise filtered complexes and occurrence-compatible maps form a functor and yield exactly three strict equal-Phi cross-component separators",
+      "forbidden_wording": "the filtration is invariant under the full flip graph, supplies nontrivial monodromy, or distinguishes objects connected by a declared move"
+    },
+    {
+      "id": "deformation.quantum-plane-hochschild",
+      "status": "computed",
+      "object": "regular-bimodule Hochschild deformation complex of the fixed two-generator quantum plane",
+      "hypotheses": ["R=QQ[q,q^-1] and A_R=R<x,y>/(yx-qxy)", "regular A_R bimodule and internal ZZ^2 grading", "the relation-oriented two-generator quantum Koszul resolution", "generic fiber QQ(q), named fibers q=1 and q=-1, and the separate q=exp(h) formal deformation of QQ[x,y]"],
+      "quantifiers": "all PBW relation-cochain bidegrees for the displayed HH2 boundary formula; the full two-generator resolution over the Laurent base with machine saturation through internal bidegree (6,6); the unbounded polynomial exponent identities and exhaustive finite adversarial panels stated in Work 64",
+      "scope": "exact HH2 representatives and coboundaries, HH3 vanishing, generic and named special-fiber rank jumps, commutative-fiber cup and bracket data, and the explicit first obstruction for q=exp(h)",
+      "evidence": ["apoly/deformation.py", "experiments/exp79_hochschild.py", "work-64.md"],
+      "permitted_wording": "for the fixed regular-bimodule quantum plane, the graded Hochschild classes, named specializations, and explicit q=exp(h) obstruction are computed exactly in the stated conventions",
+      "forbidden_wording": "arbitrary bimodules, all roots of unity, all noncommutative deformations, PBW or formality classification, or a geometric realization"
+    },
+    {
+      "id": "realization.u24-pgl-monodromy",
+      "status": "computed",
+      "object": "saturated represented U_(2,4)/PGL2 realization quotient and the primitive double-cover homology monodromy",
+      "hypotheses": ["the algebraic family over QQ and complex-analytic monodromy after base change QQ to C", "all six 2x2 minors inverted before taking the ordered quotient", "ordered M_(0,4), effective S3 orbifold, coarse j-line, and noneffective S4 stack kept separate", "the explicit affine frame (infinity,0,1,lambda) and Work-45 zero-based B3 convention", "primitive H1 slopes of the branched double cover modulo simultaneous sign"],
+      "quantifiers": "the full represented U_(2,4) family and all 24 label permutations; all words in the ordered free group under the displayed monodromy homomorphism; the finite adversarial panels in Experiment 80",
+      "scope": "exact full forbidden-minor and projective-irrelevant saturation, quotient and punctures, ordinary and effective-orbifold presentations, the noneffective V4 kernel, framed disk-to-sphere kernel, and one nontrivial equal-Phi local system",
+      "evidence": ["apoly/realization_scheme.py", "apoly/realization_monodromy.py", "experiments/exp80_realization_monodromy.py", "work-65.md"],
+      "permitted_wording": "for the represented all-minors-nonzero U_(2,4) family, the ordered cross-ratio quotient and selected projective-homology monodromy are computed exactly with an explicit framed Work-45 comparison",
+      "forbidden_wording": "a general component or fundamental-group algorithm for arbitrary realization spaces, a projective loop canonically defines an ordinary disk braid without a frame, or the selected monodromy is faithful on the full noneffective S4 stack"
+    },
+    {
+      "id": "complexity.minimal-geometry-circuit",
+      "status": "computed",
+      "object": "flat signed-monomial presentations of p_n=product_i(1+x_i) versus a concrete shared binary DAG, together with the complete frozen Work-62 geometry, Morse, and circuit panel",
+      "hypotheses": ["integer signed literal faces, including an explicit count of active monomials outside the squarefree target support", "binary operation size for the parametric DAG; the declared k-ary apoly.circuit implicit-fan-out convention for the finite comparisons, with explicit-copy size retained separately", "the exact Sage-QQ Newton backend, trivial-valuation minimum tropical convention, and the frozen Work-62 census digest 601c3a79e5201b9c5e19419315a9059512c07d2e7ec736b2c14fd10af37d1073", "discrete Morse theory on the triangulated boundary S2 with every Hasse matching enumerated"],
+      "quantifiers": "all n>=0 for the formal coefficient-l1 lower bound and displayed linear DAG bound, with a strict gap for n>=3; exact Newton and tropical rows through n=8; all 1,470 frozen labelled presentations, 298 Phi fibres, and every acyclic boundary matching",
+      "scope": "the exact cube support, decomposition, width, and fan formulas, one semantic-fibre Pareto classification, relative and transferred decorated Morse minima, and retained failures of four naive shared-circuit and Morse inequalities",
+      "evidence": ["apoly/complexity.py", "apoly/newton.py", "apoly/morse.py", "env-lean/EnvLean/CarrierSignature.lean", "experiments/exp81_geometry_complexity.py", "work-66.md"],
+      "permitted_wording": "the product family has a proved exponential flat-literal active-face lower bound and a concrete linear shared DAG, while the frozen Work-62 panel has a complete exact Pareto and exhaustive Morse or circuit classification in the declared conventions",
+      "forbidden_wording": "a minimum circuit theorem, an efficient or canonical optimizer for arbitrary carriers, a universal Morse or circuit bound, or an unrestricted extension-complexity, persistence, genus, embedding, or crossing-number result"
+    },
+    {
+      "id": "category.uapoly-universality",
+      "status": "conditional",
+      "object": "separately typed scalar, fixed ribbon and state-sum, boundary, and geometric UAPoly presentations",
+      "hypotheses": ["the Work-48 cartesian scalar semantic-kernel quotient", "the fixed Work-56 ribbon, Work-57 state-sum, and Work-58 regular-boundary data remain separately typed", "a geometric presentation names its exact typed move family and supplies move soundness", "identification of a geometric move quotient with the semantic image additionally assumes global geometric-kernel completeness"],
+      "quantifiers": "all finite scalar arities and integer-polynomial tuples; all 12 fixed ribbon and state-sum rows and three regular-boundary rows; every declared geometric presentation only under its explicit completeness hypothesis",
+      "scope": "the scalar evaluator-kernel quotient has an imported formal equivalence and every declared move quotient has the exact quotient universal property; fixed extension data replay in separate targets; geometric semantic injectivity remains conditional because neither scoped Work 52 nor bounded Work 63 proves global completeness",
+      "evidence": ["apoly/uapoly.py", "env-lean/EnvLean/UAPoly.lean", "experiments/exp82_uapoly_capstone.py", "work-67.md", "theory-1.md"],
+      "permitted_wording": "the exact scalar semantic-kernel quotient is equivalent to integer-polynomial tuples, fixed ribbon, state-sum, and boundary semantics are separately typed, and a geometric move quotient has the stated conditional kernel presentation",
+      "forbidden_wording": "the implemented moves are exactly all universally valid geometric arithmetic relations, cartesian symmetry carries nontrivial ribbon braiding, or bounded or scoped computations discharge global geometric completeness"
+    },
+    {
+      "id": "ball-search.bounded-universe-classification",
+      "status": "computed",
+      "object": "independently enumerated bounded 3-ball census and exact induced and expanded semantic-fiber move classification",
+      "hypotheses": ["the frozen Work-62 bounds of at most five vertices, four tetrahedra, coefficient l1 at most six, and alphabet {-1,0,1,a,b}", "the advertised-class total recognizer and frozen Work-62 payload", "the six guarded move directions, reversible retained-occurrence convention, complete original-bound exits, and Work-63 expansion to six vertices and six tetrahedra"],
+      "quantifiers": "all 1,470 labelled classes in 298 exact semantic fibers over four unlabelled census carriers, every one of their 3,920 guarded occurrences and 42,525 exits, and the exhausted 15,849-state all-seed forward closure with 48,907 exact directed occurrences",
+      "scope": "the bounded original universe has 436 reversible induced components and 44 fragmented fibers; every one of 70,847 equal-Phi pairs has an exact path or induced obstruction; the expanded closure causes no original-component merger but shortens 525 pairs; directed and retained-inverse reachability remain distinct; the expansion is not predecessor-saturated or an independent six-vertex ball census",
+      "evidence": ["apoly/ball_census.py", "experiments/exp77_ball_census.py", "work-62.md", "apoly/ball_kernel.py", "experiments/exp78_ball_kernel.py", "work-63.md"],
+      "permitted_wording": "the frozen Work-62 universe and Work-63 all-seed expanded forward closure have the complete stated exact census, component, distance, exit, and obstruction classifications",
+      "forbidden_wording": "bounded induced disconnection proves unrestricted disconnection, the expansion enumerates all six-vertex balls, or the result proves global finite generation, ball-preserving completeness, or polynomial path bounds"
     }
   ]
 }

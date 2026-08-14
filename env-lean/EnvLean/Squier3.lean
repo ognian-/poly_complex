@@ -28,8 +28,9 @@ The Python redex-subset construction is also only an ambient combinatorial
 approximation: subsets of available reduct endpoints are not automatically
 polygraphic cells or an Anick resolution.  Vanishing finite-field Betti
 numbers on finite samples are evidence about that approximation, not a
-contractibility theorem.  The theorem `squiertower_contractible : True` at
-the end of this file is explicitly only a compatibility sentinel. -/
+contractibility theorem.  Work 47 removes the former
+`squiertower_contractible : True` theorem from the trusted proposition surface
+and retains that name only as a deprecated `Unit` marker. -/
 
 namespace EnvLean.Squier3
 
@@ -256,9 +257,13 @@ contractibility. -/
 
 namespace EnvLean.Squier3
 
-/-- Compatibility sentinel preserved for callers.  Its proposition is
-literally `True`; the proof `trivial` establishes no contractibility,
-vanishing homology, π₂, coherence, FDT, or Anick-resolution statement. -/
-theorem squiertower_contractible : True := trivial
+/-- Deprecated non-propositional marker for the former
+`squiertower_contractible : True` sentinel.  The vacuous theorem has been
+removed; this `Unit` value preserves name discovery but proves no
+contractibility, vanishing homology, π₂, coherence, FDT, or Anick result. -/
+@[deprecated
+  "Vacuous True marker; use the scoped simplicial boundary theorems."
+  (since := "2026-08-14")]
+def squiertower_contractible : Unit := ()
 
 end EnvLean.Squier3

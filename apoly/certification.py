@@ -44,6 +44,7 @@ __all__ = [
     "verify_chain_homotopy",
     "GraphLinkCertificate",
     "SurfaceLinkCertificate",
+    "certify_triangulated_surface",
     "Simplicial3Certificate",
     "edge_link_certificate",
     "vertex_link_certificate",
@@ -747,6 +748,45 @@ def _normalize_tetrahedra(facets: Sequence[Sequence[int]]) -> tuple[frozenset[in
     if any(len(facet) != 4 for facet in normalized):
         raise ValueError("a pure simplicial 3-complex requires 4-vertex facets")
     return normalized
+
+
+def certify_triangulated_surface(
+    triangles: Sequence[Sequence[int]],
+) -> SurfaceLinkCertificate:
+    """Classify one finite abstract triangulated surface as ``S2``/``D2``.
+
+    Work 46 used the same exact incidence/link calculation internally for
+    vertex links.  Work 61 exposes it for connected components of a
+    3-manifold boundary; it remains a two-dimensional combinatorial
+    certificate and makes no global three-dimensional recognition claim.
+    """
+
+    if isinstance(triangles, (str, bytes)):
+        raise TypeError("surface triangles must be a finite sequence")
+    try:
+        raw_triangles = tuple(triangles)
+    except TypeError as exc:
+        raise TypeError("surface triangles must be a finite sequence") from exc
+    normalized = []
+    for index, triangle in enumerate(raw_triangles):
+        if isinstance(triangle, (str, bytes)):
+            raise ValueError(f"surface triangle {index} is not a vertex sequence")
+        try:
+            vertices = tuple(triangle)
+        except TypeError as exc:
+            raise ValueError(
+                f"surface triangle {index} is not a vertex sequence"
+            ) from exc
+        if len(vertices) != 3:
+            raise ValueError(f"surface triangle {index} must have three vertices")
+        if any(type(vertex) is not int for vertex in vertices):
+            raise ValueError("surface vertex names must be exact integers")
+        if len(set(vertices)) != 3:
+            raise ValueError(f"surface triangle {index} repeats a vertex")
+        normalized.append(tuple(sorted(vertices)))
+    if len(set(normalized)) != len(normalized):
+        raise ValueError("duplicate surface triangle")
+    return _surface_link_from_triangles(tuple(sorted(normalized)))
 
 
 def vertex_link_certificate(

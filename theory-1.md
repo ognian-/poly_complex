@@ -3542,6 +3542,55 @@ Find a category (\mathsf{UAPoly}) with the following universal property:
 
 Such a result would place the entire theory on the same footing as free monoidal, hypergraph, and ribbon categories.
 
+### Audit 3 capstone disposition
+
+Works 47--67 now give a scoped answer, with the different presentations kept
+separate.  For the cartesian scalar syntax of Work 48, objects are finite wire
+arities and the evaluator-kernel quotient of `n -> m` diagrams is equivalent
+to
+
+[
+\mathbb Z[x_0,\ldots,x_{n-1}]^m.
+]
+
+The evaluator and reifier are implemented with replayable structural
+certificates, and the two hom-set inverse identities are formalized in Lean.
+This statement uses the evaluator kernel as the relation; it does not assert
+that the finite displayed ring/cartesian equation panel is a complete
+syntactic presentation.
+
+The fixed braided/ribbon data of Works 56--57, their state sums, and the
+regular boundary maps of Work 58 define separately typed semantic functors.
+They are not generators of the cartesian presentation.  In particular,
+positive and negative crossings have the same underlying cartesian
+permutation but retain different braid data, and the regular boundary ansatz
+still gives only the specialization (a=b=d_X), not formal (\Phi).
+
+For a geometric arithmetic syntax with a declared typed move family
+(\mathcal M), soundness induces a map
+
+[
+\operatorname{Syntax}/\!\sim_{\mathcal M}
+\longrightarrow \operatorname{im}(\Phi).
+]
+
+Its injectivity is conditional on the explicit geometric-kernel completeness
+hypothesis
+
+[
+\Phi(S)=\Phi(T)\quad\Longrightarrow\quad S\sim_{\mathcal M}T
+]
+
+for every typed pair in the quantified class.  Work 52 proves termination for
+its narrow four-rule relation and computes all strict rewrite/rewrite joins,
+but retains a modulo-equations coherence obstruction.  Work 63 exhausts a
+frozen bounded 3-ball census and one expanded forward closure, but is not an
+unrestricted census.  Consequently neither result discharges the global
+geometric-kernel completeness hypothesis.  The `UAPoly` universal property is
+therefore unconditional for the exact declared quotient presentations and
+conditional, with the hypothesis visible, for identification with global
+geometric arithmetic semantics.
+
 ---
 
 ## 25.13 Formalization and software

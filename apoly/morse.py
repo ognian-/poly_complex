@@ -57,7 +57,7 @@ they are a derived, choice-dependent view used only here.
 from __future__ import annotations
 
 from collections import defaultdict, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, fields, is_dataclass
 from typing import Sequence
 
 import sympy as sp
@@ -71,6 +71,9 @@ __all__ = [
     "arithmetic_cocycle",
     "hasse_acyclic_matching",
     "is_acyclic_matching",
+    "AcyclicMatchingCatalogue",
+    "MatchingProfile",
+    "enumerate_acyclic_matchings",
     "morse_reduce",
     "MorseReduction",
     "algebraic_morse_transfer",
@@ -326,9 +329,442 @@ def _has_cycle(adj) -> bool:
 
 def is_acyclic_matching(cb: CellularBoundary,
                         matching: Sequence) -> bool:
-    """True iff ``matching`` is an acyclic matching on the Hasse diagram."""
+    """True iff ``matching`` is a well-formed acyclic Hasse matching.
+
+    Besides the directed-cycle test, this fail-closed boundary checks that
+    every pair is an actual adjacent-rank incidence, no cell occurs twice, and
+    every dimension/index tag is literal.  Earlier callers only constructed
+    matchings internally, but Work 66 exposes exhaustive matching data and
+    therefore needs malformed or forged external matchings to be rejected.
+    """
+
+    if isinstance(matching, (str, bytes)) or not isinstance(matching, Sequence):
+        return False
     incVE, incEF = _incidence(cb.d1, cb.d2)
-    return not _has_cycle(_hasse_directed(incVE, incEF, set(matching)))
+    candidates = {
+        (("V", int(vertex)), ("E", int(edge))) for vertex, edge in incVE
+    } | {
+        (("E", int(edge)), ("F", int(face))) for edge, face in incEF
+    }
+    normalized = []
+    used = set()
+    for raw_pair in matching:
+        if not isinstance(raw_pair, (tuple, list)) or len(raw_pair) != 2:
+            return False
+        raw_low, raw_high = raw_pair
+        if (
+            not isinstance(raw_low, (tuple, list))
+            or not isinstance(raw_high, (tuple, list))
+            or len(raw_low) != 2
+            or len(raw_high) != 2
+            or type(raw_low[0]) is not str
+            or type(raw_high[0]) is not str
+            or type(raw_low[1]) is not int
+            or type(raw_high[1]) is not int
+        ):
+            return False
+        pair = ((raw_low[0], raw_low[1]), (raw_high[0], raw_high[1]))
+        if pair not in candidates or pair[0] in used or pair[1] in used:
+            return False
+        used.update(pair)
+        normalized.append(pair)
+    return not _has_cycle(_hasse_directed(incVE, incEF, set(normalized)))
+
+
+MatchingPair = tuple[tuple[str, int], tuple[str, int]]
+
+
+def _exact_payload_equal(left, right) -> bool:
+    """Type-sensitive equality for immutable certificate payloads.
+
+    Python's ordinary equality identifies ``True == 1`` and ``4.0 == 4``.
+    Certificate replay must not: a Boolean or floating count is malformed even
+    when it has the same numerical value as the expected integer.
+    """
+
+    if type(left) is not type(right):
+        return False
+    if is_dataclass(left):
+        return all(
+            _exact_payload_equal(getattr(left, field.name),
+                                 getattr(right, field.name))
+            for field in fields(left)
+        )
+    if isinstance(left, (tuple, list)):
+        return len(left) == len(right) and all(
+            _exact_payload_equal(a, b) for a, b in zip(left, right)
+        )
+    return left == right
+
+
+def _matching_candidates(cb: CellularBoundary) -> tuple[MatchingPair, ...]:
+    incVE, incEF = _incidence(cb.d1, cb.d2)
+    return tuple(
+        [
+            (("V", int(vertex)), ("E", int(edge)))
+            for vertex, edge in sorted(incVE)
+        ]
+        + [
+            (("E", int(edge)), ("F", int(face)))
+            for edge, face in sorted(incEF)
+        ]
+    )
+
+
+def _catalogue_graph(
+    cb: CellularBoundary,
+    candidates: tuple[MatchingPair, ...],
+):
+    cells = tuple(
+        [("V", index) for index in range(cb.num_verts)]
+        + [("E", index) for index in range(cb.num_edges)]
+        + [("F", index) for index in range(cb.num_faces)]
+    )
+    cell_index = {cell: index for index, cell in enumerate(cells)}
+    node_edges: list[list[tuple[int, int]]] = [[] for _ in cells]
+    directed_edges = []
+    for candidate_index, (low, high) in enumerate(candidates):
+        low_index = cell_index[low]
+        high_index = cell_index[high]
+        directed_edges.append((low_index, high_index))
+        node_edges[low_index].append((high_index, candidate_index))
+        node_edges[high_index].append((low_index, candidate_index))
+    return cells, tuple(tuple(sorted(values)) for values in node_edges), tuple(directed_edges)
+
+
+def _mask_is_acyclic(
+    cell_count: int,
+    directed_edges: tuple[tuple[int, int], ...],
+    matching_mask: int,
+) -> bool:
+    adjacency = [0] * cell_count
+    for edge_index, (low, high) in enumerate(directed_edges):
+        if matching_mask & (1 << edge_index):
+            adjacency[low] |= 1 << high
+        else:
+            adjacency[high] |= 1 << low
+
+    visiting = 0
+    finished = 0
+
+    def visit(node: int) -> bool:
+        nonlocal visiting, finished
+        bit = 1 << node
+        visiting |= bit
+        neighbours = adjacency[node]
+        while neighbours:
+            neighbour_bit = neighbours & -neighbours
+            neighbours -= neighbour_bit
+            neighbour = neighbour_bit.bit_length() - 1
+            if visiting & neighbour_bit:
+                return False
+            if not finished & neighbour_bit and not visit(neighbour):
+                return False
+        visiting ^= bit
+        finished |= bit
+        return True
+
+    return all(
+        finished & (1 << node) or visit(node)
+        for node in range(cell_count)
+    )
+
+
+def _enumerate_matching_masks(
+    cb: CellularBoundary,
+    candidates: tuple[MatchingPair, ...],
+    *,
+    reverse: bool,
+) -> tuple[tuple[int, ...], int]:
+    """Enumerate every underlying matching and retain exactly the acyclic ones."""
+
+    cells, node_edges, directed_edges = _catalogue_graph(cb, candidates)
+    all_cells = (1 << len(cells)) - 1
+    acyclic_masks: list[int] = []
+    enumerated = 0
+
+    def recurse(remaining: int, matching_mask: int) -> None:
+        nonlocal enumerated
+        if not remaining:
+            enumerated += 1
+            if _mask_is_acyclic(len(cells), directed_edges, matching_mask):
+                acyclic_masks.append(matching_mask)
+            return
+        if reverse:
+            node = remaining.bit_length() - 1
+        else:
+            lowest = remaining & -remaining
+            node = lowest.bit_length() - 1
+        node_bit = 1 << node
+        # The unmatched branch and every possible partner exhaust the choices
+        # for the first remaining cell, hence each matching occurs exactly once.
+        branches = node_edges[node]
+        if reverse:
+            branches = tuple(reversed(branches))
+        recurse(remaining ^ node_bit, matching_mask)
+        for neighbour, candidate_index in branches:
+            neighbour_bit = 1 << neighbour
+            if remaining & neighbour_bit:
+                recurse(
+                    remaining ^ node_bit ^ neighbour_bit,
+                    matching_mask | (1 << candidate_index),
+                )
+
+    recurse(all_cells, 0)
+    return tuple(sorted(acyclic_masks)), enumerated
+
+
+def _allowed_candidate_mask(
+    candidates: tuple[MatchingPair, ...],
+    freeze_faces: frozenset[int],
+    freeze_edges: frozenset[int],
+) -> int:
+    allowed = 0
+    for index, (_, high) in enumerate(candidates):
+        if high[0] == "F" and high[1] in freeze_faces:
+            continue
+        if high[0] == "E" and high[1] in freeze_edges:
+            continue
+        allowed |= 1 << index
+    return allowed
+
+
+def _count_underlying_matchings(
+    cb: CellularBoundary,
+    candidates: tuple[MatchingPair, ...],
+    allowed_candidate_mask: int,
+) -> int:
+    cells, node_edges, _ = _catalogue_graph(cb, candidates)
+    memo: dict[int, int] = {}
+
+    def count(remaining: int) -> int:
+        if not remaining:
+            return 1
+        if remaining in memo:
+            return memo[remaining]
+        lowest = remaining & -remaining
+        node = lowest.bit_length() - 1
+        total = count(remaining ^ lowest)
+        for neighbour, candidate_index in node_edges[node]:
+            neighbour_bit = 1 << neighbour
+            if (
+                allowed_candidate_mask & (1 << candidate_index)
+                and remaining & neighbour_bit
+            ):
+                total += count(remaining ^ lowest ^ neighbour_bit)
+        memo[remaining] = total
+        return total
+
+    return count((1 << len(cells)) - 1)
+
+
+@dataclass(frozen=True)
+class MatchingProfile:
+    """Exact minima after filtering one complete acyclic catalogue."""
+
+    freeze_faces: tuple[int, ...]
+    freeze_edges: tuple[int, ...]
+    enumerated_matchings: int
+    acyclic_matchings: int
+    cyclic_matchings: int
+    maximum_pairs: int
+    minimum_total_critical_cells: int
+    minimum_critical_vertices: int
+    minimum_critical_edges: int
+    minimum_critical_faces: int
+    critical_vectors_at_minimum_total: tuple[tuple[int, int, int], ...]
+    witness: tuple[MatchingPair, ...]
+
+    def verifies(
+        self,
+        catalogue: "AcyclicMatchingCatalogue",
+        cb: CellularBoundary,
+    ) -> bool:
+        """Replay this filtered minimum from a complete catalogue."""
+
+        if type(catalogue) is not AcyclicMatchingCatalogue:
+            return False
+        try:
+            rebuilt = catalogue.profile(
+                cb,
+                freeze_faces=self.freeze_faces,
+                freeze_edges=self.freeze_edges,
+            )
+        except (AttributeError, IndexError, TypeError, ValueError):
+            return False
+        return _exact_payload_equal(self, rebuilt)
+
+
+@dataclass(frozen=True)
+class AcyclicMatchingCatalogue:
+    """Compact exhaustive catalogue of all acyclic Hasse matchings.
+
+    A matching is stored as a bit mask in the fixed ``candidates`` tuple.  The
+    catalogue also records how many *all* matchings were visited, so the
+    difference from ``len(acyclic_masks)`` is the exact cyclic rejection count.
+    """
+
+    cell_counts: tuple[int, int, int]
+    candidates: tuple[MatchingPair, ...]
+    acyclic_masks: tuple[int, ...]
+    enumerated_matchings: int
+    cyclic_matchings: int
+
+    def matching(self, mask: int) -> tuple[MatchingPair, ...]:
+        if type(mask) is not int or mask < 0 or mask >= 1 << len(self.candidates):
+            raise ValueError("matching mask is outside this catalogue")
+        return tuple(
+            candidate
+            for index, candidate in enumerate(self.candidates)
+            if mask & (1 << index)
+        )
+
+    def verifies(self, cb: CellularBoundary) -> bool:
+        """Replay the *complete* catalogue in the reverse traversal order.
+
+        Merely checking that every stored mask is acyclic cannot establish
+        completeness: optimal masks could be deleted and reclassified as
+        cyclic.  Public certificate verification therefore performs the full
+        recount and compares every field with type-sensitive equality.
+        """
+
+        if type(cb) is not CellularBoundary:
+            return False
+        try:
+            candidates = _matching_candidates(cb)
+            masks, enumerated = _enumerate_matching_masks(
+                cb, candidates, reverse=True
+            )
+            rebuilt = AcyclicMatchingCatalogue(
+                (cb.num_verts, cb.num_edges, cb.num_faces),
+                candidates,
+                masks,
+                enumerated,
+                enumerated - len(masks),
+            )
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            return False
+        return _exact_payload_equal(self, rebuilt)
+
+    def profile(
+        self,
+        cb: CellularBoundary,
+        *,
+        freeze_faces: Sequence[int] = (),
+        freeze_edges: Sequence[int] = (),
+    ) -> MatchingProfile:
+        """Verify completeness, then compute one exact filtered profile."""
+
+        if not self.verifies(cb):
+            raise ValueError("matching catalogue failed complete replay")
+        return self._profile_from_verified_catalogue(
+            cb,
+            freeze_faces=freeze_faces,
+            freeze_edges=freeze_edges,
+        )
+
+    def _profile_from_verified_catalogue(
+        self,
+        cb: CellularBoundary,
+        *,
+        freeze_faces: Sequence[int] = (),
+        freeze_edges: Sequence[int] = (),
+    ) -> MatchingProfile:
+        """Internal fast path after this catalogue has replayed successfully."""
+
+        if self.cell_counts != (cb.num_verts, cb.num_edges, cb.num_faces):
+            raise ValueError("catalogue and cellular boundary have different sizes")
+        try:
+            frozen_faces = frozenset(freeze_faces)
+            frozen_edges = frozenset(freeze_edges)
+        except TypeError as exc:
+            raise ValueError("frozen cell indices must be finite sequences") from exc
+        if (
+            any(type(index) is not int or not 0 <= index < cb.num_faces
+                for index in frozen_faces)
+            or any(type(index) is not int or not 0 <= index < cb.num_edges
+                   for index in frozen_edges)
+        ):
+            raise ValueError("frozen cell index is outside the cellular boundary")
+        allowed = _allowed_candidate_mask(
+            self.candidates, frozen_faces, frozen_edges
+        )
+        masks = tuple(
+            mask for mask in self.acyclic_masks if mask & ~allowed == 0
+        )
+        if not masks:  # the empty matching is always allowed and acyclic
+            raise AssertionError("an acyclic matching profile unexpectedly became empty")
+        enumerated = _count_underlying_matchings(cb, self.candidates, allowed)
+        maximum_pairs = max(mask.bit_count() for mask in masks)
+        total_cells = sum(self.cell_counts)
+        at_maximum = tuple(
+            mask for mask in masks if mask.bit_count() == maximum_pairs
+        )
+
+        def critical_vector(mask: int) -> tuple[int, int, int]:
+            ve_pairs = sum(
+                1
+                for index, (low, _) in enumerate(self.candidates)
+                if mask & (1 << index) and low[0] == "V"
+            )
+            ef_pairs = mask.bit_count() - ve_pairs
+            return (
+                cb.num_verts - ve_pairs,
+                cb.num_edges - ve_pairs - ef_pairs,
+                cb.num_faces - ef_pairs,
+            )
+
+        minimum_vectors = tuple(sorted(set(critical_vector(mask)
+                                           for mask in at_maximum)))
+        minimum_vertices = cb.num_verts
+        minimum_edges = cb.num_edges
+        minimum_faces = cb.num_faces
+        for mask in masks:
+            vector = critical_vector(mask)
+            minimum_vertices = min(minimum_vertices, vector[0])
+            minimum_edges = min(minimum_edges, vector[1])
+            minimum_faces = min(minimum_faces, vector[2])
+        witness_mask = min(at_maximum)
+        return MatchingProfile(
+            tuple(sorted(frozen_faces)),
+            tuple(sorted(frozen_edges)),
+            enumerated,
+            len(masks),
+            enumerated - len(masks),
+            maximum_pairs,
+            total_cells - 2 * maximum_pairs,
+            minimum_vertices,
+            minimum_edges,
+            minimum_faces,
+            minimum_vectors,
+            self.matching(witness_mask),
+        )
+
+
+def enumerate_acyclic_matchings(
+    cb: CellularBoundary,
+    *,
+    order: str = "lex",
+) -> AcyclicMatchingCatalogue:
+    """Exhaust every Hasse matching and retain all acyclic matchings exactly.
+
+    ``order`` changes only the traversal, providing a reverse-order recount;
+    the returned candidate order and sorted bit masks are canonical.
+    """
+
+    if type(order) is not str or order not in {"lex", "reverse"}:
+        raise ValueError("matching enumeration order must be 'lex' or 'reverse'")
+    candidates = _matching_candidates(cb)
+    masks, enumerated = _enumerate_matching_masks(
+        cb, candidates, reverse=order == "reverse"
+    )
+    return AcyclicMatchingCatalogue(
+        (cb.num_verts, cb.num_edges, cb.num_faces),
+        candidates,
+        masks,
+        enumerated,
+        enumerated - len(masks),
+    )
 
 
 def hasse_acyclic_matching(cb: CellularBoundary,
@@ -415,6 +851,8 @@ def morse_reduce(cb: CellularBoundary, matching: Sequence) -> MorseReduction:
     homotopy-equivalent to ``C_*(dK)`` (the matching is acyclic, verified by
     :func:`is_acyclic_matching`).
     """
+    if not is_acyclic_matching(cb, matching):
+        raise ValueError("morse_reduce requires a well-formed acyclic matching")
     from sage.all import matrix, ZZ
     d1 = matrix(ZZ, cb.d1)          # live copies
     d2 = matrix(ZZ, cb.d2)
@@ -533,6 +971,10 @@ def algebraic_morse_transfer(cb: CellularBoundary, mu: dict,
     ``z_M`` (dict critical-face-id -> coeff), ``crit_faces`` (list of face ids),
     ``num_critical``, ``num_matched``.
     """
+    if not is_acyclic_matching(cb, matching):
+        raise ValueError(
+            "algebraic_morse_transfer requires a well-formed acyclic matching"
+        )
     from sage.all import matrix, ZZ
     d2 = matrix(ZZ, cb.d2)             # live copy (Schur-updated)
     face_ids = cb.faces

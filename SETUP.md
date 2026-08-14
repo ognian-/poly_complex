@@ -13,6 +13,17 @@ Two independent toolchains are set up:
 
 ## Environment A — `apoly` (conda)
 
+The repository-level `environment-apoly.yml` pins the core versions used by
+the audited experiments.  Create the environment with
+
+```bash
+conda env create -f environment-apoly.yml
+```
+
+The file pins the packages whose exact arithmetic or algorithmic behavior is
+trusted by the work logs; Conda resolves their transitive dependencies from
+`conda-forge`.
+
 ### Activate
 
 ```bash
@@ -37,7 +48,12 @@ Python kernels: register the env as a Jupyter kernel with
 | **NumPy / SciPy** | 2.4 / 1.17 | numerics, linear algebra backends |
 | **GUDHI** | 3.13 | simplicial-complex Morse reduction, persistent homology → §21, §25.5 |
 | **quimb** | 1.15 | tensor networks, gauge transforms, contraction order → §19, §25.5 |
+| **Regina** | 7.4.1 | pinned complete 3-sphere/3-ball backend with an explicit opaque-trust boundary → §12, §25.2 |
 | **JupyterLab** | 4.6 | notebooks for exploration/verification |
+
+For Regina, the Python distribution metadata supplies the patch identity
+`7.4.1`; the installed engine's coarser `regina.versionString()` is `7.4`.
+`apoly.recognition.backend_identity()` records and checks both values.
 
 Env size ~3.6 GB.
 
@@ -60,7 +76,6 @@ Link(BraidGroup(3)([1,1,1])).jones_polynomial()     # Sec 17
 | Tool | Stage / section | How to get |
 |------|-----------------|------------|
 | **TOPCOM** | §15.3 circuit flips, secondary polytopes | source build (Rambau) |
-| **Regina** | §12 Pachner, §25.2 ball-preserving (Python API) | conda `regina` channel or source |
 | **SnapPy** (knot 3-mfld) | §17 hyperbolic invariants | `snappy.computop.org` wheels (Sage already does Jones/braids) |
 | **Macaulay2** | §15.2 incidence ideals, §15.4 Orlik–Solomon | source; Sage/Singular covers most |
 
@@ -165,4 +180,5 @@ pinned `rev = "v4.33.0"` + pinned `lean-toolchain`.
 | Knots / braids (§16, §17) | A | `sage` |
 | Discrete Morse (§21) | A | GUDHI |
 | Tensor nets (§19) | A | `python -c "import quimb"` |
+| Complete `S3`/`B3` backend (§12, §25.2) | A | `python -c "from importlib.metadata import version; import regina; print(version('regina'), regina.versionString())"` |
 | Trusted proof certs (§25.13) | C | `./lean-env.sh build` |

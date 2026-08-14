@@ -14,8 +14,8 @@ import EnvLean.Generation
 import EnvLean.Canonicalize
 import EnvLean.BettiOne
 import EnvLean.Capstone
-import EnvLean.Termination
-import EnvLean.Generation
-import EnvLean.Canonicalize
-import EnvLean.BettiOne
-import EnvLean.Capstone
+import EnvLean.ACRewrite
+import EnvLean.ACCompletion
+import EnvLean.Lawvere
+import EnvLean.CarrierSignature
+import EnvLean.UAPoly

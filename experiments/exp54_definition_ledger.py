@@ -1,8 +1,9 @@
-"""exp54 -- executable regressions for the audit-2 definition/theorem ledger.
+"""exp54 -- executable regressions for the live definition/theorem ledger.
 
-This experiment does not prove the later work-40--46 theorems.  It freezes the
+This experiment does not prove the later work-40--67 theorems.  It freezes the
 counterexamples and scope checks that work 39 needs before those stages can be
-stated honestly:
+stated honestly.  Work 47 extends the same regression with vacuous-declaration
+quarantine and exact Audit-3 machine/Markdown identifier parity:
 
 * edgewise sound, quotient-sound, and balanced-debt are different notions;
 * a one-seed BFS is connected by construction;
@@ -16,7 +17,8 @@ stated honestly:
   Reidemeister I;
 * generatorwise braid arity reduction does not respect Yang--Baxter;
 * the correct tetrahedral 6j action equals geometric S_4;
-* the work-36 pentagon ideal is nonradical of length 113.
+* the work-36 pentagon ideal is nonradical of length 113; and
+* the completed Audit-3 campaign retains exact machine/human/artifact parity.
 
 Run in Environment A (Sage/Singular is required for the final two algebraic
 checks and for the faithful braid normal form).
@@ -28,6 +30,7 @@ import itertools
 import json
 import os
 from pathlib import Path
+import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -167,10 +170,13 @@ def rewrite_regressions() -> None:
 
     root = Path(__file__).resolve().parents[1]
     capstone = (root / "env-lean/EnvLean/Capstone.lean").read_text()
+    certs = (root / "env-lean/EnvLean/Certs.lean").read_text()
     squier = (root / "env-lean/EnvLean/Squier.lean").read_text()
     squier3 = (root / "env-lean/EnvLean/Squier3.lean").read_text()
     squier_complex = (root / "env-lean/EnvLean/SquierComplex.lean").read_text()
     betti_one = (root / "env-lean/EnvLean/BettiOne.lean").read_text()
+    exp07 = (root / "experiments/exp07_local_moves.py").read_text()
+    exp46 = (root / "experiments/exp46_completeness.py").read_text()
     check("the capstone pi0 theorem explicitly assumes termination and local confluence",
           "(hwf : WellFounded" in capstone and
           "(hlc : LocallyConfluent" in capstone)
@@ -179,8 +185,26 @@ def rewrite_regressions() -> None:
     )[0]
     check("the historical Squier2Cell omits WalkValid from its fields",
           "valid :" not in structure)
-    check("the historical tower-contractible declaration is only True := trivial",
-          "theorem squiertower_contractible : True := trivial" in squier3)
+    check("the vacuous Prop-4.1 carrier axiom is absent from the theorem surface",
+          not re.search(
+              r"^\s*(?:axiom|theorem)\s+prop4p1_lower_bound\b",
+              certs,
+              flags=re.MULTILINE,
+          )
+          and "def prop4p1_lower_bound : Unit := ()" in certs
+          and "@[deprecated" in certs)
+    check("the vacuous tower-contractibility theorem is quarantined as Unit",
+          not re.search(
+              r"^\s*(?:axiom|theorem)\s+squiertower_contractible\b",
+              squier3,
+              flags=re.MULTILINE,
+          )
+          and "def squiertower_contractible : Unit := ()" in squier3
+          and "@[deprecated" in squier3)
+    check("legacy experiment placeholders and dead branches are absent",
+          "# placeholder" not in exp07
+          and "and False" not in exp46
+          and "every path edge has an explicit stored move-kind label" in exp46)
     sc_structure = squier_complex.split("structure Squier2Cell", 1)[1].split(
         "abbrev S2", 1
     )[0]
@@ -343,16 +367,16 @@ def ledger_schema_regressions() -> None:
     section("§H  machine-readable theorem ledger")
     root = Path(__file__).resolve().parents[1]
     ledger = json.loads((root / "theorem-ledger.json").read_text())
-    coverage = (root / "audit-2-coverage.md").read_text()
+    coverage = (root / "audit-3-coverage.md").read_text()
     records = ledger["records"]
     required_fields = {
         "id", "status", "object", "hypotheses", "quantifiers", "scope",
         "evidence", "permitted_wording",
     }
     ids = [record["id"] for record in records]
-    check("the live ledger retains the work-39 schema and advances monotonically",
+    check("the live ledger retains the work-39 schema and has entered Audit 3",
           ledger.get("schema_version") == 1
-          and 39 <= ledger.get("updated_after_work", 0) <= 46)
+          and ledger.get("updated_after_work", 0) >= 47)
     check("every record carries the theorem-boundary fields",
           all(required_fields <= set(record) for record in records),
           f"records={len(records)}")
@@ -434,6 +458,25 @@ def ledger_schema_regressions() -> None:
         "carrier.certified-pachner-history",
         "carrier.poincare-a5-separator",
         "carrier.global-recognition",
+        "macro.literal-endpoint-replay",
+        "newton.exact-affine-hull",
+        "rewrite.unrestricted-evaluation-connectivity",
+        "rewrite.persistent-higher-cells",
+        "rewrite.four-rule-ac-convergence",
+        "rewrite.four-rule-fdt",
+        "defect.hexagon-syzygies",
+        "incidence.orlik-terao-closure",
+        "toric.geometric-lifts",
+        "polytope.hexagon-persistence",
+        "category.unital-lawvere",
+        "category.rank-two-ribbon-fixed",
+        "category.rank-two-ribbon-modular",
+        "categorification.filtered-geometric",
+        "deformation.quantum-plane-hochschild",
+        "realization.u24-pgl-monodromy",
+        "complexity.minimal-geometry-circuit",
+        "category.uapoly-universality",
+        "ball-search.bounded-universe-classification",
     }
     check("the stable headline set is exact, with no untracked ledger record",
           required_ids == set(ids),
@@ -509,7 +552,7 @@ def catphi_regressions() -> None:
 
 def main() -> int:
     print("=" * 72)
-    print("exp54 -- audit-2 definition/theorem ledger regressions")
+    print("exp54 -- live definition/theorem ledger regressions")
     print("=" * 72)
     semantic_regressions()
     bfs_regressions()

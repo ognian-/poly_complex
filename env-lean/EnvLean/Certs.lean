@@ -16,12 +16,12 @@ degree q`).
 The split between this file and the Python search is exactly the one
 prescribed in §25.13: trusted verification of the algebraic core, with the
 heuristic move-search / enumeration kept in the untrusted experimental layer.
-The geometric statements that depend on polyhedral-carrier modelling are
-recorded below as clearly-labelled `axiom`s — they are the interface to the
-formal geometry, not claims this file proves.
+Geometric statements that depend on polyhedral-carrier modelling are *not*
+declared as axioms here: they remain explicit obligations for a future typed
+carrier formalization.
 
-**Audit-2 correction (work 39).**  Every executable theorem in this file is
-an equality of polynomial values (or an explicitly labelled axiom).  Historical
+**Audit-3 trust correction (work 47).**  Every executable theorem in this file
+is an equality of polynomial values.  Historical
 names containing `joinable`, `syzygy`, `FDT`, `Anick`, or `contractibility` do
 not add typed rewrite paths or higher cells to the theorem statements.  They
 must not be read as structural confluence, finite derivation type, a free
@@ -87,11 +87,10 @@ section Prop4p1_CoeffL1
 /- ## Proposition 4.1 — coefficient ℓ¹-norm (algebraic half)
 
 The minimum number of active boundary faces over all literal face-sum
-realizations is `Σ |[X^α] p|` (eq. 6).  We formalize the algebraic half —
-that this "coefficient ℓ¹-norm" is well-defined and stabilises — and record the
-geometric half (the lower bound attained by the monomial-pyramid realization)
-as a labelled axiom, since it depends on the polyhedral-carrier model that
-lives in the experimental layer. -/
+realizations is `Σ |[X^α] p|` (eq. 6).  We formalize only the algebraic half —
+that this "coefficient ℓ¹-norm" is well-defined and stabilises.  The geometric
+lower bound and its monomial-pyramid realization depend on a typed
+polyhedral-carrier model and remain outside this file. -/
 
 /-- The coefficient ℓ¹-norm `Σ |[X^n] p|`, summed over the first `N` monomials. -/
 noncomputable def coeffL1 (p : Polynomial ℤ) (N : ℕ) : ℕ :=
@@ -108,16 +107,15 @@ theorem coeffL1_stabilises (p : Polynomial ℤ) (N : ℕ) (hN : p.natDegree < N)
   rw [show (p.coeff N).natAbs = 0 from Int.natAbs_eq_zero.mpr h0]
   simp
 
-/-- The geometric half of Prop 4.1 — the lower bound `A(K) ≥ coeffL1 p`
-attained by the standard monomial-pyramid realization — is a statement about
-the polyhedral-carrier model and is taken here as the formal interface to that
-model (verified computationally in the Python layer for every sample). -/
-axiom prop4p1_lower_bound {K : Type*} (activeFaces : K → ℕ) (p : Polynomial ℤ)
-  (r : ℕ) (hreal : True) : True
-/- (Placeholder signature: in a full formalization `K` would be the type of
-arithmetic complexes and `activeFaces` their active-face count; the axiom
-states the universal lower bound.  Recorded to mark the algebra/geometry
-boundary of §25.13, not as a proven theorem here.) -/
+/-- Deprecated non-propositional marker for the former
+`prop4p1_lower_bound : True → True` placeholder.  The old declaration was
+vacuous and has been removed from the trusted theorem surface.  This `Unit`
+value retains a discoverable compatibility name while supplying no axiom,
+theorem, proof term, carrier interface, or geometric lower bound. -/
+@[deprecated
+  "Vacuous True marker; formalize a typed carrier theorem instead."
+  (since := "2026-08-14")]
+def prop4p1_lower_bound : Unit := ()
 
 end Prop4p1_CoeffL1
 

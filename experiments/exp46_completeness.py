@@ -269,18 +269,23 @@ def main() -> None:
           path is not None, f"length {len(path)-1} moves")
     # the path trades 1-vertices for 0-vertices via (b1-3, b3-1) pairs
     if path:
-        n_b13 = sum(1 for a, b in zip(path, path[1:])
-                    if any(kind == "b1-3" for _, kind, _ in g.adj[a]
-                    if _ == b or True) and False)  # placeholder
-        # count move kinds along the path robustly
+        # Resolve the stored move-kind label on every traversed adjacency.
+        # This directly checks the path metadata rather than retaining the
+        # former dead placeholder branch.
         kinds = []
+        every_edge_labelled = True
         for a, b in zip(path, path[1:]):
-            for k2, kind, _d in g.adj[a]:
-                if k2 == b:
-                    kinds.append(kind)
-                    break
+            matches = [(kind, defect) for k2, kind, defect in g.adj[a]
+                       if k2 == b]
+            if not matches:
+                every_edge_labelled = False
+                continue
+            kinds.append(matches[0][0])
         from collections import Counter
         ck = Counter(kinds)
+        check("every path edge has an explicit stored move-kind label",
+              every_edge_labelled and len(kinds) == len(path) - 1,
+              f"labels={kinds}")
         check("the path uses only boundary stellar moves (b1-3, b3-1)",
               set(kinds) <= {"b1-3", "b3-1"}, f"move kinds: {dict(ck)}")
         # each b1-3 adds a vertex, each b3-1 removes one: net vertex change 0

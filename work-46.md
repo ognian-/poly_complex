@@ -329,8 +329,8 @@ An independent read-only reviewer additionally checked:
 
 - 64 positive/negative imbalance blocks;
 - nontrivial three-term complexes and stabilizations in several degrees;
-- all 24 degreewise basis permutations of a rank-`(2,3,2)` three-term
-  complex;
+- all `2!*3!*2!=24` degreewise basis permutations of a rank-`(2,3,2)`
+  three-term complex;
 - tetrahedron and `boundary Delta^4` positives;
 - disconnected, vertex-wedge, edge-wedge, triple-face, and cone-on-torus
   negatives.

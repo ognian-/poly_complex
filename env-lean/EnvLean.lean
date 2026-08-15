@@ -19,3 +19,4 @@ import EnvLean.ACCompletion
 import EnvLean.Lawvere
 import EnvLean.CarrierSignature
 import EnvLean.UAPoly
+import EnvLean.AssociahedralGap

@@ -458,6 +458,13 @@ def trust_and_ledger_contracts() -> None:
     coverage = (_REPO_ROOT / "audit-3-coverage.md").read_text()
     records = ledger["records"]
     by_id = {record["id"]: record for record in records}
+    parity_block = coverage.split("## Machine-record parity", 1)[1].split(
+        "## Live headline theorem ledger", 1
+    )[0]
+    audit3_ids = {
+        line.split("|")[1].strip().strip("`")
+        for line in parity_block.splitlines() if line.startswith("| `")
+    }
     audit3_statuses = {
         "macro.literal-endpoint-replay": "proved",
         "newton.exact-affine-hull": "proved",
@@ -479,15 +486,20 @@ def trust_and_ledger_contracts() -> None:
         "category.uapoly-universality": "conditional",
         "ball-search.bounded-universe-classification": "computed",
     }
-    check("C6 the live machine ledger contains exactly 70 unique records",
-          ledger.get("updated_after_work") == 67
-          and len(records) == len(by_id) == 70)
+    check("C6 the live ledger retains the exact 70-record Audit-3 snapshot",
+          ledger.get("audit3_completed_after_work") == 67
+          and ledger.get("updated_after_work", 0) >= 67
+          and len(audit3_ids) == 70
+          and audit3_ids <= set(by_id)
+          and len(records) == len(by_id))
     check("C7 all 19 Audit-3 records have frozen final statuses",
           all(by_id.get(item, {}).get("status") == status
               for item, status in audit3_statuses.items()))
-    check("C8 machine and human ledgers contain the same exact identifier set",
+    check("C8 global artifacts match the live ledger and Audit-3 human IDs stay exact",
           set(ledger["artifact_index"]) == set(by_id)
-          and all(coverage.count(f"`{item}`") == 1 for item in by_id))
+          and audit3_ids == {
+              item for item in by_id if coverage.count(f"`{item}`") == 1
+          })
     boundary_payload = {
         "records": {item: by_id[item] for item in sorted(audit3_statuses)},
         "artifact_index": {

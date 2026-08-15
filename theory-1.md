@@ -2036,6 +2036,58 @@ T_M(x,y)=x^2+2x+2y+y^2,
 \chi_M(q)=q^2-4q+3.
 ]
 
+### 15.4.1 The bounded associahedral comparison gap
+
+The hexagon calculations admit one exact associahedral dictionary, provided
+the primal and dual objects are not conflated.  The primal GKZ associahedron
+has
+
+[
+(f_0,f_1,f_2)=(14,21,9),
+]
+
+with six pentagonal and three square facets.  Its polar boundary, equivalently
+the type-(A_3) cluster complex, has ordered face counts ((9,21,14)).  The 14
+hexagon triangulations, the 14 noncrossing type-(A_3) clusters, and the 14
+cyclic-planar six-leaf tree split systems are in explicit mutually inverse
+bijection, and their 21 flips give the same cubic exchange graph.  These 14
+tree cones form the checked positive tropical subfan.  They are a strict
+subset of the 105 full tropical tree cones and are not the full
+nine-dimensional quotient ambient Gröbner fan.
+
+For the rooted evaluation word ((1,a,b,1,1,1)), the cellular facet boundaries
+span the complete rank-eight flip-graph cycle lattice.  Exact integral
+comparison maps have profiles
+
+| comparison | source to target | rank | kernel | free cokernel |
+|---|---:|---:|---:|---:|
+| facet boundaries to graph cycles | (9\to8) | 8 | 1 | 0 |
+| graph cycles to occurrence syzygies | (8\to20) | 8 | 0 | 12 |
+| graph cycles to six-generator syzygies | (8\to5) | 3 | 5 | 2 |
+| graph cycles to the minimal Koszul coordinate | (8\to1) | 0 | 8 | 1 |
+
+Thus squares and pentagons generate every graph cycle but map to zero in the
+sole minimal polynomial Koszul direction.  This is a finite comparison-gap
+theorem for one labelled and oriented presentation; it is not a statement
+about the linear strand of the Plücker ideal or its Betti numbers.
+
+At ((n=5,6,7)), two generic evaluation variants give the same bounded
+tetrahedral-boundary coefficient pattern, and graph cycles surject onto the
+saturated constant-relation lattice while still missing every displayed
+minimal-generator direction.  With an insertion site included as data, each
+((n))-gon associahedron maps cellularly onto the chosen-ear facet of the
+((n+1))-gon associahedron, and all flip defects are preserved up to a
+triangulation-independent ear term.  These 72 checked maps stop at
+((5\to6\to7)); they do not prove an all-((n)) family theorem.
+
+Finally, all fifteen complex retain-four maps from the fixed six-point chart
+to (M_{0,4}) are explicit, and one real associahedral chamber has the stated
+45-face poset.  No Work-55 potential factors through any one selected cross
+ratio in the declared ((a=u,b=v)) trial: all 210 Jacobian screens have a
+nonzero minor.  A single contractible real chamber also cannot witness the
+nontrivial global Work-65 monodromy.  These obstructions leave open a
+differently structured pullback over the full complex forgetful map.
+
 ---
 
 ### 15.5 Realization complexity
@@ -3591,6 +3643,138 @@ therefore unconditional for the exact declared quotient presentations and
 conditional, with the hypothesis visible, for identification with global
 geometric arithmetic semantics.
 
+### Detour 1 capstone disposition
+
+Works 68--78 test the proposed transversal identifications one map at a time.
+The outcome is not one grand associahedral equivalence.  It is a typed
+dependency graph with several exact edges, several finite screens, and several
+useful obstructions.  Analogy edges are recorded separately and cannot be
+used in theorem composition.
+
+The strongest cross-lane theorem is the bounded associahedral comparison of
+Section 15.4.1.  Triangulations, type-(A_3) clusters, cyclic-planar tree split
+systems, the exchange graph, the primal GKZ one-skeleton, and the positive
+tropical combinatorics are connected by explicit finite bijections or graph
+and face-poset maps.  The 105-cone full tropical fan, the quotient ambient
+Groebner fan, the whole real moduli space, and the complex Chow quotient
+remain distinct objects.  The cellular-to-defect comparison then gives an
+exact obstruction: the square/pentagon cycles span the graph-cycle lattice
+but have zero image in the minimal Koszul coordinate.  No Pluecker-resolution
+theorem follows from that zero map.
+
+The rewrite lane likewise separates endpoint and proof-path information.  In
+the selected three-vertex raw fixture, the missing rewrite/equation loop is a
+primitive generator of both (H_1\cong\mathbb Z) and the displayed fundamental
+group; attaching its one primitive filler kills both, while a doubled filler
+leaves (\mathbb Z/2).  This is a genuine bounded coherence class.  It does not
+turn the 190 Work-52 endpoint joins into raw 2-cells or prove schematic AC
+coherence.  At the three Work-50 bounds, every natural 3-cell has a
+combinatorial-sphere attaching boundary and the incidence data pass the
+declared regular-cell screen, but the whole complexes and every
+single-top-cell deletion are nonpure and fail the pseudomanifold tests.  The
+only natural tower currently constructed is the finite three-object bound
+functor; the smallest proposed structural transposition already fails a
+degree-one chain square, so no FI-module or stability theorem is present.
+
+The sharing lane has two exact levels.  Positive ADD/MUL circuits carry the
+recursive Newton construction, and its unrolled Balas/Minkowski formulation
+uses two inequalities per ADD occurrence.  For ((\prod_i(1+x_i))), both the
+direct cube and recursive formulation use ((2n)) inequalities under the
+inequality-only convention, whereas the factored arithmetic circuit has
+((2n-1)) operations.  This is a supplied upper-bound construction, not an
+equality of circuit size and extension complexity.  Literal lift sharing
+succeeds for one interval and fails for a separate three-dimensional
+seven-vertex Newton polytope, whose naive shared projection has only three
+vertices.  Independently, circuit PIT and equality in the scalar evaluator
+kernel are linearly interreducible.  Moving from that scalar statement to
+geometric connectivity still requires a typed polynomial-size encoder, sound
+moves, and geometric-kernel completeness.
+
+The three proposed (\Phi)-fiber refinements remain differently typed.  The
+finite Work-59 move groupoid, the finitely presented Work-65 based loop
+groupoid, and the selected weighted Work-58 boundary records each map to a
+declared polynomial scalar target through explicit coordinate maps; no
+cross-source arrow is inferred from equality in that target.  The weighted
+Fibonacci boundary equations form a reduced finite etale quadratic cover
+over (\mathbb Q[a,b]); its two geometric branches appear only after the
+quadratic base change adjoining (\sqrt5), and only the positive branch has
+the checked Work-58 categorical datum.  A chain-rank and homology profile is
+not a framed flow category: the missing moduli spaces, boundary
+decompositions, embeddings, framings, and coherent correspondences prevent a
+Lipshitz--Sarkar or other spatial (\Phi)-refinement from being claimed.
+
+One rank-two bridge is exact.  The Legendre Picard--Fuchs local system has
+integral monodromies simultaneously intertwined with the Work-65 signed
+matrices by
+
+[
+P=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+]
+
+This supplies a genuine Gauss--Manin/hypergeometric realization.  The four
+fixed ribbon packages match the pinned semion/Fibonacci data at the stated
+numerical and gauge conventions, and Yang--Lee is the exact semilinear Galois
+image of Fibonacci; a linear gauge equivalence is obstructed, and no KZ
+connection or monodromy tensor functor has been built.  Over
+(\mathbb Q[q,q^{-1}]), the bounded ((0\leq m,n\leq7)) relative (HH^2) screen
+has two free and 62 torsion pieces, with fiber dimensions ((2,64,17)) at
+generic (q), (q=1), and (q=-1).  The first-order class and its Gerstenhaber
+square cochain are nonzero, but the (HH^3) obstruction class is zero.  The
+resulting ((\{x,y\}=xy)) bracket is Poisson-isomorphic to one declared
+abstract rank-two cluster torus; this does not identify (M_{0,4}) with a
+fixed-surface cluster moduli space.
+
+Finally, the five represented rank-two matroids give a bounded
+representation-dependence classification.  Circuit supports, NBC complexes,
+Hilbert series, characteristic polynomials, and complete graded Betti
+profiles are constant on each tested same-matroid pair.  Primitive circuit
+coefficients, embedded ideals, pinned resolution differentials, displayed
+syzygies, and embedded rigidity kernels change.  All five circuit ideals are
+already coordinate-product saturated and equal independent reciprocal-graph
+eliminations; their serialized minimal resolutions replay exactly.  The
+rank-two Chow controls are finite instances of the imported Hodge theorems.
+The circuit-coefficient rigidity matrix has a different source and target
+from the Work-69 graph-cycle-to-Koszul map, and no ground-set-to-flip-cycle map
+is supplied; the proposed rigidity explanation is therefore rejected at
+those endpoints.
+
+#### Research outlook retained by the detour
+
+The bounded positive results leave the following named directions open.
+
+* **Associahedral family:** extend the chosen-ear maps and comparison modules
+  beyond ((5\to6\to7)), with choices and integral structures explicit, before
+  asking for a (Gr(2,n)) or Pluecker-resolution formula.
+* **Full moduli pullback:** construct an actual local-system morphism over a
+  full complex retain-four map.  A contractible real chamber and the failed
+  scalar-potential factorization neither construct nor globally prohibit it.
+* **Coherence modulo:** build compatible raw lifts of the endpoint joins and
+  prove the termination, normalization, and square-extension hypotheses for
+  a genuine schematic presentation, or produce a family obstruction.
+* **Functorial stability:** introduce honest finite-set labels and chain maps
+  before seeking an FI-module, a stable range, or representation stability
+  for the occurrence tower.
+* **Succinct geometric kernels:** construct a polynomial-size
+  circuit-to-geometry encoder and then prove or refute kernel completeness;
+  the exact PIT equivalence ends at scalar syntax without it.
+* **Categorical and spatial fibers:** classify morphisms and automorphisms of
+  richer weighted boundary data, and supply framed flow/Burnside-style
+  attaching information before defining a spatial refinement.
+* **Rank-two correspondences:** a KZ/Etingof--Kazhdan/
+  Schechtman--Varchenko bridge still requires its connection, conformal-block
+  spaces, and tensor functor; an unbounded relative Hochschild theorem and a
+  correctly typed surface-cluster comparison are separate projects.
+* **Matroid-Hodge rigidity:** enlarge the represented panel and construct a
+  natural chain map before asking whether a rigidity invariant measures an
+  associahedral/Koszul gap.
+
+These directions are diagnostics for the main problem, not a replacement for
+it.  The next campaign returns to the global geometric kernel of a declared
+typed move presentation: either prove finite generation and unrestricted
+connectivity with certified carrier and size control, or construct an
+explicit counterfamily; only then seek coherent completion/FDT and close the
+conditional geometric `UAPoly` semantic-injectivity statement.
+
 ---
 
 ## 25.13 Formalization and software
@@ -3627,13 +3811,16 @@ interchangeable:
 | screen | necessary tests that do not constitute recognition |
 | refuted or retracted | a deterministic counterexample or definition error invalidates the old wording |
 
-The live human-readable coverage map is `audit-2-coverage.md`.  The parallel
-machine-readable ledger is `theorem-ledger.json`; every record has a stable
-identifier, status, object, hypotheses, quantifiers, scope, evidence, and
-permitted wording.  `experiments/exp54_definition_ledger.py` validates that
-schema and freezes the minimal counterexamples behind the principal
-downgrades.  Later computations extend the ledger rather than silently
-promoting finite evidence to a theorem.
+The exact 70-record historical Audit-3 snapshot is
+`audit-3-coverage.md`.  The cumulative live map through Detour 1 is
+`detour-1-coverage.md`.  The parallel machine-readable ledger is
+`theorem-ledger.json`; every record has a stable identifier, status, object,
+hypotheses, quantifiers, scope, evidence, and permitted wording.
+`experiments/exp54_definition_ledger.py` preserves the historical schema and
+counterexamples, while the Detour contract and capstone gates check the
+disjoint eleven-record extension and its exact artifact parity.  Later
+computations extend the ledger rather than silently promoting finite evidence
+to a theorem.
 
 [1]: https://www.sciencedirect.com/science/article/pii/S0195669813800807/pdf?md5=204dba04ef359a4be96f4c4b18159f2d&pid=1-s2.0-S0195669813800807-main.pdf "https://www.sciencedirect.com/science/article/pii/S0195669813800807/pdf?md5=204dba04ef359a4be96f4c4b18159f2d&pid=1-s2.0-S0195669813800807-main.pdf"
 [2]: https://www.pdmi.ras.ru/~olegviro/6j.pdf "https://www.pdmi.ras.ru/~olegviro/6j.pdf"

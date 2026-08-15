@@ -363,8 +363,9 @@ def parity_panel() -> dict[str, object]:
     with (ROOT / "theorem-ledger.json").open(encoding="utf-8") as handle:
         ledger = json.load(handle)
     records = {record["id"]: record for record in ledger["records"]}
-    check("the machine ledger is finalized after Work 67",
-          ledger["updated_after_work"] == 67)
+    check("the machine ledger retains the exact Work-67 Audit-3 completion",
+          ledger.get("audit3_completed_after_work") == 67
+          and ledger["updated_after_work"] >= 67)
     check("UAPoly records a conditional, not global, geometric universal claim",
           records["category.uapoly-universality"]["status"] == "conditional"
           and "completeness" in records["category.uapoly-universality"]["scope"])

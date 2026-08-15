@@ -374,9 +374,10 @@ def ledger_schema_regressions() -> None:
         "evidence", "permitted_wording",
     }
     ids = [record["id"] for record in records]
-    check("the live ledger retains the work-39 schema and has entered Audit 3",
+    check("the live ledger retains the work-39 schema and frozen Audit-3 boundary",
           ledger.get("schema_version") == 1
-          and ledger.get("updated_after_work", 0) >= 47)
+          and ledger.get("audit3_completed_after_work") == 67
+          and ledger.get("updated_after_work", 0) >= 67)
     check("every record carries the theorem-boundary fields",
           all(required_fields <= set(record) for record in records),
           f"records={len(records)}")
@@ -478,16 +479,17 @@ def ledger_schema_regressions() -> None:
         "category.uapoly-universality",
         "ball-search.bounded-universe-classification",
     }
-    check("the stable headline set is exact, with no untracked ledger record",
-          required_ids == set(ids),
+    check("the stable Audit-3 headline set is an exact historical subset",
+          required_ids == set(markdown_parity)
+          and required_ids <= set(ids),
           f"covered={len(required_ids & set(ids))}/{len(required_ids)}")
     by_id = {record["id"]: record for record in records}
-    check("Markdown parity rows exactly match machine status and disposition",
-          set(markdown_parity) == set(ids)
+    check("Audit-3 Markdown rows exactly match their frozen machine records",
+          set(markdown_parity) == required_ids
           and all(
               markdown_parity[item]
               == (by_id[item]["status"], disposition_map[by_id[item]["status"]])
-              for item in ids
+              for item in required_ids
           ),
           f"rows={len(markdown_parity)}")
     artifact_index = ledger["artifact_index"]
@@ -508,9 +510,9 @@ def ledger_schema_regressions() -> None:
     check("every indexed artifact is named in its record evidence",
           all(path in " ".join(by_id[item]["evidence"])
               for item, paths in artifact_index.items() for path in paths))
-    check("the Markdown coverage ledger names every machine record",
-          all(coverage.count(f"`{item}`") == 1 for item in ids),
-          f"records={len(ids)}")
+    check("the Audit-3 coverage ledger names each historical record once",
+          all(coverage.count(f"`{item}`") == 1 for item in required_ids),
+          f"historical_records={len(required_ids)}")
     check("retracted/refuted claims carry forbidden replacement wording",
           all("forbidden_wording" in by_id[item] for item in {
               "rewrite.equal-boundary-dedup",

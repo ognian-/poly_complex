@@ -29,6 +29,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import product
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -1120,11 +1121,26 @@ def _compute_campaign_ledger_report(base: Path) -> CampaignLedgerReport:
     if not isinstance(records, list) or not isinstance(artifact_index, dict):
         raise TypeError("the theorem ledger lacks records or artifact_index")
 
+    coverage_rows = _coverage_parity_rows(coverage)
+    coverage_ids = tuple(identifier for identifier, _status, _disp in coverage_rows)
+    coverage_id_set = set(coverage_ids)
+
     schema_errors: list[str] = []
     if ledger.get("schema_version") != 1:
         schema_errors.append("schema_version must be 1")
-    if ledger.get("updated_after_work") != 67:
-        schema_errors.append("updated_after_work must be 67")
+    if ledger.get("audit3_completed_after_work") != 67:
+        schema_errors.append("audit3_completed_after_work must be 67")
+    if type(ledger.get("updated_after_work")) is not int \
+            or ledger.get("updated_after_work") < 67:
+        schema_errors.append("updated_after_work must be an integer at least 67")
+    snapshot_digest = hashlib.sha256(
+        "\n".join(sorted(coverage_ids)).encode()
+    ).hexdigest()
+    if len(coverage_ids) != 70 or len(coverage_id_set) != 70:
+        schema_errors.append("Audit-3 coverage must have 70 unique identifiers")
+    if len(coverage_ids) != 70 or snapshot_digest \
+            != "dc343ab83cb033660cc84755d1a8d1eb308091de3396878d4d17050740d75063":
+        schema_errors.append("Audit-3 identifier snapshot digest changed")
     status_vocabulary = ledger.get("status_vocabulary")
     markdown_vocabulary = ledger.get("markdown_disposition_vocabulary")
     dispositions = ledger.get("markdown_disposition_mapping")
@@ -1183,6 +1199,32 @@ def _compute_campaign_ledger_report(base: Path) -> CampaignLedgerReport:
                 or any(type(item) is not str or not item for item in evidence):
             schema_errors.append(f"record {identifier!r} has malformed evidence")
 
+    # Freeze the complete historical payload, not merely its identifier set.
+    # The coverage rows are included in their documented order, while JSON
+    # object keys are canonicalized.  Thus coordinated machine/Markdown drift
+    # in any of the 70 records cannot evade the Audit-3 snapshot gate.
+    if coverage_id_set <= set(record_map) \
+            and coverage_id_set <= set(artifact_index):
+        historical_payload = {
+            "records": {
+                identifier: record_map[identifier]
+                for identifier in sorted(coverage_id_set)
+            },
+            "artifact_index": {
+                identifier: artifact_index[identifier]
+                for identifier in sorted(coverage_id_set)
+            },
+            "coverage_rows": coverage_rows,
+        }
+        historical_digest = hashlib.sha256(json.dumps(
+            historical_payload, sort_keys=True, separators=(",", ":")
+        ).encode()).hexdigest()
+        if historical_digest \
+                != "cfa9c8650028f46e52a8db96ac9ccf0edb52c4df060a27bd43e75af00efc427b":
+            schema_errors.append(
+                "complete Audit-3 record/artifact/coverage snapshot changed"
+            )
+
     required = tuple(
         sorted({claim for stage in campaign_manifest() for claim in stage.claim_ids})
     )
@@ -1191,11 +1233,16 @@ def _compute_campaign_ledger_report(base: Path) -> CampaignLedgerReport:
 
     record_ids = set(record_map)
     artifact_ids = set(artifact_index)
-    record_artifact_mismatch = tuple(sorted(record_ids ^ artifact_ids))
+    historical_record_ids = record_ids & coverage_id_set
+    historical_artifact_ids = artifact_ids & coverage_id_set
+    record_artifact_mismatch = tuple(sorted(
+        historical_record_ids ^ historical_artifact_ids
+    ))
     invalid_index: list[str] = []
     missing_paths: list[tuple[str, str]] = []
     evidence_missing_paths: list[tuple[str, str]] = []
-    for identifier, paths in artifact_index.items():
+    for identifier in sorted(coverage_id_set):
+        paths = artifact_index.get(identifier)
         if type(identifier) is not str or not identifier \
                 or not isinstance(paths, list) or not paths \
                 or any(type(path) is not str or not path for path in paths) \
@@ -1213,14 +1260,13 @@ def _compute_campaign_ledger_report(base: Path) -> CampaignLedgerReport:
             ):
                 evidence_missing_paths.append((identifier, relative))
 
-    coverage_rows = _coverage_parity_rows(coverage)
-    coverage_ids = tuple(identifier for identifier, _status, _disp in coverage_rows)
     duplicate_coverage = tuple(sorted(
         identifier for identifier in set(coverage_ids)
         if coverage_ids.count(identifier) != 1
     ))
-    coverage_id_set = set(coverage_ids)
-    coverage_mismatch = tuple(sorted(record_ids ^ coverage_id_set))
+    coverage_mismatch = tuple(sorted(
+        (coverage_id_set - record_ids) | (coverage_id_set - artifact_ids)
+    ))
     coverage_missing = tuple(
         claim for claim in required if coverage_ids.count(claim) != 1
     )
@@ -1270,8 +1316,8 @@ def _compute_campaign_ledger_report(base: Path) -> CampaignLedgerReport:
 
     return CampaignLedgerReport(
         str(base),
-        len(record_map),
-        len(artifact_index),
+        len(historical_record_ids),
+        len(historical_artifact_ids),
         len(coverage_rows),
         required,
         missing_records,

@@ -607,6 +607,46 @@ algorithm.  Independently supplied (1\leftrightarrow4) and
 (2\leftrightarrow3) histories can also be replayed as construction
 certificates, but no search for such a history is claimed.
 
+For the geometric-kernel problem, the carrier and the arithmetic boundary
+are now separated more sharply.  An arithmetic macroball has the typed form
+
+[
+B=(S,\tau(S),T,c,\ell,\mathrm{cert}).
+]
+
+Here (S) is a finite connected oriented regular polygonal decomposition of
+(S^2), (\ell) labels only its semantic vertices, (\tau(S)) is the
+deterministic tagged face-centre refinement with inert mesh vertices, and
+(T) is a triangulated carrier whose oriented boundary is literally
+(\tau(S)).  The field (c) records that literal carrier identification and
+orientation.  Arithmetic evaluation is performed on the macrofaces of (S),
+not on the triangles of (\tau(S)).
+
+Three carrier-result types remain disjoint:
+
+* `RecognizedBall` records the pinned total backend decision but has no local
+  proof transcript;
+* `CertifiedBall` carries replayable finite evidence together with the named
+  PL implication used to conclude that the carrier is a ball; and
+* `RejectedCarrier` carries a replayable local, boundary, or finite-group
+  obstruction.
+
+The geometric results below quantify over the certified subtype.  Every
+canonical cone has a direct construction certificate, and supplied shelling
+or bistellar histories and simply-connected-boundary packages give further
+certificate routes.  No coercion turns an opaque recognition Boolean,
+homology screen, or local-link screen into a `CertifiedBall`.  The bounded
+certificate search returns exactly `YES`, `NO`, or `UNKNOWN`; extensional
+coverage of the positive and negative certificate languages and termination
+of an unbounded dovetail remain open.
+
+The punctured Poincare control used for this distinction has (16) vertices
+and (89) tetrahedra.  It has a connected combinatorial-(S^2) boundary and
+passes the local-link and integral-homology screens, but a replayed finite
+permutation representation of its deterministic presentation separates a
+generator.  This boundary control is distinct from the closed
+(90)-tetrahedron homology sphere used in the finite-gauge comparison above.
+
 ---
 
 ## 6. A decorated cohomology class that does encode the polynomial
@@ -1086,6 +1126,13 @@ When (P) is replaced by (Q), every face outside the patch is unchanged. The chan
 
 This vanishes in every context exactly when the two relative values agree. (\square)
 
+This theorem classifies the semantic defect of an already meaningful
+replacement.  It does not prove that either literal patch embeds in a closed
+semantic sphere with the declared interface, nor that the replacement has a
+ball-preserving carrier lift.  Those are additional geometric obligations;
+the frozen Audit-4 candidates below show that they can fail even when the
+defect is exactly zero.
+
 Define the **defect** of a proposed move by
 
 [
@@ -1118,6 +1165,15 @@ For patches of bounded size, rules can be discovered algorithmically:
 6. quotient by interface-preserving combinatorial isomorphism.
 
 When auxiliary labels are restricted to a finite set, this is a finite search. If auxiliary labels are allowed to be unknown ring elements, the conservation condition becomes a system of polynomial equations.
+
+For geometric generation, a finite schema must also have a uniformly bounded
+changed incidence subcomplex, a finite outer interface and substitution
+alphabet, and an effective match determined by the source and its bounded
+context.  A target-aware guard, a call to a polynomial-equality oracle, or a
+metavariable which rewrites an unbounded input is not a local schema.  Schema
+generators and their ground occurrences are separate types.  Quotienting
+occurrences by symmetry is valid only after retaining stabilizers and a
+checked lift back to the free occurrence module.
 
 ---
 
@@ -1186,8 +1242,9 @@ For a field (k), the (k)-points of
 parameter specializations annihilating the supplied defects.  Local rings,
 tangent spaces, and obstruction orders describe infinitesimal behavior only
 when they are actually computed; Section 12.1 supplies one such complete
-local-Artin calculation, while defect syzygies and free resolutions remain
-open.
+local-Artin calculation.  Selected defect syzygies and free resolutions have
+also been computed for the labelled hexagon, but only in the explicitly typed
+coordinate systems compared in Section 15.4.1.
 
 For the complete 14-vertex hexagon flip graph with labels
 ([1,a,b,1,1,1]), its 21 oriented edges yield six distinct nonzero defects in
@@ -1201,10 +1258,91 @@ I_{\mathcal R}=\langle a-1,b-1\rangle,
 ]
 
 This is a classification of the scalar quotient for that selected finite
-graph.  It is not a rule-scheme ideal for other polygons or contexts, and no
-syzygy or free-resolution classification of its defects has been supplied.
+graph.  It is not a rule-scheme ideal for other polygons or contexts, and the
+selected syzygy resolutions do not supply such a general classification.
 The richer nonreduced pentagon quotient, its local Artin rings, and its
 ideal-valued state sums are treated separately in Section 12.1.
+
+### 9.5 Integral local gaps and the frozen geometric presentation
+
+For one bounded interface type ((b,I)), let the exact free modules and maps be
+
+```text
+dPhi_(b,I) : Occurrence_(b,I) -> Evaluation_(b,I)
+dM_(b,I)   : Move_(b,I)       -> Occurrence_(b,I).
+```
+
+Only after checking `dPhi_(b,I) * dM_(b,I) = 0` entry by entry do we form
+
+```text
+Gap_(b,I)(M) = ker_Z(dPhi_(b,I)) / im_Z(dM_(b,I)).
+```
+
+This is an integral quotient with Smith/Hermite witnesses, not a rational-rank
+surrogate.  At each of three declared one-label interface bounds, the exact
+comparison is
+
+| move columns | integral gap |
+|---|---:|
+| the two Work-83 seed columns | (\mathbb Z\oplus\mathbb Z/2) |
+| all thirteen exact finite-panel columns | (0) |
+| the final geometric horizontal family (M_h=\varnothing) | (\mathbb Z^3) |
+
+The all-exact row is a finite algebraic ceiling, not a geometric move
+presentation.  The gap coordinates, compressed polynomial defects,
+flip-graph cycles, and minimal Koszul coordinates remain four distinct types.
+
+The subsequent finite semantic registry contained (28) directed rows:
+(18) exact candidates, two quotient-only candidates, two balanced-debt
+candidates, and six rejected rows.  Exact scalar soundness did not suffice for
+a geometric lift.  Every literal exact endpoint exposed a semantic edge while
+its frozen interface contained only vertices.  The closed-surface interface
+condition therefore obstructed all (18) candidates as globally parametric
+local replacements.  Sixteen were excluded outright; the two
+correction-wallet directions survived only as conditional, structural-only
+whole-sphere transports.  Consequently the reviewed presentation is
+
+```text
+M_h     = empty,
+M_total = M_v,
+```
+
+where (M_v) consists of the four guarded interior bistellar schemata and the
+two orientation-preserving whole-sphere reindexings remain a separate
+equation theory (E_{\mathrm{geom}}).
+
+This exact presentation is not complete for its certified arithmetic-
+macroball class.  Let (K_0) be the canonical cone on the all-zero tetrahedral
+semantic sphere, and let (G(\varnothing)) be the canonical connected zero
+constructed by the occurrence section.  Both have empty raw occurrence bag,
+value (\Phi=0), and shape ((V,E,F)=(4,6,4)), but their preserved constant
+face-incidence profiles are respectively
+
+```text
+K0:       (0,0,12)
+G(empty): (0,6,6)
+```
+
+in the order ((-1),1,0).  Every occurrence of the frozen presentation
+preserves the full label/face-incidence profile, hence no path of arbitrary
+finite length joins these certified endpoints.  For every (n\geq0), the same
+invariant separates (G([+x^n,-x^n])) from (G(\varnothing)); the zero fibre
+therefore has infinitely many components for this one presentation.
+
+The exact verdict is `negative_for_M_total`.  It is not
+`negative_for_all_finite_locality`, and the inherited unrestricted
+evaluation-connectivity question remains open.  The proof-producing endpoint
+API correspondingly returns exactly
+
+```text
+Path | Obstruction | ScopedUnknown.
+```
+
+Detector discrepancies give search-free all-finite-path obstructions for the
+frozen presentation; equal-detector requests outside named induced coverage
+remain unknown.  Exact nonidentity shortest paths are asserted only in the
+complete named `ONE_FOUR` universe with (468) states and (432) undirected
+edges, never among paths allowed to leave that universe.
 
 ---
 
@@ -1358,20 +1496,43 @@ degree-three Vandermonde is merely the first basis vector (m_{2,1}).
 Maintain two cell structures:
 
 [
-T\xrightarrow{\pi}S.
+\partial T=\tau(S)\xrightarrow{\pi}S.
 ]
 
 Here:
 
-* (S) is the coarse semantic polyhedral complex;
-* (T) is a triangulation or computational mesh refining (S);
-* every small triangle of (T) is tagged by the semantic face of (S) to which it belongs.
+* (S) is the coarse oriented semantic polygonal sphere;
+* (\tau(S)) is its deterministic tagged face-centre boundary refinement;
+* (T) is a triangulated certified (3)-ball whose boundary is literally
+  (\tau(S)); and
+* every triangle of (\tau(S)) is tagged by the semantic face of (S) to which
+  it belongs.
 
 The arithmetic evaluation is performed on the faces of (S), not independently on every triangle of (T).
 
-Then barycentric subdivision alters (T) while leaving (S) and (\Phi) unchanged.
+Mesh-only face centres and interior vertices are inert and cannot enter a
+semantic monomial.  Thus a permitted retriangulation changes (T) over fixed
+(S), while leaving (S) and (\Phi) unchanged.  The separately named
+`Phi_mesh` is only a diagnostic and cannot replace `Phi_semantic`.
 
 This is the cleanest solution when triangulations are needed for geometric or computational purposes.
+
+The raw occurrence functor (U) retains every signed nonzero semantic-face
+occurrence without cancellation, and collection is the separate map to the
+coefficient vector:
+
+```text
+Phi = collect . U.
+```
+
+For every finite occurrence tuple, the executable connected constructor (G)
+uses zero-labelled scaffolding and satisfies `U(G(a)) = a` up to occurrence
+order.  This is a section of occurrence data, not a path from an arbitrary
+(B) to (G(U(B))).  Python constructs this section for every exact finite
+tuple.  The formal zero-port construction remains conditional on the named
+`FormalZeroPortSectionImplementation` record.  Likewise, `pack` and `erase`
+commute with (\Phi) only on their literal canonical-cone common domain; their
+coextensive coverage is neither proved nor refuted.
 
 ---
 
@@ -1417,6 +1578,14 @@ M-S.
 Then the combined contribution is again (M).
 
 Because every polynomial has a monomial-pyramid realization, every subdivision defect can be corrected in principle. The drawback is geometric growth: a simple mesh refinement may require many compensating cells.
+
+Here “in principle” is a scalar realization statement.  It does not produce a
+bounded local patch with a closed-surface interface or a certified-ball lift.
+In the frozen eighteen-candidate lift campaign, no exact semantic candidate
+had a globally parametric local lift.  Sixteen rows were obstructed and two
+correction-wallet directions admitted only conditional whole-sphere
+transports.  A zero-labelled collar is still semantic geometry and cannot be
+hidden in the carrier while keeping the same schema digest.
 
 ---
 
@@ -1659,6 +1828,48 @@ No observable (O_\ell), TV boundary vector, or verified pairing
 projection and Pachner identities do not supply that boundary map
 automatically.
 
+### 12.3 The exact fixed-boundary carrier fibre
+
+For one semantic sphere (S), let `Carrier(S)` contain the locally certified
+triangulated balls whose oriented boundary is literally the tagged mesh
+(\tau(S)).  The frozen vertical family has exactly the four guarded interior
+schemata
+
+```text
+1->4, 4->1, 2->3, 3->2.
+```
+
+Each occurrence carries its changed star, inverse occurrence, link guard,
+literal before/after boundary, and inert-decoration transport.  Boundary
+Pachner moves are not admitted.  The resulting relative-connectivity theorem
+is conditional on the named Casali/Pachner source adapters, the PL-ball and
+PL-homeomorphism hypotheses, literal equality of the boundary, exact
+translation to these four moves, and the inert decoration policy.  It gives
+existence of some finite vertical path within one fixed semantic fibre; it
+does not produce a transcript, an effective enumeration radius, a numerical
+bound, or any horizontal semantic move.
+
+One path potential is nevertheless uniform on every path which does exist.
+If (V_T(B)) is the number of oriented carrier tetrahedra, the four vertical
+schemata change it by (+3,-3,+1,-1), while the structural reindexings preserve
+it.  Hence every frozen path (p:s\to t) satisfies
+
+[
+|V_T(t)-V_T(s)|\leq3\,\operatorname{length}(p),
+\qquad
+\left\lceil\frac{|V_T(t)-V_T(s)|}{3}\right\rceil
+\leq\operatorname{length}(p).
+]
+
+This is a conditional lower bound on an existing path, not a distance for a
+disconnected pair.  Indeed no valid total path-length, intermediate-size, or
+proof-DAG bound specification covers all equal-(\Phi) pairs of the frozen
+presentation, because (K_0) and (G(\varnothing)) are disconnected.  This is
+not an unbounded-distance or asymptotic-complexity theorem.  Casali supplies
+no effective bound in this adapter, and the available Mijatovic bound has
+closed-(S^3) scope with no discharged transfer to decorated balls with fixed
+boundary.
+
 ---
 
 ## 13. Normal forms and simplification
@@ -1684,7 +1895,40 @@ N(K)=N(L)
 \tag{23}
 ]
 
-This gives a terminating and confluent semantic normalization procedure.
+This gives a terminating and confluent semantic normalization procedure.  It
+is an equality procedure on signed occurrence data; it does not assert that
+the original carriers are connected by a chosen geometric move presentation.
+
+The exact occurrence-level implementation uses four finite local rule kinds:
+adjacent factor swap, adjacent occurrence swap, opposite-pair cancellation,
+and opposite-pair birth.  For all finite ordered signed occurrence words it
+proves
+
+```text
+OccurrenceConnected(a,b) iff collect(a) = collect(b).
+```
+
+The normalizer sorts factors, sorts signed occurrences, and cancels adjacent
+opposites, with every elementary source and target retained.  It handles
+arbitrary finite degree and multiplicity; neither a whole-list permutation
+nor a whole-monomial equality macro is a generating step.
+
+Geometric normalization fails for the exact frozen presentation.  Its
+classification ladder is
+
+```text
+frozen-M_total connectivity
+  => same literal semantic boundary up to permitted reindexing
+  => same U
+  => same Phi.
+```
+
+The converse from equal (U) fails for (K_0) and (G(\varnothing)), which both
+have empty occurrence data but different preserved boundary profiles.  The
+converse from equal (\Phi) to equal (U) fails for
+(G([+x^n,-x^n])) and (G(\varnothing)).  Thus the complete algebraic
+occurrence normal form and the refuted geometric normal form are two exact,
+noninterchangeable results.
 
 ---
 
@@ -1840,6 +2084,132 @@ obstructs contractibility.  Nor does the finite calculation prove global AC
 critical-pair completeness, termination, confluence, or finite derivation
 type.  It instead fixes the exact object on which the reported invariants are
 valid.
+
+### 14.2 A proof-producing AC-modulo presentation
+
+The later proof-level presentation is
+
+```text
+P_AC = (R,E,S).
+```
+
+It retains four separately typed primary rewrite schemata (R), four forward
+equation schemata (E), and selected steps (S) with checked
+(E^\top-R-E^\top) decompositions.  The groupoidal closure (E^\top) presents
+exactly the four legacy AC equations, and every symbolic (S) step decreases a
+well-founded weight.  The forward equation system itself is not terminating:
+forward commutativity has the exact two-step cycle
+((a+b)\to(b+a)\to(a+b)).
+
+The literal raw-generator cut has five strict and (22) mixed branchings.  The
+complete historical transport retains all (814) ordered
+rule/occurrence/unifier provenance rows, (190) endpoint schemes, and (1,016)
+transported join steps.  It has (798) raw images and sixteen two-element
+fibres.  The joins store both raw paths but have `filler_cell=None`.  Neither
+of the two finite-Tietze interfaces has the inverse comparison homotopies
+needed for a transfer theorem.
+
+### 14.3 Boundary atlases are not coherent completions
+
+For (P_{AC}), the finite candidate atlas has family counts
+
+```text
+strict / mixed / internal-E / sibling-Peiffer / equation-action / Work72
+   5   /   22  /     12     /        32         /       20        /    1
+```
+
+and attached-filler counts
+
+```text
+0 / 0 / 0 / 0 / 0 / 1.
+```
+
+The sibling rows split into (16) ADD and (16) MUL contexts.  All twenty
+(E\rtimes\Gamma) equation-action shells remain unclosed, and three further
+Peiffer residual families remain unconstructed.  The sole attached cell is
+the bounded primitive Work-72 repair.  It kills that one ground
+(H_1\cong\mathbb Z) class; the doubled control leaves (\mathbb Z/2).  This
+does not show that the class persists naturally over labels and contexts.
+
+For the geometric presentation, exact emptiness of (M_h) makes the
+horizontal/horizontal and vertical/horizontal families vacuous.  Among the
+(16) vertical schema pairs there is one certified bounded boundary and no
+filler.  The remaining census contains eight structural/move pairs, one
+bounded Peiffer/interchange boundary among sixteen pairs, and two ground
+equation-coherence round trips, again with no filler.  These are typed
+boundaries and residual families, not an occurrence-complete coherent atlas.
+No object or generator map relates (P_{AC}) to (G_{\mathrm{total}}).
+
+### 14.4 Six exact open dispositions
+
+The theorem adapters distinguish double coherence modulo equations, its
+globular quotient, and finite derivation type.  Their exact dispositions are
+
+| presentation | double coherence | globular coherence | finite derivation type |
+|---|---|---|---|
+| (P_{AC}) | `OPEN` | `OPEN` | `OPEN` |
+| (G_{\mathrm{total}}) | `OPEN` | `OPEN` | `OPEN` |
+
+For (P_{AC}), the finite registry and finite presentation do not provide a
+checked source-compatible finite computad.  For (G_{\mathrm{total}}), exact
+finite indexing has profile
+
+```text
+vertical / horizontal / equations / labels / contexts / substitutions / whiskers
+    4    /      0     /     2     /   3    /    0     /       0       /    1,
+```
+
+so it is a finite computad.  Finite indexing does not supply convergence or a
+finite homotopy basis.  The failed forward-(E) convergence premise, missing
+equation actions, missing globular comparison homotopies, and incomplete
+finite-Tietze interfaces are named blockers for sufficient theorems.  Failure
+of those sufficient criteria is neither noncoherence nor non-FDT.  The
+inherited broad `rewrite.fdt` and four-rule convergence/FDT records remain
+open because no quantifier-preserving identification with either new
+presentation exists.
+
+### 14.5 Integral linearization and honest pointed labels
+
+The desuspended finite occurrence cuts retain the following exact counts:
+
+```text
+P_AC:    248/248/72/1
+G_total: 6/6/3/0
+```
+
+| presentation | (C_0) | (C_1) | checked shells | attached (C_2) |
+|---|---:|---:|---:|---:|
+| (P_{AC}) | 248 | 248 | 72 | 1 |
+| (G_{\mathrm{total}}) | 6 | 6 | 3 | 0 |
+
+Exactly eight AC shell columns abelianize to zero.  They are degenerate
+diagonal self-branchings whose left and right raw words are equal and
+nonempty; their eight typed shell identifiers and relation digests remain
+distinct.
+
+For each presentation, the degreewise map to its signed occurrence-defect
+presentation has (F_0) and (F_1) equal to the identity and (F_2) equal to the
+selector of actually attached shells.  The two degree-two split cokernels are
+(\mathbb Z^{71}) and (\mathbb Z^3).  Rational candidate-boundary ranks and
+nullities are ((60,12)) and ((2,1)), while the attached matrices have
+rank/nullity ((1,0)) and ((0,0)).  The candidate nullities are dependencies
+among proposed boundaries, not four-cells, and no relation among attached
+coherence generators is produced.
+
+Three cross-lane comparisons stop at their first missing typed datum: there
+is no map from the (P_{AC}) occurrence cut to the labelled hexagon/Koszul
+complex, no encoder from the geometric cut to the local integral gap, and no
+object/generator comparison from (P_{AC}) to (G_{\mathrm{total}}).  Equal
+dimensions, scalar zero, or an arbitrary zero homomorphism cannot supply any
+of these maps.
+
+Separately, finite pointed objects and basepoint-preserving injections act by
+relabeling independent copies of the repaired Work-72 chain complex.  Generic
+identity, composition, and both chain-naturality laws hold, with the
+basepoint inert.  This honest `FI_*^str` construction does not upgrade the
+Work-73 three-bound tower: its smallest attempted transposition still has
+degree-one residual `((10,1),(48,-1))`.  No finite-generation, stable-range,
+or representation-stability theorem follows.
 
 A central research question is therefore not merely whether two complexes have the same polynomial, but whether the kernel congruence
 
@@ -2087,6 +2457,22 @@ ratio in the declared ((a=u,b=v)) trial: all 210 Jacobian screens have a
 nonzero minor.  A single contractible real chamber also cannot witness the
 nontrivial global Work-65 monodromy.  These obstructions leave open a
 differently structured pullback over the full complex forgetful map.
+
+The Audit-4 integral local-gap construction does not identify any of these
+historical modules with a geometric patch module.  In particular, no encoder
+maps the labelled cellular occurrence module to
+(`Gap_(b,I)`), and neither the (P_{AC}) nor (G_{\mathrm{total}}) finite
+occurrence cut has an object-and-generator map to the hexagon/Koszul complex.
+The ranks ((8,3,0)) therefore remain a theorem about the original labelled
+comparison only.
+
+One adjacent-polygon rescue survives after its choices are kept explicit.
+For a rooted pentagon with marked edge and a chosen insertion site, the map to
+the corresponding fixed-diagonal hexagon facet has degreewise ranks
+((5,5,1)); its cellular square, potential shift, and defect-naturality square
+all commute.  Changing the root changes the rooted word, and changing the
+site changes the diagonal and relabelling.  Hence this is a chosen-root/site
+map, not an unchosen family and not a map to the integral local gap.
 
 ---
 
@@ -2866,6 +3252,51 @@ or minimize:
 
 These are invariants of efficient representation, not merely of polynomial equality.
 
+### 19.5 Flat output, shared syntax, and the PIT boundary
+
+The positive family
+
+[
+p_n=\prod_{i=1}^n(1+x_i)
+]
+
+separates the unchanged flat semantic-face syntax from a shared arithmetic
+DAG.  The displayed circuit has (3n) reachable records and (2n-1) operations
+for (n>0), whereas every flat macroball with the same positive polynomial has
+at least (2^n) active semantic faces.  For every fixed natural (C,d), the
+exponential count eventually exceeds (C(3n)^d).  Thus no encoder commuting
+with evaluation has polynomial active-face output in the unchanged flat
+syntax for this family.
+
+This is not a general arithmetic-circuit lower bound, operation minimality,
+an extension-complexity theorem, or a geometric move-distance bound.  The
+recursive Balas/Minkowski formulation and circuit operations use different
+size conventions, and a naive shared projection already loses vertices in
+the retained fanout control.
+
+There is nevertheless an exact, non-size-preserving forgetful map
+
+```text
+CircuitMacroball
+  -> charged unit occurrences
+  -> Work80.G
+  -> ordinary Macroball.
+```
+
+Its evaluator and raw-occurrence squares commute.  For the (p_3) control,
+nine reachable records and five operations expand to eight active faces.
+This comparison does not identify circuit size, proof-DAG size, extended-
+formulation size, or geometric path length.
+
+Circuit PIT is linearly interreducible with equality in the scalar evaluator
+kernel.  A transfer to succinct geometric connectivity remains conditional
+on six separate premises: a typed polynomial-size succinct encoding,
+evaluator commutation, sound circuit moves, sound geometric lifts,
+target-kernel completeness, and polynomially bounded, polynomially verifiable
+path certificates.  The present construction supplies no complete set of
+those premises and therefore no unconditional PIT reduction, hardness result,
+or PIT algorithm.
+
 ---
 
 ## 20. The signed lattice-measure and Newton-polytope viewpoints
@@ -2977,6 +3408,66 @@ Markov basis, but only two points are actual polygon triangulations.  Their
 difference decomposes into four Graver swaps, and every proper intermediate
 is non-geometric.  Thus toric-fiber connectivity is an algebraic
 classification tool, not a realization theorem.
+
+### 20.4 Typed potentials and the detector sieve
+
+Five proposed geometric path potentials were tested against the frozen
+presentation.  Torsion/gap coordinates have no natural global endpoint map;
+face-isolation depth has no schema-uniform marking; zero-port distance is
+constructor-relative; and Newton/support statistics are functions of the
+conserved scalar value and hence have step constant zero.  Only carrier
+tetrahedron count produced the nontrivial uniform bounded-change theorem of
+Section 12.3.
+
+The bounded detector campaign completed all fifteen preregistered units.  Its
+six-way disposition histogram is compactly `2/5/1/1/3/3` in the displayed
+order:
+
+```text
+proved map / computed map / finite evidence / conditional bridge /
+exact obstruction / rejected type mismatch
+     2     /      5       /       1         /          1         /
+     3     /              3.
+```
+
+Exactly seven units constructed typed diagnostic maps:
+`assoc-1`, `assoc-2`, `share-1`, `fi-1`, `mono-1`, `kz-1`, and
+`matroid-2`.  The sole new detector affecting the central vocabulary is
+`matroid-2`.  There are zero theorem/ledger promotions, zero prior-verdict
+updates, no reopened earlier Work, and no discharge of the geometric-kernel
+hypothesis.
+
+The unsuccessful units retain exact reusable boundaries.  The admitted
+Work-72 filler kills the tested primitive ground Squier class; realization
+and hypergeometric local systems lack generator naturality into
+(M_{\mathrm{total}}); the spatial lane lacks its attaching object; there is
+no degree-preserving presentation-to-Hochschild cochain map and the displayed
+(HH^3) obstruction class is zero; and the original matroid-rigidity encoder
+remains ill-typed.  These are scoped obstructions or type mismatches, not
+universal no-go theorems for modified constructions.
+
+For each semantic face (f), the successful detector assigns the represented
+column
+
+[
+c(f)=(1,\#\{\text{ONE-labelled vertices incident to }f\}).
+]
+
+This multiset factors through the full Work-87 oriented face-label profile.
+Every vertical occurrence fixes it literally and every structural occurrence
+transports it by a total label- and face-preserving isomorphism.  For the
+decisive endpoints, the matrices are
+
+```text
+K0:             G(empty):
+[1 1 1 1]       [1 1 1 1]
+[0 0 0 0]       [2 2 1 1]
+rank_Q = 1       rank_Q = 2.
+```
+
+This is a compact shadow of the already established profile separator.  It
+is not the Work-77 Hodge/rigidity construction, a classification of
+represented matroids, or a new proof of kernel incompleteness.
 
 ---
 
@@ -3153,6 +3644,8 @@ The different theories address different layers of the construction.
 |---|---|---|---|
 | Carrier topology | Polyhedral or simplicial space (K) | homotopy or PL equivalence | holes, manifold type, local links and (\pi_1) |
 | Arithmetic semantics | signed monomial signature (c_K) | equality in (\mathbb Z[X]) | the scalar polynomial value |
+| Occurrence semantics | ordered signed monomial occurrences | adjacent swaps and opposite-pair birth/death | the exact coefficient normal form before geometric lifting |
+| Certified geometric syntax | arithmetic macroballs with replayable carriers | paths in the declared (M_{\mathrm{total}}) | components inside one scalar fibre and frozen-presentation obstructions |
 | Defect algebra | rule ideal (I_{\mathcal R}) and quotient (A_{\mathcal R}) | equality modulo supplied defects | universal scalar specializations, components and infinitesimal structure when computed |
 | Toric semantics | signature matrix and nonnegative fiber | Markov/Graver connectivity | algebraic presentations of one signature and geometric-lift obstructions |
 | Decorated topology | ((\partial K,[\mu_K])) | homotopy preserving the cohomology class | topology together with the arithmetic class |
@@ -3212,6 +3705,30 @@ and
 \text{same factorization, knotting, or proof structure}.
 }
 ]
+
+For the exact certified macroball class and frozen presentation, semantic
+soundness descends to a set-level map
+
+```text
+GBall  --Phi-->  im(Phi)
+  | q             ^
+  v               | barPhi
+pi0(M_total) ------+
+```
+
+The map (\bar\Phi([B])=\Phi(B)) is well defined and surjective onto its
+chosen image, but it is not injective: the distinct component classes of
+(K_0) and (G(\varnothing)) both map to zero.  This direct all-finite-path
+counterexample concerns the exact (M_{\mathrm{total}}), not every finite
+local presentation.
+
+The scalar `UAPoly` quotient is different.  Its relation is evaluator equality
+itself, so its induced map to polynomial maps is an equivalence by
+construction.  That scalar result supplies no reflection from equal values to
+geometric paths.  Conversely, component noninjectivity supplies no statement
+about identities among parallel proof paths.  The geometric double-
+coherence, globular-coherence, and finite-derivation-type dispositions remain
+the three independent `OPEN` rows of Section 14.4.
 
 ---
 
@@ -3287,6 +3804,29 @@ Construct:
 * higher rewrite complexes;
 * coherence and syzygy calculations.
 
+### Audit-4 branch reached
+
+The return campaign has now executed the geometric stage on one exact typed
+presentation.  It supplies two-level semantic macroballs and replayable
+carrier certificates, a conditional relative carrier reduction inside each
+fixed semantic fibre, a complete occurrence normalizer, and an exact finite
+semantic-schema census.  The frozen lift audit selected no horizontal
+generator, so the resulting (M_{\mathrm{total}}=M_v) is incomplete on the
+certified class.  Proof-producing paths and invariant obstructions are
+available on their declared domains, while total path bounds and all six
+global coherence/FDT properties retain their exact `OPEN` exits.
+
+The next stage must version the move presentation rather than mutate the
+reviewed one.  In a declared finite candidate universe, it should classify
+the smallest additional horizontal generator---or the weakest explicit
+relaxation of the frozen locality convention---which reconnects (K_0) and
+(G(\varnothing)) while preserving (\Phi) and certified-carrier soundness.
+Minimality must be proved in that universe.  The new version must then reopen
+and review the semantic presentation, lift, reduction, falsifier, and kernel
+classification stages corresponding to Works 84--88 before rerunning the
+path compiler, coherence obligations, and component map corresponding to
+Works 89, 94, and 97.
+
 ---
 
 ## 24. Selected foundational connections
@@ -3304,6 +3844,22 @@ The main external mathematical precedents are:
 * Forman’s discrete Morse theory and Sköldberg’s algebraic Morse theory; ([ScienceDirect][14])
 * hypergraph categories and rewriting modulo Frobenius structure; ([arXiv][11])
 * higher-dimensional rewriting and identities among relations. ([arXiv][3])
+
+Audit 4 uses the relevant external theorems only through source-scoped
+adapters:
+
+| source | permitted use | retained boundary |
+|---|---|---|
+| Casali | qualitative relative bistellar connectivity | finite PL manifolds whose triangulations agree on the boundary; no decorated path or effective bound |
+| Pachner | ambient PL move and shelling theory | PL-homeomorphism and source move hypotheses, not semantic labels |
+| Squier--Otto--Kobayashi | finite complete presentation implies FDT | finite string-rewriting/monoid scope, not the present first-order term presentation modulo equations |
+| Dupont--Malbos | coherent completion modulo equations | convergence modulo, raw squares, and equation-action fillers; the first fails for forward commutativity and the latter are absent |
+| Guiraud--Malbos | finite-Tietze and critical-branching transfer | source-compatible finite computad, convergence, and comparison homotopies; finite indexing alone is insufficient |
+| Mijatovic | possible quantitative simplification input | closed-(S^3) scope, with no current decorated fixed-boundary-ball transfer |
+
+Each is a sufficient-only route at the point where it is used.  A name,
+citation, failed premise, or failed sufficient criterion supplies neither the
+missing adapter nor a negative theorem.
 
 ---
 
@@ -3330,6 +3886,14 @@ connects all (576) nonnegative lattice points, while the two realizable
 triangulations are disconnected by the atomic moves.  Thus finite algebraic
 generation is solved for that matrix class; finite generation by moves that
 remain inside the geometric realization subspace is still open.
+
+One exact finite geometric presentation has now been classified negatively.
+For the reviewed four-vertical-generator presentation with empty horizontal
+family, the certified pair (K_0,G(\varnothing)) has equal (\Phi) and no path
+of arbitrary finite length, and its zero fibre has infinitely many components.
+This refutes completeness of that frozen (M_{\mathrm{total}}) only.  It does
+not refute a revised finite presentation, every finite locality convention,
+or the inherited unrestricted-connectivity question.
 
 ---
 
@@ -3362,8 +3926,18 @@ Those evidence types are now separated in one exact panel: local links and
 the supplied inverse Pachner histories are certified, and the Poincare
 homology sphere is distinguished from the standard sphere by (\pi_1) and the
 (A_5) finite-gauge count.  This repairs the old predicate's diagnostic scope;
-it does not answer ball-preserving completeness or provide an independent
-global recognizer.
+it does not answer ball-preserving completeness.  A later total recognizer is
+available only relative to its pinned backend and imported PL capping results;
+it remains different from the locally replayable certified subtype.
+
+Within one literal semantic fibre, the four interior bistellar schemata give
+a conditional relative-connectivity theorem.  Across semantic fibres, the
+frozen presentation is disconnected.  The endpoint API therefore returns
+typed paths, search-free invariant obstructions, or scoped unknowns rather
+than a global Boolean decision.  Because one certified equal-(\Phi) pair has
+no path, no valid total all-pairs path-length or intermediate-size bound
+specification exists for this presentation.  This gives no growth theorem for
+the pairs which are connected.
 
 ---
 
@@ -3393,6 +3967,12 @@ Section 12.  The convention-fixed Fibonacci datum and the two branched
 (\mathbb Z/2) theories of Section 12.2 solve their own enlarged local axioms,
 but remain separate from that restricted scheme because no common gauge-moduli
 map or boundary pairing has been established.
+
+At the face-combinatorial level, semantic macrofaces with inert tagged
+refinements solve the subdivision ambiguity by definition.  That does not
+classify subdivision-invariant enrichments or produce local horizontal moves:
+the complete frozen eighteen-candidate lift audit had no globally parametric
+survivor, with only two conditional whole-sphere wallet transports retained.
 
 ---
 
@@ -3425,6 +4005,15 @@ Can decorated discrete Morse theory recover:
 
 Does the number of Morse-critical cells provide lower or upper bounds for arithmetic complexity?
 
+The unchanged flat semantic-face syntax already has one exact limitation.
+For (p_n=\prod_i(1+x_i)), a shared circuit has (3n) reachable records and
+(2n-1) operations, while every flat positive output has (2^n) active faces.
+Hence no polynomial-output encoder into that unchanged syntax exists for this
+family.  The separately typed succinct `CircuitMacroball` retains evaluator
+and charged-expansion maps, but a reduction from PIT to geometric connectivity
+still requires all six soundness, lift, completeness, and certificate
+premises of Section 19.5.
+
 ---
 
 ## 25.6 Incidence-generated moves
@@ -3449,6 +4038,15 @@ intermediate vector fails the exact triangulation filter.  The needed new
 object is therefore a geometric lift gadget for an algebraic Markov move, not
 another proof of connectivity of the ambient toric fiber.
 
+The interface-graded integral quotient `Gap_(b,I)` now gives a finite exact
+instrument for ranking missing occurrence relations, but no encoder relates
+its coordinates to the associahedral cycle or minimal-Koszul modules.  A
+smaller incidence detector does survive: the represented columns
+((1,\#\mathrm{ONE})) are conserved by every frozen move and have ranks (1)
+and (2) on (K_0) and (G(\varnothing)).  This factors through the already
+proved boundary profile; it is not the rejected Work-77 rigidity map and does
+not classify incidence-generated moves.
+
 ---
 
 ## 25.7 Realization-space monodromy
@@ -3464,6 +4062,12 @@ Given an arithmetic incidence configuration with realization space (\mathcal R_K
 Can nontrivial braid monodromy occur while the scalar polynomial (\Phi(K)) remains constant?
 
 Can such monodromy distinguish different geometric implementations of the same arithmetic identity?
+
+The existing realization-fibre local system and its Legendre
+Gauss--Manin/hypergeometric realization are genuine computed maps on their
+own typed sources.  No functor natural on every (M_{\mathrm{total}})
+generator, common realization object, or KZ tensor functor was constructed,
+so they currently do not obstruct geometric move paths.
 
 ---
 
@@ -3519,6 +4123,12 @@ presentations.  The open categorification problem is now specifically to add
 filtered geometric data and certify chain equivalences for a richer, explicitly
 chosen move family.
 
+The spatial-refinement audit stops earlier still: the current data contain
+chain complexes and homology profiles but no flow-category moduli spaces,
+boundary decompositions, embeddings, framings, Burnside correspondences, or
+coherent attaching maps.  This is an exact current-input obstruction, not a
+universal no-go theorem for a future spatial refinement.
+
 ---
 
 ## 25.10 Coherence of the rewrite system
@@ -3550,6 +4160,16 @@ nullhomotopic, but the nonzero (H_2) obstructs contractibility.  This finite
 theorem supplies neither unrestricted fiber connectivity nor finite
 derivation type, so the questions remain open globally.
 
+The proof-producing Audit-4 presentation sharpens the remaining hypotheses.
+Its selected (S) relation terminates, but forward (E) does not; its exact raw
+critical and transport inventories store joins without converting them to
+fillers.  The finite candidate atlases attach only the bounded Work-72 cell
+and retain every equation-action, Peiffer, structural, and geometric residual
+family explicitly.  For each of (P_{AC}) and (G_{\mathrm{total}}), double
+coherence, globular coherence, and FDT remain separately `OPEN`.  The finite
+integral linearizations and generic pointed-label functor laws neither close
+those rows nor provide a finite four-dimensional homotopy basis.
+
 ---
 
 ## 25.11 Newton polytopes and tropical bounds
@@ -3569,6 +4189,13 @@ Potential directions include:
 * tropicalizing the evaluation to obtain piecewise-linear invariants;
 * connecting secondary polytopes of geometric triangulations with Newton polytopes of arithmetic evaluations;
 * identifying whether minimal polyhedral realizations correspond to distinguished subdivisions of the Newton polytope.
+
+For the frozen geometric presentation, Newton and support statistics are
+conserved functions of (\Phi), so they have zero step variation and cannot
+lower-bound nonzero path length.  Carrier tetrahedron count supplies the only
+current all-schema bounded-change potential.  A useful tropical or Newton
+lower bound for a revised horizontal family must therefore use data not
+already determined by the conserved scalar value.
 
 ---
 
@@ -3769,11 +4396,63 @@ The bounded positive results leave the following named directions open.
   associahedral/Koszul gap.
 
 These directions are diagnostics for the main problem, not a replacement for
-it.  The next campaign returns to the global geometric kernel of a declared
-typed move presentation: either prove finite generation and unrestricted
-connectivity with certified carrier and size control, or construct an
-explicit counterfamily; only then seek coherent completion/FDT and close the
-conditional geometric `UAPoly` semantic-injectivity statement.
+it.  The return campaign has now tested one declared typed move presentation
+and constructed an explicit counterfamily for that presentation.  It has not
+settled every finite locality convention or the inherited unrestricted
+connectivity question.
+
+### Audit 4 child disposition
+
+Works 79--97 produce the following exact status map.  The rows name the
+machine disposition of the stated object, not a uniform strength ordering.
+
+| Works | object | exact disposition |
+|---:|---|---|
+| 79 | object, locality, source, effort, and ledger contracts | `definition` |
+| 80 | macroballs and occurrence section | `conditional` |
+| 81 | locally replayable carrier certification | `conditional` |
+| 82 | fixed-boundary carrier fibration | `conditional` |
+| 83 | interface-graded integral kernel gaps | `computed` |
+| 84 | finite semantic move registry | `definition` |
+| 85 | final (M_{\mathrm{total}}=M_v) presentation / frozen gadget lifts | `definition` / `refuted` |
+| 86 | universal geometric normalization for that presentation | `refuted` |
+| 87 | all-schema invariant and all-degree family | `computed` |
+| 88 | completeness of the frozen presentation | `refuted` (`negative_for_M_total`) |
+| 89 | scoped path, obstruction, and unknown certificates | `computed` |
+| 90 | total all-equal-(\Phi) bound specification | `refuted` |
+| 91 | polynomial-output encoder into unchanged flat syntax | `refuted` |
+| 92 | proof-producing AC-modulo presentation | `presentation_only` |
+| 93 | AC and geometric mixed-completion atlases | `presentation_only` |
+| 94 | geometric double/globular coherence and FDT | `open` |
+| 95 | finite higher linearization and pointed-label functor | `computed` |
+| 96 | fifteen-unit typed detector sieve | `computed`, with no child promotion |
+| 97 | geometric component map for frozen (M_{\mathrm{total}}) | `refuted` by noninjectivity |
+
+The inherited unrestricted-connectivity record remains `open`; the scalar
+`category.uapoly-universality` record remains `conditional`; and the inherited
+broad and four-rule coherence/FDT records remain `open`.
+
+For the exact certified class, Work 97 constructs the well-defined map
+
+[
+\bar\Phi:\pi_0(M_{\mathrm{total}})\longrightarrow\operatorname{im}(\Phi),
+\qquad [B]\longmapsto\Phi(B).
+]
+
+It is onto its chosen image by definition and is noninjective on the certified
+classes of (K_0) and (G(\varnothing)).  This is the negative set-level
+geometric `UAPoly` disposition for the frozen presentation.  It does not
+alter scalar evaluator-kernel universality, quantify over a revised
+presentation, or imply anything about coherence of parallel paths.  The six
+Work-94 coherence statuses remain independent and open.
+
+The next campaign should therefore version the presentation and search a
+declared finite candidate universe for the smallest additional horizontal
+generator, or weakest explicit locality relaxation, that reconnects the
+decisive pair while preserving (\Phi) and certified-carrier soundness.  It
+must prove minimality in that universe, reopen and review the Work-84--88
+chain, and then recompute the dependent path, coherence, and component-map
+results.
 
 ---
 
@@ -3808,19 +4487,39 @@ interchangeable:
 | computed | an exact exhaustive computation covers a named finite object |
 | finite evidence | a bounded search or sample, with no universal conclusion |
 | conditional | the implication is proved but named hypotheses remain obligations |
+| definition | an exact typed object or contract, not a completeness theorem |
+| presentation only | generators, paths, or boundary data exist without the claimed completion theorem |
+| open or planned | the exact obligation is named but no positive or negative theorem is established |
 | screen | necessary tests that do not constitute recognition |
-| refuted or retracted | a deterministic counterexample or definition error invalidates the old wording |
+| refuted | a deterministic counterexample invalidates the statement at its declared scope |
+| retracted | a definition or evidence error withdraws the old wording |
 
 The exact 70-record historical Audit-3 snapshot is
-`audit-3-coverage.md`.  The cumulative live map through Detour 1 is
-`detour-1-coverage.md`.  The parallel machine-readable ledger is
-`theorem-ledger.json`; every record has a stable identifier, status, object,
-hypotheses, quantifiers, scope, evidence, and permitted wording.
-`experiments/exp54_definition_ledger.py` preserves the historical schema and
-counterexamples, while the Detour contract and capstone gates check the
-disjoint eleven-record extension and its exact artifact parity.  Later
-computations extend the ledger rather than silently promoting finite evidence
-to a theorem.
+`audit-3-coverage.md`; the exact 81-record prefix through Detour 1 is
+`detour-1-coverage.md`.  Audit 4 adds (22) disjoint stable identifiers, giving
+a cumulative (103)-record machine/human surface in `theorem-ledger.json` and
+`audit-4-coverage.md`.  Every machine record retains its stable identifier,
+status, object, hypotheses, quantifiers, scope, evidence, permitted wording,
+and forbidden wording.  Neither historical prefix may be rewritten by a
+later promotion.
+
+The Audit-4 implementation map is exactly `Work w -> exp(w+15)` for Works
+(79)--(98), hence `exp94` through `exp113`.  Works 79--97 provide the child
+results summarized above; Work 98 is an integration and attestation gate and
+cannot strengthen them.  Its final discipline requires exact JSON/Markdown
+parity, section-local theory checks, final artifact commitments, one fresh
+EOF `audit4-review-v1` record per Work log, and deterministic child replays in
+fresh external caches.  A capstone manifest, replay count, or review signature
+cannot convert `open`, `conditional`, `presentation_only`, or a scoped
+refutation into a stronger theorem.
+
+The recommended successor is a versioned minimal-generator campaign.  In one
+declared finite candidate universe, classify the smallest additional
+horizontal generator---or weakest locality relaxation---that reconnects
+(K_0) and (G(\varnothing)) while preserving (\Phi) and certified-carrier
+soundness; prove minimality there; reopen and review Works 84--88 for the new
+presentation; and rerun the dependent Works 89, 94, and 97 before making any
+new global claim.
 
 [1]: https://www.sciencedirect.com/science/article/pii/S0195669813800807/pdf?md5=204dba04ef359a4be96f4c4b18159f2d&pid=1-s2.0-S0195669813800807-main.pdf "https://www.sciencedirect.com/science/article/pii/S0195669813800807/pdf?md5=204dba04ef359a4be96f4c4b18159f2d&pid=1-s2.0-S0195669813800807-main.pdf"
 [2]: https://www.pdmi.ras.ru/~olegviro/6j.pdf "https://www.pdmi.ras.ru/~olegviro/6j.pdf"

@@ -376,18 +376,21 @@ def parity_panel(capstone: dc.DetourCapstone) -> bool:
     artifacts = ledger["artifact_index"]
     detour_ids = tuple(item.claim_id for item in capstone.stages)
     final_state = ledger.get("detour1_completed_after_work") == 78
-    check("the cumulative ledger has 70 historical plus 11 Detour records",
-          len(records) == len(artifacts) == 81
-          and len(record_by_id) == 81)
-    check("the exact eleven stage claim IDs are the Detour ledger suffix",
-          tuple(item["id"] for item in records[-11:]) == detour_ids
+    detour_prefix = records[:81]
+    detour_prefix_by_id = {item["id"]: item for item in detour_prefix}
+    check("the cumulative ledger retains the exact 81-record Detour prefix",
+          len(records) >= 81
+          and len(records) == len(artifacts) == len(record_by_id)
+          and len(detour_prefix_by_id) == 81)
+    check("the exact eleven stage claim IDs close the Detour ledger prefix",
+          tuple(item["id"] for item in records[70:81]) == detour_ids
           and set(detour_ids) <= set(artifacts))
     check("Audit 3 remains frozen and the Detour phase bit is consistent",
           ledger.get("audit3_completed_after_work") == 67
           and ledger.get("detour1_started_after_work") == 68
           and final_state is capstone.campaign_complete
           and (
-              (final_state and ledger.get("updated_after_work") == 78)
+              (final_state and ledger.get("updated_after_work", 0) >= 78)
               or (not final_state
                   and "detour1_completed_after_work" not in ledger
                   and ledger.get("updated_after_work") == 77)
@@ -426,11 +429,13 @@ def parity_panel(capstone: dc.DetourCapstone) -> bool:
     coverage_rows = dict(re.findall(
         r"^\| `([^`]+)` \| `([^`]+)` \|", coverage, flags=re.MULTILINE
     ))
-    check("coverage has exact machine-status parity for all 81 records",
+    check("coverage has exact machine-status parity for the 81-record Detour prefix",
           len(coverage_rows) == 81
-          and set(coverage_rows) == set(record_by_id)
-          and all(coverage_rows[identifier] == record_by_id[identifier]["status"]
-                  for identifier in record_by_id))
+          and set(coverage_rows) == set(detour_prefix_by_id)
+          and all(
+              coverage_rows[identifier] == detour_prefix_by_id[identifier]["status"]
+              for identifier in detour_prefix_by_id
+          ))
     reviewed_stage_count = len(re.findall(
               r"^\| (?:6[89]|7[0-8]) \|.*\| complete and independently reviewed \|$",
               coverage,

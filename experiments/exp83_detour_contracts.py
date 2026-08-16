@@ -421,8 +421,10 @@ check("D19 a known-endpoint relation with the wrong view signature is rejected",
 section("E. Historical Audit-3 snapshot and cumulative Detour ledger")
 
 ledger = strict_json(ROOT / "theorem-ledger.json")
-records = {record["id"]: record for record in ledger["records"]}
+record_list = ledger["records"]
+records = {record["id"]: record for record in record_list}
 artifact_index = ledger["artifact_index"]
+artifact_items = tuple(artifact_index.items())
 audit3_rows = parity_rows(ROOT / "audit-3-coverage.md")
 detour_rows = parity_rows(ROOT / "detour-1-coverage.md")
 audit3_ids = {item for item, _status, _disposition in audit3_rows}
@@ -448,11 +450,14 @@ check("E1b all 70 historical records, artifacts, and rows have the frozen digest
       historical_digest)
 check("E2 Detour 1 adds exactly eleven disjoint stable identifiers",
       len(detour_ids) == 11 and audit3_ids.isdisjoint(detour_ids))
-check("E3 the cumulative live ledger has exactly 81 records and artifacts",
+detour_order = tuple(item for item, _status, _disposition in detour_rows)
+check("E3 the cumulative ledger retains the exact 81-record Detour prefix",
       len(detour_rows) == len(live_ids) == 81
-      and len(records) == len(artifact_index) == 81
-      and set(records) == set(artifact_index) == live_ids
-      == audit3_ids | detour_ids)
+      and len(record_list) == len(records) == len(artifact_index)
+      and set(records) == set(artifact_index)
+      and tuple(record["id"] for record in record_list[:81]) == detour_order
+      and tuple(item for item, _paths in artifact_items[:81]) == detour_order
+      and live_ids == audit3_ids | detour_ids)
 check("E4 historical completion, Detour start, and live update remain separate",
       ledger.get("audit3_completed_after_work") == 67
       and ledger.get("detour1_started_after_work") == 68

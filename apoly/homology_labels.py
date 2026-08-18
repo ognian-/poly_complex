@@ -882,7 +882,11 @@ def _graph_loops(
                 stack.append((nxt, {start, nxt}, [edge]))
                 continue
             if nxt == start:
-                results.append(tuple(path))
+                # the witness must be a CLOSED cycle: include the closing
+                # edge (an open path pairs nonzero with coboundaries too,
+                # so it cannot witness non-exactness; Work 2-5 repair of
+                # the Work 2-2 witness enumerator)
+                results.append(tuple(path) + (edge,))
                 continue
             if nxt in visited:
                 continue

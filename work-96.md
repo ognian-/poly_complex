@@ -1,7 +1,7 @@
 # Work 96 — Typed detector and rescue sieve
 
-Status: implementation complete; the independently reviewed Work-95 binding is
-frozen; final Work-96 replay and independent pre-promotion review pending.
+Status: complete and independently reviewed; promoted at ledger marker 96;
+both the pre-promotion and phase-aware post-promotion replays passed 101/101.
 
 Work 96 spends exactly the fifteen creative research units frozen in Work 79.
 Every one of Audit 4 Section 8's ten candidate relations receives its exact
@@ -311,14 +311,24 @@ the gate and final attestation.  The no-argument `exp111` remains fixed at 101
 top-level checks and replays every Audit-4 predecessor from `exp94` through
 `exp110`.
 
-The remaining pre-promotion sequence is narrow:
+The no-argument pre-promotion replay completed **101 PASS, 0 FAIL** under the
+exact pinned Python 3.11.15, SageMath 10.7, Singular 4.4.1, Regina 7.4.1, and
+Lean 4.33.0 environment.  It replayed every Audit-4 predecessor from `exp94`
+through `exp110`, including their required nested predecessor sweeps, without
+a cached-result or timeout shortcut.  The artifact and aggregate hashes
+printed by that run agree exactly with the frozen values above.
 
-1. complete the no-argument 101-check gate after the concurrent Work-95 replay;
-2. freeze the three Work-96 artifact hashes and aggregate digest;
-3. obtain an independent read-only attack and replay; and
-4. promote only `geometry.detector-sieve` with the exact mixed disposition and
-   central-accounting language above, followed by the phase-aware 101-check
-   post-promotion replay.
+Independent continuation reviewer `/root` inspected the original checkpoint
+before any source or ledger edit, reconstructed the Work-95/96 phase boundary,
+verified all seven frozen AST bindings under Python 3.11, rebuilt all 8,745
+Lean jobs, and ran the complete 101-check gate.  The review accepted the exact
+`2/5/1/1/3/3` disposition, the sole `matroid-2` central detector, every
+fail-closed mutation, and the zero theorem/ledger-promotion, prior-verdict, and
+`(GK)`-discharge claims.  Promotion changes only
+`geometry.detector-sieve`.  The phase-aware post-promotion replay then
+completed **101 PASS, 0 FAIL** under the same pinned environment.  It accepted
+the exact marker-96 payload and artifact row and again replayed every Audit-4
+predecessor through `exp110`; no Work-97 or capstone row was promoted.
 
 ## Recommended next scope
 

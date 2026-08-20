@@ -2,7 +2,7 @@
 
 Date opened: 2026-08-15
 
-Status: Works 79--95 complete and independently reviewed; Works 96--98 are
+Status: Works 79--96 complete and independently reviewed; Works 97--98 are
 planned.
 
 This is the cumulative live human parity surface after Detour 1.  The exact
@@ -140,7 +140,7 @@ prefix without a status, disposition, wording, or order change.
 | `rewrite.geometric-mixed-completion` | `presentation_only` | `corrected` | exact geometric vacuities, one bounded VV square, and residual census |
 | `rewrite.geometric-fdt` | `open` | `planned` | exact finite-computad indexing; double coherence, globular coherence, and FDT remain separately open |
 | `rewrite.higher-linearization` | `computed` | `computed` | exact occurrence-defect chain maps and honest finite-pointed-label functor |
-| `geometry.detector-sieve` | `open` | `planned` | fifteen-unit typed detector/rescue campaign |
+| `geometry.detector-sieve` | `computed` | `computed` | fifteen-unit typed detector/rescue campaign with one new central detector shadow and no child promotion |
 | `category.geometric-uapoly` | `open` | `planned` | Work-88-dependent set-level geometric UAPoly map |
 | `audit4.capstone` | `open` | `planned` | exact-branch Audit-4 capstone and clean-cache attestation |
 
@@ -251,6 +251,13 @@ to:
 updated_after_work = 95
 ```
 
+The independently reviewed Work-96 promotion advances the current live marker
+to:
+
+```text
+updated_after_work = 96
+```
+
 The inherited record payload and artifact index were compared structurally
 against the repository's Work-78 ledger before appending any Audit-4 row.  The
 canonical JSON digests of those two 81-entry prefixes are:
@@ -309,7 +316,7 @@ its narrower Audit-4 row.
 | 93 | `exp108` | AC and geometric mixed completion | complete and independently reviewed: 110/110 |
 | 94 | `exp109` | scoped AC/geometric coherence and FDT verdicts | complete and independently reviewed: 142/142 |
 | 95 | `exp110` | higher linearization and honest `FI_*` maps | complete and independently reviewed: 87/87 |
-| 96 | `exp111` | all fifteen detector/rescue research units | planned |
+| 96 | `exp111` | all fifteen detector/rescue research units | complete and independently reviewed: 101/101 pre-promotion and 101/101 post-promotion |
 | 97 | `exp112` | Work-88-dependent geometric UAPoly disposition | planned |
 | 98 | `exp113` | exact parity, theory synthesis, and clean-cache capstone | planned |
 
@@ -1178,3 +1185,42 @@ Work 95 does not construct four-cells from candidate shells, map the Work-69
 Koszul direction, upgrade Work 73 to an `FI_*` module, or prove coherence,
 FDT, finite generation, or representation stability.  All three advertised
 cross-lane comparisons remain explicit typed failures.
+
+## Work 96 live integration evidence
+
+- The exact production adapter, replay gate, and result log are
+  `apoly/fiber_detector_sieve.py`,
+  `experiments/exp111_fiber_detector_sieve.py`, and `work-96.md`.
+- The independently reviewed pre-promotion replay and the phase-aware
+  post-promotion replay each completed **101 PASS, 0 FAIL**.  Both replayed
+  every Audit-4 predecessor from `exp94` through `exp110`, including their
+  required nested predecessor sweeps, without cached-result or timeout
+  shortcuts.  The post-promotion transcript SHA-256 is
+  `1e183d8ef5e8e24ddd8655a9d7102b4dc2abd934c8e8221ff10c9ed846a9e8e7`.
+- Final production and gate SHA-256 values are
+  `de74054c6825fe587bce70192f6b89e7d567fe785f2d68d0f771447e560ae717`
+  and
+  `7e55cc4987f16a11f9edfda490ce352cc9357c1510a68f03b36b1e284207075f`.
+  The reviewed pre-promotion Work-log hash is
+  `54e0050f295ac4662ab541157d77987c505fa80297f835d8fb24e654026065f2`;
+  the promoted phase-aware gate saw
+  `296a90b8cdedc49b7f0676998ae6b45683bb5ef8866a365afae637d9cc1a725d`;
+  the final completion prose-only hash is
+  `0bd5f8a9ff48f661b5b8784a249b67ee16263f2cd51c5652e5e68594e7c7ea0e`.
+- The exact detector-sieve aggregate digest is
+  `3a58db19418e9eb08587be492eebe5704ad432eed0d61d13c272f9c23ae2b454`.
+  The exact pinned Python 3.11.15, SageMath 10.7, Singular 4.4.1, Regina
+  7.4.1, and Lean 4.33.0 environment was restored; all **8,745 Lean jobs**
+  built successfully.
+- Continuation reviewer `/root` reconstructed the Work-95/96 boundary from
+  the original checkpoint before promotion, verified the seven frozen AST
+  bindings, attacked the typed detector package and its fail-closed
+  mutations, and accepted the exact `2/5/1/1/3/3` disposition.  Only
+  `geometry.detector-sieve` is promoted.  `matroid-2` is the sole new central
+  detector shadow; theorem/ledger child promotions, prior-verdict updates,
+  and discharges of `M_total` or `(GK)` remain empty.
+
+Work 96 does not turn a narrow polygon, sharing, local-system, or represented-
+matroid shadow into the original Gap, geometric-natural, KZ tensor, or
+unrestricted-connectivity theorem.  Work 97 remains the next staged and
+unpromoted scope.

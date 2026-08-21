@@ -2,8 +2,7 @@
 
 Date opened: 2026-08-15
 
-Status: Works 79--96 complete and independently reviewed; Works 97--98 are
-planned.
+Status: Works 79--97 complete and independently reviewed; Work 98 is planned.
 
 This is the cumulative live human parity surface after Detour 1.  The exact
 70-record Audit-3 snapshot remains in `audit-3-coverage.md`, and the exact
@@ -141,7 +140,7 @@ prefix without a status, disposition, wording, or order change.
 | `rewrite.geometric-fdt` | `open` | `planned` | exact finite-computad indexing; double coherence, globular coherence, and FDT remain separately open |
 | `rewrite.higher-linearization` | `computed` | `computed` | exact occurrence-defect chain maps and honest finite-pointed-label functor |
 | `geometry.detector-sieve` | `computed` | `computed` | fifteen-unit typed detector/rescue campaign with one new central detector shadow and no child promotion |
-| `category.geometric-uapoly` | `open` | `planned` | Work-88-dependent set-level geometric UAPoly map |
+| `category.geometric-uapoly` | `refuted` | `counterexample` | exact `K0`/`G(empty)` noninjectivity for the frozen `M_total` quotient on the Work-79 certified class |
 | `audit4.capstone` | `open` | `planned` | exact-branch Audit-4 capstone and clean-cache attestation |
 
 ## Work 79 ledger and trust gate
@@ -258,6 +257,13 @@ to:
 updated_after_work = 96
 ```
 
+The independently reviewed Work-97 promotion advances the current live marker
+to:
+
+```text
+updated_after_work = 97
+```
+
 The inherited record payload and artifact index were compared structurally
 against the repository's Work-78 ledger before appending any Audit-4 row.  The
 canonical JSON digests of those two 81-entry prefixes are:
@@ -317,7 +323,7 @@ its narrower Audit-4 row.
 | 94 | `exp109` | scoped AC/geometric coherence and FDT verdicts | complete and independently reviewed: 142/142 |
 | 95 | `exp110` | higher linearization and honest `FI_*` maps | complete and independently reviewed: 87/87 |
 | 96 | `exp111` | all fifteen detector/rescue research units | complete and independently reviewed: 101/101 pre-promotion and 101/101 post-promotion |
-| 97 | `exp112` | Work-88-dependent geometric UAPoly disposition | planned |
+| 97 | `exp112` | Work-88-dependent geometric UAPoly disposition | complete and independently reviewed: 89/89 pre-promotion and 89/89 post-promotion |
 | 98 | `exp113` | exact parity, theory synthesis, and clean-cache capstone | planned |
 
 Works 81, 85, 88, 94, and 98 are the mandatory enhanced independent-review
@@ -1222,5 +1228,49 @@ cross-lane comparisons remain explicit typed failures.
 
 Work 96 does not turn a narrow polygon, sharing, local-system, or represented-
 matroid shadow into the original Gap, geometric-natural, KZ tensor, or
-unrestricted-connectivity theorem.  Work 97 remains the next staged and
-unpromoted scope.
+unrestricted-connectivity theorem.
+
+## Work 97 completed integration evidence
+
+- The exact component adapter, focused Lean surface, replay gate, and result
+  log are `apoly/geometric_uapoly.py`,
+  `env-lean/EnvLean/GeometricUAPoly.lean`,
+  `experiments/exp112_geometric_uapoly.py`, and `work-97.md`.
+- The repaired independently reviewed pre-promotion replay and the
+  phase-aware post-promotion replay each completed **89 PASS, 0 FAIL**.  Both
+  replayed every Audit-4 predecessor from `exp94` through `exp111`, including
+  all nested sweeps.  Their transcript SHA-256 values are
+  `cae2525c5d8b40a79b9403491d17bd49fc5857d7ccf13af78faa4c07c347cc42`
+  and
+  `b73bc06fa1e2c6bd53e1082dee724c453c02763782ae5734c0a252c783d5d5d5`.
+- Final non-log artifact SHA-256 values are
+  `ddabbe51358d14267fd4a31556db43f208279606f6cf962d4969d4d195ff55dc`,
+  `f0069504b583a24ea002861ce6d1c4f3abe0760b40d90277969667921525f211`,
+  and `d6506e2350120c691157c73d1f4a789b15f70fc731988e3cba84f756b1b7219d`
+  for production, Lean, and `exp112` respectively.  The reviewed
+  pre-promotion Work-log hash is
+  `88305bc18027acce9907daac01176d1fdb3350642f466d218b6e650a54f6ba2f`;
+  the promoted phase-aware gate saw
+  `4e79d34592418699e90a97bc604dc94c19767265a72d5e2a3370aee96b96e573`;
+  the final completion prose-only hash is
+  `d7916c1e0012798d12c3b1bebd0d8fbb9493625c2258b16b1df64d6fcab6fd13`.
+- Continuation reviewer `/root` reconstructed the exact path quotient and
+  induced map, verified definitional surjectivity and the direct
+  `K0`/`G(empty)` noninjectivity witness, and attacked source pins, phase
+  guards, resealed certificates, scope, scalar/geometric type separation,
+  and the independent Work-94 coherence boundary.  The first full gate
+  correctly rejected three stale non-Work97 freeze digests left from before
+  Work 96's final promotion; only those constants were rebound to the exact
+  marker-96 ledger, after which the full replay passed.
+- Only `category.geometric-uapoly` is promoted.  On the Work-79 certified
+  arithmetic-macroball class, the exact frozen `M_total` quotient map to the
+  implemented image of `Phi` is well defined and onto that image by
+  construction, but it is not injective.  This does not quantify over every
+  finite local presentation and does not change scalar universality,
+  unrestricted geometric connectivity, double or globular coherence, or
+  finite derivation type.
+- The promoted aggregate Lean root built all **8,746 jobs** successfully.  Its
+  transcript SHA-256 is
+  `e9eaede986946149e8165eaa7632569278c685ca5c1a62078197cdd2fc899ef9`.
+  The post-promotion gate recompiled that same promoted root successfully.
+  Work 98 remains the next planned capstone scope.

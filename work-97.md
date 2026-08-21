@@ -1,7 +1,6 @@
 # Work 97 — Geometric `UAPoly` disposition
 
-Status: implementation in progress; integration and independent review are
-pending Work 96.
+Status: complete and independently reviewed at ledger marker 97.
 
 Work 97 selects exactly the Work-88 branch `negative_for_M_total`.  On the
 Work-79 certified arithmetic-macroball class, the exact Work-85 presentation
@@ -136,11 +135,41 @@ The quotient theorems use only the standard `propext`, `Classical.choice`, and
 
 The fail-closed experiment has exactly **89** runtime checks: 16 aggregate
 checks, 13 induced-map checks, 15 comparison/coherence checks, 30 fully
-resealed adversarial mutations, and 15 repository/formal checks.  Its final
-primary artifact hashes, pre-promotion manifest, post-promotion manifest, and
-independent-review transcript will be inserted after Work 96 is frozen.
-Promotion will update only `category.geometric-uapoly`; the inherited broad
-scalar and unrestricted connectivity records remain unchanged.
+resealed adversarial mutations, and 15 repository/formal checks.  The first
+full pre-promotion review passed all mathematical, comparison, mutation,
+formal, phase, and immutable-prefix checks through E8, then rejected E8b: its
+three non-Work97 ledger digests predated the exact independently reviewed
+Work-96 promotion.  Reviewer `/root` recomputed the record, canonical
+artifact, and ordered artifact digests from marker 96 and rebound only those
+three freeze constants.  No mathematical payload or scope changed.
+
+The repaired pre-promotion run then completed **89 PASS, 0 FAIL**, including
+every predecessor from `exp94` through `exp111` and their nested sweeps.  Its
+transcript SHA-256 is
+`cae2525c5d8b40a79b9403491d17bd49fc5857d7ccf13af78faa4c07c347cc42`.
+The fixed production, Lean, and gate SHA-256 values are
+`ddabbe51358d14267fd4a31556db43f208279606f6cf962d4969d4d195ff55dc`,
+`f0069504b583a24ea002861ce6d1c4f3abe0760b40d90277969667921525f211`,
+and `d6506e2350120c691157c73d1f4a789b15f70fc731988e3cba84f756b1b7219d`.
+The reviewed pre-promotion Work-log hash is
+`88305bc18027acce9907daac01176d1fdb3350642f466d218b6e650a54f6ba2f`.
+Review independently reconstructed the exact quotient and induced map,
+checked the direct `K0`/`G(empty)` witness, and attacked source provenance,
+certificate resealing, phase transitions, quantifier scope, scalar/geometric
+type separation, and every Work-94 coherence nonimplication without finding
+a remaining mathematical blocker.
+
+Promotion updated only `category.geometric-uapoly`; the inherited broad
+scalar and unrestricted-connectivity records remain unchanged.  The promoted
+aggregate Lean root built all **8,746 jobs** successfully, with transcript
+SHA-256
+`e9eaede986946149e8165eaa7632569278c685ca5c1a62078197cdd2fc899ef9`.
+The phase-aware post-promotion replay then completed **89 PASS, 0 FAIL**,
+again replaying every predecessor from `exp94` through `exp111` and
+recompiling the promoted aggregate Lean root.  Its transcript SHA-256 is
+`b73bc06fa1e2c6bd53e1082dee724c453c02763782ae5734c0a252c783d5d5d5`.
+The promoted gate saw Work-log hash
+`4e79d34592418699e90a97bc604dc94c19767265a72d5e2a3370aee96b96e573`.
 
 ## 7. Exact nonclaims
 

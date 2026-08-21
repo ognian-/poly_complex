@@ -541,11 +541,11 @@ def repository_panel() -> dict[str, str]:
                                 if key != target]
     non_target_frozen = (
         digest(records_without_target)
-        == "cd5ec796eb20971c663bf942802e78e28a77dd48c2b91f822d86861d68e590e3"
+        == "ea132c1c43e0219b38216fefe173f8fba66f13580d4daa5328ce3185d7b423e9"
         and digest(dict(artifacts_without_target))
-        == "5d0b04358335c2272d4e939cba997e747591805925ea57fb018c973ed38dbc13"
+        == "2159b62bd654ace6084047e21bcc581cc6d18202a6dbc0213894590c6fc22346"
         and digest(artifacts_without_target, sort_keys=False)
-        == "059458261094081fc75afe825e8d5141b9c27e2593416063d9f22d90d943ef8d"
+        == "4a265eee24b387f78d8ed54e4398152eee5030e423af67361857cd9a8b2de497"
     )
     check("E8b non-Work97 entries are frozen through its own promotion",
           ledger["updated_after_work"] > 97 or non_target_frozen)

@@ -36,3 +36,4 @@ import EnvLean.GeometricKernelReduction
 import EnvLean.GeometricKernel
 import EnvLean.GeometricPathComplexity
 import EnvLean.HigherRewriteComparison
+import EnvLean.GeometricUAPoly

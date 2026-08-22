@@ -1052,8 +1052,12 @@ def _summarize(overlap_parent, graded_parent, orbit_rows, member_rows,
     return replace(certificate, digest=_digest(certificate._payload()))
 
 
-def _build_certificate(interface, seal=True):
-    overlap_parent = _pinned_overlap_parent(interface)
+def _build_certificate(interface, seal=True, overlap_parent=None,
+                       interactions=None):
+    overlap_parent = (
+        _pinned_overlap_parent(interface)
+        if overlap_parent is None else overlap_parent
+    )
     graded_parent = gr.certify_graded_combined()
     parent = cr.certify_combined_rewrite()
     if (overlap_parent.digest
@@ -1072,7 +1076,10 @@ def _build_certificate(interface, seal=True):
     path_complex = _representative_path_complex(
         interface, parent, orbit_rows
     )
-    interactions = _interaction_profile(interface, member_rows)
+    interactions = (
+        _interaction_profile(interface, member_rows)
+        if interactions is None else interactions
+    )
     certificate = _summarize(
         overlap_parent, graded_parent, orbit_rows, member_rows,
         interactions, path_complex,

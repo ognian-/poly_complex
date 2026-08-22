@@ -256,20 +256,66 @@ def overlap_orbit_inventory(
     descriptors = sq.arithmetic_descriptors(parent)
     automorphisms = torus_unlabelled_automorphisms()
     supports = tuple(_root_support(base, descriptor) for descriptor in descriptors)
+    # Precompute the finite group action once.  The former implementation
+    # rebuilt and JSON-ranked both transported descriptors for every one of
+    # 49,455 pairs and every one of 108 automorphisms (and repeated that
+    # work while finding member witnesses).  This table is the exact same
+    # action, indexed through the already-proved-complete descriptor menu.
+    descriptor_index = {
+        descriptor: index for index, descriptor in enumerate(descriptors)
+    }
+    descriptor_ranks = tuple(_descriptor_key(item) for item in descriptors)
+    action = tuple(
+        tuple(descriptor_index[_transport_descriptor(descriptor, mapping)]
+              for descriptor in descriptors)
+        for mapping in automorphisms
+    )
     groups = defaultdict(list)
     for left, right in combinations(range(len(descriptors)), 2):
         if set(supports[left]) & set(supports[right]):
-            groups[_orbit_key(descriptors, (left, right), automorphisms)].append(
-                (left, right)
+            images = []
+            for action_row in action:
+                image_left, image_right = action_row[left], action_row[right]
+                if descriptor_ranks[image_left] <= descriptor_ranks[image_right]:
+                    images.append((image_left, image_right))
+                else:
+                    images.append((image_right, image_left))
+            canonical = min(
+                images,
+                key=lambda pair: (
+                    descriptor_ranks[pair[0]], descriptor_ranks[pair[1]]
+                ),
             )
+            key = descriptors[canonical[0]], descriptors[canonical[1]]
+            groups[key].append((left, right))
     specs = []
     for key, raw_members in sorted(groups.items(), key=lambda item: repr(item[0])):
         members = tuple(sorted(raw_members))
         representative = members[0]
+        member_set = set(raw_members)
+        witness_by_member = {}
+        rep_left, rep_right = representative
+        for mapping, action_row in zip(automorphisms, action):
+            image_left, image_right = action_row[rep_left], action_row[rep_right]
+            candidate = (image_left, image_right)
+            if candidate in member_set:
+                witness_by_member.setdefault(candidate, []).append(
+                    (mapping, False)
+                )
+            swapped_candidate = (image_right, image_left)
+            if swapped_candidate in member_set:
+                witness_by_member.setdefault(swapped_candidate, []).append(
+                    (mapping, True)
+                )
         transported = []
         for member in members:
-            mapping, swapped = _member_transport(
-                descriptors, representative, member, automorphisms
+            candidates = witness_by_member.get(member, ())
+            if not candidates:
+                raise GradedOverlapError(
+                    "an orbit member lacks a transporting automorphism"
+                )
+            mapping, swapped = min(
+                candidates, key=lambda item: (item[1], item[0])
             )
             transported.append(OrbitMember(member, mapping, swapped))
         specs.append((key, representative, tuple(transported)))
@@ -1187,8 +1233,12 @@ def _summarize(interface, square_parent, graded_parent, orbit_rows,
     return replace(certificate, digest=_digest(certificate._payload()))
 
 
-def _build_certificate(interface, seal=True):
-    square_parent = sq.certify_graded_arithmetic_squares()
+def _build_certificate(interface, seal=True, square_parent=None,
+                       interactions=None):
+    square_parent = (
+        sq.certify_graded_arithmetic_squares()
+        if square_parent is None else square_parent
+    )
     graded_parent = gr.certify_graded_combined()
     parent = cr.certify_combined_rewrite()
     if (square_parent.parent_graded_digest != graded_parent.digest
@@ -1197,7 +1247,10 @@ def _build_certificate(interface, seal=True):
     inventory = overlap_orbit_inventory(parent)
     orbit_rows, menu_cache_count = _search_orbits(interface, parent, inventory)
     member_rows = _close_members(interface, parent, orbit_rows)
-    interactions = _interaction_profile(interface, member_rows)
+    interactions = (
+        _interaction_profile(interface, member_rows)
+        if interactions is None else interactions
+    )
     certificate = _summarize(
         interface, square_parent, graded_parent, orbit_rows,
         menu_cache_count, member_rows, interactions,

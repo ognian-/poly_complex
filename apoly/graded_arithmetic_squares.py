@@ -886,7 +886,8 @@ class GradedArithmeticSquareCertificate:
             return False
 
 
-def _build_certificate(interface) -> GradedArithmeticSquareCertificate:
+def _build_certificate(interface, seal=True, interactions=None) \
+        -> GradedArithmeticSquareCertificate:
     graded_parent = gr.certify_graded_combined()
     arithmetic_parent = cr.certify_combined_rewrite()
     if graded_parent.parent_digest != arithmetic_parent.digest:
@@ -899,7 +900,10 @@ def _build_certificate(interface) -> GradedArithmeticSquareCertificate:
     for left, right in combinations(range(len(descriptors)), 2):
         total_pair_kinds[f"{descriptors[left][0]}/{descriptors[right][0]}"] += 1
     overlap_kinds = total_pair_kinds - independent_kinds
-    interactions = _interaction_profile(interface, rows)
+    interactions = (
+        _interaction_profile(interface, rows)
+        if interactions is None else interactions
+    )
     certificate = GradedArithmeticSquareCertificate(
         parent_graded_digest=graded_parent.digest,
         parent_arithmetic_digest=arithmetic_parent.digest,
@@ -937,7 +941,7 @@ def _build_certificate(interface) -> GradedArithmeticSquareCertificate:
         rows_digest=_digest(tuple(row.digest for row in rows)), digest="pending",
     )
     certificate = replace(certificate, digest=_digest(certificate._payload()))
-    if not certificate.verifies(interface):
+    if seal and not certificate.verifies(interface):
         raise GradedSquareError("the graded arithmetic-square certificate failed replay")
     return certificate
 

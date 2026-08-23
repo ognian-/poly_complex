@@ -256,7 +256,8 @@ def _relation_family(indices, sectors):
     return "other"
 
 
-def _assemble(interface, parent, square_parent, overlap_parent, long_parent):
+def _assemble(interface, parent, square_parent, overlap_parent, long_parent,
+              diagnostics=False):
     base = cr.combined_base_carrier(interface.parent)
     polygons = _polygon_inventory(square_parent, overlap_parent, long_parent)
     path_specs = tuple(sorted({
@@ -285,13 +286,18 @@ def _assemble(interface, parent, square_parent, overlap_parent, long_parent):
             value = dsu[value]
         return value
 
+    forest_edges = []
+
     def union(left, right):
         left, right = find(left), find(right)
         if left != right:
             dsu[right] = left
+            return True
+        return False
 
-    for before, after, _ in edge_order:
-        union(vertex_index[before], vertex_index[after])
+    for edge_number, (before, after, _) in enumerate(edge_order):
+        if union(vertex_index[before], vertex_index[after]):
+            forest_edges.append(edge_number)
     component_count = len({find(index) for index in range(len(vertex_order))})
     graph_cycle_rank = len(edge_order) - len(vertex_order) + component_count
 
@@ -379,7 +385,24 @@ def _assemble(interface, parent, square_parent, overlap_parent, long_parent):
         kernel_digest=_digest(tuple(item.digest for item in relation_rows)),
         digest="pending",
     )
-    return replace(row, digest=_digest(row._payload())), polygons
+    result = replace(row, digest=_digest(row._payload()))
+    if not diagnostics:
+        return result, polygons
+    # Work 2-37 consumes these replay coordinates immediately to extract
+    # explicit H1 representatives and duals.  They are deliberately private:
+    # structural tuples, not their digests, continue to decide incidence.
+    details = {
+        "base": base,
+        "path_specs": path_specs,
+        "replayed": replayed,
+        "edge_order": edge_order,
+        "vertex_order": vertex_order,
+        "edge_index": edge_index,
+        "vertex_index": vertex_index,
+        "forest_edges": tuple(forest_edges),
+        "path_masks": path_masks,
+    }
+    return result, polygons, details
 
 
 def _all_moves(interface, carrier):

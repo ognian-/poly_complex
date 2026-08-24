@@ -1,6 +1,6 @@
 # Audit 5 — versioned minimal-generator campaign
 
-Status: Works 99--106 complete; Works 107--108 are governed proof stages.
+Status: Works 99--107 complete; Work 108 is the governed capstone stage.
 
 Audit 5 continues the `theory-1.md` / `work-*.md` lineage after the completed
 Audit-4 capstone.  It does not reopen or edit Audit 4.  Its purpose is to ask

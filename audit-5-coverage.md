@@ -1,6 +1,6 @@
 # Audit-5 coverage ledger
 
-Status: Works 99--106 complete.  Works 107--108 remain governed by the
+Status: Works 99--107 complete.  Work 108 remains governed by the
 exact dependency graph in `apoly/post_audit4_contracts.py`.
 
 This is a versioned successor surface.  It does not replace
@@ -18,7 +18,7 @@ This is a versioned successor surface.  It does not replace
 | 104 | `exp119` | v2 semantic kernel refuted | `apoly/versioned_kernel_classification.py`; `work-104.md` | repaired K0 pair connected; O0 and every all-zero n-gonal bipyramid (`n>=3`) detector-separated from `G(empty)` |
 | 105 | `exp120` | exact positive/negative path objects | `apoly/versioned_kernel_paths.py`; `work-105.md` | K0 shortest full-v2 length 2; O0 excludes every finite length by invariant; no uniform reachable-pair bound |
 | 106 | `exp121` | `OPEN` / `OPEN` / `OPEN` | `apoly/versioned_geometric_coherence.py`; `work-106.md` | finite v2 computad and convergent forward ground subsystem; mixed fillers, globular comparison, and finite homotopy basis absent |
-| 107 | `exp122` | planned | `apoly/versioned_geometric_uapoly.py` | component-map status without injectivity promotion from one repaired pair |
+| 107 | `exp122` | v2 component map noninjective | `apoly/versioned_geometric_uapoly.py`; `work-107.md` | barPhi_v2 well-defined and onto im(Phi); K0 merged; O0/G(empty) distinct classes with common image zero |
 | 108 | `exp123` | planned | `apoly/post_audit4_capstone.py` | versioned theory/ledger integration, reviews, clean-cache replay |
 
 ## Work-99 contract commitments
@@ -156,3 +156,19 @@ This is a versioned successor surface.  It does not replace
 | controls/role/globular digests | `dccb422c...1fcf`; `b546301a...a1a6`; `270a5182...5f80` |
 | report digest | `564b2f33badffe5e7cd027ccbbc6e00aa19de9fa436f3e95d9679036ef8cfca8` |
 | `exp121` | `94 PASS, 0 FAIL` |
+
+## Work-107 versioned-component commitments
+
+| commitment | exact value |
+|---|---|
+| step soundness | all 4 vertical, 4 directed horizontal, and 2 structural generators preserve semantic `Phi`; arbitrary finite-path induction |
+| component relation | exact equivalence closure on declared certified fibres; arbitrary finite length/intermediate carrier size |
+| former K0 pair | one component by exact length-two path; not reused as counterexample |
+| decisive pair | O0 and `G(empty)` have equal `Phi=0` but distinct v2 detector/component classes |
+| induced map | well defined and onto implemented `im(Phi)`; not injective |
+| selected verdict | `refuted-injectivity-for-Mtotal-v2`; no all-finite-locality claim |
+| coherence cross-link | double/globular/FDT remain `OPEN`; no implication in either direction |
+| soundness/relation digests | `d67f15d7...b085`; `953fbf02...872d` |
+| merged/witness/map digests | `808add9b...d208`; `96753c62...3eca`; `f58db640...2e29` |
+| report digest | `9d13a884cadb707d40ad8648694364231e5d532fde846888d12bb560494235e1` |
+| `exp122` | `101 PASS, 0 FAIL` |

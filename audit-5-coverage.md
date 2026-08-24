@@ -1,6 +1,6 @@
 # Audit-5 coverage ledger
 
-Status: Works 99--101 complete.  Works 102--108 remain governed by the
+Status: Works 99--102 complete.  Works 103--108 remain governed by the
 exact dependency graph in `apoly/post_audit4_contracts.py`.
 
 This is a versioned successor surface.  It does not replace
@@ -13,7 +13,7 @@ This is a versioned successor surface.  It does not replace
 | 99 | `exp114` | computed contract | `apoly/post_audit4_contracts.py`; `work-99.md` | 11 states, 16 generators, 65,536 candidate presentations; no soundness or connectivity verdict yet |
 | 100 | `exp115` | proved atomic soundness | `apoly/tetra_generator_validation.py`; `work-100.md` | all 16 generators preserve exact facewise `Phi` and carry certified identity lifts; no subset connectivity verdict |
 | 101 | `exp116` | proved finite-universe minimum | `apoly/minimal_generator_search.py`; `work-101.md` | all 65,536 masks classified; minimum 2 generators; exactly masks `0x0011`, `0x0082` co-minimal; select `0x0011` |
-| 102 | `exp117` | planned | `apoly/versioned_geometric_presentation.py` | build only the selected versioned presentation and lift registry |
+| 102 | `exp117` | constructed v2 presentation | `apoly/versioned_geometric_presentation.py`; `work-102.md` | mask `0x0011`; 2 reversible/4 directed horizontal cells; finite computad; exact two-step K0/G(empty) path |
 | 103 | `exp118` | planned | `apoly/versioned_geometric_normalization.py` | decide the old endpoint obligation; retain broader normalization scope |
 | 104 | `exp119` | planned | `apoly/versioned_kernel_classification.py` | fresh versioned branch; no reuse of Work-88 verdict as proof |
 | 105 | `exp120` | planned | `apoly/versioned_kernel_paths.py` | typed paths and only proved bounds |
@@ -75,3 +75,20 @@ This is a versioned successor surface.  It does not replace
 | classification-stream digest | `7ce403dd10d99ef1ff2aeb0e704ffafaafe45e1eff6a2bc8b6172a5b956ba2ee` |
 | census/frontier/report digests | `c4eb1638...246b7e`; `711d71c1...d624f`; `10cb5387...71425` |
 | `exp116` | `56 PASS, 0 FAIL` including fresh nested predecessor replay |
+
+## Work-102 versioned-presentation commitments
+
+| commitment | exact value |
+|---|---|
+| accepted identifier | `M_total/post-audit4/tetra-zero/v2/candidate-0011` |
+| horizontal families/directions | `2 / 4` |
+| vertical schemas / structural equations | `4 / 2` |
+| horizontal locality | fixed ground closed tetrahedron; no context whiskering |
+| path | `0000 -> 0001 -> 0011` |
+| profile trace | `(12,0,0) -> (9,3,0) -> (6,6,0)` |
+| horizontal digest | `16dbbaf042ba42a00012aff1748994888554076aae02fe2d0d9d7d473b6d5c7c` |
+| computad digest | `21bdf53e795749add7a2a1730c80e94d9afe56184b8f616ef090c83922e84fc1` |
+| total-presentation digest | `08c5ea34197f7db0c62c3142b412ed636c46dd532e120aed8be9ea8844b6eca1` |
+| endpoint-path digest | `d5833105985f710717c3c24304bcb559869de84ef43bf5cb8226fb9b3e8aa52a` |
+| report digest | `05ae97166ca72370b358e429a05f3a7f7f606a0373c403000c6e313e54663eae` |
+| `exp117` | `71 PASS, 0 FAIL` |

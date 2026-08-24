@@ -53,7 +53,12 @@ semantic-face spectra.  The zero-`Phi` fibre contains a countable family
 hence `Phi` is sound on literal components but is not injective.  The
 remaining global positive route
 is explicitly Morse-localized and cannot be reflected back to literal
-geometry without collapsing these proved moduli.
+geometry without collapsing these proved moduli.  Work 113 completes that
+route: every Work-80 semantic sphere has a choice-carrying integral
+tree--cotree deformation retract to the algebraic critical normal weighted by
+`Phi`, and the genuine generated component quotient is equivalent to
+`im(Phi)`.  This is a global theorem in the new algebraic localization, not a
+repair of the refuted literal classification.
 
 ---
 
@@ -552,17 +557,93 @@ polygon-spectrum moduli.
 
 ## 8. Parallel Morse-localized route
 
-A separate global route remains available.  For every finite regular
-oriented semantic `S^2`, a primal spanning tree and the complementary dual
-tree determine a perfect discrete Morse matching with critical vector
-`(1,0,1)`.  Algebraic transfer should place all of semantic `Phi` on the sole
-critical two-cell.  Combining this with occurrence normalization would
-classify objects by `Phi` after localization at certified Morse contractions.
+Work 113 completes a separate global route.  For every exact Work-80 finite
+regular oriented semantic `S^2`, choose a rooted primal spanning tree `T` and
+a root face `q`.  Euler gives `|E\T|=F-1`.  If the complementary dual graph
+were disconnected, the boundary of a nontrivial union of dual components
+would be a nonzero mod-two cycle contained in the primal tree, a
+contradiction.  Thus `E\T` is the complementary dual tree.
 
-That theorem is not yet promoted here.  Its normal object is polynomially
-weighted and algebraic, and no automorphism-natural root exists on symmetric
-unrooted spheres.  It must therefore remain distinct from literal geometric
-connectivity and from a claim that the whole localized category is discrete.
+Pair every nonroot vertex with its primal parent edge and every nonroot face
+with its dual parent edge.  The edge partition exhausts all one-cells and
+gives critical vector `(1,0,1)`.  The executable certificate stores both
+parent/depth tables and a complete strict topological order of the directed
+Hasse graph; the frozen Work-8 checker independently accepts the matching.
+
+This matching is upgraded to an integral strong deformation retract.  With
+`z=(1,...,1)^t`, root vertex `r`, and root face `q`, set
+
+```text
+p0=1^t,  i0=e_r,  p2=e_q^t,  i2=z.
+```
+
+Let `h0` contain signed primal-tree paths from `r`, let
+`B=I-h0*d1`, and put
+
+```text
+A=d2[E\T,F\{q}],
+h1[F\{q},:]=A^(-1)B[E\T,:],
+h1[q,:]=0.
+```
+
+The reduced dual-tree incidence `A` is unimodular.  Exact integral replay
+proves
+
+```text
+p*i=id,                 id-i*p=d*h+h*d.
+```
+
+For the complete arithmetic cochain `mu`,
+
+```text
+p2*z=1,
+mu_M=mu*i2=Phi(S),
+mu-(mu*i2)*p2=(mu*h1)*d2.
+```
+
+Thus the target is the algebraic complex with one generator in degrees zero
+and two, zero differential, and polynomial weight `Phi(S)`.  It is not a
+regular vertex-product semantic sphere.  Work 86's exact coefficient table
+of `U(S)` is its canonical weight key.
+
+The explicit generated localization
+
+```text
+M_poly/generated-certified-tree-cotree-sdr/v1
+```
+
+has admitted semantic originals and their realized coefficient-table normals
+as vertices, certified SDR contractions as Type-valued choice-carrying
+generators, and a separate free Type-valued zigzag syntax carrying contraction,
+expansion, and composition terms.  Lean proves that existence of such a
+zigzag is equivalent to the proof-irrelevant `Relation.EqvGen` component
+relation.  No category laws, path quotient, or hom-set construction are
+asserted.  Every generator preserves the coefficient key, while every object
+reaches its normal.  Hence, at the object-component level,
+
+```text
+X ~Morse Y  iff  coeff(X)=coeff(Y),
+S ~Morse S' iff  Phi(S)=Phi(S')        for semantic originals S,S',
+pi0(M_poly_generated) ~= im(Phi).
+```
+
+Lean constructs the equivalence on the actual quotient, proves Work-86
+polynomial replay injective, transports the realized coefficient image to the
+literal `Set.range spherePhi`, and composes these equivalences.  It also proves
+coefficient equality iff semantic-`Phi` equality and derives original-object
+classification with `Quotient.exact`; component separation is not an input.
+
+Choices remain visible in the free syntax.  Two reductions retain the typed
+zigzag representative
+`rho_q^(-1);rho_q'` at the common normal, with no identity or coherence cell
+asserted.  The canonical zero tetrahedron has a fixed-point-free
+orientation- and label-preserving vertex automorphism `(0 1)(2 3)`, so an
+automorphism-natural vertex root cannot exist.  The theorem therefore remains
+distinct from literal geometric connectivity, natural normalization,
+discrete hom-sets, or a reflection back to `v3.1`.  Indeed Work 112's
+countable literal zero-fibre family collapses to the one zero normal under
+this localization, proving that any induced component comparison is
+noninjective.
 
 ---
 
@@ -571,7 +652,10 @@ connectivity and from a claim that the whole localized category is discrete.
 Works 109--112 establish a contextual carrier architecture, remove the old
 bipyramid obstruction family, prove one exact nonzero wallet pilot, and then
 refute the global literal-geometric classification by two exact
-selected-presentation invariants.  They do not establish:
+selected-presentation invariants.  Work 113 independently establishes the
+global `im(Phi)` classification of the generated algebraic Morse
+object-component relation.  It gives a free typed zigzag presentation, not a
+category or quotient-groupoid construction.  These works do not establish:
 
 - normalization of every all-zero triangulated sphere;
 - `B ~ G(U(B))` for every Work-80 macroball;
@@ -579,5 +663,9 @@ selected-presentation invariants.  They do not establish:
 - a uniform arbitrary-defect wallet compiler or collection-zero discharge
   in the original face-atomic category;
 - an enumeration of all residual literal components or moduli;
+- a faithful, conservative, or component-injective reflection from the
+  Morse localization to literal geometry;
+- a canonical tree--cotree choice, discrete localized hom-sets, contractible
+  localized fibres, or coherent choice comparisons;
 - double/globular coherence or finite derivation type; or
-- equivalence between literal geometry and the proposed Morse localization.
+- equivalence between literal geometry and the Morse localization.

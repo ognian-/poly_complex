@@ -1,7 +1,7 @@
 # Audit-6 coverage ledger
 
-Status: complete and independently reviewed through the Work-112 literal
-fibred disposition.
+Status: complete through the Work-113 universal Morse-localized
+object-component classification; three-lane repair review passed.
 
 This is a versioned successor surface.  It does not replace any Audit-4 or
 Audit-5 artifact.
@@ -14,7 +14,7 @@ Audit-5 artifact.
 | 110 | `exp125` | complete; three-lane adversarial review passed | `apoly/defect_wallet.py`; `EnvLean/DefectWallet.lean`; `work-110.md` | generic category coboundary/wallet laws; six bounded Work-54 compound cells; exact `0,1-b,1-a,0` pilot with literal empty terminal cap; no generic wallet compiler |
 | 111 | `exp126` | complete obstruction audit; conditional criterion, concrete lift open; three-lane repair review passed | `apoly/occurrence_wallet_obstruction.py`; `EnvLean/OccurrenceWalletObstruction.lean`; `work-111.md` | conditional noncircular rule-to-wallet adapter; Python quotient swap identities; conditional cancellation no-go under extra face persistence; exact Work-79 incidence gap; no v3.2 cells registered |
 | 112 | `exp127` | complete; exact v3.1 kernel refutation; three-lane review passed | `apoly/literal_fibred_disposition.py`; `EnvLean/LiteralFibredDisposition.lean`; `work-112.md` | spectrum-blind exhaustive 21-slot admission; six-family derived `(Phi,H,P)` path invariant; EqvGen quotient injection of countable zero-fibre cancellation moduli; independent all-zero prism moduli |
-| 113 | `exp128` | pending | — | universal tree-cotree Morse localization |
+| 113 | `exp128` | complete; universal certified SDR and `im(Phi)` object-component classification; three-lane repair review passed | `apoly/morse_localization.py`; `EnvLean/MorseLocalizedClassification.lean`; `work-113.md` | choice-carrying generators and free typed zigzags; proof-irrelevant `EqvGen` component truncation; no category/groupoid, literal reflection, or hom-set claim |
 | 114 | `exp129` | pending | — | component-map or arithmetic-moduli classification |
 | 115 | `exp130` | pending | — | contextual coherence consequences |
 | 116 | `exp131` | pending | — | integrated global capstone and clean-cache replay |
@@ -100,12 +100,41 @@ Audit-5 artifact.
 | theorem certificates | inventory `700585696372cdab0413aa4fcd33e7f5ec53532cc14d114d294da861eeecf5ec`; invariant `d2407eae9a64619f60d75ecd307bc60d1c9c17ce797212ba485057929bc920d5`; component quotient `f1d3677faf7011c1cf9453294e0821f869f210f49dfc8771f4d600988e53d5e9`; cancellation `210a3dd0039278b77c2ca61431c3ca79bcf3d27ba0927971465d369db5544830`; prisms `e48ebf2d75827a2d83d7a5b7b43824321439e925a631b618f355ebbb123a7348`; report `f39e9ee496a258ca3a6ff609aeadd84cf062559131b64bece206fc4e987762fb` |
 | focused gate | `exp127`; normal and fresh external-cache executions both `129 PASS, 0 FAIL` with identical digests |
 
-## Exact noncoverage after Work 112
+## Work-113 commitments
+
+| commitment | exact value |
+|---|---|
+| component presentation | `M_poly/generated-certified-tree-cotree-sdr/v1` |
+| universal domain | every exact Work-80 finite oriented regular `SemanticSphere` |
+| cellular adapter | exact ordered `V,E,F`; integral `d1,d2`; complete face cochain; `d1*d2=0`; all-ones fundamental cycle `z`; exact pairing `mu*z=Phi` |
+| tree-cotree existence | deterministic primal BFS tree by default; arbitrary certified primal tree accepted; Euler leaves `F-1` complement edges; complement independently verified as a dual spanning tree |
+| matching | nonroot vertices with primal parents; nonroot faces with dual parents; every edge used exactly once; critical vector `(1,0,1)` |
+| acyclicity | both rooted depth tables, full directed-Hasse topological order, and independent frozen Work-8 matching checker |
+| dual matrix | `A=d2[E\\T,F\\{q}]`; exact determinant `+-1`; inverse remains integral |
+| SDR | `p*i=id`; `id-i*p=d*h+h*d` over `ZZ`, checked through Work-46 `IntegralChainComplex`, `ChainMap`, composition, identity, and homotopy replay |
+| decorated transfer | `p2*z=1`; `mu_M=mu*i2=Phi`; complete source cochain; `mu-(mu*i2)*p2=(mu*h1)*d2` |
+| normal | one degree-zero generator, no degree-one generator, one degree-two generator, zero differential, exact Work-86 coefficient table and polynomial weight; algebraic rather than Work-80 geometric |
+| component theorem | genuine `Relation.EqvGen` object quotient; typed-zigzag existence iff `EqvGen`; all objects are connected iff their coefficient keys agree; semantic originals are connected iff their semantic `Phi` values agree; explicit composed `pi0(M_poly_generated) ~= Set.range spherePhi` |
+| choices | Type-valued generator and free typed zigzag retain each tree/root choice; the expansion/contraction comparison is an explicit term and is not declared identity or coherent; no category or path quotient is constructed |
+| naturality obstruction | canonical zero tetrahedron double transposition `(0 1)(2 3)` is label- and orientation-preserving with no fixed vertex |
+| literal comparison | canonical zero, cancellation objects, and all-zero prisms share the zero normal despite Work-112 literal spectrum separation; induced component comparison is noninjective |
+| panel stress | eight base shapes; orientation reversal; sparse reindexing; all `16` tetrahedral spanning trees; all `16` tetrahedral root pairs; 16-prism; degree-20 monomial |
+| verifier hardening | recursive exact-type replay rejects re-sealed Boolean substitutions in all load-bearing scalar/tuple slots; stored polynomial strings are canonically compared before use and decoded only by a whitelisted AST parser; forged evaluator syntax is rejected without execution |
+| source commitments | Python `8bfb97916d7d8481cfcf794f25cebbe5df8f427a8358efafe577bb78818a43a3`; Lean `58bc4c4a50fdd8a3c79eea92bd39aee3f83de9c6bc036ba211e27651d94c7429` |
+| theorem certificates | cellular `cc7ed1a2d555c2d2f0520aa45e673ba001dc90074d52ca851581d5a93a3ad0e8`; tree-cotree `720e3a71c0e0077550d7f32d8ea29398eb906907128df30cec7a31bfaecfdff9`; SDR `146b1ac9b331d945e0bbeff00a07531d62fff1a0e05812a7707ef91758a7b982`; normal `677253c2a26471004083833c1abecd843fe2a17ce1379669182eef37fc957709`; collapse `e98d54ebf5543c83176287cc9cb28f19fed89e78e478709faef8dea4e045cea6`; choice `f5ebbf4e7d77544b63b8fb31bec4fd0e3b82a191cdc3b6b49fe0c01138bbd62c`; root `df005a3e54f83aaa1c8c8c7d46c3733972df916e8f43d030a5d46c2f230827f1`; report `3a41ff7b3fd7cb9ba217f6301b058a89145e3310dfa3c255415c5ef409476f05` |
+| focused gate | `exp128`; normal and fresh external Python, XDG, bytecode, and temporary-cache executions both `149 PASS, 0 FAIL`; independent lanes reproduced the same commitments |
+
+## Exact noncoverage after Work 113
 
 - arbitrary all-zero sphere normalization or enumeration of all literal components;
 - faithful geometric lifts of factor swap, ordered occurrence swap, or birth;
 - a uniform arbitrary-defect wallet compiler or collection-zero wallet discharge
   in the original face-atomic category;
-- Morse-localized classification;
 - a complete residual-moduli classification beyond the proved countable lower bounds; and
+- a faithful, conservative, or component-injective reflection from the
+  algebraic localization to literal geometry;
+- a regular vertex-product realization of the critical normal or faithful
+  geometric realization of the Work-86 occurrence rules;
+- canonical/natural tree-cotree choices, discrete localized hom-sets,
+  contractible fibres, or coherent comparison loops; and
 - contextual double/globular coherence or finite derivation type.

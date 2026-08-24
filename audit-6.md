@@ -152,14 +152,17 @@ conditional, and the localized branch remains separately typed.
 In parallel, Work 113 constructs the primal-tree/complementary-dual-tree
 Morse certificate for every admitted oriented regular semantic `S^2`,
 transfers the arithmetic cochain to the critical complex, and combines it
-with occurrence normalization.  Its result is stated in an explicitly
-Morse-localized or polynomially weighted category.  Reflection to literal
-vertex-product geometry is a separate theorem obligation.
+with occurrence normalization.  The implemented result is an explicitly
+choice-carrying generating multigraph and free typed zigzag syntax whose
+proof-irrelevant `EqvGen` object-component quotient is equivalent to
+`im(Phi)`.  Work 113 does not silently promote this to a category or quotient
+groupoid; that structural promotion, and any reflection to literal
+vertex-product geometry, remain separate obligations.
 
-Work 114 compares the resulting component or moduli category with
-`im(Phi)`, recording injectivity, noninjectivity, or a fibre-enriched moduli
-classification with exact hypotheses.  Work 115 addresses only the
-coherence consequences genuinely enabled by the new contextual cells; it
+Work 114 compares the resulting literal and Morse-localized component
+quotients with `im(Phi)`, recording injectivity, noninjectivity, or a
+fibre-enriched moduli classification with exact hypotheses.  Work 115
+addresses only the coherence consequences genuinely enabled by the new contextual cells; it
 does not infer coherence from `pi0` completeness.  Work 116 is the integration
 capstone.
 

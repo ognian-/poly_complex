@@ -1,6 +1,6 @@
 # Audit-5 coverage ledger
 
-Status: Works 99--104 complete.  Works 105--108 remain governed by the
+Status: Works 99--105 complete.  Works 106--108 remain governed by the
 exact dependency graph in `apoly/post_audit4_contracts.py`.
 
 This is a versioned successor surface.  It does not replace
@@ -16,7 +16,7 @@ This is a versioned successor surface.  It does not replace
 | 102 | `exp117` | constructed v2 presentation | `apoly/versioned_geometric_presentation.py`; `work-102.md` | mask `0x0011`; 2 reversible/4 directed horizontal cells; finite computad; exact two-step K0/G(empty) path |
 | 103 | `exp118` | K0 proved; universal v2 normalization refuted | `apoly/versioned_geometric_normalization.py`; `work-103.md` | old tetra witness repaired; certified all-zero octahedron supplies exact six-vertex replacement obstruction |
 | 104 | `exp119` | v2 semantic kernel refuted | `apoly/versioned_kernel_classification.py`; `work-104.md` | repaired K0 pair connected; O0 and every all-zero n-gonal bipyramid (`n>=3`) detector-separated from `G(empty)` |
-| 105 | `exp120` | planned | `apoly/versioned_kernel_paths.py` | typed paths and only proved bounds |
+| 105 | `exp120` | exact positive/negative path objects | `apoly/versioned_kernel_paths.py`; `work-105.md` | K0 shortest full-v2 length 2; O0 excludes every finite length by invariant; no uniform reachable-pair bound |
 | 106 | `exp121` | planned | `apoly/versioned_geometric_coherence.py` | separate double/globular/FDT dispositions |
 | 107 | `exp122` | planned | `apoly/versioned_geometric_uapoly.py` | component-map status without injectivity promotion from one repaired pair |
 | 108 | `exp123` | planned | `apoly/post_audit4_capstone.py` | versioned theory/ledger integration, reviews, clean-cache replay |
@@ -124,3 +124,19 @@ This is a versioned successor surface.  It does not replace
 | family digest | `b6893390d51d01d46751bbf70dc46e150edacf0ba6af54787a0b118c0d81f3d1` |
 | decision/report digests | `e5e90a2e...e2017d`; `2cf6f0ec...078b8` |
 | `exp119` | `77 PASS, 0 FAIL` |
+
+## Work-105 versioned-path commitments
+
+| commitment | exact value |
+|---|---|
+| positive path | typed certified `0000 -> 0001 -> 0011`; no context or whiskering |
+| full-v2 lower bound | one-count changes `0` under vertical/structural steps and at most `1` under horizontal steps; endpoint change `2` |
+| exact positive distance | `distance_Mtotal/v2(K0,G(empty)) = 2` |
+| negative path object | O0 to `G(empty)`; search-free invariant proof excludes every finite length |
+| all equal-`Phi` finite bound | false for exact v2 because O0 has no finite path |
+| remaining reachable-pair bound | `open-outside-exact-endpoint`; no uniform value supplied |
+| step digests | `7eff1436...2ea0`; `71036436...79c6` |
+| minimality/positive digests | `5341d586...4673`; `6267b44e...1d6e` |
+| negative/bounds digests | `ae185a5a...a2e5`; `c9ea9414...ce23` |
+| report digest | `8502c05183b1df2435f1afebbecbf0505b0a022e42f30ab423333d005687e6f0` |
+| `exp120` | `80 PASS, 0 FAIL` |

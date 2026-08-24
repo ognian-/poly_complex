@@ -1,6 +1,6 @@
 # Audit-5 coverage ledger
 
-Status: Works 99--103 complete.  Works 104--108 remain governed by the
+Status: Works 99--104 complete.  Works 105--108 remain governed by the
 exact dependency graph in `apoly/post_audit4_contracts.py`.
 
 This is a versioned successor surface.  It does not replace
@@ -15,7 +15,7 @@ This is a versioned successor surface.  It does not replace
 | 101 | `exp116` | proved finite-universe minimum | `apoly/minimal_generator_search.py`; `work-101.md` | all 65,536 masks classified; minimum 2 generators; exactly masks `0x0011`, `0x0082` co-minimal; select `0x0011` |
 | 102 | `exp117` | constructed v2 presentation | `apoly/versioned_geometric_presentation.py`; `work-102.md` | mask `0x0011`; 2 reversible/4 directed horizontal cells; finite computad; exact two-step K0/G(empty) path |
 | 103 | `exp118` | K0 proved; universal v2 normalization refuted | `apoly/versioned_geometric_normalization.py`; `work-103.md` | old tetra witness repaired; certified all-zero octahedron supplies exact six-vertex replacement obstruction |
-| 104 | `exp119` | planned | `apoly/versioned_kernel_classification.py` | fresh versioned branch; no reuse of Work-88 verdict as proof |
+| 104 | `exp119` | v2 semantic kernel refuted | `apoly/versioned_kernel_classification.py`; `work-104.md` | repaired K0 pair connected; O0 and every all-zero n-gonal bipyramid (`n>=3`) detector-separated from `G(empty)` |
 | 105 | `exp120` | planned | `apoly/versioned_kernel_paths.py` | typed paths and only proved bounds |
 | 106 | `exp121` | planned | `apoly/versioned_geometric_coherence.py` | separate double/globular/FDT dispositions |
 | 107 | `exp122` | planned | `apoly/versioned_geometric_uapoly.py` | component-map status without injectivity promotion from one repaired pair |
@@ -108,3 +108,19 @@ This is a versioned successor surface.  It does not replace
 | replacement witness digest | `ca586627f176cd4896864eee10f62270854fa0fc569e97f2d6fbe1a272c41390` |
 | report digest | `93ee69b8f9b475d521ae58520bad56e398416cf1813f823680d9b8333cde34e9` |
 | `exp118` | `68 PASS, 0 FAIL` |
+
+## Work-104 versioned-classification commitments
+
+| commitment | exact value |
+|---|---|
+| fresh detector | collapse the three selected ground objects; outside retain semantic `(V,E,F)` and exact boundary-invariant digest |
+| step coverage | 4 vertical schemas, 4 directed horizontal cells, 2 structural equations; arbitrary finite paths |
+| former K0 status | `connected-not-a-v2-counterexample` |
+| decisive pair | certified O0 and `G(empty)`; equal `U=empty`, equal `Phi=0`, distinct detector values |
+| parametric support | every all-zero `n`-gonal bipyramid for integer `n>=3`; shapes `(n+2,3n,2n,6n,6n)` |
+| selected branch | `negative-for-Mtotal-v2`; no all-finite-presentations quantifier |
+| invariant digest | `4fc57b6f084070a1899ae3969524c998ee5788053153e6bfb56cc41accc08bbc` |
+| counterexample digest | `d1f779031a615cd32bdcc16ce0ed96fdde895d6b716c70245d34ff743e33441e` |
+| family digest | `b6893390d51d01d46751bbf70dc46e150edacf0ba6af54787a0b118c0d81f3d1` |
+| decision/report digests | `e5e90a2e...e2017d`; `2cf6f0ec...078b8` |
+| `exp119` | `77 PASS, 0 FAIL` |

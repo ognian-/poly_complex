@@ -36,6 +36,14 @@ canonical-carrier tetrahedron count is `6n`.  This removes the complete
 Work-104 obstruction family for `v3`.  It is not yet arbitrary-sphere
 normalization or geometric-kernel completeness.
 
+Work 110 adds the canonical defect coboundary on every category equipped with
+an additive object potential, together with three inverse-closed, bounded
+compound wallet families for the exact Work-54 hexagon pilot.  The raw
+nonzero flips remain typed `M_debt`; only a whole flip-plus-wallet cell is
+typed `M_exact`.  The path realizes the wallet profile
+`0,1-b,1-a,0` in literal collared geometry and ends at the unsubdivided empty
+cap.  This is a decisive strictification pilot, not a uniform wallet compiler.
+
 ---
 
 ## 1. Immutable version boundary
@@ -205,30 +213,116 @@ and not all equal-`Phi` objects.
 
 ---
 
-## 5. Next literal-geometric obligation
+## 5. Defect grading and strict Work-54 wallet pilot
 
-The next stage is defect-wallet strictification.  For an arbitrary oriented
-move `e`, put
+Let `C` be any category and let `Phi : Ob(C) -> A`, where `A` is an additive
+commutative group.  Work 110 defines the canonical defect coboundary
 
 ```text
-D(e)=Phi(source(e))-Phi(target(e)).
+D(f) = Phi(source(f)) - Phi(target(f)).
 ```
 
-An augmented object `(B,w)` should update its correction wallet by `D(e)` so
-that the combined value stays fixed.  Work 110 must pass the exact Work-54
-three-flip pilot with wallet profile
+The Lean layer proves
+
+```text
+D(id)=0,
+D(f;g)=D(f)+D(g),
+D(f^-1)=-D(f) for an isomorphism,
+transport_g(transport_f(w))=transport_(f;g)(w),
+Phi(target(f))+transport_f(w)=Phi(source(f))+w.
+```
+
+Thus this is a genuine category-level additive grading and wallet transport
+law whenever an underlying category and object potential are supplied.  It
+does not independently construct a Lean instance of the geometric Pachner
+category; the executable layer below registers the admitted geometric cells.
+
+### Definition 5.1 — bounded compound wallet cells
+
+The geometric presentation
+
+```text
+M_total/post-audit5/defect-wallet-pilot/v3.1
+```
+
+has three reversible families, for the Work-54 edges `e01`, `e13`, and
+`e39`, hence six directed cells.  Every endpoint is a closed Work-79
+`FinitePatchPattern`: at most thirteen selected faces and a six-node
+interface alternating the vertices and actual edges of the oriented collar
+
+```text
+0 -> 10 -> 5 -> 0.
+```
+
+The source matcher replays this bounded incidence AST with semantic `Phi`
+disabled.  It accepts no requested target and no unbounded star variable.
+The unchanged side is an explicit certified disk with the reverse collar;
+certification reserves all selected identifiers and verifies that gluing the
+disk to the fixed selected endpoint satisfies the complete Work-80 semantic
+sphere axioms.  The construction is therefore parametric in every such
+disjoint literal context rather than in a finite sample table.
+
+Each Work-54 hexagon is capped by the zero-labelled vertex `10`.  A stellar
+subdivision of cap face `i` by a vertex labelled `s in {-1,1}` changes `Phi`
+by the signed product of the two non-apex edge labels.  The fixed atoms are
+
+```text
+cap edge 3--4, vertex 20, label +1:  +1,
+cap edge 2--3, vertex 21, label -1:  -b,
+cap edge 0--1, vertex 22, label -1:  -a.
+```
+
+Consequently the four augmented states have wallet profile
 
 ```text
 0, 1-b, 1-a, 0
 ```
 
-inside the Work-109 collar, with an actual terminal empty-wallet reduction.
-Formal telescoping, scalar correction realizability, or conditional
-whole-sphere transport is not sufficient.
+and common augmented value in every certified context.  Empty selected disks
+have semantic counts `(7,15,9)` and tagged-cone sector size `27`; nonempty
+wallet disks have counts `(9,21,13)` and sector size `39`.
+
+The raw two-to-two hexagon flips have defects `1-b`, `b-a`, and `a-1` and
+remain typed `M_debt`.  A registered compound cell simultaneously performs
+the raw flip and changes the two bounded wallet sectors; only this complete
+cell is typed `M_exact`.  These compound cells are primitives of `v3.1`, not
+claims that their individual stellar descriptions form paths of exact
+elementary moves.
+
+### Theorem 5.2 — exact empty-wallet pilot
+
+The exact path
+
+```text
+T0 -> T1 -> T3 -> T9
+```
+
+and all three reverse cells have literal Work-109 cone-sector lifts.  The
+source and target sector meet the unchanged carrier in exactly the cone on
+the common collar; replacing only that sector reconstructs the literal target
+carrier.  The final `e39` cell deletes wallet vertices `22` and `20` and
+restores the five unsubdivided cap faces `100,...,104`.  Its wallet is
+geometrically empty, not merely zero-valued.
+
+The theorem covers exactly these three Work-54 cells, their reverses, and
+every certified disjoint unchanged context.  It proves neither a uniform
+arbitrary-defect wallet compiler nor reduction of every collection-zero
+wallet.
 
 ---
 
-## 6. Parallel Morse-localized route
+## 6. Next literal-geometric obligation
+
+Work 111 must lift the four Work-86 occurrence rules—factor swap, occurrence
+swap, opposite-pair cancellation, and birth—through the same finite
+wallet/collar interface.  It must then reduce every collection-zero wallet to
+the canonical literal empty wallet without using the desired global kernel
+theorem.  Work 110 supplies the category arithmetic and a strict geometric
+pilot; it does not supply that occurrence compiler.
+
+---
+
+## 7. Parallel Morse-localized route
 
 A separate global route remains available.  For every finite regular
 oriented semantic `S^2`, a primal spanning tree and the complementary dual
@@ -244,15 +338,16 @@ connectivity and from a claim that the whole localized category is discrete.
 
 ---
 
-## 7. Exact retained boundary
+## 8. Exact retained boundary
 
-Work 109 establishes a contextual carrier architecture and removes one
-infinite obstruction family.  It does not establish:
+Works 109--110 establish a contextual carrier architecture, remove one
+infinite obstruction family, and prove one exact nonzero wallet pilot.  They
+do not establish:
 
 - normalization of every all-zero triangulated sphere;
 - `B ~ G(U(B))` for every Work-80 macroball;
 - geometric lifts of the four Work-86 occurrence rules;
-- correction-wallet transport or discharge;
+- a uniform arbitrary-defect wallet compiler or collection-zero discharge;
 - geometric-kernel completeness or injectivity of the global component map;
 - double/globular coherence or finite derivation type; or
 - equivalence between literal geometry and the proposed Morse localization.

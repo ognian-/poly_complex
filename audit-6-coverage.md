@@ -1,7 +1,6 @@
 # Audit-6 coverage ledger
 
-Status: complete through the Work-114 literal/Morse comparison and global
-residual-moduli classification; three-lane adversarial review passed.
+Status: complete through Work 115; Work 116 integration capstone pending.
 
 This is a versioned successor surface.  It does not replace any Audit-4 or
 Audit-5 artifact.
@@ -16,7 +15,7 @@ Audit-5 artifact.
 | 112 | `exp127` | complete; exact v3.1 kernel refutation; three-lane review passed | `apoly/literal_fibred_disposition.py`; `EnvLean/LiteralFibredDisposition.lean`; `work-112.md` | spectrum-blind exhaustive 21-slot admission; six-family derived `(Phi,H,P)` path invariant; EqvGen quotient injection of countable zero-fibre cancellation moduli; independent all-zero prism moduli |
 | 113 | `exp128` | complete; universal certified SDR and `im(Phi)` object-component classification; three-lane repair review passed | `apoly/morse_localization.py`; `EnvLean/MorseLocalizedClassification.lean`; `work-113.md` | choice-carrying generators and free typed zigzags; proof-irrelevant `EqvGen` component truncation; no category/groupoid, literal reflection, or hom-set claim |
 | 114 | `exp129` | complete; three-lane adversarial review passed | `apoly/component_moduli.py`; `EnvLean/ComponentModuliComparison.lean`; `work-114.md` | surjective quotient-set comparison with exact equal-`Phi` kernel; sigma residual decomposition; every realized fibre has an injected `Nat`; no functor or path lift |
-| 115 | `exp130` | pending | — | contextual coherence consequences |
+| 115 | `exp130` | complete; three-lane hardening review passed | `apoly/contextual_coherence.py`; `EnvLean/ContextualCoherence.lean`; `work-115.md` | exact 14-object contextual `Z22` atlas; bounded path-class thinness; primitive unfilled `H2 = Z` shell; no global/globular promotion |
 | 116 | `exp131` | pending | — | integrated global capstone and clean-cache replay |
 
 ## Work-109 commitments
@@ -143,7 +142,25 @@ Audit-5 artifact.
 | verifier hardening | value-keyed caches removed from every untrusted helper, builder, and instance verifier; literal objects exact-rebuilt from their certified fibres; warmed stale and re-sealed Boolean/integer alias attacks fail closed |
 | focused gate | `exp129`; normal and fresh external Python, XDG, bytecode, and temporary-cache executions both `102 PASS, 0 FAIL` with identical digests |
 
-## Exact noncoverage after Work 114
+## Work-115 commitments
+
+| commitment | exact value |
+|---|---|
+| higher presentation | `Coh_poly/contextual-Z22-hexagon/v1`, over one fixed labelled all-zero hexagonal disk and literal reverse collar |
+| literal atlas | `14` objects, `21` undirected / `42` directed exact Work-109 `Z22` arrows, globally consistent selected-face names, and `21` inverse pairs |
+| attached bounded cells | `3` independent-flip Peiffer squares and `6` overlap pentagons; all nine are separately typed and replay literal closed arrow words rather than endpoint equality |
+| nonabelian elimination | primal tree `13` edges; `8` chord generators; complementary dual tree `8` edges on `9` facets; eight leaf-to-root relators isolate and kill one signed generator each; root relator empty |
+| bounded conclusion | one filled path class for each ordered pair of the 14 objects; Lean derives linear normalization/comparison bounds from supplied typed `BoundedTietzeEliminationCertificate` data |
+| formal seam | Python replays the concrete noncommutative word elimination; Lean requires actual `PathDerivation` witnesses, with no cross-language definitional instantiation claimed; sixteen claim-bearing declarations and direct Work-114 Lean source `bdfce6d8...11dba` are pinned, and Work 115 compiles against a freshly rebuilt Work-114 olean |
+| choice-family result | component equivalences through `im(Phi)` are unique and satisfy identity, inverse, composition, original-object, and Work-114 comparison compatibility equations only after `pi0` truncation |
+| unfilled shell | nine-face coefficient vector `(1,-1,1,-1,1,-1,1,1,-1)`; boundary rank `8`, kernel rank `1`, gcd `1`, hence bounded `H2 = Z`; no three-cell |
+| exact predecessor inventory | Work-112 inventory digest `700585696372cdab0413aa4fcd33e7f5ec53532cc14d114d294da861eeecf5ec`; `4` vertical, `14` horizontal (`4+4+6`), `3` structural, `21` total slots |
+| global debt | seven tagged schema-Cartesian budgets total `649`; this is not a disjoint occurrence census because the `18 x 18` Peiffer tag reuses move pairs; globally admitted occurrence-complete fillers `0`, bounded fillers `9` |
+| source commitments | Python `e573c714f3fdf3ed369eaf9a1a08896a2a13dd8b18e3e7d63722d0a7bc66362b`; Lean `fa222e0bb6b8d7c9c3661e1dab941761b7ec2975288879aa985637a1f725149d`; experiment `57e8c1eed7fbf578049742c6d30dfcbea353f85f2f74b306e144589306bb4738` |
+| theorem certificates | atlas `c67bf4de6b5897b8955065d46710398d6d266b59162b9748ff874f6a5511d1af`; thinness `bda554ee4a8029cb8c350d7b6269dd4431f94f78ee3ba05bdc7aadaae311549b`; shell `d7cac772941df4f9ed2cb51a96a28cf0804b0484c2ef67f2562a08a6232c5efa`; pi0 `144471eb8858812b9217d8e1ebf49608dcf4a6c10df1e303b4d412658d853d20`; seam `caa301a634b769b75c0ebd0ea247247dec7bd05ed58f93fd52d3b21b6e1c8cf0`; debt `575f43cd85606ea3ce60c961185cafe2168e6f6865a6577ee19191ca041ee6c3`; report `c45a8fd4a3c751181cc698e96a7b72a4bc99aa9291e3e0535197d3eab914a777` |
+| focused gate | `exp130`; `190 PASS, 0 FAIL`, including a fresh Work-114 olean dependency overlay and an independent cold Sage report rebuild with identical digest |
+
+## Exact noncoverage after Work 115
 
 - arbitrary all-zero sphere normalization or enumeration of all literal components;
 - faithful geometric lifts of factor swap, ordered occurrence swap, or birth;
@@ -156,5 +173,7 @@ Audit-5 artifact.
 - a regular vertex-product realization of the critical normal or faithful
   geometric realization of the Work-86 occurrence rules;
 - canonical/natural tree-cotree choices, discrete localized hom-sets,
-  contractible fibres, or coherent comparison loops; and
-- contextual double/globular coherence or finite derivation type.
+  contractible fibres, or coherent proof-relevant comparison loops; and
+- arbitrary-context square/pentagon schemas, global double coherence, a
+  three-cell for the primitive two-shell, globular coherence, or finite
+  derivation type.

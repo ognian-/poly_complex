@@ -167,9 +167,17 @@ stabilized by `(+x_1^n,-x_1^n)` inject `Nat` into every realized comparison
 fibre, so the localization forgets substantial literal moduli globally, not
 only over zero.  The selected `G` construction supplies an explicit formal
 hypothesis seam; no functor or path lift is inferred.  Work 115 addresses only
-the coherence consequences genuinely enabled by the new contextual cells;
-it does not infer coherence from `pi0` completeness.  Work 116 is the
-integration capstone.
+the coherence consequences genuinely enabled by the new contextual cells.
+It realizes the complete 14-object hexagonal `Z22` atlas inside one fixed
+all-zero reverse collar, attaches its three Peiffer squares and six overlap
+pentagons, and proves bounded path-class thinness by eight explicit
+nonabelian Tietze eliminations.  Choice-family comparisons are canonical only
+after `pi0` truncation.  The primitive nine-face `H2 = Z` shell remains
+unfilled, and the exact selected-`v3.1` debt matrix records 649 formal
+schema-pair obligations but zero globally admitted occurrence-complete
+fillers.  Thus Work 115 does not infer global or globular coherence from
+either its bounded result or `pi0` completeness.  Work 116 is the integration
+capstone.
 
 ## 5. Stage manifest
 

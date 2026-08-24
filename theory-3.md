@@ -62,7 +62,13 @@ components to this quotient, identifies its kernel with equal `Phi`, and
 proves that every realized target fibre contains an injected copy of `Nat`.
 This is a global theorem in the new algebraic localization together with a
 global residual-moduli theorem for the original category, not a repair of the
-refuted literal classification.
+refuted literal classification.  Work 115 then returns to proof-relevant
+paths at one exact scale: the fourteen all-zero hexagon triangulations in a
+fixed reverse collar.  Their literal Work-109 flips admit three square and six
+pentagon fillers, and a nonabelian Tietze elimination makes the bounded
+path-class quotient thin.  The same two-complex has a primitive unfilled
+`H2 ~= Z` shell, so this local success diagnoses rather than erases the
+remaining three-dimensional and global coherence debt.
 
 ---
 
@@ -724,7 +730,83 @@ does not enumerate or exactly count any fibre.
 
 ---
 
-## 10. Exact retained boundary
+## 10. Bounded contextual coherence and the surviving shell
+
+Work 69 computed the cellular hexagonal associahedron but explicitly did not
+identify its combinatorial faces with polygraphic coherence cells.  Work 115
+closes that gap at one exact contextual scale.  The fresh higher presentation
+
+```text
+Coh_poly/contextual-Z22-hexagon/v1
+```
+
+has the fourteen triangulations of a labelled all-zero hexagonal disk inside
+one fixed literal reverse collar as objects.  Its 21 undirected edges give 42
+actual Work-109 `Z22` arrows, in exact inverse pairs.  Global triangle-to-face
+naming makes every shared triangle literal, so the nine associahedral facets
+become closed composites of certified arrows rather than loops inferred from
+equal endpoint snapshots.  The attached primitive cells are exactly
+
+```text
+3 independent-flip Peiffer squares,
+6 overlapping-flip pentagons,
+21 declared inverse bigon pairs.
+```
+
+A primal spanning tree uses 13 edges and leaves eight chord generators.  The
+same eight edges form a dual tree on the nine facets.  Leaf-to-root elimination
+uses the actual signed noncommutative facet words: after tree edges and earlier
+killed generators are removed, each selected relator leaves one letter
+`g_e^(+-1)`.  Eight Tietze steps kill all chord generators and the root
+relator becomes empty.  Thus, for this bounded filled presentation, every two
+parallel paths represent the same path class.
+
+Lean separates the general consequence from the executable witness.  Given a
+`BoundedTietzeEliminationCertificate` whose fields are typed two-cell
+derivations built from category laws, inverse bigons, and declared faces, it
+normalizes every free path to a canonical tree path and proves
+
+```text
+cost(normalize(p)) <= (localBound+2) nodeCount(p),
+cost(compare(p,q)) <= (localBound+2)(nodeCount(p)+nodeCount(q))+1.
+```
+
+Hence each filled-path quotient is a subsingleton.  Python replays the exact
+eight nonabelian word eliminations; it is not definitionally a Lean instance
+of the supplied certificate.  This is bounded path-class thinness, not
+uniqueness of derivations or a globally constructed quotient groupoid.
+
+The nine face boundaries have rank eight and one primitive relation, in the
+frozen orientation,
+
+```text
+(1,-1,1,-1,1,-1,1,1,-1).
+```
+
+No three-cell is attached.  Consequently the bounded two-complex has
+`H2 ~= Z`: parallel paths are identified, but parallel identifications retain
+a primitive unfilled two-shell.  There is no globular coherence conclusion.
+
+Tree--cotree choice becomes canonical only after object-component truncation.
+For any two Work-113 choice families, the equivalence through the common
+`im(Phi)` coordinate is uniquely characterized there and satisfies identity,
+inverse, and composition equations.  It carries semantic originals to the
+same originals and commutes with Work 114's literal component comparison.
+It does not identify proof-relevant SDR paths or construct a natural
+transformation.
+
+Finally, the exact Work-112 recursive manifest gives 4 vertical, 14
+horizontal, and 3 structural slots.  Work 115 records 649 separately typed
+schema-pair obligations across vertical, horizontal, structural, Peiffer, and
+equation-coherence families.  The nine bounded fillers are not global
+occurrence-complete schemas; the selected `v3.1` presentation still has zero
+globally admitted higher fillers.  In particular, `Z13/Z31`, zero/wallet,
+wallet/wallet, vertical/contextual, structural-action, equation, arbitrary-
+context occurrence, and Morse path-choice coherence remain open.
+
+---
+
+## 11. Exact retained boundary
 
 Works 109--112 establish a contextual carrier architecture, remove the old
 bipyramid obstruction family, prove one exact nonzero wallet pilot, and then
@@ -734,7 +816,9 @@ global `im(Phi)` classification of the generated algebraic Morse
 object-component relation.  It gives a free typed zigzag presentation, not a
 category or quotient-groupoid construction.  Work 114 identifies the exact
 component comparison and proves countable lower bounds in every residual
-fibre.  These works do not establish:
+fibre.  Work 115 proves path-class thinness only for the fixed contextual
+hexagon, while its primitive two-shell and exact debt matrix prevent any
+global or globular promotion.  These works do not establish:
 
 - normalization of every all-zero triangulated sphere;
 - `B ~ G(U(B))` for every Work-80 macroball;
@@ -745,6 +829,6 @@ fibre.  These works do not establish:
 - a faithful, conservative, or component-injective reflection from the
   Morse localization to literal geometry;
 - a canonical tree--cotree choice, discrete localized hom-sets, contractible
-  localized fibres, or coherent choice comparisons;
+  localized fibres, or coherent proof-relevant choice comparisons;
 - double/globular coherence or finite derivation type; or
 - equivalence between literal geometry and the Morse localization.

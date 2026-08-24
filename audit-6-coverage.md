@@ -1,7 +1,7 @@
 # Audit-6 coverage ledger
 
-Status: complete and independently reviewed through the repaired Work-111
-obstruction audit.
+Status: complete and independently reviewed through the Work-112 literal
+fibred disposition.
 
 This is a versioned successor surface.  It does not replace any Audit-4 or
 Audit-5 artifact.
@@ -13,7 +13,7 @@ Audit-5 artifact.
 | 109 | `exp124` | complete; two-lane repair review passed | `apoly/collared_zero_pachner.py`; `EnvLean/CollaredZeroPachner.lean`; `work-109.md` | full-edge all-zero `Z22`, `Z13/Z31`; arbitrary-context cone-sector lifts; every all-zero bipyramid normalized with exact shortest bounds; no global kernel claim |
 | 110 | `exp125` | complete; three-lane adversarial review passed | `apoly/defect_wallet.py`; `EnvLean/DefectWallet.lean`; `work-110.md` | generic category coboundary/wallet laws; six bounded Work-54 compound cells; exact `0,1-b,1-a,0` pilot with literal empty terminal cap; no generic wallet compiler |
 | 111 | `exp126` | complete obstruction audit; conditional criterion, concrete lift open; three-lane repair review passed | `apoly/occurrence_wallet_obstruction.py`; `EnvLean/OccurrenceWalletObstruction.lean`; `work-111.md` | conditional noncircular rule-to-wallet adapter; Python quotient swap identities; conditional cancellation no-go under extra face persistence; exact Work-79 incidence gap; no v3.2 cells registered |
-| 112 | `exp127` | pending | — | literal fibred global reduction and kernel disposition |
+| 112 | `exp127` | complete; exact v3.1 kernel refutation; three-lane review passed | `apoly/literal_fibred_disposition.py`; `EnvLean/LiteralFibredDisposition.lean`; `work-112.md` | spectrum-blind exhaustive 21-slot admission; six-family derived `(Phi,H,P)` path invariant; EqvGen quotient injection of countable zero-fibre cancellation moduli; independent all-zero prism moduli |
 | 113 | `exp128` | pending | — | universal tree-cotree Morse localization |
 | 114 | `exp129` | pending | — | component-map or arithmetic-moduli classification |
 | 115 | `exp130` | pending | — | contextual coherence consequences |
@@ -81,13 +81,31 @@ Audit-5 artifact.
 | report certificates | report `c9223792ecc4ac34ca10155462912b6292b2912e6411917856650c4dfce1369c`; no-go `b5260b8d821e645acd9028f2028695e9f1e8339b10d37338d33b3fc74c654c41`; incidence gap `3c07a2dd9dccc63cec3bb722db04d8689621a9bface4972fcbba7ec16bb861d1`; split `53504b6e6e55d1d3946a7bab6464ab072c00343fec1d167b7ed5473331464aa2`; route `f1c35d824f8071d20b3c31f22feb45b8be0c47b623bd30d3d59fecbb230b0481` |
 | focused gate | `exp126`; repaired normal and fresh external-cache executions both `119 PASS, 0 FAIL` |
 
-## Exact noncoverage after Work 111
+## Work-112 commitments
 
-- arbitrary all-zero sphere normalization;
-- faithful geometric lifts of all four Work-86 occurrence rules;
+| commitment | exact value |
+|---|---|
+| disposition | `refuted-literal-v3.1-geometric-kernel; phi-zero-fibre-has-countable-polygon-spectrum-moduli` |
+| selected presentation | `M_total/post-audit5/defect-wallet-pilot/v3.1`; digest `9fa906d3cb8373e0b519b27b94f9660028e32b84340a18c8a7c3ffaa81c818de` |
+| recursive manifest | exact chain `v3.1 -> v3 -> v2 -> Work85`; six typed variants; slot vector `4,4,2,4,1,6`; total `21` |
+| exact exclusions | arbitrary Work-79 schemas including opaque-face deletion; raw `M_debt`; unlifted Work-86 rules; unpromoted `v3.2`; `tau(S)` triangles as semantic faces |
+| contextual census | ten Work-109/110 schemas; changed-face count pairs `2->2,2->2,1->3,3->1,9->13,13->9,13->13,13->13,13->9,9->13`; every changed face degree `3` |
+| path invariant | wrapper admission adds registry membership, typed payload, and exact endpoint binding without cached `H/P` or added endpoint-equality guards; inherited payload contracts are unchanged and Work-109/110 already certify `Phi`; six family proofs derive `H/P` and revalidate `Phi` for every exact typed step and arbitrary finite path |
+| cancellation family | every `n>=0`; `K_n=G([+x_1^n,-x_1^n])`; `Phi=0`; `H(K_n)=(n+4,n+4)`; pairwise path-separated and separated from literal empty; `Nat` injects into the zero-fibre quotient by `Relation.EqvGen` |
+| cancellation panel | `n=(0,1,2,5,125)`; spectra `(4,4),(5,5),(6,6),(9,9),(129,129)`; constructor audit only |
+| prism family | every `n>=4`; `(V,E,F)=(2n,3n,n+2)`; no semantic triangles; `tau/carrier=6n`; `Phi=0`, `U=empty`; `P=sort(replicate(n,4)++[n,n])`; pairwise separated |
+| ladder | first non-unconditional arrow: Work-82 carrier-fibre counit; first refuted arrow: universal semantic-section reduction, witnessed by all-zero prisms alone because cancellation raw `U` retains its opposite pair; all-four occurrence lift and Phi-component classification refuted |
+| retained open rules | faithful factor swap, ordered occurrence swap, and birth remain individually open |
+| source commitments | Python `ea5679c40307c7d8282fc9f41a56b33c617f814fdf67218446bdadab4c70aab5`; Lean `04569992e7e7afb28a8da7a10a0e78dfee5f8908e9fbdb94adf8ca6c8b5f7668`; experiment `4e4912ff6617f9fc287d06739e1234bf96a49d413375ec90a5ae647cef3306c0` |
+| theorem certificates | inventory `700585696372cdab0413aa4fcd33e7f5ec53532cc14d114d294da861eeecf5ec`; invariant `d2407eae9a64619f60d75ecd307bc60d1c9c17ce797212ba485057929bc920d5`; component quotient `f1d3677faf7011c1cf9453294e0821f869f210f49dfc8771f4d600988e53d5e9`; cancellation `210a3dd0039278b77c2ca61431c3ca79bcf3d27ba0927971465d369db5544830`; prisms `e48ebf2d75827a2d83d7a5b7b43824321439e925a631b618f355ebbb123a7348`; report `f39e9ee496a258ca3a6ff609aeadd84cf062559131b64bece206fc4e987762fb` |
+| focused gate | `exp127`; normal and fresh external-cache executions both `129 PASS, 0 FAIL` with identical digests |
+
+## Exact noncoverage after Work 112
+
+- arbitrary all-zero sphere normalization or enumeration of all literal components;
+- faithful geometric lifts of factor swap, ordered occurrence swap, or birth;
 - a uniform arbitrary-defect wallet compiler or collection-zero wallet discharge
   in the original face-atomic category;
-- literal geometric-kernel completeness;
 - Morse-localized classification;
-- global component-map injectivity or moduli classification; and
+- a complete residual-moduli classification beyond the proved countable lower bounds; and
 - contextual double/globular coherence or finite derivation type.

@@ -44,6 +44,17 @@ typed `M_exact`.  The path realizes the wallet profile
 `0,1-b,1-a,0` in literal collared geometry and ends at the unsubdivided empty
 cap.  This is a decisive strictification pilot, not a uniform wallet compiler.
 
+Work 111 then isolates the faithful occurrence-lift boundary, and Work 112
+settles the original literal category negatively.  Exhausting the selected
+`v3.1` registry proves, after spectrum-blind admission and six-family
+dispatch, that every path preserves the active and activity-free polygonal
+semantic-face spectra.  The zero-`Phi` fibre contains a countable family
+`G([+x_1^n,-x_1^n])` injected into the actual zigzag component quotient;
+hence `Phi` is sound on literal components but is not injective.  The
+remaining global positive route
+is explicitly Morse-localized and cannot be reflected back to literal
+geometry without collapsing these proved moduli.
+
 ---
 
 ## 1. Immutable version boundary
@@ -420,7 +431,126 @@ category.
 
 ---
 
-## 7. Parallel Morse-localized route
+## 7. Literal v3.1 disposition and polygonal moduli
+
+Work 112 recursively expands the exact selected presentation
+
+```text
+v3.1 -> v3 -> v2 -> Work85
+```
+
+into a six-variant typed one-step relation with exactly `21` registered
+slots: four Work-82 vertical schemas, four retained v2 ground horizontal
+cells, two retained Work-85 structural equations, four Work-109 zero-Pachner
+schemas, one Work-109 tetrahedral structural family, and six Work-110 wallet
+compound cells.  Arbitrary Work-79 schemas, raw defect edges, unlifted
+Work-86 rules, the unpromoted `v3.2` extension, and tagged-refinement
+triangles do not enter this relation.
+
+Define two multisets from the original semantic macrofaces:
+
+```text
+H(S) = { |f| : f active and |f|>=4 },
+P(S) = { |f| : |f|>=4 }.
+```
+
+Multiplicity is retained; opposite signs are not coefficient-cancelled.
+Every one of the ten contextual schema ASTs has only triangular changed
+faces.  The typed Work-109 and Work-110 occurrences additionally partition
+both endpoints into those triangular selected faces and a literal complete
+complement with common labels.  The retained v2 horizontal cells are ground
+tetrahedra with no context closure, vertical steps fix the semantic base, and
+both structural variants preserve whole face cycles and labels.  Wrapper
+admission adds only typed-payload and exact-endpoint binding, never cached
+`H/P` equality; inherited exact-`Phi` payload contracts remain unchanged.
+Lean defines the matching six constructors and proves preservation of both
+spectra by cases, followed by closure under arbitrary finite paths.
+
+### Theorem 7.1 — exact selected-presentation invariant
+
+Every finite literal path in
+
+```text
+M_total/post-audit5/defect-wallet-pilot/v3.1
+```
+
+preserves `(Phi,H,P)`.  This is not an inference from generic Work-79
+well-formedness and does not use `BoundedFacePersistence`; it is an exhaustive
+theorem about the selected typed registry.  A forged spectrum wrapper remains
+raw-admitted but fails invariant certification, demonstrating that
+preservation is a conclusion rather than an admission guard.  A nonvacuous
+Work-110 polygonal context has `H=(4)` and `P=(4,4,4)` through all four wallet
+states, while its active triangular faces change as intended.
+
+### Theorem 7.2 — countable cancellation components
+
+For every integer `n>=0`, let
+
+```text
+K_n = G([+x_1^n,-x_1^n]).
+```
+
+Then
+
+```text
+Phi(K_n)=0,
+H(K_n)=(n+4,n+4),
+H(G(empty))=().
+```
+
+No `K_n` reaches literal empty, and `K_m` does not reach `K_n` for `m!=n`.
+Lean constructs the quotient by `Relation.EqvGen` and transports `H` through
+the full equivalence closure.  Thus `Nat` injects into the literal zigzag
+component set of the zero-`Phi` fibre.
+This is an at-least-countable lower bound, not an enumeration of all
+components.  Degree zero already yields two active quadrilateral faces; the
+Work-111 degree-125 example becomes one audited member rather than a
+finite-bound diagonal.
+
+### Theorem 7.3 — independent all-zero prism components
+
+For every `n>=4`, the oriented all-zero `n`-gonal prism has
+
+```text
+(V,E,F)=(2n,3n,n+2),
+semantic triangles=0,
+tau triangles=carrier tetrahedra=6n,
+Phi=0,
+U=empty,
+P(P_n)=sort(replicate(n,4) ++ [n,n]).
+```
+
+The activity-filtered invariant `H` is empty here and is not used.  The
+cardinality of `P(P_n)` is `n+2`, so these prisms are pairwise separated and
+none reaches `G(empty)`.  The restriction `n>=4` is genuine: the triangular
+prism has semantic triangles and admits `Z13`, while a split cube side admits
+`Z22`.
+
+### Disposition 7.4 — original literal category
+
+The first non-unconditional reverse arrow remains Work 82's carrier-fibre
+counit, conditional on its named external PL adapters.  The first false arrow
+is now the universal semantic section reduction
+
+```text
+C(S) -> G(U(S)).
+```
+
+The all-zero prism family refutes this arrow because `U(P_n)=empty` but
+`P(P_n)` is nonempty.  The cancellation family is not evidence for this
+particular arrow: its raw `U` retains the opposite pair, so rebuilding it gives
+the same `K_n`.
+
+The requested all-four cartesian occurrence lift is also false because a
+faithful opposite-pair cancellation path would violate `H`; faithful factor
+swap, ordered occurrence swap, and birth remain individually open.  Finally,
+classification of literal components by `Phi` is refuted: `Phi` is sound on
+components but not injective, and its zero fibre has at least countably many
+polygon-spectrum moduli.
+
+---
+
+## 8. Parallel Morse-localized route
 
 A separate global route remains available.  For every finite regular
 oriented semantic `S^2`, a primal spanning tree and the complementary dual
@@ -436,19 +566,18 @@ connectivity and from a claim that the whole localized category is discrete.
 
 ---
 
-## 8. Exact retained boundary
+## 9. Exact retained boundary
 
-Works 109--111 establish a contextual carrier architecture, remove one
-infinite obstruction family, prove one exact nonzero wallet pilot, and locate
-the first unavailable typed map in the literal occurrence-lift ladder,
-together with a conditional criterion that would obstruct it.  They
-do not establish:
+Works 109--112 establish a contextual carrier architecture, remove the old
+bipyramid obstruction family, prove one exact nonzero wallet pilot, and then
+refute the global literal-geometric classification by two exact
+selected-presentation invariants.  They do not establish:
 
 - normalization of every all-zero triangulated sphere;
 - `B ~ G(U(B))` for every Work-80 macroball;
-- faithful geometric lifts of all four Work-86 occurrence rules;
+- faithful geometric lifts of factor swap, ordered occurrence swap, or birth;
 - a uniform arbitrary-defect wallet compiler or collection-zero discharge
   in the original face-atomic category;
-- geometric-kernel completeness or injectivity of the global component map;
+- an enumeration of all residual literal components or moduli;
 - double/globular coherence or finite derivation type; or
 - equivalence between literal geometry and the proposed Morse localization.

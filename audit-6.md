@@ -134,6 +134,21 @@ object and lift obligation is covered.  Otherwise Work 112 records the first
 failed typed map and the strongest exact original-category obstruction; it
 does not reinterpret a bounded panel as a universal result.
 
+Work 112 takes the obstruction exit.  It recursively expands the selected
+`v3.1` manifest into its exact 21 registered slots.  Wrapper admission adds
+only typed-payload and endpoint binding; inherited exact-`Phi` payload
+contracts remain unchanged.  A separate six-family dispatch proves that every
+admitted step preserves the active and activity-free polygonal semantic-face
+spectra and revalidates `Phi`.  The family `G([+x_1^n,-x_1^n])`, `n>=0`, injects
+`Nat` into the literal zero-`Phi` quotient by `Relation.EqvGen`, and an
+independent all-zero `n`-prism family is pairwise separated by the
+activity-free spectrum.  The prisms alone refute the semantic-section arrow,
+since their raw occurrence word is empty; cancellation is used instead for
+the faithful occurrence-lift and component-map obstructions.  Hence literal
+geometric-kernel completeness and component-map injectivity are refuted for
+the selected presentation.  The Work-82 external carrier counit remains
+conditional, and the localized branch remains separately typed.
+
 In parallel, Work 113 constructs the primal-tree/complementary-dual-tree
 Morse certificate for every admitted oriented regular semantic `S^2`,
 transfers the arithmetic cochain to the critical complex, and combines it

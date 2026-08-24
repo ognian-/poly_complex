@@ -1,6 +1,6 @@
 # Audit-5 coverage ledger
 
-Status: Works 99--105 complete.  Works 106--108 remain governed by the
+Status: Works 99--106 complete.  Works 107--108 remain governed by the
 exact dependency graph in `apoly/post_audit4_contracts.py`.
 
 This is a versioned successor surface.  It does not replace
@@ -17,7 +17,7 @@ This is a versioned successor surface.  It does not replace
 | 103 | `exp118` | K0 proved; universal v2 normalization refuted | `apoly/versioned_geometric_normalization.py`; `work-103.md` | old tetra witness repaired; certified all-zero octahedron supplies exact six-vertex replacement obstruction |
 | 104 | `exp119` | v2 semantic kernel refuted | `apoly/versioned_kernel_classification.py`; `work-104.md` | repaired K0 pair connected; O0 and every all-zero n-gonal bipyramid (`n>=3`) detector-separated from `G(empty)` |
 | 105 | `exp120` | exact positive/negative path objects | `apoly/versioned_kernel_paths.py`; `work-105.md` | K0 shortest full-v2 length 2; O0 excludes every finite length by invariant; no uniform reachable-pair bound |
-| 106 | `exp121` | planned | `apoly/versioned_geometric_coherence.py` | separate double/globular/FDT dispositions |
+| 106 | `exp121` | `OPEN` / `OPEN` / `OPEN` | `apoly/versioned_geometric_coherence.py`; `work-106.md` | finite v2 computad and convergent forward ground subsystem; mixed fillers, globular comparison, and finite homotopy basis absent |
 | 107 | `exp122` | planned | `apoly/versioned_geometric_uapoly.py` | component-map status without injectivity promotion from one repaired pair |
 | 108 | `exp123` | planned | `apoly/post_audit4_capstone.py` | versioned theory/ledger integration, reviews, clean-cache replay |
 
@@ -140,3 +140,19 @@ This is a versioned successor surface.  It does not replace
 | negative/bounds digests | `ae185a5a...a2e5`; `c9ea9414...ce23` |
 | report digest | `8502c05183b1df2435f1afebbecbf0505b0a022e42f30ab423333d005687e6f0` |
 | `exp120` | `80 PASS, 0 FAIL` |
+
+## Work-106 versioned-coherence commitments
+
+| commitment | exact value |
+|---|---|
+| finite computad counts | vertical `4`; horizontal families/directions `2/4`; structural `2`; ground objects `3`; labels/contexts/whiskers `2/0/1` |
+| scoped horizontal result | forward `0000 -> 0001 -> 0011` terminates and is confluent; full inverse set has one unfilled peak |
+| critical-family totals | 7 rows; 130 formal pairs; 5 retained boundaries; 0 admitted fillers |
+| Audit-4 controls | one vertical and two equation boundaries only; no filler or conclusion transfer |
+| role gap | no full vertical orientation, full convergence, derived `S`, or complete fillers |
+| globular gap | source double coherence not established; quotient not constructed; homotopies incomplete |
+| global dispositions | double `OPEN`; globular `OPEN`; FDT `OPEN`; no non-FDT claim |
+| profile/ground digests | `19be398c...4e4d`; `b154a315...0cfa` |
+| controls/role/globular digests | `dccb422c...1fcf`; `b546301a...a1a6`; `270a5182...5f80` |
+| report digest | `564b2f33badffe5e7cd027ccbbc6e00aa19de9fa436f3e95d9679036ef8cfca8` |
+| `exp121` | `94 PASS, 0 FAIL` |

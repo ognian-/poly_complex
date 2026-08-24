@@ -1,6 +1,6 @@
 # Audit-5 coverage ledger
 
-Status: Works 99--102 complete.  Works 103--108 remain governed by the
+Status: Works 99--103 complete.  Works 104--108 remain governed by the
 exact dependency graph in `apoly/post_audit4_contracts.py`.
 
 This is a versioned successor surface.  It does not replace
@@ -14,7 +14,7 @@ This is a versioned successor surface.  It does not replace
 | 100 | `exp115` | proved atomic soundness | `apoly/tetra_generator_validation.py`; `work-100.md` | all 16 generators preserve exact facewise `Phi` and carry certified identity lifts; no subset connectivity verdict |
 | 101 | `exp116` | proved finite-universe minimum | `apoly/minimal_generator_search.py`; `work-101.md` | all 65,536 masks classified; minimum 2 generators; exactly masks `0x0011`, `0x0082` co-minimal; select `0x0011` |
 | 102 | `exp117` | constructed v2 presentation | `apoly/versioned_geometric_presentation.py`; `work-102.md` | mask `0x0011`; 2 reversible/4 directed horizontal cells; finite computad; exact two-step K0/G(empty) path |
-| 103 | `exp118` | planned | `apoly/versioned_geometric_normalization.py` | decide the old endpoint obligation; retain broader normalization scope |
+| 103 | `exp118` | K0 proved; universal v2 normalization refuted | `apoly/versioned_geometric_normalization.py`; `work-103.md` | old tetra witness repaired; certified all-zero octahedron supplies exact six-vertex replacement obstruction |
 | 104 | `exp119` | planned | `apoly/versioned_kernel_classification.py` | fresh versioned branch; no reuse of Work-88 verdict as proof |
 | 105 | `exp120` | planned | `apoly/versioned_kernel_paths.py` | typed paths and only proved bounds |
 | 106 | `exp121` | planned | `apoly/versioned_geometric_coherence.py` | separate double/globular/FDT dispositions |
@@ -92,3 +92,19 @@ This is a versioned successor surface.  It does not replace
 | endpoint-path digest | `d5833105985f710717c3c24304bcb559869de84ef43bf5cb8226fb9b3e8aa52a` |
 | report digest | `05ae97166ca72370b358e429a05f3a7f7f606a0373c403000c6e313e54663eae` |
 | `exp117` | `71 PASS, 0 FAIL` |
+
+## Work-103 versioned-normalization commitments
+
+| commitment | exact value |
+|---|---|
+| exact K0 disposition | `proved-for-exact-K0` by the Work-102 two-step path |
+| universal v2 disposition | `refuted-for-Mtotal-v2` |
+| replacement source | certified all-zero octahedral macroball `(V,E,F)=(6,12,8)` |
+| replacement source/target `U`, `Phi` | empty/empty; `0/0` |
+| separation | six-vertex semantic fibre cannot enable exact four-vertex ground horizontal cells |
+| occurrence theorem | retained independently; no geometric coercion |
+| occurrence import digest | `94539a0932a95c88a0fec5fa81e7f80f9c670a8f9c8b9aace96cc17611377a00` |
+| K0 repair digest | `a9dadd43ec0c7d56d85e6300ba9c3eea92bb643ed8932be7aa2c65899a238b5f` |
+| replacement witness digest | `ca586627f176cd4896864eee10f62270854fa0fc569e97f2d6fbe1a272c41390` |
+| report digest | `93ee69b8f9b475d521ae58520bad56e398416cf1813f823680d9b8333cde34e9` |
+| `exp118` | `68 PASS, 0 FAIL` |

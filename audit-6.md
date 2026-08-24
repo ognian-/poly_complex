@@ -160,11 +160,16 @@ groupoid; that structural promotion, and any reflection to literal
 vertex-product geometry, remain separate obligations.
 
 Work 114 compares the resulting literal and Morse-localized component
-quotients with `im(Phi)`, recording injectivity, noninjectivity, or a
-fibre-enriched moduli classification with exact hypotheses.  Work 115
-addresses only the coherence consequences genuinely enabled by the new contextual cells; it
-does not infer coherence from `pi0` completeness.  Work 116 is the integration
-capstone.
+quotients with `im(Phi)`.  The comparison is a surjective map of quotient
+sets, its kernel pair is exactly equality of `Phi`, and the literal quotient
+is the sigma of its residual `Phi` fibres.  Canonical Work-86 normal bags
+stabilized by `(+x_1^n,-x_1^n)` inject `Nat` into every realized comparison
+fibre, so the localization forgets substantial literal moduli globally, not
+only over zero.  The selected `G` construction supplies an explicit formal
+hypothesis seam; no functor or path lift is inferred.  Work 115 addresses only
+the coherence consequences genuinely enabled by the new contextual cells;
+it does not infer coherence from `pi0` completeness.  Work 116 is the
+integration capstone.
 
 ## 5. Stage manifest
 

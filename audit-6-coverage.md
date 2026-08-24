@@ -1,7 +1,7 @@
 # Audit-6 coverage ledger
 
-Status: complete through the Work-113 universal Morse-localized
-object-component classification; three-lane repair review passed.
+Status: complete through the Work-114 literal/Morse comparison and global
+residual-moduli classification; three-lane adversarial review passed.
 
 This is a versioned successor surface.  It does not replace any Audit-4 or
 Audit-5 artifact.
@@ -15,7 +15,7 @@ Audit-5 artifact.
 | 111 | `exp126` | complete obstruction audit; conditional criterion, concrete lift open; three-lane repair review passed | `apoly/occurrence_wallet_obstruction.py`; `EnvLean/OccurrenceWalletObstruction.lean`; `work-111.md` | conditional noncircular rule-to-wallet adapter; Python quotient swap identities; conditional cancellation no-go under extra face persistence; exact Work-79 incidence gap; no v3.2 cells registered |
 | 112 | `exp127` | complete; exact v3.1 kernel refutation; three-lane review passed | `apoly/literal_fibred_disposition.py`; `EnvLean/LiteralFibredDisposition.lean`; `work-112.md` | spectrum-blind exhaustive 21-slot admission; six-family derived `(Phi,H,P)` path invariant; EqvGen quotient injection of countable zero-fibre cancellation moduli; independent all-zero prism moduli |
 | 113 | `exp128` | complete; universal certified SDR and `im(Phi)` object-component classification; three-lane repair review passed | `apoly/morse_localization.py`; `EnvLean/MorseLocalizedClassification.lean`; `work-113.md` | choice-carrying generators and free typed zigzags; proof-irrelevant `EqvGen` component truncation; no category/groupoid, literal reflection, or hom-set claim |
-| 114 | `exp129` | pending | — | component-map or arithmetic-moduli classification |
+| 114 | `exp129` | complete; three-lane adversarial review passed | `apoly/component_moduli.py`; `EnvLean/ComponentModuliComparison.lean`; `work-114.md` | surjective quotient-set comparison with exact equal-`Phi` kernel; sigma residual decomposition; every realized fibre has an injected `Nat`; no functor or path lift |
 | 115 | `exp130` | pending | — | contextual coherence consequences |
 | 116 | `exp131` | pending | — | integrated global capstone and clean-cache replay |
 
@@ -124,13 +124,33 @@ Audit-5 artifact.
 | theorem certificates | cellular `cc7ed1a2d555c2d2f0520aa45e673ba001dc90074d52ca851581d5a93a3ad0e8`; tree-cotree `720e3a71c0e0077550d7f32d8ea29398eb906907128df30cec7a31bfaecfdff9`; SDR `146b1ac9b331d945e0bbeff00a07531d62fff1a0e05812a7707ef91758a7b982`; normal `677253c2a26471004083833c1abecd843fe2a17ce1379669182eef37fc957709`; collapse `e98d54ebf5543c83176287cc9cb28f19fed89e78e478709faef8dea4e045cea6`; choice `f5ebbf4e7d77544b63b8fb31bec4fd0e3b82a191cdc3b6b49fe0c01138bbd62c`; root `df005a3e54f83aaa1c8c8c7d46c3733972df916e8f43d030a5d46c2f230827f1`; report `3a41ff7b3fd7cb9ba217f6301b058a89145e3310dfa3c255415c5ef409476f05` |
 | focused gate | `exp128`; normal and fresh external Python, XDG, bytecode, and temporary-cache executions both `149 PASS, 0 FAIL`; independent lanes reproduced the same commitments |
 
-## Exact noncoverage after Work 113
+## Work-114 commitments
+
+| commitment | exact value |
+|---|---|
+| comparison | `pi0(v3.1 literal) -> pi0(M_poly generated)`, factored through the literal `Set.range spherePhi` |
+| cross-stage bridge | parameterized literal type and step, semantic projection, canonical representative of every Work-80 sphere, and one-step `Phi` preservation; no identification of `CertifiedGBallObject` with a Lean datatype |
+| quotient theorem | comparison is well defined and surjective; `compare(c1)=compare(c2)` iff `literalComponentPhi(c1)=literalComponentPhi(c2)` |
+| residual decomposition | `L ~= Sigma p, R_p`; each comparison fibre is equivalent to the matching residual `Phi` fibre |
+| injectivity criterion | injective iff equal `Phi` implies literal `EqvGen`, equivalently iff every residual fibre is subsingleton; refuted |
+| every-fibre family | for canonical Work-86 normal bag `a_p`, `S(p,n)=G(a_p ++ [+x_1^n,-x_1^n])`; exact same table/`Phi` for every `n : Nat` |
+| separator formula | `H(S(p,n))=sort(map (degree+4) a_p ++ [n+4,n+4])`; fixed-base multiset cancellation gives injectivity in `n` |
+| global lower bound | `Nat` injects into every realized residual `Phi` fibre and every Morse-comparison fibre; no exact countability or exhaustiveness claim |
+| zero specialization | literally the Work-112 family `G([+x_1^n,-x_1^n])`, with predecessor invariant, cancellation, component-injection, and zero-normal commitments retained |
+| formal seam | Lean proves the consequences from `UniformResidualStabilization` and the concrete cancellation-spectrum formula; Python supplies the selected canonical-`G` construction under `FormalZeroPortSectionImplementation` |
+| source commitments | Python `9096a8634890bad4b9ae64edc1c28dc10f509ff2684eaf7a200aad1fdee25e4d`; Lean `bdfce6d8cd239ef478bc9b8d5a71191e0a3d7cc752bc764c40e30d3198211dba`; experiment `fb21eaec5fbbb225029e758ba56f3fb1b0264a3508a3baaf75774c09855fdb06` |
+| theorem certificates | seam `85a6f38590c67f8b7a2331399b0be4105d95fbb6c4eeacedf7e1dc8b64bde298`; every-fibre `753eb9b7b62d654151dfe146b575611ceb8c2d80c8733db4795f681f8c7277d4`; zero `1135c012e166caccda02700e59b78e1a1c2e9bcb209dea34c88af3af3a35fec2`; report `bf066534596c693e0b4a1aa3bd6d1d462fd2cc614a79d137630555569743b38c` |
+| verifier hardening | value-keyed caches removed from every untrusted helper, builder, and instance verifier; literal objects exact-rebuilt from their certified fibres; warmed stale and re-sealed Boolean/integer alias attacks fail closed |
+| focused gate | `exp129`; normal and fresh external Python, XDG, bytecode, and temporary-cache executions both `102 PASS, 0 FAIL` with identical digests |
+
+## Exact noncoverage after Work 114
 
 - arbitrary all-zero sphere normalization or enumeration of all literal components;
 - faithful geometric lifts of factor swap, ordered occurrence swap, or birth;
 - a uniform arbitrary-defect wallet compiler or collection-zero wallet discharge
   in the original face-atomic category;
-- a complete residual-moduli classification beyond the proved countable lower bounds; and
+- an enumeration, exact cardinality, or complete coordinate system for the
+  residual moduli beyond the proved every-fibre countable lower bounds; and
 - a faithful, conservative, or component-injective reflection from the
   algebraic localization to literal geometry;
 - a regular vertex-product realization of the critical normal or faithful

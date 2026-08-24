@@ -57,8 +57,12 @@ geometry without collapsing these proved moduli.  Work 113 completes that
 route: every Work-80 semantic sphere has a choice-carrying integral
 tree--cotree deformation retract to the algebraic critical normal weighted by
 `Phi`, and the genuine generated component quotient is equivalent to
-`im(Phi)`.  This is a global theorem in the new algebraic localization, not a
-repair of the refuted literal classification.
+`im(Phi)`.  Work 114 constructs the exact surjective comparison from literal
+components to this quotient, identifies its kernel with equal `Phi`, and
+proves that every realized target fibre contains an injected copy of `Nat`.
+This is a global theorem in the new algebraic localization together with a
+global residual-moduli theorem for the original category, not a repair of the
+refuted literal classification.
 
 ---
 
@@ -647,7 +651,80 @@ noninjective.
 
 ---
 
-## 9. Exact retained boundary
+## 9. Comparison and residual moduli
+
+Let `L` be the exact selected-`v3.1` literal `EqvGen` component quotient and
+let `M` be the generated Morse component quotient.  The executable literal
+endpoint type and Work 113's `SemanticSphere` are deliberately distinct, so
+Work 114 supplies an explicit semantic projection, a canonical literal
+representative of every semantic sphere, and one-step `Phi` preservation.
+These data induce a genuine quotient-set map
+
+```text
+c : L -> M,
+E o c = Phi_bar,
+```
+
+where `E : M ~= im(Phi)` is Work 113's classification.  Lean proves
+
+```text
+c is surjective,
+c(l)=c(l') iff Phi_bar(l)=Phi_bar(l').
+```
+
+For each `p : im(Phi)`, let
+
+```text
+R_p = {l : L // Phi_bar(l)=p}.
+```
+
+Then there are literal set equivalences
+
+```text
+L ~= Sigma (p : im(Phi)), R_p,
+c^{-1}(m) ~= R_(E(m)).
+```
+
+The comparison is injective exactly when equal `Phi` implies literal
+connectivity, equivalently when every `R_p` is a subsingleton.  The comparison
+has a classical noncomputable section because it is surjective, but no
+canonical or natural section is obtained.
+
+The residual fibres are uniformly large.  For a realized coefficient table
+`p`, let `a_p` be its canonical Work-86 normal occurrence bag and define
+
+```text
+S(p,n)=G(a_p ++ [+x_1^n,-x_1^n]).
+```
+
+Collection cancels the appended pair, while Work 112's long-active spectrum
+is
+
+```text
+H(S(p,n))
+  = sort(map (degree+4) a_p ++ [n+4,n+4]).
+```
+
+Multiset cancellation and the injectivity of the two-entry cancellation
+spectrum show that different `n` give different literal components.  All of
+them map to `p`.  Hence
+
+```text
+forall p : im(Phi), Nat embeds in R_p,
+forall m : M,       Nat embeds in c^{-1}(m).
+```
+
+The formal module proves this consequence from a supplied
+`UniformResidualStabilization` and separately proves the fixed-base multiset
+cancellation formula.  The selected `G` construction and the bridge from
+Python certificates to those hypotheses remain the explicitly named
+`FormalZeroPortSectionImplementation` seam.  No cross-language definitional
+equality is claimed.  The theorem is an at-least-countable lower bound; it
+does not enumerate or exactly count any fibre.
+
+---
+
+## 10. Exact retained boundary
 
 Works 109--112 establish a contextual carrier architecture, remove the old
 bipyramid obstruction family, prove one exact nonzero wallet pilot, and then
@@ -655,7 +732,9 @@ refute the global literal-geometric classification by two exact
 selected-presentation invariants.  Work 113 independently establishes the
 global `im(Phi)` classification of the generated algebraic Morse
 object-component relation.  It gives a free typed zigzag presentation, not a
-category or quotient-groupoid construction.  These works do not establish:
+category or quotient-groupoid construction.  Work 114 identifies the exact
+component comparison and proves countable lower bounds in every residual
+fibre.  These works do not establish:
 
 - normalization of every all-zero triangulated sphere;
 - `B ~ G(U(B))` for every Work-80 macroball;

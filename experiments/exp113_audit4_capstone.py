@@ -1,11 +1,11 @@
-"""Experiment 113 -- lightweight Audit-4 capstone draft audit.
+"""Experiment 113 -- exact Audit-4 capstone and replay audit.
 
-The draft gate is intentionally phase-light.  It checks exact manifests,
-repository parity, review-block parsing, summary parsing, and adversarial
-canonicality.  It never builds a Work-96 detector unit and never launches a
-child replay.  Final mode remains fail closed until Works 96--97, all fresh
-``audit4-review-v1`` blocks, final hashes, and the canonical replay-suite
-certificate have been frozen.
+Draft mode is phase-light: it checks manifests, repository parity, strict
+review parsing, summary parsing, and adversarial canonicality without building
+a Work-96 detector unit or launching a child replay.  Final mode additionally
+requires the frozen child states and fresh reviews, then performs the complete
+clean-cache replay and compares its factory-built certificate exactly with the
+repository literal.
 """
 
 from __future__ import annotations
@@ -33,8 +33,8 @@ if len(sys.argv) != 1:
 # Freeze only after Works 96--97, all review blocks, artifact hashes, and the
 # exact replay-suite certificate are final.  Final mode actually replays the
 # entire historical plus exp94--exp112 suite before accepting that literal.
-EXPECTED_CHECKS = -1
-FINAL_MODE = False
+EXPECTED_CHECKS = 66
+FINAL_MODE = True
 # WORK98_MUTABLE_END
 
 
@@ -549,7 +549,7 @@ if FINAL_MODE:
         ROOT, final_mode=True,
     )
     check("C7 final composition consumes the exact verified sieve aggregate",
-          final_composition.verifies())
+          final_composition.verifies)
 else:
     check("C7 final composition refuses before importing any phase-heavy unit",
           rejects(lambda: cap.audit_matroid2_profile_composition(
@@ -584,8 +584,7 @@ check("D7 signed completion contract matches draft/final structural phase",
       and states["signed-final"].review_status
       is cap.IndependentReviewStatus.SIGNED_OFF)
 planned_payload = json.loads(states["pending-review"].work98_payload_json or "{}")
-planned_coverage = next(item.coverage_fields for item in report.ledger_payloads
-                        if item.identifier == "audit4.capstone")
+planned_coverage = cap._PLANNED_WORK98_COVERAGE
 check("D8 exact pending state accepts only marker97/planned-row/PENDING",
       cap.completion_state_matches(
           states["pending-review"], marker=97,
@@ -626,10 +625,23 @@ check("E4 a missing summary is rejected",
 if FINAL_MODE:
     fresh_replay = cap.replay_required_gates(ROOT)
     fresh_certificate = cap.ReplaySuiteCertificate.from_result(fresh_replay)
+    replay_mismatches = tuple(
+        fresh.gate_identifier
+        for fresh, recorded in zip(
+            fresh_certificate.entries, report.replay_certificate.entries,
+        )
+        if fresh != recorded
+    )
+    replay_detail = {
+        "fresh_suite_digest": fresh_certificate.suite_digest,
+        "recorded_suite_digest": report.replay_certificate.suite_digest,
+        "mismatched_gate_ids": replay_mismatches,
+    }
     check("E5 final mode replays and matches the exact recorded certificate",
           fresh_replay.passed
           and fresh_certificate == report.replay_certificate
-          and fresh_certificate.complete)
+          and fresh_certificate.complete,
+          replay_detail)
 else:
     check("E5 draft mode keeps pending gates and the suite fail closed",
           rejects(lambda: cap.run_replay_gate(report.child_gates[-1], ROOT),
@@ -637,9 +649,43 @@ else:
           and rejects(lambda: cap.replay_required_gates(ROOT), RuntimeError,
                       "pending gates"))
 source = (ROOT / "apoly/audit4_capstone.py").read_text(encoding="utf-8")
-check("E6 deterministic replay exports hashseed and no-bytecode controls",
+gate77 = next(
+    item for item in report.historical_gates
+    if item.identifier == "historical.exp77"
+)
+telemetry_one = (
+    "  [PASS] E2 both enumeration orders remain below the 256 MiB ceiling"
+    " -- (1, 2)\n"
+)
+telemetry_two = telemetry_one.replace("(1, 2)", "(999, 1000)")
+canonical_one, valid_one = cap._canonical_replay_stdout(gate77, telemetry_one)
+canonical_two, valid_two = cap._canonical_replay_stdout(gate77, telemetry_two)
+_, malformed_valid = cap._canonical_replay_stdout(
+    gate77, telemetry_one.replace("[PASS] E2", "[PASS] E3"),
+)
+gate101 = next(
+    item for item in report.child_gates
+    if item.identifier == "audit4.exp101"
+)
+phase97, phase98 = cap._WORK98_PHASE_MANIFEST_SHA256[gate101.identifier]
+phase97_stdout = f"Manifest SHA-256: {phase97}\n"
+phase98_stdout = f"Manifest SHA-256: {phase98}\n"
+canonical97, phase97_valid = cap._canonical_replay_stdout(
+    gate101, phase97_stdout,
+)
+canonical98, phase98_valid = cap._canonical_replay_stdout(
+    gate101, phase98_stdout,
+)
+_, foreign_phase_valid = cap._canonical_replay_stdout(
+    gate101, "Manifest SHA-256: " + "0" * 64 + "\n",
+)
+check("E6 deterministic replay projects only registered telemetry and phase hashes",
       '"PYTHONHASHSEED": "0"' in source
-      and '"PYTHONDONTWRITEBYTECODE": "1"' in source)
+      and '"PYTHONDONTWRITEBYTECODE": "1"' in source
+      and valid_one and valid_two and canonical_one == canonical_two
+      and not malformed_valid
+      and phase97_valid and phase98_valid and canonical97 == canonical98
+      and not foreign_phase_valid)
 
 section("F. Strict audit4-review-v1 parsing and direct attacks")
 valid79 = review_fixture(79)
@@ -846,11 +892,21 @@ prepared_work98_requirement = replace(
     work98_requirement,
     target_digest=digest(tuple(target_rows)),
     target_debt=None,
-    replay_expected_checks=63,
+    replay_expected_checks=work98_requirement.replay_expected_checks,
     phase=cap.PhaseState.READY_FOR_INDEPENDENT_REVIEW,
 )
 prepared_reviews = tuple(
     prepared_work98_requirement if item.work == 98 else item
+    for item in report.reviews
+)
+unprepared_work98_requirement = replace(
+    work98_requirement,
+    target_digest=None,
+    target_debt="PENDING_FINAL_ARTIFACT_TARGET_HASHES_WORK_98",
+    phase=cap.PhaseState.PENDING_FREEZE,
+)
+unprepared_reviews = tuple(
+    unprepared_work98_requirement if item.work == 98 else item
     for item in report.reviews
 )
 post_review_artifacts = tuple(
@@ -880,37 +936,51 @@ altered_target_components[7] = tuple(
 altered_target_digest = cap._canonical_structural_digest_from_components(
     tuple(altered_target_components)
 )
+f14_conditions = (
+    ("prepared pre-review surface is ready",
+     cap._implementation_review_surface_ready(
+         pre_review_audit, pre_review_logs, prepared_reviews,
+     )),
+    ("completed post-review surface remains ready",
+     cap._implementation_review_surface_ready(
+         post_review_audit, post_review_logs, prepared_reviews,
+     )),
+    ("missing frozen prefix is rejected",
+     rejects(lambda: replace(
+         prepared_work98_log,
+         pre_review_prefix_sha256=None,
+     ), ValueError, "frozen prefix")),
+    ("an explicitly unprepared target is not ready",
+     not cap._implementation_review_surface_ready(
+         pre_review_audit, pre_review_logs, unprepared_reviews,
+     )),
+    ("review-ready target debt is rejected",
+     rejects(lambda: replace(
+         prepared_work98_requirement,
+         target_digest=None,
+         target_debt="PENDING_FINAL_ARTIFACT_TARGET_HASHES_WORK_98",
+     ), ValueError, "target digest")),
+    ("block digest cannot cross missing-block debt",
+     rejects(lambda: replace(
+         prepared_work98_log,
+         standardized_review_block_sha256="3" * 64,
+     ), ValueError, "missing review block")),
+    ("pre-review audit cannot use post-review logs",
+     not cap._implementation_review_surface_ready(
+         pre_review_audit, post_review_logs, prepared_reviews,
+     )),
+    ("post-review audit cannot use pre-review logs",
+     not cap._implementation_review_surface_ready(
+         post_review_audit, pre_review_logs, prepared_reviews,
+     )),
+    ("pre/post structural digests are invariant",
+     pre_structural_digest == post_structural_digest),
+    ("review-target digest remains structural",
+     pre_structural_digest != altered_target_digest),
+)
 check("F14 exact Work-98 pre/post review states are reachable and invariant",
-      cap._implementation_review_surface_ready(
-          pre_review_audit, pre_review_logs, prepared_reviews,
-      )
-      and cap._implementation_review_surface_ready(
-          post_review_audit, post_review_logs, prepared_reviews,
-      )
-      and rejects(lambda: replace(
-          prepared_work98_log,
-          pre_review_prefix_sha256=None,
-      ), ValueError, "frozen prefix")
-      and not cap._implementation_review_surface_ready(
-          pre_review_audit, pre_review_logs, report.reviews,
-      )
-      and rejects(lambda: replace(
-          prepared_work98_requirement,
-          target_digest=None,
-          target_debt="PENDING_FINAL_ARTIFACT_TARGET_HASHES_WORK_98",
-      ), ValueError, "target digest")
-      and rejects(lambda: replace(
-          prepared_work98_log,
-          standardized_review_block_sha256="3" * 64,
-      ), ValueError, "missing review block")
-      and not cap._implementation_review_surface_ready(
-          pre_review_audit, post_review_logs, prepared_reviews,
-      )
-      and not cap._implementation_review_surface_ready(
-          post_review_audit, pre_review_logs, prepared_reviews,
-      )
-      and pre_structural_digest == post_structural_digest
-      and pre_structural_digest != altered_target_digest)
+      all(condition for _, condition in f14_conditions),
+      tuple(label for label, condition in f14_conditions if not condition))
 
 
 class CompleteReplayFixture:

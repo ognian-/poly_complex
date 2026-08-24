@@ -2,7 +2,8 @@
 
 Date opened: 2026-08-15
 
-Status: Works 79--97 complete and independently reviewed; Work 98 is planned.
+Status: Works 79--97 are frozen; Work 98 uses the exact pending-review or
+signed-final transition selected by its machine row and ledger marker.
 
 This is the cumulative live human parity surface after Detour 1.  The exact
 70-record Audit-3 snapshot remains in `audit-3-coverage.md`, and the exact
@@ -141,7 +142,7 @@ prefix without a status, disposition, wording, or order change.
 | `rewrite.higher-linearization` | `computed` | `computed` | exact occurrence-defect chain maps and honest finite-pointed-label functor |
 | `geometry.detector-sieve` | `computed` | `computed` | fifteen-unit typed detector/rescue campaign with one new central detector shadow and no child promotion |
 | `category.geometric-uapoly` | `refuted` | `counterexample` | exact `K0`/`G(empty)` noninjectivity for the frozen `M_total` quotient on the Work-79 certified class |
-| `audit4.capstone` | `open` | `planned` | exact-branch Audit-4 capstone and clean-cache attestation |
+| `audit4.capstone` | `computed` | `computed` | complete exact-branch Audit-4 parity, theory integration, clean-cache replay, and independent attestation |
 
 ## Work 79 ledger and trust gate
 
@@ -324,7 +325,7 @@ its narrower Audit-4 row.
 | 95 | `exp110` | higher linearization and honest `FI_*` maps | complete and independently reviewed: 87/87 |
 | 96 | `exp111` | all fifteen detector/rescue research units | complete and independently reviewed: 101/101 pre-promotion and 101/101 post-promotion |
 | 97 | `exp112` | Work-88-dependent geometric UAPoly disposition | complete and independently reviewed: 89/89 pre-promotion and 89/89 post-promotion |
-| 98 | `exp113` | exact parity, theory synthesis, and clean-cache capstone | planned |
+| 98 | `exp113` | exact parity, theory synthesis, and clean-cache capstone | two-state gate: exact replay and signoff are recorded by the canonical Work-98 state |
 
 Works 81, 85, 88, 94, and 98 are the mandatory enhanced independent-review
 gates.  Every other Work still requires an independent read-only attack and
@@ -1273,4 +1274,31 @@ unrestricted-connectivity theorem.
   transcript SHA-256 is
   `e9eaede986946149e8165eaa7632569278c685ca5c1a62078197cdd2fc899ef9`.
   The post-promotion gate recompiled that same promoted root successfully.
-  Work 98 remains the next planned capstone scope.
+  Work 98 is the two-state Audit-4 capstone scope.
+
+## Work 98 two-state capstone contract
+
+- Work 98 is integration and attestation only.  It cannot strengthen any
+  theorem, counterexample, conditional, computed, presentation-only, or open
+  child result from Works 79--97.
+- The exact inventory contains 20 stages, 85 artifact paths, 27 stable-ID
+  actions, 14 section-local theory contracts, 17 historical replay gates,
+  and 19 Audit-4 child replay gates.  The cumulative machine/human surface
+  remains 103 rows with the 70-record Audit-3 and 81-record Detour-1 prefixes
+  byte- and order-protected.
+- The Work-96 detector accounting is frozen at aggregate digest
+  `3a58db19418e9eb08587be492eebe5704ad432eed0d61d13c272f9c23ae2b454`:
+  disposition histogram `2/5/1/1/3/3`, seven typed diagnostic maps, sole
+  successful central detector `matroid-2`, and empty theorem/ledger
+  promotions, prior-verdict updates, and `(GK)` discharges.
+- `theory-1.md` is frozen at SHA-256
+  `87573fa697987250ffe7065641a933a3baaee4960264a1dd927f3c77539fc612`
+  and checked only inside the fourteen exact numbered sections.  The broad
+  unrestricted-connectivity row and all six Work-94 coherence/FDT properties
+  remain open.
+- Before signoff the live ledger remains marker 97 with the literal planned
+  `audit4.capstone` row.  After signoff the permitted repository transition
+  changes only that marker, that ledger payload/artifact row, and the matching
+  machine-parity row below.  The canonical replay certificate, review block,
+  reviewer identity, and attestation live in the normalized Work-98-owned
+  artifacts rather than in mutable coverage prose.

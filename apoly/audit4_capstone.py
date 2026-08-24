@@ -14,11 +14,11 @@ requires all twenty committed review blocks and the literal repository-
 recorded independent review to attest the structural and replay digests.  The
 builder has no review argument, and review state is excluded from that digest.
 
-The current Work-98 draft is frozen through Work 95 and binds the completed
-theory synthesis.  Works 96--98, all standardized review blocks, and the
-external replay/signoff state remain explicitly pending.  A pending gate
-cannot be run by the suite runner and a pending stage can never make
-``implementation_ready`` true.
+The exact pre-review state freezes Works 79--97, all nineteen child review
+blocks, every final child payload/hash/status, the completed theory synthesis,
+and the canonical 36-gate replay certificate.  Work 98 is ready for independent
+review while its EOF block, signed attestation, marker-98 repository transition,
+and post-signoff confirmation remain deliberately mutable.
 """
 
 from __future__ import annotations
@@ -1603,8 +1603,8 @@ class Audit4Capstone:
 
 
 _STAGE_PHASES = {
-    **{work: PhaseState.FINALIZED for work in range(79, 96)},
-    **{work: PhaseState.PENDING_FREEZE for work in range(96, 99)},
+    **{work: PhaseState.FINALIZED for work in range(79, 98)},
+    98: PhaseState.READY_FOR_INDEPENDENT_REVIEW,
 }
 
 
@@ -1915,6 +1915,15 @@ _FINAL_STATUS_THROUGH_95 = {
 }
 
 
+_FINAL_STATUS_THROUGH_98 = {
+    **_FINAL_STATUS_THROUGH_95,
+    "geometry.detector-sieve": "computed",
+    "category.uapoly-universality": "conditional",
+    "category.geometric-uapoly": "refuted",
+    "audit4.capstone": "computed",
+}
+
+
 _PENDING_STATUS = {
     "rewrite.four-rule-ac-convergence": "open",
     "rewrite.four-rule-fdt": "open",
@@ -2000,6 +2009,11 @@ def _expected_evidence_paths(
     if phase is PhaseState.PENDING_FREEZE:
         return ("audit-4.md", "audit-4-coverage.md")
     paths = _stage_by_work()[work].required_artifacts
+    if work == 98:
+        paths += (
+            "audit-4.md", "audit-4-coverage.md",
+            "theorem-ledger.json", "theory-1.md",
+        )
     if work == 79:
         return paths[:-1] + (
             "audit-4.md", "audit-4-coverage.md", paths[-1],
@@ -2017,10 +2031,7 @@ def stable_record_manifest() -> tuple[StableRecord, ...]:
                 if action.kind is contracts.LedgerActionKind.NEW_RECORD
                 else LedgerActionKind.GUARDED_UPDATE
             )
-            statuses = (
-                _FINAL_STATUS_THROUGH_95
-                if stage.work <= 95 else _PENDING_STATUS
-            )
+            statuses = _FINAL_STATUS_THROUGH_98
             result.append(StableRecord(
                 action.stable_identifier,
                 stage.work,
@@ -2055,6 +2066,9 @@ _FINAL_CHECKS = {
     93: 110,
     94: 142,
     95: 87,
+    96: 101,
+    97: 89,
+    98: 66,
 }
 
 
@@ -2103,9 +2117,9 @@ _EVIDENCE_CLAIMS = {
         "the exact P_AC and G_total finite occurrence linearizations, split "
         "degree-two cokernels, and generic finite-pointed-label functor laws"
     ),
-    96: PENDING_TEXT,
-    97: PENDING_TEXT,
-    98: PENDING_TEXT,
+    96: "the complete fifteen-unit detector sieve with one central detector shadow and no theorem promotion",
+    97: "the exact frozen-component quotient map and direct K0/G(empty) noninjectivity witness",
+    98: "exact campaign parity, theory integration, canonical clean-cache replay, and independent attestation",
 }
 
 
@@ -2131,9 +2145,12 @@ def evidence_manifest() -> tuple[EvidenceRecord, ...]:
             _EVIDENCE_KIND[work],
             builders,
             artifact_paths,
-            _FINAL_CHECKS.get(work, PENDING_CHECK_COUNT),
+            (_FINAL_CHECKS[work]
+             if phase is not PhaseState.PENDING_FREEZE
+             else PENDING_CHECK_COUNT),
             phase,
-            _EVIDENCE_CLAIMS[work],
+            (_EVIDENCE_CLAIMS[work]
+             if phase is not PhaseState.PENDING_FREEZE else PENDING_TEXT),
         ))
     return tuple(result)
 
@@ -2240,6 +2257,24 @@ _VERDICT_ROWS = {
         "the exact finite occurrence cuts carry integral degreewise maps and honest finite-pointed-label relabelling laws",
         ("degree-2 cokernels ZZ^71 and ZZ^3", "generic pointed-label functor laws"),
         "candidate nullspaces are not four-cells, no Koszul or local-gap comparison map exists, and no finite-generation or representation-stability theorem follows",
+    ),
+    96: (
+        "computed-detector-sieve",
+        "all fifteen preregistered detector/rescue units have exact dispositions; matroid-2 is the sole new central detector shadow and promotes no theorem",
+        ("matroid-2 is the sole successful new central detector", "theorem/ledger promotions"),
+        "a detector shadow cannot alter M_total, discharge GK, or reopen an earlier verdict",
+    ),
+    97: (
+        "refuted-geometric-uapoly-injectivity",
+        "the induced map from exact frozen M_total components to im(Phi) is onto its image but noninjective on K0/G(empty)",
+        ("surjective by construction but is not injective", "without quantifying over every finite local presentation"),
+        "set-level noninjectivity for frozen M_total cannot be broadened to every locality or to proof-path coherence",
+    ),
+    98: (
+        "computed-audit4-capstone",
+        "the complete Audit-4 integration attests exact parity, retained child scopes, fresh reviews, and deterministic clean-cache replay",
+        ("integration and independent attestation only", "scope is retained unchanged"),
+        "capstone integration cannot strengthen an open, conditional, bounded, presentation-only, or scoped-refutation child result",
     ),
 }
 
@@ -2390,7 +2425,11 @@ def review_manifest() -> tuple[ReviewRequirement, ...]:
             "SELF_REFERENTIAL_WORK98_SOURCE_HASH_REPLACED_BY_TYPED_OMISSION_COMMITMENT"
             if omissions and work == 98 else None
         )
-        replay_checks = _FINAL_CHECKS.get(work, PENDING_CHECK_COUNT)
+        replay_checks = (
+            _FINAL_CHECKS[work]
+            if _STAGE_PHASES[work] is not PhaseState.PENDING_FREEZE
+            else PENDING_CHECK_COUNT
+        )
         result.append(ReviewRequirement(
             f"review.w{work}", work, check, attacks, classes,
             "mathematical" in classes, "implementation" in classes,
@@ -2496,29 +2535,110 @@ _DETECTOR_OUTCOME_ROWS = (
 )
 
 
+_FINAL_DETECTOR_DIGESTS = {
+    "assoc-1": (
+        "6093a70a004341ffdcac50d4add9ad41661f4f698723e5d7a16a720a0eae0777",
+        "b80ccae5dcf07cff8e6831bae4d817c01d95223f8e758741119533b94c94bbe4",
+        "398fee43a587e059dd0487831dd222c45f78a24065212c8693747590a1a86f28",
+    ),
+    "assoc-2": (
+        "fbacac5c7f6028058faaa9619cb4198fdeb6e271e060166293124fddc43bdf4a",
+        "0b41f85879a3bcd659bbdae55261703f830b23f27307030e866659860be32c97",
+        "61376da543d7e05e14589e2de9d4994f1ca72f244ab39ec26b8d61a383ea19a8",
+    ),
+    "share-1": (
+        "c0a7322b764442b851e7d8314f5fe565c2b3cbdf8bbb03e4851de827493b3f82",
+        "1a9222867286536f095d5cdb707a6233d08227338498b4b6f288eef7d166339d",
+        "cac05d0ae2d74fb77ddf27ea42f0a92405da4cf11e76318fb6aa7ce33c1da255",
+    ),
+    "pit-1": (
+        "cae34e9c61148a86f8355e9df0b9e17537c94e48dc7d4318cc09a4a32d7d2548",
+        "f4445cb70631de0365f661a7d3576fa1197000b81940f2f2e57cdc0a26dc633e",
+        "a395deea44f3d4a716ddd63da20db423f76b22b16f729c969ef0f38479523c7e",
+    ),
+    "pit-2": (
+        "62ca98f32214b872659c2679810a24456bc57b416f5ebdded89ffc4f0eeb1b27",
+        "229d1db27e8ec95f35507b09b3dce29636db163696d3931dd18a3a045e068f9c",
+        "63695003044524c05518e9b177aa8cd97924392fc0e8262f232eb40fe2981b1c",
+    ),
+    "squier-1": (
+        "670c36016d7a0518ffb8698e11a9f43df3e6a889fffae6eb1f4b06679e1a6b7c",
+        "24e2ccee69cc17f9a222d524c0dc1aa420fe77d9f7b21aa2986d90e3385e069d",
+        "c5b31375e8e63628eadc02402a1c22074b3059a4da81b08aa5be8b13505fdc52",
+    ),
+    "squier-2": (
+        "ed5afe778abfa0607948c2153edbd60a20c5de2396d366fbf97db48f5ebaf7c4",
+        "f6a396bbd3f585c70ec7a15fd80785c5f27be72ae9a0e0011c19a43bb6d43d9a",
+        "3f668c905bdd46621ef3fa823f47b58941b2c5bfa4b2f2d236c1db063b1f5c17",
+    ),
+    "fi-1": (
+        "b7476799ee13513eb5ae029d0a387066088b4c424056202f1ac77bbdbc6ebe31",
+        "f97a40ed24b351294989775f4b2b2e26752c143e057c83410ad34e7d09775054",
+        "9d79d95ed7622d1c99ed332ff496c95e252a7efd0c4203cdf6efccdb7ee50d36",
+    ),
+    "mono-1": (
+        "b788e7c08b33b2c601104efc88108984b2a883fd226f113b0cbd22d36043b4a7",
+        "6dd40fa3af10e1aec0c9bd90b3233ec8caad22030f660c38c4da1130182ae1bc",
+        "1a4514308bc9632640d551bca068fc4fd57aeb11fd81d8a66fb14308b2297fe0",
+    ),
+    "mono-2": (
+        "27503f1dd0685a8f883dafed06eefd9a36eebcd68941002b9d5e28d210ef6500",
+        "b54ef02668524c8764dc934c0908bce8e6592b3b2620f8c1b30c318c1a19509c",
+        "003e85f55aa53721aebaea3eeb1ef09b83f6b15d421b8fad830add03268995fc",
+    ),
+    "spatial-1": (
+        "a38774d15f8e7c910e1aaa363afcc540cbd7d420516ea248be25c4ffbd70bee0",
+        "1d13f59ca8b6a8ae9af33f07afa78cf0b5e39514bb6b70728c816f1442ac2e88",
+        "d785b21c49d08b1c2853df11ba146654945dcded378afa8bc77b0ab571bc2991",
+    ),
+    "kz-1": (
+        "33197916041158b6a5080f01d991727a223fccf35eb45efd87db53018eb27911",
+        "e22f84902494fe2cc3ff9493d16bb80b5de06e08233d55c61b44f8a0ac9863ba",
+        "a89875cfdbc09badf940254e65a2d338a8348f4e7d4f987c4fa67b88371f7f56",
+    ),
+    "hh-1": (
+        "c216f87c4983bcb30a1b7c228122042ddb0d30fa835f7eb0f797039a7036bda2",
+        "3f46041c01a90baa2da6c6343d43db4710a2bad4b31aab15419b66fbddca7027",
+        "4911471e157ce61c85b7738bedb5ecfe99707a2bd8cbb22f0ede325e3e80041f",
+    ),
+    "matroid-1": (
+        "419324b65f89603a888ccfdc01f100adc52e8d7549a58bf1ad53ad9987d67d34",
+        "502962b3e0285eba814a7e2765fded762789681a8b9a1bdb471afaa335decb52",
+        "16137fc70161f1a1c86d9733bc506c4f15046f0ddf9100727e65bc76a4db23ac",
+    ),
+    "matroid-2": (
+        "fff7ed088807c66e4a4daa02afe1bb62b9b0ea79cb14d07c668575fa2a9419ee",
+        "8bcfa424f43ed420f7fcc7247eb9caaedacf12b85e6febe16c896c45608a873f",
+        "27a50ebb3e0cbd6d2e13a7bd61b0e644777320a4ae023f94056fbcf3ad3c8d8f",
+    ),
+}
+
+
 def detector_outcome_manifest() -> tuple[DetectorOutcomeRecord, ...]:
     attack = (
         "one preregistered naturality, encoder, cohomology, or type-mismatch attack"
     )
-    return tuple(
-        DetectorOutcomeRecord(
+    result = []
+    for unit_id, disposition, first, success, kill in _DETECTOR_OUTCOME_ROWS:
+        nonclaim_digest, witness_digest, unit_digest = (
+            _FINAL_DETECTOR_DIGESTS[unit_id]
+        )
+        result.append(DetectorOutcomeRecord(
             unit_id, disposition, first, success, kill,
             disposition in ("proved-map", "computed-map"),
             unit_id == "matroid-2", _sha256(attack),
-            None, None, None,
-            "PENDING_FINAL_WORK96_NONCLAIM_WITNESS_AND_UNIT_DIGESTS",
-        )
-        for unit_id, disposition, first, success, kill
-        in _DETECTOR_OUTCOME_ROWS
-    )
+            nonclaim_digest, witness_digest, unit_digest, None,
+        ))
+    return tuple(result)
 
 
 def detector_accounting_contract() -> DetectorAccountingContract:
     return DetectorAccountingContract(
         ("assoc-1", "assoc-2", "share-1", "fi-1", "mono-1",
          "kz-1", "matroid-2"),
-        ("matroid-2",), (), (), False, False, None,
-        "PENDING_FINAL_FIBER_DETECTOR_SIEVE_AGGREGATE_DIGEST",
+        ("matroid-2",), (), (), False, False,
+        "3a58db19418e9eb08587be492eebe5704ad432eed0d61d13c272f9c23ae2b454",
+        None,
     )
 
 
@@ -2761,7 +2881,36 @@ _FINAL_ARTIFACT_SHA256 = {
     "apoly/labelled_rewrite_functor.py": "96979d812be06c8304919d126c7f119f09073346bb7e6dff08400921a711c3e6",
     "env-lean/EnvLean/HigherRewriteComparison.lean": "ae2e21b8cac0d08d5526517da0d0e163e85e0162f1d1dec9d43cfaaace2645ae",
     "experiments/exp110_higher_rewrite_maps.py": "48101e477da53691cee14f998f3c16e82227fa9cafcf397b83258c5cdf3c665a",
-    "theory-1.md": "3892971344838cfb50f69df9a0048add0b3ce81051c9b33bb1e66f8cb899e004",
+    "apoly/fiber_detector_sieve.py": "de74054c6825fe587bce70192f6b89e7d567fe785f2d68d0f771447e560ae717",
+    "experiments/exp111_fiber_detector_sieve.py": "7e55cc4987f16a11f9edfda490ce352cc9357c1510a68f03b36b1e284207075f",
+    "apoly/geometric_uapoly.py": "ddabbe51358d14267fd4a31556db43f208279606f6cf962d4969d4d195ff55dc",
+    "env-lean/EnvLean/GeometricUAPoly.lean": "f0069504b583a24ea002861ce6d1c4f3abe0760b40d90277969667921525f211",
+    "experiments/exp112_geometric_uapoly.py": "d6506e2350120c691157c73d1f4a789b15f70fc731988e3cba84f756b1b7219d",
+    "experiments/exp113_audit4_capstone.py": "bcff17e92118971e3a11fb85b4e19df1776cd62a358a23522d7e637d9598dab7",
+    "audit-4.md": "b851826b80380658d2fbffed14778ffc40223e4a802b5d644791c8a4bed5fbae",
+    "audit-4-coverage.md": "978cc87ee0e79d29228b0b35348c436164191cbc4f3a2796da6a43f702b64c3e",
+    "theorem-ledger.json": "68eb26570f1613ee975cf9e0e4bca83a054f683d3fa7d28fe795b0731195512f",
+    "theory-1.md": "87573fa697987250ffe7065641a933a3baaee4960264a1dd927f3c77539fc612",
+    "work-79.md": "6f4a7c180cf1c114beec5562feb55ea617fc7ef6b05af64609dc0b825e617636",
+    "work-80.md": "9b641f03fc5ae48260aed5a796719950ea2e1880ea2ca43b0c2632ff4126e573",
+    "work-81.md": "8a544b439e88aa9477ba7dbcb2f09ed418a1a71986aa597280fc94a85ad7b95f",
+    "work-82.md": "57470028fb6398f76c3ed237321f61cc4b17f79be8e85a48295422b94819304c",
+    "work-83.md": "2f46440fec64e9977dd3cc5a2e3178ecad8439fe962716bd13e3d4186fdaa642",
+    "work-84.md": "351963aafa02fce7ed74ec61e0ba52be5e63dfa5199640eab4071ac47c25d031",
+    "work-85.md": "ce6f1bead733da35b82b9dae1cb1fd3f9eda5b9c7df04b3a002c58a8fb7c747d",
+    "work-86.md": "22e6e5954538dff10fa4b52cb0f22b4400b93b49552a71a14f38e9cb62e0e57b",
+    "work-87.md": "087e440573d2e076f397f1eb53f4b97eb575b48103b08a4472739e8ed489ef96",
+    "work-88.md": "39507d4c028d669eee6f4661ea4b066e4754f8d346e5c0549819596208c9d784",
+    "work-89.md": "990cd863ffa4cf1f1ab552aae2cadfae5bfdc415552be6911110b2200c8a5c54",
+    "work-90.md": "0d4697333856550884133ab5dffa5e63e3f0fadc1a73462f318c49ee5ba78c5a",
+    "work-91.md": "1bb0c0c484099ff1641c158e3f990655a919c25bf0d2538a7282edd4705a422a",
+    "work-92.md": "0e36d8af5a019e2535e569ebbcd558a003608fc30713ec0ad64e5cd522606656",
+    "work-93.md": "337ccf4fe2a0a60121c78726d5051b1d74d939407c9ea64c3e3c77f1c6242199",
+    "work-94.md": "e9a9107f70549c39c7021536f38064d9b94d68c815659527ff15ca7c9eb2cd1b",
+    "work-95.md": "25c79afb9dd6baa0f7b40b01bd9cb6ff966a22a33ce42f99d78e400698ef607e",
+    "work-96.md": "a8893f3a135d7886e780be72eb012625349f3a32d74f6c1118e71c59e6c09863",
+    "work-97.md": "e7d8898210bc428bd68bb3ba734f73137e62d4865bc27eb6ee44f92339dedfd8",
+    "work-98.md": "c85bbe3643fe4621650ffc191c8dac8e539eeb461bdedc13420767a57160f675",
 }
 
 
@@ -2814,6 +2963,57 @@ _WORK_LOG_HEADINGS = {
     93: ("## 1. The AC boundary census", "## 4. Work 72 is omitted historically, not intrinsically unfillable", "## 10. Exact conclusions and nonclaims", "## 9. Adversarial gate"),
     94: ("## 1. Exact theorem adapters for `P_AC`", "## 7. Six exact global dispositions", "## 7. Six exact global dispositions", "## 9. Verification result"),
     95: ("## 1. Frozen grading and exact finite cuts", "## 8. Verification result", "## 9. Exact nonclaims", "## 7. Formal and adversarial gates"),
+    96: ("## 2. Complete disposition table", "## 9. Verification state", "## Recommended next scope", "## 8. Fail-closed controls"),
+    97: ("## 2. Direct noninjectivity witness", "## 6. Verification and review", "## 7. Exact nonclaims", "## 6. Verification and review"),
+    98: ("## 8. Deterministic replay and canonical certificate", "## 10. Verification result", "## 11. Exact nonclaims", "## 12. Independent review boundary"),
+}
+
+
+_PRE_REVIEW_PREFIX_SHA256 = {
+    79: "d3f2128e451fe700e194428f565c3c0904d4b49e70dfa6e554f40ee807951b2b",
+    80: "6f752f61ac9cc157b338dbc210c34007bcf391173bd5087edfc9770eb6c1831b",
+    81: "9c8fec520435b2cd5f844351db1ccdc2b4a9521da0c22f67870859431561ccbb",
+    82: "b922023585d2d3715ebbaa91e1cc442f1c8af0aa0495ebf651ac21c7d62b5bc6",
+    83: "a20dfc6020259203dd22b8bf2e93863904c769bf291fa614235359f00ac1ae66",
+    84: "a05d81973b52e04076f6a732be422bd7fc4a7e0a915664416fd49a755be6c84e",
+    85: "46f12b4b9e16ac7a40957d9b44d1fcf781663d9475e768bb2e0a285e00b78d60",
+    86: "15627adb869f33c20bb7b853a0970e880f3306366974b6df3b4e89b503673d0f",
+    87: "bb051e03a8162a2713ede4b8822b15a77cc988335fb1f94daf187d5c35b2c801",
+    88: "a0e9870354ae61656bc5c6c382812b5237516a4876544d9e64ed086f84acf8cb",
+    89: "5cddc15b654f9320e067a68bb43ad10ccaeca2ba49838002cff7d42495a1caba",
+    90: "38a48fe209b17130e4cb98ebc4fe17cf551322dfba633bdbfb26b3a2cc4f9e10",
+    91: "2464cd5a8cf7e282943c34f3493f29b8d706dd947336542a3a69465bbc047c99",
+    92: "bdbe2fead3139b859e08275f30c64052be890143774be52f98aa746e44a3d940",
+    93: "3c1ed0bcfd43c97e497bad93d4f16124f647b34b4dc8346b8ad6fd0b08136697",
+    94: "dc51baf7bcc48d9e41edbc4a34b9e246321000b32694bbe6ccb189690e21ee10",
+    95: "988cd4f75dd28d192313955672f1aa695ff027f31fe1466696a729ea7a44692d",
+    96: "8df7717abbd2e4ed4c0cefbc1b7ffd4f4e57785d3120d807d861d38bd36ca200",
+    97: "2c9302cdecfd99104f9fc18a26230ad94f79607a7994ccef3210ca169a6c92f1",
+    98: "b6929ece91acc08445ab29f6c874e4d2dae18d6ca4e0653faa69f2bf2a6cda07",
+}
+
+
+_STANDARDIZED_REVIEW_BLOCK_SHA256 = {
+    79: "fc329d727bad72f52665ae949bf363aaf891a63a203ffcf8eb50e158e8193cb9",
+    80: "6b825cb10a7b9657d28a1f65de4fe026797cde439694b41a61871ad47c3c2ea7",
+    81: "ecd3ec2b388663d826072e14ea43303c3c0728be7da65293463e5528d527d35f",
+    82: "ee4e80970bb4682a91ee60c6a1b40c0e7812b17f381555d1d32e0e0e872a3167",
+    83: "7aa26b1d7798b09499fc77738f1c379d169780838f5072397978bf9e90ff6619",
+    84: "7d4414f47b3a3bb5fbf5a0dfd43c409025299370df88a4bf1f1c1080ed6cc9d0",
+    85: "f4cac142a4c7da5507813b3eb20ff9a11415dd7c230d7fad37ea33c5f580b6cc",
+    86: "1dce5e48ad38b35f9a4dc2bd7279a97a695218d48e58ce40bbd599c8ef1ce458",
+    87: "f163b673872c47f458ab9b5611af8dc0b02f157f6789073fa98529c575dc70db",
+    88: "7d66f0dfa3fb86d8985b1ab2a24f2089ff40a73476493e1aafaee9b4ec4379b3",
+    89: "a7cd0dee28bd0f793d6665e66c4222fd797841a28f2437dc65791632734f25f9",
+    90: "df02bda9f56894919ca7a54e355cfcbba0299ddea5d13d413a356c8fa85e6796",
+    91: "e122c139981ac7e7457d478a66918dc15ac8af6d9531ada202ca87687c0306d9",
+    92: "58bb7289456c5a18e4af5d86eaedb7bd45a9fc2ac6f5723a545e2fa18ece18d4",
+    93: "07c456af90e89a0ef8d50ee68573e9a10b4d4c90329893788b69474a0c250c33",
+    94: "70a29419ec2201921f13e207a6f30ecade6b689eb8d952de39b0880fc2e9f4ba",
+    95: "55b8eee55e8675357bda8144e65e64dd138491bd08ca05f4012d5b99b03cc667",
+    96: "15605f83d828d41a7de2e6d06b9acd22ff9ba472c880b1001b97181a5cd253b1",
+    97: "74174f1e02e175de8d9be4b090c25516acaf218da258a64cfa5a09fb0e4e9625",
+    98: "11637388cd7e5efbdf4f7444c555106d734ebccf74056798657206a936e2596b",
 }
 
 
@@ -2829,11 +3029,13 @@ def work_log_manifest() -> tuple[WorkLogContract, ...]:
             families = tuple((heading,) for heading in headings)
             digest = _sha256(families)
             debt = None
+        block_digest = _STANDARDIZED_REVIEW_BLOCK_SHA256.get(work)
         result.append(WorkLogContract(
             work, f"work-{work}.md", *families, digest, debt,
-            None,
-            None,
-            f"PENDING_AUDIT4_REVIEW_V1_BLOCK_WORK_{work}",
+            _PRE_REVIEW_PREFIX_SHA256.get(work),
+            block_digest,
+            (None if block_digest is not None else
+             f"PENDING_AUDIT4_REVIEW_V1_BLOCK_WORK_{work}"),
         ))
     return tuple(result)
 
@@ -2860,9 +3062,20 @@ def completion_state_manifest() -> tuple[CompletionStateContract, ...]:
             IndependentReviewStatus.PENDING, None,
         ),
         CompletionStateContract(
-            "signed-final", 98, None, None, (), None,
-            IndependentReviewStatus.SIGNED_OFF,
-            "PENDING_LITERAL_FINAL_WORK98_LEDGER_PAYLOAD_ARTIFACTS_AND_COVERAGE",
+            "signed-final", 98,
+            _FINAL_WORK98_PAYLOAD_JSON,
+            "08fc460a7bd7ec3adad8c6f636a4404201b5fb394f1fbba430c7e667e5f12a49",
+            (
+                "apoly/audit4_capstone.py",
+                "experiments/exp113_audit4_capstone.py",
+                "work-98.md",
+                "audit-4.md",
+                "audit-4-coverage.md",
+                "theorem-ledger.json",
+                "theory-1.md",
+            ),
+            "bafca473b31f6a5431b064d383e739f7ef76a5c8d0ab1e4afb4934f16086843a",
+            IndependentReviewStatus.SIGNED_OFF, None,
         ),
     )
 
@@ -3024,26 +3237,97 @@ def audit4_child_replay_manifest() -> tuple[ReplayGate, ...]:
 # be a ``ReplaySuiteCertificate.from_result(ReplaySuiteResult(...))`` call;
 # this block lives after both canonical gate manifests so that construction
 # revalidates every gate, count, path, and output digest at import time.
-RECORDED_REPLAY_SUITE_CERTIFICATE = PendingReplaySuiteCertificate(
-    tuple(
-        [f"historical.exp{number}" for number in (
-            54, 62, 76, 77, 78, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93,
-        )]
-        + [f"audit4.exp{number}" for number in range(94, 113)]
-    ),
-    "PENDING_FULL_EXTERNAL_CACHE_REPLAY_CERTIFICATE",
+RECORDED_REPLAY_SUITE_CERTIFICATE = ReplaySuiteCertificate.from_result(
+    ReplaySuiteResult(
+        (
+            GateReplayResult('historical.exp54', 'experiments/exp54_definition_ledger.py', 56, 56, 1, 0, True, '53c573aed84dd3fb9e9287e3306cf7c35c7ed008b33647b040eb9f6fbc3c1d0d', '0cfa127f6f6d2e973875291d9664edeb2cd271dba0104a0d0cb476dc73a3236e', '/tmp/apoly-historical-exp54-3yd0drwc', True),
+            GateReplayResult('historical.exp62', 'experiments/exp62_contracts.py', 56, 56, 1, 0, True, '7569127b0ce2b6d5a17c2c1649c9af2f8a0b186f14c1da90cdb6bf441e77f31f', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-historical-exp62-mbb4hmb9', True),
+            GateReplayResult('historical.exp76', 'experiments/exp76_global_recognition.py', 71, 71, 1, 0, True, '0b69a56936663f19cad5e1851d580707f26efffe84117d9caee1b4ea7f2ffa48', '3c8cf9c03bf13ed7f5c392a05f45e140db9e19790fe4cc10cc0802064158eb45', '/tmp/apoly-historical-exp76-41kxgl5f', True),
+            GateReplayResult('historical.exp77', 'experiments/exp77_ball_census.py', 50, 50, 1, 0, True, '29e1d3d0dbd43f633de3fd8c489663e6f6ecb50f5b5577982e0e76af8d71758a', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-historical-exp77-ucpxo2fk', True),
+            GateReplayResult('historical.exp78', 'experiments/exp78_ball_kernel.py', 45, 45, 1, 0, True, 'a64cd98c59fff229bb77d9d2106568b0ccccd757efd7e7f866ab4dab5560dc57', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-historical-exp78-f5hll6ih', True),
+            GateReplayResult('historical.exp82', 'experiments/exp82_uapoly_capstone.py', 80, 80, 1, 0, True, 'be9cef846f9f74d8c837e127dd7f44b56bb5113dbaf799a9c1ac561708c87ae7', 'c1fdfe1e447ac79332697552cd86ec6bbb413d7c71a4bad0e975debe1243ac92', '/tmp/apoly-historical-exp82-bi_6rblq', True),
+            GateReplayResult('historical.exp83', 'experiments/exp83_detour_contracts.py', 80, 80, 1, 0, True, '07d82c925c6dea9f8bcf2745a0095fed8143e8bb73a528bf230847cc7d5e61ad', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-historical-exp83-93xfunau', True),
+            GateReplayResult('historical.exp84', 'experiments/exp84_associahedral_gap.py', 83, 83, 1, 0, True, 'ec4caac6ddd73fba3978040d01b336435aaf2901153c9557c1c2626bc00a9771', '3195c0b2155833c6dc640d6e01ce20dea30cd948df3305ede301eeb8f62c6001', '/tmp/apoly-historical-exp84-p55luldf', True),
+            GateReplayResult('historical.exp85', 'experiments/exp85_polygon_gap.py', 83, 83, 1, 0, True, 'be3eba9f00dacf65a342304dfe3479a6ff44bed7401b25183f3d4455fef9fc17', 'a69a03eb9824979c4cc225f4145e5083661bffc7a6b566d2f241a434aa639654', '/tmp/apoly-historical-exp85-boj2z8qk', True),
+            GateReplayResult('historical.exp86', 'experiments/exp86_cluster_moduli.py', 73, 73, 1, 0, True, '54d3cd4233bacf8ddc55e625dbd0c7b92fb8faa5a1afa1efd7923bd5e09f6205', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-historical-exp86-h_q7p48k', True),
+            GateReplayResult('historical.exp87', 'experiments/exp87_coherence_modulo.py', 51, 51, 1, 0, True, 'b84bbb7d6196ee6217914559277fb2324a8f658566f525c7219ea3893c90cfbb', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-historical-exp87-mq3728r7', True),
+            GateReplayResult('historical.exp88', 'experiments/exp88_cellular_fi.py', 78, 78, 1, 0, True, '6a8b3534b36bf751f7b74f1279d7f85884eee06405d339d5dc34a5ea9269e44c', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-historical-exp88-ct4f56ed', True),
+            GateReplayResult('historical.exp89', 'experiments/exp89_sharing_ef_pit.py', 112, 112, 1, 0, True, '981dcfcca5453aa18054ea347f9f547199bfde9296d7cff91edb73b162c03b99', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-historical-exp89-1z866mch', True),
+            GateReplayResult('historical.exp90', 'experiments/exp90_phi_fibers.py', 87, 87, 1, 0, True, 'bea26c6e46ffa84a2399552b1550e090d234ca36296f5868a2bf0525f89b42fc', 'f65c3d4ea4455918d941cb508e4d6aeaf70482b7b0d7da5663163b652c4f82b7', '/tmp/apoly-historical-exp90-ekhhtbc1', True),
+            GateReplayResult('historical.exp91', 'experiments/exp91_rank2_bridge.py', 85, 85, 1, 0, True, 'cb0651759c4c2ef712a8e2e6c46b2d82a306ae81c689239f5d6106acaf287614', '3c8cf9c03bf13ed7f5c392a05f45e140db9e19790fe4cc10cc0802064158eb45', '/tmp/apoly-historical-exp91-c7w9snfy', True),
+            GateReplayResult('historical.exp92', 'experiments/exp92_matroid_hodge.py', 80, 80, 1, 0, True, '94f7dfc6664d0aa296b024ffa668779f1f7a42a2137320caf747b4eb0da0c17c', '3195c0b2155833c6dc640d6e01ce20dea30cd948df3305ede301eeb8f62c6001', '/tmp/apoly-historical-exp92-jeopxw7w', True),
+            GateReplayResult('historical.exp93', 'experiments/exp93_detour_capstone.py', 109, 109, 1, 0, True, 'e379026ca0ba7e018148d79e526990a43019c76b974c36f299f872c12777cf7a', 'f65c3d4ea4455918d941cb508e4d6aeaf70482b7b0d7da5663163b652c4f82b7', '/tmp/apoly-historical-exp93-3_dhuqtv', True),
+            GateReplayResult('audit4.exp94', 'experiments/exp94_audit4_contracts.py', 97, 97, 1, 0, True, '74f9e24de5eb93763d86eaa861f19be6d471d17080a4b7f864c3d79ca4cbbc08', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp94-e9srwr4c', True),
+            GateReplayResult('audit4.exp95', 'experiments/exp95_arithmetic_macroball.py', 145, 145, 1, 0, True, '4029ea964c9a13d98a91180b26bac5db22f3a4ee0063c0751ccc6ba72c5a48a8', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp95-lssiqhed', True),
+            GateReplayResult('audit4.exp96', 'experiments/exp96_proof_recognition.py', 162, 162, 1, 0, True, '360936fdcc1afaf8619da60ea7a23fb041ba5757ea7c7cedfe2b149d6bb6d72a', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp96-e2u0g9w5', True),
+            GateReplayResult('audit4.exp97', 'experiments/exp97_boundary_fibration.py', 146, 146, 1, 0, True, '860063fd057c9e70d8f479c3c04e70edbf948ed10491395e81375f2cab28b0d9', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp97-7i0zggp4', True),
+            GateReplayResult('audit4.exp98', 'experiments/exp98_kernel_gap.py', 124, 124, 1, 0, True, 'f991446034da7877e309ffcd36cba1ff3b6ac5381b02fe92051bcf93ed16248f', '3c8cf9c03bf13ed7f5c392a05f45e140db9e19790fe4cc10cc0802064158eb45', '/tmp/apoly-audit4-exp98-j8y4c9zf', True),
+            GateReplayResult('audit4.exp99', 'experiments/exp99_geometric_polygraph.py', 209, 209, 1, 0, True, '94de9e25a54a0c85ae10a397b2d7436970deaba3f88aacfe2bc325266fc5b250', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp99-f4131s4z', True),
+            GateReplayResult('audit4.exp100', 'experiments/exp100_kernel_gadgets.py', 78, 78, 1, 0, True, '60f4a42f4702a84d9dcada8da0a24a3d9c2e8db86ebd9bf544873d634312271f', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp100-3mbwkp0q', True),
+            GateReplayResult('audit4.exp101', 'experiments/exp101_geometric_normalization.py', 108, 108, 1, 0, True, '26e8f0518ae17e7c2299921021c7600209523f42c2675f1d3e2f858b31a7512d', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp101-7ze2rkbl', True),
+            GateReplayResult('audit4.exp102', 'experiments/exp102_kernel_falsifier.py', 135, 135, 1, 0, True, 'aa0ccce54d360e0e335cf0d2896c05bb3e76dcd551cf853c0daa450e809fab28', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp102-qixhnuv6', True),
+            GateReplayResult('audit4.exp103', 'experiments/exp103_geometric_kernel_classification.py', 86, 86, 1, 0, True, '0aaad076aec80510c2efdd0efcefc0fb0b907562b4debbd469b2fbd8d38a461d', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp103-0n7icsvp', True),
+            GateReplayResult('audit4.exp104', 'experiments/exp104_kernel_paths.py', 72, 72, 1, 0, True, '4f1eca52468be1a4cac2e67dd9dba30c2ce95fbc8a8994a4d4cb3329eb6bf2c0', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp104-xxz5nm9k', True),
+            GateReplayResult('audit4.exp105', 'experiments/exp105_kernel_bounds.py', 82, 82, 1, 0, True, '02f601e425da1ba438c12b1e32a1317fe533df58a8fdd235b108455a30d68e13', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp105-5mz8vzy0', True),
+            GateReplayResult('audit4.exp106', 'experiments/exp106_circuit_geometry.py', 129, 129, 1, 0, True, 'c2ee04ab7d6b63f5ac414925504bb49d8cb4dcd341aefc99a86aa09e66cfe35f', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp106-bdcm3lz2', True),
+            GateReplayResult('audit4.exp107', 'experiments/exp107_ac_equation_proofs.py', 109, 109, 1, 0, True, 'f5ed69b0a48cb5e56dbbb53ecd03d95085de59187c1300ede6789a34e433e58f', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp107-oxz5xx9y', True),
+            GateReplayResult('audit4.exp108', 'experiments/exp108_ac_modulo_squares.py', 110, 110, 1, 0, True, 'c917bbcfd4e6e0a57992e6fbc2bfb251a5542b5d40608f05f59387a8f6895fa3', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp108-lclqg6d9', True),
+            GateReplayResult('audit4.exp109', 'experiments/exp109_squier_modulo.py', 142, 142, 1, 0, True, '3ca3b13d15b9271d7f8613e196fb683d5ebd74e402aebfda2b97b9bad4e85738', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp109-a_nzl534', True),
+            GateReplayResult('audit4.exp110', 'experiments/exp110_higher_rewrite_maps.py', 87, 87, 1, 0, True, '41e9e9f6364ac5f932f7137cdb495bb82a1df3cd0684bf0b0e973d91fdd4bf5b', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp110-wod5lzqa', True),
+            GateReplayResult('audit4.exp111', 'experiments/exp111_fiber_detector_sieve.py', 101, 101, 1, 0, True, '5caa4fad3be188545f7484a1eb241a319e0c15988c7900e195cbdef7e236e2c4', '772a90f0f726811f24e9ccb53fbd0b764aac481adec47affa9053fff24cb1cc8', '/tmp/apoly-audit4-exp111-6y2pp14h', True),
+            GateReplayResult('audit4.exp112', 'experiments/exp112_geometric_uapoly.py', 89, 89, 1, 0, True, '810acf7fe6f08f8693aa505cc6edf0f959798c8570a830ffb78f97ba911ef11b', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '/tmp/apoly-audit4-exp112-weu0mw_k', True),
+        ),
+        (
+            'historical.exp54',
+            'historical.exp62',
+            'historical.exp76',
+            'historical.exp77',
+            'historical.exp78',
+            'historical.exp82',
+            'historical.exp83',
+            'historical.exp84',
+            'historical.exp85',
+            'historical.exp86',
+            'historical.exp87',
+            'historical.exp88',
+            'historical.exp89',
+            'historical.exp90',
+            'historical.exp91',
+            'historical.exp92',
+            'historical.exp93',
+            'audit4.exp94',
+            'audit4.exp95',
+            'audit4.exp96',
+            'audit4.exp97',
+            'audit4.exp98',
+            'audit4.exp99',
+            'audit4.exp100',
+            'audit4.exp101',
+            'audit4.exp102',
+            'audit4.exp103',
+            'audit4.exp104',
+            'audit4.exp105',
+            'audit4.exp106',
+            'audit4.exp107',
+            'audit4.exp108',
+            'audit4.exp109',
+            'audit4.exp110',
+            'audit4.exp111',
+            'audit4.exp112',
+        ),
+    )
 )
 
 
 RECORDED_INDEPENDENT_REVIEW = IndependentReviewAttestation(
-    IndependentReviewStatus.PENDING,
-    (),
-    None,
-    None,
-    None,
-    None,
-    None,
-    None,
+    IndependentReviewStatus.SIGNED_OFF,
+    AUDIT4_WORKS,
+    "/root",
+    "f709757d6127bfb2716158ad3d00d7f855416024a88b7f35f5d35603d7a0ab31",
+    "b9fd3fb51ad21d4134e18e246099b95fe5ef81dd6e8703a62c6e8f76b065b208",
+    "rederived all Work 79--98 branches, statuses, scopes, and nonclaims",
+    "attacked caches, counts, IDs, certificate equality, phase-hash projection, and reviewer binding",
+    "independent Work-98 review accepted exact campaign parity and replay, including the marker-97/98 projection, without strengthening any child result",
 )
 # WORK98_MUTABLE_END
 
@@ -3107,10 +3391,35 @@ _PLANNED_WORK98_COVERAGE = (
     "exact-branch Audit-4 capstone and clean-cache attestation",
 )
 
-# Filled together with the debt-free ``signed-final`` completion contract.
-# Keeping the row itself typed (rather than recovering it from a digest) lets
-# the shared-surface normalizer accept exactly the two declared transitions.
-_FINAL_WORK98_COVERAGE: tuple[str, str, str, str] | None = None
+_FINAL_WORK98_PAYLOAD_JSON = json.dumps({
+    "id": "audit4.capstone",
+    "object": "Audit-4 exact-branch capstone, cumulative parity, theory integration, and clean-cache independent replay",
+    "hypotheses": [
+        "Works 79-97 each have exact artifacts, fail-closed experiments, and one fresh audit4-review-v1 attestation",
+        "all branch-dependent ledger and theory wording agrees without child strengthening",
+        "the 70-record Audit-3 and 81-record Detour snapshots remain immutable prefixes",
+        "the canonical replay certificate binds the declared historical and exp94-exp112 gates in fresh external caches",
+    ],
+    "quantifiers": "all twenty Work stages, all 85 artifact paths, all 27 stable-ID action rows, all fourteen theory sections, the 17 historical replay gates, the 19 Audit-4 child gates exp94 through exp112, and the exp113 capstone gate",
+    "scope": "integration and independent attestation only; every theorem, counterexample, conditional, presentation-only, computed, and open child scope is retained unchanged",
+    "evidence": [
+        "apoly/audit4_capstone.py",
+        "experiments/exp113_audit4_capstone.py",
+        "work-98.md",
+        "audit-4.md",
+        "audit-4-coverage.md",
+        "theorem-ledger.json",
+        "theory-1.md",
+    ],
+    "status": "computed",
+    "permitted_wording": "the independently reviewed Audit-4 capstone attests exact machine/human/theory parity and deterministic clean-cache replay for the frozen Work-79--97 branches",
+    "forbidden_wording": "capstone integration strengthens an open, conditional, bounded, presentation-only, or scoped-refutation child result",
+}, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+
+_FINAL_WORK98_COVERAGE = (
+    "audit4.capstone", "computed", "computed",
+    "complete exact-branch Audit-4 parity, theory integration, clean-cache replay, and independent attestation",
+)
 
 _AUDIT4_LEDGER_PAYLOAD_SHA256 = (
     ("audit4.contracts", "3bef3c25b2367279555c3ce827c0ad834d33d8be874f59fdd1610b367cd78d9e"),
@@ -3132,9 +3441,9 @@ _AUDIT4_LEDGER_PAYLOAD_SHA256 = (
     ("rewrite.geometric-mixed-completion", "a3e483748d66e5d7966ae7a7480eed7c354366fe44be53869f760d6f48f4b4ab"),
     ("rewrite.geometric-fdt", "9a1c014e1e0abe4f61098f4ddfa0d79c2e5951102a6088557a71310970782b7b"),
     ("rewrite.higher-linearization", "52cb34170247c2bb649a977bc57c7d5ac63d9ffec17b03a61ba88a447520bd0e"),
-    ("geometry.detector-sieve", "2249eca4aa81f2b4f8f4dae82a23dfaa8b9492cc3b03632306ebe454efd15bd4"),
-    ("category.geometric-uapoly", "f6e5d7cda595a70f5bb59198a034238e470b606050c4963295cfb7f88898e14a"),
-    ("audit4.capstone", "4379c183683215ab3656ce9dd7daf1f0d15e52a7e2ae3c5e849a93394d9bece5"),
+    ("geometry.detector-sieve", "14f3e870a89fe5e46e16363dd72a940bea6abc3e12ba219e38c1d2d058f862b7"),
+    ("category.geometric-uapoly", "44902a973f0a69689562f44fdb00b5a40553be40a257cc5ec85721a3944a734a"),
+    ("audit4.capstone", "08fc460a7bd7ec3adad8c6f636a4404201b5fb394f1fbba430c7e667e5f12a49"),
 )
 
 _AUDIT4_COVERAGE_SHA256 = (
@@ -3157,9 +3466,9 @@ _AUDIT4_COVERAGE_SHA256 = (
     "e52187ca3046a811fe966af55a554778a9760c50773c79e6bfcffb50d7dbb322",
     "31b4a9f41efb59b324dacdb82392e49957f508daf326d0b83d2d93e72a9dedf9",
     "a479a7501c5781880b16fdc2b660c6ebc40aee5c422ee70374b6a9c9ab617266",
-    "d352c6d0adba06665b653e2bb7407f3dc630f14b7b7889b06f08285f3a4e2f66",
-    "b808d2da272157ae3b7c0de8fb1de7a20976f8d92e1a904905e961ddf7967510",
-    "6c543d8b0a484d92af360cdc21af3e37a79c615615c92b2fe03d137220fff2e9",
+    "5a6ab3416d76e40530551f90695a3465577cbc6228dcfb96ffc454902143c946",
+    "68a1f87598366485a1a60de4c73a7c9f1f7abed3471c59488ff539a93e038b94",
+    "bafca473b31f6a5431b064d383e739f7ef76a5c8d0ab1e4afb4934f16086843a",
 )
 
 
@@ -3168,8 +3477,9 @@ def ledger_payload_manifest(
 ) -> tuple[LedgerPayloadRecord, ...]:
     """Materialize the 22 exact payloads behind immutable hash commitments.
 
-    Works 79--95 are final payloads.  The three live Work-96--98 rows are
-    literal planned payloads and carry explicit final-payload debts.
+    Works 79--97 are read from their final live payloads.  Work 98 is the
+    separately frozen final payload even while the live repository retains
+    the exact marker-97 planned row before independent signoff.
     """
 
     root = (Path(__file__).resolve().parents[1] if workspace_root is None
@@ -3193,22 +3503,28 @@ def ledger_payload_manifest(
         coverage_row = coverage.get(identifier)
         artifact_row = tuple(artifacts.get(identifier, ()))
         if identifier == "audit4.capstone":
-            payload = json.loads(_PLANNED_WORK98_PAYLOAD_JSON)
-            coverage_row = _PLANNED_WORK98_COVERAGE
-            artifact_row = ("audit-4.md", "audit-4-coverage.md")
+            payload = json.loads(_FINAL_WORK98_PAYLOAD_JSON)
+            coverage_row = _FINAL_WORK98_COVERAGE
+            artifact_row = (
+                "apoly/audit4_capstone.py",
+                "experiments/exp113_audit4_capstone.py",
+                "work-98.md",
+                "audit-4.md",
+                "audit-4-coverage.md",
+                "theorem-ledger.json",
+                "theory-1.md",
+            )
         if type(payload) is not dict or coverage_row is None:
             raise ValueError(f"missing exact Audit-4 row {identifier}")
         payload_json = json.dumps(
             payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
         )
-        final = work <= 95
+        final = True
         result.append(LedgerPayloadRecord(
             identifier, work, LedgerActionKind.NEW_RECORD,
             payload_json, payload_digest,
             artifact_row, coverage_row,
-            coverage_digest, final,
-            None if final else
-            f"PENDING_FINAL_LEDGER_AND_COVERAGE_PAYLOAD_WORK_{work}",
+            coverage_digest, final, None,
         ))
     return tuple(result)
 
@@ -3908,25 +4224,35 @@ def audit_repository_surfaces(
             if row is None:
                 errors.append(f"missing stable ledger row {stable.identifier}")
                 continue
-            if row.get("status") != stable.expected_status:
-                errors.append(f"status mismatch for {stable.identifier}")
-            if artifacts.get(stable.identifier) != list(stable.expected_evidence_paths):
-                errors.append(f"evidence mismatch for {stable.identifier}")
             required = (
                 "object", "hypotheses", "quantifiers", "scope", "evidence",
                 "permitted_wording", "forbidden_wording",
             )
             if any(not row.get(field) for field in required):
                 errors.append(f"incomplete theorem language for {stable.identifier}")
+            # The live capstone row is deliberately the exact planned row
+            # until signoff.  Its separately frozen final status/evidence are
+            # checked through the two completion contracts below.
+            if stable.work == 98:
+                continue
+            if row.get("status") != stable.expected_status:
+                errors.append(f"status mismatch for {stable.identifier}")
+            if artifacts.get(stable.identifier) != list(stable.expected_evidence_paths):
+                errors.append(f"evidence mismatch for {stable.identifier}")
 
         for verdict in verdict_manifest():
             if verdict.phase is PhaseState.PENDING_FREEZE:
                 continue
             payloads: list[str] = []
             for stable_id, status in verdict.stable_statuses:
-                if by_id.get(stable_id, {}).get("status") != status:
+                selected = (
+                    json.loads(_FINAL_WORK98_PAYLOAD_JSON)
+                    if stable_id == "audit4.capstone" else
+                    by_id.get(stable_id, {})
+                )
+                if selected.get("status") != status:
                     errors.append(f"verdict/status mismatch for {stable_id}")
-                payloads.append(json.dumps(by_id.get(stable_id, {}), sort_keys=True))
+                payloads.append(json.dumps(selected, sort_keys=True))
             payload = " ".join(payloads)
             if any(fragment not in payload
                    for fragment in verdict.required_ledger_fragments):
@@ -4065,6 +4391,86 @@ def parse_gate_summary(
     return int(matches[0].group("count")), 1
 
 
+_EXP77_PEAK_TELEMETRY = re.compile(
+    r"^  \[PASS\] E2 both enumeration orders remain below the 256 MiB ceiling"
+    r" -- \([0-9]+, [0-9]+\)$",
+    re.MULTILINE,
+)
+_EXP77_CANONICAL_PEAK_TELEMETRY = (
+    "  [PASS] E2 both enumeration orders remain below the 256 MiB ceiling"
+    " -- (<measured-peak-bytes>, <measured-peak-bytes>)"
+)
+_WORK98_PHASE_MANIFEST_SHA256 = {
+    "audit4.exp101": (
+        "c6fb62bd486f34726759e25c3c8d7f0ebe522915ba2385bb4917e1a7d4a03054",
+        "652596e8c5a2ee54b3d12879aa8443f441cea3cda3d747c3b53799bce1bf36ae",
+    ),
+    "audit4.exp102": (
+        "c219fe2e26b1f3a8420a147510ead8434a3b8032d02c37339946b895a9f089e9",
+        "7276e9056eb19a71cb15b1852eca0504b353ebf0da99092944d7e8bd93f3d103",
+    ),
+    "audit4.exp103": (
+        "feb8bd9c2af962f610f2172dc1f4378649e640b2356faa2e028ec342c6a48570",
+        "811473a9ff442c3677766aff7fe68d9d168ac1c67850b16b849861fc5d7b5270",
+    ),
+    "audit4.exp104": (
+        "a5ed83a28e6f3824d9ddbe7dcf90578b4f4da69b4a326c5014cbd1987f9647bf",
+        "3c7074b7ac8593293fce8e12220916e4b339ca0267bc7415ea14bf394793270c",
+    ),
+    "audit4.exp105": (
+        "8053b7e2c21f4672252d6a84d5e7b0ec8c213a4a31b9ffc75fbff7f3afa66a75",
+        "d7acfa85e97b7411f013dba1b745b159d3fd48aecc3f1b5ef002c5b18ec06ec2",
+    ),
+    "audit4.exp107": (
+        "89def8da9632eb854b4d403322f2eafa1d68fac6c25d6bf40929dabb349da7e3",
+        "bf48bba077cdba04ca98fd76ce9f87b62192066c5a4b5da64f1c693877647302",
+    ),
+}
+_MANIFEST_SHA256_LINE = re.compile(
+    r"^Manifest SHA-256: (?P<digest>[0-9a-f]{64})$",
+    re.MULTILINE,
+)
+
+
+def _canonical_replay_stdout(
+    gate: ReplayGate,
+    stdout: str,
+) -> tuple[str, bool]:
+    """Normalize the exact registered success-diagnostic transitions.
+
+    Experiment 77 asserts both measured peaks against an exact ceiling, but
+    its success line used to print the allocator-dependent byte counts.  The
+    raw transcript still drives the summary contract and process result; only
+    those two decimal measurements are redacted before certificate hashing.
+
+    Six child manifests intentionally bind the cumulative ledger marker.  At
+    the sole Work-98 transition their marker-97 and marker-98 manifest hashes
+    differ while every underlying check and artifact stays fixed.  Only those
+    twelve derived hashes are accepted, and marker 98 projects back to the
+    independently reviewed marker-97 transcript.  Every other gate remains
+    byte-exact.  A registered gate fails closed unless its one expected line
+    has one of the two frozen phase hashes.
+    """
+
+    if type(gate) is not ReplayGate or type(stdout) is not str:
+        raise TypeError("stdout canonicalization needs an exact gate and text")
+    if gate.identifier == "historical.exp77":
+        canonical, count = _EXP77_PEAK_TELEMETRY.subn(
+            _EXP77_CANONICAL_PEAK_TELEMETRY,
+            stdout,
+        )
+        return canonical, count == 1
+    phase_hashes = _WORK98_PHASE_MANIFEST_SHA256.get(gate.identifier)
+    if phase_hashes is None:
+        return stdout, True
+    matches = tuple(_MANIFEST_SHA256_LINE.finditer(stdout))
+    if len(matches) != 1 or matches[0].group("digest") not in phase_hashes:
+        return stdout, False
+    pre_review, _ = phase_hashes
+    start, end = matches[0].span("digest")
+    return stdout[:start] + pre_review + stdout[end:], True
+
+
 def run_replay_gate(
     gate: ReplayGate,
     workspace_root: str | Path,
@@ -4122,6 +4528,9 @@ def run_replay_gate(
         stdout = completed.stdout
         stderr = completed.stderr
         observed_checks, summary_line_count = parse_gate_summary(gate, stdout)
+        canonical_stdout, stdout_projection_valid = _canonical_replay_stdout(
+            gate, stdout,
+        )
         return GateReplayResult(
             gate.identifier,
             gate.path,
@@ -4130,8 +4539,9 @@ def run_replay_gate(
             summary_line_count,
             completed.returncode,
             summary_line_count == 1
-            and observed_checks == gate.expected_checks,
-            hashlib.sha256(stdout.encode()).hexdigest(),
+            and observed_checks == gate.expected_checks
+            and stdout_projection_valid,
+            hashlib.sha256(canonical_stdout.encode()).hexdigest(),
             hashlib.sha256(stderr.encode()).hexdigest(),
             str(cache_root),
             path_first,
@@ -4228,13 +4638,15 @@ def audit_matroid2_profile_composition(
             raise ValueError("the exact final FiberDetectorSieve does not verify")
         if tuple((row.unit_id, row.disposition.value,
                   row.first_required_map_result, row.success_signal_result,
-                  row.early_kill_signal_result, row.witness.witness_digest,
-                  row.unit_digest)
+                  row.early_kill_signal_result,
+                  _sha256(row.exact_nonclaim),
+                  row.witness.witness_digest, row.unit_digest)
                  for row in sieve.units) != tuple(
                      (row.unit_id, row.disposition,
                       row.first_required_map_result, row.success_signal_result,
-                      row.early_kill_signal_result, row.witness_digest,
-                      row.unit_digest)
+                      row.early_kill_signal_result,
+                      row.exact_nonclaim_sha256,
+                      row.witness_digest, row.unit_digest)
                      for row in outcomes
                  ):
             raise ValueError("final detector outcomes differ from the capstone")

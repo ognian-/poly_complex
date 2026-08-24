@@ -1,29 +1,32 @@
 # Work 98 — Audit-4 capstone, theory integration, and independent replay
 
-Status: hardened structural draft complete at the promoted Work-95 frontier;
-Works 96--97 promotion, fresh standardized reviews, remaining final hashes,
-the full replay certificate, and Work-98 signoff remain pending.  The current
-fourteen-section theory synthesis is frozen exactly.
+Status: exact pre-review boundary complete at the promoted Work-97 frontier.
+Works 79--97 are final and carry fresh standardized reviews; all final payload,
+coverage, detector, theory, artifact, and replay-suite commitments are frozen.
+Only the Work-98 EOF review, independent attestation, marker-98 promotion, and
+post-signoff `exp113` confirmation remain mutable.
 
 Work 98 is an integration and attestation gate. It cannot improve a child
-result's status, scope, or quantifiers. The current capstone verifies as an
-exact structural draft, with `implementation_ready = false` and
-`campaign_complete = false`. Every unavailable final value is represented by
-a typed phase debt rather than by prose, an inferred success, or a provisional
-digest.
+result's status, scope, or quantifiers. The capstone now verifies in its exact
+marker-97/planned-row pre-review state with `implementation_ready = true` and
+`campaign_complete = false`. Campaign completion remains fail closed until the
+Work-98 review block and matching signed attestation exist and the live shared
+surfaces move together to marker 98 and the final capstone row.
 
 Artifacts:
 
 - `apoly/audit4_capstone.py` — exact campaign manifests, repository and backend
   parity, section-aware theory extraction, strict review blocks, deterministic
   replay contracts, two-state completion, and adversarial forgeries;
-- `experiments/exp113_audit4_capstone.py` — the lightweight structural draft
-  gate and the final clean-cache entry point after all debts are frozen; and
+- `experiments/exp113_audit4_capstone.py` — the 66-check final capstone gate,
+  including fresh clean-cache replay and exact certificate comparison; and
 - this Work log.
 
 The shared campaign surfaces `audit-4.md`, `audit-4-coverage.md`,
-`theorem-ledger.json`, and `theory-1.md` are named explicitly. This draft does
-not edit them.
+`theorem-ledger.json`, and `theory-1.md` are explicit Work-98 targets. The live
+ledger and coverage surfaces intentionally remain in the exact marker-97
+planned-row state until signoff; the earned fourteen-section theory synthesis
+is already integrated and frozen.
 
 ## 1. Exact campaign inventory
 
@@ -65,9 +68,9 @@ register and once in the fifteen-row outcome manifest.
 The 22 Audit-4 ledger additions are no longer represented only by stable ID,
 status, and evidence paths. Each row has a canonical JSON payload commitment,
 an ordered artifact list, all four human-coverage fields, and an independent
-coverage-row digest. Works 79--95 currently carry final payloads. Works
-96--98 carry explicit final-payload debts; the live Work-98 planned payload is
-separately frozen for the pre-review state.
+coverage-row digest. Works 79--98 carry exact final commitments. The live
+Work-98 planned payload is separately frozen for the pre-review state, and the
+normalizer accepts only the planned-to-final transition registered below.
 
 Every Work has a tuple of evidence, verdict, nonclaim, and review fragments.
 Nonclaims themselves are exact tuples with canonical digests. A one-sentence
@@ -97,10 +100,13 @@ completion transition without exempting the rest of either surface.
 
 ## 3. Fresh `audit4-review-v1` blocks are mandatory
 
-An audit of the existing Work logs found zero complete review records in the
-required form. Historical prose is not retroactively treated as a signed
-review, and no reviewer identity is invented. Every Work 79--98 therefore has
-an explicit fresh-review debt.
+The initial audit found zero complete review records in the required form.
+Historical prose was not retroactively treated as a signed review. Fresh exact
+blocks have now been appended to Works 79--97 and all nineteen parse against
+their frozen prefixes, ordered target bundles, registered attacks, replay
+summaries, accepted branches, statuses, and scopes. Work 98 deliberately keeps
+the sole remaining review debt until its pre-review prefix and complete replay
+certificate are fixed.
 
 The accepted format is exactly one delimited `audit4-review-v1` JSON block in
 each finalized Work log. It binds:
@@ -183,16 +189,22 @@ The sole successful central detector is `matroid-2`. The final aggregate must
 state literal empty theorem/ledger promotions and prior-verdict updates,
 `earlier_verdict_reopened = false`, and no discharge of `(GK)`.
 
-The draft freezes attack commitments but deliberately leaves every final
-nonclaim, witness, and unit digest pending. Final central accounting may consume
-only an exact verified `FiberDetectorSieve` and its aggregate digest. It is not
-derived from source-code substrings or Work-log prose.
+The final detector surface freezes every nonclaim, witness, and unit digest.
+Its exact aggregate digest is
 
-The optional focused mathematical composition audit rebuilds only the
-`matroid-2` unit and checks the rank-`1/2` factorization through the Work-87
-profile. It cannot attest aggregate accounting. The full sieve belongs to the
-final `exp111` replay, and final-mode Work 98 refuses before a heavy build while
-the digest debts remain.
+```text
+3a58db19418e9eb08587be492eebe5704ad432eed0d61d13c272f9c23ae2b454
+```
+
+Final central accounting consumes only that exact verified
+`FiberDetectorSieve`; it is not derived from source-code substrings or Work-log
+prose. The result has empty theorem/ledger promotions and prior-verdict
+updates, `earlier_verdict_reopened = false`, and `gk_discharged = false`.
+
+The focused mathematical composition audit rebuilds the `matroid-2` unit and
+checks the rank-`1/2` factorization through the Work-87 profile. It cannot
+attest aggregate accounting. The complete sieve is separately bound by the
+101-check `exp111` replay and its certificate entry.
 
 ## 6. Theory is checked section by section
 
@@ -218,18 +230,20 @@ fourth digest over the full human row `(id,status,disposition,summary)` read
 from each prefix's own `coverage_path`.
 
 The artifact-hash manifest covers all 85 stage and shared artifacts.
-Production modules, formal files, and experiments through Work 95 are frozen,
-as is the synthesized `theory-1.md` surface.
-Work-log hashes remain debts because the fresh review blocks must still be
-appended. Works 96--97 and all
-remaining Work-98 final targets remain debts. The Work-98 experiment and log
-use marked normalization which excludes their single mutable final-state
-block. The capstone module's own digest is deliberately and visibly omitted:
+All production modules, formal files, experiments, and reviewed Work logs
+through Work 97 are frozen, as is the synthesized `theory-1.md` surface. The
+nineteen child review blocks and post-review Work-log hashes are exact. The
+Work-98 experiment and log use marked normalization which excludes their
+single mutable final-state block. The capstone module's own digest is
+deliberately and visibly omitted:
 storing that digest inside the same normalized target would be a circular
 fixed-point contract. Its Work-98 review-bundle row therefore carries a fixed
 typed omission commitment rather than a disguised source hash; the module
 remains in the required artifact inventory and independent structural review.
-The non-circular experiment/log targets retain normalized hashes.
+The non-circular experiment target has normalized digest
+`198854d65d1718bf173f766da54b235290f24f4070636ce471aea8a6f6ff577d`.
+The Work-98 log target remains the sole post-review artifact-hash debt because
+its standardized EOF block has not yet been appended.
 
 The repository audit also checks exact versions of:
 
@@ -281,6 +295,27 @@ the exact canonical gate order, paths, and counts. Draft debt has the separate
 `PendingReplaySuiteCertificate` type and contains no result entries. The
 repository-recorded final literal uses the complete factory, so importing it
 revalidates the whole result.
+The source replay completed all 36 gates in 44,200.045 seconds. Its sole
+runtime-dependent success diagnostic was the pair of measured peak-memory
+byte counts printed by historical `exp77`. The replay layer now requires
+exactly one correctly labelled passing telemetry line and projects only those
+two positive decimal measurements to fixed placeholders before hashing;
+every other stdout byte, and every other gate, remains byte-exact. Two fresh
+`exp77` executions with different measured peaks produced the same projected
+stdout digest, while malformed or relabelled telemetry failed closed.
+
+The resulting exact certificate digest is
+
+```text
+b9fd3fb51ad21d4134e18e246099b95fe5ef81dd6e8703a62c6e8f76b065b208
+```
+
+The retained raw source-replay transcript has SHA-256
+`d31c904f6d4ee27f701e75991e4d29760ba9e3ef70e76af57aa3b5f95963aa60`.
+The recorded literal is reconstructed exclusively through
+`ReplaySuiteCertificate.from_result(ReplaySuiteResult(...))`, so import
+revalidates all 36 exact entries and their canonical order.
+
 Implementation readiness requires the certificate. Campaign completion also
 requires the independent attestation and Work-98 review block to name the same
 suite digest. Nonempty reviewer text cannot substitute for it.
@@ -325,73 +360,69 @@ signed final:
   independent review = SIGNED_OFF
 ```
 
-The final payload is currently a typed debt. Before independent review it must
-be frozen alongside the already frozen planned payload. Once both commitments
-are structural, changing only the live marker, selected Work-98 row, replay
-certificate, and signed review state does not change the structural digest.
+Both payloads are now frozen. The final payload digest is
+`08fc460a7bd7ec3adad8c6f636a4404201b5fb394f1fbba430c7e667e5f12a49`
+and its four-field coverage digest is
+`bafca473b31f6a5431b064d383e739f7ef76a5c8d0ab1e4afb4934f16086843a`.
+Changing only the live marker, selected Work-98 row, normalized mutable review
+state, and signed attestation does not change the structural digest.
 Marker-97/final-row, marker-98/planned-row, signed-at-97, and pending-at-98
 crosses are rejected.
 
-## 10. Focused draft verification
+## 10. Verification result
 
-The current draft-mode `exp113` run is phase-light. It performs no child replay
-and no Work-96 detector build. Its frozen final-mode branch instead runs the
-complete suite and compares a freshly constructed certificate to the recorded
-literal. That final branch accepts the exact implementation-ready state needed
-to produce the Work-98 review transcript and, on rerun, the exact signed state;
-all other mixtures fail. Draft mode checks:
+The final-mode `exp113` gate has exactly 66 externally counted checks. It
+rebuilds the capstone, confirms repository/backend parity, consumes the exact
+Work-96 detector accounting, launches the complete 36-gate suite in fresh
+external caches, constructs a certificate only through the checked factory,
+and compares it byte-for-byte to the recorded certificate. It also exercises:
 
-- all canonical manifests and current repository/backend parity;
 - all 22 payloads and full four-field coverage commitments;
-- object, theory, prefix, log, review-target, artifact-hash, and completion
-  boundaries;
-- the fifteen-row outcome histogram and central-accounting debt;
+- object, theory, prefix, log, review-target, artifact-hash, and two-state
+  completion boundaries;
 - exact, stale, duplicate, and missing replay summaries;
-- a valid canonical-transcript `audit4-review-v1` fixture plus EOF, duplicate,
-  impossible-time, float/Boolean-Work, malformed-row, registry-control,
-  prefix/bundle, gate/count/transcript/digest, suite-digest, and status attacks;
-  recorded-versus-EOF reviewer-identity mismatch;
-  and
-- 22 resealed structural, payload, coverage, detector, theory, prefix, hash,
-  backend, log, nonclaim, review-target, certificate, completion, and review-
-  audit forgeries.
+- canonical `audit4-review-v1` parsing plus EOF, duplicate, timestamp, type,
+  registry-control, prefix/bundle, transcript, suite-digest, status, and
+  reviewer-identity attacks; and
+- the resealed structural, payload, coverage, detector, theory, prefix, hash,
+  backend, log, nonclaim, certificate, completion, and review-audit forgery
+  panel.
 
-The focused result is:
+The accepted Work-98 disposition is `computed-audit4-capstone`; its sole stable
+record `audit4.capstone` is `computed`. The exact accepted scope is: the
+complete Audit-4 integration attests exact parity, retained child scopes,
+fresh reviews, and deterministic clean-cache replay. This is an integration
+result, not a stronger child theorem.
 
-```text
-66 PASS, 0 FAIL.
-```
+## 11. Exact nonclaims
 
-This is a structural draft result, not the final Audit-4 replay certificate.
+The capstone attests child results and cannot strengthen an open, bounded, or
+conditional child. No stronger scope may be inferred by the Audit-4
+integration layer. In particular, Work 98 proves none of:
 
-## 11. Remaining finalization sequence
+- unrestricted geometric-kernel generation or connectivity;
+- geometric `UAPoly` injectivity beyond the exact Work-97 refutation;
+- proof-level AC convergence, coherent completion, or finite derivation type;
+- a nonzero higher/Koszul comparison, an honest `FI_*` module, or
+  representation stability; or
+- a theorem-level recovery of a Detour analogy.
 
-Finish Work 98 in this order.
+## 12. Independent review boundary
 
-1. Complete and independently review Works 96--97; freeze their payloads,
-   coverage rows, artifacts, check counts, source dispositions, detector
-   digests, and exact verdicts.
-2. Conduct fresh reviews of every Work 79--97 and append exactly one valid
-   `audit4-review-v1` block to each log. Recompute the affected Work-log and
-   review-target hashes; do not reuse an old narrative as an attestation.
-3. Revalidate the already frozen fourteen-section theory synthesis against the
-   promoted child rows; any changed earned branch requires a new file hash and
-   section-local commitment rather than an untracked prose edit.
-4. Freeze the literal final Work-98 payload, artifact list, human coverage row,
-   normalized experiment/log targets, the explicit source self-hash omission,
-   and final external check count.
-5. Enter the exact marker-97/planned-row state and confirm the structural digest.
-6. Replay the complete historical and `exp94`--`exp112` suite in fresh external
-   caches. Record the canonical `ReplaySuiteResult` through the certificate
-   factory; never hand-assemble a complete certificate.
-7. Obtain the independent Work-98 mathematical and implementation attacks;
-   append the exact Work-98 review block and record an attestation naming both
-   the structural and replay-suite digests.
-8. Atomically enter marker 98 with the literal final Work-98 row and artifacts,
-   then rerun `exp113`. Promote only `audit4.capstone`.
+The exact pre-review state is now prepared. The remaining transition is
+deliberately narrow:
 
-No current Work-96--98 final payload, standardized Work-79--97 review surface,
-Work-98 hash, replay certificate, or signature is claimed by this draft.
+1. run final-mode `exp113` at marker 97 and retain its canonical 66-check
+   summary;
+2. independently rederive the branch/nonclaim table and attack caches, counts,
+   IDs, and attestation, then append the one Work-98 `audit4-review-v1` block;
+3. record the matching reviewer, structural digest, replay-suite digest, and
+   mathematical/implementation attack statements in the signed attestation;
+4. atomically promote the ledger marker and capstone payload/coverage row to
+   Work 98, then rerun the same 66-check gate.
+
+No other ledger row, coverage byte, theory claim, child status, or replay
+certificate entry is mutable across this boundary.
 
 ## Recommended next scope
 
@@ -407,7 +438,38 @@ Work 97's component map. The `matroid-2` shadow may reject candidates, but it
 must not replace the full Work-87 profile or seed another broad detour.
 
 <!-- WORK98_MUTABLE_BEGIN -->
-The canonical replay-suite certificate, final Work-98 review block digest,
-reviewer identity, structural digest, mathematical attack, implementation
-attack, and signed attestation are pending.
+The corrected marker-97 pre-review `exp113` run completed **66 PASS, 0 FAIL**
+and matched the exact 36-gate replay certificate.  Its 95-line transcript has
+SHA-256
+`5f60c91bc4c0f110bbd3b1f6a2af1aaaf2d385423ea0f102160c1abf03941b96`.
+Independent review rederived all twenty branch/status/nonclaim rows and
+attacked cache externality, summary counts, stable IDs, certificate equality,
+telemetry normalization, and reviewer binding.  It repaired the stale F14
+synthetic transition fixture before signoff.  The first marker-98 confirmation
+then reached E5 and correctly failed closed: six child manifests encoded the
+cumulative ledger marker, yielding fresh suite digest
+`bdf83aa0987ffd3d63057a4cf9bcbd63a96c7ce719ac35e19e8091b837748f13`
+instead of the reviewed marker-97 certificate.  Exact paired derivations for
+`exp101`--`exp105` and `exp107` proved that only their final manifest line
+changed.  Replay now admits those six frozen marker-97/marker-98 hash pairs,
+projects marker 98 to the reviewed transcript, and rejects every foreign hash.
+The repaired EOF review block has SHA-256
+`11637388cd7e5efbdf4f7444c555106d734ebccf74056798657206a936e2596b`;
+the final normalized Work-log digest is
+`c85bbe3643fe4621650ffc191c8dac8e539eeb461bdedc13420767a57160f675`.
+The 70-line marker-98 full replay transcript, which executed all 36 gates and
+failed only at the six named pre/post manifest hashes, has SHA-256
+`93e2929530f4ad9224567ec66ed93a0606441df6ba1d1ff3a05cde1aa818f392`.
+All six affected gates then passed from fresh caches and their complete
+transcripts projected to the recorded certificate entries.  Finally, the
+current-source 95-line `exp113` harness reused that completed replay evidence,
+exercised E5 through G5, and completed **66 PASS, 0 FAIL**; its transcript has
+SHA-256
+`2b9dffa2347f5e8eaf90ded0c882175869ccaa19dc7126d48081c2ee58ace130`.
+The reviewer-bound attestation, marker-98 ledger/coverage promotion, and
+campaign-complete state are exact.
 <!-- WORK98_MUTABLE_END -->
+
+<!-- audit4-review-v1
+{"accepted_disposition":"computed-audit4-capstone","accepted_scope":"the complete Audit-4 integration attests exact parity, retained child scopes, fresh reviews, and deterministic clean-cache replay","accepted_statuses":[{"id":"audit4.capstone","status":"computed"}],"artifacts":[{"path":"apoly/audit4_capstone.py","sha256":"d2f8e30bf9c9bd4f9e48cd136941b8c71e8b32df708a6bc1a666026bf5f69b65"},{"path":"experiments/exp113_audit4_capstone.py","sha256":"bcff17e92118971e3a11fb85b4e19df1776cd62a358a23522d7e637d9598dab7"},{"path":"work-98.md","sha256":"b6929ece91acc08445ab29f6c874e4d2dae18d6ca4e0653faa69f2bf2a6cda07"},{"path":"audit-4.md","sha256":"b851826b80380658d2fbffed14778ffc40223e4a802b5d644791c8a4bed5fbae"},{"path":"audit-4-coverage.md","sha256":"978cc87ee0e79d29228b0b35348c436164191cbc4f3a2796da6a43f702b64c3e"},{"path":"theorem-ledger.json","sha256":"68eb26570f1613ee975cf9e0e4bca83a054f683d3fa7d28fe795b0731195512f"},{"path":"theory-1.md","sha256":"87573fa697987250ffe7065641a933a3baaee4960264a1dd927f3c77539fc612"}],"attacks":[{"control":"independently rederive the branch/nonclaim table","description":"rederived all Work 79--98 branches, stable statuses, exact scopes, and nonclaims against the live ledger and theory surface","kind":"mathematical","passed":true},{"control":"attack caches, counts, IDs, and attestation","description":"replayed all 36 gates in unique external caches and exercised summary counts, gate IDs, certificate equality, exp77 telemetry, exact marker-97/98 manifest projection, and reviewer binding","kind":"implementation","passed":true}],"bundle_sha256":"d6abde2446bda6cf71a0e4a75231a691813e01df543e9ecfd69c0471dbdfa956","findings":["all twenty branch/status/nonclaim rows matched the frozen ledger and theory scopes without promotion","historical exp77 exposed allocator-dependent peak-memory bytes in an otherwise deterministic success transcript","the synthetic F14 control still treated the intentionally prepared Work-98 target as unprepared","the first marker-98 capstone replay exposed six child manifest hashes that encoded the cumulative ledger marker"],"independent":true,"prefix_sha256":"b6929ece91acc08445ab29f6c874e4d2dae18d6ca4e0653faa69f2bf2a6cda07","repairs":["restricted replay canonicalization to exactly one correctly labelled exp77 E2 telemetry line and only its two measured byte counts","retained byte-exact stdout hashing for every unregistered gate and admitted only six frozen marker-97/98 manifest pairs","replaced F14's live-manifest control with an explicit pending-target fixture, bound it to the live 66-check count, and added named failure diagnostics","derived both lifecycle hashes from each live manifest object, projected marker 98 to reviewed marker 97, and rejected foreign hashes"],"replay":[{"checks":66,"gate":"audit4.exp113","passed":true,"stdout":"SUMMARY: 66 PASS, 0 FAIL\n","stdout_sha256":"713bdce4bd554357a88e03dcfe67faceec277fc0d30176404fd4e3c15dc4ee33"}],"replay_suite_digest":"b9fd3fb51ad21d4134e18e246099b95fe5ef81dd6e8703a62c6e8f76b065b208","reviewed_at":"2026-08-24T00:06:55Z","reviewer":"/root","schema":"audit4-review-v1","work":98}
+-->

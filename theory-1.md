@@ -4396,10 +4396,12 @@ The bounded positive results leave the following named directions open.
   associahedral/Koszul gap.
 
 These directions are diagnostics for the main problem, not a replacement for
-it.  The return campaign has now tested one declared typed move presentation
-and constructed an explicit counterfamily for that presentation.  It has not
-settled every finite locality convention or the inherited unrestricted
-connectivity question.
+it.  The Detour-1 handoff stated that the "next campaign returns to the global geometric kernel"
+and should "only then seek coherent completion/FDT".  Audit 4 is the scoped
+execution of that recommendation: the return campaign has now
+tested one declared typed move presentation and constructed an explicit
+counterfamily for that presentation.  It has not settled every finite
+locality convention or the inherited unrestricted connectivity question.
 
 ### Audit 4 child disposition
 

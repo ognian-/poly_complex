@@ -1,6 +1,6 @@
 # Audit 5 — versioned minimal-generator campaign
 
-Status: Works 99--107 complete; Work 108 is the governed capstone stage.
+Status: complete through Work 108.
 
 Audit 5 continues the `theory-1.md` / `work-*.md` lineage after the completed
 Audit-4 capstone.  It does not reopen or edit Audit 4.  Its purpose is to ask
@@ -181,3 +181,24 @@ This campaign does not assume or claim:
 - a result for arbitrary PL complexes, `CircuitMacroball`, or braided/ribbon
   syntax; or
 - any change to an Audit-4 ledger status, review, theorem, or presentation.
+
+## 8. Work-108 completion boundary
+
+Work 108 closes this exact versioned campaign.  Its successor synthesis lives
+in `theory-2.md` and `theorem-ledger-2.json`; neither file replaces the frozen
+Audit-4 ancestry surfaces.  The capstone binds all Work-99--107 production,
+experiment, and Work-log artifacts, re-verifies the fifteen-file Audit-4
+baseline, reconstructs all nine canonical reports, and audits the fresh
+two-lane records in `audit-5-reviews.json`.
+
+The review records assert independent local computational evidence
+projections.  They expressly do not assert an external human signature or
+organizational independence.
+
+`exp123` executes `exp114` through `exp122` sequentially, with one fresh
+external cache root per gate and the deterministic environment fixed by the
+capstone.  Completion requires all nine fixed summaries, all nine certificate
+digests, the exact total of 679 predecessor checks, and the final capstone
+gate.  This completion closes the campaign mechanics only; the three
+higher-rewriting questions and the broader theory debts listed in
+`theorem-ledger-2.json` remain open.

@@ -1,7 +1,6 @@
 # Audit-5 coverage ledger
 
-Status: Works 99--107 complete.  Work 108 remains governed by the
-exact dependency graph in `apoly/post_audit4_contracts.py`.
+Status: complete through Work 108.
 
 This is a versioned successor surface.  It does not replace
 `audit-4-coverage.md`, `theorem-ledger.json`, or `theory-1.md`.
@@ -19,7 +18,7 @@ This is a versioned successor surface.  It does not replace
 | 105 | `exp120` | exact positive/negative path objects | `apoly/versioned_kernel_paths.py`; `work-105.md` | K0 shortest full-v2 length 2; O0 excludes every finite length by invariant; no uniform reachable-pair bound |
 | 106 | `exp121` | `OPEN` / `OPEN` / `OPEN` | `apoly/versioned_geometric_coherence.py`; `work-106.md` | finite v2 computad and convergent forward ground subsystem; mixed fillers, globular comparison, and finite homotopy basis absent |
 | 107 | `exp122` | v2 component map noninjective | `apoly/versioned_geometric_uapoly.py`; `work-107.md` | barPhi_v2 well-defined and onto im(Phi); K0 merged; O0/G(empty) distinct classes with common image zero |
-| 108 | `exp123` | planned | `apoly/post_audit4_capstone.py` | versioned theory/ledger integration, reviews, clean-cache replay |
+| 108 | `exp123` | complete capstone | `apoly/post_audit4_capstone.py`; `theory-2.md`; `theorem-ledger-2.json`; `audit-5-reviews.json`; `work-108.md` | frozen ancestry verified; nine canonical reports rebuilt; two local review lanes audited without an external-human claim; exp114--exp122 replayed sequentially from distinct clean caches |
 
 ## Work-99 contract commitments
 
@@ -38,12 +37,19 @@ This is a versioned successor surface.  It does not replace
 | independent stream digest | `d197e8539cd3502071785db4a6c9446d2a78276c7448f32ab5b9090511173639` |
 | `exp114` | `70 PASS, 0 FAIL` |
 
-## Live proof debts
+## Work-108 completion obligations
 
-- Works 102--107 must use new version identifiers and cannot overwrite a
-  Work-84--98 object or verdict.
-- Work 108 must create `theory-2.md` and `theorem-ledger-2.json` as successor
-  surfaces and verify the Audit-4 ancestry remains unchanged.
+- Works 102--107 use new version identifiers and do not overwrite a
+  Work-84--98 object or verdict: **verified**.
+- `theory-2.md` and `theorem-ledger-2.json` are distinct successor surfaces:
+  **verified**.
+- The exact fifteen-file Audit-4 baseline remains unchanged: **verified**.
+- Every Work-99--107 report and artifact commitment is independently rebuilt:
+  **verified**.
+- Fresh two-lane local review records are bound without claiming an external
+  human signature: **verified**.
+- `exp114` through `exp122` use sequential distinct-cache replay and fixed
+  summaries/certificates under `exp123`: **verified by the final gate**.
 
 ## Work-100 atomic validation commitments
 
@@ -172,3 +178,20 @@ This is a versioned successor surface.  It does not replace
 | merged/witness/map digests | `808add9b...d208`; `96753c62...3eca`; `f58db640...2e29` |
 | report digest | `9d13a884cadb707d40ad8648694364231e5d532fde846888d12bb560494235e1` |
 | `exp122` | `101 PASS, 0 FAIL` |
+
+## Work-108 capstone commitments
+
+| commitment | exact value |
+|---|---|
+| frozen Audit-4 ancestry | commit `e573d89`; baseline digest `9734fa88...6317`; 13 exact files and 2 prefix-frozen ancestry surfaces |
+| successor surfaces | `theory-2.md`; `theorem-ledger-2.json` with 12 exact records and 5 explicit open debts |
+| review surface | `audit-5-reviews.json`; 9 ordered records; two independent local computational lanes; no external-human signature asserted |
+| predecessor artifact manifest | 27 byte-exact files: 9 production modules, 9 experiments, 9 Work logs |
+| canonical reports | Works 99--107 rebuilt and matched to all 9 fixed report digests |
+| replay order | `exp114` through `exp122`, sequential only |
+| cache policy | 9 distinct fresh external roots; dedicated pycache, temp, and XDG subtrees |
+| deterministic environment | `PYTHONDONTWRITEBYTECODE=1`; `PYTHONHASHSEED=0`; distinct `PYTHONPYCACHEPREFIX`, `TMPDIR`, `XDG_CACHE_HOME` |
+| fixed predecessor summaries | `70,62,56,71,68,77,80,94,101 PASS`; total `679 PASS, 0 FAIL` |
+| structural certificate | `0852193e526014530fafe02be1f788103867a32038997dd5236df9c288c3757d` |
+| final gate | `exp123`; exactly `72 PASS, 0 FAIL` required |
+| retained dispositions | exact K0 repair/distance proved; universal normalization, v2 kernel completeness, and component-map injectivity refuted; double/globular/FDT `OPEN` |

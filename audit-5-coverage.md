@@ -1,6 +1,6 @@
 # Audit-5 coverage ledger
 
-Status: Works 99--100 complete.  Works 101--108 remain governed by the
+Status: Works 99--101 complete.  Works 102--108 remain governed by the
 exact dependency graph in `apoly/post_audit4_contracts.py`.
 
 This is a versioned successor surface.  It does not replace
@@ -12,7 +12,7 @@ This is a versioned successor surface.  It does not replace
 |---:|---:|---|---|---|
 | 99 | `exp114` | computed contract | `apoly/post_audit4_contracts.py`; `work-99.md` | 11 states, 16 generators, 65,536 candidate presentations; no soundness or connectivity verdict yet |
 | 100 | `exp115` | proved atomic soundness | `apoly/tetra_generator_validation.py`; `work-100.md` | all 16 generators preserve exact facewise `Phi` and carry certified identity lifts; no subset connectivity verdict |
-| 101 | `exp116` | planned | `apoly/minimal_generator_search.py` | classify every presentation and prove the full co-minimal frontier |
+| 101 | `exp116` | proved finite-universe minimum | `apoly/minimal_generator_search.py`; `work-101.md` | all 65,536 masks classified; minimum 2 generators; exactly masks `0x0011`, `0x0082` co-minimal; select `0x0011` |
 | 102 | `exp117` | planned | `apoly/versioned_geometric_presentation.py` | build only the selected versioned presentation and lift registry |
 | 103 | `exp118` | planned | `apoly/versioned_geometric_normalization.py` | decide the old endpoint obligation; retain broader normalization scope |
 | 104 | `exp119` | planned | `apoly/versioned_kernel_classification.py` | fresh versioned branch; no reuse of Work-88 verdict as proof |
@@ -40,8 +40,6 @@ This is a versioned successor surface.  It does not replace
 
 ## Live proof debts
 
-- Work 101 must classify all 65,536 masks and report every co-minimal success,
-  not only the lexicographically first success.
 - Works 102--107 must use new version identifiers and cannot overwrite a
   Work-84--98 object or verdict.
 - Work 108 must create `theory-2.md` and `theorem-ledger-2.json` as successor
@@ -60,3 +58,20 @@ This is a versioned successor surface.  It does not replace
 | certificate-vector digest | `60a381286d7590d82f0a20b73d42ca235b6680c3f4433ae371ae43f61620a288` |
 | report digest | `d5fc7583ad17eced3a692b7ea8c302da65c4d2e3edee95eb243f34306d9637e3` |
 | `exp115` | `62 PASS, 0 FAIL` including fresh `exp114` replay |
+
+## Work-101 exhaustive-minimum commitments
+
+| commitment | exact value |
+|---|---|
+| semantically/carrier-sound candidates | `65,536 / 65,536` |
+| connected/disconnected presentations | `35,082 / 30,454` |
+| minimum successful generator count | `2` |
+| lower-rank failures | all `17` size-zero/size-one masks |
+| complete co-minimal masks | `0x0011`, `0x0082` |
+| selected Work-102 mask | `0x0011` |
+| selected path | `0000 -> 0001 -> 0011` |
+| reachable-table digest | `80aa7f9398e751e7e5207f6a5040564a40a83a1bc9d0678b09bec43e744702ba` |
+| connected-bitset digest | `91bef992a6d7eded048ed026a333fb5613405072b0470bb2d5703e15c0d7a02c` |
+| classification-stream digest | `7ce403dd10d99ef1ff2aeb0e704ffafaafe45e1eff6a2bc8b6172a5b956ba2ee` |
+| census/frontier/report digests | `c4eb1638...246b7e`; `711d71c1...d624f`; `10cb5387...71425` |
+| `exp116` | `56 PASS, 0 FAIL` including fresh nested predecessor replay |

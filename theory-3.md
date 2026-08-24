@@ -311,14 +311,112 @@ wallet.
 
 ---
 
-## 6. Next literal-geometric obligation
+## 6. Occurrence-wallet lifting boundary
 
-Work 111 must lift the four Work-86 occurrence rules—factor swap, occurrence
-swap, opposite-pair cancellation, and birth—through the same finite
-wallet/collar interface.  It must then reduce every collection-zero wallet to
-the canonical literal empty wallet without using the desired global kernel
-theorem.  Work 110 supplies the category arithmetic and a strict geometric
-pilot; it does not supply that occurrence compiler.
+Work 111 closes the next obstruction audit at a more informative boundary
+than a missing gadget.  It first separates two
+section semantics which earlier parallel evidence did not identify:
+
+- executable Python `G` sorts the atom tuple in every occurrence and sorts
+  the occurrence bag before constructing geometry; and
+- the conditional Lean raw section constructs from the literal factor list
+  and literal occurrence list, and proves exact decoding only after receiving
+  the named `FormalZeroPortSectionImplementation`.
+
+Thus Python factor and occurrence swaps have equal section images and admit
+zero-length *quotient identities*.  They are not faithful lifts of the
+ordered Work-86 syntax.  In the faithful raw encoding a factor swap really
+changes the cyclic order of one active polygon, while an occurrence swap
+still needs an ordered port-spine construction.
+
+### Theorem 6.1 — noncircular conditional adapter
+
+Let `R(c,w)` be a wallet realization with an exact decoder
+
+```text
+decode(c,R(c,w))=w
+```
+
+and literal `R(c,empty)=canonicalEmpty(c)`.  If every one of the four
+Work-86 `OccurrenceStep` constructors is supplied with a path in an actual
+wallet relation, then every Work-86 occurrence path maps to a wallet path.
+Combining this map with the already proved
+`zeroCollected_connected_empty` theorem gives
+
+```text
+collectCoefficients(w)=0
+  => R(c,w) reaches canonicalEmpty(c).
+```
+
+This implication uses occurrence normalization only.  It invokes neither
+`B ~ G(U(B))` nor geometric-kernel completeness.  The decoder prevents the
+vacuous realization sending every word to one constant empty object.  The
+theorem is conditional: it exposes rather than supplies the four geometric
+lifts.
+
+### Theorem 6.2 — conditional face-persistence no-go
+
+A Work-80 degree-`n` monomial component has one active base macroface with
+exact valence
+
+```text
+n+4.
+```
+
+Assume the additional `BoundedFacePersistence` contract: a changed semantic face
+carries its complete finite incidence in the selected patch; interface
+labels and the unchanged complement are literal; structural reindexing
+preserves active-face valence and lineage; and vertical moves preserve the
+semantic boundary.  Let a finite schema registry have maximum changed-
+incidence bound `B`, and choose
+
+```text
+n=B+1.
+```
+
+The collection-zero source `G([+x^n,-x^n])` has two distinct active faces,
+each of valence `B+5`, while `G(empty)` has no active face.  In any proposed
+path, take the first step which changes, deletes, subdivides, or redecorates
+one tracked source face.  Closed-face selection forces at least `B+5`
+vertex--face incidences into that step, contradicting its bound.  Earlier
+steps and structural reindexings preserve the tracked face.  Hence no one
+uniformly bounded registry satisfying this stronger premise can discharge
+opposite pairs in every degree through the present face-atomic section.
+
+The executable certificate diagnoses the ten registered Work-109/110
+contextual schemas, whose maximum closed-AST bound is `124`, at degree `125`.
+The two source active faces then have valence `129`; both endpoints have
+exact semantic value zero, but their semantic digests differ and the target
+is literally occurrence-empty.  The value `124` is not claimed to bound the
+whole inherited presentation.  The Lean theorem takes protected-face
+persistence as a premise and proves the symbolic all-`B` diagonal, not merely
+this instance.
+
+The premise is strictly stronger than executable Work-79 well-formedness.
+Indeed, Work 111 constructs an exact accepted Work-79 `LocalSchema` with one
+opaque `FACE` node, no recorded incidence to it, and an after patch deleting
+that face while preserving the interface vertex.  Thus Work-79's finite AST
+does not derive complete ambient face incidence or
+`BoundedFacePersistence`.  No adapter instantiates the premise for the full
+v3.1 relation.
+
+### Disposition 6.3 — Work-111 boundary
+
+The requested all-four faithful lift and universal collection-zero wallet
+discharge are not promoted.  Opposite-pair cancellation is ruled out only
+conditionally on `BoundedFacePersistence`; faithful factor swap, ordered
+occurrence swap, and birth remain open for the concrete Work-79/v3.1
+relation.  No `v3.2` occurrence extension is registered.  In particular, the
+conditional theorem must not be reported as a concrete original-category
+no-path theorem.
+
+The narrow creative escape changes category explicitly: factorize a
+monomial into bounded sign/factor/seam/port tiles and cancel it by a
+degree-linear zipper, or transfer its polynomial weight to the sole critical
+two-cell of a tree-cotree Morse reduction.  Either route needs a separate
+comparison from the literal high-valence `G` face.  Until that comparison is
+proved, the resulting path belongs only to the enriched or Morse-localized
+category.
 
 ---
 
@@ -340,14 +438,17 @@ connectivity and from a claim that the whole localized category is discrete.
 
 ## 8. Exact retained boundary
 
-Works 109--110 establish a contextual carrier architecture, remove one
-infinite obstruction family, and prove one exact nonzero wallet pilot.  They
+Works 109--111 establish a contextual carrier architecture, remove one
+infinite obstruction family, prove one exact nonzero wallet pilot, and locate
+the first unavailable typed map in the literal occurrence-lift ladder,
+together with a conditional criterion that would obstruct it.  They
 do not establish:
 
 - normalization of every all-zero triangulated sphere;
 - `B ~ G(U(B))` for every Work-80 macroball;
-- geometric lifts of the four Work-86 occurrence rules;
-- a uniform arbitrary-defect wallet compiler or collection-zero discharge;
+- faithful geometric lifts of all four Work-86 occurrence rules;
+- a uniform arbitrary-defect wallet compiler or collection-zero discharge
+  in the original face-atomic category;
 - geometric-kernel completeness or injectivity of the global component map;
 - double/globular coherence or finite derivation type; or
 - equivalence between literal geometry and the proposed Morse localization.

@@ -1,6 +1,7 @@
 # Audit-6 coverage ledger
 
-Status: complete and independently reviewed through Work 110.
+Status: complete and independently reviewed through the repaired Work-111
+obstruction audit.
 
 This is a versioned successor surface.  It does not replace any Audit-4 or
 Audit-5 artifact.
@@ -11,7 +12,7 @@ Audit-5 artifact.
 |---:|---:|---|---|---|
 | 109 | `exp124` | complete; two-lane repair review passed | `apoly/collared_zero_pachner.py`; `EnvLean/CollaredZeroPachner.lean`; `work-109.md` | full-edge all-zero `Z22`, `Z13/Z31`; arbitrary-context cone-sector lifts; every all-zero bipyramid normalized with exact shortest bounds; no global kernel claim |
 | 110 | `exp125` | complete; three-lane adversarial review passed | `apoly/defect_wallet.py`; `EnvLean/DefectWallet.lean`; `work-110.md` | generic category coboundary/wallet laws; six bounded Work-54 compound cells; exact `0,1-b,1-a,0` pilot with literal empty terminal cap; no generic wallet compiler |
-| 111 | `exp126` | pending | — | geometric occurrence-rule lifts and terminal wallet discharge |
+| 111 | `exp126` | complete obstruction audit; conditional criterion, concrete lift open; three-lane repair review passed | `apoly/occurrence_wallet_obstruction.py`; `EnvLean/OccurrenceWalletObstruction.lean`; `work-111.md` | conditional noncircular rule-to-wallet adapter; Python quotient swap identities; conditional cancellation no-go under extra face persistence; exact Work-79 incidence gap; no v3.2 cells registered |
 | 112 | `exp127` | pending | — | literal fibred global reduction and kernel disposition |
 | 113 | `exp128` | pending | — | universal tree-cotree Morse localization |
 | 114 | `exp129` | pending | — | component-map or arithmetic-moduli classification |
@@ -59,11 +60,33 @@ Audit-5 artifact.
 | report / paths | report `0816ca7b5cc3c4bc34f72369cb781145054ba083a694bd8bdf80412620b301dd`; canonical path `d7860e0e85ed5934d3e86011e53bf2f925bb4cf695d39bea87a97b5744e8ed66`; atom-context path `01db0fb80a646a3e9333eee493cc4e28fadcbd526e9a67873328a83a956e2663` |
 | focused gate | `exp125`; normal and fresh external-cache executions both `123 PASS, 0 FAIL` |
 
-## Exact noncoverage after Work 110
+## Work-111 commitments
+
+| commitment | exact value |
+|---|---|
+| disposition | `conditional-face-persistence-obstruction; concrete-work79-occurrence-lift-open` |
+| predecessor | selected Work-110 `v3.1` digest `9fa906d3cb8373e0b519b27b94f9660028e32b84340a18c8a7c3ffaa81c818de`; attempted `v3.2` not promoted or registered |
+| section split | Python `SignedOccurrence` and `OccurrenceBag` sort factors/occurrences; conditional Lean raw `G` decodes the literal list exactly |
+| swap result | Python factor/occurrence swaps are literal zero-length quotient identities; they are not faithful ordered-wallet cells |
+| generic Lean adapter | exact decoder excludes constant-empty realization; a supplied lift of all four Work-86 constructors maps occurrence paths and yields collection-zero-to-canonical-empty without a kernel theorem |
+| face formula | every degree-`n` Work-80 monomial component has one active base face of valence `n+4` |
+| symbolic no-go | under the additional `BoundedFacePersistence` premise, for any uniform bound `B`, degree `B+1` gives two protected active faces of valence `B+5`; persistence rules out cancellation to literal empty |
+| exact locality premise | complete changed-face incidence, literal interface labels/complement, structural active-face lineage, and vertical semantic-boundary identity; explicitly stronger than Work-79 AST well-formedness |
+| Work-79 gap | exact accepted bound-`2` schema deletes one opaque `FACE` with zero recorded incidence; complete ambient incidence and `BoundedFacePersistence` are therefore not derived for Work-79 or v3.1 |
+| registered contextual budget | ten Work-109/110 directed schemas; bounds `27,27,34,34,124,124,124,124,124,124`; diagnostic maximum `124` only; four retained ground cells, two structural equations, four vertical schemas, and one tetrahedral reindex family are recorded without a whole-presentation bound claim |
+| current witness | degree `125`; two active source faces of valence `129`; exact source/target `Phi=0`; distinct semantic digests; target occurrence bag literal empty |
+| faithful dispositions | factor swap open; occurrence swap open as an ordered-port problem; cancellation has the conditional face-persistence no-go; birth open |
+| enriched escape | bounded modular factor/port tiles with zipper cancellation, or tree-cotree Morse transfer; literal comparison from the high-valence `G` face remains separate |
+| source commitments | Python `9adcda559740342d14f092a510608afb675b05874d1f25c491adda6cf25e085d`; Lean `8ae2137aac6e873a60250aeb3b86c8f0da3fee4dd0b8413feb6222b24aeb01e0`; experiment `eb13eaf6b10eb3b2537c51fd1ee4bccf1470b64d7a65a370407cad8a19547dc1`; load-bearing Work-79/109/110 Python sources pinned in the report |
+| report certificates | report `c9223792ecc4ac34ca10155462912b6292b2912e6411917856650c4dfce1369c`; no-go `b5260b8d821e645acd9028f2028695e9f1e8339b10d37338d33b3fc74c654c41`; incidence gap `3c07a2dd9dccc63cec3bb722db04d8689621a9bface4972fcbba7ec16bb861d1`; split `53504b6e6e55d1d3946a7bab6464ab072c00343fec1d167b7ed5473331464aa2`; route `f1c35d824f8071d20b3c31f22feb45b8be0c47b623bd30d3d59fecbb230b0481` |
+| focused gate | `exp126`; repaired normal and fresh external-cache executions both `119 PASS, 0 FAIL` |
+
+## Exact noncoverage after Work 111
 
 - arbitrary all-zero sphere normalization;
-- geometric lifts of Work-86 occurrence normalization;
-- a uniform arbitrary-defect wallet compiler or collection-zero wallet discharge;
+- faithful geometric lifts of all four Work-86 occurrence rules;
+- a uniform arbitrary-defect wallet compiler or collection-zero wallet discharge
+  in the original face-atomic category;
 - literal geometric-kernel completeness;
 - Morse-localized classification;
 - global component-map injectivity or moduli classification; and

@@ -1,6 +1,6 @@
 # Audit-5 coverage ledger
 
-Status: Work 99 contract complete.  Works 100--108 remain governed by the
+Status: Works 99--100 complete.  Works 101--108 remain governed by the
 exact dependency graph in `apoly/post_audit4_contracts.py`.
 
 This is a versioned successor surface.  It does not replace
@@ -11,7 +11,7 @@ This is a versioned successor surface.  It does not replace
 | Work | experiment | disposition | evidence | retained boundary |
 |---:|---:|---|---|---|
 | 99 | `exp114` | computed contract | `apoly/post_audit4_contracts.py`; `work-99.md` | 11 states, 16 generators, 65,536 candidate presentations; no soundness or connectivity verdict yet |
-| 100 | `exp115` | planned | `apoly/tetra_generator_validation.py` | classify all generators for exact `Phi` and certified-carrier soundness |
+| 100 | `exp115` | proved atomic soundness | `apoly/tetra_generator_validation.py`; `work-100.md` | all 16 generators preserve exact facewise `Phi` and carry certified identity lifts; no subset connectivity verdict |
 | 101 | `exp116` | planned | `apoly/minimal_generator_search.py` | classify every presentation and prove the full co-minimal frontier |
 | 102 | `exp117` | planned | `apoly/versioned_geometric_presentation.py` | build only the selected versioned presentation and lift registry |
 | 103 | `exp118` | planned | `apoly/versioned_geometric_normalization.py` | decide the old endpoint obligation; retain broader normalization scope |
@@ -40,10 +40,6 @@ This is a versioned successor surface.  It does not replace
 
 ## Live proof debts
 
-- Work 100 must decide, rather than assume, semantic preservation for all 16
-  reversible generators.
-- Work 100 must construct independently replayable certified-carrier lifts
-  for every accepted generator.
 - Work 101 must classify all 65,536 masks and report every co-minimal success,
   not only the lexicographically first success.
 - Works 102--107 must use new version identifiers and cannot overwrite a
@@ -51,3 +47,16 @@ This is a versioned successor surface.  It does not replace
 - Work 108 must create `theory-2.md` and `theorem-ledger-2.json` as successor
   surfaces and verify the Audit-4 ancestry remains unchanged.
 
+## Work-100 atomic validation commitments
+
+| commitment | exact value |
+|---|---|
+| semantic certificates | `16/16` proved exact facewise |
+| audited face endpoint products | `128/128` literal zero (`64` faces times two endpoints) |
+| certified-carrier lifts | `16/16` proved identity lifts |
+| changed semantic decoration codes | exactly `1` per generator |
+| common carrier digest | `f5116c7b9d7279c9521431fb91999521c15dd4178af7275e0671c8cfc803ab70` |
+| accepted/rejected partition for Work 101 | `16/0` |
+| certificate-vector digest | `60a381286d7590d82f0a20b73d42ca235b6680c3f4433ae371ae43f61620a288` |
+| report digest | `d5fc7583ad17eced3a692b7ea8c302da65c4d2e3edee95eb243f34306d9637e3` |
+| `exp115` | `62 PASS, 0 FAIL` including fresh `exp114` replay |

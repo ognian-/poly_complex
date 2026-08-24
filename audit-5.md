@@ -1,6 +1,6 @@
 # Audit 5 — versioned minimal-generator campaign
 
-Status: Work 99 contract complete; Works 100--108 are governed proof stages.
+Status: Works 99--100 complete; Works 101--108 are governed proof stages.
 
 Audit 5 continues the `theory-1.md` / `work-*.md` lineage after the completed
 Audit-4 capstone.  It does not reopen or edit Audit 4.  Its purpose is to ask
@@ -181,4 +181,3 @@ This campaign does not assume or claim:
 - a result for arbitrary PL complexes, `CircuitMacroball`, or braided/ribbon
   syntax; or
 - any change to an Audit-4 ledger status, review, theorem, or presentation.
-

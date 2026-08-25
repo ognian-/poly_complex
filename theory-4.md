@@ -52,14 +52,21 @@ This exact obstruction does not by itself prove nonfaithfulness,
 nonconservativity, failure of fullness, or failure of reflection on hom-sets;
 none of those claims is made.
 
-Work 118 is the next and final scope of this promotion.  It will hold the
-choice type and target free groupoid fixed while varying the selected
-tree--cotree element.  The expected comparison component is the explicit
-choice word `contract(q); expand(r)`.  The task is to decide, in the actual
-free groupoid rather than after `pi0`, whether these components assemble into
-natural isomorphisms satisfying identity, reversal, cocycle, and literal
-compatibility laws.  Any law not supported by free cancellation must be
-replaced by its exact obstruction rather than silently truncated.
+Work 118 completes this promotion while holding the choice type and target
+free groupoid fixed.  For two selected sections `q` and `r`, the explicit
+word `contract(q); expand(r)` is the component of a natural isomorphism
+
+```text
+eta(q,r) : F_q ~= F_r.
+```
+
+Naturality is proved for every free-groupoid path from the generator equation
+and the universal property.  The selected comparisons satisfy identity,
+reversal, and cocycle as propositional equalities of bundled natural
+isomorphisms, before component truncation.  Their actual categorical `pi0`
+maps are all the frozen comparison `c`.  This strict 1-cocycle does not imply
+uniqueness of natural isomorphisms, contractibility of a functor groupoid,
+automorphism-natural selection, or higher/globular coherence.
 
 ## 1. Immutable predecessor boundary
 
@@ -204,5 +211,69 @@ Work 117 does not prove or construct:
 
 The gain is nevertheless significant: the global object-component theorem
 now has an honest proof-relevant arrow-level realization, and its information
-loss is attached to that functor exactly.  Work 118 tests whether choice
-dependence can be coherently controlled inside this category.
+loss is attached to that functor exactly.  Work 118 controls the dependence
+of that realization on every selection inside one fixed choice family.
+
+## 7. Proof-relevant change of choice
+
+Fix one `Choice` family and its nonemptiness witness, so all selected functors
+land in the same generated Morse free groupoid.  Write
+
+```text
+rho_q(B) : original(U(B)) -> normal(Phi(B)).
+```
+
+For selections `q` and `r`, Work 118 defines
+
+```text
+eta(q,r)_B = rho_q(B) ; rho_r(B)^(-1).
+```
+
+Conjugating `F_q` by these objectwise isomorphisms maps a literal generator
+`g : B -> B'` to
+
+```text
+rho_r(B) ; transport_g ; rho_r(B')^(-1) = F_r(g),
+```
+
+because the adjacent `rho_q^(-1);rho_q` and
+`rho_q;rho_q^(-1)` terms cancel.  Uniqueness of the free-groupoid lift makes
+the conjugated functor exactly `F_r`; hence the components are natural for
+every path, not just for a finite panel.  They form the natural isomorphism
+`eta(q,r)`.
+
+Pointwise free cancellation and extensionality prove the strict
+propositional laws
+
+```text
+eta(q,q) = Iso.refl(F_q),
+eta(q,r).symm = eta(r,q),
+eta(q,r) ; eta(r,s) = eta(q,s).
+```
+
+These are equalities of bundled natural isomorphisms, not definitional `rfl`.
+Since Work 117 proved `pi0(F_q)=c` for every selection, the actual categorical
+component map is choice-independent as well.
+
+The executable layer supplies three deterministic global sections `A`, `B`,
+and `C`.  They differ genuinely on the canonical zero tetrahedron and agree
+elsewhere.  It replays all three ordered comparison panels `(A,B)`, `(B,C)`,
+and `(A,C)` across the exact 21-slot representative inventory, together with
+the nontrivial zero-object cocycle.  These 63 squares prove executable
+nonvacuity and mutation resistance only; Lean supplies universal naturality.
+
+## 8. Final retained boundary
+
+Work 118 proves coherence for arbitrary selections only within one fixed
+choice type, nonemptiness witness, literal presentation, and generated target
+groupoid.  It does not compare different choice families or targets.  It
+does not prove `F_q = F_r`, identity of a distinct-choice comparison word,
+uniqueness of the displayed natural isomorphism, contractibility or
+discreteness of target hom-sets, or an automorphism-natural selector.
+
+The pair-groupoid 1-cocycle is not a construction of modifications,
+three-cells, or global double/globular coherence.  Occurrence-complete fillers
+for all literal instances, the primitive-shell three-cell, convergence, and
+finite derivation type remain outside Audit 7.  Thus the campaign yields a
+global object-component classification with a coherent proof-relevant
+arrow-level realization, but not a presentation of all higher homotopy data.

@@ -1,6 +1,6 @@
 # Audit-7 coverage ledger
 
-Status: Work 117 complete and sealed; Work 118 remains.
+Status: complete; Works 117 and 118 are sealed.
 
 This is a versioned successor surface.  It does not replace any Audit-6
 artifact.
@@ -10,7 +10,7 @@ artifact.
 | Work | experiment | disposition | evidence | retained boundary |
 |---:|---:|---|---|---|
 | 117 | `exp132` | complete; 88 PASS twice; three review lanes pass after repair | `apoly/proof_relevant_localization.py`; `EnvLean/ProofRelevantLocalizationFunctor.lean`; `work-117.md`; `audit-7-reviews.json` | exact fixed-choice free-groupoid functor; categorical `pi0=c`; component information loss; no hom-set promotion or higher fillers |
-| 118 | `exp133` | planned | successor choice-coherence artifacts | proof-relevant change-of-choice cells only; no global/globular promotion |
+| 118 | `exp133` | complete; 112 PASS twice; three review lanes pass after repair | `apoly/proof_relevant_choice_coherence.py`; `EnvLean/ProofRelevantChoiceCoherence.lean`; `work-118.md`; `audit-7-reviews.json` | arbitrary fixed-family natural isomorphisms and strict 1-cocycle; no uniqueness, contractibility, cross-family, or global/globular promotion |
 
 ## Work-117 exact coverage
 
@@ -32,3 +32,22 @@ artifact.
 Release hashes, certificate digests, the 88-check authoritative and isolated
 replays, and all review dispositions are sealed in `work-117.md` and
 `audit-7-reviews.json`.
+
+## Work-118 exact coverage
+
+| commitment | exact value |
+|---|---|
+| fixed boundary | one literal presentation, one `Choice` family and nonemptiness witness, and one generated Morse target free groupoid |
+| component | `eta(q,r)_B = contract(q(B));expand(r(B))` |
+| generator law | both naturality composites freely reduce to the same selected source-contraction/target-expansion roof |
+| universal theorem | conjugated functor plus `Quiver.FreeGroupoid.lift_unique`; naturality for every path |
+| categorical result | an actual `NatIso F_q F_r` for arbitrary selections in the fixed family |
+| strict 1-laws | identity, reversal, and cocycle as propositional equalities of bundled natural isomorphisms |
+| component shadow | the actual categorical `pi0` map is selection-independent because every map equals frozen `c` |
+| finite executable panel | three genuine sections; `(A,B)`, `(B,C)`, and `(A,C)` over all exact 21 representative slots, hence 63 rows |
+| exact replay defenses | full literal fibre-history token, same-source reconstruction, canonical raw words, exact SHA types, ordered cache keys, direct/transitive live pins |
+| excluded promotions | functor equality, identity of distinct-choice words, uniqueness, contractibility, automorphism-natural selection, cross-family comparison, higher modifications, occurrence-complete fillers, global/globular coherence |
+
+Release hashes, certificate digests, the 112-check authoritative and isolated
+replays, repair history, and review dispositions are sealed in `work-118.md`
+and `audit-7-reviews.json`.

@@ -1,6 +1,6 @@
 # Audit 7 — proof-relevant categorical promotion
 
-Status: Work 117 complete and independently reviewed; Work 118 remains.
+Status: complete; Works 117 and 118 are sealed and independently reviewed.
 
 Audit 7 is a two-work successor to the completed Audit-6 campaign.  It does
 not reopen the Work-116 component theorem.  Its purpose is to determine how
@@ -43,11 +43,20 @@ replayable repairs, are recorded in `work-117.md` and
 
 ## 3. Work-118 success contract
 
-Work 118 will keep the target choice type fixed and vary selected choice
-sections.  It must construct explicit comparison cells and decide the
-strongest true identity, reversal, cocycle, naturality, and literal-functor
-compatibility laws inside the generated free groupoid.  If a strict law
-fails, the exact reduced-word obstruction is the result.
+Work 118 keeps the target choice type fixed and varies selected choice
+sections.  For arbitrary sections `q` and `r`, the explicit word
+`contract(q);expand(r)` is proved to be the component of a natural
+isomorphism between the Work-117 functors.  Naturality holds for every source
+free-groupoid path.  Identity, reversal, and cocycle hold as propositional
+equalities of bundled natural isomorphisms, and all selected functors induce
+the same actual categorical component map `c`.
+
+The executable witness retains three genuine deterministic sections and all
+63 ordered representative naturality rows.  The authoritative and isolated
+`exp133` executions each pass 112 checks.  The formal module builds against a
+fresh Work-117 predecessor artifact, and semantic, formal, and red-team lanes
+approve the repaired result.  Exact repairs and dispositions are recorded in
+`work-118.md` and `audit-7-reviews.json`.
 
 ## 4. Campaign boundary
 
@@ -56,3 +65,8 @@ three-cell for the Work-115 primitive shell, global double/globular
 coherence, convergence, and finite derivation type.  It also excludes a
 regular geometric realization of the algebraic critical normal and an
 automorphism-natural unrooted tree--cotree selector.
+
+The completed campaign therefore supplies a coherent proof-relevant
+arrow-level realization of the frozen global object-component comparison.  A
+strict 1-cocycle of selected functors is not promoted to uniqueness,
+contractibility, modifications, or global higher coherence.

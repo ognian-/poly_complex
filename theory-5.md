@@ -409,3 +409,75 @@ cells are actually admitted.  In particular, overlap cardinality cannot be
 used by itself to manufacture an identity, square, or pentagon; failed
 residual guards and proof-relevant occurrence multiplicities have to be kept
 in the classifier.
+
+## 11. Counterexample-corrected Z22 interactions
+
+Work 122 shows that the expected all-zero collared Z22 trichotomy is false.
+The intersection size of two selected face sets does not determine their
+interaction.  Disjoint occurrences can compete to create the same diagonal,
+so both residual legs fail.  A one-triangle overlap can have no five-cycle
+because an existing complement edge blocks every prospective arm.  Even one
+geometric diagonal can carry four exact ordering/schema occurrences with only
+two target states.
+
+The executable replacement keeps all of that proof relevance.  On a supplied
+carrier it enumerates both diagonal orders and both Z22 schemas, stores
+admitted occurrences separately from rejected candidates, and classifies an
+exact coinitial pair only after replaying residual guards.  A shared-triangle
+pair launches a complete bounded search for simple length-three positive Z22
+paths supported on the exact five local vertices.  The number of proof arms
+and the number of distinct state cycles are different invariants.
+
+For the fixed Work-115 pentagons, the proof-arm counts are
+
+```text
+(8,16,8,8,8,16),
+```
+
+whereas the state-cycle counts are
+
+```text
+(1,2,1,1,1,2).
+```
+
+The expected atlas arm occurs exactly once in each complete arm set, but it
+is never the only proof arm.  This is precisely why a representative
+pentagon cannot be promoted by forgetting occurrence order and schema.
+
+The strongest complete concrete presentation is therefore the fixed
+reverse-collared labelled hexagon: 14 objects, 21 undirected edge slots, 42
+directed arrows, three squares, and six pentagons.  Its nine literal face
+words are complete for that table only.  They are not an arbitrary-carrier
+occurrence census, and the Work-115 budget `649` remains a tagged Cartesian
+budget rather than a realized count.
+
+The formal promotion has the same two-layer boundary.  Lean first constructs
+the literal finite reversible graph and nine-face presentation without a
+semantic Z22 interpretation.  Independently, for any Work-121 symmetric
+literal presentation and any actually supplied typed parallel face family,
+it forms the sum of inverse bigons and supplied faces and takes the actual
+categorical quotient.  A face must be inhabited explicitly; common endpoints
+cannot manufacture one.
+
+All Work-119 comparison data then descend through that supplied-face
+quotient.  The coefficient, normal, and selected functors factor uniquely;
+the natural isomorphisms, choice diagram, and trivialization descend; the
+categorical component equivalence survives; and both normal and selected
+maps on components remain
+
+```text
+pi0 = c.
+```
+
+The selected map is independent of the selected section.  Its conditional
+noninjectivity still requires `UniformResidualStabilization` and a supplied
+realized polynomial.  This is invariance under adding declared cells, not a
+claim that the literal finite table supplies every semantic cell.
+
+Thus Work 122 earns a nontrivial relation-bearing finite atlas and a generic
+choice-free face-augmentation theorem, while refuting the hoped-for global
+geometric classifier.  Vertical, wallet, structural, Z13, and Z31
+interactions remain open.  Equality between two-cell derivations, arbitrary
+interchange, global double/globular coherence, convergence, and finite
+derivation type also remain open.  Work 123 may attach only the one bounded
+three-cell whose complete nine-face boundary is explicitly reconstructed.

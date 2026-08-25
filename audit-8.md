@@ -1,8 +1,7 @@
 # Audit 8 — choice-free relation-bearing localization
 
-Status: active; Works 119--121 are complete.  Work 122 is active under the
-counterexample fallback below, while Work 123 remains a contract obligation
-and is not yet claimed.
+Status: active; Works 119--122 are complete.  Work 123 is active at the one
+bounded primitive-shell three-cell and is not yet claimed.
 
 Audit 8 is the successor to the completed proof-relevant categorical
 promotion in Audit 7.  It does not reopen or mutate Works 117--118.  Its
@@ -118,14 +117,20 @@ strongest honestly occurrence-complete subpresentation.  A fourth case may
 not be hidden as disjoint, and `18 x 18` or `649` may not be reported as a
 realized occurrence census.
 
-Current finding: the expected trichotomy is false.  Disjoint selected face
+Disposition: complete under the required counterexample fallback.  The
+expected trichotomy is false.  Disjoint selected face
 sets can compete for the same created diagonal, so neither residual leg is
 admitted; a one-triangle overlap can likewise have both prospective pentagon
 legs blocked by an existing complement edge.  Even one geometric diagonal
-has multiple exact ordering/schema payloads.  Work 122 must preserve these
-counterexamples, use an actual bounded five-cycle search for positive
-pentagons, and claim completeness only for the fixed Work-115 reverse-collared
-hexagon unless a stronger exact theorem is genuinely proved.
+has multiple exact ordering/schema payloads.  Work 122 preserves these
+counterexamples and uses an actual bounded five-cycle search for positive
+pentagons.  The only promoted occurrence-complete presentation is the fixed
+Work-115 reverse-collared hexagon: exactly 14 objects, 42 directed arrows,
+three squares, and six pentagons.  The generic Lean theorem instead quantifies
+over actually supplied typed face cells.  Their quotient descent preserves
+the complete choice diagram and `pi0 = c` without constructing a cell from
+parallel endpoints.  Ordinary and genuinely fresh external-cache Experiment
+137 runs each complete `135 PASS, 0 FAIL`.
 
 ## 6. Work-123 contract — the bounded primitive three-cell
 

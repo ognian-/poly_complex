@@ -151,7 +151,8 @@ def _map_descriptor(descriptor, mapping):
     raise GradedConstructorPairRegistryError("another descriptor kind appeared")
 
 
-def _canonical_germ_for_order(source, descriptors, retain_label_equalities=True):
+def _canonical_germ_for_order(source, descriptors, retain_label_equalities=True,
+                              return_mapping=False):
     """Return the exact local tuple for one ordering of a move pair."""
     descriptors = tuple(tuple(descriptor) for descriptor in descriptors)
     core = set()
@@ -248,11 +249,17 @@ def _canonical_germ_for_order(source, descriptors, retain_label_equalities=True)
             (mapping[vertex], raw[vertex][0], raw[vertex][1], raw[vertex][2])
             for vertex in vertices
         ))
-        candidates.append((
+        encoded = (
             mapped_faces, normalized_labels, normalized_descriptors,
             attributes,
-        ))
-    return min(candidates, key=repr), permutation_count
+        )
+        candidates.append((encoded, tuple(sorted(mapping.items()))))
+    encoded, mapping = min(
+        candidates, key=lambda row: (repr(row[0]), row[1])
+    )
+    if return_mapping:
+        return encoded, permutation_count, dict(mapping)
+    return encoded, permutation_count
 
 
 def _canonical_germ(source, descriptors):
@@ -272,6 +279,22 @@ def _canonical_law_germ(source, descriptors):
         source, descriptors[::-1], retain_label_equalities=False
     )
     return min(forward, reverse, key=repr), max(count_forward, count_reverse)
+
+
+def _canonical_law_germ_with_witness(source, descriptors):
+    """Return a canonical law germ, vertex map and pair-swap witness."""
+    forward, count_forward, mapping_forward = _canonical_germ_for_order(
+        source, descriptors, retain_label_equalities=False,
+        return_mapping=True,
+    )
+    reverse, count_reverse, mapping_reverse = _canonical_germ_for_order(
+        source, descriptors[::-1], retain_label_equalities=False,
+        return_mapping=True,
+    )
+    if (repr(forward), tuple(sorted(mapping_forward.items()))) <= (
+            repr(reverse), tuple(sorted(mapping_reverse.items()))):
+        return forward, max(count_forward, count_reverse), mapping_forward, False
+    return reverse, max(count_forward, count_reverse), mapping_reverse, True
 
 
 def _guard_locality(source, descriptors) -> tuple[int, int, bool]:

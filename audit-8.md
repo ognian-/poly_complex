@@ -1,7 +1,8 @@
 # Audit 8 — choice-free relation-bearing localization
 
-Status: active; Works 119--120 are complete.  Work 121 is next, while Works
-122--123 remain contract obligations and are not yet claimed.
+Status: active; Works 119--121 are complete.  Work 122 is active under the
+counterexample fallback below, while Work 123 remains a contract obligation
+and is not yet claimed.
 
 Audit 8 is the successor to the completed proof-relevant categorical
 promotion in Audit 7.  It does not reopen or mutate Works 117--118.  Its
@@ -86,6 +87,17 @@ through this first global relation-bearing quotient.
 
 The result is global plumbing, not interaction coherence.
 
+Disposition: complete.  Exact raw reversal is impossible because vertical
+histories grow under a move followed by its raw inverse.  Work 121 therefore
+uses the honest typed symmetric completion on the unchanged history-sensitive
+objects: each verified raw seed `g` indexes distinct positive tokens `F(g)`
+and `R(g)`, with reversal toggling them.  `R(g)` is neither a raw step nor a
+pre-existing inverse payload.  Exactly two inverse-bigon constructor/boundary
+schemas prove
+`Q(R(g)) = Q(F(g))^-1`; the full Work-119 diagram descends and its transported
+categorical `pi0` map remains `c`.  No interaction cell or thinness claim is
+introduced.
+
 ## 5. Work-122 contract — occurrence-complete Z22 interactions
 
 For coinitial all-zero, fully collared Z22 occurrences on arbitrary admitted
@@ -105,6 +117,15 @@ counterexample and replace it only by the exact exhaustive taxonomy or the
 strongest honestly occurrence-complete subpresentation.  A fourth case may
 not be hidden as disjoint, and `18 x 18` or `649` may not be reported as a
 realized occurrence census.
+
+Current finding: the expected trichotomy is false.  Disjoint selected face
+sets can compete for the same created diagonal, so neither residual leg is
+admitted; a one-triangle overlap can likewise have both prospective pentagon
+legs blocked by an existing complement edge.  Even one geometric diagonal
+has multiple exact ordering/schema payloads.  Work 122 must preserve these
+counterexamples, use an actual bounded five-cycle search for positive
+pentagons, and claim completeness only for the fixed Work-115 reverse-collared
+hexagon unless a stronger exact theorem is genuinely proved.
 
 ## 6. Work-123 contract — the bounded primitive three-cell
 

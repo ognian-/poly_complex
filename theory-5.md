@@ -327,3 +327,85 @@ nonemptiness witnesses, presentations, and target groupoids remain
 uncompared.  Vertical, wallet, structural, Z13, and Z31 occurrence
 completeness, global double or globular coherence, convergence, and finite
 derivation type remain beyond Audit 8.
+
+## 10. Registered reverses by symmetric completion
+
+The exact v3.1 objects are history-sensitive.  A raw vertical move followed
+by its raw inverse restores the current fibre state and the legacy object
+digest, but changes the certified history length from zero through one to
+two.  Consequently the raw return object is not the original exact object.
+There is no honest endpoint-exact involution on raw `V31TotalStep` payloads
+without erasing proof-relevant object data.
+
+Work 121 instead replaces the directed generator quiver of exact v3.1 by a
+typed symmetric completion on the same history-sensitive objects.  Every
+verified seed `g : X -> Y` gives two positive tokens
+
+```text
+F(g) : X -> Y,
+R(g) : Y -> X.
+```
+
+The registered-reverse operation toggles those constructors and is exactly
+involutive.  `R(g)` is not a raw v3.1 step, not an already registered inverse
+payload `F(h)`, and not definitionally the formal free-groupoid inverse of
+`F(g)`.  Full typed certificate tokens bind the seed and both exact endpoints;
+the 21-row executable inventory is only nonvacuity evidence.  A verified seed
+outside that panel with a colliding legacy admission digest demonstrates that
+the constructor and validator are genuinely occurrence-indexed rather than
+representative-indexed.
+
+The symmetric semantic relation adds only converse edges.  Lean proves that
+its `EqvGen` components are exactly the original directed components, so the
+object-level moduli problem is unchanged.  The symmetric free groupoid then
+receives precisely two primitive inverse-bigon constructor schemas:
+
+```text
+F(g);R(g) => id_X,
+R(g);F(g) => id_Y.
+```
+
+They are indexed by any symmetric generator.  Indexing once by `F(g)` and
+once by `R(g)` therefore gives redundant proof-relevant inhabitants with the
+same two boundary pairs; “two” refers to the constructor/boundary schemas,
+not to the cardinality of all formal inhabitants over one raw seed.
+
+Applying the Work-120 typed quotient proves
+
+```text
+Q(R(g)) = Q(F(g))^(-1)
+```
+
+for every generator.  This equality is earned after quotienting by declared
+cells; it is neither a source definitional equality nor an equation inferred
+from endpoints.  No square, pentagon, or other geometric interaction enters
+this quotient.
+
+The complete Work-119 comparison descends.  The coefficient and
+normal-coordinate functors and every selected functor factor uniquely; both
+natural-isomorphism families descend with their components; the Codiscrete
+selection diagram, constant normal diagram, and their natural trivialization
+are reconstructed.  The coefficient/normal factorization and the
+change-of-choice factorization through normal coordinates remain valid.
+
+Because the quotient is same-object and its canonical functor is full, Work
+121 constructs an actual connected-component equivalence.  Transport through
+the raw-to-symmetric component equivalence gives
+
+```text
+pi0(descended normal-coordinate functor)
+  = Work119 pi0(N)
+  = c.
+```
+
+Surjectivity is unchanged.  Noninjectivity and nonbijectivity still require
+`UniformResidualStabilization` and one supplied realized polynomial.  The
+descent supplies no faithfulness, quotient equivalence, source thinness, or
+new comparison across different choice families.
+
+Thus Work 121 closes the global inverse-plumbing layer while preserving the
+interaction frontier.  The next stage must determine which Z22 interaction
+cells are actually admitted.  In particular, overlap cardinality cannot be
+used by itself to manufacture an identity, square, or pentagon; failed
+residual guards and proof-relevant occurrence multiplicities have to be kept
+in the classifier.

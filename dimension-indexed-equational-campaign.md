@@ -1,6 +1,6 @@
 # Dimension-Indexed Equational Geometry campaign
 
-Status: **active**.  Work 126 is complete; Work 127 is next.
+Status: **active**.  Work 127 is complete; Work 128 is next.
 
 Immutable root: `94f3f619047176746d0155f31ec6dce429e13dbd`
 (`Work 123`).
@@ -55,7 +55,7 @@ node with distinct scoped records, not two laws.
 | 124 | complete | finite many-sorted signatures, intrinsically sorted terms, total/partial algebras, strong satisfaction, four literal rank kinds, a nondegenerate three-level magma tower, term interpretations, and exact image/surjective/injective/isomorphic transport with sharp controls | `exp139`: ordinary and fresh runs each `230 PASS, 0 FAIL` (`142` adversarial); infrastructure only, with no implication atlas, proof cells, EML compiler, rank repair, or geometry |
 | 125 | complete | exhaustive eight-law ETP micro-atlas over all 19,700 labeled magmas of orders 1--3 and a 1,008-record nondegenerate `1-2-3` tower panel; exact general/all-finite classification on the selected panel, retained countermodels/countertowers, reductions, and unrestricted/coordinate tower equality controls | `exp140`: ordinary and fresh runs each `106 PASS, 0 FAIL` (`39` adversarial); unrestricted tower-relative implication is exactly local implication, while three edges at each nontrivial rank are tagged selection-induced only at the frozen panel |
 | 126 | complete | exact source-law-only contextual derivation classification on the frozen eight-law panel: 19 canonical positive paths, 45 finite-countermodel nonderivability witnesses, 22 named paths/33 primitive occurrences, two nonexhaustive parallel families, one named macro, exactly one declared definition-expansion cell, and three bounded-only obstruction controls | **Gate A passed:** `exp141`: ordinary and fresh runs each `139 PASS, 0 FAIL` (`69` adversarial); retain the proof-relevant compiler and selected-panel completeness theorem while bounded tower effects remain model-selection evidence, not rewrite rules |
-| 127 | planned | shared representation/compiler interface with domains, branches, traces, evaluator squares, DAG costs, guards, rank skips, phantoms, and geometric costs; instantiate a safe EML panel | numerical agreement never counts as an identity or geometric morphism |
+| 127 | complete | strict-real seven-operation EML compiler through typed R0/R1/R2 layers, formal maximal-domain/evaluator squares, 17 helper certificates, exact tree/DAG/guard costs, optimized multiplication and reciprocal controls, guarded sign branches, and separately absent rank-skip/phantom/active-face/chain/geometric costs | `exp142`: ordinary and fresh runs each `155 PASS, 0 FAIL` (`73` adversarial); the scoped compiler is proved, but numerical agreement, smaller syntax, and direct factorization are not identity, optimality, or geometric-morphism evidence |
 | 128 | planned | bounded proof-producing bake-off for alternative binary bases, including linear/affine diagrams and invertible group-word or heap/torsor syntax | rank coverage, proofs, domain honesty, cost, and realizability separately; no hidden constants or completeness claim |
 | 129 | planned | cheap group-per-dimension and rank-factorization pilots: abelian chain/simplicial route first, nonabelian crossed-module only if earned; adjacent, skip, split/phantom, and branch controls | **Gate B:** accept either an honest square/factorization or a sharp scoped obstruction |
 | 130 | planned | synthesize earned nodes and typed arrows into a representation atlas; compare alternate paths and decide re-entry to the primary theory | only here may an entry become `promoted`; no chain-to-geometry or bounded-to-global inference |
@@ -151,6 +151,32 @@ tower panel.  This explains the finite signal as model selection at that
 cut; it does not turn the panel condition into an equation premise.  Magma
 `*`, rewrite paths, comparison cells, tower coordinates, and chain shadows
 retain their distinct roles.
+
+## Work-127 release boundary
+
+Work 127 fixes the strict-real partial operation
+`E(a,b)=exp(a)-log(b)`: both children must be defined and the right value must
+be positive.  Intrinsically one-sorted source syntax for
+`id/exp/log/neg/add/mul/inv` factors through named guarded helpers into pure
+constant-`1`/binary-`E` syntax.  The Lean theorem proves equality of maximal
+domains and evaluator values for every source term, while the executable
+binds raw target trees and records theorem-normalized forms and exact proof
+identifiers.
+
+The main local discovery replaces the 1,097-gate total multiplication
+baseline with the domain-equivalent 361-gate positive-product subtraction
+and then reduces the branch-free reciprocal from 120,365 to 2,296 gates.
+These are exact live tree costs, not minimality results.  Separate positive
+and negative reciprocal branches have disjoint guards exhausting the nonzero
+domain.  Six negative controls retain real undefinedness, totalized-log
+misbehavior, and the principal-complex branch mismatch.
+
+The compiler has literal rank `representation:1` and ordered layers
+`R0-source/R1-guarded/R2-eml`.  Rank-skip cost, phantom count, active-face
+count, chain cost, and geometric cost are separately absent.  Thus the
+factorization is a reusable representation interface, not a geometric
+factorization.  Work 128 compares it against genuinely different bases
+without treating EML as the frozen ontology.
 
 ## Discovery protocol
 

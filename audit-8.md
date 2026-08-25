@@ -1,0 +1,143 @@
+# Audit 8 — choice-free relation-bearing localization
+
+Status: active; Work 119 is complete.  Work 120 is next, while Works
+121--123 remain contract obligations and are not yet claimed.
+
+Audit 8 is the successor to the completed proof-relevant categorical
+promotion in Audit 7.  It does not reopen or mutate Works 117--118.  Its
+purpose is to remove the selected-section dependency from the categorical
+comparison, introduce only explicitly declared literal two-cells, transport
+the localization through their honest quotient, and finally fill the one
+bounded primitive shell isolated by Work 115.
+
+## 1. Frozen input
+
+The immutable input is commit `a1b223d` (`Work 118`), including
+`theory-4.md`, `theorem-ledger-4.json`, `audit-7.md`, and every Work-109--118
+certificate and gate.  Audit 8 writes successor artifacts only.
+
+The exact presentation remains
+
+```text
+M_total/post-audit5/defect-wallet-pilot/v3.1
+9fa906d3cb8373e0b519b27b94f9660028e32b84340a18c8a7c3ffaa81c818de.
+```
+
+## 2. Work-119 contract — canonical normal-coordinate descent
+
+For one fixed literal presentation, one fixed `Choice` family, and one fixed
+nonemptiness witness, Work 119 must construct the functor
+
+```text
+N : LiteralPathGroupoid -> MorsePathGroupoid
+```
+
+which sends a literal object directly to its realized normal coefficient and
+sends a generator through equality transport between those normal objects.
+It must then prove, for every selected section `q`, an actual natural
+isomorphism
+
+```text
+theta(q) : F_q ~= N
+```
+
+whose component is the exact selected contraction.  The Work-118 comparison
+must factor as
+
+```text
+eta(q,r) = theta(q) ; theta(r)^(-1).
+```
+
+Selections form the objects of `Codiscrete (forall sphere, Choice sphere)`.
+The assignment `q |-> F_q`, with the Work-118 comparisons on its unique
+arrows, must be an actual functor into the functor category and must be
+naturally isomorphic to the constant diagram at `N` without choosing a base
+section.  Work 119 must also prove that `N`, hence every `F_q`, maps any two
+parallel literal paths to the same Morse arrow, and that the actual
+categorical connected-component map remains the frozen comparison `c`.
+
+This is not equality of the selected functors, uniqueness of all natural
+isomorphisms, contractibility of target hom-sets, an automorphism-natural
+selector, or a comparison between different choice families or target
+groupoids.
+
+## 3. Work-120 contract — typed two-presentations and quotient descent
+
+Work 120 must define a Type-valued primitive two-cell presentation over a
+groupoid, with separately stored parallel left and right boundary arrows.  It
+must form the actual `CategoryTheory.Quotient` category, prove that it is a
+groupoid, and expose declared-cell soundness, factorization, uniqueness, and
+natural-isomorphism lifting APIs.  It must also compile Work 115's
+`FilledPath` and `PathDerivation` syntax into this quotient and prove the
+compiler sound by induction.
+
+Endpoint equality is only a typing condition.  It cannot create a two-cell,
+and Audit 8 never quotients all parallel paths by decree.
+
+## 4. Work-121 contract — universal inverse bigons
+
+Work 121 must add a registered-reverse operation to the exact `v3.1` typed
+generator interface.  The operation must cover every supported typed
+occurrence and both directions, preserve exact endpoints, be involutive, and
+satisfy double reversal.  Two explicitly declared inverse-bigon schemas must
+then imply in the quotient that every registered reverse equals the formal
+groupoid inverse.  The complete Work-119 choice-free diagram must descend
+through this first global relation-bearing quotient.
+
+The result is global plumbing, not interaction coherence.
+
+## 5. Work-122 contract — occurrence-complete Z22 interactions
+
+For coinitial all-zero, fully collared Z22 occurrences on arbitrary admitted
+carriers, Work 122 must decide the exact support-incidence classifier.  The
+expected cases are identical branches, distinct disjoint supports producing
+a Peiffer square, and distinct supports sharing one triangle producing a
+pentagon.  Every proved nontrivial case must receive a typed,
+occurrence-complete schema with exact common target and boundary replay.
+
+A concrete Lean adapter must specialize the schemas to Work 115's fixed
+atlas and recover exactly its 14 objects, 42 directed arrows, three squares,
+and six pentagons.  The quotient localization and its `pi0 = c` theorem must
+remain independent of choice.
+
+If the expected trichotomy is false, Audit 8 must retain an executable
+counterexample and replace it only by the exact exhaustive taxonomy or the
+strongest honestly occurrence-complete subpresentation.  A fourth case may
+not be hidden as disjoint, and `18 x 18` or `649` may not be reported as a
+realized occurrence census.
+
+## 6. Work-123 contract — the bounded primitive three-cell
+
+Only after Work 122 transports the square and pentagon schemas may Work 123
+globularize the Work-115 signed nine-face cellular cycle.  It must construct
+two explicit parallel composites of typed two-cells, using all nine faces in
+pinned order and orientation, and attach one local three-cell with exactly
+that boundary.  Its cellular shadow must satisfy `d2 * d3 = 0`; the image of
+`d3` must be the primitive rank-one kernel and must kill the displayed
+bounded `H2` generator.
+
+Whiskering and interchange may be tested and proved for this exact local
+construction.  The result is not arbitrary-context three-coherence, global
+double or globular coherence, convergence, or finite derivation type.
+
+## 7. Release discipline
+
+Every work must contain a deterministic Python certificate with a fail-closed
+public verifier, a Lean theorem surface without `sorry`, `admit`, custom
+axioms, or `unsafe` escape, and a focused experiment that performs both the
+authoritative run and an isolated rebuild.  Exact sources and reports are
+digest-pinned and attacked by semantic, type-confusion, cache, mutation, and
+scope-promotion regressions.  Independent semantic, formal, and gate lanes
+must reconstruct each result after repairs.
+
+The works are committed separately as `Work 119`, `Work 120`, `Work 121`,
+`Work 122`, and `Work 123`.  Audit 8 closes only after all five commits pass
+their gates and the worktree is clean.
+
+## 8. Retained global frontier
+
+Audit 8 does not discharge the vertical, wallet, structural, Z13, or Z31
+occurrence families.  The tagged `649` budget remains a planning matrix, not
+a census.  A bounded Z22 quotient and one bounded three-cell do not imply a
+complete presentation of all homotopy levels.  Global double/globular
+coherence, convergence, and finite derivation type remain later campaigns.

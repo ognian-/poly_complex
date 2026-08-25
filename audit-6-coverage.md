@@ -1,6 +1,6 @@
 # Audit-6 coverage ledger
 
-Status: complete through Work 115; Work 116 integration capstone pending.
+Status: complete through Work 116; Audit 6 closed by its global alternative.
 
 This is a versioned successor surface.  It does not replace any Audit-4 or
 Audit-5 artifact.
@@ -11,12 +11,12 @@ Audit-5 artifact.
 |---:|---:|---|---|---|
 | 109 | `exp124` | complete; two-lane repair review passed | `apoly/collared_zero_pachner.py`; `EnvLean/CollaredZeroPachner.lean`; `work-109.md` | full-edge all-zero `Z22`, `Z13/Z31`; arbitrary-context cone-sector lifts; every all-zero bipyramid normalized with exact shortest bounds; no global kernel claim |
 | 110 | `exp125` | complete; three-lane adversarial review passed | `apoly/defect_wallet.py`; `EnvLean/DefectWallet.lean`; `work-110.md` | generic category coboundary/wallet laws; six bounded Work-54 compound cells; exact `0,1-b,1-a,0` pilot with literal empty terminal cap; no generic wallet compiler |
-| 111 | `exp126` | complete obstruction audit; conditional criterion, concrete lift open; three-lane repair review passed | `apoly/occurrence_wallet_obstruction.py`; `EnvLean/OccurrenceWalletObstruction.lean`; `work-111.md` | conditional noncircular rule-to-wallet adapter; Python quotient swap identities; conditional cancellation no-go under extra face persistence; exact Work-79 incidence gap; no v3.2 cells registered |
+| 111 | `exp126` | complete obstruction audit; conditional criterion and absent concrete instance; three-lane repair review passed | `apoly/occurrence_wallet_obstruction.py`; `EnvLean/OccurrenceWalletObstruction.lean`; `work-111.md` | conditional noncircular rule-to-wallet adapter; Python quotient swap identities; conditional cancellation no-go under extra face persistence; exact Work-79 incidence gap; no v3.2 cells registered; Work 112 later refutes the all-four conjunction |
 | 112 | `exp127` | complete; exact v3.1 kernel refutation; three-lane review passed | `apoly/literal_fibred_disposition.py`; `EnvLean/LiteralFibredDisposition.lean`; `work-112.md` | spectrum-blind exhaustive 21-slot admission; six-family derived `(Phi,H,P)` path invariant; EqvGen quotient injection of countable zero-fibre cancellation moduli; independent all-zero prism moduli |
 | 113 | `exp128` | complete; universal certified SDR and `im(Phi)` object-component classification; three-lane repair review passed | `apoly/morse_localization.py`; `EnvLean/MorseLocalizedClassification.lean`; `work-113.md` | choice-carrying generators and free typed zigzags; proof-irrelevant `EqvGen` component truncation; no category/groupoid, literal reflection, or hom-set claim |
 | 114 | `exp129` | complete; three-lane adversarial review passed | `apoly/component_moduli.py`; `EnvLean/ComponentModuliComparison.lean`; `work-114.md` | surjective quotient-set comparison with exact equal-`Phi` kernel; sigma residual decomposition; every realized fibre has an injected `Nat`; no functor or path lift |
 | 115 | `exp130` | complete; three-lane hardening review passed | `apoly/contextual_coherence.py`; `EnvLean/ContextualCoherence.lean`; `work-115.md` | exact 14-object contextual `Z22` atlas; bounded path-class thinness; primitive unfilled `H2 = Z` shell; no global/globular promotion |
-| 116 | `exp131` | pending | — | integrated global capstone and clean-cache replay |
+| 116 | `exp131` | complete; independent semantic, formal, and gate reviews passed | `apoly/audit6_capstone.py`; `EnvLean/Audit6Capstone.lean`; `work-116.md` | right-hand global alternative: generated-SDR components classified by `im(Phi)`; surjective literal comparison with exact kernel and every-fibre residual moduli; bounded coherence kept separate |
 
 ## Work-109 commitments
 
@@ -160,7 +160,26 @@ Audit-5 artifact.
 | theorem certificates | atlas `c67bf4de6b5897b8955065d46710398d6d266b59162b9748ff874f6a5511d1af`; thinness `bda554ee4a8029cb8c350d7b6269dd4431f94f78ee3ba05bdc7aadaae311549b`; shell `d7cac772941df4f9ed2cb51a96a28cf0804b0484c2ef67f2562a08a6232c5efa`; pi0 `144471eb8858812b9217d8e1ebf49608dcf4a6c10df1e303b4d412658d853d20`; seam `caa301a634b769b75c0ebd0ea247247dec7bd05ed58f93fd52d3b21b6e1c8cf0`; debt `575f43cd85606ea3ce60c961185cafe2168e6f6865a6577ee19191ca041ee6c3`; report `c45a8fd4a3c751181cc698e96a7b72a4bc99aa9291e3e0535197d3eab914a777` |
 | focused gate | `exp130`; `190 PASS, 0 FAIL`, including a fresh Work-114 olean dependency overlay and an independent cold Sage report rebuild with identical digest |
 
-## Exact noncoverage after Work 115
+## Work-116 commitments
+
+| commitment | exact value |
+|---|---|
+| capstone | `Audit6/global-stratified-components/v1`; right-hand campaign branch selected |
+| global objects | `L` is the exact 21-slot selected-`v3.1` `EqvGen` quotient; `M` is the object-component quotient of the generated certified-SDR multigraph; `I=im(Phi)` |
+| selected alternative | literal `Phi`-classification is false; `M ~= I`; the induced `c : L -> M` is surjective with `c(l)=c(l')` iff the induced literal `Phi` coordinates agree |
+| residual theorem | `L ~= Sigma(p:I),R_p`; the comparison fibre over `m` is equivalent to `R_(E(m))`; `Nat` injects into every realized residual and comparison fibre; no enumeration or exact countability |
+| Work-111 disposition | the generic adapter and conditional face-persistence theorem are separately proved; Work 112 is independent of them, refutes the concrete all-four lift through cancellation, and leaves factor swap, ordered occurrence swap, and birth individually open |
+| bounded coherence boundary | the Work-115 `14/21/42` atlas, `3+6` fillers, eight eliminations, path-class thinness, primitive unfilled shell, `H2 = Z`, zero global fillers, and non-census budget `649` remain separate from the global component theorem |
+| formal capstone | `GlobalComponentResult`, `Pi0ChoiceResult`, and `BoundedContextualResult`; 27 exact claim-bearing declaration anchors; explicit `LiteralSemanticPresentation`, `UniformResidualStabilization`, and supplied bounded-Tietze seams |
+| formal nonclaims | no constructed category/groupoid, arrow functor/reflection, concrete Python-to-Lean stabilization/Tietze/shell instance, three-cell, global path theory, global/globular coherence, or FDT |
+| source commitments | Python `d82d12b9b3b6437dbeb30b77746d6c557974dd23a21144eb09e35312a8f4da70`; Lean `b84ff7ec2546f5365c57e58b5f4cdaa752b518b3770271c96da708cd08c97c8a` |
+| capstone certificates | manifest `272a9309695bc2e0e6cd8d9cd52cf820b7ffd833dc2aa88129c3a7ada09df0a4`; support `28c3d56e666b37eb70ecf2aee9e8c826860a8bacd9daafd12a49e242d816193d`; global `9239a6ea047c578b86055bdfd52e16180badbcf0d07c9803872c02d06c35d86b`; contextual `fedb947e307911a7a695f4f4d56e2d1b5961181efdd6156d7bc5a547d3e6377a`; formal `b05ab24e0ec97e37395fecfa0cf9e6bad0a532c7bdd9dede61252cf4559fe4cf`; report `a2c6c0a6f50631999d20dc7c2c268bbd4968d2b262232c4020d8fb9c2c145532` |
+| lineage contract | exact Work-109--115 stage order and 907 predecessor checks; each authoritative predecessor gate runs once under distinct cold Python/XDG/tmp roots; serialized observation hashes explicitly do not prove execution, while runner-owned raw transcripts do |
+| Lean release gate | fresh repository-excluded overlay built in order from `CollaredZeroPachner` through `Audit6Capstone`; all eight target products absent before construction |
+| focused gate | `exp131`; `142 PASS, 0 FAIL` plus the seven captured predecessor summaries totaling `907 PASS, 0 FAIL`; aggregate-only cold replay performs zero predecessor executions and zero capstone rebuilds |
+| next frontier | proof-relevant Morse category and deliberately nonconservative arrow comparison; occurrence-complete fillers across all 21 slots; a separately validated three-cell for the primitive shell |
+
+## Exact noncoverage after Work 116
 
 - arbitrary all-zero sphere normalization or enumeration of all literal components;
 - faithful geometric lifts of factor swap, ordered occurrence swap, or birth;

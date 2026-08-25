@@ -1,6 +1,6 @@
 # Audit 6 — collared global-completion campaign
 
-Status: active from the immutable Work-108 frontier.
+Status: complete through the Work-116 integration capstone.
 
 Audit 6 continues the `theory-1.md` / `work-*.md` lineage after the completed
 Audit-5 campaign.  It does not reopen either completed audit.  Its purpose is
@@ -113,10 +113,14 @@ unchanged context, and the terminal wallet must reduce geometrically to the
 canonical empty wallet.  Scalar realizability or a conditional whole-sphere
 transport is insufficient.
 
-Work 111 lifts all four Work-86 occurrence rules—factor swap, occurrence
-swap, opposite-pair cancellation, and birth—through the same wallet/collar
-interface.  It must prove that collection-zero wallets reduce to the empty
-wallet without invoking the desired geometric-kernel theorem.
+Work 111 was tasked with lifting all four Work-86 occurrence rules—factor
+swap, occurrence swap, opposite-pair cancellation, and birth—through the
+same wallet/collar interface.  Its implemented result is a noncircular
+conditional adapter: it proves collection-zero discharge from supplied
+faithful lifts, but constructs no concrete all-four lift.  Work 112 then
+refutes that conjunction for selected `v3.1` through the exact cancellation
+family, while factor swap, ordered occurrence swap, and birth remain
+individually open.
 
 ## 4. Global and localized branches
 
@@ -187,7 +191,7 @@ The experiment number remains `Work + 15`.
 |---:|---:|---|
 | 109 | `exp124` | collared zero-Pachner schemas, cone-sector lifts, and exact bipyramid paths |
 | 110 | `exp125` | defect category, local correction wallets, and Work-54 empty-wallet pilot |
-| 111 | `exp126` | geometric lifts of the four occurrence rules and terminal wallet discharge |
+| 111 | `exp126` | conditional four-rule adapter, face-persistence no-go, and concrete-lift disposition |
 | 112 | `exp127` | literal fibred reduction and geometric-kernel disposition |
 | 113 | `exp128` | universal Morse-localized classification |
 | 114 | `exp129` | component-map or arithmetic-moduli classification |
@@ -213,3 +217,47 @@ instead requires both:
 Finite examples, a successful bipyramid family, formal wallet arithmetic
 without geometric ports, or a common scalar evaluator do not complete the
 campaign.
+
+## 7. Work-116 completion disposition
+
+The preferred branch is refuted for the exact selected relation:
+
+```text
+LiteralClass_v3.1 = false.
+```
+
+Audit 6 succeeds through the stipulated second branch.  With `L` the exact
+selected-`v3.1` literal `EqvGen` quotient, `M` the generated certified-SDR
+object-component quotient, and `I=im(Phi)`, Works 113--116 give
+
+```text
+E : M ~= I,
+c = E^(-1) o Phi_bar : L -> M,
+c is surjective,
+c(l)=c(l') iff Phi_bar(l)=Phi_bar(l'),
+L ~= Sigma (p : I), R_p,
+forall p : I, Nat embeds in R_p,
+forall m : M, Nat embeds in c^(-1)(m).
+```
+
+This is a global classification of the explicitly generated Morse
+object-component set and a global residual-moduli theorem for the original
+literal component set.  It proves that the comparison forgets nontrivial
+literal information in every realized fibre.  It neither constructs a
+category or groupoid structure on the generated multigraph nor upgrades the
+quotient-set comparison to a functor, reflection, or arrow map.
+
+The Work-115 bounded coherence theorem remains a separate conclusion.  Its
+14-object atlas, nine fillers, and eight Tietze eliminations prove path-class
+thinness only in the fixed contextual hexagon.  The primitive `H2 = Z` shell
+has no attached three-cell, and the exact 21-slot presentation has zero
+globally admitted occurrence-complete fillers.  Therefore Audit-6 completion
+does not assert a global literal path theory, global double/globular
+coherence, or finite derivation type.
+
+Work 116 binds the seven predecessor stages, their 907 focused checks, the
+claim-bearing Lean surface, and the exact scope/nonclaim boundary in one typed
+capstone.  Its final gate replays `exp124` through `exp130` once each in order
+from distinct cold cache roots, freshly rebuilds the Lean dependency chain,
+and attacks stage, transcript, type, hash, theorem-surface, and overclaim
+mutations before promotion.

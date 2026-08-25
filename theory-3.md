@@ -70,6 +70,16 @@ path-class quotient thin.  The same two-complex has a primitive unfilled
 `H2 ~= Z` shell, so this local success diagnoses rather than erases the
 remaining three-dimensional and global coherence debt.
 
+Work 116 packages these results into the exact Audit-6 completion
+alternative.  The preferred literal classification is false, but the second
+branch is global: the generated certified-SDR object-component quotient is
+equivalent to `im(Phi)`, while the original literal quotient maps onto it
+with exact equal-`Phi` kernel and decomposes into residual fibres, each of
+which contains an injected copy of `Nat`.  This is the first theorem in the
+lineage that simultaneously classifies the enriched global component set and
+measures, in every realized fibre, the information necessarily forgotten by
+the comparison.
+
 ---
 
 ## 1. Immutable version boundary
@@ -832,3 +842,93 @@ global or globular promotion.  These works do not establish:
   localized fibres, or coherent proof-relevant choice comparisons;
 - double/globular coherence or finite derivation type; or
 - equivalence between literal geometry and the Morse localization.
+
+---
+
+## 12. Audit-6 global component and residual-moduli theorem
+
+Fix the exact selected `v3.1` literal relation and write
+
+```text
+L = LiteralObject / Relation.EqvGen(v3.1),
+I = im(Phi),
+M = GeneratedCertifiedSDRObject / Relation.EqvGen.
+```
+
+Here `M` is the object-component quotient of Work 113's generated multigraph;
+it is not being promoted to a category or groupoid.  Let
+
+```text
+Phi_bar : L -> I
+E       : M ~= I
+c       = E^(-1) o Phi_bar : L -> M.
+```
+
+Works 112--114, assembled by Work 116, prove the right-hand Audit-6
+alternative:
+
+```text
+not LiteralClass_v3.1,
+E : M ~= I,
+c is surjective,
+c(l)=c(l') iff Phi_bar(l)=Phi_bar(l'),
+L ~= Sigma (p : I), R_p,
+c^(-1)(m) ~= R_(E(m)),
+forall p : I, Nat embeds in R_p,
+forall m : M, Nat embeds in c^(-1)(m).
+```
+
+The residual type is
+
+```text
+R_p = {l : L // Phi_bar(l)=p}.
+```
+
+In particular, `c` is globally noninjective, not merely noninjective over the
+zero polynomial.  The literal quotient is therefore not classified by
+`Phi`; instead it is a globally stratified moduli set over `im(Phi)`, with an
+at-least-countable residual stratum above every realized polynomial.  This
+does not enumerate any stratum or prove it countable.
+
+The formal capstone packages the quotient equivalence, comparison
+surjectivity and kernel, sigma decomposition, every-fibre embeddings, and
+the resulting failure of literal completeness under the explicit
+`LiteralSemanticPresentation` and `UniformResidualStabilization` data.  The
+executable Work-114 construction supplies the selected canonical-`G`
+stabilization evidence; it is not definitionally identified with the Lean
+record.  The capstone separately packages Work 115's generic consequence of
+a supplied bounded Tietze certificate and the `pi0` choice-family laws.  It
+does not use the bounded hexagon as evidence for the global component
+theorem.
+
+Thus the strongest global result is an object-component classification of
+the generated Morse localization together with an exact residual-moduli
+theorem for the original literal relation.  It is not a global literal path
+theory, a literal-to-Morse functor or reflection, a hom-set classification,
+or a global/globular coherence theorem.
+
+---
+
+## 13. Next coherent frontier
+
+The capstone changes the natural next question.  Since literal
+component-injectivity is now refuted, trying to recover it by adding unnamed
+cells would erase proved moduli.  A coherent successor should instead make
+that loss of information structural:
+
+1. construct a proof-relevant Morse category (or explicitly presented free
+   groupoid quotient) and an arrow-level, deliberately nonconservative
+   literal-to-Morse comparison whose object truncation is `c`;
+2. construct coherent change-of-tree--cotree two-cells and state precisely
+   which residual literal information the arrow map forgets;
+3. independently replace the seven Work-115 schema-Cartesian budgets by an
+   occurrence-complete overlap census and fillers across all 21 selected
+   slots; and
+4. treat the primitive bounded two-shell by an explicit three-cell, without
+   inferring a globular filler from path-class thinness.
+
+These are separate fronts.  The first develops the global proof-relevant
+localization justified by the component theorem; the second and third test
+global double coherence in the literal presentation; the fourth addresses
+the already isolated three-dimensional obstruction.  Success on one front
+must not be reported as success on the others.

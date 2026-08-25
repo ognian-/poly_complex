@@ -1,6 +1,6 @@
 # Dimension-Indexed Equational Geometry campaign
 
-Status: **active**.  Work 127 is complete; Work 128 is next.
+Status: **active**.  Work 128 is complete; Work 129 is next.
 
 Immutable root: `94f3f619047176746d0155f31ec6dce429e13dbd`
 (`Work 123`).
@@ -56,7 +56,7 @@ node with distinct scoped records, not two laws.
 | 125 | complete | exhaustive eight-law ETP micro-atlas over all 19,700 labeled magmas of orders 1--3 and a 1,008-record nondegenerate `1-2-3` tower panel; exact general/all-finite classification on the selected panel, retained countermodels/countertowers, reductions, and unrestricted/coordinate tower equality controls | `exp140`: ordinary and fresh runs each `106 PASS, 0 FAIL` (`39` adversarial); unrestricted tower-relative implication is exactly local implication, while three edges at each nontrivial rank are tagged selection-induced only at the frozen panel |
 | 126 | complete | exact source-law-only contextual derivation classification on the frozen eight-law panel: 19 canonical positive paths, 45 finite-countermodel nonderivability witnesses, 22 named paths/33 primitive occurrences, two nonexhaustive parallel families, one named macro, exactly one declared definition-expansion cell, and three bounded-only obstruction controls | **Gate A passed:** `exp141`: ordinary and fresh runs each `139 PASS, 0 FAIL` (`69` adversarial); retain the proof-relevant compiler and selected-panel completeness theorem while bounded tower effects remain model-selection evidence, not rewrite rules |
 | 127 | complete | strict-real seven-operation EML compiler through typed R0/R1/R2 layers, formal maximal-domain/evaluator squares, 17 helper certificates, exact tree/DAG/guard costs, optimized multiplication and reciprocal controls, guarded sign branches, and separately absent rank-skip/phantom/active-face/chain/geometric costs | `exp142`: ordinary and fresh runs each `155 PASS, 0 FAIL` (`73` adversarial); the scoped compiler is proved, but numerical agreement, smaller syntax, and direct factorization are not identity, optimality, or geometric-morphism evidence |
-| 128 | planned | bounded proof-producing bake-off for alternative binary bases, including linear/affine diagrams and invertible group-word or heap/torsor syntax | rank coverage, proofs, domain honesty, cost, and realizability separately; no hidden constants or completeness claim |
+| 128 | complete | five-basis proof-producing bake-off: a five-operation full strict-real compiler, one-operation affine difference and group-division/heap fragments, typed positive/sign-log homeomorphisms, and a Möbius strong-domain control; exact bounded syntax censuses and separately absent geometry | `exp143`: ordinary and fresh runs each `89 PASS, 0 FAIL` (`32` adversarial); retain a Pareto family and the XOR/difference/division bridge, with no completeness, scalar winner, carrier realization, or geometric rank |
 | 129 | planned | cheap group-per-dimension and rank-factorization pilots: abelian chain/simplicial route first, nonabelian crossed-module only if earned; adjacent, skip, split/phantom, and branch controls | **Gate B:** accept either an honest square/factorization or a sharp scoped obstruction |
 | 130 | planned | synthesize earned nodes and typed arrows into a representation atlas; compare alternate paths and decide re-entry to the primary theory | only here may an entry become `promoted`; no chain-to-geometry or bounded-to-global inference |
 
@@ -177,6 +177,42 @@ count, chain cost, and geometric cost are separately absent.  Thus the
 factorization is a reusable representation interface, not a geometric
 factorization.  Work 128 compares it against genuinely different bases
 without treating EML as the frozen ontology.
+
+## Work-128 release boundary
+
+Work 128 retains five materially different bases rather than selecting a
+scalar winner.  The direct five-operation basis compiles the full Work-127
+panel in `0/2/2/2/3/1/1` binary gates; difference gives exact affine normal
+forms for `id/neg/add`; right division gives complete reduced group words and
+the derived heap `x*y^-1*z`; typed log coordinates represent positive
+arithmetic; and Möbius matrices expose why equality of projective matrices
+does not erase sequential partial domains.  The exhaustive claims concern
+only the six explicitly bounded raw grammars.
+
+The strongest cross-lineage discovery is the ordinary-subspace
+homeomorphism
+
+```text
+R^x  ~=  C2 x R,
+x/y  |->  (sign(x) XOR sign(y), log|x| - log|y|).
+```
+
+Its sign coordinate is the Work-124 XOR operation and its magnitude
+coordinate is difference.  This is an exact algebraic/topological
+representation bridge of literal rank `representation:1`.  It has no
+geometric rank, active faces, phantoms, carrier cost, or rank-skip cost.
+Positive addition is separately transported by
+`J(a,b)=log(exp(a)+exp(b))`; zero is never smuggled into the positive
+multiplicative sort.
+
+The direct compiler, affine diagrams, group words, homeomorphisms, and
+Möbius domain theorem are proved at their stated scopes.  The basis family
+as a whole remains `bounded-observed`: no bounded enumeration proves global
+minimality or completeness, and none constructs a cell carrier, boundary
+map, `Phi` theorem, or Work-97 reconnection.  Work 129 may test the
+division/difference/sign-XOR network against adjacent chain/simplicial maps
+and private rank repair without converting representation evidence into
+geometry.
 
 ## Discovery protocol
 

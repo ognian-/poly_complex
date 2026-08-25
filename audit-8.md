@@ -1,7 +1,7 @@
 # Audit 8 — choice-free relation-bearing localization
 
-Status: active; Works 119--122 are complete.  Work 123 is active at the one
-bounded primitive-shell three-cell and is not yet claimed.
+Status: complete; Works 119--123 are sealed.  Audit 8 closes at one exact
+bounded primitive-shell three-cell, with the global frontier retained below.
 
 Audit 8 is the successor to the completed proof-relevant categorical
 promotion in Audit 7.  It does not reopen or mutate Works 117--118.  Its
@@ -145,6 +145,18 @@ bounded `H2` generator.
 Whiskering and interchange may be tested and proved for this exact local
 construction.  The result is not arbitrary-context three-coherence, global
 double or globular coherence, convergence, or finite derivation type.
+
+Disposition: complete.  Work 123 constructs two typed composites from the
+exact common equator to the identity, using the upper face order
+`(0,7,6,4,2)` and lower order `(8,5,3,1)`, so every one of the nine fixed
+faces occurs exactly once.  One indexed three-cell has precisely those
+derivations as boundary.  Its cellular image is the primitive rank-one
+kernel generator `(1,-1,1,-1,1,-1,1,1,-1)` of the exact `21 x 9` boundary
+matrix; consequently bounded `H2` is killed and bounded `H3` is zero.  The
+fixed face-`0`/face-`1` interchange routes are separately quotient-sound but
+their derivation terms are not identified.  Ordinary and genuinely fresh
+external-cache Experiment 138 runs each complete `248 PASS, 0 FAIL`, including
+170 adversarial checks and an isolated eight-module Lean rebuild.
 
 ## 7. Release discipline
 

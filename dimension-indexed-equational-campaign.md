@@ -1,6 +1,6 @@
 # Dimension-Indexed Equational Geometry campaign
 
-Status: **active**.  Work 125 is complete; Work 126 is next.
+Status: **active**.  Work 126 is complete; Work 127 is next.
 
 Immutable root: `94f3f619047176746d0155f31ec6dce429e13dbd`
 (`Work 123`).
@@ -54,7 +54,7 @@ node with distinct scoped records, not two laws.
 |---:|---|---|---|
 | 124 | complete | finite many-sorted signatures, intrinsically sorted terms, total/partial algebras, strong satisfaction, four literal rank kinds, a nondegenerate three-level magma tower, term interpretations, and exact image/surjective/injective/isomorphic transport with sharp controls | `exp139`: ordinary and fresh runs each `230 PASS, 0 FAIL` (`142` adversarial); infrastructure only, with no implication atlas, proof cells, EML compiler, rank repair, or geometry |
 | 125 | complete | exhaustive eight-law ETP micro-atlas over all 19,700 labeled magmas of orders 1--3 and a 1,008-record nondegenerate `1-2-3` tower panel; exact general/all-finite classification on the selected panel, retained countermodels/countertowers, reductions, and unrestricted/coordinate tower equality controls | `exp140`: ordinary and fresh runs each `106 PASS, 0 FAIL` (`39` adversarial); unrestricted tower-relative implication is exactly local implication, while three edges at each nontrivial rank are tagged selection-induced only at the frozen panel |
-| 126 | planned | compile selected implications to typed contextual/substitution paths; retain two parallel derivations where available and attach only declared comparison cells | **Gate A:** retain the best reusable proof mechanism, tower phenomenon, or exact obstruction; a scoped pivot is success |
+| 126 | complete | exact source-law-only contextual derivation classification on the frozen eight-law panel: 19 canonical positive paths, 45 finite-countermodel nonderivability witnesses, 22 named paths/33 primitive occurrences, two nonexhaustive parallel families, one named macro, exactly one declared definition-expansion cell, and three bounded-only obstruction controls | **Gate A passed:** `exp141`: ordinary and fresh runs each `139 PASS, 0 FAIL` (`69` adversarial); retain the proof-relevant compiler and selected-panel completeness theorem while bounded tower effects remain model-selection evidence, not rewrite rules |
 | 127 | planned | shared representation/compiler interface with domains, branches, traces, evaluator squares, DAG costs, guards, rank skips, phantoms, and geometric costs; instantiate a safe EML panel | numerical agreement never counts as an identity or geometric morphism |
 | 128 | planned | bounded proof-producing bake-off for alternative binary bases, including linear/affine diagrams and invertible group-word or heap/torsor syntax | rank coverage, proofs, domain honesty, cost, and realizability separately; no hidden constants or completeness claim |
 | 129 | planned | cheap group-per-dimension and rank-factorization pilots: abelian chain/simplicial route first, nonabelian crossed-module only if earned; adjacent, skip, split/phantom, and branch controls | **Gate B:** accept either an honest square/factorization or a sharp scoped obstruction |
@@ -122,6 +122,35 @@ ordinary local countermodels preventing promotion to unrestricted tower
 claims.  Work 126 may compile the eleven general arrows and treat these
 bounded observations only as extra-premise candidates or exact
 nonderivability controls.
+
+## Work-126 release boundary
+
+Work 126 defines a source-equation calculus whose primitive steps retain the
+exact Work-125 law, simultaneous substitution, direction, one-hole context,
+occurrence address, and before/after terms.  Replay reconstructs every focus
+and endpoint; paths must compose at literal intermediate terms.  The formal
+surface proves evaluation soundness for both steps and paths.
+
+On the exact eight-law panel, source-law-only derivability is equivalent to
+the Work-125 general edge matrix.  The positive side has eight reflexive
+root instances and the eleven nonreflexive paths.  The negative side uses
+path soundness plus the six Work-125 finite profiles to retain all 45
+nonderivability witnesses.  This is selected-panel completeness, not a
+global implementation of equational completeness.
+
+The E4 associativity short and long paths have lengths two and three.  The
+two E46 Peiffer siblings have address traces
+`root,left,right,root` and `root,right,left,root`.  These are proof-relevant
+inequality witnesses, not non-homotopy theorems.  A named E4 short-path macro
+has exactly one declared definition-expansion cell.  No constructor infers a
+cell from parallel endpoints, and no E4 or E46 filler is present.
+
+XOR and NOR ordinary magmas refute the three bounded selection-induced edge
+types.  Neither table has a compatible lower completion in the exact 1-2-3
+tower panel.  This explains the finite signal as model selection at that
+cut; it does not turn the panel condition into an equation premise.  Magma
+`*`, rewrite paths, comparison cells, tower coordinates, and chain shadows
+retain their distinct roles.
 
 ## Discovery protocol
 

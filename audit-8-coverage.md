@@ -1,6 +1,6 @@
 # Audit-8 coverage ledger
 
-Status: active; Work 119 is sealed and Works 120--123 remain open.
+Status: active; Works 119--120 are sealed and Works 121--123 remain open.
 
 This successor ledger records earned coverage only.  Planned rows are
 contract obligations, not theorem claims.
@@ -10,7 +10,7 @@ contract obligations, not theorem claims.
 | Work | planned gate | present disposition | exact boundary |
 |---:|---:|---|---|
 | 119 | `exp134` | complete: ordinary and fresh-cache runs each `106 PASS, 0 FAIL`; semantic, formal, and release-reliability lanes pass after repair | canonical normal-coordinate functor, choice-diagram trivialization, arbitrary parallel-image equality, and actual `pi0 = c`; no relation quotient |
-| 120 | `exp135` | pending | generic declared-cell quotient and descent; no new geometric cells |
+| 120 | `exp135` | complete: ordinary and fresh-cache runs each `119 PASS, 0 FAIL`; semantic, formal, and release-reliability lanes pass after repair | generic declared-cell quotient and descent; no new geometric cells |
 | 121 | `exp136` | pending | universal registered-reverse bigons; no interaction coherence |
 | 122 | `exp137` | pending | occurrence-complete all-zero collared Z22 square/pentagon fragment only |
 | 123 | `exp138` | pending | one exact bounded primitive-shell three-cell only |

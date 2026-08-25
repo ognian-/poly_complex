@@ -57,10 +57,12 @@ two parallel literal paths to the same Morse arrow.  Conjugation by
 `theta_q` proves the same statement for every `F_q`.  This does not equate
 the source paths and does not make the whole Morse target thin.  It says that
 the localization image is endpoint-only on each literal hom-set.  Hence any
-future honestly declared relation between parallel literal paths satisfies
-the required map-equality premise for every selected localization,
-independently of choice.  Work 120 must still construct the typed relations,
-their quotient, and the factorization through that quotient.
+honestly declared relation between parallel literal paths satisfies the
+required map-equality premise for every selected localization, independently
+of choice.  Work 120 now supplies the generic typed relation, its honest
+quotient groupoid, and the factorization and natural-isomorphism descent APIs.
+It still does not manufacture a relation from parallel endpoints; Work 121
+must instantiate the API with universal registered-reverse bigons.
 
 The actual categorical connected-component map induced by `N`, transported
 through the proved Work-117 component equivalences, is again the frozen
@@ -196,8 +198,9 @@ panel.
 This theorem has a sharp interpretation.  The Morse comparison cannot
 detect literal loop or parallel-path information.  Future square, pentagon,
 and higher relations therefore meet the map-equality premise once their
-boundaries have been honestly constructed and typed; Work 120 must still
-build the quotient and prove its universal factorization.  Conversely, the
+boundaries have been honestly constructed and typed; Work 120 proves that
+every such cell-respecting functor factors uniquely through the honest
+categorical quotient.  Conversely, the
 theorem supplies no source two-cell, no equality of literal paths, and no
 coherence among possible derivations.  A formal nonfaithfulness result would
 additionally require a formally bridged pair of distinct source arrows;
@@ -243,19 +246,84 @@ declaration.  Its major theorem dependencies are the same standard
 `propext`, `Classical.choice`, and `Quot.sound` dependencies already present
 in the predecessor categorical quotient development.
 
-## 7. Retained boundary and next stages
+## 7. Typed relations and the actual quotient groupoid
 
-Work 119 does not construct a two-presentation or quotient any source paths.
-It does not identify registered reverse generators with formal inverses,
-attach Peiffer squares or overlap pentagons, or fill the Work-115 primitive
-shell.  It does not prove uniqueness of `theta`, uniqueness of all natural
-isomorphisms, target-hom contractibility, an automorphism-natural selector,
-or comparison across different choice types, nonemptiness witnesses,
-presentations, or target groupoids.
+For a groupoid `C`, Work 120 defines a presentation with a Type-valued family
+of cells over each ordered object pair and two separately stored parallel
+boundaries:
 
-The next Audit-8 stages add only explicitly typed relations: generic quotient
-descent in Work 120, universal inverse bigons in Work 121,
-occurrence-complete all-zero collared Z22 square/pentagon schemas in Work 122,
-and the one bounded primitive three-cell in Work 123.  Vertical, wallet,
-structural, Z13, and Z31 occurrence completeness, global double or globular
-coherence, convergence, and finite derivation type remain beyond Audit 8.
+```text
+Cell(X,Y) : Type,
+leftBoundary(cell), rightBoundary(cell) : X -> Y.
+```
+
+Its primitive hom relation is inhabited exactly when a supplied cell has the
+two requested boundaries.  Equal endpoints are only the typing condition;
+they provide no inhabitant.  This remains true in the empty presentation even
+for an arrow paired with itself.
+
+The relation-bearing source is the actual mathlib category
+
+```text
+Q(P) = CategoryTheory.Quotient(P.homRel).
+```
+
+It inherits a groupoid structure from `C`.  Its canonical functor identifies
+the two boundaries of every declared cell, and its equality theorem has the
+exact form
+
+```text
+Q(P)(f) = Q(P)(g)
+  iff EqvGen(CompClosure(P.homRel))(f,g).
+```
+
+Thus whiskering, symmetry, and transitivity arise from the generated
+categorical closure.  The raw relation is not broadened to a congruence or to
+all parallel arrows.
+
+If `F : C -> D` maps every supplied cell boundary pair equally, Work 120
+constructs a unique functor `descend(P,F) : Q(P) -> D` whose precomposition
+with the quotient functor is exactly `F`.  Equality of quotient functors and
+natural transformations is detected after that precomposition.  Natural
+isomorphisms lift as well, so a natural isomorphism between two
+cell-respecting source functors descends between their factorizations.  In
+particular, any endpoint-only functor respects any honestly supplied
+presentation, but this observation still supplies no cell.
+
+## 8. Compiling the Work-115 proof-relevant syntax
+
+Work 120 wraps one Work-115 `FiniteReversibleGraph` as a local quiver and
+takes the free groupoid on all of its directed edges.  The compiler sends
+`nil` to an identity, `single(edge)` to the positive free-groupoid generator,
+and binary `append` to composition.  A registered reverse edge is compiled
+as its own positive-generator term; it is not silently compiled as a formal
+inverse, and no arrow inequality is claimed.
+
+The derived two-presentation has only three primitive constructor families:
+the two orientations of inverse bigons and the supplied face cells.  The
+left and right boundaries of each are compiled separately.  Induction over
+all ten `PathDerivation` constructors proves equality of the compiled quotient
+arrows.  Consequently Work 115's old hom-wise `FilledPathClass` quotient maps
+canonically into the appropriate hom-set of the honest quotient category.
+
+Only soundness is proved.  The map from `FilledPathClass` is not claimed
+injective, surjective, or an equivalence, and Work 115's bounded thinness does
+not transfer without such additional input.  The Python atlas remains finite
+predecessor evidence rather than a constructed Lean face-presentation term.
+
+## 9. Retained boundary and next stages
+
+Works 119--120 still do not identify every exact v3.1 registered reverse with
+the corresponding formal inverse; Work 121 supplies that occurrence-universal
+operation and its bigon cells and then descends the complete choice-free
+diagram.  No new Peiffer square or overlap pentagon is attached in Work 120,
+and the Work-115 bounded faces are not promoted to occurrence-complete
+schemas; that classifier belongs to Work 122.  The primitive nine-face shell
+remains unfilled until Work 123.
+
+Quotient equality does not retain a unique derivation witness and proves no
+uniqueness or contractibility of two-cells.  Different choice types,
+nonemptiness witnesses, presentations, and target groupoids remain
+uncompared.  Vertical, wallet, structural, Z13, and Z31 occurrence
+completeness, global double or globular coherence, convergence, and finite
+derivation type remain beyond Audit 8.

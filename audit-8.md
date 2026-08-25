@@ -1,7 +1,7 @@
 # Audit 8 — choice-free relation-bearing localization
 
-Status: active; Work 119 is complete.  Work 120 is next, while Works
-121--123 remain contract obligations and are not yet claimed.
+Status: active; Works 119--120 are complete.  Work 121 is next, while Works
+122--123 remain contract obligations and are not yet claimed.
 
 Audit 8 is the successor to the completed proof-relevant categorical
 promotion in Audit 7.  It does not reopen or mutate Works 117--118.  Its

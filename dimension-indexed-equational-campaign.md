@@ -1,6 +1,6 @@
 # Dimension-Indexed Equational Geometry campaign
 
-Status: **active**.  Work 124 is complete; Work 125 is next.
+Status: **active**.  Work 125 is complete; Work 126 is next.
 
 Immutable root: `94f3f619047176746d0155f31ec6dce429e13dbd`
 (`Work 123`).
@@ -53,7 +53,7 @@ node with distinct scoped records, not two laws.
 | Work | state | coherent scope | decision boundary |
 |---:|---|---|---|
 | 124 | complete | finite many-sorted signatures, intrinsically sorted terms, total/partial algebras, strong satisfaction, four literal rank kinds, a nondegenerate three-level magma tower, term interpretations, and exact image/surjective/injective/isomorphic transport with sharp controls | `exp139`: ordinary and fresh runs each `230 PASS, 0 FAIL` (`142` adversarial); infrastructure only, with no implication atlas, proof cells, EML compiler, rank repair, or geometry |
-| 125 | planned | exhaustive tiny ETP micro-atlas for frozen finite magmas and compatible towers; distinguish general, finite, bounded, local, and tower-relative implication | every positive edge gets exhaustive evidence; every absent edge gets a retained countermodel or countertower; no full-ETP claim |
+| 125 | complete | exhaustive eight-law ETP micro-atlas over all 19,700 labeled magmas of orders 1--3 and a 1,008-record nondegenerate `1-2-3` tower panel; exact general/all-finite classification on the selected panel, retained countermodels/countertowers, reductions, and unrestricted/coordinate tower equality controls | `exp140`: ordinary and fresh runs each `106 PASS, 0 FAIL` (`39` adversarial); unrestricted tower-relative implication is exactly local implication, while three edges at each nontrivial rank are tagged selection-induced only at the frozen panel |
 | 126 | planned | compile selected implications to typed contextual/substitution paths; retain two parallel derivations where available and attach only declared comparison cells | **Gate A:** retain the best reusable proof mechanism, tower phenomenon, or exact obstruction; a scoped pivot is success |
 | 127 | planned | shared representation/compiler interface with domains, branches, traces, evaluator squares, DAG costs, guards, rank skips, phantoms, and geometric costs; instantiate a safe EML panel | numerical agreement never counts as an identity or geometric morphism |
 | 128 | planned | bounded proof-producing bake-off for alternative binary bases, including linear/affine diagrams and invertible group-word or heap/torsor syntax | rank coverage, proofs, domain honesty, cost, and realizability separately; no hidden constants or completeness claim |
@@ -87,6 +87,41 @@ any compiler between them.  Work 123's `D2`/`D3` coordinates have literal
 `chain-linearization` rank and are not this tower's globular source/target
 maps.  `Phi` is carrier aggregation and does not occur in the Work-124
 algebra or its transport theorems.
+
+## Work-125 release boundary
+
+Work 125 uses the exact ETP panel
+`E3/E4/E5/E40/E43/E46/E3722/E4512`.  Lean proves the eleven
+nonreflexive unrestricted implications and supplies six explicit finite
+profiles covering all 45 false ordered pairs.  Hence the selected general
+and all-finite matrices coincide.  The exhaustive carrier-`<=3` census also
+matches that matrix; this agreement does not claim that enumeration through
+three elements decides an arbitrary law outside the selected panel.
+
+Constant identity towers prove that unrestricted tower-relative implication
+is equivalent to local implication.  Coordinatewise `A/A^3/A^4` towers are
+a nondegenerate equality control.  The separately named finite panel has
+carrier sizes `1/2/3`, distinct surjective upper boundaries, 1,008 labeled
+records, 92 source/target-preserving isomorphism orbits, and 16,128 checked
+vertical law descents.
+
+Relative to unrestricted implication the bounded panel has five extra lower
+edges and three extra upper edges.  Two lower edges already occur in the
+ordinary carrier-`<=2` cut.  After that exact-size control, the genuine
+selection-induced observations are precisely
+
+```text
+E43   -> E3722
+E43   -> E4512
+E4512 -> E3722
+```
+
+at both nontrivial ranks.  They are retained with exact scope
+`bounded-nondegenerate-tower-1-2-3` and verdict `bounded-tower-only`, with
+ordinary local countermodels preventing promotion to unrestricted tower
+claims.  Work 126 may compile the eleven general arrows and treat these
+bounded observations only as extra-premise candidates or exact
+nonderivability controls.
 
 ## Discovery protocol
 

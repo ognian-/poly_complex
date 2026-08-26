@@ -3,7 +3,7 @@
   "campaign": "dimension-indexed-equational-geometry/v1",
   "immutable_root_commit": "94f3f619047176746d0155f31ec6dce429e13dbd",
   "governing_rule": "freeze evidence, not ontology",
-  "updated_through_work": 128,
+  "updated_through_work": 129,
   "allowed_statuses": [
     "candidate",
     "bounded-observed",
@@ -351,36 +351,52 @@
     {
       "id": "die.group-per-dimension.v1",
       "claim": "A group-per-dimension model may expose useful adjacent morphisms through an abelian chain/simplicial pilot and, only if earned, a crossed-module control.",
-      "current_status": "candidate",
-      "status_history": [{"work": 124, "status": "candidate", "reason": "The magma tower distinguishes boundaries from chain rank but supplies no group or Dold--Kan structure.", "evidence": ["work124-tower-boundary"]}],
-      "rank_coordinates": ["geometric:0..2", "chain-linearization:0..2"],
-      "artifact_role": "work129-candidate",
-      "scope": {"signature": "group and chain operations", "model": "length-three finite pilot", "totality": "total algebra; typed boundary constraints", "equality": "homomorphism, chain, and simplicial identities kept distinct"},
-      "literal_bounds": {"chain_length": 3, "nonabelian_case": null},
-      "evidence": [{"kind": "proposal", "path": "magma-per-dimension.md", "sha256": "45c7c30693b89effb06554f93ed06037387140211865e60c7b63125676a5dc87", "declaration_or_record": "Sections 3--4 and 14"}],
-      "counterexample_or_countertower": null,
+      "current_status": "proved",
+      "status_history": [
+        {"work": 124, "status": "candidate", "reason": "The magma tower distinguishes boundaries from chain rank but supplies no group or Dold--Kan structure.", "evidence": ["work124-tower-boundary"]},
+        {"work": 129, "status": "proved", "reason": "An explicit contractible F3 chain has a bounded Gamma coordinate image satisfying all 79 simplicial identities through degree four and normalizing to the original matrices; an arbitrary-group identity crossed module has a fully checked S3 internal-groupoid instance.", "evidence": ["work129-f3-chain-contraction", "work129-bounded-gamma", "work129-identity-crossed-module", "work129-s3-control"]}
+      ],
+      "rank_coordinates": ["chain-linearization:0..2", "representation:1", "simplicial-degree:plain-0..4", "geometric:absent"],
+      "artifact_role": "work129-proved-algebraic-pilots",
+      "scope": {"signature": "additive F3 chain and simplicial coordinates; separately arbitrary groups with identity boundary and conjugation", "model": "one length-three F3 chain, bounded Gamma degrees 0..4, and the S3 internal-groupoid control", "totality": "total algebra with typed boundaries and composable vertical arrows", "equality": "matrix, chain, bounded simplicial, crossed-module, and internal-groupoid identities kept distinct"},
+      "literal_bounds": {"chain_length": 3, "gamma_max_degree": 4, "gamma_dimensions": [1, 3, 6, 10, 15], "simplicial_identities": 79, "nonabelian_group": "S3", "group_order": 6, "arrow_group_order": 36, "interchange_cases": 46656},
+      "evidence": [
+        {"kind": "proposal", "path": "magma-per-dimension.md", "sha256": "45c7c30693b89effb06554f93ed06037387140211865e60c7b63125676a5dc87", "declaration_or_record": "Sections 3--4 and 14"},
+        {"kind": "executable", "path": "apoly/group_rank_factorization.py", "sha256": "7e1eff92a4540d761b3d2be3dc4dfb6a83264a0ae586710c0c4a5a76605a9bc8", "declaration_or_record": "chain, Gamma, involution, ETP, crossed-module, repair, and ray report 5800ba30f1edea8fd07014d72e771f0958d5e940edef04774e4229b22ad3514b"},
+        {"kind": "formal", "path": "env-lean/EnvLean/GroupRankFactorization.lean", "sha256": "a4695324f9199dca7709941ae075e1d05998f28ca6f28114b69d72ceb0f131d8", "declaration_or_record": "F3 contraction, bounded Gamma identities, involution, identity crossed module, internal groupoid, and absence theorems"},
+        {"kind": "release-gate", "path": "experiments/exp144_group_rank_factorization.py", "sha256": "11c392572250f7e372eb9c0af5244b57c055911e54ef6e4431b0ab78c29716e0", "declaration_or_record": "ordinary and fresh 98 PASS, 0 FAIL (40 adversarial checks)"}
+      ],
+      "counterexample_or_countertower": {"record": "trivial action on S3 transpositions", "meaning": "A group action cannot be replaced by the trivial action in the identity-boundary crossed module when the group is noncommutative."},
       "dependencies": ["die.rank-protocol.v1", "die.xor-tower.fixture.v1"],
       "versioned_successor_of": null,
-      "promotion_criteria": ["honest adjacent algebraic/geometric maps", "literal chain-versus-geometric grading", "cheap abelian pilot before nonabelian expansion"],
+      "promotion_criteria": ["met for honest adjacent algebraic maps and literal rank separation; geometric promotion still requires carrier evidence"],
       "reentry_targets": ["rank-factorization", "primary chain-shadow results"],
-      "retained_nonclaims": ["every geometric rank is a group", "Dold--Kan applies nonabelianly", "chain differentials are globular source/target maps"]
+      "retained_nonclaims": ["every geometric rank is a group", "the bounded coordinate implementation reproves general Dold--Kan", "Dold--Kan applies nonabelianly", "chain differentials are globular source/target maps", "algebraic group levels supply carrier cells"]
     },
     {
       "id": "die.rank-factorization.v1",
       "claim": "A depth-two representation skip may factor through adjacent ranks or a private split/phantom repair with commuting semantic and homotopy squares.",
-      "current_status": "candidate",
-      "status_history": [{"work": 124, "status": "candidate", "reason": "Literal ranks and evaluator squares are available, but no skip, factorization, phantom, or homotopy has been built.", "evidence": ["work124-retained-nonclaim"]}],
-      "rank_coordinates": ["representation:skip-2", "chain-linearization:adjacent", "geometric:candidate"],
-      "artifact_role": "work129-candidate",
-      "scope": {"signature": "selected representation basis", "model": "one depth-two pilot", "totality": "domain-aware", "equality": "semantic square, chain homotopy, and geometric morphism separately"},
-      "literal_bounds": {"skip_depth": 2, "phantom_pairs": null},
-      "evidence": [{"kind": "proposal", "path": "magma-per-dimension.md", "sha256": "45c7c30693b89effb06554f93ed06037387140211865e60c7b63125676a5dc87", "declaration_or_record": "Sections 13--15"}],
-      "counterexample_or_countertower": null,
+      "current_status": "proved",
+      "status_history": [
+        {"work": 124, "status": "candidate", "reason": "Literal ranks and evaluator squares are available, but no skip, factorization, phantom, or homotopy has been built.", "evidence": ["work124-retained-nonclaim"]},
+        {"work": 129, "status": "proved", "reason": "The nonzero direct skip is universally obstructed as a consecutive differential composite, while an explicit four-coordinate F3 private repair satisfies the chain, inclusion/collapse, homotopy, relative-kernel, and non-chain semantic-triangle equations.", "evidence": ["work129-universal-skip-obstruction", "work129-one-phantom-control", "work129-four-coordinate-repair", "work129-semantic-readout-boundary"]}
+      ],
+      "rank_coordinates": ["representation:1", "chain-linearization:0..2", "geometric:absent"],
+      "artifact_role": "work129-proved-coordinate-repair",
+      "scope": {"signature": "one nonzero F3 semantic skip and one private adjacent repair", "model": "explicit F3 matrices on bases x/empty/y and X,W/p+,p-/Y,Ybar", "totality": "total finite linear maps", "equality": "chain equations, coordinate homotopy identities, and non-chain semantic readout kept distinct"},
+      "literal_bounds": {"skip_depth": 2, "inserted_coordinates": 4, "middle_phantom_pair": 2, "target_copy": 1, "lift_copy": 1},
+      "evidence": [
+        {"kind": "proposal", "path": "magma-per-dimension.md", "sha256": "45c7c30693b89effb06554f93ed06037387140211865e60c7b63125676a5dc87", "declaration_or_record": "Sections 13--15"},
+        {"kind": "executable", "path": "apoly/group_rank_factorization.py", "sha256": "7e1eff92a4540d761b3d2be3dc4dfb6a83264a0ae586710c0c4a5a76605a9bc8", "declaration_or_record": "SplitRepairCertificate and exact obstruction controls"},
+        {"kind": "formal", "path": "env-lean/EnvLean/GroupRankFactorization.lean", "sha256": "a4695324f9199dca7709941ae075e1d05998f28ca6f28114b69d72ceb0f131d8", "declaration_or_record": "repair coordinate identities, relative kernel section/readout, semanticReadout_ne_relativeD1, and nonzero_skip_not_consecutive_differentials"},
+        {"kind": "release-gate", "path": "experiments/exp144_group_rank_factorization.py", "sha256": "11c392572250f7e372eb9c0af5244b57c055911e54ef6e4431b0ab78c29716e0", "declaration_or_record": "ordinary and fresh 98 PASS, 0 FAIL (40 adversarial checks)"}
+      ],
+      "counterexample_or_countertower": {"record": "nonzero J and one-middle-coordinate [1] composite", "meaning": "A nonzero semantic skip cannot equal d1*d2 in a chain complex; one inserted middle coordinate still leaves a nonzero composite."},
       "dependencies": ["die.rank-protocol.v1", "die.interpretation.square.v1", "die.group-per-dimension.v1"],
       "versioned_successor_of": null,
-      "promotion_criteria": ["inclusion/collapse maps", "semantic square", "chain square or explicit obstruction", "one-phantom and branch controls"],
+      "promotion_criteria": ["met for the exact F3 private coordinate repair; no general or geometric rank-completion theorem is eligible"],
       "reentry_targets": ["Gate B", "representation atlas"],
-      "retained_nonclaims": ["acyclic chain repair is geometric equivalence", "one phantom always suffices", "exp/log are automatic boundaries"]
+      "retained_nonclaims": ["the semantic readout is a differential", "the relative coordinate matrices construct a quotient", "the displayed identities package a categorical ChainHomotopyEquiv", "acyclic coordinate repair is geometric equivalence", "four inserted coordinates are minimal or universally sufficient", "exp/log are automatic boundaries"]
     },
     {
       "id": "die.work97-frozen-reconnection.v1",

@@ -1,6 +1,6 @@
 # Dimension-Indexed Equational Geometry campaign
 
-Status: **active**.  Work 128 is complete; Work 129 is next.
+Status: **active**.  Work 129 is complete; Work 130 is next.
 
 Immutable root: `94f3f619047176746d0155f31ec6dce429e13dbd`
 (`Work 123`).
@@ -57,7 +57,7 @@ node with distinct scoped records, not two laws.
 | 126 | complete | exact source-law-only contextual derivation classification on the frozen eight-law panel: 19 canonical positive paths, 45 finite-countermodel nonderivability witnesses, 22 named paths/33 primitive occurrences, two nonexhaustive parallel families, one named macro, exactly one declared definition-expansion cell, and three bounded-only obstruction controls | **Gate A passed:** `exp141`: ordinary and fresh runs each `139 PASS, 0 FAIL` (`69` adversarial); retain the proof-relevant compiler and selected-panel completeness theorem while bounded tower effects remain model-selection evidence, not rewrite rules |
 | 127 | complete | strict-real seven-operation EML compiler through typed R0/R1/R2 layers, formal maximal-domain/evaluator squares, 17 helper certificates, exact tree/DAG/guard costs, optimized multiplication and reciprocal controls, guarded sign branches, and separately absent rank-skip/phantom/active-face/chain/geometric costs | `exp142`: ordinary and fresh runs each `155 PASS, 0 FAIL` (`73` adversarial); the scoped compiler is proved, but numerical agreement, smaller syntax, and direct factorization are not identity, optimality, or geometric-morphism evidence |
 | 128 | complete | five-basis proof-producing bake-off: a five-operation full strict-real compiler, one-operation affine difference and group-division/heap fragments, typed positive/sign-log homeomorphisms, and a Möbius strong-domain control; exact bounded syntax censuses and separately absent geometry | `exp143`: ordinary and fresh runs each `89 PASS, 0 FAIL` (`32` adversarial); retain a Pareto family and the XOR/difference/division bridge, with no completeness, scalar winner, carrier realization, or geometric rank |
-| 129 | planned | cheap group-per-dimension and rank-factorization pilots: abelian chain/simplicial route first, nonabelian crossed-module only if earned; adjacent, skip, split/phantom, and branch controls | **Gate B:** accept either an honest square/factorization or a sharp scoped obstruction |
+| 129 | complete | contractible `F3` chain and bounded Gamma coordinates through simplicial degree four; chain involution; exact multiplication/right-division ETP profiles; identity crossed-module/internal-groupoid control on `S3`; universal skip obstruction, four-coordinate private repair, relative-kernel coordinates, and positive/negative EML ray charts | **Gate B passed:** `exp144`: ordinary and fresh runs each `98 PASS, 0 FAIL` (`40` adversarial); adjacent algebraic/representation maps and a sharp repair exist, but no quotient, categorical chain equivalence, carrier geometry, or Phi witness is inferred |
 | 130 | planned | synthesize earned nodes and typed arrows into a representation atlas; compare alternate paths and decide re-entry to the primary theory | only here may an entry become `promoted`; no chain-to-geometry or bounded-to-global inference |
 
 ## Work-124 release boundary
@@ -213,6 +213,51 @@ map, `Phi` theorem, or Work-97 reconnection.  Work 129 may test the
 division/difference/sign-XOR network against adjacent chain/simplicial maps
 and private rank repair without converting representation evidence into
 geometry.
+
+## Work-129 release boundary
+
+Work 129 uses the contractible `F3` chain
+
+```text
+F3 --(1,1)^T--> F3^2 --(2,1)--> F3
+```
+
+and an explicit contraction.  Its bounded `Gamma` coordinates have
+dimensions `1,3,6,10,15` in plain simplicial degrees zero through four, pass
+19 face, 20 degeneracy, and 40 mixed identities, and normalize back to
+dimensions `1,2,1,0,0` with the original differentials.  The coordinate
+comparison is one `representation:1` arrow.  Simplicial degree is not a
+representation or geometric rank, and this finite coordinate construction
+is not a replacement proof of general Dold--Kan.
+
+The nonabelian control is the identity crossed module on an arbitrary group
+with conjugation.  Its `S3` instance has six objects, 36 arrows, and 46,656
+checked interchange cases; a trivial action fails Peiffer on an explicit
+noncommuting pair.  The ETP control distinguishes operation signatures:
+group multiplication has the selected universal profile `{E4512}`, while
+right division has `{E40}`.  `C3`, `C2`, and `S3` provide the exact separating
+profiles, and the unit needed to interdefine multiplication and division is
+charged rather than erased.
+
+For a nonzero depth-two semantic skip, the chain condition gives a universal
+obstruction to literal factorization by two consecutive differentials.  A
+one-middle-coordinate attempt retains a nonzero composite.  The successful
+private `F3` repair inserts four coordinates: one lift copy, a two-coordinate
+middle phantom pair, and one target copy.  Its inclusion, collapse, homotopy,
+and semantic-triangle equations hold in explicit matrices.  The semantic
+readout differs both in codomain from the repair differential and in row from
+the relative differential.  Relative coordinate matrices realize the
+contractible pilot, including an exact coordinate on
+`ker(q0)=span(-Y+Ybar)`; no quotient object or packaged chain-homotopy
+equivalence is constructed.
+
+Finally, EML's operation fails the additive-group identity test at
+`E(0,1)=1`, while the positive and negative logarithmic rays remain honest
+ordinary-subspace representation homeomorphisms carrying reciprocal to
+negation.  Gate B therefore passes at the algebraic and representation
+scope.  It supplies no carrier cells, attaching maps, geometric rank,
+`Phi` witness, or Work-97 reconnection; Work 130 owns the atlas comparison
+and any promotion decision.
 
 ## Discovery protocol
 

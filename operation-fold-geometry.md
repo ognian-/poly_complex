@@ -1,0 +1,1695 @@
+# Witnessed Operation Folds and Computational Geometry
+
+## A discovery charter for unifying arithmetic carriers, ETP, Exp-Minus-Log, factorization, Work2 topology, and metric structure
+
+Status: **research charter and staged work map; no new cross-lineage theorem is claimed**.
+
+Date: 2026-08-26.
+
+Source snapshots:
+
+    primary continuation:
+      audit-4-continuation @ 4e0a6cf9ca2951ca46b1f8caccef1784312d79c6
+      through Work 134
+
+    homology / topology continuation:
+      origin/main @ a06cdf89ddd4526251a034eedc9ba3c3e2e5bf5e
+      through Work2 50
+
+    typed integration charter:
+      typed-complex.md @ 787a0d6
+
+    HDAG fold papers:
+      /home/ogi-agent/matsen/hdag-fold-tex/paper1.tex
+      sha256 3471b905651e29fdcb08fde1ad5d4d685cc29abcc8a4d1170076ee4e3f029ea5
+
+      /home/ogi-agent/matsen/hdag-fold-tex/paper2.tex
+      sha256 6e052440b118e64276a328769d7fd50ea3b6083a7a461a8cd435ebeed6da65b3
+
+      /home/ogi-agent/matsen/hdag-fold-tex/paper3_preview.tex
+      sha256 39d05dd57cf1c16c6872b910fd3eaa8fa42fda6bb30697ca145bb22e5e7293bc
+
+The third HDAG document is a theorem-boundary preview.  Its signed-component
+recursion and arity-nine diagonal calculation are explicitly provisional and
+are not imported by this charter.
+
+This document does not merge Git histories, change any theorem ledger, reopen
+a frozen presentation, identify ETP with Exp-Minus-Log semantics, create a
+primary-carrier-to-Work2 realization, or promote an HDAG theorem to operation
+complexes without an adapter.  It proposes one concrete substrate on which
+those comparisons can be attempted and falsified.
+
+The governing rule remains:
+
+> **Freeze evidence, not ontology.**
+
+The proposed synthesis is:
+
+\[
+\boxed{
+\text{typed local operations}
++
+\text{witnessed occurrence folding}
++
+\text{joint-display structure}
++
+\text{native realization topology}
++
+\text{typed metric geometry}.
+}
+\]
+
+---
+
+## 1. Executive thesis
+
+A mathematical operation in isolation supplies a local rule or relation.
+Placing operations in a complex adds substantially more information:
+
+- which ports and variables are identified;
+- which operation occurrences share a value;
+- which local contexts can occur jointly in one complete realization;
+- which decompositions, proofs, or schedules realize the same boundary map;
+- which transformations commute;
+- which pairwise compatibilities fail to assemble coherently;
+- which loops carry defects, monodromy, or provenance;
+- how far apart alternative realizations are;
+- and how carrier geometry changes or constrains those realizations.
+
+The central candidate object is therefore not a scalar evaluator and not an
+untyped graph.  It is a **witnessed operation fold**:
+
+\[
+q:\coprod_{h\in H}S_h\twoheadrightarrow K,
+\]
+
+where each \(S_h\) is one complete typed operation history or realization,
+the coproduct retains every occurrence separately, and \(q\) identifies
+occurrences only through a declared key and a contextual admissibility test.
+
+The scalar or algebraic value of the result is a decategorification.  It
+forgets occurrence identity, contextual placement, proof lineage, alternative
+factorizations, and the topology of the realization fiber.
+
+The strongest current candidate for the meaning carried by arrangement is:
+
+\[
+\boxed{
+\text{typed co-realizability of local operation patches,
+together with the higher space of their global realizations}.
+}
+\]
+
+For path histories, the HDAG result shows that an exact terminal fold can
+reconstruct the pairwise witness relation used during construction.  For
+branching trees, circuits, and cell complexes this self-witnessing property is
+not available automatically.  Until a theorem proves otherwise, the safe
+persistent object is the fold together with its typed joint-display data.
+
+---
+
+## 2. What the HDAG fold sequence teaches
+
+The three HDAG papers form a useful construction ladder.  The lesson is the
+order in which structure is earned, not a demand that every operation complex
+copy the phylogenetic definitions.
+
+### 2.1 Occurrence-rich unfold and quotient
+
+For a finite history ensemble, Paper 1 takes the disjoint union of all node
+instances and quotients by a merge key.  This separates:
+
+- an occurrence from its quotient class;
+- a cheap key proposing an identification from a predicate admitting it;
+- node-local content from contextual placement;
+- and quotient structure from exactness of the represented ensemble.
+
+The standard stored key is safe against beyond-key phantoms but is neither a
+canonical nor an extremal exact fold.  Coarser exact folds can exist when a
+relational witness predicate controls their new crosses.
+
+### 2.2 Local content is not composability
+
+Paper 1 proves a sharp no-potential statement: a merge key built only from
+node-local state and strictly coarser than the stored key can be defeated by
+parallel contexts.  The quotient then splices an upper context to a lower
+context that never occurred with it.
+
+The reusable distinction is:
+
+    content frame       what a local occurrence computes or stores
+    placement frame     where and with what it may be used
+
+In the operation setting, an opcode, face word, semantic value, support set,
+or endpoint is content.  Port typing, substitution address, collar, domain,
+branch, source incidence, and joint lineage are placement.
+
+### 2.3 Pairwise evidence is not joint realizability
+
+The HDAG witness predicate rejects any merge creating an unrealized pairwise
+cross.  It is sound for phantom exclusion but cannot certify exactness.
+Three contexts can occur in all three pairs while never occurring together in
+one input.
+
+This is the first direct bridge to higher operation geometry.  Pairwise
+witnesses describe a one-skeleton.  Joint witnesses provide the missing
+higher simplices or cubes.
+
+### 2.4 Exactness is separately certified
+
+The history papers distinguish input-derived edges, phantom-freedom,
+extension-freedom, path-set exactness, and path-multiset exactness.  A
+canonical fingerprint certifies the final expressed multiset.
+
+For computations, semantic equality alone is weaker than source-lineage
+exactness.  A provenance phantom may accidentally compute the same function.
+It remains an invalid reconstruction of the source ensemble even when its
+numeric evaluator agrees.
+
+### 2.5 Conditional self-witnessing
+
+Paper 2 proves that an exact path fold reconstructs pairwise co-display from
+reachability.  The witness table can then be construction workspace rather
+than permanent payload.
+
+The path hypothesis is load-bearing.  In a tree, siblings co-occur but are not
+comparable.  Binary EML trees, factorization trees, general circuits, and
+polyhedral carriers therefore require a new displayed-subcomplex notion.
+
+### 2.6 The quotient becomes operational
+
+Paper 3 adds:
+
+- typed semiring queries;
+- proof-carrying edits and reversible journals;
+- direct chain maps, relation-valued spans, and mixed zigzags;
+- Hodge transport defects;
+- state-expanded transaction cubes and relative homology;
+- a proof-relevant word polygraph;
+- formal kernel-pair and Cech coherence;
+- and partition--forest complexes for local fold fibers.
+
+The reusable lesson is that a quotient is not merely compressed storage.  Its
+occurrence classes, lineage, and fibers can support their own operation
+calculus and topology.
+
+---
+
+## 3. The proposed data contract
+
+Fix a typed semantic context
+
+\[
+\Gamma=
+(R,\mathsf{Sort},\mathsf{Eq},\mathsf{Open},\mathsf{Branch},
+\mathsf{Diff},\mathsf{Orient},\mathsf{Mode}),
+\]
+
+using the meanings already declared in typed-complex.md.
+
+A preliminary witnessed operation fold is a record
+
+\[
+\mathsf{OperationFold}_\Gamma=
+\left(
+H,\{S_h\}_{h\in H},U,q,K,\tau,\mathcal W,Z,\mathsf{Cert}
+\right).
+\]
+
+### 3.1 Source histories
+
+Each \(S_h\) is a finite typed open operation history.  The initial admitted
+carrier kinds are deliberately explicit:
+
+    operation_path
+    rooted_term_tree
+    shared_operation_DAG
+    proof_rewrite_path
+    carrier_move_path
+    bounded_cell_diagram
+
+Every source history declares:
+
+- input and output interface;
+- operation and wiring occurrences;
+- port order and sorts;
+- domain and branch records where applicable;
+- source occurrence identifiers;
+- orientation and presentation version;
+- and a canonical normalized encoding.
+
+A path, tree, DAG, and cell diagram are different carrier kinds.  They are not
+coerced to one another merely because all have vertices and edges.
+
+### 3.2 Unfold
+
+The unfold is
+
+\[
+U=\coprod_{h\in H}\operatorname{Occ}(S_h).
+\]
+
+It retains source identity and occurrence multiplicity.  Two occurrences with
+the same syntax or denotation remain different in \(U\).
+
+### 3.3 Fold quotient
+
+The fold map
+
+\[
+q:U\twoheadrightarrow K
+\]
+
+must preserve every structure named by its fold type:
+
+- occurrence sort and operation role;
+- port incidence and order;
+- boundary interface;
+- orientation;
+- guards and branch charts;
+- and any declared carrier attaching data.
+
+The quotient is allowed to forget source identity only in the quotient class.
+The certificate layer continues to know which source occurrences map to each
+class.
+
+### 3.4 Stored key, candidate key, and admissibility
+
+Retain three separate records:
+
+    sigma       full stored occurrence key
+    kappa       cheaper candidate-bucketing key
+    W           contextual merge-admissibility predicate
+
+The stored key should initially include all local typed interface data.
+Candidate keys may use semantic coordinate, operation kind, anchor, support,
+or a witness-profile identifier.
+
+Equality of the candidate key never performs a merge by itself.
+
+An admissibility decision records:
+
+- the proposed classes;
+- every newly combinable typed patch;
+- the witness used for each patch;
+- whether only pairwise or full joint evidence was checked;
+- and the exact source histories carrying that evidence.
+
+### 3.5 Display language
+
+The walks, trees, or subcomplexes combinatorially present in \(K\) are not
+automatically admitted computations.  Define
+
+\[
+\operatorname{Display}(K)
+\]
+
+as the typed language of quotient realizations that satisfy the current
+display policy.
+
+Possible policies include:
+
+    all_typed_paths
+    all_typed_trees
+    source_lifted_only
+    pairwise_witnessed
+    jointly_witnessed
+    exact_fingerprint_certified
+
+The policy name is part of the presentation version.
+
+---
+
+## 4. Joint display as a local-to-global object
+
+Let \(\mathsf{Patch}(K)\) be a category or explicitly finite registry of typed
+open patches of \(K\), with restriction maps given by admissible subpatch
+inclusions.
+
+Define the witness presheaf
+
+\[
+\mathcal W(P)
+=
+\left\{
+(h,\widetilde P):
+\widetilde P\hookrightarrow S_h,\;
+q(\widetilde P)=P
+\right\}.
+\]
+
+This records not merely that the quotient classes of \(P\) appear somewhere,
+but that the full port- and incidence-preserving patch lifts into one source
+history.
+
+Restriction forgets part of a lifted patch.
+
+The presheaf is the safe general object.  Calling it a sheaf requires a
+declared site and proofs of locality and unique gluing.  Those are future
+promotion obligations.
+
+### 4.1 Lineage nerve
+
+A cheaper initial shadow is the witness-labelled semi-simplicial lineage
+object
+
+\[
+\mathcal L_n(K)
+=
+\left\{
+(c_0,\ldots,c_n;h,\widetilde c_0,\ldots,\widetilde c_n):
+q(\widetilde c_i)=c_i,\;
+\widetilde c_i\in S_h
+\right\}.
+\]
+
+Faces forget occurrences.  Degeneracies should not be added until repeated
+occurrences and normalization are specified.
+
+Its layers have the following readings:
+
+    L_0     quotient classes with source lifts
+    L_1     pairwise co-occurrence witnesses
+    L_2     jointly realized triples
+    L_n     higher joint occurrence data
+
+For structured patches, class tuples alone may forget wiring.  The production
+implementation must therefore retain a patch-labelled refinement in addition
+to the tuple shadow.
+
+### 4.2 Witness arity
+
+Define the **witness arity** of a frozen fold family to be the least \(r\), if
+one exists, for which witnessed patches of size at most \(r\) determine the
+admitted complete display language.
+
+This is initially a measured or proved family-relative quantity.
+
+It may distinguish:
+
+- paths, where pairwise reachability can suffice after exactness;
+- trees, where sibling and slot witnesses are required;
+- bounded-treewidth constraint complexes;
+- highly shared DAGs;
+- and general cell complexes with unbounded coherence requirements.
+
+No finite witness arity is assumed globally.
+
+### 4.3 Phantoms
+
+A quotient display is a **lineage phantom** when it contains a typed patch
+that does not lift jointly into any source history under the declared source
+granularity.
+
+A lineage phantom becomes a **semantic phantom** only if its denotation is
+undefined, differs from every admitted source denotation, or violates another
+declared semantic obligation.
+
+This distinction prevents accidental semantic equality from erasing
+provenance corruption.
+
+---
+
+## 5. Exactness is a vector, not one boolean
+
+The history papers supply a useful hierarchy, but general computation adds
+semantic collapses that make some axes incomparable.  Every fold should store
+an exactness vector.
+
+    incidence_derived
+      every quotient incidence has at least one source occurrence
+
+    type_safe
+      every quotient class and port seam respects its declared types
+
+    pairwise_phantom_free
+      every newly used pairwise cross has a witness
+
+    joint_patch_phantom_free(scope)
+      every used patch in the declared scope has a joint lift
+
+    display_support_exact
+      normalized quotient displays equal normalized source displays as a set
+
+    display_multiset_exact
+      normalized quotient displays equal the source multiset
+
+    semantic_support_exact(mode)
+      quotient denotations equal the source denotations in the named mode
+
+    source_lineage_exact
+      every admitted display retains its intended source-instance relation
+
+    proof_history_exact
+      proof-relevant operation words and cells retain the declared lineage
+
+The report records implications actually proved for the carrier kind.  It
+must not assume that semantic exactness implies display or provenance
+exactness.
+
+Duplicating every source realization is the canonical control: it can preserve
+the quotient, pair witnesses, and semantic support while changing the source
+multiset.
+
+---
+
+## 6. Four higher structures must remain distinct
+
+The unified program needs several related complexes.  Giving them different
+names is more important than choosing the final categorical envelope.
+
+| Object | Cells encode | Question |
+|---|---|---|
+| joint-display nerve \(\mathcal L(K)\) | jointly lifted quotient patches | What may coexist in one admitted realization? |
+| quotient-state fiber \(\mathcal Q(K)\) | partitions, sharing choices, fold histories | How can occurrences be identified or kept separate? |
+| native operation complex \(\mathcal N(K)\) | declared rewrites, commuting cells, replayed higher cells | Which transformations are actually supplied? |
+| semantic Cech completion \(\check C(Z)\) | all histories with equal semantic realization | What is the formal all-equality coherence envelope? |
+
+### 6.1 Joint-display nerve
+
+This is an admissibility object.  Its higher simplices are evidence of joint
+occurrence, not equations between operation paths.
+
+### 6.2 Quotient-state fiber
+
+This records ways of folding an occurrence family.  The partition--forest
+complex \(P_m\) is one exact candidate when the local fiber satisfies its
+strong interchangeability hypotheses.
+
+### 6.3 Native operation complex
+
+Terms or presentations are 0-cells, elementary certified operations are
+1-cells, declared path comparisons are 2-cells, and replayed coherences are
+higher cells.
+
+Endpoint equality, a common sink, a closed chain boundary, and a formal Cech
+horn are not native cells.
+
+### 6.4 Semantic Cech completion
+
+For a realization
+
+\[
+Z:\operatorname{Display}(K)\longrightarrow\mathsf{Sem}_\Gamma,
+\]
+
+the kernel pair and its full Cech nerve formally connect all histories in one
+semantic fiber.  This can make every semantic-image fiber contractible.
+
+That contractibility is formal semantic coherence.  It is not native rewrite
+contractibility, geometric contractibility, or evidence that the supplied
+operation cells are complete.
+
+Work 44 is the decisive control: its genuine finite occurrence-typed rewrite
+fiber is simply connected but has \(H_2\cong\mathbb Z^{21}\).  The full Cech
+fiber of its constant semantic image would be contractible.
+
+### 6.5 Relative operation classes
+
+Completion can kill an absolute obstruction while retaining its operational
+origin relatively.
+
+The model is a pair
+
+\[
+(X,X_{\mathrm{native}})
+\]
+
+or
+
+\[
+(X^{\mathrm{complete}},X^{(r)}).
+\]
+
+Paper 3's transaction cubes and Work 123's primitive 3-cell both exhibit this
+shape.  Relative homology should be computed whenever higher completion is
+intended to erase a native cycle.
+
+---
+
+## 7. How the current lineages enter
+
+### 7.1 Primary arithmetic carriers
+
+A primary carrier history is a certified path in a versioned geometric move
+presentation.
+
+The relevant layers are:
+
+    Phi                   polynomial denotation
+    kappa                 oriented face-word occurrence inventory
+    carrier               triangulated or cellular ball/sphere data
+    collar                placement and interface witness
+    move word             proof-relevant operation lineage
+    presentation version  scope of connectivity and metric claims
+
+Equal \(\Phi\) is not a fold key.  Equal face-word displacement is not a
+composability certificate.  Works 133--134 show the intended discipline:
+integral span proposes a move pattern; literal seams and the full collar show
+composability; a source-only matcher and arbitrary-exterior theorem earn a
+carrier move.
+
+The two Work-133 ground paths have the same face-word column sequence while
+retaining different intermediate occurrences.  This is a first finite example
+of semantic collection forgetting operation lineage.
+
+### 7.2 ETP
+
+ETP terms are rooted trees over one binary operation.  A contextual proof step
+already stores the right occurrence-fold payload:
+
+- law identifier;
+- substitution;
+- occurrence address;
+- surrounding context;
+- direction;
+- source and target term;
+- and composable seam.
+
+Parallel derivations remain distinct.  A separately declared comparison cell
+may relate them.
+
+The one-operation syntax makes ETP a strong structural control for EML, but
+the two semantic interpreters remain different.
+
+### 7.3 Exp-Minus-Log
+
+Exp-Minus-Log uses one binary operation
+
+\[
+E(x,y)=\exp(x)-\log(y)
+\]
+
+with a charged constant and explicit wiring.
+
+An EML tree is occurrence-rich syntax.  Hash-consing or explicit copying gives
+a quotient DAG.  Folding across several expressions is a further quotient
+problem.
+
+Occurrences share a fold coordinate only after agreeing on:
+
+- value and port sorts;
+- operands or normalized semantic coordinate;
+- maximal domain;
+- branch chart and basepoint;
+- charged constants;
+- and required derivative or jet order.
+
+One operation kind is much weaker than one semantic coordinate.
+
+Work 132's tree/DAG/copy fixture is the first literal fold pilot.  Its source,
+EML, and direct-five views remain a cospan through the common source; there is
+no target-to-target compiler.
+
+### 7.4 Factorization
+
+A factorization object should treat alternative decompositions as histories
+in one typed semantic fiber.
+
+Its operations may include:
+
+- factor permutation;
+- reassociation;
+- unit transfer;
+- refinement and coarsening;
+- EML macro expansion;
+- tensor decomposition;
+- and polynomial factor splitting on an admitted coefficient domain.
+
+The fiber is generally a groupoid or relation-valued object, not one tree.
+Discriminants and branch monodromy can act on its sheets.
+
+### 7.5 Object or group per dimension
+
+Semantic rank, carrier dimension, rewrite dimension, chain degree, and fold
+dimension remain independent.
+
+The Work-129 rank-skip obstruction is a permanent guardrail: a nonzero
+semantic skip cannot be expressed as two consecutive chain differentials,
+since their composite is zero.
+
+A colored fold may index occurrence types by semantic rank or carrier
+dimension, but coloring does not make those gradings equal.
+
+### 7.6 Work2 topology and coherence
+
+Work2 contributes:
+
+- intrinsic and extrinsic topological views;
+- literal cochain-to-dual-cell-to-intersection comparisons;
+- homology covers and deck transport;
+- combined semantic and homological residuals;
+- proof complexes of operation paths;
+- guarded inverse and unit cells;
+- compatible choices and common sinks;
+- and exact open higher boundaries.
+
+The Work2 49--50 lesson becomes a design axiom:
+
+\[
+\text{pair resolution}
+\not\Rightarrow
+\text{natural selected resolution}
+\not\Rightarrow
+\text{closed higher boundary}
+\not\Rightarrow
+\text{higher cell}.
+\]
+
+The semantic Cech nerve can supply a formal coherence envelope.  It cannot
+set the native or geometric 3-cell flags.
+
+---
+
+## 8. Why metric geometry belongs in the core
+
+The HDAG fold begins with a graph and adds chosen cells.  The primary
+polyhedral theory already has stronger carrier geometry: oriented faces,
+volumes, collars, attaching maps, embeddings, and versioned local surgeries.
+
+The unified program therefore has at least two genuinely different geometries:
+
+\[
+\boxed{
+\text{geometry of one carrier realization}
+\qquad\text{and}\qquad
+\text{geometry of the space of realizations}.
+}
+\]
+
+There may also be semantic-target and machine-cost metrics.  None is inferred
+from another.
+
+### 8.1 Typed metric record
+
+Every metric assertion should name a record of the form
+
+    MetricRecord
+      layer
+      carrier_kind
+      carrier_id
+      presentation_version
+      cell_shapes_or_edge_weights
+      intrinsic_or_extrinsic
+      boundary_policy
+      coefficient_or_number_system
+      exact_or_approximate
+      evidence_scope
+
+Initial layer names are:
+
+    carrier_intrinsic
+    carrier_extrinsic
+    dual_face
+    operation_path
+    quotient_fiber
+    native_rewrite
+    semantic_target
+    hodge_inner_product
+    machine_cost
+
+The word curvature is always qualified by its layer.
+
+---
+
+## 9. Carrier metric geometry
+
+### 9.1 Regular-simplex baseline
+
+For a simplicial carrier without coordinates, the cheapest intrinsic baseline
+assigns every primal edge length one and gives each simplex its regular
+Euclidean metric.
+
+This creates a piecewise-Euclidean length space even when no global Euclidean
+embedding exists.
+
+In dimension two, every equilateral face angle is \(\pi/3\).  The interior
+vertex deficit is
+
+\[
+K(v)=2\pi-\sum_{f\ni v}\theta_f(v),
+\]
+
+with \(\pi\) replacing \(2\pi\) at a boundary vertex under the standard
+boundary convention.
+
+In dimension three, Regge curvature is concentrated on edges:
+
+\[
+K(e)=2\pi-\sum_{\sigma\supset e}\theta_\sigma(e),
+\]
+
+where \(\theta_\sigma(e)\) is the dihedral angle of the simplex at \(e\).
+For a regular tetrahedron it is \(\arccos(1/3)\).  Boundary hinges require a
+separately declared convention.
+
+This metric is canonical only relative to the chosen simplicial
+presentation.  Subdivision changes it unless lengths are transferred from an
+existing geometry.
+
+### 9.2 Realized Euclidean controls
+
+When exact coordinates exist, their induced geometry is stronger evidence
+than the regular-simplex convention.
+
+Work 55 supplies a fixed rational convex hexagon, exact triangle areas, all
+fourteen triangulations, all twenty-one flips, and the exact secondary
+polytope.  It is a primary metric control:
+
+- the underlying Euclidean polygon is fixed;
+- the triangulation and operation path change;
+- the GKZ realization records decomposition geometry;
+- and scalar signature fibers remain separately typed.
+
+This fixture can distinguish underlying-space isometry, triangulation
+distance, secondary-polytope distance, and semantic equality.
+
+### 9.3 Non-simplicial cells and macrofaces
+
+A polygonal or higher polyhedral cell needs explicit shape data, an admitted
+triangulation, or a declared abstract metric.
+
+A triangulation used only to measure geometry must not silently change the
+semantic face decomposition.  The existing macroface, transferred-cochain,
+and correction-complex remedies remain applicable.
+
+### 9.4 Dual-face metric
+
+Operations assigned to faces motivate a dual adjacency graph:
+
+- dual vertices are selected semantic faces;
+- a dual edge joins faces sharing an admitted interface;
+- edge weight one gives a combinatorial face distance;
+- geometric weights may use barycenter distance, interface area, or another
+  declared local quantity.
+
+The unit dual metric is presentation-relative but does not require an ambient
+embedding.
+
+It can measure:
+
+- distance between active monomials;
+- concentration of repeated variables;
+- separation of factors;
+- collar thickness;
+- and the radius of a local rewrite.
+
+### 9.5 Extrinsic geometry
+
+An embedding supplies additional data:
+
+- ambient distance;
+- normal directions;
+- crossing and linking;
+- boundary curvature;
+- framing or ribbon twist;
+- and distortion between intrinsic and ambient metrics.
+
+These belong to the extrinsic layer already separated by the Work2 lineage.
+They are not functions of intrinsic homology or \(\Phi\).
+
+---
+
+## 10. Unit cubical geometry of operations
+
+The cleanest metric on the operation space begins with certified independent
+operations.
+
+At a state \(x\):
+
+- an admissible elementary operation is an incident edge direction;
+- two operations span a square only when both orders replay and a commuting
+  cell is supplied;
+- \(k\) operations span a \(k\)-cube only when every required face and a
+  coherent joint realization are supplied.
+
+Give each edge length one and every \(k\)-cube the Euclidean metric on
+\([0,1]^k\).
+
+Then:
+
+    edge length one       one elementary certified operation
+    shortest path         minimum operation count in the presentation
+    square                certified pairwise independence
+    right angle           the angle between directions in that square
+    cube                   certified joint independence/coherence
+    missing square        interaction, exclusion, or absent comparison
+    missing cube          pairwise compatibility without joint coherence
+
+### 10.1 Vertex links
+
+The link \(\operatorname{Lk}(x)\) has:
+
+- one vertex for each incident operation direction;
+- one edge for each certified square;
+- one \(r\)-simplex for each common \((r+1)\)-cube.
+
+The joint-display nerve and operation link are not automatically identical,
+but a successful adapter may map witnessed joint operations into link
+simplices.
+
+Paper 1's three-way coherence obstruction has the geometric shape of three
+pairwise compatible directions without a jointly witnessed triple.  If all
+three pairwise squares are inserted but no cube exists, the link contains a
+three-clique without its triangle.
+
+### 10.2 Nonpositive-curvature test
+
+For a piecewise-Euclidean cubical complex, flag vertex links are the local
+nonpositive-curvature condition.  Global CAT(0) additionally requires the
+appropriate global simple-connectivity condition.
+
+Therefore:
+
+- a non-flag link is a precise local coherence or curvature obstruction;
+- a flag link is not a global coherence theorem;
+- and a common endpoint without a cube cannot repair a missing link simplex.
+
+No numerical sectional curvature is claimed merely from a missing filler.
+The first executable invariant is the exact flag-link defect catalogue.
+
+### 10.3 Weighted operation metrics
+
+Unit length is the discovery baseline.  Later weights may represent:
+
+- proof certificate size;
+- carrier locality radius;
+- EML gate count;
+- arithmetic or transcendental instruction cost;
+- memory traffic;
+- measured latency;
+- numerical condition;
+- or semantic-risk penalties.
+
+Every weighting defines a different metric.  Hardware cost and mathematical
+geometry remain separate records even when one is used to guide extraction.
+
+---
+
+## 11. Hodge, energy, and transport geometry
+
+A finite based chain complex becomes a Hodge object only after choosing a
+positive inner product.
+
+Possible weights include:
+
+- unit cell weights;
+- primal cell volumes;
+- dual volumes;
+- interface areas;
+- operation costs;
+- or statistically estimated confidences.
+
+Homology is independent of this metric.  Harmonic representatives and their
+energies are not.
+
+Paper 3's generic transport formula separates a transported class from the
+target harmonic representative by a target boundary-valued defect.  Its
+composition law should be compared with Work2's preserved combined residual.
+
+The likely common schema is:
+
+> A preferred representative that is not natural produces a compositional
+> defect; adjoining a compensating state can restore strict transport.
+
+This is a candidate abstract theorem.  Branch jumps, approximation errors,
+and schedule invalidations require their own typed algebra before becoming
+instances.
+
+Saturating a face set with a cycle-space basis kills the first harmonic sector
+by construction.  A full semantic Cech completion is therefore not also an
+informative Hodge instrument unless a relative or content-selected layer is
+retained.
+
+---
+
+## 12. Distortion between representations
+
+Let
+
+\[
+f:(X,d_X)\longrightarrow(Y,d_Y)
+\]
+
+be a fold, compiler, refinement, coarsening, realization, or lowering map.
+
+### 12.1 Lipschitz stretch
+
+Where defined,
+
+\[
+\operatorname{Lip}(f)
+=
+\sup_{x\ne x'}
+\frac{d_Y(fx,fx')}{d_X(x,x')}.
+\]
+
+An embedding may also have a co-Lipschitz constant and multiplicative
+distortion.  A quotient generally has no inverse and must not be assigned a
+bilipschitz distortion.
+
+### 12.2 Quotient collapse
+
+For a finite frozen scope, useful quotient quantities include:
+
+\[
+\operatorname{Collapse}(f)
+=
+\sup_{x,x'}
+\left(d_X(x,x')-d_Y(fx,fx')\right)
+\]
+
+when the subtraction convention is meaningful, and
+
+\[
+\operatorname{FiberDiam}(f)
+=
+\sup_{y\in Y}\operatorname{diam}f^{-1}(y).
+\]
+
+Large fiber diameter measures how much realization diversity the quotient
+forgets.
+
+### 12.3 Cell preservation
+
+Metric distortion alone does not record coherence.  Also report:
+
+- edges preserved, contracted, or newly adjacent;
+- squares preserved or destroyed;
+- higher cubes preserved or flattened;
+- link maps and flag defects;
+- boundary and collar preservation;
+- and whether geodesics lift.
+
+A fold may be distance-nonincreasing while creating a phantom shortcut.
+Joint-display exactness is therefore independent of nonexpansiveness.
+
+### 12.4 Macro and EML stretch
+
+A source macrocell can refine into hundreds or thousands of EML gates.  The
+relevant quantities include:
+
+- node and edge expansion;
+- critical path stretch;
+- operation-space diameter;
+- number and diameter of equivalent recompressions;
+- and preservation of value, domain, and jet data.
+
+EML is a microscopic chart, not a mandate to materialize the expanded metric
+space.
+
+### 12.5 Presentation relativity
+
+Distances and curvature are generally presentation-relative.  Comparing two
+metric results requires:
+
+- matched fold keys or an explicit quotient map;
+- matched carrier and presentation versions;
+- a declared metric transport;
+- and a distortion certificate.
+
+This is the metric analogue of Paper 1's fold-relative agreement spectrum.
+
+---
+
+## 13. The partition--forest bridge
+
+For \(m\) occurrences of one semantic coordinate, Paper 3 reports the complex
+
+\[
+P_m[q]
+=
+\{(\mathcal P,F):|E(F)|=q\},
+\]
+
+where \(\mathcal P\) is a partition of \([m]\) and \(F\) is an oriented forest
+on the blocks, with differential
+
+\[
+\partial(\mathcal P,F)
+=
+\sum_i(-1)^i
+\left(
+(\mathcal P/e_i,F/e_i)
+-
+(\mathcal P,F-e_i)
+\right).
+\]
+
+The two faces execute an identification or omit it.
+
+### 13.1 Exact adapter obligations
+
+A literal operation-fiber identification with \(P_m\) requires:
+
+1. all \(m\) occurrences represent one normalized semantic coordinate;
+2. partitions are the complete normalized quotient states;
+3. every partition is admitted;
+4. \(q\)-cells are exactly oriented forests with \(q\) edges;
+5. the two faces are exactly contraction and deletion;
+6. independent contractions commute after normalization;
+7. cyclic active-identification sets contribute no additional cells;
+8. deletion and contraction remain inside the admitted domain;
+9. relabeling occurrences gives the full \(S_m\)-action;
+10. singleton insertion intertwines if stability is transferred.
+
+Same operation symbol is insufficient.
+
+### 13.2 Transfer levels
+
+An integral cubical isomorphism transfers cells, differential, symmetric-group
+action, integral homology, and preferred cycles.
+
+An integral chain-homotopy equivalence transfers integral homology but not
+literal operation cells.
+
+A rational equivalence cannot transfer the \(\mathbb Z/2\) classes.
+
+### 13.3 First target
+
+The first discriminating target is \(m=4\):
+
+\[
+H_2(P_4;\mathbb Z)\cong\mathbb Z/2.
+\]
+
+Recovering this from an independently built repeated-operation fiber would
+show:
+
+> Every quotient state can have the same semantic value while the topology of
+> how occurrences may be shared retains integral information invisible over
+> the rationals.
+
+A mismatch is equally useful if it identifies the missing structure: typed
+context, forbidden partitions, extra provenance, nonforest cells, or failed
+interchange.
+
+### 13.4 Colored extension
+
+No colored \(P_m\) theorem is imported.
+
+If colors are independent and merges are same-color only, the candidate is
+
+\[
+\prod_cP_{m_c}.
+\]
+
+Its integral homology must use the full Kunneth theorem, including possible
+Tor terms.
+
+If colors interact, use a new colored or decorated partition--forest complex.
+Changing the compatibility graph can change the forest matroid, symmetry,
+rational concentration, and torsion.  All all-arity theorems must then be
+reproved.
+
+---
+
+## 14. Metric controls already present
+
+The existing lineages contain unusually good controls for separating metric
+layers.
+
+### 14.1 Work 55: fixed Euclidean region, changing decomposition
+
+The rational hexagon remains one Euclidean polygon while fourteen
+triangulations and twenty-one flips change its decomposition.  It separates:
+
+- underlying carrier metric;
+- triangulation metric;
+- flip-graph distance;
+- secondary-polytope geometry;
+- and arithmetic signature.
+
+### 14.2 Work 134: fixed carrier, changing decoration
+
+The shielded relabel leaves the carrier, attaching data, orientation, boundary,
+collar, and complement literal while changing one center decoration.
+
+It is an exact carrier isometry and a nontrivial operation-space edge.
+
+### 14.3 Work 132: fixed denotation, changing sharing
+
+The source macro, EML tree, shared DAG, and direct-five representation agree
+through their common source on the named domain and jet data while having
+different occurrence and copying structures.
+
+It separates denotation from realization-space geometry.
+
+### 14.4 Work 44: fixed semantic fiber, native higher topology
+
+All objects evaluate to the same polynomial \(x\), yet the native
+occurrence-typed 2-complex has nonzero \(H_2\).
+
+It separates semantic Cech geometry from native rewrite geometry.
+
+### 14.5 Work 123 and Paper 3: absolute versus relative completion
+
+A higher cell can kill absolute homology while retaining a relative operation
+class.  This separates completion from loss of operational provenance.
+
+---
+
+## 15. Theorem transfers worth testing
+
+The following table records direction and current status.  A candidate
+transfer remains unclaimed until its adapter and hypotheses are proved.
+
+| Result | Direction | Status here |
+|---|---|---|
+| no sound node-local potential key | HDAG to operations | candidate generalization requiring a port-aware parallel-context construction |
+| pairwise witness does not imply joint exactness | HDAG to operations | direct design guardrail; operation counterexample still to be built |
+| self-witnessing from reachability | HDAG to operations | available for exact path folds only |
+| strict-support profile injectivity | HDAG to operation DAGs | candidate direct specialization |
+| saturation kills harmonic \(H^1\) | bidirectional | generic cellular linear algebra |
+| interface-current dimension \(D=|B|-1+b_1\) | HDAG to open operation complexes | candidate direct specialization under connectedness and face hypotheses |
+| Hodge-defect composition | HDAG to Work2 | generic chain-map theorem; adapter required |
+| partition--forest homology | HDAG to operation sharing | conditional on an integral \(P_m\) adapter |
+| native quotient by declared cells | poly to HDAG | existing Work-120 theorem schema |
+| native fiber need not equal Cech completion | poly to HDAG | exact Work-44 counterexample pattern |
+| proof-relevant reversal needs inverse bigons | poly to HDAG | existing Work-121 theorem schema |
+| primitive filler survives relatively | bidirectional | immediate candidate lemma from Work 123 and Paper 3 |
+| compatible choices outperform a selected natural section | Work2 to HDAG | bounded exact evidence and design pattern |
+| compensated semantic/homological residual | Work2 to HDAG | candidate common defect-cocycle theorem |
+| nonzero semantic rank skip is not two differentials | poly to HDAG | existing universal obstruction |
+| full-collar arbitrary-exterior locality | poly to HDAG | methodology transfers; Work-134 formula remains carrier-specific |
+
+### 15.1 Native versus formal coherence
+
+Work 120 constructs the quotient generated by exactly the supplied typed
+parallel cells.  Work 67 names the additional completeness condition needed
+to identify this quotient with semantic equality.
+
+Paper 3's full Cech completion supplies canonical formal coherence.  The
+comparison
+
+\[
+\mathcal N(K)\longrightarrow\check C(Z)
+\]
+
+is an equivalence only after a native-cell completeness theorem.
+
+### 15.2 Primitive attachment lemma
+
+Suppose a fixed 2-skeleton has primitive rank-one \(H_2\), and one 3-cell
+attaches along its primitive generator.  Then the attachment kills absolute
+\(H_2\) and the corresponding relative 3-class maps to that generator under
+the connecting homomorphism.
+
+Work 123 is the rank-one executable instance.  Paper 3 supplies a rank-seven
+cubical instance.  A generic integral lemma is a cheap bidirectional theorem
+target.
+
+### 15.3 Provenance-safe undo
+
+Restoring the carrier does not restore a history-sensitive object.  Work 121's
+symmetric completion retains literal forward and reverse syntax and attaches
+exactly the two inverse-bigon schemas.
+
+The HDAG transaction calculus can reuse this pattern if its operation
+category supplies the required registered reverses and endpoint typing.
+
+---
+
+## 16. Falsifiers and no-go boundaries
+
+The following outcomes stop or rescope a claim.
+
+### 16.1 Fold and witness failures
+
+- A candidate key merges equal opcodes with different ports, domains, or
+  branches.
+- Pairwise witnesses agree while complete display fingerprints differ.
+- A claimed self-witnessing tree fold has sibling co-occurrence invisible to
+  reachability.
+- A quotient creates a source-to-output path with no typed source lift.
+- Semantic equality is used to erase a provenance phantom.
+- Source duplication changes multiplicity but the certificate still reports
+  multiset exactness.
+
+### 16.2 Higher-cell failures
+
+- Endpoint equality inserts a native 2-cell.
+- A common sink inserts a 3-cell.
+- Three pairwise squares insert a cube.
+- A closed chain boundary is called a geometric or replayed cell.
+- A formal Cech horn is reported as a native transaction movie.
+- Contractibility of semantic fibers is reported as contractibility of the
+  native operation complex.
+
+### 16.3 Metric failures
+
+- Unit lengths are presented as intrinsic to an unversioned carrier.
+- A subdivision changes the regular-simplex metric but is called an isometry
+  without a transfer map.
+- A dual-face graph metric is confused with primal Euclidean distance.
+- A fold quotient is assigned bilipschitz distortion despite lacking an
+  inverse.
+- A non-flag link is called numerical positive curvature without a declared
+  curvature theory.
+- A flag link is promoted to global CAT(0) without global hypotheses.
+- Hodge energies are treated as homology invariants.
+- Torsion is assigned a nonzero real harmonic representative.
+- Curvature in the carrier is identified with curvature in the operation
+  space without a comparison map.
+
+### 16.4 Partition--forest failures
+
+- Same operation kind is substituted for same semantic coordinate.
+- Some partitions are forbidden but the full \(P_m\) theorem is imported.
+- Forest edges carry proof-relevant decorations that are silently forgotten.
+- Contraction order changes the normalized state.
+- The comparison exists only over \(\mathbb Q\) but integral torsion is claimed.
+- A colored compatibility graph is assumed to preserve the uncolored
+  all-arity homology.
+
+---
+
+## 17. Staged work campaign
+
+The campaign is organized in batches.  Each batch can close negatively without
+blocking later work on an adjacent layer.
+
+### Batch A — witnessed operation-fold substrate
+
+#### OFG0 — Literal operation-fold record
+
+Implement the data contract of Sections 3--5 with:
+
+- typed source histories;
+- occurrence-rich unfolds;
+- type- and incidence-preserving quotients;
+- stored and candidate keys;
+- display policies;
+- exactness vectors;
+- and versioned certificates.
+
+Import two deliberately separate fixtures:
+
+1. one Work-126 ETP proof-path family;
+2. the Work-132 source/EML tree/DAG/copy family.
+
+**Gate:** both fixtures are represented without changing any existing
+equality, carrier, or evidence status, and no ETP-to-EML semantic arrow is
+created.
+
+#### OFG1 — Joint-display necessity
+
+Construct two tiny typed operation ensembles with:
+
+- the same quotient classes;
+- the same pairwise witness table;
+- different jointly realized triples;
+- and different complete display fingerprints.
+
+Implement the witness-labelled lineage nerve and a patch-lift verifier.
+
+**Gate:** the pairwise layer cannot distinguish the fixtures, while a
+specified higher joint-display layer and the exact fingerprint can.
+
+#### OFG2 — Conditional self-witnessing
+
+On the path fixture, test and prove the exact equivalence between source
+co-display and terminal reachability under path-set exactness.
+
+Add a branching tree control where siblings co-occur without comparability.
+
+**Gate:** the witness table is derivable only on the named path scope; the
+branching control fails for the expected structural reason.
+
+### Batch B — occurrence fibers and coherence
+
+#### OFG3 — Neutral partition--forest reconstruction
+
+Build a semantics-neutral occurrence-fold engine for \(m=1,2,3,4\).
+
+Independently enumerate normalized states and oriented fold histories, then
+compare its integral cellular boundary with \(P_m\).
+
+Map one repeated-subterm or explicit-copy EML fixture into the engine only
+after the exact adapter obligations of Section 13 pass.
+
+**Gate:** return either:
+
+- an integral cubical or chain isomorphism through \(m=4\), including the
+  \(\mathbb Z/2\) class; or
+- an exact mismatch identifying the first failed hypothesis.
+
+#### OFG4 — Native quotient versus Cech completion
+
+Construct:
+
+\[
+\mathcal N(K)
+\longrightarrow
+\mathcal N(K)/P
+\longrightarrow
+\check C(Z)
+\]
+
+on one frozen finite semantic fiber.
+
+Use Work 44 as the positive native-topology control and Work 120 as the
+declared-cell quotient.
+
+**Gate:** report native homology, declared quotient, semantic Cech homology,
+and the exact comparison maps without identifying them.
+
+#### OFG5 — Relative filler theorem
+
+Promote the generic primitive-attachment relative-homology lemma and replay
+Work 123 as its first instance.
+
+Compare its statement with Paper 3's rank-seven cube pair without importing
+the latter's evidence as a local proof.
+
+**Gate:** the connecting homomorphism is constructed integrally and sends the
+relative cell generator to the named primitive absolute class.
+
+### Batch C — computational metrics
+
+#### OFG6 — Unit cubical links
+
+Give the OFG1 joint-witness fixture, the OFG3 occurrence fibers, and one Work2
+compatible-choice frame their unit cubical metrics where actual cubes exist.
+
+Enumerate:
+
+- vertex links;
+- clique and simplex inventories;
+- flag defects;
+- local square and cube witnesses;
+- and exact open higher boundaries.
+
+**Gate:** every link simplex points to a replayed cube.  Pairwise graph cliques
+without cubes remain explicit non-flag defects.
+
+#### OFG7 — Carrier metric controls
+
+Implement typed intrinsic and dual-face metric records on:
+
+1. the exact Work-55 rational hexagon triangulations;
+2. one Work-134 v4 shielded relabel fixture;
+3. one regular-simplex carrier without external coordinates.
+
+Compute exact or certified:
+
+- primal edge and face data;
+- dual-face distances;
+- angle and deficit records;
+- isometry or nonisometry of the named operations;
+- and dependence on presentation.
+
+**Gate:** Work 134 is recognized as a carrier isometry, Work 55 separates
+underlying-region and triangulation metrics, and the regular metric remains
+explicitly conventional.
+
+#### OFG8 — Representation distortion
+
+Measure fold and compiler maps on:
+
+- source macro to EML tree;
+- EML tree to shared DAG;
+- native operation fiber to semantic Cech completion;
+- and one versioned primary-carrier map where a literal map exists.
+
+Report:
+
+- Lipschitz stretch where meaningful;
+- quotient fiber diameters;
+- collapsed distances;
+- edge/square/cube preservation;
+- and geodesic lifting failures.
+
+**Gate:** no inverse-dependent distortion is assigned to a quotient, and every
+metric comparison names its presentation and transport map.
+
+### Batch D — cross-lineage adapters
+
+#### OFG9 — Work2 operation-fold adapter
+
+Import:
+
+- one arithmetic/homological residual square;
+- one guarded inverse/unit family;
+- and one Work2-49/50 compatible-choice frame.
+
+Keep relation-valued transport, selected maps, common sinks, and 3-cell flags
+separate.
+
+**Gate:** the adapter replays every source map and coefficient convention;
+formal Cech completion does not alter native-cell status.
+
+#### OFG10 — Primary v4 adapter
+
+Treat the two promoted Work-134 paths as source histories in a versioned
+operation fold.  Retain face-word displacement, carrier collar, and full move
+lineage.
+
+Test whether any safe occurrence sharing exists and compare its operation
+metric with its literal carrier isometry.
+
+**Gate:** every merged operation patch has a full source lift; equal
+face-word columns alone do not authorize merging.
+
+#### OFG11 — Colored and factorization fibers
+
+Only after OFG3:
+
+- add operation colors and rank tags;
+- test the independent-color product case;
+- introduce one coupled-color counterexample;
+- and represent the ordered quadratic factorization cover as a relation-valued
+  realization family.
+
+**Gate:** a product theorem is stated only for independent colors; coupled
+colors receive a new complex and new homology computation.
+
+### Batch E — mixed geometric hypotheses
+
+#### OFG12 — Defect cocycle
+
+Abstract the common additive schema behind:
+
+- Hodge harmonicization defects;
+- Work2 compensating residual transport;
+- and one separately typed branch or jet defect.
+
+**Gate:** identity and composition laws are proved for each admitted instance;
+approximate errors use inequalities rather than false additive equalities.
+
+#### OFG13 — Curvature/semantics correlation screen
+
+On frozen fixtures, compare:
+
+- carrier deficit curvature;
+- operation-link flag defects;
+- Hodge energy;
+- semantic or face-word defect;
+- factorization depth;
+- and representation distortion.
+
+This is a discovery screen, not a theorem search by regression.
+
+**Gate:** predeclare statistics and negative controls.  Correlation remains
+finite evidence until a structural identity or counterexample-backed theorem
+is constructed.
+
+---
+
+## 18. Suggested immediate work numbering
+
+If this charter is adopted at the current branch head, the smallest coherent
+first batch is:
+
+    Work 135   OFG0: literal operation-fold record and two typed imports
+    Work 136   OFG1: joint-display nerve and pairwise-coherence falsifier
+    Work 137   OFG2: path self-witnessing and branching control
+    Work 138   OFG3: neutral P_3/P_4 occurrence-fold comparison
+
+The next batch would naturally be:
+
+    Work 139   OFG4: native quotient versus semantic Cech completion
+    Work 140   OFG5: primitive relative-filler theorem
+    Work 141   OFG6: unit cubical links and flag-defect catalogue
+    Work 142   OFG7: carrier metric controls
+    Work 143   OFG8: representation distortion
+
+These numbers are scheduling suggestions, not theorem identifiers.  A failed
+gate should retain its work number and exact negative result rather than shift
+later claims backward.
+
+---
+
+## 19. Promotion discipline
+
+A result is promoted only at the level its evidence supports.
+
+### 19.1 Structural promotion
+
+Requires:
+
+- literal source and quotient encodings;
+- typed incidence preservation;
+- exact display enumeration or a proved symbolic substitute;
+- and independent replay of the merge decisions.
+
+### 19.2 Higher-cell promotion
+
+Requires:
+
+- exact typed boundary;
+- independently constructed filler or derivation;
+- whiskering and context scope;
+- and replay of every attaching face.
+
+### 19.3 Metric promotion
+
+Requires:
+
+- metric layer and version;
+- exact weights or certified numerical precision;
+- boundary convention;
+- invariance or distortion map;
+- and controls distinguishing presentation artifacts.
+
+### 19.4 Cross-lineage promotion
+
+Requires:
+
+- source and target object maps;
+- images of all used generators;
+- normalization and semantic squares;
+- domain, branch, coefficient, and orientation data;
+- and every missing obligation recorded.
+
+Vocabulary, identical matrices, equal scalar values, or similar homology do
+not create an adapter.
+
+### 19.5 All-arity promotion
+
+Requires a symbolic proof, reduction, shelling, normal form, or other
+all-arity argument.  Finite values calibrate but do not extrapolate.
+
+---
+
+## 20. Core research questions
+
+### Occurrence and exactness
+
+1. What is the minimal patch language for exact operation folding?
+2. Which carrier classes have finite witness arity?
+3. Beyond paths, when can an exact terminal reconstruct its witness presheaf?
+4. Can a port-aware no-potential-key theorem be proved for binary operation
+   trees or open circuits?
+5. How much source multiplicity and provenance can be recovered from a
+   terminal fold?
+
+### Higher structure
+
+6. When does the native declared-cell quotient equal the semantic Cech image?
+7. Which native homology classes survive formal completion relatively?
+8. Can Work2 compatible-choice spaces be described as actual fibers of the
+   operation-fold realization?
+9. When do locally compatible operation choices admit a contractible space of
+   coherent global choices?
+
+### Partition--forest structure
+
+10. Which repeated-subterm or copy fibers are literally \(P_m\)?
+11. What typed restrictions produce subcomplexes of \(P_m\)?
+12. How does a compatibility graph change rational concentration and
+    \(2\)-torsion?
+13. Is there a colored singleton-stability theorem?
+
+### Metric geometry
+
+14. Does the joint-display nerve map naturally into operation vertex links?
+15. Which missing joint witnesses appear as non-flag link defects?
+16. Are any important operation complexes locally nonpositively curved?
+17. What is the geometric meaning of the \(P_m\) torsion under a unit cubical
+    metric?
+18. How do fold quotients change geodesics and link curvature?
+19. Does macro expansion have bounded metric stretch on any useful family?
+20. Which carrier moves are intrinsic isometries, bounded-distortion
+    surgeries, or metric refinements?
+
+### Semantics and geometry
+
+21. Can carrier curvature constrain factorization or circuit complexity?
+22. Can operation-link curvature predict missing coherence cells?
+23. Is a semantic defect a holonomy of a typed connection on the realization
+    space?
+24. When can Hodge transport defects, branch monodromy, and Work2 residuals
+    be instances of one cocycle theorem?
+25. Which geometric quantities survive semantic collection, and which live
+    only in the presentation fiber?
+
+---
+
+## 21. Prospective global object
+
+The mature object may be a metric, indexed, proof-relevant semantic atlas over
+open interfaces.  One possible shape is a family
+
+\[
+\pi:\mathcal R\longrightarrow\mathcal S
+\]
+
+where:
+
+- \(\mathcal S\) contains typed semantic anchors;
+- a fiber \(\mathcal R_s\) contains occurrence-rich realizations of \(s\);
+- witnessed folds compress families inside the fiber;
+- native operation cells connect actual realizations;
+- the semantic Cech nerve supplies a formal coherence envelope;
+- and typed metrics live on carriers, fibers, and comparison maps.
+
+This is not yet called a fibration, stack, higher category, or derived moduli
+space as a theorem.  Each name requires composition, restriction, descent,
+and coherence laws that have not been established globally.
+
+The executable record comes first.
+
+The target diagram is:
+
+\[
+\begin{array}{ccccc}
+\text{source histories}
+&\longrightarrow&
+\text{witnessed operation fold}
+&\longrightarrow&
+\text{native realization fiber}
+\\
+\downarrow && \downarrow && \downarrow\\
+\text{typed denotations}
+&\longleftarrow&
+\text{semantic atlas}
+&\longrightarrow&
+\text{formal Cech coherence}
+\\
+&&\downarrow&&\\
+&&\text{carrier and operation metrics}.&&
+\end{array}
+\]
+
+No arrow in this diagram is inferred merely from the layout.
+
+---
+
+## 22. Final governing statement
+
+The proposed theory does not claim that geometry magically computes semantic
+truth.  It claims something more precise and testable:
+
+> A complex of mathematical operations carries the denotation of its local
+> cells, the contextual constraints imposed by their incidence, the lineage of
+> ways those cells assemble, the higher topology of alternative realizations,
+> and metric information about independence, interaction, curvature, and
+> distortion.  A witnessed fold is the mechanism that compresses occurrence
+> multiplicity while retaining enough relational structure to study those
+> layers.
+
+The next works should determine how much of that structure is derivable from
+an exact terminal complex, which parts require persistent witness data, and
+which metric relationships are genuine theorems rather than artifacts of a
+chosen presentation.

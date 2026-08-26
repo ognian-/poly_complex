@@ -1,0 +1,1936 @@
+# Typed Virtual Computational Complexes
+
+## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
+
+Status: **research charter and integration map; no new theorem is claimed**.
+
+Source snapshots:
+
+```text
+primary / post-Work-123 lineage:
+  audit-4-continuation @ f53624bd1f693d15b13fa03321b465eda052483b
+  through Work 130
+
+homology / topology lineage:
+  origin/main @ a06cdf89ddd4526251a034eedc9ba3c3e2e5bf5e
+  through Work2 50
+
+external EML source:
+  arXiv:2603.21852v2, 2026-04-04
+```
+
+This document does not merge the two Git histories, mutate either theorem
+ledger, reopen a frozen presentation, or promote computed finite evidence to
+a global result.  It gives the lineages a common prospective language and a
+falsifiable route toward a global theory.
+
+The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+The new synthesis is:
+
+\[
+\boxed{
+\text{one typed open computational object}
++\text{ many earned semantic charts}
++\text{ proof-relevant equivalence}
++\text{ separately certified carrier geometry}.
+}
+\]
+
+The working object will be called a **typed virtual computational complex**.
+It is initially a concrete data contract for indexed schemas, relations,
+semantic views, and certificates.  A fibred higher category is a possible
+mathematical envelope, not an assumption built into the name.
+
+---
+
+## 1. Why the lineages now belong together
+
+Four developments have converged.
+
+### 1.1 The original arithmetic-carrier lineage
+
+The original theory supplied a literal geometric sector:
+
+\[
+\Phi(K)=\sum_{F\subset\partial K}\prod_{v\in F}\ell(v)
+\in\mathbb Z[X].
+\]
+
+It established that:
+
+- polynomial evaluation can be realized by decorated boundary carriers;
+- circuit syntax and the expanded face sum are different representations;
+- equality of \(\Phi\) is much weaker than connectivity by a chosen move
+  presentation;
+- topology of the undecorated carrier is neither sound nor complete for
+  arithmetic equality;
+- semantic equality, formal occurrence algebra, and certified carrier motion
+  must be kept separate;
+- on the exact Work-79 certified arithmetic-macroball class, the frozen
+  Work-85 presentation \(M_h=\varnothing,\ M_{\mathrm{total}}=M_v\) induces
+  a noninjective map
+  \(\pi_0(M_{\mathrm{total}})\to\operatorname{im}\Phi\), witnessed by
+  \(K_0,G(\varnothing)\).  This refutes completeness of that presentation
+  only, not every finite-local presentation or unrestricted evaluation
+  connectivity.
+
+Work 130 sharpened the last point.  The Work-97 endpoints have different
+oriented face-word inventories,
+
+\[
+\kappa(K_0)=4[000],\qquad
+\kappa(G(\varnothing))=2[011]+2[001],
+\]
+
+and hence the nonzero pre-collection displacement
+
+\[
+\Delta=4[000]-2[011]-2[001],
+\qquad
+\operatorname{collect}(\Delta)=0.
+\]
+
+This is a precise target for future generators, but it is not a carrier,
+move, inverse, or path.
+
+### 1.2 The Work2 homology/topology lineage
+
+The `origin/main` Work2-1--50 lineage made topology semantic rather than only
+a carrier screen.  Its founding move was to use homology or cohomology
+classes as labels.  Addition can then be chain addition, multiplication can
+be cup product or transverse intersection, and an ambient manifold can
+supply the relation ideal.
+
+The lineage constructed and tested:
+
+- the torus homology square, flat potentials, and its mod-two cover;
+- the homological local move \(Z\leftrightarrow Z+\partial W\);
+- the cup-valued face evaluator \(\Phi_M\), with the point target recovering
+  the original polynomial sector;
+- group-ring versus cup-ring label algebras;
+- barycentric dual complexes \(K^\vee\), literal intersection, Heegaard,
+  Alexander-dual, complement, linking, and boundary-torus data;
+- intrinsic, ring, and embedded-topology separation layers;
+- integral coefficient and orientation-sensitive defects;
+- a typed combined arithmetic/homological state whose residual is preserved
+  by defect transport;
+- proof complexes of arithmetic paths, critical pairs, polygons, syzygies,
+  inverse/unit cells, and higher-boundary candidates.
+
+The later works contain two particularly important global-theory lessons.
+
+First, a large completed finite named-torus two-complex was proved simply
+connected by a replayable Tietze collapse in Work2 44.  In Work2 46, a
+selected independent basis of 315 instances from the 16,956-member
+named-torus inverse registry reduces that finite presentation to the empty
+one; adjoining the full registry also suffices because it adds relators on
+the same one-skeleton.  The constructor is generic only where its exact
+guards replay.  This is strong finite evidence that higher completion is not
+merely an abelian rank repair.
+
+Second, finite success did not globalize through the tested canonical
+resolution.  Work2 47--49 found failure of descendant saturation and failure
+of strict naturality for the selected pair-resolution section.  This does
+not rule out every alternate deterministic natural section.  Work2 50 found
+bounded compatible alternatives for all 436 productive frames in its scope,
+while 157 composite-tail laws and all genuine 3-cell coherence obligations
+remained open.
+
+The evidence therefore favors retaining a compatible, possibly contractible,
+**space of choices**, rather than building the theory around the tested
+deterministic normalizer:
+
+\[
+\boxed{
+\text{retain resolution choices and higher comparisons;
+do not force one selected sink to be natural.}
+}
+\]
+
+### 1.3 The post-Work-123 typed representation lineage
+
+Work 123 supplies one genuine bounded positive anchor: a certified 3-cell
+fills one primitive nine-face shell.  It is an exemplar of an attached
+higher cell, not a global coherence theorem.
+
+Works 124--130 supplied the missing typing discipline:
+
+- intrinsically sorted total and partial operations;
+- exact definedness and maximal-domain conditions;
+- literal separation of geometric, rewrite, representation, and
+  chain-linearization ranks;
+- unrestricted, all-finite, bounded, and tower-relative evidence scopes;
+- proof-relevant contextual paths and only declared higher comparison cells;
+- a strong-domain real Exp-Minus-Log compiler;
+- a Pareto atlas of alternative binary bases rather than one frozen winner;
+- algebraic group/chain/globular examples and a sharp rank-skip obstruction;
+- a typed representation atlas recording cospans, missing arrows, and exact
+  comparison kinds.
+
+This lineage proved that shared endpoints, equal evaluators, equal ranks, or
+a common source do not manufacture an arrow.  It also proved that a nonzero
+rank skip cannot be represented by consecutive differentials of one chain
+complex.  Its positive repair is narrower: for one selected finite-group
+example, \(J=\operatorname{readout}\circ d_2\circ\operatorname{lift}\), with
+`readout` explicitly not another chain differential.
+
+### 1.4 EML and compiler-oriented virtual refinement
+
+The EML paper proves a constructive generating result for its declared
+36-primitive scientific-calculator basis.  With
+
+\[
+E(x,y)=e^x-\log y
+\]
+
+and the constant \(1\), its expressions compile to binary trees of one
+internal node type.  The exact scope matters: the paper uses complex
+intermediates, a principal-branch convention, exceptional domain behavior,
+and in some compiled expressions extended-real conventions.  It proves
+generative sufficiency for the selected basis, not an axiomatization of all
+EML identities or universality for arbitrary programs.
+
+Nevertheless EML supplies an unusually economical **representation chart**.
+It motivates:
+
+- one microscopic elementary-function operation generator;
+- copying and constants as separate wiring structure;
+- uniform forward- and reverse-derivative rules;
+- homogeneous search and macrocell discovery;
+- comparison of alternative EML-like generators;
+- lazy refinement into a regular basis without committing to execute that
+  basis directly.
+
+The compiler proposal adds a second essential idea: a large computation must
+remain a symbolic indexed family.  EML refinement must produce schemas with
+`Map`, `Reduce`, and `Iter` binders, not billions of concrete nodes.
+
+---
+
+## 2. Naming discipline
+
+There is a critical collision in existing terminology.
+
+```text
+exp-minus-log EML       E(x,y) = exp(x) - log(y)
+Eilenberg--Mac Lane     K(A,n), representing cohomology classes
+```
+
+This document uses `EML_op` or **Exp-Minus-Log** for the binary operator and
+`K(A,n)` for the topological object.  Bare `EML` should be avoided in formal
+interfaces.
+
+Other reserved distinctions are:
+
+```text
+indexed family     before reindexing/cartesian-lift axioms are proved
+fibration          only after those axioms are replayed
+
+region atlas       local domains and transition records
+sheaf              only after restriction and gluing axioms are proved
+local system       only after locally constant transport and monodromy exist
+
+typed rewrite      a certified semantic or syntactic comparison
+geometric move     a certified carrier realization with attaching data
+
+typed boundary     a parallel pair or attaching boundary in the declared theory
+higher cell        an independently constructed filler or derivation
+```
+
+The phrase **cell complex** is also typed.  A constraint hypergraph, an
+e-graph, a chain complex, a polygraph, and a regular CW carrier are different
+objects even when their nodes are all called cells informally.
+
+---
+
+## 3. The working data type
+
+A typed virtual computational complex \(\mathcal V\) consists of the
+following records.
+
+### 3.1 Semantic context
+
+\[
+\Gamma=(R,\mathsf{Sort},\mathsf{Eq},\mathsf{Open},\mathsf{Branch},
+\mathsf{Diff},\mathsf{Orient},\mathsf{Mode}).
+\]
+
+Here:
+
+- \(R\) is a coefficient or scalar theory;
+- `Sort` declares value, tensor, chain, interface, lift, and proof sorts;
+- `Eq` contains equations or relation generators;
+- `Open` contains multiplicative, inequality, or other domain guards;
+- `Branch` stores charts, lifts, transition data, and basepoints when used;
+- `Diff` names derivations, exterior differentials, or jet structures without
+  identifying them;
+- `Orient` stores carrier and incidence orientation conventions;
+- `Mode` names exact-ring, safe-real, complex-chart, IEEE, bounded-error, or
+  probabilistic semantics.
+
+Strong equality of partial maps means equality of domains and equality of
+values wherever defined.  Two nowhere-defined partial maps may therefore be
+extensionally equal; coincident undefined samples are merely no evidence.
+Nonempty test domains belong in promotion gates, not in the definition of
+partial-map equality.
+
+### 3.2 Shape parameters and index domain
+
+Let \(P\) be a parameter space and
+
+\[
+D(p)=\{\mathbf i\in\mathbb Z^d:A\mathbf i+Bp\ge c\}
+\]
+
+or another explicitly typed symbolic index domain.  Presburger or affine
+domains are the first executable scope; nonlinear or data-dependent domains
+require a different theory tag.
+
+The index domain is not the analytic input domain.  A computation therefore
+has at least two independent bases:
+
+```text
+D_index    operation instances, iteration, schedule, layout
+U_input    values, branch charts, stability and approximation regions
+```
+
+Conflating them would make a loop tile look like an analytic branch chart.
+
+### 3.3 Indexed carrier schema
+
+The carrier schema
+
+\[
+\pi:\mathcal K\longrightarrow D
+\]
+
+is initially just an indexed family with symbolic incidence: equivalently a
+family \(\{\mathcal K_{(p,\mathbf i)}\}\), or a disjoint-union projection over
+a discrete/poset base.  It contains:
+
+- typed input and output interfaces;
+- cell or hyperedge schemas indexed by subsets of \(D\);
+- symbolic access and dependence relations;
+- optional geometric carrier fibers and attaching maps;
+- optional dual, complement, cover, or embedding fibers;
+- an explicit materialization operation for a finite requested region.
+
+Calling \(\pi\) a fibration will require functorial reindexing and certified
+cartesian lifts.  Until then `indexed_carrier_schema` is the literal type.
+
+### 3.4 Operation and binder signature
+
+The signature \(\Sigma\) may contain:
+
+- operation symbols such as `ADD`, `MUL`, `EML_op`, or tensor contraction;
+- separately typed relation/constraint generators in a relational signature;
+- wiring operations such as copy, discard, permutation, and feedback where
+  allowed;
+- charged constants and basepoints;
+- `Map_D`, `Reduce_D`, `Iter_D`, and guarded conditional binders;
+- named macrocells with certified refinements;
+- differential, chain, boundary, or integration operations with distinct
+  types.
+
+Arity is not geometric dimension.  A two-input operation need not be a
+2-cell, and a computational 3-cell is not justified merely because it has
+two inputs and one output.
+
+### 3.5 Anchors, views, comparisons, and denotation
+
+There need not be one global specification manufacturing a common source for
+otherwise incomparable views.  The record therefore contains a typed graph:
+
+```text
+Anchor_i       zero or more typed semantic anchors
+View_i         representation, semantic, or machine nodes
+Comparison_j   explicit arrow, span, cospan, obstruction, or incomparability
+Certificate_j  evidence for exactly that comparison
+Denote_i       mode-indexed denotation for a named anchor or view
+```
+
+Each view has an optional `anchor_id`.  Separate components and deliberately
+missing common sources are first-class data, as required by the Work-130
+atlas.
+
+`Mode` selects a semantic category or enriched family rather than one
+supposedly universal codomain.  Typical choices are:
+
+```text
+deterministic/branch     typed partial maps or relations
+IEEE/effectful           state or trace relations exposing observable flags
+probabilistic            Markov kernels or typed measures
+approximate              metric- or order-enriched directional refinements
+```
+
+Within the relational modes, a relation may be promoted to a partial
+function only after existence and uniqueness are proved.  Every `Denote`
+record names its mode and codomain; changing mode requires a heterogeneous
+comparison certificate rather than silent coercion.
+
+The semantic anchor is not always real-number exact arithmetic.  For an
+IEEE program it may itself be an IEEE relation including rounding mode,
+exceptions, signed zero, infinities, NaNs, and a library contract.
+
+### 3.6 Semantic atlas
+
+No single polymorphic value \(Z(\mathcal V)\) is assumed.  Instead the
+complex may have several explicitly typed views:
+
+| View | Typical value |
+|---|---|
+| polynomial | \(\Phi\in\mathbb Z[X]\) |
+| presentation | occurrence or oriented face-word inventory \(\kappa\) |
+| circuit | DAG, factorization tree, or tensor network |
+| constraint | formula, relation, quotient/localized algebra, or scheme |
+| homological | chain class, \(\Phi_M\), cup/intersection data |
+| dual/embedded | \(K^\vee\), complement, linking, cover, Heegaard data |
+| analytic | partial function, germ, chart section, or continuation data |
+| differential | jet, derivation, JVP, VJP, or cochain |
+| proof | path, derivation, syzygy, critical boundary, or filler |
+| machine | implementation relation, cost, and error certificate |
+
+An arrow between views exists only when its compiler, evaluator/naturality
+square, domain, variance, and missing obligations are recorded.
+
+### 3.7 Evidence, equality, and scope records
+
+Every assertion and arrow literally stores the distinctions promoted in
+Works 124 and 130:
+
+```text
+EvidenceScope =
+  unrestricted | all_finite | bounded_panel(id) |
+  tower_relative(id) | local_chart(id)
+
+Disposition =
+  proved | computed | finite_evidence | conditional |
+  definition | presentation_only | screen | retracted | open | refuted
+
+EqualityKind =
+  syntactic | formal_polynomial | same_phi | same_kappa | modulo_ideal |
+  numerical_assignment | partial_extensional | same_homology |
+  analytic_germ | local_system | chain_homotopy |
+  quasi_isomorphism | tietze_polygraphic |
+  geometric_equivalence | move_connectivity
+
+OperationRole =
+  semantic_operation | boundary_structure | cell_composition |
+  carrier_aggregation | chain_linearization | relation_constraint |
+  structural_wiring | indexed_binder | differential_operator |
+  machine_operation
+
+ComparisonKind =
+  proved_route_equality | common_source_agreement |
+  exact_obstruction | deliberate_incomparability |
+  directional_refinement | implementation_simulation | performance_order
+```
+
+These are open tagged unions with versioned payload schemas, not closed enums:
+`ComparisonPayload` stores the data specific to an equality, chain map,
+homotopy, refinement, geometric certificate, or cost order.  New imported
+ledger tags remain distinct rather than being coerced to the nearest name.
+
+Every comparison also names source and target identifiers, rank kind, model
+class, coefficient system, domain, source/presentation version, evidence
+pointer, and absent obligations.  Partial semantics distinguish:
+
+```text
+strong_guarded_satisfaction   nonempty guard; both sides defined and equal
+extensional_partial_equality  equal maximal domains and values; domain may be empty
+weak_common_domain_agreement  exploratory evidence only
+```
+
+---
+
+## 4. Independent gradings and operation roles
+
+Every artifact must use literal rank kinds.  The extended multigrading is
+
+\[
+(g,h,r,c,j,d,\ell),
+\]
+
+where:
+
+```text
+g   geometric carrier dimension
+h   rewrite/proof dimension
+r   representation/refinement level
+c   chain or cochain degree
+j   jet order
+d   symbolic index dimension
+l   implementation/lowering stage
+```
+
+Not every object has every coordinate.  Absence is preferable to a fictitious
+zero rank.
+
+The following binary-looking operations also remain different:
+
+- semantic addition or multiplication;
+- EML operation evaluation;
+- cell gluing or whiskering;
+- boundary-face aggregation defining \(\Phi\);
+- chain addition;
+- cup product or transverse intersection;
+- tensor contraction;
+- reduction over an index fiber;
+- choice or union of alternative implementations.
+
+No shared notation creates a theorem between them.
+
+---
+
+## 5. Morphisms and higher cells
+
+The initial implementation should use an explicit tagged union of arrow
+kinds rather than forcing all arrows into one category prematurely.
+
+### 5.1 First-order arrows
+
+At minimum:
+
+```text
+context/base change
+interface map
+homomorphism or term interpretation
+compiler
+coordinate equivalence
+relation composition
+representation refinement / coarsening
+schedule or layout transformation
+chain map / cochain map
+semantic rewrite
+geometric realization
+machine lowering / simulation
+approximate implementation refinement
+```
+
+A schedule transformation preserves the operation-instance and dependence
+semantics while changing a legal execution order or coordinate system.  A
+decomposition transformation changes the operation family while preserving
+a declared semantic map.  Strassen is the second kind, not merely a schedule.
+
+The primary carrier lane additionally freezes its move layers:
+
+```text
+M_v      vertical carrier moves over a fixed semantic boundary
+M_h      horizontal semantic moves with certified carrier lifts
+M_i      actual interchange/higher cells, never pi0 edges
+E_geom   separately typed structural equations and transports
+M_total  M_v union M_h
+```
+
+A `geometric_realization` record must include the literal oriented tagged
+boundary; the full declared interface/collar; source-determined
+bounded-context matching; label/substitution alphabet; forward/reverse and
+inverse policy; orientation-preserving attaching map; carrier/ball
+certificate; exact \(\Phi\) defect; exact \(\kappa\) displacement; locality
+profile; and presentation version.
+
+### 5.2 Proof-relevant higher structure
+
+Terms or presentations are 0-cells, elementary rewrites are 1-cells,
+comparisons of rewrite paths are 2-cells, and comparisons of those
+comparisons are higher cells.  A higher-cell boundary is a well-typed
+parallel pair in a globular/polygraphic theory, or a cycle/attaching-sphere
+map in a declared cellular realization.  Endpoint equality never inserts a
+filler; Work2's closed-chain-boundary test is one tagged realization, not the
+definition for every higher-cell theory.
+
+The Work2 lineage adds an important correction: a deterministic selection of
+one pair resolution need not be natural even when compatible alternatives
+exist.  The data structure should retain:
+
+- all certified resolution choices admitted by the scope;
+- side-cell and whiskering data;
+- common-sink witnesses;
+- higher relations comparing choices;
+- explicit open boundaries where no filler exists.
+
+A square can compress two independent commuting transformations only after
+the four paths and the square certificate are present.  A cube is not inferred
+from three pairwise commutations.  Work2 49--50 demonstrates why this
+distinction is operational rather than philosophical.
+
+### 5.3 Prospective double-category shape
+
+A promising later envelope is an indexed symmetric monoidal double category:
+
+```text
+objects             typed interfaces and contexts
+horizontal arrows   algebraic/decomposition computations and refinements
+vertical arrows     reindexing, schedules, layouts, and context restriction
+squares              transport/compatibility certificates
+higher cells         relations among certified squares and path choices
+```
+
+The compatibility square is load-bearing: after a decomposition rewrite, an
+old schedule must be transported or invalidated.  This envelope should be
+claimed only after identities, composition, interchange, reindexing, and
+coherence have been proved on the chosen scopes.
+
+---
+
+## 6. Exp-Minus-Log as a distinguished microscopic chart
+
+### 6.1 What is retained
+
+For elementary-function evaluation, use the typed generator
+
+\[
+E_{\mathbb R}:\mathbb R\times\mathbb R_{>0}\to\mathbb R,
+\qquad
+E_{\mathbb R}(x,y)=e^x-\log y,
+\]
+
+or a separately declared complex chart/lift version.  Together with a
+declared wiring operation and constant,
+
+\[
+\Delta_A:A\to A\times A
+\quad\text{in a cartesian value category},
+\qquad
+\eta_1:\mathbf 1\to A,
+\]
+
+this gives a compact DAG language:
+
+```text
+EML_op     elementary nonlinear computation
+copy       semantic use multiplicity / wiring
+1          charged constant state
+```
+
+Copy is not a numerical elementary function, and its physical realization
+is not fixed.  In a merely symmetric monoidal category it must instead be a
+separately declared comonoid map \(A\to A\otimes A\); arbitrary monoidal
+objects are not copyable and naturality is not automatic.  A backend may fan
+out, recompute, store, or rematerialize.
+
+### 6.2 EML is a chart, not the ontology
+
+The EML paper's result is generative completeness for a fixed
+scientific-calculator repertoire.  It does not prove:
+
+- equational completeness of a rewrite system;
+- finite generation of the kernel of analytic evaluation;
+- global single-valued complex semantics;
+- domain preservation by every compiled expression;
+- numerical stability or hardware efficiency;
+- universality for differentiation, integration, effects, loops, tensors,
+  or arbitrary computable programs.
+
+Work 127 supplies the safer local foundation on its declared seven-operation
+real panel: strong-domain compilers with maximal-domain proofs.  Its
+domain-safe refactor reduces the
+retained multiplication construction from 1,097 to 361 EML gates and the
+reciprocal construction from 120,365 to 2,296, illustrating both the danger
+of naive expansion and the value of semantic macro-refactoring.  Work 128
+shows why alternative bases should remain a Pareto atlas.  EML is therefore
+a distinguished **generating/refinement target**, generatively sufficient
+only for the paper's declared 36-primitive sector and strong-domain certified
+only for Work 127's seven-operation real panel, not a mandatory normal form.
+
+### 6.3 Tree, DAG, and schema levels
+
+The grammar
+
+\[
+S\to1\mid x\mid E(S,S)
+\]
+
+describes trees.  The computational representation additionally needs:
+
+```text
+sharing DAGs
+Map_D(S)
+Reduce_D(S, algebra)
+Iter_D(S)
+opaque certified macros
+```
+
+Compilation must be lazy:
+
+\[
+\text{macrocell}
+\rightleftarrows
+\text{virtual EML schema}
+\rightleftarrows
+\text{materialized finite block}.
+\]
+
+The optimizer refines a macro only when a rule, extractor, or backend needs
+its interior.  It coarsens only after certified macro recognition.  A matrix
+operation must not become billions of scalar EML nodes merely to claim a
+uniform basis.
+
+### 6.4 Constraint and factor-graph reading
+
+An EML node with ports \((x,y;z)\) can denote the analytic relation
+
+\[
+z-e^x+\log y=0
+\]
+
+on its declared chart.  Gluing nodes retains internal variables and composes
+relations.  Eliminating internal variables is a separate operation; it can
+lose domains or replace an image by a closure.
+
+The tensor/factor-graph notation
+
+\[
+T(z,x,y)\sim\delta(z-e^x+\log y)
+\]
+
+is a useful heuristic, not automatically a literal finite tensor or a
+well-defined distributional state sum.  The relational semantics is the
+safer first implementation.
+
+There is also a frozen negative control: Work2 17's declared untwisted
+all-labelling sums vanish on all five tested \(\mathbb F_2\) crossing
+algebras.  That construction must not be promoted as a topology separator
+without a new twist or semantic ingredient.
+
+### 6.5 Branch-aware EML
+
+Complex EML needs separate sorts such as
+
+```text
+Complex
+ComplexStar
+LogLift
+```
+
+with
+
+\[
+\operatorname{cover}:\mathsf{LogLift}\to\mathbb C^\times,
+\qquad
+\log:\mathsf{LogLift}\to\mathbb C.
+\]
+
+An EML expression is then a local section or lifted computation only where
+all intermediate logarithmic inputs and lift transitions exist.  Branch data
+live over the analytic parameter/input space, not automatically on the
+geometric carrier.  A local integer attached independently to every log node
+does not ensure coherent path lifting through a DAG.
+
+### 6.6 Generative versus equational completeness
+
+Define a hierarchy of kernel-pair questions rather than one untyped
+`ker(Eval)`:
+
+```text
+same polynomial after collection
+same rational function on the same domain
+same safe-real partial function
+same analytic germ
+same continuation/local-system object
+same value and k-jet
+same IEEE behavior
+bounded approximate refinement
+```
+
+At each level ask whether certified local rewrites generate the relevant
+kernel pair.  A Reidemeister-like finite presentation is a long-term question,
+not the first promised result.
+
+---
+
+## 7. The homological and topological charts
+
+The Work2 lineage contributes more than extra invariants.  It supplies
+alternative representations with literal geometric comparison maps.
+
+### 7.1 Three label alphabets remain separate
+
+For an ambient manifold or certified complex \(M\), retain at least:
+
+```text
+A_grp   group-valued homology potentials and cover-sheet translations
+A_cup   cohomology classes with cup/intersection multiplication
+A_alg   group-ring labels where multiplication adds group elements
+```
+
+Only `A_cup` and `A_alg` are algebras here; `A_grp` is the potential alphabet.
+Work2 7 gives a sharp surface result: among closed connected surfaces,
+\(\mathbb F_2[H_1(M;\mathbb F_2)]\cong H^*(M;\mathbb F_2)\) as ungraded
+algebras exactly for \(T^2\), using the cited surface classification and
+fixtures for the remaining cases.  This does not identify the constructions
+as graded or geometric objects.  The original polynomial theory is recovered
+at the point target, not replaced by these labels.
+
+### 7.2 The strongest literal geometric bridge in the Work2 topology lineage
+
+The best current scoped comparison chain is
+
+\[
+\text{cochains on }K
+\longrightarrow
+\text{dual cells in }K^\vee
+\longrightarrow
+\text{literal transverse intersections}.
+\]
+
+These are fixture-certified \(\mathbb F_2\) constructions/comparisons, not a
+claimed natural equivalence for every surface.  Work2 8 matches the dual
+cellular boundary with primal coboundary on six certified fixtures.  Work2 13
+matches crossing and Alexander--Whitney cup tables on four declared closed-
+surface fixtures.  Poincare duality, the Alexander--Whitney product,
+fatgraph intersection, Alexander duality, and surface classification are
+cited inputs rather than reproved there.  Within that scope this is stronger
+than equal numeric evaluation: it compares literal cochain, dual-cell, and
+intersection representatives.
+
+It is not an Audit-4 `GBall` realization, an \(M_h\) generator, or completion
+of the primary directive's geometric stage.
+
+Subdivision plays two different roles:
+
+- it generally fails to preserve the original face-product evaluation;
+- it can intentionally construct the dual geometry needed for Poincare
+  duality and intersection.
+
+The new atlas must store which role is active.
+
+### 7.3 Covers, branches, and lifts
+
+Work2 5 gives a certified homology-cover model: classifying edge labels,
+global deck translation, and a pulled-back exact sheet potential.  This is a
+valuable finite topological prototype for analytic branch data.
+
+The analogy is structural, not an identification:
+
+```text
+homology cover sheet       discrete deck-labelled topological fiber
+logarithm lift             analytic universal-cover/local-system fiber
+```
+
+Both require a base, a lift, transport, and a deck action.  A bridge between
+them must specify a realization map and prove naturality; matching vocabulary
+does not suffice.
+
+### 7.4 Intrinsic and extrinsic topology
+
+The global object should retain the Work2 separation:
+
+```text
+Layer A   arithmetic or analytic evaluation
+Layer B   intrinsic homology, cohomology, cup/cap and duality
+Layer C   embedding, complement, linking, normal and boundary data
+```
+
+Heegaard Lagrangians, complement cup products, meridians, boundary tori, and
+linking distinguish information invisible to intrinsic homology or scalar
+evaluation.  They belong in typed semantic views, not in one flattened label.
+
+The bounded Work2 11--12 fixtures exhibit the strict witness chain
+
+\[
+\sim_{\mathrm{embedded}}\subsetneq\sim_{\mathrm{iso}}
+\subsetneq\sim_{\mathrm{ring}}\subsetneq\sim_{\mathrm{hom}}
+\subsetneq\sim_\Phi.
+\]
+
+This is bounded separating evidence, not a classification theorem.
+
+Integral surface coefficients are also substantive: Works2 20--22 recover
+ordered-face and Koszul signs, determinant signs, and even defects that
+vanish modulo two.  The separate mod-two linking lane records no framing
+theory.  Every transformation must therefore state its coefficient and
+orientation scope without importing framing claims from the integral lane.
+
+### 7.5 Combined arithmetic/homological transport
+
+Works2 31--32 provide a concrete finite model for coupling charts on the
+fixed \(3\times3\) \(\mathbb F_2\) torus, the declared 315-move root star and
+its inverses, and degree-correct homological rules.  Arithmetic/arithmetic
+coherence and global transport lie outside that result.  In this scope a state
+
+\[
+(K,Z_2,Z_1,Z_0)
+\]
+
+has a residual of the form
+
+\[
+\rho=[Z_2,Z_1,Z_0]+\operatorname{PD}_{T^2}(\Phi_M(K)).
+\]
+
+An arithmetic move transports the chain data by the Poincare dual of its
+measured defect; a homological boundary move changes only the chain
+representative.  The residual is preserved even though \(\Phi_M\) itself is
+not move-invariant.
+
+This is an important global pattern:
+
+\[
+\boxed{
+\text{a non-invariant semantic view can be coupled to a compensating
+geometric state to form a preserved typed residual.}
+}
+\]
+
+It should inform future branch corrections, approximation errors, and
+schedule/decomposition transport.
+
+### 7.6 Topology of the rewrite space
+
+The works split into two analogous but unmerged coherence lanes.
+
+Works2 23--30 form the bounded **integral/Koszul discrepancy** lane.  Path
+discrepancies become cochains, polygons give candidate relations, and
+syzygies compare boundary certificates.  It also supplies two decisive
+no-gos:
+
+- Work2 24 shows that completing canonical-equality buckets as flag
+  complexes makes \(d=\delta\Phi_{\mathrm{endpoint}}\) tautologically exact
+  and gives those buckets \(H_1=0\); equality-clique filling is too coarse.
+- Works2 27--30 show that locally stable representative-groupoid curvatures
+  become integral coboundaries after global gluing/kernel completion; local
+  curvature cannot be promoted before global cohomology is computed.
+
+Works2 31--50 form the separate graded \(\mathbb F_2\) **named-torus** lane.
+Its current symbolic local nucleus is:
+
+- Work2 40's arbitrary-generation same-face `1-3/1-3` newest-birth link;
+- Work2 41's arbitrary-generation incident-face `1-3/2-2` mixed pentagon;
+- Work2 45's generation-independent guarded square/diamond-plus-inverse
+  factorization of all 267 earlier basis-selected completion cells.
+
+This is not an exhaustive descendant taxonomy.  Work2 46 proves that a
+selected independent basis of 315 members of the 16,956-instance guarded
+inverse registry reduces the finite named-torus presentation to empty; the
+full registry also suffices on the same one-skeleton.  Works2 43--44 prove
+\(H_1=H_2=H_3=0\) over \(\mathbb F_2\) and \(\pi_1=1\) for the stated finite
+completion.  They do not prove contractibility or integral higher-homology
+acyclicity.
+
+Work2 49 refutes strict naturality of the **tested** deterministic section,
+not every possible deterministic natural section.  Work2 50 removes its
+seven slide misses using bounded alternatives and common extensions, while
+leaving 157 composite-tail laws and all actual 3-cell fillers open.  Thus the
+reusable guardrail is:
+
+\[
+\text{bounded pair joinability}
+\not\Rightarrow
+\text{stable descendant taxonomy}
+\not\Rightarrow
+\text{natural chosen fillers}
+\not\Rightarrow
+\text{higher coherence}.
+\]
+
+The global theory should retain a groupoid or higher space of compatible
+choices unless and until a selected normalizer has an explicit transport
+proof.  The two coherence lanes supply analogous design patterns, but no
+chain map or merger between them has been constructed.
+
+---
+
+## 8. Constraint, algebraic, factorization, and presentation charts
+
+### 8.1 Typed constraint cells
+
+A constraint cell with interface variables \(x\), output variables \(y\),
+and internal variables \(u\) carries
+
+\[
+I=(p_1(x,y,u),\ldots,p_m(x,y,u)),
+\qquad
+S=\langle s_1,\ldots,s_r\rangle,
+\]
+
+plus the ambient theory and nonalgebraic guards.  Its semantics can be:
+
+- a formula with existential internal variables;
+- a relation on points;
+- a quotient or localized coordinate algebra;
+- an affine/scheme correspondence;
+- a finite relation on a bounded model;
+- an analytic relation on a chart.
+
+Composition glues interface variables and retains the combined constraints.
+Projection or elimination is separately certified.  For example,
+
+\[
+\mathbb Q[x,y]/(xy-1)
+\]
+
+projects on points to \(x\ne0\), while its elimination ideal in
+\(\mathbb Q[x]\) is zero and hence describes the closure of the image.  This
+is the canonical control against forgetting domains.
+
+Likewise, \(xy=1\) says that \(x\) is a unit.  It is not equivalent to
+\(x\ne0\) over an arbitrary commutative ring.
+
+### 8.2 ETP proof cells and syzygies
+
+If \(I=(p_i)\), an implication certificate
+
+\[
+q=\sum_i h_i p_i
+\]
+
+is a proof-relevant ideal-membership certificate.  It becomes a Work-126
+rewrite path only after a separately specified compiler translates every
+generator occurrence into oriented contextual steps with substitutions,
+occurrence addresses, contexts, and replayed composable seams.  Parallel
+certificates can differ by a syzygy; that syzygy is a candidate comparison
+boundary, and becomes a higher cell only when separately declared and
+attached.
+
+Ideal membership, radical membership, finite-model validity, and analytic
+implication are different evidence scopes.  No solver result is called a
+geometric cell until a carrier lift is supplied.
+
+### 8.3 Roots, covers, and factorization
+
+The algebra
+
+\[
+R[y]/(y^n-x)
+\]
+
+retains all algebraic roots; it does not choose a branch.  Its spectrum is a
+finite morphism and becomes a genuine unbranched/etale cover only on the
+appropriate discriminant-open locus with the required coefficient
+hypotheses.
+
+A particularly useful common pilot is the ordered quadratic factorization
+map
+
+\[
+(u,v)\longmapsto(s=u+v,p=uv),
+\qquad
+T^2-sT+p=(T-u)(T-v).
+\]
+
+Away from the complex discriminant \(s^2-4p=0\), ordered roots form a
+two-sheeted cover and monodromy exchanges the two factors.  This one fixture
+links:
+
+- addition and multiplication;
+- factorization trees;
+- root relations and discriminant localization;
+- cover sheets and braid monodromy;
+- a prospective branch-aware EML implementation of the same root relation;
+  no such compiler is currently constructed.
+
+A factorization object should be a groupoid whose morphisms include unit
+transfer, permutation, and reassociation.  Polynomial, circuit, compiler,
+rank-skip, and tensor factorizations require a literal `factorization_kind`.
+
+Prime elements are appropriate in a declared UFD such as \(\mathbb Z[X]\).
+For general constraint algebras, prime ideals, radicals, components, and
+primary structure are usually more natural.  Localization and algebraic or
+jet extension can change units, irreducibles, and primes.
+
+### 8.4 Newton and tropical data
+
+Newton multiplication gives Minkowski addition and a valuable one-way
+factorization obstruction.  It is not a complete factorization oracle.  The
+existing `factorization_obstructed` routine must be respecified before it is
+used as prime evidence: zero, coefficient content, and common monomial
+factors need explicit normalization.
+
+The safe claim is:
+
+> after excluding zero and removing coefficient content and common monomial
+> factors in a declared coefficient UFD, Minkowski indecomposability
+> obstructs further nonmonomial factorization.
+
+### 8.5 Presentation data before collection
+
+Flat \(\Phi\) forgets expression sharing, factorization, cyclic face words,
+and Work-130's \(\Delta\).  The atlas must therefore preserve a chain of
+decategorifications such as
+
+\[
+\text{carrier/circuit}
+\longrightarrow
+\text{occurrence or face-word module}
+\xrightarrow{\operatorname{collect}}
+\mathbb Z[X].
+\]
+
+Work 130 supplies \(\kappa\), its group completion, `collect`, and the endpoint
+displacement.  The proposed successor instrument for a declared candidate
+generator family is
+
+\[
+\mathbb Z[\text{candidate generators}]
+\xrightarrow{d_\kappa}
+\mathbb Z[\text{oriented face words}]
+\xrightarrow{\operatorname{collect}}
+\mathbb Z[X].
+\]
+
+Each candidate column must carry its exact source/target face-word
+difference, orientation/inverse policy, a proof that its collection is zero,
+and status `formal_candidate` or `carrier_certified`.  Only after those
+columns exist is \(\operatorname{collect}\circ d_\kappa=0\) an established
+chain equation.
+
+For the directed Work-97 reconnection \(K_0\to G(\varnothing)\), the target
+is \(-\Delta\).  Membership in \(\operatorname{im}d_\kappa\) is only an
+algebraic lead; composability, boundary collars, orientation, and carrier
+realization remain mandatory.
+
+---
+
+## 9. Jets, automatic differentiation, and calculus
+
+### 9.1 First jets
+
+For a ring or suitable algebra \(A\), use the one-parameter truncated arc
+extension
+
+\[
+J_n(A)=A[\varepsilon]/(\varepsilon^{n+1}).
+\]
+
+The projection tower
+
+\[
+J_2(A)\to J_1(A)\to J_0(A)=A
+\]
+
+is an adjacent tower in the literal `jet-order` grading.  It is neither a
+chain complex nor automatically a representation-rank repair; any associated
+representation arrows must be registered separately.  For multivariate
+inputs it computes one directional JVP.  A full multivariate \(k\)-jet needs
+all mixed-partial directions or a separately defined universal jet object.
+
+For Exp-Minus-Log,
+
+\[
+E^{(1)}((x,\dot x),(y,\dot y))
+=
+\left(e^x-\log y,
+e^x\dot x-\frac{\dot y}{y}\right)
+\]
+
+on its declared chart.  This gives a uniform JVP at every EML node.
+
+### 9.2 Reverse mode
+
+For an output cotangent \(\bar z\), the local pullback is
+
+\[
+\bar x\mathrel{+}=\bar z e^x,
+\qquad
+\bar y\mathrel{+}=-\frac{\bar z}{y}.
+\]
+
+The pullback of the declared cartesian diagonal or comonoid copy accumulates
+adjoints.  This is not a law of an undeclared monoidal object.  Accumulation
+is a reduction, so its associativity, coefficient mode, order, and numerical
+error must be typed.
+For complex AD, a realification, Wirtinger, or conjugate-linear convention
+must be selected explicitly.
+
+### 9.3 A proposed first-order probe derived from Work 130
+
+Work 130 itself keeps `ZERO` and `ONE` atomic and contains no jet probe.  The
+charter proposes a map only on the displacement's finite support.  Let
+
+\[
+W_\Delta=\mathbb Z\langle[000],[011],[001]\rangle.
+\]
+
+For a commutative \(\mathbb Z\)-algebra \(k\), define
+
+\[
+\operatorname{collect}_{z,o}:
+W_\Delta\to k[z,o]
+\]
+
+by
+
+\[
+[000]\mapsto z^3,
+\qquad [011]\mapsto zo^2,
+\qquad [001]\mapsto z^2o.
+\]
+
+Applied to the recorded displacement it gives
+
+\[
+\Delta_{\mathrm{univ}}
+=4z^3-2zo^2-2z^2o
+=2z(2z^2-zo-o^2).
+\]
+
+The frozen specialization \(z\mapsto0,o\mapsto1\) kills it.  The distinct
+first-order map
+
+\[
+k[z,o]\longrightarrow k[\varepsilon]/(\varepsilon^2),
+\qquad z\mapsto\varepsilon,
+\qquad o\mapsto1
+\]
+
+sends it to \(-2\varepsilon\ne0\) when \(2\ne0\) in \(k\).  This displayed
+calculation is an unchecked charter calculation until TV1 implements and
+proves the map.
+
+This is a deformation/conormal diagnostic, not an invariant of the frozen
+constant-labelled geometry.  It is nevertheless a proposed bridge among
+directional arcs, first-order/conormal order of vanishing, face-word
+presentation data, and the primary kernel gap.
+
+### 9.4 Ordinary and exterior differentiation remain distinct
+
+An ordinary derivation \(D\) generally satisfies \(D^2\ne0\).  It belongs to
+differential algebra, higher jets, and ODE constraints.  An exterior or
+cellular differential \(d\) satisfies \(d^2=0\) and belongs to cochain/DGA
+and Stokes structures.
+
+Likewise:
+
+- a cochain complex is not automatically a DGA;
+- a DGA needs multiplication and graded Leibniz compatibility;
+- integration is not an unrestricted inverse of differentiation;
+- orientation signs do not replace scalar negative coefficients.
+
+The primary-lineage Work 41 closed-surface Stokes no-go remains binding for
+strictly
+alternating scalar face weights.  Relative boundaries, richer coefficient
+objects, local systems, or tensorial boundary data are required for a
+nontrivial extension.
+
+---
+
+## 10. Virtual indexed computation
+
+### 10.1 Schemas rather than expanded nodes
+
+A virtual cell family can be represented by
+
+\[
+\mathcal C=(D,f,\rho,\partial,Z),
+\]
+
+where \(D\) is the symbolic instance domain, \(f\) stores access/dependence
+relations, \(\rho\) is a typed reduction, \(\partial\) is the interface and
+incidence schema, and \(Z\) is a semantic view.
+
+For matrix multiplication, do not create \(mnr\) multiplication cells.  Use
+
+\[
+D=\{(i,j,k):0\le i<m,0\le j<n,0\le k<r\}
+\]
+
+with a reduction fiber
+
+\[
+C_{ij}=\operatorname{Reduce}_{k}(A_{ik}B_{kj}).
+\]
+
+Work2 already contains concrete precedents for factorized enumeration.  In
+Work2 32 the graded cycle fiber \((Z_2,Z_1,Z_0)\) over the fixed \(3\times3\)
+torus contains \(2^{29}\) cycles, factored degreewise; adjoining the arithmetic
+carrier would multiply that count.  Work2 39 likewise retains its 7,464,960
+presentation family in a factorized, nonmaterialized form.
+
+### 10.2 Symbolic incidence
+
+Incidence is itself a relation between indexed schemas.  For example,
+
+\[
+((i,j,k),(i',j'))\in I
+\iff i=i'\land j=j'
+\]
+
+attaches every multiplication instance to its output reduction fiber.
+
+These transformations require different certificates:
+
+```text
+interchange/skewing       reindex the same instances when dependence permits
+strip-mining/tiling       schema refinement plus quotient/remainder bijection
+fusion/fission            regroup instances, buffers, dependencies, or effects
+distribution/lowering    target realization, not automatically base reindexing
+```
+
+They can represent vast families without enumerating instances, but not all
+are mere base-domain equivalences.  Affine and Presburger transformation is
+established compiler territory; the proposed novelty lies in certified
+transport across **semantic decomposition changes**, not in rediscovering
+symbolic loop domains.
+
+### 10.3 Schedule versus decomposition
+
+A schedule
+
+\[
+\theta:D\to\mathbb Z^p
+\]
+
+is legal only when it respects the typed dependence and effect relation.
+Changing \(\theta\) is schedule equivalence when the instance family is
+unchanged.
+
+A Strassen-like rewrite changes the fiber decomposition of a bilinear map.
+It can alter operation instances, dependence, layout, and numerical behavior.
+Consequently an existing schedule must be transported by a compatibility
+certificate or invalidated.
+
+Over exact rings, the algebraic identity has one scope.  Over semirings
+without subtraction it may be unavailable.  Over floating point it is an
+approximate/numerical transformation with a separate stability analysis.
+
+### 10.4 Lazy refinement and coarsening
+
+Each macrocell should retain:
+
+```text
+typed interface
+semantic summary
+domain and branch obligations
+JVP/VJP summaries where available
+index/access summary
+refinement recipe and certificate
+cost envelope and target validity
+```
+
+Refinement is demand-driven.  Coarsening is recognition plus proof, not an
+automatic inverse.  A backend may materialize one tile while the global
+family remains symbolic.
+
+Cache keys must include at least:
+
+```text
+semantic mode and coefficient theory
+shape constraints and input region
+branch/lift convention
+rule-set and certificate version
+hardware target and cost-model version
+precision, rounding and library contract
+```
+
+Reuse across regions requires proved restriction or inclusion.  A cached
+machine realization can be invalidated without invalidating the exact
+semantic anchor.
+
+### 10.5 Sharing and rematerialization
+
+Semantic dependency and physical storage are distinct.  If a value has
+several consumers, extraction may choose:
+
+- compute once and fan out;
+- recompute independently;
+- retain in registers, cache, shared memory, or a tensor tile;
+- share only on selected parameter regions.
+
+Copy in the semantic diagram records use multiplicity.  The hardware
+realization of copying belongs to extraction and cost modeling.
+
+---
+
+## 11. Exact, machine, and approximate semantics
+
+There is a **comparison registry**, not one total ladder.  Its families are:
+
+```text
+exact semantic equalities
+  typed graph/schema isomorphism; equality of partial relations and domains;
+  algebraic function, analytic germ, local-system, value/JVP/VJP, or IEEE-bit
+  equality in one named mode
+
+presentation and geometric comparisons
+  same Phi; same kappa; same homology; quasi-isomorphism;
+  chain-homotopy equivalence; Tietze/polygraphic equivalence;
+  certified carrier equivalence; connectivity in a named move presentation
+
+directional implementation refinements
+  legal schedule simulation; lowering simulation; bounded-error refinement;
+  probabilistic divergence/coupling bound
+
+performance orders
+  regional resource dominance and Pareto comparison
+```
+
+Even within the second family these notions form a ladder only after a fixed
+model class and proved implication maps are declared.  No adjacent registry
+item automatically implies the next, and cost dominance is never semantic
+equality.
+
+For deterministic functions, orient approximation as
+
+\[
+I\sqsubseteq_{U,\varepsilon,m}S
+\]
+
+meaning at minimum
+
+\[
+\operatorname{Dom}(S)\cap U\subseteq\operatorname{Dom}(I),
+\qquad
+m(I(x),S(x))\le\varepsilon(x)
+\]
+
+throughout the certified region.  The record states whether \(m\) is an
+absolute, relative, componentwise, or other norm.  Relational outputs require
+a named directed excess, Hausdorff, simulation, or coupling distance instead
+of this point formula.  Error composition carries the necessary Lipschitz,
+conditioning, rounding, and failure factors; it is not bare addition.
+
+Exact distributional equality is distinct from a directional divergence or
+coupling bound, which must state its measure, support/domain obligation,
+failure probability, and confidence provenance.  Estimated numerical error
+is not a proof certificate.
+
+An implementation carries a resource vector such as
+
+\[
+C_H(I)=(\text{latency},\text{traffic},\text{energy},
+\text{parallelism},\text{synchronization},\ldots)
+\]
+
+plus separate certified accuracy constraints and measurement uncertainty.
+Extraction retains a regional Pareto frontier rather than one global size
+measure.  The output can be a guarded strategy
+
+\[
+\sigma:(p,U,H)\longrightarrow
+(I,\theta,\text{certificate},\text{cost estimate}),
+\]
+
+including dispatch overhead and estimate confidence.
+
+---
+
+## 12. Relationship to e-graphs and existing compiler IRs
+
+The proposed object should cooperate with mature infrastructure rather than
+claim novelty for already solved subproblems.
+
+### 12.1 E-graphs
+
+Equality saturation already retains many equivalent expressions, can produce
+proof explanations, and extracts by cost.  Tensor and linear-algebra
+superoptimizers already use it; Glenside adds access-pattern reasoning, and
+e-hypergraphs target monoidal theories directly.  Recent work also retains
+e-graph equality persistently across compiler levels.
+
+A credible first implementation is hybrid:
+
+```text
+polyhedral/index domain       symbolic instance families and schedules
+e-graph or e-hypergraph       congruence alternatives within a fiber/macro
+proof/higher complex          explicit path cells, syzygies and coherences
+semantic atlas               domains, branches, topology, jets and modes
+backend IR                    target lowering and measurement
+```
+
+The higher layer earns its place only if it measurably improves on matched
+egg proof explanations or monoidal e-hypergraph baselines in at least one of:
+
+- reusable parametric certificate size;
+- memory needed for independent rewrite families;
+- proof replay or explanation sharing;
+- discovery of cross-fiber transformations;
+- transport through refinement histories;
+- extraction quality under the same budget.
+
+Merely drawing an e-graph equality as a square is not a contribution.
+
+### 12.2 Polyhedral and multi-level compilers
+
+MLIR Affine, Linalg, and Transform already represent affine/Presburger
+domains, structured iteration/access, progressive lowering, and explicit
+transformation schedules.  The new research seam is:
+
+\[
+\boxed{
+\text{certified transport among algebraic decomposition,
+schedule, analytic mode, topology, and hardware realization}.
+}
+\]
+
+The indexed complex must be benchmarked against the existing affine,
+structured-operation, transform, tensor-rewrite, and equality-saturation
+baselines.  It is not presumed superior.
+
+### 12.3 Why higher geometry may still matter
+
+The Work2 lineage supplies evidence for a distinct role: it tracks not just
+which endpoints are equivalent, but which path resolutions exist, how they
+factor, whether they transport through refinement, and where higher
+boundaries fail to fill.
+
+If independent transformation families form certified squares, cubes, or
+parameterized higher cells, optimization can quotient redundant histories
+without discarding proof structure.  Work2 also shows the cost: boundaries,
+fillers, naturality, and arbitrary-context transport must each be proved.
+
+---
+
+## 13. The prospective global mathematical object
+
+The mature target is an **indexed, proof-relevant, symmetric monoidal
+semantic atlas of open computational presentations**.
+
+One possible formulation is a pseudofunctor
+
+\[
+\mathcal F:\mathcal B^{op}\to\mathbf{Cat}
+\]
+
+or a higher-valued refinement, where \(\mathcal B\) contains typed shape,
+input-region, and context objects, but only arrows proved to act
+contravariantly by restriction or substitution.  Shape substitutions and
+region inclusions are candidates.  Exact-to-IEEE changes, approximation,
+lowering, cost-model changes, and most hardware changes are heterogeneous
+refinement arrows or separate mode components, not automatic reindexings.
+Only after those base arrows and their cartesian lifts exist would a
+Grothendieck construction organize indexed computations.  Open interfaces
+and gluing suggest decorated cospans or a double category;
+proof-relevant rewrites suggest a polygraph/computad; spaces of compatible
+choices suggest groupoidal or higher-categorical fibers.
+
+No single one of those abstractions is frozen now.  The executable record of
+Section 3 comes first.  The abstraction is promoted only if it predicts and
+proves composition laws shared by at least three substantive charts.
+
+The desired directed comparison graph is:
+
+```text
+source specification --compile--> typed macrocomplex --refine-->
+  virtual indexed refinements
+
+macrocomplex/refinement --evaluate--> typed semantic views
+virtual indexed refinement --lower--> machine implementation nodes
+machine nodes --extract by measured cost--> guarded hardware strategies
+typed semantic view --realize, when carrier-certified-->
+  carrier/topological realization
+rewrite paths --record--> proof-relevant equivalence space
+refined patch --optional certified coarsen--> macrocomplex
+```
+
+None of these arrows is presumed invertible.  In particular, no direct
+carrier-to-hardware arrow is inferred.  If a topological view constrains
+extraction, that requires a separate prospective comparison and certificate.
+
+The polynomial ring, cup/intersection algebra, analytic germ, local system,
+jet algebra, tensor decomposition, and machine implementation are typed views
+or indexed components of this object, not interchangeable values.
+
+---
+
+## 14. Staged research campaign
+
+The campaign is ordered to produce cheap counterexamples before expensive
+infrastructure.
+
+### TV0 — Freeze the typed core and source import
+
+Define the literal records from Section 3 and import immutable summaries of:
+
+- the Audit-4/Work-130 carrier and face-word scope;
+- the Work2-1--50 homological/topological and coherence scope;
+- the Work-124--130 typed representation atlas.
+
+Add disambiguated identifiers, evidence scopes, rank kinds, semantic modes,
+and explicit absent obligations.  No cross-lineage arrow is inferred.
+
+**Gate:** every existing cited result is representable without changing its
+status or rank, and deliberate incomparabilities remain uninhabited.
+
+### TV1 — Scalar constraint and first-jet kernel
+
+Implement a small exact source with \(+,\times,\exp,\log\), charged constants,
+copy, domains, relation cells, and first jets.  Register EML and direct-five
+as cospan targets through their common source.
+
+Prove evaluator/domain/directional-JVP squares compositionally in a named
+source theory and safe-real chart; `exact` here means equality of those
+denotations, not a decision procedure for transcendental identity.  Include:
+
+- reciprocal/unit and elimination-domain controls;
+- same sampled value but different tangent;
+- `log(0)` and branch-crossing failures;
+- the proposed \(-2\varepsilon\) probe derived from Work 130;
+- tree versus DAG and macro-versus-expanded size measurements.
+
+**Gate:** at least one nontrivial value-and-directional-JVP square commutes on
+its full named domain, with a universal symbolic tangent or all declared test
+directions, and the macro representation avoids the known EML blow-up.
+
+### TV2 — Guarded equality baseline
+
+Build a small e-graph/e-hypergraph baseline with proof explanations and
+10--20 domain-aware rules.  Compare guided/lazy refinement with naive
+saturation.  Never admit unsafe division, log, or branch rewrites.
+
+Attach a first proof-complex layer only for genuinely reusable commuting or
+overlap families.  Freeze the corpus, rules, baseline/version, time and memory
+budgets, extraction objective, and certificate metric before running.
+
+**Gate:** at equal semantic coverage and extraction quality, reduce peak
+memory or replayable certificate bytes by at least 20%, or produce one unique
+independently replayed parametric transform that the matched baseline cannot
+express within the same budget.  Otherwise record a classification result,
+not optimizer superiority.
+
+### TV3 — One indexed affine schema
+
+Implement `Map` and typed `Reduce` on one matmul or stencil family with a
+Presburger domain.  Add tiling, interchange, fusion/fission where legal, and
+finite materialization checks.  Compare legality and lowering with MLIR.
+
+Type the reduction algebra separately for exact commutative monoids and IEEE
+floating operations.
+
+**Gate:** one symbolic transformation must represent an unbounded family and
+replay on finite instances without enumerating the global operation set; the
+same fixtures must pass matched MLIR legality, lowering, and output checks.
+TV3 validates plumbing.  Novelty is reserved for TV4 and later.
+
+### TV4 — Decomposition/schedule compatibility
+
+Use naive blocked matrix multiplication and Strassen over an exact ring.
+Treat their equality as a fiber-decomposition rewrite, then explicitly
+transport or invalidate schedules and layouts.  Test subtraction-free
+semirings, odd shapes, and floating modes as negative or separate scopes.
+
+**Gate:** exhibit the four explicit sides
+
+\[
+N\xrightarrow{d}S,
+\quad N\xrightarrow{\theta_N}N',
+\quad S\xrightarrow{\theta_S}S',
+\quad N'\xrightarrow{d'}S'
+\]
+
+and prove
+
+\[
+\operatorname{Denote}(d'\circ\theta_N)
+=\operatorname{Denote}(\theta_S\circ d).
+\]
+
+Also include one deliberate case where schedule transport is rejected.  A
+square whose horizontal arrows preserve the scalar instance family does not
+pass this decomposition gate.
+
+### TV5 — Topological dual and cover adapters
+
+Import a small Work2 fixture with:
+
+- a homology-cover sheet representation;
+- scoped cochain \(\to K^\vee\to\) crossing comparisons;
+- one combined arithmetic/homological residual;
+- one exact guarded inverse/unit factorization cell.
+
+Compare this discrete lift structure with, but do not identify it with, a
+finite logarithm-chart cover.
+
+**Gate:** at least two distinct topological representations commute with the
+same typed semantic source through explicit maps, and all coefficient/
+orientation data replay.
+
+### TV6 — Compatible-choice higher cells
+
+Use the Work2 49--50 lesson as the design test.  Represent multiple pair
+resolutions, common-sink connectors, side tails, and open higher boundaries.
+Complete a small relative 3-cell basis or retain an exact obstruction.
+
+Benchmark whether parameterized higher certificates compress or clarify the
+same equivalence family beyond the e-graph explanation baseline.
+
+**Gate:** endpoint closure, attached 2-cell, a well-typed parallel/attaching
+3-boundary, and a coherent 3-cell are four separately tested flags.  No flag
+is inferred from the one before it.  On the frozen family, predeclare and
+report certificate bytes, proof-replay time, and peak memory against matched
+egg explanations; without a measured win this remains a semantic audit, not
+optimizer evidence.
+
+### TV7 — Branch atlas, AD, and numerical modes
+
+Construct a finite complex-log chart cover with transitions, basepoints,
+deck transport, value and directional-jet gluing, and monodromy pilots.  Add
+a root-cover/EML comparison and a regional numerical implementation with an
+error certificate.  Negative controls include zero, a branch-cut crossing, a
+nontrivial loop, an explicitly mismatched complex-VJP convention, and
+nonlinear error amplification.
+
+**Gate:** a sheaf claim names a site, or a basis stable under intersections,
+and proves restriction identity/composition, locality, and unique gluing for
+basis covers.  A local-system claim additionally proves local constancy and
+path-transport identity, composition, and homotopy invariance; logarithm
+branches are treated as a \(2\pi i\mathbb Z\)-torsor rather than a presumed
+global function.  A finite cover and one loop are only pilot evidence.
+No monodromy datum may constrain \(M_{\mathrm{total}}\) or a successor until a
+common realization object and a functor natural on every generator are
+constructed and all generator squares commute.
+
+### TV8 — Hardware extraction and generator discovery
+
+Attach CPU/GPU cost models, uncertainty, Pareto extraction, guarded caching,
+and lazy materialization.  Compare EML with at least one alternative scalar
+or vector/tensor basis.  Allow learned rule proposals only after exact,
+SMT/interval, proof-assistant, or separately typed numerical certification.
+
+**Gate:** freeze workload/training and held-out size or hardware-state splits,
+measurement procedure, and oracle candidates.  On held-out cases require at
+least 90% valid predictions and at most 20% median strategy regret against the
+measured oracle after dispatch overhead; otherwise report the failed model.
+Always report semantic mode, approximation budget, prediction error, dispatch
+cost, and confidence.
+
+### TV1-G — Primary carrier generator search (parallel)
+
+This lane starts immediately after TV0 and does not depend on TV1--TV8:
+
+1. freeze a versioned finite candidate-generator universe, search budget,
+   inverse/orientation policy, and close conditions;
+2. construct candidate columns and test \(-\Delta\) by exact integral
+   SNF/HNF membership with replayable certificates;
+3. attempt a full-collar carrier lift of the smallest algebraic survivor;
+4. after one carrier-certified survivor exists, freeze a new presentation
+   version and rerun/review Works 84--89, 94, and 97, plus every later
+   relation/localization result depending on the changed presentation.
+
+Constraint, jet, homological, or optimization evidence may rank candidates.
+An exact nonmembership result, exhausted budget, or failed collar lift closes
+or rescopes that frozen version rather than triggering unbounded generator
+fishing.  Positive span remains algebraic until composability and carrier
+replay pass; only a carrier certificate creates a geometric move.
+
+---
+
+## 15. Promotion and falsification rules
+
+The following failures should stop or rescope a lane early.
+
+### Representation and semantics
+
+- EML expansion grows without reusable macro/DAG compression.
+- A compiler agrees on sampled values but not maximal domains.
+- Internal-variable elimination silently changes a relation into its closure.
+- A claimed root cover includes the discriminant or lacks its coefficient
+  hypotheses.
+- A branch comparison has no basepoint, lift, or transition data.
+- A jet comparison uses only values or silently changes fixed constants.
+
+### Higher rewriting
+
+- Endpoint equality is used as a filler.
+- A parallel/attaching boundary is called a higher cell without a derivation.
+- Pair joinability is advertised as confluence or descendant coherence.
+- The Work2-49 section—or any selected normalizer—is assumed natural without
+  an explicit transport proof.
+- Adding path-supported cells increases graph-cycle and boundary ranks equally
+  without lowering the target obstruction.
+- Finite type enumeration grows with refinement depth and no relative
+  induction or exterior-context theorem appears.
+
+### Indexed compilation
+
+- A supposedly virtual representation materializes per-instance nodes.
+- Schedule and decomposition rewrites share one tag or legality theorem.
+- A transformation is called polyhedral outside its declared affine or
+  Presburger scope.
+- An IEEE reduction is reordered using exact associativity.
+- A decomposition change reuses an old schedule without transport.
+
+### Approximation and hardware
+
+- Approximation is stored as symmetric equality without compositional error.
+- Cost dominance is used to infer semantic equivalence.
+- cache reuse ignores region, branch, precision, rule, or hardware version;
+- benchmark superiority is claimed without a matched e-graph/polyhedral/MLIR
+  baseline;
+- a discovered identity enters the library from numerical testing alone.
+
+### Geometry
+
+- formal negative chains are interpreted as negative faces or geometric
+  inverses;
+- algebraic relation satisfiability is called carrier realizability;
+- common vocabulary or matching ranks creates a cross-lineage morphism;
+- a new generator mutates the frozen Audit-4 presentation instead of entering
+  a versioned successor.
+- a zero-labelled collar is treated as no new semantic schema;
+- exposed semantic edges are omitted from a vertex-only interface;
+- a same-direction shared edge is accepted as orientation-preserving;
+- conditional whole-sphere wallet transport is called a local generator;
+- target-aware guards, polynomial oracles, or unbounded metavariable rewrites
+  are admitted as finite local schemas.
+
+---
+
+## 16. Central research questions
+
+1. Can the face-word relation module produce a composable full-collar
+   factorization of \(-\Delta\), and can it be lifted to carrier geometry?
+2. Does the Work2 compatible-choice phenomenon admit a finite relative
+   3-cell basis stable under arbitrary exterior context?
+3. Can cochain, dual-cell, crossing, cover-sheet, and analytic-lift
+   representations be organized by common typed comparison squares?
+4. At which equality level does a finite or structured local rewrite theory
+   for EML diagrams exist?
+5. Can the monodromy of an algebraic root cover be recovered from a
+   branch-aware EML macrocomplex?
+6. Do first jets or higher deformation data predict which pre-collection
+   kernel elements have geometric realizations?
+7. Can a higher proof complex represent independent indexed rewrites more
+   compactly or reusefully than e-graph explanations?
+8. Can schedule and algebraic decomposition be transported in one certified
+   framework on a nontrivial tensor example?
+9. Can exact, IEEE, and bounded-approximate implementations coexist without
+   collapsing their equivalence notions?
+10. Can useful scalar, vector, tensor, or accelerator generator bases be
+    discovered under workload and hardware costs while retaining proof and
+    domain certificates?
+11. Which macrocell dictionaries and caching policies are optimal only on
+    regions, and can those regions be glued into a certified dispatch
+    strategy?
+12. Does the executable record eventually satisfy a genuine indexed/double-
+    categorical universal property shared by the polynomial, homological,
+    analytic, and compiler charts?
+
+---
+
+## 17. Nonclaims
+
+This charter does not claim:
+
+- a merger of the two Git lineages or their theorem ledgers;
+- a chain map or theorem-level merger between Work2's integral/Koszul and
+  graded named-torus coherence lanes;
+- a global theory, universal property, fibration, sheaf, or higher category;
+- EML equational completeness, optimality, or universal computational
+  sufficiency;
+- a single operation basis superior on all representations or hardware;
+- a finite complete rewrite theory for elementary functions;
+- global confluence, termination, normal forms, or arbitrary-descendant
+  coherence;
+- impossibility of every deterministic natural resolution section;
+- contractibility or integral higher-homology acyclicity of the finite
+  Work2 named-torus completion;
+- a reproof of the standard topology cited by Work2's fixture comparisons;
+- that higher cells compress e-graphs asymptotically or practically;
+- that polyhedral geometry subsumes equality saturation or MLIR;
+- exact validity of algebraic rewrites under IEEE floating point;
+- a general approximate compiler or automatic error calculus;
+- a geometric interpretation of constraint, chain, jet, or signed occurrence
+  data without carrier certificates;
+- a change to the Work-97 verdict or the frozen Audit-4 move presentation.
+
+---
+
+## 18. Source and prior-art map
+
+### Repository sources
+
+```text
+current branch
+  theory-1.md
+  magma-per-dimension.md
+  work-123.md
+  work-124.md ... work-130.md
+
+origin/main @ a06cdf89ddd4526251a034eedc9ba3c3e2e5bf5e
+  work2-1.md ... work2-50.md
+```
+
+The Work2 source audit found one wording anomaly to resolve before any
+promotion that depends on it: Work2 17 reports different Klein/torus defect
+histogram bins in its data but contains a review sentence calling the full
+histograms identical.  The recorded counts and Work2 15 support “different.”
+
+### External primary sources
+
+- Andrzej Odrzywolek, [*All elementary functions from a single binary
+  operator*](https://arxiv.org/abs/2603.21852), v2.  This is the scoped source
+  for Exp-Minus-Log generation, binary-tree syntax, compiler lengths, branch
+  caveats, and alternative generators.
+- Brendan Fong, [*Decorated Cospans*](https://arxiv.org/abs/1502.00872), for
+  one established compositional model of open decorated systems.
+- [*SPORES: Sum-Product Optimization via Relational Equality
+  Saturation*](https://arxiv.org/abs/2002.07951), for a scoped
+  linear-algebra/relational baseline, and [*Equality Saturation for Tensor
+  Graph Superoptimization*](https://arxiv.org/abs/2101.01332), for a direct
+  tensor-graph baseline.
+- Willsey et al., [*egg: Fast and Extensible Equality
+  Saturation*](https://arxiv.org/abs/2004.03082), including the e-graph and
+  explanation baseline.
+- Smith et al., [*Pure Tensor Program Rewriting via Access Patterns
+  (Representation Pearl)*](https://arxiv.org/abs/2105.09377), for the Glenside
+  access-pattern IR baseline.
+- Tiurin et al., [*Equivalence Hypergraphs: DPO Rewriting for Monoidal
+  E-Graphs*](https://arxiv.org/abs/2406.15882), for the closest monoidal
+  e-hypergraph novelty control.
+- Köhler et al., [*Sketch-Guided Equality
+  Saturation*](https://arxiv.org/abs/2111.13040), for the saturation-growth
+  baseline and guided search.
+- Merckx et al., [*E-Graphs as a Persistent Compiler
+  Abstraction*](https://arxiv.org/abs/2602.16707), for persistent equality
+  across compiler levels.
+- [MLIR Affine dialect](https://mlir.llvm.org/docs/Dialects/Affine/),
+  [Linalg dialect](https://mlir.llvm.org/docs/Dialects/Linalg/),
+  [Transform dialect](https://mlir.llvm.org/docs/Dialects/Transform/), and
+  [MLIR design paper](https://arxiv.org/abs/2002.11054), for symbolic affine
+  domains, transformation IR, and multi-level lowering baselines.
+- Desbrun, Hirani, Leok, and Marsden, [*Discrete Exterior
+  Calculus*](https://arxiv.org/abs/math/0508341), for the discrete
+  differential-form lane.
+- Hansen and Ghrist, [*Toward a Spectral Theory of Cellular
+  Sheaves*](https://arxiv.org/abs/1808.01513), for a cellular-sheaf baseline;
+  the charter still requires its own site/restriction/gluing proofs.
+- [Chevalley's theorem](https://stacks.math.columbia.edu/tag/054K), for the
+  constructible-image warning behind relational composition and elimination.
+
+---
+
+## 19. Compact statement of the direction
+
+The proposed global theory does not choose between arithmetic carriers,
+homological topology, EML syntax, constraint graphs, tensor decompositions,
+or compiler IRs.  It types their relationship.
+
+\[
+\boxed{
+\begin{minipage}{0.9\linewidth}
+A typed virtual computational complex is an indexed open computation with one
+or more typed anchors on declared comparison components, multiple certified
+representation and topological views, proof-relevant local equivalences and
+higher comparisons, lazy
+refinement/coarsening, and separately typed machine realizations.  EML is a
+distinguished microscopic chart for elementary functions; homology, duality,
+covers, and carrier geometry supply richer semantic and coherence data;
+polyhedral index domains keep large families virtual; and extraction chooses
+a guarded implementation without erasing the equivalence space.
+\end{minipage}
+}
+\]
+
+The decisive novelty test is not whether all these ingredients can be named
+in one diagram.  It is whether certified cross-layer transport can be proved
+and exploited:
+
+\[
+\boxed{
+\text{decomposition}
+\times\text{ schedule}
+\times\text{ domain/branch}
+\times\text{ topology}
+\times\text{ differential data}
+\times\text{ machine realization}.
+}
+\]
+
+If those transports remain isolated, the atlas is still a useful
+classification discipline.  If several become functorial and their spaces
+of choices admit finite higher presentations, the program has a credible
+path to a global theory.

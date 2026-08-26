@@ -1,6 +1,7 @@
 # Dimension-Indexed Equational Geometry campaign
 
-Status: **active**.  Work 129 is complete; Work 130 is next.
+Status: **complete**.  Works 124--130 are separately frozen and the
+discovery detour has returned a scoped re-entry target to the primary line.
 
 Immutable root: `94f3f619047176746d0155f31ec6dce429e13dbd`
 (`Work 123`).
@@ -58,7 +59,7 @@ node with distinct scoped records, not two laws.
 | 127 | complete | strict-real seven-operation EML compiler through typed R0/R1/R2 layers, formal maximal-domain/evaluator squares, 17 helper certificates, exact tree/DAG/guard costs, optimized multiplication and reciprocal controls, guarded sign branches, and separately absent rank-skip/phantom/active-face/chain/geometric costs | `exp142`: ordinary and fresh runs each `155 PASS, 0 FAIL` (`73` adversarial); the scoped compiler is proved, but numerical agreement, smaller syntax, and direct factorization are not identity, optimality, or geometric-morphism evidence |
 | 128 | complete | five-basis proof-producing bake-off: a five-operation full strict-real compiler, one-operation affine difference and group-division/heap fragments, typed positive/sign-log homeomorphisms, and a Möbius strong-domain control; exact bounded syntax censuses and separately absent geometry | `exp143`: ordinary and fresh runs each `89 PASS, 0 FAIL` (`32` adversarial); retain a Pareto family and the XOR/difference/division bridge, with no completeness, scalar winner, carrier realization, or geometric rank |
 | 129 | complete | contractible `F3` chain and bounded Gamma coordinates through simplicial degree four; chain involution; exact multiplication/right-division ETP profiles; identity crossed-module/internal-groupoid control on `S3`; universal skip obstruction, four-coordinate private repair, relative-kernel coordinates, and positive/negative EML ray charts | **Gate B passed:** `exp144`: ordinary and fresh runs each `98 PASS, 0 FAIL` (`40` adversarial); adjacent algebraic/representation maps and a sharp repair exist, but no quotient, categorical chain equivalence, carrier geometry, or Phi witness is inferred |
-| 130 | planned | synthesize earned nodes and typed arrows into a representation atlas; compare alternate paths and decide re-entry to the primary theory | only here may an entry become `promoted`; no chain-to-geometry or bounded-to-global inference |
+| 130 | complete | a 33-node/53-arrow typed representation atlas with ten scoped absences and sixteen explicit comparisons; coefficient-parametric additive chain/globular coordinates; pointed division; an EML/direct-five source cospan; and the exact signed Work-97 face-word kernel displacement | **Synthesis gate passed:** `exp145`: ordinary and fresh runs each `187 PASS, 0 FAIL` (`77` adversarial); promote only reusable typed mechanisms, retain the face-word kernel as a formal diagnostic, and infer no carrier geometry or Work-97 reconnection |
 
 ## Work-124 release boundary
 
@@ -258,6 +259,71 @@ negation.  Gate B therefore passes at the algebraic and representation
 scope.  It supplies no carrier cells, attaching maps, geometric rank,
 `Phi` witness, or Work-97 reconnection; Work 130 owns the atlas comparison
 and any promotion decision.
+
+## Work-130 release boundary
+
+Work 130 closes the detour with a typed atlas rather than a graph of inferred
+implications.  Its 33 nodes and 53 arrows retain literal theories, carriers,
+coefficients, domains, equality notions, ranks, and absent geometric data.
+The sixteen comparison records consist of thirteen proved route equalities,
+one strong-semantic cospan through the common seven-operation source, one
+exact unital coefficient obstruction, and one deliberate incomparability.
+The latter two mean only that the required registered arrow is absent at this
+scope; they do not assert that no mathematical function could ever exist.
+
+The common additive result is valid for every additive commutative group.
+The contractible chain `A -> A x A -> A` and its one- and two-cell globular
+coordinates are inverse presentations, with target `a-u+v`.  This target is
+the additive heap, so every additive collection map preserves it and equality
+of collected source and target is exactly a kernel condition on the
+displacement.  Boolean XOR is connected to the `F2` instance by an exact
+adapter.  The cross-characteristic negative result is only the absence of a
+unital ring homomorphism `F3 -> F2`; the nonunital zero map is retained as a
+control against overstatement.
+
+The pointed right-division spine reconstructs inverse and multiplication only
+with its nullary unit explicitly charged.  The Work-127 EML and Work-128
+direct-five targets agree on maximal domains and values through their common
+source, but no target-to-target compiler is manufactured.  The generic target
+of the additive heap theorem is a collected polynomial, not `Phi`; agreement
+with `Phi` is asserted only at the certified endpoint adapters.
+
+Those adapters expose a new exact primary-line diagnostic.  Rotation is
+quotiented but reversal is not, and the positive face inventories satisfy
+
+```text
+kappa(K0)       = 4[ZERO,ZERO,ZERO]
+kappa(G(empty)) = 2[ZERO,ONE,ONE] + 2[ZERO,ZERO,ONE].
+```
+
+Their signed difference `Delta` is nonzero in the free abelian group while
+its collection is zero.  The formal heap instance
+`H(G(empty),G(empty),K0)=K0` is therefore an oriented algebraic cell from
+`G(empty)` to `K0`; neither it nor its formal inverse is a realizable carrier,
+move, path, geometric inverse, or `Phi` lift.  Negative coefficients record
+group completion, not positive faces labelled `NEG_ONE`.
+
+The promoted outputs are the stable typed kernel and rank protocol, the
+interpretation-square and scoped ETP interfaces, the contextual replay and
+declared-cell discipline, the strong partial-compiler interface, the pointed
+division reconstruction, the additive chain/globular bridge, and the typed
+atlas comparison discipline.  Exact transport remains proved rather than
+promoted because this campaign did not literally exhibit the two later
+uses required by its own promotion criterion.  The five-basis family remains
+`bounded-observed`; the group-per-dimension and private factorization pilots
+remain algebraically `proved`; the face-word kernel remains a proved
+diagnostic; option equality remains `archived`; and the frozen Work-97 status
+remains `refuted-at-frozen-cut`.
+
+The next cheap geometric campaign should enumerate full-collar
+difference/cancellation capsules, synchronized neutral-one stars, and inverse
+zero-scaffold reductions, with vertical and collared `Z13/Z31` families as
+positive controls.  It should first ask whether `Delta` lies in the subgroup
+generated by certified `kappa` differences.  A positive answer is only an
+algebraic lead: a surviving sequence must still consist of certified carriers
+with exact boundary and `Phi` preservation.  Only then may a versioned
+successor be frozen and the dependencies of Works 84--89, 94, 97, and the
+later relation-bearing localization seam be rerun.
 
 ## Discovery protocol
 

@@ -2363,3 +2363,91 @@ until explicit interaction laws are found.
 
 The campaign synthesis is recorded in `theory-8.md` and
 `theorem-ledger-8.json`.  Theory and Ledger 7 remain byte-for-byte immutable.
+
+---
+
+## 23. Post–Work-180 witnessed route and state geometry
+
+The release calculus now has a concrete state/lineage layer. Given a finite
+dependency poset \(P\), its order ideals \(J(P)\) describe partial execution
+states, its linear extensions describe complete lineages, and every set of
+concurrently enabled events spans a Boolean interval. A typed-complex chart
+can realize this geometry by adding a pure state assignment
+
+\[
+X:J(P)\longrightarrow\mathcal C
+\]
+
+whose enabled updates are path-independent.
+
+For a free \(q\)-event cell, this assignment carries \(2^q\) corners and
+\(q!\) complete routes. The route prefixes give the standard staircase
+subdivision; adjacent transpositions give the internal permutohedral dual.
+With source tokens and orientation signs retained, the staircase map is an
+integral chain equivalence on the tested factor and occurrence carriers.
+
+This adds the following optional fields to the prospective typed complex:
+
+~~~text
+dependency object
+ideal-state diagram
+supplied independence cells
+complete lineage tokens
+staircase chain transfer
+internal route dual
+witnessed endpoint comparisons.
+~~~
+
+The fields are not inferred from one another. The HDAG Q3 fixture displays
+the distinction sharply:
+
+~~~text
+state complex        8 vertices, 12 edges, 6 squares, 1 cube
+route dual           6 vertices, 6 edges
+endpoint Cech        6 vertices, 15 edges.
+~~~
+
+### 23.1 Consequences for EML and ETP
+
+An EML occurrence tree has a dependency-ideal state complex. Sharing a common
+subexpression is a noninjective geometric fold: the tested expanded V has
+five ideal states, two schedules, and one square, while the shared DAG has
+three states and one schedule. Their safe-real semantics agree, but no
+complex branch or monodromy adapter is inferred.
+
+An ETP Peiffer fork/join similarly has a state square and two schedules.
+That state square does not construct a proof-comparison 2-cell. Proof
+coherence remains an additional proof-relevant field.
+
+### 23.2 Consequences for object-per-dimension
+
+Dimension now records the arity of a supplied independence or attachment
+inside a typed layer, rather than naming one global operation. State squares,
+proof 2-cells, Čech triangles, and route-dual polygons can all be
+two-dimensional while retaining different boundaries and semantics.
+
+### 23.3 Consequences for symbolic compilation
+
+Pointwise indexed route families support base reindexing, local gauge
+transport, face restriction, guarded tiling, and lazy finite observation.
+The local disjoint family and global Cartesian choice product remain
+different symbolic objects. Schedule legality, decomposition equivalence, and
+approximation/error certificates remain separate decorations.
+
+### 23.4 Updated common record
+
+The current research interface is
+
+\[
+\mathsf{WitnessedArrangement}_\Gamma=
+(R,S,q,P,X,\mathsf{Cell},\mathsf{Route},\mathsf{Tri},\mathsf{Dual},
+\mathsf{Comp},\mathsf{Chain},\mathsf{Metric},\mathsf{Branch},\mathsf{Index}).
+\]
+
+This is a typed optional-field record, not yet a fibration, stack, higher
+category, or universal compiler IR. Its value is that the polynomial, factor,
+EML, ETP, Work2, and HDAG lines can now share one exact dependency/state
+construction without erasing their semantic differences.
+
+The complete synthesis is recorded in `theory-9.md` and
+`theorem-ledger-9.json`. Theory and Ledger 8 remain byte-for-byte immutable.

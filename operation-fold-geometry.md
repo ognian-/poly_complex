@@ -1977,3 +1977,75 @@ it must not be turned into a permanent separation principle.
 The full synthesis appears in `theory-8.md` and `theorem-ledger-8.json`.
 Theory and Ledger 7 remain immutable, and the governing rule remains to
 freeze evidence, not ontology.
+
+---
+
+## 26. Post–Work-180 complete lineages as route geometry
+
+The route campaign identifies a new exact structure above the bare fold.
+Suppose atomic events have a finite dependency poset \(P\). Then:
+
+\[
+\begin{array}{ccl}
+\text{partial lineage states} &\leftrightarrow& J(P)\text{ order ideals},\\
+\text{complete lineages} &\leftrightarrow& \text{linear extensions of }P,\\
+\text{independent local choices} &\leftrightarrow& \text{Boolean intervals},\\
+\text{lineage exchanges} &\leftrightarrow& \text{adjacent incomparable swaps}.
+\end{array}
+\]
+
+For the three-independent-event HDAG fixture, the state complex is Q3, its
+six complete lineages are the six staircase routes, and their adjacent swaps
+form the route-dual hexagon. The endpoint realization Čech component is
+instead \(\Delta^5\). This gives one finite object in which complete lineage,
+state topology, route coherence, and realization comparison coexist without
+being identified.
+
+### 26.1 The fold can collapse concurrency
+
+The safe-real EML occurrence example makes the effect of sharing explicit.
+The expanded computation has dependency profile \((5,5,1)\), two complete
+lineages, and one scheduling square. Its shared DAG has profile \((3,2)\) and
+one lineage. The semantic fold maps five ideals to three with fibers
+\((1,1,3)\) and collapses the square.
+
+Thus a fold can preserve terminal semantics while changing execution
+geometry. The change is measurable rather than merely syntactic.
+
+### 26.2 Integral lineage subdivision
+
+Inside a supplied Boolean concurrency cell, every complete lineage gives one
+prefix simplex. The signed sum of these simplices intertwines the cubical and
+simplicial boundaries. On the polynomial occurrence carriers this extends to
+an integral chain equivalence and preserves the \(P_4\) order-two class.
+
+This suggests a tool for the HDAG papers: whenever a complete-lineage state
+cell is genuinely Boolean, its lineage enumeration may be replaced by a
+token-preserving staircase chain without changing integral state homology.
+The transfer is conditional on an explicit state-cell and chain adapter; it
+is not inferred for arbitrary realization fibers.
+
+### 26.3 Proof and historical layers
+
+The ETP Peiffer fixture shows that a scheduling square need not be a
+proof-comparison cell. The HDAG comparison is analogous: a route-dual cell,
+an endpoint kernel-pair simplex, and a partition–forest cell answer different
+questions. A theorem crossing them must name a typed map.
+
+### 26.4 New joint research target
+
+The next valuable joint construction is a semantic state functor
+
+\[
+X:J(P)\longrightarrow\mathcal C
+\]
+
+with composition and refinement maps in one HDAG fixture and one
+polynomial/factor fixture. It should test whether supplied state squares map
+to semantic or proof cells and retain one missing-filler control. A
+non-Boolean native cell should then test how far the route/staircase geometry
+extends beyond cubes.
+
+The complete synthesis appears in `theory-9.md` and
+`theorem-ledger-9.json`. Theory and Ledger 8 remain immutable, and missing
+adapters remain discovery targets rather than permanent separations.

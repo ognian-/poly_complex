@@ -401,3 +401,111 @@ This charter does not assert:
 - a global path fibration, route-cell ontology, or final global theory.
 
 The missing constructions remain invitations to experiment.
+
+---
+
+## 14. Post–Work-180 campaign outcome
+
+Works 170–179 complete the route-cell experiment proposed above. The central
+positive result is now:
+
+\[
+\boxed{
+\text{supplied Boolean }q\text{-cell}
+\Longrightarrow
+\begin{cases}
+2^q\text{ typed partial states},\\
+q!\text{ complete route occurrences},\\
+\text{prefix staircase simplices},\\
+\text{adjacent-swap permutohedral dual},\\
+\text{signed integral chain transfer}.
+\end{cases}}
+\tag{169.10}
+\]
+
+The construction is literal in both primary sectors. The factor Q4 has 16
+corners, 24 routes, 36 internal-dual edges, and one supplied Q4 source cell.
+The occurrence/partition–forest carriers through \(P_4\) have native
+occurrence tokens and face maps; their staircase chains preserve all native
+boundaries, including seven negative orientation transports.
+
+### 14.1 Integral rather than merely combinatorial
+
+The signed staircase transfer extends to explicit integral chain maps \(T\)
+and \(R\) and an integral homotopy \(H\):
+
+\[
+RT=1,
+\qquad
+TR-1=\partial H+H\partial.
+\tag{169.11}
+\]
+
+It therefore preserves integral homology, including the named order-two
+\(P_4\) class. Equal ranks, rational Hodge nullities, and route-endpoint Čech
+contractibility are not used as substitutes.
+
+### 14.2 Three higher structures remain distinct
+
+A single source may support:
+
+1. a state complex of partial executions;
+2. a route-dual complex of adjacent complete-lineage swaps; and
+3. an endpoint Čech complex of equal released values.
+
+For the three-event antichain these are respectively Q3 with profile
+\((8,12,6,1)\), a six-cycle, and \(\Delta^5\) with fifteen edges. The
+cardinality and incidence differences are typed invariants, not defects to
+erase.
+
+### 14.3 Dependency-poset extension
+
+For a finite dependency poset \(P\), partial execution states are its order
+ideals, complete routes are its linear extensions, and concurrently enabled
+events span Boolean intervals. With one pure, path-independent state at every
+ideal, this becomes a semantic route-cell complex.
+
+The construction is instantiated in:
+
+~~~text
+HDAG complete lineages
+safe-real EML occurrence trees and shared DAGs
+ETP Peiffer scheduling
+chosen factor contraction plans
+the staged rank-skip control.
+~~~
+
+Poset isomorphisms transport the ideal/cube/route geometry. They do not
+transport analytic meaning or proof-comparison cells without another adapter.
+
+### 14.4 Indexed and metric layers
+
+Pointwise route families remain symbolic. For a base of size \(N\), the local
+disjoint route family has \(Nq!\) occurrences while the simultaneous choice
+space has \((q!)^N\) elements. Work 177 never materializes the latter.
+Reindexing, face restriction, guarded tiling, and transported local gauges
+commute, and the block staircase energy is
+
+\[
+(I_D\otimes T_q)^{\mathsf T}(I_D\otimes T_q)=q!I_D.
+\tag{169.12}
+\]
+
+Cubical, Euclidean, simplex, Kendall, Čech, and Hodge geometries remain
+separately declared. Chain naturality alone does not provide Hodge
+naturality.
+
+### 14.5 Exact-first closure
+
+Work 179 promotes eight positive schemas and two negative boundaries from 27
+literal evidence instances across 14 sectors. Its 2,387 fresh checks and
+independent reconstruction reject nine collapses: token erasure, inferred
+cubes, Čech/state conflation, false torsion transfer, missing signs, illegal
+schedules, branch erasure, metric overclaim, and forced lineage
+identification.
+
+Each failed collapse retains the extra witness that could reopen it. This is
+the completed meaning of “freeze evidence, not ontology” for the campaign.
+
+The full synthesis appears in `theory-9.md` and `theorem-ledger-9.json`.
+Theory and Ledger 8 remain byte-for-byte immutable.

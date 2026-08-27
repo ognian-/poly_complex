@@ -1934,3 +1934,161 @@ If those transports remain isolated, the atlas is still a useful
 classification discipline.  If several become functorial and their spaces
 of choices admit finite higher presentations, the program has a credible
 path to a global theory.
+
+---
+
+## 20. Post–Work-146 typed defect screen
+
+Works 135--146 tested the proposed atlas against witnessed folds, joint
+display, occurrence-partition topology, semantic Cech completion, relative
+fillers, links and Hodge data, carrier metrics, representation distortion,
+colored factorization fibers, and the frozen/current history boundary.
+
+The result is a narrower executable core than the full prospective object,
+but it is now supported across the adjacent lineages:
+
+```text
+typed occurrence
+  -> history/path
+  -> joint display
+  -> supplied filler
+  -> integral chain data
+  -> comparison-map kernel/cokernel.
+```
+
+This is a prerequisite spine, not a dimension assignment.  The following
+remain typed side branches:
+
+```text
+factorization and representation
+jet, domain, and branch semantics
+Hodge, metric, and curvature data
+coefficient and semantic compatibility.
+```
+
+Work 146 packages ten diagnostic panels over this branched structure.  Its
+report fixes
+
+```text
+screen_is_rank             false
+global_cocycle_claimed     false
+common_population          false
+correlation_computed       false.
+```
+
+The screen is not a rejection mechanism for new ontology.  It states which
+map, cell, coefficient homomorphism, domain, or comparison theorem a proposed
+identification still needs.
+
+### 20.1 The first kernel-level bridge
+
+The strongest new positive relation uses the exact Work-144
+color-forgetting chain map
+
+\[
+F:C^{\mathrm{col}}_\bullet\to C^{\mathrm{neu}}_\bullet.
+\]
+
+It is degreewise surjective, with kernel chain ranks
+
+\[
+\operatorname{rank}K_\bullet=(0,3,0).
+\]
+
+The neutral top cycle \(z=(1,-1,1)\) has a unique degree-two colored lift,
+but its boundary is
+
+\[
+(1,-1,-1,1,1,-1,0,0,0)\ne0.
+\]
+
+That boundary lies in the degree-one kernel.  Relative to the three
+pair-difference generators it has coordinate
+
+\[
+(1,-1,1)\in H_1(K)=\mathbb Z^3.
+\]
+
+This is the connecting obstruction to a colored cycle lift.  It is primitive
+and injective, with cokernel \(\mathbb Z^2\), exactly the colored
+\(H_1\).  Arrangement therefore carries more than a quotient incidence
+shape: the kernel of a typed forgetting map records how distinct occurrences
+were coupled before they were identified.
+
+The induced homology map has free kernel ranks \((0,2,0)\) and free cokernel
+ranks \((0,0,1)\).  These are distinct from the kernel-complex statement
+\(H_1(\ker F)=\mathbb Z^3\) and the connecting-map statement
+\(\operatorname{coker}\delta=\mathbb Z^2\); the four records answer different
+questions about what forgetting kills, retains, and fails to lift.
+
+This mechanism gives a concrete model for future cross-chart comparison:
+
+\[
+\boxed{
+\text{typed forgetting/refinement map}
+\longmapsto
+(\ker,\operatorname{coker},\delta).
+}
+\]
+
+It is not yet a universal defect theory.  Work 139 supplies the opposite
+homological phenomenon: native \(H_2\) classes are annihilated by semantic
+Cech completion.  Work 144 supplies a target class that fails to lift.
+Keeping the two directions separate is more informative than assigning one
+unsigned defect number.
+
+### 20.2 Where the lineages now meet
+
+The exact interface after Work 146 is:
+
+| chart | contribution to the common substrate | retained boundary |
+|---|---|---|
+| main polynomial line | typed value semantics, circuits, distributivity, and polynomial factorization | value equality alone does not identify occurrence or carrier geometry |
+| ETP | a uniform one-operation term/AC history chart | one magma operation is not silently interpreted as ring addition and multiplication |
+| EML | a uniform analytic refinement chart with tree/DAG/copy representations | domains, branches, jets, and carrier distortion remain explicit |
+| factorization and relation cells | alternative decompositions and relation-valued fibers | a relation does not select a root and the several factorization notions are not one rank |
+| object-per-dimension and occurrence fibers | native integral complexes, free classes, torsion, links, and Hodge shadows | candidate links and formal horns do not create cells |
+| Work2 topology | guarded histories, inverse defects, common sinks, compatible choices, and higher-cell scarcity | its \(F_2^4\)/XOR weights have no declared map to current \(\mathbb Z^3\)/addition weights |
+| carrier/metric line | intrinsic, dual, curvature, operation, and distortion measurements | no common population presently supports a semantic or compiler correlation |
+
+The entries are adjacent because each can instantiate parts of the typed
+arrangement record.  They are unified only where the comparison column is
+inhabited.
+
+### 20.3 Coefficient compatibility before transport
+
+Every proposed comparison now receives one of four statuses:
+
+```text
+identity coefficient map
+explicit nonidentity map
+semantic cospan only
+absent.
+```
+
+Current positive examples are the identity \(\mathbb Z\)-coefficients on the
+integral chain complexes and Work 139's literal native-to-Cech chain map.  The
+EML/direct-five comparison is a semantic cospan through safe-real value/JVP
+data, not a carrier arrow.  Work2-to-v4 and ETP-to-two-operation circuit
+interpretations are explicitly absent.
+
+This makes a prospective global theory more extensible, not less.  A future
+coefficient map can be added and its naturality tested without rewriting the
+objects that existed before it.
+
+### 20.4 Updated novelty test
+
+The novelty test from Section 19 can now be sharpened.  A proposed
+cross-layer transport should supply:
+
+1. literal source and target type signatures;
+2. a map or an explicitly shared semantic codomain;
+3. compatibility with incidence, boundaries, domains, and coefficients;
+4. kernel/cokernel or distortion data when information is forgotten;
+5. native higher cells rather than endpoint-inferred fillers; and
+6. integral saturation data whenever rational comparison can hide torsion.
+
+The Work-146 short exact sequence passes all six on one nontrivial finite
+fixture.  The next advance toward the global atlas should seek a second such
+adapter in another chart, rather than enlarging the vocabulary without a
+map.

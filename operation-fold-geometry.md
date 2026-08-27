@@ -1514,6 +1514,16 @@ The next batch would naturally be:
     Work 142   OFG7: carrier metric controls
     Work 143   OFG8: representation distortion
 
+The adopted continuation completed the remaining charter scopes as:
+
+    Work 144   OFG11: colored occurrence and typed factorization fibers
+    Work 145   OFG9/OFG10: guarded frozen/current history adapter
+    Work 146   OFG12/OFG13: typed defect screen and exact counterpairs
+
+Work 146 closes the scheduling campaign, but not by proving the provisional
+global cocycle or a curvature/semantics law.  It records the strongest typed
+replacement and the exact reasons the broader promotions are not licensed.
+
 These numbers are scheduling suggestions, not theorem identifiers.  A failed
 gate should retain its work number and exact negative result rather than shift
 later claims backward.
@@ -1693,3 +1703,88 @@ The next works should determine how much of that structure is derivable from
 an exact terminal complex, which parts require persistent witness data, and
 which metric relationships are genuine theorems rather than artifacts of a
 chosen presentation.
+
+---
+
+## 23. Post–Work-146 campaign outcome
+
+This section is an additive outcome record.  It does not rewrite the
+prospective gates above or change the status of any earlier evidence.
+
+| scope | work | outcome |
+|---|---:|---|
+| OFG0 | 135 | Completed. A literal witnessed operation-fold record imports separate ETP and scalar/compiler fixtures without creating a cross-component semantic arrow. |
+| OFG1 | 136 | Completed negatively at the pair-shadow converse. Even/odd parity fixtures have equal lower projections and different ternary displays. |
+| OFG2 | 137 | Completed conditionally. Exact path folds self-witness under the named hypotheses; the branching sibling control blocks a general extension. |
+| OFG3 | 138 | Completed through arity four. The occurrence-partition complexes recover the free P3 class and the integral P4 order-two class. |
+| OFG4 | 139 | Completed. Native, declared, formal Cech, and endpoint-shadow complexes are separated by literal maps and distinct homology. |
+| OFG5 | 140 | Completed. Primitive attachment gives an integral connecting isomorphism; doubled and zero controls separate saturation and rational rank. |
+| OFG6 | 141 | Completed as a link/filler and Hodge catalogue. Clique defects and open shells remain noncells; P3/P4 separate free harmonic and integral torsion behavior. |
+| OFG7 | 142 | Completed. Carrier, operation, intrinsic, dual, and curvature measurements are typed separately; subdivision controls preserve totals while redistributing local data. |
+| OFG8 | 143 | Completed. Literal quotient/copy maps expose collapse and section distortion; EML and direct-five meet only in a safe-real value/JVP cospan. |
+| OFG9 | 145 | Completed asymmetrically. Work2 is retained as an inert frozen aggregate, with guarded-history theorems but no bulk replay or current-line coefficient map. |
+| OFG10 | 145 | Completed on the fresh v4 diamond. Literal sharing is stricter than structural common-sink reuse; operation distance survives constant-carrier collapse. |
+| OFG11 | 144 | Completed. Independent colors yield the disjoint cubical product; coupled colors yield a different complex. Circuit, AC, compiler, and quadratic factorizations remain typed. |
+| OFG12 | 146 | Rescoped successfully. No common additive global cocycle exists on the current evidence. Weighted-history naturality applies under supplied coefficient maps, and the Work-144 short exact kernel complex gives a genuine connecting obstruction \(\delta(1)=(1,-1,1)\). |
+| OFG13 | 146 | Closed as an exact sparse screen. No fixture supplies a common curvature/Hodge/torsion/compiler/semantic population, so `common_population=false` and `correlation_computed=false`. |
+
+The resulting common spine is
+
+```text
+typed occurrence
+  -> history/path
+  -> joint display
+  -> supplied filler
+  -> integral chain data
+  -> comparison-map kernel/cokernel.
+```
+
+The screen is branched.  Factorization/representation, jet/domain,
+Hodge/metric/curvature, and coefficient compatibility are side branches, not
+further levels of one rank.
+
+### 23.1 The positive capstone theorem
+
+For the exact Work-144 color-forgetting map
+
+\[
+0\to K_\bullet\to C^{\mathrm{col}}_\bullet
+\to C^{\mathrm{neu}}_\bullet\to0,
+\]
+
+the kernel chain ranks are \((0,3,0)\).  The neutral top generator has a
+colored lift whose nonzero boundary lies in \(K_1\) with coordinates
+
+\[
+(1,-1,1).
+\]
+
+The connecting map is primitive and injective, with cokernel
+\(\mathbb Z^2\).  This explains both failure of the neutral \(H_2\) class to
+lift and the colored \(H_1\).  On induced homology the forgetful map has free
+kernel ranks \((0,2,0)\) and cokernel ranks \((0,0,1)\); these differ from
+the kernel-complex group \(H_1(K)=\mathbb Z^3\) and
+\(\operatorname{coker}\delta=\mathbb Z^2\).  It is the first exact theorem in the campaign
+simultaneously using occurrence color, a fold comparison, integral chains,
+and a kernel obstruction.
+
+### 23.2 Final promotion boundary
+
+The campaign does not promote:
+
+- the ten-panel screen to `RankRef`, occurrence degree, or ontology;
+- the Work-146 connecting class to a global defect cocycle;
+- Work-139 homology annihilation and Work-144 failure-to-lift to one unsigned
+  defect;
+- Work2 \(F_2^4\)/XOR weights and current \(\mathbb Z^3\)/addition weights to
+  a common coefficient object;
+- ETP, EML, polynomial, circuit, chain, or algebraic-relation factorization
+  to one operation type;
+- common sinks, cliques, shells, or formal horns to native fillers;
+- matching saturation signatures to carrier identities; or
+- sparse adjacent measurements to a correlation or causal theorem.
+
+The successor synthesis is recorded in `theory-6.md`, with exact statement
+status in `theorem-ledger-6.json`.  The governing rule remains to add a
+literal adapter when new evidence supports it, not to freeze a missing arrow
+as permanent metaphysics.

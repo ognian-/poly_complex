@@ -2049,3 +2049,126 @@ extends beyond cubes.
 The complete synthesis appears in `theory-9.md` and
 `theorem-ledger-9.json`. Theory and Ledger 8 remain immutable, and missing
 adapters remain discovery targets rather than permanent separations.
+
+---
+
+## 27. Post–Work-192 semantic-state morphisms and a non-Boolean carrier
+
+The HDAG analogy suggested looking for the bare essence of an arrangement
+rather than identifying its presentations. Works 181–192 now isolate a
+stronger candidate:
+
+\[
+\boxed{
+\text{dependency}
++\text{guarded partial meaning}
++\text{witnessed route comparison}
++\text{integral incidence}.}
+\tag{OFG.27.1}
+\]
+
+Optional proof, branch, dual, metric, and indexed structures enrich this
+kernel without being inferred from it.
+
+### 27.1 What is shared with the fold construction
+
+Both settings begin with a finite dependency order and its ideal category.
+Both retain complete lineage or route tokens after a quotient-like semantic
+map forgets some history. The new semantic theorem says that exact local
+diamonds are precisely what makes the partial-state assignment functorial:
+
+\[
+X:J(P)\longrightarrow\mathcal C.
+\tag{OFG.27.2}
+\]
+
+This sharpens the potential theorem transfer to HDAGs. If an HDAG fold or
+lineage system supplies:
+
+1. typed state objects at dependency ideals;
+2. total guarded updates on enabled covers; and
+3. exact diamonds on concurrently enabled updates,
+
+then it inherits endpoint-dependent semantic maps while retaining its lineage
+words. None of these data is inferred merely from the underlying DAG.
+
+Typed diagram morphisms also clarify what a representation comparison must
+carry. A graph or fold map is not semantic until it has total state
+components satisfying cover naturality. Conversely, once those components
+exist, identities and composition follow.
+
+### 27.2 Folding syntax versus retaining comparison geometry
+
+The EML experiment gives a concrete model. Two occurrence-distinct evaluations
+fold to one shared evaluation. The fold is natural and surjective but
+noninjective: it preserves output semantics while collapsing a scheduling
+square.
+
+This separates two operations that should not be conflated:
+
+\[
+\begin{array}{ccl}
+\text{semantic fold}&&\text{forgets redundant state distinctions},\\
+\text{comparison carrier}&&\text{retains selected relations among routes}.
+\end{array}
+\tag{OFG.27.3}
+\]
+
+The polynomial overlap triangle supplies the second operation. Its boundary
+
+\[
+e_{27}+e_{45}-e_{29}
+\tag{OFG.27.4}
+\]
+
+compares a two-step overlapping rewrite with a one-step shortcut. It is not a
+commuting square. Its subdivision and integral Stokes law show that native
+directed cells can carry geometry even when their semantic image is constant.
+
+The full Work-44 insertion preserves integral homology unimodularly and gives
+the new center a circular link. This is evidence that fold semantics and
+carrier topology can coexist, but not yet that one determines the other.
+
+### 27.3 Geometry is additional information
+
+The same directed subdivision supports two exact metrics with different
+center curvature. Its unit-weight Hodge traces change under integral
+subdivision even though Hodge nullities and homology agree. Therefore:
+
+\[
+\text{fold/semantic equivalence}
+\not\Rightarrow
+\text{metric or spectral equivalence}.
+\tag{OFG.27.5}
+\]
+
+This matters for both projects. A future HDAG geometry may attach lengths,
+energies, curvature, or stability costs to lineages, but those quantities
+require explicit transport laws. Conversely, the HDAG papers' disciplined
+handling of quotient fibers and lifted structures remains a model for how
+this project should compare semantic folds with occurrence-sensitive
+carriers.
+
+### 27.4 A bidirectional theorem-transfer target
+
+The next shared test should be a small carrier-over-state construction:
+
+* several directed cells must share actual state objects or edges;
+* a semantic fold must act on that carrier by explicit components;
+* one missing joint history remains an HDAG/Work2 control;
+* one missing proof constructor remains an ETP control; and
+* branch or metric data is transported only when separately supplied.
+
+On the HDAG side, the guarded-diamond theorem may turn local update
+commutation into a semantic functor on lineage ideals. On the poly-complex
+side, the HDAG fold viewpoint may identify which quotient of an interacting
+carrier is the semantic essence and which occurrence topology must remain in
+the fiber.
+
+Only after this finite interaction probe should a surviving law be lifted to
+a lazy indexed family. The pointwise \(\operatorname{Map}_N\) result already
+shows that finite observation and legal schedules scale symbolically; it does
+not yet handle shared fibers.
+
+The complete successor synthesis is in theory-10.md and
+theorem-ledger-10.json. Theory and Ledger 9 remain byte-for-byte immutable.

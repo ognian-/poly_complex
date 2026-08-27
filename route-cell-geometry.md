@@ -509,3 +509,105 @@ the completed meaning of “freeze evidence, not ontology” for the campaign.
 
 The full synthesis appears in `theory-9.md` and `theorem-ledger-9.json`.
 Theory and Ledger 8 remain byte-for-byte immutable.
+
+---
+
+## 15. Post–Work-192 semantic functors and native directed cells
+
+Works 181–192 add two structures that the route-cell campaign deliberately
+left open: actual semantics on every dependency ideal, and one supplied
+non-Boolean comparison cell.
+
+### 15.1 From pure states to guarded semantic state
+
+Let \(P\) be a finite dependency poset. A guarded semantic-state diagram
+assigns a typed object \(X_I\) to every \(I\in J(P)\) and a total map on its
+declared domain to every enabled cover. The new generic theorem is
+
+\[
+\boxed{
+\text{all exact guarded cover diamonds}
+\iff
+X:J(P)\longrightarrow\mathcal C
+\text{ extends functorially}.}
+\tag{RC.15.1}
+\]
+
+The forward proof connects legal routes by adjacent swaps of incomparable
+events. Route words remain different tokens even when their guarded
+composites agree. This supplies the semantic layer that pure route states did
+not claim.
+
+The theorem is instantiated literally by two unlike sectors:
+
+* four-coordinate affine factor normalization; and
+* expanded and shared safe-real EML evaluation.
+
+Typed diagram morphisms have a monotone ideal-base map and total
+cover-natural components. They form a category. In the EML fixture, the
+expanded-to-shared map is a natural surjective noninjective fold, not an
+isomorphism.
+
+### 15.2 A native directed triangle
+
+The first non-Boolean extension is Work-44 overlap cell 23:
+
+\[
+v_{11}\xrightarrow{e_{27}}v_{20}\xrightarrow{e_{45}}v_{10},
+\qquad
+v_{11}\xrightarrow{e_{29}}v_{10},
+\tag{RC.15.2}
+\]
+
+with
+
+\[
+\partial F_{23}=e_{27}+e_{45}-e_{29}.
+\tag{RC.15.3}
+\]
+
+This is an overlap comparison, not a square of independent events. Its
+token-preserving cone subdivision cancels all radial boundaries and satisfies
+the integral local Stokes identity. Replacing the triangle inside the full
+Work-44 carrier preserves
+
+\[
+H_*\cong(\mathbb Z,0,\mathbb Z^{21})
+\]
+
+by a unimodular map on \(H_2\). The new center has a circular link and supports
+an incidence dual.
+
+The same combinatorial subdivision admits a flat radial metric and a
+positive-curvature radial metric with the same unit outer boundary. Thus
+metric and Hodge data remain declared enrichments; they are not inferred from
+routes or incidence.
+
+### 15.3 Exact boundary of the extension
+
+The combined route/semantic result does not:
+
+* erase analytic guards or occurrence tokens;
+* infer a semantic or proof cell from endpoint equality;
+* turn EML sharing into an isomorphism;
+* coerce bigons or overlap triangles into Boolean cubes;
+* fill the carrier's 21 free \(H_2\) classes;
+* select a canonical metric or Hodge star; or
+* prove interaction between independently indexed copies.
+
+Works 181–191 also lift the factor, EML, and triangle schemas pointwise to a
+lazy \(\operatorname{Map}_N\). Finite observation at three indices works for
+\(N=10^{12}\) without ambient enumeration, but this is a direct-sum law rather
+than an interacting-fiber theorem.
+
+### 15.4 Next discovery target
+
+The next high-value test is a carrier over semantic state in which several
+directed comparison cells share actual states or edges. One branch-aware EML
+macro should then be compared with an algebraic-cover or local-germ
+representation. A Work2 missing-joint control and an ETP missing-proof control
+must remain visible. Only interaction laws surviving those tests should be
+lifted symbolically.
+
+The complete successor synthesis is in theory-10.md and
+theorem-ledger-10.json. Theory and Ledger 9 remain byte-for-byte immutable.

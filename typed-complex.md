@@ -2451,3 +2451,146 @@ construction without erasing their semantic differences.
 
 The complete synthesis is recorded in `theory-9.md` and
 `theorem-ledger-9.json`. Theory and Ledger 8 remain byte-for-byte immutable.
+
+---
+
+## 24. Post–Work-192 guarded semantic state and directed comparison geometry
+
+Works 181–192 turn two previously adjacent layers into one tested interface.
+Dependency ideals now carry typed guarded semantics, while a supplied
+non-Boolean rewrite cell carries exact integral incidence. The synthesis does
+not collapse their types.
+
+### 24.1 The earned semantic kernel
+
+For a finite dependency poset \(P\), the base semantic datum is
+
+\[
+X:J(P)\longrightarrow\mathcal C.
+\tag{TC.24.1}
+\]
+
+It is earned locally: total guarded cover maps extend to (TC.24.1) if and only
+if every concurrently enabled pair has equal typed composites on its exact
+common domain. The route word remains an occurrence-bearing witness after
+evaluation becomes endpoint-dependent.
+
+A typed diagram morphism
+
+\[
+(f,\eta):X\longrightarrow Y
+\tag{TC.24.2}
+\]
+
+has a monotone base map \(f:J(P)\to J(Q)\), total typed components, and exact
+cover naturality. Identities and componentwise composition make these
+diagrams a category. This has literal factor-normalization and safe-real EML
+instances.
+
+The EML expanded-to-shared comparison is especially informative:
+
+\[
+X_{\rm expanded}\longrightarrow X_{\rm shared}
+\tag{TC.24.3}
+\]
+
+is a natural surjective noninjective fold. It preserves terminal evaluation
+while forgetting occurrence-separated scheduling state. This is a typed
+representation morphism, not an isomorphism.
+
+### 24.2 Semantic cells do not absorb proof cells
+
+A supplied semantic comparison cell retains two route tokens and an equality
+of their guarded composites. A proof comparison cell additionally requires a
+literal proof constructor and an exact boundary adapter. The campaign
+constructs 25 semantic cells and one separately typed proof cell; it also
+retains missing-filler controls.
+
+Thus the typing discipline is:
+
+\[
+\boxed{
+\text{semantic equality}
+\not\Rightarrow
+\text{proof cell}
+\not\Rightarrow
+\text{topological filler without incidence}.}
+\tag{TC.24.4}
+\]
+
+This is an evidence boundary, not a permanent claim that no adapter can ever
+connect the layers.
+
+### 24.3 The first native non-Boolean carrier
+
+Work-44 overlap cell 23 has a two-edge route and a one-edge shortcut:
+
+\[
+\partial F_{23}=e_{27}+e_{45}-e_{29}.
+\tag{TC.24.5}
+\]
+
+Its oriented cone subdivision has chain ranks \((4,6,3)\), cancels its radial
+edges, satisfies local Stokes, and maps integrally into the native triangle of
+ranks \((3,3,1)\). In the full Work-44 carrier, this replacement preserves
+\((\mathbb Z,0,\mathbb Z^{21})\) homology and induces a unimodular map on
+\(H_2\).
+
+This earns a directed comparison cell whose arity and boundary are native,
+not forced into object-per-dimension or Boolean-cube conventions. Bigons,
+asymmetric quadrilaterals, and missing-joint controls remain live alternative
+probes.
+
+### 24.4 Typed optional geometry
+
+The center link is a circle and supports an incidence dual, but neither fact
+selects a metric. With the same unit outer boundary, squared radial length
+\(1/3\) gives zero center curvature while unit radial length gives curvature
+\(\pi\). Unit-weight Hodge nullities agree under subdivision, but traces do
+not.
+
+The updated prospective record is therefore
+
+\[
+\begin{aligned}
+\mathsf{DirectedSemanticArrangement}_\Gamma=\bigl(
+&R,S,q;\ P,X;\ \mathsf{Mor};
+\mathsf{Cell}_{\rm sem},\mathsf{Cell}_{\rm proof};\\
+&K,\partial,S_K,K^\vee;
+\mathsf{Guard},\mathsf{Branch},\mathsf{Metric},\mathsf{Index}\bigr).
+\end{aligned}
+\tag{TC.24.6}
+\]
+
+Fields are optional but typed:
+
+* \(R\xrightarrow{q}S\) retains proof-relevant release;
+* \(P,X\) retain partial semantic execution;
+* \(\mathsf{Mor}\) retains representation change;
+* semantic and proof cells have separate admission rules;
+* \(K,\partial,S_K,K^\vee\) retain directed integral geometry;
+* guards and branches distinguish domains from analytic continuation;
+* metrics and Hodge stars are declarations; and
+* indexing retains virtual observation, reindexing, and schedules.
+
+This record is not yet asserted to be a fibration, stack, operad, higher
+category, universal compiler IR, or fixed object-per-dimension ontology.
+
+### 24.5 Symbolic scale and the interaction gap
+
+Factor, EML, and triangle laws lift pointwise to lazy indexed families.
+Restriction to a finite set and typed bijection reindexing commute with the
+local maps; dependency-legal schedules remain endpoint-independent. A family
+with \(10^{12}\) indices is observed at three indices without ambient
+enumeration.
+
+The open gap is interaction. The strongest semantic functors presently live
+in factor and EML, while the strongest non-Boolean integral carrier comes from
+polynomial rewriting and has a constant local semantic image. The next probe
+should assemble comparison cells sharing real state, then compare one EML
+root/log macro with an algebraic-cover or local-germ representation. Branch
+transport, a prime-sensitive invariant, Work2 missing-joint data, and ETP
+missing-proof data should remain explicit.
+
+The complete successor synthesis is in theory-10.md and
+theorem-ledger-10.json. Theory and Ledger 9 remain byte-for-byte immutable.

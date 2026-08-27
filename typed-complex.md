@@ -2092,3 +2092,164 @@ The Work-146 short exact sequence passes all six on one nontrivial finite
 fixture.  The next advance toward the global atlas should seek a second such
 adapter in another chart, rather than enlarging the vocabulary without a
 map.
+
+---
+
+## 21. Post–Work-156 faithful-interface and defect atlas
+
+Works 147--156 supply the requested second adapters and sharpen the global
+novelty test.  The result is not one new primitive cell type.  It is a typed
+law governing when two representations of arranged computation can be
+reconstructed from a common released interface.
+
+### 21.1 Faithful representation chart
+
+For a representation \(R\), introduce an explicitly typed release map
+
+\[
+q_R:R\to S_R,
+\]
+
+where \(S_R\) carries exactly the semantic and arrangement data exposed for
+comparison.  A release entry retains:
+
+```text
+representation type
+interface type
+literal map or span/cospan leg
+coefficient map
+domain and branch guard
+occurrence/label policy
+fiber census or kernel complex
+composition equations
+supplied comparison cells.
+```
+
+If \(q_A:A\to S\) and \(q_B:B\to S\) are bijections on the declared fiber,
+then
+
+\[
+F_{AB}=q_B^{-1}q_A
+\]
+
+is the unique interface-commuting adapter.  It is bijective, reverses
+canonically, and composes through any third faithful representation.  Every
+relation on \(S\)—not merely scalar value—is preserved and reflected.
+
+Work 155 instantiates these literal hypotheses in three separate charts:
+
+| chart | representations | common interface | size |
+|---|---|---|---:|
+| root | relation, two-sheet cover, local EML macro | labelled local root values | 18 |
+| factor | factored, shared, explicit COPY | four-port boundary support | 27 |
+| branching | path word, complete terminals, unique-path hull | reconstructed labelled path | 8 |
+
+The finite screens contain 27 canonical adapters, 81 exact composition
+triples, and 46,773 arrangement checks without merging the charts.
+
+### 21.2 Lossy release chart
+
+When \(q_R\) is noninjective, reconstruction is impossible from \(S_R\)
+alone.  The lost information becomes typed fiber data:
+
+```text
+colored P4 forgetting       kernel chain complex and connecting class
+raw fresh factorization     diagonal defect and rank-54 cokernel
+root label erasure          four overlap collisions and deck transition
+Work2/current projection    additive kernels over distinct coefficient types
+sink-only path summary      path collisions and missing endpoints.
+```
+
+This is not a hierarchy in which faithful maps rank above lossy maps.  A lossy
+map may expose the more interesting invariant: the P4 connecting obstruction
+and the Work2/current coefficient cospan are examples.
+
+The refined compiler interpretation is:
+
+```text
+faithful release     <-> reversible view change / safe coarsen-refine
+lossy release        -> lowering with persistent fiber, provenance, or error
+local faithful chart -> guarded regional implementation with transition data
+virtual indexed map  -> symbolic family without scalar materialization.
+```
+
+### 21.3 Composition evidence
+
+The Work-154 atlas has five sectors, 19 objects, 20 arrows, and thirteen
+primitive arrows.  Exactly six of 169 ordered primitive pairs compose; every
+one agrees with a declared direct arrow.  The factor path
+
+```text
+factored -> shared -> explicit COPY -> boundary
+```
+
+associates on all 27 basis elements.  Seven structural squares commute,
+including the P4 connecting-class square and the lower root transition with
+deck shift one.
+
+All 132 cross-sector primitive pairs remain ill-typed.  The shared
+faithful-interface theorem is parametric across charts; it does not create a
+runtime coercion from a root sheet to a factor assignment.
+
+### 21.4 Consequences for EML and ETP
+
+EML is retained as a microscopic elementary-function chart.  A compiled EML
+macro becomes comparable only after its domain, branch, and released semantic
+interface are explicit.  The square-root pilot demonstrates this pattern and
+also shows why a global unlabelled EML term is insufficient for multivalued
+analytic semantics.
+
+ETP remains a possible syntax/history chart.  It participates in the atlas
+only through supplied interpretation maps.  Shared terminology, rank skips,
+or a group-per-dimension description do not themselves construct the release
+map.
+
+For object-per-dimension models, the result suggests typing dimension roles
+relative to a chart:
+
+```text
+occurrence dimension
+operation/relation dimension
+interface/comparison dimension
+coherence/higher-cell dimension.
+```
+
+No universal assignment is frozen.  What transports between charts is the
+faithful-interface theorem, not the names of their dimensions.
+
+### 21.5 Virtual indexed extension
+
+For a symbolic family over an index domain \(D\), the next object should be a
+family of release maps
+
+\[
+q_i:\mathcal R_i|_U\to\mathcal S|_U
+\]
+
+on guarded regions \(U\subseteq D\).  Faithful regions permit canonical lazy
+refinement/coarsening.  Lossy regions retain a symbolic fiber or error object.
+Materialization is needed only when a backend requests a finite tile.
+
+This gives a precise target for combining polyhedral scheduling, EML-like
+uniform refinement, tensor decomposition, equality saturation, and
+hardware-aware extraction.  It does not claim that the combined IR already
+exists.
+
+### 21.6 Updated novelty test
+
+A new cross-layer result should now report:
+
+1. the representation and released interface types;
+2. the literal release map, span, cospan, or explicit absence;
+3. whether the map is faithful on a declared region;
+4. the exact fiber, kernel, collision, branch, or approximation defect when it
+   is not;
+5. composition and naturality under every available neighboring adapter;
+6. arrangement relations that factor through the interface;
+7. separately supplied higher comparison cells; and
+8. a second-sector instantiation before promoting a global theorem schema.
+
+The next high-value probe is a faithful-core/defect-fiber decomposition tested
+in P4, raw-fresh factorization, and root branch descent.  A failure to choose a
+canonical core or transport its defect is a discovery, not a reason to freeze
+the ontology.

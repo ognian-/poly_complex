@@ -1,7 +1,8 @@
 # Composable Adapter Atlas — discovery charter
 
-Status: Work-147 executable charter.  This document governs Works 147--156
-and is expected to change when later evidence earns stronger maps.
+Status: Work-156 completed charter and outcome record.  Sections 1--9 retain
+the Work-147 governing protocol; Sections 10--15 record what Works 148--155
+actually earned and route the successor questions.
 
 ## 1. Research question
 
@@ -185,3 +186,164 @@ The charter does not assert:
 - that a missing arrow should remain frozen forever.
 
 Discovery proceeds by inhabiting one field at a time.
+
+## 10. Completed campaign map
+
+The campaign did not merely find a second adapter.  It found several adapter
+regimes and an exact boundary between them.
+
+| work | lane | earned result |
+|---:|---|---|
+| 148 | colored \(P_4\) | two nonisomorphic signed integral refinements; in each, the neutral \(\mathbb Z/2\) class maps isomorphically under the connecting map to order-two kernel homology |
+| 149 | colored tower | fine \(\to\) coarse \(\to\) neutral composition, a short-exact kernel tower, and nonzero connecting-class naturality |
+| 150 | root/EML | relation \(\leftrightarrow\) two-sheet cover \(\leftrightarrow\) local EML macro on two named patches, with jets, discriminant, deck transition, and finite monodromy pilot |
+| 151 | factorization | exact factor-graph tensors and rank-27 integral adapters; raw freshness differs by a rank-54 diagonal defect |
+| 152 | Work2/current | no nonzero direct \(\mathbb F_2^4\to\mathbb Z^3\) arrow, but 32 admissible nonzero cospans through \(\mathbb F_2\) |
+| 153 | branching | complete intrinsic terminals reconstruct connected induced subtrees of a finite tree; minimal diamond, disconnected, sink, incomplete, and clique controls |
+| 154 | composition | finite five-sector atlas with 19 objects, 20 arrows, six exact primitive composites, one associative three-arrow path, and seven commuting structural squares |
+| 155 | promotion | faithful common-interface reconstruction theorem instantiated literally in root, factor, and branching sectors |
+
+All source Works 148--155 have independent executable reviews.  The promoted
+mathematical cores are formally checked without proof escapes.
+
+## 11. Two adapter regimes
+
+The evidence now distinguishes two complementary mechanisms.
+
+### Faithful released-interface reconstruction
+
+If
+
+\[
+q_A:A\xrightarrow{\sim}S,
+\qquad
+q_B:B\xrightarrow{\sim}S
+\]
+
+are bijections on a declared released fiber, the unique commuting adapter is
+
+\[
+f=q_B^{-1}q_A.
+\]
+
+It is bijective, has the reverse adapter as inverse, composes canonically
+through any third faithful representation, and preserves and reflects every
+relation defined on \(S\).  Work 155 verifies this in three distinct sectors.
+
+### Lossy comparison and defect
+
+If a useful map is surjective but not injective, the faithful theorem does not
+apply.  The kernel, cokernel, fiber, connecting class, branch collision, or
+other defect records precisely what the interface forgot.  The colored P4,
+coefficient, raw-fresh, erased-chart, and sink-only controls all inhabit this
+regime.
+
+The two mechanisms fit one research diagram:
+
+```text
+representation --q--> released interface
+      |                    |
+      | q bijective        | q lossy
+      v                    v
+canonical reconstruction   kernel/fiber/connecting defect
+```
+
+This diagram is a campaign synthesis, not yet a global factorization system.
+
+## 12. Exact composition boundary
+
+The Work-154 corpus contains thirteen primitive arrows.  Its complete ordered
+pair census is
+
+```text
+ordered pairs                    169
+composable                         6
+ill-typed                        163
+cross-sector pairs               132
+cross-sector composites            0.
+```
+
+Every composable pair has an exact direct witness.  The factor lane additionally
+has an associative three-arrow composite on all 27 basis elements.  Seven
+structural squares commute, including the nonzero P4 connecting-class square
+and the lower root chart square with deck shift one.
+
+The absence of cross-sector sequential composition is not a campaign failure.
+Work 155 instead discovers a shared theorem whose variables are instantiated
+separately.  Structural unification does not require an arrow between an
+analytic root value and a factor-graph assignment.
+
+## 13. Promoted arrangement-plus-adapter theorem
+
+The first theorem promoted across multiple lineages is:
+
+> A faithful map from each representation to the same retained interface
+> reconstructs the representation adapter uniquely; any arrangement relation
+> that factors through that interface is preserved and reflected.
+
+The three exact finite instances contain:
+
+```text
+released interface points          53
+faithful representations             9
+canonical adapters                  27
+composition triples                 81
+composition point checks          1431
+arrangement relations               13
+arrangement checks                46773
+failures                             0.
+```
+
+This theorem clarifies what “arranging operations in a complex carries.”  A
+representation carries not only point values but a released interface on
+which incidence, adjacency, branch partnership, boundary agreement, path
+overlap, or another arrangement relation lives.  Faithful comparison
+transports the whole interface-defined arrangement, not merely scalar
+denotation.
+
+## 14. Permanent distinctions in the current theory
+
+The completed campaign does not promote:
+
+- a global category of every adapter in the repository;
+- a shared carrier ontology for polynomial, ETP, EML, Work2, factor, root,
+  chain, or path objects;
+- a global square-root section, sheaf, or monodromy theorem from the finite
+  root pilot;
+- a carrier or history map from the Work2/current coefficient cospan;
+- a direct raw-fresh factor map without diagonal/COPY semantics;
+- a terminal reconstruction theorem for arbitrary DAGs;
+- a comparison equation to a semantic higher cell; or
+- a single unsigned defect, rank, or cocycle combining all lossy maps.
+
+These are evidence boundaries, not bans on future constructions.
+
+## 15. Successor discovery program
+
+The highest-value continuation is to study the boundary between the two
+adapter regimes.
+
+1. **Fiber-defect factorization.**  Given a typed map \(q:R\to S\), separate a
+   maximal faithful restriction from a residual fiber or kernel object.  Test
+   this literally in colored P4, raw-fresh factorization, and root chart
+   erasure before naming a general factorization system.
+2. **Defect transport.**  Determine when kernels, branch collisions,
+   coefficient fibers, or connecting classes transport naturally through a
+   composable atlas square.
+3. **Descent from local faithful charts.**  For the root lane, ask which
+   overlap cocycle is sufficient to glue faithful local adapters and which
+   monodromy obstructs a global one.
+4. **Virtual indexed interfaces.**  Lift the finite theorem to symbolic
+   indexed families without materializing each operation, retaining schedule,
+   domain, and approximation guards.
+5. **Supplied higher comparisons.**  Construct one actual comparison cell or
+   coherence filler rather than inferring it from an equality.
+6. **Metric consequences.**  Test whether distortion, curvature, or operation
+   distance is invariant, bounded, or transformed predictably under a
+   faithful adapter and under its lossy defect factor.
+
+The governing rule remains unchanged:
+
+\[
+\boxed{\text{freeze evidence, not ontology}.}
+\]

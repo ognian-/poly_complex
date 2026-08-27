@@ -1788,3 +1788,89 @@ The successor synthesis is recorded in `theory-6.md`, with exact statement
 status in `theorem-ledger-6.json`.  The governing rule remains to add a
 literal adapter when new evidence supports it, not to freeze a missing arrow
 as permanent metaphysics.
+
+---
+
+## 24. Post–Work-156 adapter continuation
+
+The Composable Adapter Atlas campaign supplies the second-stage answer to the
+operation-fold program.  A witnessed fold is one kind of release map from an
+occurrence-rich representation to a retained interface.  Works 148--155 show
+that the same map-first analysis applies to colored chain refinements,
+analytic branch charts, factor graphs, coefficient projections, and terminal
+reconstruction.
+
+### 24.1 Faithful folds
+
+When two representation maps
+
+\[
+q_A:A\to S,
+\qquad
+q_B:B\to S
+\]
+
+are bijections on a declared released fiber, the fold/interface data is enough
+to reconstruct the unique adapter
+
+\[
+q_B^{-1}q_A.
+\]
+
+This occurs literally for:
+
+- relation, cover, and local EML root records;
+- factored, shared, and explicit-COPY factor assignments; and
+- Work-137 path, endpoint, and hull representations.
+
+All arrangement relations defined on the retained interface transport in both
+directions.  This strengthens the earlier path self-witnessing result: exact
+terminal reconstruction is one instance of a generic faithful-interface law.
+
+### 24.2 Defective folds
+
+An occurrence fold is often deliberately nonfaithful.  Then its fibers carry
+the information that the terminal object no longer contains:
+
+| fold/comparison | retained interface | fiber evidence |
+|---|---|---|
+| fine colored P4 \(\to\) coarse | coarse cells | degree-one kernel rank 10 and natural order-two connecting class |
+| raw fresh factor \(\to\) named boundary | four-port traces | diagonal/COPY fiber and rank-54 excess |
+| root charts \(\to\) unlabelled values | analytic values | four chart collisions and deck transition |
+| Work2/current \(\to\mathbb F_2\) | parity coefficient | additive kernels with composition/reversal preserved |
+| path word \(\to\) sink | final vertex | four path collisions |
+
+These controls explain why a fold cannot be judged by terminal compactness
+alone.  A useful lossy fold should retain a typed defect object or provenance
+record.
+
+### 24.3 Composition outcome
+
+The finite atlas classifies all 169 ordered pairs of thirteen primitive
+arrows.  Six compose and all six have direct exact witnesses.  No cross-sector
+primitive pair composes literally.  The common theorem instead appears by
+parametric instantiation in separate sectors.
+
+This is close to the lesson of HDAG folding: the bare fold is the quotient map
+plus enough interface and witness data to say what survives.  The richer
+complex contributes additional structures—joint display, supplied higher
+cells, integral lattices, branches, tensors, and metrics—that may either
+factor through the terminal interface or remain in the fiber.
+
+### 24.4 Next transfer questions
+
+The following questions now connect the projects most directly:
+
+1. Can an HDAG fold be factored into a maximal faithful released interface and
+   a canonical residual witness fiber?
+2. Does the Work-146/149 connecting obstruction have an HDAG analogue for a
+   fold of chain-realized histories?
+3. Which terminal DAG relations factor through the fold and therefore
+   transport automatically under the Work-155 theorem?
+4. Can the topology of alternative HDAG folds supply an actual higher
+   comparison cell for the present atlas?
+5. Do unit face lengths, angles, curvature, or distortion factor through a
+   faithful fold, or do they measure geometry internal to its fibers?
+
+The updated synthesis is recorded in `theory-7.md` and
+`theorem-ledger-7.json`.  Theory and Ledger 6 remain immutable.

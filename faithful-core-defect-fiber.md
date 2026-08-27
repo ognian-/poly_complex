@@ -1,7 +1,7 @@
 # Faithful Core / Typed Defect Fiber — discovery charter
 
-Status: Work-157 executable charter.  This document governs Works 157--168
-and will receive an additive outcome section only when the campaign closes.
+Status: complete through Work 168.  Work 157 froze the executable charter;
+the closing evidence is recorded additively in Section 10.
 
 ## 1. Research question
 
@@ -243,3 +243,78 @@ This charter does not assert:
   category.
 
 The missing constructions remain invitations to experiment.
+
+## 10. Completed campaign outcome
+
+Works 157--168 complete the charter without replacing its discovery record.
+The campaign found the following exact hierarchy over a typed release
+
+\[
+q:R\longrightarrow S.
+\]
+
+1. Every total release has a canonical dependent-fiber presentation.
+2. A section selects a faithful core, but finite root, path, and HDAG
+   examples have no symmetry-fixed choice.
+3. A supplied coordinate may strengthen the presentation to
+   \(R\cong S\times D\); Work 159 constructs one affine factor split and two
+   additive coefficient splits.
+4. Degreewise splitting does not imply chain splitting.  The fine-to-coarse
+   colored \(P_4\) release splits as a chain complex, whereas the coarse and
+   direct releases are obstructed by the named order-two connecting class.
+5. Four local root choices fail global descent because the overlap cocycle
+   \((0,1)\) has nonzero holonomy.
+6. Six commuting squares induce fiber maps.  Five are Cartesian; the
+   colored-\(P_4\) square is a literal commuting non-Cartesian control.
+7. Five declared finite releases carry kernel-pair Čech nerves through
+   degree two, with 1,997 supplied comparison cells and 5,991 checked horn
+   boundaries.  The bounded HDAG lineage release adds 3,118 cells and 9,354
+   checks of the same construction.
+8. Six explicit metric schemas make quotient distance, section distortion,
+   transport, and comparison-cell path excess measurable.  Different natural
+   factor metrics choose different optima, so no representation-free metric
+   is inferred.
+9. Two unbounded indexed schemas support symbolic reindexing, tiling, guarded
+   materialization, and schedule legality without scalar expansion.  A
+   Strassen rewrite remains an algebraic decomposition change, not a schedule
+   permutation.
+10. The HDAG papers instantiate the realization/interface/fiber/core pattern,
+    while their partition--forest objects remain integral chain complexes of
+    states rather than realization fibers.
+
+Work 167 promotes seven positive schemas and two negative boundaries from 27
+instances in ten sectors, backed by 1,030 fresh constructive checks.  The
+positive kernel consists of dependent-fiber reconstruction, faithful cores,
+supplied product coordinates, fiber transport, declared kernel-pair Čech
+cells, a metric section lower bound, and indexed naturality.  The negative
+kernel records symmetry obstruction to canonical choice and the failure of
+pairwise witnesses to force joint support.
+
+The campaign therefore completes its promised positive and negative lanes.
+It supplies product splits, a chain nonsplitting obstruction, descent
+holonomy, Cartesian and non-Cartesian transport, literal higher comparison
+cells, metric controls, unbounded symbolic families, and a type-safe HDAG
+transfer.  The Work-159 correction to the initial factor-release assumption
+is retained as constructive discovery: the naive projection failed, and its
+failure exposed the affine correction that made the actual release possible.
+
+The resulting common record is deliberately extensible:
+
+```text
+proof-relevant realization
+  -> typed semantic interface
+  -> dependent fibers
+  -> optional section / faithful core
+  -> optional product coordinate
+  -> optional descent and transport
+  -> separately supplied comparison cells
+  -> optional metric and indexed structure
+  -> separate chain exactness and state topology.
+```
+
+This is enough to unite the polynomial, factor, coefficient, root/EML,
+object-per-dimension, Work2, compiler, and HDAG programs at their interfaces.
+It is not a global carrier, fixed dimension assignment, universal defect
+object, fibration, stack, factorization system, or higher category.  Theory 8
+records the earned synthesis; future campaigns remain free to strengthen it
+where literal constructions recur.

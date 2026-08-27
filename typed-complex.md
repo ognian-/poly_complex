@@ -2253,3 +2253,113 @@ The next high-value probe is a faithful-core/defect-fiber decomposition tested
 in P4, raw-fresh factorization, and root branch descent.  A failure to choose a
 canonical core or transport its defect is a discovery, not a reason to freeze
 the ontology.
+
+---
+
+## 22. Post–Work-168 faithful-core and typed-fiber calculus
+
+Works 157--168 turn the preceding probe into a reusable typed calculus.  For
+a literal release \(q:R\to S\), the common substrate is now
+
+\[
+R\simeq\sum_{s:S}q^{-1}(s),
+\]
+
+with each stronger layer separately declared:
+
+```text
+section / faithful core
+product coordinate
+local descent data
+fiber-transport square
+kernel-pair comparison cells
+metric geometry
+virtual indexed family
+chain exactness or state-complex topology.
+```
+
+The separation is load-bearing.  A section need not be canonical; constant
+fiber size does not provide coordinates; degreewise splitting need not be a
+chain split; commuting need not mean Cartesian; and a comparison equation is
+not a supplied higher cell.  These are now theorem-backed boundaries rather
+than cautions alone.
+
+### 22.1 Consequences for the original polynomial line
+
+The polynomial state sum remains the semantic interface of its sector.
+Occurrence-rich factorizations, distributive histories, color refinements,
+and polygraphic witnesses may release to the same polynomial while retaining
+different typed fibers.  The new calculus says exactly how to compare them:
+construct the release, expose any faithful core or defect coordinate, and
+keep chain/topological information separate unless a literal adapter
+transports it.
+
+This strengthens factorization work in particular.  The corrected raw-fresh
+factor release has an affine coordinate
+
+\[
+R_{\mathrm{fresh}}\cong S_{\mathrm{named}}\times\mathbb F_3,
+\]
+
+whereas explicit COPY, shared, and factored graphs are faithful charts over a
+common boundary tensor.  These are adjacent representations with different
+roles, not interchangeable meanings of “factor.”
+
+### 22.2 EML, ETP, and object-per-dimension
+
+An EML tree or schema can be treated as a proof-relevant realization whose
+released object is a typed partial elementary function, analytic germ, or
+branch-local value.  The root lane shows the minimum necessary decorations:
+domain patches, sheet labels, transition maps, and holonomy survive outside
+the scalar value.  EML remains a useful microscopic generator; it does not
+erase branch topology.
+
+ETP can enter by an interpretation map from its syntax or histories to the
+same released interface.  Rank skips or group-per-dimension cells become
+testable source structure.  They are not promoted merely because their
+dimensions resemble those of another chart.
+
+Object-per-dimension is therefore best treated as a chart-relative typing
+discipline.  Occurrences, operations, interfaces, comparisons, and
+coherences can occupy different dimensions in different realizations.  A
+literal release or transport theorem, rather than a fixed dimension slogan,
+is what connects them.
+
+### 22.3 Work2 and the topological line
+
+The Work2 state complexes occupy the state-topology layer.  The coefficient
+cospan gives one literal semantic bridge, and colored \(P_4\) gives an
+independent integral-chain bridge with a nonzero connecting obstruction.
+Work 166 adds the analogous HDAG distinction: fibers of a realization map are
+sets of histories, while partition--forest complexes are chain complexes of
+fold states.  Kernel-pair Čech cells organize same-semantic histories without
+claiming that they are the state cells of \(P_m\).
+
+Thus the topological line is not reduced to syntax.  Its homology can measure
+obstructions and state-space organization that the semantic quotient forgets.
+
+### 22.4 Compiler interpretation
+
+Virtual indexed families make the typed complex a plausible multiscale IR
+without requiring global EML expansion.  Reindexing and tiling act on an
+unmaterialized family; algebraic decompositions such as Strassen act on the
+fiber computation; metric and cost decorations guide section or
+implementation choice; and guards retain domain, branch, coefficient, and
+numerical validity.
+
+The exact semantic object remains the anchor.  Materialized tiles, cached
+values, approximate kernels, and hardware macrocells are optional guarded
+realizations over it.
+
+### 22.5 Earned unification and next opening
+
+The shared theorem kernel is now large enough to coordinate the lineages but
+small enough not to collapse them.  The next high-value question is whether
+the released interface, realization fiber, state complex, and supplied
+comparison complex can coexist in one functorial record whose compositions
+are proved in at least two sectors.  Curvature, angular defect, tensor rank,
+branch monodromy, and compiler cost should remain independent decorations
+until explicit interaction laws are found.
+
+The campaign synthesis is recorded in `theory-8.md` and
+`theorem-ledger-8.json`.  Theory and Ledger 7 remain byte-for-byte immutable.

@@ -1874,3 +1874,106 @@ The following questions now connect the projects most directly:
 
 The updated synthesis is recorded in `theory-7.md` and
 `theorem-ledger-7.json`.  Theory and Ledger 6 remain immutable.
+
+---
+
+## 25. Post–Work-168 release fibers and complete-lineage synthesis
+
+The Faithful Core / Typed Defect Fiber campaign sharpens what a fold carries.
+For a proof-relevant realization map
+
+\[
+q:\mathcal L\longrightarrow\mathcal M,
+\]
+
+the bare semantic fold is \(q\), while the complete-lineage information is
+organized by the dependent fibers \(q^{-1}(m)\).  A section chooses one
+representative lineage per semantic morphism; its image is a faithful core.
+The bounded HDAG model has 40 words over six semantic permutations and nine
+shortest sections, but no symmetry-fixed shortest section.  Choice exists;
+canonical choice does not follow.
+
+### 25.1 Two higher structures over one release
+
+The campaign now distinguishes two structures that can sit over the same
+semantic quotient:
+
+1. the kernel-pair Čech complex, whose edges and triangles compare histories
+   with equal realization; and
+2. the HDAG partition--forest complex \(P_m\), whose integral cells encode
+   fold states and whose differential records historical exactness.
+
+For the bounded lineage release, the first contains 334 kernel-pair edges and
+3,118 supplied comparison triangles.  The second is not that nerve: it is an
+integral chain complex with different objects and boundary maps.  This type
+boundary preserves the central insight of the fold papers while making it
+composable with the polyhedral line.
+
+### 25.2 Exactness hierarchy
+
+Three claims must remain distinct:
+
+```text
+semantic equality of two realized lineages
+pairwise historical compatibility
+joint support in one complete history.
+```
+
+The first supplies kernel-pair comparison cells.  The second does not imply
+the third; Work 166 retains a pairwise-compatible family with no joint
+witness.  The colored-\(P_4\) bridge shows a further layer: a release may
+split degreewise while a nonzero connecting class obstructs a chain section.
+
+Thus “the fold is the essence of the DAG” can be stated precisely: the fold
+is the semantic release, while the fibers and state complexes record two
+different kinds of information forgotten by it.
+
+### 25.3 Geometry and metrics
+
+The unit operation geometry can now be attached at one of three typed sites:
+
+- geometry of realization objects inside a fiber;
+- quotient geometry on the released interface; or
+- geometry of paths and cells in a supplied comparison or state complex.
+
+Work 164 derives quotient metrics, proves releases nonexpanding, and measures
+section distortion and comparison-cell path excess.  The factor metric fork
+shows why unit lengths, angles, curvature, and distortion must name their
+carrier and transport law.  They may reveal canonical representatives or
+obstructions, but no universal metric is assumed.
+
+### 25.4 Transfer back to the HDAG project
+
+The polyhedral results suggest four concrete tools for the fold papers:
+
+1. state an explicit realization release whenever multiple lineages induce
+   one semantic morphism;
+2. use its kernel-pair nerve for formal coherence among equal realizations;
+3. reserve \(P_m\) and its homology for historical state topology and
+   connecting obstructions; and
+4. test whether selected lineage sections are natural, metric-minimal, or
+   blocked by symmetry before calling them canonical.
+
+Conversely, complete-lineage and partition--forest constructions supply the
+polyhedral program with a rich source of nontrivial state complexes whose
+joint-support relations are invisible to terminal semantics.
+
+### 25.5 Next joint experiment
+
+The next joint object should retain all four typed layers at once:
+
+```text
+realization/history object
+semantic release and dependent fibers
+kernel-pair comparison cells
+integral state complex with its own differential.
+```
+
+The experiment should construct composition and naturality in one HDAG
+fixture and one polynomial/factor fixture, then ask whether any metric or
+homological invariant transports.  A failed transport is useful evidence;
+it must not be turned into a permanent separation principle.
+
+The full synthesis appears in `theory-8.md` and `theorem-ledger-8.json`.
+Theory and Ledger 7 remain immutable, and the governing rule remains to
+freeze evidence, not ontology.

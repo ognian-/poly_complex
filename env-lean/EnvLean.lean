@@ -38,3 +38,4 @@ import EnvLean.GeometricPathComplexity
 import EnvLean.HigherRewriteComparison
 import EnvLean.GeometricUAPoly
 import EnvLean.RouteCellCore
+import EnvLean.DiagonalOccurrenceFold

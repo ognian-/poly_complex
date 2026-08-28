@@ -2172,3 +2172,155 @@ not yet handle shared fibers.
 
 The complete successor synthesis is in theory-10.md and
 theorem-ledger-10.json. Theory and Ledger 9 remain byte-for-byte immutable.
+
+---
+
+## 28. Post–Work-204 folds as typed transitions between resolutions
+
+The interaction-atlas campaign sharpens the fold from a general analogy into
+one exact multi-layer transition and one exact warning about its topology.
+
+### 28.1 Three levels of one fold
+
+For an occurrence map \(H\) and typed diagonal \(\Delta\), the shared map is
+
+\[
+h=H\circ\Delta.
+\tag{OFG.28.1}
+\]
+
+This gives three distinct levels:
+
+\[
+\begin{array}{c|l}
+\text{semantic}&h(v)=H(\Delta v)\\
+\text{differential}&T(h)=T(H)\circ T(\Delta)=L+R\\
+\text{cellular}&F:C_*^{\rm occ}\to C_*^{\rm shared}.
+\end{array}
+\tag{OFG.28.2}
+\]
+
+The semantic and differential equations follow from the declared diagonal.
+The cellular conclusion requires more: a selected integral resolution, a
+degreewise-surjective chain map, and an explicit contraction of its kernel.
+When those data exist, the kernel and mapping cone are acyclic.
+
+Factor-COPY and safe-real EML supply independent exact instances.  Their
+local contraction complexes are respectively a two-term \(-I_2\) complex and
+the three-term EML complex with matrices
+
+\[
+A=\begin{pmatrix}1&0&-1\\0&1&1\end{pmatrix},
+\qquad
+B=\begin{pmatrix}1\\-1\\1\end{pmatrix}.
+\tag{OFG.28.3}
+\]
+
+### 28.2 Fold loss is resolution-sensitive
+
+The full displayed EML fold has ranks
+
+\[
+(35,35,7)\longrightarrow(21,14,0)
+\tag{OFG.28.4}
+\]
+
+and an acyclic kernel of ranks \((14,21,7)\).  A factor defect star maps to an
+interval with acyclic kernel \((2,2)\).  Both folds forget real occurrence
+information.
+
+The bounded HDAG realization, viewed instead as a map of discrete lineage
+sets,
+
+\[
+\mathbb Z^{40}\longrightarrow\mathbb Z^6,
+\tag{OFG.28.5}
+\]
+
+has cone \(H_1\cong\mathbb Z^{34}\).  Its presentation contains no edges or
+faces contracting alternative lineage words.  Consequently:
+
+\[
+\boxed{
+\text{fold semantics does not determine mapping-cone homology;
+the cellular resolution is part of the datum}.}
+\tag{OFG.28.6}
+\]
+
+This exact counterexample rejected the first Work-202 theorem formulation and
+caused the successful theorem to separate semantic diagonal and chain
+contraction hypotheses.
+
+### 28.3 History is not only kernel rank
+
+The Work2/HDAG pairwise-without-joint panel produces a different relative
+object.  Three witnessed pair histories form a triangle boundary with
+\(H_1\cong\mathbb Z\), while no joint source triple exists.  Adding a formal
+comparison triangle kills this homology class but does not create that
+history.
+
+Thus a fold analysis may need to distinguish:
+
+* an object-fiber collision;
+* an occurrence-kernel complex;
+* a mapping cone in a chosen resolution;
+* a source-history nerve; and
+* a formal coherence filler.
+
+These objects can be related only by supplied maps.
+
+### 28.4 Factor and tangent views of the fold
+
+For fresh distributivity occurrences, the transverse coordinate
+\(\delta=x_R-x_L\) factors both projection errors:
+
+\[
+p_f-x_L(y+z)=\delta z,
+\qquad
+p_f-x_R(y+z)=-\delta y.
+\tag{OFG.28.7}
+\]
+
+On the diagonal, tangent contributions add.  In a declared seminorm,
+
+\[
+\|L+R\|\leq\|L\|+\|R\|.
+\tag{OFG.28.8}
+\]
+
+Strictness records correlation/cancellation in that observer.  It does not
+turn the norm into intrinsic fold geometry.  Likewise, EML sharing and factor
+normalization are nonexpanding under selected unit graph metrics but have
+nonzero distortion, despite acyclic cones.
+
+### 28.5 Lazy folds and the next missing law
+
+The diagonal value, tangent, norm, and contracted-kernel laws lift as disjoint
+pointwise blocks.  Finite observation in ambient size \(10^{12}\) performs no
+ambient enumeration, and bijections reindex guards, occurrence tokens, and
+chain blocks together.
+
+The next fold geometry must no longer be disjoint.  The high-value target is a
+resolution square
+
+\[
+\begin{array}{ccc}
+C_*^{\rm rich}&\xrightarrow{F}&C_*^{\rm shared}\\
+\downarrow R&&\downarrow R'\\
+D_*^{\rm rich}&\xrightarrow{G}&D_*^{\rm shared}
+\end{array}
+\tag{OFG.28.9}
+\]
+
+with one shared indexed boundary or state.  A base-change theorem should say
+exactly when semantic diagonals, kernel contractions, cone classes, branch
+transport, and finite observation commute.  Failure should identify which
+adapter is missing rather than be flattened into one defect number.
+
+This is also the most direct theorem-transfer target for the HDAG fold work:
+compare a discrete lineage resolution with a transition-cell resolution by a
+literal chain map, then ask which fold information survives.
+
+The full evidence atlas is interaction-atlas.md.  The versioned synthesis is
+theory-11.md and theorem-ledger-11.json.  Theory and Ledger 10 remain
+byte-for-byte immutable.

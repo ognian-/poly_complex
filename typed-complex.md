@@ -2594,3 +2594,153 @@ missing-proof data should remain explicit.
 
 The complete successor synthesis is in theory-10.md and
 theorem-ledger-10.json. Theory and Ledger 9 remain byte-for-byte immutable.
+
+---
+
+## 25. Post–Work-204 interaction atlas and diagonal occurrence folds
+
+Works 193–204 close the first bounded interaction gap left by Theory 10.  The
+result is not one larger mandatory record.  It is an atlas whose charts have
+separate admission rules and certified overlaps.
+
+### 25.1 Displayed state meets native incidence
+
+For each supplied total finite semantic-state functor,
+
+\[
+X:J(P)\longrightarrow\mathsf{FinSet},
+\]
+
+the category of elements
+
+\[
+\int X=\{(I,x):x\in X(I)\}
+\tag{TC.25.1}
+\]
+
+puts dependency position and semantic value in one displayed carrier.  On
+the factor and EML fixtures its projection uniquely lifts every represented
+arrow.  EML sharing induces a surjective non-full displayed fold that
+contracts occurrence routes and semantic diamonds.
+
+The native polynomial carrier is supplied independently.  The overlap
+triangle and disjoint square glue along one literal rewrite edge into a disk
+with ranks \((5,6,2)\), integral homology \((\mathbb Z,0,0)\), and top-chain
+boundary
+
+\[
+e_{25}+e_{27}-e_{29}-e_{42}+e_{43}.
+\tag{TC.25.2}
+\]
+
+Every native state evaluates to the nonconstant polynomial \(x\).  Thus
+semantic state and genuine non-Boolean incidence now coexist, but displayed
+semantic diamonds are still not used to infer native or proof cells.
+
+### 25.2 The exact shared transition kernel
+
+Let \(H\) be an occurrence-level semantic map, let \(\Delta\) identify one
+named occurrence pair, and define \(h=H\circ\Delta\).  Factor-COPY and
+safe-real EML independently instantiate five promoted laws:
+
+\[
+\begin{aligned}
+h(v)&=H(\Delta v),\\
+T(h)&=L+R,\\
+\|T(h)\|&\leq\|L\|+\|R\|,
+\end{aligned}
+\tag{TC.25.3}
+\]
+
+together with:
+
+* homology preservation when a separately supplied surjective integral chain
+  fold has an explicit kernel contraction; and
+* finite disjoint observation and typed reindexing of the local package.
+
+The factor instance uses
+
+\[
+H_F(x_L,y,x_R,z)=x_Ly+x_Rz,
+\qquad
+\Delta_F(x,y,z)=(x,y,x,z),
+\tag{TC.25.4}
+\]
+
+while the EML instance uses
+
+\[
+H_E(u_L,u_R)=e^{u_L}-\log u_R,
+\qquad
+\Delta_E(u)=(u,u),\quad u>0.
+\tag{TC.25.5}
+\]
+
+An independent clean-room reconstruction promotes these common typed roles,
+not an equivalence of their carriers.
+
+### 25.3 Defects live transverse to the shared diagonal
+
+The factor view makes the transverse direction algebraic.  If
+\(\delta=x_R-x_L\), then
+
+\[
+x_Ly+x_Rz-x_L(y+z)=\delta z,
+\qquad
+x_Ly+x_Rz-x_R(y+z)=-\delta y.
+\tag{TC.25.6}
+\]
+
+The tangent view makes it differential: diagonal perturbations add the two
+occurrence contributions and can cancel.  The chain view makes it
+topological only after a cellular resolution and contraction have been
+declared.  The EML and factor resolutions have acyclic fold kernels; the
+discrete HDAG resolution has cone \(H_1\cong\mathbb Z^{34}\).  Therefore
+semantic diagonal structure and chain equivalence remain separate fields.
+
+### 25.4 Branch, proof, and observer charts
+
+The root panel now has a genuine cellular local system.  A nonzero
+\(\mathbb Z/2\) seam cocycle transports relation, cover, EML-macro, germ, and
+jet readings around a two-sheet circle; one loop swaps sheets.  Branch
+erasure preserves squared values but destroys holonomy.
+
+The ETP panel gives a different obstruction.  A semantic boundary reaches a
+proof cell only through occurrence shape, signature-preserving paths, and a
+declared constructor.  Three missing cases form a relative proof module
+\(\mathbb Z^3\).  These classes retain exact reopening data rather than being
+declared permanently unfillable.
+
+Metric, Hodge, curvature, stability, and hardware cost remain observer
+charts.  The same semantics admits graph distortion, moving Hodge spectra,
+different local curvature distributions, and opposite cost winners under two
+declared resource algebras.
+
+### 25.5 Revised dimension rule
+
+The evidence now supports:
+
+\[
+\boxed{
+\text{dimension records a supplied relation among boundary data;
+type records what the relation means}.}
+\tag{TC.25.7}
+\]
+
+A 2-cell can therefore be a native comparison, semantic diamond, proof
+constructor, branch cocycle witness, or contraction coherence without those
+notions being identified.  Rank skips are allowed; no placeholder operation
+is needed merely to enforce one operation per dimension.
+
+### 25.6 Next interaction target
+
+The next decisive test is a square between two cellular resolutions of one
+fold, with explicit vertical chain/semantic adapters.  A minimally
+interacting indexed family should then add one shared boundary state and test
+finite observation, reindexing, and base change.  Branch transport, one ETP
+constructor, the COPY ideal, and two declared cost algebras should be attached
+only where their own transport laws exist.
+
+The compact evidence map is interaction-atlas.md.  The versioned synthesis is
+theory-11.md and theorem-ledger-11.json.  Theory and Ledger 10 remain
+byte-for-byte immutable.

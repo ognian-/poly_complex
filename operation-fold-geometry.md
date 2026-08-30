@@ -2385,3 +2385,86 @@ infinitesimal weighted action, but complex deck transport and the suspension
 sign remain separate topological adapters.  Factorization supplies the
 categorical source on the left; because its inverse is currently derived
 rather than explicit, it is not falsely counted as a third split fold.
+
+---
+
+## 30. Post–Work-466 stable-choice and transfer folds
+
+The dynamics campaign separates three layers that should not be conflated:
+
+~~~text
+directed convergence summary,
+cellular resolution of stable alternatives,
+semantic fold.
+~~~
+
+A terminal SCC sees only the first.  The second carries the comparison cells
+that determine whether the alternatives can be coherently contracted.  For a
+finite declared same-semantic choice complex (K), the exact rational
+criterion is
+
+\[
+\epsilon:C_*(K;\mathbb Q)\to\mathbb Q
+\text{ is a special fold}
+\iff
+\widetilde H_*(K;\mathbb Q)=0.
+\tag{OFG.30.1}
+\]
+
+The graded obstruction has a direct operational reading:
+
+~~~text
+reduced H0   disconnected stable implementations,
+H1           an unfilled loop of alternative paths,
+H2           parallel fillers without a comparison,
+Hn           unresolved coherence in degree n.
+~~~
+
+Declared ETP higher cells kill the corresponding proof-fiber classes.  Work2
+compatible extensions give contractible local `V` fibers, but global descent
+remains undecided because cross-frame incidence is absent.  EML compiler
+arrows contract the common-source representation tree semantically, while
+domain guards and backend cost retain a policy-dependent extraction atlas.
+
+If a supplied basin retracts to (K), the fold tower is
+
+\[
+C\mathrel{\mathop{\rightleftarrows}^{q}_{j}}K
+\mathrel{\mathop{\rightleftarrows}^{r}_{s}}S,
+\qquad
+H=H_q+j h q,
+\tag{OFG.30.2}
+\]
+
+and
+
+\[
+\ker(rq)=\ker q\oplus j(\ker r).
+\tag{OFG.30.3}
+\]
+
+This is the precise earned meaning of an attractor fold: transient histories
+and stable-choice histories are separately contracted.  Dynamics alone does
+not supply either contraction.
+
+Weighted paths show that “choice” also depends on coefficient theory.  On
+one two-route carrier, Boolean, tropical, probability, and complex folds give
+existence, a minimizing route, a mixture, and destructive interference.  All
+four satisfy the same nested semiring matrix fold and unit-subdivision law.
+
+The finite symbolic control adds a second presentation-change law:
+
+\[
+A=RS,\qquad B=SR.
+\tag{OFG.30.4}
+\]
+
+Here (A) is a vertex transition presentation and (B) its edge-history
+presentation.  Raw state geometry changes, while periodic traces and the
+tested weighted zeta determinant survive.  The rectangular interface is the
+witness; equal spectra alone would not infer it.
+
+The common operation-fold toolkit therefore gains the stable-choice
+criterion, the nested basin/choice fold, coefficient-typed finite path folds,
+and the `RS/SR` adapter.  SCC attractors, Conley data, Lorenz geometry, and
+continuum path integration remain distinct optional or open charts.

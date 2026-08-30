@@ -2827,3 +2827,91 @@ CC^-_{II}(\operatorname{End}K)\xrightarrow{\Psi}C
 feeds the fold tower but is not promoted to another special retract: a strict
 inverse and explicit corrected `End(K)` cycles remain unmaterialized.  This
 asymmetry records the exact constructive frontier.
+
+---
+
+## 27. Post–Work-466 stable-choice resolutions
+
+The attractor detour adds a typed dynamics chart without changing the carrier
+ontology.  A directed one-skeleton supplies terminal SCCs and basins, while
+declared higher cells supply comparison and coherence data that SCCs cannot
+see.  The same directed four-cycle can have cellular Betti profiles
+
+\[
+(1,1,0),\qquad(1,0,0),\qquad(1,0,1)
+\tag{TC.27.1}
+\]
+
+according to whether it has zero, one, or two parallel faces.
+
+Let (K) be a nonempty finite choice fiber whose vertices are declared
+representations of one semantic object and whose cells are supplied
+comparisons.  Over rational chains, the semantic augmentation satisfies
+
+\[
+\boxed{
+C_*(K;\mathbb Q)\longrightarrow\mathbb Q
+\text{ admits a special deformation retract}
+\iff
+\widetilde H_*(K;\mathbb Q)=0.}
+\tag{TC.27.2}
+\]
+
+Thus reduced (H_0) records disconnected stable alternatives, (H_1)
+records an unfilled loop of comparison paths, and (H_2) records parallel
+fillers lacking a coherence.  ETP realizes this ladder literally through
+declared `rewrite:2` and `rewrite:3` cells.  EML realizes its degree-zero
+part: isolated terminal implementations are disconnected, while their
+certified common-source compiler arrows form a contractible tree.  Domain
+and cost policy still select different implementations.
+
+If a transient carrier already has a supplied special retract onto (K),
+the semantic release is the nested fold
+
+\[
+P=rq,\qquad I=js,\qquad H=H_q+jhq,
+\tag{TC.27.3}
+\]
+
+with
+
+\[
+\ker(rq)=\ker q\oplus j(\ker r).
+\tag{TC.27.4}
+\]
+
+Transient history and stable-choice ambiguity therefore remain separate
+typed kernel layers.
+
+Finite paths add a coefficient decoration.  Boolean, tropical,
+probabilistic, and complex weights obey the same nested semiring fold and
+unit-edge subdivision law but respectively record existence, minimization,
+mixture, and interference.  Incidence alone has no untyped scalar value.
+
+The symbolic transfer control supplies a new presentation adapter.  For a
+two-symbol finite-type shift and its edge presentation,
+
+\[
+A=RS,\qquad B=SR,
+\tag{TC.27.5}
+\]
+
+preserving tested periodic counts and weighted zeta determinants while state
+and transition counts change.  This is a rectangular factorization/nested
+fold, not a declaration that all presentations are identical.
+
+The revised portable dimension law is now strengthened to
+
+\[
+\boxed{
+\text{dimension records comparison/coherence degree;
+type records what the alternatives mean}.}
+\tag{TC.27.6}
+\]
+
+Stable-choice resolution, coefficient-typed path folds, and the `RS/SR`
+adapter enter the common toolkit.  Terminal dynamics and policy extraction
+remain optional charts.  A universal attractor, Conley index, global Work2
+choice fold, Lorenz-flow theorem, and continuum path integral remain open
+until their own incidence, continuation, geometric, or analytic adapters are
+supplied.

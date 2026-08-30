@@ -2744,3 +2744,86 @@ only where their own transport laws exist.
 The compact evidence map is interaction-atlas.md.  The versioned synthesis is
 theory-11.md and theorem-ledger-11.json.  Theory and Ledger 10 remain
 byte-for-byte immutable.
+
+---
+
+## 26. Post–Work-453 completed categorical fold tower
+
+The completed intersection supplies a new exact instance of the typed-complex
+program.  Let
+
+\[
+C=\widehat{CC}^{-}(A,W),\qquad
+A_\Omega=(\Omega_A^\bullet[[u]],df\wedge+u\,d),\qquad
+H=\operatorname{Jac}(W)[[u]].
+\]
+
+Works 446 and 385/452 give consecutive special deformation retracts
+
+\[
+(q,j,H_q):C\rightleftarrows A_\Omega,
+\qquad
+(r,s,h_H):A_\Omega\rightleftarrows H.
+\tag{TC.26.1}
+\]
+
+They compose without losing their two resolution layers:
+
+\[
+P=rq,\qquad I=js,\qquad
+H_{\rm tot}=H_q+jh_Hq,
+\tag{TC.26.2}
+\]
+
+with
+
+\[
+DH_{\rm tot}+H_{\rm tot}D=1-IP,\qquad
+\ker(rq)=\ker q\oplus j(\ker r).
+\tag{TC.26.3}
+\]
+
+This is a literal nested semantic fold.  The first fiber retains bar slots,
+coordinate order, and colored curvature/Connes histories; the second retains
+exact forms and HPL witnesses.  Both are contractible, but neither is empty
+as representation geometry.
+
+Split extension is strictly compatible with composition:
+
+\[
+\operatorname{Split}_{rq}(T)
+=\operatorname{Split}_{q}(\operatorname{Split}_{r}(T)).
+\tag{TC.26.4}
+\]
+
+The direct lift-comparison homotopy equals the pasted outer and inner
+homotopies.  Consequently the selected carrier has witnessed objects in
+degree zero, fold/section maps in degree one, contractions and comparison
+homotopies in degree two, and a homotopy-pasting coherence in degree three.
+These are coherence degrees, not a fixed operation-per-dimension ontology.
+
+The ETP attachment uses a declared external dg signature for two 2-cells and
+one 3-cell; frozen magma-term constructors remain unchanged.  The guarded
+`EML_op` attachment is complementary.  The safe-real macros
+
+\[
+x(t)=e^{\log(t)/3}x,\qquad y(t)=e^{\log(t)/4}y,\quad t>0,
+\tag{TC.26.5}
+\]
+
+recover the weighted Euler field and the raw E6 product-monodromy weights.
+A complex `LogLift` is still needed for the loop, and the suspension sign is
+separate Thom–Sebastiani data.  Thus local analytic syntax, branch topology,
+and categorical Coxeter transport meet through explicit adapters rather than
+being collapsed into one semantics.
+
+Finally, the categorical map
+
+\[
+CC^-_{II}(\operatorname{End}K)\xrightarrow{\Psi}C
+\tag{TC.26.6}
+\]
+
+feeds the fold tower but is not promoted to another special retract: a strict
+inverse and explicit corrected `End(K)` cycles remain unmaterialized.  This
+asymmetry records the exact constructive frontier.

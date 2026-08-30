@@ -2324,3 +2324,64 @@ literal chain map, then ask which fold information survives.
 The full evidence atlas is interaction-atlas.md.  The versioned synthesis is
 theory-11.md and theorem-ledger-11.json.  Theory and Ledger 10 remain
 byte-for-byte immutable.
+
+---
+
+## 29. Post–Work-453 nested analytic folds
+
+The completed E6/A2 line now supplies a composable operation-fold theorem.
+For two special deformation retracts
+
+\[
+(p,i,h):C\rightleftarrows A,\qquad
+(r,s,k):A\rightleftarrows H,
+\]
+
+the composite fold has
+
+\[
+(P,I,H_{\rm tot})=(rp,is,h+ikp).
+\tag{OFG.29.1}
+\]
+
+It is special, and its fiber separates canonically relative to the supplied
+sections:
+
+\[
+\ker(rp)=\ker p\oplus i(\ker r).
+\tag{OFG.29.2}
+\]
+
+This supplies a precise version of “fold as bare essence.”  The quotient
+retains the finite semantic class, while the two contracted fibers retain
+different resolution histories.  In the completed bar application those are
+bar/perturbation histories and exact-form/HPL histories.
+
+Automorphism extraction also composes:
+
+\[
+\operatorname{Split}_{rp}(T)
+=\operatorname{Split}_{p}(\operatorname{Split}_{r}(T)).
+\tag{OFG.29.3}
+\]
+
+If a geometric lift differs on the fibers, multiplication by the composite
+homotopy contracts that difference.  The direct homotopy equals the pasted
+outer and inner homotopies.  An exact fixture gives whole-carrier orders
+`6 -> 6 -> 3`, explaining why one fold can expose too little contractible
+geometry to realize the derived symmetry order literally.
+
+This adds a genuine three-level geometry of transformations:
+
+```text
+maps/folds                 degree 1
+homotopies between lifts   degree 2
+pasting coherence          degree 3.
+```
+
+External dg-ETP constructors record the last two levels without changing the
+native term-rewrite signature.  A guarded EML Euler chart reaches the
+infinitesimal weighted action, but complex deck transport and the suspension
+sign remain separate topological adapters.  Factorization supplies the
+categorical source on the left; because its inverse is currently derived
+rather than explicit, it is not falsely counted as a third split fold.

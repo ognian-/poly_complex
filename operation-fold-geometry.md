@@ -2468,3 +2468,104 @@ The common operation-fold toolkit therefore gains the stable-choice
 criterion, the nested basin/choice fold, coefficient-typed finite path folds,
 and the `RS/SR` adapter.  SCC attractors, Conley data, Lorenz geometry, and
 continuum path integration remain distinct optional or open charts.
+
+---
+
+## 31. Post–Work-477 history–choice release geometry
+
+The path fold now factors through a universal finite history layer:
+
+~~~text
+choice-enriched presentations
+          | p
+          v
+free ordered histories
+          | observer
+          v
+coefficient-valued transfer.
+~~~
+
+For rationally acyclic choice fibers `K_h`, the first map is the direct sum
+of special stable-choice retracts,
+
+\[
+p:\bigoplus_h C_*(K_h;\mathbb Q)\to\mathbb Q[H].
+\tag{OFG.31.1}
+\]
+
+Every declared linear observer `omega` commutes with this contraction by
+
+\[
+W=\omega p.
+\tag{OFG.31.2}
+\]
+
+The formula explains which kernel is geometric redundancy and which data is
+still semantic.  Choice vertices inside one `K_h` are alternative lifts of
+one history.  Different `h` remain different basis elements even when a
+Boolean, tropical, or action observer identifies them.
+
+The universal history source is
+
+\[
+\mathcal H\in\mathbb N\langle E\rangle,
+\tag{OFG.31.3}
+\]
+
+so fold order and multiplicity survive until specialization.  This prevents
+three false inferences:
+
+~~~text
+Boolean support does not recover multiplicity,
+zero amplitude does not imply empty support,
+equal scalar weight does not create a choice cell.
+~~~
+
+History refinement is a finite substitution homomorphism.  Its commuting
+observer square is the exact finite form of cylindrical consistency.  A
+fixed-length fold must transport its grading because subdivision changes
+length.  Finite consistency by itself supplies no infinite limit.
+
+The rectangular fold adapter has coefficient tiers:
+
+\[
+A=RS,\qquad B=SR.
+\tag{OFG.31.4}
+\]
+
+It preserves cyclic closed histories over arbitrary semirings, ordinary
+traces over commutative semirings, and determinant zeta denominators over
+commutative rings.  It does not identify rooted noncommutative products.
+
+Formal action weights add the finite time-slicing and gauge laws
+
+\[
+K_{m+n}=K_mK_n,
+\qquad
+K'_{x,y}=q^{f(y)-f(x)}K_{x,y}.
+\tag{OFG.31.5}
+\]
+
+Closed histories remove the endpoint factor.  Effective branch weights can
+remain polynomial, which is the precise interface to a future guarded EML
+log-sum macro rather than a reason to force a scalar action.
+
+Work2 compatible cells fit the local choice-fiber geometry.  Its global fold
+is now blocked by one concrete incidence archive, not by an undefined
+adapter: the consumer, generation guard, frontier partition, and provenance
+contract are complete.  Counts and hashes remain decategorified shadows and
+are not used to invent incidence.
+
+The operation-fold toolkit therefore gains a persistent intermediate layer:
+
+\[
+\boxed{
+\text{contract choices}\;\to\;
+\text{retain histories}\;\to\;
+\text{specialize coefficients}\;\to\;
+\text{extract by policy}.}
+\tag{OFG.31.6}
+\]
+
+Twisted choice transport, infinite completion, analytic branches, floating
+error, and hardware cost remain separate next adapters.

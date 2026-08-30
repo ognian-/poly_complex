@@ -2915,3 +2915,101 @@ remain optional charts.  A universal attractor, Conley index, global Work2
 choice fold, Lorenz-flow theorem, and continuum path integral remain open
 until their own incidence, continuation, geometric, or analytic adapters are
 supplied.
+
+---
+
+## 28. Post–Work-477 finite history–choice–transfer descent
+
+The coefficient-typed path chart now has a universal finite source.  For a
+finite declared family of edge histories,
+
+\[
+\mathcal H=\sum_\gamma \gamma\in\mathbb N\langle E\rangle
+\tag{TC.28.1}
+\]
+
+retains ordered edge words and natural multiplicity.  Boolean, tropical,
+weighted, complex, and formal-action semantics are explicit semiring maps out
+of this source.  Equality under one such map is not promoted back to history
+equality.
+
+Choice enrichment occupies a different axis.  If `K_h` is the declared
+cellular fiber of presentations or proofs of history `h`, the rational
+stable-choice criterion supplies
+
+\[
+\bigoplus_h C_*(K_h;\mathbb Q)
+\mathrel{\mathop{\rightleftarrows}^{p}_{i}}
+\mathbb Q[H]
+\tag{TC.28.2}
+\]
+
+when every `K_h` is nonempty and rationally acyclic.  A coefficient observer
+`omega` acts afterward:
+
+\[
+W=\omega p.
+\tag{TC.28.3}
+\]
+
+Thus presentation multiplicity is contracted and distinct history
+multiplicity is retained.  This adds a useful typed distinction to the
+object-per-dimension program:
+
+~~~text
+history placement       ordered incidence word,
+choice degree           comparisons and coherences inside one history,
+coefficient decoration  how retained histories are released,
+policy decoration       how an equivalent realization is selected.
+~~~
+
+Finite refinement is substitution
+
+\[
+\rho:E_c\to\mathbb N\langle E_f\rangle,
+\qquad
+\mathcal H_f=\rho_*(\mathcal H_c).
+\tag{TC.28.4}
+\]
+
+The refinement grading is load-bearing: a unit subdivision changes literal
+path length.  Rectangular `A=RS`, `B=SR` gives a second, cyclic presentation
+adapter.  Arbitrary semirings preserve cyclic closed words; commutative
+semirings preserve traces; commutative rings additionally preserve
+`det(I-tA)`.
+
+Integer actions give a formal cohomological chart.  Under
+
+\[
+S'(e)=S(e)+f(t(e))-f(s(e)),
+\tag{TC.28.5}
+\]
+
+open kernels acquire the endpoint factor
+
+\[
+K'_{x,y}=q^{f(y)-f(x)}K_{x,y},
+\tag{TC.28.6}
+\]
+
+while closed actions remain invariant.  Branch elimination can yield a
+Laurent polynomial rather than one action, so the local coefficient object
+must be closed under the chosen refinement.
+
+The Work2 port is now exact.  The frozen source has sufficient witness fields
+for history vertices and compatible edges, and a seven-field consumer exists.
+Concrete cross-frame rows were not serialized, so the global Work2 complex
+is not fabricated from its counts or stream digest.  One evidence export,
+not a new ontology, is the remaining gate.
+
+The common typed-complex datum can consequently be written schematically as
+
+\[
+(\text{incidence},\text{finite histories},\text{choice fibers},
+\text{refinement},\text{observer},\text{policy}).
+\tag{TC.28.7}
+\]
+
+No component is inferred from another.  Infinite completion, analytic branch
+transport, IEEE error semantics, and continuum measures remain additional
+adapters.

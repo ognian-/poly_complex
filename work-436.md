@@ -42,7 +42,7 @@ image is promoted as an `HH(End(K))` cycle or a categorical Chern source.
 
 ```text
 report  Coh_poly/work436-e6-categorical-source-probe/v1
-digest  a2d7cd490a099253412ae07ebbe0517e719e934aa2d1d7158e6028cbb3d23952
+digest  eb8b0c6eadc00421c441be86b112d40e36ca86b8bd276489eb04626a0c1d1481
 ```
 
 > **Freeze evidence, not ontology.**

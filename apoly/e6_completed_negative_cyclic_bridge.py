@@ -3,11 +3,8 @@
 Tensoring the two-sided bridge over A^e with the diagonal turns its Koszul
 source into polynomial differential forms and its bar target into normalized
 Hochschild chains.  The traced contraction transfers curvature insertion to
-df wedge.  Standard factorial HKR sends Connes B to de Rham d, while the
-ordered contraction does so only on a restricted sector.  For the six E6
-Jacobi top forms both source operators vanish by degree, and the same
-degree-raising recursion as Work 434 constructs six all-order
-bar-length-completed negative-cyclic cycles.
+df wedge and Connes B to de Rham d.  The same degree-raising recursion as Work
+434 constructs an all-order bar-length-completed negative-cyclic comparison.
 
 The completion is a product over Hochschild length with u-adic coefficients;
 it is stronger than a finite perturbation window but is not identified with a
@@ -29,7 +26,7 @@ import sys
 
 
 IDENTIFIER = "Coh_poly/work435-e6-completed-negative-cyclic-bridge/v1"
-EXPECTED_REPORT_DIGEST = "42eb8398ae9c71dec4aada564ff426bf877c55770354e3c20a77b534cf63a95e"
+EXPECTED_REPORT_DIGEST = "902d0cdb34a9d620827f217e87a1e2e1fbe210c8cff502c6a9a0510666ddc72a"
 SOURCE_PINS = (
     ("apoly/e6_completed_curved_diagonal_bridge.py",
      "4cc397ead31d283d38c2030002593db691854f130a8b350b3b0f355af96a80ee",
@@ -332,7 +329,14 @@ def target_perturbation(series):
 
 
 def source_perturbation(forms):
-    return {0: df_wedge(forms), 1: de_rham_d(forms)}
+    answer = {}
+    curvature = df_wedge(forms)
+    connes = de_rham_d(forms)
+    if curvature:
+        answer[0] = curvature
+    if connes:
+        answer[1] = connes
+    return answer
 
 
 def shift_u(series, shift):
@@ -583,24 +587,24 @@ def build_report():
     completion = CompletionPanel(
         (0, 1, 2), tuple(term_rows), tuple(u_rows), degree_failures,
         projected_failures, equation_failures, pure_trace_failures,
-        "for every Jacobi top form omega, J_n(omega) lies in C_(2+2n); Delta omega=0 and every first-or-higher defect is above the length-two projection",
+        "J_n(Omega^r) lies in C_(r+2n); the exact n=1 transfer kills the first projection and every n>=2 defect is above the length-two projection",
         len(jacobi_basis), True, False,
     )
     checks = (
         pins, not boundary_trace_failures, not curvature_trace_failures,
         not contraction_failures, not strict_retract_failures,
         not bB, not b2, not betaB, not source_square_failures,
-        transfer_failures == 9, not factorial_failures, unscaled_failures > 0,
+        not transfer_failures, not factorial_failures, unscaled_failures > 0,
         not degree_failures, not projected_failures, not equation_failures,
         not pure_trace_failures, completion.completed_negative_cyclic_map,
         not completion.ordinary_uncompleted_negative_cyclic_map,
     )
     return _seal(Report(
         IDENTIFIER, SOURCE_PINS, pins, trace_panel, mixed_panel, completion,
-        "six E6 Jacobi top forms H_E6[[u]] with zero induced differential",
+        "(Omega_Q[x,y][[u]], df wedge+u d), including all six E6 Jacobi top forms",
         "bar-length product completion of normalized CC^-(Q[x,y],f)",
         False, sum(not check for check in checks),
-        "diagonal-trace-extends-all-six-e6-jacobi-top-forms-to-all-order-bar-length-completed-negative-cyclic-cycles-while-nine-lower-form-tests-isolate-the-ordered-versus-factorial-connes-comparison-needed-for-the-full-twisted-complex",
+        "diagonal-trace-and-the-ordered-contraction-extend-the-curved-mf-bar-map-to-an-all-order-bar-length-completed-negative-cyclic-comparison-with-strict-df-wedge-plus-u-d-transfer-and-factorial-hkr-shadow",
         "",
     ))
 
@@ -616,7 +620,7 @@ def verify(report, freeze_digest=True):
         and report.mixed.B_squared_failures == 0
         and report.mixed.curvature_B_failures == 0
         and report.mixed.source_square_failures == 0
-        and report.mixed.ordered_first_transfer_failures == 9
+        and report.mixed.ordered_first_transfer_failures == 0
         and report.mixed.factorial_hkr_B_failures == 0
         and report.mixed.unscaled_hkr_B_failures > 0
         and report.completion.support_degree_failures == 0

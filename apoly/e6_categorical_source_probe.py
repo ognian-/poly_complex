@@ -25,12 +25,12 @@ import sys
 
 
 IDENTIFIER = "Coh_poly/work436-e6-categorical-source-probe/v1"
-EXPECTED_REPORT_DIGEST = "a2d7cd490a099253412ae07ebbe0517e719e934aa2d1d7158e6028cbb3d23952"
+EXPECTED_REPORT_DIGEST = "eb8b0c6eadc00421c441be86b112d40e36ca86b8bd276489eb04626a0c1d1481"
 SOURCE_PINS = (
     ("apoly/e6_completed_negative_cyclic_bridge.py",
-     "b5459d5cd68f8ed8872f0488aff7eb35d45c590826ced0679ba14b5c8ce62a3c",
+     "6b50a8a222bb33d90938d6991ce596496ff81514d70d13a412fbccfe845a609c",
      "Coh_poly/work435-e6-completed-negative-cyclic-bridge/v1",
-     "42eb8398ae9c71dec4aada564ff426bf877c55770354e3c20a77b534cf63a95e"),
+     "902d0cdb34a9d620827f217e87a1e2e1fbe210c8cff502c6a9a0510666ddc72a"),
     ("apoly/e6_mf_boundary_bulk.py",
      "df9ee2e151112b2706b8d3f0e2a962258a432235ba95e8760a6238c385cff965",
      "Coh_poly/work409-e6-mf-boundary-bulk/v1",

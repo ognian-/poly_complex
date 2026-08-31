@@ -3097,3 +3097,82 @@ Work2 ratios remain distinct transport adapters.
 The actual archive has no 2-cell attaching-map field.  Its connector schema
 labels decorate 1-cells and cannot be promoted to fillers.  A future higher
 carrier must supply that incidence explicitly.
+
+---
+
+## 30. Post–Work-500 higher-incidence holonomy intersection
+
+The conditional higher-cell port now has a literal finite realization,
+separate from the unchanged Work2 archive.  The new typed carrier has seven
+objects, nine oriented arrows, three based relation cells, and a nested
+choice/history forest
+
+\[
+7\longrightarrow3\longrightarrow2.
+\tag{TC.30.1}
+\]
+
+Its main relation core is
+
+\[
+\langle k,x,y,t\mid k,[x,y],t^2\rangle
+\cong\mathbb Z^2*\mathbb Z/2.
+\tag{TC.30.2}
+\]
+
+The distinction between a based attaching word and its ordinary boundary
+is now observed rather than proposed: `[x,y]` has length four but a zero
+ordinary \(d_2\) column.  A typed complex must therefore retain both the
+cellular chain shadow and the word-level incidence from which nonabelian
+transport constraints are evaluated.
+
+For every group \(\Gamma\), forest gauge reduces flat main-component
+transport to
+
+\[
+\operatorname{Hom}(\mathbb Z^2*\mathbb Z/2,\Gamma)/\Gamma
+\cong
+\{(A,B,S):AB=BA,\ S^2=1\}/\Gamma.
+\tag{TC.30.3}
+\]
+
+The five fold arrows are presentation-exact because they form a forest and
+occur in no attaching word.  Explicit two-stage chain contractions preserve
+the core twisted homology, while the detached component contributes one
+independent release fiber.  Thus the typed datum separates
+
+~~~text
+presentation geometry  nested forest paths and frames,
+relation geometry      based core attaching words,
+coefficient geometry   representations and twisted chains,
+observer geometry      periods, valuations, products and releases.
+~~~
+
+These layers are composable but nonreflecting.  For additive abelian
+coefficients \(A\), the character object is
+
+\[
+A^2\times A[2].
+\tag{TC.30.4}
+\]
+
+Integer EML deck and action adapters retain only the free periods.  Rational
+units additionally retain a torsion sign, prime valuations forget that
+sign, and proof/root permutations can retain involutive nonabelian
+interaction.  The coefficient type is therefore part of semantic
+visibility, not merely a label on fixed topology.
+
+Object-per-dimension gains a concrete relation-degree reading:
+
+~~~text
+0  local objects and fibers,
+1  oriented comparison and invertible transport,
+2  based equations on composite transport,
+3  supplied coherences or syzygies among equations.
+~~~
+
+The carrier has \(H_2\cong\mathbb Z\) but no supplied 3-cell.  Homology does
+not manufacture coherence data.  The next typed-complex frontier is a
+relative fold in which a 2-cell actually crosses a forest edge and its word
+must be transported during contraction, together with one literal 3-cell
+relating two such relation paths.

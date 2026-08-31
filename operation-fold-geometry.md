@@ -2652,3 +2652,73 @@ factorization gauge can enter this pattern through typed adapters.  The
 frozen Work2 archive remains its complete degree-one base case; higher
 fillers, infinite completion, analytic continuation, and continuum path
 integration still require their own evidence.
+
+---
+
+## 33. Post–Work-500 relation-preserving fold geometry
+
+The higher-incidence carrier turns the previous obstruction pattern into an
+exact separation theorem.  Its choice/history edges form a face-disjoint
+forest, while four loops and three relation cells remain at the main root.
+For unit transport, ordered root-path frames gauge the forest to identity.
+The resulting core moduli is
+
+\[
+\boxed{
+\{(A,B,S):AB=BA,\ S^2=1\}/\text{simultaneous conjugacy}.}
+\tag{OFG.33.1}
+\]
+
+Thus a fold may erase presentation geometry without erasing operation
+relations.  The exact criterion used here has three parts:
+
+~~~text
+forest       no cycle holonomy is collapsed;
+face-disjoint no attaching word is silently altered;
+units        every tree transport admits a reverse frame.
+~~~
+
+The two-stage special contractions compose by
+
+\[
+h=h_0+i_{0,e}h_1p_0,
+\tag{OFG.33.2}
+\]
+
+and agree with a direct contraction.  Noncommuting matrices show that the
+history and choice factors cannot be reordered even though their final
+forest normal form is trivial.  Fold order is therefore real intermediate
+geometry, not residual semantic holonomy.
+
+The three relation cells act as selective geometric probes:
+
+\[
+k\mapsto\text{killed loop},\qquad
+[x,y]\mapsto\text{nonabelian commutation},\qquad
+t^2\mapsto\text{involutive monodromy}.
+\tag{OFG.33.3}
+\]
+
+Their visibility depends on the adapter.  Additive EML/action periods erase
+the commutator and, over torsion-free coefficients, the involution.  ETP
+permutations retain a nonabelian \(D_8\) image.  Factor units retain the
+torsion sign, valuations erase it, and symmetric root functions erase sheet
+order.  Consequently operation-fold geometry has three independent axes:
+
+\[
+\boxed{
+\text{presentation fold}
++\text{ relation incidence}
++\text{ coefficient visibility}.}
+\tag{OFG.33.4}
+\]
+
+The first genuine interaction frontier is now visible.  If a face crosses a
+fold edge, contraction cannot merely leave its word untouched.  A future
+relative fold should choose forest frames, transport the attaching path to
+the quotient root groupoid, and prove that Fox boundaries transform
+covariantly.  Adding one literal 3-cell between two transported relation
+paths would then test coherence at the next dimension.  Fold cycles should
+be handled separately by retaining their residual chord holonomy; nonunits
+require a partial or relational geometry rather than weakening the unit
+theorem silently.

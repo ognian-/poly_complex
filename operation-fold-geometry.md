@@ -3228,3 +3228,109 @@ and \(q\)-adic thickness in blocks \(R/(p^a,q^m)\), and construct an actual
 cellular realization before interpreting the deck-equivariant quadratic
 module as \(\pi_3\).  Transition-sensitive nonsplit modules should be sought
 in parallel so that pro-map data can become essential rather than redundant.
+
+---
+
+## 40. Post–Work-596 realized extension and quadratic fold
+
+Both preferred lanes have met in one exact family. The split block observer
+
+\[
+h_M(b,k)=\log_p|M/(p^bM+(z-1)^kM)|
+\tag{OFG.40.1}
+\]
+
+classifies finite direct sums of \(R/(p^a,(z-1)^m)\) by two-dimensional
+Möbius inversion. It does not classify the nonsplit modules
+
+\[
+M_A=(\mathbb Z/p^2)^2,qquad z=1+pA.
+\tag{OFG.40.2}
+\]
+
+For these, scalar fold depth depends only on \(\operatorname{rank}A\). The
+missing transport is the normalized crossing between coefficient layers,
+
+\[
+\beta_q([x])=qx/p=A[x].
+\tag{OFG.40.3}
+\]
+
+Exact reversal sends \(q\) to \(-q\) on the square-zero quotient, hence
+\(A\mapsto-A\). The nilpotent class is fixed up to similarity, while a
+trace-one idempotent moves to the trace-minus-one class. The scalar grid is
+unchanged. Fold geometry must therefore distinguish
+
+~~~text
+observer-invariant fold data    from
+the fold orbit of the full transported object.
+~~~
+
+The extension has a factorized presentation
+
+\[
+P_A=[p^2I\mid qI-pA]
+\tag{OFG.40.4}
+\]
+
+and a complete syzygy
+
+\[
+S_A=\begin{bmatrix}-(qI-pA)\\p^2I\end{bmatrix}.
+\tag{OFG.40.5}
+\]
+
+These are realized by four \(3\)-cells and two \(4\)-cells over the earlier
+face-difference basis. The resulting finite complex has
+
+\[
+\pi_1=\mathbb Z,qquad
+\pi_2=M_A,qquad
+\pi_3=\Gamma(M_A).
+\tag{OFG.40.6}
+\]
+
+Operation-fold geometry has consequently crossed from a formal quadratic
+shadow to an actual Whitehead layer.
+
+For odd \(p\), the normalized quadratic fold action is
+
+\[
+L_A=A\odot1+1\odot A.
+\tag{OFG.40.7}
+\]
+
+Its trace resonates in characteristic three but not five. At two, the
+order-eight diagonal quadratic generators amplify the nilpotent/idempotent
+distinction into a scalar quotient. Quadratic fold visibility is therefore
+a relation among:
+
+\[
+\boxed{
+\text{extension class}+
+\text{coefficient characteristic}+
+\text{quadratic constructor}+
+\text{observer depth}+
+\text{orientation}.}
+\tag{OFG.40.8}
+\]
+
+This is the ninth fold axis. It is now topologically realized, but it is not
+monotone: both the original mixed separator and the two-primary quadratic
+separator disappear again at deeper \(q\)-powers.
+
+The determinant provides a complementary fold shadow. In characteristic
+three the selected actions yield \(q^2\) and \(q(q-3)\) inside different
+zeroth Fitting ideals, although reduced support and first Fitting data agree.
+Thus factorization, extension transport, and Whitehead products are adjacent
+readings of one fold rather than independent decorations.
+
+The next fold frontier is the rank-\(d\) family
+
+\[
+[n^2I_d\mid qI_d-nA],
+\tag{OFG.40.9}
+\]
+
+together with orientation-free homotopy classification. Nonlinear EML
+cotangent germs and higher Postnikov data remain parallel, unfrozen lanes.

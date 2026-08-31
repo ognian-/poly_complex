@@ -3708,3 +3708,123 @@ local extension should bifilter coefficient thickness by \((p,q)\)-depth;
 \(q\)-profile alone cannot classify the enlarged category.  A topological
 \(\pi_3\) statement remains conditional until an actual CW realization with
 the required \(H_4,H_3\) vanishing is built.
+
+---
+
+## 37. Post–Work-596 exact-quadratic realization ladder
+
+The previously conditional topological gate is now discharged on a nonsplit
+rank-two family. Let
+
+\[
+M_A=(\mathbb Z/p^2)^2,\qquad q=pA,
+\]
+
+and define
+
+\[
+P_A=[p^2I\mid qI-pA],
+\qquad
+S_A=\begin{bmatrix}-(qI-pA)\\p^2I\end{bmatrix}.
+\tag{TC.37.1}
+\]
+
+The sequence
+
+\[
+0\to R^2\xrightarrow{S_A}R^4\xrightarrow{P_A}R^2\to M_A\to0
+\tag{TC.37.2}
+\]
+
+is exact and has a finite twelve-cell CW realization with \(\pi_1=\mathbb Z\),
+\(H_4(\widetilde X)=H_3(\widetilde X)=0\), and \(\pi_2(X)=M_A\).
+Whitehead's exact sequence therefore gives
+
+\[
+\boxed{\pi_3(X_A)\cong\Gamma(M_A)}
+\tag{TC.37.3}
+\]
+
+as a deck-equivariant object. This supplies an exact common ladder
+
+\[
+A\rightsquigarrow(P_A,S_A)\rightsquigarrow M_A
+\rightsquigarrow\Gamma(M_A)\rightsquigarrow(\pi_2,\pi_3).
+\tag{TC.37.4}
+\]
+
+The ladder strengthens object-per-dimension without freezing its ontology:
+
+~~~text
+2-cells  free identity generators,
+3-cells  relations presenting M_A,
+4-cells  spherical syzygies killing cellular H3,
+pi3      quadratic Whitehead residue Gamma(pi2).
+~~~
+
+Thus a higher cell can remove a linear homology class while exposing a
+nonlinear homotopy layer. Cell dimension records relation/coherence degree;
+it does not name one universal operation.
+
+The scalar observer is now genuinely bifiltered:
+
+\[
+h_M(b,k)=\log_p|M/(p^bM+q^kM)|.
+\tag{TC.37.5}
+\]
+
+On split sums of \(R/(p^a,q^m)\), two-dimensional Möbius inversion recovers
+every block multiplicity. On the nonsplit family \(q=pA\), the complete
+scalar grid depends only on \(\operatorname{rank}A\), so the normalized map
+
+\[
+\beta_q([x])=qx/p=A[x]
+\tag{TC.37.6}
+\]
+
+is essential. This is a proved boundary between scalar reflection and
+extension-sensitive semantics.
+
+For odd \(p\), the quadratic action is
+
+\[
+L_A=A\odot1+1\odot A.
+\tag{TC.37.7}
+\]
+
+Characteristic three makes \(\operatorname{tr}L_A=3\operatorname{tr}A\)
+vanish, while full similarity still separates the nilpotent and idempotent
+actions. At two,
+
+\[
+\Gamma((\mathbb Z/4)^2)=\mathbb Z/8\oplus\mathbb Z/8\oplus\mathbb Z/4,
+\tag{TC.37.8}
+\]
+
+and the extra exponent-eight directions produce a scalar separator. This
+adds characteristic and coefficient lift to the constructor-stability
+contract.
+
+The factorization chart sees the same extension through
+
+\[
+\operatorname{Fitt}_0(M_N)=(27,9q,q^2),\qquad
+\operatorname{Fitt}_0(M_E)=(27,9q,q(q-3)),
+\tag{TC.37.9}
+\]
+
+while both reduced supports and first Fitting ideals agree. Presentation,
+factorization, connecting map, quadratic action, and topology are therefore
+five compatible but nonreflecting views.
+
+Reflective r4 makes the vertical promotion itself typed. Algebraic,
+cellular, and homotopical constructors each carry scope, preconditions,
+postconditions, losses, and an external obligation. The algebraic
+\(M_A\mapsto\Gamma(M_A)\) route and the cellular
+\(M_A\mapsto X_A\mapsto\pi_3(X_A)\) route have a discharged comparison cell.
+Search remains heuristic-only and cannot certify this square.
+
+The strongest reopening is a possible rank-\(d\), nonprime-modulus extension
+with the same block matrices and a \(4d+4\)-cell realization. It remains a
+candidate until its exactness and topological construction receive their own
+promotion campaign.

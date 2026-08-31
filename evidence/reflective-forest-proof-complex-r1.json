@@ -1,0 +1,406 @@
+{
+  "archive": {
+    "archive_digest": "a652bde62a6ec03ca6484328f3b3be85b9d46d8aa606fd54708a78e2560d9e0b",
+    "assertions": [
+      {
+        "id": "source-is-frozen",
+        "obligation": "source-match",
+        "predicate": "source-bytes-match-frozen-pin",
+        "state": "externally-discharged",
+        "subjects": [
+          "forest-source"
+        ]
+      },
+      {
+        "id": "three-routes-agree",
+        "obligation": "route-equality",
+        "predicate": "complete-rooted-typed-payloads-agree",
+        "state": "externally-discharged",
+        "subjects": [
+          "root-fg",
+          "root-gf",
+          "root-direct"
+        ]
+      },
+      {
+        "id": "action-commutes",
+        "obligation": "action-naturality",
+        "predicate": "ten-deck-action-tests-commute",
+        "state": "externally-discharged",
+        "subjects": [
+          "forest-source",
+          "canonical-root"
+        ]
+      },
+      {
+        "id": "orientation-is-controlled",
+        "obligation": "orientation-control",
+        "predicate": "orientation-is-involutive-without-path-commutation-or-nonunit-inversion",
+        "state": "externally-discharged",
+        "subjects": [
+          "canonical-root"
+        ]
+      }
+    ],
+    "certificates": [
+      {
+        "artifact": "evidence/rank-two-forest-transport-v1.json",
+        "id": "certificate-source-match",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "source-match",
+        "result_digest": "ac120c847552d9d8d01d8b9844d6a4897ffbc96e08ba3c2861abc28d13925098",
+        "success": true
+      },
+      {
+        "artifact": "evidence/rank-two-forest-transport-v1.json",
+        "id": "certificate-route-equality",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "route-equality",
+        "result_digest": "ad7364658ef08679f680562a705d2481355ba73085b6027bf3e7e7067bce60fe",
+        "success": true
+      },
+      {
+        "artifact": "evidence/rank-two-forest-transport-v1.json",
+        "id": "certificate-action-naturality",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "action-naturality",
+        "result_digest": "6dd300192798c6ea6b0d5a8a3500fc33b807fded44f0769a4e0713b39b0ec6f9",
+        "success": true
+      },
+      {
+        "artifact": "evidence/rank-two-forest-transport-v1.json",
+        "id": "certificate-orientation-control",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "orientation-control",
+        "result_digest": "57c0c6e044c215ce3ccd13d84d9191f5ef9215113a5be77f0453f8f26309d89a",
+        "success": true
+      }
+    ],
+    "comparison_cells": [
+      {
+        "id": "fg-versus-direct",
+        "left_path": [
+          "collapse-f",
+          "collapse-g-after-f",
+          "identify-fg"
+        ],
+        "obligations": [
+          "route-equality",
+          "action-naturality"
+        ],
+        "right_path": [
+          "collapse-direct",
+          "identify-direct"
+        ],
+        "state": "externally-discharged"
+      },
+      {
+        "id": "gf-versus-direct",
+        "left_path": [
+          "collapse-g",
+          "collapse-f-after-g",
+          "identify-gf"
+        ],
+        "obligations": [
+          "route-equality",
+          "action-naturality"
+        ],
+        "right_path": [
+          "collapse-direct",
+          "identify-direct"
+        ],
+        "state": "externally-discharged"
+      }
+    ],
+    "controls": [
+      {
+        "expected": "reject",
+        "id": "no-self-certificate",
+        "kind": "self-certification-forbidden"
+      },
+      {
+        "expected": "reject",
+        "id": "no-path-commutation",
+        "kind": "path-letter-commutation"
+      },
+      {
+        "expected": "reject",
+        "id": "no-nonunit-inversion",
+        "kind": "directed-nonunit-inversion"
+      }
+    ],
+    "derivations": [
+      {
+        "id": "collapse-f",
+        "obligations": [
+          "source-match"
+        ],
+        "rule": "contract-invertible-f",
+        "source": "forest-source",
+        "target": "after-f"
+      },
+      {
+        "id": "collapse-g-after-f",
+        "obligations": [
+          "route-equality",
+          "action-naturality"
+        ],
+        "rule": "contract-invertible-g",
+        "source": "after-f",
+        "target": "root-fg"
+      },
+      {
+        "id": "identify-fg",
+        "obligations": [
+          "route-equality"
+        ],
+        "rule": "externally-certified-payload-identification",
+        "source": "root-fg",
+        "target": "canonical-root"
+      },
+      {
+        "id": "collapse-g",
+        "obligations": [
+          "source-match"
+        ],
+        "rule": "contract-invertible-g",
+        "source": "forest-source",
+        "target": "after-g"
+      },
+      {
+        "id": "collapse-f-after-g",
+        "obligations": [
+          "route-equality",
+          "action-naturality"
+        ],
+        "rule": "contract-invertible-f",
+        "source": "after-g",
+        "target": "root-gf"
+      },
+      {
+        "id": "identify-gf",
+        "obligations": [
+          "route-equality"
+        ],
+        "rule": "externally-certified-payload-identification",
+        "source": "root-gf",
+        "target": "canonical-root"
+      },
+      {
+        "id": "collapse-direct",
+        "obligations": [
+          "route-equality",
+          "action-naturality"
+        ],
+        "rule": "contract-invertible-forest",
+        "source": "forest-source",
+        "target": "root-direct"
+      },
+      {
+        "id": "identify-direct",
+        "obligations": [
+          "route-equality"
+        ],
+        "rule": "externally-certified-payload-identification",
+        "source": "root-direct",
+        "target": "canonical-root"
+      }
+    ],
+    "format_version": "Coh_poly/reflective-proof-complex/r1",
+    "identifier": "Coh_poly/work554-reflective-forest-proof-archive/r1",
+    "obligations": [
+      {
+        "checker_opcode": "source-digest-match",
+        "expected_digest": "ac120c847552d9d8d01d8b9844d6a4897ffbc96e08ba3c2861abc28d13925098",
+        "id": "source-match",
+        "state": "externally-discharged",
+        "subjects": [
+          "forest-source"
+        ]
+      },
+      {
+        "checker_opcode": "path-payload-equality",
+        "expected_digest": "ad7364658ef08679f680562a705d2481355ba73085b6027bf3e7e7067bce60fe",
+        "id": "route-equality",
+        "state": "externally-discharged",
+        "subjects": [
+          "root-fg",
+          "root-gf",
+          "root-direct",
+          "canonical-root"
+        ]
+      },
+      {
+        "checker_opcode": "exact-json-equality",
+        "expected_digest": "6dd300192798c6ea6b0d5a8a3500fc33b807fded44f0769a4e0713b39b0ec6f9",
+        "id": "action-naturality",
+        "state": "externally-discharged",
+        "subjects": [
+          "forest-source",
+          "canonical-root"
+        ]
+      },
+      {
+        "checker_opcode": "exact-json-equality",
+        "expected_digest": "57c0c6e044c215ce3ccd13d84d9191f5ef9215113a5be77f0453f8f26309d89a",
+        "id": "orientation-control",
+        "state": "externally-discharged",
+        "subjects": [
+          "canonical-root"
+        ]
+      }
+    ],
+    "observers": [
+      {
+        "forgets": [
+          "carrier-paths",
+          "whiskers",
+          "route-history"
+        ],
+        "id": "coefficient-core-observer",
+        "reflects": false,
+        "retains": [
+          "ordered-basis",
+          "matrix",
+          "syzygy",
+          "actual-four-cell"
+        ],
+        "source": "canonical-root",
+        "target": "coefficient-shadow"
+      },
+      {
+        "forgets": [
+          "all-coefficients",
+          "all-attaching-words",
+          "all-action-data"
+        ],
+        "id": "route-count-observer",
+        "reflects": false,
+        "retains": [
+          "vertex-count-sequence"
+        ],
+        "source": "forest-source",
+        "target": "route-count-shadow"
+      }
+    ],
+    "source_pins": [
+      [
+        "work-552.md",
+        "f73574079cb2ece0c798d60483ff0f8ee6013cc54abe6e9f4825866a1585ddcb"
+      ],
+      [
+        "apoly/reflective_typed_complex_charter.py",
+        "ccf02ede9ca78ca67534e017271b3d0516a974d72051b47b4f512ae190e8f897"
+      ]
+    ],
+    "subjects": [
+      {
+        "id": "forest-source",
+        "kind": "typed-resolution-state",
+        "layer": "object",
+        "payload_digest": "7795a9f5bd680f13b0abc8d7b45a7acdf4cd4968b8499f8b41c45309674d6326",
+        "source_refs": [
+          "evidence/rank-two-forest-transport-v1.json#source"
+        ]
+      },
+      {
+        "id": "after-f",
+        "kind": "partial-forest-contraction",
+        "layer": "object",
+        "payload_digest": "73ec277dec59278b9ccbb12cfc3a864147807d0be26f1b88a80b7bcd8a399ea7",
+        "source_refs": [
+          "evidence/rank-two-forest-transport-v1.json#after_f"
+        ]
+      },
+      {
+        "id": "after-g",
+        "kind": "partial-forest-contraction",
+        "layer": "object",
+        "payload_digest": "4d1406224d9c07532fe4ed5ddcc10c228c59bad7c414b690f174cc6eff7a6a2c",
+        "source_refs": [
+          "evidence/rank-two-forest-transport-v1.json#after_g"
+        ]
+      },
+      {
+        "id": "root-fg",
+        "kind": "rooted-resolution-state",
+        "layer": "object",
+        "payload_digest": "0f34ad00d54471168daf34c8f32d1b2b4ce1d05150796286f5400ad1c0741c7b",
+        "source_refs": [
+          "evidence/rank-two-forest-transport-v1.json#fg"
+        ]
+      },
+      {
+        "id": "root-gf",
+        "kind": "rooted-resolution-state",
+        "layer": "object",
+        "payload_digest": "0f34ad00d54471168daf34c8f32d1b2b4ce1d05150796286f5400ad1c0741c7b",
+        "source_refs": [
+          "evidence/rank-two-forest-transport-v1.json#gf"
+        ]
+      },
+      {
+        "id": "root-direct",
+        "kind": "rooted-resolution-state",
+        "layer": "object",
+        "payload_digest": "0f34ad00d54471168daf34c8f32d1b2b4ce1d05150796286f5400ad1c0741c7b",
+        "source_refs": [
+          "evidence/rank-two-forest-transport-v1.json#direct"
+        ]
+      },
+      {
+        "id": "canonical-root",
+        "kind": "comparison-target",
+        "layer": "meta",
+        "payload_digest": "0f34ad00d54471168daf34c8f32d1b2b4ce1d05150796286f5400ad1c0741c7b",
+        "source_refs": [
+          "evidence/rank-two-forest-transport-v1.json#typed_coefficient_core"
+        ]
+      },
+      {
+        "id": "coefficient-shadow",
+        "kind": "ordered-laurent-resolution-core",
+        "layer": "observer-output",
+        "payload_digest": "0f34ad00d54471168daf34c8f32d1b2b4ce1d05150796286f5400ad1c0741c7b",
+        "source_refs": [
+          "evidence/rank-two-forest-transport-v1.json#typed_coefficient_core"
+        ]
+      },
+      {
+        "id": "route-count-shadow",
+        "kind": "route-count-profile",
+        "layer": "observer-output",
+        "payload_digest": "46d408b279ddf8061748a64e25906fc6d2896e5805936a3c4f4d4256d48be076",
+        "source_refs": [
+          "evidence/rank-two-forest-transport-v1.json#vertex_routes"
+        ]
+      }
+    ]
+  },
+  "evidence_digest": "19c05f897af294df231d1ae9a6677cd4fb75356f7bb30c9894e5321f411e5410",
+  "external_results": {
+    "action-naturality": {
+      "all_route_components": true,
+      "tests": 10
+    },
+    "orientation-control": {
+      "nonunit_inversions": 0,
+      "path_letters_commuted": false,
+      "twice_exact": true
+    },
+    "route-equality": {
+      "coefficient_core_equal": true,
+      "reduction_used": false,
+      "root_cores_equal": true,
+      "root_payload_digests": [
+        "0f34ad00d54471168daf34c8f32d1b2b4ce1d05150796286f5400ad1c0741c7b",
+        "0f34ad00d54471168daf34c8f32d1b2b4ce1d05150796286f5400ad1c0741c7b",
+        "0f34ad00d54471168daf34c8f32d1b2b4ce1d05150796286f5400ad1c0741c7b"
+      ]
+    },
+    "source-match": {
+      "semantic_digest": "320a5cdbdbbc617d71fd0a7683496e571a36c59f1d8bebc1e55bd3362bf01ca7",
+      "sha256": "55c614b4bd223ce8594867d15755c281e3aab3e62cd9be671caf814df49a4c51"
+    }
+  }
+}

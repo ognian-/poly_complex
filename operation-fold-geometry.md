@@ -3001,3 +3001,82 @@ single polynomial.  The coefficient syzygies among its columns become the
 next higher operation identities.  This is the preferred continuation:
 transport a matrix-valued identity resolution through arbitrary forest
 contraction orders and test a 4-cell on its first nonzero syzygy.
+
+---
+
+## 37. Post–Work-551 folds as semilinear resolution morphisms
+
+The matrix-valued continuation is now complete on the first rank-two
+carrier.  Let
+
+\[
+S_1=A-B,\qquad S_2=B-C,
+\qquad R=\mathbb Z[z,z^{-1}].
+\tag{OFG.37.1}
+\]
+
+The fold does not merely transport these generators.  It transports an
+entire typed fragment
+
+\[
+C_4\xrightarrow{d_4}C_3\xrightarrow{P}
+R S_1\oplus R S_2
+\tag{OFG.37.2}
+\]
+
+including basis order, Laurent coefficients, a named coefficient syzygy,
+and the actual (4)-cell which realizes it.
+
+For the frozen forest, all three legal routes
+
+\[
+f\text{ then }g,\qquad g\text{ then }f,\qquad\{f,g\}\text{ directly}
+\tag{OFG.37.3}
+\]
+
+agree before reduction on this full data.  The residual sections
+
+\[
+g^{-1}f^{-1}h,\quad g^{-1}h,\quad f^{-1}h,\quad h
+\tag{OFG.37.4}
+\]
+
+make deck-action transport explicit.  Reversal acts semilinearly on every
+matrix and syzygy entry by (z\mapsto z^{-1}); no path letters or
+coefficient factors are commuted.
+
+The principal matrix retains divisor geometry:
+
+\[
+P_p=p\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix},
+\qquad\operatorname{Supp}(\operatorname{coker}P_p)=V(p).
+\tag{OFG.37.5}
+\]
+
+The mixed matrix reveals a genuinely new fold invariant:
+
+\[
+H=\begin{pmatrix}2&z-1&0\\0&2&z-1\end{pmatrix},
+\qquad\operatorname{Supp}(\operatorname{coker}H)=V(2,z-1).
+\tag{OFG.37.6}
+\]
+
+Thus operation-fold geometry now carries determinantal support, not only a
+scalar attachment ideal.  Under an action (z\mapsto T), the same matrix
+becomes a coupled filter (H(T)); its exceptional locus is the intersection
+of arithmetic characteristic (2) and deck eigenvalue (1).
+
+Resolving the linear syzygy with a (4)-cell exposes the next geometric
+layer rather than terminating it:
+
+\[
+H_4=H_3=0
+\quad\Longrightarrow\quad
+\pi_3\cong\Gamma(\pi_2).
+\tag{OFG.37.7}
+\]
+
+The preferred successor is therefore a quadratic fold problem: compute
+(Gamma(\operatorname{coker}H)), realize its Whitehead products, and test
+their semilinear transport through larger finite forests.  The disconnected
+control should be developed componentwise in an additive v5 format.

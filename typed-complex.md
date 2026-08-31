@@ -3013,3 +3013,87 @@ The common typed-complex datum can consequently be written schematically as
 No component is inferred from another.  Infinite completion, analytic branch
 transport, IEEE error semantics, and continuum measures remain additional
 adapters.
+
+---
+
+## 29. Post–Work-488 incidence and twisted choice descent
+
+The Work2 port is no longer conditional on aggregate counts.  Its immutable
+degree-one archive supplies an actual typed carrier with
+
+\[
+900\text{ presentation objects},\qquad
+436\text{ compatible-choice arrows},\qquad
+72\text{ disjoint-history arrows}.
+\tag{TC.29.1}
+\]
+
+Its incidence is a family-preserving height-one star forest with 392
+components.  The two arrow types induce the literal nested quotient
+
+\[
+900\xrightarrow{\text{choice}}464
+\xrightarrow{\text{history}}392.
+\tag{TC.29.2}
+\]
+
+This strengthens the typed-complex architecture in two ways.  First,
+presentation comparison and history motion are now distinct edge types on
+one observed carrier, rather than merely two proposed layers.  Second, a
+coefficient decoration can transform covariantly along those same edges
+without being constant on their endpoints.
+
+For units \(g_e\) on oriented edges, a transported section satisfies
+
+\[
+w_{t(e)}=g_e w_{s(e)}.
+\tag{TC.29.3}
+\]
+
+A spanning-tree frame kills all tree transports.  Chords retain precisely
+the fundamental-cycle holonomies, and a connected component's permissible
+root values are the fixed elements of its holonomy action.  The ordinary
+stable-choice rule is the special case \(g_e=1\).
+
+Raw Work2 multiplicity realizes this extension exactly:
+
+\[
+g_e=\frac{m(t(e))}{m(s(e))}
+\in\mathbb Q_{>0}^{\times}.
+\tag{TC.29.4}
+\]
+
+It has zero twisted defect on all 508 edges although it has nonzero ordinary
+defect on all of them.  The root-normalized frame \(m(v)/m(c)\) gauges the
+transport to identity and factors through both stages of (TC.29.2).  This
+transported release is not measure pushforward: the two agree only on the
+180 singleton components.
+
+Higher dimension now has a sharper conditional interpretation.  A supplied
+2-cell with attaching word \(r\) imposes
+
+\[
+\operatorname{Hol}(r)=1,
+\tag{TC.29.5}
+\]
+
+so flat transport factors through the cellular fundamental group.  It need
+not become trivial: the sign local system on \(\mathbb{RP}^2\) is flat and
+nontrivial even though the ordinary complex is reduced-rationally acyclic.
+Accordingly,
+
+~~~text
+0-cells  carry local objects or values;
+1-cells  carry comparisons and invertible transport;
+2-cells  impose attaching-word relations;
+3-cells  witness coherence among admitted relations.
+~~~
+
+This is evidence for object-per-dimension as a relation-degree principle,
+not a claim that dimension fixes semantic type.  EML deck shifts, ETP proof
+automorphisms, factor gauges and root permutations, additive actions, and
+Work2 ratios remain distinct transport adapters.
+
+The actual archive has no 2-cell attaching-map field.  Its connector schema
+labels decorate 1-cells and cannot be promoted to fillers.  A future higher
+carrier must supply that incidence explicitly.

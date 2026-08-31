@@ -2569,3 +2569,86 @@ The operation-fold toolkit therefore gains a persistent intermediate layer:
 
 Twisted choice transport, infinite completion, analytic branches, floating
 error, and hardware cost remain separate next adapters.
+
+---
+
+## 32. Post–Work-488 twisted nested release
+
+The previously abstract release tower now has a large exact instance:
+
+~~~text
+900 Work2 presentations
+       | compatible-choice fold
+       v
+464 universal-history ports
+       | disjoint-history fold
+       v
+392 component roots.
+~~~
+
+Both stages are explicit componentwise integral contractions, and their
+composite is the full component projection.  The compatible-choice kernel
+and the disjoint-history kernel therefore form two observed summands rather
+than one undifferentiated redundancy class.
+
+The intermediate 464-port fold retains a universal word object
+
+\[
+392\,1+\sum_{e\in E_{\mathrm{disjoint}}}e.
+\tag{OFG.32.1}
+\]
+
+Consequently choice contraction does not erase history.  Coefficient
+observers still occur after the universal port layer.
+
+The new coefficient geometry replaces literal constancy by parallelism.
+For unit edge transport \(g_e\), release is governed by
+
+\[
+w_t=g_ew_s.
+\tag{OFG.32.2}
+\]
+
+A spanning-tree gauge turns every tree edge into identity and exposes cycle
+holonomy on the remaining chords.  Parallel releases on one component are
+the holonomy-fixed root values; a disconnected carrier has one independent
+root per component.  Two-cells can remove chord obstructions only through
+their supplied attaching-word relations.
+
+On the actual Work2 forest,
+
+\[
+g_e=m(t)/m(s),\qquad b_v=m(v)/m(c)
+\tag{OFG.32.3}
+\]
+
+gives an exact positive-rational local system and a center-normalized gauge.
+The frame and its additive potential factor through both stages of the fold.
+This yields three simultaneous releases from one incidence carrier:
+
+~~~text
+universal history release  retains 72 distinct edge words;
+measure pushforward        sums all 182604 raw occurrences;
+transported release        retains 392 covariantly normalized roots.
+~~~
+
+None replaces the others.  Measure and transported release differ on every
+one of the 212 nontrivial components, while generation, family, ratio, and
+schema shadows do not reflect universal history.
+
+The fold geometry therefore gains a precise obstruction theory:
+
+\[
+\boxed{
+\text{tree contraction}
++\text{ cycle holonomy}
++\text{ higher attaching relations}
+}
+\tag{OFG.32.4}
+\]
+
+Action coboundaries, EML branch transport, ETP proof holonomy, and
+factorization gauge can enter this pattern through typed adapters.  The
+frozen Work2 archive remains its complete degree-one base case; higher
+fillers, infinite completion, analytic continuation, and continuum path
+integration still require their own evidence.

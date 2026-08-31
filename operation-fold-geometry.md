@@ -2913,3 +2913,91 @@ preferred successor is a redundant-relator carrier whose identity among
 relations survives the Peiffer quotient.  Its transport would test whether
 the fold acts functorially on an actual identity module, and attaching its
 3-cell would measure the first genuine change of algebraic 2-type.
+
+---
+
+## 36. Post–Work-537 folds on identity modules and polynomial fillers
+
+The redundant-relator probe upgrades the rooted fold from structural
+Peiffer transport to a nonzero acted identity module.  Before collapse,
+
+\[
+\partial A=fgxg^{-1}f^{-1},
+\qquad
+\partial B=gxg^{-1},
+\qquad
+\Sigma=A({}^{f}B)^{-1}.
+\tag{OFG.36.1}
+\]
+
+After collapsing the forest `(f,g)`, the alternate route becomes
+
+\[
+z=[g^{-1}f^{-1}h]_r
+\tag{OFG.36.2}
+\]
+
+and the identity module is
+
+\[
+\pi_2=\mathbb Z[z,z^{-1}]\Sigma.
+\tag{OFG.36.3}
+\]
+
+Fold transport commutes with both the identity and its deck orbit:
+
+\[
+q_gq_f(z^k\Sigma)=q_{fg}(z^k\Sigma).
+\tag{OFG.36.4}
+\]
+
+Changing the root conjugates the section, while reversing the residual edge
+acts semilinearly by `z->z^-1`.  Thus the fold is a presentation morphism on
+a module, not merely a map on a set of relation words.
+
+Attaching a cell along `p(z) Sigma` gives
+
+\[
+\pi_2'=\mathbb Z[z,z^{-1}]/(p).
+\tag{OFG.36.5}
+\]
+
+For a flat coefficient action `T`, this becomes the local operator `p(T)`.
+Consequently factorization of a fold-equivariant attachment controls which
+operation modes survive:
+
+\[
+H_3=\ker p(T),
+\qquad H_2=\operatorname{coker}p(T).
+\tag{OFG.36.6}
+\]
+
+This adds a sixth axis to operation-fold geometry:
+
+\[
+\boxed{
+\text{presentation}
++\text{ incidence}
++\text{ coherence}
++\text{ action}
++\text{ observer}
++\text{ higher attachment ideal}.}
+\tag{OFG.36.7}
+\]
+
+The new axis is not reducible to metric or action data.  Unit multiples of
+`p` define the same identity-module quotient but remain different typed cell
+representatives; ordinary augmentation can identify attachments whose
+Laurent modules differ; root sets can forget repeated-factor depth.
+
+A constructive attack also shows that reversing the order in which `f` and
+`g` are contracted preserves the bare typed quotient.  This suggests an
+order-independent theorem for contractions of one acyclic forest, provided
+the order of arrows inside each path and coefficient product is never
+commuted.
+
+With several fillers, the fold acts on a presentation matrix rather than a
+single polynomial.  The coefficient syzygies among its columns become the
+next higher operation identities.  This is the preferred continuation:
+transport a matrix-valued identity resolution through arbitrary forest
+contraction orders and test a 4-cell on its first nonzero syzygy.

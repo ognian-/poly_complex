@@ -3379,3 +3379,92 @@ redundant presentation with two relators having the same boundary supplies
 the smallest candidate.  Transporting that class through a nested forest and
 measuring the effect of attaching its 3-cell would move the typed complex
 from structural crossed-module laws toward a computed algebraic 2-type.
+
+---
+
+## 33. Post–Work-537 identity modules and polynomial higher attachment
+
+The proposed identity-module extension is now realized on the rooted
+presentation
+
+\[
+\langle x,z\mid A:x,\ B:x\rangle.
+\tag{TC.33.1}
+\]
+
+The spherical candidate
+
+\[
+\Sigma=AB^{-1}
+\tag{TC.33.2}
+\]
+
+has empty based edge boundary but remains nonzero after imposing Peiffer
+laws.  The free crossed-module kernel is
+
+\[
+\pi_2=\mathbb Z[z,z^{-1}]\Sigma.
+\tag{TC.33.3}
+\]
+
+This forces a new attachment-state distinction.  A candidate is part of the
+2-skeleton's relation data; it does not imply the existence of a 3-cell.  A
+structural Peiffer law is already imposed by crossed-module semantics.  An
+actual filler is a new topological cell and quotients `pi2`.  Thus
+
+~~~text
+candidate      nonzero possible higher identity;
+Peiffer law    universal action coherence;
+filler         explicit higher quotient instruction.
+~~~
+
+The v3 carrier records these separately.  In particular, the open complex
+is homotopy equivalent to `S1 wedge S2`, whereas attaching the unit
+`Sigma` cell leaves `S1`.
+
+A Laurent polynomial can decorate the filler:
+
+\[
+C_p:\quad \partial C_p=p(z)\Sigma.
+\tag{TC.33.4}
+\]
+
+Its computed 2-type is
+
+\[
+\boxed{
+(\pi_1,\pi_2,k)
+=(\mathbb Z,\mathbb Z[z,z^{-1}]/(p),0).}
+\tag{TC.33.5}
+\]
+
+For a flat action `z->T`, the same attachment specializes to
+
+\[
+H_3=\ker p(T),
+\qquad
+H_2=\operatorname{coker}p(T).
+\tag{TC.33.6}
+\]
+
+This supplies a precise bridge among typed topology, factorization, and
+action semantics.  Factors of `p` determine the support of the residual
+identity module; repeated factors detect generalized action depth.  The
+bridge is adapter-level: ETP proof ambiguity, EML/action resonance, root
+support, and integral `pi2` remain different coefficient objects.
+
+Object-per-dimension now has a stronger reading:
+
+~~~text
+dimension 0   local objects and coefficient frames;
+dimension 1   paths, presentation transport and deck action;
+dimension 2   equation generators and identities among their boundaries;
+dimension 3   actual quotients of identity-module classes;
+dimension 4   prospective syzygies among several 3-cell fillers.
+~~~
+
+The last line is no longer speculative in form.  Two fillers with
+coefficients `(1,z)` have the exact syzygy `(-z,1)`.  The next typed-complex
+probe should replace one principal polynomial by a presentation matrix,
+compute its cokernel and syzygy module, and test an actual 4-cell resolving a
+surviving degree-three class.

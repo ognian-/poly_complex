@@ -3150,3 +3150,81 @@ the latter records relations among relations.  Their interaction, especially
 after applying the Whitehead quadratic functor, is the preferred next fold
 problem.  A bounded higher-jet tower should precede any claim that the
 first-order observer reflects the completed operation geometry.
+
+---
+
+## 39. Post–Work-579 formal fold towers and quadratic visibility
+
+The bounded tower has now been computed.  If residual fold holonomy acts by
+\(T\) and \(q=T-I\), a cyclic block of nilpotence length \(m\) has profile
+
+\[
+j_m(k)=\dim\operatorname{coker}(T-I)^k
+=\dim\ker(T-I)^k
+=\min(m,k).
+\tag{OFG.39.1}
+\]
+
+For a direct sum, these profiles add.  Their first differences count Jordan
+blocks surviving to each depth, so the complete prime-labelled profile
+reconstructs every finite direct sum of the elementary blocks
+\(R/(p,(z-1)^m)\).  Fold geometry has therefore gained a generalized
+fixed-cycle filtration, not merely the fixed quotient at \(z=1\).
+
+The discovered modules place partitions \((4,2)\) and \((3,3)\) at opposite
+prime colours.  Their fold profiles agree through order one and after every
+prime-forgetting aggregation, but separate at order two.  More generally,
+
+\[
+(d+2,d)\quad\text{and}\quad(d+1,d+1)
+\tag{OFG.39.2}
+\]
+
+agree through \(q^d\) and separate at \(q^{d+1}\).  No finite formal horizon
+therefore reflects unbounded fold nilpotence, even though a bounded block
+category has an exact finite classifier.
+
+The Whitehead quadratic constructor acts nontrivially on visibility depth.
+For the selected pair, source separation occurs at order two; full
+two-primary \(\Gamma\) moves it to order one and odd-primary \(\Gamma\) to
+order zero.  Reduction of the two-primary result modulo two erases the
+distinction entirely, showing that the exponent-four/Bockstein lift is part
+of the fold invariant.
+
+This produces an eighth axis for operation-fold geometry:
+
+\[
+\boxed{
+\text{presentation}+
+\text{incidence}+
+\text{coherence}+
+\text{action}+
+\text{observer}+
+\text{attachment ideal}+
+\text{formal order}+
+\text{constructor depth transport}.}
+\tag{OFG.39.3}
+\]
+
+The last axis is characteristic-sensitive.  A smaller partition pair has
+coincident odd-primary quadratic profiles in characteristic three but
+separates in characteristic five.  Quadratic transport is thus a relation
+among fold, coefficient field, and observer—not a universal monotone
+amplifier.
+
+Orientation remains exact at every formal order because
+
+\[
+z^{-1}-1=-z^{-1}(z-1)
+\tag{OFG.39.4}
+\]
+
+and the prefactor is a Laurent unit.  Reflective r3 records this as a
+proof-carrying stability claim.  It does not infer that the same observer is
+stable under \(\Gamma\).
+
+The preferred fold successor has two coupled lanes: retain both \(p\)-adic
+and \(q\)-adic thickness in blocks \(R/(p^a,q^m)\), and construct an actual
+cellular realization before interpreting the deck-equivariant quadratic
+module as \(\pi_3\).  Transition-sensitive nonsplit modules should be sought
+in parallel so that pro-map data can become essential rather than redundant.

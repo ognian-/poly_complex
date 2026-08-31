@@ -3616,3 +3616,95 @@ topological dimension.  It also exposes the next frontier: higher
 \(q\)-adic jets can separate objects whose first jets agree, while
 \(\Gamma(\pi_2)\) tests how this formal thickness enters the quadratic
 homotopy layer.
+
+---
+
+## 36. Post–Work-579 higher-jet sieves and constructor-relative depth
+
+The formal coefficient axis is now an exact tower rather than a first-order
+placeholder.  For
+
+\[
+D_{p,n}=\mathbb F_p[q]/(q^{n+1}),\qquad
+B_{p,m}=R/(p,q^m),
+\tag{TC.36.1}
+\]
+
+derived base change of the Koszul resolution has dimensions
+
+\[
+(H_0,H_1,H_2)=(t,2t,t),\qquad t=\min(m,n+1),
+\tag{TC.36.2}
+\]
+
+in matching characteristic and is contractible otherwise.  Adjacent maps are
+also retained, so coefficient depth and derived degree are distinct from the
+topological 2/3/4-cell hierarchy.
+
+For a prime-primary block partition \(\lambda\), the complete profile
+
+\[
+j_\lambda(k)=\dim V_\lambda/q^kV_\lambda
+=\sum_i\min(\lambda_i,k)
+\tag{TC.36.3}
+\]
+
+reconstructs the partition by first differences.  This is the first positive
+observer-reflection theorem in the typed complex: on the declared category of
+finite direct sums of \(R/(p,q^m)\), fixed prime labels and a block-length
+bound make a finite jet tower complete.  No fixed depth is complete when the
+bound is removed.
+
+The unseeded pair
+
+\[
+\begin{aligned}
+M&=(4,2)_{p=2}\oplus(3,3)_{p=3},\\
+N&=(3,3)_{p=2}\oplus(4,2)_{p=3}
+\end{aligned}
+\tag{TC.36.4}
+\]
+
+agrees through jet order one and under every prime-forgetting aggregate, but
+separates reciprocally at order two.  It is therefore a literal lifting
+obstruction between comparison cells typed by different observers.
+
+Applying Whitehead's quadratic functor changes the first visible depth.  The
+full two-primary layer separates at order one, the odd-primary layer at order
+zero, and the complete mod-two shadow does not separate the pair.  Thus an
+observer equality is not automatically stable under a constructor:
+
+\[
+J_{\leq1}(M)=J_{\leq1}(N)
+\quad\centernot\Longrightarrow\quad
+J_{\leq1}(\Gamma M)=J_{\leq1}(\Gamma N).
+\tag{TC.36.5}
+\]
+
+Reflective r3 consequently makes positive reflection and `stable_under`
+proof-carrying.  The block-profile observer reflects only on its named block
+category; orientation reversal is proved stable because
+
+\[
+z^{-1}-1=-z^{-1}(z-1)
+\tag{TC.36.6}
+\]
+
+multiplies \(q\) by a unit.  Stability under \(\Gamma\) is explicitly false
+for the coarse truncation.
+
+The new object-per-dimension coordinate system is therefore
+
+~~~text
+topological degree     generator / filler / relation among fillers
+coefficient depth      value / tangent / higher formal neighborhood
+derived degree         tensor / Tor_1 / Tor_2
+constructor layer      source / quadratic image / reduced shadow
+~~~
+
+These axes reveal interactions without identifying their objects.  The next
+local extension should bifilter coefficient thickness by \((p,q)\)-depth;
+\(R/(2,q)\) and \(R/(4,q)\) already prove that the complete mod-two
+\(q\)-profile alone cannot classify the enlarged category.  A topological
+\(\pi_3\) statement remains conditional until an actual CW realization with
+the required \(H_4,H_3\) vanishing is built.

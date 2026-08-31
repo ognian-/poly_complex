@@ -3278,3 +3278,104 @@ interchange, while a crossed-module or Peiffer witness should test whether
 the literal shell theorem extends to a genuine algebraic 2-type.  Fold
 cycles, nonunits, metrics, and analytic limits remain separately typed
 reopening lanes.
+
+---
+
+## 32. Post–Work-524 nested relative and Peiffer coherence
+
+The two probes proposed after Work 512 now coexist in one additive v2
+carrier.  Its relation tower is based on
+
+\[
+u\xrightarrow{f}m\xrightarrow{g}r
+\tag{TC.32.1}
+\]
+
+with adjacent transport relations
+
+\[
+R=fbf^{-1}a^{-1},
+\qquad
+S=gxg^{-1}b^{-1},
+\tag{TC.32.2}
+\]
+
+and their direct composite
+
+\[
+D=fgxg^{-1}f^{-1}a^{-1}.
+\tag{TC.32.3}
+\]
+
+Three literal 3-cells record the two adjacent relation comparisons and their
+interchange.  A fourth records the Peiffer law
+
+\[
+\langle R,{}^fS\rangle
+=R({}^fS)R^{-1}({}^{\partial R}({}^fS))^{-1}.
+\tag{TC.32.4}
+\]
+
+This produces the first observed split inside one relation degree:
+
+~~~text
+3-literal   supplied dependency whose expanded based edge word cancels;
+3-Peiffer   structural action law whose face-token word does not cancel.
+~~~
+
+The Peiffer word becomes trivial only after the defining crossed-module
+rewrite.  Its ordinary column is zero.  A naïve face commutator has the same
+zero column but a nontrivial based edge boundary.  Hence the new typed rule is
+strict:
+
+\[
+\boxed{
+\text{dimension records relation degree;
+decoration records relation species}.}
+\tag{TC.32.5}
+\]
+
+Nested collapse composes on the entire tower:
+
+\[
+q_gq_f=q_{fg}
+\tag{TC.32.6}
+\]
+
+on paths, based relators, literal shells and Peiffer tokens.  The last claim
+uses preservation of both boundary and base-group action, and therefore
+lives above ordinary incidence.
+
+The three literal columns span the complete ordinary relation kernel.  Their
+sum is the derived direct shell `A+D-X`; the Peiffer column is zero.  Thus the
+ordinary shadow distinguishes existence of the fourth 3-cell but forgets its
+relator pair and action.
+
+For a flat local system with tree transports \(F,G\), typed composition is
+
+\[
+C_{direct}=C_{ab}+C_{bx}\circ F+C_{composite},
+\tag{TC.32.7}
+\]
+
+with direct coefficient \(-GF\).  A wrong \(-FG\) can break the chain law.
+More subtly, omitting \(F\) can leave a different valid cycle, proving that
+chain closure does not reconstruct the domain fiber of a higher map.
+
+The resulting common structure has six retained layers:
+
+~~~text
+objects       local frames, states and coefficient fibers;
+arrows        oriented transport and presentation change;
+faces         based equations on composite transport;
+3-literal     supplied dependencies among equations;
+3-Peiffer     nonabelian action coherence among equation generators;
+observers     proof, deck, unit, valuation, root and chain shadows.
+~~~
+
+The next high-value extension is not another universal coherence law.  It is
+a genuine identity-module class which survives the Peiffer quotient.  A
+redundant presentation with two relators having the same boundary supplies
+the smallest candidate.  Transporting that class through a nested forest and
+measuring the effect of attaching its 3-cell would move the typed complex
+from structural crossed-module laws toward a computed algebraic 2-type.

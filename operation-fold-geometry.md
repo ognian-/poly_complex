@@ -2825,3 +2825,91 @@ crossed-module or Peiffer identity can test nonliteral relation coherence.
 Cycles should be split into maximal forest plus residual holonomy, while
 nonunits should enter through spans or directed relations rather than an
 invalid inverse gauge.
+
+---
+
+## 35. Post–Work-524 nested action-preserving fold geometry
+
+Operation-fold geometry now composes through two relation-crossing forest
+edges
+
+\[
+u\xrightarrow{f}m\xrightarrow{g}r.
+\tag{OFG.35.1}
+\]
+
+The rooted presentation functor satisfies
+
+\[
+q_gq_f=q_{fg}
+\tag{OFG.35.2}
+\]
+
+not only on operation paths and face equations, but on two distinct forms of
+higher relation data:
+
+1. literal ordered whiskered dependencies; and
+2. Peiffer action laws in the free pre-crossed module.
+
+For the second form, fold transport must preserve
+
+\[
+q(\partial P)=\partial q(P),
+\qquad
+q({}^{h}Q)={}^{q(h)}q(Q).
+\tag{OFG.35.3}
+\]
+
+This is the algebraic essence of action-preserving fold geometry.  A fold is
+no longer merely a contraction of an incidence graph; it is a rooted
+presentation morphism acting on a relation tower.
+
+The adjacent relations `R,S` and their direct composite `D` obey a literal
+interchange.  Their special contractions compose by
+
+\[
+h_{fg}=h_f+i_fh_gq_f.
+\tag{OFG.35.4}
+\]
+
+For flat unit coefficients the corresponding higher map composes by
+
+\[
+C_{direct}=C_{ab}+C_{bx}\circ F+C_{composite},
+\tag{OFG.35.5}
+\]
+
+and the direct transport block is \(-GF\).  The ordering is physical
+presentation geometry: \(-FG\) fails for a noncommuting panel even though the
+uncoefficiented forest quotient is unchanged.
+
+This exposes a new separation:
+
+~~~text
+incidence interchange    two forest collapses have the same rooted core;
+coefficient interchange  path action must retain the ordered product GF;
+typed-map interchange    the middle cell input must be transported by F.
+~~~
+
+The third condition is not reflected by the chain law.  An untyped sum can
+remain a cycle while failing to be the composed higher map.  Operation-fold
+geometry must therefore store interfaces of higher cells, not only their
+images in homology.
+
+The fold criterion becomes:
+
+~~~text
+forest       no collapsed cycle holonomy;
+functor      product, inverse, base and whisker are preserved;
+action       boundary and base-group action commute with quotient;
+units        tree frames are invertible;
+flatness     face holonomies are identity in the local-system lane;
+typing       higher-map source and target fibers are explicit;
+coherence    literal and Peiffer species remain distinct.
+~~~
+
+Cycles, nonunits and curvature remain constructive adjacent lanes.  The
+preferred successor is a redundant-relator carrier whose identity among
+relations survives the Peiffer quotient.  Its transport would test whether
+the fold acts functorially on an actual identity module, and attaching its
+3-cell would measure the first genuine change of algebraic 2-type.

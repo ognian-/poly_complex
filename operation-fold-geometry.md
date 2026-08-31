@@ -2722,3 +2722,106 @@ paths would then test coherence at the next dimension.  Fold cycles should
 be handled separately by retaining their residual chord holonomy; nonunits
 require a partial or relational geometry rather than weakening the unit
 theorem silently.
+
+---
+
+## 34. Post–Work-512 relative relation-preserving fold geometry
+
+The first interaction frontier is now proved on a finite 3-carrier.  A
+relative fold edge `f:u->r` occurs inside both
+
+\[
+R=fxf^{-1}a^{-1}
+\tag{OFG.34.1}
+\]
+
+and the whiskered shell
+
+\[
+C=R\,A\,(fXf^{-1})^{-1}.
+\tag{OFG.34.2}
+\]
+
+Collapse does not erase those occurrences as untyped strings.  It is a path
+functor to the root groupoid:
+
+\[
+q(R)=xa^{-1},
+\qquad q(C)=RAX^{-1},
+\tag{OFG.34.3}
+\]
+
+and expanded shell pushforward commutes before free reduction.  The tree
+section conjugates each quotient relator back to its source relator.  Thus a
+fold can cross operation relations when it transports the whole based
+relation record.
+
+The ordinary quotient admits a special contraction through degree three.
+For unit local systems, tree-frame normalization extends it to right-Fox
+twisted chains with
+
+\[
+d_3=(I,-F,I,0)^{\mathsf T}.
+\tag{OFG.34.4}
+\]
+
+This yields the stronger fold criterion:
+
+~~~text
+forest      unique root paths and no collapsed cycle holonomy;
+transport   every crossed face and shell whisker is pushed functorially;
+units       tree frames are invertible;
+flatness    every attached face has identity coefficient holonomy;
+coherence   d3 retains the signed whisker transport and satisfies d2*d3=0.
+~~~
+
+Face disjointness has therefore been replaced by relative transport.  It is
+no longer a permanent boundary.
+
+The folded operation space has fundamental group
+
+\[
+\pi_1K=\mathbb Z/2*\mathbb Z,
+\tag{OFG.34.5}
+\]
+
+and coefficient moduli
+
+\[
+\operatorname{Flat}_{\Gamma}(K)/\operatorname{Gauge}
+=\{(Z,S):S^2=1\}/\Gamma.
+\tag{OFG.34.6}
+\]
+
+The raw fold transport is a presentation coordinate; `Z` and the involution
+`S` are residual operation holonomy.  Additive coefficients give
+`A x A[2]`, proof/root permutations give nonabelian `S3`, and rational units
+give `Q^x x {+1,-1}`.
+
+Operation-fold geometry consequently has five axes rather than the earlier
+three:
+
+\[
+\boxed{
+\text{presentation fold}
++\text{ relation incidence}
++\text{ relation coherence}
++\text{ coefficient transport}
++\text{ observer visibility}.}
+\tag{OFG.34.7}
+\]
+
+The axes interact but remain independently variable.  The shell changes
+relation dependencies without changing additive character space.  The fold
+unit normalizes away while remaining present in the twisted shell matrix.
+Root permutations and factor units satisfy the same carrier relations but
+form different coefficient groups.  Metric edge lengths can agree while
+transports differ, so metric/action coupling still requires an explicit
+functional rather than identification.
+
+Two successor probes are now especially sharp.  A second crossing forest
+edge and 3-cell can test fold/syzygy interchange and composition.  A
+crossed-module or Peiffer identity can test nonliteral relation coherence.
+Cycles should be split into maximal forest plus residual holonomy, while
+nonunits should enter through spans or directed relations rather than an
+invalid inverse gauge.

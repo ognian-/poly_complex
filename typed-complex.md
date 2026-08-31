@@ -3176,3 +3176,105 @@ not manufacture coherence data.  The next typed-complex frontier is a
 relative fold in which a 2-cell actually crosses a forest edge and its word
 must be transported during contraction, together with one literal 3-cell
 relating two such relation paths.
+
+---
+
+## 31. Post–Work-512 relative fold–relator coherence
+
+The face-crossing frontier now has a literal finite realization.  The typed
+carrier contains one relative edge `f:u->r`, four loops/faces arranged as
+
+\[
+A=a,\qquad X=x,\qquad R=fxf^{-1}a^{-1},\qquad T=t^2,
+\tag{TC.31.1}
+\]
+
+and one supplied shell
+
+\[
+C=R\,A\,(fXf^{-1})^{-1}.
+\tag{TC.31.2}
+\]
+
+The shell expands to a freely trivial eight-step based word.  Thus
+object-per-dimension has advanced from a conditional schema to a complete
+low-dimensional relation tower:
+
+~~~text
+0  local frames and semantic fibers,
+1  oriented comparison and transport,
+2  based equations on composite transport,
+3  ordered signed whiskered equations among equations.
+~~~
+
+Dimension still does not fix ontology.  ETP proof fibers, logarithm decks,
+formal actions, factor units, and root permutations instantiate different
+coefficient types on the same relation degrees.
+
+Collapsing `f` no longer requires face disjointness.  The quotient pushes
+
+\[
+fxf^{-1}a^{-1}\longmapsto xa^{-1}
+\tag{TC.31.3}
+\]
+
+and pushes the expanded shell before reduction to
+
+\[
+xa^{-1}ax^{-1}.
+\tag{TC.31.4}
+\]
+
+The section `a -> f^-1 a f` returns every quotient face as the tree
+conjugate of its source face.  Consequently path groupoid, based relators,
+and the literal syzygy commute with the relative forest quotient.
+
+For flat unit coefficients in the established left-column/right-Fox
+convention, the source 3-boundary is
+
+\[
+d_3=(I,-F,I,0)^{\mathsf T}.
+\tag{TC.31.5}
+\]
+
+The `-F` block proves that exact tree transport is locally meaningful even
+when it normalizes away globally.  Both `-I` and `-F^-1` can break
+`d2*d3=0`.  Face flatness and supplied coherence are therefore different
+typed conditions.
+
+The relation tower now separates five layers:
+
+~~~text
+presentation geometry  root frames and forest paths,
+relation geometry      based attaching words,
+coherence geometry     ordered whiskered syzygies,
+coefficient geometry   flat representations and twisted chains,
+observer geometry      proofs, periods, values, roots, valuations, products.
+~~~
+
+Their common theorem is functorial transport, not semantic identity.  On
+the minimal carrier,
+
+\[
+\operatorname{Flat}_{\Gamma}(K)/\operatorname{Gauge}
+\cong
+\{(Z,S):S^2=1\}/\Gamma.
+\tag{TC.31.6}
+\]
+
+For additive `A`, this becomes `A x A[2]`.  ETP and ordered roots realize a
+nonabelian `S3` panel; integer EML/action periods retain only `z`; rational
+units retain `z` and a sign; valuations and symmetric polynomials forget
+different parts.
+
+The 3-cell also sharpens degree separation.  It leaves additive `H1`
+unchanged while removing one ordinary relation-`H2` direction.  In the
+rank-three ETP module it removes three `H2` directions but does not turn the
+remaining class into a count of proof cells.
+
+The next typed-complex probes are nested relative coherence and nonliteral
+identities among relations: a second crossing fold and 3-cell should test
+interchange, while a crossed-module or Peiffer witness should test whether
+the literal shell theorem extends to a genuine algebraic 2-type.  Fold
+cycles, nonunits, metrics, and analytic limits remain separately typed
+reopening lanes.

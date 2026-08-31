@@ -3550,3 +3550,69 @@ V4 deliberately remains unchanged after a disconnected attack showed that
 it accepts an isolated object.  A future v5 should add component-indexed
 bases and componentwise contraction, rather than retroactively changing
 sealed evidence.
+
+---
+
+## 35. Post–Work-565 weak reflection and the infinitesimal observer ladder
+
+The typed complex can now represent a bounded fragment of its own proof
+architecture.  Reflective r1 separates subjects, assertions, derivation
+arrows, higher comparison cells, observers with loss contracts, proof
+obligations, and external certificates.  Additive r2 binds each result to its
+expected digest and a pinned external root.  Neither format is carrier v5,
+and neither permits a represented complex to become its own authority.
+
+The first discovery produced by this substrate is the pair
+
+\[
+H_{2,3}=\begin{pmatrix}2&q&0\\0&3&q\end{pmatrix},
+\qquad
+H_{3,2}=\begin{pmatrix}3&q&0\\0&2&q\end{pmatrix},
+\qquad q=z-1.
+\tag{TC.35.1}
+\]
+
+They have identical ordinary post-(4)-cell homology, identical dimensions at
+every residue field, and common reduced support
+\(V(2,q)\cup V(3,q)\).  Nevertheless
+
+\[
+\operatorname{Fitt}_0(\operatorname{coker}H_{2,3})=(6,2q,q^2),
+\qquad
+\operatorname{Fitt}_0(\operatorname{coker}H_{3,2})=(6,3q,q^2),
+\tag{TC.35.2}
+\]
+
+and reciprocal dual-number quotients prove the ideals incomparable.  The
+Laurent \(\pi_2\)-modules are therefore nonisomorphic.
+
+The first formal neighborhood is the separating observer.  With
+
+\[
+D_p=\mathbb F_p[\varepsilon]/(\varepsilon^2),
+\qquad z=1+\varepsilon,
+\tag{TC.35.3}
+\]
+
+the prime-indexed dimensions are \((2,1)\) and \((1,2)\).  This upgrades the
+typed-complex observer hierarchy from set-theoretic support to
+scheme-theoretic, infinitesimal support.
+
+Comparison cells are consequently observer-relative.  The pair bounds valid
+comparison cells after ordinary and residue observers, but those cells do not
+lift through the prime-indexed jet observer.  A higher cell therefore records
+coherence *through a specified view*, not unconditional equality of its
+sources.
+
+Object-per-dimension gains a second, orthogonal axis:
+
+~~~text
+cell degree 2/3/4       identity / filler / relation among fillers
+coefficient order 0/1  value / tangent, with higher formal orders open
+~~~
+
+The resulting bigrading prevents a first jet from being mistaken for a new
+topological dimension.  It also exposes the next frontier: higher
+\(q\)-adic jets can separate objects whose first jets agree, while
+\(\Gamma(\pi_2)\) tests how this formal thickness enters the quadratic
+homotopy layer.

@@ -3080,3 +3080,73 @@ The preferred successor is therefore a quadratic fold problem: compute
 (Gamma(\operatorname{coker}H)), realize its Whitehead products, and test
 their semilinear transport through larger finite forests.  The disconnected
 control should be developed componentwise in an additive v5 format.
+
+---
+
+## 38. Post–Work-565 observer-relative folds and tangent holonomy
+
+The residual fold parameter now carries a formal neighborhood.  Put
+
+\[
+q=z-1,
+\qquad
+H_{a,b}=\begin{pmatrix}a&q&0\\0&b&q\end{pmatrix}.
+\tag{OFG.38.1}
+\]
+
+For distinct primes \(r,s\), the folds represented by \(H_{r,s}\) and
+\(H_{s,r}\) have the same ordinary homology, reduced determinantal support,
+and residue-field dimension function.  Their Fitting ideals
+
+\[
+(rs,rq,q^2),
+\qquad
+(rs,sq,q^2)
+\tag{OFG.38.2}
+\]
+
+are nevertheless incomparable.  Thus the operation-fold invariant must
+retain not only which arithmetic and monodromy factors occur, but where each
+factor is incident in the relation matrix.
+
+Linearize holonomy by
+
+\[
+z=1+\varepsilon,
+\qquad \varepsilon^2=0.
+\tag{OFG.38.3}
+\]
+
+At characteristic \(r\), the two cokernels become \(D_r\) and
+\(D_r/(\varepsilon)\); at characteristic \(s\) the roles reverse.  This is a
+fold-compatible monodromy jet.  Exact reversal satisfies
+
+\[
+z^{-1}-1=-z^{-1}(z-1),
+\tag{OFG.38.4}
+\]
+
+so first-order orientation sends \(\varepsilon\mapsto-\varepsilon\) and
+preserves local length, while an unoriented length observer forgets the sign.
+
+The fold comparison itself is now typed by an observer.  Two contraction or
+presentation paths may be coherent after ordinary specialization but fail to
+lift after a jet observer.  This gives operation-fold geometry a seventh axis:
+
+\[
+\boxed{
+\text{presentation}+
+\text{incidence}+
+\text{coherence}+
+\text{action}+
+\text{observer}+
+\text{attachment ideal}+
+\text{formal order}.}
+\tag{OFG.38.5}
+\]
+
+Formal order is not cell dimension.  The former refines a coefficient action;
+the latter records relations among relations.  Their interaction, especially
+after applying the Whitehead quadratic functor, is the preferred next fold
+problem.  A bounded higher-jet tower should precede any claim that the
+first-order observer reflects the completed operation geometry.

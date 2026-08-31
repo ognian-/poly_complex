@@ -1,0 +1,876 @@
+{
+  "archive": {
+    "archive_digest": "03913d5ecf29f5474917e36717f3a177f9eb2c5cd951679f98c81dc72b85f979",
+    "assertions": [
+      {
+        "id": "check-principal-syzygy-assertion",
+        "obligation": "check-principal-syzygy",
+        "predicate": "principal-syzygy-matches-exact-kernel",
+        "state": "externally-discharged",
+        "subjects": [
+          "principal-matrix",
+          "principal-syzygy",
+          "principal-syzygy-result"
+        ]
+      },
+      {
+        "id": "check-principal-minors-assertion",
+        "obligation": "check-principal-minors",
+        "predicate": "principal-minors-matches-exact-kernel",
+        "state": "externally-discharged",
+        "subjects": [
+          "principal-matrix",
+          "principal-minors-result"
+        ]
+      },
+      {
+        "id": "check-principal-chain-assertion",
+        "obligation": "check-principal-chain",
+        "predicate": "principal-chain-matches-exact-kernel",
+        "state": "externally-discharged",
+        "subjects": [
+          "basis-embedding",
+          "principal-matrix",
+          "principal-syzygy",
+          "principal-chain-result"
+        ]
+      },
+      {
+        "id": "check-mixed-syzygy-assertion",
+        "obligation": "check-mixed-syzygy",
+        "predicate": "mixed-syzygy-matches-exact-kernel",
+        "state": "externally-discharged",
+        "subjects": [
+          "mixed-matrix",
+          "mixed-syzygy",
+          "mixed-syzygy-result"
+        ]
+      },
+      {
+        "id": "check-mixed-minors-assertion",
+        "obligation": "check-mixed-minors",
+        "predicate": "mixed-minors-matches-exact-kernel",
+        "state": "externally-discharged",
+        "subjects": [
+          "mixed-matrix",
+          "mixed-minors-result"
+        ]
+      },
+      {
+        "id": "check-mixed-chain-assertion",
+        "obligation": "check-mixed-chain",
+        "predicate": "mixed-chain-matches-exact-kernel",
+        "state": "externally-discharged",
+        "subjects": [
+          "basis-embedding",
+          "mixed-matrix",
+          "mixed-syzygy",
+          "mixed-chain-result"
+        ]
+      }
+    ],
+    "certificates": [
+      {
+        "artifact": "apoly/reflective_resolution_proof_complex.py#exact_results",
+        "id": "certificate-check-principal-syzygy",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "check-principal-syzygy",
+        "result_digest": "960eb9e7564814adbcc02d4d6433dc0133e600e27ca2c9d469c626176aa02398",
+        "success": true
+      },
+      {
+        "artifact": "apoly/reflective_resolution_proof_complex.py#exact_results",
+        "id": "certificate-check-principal-minors",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "check-principal-minors",
+        "result_digest": "1a4db857e0c023df7791fc10be16a40b35ee1482893e5b0516b5f95c5267cd58",
+        "success": true
+      },
+      {
+        "artifact": "apoly/reflective_resolution_proof_complex.py#exact_results",
+        "id": "certificate-check-principal-chain",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "check-principal-chain",
+        "result_digest": "b9fc36884b27cdb99fa18d7cfb8d9f26c56e8481553aef3dc984f2b0301a4e43",
+        "success": true
+      },
+      {
+        "artifact": "apoly/reflective_resolution_proof_complex.py#exact_results",
+        "id": "certificate-check-mixed-syzygy",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "check-mixed-syzygy",
+        "result_digest": "960eb9e7564814adbcc02d4d6433dc0133e600e27ca2c9d469c626176aa02398",
+        "success": true
+      },
+      {
+        "artifact": "apoly/reflective_resolution_proof_complex.py#exact_results",
+        "id": "certificate-check-mixed-minors",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "check-mixed-minors",
+        "result_digest": "931ef5cfbe97b8aeb5a912176a1e86551c647605a94cfe81d6d804c5995c5a19",
+        "success": true
+      },
+      {
+        "artifact": "apoly/reflective_resolution_proof_complex.py#exact_results",
+        "id": "certificate-check-mixed-chain",
+        "issuer": "external-exact-kernel/v1",
+        "obligation": "check-mixed-chain",
+        "result_digest": "a1617d58d84cc495446687d4f78d803a5a348f207f89b1e4c89f2bab236ee90c",
+        "success": true
+      }
+    ],
+    "comparison_cells": [
+      {
+        "id": "principal-chain-comparison",
+        "left_path": [
+          "principal-product-route"
+        ],
+        "obligations": [
+          "check-principal-syzygy",
+          "check-principal-chain"
+        ],
+        "right_path": [
+          "principal-chain-route"
+        ],
+        "state": "externally-discharged"
+      },
+      {
+        "id": "mixed-chain-comparison",
+        "left_path": [
+          "mixed-product-route"
+        ],
+        "obligations": [
+          "check-mixed-syzygy",
+          "check-mixed-chain"
+        ],
+        "right_path": [
+          "mixed-chain-route"
+        ],
+        "state": "externally-discharged"
+      }
+    ],
+    "controls": [
+      {
+        "expected": "reject",
+        "id": "no-self-certificate",
+        "kind": "self-certification-forbidden"
+      },
+      {
+        "expected": "reject",
+        "id": "syzygy-is-not-cell",
+        "kind": "coefficient-syzygy-topology-collapse"
+      }
+    ],
+    "derivations": [
+      {
+        "id": "principal-product-route",
+        "obligations": [
+          "check-principal-syzygy"
+        ],
+        "rule": "multiply-by-declared-syzygy",
+        "source": "principal-matrix",
+        "target": "zero"
+      },
+      {
+        "id": "principal-chain-route",
+        "obligations": [
+          "check-principal-chain"
+        ],
+        "rule": "embed-then-compose-d4",
+        "source": "principal-matrix",
+        "target": "zero"
+      },
+      {
+        "id": "mixed-product-route",
+        "obligations": [
+          "check-mixed-syzygy"
+        ],
+        "rule": "multiply-by-signed-minor-vector",
+        "source": "mixed-matrix",
+        "target": "zero"
+      },
+      {
+        "id": "mixed-chain-route",
+        "obligations": [
+          "check-mixed-chain"
+        ],
+        "rule": "embed-then-compose-d4",
+        "source": "mixed-matrix",
+        "target": "zero"
+      }
+    ],
+    "format_version": "Coh_poly/reflective-proof-complex/r1",
+    "identifier": "Coh_poly/work555-reflective-resolution-proof-archive/r1",
+    "obligations": [
+      {
+        "checker_opcode": "laurent-matrix-product-zero",
+        "expected_digest": "960eb9e7564814adbcc02d4d6433dc0133e600e27ca2c9d469c626176aa02398",
+        "id": "check-principal-syzygy",
+        "state": "externally-discharged",
+        "subjects": [
+          "principal-matrix",
+          "principal-syzygy",
+          "principal-syzygy-result"
+        ]
+      },
+      {
+        "checker_opcode": "signed-minors",
+        "expected_digest": "1a4db857e0c023df7791fc10be16a40b35ee1482893e5b0516b5f95c5267cd58",
+        "id": "check-principal-minors",
+        "state": "externally-discharged",
+        "subjects": [
+          "principal-matrix",
+          "principal-minors-result"
+        ]
+      },
+      {
+        "checker_opcode": "laurent-matrix-product-zero",
+        "expected_digest": "b9fc36884b27cdb99fa18d7cfb8d9f26c56e8481553aef3dc984f2b0301a4e43",
+        "id": "check-principal-chain",
+        "state": "externally-discharged",
+        "subjects": [
+          "basis-embedding",
+          "principal-matrix",
+          "principal-syzygy",
+          "principal-chain-result"
+        ]
+      },
+      {
+        "checker_opcode": "laurent-matrix-product-zero",
+        "expected_digest": "960eb9e7564814adbcc02d4d6433dc0133e600e27ca2c9d469c626176aa02398",
+        "id": "check-mixed-syzygy",
+        "state": "externally-discharged",
+        "subjects": [
+          "mixed-matrix",
+          "mixed-syzygy",
+          "mixed-syzygy-result"
+        ]
+      },
+      {
+        "checker_opcode": "signed-minors",
+        "expected_digest": "931ef5cfbe97b8aeb5a912176a1e86551c647605a94cfe81d6d804c5995c5a19",
+        "id": "check-mixed-minors",
+        "state": "externally-discharged",
+        "subjects": [
+          "mixed-matrix",
+          "mixed-minors-result"
+        ]
+      },
+      {
+        "checker_opcode": "laurent-matrix-product-zero",
+        "expected_digest": "a1617d58d84cc495446687d4f78d803a5a348f207f89b1e4c89f2bab236ee90c",
+        "id": "check-mixed-chain",
+        "state": "externally-discharged",
+        "subjects": [
+          "basis-embedding",
+          "mixed-matrix",
+          "mixed-syzygy",
+          "mixed-chain-result"
+        ]
+      }
+    ],
+    "observers": [
+      {
+        "forgets": [
+          "syzygy-basis",
+          "actual-four-cell",
+          "carrier"
+        ],
+        "id": "principal-fitting-observer",
+        "reflects": false,
+        "retains": [
+          "one-by-one-and-maximal-minor-ideals"
+        ],
+        "source": "principal-matrix",
+        "target": "principal-fitting-shadow"
+      },
+      {
+        "forgets": [
+          "syzygy-basis",
+          "actual-four-cell",
+          "carrier"
+        ],
+        "id": "mixed-fitting-observer",
+        "reflects": false,
+        "retains": [
+          "one-by-one-and-maximal-minor-ideals"
+        ],
+        "source": "mixed-matrix",
+        "target": "mixed-fitting-shadow"
+      }
+    ],
+    "source_pins": [
+      [
+        "work-552.md",
+        "f73574079cb2ece0c798d60483ff0f8ee6013cc54abe6e9f4825866a1585ddcb"
+      ],
+      [
+        "apoly/reflective_typed_complex_charter.py",
+        "ccf02ede9ca78ca67534e017271b3d0516a974d72051b47b4f512ae190e8f897"
+      ]
+    ],
+    "subjects": [
+      {
+        "id": "principal-matrix",
+        "kind": "laurent-presentation-matrix",
+        "layer": "object",
+        "payload_digest": "6079ea1d914807509b651e34b256f5e693bf2d438c6a6efb6b5affd621ea90b4",
+        "source_refs": [
+          "evidence/principal-filler-resolution-v1.json",
+          "evidence/mixed-hilbert-burch-resolution-v1.json"
+        ]
+      },
+      {
+        "id": "principal-syzygy",
+        "kind": "coefficient-syzygy",
+        "layer": "object",
+        "payload_digest": "b1033b9be0569a6165689ec9201c69d4489bee75178ddc9514fe51632fb265f6",
+        "source_refs": [
+          "evidence/principal-filler-resolution-v1.json",
+          "evidence/mixed-hilbert-burch-resolution-v1.json"
+        ]
+      },
+      {
+        "id": "mixed-matrix",
+        "kind": "laurent-presentation-matrix",
+        "layer": "object",
+        "payload_digest": "17daef1e00582db9e0d3a0f596322ca1f8dcb043aae2c8a0a108955bb1a67622",
+        "source_refs": [
+          "evidence/principal-filler-resolution-v1.json",
+          "evidence/mixed-hilbert-burch-resolution-v1.json"
+        ]
+      },
+      {
+        "id": "mixed-syzygy",
+        "kind": "coefficient-syzygy",
+        "layer": "object",
+        "payload_digest": "58888c4ed6e671c2ca7ca7e36b7b23025556d67879dc15115c6b8c9c0a8db68e",
+        "source_refs": [
+          "evidence/principal-filler-resolution-v1.json",
+          "evidence/mixed-hilbert-burch-resolution-v1.json"
+        ]
+      },
+      {
+        "id": "basis-embedding",
+        "kind": "identity-basis-embedding",
+        "layer": "object",
+        "payload_digest": "95065f81f69ddaa5ad5c8e357a85ff2faf447d42ced111609eae4658da4c9681",
+        "source_refs": [
+          "evidence/principal-filler-resolution-v1.json",
+          "evidence/mixed-hilbert-burch-resolution-v1.json"
+        ]
+      },
+      {
+        "id": "zero",
+        "kind": "zero-chain-map",
+        "layer": "object",
+        "payload_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "source_refs": [
+          "evidence/principal-filler-resolution-v1.json",
+          "evidence/mixed-hilbert-burch-resolution-v1.json"
+        ]
+      },
+      {
+        "id": "principal-syzygy-result",
+        "kind": "exact-kernel-result",
+        "layer": "meta",
+        "payload_digest": "960eb9e7564814adbcc02d4d6433dc0133e600e27ca2c9d469c626176aa02398",
+        "source_refs": [
+          "apoly/reflective_resolution_proof_complex.py#exact_results"
+        ]
+      },
+      {
+        "id": "principal-minors-result",
+        "kind": "exact-kernel-result",
+        "layer": "meta",
+        "payload_digest": "1a4db857e0c023df7791fc10be16a40b35ee1482893e5b0516b5f95c5267cd58",
+        "source_refs": [
+          "apoly/reflective_resolution_proof_complex.py#exact_results"
+        ]
+      },
+      {
+        "id": "principal-chain-result",
+        "kind": "exact-kernel-result",
+        "layer": "meta",
+        "payload_digest": "b9fc36884b27cdb99fa18d7cfb8d9f26c56e8481553aef3dc984f2b0301a4e43",
+        "source_refs": [
+          "apoly/reflective_resolution_proof_complex.py#exact_results"
+        ]
+      },
+      {
+        "id": "mixed-syzygy-result",
+        "kind": "exact-kernel-result",
+        "layer": "meta",
+        "payload_digest": "960eb9e7564814adbcc02d4d6433dc0133e600e27ca2c9d469c626176aa02398",
+        "source_refs": [
+          "apoly/reflective_resolution_proof_complex.py#exact_results"
+        ]
+      },
+      {
+        "id": "mixed-minors-result",
+        "kind": "exact-kernel-result",
+        "layer": "meta",
+        "payload_digest": "931ef5cfbe97b8aeb5a912176a1e86551c647605a94cfe81d6d804c5995c5a19",
+        "source_refs": [
+          "apoly/reflective_resolution_proof_complex.py#exact_results"
+        ]
+      },
+      {
+        "id": "mixed-chain-result",
+        "kind": "exact-kernel-result",
+        "layer": "meta",
+        "payload_digest": "a1617d58d84cc495446687d4f78d803a5a348f207f89b1e4c89f2bab236ee90c",
+        "source_refs": [
+          "apoly/reflective_resolution_proof_complex.py#exact_results"
+        ]
+      },
+      {
+        "id": "principal-fitting-shadow",
+        "kind": "fitting-ideal-shadow",
+        "layer": "observer-output",
+        "payload_digest": "c9e529f8fc5c30ab90841a4a57f73f867ce197ee98c371649195b061fcf0ae55",
+        "source_refs": [
+          "exact signed minors"
+        ]
+      },
+      {
+        "id": "mixed-fitting-shadow",
+        "kind": "fitting-ideal-shadow",
+        "layer": "observer-output",
+        "payload_digest": "a2807cec39cd9cae05efc92523c84ba8b46042dca17184809868101c80949ffa",
+        "source_refs": [
+          "exact signed minors"
+        ]
+      }
+    ]
+  },
+  "evidence_digest": "68deb0a9a21a82a6c042272a5ddf0bbd40a19d862f7eda20e47041bd219ac745",
+  "external_results": {
+    "mixed-chain": {
+      "d3": [
+        [
+          [
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          []
+        ],
+        [
+          [
+            [
+              0,
+              -2
+            ]
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          [
+            [
+              0,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          [],
+          [
+            [
+              0,
+              -2
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        ]
+      ],
+      "d3d4": [
+        [],
+        [],
+        []
+      ]
+    },
+    "mixed-minors": {
+      "ideal": "(4,2q,q^2)",
+      "signed": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        [
+          [
+            0,
+            4
+          ]
+        ]
+      ]
+    },
+    "mixed-syzygy": {
+      "product": [
+        [],
+        []
+      ],
+      "zero": true
+    },
+    "principal-chain": {
+      "d3": [
+        [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          [],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              -2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          []
+        ],
+        [
+          [],
+          [
+            [
+              0,
+              -2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              -2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      ],
+      "d3d4": [
+        [],
+        [],
+        []
+      ]
+    },
+    "principal-minors": {
+      "common-factor": "p^2",
+      "signed": [
+        [
+          [
+            0,
+            -4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        [
+          [
+            0,
+            -4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            -4
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    "principal-syzygy": {
+      "product": [
+        [],
+        []
+      ],
+      "zero": true
+    }
+  },
+  "fixtures": {
+    "basis-embedding": [
+      [
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        [
+          [
+            0,
+            -1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        [],
+        [
+          [
+            0,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "mixed-matrix": [
+      [
+        [
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        [],
+        [
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    ],
+    "mixed-syzygy": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      [
+        [
+          0,
+          4
+        ]
+      ]
+    ],
+    "principal-matrix": [
+      [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        [],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -1
+          ]
+        ]
+      ],
+      [
+        [],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "principal-syzygy": [
+      [
+        [
+          0,
+          -1
+        ]
+      ],
+      [
+        [
+          0,
+          -1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "zero": []
+  }
+}

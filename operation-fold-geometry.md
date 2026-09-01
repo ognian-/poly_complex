@@ -3935,3 +3935,88 @@ Optional pairing, phase, measure, metric, branch, and analytic structures
 decorate this diagram. Their independence is now a strength: the same
 orbital carrier can compare lineages while each source retains the
 mathematics that selects its meaningful folds.
+
+## 46. Post–Work-686 effective response and residual fold geometry
+
+Theory 47 resolves the basic metric paradox of a fold.  A nontrivial quotient
+cannot preserve every source distance, but it can preserve an effective
+observer while transporting the lost geometry as a residual:
+
+\[
+S\longleftrightarrow(E_q,R_q)\longrightarrow E_q.
+\tag{OFG.46.1}
+\]
+
+This pattern composes at several levels.  Finite metric folds regroup labelled
+distance kernels and then apply min-plus valuation.  Positive quadratic folds
+compose by nested Schur elimination.  Singular folds compose modulo their
+harmonic kernels.  Cellular folds compose boundary responses.  Orbital folds
+compose their compressed kernels by convolution.
+
+For a quadratic metric, fold geometry is an exact completed square:
+
+\[
+\|(h,v)\|_G^2
+=\|h\|_{G_{\rm eff}}^2
++\|v+Ah\|_{G_V}^2.
+\tag{OFG.46.2}
+\]
+
+The first term is the energy seen after the fold.  The second is the vertical
+residual and its coupling to the retained variables.  Changing the section
+leaves $G_{\rm eff}$ fixed and sends $A\mapsto A+S$; coupling is a gauge
+field rather than an absolute scalar.
+
+For a cellular Laplacian, the same operation is response geometry:
+
+\[
+u^{\mathsf T}L_{\rm eff}u
+=\min_v (u,v)^{\mathsf T}L(u,v).
+\tag{OFG.46.3}
+\]
+
+This explains why a Morse collapse and a metric fold are complementary.  The
+first transfers incidence; the second transfers energy.  A path of $n$
+unit edges collapses topologically to one edge, but its surviving conductance
+is $1/n$, not one.
+
+The fold also exposes higher-dimensional defect.  Edge lifts carry length and
+transport, while a face carries
+
+\[
+H_f=T_{\rm direct}^{-1}T_{\rm path}.
+\tag{OFG.46.4}
+\]
+
+Face holonomies multiply under oriented gluing.  They may cancel on an outer
+boundary, so the outer loop does not reconstruct the 2-cell distribution of
+defect.  Scalar triangle slack and group-valued holonomy remain independent
+valuations of the same lifted path geometry.
+
+Symmetry and elimination meet in the orbital Schur law:
+
+\[
+\boxed{
+\operatorname{Orb}(\operatorname{Schur}G)
+=\operatorname{Schur}_{\star}(\operatorname{Orb}G).}
+\tag{OFG.46.5}
+\]
+
+The right side uses orbital convolution and can eliminate an invariant
+interior without materializing the full matrix.  In the singular case it
+also carries the harmonic coupling class.  This makes the higher complex a
+computational geometry of response, not merely a record of rewrite order.
+
+When an exact metric condition fails, the information need not disappear.
+An attachment retains
+
+\[
+\Delta_J=J^{\mathsf T}G_{\rm cell}J-G_{\rm interface}.
+\tag{OFG.46.6}
+\]
+
+The successor frontier is to derive a composition law for such defects under
+nested folds, orbital compression, and face gluing.  Its vanishing should
+recover the exact Theory-47 calculus; its nonzero value should quantify the
+lost lengths, angles, volumes, energies, and spectra without pretending they
+were preserved.

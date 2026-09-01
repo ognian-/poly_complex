@@ -4397,3 +4397,118 @@ The mature typed-complex architecture is therefore
 
 This is a common substrate for the lineages, not a collapse of their
 mathematical content.
+
+## 43. Post–Work-686 effective–residual metric structure
+
+Theory 47 adds a metric layer to the orbital typed complex without assigning
+one geometry to every cell.  A typed fold $q$ is now represented by
+
+\[
+S\longleftrightarrow(E_q(S),R_q(S))\longrightarrow E_q(S),
+\tag{TC.43.1}
+\]
+
+where the left comparison is conservative in its declared category and the
+right arrow forgets a typed residual.  The residual may be a labelled metric
+kernel, path provenance, vertical Gram and coupling, harmonic quotient class,
+arithmetic frame fibre, face holonomy, signed incidence, EML branch, or proof
+certificate.  These are not identified.
+
+For a positive split metric $C=H\oplus V$, the typed record is
+
+\[
+(G_{\rm eff},G_{VV},A),\qquad
+\|(h,v)\|_G^2
+=\|h\|_{G_{\rm eff}}^2+\|v+Ah\|_{G_{VV}}^2.
+\tag{TC.43.2}
+\]
+
+In the singular sector it becomes
+
+\[
+(G_{\rm eff},G_{VV},\ker G_{VV},[A]),
+\qquad
+[A]\in\operatorname{Hom}(H,V)/
+\operatorname{Hom}(H,\ker G_{VV}).
+\tag{TC.43.3}
+\]
+
+The harmonic kernel is therefore a genuine object assigned to the eliminated
+degree.  It determines the affine family of minimizing lifts and makes nested
+singular folds coherent.  A pseudoinverse is only a representative after the
+range gate, never the intrinsic object.
+
+Metric object per dimension now has the structure
+
+\[
+\begin{array}{c|c}
+\text{degree }n&(C_n,H\text{-action},G_n,\ker\Delta_n)\\
+\text{adjacent degrees}&d_n,d_n^\dagger\\
+\text{same degree}&\Delta_n\\
+\text{1-cells}&(\ell_e,T_e)\\
+\text{2-cells}&H_f\text{ and oriented gluing}.
+\end{array}
+\tag{TC.43.4}
+\]
+
+Dimension locates variance and incidence.  It does not decree that every
+2-cell must carry holonomy or every degree must carry one fixed operation.
+Identical degree metrics can support different incidence and harmonic
+objects; equal attachment support can carry different Hodge strength.
+
+The orbital layer gives a true compression when the action is isometric:
+
+\[
+d(x,y)=\kappa([x,y]),qquad
+[x,y]\in H\backslash(X\times X).
+\tag{TC.43.5}
+\]
+
+For an $H$-stable retained/vertical split, this coordinate change commutes
+with Schur elimination:
+
+\[
+\kappa_{\rm eff}
+=\kappa_{RR}
+-\kappa_{RV}\star\kappa_{VV}^{-1}\star\kappa_{VR}.
+\tag{TC.43.6}
+\]
+
+The range-compatible singular formula uses the invariant generalized inverse
+and retains the coupling modulo the harmonic kernel.  Thus the orbital
+endomorphism category of Theory 46 is closed under a central geometric
+operation: eliminating invisible degrees of freedom while preserving their
+boundary energy response.
+
+Non-isometric attachment is retained rather than coerced into equality.  For
+an interface map $J$,
+
+\[
+\Delta_J=J^{\mathsf T}G_{\rm cell}J-G_{\rm interface}
+\tag{TC.43.7}
+\]
+
+is a congruence-covariant defect form.  Its rank and inertia survive changes
+of interface coordinates.  This is the current seed of a future distortion
+object: a typed complex can carry not only a metric and a fold, but the exact
+failure of the fold to be isometric.
+
+The resulting architecture is
+
+\[
+\boxed{
+\begin{array}{c}
+\text{typed objects, incidence, and source decoration}\\
+\downarrow\\
+\text{metric shadow plus lineage residual}\\
+\downarrow\\
+\text{orbital compression when symmetry is supplied}\\
+\downarrow\\
+\text{Schur/Kron response under exact positivity and range gates}.
+\end{array}}
+\tag{TC.43.8}
+\]
+
+Reflection may search this architecture for candidate defect laws, but
+positivity, range, congruence, incidence, arithmetic orbit, and branch checks
+remain external proof obligations.

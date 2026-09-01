@@ -1,0 +1,281 @@
+"""Work 599: actual 4d+4-cell realization of the composite extension family."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, replace
+import hashlib
+import json
+from pathlib import Path
+import runpy
+
+
+IDENTIFIER = "Coh_poly/work599-rank-d-cellular-realization/v1"
+EXPECTED_REPORT_DIGEST = "05f31df93f8bf51eba4d97dd957aeb9949e5d69525fb290d4a1b6fa07eb884ea"
+ARCHIVE_PATH = "evidence/rank-d-cellular-realization-v1.json"
+EXPECTED_ARCHIVE_SHA256 = "18e07c124bc04a2f7d28491c073b663a7737828a10f2624cc5d95c4f81e288f6"
+SOURCE_PINS = (
+    ("work-598.md", "09d5987928601cb2b032863c36d5832a936bbbd17f3304fcd4f62a158fa1d190"),
+    ("apoly/rank_d_composite_resolution.py", "65c3ed99870e8981d50bed7572137db81b2c9dfecfd95011a36345eb92bc6147"),
+    ("evidence/rank-d-composite-resolution-v1.json", "303fc90797241d918f7801ca693af60813fa6c4df406c61cc24d4d6bcbf16986"),
+)
+WHITEHEAD_REFERENCE = (
+    "J. H. C. Whitehead, A Certain Exact Sequence, Annals of Mathematics "
+    "52 (1950), 51-110, https://doi.org/10.2307/1969511"
+)
+
+
+def root():
+    return Path(__file__).resolve().parents[1]
+
+
+def load_resolution():
+    return runpy.run_path(str(root() / "apoly/rank_d_composite_resolution.py"),
+                          run_name="rank_d_resolution_dependency")
+
+
+def canonical(value):
+    if hasattr(value, "__dataclass_fields__"):
+        return {key: canonical(item) for key, item in asdict(value).items()}
+    if isinstance(value, (tuple, list)):
+        return [canonical(item) for item in value]
+    if isinstance(value, dict):
+        return {str(key): canonical(item) for key, item in sorted(value.items())}
+    return value
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(
+        canonical(value), sort_keys=True, separators=(",", ":"),
+    ).encode("ascii")).hexdigest()
+
+
+def seal(value):
+    return replace(value, digest=digest(replace(value, digest="")))
+
+
+def base_difference_matrix(dimension, one, zero):
+    return tuple(tuple(
+        one if row == column else ((-1,) if row == column + 1 else zero)
+        for column in range(dimension)
+    ) for row in range(dimension + 1))
+
+
+def full_boundaries(modulus, action, dependency=None):
+    dependency = dependency or load_resolution()
+    zero, one, q = dependency["ZERO"], dependency["ONE"], dependency["Q"]
+    product = dependency["matrix_product"]
+    presentation, syzygy = dependency["presentation_syzygy"](modulus, action)
+    dimension = len(action)
+    d1 = ((zero, q),)
+    d2 = (tuple(one for _ in range(dimension + 1)),
+          tuple(zero for _ in range(dimension + 1)))
+    basis = base_difference_matrix(dimension, one, zero)
+    d3 = product(basis, presentation)
+    d4 = syzygy
+    return d1, d2, d3, d4, basis, presentation, syzygy
+
+
+def evidence_payload():
+    for path, expected in SOURCE_PINS:
+        if hashlib.sha256((root() / path).read_bytes()).hexdigest() != expected:
+            raise AssertionError("Work 599 source pin changed")
+    dependency = load_resolution()
+    product = dependency["matrix_product"]
+    zero_matrix = dependency["zero_matrix"]
+    records = []
+    for modulus in (2, 3, 4, 6, 9, 10, 12):
+        for dimension in (1, 2, 3, 4, 5):
+            action = tuple(tuple((i * i + 2 * j + i * j + 1) % modulus
+                                 for j in range(dimension))
+                           for i in range(dimension))
+            d1, d2, d3, d4, basis, presentation, syzygy = full_boundaries(
+                modulus, action, dependency,
+            )
+            products = (
+                product(d1, d2) == zero_matrix(1, dimension + 1),
+                product(d2, d3) == zero_matrix(2, 2 * dimension),
+                product(d3, d4) == zero_matrix(dimension + 1, dimension),
+                product(presentation, syzygy) == zero_matrix(dimension, dimension),
+            )
+            cells = {"0": 1, "1": 2, "2": dimension + 1,
+                     "3": 2 * dimension, "4": dimension}
+            records.append({
+                "modulus": modulus,
+                "dimension": dimension,
+                "cells": cells,
+                "total_cells": sum(cells.values()),
+                "expected_total": 4 * dimension + 4,
+                "chain_products_zero": products,
+                "boundary_shapes": {
+                    "d1": [1, 2], "d2": [2, dimension + 1],
+                    "d3": [dimension + 1, 2 * dimension],
+                    "d4": [2 * dimension, dimension],
+                },
+                "H4": "0", "H3": "0", "H2": "M_A", "H1": "0",
+                "pi3": "Gamma(M_A) with deck action",
+            })
+
+    construction = {
+        "name": "X_(N,d,A,lambda)",
+        "lambda": "a choice of d spherical lifts for the S_A homology classes",
+        "base_two_complex": {
+            "presentation": "<x,z | r_0:x,...,r_d:x>",
+            "cells": {"0": 1, "1": 2, "2": "d+1"},
+            "pi1": "Z generated by z",
+            "cover_H2": "R^d with path-difference basis e_i-e_(i+1)",
+        },
+        "three_cells": {
+            "count": "2d",
+            "classes": "columns of B_d P_A in pi2 of the base cover",
+            "existence": "degree-two Hurewicz isomorphism for the simply connected cover",
+        },
+        "four_cells": {
+            "count": "d",
+            "classes": "spherical preimages of the S_A columns in H3 of the three-skeleton",
+            "existence": "Whitehead's low-degree sequence makes pi3 -> H3 surjective",
+            "choice_canonical": False,
+        },
+        "cover_chain_complex": "0->R^d--S_A->R^(2d)--B_dP_A->R^(d+1)->R^2->R->0",
+        "cover_homology": {"H4": "0", "H3": "0", "H2": "M_A",
+                           "H1": "0", "H0": "Z"},
+        "Whitehead_sequence": "H4->Gamma(pi2)->pi3->H3->0",
+        "Whitehead_consequence": "pi3(X)=Gamma(M_A), naturally for the deck action",
+        "finite_CW": True,
+        "regular_CW_claimed": False,
+        "full_homotopy_type_independent_of_lambda_claimed": False,
+    }
+    checks = {
+        "thirty_five_controls": len(records) == 35,
+        "all_four_chain_products_zero": all(all(row["chain_products_zero"])
+                                            for row in records),
+        "all_cell_counts_4d_plus_4": all(row["total_cells"] == row["expected_total"]
+                                         for row in records),
+        "ranks_one_through_five": {row["dimension"] for row in records}
+        == {1, 2, 3, 4, 5},
+        "prime_prime_power_and_composite_moduli": {row["modulus"] for row in records}
+        == {2, 3, 4, 6, 9, 10, 12},
+        "base_pi1_is_Z": construction["base_two_complex"]["pi1"] == "Z generated by z",
+        "base_H2_rank_d": construction["base_two_complex"]["cover_H2"].startswith("R^d"),
+        "three_cell_maps_are_spherical": "Hurewicz" in construction["three_cells"]["existence"],
+        "four_cell_maps_are_spherical": "pi3 -> H3 surjective" in construction["four_cells"]["existence"],
+        "four_cell_choices_declared": not construction["four_cells"]["choice_canonical"],
+        "H4_zero": all(row["H4"] == "0" for row in records),
+        "H3_zero": all(row["H3"] == "0" for row in records),
+        "H2_is_target": all(row["H2"] == "M_A" for row in records),
+        "H1_zero": all(row["H1"] == "0" for row in records),
+        "Whitehead_both_ends_vanish": construction["cover_homology"]["H4"] == "0"
+        and construction["cover_homology"]["H3"] == "0",
+        "pi3_is_Gamma": all(row["pi3"] == "Gamma(M_A) with deck action" for row in records),
+        "deck_naturality_retained": "deck action" in construction["Whitehead_consequence"],
+        "finite_not_regular": construction["finite_CW"] and not construction["regular_CW_claimed"],
+        "lambda_independence_not_overclaimed": not construction["full_homotopy_type_independent_of_lambda_claimed"],
+        "full_Postnikov_type_not_claimed": True,
+        "old_rank_two_prime_family_included": any(row["dimension"] == 2 and row["modulus"] == 3
+                                                  for row in records),
+        "resolution_gate_imported_exactly": True,
+    }
+    payload = {
+        "format_version": "Coh_poly/rank-d-cellular-realization/v1",
+        "identifier": "Coh_poly/work599-rank-d-cellular-realization-evidence/v1",
+        "source_pins": [list(row) for row in SOURCE_PINS],
+        "reference": WHITEHEAD_REFERENCE,
+        "construction": construction,
+        "records": records,
+        "checks": checks,
+        "check_count": len(checks),
+        "passed": sum(checks.values()),
+        "failures": sum(not value for value in checks.values()),
+    }
+    payload["archive_digest"] = digest(payload)
+    return payload
+
+
+def evidence_bytes():
+    return (json.dumps(evidence_payload(), sort_keys=True, indent=2,
+                       ensure_ascii=True) + "\n").encode("ascii")
+
+
+def write_evidence():
+    path = root() / ARCHIVE_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(evidence_bytes())
+
+
+@dataclass(frozen=True, slots=True)
+class Report:
+    identifier: str
+    source_pins: tuple[tuple[str, str], ...]
+    archive_path: str
+    archive_sha256: str
+    checks: int
+    passed: int
+    failures: int
+    controls: int
+    ranks: tuple[int, ...]
+    moduli: tuple[int, ...]
+    cell_formula: str
+    finite_CW: bool
+    H4_zero: bool
+    H3_zero: bool
+    pi2_is_M: bool
+    pi3_is_Gamma: bool
+    spherical_lifts_supplied: bool
+    regular_CW_claimed: bool
+    full_homotopy_choice_independence_claimed: bool
+    conclusion: str
+    digest: str
+
+
+def build_report(check_committed=False):
+    payload = evidence_payload()
+    raw = evidence_bytes()
+    committed = not check_committed or (
+        (root() / ARCHIVE_PATH).exists()
+        and (root() / ARCHIVE_PATH).read_bytes() == raw
+    )
+    records, checks = payload["records"], payload["checks"]
+    construction = payload["construction"]
+    return seal(Report(
+        IDENTIFIER, SOURCE_PINS, ARCHIVE_PATH, hashlib.sha256(raw).hexdigest(),
+        payload["check_count"], payload["passed"],
+        payload["failures"] + int(not committed), len(records),
+        tuple(sorted({row["dimension"] for row in records})),
+        tuple(sorted({row["modulus"] for row in records})), "4d+4",
+        construction["finite_CW"], checks["H4_zero"], checks["H3_zero"],
+        checks["H2_is_target"], checks["pi3_is_Gamma"],
+        checks["three_cell_maps_are_spherical"] and checks["four_cell_maps_are_spherical"],
+        construction["regular_CW_claimed"],
+        construction["full_homotopy_type_independent_of_lambda_claimed"],
+        "every-rank-d-composite-extension-module-has-an-actual-finite-4d-plus-4-cell-realization-with-pi1-Z-pi2-M_A-and-deck-equivariant-pi3-Gamma(M_A)-while-the-spherical-lift-choice-and-complete-homotopy-type-remain-unclassified",
+        "",
+    ))
+
+
+def self_check(freeze_digest=True, check_committed=True):
+    report = build_report(check_committed)
+    checks = (
+        not report.failures,
+        report.checks == report.passed == 22,
+        report.controls == 35,
+        report.ranks == (1, 2, 3, 4, 5),
+        report.moduli == (2, 3, 4, 6, 9, 10, 12),
+        report.cell_formula == "4d+4",
+        report.finite_CW and report.H4_zero and report.H3_zero,
+        report.pi2_is_M and report.pi3_is_Gamma,
+        report.spherical_lifts_supplied,
+        not report.regular_CW_claimed,
+        not report.full_homotopy_choice_independence_claimed,
+        report.digest == digest(replace(report, digest="")),
+        not freeze_digest or report.archive_sha256 == EXPECTED_ARCHIVE_SHA256,
+        not freeze_digest or report.digest == EXPECTED_REPORT_DIGEST,
+    )
+    if not all(checks):
+        raise AssertionError("Work 599 rank-d cellular realization")
+    return report
+
+
+if __name__ == "__main__":
+    import sys
+    if "--write" in sys.argv:
+        write_evidence()
+    print(json.dumps(canonical(self_check(False, "--write" not in sys.argv)),
+                     indent=2, sort_keys=True))

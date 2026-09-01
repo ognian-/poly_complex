@@ -3334,3 +3334,97 @@ The next fold frontier is the rank-\(d\) family
 
 together with orientation-free homotopy classification. Nonlinear EML
 cotangent germs and higher Postnikov data remain parallel, unfrozen lanes.
+
+---
+
+## 41. Post–Work-612 orientation descent and branch strata
+
+The predicted rank-\(d\) fold family is now realized. For
+\(A\in M_d(\mathbb Z/N)\),
+
+\[
+q=z-1,\qquad q|_{M_A}=NA,\qquad q^2=0,
+\tag{OFG.41.1}
+\]
+
+and the presentation/syzygy pair gives a finite \(4d+4\)-cell space with
+
+\[
+\pi_1=\mathbb Z,\qquad
+\pi_2=M_A,\qquad
+\pi_3=\Gamma(M_A).
+\tag{OFG.41.2}
+\]
+
+Fold reversal is exact at the normalized extension layer:
+
+\[
+z\mapsto z^{-1}\quad\Longrightarrow\quad A\mapsto-A.
+\tag{OFG.41.3}
+\]
+
+Hence marked fold geometry is controlled by similarity of \(A\), while
+unoriented fold geometry is controlled by signed similarity. When
+\(N=\prod_iQ_i\), a family of local fold identifications globalizes exactly
+when all component sign sets share one sign. Rigid local choices carry the
+obstruction
+
+\[
+[\varepsilon]\in\widetilde H^0(\{Q_i\};\mathbb Z/2).
+\tag{OFG.41.4}
+\]
+
+This is a new fold axis:
+
+\[
+\boxed{\text{local fold choices}+\text{global sign descent}
++\text{branch fibre}.}
+\tag{OFG.41.5}
+\]
+
+The natural quotient from one global sign to independent local sign orbits
+has fibre degree \(2^{k-1}\) over \(k\) chiral components. Self-reversing
+components lower the degree. The resulting branch strata are intrinsic to
+the quotient, although an algebraic ramification divisor still requires a
+moduli object with inertia.
+
+Quadratic fold transport is now exact in arbitrary rank and at composite
+modulus. With \(L_A=A\odot1+1\odot A\),
+
+\[
+\Gamma(I+NA)=I+NL_A
+\tag{OFG.41.6}
+\]
+
+for odd \(N\). At even \(N\), the diagonal divided-square directions have
+order \(2N^2\) and retain the correction
+
+\[
+\Gamma(I+NA)=I+NL_A+N^2D_{\bar A}.
+\tag{OFG.41.7}
+\]
+
+Thus fold visibility depends on characteristic parity even before an
+observer is chosen.
+
+The \(N=12\) controls show a five-layer collision/separation pattern:
+module scalar profiles collide, normalized actions separate, reduced
+Fitting support collides, full Fitting ideals separate, quadratic scalar
+profiles collide, and full quadratic actions separate. A different
+rank-two control over \(\mathbb F_3\) proves that even the full quadratic
+action can merge two signed source types.
+
+Operation-fold geometry should therefore not search for a single strongest
+fold invariant. Its mature object is a diagram of nonreflecting transports:
+
+\[
+\boxed{
+\text{presentation}\to\text{extension}\to\text{orientation descent}
+\to\text{realization}\to\text{quadratic transport},}
+\tag{OFG.41.8}
+\]
+
+with Fitting, scalar, and full-action observers attached at different
+stages. The next mathematical tests are a true ramification stack,
+nonrigid sign groupoids, higher Postnikov folds, and nonlinear EML branch
+transport.

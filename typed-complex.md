@@ -3828,3 +3828,79 @@ The strongest reopening is a possible rank-\(d\), nonprime-modulus extension
 with the same block matrices and a \(4d+4\)-cell realization. It remains a
 candidate until its exactness and topological construction receive their own
 promotion campaign.
+
+---
+
+## 38. Post–Work-612 orientation-realization descent
+
+The rank-\(d\) reopening is now exact for every \(N\ge2\). One matrix
+coordinate
+
+\[
+A\in M_d(\mathbb Z/N)
+\]
+
+simultaneously determines a polynomial relation/syzygy pair,
+
+\[
+P_A=[N^2I\mid qI-NA],\qquad
+S_A=[-(qI-NA);N^2I],
+\tag{TC.38.1}
+\]
+
+an \(R\)-module \(M_A\), a finite \(4d+4\)-cell realization \(X_A\), and
+the deck-equivariant quadratic layer
+
+\[
+\pi_2(X_A)=M_A,\qquad
+\pi_3(X_A)=\Gamma(M_A).
+\tag{TC.38.2}
+\]
+
+This is the strongest object-per-dimension example in the project so far.
+The \(2\)-cells provide generators, the \(3\)-cells impose relations, and
+the \(4\)-cells realize every first syzygy. Exactness kills cellular
+\(H_3\), while Whitehead's sequence exposes rather than kills the quadratic
+\(\pi_3\) residue. Dimension records relation degree without being assigned
+one universal operation type.
+
+Orientation is a typed descent operation. Marked \(2\)-types retain the
+similarity class of \(A\); forgetting the orientation of
+\(\pi_1=\mathbb Z\) takes the signed orbit
+
+\[
+[A]\longmapsto[A]_\pm.
+\tag{TC.38.3}
+\]
+
+Over CRT components, local signs glue only when their sign sets have a
+common element. Rigid choices define a reduced-\(H^0\) obstruction. This
+adds a descent layer between module classification and cellular realization:
+
+\[
+A\to(P_A,S_A)\to M_A\to[A]_\pm
+\to\check H^0_{\rm sign}\to X_A\to\Gamma(M_A).
+\tag{TC.38.4}
+\]
+
+The quotient has an intrinsic branch stratification: over \(k\) chiral
+local factors its fibre has \(2^{k-1}\) points. This gives the fold literal
+geometry without yet supplying an algebraic moduli stack or ramification
+divisor.
+
+The action chart also becomes parity-sensitive. Its tangent transport is
+\(A\), its odd quadratic transport is
+\(A\odot1+1\odot A\), and at even modulus an additional divided-square
+parity term survives. This is a finite exact jet tower adjacent to EML,
+not a claim that a nonlinear EML germ has been constructed.
+
+Most importantly, the full quadratic action is nonreflecting: two
+inequivalent signed \(\pi_2\)-types over \(\mathbb F_3\) can have isomorphic
+deck \(\pi_3\)-modules. A typed complex must therefore retain objects,
+constructors, observers, descent conditions, and comparison cells
+separately. Reflective r5 enforces precisely those distinctions.
+
+The live successors are attaching-lift invariants, algebraic ramification,
+higher Postnikov data, exponent-\(N^e\) divided powers, nonrigid sign
+groupoids, nonlinear branch-aware EML germs, and conservative subcategories
+for Fitting and \(\Gamma\).

@@ -3656,3 +3656,137 @@ source-derived action weight, an algebraic inertia divisor, integral ETP
 torsion, and natural transfer kernels.  Reflective r7 can expose composites
 in that search space, but only external mathematics can turn them into new
 fold laws.
+
+---
+
+## 44. Post–Work-656 folds with action, measure, and transfer
+
+The secondary-fibre campaign exposed the alternatives forgotten by a fold.
+The residual-duality campaign determines which operations can be performed
+on those alternatives. A fold now has three distinct continuations:
+
+\[
+\boxed{
+\begin{array}{rcl}
+\text{quotient fold}&:&\text{identify alternatives by symmetry},\\
+\text{integral fold}&:&\text{sum or integrate over alternatives},\\
+\text{transfer fold}&:&\text{propagate alternatives and count return paths}.
+\end{array}}
+\tag{OFG.44.1}
+\]
+
+These continuations require different structure. A quotient needs an action
+groupoid. An integral needs compatible measures. A transfer needs a
+source-derived correspondence or kernel.
+
+For integral ETP, coefficient change creates an inter-dimensional fold:
+
+\[
+H_2(\mathbb Z/N)
+\xrightarrow{\beta}
+H_1(\mathbb Z)[N].
+\tag{OFG.44.2}
+\]
+
+Its kernel is the reduction of integral (H_2), so the Bockstein separates
+new torsion caused by coefficient change from old integral filler classes.
+This is a fold between proof degrees, not merely a relabeling of coefficients.
+
+For an affine (X_A) torsor, folding a single point by the full translation
+envelope leaves only constants. The diagonal fold on a pair cancels the
+translation:
+
+\[
+(\lambda_1,\lambda_2)
+\longmapsto\lambda_2-\lambda_1
+\longmapsto\operatorname{ord}(\lambda_2-\lambda_1).
+\tag{OFG.44.3}
+\]
+
+Relative folds can therefore retain data erased by absolute orbit folds.
+
+The lattice route supplies an intrinsic action fold. Its quadratic phase is
+not chosen by the optimizer:
+
+\[
+w_L(x)=e^{\pi i q_L(x)}.
+\tag{OFG.44.4}
+\]
+
+Fourier transform changes the representation of this action without losing
+it, and convolution turns it into evolution:
+
+\[
+w_L\longmapsto\widehat w_L
+\longmapsto T_L,
+\qquad
+|A_L|^{-1/2}T_L\text{ unitary}.
+\tag{OFG.44.5}
+\]
+
+The profinite route supplies the measure fold. The finite reductions
+
+\[
+C_{p^k}\to C_{p^j}
+\tag{OFG.44.6}
+\]
+
+push normalized counting measure forward exactly, so all cylinder integrals
+agree across refinement. Marked nearest-neighbour transfers commute with the
+same pullbacks. Thus refinement, integration, and evolution coexist on one
+unmaterialized inverse system.
+
+The trace law
+
+\[
+\operatorname{tr}(A_n^k)
+=\sum_r\left(2\cos\frac{2\pi r}{n}\right)^k
+=\#\{\text{closed marked length-}k\text{ paths}\}
+\tag{OFG.44.7}
+\]
+
+is the precise path/dynamics strengthening of the fold. It does not imply a
+general analytic path integral or external hyperbolic dynamics.
+
+Ramification gives a local multiplicity fold only after algebraic structure
+is installed. For (u=t^r), the cotangent differential
+
+\[
+rt^{r-1}
+\tag{OFG.44.8}
+\]
+
+measures tame multiplicity (r-1); when it vanishes in the field, an
+obstruction degree survives instead. Stabilizer jumps alone cannot replace
+this derived calculation.
+
+Arithmetic reflection gives a partial inverse to a metric fold. On the
+primitive rigid locus,
+
+\[
+D\longmapsto(DD^{\mathsf T},[n_D]_{\pm S_3})
+\tag{OFG.44.9}
+\]
+
+is conservative for the marked integral orbit. Outside that locus the same
+formula is not promoted. This is the first broad example where enriching a
+fold by one source-derived factorization object makes it reversible on a
+proved subcategory.
+
+The emerging operation-fold geometry is therefore
+
+\[
+\boxed{
+\text{fine computation}
+\rightleftarrows
+\text{residual alternatives}
+\xrightarrow{\text{action/measure}}
+\text{dual spectrum}
+\xrightarrow{\text{transfer}}
+\text{periodic semantics}.}
+\tag{OFG.44.10}
+\]
+
+Its next frontiers are explicit adapters: ETP duality, the complete (X_A)
+action, cross-lineage algebraic moduli, a larger arithmetic reflector,
+analytic path completion, and a natural external dynamical realization.

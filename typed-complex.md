@@ -4145,3 +4145,119 @@ The mature typed-complex pattern is therefore
 
 This is a reusable theory of relations among representations, not a claim
 that every mathematical object has one universal fibre.
+
+---
+
+## 41. Post–Work-656 intrinsic structure on residual complexes
+
+The residual object exposed by a typed loss map is no longer the terminal
+semantic layer. It is the base of a second typed ladder:
+
+\[
+\boxed{
+\mathcal R
+\xrightarrow{S}
+(\mathcal R,S)
+\xrightarrow{\widehat{\phantom{x}}}
+\text{character sectors}
+\xrightarrow{T}
+\text{transfer}
+\xrightarrow{\mu,\operatorname{tr}}
+\text{integrated/periodic semantics}.}
+\tag{TC.41.1}
+\]
+
+The decoration (S) is not generic metadata. It is source mathematics: a
+perfect pairing or quadratic refinement, a diagonal affine law, an
+algebraic presentation and cotangent map, a primitive normal, a marked
+correspondence, or compatible finite measures. The residual group alone
+does not supply these structures.
+
+Integral ETP now gives the exact coefficient-change object
+
+\[
+0\to H_2(\mathbb Z)\otimes\mathbb Z/N
+\to H_2(\mathbb Z/N)
+\xrightarrow{\beta}H_1(\mathbb Z)[N]\to0,
+\qquad
+\beta[z]=[d\widetilde z/N].
+\tag{TC.41.2}
+\]
+
+Thus object-per-dimension acquires coefficient-sensitive vertical motion:
+torsion in one degree becomes a connecting class in the adjacent degree.
+This does not give ETP a self-pairing; that is now an explicit candidate
+adapter rather than an implicit analogy.
+
+For (X_A), the full affine envelope proves that a bare pinch torsor has no
+nonconstant absolute point observer. Ordered pairs behave differently:
+
+\[
+(u\lambda_2+c)-(u\lambda_1+c)=u(\lambda_2-\lambda_1).
+\tag{TC.41.3}
+\]
+
+The difference order is a translation-free relative observer. Typed
+complexes should therefore distinguish absolute sections from diagonal
+comparisons; the latter can cancel gauge data that obstructs the former.
+
+An even lattice supplies the first complete intrinsic-action adapter:
+
+\[
+L\to(A_L,b_L,q_L)
+\to w_L(x)=e^{\pi i q_L(x)}
+\to\widehat w_L
+\to T_L.
+\tag{TC.41.4}
+\]
+
+The pairing identifies (A_L) with its Pontryagin dual, and
+
+\[
+\widehat w_L(s)=e^{-\pi i q_L(s)}G(q_L),
+\qquad |G(q_L)|^2=|A_L|.
+\tag{TC.41.5}
+\]
+
+Hence (|A_L|^{-1/2}T_L) is unitary. This adapter cannot be transported to
+an abstract ETP or (X_A) residual group without preserving the pairing and
+quadratic refinement.
+
+Algebraic quotient cells now carry a genuine deformation object. For
+(u=t^r),
+
+\[
+L_{k[t]/k[t^r]}
+=[B\xrightarrow{rt^{r-1}}Bdt].
+\tag{TC.41.6}
+\]
+
+In tame characteristic its (H_0) length is the ramification divisor
+((r-1)[0]); in wild characteristic (H_{-1}) persists. This supplies a
+concrete differential object-per-dimension realization: the two terms of the
+cotangent complex occupy adjacent derived degrees, with deformation and
+obstruction behavior read from their homology.
+
+The profinite sector supplies the complementary measure key. Compatible
+finite quotients and normalized measures define Haar cylinder integration,
+and their marked adjacency operators intertwine under pullback. The
+quadratic and profinite sectors therefore meet at character-diagonalized
+transfer while contributing distinct source structures:
+
+\[
+\boxed{
+\text{intrinsic action key}
+\quad+\quad
+\text{compatible measure key}.}
+\tag{TC.41.7}
+\]
+
+This is the new typed-complex contract. A semantic object may expose a
+residual groupoid, but dualization, weighting, integration, and evolution
+remain separate constructors with separate proof obligations.
+
+Reflective r8 records 33 subjects and 39 constructors. It may compose an
+ETP pairing candidate into the proved quadratic/transfer ladder, or a
+profinite completion candidate into an analytic path route, thereby making
+consequences visible. Six candidate edges remain externally checked;
+reflection supplies visibility, never ingestion authority.

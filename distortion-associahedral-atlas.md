@@ -317,3 +317,45 @@ Failed probes should remain reopenable.  Only the tested claim and its exact
 scope are frozen.
 
 > **Freeze evidence, not ontology.**
+
+## 15. Post–Theory-49 amplituhedron adapter
+
+Theory 49 constructs the previously missing positive-geometry adapter in a
+bounded but nontrivial sector.  Cyclic triangulation flips lift to source
+tetrahedron boundaries, overlap pentagons lift to source \(4\)-simplex
+boundaries, and their target canonical forms agree after all internal poles
+cancel.
+
+For every positively oriented convex quadrilateral, the maximal-minor Hodge
+circuit of the four affine wall functions has two signed halves equal to the
+canonically normalized adjoint.  In the selected
+\(\mathcal A_{5,2,2}\) lift fiber this is
+
+\[
+300h_{01}+150h_{12}
+=150h_{23}+300h_{34}
+=450(1-4a).
+\]
+
+The primitive wall circuit also directs four interval and two point fibers
+of positive redundancy certificates.  Hence one wall-relation line controls
+two triangulation decompositions of the canonical form and alternative
+positive factorizations of inactive Plücker functions.
+
+This does not collapse the Theory-48 gate filtration.  Canonical forms
+survive a tested nonaffine projective transformation whose edge lengths and
+angles vary.  For square \(J\), metric volume is the orientation quotient
+
+\[
+\det(J^{\mathsf T}GJ)=\det(G)(\det J)^2.
+\]
+
+The amplituhedron packet therefore adds an explicit row to the atlas:
+
+| carrier | canonical observer | coefficient observer | metric observer | proof observer |
+|---|---|---|---|---|
+| positive lift quadrilateral | adjoint over four physical poles | raw and primitive wall Hodge circuits | fiber Gram form and projector | triangulation tetrahedra and pentagon 4-simplex |
+
+The higher-corank reopening is now sharper.  A pentagon has relation-space
+dimension two and adjoint degree two, so the successor must construct an
+adjoint from the whole relation space rather than select one circuit.

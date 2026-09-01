@@ -4657,3 +4657,133 @@ The mature common pattern is
 No universal residual is asserted.  The strength of the typed complex is
 that exact agreement, controlled loss, and the absence of an adapter become
 equally visible mathematical facts.
+
+## 45. Post–Work-720 positive folds and wall-relation objects
+
+Theory 49 realizes the relative observer packet inside small amplituhedra.
+A positive source map is retained together with its target image, lift
+fiber, source chains, canonical form, Hodge relation, metric residual, and
+observer gates:
+
+\[
+\boxed{
+(S_+\xrightarrow{Z}Y,
+\operatorname{Fib}_+(Y),C_\bullet(S),\Omega_Y,
+c_Z,c_W,\Delta,\Gamma).}
+\tag{TC.45.1}
+\]
+
+The two circuit fields in (TC.45.1) are intentionally separate.  The source
+circuit belongs to the kernel of the source-to-target presentation matrix;
+the wall circuit belongs to relations among active residual boundary
+functions.  In the selected \(\mathcal A_{5,2,2}\) packet their arities are
+five and four.  They instantiate the same maximal-minor/Hodge mechanism but
+are not one object.
+
+For a minimal cyclic \(k=1\) map, the source circuit has an exact higher
+meaning:
+
+\[
+C(T_+)-C(T_-)=\partial\Delta^{m+1}.
+\tag{TC.45.2}
+\]
+
+The semantic fold identifies the two target triangulations, while the
+source simplex remains a proof object.  Polygon flips refine this statement:
+each flip difference is a tetrahedron boundary, commuting squares cancel
+their tetrahedra, and an overlap pentagon retains the boundary of a source
+\(4\)-simplex.
+
+The active-wall relation of any positively oriented convex quadrilateral is
+even more tightly coupled to semantics.  If
+
+\[
+c_i=(-1)^i\det W_{\widehat i},
+\]
+
+then its two signed halves equal the canonically normalized adjoint
+numerator:
+
+\[
+\boxed{N=\sum_{c_i>0}c_ih_i
+=\sum_{c_i<0}(-c_i)h_i.}
+\tag{TC.45.3}
+\]
+
+After division by \(\prod_i h_i\), the two sides are the two triangulation
+partial fractions of the canonical form.  In the
+\(\mathcal A_{5,2,2}\) fiber, the primitive relation
+\((2,1,-1,-2)\) also directs every positive coefficient fiber
+
+\[
+\{\lambda\ge0:W^{\mathsf T}\lambda=v\}.
+\tag{TC.45.4}
+\]
+
+Its four interval fibers retain alternative positive factorizations, while
+two rigid fibers are points.  The raw cofactor magnitude supplies canonical
+residue normalization; the primitive circuit supplies direction; the sign
+support supplies positive alternatives.  The typed complex must retain all
+three releases rather than replacing the raw circuit by an unlabelled
+relation line.
+
+Canonical and metric geometry are connected by a lossy adapter.  For square
+\(J\),
+
+\[
+\det(J^{\mathsf T}GJ)=\det(G)(\det J)^2.
+\tag{TC.45.5}
+\]
+
+Metric volume retains \(|\det J|\); the canonical top form retains
+\(\det J\).  Orientation is therefore the relative residual of the
+canonical-to-metric release.  Similarly, tensoring coefficient deletion
+with the determinant line converts commuting coefficient extractions into
+anticommuting oriented residues.
+
+The positive packet fills relative degrees with concrete objects:
+
+\[
+\begin{array}{c|l}
+0&\text{target, lift, wall value, canonical coefficient},\\
+1&\text{positive map, fiber direction, chart and metric defect},\\
+2&\text{wall syzygy, oriented residue, flip boundary},\\
+3&\text{pentagon shell and source higher filler}.
+\end{array}
+\tag{TC.45.6}
+\]
+
+This strengthens object-per-dimension without assigning one named operation
+to every absolute dimension.  Relative degree records where an object
+attaches and what boundary it controls.
+
+The first higher-corank signal is exact but bounded:
+
+\[
+\dim\ker Z^{\mathsf T}
+=\dim\ker W^{\mathsf T}
+=\deg N
+\tag{TC.45.7}
+\]
+
+for four cyclic polygons and the selected \(\mathcal A_{5,2,2}\) fiber.
+A pentagon already shows why (TC.45.3) cannot be repeated with one vector:
+its relation space and adjoint degree are both two.  The next typed object
+must therefore be constructed from the full relation space—through exterior
+or compound data—rather than by selecting a privileged circuit.
+
+Reflection found (TC.45.3) only after the corpus was frozen without
+candidate fields.  It also proposed three false statements and one untyped
+ETP bridge, all rejected or deferred by an independent reconstruction.  The
+resulting methodological rule is part of the architecture:
+
+\[
+\boxed{
+\text{reflective search is a visibility observer, not a proof morphism}.}
+\tag{TC.45.8}
+\]
+
+Raw EML remains a negative control: a common associahedral carrier does not
+make its operation associative.  ETP remains an open adapter because Hodge
+notation and simplex fillers do not yet provide a native interpretation or
+proof constructor.

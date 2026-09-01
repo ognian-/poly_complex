@@ -4149,3 +4149,119 @@ syzygy modules, test whether the rooted five-facet affine window has an
 all-\(n\) explanation, and construct guarded analytic macro-folds whose EML
 values, jets, branches, and occurrence roles genuinely admit associahedral
 adapters.
+
+## 48. Post–Work-720 amplituhedra as positive operation folds
+
+Theory 49 supplies an actual positive map whose lost presentation data can
+be followed through source, boundary, coefficient, and metric observers.
+For a minimal cyclic \(k=1\) amplituhedron, the map fold has a circuit
+interval as its residual fiber and an oriented source simplex as its proof
+filler:
+
+\[
+\boxed{
+\text{two positive triangulations}
+\xrightarrow{\text{fold}}
+\text{one canonical target},
+\qquad
+C(T_+)-C(T_-)=\partial\Delta^{m+1}.}
+\tag{OFG.48.1}
+\]
+
+Every polygon flip is the boundary of its source tetrahedron.  Independent
+flips cancel on an associahedral square, while an overlap pentagon retains
+the oriented boundary of a source \(4\)-simplex.  The fold thus has nested
+proof fibers: edges retain tetrahedra and two-dimensional overlap coherence
+retains the next simplex.
+
+The \(\mathcal A_{5,2,2}\) example separates two fold stages.  Its ambient
+source circuit
+
+\[
+c_Z=(1,-4,6,-4,1)
+\]
+
+generates the two-dimensional lift chart
+
+\[
+C(a,b)=C+(a,b)^{\mathsf T}c_Z.
+\tag{OFG.48.2}
+\]
+
+Positivity turns this chart into a quadrilateral.  The four active boundary
+walls have their own relation
+
+\[
+c_W=(2,1,-1,-2),
+\tag{OFG.48.3}
+\]
+
+which belongs to the residual boundary presentation, not the source-column
+presentation.
+
+The wall fold has two exact outputs.  First, the raw Hodge circuit gives the
+canonical adjoint:
+
+\[
+300h_{01}+150h_{12}
+=150h_{23}+300h_{34}
+=450(1-4a).
+\tag{OFG.48.4}
+\]
+
+Dividing the two halves by the wall product gives the two triangulation
+forms.  Second, every positive representation of an inactive Plücker
+function has the form
+
+\[
+\lambda_0+t c_W,
+\qquad \lambda_0+t c_W\ge0.
+\tag{OFG.48.5}
+\]
+
+Four such proof fibers are intervals and two are points.  Their endpoints
+are alternative positive factorizations folded to one affine function.  The
+same residual direction therefore organizes both canonical decomposition
+and positive certificate decomposition.
+
+For any positively oriented convex quadrilateral, this is a generic wall
+theorem.  If \(c_i=(-1)^i\det W_{\widehat i}\), then
+
+\[
+\boxed{
+N=\sum_{c_i>0}c_ih_i
+=\sum_{c_i<0}(-c_i)h_i,}
+\tag{OFG.48.6}
+\]
+
+with \(N\) the canonically normalized adjoint.  Positive wall rescaling and
+coherent wall reordering preserve the theorem, but primitive normalization,
+orientation, and positivity may not be discarded.
+
+Metric realization is a separate fold.  For square \(J\),
+
+\[
+\det(J^{\mathsf T}GJ)=\det(G)(\det J)^2.
+\tag{OFG.48.7}
+\]
+
+The metric fold maps the oriented canonical Jacobian to its absolute-value
+volume shadow.  The lost sign must be carried as an orientation residual.
+Nonaffine projective transformations can preserve the canonical form while
+changing all local metric profiles, so projective and metric folds remain
+separate arrows.
+
+The first higher-corank obstruction is productive.  A pentagon has a
+two-dimensional wall-relation space and a quadratic adjoint, so no single
+linear circuit half can implement (OFG.48.6).  The next operation fold must
+take a relation *space* or higher relation complex as input and output its
+higher-degree adjoint.  Candidate constructions include exterior powers,
+compound minors, and secondary positive fibers.
+
+Reflection is useful here only as a search fold from a typed corpus to a
+short candidate list.  Its output is not semantic equality.  In this
+campaign an independent checker retained four of eight candidates, rejected
+three, and deferred the untyped ETP route.  Raw EML reassociation remained
+false despite sharing the associahedral carrier.  These controls ensure that
+the positive fold enlarges the operation geometry without turning common
+incidence into a universal equivalence.

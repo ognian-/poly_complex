@@ -9,11 +9,11 @@ import runpy
 
 
 IDENTIFIER = "Coh_poly/work599-rank-d-cellular-realization/v1"
-EXPECTED_REPORT_DIGEST = "05f31df93f8bf51eba4d97dd957aeb9949e5d69525fb290d4a1b6fa07eb884ea"
+EXPECTED_REPORT_DIGEST = "f5be4887f3a73755c669453ebeb3d147ea09cdd6acc17ea04c9aeb153f0fb925"
 ARCHIVE_PATH = "evidence/rank-d-cellular-realization-v1.json"
-EXPECTED_ARCHIVE_SHA256 = "18e07c124bc04a2f7d28491c073b663a7737828a10f2624cc5d95c4f81e288f6"
+EXPECTED_ARCHIVE_SHA256 = "f91bdb426325223c5c53ed5304c0034e2852c0100e3fcc02df95d34cfed9e0f2"
 SOURCE_PINS = (
-    ("work-598.md", "09d5987928601cb2b032863c36d5832a936bbbd17f3304fcd4f62a158fa1d190"),
+    ("work-598.md", "0afaf526f8c86d429b3666fc5a7bf2d8322f2d6c5d3b7763aaf20a93169220f3"),
     ("apoly/rank_d_composite_resolution.py", "65c3ed99870e8981d50bed7572137db81b2c9dfecfd95011a36345eb92bc6147"),
     ("evidence/rank-d-composite-resolution-v1.json", "303fc90797241d918f7801ca693af60813fa6c4df406c61cc24d4d6bcbf16986"),
 )

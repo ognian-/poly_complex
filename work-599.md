@@ -3,21 +3,21 @@
 Status: complete. Date: 2026-09-01.
 
 The algebraic reopening is now an actual topological theorem. For every
-(N\ge2), (d\ge1), and (A\in M_d(\mathbb Z/N)), begin with the
+\(N\ge2\), \(d\ge1\), and \(A\in M_d(\mathbb Z/N)\), begin with the
 two-complex
 
 \[
 K_d=\langle x,z\mid r_0:x,r_1:x,\ldots,r_d:x\rangle.
 \]
 
-It has one vertex, two edges, (d+1) repeated (x)-faces,
-(\pi_1(K_d)=\mathbb Z\), and
+It has one vertex, two edges, \(d+1\) repeated \(x\)-faces,
+\(\pi_1(K_d)=\mathbb Z\), and
 
 \[
 H_2(\widetilde K_d)\cong R^d
 \]
 
-on the path-difference basis (e_i-e_{i+1}). Attach (2d) three-cells
+on the path-difference basis \(e_i-e_{i+1}\). Attach \(2d\) three-cells
 along the columns of
 
 \[
@@ -32,10 +32,10 @@ S_A=\begin{bmatrix}-(qI_d-NA)\\N^2I_d\end{bmatrix}.
 \]
 
 Whitehead's low-degree sequence for the simply connected three-skeleton
-makes (\pi_3\to H_3) surjective. Choose spherical preimages of the (d)
-columns of (S_A) and attach (d) four-cells.
+makes \(\pi_3\to H_3\) surjective. Choose spherical preimages of the \(d\)
+columns of \(S_A\) and attach \(d\) four-cells.
 
-With (B_d) the path-difference matrix, the universal-cover cellular
+With \(B_d\) the path-difference matrix, the universal-cover cellular
 complex is
 
 \[
@@ -73,10 +73,10 @@ The cell count is exactly
 
 Thirty-five rank/modulus chain controls pass, including prime, prime-power,
 even, and mixed composite moduli through rank five. The construction is
-finite but not claimed regular. The spherical lifts of the (S_A) classes
+finite but not claimed regular. The spherical lifts of the \(S_A\) classes
 are choices; their independence at the level of the complete homotopy type
 is not claimed. They do not affect the displayed homology or the promoted
-deck-equivariant (\pi_2/\pi_3) result.
+deck-equivariant \(\pi_2/\pi_3\) result.
 
 Reference: [J. H. C. Whitehead, *A Certain Exact Sequence*
 (1950)](https://doi.org/10.2307/1969511).

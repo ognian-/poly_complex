@@ -3790,3 +3790,148 @@ The emerging operation-fold geometry is therefore
 Its next frontiers are explicit adapters: ETP duality, the complete (X_A)
 action, cross-lineage algebraic moduli, a larger arithmetic reflector,
 analytic path completion, and a natural external dynamical realization.
+
+---
+
+## 45. Post–Work-671 orbital operation-fold geometry
+
+Theory 46 supplies the missing representation theorem for transfer folds.
+For finite $H$-sets $X,Y$, every symmetry-compatible linear operation has a
+unique orbital kernel:
+
+\[
+\operatorname{Hom}_H(R[X],R[Y])
+\cong R^{H\backslash(Y\times X)}.
+\tag{OFG.45.1}
+\]
+
+The basic geometric unit is therefore not necessarily a scalar face or a
+group element. It may be a relation class $[y,x]$ under simultaneous source
+symmetry. An orbital coefficient measures how strongly the operation moves
+the whole class of source placements into the whole class of target
+placements.
+
+Weighted incidence realizes this kernel. A span
+
+\[
+X\xleftarrow{}S\xrightarrow{}Y
+\]
+
+places witnesses over pairs $(y,x)$; linearization folds each such fibre by
+summing its weights. Two witness complexes may have the same orbital
+operator while differing geometrically. This gives a precise three-level
+picture:
+
+\[
+\boxed{
+\text{witness geometry}
+\longrightarrow
+\text{pair kernel}
+\longrightarrow
+\text{orbital kernel}.}
+\tag{OFG.45.2}
+\]
+
+The first arrow forgets decomposition of fibre totals. The second forgets
+placement within a symmetry orbit. Neither loss should be reversed without
+extra data.
+
+Composition is nested folding over the shared middle object:
+
+\[
+(L\star K)(z,x)=\sum_yL(z,y)K(y,x).
+\tag{OFG.45.3}
+\]
+
+At the witness level this is a fibre product. At the orbital level its
+integer structure constants count compatible middle placements. This is the
+common operation behind matrix multiplication, regular convolution, the
+$X_A$ relative algebra, and finite path propagation.
+
+Closing the endpoints gives periodic geometry:
+
+\[
+\operatorname{tr}(T^m)
+=\sum_{\text{closed witness paths}}\prod\text{weights}.
+\tag{OFG.45.4}
+\]
+
+The formal zeta
+
+\[
+\det(I-zT)^{-1}
+=\exp\left(\sum_{m\ge1}\frac{\operatorname{tr}(T^m)}m z^m\right)
+\tag{OFG.45.5}
+\]
+
+is therefore a generating fold of closed orbital histories. This conclusion
+is exact for finite transitions and formal series. It does not turn the
+history complex into a continuum path integral or a hyperbolic flow.
+
+The orbital construction lifts through dimensions. If $C_n=R[X_n]$, then
+
+\[
+\operatorname{End}_H^r(C)
+\cong\prod_nR^{H\backslash(X_{n+r}\times X_n)}
+\tag{OFG.45.6}
+\]
+
+with boundary $\delta\phi=d\phi-(-1)^r\phi d$. A degree-zero fold is valid
+globally only when it commutes with incidence. A degree-one orbital kernel
+is a homotopy between two such folds. Thus higher cells encode not only
+evolution sequences but compatibility and deformation of transfer laws.
+
+The geometry specializes in informative ways:
+
+- on a torsor, an orbital is a relative displacement, so composition is
+  group convolution;
+- on $X_A$, affine translation disappears from a pair and unit orbits of
+  the difference become the transfer basis;
+- on a root cover, winding translates the deck torsor and produces a branch
+  convolution algebra;
+- for logarithmic EML, the deck fibre is infinite and different observers
+  fold it differently: values retain it, jets erase it, and an outer
+  exponential descends;
+- on a discriminant module, the lattice pairing and quadratic refinement
+  add a metric-like Fourier transform and Weil phase to the same regular
+  orbital algebra;
+- on a profinite tower, a single virtual transfer is a compatible family of
+  finite orbital kernels rather than a materialized infinite matrix.
+
+Metric geometry remains an enrichment. A Hermitian structure supplies
+adjoints, orthogonal projectors, operator norms, and unitarity. The finite
+Weil panel has this structure and its normalized quadratic transfer is
+unitary. Bare orbital incidence does not determine edge lengths, face angles,
+curvature, or an energy. Those quantities may select a preferred operator,
+but are not needed to represent all equivariant linear ones.
+
+Factorization shows the same distinction. The Weil package enriches the
+Gram/discriminant object but is constant on an embedding fibre with fixed
+Gram. It cannot reverse the factorization fold. A genuine arithmetic Hecke
+geometry would require new correspondences between objects, not more
+spectral analysis of one object.
+
+The operation-fold diagram is now
+
+\[
+\boxed{
+\begin{array}{ccccc}
+\text{witness complex}
+&\longrightarrow&
+\text{orbital transfer}
+&\longrightarrow&
+\text{fold/trace}\\
+\downarrow&&\downarrow&&\downarrow\\
+\text{higher incidence}
+&\longrightarrow&
+\text{endomorphism dg algebra}
+&\longrightarrow&
+H^0/\text{periodic semantics}.
+\end{array}}
+\tag{OFG.45.7}
+\]
+
+Optional pairing, phase, measure, metric, branch, and analytic structures
+decorate this diagram. Their independence is now a strength: the same
+orbital carrier can compare lineages while each source retains the
+mathematics that selects its meaningful folds.

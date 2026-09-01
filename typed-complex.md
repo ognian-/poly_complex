@@ -4261,3 +4261,139 @@ ETP pairing candidate into the proved quadratic/transfer ladder, or a
 profinite completion candidate into an analytic path route, thereby making
 consequences visible. Six candidate edges remain externally checked;
 reflection supplies visibility, never ingestion authority.
+
+---
+
+## 42. Post–Work-671 orbital transfer as the linear semantics of a typed complex
+
+Theory 46 identifies the universal linear layer beneath the source-selected
+action and measure ladder. If $H$ acts on finite typed objects $X,Y$, then
+
+\[
+\boxed{
+\operatorname{Hom}_H(R[X],R[Y])
+\cong R^{H\backslash(Y\times X)}.}
+\tag{TC.42.1}
+\]
+
+An equivariant operation is therefore a kernel on diagonal orbitals. The
+result applies before any Fourier transform, perfect pairing, metric,
+quadratic refinement, or preferred dynamics is chosen.
+
+This gives a typed complex a new optional linear-semantic record:
+
+\[
+\mathcal K_{\mathrm{lin}}
+=\bigl(H,\{X_n\},\{d_n\},\{R^{H\backslash(X_m\times X_n)}\}\bigr).
+\tag{TC.42.2}
+\]
+
+Here $X_n$ is the finite residual or cellular basis placed in dimension $n$,
+$d_n$ is an equivariant incidence transfer, and each cross-degree orbital
+module stores all symmetry-compatible linear operations from dimension $n$
+to dimension $m$. Dimension does not determine the semantic type; it locates
+the objects whose relation kernel is being represented.
+
+Weighted correspondences present these modules:
+
+\[
+\frac{\{H\text{-equivariant weighted spans }X\leftarrow S\to Y\}}
+{\text{equal fibrewise totals}}
+\simeq R^{H\backslash(Y\times X)}.
+\tag{TC.42.3}
+\]
+
+The correspondence side retains witnesses, placement, copying, and
+provenance. The orbital side retains precisely the linear transfer. Thus a
+typed complex may carry both without conflation: the passage from a proof or
+geometric complex to its orbital operator is a controlled quotient, not an
+assertion that geometry is only a matrix.
+
+For a bounded permutation-chain complex $C_n=R[X_n]$, the cross-degree
+orbital modules assemble into
+
+\[
+\operatorname{End}_H^r(C)
+\cong\prod_nR^{H\backslash(X_{n+r}\times X_n)},
+\qquad
+\delta\phi=d\phi-(-1)^r\phi d.
+\tag{TC.42.4}
+\]
+
+This is the orbital endomorphism dg algebra. Its degree-zero cycles are
+typed chain operations, its degree-zero boundaries are null-homotopic
+operations, and its degree-one elements are homotopy witnesses. Consequently
+
+\[
+H^0\operatorname{End}_H^\bullet(C)
+=\{\text{chain transfers}\}/\{\text{chain homotopies}\}.
+\tag{TC.42.5}
+\]
+
+Object-per-dimension is now operationally strong: an object in every degree,
+an orbital relation between degrees, a differential selecting compatible
+families, and higher operators witnessing their coherence.
+
+The lineage adapters occupy distinct specializations:
+
+- the poly complex uses cellular bases, incidence kernels, and declared
+  geometric symmetries;
+- ETP uses proof-cell degrees, coefficient-natural transfers, and Bockstein
+  compatibility, while a perfect pairing remains a separate gate;
+- a regular residual torsor turns orbitals into group differences and
+  convolution;
+- $X_A$ uses the affine action, giving $\mathbb C[Q]^U$ on relative
+  difference orbitals even though absolute point invariants are constant;
+- a root cover uses its deck torsor, whereas logarithmic EML requires an
+  infinite-deck completion not supplied by finite controls;
+- groupoid presentation changes preserve convolution at the Morita level,
+  not as a literal orbital coordinate table;
+- profinite regular objects replace one finite kernel by a compatible inverse
+  system on cylinder observables.
+
+Source-selected enrichments are attached above this representation record:
+
+\[
+\begin{array}{c|c}
+\text{extra structure}&\text{new operation}\\
+\hline
+\text{character dual}&\text{spectral coordinates}\\
+\text{perfect pairing}&\text{internal Fourier transform}\\
+\text{quadratic refinement}&\text{Weil phase and quadratic transfer}\\
+\text{positive compatible measure}&\text{probability/integration}\\
+\text{metric or Hermitian form}&\text{adjoint, norm, unitarity}\\
+\text{transition correspondence}&\text{path powers, traces, formal zeta}\\
+\text{analytic topology}&\text{operator completion and convergence}.
+\end{array}
+\tag{TC.42.6}
+\]
+
+No row follows from the abstract orbital module. In particular, classifying
+all equivariant transfers does not select a preferred one. The arithmetic
+line selects quadratic convolution because the lattice supplies $q$; a root
+cover supplies deck translation; a generic EML or poly complex supplies
+neither without an adapter.
+
+Reflective r9 records the proved constructors separately from eight visible
+candidate edges. The orbital theorem makes their downstream consequences
+easy to calculate, but the actual $X_A$ action, ETP duality, arithmetic Hecke
+correspondences, infinite-log completion, analytic path measure, external
+dynamics, categorified provenance, and nonlinear transfer remain under
+distinct external proof obligations.
+
+The mature typed-complex architecture is therefore
+
+\[
+\boxed{
+\text{typed objects and incidence}
+\to
+\text{symmetry groupoid}
+\to
+\text{orbital kernel category}
+\to
+\text{optional source-selected enrichments}.}
+\tag{TC.42.7}
+\]
+
+This is a common substrate for the lineages, not a collapse of their
+mathematical content.

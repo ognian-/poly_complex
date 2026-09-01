@@ -3428,3 +3428,111 @@ with Fitting, scalar, and full-action observers attached at different
 stages. The next mathematical tests are a true ramification stack,
 nonrigid sign groupoids, higher Postnikov folds, and nonlinear EML branch
 transport.
+
+---
+
+## 42. Post–Work-626 metric descent and attaching-lift fibres
+
+Finite cyclic realization turns the Laurent fold into a block-circulant
+operator. On the degree-\(m\) cover,
+
+\[
+q\longmapsto Q_m=T_m-I_m,
+\tag{OFG.42.1}
+\]
+
+and the cellular Hodge operator is built from the adjacent folds
+
+\[
+\Delta_k=D_{k+1}D_{k+1}^{\mathsf T}+D_k^{\mathsf T}D_k.
+\tag{OFG.42.2}
+\]
+
+Over \(\mathbb C\), Fourier transform splits this virtual cyclic geometry
+into the Laurent fibres \(q=\zeta-1\). The finite cover is therefore an
+exact meeting point of the polynomial coordinate, the topological deck
+fold, and a declared metric realization. Its integral middle torsion remains
+outside real Hodge nullity.
+
+Orientation now has a two-step metric geometry. Reversing the cyclic deck
+coordinate is an orthogonal permutation of lifted cells. Re-expressing that
+reversed object in the normalized \(-A\) presentation is generally
+nonorthogonal. The standard unit trace difference is
+
+\[
+4Nm(0,0,\operatorname{tr}(GA),
+\operatorname{tr}(GA)+\operatorname{tr}A,\operatorname{tr}A).
+\tag{OFG.42.3}
+\]
+
+Thus a fold may be geometrically isometric while its chosen normal form is
+metrically distorted. Transporting the Gram through the fold restores the
+isometry. The metric datum belongs to the fold chart and its transition
+map, not merely to the orientation-free object.
+
+This supplies a concrete metric reading of the CRT obstruction. The strict
+rank-one formula
+
+\[
+\operatorname{tr}\Delta_4
+=m(N^4+2+N^2a^2+2Na)
+\tag{OFG.42.4}
+\]
+
+selects a local plus or minus chart once signed equivalence is known. The
+incompatible patterns for \((1,5)\) and \((1,7)\) at \(N=12\) are the same
+reduced-\(H^0\) cocycles found in Theory 42. The trace is only a gauge
+reader: local transported metrics agree, while their transports cannot be
+synchronized globally.
+
+There is also an exact factorization fold. Cauchy–Binet expresses a spectral
+coefficient as
+
+\[
+e_j(DD^{\mathsf T})
+=\sum_{|I|=|J|=j}\det(D_{I,J})^2.
+\tag{OFG.42.5}
+\]
+
+The determinantal chart remembers divisibility and thickness; the metric
+chart sums squared sizes. Neither reflects the other. They are two
+nonconservative folds of one minor object.
+
+The strongest boundary appears at the top cell. For the three-skeleton,
+
+\[
+0\to\Gamma(M_A)\to\pi_3(\widetilde Y_A)
+\to H_3(\widetilde Y_A)\to0,
+\tag{OFG.42.6}
+\]
+
+so the possible ordered four-cell lifts form a
+\(\Gamma(M_A)^d\)-torsor. Cellularization folds this entire fibre to one
+boundary matrix and hence to one fixed-Gram Hodge object:
+
+\[
+\boxed{
+\Gamma(M_A)^d\text{-lift fibre}
+\longrightarrow \{D_4=S_A\}
+\longrightarrow \{\Delta_\bullet\}.}
+\tag{OFG.42.7}
+\]
+
+The fold is provably many-to-one. Cup/Hopf, Whitehead, Postnikov, or
+\(\pi_4\) data is required to test whether the hidden fibre contains
+distinct \(X_A\) homotopy types. The Hopf-cell comparison proves the general
+possibility, not the family-specific classification.
+
+Operation-fold geometry has therefore gained a tenth axis:
+
+\[
+\boxed{
+\text{metric chart}+\text{transport cocycle}
++\text{secondary attaching fibre}.}
+\tag{OFG.42.8}
+\]
+
+Its next discovery problem is not to invent a finer chain metric. It is to
+construct a self-equivalence-invariant secondary fold that is demonstrably
+nonconstant on an \(X_A\) attaching-lift fibre, while retaining the exact
+metric and determinantal adapters already proved.

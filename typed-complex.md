@@ -3904,3 +3904,118 @@ The live successors are attaching-lift invariants, algebraic ramification,
 higher Postnikov data, exponent-\(N^e\) divided powers, nonrigid sign
 groupoids, nonlinear branch-aware EML germs, and conservative subcategories
 for Fitting and \(\Gamma\).
+
+---
+
+## 39. Post–Work-626 finite-cover metrics and the secondary boundary
+
+The orientation-realization family now has an exact finite metric probe. The
+degree-\(m\) cyclic cover is obtained from the Laurent boundary by
+
+\[
+q=z-1\longmapsto Q_m=T_m-I_m,
+\tag{TC.39.1}
+\]
+
+and has cell ranks \(m(1,2,d+1,2d,d)\). Its integral homology is
+
+\[
+H_0=H_1=\mathbb Z,\qquad
+H_2=\operatorname{coker}(mNA),\qquad
+H_3=\ker(mNA),\qquad H_4=0.
+\tag{TC.39.2}
+\]
+
+The real Hodge kernels see only \((1,1,0,0,0)\), while finite torsion can
+survive in degrees two and three. This creates a clean typed distinction
+between homological nullity, arithmetic torsion, and nonzero metric
+spectrum.
+
+With a declared chain Gram, the Hodge construction is
+
+\[
+D\longmapsto D^\dagger,\qquad
+\Delta_k=D_{k+1}D_{k+1}^\dagger+D_k^\dagger D_k.
+\tag{TC.39.3}
+\]
+
+It is functorial under *metric transport*, not under bare module or
+presentation equivalence. Literal deck reversal is an orthogonal isometry;
+normalization to the standard \(-A\) chart and integral lift shears can
+distort the unit metric. Pulling the Gram through the explicit chain map
+restores isometry. This adds a metric gauge coordinate to the typed-complex
+contract:
+
+\[
+\boxed{(\text{object},\text{presentation},\text{Gram},\text{transport}).}
+\tag{TC.39.4}
+\]
+
+The fold and metric lines now intersect sharply. In a canonical rank-one
+chart,
+
+\[
+\operatorname{tr}\Delta_4
+=m(N^4+2+N^2a^2+2Na)
+\tag{TC.39.5}
+\]
+
+is strict and makes the local CRT sign cocycle visible. Transporting each
+local metric through its chosen reversal removes the local discrepancy, but
+there is no single global transport when the signs fail to descend. Metric
+comparison is therefore a gauge witness for a fold obstruction, not a new
+topological invariant.
+
+Factorization and Hodge geometry meet without collapsing through
+Cauchy–Binet:
+
+\[
+e_j(DD^{\mathsf T})
+=\sum_{|I|=|J|=j}\det(D_{I,J})^2.
+\tag{TC.39.6}
+\]
+
+Fitting data keeps ideals and scheme-theoretic thickness; Hodge data keeps
+metric magnitudes and spectral aggregation. Explicit controls show
+nonreflection in both directions. The common minor family is the adapter,
+not an identification of the two observers.
+
+This also clarifies three other lineages. EML pullback metrics
+\(J^{\mathsf T}GJ\) and cellular Grams \(D^{\mathsf T}GD\) share an
+algebraic pattern but act on semantic jets and incidences respectively. ETP
+proof metrics may linearize a proof boundary, while the operation graph
+forgets whether a proof \(2\)-cell fills it. Object-per-dimension Hodge
+couples adjacent chain degrees, but it cannot see a spherical attaching
+lift with fixed Hurewicz image.
+
+That last loss is exact. If \(Y_A\) is the three-skeleton, then
+
+\[
+0\to\Gamma(M_A)\to\pi_3(\widetilde Y_A)
+\to H_3(\widetilde Y_A)\to0,
+\tag{TC.39.7}
+\]
+
+so the ordered four-cell choices form a
+\(\Gamma(M_A)^d\)-torsor. All boundary-matrix and lift-independent Gram
+observers are constant on it. The comparison
+\(S^2\vee S^4\) versus \(\mathbb{CP}^2\) proves that this blindness can
+hide a cup square. It does not classify the \(X_A\) lift choices.
+
+Reflective r6 consequently has two different arrows out of the lift torsor:
+
+\[
+\begin{array}{rcl}
+\Gamma(M_A)^d\text{-torsor}&\longrightarrow&
+\text{fixed chain/Hodge data}\quad\text{(proved constant)},\\
+\Gamma(M_A)^d\text{-torsor}&\dashrightarrow&
+\text{cup/Whitehead/Postnikov shadow}\quad\text{(candidate-only)}.
+\end{array}
+\tag{TC.39.8}
+\]
+
+The next legitimate promotion must construct the second arrow, prove its
+invariance under compatible self-equivalences, and find a nonconstant
+control inside the \(X_A\) family. Search can expose candidates; the
+homological sieve cannot certify them because it is constant on the very
+fibre under study.

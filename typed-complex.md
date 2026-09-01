@@ -4512,3 +4512,148 @@ The resulting architecture is
 Reflection may search this architecture for candidate defect laws, but
 positivity, range, congruence, incidence, arithmetic orbit, and branch checks
 remain external proof obligations.
+
+## 44. Post–Work-703 distortion cocycles and associahedral observer geometry
+
+Theory 48 supplies the first compositional calculus for a non-isometric
+typed attachment.  For
+
+\[
+J:(A,G_A)\longrightarrow(B,G_B),
+\qquad
+\Delta_J=J^{\mathsf T}G_BJ-G_A,
+\]
+
+composition is governed by
+
+\[
+\boxed{\Delta_{JK}=K^{\mathsf T}\Delta_JK+\Delta_K.}
+\tag{TC.44.1}
+\]
+
+This complete symmetric form is the metric 1-cell residual.  With the source
+metric it reconstructs the pulled-back target Gram form and hence its
+length, angle, volume, spectrum, and conditioning releases.  Rank, inertia,
+and sign survive source congruence.  A scalar norm does not obey the same
+law, and zero distortion means an isometric embedding on the declared
+source rather than an invertible map.
+
+For fold-compatible maps the residual refines into effective, vertical, and
+optimal-section mismatch parts.  If
+
+\[
+C=R+A_1P-QA_0,
+\]
+
+then
+
+\[
+\boxed{C_{21}=Q_2C_1+C_2P_1.}
+\tag{TC.44.2}
+\]
+
+Together with the effective and vertical distortion cocycles, this
+reconstructs the full composite defect.  All parenthesizations have the same
+normal form, so associahedral square and pentagon faces are semantically
+flat.  The primitive source shell nevertheless remains proof relevant until
+a higher filler is actually attached.
+
+The associahedron is therefore best regarded as a **comparison carrier**.
+One labelled complex supports distinct observers:
+
+\[
+\begin{array}{c}
+\text{combinatorial facet product}\\
+\text{canonical coefficient residue}\\
+\text{selected affine realization}\\
+\text{selected Euclidean metric}\\
+\text{analytic EML value and jet}\\
+\text{coefficient Hodge cell}\\
+\text{proof shell}.
+\end{array}
+\tag{TC.44.3}
+\]
+
+Their exact bounded filtration is
+
+\[
+84\text{ combinatorial/canonical products}
+\supset
+45\text{ affine products}
+\supset
+15\text{ isometric products}.
+\tag{TC.44.4}
+\]
+
+Canonical residues therefore survive losses of affine and metric product
+structure.  Conversely, raw EML demonstrates that associahedral incidence
+does not create associativity: all five safe four-input bracketings are
+separated by value, first jet, and pullback Gram even though their edge
+differences telescope around the pentagon.
+
+Object-per-dimension gains a relative grading rather than a fixed operation
+assignment:
+
+\[
+\boxed{
+0:\text{observable},\quad
+1:\text{transport/defect},\quad
+2:\text{relation among transports},\quad
+3:\text{relation among relations}.}
+\tag{TC.44.5}
+\]
+
+Two exact cross-degree laws now inhabit it.  Cellular metric defects assemble
+as
+
+\[
+\Delta_{\rm energy}=\Delta_1+d^{\mathsf T}\Delta_0d,
+\tag{TC.44.6}
+\]
+
+while a two-generator coefficient fibre has the oriented Koszul cell
+
+\[
+d_2=Jg,\qquad d_1d_2=0.
+\tag{TC.44.7}
+\]
+
+The latter extends to a compositional Hodge/cofactor square:
+
+\[
+JA=\operatorname{cof}(A)J,\qquad
+\operatorname{cof}(BA)=\operatorname{cof}(B)\operatorname{cof}(A),
+\qquad
+\Delta_{\operatorname{cof}(A)}
+=J\Delta_AJ^{-1}.
+\tag{TC.44.8}
+\]
+
+Thus factor-generator changes, coefficient syzygies, orientation, and metric
+distortion meet in one exact polynomial adapter.  Gram data alone does not
+retain the orientation sign.
+
+The resulting typed object is a **relative observer packet**.  It records
+only the semantic, metric, boundary, coefficient, branch, provenance, and
+proof fields defined for the attachment, together with their gates and
+transport laws.  This separates five notions which must not be identified:
+fold flatness, potential closedness, canonical boundary recursion, Koszul
+exactness, and proof filling.
+
+The mature common pattern is
+
+\[
+\boxed{
+\text{carrier}
+\longrightarrow
+\text{typed observers}
+\longrightarrow
+\text{gated adapters}
+\longrightarrow
+\text{transported residuals and higher witnesses}.}
+\tag{TC.44.9}
+\]
+
+No universal residual is asserted.  The strength of the typed complex is
+that exact agreement, controlled loss, and the absence of an adapter become
+equally visible mathematical facts.

@@ -4020,3 +4020,132 @@ nested folds, orbital compression, and face gluing.  Its vanishing should
 recover the exact Theory-47 calculus; its nonzero value should quantify the
 lost lengths, angles, volumes, energies, and spectra without pretending they
 were preserved.
+
+## 47. Post–Work-703 non-isometric folds on associahedral carriers
+
+Theory 48 completes the first part of that frontier.  A typed metric map
+
+\[
+J:(A,G_A)\longrightarrow(B,G_B)
+\]
+
+carries the full symmetric distortion
+
+\[
+\Delta_J=J^{\mathsf T}G_BJ-G_A,
+\]
+
+and composable maps satisfy
+
+\[
+\boxed{\Delta_{JK}=K^{\mathsf T}\Delta_JK+\Delta_K.}
+\tag{OFG.47.1}
+\]
+
+The lost metric geometry is therefore transported rather than summarized by
+a norm.  With \(G_A\), the form reconstructs the target Gram geometry seen
+from the source.  Its scalar length, angle, volume, spectral, and
+conditioning releases are useful but strictly less conservative.
+
+For completed-square fold coordinates, the defect has three reconstructing
+parts: effective distortion, vertical distortion, and the mismatch
+
+\[
+C=R+A_1P-QA_0.
+\]
+
+The third part obeys the bi-transport law
+
+\[
+\boxed{C_{21}=Q_2C_1+C_2P_1.}
+\tag{OFG.47.2}
+\]
+
+These laws give every parenthesization of an ordered fold chain one common
+normal form.  The associahedron consequently organizes coherent fold
+composition: square and pentagon paths have zero semantic holonomy.  This
+does not erase its higher source geometry.  The \(K_5\) boundary still has a
+primitive rank-one shell on all nine facets and needs a declared three-cell
+to fill it.
+
+The same carrier also exposes operations which do **not** fold coherently.
+For raw
+
+\[
+E(x,y)=e^x-\log y,
+\]
+
+the ternary associator has the exact witness \(e\), and the five safe
+four-input bracketings are distinct in value, first jet, and pullback Gram.
+Their edge differences sum to zero only because they are a potential
+coboundary.  Thus the associahedron distinguishes coherent composition from
+mere telescoping.
+
+Facet geometry has its own fold ladder:
+
+\[
+\boxed{
+84\text{ combinatorial/canonical}
+\supset
+45\text{ affine}
+\supset
+15\text{ isometric products}.}
+\tag{OFG.47.3}
+\]
+
+An associahedral facet always folds combinatorially to the product selected
+by its diagonal in the tested panel, and its canonical coefficient residue
+always factors.  A chosen Euclidean realization may fail the affine gate or
+carry a nonzero metric distortion.  The fold object must therefore retain
+which gate was crossed.
+
+At the coefficient level, the two-generator Koszul fold has an oriented
+adapter
+
+\[
+J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\qquad d_2=Jg.
+\]
+
+Generator changes and their syzygies compose through
+
+\[
+JA=\operatorname{cof}(A)J,\qquad
+\operatorname{cof}(BA)=\operatorname{cof}(B)\operatorname{cof}(A),
+\tag{OFG.47.4}
+\]
+
+while their distortion forms are conjugate:
+
+\[
+\Delta_{\operatorname{cof}(A)}
+=J\Delta_AJ^{-1}.
+\tag{OFG.47.5}
+\]
+
+This makes Hodge duality an actual fold adapter between generator and
+coefficient-syzygy fibres.  Orientation-preserving and reversing conformal
+maps may share the same Gram defect while differing by the sign with which
+they pass through \(J\); orientation is a residual invisible to metric
+compression.
+
+The operation-fold record is now relative:
+
+\[
+0:\text{state},\quad
+1:\text{map and defect},\quad
+2:\text{coherence or weighted boundary},\quad
+3:\text{shell or obstruction}.
+\tag{OFG.47.6}
+\]
+
+It is not tied to one operation per absolute dimension.  The same
+associahedral geometry can compare fold coherence, EML nonassociativity,
+canonical factorization, Euclidean distortion, Koszul exactness, and proof
+filling without collapsing them into one equivalence.
+
+The next fold frontier is to extend the coefficient Hodge square to longer
+syzygy modules, test whether the rooted five-facet affine window has an
+all-\(n\) explanation, and construct guarded analytic macro-folds whose EML
+values, jets, branches, and occurrence roles genuinely admit associahedral
+adapters.

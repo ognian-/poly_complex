@@ -4019,3 +4019,129 @@ invariance under compatible self-equivalences, and find a nonconstant
 control inside the \(X_A\) family. Search can expose candidates; the
 homological sieve cannot certify them because it is constant on the very
 fibre under study.
+
+---
+
+## 40. Post–Work-641 secondary fibres and derived descent
+
+The attaching-lift reopening now has a first realized quotient.  A typed
+complex should attach to every lossy constructor
+
+\[
+F:\mathcal E\longrightarrow\mathcal B
+\tag{TC.40.1}
+\]
+
+not merely its output, but the contract
+
+\[
+\boxed{
+(F,\operatorname{Fib}(F),\text{symmetry groupoid},
+\text{preserved data},\text{forgotten data}).}
+\tag{TC.40.2}
+\]
+
+For a surjective homomorphism, the strict fibre is a kernel torsor.  An
+observer descends exactly when it is constant on every fibre.  Under a group
+action, the quotient fibre is a stabilizer quotient and should remain an
+action groupoid when inertia matters.  For an affine action on an abelian
+torsor, origin changes give a well-defined \(H^1\) obstruction to choosing an
+equivariant origin.
+
+For the Theory-43 realization, chain-identity pinches of the \(3\)-cells act
+on the attaching-lift torsor.  The certified quotient is
+
+\[
+\boxed{
+Q_A^{\rm pinch}
+=\operatorname{coker}S_A^*
+\cong\operatorname{Ext}^1_R(B_2,\Gamma(M_A)).}
+\tag{TC.40.3}
+\]
+
+In rank one,
+
+\[
+Q_{N,a}^{\rm pinch}\cong\mathbb Z/(N\gcd(N,a)),
+\tag{TC.40.4}
+\]
+
+with trivial deck action.  This is a genuine secondary object above the
+cellular chain.  It is not yet the full homotopy quotient because the
+remaining self-equivalence action is unknown.
+
+The same typed-complex interface now receives three derived adapters:
+
+\[
+\begin{array}{c|c|c}
+X_A&\operatorname{Hom}(C_3,K)\to\operatorname{Hom}(H_3,K)&H^1=\operatorname{Ext}^1\\
+\mathrm{ETP}&C_3\to C_2\to C_1&H_2\\
+\mathrm{EML\ jets}&P_{\le4}\to J^r&H_1=\ker j^r.
+\end{array}
+\tag{TC.40.5}
+\]
+
+Object-per-dimension has therefore become a semantic placement rule:
+incidence degree and variance determine where residual ambiguity lives.
+The shared constructor is homology, not an untyped identification of its
+values.
+
+EML contributes a second, orthogonal fibre.  Logarithm branches form a
+\(\mathbb Z\)-torsor translated by winding; positive derivatives forget that
+torsor, whereas finite jets forget higher coefficients.  The nested EML
+identity
+
+\[
+E(E(x,y;k),1)=\exp(e^x)/y
+\tag{TC.40.6}
+\]
+
+is an explicit branch-invariant fold.
+
+Metric and factorization types now meet inside a classified real fibre:
+
+\[
+DD^{\mathsf T}=EE^{\mathsf T}
+\Longleftrightarrow E=DQ,\quad Q\in O(n).
+\tag{TC.40.7}
+\]
+
+Integral points split under \(O(n,\mathbb Z)\).  Fitting data may distinguish
+components but does not classify their action groupoid.  Stabilizer jumps in
+this arithmetic fibre and in CRT sign descent give one exact inertia law,
+without yet supplying an algebraic ramification divisor.
+
+Finite fibre integration adds two constructors:
+
+\[
+\operatorname{Fourier}_T(w),
+\qquad
+q_!w.
+\tag{TC.40.8}
+\]
+
+Nontrivial Fourier sectors are origin-covariant and vanish exactly for
+fibre-constant weights.  Pushforward satisfies nested Fubini.  Neither
+constructor invents a natural weight; the source semantics must supply it.
+
+Reflective r7 encodes these routes with fifteen externally discharged and
+three candidate-only constructors.  Its search space consists of the sealed
+11,119 literal records and all type-correct paths of length at most four.
+Search can expose a candidate full \(X_A\) observer, natural action, or
+ramification divisor.  Each remains outside promotion until its distinct
+external checker is discharged.
+
+The mature typed-complex pattern is therefore
+
+\[
+\boxed{
+\text{object}
+\to\text{lossy constructor}
+\to\text{fibre/derived residual}
+\to\text{action groupoid}
+\to\text{descended or covariant observer}.}
+\tag{TC.40.9}
+\]
+
+This is a reusable theory of relations among representations, not a claim
+that every mathematical object has one universal fibre.

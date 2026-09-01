@@ -3536,3 +3536,123 @@ Its next discovery problem is not to invent a finer chain metric. It is to
 construct a self-equivalence-invariant secondary fold that is demonstrably
 nonconstant on an \(X_A\) attaching-lift fibre, while retaining the exact
 metric and determinantal adapters already proved.
+
+---
+
+## 43. Post–Work-641 fold fibres, inertia, and integration
+
+A fold now carries two complementary meanings:
+
+\[
+\boxed{
+\text{fold as forgetting}
+\qquad\text{and}\qquad
+\text{fold as integration over the forgotten fibre}.}
+\tag{OFG.43.1}
+\]
+
+For composable surjective folds
+
+\[
+E\xrightarrow f B\xrightarrow g C,
+\]
+
+their residual alternatives satisfy
+
+\[
+0\to\ker f\to\ker(gf)\to\ker g\to0.
+\tag{OFG.43.2}
+\]
+
+For finite fibres, summation satisfies the parallel Fubini law
+
+\[
+(gf)_!=g_!f_!.
+\tag{OFG.43.3}
+\]
+
+Thus nested fold geometry has both an exact ambiguity sequence and an exact
+integration sequence.
+
+The first secondary top-cell fold has now been constructed.  Cellularization
+forgets spherical lift choices, while \(3\)-cell pinches identify the
+extendable differences:
+
+\[
+\Gamma(M_A)^d
+\longrightarrow
+Q_A^{\rm pinch}
+=\operatorname{Ext}^1_R(B_2,\Gamma(M_A))
+\longrightarrow
+\text{unknown full orbit}.
+\tag{OFG.43.4}
+\]
+
+The middle term is the obstruction to extending a lift difference from the
+homology kernel to all \(3\)-cells.  The Hopf and canceling controls show
+geometrically why incidence, not the name of the secondary class, decides
+whether the fold removes it.
+
+ETP has the chain-dual pattern:
+
+\[
+\text{fixed proof boundary}
+\longleftarrow
+\text{fillers}
+\longrightarrow
+H_2=\ker d_2/\operatorname{im}d_3.
+\tag{OFG.43.5}
+\]
+
+Higher proof cells fold differences between fillers.  EML jet truncation is
+the one-step kernel version.  Together these form the derived-incidence
+geometry of object-per-dimension.
+
+Branching is now controlled by inertia.  In CRT descent, \(k\) chiral local
+components leave \(2^{k-1}\) global choices; achiral components enlarge
+stabilizers and lower the degree.  In an integral Gram fibre, signed
+permutation stabilizers likewise vary between arithmetic orbits.  Both are
+instances of
+
+\[
+|\operatorname{Orb}(x)|=|G|/|G_x|.
+\tag{OFG.43.6}
+\]
+
+This is an intrinsic groupoid branch law.  A ramification divisor remains a
+future algebraic enhancement.
+
+Fourier analysis resolves a finite alternative fibre into character
+directions:
+
+\[
+\widehat w_{o+a}(\chi)=\chi(a)\widehat w_o(\chi).
+\tag{OFG.43.7}
+\]
+
+The trivial sector is the fold integral.  Nontrivial sectors measure failure
+of the supplied weight to descend, but live as covariant lines unless an
+origin is fixed.  Convolution diagonalizes in these sectors, supplying a
+precise conditional interface to transfer operators and dynamics.
+
+The unified operation-fold diagram is now
+
+\[
+\boxed{
+\begin{array}{ccccc}
+\text{operation/attachment}
+&\to&\text{coarse fold}
+&\to&\text{observer}\\
+&&\uparrow&&\uparrow\\
+&&\text{fibre}
+&\to&\text{symmetry groupoid}
+\to\text{character/descent data}.
+\end{array}}
+\tag{OFG.43.8}
+\]
+
+Its open high-value directions are a nonconstant \(X_A\) secondary fold, a
+source-derived action weight, an algebraic inertia divisor, integral ETP
+torsion, and natural transfer kernels.  Reflective r7 can expose composites
+in that search space, but only external mathematics can turn them into new
+fold laws.

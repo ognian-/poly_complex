@@ -523,3 +523,27 @@ The campaign succeeds mathematically if:
 
 The engine is a discovery instrument.  Its success is measured by the
 mathematics it makes visible, not by the number of chart entries it creates.
+
+## 22. Theory 51 closure
+
+Works 739--755 executed this charter. The resulting promoted object is
+published in [theory-51.md](theory-51.md), with operational map
+[geometric-chart-observer-atlas.md](geometric-chart-observer-atlas.md).
+
+The campaign constructed private rank-skip exactification, its mixed sharing
+obstruction, an eight-level realization ladder, a finite relational kernel,
+typed context actions, a twelve-lineage seed grammar, blinded recognition,
+Catalan packing, derived square/pentagon links, residual/Schur metrics, a
+relative/Koszul double complex, nonlinear Plücker relation cells, positive
+spans, and guarded analytic/calculus objects.
+
+Independent reconstruction sharpened (GRC.1). A local relation is globally
+reusable precisely relative to an observer that descends through its kernel
+pair; otherwise the chart must retain sufficient fiber/residual data. A higher
+relation cell additionally needs a regular oriented semantic link. Multivalued
+transport is composed as a total semantics-commuting span.
+
+The charter is therefore **executed, not closed as ontology**. General
+separator complexity, global coherence generation, nonlinear Gale geometry,
+genuine amplituhedron residue spans, and analytic sheaf semantics remain
+explicit reopenings.

@@ -409,3 +409,23 @@ Plücker walls and the exact \(\mathcal A_{5,2,2}\) and
 Plücker coordinates are genuinely quadratic.  A nonlinear divisor/Gale
 complex is therefore the leading reopening; using an affine relation matrix
 there is now a frozen counterexample rather than a tempting analogy.
+
+## Theory 51 chart and ambiguity-link row
+
+The associahedral family is now a packed inside/outside chart. A rooted
+`n`-gon stores `n(n-1)/2` interval items and `choose(n,3)` split alternatives
+while representing `Catalan(n-2)` triangulations. Inside and outside Catalan
+counts multiply to the number of global triangulations using a selected
+diagonal.
+
+Removing two diagonals and grouping completions by common core recovers the
+entire square/pentagon two-face census through the decagon. The induced
+completion link, not endpoint equality, is the proof cell: independent flips
+give a 4-cycle and interacting flips a 5-cycle. Open paths and figure-eight
+links are frozen near-misses.
+
+The metric row is enriched by residual energy and Schur transfer. The positive
+row is enriched by a presentation-level correspondence, and the target-corank
+two row is now a quadratic divisor hypergraph with explicit Plücker relation
+cells. Identifying that hypergraph with a canonical amplituhedron boundary
+object and making its metric/residue transport functorial remain open.

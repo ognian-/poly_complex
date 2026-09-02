@@ -4356,3 +4356,29 @@ finite jets, while its source proof and domain remain attached.  The fold
 geometry now coordinates poly adjoints, ETP proof cells, EML macros,
 factorization fibers, secondary topology, residues, and metrics without
 forcing them into one carrier.
+
+## Theory 51: folds as chart descent and retained fibers
+
+The fold now has a universal Set-level criterion. An observer passes through a
+quotient `q` iff it is constant on the kernel pair. Failure is not discarded:
+the graph correspondence or another sufficient residual refines the quotient
+until the requested observer descends. For chain observers an acyclic kernel
+gives the familiar quasi-isomorphism case.
+
+Metrics make the residual quantitative. For the orthogonal section of a
+surjective linear fold,
+
+\[
+Q=(FG^{-1}F^{\mathsf T})^{-1};
+\]
+
+changing section by a kernel component adds exactly its positive residual
+energy. Phantom-coupled Hodge data similarly survives collapse through a Schur
+complement.
+
+Nonfunctional folds now compose inside the same framework. A positive
+presentation restriction is a total span whose two semantic folds commute;
+branch continuation is a local-system relation; indefinite integration is an
+affine fiber. Natural join and projection compose all three without choosing a
+preferred lift. This strengthens fold geometry while preserving the distinct
+algebraic, positive, analytic, and metric loss objects.

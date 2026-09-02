@@ -4871,3 +4871,34 @@ target kernel makes maximal Plücker coordinates affine in lift parameters;
 at target corank two they are genuinely quadratic.  The next object is
 therefore a nonlinear divisor or relation complex, not another affine wall
 matrix.  This obstruction is a reopening datum, not an ontological verdict.
+
+## Post–Theory-50 geometric chart realization (Theory 51)
+
+The typed complex now has an executable inside/outside semantics. Local cells
+denote typed relations on exposed ports; gluing is natural join and closing a
+port is existential projection. Items with equal full semantic keys pack their
+derivations without erasing the presentation fiber. Typed contexts act by
+identity, composition, and congruence, although polynomial spectators, proof
+whiskers, analytic substitutions, folds, and metric pullbacks remain different
+representations of that action.
+
+Object-per-dimension has progressed from a proposed bigrading to a genuine
+bounded double complex. On the square ring diagram, facet substitution is a
+Koszul chain map and
+
+\[
+D=\partial_{\rm rel}+(-1)^p d_K,
+\qquad D^2=0.
+\tag{TC.51.1}
+\]
+
+The corank-two obstruction is also reopened constructively: the fifteen
+quadratic Plücker coordinates form divisor nodes, and the fifteen Plücker
+relations are ternary syzygy cells. Positive boundary transport is not forced
+into a function; it is a total semantics-commuting span.
+
+The universal typed loss law is now fiberwise descent. For `q : X -> Y`, an
+observer `h` descends exactly when it is constant on `X x_Y X`. If not, a
+kernel pair, graph span, presentation fiber, branch local system, or sufficient
+linear/metric residual must stay in the packet. Orientation and metric
+visibility alone do not certify descent.

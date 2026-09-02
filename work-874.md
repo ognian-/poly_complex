@@ -42,10 +42,11 @@ definitions before either can enter the framework.
 PYTHONPATH="$PWD/apoly" python3 -m curved_metric_blind_search
 ```
 
-All 15 checks pass. Archive SHA-256:
-`a52c87c0a5e9b7bd31b81b6f05e3ac08543f297f7308a3d0e30bef3e97ad6f6b`.
+All 15 checks pass. Archive SHA-256 (serialization repaired during Work 875
+review):
+`b4c71f89c70802944a50d250b10f6e7895b6bf7226d2f0375eb61a698fc03019`.
 Report digest:
-`166ce15dc61021522fd67d340fea8480f3947b7cd445e392d77f65684d64921b`.
+`4f13df9c5cf6b367a22486639a5117926654afeb27328d3a43994b15077f1a4a`.
 
 No historical Work was replayed.
 

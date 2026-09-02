@@ -28,6 +28,89 @@ The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 57 curvature-source, metric-observer, and witness fibres
+
+Theory 57 adds three optional but now concrete spans to the typed complex:
+
+\[
+\begin{aligned}
+(d,F)&\longrightarrow d^2=\operatorname{ad}_F,\\
+(B,W)&\longrightarrow B^TWB
+       \longrightarrow\text{tree/Fitting/valuation observers},\\
+(W,\alpha)&\longrightarrow
+       \text{reduction/cofiber/mass observers}.
+\end{aligned}
+\tag{TC.57.1}
+\]
+
+They are not collapsed into one carrier.  Curvature objects retain central
+information lost by `ad_F`; incidence packets retain provenance lost by a
+Hessian; categorical witnesses retain attachments lost by mass, energy, or
+Euler data.  Twists and idempotent folds transport curvature with the
+nonlinear receipts
+
+\[
+F_\delta=F+d\delta+\delta^2,
+\qquad
+F_p=p(F+(dp)^2)p.
+\tag{TC.57.2}
+\]
+
+The common incidence form `B^TWB` is now reached exactly from EML deck
+differences, aligned stability phases, and rank-one quiver potentials.  Its
+tree polynomial gives a native poly-complex object and a factorization
+observer, while lower Fitting levels and thickness retain what determinant
+and valuation forget.
+
+Two independently reconstructed adapters cross the categorical witness
+span.  For an exact triangle, with `M=m(A)+m(C)`, `b=m(B)`, and
+`z=|Z(B)|`,
+
+\[
+M-z=(M-b)+(b-z),
+\qquad
+E_\partial-E_B=(M-b)(M+b).
+\tag{TC.57.3}
+\]
+
+For `T=cofib(A plus B -> E)`, stable additivity and finite rank give
+
+\[
+[T]=[E]-[A]-[B],
+\qquad
+h_{-1}-h_0=a+b-n.
+\tag{TC.57.4}
+\]
+
+These are exact observers, not classifiers.  Branch lifts, extension
+directions, quotient maps, and bicartesian coherence remain in the witness
+fibre.  Object-per-dimension is correspondingly strengthened as relative
+semantic rank: overlap/loss, surviving quotient, and coherence occupy
+different attachment roles independent of ambient dimension.
+
+See [theory-57.md](theory-57.md) and
+[curved-metric-relation-atlas.md](curved-metric-relation-atlas.md).
+
+## Theory 56 recursive residual geometry
+
+Theory 56 made the residual itself iterable.  A ranked attachment tower owns
+
+\[
+\Omega_k=d_{k-1}d_k,
+\qquad
+d_{k-2}\Omega_k=\Omega_{k-1}d_k,
+\tag{TC.56.1}
+\]
+
+before any square-zero condition is imposed.  Nonabelian transported
+boundaries, Squier proof curvature, higher Fox transfer, Fitting support,
+curved fold homotopy, ETP syzygy deletion, EML deck cycles, and residual
+Gram metrics are typed realizations of this relative attachment grammar.
+Closure, higher-cell realization, and semantic species remain separate.
+
+See [theory-56.md](theory-56.md) and
+[second-order-residual-atlas.md](second-order-residual-atlas.md).
+
 ## Theory 55 presentation-valued residual transfer
 
 Theory 55 replaces the one-generator attachment residual by a cell-indexed

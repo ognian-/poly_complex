@@ -123,7 +123,10 @@ promotion path.
 PYTHONPATH="$PWD/apoly" python3 -m curved_metric_cleanroom_reconstruction
 ```
 
-The archive hash and report digest are frozen after generation.  No
-historical Work was replayed.
+Archive SHA-256:
+`45b6d3de535332c2b565f00372f15378cfbbf41894f529156571a28599d1355c`.
+Report digest:
+`cb8534e46a672d3fc60470c57d64cd37ae5361c7a87cad587bbc675dac661c45`.
+No historical Work was replayed.
 
 > **Freeze evidence, not ontology.**

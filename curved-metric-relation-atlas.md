@@ -1,6 +1,6 @@
 # Curved metric relation atlas
 
-Status: operational atlas through Work 871. Date: 2026-09-02.
+Status: operational atlas through Work 876. Date: 2026-09-02.
 
 This atlas routes the Lozenge, metric, categorical, poly, factorization,
 fold, ETP, EML, Work2, and object-per-dimension sectors without assigning
@@ -131,3 +131,69 @@ semantics.
 
 These are reopening boundaries, not global impossibility statements.
 
+## 8. Clean-room promotions after the frozen matrix
+
+The Work 871 matrix remains a frozen seventeen-route snapshot: eight exact,
+five lossy, two guarded-partial, and two rejected routes.  Work 875 adds two
+independently reconstructed adapters rather than retroactively changing those
+counts.
+
+For an exact triangle in one stability condition, let
+
+\[
+M=m(A)+m(C),\qquad b=m(B),\qquad z=|Z(B)|.
+\]
+
+Then
+
+\[
+\boxed{M-z=(M-b)+(b-z),}
+\qquad
+\boxed{E_{\partial}-E_B=(M-b)(M+b).}
+\]
+
+The HN mass theorem and common-central-charge hypotheses supply the typed
+meaning and nonnegative direction.  The projection triangle
+
+\[
+k^{q+1}\to k\to k^q[1]\to k^{q+1}[1]
+\]
+
+realizes the Work 868 witness family with deficit `2q` and energy drop
+`4q(q+1)`.
+
+For `T=cofib(A plus B -> E)`, stable additivity gives
+
+\[
+\boxed{[T]=[E]-[A]-[B].}
+\]
+
+With heart objects and finite additive rank, its numerical shadow is
+
+\[
+\boxed{h_{-1}-h_0=a+b-n.}
+\]
+
+Neither adapter reconstructs its source witness.  Phase support, extension
+direction, quotient maps, and bicartesian coherence remain in the fibre.
+
+## 9. Spectral firewall and reflective status
+
+Horn feasibility and honeycomb nonemptiness remain a proved external
+equivalence.  Trace conservation alone is insufficient.  The proposed
+harmonic-path/paired-filtration bijection remains Conjecture 7.10 and is not a
+route in the proved atlas.
+
+The reflection packet contains 46 anonymous rows in seven families and ten
+grammar productions.  Blinded search raised eleven review requests;
+clean-room reconstruction admitted only the two adapters above and caught all
+eighteen withheld attacks.  Search proposes routes, but primary definitions,
+guards, and native proof witnesses decide whether an edge enters this atlas.
+
+The frozen Work 871 archive has one representational erratum: eight prose
+`forgotten` fields were serialized as character arrays.  The route contents,
+statuses, and counts remain intact.  The erratum is retained here without
+cascading a rewrite through the dependent discovery corpus.
+
+The Work2 realization of bicartesian comparisons and the global categorical
+witness fibration remain explicit reopenings.

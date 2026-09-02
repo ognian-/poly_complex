@@ -1,6 +1,6 @@
 # Curved categorical metrics and Lozenge residual geometry campaign
 
-Status: Work 857 discovery charter for Works 857--876.
+Status: completed through Work 876; charter constraints retained.
 
 Date: 2026-09-02.
 
@@ -210,3 +210,21 @@ geometry,” “universal spectral networks,” or a complete global witness
 fibration remain outside scope unless independently earned.  Negative
 results preserve reopening conditions rather than freezing ontology.
 
+## 9. Completion outcome
+
+Theory 57 closes the campaign with three typed spans rather than one forced
+ontology: curvature sources, weighted-incidence metrics, and categorical
+witness fibres.  The campaign contributes a strict curvature-object observer,
+nonlinear twist and corner receipts, a common `B^TWB` metric form, guarded
+mass and reflection adapters, paired-filtration folds, a local DVR witness
+2-fibre, EML first jets, and explicit poly/ETP/Work2 routes.
+
+Independent reflection promoted two additional laws: the exact-triangle
+phase-energy drop and the total-cofiber Euler receipt.  It also repaired the
+nonzero-divisor gauge guard to a unit requirement.  The source's
+programmatic categorical-Kähler framework, three named conjectures, two open
+questions, global witness fibration, and general Lozenge lifting remain open.
+
+See [theory-57.md](theory-57.md),
+[theorem-ledger-57.json](theorem-ledger-57.json), and
+[curved-metric-relation-atlas.md](curved-metric-relation-atlas.md).

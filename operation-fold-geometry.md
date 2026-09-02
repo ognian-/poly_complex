@@ -4382,3 +4382,48 @@ branch continuation is a local-system relation; indefinite integration is an
 affine fiber. Natural join and projection compose all three without choosing a
 preferred lift. This strengthens fold geometry while preserving the distinct
 algebraic, positive, analytic, and metric loss objects.
+
+## Theory 52: smooth folds, rank ideals, and path residuals
+
+The fold has acquired compatible infinitesimal observers without weakening
+the kernel-pair criterion. If (F=g\circ q), then
+
+\[
+\ker J_q\subseteq\ker J_F,
+\]
+
+but the converse is only local and necessary. The control
+(q(x,y)=x, F=x+y^2) passes it at the origin and still fails global descent.
+
+For a surjective linear fold with metric (G),
+
+\[
+Q=(qG^{-1}q^{\mathsf T})^{-1},qquad
+S=G^{-1}q^{\mathsf T}Q
+\tag{OFG.52.1}
+\]
+
+give exact quotient-gradient transport. Arbitrary target metrics and sections
+leave explicit horizontal and vertical residuals. For nonlinear folds, the
+second-order loss is
+
+\[
+H_{g\circ q}-J_q^{\mathsf T}H_gJ_q=(dg)H_q;
+\tag{OFG.52.2}
+\]
+
+it vanishes at the appropriate critical points but cannot otherwise be
+deleted.
+
+Rank loss is now intrinsic. Equal-dimensional Jacobians define a
+determinant-line section; rectangular Jacobians define a maximal-minor ideal.
+Only a regular codimension-one nonzero/nonunit case earns a ramification
+divisor. The Morse ideal ((x,y)) is a frozen codimension-two near-miss.
+
+A fold may also collapse a path or ambiguity cycle. Its sufficient residual
+is then representation-dependent: a linear holonomy conjugacy class, a root
+sheet permutation, or an additive branch/discriminant winding. For the pure
+root cover, the last has value (d-1) while sheet monodromy has order (d).
+A scalar fold cannot retain both. Theory 52 therefore upgrades “retain the
+fiber” to “retain the typed path-groupoid representation needed by the
+observer.”

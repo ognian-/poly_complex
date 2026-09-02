@@ -547,3 +547,41 @@ The charter is therefore **executed, not closed as ontology**. General
 separator complexity, global coherence generation, nonlinear Gale geometry,
 genuine amplituhedron residue spans, and analytic sheaf semantics remain
 explicit reopenings.
+
+## 23. Theory 52 smooth weighted enrichment
+
+Works 758–774 execute the smooth campaign. The chart now separates three
+layers—typed discrete relations, generated smooth plots/local sections, and a
+D-topological/homological shadow—and connects them only through explicit
+adapters. Weighted inside/outside evaluation carries exact first and second
+jets; quotient folds carry kernel-pair, metric, Hessian, and rank-ideal gates;
+ambiguity links carry discrete connections and holonomy.
+
+The central new chart interface is a typed representation
+
+\[
+\rho:\Pi_1(B)\to\mathcal C.
+\tag{GRC.25}
+\]
+
+The path base may be a parameter lattice, a square/pentagon ambiguity link, or
+an analytic continuation domain. The coefficient category may be rational
+linear maps, general linear transports, sheet permutations, or additive
+winding. A higher cell fills a loop only relative to the chosen
+representation. This supplies a common grammar production without declaring
+the coefficient categories equal.
+
+The integrated chart is best viewed as a residual-complete observer lattice.
+Every admitted lossy arrow names what it forgets; seven collisions prove the
+branches cannot be flattened. A candidate-blind homological sieve can rank
+cross-observer intersections, but its output remains outside the theorem
+ledger until independent reconstruction and adversarial review.
+
+The resulting scoped theory is published in [theory-52.md](theory-52.md) and
+its operational selector in
+[smooth-weighted-chart-observer-atlas.md](smooth-weighted-chart-observer-atlas.md).
+The old frontier is enriched rather than erased: global sheaf semantics,
+nonlinear covariant folds, ramification/monodromy comparison,
+local-system-enriched ETP, metric curvature, differential/integral
+object-per-dimension, genuine amplituhedron residues, and real search
+benchmarks remain open.

@@ -429,3 +429,37 @@ row is enriched by a presentation-level correspondence, and the target-corank
 two row is now a quadratic divisor hypergraph with explicit Plücker relation
 cells. Identifying that hypergraph with a canonical amplituhedron boundary
 object and making its metric/residue transport functorial remain open.
+
+## Theory 52 smooth connection and Catalan-weight row
+
+Square and pentagon ambiguity links now support exact discrete connections.
+Potential transports (T_{uv}=P_vP_u^{-1}) telescope around each link, and a
+gauge change conjugates the resulting holonomy. A one-edge defect preserves
+the same endpoints and incidence while producing nonidentity holonomy and a
+nonzero metric residual. Thus endpoint equality is weaker than a flat
+associahedral filling.
+
+The Catalan-weighted chart supplies a nontrivial flat example. With
+(A_x(n)=\binom{2n+x}{n}) and convolution operator (L_C),
+
+\[
+L_CA_x=A_{x+1},qquad
+(A_x*C)*C=A_x*(C*C)=A_{x+2}.
+\tag{DAA.52.1}
+\]
+
+Parameter jets commute with this transport. On finite coefficient
+truncations (L_C) is invertible, while the outside map is (L_C^{\mathsf T}),
+not (L_C^{-1}). Moreover (L_C^{\mathsf T}GL_C-G) can be nonzero. The atlas
+therefore distinguishes three independent conditions:
+
+| condition | witness | failure residual |
+|---|---|---|
+| semantic coherence | equal weighted convolution | semantic mismatch |
+| flat connection | identity loop transport | holonomy conjugacy class |
+| metric compatibility | (T^{\mathsf T}G_vT=G_u) | Gram/isometry defect |
+
+This machinery is available to the amplituhedron line, especially for
+transporting determinant-line and residue data across triangulation changes.
+No amplituhedron canonical-form or positivity theorem follows from the
+Catalan fixture itself; that comparison remains an explicit reopening.

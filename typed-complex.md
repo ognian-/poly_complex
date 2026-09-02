@@ -4902,3 +4902,57 @@ observer `h` descends exactly when it is constant on `X x_Y X`. If not, a
 kernel pair, graph span, presentation fiber, branch local system, or sufficient
 linear/metric residual must stay in the packet. Orientation and metric
 visibility alone do not certify descent.
+
+## Post–Theory-51 smooth observer lattice (Theory 52)
+
+The chart now admits a finite smooth enrichment without declaring the global
+relation complex to be a manifold. Its value, plot, sheaf, jet, metric,
+rank-ideal, homology, and transport observers form a lattice of typed
+forgetful maps. Seven exact collisions show that no linear observer tower is
+sufficient: equal values can have different jets, equal covectors different
+metric gradients, equal second jets different covariant Hessians, and equal
+cycle endpoints different holonomy.
+
+The common transport interface is
+
+\[
+\rho:\Pi_1(B)\longrightarrow\mathcal C,
+\tag{TC.52.1}
+\]
+
+with the coefficient category retained as part of the type. Catalan parameter
+shift uses invertible rational coefficient operators, smooth connections use
+linear transports, root branches use permutations, and logarithmic or
+discriminant continuation uses additive winding. Integral winding is lost by
+ordinary exponentiation, while permutation cycle defect is neither additive
+nor complete; these coefficient objects cannot be collapsed to scalar
+holonomy.
+
+Object-per-dimension consequently gains a second concrete relative grading:
+
+\[
+\text{fiber/object at rank }0,qquad
+\text{transport at rank }1,qquad
+\text{flatness witness or curvature residual at rank }2.
+\tag{TC.52.2}
+\]
+
+An ETP 2-cell is compatible only when its boundary loop maps to identity in
+the representation it claims to cohere. This transport grading supplements
+the established relative/Koszul double complex; neither is reduced to the
+other.
+
+Smooth fold data now obeys the full observer discipline. Global descent is
+still kernel-pair constancy. A Jacobian-kernel inclusion is only necessary.
+Gradients require an induced quotient metric, Hessians require a connection
+or critical point, and unequal-dimensional rank loss is carried by a
+maximal-minor ideal rather than a determinant. For nonlinear composition the
+residual
+
+\[
+\sum_a(\partial_ag)H_{f_a}
+\tag{TC.52.3}
+\]
+
+must survive. Collapsing an ambiguity cycle likewise preserves meaning only
+after proving flatness or retaining its holonomy conjugacy class.

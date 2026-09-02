@@ -261,3 +261,27 @@ that one finite generated diffeology is canonical, that the sheaf adjunction is
 an equivalence, that every combinatorial weight has a probability
 interpretation, that Hessian magnitude proves mathematical importance, that
 the homological sieve is complete, or that a reflective candidate is true.
+
+## 13. Theory 52 closure
+
+Works 758–774 executed this charter. All seven falsifiable targets survived in
+their declared bounded scopes, and all twelve required controls were detected
+(the clean room added a thirteenth sheaf mismatch). The campaign produced:
+
+- exact harmonic-Catalan weighted jets and an invertible finite-truncation
+  parameter-shift connection;
+- finite generated plots, plot sheaves, D-topological shadows, and homology;
+- kernel-pair versus tangent descent, induced metric gradients, full second
+  chains, and connection-corrected Hessians;
+- determinant-line and maximal-minor ramification gates;
+- gauge-covariant associahedral holonomy with metric residuals;
+- a 25-node, 25-adapter residual observer lattice;
+- candidate-blind visibility followed by independent reconstruction; and
+- a 23-theorem Lean spine.
+
+The decisive synthesis is the typed path-groupoid representation. It unifies
+transport syntax while preserving rational-linear, metric, permutation, and
+additive coefficient objects. The charter is executed, not frozen as a final
+ontology. Publication and operational routing live in
+[theory-52.md](theory-52.md) and
+[smooth-weighted-chart-observer-atlas.md](smooth-weighted-chart-observer-atlas.md).

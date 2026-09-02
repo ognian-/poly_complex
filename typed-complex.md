@@ -28,6 +28,37 @@ The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 55 presentation-valued residual transfer
+
+Theory 55 replaces the one-generator attachment residual by a cell-indexed
+section for a finite based presentation:
+
+\[
+\mathcal R_\rho(P)=(\rho(r_i)-I)_i.
+\]
+
+Fox's fundamental formula resolves each coordinate through the adjacent
+generator residuals.  The identity exists off locus as curvature; twisted
+homology is admitted only on the simultaneous exact zero section.  Based
+words, Smith kernels, EML winding lattices, ETP multi-filling, Laurent Fox
+matrices, Fitting strata, relative syzygies, representation folds, and
+Gram/Hessian metrics consequently form a typed resolution ladder rather than
+competing definitions.
+
+The object-per-dimension line gains the relative higher cell
+
+\[
+-D(r)-rD(s)+D(rs)=0,
+\]
+
+with associativity as its next coherence.  Reflective search also becomes
+proof-coherent: two candidate routes may be packed only when a verified
+higher proof cell relates them.  The eleven-field presentation fibre remains
+optional over Theory 54 and emits receipts on forgetting.
+
+See [theory-55.md](theory-55.md) and
+[presentation-residual-transfer-atlas.md](presentation-residual-transfer-atlas.md).
+
 ## Theory 54 exact-ranked witness fibration
 
 Theory 54 equips the typed complex with an optional exact-ranked fibre rather

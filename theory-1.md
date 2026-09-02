@@ -11,6 +11,20 @@ This document develops a formal version of a proposed encoding in which:
 * a (3)-dimensional carrier evaluates to the sum of its boundary-face products;
 * arbitrarily many vertices may carry the constants (0), (1), and (-1).
 
+## Current unified continuation: Theory 55
+
+The original scalar face-sum theory now has a presentation-valued extension.
+For a finite based family of attaching words, the exact object is the
+cell-indexed residual section `(rho(r_i)-I)_i`; Fox differentiation resolves
+it through adjacent generator residuals, and only its simultaneous zero locus
+admits the corresponding twisted chain complex.  This links the polyhedral,
+ETP, EML, Work2, factorization, object-per-dimension, fold, metric, and
+reflective lines while retaining explicit losses between them.
+
+The scoped theorem, formal boundary, and operational selector are
+[theory-55.md](theory-55.md) and
+[presentation-residual-transfer-atlas.md](presentation-residual-transfer-atlas.md).
+
 The encoding naturally represents elements of the polynomial ring
 
 [

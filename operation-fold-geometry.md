@@ -4265,3 +4265,94 @@ three, and deferred the untyped ETP route.  Raw EML reassociation remained
 false despite sharing the associahedral carrier.  These controls ensure that
 the positive fold enlarges the operation geometry without turning common
 incidence into a universal equivalence.
+
+## 49. Post–Theory-50 relation-space and Koszul operation folds
+
+The higher-corank successor is no longer a guessed multivector analogue of
+the quadrilateral circuit.  It is the exact relation-space fold
+
+\[
+\ker W^{\mathsf T}
+\xrightarrow{\ \Lambda^r\ \text{and Gale complement}\ }
+A_W,
+\qquad r=\dim\ker W^{\mathsf T},
+\tag{OFG.49.1}
+\]
+
+where
+
+\[
+\det W_I=\kappa\varepsilon(I,I^c)\det G_{I^c}.
+\tag{OFG.49.2}
+\]
+
+It compresses a relation basis into the degree-\(r\) canonical numerator but
+retains the determinant line \(L_W\).  Forgetting that line loses projective
+scale and orientation; retaining its Gram norm gives
+
+\[
+\kappa^2\det(G^{\mathsf T}G)=\det(W^{\mathsf T}W).
+\tag{OFG.49.3}
+\]
+
+This is an exact canonical/metric adapter with a visible orientation
+residual, not a metric invariance claim.
+
+The global adjoint and its local proof geometry occupy different grades.
+For every polygon flip,
+
+\[
+A_{T'}-A_T
+=\pm\Bigl(\prod_{s\in S}h_s\Bigr)z_{abcd},
+\tag{OFG.49.4}
+\]
+
+where \(z_{abcd}\) is the rank-one four-wall cofactor cycle and the spectator
+product has degree \(r-1\).  Squares and pentagons organize these contextual
+cycles into proof shells.  Under a unit certificate \(d_Ka=1\), the Koszul
+contraction
+
+\[
+z\longmapsto a\wedge z,
+\qquad d_K(a\wedge z)=z,
+\tag{OFG.49.5}
+\]
+
+turns every such equality cycle into a local filler.  This supplies an exact
+ETP `constraint-syzygy:2` adapter and scoped coherence declarations without
+identifying ETP globally with the Koszul complex.
+
+Factorization and fold geometry now separate two positive objects:
+
+\[
+P_W=\{\alpha\ge0:B\alpha=\operatorname{coeff}(A_W)\}
+\xrightarrow{\ \pi_{\rm sec}\ }S_W.
+\tag{OFG.49.6}
+\]
+
+The tested presentation vertices map to triangulations and the secondary
+associahedron, but \(P_W\) is usually much larger.  An exact pentagon pair in
+one secondary fiber proves that this arrow is a genuine fold whose kernel
+stores alternative positive proofs.
+
+Deletion, canonical residue, source restriction, and physical-wall
+selection compose only after their residuals are typed.  For linear rows,
+
+\[
+0\to\ker f\to\ker(gf)\xrightarrow f
+\ker g\cap\operatorname{im}f\to0
+\tag{OFG.49.7}
+\]
+
+is the universal residual-transfer law.  Positive inequalities, analytic
+branches, and nonlinear Plücker divisors require different fibers.  In
+particular, rank-\(q\) lift minors have degree at most \(q\), and the tested
+\(q=2\) divisors are quadratic; no affine wall fold is silently extended to
+that sector.
+
+The EML arrow is therefore deliberately lazy and guarded: a proved
+strong-real macro may be refined into uniform EML cells and transported to
+finite jets, while its source proof and domain remain attached.  The fold
+geometry now coordinates poly adjoints, ETP proof cells, EML macros,
+factorization fibers, secondary topology, residues, and metrics without
+forcing them into one carrier.

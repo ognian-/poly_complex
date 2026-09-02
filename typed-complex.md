@@ -4787,3 +4787,87 @@ Raw EML remains a negative control: a common associahedral carrier does not
 make its operation associative.  ETP remains an open adapter because Hodge
 notation and simplex fillers do not yet provide a native interpretation or
 proof constructor.
+
+## 46. Post–Theory-50 relation-space packets and residual proof transfer
+
+Theory 50 replaces the corank-one circuit by a typed packet built from the
+entire wall-relation space.  For a full-rank wall matrix \(W\), set
+
+\[
+R_W=\ker W^{\mathsf T},\qquad r=\dim R_W,
+\]
+
+and retain
+
+\[
+\mathfrak R(W)=(R_W,L_W,A_W,P_W,S_W,B_W,K_W,M_W).
+\tag{TC.46.1}
+\]
+
+Here \(L_W=\det R_W\) is the determinant-line normalization, \(A_W\) is the
+degree-\(r\) adjoint, \(P_W\to S_W\) is the
+positive-presentation-to-secondary fold, \(B_W\) records deletion and
+residue, \(K_W\) is the wall Koszul complex, and \(M_W\) retains Gram and
+projector data.  These are coordinated
+observers, not interchangeable encodings.
+
+If \(G\) is a Gale basis for \(R_W\), complementary minors satisfy
+
+\[
+\det W_I=\kappa\,\varepsilon(I,I^c)\det G_{I^c},
+\tag{TC.46.2}
+\]
+
+so the dual-cone adjoint is obtained from \(\Lambda^rR_W\) by complementing
+indices into wall monomials.  The same determinant line remembers the metric
+normalization
+
+\[
+\kappa^2\det(G^{\mathsf T}G)=\det(W^{\mathsf T}W).
+\tag{TC.46.3}
+\]
+
+For polygons, every flip remains a relative-degree-two object even when
+\(r>1\): its four-wall cofactor cycle is multiplied by a spectator monomial
+of degree \(r-1\).  Thus object-per-dimension is a bigrading by attachment
+degree and internal algebraic degree, not an assignment of one operation to
+each absolute dimension.
+
+The formerly missing ETP bridge now has an exact bounded constructor.
+Addressed contextual circuits inhabit `constraint-syzygy:2`, while square
+and pentagon shells have declared `constraint-coherence:3` boundaries.  If
+the affine walls generate the unit ideal and \(d_Ka=1\), every Koszul cycle
+\(z\) has the canonical filler
+
+\[
+d_K(a\wedge z)=z.
+\tag{TC.46.4}
+\]
+
+This is proof transfer, not a claim that every ETP semantics is Koszul.
+Likewise, a guarded strong-real source equality may be compiled lazily to
+EML and lifted to all finite jets, but raw EML associativity, unrestricted
+complex branches, and a universal elementary-function rewrite theory remain
+outside the theorem.
+
+Residues and folds preserve what their interfaces expose and leave a typed
+residual.  For composable linear maps \(f,g\), the universal bookkeeping law
+is
+
+\[
+0\longrightarrow\ker f\longrightarrow\ker(gf)
+\xrightarrow{\ f\ }\ker g\cap\operatorname{im}f\longrightarrow0.
+\tag{TC.46.5}
+\]
+
+The intersection is essential: a downstream kernel not reached by \(f\)
+cannot be blamed on the composite.  The positive fold \(P_W\to S_W\) is
+similarly noninjective, but it is not linear residual transfer.  The exact
+pentagon collision must be retained as a fiber rather than erased by the
+associahedral image.
+
+The source-to-wall adapter also has a sharp scope boundary.  A rank-one
+target kernel makes maximal Plücker coordinates affine in lift parameters;
+at target corank two they are genuinely quadratic.  The next object is
+therefore a nonlinear divisor or relation complex, not another affine wall
+matrix.  This obstruction is a reopening datum, not an ontological verdict.

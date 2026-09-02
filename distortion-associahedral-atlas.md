@@ -359,3 +359,53 @@ The amplituhedron packet therefore adds an explicit row to the atlas:
 The higher-corank reopening is now sharper.  A pentagon has relation-space
 dimension two and adjoint degree two, so the successor must construct an
 adjoint from the whole relation space rather than select one circuit.
+
+## 16. Post–Theory-50 higher-corank observer row
+
+The successor construction is now exact.  For \(r=\dim\ker W^{\mathsf T}\),
+a Gale basis \(G\) and the determinant-line scalar \(\kappa\) satisfy
+
+\[
+\det W_I=\kappa\varepsilon(I,I^c)\det G_{I^c},
+\qquad
+\kappa^2\det(G^{\mathsf T}G)=\det(W^{\mathsf T}W).
+\]
+
+Complementing Gale minors into wall monomials constructs the degree-\(r\)
+dual-cone adjoint.  The first equality carries canonical orientation and
+projective scale; the second is its metric norm shadow.  Thus the
+higher-corank packet strengthens the atlas without collapsing canonical and
+metric observers.
+
+The associahedral carrier now has three distinguished realizations:
+
+| realization | retained data | forgotten data |
+|---|---|---|
+| flip proof complex | contextual four-wall cycles and square/pentagon shells | positive coefficients |
+| positive presentation polytope \(P_W\) | every nonnegative adjoint decomposition | chosen triangulation name |
+| secondary image \(S_W\) | normalized GKZ triangulation geometry | interior presentation-fiber directions |
+
+Exact enumeration through the octagon gives the associahedron graph at the
+vertices, while an explicit pentagon collision proves that
+\(P_W\to S_W\) is noninjective in the interior.  This is the sought
+metric/factorization fold: effective secondary geometry does not determine
+the full positive realization.
+
+Facet transport obeys the rank budget
+
+\[
+r_P=r_F+(f-1-q),
+\]
+
+and canonical residues cancel nonincident factors before exposing the facet
+adjoint.  The canceled product, deleted relation directions, orientation,
+and metric kernel are distinct residuals.  When the walls generate the unit
+ideal, the Koszul identity \(d_K(a\wedge z)=z\) additionally turns every
+contextual cofactor cycle into a proof-relevant filler.
+
+The source adapter remains stratified.  Rank-one target kernels yield affine
+Plücker walls and the exact \(\mathcal A_{5,2,2}\) and
+\(\mathcal A_{6,3,2}\) positive fibers.  At target corank two, maximal
+Plücker coordinates are genuinely quadratic.  A nonlinear divisor/Gale
+complex is therefore the leading reopening; using an affine relation matrix
+there is now a frozen counterexample rather than a tempting analogy.

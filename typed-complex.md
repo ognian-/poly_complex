@@ -28,6 +28,25 @@ The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 54 exact-ranked witness fibration
+
+Theory 54 equips the typed complex with an optional exact-ranked fibre rather
+than changing its base ontology. Real attachment rank, gap-localized
+curvature, deformation modulo gauge, exact phase classes, based local-system
+witnesses, twisted homology, spectral frames, distinct coefficient/operator
+fold residuals, and factor presentations can now travel together through one
+loss-aware chart key.
+
+The strongest new common object is the attachment residual `z^k-1`. As the
+composite of adjacent object-per-dimension boundary maps it gates homology; as
+a polynomial it has Fox and cyclotomic factorizations; as a character equation
+it controls ETP filling and EML branch images; and in a chosen unit-circle
+metric its squared norm gives a qualified energy/Hessian observer. These are
+typed images with different kernels, not interchangeable definitions.
+
+See [theory-54.md](theory-54.md) and
+[exact-ranked-reflection-atlas.md](exact-ranked-reflection-atlas.md).
+
 The new synthesis is:
 
 \[

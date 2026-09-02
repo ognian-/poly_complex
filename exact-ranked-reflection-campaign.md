@@ -221,3 +221,23 @@ independent mathematics, explicit collisions, and formal proof.  Failure to
 improve search leaves a useful optional observer and does not freeze a
 negative ontology.
 
+## 11. Theory 54 closure
+
+Works 797–814 execute the discovery campaign. The ranked/deformation/phase
+packet is promoted as an optional witness fibre over Theory 53, not a
+replacement chart. The campaign establishes gap-localized exactness, exact
+attachment and creator/killer laws, a tangent/gauge/finite-obstruction split,
+exact local-system moduli and jump loci, complementary Fourier/Hodge
+visibility, a based EML–ETP winding bridge, two distinct fold-descent gates,
+and cyclotomic object-per-dimension geometry.
+
+Independent reflection reconstructs four general bridge families. Most
+notably, monoid-character weights preserve zero gap-convolution packets, and
+finite cyclic annihilation simultaneously explains ETP attachment extension
+and rational-power branch filling. The targeted ablation shows the optional
+fibre is nonredundant on its frozen panel; it makes no prevalence or global
+completeness claim.
+
+The scoped synthesis, status ledger, and operational routing rules are
+[theory-54.md](theory-54.md), [theorem-ledger-54.json](theorem-ledger-54.json),
+and [exact-ranked-reflection-atlas.md](exact-ranked-reflection-atlas.md).

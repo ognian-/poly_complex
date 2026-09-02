@@ -287,3 +287,18 @@ higher local-coefficient sieves, broader singularities, continuous path
 integrals/dynamics, guarded EML superoptimization, enriched ETP, metric and
 amplituhedron transport, derived systems, and genuinely external discovery
 corpora remain explicit reopenings.
+
+## 14. Theory 54 exact-ranked extension
+
+Theory 54 adds fifteen optional witness coordinates and thirteen typed
+productions to this grammar. The base chart remains unchanged. Exact rank,
+gap curvature, attachment provenance, deformation obstruction, local-system
+class, Fourier/Hodge frame, factor presentation, and the two fold residuals
+pack only when their exposed witnesses agree; forgetting emits a receipt.
+
+The blinded extension produced eight held-out-stable review requests. A
+standard-library clean room reduced them to six semantic classes and four
+general bridge families, while retaining one transfer symmetry as bounded
+evidence. Monoid-character gap weighting and the cyclic annihilator law are
+new grammar productions justified outside the search. The updated operational
+router is [exact-ranked-reflection-atlas.md](exact-ranked-reflection-atlas.md).

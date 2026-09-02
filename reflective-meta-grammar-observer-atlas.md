@@ -155,6 +155,23 @@ Work 792 demonstrates why step 4 matters: pure Pareto pruning hid short exact
 relations. Work 793 demonstrates why steps 5–7 matter: eleven candidates
 were consequences of only three mathematical families.
 
+## Theory 54 exact-ranked routing
+
+The optional Theory 54 fibre adds rank-gap curvature, attachment class,
+deformation modulo gauge, phase/local-system class, Fourier/Hodge frame,
+cyclotomic presentation, and separate coefficient/operator descent residuals.
+It does not change the eight-field base selector above.
+
+Two new escalation rules are decisive:
+
+1. a zero operator-fold residual does not permit dropping a nonzero
+   coefficient-descent residual;
+2. equal homology and metric Hessian do not permit dropping the cyclotomic
+   factor or based winding witness.
+
+The detailed selector and collision table are in
+[exact-ranked-reflection-atlas.md](exact-ranked-reflection-atlas.md).
+
 ## Fast failure routing
 
 | symptom | first check | escalation |

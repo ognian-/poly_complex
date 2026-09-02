@@ -463,3 +463,24 @@ This machinery is available to the amplituhedron line, especially for
 transporting determinant-line and residue data across triangulation changes.
 No amplituhedron canonical-form or positivity theorem follows from the
 Catalan fixture itself; that comparison remains an explicit reopening.
+
+## Theory 53 coherence packing and metric residual search
+
+Associahedral geometry now has a second role: it is a native packing shape for
+the space of transformations. Independent rewrites form cubical cells;
+interacting rebracketings form associahedral cells. The chart can therefore
+retain a whole coherent family without storing every rewrite order as a
+separate path.
+
+Weighted route derivatives attribute first-order visibility to edges and
+second-order interaction to pairs of edges. These jets do not turn geometry
+into one importance score. Holonomy, transported Gram defect, vertical
+energy, and combinatorial coherence remain separate observers and enter a
+Pareto fingerprint.
+
+For metric folds the exact case remains isometric descent. The new residual
+principle describes a near case: retain the based metric/connection defect
+for reconstruction, and only then pass to rank, spectrum, or norm for
+comparison. This supplies a concrete search interface for future
+associahedral realization and amplituhedron residue transports while making
+no new canonical-form claim.

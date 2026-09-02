@@ -585,3 +585,26 @@ nonlinear covariant folds, ramification/monodromy comparison,
 local-system-enriched ETP, metric curvature, differential/integral
 object-per-dimension, genuine amplituhedron residues, and real search
 benchmarks remain open.
+
+## 24. Theory 53 reflective geometric enrichment
+
+Works 777–794 turn the observer atlas into a bounded meta-grammar. The chart
+parses arbitrary incidence separators, generates typed parallel routes, and
+packs virtual or independent derivations without deleting guards, observer
+packets, path representations, residuals, or provenance. Square, cube, and
+associahedral cells record coherence among rewrite orders.
+
+Residual comparison is coefficient-relative. Linear maps use image/coimage
+factorization, groups use based quotients and conjugacy, permutations use
+sheet actions and cycle type, relations use fibers, factorization uses ideals
+and normalization, metrics use Gram/energy/curvature defects, and topology
+uses boundaries, homology, and attaching words. Homology is a fast sieve; an
+`H1`-zero word must still pass the selected path-groupoid representation.
+
+The reflective stage generated anonymous candidates in integer, Boolean, and
+noncommutative grammars. A separate clean-room reconstruction reduced eleven
+requests to three bridge families and caught all sixteen frozen controls.
+This validates grammar search as a visibility layer, not a proof layer.
+Theory 53 and the operational routing table are published in
+[theory-53.md](theory-53.md) and
+[reflective-meta-grammar-observer-atlas.md](reflective-meta-grammar-observer-atlas.md).

@@ -4427,3 +4427,38 @@ root cover, the last has value (d-1) while sheet monodromy has order (d).
 A scalar fold cannot retain both. Theory 52 therefore upgrades “retain the
 fiber” to “retain the typed path-groupoid representation needed by the
 observer.”
+
+## Theory 53: residual-complete iterative folds
+
+A fold between operator systems is now governed by an exact local square.
+For microscopic transfer `T`, quotient transfer `B`, and state-to-block map
+`Q`, the gate is
+
+\[
+TQ=QB.
+\tag{OFG.53.1}
+\]
+
+It preserves every iterate and, in the weighted model, the entire path
+generating polynomial rather than only one evaluation. Consequently every
+formal EML exponential-action jet also descends.
+
+When the square fails, `R=TQ-QB` is a sufficient residual for every finite
+iterate:
+
+\[
+T^nQ-QB^n
+=\sum_{j=0}^{n-1}T^{n-1-j}RB^j.
+\tag{OFG.53.2}
+\]
+
+This theorem holds in every unital associative ring. It turns “retain the
+fiber” into a dynamical law: retain the local defect once, then transport it
+through the outer context. The visible minimal residual may shrink after
+postcomposition, so completion is context-relative.
+
+The cellular calculus probe supplies a complementary fold. A cochain descends
+to a potential precisely when its face curl and all surviving homology
+periods vanish. If it does, the lift is an affine solution fiber over the
+kernel. Thus functional quotients, relation spans, operator lumpings, and
+integration fibers share descent syntax while retaining different witnesses.

@@ -4956,3 +4956,37 @@ residual
 
 must survive. Collapsing an ambiguity cycle likewise preserves meaning only
 after proving flatness or retaining its holonomy conjugacy class.
+
+## Theory 53 reflective meta-grammar and residual completion
+
+The typed complex is now an active chart rather than only a representation.
+A chart item retains support, an arbitrary separator, object/coefficient
+sorts, guards, an observer packet, a path-groupoid representation, typed
+residuals, and provenance. This permits rank-skipping semantic attachments
+without identifying them with iterated differentials, and prevents equal
+interfaces with unequal observers from being packed together.
+
+Parallel routes are compared in the native coefficient category. Additive
+residuals obey a twisted linear cocycle; group residuals obey its conjugated
+nonabelian analogue. A based witness supports recovery while an invariant
+quotient supports comparison, so the natural residual object is a witness
+fibration rather than one scalar defect.
+
+Object-per-dimension has now reached calculus and systems. On a cellular
+cochain complex, vertices carry potentials, edges carry 1-forms, and faces
+carry curl/filling constraints. A system `df=α` is solvable exactly when the
+local closedness tests and all global `H1` periods vanish; its solutions form
+an affine fiber over `ker d`. The dimension index is therefore relative to a
+typed operator and orientation, not a universal assignment of one operation
+to each integer.
+
+The same residual mechanism controls iteration. For an operator fold,
+
+\[
+A^nQ-QB^n=\sum_{j=0}^{n-1}A^{n-1-j}(AQ-QB)B^j.
+\tag{TC.53.1}
+\]
+
+Exact lumpability sets the local residual to zero; a near fold retains it and
+all of its propagated effects. This is the current strongest common law
+linking fold, path sums, EML action jets, dynamics, and factorization.

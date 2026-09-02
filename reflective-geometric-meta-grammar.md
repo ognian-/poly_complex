@@ -260,3 +260,30 @@ not make an old result true by ceremony.  Every executable claim is bounded
 as stated, and every general theorem must have a separate mathematical proof
 or remain explicitly open.
 
+## 13. Theory 53 closure
+
+Works 777–794 execute this charter. The campaign closes every preregistered
+target in its declared formal, conditional, or finite scope and catches all
+sixteen adversarial mutations. The resulting theory and operational selector
+are [theory-53.md](theory-53.md) and
+[reflective-meta-grammar-observer-atlas.md](reflective-meta-grammar-observer-atlas.md).
+
+The main promoted mechanism is a typed parallel-route chart with arbitrary
+separators, path-groupoid representations, native residuals, and provenance.
+Lazy packing compresses independent choices and virtual indexed families.
+Residual completion is minimal for finite-dimensional linear maps and remains
+typed in groups, permutations, relations, sheaves, ideals, metrics, and chain
+objects. Homology screens cycles; it never replaces representation holonomy.
+
+Three independently reconstructed bridge families validate reflective
+discovery: monomial discriminant/ramification/delta completion, cellular
+exactness through local curl plus global periods, and the general associative
+residual telescope for transfer folds. The blinded engine proposed them; the
+clean-room mathematics and Lean spine established their scoped status.
+
+The charter is executed, not closed as ontology. General residual
+universality, a global stack/2-category, scalable arbitrary-incidence search,
+higher local-coefficient sieves, broader singularities, continuous path
+integrals/dynamics, guarded EML superoptimization, enriched ETP, metric and
+amplituhedron transport, derived systems, and genuinely external discovery
+corpora remain explicit reopenings.

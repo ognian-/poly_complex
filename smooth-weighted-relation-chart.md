@@ -285,3 +285,23 @@ additive coefficient objects. The charter is executed, not frozen as a final
 ontology. Publication and operational routing live in
 [theory-52.md](theory-52.md) and
 [smooth-weighted-chart-observer-atlas.md](smooth-weighted-chart-observer-atlas.md).
+
+## 14. Theory 53 generative continuation
+
+The smooth weighted observer lattice now participates in a reflective
+meta-grammar. Inside/outside first and second derivatives provide route
+attribution, but candidate comparison remains Pareto-valued and typed. A
+positive log-weight chart admits covariance language; a signed chart retains
+only its algebraic derivative identity.
+
+The homological sieve has been sharpened by path-groupoid escalation. Cycle
+rank chooses probes, while linear, permutation, additive, or metric transport
+decides whether a particular attaching word fills. In particular, an
+abelianly trivial commutator can carry nontrivial holonomy.
+
+The transfer probe adds an exact weighted fold law. Strong lumpability
+preserves the full path polynomial and every formal action jet. Its failure is
+the local operator residual `TQ-QB`, whose effects telescope through all
+iterates. The new atlas and scoped synthesis are
+[reflective-meta-grammar-observer-atlas.md](reflective-meta-grammar-observer-atlas.md)
+and [theory-53.md](theory-53.md).

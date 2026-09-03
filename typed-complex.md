@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 60; each theorem retains
+Status: **cumulative integration map through Theory 61; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -28,6 +28,109 @@ falsifiable route toward a global theory.
 The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
+
+## Theory 61 semantic ComparisonNerves and natural residual realization
+
+Theory 61 distinguishes the formal comparison address from an actual
+semantic transformation.  For a witness map `w:W->T`, the formal Cech
+object is exactly the nerve of the fibrewise codiscrete category:
+
+\[
+\mathsf{ComparisonNerve}(w)_n
+=W^{\times_T(n+1)}.
+\tag{TC.61.1}
+\]
+
+An actual category, groupoid, partial incidence object, or higher mapping
+chart `G` has objects `W` and a realization map
+
+\[
+N(G)\longrightarrow\mathsf{ComparisonNerve}(w).
+\tag{TC.61.2}
+\]
+
+After a compatible stable realization, put
+
+\[
+R_{\rm sem}=\operatorname{cofib}(N(G)\to\mathsf{ComparisonNerve}),
+\quad
+R_{\rm tot}=\operatorname{cofib}(N(G)\to T),
+\quad
+R_{\rm cov}=\operatorname{cofib}(\mathsf{ComparisonNerve}\to T).
+\]
+
+These form the natural residual triangle
+
+\[
+\boxed{
+R_{\rm sem}\to R_{\rm tot}\to R_{\rm cov}
+\to\Sigma R_{\rm sem}.}
+\tag{TC.61.3}
+\]
+
+This gives the global relation complex a common local chart without forcing
+one ontology.  `R_sem` records absent or forgotten comparison structure;
+`R_cov` records noncoverage; their extension is the total defect.  A
+commuting map of presentations induces a map of the whole triangle, so
+residual transfer is functorial rather than merely numerical.
+
+The first surviving class in degree `d` gives an exact chain-level request:
+attach a relative `(d+1)`-cell whose boundary represents that class.  This
+kills the class, but the existence of a native semantic cell remains a
+separate discovery problem.  Object-per-dimension therefore becomes the
+relative ladder
+
+\[
+\text{target}\to\text{witness}\to\text{comparison}
+\to\text{relation}\to\text{higher coherence},
+\tag{TC.61.4}
+\]
+
+indexed by what boundary a cell controls rather than by a universal named
+operation.
+
+The native adapters now occupy genuinely different charts.  ETP contributes
+declared directed arrows; parented Work2 histories contribute actual
+2- and 3-simplices; factorization contributes a directed refinement
+category and a unit/permutation action groupoid; the polynomial is their
+value quotient; and EML contributes observer-relative branch/deck
+groupoids.  Repeated factors and retained branch paths expose
+coefficient-sensitive isotropy invisible to scalar output.
+
+Comparison and presentation-refinement degrees form a bisimplicial nested
+fold with
+
+\[
+d_{\rm tot}=d_{\rm comp}+(-1)^p d_{\rm ref}.
+\tag{TC.61.5}
+\]
+
+Finite integral comparison chains are honest finite-free solid objects, but
+an explicit tail tower has nonzero `lim^1` despite every finite horizon
+being solvable.  Infinite completion therefore adds a derived-limit
+residual.
+
+The first perfectoid realization is now concrete.  For the split `v`-cover
+
+\[
+\coprod_{i\in I}X\to X,
+\]
+
+restrictions of a global completed-solid object are canonically identical;
+their actual identity comparison groupoid is the full codiscrete
+ComparisonNerve on `I`.  The finite index contraction is local, while the
+category-valued totalization equivalence uses the sourced theorem that
+`D^a_hat-solid(O_X^+)` is a hypercomplete `v`-sheaf.  This does not prove
+the arbitrary nonsplit case or commute totalization with inverse limits.
+
+Anonymous degree-aware reflection rejected three overclaims, issued eighteen
+review requests with zero promotions, and retained all proof paths.
+Independent reconstruction promoted only natural residual transport, the
+relative-cell repair lemma, and the split perfectoid realization, while
+catching all twenty withheld attacks.
+
+See [theory-61.md](theory-61.md) and
+[semantic-comparison-atlas.md](semantic-comparison-atlas.md).
 
 ## Theory 60 higher witness descent and condensed-perfectoid interfaces
 

@@ -1,6 +1,6 @@
 # Semantic ComparisonNerve realization campaign
 
-Status: active at Work 922. Date: 2026-09-03.
+Status: completed through Work 933. Date: 2026-09-03.
 
 > **Freeze evidence, not ontology.**
 
@@ -106,3 +106,21 @@ their useful scopes.
 No historical Work is replayed.  Every executable result is fresh campaign
 evidence, and every imported analytic theorem retains its source hypotheses.
 
+## 6. Campaign outcome
+
+The campaign identifies the formal ComparisonNerve as the fibrewise
+codiscrete nerve, constructs actual comparison charts in ETP/Work2,
+factorization, EML, and a split perfectoid descent case, and separates the
+semantic residual from noncoverage by a natural cofiber triangle.  The first
+surviving homological degree now has an exact relative-cell repair law.
+
+Finite integral nerves admit honest solid coefficients.  An explicit
+nonzero `lim^1` witness proves that an infinite tower needs a separate
+derived-limit residual.  The arbitrary nonsplit perfectoid realization,
+infinite solid measure comparison, and higher Segal implementation remain
+open rather than being inferred from the successful finite and split cases.
+
+Anonymous reflection rejected three overclaims and exposed eighteen review
+questions without promotion.  Independent reconstruction disposed every
+question and caught all twenty withheld attacks.  Theory 61 promotes only
+the scoped results supported by those reconstructions.

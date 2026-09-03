@@ -1,6 +1,6 @@
 # Residual Segal fibration campaign
 
-Status: chartered for Works 956--978. Date: 2026-09-03.
+Status: completed through Work 978. Date: 2026-09-03.
 
 > **Freeze evidence, not ontology.**
 
@@ -144,3 +144,28 @@ realizations over one operadic carrier.  If the construction fails, the
 campaign should freeze the first precise obstruction and the map needed to
 reopen it.
 
+## 8. Completion disposition
+
+All nine independent layers were earned without weakening any promotion
+gate. The all-arity carrier and operadic graft law are proved recursively;
+the path base is structurally Segal; Work2 and ETP have native partial
+sections; semantic horizontality, weak transport, face flatness, and filler
+existence are separated; nested positive metric residuals reconstruct their
+source; factor orbits descend and ramify along an intrinsic divisor; a typed
+braided tricomplex, finite nonabelian descent, and additive Witt lift are
+constructed; and finite path/Green dynamics give a guarded harmonic route.
+
+Anonymous reflection exposed a common residual-Gram projector theorem, an
+operadic product chart with a transverse seam collar, and an integral
+action/additive interchange. Independent reconstruction—not score—promoted
+them and caught all 36 withheld attacks. Forty-nine Lean theorems formalize
+the finite algebraic spine.
+
+The Kähler source obligations were not earned: all 29 remain open. This is a
+successful campaign boundary, because the missing common norm space,
+uniform limit/descent comparison, and source harmonic equation are now
+specified rather than hidden.
+
+The published result is [Theory 63](theory-63.md), with operational selectors
+in the [residual Segal fibration atlas](residual-segal-fibration-atlas.md) and
+claim-level authority in [theorem ledger 63](theorem-ledger-63.json).

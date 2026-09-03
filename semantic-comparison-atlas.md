@@ -219,3 +219,14 @@ completed descent chart.  See
 [braided-associahedral-descent-atlas.md](braided-associahedral-descent-atlas.md)
 for those selectors, [theory-61.md](theory-61.md) for the residual theorem,
 and [theory-62.md](theory-62.md) for the enriched carrier.
+
+Theory 63 upgrades that finite bridge to an all-arity operadic incidence
+theorem and supplies a residual Segal atlas. Its new selectors distinguish
+structural paths from semantic fillers, strict horizontality from connection
+flatness, effective metrics from positive vertical residuals, factor orbits
+from fixed labels, and product-chart moves from seam-crossing collar moves.
+The residual-Gram projector law now gives an explicit adapter among
+conditional covariance, harmonic Schur elimination, and rational Reynolds
+splitting. See
+[residual-segal-fibration-atlas.md](residual-segal-fibration-atlas.md) and
+[theory-63.md](theory-63.md).

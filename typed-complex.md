@@ -5570,3 +5570,64 @@ A^nQ-QB^n=\sum_{j=0}^{n-1}A^{n-1-j}(AQ-QB)B^j.
 Exact lumpability sets the local residual to zero; a near fold retains it and
 all of its propagated effects. This is the current strongest common law
 linking fold, path sums, EML action jets, dynamics, and factorization.
+
+## Theory 63 residual Segal atlas
+
+The typed complex now has an all-arity compositional base. Planar binary trees
+and polygon triangulations are canonically incidence-equivalent, rotations are
+flips, and tree grafting is literal polygon insertion. The path computad is
+structurally Segal, but semantic comparison remains fibred: Work2 contributes
+provenance-bearing directed histories, ETP contributes two native oriented
+2-cells and three open horns, associative polynomial/Catalan evaluation gives
+a horizontal section, and raw EML gives a non-horizontal section whose
+endpoint-derived connection is nevertheless flat.
+
+The primary packet is therefore
+
+\[
+(B,Z,\Pi,\varphi,G,\mathcal F,\mathcal D,\nabla,\Omega,\Gamma),
+\tag{TC.63.1}
+\]
+
+with base, value, proof, phase, metric, factor, descent, transport, curvature,
+and guards kept as independent coordinates. Strict horizontality, supplied
+weak transport, flat face holonomy, and a proof filler are four different
+predicates.
+
+Object-per-dimension is strengthened to a relative multidegree
+
+\[
+(d_{\rm attach},d_N,d_{\check C},d_{\rm refine},d_{\rm pro}).
+\tag{TC.63.2}
+\]
+
+The axes can commute by declared Koszul or cyclotomic clocks without becoming
+identical. In the amplitude/Čech/refinement sector, `q`-commutation yields a
+cubic total differential while the unclocked cube fails. Rank skips remain
+native constructors rather than disguised iterated boundaries.
+
+Metric loss now has a shared projector engine. For full-column-rank `Z`,
+
+\[
+\operatorname{Schur}_Z\operatorname{Gram}[X\ Z]
+=\operatorname{Gram}((I-P_Z)X).
+\tag{TC.63.3}
+\]
+
+Observer indicators, graph-interior incidence, and a rational constant column
+realize this respectively as within-fibre covariance, harmonic boundary
+response, and Reynolds splitting. These substitutions share exact algebra but
+retain different semantic roles and coefficient guards. Nested conditional and
+harmonic residuals add and reconstruct their source metrics.
+
+Factorization now enters through an action-groupoid fibre. Ordered roots map
+to symmetric coefficients; the relative differential Fitting ideal is the
+Vandermonde, while the discriminant and pullback metric determinant are its
+square. Orbit, inertia, divisor multiplicity, and metric support are therefore
+related without being collapsed.
+
+Finally, fixed-slot grafting embeds a Cartesian product of rotation charts,
+with commuting inner/outer squares. Seam-crossing rotations leave that chart
+and form a residual collar. This is the geometric form of the typed-complex
+rule: local independent compositions commute; transformations that change the
+chosen decomposition must remain as higher residual data.

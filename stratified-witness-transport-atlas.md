@@ -47,4 +47,19 @@ Every atlas edge must retain source and target sorts, guards, fibre type,
 composition status, and realization witness.  A formal lax label may record
 a discrepancy without being called a semantic filler.
 
+## Homological sieve
+
+Work 892 adds a coefficient-sensitive triage rather than a promotion engine:
+
+| signal | candidate meaning | mandatory caution |
+|---|---|---|
+| reduced `H0` | disconnected witness choices | components need not be torsors |
+| `H1` | unfilled route or branch loop | a cycle value needs its native coefficient group |
+| `H2` | shell of pairwise coherences | a 3-cell requires semantic realization |
+| mod-`p` class | torsion invisible over `Q` | rational acyclicity is insufficient |
+| zero homology | no obstruction seen by this chain model | never promotes a semantic filler |
+
+The sieve orders review: topology first rejects impossible closures; native
+constructors then decide admissibility.
+
 > **Freeze evidence, not ontology.**

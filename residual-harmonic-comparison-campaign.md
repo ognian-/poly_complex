@@ -134,3 +134,39 @@ Work 1026 is read-only with respect to experiments, search, formal compilers,
 and the network.  It consumes only frozen outputs from Works 1003--1025,
 publishes guarded claims and all surviving frontiers, and verifies the exact
 campaign lineage.
+
+## Completion disposition
+
+The campaign completed through Work 1026 on 2026-09-03.  All sixteen success
+layers were earned in their declared scopes.  The common result is the
+residual-enriched harmonic comparison packet: nonlinear solutions, additive
+tangents, ordered-real metrics, cycle/Tate/denominator/limit defects,
+relative boundary flux, and descent data are connected by typed maps without
+being collapsed into one semantic species.
+
+The strongest unplanned theorem is residual suspension.  Repeated certified
+fillers can kill a visible cycle class while retaining their multiplicity as
+one-higher coherence homology.  The second new theorem is the regular cyclic
+boundary-transfer packet, which makes push, transfer, dual tests, and cut
+flux natural only while cover provenance is retained.  Together they explain
+how observation can remove a defect without erasing the information needed
+to compare different realizations.
+
+The blind search produced sixteen review requests with forty-eight retained
+derivation paths and zero promotions.  Independent reconstruction promoted
+two new scoped theorems, reused six scoped results, derived one corollary,
+retained seven requests, and rejected all forty-eight sealed mutations.  The
+finite algebraic spine has fourteen warning-free, `sorry`-free Lean theorem
+declarations.
+
+The Kähler source gained ten scoped advances, including the explicit
+rank-one path and thin strongly-connected sectors, but all twenty-nine
+audited global obligations remain open and there were zero global source
+closures.  The split higher-rank apartment, perfectoid stabilizer strata,
+completed-solid tangent descent, EML factor law, and declared ETP cycle cell
+are operational bridges, not claims of buildingwise or global equivalence.
+
+Theory 65, its 65-record ledger, and the operational atlas are the public
+surface.  The seven retained interfaces are the next discovery frontier.
+Completion freezes evidence and provenance, not the ontology of those open
+maps.

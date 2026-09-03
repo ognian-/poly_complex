@@ -151,3 +151,22 @@ Work 1002 is read-only with respect to experiments, search, compilers, and
 the network.  It publishes only claims whose supporting archives were frozen
 in earlier Works, records all retained open horns, and verifies the exact
 Work 979--1002 lineage.
+
+## Completion disposition
+
+The campaign completed through Work 1002 on 2026-09-03.  Each of the twelve
+success layers was earned independently.  The strongest new bridge is the
+source rank-one nonlinear incidence packet: exact infimal edge refinement
+differentiates to the Green--Schur fold, while inverse-ramp cycle holonomy is
+the relative obstruction to integrating a positive balanced flow.
+
+The blind search produced twenty review requests with sixty retained paths
+and zero promotions.  Clean-room reconstruction promoted fifteen scoped
+relations and two source-backed adapters, retained three missing native maps,
+and rejected all forty withheld mutations.  A bounded thin,
+strongly-connected, theta-zero sector of Kähler Question 6.24 is affirmative;
+all twenty-nine global source obligations remain open.
+
+Theory 64, its ledger, and the operational atlas are the additive public
+surface.  Completion freezes the proved interfaces and counterexamples, not
+the ontology of the remaining horns.

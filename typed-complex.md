@@ -28,6 +28,78 @@ The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 59 persistent proof geometry and guarded Kähler sectors
+
+Theory 59 makes finite proof multiplicity and missing evidence intrinsic to
+the typed complex.  Every finite witness map `w:W->T` has the relative
+two-term object
+
+\[
+\mathcal D(w)=[k[W]\to k[T]],
+\qquad
+\dim H_1=\sum_t\max(|w^{-1}(t)|-1,0),
+\qquad
+\dim H_0=|T\setminus\operatorname{im}w|.
+\tag{TC.59.1}
+\]
+
+Degree one is ambiguous witnessing; degree zero is noncoverage.  For
+composable finite maps, a connecting-map rank `C` subtracts from both
+degrees, so the Euler index composes while hiding balanced defects.  Direct
+versus factorized lifts, compressed references versus source proof paths,
+and finite theorem witnesses versus obligations are exact instances of the
+same typed construction.
+
+The reflective carrier is correspondingly strengthened.  Complete finite
+proof languages are stored as exact shared acyclic forests with stable
+rank/unrank addresses.  Repeated paths may become transparent macros only
+after an exact expansion check.  Shortest, Pareto, and diverse proof sets are
+views; all source paths and higher comparison cells remain available.
+
+Four guarded Kähler-adjacent sectors now attach to this proof geometry:
+
+\[
+\begin{aligned}
+B=UA&:\quad \mu_{U^{-T}U^{-1}}(B)=\mu_I(A),\\
+x&\xleftrightarrow{\;\pi\operatorname{arsinh}\;}s
+  \xleftrightarrow{\;\text{linear}\;}(\lambda_-,\lambda_+),\\
+\beta(t)&=\beta_0e^{\pi t},\quad
+m'(t)=-2\pi r\sum_j\beta_j(t)e^{-\beta_j(t)}\le0,\\
+\det(I+i\varepsilon H)&=\sum_k(i\varepsilon)^ke_k(H).
+\end{aligned}
+\tag{TC.59.2}
+\]
+
+Thus presentation changes carry Gram metric receipts, the explicit rank-one
+harmonic endpoint map splits into an analytic shell and linear fold, the
+source mass records an exponential metric-fold receipt on diagonal pure
+differentials, and exact-graph phase factors through the poly/factorization
+packet of Hessian minors.
+
+Independent reflection composes the first and fourth lines into a new exact
+adapter:
+
+\[
+U\longmapsto H_U=U^*U-I
+\longmapsto\operatorname{graph}(\varepsilon d(\tfrac12x^TH_Ux))
+\longmapsto\arg\det(I+i\varepsilon H_U).
+\tag{TC.59.3}
+\]
+
+This phase observer is strict: a nonzero trace-balanced Gram residual can
+have phase zero.  The full metric packet must therefore survive alongside
+its polynomial and phase shadows.
+
+EML can compile the elementary `asinh/sinh`, `exp/log`, and argument shells;
+the poly, factorization, fold, ETP, Work2, and object-per-dimension layers
+operate on their exact cores and proof cells.  Domains, branches, metrics,
+and semantic species stay typed.  Conjectures 3.4, 5.8, and 7.10 and
+Questions 5.18 and 6.24 remain globally open; only the declared finite or
+diagonal sectors are promoted.
+
+See [theory-59.md](theory-59.md) and
+[proof-geometry-kahler-atlas.md](proof-geometry-kahler-atlas.md).
+
 ## Theory 58 stratified witness descent
 
 Theory 58 makes the witness fibre operational over the global relation

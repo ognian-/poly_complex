@@ -1,6 +1,6 @@
 # Persistent proof geometry and categorical Kähler probes
 
-Status: active from Work 897. Date: 2026-09-03.
+Status: completed through Work 909. Date: 2026-09-03.
 
 > **Freeze evidence, not ontology.**
 
@@ -101,3 +101,18 @@ The campaign succeeds if it improves either side of the exchange: the global
 relation complex should gain a better proof geometry, and the Kähler paper
 should gain a proved special case, a reusable reduction, a precise
 obstruction, or a sharper formulation of a conjectural interface.
+
+## 7. Campaign outcome
+
+The campaign succeeded on both sides.  The global relation complex gains the
+finite witness-defect complex, balanced composition, exact persistent proof
+forests, non-destructive macro views, and an obligation-witness audit.  The
+Kähler interfaces gain an elementary presentation/metric-descent sector, an
+explicit rank-one harmonic endpoint bijection, a genuine diagonal
+source-mass monotonicity theorem, and a Hessian-minor phase-concentration
+reduction.
+
+Blinded reflection proposed twenty review requests and promoted nothing.
+Independent reconstruction caught all twenty-four withheld attacks and
+admitted a new Gram-residual-to-exact-graph-phase adapter.  Every global
+source conjecture and question retains its open status.

@@ -43,3 +43,4 @@ import EnvLean.DistortionHodgeCofactor
 import EnvLean.AmplituhedronWallCircuit
 import EnvLean.HigherCorankAdjoint
 import EnvLean.ReflectiveSolidHarmonic
+import EnvLean.ResidualHarmonicComparison

@@ -1,6 +1,6 @@
 # Stratified witness descent and obstruction campaign
 
-Status: Work 877 discovery charter for Works 877--896.
+Status: completed through Work 896; Theory 58 published.
 
 Date: 2026-09-03.
 
@@ -95,5 +95,30 @@ A failed strict lift should be retained as one of:
 - a monodromy or cohomology class;
 - a base-change/Fitting stratum; or
 - an explicit reopening condition.
+
+> **Freeze evidence, not ontology.**
+
+## 5. Campaign outcome
+
+The campaign found a common lift relation and obstruction calculus, but it
+did not force a strict global fibration.  Its finite atlas contains strict,
+torsor/relation, partial, lax/obstructed, and stratified transport regions.
+
+Two cross-lineage relations survived blinded search and clean-room review:
+
+1. finite observer ambiguity and void are the kernel and cokernel dimensions
+   of the free-vector-space linearization; and
+2. explicit witness torsors remain torsors under cartesian base change.
+
+The torsor law links Lozenge central curvature, finite truncation kernels,
+and local EML logarithm sheets without identifying their semantics.  The
+campaign also established graded third-jet EML transport, branch-holonomy
+obstruction, arithmetic Gram/Fitting ramification, a finite attachment-orbit
+classification, transverse Beck--Chevalley folds, and native Work2 square
+and cube fillers.  The coefficient-sensitive homological sieve remains a
+review-ordering mechanism, never a promotion mechanism.
+
+The final synthesis is [theory-58.md](theory-58.md), with operational routes
+in [stratified-witness-transport-atlas.md](stratified-witness-transport-atlas.md).
 
 > **Freeze evidence, not ontology.**

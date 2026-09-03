@@ -1,6 +1,6 @@
 # Stratified witness transport atlas
 
-Status: finite operational prototype through Work 891.
+Status: Theory 58 operational atlas through Work 896.
 
 ## Transport species
 
@@ -61,5 +61,47 @@ Work 892 adds a coefficient-sensitive triage rather than a promotion engine:
 
 The sieve orders review: topology first rejects impossible closures; native
 constructors then decide admissibility.
+
+## Clean-room bridge table
+
+| bridge | exact statement | usable charts | hard boundary |
+|---|---|---|---|
+| basis linearization | `dim ker k[q]=A(q)`, `dim coker k[q]=V(q)` | finite observers; two-degree object-per-dimension | requires a field and the one-hot free linearization |
+| torsor pullback | `X x_B B' -> B'` remains a `G`-torsor | Lozenge center; truncation kernel; local EML sheets | requires an explicit fibrewise free transitive action |
+| triangle curvature | `delta=c01+c12-c02` is gauge invariant | additive route comparisons; branch cocycles | a label is not a semantic 2-cell without realization |
+| Beck--Chevalley | pullback commutes with finite fibre sums | transverse finite folds | diagonal or missing-point squares retain a receipt |
+| cellular filler | an oriented face/cube kills its native shell class | coefficient-history Work2 model | formal acyclicity does not prove semantic realization |
+
+## Lineage routing after clean-room admission
+
+| lineage | source witness | transport | retained loss |
+|---|---|---|---|
+| poly | incidence/tree expression | exact scalar compilation and coefficient base change | gradient, Fitting, presentation, and provenance fibre |
+| factorization | matrix/minor/ideal packet | determinantal and valuation observers | equal profiles need not classify modules or kernels |
+| EML | domain, copy graph, local sheet, graded jet | local chain rule and sheet torsor | branch locus and cycle holonomy |
+| ETP | realized oriented constraint | unit-pivot elimination or declared filler | untyped/formal fillers are rejected |
+| fold | witness tower or transverse square | strict truncation or cartesian Beck--Chevalley | higher coefficient, off-diagonal, or crossing receipt |
+| Lozenge | chosen curvature and Hodge operators | conjugation, orthogonal corner, central torsor pullback | central coordinate, square-root existence, crossing bracket |
+| object-per-dimension | typed map and attachment interface | kernel/cokernel and higher obstruction degrees | degree is relative, not an absolute ontology |
+| Work2 | coefficient histories | oriented edges, faces, and cube | missing or misoriented comparison cell |
+
+## Reflection protocol
+
+The reflection corpus has 81 anonymous rows across nine families.  The blind
+search emits guarded review requests only.  Clean-room reconstruction sees
+the withheld 26 attacks, rebuilds candidates from definitions, and is the
+first stage allowed to recommend theorem admission.  In the first run, two
+new theorems were admitted and five numeric analogies remained held because
+no native comparison map existed.
+
+The chart may therefore use the new bridge schemas to propose more routes,
+but neither a common index nor vanishing homology is an atlas edge by itself.
+
+## Current global verdict
+
+The atlas is a finite chart of a prospective stratified relational
+equipment or stack of witness groupoids.  Strict local charts, torsor fibres,
+partiality, lax curvature, and arithmetic strata are all realized; a single
+global categorical envelope and its coherence theorem remain open.
 
 > **Freeze evidence, not ontology.**

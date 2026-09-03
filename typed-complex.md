@@ -28,6 +28,67 @@ The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 58 stratified witness descent
+
+Theory 58 makes the witness fibre operational over the global relation
+complex.  For observer maps $q_i:W_i\to O_i$ and a base arrow
+$f:O_0\to O_1$, the unforced lift is the typed relation
+
+\[
+L_f=\{(w_0,w_1):q_1(w_1)=f(q_0(w_0))\}.
+\tag{TC.58.1}
+\]
+
+Empty, singleton, and multiple fibres record obstruction, unique transport,
+and choice respectively.  Pasted lifts are always direct lifts, but a direct
+lift need not factor through an available middle witness; middle choices can
+also survive as distinct paths even when endpoints agree.  The resulting
+global object has five earned local roles—strict, torsor/relation, partial,
+lax/obstructed, and stratified—rather than one strict fibration.
+
+Composition failure has a gauge-invariant local curvature
+
+\[
+\delta=c_{01}+c_{12}-c_{02},
+\tag{TC.58.2}
+\]
+
+while obstruction complexes place disconnected choices in reduced $H_0$,
+unfilled route or branch loops in $H_1$, and coherence shells in $H_2$.
+Coefficient type and semantic realization remain mandatory fields.
+
+Two clean-room adapters significantly tighten the unification.  For a finite
+map $q:W\to O$, free linearization over a field satisfies
+
+\[
+\dim\ker k[q]=A(q),\qquad
+\dim\operatorname{coker}k[q]=V(q),
+\tag{TC.58.3}
+\]
+
+so finite ambiguity and void become a genuine two-degree
+object-per-dimension profile.  Separately, pullback preserves every explicit
+fibrewise free transitive group action.  This torsor law applies to Lozenge
+central curvature fibres, finite truncation-kernel fibres, and local EML deck
+sheets—with square-root existence, infinite completion, and global branch
+descent still outside their respective scopes.
+
+Metric and factorization transport is likewise stratified.  The formula
+$B^{\mathsf T}WB$ and the tree polynomial commute with base change, while
+zero divisors enlarge kernels and characteristic changes the tree map's
+critical locus.  The poly complex retains exact scalar compilation;
+Fitting, gradient, and annihilator data retain the lost presentation strata.
+The Work2 coefficient cube supplies realized square and cube comparison
+cells, showing concretely why pairwise coherence does not imply a 3-cell.
+
+Reflection now operates on this typed calculus as a visibility observer.  A
+blinded 81-row corpus produced twelve guarded review requests and no
+theorems; clean-room reconstruction admitted two, held five for lack of a
+native map, and caught all 26 withheld attacks.
+
+See [theory-58.md](theory-58.md) and
+[stratified-witness-transport-atlas.md](stratified-witness-transport-atlas.md).
+
 ## Theory 57 curvature-source, metric-observer, and witness fibres
 
 Theory 57 adds three optional but now concrete spans to the typed complex:

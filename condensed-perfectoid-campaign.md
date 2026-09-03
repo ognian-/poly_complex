@@ -1,6 +1,6 @@
 # Solid v-descent and condensed-perfectoid campaign
 
-Status: active from Work 910. Date: 2026-09-03.
+Status: completed through Work 921. Date: 2026-09-03.
 
 > **Freeze evidence, not ontology.**
 
@@ -122,3 +122,27 @@ The useful outcome need not be a positive bridge.  A minimal obstruction, a
 strict information-loss example, or a proof that condensed completion does
 not remove spherical completeness is equally successful.
 
+## 8. Campaign outcome
+
+The campaign met its success condition without promoting any finite shadow
+to a source theorem.
+
+- finite cylinder defects were computed exactly, and multiplication by
+  `p^r` separated finite fibres from inverse-limit point fibres;
+- almost equivalences acquired compositional ideal-valued receipts;
+- tilting was represented as an observer packet with an explicit additive
+  reconstruction defect;
+- finite Cech nerves became nested relative folds with a truncation receipt;
+- finite quotient presentations acquired common refinements and canonical
+  Cech chain-map spans;
+- HN dominance acquired a metric-decreasing balancing grammar;
+- completion-only, complete-but-not-spherical, and non-dense ambient
+  witnesses were separated; and
+- blinded reflection led to the independently proved `ComparisonNerve`
+  extension of the Theory 59 witness defect.
+
+The surviving global architecture is (60.1) in
+[theory-60.md](theory-60.md).  The prismatic track remains a held additive
+reconstruction satellite.  Completed-solid `v`-descent, diamond quotient
+geometry, the categorical Kahler conjectures, and a replacement for
+spherical completeness retain their source status.

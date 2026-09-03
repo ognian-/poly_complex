@@ -2,7 +2,8 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **research charter and integration map; no new theorem is claimed**.
+Status: **cumulative integration map through Theory 60; each theorem retains
+its own declared scope and source boundary**.
 
 Source snapshots:
 
@@ -27,6 +28,111 @@ falsifiable route toward a global theory.
 The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
+
+## Theory 60 higher witness descent and condensed-perfectoid interfaces
+
+Theory 60 discovers that Theory 59's finite witness object is not merely a
+two-term invariant.  For a finite witness map `w:W->T`, the complex
+
+\[
+\mathcal D(w)=[k[W]\to k[T]]
+\]
+
+is the first truncation of its augmented Cech comparison nerve.  Pairwise
+witness comparisons give
+
+\[
+k[W\times_TW]\xrightarrow{e_{(a,b)}\mapsto e_b-e_a}
+k[W]\longrightarrow k[T],
+\]
+
+and fibrewise
+
+\[
+\boxed{\operatorname{im}\delta=\ker\partial.}
+\tag{TC.60.1}
+\]
+
+Thus explicit comparison cells kill the old ambiguity homology while target
+noncoverage remains.  The new top kernel records relations among
+comparisons; triples, quadruples, and higher fibre products supply the next
+coherence dimensions.  This earns the grammar production
+`ComparisonNerve(w)` and gives object-per-dimension a canonical relative
+meaning:
+
+\[
+\text{target}\to\text{witness}\to\text{comparison}
+\to\text{relation among comparisons}\to\cdots.
+\tag{TC.60.2}
+\]
+
+Alternative factorizations, ETP proof witnesses, and persistent proof paths
+are consequently higher presentation data rather than duplicates to erase.
+The Work2 higher-cell line supplies the geometric reading, while Cech
+totalization supplies the nested fold.
+
+`W times_T W` is canonical as a kernel-pair presentation comparison.  It
+does not by itself construct a semantic proof homotopy or realized Work2
+cell.  That promotion requires a separately checked realization morphism.
+
+Presentation changes act on this object.  Two finite covers `U,V->X` have
+the common refinement `P=U times_X V`; its coordinate projections commute
+with every Cech face map and induce
+
+\[
+\boxed{
+C_\bullet(U/X)\leftarrow C_\bullet(P/X)\to C_\bullet(V/X).}
+\tag{TC.60.3}
+\]
+
+Rank skips are allowed between covers, but arbitrary maps refine only over
+the intersection of their images and cannot repair noncoverage.
+
+The condensed-perfectoid layer attaches as a guarded infinite target for
+this finite geometry:
+
+\[
+\text{perfectoid base}
++\text{solid coefficient fibre}
++\text{Cech/hypercover incidence}
++\text{totalization fold}.
+\tag{TC.60.4}
+\]
+
+Finite point, inverse-limit point, and solid measure defects remain distinct.
+Almost equivalences carry ideal-valued receipts that compose by ideal
+products.  Tilting transports topology, rational subsets, etale sites,
+valuations, and multiplication under source guards, while addition requires
+Witt/Fontaine reconstruction.  Solidification, adic completion, and
+localization are separate operations.
+
+The Fargues--Fontaine HN sector contributes a balancing fold on descending
+slope vectors.  It preserves endpoint, strictly decreases
+`sum_i lambda_i^2`, and in rank two contracts separation around a fixed
+center.  This is a coordinate adapter to the harmonic endpoint fold, not a
+moduli identification.
+
+Completion also becomes typed witness geometry.  Nested rational balls may
+gain a completion-only point, while an explicit complete ultrametric space
+still has a nested family of closed balls with empty intersection.  Hence
+
+\[
+\boxed{
+\mathsf{CompletionWitness}
+\xrightarrow{\mathsf{DescentToOriginal}?}
+\mathsf{OriginalWitness}}
+\tag{TC.60.5}
+\]
+
+is a required edge, and completeness is not spherical completeness.
+
+Blind reflection over 64 anonymous rows proposed the comparison-nerve and
+refinement relations; independent reconstruction proved their finite native
+maps and caught all 28 withheld attacks.  Search retained every derivation
+and promoted nothing on its own.
+
+See [theory-60.md](theory-60.md) and
+[condensed-perfectoid-atlas.md](condensed-perfectoid-atlas.md).
 
 ## Theory 59 persistent proof geometry and guarded Kähler sectors
 

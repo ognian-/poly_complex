@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 61; each theorem retains
+Status: **cumulative integration map through Theory 62; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -28,6 +28,111 @@ falsifiable route toward a global theory.
 The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
+
+## Theory 62 braided associahedral carrier and completed descent
+
+Theory 62 identifies the first rich carrier shared by several independently
+developed observers.  Full binary trees on `n` ordered leaves map recursively
+to triangulations of the `(n+1)`-gon.  In arities `n=4,5,6` the map is an
+incidence isomorphism:
+
+\[
+\boxed{
+\operatorname{Tree}_n\simeq\operatorname{Tri}_{n+1},
+\qquad
+\text{rotation}\leftrightarrow\text{diagonal flip}.}
+\tag{TC.62.1}
+\]
+
+The Catalan counts `5,14,42` are only its numerical shadow.  The explicit
+incidence map lets one carrier support three different structures at once:
+
+1. flat Catalan parameter transport `A_x*C^m=A_(x+m)`;
+2. square, pentagon, Yang--Baxter, and hexagon coherence; and
+3. the GKZ log-partition moment and covariance metric.
+
+The scalar value fold collapses the entire carrier to `A_(x+m)`.  It therefore
+forgets both coherence paths and the secondary-polytope metric.  On the
+hexagon chart the lost covariance has rank three.  This is the first concrete
+case in which the same fold has simultaneously a topological comparison fibre
+and a metric residual.
+
+Braiding is an additional arrow layer, not a property inferred from the
+carrier.  Fixed-arity Artin actions retain pure braids missed by endpoint and
+writhe.  Scalar Yang--Baxter is weaker than braided monoidal coherence: all
+81 normalized `Z_3` phase tables pass the scalar Yang--Baxter equation, while
+only the three bicharacters pass both hexagons.  The compatible packet is
+
+\[
+\mathfrak P=(W,G,\rho_C,\beta,g_{\rm GKZ},
+\mathcal O,\Gamma,\Pi),
+\tag{TC.62.2}
+\]
+
+with presentation, arrows, transport, braiding, metric, observers, guards,
+and provenance retained as different fields.
+
+The cyclotomic `N`-complex branch supplies a separate internal degree.  In
+the nine-dimensional model
+
+\[
+\operatorname{rank}(D,D^2,D^3)=(6,3,0),
+\qquad D^2\ne0,
+\tag{TC.62.3}
+\]
+
+while unbraided and locally nonnilpotent controls fail.  Relative attachment
+degree, ordinary chain degree, `N`-degree, and the pro-index are therefore a
+genuine multigrading.  Object-per-dimension is strengthened precisely by not
+collapsing these coordinates.
+
+Catalan convolution also lifts integrally.  Multiplication by `C(z)` is a
+compatible unipotent automorphism of
+
+\[
+M_n=\mathbb Z[z]/(z^{n+1}),
+\qquad C(z)^{-1}=1-zC(z),
+\tag{TC.62.4}
+\]
+
+and hence acts continuously on the completed coefficient object.  On the
+declared nonsplit quadratic perfectoid `C_2` torsor it commutes with the
+semilinear action.  When two is invertible, Reynolds projectors give a
+compatible positive Cech contraction.  Surjective truncations, vanishing
+`lim^1`, and that uniform contraction jointly yield the scoped interchange
+
+\[
+R\!\varprojlim\operatorname{Tot}(C_n^\bullet)
+\simeq
+\operatorname{Tot}(R\!\varprojlim C_n^\bullet).
+\tag{TC.62.5}
+\]
+
+Each gate has a retained counterexample.  A tail tower detects missing
+`lim^1`; characteristic two detects loss of averaging; and Teichmüller
+representatives modulo nine prove that multiplicative tilting is not
+additive.  A Witt/prismatic adapter is therefore requested for Catalan
+convolution across tilt.
+
+The new carrier makes the reflection layer more powerful without increasing
+its authority.  Anonymous search noticed the `5,14,42` spine; independent
+reconstruction supplied (TC.62.1).  It retained all sixty derivations, caught
+all thirty-two mutations, and admitted thirteen finite/scoped relations with
+zero global promotions.  This establishes the architectural loop
+
+\[
+\text{visibility}\to\text{semantic reconstruction}
+\to\text{native map}\to\text{guarded ingestion}.
+\tag{TC.62.6}
+\]
+
+The categorical Kähler layer remains open.  The common GKZ metric and
+nonsplit descent chart strengthen its bounded substrate but do not construct
+the source harmonic path, nested-ball replacement, HN category, or curvature
+identities.
+
+See [theory-62.md](theory-62.md) and
+[braided-associahedral-descent-atlas.md](braided-associahedral-descent-atlas.md).
 
 ## Theory 61 semantic ComparisonNerves and natural residual realization
 

@@ -1,6 +1,6 @@
 # Semantic ComparisonNerve atlas
 
-Status: operational selector for Theory 61. Date: 2026-09-03.
+Status: operational selector through Theory 62. Date: 2026-09-03.
 
 This atlas selects a local comparison chart, a residual observer, and the
 next admissible repair question.  It is not a global ontology and it never
@@ -161,9 +161,11 @@ back compatibly.
 | finite integral ComparisonNerve | honest finite-free solid chain complex |
 | split cover `coprod_I X -> X` | actual codiscrete comparison nerve on restrictions of a global object |
 | category-valued split descent | sourced from hypercomplete `v`-descent |
-| arbitrary nonsplit `v`-cover | open semantic realization problem |
+| declared nonsplit quadratic `C2` torsor | actual semilinear action groupoid; sourced category descent |
+| arbitrary nonsplit `v`-cover | open semantic realization problem beyond the declared model |
 | profinite witness set | requires solid measure object, not finite-free substitution |
-| inverse tower of totalizations | requires `Rlim/lim^i` receipt |
+| declared Catalan `C2` tower | `Rlim`/totalization interchange from surjectivity, `lim^1=0`, and uniform contraction |
+| arbitrary inverse tower of totalizations | requires its own `Rlim/lim^i` receipt |
 | affinoid algebra computation | retain the source theorem's tilt/dimension hypothesis |
 
 ## 10. Reflection selector
@@ -202,8 +204,8 @@ The admissible loop is
 
 | pair or layer | next decisive object | cheap falsifier |
 |---|---|---|
-| nonsplit perfectoid cover × actual nerve | descent groupoid/Segal map in completed-solid categories | formal Cech pair lacking a morphism |
-| residual triangle × inverse towers | Milnor/derived-limit residual tower | levelwise zero with nonzero `lim^1` |
+| higher/nonabelian perfectoid cover × actual nerve | descent groupoid/Segal map in completed-solid categories | formal Cech pair lacking a morphism |
+| residual triangle × arbitrary inverse towers | Milnor/derived-limit residual tower | levelwise zero with nonzero `lim^1` |
 | factorization × geometry | intrinsic stabilizer/ramification divisor | equal product with unequal stabilizer |
 | EML × algebraic covers | common sheaf of branches and roots | same quotient value with different monodromy |
 | Work2 × ETP | weak comparison bicategory | equal shell without source parent |
@@ -211,5 +213,9 @@ The admissible loop is
 | reflection × generalized homology | multi-theory sieve | vanishing in one coefficient only |
 | global relation complex × local charts | fibred ComparisonNerve atlas | incompatible observers packed by interface alone |
 
-See [theory-61.md](theory-61.md) for the theorem and
-[work-933.md](work-933.md) for its verification surface.
+Theory 62 adds the tree--triangulation incidence isomorphism, braided
+coherence selectors, the GKZ metric observer, and the declared nonsplit
+completed descent chart.  See
+[braided-associahedral-descent-atlas.md](braided-associahedral-descent-atlas.md)
+for those selectors, [theory-61.md](theory-61.md) for the residual theorem,
+and [theory-62.md](theory-62.md) for the enriched carrier.

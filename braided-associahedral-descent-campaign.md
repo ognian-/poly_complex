@@ -1,6 +1,6 @@
 # Braided associahedral comparison and descent campaign
 
-Status: active at Work 934. Date: 2026-09-03.
+Status: completed through Work 955. Date: 2026-09-03.
 
 > **Freeze evidence, not ontology.**
 
@@ -107,3 +107,33 @@ The intended publication title is *Theory 62 -- Braided associahedral
 comparison, Kahler metric charts, and completed descent*.  The title will be
 narrowed if either the metric or nonsplit descent realization fails.
 
+## 6. Campaign outcome
+
+Six of the seven independent success layers were earned.
+
+1. The finite parenthesized colored braid ComparisonNerve is explicit.
+2. Exact Artin and phase observers expose information forgotten by scalar,
+   endpoint, and writhe quotients.
+3. A genuine nine-dimensional `q`-three-complex is separated from the
+   ordinary square-zero branch by decisive controls.
+4. Harmonic-Catalan weighted triangulations carry the exact GKZ covariance
+   and finite toric Kähler metric.
+5. Catalan convolution is a compatible integral and completed-solid unit.
+6. A nonsplit quadratic perfectoid `C2` torsor supplies an actual semilinear
+   action groupoid and a scoped Cech--`Rlim` interchange.
+
+Layer seven was not earned.  The completed nonsplit model strengthens one
+descent interface, but it does not discharge a conjecture-level obligation
+from the categorical Kähler source.
+
+The strongest unplanned discovery came from guarded reflection.  The shared
+`5,14,42` signal was reconstructed as an incidence isomorphism between binary
+trees and polygon triangulations, with rotations exactly diagonal flips.  It
+places Catalan evaluation, coherence cells, and the GKZ metric on one
+associahedral carrier.
+
+Work 954 independently reconstructed the decisive finite algebra, disposed
+all twenty blind requests, and caught all thirty-two withheld mutations.
+Work 955 publishes the result in [theory-62.md](theory-62.md), with an
+operational atlas, theorem ledger, and Lean formal spine.  No historical Work
+was replayed.

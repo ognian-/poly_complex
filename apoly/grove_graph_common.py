@@ -81,6 +81,23 @@ def grove_ensemble(vertices, edges, boundary, marked_pair=None):
     return tuple(rows)
 
 
+def grove_partition_ensemble(vertices, edges, boundary, partition):
+    """Spanning groves realizing an arbitrary prescribed boundary partition."""
+    boundary = tuple(boundary)
+    target = {frozenset(block) for block in partition}
+    if set().union(*target) != set(boundary) or sum(len(block) for block in target) != len(boundary):
+        raise ValueError("partition must cover each boundary vertex exactly once")
+    rows = []
+    for chosen in combinations(range(len(edges)), len(vertices) - len(target)):
+        acyclic, blocks = components(vertices, edges, chosen)
+        if not acyclic or len(blocks) != len(target):
+            continue
+        induced = {frozenset(set(block) & set(boundary)) for block in blocks}
+        if frozenset() not in induced and induced == target:
+            rows.append((incidence(len(edges), chosen), subset_weight(edges, chosen)))
+    return tuple(rows)
+
+
 def graph_fixtures():
     return (
         ("triangle-two-boundary", (0, 1, 2), ((0, 1, 2), (1, 2, 3), (0, 2, 5)), (0, 1)),

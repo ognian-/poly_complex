@@ -950,3 +950,67 @@ This sixth slice completes the multiplicative/equivariant Cambrian lift and
 opens a more geometric one. The emerging principle is that a complex can
 preserve what elimination hides by promoting it to a typed coefficient,
 higher coherence, or boundary-response operator.
+
+## 25. Feedback from the seventh vertical slice
+
+Works 1169--1198 complete the root-labelled Dirichlet--Stasheff network
+campaign.  The global atlas now has 98 nodes, 163 adapters, 48 higher cells,
+40 residual species, and 67 productions.  Its anonymous pass retained 184
+routes over fourteen candidates and promoted none.
+
+Twelve lessons should steer the next roadmap slices.
+
+1. **Boundary response is the correct nonfaithful fold object.** It preserves
+   every exterior energy while deliberately forgetting electrically invisible
+   interiors.
+2. **Nested observers form a partial contravariant functor.** Rank-skipping
+   folds are coherent, but their histories remain separate.
+3. **Four elimination geometries coexist.** Permutohedra encode order,
+   associahedra bracketing, graph associahedra dependence, and Boolean cubes
+   observation.
+4. **Singularity changes type.** Floating gauges admit a quotient theorem;
+   coupled signed singularities can obstruct response altogether.
+5. **All response minors are factorization ports.** Their signed forests
+   reconnect poly incidence, graphic matroids, tree polynomials, and guarded
+   Hochster support.
+6. **ETP and Work2 divide proof from history.** Completion syzygies and
+   parented global fillers are complementary rather than redundant.
+7. **Analytic Hessians need incidence.** EML supplies edge potentials and
+   Kähler charts supply second-order geometry, while incidence creates the
+   gauge/Laplacian structure.
+8. **Representation-theoretic adjacency is selective.** Solomon
+   multiplicities become a covariance response; 0-Hecke set maps do not
+   automatically become metric symmetries.
+9. **Local response is stacky.** Overlap subtraction and the actual port
+   transition are both load-bearing; invariant scalars cannot replace them.
+10. **Relative dimension is now operational.** Boundary rank decreases as
+    eliminated rank increases, while jet, chain, coherence, arity, support,
+    and coefficient axes remain independent.
+11. **Reflection found a differential theorem.** Edgewise response
+    sensitivity is the rank-one harmonic-drop outer product and is natural
+    under further boundary folds.
+12. **The determinant shadow is an information metric.** Tree leverage is a
+    logarithmic determinant derivative, and its next derivative is
+    spanning-tree edge covariance.
+
+The next high-value slice should build a **response-jet and
+forest-information connection**.  Its first lane should derive mixed second
+response derivatives and classify their rank, sign, and relative-fold
+naturality.  Its second should compare those tensors with deletion/contraction,
+tree-indicator covariance, and root-label aggregation.  Its third should test
+whether response jets obey typed Čech descent and whether transition defects
+define connection or curvature data on the response bundle.
+
+A history lane should ask whether Work2 permutohedral balls and
+graph-associahedral quotients encode flatness or holonomy of this connection.
+The EML/Kähler lane should lift from Hessians to third and fourth jets only
+when branch, positivity, and integrability receipts are explicit.  Weighted
+0-Hecke lumpability and singular quotient sensitivity are valuable hostile
+frontiers.  Condensed, perfectoid, and global Kähler applications should
+enter through proved completion or descent adapters rather than by analogy.
+
+This seventh slice shows that progress is now self-catalytic in a substantive
+sense: the global chart proposed a relation between differential, metric,
+factorization, and fold data; native proof admitted it; and the admitted
+theorem exposes a larger second-order search space.  The rigorous source of
+truth remains the mathematics, not the search score.

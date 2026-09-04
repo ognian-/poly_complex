@@ -6084,3 +6084,70 @@ richer frontier: retain the root-labelled network and its full
 Dirichlet-to-Neumann matrix. Thus the typed complex can move information lost
 by a fold into coefficients, higher cells, or boundary operators without
 pretending that those receivers are interchangeable.
+
+## Theory 72 Dirichlet--Stasheff networks and harmonic sensitivity
+
+The network frontier is now an exact typed chart.  For weighted incidence
+`L=A diag(c) A^T` and an ordered boundary `B`, the Schur response
+
+\[
+\Lambda_B=L_{BB}-L_{BI}L_{II}^{-1}L_{IB}
+\tag{TC.72.1}
+\]
+
+is the minimum boundary energy on a positive chart.  Nested admissible
+boundaries form a partial contravariant functor: direct and staged folds
+agree, while their pivot histories remain separate cells.  Raw orders form
+permutohedra, fixed-order bracketings form associahedra, elimination-tree
+quotients form graph associahedra, and optional boundary ports form Boolean
+observer cubes.
+
+The response determinant layer reconnects the poly and factorization lines.
+Every ordered response minor is a grounded Laplacian-minor ratio whose
+numerator expands into signed boundary-rooted forests.  Forest support is the
+graphic matroid independence complex, but sign, boundary partition, and root
+occurrence collisions remain residuals.  ETP completion cells retain local
+Schur syzygies; Work2 parented cells fill the global history sphere.
+
+Analytic and representation charts now enter constructively.  An
+edge-separable Kähler-compatible Hessian is a weighted Laplacian.  A raw EML
+gate Hessian is not; the symmetric EML edge macro becomes one only after
+incidence pullback.  Solomon fusion is a conductance-star covariance, while
+0-Hecke set naturality fails the separate metric-covariance receipts.  Local
+responses descend by Čech inclusion-exclusion only when their typed overlap
+transition is retained.
+
+Object-per-dimension consequently has the relative address
+
+\[
+O(D;a,b,e,q,r,j\mid C),
+\tag{TC.72.2}
+\]
+
+with independent support, arity, boundary, eliminated, chain, coherence, jet,
+and coefficient coordinates.  Along a fixed observer flag `b+e` is constant;
+this does not identify those axes.
+
+Reflection then found a differential law.  If `H_B` is harmonic extension
+and `g_e=H_B^T a_e`,
+
+\[
+\boxed{\partial_{c_e}\Lambda_B=g_e g_e^T.}
+\tag{TC.72.3}
+\]
+
+It is natural under further boundary folding.  Over ordered real
+coefficients it is positive semidefinite of rank at most one, and
+`sum_e c_e partial_e Lambda_B=Lambda_B`.  Grounded determinant turns the same
+edge trace into weighted-tree leverage:
+
+\[
+c_e\partial_{c_e}\log\det L_{\rm grounded}
+=\Pr(e\in T)=c_eR_{\rm eff}(e),
+\tag{TC.72.4}
+\]
+
+with log-conductance Hessian equal to spanning-tree edge covariance.  This is
+the first exact bridge in which a differential jet, a relative fold, a
+factorization polynomial, and a metric observer are four readings of the
+same arranged incidence.

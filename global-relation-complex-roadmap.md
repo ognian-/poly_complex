@@ -687,3 +687,75 @@ The second slice therefore adds more than another bridge. It demonstrates a
 self-catalytic pattern: a typed residual chart makes a universal law visible;
 independent proof promotes exactly one edge; that theorem then becomes a new
 search production with its failure boundary attached.
+
+## 21. Feedback from the third vertical slice
+
+Works 1067--1088 complete the roadmap's derived-discriminant and critical-
+overlap packet. The base atlas now connects the poly/cotangent,
+factorization, ETP, Work2, EML, Frobenius--Witt, and Kähler sections with 19
+nodes, 23 typed adapters, ten higher cells, and fourteen stored failures. A
+publication overlay adds exactly one independently certified node, adapter,
+higher cell, and grammar production. It does not rewrite the chart that led
+to the discovery.
+
+Eight lessons should govern the next slices.
+
+1. **A derived discriminant is a section packet, not a preferred scalar.**
+   The determinant line and canonical section precede the section-Koszul
+   zero, its annihilator, and every Fitting, norm, support, divisor, or metric
+   shadow. Eligibility by perfectness, amplitude, and virtual rank must be
+   queried before using the packet.
+2. **Residual cohomology is a grammar, not an ontology.** `Ann(delta)`,
+   intersection `Tor_1`, a correction coboundary, a marked-arrow `Ext^1`
+   obstruction, mixed Hessian terms, and curvature all record failed
+   strictness at an incidence. Their common role supports search; their
+   different coefficient categories block flattening.
+3. **Factor overlap and proof overlap now have an exact but nonreflecting
+   bridge.** `Tor_1=(I∩J)/IJ` can label the interior of a critical square,
+   but a native join still needs addresses, certificates, orientation,
+   endpoint, and parent history. Future grammar rules should request these
+   missing fibres rather than infer them.
+4. **Higher coherence requires a two-stage gate.** A local cycle or filler
+   is followed by termination and confluence/decreasingness before any
+   homotopy-basis claim. Determinant holonomy remains a cheap necessary
+   observer and never a constructor.
+5. **Quadratic fold must preserve cross-occurrence terms.** EML's second
+   derivative descends through the quadratic codiagonal, not through a sum of
+   per-occurrence Hessians. This is a reusable production for tensor,
+   metric, path-integral, and dynamical folds.
+6. **Arithmetic source charts can pressure-test global grammar unusually
+   well.** Frobenius--Witt arithmetic supplied a nonlinear critical cell, a
+   stable fold, an actual fpqc ComparisonNerve, an Ext torsor-obstruction
+   ladder, and typed perfectoid/prismatic zero forms without becoming the
+   universal coefficient theory.
+7. **Object-per-dimension now has cohomological transitions.** A rank-1
+   potential changes a rank-2 correction, whose rank-3 boundary is the
+   associator obstruction. This should be compared with, but not identified
+   with, the rank-0/1/2 lift--translation--Ext ladder.
+8. **Reflection can be genuinely self-catalytic.** The blinded chart ranked
+   the universal correction-cocycle law before reveal; independent
+   reconstruction and fourteen Lean theorems promoted it; the resulting
+   `CorrectionCocycle` production can now expose relations unavailable to
+   the search that created it. All 90 alternate proof paths and every attack
+   remain available.
+
+The next high-value campaign should be a **branch-sensitive coefficiented-
+coherence packet**. Its primary probe should ask whether logarithm deck
+translations and other EML branch changes form correction cocycles whose
+coefficients can decorate parented ETP/Work2 higher cells. It should compare
+abelian, nonabelian, and braided boundaries on small exact models, preserve
+the quadratic path-pair fold, and use the new grammar production only to
+raise review requests. A successful result would connect the strongest new
+formal theorem to one of the principal remaining analytic fibres.
+
+Two orthogonal realization probes should accompany it without becoming
+prerequisites. First, extend one Kähler deletion/Schur presentation move
+from a graph Laplacian to a small quiver-with-potential chart and track the
+determinant section plus overlap residual. Second, attempt one actual
+completed-solid or `v` ComparisonNerve only if all source objects, maps,
+completed tensors, and coherences can be supplied. Failure in either probe
+should return a typed obstruction or a precise missing adapter.
+
+This third slice therefore closes the roadmap's first derived-discriminant
+front and opens a deeper one: whether residual coefficients can participate
+in higher proof geometry, rather than merely observe it.

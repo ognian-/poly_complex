@@ -5751,3 +5751,115 @@ Commutativity and cancellation are load-bearing, so the result neither
 extends to arbitrary monoids nor creates a tame Cartier divisor in wild
 characteristic. The atlas records the formal promotion as an overlay and
 retains every candidate route and hostile boundary.
+
+## Theory 68 determinant sections and residual cohomology
+
+The derived-discriminant front now has an intrinsic rank-one core. For an
+eligible perfect virtual-rank-zero complex of amplitude `[-1,0]`, the typed
+packet is
+
+\[
+\mathfrak D(L)=
+(L,\det L,\delta_L,K(\delta_L),H^{-1}K,H^0K,
+\operatorname{Obs},\operatorname{Overlap},\Gamma).
+\tag{TC.68.1}
+\]
+
+The determinant coefficient becomes an intrinsic section only together with
+its determinant line. Its section-Koszul complex has
+
+\[
+H^0K(\delta)=R/(\delta),
+\qquad
+H^{-1}K(\delta)=\operatorname{Ann}_R(\delta).
+\tag{TC.68.2}
+\]
+
+Thus failed Cartier regularity is retained as negative homology. Derived
+pullback transports the complex before homology is observed; any new kernel
+created by nonflat base change is a Tor cell. Cotangent transitivity gives a
+guarded multiplicative fold of determinant sections, while Jacobian, Fitting,
+different, trace, target discriminant, and Hermitian Gram determinant remain
+typed observers. The norm-square identity explains doubled metric order but
+does not reflect sign, phase, the parent complex, or nonlinear curvature.
+
+Factorization now has a homological higher-incidence law:
+
+\[
+\operatorname{Tor}_1^R(R/I,R/J)
+\cong (I\cap J)/IJ.
+\tag{TC.68.3}
+\]
+
+This module measures both derived factor intersection and the thickening of a
+product-section zero beyond the scheme union. It may coefficient an ETP or
+Work2 critical-overlap cell, but it cannot construct the join, orientation,
+addresses, certificates, or parent history. Convergent critical fillers can
+generate a polygraphic homotopy basis; determinant holonomy is only a
+nonfaithful observer of that coherence.
+
+The arithmetic chart contributes an independently formalized mechanism. If
+
+\[
+(a,x)\star(b,y)=(a+b,x+y-C(a,b)),
+\]
+
+then
+
+\[
+\star\text{ associative}
+\iff
+C(a,b)+C(a+b,c)=C(b,c)+C(a,b+c).
+\tag{TC.68.4}
+\]
+
+Normalized and symmetric faces govern identity and commutativity, and a
+coboundary `C=δq` is removed by the gauge `(a,x)↦(a,x+q(a))`. A rank-1
+potential therefore changes a rank-2 correction cell, whose rank-3
+associator closes exactly when its coboundary vanishes. The Frobenius--Witt
+`P_p` polynomial realizes this cell, but its characteristic-two instance is
+nonsplit over `F_2`; rational gauge formulas do not descend automatically.
+
+Object-per-dimension consequently has a concrete cohomological ladder in two
+different native theories:
+
+\[
+\begin{array}{c|c|c}
+\text{relative rank}&\text{correction chart}&\text{Frobenius-lift chart}\\
+\hline
+0&\text{corrected carrier/operation}&\text{lift choice}\\
+1&\text{potential or gauge}&\operatorname{Ext}^0\text{ translation}\\
+2&\text{correction cochain}&\operatorname{Ext}^1\text{ obstruction}\\
+3&\text{associator/cocycle boundary}&\text{obstruction coherence}
+\end{array}
+\tag{TC.68.5}
+\]
+
+The columns share relative incidence, not an Ext/cochain identification.
+Likewise, perfectoid absolute and derived-prism relative Frobenius--Witt
+vanishing meet at a typed zero without collapsing source categories. The
+actual split fpqc Čech nerve supplies ComparisonNerve incidence, not `v` or
+solid hyperdescent.
+
+EML fold has advanced to the quadratic codiagonal: second derivatives on a
+shared DAG sum ordered pairs of occurrence paths, including mixed terms.
+The Kähler spanning-tree discriminant now transports under five exact graph
+moves. These extend the envelope in analytic and presentation directions,
+while branch sheets and arbitrary quiver potentials remain open fibres.
+
+The reflective chart completed a full self-catalytic cycle. Blind search
+retained 90 possible proof paths and promoted nothing; independent
+reconstruction selected, proved, and formally certified the correction-
+cocycle theorem. The immutable atlas receives only a one-node, one-edge,
+one-higher-cell, one-production overlay. The resulting common schema is
+
+\[
+(\text{carrier},\text{local arrow},\text{derived residual},
+\text{linear shadow},\text{scalar shadow},
+\text{higher incidence},\text{guards/provenance}),
+\tag{TC.68.6}
+\]
+
+but this schema is an information-preserving comparison interface, not a
+claim that annihilators, Tor, cochains, Ext, Hessian residuals, and curvature
+are one object.

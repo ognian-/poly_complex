@@ -823,3 +823,62 @@ This fourth slice therefore makes the roadmap more ambitious in a controlled
 way. The relation complex can now preserve, compare, and sometimes
 reconstruct information lost by its own observers; the next task is to learn
 when those local reconstructions glue.
+
+## 23. Feedback from the fifth vertical slice
+
+Works 1111--1138 complete the stacky descent–Hochster reconstruction slice.
+The atlas now has 64 nodes, 100 adapters, 25 higher cells, 25 residual
+species, and 35 productions. Its blind projection retained 24 review
+requests, 192 proof paths, 168 predicted attacks, and zero promotions.
+
+Ten lessons should steer the next roadmap campaigns.
+
+1. **Factor before deriving.** The natural coefficient-diagram identity
+   `C_W = direct_sum_D M_(W,D) tensor E_D` separates internal labels from
+   support before bar, Morse, homology, or realization. This is a reusable
+   architecture for other coefficiented diagrams.
+2. **A fold should publish its homotopy data.** The relative-cone and closure
+   reductions retain integral `p`, `i`, and `h`, while two fold orders are
+   related by a degree-two cell. Final normal forms alone lose useful search
+   incidence.
+3. **Object-per-dimension needs ordered axes.** Internal degree, incidence
+   degree, descent colour, and coherence rank answer different questions.
+   Totalization is an observer and must retain its sign and fibre.
+4. **The same induced subcomplex has several exact readings.** Parabolic
+   descent, the poly complex, and squarefree Koszul/Tor meet at `K_D`. This
+   is a high-quality bridge because its chain maps and degree shifts are
+   explicit.
+5. **Reflection depends on the coordinate retained.** Total Poincaré and
+   unlabelled descent profiles collide, while labelled `beta_(1,D)` recovers
+   every minimal nonface and hence the simplicial complex.
+6. **History sits above coefficients.** Reduced words, ETP occurrence data,
+   and Work2 parents survive a common Coxeter fold as distinct residuals.
+   Common endpoints or `E6` exponents do not identify their carriers.
+7. **Residual degree is a dispatch key, not an ontology.** Pointed collapse,
+   holonomy, torsor ratio, affine class, partial deck class, and factor data
+   require different effectivity checks even when their chart geometry is
+   similar.
+8. **Additive success sharpens the enrichment frontier.** Metric, cup, and
+   equivariant collisions identify the exact extra receipts needed rather
+   than merely saying that the additive theory is incomplete.
+9. **Rank-skipping incidence is productive.** The type-`A` Tamari port did
+   not merely tolerate weak-order skips; reflective search found and native
+   proof established their complete Catalan–binomial distribution.
+10. **Blind search can now make a genuinely new theorem visible.** It still
+    has zero authority. Reveal, independent reconstruction, general proof,
+    formal elaboration, and hostile models remain the admission path, with
+    every alternative proof route preserved.
+
+The next high-value slice should be a **multiplicative and equivariant
+stacky-Hochster–Cambrian lift**. One lane should construct chain diagonals or
+small product models on selected descent blocks and attach action and metric
+receipts. A second should test effectivity of these enriched local objects on
+a genuine comparison nerve. A third should seek the conceptual extension of
+the Tamari rank-jump theorem to other finite Cambrian types, using reflective
+search only to prioritize native proofs.
+
+This is also the right place to reconnect the longer Kähler, condensed, and
+perfectoid frontiers selectively: only through explicit product, action,
+completion, or descent adapters. They remain valuable destinations, but the
+new exact Coxeter–Hochster laboratory should first teach the grammar which
+enrichment data a proposed bridge must carry.

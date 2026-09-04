@@ -5965,3 +5965,59 @@ product.  Fourteen finite models and fourteen Lean theorems certify this
 scoped result.  Partial analytic groupoids, torsors without global sections,
 stacks, pro-objects, affine residuals, and non-group fibres remain the next
 frontier.
+
+## Theory 70 stacky descent–Hochster reconstruction
+
+The parabolic campaign adds the first large exact instance in which internal
+objects and incidence factor before any derived fold. For a finite Coxeter
+system,
+
+\[
+\mathcal C_W\cong
+\bigoplus_{D\subseteq S}M_{W,D}\otimes E_D,
+\tag{TC.70.1}
+\]
+
+where `M_(W,D)` retains every Coxeter label and internal degree while `E_D`
+is the extension-by-zero support object. Applying the normalized bar and two
+explicit integral SDRs gives
+
+\[
+\mathcal B_K(W)\simeq
+\bigoplus_D M_{W,D}\otimes
+\Sigma\widetilde C_*(\operatorname{sd}K_D).
+\tag{TC.70.2}
+\]
+
+The squarefree Koszul complement adapter then reads the same induced complex
+as a Stanley–Reisner Tor block. This makes poly incidence, factorization, and
+fold three exact charts on one arranged object without flattening them.
+
+Object-per-dimension is correspondingly refined to object-per-bidegree:
+`(2 ell(w),q)` separates internal Coxeter/Schubert degree from incidence
+degree, and descent support is an additional colour. Two independent
+contractions have a degree-two comparison `K=h_A tensor h_B` satisfying
+`H_AB-H_BA=Kd-dK`; thus fold order carries a genuine coherence cell even
+when the final projection agrees.
+
+The section–residual theorem now dispatches six species across degrees zero,
+one, and two. Group holonomy, finite torsor ratios, partial deck classes,
+affine chord classes, extension factors, and pointed support collapse share a
+coordinate pattern but not a transport ontology. Metric, cup, and equivariant
+data form a second independent enrichment axis and require Gram, multiplication,
+or action receipts.
+
+Finally, associahedral incidence has supplied an intrinsic rank-skip law. If
+`R_(n,j)` counts type-`A` Tamari right rotations with Coxeter-length jump
+`j`, then
+
+\[
+R_{n,j}=C_{j-1}\binom{2(n-j)}{n-j-1}.
+\tag{TC.70.3}
+\]
+
+This theorem was first visible only as an anonymous diagonal in the global
+chart and entered the typed complex after clean reconstruction, an all-size
+marked-context proof, Lean elaboration, and hostile controls. It illustrates
+the intended reflective loop: geometry proposes relations; native proof
+governs admission; the admitted relation expands later search.

@@ -5684,3 +5684,70 @@ componentwise selection. Thus a common target or numerical degree creates a
 comparison site, never an automatic equality. This production was proposed
 blindly from the relation chart and admitted only after independent and
 formal reconstruction.
+
+## Theory 67 cotangent–ramification descent
+
+The deformation sector now has an intrinsic stable core rather than only a
+Jacobian analogy. For a finite presentation `B=P/I`, the two-term conormal
+display models the low cotangent truncation and models the full cotangent
+complex under the lci guard. Coordinate matrices are charts; finite Čech
+descent glues their chain objects and derivations. Fitting minors commute
+with arbitrary base change, while derived comparison retains Tor:
+
+\[
+\mathcal D_{B/A}=
+([I/I^2\to\Omega_{P/A}\otimes B],L_{B/A},H_*(L),
+\operatorname{Fitt},\operatorname{Supp},R,\Delta,
+\operatorname{Gram},\operatorname{Tor},\Gamma).
+\tag{TC.67.1}
+\]
+
+Object-per-dimension gains its first explicit equations-to-obstructions
+ladder. Variables, equations, syzygies, and higher syzygies occupy successive
+relative attachment levels; tangent and obstruction classes, cover degree,
+coefficient defect, metric choice, and provenance are transverse axes. An
+ETP constructor cube, a parented Work2 history family, and its signed Koszul
+linearization can therefore share incidence without becoming the same
+object.
+
+Ramification and factorization now meet intrinsically through
+`Fitt_0(Ω)`, the different, norm, inertia, Vandermonde, and discriminant. The
+source non-unramified scheme becomes a Cartier divisor only with the local
+principal nonzerodivisor guard, while the target discriminant is a normed or
+pushed-forward observer. The metric coordinate sees a squared multiplicity:
+
+\[
+\det(J^TWJ)=\det(W)\det(J)^2,
+\tag{TC.67.2}
+\]
+
+and Cauchy–Binet extends this to rectangular Jacobians. Positivity identifies
+metric vanishing with rank loss; otherwise only the polynomial identity is
+unconditional. Hessians retain a curvature residual away from the affine or
+critical locus.
+
+EML fold is now differential and provenance-aware. An occurrence tree folds
+to a shared DAG only together with the sum over all directed derivative paths.
+Forward tangents and reverse adjoints are the two orientations of that law;
+branch sheets are not reflected by jets. Cotangent transitivity supplies the
+stable nested fold, with Fitting, support, divisor, and metric data as guarded
+observers.
+
+Reflective search also produced a new grammar theorem. Every crossed fold
+
+\[
+r(mn)=r(m)+m\,r(n)
+\]
+
+into an additive commutative group is principal:
+
+\[
+r(n)=n\,r(2)-r(2).
+\tag{TC.67.3}
+\]
+
+Normalization at degree two uniquely recovers ramification order `n-1`.
+Commutativity and cancellation are load-bearing, so the result neither
+extends to arbitrary monoids nor creates a tame Cartier divisor in wild
+characteristic. The atlas records the formal promotion as an overlay and
+retains every candidate route and hostile boundary.

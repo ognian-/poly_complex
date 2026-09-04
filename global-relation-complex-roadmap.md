@@ -632,3 +632,58 @@ The first slice therefore validates the roadmap method without fixing a
 global ontology: local charts, typed adapters, higher comparisons, residual
 products, blind visibility, and formal checking can reinforce one another in
 one append-only workflow.
+
+## 20. Feedback from the second vertical slice
+
+Works 1047--1066 complete Program B's Jacobian--ramification--factorization
+packet and a second full proof/computation round trip. The executable atlas
+grew to 25 nodes, 32 adapters, and nine higher cells while preserving module,
+ideal, support, divisor, metric, branch, Tor, and provenance as different
+species. One blinded request was promoted only after an independent proof
+and an 11-theorem Lean certificate.
+
+Seven lessons refine the roadmap.
+
+1. **The stable core should precede its observers.** Cotangent transitivity
+   and octahedral cofibres transport before Fitting, Cartier, metric, or
+   positivity claims. This prevents a convenient determinant from becoming
+   the ontology.
+2. **Polynomial base change and derived base change are different grammar
+   productions.** Fitting minors commute with every scalar extension of a
+   finite presentation; kernels and cotangent objects require derived
+   pushout, Tor-independence, or a retained Tor cell.
+3. **Multiplicity is a relation coordinate.** Vandermonde, discriminant,
+   Gram determinant, support, and inertia may have the same locus while
+   differing by squares, norms, or quotient multiplicity. Search should
+   index order of vanishing, not only support.
+4. **Relative dimension is now executable for systems.** Equations,
+   syzygies, and obstructions form an attachment ladder, while cover,
+   coefficient, metric, and provenance remain transverse degrees. This is a
+   reusable object-per-dimension production.
+5. **Folded computation needs provenance sums.** EML tree-to-DAG sharing is
+   sound for derivatives only with path accumulation. The same production
+   should be tested for higher jets, tensor contractions, and nonlinear
+   residual propagation.
+6. **A source-paper bridge should close a small exact lemma before attacking
+   global conjectures.** The rank-one Kähler Hessian equals a weighted graph
+   Laplacian and its determinant is the spanning-tree polynomial. That exact
+   bridge is useful even though the five global source questions remain open.
+7. **Successful reflection should enlarge the grammar.** The universal
+   principal crossed-fold theorem is now a production for future searches,
+   not merely a final answer. Its noncancellative and wild-characteristic
+   boundaries travel with it.
+
+The next high-value vertical slice should target a **derived discriminant and
+critical-overlap packet**. It should ask for an object whose truncations or
+observers recover the cotangent Tor residue, Fitting degeneracy scheme,
+Cartier multiplicity, source/target norm data, and metric square without
+identifying them. In parallel, critical ETP/Work2 overlaps and higher EML
+jets should test whether this object composes through genuine nonlinear
+coherences. A bounded Kähler reflection/presentation transport and one
+actual completed-solid perfectoid chart are the best external realization
+tests when their source packets are available.
+
+The second slice therefore adds more than another bridge. It demonstrates a
+self-catalytic pattern: a typed residual chart makes a universal law visible;
+independent proof promotes exactly one edge; that theorem then becomes a new
+search production with its failure boundary attached.

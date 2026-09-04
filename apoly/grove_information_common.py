@@ -178,6 +178,40 @@ def inverse(matrix):
     return tuple(tuple(row[size:]) for row in rows)
 
 
+def inertia(matrix):
+    """Exact inertia (positive, negative, zero) by symmetric congruence."""
+    rows = [list(map(Q, row)) for row in matrix]
+    positive = negative = zero = 0
+    while rows:
+        size = len(rows)
+        diagonal = next((index for index in range(size) if rows[index][index]), None)
+        if diagonal is not None:
+            if diagonal:
+                rows[0], rows[diagonal] = rows[diagonal], rows[0]
+                for row in rows:
+                    row[0], row[diagonal] = row[diagonal], row[0]
+            pivot = rows[0][0]
+            positive += pivot > 0
+            negative += pivot < 0
+            rows = [[rows[i][j] - rows[i][0] * rows[0][j] / pivot for j in range(1, size)] for i in range(1, size)]
+            continue
+        off_diagonal = next(((i, j) for i in range(size) for j in range(i + 1, size) if rows[i][j]), None)
+        if off_diagonal is None:
+            zero += size
+            break
+        first, second = off_diagonal
+        order = [first, second] + [index for index in range(size) if index not in (first, second)]
+        rows = [[rows[i][j] for j in order] for i in order]
+        pivot = rows[0][1]
+        positive += 1
+        negative += 1
+        rows = [[
+            rows[i][j] - (rows[i][0] * rows[1][j] + rows[i][1] * rows[0][j]) / pivot
+            for j in range(2, size)
+        ] for i in range(2, size)]
+    return positive, negative, zero
+
+
 def affine_rank(support):
     origin = support[0]
     return rank(tuple(tuple(Q(value) - Q(base) for value, base in zip(row, origin)) for row in support[1:]))

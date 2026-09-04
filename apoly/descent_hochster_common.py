@@ -364,9 +364,56 @@ class ParabolicBar:
         return ParabolicBar(self.diagram, bases, tuple(boundaries))
 
 
+@dataclass(frozen=True, slots=True)
+class RelativeOrderPair:
+    complex: AbstractComplex
+    descent: tuple[int, ...]
+    basis_by_q: tuple[tuple[FaceChain, ...], ...]
+    boundaries: tuple[tuple[tuple[int, ...], ...], ...]
+
+    @classmethod
+    def build(cls, complex_: AbstractComplex, descent: Iterable[int]):
+        descent = tuple(sorted(set(descent)))
+        dset = set(descent)
+        bases = tuple(tuple(chain for chain in complex_.strict_chains(q)
+                            if not (set(chain[0]) & dset))
+                      for q in range(complex_.max_chain_degree + 1))
+        boundaries = [zero_matrix(0, len(bases[0]))]
+        for q in range(1, len(bases)):
+            targets = {chain: i for i, chain in enumerate(bases[q - 1])}
+            matrix = [[0 for _ in bases[q]] for _ in bases[q - 1]]
+            for column, chain in enumerate(bases[q]):
+                for j in range(q + 1):
+                    target = chain[:j] + chain[j + 1:]
+                    if target in targets:
+                        matrix[targets[target]][column] += (-1) ** j
+            boundaries.append(tuple(tuple(row) for row in matrix))
+        return cls(complex_, descent, bases, tuple(boundaries))
+
+    def d_squared_zero(self) -> bool:
+        return all(not any(any(value for value in row) for row in matmul_int(
+            self.boundaries[q - 1], self.boundaries[q]))
+            for q in range(2, len(self.boundaries)))
+
+    def homology_dimensions_by_q(self) -> tuple[int, ...]:
+        ranks = tuple(matrix_rank_q(matrix) for matrix in self.boundaries)
+        return tuple(len(self.basis_by_q[q]) - ranks[q]
+                     - (ranks[q + 1] if q + 1 < len(ranks) else 0)
+                     for q in range(len(self.basis_by_q)))
+
+
+def bar_block_equals_relative_pair(bar: ParabolicBar, label: Element) -> bool:
+    block = bar.block(label)
+    relative = RelativeOrderPair.build(bar.diagram.complex,
+                                       bar.diagram.system.right_descents(label))
+    stripped = tuple(tuple(chain for _, chain in basis) for basis in block.basis_by_q)
+    return stripped == relative.basis_by_q and block.boundaries == relative.boundaries
+
+
 __all__ = [
     "AbstractComplex", "FiniteCoxeter", "ParabolicBar",
-    "ParabolicCoefficientDiagram", "all_subsets", "dihedral",
+    "ParabolicCoefficientDiagram", "RelativeOrderPair", "all_subsets",
+    "bar_block_equals_relative_pair", "dihedral",
     "expected_poincare", "left_descents_type_a", "matmul_int",
     "matrix_rank_q", "maximal_faces", "permutation_compose",
     "permutation_inverse", "type_a", "type_b", "zero_matrix",

@@ -1,0 +1,596 @@
+# Global Relation Complex Roadmap
+
+## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
+
+Status: **long-range project roadmap, opened 2026-09-04 after Theory 65**.
+
+This document is a strategy, not a theorem ledger.  It does not promote a
+prospective global object, identify all existing charts with one category, or
+weaken the source boundaries of any frozen result.  Authoritative claims remain
+in their native work items, theory syntheses, atlases, source certificates, and
+executable evidence.
+
+The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+Companion documents include
+[typed-complex.md](typed-complex.md),
+[geometric-relation-chart.md](geometric-relation-chart.md),
+[reflective-geometric-meta-grammar.md](reflective-geometric-meta-grammar.md),
+[semantic-comparison-atlas.md](semantic-comparison-atlas.md), and
+[theory-65.md](theory-65.md).
+
+## 1. Long-range aim
+
+The project should grow into a navigable atlas of mathematical regions and
+the precise ways in which information moves among them.  The target is not an
+encyclopedia of mathematical objects and not a replacement foundation for
+mathematics.  It is a **relation-first instrument** whose primary content is:
+
+- typed transformations and comparison maps;
+- hypotheses, domains, branches, coefficients, and orientations;
+- proof paths and higher coherences;
+- residuals and obstructions when transport fails;
+- exact, formal, symbolic, numerical, and geometric realizations; and
+- the provenance and authority of every asserted relation.
+
+The hoped-for outcome is
+
+\[
+\boxed{
+\text{a federated atlas of proof-bearing mathematical translations,
+with residual-aware search over its higher relation structure}.}
+\tag{R.1}
+\]
+
+Such an atlas can aid three activities at once:
+
+1. **discovery** by exposing parallel routes, missing fillers, transported
+   conjectures, and first separating observers;
+2. **formalization** by turning typed routes into explicit proof obligations
+   and independently checked certificates; and
+3. **computation** by retaining alternative exact or approximate realizations
+   and extracting one suited to a requested cost and validity region.
+
+## 2. The prospective global object
+
+The operational global object is a family of local charts together with
+certified adapters and comparison cells:
+
+\[
+\mathfrak G=
+\bigl(
+\{\mathcal C_i\},
+\{A_{ij}\},
+\{\Xi_{ijk\ldots}\},
+\mathcal E
+\bigr).
+\tag{R.2}
+\]
+
+Here:
+
+- \(\mathcal C_i\) is a local chart retaining the native semantics of one
+  mathematical region;
+- \(A_{ij}\) is a guarded adapter, span, cospan, functor, relation, or other
+  admitted transport between interfaces;
+- \(\Xi_{ijk\ldots}\) records comparisons among routes, coherences, failures of
+  coherence, and higher proof data; and
+- \(\mathcal E\) records evidence, provenance, authority, and source boundary.
+
+The eventual object may admit a description as a homotopy colimit, fibration,
+double category, polycategory, higher category, stack, or a combination of
+these.  None is declared globally in advance.  The data model should support
+the common operations required by those interpretations while allowing the
+mathematics to determine which one is appropriate locally.
+
+The atlas is therefore global by **coverage and composability**, not by being
+one materialized regular CW complex.  It is assembled as an append-only family
+of compatible local charts.  Conflicting or incomparable presentations may
+coexist until a theorem relates them.
+
+## 3. What the atlas maps
+
+The atlas has at least five mutually interacting layers.
+
+| layer | native content |
+|---|---|
+| object | spaces, algebras, programs, complexes, covers, sheaves, equations, solution objects |
+| transformation | maps, rewrites, folds, refinements, factorizations, substitutions, pullbacks, transfers |
+| proof | witnesses, derivations, comparison squares, fillers, coherences, counterexamples |
+| residual | kernels, cofibers, holonomy, monodromy, syzygies, metric defects, domain failures, derived limits |
+| realization | incidence, chain, polyhedral, smooth, sheaf-valued, formal, executable, approximate |
+
+A local item is keyed by its full typed interface, not by a name or scalar
+value.  A representative packet remains of the form
+
+\[
+\mathcal C(U,\sigma)=
+\bigl(
+U,\sigma,Z,P,\operatorname{Res},M,\operatorname{Der},\operatorname{Cost}
+\bigr),
+\tag{R.3}
+\]
+
+where the fields retain support, interface, semantics, proof state, residual,
+metric data, all derivations, and observer-dependent costs.  Future schemas may
+refine this packet; they must not silently discard one of these roles.
+
+## 4. One atlas, three projections
+
+The global relation complex should expose three projections with different
+authority and different tolerances.
+
+### 4.1 Discovery projection
+
+This projection is broad, heuristic, and analogy-sensitive.  It may use coarse
+signatures, anonymized corpora, learned priorities, homological sieves, metric
+features, and speculative grammar extensions.  Its outputs are questions and
+review requests, not theorems.
+
+### 4.2 Formalization projection
+
+This projection contains exact definitions, source hypotheses, proof
+obligations, certified adapters, and proof objects accepted by an independent
+kernel.  It may cover only a small portion of the exploratory atlas.  A route
+visible in discovery becomes formal only after every interface, guard, and
+transport obligation is discharged.
+
+### 4.3 Computation projection
+
+This projection contains executable semantics, symbolic families, finite
+models, numerical implementations, approximation certificates, and costs.
+Distinct realizations of one semantic cell remain available.  Extraction may
+choose among them without deleting the alternatives.
+
+The projections communicate, but none authorizes another automatically:
+
+\[
+\begin{array}{ccccc}
+\text{discovery candidate}
+&\longrightarrow&
+\text{rigorous reconstruction}
+&\longrightarrow&
+\text{formal certificate}
+\\
+&&\downarrow&&\downarrow
+\\
+&&\text{verified atlas relation}
+&\longrightarrow&
+\text{executable realization}.
+\end{array}
+\tag{R.4}
+\]
+
+## 5. Why vast coverage need not mean vast materialization
+
+The project should map mathematical families rather than enumerate their
+instances.  Its principal compression devices are:
+
+- symbolic and parameterized cell families;
+- virtual indexed incidence and reduction domains;
+- folds that expose one observer while retaining a residual fibre;
+- ComparisonNerves that address whole witness families;
+- grammars that generate typed derivations lazily;
+- packed forests retaining many proof paths under one chart key;
+- higher cells representing commuting families of transformations; and
+- local charts joined only along the interfaces relevant to a query.
+
+A billion indexed operations, all parenthesizations of a product, or an
+infinite compatible tower should be represented by a finite schema whenever
+the mathematics permits.  Materialization is a demand-driven observation, not
+the definition of the global object.
+
+## 6. The bridge packet: the unit of expansion
+
+The preferred unit for bringing a mathematical region into the atlas is a
+**bridge packet**.  A useful packet contains:
+
+1. a native fragment with definitions, objects, morphisms, and principal
+   observers;
+2. an explicit source and authority boundary;
+3. typed open interfaces to one or more existing charts;
+4. at least one positive comparison or worked transport;
+5. at least one near-miss, negative control, or counterexample;
+6. the residual explaining information lost or transport obstructed;
+7. a finite or symbolic executable fixture where appropriate;
+8. a proposed grammar production, still guarded by its proof obligations; and
+9. all known derivations, not merely the shortest proof.
+
+An initially isolated subject may enter as an **incubating chart** with open
+ports and low connectivity.  It need not be forced into an existing lineage.
+Later campaigns may discover its native adapters.  Conversely, a superficial
+terminological resemblance is not sufficient reason to add a bridge.
+
+## 7. Three concurrent campaign lanes
+
+Future work should balance three kinds of campaign.
+
+### 7.1 Consolidation lane
+
+Strengthen results that already recur across the atlas:
+
+- polynomial complexes, factorization, and ETP realization;
+- EML, jets, systems of equations, and symbolic differentiation;
+- fold, descent, ComparisonNerve, and residual transfer;
+- object-per-dimension and relative attachment degree;
+- Work2 topology, proof shells, and higher coherence;
+- metric, Gram, curvature, volume, and distortion observers; and
+- condensed/perfectoid, Kähler, associahedral, braided, dynamic, and
+  path-integral interfaces that have acquired exact footholds.
+
+The output should be reusable theorem families and adapters, not more names
+for the same finite fixture.
+
+### 7.2 Bridge-exploration lane
+
+Follow one mathematical phenomenon through several native languages.  The
+most valuable current transversal fronts are:
+
+#### A. Descent--fold--residual
+
+\[
+\text{relative fold}
+\leftrightarrow
+\text{ComparisonNerve}
+\leftrightarrow
+\text{sheaf descent}
+\leftrightarrow
+\text{condensed/perfectoid comparison}.
+\tag{R.5}
+\]
+
+This front asks which information descends, what remains in the comparison
+fibre, and how derived-limit, Tate, branch, or coverage residuals compose.
+
+#### B. Jacobian--ramification--factorization
+
+\[
+\text{EML jets}
+\leftrightarrow
+\text{systems and Hessians}
+\leftrightarrow
+\text{Kähler differentials}
+\leftrightarrow
+\text{ramification and factorization}
+\leftrightarrow
+\text{metric distortion}.
+\tag{R.6}
+\]
+
+This front asks whether singularity, sensitivity, branching, and intrinsic
+ramification are different observers of one guarded deformation packet.
+
+#### C. Coherence--integration--dynamics
+
+\[
+\text{associahedral coherence}
+\leftrightarrow
+\text{nested folds}
+\leftrightarrow
+\text{path integrals}
+\leftrightarrow
+\text{transfer operators and orbit topology}.
+\tag{R.7}
+\]
+
+This front asks how local alternatives compose over histories, which higher
+cells encode independence, and which spectral or action residuals survive a
+fold.
+
+A transversal succeeds when a theorem or obstruction constructed in one
+language transports nontrivially into at least two others.
+
+### 7.3 Frontier-incubation lane
+
+Maintain room for weakly connected but mathematically promising subjects.
+An incubation campaign should identify native structure, boundary objects,
+small exact examples, and open adapter requests.  It should not claim global
+unification merely to justify its inclusion.
+
+## 8. Development horizons
+
+These horizons are cumulative capabilities, not rigid chronological gates.
+
+### Horizon I: executable atlas kernel
+
+Build a small reference implementation capable of:
+
+- reading a minimal machine-readable form of cells, interfaces, incidences,
+  guards, residuals, derivations, and provenance;
+- deriving finite charts from authoritative records without replacing them;
+- checking typed gluing and guard compatibility;
+- composing relation spans by join and projection;
+- propagating residual packets without conflating their semantic species;
+- retaining packed alternative derivations; and
+- answering local neighborhood, parallel-route, missing-filler, and
+  first-separating-observer queries.
+
+The kernel must trust frozen evidence unless its declared dependency or
+implementation changes.  Routine replay of old work is not a research goal.
+
+### Horizon II: landmark benchmark regions
+
+Construct a few unusually deep charts rather than many shallow topic lists.
+Each benchmark region should contain exact examples, counterexamples,
+alternative representations, executable fixtures, and selected formal lemmas.
+The three transversal fronts in Section 7.2 are the initial benchmark
+candidates.
+
+### Horizon III: proof-assistant and computation bridges
+
+Formalize stable interface laws and high-reuse bridge theorems rather than all
+exploratory prose.  A certified atlas path should eventually compile to a
+proof skeleton:
+
+\[
+\text{source theorem}
+\to
+\text{adapter obligations}
+\to
+\text{transported statement}
+\to
+\text{independent kernel}.
+\tag{R.8}
+\]
+
+In parallel, executable backends should cover selected exact domains such as
+polynomial rings, finite ETPs, matrices and presentations, chains, jets,
+relations, covers, and finite sheaf diagrams.  Approximate backends must attach
+explicit error and validity regions.
+
+### Horizon IV: reflective self-catalysis
+
+Every independently certified result may contribute a guarded grammar
+production, observer, adapter, residual law, or sieve.  Every failed candidate
+may contribute an obstruction signature.  Search becomes stronger because
+the verified mathematics has become stronger:
+
+\[
+\boxed{
+\text{verified atlas}
+\to
+\text{bounded search}
+\to
+\text{candidate}
+\to
+\text{rigorous reconstruction}
+\to
+\text{richer verified atlas}.}
+\tag{R.9}
+\]
+
+The loop is self-catalytic but never self-authorizing.
+
+### Horizon V: federation
+
+After local conventions survive several independent regions, allow projects
+or contributors to maintain native charts and publish typed comparison
+interfaces.  Federation should preserve local foundations, terminology, and
+proof systems.  The global relation complex is assembled through adapters,
+not through mandatory translation into one universal syntax.
+
+## 9. Standard discovery campaign
+
+A future campaign should normally perform the following mathematical cycle.
+
+1. **Charter.** State the target phenomenon, source boundaries, existing
+   interfaces, and questions that would count as a discovery.
+2. **Native ingestion.** Reconstruct the relevant mathematics in its own
+   language before translating it.
+3. **Typed projection.** Produce a bounded relation chart with guards,
+   observers, residuals, and provenance.
+4. **Candidate-blind exploration.** Search anonymous structural signatures,
+   packed paths, and invariant profiles without access to desired outcomes.
+5. **Adversarial controls.** Include mutations, near-misses, coefficient
+   changes, branch changes, and realization failures.
+6. **Independent reconstruction.** Prove or refute promising relations using
+   the native mathematics and external sources where required.
+7. **Selective promotion.** Add only scoped theorems, explicit obstructions,
+   and discharged grammar rules.
+8. **Atlas feedback.** Preserve every useful proof path, failure residual, and
+   open interface for subsequent campaigns.
+
+The cycle may be shortened for a small exact theorem, but search output never
+skips independent reconstruction.
+
+## 10. Search agenda
+
+A mature reflective layer should make the following queries routine:
+
+- Which theorem families can be transported toward a supplied conjecture?
+- Which cells share a typed boundary but differ under a finer observer?
+- Where do two proof paths first diverge?
+- Is the discrepancy algebraic, homological, analytic, branch-theoretic,
+  metric, computational, or one of coverage?
+- Which missing filler would make a diagram commute?
+- Which invariant proves that no such filler can exist?
+- Does another representation shorten a proof or expose an induction?
+- Which realization minimizes cost under exact or certified approximate
+  semantics?
+- Which new theorem creates previously absent grammar compositions?
+- Which low-connected chart has become connectable after recent discoveries?
+
+Search should operate directly on bounded typed charts extracted from the
+atlas.  It should not attempt to materialize the whole global object.  Route
+packing, separator decompositions, homological sieves, multigraded indexes,
+and observer signatures should restrict the active neighborhood.
+
+## 11. Proof richness and proof compression
+
+Proof compression is an observer, not a destructive normalization.  If several
+paths establish the same typed endpoint relation, the atlas retains their
+derivation fibre even when one path is selected for exposition or formal
+checking.  Longer paths may contain adapters, intermediate invariants, or
+motifs needed for discoveries elsewhere.
+
+Higher cells should record when proof paths commute, when they differ by a
+residual action, and when no comparison is known.  Common endpoints generate a
+question; they do not by themselves generate a commuting cell.
+
+## 12. Admission and authority
+
+Authority is orthogonal to mathematical type and geometric rank.  The atlas
+must distinguish at least:
+
+- heuristic candidate;
+- finite witness or computation;
+- scoped theorem with proof;
+- sourced transport theorem;
+- independently formalized certificate; and
+- explicitly open conjecture or requested adapter.
+
+Exact labels may evolve, but movement between authority levels must leave a
+trace.  No numerical search, diagram completion, language-model suggestion,
+or agreement of coarse invariants automatically creates a theorem.
+
+Negative results are first-class.  A counterexample, failed guard, missing
+branch choice, nonzero cofiber, or unrealizable incidence can be more reusable
+than an isolated positive identity.
+
+## 13. Progress measures
+
+The project should not optimize for document count, cell count, or apparent
+coverage.  Strong indicators are:
+
+1. a certified adapter reused in unrelated campaigns;
+2. a difficult proof compressed or clarified through another chart;
+3. a new lemma discovered by search and independently proved;
+4. a false analogy rejected by a stored obstruction;
+5. a broad conjecture decomposed into smaller typed obligations;
+6. a relation path converted into a formal proof fragment;
+7. a computational implementation extracted from an alternative
+   decomposition;
+8. an isolated chart connected without erasing its native semantics; and
+9. a verified result adding useful grammar reach or a new separating sieve.
+
+Coverage should be reported with connectedness and authority.  One exact
+bridge between distant regions may be more valuable than hundreds of shallow
+cross-references.
+
+## 14. Principal risks and responses
+
+| risk | response |
+|---|---|
+| premature universal ontology | retain local charts and typed adapters |
+| analogy mistaken for equivalence | require guards, proof witnesses, and adversarial controls |
+| combinatorial explosion | use virtual families, packed derivations, separators, and lazy charts |
+| scalar invariants erasing structure | retain residual, action, branch, and proof fibres |
+| formalization consuming discovery | formalize stable high-reuse interfaces selectively |
+| search becoming an authority | keep an independent reconstruction and checking gate |
+| topic accumulation without integration | ingest bridge packets with open ports and native tests |
+| shortest-proof bias | preserve the full derivation fibre and expose compression only as an observer |
+| numerical identities changing semantics | type exact, IEEE, bounded-error, and branch semantics separately |
+| maintenance bureaucracy | recheck only affected dependencies; trust frozen evidence otherwise |
+
+## 15. Near-term program
+
+The next campaigns should establish a vertical slice through the roadmap.
+
+### Program A: minimal executable atlas
+
+Define the smallest interoperable record for current chart items and
+productions.  Import a bounded, already frozen region and implement typed
+neighborhood, parallel-route, and residual-separation queries.  The existing
+Markdown theorem ledgers remain authoritative.
+
+### Program B: three bridge packets
+
+Build one sharply scoped packet from each transversal front:
+
+1. descent--fold--residual;
+2. Jacobian--ramification--factorization; and
+3. coherence--integration--dynamics.
+
+Require each packet to contain a positive relation, a negative control, a
+residual, and a reusable adapter request or theorem.
+
+### Program C: one proof/computation round trip
+
+Choose one bridge theorem that has both a finite executable model and a small
+formal kernel statement.  Demonstrate:
+
+\[
+\text{atlas route}
+\to
+\text{generated obligations}
+\to
+\text{formal or exact check}
+\to
+\text{certificate returned to the atlas}.
+\tag{R.10}
+\]
+
+### Program D: reflective reopening
+
+Run the grammar over the enlarged bounded chart.  Ask it not only for
+parallel paths, but for the least missing adapter that would connect an
+incubating chart.  Independently reconstruct the best candidates and retain
+the rejected ones as obstruction evidence.
+
+Together these programs test discovery, formalization, computation, and
+self-catalytic feedback without requiring the global atlas to be complete.
+
+## 16. Long-term research questions
+
+The roadmap remains guided by several open questions.
+
+1. Which categorical or higher-geometric structure is actually forced by the
+   accumulated local charts?
+2. Which residual species admit a common calculus, and which must remain
+   incomparable?
+3. When does a relative fold have a universal property rather than merely a
+   finite realization?
+4. Can ComparisonNerve descent support broad condensed-perfectoid and Kähler
+   transports without flattening their native categories?
+5. Can higher incidence compress mathematical equivalence spaces better than
+   term-only representations on meaningful examples?
+6. Can proof-path geometry predict useful lemmas before their statements are
+   supplied?
+7. Can exact symbolic semantics and guarded numerical realizations coexist
+   through an entire compilation path?
+8. Which object-per-dimension ladders recur across apparently unrelated
+   subjects, and when are they genuinely equivalent?
+9. Can metric, harmonic, and probabilistic observers guide search without
+   confusing correlation with theoremhood?
+10. What is the smallest trusted core needed for independently checkable
+    transport across a federated atlas?
+
+## 17. Decision rule for future scope
+
+A proposed campaign is especially valuable when it does several of the
+following:
+
+- opens an exact bridge between currently distant charts;
+- supplies a missing observer or residual;
+- tests a purported universal law against a hostile example;
+- turns a finite pattern into a scoped theorem family;
+- gives an existing theorem a formal or executable realization;
+- makes a conjecture decomposable by typed interfaces;
+- adds a guarded grammar production with broad reuse; or
+- gives an isolated but promising topic a precise native chart and open ports.
+
+The campaign should be narrowed when it merely accumulates terminology,
+duplicates an existing observer, or seeks a score without creating reusable
+mathematics.
+
+## 18. Vision
+
+A mature global relation complex would not answer every mathematical question
+automatically.  It would make the structure surrounding a question unusually
+visible.  Given a conjecture or computation, it could expose:
+
+- the nearby mathematical charts;
+- all compatible transport routes;
+- the hypotheses and information loss on each route;
+- known positive and negative analogues;
+- unresolved coherence cells;
+- formal proof obligations; and
+- alternative computational realizations.
+
+Its deepest value would be to reveal not merely that mathematical subjects are
+related, but **how meaning survives, changes, or fails while moving between
+them**.  That is the substrate on which discovery, proof, and computation can
+reinforce one another without ceasing to be distinct.
+

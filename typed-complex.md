@@ -29,6 +29,10 @@ The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
 
+The long-range strategy for extending these local results into a federated,
+proof-bearing mathematical atlas is maintained separately in
+[global-relation-complex-roadmap.md](global-relation-complex-roadmap.md).
+
 ## Theory 62 braided associahedral carrier and completed descent
 
 Theory 62 identifies the first rich carrier shared by several independently

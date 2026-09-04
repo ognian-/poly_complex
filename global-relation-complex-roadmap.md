@@ -759,3 +759,67 @@ should return a typed obstruction or a precise missing adapter.
 This third slice therefore closes the roadmap's first derived-discriminant
 front and opens a deeper one: whether residual coefficients can participate
 in higher proof geometry, rather than merely observe it.
+
+## 22. Feedback from the fourth vertical slice
+
+Works 1089--1110 complete the branch-sensitive coefficiented-coherence
+packet.  The global chart has 36 nodes, 50 adapters, 11 higher cells, ten
+explicit residual species, 18 grammar productions, and 49 guarded routes.
+Its blind corpus retained 140 proof paths and 120 predicted attacks; one
+result entered through an append-only overlay only after independent finite
+reconstruction and a fourteen-theorem Lean certificate.
+
+Nine lessons should guide the next roadmap slices.
+
+1. **A coefficient is useful only over a native parent.** The logarithmic
+   carry labels an ETP associator and braid transport labels a Work2 Peiffer
+   square, but neither creates the join, histories, or orientation it
+   decorates.
+2. **Local and operation cohomology need separate axes.** Čech transitions
+   and multiplication defects meet in a bicomplex identity. Treating both as
+   an undifferentiated “cocycle” would destroy the descent mechanism.
+3. **Folding analytic computations requires a product packet.** EML sharing
+   preserves values and two jets only alongside deck events, port behavior,
+   paths, ordered path pairs, and relift obligations.
+4. **ComparisonNerve should mean an actual nerve.** The finite Kummer cover
+   supplies one. Its `p`-adic monodromy limit is informative but does not
+   discharge completion, adic, perfectoid, or hyperdescent hypotheses.
+5. **Observer chains should be indexed by their kernels.** Pure braid,
+   permutation parity, alternating sign, phase, Kähler offset class, and
+   scalar value receipts are searchable because their losses are explicit.
+6. **The homological sieve is now positive as well as negative.** Boundary
+   matrices determine whether proposed higher fillers kill the relevant
+   path `H_1`; only then can local flatness support global descent.
+7. **Relative rank is the durable object-per-dimension coordinate.** Values,
+   transports, residuals, fillers, global coherences, and realization gates
+   occupy successive roles even when native dimensions and coefficient
+   categories differ.
+8. **Residuals can be reconstructive.** For a sectioned group observer, the
+   kernel plus induced action and factor system reconstructs the carrier up
+   to section gauge. A bare quotient/kernel pair does not.
+9. **Reflection remains an aid, not an authority.** Blind ranking exposed
+   the extension theorem, but source reveal, attacks, clean implementation,
+   countermodels, and formal proof controlled admission. Every alternate
+   path remains in the relation complex.
+
+The next high-value slice should develop **stacky residual reconstruction**.
+It should test whether locally chosen sections and their action/factor gauges
+form nonabelian Čech data, and whether that data descends over four sharply
+different fixtures: Kummer torsors, braid-to-permutation extensions, affine
+Kähler offset torsors, and partial EML branch groupoids. A smaller guarded
+pro-object panel should ask what survives passage to `p`-adic completion,
+without making perfectoid geometry a prerequisite.
+
+The grammar should gain productions only for independently proved cases:
+`LocalSection`, `FactorDescent`, `ExtensionStack`, and a generalized
+`KernelComplete`. The homological sieve should continue to test filler
+effectivity; a nonabelian holonomy sieve should supplement, not replace, it.
+Success would turn the current pointwise residual-extension theorem into a
+descent theorem over the global relation complex. Failure should localize
+which species—partial maps, torsors, affine fibres, nonabelian kernels, or
+completion—requires a genuinely different adapter.
+
+This fourth slice therefore makes the roadmap more ambitious in a controlled
+way. The relation complex can now preserve, compare, and sometimes
+reconstruct information lost by its own observers; the next task is to learn
+when those local reconstructions glue.

@@ -5863,3 +5863,105 @@ one-higher-cell, one-production overlay. The resulting common schema is
 but this schema is an information-preserving comparison interface, not a
 claim that annihilators, Tor, cochains, Ext, Hessian residuals, and curvature
 are one object.
+
+## Theory 69 coefficiented monodromy and residual reconstruction
+
+Branch data has now entered the typed complex as a genuine coefficient
+system.  The governing packet is
+
+\[
+(K,\mathcal L,\operatorname{Path},c,\operatorname{Gauge},
+\operatorname{Obs},R,\mathcal F,\Gamma),
+\tag{TC.69.1}
+\]
+
+where the native complex and parent histories precede their coefficients,
+`Path` retains the actual routes, `c` is a cocycle or holonomy, `Obs` may be
+lossy, `R` records its fibre, and `F` contains genuine higher fillers.  When
+the fillers generate the relations between paths, a group-valued fold is
+path-independent exactly when every generating boundary has trivial
+holonomy.  Vertex gauges telescope on paths and conjugate based residuals.
+Without the generating hypothesis, an unfilled cycle can retain holonomy
+despite vacuous local checks.
+
+The first exact analytic coefficient is the local logarithmic carry
+
+\[
+c_\ell(a,b)=
+\frac{\ell(a)+\ell(b)-\ell(ab)}{2\pi i}.
+\tag{TC.69.2}
+\]
+
+It is an integral operation two-cocycle; branch changes are coboundary
+gauges.  Čech deck transitions occupy a different axis and meet it in a
+mixed bicomplex square.  In EML, the exponential port kills deck shifts while
+the logarithmic port can demand a new lift.  Consequently tree-to-DAG fold
+preserves a product packet: values, first paths, ordered second-path pairs,
+deck classes, and first-consumer provenance.
+
+The root macro identifies this analytic monodromy with the finite Kummer
+action through `Z -> Z/n`, retaining kernel `nZ`.  An actual finite étale
+Laurent Kummer cover supplies the corresponding Čech ComparisonNerve.  Its
+`p`-power coefficient limit is `Z_p`, but the completion residual `Z_p/Z`
+and tame/integral/special-fibre ladder prevent a formal limit from becoming a
+perfectoid geometric object.
+
+Work2 topology, factorization, and metrics now form a strict observer ladder:
+
+\[
+B_n\longrightarrow S_n\longrightarrow\operatorname{sign}
+\longrightarrow V^2,
+\qquad V\longrightarrow |V|^2.
+\tag{TC.69.3}
+\]
+
+Pure braid, parity, alternating sign, and continuous phase are successive
+fibres.  ETP accepts the logarithmic cocycle only after its native
+associator cell exists; Work2 accepts braid transport on parented schedules,
+with a failed Peiffer square carrying commutator curvature.  Writhe
+intertwines their gauges but does not reflect histories.
+
+Object-per-dimension gains a stable relative interpretation:
+
+\[
+\begin{array}{c|l}
+0&\text{values and presentations}\\
+1&\text{sections, transports, paths, histories}\\
+2&\text{defects, cocycles, kernels, fold packets}\\
+3&\text{gauge, descent, and coherence fillers}\\
+4&\text{coupled global coherence}\\
+5&\text{guarded realization/completion frontier}.
+\end{array}
+\tag{TC.69.4}
+\]
+
+Equal relative rank records an incidence role, not an equality of native
+objects.  The Kähler quadratic chart makes this concrete: vertex offset
+coboundaries are presentation gauges, cycle pairings are an `H^1` residual,
+the Hessian forgets every offset, and parallel compression retains a scalar
+value cell invisible to gradient and Hessian.
+
+The reflective promotion adds a reconstructive theorem.  For a group
+observer `p:E->Q` with kernel `K` and a chosen section `s`, every element has
+the unique form `k s(q)`.  The induced action and factor
+
+\[
+\alpha_q(k)=s(q)ks(q)^{-1},\qquad
+f(q,r)=s(q)s(r)s(qr)^{-1}
+\tag{TC.69.5}
+\]
+
+reconstruct multiplication by
+
+\[
+(k,q)(\ell,r)=(k\alpha_q(\ell)f(q,r),qr).
+\tag{TC.69.6}
+\]
+
+Changing section is gauge.  Thus observer residuals can become
+reconstruction coordinates, but only with a section and its higher
+action/factor data; quotient plus kernel is not automatically a direct
+product.  Fourteen finite models and fourteen Lean theorems certify this
+scoped result.  Partial analytic groupoids, torsors without global sections,
+stacks, pro-objects, affine residuals, and non-group fibres remain the next
+frontier.

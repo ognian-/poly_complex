@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import Counter, deque
 from dataclasses import dataclass
+from fractions import Fraction
 from itertools import permutations, product
 from typing import Callable, Hashable, Iterable
 
@@ -167,8 +168,206 @@ def expected_poincare(system_name: str) -> tuple[int, ...]:
     return known[system_name]
 
 
+Face = frozenset[int]
+FaceChain = tuple[Face, ...]
+BarGenerator = tuple[Element, FaceChain]
+
+
+@dataclass(frozen=True, slots=True)
+class AbstractComplex:
+    vertices: tuple[int, ...]
+    faces: tuple[Face, ...]
+
+    @classmethod
+    def from_facets(cls, vertices: Iterable[int], facets: Iterable[Iterable[int]]):
+        vertices = tuple(sorted(set(vertices)))
+        face_set: set[Face] = {frozenset()}
+        for facet_values in facets:
+            facet = frozenset(facet_values)
+            if not facet <= set(vertices):
+                raise ValueError("facet outside declared ground set")
+            values = tuple(sorted(facet))
+            for mask in range(1 << len(values)):
+                face_set.add(frozenset(values[i] for i in range(len(values)) if mask & (1 << i)))
+        faces = tuple(sorted(face_set, key=lambda face: (len(face), tuple(sorted(face)))))
+        return cls(vertices, faces)
+
+    @classmethod
+    def simplex(cls, rank: int):
+        vertices = tuple(range(rank))
+        return cls.from_facets(vertices, (vertices,))
+
+    @classmethod
+    def boundary_simplex(cls, rank: int):
+        vertices = tuple(range(rank))
+        return cls.from_facets(vertices, (tuple(v for v in vertices if v != missing)
+                                          for missing in vertices))
+
+    def contains(self, face: Iterable[int]) -> bool:
+        return frozenset(face) in set(self.faces)
+
+    def induced(self, subset: Iterable[int]):
+        subset = frozenset(subset)
+        facets = maximal_faces(tuple(face for face in self.faces if face <= subset))
+        return AbstractComplex.from_facets(self.vertices, facets)
+
+    def strict_chains(self, simplex_degree: int) -> tuple[FaceChain, ...]:
+        if simplex_degree < 0:
+            return ()
+        target_length = simplex_degree + 1
+        answer: list[FaceChain] = []
+
+        def extend(chain: FaceChain):
+            if len(chain) == target_length:
+                answer.append(chain); return
+            last = chain[-1]
+            for face in self.faces:
+                if len(face) > len(last) and last < face:
+                    extend(chain + (face,))
+
+        for face in self.faces:
+            extend((face,))
+        return tuple(answer)
+
+    @property
+    def max_chain_degree(self) -> int:
+        return max((len(face) for face in self.faces), default=0)
+
+
+def maximal_faces(faces: Iterable[Face]) -> tuple[Face, ...]:
+    faces = tuple(set(faces))
+    return tuple(sorted((face for face in faces if not any(face < other for other in faces)),
+                        key=lambda face: (len(face), tuple(sorted(face)))))
+
+
+def matrix_rank_q(matrix: tuple[tuple[int, ...], ...] | list[list[int]]) -> int:
+    if not matrix:
+        return 0
+    columns = len(matrix[0])
+    if columns == 0:
+        return 0
+    work = [[Fraction(value) for value in row] for row in matrix]
+    rank = 0
+    for column in range(columns):
+        pivot = next((row for row in range(rank, len(work)) if work[row][column]), None)
+        if pivot is None:
+            continue
+        work[rank], work[pivot] = work[pivot], work[rank]
+        scale = work[rank][column]
+        work[rank] = [entry / scale for entry in work[rank]]
+        for row in range(len(work)):
+            if row != rank and work[row][column]:
+                scale = work[row][column]
+                work[row] = [a - scale * b for a, b in zip(work[row], work[rank])]
+        rank += 1
+        if rank == len(work):
+            break
+    return rank
+
+
+def zero_matrix(rows: int, columns: int) -> tuple[tuple[int, ...], ...]:
+    return tuple(tuple(0 for _ in range(columns)) for _ in range(rows))
+
+
+def matmul_int(left, right) -> tuple[tuple[int, ...], ...]:
+    rows = len(left)
+    inner = len(right)
+    columns = len(right[0]) if right else 0
+    if left and len(left[0]) != inner:
+        raise ValueError("matrices do not compose")
+    return tuple(tuple(sum(left[i][k] * right[k][j] for k in range(inner))
+                       for j in range(columns)) for i in range(rows))
+
+
+@dataclass(frozen=True, slots=True)
+class ParabolicCoefficientDiagram:
+    system: FiniteCoxeter
+    complex: AbstractComplex
+
+    def stalk(self, face: Face) -> tuple[Element, ...]:
+        return self.system.minimal_coset_representatives(face)
+
+    def map_label(self, source: Face, target: Face, label: Element):
+        if not source <= target:
+            raise ValueError("face map requires inclusion")
+        if label not in self.stalk(source):
+            raise ValueError("label absent from source stalk")
+        return label if label in self.stalk(target) else None
+
+    def functorial(self) -> bool:
+        for source in self.complex.faces:
+            for middle in self.complex.faces:
+                if not source <= middle:
+                    continue
+                for target in self.complex.faces:
+                    if not middle <= target:
+                        continue
+                    for label in self.stalk(source):
+                        first = self.map_label(source, middle, label)
+                        composite = None if first is None else self.map_label(middle, target, first)
+                        if composite != self.map_label(source, target, label):
+                            return False
+        return True
+
+
+@dataclass(frozen=True, slots=True)
+class ParabolicBar:
+    diagram: ParabolicCoefficientDiagram
+    basis_by_q: tuple[tuple[BarGenerator, ...], ...]
+    boundaries: tuple[tuple[tuple[int, ...], ...], ...]
+
+    @classmethod
+    def build(cls, diagram: ParabolicCoefficientDiagram):
+        complex_ = diagram.complex
+        basis_by_q: list[tuple[BarGenerator, ...]] = []
+        for q in range(complex_.max_chain_degree + 1):
+            generators = []
+            for chain in complex_.strict_chains(q):
+                generators.extend((label, chain) for label in diagram.stalk(chain[0]))
+            basis_by_q.append(tuple(generators))
+        boundaries = [zero_matrix(0, len(basis_by_q[0]))]
+        for q in range(1, len(basis_by_q)):
+            targets = {generator: i for i, generator in enumerate(basis_by_q[q - 1])}
+            matrix = [[0 for _ in basis_by_q[q]] for _ in basis_by_q[q - 1]]
+            for column, (label, chain) in enumerate(basis_by_q[q]):
+                first_label = diagram.map_label(chain[0], chain[1], label)
+                if first_label is not None:
+                    target = (first_label, chain[1:])
+                    matrix[targets[target]][column] += 1
+                for j in range(1, q + 1):
+                    target_chain = chain[:j] + chain[j + 1:]
+                    matrix[targets[(label, target_chain)]][column] += (-1) ** j
+            boundaries.append(tuple(tuple(row) for row in matrix))
+        return cls(diagram, tuple(basis_by_q), tuple(boundaries))
+
+    def d_squared_zero(self) -> bool:
+        return all(not any(any(value for value in row) for row in matmul_int(
+            self.boundaries[q - 1], self.boundaries[q]))
+            for q in range(2, len(self.boundaries)))
+
+    def homology_dimensions_by_q(self) -> tuple[int, ...]:
+        ranks = tuple(matrix_rank_q(matrix) for matrix in self.boundaries)
+        return tuple(len(self.basis_by_q[q]) - ranks[q]
+                     - (ranks[q + 1] if q + 1 < len(ranks) else 0)
+                     for q in range(len(self.basis_by_q)))
+
+    def block(self, label: Element):
+        bases = tuple(tuple(generator for generator in basis if generator[0] == label)
+                      for basis in self.basis_by_q)
+        boundaries = [zero_matrix(0, len(bases[0]))]
+        for q in range(1, len(bases)):
+            source_indices = [i for i, generator in enumerate(self.basis_by_q[q]) if generator[0] == label]
+            target_indices = [i for i, generator in enumerate(self.basis_by_q[q - 1]) if generator[0] == label]
+            matrix = tuple(tuple(self.boundaries[q][i][j] for j in source_indices)
+                           for i in target_indices)
+            boundaries.append(matrix)
+        return ParabolicBar(self.diagram, bases, tuple(boundaries))
+
+
 __all__ = [
-    "FiniteCoxeter", "all_subsets", "dihedral", "expected_poincare",
-    "left_descents_type_a", "permutation_compose", "permutation_inverse",
-    "type_a", "type_b",
+    "AbstractComplex", "FiniteCoxeter", "ParabolicBar",
+    "ParabolicCoefficientDiagram", "all_subsets", "dihedral",
+    "expected_poincare", "left_descents_type_a", "matmul_int",
+    "matrix_rank_q", "maximal_faces", "permutation_compose",
+    "permutation_inverse", "type_a", "type_b", "zero_matrix",
 ]

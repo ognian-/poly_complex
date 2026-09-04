@@ -188,20 +188,57 @@ def _generic_mmul(left, right):
                        for j in range(len(right[0]))) for i in range(len(left)))
 
 
-def hyperdual_response_directions(network: Network, eps_direction, eta_direction):
-    """Compute response with two arbitrary conductance tangent directions."""
+def hyperdual_laplacian_directions(network: Network, eps_direction, eta_direction, mixed_direction=None):
+    """Full Laplacian over the two-direction hyper-dual algebra."""
     if len(eps_direction) != len(network.edges) or len(eta_direction) != len(network.edges):
         raise ValueError("conductance direction has wrong arity")
+    if mixed_direction is None:
+        mixed_direction = tuple(Q(0) for _ in network.edges)
+    if len(mixed_direction) != len(network.edges):
+        raise ValueError("mixed conductance direction has wrong arity")
     size = len(network.vertices)
     positions = {vertex: index for index, vertex in enumerate(network.vertices)}
     value = [[Hyper2() for _ in range(size)] for _ in range(size)]
     for index, edge in enumerate(network.edges):
-        weight = Hyper2(edge.conductance, eps_direction[index], eta_direction[index])
+        weight = Hyper2(edge.conductance, eps_direction[index], eta_direction[index], mixed_direction[index])
         i, j = positions[edge.left], positions[edge.right]
         value[i][i] += weight
         value[j][j] += weight
         value[i][j] -= weight
         value[j][i] -= weight
+    return tuple(tuple(row) for row in value)
+
+
+def hyperdual_eliminate_one(value, position: int):
+    pivot = value[position][position]
+    if not pivot.value:
+        raise ZeroDivisionError("zero hyper-dual pivot body")
+    keep = tuple(index for index in range(len(value)) if index != position)
+    reduced = tuple(tuple(
+        value[i][j] - value[i][position] * value[position][j] / pivot
+        for j in keep
+    ) for i in keep)
+    return reduced, pivot
+
+
+def hyperdual_sequential_elimination(value, vertices, order):
+    active = list(vertices)
+    current = value
+    trace = []
+    for vertex in order:
+        position = active.index(vertex)
+        current, pivot = hyperdual_eliminate_one(current, position)
+        active.pop(position)
+        trace.append((vertex, pivot))
+    return current, tuple(active), tuple(trace)
+
+
+def hyperdual_response_directions(network: Network, eps_direction, eta_direction, mixed_direction=None):
+    """Compute response with two arbitrary conductance tangent directions."""
+    if len(eps_direction) != len(network.edges) or len(eta_direction) != len(network.edges):
+        raise ValueError("conductance direction has wrong arity")
+    positions = {vertex: index for index, vertex in enumerate(network.vertices)}
+    value = hyperdual_laplacian_directions(network, eps_direction, eta_direction, mixed_direction)
     b = tuple(positions[vertex] for vertex in network.boundary)
     i = tuple(positions[vertex] for vertex in network.interior)
     bb = tuple(tuple(value[row][column] for column in b) for row in b)

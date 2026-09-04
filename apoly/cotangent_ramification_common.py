@@ -129,6 +129,27 @@ def determinant(matrix: Sequence[Sequence[int | Fraction]]) -> Q:
     return answer
 
 
+def inverse_q(matrix: Sequence[Sequence[int | Fraction]]) -> list[list[Q]]:
+    n = len(matrix)
+    if any(len(row) != n for row in matrix):
+        raise ValueError("inverse requires a square matrix")
+    work = [[Q(entry) for entry in row] + [Q(int(i == j)) for j in range(n)]
+            for i, row in enumerate(matrix)]
+    for column in range(n):
+        pivot = next((row for row in range(column, n) if work[row][column]), None)
+        if pivot is None:
+            raise ValueError("singular matrix")
+        work[column], work[pivot] = work[pivot], work[column]
+        scale = work[column][column]
+        work[column] = [entry / scale for entry in work[column]]
+        for row in range(n):
+            if row == column or not work[row][column]:
+                continue
+            scale = work[row][column]
+            work[row] = [left - scale * right for left, right in zip(work[row], work[column])]
+    return [row[n:] for row in work]
+
+
 def minors(matrix: Sequence[Sequence[int | Fraction]], size: int) -> tuple[Q, ...]:
     if size == 0:
         return (Q(1),)
@@ -163,6 +184,6 @@ def check_all(checks: dict[str, bool]) -> tuple[int, int]:
 
 __all__ = [
     "Q", "canonical", "check_all", "determinant", "digest", "fibre_homology",
-    "gram", "kernel_basis_q", "matmul", "minors", "payload_bytes", "rank_q",
+    "gram", "inverse_q", "kernel_basis_q", "matmul", "minors", "payload_bytes", "rank_q",
     "root", "seal_payload", "seal_report", "sha256_bytes", "sha256_path", "transpose",
 ]

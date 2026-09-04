@@ -20,6 +20,139 @@ from semantic_comparison_common import (
 
 
 Q = Fraction
+Poly = dict[tuple[int, ...], Q]
+
+
+def pclean(poly: Poly) -> Poly:
+    return {tuple(exponents): Q(coefficient) for exponents, coefficient in poly.items() if coefficient}
+
+
+def pconst(nvars: int, value: int | Fraction) -> Poly:
+    return pclean({(0,) * nvars: Q(value)})
+
+
+def pvar(nvars: int, index: int) -> Poly:
+    exponents = [0] * nvars; exponents[index] = 1
+    return {tuple(exponents): Q(1)}
+
+
+def padd(*polys: Poly) -> Poly:
+    answer: Poly = {}
+    for poly in polys:
+        for exponents, coefficient in poly.items():
+            answer[exponents] = answer.get(exponents, Q(0)) + coefficient
+    return pclean(answer)
+
+
+def pscale(value: int | Fraction, poly: Poly) -> Poly:
+    return pclean({exponents: Q(value) * coefficient for exponents, coefficient in poly.items()})
+
+
+def psub(left: Poly, right: Poly) -> Poly:
+    return padd(left, pscale(-1, right))
+
+
+def pmul(*polys: Poly) -> Poly:
+    if not polys:
+        return {(0,): Q(1)}
+    answer = pconst(len(next(iter(polys[0]), (0,))), 1)
+    for poly in polys:
+        product: Poly = {}
+        for left_exp, left_coefficient in answer.items():
+            for right_exp, right_coefficient in poly.items():
+                exponents = tuple(a + b for a, b in zip(left_exp, right_exp))
+                product[exponents] = product.get(exponents, Q(0)) + left_coefficient * right_coefficient
+        answer = pclean(product)
+    return answer
+
+
+def ppow(poly: Poly, exponent: int) -> Poly:
+    if exponent < 0:
+        raise ValueError("polynomial exponent must be nonnegative")
+    nvars = len(next(iter(poly), (0,)))
+    answer = pconst(nvars, 1); base = poly; power = exponent
+    while power:
+        if power & 1:
+            answer = pmul(answer, base)
+        base = pmul(base, base); power //= 2
+    return answer
+
+
+def pderivative(poly: Poly, index: int) -> Poly:
+    answer: Poly = {}
+    for exponents, coefficient in poly.items():
+        if exponents[index]:
+            target = list(exponents); factor = target[index]; target[index] -= 1
+            answer[tuple(target)] = answer.get(tuple(target), Q(0)) + factor * coefficient
+    return pclean(answer)
+
+
+def peval(poly: Poly, values: Sequence[int | Fraction]) -> Q:
+    return sum((coefficient * __import__("functools").reduce(
+        lambda a, pair: a * Q(pair[0]) ** pair[1], zip(values, exponents), Q(1)
+    ) for exponents, coefficient in poly.items()), Q(0))
+
+
+def psubst(poly: Poly, images: Sequence[Poly]) -> Poly:
+    if not images:
+        return pconst(0, peval(poly, ()))
+    nvars = len(next(iter(images[0]), (0,)))
+    answer = pconst(nvars, 0)
+    for exponents, coefficient in poly.items():
+        term = pconst(nvars, coefficient)
+        for image, exponent in zip(images, exponents):
+            term = pmul(term, ppow(image, exponent))
+        answer = padd(answer, term)
+    return answer
+
+
+def pkey(poly: Poly):
+    return tuple(sorted((exponents, coefficient.numerator, coefficient.denominator)
+                        for exponents, coefficient in pclean(poly).items()))
+
+
+def pterms(poly: Poly):
+    return tuple({"exponents": exponents, "coefficient": coefficient}
+                 for exponents, coefficient in sorted(pclean(poly).items()))
+
+
+def pdeterminant(matrix: Sequence[Sequence[Poly]]) -> Poly:
+    n = len(matrix)
+    if any(len(row) != n for row in matrix):
+        raise ValueError("polynomial determinant requires square matrix")
+    nvars = 0
+    for row in matrix:
+        for entry in row:
+            if entry:
+                nvars = len(next(iter(entry)))
+                break
+        if nvars:
+            break
+
+    def rec(square):
+        size = len(square)
+        if size == 0:
+            return pconst(nvars, 1)
+        answer = pconst(nvars, 0)
+        for column in range(size):
+            minor = [list(row[:column]) + list(row[column + 1:]) for row in square[1:]]
+            answer = padd(answer, pscale((-1) ** column, pmul(square[0][column], rec(minor))))
+        return answer
+
+    return rec(matrix)
+
+
+def pminors(matrix: Sequence[Sequence[Poly]], size: int) -> tuple[Poly, ...]:
+    if size == 0:
+        nvars = len(next(iter(matrix[0][0]), (0,))) if matrix and matrix[0] else 0
+        return (pconst(nvars, 1),)
+    if not matrix:
+        return ()
+    values = []
+    for rows in combinations(range(len(matrix)), size):
+        for columns in combinations(range(len(matrix[0])), size):
+            values.append(pdeterminant([[matrix[i][j] for j in columns] for i in rows]))
+    return tuple(values)
 
 
 def rank_q(matrix: Sequence[Sequence[int | Fraction]]) -> int:
@@ -183,7 +316,9 @@ def check_all(checks: dict[str, bool]) -> tuple[int, int]:
 
 
 __all__ = [
-    "Q", "canonical", "check_all", "determinant", "digest", "fibre_homology",
+    "Poly", "Q", "canonical", "check_all", "determinant", "digest", "fibre_homology",
     "gram", "inverse_q", "kernel_basis_q", "matmul", "minors", "payload_bytes", "rank_q",
+    "padd", "pclean", "pconst", "pderivative", "pdeterminant", "peval", "pkey",
+    "pminors", "pmul", "ppow", "pscale", "psub", "psubst", "pterms", "pvar",
     "root", "seal_payload", "seal_report", "sha256_bytes", "sha256_path", "transpose",
 ]

@@ -1078,3 +1078,75 @@ Reflection should use the six new certified marked-grove productions to make
 candidates visible, preserve every proof and attack route, and continue to
 assign zero authority to scores.  This eighth slice confirms that the search
 layer can be self-catalytic without becoming self-certifying.
+
+## 27. Feedback from the ninth vertical slice
+
+Works 1229--1258 complete the Grove–Plücker information-geometry campaign.
+The promoted child atlas has 146 nodes, 276 adapters, 79 higher cells, and 66
+residual species; its grammar has 135 productions. Anonymous search retained
+3,235 routes over twenty candidates and promoted none by score.
+
+Twelve lessons should steer the next roadmap slices.
+
+1. **Finite grove supports have a complete quotient geometry.** Fisher rank
+   is affine-support dimension, the lower connection is half the third
+   cumulant, and curvature is quadratic in third cumulants after fourth-order
+   cancellation.
+2. **Relative information is not automatically Fisher.** A log response
+   channel is a difference of two log partitions and its Hessian can be
+   indefinite.
+3. **Orientation is structural.** Response minors lift to signed grove
+   numerators; positive grove weights cannot replace ordered determinant
+   signs.
+4. **Positive geometry is a chart, not the whole carrier.** Circular
+   noncrossing groves support cluster/associahedral exchange, while crossings
+   and arbitrary minors remain outside that chart.
+5. **Exchange and curvature are complementary observers.** A positive
+   exchange is an information mixture, but a nontrivial exchange family can
+   be intrinsically flat.
+6. **Observer folding is Plücker exchange.** The one-port star–mesh law and
+   its grove partition are the same higher cell.
+7. **Rank-skipping folds have an exact residual receiver.** Deleted ports
+   reappear as rooted or marked forests of effective pair channels.
+8. **Two earlier theorems are endpoint faces.** The one-port observer law and
+   the tree-of-groves factorization are specializations of one all-rank
+   boundary theorem.
+9. **Nested equality is coherence, not history erasure.** Direct and staged
+   folds agree after normalization but can have different forest-refinement
+   counts and parented proof paths.
+10. **Algebra survives beyond analysis.** Cleared identities persist under
+    signed cancellation, disconnection, zero divisors, valuation, and
+    completion even when response division or Fisher geometry is undefined.
+11. **Object-per-dimension has gained operational rank axes.** Minor rank,
+    boundary-drop rank, orientation, and history now control distinct laws
+    rather than merely cataloguing decorations.
+12. **Reflection can interpolate mature theorems.** It connected two proved
+    endpoints through a generic forest constructor, but clean mathematics
+    alone admitted the result.
+
+The next high-value slice should develop **nested grove substitution and
+higher-minor coherence**. First construct an explicit combinatorial
+refinement between direct forests on a large boundary and staged forests on
+successive effective boundaries. Determine whether the comparison is a
+bijection, a weighted fibre sum, or a genuinely higher associator; preserve
+all Work2 and Cambrian histories whichever answer occurs.
+
+A second lane should replace the marked pair block by arbitrary boundary
+partitions and ordered higher response minors. It should ask which
+all-minors identities admit subtraction-free planar charts, which require
+oriented cancellation, and whether their nested substitutions form
+associahedral, graph-associahedral, or more general operadic cells.
+
+A third lane should differentiate the all-rank positive mixtures. Derive
+their score, covariance, connection, and curvature decompositions and
+classify exactly when a fold is information-sufficient, flat, or loses a
+conditional covariance residual. The flat exchange model must remain a
+control.
+
+Only after those native lanes are frozen should reflection add substitution,
+higher-partition, and information-coherence productions. EML/Kähler,
+Solomon/0-Hecke, completion, condensed, and perfectoid ports should be tested
+through their existing explicit adapters, not used to choose the theorem in
+advance. The likely wide payoff is a genuine higher composition law for the
+global relation complex: folds would carry not only equal endpoints, but a
+searchable geometry of how factorization information is regrouped.

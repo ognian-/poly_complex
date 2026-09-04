@@ -95,3 +95,12 @@ adapters; none is inferred in advance.
 ## Governing rule
 
 > **Freeze evidence, not ontology.**
+
+## Completion
+
+Works 1229--1258 are complete. Theory 74 proves that the one-port observer
+exchange and Theory 73 tree-of-groves factorization are endpoint faces of an
+all-rank boundary forest-of-groves theorem. Curvature and Plücker exchange
+remain compatible observers rather than being identified. The rank-skip
+residual is discharged but retained, while analytic-pole and nested-history
+residuals seed the next campaign.

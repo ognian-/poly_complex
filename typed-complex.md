@@ -6231,3 +6231,77 @@ reconstruction, an all-size proof, and hostile models governed admission.
 The strongest open intersection is Grove--Plücker information geometry:
 third/fourth cumulant connection and curvature, oriented minor relations,
 associahedral charts, and typed descent of marked channels.
+
+## Theory 74 Grove–Plücker information geometry and all-rank folds
+
+The grove sector now has an intrinsic quotient geometry. For any positive
+finite tree, rooted-forest, or marked-grove support,
+
+\[
+g=\kappa_2,
+\qquad \Gamma_{ijk}=\tfrac12\kappa_{ijk},
+\qquad
+R_{ijkl}=\tfrac14g^{pq}
+(\kappa_{ilp}\kappa_{jkq}-\kappa_{ikp}\kappa_{jlq}).
+\tag{TC.74.1}
+\]
+
+Its exact gauge is the space of parameter directions constant on the affine
+support. Fourth cumulants cancel from curvature, product and one-sum
+families split, and support loss is a rank-changing stratum. A relative
+response Hessian remains a signed difference of two such Fisher metrics and
+need not be positive.
+
+Ordered response minors supply the complementary Plücker reading. Their
+signed grove numerators obey coefficientwise Desnanot–Jacobi and Plücker
+exchange. Circular planarity selects a noncrossing positive chart, but
+crossing partitions and arbitrary oriented minors remain outside it.
+Nonlinear mutation preserves metric and curvature tensorially while adding
+the required second-coordinate-jet term to the connection.
+
+The two readings meet at observer folding. For
+\(\varnothing\ne B\subsetneq C\), (s=|C\setminus B|), and a complete graph
+on (C) with edge weights \(\Psi_{uv\mid C}\),
+
+\[
+\boxed{
+\Phi_B\Phi_C^{s-1}
+=\sum_{F\in\mathcal F_B(C)}\prod_{uv\in F}\Psi_{uv\mid C},
+\qquad
+\Psi_{ij\mid B}\Phi_C^s
+=\sum_{H\in\mathcal G_{ij\mid B}(C)}\prod_{uv\in H}\Psi_{uv\mid C}.}
+\tag{TC.74.2}
+\]
+
+This all-rank theorem has no planarity hypothesis and holds as a polynomial
+identity for every finite loopless multigraph over every commutative
+coefficient ring. Positivity is needed only for its information-mixture
+observer. At (s=1) it is the star–mesh/Plücker observer exchange; at one
+retained root it is the tree-of-groves factorization.
+
+The fold therefore preserves deleted relative dimension as an (s)-edge
+rooted boundary forest, or an (s+1)-edge marked forest. For nested folds,
+Schur transitivity closes the terminal square while direct and staged forest
+expansions retain distinct Work2/Cambrian histories. ETP carries the proof
+cell; valuation carries minimum forests and ties; EML/Kähler carries guarded
+positive log-partition jets; completion and perfectoid/condensed ports carry
+only the proved coefficient base change.
+
+The object address is consequently refined to
+
+\[
+O(D;a,b,e,q,r;j,p,k,m,s,o\mid C;\Gamma,\gamma,H),
+\tag{TC.74.3}
+\]
+
+where minor rank (m), boundary-drop rank (s), orientation (o), and
+parented history (H) are independent of support, arity, chain/coherence
+degree, analytic jet order, parameter rank, information order, coefficient
+ring, guards, and deformation germ. Totalizing any of these axes is an
+observer with an explicit residual.
+
+Reflection first saw (TC.74.2) as an anonymous adjacency between ordinary
+forests on the effective boundary graph and nested observer folds. It
+entered the complex only after clean reconstruction, an all-size proof, and
+hostile specialization. The admitted theorem now expands the grammar, but
+the surviving analytic-pole and history-refinement residuals remain open.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from itertools import combinations
+from functools import lru_cache
 
 from dirichlet_stasheff_common import (
     Network, Q, component_partition, determinant, identity, inverse, matrix,
@@ -9,6 +10,7 @@ from dirichlet_stasheff_common import (
 )
 
 
+@lru_cache(maxsize=None)
 def grounded_incidence(network: Network):
     root_vertex = network.vertices[-1]
     retained = tuple(vertex for vertex in network.vertices if vertex != root_vertex)
@@ -27,6 +29,7 @@ def diagonal(values):
                               for j in range(len(values))) for i in range(len(values))))
 
 
+@lru_cache(maxsize=None)
 def tree_distribution(network: Network):
     trees = spanning_trees(network)
     weighted = tuple((tree, weight(network, tree)) for tree in trees)
@@ -36,16 +39,19 @@ def tree_distribution(network: Network):
     return tuple((tree, value / partition) for tree, value in weighted), partition
 
 
+@lru_cache(maxsize=None)
 def inclusion_moment(network: Network, edges):
     distribution, _ = tree_distribution(network)
     required = set(edges)
     return sum((probability for tree, probability in distribution if required <= set(tree)), Q(0))
 
 
+@lru_cache(maxsize=None)
 def probabilities(network: Network):
     return tuple(inclusion_moment(network, (edge,)) for edge in range(len(network.edges)))
 
 
+@lru_cache(maxsize=None)
 def covariance(network: Network):
     p = probabilities(network)
     return matrix(tuple(tuple(
@@ -53,6 +59,7 @@ def covariance(network: Network):
         for right in range(len(network.edges))) for left in range(len(network.edges))))
 
 
+@lru_cache(maxsize=None)
 def transfer_projection(network: Network):
     incidence = grounded_incidence(network)
     conductance = diagonal(tuple(edge.conductance for edge in network.edges))
@@ -63,6 +70,7 @@ def transfer_projection(network: Network):
     return mmul(mmul(mmul(transpose(incidence), green), incidence), conductance)
 
 
+@lru_cache(maxsize=None)
 def covariance_from_transfer(network: Network):
     transfer = transfer_projection(network)
     p = tuple(transfer[index][index] for index in range(len(network.edges)))
@@ -77,6 +85,7 @@ def is_forest(network: Network, edges):
     return len(component_partition(network, edges)) == len(network.vertices) - len(edges)
 
 
+@lru_cache(maxsize=None)
 def circuits(network: Network):
     rows = []
     for size in range(2, len(network.edges) + 1):
@@ -88,6 +97,7 @@ def circuits(network: Network):
     return tuple(rows)
 
 
+@lru_cache(maxsize=None)
 def matroid_components(network: Network):
     parent = list(range(len(network.edges)))
 
@@ -124,4 +134,3 @@ def component_kernel_exact(value, components):
         all(sum((value[row][column] for column in component), Q(0)) == 0 for row in range(len(value)))
         for component in components
     )
-

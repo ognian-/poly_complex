@@ -265,6 +265,104 @@ def matrix_rank_q(matrix: tuple[tuple[int, ...], ...] | list[list[int]]) -> int:
     return rank
 
 
+def matrix_rank_mod(matrix, prime: int) -> int:
+    if not matrix:
+        return 0
+    columns = len(matrix[0])
+    work = [[int(value) % prime for value in row] for row in matrix]
+    rank = 0
+    for column in range(columns):
+        pivot = next((row for row in range(rank, len(work)) if work[row][column]), None)
+        if pivot is None:
+            continue
+        work[rank], work[pivot] = work[pivot], work[rank]
+        inverse = pow(work[rank][column], -1, prime)
+        work[rank] = [(entry * inverse) % prime for entry in work[rank]]
+        for row in range(len(work)):
+            if row != rank and work[row][column]:
+                scale = work[row][column]
+                work[row] = [(a - scale * b) % prime for a, b in zip(work[row], work[rank])]
+        rank += 1
+    return rank
+
+
+def all_abstract_complexes(rank: int) -> tuple[AbstractComplex, ...]:
+    """All labelled downsets of 2^[rank], including ghost vertices."""
+    vertices = tuple(range(rank))
+    all_faces = tuple(frozenset(i for i in vertices if mask & (1 << i))
+                      for mask in range(1 << rank))
+    answer = []
+    for selection in range(1 << len(all_faces)):
+        chosen = {all_faces[i] for i in range(len(all_faces)) if selection & (1 << i)}
+        if frozenset() not in chosen:
+            continue
+        if all(all(frozenset(subset) in chosen
+                   for size_mask in range(1 << len(face))
+                   for subset in [[value for j, value in enumerate(sorted(face)) if size_mask & (1 << j)]])
+               for face in chosen):
+            answer.append(AbstractComplex(vertices, tuple(sorted(chosen, key=lambda f: (len(f), tuple(sorted(f)))))))
+    return tuple(answer)
+
+
+def relative_simplicial_complex(large: AbstractComplex, small: AbstractComplex,
+                                prime: int) -> tuple[int, ...]:
+    """Homology dimensions of augmented C~(large)/C~(small) over F_prime."""
+    if not set(small.faces) <= set(large.faces):
+        raise ValueError("small is not a subcomplex")
+    max_degree = max((len(face) - 1 for face in large.faces), default=-1)
+    bases = tuple(tuple(face for face in large.faces if len(face) - 1 == degree and face not in set(small.faces))
+                  for degree in range(max_degree + 1))
+    boundaries = [zero_matrix(0, len(bases[0])) if bases else tuple()]
+    for degree in range(1, len(bases)):
+        target = {face: i for i, face in enumerate(bases[degree - 1])}
+        matrix = [[0 for _ in bases[degree]] for _ in bases[degree - 1]]
+        for column, face in enumerate(bases[degree]):
+            ordered = tuple(sorted(face))
+            for j, vertex in enumerate(ordered):
+                boundary_face = frozenset(set(face) - {vertex})
+                if boundary_face in target:
+                    matrix[target[boundary_face]][column] += (-1) ** j
+        boundaries.append(tuple(tuple(row) for row in matrix))
+    ranks = tuple(matrix_rank_mod(boundary, prime) for boundary in boundaries)
+    return tuple(len(bases[q]) - ranks[q] - (ranks[q + 1] if q + 1 < len(ranks) else 0)
+                 for q in range(len(bases)))
+
+
+def bar_relative_homology(large: ParabolicBar, small: ParabolicBar,
+                          prime: int) -> tuple[int, ...]:
+    """Homology of the total-degree quotient large/small over F_prime."""
+    system = large.diagram.system
+    if system.name != small.diagram.system.name:
+        raise ValueError("bar systems differ")
+    small_generators = {generator for basis in small.basis_by_q for generator in basis}
+    large_by_total: dict[int, list[BarGenerator]] = {}
+    for q, basis in enumerate(large.basis_by_q):
+        for generator in basis:
+            if generator not in small_generators:
+                total = 2 * system.lengths[generator[0]] + q
+                large_by_total.setdefault(total, []).append(generator)
+    max_degree = max(large_by_total, default=0)
+    bases = tuple(tuple(large_by_total.get(degree, ())) for degree in range(max_degree + 1))
+    lookup = tuple({generator: i for i, generator in enumerate(basis)} for basis in bases)
+    large_lookup_q = tuple({generator: i for i, generator in enumerate(basis)} for basis in large.basis_by_q)
+    boundaries = [zero_matrix(0, len(bases[0]))]
+    for total in range(1, len(bases)):
+        matrix = [[0 for _ in bases[total]] for _ in bases[total - 1]]
+        for column, generator in enumerate(bases[total]):
+            label, chain = generator; q = len(chain) - 1
+            if q == 0:
+                continue
+            source_col = large_lookup_q[q][generator]
+            for target_generator, row_in_q in large_lookup_q[q - 1].items():
+                coefficient = large.boundaries[q][row_in_q][source_col]
+                if coefficient and target_generator in lookup[total - 1]:
+                    matrix[lookup[total - 1][target_generator]][column] += coefficient
+        boundaries.append(tuple(tuple(row) for row in matrix))
+    ranks = tuple(matrix_rank_mod(boundary, prime) for boundary in boundaries)
+    return tuple(len(bases[q]) - ranks[q] - (ranks[q + 1] if q + 1 < len(ranks) else 0)
+                 for q in range(len(bases)))
+
+
 def zero_matrix(rows: int, columns: int) -> tuple[tuple[int, ...], ...]:
     return tuple(tuple(0 for _ in range(columns)) for _ in range(rows))
 
@@ -412,9 +510,9 @@ def bar_block_equals_relative_pair(bar: ParabolicBar, label: Element) -> bool:
 
 __all__ = [
     "AbstractComplex", "FiniteCoxeter", "ParabolicBar",
-    "ParabolicCoefficientDiagram", "RelativeOrderPair", "all_subsets",
-    "bar_block_equals_relative_pair", "dihedral",
+    "ParabolicCoefficientDiagram", "RelativeOrderPair", "all_abstract_complexes",
+    "all_subsets", "bar_block_equals_relative_pair", "bar_relative_homology", "dihedral",
     "expected_poincare", "left_descents_type_a", "matmul_int",
-    "matrix_rank_q", "maximal_faces", "permutation_compose",
-    "permutation_inverse", "type_a", "type_b", "zero_matrix",
+    "matrix_rank_mod", "matrix_rank_q", "maximal_faces", "permutation_compose",
+    "permutation_inverse", "relative_simplicial_complex", "type_a", "type_b", "zero_matrix",
 ]

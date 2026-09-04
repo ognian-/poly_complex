@@ -6151,3 +6151,83 @@ with log-conductance Hessian equal to spanning-tree edge covariance.  This is
 the first exact bridge in which a differential jet, a relative fold, a
 factorization polynomial, and a metric observer are four readings of the
 same arranged incidence.
+
+## Theory 73 response jets and marked-forest information
+
+The response chart now carries its complete mixed two-jet.  For harmonic
+edge traces `g_e=H_B^T a_e` and interior transfer
+`S_ef=a_(e,I)^T L_II^-1 a_(f,I)`,
+
+\[
+\partial_f\partial_e\Lambda_B
+=-S_{ef}(g_fg_e^T+g_eg_f^T),
+\qquad
+D^2\Lambda_B[\delta,\delta]
+=-2B_\delta^TL_{II}^{-1}B_\delta.
+\tag{TC.73.1}
+\]
+
+Hence response is Loewner-concave on a fixed positive Schur chart, although
+individual mixed coordinate matrices and relative-fold information
+increments need not be positive.  Full two-jets compose through
+differentiated Schur maps.  Rank-changing fibres instead require a typed
+deformation germ.
+
+The determinant is exactly relative forest information.  If `Phi_B` is the
+boundary-rooted-forest partition and `tau_G` the tree partition,
+
+\[
+\det\Lambda_B^{\widehat b}=\tau_G/\Phi_B,
+\qquad
+J^\infty\log\det\Lambda_B^{\widehat b}
+=\kappa_T-\kappa_{F_B}.
+\tag{TC.73.2}
+\]
+
+Along nested boundaries this tower is an additive observer-fold cocycle.
+Thus relative dimension carries a semantic information receipt, not merely
+a rank count.
+
+More strongly, for distinct boundary ports let `Psi_(ij|B)` be the grove
+partition with boundary block `{i,j}` and all other boundary ports singleton.
+Then
+
+\[
+q_{ij}:=-\Lambda_B(i,j)=\Psi_{ij\mid B}/\Phi_B,
+\qquad
+J^\infty\log q_{ij}=\kappa_{G_{ij\mid B}}-\kappa_{F_B}.
+\tag{TC.73.3}
+\]
+
+Pair channels reconstruct the full response by row sums.  Applying the
+matrix-tree theorem again on the effective boundary graph gives
+
+\[
+\tau_G\Phi_B^{|B|-2}
+=\sum_{T\text{ on }B}\prod_{ij\in T}\Psi_{ij\mid B}.
+\tag{TC.73.4}
+\]
+
+This tree-of-groves identity makes poly coefficients, forest factorization,
+Schur fold, and boundary metric four exact readings of one complex.
+
+Object-per-dimension is refined to
+
+\[
+O(D;a,b,e,q,r;j,p,k\mid C;\Gamma,\gamma),
+\tag{TC.73.5}
+\]
+
+adding parameter rank, information order, chart guards, and singular
+deformation germ without identifying them with cell or jet degree.  EML and
+Kähler potentials attach through incidence and positive log-partition jets;
+ETP retains differentiated proof cells; Work2 retains pivot-information
+histories; Solomon fusion supplies a parallel-edge cumulant model; and a
+fibre-symmetric blowup gives a guarded 0-Hecke metric lift while leaving the
+raw action obstructed.
+
+Reflective search exposed the marked-grove lift anonymously, but clean-room
+reconstruction, an all-size proof, and hostile models governed admission.
+The strongest open intersection is Grove--Plücker information geometry:
+third/fourth cumulant connection and curvature, oriented minor relations,
+associahedral charts, and typed descent of marked channels.

@@ -1014,3 +1014,67 @@ sense: the global chart proposed a relation between differential, metric,
 factorization, and fold data; native proof admitted it; and the admitted
 theorem exposes a larger second-order search space.  The rigorous source of
 truth remains the mathematics, not the search score.
+
+## 26. Feedback from the eighth vertical slice
+
+Works 1199--1228 complete the response-jet and forest-information campaign.
+The promoted child atlas has 124 nodes, 221 adapters, 64 higher cells, and 54
+residual species; its grammar has 99 productions.  Anonymous search retained
+1,417 routes over sixteen candidates and promoted none by score.
+
+Twelve lessons should steer the next roadmap slices.
+
+1. **Response has a computable higher differential geometry.** Its mixed
+   second derivative is an explicit harmonic-transfer bilinear form, and its
+   assembled directional Hessian is a negative Gram form.
+2. **Jet functoriality differentiates the fold.** A response two-jet descends
+   through the complete Schur chain rule, not principal restriction.
+3. **A singular point is not a jet chart.** Deformation germs distinguish
+   removable limits, smooth crossings, and poles even at the same fibre.
+4. **Root parameters are diagonal pullbacks.** They exactly sum occurrence
+   jets while retaining an antisymmetric attribution residual.
+5. **Positive forest polynomials are information objects.** Their complete
+   log jets are joint cumulants; covariance is only the second layer.
+6. **EML/Kähler and representation charts now reach higher order.** EML
+   log-sum-exp realizes forest cumulants, Solomon fusion realizes parallel-
+   edge cumulants, and a fibre-symmetric blowup repairs bounded 0-Hecke metric
+   transport without vindicating the raw action.
+7. **Descent has a connection term.** Čech overlap subtraction and the
+   derivative of the transition frame are both load-bearing for response
+   jets.
+8. **Work2 information transport is flat but history-sensitive.** Pivot
+   allocations vary while their totals and face holonomies are exact; flat
+   terminal transport does not erase the history cover.
+9. **Relative dimension carries information.** Nested boundary folds have an
+   additive rooted-forest cumulant cocycle, although its Hessian is signed.
+10. **The response determinant is relative forest information.** It is the
+    spanning-tree cumulant tower minus the tower already absorbed by the
+    boundary-rooted fold.
+11. **The full response is a marked-grove information atlas.** Pair-marked
+    grove ratios give every off-diagonal channel and their all-order log jets;
+    row sums recover the matrix.
+12. **Trees refactor as trees of groves.** The identity
+    `tau Phi^(|B|-2)=sum_T product_(ij in T) Psi_ij` is a direct bridge among
+    poly, factorization, fold, metric, and relative attachment geometry.
+
+The next high-value slice should develop **Grove--Plücker information
+geometry**.  One lane should prove the gauge-quotiented Fisher connection and
+curvature formulas for tree, rooted-forest, and pair-grove exponential
+families, including degeneracy and one-sum laws.  A second should lift
+oriented response-minor Plücker identities through their forest numerators
+and test whether their exchange patterns form associahedral, cluster, or
+positive-geometric charts.  Their intersection should ask whether curvature
+and Plücker exchange are two observers of one higher cell.
+
+A descent lane should test pair-channel Čech gluing and transport along
+nested boundary flags, preserving transition jets and zero-grove strata.
+Root-labelled Cambrian panels, Solomon rows, and fibre-lumpable 0-Hecke
+models should serve as orthogonal pressure tests.  Singular/valuation and
+completion ports may then reconnect condensed and perfectoid directions
+through explicit adapters; they should not be inferred from finite positive
+geometry.
+
+Reflection should use the six new certified marked-grove productions to make
+candidates visible, preserve every proof and attack route, and continue to
+assign zero authority to scores.  This eighth slice confirms that the search
+layer can be self-catalytic without becoming self-certifying.

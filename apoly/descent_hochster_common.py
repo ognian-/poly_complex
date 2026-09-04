@@ -328,6 +328,32 @@ def relative_simplicial_complex(large: AbstractComplex, small: AbstractComplex,
                  for q in range(len(bases)))
 
 
+def reduced_homology_mod(complex_: AbstractComplex, subset: Iterable[int],
+                         prime: int) -> dict[int, int]:
+    """Augmented reduced simplicial homology of the induced subcomplex."""
+    allowed = frozenset(subset)
+    faces = tuple(face for face in complex_.faces if face <= allowed)
+    max_degree = max((len(face) - 1 for face in faces), default=-1)
+    bases = {degree: tuple(face for face in faces if len(face) - 1 == degree)
+             for degree in range(-1, max_degree + 1)}
+    boundaries = {}
+    for degree in range(0, max_degree + 1):
+        target = {face: i for i, face in enumerate(bases[degree - 1])}
+        matrix = [[0 for _ in bases[degree]] for _ in bases[degree - 1]]
+        for column, face in enumerate(bases[degree]):
+            for j, vertex in enumerate(sorted(face)):
+                boundary_face = frozenset(set(face) - {vertex})
+                matrix[target[boundary_face]][column] += (-1) ** j
+        boundaries[degree] = tuple(tuple(row) for row in matrix)
+    ranks = {degree: matrix_rank_mod(boundary, prime) for degree, boundary in boundaries.items()}
+    answer = {}
+    for degree in range(-1, max_degree + 1):
+        outgoing = ranks.get(degree, 0)
+        incoming = ranks.get(degree + 1, 0)
+        answer[degree] = len(bases[degree]) - outgoing - incoming
+    return answer
+
+
 def bar_relative_homology(large: ParabolicBar, small: ParabolicBar,
                           prime: int) -> tuple[int, ...]:
     """Homology of the total-degree quotient large/small over F_prime."""
@@ -514,5 +540,6 @@ __all__ = [
     "all_subsets", "bar_block_equals_relative_pair", "bar_relative_homology", "dihedral",
     "expected_poincare", "left_descents_type_a", "matmul_int",
     "matrix_rank_mod", "matrix_rank_q", "maximal_faces", "permutation_compose",
-    "permutation_inverse", "relative_simplicial_complex", "type_a", "type_b", "zero_matrix",
+    "permutation_inverse", "reduced_homology_mod", "relative_simplicial_complex",
+    "type_a", "type_b", "zero_matrix",
 ]

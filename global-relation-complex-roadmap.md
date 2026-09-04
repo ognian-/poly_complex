@@ -594,3 +594,41 @@ related, but **how meaning survives, changes, or fails while moving between
 them**.  That is the substrate on which discovery, proof, and computation can
 reinforce one another without ceasing to be distinct.
 
+## 19. Feedback from the first vertical slice
+
+Works 1027--1046 complete the roadmap's first vertical slice. Program A now
+has a minimal executable atlas; Program C has a full route-to-formal-
+certificate round trip; and Program D has a candidate-blind reopening with
+independent adjudication. Program B's descent--fold--residual packet is
+substantially advanced, while its other two transversal packets remain the
+natural next expansions.
+
+Five design lessons should govern subsequent campaigns.
+
+1. **A common target calls first for a separating envelope.** The blind
+   grammar's strongest hub led to a finite residual biproduct, not to an
+   equality. This is a safe, reusable production for heterogeneous charts.
+2. **The homological sieve is a negative gate.** Failure to be a cycle can
+   reject a proposed higher boundary cheaply; passing only creates a proof
+   request.
+3. **Authority is a path minimum.** Composition into a source-theorem node
+   never raises a candidate adapter's status.
+4. **Cover contraction is directional.** Čech descent can remove the cover
+   axis while torsion, branch, history, metric, and source residuals survive
+   transversely.
+5. **Machine-readable higher boundaries matter.** The first route query
+   caught one incomplete 2-cell boundary index before downstream search.
+
+The next high-value campaign should open the Jacobian--ramification--
+factorization packet on this infrastructure: construct local deformation
+objects, their Fitting/ramification residuals, and metric distortion
+observers over a finite cover; then ask whether the residual-envelope
+production and typed route queries expose a genuinely new comparison. A
+smaller parallel probe may attempt one explicit cellular nerve inside an
+actual perfectoid `v`-cover, but only with the seven-item source realization
+packet present.
+
+The first slice therefore validates the roadmap method without fixing a
+global ontology: local charts, typed adapters, higher comparisons, residual
+products, blind visibility, and formal checking can reinforce one another in
+one append-only workflow.

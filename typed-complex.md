@@ -5635,3 +5635,52 @@ with commuting inner/outer squares. Seam-crossing rotations leave that chart
 and form a residual collar. This is the geometric form of the typed-complex
 rule: local independent compositions commute; transformations that change the
 chosen decomposition must remain as higher residual data.
+
+## Theory 66 relative constructor descent
+
+The typed complex now has its first executable finite-cover descent chart.
+Cellular chains are covariant, local nonlinear laws are contravariant, and
+relative flux mediates between them. Their signed Čech--cellular
+totalization proves that a global constraint is assembled from local laws
+and cancelling exposed boundary data; it does not require each chart to
+satisfy the closed global equation.
+
+For a boundary `β`, the local constructor packet is
+
+\[
+\bigl(\operatorname{Fill}(\beta),Z,\Sigma R,G,\Gamma\bigr),
+\tag{TC.66.1}
+\]
+
+where filler existence, cycle ambiguity, suspended residual, metric section,
+and guards are independent coordinates. ETP independent attachments and
+parented Work2 schedules give cubical realizations of this packet, while
+critical overlaps remain open constructors. EML contributes an occurrence-
+indexed deck lattice; factorization contributes associahedral rotation
+incidence. Their additive shadows can share a chart without identifying
+their semantic fibres.
+
+Object-per-dimension is consequently relative to both attachment and cover:
+
+\[
+(d_{\rm attach},d_{\check C},d_{\rm coeff},d_{\rm metric}).
+\tag{TC.66.2}
+\]
+
+Stable coefficienting contracts the Čech axis but retains transverse
+cofibers. Hodge selection chooses a point only under positivity on the
+ambiguity directions. The new residual-envelope theorem packages finitely
+many independently typed additive residuals as a biproduct with jointly
+separating projections:
+
+\[
+R_{\rm joint}=R_{\rm fill}\oplus R_{\rm flux}
+ \oplus R_{\rm branch}\oplus R_{\rm assoc}.
+\tag{TC.66.3}
+\]
+
+Joint vanishing is coordinatewise, homology splits, and a block metric gives
+componentwise selection. Thus a common target or numerical degree creates a
+comparison site, never an automatic equality. This production was proposed
+blindly from the relation chart and admitted only after independent and
+formal reconstruction.

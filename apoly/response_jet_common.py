@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import lru_cache
 from typing import Iterable, Sequence
 
 from dirichlet_stasheff_common import (
@@ -25,6 +26,7 @@ def mscale(scalar: object, value: Matrix) -> Matrix:
     return matrix(tuple(tuple(scalar * entry for entry in row) for row in value))
 
 
+@lru_cache(maxsize=None)
 def harmonic_matrix(network: Network) -> Matrix:
     """Return the full-by-boundary harmonic extension matrix."""
     columns = tuple(
@@ -37,6 +39,7 @@ def harmonic_matrix(network: Network) -> Matrix:
     ))
 
 
+@lru_cache(maxsize=None)
 def incidence_vector(network: Network, edge_index: int) -> tuple[Q, ...]:
     edge = network.edges[edge_index]
     return tuple(Q(vertex == edge.left) - Q(vertex == edge.right) for vertex in network.vertices)
@@ -46,23 +49,27 @@ def _column(values: Sequence[object]) -> Matrix:
     return matrix(tuple((value,) for value in values))
 
 
+@lru_cache(maxsize=None)
 def edge_boundary_covector(network: Network, edge_index: int) -> tuple[Q, ...]:
     incidence = incidence_vector(network, edge_index)
     return tuple(row[0] for row in mmul(transpose(harmonic_matrix(network)), _column(incidence)))
 
 
+@lru_cache(maxsize=None)
 def interior_green(network: Network) -> Matrix:
     positions = {vertex: index for index, vertex in enumerate(network.vertices)}
     interior = tuple(positions[vertex] for vertex in network.interior)
     return inverse(submatrix(laplacian(network), interior, interior)) if interior else ()
 
 
+@lru_cache(maxsize=None)
 def edge_interior_covector(network: Network, edge_index: int) -> tuple[Q, ...]:
     positions = {vertex: index for index, vertex in enumerate(network.vertices)}
     incidence = incidence_vector(network, edge_index)
     return tuple(incidence[positions[vertex]] for vertex in network.interior)
 
 
+@lru_cache(maxsize=None)
 def green_transfer(network: Network, left_edge: int, right_edge: int) -> Q:
     if not network.interior:
         return Q(0)
@@ -71,11 +78,13 @@ def green_transfer(network: Network, left_edge: int, right_edge: int) -> Q:
     return mmul(mmul(matrix((left,)), interior_green(network)), _column(right))[0][0]
 
 
+@lru_cache(maxsize=None)
 def first_edge_response_jet(network: Network, edge_index: int) -> Matrix:
     g = edge_boundary_covector(network, edge_index)
     return outer(g, g)
 
 
+@lru_cache(maxsize=None)
 def mixed_edge_response_jet(network: Network, left_edge: int, right_edge: int) -> Matrix:
     """Exact mixed derivative of response in conductance coordinates.
 
@@ -179,13 +188,15 @@ def _generic_mmul(left, right):
                        for j in range(len(right[0]))) for i in range(len(left)))
 
 
-def hyperdual_response(network: Network, left_edge: int, right_edge: int):
-    """Compute a response over hyper-duals, perturbing two edge coordinates."""
+def hyperdual_response_directions(network: Network, eps_direction, eta_direction):
+    """Compute response with two arbitrary conductance tangent directions."""
+    if len(eps_direction) != len(network.edges) or len(eta_direction) != len(network.edges):
+        raise ValueError("conductance direction has wrong arity")
     size = len(network.vertices)
     positions = {vertex: index for index, vertex in enumerate(network.vertices)}
     value = [[Hyper2() for _ in range(size)] for _ in range(size)]
     for index, edge in enumerate(network.edges):
-        weight = Hyper2(edge.conductance, index == left_edge, index == right_edge)
+        weight = Hyper2(edge.conductance, eps_direction[index], eta_direction[index])
         i, j = positions[edge.left], positions[edge.right]
         value[i][i] += weight
         value[j][j] += weight
@@ -202,6 +213,16 @@ def hyperdual_response(network: Network, left_edge: int, right_edge: int):
     correction = _generic_mmul(_generic_mmul(bi, _generic_inverse(ii)), ib)
     return tuple(tuple(bb[row][column] - correction[row][column]
                        for column in range(len(b))) for row in range(len(b)))
+
+
+def hyperdual_response(network: Network, left_edge: int, right_edge: int):
+    """Compute response while perturbing two edge coordinates."""
+    count = len(network.edges)
+    return hyperdual_response_directions(
+        network,
+        tuple(Q(index == left_edge) for index in range(count)),
+        tuple(Q(index == right_edge) for index in range(count)),
+    )
 
 
 def hyperdual_schur(value, keep: Sequence[int], eliminate: Sequence[int]):

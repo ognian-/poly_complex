@@ -882,3 +882,71 @@ perfectoid frontiers selectively: only through explicit product, action,
 completion, or descent adapters. They remain valuable destinations, but the
 new exact Coxeter–Hochster laboratory should first teach the grammar which
 enrichment data a proposed bridge must carry.
+
+## 24. Feedback from the sixth vertical slice
+
+Works 1139--1168 complete the homotopy-transferred descent campaign. The
+global atlas now has 76 nodes, 125 adapters, 36 higher cells, 32 residual
+species, and 48 productions. Its anonymous search retained 1,534 proof paths
+and 60 attack paths across twelve candidates and promoted none.
+
+Eleven lessons should steer the next roadmap slices.
+
+1. **Coalgebra is the strict multiplicative spine actually earned.** The
+   reduced label diagonal, normalized Alexander--Whitney map, relative
+   descent quotients, and chosen integral folds compose strictly.
+2. **Higher transfer distinguishes a theorem from a lucky strict fixture.**
+   The same engine produces a nonzero `Delta3` and exact Stasheff boundary
+   for a noncoalgebraic contraction.
+3. **Products must be indexed by carrier and colour law.** Pointwise,
+   semilattice, Hochster, and Coxeter/Solomon products are adjacent but not
+   interchangeable.
+4. **A monoidal obstruction can be constructive.** Solomon fusion incidence
+   retains the multivalued output colour that a false descent product would
+   erase.
+5. **Equivariance is a five-square condition.** A natural 0-Hecke action on
+   minimal quotients does not make the keep-or-kill descent diagram
+   equivariant, and projection compatibility is insufficient.
+6. **Metric and cyclic data are independent receipts.** Adapted Gram frames,
+   inverse pairings, positivity, and nondegeneracy answer distinct questions.
+7. **Object-per-dimension now has an operadic coordinate.** Support `D`,
+   arity `a`, chain degree `q`, and coherence degree `r` must remain ordered.
+8. **Rank skips should be lifted before being counted.** A Cambrian cover
+   carries a relative inversion packet whose scalar cardinality is only one
+   observer.
+9. **Folds can move lost information into coefficients.** The root-impedance
+   theorem stores a deleted dihedral weak chain as a squarefree polynomial
+   boundary resistance.
+10. **Hostile failure can choose the next ontology-free carrier.** Parallel
+    type-`B` intervals invalidate the scalar sum and point to the full
+    root-labelled network and Dirichlet-to-Neumann matrix.
+11. **Reflection is now wide enough to find cross-chart theorems.** It found
+    the root/fold/poly/metric coincidence anonymously, but clean mathematics
+    and exact attacks still governed admission.
+
+The next high-value slice should build **root-labelled
+Dirichlet--Stasheff networks**. Start from bounded type-`B`, dihedral, and
+small exceptional Cambrian intervals. Preserve the full weak-interval graph,
+edge-root labels, conductance ring, and Dirichlet-to-Neumann matrix. Compare
+series, parallel, and Schur reductions and record coherence between different
+elimination orders as associahedral or graph-associahedral cells.
+
+Three connections make this frontier unusually wide. Kirchhoff tree and
+separating-forest polynomials reconnect factorization and Hochster support.
+The existing Kähler weighted-Laplacian/spanning-tree chart supplies an exact
+external realization. The quotient 0-Hecke action and Solomon fusion supply
+the correct equivariant and representation-theoretic pressure tests. ETP and
+Work2 should retain elimination laws and schedules that a commutative matrix
+observer forgets.
+
+The reflection layer should gain matrix-valued carrier codes, Schur-order
+coherence productions, and network hostile models only after these native
+objects are frozen. A smaller stacky lane may test gluing of local boundary
+operators. Condensed, perfectoid, and Kähler conjectural bridges should enter
+only through explicit completed tensor, positivity, or ComparisonNerve
+adapters; the exact network theorem should not wait on them.
+
+This sixth slice completes the multiplicative/equivariant Cambrian lift and
+opens a more geometric one. The emerging principle is that a complex can
+preserve what elimination hides by promoting it to a typed coefficient,
+higher coherence, or boundary-response operator.

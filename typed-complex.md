@@ -6021,3 +6021,66 @@ chart and entered the typed complex after clean reconstruction, an all-size
 marked-context proof, Lean elaboration, and hostile controls. It illustrates
 the intended reflective loop: geometry proposes relations; native proof
 governs admission; the admitted relation expands later search.
+
+## Theory 71 homotopy-transferred descent and root impedance
+
+The additive descent fold now has a strict coalgebraic spine. Coxeter labels
+carry the reduced group-like diagonal, the normalized parabolic bar carries
+the support-aware Alexander--Whitney map, and every right-descent block is a
+relative quotient coalgebra. The explicit relative-cone and closure SDRs are
+coalgebra maps, so their binary transfer is strict and their first higher
+coproduct vanishes. A hostile contraction has a nonzero ternary transfer
+whose boundary is exactly its coassociator; strictness is therefore detected,
+not assumed.
+
+Multiplication enters as a typed family rather than a single ring. Pointwise
+label multiplication, support union, the signed disjoint Hochster product,
+and Coxeter convolution have different carriers and colour laws. Solomon
+fusion retains Coxeter output-colour dispersion as a weighted ternary
+incidence. The failure of the descent split to be monoidal is part of the
+structure. Equivariant, metric, cyclic, and stacky enhancements are separate
+certificate fibres over that spine.
+
+Object-per-dimension consequently becomes
+
+\[
+O(D,a,q,r),
+\tag{TC.71.1}
+\]
+
+with independent support, arity, chain, and coherence axes. Chain and
+associahedral boundaries lower different degrees, and planar grafting changes
+arity. EML, ETP, Work2, and homotopy transfer share this composition geometry
+only through typed realization functors; analytic branches, proof addresses,
+and parented histories remain residuals.
+
+Non-type-`A` Cambrian covers lift scalar rank skips to relative inversion
+packets
+
+\[
+P(u,v)=\operatorname{Inv}_R(v)\setminus\operatorname{Inv}_R(u),
+\qquad |P(u,v)|=\ell(v)-\ell(u).
+\tag{TC.71.2}
+\]
+
+For `I2(m)`, the sortable Hasse graph is an `(m+2)`-cycle with one shortcut
+carrying all roots but one. Blind reflection exposed, and clean reconstruction
+proved, a new fold that preserves this packet. Give every restored weak edge
+formal resistance `X_rho`; exact Schur reduction yields
+
+\[
+Z_P=\sum_{\rho\in P}X_\rho.
+\tag{TC.71.3}
+\]
+
+Unit, depth, positive-metric, and squarefree-factorization specializations
+recover rank jump, the depth enumerator, effective resistance, and prime root
+support. This is a concrete synthesis of poly coefficients, factorization,
+metric fold, and Cambrian incidence.
+
+The series guard is exact. Type-`B` controls with multiple weak paths have
+effective resistances different from Coxeter jumps. Their failure promotes a
+richer frontier: retain the root-labelled network and its full
+Dirichlet-to-Neumann matrix. Thus the typed complex can move information lost
+by a fold into coefficients, higher cells, or boundary operators without
+pretending that those receivers are interchangeable.

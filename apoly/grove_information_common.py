@@ -126,6 +126,41 @@ def rank(matrix):
     return result
 
 
+def nullspace(matrix):
+    """Return a rational basis for the right kernel of a rectangular matrix."""
+    if not matrix:
+        return ()
+    rows = [list(map(Q, row)) for row in matrix]
+    row_count = len(rows)
+    column_count = len(rows[0])
+    pivots = []
+    pivot_row = 0
+    for column in range(column_count):
+        pivot = next((row for row in range(pivot_row, row_count) if rows[row][column]), None)
+        if pivot is None:
+            continue
+        rows[pivot_row], rows[pivot] = rows[pivot], rows[pivot_row]
+        pivot_value = rows[pivot_row][column]
+        rows[pivot_row] = [value / pivot_value for value in rows[pivot_row]]
+        for row in range(row_count):
+            if row != pivot_row and rows[row][column]:
+                scale = rows[row][column]
+                rows[row] = [value - scale * pivot_entry for value, pivot_entry in zip(rows[row], rows[pivot_row])]
+        pivots.append(column)
+        pivot_row += 1
+        if pivot_row == row_count:
+            break
+    free = [column for column in range(column_count) if column not in pivots]
+    basis = []
+    for free_column in free:
+        vector = [Q(0)] * column_count
+        vector[free_column] = Q(1)
+        for row, pivot_column in enumerate(pivots):
+            vector[pivot_column] = -rows[row][free_column]
+        basis.append(tuple(vector))
+    return tuple(basis)
+
+
 def inverse(matrix):
     size = len(matrix)
     rows = [list(map(Q, row)) + [Q(i == j) for j in range(size)] for i, row in enumerate(matrix)]

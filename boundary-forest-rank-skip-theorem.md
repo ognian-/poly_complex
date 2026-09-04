@@ -210,3 +210,17 @@ be retained as initial-form ties.
   logarithm and Fisher chart are undefined.
 
 These boundaries are part of the theorem's type, not defects to be hidden.
+
+## Work 1257 scope extension
+
+The cleared identities (1) and (2) hold even when (G) is disconnected.
+Embed an arbitrary finite loopless multigraph in a connected loopless
+multigraph on the same vertex set by adjoining bridge edges with new
+indeterminates.  Apply the connected theorem, then specialize every new
+bridge weight to zero.  Each rooted or marked forest polynomial specializes
+to the corresponding polynomial of the original graph, on both sides.
+
+Consequently the polynomial theorem has the stronger scope of **all finite
+undirected loopless multigraphs**, with weights in any commutative ring.
+Connectedness and nonvanishing minors remain necessary only for the response,
+division, logarithmic, and Fisher interpretations used in the proof chart.

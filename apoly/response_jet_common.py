@@ -204,6 +204,21 @@ def hyperdual_response(network: Network, left_edge: int, right_edge: int):
                        for column in range(len(b))) for row in range(len(b)))
 
 
+def hyperdual_schur(value, keep: Sequence[int], eliminate: Sequence[int]):
+    """Schur complement a hyper-dual matrix without discarding jet terms."""
+    keep = tuple(keep)
+    eliminate = tuple(eliminate)
+    aa = tuple(tuple(value[row][column] for column in keep) for row in keep)
+    if not eliminate:
+        return aa
+    ab = tuple(tuple(value[row][column] for column in eliminate) for row in keep)
+    ba = tuple(tuple(value[row][column] for column in keep) for row in eliminate)
+    bb = tuple(tuple(value[row][column] for column in eliminate) for row in eliminate)
+    correction = _generic_mmul(_generic_mmul(ab, _generic_inverse(bb)), ba)
+    return tuple(tuple(aa[row][column] - correction[row][column]
+                       for column in range(len(keep))) for row in range(len(keep)))
+
+
 def hyperdual_coefficients(value, field: str) -> Matrix:
     return matrix(tuple(tuple(getattr(entry, field) for entry in row) for row in value))
 

@@ -1,6 +1,6 @@
 # Exact cotangent Floer correspondence campaign
 
-Status: active. Date: 2026-09-05. Planned Works 1378--1401.
+Status: complete. Date: 2026-09-05. Works 1378--1401.
 
 ## Governing question
 

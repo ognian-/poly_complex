@@ -1354,3 +1354,65 @@ Future grammar growth should be driven by native outputs of these probes.
 The global atlas should retain alternative proof paths, negative witnesses,
 and joint-history fillers even when a shorter route exists.  Search may rank
 those routes; it may not delete or promote them.
+
+## 32. Feedback from the exact cotangent Floer slice
+
+Works 1378--1401 complete the exact cotangent Floer correspondence campaign
+and publish Theory 79. The promoted global relation complex now has 260
+nodes, 512 typed edges, 141 higher cells, 118 residual signatures, and 274
+grammar productions.
+
+The slice establishes an analytic observer ladder without confusing a finite
+checker with analytic proof:
+
+\[
+ \text{Morse flow}
+ \xrightarrow{\text{guarded comparison}}
+ \text{Floer moduli}
+ \xrightarrow{\text{oriented fold}}
+ \text{filtered coefficients}
+ \longrightarrow
+ \text{chain/cohomology shadow}.
+\tag{R32.1}
+\]
+
+Seven lessons should steer the next slices.
+
+1. **Analytic authority is a type.** Exact calculations, source-transferred
+   existence, and unresolved regularity/compactness obligations coexist but
+   cannot substitute for one another.
+2. **Compactification is retained computation.** Broken strips, parameter
+   faces, and Stasheff endpoints are parent histories erased by the signed
+   count fold but preserved in higher incidence.
+3. **Relative dimension is observable.** Maslov index, moduli dimension,
+   continuation-parameter dimension, associahedral dimension, and attachment
+   rank remain independent even when the chain map is a unit.
+4. **Filtration can reconstruct what homology forgets.** Action, energy, and
+   Maslov data recover signed graph scale; an action gap removes common
+   primitive normalization, while labeling remains essential.
+5. **Degree incidence is a sieve, not a proof.** It identifies 28 (K_4)
+   relation ports, but sixteen have unbalanced pointwise boundary
+   multiplicities. Oriented component counts carry the actual relation.
+6. **Strict shadows need not kill higher structure.** Scoped (q_2)
+   associativity follows when (q_1=0), while (q_3) remains an independent
+   coefficient field.
+7. **Reflection transfers to analytic domains only through review.** The
+   unchanged kernel chose useful filtration and orientation observers, yet
+   every theorem still required native calculation, source contracts, and
+   clean-room reconstruction.
+
+The next high-value slice should attack two open horns together but keep their
+proof obligations separate. First, construct one genuinely non-conjugate
+exact-graph continuation family and discharge parametric regularity,
+energy/no-escape compactness, oriented gluing, and boundary identification.
+Second, choose an explicit tree-generic four-brane tuple and compute signed
+(q_2) and (q_3) coefficients rather than degree-admissible ports. Their
+intersection question is whether continuation and polygon compactifications
+are governed by one derived mismatch/determinant-line carrier.
+
+Only after the (K_4) coefficients are materialized should the grammar probe
+the (K_5) pentagon, higher associahedra, or a Floer spectrum. A small
+branch-guarded EML jet cell and a microlocal/sheaf comparison may run as
+controls, but they should not replace the analytic obligations. Search should
+prioritize missing faces, sign lines, action gaps, and component counts; it
+must continue to emit review requests rather than theorems.

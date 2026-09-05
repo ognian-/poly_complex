@@ -6578,3 +6578,63 @@ factors.  ETP reads production occurrences and higher horns.  EML may use the
 constructor interface only after adding domain, branch, jet, and convergence
 guards; no elementary analytic identity is supplied by the interface itself.
 The full scoped theorem is [Theory 78](theory-78.md).
+
+## Theory 79 — exact cotangent correspondence and oriented moduli folds
+
+Theory 79 gives the typed complex its first source-guarded analytic moduli
+realization. For (Q=T^2), (f=\cos x+\cos y), the zero section and the exact
+graph (L_t=\operatorname{graph}(t\,df)) carry the address
+
+\[
+ (L_0,L_t,p,q,\mathcal A,E,\mu,\mathfrak o,
+  \overline{\mathcal M},\Gamma,\mathsf A).
+\tag{TC.79.1}
+\]
+
+Here (Gamma) includes exactness, genericity, the Sasaki-type almost complex
+structure, sufficiently small scale, compactness, and orientation data;
+(mathsf A) distinguishes native calculation from source transfer. The
+guarded comparison sends the four Morse generators and eight oriented rigid
+trajectories to Floer generators and strips. Signed pairs cancel, so (q_1=0),
+but action (tf(p)), adjacent energy (2|t|), and the four compactified
+index-two interval boundaries survive the unfiltered chain shadow.
+
+Translation continuation adds relative-dimensional tracks, squares, and
+cubes. Their full oriented boundaries satisfy (partial^2=0), whereas equal
+unit chain maps and zero homotopy do not reconstruct them. The affine
+non-conjugate history is therefore an analytic open horn, not an inferred
+cell.
+
+Four exact graph branes add the first associahedral carrier. The (K_4)
+interval has two broken-composition boundary species. Its relative signed
+pushforward proves scoped strict (q_2) associativity because every pair
+complex is perfect and (q_1=0). It retains, rather than kills, the (q_3)
+coefficient residual. Thus
+
+\[
+ \text{moduli carrier}
+ \longrightarrow\text{oriented count}
+ \longrightarrow\text{(A_\infty) coefficient}
+ \longrightarrow\text{chain shadow}
+\tag{TC.79.2}
+\]
+
+is a strict observer ladder, not a chain of object identifications.
+
+Filtered observers are jointly reconstructive. Energy plus an extremal
+Maslov degree recovers signed scale, while a labeled action gap gives the
+normalization-free formula
+
+\[
+ t=\frac{\mathcal A_t(p)-\mathcal A_t(q)}{f(p)-f(q)}.
+\tag{TC.79.3}
+\]
+
+Fold reads signed integration over oriented moduli; Work2/ETP read broken and
+parameterized parent histories; object-per-dimension reads index, moduli,
+parameter, Stasheff, and attachment ranks; metrics read action and energy;
+poly/factorization read the products composing broken boundary terms. EML
+inherits a disciplined analytic guard interface but no new identity.
+Reflection may propose observers and proof routes, while only native proof,
+source-backed transfer, and independent reconstruction can promote them. The
+full scoped statement is [Theory 79](theory-79.md).

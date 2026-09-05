@@ -212,6 +212,71 @@ def relation_graph_matrix(relation):
     return transpose(mmul(inverse(potential), current))
 
 
+def relation_domain(relation):
+    n = len(relation[0]) // 2 if relation else 0
+    return row_basis(tuple(row[:n] for row in relation), n)
+
+
+def relation_multivalue(relation):
+    n = len(relation[0]) // 2 if relation else 0
+    if not relation:
+        return ()
+    potential = tuple(tuple(row[j] for j in range(n)) for row in relation)
+    coefficients = nullspace(transpose(potential), len(relation))
+    currents = tuple(vecmat(coeff, relation)[n:] for coeff in coefficients)
+    return row_basis(currents, n)
+
+
+def relation_profile(relation):
+    n = len(relation[0]) // 2 if relation else 0
+    domain = relation_domain(relation)
+    multivalue = relation_multivalue(relation)
+    return {
+        "boundary_dimension": n,
+        "relation_dimension": len(relation),
+        "domain_dimension": len(domain),
+        "multivalue_dimension": len(multivalue),
+        "isotropic": is_isotropic(relation),
+        "Lagrangian": len(relation) == n and is_isotropic(relation),
+        "domain_is_multivalue_annihilator": subspace_equal(
+            domain, annihilator_basis(multivalue, n), n),
+    }
+
+
+def reduce_relation(relation, keep):
+    """Coisotropically reduce a potential/current relation.
+
+    The currents on forgotten ports are set to zero and their potentials are
+    existentially forgotten.  ``keep`` is an ordered tuple of old positions.
+    """
+    if not relation:
+        if keep:
+            raise ValueError("cannot keep ports of an empty relation")
+        return {"relation": (), "trajectory_space": (), "excess": 0}
+    n = len(relation[0]) // 2
+    keep = tuple(keep)
+    if len(set(keep)) != len(keep) or any(index < 0 or index >= n for index in keep):
+        raise ValueError("invalid retained positions")
+    eliminate = tuple(index for index in range(n) if index not in keep)
+    current_constraint = tuple(
+        tuple(relation[row][n + column] for row in range(len(relation)))
+        for column in eliminate
+    )
+    coefficients = nullspace(current_constraint, len(relation))
+    projected = []
+    for coeff in coefficients:
+        value = vecmat(coeff, relation)
+        projected.append(tuple(value[index] for index in keep)
+                         + tuple(value[n + index] for index in keep))
+    reduced = row_basis(tuple(projected), 2 * len(keep))
+    return {
+        "relation": reduced,
+        "trajectory_space": coefficients,
+        "excess": len(coefficients) - len(reduced),
+        "eliminated": eliminate,
+    }
+
+
 def relation_invariants(data):
     n = data["boundary_dimension"]
     relation = data["relation"]

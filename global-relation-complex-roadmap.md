@@ -1466,3 +1466,57 @@ rank-skipping chart are valuable controls because painted trees already
 provide their intended incidence language. Reflective search should use the
 new determinant/two-jet and strict/geometric authority observers, but final
 ingestion remains a native, source-checked, independently reviewed act.
+
+## 34. Feedback from the canonical comparison prism
+
+Works 1427--1456 publish Theory 81. After promotion the global relation
+complex has 311 nodes, 662 typed edges, 175 higher cells, 139 residual
+signatures, and 341 grammar productions.
+
+The campaign resolves the canonical-basis and arity-three algebraic parts of
+Section 33. The marked coupled Morse and normalized invariant-form bases
+coincide, so continuation is literally $F_1=I_4$ in that chart. The
+coupling--translation square is primary-flat but retains Cartan contraction
+as nonzero secondary holonomy. Endpoint equality is therefore a quotient,
+not deletion of the relative history.
+
+The first complete higher-comparison obstruction is now an integral exact
+sequence
+
+$$
+ \mathbb Z^{12}\xrightarrow\delta\mathbb Z^8
+ \xrightarrow{\rm Sym}\mathbb Z^4\to0.
+\tag{R34.1}
+$$
+
+Its quotient is a determinant-twisted binary cubic and its discriminant is a
+factorization divisor. Source-backed characteristic-zero formality forces
+the geometric obstruction class to vanish; saturated integral image then
+gives an integral primitive. The remaining four panel coordinates and
+rank-eight gauge fibre stay visible. This quotient/fibre split is a reusable
+reflective observer for any future higher-morphism coefficient problem.
+
+The exact-graph comparison has also narrowed sharply. Uniform $C^k$ bounds,
+Hessian gap, and cotangent no-escape are complete. The surviving horn has
+five steps: endpoint perturbation dictionary, parameterized regularity,
+uniform right inverse and scale, coherent orientation/gluing, and both
+painted facet identifications. Equal incidence of the Morse, de Rham, and
+Floer prism is not analytic fill authority.
+
+The next campaign should target this horn directly, with three coupled but
+separately reviewed lanes.
+
+1. Construct the universal painted exact-graph section over the compact
+   coupling--translation slab and establish parameterized regularity.
+2. Derive the uniform right-inverse estimate, determinant orientation, and
+   gluing collars; match both painted facet species to the six algebraic
+   $J_3$ matrices.
+3. Use the resulting geometric comparison to decide the four $q_3$ panel
+   coordinates or a preferred $F_2$ gauge, and only then open the guarded
+   $J_4/K_5$ candidate.
+
+Reflection should prioritize quotient fibres, secondary transgressions, and
+fill authority. It may propose local perturbations, orientation observers,
+and panel probes, but the analytic campaign must still close by native or
+exact source-backed proof and independent review. The present grammar
+correctly makes `PaintedPrismFiller` a prerequisite for $J_4/K_5$.

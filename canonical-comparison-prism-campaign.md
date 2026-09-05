@@ -1,6 +1,6 @@
 # Canonical comparison prism and geometric J3 campaign
 
-Status: active. Date: 2026-09-05. Planned Works 1427--1456.
+Status: complete. Date: 2026-09-05. Works 1427--1456.
 
 ## Governing question
 

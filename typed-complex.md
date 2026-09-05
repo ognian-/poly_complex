@@ -6681,3 +6681,47 @@ The Morse $J_2$ is not a parameterized Floer $J_2$. The latter retains six
 analytic obligations. Likewise the strict invariant-form $J_3$ filling is a
 comparison chart, not a computation of geometric $F_2/q_3$. The full scoped
 statement is [Theory 80](theory-80.md).
+
+## Theory 81 — canonical comparison and geometric J3 strictification
+
+Theory 81 fills the Morse/de Rham face of an oriented comparison prism in a
+winding-normalized basis. The saddle unstable cells retain positive
+$x$- and $y$-winding, normalized invariant forms integrate by $I_4$, and
+naturality plus minimality force the marked continuation map to be
+
+$$F_1=I_4.$$
+
+This identity is chart-relative and covariant under basis change. The marked
+local system is trivial inside the coupled chamber, while reflection is a
+distinct order-two groupoid arrow.
+
+A coupling--translation square is flat at unary rank but retains nonzero
+degree-$-1$ Cartan contractions $K_x,K_y$. Thus the typed complex now
+separates endpoint equality, relative filling, and secondary history as
+different observable ranks.
+
+At arity three it contains the integral exact sequence
+
+$$
+ \mathbb Z^{12}\xrightarrow{\delta}\mathbb Z^8
+ \xrightarrow{\operatorname{Sym}}\mathbb Z^4\to0.
+$$
+
+The quotient is $\operatorname{Sym}^3(H^1)^*\otimes\det(H^1)$, and its
+discriminant is a factorization divisor. All six $J_3$ facets carry signed
+component incidence. A source-backed characteristic-zero comparison forces
+the geometric obstruction cubic to vanish; saturation then gives an
+integral $F_2$ primitive. The actual $q_3$ panel retains four integer
+parameters, and all primitives form an affine $\mathbb Z^8$ torsor, so
+existence does not become a preferred geometric gauge.
+
+Fold reads the prism and $J_3$ as relative folds with retained zero and open
+faces; Work2/ETP read the colored and painted histories; poly/factorization
+read the exact lattice and binary-cubic divisor; object-per-dimension reads
+Morse, arity, parameter, paint, moduli, prism, and attachment ranks; metrics
+supply uniform gap and no-escape control; EML gains a higher-morphism
+template without a new functional identity.
+
+The exact-graph side remains a five-step painted analytic horn. Finite
+incidence, algebraic strictification, and search cannot fill it. The full
+scoped statement is [Theory 81](theory-81.md).

@@ -1,6 +1,6 @@
 # Generative nested-grove coherence campaign
 
-Status: active charter. Date: 2026-09-05. Works 1259--1288.
+Status: complete. Date: 2026-09-05. Works 1259--1288.
 
 ## Question
 
@@ -76,3 +76,20 @@ Work2, ETP, Coxeter, completion, condensed, and perfectoid charts may enter
 only through already proved adapters or through a new explicit construction.
 
 > **Freeze evidence, not ontology.**
+
+## Completion result
+
+All six gates closed.  The campaign found that full partition packets form a
+rank-additive seam algebra and a strict boundary-forgetting functor, while
+direct and staged factorized folds are joined by explicit coefficient-fibre
+couplings that retain parent history.  Ordered root pairings lift every
+response minor into the same nested flag, and the response graph supplies a
+native Lagrangian Grassmannian chart.  Fixed coefficient refinement is an
+information isometry; forgetting history has an exact PSD covariance
+residual, whereas a moving transition requires a signed correction term.
+
+Constructor-guided held-out search found both unseen grove separators and a
+new Fox-column direction economically, but promoted nothing.  Independent
+code reconstructed the mathematical spine and made five omitted guards fail.
+Theory 75 records the scoped synthesis and leaves singular response, universal
+local switching, marked stability, and higher score coherence open.

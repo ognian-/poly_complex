@@ -6305,3 +6305,46 @@ forests on the effective boundary graph and nested observer folds. It
 entered the complex only after clean reconstruction, an all-size proof, and
 hostile specialization. The admitted theorem now expands the grammar, but
 the surviving analytic-pole and history-refinement residuals remain open.
+
+## Theory 75 — partition-packet coherence and information-correct folds
+
+Theory 75 replaces scalar nested-fold equality by a four-layer typed carrier:
+
+\[
+\boxed{
+ \text{partition packet}
+ \longleftarrow\text{ordered root packet}
+ \longleftarrow\text{coefficient fibre}
+ \longleftarrow\text{sample/history refinement}.}
+\tag{TC.75.1}
+\]
+
+The arrows are observers, not identifications. Boundary packets compose by
+the rank-additive partition-join algebra and restrict strictly along boundary
+flags. Direct and staged forest factorizations meet over equal original-edge
+monomial fibres; the complete multiway fibre with weight
+\(c_\mu^{-(m-1)}\) is their label-natural higher associator. Ordered root
+pairings retain the signs of all response minors, whose graph coordinates
+form the Lagrangian row span \([I\mid\Lambda]\).
+
+For a fixed positive coefficient filler, the exponent score is constant on
+fibres, so semantic Fisher information is preserved. Making parent history
+observable exposes an exact conditional-covariance residual. For a
+parameter-dependent observer kernel, the correct score is \(S_X+S_K\), and
+the source/output metric difference also subtracts conditional transition
+information. Endpoint metric equality alone is therefore not sufficiency.
+
+The object address gains four independent relative axes:
+
+\[
+O(D;a,b,e,q,r;j,p,k,m,s,o,\rho,c,f,t
+  \mid C;\Gamma,\gamma,H),
+\tag{TC.75.2}
+\]
+
+for partition rank \(\rho\), coupling-simplex dimension \(c\), coefficient
+fibre data \(f\), and transition-jet order \(t\). The response kernel,
+orientation kernel, parent-history kernel, and moving-transition correction
+are all retained as first-class residuals. Reflection can now construct and
+rank routes through these layers, but native proof and independent attack
+remain the only promotion gate.

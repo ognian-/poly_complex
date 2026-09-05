@@ -1150,3 +1150,29 @@ through their existing explicit adapters, not used to choose the theorem in
 advance. The likely wide payoff is a genuine higher composition law for the
 global relation complex: folds would carry not only equal endpoints, but a
 searchable geometry of how factorization information is regrouped.
+
+## 28. Feedback from the tenth vertical slice
+
+The nested-grove campaign validates a new roadmap pattern: search should
+propose **observers and interfaces**, not only equations. A response-equivalent
+constructor family exposed the missing higher-partition observer; a
+presentation family independently exposed a missing Fox direction. Both were
+found economically on held-out inputs, and both remained review requests
+until native mathematics decided their meaning.
+
+The global relation complex now has a compositional spine rather than only a
+large connected atlas. Boundary partitions have a graded seam algebra and a
+strict restriction functor. Factorized folds have coefficient-fibre higher
+fillers. Ordered minors have a Lagrangian response chart. Fixed observation
+flags have orthogonal score residuals, while moving observations carry an ETP
+transition jet. These operations can generate new typed routes
+self-catalytically because their outputs are valid inputs to the grammar.
+
+The next vertical slice should attack the singular boundary shared by these
+successes. It should replace an invertible response matrix by a linear
+relation or determinant-line object, retain ordered partition and valuation
+data across vanishing pivots, and test whether coefficient fillers extend
+over the resulting strata. Only then should it ask for higher-cumulant or
+Kähler curvature transport. Condensed and perfectoid charts remain valuable
+coefficient/descent receivers, but promotion requires an explicit singular
+adapter rather than topical proximity.

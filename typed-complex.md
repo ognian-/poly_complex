@@ -6348,3 +6348,44 @@ orientation kernel, parent-history kernel, and moving-transition correction
 are all retained as first-class residuals. Reflection can now construct and
 rank routes through these layers, but native proof and independent attack
 remain the only promotion gate.
+
+## Singular oriented-grove ports
+
+The affine response chart is now replaced at its boundary by the typed chain
+
+\[
+\text{block polynomial}
+\to\text{ordered grove/Plücker packet}
+\to\text{Lagrangian relation}
+\to\text{trajectory fold with excess line}.
+\tag{TC.SOR.1}
+\]
+
+The first arrow is fraction-free Cauchy--Binet. The second is defined away
+from the silent-gauge base locus, or after quotienting that gauge while
+retaining its determinant line. The third is coisotropic reduction and
+composes without an invertible pivot. Over a DVR, primitive packet
+normalization adds a flat relation germ; it does not replace the raw special
+relation.
+
+The principal new residual coordinates are
+
+\[
+(M,H,\delta,r_{\rm Maslov},\mathfrak g,
+  E_{\rm traj},\det E_{\rm traj},\mathcal F_{\rm Fisher}),
+\tag{TC.SOR.2}
+\]
+
+for visible current multivalue, silent gauge, packet content, Maslov contact,
+deformation germ, trajectory excess, its oriented line, and the positive
+valued Fisher flag. They are independent of cell dimension, minor rank,
+boundary-drop rank, partition rank, analytic jet order, and parent history.
+
+ETP receives a certified direct/staged fold boundary but no constructor from
+endpoint equality alone. Work2 receives the whole parented trajectory flag.
+Object-per-dimension reads relation degree and excess filtration as separate
+rank axes. EML attaches only through a domain- and branch-guarded analytic
+relation jet. Factorization retains ordered forest terms and determinant
+content; the poly complex retains the cleared packet over arbitrary
+coefficient rings. Positive toric data admits a Fisher--Kähler port, while a
+signed Lagrangian relation does not acquire a metric by declaration.

@@ -8,7 +8,9 @@ from __future__ import annotations
 
 from dirichlet_stasheff_common import Q, matrix, rank, transpose
 from singular_relation_common import (
-    boundary_relation, hstack, matvec, row_basis,
+    annihilator_basis, boundary_relation, hstack, matvec, nullspace,
+    reduction_trajectory, row_basis, subspace_equal, transpose as sr_transpose,
+    vecmat,
 )
 
 
@@ -98,3 +100,54 @@ def standard_field_fixtures():
         ("zero", ((0,),), ((0, 0),), ((0, 0), (0, 0))),
         ("mixed", ((0, 0), (0, 0)), ((1, -1), (0, 0)), ((0, 0), (0, 0))),
     )
+
+
+def derived_reduction_flag(relation, keep):
+    """Derived constraint flag for coisotropic boundary reduction.
+
+    The first differential restricts a relation vector to currents on the
+    forgotten ports.  Its cycles are admissible trajectories and its
+    obstruction cokernel is dual to the invisible-potential excess.
+    """
+    relation = tuple(tuple(Q(value) for value in row) for row in relation)
+    if not relation:
+        if keep:
+            raise ValueError("cannot retain ports of an empty relation")
+        return {
+            "boundary_dimension": 0, "kept": (), "forgotten": (),
+            "constraint_complex": linear_complex_profile((), 0, 0),
+            "trajectory_dimension": 0, "endpoint_dimension": 0,
+            "excess_dimension": 0, "obstruction_dimension": 0,
+            "excess_is_obstruction_dual": True,
+        }
+    n = len(relation[0]) // 2
+    keep = tuple(keep); forgotten = tuple(i for i in range(n) if i not in keep)
+    if tuple(sorted(keep)) != keep or len(set(keep)) != len(keep):
+        raise ValueError("kept ports must be ordered and distinct")
+    constraint = tuple(
+        tuple(relation[column][n + index] for column in range(len(relation)))
+        for index in forgotten
+    )
+    profile = linear_complex_profile(constraint, len(relation), len(forgotten))
+    reduced = reduction_trajectory(relation, keep)
+    image_covectors = row_basis(sr_transpose(constraint), len(forgotten)) if forgotten else ()
+    annihilator = annihilator_basis(image_covectors, len(forgotten))
+    excess_potentials = row_basis(tuple(
+        tuple(vector[index] for index in forgotten)
+        for vector in reduced["excess_vectors"]
+    ), len(forgotten)) if forgotten else ()
+    return {
+        "boundary_dimension": n,
+        "kept": keep,
+        "forgotten": forgotten,
+        "constraint_map": encode(constraint),
+        "constraint_complex": profile,
+        "trajectory_dimension": len(reduced["trajectory_vectors"]),
+        "endpoint_dimension": len(reduced["relation"]),
+        "endpoint_relation": encode(reduced["relation"]),
+        "excess_dimension": reduced["excess"],
+        "obstruction_dimension": profile["cokernel_dimension"],
+        "excess_potential_basis": encode(excess_potentials),
+        "obstruction_dual_basis": encode(annihilator),
+        "excess_is_obstruction_dual": subspace_equal(excess_potentials, annihilator, len(forgotten)),
+    }

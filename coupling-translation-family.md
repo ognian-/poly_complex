@@ -6,7 +6,7 @@ Define
 
 $$
 f_{s,t}(x,y)=\cos(x-t)+\cos y+s\sin(x-t)\sin y,
-\qquad |s|<1,quad t\in\mathbb R/2\pi\mathbb Z.
+\qquad |s|<1,\quad t\in\mathbb R/2\pi\mathbb Z.
 $$
 
 Writing $u=x-t$ reduces every critical and Hessian calculation to the coupled

@@ -1,0 +1,219 @@
+"""Exact linear-relation helpers for the singular oriented grove campaign.
+
+Matrices use row-major tuples of :class:`fractions.Fraction`.  A subspace is
+stored by the reduced-row-echelon basis of its row vectors.  The intended
+fixtures are deliberately small and exact; this is not a numerical package.
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+from itertools import combinations
+
+from dirichlet_stasheff_common import (
+    Q, determinant, identity, inverse, matrix, mmul, msub, rank, transpose,
+    zero,
+)
+
+
+def shape(value, empty_columns=0):
+    return len(value), len(value[0]) if value else empty_columns
+
+
+def rref(value, columns=None):
+    rows = len(value)
+    if columns is None:
+        columns = len(value[0]) if value else 0
+    work = [list(row) for row in value]
+    if any(len(row) != columns for row in work):
+        raise ValueError("ragged matrix")
+    pivots = []
+    pivot_row = 0
+    for column in range(columns):
+        pivot = next((i for i in range(pivot_row, rows) if work[i][column]), None)
+        if pivot is None:
+            continue
+        work[pivot_row], work[pivot] = work[pivot], work[pivot_row]
+        scale = work[pivot_row][column]
+        work[pivot_row] = [entry / scale for entry in work[pivot_row]]
+        for i in range(rows):
+            if i == pivot_row or not work[i][column]:
+                continue
+            scale = work[i][column]
+            work[i] = [a - scale * b for a, b in zip(work[i], work[pivot_row])]
+        pivots.append(column)
+        pivot_row += 1
+        if pivot_row == rows:
+            break
+    return tuple(tuple(row) for row in work), tuple(pivots)
+
+
+def row_basis(value, columns=None):
+    reduced, _ = rref(value, columns)
+    return tuple(row for row in reduced if any(row))
+
+
+def nullspace(value, columns=None):
+    if columns is None:
+        columns = len(value[0]) if value else 0
+    reduced, pivots = rref(value, columns)
+    free = tuple(column for column in range(columns) if column not in pivots)
+    answer = []
+    for free_column in free:
+        vector = [Q(0) for _ in range(columns)]
+        vector[free_column] = Q(1)
+        for row, pivot in enumerate(pivots):
+            vector[pivot] = -reduced[row][free_column]
+        answer.append(tuple(vector))
+    return tuple(answer)
+
+
+def hstack(left, right):
+    if len(left) != len(right):
+        raise ValueError("horizontal blocks need equal row count")
+    return tuple(tuple(a) + tuple(b) for a, b in zip(left, right))
+
+
+def vstack(top, bottom):
+    if top and bottom and len(top[0]) != len(bottom[0]):
+        raise ValueError("vertical blocks need equal column count")
+    return tuple(top) + tuple(bottom)
+
+
+def block_symmetric(interior, coupling, boundary):
+    """Return [[boundary, coupling^T], [coupling, interior]]."""
+    return vstack(hstack(boundary, transpose(coupling)),
+                  hstack(coupling, interior))
+
+
+def matvec(left, vector):
+    return tuple(sum((entry * value for entry, value in zip(row, vector)), Q(0))
+                 for row in left)
+
+
+def vecmat(vector, right):
+    return tuple(sum((vector[i] * right[i][j] for i in range(len(vector))), Q(0))
+                 for j in range(len(right[0]) if right else 0))
+
+
+def dot(left, right):
+    return sum((a * b for a, b in zip(left, right)), Q(0))
+
+
+def image_vectors(value, vectors):
+    return tuple(matvec(value, vector) for vector in vectors)
+
+
+def subspace_equal(left, right, columns=None):
+    if columns is None:
+        columns = len(left[0]) if left else (len(right[0]) if right else 0)
+    return row_basis(left, columns) == row_basis(right, columns)
+
+
+def annihilator_basis(vectors, ambient_dimension):
+    return nullspace(vectors, ambient_dimension)
+
+
+def symplectic_pair(left, right):
+    if len(left) != len(right) or len(left) % 2:
+        raise ValueError("symplectic vectors need equal even dimension")
+    n = len(left) // 2
+    return dot(left[:n], right[n:]) - dot(left[n:], right[:n])
+
+
+def is_isotropic(relation):
+    return all(symplectic_pair(left, right) == 0
+               for left in relation for right in relation)
+
+
+def relation_plucker(relation):
+    """All maximal minors of a row basis, keyed by selected columns."""
+    dimension = len(relation)
+    ambient = len(relation[0]) if relation else 0
+    return tuple(
+        (chosen, determinant(tuple(tuple(relation[i][j] for j in chosen)
+                                   for i in range(dimension))))
+        for chosen in combinations(range(ambient), dimension)
+    )
+
+
+def projective_normalize(coordinates):
+    values = tuple(value for _, value in coordinates)
+    pivot = next((value for value in values if value), None)
+    if pivot is None:
+        return tuple((key, Q(0)) for key, _ in coordinates)
+    return tuple((key, value / pivot) for key, value in coordinates)
+
+
+def boundary_relation(interior, coupling, boundary):
+    """Return the exact existential boundary behavior and its defects.
+
+    ``interior`` is A on X, ``coupling`` is B: U -> X, and ``boundary`` is
+    D on U.  Relation rows are vectors ``(u,j)`` in U + U*.
+    """
+    m = len(interior)
+    n = len(boundary)
+    if any(len(row) != m for row in interior):
+        raise ValueError("interior block must be square")
+    if len(coupling) != m or any(len(row) != n for row in coupling):
+        raise ValueError("coupling has wrong shape")
+    if any(len(row) != n for row in boundary):
+        raise ValueError("boundary block must be square")
+    if transpose(interior) != interior or transpose(boundary) != boundary:
+        raise ValueError("diagonal blocks must be symmetric")
+
+    constraint = hstack(coupling, interior) if m else ()
+    witnesses = nullspace(constraint, n + m)
+    relation_vectors = []
+    for witness in witnesses:
+        u = witness[:n]
+        x = witness[n:]
+        current = tuple(a + b for a, b in zip(matvec(boundary, u), matvec(transpose(coupling), x)))
+        relation_vectors.append(tuple(u) + current)
+    relation = row_basis(tuple(relation_vectors), 2 * n)
+
+    kernel_a = nullspace(interior, m)
+    visible_vectors = tuple(matvec(transpose(coupling), vector) for vector in kernel_a)
+    multivalue = row_basis(visible_vectors, n)
+    silent = nullspace(vstack(interior, transpose(coupling)), m)
+    domain = row_basis(tuple(row[:n] for row in relation), n)
+
+    return {
+        "relation": relation,
+        "witness_space": witnesses,
+        "kernel_A": kernel_a,
+        "current_multivalue": multivalue,
+        "silent_gauge": silent,
+        "potential_domain": domain,
+        "boundary_dimension": n,
+        "interior_dimension": m,
+    }
+
+
+def schur_response(interior, coupling, boundary):
+    return msub(boundary, mmul(mmul(transpose(coupling), inverse(interior)), coupling))
+
+
+def graph_relation(response):
+    n = len(response)
+    return row_basis(tuple(tuple(identity(n)[i]) + tuple(response[j][i] for j in range(n))
+                           for i in range(n)), 2 * n)
+
+
+def relation_invariants(data):
+    n = data["boundary_dimension"]
+    relation = data["relation"]
+    multivalue = data["current_multivalue"]
+    domain = data["potential_domain"]
+    silent = data["silent_gauge"]
+    return {
+        "relation_dimension": len(relation),
+        "isotropic": is_isotropic(relation),
+        "Lagrangian": len(relation) == n and is_isotropic(relation),
+        "domain_dimension": len(domain),
+        "multivalue_dimension": len(multivalue),
+        "silent_dimension": len(silent),
+        "domain_is_multivalue_annihilator": subspace_equal(
+            domain, annihilator_basis(multivalue, n), n),
+        "witness_dimension": len(data["witness_space"]),
+        "exact_fibre_dimension": len(data["witness_space"]) - len(relation),
+    }

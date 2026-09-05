@@ -1246,3 +1246,52 @@ proved. A homological sieve is now appropriate for candidate triage because
 homology will be a necessary obstruction, never a certificate of equivalence.
 The aim is not a larger score but a carrier in which today’s separate
 residuals become the homology of one compositional object.
+
+## 30. Feedback from the twelfth vertical slice
+
+Works 1317–1348 complete the derived formal-fold campaign and publish Theory
+77.  The global relation complex now has 216 nodes, 420 adapters, 115 higher
+cells, 99 residual species, and 213 grammar productions.
+
+The slice changes the roadmap in seven ways.
+
+1. **The derived carrier is filtered.** An Euler complex without its boundary
+   witness map loses semantics; a boundary relation without the complex loses
+   hidden lifts, obstruction, and stabilization.
+2. **Composition has one total object.** Parenthesizations of a relation chain
+   are filtrations of the same mismatch complex.  Excess exact sequences and
+   determinant/Koszul coherence make Work2 histories structural.
+3. **Arithmetic can create trajectories.** Nonflat base change turns an
+   integral obstruction into Tor excess.  Smith and Fitting guide observers,
+   but a marked extension is finer than either.
+4. **Formal depth is genuinely pro-objectual.** Compatible maps and limit
+   guards matter; ramification scales contact; fixed jets and formal-to-
+   analytic promotion both fail on explicit families.
+5. **Finite-fibre laws have two coefficient roles.** $1/c$ and $q^{-e}$ share
+   a measure-normalization theorem, while arithmetic value rings retain an
+   affine cokernel obstruction.
+6. **Geometric pressure strengthens rather than merely decorates the fold.**
+   Stationary phase adds character/measure, Y–Delta adds a cleared projective
+   boundary, and Morse flow adds compactified composition cells beyond
+   homology.
+7. **Reflection now chooses questions operationally.** Typed observers expose
+   applicability, cost, and loss.  Held-out search generalized and minimized
+   guards, but proof ingestion and a clean-room certificate remained mandatory.
+
+The next roadmap slice should run three deliberately separate lanes around
+the new carrier.
+
+- Extend linear mismatch complexes to nonlinear derived intersections and
+  decide exactly when cotangent/perfect obstruction theories yield a
+  shifted-Lagrangian composition theorem.
+- Extend graph-valued formal towers to closed relation submodules and compare
+  derived adic completion with one explicit condensed or perfectoid base-
+  change square; do not identify completion and solidification in advance.
+- Extend finite stationary/Morse cells toward local-field oscillatory
+  integration and compactified flow or microlocal categories, keeping phase,
+  measure, orientation, bubbling, and framing as separate obligations.
+
+Reflection should search for small comparison squares shared by at least two
+lanes and use the homological sieve only to prioritize them.  A new route
+enters the global complex when its map, guard, loss, and native proof are all
+available—not when its terminology is adjacent.

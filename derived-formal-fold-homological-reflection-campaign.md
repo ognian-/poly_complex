@@ -1,6 +1,6 @@
 # Derived formal fold and homological reflection campaign
 
-Status: active. Date: 2026-09-05. Planned Works 1317--1348.
+Status: complete. Date: 2026-09-05. Works 1317--1348.
 
 ## Question
 
@@ -118,5 +118,18 @@ failed map are frozen.
 EML, Kähler, path-integral, condensed, perfectoid, Floer, and microlocal
 readings are pressure ports.  None supplies theorem authority to the native
 carrier tournament.
+
+## Completion outcome
+
+All six gates closed.  The carrier tournament selected a filtered derived
+behavior flag; derived composition produced a parenthesization-independent
+mismatch complex and determinant filtration; arithmetic and formal gates
+added Tor/Fitting and pro-relation structure.  Finite stationary phase,
+projective Y–Delta, a torus Morse flow cell, and a $p$-adic comparison nerve
+supplied native pressure maps.  Held-out search produced review requests only,
+and Theory 77 was published after an import-independent reconstruction and
+twelve successful guard-deletion attacks.  External derived-geometric,
+Floer, condensed, perfectoid, and continuum path-integral ports remain scoped
+frontiers.
 
 > **Freeze evidence, not ontology.**

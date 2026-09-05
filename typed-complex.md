@@ -6459,3 +6459,52 @@ Reflective grammar may traverse these adapters and propose missing observers.
 Its higher-jet proposal entered the theory only after an independent
 all-\(k\) proof. Search, connectivity, and derivation counts retain zero
 theorem authority.
+
+## Theory 77 — derived formal relation folds
+
+Theory 77 replaces the parallel singular residual list by a filtered derived
+carrier.  The internal Euler complex
+
+\[
+[U\oplus X\xrightarrow{[B\ A]}X^*]
+\]
+
+maps its cycle space to boundary phase space.  Its kernel is silent lift
+homology, its image is the pivot-free boundary relation, its projection
+records visible multivalue, and its cokernel records internal obstruction.
+The map and filtration are essential: no bare complex or endpoint relation
+retains all four coordinates.
+
+Canonical-relation folding is represented by a mismatch complex.  A whole
+chain has one parenthesization-independent total complex; binary fold orders
+select filtrations of its excess.  Nested excess fits a short exact sequence,
+so determinant lines compose canonically with Koszul signs, while splittings
+remain Work2/ETP histories.
+
+Integral base change adds Smith, Tor, Fitting, and marked-extension layers.
+Tor can create a trajectory under nonflat specialization, but cannot solve
+the affine normalization equation $cw=1$.  The Theory 75 $1/c$ filler and the
+finite-field $q^{-e}$ filler share one cardinality law only in a separately
+typed measure ring.
+
+The deformation coordinate is now a formal pro-fold: compatible relation
+jets, bonding maps, contact/Fitting filtrations, and ordinary or derived limit
+guards.  Complete separated graph towers reconstruct uniquely; no fixed jet
+does.  Ramified base change reindexes levels and scales contact, while formal
+existence does not supply analytic convergence or a branch.
+
+Four pressure cells attach natively.  Finite quadratic stationary phase reads
+zero modes as excess but retains a phase/character/measure residual.  Y–Delta
+is simultaneously a Schur fold and projective grove identity, including a
+cleared zero-pivot boundary.  The product-torus Morse model realizes relative
+rank-two cells as compactified moduli intervals whose boundaries store broken
+composition.  A $p$-adic comparison nerve separates finite reductions,
+completion, generic fibre, and marked history.
+
+The object address consequently gains homological degree, filtration stage,
+adic level, limit mode, contact depth, coefficient role, and flow-relative
+rank as independent fields.  Poly, factorization, fold, ETP, EML, Work2, and
+object-per-dimension now read different functorial shadows of the same
+carrier without becoming identical theories.  Typed homological observers
+may search this overlay, but only native proof and independent reconstruction
+can promote a relation.  The full scoped statement is [Theory 77](theory-77.md).

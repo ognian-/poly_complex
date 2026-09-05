@@ -6389,3 +6389,73 @@ relation jet. Factorization retains ordered forest terms and determinant
 content; the poly complex retains the cleared packet over arbitrary
 coefficient rings. Positive toric data admits a Fisher--Kähler port, while a
 signed Lagrangian relation does not acquire a metric by declaration.
+
+## Theory 76 — singular oriented-grove relations
+
+Theory 76 promotes the singular ports into one compositional object. For a
+symmetric block \((M,B,D)\), its boundary cell is the Lagrangian relation
+
+\[
+\mathcal R=\{(u,j):\exists x,\ Mx+Bu=0,\ j=Du+B^*x\}.
+\tag{TC.76.1}
+\]
+
+The affine response matrix is now a partial chart of \(\mathcal R\), not the
+carrier. Two independent kernels type its singular attachment:
+
+\[
+M_{\rm vis}=B^*\ker M,
+\qquad
+H=\ker M\cap\ker B^*.
+\tag{TC.76.2}
+\]
+
+The first restricts the potential domain and supplies current multivalue;
+the second is an invisible lift fibre. Quotienting \(H\) preserves
+\(\mathcal R\) only when its determinant line is retained.
+
+The ordered bordered/grove packet is a determinant-line presentation of
+\(\mathcal R\) exactly off the raw \(H\)-base locus. A DVR lattice adds common
+content \(\delta\), primitive flat, Maslov contact \(\mu\), and the complete
+deformation germ. These are not one rank. Indeed the stars
+\((t,t+t^k)\) have one flat relation and agree with the balanced response
+through order \(k-1\), yet differ at order \(k\). Relation jets form a
+nonterminal inverse filtration.
+
+Coisotropic boundary reduction is strict on endpoint relations. Its parented
+witness kernel \(E_{\rm tr}\), determinant line, and flag filtration compose
+by an exact excess sequence. Thus the promoted object address adds
+
+\[
+(d_{\mathcal R},d_M,d_H,\delta,\mu,
+  \mathfrak g^{(\infty)},e_{\rm tr},\det E_{\rm tr},
+  \mathcal F_{\rm Fisher})
+\tag{TC.76.3}
+\]
+
+as independent relative fields. They refine rather than replace cell
+dimension, minor rank, boundary-drop rank, partition rank, orientation,
+analytic jet order, coefficient fibre, and Work2/ETP history.
+
+The cross-lineage adapters now have a common typed source:
+
+\[
+\text{cleared poly packet}
+\xleftrightarrow{\rm Cauchy--Binet}
+\text{ordered grove packet}
+\to\mathcal R
+\to(\operatorname{Red}\mathcal R,E_{\rm tr}).
+\tag{TC.76.4}
+\]
+
+Factorization reads forest terms and coefficient fibres; fold reads
+coisotropic composition; ETP reads proof occurrences; Work2 reads parented
+trajectory flags; object-per-dimension reads the relative rank vector; EML
+reads only a domain- and branch-guarded analytic germ. Positive fixed support
+has a Fisher/Kähler port. Signed, zero-mass, moving-support, and nonprimitive
+integral cases terminate in explicit residual sorts.
+
+Reflective grammar may traverse these adapters and propose missing observers.
+Its higher-jet proposal entered the theory only after an independent
+all-\(k\) proof. Search, connectivity, and derivation counts retain zero
+theorem authority.

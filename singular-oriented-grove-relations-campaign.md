@@ -1,6 +1,6 @@
 # Singular oriented grove relations campaign
 
-Status: active charter. Date: 2026-09-05. Works 1289--1316.
+Status: complete. Date: 2026-09-05. Works 1289--1316.
 
 ## Question
 
@@ -131,3 +131,32 @@ enter only through explicit adapters.  No topical resemblance earns a
 promotion.
 
 > **Freeze evidence, not ontology.**
+
+## Completion result
+
+All six gates closed. The pivot-free boundary behavior is a Lagrangian linear
+relation over a field, with visible multivalue \(B^*\ker M\), silent witness
+fibre \(\ker M\cap\ker B^*\), and strict coisotropic endpoint folds. Its
+ordered bordered determinant packet is projectively the relation Plucker
+packet exactly away from the silent-gauge base locus; quotienting the silent
+fibre restores the effective determinant line.
+
+Over a DVR, common content, primitive flat, Maslov contact, and the retained
+arc are distinct. Ordered grove terms give the Cauchy--Binet expansion of the
+same line. Trajectory excess is additive along flags and has exactly \(q^e\)
+finite-field witnesses. Theory 75 coefficient fibres survive on the cleared
+packet, while noninjective base change and zero normalization retain explicit
+residuals. Positive fixed-support strata acquire Fisher flags and a guarded
+Kähler port; signed relations do not acquire probability semantics.
+
+All main lineages now have explicit singular adapters in the global chart.
+Guarded grammar and held-out constructors found a higher-jet candidate with
+zero promotion authority. The independent gate reconstructed the campaign
+and proved the stronger all-order result: no fixed finite response jet
+determines every singular star germ. Seven hostile shortcuts fail visibly,
+and every compactification observer remains load-bearing on the audited
+witness basis.
+
+Theory 76 records the scoped synthesis. Derived formal relation folds,
+Fitting/Tor base change, and the inverse tower of relation jets are promoted
+as the next frontier; none is presumed solved.

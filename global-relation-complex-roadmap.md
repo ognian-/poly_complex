@@ -1176,3 +1176,73 @@ over the resulting strata. Only then should it ask for higher-cumulant or
 Kähler curvature transport. Condensed and perfectoid charts remain valuable
 coefficient/descent receivers, but promotion requires an explicit singular
 adapter rather than topical proximity.
+
+## 29. Feedback from the eleventh vertical slice
+
+Works 1289--1316 complete the singular oriented-grove campaign. The promoted
+chart has 191 nodes, 375 adapters, 102 higher cells, and 87 residual species;
+the promoted grammar has 185 productions. Reflective search surfaced a new
+higher-jet direction and promoted nothing by score.
+
+Twelve lessons should steer the next roadmap slices.
+
+1. **Response is intrinsically relational.** The graph of a Schur complement
+   is one affine chart of a pivot-free Lagrangian boundary relation.
+2. **Singularity has two kernels.** Visible current multivalue \(B^*\ker M\)
+   and silent lift fibre \(\ker M\cap\ker B^*\) control different laws.
+3. **The grove packet is a determinant line.** Ordered forests are the
+   Cauchy--Binet presentation of relation Plucker coordinates off the silent
+   base locus.
+4. **A zero packet need not mean zero semantics.** Persistent gauge can kill
+   every raw coordinate while leaving the effective boundary relation
+   unchanged.
+5. **Valuation has three layers.** Common content, primitive flat relation,
+   and Maslov contact are independent of special-fibre nullity.
+6. **A germ is not finitely truncated.** For every finite jet order there is
+   a two-leg star perturbation invisible to that order but visible later.
+7. **Fold endpoints are strict and histories are derived.** Coisotropic
+   reduction composes literally; trajectory excess and its determinant line
+   form an additive flag.
+8. **Finite fillers are counted, not guessed.** Excess \(e\) produces exactly
+   \(q^e\) trajectories over \(\mathbf F_q\) and unit weight \(q^{-e}\).
+9. **Theory 75 survives after clearing.** Seam, coefficient-fibre, deletion,
+   and differential laws precede normalization; cross-fibre base change
+   remains a residual.
+10. **Information is a positive stratum.** Fisher flags and guarded Kähler
+    ports coexist with signed cancellation without being extended across it.
+11. **Relative dimension is structural.** Relation, visible, silent,
+    valuation, contact, jet, and excess ranks are independent attachment
+    coordinates.
+12. **Reflection can reveal an infinite theorem.** Search found finite
+    second/third/fourth-jet witnesses; independent algebra exposed and proved
+    the all-order family before admission.
+
+The next high-value slice should develop **derived formal relation folds**.
+Replace the parallel list of kernel, cokernel, excess, and determinant data by
+a short boundary/witness complex whose homology recovers them. Composition
+should be a derived fibre product, so ordinary endpoint equality is the
+degree-zero shadow and trajectory excess is an excess-intersection or Tor
+group. The first objective is an exact determinant-functor theorem along a
+nested fold flag, including Fitting ideals over nonfields.
+
+A second lane should replace every fixed relation jet by its inverse formal
+tower. Arc-space contact, completion, and ramified base change should be
+native operations; the new no-finite-jet theorem is the required hostile
+control. This is the strongest current port toward condensed and perfectoid
+mathematics, because completion and derived tensor/base change would enter
+through explicit comparison maps rather than topical analogy.
+
+A third lane should compare the derived relation fold with shifted
+Lagrangian correspondences, microlocal sheaf composition, and
+stationary-phase determinant/Hessian lines. This can strengthen the Kähler
+and path-integral directions while retaining the signed and branch
+boundaries. EML should attach through formal analytic germs, ETP through
+derived proof cells, Work2 through resolutions and parent histories, and
+object-per-dimension through homological degree.
+
+Reflection should gain pro-jet, cone, Tor/Fitting, determinant-functor, and
+derived-base-change productions only after small native constructions are
+proved. A homological sieve is now appropriate for candidate triage because
+homology will be a necessary obstruction, never a certificate of equivalence.
+The aim is not a larger score but a carrier in which today’s separate
+residuals become the homology of one compositional object.

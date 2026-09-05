@@ -39,3 +39,22 @@ The atlas is now suitable for typed grammar search, but reachability and
 ranking still have zero theorem authority.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 76 promotion
+
+Work 1316 adds one synthesis node above the chart without quotienting the
+chart itself. Nine proof-backed adapters meet there: boundary relation,
+determinant packet, ordered grove expansion, flat germ, trajectory excess,
+coefficient transport, Fisher volume, intrinsic tangent, and lineage ports.
+Their incidence is recorded by one rank-16 higher cell.
+
+The promoted atlas retains all 86 prior residuals and adds one more:
+`RsorFiniteJet`, the tail of a relation germ forgotten by any fixed finite
+jet. It is supported by the all-\(k\) star family of Theory 76, not inferred
+from the three finite search examples. The resulting counts are 191 nodes,
+375 adapters, 102 higher cells, 87 residual species, and thirteen parallel
+proof routes.
+
+The atlas remains navigation and candidate substrate. The Theory 76 node is
+admitted by the independent Work 1315 reconstruction; connectivity itself
+has no theorem authority.

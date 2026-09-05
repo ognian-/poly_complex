@@ -144,6 +144,39 @@ def projective_normalize(coordinates):
     return tuple((key, value / pivot) for key, value in coordinates)
 
 
+def permutation_sign(sequence):
+    inversions = sum(sequence[i] > sequence[j]
+                     for i in range(len(sequence))
+                     for j in range(i + 1, len(sequence)))
+    return Q(-1 if inversions % 2 else 1)
+
+
+def bordered_plucker(interior, coupling, boundary):
+    """Fraction-free graph-Pluecker packet indexed by n ambient columns.
+
+    A selected potential set U has complement P; selected current columns are
+    Q.  The coordinate is the shuffle sign times det [[A,B_Q],[B_P^T,D_PQ]].
+    """
+    m = len(interior)
+    n = len(boundary)
+    coordinates = []
+    for chosen in combinations(range(2 * n), n):
+        potentials = tuple(index for index in chosen if index < n)
+        currents = tuple(index - n for index in chosen if index >= n)
+        missing = tuple(index for index in range(n) if index not in potentials)
+        if len(missing) != len(currents):
+            raise AssertionError("Pluecker address has mismatched minor rank")
+        rows = []
+        for i in range(m):
+            rows.append(tuple(interior[i]) + tuple(coupling[i][q] for q in currents))
+        for p in missing:
+            rows.append(tuple(coupling[i][p] for i in range(m))
+                        + tuple(boundary[p][q] for q in currents))
+        value = permutation_sign(potentials + missing) * determinant(matrix(rows))
+        coordinates.append((chosen, value))
+    return tuple(coordinates)
+
+
 def boundary_relation(interior, coupling, boundary):
     """Return the exact existential boundary behavior and its defects.
 

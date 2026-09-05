@@ -113,6 +113,23 @@ def annihilator_basis(vectors, ambient_dimension):
     return nullspace(vectors, ambient_dimension)
 
 
+def complement_basis(subspace, ambient_dimension):
+    """Choose coordinate vectors extending ``subspace`` to a full basis."""
+    current = list(row_basis(subspace, ambient_dimension))
+    complement = []
+    current_rank = len(current)
+    for index in range(ambient_dimension):
+        candidate = tuple(Q(i == index) for i in range(ambient_dimension))
+        trial = row_basis(tuple(current) + (candidate,), ambient_dimension)
+        if len(trial) > current_rank:
+            current.append(candidate)
+            complement.append(candidate)
+            current_rank += 1
+        if current_rank == ambient_dimension:
+            break
+    return tuple(complement)
+
+
 def symplectic_pair(left, right):
     if len(left) != len(right) or len(left) % 2:
         raise ValueError("symplectic vectors need equal even dimension")
@@ -222,6 +239,39 @@ def boundary_relation(interior, coupling, boundary):
         "potential_domain": domain,
         "boundary_dimension": n,
         "interior_dimension": m,
+    }
+
+
+def quotient_silent_gauge(interior, coupling, boundary, complement=None):
+    """Present the same boundary behavior after quotienting silent H."""
+    data = boundary_relation(interior, coupling, boundary)
+    h = data["silent_gauge"]
+    m = len(interior)
+    if complement is None:
+        complement = complement_basis(h, m)
+    # Keep the supplied quotient frame rather than replacing it by its RREF.
+    # Its determinant scale is genuine determinant-line presentation data even
+    # though it disappears after projectivizing the boundary relation.
+    complement = tuple(tuple(Q(value) for value in row) for row in complement)
+    if len(complement) != m - len(h) or len(row_basis(complement, m)) != len(complement):
+        raise ValueError("complement has wrong dimension")
+    if len(row_basis(tuple(h) + tuple(complement), m)) != m:
+        raise ValueError("chosen rows do not complement silent gauge")
+    if complement:
+        reduced_a = mmul(mmul(complement, interior), transpose(complement))
+        reduced_b = mmul(complement, coupling)
+    else:
+        reduced_a = ()
+        reduced_b = ()
+    reduced = boundary_relation(reduced_a, reduced_b, boundary)
+    return {
+        "interior": reduced_a,
+        "coupling": reduced_b,
+        "boundary": boundary,
+        "complement": complement,
+        "silent_gauge": h,
+        "relation": reduced["relation"],
+        "residual_silent_gauge": reduced["silent_gauge"],
     }
 
 

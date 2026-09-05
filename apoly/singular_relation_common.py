@@ -399,6 +399,32 @@ def reduce_relation(relation, keep):
     }
 
 
+def reduction_trajectory(relation, keep):
+    """Return trajectory and excess spaces for one coisotropic reduction."""
+    reduced = reduce_relation(relation, keep)
+    if not relation:
+        return {**reduced, "trajectory_vectors": (), "excess_coefficients": (), "excess_vectors": ()}
+    n = len(relation[0]) // 2
+    trajectory_vectors = tuple(vecmat(coeff, relation)
+                               for coeff in reduced["trajectory_space"])
+    projected = tuple(
+        tuple(value[index] for index in keep)
+        + tuple(value[n + index] for index in keep)
+        for value in trajectory_vectors
+    )
+    excess_coefficients = nullspace(transpose(projected), len(trajectory_vectors))
+    excess_vectors = row_basis(
+        tuple(vecmat(coeff, trajectory_vectors) for coeff in excess_coefficients),
+        2 * n,
+    )
+    return {
+        **reduced,
+        "trajectory_vectors": trajectory_vectors,
+        "excess_coefficients": excess_coefficients,
+        "excess_vectors": excess_vectors,
+    }
+
+
 def relation_invariants(data):
     n = data["boundary_dimension"]
     relation = data["relation"]

@@ -6638,3 +6638,46 @@ inherits a disciplined analytic guard interface but no new identity.
 Reflection may propose observers and proof routes, while only native proof,
 source-backed transfer, and independent reconstruction can promote them. The
 full scoped statement is [Theory 79](theory-79.md).
+
+## Theory 80 — coupled transport and painted compatibility
+
+Theory 80 replaces translation-conjugate continuation by the coupled chamber
+
+$$f_s=\cos x+\cos y+s\sin x\sin y,\qquad |s|<1.$$
+
+Its four critical generators persist while the mixed Hessian records a new
+marked coordinate. For $L_{\varepsilon,s}=\operatorname{graph}(\varepsilon
+df_s)$, the action gap recovers $\varepsilon$ and the normalized marked
+mixed Hessian recovers signed $s$. The intrinsic graph metric is even in $s$;
+the marked extrinsic two-jet is not. Thus metric, action, marking, and
+reflection become separate typed observers of one geometric object.
+
+The two-coloured Morse continuation is an $A_\infty$ morphism whose unary
+component is independent of admissible fixed-endpoint perturbation choices.
+Minimality and the signed torus product rigidify it to
+
+$$F_1=\Lambda^*A,\qquad A\in GL_2(\mathbb Z).$$
+
+The unit and determinant blocks are derived from the $H^1$ transport. The
+specific matrix remains a basis-holonomy field rather than being guessed as
+identity.
+
+The composition carrier now has two certified stages. Every one of the 64
+$K_4$ components closes with its integer sign, and the painted interval
+$J_2$ carries the morphism equation. Its three $q_1$-breaking species have
+zero aggregate coefficients but remain attached. The mismatch is detected by
+only $(1,1)$ and $(\alpha,\beta)$, while reflection links its determinant line
+to the marked coupling sign.
+
+This strengthens each main reading. Fold sees oriented integration with
+retained zero strata; Work2/ETP see colored and painted parent histories;
+factorization sees the exterior representation and determinant; object-per-
+dimension sees critical, parameter, paint, moduli, polytope, and attachment
+ranks; metrics see an intrinsic/extrinsic observer split. EML gains a model
+of morphisms between homogeneous operation-cell networks, not a new function
+identity.
+
+The Morse $J_2$ is not a parameterized Floer $J_2$. The latter retains six
+analytic obligations. Likewise the strict invariant-form $J_3$ filling is a
+comparison chart, not a computation of geometric $F_2/q_3$. The full scoped
+statement is [Theory 80](theory-80.md).

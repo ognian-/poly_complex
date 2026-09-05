@@ -1,6 +1,6 @@
 # Non-conjugate Floer transport and multiplihedral composition campaign
 
-Status: active. Date: 2026-09-05. Planned Works 1402--1426.
+Status: complete. Date: 2026-09-05. Works 1402--1426.
 
 ## Governing question
 
@@ -118,3 +118,14 @@ wrapped Floer theory, or automatic passage from Morse to pseudoholomorphic
 multiplihedra.
 
 > **Freeze evidence, not ontology.**
+
+## Completion disposition
+
+The coupled chamber, signed torus product, complete $K_4$ relation, and first
+painted $J_2$ compatibility carrier are proved. The continuation morphism is
+source-backed on the Morse side and classified as an exterior extension of a
+retained $GL_2(\mathbb Z)$ basis holonomy. The exact-cotangent parameterized
+$J_2$ stops at six explicit analytic obligations. The legal $J_3$ probe
+separates a strict invariant-form filling from the still-unknown geometric
+$F_2/q_3/F_3$ coefficients. Prospective search made no promotions, and the
+finite spine passed independent reconstruction.

@@ -1416,3 +1416,53 @@ branch-guarded EML jet cell and a microlocal/sheaf comparison may run as
 controls, but they should not replace the analytic obligations. Search should
 prioritize missing faces, sign lines, action gaps, and component counts; it
 must continue to emit review requests rather than theorems.
+
+## 33. Feedback from the coupled multiplihedron slice
+
+Works 1402--1426 publish Theory 80. After promotion the global relation
+complex has 281 nodes, 571 typed edges, 155 higher cells, 127 residual
+signatures, and 302 grammar productions.
+
+The slice resolves the first half of the frontier proposed in Section 32.
+The family $f_s=\cos x+\cos y+s\sin x\sin y$ is not translation-conjugate to
+the product function, yet its perfect four-generator chamber is exact. It
+therefore separates variation of local geometry from variation of chain
+ranks and actions. A marked two-jet detects signed coupling that intrinsic
+metric and action forget.
+
+The first painted composition cell is now complete on the Morse side:
+
+$$
+ \text{cup product}\to\text{signed }q_2
+ \to K_4\to F_1=\Lambda^*A\to J_2.
+\tag{R33.1}
+$$
+
+This reveals an unexpected representation-theoretic core. Continuation on
+the perfect torus is controlled by one $GL_2(\mathbb Z)$ local system; its
+degree-zero and top-degree actions are forced exterior powers. The derived
+$J_2$ mismatch has only two minimal probes, and its determinant line meets
+the signed mixed Hessian under reflection.
+
+Three residuals should now be attacked together because one canonical
+comparison may influence all of them, but their proof obligations must remain
+separate.
+
+1. Construct a parameterized Morse-to-invariant-forms (or Morse-to-singular)
+   comparison that follows the named critical basis. This may decide whether
+   the specific coupled transport has $A=I$ and may compare geometric
+   $F_2/q_3$ with the strict exterior model.
+2. Compute one explicit nonzero or vanishing geometric $F_2$/$q_3$ panel and
+   decorate all six $J_3$ facets. Do not infer geometric vanishing from torus
+   formality alone.
+3. Seek a target-matching exact-cotangent family theorem or native argument
+   for the six $J_2$ obligations: parametric regularity, uniform scale,
+   no-escape compactness, determinant orientations, gluing, and both facet
+   identifications.
+
+Only after one of these comparisons is materialized should $J_4/K_5$ be a
+main target. A small EML colored-network adapter and an object-per-dimension
+rank-skipping chart are valuable controls because painted trees already
+provide their intended incidence language. Reflective search should use the
+new determinant/two-jet and strict/geometric authority observers, but final
+ingestion remains a native, source-checked, independently reviewed act.

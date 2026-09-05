@@ -6508,3 +6508,73 @@ object-per-dimension now read different functorial shadows of the same
 carrier without becoming identical theories.  Typed homological observers
 may search this overlay, but only native proof and independent reconstruction
 can promote a relation.  The full scoped statement is [Theory 77](theory-77.md).
+
+## Theory 78 — the generative correspondence layer
+
+Theory 78 adds a reusable *discovery interface* to the typed complex.  Its
+minimal address is
+
+\[
+ (\mathsf C,\mathsf P,\Gamma,\mathsf O,\lambda,
+  \mathsf R,\mathsf A),
+\tag{TC.78.1}
+\]
+
+where $\mathsf C$ is a content-addressed constructor, $\mathsf P$ an ordered
+production occurrence, $\Gamma$ its guards, $\mathsf O$ a typed observer,
+$\lambda$ the observer's declared loss and cost, $\mathsf R$ the residual or
+open horn, and $\mathsf A$ the authority class.  Observation and search have
+authority zero; a proof-backed production or independent certificate is a
+different sort.
+
+The first mathematical realization is a finite rational correspondence.  For
+a square bipartite support $G$ with a perfect matching,
+
+\[
+ W_G=|\mathcal M(G)|^{-1}\sum_{m\in\mathcal M(G)}P_m
+\tag{TC.78.2}
+\]
+
+is label-natural and bistochastic.  It is the strongest canonical local
+receiver in the minimal symmetric grove obstruction, where no equivariant
+deterministic choice exists.  Correspondences compose by matrix product;
+their joint path weights are Work2/ETP parent histories.  The fold loss is
+
+\[
+ R_G=I-W_GW_G^{\mathsf T}\succeq0,
+ \qquad \operatorname{rank}R_G=n-c(G_{\rm active}).
+\tag{TC.78.3}
+\]
+
+Thus component rank, diffusion rank, fibre rank, and cell dimension are
+separate object-per-dimension coordinates.
+
+The second realization is the chart chain
+
+\[
+ \text{noncrossing grove packet}
+ \xrightarrow{\rm Lam}
+ \text{electroid point}
+ \dashrightarrow
+ \text{response Lagrangian relation}
+ \rightsquigarrow
+ \text{valued formal stratum}.
+\tag{TC.78.4}
+\]
+
+The dashed response adapter requires membership in the Lam image and a
+nonzero discrete coordinate; the formal arrow retains special support and
+valuation order.  Y--Delta scale and rooted/marked stability are residual
+fields, not consequences of Pluecker positivity.
+
+The third realization is an oriented continuation complex.  Parameterized
+trajectory intervals, moduli squares, and coherence cubes attach in relative
+dimensions.  Their complete oriented boundaries refine equal chain maps and
+zero chain homotopies.  Work2 reads the parented faces, fold reads the endpoint
+composition, and object-per-dimension reads parameter and attachment rank.
+
+Poly and factorization read the grove/Pluecker coordinates and their common
+factors.  ETP reads production occurrences and higher horns.  EML may use the
+constructor interface only after adding domain, branch, jet, and convergence
+guards; no elementary analytic identity is supplied by the interface itself.
+The full scoped theorem is [Theory 78](theory-78.md).

@@ -1,6 +1,6 @@
 # Astra generative correspondence campaign
 
-Status: active. Date: 2026-09-05. Planned Works 1349--1377.
+Status: complete. Date: 2026-09-05. Works 1349--1377.
 
 ## Governing question
 

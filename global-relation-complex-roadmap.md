@@ -1295,3 +1295,62 @@ Reflection should search for small comparison squares shared by at least two
 lanes and use the homological sieve only to prioritize them.  A new route
 enters the global complex when its map, guard, loss, and native proof are all
 available—not when its terminology is adjacent.
+
+## 31. Feedback from the generative-correspondence slice
+
+Works 1349--1377 complete the Astra generative-correspondence campaign and
+publish Theory 78.  The promoted global relation complex now has 239 nodes,
+461 typed edges, 128 higher cells, 109 residual signatures, and 244 grammar
+productions.
+
+The slice establishes a useful operational cycle:
+
+\[
+ \text{typed constructor}\to\text{observer collision/open horn}
+ \to\text{review request}\to\text{native proof or obstruction}
+ \to\text{guarded atlas ingestion}.
+\tag{R31.1}
+\]
+
+This cycle ran unchanged on three withheld domains.  Its first unseeded
+general theorem identifies the rank of history diffusion for every finite
+perfect-matching support.  This is evidence that reflection can now propose
+mathematically fruitful invariants, while the independent review confirms
+that search remains strictly nonauthoritative.
+
+The local grove lane also changes the meaning of fold.  Symmetry can obstruct
+a deterministic natural representative while forcing a rational
+correspondence.  Composition is strict after marginalization, but the joint
+path law and $I-WW^{\mathsf T}$ retain complementary parent-history data.
+This gives the global relation complex a small, exact model of how a quotient
+can compose while carrying a measurable residual.
+
+The electroid lane now joins four formerly adjacent charts by actual maps:
+noncrossing grove packets, Lam coordinates, response Lagrangian relations,
+and valued formal strata.  Y--Delta normalization and marked instability show
+why scale and stability cannot be inferred from positivity alone.  The Morse
+lane independently shows that equal endpoint and chain data do not reconstruct
+the relative-dimensional boundary of a continuation cell.
+
+The next vertical slice should spend this capability on three hard families.
+
+1. Classify natural finite receivers when the local support has no perfect
+   matching or unequal fibre sizes, allowing transports, substochastic spans,
+   groupoids, and explicit impossibility certificates.
+2. Extend the electroid/response/formal comparison through singular higher-$n$
+   strata and test whether the diffusion and valuation residuals interact
+   with the derived mismatch carrier of Theory 77.
+3. Construct one non-conjugate analytic Morse continuation panel with a
+   compactness/orientation boundary, using the finite cubes as the hostile
+   combinatorial control.
+
+A small EML holdout should run alongside these lanes: compare two
+branch-guarded EML macrocomplexes through jets and correspondence observers.
+It should remain small enough that domain and branch data can be checked
+exactly.  The purpose is to test transfer of the kernel, not to expand the
+elementary language wholesale.
+
+Future grammar growth should be driven by native outputs of these probes.
+The global atlas should retain alternative proof paths, negative witnesses,
+and joint-history fillers even when a shorter route exists.  Search may rank
+those routes; it may not delete or promote them.

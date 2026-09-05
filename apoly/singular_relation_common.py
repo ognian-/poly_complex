@@ -167,7 +167,10 @@ def boundary_relation(interior, coupling, boundary):
     for witness in witnesses:
         u = witness[:n]
         x = witness[n:]
-        current = tuple(a + b for a, b in zip(matvec(boundary, u), matvec(transpose(coupling), x)))
+        boundary_current = matvec(boundary, u)
+        interior_current = (matvec(transpose(coupling), x)
+                            if m else tuple(Q(0) for _ in range(n)))
+        current = tuple(a + b for a, b in zip(boundary_current, interior_current))
         relation_vectors.append(tuple(u) + current)
     relation = row_basis(tuple(relation_vectors), 2 * n)
 

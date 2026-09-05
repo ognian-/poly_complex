@@ -199,6 +199,19 @@ def graph_relation(response):
                            for i in range(n)), 2 * n)
 
 
+def relation_graph_matrix(relation):
+    """Recover the symmetric map whose graph is ``relation``.
+
+    Raises when the potential projection is not invertible.
+    """
+    n = len(relation)
+    if not n:
+        return ()
+    potential = tuple(tuple(row[j] for j in range(n)) for row in relation)
+    current = tuple(tuple(row[n + j] for j in range(n)) for row in relation)
+    return transpose(mmul(inverse(potential), current))
+
+
 def relation_invariants(data):
     n = data["boundary_dimension"]
     relation = data["relation"]

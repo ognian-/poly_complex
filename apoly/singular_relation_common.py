@@ -153,6 +153,42 @@ def relation_plucker(relation):
     )
 
 
+def exterior_reduce_packet(packet, boundary_dimension, keep):
+    """Coisotropically reduce Pluecker coordinates by exterior contraction.
+
+    For each forgotten port, contract with its current-coordinate covector;
+    then project away both coordinates of that port.  A zero result records a
+    nontransverse/excess reduction and is intentionally not repaired here.
+    """
+    n = boundary_dimension
+    keep = tuple(keep)
+    if len(set(keep)) != len(keep) or any(index < 0 or index >= n for index in keep):
+        raise ValueError("invalid retained positions")
+    if tuple(sorted(keep)) != keep:
+        raise ValueError("exterior reducer currently requires ordered positions")
+    coordinates = dict(packet)
+    for dropped in (index for index in range(n) if index not in keep):
+        current_index = n + dropped
+        contracted = {}
+        for key, value in coordinates.items():
+            if current_index not in key:
+                continue
+            position = key.index(current_index)
+            reduced_key = key[:position] + key[position + 1:]
+            contracted[reduced_key] = contracted.get(reduced_key, Q(0)) + ((-1) ** position) * value
+        coordinates = contracted
+
+    reduced = []
+    b = len(keep)
+    for chosen in combinations(range(2 * b), b):
+        old_key = tuple(sorted(
+            keep[index] if index < b else n + keep[index - b]
+            for index in chosen
+        ))
+        reduced.append((chosen, coordinates.get(old_key, Q(0))))
+    return tuple(reduced)
+
+
 def projective_normalize(coordinates):
     values = tuple(value for _, value in coordinates)
     pivot = next((value for value in values if value), None)

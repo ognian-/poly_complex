@@ -79,4 +79,37 @@ therefore honest rank-changing generators for the source construction, not
 merely metric-decorated analogues. This enlarges the four-move strict sector
 without licensing general nonlinear Tietze transformations.
 
+## The first nonlinear Tietze obstruction
+
+Take the path quiver \(1\overset a\to2\overset b\to3\) with
+\(\theta=(-1,0,1)\), and compare it with the presentation obtained by adding
+\(c:1\to3\) and the relation \(c=ba\). The underlying path algebra is
+unchanged. The unweighted target moment, however, is
+
+\[
+ \mu'(a,b,c)=\mu(a,b)+[ba,(ba)^*].
+\tag{KPI.2}
+\]
+
+### Proposition 15 (nonlinear canonical-lift obstruction)
+
+The identity-induced comparison of presented algebras does not descend to
+the canonical star-moment quotients. The residual
+\([ba,(ba)^*]\) is nonzero modulo the original moment ideal.
+
+*Proof.* On one-dimensional vertex spaces take
+\(a=E_{21}\), \(b=E_{32}\). Then
+\(\mu(a,b)=\operatorname{diag}(-1,0,1)=\theta\), while
+\([ba,(ba)^*]=\operatorname{diag}(-1,0,1)\ne0\). A relation in the original
+moment ideal would vanish in this representation. \(\square\)
+
+This is not a counterexample to abstract presentation independence: it
+rules out the identity-induced lift, not every possible star-isomorphism.
+Nor does it freeze metric repair as impossible. It proves a more structural
+boundary: the constant Gram law applies to linear frame maps, whereas
+\(F(a,b)=(a,b,ba)\) has a state-dependent Jacobian. Any general extension
+must transport a nonlinear metric, work by a representation correspondence,
+or find a different factorization of the completion. That is now the exact
+remaining seam rather than an unspecified “arbitrary presentation” gap.
+
 > **Freeze evidence, not ontology.**

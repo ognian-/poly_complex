@@ -154,4 +154,43 @@ the identity or when the requested observer is invariant under it.
 The last assertion is exactly descent through the resulting automorphism.
 \(\square\)
 
+## 4. Tetrahedra carry the nonabelian Bianchi cell
+
+Associativity compares the two parenthesizations of
+\(s_{k\ell}s_{jk}s_{ij}\). Substitution of (KPN.6) gives
+
+\[
+ \operatorname{Ad}_{s_{k\ell}}(\kappa_{ijk})\,\kappa_{ik\ell}
+ =\kappa_{jk\ell}\,\kappa_{ij\ell}.
+\tag{KPN.8}
+\]
+
+This is a nonabelian cocycle or discrete Bianchi identity. Its four factors
+are the oriented curvature faces of the tetrahedron
+\((P_i,P_j,P_k,P_\ell)\); equality (KPN.8) is its rank-three coherence cell.
+
+### Theorem 4 (3-coskeletal coherence on the generated nerve)
+
+Every tetrahedron of chosen invertible comparisons satisfies (KPN.8).
+Consequently the presentation carrier has the object-per-dimension spine
+
+\[
+ \boxed{
+ 0:\text{presentations},\quad
+ 1:\text{comparisons},\quad
+ 2:\text{curvature/diamonds},\quad
+ 3:\text{Bianchi coherence}.}
+\tag{KPN.9}
+\]
+
+No new independent obstruction appears at rank three in this strict sector:
+the 3-cell follows from associativity. Under a functor that forgets or only
+partially transports automorphisms, however, failure to preserve (KPN.8) is
+a typed coherence residual and must not be erased.
+
+*Proof.* Expand both sides of (KPN.8), use
+\(s_{jk}s_{ij}=\kappa_{ijk}s_{ik}\), and cancel \(s_{i\ell}\). Equivalently,
+both sides are the unique automorphism taking \(s_{i\ell}\) to
+\(s_{k\ell}s_{jk}s_{ij}\). \(\square\)
+
 > **Freeze evidence, not ontology.**

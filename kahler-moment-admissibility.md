@@ -138,4 +138,54 @@ reflection and norm equality cannot be inferred from contractivity. This is
 the categorical reason an inverse, rather than just a comparison arrow, is
 required at the next observer rung.
 
+## 4. The admissibility square is controlled by the relation kernel
+
+Let \(F_P\twoheadrightarrow B_P=F_P/K_P\) be the free doubled star-algebra
+quotient, including relation, adjoint, and moment generators. A proposed
+free comparison \(\widetilde\beta:F_P\to F_{P'}\) descends precisely when
+\(\widetilde\beta(K_P)\subseteq K_{P'}\). With an inverse lift it induces a
+star-isomorphism precisely when
+
+\[
+ \widetilde\beta(K_P)=K_{P'}.
+\tag{KMA.9}
+\]
+
+### Theorem 8 (star-moment Beck--Chevalley criterion)
+
+Under (KMA.9), the square of quotient maps and free lifts is bicartesian in
+the generated star-isomorphism sector, and its contravariant square of
+admitted representation fibres is cartesian. Equivalently,
+
+\[
+ \rho K_{P'}=0
+ \quad\Longleftrightarrow\quad
+ (\rho\widetilde\beta)K_P=0.
+\tag{KMA.10}
+\]
+
+If all named guards are transported, positivity and admissibility obey the
+same exact square. At a finite linearized observer, an invertible transport
+\(L\) satisfies
+
+\[
+ (LC)^\circ=L^{-*}C^\circ,
+\tag{KMA.11}
+\]
+
+so polar obstruction witnesses transfer both ways. For only
+\(L(C)\subseteq C'\), polar inclusion reverses and reflection is unavailable.
+
+*Proof.* The quotient universal property proves (KMA.9); applying it to the
+inverse proves equality and bicartesianness. Representations of a quotient
+are exactly free representations annihilating its kernel, giving (KMA.10)
+and Theorem 7. Equation (KMA.11) follows by substituting \(L^{-1}x\) in the
+defining pairing inequality of the polar. \(\square\)
+
+The four strict moves satisfy (KMA.9). Rank-skipping frames satisfy it in the
+metric-decorated category after choosing \(W\in\mathcal W_T\). The
+unweighted duplicate-arrow holdout fails (KMA.9) at its moment generator.
+This single criterion therefore routes success and failure without changing
+their ontology.
+
 > **Freeze evidence, not ontology.**

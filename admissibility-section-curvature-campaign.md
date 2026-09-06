@@ -1,6 +1,6 @@
 # Admissibility transport and section-curvature campaign
 
-Status: active. Date: 2026-09-06. Works 1521--1552.
+Status: complete. Date: 2026-09-06. Works 1521--1552.
 
 ## Governing question
 

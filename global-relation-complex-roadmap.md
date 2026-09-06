@@ -1641,3 +1641,56 @@ coordinates and prioritize two genuinely new questions: presentation-level
 relative curvature and transfer of cone/domain witnesses across typed
 adapters. Search continues to emit ranked review requests; native proof and
 independent reconstruction remain the ingestion boundary.
+
+## 37. Feedback from admissibility transport and section curvature
+
+Works 1521--1552 publish Theory 84. The global relation complex now has 398
+nodes, 879 typed edges, 218 higher cells, and 177 residual signatures; the
+promoted grammar has 433 productions.
+
+The main conceptual gain is a transport layer over the Theory 83 packet.
+A chosen compositional section has vertical curvature, nonlinear
+Maurer--Cartan gauge, a Bianchi cell, and curved coefficient transport.
+Finite rational admissibility separately carries covariant primal maps,
+contravariant polar witnesses, normed margins, and Beck--Chevalley defects.
+These structures meet in receiver information response, but neither is
+recoverable from the other. Future charts should therefore expose both
+section and cone coordinates and retain their comparison residual.
+
+The poly frontier has become structural. Typed generalized marked groves
+are deletion--contraction closed, their known positive representations are
+TU and minor-compatible, and universal \(U_{2,4}\) exclusion proves every
+matroidal support binary. Regularity/HPP/WHPP now hinge only on whether
+\(F_7\) or \(F_7^*\) can occur. This should be attacked by combining the
+existing label-collision calculus, minor words, factorization ports,
+associahedral exchange, and polar witnesses—not by extending the census
+alone.
+
+The painted lane has also changed shape. Endpoint Hessians are uniformly
+safe, the joint corner demands the nested coordinate
+\(\zeta=\varepsilon r\tau\), the fixed flat nonlinear map is exact, and
+reflection is compatible with invariant matching projection. The global
+problem is now one missing five-field constructor rather than ten unrelated
+lemmas. A successor should build the norm-continuous collared family,
+matching subbundle, uniform estimate or normalized near-kernel, compatible
+Newton packet, and orientation/transition data in one shared set of charts.
+
+The highest-value finite first move is the review-only
+`CurvatureAdmissibilityComparisonSquare`: determine exactly when a receiver
+section sends admissible composites to admissible representatives and
+whether its curvature controls the missing cone lift. It joins the new
+section and cone calculi and has clean counterexample fallbacks.
+
+Three other review requests should remain adjacent rather than promoted:
+
+1. transport a grove regularity disposition through a polar separator;
+2. route a localized painted near-kernel through the dual-obstruction
+   adapter; and
+3. seek coefficient-valued higher curvature from the Bianchi/curved-system
+   pair.
+
+Prospective reflection should rank examples, witnesses, and proof routes for
+these questions while preserving every alternative. It must not manufacture
+a Fano exclusion, a global painted estimate, or a higher-curvature theorem.
+The next campaign should again admit only native proofs and fresh
+cross-domain reconstruction.

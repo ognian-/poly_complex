@@ -6809,3 +6809,54 @@ holdouts they expose 70 new queries and pack 432 repeated derivations into
 44 stored routes without deleting alternatives. These are reflection
 measurements, not proofs. The full scoped statement and all retained
 boundaries are [Theory 83](theory-83.md).
+
+## Theory 84 — section-curved admissibility and the binary grove frontier
+
+Theory 84 equips the defect packet with a normalized section of a
+compositional projection, its vertical curvature, the induced curved
+coefficient transport, and a guarded obstruction interface:
+
+\[
+ \mathfrak S=(C_\bullet,\mathcal A,\rho,\det C_\bullet,
+ \partial,\Gamma;\ q,s,\kappa_s,\nabla^s,\mathcal O).
+\tag{TC.84.1}
+\]
+
+The section curvature satisfies a forced Bianchi identity. Gauge change is
+nonlinear,
+
+\[
+ \kappa_{s+a}=\kappa_s+\delta_sa+a\smile a,
+\tag{TC.84.2}
+\]
+
+and coefficients are curved until a square-zero, abelian, or strict-action
+guard makes them a natural or local system. In parallel, finite rational
+cones have covariant primal transport, contravariant polar transport,
+quantitative margins, and exact Beck--Chevalley equality at cartesian
+squares. A positive fold need not reflect admissibility.
+
+Receivers instantiate both structures and add an exact bridge to metrics:
+selector curvature supplies the linear--quadratic correction between
+canonical-fold information loss and retained parent-history loss. Ordered
+presentations, ETP operation lifts, and EML logarithm covers provide
+different native curvature degrees and fibres; the common cell shape does
+not identify their values.
+
+The poly/factorization sector now obeys typed deletion--contraction and
+constructive TU minor transport. Exact exclusion of \(U_{2,4}\) proves every
+matroidal generalized marked grove is binary. Its regularity, HPP, and WHPP
+therefore reduce to exclusion of \(F_7,F_7^*\); whether those minors are
+realizable remains open.
+
+On the actual painted ends, 24 robust Schur panels, the nested
+\(\varepsilon r\) coordinate, exact flat-model nonlinearity, and reflection-
+matching compatibility localize the remaining problem to one universal
+five-field collared constructor. None of PA-LIN, PA-NL, PA-Z2, DET5, or the
+painted filler is promoted.
+
+After prospective review, the global chart has 398 nodes, 879 edges, 218
+higher cells, and 177 residuals; its grammar has 433 proof-backed
+productions. All 74 discovered routes are retained in nine charts, and four
+new cross-lineage relations remain review-only. The full statement is
+[Theory 84](theory-84.md).

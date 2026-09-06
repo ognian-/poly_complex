@@ -51,4 +51,32 @@ connected through moves for which the star-moment and representation
 comparison exists. Nonlinear generator substitutions and unweighted
 rank-changing frames are not members of \(\mathsf{Pres}_{\rm iso}\).
 
+## Metric-decorated and Parseval rank skips
+
+Let a target parallel-arrow frame be \(b=Ta\) with \(T\) full-column-rank,
+and impose its linear dependency relations so that \(a=T^+b\) in the
+presented algebra. Attach \(W\in\mathcal W_T\) from Theorem 5 to the target
+moment relation.
+
+### Theorem 14 (linear rank-skip completion descent)
+
+The substitution \(b=Ta\) induces an inverse star-moment comparison between
+the original identity-metric presentation and the \(W\)-decorated target.
+It equivalently transports their admitted representation fibres, universal
+seminorms, and \(C^*\) or pro-\(C^*\) completions. The result is independent
+of the choice of \(W\in\mathcal W_T\) after imposing the linear dependency
+relations.
+
+*Proof.* Equation (KMA.2) and \(T^*WT=I\) identify the moment relations.
+The left inverse \(T^+\) identifies the presented algebras and stars. The
+kernel square of Theorem 8 is exact, and Theorems 7 and 9--11 finish the
+representation and completion descent. If \(W,W'\in\mathcal W_T\), then
+\(\mu_{W-W'}(Ta)=\mu_{T^*(W-W')T}(a)=0\), proving independence. \(\square\)
+
+There is a source-native unweighted corollary. If \(T^*T=I\), then
+\(W=I_m\) is already a repair. Rectangular Parseval-frame substitutions are
+therefore honest rank-changing generators for the source construction, not
+merely metric-decorated analogues. This enlarges the four-move strict sector
+without licensing general nonlinear Tietze transformations.
+
 > **Freeze evidence, not ontology.**

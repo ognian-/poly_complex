@@ -103,4 +103,39 @@ map descend. The fixture separates three questions that must not be merged:
 2. existence of some abstract star-isomorphism (holds here); and
 3. functoriality after retaining the arrow metric (holds here).
 
+## 3. Star-isomorphisms reflect the whole positive representation fibre
+
+For a unital star-algebra \(B\) with distinguished vertex idempotents, let
+\(\operatorname{Rep}^+(B)\) denote its admitted Hilbert star-representations:
+the idempotents act as the prescribed orthogonal projections, and any named
+nondegeneracy or dimension-vector guard is imposed explicitly.
+
+### Theorem 7 (positive-representation pullback)
+
+If \(\beta:B\overset\sim\to C\) is a unital star-isomorphism carrying every
+distinguished idempotent and guard, then
+
+\[
+ \beta^*: \operatorname{Rep}^+(C)\longrightarrow
+             \operatorname{Rep}^+(B),\qquad
+ \rho\longmapsto\rho\beta
+\tag{KMA.8}
+\]
+
+is an equivalence with inverse \((\beta^{-1})^*\). It preserves Hilbert
+space, direct sums, unitary intertwiners, kernels, dimensions at vertices,
+and the algebraic positive cone \(\sum x^*x\). In particular it both
+preserves and reflects admissibility.
+
+*Proof.* Precomposition preserves star, multiplication, the unit, and the
+named idempotents. The two pullbacks compose to the identity. All listed
+structures are computed after evaluation, and
+\(\beta(\sum x_j^*x_j)=\sum\beta(x_j)^*\beta(x_j)\). \(\square\)
+
+For a one-way star-homomorphism only pullback is automatic. Its image of
+representations may be a proper subfibre, so positivity/admissibility
+reflection and norm equality cannot be inferred from contractivity. This is
+the categorical reason an inverse, rather than just a comparison arrow, is
+required at the next observer rung.
+
 > **Freeze evidence, not ontology.**

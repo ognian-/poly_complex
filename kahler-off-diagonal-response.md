@@ -59,3 +59,55 @@ depends on \(\varepsilon\), its adjoint response supplies additional terms,
 so (ODR.1) is explicitly a fixed-metric theorem.
 
 > **Freeze evidence, not ontology.**
+
+## 2. Source mass sees a positive transverse Hessian
+
+Let \(T_0\) be normal at the fixed metric, so \(C(T_0)=0\), and let
+\(z=x+iy\) with \(y>0\). The source mass in this degree-zero block is
+
+\[
+ \mathfrak m_z(C)=\operatorname{Tr}
+ \sqrt{(xI+C)^2+y^2I}=\operatorname{Tr}f(C),
+ \qquad f(u)=\sqrt{(x+u)^2+y^2}.
+\tag{ODR.4}
+\]
+
+Because \(f''(0)=y^2/|z|^3>0\), (ODR.1), cyclicity of trace, and
+\(\operatorname{Tr}L=\operatorname{Tr}Q=0\) give
+
+\[
+ \boxed{
+ \mathfrak m_z(C(T_\varepsilon))
+ =d|z|+\frac{y^2}{2|z|^3}\operatorname{Tr}(L^2)\varepsilon^2
+ +O(\varepsilon^3).}
+\tag{ODR.5}
+\]
+
+If \(L=0\), the next possible term is
+
+\[
+ \boxed{
+ \mathfrak m_z(C(T_\varepsilon))
+ =d|z|+\frac{y^2}{2|z|^3}\operatorname{Tr}(Q^2)\varepsilon^4
+ +O(\varepsilon^6).}
+\tag{ODR.6}
+\]
+
+Consequently every direction with \(L\ne0\), or with \(L=0\) and
+\(Q\ne0\), strictly raises mass near the normal split point. If both vanish,
+the commutator is identically zero along that direction and this observer is
+constant.
+
+For (ODR.3), the quadratic coefficient is
+
+\[
+ \frac{y^2n^2(p-q)^2}{|z|^3},
+\]
+
+and on \(p=q\) the quartic coefficient is
+\(y^2n^4/|z|^3\). Thus the rank jump found in Work 1587 is visible as a
+Hessian-to-fourth-jet transition. This proves local convex response at a
+fixed metric. It does **not** yet prove that the source metric flow points
+down this transverse coordinate.
+
+> **Freeze evidence, not ontology.**

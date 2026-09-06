@@ -58,4 +58,49 @@ the identity arrow metric. Moving to \(W\in\mathcal W_T\) gives a
 metric-decorated extension, not automatically the same unweighted source
 presentation.
 
+## 2. The duplicate-arrow holdout fails first at the canonical moment lift
+
+Let \(Q\) have vertices \(1,2\), one arrow \(a:1\to2\), and weight
+\(\theta=(-1,1)\). Its canonical moment quotient has
+
+\[
+ a^*a=e_1,\qquad aa^*=e_2.
+\tag{KMA.5}
+\]
+
+Present the same path algebra using arrows \(a,b\) and relation \(b-a=0\).
+With the source's unweighted moment sum the quotient instead has
+
+\[
+ 2a^*a=e_1,\qquad2aa^*=e_2.
+\tag{KMA.6}
+\]
+
+### Proposition 6 (minimal canonical-lift obstruction)
+
+The evident identification of the presented algebras, which sends the old
+arrow to the class of \(a\), has no star-moment lift between (KMA.5) and
+(KMA.6). Its relation residual is
+
+\[
+ a^*a-e_1=-\tfrac12e_1\ne0.
+\tag{KMA.7}
+\]
+
+This is the earliest failed observer rung: the underlying algebra and
+relation ideal agree, while the canonical moment relation does not.
+
+*Proof.* Equation (KMA.6) forces \(a^*a=\frac12e_1\), giving (KMA.7). The
+idempotent is nonzero in the two-dimensional representation
+\(a=2^{-1/2}E_{21}\), so the residual is not merely syntactic. \(\square\)
+
+This is **not** a counterexample to Conjecture 5.8. The noncanonical map
+\(a_{\rm old}\mapsto\sqrt2a_{\rm dup}\) is a star-isomorphism of the moment
+quotients, and the metric repair \(W=\frac12I_2\) makes the identity-induced
+map descend. The fixture separates three questions that must not be merged:
+
+1. canonical lift of a fixed algebra identification (fails);
+2. existence of some abstract star-isomorphism (holds here); and
+3. functoriality after retaining the arrow metric (holds here).
+
 > **Freeze evidence, not ontology.**

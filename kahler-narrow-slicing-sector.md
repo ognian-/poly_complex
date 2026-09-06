@@ -78,3 +78,59 @@ is therefore recoverable from the ranked incidence data plus the phase
 decoration.
 
 > **Freeze evidence, not ontology.**
+
+## 2. Source realization on a zero-dimensional affine base
+
+The formal theorem has an exact source-facing realization.  Take the compact
+integral affine manifold \(B=\{\ast\}\), so
+\(X=T^*B/T^*_{\mathbb Z}B=\{\ast\}\), and choose a nonzero complex
+zero-form
+
+\[
+ \Omega(\ast)=z=m e^{\pi i\phi_0}.
+\]
+
+The paper's elementary construction on this one-chart base consists of
+bounded complexes of finite free \(Nov_+\)-modules with non-expanding
+differentials.  After the stated scalar localization it gives perfect
+complexes over the Novikov field \(Nov\).  Because \(Nov\) is a field, each
+such complex is quasi-isomorphic to the direct sum of its cohomology with
+zero differential.
+
+For the atom \(S=Nov\), the reduced singular support is the one point.  Its
+phase is \(\phi_0\), and the graded microlocal coefficient convention in the
+paper sends \(S[n]\) to phase \(\phi_0+n\).  Therefore a zero-differential
+model of \(S[n]^{\oplus d}\) has exactly zero phase amplitude for every
+\(d>0\).
+
+Conversely, the normalized phase set of a perfect complex is the set
+
+\[
+ \{\phi_0+n\mid H^n(E)\ne0\}.
+\]
+
+Changing the integral metrization changes neither its nonzero cohomology nor
+these graded microlocal phases.  If models exist inside every
+\(\varepsilon\)-window about one \(\phi\), this discrete set must be the
+singleton \(\{\phi\}\).  Thus
+
+\[
+ \boxed{
+ \mathcal C_\phi
+ =
+ \operatorname{add}\{Nov[n]\mid\phi_0+n=\phi\}.}
+ \tag{2}
+\]
+
+Equation (2) is exactly the one-atom instance of (1).  It proves all seven
+Conjecture 3.4 obligations in this zero-dimensional source sector, including
+the geometric “arbitrarily narrow” condition rather than merely importing a
+known slicing.
+
+The theorem extends componentwise to a finite discrete affine base when
+each point is assigned a nonzero zero-form; the one-point statement requires
+no disconnected-base convention.  Nothing here settles positive-dimensional
+support deformation, interacting sheets, or the regularity problem which
+the paper explicitly leaves open.
+
+> **Freeze evidence, not ontology.**

@@ -69,4 +69,50 @@ properties give the induced inverse \(*\)-homomorphisms. \(\square\)
 These are source-facing algebra maps. Positivity, universal seminorms, and
 completion are deliberately deferred rather than inferred.
 
+## 2. The generated comparison 2-nerve
+
+Let \(\mathsf W\) be the free typed path groupoid on the four move schemas,
+including a formal inverse for every generator. Retain the following
+certified rank-two cells:
+
+\[
+\begin{array}{ll}
+ m^{-1}m\Rightarrow 1,&mm^{-1}\Rightarrow1,\\
+ (w v)u\Rightarrow w(vu),&m n\Rightarrow n m
+     \quad\text{for disjoint supports},\\
+ U_vU_u\Rightarrow U_{vu},&
+ G_{J'',J'}G_{J',J}\Rightarrow G_{J'',J},\\
+ R_\sigma m\Rightarrow \sigma(m)R_\sigma.&
+\end{array}
+\tag{KPN.4}
+\]
+
+The last line is a typed naturality cell and is present only when the renamed
+move is defined. Zero stabilizations on different arrow names are a special
+case of the disjoint-support square.
+
+### Theorem 2 (comparison-functor descent)
+
+Assignment \(P\mapsto B_P\), \(m\mapsto\beta_m\) extends to a functor
+
+\[
+ \mathcal B:\mathsf W\longrightarrow *\mathsf{Alg}_{\mathbb C,\theta}
+\tag{KPN.5}
+\]
+
+and sends both boundary paths of every cell in (KPN.4) to the same
+\(*\)-homomorphism. It therefore descends to the generated comparison
+2-nerve \(\mathsf{Pres}^{(2)}_{\rm iso}(A,\theta)\).
+
+*Proof.* Quotient universal properties give functorial composition and
+inverses. Disjoint substitutions commute. Matrix multiplication gives the
+unitary frame cell, equality of generated ideals gives the regeneration
+cell, and transport of names gives naturality. Each is an equality of maps
+on generators, hence of quotient homomorphisms. \(\square\)
+
+Two arbitrary paths with the same endpoints are **not** identified. A loop
+may be a nontrivial automorphism of \(B_P\); the 2-nerve remembers it unless
+one of the displayed witnesses kills it. Thus connectedness, flatness, and
+path independence are three separate questions.
+
 > **Freeze evidence, not ontology.**

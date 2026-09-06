@@ -100,3 +100,69 @@ there the differential size grows while its exponential mass disappears;
 here the commutator size itself decays.
 
 > **Freeze evidence, not ontology.**
+
+## 2. Split polystable harmonic norms over the original field
+
+Let (K) be an arbitrary non-Archimedean field and (Q) a finite strongly
+connected quiver.  Suppose a metrized representation is given with a
+declared block splitting
+
+\[
+ E=E^{(1)}\oplus\cdots\oplus E^{(r)},
+\]
+
+where every (E^{(j)}) is thin ((E_i^{(j)}=K) at each vertex), all of its
+arrow maps are nonzero, and all blocks have the same stability parameter
+(\theta=0).  Work 998 constructs directly over (K) a harmonic norm
+(\|\cdot\|_j) on every block, unique up to its common scalar gauge.
+
+Choose one representative in each gauge class and put
+
+\[
+ \boxed{
+ \|(v_1,\ldots,v_r)\|=\max_j\|v_j\|_j.}
+ \tag{4}
+\]
+
+This is a non-Archimedean norm over (K), not a norm obtained after scalar
+extension.  Its reduction and associated graded respect the declared
+orthogonal block splitting:
+
+\[
+ \operatorname{Core}(E,\|\cdot\|)
+ \cong
+ \bigoplus_j\operatorname{Core}(E^{(j)},\|\cdot\|_j).
+ \tag{5}
+\]
+
+Each summand is stable at slope zero.  Equation (5) is therefore polystable,
+hence semistable, so (4) is a harmonic norm in the paper's sense.  This gives
+the following finite-rank sector theorem.
+
+**Split-polystable theorem.**  Spherical completeness is unnecessary for
+every finite direct sum of thin, strongly connected, nonzero-arrow blocks
+at (\theta=0), provided the block decomposition is defined over (K).
+
+All three Question 6.24 obligations close in this sector:
+
+1. coercive strict convexity on each factor replaces nested-ball
+   intersection;
+2. the max-orthogonal sum constructs the harmonic norm;
+3. every constituent and the sum already live over the original field.
+
+The splitting hypothesis is essential to this proof.  A nonsplit extension
+has off-diagonal arrow data, its `Core` need not decompose as in (5), and
+independent block minimizers do not solve the coupled problem.  Irreducible
+higher-rank representations and nonsplit extensions remain the next
+Question 6.24 frontier.
+
+### Forest-information interpretation
+
+The (r) rank-one minimizers are a forest of harmonic components.  Ordinary
+folding keeps only their polystable direct sum; a relative fold additionally
+retains the (r-1) relative gauge scales.  Those scales do not affect
+semistability, but they are precisely the coordinates on which future
+off-diagonal extension data can couple.  Thus the forest receipt identifies
+where the split theorem can fail rather than disguising the failure.
+
+> **Freeze evidence, not ontology.**

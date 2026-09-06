@@ -6762,3 +6762,50 @@ secondary identification. Fold, ETP, Work2, factorization, metrics,
 object-per-dimension, EML interfaces, and reflection now meet in one guarded
 route without collapsing these residuals. The full scoped statement is
 [Theory 82](theory-82.md).
+
+## Theory 83 — defect-completed correspondences and irreducible admissibility
+
+Theory 83 replaces the idea of a universal bare obstruction complex by the
+six-axis packet
+
+\[
+ \mathfrak D=(C_\bullet,\mathcal A,\rho,
+ \det C_\bullet,\partial,\Gamma).
+\tag{TC.83.1}
+\]
+
+Its linear complex, symmetry, determinant line, relative-cell shape, and
+guards admit exact comparison adapters across prescribed-marginal receivers,
+painted Fredholm problems, and secondary fold defects. Its admissibility
+coordinate does not: the same rank-three incidence map and the same zero
+cokernel class support targets with Hall slacks \(1/3\) and \(-1/3\).
+Positive cones and nonlinear analytic domains are therefore first-class
+typed decorations, not information recoverable from homology.
+
+The receiver realization has two relative ranks. Hall deficiency obstructs
+existence. After existence, the vertex-barycenter selector is relabelling-
+natural but can have kernel-valued composition curvature satisfying a
+cocycle law. Parented joint histories compose strictly, and their marginal
+fold transports the positive information residual by
+
+\[
+ R_{XZ}=R_{XY}+T_{XY}^*R_{YZ}T_{XY}.
+\tag{TC.83.2}
+\]
+
+Thus fold retains both choice curvature and metric information loss.
+
+The poly realization gains an exact guarded boundary: 215 frozen supports
+are stable by unimodular determinant representations and 47 are unstable by
+negative Rayleigh witnesses. The painted realization gains a dependency
+complex: PA-LIN, PA-NL, PA-Z2, and DET5 are derived from ten named analytic
+leaves, and only their conjunction has filler authority. Secondary curvature
+adds by fold and changes by an affine intermediate gauge while its direct
+total stays fixed. An oriented chain shadow still does not determine a
+stable realization.
+
+The global chart now has 25 additional proof-linked productions. On sealed
+holdouts they expose 70 new queries and pack 432 repeated derivations into
+44 stored routes without deleting alternatives. These are reflection
+measurements, not proofs. The full scoped statement and all retained
+boundaries are [Theory 83](theory-83.md).

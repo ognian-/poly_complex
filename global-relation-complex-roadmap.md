@@ -1575,3 +1575,69 @@ and independent reconstruction remain the only promotion route.
 $J_4/K_5$ is still downstream of an actual integral equivariant
 `PaintedPrismFiller`; neither the richer grammar nor the fixed-positive
 mod-$2$ slice substitutes for it.
+
+## 36. Feedback from defect-completed correspondences
+
+Works 1489--1520 publish Theory 83. Before the two publication nodes, the
+global relation complex has 373 nodes, 847 typed edges, 204 higher cells,
+163 residual signatures, and 412 grammar productions.
+
+The campaign establishes that the useful common object is a decorated defect
+packet rather than a universal chain shadow:
+
+\[
+ (C_\bullet,\mathcal A,\rho,\det C_\bullet,\partial,\Gamma).
+\tag{R36.1}
+\]
+
+Linear homology, symmetry, determinant character, relative-cell shape, and
+guards support cross-lineage adapters. Admissibility is provably independent:
+one three-edge incidence complex has two linearly unobstructed targets with
+opposite Hall-cone verdicts. Future charts must therefore preserve cones,
+domains, norms, and nonlinear gluing data instead of expecting a linear core
+to reconstruct them.
+
+The receiver lane supplies a reusable discovery pattern. Existence defects
+are dual-cone cells; once a section exists, its failure to compose is a
+kernel-valued curvature cell with a cocycle. The strict object is the
+parented joint history, and marginalization is a fold. Conditional variance
+then gives a positive residual-transfer law on the same history. This
+existence/choice/information ladder should be tested on presentation
+constructors, condensed descent, perfectoid comparison nerves, and analytic
+continuation charts.
+
+The marked-grove census supplies the first complete prospective theorem fork:
+all 262 frozen supports have exact positive or negative certificates. The
+next poly question is not to extrapolate the census, but to characterize the
+structural class admitting unimodular representations and to search for a
+minimal matroidal support outside it. This is a promising meeting point for
+factorization divisors, associahedral exchange, Coxeter descent, and
+homological sieves.
+
+The painted problem is now operationally sharp. Its four historical gates
+are a dependency DAG over ten leaves. A successor analytic campaign should
+construct the actual rescaled chart family and attack, in order of shared
+leverage:
+
+1. chart equivalence, fast inverse, coupling bounds, and the reduced Schur
+   gap in the three \(r/\varepsilon\) regimes;
+2. collar-compatible approximate maps, quadratic bounds, and a uniform
+   chart radius in those same coordinates;
+3. the same-operator equivariant family, signed gaps, and spin/domain
+   determinant character; and
+4. the twenty determinant transition maps on the resulting broken-solution
+   compactification.
+
+This ordering reuses each proved leaf downstream and still reviews PA-LIN,
+PA-NL, PA-Z2, and DET5 separately. SEC-DM/SEC-MF and the seven missing stable-
+framing inputs remain a parallel lane. No spectrum should be opened before a
+compact cornered framed flow-category fragment exists.
+
+Prospective reflection was materially successful: 25 admitted productions
+make 70 new target queries visible, four false selector routes are rejected,
+and seven schemas retain all alternatives while saving 388 repetitions.
+The next reflective campaign should use the new packet fields as chart
+coordinates and prioritize two genuinely new questions: presentation-level
+relative curvature and transfer of cone/domain witnesses across typed
+adapters. Search continues to emit ranked review requests; native proof and
+independent reconstruction remain the ingestion boundary.

@@ -1,6 +1,6 @@
 # Defect-completed correspondences campaign
 
-Status: active. Date: 2026-09-06. Works 1489--1520.
+Status: complete. Date: 2026-09-06. Works 1489--1520.
 
 ## Governing question
 
@@ -138,3 +138,18 @@ No historical Work is replayed.  Every Work adds new scoped mathematics or
 evidence, commits sequentially, and follows:
 
 > **Freeze evidence, not ontology.**
+
+## Final outcome
+
+All eight gates close in their declared scope. The receiver lane proves an
+exact existence/coherence hierarchy; the marked-grove lane classifies all
+436 frozen ensembles; the analytic lane reduces the painted filler to ten
+primitive leaves without fabricating it; and the common-defect test proves
+that admissibility is irreducible to the equivariant determinant core.
+
+The global atlas and guarded grammar contain the reviewed results, the
+prospective holdout gains survive adversarial testing, and an independent
+cleanroom reconstructs every finite load-bearing claim. The full statement
+is [Theory 83](theory-83.md). All analytic, geometric-secondary, stable-
+framing, unrestricted-stability, and presentation-curvature boundaries stay
+named for successor campaigns.

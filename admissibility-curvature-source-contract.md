@@ -15,6 +15,7 @@ The campaign uses six source planes.
 |---|---|---|---|
 | stable polynomials | Borcea--Brändén--Liggett, `arXiv:0707.2340` | determinantal stability and strongly-Rayleigh consequences under the stated hypotheses | stability or regularity of every marked-grove support |
 | regular matroids | Tutte's regular-matroid representation and excluded-minor theory, bibliographic boundary recorded as `MR0095878` | terminology and the classical regular-matroid boundary | a grove realization, or membership of the new prospective corpus |
+| binary weak half-plane property | Brändén--González D'León, `arXiv:0906.1071`, Theorem 1.4 | binary WHPP iff regular after binary membership has been proved natively | exclusion of \(F_7\) or \(F_7^*\) from marked groves |
 | finite transport | Ford--Fulkerson, `doi:10.4153/CJM-1956-045-5` | finite integral flow/min-cut background | the campaign's canonical section or its curvature |
 | fixed exact graphs | Fukaya--Oh, `doi:10.4310/AJM.1997.v1.n1.a5` | fixed-data Morse-tree/exact-graph polygon comparison in its native hypotheses | a uniform three-regime painted-family inverse or selected perturbations |
 | painted gluing | Mau--Woodward and Mau, `arXiv:0802.2120v4` and `arXiv:0909.3339v1` | multiplihedron strata and gluing for their regular inputs | regularity, signed-family character, or determinant transitions for this campaign's family |

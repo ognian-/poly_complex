@@ -115,4 +115,43 @@ may be a nontrivial automorphism of \(B_P\); the 2-nerve remembers it unless
 one of the displayed witnesses kills it. Thus connectedness, flatness, and
 path independence are three separate questions.
 
+## 3. Chosen comparisons have intrinsic curvature
+
+Choose one comparison path \(s_{ij}:P_i\to P_j\) for selected ordered pairs,
+with \(s_{ii}=1\) and \(s_{ji}=s_{ij}^{-1}\). On an oriented triangle define
+
+\[
+ \kappa_{ijk}=s_{jk}s_{ij}s_{ik}^{-1}
+       \in\operatorname{Aut}_*(B_{P_k}).
+\tag{KPN.6}
+\]
+
+This is not a defect in the nerve. It is the information lost by replacing
+the full path space with one chosen section. It vanishes exactly when the
+chosen direct comparison agrees with the two-step comparison on that
+triangle. A vertex re-trivialization \(t_i\in\operatorname{Aut}_*(B_{P_i})\)
+changes \(s_{ij}\) to \(t_js_{ij}t_i^{-1}\) and hence
+
+\[
+ \kappa'_{ijk}=t_k\kappa_{ijk}t_k^{-1}.
+\tag{KPN.7}
+\]
+
+Thus flatness is gauge invariant and, without flatness, the conjugacy class,
+fixed algebra, trace/spectrum in a representation, and induced action on
+positive representations are meaningful curvature observers.
+
+### Theorem 3 (section-versus-nerve separation)
+
+The full comparison functor \(\mathcal B\) is strictly compositional on
+paths, while a chosen endpoint section is generally curved by (KPN.6).
+Collapsing a triangle is legal precisely when its curvature automorphism is
+the identity or when the requested observer is invariant under it.
+
+*Proof.* Strict composition is Theorem 2. Multiplying the definition of
+\(\kappa_{ijk}\) on the right by \(s_{ik}\) gives the factorization
+\(s_{jk}s_{ij}=\kappa_{ijk}s_{ik}\). Equation (KPN.7) follows by cancellation.
+The last assertion is exactly descent through the resulting automorphism.
+\(\square\)
+
 > **Freeze evidence, not ontology.**

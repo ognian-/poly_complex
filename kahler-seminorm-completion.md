@@ -48,4 +48,40 @@ Applied to the strict presentation groupoid, Theorems 7 and 9 close the
 universal-seminorm obligation for every generated move string. They do not
 connect distinct components of the presentation nerve.
 
+## 2. Isometry descends through the null quotient and completion
+
+Let \(\overline B=B/N_B\) and let \(\widehat B\) be its metric completion.
+
+### Theorem 10 (completion descent)
+
+Every universal-seminorm isometric star-isomorphism \(\beta:B\to C\)
+induces a unique isometric star-isomorphism
+
+\[
+ \widehat\beta:\widehat B\overset\sim\longrightarrow\widehat C,
+ \qquad
+ \widehat\beta([b_n])=[\beta(b_n)],
+\tag{KSC.4}
+\]
+
+whose inverse is \(\widehat{\beta^{-1}}\). This construction preserves the
+dense algebra maps and requires no new choice.
+
+*Proof.* Theorem 9 gives \(\beta(N_B)=N_C\), so \(\beta\) induces an
+isometry \(\overline\beta:\overline B\to\overline C\). It carries Cauchy
+sequences to Cauchy sequences and equivalent sequences to equivalent
+sequences, yielding (KSC.4). Multiplication and star extend because they are
+continuous in the \(C^*\)-seminorm. Extending the inverse proves
+surjectivity and the inverse formula; density proves uniqueness. \(\square\)
+
+### Corollary 10.1
+
+Every arrow of \(\mathsf{Pres}_{\rm iso}(A,\theta)\) extends to a completion
+star-isomorphism. Thus the completion-map-and-inverse obligation of
+Conjecture 5.8 closes on this generated groupoid.
+
+The null quotient is essential. A curvature automorphism can be nontrivial
+on \(B\) yet become invisible on \(B/N_B\); completion records exactly the
+Hausdorff observer, not discarded null directions.
+
 > **Freeze evidence, not ontology.**

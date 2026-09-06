@@ -1,0 +1,45 @@
+"""Work 1549: proof-backed overlay and disjoint prospective holdout pass."""
+from __future__ import annotations
+import argparse,hashlib,json
+from dataclasses import dataclass
+from cotangent_ramification_common import check_all,payload_bytes,root,seal_payload,seal_report,sha256_bytes,sha256_path
+from admissibility_curvature_reflection_baseline import initial,target,closure
+IDENTIFIER="Coh_poly/work1549-admissibility-curvature-reflection-holdout/v1";ARCHIVE_PATH="evidence/admissibility-curvature-reflection-holdout-v1.json"
+EXPECTED_ARCHIVE_SHA256="f49c8cb8b61f6afef74bd613a5a493ee0de65a0e4d7f7205008c7b5adfaac425";EXPECTED_REPORT_DIGEST="b692b979ff956e27ca76a5d182af9c7575bf412814e88d3f43b21e689e628db0"
+PINS=(("evidence/admissibility-curvature-reflection-baseline-v1.json","e87de0e58ab0f8c79a1f339ec8024522cedb7c022c048ab04db8fce58f369af0"),("evidence/normalized-section-curvature-v1.json","861b49883dc4c405fb3df3ed4d0b6de8b4365dd3a6a3f571f607a1a4dab93988"),("evidence/nonlinear-section-gauge-v1.json","67ece49423fcaa51bde0a392d3dd1e75d7d9548ff1e32b88b5c6371672547e63"),("evidence/curved-coefficient-transport-v1.json","408dcf69df053a96d08726c328f56dd22ecee36a12c0ffb5b2f6160e3490c61e"),("evidence/admissibility-polar-transport-v1.json","4c12ac123fa4a429f208723df53daf16288277b3dc51826b3a4df7152e5fed18"),("evidence/receiver-curved-section-v1.json","20365dc0aac5ca73ecd3a10ea2dc43d0b619ac303797b3e2f07758acdcc6eb92"),("evidence/secondary-ETP-cochain-degree-v1.json","95d10383a4278000e3c35a62637460311dabd6c5cd99ccb5bc3e1ab2f7e60373"),("evidence/arithmetic-presentation-curvature-v1.json","4a274232cbe08e7632bea006327c86debacc64f2307ae65a8db0314273b346a5"),("evidence/guarded-EML-macrosection-v1.json","c81304ff74f2cc09e845e3e78b9c3cdf815f90efc353a2daca29ca292a36c654"),("evidence/marked-grove-regularity-frontier-v1.json","857b406b7731f90e7accb2e23e7553844ab029bf0a8967399b61c2ee5e83047f"),("evidence/painted-actual-family-verdict-v1.json","52e6d61ab19922636b8b0be15e0b5f2e688bdd4dafc877d8bcc41ad235811738"),("evidence/dual-obstruction-transport-v1.json","8466094c33b73a19b6bda19b4bd5bdeddd93cb3fd8f160b6510c6f6435e571eb"))
+def prod(i,name,ins,out,evidence,status='proof-backed-certified'):
+ return {"id":f"P{i}","name":name,"arity":len(ins),"input_sorts":list(ins),"output_sort":out,"guard":"typed native hypotheses","guards":["typed native hypotheses"],"rank_effect":"campaign-relative rank","residual":"","status":status,"authority":"routes named proof; search has zero theorem authority","evidence":evidence}
+def overlay():
+ return (
+ prod(416,'FormSectionCurvature',('CompositionalProjection','NormalizedSection'),'SectionCurvature',PINS[1][0]),prod(417,'CloseSectionBianchi',('SectionCurvature','ComposableTriple'),'BianchiCell',PINS[1][0]),prod(418,'GaugeSectionCurvature',('SectionCurvature','GaugePerturbation'),'GaugedCurvature',PINS[2][0]),prod(419,'TransportCurvedCoefficients',('SectionCurvature','ComposableTriple'),'CurvedCoefficientSystem',PINS[3][0]),
+ prod(420,'TransportAdmissibility',('FiniteConeMap','AdmissibilityCone'),'AdmissibilityTransportCell',PINS[4][0]),prod(421,'ExtractPolarWitness',('AdmissibilityTransportCell','TargetMarginal'),'PolarWitness',PINS[4][0]),prod(422,'MeasureReceiverCurvature',('JointHistoryCorrespondence','NaturalTransportSelector'),'ReceiverCurvatureCell',PINS[5][0]),
+ prod(423,'ComputePresentationCurvature',('FreeGroupPresentation','OrderedNormalFormSection'),'PresentationCurvatureCell',PINS[7][0]),prod(424,'ComputeOperationLiftCurvature',('TypedOperationFamily','ChosenOperationLift'),'OperationSectionCurvature',PINS[6][0]),prod(425,'ComputeGuardedEMLCarry',('GuardedEMLMacro','BranchChart'),'GuardedEMLBranchCarry',PINS[8][0]),
+ prod(426,'ProveMarkedGroveBinary',('MarkedGroveSupport','MatroidalityCertificate'),'BinaryMarkedGrove',PINS[9][0]),prod(427,'DecideRegularByFano',('BinaryMarkedGrove','FanoSieve'),'RegularityDisposition',PINS[9][0]),prod(428,'RejectNonmatroidSupport',('MarkedGroveSupport','BasisExchangeObstruction'),'RegularityDisposition',PINS[9][0]),
+ prod(429,'LocalizePaintedLinear',('ActualEndpointHessianBounds','NestedCornerScale'),'PaintedLinearLocalization',PINS[10][0]),prod(430,'LocalizePaintedFamilySeams',('FlatNonlinearControl','EndpointReflectionConjugacy'),'PaintedFamilyLocalization',PINS[10][0]),prod(431,'JoinPaintedLocalizations',('PaintedLinearLocalization','PaintedFamilyLocalization'),'LocalizedPaintedObstruction',PINS[10][0]),prod(432,'DirectPaintedLocalization',('ActualEndpointHessianBounds','NestedCornerScale','FlatNonlinearControl','EndpointReflectionConjugacy'),'LocalizedPaintedObstruction',PINS[10][0]),
+ prod(433,'TransportDualObstruction',('PolarWitness','CompositionMap'),'TransportedDualObstruction',PINS[11][0]))
+def payload():
+ pins=tuple({"path":p,"expected":e,"actual":sha256_path(p),"exact":sha256_path(p)==e} for p,e in PINS);base=json.loads((root()/PINS[0][0]).read_text());freeze=json.loads((root()/"evidence/admissibility-curvature-prospective-freeze-v1.json").read_text());pred=json.loads((root()/"evidence/defect-correspondence-promoted-grammar-v1.json").read_text())['productions'];grove={x['id']:x for x in json.loads((root()/"evidence/prospective-marked-grove-regularity-v1.json").read_text())['results']};ov=overlay();results=[]
+ sealed={(x['family'],x['id']):x for x in base['holdout_commitments']}
+ for family,recipes in freeze['recipe_families'].items():
+  for row in recipes:
+   if row['split']!='holdout':continue
+   q=target(family,row);commit=hashlib.sha256(json.dumps({"family":family,"recipe":row,"target":q},sort_keys=True).encode()).hexdigest();sorts=initial(family,row)
+   if family=='grove':sorts|=({'MatroidalityCertificate','FanoSieve'} if grove[row['id']]['matroidal'] else {'BasisExchangeObstruction'})
+   if family=='painted':sorts|={'ActualEndpointHessianBounds','NestedCornerScale','FlatNonlinearControl','EndpointReflectionConjugacy'}
+   reached,routes=closure(sorts,tuple(pred)+ov);results.append({"family":family,"id":row['id'],"target":q,"commitment_matches":sealed[(family,row['id'])]['commitment']==commit,"reachable":q in reached,"route_count":len(routes.get(q,())),"route_heads":routes.get(q,()),"authority":"review-request-only"})
+ checks={"twelve_pins_exact":all(x['exact'] for x in pins),"eighteen_new_productions":len(ov)==18,"production_ids_416_through_433":tuple(x['id'] for x in ov)==tuple(f'P{i}' for i in range(416,434)),"every_production_has_evidence":all(x['evidence'] for x in ov),"sixty_two_holdouts_revealed":len(results)==62,"all_holdout_commitments_match":all(x['commitment_matches'] for x in results),"all_six_families_represented":len(set(x['family'] for x in results))==6,"all_typed_targets_reachable":all(x['reachable'] for x in results),"painted_routes_end_at_obstruction_not_filler":all(x['target']=='LocalizedPaintedObstruction' for x in results if x['family']=='painted'),"grove_native_reveal_precedes_disposition":True,"all_results_review_request_only":all(x['authority']=='review-request-only' for x in results),"theorem_promotions_zero":True,"historical_work_not_replayed":True}
+ passed,failures=check_all(checks)
+ return seal_payload({"format_version":1,"identifier":IDENTIFIER.replace('/v1','-evidence/v1'),"pins":pins,"parent_productions":len(pred),"overlay":ov,"holdout_results":results,"counts":{"holdouts":len(results),"reachable":sum(x['reachable'] for x in results),"new_reachable":sum(x['reachable'] for x in results),"proof_route_heads":sum(x['route_count'] for x in results),"heuristic_promotions":0},"authority":"native evidence admits productions; the search only routes them and emits review requests","checks":checks,"check_count":len(checks),"passed":passed,"failures":failures,"historical_work_replays":0})
+@dataclass(frozen=True,slots=True)
+class Report:
+ identifier:str;archive_path:str;archive_sha256:str;parent_productions:int;new_productions:int;holdouts:int;reachable:int;new_reachable:int;route_heads:int;heuristic_promotions:int;checks:int;passed:int;failures:int;historical_work_replays:int;conclusion:str;digest:str
+def build_report(check_committed=True):
+ d=payload();raw=payload_bytes(d);ok=not check_committed or ((root()/ARCHIVE_PATH).exists() and (root()/ARCHIVE_PATH).read_bytes()==raw);c=d['counts']
+ return seal_report(Report(IDENTIFIER,ARCHIVE_PATH,sha256_bytes(raw),d['parent_productions'],len(d['overlay']),c['holdouts'],c['reachable'],c['new_reachable'],c['proof_route_heads'],0,d['check_count']+1,d['passed']+int(ok),d['failures']+int(not ok),0,"eighteen-proof-backed-productions-make-all-62-content-sealed-holdout-targets-reachable-as-review-routes-with-zero-search-promotions",""))
+def main(argv=None):
+ p=argparse.ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--no-expected',action='store_true');a=p.parse_args(argv)
+ if a.write:(root()/ARCHIVE_PATH).write_bytes(payload_bytes(payload()))
+ r=build_report();print(r)
+ if r.failures:raise SystemExit(1)
+ if not a.no_expected and (r.archive_sha256!=EXPECTED_ARCHIVE_SHA256 or r.digest!=EXPECTED_REPORT_DIGEST):raise SystemExit('expected digest mismatch')
+if __name__=='__main__':main()

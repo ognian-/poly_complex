@@ -149,4 +149,41 @@ the filtration and harmonic-norm statements. \(\square\)
 This proof uses neither spherical completeness nor Horn feasibility. Those
 belong to different source interfaces.
 
+## 4. Finite-rank split-apartment theorem and verdict
+
+For \(E=\bigoplus_{j=1}^nKe_j\), let
+\(\mathcal H_n^{\rm split}\) consist of the source paths obtained by the
+coordinate construction (KHP.2), and let \(\mathcal E_n^{\rm split}\)
+consist of pairs of endpoint norms diagonal in this splitting. Retain the
+simultaneous monomial-frame action, in particular the Weyl group \(S_n\).
+
+### Theorem 20 (finite-rank split Conjecture 7.10)
+
+For every finite \(n\), the source endpoint map induces an equivalence
+
+\[
+ [\mathcal H_n^{\rm split}/S_n]
+ \simeq
+ [\mathcal E_n^{\rm split}/S_n].
+\tag{KHP.10}
+\]
+
+It satisfies all seven Work 901 obligations: the harmonic path is
+well-defined; asymptotic filtrations exist and are ascending-phase; endpoint
+subquotient norms are harmonic; the coordinate formula proves surjectivity
+and injectivity; and (KHP.8)--(KHP.9) give area and completeness control.
+
+*Proof.* Take the finite product of the scalar bijection and its inverse.
+Every support edge has the same semistable phase, with coincident edges
+replaced by their semistable direct-sum label. Finite products preserve the
+tail estimate and completeness. The construction is \(S_n\)-equivariant,
+so the action-groupoid argument of Theorem 18 applies. \(\square\)
+
+This is a genuine all-ranks sector, not the global conjecture. It retains a
+declared splitting/apartment. The next unresolved source geometry begins
+when labels of different phases interact or a path branches: already the
+\(A_2\), \(E=B^2\) example can form a central polygon whose area records a
+cross-ratio. Neither an apartment-change independence theorem nor that
+interacting reconstruction is proved here.
+
 > **Freeze evidence, not ontology.**

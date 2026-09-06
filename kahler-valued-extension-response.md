@@ -69,3 +69,59 @@ survives and records a possibly nonsplit extension. Thus `Core` has a sharp
 visibility wall while harmonicity persists on both sides.
 
 > **Freeze evidence, not ontology.**
+
+## 2. Finite extension towers form a polyhedral scaling chamber
+
+Let
+
+\[
+ 0=E_0\subset E_1\subset\cdots\subset E_r=E
+\tag{VER.6}
+\]
+
+be a finite filtration by subrepresentations. Suppose every
+\(F_i=E_i/E_{i-1}\) has a harmonic diagonalizable norm and all `Core(F_i)`
+are semistable of one phase. Choose vector-space splittings. Arrow matrices
+are block upper triangular, with blocks \(N_{ij}\colon F_j\to F_i\) for
+\(i<j\).
+
+Choose \(s_r=1\) and recursively
+
+\[
+ s_i=\min\left(1,
+       \min_{j>i,\,N_{ij}\ne0}\frac{s_j}{\|N_{ij}\|}\right).
+\tag{VER.7}
+\]
+
+For the norm \(\|v\|=\max_i s_i\|v_i\|_i\), every off-diagonal operator
+has norm at most one. Its Core retains the filtration and has the semistable
+cores of the \(F_i\) as successive quotients. Repeated extension closure
+makes the full Core semistable.
+
+### Theorem 3 (finite filtered harmonic extension)
+
+Every finite iterated extension of already harmonic same-phase factors has a
+harmonic diagonalizable norm over the original field. This includes every
+finite iterated extension of the thin strongly connected blocks covered by
+Work 998, and strictly contains the split sums of Work 1577.
+
+The full set of permissible logarithmic scales is the polyhedron
+
+\[
+ \mathscr S_N=
+ \{(u_i):u_i-u_j+\log\|N_{ij}\|\leq0\text{ for every }i<j\}.
+\tag{VER.8}
+\]
+
+After quotienting the common scaling line, this chamber is nonempty and
+contractible. Its open faces kill the corresponding off-diagonal initial
+forms; an equality wall retains them in Core. Thus the valued response is
+piecewise constant on faces, not a derivative. The face-labelled extension
+quiver is the reconstructive residual of the fold to the underlying
+semistable object.
+
+This theorem remains conditional on harmonic norms for the factors and on a
+finite same-phase filtration. It does not prove Question 6.24 for arbitrary
+polystable representations by itself.
+
+> **Freeze evidence, not ontology.**

@@ -222,3 +222,22 @@ def vertex_barycenter(m, n, edges, left_marginal, right_marginal):
     vertices = transport_vertices(m, n, edges, left_marginal, right_marginal)
     if not vertices: raise ValueError("transportation polytope is empty")
     return tuple(sum((vertex[j] for vertex in vertices), Q(0)) / len(vertices) for j in range(len(tuple(edges)))), vertices
+
+
+def compose_transport(m, n, p, edges_xy, weights_xy, edges_yz, weights_yz, shared_marginal):
+    """Glue two joint transports along a strictly positive shared marginal."""
+    shared = tuple(map(Q, shared_marginal))
+    if len(shared) != n or any(value <= 0 for value in shared):
+        raise ValueError("composition requires a strictly positive shared marginal")
+    left = {(i, j): Q(value) for (i, j), value in zip(edges_xy, weights_xy)}
+    right = {(j, k): Q(value) for (j, k), value in zip(edges_yz, weights_yz)}
+    joint = {}
+    for i in range(m):
+        for j in range(n):
+            for k in range(p):
+                value = left.get((i, j), Q(0)) * right.get((j, k), Q(0)) / shared[j]
+                if value: joint[(i, j, k)] = value
+    composite_edges = tuple((i, k) for i in range(m) for k in range(p)
+                            if sum((joint.get((i, j, k), Q(0)) for j in range(n)), Q(0)))
+    composite_weights = tuple(sum((joint.get((i, j, k), Q(0)) for j in range(n)), Q(0)) for i, k in composite_edges)
+    return joint, composite_edges, composite_weights

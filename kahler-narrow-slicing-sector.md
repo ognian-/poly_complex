@@ -79,6 +79,81 @@ decoration.
 
 > **Freeze evidence, not ontology.**
 
+## 3. The \(A_2\) extension is formal-easy and geometric-hard
+
+The first nonsplit test already separates the two jobs.  Let
+\(\mathcal A=\operatorname{Rep}_k(1\to2)\), with simples \(S_1,S_2\) and
+the indecomposable representation \(M=(k\xrightarrow{1}k)\).  There is a
+nonsplit exact sequence
+
+\[
+ 0\longrightarrow S_2\longrightarrow M\longrightarrow S_1
+ \longrightarrow0.
+ \tag{3}
+\]
+
+Choose
+
+\[
+ Z(S_1)=-1+i,\qquad Z(S_2)=1+i.
+\]
+
+Their phases are \(3/4\) and \(1/4\), while
+\[
+ Z(M)=2i,\qquad\phi(M)=1/2.
+\]
+
+The only nonzero proper subobject of \(M\) is \(S_2\), whose phase is smaller,
+so \(M\) is stable.  The three stable indecomposables have ordered phases
+
+\[
+ \phi(S_1)>\phi(M)>\phi(S_2).
+\]
+
+Their only nonidentity degree-zero morphisms point upward in phase,
+\(S_2\to M\to S_1\), and the extension class is
+\(\operatorname{Ext}^1(S_1,S_2)=k\), equivalently a morphism
+\(S_1\to S_2[1]\) which also points upward.  This directly proves the
+slicing Hom-vanishing rule.  Every representation is a direct sum of the
+three indecomposables, so ordering those stable summands gives HN
+filtrations; heredity extends the construction to the bounded derived
+category.  Moreover,
+
+\[
+ |Z(aS_1+bS_2+cM)|
+ \geq \operatorname{Im}Z(aS_1+bS_2+cM)
+ =a+b+2c,
+\]
+
+which is the \(\ell^1\) class norm.  Hence the support constant is one.
+Thus nonsplit extensions do not obstruct any formal Bridgeland axiom.
+
+They do expose the first genuinely geometric obligation.  The atomic
+presentation (3) displays support phases \(1/4\) and \(3/4\), of amplitude
+\(1/2\); it is not itself a narrow representative of the stable phase
+\(1/2\) object.  Conjecture 3.4 predicts other metrized representatives of
+\(M\) whose Lagrangian support recombines into arbitrarily small phase
+windows about \(1/2\).  The extension class must therefore be carried by a
+geometric surgery or sheet-recombination, rather than erased.
+
+This is a precise positive-dimensional target:
+
+\[
+ \boxed{
+ \text{realize the }A_2\text{ extension by narrow-support surgery and
+ preserve its class as a relative-fold 2-cell}.}
+ \tag{4}
+\]
+
+The central-charge triangle in (3) is simultaneously a factorization cell;
+its two parenthesizations form the first associahedral coherence.  ETP can
+transport the three object types and their extension operation, while an EML
+encoding can evaluate local chart functions only after domain and branch
+guards are attached.  These are earned adapters around (4), not substitutes
+for the missing geometric construction.
+
+> **Freeze evidence, not ontology.**
+
 ## 2. Source realization on a zero-dimensional affine base
 
 The formal theorem has an exact source-facing realization.  Take the compact

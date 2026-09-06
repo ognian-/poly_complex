@@ -105,4 +105,48 @@ This is the higher-rank analogue of Work 903's “forgotten center” defect:
 the stacky coordinate repairs quotient symmetry, while the relative
 coordinate repairs geometric collision loss.
 
+## 3. Area, harmonic subquotients, and global existence
+
+The source area hypotheses are explicit for (KHP.1). A vertical strip has
+
+\[
+ \operatorname{Area}_\omega([x_1,x_2]\times\mathbb R)
+ =\pi\left|\operatorname{arsinh}(x_2)
+              -\operatorname{arsinh}(x_1)\right|<\infty,
+\tag{KHP.8}
+\]
+
+while a conical sector of angular width \(\Delta\vartheta>0\) has truncated
+area \(\frac{\Delta\vartheta}{2}\log(1+R^2)+O(1)\), hence infinite area as
+\(R\to\infty\).
+
+For every fixed \(x\),
+
+\[
+ |\lambda(x,t)|\leq\frac{|x|}{1+t^2}.
+\tag{KHP.9}
+\]
+
+Thus both tails of (KHP.2) converge absolutely; the path is defined for all
+\(t\), lies in the complete apartment \(\mathbb R^2\), and extends to finite
+endpoint norms at \(t=\pm\infty\).
+
+### Theorem 19 (all analytic guards in the split rank-two sector)
+
+The paths of Theorem 17 satisfy Definition 7.8, have finite-topology support,
+produce the source asymptotic filtrations and norms, and have no finite-time
+or endpoint escape. The filtrations have one phase step because every
+residue-field summand has central charge on the ray \(i\mathbb R_{>0}\); they
+are ascending-phase. Their sole subquotient has semistable associated graded,
+so each endpoint norm is harmonic by Definition 7.3. At a collision the edge
+label is the semistable object \(\mathbf k^2\), and the same conclusions hold.
+
+*Proof.* Straight semistable support gives source harmonicity. Equations
+(KHP.8)--(KHP.9) prove the area and limit assertions. In a one-vertex
+no-arrow category all objects have the same phase and are semistable, proving
+the filtration and harmonic-norm statements. \(\square\)
+
+This proof uses neither spherical completeness nor Horn feasibility. Those
+belong to different source interfaces.
+
 > **Freeze evidence, not ontology.**

@@ -1520,3 +1520,58 @@ fill authority. It may propose local perturbations, orientation observers,
 and panel probes, but the analytic campaign must still close by native or
 exact source-backed proof and independent review. The present grammar
 correctly makes `PaintedPrismFiller` a prerequisite for $J_4/K_5$.
+
+## 35. Feedback from the equivariant painted-prism closure campaign
+
+Works 1457--1488 publish Theory 82. After promotion the global relation
+complex has 343 nodes, 775 typed edges, 195 higher cells, 151 residual
+signatures, and 387 grammar productions.
+
+The campaign closes the algebraic symmetry problem much more strongly than a
+single invariant gauge would have. The zero-cubic panel is two copies of
+$H^\vee$, the gauge kernel is every bilinear law on $H$, and all equivariant
+sections form the saturated affine lattice
+$S_0+\operatorname{Mat}_2(\mathbb Z)$. The sparse symmetry defect is a
+coboundary. Consequently ETP operation space, factorization of the
+Hochschild sequence, and representation transport are now three readings of
+one exact comparison fibre.
+
+The analytic lane provides two reusable mechanisms. First, the rhombus
+unfolding proves that base-metric collapse can coexist with positive
+higher-cell area and intact incidence: relative fold data is strictly richer
+than the collapsed shadow. Second, fixed Fredholm index $-1$ becomes a
+relation, a coefficient, or a generically empty corner after adding relative
+$J_3$ ranks $2,1,0$. This is the strongest object-per-dimension theorem so
+far.
+
+The first analytic painted fill now exists at fixed positive scale over
+$\mathbb F_2$. It is deliberately unnamed. Fixed norms are proved wrong for
+the adiabatic problem, while rescaled norms make the scalar slow block
+uniform. Orientation reduces to five determinant squares and one anchor.
+The prism is therefore no longer one undifferentiated horn: it has two filled
+Morse--Floer layers and four exact primary gates.
+
+The next campaign should attack those four gates as a coupled analytic
+square while reviewing each independently.
+
+1. Prove PA-LIN by a three-regime short/balanced/long-edge contradiction and
+   tree-spliced parametrix in the $\varepsilon$-rescaled metric.
+2. Prove PA-NL in the same charts and extract one quantitative scale from the
+   existing Newton gate.
+3. Analyze PA-Z2 on the signed fixed blocks rather than by averaging, and
+   compute the missing spin/domain character.
+4. Construct the five determinant-gluing squares of DET5. Only then lift the
+   fixed-positive relation integrally and compare its torsor coordinate with
+   $S_0+\operatorname{Mat}_2(\mathbb Z)$.
+
+SEC-DM and SEC-MF should run as a parallel secondary lane because their
+additive transfer law can expose incompatibility before the primary prism is
+closed. Joint $(r,\varepsilon)$ control is the preferred local laboratory for
+PA-LIN. Reflective search should prioritize Banach metric, symmetry isotropy,
+determinant vertex, coefficient ring, and parameter-scope observers. It must
+retain no-go witnesses and all alternative proof paths, while native analysis
+and independent reconstruction remain the only promotion route.
+
+$J_4/K_5$ is still downstream of an actual integral equivariant
+`PaintedPrismFiller`; neither the richer grammar nor the fixed-positive
+mod-$2$ slice substitutes for it.

@@ -6725,3 +6725,40 @@ template without a new functional identity.
 The exact-graph side remains a five-step painted analytic horn. Finite
 incidence, algebraic strictification, and search cannot fill it. The full
 scoped statement is [Theory 81](theory-81.md).
+
+## Theory 82 — equivariant painted strictification and relative Fredholm rank
+
+Theory 82 upgrades the arity-three comparison sequence to an integral
+$GL_2(\mathbb Z)$ object. Its zero-cubic panel is
+$H^\vee\oplus H^\vee$, while its $F_2$ kernel is exactly
+$\operatorname{Hom}(H\otimes H,H)$. Thus ETP bilinear operations are not an
+analogy here: they are the gauge transformations of the higher comparison.
+An intrinsic equivariant section exists, and all such sections form
+
+$$S_0+\operatorname{Mat}_{2\times2}(\mathbb Z).$$
+
+The two panel copies also match the two Cartan-contraction modules. This is
+an integral representation adapter, not yet a geometric identification of
+secondary counts.
+
+On the analytic side, an explicit exact-graph rhombus shows that a collapsed
+base edge can retain positive polygon area and four incidences. The fixed
+operator index $-1$ acquires relative $J_3$ ranks $2,1,0$, producing
+interior/facet/vertex dimensions $1,0,-1$. Object-per-dimension therefore
+becomes a mechanism for analytic relations rather than only an address
+system.
+
+Positive-scale ordinary and translation regularity and exact compactness are
+proved. Fixed Sobolev norms cannot be uniform as $\varepsilon\to0$; the
+correct scalar rescaling has bound $216/7$. Determinant coherence reduces to
+five vertex squares and one anchor. At each fixed positive ordinary datum,
+the painted six-facet relation is analytically filled over $\mathbb F_2$ by
+an unnamed geometric point.
+
+The comparison prism now has eight filled edges, three filled faces, and two
+filled Morse--Floer authority layers. PA-LIN, PA-NL, PA-Z2, and DET5 block the
+integral adiabatic equivariant filler; SEC-DM and SEC-MF block geometric
+secondary identification. Fold, ETP, Work2, factorization, metrics,
+object-per-dimension, EML interfaces, and reflection now meet in one guarded
+route without collapsing these residuals. The full scoped statement is
+[Theory 82](theory-82.md).

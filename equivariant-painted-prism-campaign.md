@@ -1,6 +1,6 @@
 # Equivariant painted-prism and adiabatic closure campaign
 
-Status: active. Date: 2026-09-06. Planned Works 1457--1488.
+Status: complete. Date: 2026-09-06. Works 1457--1488.
 
 ## Governing question
 

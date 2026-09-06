@@ -60,6 +60,49 @@ so (ODR.1) is explicitly a fixed-metric theorem.
 
 > **Freeze evidence, not ontology.**
 
+## 3. Strict source-flow decay is open away from its zero set
+
+The preceding Hessian calculation is not needed to obtain the first genuine
+finite-coupling enlargement of Work 1576. In any fixed finite dimension, let
+\(\mathcal G_y\) be the space of representation matrices and positive
+Hermitian metrics for which the central parameter has
+\(\operatorname{Im}z\geq y>0\). The curvature has the form
+\(\Omega=zI+C_h(T)\) with \(C_h(T)\) self-adjoint. Its spectrum stays at
+least \(y\) from zero and from the logarithm branch boundary. Smooth
+functional calculus therefore makes
+
+\[
+ (T,h)\longmapsto -h\arg\Omega_h(T)
+\]
+
+and the derivative \(D_{T,h}\) of source mass along this exact source vector
+field continuous on \(\mathcal G_y\).
+
+### Theorem 1 (strict-sign neighborhood)
+
+If \(D_{T_0,h_0}=-\eta<0\), there is an open neighborhood \(U\) of
+\((T_0,h_0)\) on which \(D_{T,h}< -\eta/2\). In particular every positive
+Jordan-loop point from Work 1576 has a full-matrix neighborhood, not merely
+a neighborhood inside the diagonal-metric ansatz, on which source mass
+initially decreases.
+
+The same applies to
+
+\[
+ T_0=rE_{12}\oplus(d)\in M_3(\mathbb C):
+\]
+
+its Jordan summand contributes the strict negative derivative and the
+normal scalar summand contributes zero. Hence a full open set of genuinely
+coupled nonnormal \(3\times3\) representations has strict initial decay.
+
+This is an open-neighborhood theorem at each guarded point, not a uniform
+radius as \(\beta\to0\), \(y\to0\), or the branch boundary is approached.
+It proves initial sign only; forward invariance of the neighborhood and
+long-time convergence remain open.
+
+> **Freeze evidence, not ontology.**
+
 ## 2. Source mass sees a positive transverse Hessian
 
 Let \(T_0\) be normal at the fixed metric, so \(C(T_0)=0\), and let

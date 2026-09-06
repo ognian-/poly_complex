@@ -69,4 +69,40 @@ This is higher rank: collisions, permutations, multiplicities, and changing
 apartments do not exist in the scalar case. They are retained for the next
 steps rather than assumed harmless.
 
+## 2. Weyl quotient, collisions, and retained stabilizers
+
+The transposition \(\tau\in S_2\) exchanges the two line parameters and the
+two diagonal endpoint coordinates. The endpoint map \(F\) is equivariant:
+
+\[
+ F(\tau p)=\tau F(p).
+\tag{KHP.6}
+\]
+
+### Theorem 18 (stacky rank-two descent)
+
+The framed bijection descends to a bijection of simultaneous \(S_2\)-orbit
+sets and, more precisely, to an equivalence of action groupoids. It remains
+valid on the collision stratum. When the two full line parameters agree,
+the path and its endpoints both carry the same \(S_2\) stabilizer.
+
+*Proof.* An equivariant bijection with equivariant inverse induces an
+equivalence of action groupoids and hence a bijection on components. Fixed
+points and their stabilizer arrows map identically. \(\square\)
+
+The distinction between full line parameter and visible support matters. If
+\(x_1=x_2\), the support collapses to one vertical line labeled with
+multiplicity two, but the centers \(C_1,C_2\) still affect the norm curve and
+endpoints. Forgetting them creates genuine reconstruction ambiguity. The
+relative fold therefore retains
+
+\[
+ (\text{support with multiplicity},\ \text{center multiset},\ S_2\text{-isotropy}).
+\tag{KHP.7}
+\]
+
+This is the higher-rank analogue of Work 903's “forgotten center” defect:
+the stacky coordinate repairs quotient symmetry, while the relative
+coordinate repairs geometric collision loss.
+
 > **Freeze evidence, not ontology.**

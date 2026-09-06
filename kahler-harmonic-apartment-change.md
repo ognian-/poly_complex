@@ -59,6 +59,42 @@ deduced by calling the path a building geodesic.
 
 > **Freeze evidence, not ontology.**
 
+## 4. Apartment choices form a stacky Čech nerve
+
+Fix an endpoint pair and let \(\mathcal A_i\) be common apartments containing
+it. The intrinsic path makes every apartment presentation map to the same
+unframed norm path. Chosen framed comparisons
+\(s_{ij}\colon\mathcal A_i\to\mathcal A_j\) need not compose strictly when
+the endpoint pair has isotropy. Their triangle curvature is
+
+\[
+ \kappa_{ijk}=s_{jk}s_{ij}s_{ik}^{-1}
+ \in\operatorname{Aut}(\|\cdot\|_-,\|\cdot\|_+).
+\tag{HAC.11}
+\]
+
+It fixes the intrinsic path but can act nontrivially on a chosen frame. On
+four apartments it obeys
+
+\[
+ \operatorname{Ad}_{s_{k\ell}}(\kappa_{ijk})\kappa_{ik\ell}
+ =\kappa_{jk\ell}\kappa_{ij\ell}.
+\tag{HAC.12}
+\]
+
+Thus the unframed apartment comparison is flat, while the framed comparison
+nerve retains stabilizer-valued curvature and a Bianchi 3-cell. On a regular
+endpoint pair the stabilizer may reduce to a torus or monomial gauge; on a
+full collision it contains the entire Weyl permutation group.
+
+This is an actual apartment-change 2-cell. It resolves ambiguity caused by
+choosing different common apartments without turning isotropy into equality.
+It says nothing yet about a harmonic path whose support branches between
+different phases; that geometry is not an overlap of descriptions of the
+same mean path.
+
+> **Freeze evidence, not ontology.**
+
 ## 3. A choice-free harmonic section exists in every finite rank
 
 Let \(E\) be finite-dimensional over \(K\), and let

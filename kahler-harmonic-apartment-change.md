@@ -59,6 +59,51 @@ deduced by calling the path a building geodesic.
 
 > **Freeze evidence, not ontology.**
 
+## 3. A choice-free harmonic section exists in every finite rank
+
+Let \(E\) be finite-dimensional over \(K\), and let
+\((\|\cdot\|_-,\|\cdot\|_+)\) be an ordered pair of diagonalizable norms.
+Any two such norms lie in a common apartment. Choose a common orthogonal
+basis, apply (HAC.6), and denote the resulting path by
+
+\[
+ \mathsf H_t(\|\cdot\|_-,\|\cdot\|_+).
+\tag{HAC.9}
+\]
+
+Theorem 7 makes (HAC.9) independent of the chosen apartment. It is natural
+under every linear isomorphism \(g\):
+
+\[
+ g_*\mathsf H_t(n_-,n_+)
+ =\mathsf H_t(g_*n_-,g_*n_+).
+\tag{HAC.10}
+\]
+
+All source guards proved in the fixed-apartment sector—harmonic straight
+support, ascending-phase endpoint filtrations, harmonic subquotient norms,
+finite strip area, and complete finite endpoints—are invariant under this
+change.
+
+### Theorem 8 (apartment-independent finite-rank section)
+
+For the source one-vertex, no-arrow model in every finite rank, (HAC.9) is a
+canonical isometry-equivariant right inverse to the endpoint map on all
+ordered pairs of diagonalizable norms. It restricts in every apartment to
+the Work 1575 bijection.
+
+The automorphism group of an endpoint pair fixes its entire path, so the
+construction lifts from orbit sets to action groupoids with identical
+stabilizers. Pairwise apartment choice therefore contributes a flat
+comparison 2-cell, not new curvature.
+
+The theorem does not say that an arbitrary harmonic path with branching or
+different-phase labels equals this mean path. Hence it gives a choice-free
+section and uniqueness inside the mean-generated sector, not global
+Conjecture 7.10.
+
+> **Freeze evidence, not ontology.**
+
 ## 2. Common diagonalizations give the same intermediate norm
 
 Let two diagonalizable non-Archimedean norms \(\|\cdot\|_-\) and

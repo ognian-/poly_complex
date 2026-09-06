@@ -173,3 +173,52 @@ def marginal_sums(m, n, edges, weights):
     left = tuple(sum((Q(value) for (i, _), value in zip(edges, weights) if i == row), Q(0)) for row in range(m))
     right = tuple(sum((Q(value) for (_, j), value in zip(edges, weights) if j == column), Q(0)) for column in range(n))
     return left, right
+
+
+def independent_row_indices(matrix):
+    chosen = []; current = []
+    for index, row in enumerate(matrix):
+        trial = current + [row]
+        if rank_q(trial) > len(current):
+            chosen.append(index); current = trial
+    return tuple(chosen)
+
+
+def solve_square(matrix, vector):
+    size = len(matrix)
+    if size == 0: return ()
+    work = [[Q(value) for value in row] + [Q(vector[i])] for i, row in enumerate(matrix)]
+    for column in range(size):
+        pivot = next((row for row in range(column, size) if work[row][column]), None)
+        if pivot is None: raise ValueError("singular square system")
+        work[column], work[pivot] = work[pivot], work[column]
+        scale = work[column][column]; work[column] = [value / scale for value in work[column]]
+        for row in range(size):
+            if row == column or not work[row][column]: continue
+            scale = work[row][column]
+            work[row] = [left - scale * right for left, right in zip(work[row], work[column])]
+    return tuple(row[-1] for row in work)
+
+
+def transport_vertices(m, n, edges, left_marginal, right_marginal):
+    """Enumerate distinct rational vertices by basic feasible solutions."""
+    edges = tuple(edges); matrix = incidence_matrix(m, n, edges); target = tuple(map(Q, left_marginal)) + tuple(map(Q, right_marginal))
+    rank = rank_q(matrix); row_indices = independent_row_indices(matrix)
+    if len(row_indices) != rank: raise AssertionError("independent row extraction failed")
+    reduced_target = tuple(target[i] for i in row_indices); vertices = set()
+    for basis in combinations(range(len(edges)), rank):
+        square = tuple(tuple(matrix[i][j] for j in basis) for i in row_indices)
+        if rank_q(square) != rank: continue
+        basic = solve_square(square, reduced_target)
+        if any(value < 0 for value in basic): continue
+        vector = [Q(0)] * len(edges)
+        for column, value in zip(basis, basic): vector[column] = value
+        if all(sum(matrix[i][j] * vector[j] for j in range(len(edges))) == target[i] for i in range(m + n)):
+            vertices.add(tuple(vector))
+    return tuple(sorted(vertices))
+
+
+def vertex_barycenter(m, n, edges, left_marginal, right_marginal):
+    vertices = transport_vertices(m, n, edges, left_marginal, right_marginal)
+    if not vertices: raise ValueError("transportation polytope is empty")
+    return tuple(sum((vertex[j] for vertex in vertices), Q(0)) / len(vertices) for j in range(len(tuple(edges)))), vertices

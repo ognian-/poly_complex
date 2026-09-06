@@ -122,3 +122,54 @@ def hall_slacks(m, n, edges, left_marginal, right_marginal):
 def first_hall_obstruction(m, n, edges, left_marginal, right_marginal):
     bad = [row for row in hall_slacks(m, n, edges, left_marginal, right_marginal) if row[2] < 0]
     return min(bad, key=lambda row: (len(row[0]), row[0])) if bad else None
+
+
+def exact_transport(m, n, edges, left_marginal, right_marginal):
+    """Deterministic rational max flow and the induced edge transport."""
+    edges = tuple(edges); left_marginal = tuple(map(Q, left_marginal)); right_marginal = tuple(map(Q, right_marginal))
+    if sum(left_marginal, Q(0)) != sum(right_marginal, Q(0)):
+        return {"feasible": False, "value": Q(0), "edge_weights": (), "cut": "unequal-total-mass"}
+    total = sum(left_marginal, Q(0)); source = 0
+    xnodes = tuple(1 + i for i in range(m)); ynodes = tuple(1 + m + j for j in range(n)); sink = 1 + m + n
+    capacity = {}
+    def add(u, v, value):
+        capacity[(u, v)] = capacity.get((u, v), Q(0)) + Q(value)
+        capacity.setdefault((v, u), Q(0))
+    for i, value in enumerate(left_marginal): add(source, xnodes[i], value)
+    for i, j in edges: add(xnodes[i], ynodes[j], total)
+    for j, value in enumerate(right_marginal): add(ynodes[j], sink, value)
+    flow = {arc: Q(0) for arc in capacity}
+    nodes = tuple(range(sink + 1))
+    while True:
+        parent = {source: None}; queue = [source]
+        while queue and sink not in parent:
+            u = queue.pop(0)
+            for v in nodes:
+                if v not in parent and capacity.get((u, v), Q(0)) - flow.get((u, v), Q(0)) > 0:
+                    parent[v] = u; queue.append(v)
+        if sink not in parent: break
+        path = []; v = sink
+        while v != source:
+            u = parent[v]; path.append((u, v)); v = u
+        delta = min(capacity[arc] - flow[arc] for arc in path)
+        for u, v in path:
+            flow[(u, v)] += delta; flow[(v, u)] -= delta
+    value = sum(flow[(source, x)] for x in xnodes)
+    weights = tuple(flow[(xnodes[i], ynodes[j])] for i, j in edges)
+    reachable = {source}; queue = [source]
+    while queue:
+        u = queue.pop(0)
+        for v in nodes:
+            if v not in reachable and capacity.get((u, v), Q(0)) - flow.get((u, v), Q(0)) > 0:
+                reachable.add(v); queue.append(v)
+    return {
+        "feasible": value == total, "value": value,
+        "edge_weights": weights if value == total else (),
+        "cut": tuple(sorted(reachable)) if value != total else (),
+    }
+
+
+def marginal_sums(m, n, edges, weights):
+    left = tuple(sum((Q(value) for (i, _), value in zip(edges, weights) if i == row), Q(0)) for row in range(m))
+    right = tuple(sum((Q(value) for (_, j), value in zip(edges, weights) if j == column), Q(0)) for column in range(n))
+    return left, right

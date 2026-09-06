@@ -6860,3 +6860,38 @@ higher cells, and 177 residuals; its grammar has 433 proof-backed
 productions. All 74 discovered routes are retained in nine charts, and four
 new cross-lineage relations remain review-only. The full statement is
 [Theory 84](theory-84.md).
+
+## Theory 85 — Kähler comparison nerves and narrow extensions
+
+Theory 85 installs a source-facing comparison nerve over quiver
+presentations. Presentations, comparison paths, curvature faces, and Bianchi
+coherence occupy ranks zero through three. Positive representation fibres,
+universal seminorms, and \(C^*\)/pro-\(C^*\) completion are separate typed
+observers. A guard-preserving star-isomorphism transports them exactly; a
+completion fold retains any curvature killed by the seminorm-null ideal.
+
+This proves Conjecture 5.8 on a five-generator source-native presentation
+groupoid, including rectangular Parseval rank skips. General injective linear
+frames require a metric decoration. The global seam is nonlinear path-
+generator transport and its state-dependent moment residual.
+
+Harmonic paths on every fixed finite split apartment form an
+\(S_n\)-action-groupoid equivalence with endpoint norms. Collision isotropy,
+finite strip area, and complete paths survive the fold. Apartment change and
+branching remain open higher cells.
+
+Two other source problems meet at off-diagonal extension data. The source
+mass strictly decreases on a noncommutative Jordan loop, while finite
+split-polystable non-Archimedean sums admit harmonic norms over the original
+field without spherical completeness. A response jet transverse to the
+split locus is their common open port.
+
+The arbitrary-narrow slicing conjecture is a theorem on the one-point source
+model. All formal axioms also hold for a stable nonsplit \(A_2\) extension;
+what remains is a geometric narrow-support surgery preserving its extension
+class. This gives factorization, associahedral, ETP, fold, and guarded EML
+ports without identifying their native semantics.
+
+After promotion the global chart has 429 nodes, 917 edges, 234 higher cells,
+191 residuals, and 458 proof-backed productions. The full bounded statement
+and its exact global frontiers are [Theory 85](theory-85.md).

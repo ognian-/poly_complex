@@ -1,6 +1,6 @@
 # Kähler comparison-nerve and harmonic-descent campaign
 
-Status: active. Date: 2026-09-06. Works 1553--1584.
+Status: complete. Date: 2026-09-06. Works 1553--1584.
 
 ## Governing question
 

@@ -52,6 +52,54 @@ interact.
 
 > **Freeze evidence, not ontology.**
 
+## 5. Graph penalties compose; constant arrow weights cannot replace them
+
+For composable holomorphic graph stabilizations \(y=f(x)\) and
+\(z=g(x,y)\), the iterated potential
+
+\[
+ \Phi=\|x\|^2+\tau\|y-f(x)\|^2
+       +\sigma\|z-g(x,y)\|^2
+\tag{NMC.15}
+\]
+
+restricts to \(\|x\|^2\) on the iterated graph. Every parenthesization of a
+word of composable arrows therefore yields the same moment and completion
+after passing to the common relation quotient. For three arrows,
+
+\[
+ p=ba,\ q=cp
+ \qquad\text{and}\qquad
+ r=cb,\ q=ra
+\tag{NMC.16}
+\]
+
+form an associativity diamond over \(q=cba\). The two ambient potentials
+need not agree away from their graph; their difference is retained as a
+normal metric residual. Diamonds for four arrows satisfy the ordinary
+pentagon because all boundary maps reduce to literal word substitution.
+
+There is also a sharp negative result. On one-dimensional vertex spaces,
+suppose fixed positive diagonal arrow weights \(w_a,w_b,w_c\) made the
+canonical weighted moment for \((a,b,c=ba)\) equal the old moment for every
+\(a,b\). Vertex 1 would require
+
+\[
+ w_a+w_c|b|^2=1
+\tag{NMC.17}
+\]
+
+whenever \(a\ne0\). Taking \(b=0\) and \(|b|=1\) forces
+\(w_a=1\) and \(w_c=0\), contradicting positivity. Thus no fixed positive
+diagonal arrow metric repairs even the scalar family universally.
+
+The relation-penalty construction succeeds precisely by using the normal
+coordinate \(r=c-ba\). A state-dependent graph metric or an equivalent
+normal-coordinate construction is essential; a constant reweighting is
+not.
+
+> **Freeze evidence, not ontology.**
+
 ## 4. Relation-penalty stabilizations descend through completion
 
 Let \(f\) now be a finite equivariant noncommutative polynomial in the old

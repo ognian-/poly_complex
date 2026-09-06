@@ -58,3 +58,49 @@ The nonlinearity matters. Except at special endpoint configurations,
 deduced by calling the path a building geodesic.
 
 > **Freeze evidence, not ontology.**
+
+## 2. Common diagonalizations give the same intermediate norm
+
+Let two diagonalizable non-Archimedean norms \(\|\cdot\|_-\) and
+\(\|\cdot\|_+\) have a common orthogonal basis \(e_i\), with logarithmic
+weights \(a_i,b_i\). Define the intermediate norm
+
+\[
+ \left\|\sum_i x_ie_i\right\|_t
+ =\max_i |x_i|\exp M_t(a_i,b_i).
+\tag{HAC.6}
+\]
+
+Suppose \(f_j=\sum_iU_{ij}e_i\) is another basis orthogonal for both endpoint
+norms, with endpoint weights \(a'_j,b'_j\). Endpoint orthogonality implies
+
+\[
+ \log|U_{ij}|+a_i\leq a'_j,
+ \qquad
+ \log|U_{ij}|+b_i\leq b'_j.
+\tag{HAC.7}
+\]
+
+By monotonicity and translation covariance of \(M_t\),
+
+\[
+ \log|U_{ij}|+M_t(a_i,b_i)
+ \leq M_t(a'_j,b'_j).
+\tag{HAC.8}
+\]
+
+Thus the change-of-basis map is non-expanding for the intermediate norms.
+Applying the same argument to \(U^{-1}\) proves equality.
+
+### Theorem 7 (common-apartment independence)
+
+The norm (HAC.6) depends only on its ordered pair of endpoint norms, not on
+the common diagonalizing basis or apartment used to compute it.
+
+This handles non-monomial changes as well as Weyl permutations. At repeated
+weights, the full endpoint isometry group acts on the entire path; collision
+isotropy is preserved rather than quotiented away. The proof uses the order
+structure of non-Archimedean max norms and the special monotonicity of
+\(M_t\), not generic coordinate invariance.
+
+> **Freeze evidence, not ontology.**

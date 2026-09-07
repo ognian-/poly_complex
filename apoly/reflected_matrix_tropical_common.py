@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 from itertools import permutations
+from math import atan2, cos, hypot
 from typing import Iterable, Sequence
 
 Q = Fraction
@@ -160,6 +161,20 @@ def rank_q(matrix):
 def graphic_rank(vertices: int, edge_set, all_edges):
     chosen=[all_edges[i] for i in edge_set]
     return rank_q(incidence(tuple((u,v,str(i)) for i,(u,v) in enumerate(chosen)),vertices))
+
+
+def incidence_state(B, beta, x: float, y: float):
+    r = matvec(B, beta)
+    theta = tuple(atan2(y, x + value) for value in r)
+    gamma = tuple((x + value) / hypot(x + value, y) for value in r)
+    mass = sum(hypot(x + value, y) for value in r)
+    rates = matvec(transpose(B), theta)
+    velocity = tuple(beta[i] * rates[i] for i in range(len(beta)))
+    dgamma = matvec(transpose(B), gamma)
+    mass_derivative = sum(beta[i] * rates[i] * dgamma[i] for i in range(len(beta)))
+    return {"r": r, "theta": theta, "gamma": gamma, "mass": mass,
+            "log_rates": rates, "velocity": velocity,
+            "mass_derivative": mass_derivative}
 
 
 def emit_artifact(identifier: str, archive_path: str, body: dict, checks: dict,

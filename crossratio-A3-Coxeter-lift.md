@@ -220,4 +220,46 @@ histories but only 24 root actions, while preserving the two braid
 relations and distant commutation. This count demonstrates the compression;
 the group presentation, not the cutoff, proves (A3C.11)--(A3C.13).
 
+## 6. Signed roots have objects, but not a fixed-heart action
+
+The six positive \(A_3\) roots are the dimension vectors of the interval
+representations \([i,j]\) in \(\operatorname{rep}(1\to2\to3)\).
+Represent a negative root \(-\alpha\) by the shift \(M_\alpha[1]\).
+
+### Proposition 6 (strongest root-heart adapter and its boundary)
+
+There is a canonical object-name adapter
+
+\[
+ \{\text{twelve signed roots}\}
+ \longrightarrow
+ \operatorname{Obj}D^b(\operatorname{rep}A_3)/\cong,
+\quad
+ \alpha\mapsto M_\alpha,\quad
+ -\alpha\mapsto M_\alpha[1].
+\tag{A3C.14}
+\]
+
+It intertwines the signed-root labels objectwise, but no fixed abelian heart
+contains its whole Coxeter orbit: \(s_i(\alpha_i)=-\alpha_i\), which moves
+\(S_i\) to \(S_i[1]\).
+
+At a sink or source, the standard BGP reflection gives a derived
+equivalence to the reflected quiver orientation and induces the
+corresponding root reflection on \(K_0\). Therefore a categorical lift can
+be carried along a typed history of changing hearts and orientations.
+The root matrices alone do not supply that history or its natural
+transformations.
+
+This limitation is sharp already inside one derived category:
+
+\[
+ [M[2]]=[M]\quad\text{in }K_0,\qquad M[2]\not\cong M.
+\tag{A3C.15}
+\]
+
+Hence the identity functor and the double shift induce the same \(K_0\)
+matrix but are not isomorphic functors. A faithful root action can therefore
+neither prove nor uniquely specify coherent derived reflection functors.
+
 > **Freeze evidence, not ontology.**

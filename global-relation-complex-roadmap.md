@@ -2009,3 +2009,63 @@ A positive result would be the first general controlled residual-fibration
 theorem. A negative result should identify whether the obstruction is wild
 complement topology, spectral block monodromy, dynamic parameter transport,
 or missing higher proof coherence.
+
+## 44. Feedback from Krasner residual hypergeometry
+
+Works 1775--1821 realize the controlled residual-fibration target in a finite
+but cross-lineage coefficient laboratory. A source operation pushed through a
+quotient remains exact as a relation, and its representative solutions form a
+typed witness fibre. Nested quotient descent composes in both directions.
+This is now the common seam among relative fold, relational ETP, hyperfield
+coefficients, polynomial and factorization shadows, matroid circuits,
+collision blocks, valued precision, and proof fibres.
+
+The coherence lesson is particularly useful for the roadmap. Equality of
+set-valued outputs is too coarse: in the proved quotient models, coherent
+source tuples supply comparison cells carrying both intermediate histories.
+A deterministic selector can
+destroy associativity, naive sign-hyperfield polynomial convolution is not
+associative, and a quotient root need not lift. Future grammar rules must
+therefore expose witness provenance, parenthesization, and simultaneous-
+representative guards as typed fields.
+
+The coefficient ladder also becomes a reusable global chart. Exact
+coefficients map forward to sign, Krasner support, valuation-plus-residue, and
+tropical data. Pluecker and Bergman structures survive in named sectors,
+while orientation, source realizability, discriminant, collision projector,
+and HN frame do not follow backwards. The modulus quotient realizes the same
+loss geometrically as a ramified phase fibre; the 3-adic tower realizes it as
+finite angular precision.
+
+The dynamics front gains a higher-rank sink-star theorem and an affine BGP
+parameter connection. The latter preserves the combined moment operator only
+by moving `(C,z)` to `(C+pI,z-p)`; fixed-parameter covariance is not available.
+Perfectoid, condensed, and Berkovich interfaces remain guarded receivers of
+the finite valued packet rather than consequences of it.
+
+Reflectivity is now quantitatively calibrated. It found two native
+common-source higher cells among six high-ranked shells, while four apparent
+relations were only incidence. The atlas keeps the successes, false
+positives, rejected implications, and all proof routes. Its new counts are
+683 nodes, 1,446 edges, 468 higher cells, 398 residual signatures, and 695
+grammar productions.
+
+The next campaign should build a **stacky residual coefficient fibration**:
+
+1. replace finite witness sets by action groupoids and measure stabilizer and
+   orbit data in the `F_7/{+/-1}` and modulus laboratories;
+2. define guarded adapters among hyperfields, hyperrings, tracts, and semiring
+   systems instead of treating them as one ontology;
+3. prove or obstruct base change for nested relational quotients and compare
+   its higher cells with fold and associahedral coherence;
+4. test whether phase isotropy, root-lift ambiguity, and spectral collision
+   frames are instances of one groupoid residual;
+5. let the homological sieve rank missing comparison cells, including the four
+   surviving shells, but require native fillers; and
+6. expose the exact finite packet to perfectoid and condensed descent only
+   after effectivity and topology guards are explicit.
+
+This direction incorporates Krasner-style hyperrings without allowing them to
+replace the established polyhedral, EML, ETP, fold, or coefficient lineages.
+It strengthens their adapters and gives the reflective search a richer but
+better-typed relation space.

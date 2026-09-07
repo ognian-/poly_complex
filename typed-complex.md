@@ -7117,3 +7117,46 @@ has 631 nodes, 1,300 edges, 412 higher cells, 327 residuals, and 649 grammar
 productions. The detailed synthesis is
 [controlled-decomposition global integration](controlled-decomposition-global-integration.md),
 and the full scoped statement is [Theory 90](theory-90.md).
+
+## Krasner residual hypergeometry and relational coefficient systems
+
+Works 1775--1821 add a relational quotient packet
+
+\[
+ (A,B,q,\mu,\boxplus,W_q,\operatorname{Res}_q,\Gamma_q)
+\]
+
+to the typed complex. When a source operation does not descend as a function,
+its exact image still descends as a relation, while `W_q` retains the
+representative witnesses. Nested relational descent composes exactly. In the
+proved quotient-hyperfield models, associativity is witnessed by common source
+triples, so its higher cell retains both parenthesized intermediate histories
+rather than merely equating their output sets.
+
+This gives ETP typed span-valued operations and makes fold completion
+compositional. The polynomial sector gains a sharp boundary: naive
+hyperpolynomial convolution need not be associative, and a quotient hyperroot
+need not lift to a root or factor upstairs. Sign multiplicity, tropical
+Newton data, Pluecker circuits, and Bergman fans remain valid forward shadows
+with coefficient residue, orientation, and realizability retained as separate
+residuals. EML remains a guarded analytic macro because logarithm and
+exponential do not automatically descend through the quotient.
+
+The same packet describes phase-ramified modulus fibres, block-valued
+spectral collisions, moving BGP parameters, and finite valued-hyperfield
+precision towers. It extends object-per-dimension to the relative ranks
+
+\[
+ (r_{\rm quotient},r_{\rm witness},r_{\rm parenthesis},
+   r_{\rm coefficient},r_{\rm response},r_{\rm valuation},r_{\rm proof}).
+\]
+
+The reflective sieve ranked six apparent higher shells. Independent native
+reconstruction filled exactly two and left four as incidence residuals; all
+21 held-out outcomes matched and 21 forbidden implications were rejected.
+Twenty-four Lean theorems cover the stable algebraic spine. Proof-only
+promotion raises the grammar to 695 productions and the global atlas to 683
+nodes, 1,446 edges, 468 higher cells, and 398 residual signatures.
+
+The detailed statement and boundaries are in
+[Krasner residual global integration](Krasner-residual-global-integration.md).

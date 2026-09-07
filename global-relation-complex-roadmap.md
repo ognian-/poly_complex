@@ -1790,3 +1790,53 @@ identify whether the obstruction lies in cross-ratio monodromy, coefficient
 Ext, positivity/metric transport, or flow sign. Reflection may prioritize
 charts and retain alternatives, but source-native geometry and independent
 reconstruction remain the promotion boundary.
+
+## 40. Feedback from stratified extension geometry
+
+Works 1613--1644 publish Theory 87. The global relation complex now has 495
+nodes, 1,023 typed edges, 278 higher cells, and 229 residual signatures; its
+proof-backed grammar has 523 productions. All 26 prospectively frozen targets
+are classified, 21 reflective paths are retained, and heuristic search
+promotes no theorem.
+
+The campaign validates the intersection strategy, but changes the proposed
+ontology. The common object is not a universal rank-one transition jet. It is
+a dependent packet whose normal, Ext, Rees, Newton, moment, metric, Cech, and
+monodromy fields may have different ranks and partially defined comparison
+maps. The exact rank-one bridge exists for a sewn ordered node and universal
+\(A_2\) arrow; cusp and reverse-heart controls show why it cannot be exported
+without a new obstruction theory.
+
+Three mechanisms should become default roadmap tools:
+
+1. use attachment torsors rather than silently choosing scalars;
+2. treat a fold as lossless only when its observer kernel survives as a typed
+   relative residual; and
+3. index strata by the vector of codimension, Ext degree, nerve degree, and
+   response order rather than a single cell dimension.
+
+The strongest source advance is global convergence with sharp asymptotics on
+all finite orthogonal Jordan products. The first shared vertex gives exact
+sign walls and identifies the smallest place where a new Lyapunov mechanism
+is required. Simultaneously, full cross-ratio symmetry demands transitions
+between oriented derived hearts, and the canonical nonlinear moment question
+demands an observer that does not add a metric or matrix frame.
+
+The next campaign should combine those three residuals in one minimal
+\(A_3\) shared-vertex laboratory:
+
+1. compute its quotient-stack tangent/Ext/obstruction packet and the
+   higher-rank replacement for the normal--Ext torsor;
+2. build derived reflection adapters over the three nodal boundary charts and
+   test the first nontrivial Cech/S4 coherence cells;
+3. calculate the genuine coupled source mass and seek a frame-invariant
+   Lyapunov function across the two sign walls; and
+4. expose the same carrier to Newton/factorization, graph-moment, ETP/EML,
+   and relative-fold observers, retaining every failed comparison as a
+   searchable residual.
+
+A positive result would connect dynamics, branching, and higher-rank
+deformation in one cell. A negative result should isolate whether the missing
+datum is derived orientation, metric coupling, or obstruction rank. Search
+may prioritize paths in the enlarged chart, but native proofs and independent
+reconstruction remain the only promotion authority.

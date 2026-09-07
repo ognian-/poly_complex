@@ -6930,3 +6930,45 @@ visible smooth coordinates; generalized jets remain tagged future species.
 After promotion the global chart has 459 nodes, 965 edges, 254 higher cells,
 209 residuals, and 488 proof-backed productions. The full statement and all
 five retained global source boundaries are [Theory 86](theory-86.md).
+
+## Theory 87 — stratified extension geometry and dependent deformation packets
+
+Theory 87 realizes the first exact four-way deformation bridge in one common
+laboratory. For the universal \(A_2\) arrow, quotient-stack normal geometry,
+the framed \(\operatorname{Ext}^1\)-line, Rees initial form, and ordered metric
+visibility are observers of the same coefficient family. The comparison is
+equivariant and realization-specific; derivatives, valuations, moments, and
+metric limits are not identified.
+
+An ordered \(\overline M_{0,4}\) boundary chart supplies the missing attachment.
+The node \(xy=q\) has a rank-one smoothing line, and its comparison with the
+\(A_2\) Ext line is a \(\mathbb G_m\)-torsor. A chosen frame gives
+\(u=\lambda q\), while Cech transitions, logarithmic winding, and the
+fixed-heart orientation obstruction remain higher data. This yields the
+20-field `StratifiedDeformationPacket`. A cusp with two-dimensional \(T^1\)
+and the zero-dimensional reverse Ext space prove that the rank-one bridge is
+not universal.
+
+The same node carries exact conical energy \(2|q|\), a balanced phase circle,
+a strict graph-adapted Kähler potential, a ladder from scalar blindness to a
+based noncommutative response, and a three-face Newton fan. These supply
+separate factorization, ETP, guarded EML, relative-fold, and
+object-per-dimension ports. The nested fold retains phase, frame, Ext,
+initial-form, and winding residuals, addressed by the multi-rank
+
+\[
+ (r_{\rm codim},r_{\rm Ext},r_{\rm nerve},r_{\rm response}).
+\]
+
+The metric lane becomes global on every finite orthogonal product of Jordan
+blocks. Visibility decays as \(t^{-1}\), mass defect as \(t^{-2}\), and the
+positive orthant is a Boolean Lyapunov cone. A shared vertex introduces two
+sign walls, sharply ending the product proof while leaving the coupled source
+question open. Metric compactification and valued `Core` share an affine
+ordered visibility character but retain different groups, thresholds, and
+observers.
+
+After proof-only promotion, the grammar has 523 productions and the global
+atlas has 495 nodes, 1,023 edges, 278 higher cells, and 229 residuals. All 26
+frozen targets close; all five ambient Kähler interfaces remain open. The
+full scoped statement is [Theory 87](theory-87.md).

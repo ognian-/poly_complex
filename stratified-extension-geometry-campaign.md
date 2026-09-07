@@ -1,6 +1,6 @@
 # Stratified extension geometry campaign
 
-Status: active. Date: 2026-09-07. Works 1613--1644.
+Status: complete. Date: 2026-09-07. Works 1613--1644.
 
 ## Governing question
 
@@ -104,5 +104,20 @@ merely because a shorter proof exists.
 No historical Work is replayed.  Independent reconstruction checks only the
 new finite seams.  Negative results localize the ontology rather than freeze
 future variants.
+
+## Completion and handoff
+
+All 26 prospectively frozen targets close at their declared bounded scope.
+The campaign promotes a 20-field dependent deformation packet, 35 certified
+grammar productions, and a connected global-atlas region with 36 new nodes,
+58 edges, 24 higher cells, and 20 residuals. Independent reconstruction
+passes without importing the campaign mathematics helper.
+
+The rank-one comparison is exact for the sewn ordered-node/\(A_2\) family and
+false as a universal ontology. The next high-value laboratory is therefore
+the first shared-vertex \(A_3\) chain: combine higher-rank deformation data,
+derived orientation changes across the tripod, and a genuinely coupled
+source-mass observer. A proof of a Cech-coherent Lyapunov cell, or a sharp
+obstruction to one, would advance several retained frontiers at once.
 
 > **Freeze evidence, not ontology.**

@@ -270,4 +270,48 @@ The intersection wall therefore carries more than either coordinate wall:
 it is exactly where the mixed second response, composite initial form, and
 two-factor incidence are simultaneously visible.
 
+## 6. Deformation-lane verdict
+
+### Theorem 6 (dependent \(A_3\) deformation packet)
+
+For the labeled oriented scalar chain, the following data form one
+compatible packet:
+
+\[
+\mathcal D_{A_3}=
+\bigl(
+[\mathbb A^2/\mathbb G_m^3],\
+C^\bullet_{a,b},\
+N_0\simeq
+\operatorname{Ext}^1_{12}\oplus\operatorname{Ext}^1_{23},\
+ba,\
+\operatorname{Hess}_0(ba),\
+\rho_a,\rho_b,\
+\operatorname{in}(c-ba)
+\bigr).
+\tag{A3D.17}
+\]
+
+The quotient stack, support strata, stabilizers, tangent complex,
+character-weight decomposition, natural Kodaira--Spencer map, path
+composition, and response order are intrinsic to that specified carrier.
+Scalar matrices, generators of weight lines, valued lattices, relative
+orders, and residue identifications remain framed auxiliary data.
+
+Every forgetful map has a named residual:
+
+| forgetting | residual lost |
+|---|---|
+| quotient stack to support set | stabilizer and specialization |
+| complex to Euler number | separate End/Ext ranks |
+| characters to a plane | the two extension types |
+| arrows to composite first jet | both split KS directions |
+| filtered graph to special fibre | effective orders and invalid chambers |
+| \(c-ba\) to \(c=ba\) values | Newton face and factor branches |
+
+This theorem is realization-specific. It neither classifies all
+rank-\((1,1,1)\) deformations beyond the displayed quiver family nor proves
+an ambient Kähler-paper conjecture. It supplies a tested local carrier on
+which later symmetry, flow, and metric observers can be compared.
+
 > **Freeze evidence, not ontology.**

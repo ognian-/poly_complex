@@ -155,4 +155,58 @@ object-per-dimension carrier: codimension counts metric directions already
 at their limiting stratum, while each active coordinate retains its own
 order-one visibility and order-two mass residual.
 
+## 4. Metric compactification and `Core` share a visibility character
+
+For an extension coefficient \(u\), define its relative logarithmic
+visibility in an ordered coefficient group by
+
+\[
+ \rho(u;s)=\operatorname{ord}(u)-s.
+\tag{SJF.11}
+\]
+
+In the valued model this is \(v(u)-s\). In the Hermitian model use
+\(\operatorname{ord}_\infty(u)=-\log|u|\) and let \(s\) encode the relative
+log metric; for the Jordan block this is equivalently
+
+\[
+ \rho_\infty=-\tfrac12\log\beta.
+\tag{SJF.12}
+\]
+
+Both coordinates are invariant when coefficient and scale are shifted by
+the same relative frame character.
+
+### Theorem 4 (ordered visibility cospan with lossless residual)
+
+Metric compactification and valued `Core` factor through the typed packet
+
+\[
+ (u,[u],s,\rho,\text{ordered group},\text{observer}).
+\tag{SJF.13}
+\]
+
+On the Archimedean side, \(\rho_\infty\to+\infty\) and the metric observer
+loses the non-normal arrow at its ideal boundary. On the valued side,
+\(\rho_v>0\) makes `Core` split, while \(\rho_v=0\) retains the initial Ext
+class. These are exact instances of the same affine visibility character,
+but not the same topology, coefficient group, threshold, or observer.
+
+In both cases the fold is lossless only if it retains the original
+coefficient and extension class as a relative residual. In particular, for
+fixed sewing data
+
+\[
+ u=\lambda q\ne0,
+\tag{SJF.14}
+\]
+
+the Jordan metric flow changes \(h_1/h_2\) and \(\rho_\infty\), not
+\(u,\lambda,q\), or \([u]\in\operatorname{Ext}^1\). Metric invisibility is
+therefore distinct from an algebraic nodal limit \(q\to0\).
+
+The cospan compares ordered scale geometry. It does not identify real
+logarithms with a valuation group or an ideal metric endpoint with a residue
+representation.
+
 > **Freeze evidence, not ontology.**

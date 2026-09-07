@@ -110,4 +110,37 @@ whose fibre residual is exactly \(V_4\). The root lattice is a faithful
 label lift of the anharmonic action; it is not an identification of roots
 with cross-ratio values.
 
+## 3. Coxeter relations are exact higher cells
+
+Let \(s_i=(i,i+1)\), for \(i=1,2,3\), act through (A3C.6).
+
+### Proposition 3 (finite Coxeter coherence)
+
+The integral matrices close the complete type-\(A_3\) Coxeter presentation:
+
+\[
+ s_i^2=1,\qquad s_1s_3=s_3s_1,\qquad
+ s_is_{i+1}s_i=s_{i+1}s_is_{i+1}.
+\tag{A3C.8}
+\]
+
+Equivalently, \((s_1s_2)^3=(s_2s_3)^3=1\). These equalities define typed
+two-cells between word paths:
+
+\[
+ (i,i)\Rightarrow(),\quad
+ (1,3)\Rightarrow(3,1),\quad
+ (i,i+1,i)\Rightarrow(i+1,i,i+1).
+\tag{A3C.9}
+\]
+
+All boundaries act identically on every signed root, and the resulting
+one-skeleton reaches all 24 Weyl chambers. These are literal matrix
+equalities, so independent Coxeter reductions fill commuting diamonds and
+braid hexagons without choosing a normal-form algorithm.
+
+The cells certify the decategorified root action. They do not yet identify
+braid histories or provide functors and natural transformations on a
+derived category.
+
 > **Freeze evidence, not ontology.**

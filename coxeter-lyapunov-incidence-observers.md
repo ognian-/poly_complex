@@ -115,4 +115,48 @@ therefore preserves curvature, attachment topology, static fibre position,
 and dynamical asymptote. An ordinary incidence fold keeps only \(B\beta\)
 and loses exactly its \(H_1\) fibre.
 
+## 3. Nine typed ports meet without collapsing observers
+
+### Proposition 3 (primary six-lineage adapter matrix)
+
+The \(A_3\) carrier exposes the following exact primary ports.
+
+| lineage | exact map | guard | retained residual |
+|---|---|---|---|
+| poly | \(c-ba=0\), with coordinate algebra \(k[a,b,c]/(c-ba)\cong k[a,b]\) | commutative declared coefficient ring | ideal certificate and occurrence history |
+| factorization | the path \(1\to2\to3\) composes to \(c=ba\); \(V(ba)=V(a)\cup V(b)\) | labeled ordered factors | units, factor order, and Newton face |
+| ETP | “Mul(a,b;c)” is a sorted two-input/one-output relation cell | typed ports and substitution law | syntax, attachment, and syzygy histories |
+| EML_op | a certified guarded multiplication macro releases to the same partial analytic map | common domain, log sheets, macro receipt | branch packet and expansion provenance |
+| relative fold | \(\beta\mapsto(B\beta,P_H\beta)\) and \((a,b)\mapsto ba\) | declared observer and fibre coordinates | \(H_1\), factor fibre, and attachment data |
+| object-per-dimension | assign the carrier its native degree vector below | rank kind and chart supplied | no forced equality among dimensions |
+
+The EML_op row reuses the already certified multiplication macro; it does
+not expand it or infer a branch-free global term.
+
+The object-per-dimension profile is now concrete:
+
+\[
+ \begin{array}{c|c}
+ \text{rank kind}&\text{native occupants}\\ \hline
+ \text{stack degree }-1&\operatorname{End},\text{ stabilizer}\\
+ \text{chain degree }0,1&r=B\beta,\ \beta\text{ and }H_1\\
+ \text{Ext degree }1&\delta_{12},\delta_{23}\\
+ \text{response order }1,2&dc,\operatorname{Hess}(ba)\\
+ \text{Rees codimension }1,2&\text{coordinate walls, double wall}\\
+ \text{rewrite dimension }1,2&\text{Coxeter words, relation cells}
+ \end{array}
+\tag{CLIO.11}
+\]
+
+Three explicit satellite observers attach to these six:
+
+| observer | reading | residual |
+|---|---|---|
+| valued Core | arrow initials on coordinate walls; composite on the double wall | effective orders and invalid chambers |
+| Work2 topology | \(C_1\xrightarrow{B}C_0\), \(H_1\), Coxeter paths, and declared two-cells | coefficient type and unfilled histories |
+| graph Kähler | \(\Phi_\tau\), \(\mu=B\beta\), and normal relation error \(u\) | phase, framing, and full matrix curvature |
+
+Every row is a map from a specified carrier to its own target type. Equal
+readings create a comparison cospan, not an untyped identification.
+
 > **Freeze evidence, not ontology.**

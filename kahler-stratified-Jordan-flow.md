@@ -54,4 +54,57 @@ algebraic disappearance of \(T\). Since \(r\) is fixed,
 \(h_1/h_2=\beta/r^2\to0\): the metric approaches a boundary ray in its
 compactification while the loop remains nonzero.
 
+## 2. The boundary approach has a universal polynomial rate
+
+Put \(R=x^2+y^2=|z|^2\). Taylor expansion of the argument difference at
+\(\beta=0\) gives
+
+\[
+ \arg(z+\beta)-\arg(z-\beta)
+ =-\frac{2y}{R}\beta+O(\beta^3),
+\tag{SJF.4}
+\]
+
+and hence
+
+\[
+ \beta'=-c\beta^2+O(\beta^4),
+ \qquad c=\frac{2y}{R}>0.
+\tag{SJF.5}
+\]
+
+### Theorem 2 (sharp Jordan and mass asymptotics)
+
+Every positive solution of (SJF.1) satisfies
+
+\[
+ \boxed{\lim_{t\to\infty}t\beta(t)=\frac{R}{2y}.}
+\tag{SJF.6}
+\]
+
+Moreover,
+
+\[
+ m(\beta)-2|z|
+ =\frac{y^2}{R^{3/2}}\beta^2+O(\beta^4),
+\]
+
+so the mass defect has the especially simple limit
+
+\[
+ \boxed{\lim_{t\to\infty}t^2\bigl(m(\beta(t))-2|z|\bigr)
+ =\frac{|z|}{4}.}
+\tag{SJF.7}
+\]
+
+Proof. For \(w=1/\beta\), (SJF.5) gives
+\(w'=c+O(\beta^2)\to c\). Hence \(w(t)/t\to c\), proving (SJF.6).
+The even Taylor expansion of
+\(\sqrt{(x-\beta)^2+y^2}+\sqrt{(x+\beta)^2+y^2}\) has quadratic coefficient
+\(y^2/R^{3/2}\). Combining it with (SJF.6) gives (SJF.7). \(\square\)
+
+Consequently \(h_1/h_2\sim R/(2yr^2t)\), the curvature eigenvalues decay as
+\(t^{-1}\), and the mass residual decays as \(t^{-2}\). The three response
+orders should not be collapsed into one convergence flag.
+
 > **Freeze evidence, not ontology.**

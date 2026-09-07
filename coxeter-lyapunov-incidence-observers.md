@@ -159,4 +159,53 @@ Three explicit satellite observers attach to these six:
 Every row is a map from a specified carrier to its own target type. Equal
 readings create a comparison cospan, not an untyped identification.
 
+## 4. The common object is a dependent packet
+
+### Definition 4 (Coxeter--Lyapunov packet)
+
+A **CoxeterLyapunovPacket** is not a flat tuple of always-present values. It
+has a mandatory typed spine
+
+\[
+ (\text{carrier},\text{scope},\text{interfaces},
+ \text{guards},\text{maps},\text{residuals},\text{proof receipts})
+\tag{CLIO.12}
+\]
+
+and seven dependent regions:
+
+1. algebraic relation, composite, polynomial, and factor data;
+2. quotient-stack, tangent, Ext, KS, and response data;
+3. lattice, Rees, Core, and Newton data;
+4. labels, cross ratio, roots, Coxeter cells, and braid history;
+5. incidence, chain homology, support, and attachment data;
+6. Kähler potential, moment, mass, flow, and asymptotic data;
+7. ETP, EML_op, fold, rank, Core, and Work2 adapter data.
+
+Each region exists only under its declared guard. In particular:
+
+\[
+\begin{array}{rcl}
+\text{lossless incidence on }b_1>0&\Rightarrow&H_1\text{ field present},\\
+\text{source-flow theorem}&\Rightarrow&\text{partial shift and }y>0,\\
+\text{derived coherence}&\Rightarrow&\text{functors and natural cells},\\
+\text{EML release}&\Rightarrow&\text{domain, sheets, macro receipt},\\
+\text{Core initial form}&\Rightarrow&\text{integral lattice and orders}.
+\end{array}
+\tag{CLIO.13}
+\]
+
+### Proposition 4 (universality boundary)
+
+The packet validates the full \(A_3\) path instance and its guarded
+subpackets. Four hostile flattenings fail independently:
+
+- a cycle packet without \(H_1\) loses an incidence fibre;
+- a branching star cannot mark diagonal incidence as exact;
+- a root matrix cannot mark derived coherence without categorical cells;
+- an EML_op macro cannot release without domain and branch data.
+
+Thus the schema is universal as an extensible envelope, not as a universal
+mathematical representation. Its dependencies are part of the theorem.
+
 > **Freeze evidence, not ontology.**

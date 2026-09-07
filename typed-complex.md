@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 86; each theorem retains
+Status: **cumulative integration map through Theory 90; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -7071,9 +7071,13 @@ After proof-only promotion the grammar has 607 productions and the atlas has
 46 targets close; five ambient Kähler interfaces remain open. The full
 scoped theorem is [Theory 89](theory-89.md).
 
+## Theory 90 — controlled decomposition and reflective response geometry
+
+Theory 90 promotes the following cumulative controlled-quotient integration.
+
 ## Controlled quotient fibres and reflective rule geometry
 
-Works 1729--1773 add a common controlled-quotient packet
+Works 1729--1774 add a common controlled-quotient packet
 
 \[
  (q,\mathcal D_q,\Gamma_q,\operatorname{Res}_q,\operatorname{Prov}_q)
@@ -7111,4 +7115,5 @@ whose coordinates depend on attachment rather than one global cell degree.
 Nineteen Lean theorems cover the stable algebraic spine. The integrated atlas
 has 631 nodes, 1,300 edges, 412 higher cells, 327 residuals, and 649 grammar
 productions. The detailed synthesis is
-[controlled-decomposition global integration](controlled-decomposition-global-integration.md).
+[controlled-decomposition global integration](controlled-decomposition-global-integration.md),
+and the full scoped statement is [Theory 90](theory-90.md).

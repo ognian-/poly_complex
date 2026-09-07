@@ -1,6 +1,6 @@
 # Controlled decomposition, higher-rank response, and reflective rule geometry
 
-Status: campaign charter opened at Work 1729.
+Status: complete at Work 1774; published as [Theory 90](theory-90.md).
 
 Date: 2026-09-07.
 

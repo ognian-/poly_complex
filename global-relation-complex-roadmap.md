@@ -1952,3 +1952,60 @@ tropical comparison is a successful outcome when it isolates a new
 projector, filtration, central-charge, or derived residual. Search may rank
 these charts, but native proof and independent reconstruction remain the
 admission boundary.
+
+## 43. Feedback from controlled decomposition and reflective rule geometry
+
+Works 1729--1774 publish Theory 90 and raise the global relation atlas to 631
+nodes, 1,300 typed edges, 412 higher cells, and 327 residual signatures. The
+persistent grammar has 649 productions. Forty-two receipt-bearing operations
+are promoted; 60 second-round macro candidates remain visibility-only.
+
+The campaign changes the fold roadmap. Point inverses should no longer be
+treated uniformly as material to collapse. A controlled quotient has three
+observed outcomes: ambiently shrinkable fibres, finitely reconstructible
+fibres, and topology-bearing semantic moduli. Generic rank-two factorization
+fibres provide the decisive control: their `S2` or `S1` homology obstructs
+Bing shrinkability, while adding a framed projector turns them into
+reconstructible point fibres. Future fold campaigns should first classify the
+fibre role, then choose shrinking or residual completion.
+
+The dynamics frontier also advances materially. Every finite source star with
+arbitrary-dimensional source and scalar sinks has a strict source-mass
+Lyapunov function without a commutativity hypothesis. Endpoint BGP reflection
+retains an exact complement but fails same-parameter dynamic covariance as
+soon as another arm is live. The next dynamic target is therefore higher-rank
+sinks or non-source orientations with explicit central-parameter transport,
+not more commuting source examples.
+
+The spectral and object-per-dimension lessons agree. Support, coefficient
+residue, gap order, projector residue, and HN/building flag occupy successive
+relative response ranks. The inverse-square spectral gap in the projector jet
+marks the exact collision boundary, where block-valued dynamics must replace
+eigenline charts. Perfectoid and condensed receivers should ingest that
+filtered block packet only after a native finite realization is built.
+
+Reflectivity is now genuinely self-catalytic but remains
+non-self-authorizing. Productions, incidences, derivation fibres, fillers,
+fingerprints, and proof abbreviations are cells of one rule complex.
+Independent adjudication made eight cross-lane routes newly available and
+generated a further 60 candidate macros. The next search layer should add a
+homological sieve over derivation fibres to prioritize missing native fillers,
+retaining every path and every failed guard.
+
+The highest-value successor should attack a controlled residual-fibration
+intersection:
+
+1. classify higher-dimensional fibres by complement, shape, and controlled
+   homology;
+2. construct block-valued collision response compatible with Rees and HN
+   filtrations;
+3. extend matrix Lyapunov geometry across a guarded BGP orientation change;
+4. let the reflective complex rank the resulting native proof obligations,
+   with a homological sieve used only for visibility; and
+5. expose the successful packet to ETP/EML, Kähler, perfectoid, and condensed
+   receivers without identifying their native semantic categories.
+
+A positive result would be the first general controlled residual-fibration
+theorem. A negative result should identify whether the obstruction is wild
+complement topology, spectral block monodromy, dynamic parameter transport,
+or missing higher proof coherence.

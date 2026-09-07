@@ -7070,3 +7070,45 @@ After proof-only promotion the grammar has 607 productions and the atlas has
 585 nodes, 1,190 edges, 362 higher cells, and 289 residual signatures. All
 46 targets close; five ambient Kähler interfaces remain open. The full
 scoped theorem is [Theory 89](theory-89.md).
+
+## Controlled quotient fibres and reflective rule geometry
+
+Works 1729--1773 add a common controlled-quotient packet
+
+\[
+ (q,\mathcal D_q,\Gamma_q,\operatorname{Res}_q,\operatorname{Prov}_q)
+\]
+
+to the typed complex. Its fibre can be shrinkable by an all-scales ambient
+certificate, reconstructible after adjoining a typed residual, or an
+intrinsic semantic-moduli object that must survive. Finite/null interval
+decompositions, source/flat Peirce splitting, rank-two factorization fibres,
+and proof-path abbreviation realize the three behaviours.
+
+The higher-rank source-star laboratory proves strict mass dissipation for
+arbitrary source rank with scalar sinks, without Gram commutativity. Its BGP
+endpoint complement is statically exact but dynamically acquires a
+state-dependent scalar shift. The factorization response fibration has
+generic fibres `CP1=S2`, then `S1` after fixing trace, and points after keeping
+the framed projector. Rees/tropical/HN observers form a strict tower from
+support through residue and gap to projector and building flag.
+
+The rule grammar is itself represented by the same pattern: productions are
+vertices, slot matches are incidences, derivations form fibres, and native
+fillers are higher cells. Reversible proof abbreviations may shrink the
+display but retain expansion and boundary history. Proof-only promotion adds
+42 rules and makes 42 outputs and eight cross-lane queries newly reachable;
+60 adjacent macro candidates remain search-only.
+
+This introduces the relative dimension vector
+
+\[
+ (r_{\rm fibre},r_{\rm control},r_{\rm response},
+   r_{\rm valuation},r_{\rm proof}),
+\]
+
+whose coordinates depend on attachment rather than one global cell degree.
+Nineteen Lean theorems cover the stable algebraic spine. The integrated atlas
+has 631 nodes, 1,300 edges, 412 higher cells, 327 residuals, and 649 grammar
+productions. The detailed synthesis is
+[controlled-decomposition global integration](controlled-decomposition-global-integration.md).

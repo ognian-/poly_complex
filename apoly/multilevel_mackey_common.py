@@ -7,6 +7,7 @@ earlier campaign helper, so later clean-room code can reimplement it.
 
 from __future__ import annotations
 
+from collections import Counter
 from itertools import product
 from typing import Iterable
 
@@ -300,3 +301,33 @@ def deterministic_panel(modulus: int = 27) -> tuple[Elem, ...]:
         (3, 9, 1, 8, 2, 5), (4, 0, 12, 1, 15, 2),
     )
     return tuple(reduce_coefficients(x, modulus) for x in raw)
+
+
+def action_difference_matrix(exponent: int, modulus: int):
+    columns = []
+    for j in range(3):
+        for i in range(2):
+            basis = monomial(i, j, modulus)
+            columns.append(sub(gamma(basis, exponent, modulus), basis, modulus))
+    return tuple(tuple(columns[column][row] for column in range(6)) for row in range(6))
+
+
+def modular_kernel_count(matrix, modulus: int) -> int:
+    """Meet-in-the-middle kernel count for a 6-by-6 modular matrix."""
+    def half_sums(columns):
+        counts = Counter()
+        for values in product(range(modulus), repeat=len(columns)):
+            image = tuple(
+                sum(matrix[row][column] * values[index]
+                    for index, column in enumerate(columns)) % modulus
+                for row in range(6)
+            )
+            counts[image] += 1
+        return counts
+
+    left = half_sums(range(3))
+    right = half_sums(range(3, 6))
+    return sum(
+        multiplicity * right[tuple((-entry) % modulus for entry in image)]
+        for image, multiplicity in left.items()
+    )

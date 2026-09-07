@@ -78,4 +78,45 @@ The Lyapunov function is therefore the full vertex mass, not either
 coordinate and not their sum. This is the first exact mechanism in the
 campaign that controls growth across both coordinate sign changes.
 
+## 2. Positive \(A_3\) flow is global and converges
+
+### Theorem 2 (global convergence to the split metric)
+
+Every initial condition \(\beta(0)\in[0,\infty)^2\) has a unique forward
+solution for all \(t\ge0\), and
+
+\[
+ \lim_{t\to\infty}\beta(t)=0.
+\tag{ILF.6}
+\]
+
+If a coordinate is initially positive it stays positive at every finite
+time; a zero coordinate remains zero.
+
+Proof. Each phase lies in \((0,\pi)\), so every logarithmic rate is bounded
+in absolute value by \(\pi\). Positivity is therefore preserved and no
+positive coordinate reaches zero in finite time. The mass is coercive on
+the closed quadrant:
+
+\[
+ m(\beta)\ge \|B\beta\|_1-3|x|
+ =\beta_1+\beta_2+|\beta_1-\beta_2|-3|x|
+ \ge\beta_1+\beta_2-3|x|.
+\tag{ILF.7}
+\]
+
+The decreasing mass confines the trajectory to a compact sublevel set, on
+which the smooth vector field extends across the coordinate axes. Hence
+the solution is global.
+
+By Theorem 1, the zero set of \(m'\) in the closed quadrant is only the
+origin. LaSalle's invariance principle puts every nonempty compact
+omega-limit set in that zero set. Consequently the omega-limit set is
+\(\{0\}\), which proves (ILF.6). \(\square\)
+
+This is stronger than coordinate monotonicity: trajectories may cross a
+sign wall while remaining in one compact mass sublevel. The split metric
+is a global attractor for the source's \(A_3\) model, not merely a locally
+stable fixed point.
+
 > **Freeze evidence, not ontology.**

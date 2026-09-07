@@ -48,4 +48,46 @@ This refines the earlier projective invariant from a six-value residual to a
 three-chart stratified carrier. It still supplies no normal-to-Ext
 identification.
 
+## 2. A boundary parameter is the miniversal node smoothing coordinate
+
+Consider the family
+
+\[
+ \mathcal X=\{(x,y,q):xy=q\}\longrightarrow\mathbb A^1_q.
+\tag{CRN.4}
+\]
+
+The central fibre is the union of the two coordinate axes; every nonzero
+fibre is smooth.
+
+### Proposition 2 (normal line and local \(T^1\))
+
+For the plane node \(f=xy\), the local first-order deformation space is
+
+\[
+ T^1_f\cong k[x,y]/(f,\partial_xf,\partial_yf)
+ =k[x,y]/(xy,y,x)\cong k.
+\tag{CRN.5}
+\]
+
+The Kodaira--Spencer class of (CRN.4) sends \(\partial_q\) to the generator
+\(1\in T^1_f\). Thus a cross-ratio boundary parameter \(q_i\) identifies its
+normal line with the node's smoothing line after choosing the corresponding
+ordered boundary chart.
+
+If branch coordinates change by \(x'=ax\), \(y'=by\), then
+
+\[
+ q'=x'y'=abq.
+\tag{CRN.6}
+\]
+
+Therefore the normal coordinate transforms by the tensor product of the two
+branch tangent framings. The line is intrinsic; a nonzero scalar coordinate
+is not. Reversing the two branches preserves \(q\), while independent
+rescaling retains the product character.
+
+This is only the local deformation of a node. It does not construct the
+source's global Lagrangian surgery or impose its phase conditions.
+
 > **Freeze evidence, not ontology.**

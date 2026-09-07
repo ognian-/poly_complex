@@ -7220,3 +7220,44 @@ the atlas has 732 nodes, 1,564 edges, 525 higher cells, 466 residual
 signatures, and 147 proof routes.  The full statement is
 [Theory 92](theory-92.md), with detailed synthesis in the
 [cyclotomic transfer integration](cyclotomic-transfer-global-integration.md).
+
+## Theory 93 — multi-level residual Mackey grammar and divided-response topology
+
+Works 1871--1916 replace the single-level transfer picture by a typed packet
+with independent subgroup, coefficient, operation-colour, chain, response,
+window, topology, and proof ranks.  Its finite cyclic sector proves
+restriction/projection, trace and norm transitivity, a witness-level Mackey
+double-coset comparison, and index-three norm reciprocity.  Wild fixed rings
+do not equal the presented tower: the exact geometry is the strict prism
+
+\[
+ \operatorname{Im}(\operatorname{tr})
+ \subsetneq A_{\rm presented}\subsetneq A^H.
+\]
+
+Action-groupoid weighting repairs nonuniform coarse orbit fibres, while the
+norm/trace coloured local-system quotient has determinant three and a
+nonzero coefficient Bockstein.  These are complementary corrections:
+isotropy controls stacky degree, and integral attachment controls transfer
+torsion.
+
+Higher divided response closes the Kähler blind spot.  Principal units are
+first reconstructed at order two modulo 27 and order three modulo 81.  The
+response digits carry a genuine two-cocycle; Hasse coefficients retain a
+cubic term killed by ordinary third differences.  Typed EML becomes a finite
+quasigroup fold on this carrier, and factorization identifies every norm
+fibre as angle times sign times trace kernel.  Relative information rank,
+not absolute CW degree, measures the lost coordinates.
+
+The virtual window grid now has a compact complete prefix topology and an
+exact continuous character dual.  This closes the internal pro-object while
+leaving its Iwasawa/`A_inf`, perfectoid/condensed, and spectral comparison
+faces open.  Recursive grammar search operates directly on the promoted
+atlas; its SCCs, macros, failed candidates, and alternative proofs persist,
+but only independent reconstruction and the 33-theorem Lean spine grant
+authority.
+
+The persistent grammar has 783 productions.  The atlas has 782 nodes, 1,678
+edges, 585 higher cells, 548 residual signatures, and 210 proof routes.  The
+full scoped theorem is [Theory 93](theory-93.md), with synthesis in the
+[multi-level integration](multilevel-mackey-global-integration.md).

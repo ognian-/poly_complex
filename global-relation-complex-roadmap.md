@@ -2135,3 +2135,70 @@ This successor should not be measured by the number of completed arrows.  A
 sharp failure of a Mackey law, higher-jet reconstruction, continuity, or
 spectral realization is valuable if its residual and exact guard enter the
 global relation complex.
+
+## 46. Feedback from multi-level residual Mackey grammar
+
+Works 1871--1916 publish Theory 93 and raise the persistent grammar to 783
+productions.  The global relation atlas now has 782 nodes, 1,678 typed edges,
+585 higher cells, 548 residual signatures, and 210 retained proof routes.
+
+The multi-level extension succeeds on all four native fronts.  First, the
+finite cyclic tower supports strict projection and transitivity, a genuine
+double-coset witness cell, and an index-three norm-reciprocity partition.
+Its strongest surprise is the ramified Mackey prism: transfer image,
+presented cyclotomic level, and full wild fixed ring are three distinct
+objects.  Future equivariant work must preserve that prism rather than
+equating fixed points with a chosen finite-free presentation.
+
+Second, the coloured residual now has exact topology.  Groupoid isotropy
+restores uniform coefficient degree, whereas the norm/trace relative chain
+retains determinant-three torsion and a Bockstein that rational Betti data
+erase.  A choice-dependent comparison identifies that Bockstein with the
+divided-response carry class.  The next canonicality question is therefore
+well posed: construct both as images of one derived extension class, or
+prove that no choice-free comparison exists.
+
+Third, divided/Hasse response gives the project its clearest multi-precision
+object-per-dimension example.  Reconstruction occurs at order two modulo 27
+and order three modulo 81; EML folds uniformly on these coordinates and
+factorization describes their norm fibres.  The natural continuation is a
+compatible response tower over all finite precisions, with analytic jets as
+a comparison target rather than an assumed identity.
+
+Fourth, the pro-window now has a compact complete topology and an exact
+continuous character dual.  This eliminates the vague internal completion
+gap.  Completed duality remains external because the sourced module action
+and target dual have not been transported.  A cross-coefficient construction
+should replace scalar windows by the ramified cyclotomic coefficients before
+the perfectoid or condensed bridge is attempted.
+
+Recursive reflection is materially stronger: it recovered deep targets,
+found a missed p-adic log/exp attachment, and generated new bridge families.
+Its success also validates the authority split.  Homology ranked the useful
+bridge, but clean-room reconstruction and formal proof decided promotion.
+The search should now operate on the richer persistent region and retain
+every nonshortest route.
+
+The highest-value successor is a **nonabelian derived-response Mackey
+campaign** with six independently gated fronts:
+
+1. build the smallest explicit nonabelian action, preferably an `S3` panel,
+   so conjugation and transverse `C2`/`C3` double cosets are nontrivial;
+2. seek all-subgroup chain fillers for its restriction/transfer/norm colours
+   and test exactly which Tambara coherences survive;
+3. derive the carry and Bockstein from a common extension or obstruction
+   object, retaining choices if canonicality fails;
+4. construct the finite response tower across another coefficient precision
+   and prove or obstruct a general reconstruction law;
+5. build ramified coefficient pro-windows and test completed duality and the
+   cross-coefficient adapter before opening spectral, perfectoid, or
+   condensed promotion; and
+6. let recursive search synthesize nonabelian/coefficient/response coherence
+   candidates, with prospective heldouts and independent authority checks.
+
+This successor should treat a failed conjugation square, chain filler,
+canonical class, or completed adapter as useful mathematics whenever the
+failure produces a typed residual.  Full Mackey/Tambara structure, spectral
+realization, canonical carry/Bockstein comparison, completed duality,
+cross-coefficient transport, and the infinite response tower remain six
+separate frontiers.

@@ -6972,3 +6972,52 @@ After proof-only promotion, the grammar has 523 productions and the global
 atlas has 495 nodes, 1,023 edges, 278 higher cells, and 229 residuals. All 26
 frozen targets close; all five ambient Kähler interfaces remain open. The
 full scoped statement is [Theory 87](theory-87.md).
+
+## Theory 88 — Coxeter–Lyapunov incidence geometry
+
+Theory 88 realizes the minimal rank-two successor to the stratified
+extension packet. The universal scalar `A3` chain has four support strata,
+support-indexed stabilizer/End/Ext ranks, and an intrinsic character split
+
+\[
+ \operatorname{Ext}^1_0=\chi_{12}\oplus\chi_{23}.
+\]
+
+Its composite `ba` vanishes to second order, so the mixed Hessian, the
+codimension-two Rees face, and the graph relation `c-ba` detect information
+that the first response cannot. This gives poly, factorization, Core, ETP,
+and guarded EML exact ports without identifying their observer types.
+
+Cross-ratio symmetry has kernel `V4`, whereas the induced action on the `A3`
+root lattice is faithful. Coxeter relations become closed higher cells;
+pure braids, changing heart orientation, and functor-level coherence remain
+typed residuals. The quotient tower `24→6→3` distinguishes label history,
+cross-ratio chart, and boundary pairing.
+
+For a loop-free partial shift with incidence `B`, source mass satisfies
+
+\[
+ m'=\sum_e\beta_e(B^T\cos\theta)_e(B^T\theta)_e\le0.
+\]
+
+Paths converge to zero. Positive cycles converge to their conserved
+geometric-mean circulation, and the stationary cone is
+`ker(B)∩R^E_{≥0}≅R^{b1}_{≥0}`. The relative fold
+`β↦(Bβ,PHβ)` is lossless and isolates the homology that plain incidence
+forgets. On the `A3` interior the two coordinates self-balance with sharp
+`t^-1` and mass `t^-2` constants despite crossing coordinate sign walls.
+
+The graph potential `|a|²+|b|²+τ|c-ba|²` is a flat pullback and its graph
+moment equals `B(|a|²,|b|²)`. This is the exact common seam among relation
+geometry, moment, curvature, fold, and flow. A live two-arm star has the
+additional matrix entry `conjugate(a)b`; scalar incidence loses it and its
+spectrum. Branching therefore opens a matrix-valued Lyapunov frontier
+rather than invalidating the sparse theorem.
+
+The common schema now has seven dependent regions and 44 fields. Six rank
+kinds—stack, chain, Ext, response, Rees codimension, and rewrite—coexist as
+relative object-per-dimension coordinates. After proof-only promotion the
+grammar has 561 productions and the atlas has 535 nodes, 1,092 edges, 306
+higher cells, and 253 residuals. All 30 frozen targets close; all five
+ambient Kähler interfaces remain open. The full theorem and boundary are
+[Theory 88](theory-88.md).

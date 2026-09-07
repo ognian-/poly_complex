@@ -1840,3 +1840,68 @@ deformation in one cell. A negative result should isolate whether the missing
 datum is derived orientation, metric coupling, or obstruction rank. Search
 may prioritize paths in the enlarged chart, but native proofs and independent
 reconstruction remain the only promotion authority.
+
+## 41. Feedback from Coxeter–Lyapunov incidence geometry
+
+Works 1645–1678 publish Theory 88 and raise the global relation complex to
+535 nodes, 1,092 typed edges, 306 higher cells, and 253 residual signatures.
+The persistent grammar has 561 productions. All 30 prospectively frozen
+targets close, 24 reflective paths remain available, and heuristic search
+again promotes no theorem.
+
+The shared-vertex obstruction from the previous slice was not a failure of
+source-mass monotonicity. On the equioriented scalar `A3` chain, the true
+mass derivative is an incidence edge sum and stays strictly negative across
+both coordinate sign walls. The flow is global, its positive interior
+self-balances with sharp constants, and the proof extends to every finite
+loop-free partial shift. Paths collapse; cycles retain `H1`, conserve the
+edge product, and converge to geometric-mean circulation. Topology now
+selects the attractor rather than merely decorating it.
+
+The deformation and symmetry lanes have also become more structural. The
+two arrow classes are intrinsically separated by torus characters, while the
+path composite first appears in the mixed Hessian and double Rees wall.
+Cross-ratio loses a Klein-four label kernel, but the root lattice restores a
+faithful `S4` action. Coxeter cells close exactly, while pure braid history,
+heart orientation, and derived natural coherence remain distinct residual
+levels. This is a reusable pattern: an effective quotient should be paired
+with a faithful lift and a typed history fibre.
+
+The incidence fold is now a general exact residual transfer:
+`β↦(Bβ,PHβ)` is injective for every finite incidence matrix. In the proved
+dynamic sector, this same kernel is the stationary cone. The graph Kähler
+potential for `c=ba` has moment exactly `B(|a|²,|b|²)`, joining polynomial
+relation, factorization, moment, curvature, topology, and flow on one carrier.
+
+The branching hostile identifies the next frontier with unusual precision.
+For `T=aE12+bE13`, full curvature contains `conjugate(a)b`; the incidence
+diagonal omits it and changes the spectrum. But this fork orientation is
+also reached from a chain orientation by `A3` reflection/changing-heart
+geometry. The next campaign should therefore build one
+**reflection-covariant matrix moment/Lyapunov atlas** rather than pursue
+branching dynamics and derived coherence separately:
+
+1. construct full commutator/moment cells for every orientation of `A3` and
+   identify their scalar incidence faces;
+2. lift simple Coxeter reflections to guarded BGP/derived adapters and compute
+   transition data on the matrix curvature and mass functional;
+3. seek a common matrix-valued dissipation identity, with an explicit
+   near-kernel or counterexample fallback on the two-arm fork;
+4. compare its spectral, determinant, Newton, factorization, and graph-Kähler
+   observers while retaining phase and eigenvector residuals; and
+5. test the first braid coherence loop at functor, moment, and Lyapunov
+   levels before attempting `A4` or arbitrary quivers.
+
+A positive result would simultaneously enlarge the bounded sector of
+Question 5.18 and build the changing-apartment machinery needed near
+Conjecture 7.10. A negative result should isolate whether the obstruction is
+spectral branch choice, lack of metric covariance, non-natural reflection,
+or genuinely nonlocal dynamics. Higher rank should remain an incubation
+lane until this minimal reflected `A3` square closes or fails sharply.
+
+The campaign also confirms a roadmap policy: search gains power when
+residuals are promoted as searchable objects. `V4`, pure braids, cycle
+`H1`, and branching phase all increased connectivity without being declared
+zero. Future grammar growth should continue to reward such faithful lifts
+and obstruction-bearing routes, with native proof and fresh reconstruction
+as the sole admission boundary.

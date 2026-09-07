@@ -1,6 +1,6 @@
 # Coxeter--Lyapunov incidence geometry campaign
 
-Status: active. Date: 2026-09-07. Works 1645--1678.
+Status: complete. Date: 2026-09-07. Works 1645--1678.
 
 ## Governing question
 

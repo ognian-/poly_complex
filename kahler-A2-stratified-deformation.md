@@ -51,4 +51,42 @@ The closure of the open orbit meets the split point. This is the first
 stratification the campaign will compare with cross-ratio boundary,
 valuation walls, and metric compactification; none is identified yet.
 
+## 2. The tangent complex detects the extension direction
+
+The infinitesimal gauge action at \(u\) is the two-term complex
+
+\[
+ C_u^\bullet=\left[k^2\xrightarrow{[-u\;u]}k\right]
+\tag{A2D.5}
+\]
+
+in degrees \((-1,0)\).
+
+### Proposition 2 (stack tangent and rank jump)
+
+There are natural identifications
+
+\[
+ H^{-1}(C_u^\bullet)\cong\operatorname{End}(M_u),
+ \qquad
+ H^0(C_u^\bullet)\cong\operatorname{Ext}^1(M_u,M_u).
+\tag{A2D.6}
+\]
+
+At the split point their dimensions are \((2,1)\). At every nonsplit point
+they are \((1,0)\). In particular, the coarse open orbit is rigid while the
+closed point has one genuine normal deformation direction in addition to
+its larger infinitesimal isotropy.
+
+Proof. The standard hereditary-quiver deformation complex is
+\(\bigoplus_i\operatorname{End}(V_i)\to
+\bigoplus_{a:i\to j}\operatorname{Hom}(V_i,V_j)\), with differential
+\((\xi_i)\mapsto(\xi_jM_a-M_a\xi_i)\). In dimension vector \((1,1)\)
+this is (A2D.5). Its rank is zero at \(u=0\) and one otherwise, giving the
+stated kernel and cokernel dimensions. \(\square\)
+
+The Euler difference \(\dim\operatorname{End}-\dim\operatorname{Ext}^1=1\)
+is constant across both strata. The separate ranks, not their difference,
+carry the singularity.
+
 > **Freeze evidence, not ontology.**

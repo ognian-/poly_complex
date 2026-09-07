@@ -142,4 +142,43 @@ Ext generator is displayed, and a nonzero sewing coefficient. Forgetting a
 guard does not destroy the relation; it moves it to the corresponding
 quotient torsor.
 
+## 4. Full permutation symmetry requires an orientation-changing chart
+
+The \(S_4\)-action on ordered lines factors through the six cross-ratio
+transforms, each occurring with the four-element Klein kernel. The nodal
+equation itself is symmetric under swapping its two branches. The attachment
+to a *fixed* oriented \(A_2\) category is not.
+
+### Proposition 4 (fixed-abelian permutation obstruction)
+
+For \(Q_+=(1\to2)\),
+
+\[
+ \dim\operatorname{Ext}^1_{Q_+}(S_1,S_2)=1,
+ \qquad
+ \dim\operatorname{Ext}^1_{Q_+}(S_2,S_1)=0.
+\tag{CRN.11}
+\]
+
+Consequently, any permutation that exchanges the two node branches *and*
+their assignments to \(S_1,S_2\) cannot lift to an automorphism of the
+normal--Ext torsor within \(\operatorname{Rep}(Q_+)\): it would require an
+isomorphism between spaces of dimensions one and zero. Thus the full ordered
+\(S_4\)-symmetry is sharply obstructed in one fixed abelian chart.
+
+The minimal reopening is orientation-tagged. Introduce
+\(Q_-=(2\to1)\), for which
+\(\operatorname{Ext}^1_{Q_-}(S_2,S_1)\cong k\), and use the standard
+derived reflection equivalence
+
+\[
+ D^b\operatorname{Rep}(Q_+)\simeq D^b\operatorname{Rep}(Q_-)
+\tag{CRN.12}
+\]
+
+as a transition between charts. This is a typed derived adapter, not an
+abelian equality and not yet a coherent \(S_4\)-action. The obstruction
+closes the fixed-category target; constructing all derived coherence cells
+remains a future strengthening.
+
 > **Freeze evidence, not ontology.**

@@ -193,6 +193,13 @@ def p_adic_log_base(value: int) -> int:
     return (3 * r - 9 * INV2 * r * r + 9 * r * r * r) % MODULUS
 
 
+def p_adic_exp_base(value: int) -> int:
+    if value % 3:
+        raise ValueError("base exponential requires a value in 3A")
+    r = (value % MODULUS) // 3
+    return (1 + 3 * r + 9 * INV2 * r * r + 9 * INV2 * r * r * r) % MODULUS
+
+
 def principal_inverse(value):
     if value not in PRINCIPAL_EXTENSION_UNITS:
         raise ValueError("only principal units are supported")

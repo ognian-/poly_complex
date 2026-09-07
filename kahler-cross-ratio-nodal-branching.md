@@ -181,4 +181,54 @@ abelian equality and not yet a coherent \(S_4\)-action. The obstruction
 closes the fixed-category target; constructing all derived coherence cells
 remains a future strengthening.
 
+## 5. Chart derivatives close, while logarithmic monodromy remains
+
+On the common open stratum, differentiating (CRN.2) gives
+
+\[
+ \frac{dq_1}{dq_0}=-1,
+ \qquad
+ \frac{dq_\infty}{dq_0}=-q_0^{-2},
+ \qquad
+ \frac{dq_\infty}{dq_1}=(1-q_1)^{-2}.
+\tag{CRN.13}
+\]
+
+### Proposition 5 (first Cech coherence and residual monodromy)
+
+The transition derivatives satisfy the exact triple-overlap cocycle
+
+\[
+ \frac{dq_\infty}{dq_1}\frac{dq_1}{dq_0}
+ =\frac{dq_\infty}{dq_0}.
+\tag{CRN.14}
+\]
+
+Consequently, if \(du=\lambda_i,dq_i\), the framing-torsor coordinates
+transform contragrediently and also close:
+
+\[
+ \lambda_1=-\lambda_0,
+ \qquad
+ \lambda_\infty=-q_0^2\lambda_0
+ =(1-q_1)^2\lambda_1.
+\tag{CRN.15}
+\]
+
+The algebraic normal line and its torsor have trivial monodromy around a
+puncture. The logarithmic lift does not: for a loop of winding \(w\),
+
+\[
+ \log q\longmapsto\log q+2\pi i w,
+ \qquad
+ \frac{1}{2\pi i}\oint\frac{dq}{q}=w\in\mathbb Z.
+\tag{CRN.16}
+\]
+
+This integer is invariant under \(q'=q\,h(q)\) with \(h(0)\ne0\), because
+\(d\log h\) has zero residue. Thus the first higher cell has a closed
+ordinary Cech face and a separately typed logarithmic monodromy residual.
+The scalar normal coordinate cannot see the residual, and no derived
+orientation coherence is inferred from it.
+
 > **Freeze evidence, not ontology.**

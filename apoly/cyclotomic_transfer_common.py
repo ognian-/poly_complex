@@ -155,3 +155,42 @@ def principal_unit_orbit(value: int, p: int, precision: int):
     units = tuple(x for x in range(modulus) if x % p == 1)
     return tuple(sorted({(value * unit) % modulus for unit in units}))
 
+
+# Exact Q(zeta_3) helpers, with zeta_3^2 + zeta_3 + 1 = 0.
+def z3_add(x, y):
+    return (Q(x[0]) + Q(y[0]), Q(x[1]) + Q(y[1]))
+
+
+def z3_mul(x, y):
+    a, b = map(Q, x)
+    c, d = map(Q, y)
+    return (a * c - b * d, a * d + b * c - b * d)
+
+
+def z3_pow(exponent: int):
+    return ((Q(1), Q(0)), (Q(0), Q(1)), (Q(-1), Q(-1)))[exponent % 3]
+
+
+def z3_poly_mul(left, right):
+    out = defaultdict(lambda: (Q(0), Q(0)))
+    for i, a in left.items():
+        for j, b in right.items():
+            out[i + j] = z3_add(out[i + j], z3_mul(a, b))
+    return {i: value for i, value in out.items() if value != (0, 0)}
+
+
+def z3_rotate_q(poly, amount: int):
+    return {i: z3_mul(value, z3_pow(amount * i)) for i, value in poly.items()}
+
+
+def z3_orbit_norm_poly(poly):
+    out = {0: (Q(1), Q(0))}
+    for amount in range(3):
+        out = z3_poly_mul(out, z3_rotate_q(poly, amount))
+    return out
+
+
+def z3_poly_tuple(poly):
+    def scalar(value):
+        return int(value) if value.denominator == 1 else (value.numerator, value.denominator)
+    return tuple((i, scalar(a), scalar(b)) for i, (a, b) in sorted(poly.items()))

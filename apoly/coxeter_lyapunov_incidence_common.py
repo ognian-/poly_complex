@@ -70,6 +70,34 @@ def rank_q(matrix) -> int:
     return rank
 
 
+def determinant(matrix):
+    size = len(matrix)
+    if any(len(row) != size for row in matrix):
+        raise ValueError("determinant requires a square matrix")
+    work = [[Q(value) for value in row] for row in matrix]
+    answer = Q(1)
+    for column in range(size):
+        pivot = next(
+            (row for row in range(column, size) if work[row][column]),
+            None,
+        )
+        if pivot is None:
+            return Q(0)
+        if pivot != column:
+            work[column], work[pivot] = work[pivot], work[column]
+            answer = -answer
+        pivot_value = work[column][column]
+        answer *= pivot_value
+        for row in range(column + 1, size):
+            if work[row][column]:
+                scale = work[row][column] / pivot_value
+                work[row] = [
+                    left - scale * right
+                    for left, right in zip(work[row], work[column])
+                ]
+    return answer
+
+
 def matmul(left, right):
     return tuple(tuple(
         sum(left[i][k] * right[k][j] for k in range(len(right)))

@@ -60,4 +60,54 @@ The cross ratio is therefore an effective symmetry observer but not a
 faithful label observer. The missing \(V_4\) information must be retained
 as a residual or lifted to a richer carrier.
 
+## 2. The \(A_3\) root lattice restores all four labels
+
+Let
+
+\[
+ \Lambda_{A_3}=\{(x_1,x_2,x_3,x_4)\in\mathbb Z^4:
+ x_1+x_2+x_3+x_4=0\},
+\tag{A3C.5}
+\]
+
+with simple-root basis
+\(\alpha_1=e_1-e_2,\alpha_2=e_2-e_3,\alpha_3=e_3-e_4\).
+
+### Proposition 2 (faithful integral lift)
+
+Coordinate permutation gives a faithful integral representation
+
+\[
+ \rho_{\mathrm{root}}:S_4\hookrightarrow
+ \operatorname{GL}(\Lambda_{A_3})\cong\operatorname{GL}_3(\mathbb Z).
+\tag{A3C.6}
+\]
+
+It permutes transitively the twelve signed roots
+\(\{e_i-e_j:i\ne j\}\). Every representing matrix has determinant equal
+to the sign of its label permutation. In particular, the three nonidentity
+elements of the cross-ratio kernel \(V_4\) act nontrivially on
+\(\Lambda_{A_3}\).
+
+Proof. If a coordinate permutation fixes \(\Lambda_{A_3}\) pointwise, it
+fixes every difference \(e_i-e_j\), hence every label and is the identity.
+The simple-root coordinate formula gives 24 distinct unimodular integral
+matrices, and direct action sends any signed root to any other. Restricting
+the four-dimensional permutation representation to the invariant diagonal
+line and its rank-three quotient shows that the determinant on
+\(\Lambda_{A_3}\) is the permutation sign. \(\square\)
+
+Thus there is a typed comparison
+
+\[
+ \rho_{\mathrm{root}}(S_4)
+ \longrightarrow S_4/V_4
+ \cong S_3,
+\tag{A3C.7}
+\]
+
+whose fibre residual is exactly \(V_4\). The root lattice is a faithful
+label lift of the anharmonic action; it is not an identification of roots
+with cross-ratio values.
+
 > **Freeze evidence, not ontology.**

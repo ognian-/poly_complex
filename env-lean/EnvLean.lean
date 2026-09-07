@@ -45,3 +45,4 @@ import EnvLean.HigherCorankAdjoint
 import EnvLean.ReflectiveSolidHarmonic
 import EnvLean.RelativeResidualEnvelope
 import EnvLean.ResidualHarmonicComparison
+import EnvLean.KrasnerResidualGeometry

@@ -1,6 +1,6 @@
 # Reflected matrix--tropical incidence geometry campaign
 
-Status: active. Date: 2026-09-07. Works 1679--1728.
+Status: complete. Date: 2026-09-07. Works 1679--1728.
 
 ## Governing question
 
@@ -100,3 +100,13 @@ routes survive in the global relation complex.  Historical Works are not
 replayed.
 
 > **Freeze evidence, not ontology.**
+
+## Completed outcome
+
+All 50 Works and all 46 frozen targets close at their stated scope. The
+campaign publishes [Theory 89](theory-89.md), a 607-production grammar, and
+a global atlas with 585 nodes, 1,190 typed edges, 362 higher cells, and 289
+residual signatures. The 40 heuristic routes remain discovery memory with
+zero theorem authority. The exact source advance is scalar-quiver
+monotonicity and scalar-forest convergence; higher-rank matrix flow and all
+ambient Kähler conjectures remain open.

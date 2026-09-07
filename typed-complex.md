@@ -7021,3 +7021,52 @@ grammar has 561 productions and the atlas has 535 nodes, 1,092 edges, 306
 higher cells, and 253 residuals. All 30 frozen targets close; all five
 ambient Kähler interfaces remain open. The full theorem and boundary are
 [Theory 88](theory-88.md).
+
+## Theory 89 — reflected matrix--tropical incidence geometry
+
+Theory 89 resolves the scalar branching boundary by separating two
+observers. For a simple scalar quiver,
+
+\[
+ K_{\rm src}=\sum_e[T_e^*,T_e]=\operatorname{diag}(B\beta),
+ \qquad
+ K_{\rm flat}=[(\sum_eT_e)^*,\sum_eT_e]
+              =K_{\rm src}+R_{\rm cross}.
+\]
+
+On \(A_3\), vertex-idempotent pinching recovers the source term and its
+complement recovers the cross-arm Gram residual. Chains have zero residual;
+live forks retain \(\bar a b\), its framed phase, and spectral projector. This
+turns the old branching obstruction into a lossless relative fold.
+
+At the actual source observer, mass is nonincreasing on every finite
+loop-free scalar quiver and its equality cone is
+\(\ker B\cap\mathbb R_{\ge0}^{E}\). Every scalar forest flow is global and
+converges to zero. On the four \(A_3\) charts, flattened spectral mass is a
+second strict Lyapunov observer along the source flow, even though an
+autonomous flattened flow leaves diagonal metrics. Middle BGP flow
+covariance holds on the imaginary central slice and fails generically.
+
+The reflection lane is now a guarded BGP/derived/root tower. Only middle-fork
+reflection preserves dimension \((1,1,1)\); endpoint reflection requires a
+two-term derived residual invisible on \(K_0\). Root Coxeter cells close, but
+heart and braid histories remain.
+
+The tropical lane becomes coefficient- and ideal-sensitive. It retains
+valuations, residues, Rees tails, initial ideals, Gröbner chambers,
+characteristic Newton supports, tropical eigenvalue slopes, primitive
+balancing, and the graphic Bergman cycle control. The chain term \(ba\) and
+fork term \(\bar a b\) share coarse arm grade, norm, and boundary character
+but have bidegrees \((2,0)\) and \((1,1)\). Their adapter therefore retains
+star polarity rather than identifying them.
+
+Logarithmic source flow has zero naïve tropical boundary. Its first response
+is \(\kappa B^{\mathsf T}B e^{-w}\), so a response jet is load-bearing.
+Together, source/cross and initial/tail splittings form a residual-complete
+dependent packet spanning poly, factorization, ETP, guarded EML, fold, Work2,
+Kähler, and object-per-dimension ports.
+
+After proof-only promotion the grammar has 607 productions and the atlas has
+585 nodes, 1,190 edges, 362 higher cells, and 289 residual signatures. All
+46 targets close; five ambient Kähler interfaces remain open. The full
+scoped theorem is [Theory 89](theory-89.md).

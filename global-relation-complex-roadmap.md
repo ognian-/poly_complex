@@ -1905,3 +1905,50 @@ residuals are promoted as searchable objects. `V4`, pure braids, cycle
 zero. Future grammar growth should continue to reward such faithful lifts
 and obstruction-bearing routes, with native proof and fresh reconstruction
 as the sole admission boundary.
+
+## 42. Feedback from reflected matrix--tropical incidence geometry
+
+Works 1679--1728 publish Theory 89. The persistent grammar now has 607
+productions; the global relation complex has 585 nodes, 1,190 typed edges,
+362 higher cells, and 289 residual signatures. Ten frozen queries retain 40
+routes through 22 operations with zero heuristic theorem promotions.
+
+The main correction is structural. Source curvature and flattened adjacency
+curvature are not rival formulas. They are complementary observers joined by
+vertex-idempotent pinching and its cross-arm kernel. This recovers the scalar
+source theorem on arbitrary branching quivers while preserving the richer
+fork phase and eigenprojector needed by matrix geometry. Future work should
+default to idempotent-indexed observer families before asking for one matrix
+invariant.
+
+The tropical front also crosses a maturity threshold. Coefficient valuation,
+leading residue, ideal-level initial data, Newton slopes, and Bergman cycle
+control now coexist. However the logarithmic source flow proves that
+tropical support alone loses all boundary speed: its naïve limit is zero and
+the first response is the smooth field
+\(\kappa B^{\mathsf T}B e^{-w}\). The roadmap should therefore treat response
+order as an independent object-per-dimension coordinate and tropicalize
+filtered responses rather than values alone.
+
+The next high-impact campaign should build a **higher-rank idempotent--Rees
+response fibration** in the smallest non-scalar BGP laboratories. It should:
+
+1. compute source and flattened matrix curvature with vertex and arrow
+   idempotents, classifying the exact cross-Peirce kernel;
+2. seek a source-native trace/spectral Lyapunov identity and test autonomous
+   metric evolution with noncommuting blocks;
+3. lift BGP reflection across rank changes with derived-heart and central-
+   parameter transport, not just root matrices;
+4. attach valuations to spectral flags and compare the response-scaled limit
+   with HN polygons or Euclidean-building directions;
+5. form ideal-level Rees degenerations of the matrix moment relations and
+   retain residues whenever leading eigenvalues collide; and
+6. expose the resulting packet to perfectoid and condensed receivers only
+   after a finite exact realization exists.
+
+The successor should use at least one positive low-rank chart, one
+noncommuting hostile chart, and one rank-jump chart. A failed Lyapunov or
+tropical comparison is a successful outcome when it isolates a new
+projector, filtration, central-charge, or derived residual. Search may rank
+these charts, but native proof and independent reconstruction remain the
+admission boundary.

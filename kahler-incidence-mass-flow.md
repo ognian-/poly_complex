@@ -372,4 +372,46 @@ does not prove that no matrix-valued Lyapunov function exists on branching
 graphs; the full noncommutative functional calculus remains a deliberately
 open lane.
 
+## 8. Source-facing flow verdict
+
+For a partial shift with diagonal metric, the source metric equation
+\(h_v^{-1}\dot h_v=-\theta_v\) gives
+
+\[
+ \frac d{dt}\log\beta_e
+ =\frac d{dt}(\log h_{t(e)}-\log h_{h(e)})
+ =\theta_{h(e)}-\theta_{t(e)}
+ =(B^T\theta)_e.
+\tag{ILF.25}
+\]
+
+Thus (ILF.2) is the actual restriction of the source flow, not an auxiliary
+gradient model.
+
+### Theorem 8 (bounded Question 5.18 closure)
+
+All five frozen Question 5.18 obligations close for every finite loop-free
+partial shift with diagonal positive metric and one upper-half-plane
+central parameter:
+
+1. the genuine source curvature is
+   \(\Omega=\operatorname{diag}(z+B\beta)\);
+2. \(y>0\) puts every argument on the common branch \((0,\pi)\);
+3. the source metric flow is (ILF.25), global on every support face;
+4. its source mass derivative is exactly (ILF.4);
+5. the sign is nonpositive, with equality precisely on the cycle
+   \(H_1\)-circulation cone.
+
+Paths converge to zero; positive cycles converge to their conserved
+geometric-mean circulation; arbitrary partial shifts split componentwise.
+For the coupled \(A_3\) interior, the sharper constants
+(ILF.10)--(ILF.11) hold.
+
+Question 5.18 remains open in its ambient scope. A live branching fork
+already leaves diagonal incidence curvature, and the present proof does not
+cover general quivers, arbitrary metrics, mixed differentials, or
+noncommuting spectral branch evolution. The result closes a broad native
+sector and identifies its first exact boundary; it does not rename the
+source question as a theorem.
+
 > **Freeze evidence, not ontology.**

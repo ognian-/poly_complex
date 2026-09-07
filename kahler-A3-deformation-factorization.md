@@ -205,4 +205,69 @@ This order statement is sharp. The families \((a,b)=(t,t)\) and
 second-order coefficients \(1\) and \(2\). Thus the linear composite jet
 cannot replace the arrow-wise KS pair.
 
+## 5. Two Rees orders meet on the composite Newton wall
+
+Over a valued field write the effective arrow orders after a chosen relative
+lattice rescaling as \(\rho_a,\rho_b\). The model is integral exactly when
+
+\[
+ \rho_a\ge0,\qquad \rho_b\ge0.
+\tag{A3D.13}
+\]
+
+Inside this quadrant, an arrow survives degree-zero reduction precisely on
+its coordinate wall. The composite has order
+
+\[
+ \rho_c=\rho_a+\rho_b,
+\tag{A3D.14}
+\]
+
+so it survives exactly at the intersection
+\(\rho_a=\rho_b=0\). A negative coordinate is an invalid lattice model,
+not a third reduction type.
+
+### Proposition 5 (Rees--Newton--factorization ledger)
+
+The nine sign regions for \((\rho_a,\rho_b)\) consist of five invalid
+regions and four integral faces:
+
+| sign of \(\rho_a,\rho_b\) | initial \(a\) | initial \(b\) | initial \(ba\) |
+|---|---|---|---|
+| \(+,+\) | \(0\) | \(0\) | \(0\) |
+| \(0,+\) | \(\bar a\) | \(0\) | \(0\) |
+| \(+,0\) | \(0\) | \(\bar b\) | \(0\) |
+| \(0,0\) | \(\bar a\) | \(\bar b\) | \(\bar b\bar a\) |
+| either coordinate \(-\) | invalid | invalid | invalid |
+
+For an independent graph coordinate \(c\), the Newton segment of
+\(f=c-ba\) has the complete initial-form fan
+
+\[
+ \operatorname{in}_{\rho}(f)=
+ \begin{cases}
+ c,&\rho_c<\rho_a+\rho_b,\\
+ c-ba,&\rho_c=\rho_a+\rho_b,\\
+ -ba,&\rho_c>\rho_a+\rho_b.
+ \end{cases}
+\tag{A3D.15}
+\]
+
+Proof. Multiplicativity of the valuation gives (A3D.14), and reduction of
+an integral coefficient retains exactly order zero. The two monomials of
+\(f\) have weights \(\rho_c\) and \(\rho_a+\rho_b\); taking those of
+minimum weight yields (A3D.15). Finally
+
+\[
+ k[a,b,c]/(c-ba)\cong k[a,b],
+\tag{A3D.16}
+\]
+
+so \(c-ba\) is prime, while \(V(ba)=V(a)\cup V(b)\) is the normal-crossing
+factorization divisor. \(\square\)
+
+The intersection wall therefore carries more than either coordinate wall:
+it is exactly where the mixed second response, composite initial form, and
+two-factor incidence are simultaneously visible.
+
 > **Freeze evidence, not ontology.**

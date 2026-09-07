@@ -119,4 +119,70 @@ sign wall while remaining in one compact mass sublevel. The split metric
 is a global attractor for the source's \(A_3\) model, not merely a locally
 stable fixed point.
 
+## 3. The coupled interior self-balances at a sharp rate
+
+Write \(L=|z|=\sqrt{x^2+y^2}\) and
+\(\kappa=y/L^2\). Taylor expansion at \(r=0\) gives
+
+\[
+ \theta(z+r)=\theta(z)-\kappa r+O(r^2).
+\tag{ILF.8}
+\]
+
+Hence, with \(u=\beta_1+\beta_2\) and \(d=\beta_1-\beta_2\),
+
+\[
+ \begin{aligned}
+ u'&=-\frac{\kappa}{2}(u^2+3d^2)+O(u^3),\\
+ d'&=-2\kappa u d+O(u^3).
+ \end{aligned}
+\tag{ILF.9}
+\]
+
+### Theorem 3 (interior balancing and mass asymptotics)
+
+For every interior initial condition \(\beta_1(0),\beta_2(0)>0\),
+
+\[
+ \frac{\beta_1}{\beta_2}\longrightarrow1,\qquad
+ t\beta_1(t),t\beta_2(t)\longrightarrow\frac{L^2}{y},
+\tag{ILF.10}
+\]
+
+and
+
+\[
+ t^2\bigl(m(\beta(t))-3L\bigr)\longrightarrow L.
+\tag{ILF.11}
+\]
+
+Proof. Theorem 2 makes \(u\to0\). Uniformly for \(|d|\le u\), (ILF.9)
+implies \(u'\asymp-u^2\), so \(u\asymp t^{-1}\) and
+\(\int^\infty u\,dt=\infty\). For \(\delta=d/u\),
+
+\[
+ \delta'=-\frac{3\kappa}{2}u\delta(1-\delta^2)+O(u^2).
+\tag{ILF.12}
+\]
+
+Interior positivity gives \(|\delta|<1\); the divergent damping and
+integrable \(O(u^2)\) perturbation force \(\delta\to0\). Substitution into
+the first line of (ILF.9) yields
+\((1/u)'\to\kappa/2\), proving (ILF.10).
+
+Finally,
+
+\[
+ |z+r|=L+\frac{x}{L}r+\frac{y^2}{2L^3}r^2+O(r^3).
+\tag{ILF.13}
+\]
+
+The linear terms cancel because \(\sum_v r_v=0\), while (ILF.10) gives
+\(tr\to(-L^2/y,0,L^2/y)\). Equation (ILF.11) follows. \(\square\)
+
+The invariant axes form a separate asymptotic stratum. There
+\(t\beta\to L^2/(2y)\) and
+\(t^2(m-3L)\to L/4\). Thus the interior constant is genuinely coupled and
+cannot be inferred from the one-arrow sector.
+
 > **Freeze evidence, not ontology.**

@@ -160,3 +160,28 @@ def rank_q(matrix):
 def graphic_rank(vertices: int, edge_set, all_edges):
     chosen=[all_edges[i] for i in edge_set]
     return rank_q(incidence(tuple((u,v,str(i)) for i,(u,v) in enumerate(chosen)),vertices))
+
+
+def emit_artifact(identifier: str, archive_path: str, body: dict, checks: dict,
+                  *, write: bool = False):
+    """Seal, optionally write, and verify a deterministic campaign artifact."""
+    from cotangent_ramification_common import (
+        check_all, payload_bytes, root, seal_payload, sha256_bytes,
+    )
+    passed, failures = check_all(checks)
+    data = seal_payload({
+        "format_version": 1, "identifier": identifier.replace("/v1", "-evidence/v1"),
+        **body, "checks": checks, "check_count": len(checks), "passed": passed,
+        "failures": failures, "historical_work_replays": 0,
+    })
+    raw = payload_bytes(data); target = root() / archive_path
+    if write: target.write_bytes(raw)
+    committed = target.exists() and target.read_bytes() == raw
+    report = {
+        "identifier": identifier, "archive_path": archive_path,
+        "archive_sha256": sha256_bytes(raw), "checks": len(checks)+1,
+        "passed": passed+int(committed), "failures": failures+int(not committed),
+    }
+    print(report)
+    if report["failures"]: raise SystemExit(1)
+    return data

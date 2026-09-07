@@ -209,4 +209,56 @@ The cospan compares ordered scale geometry. It does not identify real
 logarithms with a valuation group or an ideal metric endpoint with a residue
 representation.
 
+## 5. A shared vertex is the first coupling obstruction
+
+The orthogonal-product proof ceases to apply already for the three-dimensional
+chain
+
+\[
+ T=aE_{12}+bE_{23},
+ \qquad
+ \beta_1=|a|^2h_1/h_2,
+ \quad \beta_2=|b|^2h_2/h_3.
+\tag{SJF.15}
+\]
+
+Its curvature and flow are
+
+\[
+ [T^{*h},T]=
+ \operatorname{diag}(-\beta_1,\beta_1-\beta_2,\beta_2),
+\tag{SJF.16}
+\]
+
+\[
+ \frac{\beta_1'}{\beta_1}
+ =\arg(z+\beta_1-\beta_2)-\arg(z-\beta_1),
+\qquad
+ \frac{\beta_2'}{\beta_2}
+ =\arg(z+\beta_2)-\arg(z+\beta_1-\beta_2).
+\tag{SJF.17}
+\]
+
+### Proposition 5 (minimal coupled sign wall)
+
+Because the argument is strictly decreasing in its real coordinate,
+
+\[
+ \operatorname{sign}(\beta_1')=-\operatorname{sign}(2\beta_1-\beta_2),
+ \qquad
+ \operatorname{sign}(\beta_2')=-\operatorname{sign}(2\beta_2-\beta_1).
+\tag{SJF.18}
+\]
+
+Both coordinates decrease only in the cone
+\(\beta_1/2<\beta_2<2\beta_1\). Outside it, the smaller coordinate can grow;
+on either wall it is instantaneously stationary. Thus coordinatewise
+Jordan monotonicity and the sum of independent block masses do not extend
+through a shared vertex.
+
+This is not a counterexample to global source-mass monotonicity. The correct
+chain mass uses the three coupled curvature eigenvalues in (SJF.16), and may
+have a different Lyapunov mechanism. What fails is exactly the product proof
+and its separable Lyapunov function. Arbitrary coupling remains open.
+
 > **Freeze evidence, not ontology.**

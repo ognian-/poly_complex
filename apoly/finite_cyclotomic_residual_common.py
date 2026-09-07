@@ -1,0 +1,116 @@
+"""Exact arithmetic for R=(Z/27Z)[z]/(z^2+z+1)."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from itertools import product
+
+MODULUS = 27
+ZERO = (0, 0)
+ONE = (1, 0)
+ZETA = (0, 1)
+PI = (1, -1)  # 1-zeta; coordinates are normalized by every operation.
+
+
+def elt(a: int, b: int = 0) -> tuple[int, int]:
+    return (a % MODULUS, b % MODULUS)
+
+
+ELEMENTS = tuple(elt(a, b) for a, b in product(range(MODULUS), repeat=2))
+
+
+def add(x, y):
+    return elt(x[0] + y[0], x[1] + y[1])
+
+
+def neg(x):
+    return elt(-x[0], -x[1])
+
+
+def sub(x, y):
+    return add(x, neg(y))
+
+
+def mul(x, y):
+    a, b = x
+    c, d = y
+    return elt(a * c - b * d, a * d + b * c - b * d)
+
+
+def power(x, exponent: int):
+    if exponent < 0:
+        raise ValueError("negative powers are not defined on all elements")
+    out, base = ONE, x
+    while exponent:
+        if exponent & 1:
+            out = mul(out, base)
+        base = mul(base, base)
+        exponent //= 2
+    return out
+
+
+def conjugate(x):
+    a, b = x
+    return elt(a - b, -b)
+
+
+def trace(x) -> int:
+    a, b = x
+    return (2 * a - b) % MODULUS
+
+
+def norm(x) -> int:
+    a, b = x
+    return (a * a - a * b + b * b) % MODULUS
+
+
+def embed(a: int):
+    return elt(a, 0)
+
+
+def mu3_action(power_of_zeta: int, x):
+    return mul(power(ZETA, power_of_zeta % 3), x)
+
+
+def mu3_orbit(x):
+    return tuple(sorted({mu3_action(j, x) for j in range(3)}))
+
+
+def orbit_product(x):
+    out = ONE
+    for j in range(3):
+        out = mul(out, mu3_action(j, x))
+    return out
+
+
+def v3(value: int) -> int:
+    value %= MODULUS
+    if value == 0:
+        return 3
+    depth = 0
+    while value % 3 == 0:
+        value //= 3
+        depth += 1
+    return depth
+
+
+@lru_cache(maxsize=None)
+def pi_power_ideal(depth: int) -> frozenset[tuple[int, int]]:
+    if not 0 <= depth <= 6:
+        raise ValueError("depth must lie between 0 and 6")
+    generator = power(elt(*PI), depth)
+    return frozenset(mul(generator, x) for x in ELEMENTS)
+
+
+def pi_valuation(x) -> int:
+    """Truncated (1-zeta)-adic depth in R; zero has terminal depth six."""
+    return max(depth for depth in range(7) if x in pi_power_ideal(depth))
+
+
+def is_unit(x) -> bool:
+    return pi_valuation(x) == 0
+
+
+def multiplication_matrix(x):
+    a, b = x
+    return ((a % MODULUS, (-b) % MODULUS), (b % MODULUS, (a - b) % MODULUS))

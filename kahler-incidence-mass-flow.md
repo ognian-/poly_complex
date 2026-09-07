@@ -240,4 +240,48 @@ This is a genuine arbitrary-length theorem, but its hypothesis is sparse:
 the weighted adjacency must remain a partial shift. Branching is not
 silently included.
 
+## 5. A directed cycle retains its \(H_1\) circulation
+
+For a directed \(n\)-cycle, the cyclic weighted shift still has diagonal
+commutator \(r=B_{C_n}\beta\), but now
+
+\[
+ \ker B_{C_n}=\mathbb R\mathbf1\cong H_1(C_n;\mathbb R).
+\tag{ILF.18}
+\]
+
+### Theorem 5 (positive-cycle convergence to harmonic circulation)
+
+Every strictly positive cycle solution is global and converges to
+
+\[
+ \beta(t)\longrightarrow
+ \left(\prod_{e=1}^n\beta_e(0)\right)^{1/n}\mathbf1.
+\tag{ILF.19}
+\]
+
+The whole nonnegative ray \(c\mathbf1\), \(c\ge0\), is stationary.
+
+Proof. The incidence derivation again gives (ILF.4). With every edge active,
+equality makes all vertex phases, hence all curvatures, equal. Their sum is
+zero, so \(B\beta=0\), which is precisely the ray in (ILF.18).
+Moreover
+
+\[
+ \frac d{dt}\log\prod_e\beta_e
+ =\mathbf1^TB^T\theta=(B\mathbf1)^T\theta=0.
+\tag{ILF.20}
+\]
+
+Mass sublevels bound \(B\beta\), hence all cyclic differences of the edge
+weights. The fixed positive product then bounds their common component both
+above and away from zero. Thus trajectories lie in a compact positive set.
+LaSalle puts the omega-limit set on the stationary ray, and (ILF.20)
+selects its unique point (ILF.19). \(\square\)
+
+At every stationary circulation, \(r=0\) and \(m=n|z|\), so scalar mass is
+blind to its magnitude. The conserved geometric mean is the missing
+harmonic observer. Closing one path endpoint has therefore changed the
+attractor from a point to an \(H_1\)-parameterized cone.
+
 > **Freeze evidence, not ontology.**

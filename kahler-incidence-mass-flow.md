@@ -185,4 +185,59 @@ The invariant axes form a separate asymptotic stratum. There
 \(t^2(m-3L)\to L/4\). Thus the interior constant is genuinely coupled and
 cannot be inferred from the one-arrow sector.
 
+## 4. The proof is incidence-native on every directed path
+
+For the equioriented \(A_n\) path, let \(B_n\) be its
+\(n\times(n-1)\) incidence matrix and let
+\(T=\sum_{e=1}^{n-1}a_eE_{e,e+1}\). With the diagonal metric weights
+\(\beta_e>0\),
+
+\[
+ [T^*,T]=\operatorname{diag}(B_n\beta).
+\tag{ILF.14}
+\]
+
+### Theorem 4 (finite directed-path convergence)
+
+For every \(n\ge2\), the path flow
+
+\[
+ (\log\beta)'=B_n^T\arg(z+B_n\beta)
+\tag{ILF.15}
+\]
+
+has the same mass identity (ILF.4), is strict away from zero on the closed
+positive orthant, and every nonnegative solution is global with
+\(\beta(t)\to0\).
+
+Proof. The weighted shift has at most one nonzero entry in every row and
+column, so its commutator is diagonal and gives (ILF.14). The chain-rule
+proof of Theorem 1 uses only incidence and therefore applies verbatim.
+On each connected component of active edges, equality makes \(r=B_n\beta\)
+constant because \(r\mapsto\arg(z+r)\) is injective. Its sum on that
+component is zero, so the constant is zero; the endpoint recurrence then
+forces every active weight to vanish.
+
+Finally \(B_n\) is injective, with
+
+\[
+ \beta_e=-\sum_{v\le e}r_v.
+\tag{ILF.16}
+\]
+
+Consequently
+
+\[
+ \|\beta\|_1\le(n-1)\|B_n\beta\|_1
+ \le(n-1)\bigl(m+n|x|\bigr),
+\tag{ILF.17}
+\]
+
+which supplies compact mass sublevels. The global-existence and LaSalle
+argument of Theorem 2 completes the proof. \(\square\)
+
+This is a genuine arbitrary-length theorem, but its hypothesis is sparse:
+the weighted adjacency must remain a partial shift. Branching is not
+silently included.
+
 > **Freeze evidence, not ontology.**

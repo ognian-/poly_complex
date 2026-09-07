@@ -163,4 +163,46 @@ at the \(b\)-axis only the transverse \(a\)-direction survives. On the open
 stratum Ext1 vanishes. Thus the same statement restricts correctly to every
 support stratum, rather than asserting a constant rank-two classification.
 
+## 4. The composite path is a second-response detector
+
+The length-two path carries the derived coordinate
+
+\[
+ c=ba,\qquad \chi_{13}=\chi_{12}\chi_{23}.
+\tag{A3D.10}
+\]
+
+For \(a(t)=a_0+\alpha t\) and \(b(t)=b_0+\beta t\),
+
+\[
+ b(t)a(t)=b_0a_0+(b_0\alpha+a_0\beta)t+\alpha\beta t^2.
+\tag{A3D.11}
+\]
+
+### Proposition 4 (response order jumps with support)
+
+The differential \(dc=(b,a)\) has rank zero at the split point and rank
+one on either axis and the open stratum. At the split point, the first
+nonzero response is the mixed Hessian
+
+\[
+ d^2c\big((\alpha,\beta),(\alpha',\beta')\big)
+ =\alpha\beta'+\alpha'\beta,
+\qquad
+ \operatorname{Hess}(c)=
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\tag{A3D.12}
+\]
+
+Consequently the composite is invisible to the rank-two linear
+Kodaira--Spencer observer at the origin but is recovered by its symmetric
+second response. On the \(a\)-axis it sees the transverse \(b\)-class with
+coefficient \(a\), and on the \(b\)-axis it sees the transverse \(a\)-class
+with coefficient \(b\).
+
+This order statement is sharp. The families \((a,b)=(t,t)\) and
+\((t,2t)\) have the same zero composite first jet, but composite
+second-order coefficients \(1\) and \(2\). Thus the linear composite jet
+cannot replace the arrow-wise KS pair.
+
 > **Freeze evidence, not ontology.**

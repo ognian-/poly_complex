@@ -54,6 +54,29 @@ def rank_q(matrix) -> int:
     return rank
 
 
+def determinant(matrix) -> Q:
+    size = len(matrix)
+    if any(len(row) != size for row in matrix):
+        raise ValueError("determinant requires a square matrix")
+    if not matrix:
+        return Q(1)
+    work = [[Q(value) for value in row] for row in matrix]
+    answer = Q(1)
+    for column in range(size):
+        pivot = next((row for row in range(column, size) if work[row][column]), None)
+        if pivot is None:
+            return Q(0)
+        if pivot != column:
+            work[column], work[pivot] = work[pivot], work[column]
+            answer = -answer
+        pivot_value = work[column][column]; answer *= pivot_value
+        for row in range(column + 1, size):
+            if work[row][column]:
+                scale = work[row][column] / pivot_value
+                work[row] = [a - scale*b for a, b in zip(work[row], work[column])]
+    return answer
+
+
 def reduced_fraction(numerator: int, denominator: int) -> tuple[int, int]:
     if denominator == 0:
         raise ZeroDivisionError

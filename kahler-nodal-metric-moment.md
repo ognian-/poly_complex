@@ -43,4 +43,57 @@ stratified response, not a missing ordinary Hessian.
 The circle of minimizers is a phase/framing fibre. Quotienting it gives the
 scalar cone; retaining it preserves how the two node branches share phase.
 
+## 2. A graph-adapted potential preserves the original metric exactly
+
+Write \(r=q-xy\). There are two natural ambient potentials:
+
+\[
+ \Psi_\tau=|x|^2+|y|^2+\tau|r|^2,
+ \qquad
+ \Phi_\tau=\Psi_\tau+|q|^2,
+ \qquad \tau>0.
+\tag{NMM.4}
+\]
+
+The second is the identity-coordinate potential frozen as the initial hostile
+model in Work 1614. The first is the graph-adapted repair suggested by the
+general nonlinear theorem of Theory 86.
+
+### Theorem 2 (strict Kahler graph repair)
+
+The holomorphic map
+
+\[
+ (x,y,q)\longmapsto(x,y,r=q-xy)
+\tag{NMM.5}
+\]
+
+is a global polynomial coordinate change with determinant one. In these
+coordinates \(\Psi_\tau=|x|^2+|y|^2+\tau|r|^2\), hence it is globally
+strictly plurisubharmonic. Explicitly, its Levi form on
+\((\alpha,\beta,\gamma)\) is
+
+\[
+ |\alpha|^2+|\beta|^2+
+ \tau|\gamma-y\alpha-x\beta|^2>0
+\tag{NMM.6}
+\]
+
+for every nonzero tangent vector.
+
+On the graph \(q=xy\),
+
+\[
+ \Psi_\tau|_{r=0}=|x|^2+|y|^2,
+ \qquad
+ \Phi_\tau|_{r=0}=|x|^2+|y|^2+|xy|^2.
+\tag{NMM.7}
+\]
+
+Thus \(\Psi_\tau\), not the identity-coordinate \(\Phi_\tau\), gives exact
+metric and normalized-moment pullback for any equivariant action preserving
+the graph. Both are valid Kahler metrics, but they answer different
+questions. The normal coordinate \(r\) has weight \(\tau\) and is the metric
+residual forgotten on the graph.
+
 > **Freeze evidence, not ontology.**

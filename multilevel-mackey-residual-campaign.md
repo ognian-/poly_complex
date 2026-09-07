@@ -1,6 +1,6 @@
 # Multilevel cyclotomic Mackey–residual grammar campaign
 
-Status: active at Work 1871.
+Status: complete at Work 1918.
 
 Date: 2026-09-07.
 

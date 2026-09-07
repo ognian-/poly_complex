@@ -8,7 +8,7 @@ earlier campaign helper, so later clean-room code can reimplement it.
 from __future__ import annotations
 
 from collections import Counter
-from itertools import product
+from itertools import permutations, product
 from typing import Iterable
 
 
@@ -331,3 +331,37 @@ def modular_kernel_count(matrix, modulus: int) -> int:
         multiplicity * right[tuple((-entry) % modulus for entry in image)]
         for image, multiplicity in left.items()
     )
+
+
+def multiplication_matrix20(x: Elem, modulus: int):
+    columns = [
+        mul(x, monomial(i, j, modulus), modulus)
+        for j in range(3) for i in range(2)
+    ]
+    return tuple(tuple(columns[column][row] for column in range(6)) for row in range(6))
+
+
+def permutation_sign(order) -> int:
+    inversions = sum(
+        order[i] > order[j]
+        for i in range(len(order)) for j in range(i + 1, len(order))
+    )
+    return -1 if inversions % 2 else 1
+
+
+def determinant_mod(matrix, modulus: int) -> int:
+    size = len(matrix)
+    return sum(
+        permutation_sign(order)
+        * __import__("math").prod(matrix[row][order[row]] for row in range(size))
+        for order in permutations(range(size))
+    ) % modulus
+
+
+def matrix_trace20(x: Elem, modulus: int) -> int:
+    matrix = multiplication_matrix20(x, modulus)
+    return sum(matrix[i][i] for i in range(6)) % modulus
+
+
+def matrix_norm20(x: Elem, modulus: int) -> int:
+    return determinant_mod(multiplication_matrix20(x, modulus), modulus)

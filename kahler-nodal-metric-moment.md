@@ -170,4 +170,41 @@ This is a useful candidate-producing adapter: a backend may choose a lift
 and retain its baseline and framing as residual fields. It is not a solution
 of the source's canonical unweighted presentation-independence conjecture.
 
+## 5. Five lineage ports share the node without sharing observers
+
+The relation polynomial
+
+\[
+ r=q-xy
+\tag{NMM.13}
+\]
+
+is a compact common carrier. Its Newton segment has endpoints corresponding
+to \(q\) and \(xy\). For a weight \(w\), the initial form is \(q\), \(xy\),
+or the full binomial according as
+\(w_q<w_x+w_y\), \(w_q>w_x+w_y\), or equality. The equality wall is exactly
+where the relation, rather than one monomial shadow, survives.
+
+### Proposition 5 (typed adapter matrix)
+
+The following five adapters are exact while their residuals are retained.
+
+| Port | Exact reading | Required guard | Retained residual |
+|---|---|---|---|
+| factorization | \(\operatorname{Fact}(q)=\{(x,y):xy=q\}\) | coefficient field and ordered factors | factor fibre; balanced \(S^1\) phase at minimum |
+| ETP | ternary relation cell `Mul(x,y;q)` from a binary multiplication constructor and output port | sorted boundary and substitution law | presentation/arity tag |
+| EML | replace multiplication by a certified EML macro inside the guarded shared DAG | common analytic domain, log branches, macro receipt | branch packet and expansion provenance |
+| fold | project the relative factorization fibre to \(q\), retaining its phase/framing fibre | chosen observer and proper/finite restriction when required | circle-to-point collapse at \(q=0\) |
+| object-per-dimension | rank the same incidence by codimension, Ext degree, nerve degree, and response order | rank-vector schema | \((r_{\rm codim},r_{\rm Ext},r_{\rm nerve},r_{\rm response})\) |
+
+The EML port does not assert that a raw EML tree is associative or branch
+free. It invokes the already certified multiplication macro and shared-DAG
+branch fold. The fold does not erase the factor fibre; it packages it as a
+relative residual. Object-per-dimension uses relative ranks, so the normal,
+Ext, Cech, and response degrees need not be forced onto one absolute cell
+dimension.
+
+This adapter matrix connects the lineages at the relation cell while keeping
+their observer signatures distinct.
+
 > **Freeze evidence, not ontology.**

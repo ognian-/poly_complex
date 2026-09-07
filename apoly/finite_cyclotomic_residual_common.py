@@ -150,3 +150,57 @@ def norm_shadow(source_shadow):
     if len(values) != 1:
         raise ValueError("norm failed to descend")
     return next(iter(values))
+
+
+THREE_IDEAL = tuple(elt(3 * a, 3 * b) for a, b in product(range(9), repeat=2))
+PRINCIPAL_EXTENSION_UNITS = tuple(add(ONE, value) for value in THREE_IDEAL)
+INV2 = pow(2, -1, MODULUS)
+
+
+def divide_lattice_by_three(value):
+    if value[0] % 3 or value[1] % 3:
+        raise ValueError("value is not in 3R")
+    return elt((value[0] // 3) % 9, (value[1] // 3) % 9)
+
+
+def p_adic_log(value):
+    """Logarithm 1+3R -> 3R, evaluated modulo 27 before division is lost."""
+    r = divide_lattice_by_three(sub(value, ONE))
+    r2, r3 = mul(r, r), mul(mul(r, r), r)
+    return add(
+        add(elt(3 * r[0], 3 * r[1]), elt(-9 * INV2 * r2[0], -9 * INV2 * r2[1])),
+        elt(9 * r3[0], 9 * r3[1]),
+    )
+
+
+def p_adic_exp(value):
+    """Exponential 3R -> 1+3R modulo 27."""
+    r = divide_lattice_by_three(value)
+    r2, r3 = mul(r, r), mul(mul(r, r), r)
+    return add(
+        ONE,
+        add(
+            add(elt(3 * r[0], 3 * r[1]), elt(9 * INV2 * r2[0], 9 * INV2 * r2[1])),
+            elt(9 * INV2 * r3[0], 9 * INV2 * r3[1]),
+        ),
+    )
+
+
+def p_adic_log_base(value: int) -> int:
+    if value % 3 != 1:
+        raise ValueError("base value is not a principal unit")
+    r = ((value % MODULUS) - 1) // 3
+    return (3 * r - 9 * INV2 * r * r + 9 * r * r * r) % MODULUS
+
+
+def principal_inverse(value):
+    if value not in PRINCIPAL_EXTENSION_UNITS:
+        raise ValueError("only principal units are supported")
+    return power(value, 8)
+
+
+def p_adic_eml(left, right):
+    """Typed gate 3R x (1+3R) -> (1+3R)."""
+    if left not in THREE_IDEAL or right not in PRINCIPAL_EXTENSION_UNITS:
+        raise ValueError("p-adic EML sort violation")
+    return sub(p_adic_exp(left), p_adic_log(right))

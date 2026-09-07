@@ -96,4 +96,39 @@ the graph. Both are valid Kahler metrics, but they answer different
 questions. The normal coordinate \(r\) has weight \(\tau\) and is the metric
 residual forgotten on the graph.
 
+## 3. Scalar commutator and \(A_2\) moment see different amounts
+
+There are two easily conflated scalarizations.
+
+### Proposition 3 (moment visibility ladder)
+
+If \(q\) is placed as a scalar endomorphism of one one-dimensional object,
+
+\[
+ [q,q^*]=0
+\tag{NMM.8}
+\]
+
+for every \(q\). This one-object commutator is completely blind to the nodal
+or cross-ratio parameter. The same remains true for the central lift
+\(qI_n\).
+
+If \(u\) is instead the arrow of the two-idempotent \(A_2\) representation,
+its unshifted moment contribution is, up to the fixed sign convention,
+
+\[
+ \mu_{A_2}(u)=(-|u|^2,+|u|^2).
+\tag{NMM.9}
+\]
+
+It detects zero versus nonzero and the norm \(|u|\), but not the phase of
+\(u\), the scalar sewing phase of \(\lambda q\), or logarithmic winding.
+Adding a fixed \(\theta\) shifts both panels and restores none of the lost
+data.
+
+Thus “the scalar moment is blind” is true only for the one-object
+commutator. The source-shaped \(A_2\) moment is norm-sensitive but still
+nonfaithful to the full stratified deformation packet. This distinction is a
+guard, not a defect to erase.
+
 > **Freeze evidence, not ontology.**

@@ -7160,3 +7160,12 @@ nodes, 1,446 edges, 468 higher cells, and 398 residual signatures.
 
 The detailed statement and boundaries are in
 [Krasner residual global integration](Krasner-residual-global-integration.md).
+
+## Theory 91 — witness-coherent residual descent
+
+The relational coefficient system above is promoted as the scoped
+[Theory 91](theory-91.md). Its theorem-level core is exact relational descent
+with typed provenance, together with the named finite quotient, coherence,
+factorization, matroid, collision, dynamic, and valued laboratories. Its
+universal hyperring, stacky, perfectoid, condensed, and search-completeness
+extensions remain open.

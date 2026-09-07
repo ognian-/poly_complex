@@ -1,6 +1,6 @@
 # Krasner residual hypergeometry and collision coherence
 
-Status: active from Work 1775.
+Status: complete at Work 1822.
 
 Date: 2026-09-07.
 
@@ -135,3 +135,16 @@ The central prospective principle is
 The campaign will determine its scope.  It will not declare every quotient a
 hyperfield, every residual a relation, or every relation a geometric fibre.
 
+## 8. Closure
+
+All 48 Works close. The exact relational-descent principle survives, while
+its witness, algebraic, metric, analytic, and topological consequences remain
+typed by their native guards. Independent reconstruction matches all 21
+held-out outcomes, rejects all 21 forbidden promotions, and promotes only two
+of six ranked shells to common-source higher cells. Twenty-four Lean theorems
+cover the stable algebraic spine.
+
+The full scoped result is [Theory 91](theory-91.md), with details in the
+[global integration](Krasner-residual-global-integration.md),
+[campaign capstone](Krasner-residual-hypergeometry-capstone.md), and
+[ledger](krasner-residual-hypergeometry-campaign-ledger.md).

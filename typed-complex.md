@@ -7169,3 +7169,54 @@ with typed provenance, together with the named finite quotient, coherence,
 factorization, matroid, collision, dynamic, and valued laboratories. Its
 universal hyperring, stacky, perfectoid, condensed, and search-completeness
 extensions remain open.
+
+## Theory 92 — cyclotomic transfer and stacky residual coefficients
+
+Works 1823--1868 add a typed transfer packet whose faces are normalized
+Frobenius trace, multiplicative orbit norm, additive finite-free trace,
+free-loop lift transfer, action-groupoid witnesses, comparison attachments,
+and directed covariance defects.  These are related operations, not one
+untyped transfer.
+
+The normalized exponent map satisfies
+
+\[
+ \tau\varphi=\operatorname{id},\qquad
+ \varphi\tau=P_{p\mathbb Z},
+\]
+
+so discarded exponent support is an exact scale residual.  Orbit products
+land in the divisible sector, and logarithmic differentiation transports
+their factorization into an additive orbit response.  The Work2 companion
+retains lift labels and odometer carry; its supplied comparison squares kill
+presentation cycles while preserving common winding.
+
+The finite cyclotomic ring
+`(Z/27)[zeta]/(zeta^2+zeta+1)` realizes the full cross-lineage chart.  Norm
+descends functionally through the scalar cyclic quotient, whereas trace has
+60 three-valued fibres with cyclic monodromy.  Typed p-adic logarithm,
+relative `dlog`, and residue sign combine into the unique unit factorization
+
+\[
+ x=\zeta^j\epsilon\exp(\ell).
+\]
+
+Consequently the unit norm is onto `1+3Z/27` with nine fibres of size 54.
+Trace skips alternating ramification grades, norm follows a different depth
+law, and first Kähler `dlog` loses all thick principal-unit variation.  This
+turns object-per-dimension into independent relative tower, operation,
+ramification, action, response, cohomological, homotopy, and proof ranks.
+
+The Coleman ComparisonNerve supplies exact source ports to the cyclotomic
+perfectoid tower and guarded cited edges to `THH`, Iwasawa, `A_inf`,
+prismatic, syntomic, and de Rham vertices.  Finite-to-completed duality,
+spectral realization of residual fibres, higher-jet recovery, infinite unit
+normal form, and native trace-choice coherence remain open.
+
+Recursive search reaches the deep layer and originates the norm-fibre
+candidate, but independent reconstruction and a 25-theorem Lean spine—not
+reachability—grant authority.  The promoted grammar has 739 productions;
+the atlas has 732 nodes, 1,564 edges, 525 higher cells, 466 residual
+signatures, and 147 proof routes.  The full statement is
+[Theory 92](theory-92.md), with detailed synthesis in the
+[cyclotomic transfer integration](cyclotomic-transfer-global-integration.md).

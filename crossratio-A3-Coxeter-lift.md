@@ -143,4 +143,39 @@ The cells certify the decategorified root action. They do not yet identify
 braid histories or provide functors and natural transformations on a
 derived category.
 
+## 4. Boundary pairings form a quotient tower
+
+Let \(\mathcal P\) be the three partitions of four labels into two
+unordered pairs. Fix \(P_0=12|34\), whose stabilizer in \(S_4\) is the
+order-eight dihedral subgroup \(D_8\). Since
+\(V_4\triangleleft D_8\subset S_4\), there is a quotient tower
+
+\[
+ W(A_3)=S_4
+ \xrightarrow[\text{fibre }V_4]{4:1}
+ S_4/V_4
+ \xrightarrow[\text{fibre }C_2]{2:1}
+ S_4/D_8\cong\mathcal P.
+\tag{A3C.10}
+\]
+
+### Proposition 4 (boundary-pairing/Weyl cover)
+
+The first space has 24 faithfully root-labeled chambers, the middle space
+has the six oriented anharmonic charts, and the final space has the three
+boundary pairings. The maps are \(S_4\)-equivariant, and the composite has
+fibre \(D_8\).
+
+Proof. The stabilizer of \(12|34\) may exchange labels within either pair
+and may exchange the two pairs, giving \(2^2\cdot2=8\) elements. Its orbit
+therefore has three elements. Every double transposition fixes all three
+pairings, so \(V_4\subset D_8\), and the middle fibre has order two.
+Enumeration of the six cross-ratio cosets shows two charts over each
+pairing and makes the quotient diagram commute exactly. \(\square\)
+
+This tower distinguishes three different resolutions of the same label
+action. It does not make an unordered boundary divisor remember an
+orientation or a root chamber; those are precisely its \(C_2\) and \(D_8\)
+residuals.
+
 > **Freeze evidence, not ontology.**

@@ -178,4 +178,46 @@ action. It does not make an unordered boundary divisor remember an
 orientation or a root chamber; those are precisely its \(C_2\) and \(D_8\)
 residuals.
 
+## 5. Coxeter reduction loses braid history
+
+Let \(B_4=\langle\sigma_1,\sigma_2,\sigma_3\rangle\) be the four-strand
+braid group. Sending \(\sigma_i\mapsto s_i\) gives
+
+\[
+ 1\longrightarrow P_4\longrightarrow B_4
+ \longrightarrow S_4\longrightarrow1,
+\tag{A3C.11}
+\]
+
+where \(P_4\) is the pure braid group.
+
+### Proposition 5 (typed braid-history residual)
+
+The braid and distant-commutation cells in (A3C.9) lift to relations in
+\(B_4\), but the square cells do not. In particular,
+
+\[
+ ()\quad\text{and}\quad(\sigma_i,\sigma_i)
+\tag{A3C.12}
+\]
+
+have the same Coxeter/root action while their exponent sums are \(0\) and
+\(2\). Since exponent sum \(B_4\to\mathbb Z\) is invariant under the braid
+relations, these histories are distinct.
+
+Thus a lossless local record is at least
+
+\[
+ (\text{Coxeter chamber},\ \text{braid word modulo braid cells}),
+\tag{A3C.13}
+\]
+
+with the pure-braid class as residual. Exponent sum is only one observer of
+that residual; it is not a complete invariant of \(P_4\).
+
+Exact enumeration of all positive words through length six finds 1,093
+histories but only 24 root actions, while preserving the two braid
+relations and distant commutation. This count demonstrates the compression;
+the group presentation, not the cutoff, proves (A3C.11)--(A3C.13).
+
 > **Freeze evidence, not ontology.**

@@ -1744,3 +1744,49 @@ Apartment change and nonlinear moment correspondence should run as adjacent
 comparison-nerve lanes.  Reflection may rank response charts and candidate
 fillers, but the analytic inequality, valued descent, and microlocal surgery
 must be established natively before promotion.
+
+## 39. Feedback from transverse sections and vertical extension folds
+
+Works 1585--1612 publish Theory 86 and raise the global relation complex to
+459 nodes, 965 typed incidences, 254 higher cells, 209 residual signatures,
+and 488 proof-backed grammar productions. All 20 prospectively frozen
+targets are answered; 15 heuristic routes are retained with zero theorem
+authority.
+
+The response-jet proposal has matured into a more durable interface. Every
+front supplies a guarded section followed by a retraction, but the response
+is a tagged sum of smooth jets, valuation-wall initial forms, Cech
+comparisons, and phase/Ext retractions. Future reflective charts should use
+`GuardedSectionResidual` as their common address and treat tropical,
+stratified, and derived jets as optional response species. They should not
+try to coerce every residual into an ordinary tangent space.
+
+The Kähler source frontiers have moved materially. Finite same-phase
+extension towers no longer need spherical completeness once their factors
+are harmonic. Polynomial graph stabilizations have a complete decorated
+moment and completion theorem. Pairwise finite-rank harmonic means no longer
+depend on apartment choice. The first true harmonic branching coordinate is
+the four-line cross-ratio orbit. The stable A2 extension has a sharp
+horizontal obstruction and a zero-amplitude, Ext-faithful vertical
+coefficient realization.
+
+The highest-value successor should attack the intersection rather than one
+isolated frontier:
+
+1. build a stratified response object whose smooth, valuation-wall, and Ext
+   faces meet by explicit comparison maps;
+2. attach the A2 coefficient residual to the four-line cross-ratio polygon
+   and ask when vertical extension data can be realized by a changing
+   branched support;
+3. use the canonical nonlinear moment residual as a hostile observer for
+   this realization, so a successful support move also explains its metric
+   cost; and
+4. test whether the local source-mass neighborhoods glue along the same
+   stratification into a genuine Lyapunov region.
+
+A constructive result would connect Conjectures 3.4, 5.8, and 7.10 through
+one new geometric cell. A separating result is equally valuable: it should
+identify whether the obstruction lies in cross-ratio monodromy, coefficient
+Ext, positivity/metric transport, or flow sign. Reflection may prioritize
+charts and retain alternatives, but source-native geometry and independent
+reconstruction remain the promotion boundary.

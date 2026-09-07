@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 62; each theorem retains
+Status: **cumulative integration map through Theory 86; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -6895,3 +6895,38 @@ ports without identifying their native semantics.
 After promotion the global chart has 429 nodes, 917 edges, 234 higher cells,
 191 residuals, and 458 proof-backed productions. The full bounded statement
 and its exact global frontiers are [Theory 85](theory-85.md).
+
+## Theory 86 — guarded transverse sections and vertical folds
+
+Theory 86 upgrades the common pattern from an object with comparison data to
+an exact guarded section--retraction packet
+
+\[
+ (B,K,s,q,A,\Gamma,\mathcal O,R,\rho,\kappa,\Pi),
+ \qquad q s=\operatorname{id}.
+\]
+
+Off-diagonal extensions, nonlinear polynomial graphs, harmonic endpoint
+means, and constant-section coefficient objects give four native instances.
+Three exact cospans connect them through degree-two coefficient algebra,
+logarithmic norm apartments, and the section--retraction walking shape.
+Their response codomains remain typed: a smooth jet, valued initial form,
+apartment comparison, and microlocal Ext retraction are not one scalar.
+
+The new fold theorem is the A2 horizontal/vertical dichotomy. Compact local
+surgery retaining phase-1/4 and phase-3/4 ends has amplitude at least 1/2.
+In the source coefficient-enhanced sector, \(L\otimes M\) instead has one
+sheet, phase amplitude zero, central charge \(2i\), and an Ext class exactly
+recovered by microlocal evaluation. Support dimension and coefficient
+homological degree are thereby independent object-per-dimension ranks.
+
+The same campaign proves finite same-phase harmonic extension towers,
+decorated nonlinear moment/completion correspondence, a choice-free
+finite-rank harmonic mean section, apartment Cech/Bianchi coherence, and an
+intrinsic four-line cross-ratio residual. A universal ordinary
+`TransitionJet` is rejected because wall and Ext information survive equal
+visible smooth coordinates; generalized jets remain tagged future species.
+
+After promotion the global chart has 459 nodes, 965 edges, 254 higher cells,
+209 residuals, and 488 proof-backed productions. The full statement and all
+five retained global source boundaries are [Theory 86](theory-86.md).

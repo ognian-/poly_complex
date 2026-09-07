@@ -15,7 +15,7 @@ carry the finite slicing from Work 1581, with the nonsplit stable object
 
 \[
  0\longrightarrow S_2\longrightarrow M\longrightarrow S_1
- \longrightarrow0,qquad \phi(M)=\frac12.
+ \longrightarrow0,\qquad \phi(M)=\frac12.
 \tag{A2.2}
 \]
 
@@ -29,7 +29,7 @@ Take a compact integral affine torus \(B\), its zero section
 that
 
 \[
- \int_L\Omega=1,qquad \phi_{\rm geo}(L)=0.
+ \int_L\Omega=1,\qquad \phi_{\rm geo}(L)=0.
 \]
 
 Define the one-summand coefficient-enhanced object

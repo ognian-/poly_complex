@@ -1,6 +1,6 @@
 # Transverse extensions and nonlinear chart change campaign
 
-Status: active. Date: 2026-09-06. Works 1585--1612.
+Status: complete. Date: 2026-09-07. Works 1585--1612.
 
 ## Governing question
 
@@ -87,3 +87,11 @@ adapters, and hostile controls. A sharp obstruction at any front is a
 successful localization, not a failed campaign.
 
 > **Freeze evidence, not ontology.**
+
+## Completion handoff
+
+All twenty frozen targets close at their declared scope. The common result
+is the `GuardedSectionResidual` packet rather than a universal ordinary jet.
+Theory 86 records the bounded theorems, the horizontal/vertical A2
+dichotomy, the five retained global source frontiers, and the next
+cross-ratio/coefficient/stratified-response intersection.

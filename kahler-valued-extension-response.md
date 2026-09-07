@@ -41,7 +41,7 @@ Then every arrow is non-expanding. Reduction of (VER.2) is still an
 extension
 
 \[
- 0\longrightarrow\operatorname{Core}(A)longrightarrow
+ 0\longrightarrow\operatorname{Core}(A)\longrightarrow
  \operatorname{Core}(E)\longrightarrow
  \operatorname{Core}(B)\longrightarrow0.
 \tag{VER.5}

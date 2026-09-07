@@ -194,3 +194,23 @@ def z3_poly_tuple(poly):
     def scalar(value):
         return int(value) if value.denominator == 1 else (value.numerator, value.denominator)
     return tuple((i, scalar(a), scalar(b)) for i, (a, b) in sorted(poly.items()))
+
+
+def z3_poly_add(left, right):
+    out = defaultdict(lambda: (Q(0), Q(0)))
+    for i, value in left.items():
+        out[i] = z3_add(out[i], value)
+    for i, value in right.items():
+        out[i] = z3_add(out[i], value)
+    return {i: value for i, value in out.items() if value != (0, 0)}
+
+
+def z3_poly_scale(poly, scalar):
+    scalar = (Q(scalar), Q(0))
+    return {i: z3_mul(value, scalar) for i, value in poly.items()
+            if z3_mul(value, scalar) != (0, 0)}
+
+
+def z3_poly_derivative_q(poly):
+    return {i: (Q(i) * value[0], Q(i) * value[1])
+            for i, value in poly.items() if i and value != (0, 0)}

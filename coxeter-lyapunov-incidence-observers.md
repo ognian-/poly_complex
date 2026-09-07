@@ -56,4 +56,63 @@ scalar potential keeps only their sum on the graph. None records the two
 arrow phases or chosen KS generators. The mixed Hessian of \(ba\), rather
 than the scalar moment, retains the split composite response.
 
+## 2. Curvature incidence is a relative fold with \(H_1\) residual
+
+For any finite graph with standard chain inner products, write
+\(B=\partial_1:C_1\to C_0\). The Hodge splitting is
+
+\[
+ C_1=\operatorname{im}B^T\oplus\ker B.
+\tag{CLIO.6}
+\]
+
+### Theorem 2 (lossless incidence fold)
+
+Let \(P_H\) be orthogonal projection onto \(\ker B\) and
+\(L=BB^T\). Then
+
+\[
+ \mathcal F_B:C_1\longrightarrow
+ \operatorname{im}B\oplus\ker B,\qquad
+ \beta\longmapsto(B\beta,P_H\beta)
+\tag{CLIO.7}
+\]
+
+is an isomorphism, with inverse
+
+\[
+ (r,h)\longmapsto B^TL^+r+h.
+\tag{CLIO.8}
+\]
+
+Proof. \(B\) restricts to an isomorphism
+\(\operatorname{im}B^T\to\operatorname{im}B\), whose inverse is
+\(B^TL^+\). The second component is the identity on the complementary
+kernel. \(\square\)
+
+For a path, \(\ker B=0\), so curvature is already lossless and
+
+\[
+ \beta_e=-\sum_{v\le e}r_v.
+\tag{CLIO.9}
+\]
+
+For an \(n\)-cycle, \(\ker B=\mathbb R\mathbf1\), so one additionally keeps
+the mean edge weight. This static harmonic coordinate reconstructs the
+present state. Along the nonlinear flow, the conserved product—and hence
+the geometric mean—selects the final point on the same harmonic ray; mean
+and geometric mean must not be conflated.
+
+The relative fold packet
+
+\[
+ (B\beta,\ P_H\beta,\ \operatorname{supp}\beta,\
+ \prod_{\text{full cycles}}\beta_e)
+\tag{CLIO.10}
+\]
+
+therefore preserves curvature, attachment topology, static fibre position,
+and dynamical asymptote. An ordinary incidence fold keeps only \(B\beta\)
+and loses exactly its \(H_1\) fibre.
+
 > **Freeze evidence, not ontology.**

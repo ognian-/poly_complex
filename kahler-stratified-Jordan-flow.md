@@ -107,4 +107,52 @@ Consequently \(h_1/h_2\sim R/(2yr^2t)\), the curvature eigenvalues decay as
 \(t^{-1}\), and the mass residual decays as \(t^{-2}\). The three response
 orders should not be collapsed into one convergence flag.
 
+## 3. Orthogonal products form a stratified Lyapunov cone
+
+Take a finite orthogonal direct sum of Jordan blocks with parameters
+\((r_i,z_i=x_i+iy_i)\), \(y_i>0\), and block-diagonal metric. Its invariant
+coordinates form the closed orthant
+
+\[
+ \mathcal C_n=[0,\infty)^n,
+ \qquad \boldsymbol\beta=(\beta_1,\ldots,\beta_n).
+\tag{SJF.8}
+\]
+
+### Theorem 3 (product-block Lyapunov stratification)
+
+The source flow preserves every coordinate face of \(\mathcal C_n\) and
+decouples into the scalar equations (SJF.1). Every solution is globally
+defined and converges coordinatewise to the origin. The total mass
+
+\[
+ \mathcal M(\boldsymbol\beta)
+ =\sum_i\bigl(|z_i-\beta_i|+|z_i+\beta_i|\bigr)
+\tag{SJF.9}
+\]
+
+is strictly decreasing on every nonzero face and stationary only at the
+origin.
+
+If \(A=\{i:\beta_i(0)>0\}\) is the active stratum, then
+
+\[
+ t\beta_i(t)\longrightarrow\frac{|z_i|^2}{2y_i}quad(i\in A),
+ \qquad
+ t^2\bigl(\mathcal M(t)-\mathcal M(\mathbf0)\bigr)
+ \longrightarrow\sum_{i\in A}\frac{|z_i|}{4}.
+\tag{SJF.10}
+\]
+
+Proof. Block diagonality makes the curvature, argument, metric equation, and
+mass additive. Apply Theorems 1--2 coordinatewise. A zero coordinate remains
+zero, while a positive coordinate remains positive at finite time, so each
+open face is invariant. Summing finitely many strict mass inequalities and
+asymptotic limits proves the claims. \(\square\)
+
+The face poset is the Boolean lattice of active block subsets. It is a native
+object-per-dimension carrier: codimension counts metric directions already
+at their limiting stratum, while each active coordinate retains its own
+order-one visibility and order-two mass residual.
+
 > **Freeze evidence, not ontology.**

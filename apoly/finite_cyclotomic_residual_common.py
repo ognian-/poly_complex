@@ -10,6 +10,7 @@ ZERO = (0, 0)
 ONE = (1, 0)
 ZETA = (0, 1)
 PI = (1, -1)  # 1-zeta; coordinates are normalized by every operation.
+PRINCIPAL_UNITS = tuple(1 + 3 * k for k in range(9))
 
 
 def elt(a: int, b: int = 0) -> tuple[int, int]:
@@ -114,3 +115,38 @@ def is_unit(x) -> bool:
 def multiplication_matrix(x):
     a, b = x
     return ((a % MODULUS, (-b) % MODULUS), (b % MODULUS, (a - b) % MODULUS))
+
+
+def principal_unit_orbit(value: int) -> tuple[int, ...]:
+    return tuple(sorted({value * unit % MODULUS for unit in PRINCIPAL_UNITS}))
+
+
+BASE_SHADOWS = tuple(sorted({principal_unit_orbit(a) for a in range(MODULUS)}))
+SOURCE_SHADOWS = tuple(sorted({mu3_orbit(x) for x in ELEMENTS}))
+
+
+def base_hyperadd(left: tuple[int, ...], right: tuple[int, ...]):
+    return frozenset(principal_unit_orbit(a + b) for a in left for b in right)
+
+
+def base_hypermul(left: tuple[int, ...], right: tuple[int, ...]):
+    return principal_unit_orbit(left[0] * right[0])
+
+
+def source_hyperadd(left, right):
+    return frozenset(mu3_orbit(add(x, y)) for x in left for y in right)
+
+
+def source_hypermul(left, right):
+    return mu3_orbit(mul(left[0], right[0]))
+
+
+def trace_relation(source_shadow):
+    return frozenset(principal_unit_orbit(trace(x)) for x in source_shadow)
+
+
+def norm_shadow(source_shadow):
+    values = {principal_unit_orbit(norm(x)) for x in source_shadow}
+    if len(values) != 1:
+        raise ValueError("norm failed to descend")
+    return next(iter(values))

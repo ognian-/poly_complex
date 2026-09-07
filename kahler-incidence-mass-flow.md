@@ -320,4 +320,56 @@ This is maximal as a support theorem under the row/column sparsity guard.
 It does not assert that every matrix with diagonal commutator is a partial
 shift, nor that accidental cancellations persist under perturbation.
 
+## 7. A branching star breaks incidence reduction
+
+Take the fork
+
+\[
+ T=aE_{12}+bE_{13}.
+\tag{ILF.22}
+\]
+
+Writing \(p=|a|^2\), \(q=|b|^2\), direct multiplication gives
+
+\[
+ [T^*,T]=
+ \begin{pmatrix}
+ -(p+q)&0&0\\
+ 0&p&\bar a b\\
+ 0&\bar b a&q
+ \end{pmatrix}.
+\tag{ILF.23}
+\]
+
+Its diagonal is the star incidence vector
+\((-(p+q),p,q)\), but the full curvature contains a phase-sensitive
+off-diagonal entry.
+
+### Proposition 7 (sharp branching obstruction)
+
+If \(ab\ne0\), the full curvature is not determined by \(B\beta\). Its
+spectrum is
+
+\[
+ \{-(p+q),0,p+q\},
+\tag{ILF.24}
+\]
+
+whereas the diagonal incidence shadow has spectrum
+\(\{-(p+q),p,q\}\). Thus even scalar functional calculus of the full
+curvature is generally not the path/cycle mass evaluated on its diagonal
+shadow.
+
+Proof. The lower \(2\times2\) block in (ILF.23) is the rank-one matrix
+\((\bar a,\bar b)^T(a,b)\), with eigenvalues \(0,p+q\). Changing the
+relative phase of \(a,b\) while fixing \(p,q\) changes its off-diagonal
+entries but leaves the incidence shadow fixed. On either coordinate axis
+the cross term vanishes and the two spectra agree, proving that branching
+with two live arms is the first obstruction. \(\square\)
+
+The result blocks an unguarded graph generalization of Theorems 4--6. It
+does not prove that no matrix-valued Lyapunov function exists on branching
+graphs; the full noncommutative functional calculus remains a deliberately
+open lane.
+
 > **Freeze evidence, not ontology.**

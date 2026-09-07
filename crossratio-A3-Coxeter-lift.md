@@ -262,4 +262,49 @@ Hence the identity functor and the double shift induce the same \(K_0\)
 matrix but are not isomorphic functors. A faithful root action can therefore
 neither prove nor uniquely specify coherent derived reflection functors.
 
+## 7. Coxeter-lane verdict
+
+### Theorem 7 (dependent cross-ratio/Coxeter packet)
+
+The exact symmetry carrier is the dependent record
+
+\[
+\mathcal C_{A_3}=
+\bigl(
+\text{braid history},\
+w\in S_4,\
+\rho_{\rm root}(w),\
+wV_4,\
+wD_8,\
+\text{signed-root object},\
+\text{heart/orientation history}
+\bigr).
+\tag{A3C.16}
+\]
+
+Its forgetful spine is
+
+\[
+ B_4\twoheadrightarrow S_4
+ \twoheadrightarrow S_4/V_4
+ \twoheadrightarrow S_4/D_8,
+\tag{A3C.17}
+\]
+
+with successive residuals \(P_4,V_4,C_2\). The root representation is a
+faithful integral section of label information, while the cross-ratio and
+boundary-pairing observers are exact quotients. Coxeter relations close as
+root-matrix higher cells; braid squares remain histories rather than being
+filled.
+
+The signed-root dictionary supplies interval objects and shifts. A
+categorical reflection edge is native only together with an admissible
+changing heart/orientation. No coherent fixed-heart derived \(S_4\)-action
+is inferred from \(K_0\), because double shift is invisible there.
+
+This closes the finite symmetry comparison while keeping every quotient
+kernel and categorical choice. It strengthens cross-ratio bookkeeping; it
+does not prove equivalence among cross-ratio charts, roots, braids, and
+derived objects as untyped things.
+
 > **Freeze evidence, not ontology.**

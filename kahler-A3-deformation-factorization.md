@@ -55,4 +55,64 @@ The coarse four-point support quotient loses both the stabilizer dimensions
 and the specialization order from the open orbit through the two axes to
 the split point. Those are retained by the quotient stack.
 
+## 2. The tangent complex resolves the two extension directions
+
+The infinitesimal gauge action is the hereditary-quiver complex
+
+\[
+ C^\bullet_{a,b}=
+ \left[
+ k^3\xrightarrow{d_{a,b}}k^2
+ \right],
+\qquad
+ d_{a,b}=
+ \begin{pmatrix}
+ -a&a&0\\
+ 0&-b&b
+ \end{pmatrix},
+\tag{A3D.4}
+\]
+
+in degrees \((-1,0)\).
+
+### Proposition 2 (degree-resolved deformation ranks)
+
+There are canonical identifications
+
+\[
+ H^{-1}(C^\bullet_{a,b})=\operatorname{End}(M_{a,b}),\qquad
+ H^0(C^\bullet_{a,b})=\operatorname{Ext}^1(M_{a,b},M_{a,b}),
+\tag{A3D.5}
+\]
+
+and \(\operatorname{Ext}^{q}=0\) for \(q\ge2\). If
+\(s=|\operatorname{supp}(a,b)|\), then
+
+\[
+ \operatorname{rank}d_{a,b}=s,\qquad
+ \dim\operatorname{End}=3-s,\qquad
+ \dim\operatorname{Ext}^1=2-s.
+\tag{A3D.6}
+\]
+
+Proof. For a quiver without oriented cycles, the standard projective
+resolution gives the two-term deformation complex
+\(\bigoplus_i\operatorname{End}(V_i)\to
+\bigoplus_{e:i\to j}\operatorname{Hom}(V_i,V_j)\), with differential
+\((\xi_i)\mapsto(\xi_jM_e-M_e\xi_i)\). This gives (A3D.4), identifies its
+kernel and cokernel with End and Ext1, and proves hereditary vanishing above
+degree one. Its two nonzero rows have distinct endpoint pivots and are
+linearly independent, so the rank is exactly the number of supported
+arrows. \(\square\)
+
+The Euler difference
+
+\[
+ \dim\operatorname{End}-\dim\operatorname{Ext}^1=1
+\tag{A3D.7}
+\]
+
+is constant and therefore blind to both rank jumps. The separate
+cohomological degrees retain them.
+
 > **Freeze evidence, not ontology.**

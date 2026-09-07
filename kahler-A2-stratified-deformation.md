@@ -132,4 +132,54 @@ A hostile pair \(u=t\) and \(u=t+t^2\) has the same Kodaira--Spencer class
 but different second-order families. Thus (A2D.7) is not a finite-deformation
 classification.
 
+## 4. The same framed coefficient appears at a valued wall
+
+Let \(K=k((\pi))\), write \(u=a\pi^m\) with \(a\in(K^\circ)^\times\), and
+rescale the source vertex relative to the target by an integer \(s\). The
+effective arrow is
+
+\[
+ u_s=a\pi^{m-s}.
+\tag{A2D.9}
+\]
+
+### Proposition 4 (Rees--Core visibility trichotomy)
+
+The scaled max-norm model is integral exactly when \(m-s\ge0\). Within that
+region:
+
+\[
+ \operatorname{in}(u_s)=
+ \begin{cases}
+ 0,&m-s>0,\\
+ \bar a,&m-s=0.
+ \end{cases}
+\tag{A2D.10}
+\]
+
+Thus `Core` sees the split reduction in the strict chamber and the nonsplit
+class \(\bar a\bar\delta\) on the wall. If \(m-s<0\), this chosen lattice is
+not preserved; it is an invalid panel, not a third reduction.
+
+Proof. Filter the one-dimensional arrow space by valuation. Its Rees module
+is \(\bigoplus_rF^r z^{-r}\), and the class of \(a\pi^{m-s}\) in the lowest
+nonzero graded piece is \(\bar a\). Reduction to degree zero kills positive
+valuation and retains valuation zero. The extension category over the
+residue field identifies the surviving arrow with
+\(\bar a\bar\delta\). \(\square\)
+
+This is an exact comparison of two functors applied to one coefficient
+ledger:
+
+\[
+ a\,t+O(t^2)\ \xleftarrow{\text{complex jet}}\ a
+ \ \xrightarrow{\text{valued initial form}}\ \bar a\pi^{m-s}.
+\tag{A2D.11}
+\]
+
+It does not equate differentiation with valuation. It says that after an
+integral model, scale, residue map, and bases are supplied, both observers
+read the leading coefficient of the same framed rank-one extension
+constructor.
+
 > **Freeze evidence, not ontology.**

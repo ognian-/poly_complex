@@ -115,4 +115,52 @@ The Euler difference
 is constant and therefore blind to both rank jumps. The separate
 cohomological degrees retain them.
 
+## 3. The split Kodaira--Spencer map remembers characters
+
+Let \(\chi_{12}(g)=g_2g_1^{-1}\) and
+\(\chi_{23}(g)=g_3g_2^{-1}\). At the split point, both the normal
+representation and the extension space split as
+
+\[
+ N_0\mathbb A^2
+ =k_{\chi_{12}}\oplus k_{\chi_{23}},\qquad
+ \operatorname{Ext}^1(S_1\oplus S_2\oplus S_3,-)
+ =\operatorname{Ext}^1(S_1,S_2)\oplus
+  \operatorname{Ext}^1(S_2,S_3).
+\tag{A3D.8}
+\]
+
+### Proposition 3 (character-split Kodaira--Spencer isomorphism)
+
+For the displayed universal family, the Kodaira--Spencer map is the
+\(\mathbb G_m^3\)-equivariant isomorphism
+
+\[
+ \operatorname{KS}_0(\alpha,\beta)
+ =\alpha\delta_{12}+\beta\delta_{23}.
+\tag{A3D.9}
+\]
+
+The two summands are intrinsic weight spaces because
+\(\chi_{12}\ne\chi_{23}\). Once generators of the two normal and Ext lines
+are requested, character-preserving framings form the diagonal torsor
+\((\mathbb G_m)^2\). If the character splitting is discarded, arbitrary
+vector-space identifications instead form a \(\operatorname{GL}_2\)-torsor.
+
+Proof. Pull back along
+\((a,b)=(\alpha\varepsilon,\beta\varepsilon)\) over dual numbers.
+Infinitesimal gauge terms multiply arrows already divisible by
+\(\varepsilon\), so they vanish modulo \(\varepsilon^2\). Baer addition and
+scalar multiplication agree coordinatewise with the two arrow
+coefficients. Under a vertex re-framing, both the arrow coordinate and its
+extension class transform by the same character, which proves
+equivariance. The distinct exponent vectors
+\((-1,1,0)\) and \((0,-1,1)\) prevent an equivariant mixing of the lines.
+\(\square\)
+
+At the \(a\)-axis only the transverse \(b\)-direction survives in Ext1;
+at the \(b\)-axis only the transverse \(a\)-direction survives. On the open
+stratum Ext1 vanishes. Thus the same statement restricts correctly to every
+support stratum, rather than asserting a constant rank-two classification.
+
 > **Freeze evidence, not ontology.**

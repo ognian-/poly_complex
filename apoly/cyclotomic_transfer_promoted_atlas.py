@@ -216,7 +216,7 @@ def build(write: bool = False):
             "rank": 16,
             "incidence": boundary("CyclotomicTraceMonodromyFibration", "PadicEMLLogarithmicTransfer", "PadicUnitNormalForm"),
             "status": "exact-finite-factorization-cell",
-            "evidence": "evidence/padic-unit-normal-form-v1.json",
+            "evidence": "evidence/padic-coefficient-gate-review-v1.json",
         },
         {
             "id": "ctr-native-coloured-coefficient",
@@ -297,6 +297,12 @@ def build(write: bool = False):
     residual_signatures = tuple(parent["residual_signatures"]) + new_residuals
     all_node_ids = {node["id"] for node in nodes}
     all_edge_ids = {edge["id"] for edge in edges}
+    new_evidence_paths = {
+        item["evidence"]
+        for collection in (new_nodes, new_edges, new_higher)
+        for item in collection
+        if item.get("evidence")
+    }
 
     proof_routes = tuple(parent["proof_routes"])
     proof_routes += tuple({
@@ -345,6 +351,7 @@ def build(write: bool = False):
         "edge_ids_unique": len(all_edge_ids) == len(edges),
         "all_new_edge_endpoints_exist": all(edge["source"] in all_node_ids and edge["target"] in all_node_ids for edge in new_edges),
         "all_new_higher_incidence_exists": all(all(edge in all_edge_ids for edge in cell["incidence"]) for cell in new_higher),
+        "all_new_evidence_paths_exist": all((ROOT / path).is_file() for path in new_evidence_paths),
         "all_parent_data_retained_verbatim": nodes[:683] == tuple(parent["nodes"]) and edges[:1446] == tuple(parent["edges"]),
         "completion_is_open_not_filled": any(node["id"] == "ctr-frontier-completed-duality" and "open" in node["authority"] for node in new_nodes),
         "heuristic_theorem_promotions_zero": True,

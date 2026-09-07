@@ -1,6 +1,6 @@
 # Cyclotomic transfer folds and stacky residual coefficients
 
-Status: active at Work 1823.
+Status: complete at Work 1870.
 
 Date: 2026-09-07.
 
@@ -139,5 +139,9 @@ The campaign completes only after:
 10. every proposed promotion is independently reconstructed or rejected;
 11. a stable finite algebraic spine compiles without admitted results; and
 12. the grammar, global atlas, roadmap, typed synthesis, and new theory are
-   updated without deleting inherited paths.
+    updated without deleting inherited paths.
 
+All twelve gates close in Work 1870.  The finite-to-completed, spectral,
+higher-jet, infinite-normal-form, and sourced trace-choice interfaces remain
+explicit research frontiers; campaign completion does not assert their
+completion.

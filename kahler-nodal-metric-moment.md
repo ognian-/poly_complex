@@ -131,4 +131,43 @@ commutator. The source-shaped \(A_2\) moment is norm-sensitive but still
 nonfaithful to the full stratified deformation packet. This distinction is a
 guard, not a defect to erase.
 
+## 4. A based noncommutative lift exposes the hidden scalar
+
+Choose a nonzero framing \(c\in\mathbb C^\times\) and set
+
+\[
+ Q_c(q)=\begin{pmatrix}q&c\\0&0\end{pmatrix}.
+\tag{NMM.10}
+\]
+
+### Proposition 4 (framed commutator response)
+
+For \(C_c(q)=[Q_c(q)^*,Q_c(q)]\), the baseline-subtracted response is
+
+\[
+ R_c(q)=C_c(q)-C_c(0)
+ =\begin{pmatrix}0&\bar q c\\\bar c q&0\end{pmatrix}.
+\tag{NMM.11}
+\]
+
+It vanishes exactly at \(q=0\), has eigenvalues
+\(\pm|c||q|\), and satisfies
+
+\[
+ \det R_c(q)=-|c|^2|q|^2,
+ \qquad
+ \|R_c(q)\|_{\rm HS}^2=2|c|^2|q|^2.
+\tag{NMM.12}
+\]
+
+In the displayed basis, an off-diagonal entry recovers the complex scalar
+relative to \(c\). Spectrum and norm recover only \(|q|\). Replacing \(c\)
+changes the observer, while the central lift \(qI_2\) remains completely
+blind. Hence noncommutativity can expose the modulus and framed phase, but it
+does not canonically belong to the scalar cross-ratio datum.
+
+This is a useful candidate-producing adapter: a backend may choose a lift
+and retain its baseline and framing as residual fields. It is not a solution
+of the source's canonical unweighted presentation-independence conjecture.
+
 > **Freeze evidence, not ontology.**

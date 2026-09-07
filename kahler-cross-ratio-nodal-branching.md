@@ -90,4 +90,56 @@ rescaling retains the product character.
 This is only the local deformation of a node. It does not construct the
 source's global Lagrangian surgery or impose its phase conditions.
 
+## 3. Normal-to-Ext attachment is a torsor, not a preferred scalar
+
+Let \(N_i\) be the normal line to boundary \(i\) in the ordered
+\(\overline M_{0,4}\) chart, and let
+\(E=\operatorname{Ext}^1(S_1,S_2)\). Define
+
+\[
+ \mathcal F_i=\operatorname{Isom}_k(N_i,E).
+\tag{CRN.7}
+\]
+
+### Theorem 3 (guarded framing torsor)
+
+For each ordered boundary ray and chosen \(A_2\) orientation,
+\(\mathcal F_i\) is a principal \(k^\times\)-torsor. A point of it is exactly
+a nonzero sewing law
+
+\[
+ u=\lambda q_i.
+\tag{CRN.8}
+\]
+
+The two Kodaira--Spencer maps then give the commutative span
+
+\[
+ T_{0}\mathbb A^1_{q_i}\xrightarrow{\operatorname{KS}_{\rm node}}T^1_{xy}
+ \qquad\text{and}\qquad
+ T_{0}\mathbb A^1_u\xrightarrow{\operatorname{KS}_{A_2}}E,
+\tag{CRN.9}
+\]
+
+with \(dq_i\mapsto\lambda\delta\) after sewing.
+
+Under branch frames \(x'=ax,y'=by\) and vertex frames
+\(u'=(g_2/g_1)u\),
+
+\[
+ \lambda'=\frac{g_2/g_1}{ab}\lambda.
+\tag{CRN.10}
+\]
+
+This character is nontrivial. Hence there is no nonzero scalar \(\lambda\)
+fixed by all independent frame changes, so the data admits no canonical
+scalar section without an additional normalization. The torsor and its
+change law are intrinsic to the pair of lines.
+
+The guards are: ordered boundary ray, oriented quiver, node branch
+trivializations when a scalar is displayed, vertex trivializations when an
+Ext generator is displayed, and a nonzero sewing coefficient. Forgetting a
+guard does not destroy the relation; it moves it to the corresponding
+quotient torsor.
+
 > **Freeze evidence, not ontology.**

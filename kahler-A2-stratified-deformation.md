@@ -89,4 +89,47 @@ The Euler difference \(\dim\operatorname{End}-\dim\operatorname{Ext}^1=1\)
 is constant across both strata. The separate ranks, not their difference,
 carry the singularity.
 
+## 3. Kodaira--Spencer is the framed extension coefficient
+
+Let \(R=k[\varepsilon]/(\varepsilon^2)\) and pull the universal family back
+along \(u=a\varepsilon\).
+
+### Proposition 3 (first-order normal-to-Ext map)
+
+After fixing the displayed bases at the two vertices, the Kodaira--Spencer
+map at the split point is
+
+\[
+ \operatorname{KS}_0:T_0\mathbb A^1\longrightarrow
+ \operatorname{Ext}^1(S_1,S_2),
+ \qquad a\,\partial_u\longmapsto a\delta,
+\tag{A2D.7}
+\]
+
+where \(\delta\) is the class of \(M_1\). It is an isomorphism of
+one-dimensional \(k\)-spaces.
+
+Indeed, an infinitesimal vertex gauge
+\((1+\alpha\varepsilon,1+\beta\varepsilon)\) changes the arrow by
+
+\[
+ (1+\beta\varepsilon)(a\varepsilon)(1-\alpha\varepsilon)
+ =a\varepsilon,
+\tag{A2D.8}
+\]
+
+so the coefficient survives the tangent quotient. Addition and scalar
+multiplication of coefficients agree with Baer addition and scalar action on
+\(\operatorname{Ext}^1(S_1,S_2)\).
+
+This is framed, not canonical as a scalar formula. Changing the base
+coordinate by \(u'=cu+O(u^2)\) and changing the chosen generator by
+\(\delta'=d\delta\) changes the displayed scalar by \(a'=c a/d\). The
+underlying linear map between the normal line and the Ext line remains
+well-defined for the universal family.
+
+A hostile pair \(u=t\) and \(u=t+t^2\) has the same Kodaira--Spencer class
+but different second-order families. Thus (A2D.7) is not a finite-deformation
+classification.
+
 > **Freeze evidence, not ontology.**

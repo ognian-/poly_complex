@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections import defaultdict, deque
 from fractions import Fraction
 from itertools import combinations, permutations, product
+from math import prod
 
 
 def perms(n):
@@ -203,7 +204,7 @@ def polynomial_degree(poly):
 
 
 def evaluate(poly, values):
-    return sum(c * product(values[i] ** exponent for i, exponent in enumerate(mon))
+    return sum(c * prod(values[i] ** exponent for i, exponent in enumerate(mon))
                for mon, c in poly.items())
 
 
@@ -360,4 +361,3 @@ def integer_points_in_convex_hull(points):
                for size in range(1, len(q)) for subset in combinations(range(len(q)), size)):
             answer.append(q)
     return tuple(answer)
-

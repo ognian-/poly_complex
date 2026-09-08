@@ -101,4 +101,3 @@ is promoted only on the classes where it is natural; newly supplied
 coordinates trigger a prospective revisit of the surviving corpus; all proof
 routes and negative controls remain in the global relation complex; and
 Theory 97 states both the resulting calculus and its finite boundary.
-

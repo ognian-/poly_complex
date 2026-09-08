@@ -7308,3 +7308,47 @@ The grammar now has 832 productions.  The atlas has 837 nodes, 1,809 edges,
 654 higher cells, 604 residual signatures, and 359 proof routes, including all
 112 generated alternatives.  The full statement is [Theory 94](theory-94.md),
 with details in the [elliptic-adaptive integration](elliptic-adaptive-global-integration.md).
+
+## Theory 95 -- Schubert--Bott adaptive descent and proof-fibre geometry
+
+Works 1971--2025 add a bounded type-A laboratory that makes three kinds of
+fold simultaneously visible: reduced histories fold to a Schubert polynomial,
+Bott--Samelson histories fold to a Bruhat endpoint, and coefficient data folds
+to a Newton polytope.  None of these folds is treated as faithful.  Pipe and
+nilHecke proof leaves, coefficient fibres, exceptional profile residuals, and
+Cech transitions retain the information each quotient loses.
+
+The polynomial, geometric, and topological columns now meet through explicit
+typed adapters.  Divided differences and 0-Hecke actions are separated by
+nilpotent versus idempotent law; Monk multiplication is positive Bruhat-wall
+incidence; Rothe ranks control bounded essential-minor loci; and pipe,
+opposite-subword, Stanley--Reisner, and Bott histories remain distinct proof
+species even where their endpoint counts agree.  A multiplicity-two `S5`
+control proves that support and Newton geometry cannot reconstruct coefficient
+or proof multiplicity.  Skew blocks factor with their rectangle monomial,
+whereas ordinary direct-sum Schubert factorization is explicitly rejected.
+
+The smooth packet keeps ambient flag manifold, affine Bruhat cell, possibly
+singular closure, tangent response, and resolution history as different sorts.
+Only the closures `3412` and `4231` are singular in the bounded packet.  Their
+tangent excess does not predict Bott exceptional mass, so smooth response and
+resolution response stay independent coordinates.
+
+Object-per-dimension becomes an adaptive recognition mechanism.  Seven
+relative ranks give 16 signatures; right descents give 28; left descents
+complete all 30.  EML gains a corresponding geometric response role: scalar
+length jets are blind to eleven braid residuals, but a cell-potential
+partition function has first gradient equal to the normalized full profile
+and separates all 21.  The Cech-decorated history groupoid is therefore the
+correct descent object for that information.
+
+The Coxeter core transfers to `B2` and `I2(5)`, while Rothe, flag, and
+Schubert-polynomial geometry remains a type-A plugin.  Recursive search works
+on the connected region and retains every route, but only eight independently
+reconstructed candidates enter the mathematical grammar; three stay open and
+one stays rejected.  Forty-four Lean theorems fix the finite mechanism spine.
+
+The persistent grammar has 886 productions.  The atlas has 896 nodes, 1,960
+edges, 748 higher cells, 670 residual signatures, and 647 proof routes.  The
+full scoped theorem is [Theory 95](theory-95.md), with synthesis in the
+[Schubert--Bott integration](schubert-bott-global-integration.md).

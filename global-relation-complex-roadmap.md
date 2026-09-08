@@ -2266,3 +2266,55 @@ completed coefficient adapter is a successful outcome when its domain,
 branch, isotropy, or topology residual becomes an explicit cell.  The goal is
 to improve the relation atlas's resolution, not to force closure of `R15` or
 `R16`.
+
+## 48. Feedback from Schubert--Bott adaptive descent
+
+Works 1971--2025 publish Theory 95 and raise the persistent grammar to 886
+productions.  The global atlas now has 896 nodes, 1,960 typed edges, 748
+higher cells, 670 residual signatures, and 647 retained proof routes.
+
+This campaign validates proof-fibre geometry as a reusable atlas pattern.
+NilHecke paths, pipe dreams, subword facets, and Bott--Samelson words can share
+an endpoint without becoming the same proof.  Their 242 distinct leaves and
+seven cycle chords survive compression.  A quotient is now accompanied by a
+typed information kernel: coefficient fibres repair Newton folds, Cech
+profiles repair endpoint/Morita folds, tangent response repairs dimension-only
+smoothness tests, and type plugins repair the general-Coxeter/type-A boundary.
+
+The cell-potential partition jet is the clearest self-catalytic gain.  It was
+suggested by a scalar-blind search residual and then proved independently: one
+potential per endpoint cell makes the first `log Z` gradient recover the full
+normalized profile.  This adds a general grammar move, `scalar observer ->
+addressed multivariate response`, which should be tried whenever a global
+moment fails but the underlying incidence fibre is finite.  It also provides
+a principled connection between EML, response jets, Cech descent, and proof
+forests.
+
+The adaptive signature result supplies a second reusable policy.  Start with
+the seven relative ranks; refine only collision fibres by the cheapest typed
+observer; reserve expensive algebraic or geometric probes for surviving
+collisions.  In the 30-object packet, right then left descents complete the
+classification with 27 cheap queries and no heavy observer.  Future atlas
+search should attach cost and separating power to observers instead of
+globally increasing resolution.
+
+The highest-value successor is a **canonical-comparison and stable-extension
+campaign** with five independently gated fronts:
+
+1. construct, or decisively obstruct, a statistic-preserving map between the
+   48 reduced pipe witnesses and 48 opposite-chamber subword facets;
+2. compare the 107 squarefree antidiagonal leading generators with the 76
+   minimal subword nonfaces at generator and incidence level, not by counts;
+3. move the failed ordinary direct-sum rule into a stable or Stanley-symmetric
+   setting and demand an exact representation-level adapter;
+4. extend one carefully selected rank-five family to test which recursion,
+   M-convex, smoothness, and response statements scale without enumerating all
+   of `S5`; and
+5. let recursive search compose proof-fibre, addressed-jet, and type-plugin
+   schemas over the promoted atlas, with new prospective collisions frozen
+   before search and every proposed promotion rebuilt independently.
+
+The campaign should not aim to close all three horns by analogy.  A canonical
+map, an equality only after subdivision, a derived equivalence, or a sharp
+nonexistence invariant are all successful outcomes when their exact attachment
+type is recorded.

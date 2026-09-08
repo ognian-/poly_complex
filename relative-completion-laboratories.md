@@ -23,4 +23,3 @@ The first-separator policy is mathematical: a failed map is retained at the
 earliest level at which incidence, semantics, or descent distinguishes its
 two sides.  Later Works may refine that separator, but may not silently turn
 it into a permanent impossibility claim.
-

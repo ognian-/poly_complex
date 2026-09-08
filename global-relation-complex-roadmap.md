@@ -2202,3 +2202,67 @@ failure produces a typed residual.  Full Mackey/Tambara structure, spectral
 realization, canonical carry/Bockstein comparison, completed duality,
 cross-coefficient transport, and the infinite response tower remain six
 separate frontiers.
+
+## 47. Feedback from elliptic-superconnection folds and adaptive grammar
+
+Works 1919--1969 publish Theory 94 and raise the persistent grammar to 832
+productions.  The global atlas now has 837 nodes, 1,809 typed edges, 654
+higher cells, 604 residual signatures, and 359 retained proof routes.
+
+The campaign validates smooth/complex integration at the correct resolution.
+A mixed de Rham--Dolbeault packet has separate leaf, transverse, internal,
+Cech, response/filtration, topology, and proof ranks.  Its two pure endpoints
+meet through an exact finite comparison but retain different provenance.
+The smooth shadow is a useful common interface and demonstrably nonreflective.
+Future manifold ingestion should therefore add plot, tangent, complex, and
+descent observers separately rather than placing them under a generic
+`manifold` sort.
+
+Nonlinear transport also has a sharp criterion.  The multiplicative Poincare
+homotopy preserves the DGA because it retains the parameter-direction term;
+linear averaging fails both product and Maurer--Cartan tests.  Factorization
+of the flat locus gives response strata on which the first Jacobian observer
+has different rank.  This provides a practical adaptive-refinement policy:
+refine at the first singular response stratum, not by globally expanding every
+cell.
+
+The suspension laboratory supplies a reusable nested-fold pattern.  A local
+contractible factor can be removed while an outer transition remains, and a
+stable cone records invariant/coinvariant loss.  This pattern should be
+tested next on nonabelian transverse actions and on coefficient-bearing
+descent, because it links fold, Work2 topology, object-per-dimension, spectral
+visibility, and the unfinished completed-comparison line without assuming any
+one of them.
+
+Atlas-native reflection is now operational.  The full inherited substrate was
+compiled, all declared rules saturated, seven rule schemas acted on sixteen
+candidates, and SCC forests preserved every route.  The 20/20 prospective
+score shows that the grammar usefully exposes candidates, while independent
+reconstruction and Lean verification preserve the authority boundary.  The
+next search should run on the newly promoted 832-production/837-node atlas and
+should progressively type—not replay—the 48 legacy opaque productions and 17
+anchor-only residual loci when a concrete query touches them.
+
+The highest-value successor is a **sheaf-valued nonabelian response-descent
+campaign** with six independently gated fronts:
+
+1. replace the interval transverse model by a smallest nontrivial smooth and
+   complex atlas whose plot, tangent, Dolbeault, and Cech data are explicit;
+2. test a nonabelian action panel so strict kernel descent, Morita transport,
+   curvature, and cone residuals interact nontrivially;
+3. attempt `R15` locally as a sheaf of EML branches and domains, without
+   demanding an impossible global single-valued logarithm;
+4. combine finite response strata with ramified pro-windows and formulate the
+   exact topology/action/duality obligations needed before `R16` can move;
+5. run adaptive recursive search over the promoted atlas, using first
+   separators and rule schemas to propose missing Cech, gauge, spectral, and
+   coefficient comparison cells; and
+6. freeze heldouts before search, reconstruct every proposed promotion in an
+   implementation independent of the search, and formalize only the stable
+   finite spine.
+
+A failed local EML gluing, nonabelian descent square, response comparison, or
+completed coefficient adapter is a successful outcome when its domain,
+branch, isotropy, or topology residual becomes an explicit cell.  The goal is
+to improve the relation atlas's resolution, not to force closure of `R15` or
+`R16`.

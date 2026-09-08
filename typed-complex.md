@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 90; each theorem retains
+Status: **cumulative integration map through Theory 94; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -7261,3 +7261,50 @@ The persistent grammar has 783 productions.  The atlas has 782 nodes, 1,678
 edges, 585 higher cells, 548 residual signatures, and 210 proof routes.  The
 full scoped theorem is [Theory 93](theory-93.md), with synthesis in the
 [multi-level integration](multilevel-mackey-global-integration.md).
+
+## Theory 94 — elliptic-superconnection folds and adaptive atlas grammar
+
+Works 1919--1969 install the first native mixed smooth/complex packet with
+seven independent relative coordinates:
+
+\[
+(r_{\rm leaf},r_{\rm transverse},r_{\rm internal},r_{\rm Cech},
+ r_{\rm response/filtration},r_{\rm topology},r_{\rm proof}).
+\]
+
+The finite de Rham--Dolbeault bicomplex proves that the Koszul sign and both
+endpoint provenances survive totalization.  Object-per-dimension becomes
+relative: local objects, transport, curvature, and homotopy/descent occupy
+successive attachment ranks, while absolute suspension changes none of those
+roles.  The smooth/complex ComparisonNerve supplies a common topology shadow
+but is not reflective, as conjugate complex structures have the same smooth
+shadow.
+
+The nonlinear sector combines the factorized Maurer--Cartan ideal
+`(ab,bc)=b(a,c)`, its response strata, an exact multiplicative Poincare fold,
+nilpotent gauge reduction, and hostile linear controls.  ETP is thereby a
+typed multi-operation theory of arities zero through three.  Factorization
+selects singular response strata.  EML remains a guarded analytic macro port:
+the global branch/domain theorem was not established.
+
+Cech horns, uniform bounded descent, strict-kernel holonomy, an explicit
+Morita bibundle, and the `S1`/`S2` derived controls separate local coherence,
+effectivity, presentation equivalence, and higher attachment.  Suspension is
+a nested fold: the contractible real factor retracts while monodromy remains,
+and `Cone(T-1)[-1]` records the invariant/coinvariant residual in additive or
+stable semantics.  A two-column Ext page identifies the exact provenance of
+the guarded elliptic involution class.
+
+The inherited persistent grammar and atlas now compile as an executable
+dependent typed hypergraph.  Guards, equivalence modes, adapter-producing
+near-unification, first-separator refinement, parameterized schemas, critical
+pairs, local-coefficient and pagewise sieves, and SCC proof forests operate on
+the atlas itself.  Search remains an aid: prospective predictions, generated
+rules, and SCC reachability never promote themselves.  Independent
+reconstruction accepts exactly fourteen finite candidates, and forty Lean
+theorems formalize the stable spine.
+
+The grammar now has 832 productions.  The atlas has 837 nodes, 1,809 edges,
+654 higher cells, 604 residual signatures, and 359 proof routes, including all
+112 generated alternatives.  The full statement is [Theory 94](theory-94.md),
+with details in the [elliptic-adaptive integration](elliptic-adaptive-global-integration.md).

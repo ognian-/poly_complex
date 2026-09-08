@@ -49,3 +49,4 @@ import EnvLean.KrasnerResidualGeometry
 import EnvLean.CyclotomicTransferResidual
 import EnvLean.RetrospectiveWaveOne
 import EnvLean.NaturalCorrespondenceFrontier
+import EnvLean.ToricObserverKanFrontier

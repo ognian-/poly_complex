@@ -7400,3 +7400,52 @@ remaining frontiers are recorded in [Theory 96](theory-96.md) and the
 The resulting grammar has 904 productions.  The atlas has 919 nodes, 1,989
 edges, 819 higher cells, 708 residual signatures, and 1,630 retained proof
 routes.
+
+## Theory 97 -- relative completion and residual-conservative target change
+
+Works 2047--2068 turn the addressed proof-fibration diagnosis into a
+constructive but target-sensitive completion calculus.  A proposed boundary
+is checked in the ordered stages
+
+\[
+\text{addressed incidence}\longrightarrow
+\text{semantics}\longrightarrow
+\text{descent}\longrightarrow
+\text{native realization}.
+\]
+
+Vanishing at the first three stages proves admissibility, not existence of a
+native higher cell.  A change to a richer target is valid only when the old
+separator is retained as a residual and the shadow-plus-residual observer is
+jointly conservative on the named class.  Internal completion,
+residual-enriched completion, and an open native-witness horn are therefore
+three distinct typed outcomes.
+
+The mechanism is realized differently in each lineage.  Work2 gains 87
+guarded inverse-unit 2-cells and fourteen exact four-face boundaries, but no
+unit--exchange 3-filler.  The complete bounded pipe packet embeds
+isometrically into type-A multi-cluster carriers at rank-skip level at most
+three.  Stable Stanley direct-sum factorization lifts to an addressed shuffle
+fibre, and disjoint Stanley--Reisner joins supply 256 mixed ETP cells and 544
+signed Koszul coherence cells while ordinary Schubert factorization remains
+false.  A nonlinear EML macro descends through value, gradient, Hessian, and
+mass transition cocycles, with monodromy retained.  Analytic and hyperfield
+ambiguity share an action-groupoid interface but not a scalar semantics.
+
+Object-per-dimension now has a genuinely higher-arity model.  Pairwise but
+not jointly compatible HDAG witness families form simplex-boundary nerves;
+one shared witness fills the class.  BGP reflection supplies a complementary
+derived model: injective panels are exact heart involutions, whereas rank-one
+panels retain the kernel as a derived-heart residual despite `K0` agreement.
+Relative semantic dimension is thus the first attachment rank at which the
+requested observer ceases to reflect the source, not a fixed CW dimension.
+
+Reflective search uses the resulting target, stage, arity, deck, and exactness
+coordinates only to rank candidates.  Independent reconstruction promoted
+four guarded instances and no global parent rule; every failed candidate and
+alternative route remains stored.  The full scoped statement is
+[Theory 97](theory-97.md), with the persistent update in the
+[Wave II integration](retrospective-wave-two-global-integration.md).
+
+The grammar now has 929 productions.  The atlas has 951 nodes, 2,038 edges,
+1,004 higher cells, 777 residual signatures, and 2,960 retained proof routes.

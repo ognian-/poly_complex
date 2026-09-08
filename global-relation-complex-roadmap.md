@@ -2358,3 +2358,51 @@ The first Wave II priority stack is:
 The grammar should retain all routes and use addressed information distance
 as a guide, not as authority.  Every proposed extension still passes through
 a native certificate, independent reconstruction, or formal theorem.
+
+## 50. Retrospective Wave II roadmap feedback
+
+Theory 97 supplies the roadmap with a general admission rule for enriched
+targets.  A proposed repair is no longer judged by whether it makes a visible
+equation hold.  It must name the old shadow, retain the first failed
+incidence/semantic/descent/realization coordinate as a residual, and prove
+the pair jointly conservative on a stated class.  This makes target changes
+searchable without letting them silently discard hostile evidence.
+
+Wave II also demonstrates that rank skips can be constructive rather than
+merely classificatory.  Ordinary cluster-prefix strata cover only part of
+the pipe packet; multi-cluster levels at most three cover the entire bounded
+packet and preserve its flip metric.  Likewise, stable Stanley functions and
+SR external products repair the failed ordinary Schubert factorization only
+after the representation and proof fibre are changed explicitly.  These are
+templates for future grammar rules of the form `obstruction -> minimal target
+extension -> conserved residual`.
+
+The new chart adds target category, obstruction stage, witness arity, deck
+class, and exactness stratum.  It contains all 1,330 new routes, including
+negative and near-miss paths.  Blind search used those coordinates to rank
+old obligations, but independent reconstruction promoted only four guarded
+instances and no parent schema.  The grammar therefore becomes more
+generative while its authority boundary becomes stricter.
+
+The next roadmap campaign should test **composition of conservative
+completions** rather than merely add more examples:
+
+1. seek one source-native Work2 unit--exchange 3-cell, or a sharp invariant
+   proving that the fourteen exact boundaries cannot be filled in the frozen
+   registry;
+2. construct transition maps among overlapping multi-cluster charts and test
+   metric/path independence under iterated rank skips;
+3. lift the stable shuffle proof fibre through fourth-rank ETP/Koszul
+   coherence and retain ordinary Schubert hostile controls;
+4. organize nonlinear EML transition jets into a truncation tower and test
+   whether its residuals compose under nested folds;
+5. compare that tower with BGP heart-to-derived target changes through the
+   common conservative-completion interface, without identifying their
+   witness species; and
+6. let search propose only those composites whose intermediate residual is
+   still visible, followed by implementation-independent reconstruction.
+
+This is the first point at which the global relation complex can search not
+only for missing relations but for admissible *chains of representation
+change*.  A failed composition is valuable when it exposes the extra
+coherence datum that two individually valid completions do not preserve.

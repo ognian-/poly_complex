@@ -1,6 +1,6 @@
 # Retrospective Reopening Wave II
 
-Status: active from Work 2047.
+Status: complete at Work 2068.
 
 Date: 2026-09-08.
 

@@ -4516,3 +4516,46 @@ different observers over one locus.
 These results strengthen the fold without making it universal by fiat.
 Oscillatory path sums, singular projector presentations, wild ramification,
 and source harmonic paths still require their own typed residuals and maps.
+
+## Theory 97: target-relative folds and conservative completion
+
+An operation fold must now name its observation target.  For a typed boundary
+`H`, the ordered packet
+
+\[
+\mathcal R_T(H)=
+(r_{\mathrm{inc}},r_{\mathrm{sem}},r_{\mathrm{desc}},r_{\mathrm{real}})
+\tag{OFG.97.1}
+\]
+
+locates the first point at which the target ceases to reflect the source.
+Zero incidence, semantic, and descent residuals make a horn admissible, but
+do not supply a source-native realization.
+
+Let `F` be the folded shadow and `R` retain its first separator.  A richer
+target repairs reflection on a class only when
+
+\[
+(F,R)
+\tag{OFG.97.2}
+\]
+
+is jointly conservative there.  This gives target change a precise fold law:
+the old loss may be transported or re-expressed, but not discarded.  The law
+explains why a nonlinear EML scalar germ can complete as a transition-jet
+action groupoid and a rank-deficient BGP heart can complete in a derived
+carrier, while an admissible Work2 boundary still lacks its native 3-cell.
+
+The bounded multi-cluster comparison gives a stronger geometric example.
+Rank-skipping changes the carrier while preserving and reflecting every pipe
+flip and all 28 tested pair distances.  The fold therefore gains a metric
+completion with zero distance residual on this packet.  Stable Stanley
+factorization gives an algebraic example: the addressed shuffle fibre and
+the external SR/ETP product preserve the proof information that ordinary
+Schubert polynomials lose.
+
+Relative dimension is consequently observer-dependent.  A Work2 seam, a
+Koszul relation, an HDAG simplex-boundary class, a nonlinear transition jet,
+and a derived BGP kernel occupy the rank at which their chosen shadow first
+fails.  They share the conservative-completion law while retaining different
+native attachment and composition rules.

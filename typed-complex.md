@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 94; each theorem retains
+Status: **cumulative integration map through Theory 96; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -7352,3 +7352,51 @@ The persistent grammar has 886 productions.  The atlas has 896 nodes, 1,960
 edges, 748 higher cells, 670 residual signatures, and 647 proof routes.  The
 full scoped theorem is [Theory 95](theory-95.md), with synthesis in the
 [Schubert--Bott integration](schubert-bott-global-integration.md).
+
+## Theory 96 -- addressed proof fibrations and local comparison geometry
+
+Works 2027--2046 isolate an addressed proof fibration as a common finite
+object behind Work2 histories, ETP reduction traces, Schubert proofs, Bott
+profiles, and local EML germs.  An endpoint fold is stored with occurrence
+addresses, multiplicity, path incidence, higher chords, Cech transitions, and
+authority.  Fibres may ramify, carry monodromy, or retain unfilled horns.
+
+Three previously separate repairs now form one typed workflow.  Incidence
+loss is repaired by occurrence addresses; relation loss by proof/syzygy fibres
+and higher cells; globalization loss by Cech transitions.  None implies the
+others.  Addressing removes five phantom retrospective horns but fills no
+semantic horn.  A zero S-pair residual can retain multiple proof paths.  An
+EML Jacobian can descend while its value has nonzero logarithmic monodromy.
+
+The partition response
+
+\[
+ Z(t)=\sum_hm_h e^{\langle a_h,t\rangle}
+\]
+
+turns finite proof fibres into information geometry: its logarithmic gradient
+is the normalized address profile and its Hessian is covariance.  Folding
+addresses contracts exact information distance, making information loss a
+quantitative relative residual.  Proof mass and phase remain separate.  In
+the bounded word graphs, this metric also guides A* search without changing
+the exact shortest paths or deleting alternatives.
+
+Object-per-dimension thereby becomes more operational.  Endpoint, addressed
+path, relation cell, critical comparison, and Cech/higher coherence are
+successive semantic attachment ranks independent of absolute CW dimension.
+Work2 supplies the hostile separator: a common endpoint is weaker than a
+literal pasting seam, which is weaker again than an explicit higher filler.
+
+The Schubert comparison region gains two exact adapters.  Pipe-cross
+complements give the opposite-subword map, and minimal antidiagonal initials
+equal subword Stanley--Reisner nonfaces after ten free ambient variables are
+separated.  The nearby direct associahedral identification fails by carrier
+size; a cluster-word extension is now the required frontier.
+
+The persistent grammar and atlas counts, formal spine, scoped theorem, and
+remaining frontiers are recorded in [Theory 96](theory-96.md) and the
+[Wave I integration](retrospective-wave-one-global-integration.md).
+
+The resulting grammar has 904 productions.  The atlas has 919 nodes, 1,989
+edges, 819 higher cells, 708 residual signatures, and 1,630 retained proof
+routes.

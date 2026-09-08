@@ -2318,3 +2318,43 @@ The campaign should not aim to close all three horns by analogy.  A canonical
 map, an equality only after subdivision, a derived equivalence, or a sharp
 nonexistence invariant are all successful outcomes when their exact attachment
 type is recorded.
+
+## 49. Retrospective Wave I roadmap feedback
+
+Theory 96 adds an eighth practical coordinate—occurrence address—to the seven
+relative ranks already used by the atlas.  It must be consulted before a
+grammar search treats two derivations as parallel.  Five of sixteen
+prospectively selected old shells disappear as phantom horns under this
+refinement, while all genuine proof obligations remain intact.  Retrospective
+reopening should therefore require a named new coordinate, never periodic
+distrust of settled work.
+
+The global relation complex now has three reusable repair schemas:
+
+1. `endpoint shadow -> addressed proof fibre` for lost incidence;
+2. `zero residual -> coefficient-vector ETP cell -> critical whiskering` for
+   lost relation history; and
+3. `local analytic values -> Cech transition class` for failed globalization.
+
+They meet through the addressed partition jet and its Fisher metric.  A
+coarse observer contracts information distance, and the conditional residual
+predicts when adaptive refinement may help.  The 346-task word-graph benchmark
+is the first direct evidence that this geometry improves heuristic search
+while exact extraction remains unchanged.
+
+The first Wave II priority stack is:
+
+- construct or obstruct native pair cells for each nonliteral Work2 seam
+  schema, then ask for explicit 3-fillers;
+- extend the triangular subword carrier to a cluster-word carrier before
+  revisiting associahedral or amplituhedral geometry;
+- combine Stanley--Reisner/free-variable factorization with the open stable
+  direct-sum Schubert question;
+- place a nonlinear EML macro on a nontrivial local system and compare value,
+  derivative, Hessian, mass, and monodromy; and
+- generalize matrix-Schubert critical whiskering only through parameterized
+  families whose S-pair cells remain exactly reconstructible.
+
+The grammar should retain all routes and use addressed information distance
+as a guide, not as authority.  Every proposed extension still passes through
+a native certificate, independent reconstruction, or formal theorem.

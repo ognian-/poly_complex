@@ -1,6 +1,6 @@
 # Retrospective Reopening Wave I
 
-Status: active from Work 2027.
+Status: complete at Work 2046.
 
 Date: 2026-09-08.
 
@@ -102,4 +102,3 @@ from evidence rather than enthusiasm.
 HDAG joint-witness arity, stable factorization, BGP coherence,
 hyperassociahedral homotopy, and hyperfield choice groupoids remain the
 declared Wave II queue unless a Wave I result supplies their missing adapter.
-

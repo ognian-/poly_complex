@@ -1,6 +1,6 @@
 # Natural Correspondence Frontier
 
-Status: active at Work 2093.
+Status: complete at Work 2116.
 
 Date: 2026-09-08.
 
@@ -106,3 +106,6 @@ the common correspondence carrier is typed; reflective search is run only
 after those constructions; all suggested promotions are independently
 adjudicated; and Theory 99 records both the theorem and its boundary.
 
+All completion conditions are met.  The scoped result is stated in
+[Theory 99](theory-99.md), with the remaining `R03`, `R11`, Work2, ambient
+BGP, higher-jet EML, and nonfinite-trace interfaces retained as frontiers.

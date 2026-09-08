@@ -1,6 +1,6 @@
 # Retrospective Reopening Wave III
 
-Status: active from Work 2069.
+Status: complete at Work 2092.
 
 Date: 2026-09-08.
 
@@ -107,3 +107,18 @@ and composed witnesses are compared on explicit carriers; the full surviving
 retrospective corpus is reranked only after those results; every proposed
 promotion is independently reconstructed; all paths and hostile outcomes are
 retained; and Theory 98 states the finite theorem and its boundary.
+
+## 7. Completion
+
+All gates are discharged.  Residual-conservative completion composes;
+naturality and triangle coherence have sharp independent obstructions.  The
+Work2, multi-cluster, stable-factorization, nonlinear EML, BGP, tangent, and
+HDAG laboratories each produced a theorem or first separator.  The full
+retrospective corpus was reranked answer-blind and independently rebuilt.
+
+The unexpected synthesis is that the eleven old endpoint shells are not one
+kind of equality obligation.  They divide into sibling-observer incidence,
+comparison/naturality, and nested dependency cells once carrier occurrences
+and terminal input slots are restored.  Theory 98 records this refinement,
+and the promoted grammar and atlas retain all proofs and hostile controls
+without promoting an unguarded parent rule.

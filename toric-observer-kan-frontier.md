@@ -1,6 +1,6 @@
 # Toric Observer--Kan Frontier
 
-Status: active at Work 2117.  Planned range: Works 2117--2148 (32 Works).
+Status: complete at Work 2148.  Executed range: Works 2117--2148 (32 Works).
 
 ## 1. Governing question
 
@@ -144,4 +144,3 @@ Work has its own commit, the stable finite spine compiles without warnings,
 the persistent grammar and global atlas are append-only extensions of their
 pinned parents, and Theory 100 separates general theorems, guarded toric
 instances, exact obstructions, heuristic candidates, and open frontiers.
-

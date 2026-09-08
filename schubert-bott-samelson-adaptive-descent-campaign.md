@@ -1,6 +1,6 @@
 # Schubert--Bott--Samelson adaptive descent campaign
 
-Status: active at Work 1971.
+Status: complete at Work 2026.
 
 Date: 2026-09-08.
 
@@ -145,4 +145,3 @@ A source theorem retains source authority.  An exact finite calculation may
 receive native finite authority.  A search score, shared polynomial shadow,
 convex-support match, or connected witness graph is evidence for where to
 look, not evidence that the proposed geometric relation is true.
-

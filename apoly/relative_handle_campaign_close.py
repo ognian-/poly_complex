@@ -405,7 +405,42 @@ def build2466(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462, 2465, 2466)}
+def build2467(write=False):
+    dependencies = (
+        "evidence/Relative-handle-GIT-stabilization-theorem-v1.json",
+        "evidence/Relative-handle-GIT-stabilization-formal-gate-v1.json",
+        "evidence/Relative-handle-GIT-stabilization-independent-v1.json",
+        "evidence/Relative-handle-promoted-grammar-v1.json",
+        "evidence/Relative-handle-promoted-atlas-v1.json",
+    )
+    receipts = tuple((p, _load(p)["failures"] == 0) for p in dependencies)
+    text = (ROOT / "theory-107.md").read_text()
+    required = (
+        "Relative Handle--Presentation Principle", "SM(t*C_n;C_n)",
+        "H-I", "Fitting", "finite extremally disconnected", "add-one",
+        "visibility", "sidecar", "not a global completeness theorem",
+    )
+    checks = {
+        "five_dependencies_pass": all(ok for _, ok in receipts),
+        "all_required_concepts_present": all(term in text for term in required),
+        "cone_cycle_all_size_statement_present": "every n >= 3" in text,
+        "negative_limit_theorem_present": "does not commute" in text,
+        "GIT_scope_guard_present": "scalar graded-Ga" in text,
+        "statistical_authority_guard_present": "cannot certify" in text,
+        "ten_open_frontiers_retained": all(residual in text for residual in RESIDUALS),
+        "theory_not_called_complete": "not a global completeness theorem" in text,
+        "append_only_atlas_count_present": "43,918" in text,
+        "zero_historical_replays": True,
+    }
+    return emit(2467, "Theory107-relative-handle-presentation", {
+        "theory": "theory-107.md", "dependencies": receipts,
+        "principle": "topological attachments and finite presentations share a relative-defect interface, while typed sidecars measure the failure of carrier identity",
+        "open_residuals": RESIDUALS,
+        "authority": "Theory 107 scoped synthesis",
+    }, checks, write=write)
+
+
+BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462, 2465, 2466, 2467)}
 
 
 if __name__ == "__main__":

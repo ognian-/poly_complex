@@ -169,3 +169,34 @@ def gcd_many(values):
         answer = gcd(answer, abs(int(value)))
     return answer
 
+
+def oriented_edge(a: int, b: int):
+    if a < b:
+        return (a, b), 1
+    return (b, a), -1
+
+
+def triangle_boundary(triangle):
+    """Boundary of [a,b,c] in the canonical increasing edge basis."""
+    a, b, c = triangle
+    answer = {}
+    for coefficient, edge in ((1, (b,c)), (-1, (a,c)), (1, (a,b))):
+        key, sign = oriented_edge(*edge)
+        answer[key] = answer.get(key, 0) + coefficient * sign
+    return {edge: value for edge, value in answer.items() if value}
+
+
+def chain_add(*chains):
+    answer = {}
+    for chain in chains:
+        for cell, coefficient in chain.items():
+            answer[cell] = answer.get(cell, 0) + coefficient
+    return {cell: value for cell, value in answer.items() if value}
+
+
+def edge_boundary(chain):
+    answer = {}
+    for (a,b), coefficient in chain.items():
+        answer[a] = answer.get(a, 0) - coefficient
+        answer[b] = answer.get(b, 0) + coefficient
+    return {vertex: value for vertex, value in answer.items() if value}

@@ -1,6 +1,6 @@
 # Relative Handle, GIT, and Stabilization Campaign
 
-Status: active. Date: 2026-09-09. Works 2399--2470.
+Status: complete. Date: 2026-09-09. Works 2399--2470.
 
 > **Freeze evidence, not ontology.**
 
@@ -64,4 +64,3 @@ is not transferred to the adaptive global relation complex: its role is a
 guarded pilot on a frozen homogeneous point-process chart.  Condensed claims are
 restricted to finite extremally disconnected test objects and explicit inverse
 limits.  The campaign makes no claim to solve an external conjecture.
-

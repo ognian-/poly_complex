@@ -1,7 +1,6 @@
 # Relative Handle, GIT, and Stabilization Ledger
 
-Status: complete through Work 2469; Work 2470 reserved for the independent
-capstone. Date: 2026-09-09.
+Status: complete through Work 2470. Date: 2026-09-09.
 
 The campaign occupies the contiguous range Work 2399--2470.  The allocation
 and primary outputs are:
@@ -18,13 +17,13 @@ and primary outputs are:
 | 2449--2454 | heldout reflective search | complete |
 | 2455--2460 | cross-lineage intersections | complete |
 | 2461--2469 | synthesis, verification, ingestion, and frontier | complete |
-| 2470 | independent capstone | reserved |
+| 2470 | independent capstone | complete |
 
 The machine-readable Work-by-Work mapping is stored in the successor-frontier
-certificate.  Work 2470 must independently require all 72 Work documents,
-all primary evidence receipts, exactly one sequential commit per prior Work,
-the Lean gate, append-only grammar/atlas counts, and a clean worktree.  It may
-not import campaign mathematics or replay historical work.
+certificate.  Work 2470 independently requires all 72 Work documents, all
+predecessor primary evidence receipts, exactly one sequential commit per prior
+Work, the Lean gate, append-only grammar/atlas counts, and a clean commit
+boundary.  It imports no campaign mathematics and replays no historical work.
 
 Successor: [Relative Presentation Descent Frontier](relative-presentation-descent-frontier.md).
 

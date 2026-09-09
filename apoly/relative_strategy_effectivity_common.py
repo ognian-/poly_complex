@@ -31,10 +31,27 @@ def boundary_fixed(matching, boundary_faces):
                for lower, upper in matching)
 
 
-def relative_strong_matchings(facets, boundary_facets):
+def trim_boundary_pairs(matching, boundary_faces):
+    """Suppress Hasse-pair vertices touching the pointwise-fixed boundary."""
+    boundary_faces = frozenset(boundary_faces)
+    return frozenset((lower, upper) for lower, upper in matching
+                     if frozenset(lower) not in boundary_faces and
+                     frozenset(upper) not in boundary_faces)
+
+
+def strict_output_relative_matchings(facets, boundary_facets):
+    """Hostile variant: reject a whole filtration output if any pair touches B."""
     boundary = face_closure(tuple(frozenset(f) for f in boundary_facets))
     return tuple(sorted((m for m in strong_matchings(facets)
                          if boundary_fixed(m, boundary)), key=matching_key))
+
+
+def relative_strong_matchings(facets, boundary_facets):
+    """Trim each absolute output; its closure equals the induced SM subcomplex."""
+    boundary = face_closure(tuple(frozenset(f) for f in boundary_facets))
+    trimmed = {trim_boundary_pairs(matching, boundary)
+               for matching in strong_matchings(facets)}
+    return tuple(sorted(trimmed, key=matching_key))
 
 
 def relative_sm_facets(facets, boundary_facets, pure=False):

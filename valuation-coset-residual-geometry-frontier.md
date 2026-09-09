@@ -1,6 +1,6 @@
 # Valuation--Coset Residual Geometry and Native Coherence Frontier
 
-Status: frozen prospectively at Work 2217. Date: 2026-09-09.
+Status: complete at Work 2258. Date: 2026-09-09.
 
 ## 1. Governing question
 
@@ -139,8 +139,13 @@ higher proof cell; reopens at least three historical frontiers with exact
 finite evidence; and leaves a larger, authority-typed relation atlas.  A
 negative result at any individual bridge is admissible and must be retained.
 
+All five success conditions were met.  The addressed residual theorem is
+paired with a global obstruction; a tame factorization relation became a
+native ETP cell; six historical frontiers were reopened at bounded strength;
+and the persistent atlas retained every search, review, rejection, proof,
+and open route.  Closure is audited in the campaign capstone.
+
 ## 6. Source links
 
 - [Lamy, *Tame polynomial automorphisms*](https://arxiv.org/abs/2609.05655)
 - [HTML version](https://arxiv.org/html/2609.05655)
-

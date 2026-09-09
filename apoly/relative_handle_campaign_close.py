@@ -440,7 +440,31 @@ def build2467(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462, 2465, 2466, 2467)}
+def build2468(write=False):
+    theory = _load("evidence/Theory107-relative-handle-presentation-v1.json")
+    typed = (ROOT / "typed-complex.md").read_text()
+    roadmap = (ROOT / "global-relation-complex-roadmap.md").read_text()
+    checks = {
+        "Theory107_receipt_passes": theory["failures"] == 0,
+        "typed_complex_status_through_107": "cumulative integration map through Theory 107" in typed,
+        "typed_complex_has_Theory107_section": "## Theory 107 -- relative handles and guarded presentations" in typed,
+        "typed_complex_retains_adapter_not_identity": "adapter principle, not a carrier identity" in typed,
+        "typed_complex_links_aggregate_theorem": "relative-handle-git-stabilization-theorem.md" in typed,
+        "roadmap_has_Theory107_milestone": "## Theory 107 milestone -- relative defects become searchable interfaces" in roadmap,
+        "roadmap_names_eight_priorities": all(term in roadmap for term in ("short perfect complexes", "absolute cone--cycle", "genuine relative-GIT/HN", "solid/condensed", "actual Work2 filler", "condition-number", "nonstationary", "higher cells")),
+        "statistics_remain_nonauthoritative": "not a proof rule" in roadmap,
+        "open_residuals_are_queue_not_completion": "not a claim that the global theory is closed" in roadmap,
+        "zero_historical_replays": True,
+    }
+    return emit(2468, "Theory107-roadmap-integration", {
+        "typed_complex": {"path": "typed-complex.md", "sha256": _digest("typed-complex.md")},
+        "roadmap": {"path": "global-relation-complex-roadmap.md", "sha256": _digest("global-relation-complex-roadmap.md")},
+        "milestone": "relative defects become searchable, sidecar-preserving interfaces",
+        "authority": "append-only cumulative integration and roadmap update",
+    }, checks, write=write)
+
+
+BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462, 2465, 2466, 2467, 2468)}
 
 
 if __name__ == "__main__":

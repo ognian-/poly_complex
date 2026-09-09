@@ -2455,3 +2455,43 @@ regular relative strong-core theorem and one explicit condensed
 representable.  Recursive search may propose handle decompositions throughout
 the global atlas, but it must retain alternative cores, nonflat holonomy,
 effectivity failures, and all negative routes.  See [Theory 106](theory-106.md).
+
+## Theory 107 milestone -- relative defects become searchable interfaces
+
+The cone--cycle target is now an all-size theorem: its fixed strategy spine,
+root links, quotient wedge, mod-four type, and pure relative collapse are
+known.  More importantly for the roadmap, the campaign extracts a guarded
+`TypedRelativePresentation` interface shared by topological attachments,
+local-system boundaries, infinitesimal actions, occurrence folds, cellular
+degrees, filler registries, and add-one maps.  The interface carries kernels,
+cokernels, cones, Smith data, and Fitting support, but never silently discards
+incidence, isotropy, branch, filtration, metric, or authority sidecars.
+
+This gives reflective search a useful new scale.  It may now search for local
+presentations and support loci across lineages, then ask whether a proposed
+adapter preserves the declared sidecars.  The first heldout test was genuinely
+selective: enriched allocation found two native relations missed by the base
+policy, after which score-free reconstruction promoted the shared
+Fitting-supported defect.  All false routes remain in the atlas.  Statistical
+visibility remains a queueing device, not a proof rule.
+
+The next roadmap priority is **relative-presentation descent**:
+
+1. replace scalar and finite-free presentations by short perfect complexes
+   and derived determinantal/Fitting loci;
+2. compute the absolute cone--cycle strategy type or a first separating
+   invariant, without weakening the proved cofiber theorem;
+3. transport one genuine relative-GIT/HN family through jets and compare its
+   support locus with a Kähler benchmark;
+4. build one honest solid/condensed completion receiver respecting the
+   unbounded-support counterexample;
+5. install actual Work2 filler maps and compare their registry cokernel with
+   native incidence homology;
+6. measure condition-number and metric residuals under nonexact EML/ETP folds;
+7. develop nonstationary, filtration-aware calibration for adaptive search
+   without importing the homogeneous CLT; and
+8. ask whether these operations compose as higher cells in the global atlas,
+   preserving every unsuccessful ordering as discovery evidence.
+
+The milestone is fully stated in [Theory 107](theory-107.md).  Its ten open
+residuals are the campaign queue, not a claim that the global theory is closed.

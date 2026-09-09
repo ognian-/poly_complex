@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 96; each theorem retains
+Status: **cumulative integration map through Theory 107; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -7516,3 +7516,43 @@ first jets, ETP filling, factorization/Smith depth, partial apartments, and an
 object-per-dimension cochain ladder receive distinct components of the same
 packet.  The full statement, guards, search result, and frontier are recorded
 in [Theory 106](theory-106.md).
+
+## Theory 107 -- relative handles and guarded presentations
+
+Works 2399--2467 settle the cone--cycle relative fold at all sizes and expose
+the precise interface shared by its topological cofiber and the project's
+finite-presentation packets.  For `R_n=SM(t*C_n;C_n)`, the root-free spine is
+`SM(C_n)`, every root link is `SM(P_(n-2))`, and the quotient is the wedge of
+the suspended links.  The pure complex separately collapses to the pure spine
+for `n>=4`.  This upgrades fold from a bounded analogy to an exact relative
+attachment theorem without claiming the unknown absolute type of `R_n`.
+
+A finite map `A:R^m -> R^n` supplies kernel, cokernel, cone, Smith, and Fitting
+observers.  Matrix holonomy uses `A=H-I`; a faithful `Q8` local system adds
+conjugacy and isotropy sidecars.  Degree attachments align factorization,
+object-per-dimension boundaries, prime support, and coefficient jumps.  An
+ETP/EML occurrence fold exposes an address kernel, while analytic branch and
+jet data remain distinct.  The scalar graded-`Ga` family identifies its
+Fitting divisor with the stabilizer-jump locus and constructs a slice on the
+complement.
+
+The finite-ED condensed receiver proves that residue sections commute with the
+`Z_2` limit, while an explicit unbounded-support element proves that free
+linearization does not.  Deterministic add-one cones extend the packet to
+persistence; the frozen statistical pilot and reflective grammar only raise
+visibility.  All sixteen heldouts, including nine negative routes, enter the
+append-only atlas.
+
+The resulting typed principle is:
+
+```text
+fixed interface
+  -> attachment or local map
+  -> relative defect
+  -> guarded observers + retained sidecars.
+```
+
+It is an adapter principle, not a carrier identity.  See
+[Theory 107](theory-107.md), the
+[aggregate theorem](relative-handle-git-stabilization-theorem.md), and the
+[atlas ingestion](relative-handle-global-atlas.md).

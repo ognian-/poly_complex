@@ -39,7 +39,9 @@ def build(write=False):
         "eight_hypotheses": len(DECK) == 8,
         "stable_ids_H00_to_H07": tuple(x["id"] for x in DECK) == tuple(f"H{i:02d}" for i in range(8)),
         "all_questions_frozen": all(x["question"].endswith("?") for x in DECK),
-        "all_supports_are_strategy_faces": all(frozenset(x["support"]) <= frozenset().union(map(frozenset,F)) for x in DECK),
+        "all_supports_are_strategy_faces": all(
+            any(frozenset(x["support"]) <= frozenset(facet) for facet in F)
+            for x in DECK),
         "H04_is_exact_unique_lower_facet": tuple(DECK[4]["support"]) == F[0] and len(F[0]) == 2,
         "H04_has_lowest_coarse_score": DECK[4]["coarse_score"] == min(x["coarse_score"] for x in DECK),
         "no_truth_labels": all(not ({"truth","verdict","outcome"} & set(x)) for x in DECK),

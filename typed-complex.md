@@ -7470,3 +7470,22 @@ hyperdescent edges left open.
 
 The full theorem, formal spine, reflection outcome, boundaries, and global
 counts are recorded in [Theory 104](theory-104.md).
+
+## Theory 105 -- integral effectivity and strategy topology
+
+The valued relative fibre now has an integral and reflective refinement.
+Smith classes and spectral-page receipts distinguish rational fillability
+from integral obstruction; a finite quaternion crossed module separates
+nonabelian coherence, Kan invertibility, and effective globalization.
+Partial apartments add loop holonomy, completion receipts, and tensorial
+transport of the metric interaction residual.  Finite Witt rings supply the
+previously missing additive coefficient fold through ranked carries, angular
+precision, and guarded Hensel corrections.
+
+The new strong-discrete-Morse matching complex acts one level higher: applied
+to a typed rule-compatibility nerve, it records topology of reduction
+strategies.  This introduces a carrier-level homology rank and proves that
+maximum-dimensional purification can delete lower-dimensional maximal
+discovery routes.  Strategy homology guides reflection but never certifies a
+semantic rule.  The complete scoped result and open receivers are recorded
+in [Theory 105](theory-105.md).

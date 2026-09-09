@@ -2406,3 +2406,20 @@ This is the first point at which the global relation complex can search not
 only for missing relations but for admissible *chains of representation
 change*.  A failed composition is valuable when it exposes the extra
 coherence datum that two individually valid completions do not preserve.
+
+## Theory 105 milestone -- strategies acquire their own topology
+
+Works 2297--2339 add integral Smith/spectral obstructions, nonabelian
+coherence-versus-effectivity gates, partial-apartment holonomy and metric
+covariance, finite Witt/Hensel additive reconstruction, and the first
+strong-Morse complex of grammar strategies.  The roadmap must now keep two
+homological axes apart: homology of the mathematical object can obstruct a
+filler, while homology of the strategy complex allocates search across
+components and higher shells.
+
+The `P4` full-versus-pure computation supplies a durable retention law:
+preserve every maximal route, not only maximum-rank routes.  This strengthens
+the existing proof-history policy with an exact topological witness.  The
+next frontier should use this strategy topology to choose, rather than prove,
+attacks on infinite derived effectivity, arithmetic completion, and
+connection-valued metric descent.  See [Theory 105](theory-105.md).

@@ -94,6 +94,13 @@ def angular_component(value: int | Q, p: int = 2) -> int:
     return (normalized.numerator * pow(normalized.denominator, -1, p)) % p
 
 
+def unit_residue(value: int | Q, digits: int, p: int = 2) -> int:
+    """Normalized unit modulo p^digits for a nonzero rational p-adic unit."""
+    value = Q(value); valuation = vp(value, p); modulus = p ** digits
+    normalized = value / (Q(p) ** valuation)
+    return (normalized.numerator * pow(normalized.denominator, -1, modulus)) % modulus
+
+
 def poly_add(*polys):
     answer = {}
     for poly in polys:

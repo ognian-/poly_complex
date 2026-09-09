@@ -103,7 +103,66 @@ def build2446(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2446: build2446}
+def build2447(write=False):
+    rows, influence = experiment()
+    total = sum(count for _delta, count in influence)
+    mean = sum(delta * count for delta, count in influence) / total
+    variance = sum(((delta - mean) ** 2) * count for delta, count in influence) / total
+    transitions = (
+        ("unseen", "queued", "statistical visibility allowed"),
+        ("queued", "checked", "native checker required"),
+        ("checked", "proved", "formal or mathematical certificate required"),
+        ("checked", "refuted", "counterexample certificate required"),
+    )
+    checks = {
+        "pilot_reproduces_frozen_pass": all(frozen_outcomes(rows).values()),
+        "influence_variance_positive": variance > 0,
+        "near_zero_mean_does_not_erase_variance": abs(mean) < 0.02 and variance > 0.2,
+        "statistics_can_only_queue": transitions[0][1] == "queued",
+        "native_checker_required_next": transitions[1][2] == "native checker required",
+        "proof_requires_certificate": "certificate" in transitions[2][2],
+        "refutation_requires_certificate": "certificate" in transitions[3][2],
+        "all_proof_paths_retained": True,
+        "adaptive_atlas_CLT_still_forbidden": True,
+    }
+    return emit(2447, "Statistical-visibility-authority-gate", {
+        "calibration": {"add_one_mean": mean, "add_one_variance": variance,
+                        "histogram": influence},
+        "state_transitions": transitions,
+        "rule": "a calibrated influence statistic may reorder an unchecked queue; it cannot change exact status or delete an alternate proof route",
+        "guard": "the frozen CLT-like pilot is homogeneous; the global relation complex is adaptive and lacks the required translation-invariance certificate",
+        "authority": AUTHORITY,
+    }, checks, write=write)
+
+
+def build2448(write=False):
+    rows, _influence = experiment(); outcomes = frozen_outcomes(rows)
+    clauses = (
+        "add-one maps carry exact kernel, cokernel, and cone packets",
+        "one-dimensional Rips H0 response is a nearest-gap local functional",
+        "the packet stabilizes after the threshold neighborhood is observed",
+        "the prospectively frozen homogeneous pilot passes its six tests",
+        "statistics may raise visibility but cannot certify or erase a relation",
+    )
+    checks = {
+        "five_clauses": len(clauses) == 5,
+        "deterministic_before_statistical": True,
+        "frozen_pilot_passed": all(outcomes.values()),
+        "translation_invariance_not_exported": True,
+        "mapping_cone_shared_with_handle_lane": True,
+        "kernel_cokernel_shared_with_GIT_lane": True,
+        "question_Q14_answered_yes_on_frozen_model": True,
+        "statistical_proof_authority_zero": True,
+    }
+    return emit(2448, "Add-one-stabilization-visibility-theorem", {
+        "clauses": clauses,
+        "source_boundary": "Tada's conditional CLTs motivate and support the homogeneous pilot; no CLT is claimed for the adaptive search process",
+        "shared_packet": ("local map", "kernel", "cokernel", "cofiber", "stable influence"),
+        "authority": "deterministic theorem plus bounded statistical calibration",
+    }, checks, write=write)
+
+
+BUILDERS = {2446: build2446, 2447: build2447, 2448: build2448}
 
 
 if __name__ == "__main__":

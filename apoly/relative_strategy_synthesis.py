@@ -85,7 +85,7 @@ def build2393(write=False):
  checks={
   "all_nine_inputs_pass":all(x["failures"]==0 for x in inputs),
   "relative_geometry_clause":geo["theorem"]=="FiniteRelativeStrategyGeometry",
-  "finite_effectivity_clause":eff["theorem"]=="FiniteGroupoidEffectivity",
+  "finite_effectivity_clause":eff["theorem"]=="FiniteGroupoidEffectivityWithIsotropy",
   "typed_transgression_clause":trans["theorem"]=="FiniteRelativeStrategyObjectTransgression",
   "completed_H1_zero":comp["completed_result"]["H1"]==0,
   "completed_H2_two_bits":comp["completed_result"]["H2"]==["Z/2","Z/2"],

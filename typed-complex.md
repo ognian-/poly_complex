@@ -7556,3 +7556,41 @@ It is an adapter principle, not a carrier identity.  See
 [Theory 107](theory-107.md), the
 [aggregate theorem](relative-handle-git-stabilization-theorem.md), and the
 [atlas ingestion](relative-handle-global-atlas.md).
+
+## Theory 108 -- relative presentation descent and compositional residuals
+
+Works 2471--2531 provide the cumulative integration map through Theory 108.
+A typed local map now carries its cone, homology, Fitting scheme, reduced
+support, and the residual coordinates that those successive observers forget.
+Finite-projective cones and finite-cokernel Fitting ideals commute with
+arbitrary base change; homology requires flatness, and hyper-Tor is retained
+as the nonflat residual.  A root-star homotopy pushout supplies the topological
+counterpart: the relative quotient does not recover the absolute object
+without its joint attaching map.
+
+The interface has native realizations rather than analogies.  Fitting support
+is the isotropy wall in the checked nonreductive matrix family; an honest
+completed group ring admits the unbounded-support measure excluded from the
+free receiver; and the fourteen Work2 packets form an integral basis of the
+native route-incidence cycle lattice.  The exact free attachment repairs that
+lattice but remains provenance-marked rather than being called source-native.
+
+Fold acquires the metric cocycle
+
+\[
+R(BA)=R(A)+A^*R(B)A,
+\]
+
+ETP occurrence loss becomes within-fibre variance, and EML composition shows
+why value-domain guards must be supplemented by jet transversality.  For every
+finite ordered occurrence partition, these mechanisms compose with relative
+trim, coefficient specialization, Tor, and the Fitting exponent.  That
+all-partition result is the first theorem discovered as a four-step grammar
+route and then proved uniformly outside the search machinery.
+
+The persistent grammar has 1,518 productions and the atlas retains 44,333
+routes, including every typed failure.  `AttachmentRelift` and
+`OccurrenceRelift` remain open; search has no proof authority.  See
+[Theory 108](theory-108.md), the
+[aggregate descent theorem](relative-presentation-descent-theorem.md), and the
+[campaign synthesis](relative-presentation-descent-synthesis.md).

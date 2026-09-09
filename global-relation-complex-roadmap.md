@@ -2495,3 +2495,48 @@ The next roadmap priority is **relative-presentation descent**:
 
 The milestone is fully stated in [Theory 107](theory-107.md).  Its ten open
 residuals are the campaign queue, not a claim that the global theory is closed.
+
+## Theory 108 milestone -- descent records where observation stops reflecting
+
+Relative-presentation descent now separates three base-change levels: cones
+and Fitting schemes are arbitrary-base-change objects in the stated finite
+setting; homology is flat-base-change data; hyper-Tor is the nonflat residual.
+The same discipline resolves the absolute cone--cycle question into a root-star
+homotopy pushout plus its joint attaching map, rather than inferring an
+absolute type from a relative cofiber.
+
+The campaign also gives four substantial native receivers.  A genuine
+relative-GIT matrix family identifies its isotropy wall by Fitting support and
+links it to two-jet and HN/Kähler boundary packets.  A completed condensed
+receiver admits compatible unbounded-support measures.  Work2's fourteen
+registry packets become an integral basis of native incidence homology, with
+an exact but explicitly nonnative free attachment.  Metric folds acquire a
+pulled-back residual cocycle, while ETP variance and EML transversality remain
+separate coordinates.
+
+Most importantly for the roadmap, recursive composition found a four-step
+relation that no single-step query could expose.  Native reconstruction then
+proved it for every finite occurrence partition.  All 326 attempts and all
+thirteen sidecar endpoints remain in the atlas.  This validates reflective
+composition as a discovery instrument while confirming that it is not a proof
+rule.
+
+The successor queue is a **residual-relift and second-jet frontier**:
+
+1. refine Fitting multiplicity under occurrence partitions through Rees or
+   associated-graded data, with radical-support controls;
+2. construct attachment and occurrence relifts only as guarded torsors or
+   obstruction classes, and accept nonexistence as a first-class result;
+3. extend the metric cocycle to nonlinear second jets, Hessians, curvature,
+   and conditioning strata;
+4. compute a first unstable invariant of the fourteen `n=14` root attachments;
+5. seek a semantics-driven noncubical Work2 naturality constructor rather
+   than adding registry cells by decree;
+6. extend the completed receiver toward a genuine solid/perfectoid comparison;
+7. apply the sourced presentation packet to a concrete Kähler conjecture
+   boundary, preserving every hypothesis; and
+8. calibrate nonstationary visibility on frozen atlas strata without giving
+   statistics proof authority.
+
+These are typed open boundaries, not evidence that the global theory is
+closed.  The full scoped result is [Theory 108](theory-108.md).

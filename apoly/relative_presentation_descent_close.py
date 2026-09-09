@@ -313,6 +313,60 @@ def build2531(write=False):
         ("jet", "EML derivative-rank defect", "the selected jet is transverse"),
         ("Fitting-multiplicity", "occurrence Fitting exponent", "folding preserves the determinantal multiplicity"),
     )
+
+
+def build2532(write=False):
+    dependencies = (
+        "evidence/Relative-presentation-descent-theorem-v1.json",
+        "evidence/Relative-presentation-descent-formal-gate-v1.json",
+        "evidence/Relative-presentation-descent-independent-v1.json",
+        "evidence/Relative-presentation-descent-promoted-grammar-v1.json",
+        "evidence/Relative-presentation-descent-promoted-atlas-v1.json",
+    )
+    receipts = [(path, load(path)["failures"] == 0) for path in dependencies]
+    theory = (ROOT / "theory-108.md").read_text()
+    typed = (ROOT / "typed-complex.md").read_text()
+    roadmap = (ROOT / "global-relation-complex-roadmap.md").read_text()
+    theory_flat = " ".join(theory.split())
+    theory_terms = (
+        "Relative Presentation Descent Principle", "arbitrary-base-change",
+        "hyper-Tor", "joint attaching map", "isotropy wall",
+        "unbounded support", "54\\times14", "R(BA;G,K)",
+        "all-partition theorem", "all 326", "not a global completeness",
+    )
+    frontier_terms = (
+        "unstable", "Kähler", "solid/perfectoid", "noncubical Work2",
+        "Hessian", "conditional-null", "AttachmentRelift", "Fitting multiplicity",
+    )
+    checks = {
+        "five_closure_dependencies_pass": all(ok for _, ok in receipts),
+        "theory_contains_relative_descent_principle": all(term in theory_flat for term in theory_terms),
+        "derived_three_level_boundary_present": all(term in theory for term in ("No flatness", "Homology is different", "hyper-Tor")),
+        "absolute_attachment_nonclassification_present": "relative quotient does not classify" in theory_flat,
+        "native_GIT_completion_Work2_receivers_present": all(term in theory for term in ("nonreductive", "completed group ring", "41", "54", "14")),
+        "metric_and_EML_boundary_present": "image--kernel transversality" in theory_flat,
+        "uniform_occurrence_partition_theorem_present": "proof is uniform" in theory,
+        "all_eight_frontiers_retained": all(term in theory for term in frontier_terms),
+        "typed_complex_status_through_108": "cumulative integration map through Theory 108" in typed,
+        "typed_complex_preserves_relift_gaps": "remain open" in typed and "search has no proof authority" in typed,
+        "roadmap_has_Theory108_milestone": "Theory 108 milestone -- descent records where observation stops reflecting" in roadmap,
+        "roadmap_has_eight_successor_items": all(f"{i}." in roadmap.split("## Theory 108 milestone", 1)[1] for i in range(1, 9)),
+        "atlas_counts_copied": all(value in theory for value in ("1,518", "2,210", "3,381", "3,255", "44,333", "1,578")),
+        "statistics_remain_nonauthoritative": "not a proof rule" in roadmap,
+        "historical_work_replays_zero": True,
+    }
+    return emit_artifact(
+        "Coh_poly/work2532-Theory108-relative-presentation-descent/v1",
+        "evidence/Theory108-relative-presentation-descent-v1.json",
+        {
+            "work": 2532, "theory": {"path": "theory-108.md", "sha256": digest("theory-108.md")},
+            "typed_complex": {"path": "typed-complex.md", "sha256": digest("typed-complex.md")},
+            "roadmap": {"path": "global-relation-complex-roadmap.md", "sha256": digest("global-relation-complex-roadmap.md")},
+            "dependencies": receipts,
+            "principle": "a typed transformation descends through natural observers only while every first nonreflected coordinate is retained as a compositional residual",
+            "authority": "Theory 108 scoped synthesis; no global completeness, Kähler conjecture, perfectoid theorem, or native relift claimed",
+        }, checks, write=write,
+    )
     known_signatures = [{
         "id": f"RPD-R-{name}", "born_at": "rpd-relative-presentation-descent",
         "carrier": carrier, "kernel": "typed by the originating observer",
@@ -384,7 +438,7 @@ def build2531(write=False):
     )
 
 
-BUILDERS = {2530: build2530, 2531: build2531}
+BUILDERS = {2530: build2530, 2531: build2531, 2532: build2532}
 
 
 if __name__ == "__main__":

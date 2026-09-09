@@ -51,3 +51,4 @@ import EnvLean.RetrospectiveWaveOne
 import EnvLean.NaturalCorrespondenceFrontier
 import EnvLean.ToricObserverKanFrontier
 import EnvLean.NonlinearCoefficientedDescent
+import EnvLean.ValuationCosetResidual

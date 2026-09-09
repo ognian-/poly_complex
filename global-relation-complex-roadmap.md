@@ -2423,3 +2423,35 @@ the existing proof-history policy with an exact topological witness.  The
 next frontier should use this strategy topology to choose, rather than prove,
 attacks on infinite derived effectivity, arithmetic completion, and
 connection-valued metric descent.  See [Theory 105](theory-105.md).
+
+## Theory 106 milestone -- strategy topology enters an obstruction transfer
+
+The relative-strategy campaign supplies a new roadmap schema:
+
+```text
+full strategy complex
+  -> isolate a lower-maximal attachment
+  -> retain its core and quotient
+  -> attach a local coefficient
+  -> transfer the resulting boundary through a declared object map.
+```
+
+In the bounded `P4` instance, this derives the factor two in the spectral
+transgression from a relative one-handle with sign transport.  The schema is
+stronger than strategy-based ranking but narrower than a general semantic
+interpretation of strategy homology.  Future reflection should search for
+such attachment decompositions, then erase every heuristic score before a
+native core/quotient and local-system reconstruction.
+
+The cone-cycle fold adds the complementary large-family target: prove whether
+the cycle-strategy spine and suspended path-link residual persist for all
+sizes, and whether pure root forgetting is a genuine generalized collapse or
+only a bounded homology coincidence.  Connection-valued apartments, Witt
+depth, EML jets, ETP filler gates, and object-per-dimension cochains are now
+available as separately typed receivers.
+
+The next roadmap campaign should combine this all-size fold proof with one
+regular relative strong-core theorem and one explicit condensed
+representable.  Recursive search may propose handle decompositions throughout
+the global atlas, but it must retain alternative cores, nonflat holonomy,
+effectivity failures, and all negative routes.  See [Theory 106](theory-106.md).

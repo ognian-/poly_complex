@@ -7489,3 +7489,30 @@ maximum-dimensional purification can delete lower-dimensional maximal
 discovery routes.  Strategy homology guides reflection but never certifies a
 semantic rule.  The complete scoped result and open receivers are recorded
 in [Theory 105](theory-105.md).
+
+## Theory 106 -- relative strategy handles and connection-valued effectivity
+
+Works 2343--2395 turn strategy topology from a search-only coordinate into a
+typed participant in one exact obstruction transfer.  For a fixed boundary,
+the canonical relative strong-Morse complex is the induced subcomplex on
+Hasse pairs avoiding that boundary.  In the `P4` carrier its unique
+lower-dimensional maximal edge is a relative one-handle: the complementary
+core collapses, the quotient is `S^1`, and rank-one transport contributes the
+cellular boundary `h-1`.  Sign transport therefore forces the same factor two
+appearing in the object/strategy spectral transgression.
+
+Completion and connection data now attach without being conflated.  A sourced
+Mittag--Leffler theorem closes the countable `Z/2^n` tower and retains the two
+completed obstruction bits, while a non-ML control and an Eisenstein carry
+separate false upgrades.  Tensor-valued Cech transport distinguishes packets
+with identical support, norm, Smith, and mod-two shadows; chosen fills obey a
+twisted Stokes law, and nontrivial holonomy changes the target to a
+coinvariant class.
+
+The cone-cycle experiment gives fold a new geometric residual.  For
+`3 <= n <= 7`, the retained root-free spine is exactly `SM(C_n)`, every root
+link is `SM(P_(n-2))`, and the quotient is a wedge of their suspensions.  EML
+first jets, ETP filling, factorization/Smith depth, partial apartments, and an
+object-per-dimension cochain ladder receive distinct components of the same
+packet.  The full statement, guards, search result, and frontier are recorded
+in [Theory 106](theory-106.md).

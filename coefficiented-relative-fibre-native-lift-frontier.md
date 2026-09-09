@@ -1,6 +1,6 @@
 # Coefficiented Relative Fibre and Native Lift Frontier
 
-Status: active at Work 2149. Planned range: Works 2149--2182 (34 Works).
+Status: complete at Work 2182. Executed range: Works 2149--2182 (34 Works).
 
 ## 1. Governing question
 

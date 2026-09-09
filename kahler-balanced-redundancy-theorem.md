@@ -46,6 +46,32 @@ seen in a single representation is used to infer ideal equality.
 
 > **Freeze evidence, not ontology.**
 
+## 4. Both zero weight and global balance are load-bearing
+
+Two smallest controls delimit Theorem 2.
+
+First take the quiver (1\xrightarrow a2), the one-dimensional
+representation (a=1), and (	heta=(-1,1)).  The old moment vector equals
+(	heta), while adjoining one relation-equal copy produces
+((-2,2)\neq\theta).  Thus the fixed presentation identification does not
+carry this old positive representation into the new fixed-(	heta)
+representation fibre.  Formula (KBR.7) explains the discrepancy: uniform
+duplication is naturally covariant with (	heta\mapsto2\theta), not
+invariant at an arbitrary fixed nonzero weight.
+
+Second retain (	heta=0) but duplicate only (x=E_{12}) in the balanced
+two-loop witness (KBR.9).  The old moment is zero and the new moment is
+([x,x^*]\neq0).  Hence zero weight alone does not license an unbalanced
+arrow selection.
+
+These are failures of the canonical old-generator comparison.  They are not
+claims that no abstract star-isomorphism of the completions can exist, and
+therefore are neither counterexamples to Conjecture 5.8 nor excuses to weaken
+its fixed-(	heta) statement.  They show exactly which two hypotheses make
+the newly proved move work.
+
+> **Freeze evidence, not ontology.**
+
 ## 3. Uniform redundancy is collectively absorbed
 
 For an integer (k\geq1), form (P^{(k)}) by retaining every old arrow

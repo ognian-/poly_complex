@@ -1,6 +1,6 @@
 # Relative Strategy and Derived Effectivity Campaign
 
-Status: active charter at Work 2343. Date: 2026-09-09.
+Status: closed at Work 2398. Date: 2026-09-09.
 
 > **Freeze evidence, not ontology.**
 

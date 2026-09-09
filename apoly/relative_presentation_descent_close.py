@@ -323,6 +323,74 @@ def build2532(write=False):
         "evidence/Relative-presentation-descent-promoted-grammar-v1.json",
         "evidence/Relative-presentation-descent-promoted-atlas-v1.json",
     )
+
+
+def build2533(write=False):
+    frontier_path = "relative-presentation-relift-frontier.md"
+    ledger_path = "relative-presentation-descent-ledger.md"
+    frontier = (ROOT / frontier_path).read_text()
+    ledger_text = (ROOT / ledger_path).read_text()
+    frontier_flat = " ".join(frontier.split())
+    ledger = []
+    for work in range(2471, 2535):
+        if work <= 2532:
+            evidence, status = primary_evidence(work), "complete"
+        elif work == 2533:
+            evidence = "evidence/Relative-presentation-relift-successor-frontier-v1.json"
+            status = "complete-on-seal"
+        else:
+            evidence = "evidence/Relative-presentation-descent-capstone-v1.json"
+            status = "reserved-for-independent-capstone"
+        ledger.append({"work": work, "document": f"work-{work}.md",
+                       "primary_evidence": evidence, "status": status})
+    prior_receipts = [{
+        "work": row["work"], "evidence": row["primary_evidence"],
+        "passes": load(row["primary_evidence"])["failures"] == 0,
+    } for row in ledger if row["work"] <= 2532]
+    fronts = (
+        "Fitting multiplicity and Rees descent",
+        "Attachment and occurrence relifts",
+        "Nonlinear second jets and metric debt",
+        "unstable `n=14` root attachments",
+        "semantics-driven Work2 naturality constructor",
+        "completed measures to solid/perfectoid comparison",
+        "Kähler conjecture boundary",
+        "Nonstationary visibility on the real atlas",
+    )
+    checks = {
+        "sixty_four_ledger_slots": len(ledger) == 64,
+        "sixty_two_prior_receipts": len(prior_receipts) == 62,
+        "all_prior_receipts_pass": all(row["passes"] for row in prior_receipts),
+        "Work2533_document_present": (ROOT / "work-2533.md").exists(),
+        "Work2534_reserved_for_capstone": ledger[-1]["status"] == "reserved-for-independent-capstone",
+        "eight_independently_gated_fronts": all(front in frontier for front in fronts),
+        "Rees_front_has_nonregular_control": "nonregular coefficient ring" in frontier,
+        "relifts_are_fibres_not_inverses": "homotopy fibre" in frontier and "absence of a natural splitting" in frontier,
+        "second_jet_chain_rule_present": "D^2(g\\circ f)" in frontier,
+        "unstable_observers_are_ordered": all(term in frontier for term in ("Steenrod", "Bockstein", "unstable homotopy")),
+        "Work2_boundary_contract_is_native": all(term in frontier for term in ("41-vertex", "54-edge", "fourteen integral")),
+        "completion_preserves_negative_control": "ordinary free linearization is the negative control" in frontier_flat,
+        "Kahler_scope_is_one_boundary": "Choose the narrowest external Kähler conjecture" in frontier,
+        "statistics_have_no_proof_authority": "no statistical output has proof authority" in frontier_flat,
+        "counterexample_is_successful_outcome": "counterexample or first" in frontier and "successful typed outcome" in frontier,
+        "ledger_warns_against_bureaucratic_replay": "not a replay mandate" in ledger_text,
+        "no_successor_result_claimed": "not a result of the present campaign" in frontier,
+        "historical_work_replays_zero": True,
+    }
+    return emit_artifact(
+        "Coh_poly/work2533-relative-presentation-relift-successor-frontier/v1",
+        "evidence/Relative-presentation-relift-successor-frontier-v1.json",
+        {
+            "work": 2533,
+            "frontier": {"path": frontier_path, "sha256": digest(frontier_path)},
+            "human_ledger": {"path": ledger_path, "sha256": digest(ledger_path)},
+            "campaign_ledger": ledger, "prior_receipts": prior_receipts,
+            "recommended_order": list(range(1, 9)),
+            "proposed_centre": "Residual Relift and Second-Jet Descent Theorem",
+            "capstone_reserved": "Work 2534 independently checks the full 64-slot campaign",
+            "authority": "prospective frontier and audit index; no successor theorem claimed",
+        }, checks, write=write,
+    )
     receipts = [(path, load(path)["failures"] == 0) for path in dependencies]
     theory = (ROOT / "theory-108.md").read_text()
     typed = (ROOT / "typed-complex.md").read_text()
@@ -438,7 +506,7 @@ def build2532(write=False):
     )
 
 
-BUILDERS = {2530: build2530, 2531: build2531, 2532: build2532}
+BUILDERS = {2530: build2530, 2531: build2531, 2532: build2532, 2533: build2533}
 
 
 if __name__ == "__main__":

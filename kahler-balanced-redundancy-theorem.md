@@ -46,6 +46,70 @@ seen in a single representation is used to infer ideal equality.
 
 > **Freeze evidence, not ontology.**
 
+## 3. Uniform redundancy is collectively absorbed
+
+For an integer (k\geq1), form (P^{(k)}) by retaining every old arrow
+(a\in Q_1), adjoining (k) new arrows (a^{(1)},\ldots,a^{(k)}) with the
+same endpoints, and imposing
+
+\[
+ a^{(r)}-a=0\qquad(1\leq r\leq k).
+\tag{KBR.5}
+\]
+
+The presented path algebra is still (A=\mathbb CQ/I).  After eliminating
+the new arrows and their adjoints, every old commutator occurs (k+1) times,
+so the full vertex moment vector obeys
+
+\[
+ \boxed{\ \mu_{P^{(k)}}=(k+1)\mu_P.\ }
+\tag{KBR.6}
+\]
+
+### Theorem 2 (uniform balanced redundancy)
+
+There are canonical star-isomorphisms
+
+\[
+ B(P^{(k)},(k+1)\theta)\ \cong_*\ B(P,\theta).
+\tag{KBR.7}
+\]
+
+In particular, at (	heta=0), uniformly adding any positive number of
+relation-equal copies of every arrow is a source-native, identity-arrow-metric
+presentation move for the *same* pair ((A,\theta)):
+
+\[
+ \boxed{\ B(P^{(k)},0)\cong_*B(P,0).\ }
+\tag{KBR.8}
+\]
+
+*Proof.* The new relation list eliminates the copies and makes (KBR.6) an
+identity in the old doubled algebra.  With target weight
+((k+1)\theta), its moment list is
+((k+1)(\mu_P-\theta)).  Since (k+1\in\mathbb C^\times), it generates the
+same two-sided star ideal as (mu_P-\theta).  Substitution and inclusion are
+inverse on the quotients.  Setting (	heta=0) gives (KBR.8). \(\square\)
+
+The adjective “balanced” refers to the complete arrow family, not to
+individual normality.  On one vertex, take two loop matrices
+(x=E_{12}), (y=E_{21}).  Then
+
+\[
+ [x,x^*]=-[y,y^*]\neq0,
+ \qquad [x,x^*]+[y,y^*]=0.
+\tag{KBR.9}
+\]
+
+Thus a valid representation can be strongly nonnormal arrow-by-arrow while
+the collective moment is zero.  Equation (KBR.6), tested on 144 exact matrix
+panels for (1\leq k\leq4), preserves precisely this global cancellation.
+This is a new non-Parseval rank-changing sector: previous metric repair was
+needed at arbitrary weight, whereas zero weight makes uniform scalar
+rescaling of the whole moment list invisible to its ideal.
+
+> **Freeze evidence, not ontology.**
+
 ## 2. Invertible moment absorption is the exact finite-generator mechanism
 
 Pass first to (R=D_P/J_I), but do not quotient by the moment equations.

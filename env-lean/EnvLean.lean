@@ -54,3 +54,5 @@ import EnvLean.NonlinearCoefficientedDescent
 import EnvLean.ValuationCosetResidual
 import EnvLean.ValuedApartmentRelativeFibre
 import EnvLean.WittCechStrongMorse
+import EnvLean.RelativeStrategyDerivedEffectivity
+import EnvLean.RelativeHandleGITStabilization

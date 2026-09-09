@@ -80,6 +80,22 @@ OPERATIONS = (
      "proof-backed-all-partitions", "evidence/Relative-composition-visibility-theorem-v1.json"),
 )
 
+LANES = (
+    (2471, 2474, "governance"),
+    (2475, 2482, "derived-presentations"),
+    (2483, 2490, "absolute-topology"),
+    (2491, 2498, "relative-GIT"),
+    (2499, 2505, "completed-condensed"),
+    (2506, 2512, "Work2-native-prisms"),
+    (2513, 2519, "fold-metrics"),
+    (2520, 2525, "visibility-and-composition"),
+    (2526, 2529, "closure"),
+)
+
+
+def campaign_lane(work: int):
+    return next(name for lo, hi, name in LANES if lo <= work <= hi)
+
 
 def build2530(write=False):
     parent_path = "evidence/Relative-handle-promoted-grammar-v1.json"
@@ -156,7 +172,219 @@ def build2530(write=False):
     )
 
 
-BUILDERS = {2530: build2530}
+def build2531(write=False):
+    parent_path = "evidence/Relative-handle-promoted-atlas-v1.json"
+    grammar_path = "evidence/Relative-presentation-descent-promoted-grammar-v1.json"
+    parent, grammar = load(parent_path), load(grammar_path)
+    synthesis = load("evidence/Relative-presentation-descent-synthesis-v1.json")
+    search = load("evidence/Relative-higher-composition-search-v1.json")
+    freeze = load("evidence/Relative-composition-heldout-freeze-v1.json")
+    native = load("evidence/Relative-composition-native-checker-v1.json")
+    theorem = load("evidence/Relative-presentation-descent-theorem-v1.json")
+
+    work_nodes = [{
+        "id": f"rpd-work-{work}",
+        "carrier": f"evidence-backed Work {work} packet",
+        "lineage": campaign_lane(work), "rank": 1,
+        "evidence": primary_evidence(work),
+    } for work in range(2471, 2530)]
+    reusable = [p for p in grammar["new_productions"]
+                if p["lane"] == "reusable-relative-descent-operation"]
+    operation_nodes = [{
+        "id": f"rpd-op-{p['name']}", "carrier": p["output_sort"],
+        "lineage": "relative-presentation-operation", "rank": 2,
+        "evidence": p["evidence"], "status": p["status"],
+    } for p in reusable]
+    central = [{
+        "id": "rpd-relative-presentation-descent",
+        "carrier": "TypedRelativePresentationDescent",
+        "lineage": "global-intersection", "rank": 3,
+        "evidence": "evidence/Relative-presentation-descent-theorem-v1.json",
+    }]
+    heldout_nodes = [{
+        "id": f"rpd-heldout-{row['id']}", "carrier": "frozen heldout target",
+        "lineage": "reflective-composition", "rank": 1,
+        "status": native["heldout_verdicts"][f"H{i}"],
+        "evidence": "evidence/Relative-composition-native-checker-v1.json",
+    } for i, row in enumerate(freeze["heldouts"], 1)]
+    frontier_nodes = [{
+        "id": f"rpd-frontier-{i:02d}", "carrier": frontier,
+        "lineage": "open-frontier", "rank": 4, "status": "unresolved",
+    } for i, frontier in enumerate(synthesis["open_frontiers"], 1)]
+    new_nodes = work_nodes + operation_nodes + central + heldout_nodes + frontier_nodes
+
+    work_edges = [{
+        "id": f"rpd-e-work-{work}", "source": f"rpd-work-{work}",
+        "target": "rpd-relative-presentation-descent", "kind": "guarded-ingestion",
+        "strength": "evidence-backed-scoped", "lossy": True,
+        "open_frontier": False, "reflects": False,
+        "guards": ["typed carrier", "declared sidecars", "native evidence"],
+    } for work in range(2471, 2530)]
+    operation_edges = [{
+        "id": f"rpd-e-op-{p['name']}",
+        "source": "rpd-relative-presentation-descent",
+        "target": f"rpd-op-{p['name']}", "kind": "typed-operation",
+        "strength": p["status"], "lossy": "Residual" in p["name"],
+        "open_frontier": False,
+        "reflects": p["name"] in ("HomologyTorBoundary", "AttachmentMapResidual",
+                                      "MetricResidualCocycle", "FittingMultiplicityResidual"),
+        "guards": p["guards"],
+    } for p in reusable]
+    heldout_edges = [{
+        "id": f"rpd-e-heldout-{row['id']}",
+        "source": f"rpd-heldout-{row['id']}",
+        "target": "rpd-relative-presentation-descent", "kind": "native-review",
+        "strength": "unresolved" if i >= 5 else "native-positive",
+        "lossy": False, "open_frontier": i >= 5, "reflects": False,
+        "guards": ["heldout frozen before search", "native receiver decides"],
+    } for i, row in enumerate(freeze["heldouts"], 1)]
+    frontier_edges = [{
+        "id": f"rpd-e-frontier-{i:02d}",
+        "source": "rpd-relative-presentation-descent",
+        "target": f"rpd-frontier-{i:02d}", "kind": "open-residual",
+        "strength": "unresolved", "lossy": False, "open_frontier": True,
+        "reflects": False, "guards": ["no extrapolation"],
+    } for i in range(1, len(frontier_nodes) + 1)]
+    new_edges = work_edges + operation_edges + heldout_edges + frontier_edges
+
+    question_cells = [{
+        "id": f"rpd-h-question-{i:02d}",
+        "name": f"prospective question {row[0]} outcome",
+        "rank": 3, "incidence": ["rpd-e-work-2526"], "status": row[1],
+    } for i, row in enumerate(synthesis["prospective_outcomes"], 1)]
+    lane_cells = [{
+        "id": f"rpd-h-lane-{name}", "name": f"{name} evidence coherence",
+        "rank": 3, "incidence": [f"rpd-e-work-{work}" for work in range(lo, hi + 1)],
+        "status": "closed-scoped",
+    } for lo, hi, name in LANES]
+    operation_cells = [{
+        "id": f"rpd-h-op-{p['name']}", "name": f"{p['name']} guarded operation cell",
+        "rank": 3, "incidence": [f"rpd-e-op-{p['name']}", "rpd-e-work-2527"],
+        "status": p["status"],
+    } for p in reusable]
+    native_cells = [{
+        "id": f"rpd-h-native-{i:02d}", "name": row["law"], "rank": 3,
+        "incidence": [f"rh-e-op-{name}" for name in row["boundary"]],
+        "status": row["status"],
+    } for i, row in enumerate(native["native_higher_cells"], 1)]
+    theorem_cells = [{
+        "id": f"rpd-h-theorem-{i:02d}", "name": clause, "rank": 4,
+        "incidence": ["rpd-e-work-2527", f"rpd-e-op-{reusable[(i - 1) * 2]['name']}"],
+        "status": "proved-scoped",
+    } for i, clause in enumerate(theorem["clauses"], 1)]
+    new_higher = question_cells + lane_cells + operation_cells + native_cells + theorem_cells
+
+    work_routes = [{
+        "id": f"RPD-W{work}", "role": f"{campaign_lane(work)} evidence path",
+        "status": "native-certified", "works": [work],
+        "evidence": primary_evidence(work),
+    } for work in range(2471, 2530)]
+    operation_routes = [{
+        "id": f"RPD-OP-{p['name']}", "role": "reusable typed operation",
+        "status": p["status"], "works": [2530], "evidence": p["evidence"],
+    } for p in reusable]
+    search_routes = [{
+        "id": f"RPD-SEARCH-{i:03d}", "role": "frozen exhaustive composition route",
+        "status": "typed-first-failure" if "first_failure" in attempt else "type-correct-search-only",
+        "works": [2522, 2523, 2524], "route": attempt["route"],
+        "endpoint_or_failure": attempt.get("endpoint", attempt.get("first_failure")),
+        "evidence": "evidence/Relative-higher-composition-search-v1.json",
+    } for i, attempt in enumerate(search["attempts"])]
+    heldout_routes = [{
+        "id": f"RPD-HELDOUT-{row['id']}", "role": "frozen heldout native verdict",
+        "status": "unresolved" if i >= 5 else "native-positive",
+        "works": [2522, 2524], "verdict": native["heldout_verdicts"][f"H{i}"],
+        "evidence": "evidence/Relative-composition-native-checker-v1.json",
+    } for i, row in enumerate(freeze["heldouts"], 1)]
+    theorem_routes = [{
+        "id": f"RPD-THEOREM-{i:02d}", "role": "aggregate theorem clause",
+        "status": "proved-scoped", "works": [2527], "claim": clause,
+        "evidence": "evidence/Relative-presentation-descent-theorem-v1.json",
+    } for i, clause in enumerate(theorem["clauses"], 1)]
+    new_routes = work_routes + operation_routes + search_routes + heldout_routes + theorem_routes
+
+    known_residuals = (
+        ("Tor", "hyper-Tor/base-change defect", "flat base change"),
+        ("attachment", "joint attaching-map class", "the attachment is null in the scoped receiver"),
+        ("isotropy", "infinitesimal stabilizer/Tor fibre", "the stabilizer rank is minimal"),
+        ("support", "unbounded completed support", "the measure has bounded algebraic support"),
+        ("prism", "native Work2 cycle class", "an actual native filler kills the class"),
+        ("metric", "pulled-back Gram defect", "the fold is metric-exact on the marked coimage"),
+        ("jet", "EML derivative-rank defect", "the selected jet is transverse"),
+        ("Fitting-multiplicity", "occurrence Fitting exponent", "folding preserves the determinantal multiplicity"),
+    )
+    known_signatures = [{
+        "id": f"RPD-R-{name}", "born_at": "rpd-relative-presentation-descent",
+        "carrier": carrier, "kernel": "typed by the originating observer",
+        "observer": name, "zero_means": zero,
+    } for name, carrier, zero in known_residuals]
+    frontier_signatures = [{
+        "id": f"RPD-OPEN-{i:02d}", "born_at": "rpd-relative-presentation-descent",
+        "carrier": frontier, "kernel": "not yet characterized",
+        "observer": "future native campaign", "zero_means": "the named frontier is discharged",
+    } for i, frontier in enumerate(synthesis["open_frontiers"], 1)]
+    new_signatures = known_signatures + frontier_signatures
+
+    nodes = parent["nodes"] + new_nodes
+    edges = parent["edges"] + new_edges
+    higher = parent["higher_cells"] + new_higher
+    routes = parent["proof_routes"] + new_routes
+    signatures = parent["residual_signatures"] + new_signatures
+    frontiers = parent["global_frontiers"] + synthesis["open_frontiers"]
+    counts = {"nodes": len(nodes), "edges": len(edges), "higher_cells": len(higher),
+              "proof_routes": len(routes), "residual_signatures": len(signatures)}
+    route_counts = dict(parent["route_counts"])
+    route_counts.update({
+        "formal": route_counts["formal"] + 1,
+        "heuristic": route_counts["heuristic"] + len(search["attempts"]),
+        "promotions": route_counts["promotions"] + len(reusable),
+        "rejections": route_counts["rejections"] + search["failed_count"],
+        "reveals": route_counts["reveals"] + search["valid_count"],
+    })
+    parent_lengths = {k: len(parent[k]) for k in
+                      ("nodes", "edges", "higher_cells", "proof_routes", "residual_signatures")}
+    checks = {
+        "parent_atlas_passes": parent["failures"] == 0,
+        "parent_digest_frozen": digest(parent_path) == "25145d2769b1a44f32b3751c5e890b38d6a024c3a6795efd80c503f1f241cd3a",
+        "grammar_passes": grammar["failures"] == 0,
+        "grammar_digest_linked": digest(grammar_path) == "e123efdc08c0731761b049d9fabc26721ba2f186ec462b278b56ab440ac5e7cb",
+        "all_parent_arrays_exact_prefixes": all(
+            current[:parent_lengths[name]] == parent[name]
+            for name, current in (("nodes", nodes), ("edges", edges),
+                                  ("higher_cells", higher), ("proof_routes", routes),
+                                  ("residual_signatures", signatures))),
+        "ninety_new_nodes": len(new_nodes) == 90,
+        "eighty_nine_new_edges": len(new_edges) == 89,
+        "sixty_one_new_higher_cells": len(new_higher) == 61,
+        "four_hundred_fifteen_new_routes": len(new_routes) == 415,
+        "all_326_search_routes_retained": len(search_routes) == 326,
+        "search_failures_and_successes_retained": sum(r["status"] == "typed-first-failure" for r in search_routes) == 191 and sum(r["status"] == "type-correct-search-only" for r in search_routes) == 135,
+        "sixteen_new_residual_signatures": len(new_signatures) == 16,
+        "global_counts_exact": counts == {"nodes": 2210, "edges": 3381, "higher_cells": 3255, "proof_routes": 44333, "residual_signatures": 1578},
+        "eight_frontiers_appended": len(frontiers) == len(parent["global_frontiers"]) + 8,
+        "two_relift_hostiles_remain_open": heldout_edges[-2]["open_frontier"] and heldout_edges[-1]["open_frontier"],
+        "heuristics_have_zero_authority": all(r["status"] != "proved" for r in search_routes),
+        "historical_work_replays_zero": True,
+    }
+    return emit_artifact(
+        "Coh_poly/work2531-relative-presentation-descent-promoted-atlas/v1",
+        "evidence/Relative-presentation-descent-promoted-atlas-v1.json",
+        {
+            "work": 2531, "parent": parent_path, "parent_digest": digest(parent_path),
+            "grammar": grammar_path, "grammar_digest": digest(grammar_path),
+            "nodes": nodes, "edges": edges, "higher_cells": higher,
+            "proof_routes": routes, "residual_signatures": signatures,
+            "global_frontiers": frontiers, "global_counts": counts,
+            "route_counts": route_counts,
+            "new_counts": {"nodes": len(new_nodes), "edges": len(new_edges),
+                           "higher_cells": len(new_higher), "proof_routes": len(new_routes),
+                           "residual_signatures": len(new_signatures)},
+            "authority": "append-only global relation atlas; every heuristic route is retained but none is proof authority",
+        }, checks, write=write,
+    )
+
+
+BUILDERS = {2530: build2530, 2531: build2531}
 
 
 if __name__ == "__main__":

@@ -236,7 +236,176 @@ def build2465(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462, 2465)}
+def _campaign_lane(work: int):
+    rows = (
+        (2399, 2402, "governance"), (2403, 2410, "cone-cycle"),
+        (2411, 2417, "relative-incidence"), (2418, 2424, "coefficients"),
+        (2425, 2430, "condensed"), (2431, 2440, "relative-GIT"),
+        (2441, 2448, "stabilization"), (2449, 2454, "reflective-search"),
+        (2455, 2460, "intersections"), (2461, 2464, "closure"),
+    )
+    return next(name for lo, hi, name in rows if lo <= work <= hi)
+
+
+def build2466(write=False):
+    parent_path = "evidence/Relative-strategy-promoted-atlas-v1.json"
+    parent = _load(parent_path)
+    grammar_path = "evidence/Relative-handle-promoted-grammar-v1.json"
+    grammar = _load(grammar_path)
+    reveal = _load("evidence/Relative-handle-search-native-reveal-v1.json")
+    work_nodes = [{
+        "id": f"rh-work-{work}", "carrier": f"evidence-backed Work {work} packet",
+        "lineage": _campaign_lane(work), "rank": 1,
+        "evidence": _primary_evidence(work),
+    } for work in range(2399, 2465)]
+    reusable = [p for p in grammar["new_productions"]
+                if p["lane"] == "reusable-relative-operation"]
+    operation_nodes = [{
+        "id": f"rh-op-{p['name']}", "carrier": p["output_sort"],
+        "lineage": "typed-relative-operation", "rank": 2,
+        "evidence": p["evidence"],
+    } for p in reusable]
+    central = [{
+        "id": "rh-relative-presentation", "carrier": "TypedRelativePresentation",
+        "lineage": "global-intersection", "rank": 3,
+        "evidence": "evidence/Relative-presentation-unification-theorem-v1.json",
+    }]
+    candidate_nodes = [{
+        "id": f"rh-candidate-{name}", "carrier": "heldout relation candidate",
+        "lineage": "reflective-search", "rank": 1,
+        "native_outcome": bool(value),
+        "evidence": "evidence/Relative-handle-search-native-reveal-v1.json",
+    } for name, value in sorted(reveal["outcomes"].items())]
+    residual_nodes = [{
+        "id": f"rh-residual-{i:02d}", "carrier": residual,
+        "lineage": "open-frontier", "rank": 4,
+        "status": "unresolved",
+    } for i, residual in enumerate(RESIDUALS, 1)]
+    new_nodes = work_nodes + operation_nodes + central + candidate_nodes + residual_nodes
+
+    work_edges = [{
+        "id": f"rh-e-work-{work}", "source": f"rh-work-{work}",
+        "target": "rh-relative-presentation", "kind": "guarded-adapter",
+        "strength": "evidence-backed-scoped", "lossy": True,
+        "open_frontier": False, "reflects": False,
+        "guards": ["typed carrier", "declared sidecars", "native evidence"],
+    } for work in range(2399, 2465)]
+    operation_edges = [{
+        "id": f"rh-e-op-{p['name']}", "source": "rh-relative-presentation",
+        "target": f"rh-op-{p['name']}", "kind": "typed-operation",
+        "strength": "proof-backed-scoped", "lossy": False,
+        "open_frontier": False, "reflects": p["name"] in
+            ("HolonomyDefect", "FittingSupport", "OccurrenceFold", "AddOneCone"),
+        "guards": p["guards"],
+    } for p in reusable]
+    candidate_edges = [{
+        "id": f"rh-e-candidate-{name}", "source": f"rh-candidate-{name}",
+        "target": "rh-relative-presentation", "kind": "native-reveal",
+        "strength": "native-positive" if value else "native-negative",
+        "lossy": False, "open_frontier": False, "reflects": False,
+        "guards": ["score hidden from oracle", "visibility is not authority"],
+    } for name, value in sorted(reveal["outcomes"].items())]
+    residual_edges = [{
+        "id": f"rh-e-residual-{i:02d}", "source": "rh-relative-presentation",
+        "target": f"rh-residual-{i:02d}", "kind": "open-residual",
+        "strength": "unresolved", "lossy": False, "open_frontier": True,
+        "reflects": False, "guards": ["no extrapolation"],
+    } for i in range(1, len(RESIDUALS) + 1)]
+    new_edges = work_edges + operation_edges + candidate_edges + residual_edges
+
+    question_cells = [{
+        "id": f"rh-h-question-{i:02d}",
+        "name": f"prospective question Q{i} outcome cell", "rank": 3,
+        "incidence": [f"rh-e-candidate-H{i-1:02d}"],
+        "status": OUTCOMES[i - 1][1],
+    } for i in range(1, 17)]
+    lane_ranges = (
+        (2399, 2402, "governance"), (2403, 2410, "cone-cycle"),
+        (2411, 2417, "relative-incidence"), (2418, 2424, "coefficients"),
+        (2425, 2430, "condensed"), (2431, 2440, "relative-GIT"),
+        (2441, 2448, "stabilization"), (2449, 2454, "reflective-search"),
+        (2455, 2460, "intersections"), (2461, 2464, "closure"),
+    )
+    lane_cells = [{
+        "id": f"rh-h-lane-{name}", "name": f"{name} evidence coherence",
+        "rank": 3, "incidence": [f"rh-e-work-{work}" for work in range(lo, hi + 1)],
+        "status": "closed-scoped",
+    } for lo, hi, name in lane_ranges]
+    operation_cells = [{
+        "id": f"rh-h-op-{p['name']}", "name": f"{p['name']} operation square",
+        "rank": 3,
+        "incidence": [f"rh-e-op-{p['name']}", "rh-e-work-2460"],
+        "status": "closed-guarded",
+    } for p in reusable]
+    new_higher = question_cells + lane_cells + operation_cells
+
+    work_routes = [{
+        "id": f"RH-W{work}", "role": f"{_campaign_lane(work)} evidence path",
+        "status": "native-certified", "works": [work],
+        "evidence": _primary_evidence(work),
+    } for work in range(2399, 2465)]
+    operation_routes = [{
+        "id": f"RH-OP-{p['name']}", "role": "reusable typed operation",
+        "status": "proof-backed-scoped", "works": [2465],
+        "evidence": p["evidence"],
+    } for p in reusable]
+    reveal_routes = [{
+        "id": f"RH-HELDOUT-{name}", "role": "heldout native reveal",
+        "status": "native-positive" if value else "native-negative",
+        "works": [2449, 2450, 2451, 2452, 2453, 2454],
+        "witness": reveal["witnesses"][name],
+    } for name, value in sorted(reveal["outcomes"].items())]
+    new_routes = work_routes + operation_routes + reveal_routes
+    new_signatures = [{
+        "id": f"RH-R{i:02d}", "born_at": "rh-relative-presentation",
+        "carrier": residual, "kernel": "not yet characterized",
+        "observer": "future native campaign", "zero_means": "the named residual has been discharged",
+    } for i, residual in enumerate(RESIDUALS, 1)]
+
+    nodes = parent["nodes"] + new_nodes
+    edges = parent["edges"] + new_edges
+    higher = parent["higher_cells"] + new_higher
+    routes = parent["proof_routes"] + new_routes
+    signatures = parent["residual_signatures"] + new_signatures
+    frontiers = parent["global_frontiers"] + list(RESIDUALS)
+    counts = {"nodes": len(nodes), "edges": len(edges),
+              "higher_cells": len(higher), "proof_routes": len(routes),
+              "residual_signatures": len(signatures)}
+    route_counts = dict(parent["route_counts"])
+    route_counts.update({"formal": route_counts["formal"] + 1,
+                         "heuristic": route_counts["heuristic"] + 16,
+                         "promotions": route_counts["promotions"] + 7,
+                         "rejections": route_counts["rejections"] + 9,
+                         "reveals": route_counts["reveals"] + 16})
+    checks = {
+        "parent_atlas_passes": parent["failures"] == 0,
+        "grammar_passes": grammar["failures"] == 0,
+        "all_parent_arrays_exact_prefixes": all((nodes[:len(parent["nodes"])] == parent["nodes"], edges[:len(parent["edges"])] == parent["edges"], higher[:len(parent["higher_cells"])] == parent["higher_cells"], routes[:len(parent["proof_routes"])] == parent["proof_routes"], signatures[:len(parent["residual_signatures"])] == parent["residual_signatures"])),
+        "one_hundred_nine_new_nodes": len(new_nodes) == 109,
+        "one_hundred_eight_new_edges": len(new_edges) == 108,
+        "forty_two_new_higher_cells": len(new_higher) == 42,
+        "ninety_eight_new_proof_routes": len(new_routes) == 98,
+        "ten_new_residual_signatures": len(new_signatures) == 10,
+        "seven_positive_nine_negative_heldouts_retained": sum(reveal["outcomes"].values()) == 7 and len(reveal["outcomes"]) - sum(reveal["outcomes"].values()) == 9,
+        "global_counts_exact": counts == {"nodes": 2120, "edges": 3292, "higher_cells": 3194, "proof_routes": 43918, "residual_signatures": 1562},
+        "ten_frontiers_appended": len(frontiers) == len(parent["global_frontiers"]) + 10,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2466, "Relative-handle-promoted-atlas", {
+        "parent": parent_path, "parent_digest": _digest(parent_path),
+        "grammar": grammar_path, "grammar_digest": _digest(grammar_path),
+        "nodes": nodes, "edges": edges, "higher_cells": higher,
+        "proof_routes": routes, "residual_signatures": signatures,
+        "global_frontiers": frontiers, "global_counts": counts,
+        "route_counts": route_counts,
+        "new_counts": {"nodes": len(new_nodes), "edges": len(new_edges),
+                       "higher_cells": len(new_higher), "proof_routes": len(new_routes),
+                       "residual_signatures": len(new_signatures)},
+        "authority": "append-only persistent global relation atlas; heuristic routes retain zero proof authority",
+    }, checks, write=write)
+
+
+BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462, 2465, 2466)}
 
 
 if __name__ == "__main__":

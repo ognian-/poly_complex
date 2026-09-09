@@ -195,7 +195,7 @@ def build2582(write=False):
 def build2583(write=False):
     matrices_L = (
         ((Fraction(1), Fraction(0)), (Fraction(0), Fraction(1))),
-        ((Fraction(0), Fraction(1)), (Fraction(1), Fraction(0))),
+        ((Fraction(0), Fraction(1)), (Fraction(-1), Fraction(0))),
         ((Fraction(1), Fraction(1)), (Fraction(0), Fraction(1))),
         ((Fraction(2), Fraction(-1)), (Fraction(1), Fraction(0))),
     )

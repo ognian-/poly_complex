@@ -220,18 +220,20 @@ def build2334(write=False):
 
 def build2335(write=False):
     text = (ROOT / "finite-Witt-Cech-effectivity-theorem.md").read_text()
+    flat = " ".join(text.split())
+    lower = flat.lower()
     synthesis = json.loads((ROOT / META[2334][1]).read_text())
     clauses = ("Nonabelian section descent", "Effectivity gate", "Integral totalization", "Spectral torsion", "Partial-apartment metric", "Metric covariance", "Witt--Hensel reconstruction", "Strong-Morse strategy topology", "Guarded global receivers")
     checks = {
         "synthesis_passes": synthesis["failures"] == 0,
         "nine_clauses_present": all(x in text for x in clauses) and len(clauses) == 9,
-        "effectivity_counterexample_retained": "compatible but noneffective" in text,
-        "nonzero_d2_retained": "multiplication by `2`" in text,
+        "effectivity_counterexample_retained": "compatible but noneffective" in flat,
+        "nonzero_d2_retained": "multiplication by `2`" in flat,
         "metric_connection_not_overclaimed": "no canonical global connection" in text,
         "Witt_finite_scope": "finite unramified" in text,
         "strategy_homology_nonauthoritative": "does not certify" in text,
         "C4_near_miss_retained": "C4" in text and "unresolved" in text,
-        "infinite_receivers_open": all(x in text for x in ("infinite `Rlim`", "additive tilting", "solidification", "hypercompletion")),
+        "infinite_receivers_open": all(x in lower for x in ("infinite `rlim`", "additive tilting", "solidification", "hypercompletion")),
     }
     return emit(2335, {
         "theorem": "FiniteWittCechEffectivityPartialHolonomyStrongMorse",

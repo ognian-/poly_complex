@@ -7449,3 +7449,24 @@ alternative route remains stored.  The full scoped statement is
 
 The grammar now has 929 productions.  The atlas has 951 nodes, 2,038 edges,
 1,004 higher cells, 777 residual signatures, and 2,960 retained proof routes.
+
+## Theory 104 -- valued apartment cocycles and relative fibres
+
+Theory 103's addressed valuation residual now descends through a typed
+transition groupoid.  Raw apartment changes form a strict cocycle; quotient
+representatives create a normalized isotropy-valued 2-cocycle.  Metric
+gluing, coefficient translation, angular cancellation, oriented relation
+disks, and proof-history fibres remain separate coordinates of one
+Cech--incidence bicomplex.  Its signed total differential squares to zero on
+the finite native patch.
+
+Nontrivial `2`-adic coefficients translate Newton walls and apartment
+origins.  The coefficient-addressed fold reconstructs the original ratio,
+while angular precision and integral torsion show why neither a scalar
+residual nor rational homology is universal.  Ranked DVR/ramification towers
+now attach through explicit comparison spans to actual source-level
+perfectoid and condensed/solid receivers, with additive tilt and
+hyperdescent edges left open.
+
+The full theorem, formal spine, reflection outcome, boundaries, and global
+counts are recorded in [Theory 104](theory-104.md).

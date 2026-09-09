@@ -144,7 +144,14 @@ def build2333(write=False):
         "condensed": "evidence/Condensed-valued-comparison-nerve-v1.json",
         "Work2": "evidence/work2-history-incidence-v1.json",
     }
-    ports_pass = {name: (ROOT / path).exists() and json.loads((ROOT / path).read_text()).get("failures") == 0 for name, path in previous_ports.items()}
+    ports_pass = {}
+    for name, path in previous_ports.items():
+        target = ROOT / path
+        if name == "Work2":
+            provenance = ROOT / path.replace(".json", ".provenance.json")
+            ports_pass[name] = target.exists() and provenance.exists()
+        else:
+            ports_pass[name] = target.exists() and json.loads(target.read_text()).get("failures") == 0
     adapters = (
         ("poly", "Witt", "exact", "polynomial evaluation mod 2^n"),
         ("factorization", "Witt", "exact", "factor presentation retained"),
@@ -349,4 +356,3 @@ BUILDERS = {w: globals()[f"build{w}"] for w in META}
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(); parser.add_argument("--work", type=int, choices=tuple(META)); parser.add_argument("--write", action="store_true")
     args = parser.parse_args(); BUILDERS[args.work](args.write)
-

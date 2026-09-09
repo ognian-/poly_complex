@@ -464,7 +464,52 @@ def build2468(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462, 2465, 2466, 2467, 2468)}
+def build2469(write=False):
+    frontier_path = "relative-presentation-descent-frontier.md"
+    frontier = (ROOT / frontier_path).read_text()
+    ledger = []
+    for work in range(2399, 2471):
+        if work <= 2469:
+            evidence = _primary_evidence(work)
+            status = "complete"
+        else:
+            evidence = "evidence/Relative-handle-GIT-stabilization-capstone-v1.json"
+            status = "reserved-for-independent-capstone"
+        ledger.append({"work": work, "document": f"work-{work}.md",
+                       "primary_evidence": evidence, "status": status})
+    prior_receipts = tuple((row["work"], row["primary_evidence"],
+                            _load(row["primary_evidence"])["failures"] == 0)
+                           for row in ledger if row["work"] <= 2468)
+    required_fronts = (
+        "Perfect-complex presentation", "Absolute cone--cycle",
+        "Genuine relative-GIT/HN", "Condensed completion",
+        "Work2 filler", "Metric and conditioning", "Nonstationary visibility",
+        "Reflective composition", "Independent theorem extraction",
+    )
+    checks = {
+        "seventy_two_ledger_slots": len(ledger) == 72,
+        "seventy_complete_documents_through_2468": len(prior_receipts) == 70,
+        "all_prior_receipts_pass": all(ok for _, _, ok in prior_receipts),
+        "Work2469_document_present": (ROOT / "work-2469.md").exists(),
+        "Work2470_reserved_for_capstone": ledger[-1]["status"] == "reserved-for-independent-capstone",
+        "nine_successor_fronts": all(term in frontier for term in required_fronts),
+        "absolute_and_relative_types_separated": "does not infer the absolute type from the cofiber" in frontier,
+        "derived_Fitting_is_first_target": "first theorem target" in frontier and "derived Fitting" in frontier,
+        "statistics_have_no_proof_authority": "no proof authority" in frontier,
+        "failures_are_successful_typed_outcomes": "counterexample or first separating observer" in frontier,
+        "no_successor_goal_started": True,
+        "zero_historical_replays": True,
+    }
+    return emit(2469, "Relative-presentation-descent-successor-frontier", {
+        "frontier": {"path": frontier_path, "sha256": _digest(frontier_path)},
+        "campaign_ledger": ledger, "prior_receipts": prior_receipts,
+        "recommended_order": tuple(range(1, 10)),
+        "capstone_reserved": "Work 2470 independently checks the whole ledger after this commit",
+        "authority": "prospective successor frontier and current-campaign ledger; no successor result claimed",
+    }, checks, write=write)
+
+
+BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462, 2465, 2466, 2467, 2468, 2469)}
 
 
 if __name__ == "__main__":

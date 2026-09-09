@@ -46,6 +46,43 @@ seen in a single representation is used to infer ideal equality.
 
 > **Freeze evidence, not ontology.**
 
+## 5. The comparison reaches the source completion
+
+Let (eta:B(P^{(k)},(k+1)\theta)\to B(P,\theta)) be the substitution
+isomorphism of Theorem 2.  Precomposition with (eta) and (eta^{-1})
+gives mutually inverse bijections between *all* Hilbert-space
+star-representations of the two algebras, with any explicitly transported
+vertex-idempotent guards.  Hence, for corresponding algebra elements,
+
+\[
+ \sup_\rho\|\rho(\beta b)\|
+ =\sup_\sigma\|\sigma(b)\|.
+\tag{KBR.10}
+\]
+
+### Proposition 3 (completion descent)
+
+The isomorphism (KBR.7) extends uniquely, with inverse, to:
+
+1. the universal (C^*)-completions whenever their universal norms are
+   finite (in particular in the source's acyclic situation); and
+2. the representation-generated pro-(C^*) completions in the cyclic or
+   general situation described by the source.
+
+*Proof.* Algebraic substitution and deletion identify the complete relation
+kernels, so representation pullback is a bijection, not merely a one-way
+restriction.  Equation (KBR.10) identifies the universal seminorms.  In the
+pro-(C^*) case the same bijection reindexes the entire family of operator
+seminorms.  An isometry and its inverse extend to the respective Hausdorff
+completions. \(\square\)
+
+This proof does not infer completion invariance from contractivity, nor does
+it inspect only finite-dimensional representations.  It closes every source
+rung for the bounded presentation move: star relation, representation fibre,
+universal seminorm, and completion.
+
+> **Freeze evidence, not ontology.**
+
 ## 4. Both zero weight and global balance are load-bearing
 
 Two smallest controls delimit Theorem 2.

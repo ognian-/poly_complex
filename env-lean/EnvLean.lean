@@ -53,3 +53,4 @@ import EnvLean.ToricObserverKanFrontier
 import EnvLean.NonlinearCoefficientedDescent
 import EnvLean.ValuationCosetResidual
 import EnvLean.ValuedApartmentRelativeFibre
+import EnvLean.WittCechStrongMorse

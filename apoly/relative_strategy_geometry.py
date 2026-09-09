@@ -103,6 +103,7 @@ def build2349(write=False):
     boundary_cells = tuple(x for x in cells if x != "f")
     boundary_covers = tuple(pair for pair in covers if pair[1] != "f")
     boundary = order_complex_from_covers(boundary_cells, boundary_covers)
+    nonregular_circle_poset = order_complex_from_covers(("v", "e"), (("v", "e"),))
     checks = {
         "square_has_nine_cells": len(cells) == 9,
         "cover_relation_has_twelve_arrows": len(covers) == 12,
@@ -113,13 +114,15 @@ def build2349(write=False):
         "rank_skips_become_comparabilities": all(any((vertex, edge) in covers and (edge, "f") in covers for edge in boundary_cells)
                                                   for vertex in cells if vertex.startswith("v")),
         "adapter_changes_carrier_explicitly": True,
+        "nonregular_one_loop_hostile_loses_H1": f_vector(nonregular_circle_poset) == (2, 1) and betti_mod2(nonregular_circle_poset) == (1, 0),
     }
     return emit(2349, {
-        "input": "typed CW face poset of a closed square",
+        "input": "regular-CW face poset of a closed square",
         "output": "simplicial order complex",
         "object_pair": {"disk": f_vector(order), "boundary": f_vector(boundary)},
         "rank_skip_policy": "transitive incidence is represented by chains; strong matching applies only after simplicialization",
-        "not_claimed": "strategy topology invariance under this adapter",
+        "not_claimed": "arbitrary-incidence fidelity or strategy topology invariance under this adapter",
+        "required_sidecars": ("attaching degree", "orientation", "parallel incidence", "incidence provenance"),
         "authority": "exact finite poset construction",
     }, checks, write)
 
@@ -248,7 +251,7 @@ def build2354(write=False):
         "all_seven_receipts_pass": all(row["failures"] == 0 for row in prior),
         "C4_value_resolved_five": prior[1]["resolution"].startswith("the finite complex has beta_1=5"),
         "source_editorial_conflict_retained": "source inconsistency" in prior[0]["editorial_status"],
-        "arbitrary_incidence_adapter_present": prior[2]["input"].startswith("typed CW face poset"),
+        "regular_face_poset_adapter_present": prior[2]["input"].startswith("regular-CW face poset"),
         "relative_boundary_variance_proved": prior[3]["variance"].startswith("contravariantly"),
         "boundary_panel_has_strict_vs_canonical_control": prior[4]["checks"]["strict_variant_can_be_empty_while_canonical_is_not"],
         "subdivision_natural_invariance_rejected": prior[5]["checks"]["no_invariance_promoted"],
@@ -260,6 +263,7 @@ def build2354(write=False):
         "clauses": (
             "SM(K rel B) is a subcomplex of SM(K)",
             "B subset B' implies SM(K rel B') subset SM(K rel B)",
+            "validated regular-CW face posets admit an order-complex adapter but arbitrary incidence needs more data",
             "strategy topology need not survive subdivision",
             "full, pure, and all-Morse relative spaces can differ",
             "lower-dimensional maximal facets can carry the only H1 class",

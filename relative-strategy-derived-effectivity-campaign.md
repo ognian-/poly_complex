@@ -22,7 +22,7 @@ and treats partial-apartment metric defects as connection-valued Cech data.
 | Works | lane | success condition |
 |---:|---|---|
 | 2343--2346 | charter, sources, questions, laboratory | freeze 32 questions, conventions, source revisions, and exact finite primitives before search |
-| 2347--2354 | relative strong-Morse geometry | resolve `C4`, independently census it, pass arbitrary incidence through an order complex, define fixed-boundary strategies, and prove scoped monotonicity/non-invariance laws |
+| 2347--2354 | relative strong-Morse geometry | resolve `C4`, independently census it, pass validated regular-CW face posets through an order complex, define fixed-boundary strategies, and prove scoped monotonicity/non-invariance laws |
 | 2355--2361 | finite groupoid effectivity | compute strict and weak descent, isotropy, an effective `BQ8` control, a prestack near-miss, and the role of the quaternion section defect |
 | 2362--2368 | strategy/object spectral coupling | build a signed bicomplex over the relative strategy loop, compute its pages and `d2`, type the obstruction map, and prove the finite relative theorem |
 | 2369--2375 | arithmetic completion | verify finite tower receipts, invoke sourced Mittag--Leffler and derived-limit theorems with exact hypotheses, probe a ramified coefficient tower and tilting coordinate, and guard condensed/solid ports |
@@ -50,6 +50,9 @@ The campaign keeps the following carriers distinct:
 
 - The corrected `C4` reading must be checked against the proposition and an
   independent census; a former extraction mistake is retained in provenance.
+- Face-poset simplicialization requires a regular-CW or validated graded-poset
+  carrier; attaching degrees, orientations, and parallel incidences remain
+  typed sidecars rather than being discarded.
 - Relative strategy homology has no semantic authority without a typed map to
   an object obstruction.
 - A local coefficient is part of the carrier; untwisted and twisted homology

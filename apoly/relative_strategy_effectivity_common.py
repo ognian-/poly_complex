@@ -102,7 +102,7 @@ def barycentric_facets(facets):
 
 
 def order_complex_from_covers(cells, covers):
-    """Order complex from a finite Hasse cover relation."""
+    """Order complex from a validated finite-poset Hasse cover relation."""
     cells = tuple(cells); covers = tuple(covers)
     up = {x: [] for x in cells}; down = {x: [] for x in cells}
     for lower, upper in covers:

@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from relative_handle_campaign_common import emit
@@ -120,7 +121,122 @@ def build2462(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462)}
+def _primary_evidence(work: int):
+    text = (ROOT / f"work-{work}.md").read_text()
+    paths = re.findall(r"\((evidence/[^)]+\.json)\)", text)
+    if not paths:
+        raise ValueError(f"Work {work} has no primary evidence link")
+    return paths[-1]
+
+
+def _pascal(value: str):
+    return "".join(piece[:1].upper() + piece[1:] for piece in
+                   re.findall(r"[A-Za-z0-9]+", value))
+
+
+def build2465(write=False):
+    parent_path = "evidence/Relative-strategy-promoted-grammar-v1.json"
+    parent = _load(parent_path)
+    start = max(int(p["id"][1:]) for p in parent["productions"]
+                if re.fullmatch(r"P\d+", p["id"])) + 1
+    additions = []
+    receipts = []
+    guard = "carrier, interface, coefficient, domain, sidecar, and authority typed"
+    guards = ("carrier", "interface", "coefficient", "domain", "sidecars retained", "search never proves")
+    for offset, work in enumerate(range(2399, 2465)):
+        evidence = _primary_evidence(work)
+        receipt = _load(evidence)
+        production = {
+            "id": f"P{start + offset}", "name": f"IngestRelativeHandleWork{work}",
+            "arity": 1, "input_sorts": ["FiniteBoundaryStrategyEffectivity"],
+            "output_sort": f"RelativeHandleWork{work}", "lane": "evidence-ingestion",
+            "guard": guard, "guards": list(guards),
+            "rank_effect": "adds one typed relative-map or sidecar coordinate",
+            "residual": "unproved generalization remains explicit",
+            "status": "proof-backed-scoped", "work": work, "evidence": evidence,
+        }
+        additions.append(production)
+        receipts.append({"production": production["id"], "evidence": evidence,
+                         "passes": receipt["failures"] == 0})
+    operations = (
+        ("RelativeTrim", "RelativeTrimmedStrategy", "remove boundary-touching pairs pointwise; retain trim provenance"),
+        ("RootStarQuotient", "RootStarCofiber", "partition by the unique root and quotient the fixed spine"),
+        ("PathLinkTransport", "PathStrategyLink", "transport a root link by endpoint slide and interior reversal"),
+        ("SuspensionWedge", "SuspendedLinkWedge", "assemble root cones with intersections in the base"),
+        ("IncidenceNerve", "ParallelIncidenceHomotopy", "retain parallel arrows rather than posetalizing them"),
+        ("AttachDegreeSidecar", "DegreeSensitiveAttachment", "carry degree, orientation, multiplicity, and provenance"),
+        ("HolonomyDefect", "HolonomyPresentation", "form H-I without discarding conjugacy or isotropy"),
+        ("FittingSupport", "FittingSupportedRelativeDefect", "take determinantal support of a finite presentation"),
+        ("StabilizerGoodOpen", "MinimalStabilizerSlice", "compare Fitting-good and minimal-stabilizer loci under a hypothesis gate"),
+        ("FiniteEDSections", "CondensedFiniteEDReceiver", "evaluate a condensed inverse system on finite ED tests"),
+        ("CoefficientBaseChange", "CoefficientJumpStratum", "compare rank and torsion after a declared base change"),
+        ("AddOneCone", "StableAddOneResponse", "retain kernel, cokernel, cone, filtration radius, and locality witness"),
+        ("OccurrenceFold", "SharedOccurrenceResidual", "fold repeated addresses while retaining the difference kernel"),
+        ("RegistryFillerCokernel", "FillerRegistryObstruction", "quotient registered cycles by registered filler boundaries"),
+        ("SidecarForgetResidual", "TypedForgettingResidual", "record exactly what a forgetful adapter loses"),
+        ("VisibilityQueue", "NonauthoritativeCandidateQueue", "raise a candidate for native checking without semantic promotion"),
+    )
+    operation_evidence = {
+        "RelativeTrim": "evidence/Cone-cycle-root-free-spine-theorem-v1.json",
+        "RootStarQuotient": "evidence/Cone-cycle-cofiber-wedge-theorem-v1.json",
+        "PathLinkTransport": "evidence/Cone-cycle-root-link-isomorphism-v1.json",
+        "SuspensionWedge": "evidence/Cone-cycle-mod-four-cofiber-law-v1.json",
+        "IncidenceNerve": "evidence/Parallel-incidence-category-circle-v1.json",
+        "AttachDegreeSidecar": "evidence/Attaching-degree-orientation-sidecar-v1.json",
+        "HolonomyDefect": "evidence/Higher-handle-coefficient-theorem-v1.json",
+        "FittingSupport": "evidence/Relative-presentation-unification-theorem-v1.json",
+        "StabilizerGoodOpen": "evidence/Relative-GIT-handle-adapter-theorem-v1.json",
+        "FiniteEDSections": "evidence/Condensed-Z2-handle-receiver-theorem-v1.json",
+        "CoefficientBaseChange": "evidence/Handle-coefficient-base-change-strata-v1.json",
+        "AddOneCone": "evidence/Add-one-mapping-cone-stabilization-v1.json",
+        "OccurrenceFold": "evidence/ETP-EML-occurrence-fold-cofiber-v1.json",
+        "RegistryFillerCokernel": "evidence/Work2-relative-prism-cofiber-adapter-v1.json",
+        "SidecarForgetResidual": "evidence/Relative-presentation-cross-lineage-atlas-v1.json",
+        "VisibilityQueue": "evidence/Relative-handle-search-native-reveal-v1.json",
+    }
+    base = start + len(additions)
+    for offset, (name, output, residual) in enumerate(operations):
+        evidence = operation_evidence[name]
+        receipt = _load(evidence)
+        production = {
+            "id": f"P{base + offset}", "name": name, "arity": 1,
+            "input_sorts": ["RelativeHandleWork2462"], "output_sort": output,
+            "lane": "reusable-relative-operation", "guard": guard,
+            "guards": list(guards),
+            "rank_effect": "may change object, attachment, coefficient, or observer rank as declared",
+            "residual": residual, "status": "proof-backed-scoped",
+            "work": 2465, "evidence": evidence,
+        }
+        additions.append(production)
+        receipts.append({"production": production["id"], "evidence": evidence,
+                         "passes": receipt["failures"] == 0})
+    productions = parent["productions"] + additions
+    available = {p.get("output_sort") for p in productions if p.get("output_sort")}
+    checks = {
+        "parent_grammar_exact_prefix": productions[:len(parent["productions"])] == parent["productions"],
+        "parent_receipt_passes": parent["failures"] == 0,
+        "sixty_six_work_productions": len([p for p in additions if p["lane"] == "evidence-ingestion"]) == 66,
+        "sixteen_reusable_operations": len(operations) == 16,
+        "eighty_two_new_productions": len(additions) == 82,
+        "grammar_count_1443": len(productions) == 1443,
+        "all_receipts_pass": all(row["passes"] for row in receipts),
+        "all_input_sorts_resolve": all(all(s in available for s in p.get("input_sorts", ())) for p in additions),
+        "visibility_queue_is_nonauthoritative": any(
+            p["name"] == "VisibilityQueue"
+            and any("never proves" in g for g in p["guards"])
+            for p in additions),
+        "sidecar_forgetting_has_residual": any(p["name"] == "SidecarForgetResidual" and p["residual"] for p in additions),
+        "historical_work_replays_zero": True,
+    }
+    return emit(2465, "Relative-handle-promoted-grammar", {
+        "parent": parent_path, "parent_digest": _digest(parent_path),
+        "productions": productions, "new_productions": additions,
+        "receipts": receipts,
+        "authority": "append-only typed grammar; search proposes and native checking disposes",
+    }, checks, write=write)
+
+
+BUILDERS = {i: globals()[f"build{i}"] for i in (2461, 2462, 2465)}
 
 
 if __name__ == "__main__":

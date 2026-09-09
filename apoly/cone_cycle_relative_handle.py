@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from itertools import combinations, product
+from itertools import combinations
 
 from relative_handle_campaign_common import emit
 from relative_strategy_effectivity_common import f_vector, relative_sm_facets
@@ -88,33 +88,23 @@ def bounded_row(n):
     }
 
 
-def direction_valid(word):
-    if not any(x != "-" for x in word):
-        return False
-    if any(word[i:i + 2] == ("<", ">") for i in range(len(word) - 1)):
-        return False
-    i = 0
-    while i < len(word):
-        if word[i] != "-":
-            i += 1
-            continue
-        j = i
-        while j < len(word) and word[j] == "-":
-            j += 1
-        if (j - i) % 2:
-            return False
-        i = j
-    return True
+def direction_schema(edges):
+    """Only source-explicit direction families; do not infer boundary validity.
 
-
-def direction_census(edges):
-    histogram = {}
-    for word in product((">", "<", "-"), repeat=edges):
-        if direction_valid(word):
-            active = sum(x != "-" for x in word)
-            histogram[active] = histogram.get(active, 0) + 1
-    return {"edges": edges, "valid_simplices": sum(histogram.values()),
-            "active_histogram": tuple(sorted(histogram.items()))}
+    The paper states the pure words and the repeated stuck word explicitly.
+    Treating its prose parity condition as a standalone recognizer would lose
+    singleton faces at the path boundary, so this hostile control intentionally
+    avoids claiming a complete direction-string census.
+    """
+    pure_words = tuple(">" * j + "<" * (edges - j)
+                       for j in range(edges + 1))
+    stuck = "<-->" * (edges // 4) if edges % 4 == 0 else None
+    return {
+        "edges": edges, "raw_candidate_words": 3 ** edges,
+        "source_explicit_pure_words": pure_words,
+        "source_explicit_repeated_stuck_word": stuck,
+        "complete_validity_census_attempted": False,
+    }
 
 
 def path_homotopy(edges):
@@ -324,26 +314,29 @@ def build2408(write=False):
 
 
 def build2409(write=False):
-    census = direction_census(12)
+    schema = direction_schema(12)
     pure = pure_path_facets(12)
     quotient = quotient_homotopy(14)
     checks = {
-        "hostile_n_is_fourteen": census["edges"] == 12,
+        "hostile_n_is_fourteen": schema["edges"] == 12,
         "no_cone_filtration_enumeration": True,
-        "direction_space_is_at_most_three_pow_twelve": census["valid_simplices"] < 3 ** 12,
-        "valid_simplex_count_positive": census["valid_simplices"] > 0,
+        "direction_candidate_space_recorded_not_materialized": schema["raw_candidate_words"] == 3 ** 12,
+        "no_unsourced_complete_direction_recognizer": not schema["complete_validity_census_attempted"],
         "thirteen_pure_facets": len(pure) == 13,
+        "thirteen_source_explicit_pure_words": len(schema["source_explicit_pure_words"]) == 13,
+        "repeated_stuck_control_is_three_blocks": schema["source_explicit_repeated_stuck_word"] == "<--><--><-->",
         "every_pure_facet_has_twelve_vertices": all(len(f) == 12 for f in pure),
         "link_type_is_S5": path_homotopy(12) == {"kind": "sphere", "dimension": 5},
         "quotient_is_fourteen_S6": quotient == {"kind": "wedge_of_spheres", "summands": 14, "dimension": 6},
-        "control_uses_linear_schema_plus_finite_direction_census": True,
+        "control_uses_linear_schema_plus_sourced_path_theorem": True,
     }
     return emit(2409, "Cone-cycle-n14-hostile-control", {
         "n": 14, "root_count": 14, "link": "SM(P12)",
-        "direction_census": census,
+        "direction_schema": schema,
         "pure_facet_count": len(pure), "quotient": quotient,
-        "method": "O(n) root-link schema plus a 3^12 direction-string census; no 15-vertex filtration permutations",
-        "authority": "hostile symbolic and finite direction-string control",
+        "method": "O(n) root-link schema, source-explicit pure/stuck words, and the sourced P12 theorem; no 15-vertex filtration permutations and no inferred full direction recognizer",
+        "boundary_warning": "the prose parity condition was not promoted to executable completeness because a naive reading would discard boundary singleton faces",
+        "authority": "hostile symbolic control and sourced path theorem",
     }, checks, write=write)
 
 

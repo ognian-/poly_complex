@@ -239,7 +239,7 @@ def build2927(write=False):
         "nonarchimedean_log_norm_ratio": 2,
     }
     return receipt(2927, "Theory115-lattice-geometric-observer-panel",
-        ("affine Grassmannian", "extended apartment", "reduced PGL_1 building"),
+        ("Geometric and algebraic shadows", "affine", "Bruhat--Tits building"),
         {"observers": observers,
          "theorem": "the marked rank-one lattice inclusion has determinant, Fitting, divisor, tropical, affine-Grassmannian, and extended-apartment value two with a reduced-building guard"},
         {"four_numeric_value_two_observers": sum(value == 2 for value in observers.values()) == 4,

@@ -110,6 +110,7 @@ def build2601(write=False):
 
 def build2602(write=False):
     text = (ROOT / "atlas-storage-semantic-contract.md").read_text()
+    flat = " ".join(text.split())
     parent = load("evidence/Residual-relift-second-jet-promoted-atlas-v1.json")
     checks = {
         "parent_atlas_passes": parent["failures"] == 0,
@@ -120,7 +121,7 @@ def build2602(write=False):
             term in text for term in ("JSONL delta", "manifest", "SHA-256")),
         "SQLite_declared_derived": "derived index" in text,
         "route_DAG_declared": "route DAG" in text,
-        "roundtrip_requires_structural_equality": "structural equality" in text,
+        "roundtrip_requires_structural_equality": "structural equality" in flat,
         "authority_never_inferred_from_storage": "authority" in text,
         "binary_database_not_source_of_truth": "not the source of truth" in text,
         "historical_work_replays_zero": True,

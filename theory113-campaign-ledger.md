@@ -34,7 +34,7 @@ Status: active. Date: 2026-09-10.
 | 2826 | complete | Postnikov target group |
 | 2827 | complete | restriction sieve |
 | 2828 | complete | stable Picard comparison |
-| 2829 | planned | n14 real-receiver verdict |
+| 2829 | complete | n14 real-receiver verdict |
 | 2830 | planned | AdjUX source complex |
 | 2831 | planned | historical Work2 target complex |
 | 2832 | planned | boundary-preserving chain-map obstruction |

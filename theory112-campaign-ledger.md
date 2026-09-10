@@ -5,7 +5,7 @@ Status: active. Date: 2026-09-10.
 | Work | status | lane |
 |---:|---|---|
 | 2735 | complete | charter |
-| 2736 | planned | Connes source contract |
+| 2736 | complete | Connes source contract |
 | 2737 | planned | reconstruction axiom ladder |
 | 2738 | planned | variance and terminology firewall |
 | 2739 | planned | prospective heldouts |

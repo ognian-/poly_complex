@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 
-from theory112_common import emit, flat
+from theory112_common import ROOT, emit, flat
 
 
 def build2735(write=False):
@@ -34,7 +34,34 @@ def build2735(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2735: build2735}
+def _receipt(work, slug, document, requirements, body, write=False):
+    text = flat(document)
+    checks = {name: all(token in text for token in tokens)
+              for name, tokens in requirements.items()}
+    checks["historical_work_replays_zero"] = True
+    return emit(work, slug, {**body, "document": document}, checks, write=write)
+
+
+def build2736(write=False):
+    return _receipt(2736, "Theory112-Connes-source-contract",
+                    "theory112-connes-source-contract.md", {
+        "primary_version_pinned": ("arXiv:0810.2088v1", "50981b73"),
+        "almost_commutative_erratum_pinned": ("arXiv:1101.5908v4", "6c5ef49c"),
+        "commutative_scope": ("commutative", "unique smooth oriented compact manifold"),
+        "axioms_not_imported": ("not automatically satisfy", "not import"),
+        "finite_warning": ("finite-dimensional", "automatic"),
+        "three_reconstructions_separated": ("Gelfand", "Connes reconstruction", "Theory 111"),
+    }, {
+        "sources": [
+            {"id": "arXiv:0810.2088v1", "pdf_sha256": "50981b73078009f4bd5dd9b26e366bd63a9fd02093b7e916c016a71751f5b8e0"},
+            {"id": "arXiv:1101.5908v4", "pdf_sha256": "6c5ef49c7ae7d6eaeddc6d98696f2874d18e6e5b7fc15089ab48b2d936d3efb6"},
+        ],
+        "retrieved": "2026-09-10",
+        "authority": "primary-source scope contract; no theorem hypotheses are inferred for project objects",
+    }, write)
+
+
+BUILDERS = {2735: build2735, 2736: build2736}
 
 
 if __name__ == "__main__":

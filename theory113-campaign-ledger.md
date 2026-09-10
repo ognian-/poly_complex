@@ -58,12 +58,12 @@ Status: active. Date: 2026-09-10.
 | 2850 | complete | derived Hodge response |
 | 2851 | complete | base-change relative receiver |
 | 2852 | complete | derived-spectral theorem |
-| 2853 | planned | four-front relative-receiver theorem |
-| 2854 | planned | fold/ETP/EML/factorization adapters |
-| 2855 | planned | object-per-relative-dimension theorem |
-| 2856 | planned | prospective search freeze |
-| 2857 | planned | recursive grammar search |
-| 2858 | planned | native search dispositions |
+| 2853 | complete | four-front relative-receiver theorem |
+| 2854 | complete | fold/ETP/EML/factorization adapters |
+| 2855 | complete | object-per-relative-dimension theorem |
+| 2856 | complete | prospective search freeze |
+| 2857 | complete | recursive grammar search |
+| 2858 | complete | native search dispositions |
 | 2859 | planned | Lean formal core |
 | 2860 | planned | independent reconstruction |
 | 2861 | planned | recursive atlas and synthesis |

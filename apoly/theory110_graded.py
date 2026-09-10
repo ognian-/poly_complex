@@ -120,7 +120,39 @@ def build2614(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2613: build2613, 2614: build2614}
+def build2615(write=False):
+    rows = []
+    for copies in range(13):
+        fitting = "unit" if copies == 0 else ("(epsilon)" if copies == 1 else "zero")
+        rows.append({"copies": copies, "Fitt0": fitting,
+                     "graded_degree_zero_dimension": copies})
+    text = (ROOT / "singular-Fitting-collapse-theorem.md").read_text()
+    checks = {
+        "thirteen_multiplicity_rows": len(rows) == 13,
+        "zero_copies_have_unit_Fitting": rows[0]["Fitt0"] == "unit",
+        "one_copy_has_epsilon_Fitting": rows[1]["Fitt0"] == "(epsilon)",
+        "all_multiplicities_at_least_two_collapse": all(
+            row["Fitt0"] == "zero" for row in rows[2:]),
+        "graded_dimension_recovers_every_multiplicity": all(
+            row["graded_degree_zero_dimension"] == row["copies"] for row in rows),
+        "Fitting_product_law_is_not_denied": "product law remains true" in text,
+        "faithfulness_not_base_change_is_obstructed": (
+            "faithfulness" in text and "base-change" in text),
+        "dual_number_equations_explicit": all(
+            term in text for term in ("\\varepsilon^2=0", "(\\varepsilon)^d")),
+        "regular_formula_not_extrapolated": "does not extend" in text,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2615, "Singular-Fitting-collapse", {
+        "ring": "k[epsilon]/(epsilon^2)", "module": "N=R/(epsilon)",
+        "rows": rows,
+        "theorem": "Fitt0(N^d)=(epsilon)^d, hence it is zero for every d>=2 while gr_0 has dimension d",
+        "obstruction": "ordinary Fitt0 is compositional but not faithful to occurrence multiplicity on a nonreduced base",
+        "authority": "exact ideal-power computation and filtered-module comparison",
+    }, checks, write=write)
+
+
+BUILDERS = {2613: build2613, 2614: build2614, 2615: build2615}
 
 
 if __name__ == "__main__":

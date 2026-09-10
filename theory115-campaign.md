@@ -1,6 +1,6 @@
 # Theory 115 -- Formal-Local Categorical Excess and Lattice Index
 
-Status: theorem synthesis complete; independent capstone pending. Date: 2026-09-10.
+Status: complete discovery campaign; independently capped. Date: 2026-09-10.
 Works 2911--2958.
 
 ## Governing question

@@ -1,6 +1,6 @@
 # Theory 115 campaign ledger
 
-Status: theorem synthesis complete; independent capstone pending. Date: 2026-09-10.
+Status: complete; independently capped. Date: 2026-09-10.
 
 | Work | status | lane |
 |---:|---|---|
@@ -51,6 +51,6 @@ Status: theorem synthesis complete; independent capstone pending. Date: 2026-09-
 | 2955 | complete | independent reconstruction |
 | 2956 | complete | canonical grammar and recursive atlas |
 | 2957 | complete | theorem and roadmap synthesis |
-| 2958 | pending | independent capstone |
+| 2958 | complete | independent capstone |
 
 > **Freeze evidence, not ontology.**

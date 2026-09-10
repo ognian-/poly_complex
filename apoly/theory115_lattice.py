@@ -104,7 +104,7 @@ def build2919(write=False):
                                    "x_times_y": f"{value}*y^2"}
                       for value in (-2, -1, 0, 1, 2)}
     return receipt(2919, "Theory115-flat-algebra-four-corner-carrier",
-        ("rank-four carrier", "four corners", "multiplication law"),
+        ("rank four", "every corner", "multiplication law"),
         {"algebra": "B=R[x,y]/(x^2,xy-t*y^2,y^3)",
          "basis": ["1", "x", "y", "y^2"], "fibre_panel": multiplication,
          "theorem": "the monic standard basis makes B finite free rank four and every corner is obtained by scalar extension with the same multiplication law"},

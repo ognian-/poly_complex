@@ -78,7 +78,7 @@ def build2931(write=False):
 def build2932(write=False):
     postnikov_degrees = [0, -1, -2, -3]
     return receipt(2932, "Theory115-Perf-augmentation-conservativity",
-        ("Conservative extension", "finite Postnikov", "thickly dense"),
+        ("Conservative extension", "finite Postnikov", "thickly generates"),
         {"functor": "- tensor_K3 B : Perf(K3)->Perf(B)",
          "postnikov_degrees": postnikov_degrees,
          "image_generator": "K3 maps to B",

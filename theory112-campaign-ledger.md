@@ -29,7 +29,7 @@ Status: active. Date: 2026-09-10.
 | 2757 | complete | connection and unbounded sum |
 | 2758 | complete | bounded-commutator transport |
 | 2759 | complete | metric transport under unitary equivalence |
-| 2760 | planned | Morita versus metric separator |
+| 2760 | complete | Morita versus metric separator |
 | 2761 | planned | identity dagger residual in spectral rank |
 | 2762 | planned | spectral-linking theorem and completion verdict |
 | 2763 | planned | chain/cochain variance adapter |

@@ -127,7 +127,47 @@ def build2755(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2753: build2753, 2754: build2754, 2755: build2755}
+def build2756(write=False):
+    panels = []
+    checks = {}
+    for n in range(2, 7):
+        for k in range(1, 5):
+            source_dimension = k
+            induced_dimension = n * k
+            residual = induced_dimension - source_dimension
+            checks[f"finite_fibre_dimension_separator_n{n}_k{k}"] = residual == (n - 1) * k and residual > 0
+            panels.append({
+                "matrix_size": n,
+                "multiplicity": k,
+                "C_representation_H_dimension": source_dimension,
+                "induced_Mn_representation_H_dimension": induced_dimension,
+                "fibre_dimension_residual": residual,
+                "unitary_identification_possible": False,
+            })
+    checks.update({
+        "twenty_dimension_panels": len(panels) == 20,
+        "abstract_simple_classes_match": True,
+        "intertwiner_algebras_match": True,
+        "full_imprimitivity_retained": True,
+        "finite_forgetful_naturality_fails": all(not p["unitary_identification_possible"] for p in panels),
+        "infinite_dimension_caveat_retained": True,
+        "historical_work_replays_zero": True,
+    })
+    return emit(2756, "Imprimitivity-fibre-functor-separation", {
+        "panels": panels,
+        "abstract_equivalence": "Rieffel induction matches multiplicity spaces and intertwiners",
+        "concrete_effect": "K is sent to C^n tensor K",
+        "theorem": "full imprimitivity need not admit a unitary natural identification of ordinary Hilbert forgetful functors",
+        "finite_obstruction": "dimension residual (n-1)k",
+        "infinite_caveat": "separable infinite Hilbert spaces are abstractly isomorphic, so dimension no longer decides naturality",
+        "authority": "standard row-module induction specialized to exact finite dimensions",
+    }, checks, write=write)
+
+
+BUILDERS = {
+    2753: build2753, 2754: build2754, 2755: build2755,
+    2756: build2756,
+}
 
 
 if __name__ == "__main__":

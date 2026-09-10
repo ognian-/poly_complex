@@ -35,16 +35,16 @@ Status: active. Date: 2026-09-10.
 | 2827 | complete | restriction sieve |
 | 2828 | complete | stable Picard comparison |
 | 2829 | complete | n14 real-receiver verdict |
-| 2830 | planned | AdjUX source complex |
-| 2831 | planned | historical Work2 target complex |
-| 2832 | planned | boundary-preserving chain-map obstruction |
-| 2833 | planned | relative Kan obstruction |
-| 2834 | planned | free-completion initial lift |
-| 2835 | planned | quotient shadow pseudofunctor |
-| 2836 | planned | spectral shadow functor |
-| 2837 | planned | JLO transgression residual |
-| 2838 | planned | fourteen-address equivariance |
-| 2839 | planned | AdjUX realization verdict |
+| 2830 | complete | AdjUX source complex |
+| 2831 | complete | historical Work2 target complex |
+| 2832 | complete | boundary-preserving chain-map obstruction |
+| 2833 | complete | relative Kan obstruction |
+| 2834 | complete | free-completion initial lift |
+| 2835 | complete | quotient shadow pseudofunctor |
+| 2836 | complete | spectral shadow functor |
+| 2837 | complete | JLO transgression residual |
+| 2838 | complete | fourteen-address equivariance |
+| 2839 | complete | AdjUX realization verdict |
 | 2840 | planned | derived-spectral receiver definition |
 | 2841 | planned | Artin lci resolution |
 | 2842 | planned | Artin non-lci resolution |

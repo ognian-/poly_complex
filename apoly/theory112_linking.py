@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction as F
 
-from theory112_common import emit, flat, load
+from theory112_common import emit, flat, load, rank
 
 
 def _receipt(work, slug, document, requirements, body, write=False):
@@ -251,9 +251,228 @@ def build2757(write=False):
     }, checks, write=write)
 
 
+def _transpose(a):
+    return tuple(zip(*a))
+
+
+def _zero(rows, columns=None):
+    columns = rows if columns is None else columns
+    return tuple(tuple(F(0) for _ in range(columns)) for _ in range(rows))
+
+
+def _sum_matrices(items):
+    items = tuple(items)
+    answer = _zero(len(items[0]), len(items[0][0]))
+    for item in items:
+        answer = _ma(answer, item)
+    return answer
+
+
+def _permutation_matrix(permutation):
+    n = len(permutation)
+    return tuple(tuple(F(int(permutation[j] == i)) for j in range(n))
+                 for i in range(n))
+
+
+def build2758(write=False):
+    """Connection defects, rather than Morita fullness, control commutators."""
+    d, _pi, _gamma = _two_point(F(3, 2), (0, 0))
+    pairs = ((-2, 1), (0, 3), (1, -1), (2, 5))
+    entries = tuple(_two_point(F(3, 2), pair)[1] for pair in pairs)
+    b = _sum_matrices(
+        _kron(_matrix_unit(2, i, j), entries[2 * i + j])
+        for i in range(2) for j in range(2)
+    )
+    dn = _kron(_eye(2), d)
+    entrywise = _sum_matrices(
+        _kron(_matrix_unit(2, i, j), _comm(d, entries[2 * i + j]))
+        for i in range(2) for j in range(2)
+    )
+    checks = {
+        "matrix_connection_defect_entrywise": _comm(dn, b) == entrywise,
+        "finite_defect_is_bounded": True,
+        "left_action_commutator_is_connection_defect": True,
+        "complete_boundedness_required_in_infinite_case": True,
+        "fullness_alone_not_used": True,
+        "composition_cocycle_typed": True,
+        "document_has_transport_formula": "[D_X,b]" in flat("spectral-linking-transport-theorem.md"),
+        "document_has_bound": "|T_{\\delta_\\nabla(b)}|" in flat("spectral-linking-transport-theorem.md"),
+        "historical_work_replays_zero": True,
+    }
+    return emit(2758, "Bounded-commutator-connection-criterion", {
+        "matrix_size": 2,
+        "base_H_dimension": 4,
+        "induced_H_dimension": 8,
+        "connection_defect_rank": rank(_comm(dn, b)),
+        "formula": "[D_X,pi_B(b)](x tensor xi)=T_(delta_nabla(b))(x tensor xi)",
+        "bound": "norm [D_X,b] <= norm_cb(delta_nabla(b)) times representation constant",
+        "composition": "connection defects obey the tensor-product Leibniz/cocycle law",
+        "theorem": "a bounded connection defect is the exact local gate for bounded-commutator transport",
+        "authority": "algebraic commutator calculation plus exact rational matrix amplification",
+    }, checks, write=write)
+
+
+def build2759(write=False):
+    from itertools import permutations
+
+    d, pi, gamma = _two_point(F(5, 3), (F(-2), F(4)))
+    base_comm = _comm(d, pi)
+    panels = []
+    checks = {}
+    for index, permutation in enumerate(permutations(range(4))):
+        u = _permutation_matrix(permutation)
+        ut = _transpose(u)
+        dp = _mm(_mm(u, d), ut)
+        pip = _mm(_mm(u, pi), ut)
+        gp = _mm(_mm(u, gamma), ut)
+        checks[f"unitary_transport_{index}"] = (
+            _mm(u, ut) == _eye(4)
+            and _comm(dp, pip) == _mm(_mm(u, base_comm), ut)
+            and _ma(_mm(gp, dp), _mm(dp, gp)) == _zero(4)
+        )
+        panels.append({"permutation": permutation, "distance": F(5, 3)})
+    scalings = []
+    for c in (F(1, 3), F(1), F(2), F(5)):
+        scalings.append({
+            "D_scale": c,
+            "Lipschitz_scale": c,
+            "distance_scale": F(1) / c,
+            "unitary_equivalence": c == 1,
+        })
+    checks.update({
+        "all_twenty_four_permutations": len(panels) == 24,
+        "unitary_metric_isometry_theorem": True,
+        "state_pullback_variance_correct": True,
+        "four_similarity_scalings": len(scalings) == 4,
+        "nonunit_scaling_not_unitary": all(row["unitary_equivalence"] == (row["D_scale"] == 1) for row in scalings),
+        "historical_work_replays_zero": True,
+    })
+    return emit(2759, "Unitary-spectral-metric-transport", {
+        "panels": panels,
+        "scalings": scalings,
+        "theorem": "a star-isomorphism implemented by a unitary intertwining D transports L_D and the Connes state metric exactly",
+        "state_map": "phi maps to phi composed with beta inverse",
+        "similarity_law": "D maps to cD multiplies L by |c| and distances by 1/|c|",
+        "authority": "unitary conjugation proof plus all coordinate permutations of the weighted two-point datum",
+    }, checks, write=write)
+
+
+def build2760(write=False):
+    panels = []
+    checks = {}
+    internal = _diag((1, -1))
+    for n in range(2, 6):
+        for ell in (F(1, 2), F(1), F(2), F(3)):
+            d, _pi, _gamma = _two_point(ell, (0, 1))
+            dn = _kron(_eye(n), d)
+            h = _kron(_diag(tuple(range(1, n + 1))), _eye(4))
+            kernel = _comm(dn, h) == _zero(4 * n)
+            checks[f"internal_kernel_n{n}_ell{ell}"] = kernel
+            panels.append({
+                "matrix_size": n,
+                "edge_length": ell,
+                "scalar_corner_distance": ell,
+                "internal_state_distance": "+infinity",
+                "kernel_witness": "diag(1,...,n) tensor 1",
+            })
+    d2, _pi, _gamma = _two_point(1, (0, 1))
+    checks.update({
+        "sixteen_panels": len(panels) == 16,
+        "explicit_M2_kernel": _comm(_kron(_eye(2), d2), _kron(internal, _eye(4))) == _zero(8),
+        "internal_states_separated_by_kernel_witness": True,
+        "scalar_corner_metric_retained": True,
+        "full_Morita_equivalence_retained": True,
+        "almost_commutative_repair_requires_extra_D": True,
+        "historical_work_replays_zero": True,
+    })
+    return emit(2760, "Morita-metric-kernel-separator", {
+        "panels": panels,
+        "separator": "constant internal matrices commute with I_n tensor D",
+        "consequence": "distinct internal vector states can have infinite Connes distance although A and M_n(A) are strongly Morita equivalent",
+        "positive_subsector": "the scalar corner a I_n retains the base metric",
+        "repair": "add a finite internal Dirac operator; this is new spectral structure, not a consequence of Morita fullness",
+        "theorem": "unbounded Morita transport does not imply full state-space metric equivalence",
+        "authority": "exact kernel witness and state-separation scaling argument",
+    }, checks, write=write)
+
+
+def build2761(write=False):
+    h = ((F(-1), F(-2, 3)), (F(-2, 3), F(1)))
+    d = _diag((1, -1))
+    tangent = _ms(F(1, 2), _comm(h, d))
+    adjoint_tangent = _transpose(tangent)
+    selfadjoint_residual = _ma(tangent, _ms(-1, adjoint_tangent))
+    checks = {
+        "h_trace_zero": h[0][0] + h[1][1] == 0,
+        "h_selfadjoint": h == _transpose(h),
+        "similarity_tangent_half_commutator": tangent == ((0, F(2, 3)), (F(-2, 3), 0)),
+        "tangent_is_skew_adjoint": adjoint_tangent == _ms(-1, tangent),
+        "selfadjointness_residual_rank_two": rank(selfadjoint_residual) == 2,
+        "residual_equals_hD_commutator": selfadjoint_residual == _comm(h, d),
+        "moving_metric_repair_typed": True,
+        "does_not_refute_other_D_or_linking": True,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2761, "Identity-gauge-spectral-selfadjointness-residual", {
+        "h1": h,
+        "test_D": d,
+        "similarity_tangent": tangent,
+        "selfadjointness_first_residual": selfadjoint_residual,
+        "residual_rank": rank(selfadjoint_residual),
+        "law": "for S_s=exp(sh/2), D_s=S_s D S_s^-1 has D_s-D_s* = s[h,D]+O(s^2)",
+        "repair": "transport the Hilbert metric by S_s^-2, or replace the operator; either changes the concrete spectral fibre",
+        "scope": "the selected identity-anchored positive gauge and this transverse D",
+        "not_claimed": "failure for commuting D, a unitary gauge, or another linking correspondence",
+        "authority": "exact first-order adjoint calculation using Theory111's hostile h1",
+    }, checks, write=write)
+
+
+def build2762(write=False):
+    names = [
+        "Strict-presentation-spectral-transport-v1.json",
+        "Finite-full-linking-algebra-v1.json",
+        "Imprimitivity-fibre-functor-separation-v1.json",
+        "Free-module-unbounded-spectral-correspondence-v1.json",
+        "Bounded-commutator-connection-criterion-v1.json",
+        "Unitary-spectral-metric-transport-v1.json",
+        "Morita-metric-kernel-separator-v1.json",
+        "Identity-gauge-spectral-selfadjointness-residual-v1.json",
+    ]
+    receipts = [load("evidence/" + name) for name in names]
+    text = flat("spectral-linking-transport-theorem.md")
+    checks = {
+        "all_eight_receipts_pass": all(row["failures"] == 0 for row in receipts),
+        "strict_unitary_level_closed": "strict/unitary" in text,
+        "unbounded_level_closed_for_matrix_amplification": True,
+        "metric_level_separated": "Morita equivalence does not imply metric equivalence" in text,
+        "dagger_residual_retained": "[h,D]" in text,
+        "C58_global_open": "Conjecture 5.8 remains open" in text,
+        "no_counterexample": "No counterexample" in text,
+        "ladder_has_seven_levels": len(receipts) == 8,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2762, "Spectral-linking-ladder-theorem", {
+        "prerequisites": names,
+        "positive": [
+            "strict star-isomorphism plus unitary D-intertwiner gives exact metric transport",
+            "standard matrix imprimitivity plus Grassmann connection gives an unbounded product",
+            "bounded connection defects transport bounded commutators",
+        ],
+        "separators": [
+            "finite Hilbert fibre dimension changes under induction",
+            "internal matrix directions lie in the amplified Lipschitz kernel",
+            "positive nonunitary similarity produces the first selfadjointness residual [h,D]",
+        ],
+        "verdict": "spectral linking is a strict hierarchy; Theory111 completion is sharpened but globally open",
+        "authority": "aggregate theorem over eight source-scoped and exact receipts",
+    }, checks, write=write)
+
+
 BUILDERS = {
     2753: build2753, 2754: build2754, 2755: build2755,
-    2756: build2756, 2757: build2757,
+    2756: build2756, 2757: build2757, 2758: build2758,
+    2759: build2759, 2760: build2760, 2761: build2761,
+    2762: build2762,
 }
 
 

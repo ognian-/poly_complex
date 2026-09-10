@@ -94,7 +94,7 @@ def build2932(write=False):
 
 def build2933(write=False):
     return receipt(2933, "Theory115-augmentation-nonfull-not-localization",
-        ("Non-fullness", "zero kernel", "not a Verdier localization"),
+        ("It is not full", "zero kernel", "not a Verdier localization"),
         {"unit_source_endomorphisms": "K3", "unit_target_endomorphisms": "B",
          "generic_mapping_fibre": "B_F*zeta in negative degree",
          "theorem": "the conservative augmentation functor is not full and therefore is not a Verdier localization by its zero kernel"},

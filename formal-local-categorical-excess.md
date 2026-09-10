@@ -174,7 +174,7 @@ category:
 
 They have the same object isomorphism class and the same K-class
 (2[\mathbb Q]). A chosen marked isomorphism sends
-(ar\zeta\mapsto[s_1]). In the unmarked category this map is not canonical:
+(\bar\zeta\mapsto[s_1]). In the unmarked category this map is not canonical:
 automorphisms of the cyclic module change the generator. More importantly,
 the two objects came from different attachments. Their intrinsic project
 comparison is the **marking-sensitive higher cell** carrying
@@ -211,4 +211,3 @@ first exact category-level realization of valuation two is the relative Tate
 index; the augmentation kernel itself is zero.
 
 > **Freeze evidence, not ontology.**
-

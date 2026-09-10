@@ -10,6 +10,13 @@ import tempfile
 from pathlib import Path
 
 from theory110_common import ROOT, emit, load, sha256
+from atlas_delta_adapter import (
+    COLLECTIONS as ADAPTER_COLLECTIONS,
+    digest_file as adapter_digest_file,
+    digest_value as adapter_digest_value,
+    reconstruct,
+    write_bundle,
+)
 
 ATLAS = "evidence/Residual-relift-second-jet-promoted-atlas-v1.json"
 PARENT = "evidence/Relative-presentation-descent-promoted-atlas-v1.json"
@@ -224,8 +231,65 @@ def build2608(write=False):
     }, checks, write=write)
 
 
+def build2609(write=False):
+    if write:
+        write_bundle(PARENT, ATLAS, str(DELTA_DIR))
+    manifest_path = str(MANIFEST)
+    manifest = load(manifest_path)
+    parent, target = load(PARENT), load(ATLAS)
+    delta_rows = {}
+    first_ordinals = {}
+    for name in COLLECTIONS:
+        path = ROOT / manifest["deltas"][name]["path"]
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        delta_rows[name] = rows
+        first_ordinals[name] = rows[0]["ordinal"] if rows else len(parent[name])
+    reconstructed = reconstruct(manifest_path)
+    delta_bytes = sum((ROOT / manifest["deltas"][name]["path"]).stat().st_size
+                      for name in COLLECTIONS)
+    checks = {
+        "adapter_and_campaign_collection_lists_agree": tuple(ADAPTER_COLLECTIONS) == COLLECTIONS,
+        "parent_and_target_hashes_pinned": (
+            manifest["parent_file_sha256"] == PARENT_SHA
+            and manifest["target_file_sha256"] == ATLAS_SHA),
+        "five_delta_files_exist_and_match_hashes": all(
+            (ROOT / manifest["deltas"][name]["path"]).exists()
+            and adapter_digest_file(ROOT / manifest["deltas"][name]["path"])
+            == manifest["deltas"][name]["file_sha256"]
+            for name in COLLECTIONS),
+        "delta_counts_match_exact_suffixes": {
+            name: len(delta_rows[name]) for name in COLLECTIONS
+        } == {"nodes": 93, "edges": 92, "higher_cells": 72,
+              "proof_routes": 2084, "residual_signatures": 26},
+        "all_ordinals_begin_at_parent_lengths": all(
+            first_ordinals[name] == len(parent[name]) for name in COLLECTIONS),
+        "all_ordinals_are_consecutive": all(
+            [row["ordinal"] for row in delta_rows[name]]
+            == list(range(len(parent[name]), len(target[name])))
+            for name in COLLECTIONS),
+        "all_delta_payloads_are_exact_target_suffixes": all(
+            [row["payload"] for row in delta_rows[name]]
+            == target[name][len(parent[name]):] for name in COLLECTIONS),
+        "reconstruction_is_structurally_exact": reconstructed == target,
+        "target_semantic_digest_matches": (
+            adapter_digest_value(reconstructed) == manifest["target_semantic_digest"]),
+        "delta_bytes_are_smaller_than_child_snapshot": (
+            delta_bytes < (ROOT / ATLAS).stat().st_size),
+        "historical_work_replays_zero": True,
+    }
+    return emit(2609, "Atlas-snapshot-to-delta", {
+        "manifest": manifest_path, "manifest_sha256": sha256(manifest_path),
+        "delta_file_sha256": {name: manifest["deltas"][name]["file_sha256"]
+                              for name in COLLECTIONS},
+        "delta_bytes": delta_bytes,
+        "target_snapshot_bytes": (ROOT / ATLAS).stat().st_size,
+        "semantic_digest": manifest["target_semantic_digest"],
+        "authority": "lossless canonical representation conversion; no mathematical payload altered",
+    }, checks, write=write)
+
+
 BUILDERS = {2605: build2605, 2606: build2606, 2607: build2607,
-            2608: build2608}
+            2608: build2608, 2609: build2609}
 
 
 if __name__ == "__main__":

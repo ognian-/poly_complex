@@ -115,7 +115,7 @@ def build2810(write=False):
         pairs.append({"p": p, "q": q, "distance": tv})
     return _doc_receipt(2810, "Spectral-Yoneda-commutative-state-metric",
         "spectral-yoneda-oscillation-metric.md",
-        ("For \\(A=\\mathbb C^m\\)", "total variation", "distance one"),
+        ("For (A=\\mathbb C^m)", "total variation", "distance one"),
         {"fixture": "C^3", "state_pairs": pairs,
          "theorem": "the spectral-Yoneda state metric on C^m is total variation"},
         {"grid_exact": exact and count == 3900,
@@ -128,7 +128,7 @@ def build2811(write=False):
     rows = bloch_panels()
     return _doc_receipt(2811, "Spectral-Yoneda-M2-Bloch-metric",
         "spectral-yoneda-oscillation-metric.md",
-        ("For \\(A=M_2", "Bloch chord", "not secretly a graph metric"),
+        ("For (A=M_2", "Bloch chord", "not secretly a graph metric"),
         {"fixture": "six axial pure states of M2", "pairs": rows,
          "theorem": "the pure-state metric is half Euclidean chord distance on the Bloch sphere"},
         {"fifteen_pairs": len(rows) == 15,

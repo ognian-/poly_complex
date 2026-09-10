@@ -140,9 +140,26 @@ def build2739(write=False):
     }, write)
 
 
+def build2740(write=False):
+    return _receipt(2740, "Theory112-candidate-spectral-carriers",
+                    "theory112-candidate-spectral-carriers.md", {
+        "six_candidates": tuple(f"C{i}" for i in range(1, 7)),
+        "graph_pair_model": ("oriented edge-pair modules", "shortest-path"),
+        "cellular_ambiguity": ("cellular Hodge--Dirac", "representation is not canonical"),
+        "noncommutative_options": ("incidence/path algebra", "ETP/operator algebra"),
+        "infinite_control": ("circle/Fourier",),
+        "linking_receiver": ("linking algebra", "unbounded correspondence"),
+        "no_winner": ("No candidate is declared universal",),
+    }, {
+        "candidate_ids": [f"C{i}" for i in range(1, 7)],
+        "selection_axes": ["algebra", "Hilbert carrier", "operator", "metric receiver", "cyclic receiver", "known residual"],
+        "authority": "prospective carrier comparison; candidates are not promoted spectral triples",
+    }, write)
+
+
 BUILDERS = {
     2735: build2735, 2736: build2736, 2737: build2737,
-    2738: build2738, 2739: build2739,
+    2738: build2738, 2739: build2739, 2740: build2740,
 }
 
 

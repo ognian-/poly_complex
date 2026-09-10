@@ -9,7 +9,7 @@ Status: active. Date: 2026-09-10.
 | 2737 | complete | reconstruction axiom ladder |
 | 2738 | complete | variance and terminology firewall |
 | 2739 | complete | prospective heldouts |
-| 2740 | planned | candidate spectral carriers |
+| 2740 | complete | candidate spectral carriers |
 | 2741 | planned | operator and metric conventions |
 | 2742 | planned | storage and search contract |
 | 2743 | planned | weighted two-point triple |

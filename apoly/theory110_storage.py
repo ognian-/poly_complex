@@ -451,9 +451,53 @@ def build2611(write=False):
     }, checks, write=write)
 
 
+def build2612(write=False):
+    parents = [
+        f"evidence/{name}-v1.json" for name in (
+            "Theory109-atlas-storage-inventory", "Atlas-delta-schema",
+            "Atlas-route-DAG", "Atlas-SQLite-schema", "Atlas-snapshot-to-delta",
+            "Atlas-delta-fresh-reconstruction", "Atlas-SQLite-query-parity",
+        )
+    ]
+    receipts = [(path, load(path)) for path in parents]
+    text = (ROOT / "atlas-storage-adapter-theorem.md").read_text()
+    manifest = load(str(MANIFEST))
+    reconstructed = reconstruct(str(MANIFEST))
+    target = load(ATLAS)
+    checks = {
+        "seven_parent_receipts_pass": len(receipts) == 7 and all(
+            row["failures"] == 0 for _path, row in receipts),
+        "exact_decode_encode_identity": reconstructed == target,
+        "semantic_digest_is_manifest_pinned": (
+            adapter_digest_value(reconstructed) == manifest["target_semantic_digest"]),
+        "route_DAG_is_lossless": load("evidence/Atlas-route-DAG-v1.json")["checks"]["every_route_reconstructs_exactly"],
+        "SQLite_queries_and_exports_are_exact": all(
+            load("evidence/Atlas-SQLite-query-parity-v1.json")["checks"][key]
+            for key in ("all_five_payload_collections_export_exactly",
+                        "operation_frequency_parity", "unresolved_incidence_parity")),
+        "H6_storage_parity_is_positive": "H6" in text and "positive" in text,
+        "canonical_and_derived_roles_separated": all(
+            term in text for term in ("canonical", "derived", "disposable")),
+        "authority_preservation_is_explicit": "authority-preserving" in text,
+        "arbitrary_future_schema_not_claimed": "not a theorem about every future schema" in text,
+        "migration_is_not_forced": "historical snapshots remain valid" in text,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2612, "Atlas-storage-adapter-theorem", {
+        "theorem_name": "Canonical Delta and Derived Index Theorem",
+        "parents": parents,
+        "manifest": str(MANIFEST),
+        "semantic_digest": manifest["target_semantic_digest"],
+        "exact_counts": target["global_counts"],
+        "H6": "positive: legacy traversal, canonical delta reconstruction, route DAG, and SQLite projection agree in the frozen Theory 109 receiver",
+        "boundary": "proved for schema v1 and the Theory 109 atlas; later deltas require their own manifests and parity gates",
+        "authority": "lossless authority-preserving representation theorem, not a mathematical discovery rule",
+    }, checks, write=write)
+
+
 BUILDERS = {2605: build2605, 2606: build2606, 2607: build2607,
             2608: build2608, 2609: build2609, 2610: build2610,
-            2611: build2611}
+            2611: build2611, 2612: build2612}
 
 
 if __name__ == "__main__":

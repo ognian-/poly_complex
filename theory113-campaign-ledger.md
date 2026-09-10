@@ -17,7 +17,7 @@ Status: active. Date: 2026-09-10.
 | 2809 | complete | universal oscillation seminorm |
 | 2810 | complete | commutative finite metric |
 | 2811 | complete | matrix Bloch metric |
-| 2812 | planned | natural-Dirac collapse theorem |
+| 2812 | complete | natural-Dirac collapse theorem |
 | 2813 | planned | pointed-probe repair |
 | 2814 | planned | spectral transport across the path pair |
 | 2815 | planned | connection and Lipschitz residual packet |

@@ -1,6 +1,6 @@
 # Theory 117 -- Pointed Spectral Memory and Bivariate Formal Geometry
 
-Status: prospectively frozen discovery campaign.
+Status: native theorem synthesis complete; independent review and capstone pending.
 Date: 2026-09-10.
 Works 3015--3070.
 

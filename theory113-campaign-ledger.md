@@ -31,7 +31,7 @@ Status: active. Date: 2026-09-10.
 | 2823 | complete | labelled C14 cycle |
 | 2824 | complete | equivariant descent |
 | 2825 | complete | complexification separator |
-| 2826 | planned | Postnikov target group |
+| 2826 | complete | Postnikov target group |
 | 2827 | planned | restriction sieve |
 | 2828 | planned | stable Picard comparison |
 | 2829 | planned | n14 real-receiver verdict |

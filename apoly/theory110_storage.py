@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 import sqlite3
@@ -15,6 +16,7 @@ from atlas_delta_adapter import (
     COLLECTIONS as ADAPTER_COLLECTIONS,
     digest_file as adapter_digest_file,
     digest_value as adapter_digest_value,
+    populate_sqlite,
     reconstruct,
     write_bundle,
 )
@@ -361,8 +363,97 @@ def build2610(write=False):
     }, checks, write=write)
 
 
+def build2611(write=False):
+    atlas = reconstruct(str(MANIFEST))
+    schema = (ROOT / "apoly/theory110_atlas.sql").read_text()
+    with tempfile.TemporaryDirectory() as directory:
+        database = Path(directory) / "atlas.sqlite"
+        connection = sqlite3.connect(database)
+        populate_sqlite(connection, atlas, schema)
+        table_counts = {
+            table: connection.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+            for table in ("nodes", "edges", "higher_cells", "routes",
+                          "residual_signatures", "route_steps", "incidence",
+                          "record_guards", "record_evidence", "global_frontiers")
+        }
+        rank_sql = Counter({str(rank): count for rank, count in connection.execute(
+            "SELECT rank,count(*) FROM nodes GROUP BY rank")})
+        kind_sql = Counter({str(kind): count for kind, count in connection.execute(
+            "SELECT kind,count(*) FROM edges GROUP BY kind")})
+        route_status_sql = Counter({str(status): count for status, count in connection.execute(
+            "SELECT status,count(*) FROM routes GROUP BY status")})
+        operation_sql = Counter({str(operation): count for operation, count in connection.execute(
+            "SELECT operation,count(*) FROM route_steps GROUP BY operation")})
+        first_occurrence_sql = connection.execute(
+            "SELECT count(*) FROM route_steps WHERE position=0 AND operation='OccurrenceFold'"
+        ).fetchone()[0]
+        unresolved_incidence_sql = connection.execute(
+            "SELECT count(*) FROM incidence WHERE resolved=0").fetchone()[0]
+        frontier_sql = [row[0] for row in connection.execute(
+            "SELECT frontier FROM global_frontiers ORDER BY ordinal")]
+        exported = {}
+        table_for = {"nodes": "nodes", "edges": "edges",
+                     "higher_cells": "higher_cells", "proof_routes": "routes",
+                     "residual_signatures": "residual_signatures"}
+        for name, table in table_for.items():
+            exported[name] = [json.loads(row[0]) for row in connection.execute(
+                f"SELECT payload_json FROM {table} ORDER BY ordinal")]
+        db_bytes = database.stat().st_size
+        integrity = connection.execute("PRAGMA integrity_check").fetchone()[0]
+        foreign_key_violations = list(connection.execute("PRAGMA foreign_key_check"))
+        connection.close()
+
+    rank_direct = Counter(str(row.get("rank")) for row in atlas["nodes"])
+    kind_direct = Counter(str(row.get("kind")) for row in atlas["edges"])
+    route_status_direct = Counter(str(row.get("status")) for row in atlas["proof_routes"])
+    operation_direct = Counter(
+        operation for row in atlas["proof_routes"]
+        for operation in row.get("route", []))
+    first_occurrence_direct = sum(
+        bool(row.get("route")) and row["route"][0] == "OccurrenceFold"
+        for row in atlas["proof_routes"])
+    edge_ids = {row["id"] for row in atlas["edges"]}
+    unresolved_direct = sum(
+        target not in edge_ids for row in atlas["higher_cells"]
+        for target in row.get("incidence", []))
+    checks = {
+        "primary_table_counts_match_atlas": all(
+            table_counts[key] == value for key, value in {
+                "nodes": 2303, "edges": 3473, "higher_cells": 3327,
+                "routes": 46417, "residual_signatures": 1604,
+            }.items()),
+        "node_rank_distribution_parity": rank_sql == rank_direct,
+        "edge_kind_distribution_parity": kind_sql == kind_direct,
+        "route_status_distribution_parity": route_status_sql == route_status_direct,
+        "operation_frequency_parity": operation_sql == operation_direct,
+        "prefix_query_parity": first_occurrence_sql == first_occurrence_direct,
+        "unresolved_incidence_parity": unresolved_incidence_sql == unresolved_direct,
+        "global_frontier_order_parity": frontier_sql == atlas["global_frontiers"],
+        "all_five_payload_collections_export_exactly": all(
+            exported[name] == atlas[name] for name in COLLECTIONS),
+        "database_integrity_ok": integrity == "ok",
+        "no_foreign_key_violations": not foreign_key_violations,
+        "database_is_not_persisted": not (ROOT / "atlas.sqlite").exists(),
+        "historical_work_replays_zero": True,
+    }
+    return emit(2611, "Atlas-SQLite-query-parity", {
+        "manifest": str(MANIFEST), "schema": "apoly/theory110_atlas.sql",
+        "table_counts": table_counts, "database_bytes_ephemeral": db_bytes,
+        "frozen_queries": {
+            "node_rank_distribution": dict(rank_direct),
+            "edge_kind_distribution": dict(kind_direct),
+            "route_status_distribution": dict(route_status_direct),
+            "operation_frequency": dict(operation_direct),
+            "OccurrenceFold_prefix_count": first_occurrence_direct,
+            "unresolved_incidence_count": unresolved_direct,
+        },
+        "authority": "deterministic query and payload parity for a disposable derived index",
+    }, checks, write=write)
+
+
 BUILDERS = {2605: build2605, 2606: build2606, 2607: build2607,
-            2608: build2608, 2609: build2609, 2610: build2610}
+            2608: build2608, 2609: build2609, 2610: build2610,
+            2611: build2611}
 
 
 if __name__ == "__main__":

@@ -114,16 +114,19 @@ def populate_sqlite(connection: sqlite3.Connection, atlas: dict, schema: str):
     def payload(row):
         return canonical(row)
 
+    def scalar(value):
+        return value if value is None or isinstance(value, (str, int, float)) else canonical(value)
+
     for ordinal, row in enumerate(atlas["nodes"]):
         connection.execute(
             "INSERT INTO nodes VALUES (?,?,?,?,?,?,?)",
-            (row["id"], ordinal, row.get("rank"), row.get("lineage"),
-             row.get("status"), row.get("carrier"), payload(row)))
+            (row["id"], ordinal, row.get("rank"), scalar(row.get("lineage")),
+             scalar(row.get("status")), scalar(row.get("carrier")), payload(row)))
     for ordinal, row in enumerate(atlas["edges"]):
         connection.execute(
             "INSERT INTO edges VALUES (?,?,?,?,?,?,?,?,?,?)",
-            (row["id"], ordinal, row.get("source"), row.get("target"),
-             row.get("kind"), row.get("strength"),
+            (row["id"], ordinal, scalar(row.get("source")), scalar(row.get("target")),
+             scalar(row.get("kind")), scalar(row.get("strength")),
              int(row["lossy"]) if "lossy" in row else None,
              int(row["open_frontier"]) if "open_frontier" in row else None,
              int(row["reflects"]) if "reflects" in row else None,
@@ -131,8 +134,8 @@ def populate_sqlite(connection: sqlite3.Connection, atlas: dict, schema: str):
     for ordinal, row in enumerate(atlas["higher_cells"]):
         connection.execute(
             "INSERT INTO higher_cells VALUES (?,?,?,?,?,?)",
-            (row["id"], ordinal, row.get("name"), row.get("rank"),
-             row.get("status"), payload(row)))
+            (row["id"], ordinal, scalar(row.get("name")), row.get("rank"),
+             scalar(row.get("status")), payload(row)))
         for position, target in enumerate(row.get("incidence", [])):
             connection.execute(
                 "INSERT INTO incidence VALUES (?,?,?,?)",
@@ -141,7 +144,7 @@ def populate_sqlite(connection: sqlite3.Connection, atlas: dict, schema: str):
         evidence = row.get("evidence")
         connection.execute(
             "INSERT INTO routes VALUES (?,?,?,?,?,?)",
-            (row["id"], ordinal, row.get("role"), row.get("status"),
+            (row["id"], ordinal, scalar(row.get("role")), scalar(row.get("status")),
              evidence if isinstance(evidence, str) else None, payload(row)))
         for position, operation in enumerate(row.get("route", [])):
             connection.execute("INSERT INTO route_steps VALUES (?,?,?)",
@@ -149,8 +152,8 @@ def populate_sqlite(connection: sqlite3.Connection, atlas: dict, schema: str):
     for ordinal, row in enumerate(atlas["residual_signatures"]):
         connection.execute(
             "INSERT INTO residual_signatures VALUES (?,?,?,?,?,?,?)",
-            (row["id"], ordinal, row.get("carrier"), row.get("observer"),
-             row.get("kernel"), row.get("zero_means"), payload(row)))
+            (row["id"], ordinal, scalar(row.get("carrier")), scalar(row.get("observer")),
+             scalar(row.get("kernel")), scalar(row.get("zero_means")), payload(row)))
     for collection in COLLECTIONS:
         for row in atlas[collection]:
             for position, guard in enumerate(row.get("guards", [])):

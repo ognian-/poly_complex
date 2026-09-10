@@ -29,7 +29,7 @@ Status: active. Date: 2026-09-10.
 | 2821 | complete | explicit eta-squared cycle |
 | 2822 | complete | three-coordinate real receiver |
 | 2823 | complete | labelled C14 cycle |
-| 2824 | planned | equivariant descent |
+| 2824 | complete | equivariant descent |
 | 2825 | planned | complexification separator |
 | 2826 | planned | Postnikov target group |
 | 2827 | planned | restriction sieve |

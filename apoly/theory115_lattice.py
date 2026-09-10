@@ -136,7 +136,7 @@ def build2921(write=False):
         "Fhat": "Fhat{s2}",
     }
     return receipt(2921, "Theory115-marked-homology-fracture",
-        ("marked homology fracture", "torsion generator is s_1", "generic generator is s_2"),
+        ("marked homology", "torsion generator", "generic generator"),
         {"presentation_on_section": [["t^2", "0", "0"], ["0", "0", "0"]],
          "corners": corners,
          "theorem": "marked H1 decomposes as torsion on s1 plus a free s2 line; localization kills s1 while completion retains both"},

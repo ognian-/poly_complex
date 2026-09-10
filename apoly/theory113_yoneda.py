@@ -196,7 +196,7 @@ def build2815(write=False):
 
 
 def build2816(write=False):
-    previous = load("evidence/Dirac-JLO-ConnesB-relative-fold-v1.json")
+    previous = load("evidence/Finite-JLO-entire-cyclic-closure-v1.json")
     coefficient = math.exp(-1) / 2
     return _doc_receipt(2816, "Kahler-spectral-JLO-shadow",
         "kahler-spectral-character-shadows.md",

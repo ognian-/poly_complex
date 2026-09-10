@@ -172,10 +172,10 @@ def build2764(write=False):
                     "dirac-cyclic-bridge.md", {
         "source": ("arXiv:1003.4226v2", "f9bfc909"),
         "simplex": ("Delta_n", "1/n!"),
-        "formula": ("Ch_D^n", "[D,a_1]", "e^{-t_0D^2}"),
+        "formula": ("operatorname{Ch}_D^n", "[D,a_1]", "e^{-t_0D^2}"),
         "theta": ("theta-summable",),
         "cochain": ("cochain", "entire cyclic cohomology"),
-        "finite_scope": ("finite-dimensional", "automatic"),
+        "finite_scope": ("Finite-dimensional", "automatic"),
     }, {
         "source": {
             "id": "arXiv:1003.4226v2",

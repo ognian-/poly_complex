@@ -109,7 +109,7 @@ def build2933(write=False):
 def build2934(write=False):
     panel = exterior_bar_panel()
     return receipt(2934, "Theory115-exterior-augmentation-infinite-Tor",
-        ("Infinite Tor amplitude", "Tor_n^E(B_F,B_F)", "one-dimensional in every"),
+        ("Infinite Tor amplitude", "normalized bar construction", "one generator in every bar degree"),
         {"generic_algebra": "E=B_F tensor Lambda(zeta)",
          "augmentation": "E->B_F", "bar_panel": panel,
          "theorem": "the augmentation module has polynomially unbounded Tor: one copy of B_F in every normalized bar degree"},

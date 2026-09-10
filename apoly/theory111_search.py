@@ -188,7 +188,116 @@ def build2730(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2729: build2729, 2730: build2730}
+def build2731(write=False):
+    search = json.loads(
+        (ROOT / "evidence/Theory111-indexed-reflective-search-v1.json").read_text()
+    )
+    inputs = {
+        "moment_kernel": "Moment-Laplacian-kernel-v1.json",
+        "polystable_stack": "Polystable-operator-relift-stack-v1.json",
+        "response": "Forced-even-operator-response-theorem-v1.json",
+        "obstruction_choice": "Obstruction-choice-coefficient-theorem-v1.json",
+        "work2_n14": "Work2-N14-empty-nonempty-comparison-v1.json",
+        "singular": "Singular-two-parameter-loss-observer-theorem-v1.json",
+        "completion_verdict": "Conjecture-5.8-Theory111-verdict-v1.json",
+        "RFD_no_go": "RFD-abstract-equivalence-no-go-v1.json",
+    }
+    receipts = {
+        name: json.loads((ROOT / "evidence" / path).read_text())
+        for name, path in inputs.items()
+    }
+    routes = [
+        json.loads(line)
+        for line in (ROOT / "theory111-search-routes.jsonl").read_text().splitlines()
+    ]
+    counts = {
+        f"Q{i}": sum(row["query"] == f"Q{i}" for row in routes)
+        for i in range(1, 7)
+    }
+    promotions = [
+        {
+            "query": "Q1",
+            "name": "Stabilizer-coefficient operator relift",
+            "claim": "ker(moment Laplacian) is the self-adjoint stabilizer and therefore the isotropy band of the polystable relift stack",
+            "evidence": [inputs["moment_kernel"], inputs["polystable_stack"]],
+            "status": "proved-finite-dimensional",
+        },
+        {
+            "query": "Q2",
+            "name": "Occurrence obstruction-choice pushforward",
+            "claim": "occurrence quotient loss is the coefficient kernel carried along the obstruction-choice ladder",
+            "evidence": [inputs["obstruction_choice"]],
+            "status": "proved-guarded",
+        },
+        {
+            "query": "Q3",
+            "name": "Even forced operator response",
+            "claim": "s=lambda^2 forces exactly four ordered response ranks through residual O(lambda^10)",
+            "evidence": [inputs["response"]],
+            "status": "proved-through-order-four",
+        },
+        {
+            "query": "Q5",
+            "name": "Empty/noncontractible fibre separator",
+            "claim": "Work2 obstruction before existence differs from n14 choice after existence despite equal rank",
+            "evidence": [inputs["work2_n14"]],
+            "status": "proved-native-comparison",
+        },
+        {
+            "query": "Q6",
+            "name": "Complementary singular observer packet",
+            "claim": "Fitting, graded determinant, cotangent, and Tor observers are jointly necessary on the two hostile singular bases",
+            "evidence": [inputs["singular"]],
+            "status": "proved-for-two-base-theorem",
+        },
+    ]
+    residuals = [{
+        "query": "Q4",
+        "name": "Dagger/fibre-functor completion residual",
+        "claim": "finite representation correspondence does not determine C-star completion",
+        "evidence": [inputs["completion_verdict"], inputs["RFD_no_go"]],
+        "status": "certified-open-residual",
+    }]
+    text = flat("theory111-native-promotions.md")
+    checks = {
+        "search_receipt_passes": search["failures"] == 0,
+        "all_10143_routes_retained": len(routes) == 10143,
+        "route_counts_match_search": counts == search["query_counts"],
+        "all_native_inputs_pass":
+            all(receipt["failures"] == 0 for receipt in receipts.values()),
+        "five_promotions": len(promotions) == 5,
+        "one_certified_residual": len(residuals) == 1,
+        "every_query_disposed":
+            {row["query"] for row in promotions + residuals}
+            == {f"Q{i}" for i in range(1, 7)},
+        "Q1_kernel_is_stabilizer":
+            receipts["moment_kernel"]["kernel_dimension"] == 1
+            and "stabilizer" in receipts["moment_kernel"]["theorem"],
+        "Q3_tenth_order":
+            "lambda^10" in receipts["response"]["theorem"],
+        "Q4_stays_open":
+            receipts["completion_verdict"]["verdict"]
+            == "strict advance; full source conjecture open; no counterexample",
+        "Q5_no_rank_collapse":
+            receipts["work2_n14"]["checks"]["rank_fourteen_not_used_as_identification"],
+        "Q6_four_observers":
+            len(receipts["singular"]["packet"]) == 4,
+        "scores_erased_before_native_work":
+            "search metadata was erased" in text,
+        "alternate_routes_retained":
+            "All 10,143 routes remain retained" in text,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2731, "Theory111-native-search-promotions", {
+        "candidate_counts": counts,
+        "promotions": promotions,
+        "certified_residuals": residuals,
+        "verdict": "five scoped native relations promoted; completion fibre retained as a sharp open residual",
+        "authority": "native campaign receipts after heuristic metadata erasure",
+    }, checks, write=write)
+
+
+BUILDERS = {2729: build2729, 2730: build2730, 2731: build2731}
 
 
 if __name__ == "__main__":

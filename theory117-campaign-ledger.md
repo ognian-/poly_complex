@@ -1,6 +1,6 @@
 # Theory 117 campaign ledger
 
-Status: native synthesis complete; closure pending.
+Status: closure prepared; final capstone pending.
 Date: 2026-09-11.
 
 | Work | status | lane |
@@ -15,9 +15,9 @@ Date: 2026-09-11.
 | 3064 | complete | cross-lineage consequences |
 | 3065 | complete | roadmap and successor frontier |
 | 3066 | complete | theorem synthesis |
-| 3067 | pending | source and scout-use audit |
-| 3068 | pending | independent campaign review |
-| 3069 | pending | closure ledger and final-delta preparation |
+| 3067 | complete | source and scout-use audit |
+| 3068 | complete | independent campaign review |
+| 3069 | complete | closure ledger and final-delta preparation |
 | 3070 | pending | independent capstone and recursive closure |
 
 > **Freeze evidence, not ontology.**

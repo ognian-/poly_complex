@@ -15,4 +15,19 @@ The search will retain all well-typed bounded routes for H1--H20. It may make
 a composite visible; only later native adjudication may compress a composite
 into a canonical grammar rule.
 
+## Answer-blind route enumeration
+
+The frozen deck is joined to stripped signatures reconstructed from the
+1,765-production Theory 115 grammar. Bounded breadth-first enumeration runs
+from every heldout's declared input sorts. Unary paths and compatible
+multi-input joins are retained in canonical order. A disposable in-memory
+SQLite table reproduces the JSONL rows and per-question counts; no database
+file becomes evidence.
+
+All output rows have authority `heuristic-only`. They contain route names,
+types, depth, and visibility metadata, but no evidence paths, native
+dispositions, theorem claims, or promoted rules. In particular, seeing a
+route through a coefficient object or complete-intersection envelope is a
+request for native adjudication, not a proof.
+
 > **Freeze evidence, not ontology.**

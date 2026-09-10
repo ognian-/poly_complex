@@ -168,7 +168,7 @@ def build2937(write=False):
 
 def build2938(write=False):
     return receipt(2938, "Theory115-relative-index-length-two",
-        ("Relative index theorem", "R/(t^2)", "G-theory boundary"),
+        ("Relative index theorem", "R/(t^2)", "G-theory localization sequence"),
         {"Sato_simplex": "t^2 R zeta -> R zeta -> T_Z(O_U*zeta)",
          "categorical_index": "R zeta/(t^2 R zeta)=R/(t^2)",
          "K0_devissage": "[R/(t^2)]=2*[Q]",

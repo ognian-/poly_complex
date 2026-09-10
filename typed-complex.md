@@ -7666,3 +7666,41 @@ The 1,611-production grammar and global atlas are recursive content-addressed
 deltas: no new monolithic snapshot and no storage-derived authority. See
 [Theory 110](theory-110.md) and the
 [atlas delta](theory110-global-relation-atlas.md).
+
+## Theory 111 -- operator flow and the obstruction--choice ladder
+
+Works 2671--2734 close arbitrary coupled finite-dimensional Kähler shortcut
+flow. The moment Laplacian is a sum of squares whose kernel is exactly the
+self-adjoint stabilizer. Stable normalization gives a unique analytic
+positive flow; polystable modules retain that kernel as the isotropy
+coefficient of a relift stack. This makes linearized degeneracy and stacky
+choice two views connected by a proved adapter.
+
+The completion boundary is now equally precise. Finite semisimple
+representation categories correspond, but a non-scalar positive gauge is not
+a unitary natural identification of concrete Hilbert fibre functors. Global
+Conjecture 5.8 therefore remains open at an all-Hilbert dagger-compatible
+equivalence or common full linking completion, not at finite operator
+existence.
+
+Relative dimension acquires a second operational use. Work2 graph cycles
+become degree-two filler obstructions after the attachment rank skip, whereas
+the n=14 topology begins after existence with a noncontractible choice fibre.
+The resulting ladder is
+
+\[
+\text{obstruction}\to\text{existence}\to\text{choice}
+\to\text{equivariant descent}\to\text{completion}.
+\]
+
+Object-per-dimension also reaches forced rank four: ordered EML word jets,
+ETP occurrence sums, and the factor \(s=\lambda^2\) generate exactly the
+fourth operator response needed for residual \(O(\lambda^{10})\). On singular
+bases, Fitting, determinant, cotangent, and Tor become a complementary loss
+packet rather than competing scalar invariants.
+
+Reflection retained 10,143 candidates and promoted five relations only after
+native reconstruction; the completion route remained a certified residual.
+See [Theory 111](theory-111.md), the
+[roadmap map](theory111-roadmap-integration.md), and the
+[successor frontier](theory111-successor-frontier.md).

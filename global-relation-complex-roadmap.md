@@ -2627,3 +2627,47 @@ with SQLite only a disposable query view. The next roadmap priorities are:
    never as theorem evidence.
 
 See the [Theory 110 integration map](theory110-roadmap-integration.md).
+
+## Theory 111 -- finite operator flow closes and exposes the completion fibre
+
+Theory 111 resolves the previous operator-flow target in finite dimensions.
+For every presentation of the same weighted algebra, harmonic existence is
+the same intrinsic polystability condition. On stable modules the normalized
+positive gauge is unique and analytic along redundant-word homotopies; on
+polystable modules, the moment-Laplacian kernel is the stabilizer band of the
+relift stack. This is a genuine new bridge between analytic response and
+stacky coefficients.
+
+The finite representation correspondence does not automatically cross the
+completion boundary. The exact noncommuting gauge is nonunitary, and
+residual finite-dimensionality plus abstract representation equivalence is
+insufficient. The roadmap's first Kähler seam is therefore narrowed to a
+concrete all-Hilbert dagger/fibre-functor equivalence, a common full linking
+completion, or a separating completion invariant.
+
+The campaign also installs a reusable relative ladder:
+
+\[
+\text{relative class}\to\text{filler existence}\to\text{choice torsor}
+\to\text{equivariant stack}.
+\]
+
+Work2 realizes the nonzero-obstruction/empty-fibre side; the n=14 attachment
+realizes the vanishing-obstruction/noncontractible-choice side. Occurrence
+quotients transport these coefficient objects with explicit loss ranks. This
+strengthens fold, ETP, Work2, topology, and object-per-relative-dimension
+without identifying their carriers.
+
+Forced response now reaches rank four with exact noncommuting coefficients,
+and two hostile singular bases prove that Fitting, determinant, cotangent,
+and Tor information is irreducibly complementary. EML supplies local word
+jets, ETP supplies addressed sums, and factorization supplies the even
+parameter constraint.
+
+The recursive grammar has 1,628 productions. The final atlas retains 62,486
+routes, including 10,143 new search candidates, five native promotions, and
+the failed completion routes. The successor priority is the
+[concrete Hilbert/linking frontier](theory111-successor-frontier.md), with
+gap-stratified Banach flow, response convergence, higher n=14 Postnikov data,
+source-native Work2 coherence, and changing-amplitude singular families as
+orthogonal probes.

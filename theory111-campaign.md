@@ -1,6 +1,6 @@
 # Theory 111 Campaign -- Operator Flow and the Completion Fibre
 
-Status: active discovery charter. Date: 2026-09-10. Works 2671--2734
+Status: completed discovery campaign. Date: 2026-09-10. Works 2671--2734
 (64 sequential Works).
 
 ## Governing question

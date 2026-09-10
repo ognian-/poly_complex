@@ -1,6 +1,6 @@
 # Theory 110 campaign ledger
 
-Status: through Work 2669; capstone pending. Date: 2026-09-10.
+Status: complete. Date: 2026-09-10.
 
 | Work | status | lane |
 |---:|---|---|
@@ -75,6 +75,6 @@ Status: through Work 2669; capstone pending. Date: 2026-09-10.
 | 2667 | complete | atlas delta |
 | 2668 | complete | roadmap integration |
 | 2669 | complete | synthesis |
-| 2670 | pending | independent capstone |
+| 2670 | complete | independent capstone |
 
 > **Freeze evidence, not ontology.**

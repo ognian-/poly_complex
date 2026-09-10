@@ -27,8 +27,8 @@ the conjecture.
 
 ## Scale
 
-The promoted grammar has 1,611 productions. The recursive atlas has 2,372
-nodes, 3,541 edges, 3,341 higher cells, 52,275 retained routes, and 1,610
+The promoted grammar has 1,611 productions. The final recursive atlas has 2,376
+nodes, 3,545 edges, 3,342 higher cells, 52,279 retained routes, and 1,610
 residual signatures. Storage and search remain servants of native reasoning.
 
 > **Freeze evidence, not ontology.**

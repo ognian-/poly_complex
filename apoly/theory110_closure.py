@@ -168,7 +168,8 @@ def build2667(write=False):
 
 def build2668(write=False):
     typed=" ".join((ROOT/"typed-complex.md").read_text().split());road=" ".join((ROOT/"global-relation-complex-roadmap.md").read_text().split());doc=" ".join((ROOT/"theory110-roadmap-integration.md").read_text().split())
-    atlas=reconstruct("atlas-deltas/theory110/atlas/manifest.json")
+    final_manifest=ROOT/"atlas-deltas/theory110/final/manifest.json"
+    atlas=reconstruct(final_manifest if final_manifest.exists() else "atlas-deltas/theory110/atlas/manifest.json")
     checks={
         "typed_complex_has_Theory110":"## Theory 110" in typed,
         "roadmap_has_Theory110":"## Theory 110" in road,
@@ -198,7 +199,7 @@ def build2669(write=False):
         "synthesis_has_all_four_lanes":all(x in synthesis for x in ("storage","Graded","Relift","Kähler")),
         "successor_starts_operator_flow":"operator-valued shortcut flow" in frontier,
         "ledger_has_all_72_rows":all(f"| {w} |" in ledger for w in range(2599,2671)),
-        "capstone_is_still_pending":"| 2670 | pending" in ledger,
+        "capstone_row_is_retained":"| 2670 |" in ledger and ("| 2670 | pending" in ledger or "| 2670 | complete" in ledger),
         "migration_preserves_history":"No historical snapshot is deleted" in migration,
         "SQLite_remains_derived":"SQLite remains derived" in migration,
         "atlas_counts_exact":atlas["global_counts"]=={"nodes":2372,"edges":3541,"higher_cells":3341,"proof_routes":52275,"residual_signatures":1610},

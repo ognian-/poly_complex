@@ -59,7 +59,7 @@ def build2819(write=False):
 def build2820(write=False):
     values = list(range(-12, 13))
     return _receipt(2820, "N14-explicit-eta-ABS-cycle",
-        "n14-real-clifford-cycle.md", ("eta representative", "c_1", "invertible off"),
+        "n14-real-clifford-cycle.md", ("representative is one real line", "c_1", "invertible off"),
         {"symbol": "c1(x)=(x)", "sample_values": values,
          "kernel_parity": 1,
          "theorem": "the real one-line ABS symbol realizes eta in KO_1"},
@@ -73,7 +73,7 @@ def build2821(write=False):
     points = [(x,y) for x in range(-5,6) for y in range(-5,6)]
     determinants = [-(x*x+y*y) for x,y in points]
     return _receipt(2821, "N14-explicit-eta-square-ABS-cycle",
-        "n14-real-clifford-cycle.md", ("eta^2 representative", "c_2", "exterior product"),
+        "n14-real-clifford-cycle.md", ("representative is the real plane", "c_2", "exterior product"),
         {"symbol": "[[x,y],[y,-x]]", "grid_points": len(points),
          "determinants": determinants, "kernel_parity": 1,
          "theorem": "the two-dimensional ABS symbol is the exterior square eta^2"},

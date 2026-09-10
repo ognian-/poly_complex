@@ -26,7 +26,7 @@ Status: active. Date: 2026-09-10.
 | 2818 | complete | Conjecture 5.8 scoped verdict |
 | 2819 | complete | ABS quotient model |
 | 2820 | complete | explicit eta cycle |
-| 2821 | planned | explicit eta-squared cycle |
+| 2821 | complete | explicit eta-squared cycle |
 | 2822 | planned | three-coordinate real receiver |
 | 2823 | planned | labelled C14 cycle |
 | 2824 | planned | equivariant descent |

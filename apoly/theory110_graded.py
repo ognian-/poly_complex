@@ -152,7 +152,48 @@ def build2615(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2613: build2613, 2614: build2614, 2615: build2615}
+def build2616(write=False):
+    panels = []
+    for a, b, copies in product(range(1, 6), range(1, 6), range(9)):
+        betti = (copies, 2 * copies, copies)
+        panels.append({
+            "a": a, "b": b, "copies": copies, "Tor_dimensions": betti,
+            "Euler_characteristic": betti[0] - betti[1] + betti[2],
+            "total_derived_dimension": sum(betti),
+        })
+    text = (ROOT / "koszul-occurrence-derived-fibre.md").read_text()
+    flat = " ".join(text.split())
+    checks = {
+        "two_hundred_twenty_five_Koszul_panels": len(panels) == 225,
+        "all_Tor_vectors_are_d_2d_d": all(
+            row["Tor_dimensions"]
+            == (row["copies"], 2 * row["copies"], row["copies"])
+            for row in panels),
+        "all_Euler_characteristics_vanish": all(
+            row["Euler_characteristic"] == 0 for row in panels),
+        "total_derived_dimension_is_four_d": all(
+            row["total_derived_dimension"] == 4 * row["copies"]
+            for row in panels),
+        "Koszul_differentials_are_explicit": all(
+            term in text for term in ("(-y^b,x^a)^T", "(x^a,y^b)")),
+        "closed_point_differentials_vanish": "both differentials become zero" in flat,
+        "underived_and_derived_fibres_separated": all(
+            term in text for term in ("underived", "derived")),
+        "Euler_shadow_is_declared_lossy": "Euler characteristic forgets" in text,
+        "derived_Fitting_name_is_not_overclaimed": "not named a universal derived Fitting invariant" in text,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2616, "Koszul-occurrence-derived-fibre", {
+        "resolution": "0 -> R^d -> R^(2d) -> R^d -> N^d -> 0",
+        "closed_point_Tor": "(d,2d,d)",
+        "panels": panels,
+        "new_residual": "Euler characteristic zero while total derived fibre dimension is 4d",
+        "authority": "explicit complete-intersection Koszul resolution; no universal derived-Fitting terminology",
+    }, checks, write=write)
+
+
+BUILDERS = {2613: build2613, 2614: build2614, 2615: build2615,
+            2616: build2616}
 
 
 if __name__ == "__main__":

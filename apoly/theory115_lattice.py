@@ -87,7 +87,7 @@ def build2917(write=False):
 def build2918(write=False):
     rows = [lattice_row(m) for m in range(1, 6)]
     return receipt(2918, "Theory115-finite-module-formal-gluing",
-        ("finite-module fracture", "completion retains", "punctured term is zero"),
+        ("finite-module fracture", "Completion retains", "zero generic term"),
         {"free_module_corners": ["R", "F", "Rhat", "Fhat"],
          "torsion_rows": rows,
          "theorem": "R/(t^m) is reconstructed from 0 over F, Rhat/(t^m) over Rhat, and 0 over Fhat"},

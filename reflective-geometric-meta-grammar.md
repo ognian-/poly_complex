@@ -302,3 +302,24 @@ general bridge families, while retaining one transfer symmetry as bounded
 evidence. Monoid-character gap weighting and the cyclic annihilator law are
 new grammar productions justified outside the search. The updated operational
 router is [exact-ranked-reflection-atlas.md](exact-ranked-reflection-atlas.md).
+
+## Residual-relift and second-jet extension
+
+Work 2596 appends 79 productions to the exact 1,518-production Theory 108
+grammar. Sixty-one rules are provenance-preserving campaign receipts. The
+remaining eighteen are reusable, typed operations for graded occurrence loss,
+splitting torsors, guarded symmetric and attachment relifts, nonlinear
+second-jet response, cycle matching and absolute homotopy, native Work2
+obstruction, completed solid/perfectoid measures, balanced Kähler redundancy,
+and the occurrence-relift second-jet decomposition.
+
+The extension deliberately assigns three different kinds of authority:
+
+1. native proofs license scoped mathematical productions;
+2. sourced transfers remain scoped to their declared receivers; and
+3. visibility and exhaustive search only generate review requests.
+
+In particular, the Work2 MateUX boundary and full Kähler Conjecture 5.8 enter
+as open obstruction coordinates, not theorems. This makes the grammar more
+capable of proposing cross-lineage routes while preserving the principle that
+only independent mathematical checking promotes a route.

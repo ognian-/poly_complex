@@ -63,7 +63,7 @@ def build2930(write=False):
 def build2931(write=False):
     corners = ["R", "F", "Rhat", "Fhat"]
     return receipt(2931, "Theory115-augmentation-morphism-of-fractures",
-        ("augmentation morphism", "commutes with all four", "natural transformation"),
+        ("augmentation morphism", "commutes with all four", "compatible"),
         {"ring_maps": {corner: f"K3_{corner}->B_{corner}" for corner in corners},
          "category_maps": {corner: f"Perf(K3_{corner})->Perf(B_{corner})" for corner in corners},
          "theorem": "extension of scalars along K3->B defines a natural morphism between the two formal-gluing pullback diagrams"},

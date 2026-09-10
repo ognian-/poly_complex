@@ -42,7 +42,7 @@ Status: active. Date: 2026-09-10.
 | 2770 | complete | superconnection transgression |
 | 2771 | complete | factorization, ETP, EML adapters |
 | 2772 | complete | Dirac--cyclic theorem |
-| 2773 | planned | infinite circle/Fourier design |
+| 2773 | complete | infinite circle/Fourier design |
 | 2774 | planned | domain and compact resolvent |
 | 2775 | planned | bounded commutators |
 | 2776 | planned | summability and heat trace |

@@ -1,6 +1,6 @@
 # Theory 113 campaign ledger
 
-Status: active. Date: 2026-09-10.
+Status: complete. Date: 2026-09-10.
 
 | Work | status | lane |
 |---:|---|---|
@@ -67,6 +67,6 @@ Status: active. Date: 2026-09-10.
 | 2859 | complete | Lean formal core |
 | 2860 | complete | independent reconstruction |
 | 2861 | complete | recursive atlas and synthesis |
-| 2862 | planned | independent capstone |
+| 2862 | complete | independent capstone |
 
 > **Freeze evidence, not ontology.**

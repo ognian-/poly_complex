@@ -1,6 +1,6 @@
 # Theory 113 Campaign -- Jointly Faithful Spectral Receivers
 
-Status: active discovery campaign. Date: 2026-09-10. Works 2799--2862
+Status: complete discovery campaign. Date: 2026-09-10. Works 2799--2862
 (64 sequential Works).
 
 ## Governing question

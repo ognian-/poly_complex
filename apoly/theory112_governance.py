@@ -61,7 +61,25 @@ def build2736(write=False):
     }, write)
 
 
-BUILDERS = {2735: build2735, 2736: build2736}
+def build2737(write=False):
+    return _receipt(2737, "Theory112-reconstruction-axiom-ladder",
+                    "theory112-reconstruction-axiom-ladder.md", {
+        "base_triple": ("faithful star representation", "compact resolvent", "bounded commutators"),
+        "five_source_conditions": ("Dimension", "Order one", "Regularity", "Orientability", "Finiteness and absolute continuity"),
+        "projective_module": ("H_infinity", "finite projective"),
+        "real_even_separate": ("Real structure", "Even grading", "independent optional enrichments"),
+        "finite_not_reconstructible": ("finite carrier", "does not ascend"),
+        "failed_gate_residual": ("first failed gate", "residual signature"),
+    }, {
+        "base_gates": ["represented dense star algebra", "self-adjoint D", "compact resolvent", "bounded commutators"],
+        "reconstruction_gates": ["dimension", "order-one", "regularity", "orientability", "finiteness", "absolute-continuity"],
+        "optional_enrichments": ["grading", "real structure", "duality"],
+        "promotion_rule": "every implication is one-way unless separately proved",
+        "authority": "typed restatement of pinned source hypotheses",
+    }, write)
+
+
+BUILDERS = {2735: build2735, 2736: build2736, 2737: build2737}
 
 
 if __name__ == "__main__":

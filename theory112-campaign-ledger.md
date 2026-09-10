@@ -38,7 +38,7 @@ Status: active. Date: 2026-09-10.
 | 2766 | complete | two-point JLO computation |
 | 2767 | complete | graph Chern pairing |
 | 2768 | complete | HKR/de Rham bridge |
-| 2769 | planned | orientation-cycle gate |
+| 2769 | complete | orientation-cycle gate |
 | 2770 | planned | superconnection transgression |
 | 2771 | planned | factorization, ETP, EML adapters |
 | 2772 | planned | Dirac--cyclic theorem |

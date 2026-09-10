@@ -1,0 +1,72 @@
+# Theory 112 campaign ledger
+
+Status: active. Date: 2026-09-10.
+
+| Work | status | lane |
+|---:|---|---|
+| 2735 | complete | charter |
+| 2736 | planned | Connes source contract |
+| 2737 | planned | reconstruction axiom ladder |
+| 2738 | planned | variance and terminology firewall |
+| 2739 | planned | prospective heldouts |
+| 2740 | planned | candidate spectral carriers |
+| 2741 | planned | operator and metric conventions |
+| 2742 | planned | storage and search contract |
+| 2743 | planned | weighted two-point triple |
+| 2744 | planned | finite graph spectral datum |
+| 2745 | planned | graph distance theorem |
+| 2746 | planned | disconnected distance control |
+| 2747 | planned | naive cellular action obstruction |
+| 2748 | planned | doubled incidence Dirac |
+| 2749 | planned | orbital spectral compression |
+| 2750 | planned | fold and Schur compression |
+| 2751 | planned | finite spectral residual packet |
+| 2752 | planned | finite spectral-complex theorem |
+| 2753 | planned | spectral-linking source contract |
+| 2754 | planned | dense star presentation span |
+| 2755 | planned | finite linking algebra |
+| 2756 | planned | imprimitivity and fullness |
+| 2757 | planned | connection and unbounded sum |
+| 2758 | planned | bounded-commutator transport |
+| 2759 | planned | metric transport under unitary equivalence |
+| 2760 | planned | Morita versus metric separator |
+| 2761 | planned | identity dagger residual in spectral rank |
+| 2762 | planned | spectral-linking theorem and completion verdict |
+| 2763 | planned | chain/cochain variance adapter |
+| 2764 | planned | finite JLO definition |
+| 2765 | planned | entire cyclic closure |
+| 2766 | planned | two-point JLO computation |
+| 2767 | planned | graph Chern pairing |
+| 2768 | planned | HKR/de Rham bridge |
+| 2769 | planned | orientation-cycle gate |
+| 2770 | planned | superconnection transgression |
+| 2771 | planned | factorization, ETP, EML adapters |
+| 2772 | planned | Dirac--cyclic theorem |
+| 2773 | planned | infinite circle/Fourier design |
+| 2774 | planned | domain and compact resolvent |
+| 2775 | planned | bounded commutators |
+| 2776 | planned | summability and heat trace |
+| 2777 | planned | gap-stratified perturbation |
+| 2778 | planned | resolvent-response convergence |
+| 2779 | planned | finite truncation control |
+| 2780 | planned | infinite JLO transgression |
+| 2781 | planned | infinite analytic theorem |
+| 2782 | planned | next n=14 Postnikov row |
+| 2783 | planned | attachment K-homology observer |
+| 2784 | planned | source-native MateUX triangle |
+| 2785 | planned | spectral pseudonaturality residual |
+| 2786 | planned | changing-amplitude non-lci family |
+| 2787 | planned | singular spectral regularity gate |
+| 2788 | planned | spectral/singular observer comparison |
+| 2789 | planned | topological-singular receiver theorem |
+| 2790 | planned | Conjecture 5.8 combined verdict |
+| 2791 | planned | reflective search freeze |
+| 2792 | planned | spectral grammar delta |
+| 2793 | planned | recursive candidate search |
+| 2794 | planned | native promotion dispositions |
+| 2795 | planned | Lean formal core |
+| 2796 | planned | independent reconstruction |
+| 2797 | planned | grammar, atlas, roadmap, and synthesis |
+| 2798 | planned | independent capstone |
+
+> **Freeze evidence, not ontology.**

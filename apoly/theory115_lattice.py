@@ -199,7 +199,7 @@ def build2924(write=False):
 
 def build2925(write=False):
     return receipt(2925, "Theory115-cyclic-quotient-attachment-separator",
-        ("attachment separator", "abstractly isomorphic", "not a canonical identity"),
+        ("attachments differ", "abstractly isomorphic", "not a canonical identity"),
         {"lattice_quotient": "R/(t^2){zeta mod s2}",
          "homology_torsion": "R/(t^2){[s1]}",
          "chosen_module_isomorphism": "zeta mod t^2*zeta maps to [s1]",

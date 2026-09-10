@@ -176,10 +176,29 @@ def build2741(write=False):
     }, write)
 
 
+def build2742(write=False):
+    parent = ROOT / "atlas-deltas/theory111/final/manifest.json"
+    return _receipt(2742, "Theory112-storage-search-contract",
+                    "theory112-storage-search-contract.md", {
+        "parent_named": ("atlas-deltas/theory111/final/manifest.json",),
+        "canonical_delta": ("immutable JSONL", "recursive manifest"),
+        "SQLite_derived": ("SQLite", "disposable"),
+        "search_nonproof": ("scores are erased", "native receiver"),
+        "source_boundary": ("source versions and hashes",),
+        "homonym_control": ("Horn", "cannot promote"),
+    }, {
+        "parent_exists": parent.exists(),
+        "parent_path": str(parent.relative_to(ROOT)),
+        "canonical": "recursive content-addressed JSONL delta",
+        "derived": "disposable SQLite query index",
+        "authority": "prospective storage and search contract",
+    }, write)
+
+
 BUILDERS = {
     2735: build2735, 2736: build2736, 2737: build2737,
     2738: build2738, 2739: build2739, 2740: build2740,
-    2741: build2741,
+    2741: build2741, 2742: build2742,
 }
 
 

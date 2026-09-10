@@ -11,7 +11,7 @@ Status: active. Date: 2026-09-10.
 | 2739 | complete | prospective heldouts |
 | 2740 | complete | candidate spectral carriers |
 | 2741 | complete | operator and metric conventions |
-| 2742 | planned | storage and search contract |
+| 2742 | complete | storage and search contract |
 | 2743 | planned | weighted two-point triple |
 | 2744 | planned | finite graph spectral datum |
 | 2745 | planned | graph distance theorem |

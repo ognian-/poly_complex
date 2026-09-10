@@ -123,7 +123,7 @@ def build2934(write=False):
 
 def build2935(write=False):
     return receipt(2935, "Theory115-singularity-quotient-variance-obstruction",
-        ("Two-direction quotient obstruction", "restriction fails", "extension fails"),
+        ("Two-direction quotient obstruction", "Restriction sends", "Extension sends"),
         {"restriction_problem": "Perf(B_F) unit restricts to nonperfect E-module B_F",
          "extension_problem": "coherent E-module B_F tensors to an unbounded Tor object",
          "theorem": "neither naive augmentation direction descends to the classical bounded-coherent modulo perfect singularity quotient"},

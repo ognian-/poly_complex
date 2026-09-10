@@ -31,7 +31,7 @@ Status: active. Date: 2026-09-10.
 | 2759 | complete | metric transport under unitary equivalence |
 | 2760 | complete | Morita versus metric separator |
 | 2761 | complete | identity dagger residual in spectral rank |
-| 2762 | planned | spectral-linking theorem and completion verdict |
+| 2762 | complete | spectral-linking theorem and completion verdict |
 | 2763 | planned | chain/cochain variance adapter |
 | 2764 | planned | finite JLO definition |
 | 2765 | planned | entire cyclic closure |

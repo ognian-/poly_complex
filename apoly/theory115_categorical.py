@@ -137,7 +137,7 @@ def build2935(write=False):
 
 def build2936(write=False):
     return receipt(2936, "Theory115-mapping-defect-versus-kernel",
-        ("Mapping defect, not a kernel", "base change before homology", "forgets t^2"),
+        ("mapping defect, not a kernel", "base change before homology", "needed to retain valuation two"),
         {"functor_kernel": 0,
          "generic_unit_mapping_fibre": "(zeta)=B_F*zeta",
          "marked_derived_base_change_negative_rank": 3,

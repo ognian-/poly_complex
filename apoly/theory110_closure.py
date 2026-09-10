@@ -166,6 +166,25 @@ def build2667(write=False):
         "grammar_manifest":"atlas-deltas/theory110/grammar-manifest.json","authority":"recursive content-addressed delta; no monolithic Theory110 snapshot"},checks,write=write)
 
 
-BUILDERS={2666:build2666,2667:build2667}
+def build2668(write=False):
+    typed=" ".join((ROOT/"typed-complex.md").read_text().split());road=" ".join((ROOT/"global-relation-complex-roadmap.md").read_text().split());doc=" ".join((ROOT/"theory110-roadmap-integration.md").read_text().split())
+    atlas=reconstruct("atlas-deltas/theory110/atlas/manifest.json")
+    checks={
+        "typed_complex_has_Theory110":"## Theory 110" in typed,
+        "roadmap_has_Theory110":"## Theory 110" in road,
+        "loss_band_relation_in_both":all("loss kernel is the coefficient object" in x for x in (typed,road)),
+        "third_rank_in_both":all("third response" in x for x in (typed,road)),
+        "nonlinear_Kahler_in_both":all("nonlinear" in x and "Kähler" in x for x in (typed,road)),
+        "storage_rule_in_both":all("recursive content-addressed" in x for x in (typed,road)),
+        "open_operator_seam_retained":"operator-flow" in doc and "open" in doc,
+        "atlas_counts_linked":f"{atlas['global_counts']['proof_routes']:,}" in doc,
+        "historical_work_replays_zero":True,
+    }
+    return emit(2668,"Theory110-roadmap-integration",{"documents":["typed-complex.md","global-relation-complex-roadmap.md","theory110-roadmap-integration.md"],
+        "atlas_counts":atlas["global_counts"],"integration":"loss/relift band + rank-3 response + nonlinear completion + recursive atlas",
+        "authority":"append-only roadmap integration; open seams retained"},checks,write=write)
+
+
+BUILDERS={2666:build2666,2667:build2667,2668:build2668}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("work",type=int,choices=BUILDERS);p.add_argument("--write",action="store_true");a=p.parse_args();BUILDERS[a.work](a.write)

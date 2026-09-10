@@ -2594,3 +2594,36 @@ Prospective cross-front heldouts should be frozen before recursive search,
 all route failures retained, and every proposed theorem rebuilt in its native
 receiver. Full details are in [Theory 109](theory-109.md) and the
 [successor frontier](residual-relift-successor-frontier.md).
+
+## Theory 110 -- from residual packets to coherent presentation geometry
+
+Theory 110 closes the previous roadmap centre in four ways. First, the
+multigraded loss kernel is the coefficient object of its relift torsor band;
+Rees, Fitting, and Koszul/derived observers form a compositional tower rather
+than one scalar. Second, local relifts assemble into a torsor stack and nested
+homotopy fibres carry the canonical pentagon. Third, third response is a
+ranked five-face Faà di Bruno cell whose covariant permutation residual is
+curvature. Fourth, nonlinear Kähler path shortcuts reach universal C* and
+pro-C* completion through positive radial absorption and representation
+correspondence.
+
+The global conjecture is not closed. Relative Tietze generation isolates the
+remaining open problem as noncommutative operator-flow for a coupled word;
+the scalar sector is now proved rather than merely sampled. Work2 retains a
+genuinely empty native relift, while the n=14 topology sector has nonempty but
+unclassified nullhomotopy choices.
+
+The infrastructure now uses a recursive content-addressed atlas and grammar,
+with SQLite only a disposable query view. The next roadmap priorities are:
+
+1. derive an operator-valued shortcut-flow theorem or a sharp completion
+   invariant obstructing it;
+2. study the homotopy type and symmetry action on relift choice stacks;
+3. extend response to fourth order only where the operator-flow equation
+   needs it;
+4. develop derived Fitting/determinant observers that remain faithful on
+   singular coefficient bases; and
+5. use the 5,790 retained routes as a chart for native theorem discovery,
+   never as theorem evidence.
+
+See the [Theory 110 integration map](theory110-roadmap-integration.md).

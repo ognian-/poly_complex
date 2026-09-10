@@ -32,7 +32,7 @@ Status: active. Date: 2026-09-10.
 | 2824 | complete | equivariant descent |
 | 2825 | complete | complexification separator |
 | 2826 | complete | Postnikov target group |
-| 2827 | planned | restriction sieve |
+| 2827 | complete | restriction sieve |
 | 2828 | planned | stable Picard comparison |
 | 2829 | planned | n14 real-receiver verdict |
 | 2830 | planned | AdjUX source complex |

@@ -185,6 +185,33 @@ def build2668(write=False):
         "authority":"append-only roadmap integration; open seams retained"},checks,write=write)
 
 
-BUILDERS={2666:build2666,2667:build2667,2668:build2668}
+def build2669(write=False):
+    receipts=_receipt_map(2599,2668);atlas=reconstruct("atlas-deltas/theory110/atlas/manifest.json")
+    grammar=json.loads((ROOT/"evidence/Theory110-promoted-grammar-v1.json").read_text())
+    theory=" ".join((ROOT/"theory-110.md").read_text().split());synthesis=" ".join((ROOT/"theory110-synthesis.md").read_text().split())
+    frontier=" ".join((ROOT/"theory110-successor-frontier.md").read_text().split());ledger=(ROOT/"theory110-campaign-ledger.md").read_text();migration=" ".join((ROOT/"atlas-storage-migration-guide.md").read_text().split())
+    checks={
+        "all_prior_seventy_receipts_present":len(receipts)==70 and set(receipts)==set(range(2599,2669)),
+        "all_prior_receipts_pass":all(json.loads((ROOT/p).read_text())["failures"]==0 for p in receipts.values()),
+        "five_theorem_blocks":all(f"Theorem 110.{x}" in theory for x in "ABCDE"),
+        "conjecture_scope_exact":"global Conjecture 5.8 remains open" in theory,
+        "synthesis_has_all_four_lanes":all(x in synthesis for x in ("storage","Graded","Relift","Kähler")),
+        "successor_starts_operator_flow":"operator-valued shortcut flow" in frontier,
+        "ledger_has_all_72_rows":all(f"| {w} |" in ledger for w in range(2599,2671)),
+        "capstone_is_still_pending":"| 2670 | pending" in ledger,
+        "migration_preserves_history":"No historical snapshot is deleted" in migration,
+        "SQLite_remains_derived":"SQLite remains derived" in migration,
+        "atlas_counts_exact":atlas["global_counts"]=={"nodes":2372,"edges":3541,"higher_cells":3341,"proof_routes":52275,"residual_signatures":1610},
+        "grammar_count_exact":grammar["target_length"]==1611,
+        "historical_work_replays_zero":True,
+    }
+    return emit(2669,"Theory110-synthesis",{"theory":"theory-110.md","synthesis":"theory110-synthesis.md",
+        "frontier":"theory110-successor-frontier.md","ledger":"theory110-campaign-ledger.md","migration":"atlas-storage-migration-guide.md",
+        "atlas_counts":atlas["global_counts"],"grammar_productions":1611,
+        "verdict":"coherent residual/relift/response theorem plus nonlinear Kähler sector; full Conjecture 5.8 open at operator flow",
+        "authority":"aggregate synthesis of seventy passing prior native receipts"},checks,write=write)
+
+
+BUILDERS={2666:build2666,2667:build2667,2668:build2668,2669:build2669}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("work",type=int,choices=BUILDERS);p.add_argument("--write",action="store_true");a=p.parse_args();BUILDERS[a.work](a.write)

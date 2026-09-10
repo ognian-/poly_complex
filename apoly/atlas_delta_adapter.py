@@ -78,9 +78,17 @@ def write_bundle(parent_path: str, target_path: str, directory: str):
 
 def reconstruct(manifest_path: str | Path):
     manifest = load(manifest_path)
-    parent = load(manifest["parent"])
-    if digest_file(ROOT / manifest["parent"]) != manifest["parent_file_sha256"]:
-        raise ValueError("parent file digest mismatch")
+    if "parent_manifest" in manifest:
+        parent_manifest = ROOT / manifest["parent_manifest"]
+        if digest_file(parent_manifest) != manifest["parent_manifest_sha256"]:
+            raise ValueError("parent manifest digest mismatch")
+        parent = reconstruct(parent_manifest)
+        if digest_value(parent) != manifest["parent_semantic_digest"]:
+            raise ValueError("parent semantic digest mismatch")
+    else:
+        parent = load(manifest["parent"])
+        if digest_file(ROOT / manifest["parent"]) != manifest["parent_file_sha256"]:
+            raise ValueError("parent file digest mismatch")
     result = dict(manifest["top_level_overlay"])
     for name in COLLECTIONS:
         meta = manifest["collections"][name]

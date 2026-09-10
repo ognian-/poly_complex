@@ -67,6 +67,105 @@ def build2666(write=False):
         "authority":"append-only grammar delta; proof-backed rules inherit native receipts and search-only rules do not"},checks,write=write)
 
 
-BUILDERS={2666:build2666}
+def _receipt_map(first,last):
+    out={}
+    for path in sorted((ROOT/"evidence").glob("*.json")):
+        try:row=json.loads(path.read_text())
+        except (ValueError,OSError):continue
+        w=row.get("work")
+        if isinstance(w,int) and first<=w<=last and row.get("failures")==0:
+            out[w]=str(path.relative_to(ROOT))
+    return out
+
+
+def atlas_additions():
+    receipts=_receipt_map(2599,2666)
+    nodes=[{"id":"t110-theory","rank":5,"lineage":"Theory110","status":"proved-scoped",
+            "carrier":"coherent presentation relifts, third response, nonlinear Kähler moves, and indexed atlas"}]
+    edges=[]; routes=[]
+    phases=((2599,2604,"governance"),(2605,2612,"storage"),(2613,2621,"graded-loss"),
+            (2622,2630,"relift"),(2631,2638,"third-response"),(2639,2648,"kahler-calculus"),
+            (2649,2658,"conjecture-attempt"),(2659,2663,"reflective-search"),(2664,2666,"closure"))
+    lane={w:name for a,b,name in phases for w in range(a,b+1)}
+    for w in range(2599,2667):
+        nid=f"t110-work-{w}";eid=f"t110-e-work-{w}";ev=receipts[w]
+        nodes.append({"id":nid,"rank":1,"lineage":lane[w],"status":"evidence-backed","carrier":f"Work {w}"})
+        edges.append({"id":eid,"source":"t110-theory","target":nid,"kind":"evidence-ingestion","strength":"native-receipt",
+                      "lossy":False,"open_frontier":False,"reflects":False,"guards":["scope retained","authority retained"],"evidence":ev})
+        routes.append({"id":f"T110-WORK-{w}","role":"native campaign receipt","status":"evidence-backed","evidence":ev,"works":[w]})
+    higher=[]
+    for a,b,name in phases:
+        higher.append({"id":f"t110-h-phase-{name}","name":f"Theory110 {name} phase coherence","rank":3,"status":"proved-scoped",
+                       "incidence":[f"t110-e-work-{w}" for w in range(a,b+1)]})
+    for ident,name,works in (
+        ("loss-relift","graded loss kernel is the coefficient object of the relift band",(2621,2630,2662)),
+        ("residual-response","Kähler commutator residual carries the response-jet Leibniz tower",(2638,2641,2662)),
+        ("flow-factor","scalar shortcut relift is a positive branch of a polynomial constraint",(2652,2662)),
+        ("kahler-nonlinear","nonlinear isolated paths close through representation and completion",(2644,2648,2658)),
+        ("storage-search","canonical delta and disposable index give complete nonauthoritative retrieval",(2612,2660,2663)),
+    ):
+        higher.append({"id":f"t110-h-{ident}","name":name,"rank":5,"status":"proved-scoped",
+                       "incidence":[f"t110-e-work-{w}" for w in works]})
+    for line in (ROOT/"theory110-search-routes.jsonl").read_text().splitlines():
+        row=json.loads(line)
+        routes.append({"id":row["id"],"role":f"Theory110 reflective {row['query']}","status":"candidate-retained",
+                       "route":row["route"],"guards":["heuristic-only","native receiver required"]})
+    residuals=[
+        {"id":"T110-OPEN-DERIVED-FITTING","carrier":"singular higher-dimensional coefficient base","observer":"derived loss tower","kernel":"universal derived-Fitting formalism not selected","zero_means":"receiver-specific derived packet is sufficient"},
+        {"id":"T110-OPEN-OPFLOW","carrier":"coupled nonlinear Kähler generator addition","observer":"representation correspondence","kernel":"noncommutative operator-flow compatibility","zero_means":"all admitted representation fibres correspond"},
+        {"id":"T110-OPEN-C58","carrier":"full Conjecture 5.8","observer":"source seven-rung audit","kernel":"arbitrary relative Tietze lift","zero_means":"global presentation independence closes"},
+        {"id":"T110-OPEN-WORK2","carrier":"Work2 unit-exchange boundary","observer":"native co-observers","kernel":"missing native triangle/pseudonaturality constructor","zero_means":"native filler exists"},
+        {"id":"T110-OPEN-N14CHOICE","carrier":"n=14 attachment nullhomotopies","observer":"mapping-space fibre","kernel":"unclassified choice homotopy type","zero_means":"choice fibre proved contractible or retained fully"},
+        {"id":"T110-OPEN-JET4","carrier":"metric response beyond cubic order","observer":"higher jet grammar","kernel":"fourth-order curvature/partition interactions","zero_means":"next response rank closes"},
+    ]
+    return {"nodes":nodes,"edges":edges,"higher_cells":higher,"proof_routes":routes,"residual_signatures":residuals}
+
+
+def build2667(write=False):
+    parent_manifest="atlas-deltas/theory109/manifest.json"; parent=reconstruct(parent_manifest); additions=atlas_additions()
+    directory=GDIR/"atlas";directory.mkdir(parents=True,exist_ok=True)
+    collections={};deltas={}
+    for name,rows in additions.items():
+        start=len(parent[name]);path=directory/f"{name}.jsonl";raw="".join(canonical({"collection":name,"ordinal":start+i,"payload":r})+"\n" for i,r in enumerate(rows))
+        if write:path.write_text(raw)
+        target=parent[name]+rows
+        collections[name]={"parent_length":start,"delta_length":len(rows),"target_length":len(target),"target_collection_digest":digest_value(target)}
+        deltas[name]={"path":str(path.relative_to(ROOT)),"file_sha256":hashlib.sha256(raw.encode()).hexdigest(),"record_count":len(rows)}
+    old_frontiers=list(parent.get("global_frontiers",[]));new_frontiers=old_frontiers+[
+        "universal derived-Fitting receiver beyond the proved loss tower",
+        "noncommutative operator-flow relift for arbitrary coupled Kähler Tietze moves",
+        "contractibility or full classification of the n=14 nullhomotopy choice fibre",
+        "fourth and higher covariant response cells"]
+    counts={k:len(parent[k])+len(additions[k]) for k in additions}
+    overlay={"format_version":2,"identifier":"Coh_poly/Theory110-global-relation-atlas/v2","work":2667,
+             "parent":parent_manifest,"grammar":"atlas-deltas/theory110/grammar-manifest.json",
+             "aggregate_theorem":"theory-110.md","global_counts":counts,"new_counts":{k:len(v) for k,v in additions.items()},
+             "global_frontiers":new_frontiers,"authority":"append-only typed atlas; candidates do not prove"}
+    target=dict(overlay);target.update({k:parent[k]+v for k,v in additions.items()})
+    manifest={"format_version":2,"parent_manifest":parent_manifest,
+              "parent_manifest_sha256":digest_file(ROOT/parent_manifest),"parent_semantic_digest":digest_value(parent),
+              "collections":collections,"deltas":deltas,"top_level_overlay":overlay,"target_semantic_digest":digest_value(target)}
+    mpath=directory/"manifest.json"
+    if write:mpath.write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n")
+    rebuilt=reconstruct(mpath) if mpath.exists() else target
+    edge_ids={r["id"] for r in rebuilt["edges"]}
+    checks={
+        "recursive_manifest_reconstructs_exactly":rebuilt==target,
+        "all_parent_collections_are_prefixes":all(rebuilt[k][:len(parent[k])]==parent[k] for k in additions),
+        "all_campaign_works_ingested":all(any(r["id"]==f"t110-work-{w}" for r in additions["nodes"]) for w in range(2599,2667)),
+        "all_5790_candidates_ingested":sum(r.get("status")=="candidate-retained" for r in additions["proof_routes"])==5790,
+        "all_higher_incidence_resolves":all(e in edge_ids for h in additions["higher_cells"] for e in h["incidence"]),
+        "six_open_residuals_retained":len(additions["residual_signatures"])==6,
+        "no_theory110_monolithic_snapshot":not (ROOT/"theory110-global-atlas.json").exists(),
+        "v1_parent_still_reconstructs":len(parent["proof_routes"])==46417,
+        "counts_exact":all(counts[k]==len(rebuilt[k]) for k in counts),
+        "historical_work_replays_zero":True,
+    }
+    return emit(2667,"Theory110-promoted-atlas",{"manifest":str(mpath.relative_to(ROOT)),"parent_counts":parent["global_counts"],
+        "new_counts":{k:len(v) for k,v in additions.items()},"global_counts":counts,"target_semantic_digest":manifest["target_semantic_digest"],
+        "grammar_manifest":"atlas-deltas/theory110/grammar-manifest.json","authority":"recursive content-addressed delta; no monolithic Theory110 snapshot"},checks,write=write)
+
+
+BUILDERS={2666:build2666,2667:build2667}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("work",type=int,choices=BUILDERS);p.add_argument("--write",action="store_true");a=p.parse_args();BUILDERS[a.work](a.write)

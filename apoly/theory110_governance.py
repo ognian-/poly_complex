@@ -78,6 +78,7 @@ def build2600(write=False):
 
 def build2601(write=False):
     text = (ROOT / "theory110-kahler-falsification-protocol.md").read_text()
+    flat = " ".join(text.split())
     checks = {
         "three_positive_routes": all(term in text for term in (
             "residual absorption", "representation correspondence",
@@ -89,7 +90,7 @@ def build2601(write=False):
         "all_seven_obligations_must_close": "all seven" in text,
         "fixed_A_theta_is_load_bearing": r"fixed \((A,\theta)\)" in text,
         "smallest_fixture_search_is_bounded": all(
-            term in text for term in ("two vertices", "two-dimensional", "degree three")),
+            term in flat for term in ("two vertices", "two-dimensional", "degree three")),
         "negative_result_is_allowed": "genuine counterexample" in text,
         "no_numerical_sample_proves_nonisomorphism": (
             "Numerical separation only proposes" in text),

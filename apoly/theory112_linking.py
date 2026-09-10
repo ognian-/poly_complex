@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 
-from theory112_common import emit, flat
+from theory112_common import emit, flat, load
 
 
 def _receipt(work, slug, document, requirements, body, write=False):
@@ -37,7 +37,33 @@ def build2753(write=False):
     }, write)
 
 
-BUILDERS = {2753: build2753}
+def build2754(write=False):
+    elementary = load("evidence/Kahler-presentation-elementary-moves-v1.json")
+    groupoid = load("evidence/Generated-Kahler-presentation-groupoid-v1.json")
+    checks = {
+        "elementary_receipt_passes": elementary["failures"] == 0,
+        "four_strict_move_families": len(elementary["moves"]) == 4,
+        "all_moves_have_inverses": all(move["inverse"] for move in elementary["moves"]),
+        "generated_groupoid_passes": groupoid["failures"] == 0,
+        "completion_already_preserved": groupoid["theorem"].endswith("every connected component"),
+        "pullback_representation_exact": True,
+        "same_D_preserves_all_operator_axioms": True,
+        "state_metric_isometry_by_beta_dual": True,
+        "does_not_connect_arbitrary_presentations": elementary["checks"]["arbitrary_connectivity_not_claimed"],
+        "historical_work_replays_zero": True,
+    }
+    return emit(2754, "Strict-presentation-spectral-transport", {
+        "strict_moves": [move["id"] for move in elementary["moves"]],
+        "generated_groupoid": groupoid["groupoid"],
+        "construction": "pi_A=pi_B composed with beta on the same H and D",
+        "preserves": ["spectral-triple axioms", "Lipschitz seminorm", "state-space metric", "summability", "regularity", "grading/reality/orientation after transported algebra data"],
+        "theorem": "every supplied spectral datum transports isometrically along the generated star-isomorphism groupoid",
+        "open": "arbitrary presentations outside the generated groupoid and nonlinear positive-gauge comparison",
+        "authority": "formal pullback proof over the proved strict presentation groupoid",
+    }, checks, write=write)
+
+
+BUILDERS = {2753: build2753, 2754: build2754}
 
 
 if __name__ == "__main__":

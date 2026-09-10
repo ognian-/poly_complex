@@ -2540,3 +2540,57 @@ The successor queue is a **residual-relift and second-jet frontier**:
 
 These are typed open boundaries, not evidence that the global theory is
 closed.  The full scoped result is [Theory 108](theory-108.md).
+
+## Theory 109 milestone -- relifts are fibres and response has order
+
+The residual-relift campaign closes all eight Theory 108 targets in their
+declared scope or replaces them with a sharper obstruction. Occurrence loss
+now has a DVR graded polynomial and a nested cocycle. Sections form affine
+choice torsors; the canonical symmetric section exists only under invertible
+block masses. Nonlinear folds carry static projector debt separately from
+their pulled-back first and second metric response.
+
+This produces the first depth-five reflective discovery with a score-free
+theorem:
+
+```text
+occurrence fold
+  -> graded loss
+  -> guarded equivariant relift
+  -> nonlinear second jet
+  -> metric residual decomposition.
+```
+
+On that fibre, one rank is seen by ETP address loss, degree-zero graded
+multiplicity, thickness-one Fitting valuation, and static metric debt. The
+observers remain typed. The same loss/choice distinction computes the
+absolute `n=14` root-star type while retaining its nullhomotopy fibre. Native
+Work2 co-observers give an exact nonexistence result; completed solid measures
+reach a sourced perfectoid receiver without losing Tor; and global Kähler
+moment balance proves a new uniformly redundant zero-weight presentation
+sector.
+
+The next roadmap centre is a **coherent residual tower** rather than a larger
+flat list of analogies:
+
+1. replace the DVR loss polynomial by Rees or derived Fitting data over one
+   regular and one singular higher-dimensional base;
+2. organize nonunit and nested relift choices into a homotopy-coherent fibre
+   or stack, with a computed obstruction to composition;
+3. derive the full covariant third-response law and test EML, ETP, and curved
+   hostile panels;
+4. refine the `n=14` result from absolute type to symmetry-aware
+   nullhomotopy moduli;
+5. construct the Work2 MateUX triangle from source semantics or generalize
+   the fourteen-observer obstruction beyond the frozen registry;
+6. build a nontrivial completed solid/perfectoid comparison tower with
+   support, Tor, and hyperdescent kept distinct;
+7. use commutator residuals and invertible moment absorption to enlarge or
+   sharply obstruct the Kähler presentation-independence sector; and
+8. calibrate visibility only on a finite atlas stratum carrying an actual
+   stochastic law.
+
+Prospective cross-front heldouts should be frozen before recursive search,
+all route failures retained, and every proposed theorem rebuilt in its native
+receiver. Full details are in [Theory 109](theory-109.md) and the
+[successor frontier](residual-relift-successor-frontier.md).

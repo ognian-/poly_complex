@@ -7594,3 +7594,45 @@ routes, including every typed failure.  `AttachmentRelift` and
 [Theory 108](theory-108.md), the
 [aggregate descent theorem](relative-presentation-descent-theorem.md), and the
 [campaign synthesis](relative-presentation-descent-synthesis.md).
+
+## Theory 109 -- loss, relift fibres, and second-order response
+
+Works 2535--2597 upgrade a forgetful typed edge from a map with one residual
+to a four-coordinate descent packet:
+
+```text
+observed map
+  + graded/static loss
+  + compatible-relift fibre
+  + required response jet.
+```
+
+The occurrence quotient is the first carrier on which all four coordinates
+can be computed together. For block-sum `q`, inverse-mass metric `H`,
+symmetric relift `s=q^T H`, and kernel projector `K=I-sq`, the rank of `K`
+equals the degree-zero graded loss and thickness-one Fitting loss. A smooth
+label map has occurrence realization `s f q`; its metric residual is the
+pullback of the label residual minus `K`, while its second response pulls
+back exactly. The equality is an adapter theorem among typed observers, not
+an identification of their carriers.
+
+Attachment relifts now have the same form at the appropriate rank. The
+fourteen `n=14` root maps are null because the computed spine is
+5-connected, giving the absolute wedge type; chosen nullhomotopies remain a
+higher choice fibre. In Work2, by contrast, fourteen integral co-observers
+prove nonexistence inside the frozen native registry and isolate the missing
+triangle and pseudonaturality modifications.
+
+Completed solid measures, derived perfectoid base change, and Kähler moment
+presentation changes instantiate the same discipline with different
+receivers. Completion retains unbounded support and Tor. Uniform balanced
+arrow duplication multiplies the full moment list and proves a zero-weight,
+non-Parseval sector of the source conjecture, while nonuniform and fixed
+nonzero-weight cases remain guarded.
+
+The reflective chart found the occurrence/jet relation only at depth five.
+Native proof, a standard-library reconstruction, and a Lean algebraic spine
+then established it independently. The promoted grammar has 1,597
+productions; the append-only atlas has 46,417 routes, including all 1,881
+first failures. See [Theory 109](theory-109.md) and the
+[atlas extension](residual-relift-global-atlas.md).

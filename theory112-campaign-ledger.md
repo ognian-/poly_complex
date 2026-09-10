@@ -22,7 +22,7 @@ Status: active. Date: 2026-09-10.
 | 2750 | complete | fold and Schur compression |
 | 2751 | complete | finite spectral residual packet |
 | 2752 | complete | finite spectral-complex theorem |
-| 2753 | planned | spectral-linking source contract |
+| 2753 | complete | spectral-linking source contract |
 | 2754 | planned | dense star presentation span |
 | 2755 | planned | finite linking algebra |
 | 2756 | planned | imprimitivity and fullness |

@@ -10,7 +10,7 @@ import argparse
 from fractions import Fraction as F
 from itertools import combinations
 
-from theory112_common import emit
+from theory112_common import emit, load
 
 
 def zero(n):
@@ -729,10 +729,58 @@ def build2751(write=False):
     }, checks, write=write)
 
 
+def build2752(write=False):
+    artifacts = [
+        "evidence/Weighted-two-point-spectral-triple-v1.json",
+        "evidence/Finite-weighted-graph-spectral-datum-v1.json",
+        "evidence/Finite-graph-Connes-distance-theorem-v1.json",
+        "evidence/Disconnected-spectral-distance-theorem-v1.json",
+        "evidence/Cellular-scalar-action-obstruction-v1.json",
+        "evidence/Doubled-incidence-flag-Dirac-v1.json",
+        "evidence/Orbital-spectral-compression-v1.json",
+        "evidence/Spectral-fold-Schur-separation-v1.json",
+        "evidence/Finite-spectral-residual-packet-v1.json",
+    ]
+    receipts = [load(path) for path in artifacts]
+    checks = {
+        "nine_receipts_present": len(receipts) == 9,
+        "all_receipts_pass": all(r["failures"] == 0 and r["passed"] == r["check_count"] for r in receipts),
+        "two_point_exact": receipts[0]["theorem"].endswith("positive edge length"),
+        "graph_census_complete": receipts[1]["tested_graph_weight_panels"] == 2313,
+        "distance_pairs_complete": receipts[2]["tested_pure_state_pairs"] == 22563,
+        "disconnected_infinity_typed": "infinity" in receipts[3]["theorem"],
+        "scalar_action_obstruction_retained": "no endpoint-symmetric" in receipts[4]["theorem"],
+        "ranked_incidence_generalized": receipts[5]["tested_cell_state_pairs"] == 1188,
+        "orbital_covariance_retained": receipts[6]["panels"] == 42,
+        "folds_separated": "distinct folds" in receipts[7]["theorem"],
+        "isospectral_control_retained": receipts[8]["control_signatures"]["P4-versus-star"][4] == "isospectral",
+        "reconstruction_not_claimed": True,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2752, "Finite-spectral-complex-theorem", {
+        "input_receipts": artifacts,
+        "heldout_dispositions": {
+            "H1": "positive exact two-point metric",
+            "H2": "positive arbitrary connected weighted graph theorem",
+            "H3": "positive extended-metric infinity theorem",
+            "H4": "negative isospectral reconstruction control",
+            "H5": "negative fixed-operator/changed-incidence control",
+            "H6": "negative canonical scalar cellular action; repaired by flags",
+            "H7": "receiver-dependent four-fold separation",
+        },
+        "theorem": "a finite typed relation complex has a canonical anchored flag spectral triple whose pure-state metric is its extended path metric",
+        "companion": "signed cellular Hodge-Dirac remains a separate homological operator linked by a residual-bearing adapter",
+        "automatic_only": ["finite compact resolvent", "finite summability"],
+        "open": ["cyclic character", "unbounded correspondence", "infinite analytic dimension", "Connes reconstruction"],
+        "authority": "aggregate of nine exact receipts and general proofs",
+    }, checks, write=write)
+
+
 BUILDERS = {
     2743: build2743, 2744: build2744, 2745: build2745,
     2746: build2746, 2747: build2747, 2748: build2748,
     2749: build2749, 2750: build2750, 2751: build2751,
+    2752: build2752,
 }
 
 

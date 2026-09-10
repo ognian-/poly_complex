@@ -20,7 +20,7 @@ Status: active. Date: 2026-09-10.
 | 2748 | complete | doubled incidence Dirac |
 | 2749 | complete | orbital spectral compression |
 | 2750 | complete | fold and Schur compression |
-| 2751 | planned | finite spectral residual packet |
+| 2751 | complete | finite spectral residual packet |
 | 2752 | planned | finite spectral-complex theorem |
 | 2753 | planned | spectral-linking source contract |
 | 2754 | planned | dense star presentation span |

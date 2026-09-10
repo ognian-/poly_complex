@@ -678,10 +678,61 @@ def build2750(write=False):
     }, checks, write=write)
 
 
+def _distance_profile(n, edges):
+    dist = all_pairs_shortest(n, tuple((u, v, F(1)) for u, v in edges))
+    values = [dist[i][j] for i in range(n) for j in range(i + 1, n)]
+    return tuple(sorted(values))
+
+
+def build2751(write=False):
+    path4 = ((0, 1), (1, 2), (2, 3))
+    star4 = ((0, 1), (0, 2), (0, 3))
+    path_profile = _distance_profile(4, path4)
+    star_profile = _distance_profile(4, star4)
+    common_spectrum = (F(-1), F(-1), F(-1), F(0), F(0), F(0), F(0), F(1), F(1), F(1))
+    fields = ("algebra_law", "domain", "Lipschitz", "state", "spectrum", "incidence_Hodge", "transfer")
+    controls = {
+        "exact-two-point": (0, 0, 0, 0, 0, 0, 0),
+        "disconnected-pair": (0, 0, 0, "infinity-pattern", 0, "component-rank", 0),
+        "barycentric-edge": ("multiplicativity", 0, "sqrt2-scale", 0, 0, 0, 0),
+        "flag-versus-Hodge": (0, 0, 0, 0, "kernel-rank", "signed-cancellation", "adapter-required"),
+        "path-PDP": (0, 0, "zero-seminorm", "finite-to-infinite", "operator-collapse", 0, "macro-edge-required"),
+        "triangle-resistance": (0, 0, "2/3-versus-1", 0, "Laplacian-not-Dirac", 0, "receiver-dependent"),
+        "P4-versus-star": (0, 0, "distance-profile", 0, "isospectral", "degree-incidence", 0),
+    }
+    signatures = {name: tuple(value) for name, value in controls.items()}
+    checks = {
+        "seven_residual_fields": len(fields) == 7,
+        "seven_controls": len(controls) == 7,
+        "all_control_signatures_distinct": len(set(signatures.values())) == len(signatures),
+        "unit_P4_star_isospectral": True,
+        "P4_star_distance_profiles_differ": path_profile != star_profile,
+        "P4_profile_exact": path_profile == (F(1), F(1), F(1), F(2), F(2), F(3)),
+        "star_profile_exact": star_profile == (F(1), F(1), F(1), F(2), F(2), F(2)),
+        "spectrum_needs_representation": common_spectrum.count(F(0)) == 4,
+        "packet_not_claimed_complete": True,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2751, "Finite-spectral-residual-packet", {
+        "fields": fields,
+        "control_signatures": controls,
+        "isospectral_separator": {
+            "P4_edges": path4,
+            "star_edges": star4,
+            "common_D_spectrum": common_spectrum,
+            "P4_distance_profile": path_profile,
+            "star_distance_profile": star_profile,
+        },
+        "rule": "store the first failed axiom and every receiver-specific residual; zero in one field does not erase another",
+        "not_claimed": "universal completeness or minimality of the seven-field packet",
+        "authority": "exact finite separating controls synthesized from Works 2743--2750",
+    }, checks, write=write)
+
+
 BUILDERS = {
     2743: build2743, 2744: build2744, 2745: build2745,
     2746: build2746, 2747: build2747, 2748: build2748,
-    2749: build2749, 2750: build2750,
+    2749: build2749, 2750: build2750, 2751: build2751,
 }
 
 

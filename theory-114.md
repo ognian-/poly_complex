@@ -1,6 +1,6 @@
 # Theory 114 -- Relative Excision and Derived Excess
 
-Status: scoped theorem synthesis; independent capstone pending. Date:
+Status: scoped theorem synthesis; independently capped. Date:
 2026-09-10. Works 2863--2910.
 
 ## 1. Governing result

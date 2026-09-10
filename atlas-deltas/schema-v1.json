@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://poly-complex.local/atlas-delta-schema-v1.json",
+  "title": "Poly Complex append-only atlas delta",
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "required": [
+        "format_version",
+        "parent",
+        "parent_file_sha256",
+        "target",
+        "target_file_sha256",
+        "target_semantic_digest",
+        "collections",
+        "deltas"
+      ],
+      "properties": {
+        "format_version": {"const": 1},
+        "parent": {"type": "string"},
+        "parent_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "target": {"type": "string"},
+        "target_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "target_semantic_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "collections": {"type": "object"},
+        "deltas": {"type": "object"},
+        "top_level_overlay": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "deltaRecord": {
+      "type": "object",
+      "required": ["collection", "ordinal", "payload"],
+      "properties": {
+        "collection": {
+          "enum": ["nodes", "edges", "higher_cells", "proof_routes", "residual_signatures"]
+        },
+        "ordinal": {"type": "integer", "minimum": 0},
+        "payload": {"type": "object"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

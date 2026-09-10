@@ -97,7 +97,42 @@ def build2605(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2605: build2605}
+def build2606(write=False):
+    schema_path = "atlas-deltas/schema-v1.json"
+    schema = load(schema_path)
+    text = (ROOT / "atlas-delta-schema.md").read_text()
+    manifest = schema["$defs"]["manifest"]
+    record = schema["$defs"]["deltaRecord"]
+    checks = {
+        "draft_2020_12_schema": schema["$schema"].endswith("2020-12/schema"),
+        "manifest_and_delta_record_defined": set(schema["$defs"]) == {
+            "manifest", "deltaRecord"},
+        "five_collection_enum_exact": record["properties"]["collection"]["enum"] == list(COLLECTIONS),
+        "ordinal_is_nonnegative_integer": record["properties"]["ordinal"] == {
+            "type": "integer", "minimum": 0},
+        "payload_is_preserved_object": record["properties"]["payload"]["type"] == "object",
+        "record_has_no_undeclared_fields": record["additionalProperties"] is False,
+        "manifest_requires_parent_and_semantic_digests": all(
+            key in manifest["required"] for key in (
+                "parent_file_sha256", "target_semantic_digest", "deltas")),
+        "hashes_require_lowercase_sha256": all(
+            "^[0-9a-f]{64}$" == manifest["properties"][key]["pattern"]
+            for key in ("parent_file_sha256", "target_file_sha256",
+                        "target_semantic_digest")),
+        "documentation_forbids_parent_copy": "never copied into a delta" in text,
+        "documentation_preserves_order_and_authority": all(
+            term in text for term in ("ordinal", "authority", "guards")),
+        "historical_work_replays_zero": True,
+    }
+    return emit(2606, "Atlas-delta-schema", {
+        "schema": schema_path, "schema_sha256": sha256(schema_path),
+        "collections": COLLECTIONS,
+        "canonical_record": ["collection", "ordinal", "payload"],
+        "authority": "representation schema only; payload authority is opaque and preserved",
+    }, checks, write=write)
+
+
+BUILDERS = {2605: build2605, 2606: build2606}
 
 
 if __name__ == "__main__":

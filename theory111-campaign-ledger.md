@@ -1,6 +1,6 @@
 # Theory 111 campaign ledger
 
-Status: complete pending capstone. Date: 2026-09-10.
+Status: complete. Date: 2026-09-10.
 
 | Work | status | lane |
 |---:|---|---|
@@ -67,6 +67,6 @@ Status: complete pending capstone. Date: 2026-09-10.
 | 2731 | complete | native promotion |
 | 2732 | complete | formal and clean-room review |
 | 2733 | complete | grammar, atlas, roadmap, synthesis |
-| 2734 | pending | independent capstone |
+| 2734 | complete | independent capstone |
 
 > **Freeze evidence, not ontology.**

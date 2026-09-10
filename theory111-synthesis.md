@@ -1,6 +1,6 @@
 # Theory 111 campaign synthesis
 
-Status: complete pending capstone. Date: 2026-09-10.
+Status: complete. Date: 2026-09-10.
 
 ## Strongest gains
 

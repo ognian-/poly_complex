@@ -64,7 +64,7 @@ Status: active. Date: 2026-09-10.
 | 2792 | complete | spectral grammar delta |
 | 2793 | complete | recursive candidate search |
 | 2794 | complete | native promotion dispositions |
-| 2795 | planned | Lean formal core |
+| 2795 | complete | Lean formal core |
 | 2796 | planned | independent reconstruction |
 | 2797 | planned | grammar, atlas, roadmap, and synthesis |
 | 2798 | planned | independent capstone |

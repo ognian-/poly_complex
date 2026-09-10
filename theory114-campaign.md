@@ -1,6 +1,6 @@
 # Theory 114 -- Relative Excision and Derived Excess
 
-Status: prospectively frozen discovery campaign. Date: 2026-09-10.
+Status: synthesis integrated; independent capstone pending. Date: 2026-09-10.
 Works 2863--2910.
 
 ## Governing question

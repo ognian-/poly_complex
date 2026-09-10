@@ -2735,3 +2735,30 @@ The next roadmap centre is a composable relative-receiver calculus tested
 simultaneously on a coupled Kähler completion move, the global real `n=14`
 attachment, the unimodular Work2 boundary, and a basis-free derived spectral
 receiver.  See the [Theory 113 successor frontier](theory113-successor-frontier.md).
+
+## Theory 114 -- navigate guarded observer spans
+
+Theory 114 tests composition where the previous relative-receiver principle
+could most easily overclaim: derived versus classical singularity,
+split-additive versus excisive localization, and truncating versus
+nontruncating observers. It resolves the test with a four-field atlas unit
+
+\[
+ (\text{passage},\text{first loss},\text{adapter},
+   \text{source/variance guard}).
+\]
+
+For the rank-four flat wall, \(t^2\) is independently recovered as syzygy
+coefficient, elimination denominator, marked Fitting divisor, and generic
+exterior normalization. These four readings now have comparison cells in
+the global relation complex. The category sorts remain separate, and five
+tempting overpromotions survive as type blocks or hostile controls rather
+than being deleted.
+
+The recursive grammar has 1,730 productions. Ninety-five new reflective
+routes are stored with native dispositions and without heuristic scores.
+The next roadmap centre is categorical excess localization: test whether the
+Koszul augmentation descends through the relevant singularity quotients,
+compute its relative category if it does, compare full singular support, and
+measure the nodal repair with a nontruncating invariant. See the
+[Theory 114 roadmap integration](theory114-roadmap-integration.md).

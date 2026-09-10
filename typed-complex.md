@@ -7776,3 +7776,45 @@ polynomial certificates; fold retains the fibre; ETP types its operations;
 EML refines only guarded analytic scalar regions; factorization localizes the
 loss; Work2 tests incidence reflection; and object-per-dimension uses
 relative attachment rank.  Full details are in [Theory 113](theory-113.md).
+
+## Theory 114 -- relative excision and derived excess
+
+Works 2863--2910 make the relative-receiver pattern compose on a first
+nontrivial derived family. The flat algebra
+
+\[
+ \mathbb Q[t,x,y]/(x^2,xy-t y^2,y^3)
+\]
+
+has a total Hilbert--Burch resolution and two legal derived base-change
+legs, hence a special/global/generic singularity cospan. One global marked
+module reaches both fibres. This replaces the tempting but nonexistent
+generic-to-special specialization functor.
+
+The three-potential Koszul carrier has first homology whose marked
+restriction is
+
+\[
+ \mathbb Q[t]\oplus\mathbb Q[t]/(t^2).
+\]
+
+The same \(t^2\) is its Fitting divisor, the minimal elimination denominator,
+a syzygy coefficient, and the normalization cost of a generic exterior
+excess generator. Relative fold retains that loss; factorization locates it;
+ETP stores the three equations and their syzygy and Koszul relations;
+object-per-relative-dimension places these at successive ranks zero through
+five. Pippi and Arinkin--Gaitsgory share the derived carrier, while
+Efimov--Positselski joins only through a marked object until a quotient-level
+functor is proved.
+
+Stable excision supplies an orthogonal control. Tamme's split and excisive
+sequences are distinct even with a common lax-pullback middle, and the nodal
+Land--Tamme repair has positive even Tor invisible to truncating periodic
+cyclic homology. Work2 retains these incidence histories; EML remains an
+optional scalar refinement with no category-theoretic proof role.
+
+The typed-complex unit is consequently a passage, its first lost object, a
+comparison adapter, and the source/variance guard that makes the adapter
+legal. These form a guarded observer span, not one universal coefficient
+ontology. See [Theory 114](theory-114.md) and the
+[categorical-excess frontier](theory114-successor-frontier.md).

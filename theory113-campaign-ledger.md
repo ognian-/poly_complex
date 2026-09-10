@@ -8,7 +8,7 @@ Status: active. Date: 2026-09-10.
 | 2800 | complete | spectral-Yoneda source contract |
 | 2801 | complete | real-KO and Postnikov source contract |
 | 2802 | complete | AdjUX realization contract |
-| 2803 | planned | derived-spectral source contract |
+| 2803 | complete | derived-spectral source contract |
 | 2804 | planned | prospective hostile heldouts |
 | 2805 | planned | recursive storage and search contract |
 | 2806 | planned | nonlinear path presentation pair |

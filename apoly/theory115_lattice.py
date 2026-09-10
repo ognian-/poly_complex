@@ -216,7 +216,7 @@ def build2926(write=False):
     rows = [lattice_row(m) for m in (0, 1, 2, 3, 5)]
     positives = [row for row in rows if row["m"] > 0]
     return receipt(2926, "Theory115-power-family-and-fibre-blindness",
-        ("power-family control", "all positive exponents", "fibrewise blindness"),
+        ("Power-family hostile control", "every", "cannot distinguish"),
         {"rows": rows,
          "theorem": "completion length and valuation recover m, while generic and reduced-special fibre dimensions identify every positive m"},
         {"five_exponents": [row["m"] for row in rows] == [0, 1, 2, 3, 5],

@@ -1,6 +1,6 @@
 # Theory 117 campaign ledger
 
-Status: closure prepared; final capstone pending.
+Status: complete.
 Date: 2026-09-11.
 
 | Work | status | lane |
@@ -18,6 +18,6 @@ Date: 2026-09-11.
 | 3067 | complete | source and scout-use audit |
 | 3068 | complete | independent campaign review |
 | 3069 | complete | closure ledger and final-delta preparation |
-| 3070 | pending | independent capstone and recursive closure |
+| 3070 | complete | independent capstone and recursive closure |
 
 > **Freeze evidence, not ontology.**

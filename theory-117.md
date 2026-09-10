@@ -1,6 +1,6 @@
 # Theory 117 -- Presentation-Invariant Points and Incidence Residuals
 
-Status: scoped theorem synthesis; independent closure pending.
+Status: scoped theorem synthesis; independently capped.
 Date: 2026-09-11. Works 3015--3070.
 
 ## 1. Governing result

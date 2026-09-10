@@ -122,9 +122,27 @@ def build2738(write=False):
     }, checks, write=write)
 
 
+def build2739(write=False):
+    return _receipt(2739, "Theory112-prospective-heldouts",
+                    "theory112-prospective-heldouts.md", {
+        "sixteen_panels": tuple(f"H{i}" for i in range(1, 17)),
+        "metric_controls": ("two-point", "disconnected", "isospectral"),
+        "linking_controls": ("Morita", "nonunitary"),
+        "analytic_control": ("circle/Fourier", "finite truncation"),
+        "old_frontiers": ("n=14", "MateUX", "non-lci"),
+        "search_decoy": ("Horn", "homonym"),
+        "outcomes_hidden": ("questions and legal verdict classes", "No positive answer"),
+    }, {
+        "heldouts": [f"H{i}" for i in range(1, 17)],
+        "families": ["finite metric", "cellular action", "linking", "cyclic variance", "infinite analytic", "topological-singular", "search decoy"],
+        "visibility": "identifiers, questions, and legal conclusion classes only",
+        "authority": "prospective heldout freeze; predicts no mathematical verdict",
+    }, write)
+
+
 BUILDERS = {
     2735: build2735, 2736: build2736, 2737: build2737,
-    2738: build2738,
+    2738: build2738, 2739: build2739,
 }
 
 

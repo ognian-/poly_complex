@@ -8,7 +8,7 @@ Status: active. Date: 2026-09-10.
 | 2736 | complete | Connes source contract |
 | 2737 | complete | reconstruction axiom ladder |
 | 2738 | complete | variance and terminology firewall |
-| 2739 | planned | prospective heldouts |
+| 2739 | complete | prospective heldouts |
 | 2740 | planned | candidate spectral carriers |
 | 2741 | planned | operator and metric conventions |
 | 2742 | planned | storage and search contract |

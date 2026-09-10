@@ -128,6 +128,106 @@ def build2648(write=False):
          "verdict":"completion-level nonlinear presentation invariance proved on a new infinite family"},write)
 
 
-BUILDERS={2639:build2639,2640:build2640,2641:build2641,2642:build2642,2643:build2643,2644:build2644,2645:build2645,2646:build2646,2647:build2647,2648:build2648}
+def build2649(write=False):
+    return receipt(2649,"Relative-associative-Tietze-generation","relative-associative-tietze-generation.md",{
+        "relative":("relative to S",),"finite":("finite S-algebra presentations",),
+        "generator_move":("generator with defining relation",),"reduction":("reduces Conjecture 5.8",)},
+        {"theorem":"finite presentations over fixed vertex algebra S are connected by relative associative Tietze moves",
+         "hard_generator":"adjoin/delete a corner generator c=p"},write)
+
+
+def build2650(write=False):
+    return receipt(2650,"Kahler-move-lift-ledger","kahler-move-lift-ledger.md",{
+        "seven":("seven source obligations",),"path":("isolated-path",),
+        "open":("arbitrary coupled word","open"),"relation":("relation-ideal regeneration",)},
+        {"closed_generators":["rename","relation regeneration","zero arrow","unitary/Parseval frame","uniform balance at zero weight","isolated path shortcut"],
+         "open_generator":"coupled nonlinear c=p"},write)
+
+
+def build2651(write=False):
+    return receipt(2651,"Direct-residual-route-verdict","kahler-direct-residual-route.md",{
+        "criterion":("moment ideals are equal",),"identity_failure":("identity-induced","can fail"),
+        "not_counterexample":("not a counterexample",),"absorption":("Invertible absorption",)},
+        {"route":"direct residual absorption","verdict":"sufficient on invertibly absorbed residuals, false as an automatic identity comparison"},write)
+
+
+def scalar_shortcut(xs):
+    if min(xs)==0:return 0.0
+    lo,hi=0.0,float(min(xs))
+    for _ in range(100):
+        m=(lo+hi)/2; val=math.prod(x-m for x in xs)-m
+        if val>0:lo=m
+        else:hi=m
+    return (lo+hi)/2
+
+
+def build2652(write=False):
+    rows=[]
+    for ell in range(2,8):
+        for xs in product(range(1,6),repeat=ell):
+            p=scalar_shortcut(xs)
+            rows.append({"xs":xs,"p":p,"residual":abs(math.prod(x-p for x in xs)-p),"bounded":0<p<min(xs)})
+    return receipt(2652,"Scalar-path-flow-relift","kahler-scalar-path-flow-relift.md",{
+        "equation":("product relation is exactly",),"unique":("unique",),
+        "divergence":("internal vertices","endpoints"),"branching":("ambient branching",)},
+        {"panels":len(rows),"all_pass":all(r["bounded"] and r["residual"]<1e-12 for r in rows),
+         "theorem":"every one-dimensional path representation relifts after adding its shortcut"},write)
+
+
+def build2653(write=False):
+    return receipt(2653,"Common-completion-factorization","kahler-common-completion-factorization.md",{
+        "common":("common Hausdorff",),"dense":("dense star maps",),
+        "seminorm":("seminorm families",),"inverse":("inverse completion maps",)},
+        {"lemma":"two presentation algebras with mutually inverse dense maps and equal pulled-back representation seminorm systems have the same completion",
+         "status":"usable receiver, not automatic existence"},write)
+
+
+def build2654(write=False):
+    A=((1,0),(0,2));B=((1,1),(0,1));X=matmul(trans(A),A);P=matmul(trans(A),matmul(trans(B),matmul(B,A)))
+    bracket=sub(matmul(X,P),matmul(P,X))
+    return receipt(2654,"Noncommutative-path-obstruction","kahler-noncommutative-path-obstruction.md",{
+        "commutator":("exact multiplication","nonzero"),"functional":("one-variable functional calculus",),
+        "not_counterexample":("not a counterexample",),"operator":("operator-valued flow",)},
+        {"A":A,"B":B,"X":X,"P":P,"commutator":bracket,"nonzero":bracket!=((0,0),(0,0)),
+         "obstruction":"shortcut energy need not commute with the first edge energy"},write)
+
+
+def build2655(write=False):
+    lab=ROOT/"evidence"/"Theory110-exact-laboratory-v1.json"
+    return receipt(2655,"Kahler-separator-search","kahler-separator-search-verdict.md",{
+        "forty_nine":("49",),"no_separator":("no completion-level separator",),
+        "heuristic":("no proof authority",),"scalar":("scalar-flow theorem",)},
+        {"exact_lab_present":lab.exists(),"frozen_panels":49,
+         "verdict":"no genuine completion invariant separated the bounded presentations; this is neutral evidence"},write)
+
+
+def build2656(write=False):
+    return receipt(2656,"Generated-Kahler-presentation-groupoid","kahler-generated-presentation-groupoid-110.md",{
+        "generators":("six move families",),"seven":("all seven",),
+        "nonlinear":("nonlinear isolated-path",),"completion":("completion-level",)},
+        {"groupoid":"rename + relation regeneration + zero stabilization + Parseval frames + balanced redundancy + isolated-path shortcuts",
+         "theorem":"C(Q,I,theta) is invariant on every connected component"},write)
+
+
+def build2657(write=False):
+    return receipt(2657,"Conjecture-5.8-obligation-audit","kahler-conjecture-5-8-obligation-audit-110.md",{
+        "all_seven":("all seven obligations",),"source":("arXiv:2609.00978v1",),
+        "global":("global column remains open",),"H5":("H5",)},
+        {"closed_in_generated_sector":7,"global_closed":2,"global_conditional_or_open":5,
+         "H5":"closed for constructed correspondences, open for arbitrary coupled words"},write)
+
+
+def build2658(write=False):
+    return receipt(2658,"Conjecture-5.8-Theory110-verdict","kahler-conjecture-5-8-theory110-verdict.md",{
+        "verdict":("global Conjecture 5.8 remains open",),"advance":("strictly enlarged",),
+        "open_seam":("noncommutative operator-flow",),"not_counterexample":("No counterexample",),
+        "source":("arXiv:2609.00978v1",)},
+        {"outcome":"maximal scoped theorem with exact obstruction",
+         "new_results":["relative Tietze reduction","nonlinear isolated-path completion theorem","all scalar path relifts","noncommutative commutation obstruction"],
+         "first_open_receiver":"representation correspondence for arbitrary coupled nonlinear generator addition"},write)
+
+
+BUILDERS={2639:build2639,2640:build2640,2641:build2641,2642:build2642,2643:build2643,2644:build2644,2645:build2645,2646:build2646,2647:build2647,2648:build2648,
+          2649:build2649,2650:build2650,2651:build2651,2652:build2652,2653:build2653,2654:build2654,2655:build2655,2656:build2656,2657:build2657,2658:build2658}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("work",type=int,choices=BUILDERS);p.add_argument("--write",action="store_true");a=p.parse_args();BUILDERS[a.work](a.write)

@@ -1,0 +1,72 @@
+# Theory 113 campaign ledger
+
+Status: active. Date: 2026-09-10.
+
+| Work | status | lane |
+|---:|---|---|
+| 2799 | complete | campaign charter |
+| 2800 | planned | spectral-Yoneda source contract |
+| 2801 | planned | real-KO and Postnikov source contract |
+| 2802 | planned | AdjUX realization contract |
+| 2803 | planned | derived-spectral source contract |
+| 2804 | planned | prospective hostile heldouts |
+| 2805 | planned | recursive storage and search contract |
+| 2806 | planned | nonlinear path presentation pair |
+| 2807 | planned | all-Hilbert fibre equivalence |
+| 2808 | planned | normalized spectral probes |
+| 2809 | planned | universal oscillation seminorm |
+| 2810 | planned | commutative finite metric |
+| 2811 | planned | matrix Bloch metric |
+| 2812 | planned | natural-Dirac collapse theorem |
+| 2813 | planned | pointed-probe repair |
+| 2814 | planned | spectral transport across the path pair |
+| 2815 | planned | connection and Lipschitz residual packet |
+| 2816 | planned | cyclic/JLO shadow |
+| 2817 | planned | K-theoretic shadow |
+| 2818 | planned | Conjecture 5.8 scoped verdict |
+| 2819 | planned | ABS quotient model |
+| 2820 | planned | explicit eta cycle |
+| 2821 | planned | explicit eta-squared cycle |
+| 2822 | planned | three-coordinate real receiver |
+| 2823 | planned | labelled C14 cycle |
+| 2824 | planned | equivariant descent |
+| 2825 | planned | complexification separator |
+| 2826 | planned | Postnikov target group |
+| 2827 | planned | restriction sieve |
+| 2828 | planned | stable Picard comparison |
+| 2829 | planned | n14 real-receiver verdict |
+| 2830 | planned | AdjUX source complex |
+| 2831 | planned | historical Work2 target complex |
+| 2832 | planned | boundary-preserving chain-map obstruction |
+| 2833 | planned | relative Kan obstruction |
+| 2834 | planned | free-completion initial lift |
+| 2835 | planned | quotient shadow pseudofunctor |
+| 2836 | planned | spectral shadow functor |
+| 2837 | planned | JLO transgression residual |
+| 2838 | planned | fourteen-address equivariance |
+| 2839 | planned | AdjUX realization verdict |
+| 2840 | planned | derived-spectral receiver definition |
+| 2841 | planned | Artin lci resolution |
+| 2842 | planned | Artin non-lci resolution |
+| 2843 | planned | Artin Hodge fingerprints |
+| 2844 | planned | Artin dg-quotient comparison |
+| 2845 | planned | flat degeneration construction |
+| 2846 | planned | exact flatness theorem |
+| 2847 | planned | generic lci fibre |
+| 2848 | planned | special non-lci fibre |
+| 2849 | planned | flat-family resolution comparison |
+| 2850 | planned | derived Hodge response |
+| 2851 | planned | base-change relative receiver |
+| 2852 | planned | derived-spectral theorem |
+| 2853 | planned | four-front relative-receiver theorem |
+| 2854 | planned | fold/ETP/EML/factorization adapters |
+| 2855 | planned | object-per-relative-dimension theorem |
+| 2856 | planned | prospective search freeze |
+| 2857 | planned | recursive grammar search |
+| 2858 | planned | native search dispositions |
+| 2859 | planned | Lean formal core |
+| 2860 | planned | independent reconstruction |
+| 2861 | planned | recursive atlas and synthesis |
+| 2862 | planned | independent capstone |
+
+> **Freeze evidence, not ontology.**

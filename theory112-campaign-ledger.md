@@ -45,7 +45,7 @@ Status: active. Date: 2026-09-10.
 | 2773 | complete | infinite circle/Fourier design |
 | 2774 | complete | domain and compact resolvent |
 | 2775 | complete | bounded commutators |
-| 2776 | planned | summability and heat trace |
+| 2776 | complete | summability and heat trace |
 | 2777 | planned | gap-stratified perturbation |
 | 2778 | planned | resolvent-response convergence |
 | 2779 | planned | finite truncation control |

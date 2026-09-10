@@ -27,7 +27,7 @@ Status: active. Date: 2026-09-10.
 | 2819 | complete | ABS quotient model |
 | 2820 | complete | explicit eta cycle |
 | 2821 | complete | explicit eta-squared cycle |
-| 2822 | planned | three-coordinate real receiver |
+| 2822 | complete | three-coordinate real receiver |
 | 2823 | planned | labelled C14 cycle |
 | 2824 | planned | equivariant descent |
 | 2825 | planned | complexification separator |

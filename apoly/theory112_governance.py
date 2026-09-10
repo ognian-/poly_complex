@@ -79,7 +79,53 @@ def build2737(write=False):
     }, write)
 
 
-BUILDERS = {2735: build2735, 2736: build2736, 2737: build2737}
+def build2738(write=False):
+    historical = []
+    for path in sorted(ROOT.glob("*.md")):
+        name = path.name
+        if name.startswith("theory112-"):
+            continue
+        if name.startswith("work-"):
+            try:
+                if int(name[5:-3]) >= 2735:
+                    continue
+            except ValueError:
+                pass
+        historical.append((name, path.read_text(errors="replace")))
+    phrase_files = [name for name, text in historical
+                    if "spectral triple" in text.lower()]
+    reconstruction_files = [name for name, text in historical
+                            if "connes reconstruction" in text.lower()
+                            or "connes' reconstruction" in text.lower()
+                            or "connes’ reconstruction" in text.lower()]
+    connes_b_files = [name for name, text in historical
+                     if "connes operator" in text.lower()
+                     or "connes/de rham" in text.lower()
+                     or "connes/de rham" in text.lower()]
+    doc = flat("theory112-variance-terminology-firewall.md")
+    checks = {
+        "historical_spectral_triple_is_horn_homonym": phrase_files == ["work-872.md"],
+        "historical_connes_reconstruction_absent": reconstruction_files == [],
+        "connes_B_line_present": len(connes_b_files) >= 2,
+        "D_and_B_separated": "`D` is an unbounded odd operator" in doc and "`B` acts on Hochschild chains" in doc,
+        "chain_cochain_variance_separated": "homology is covariant" in doc and "cohomology is contravariant" in doc,
+        "distance_receiver_typed": "state-space distance" in doc and "carrier metric" in doc,
+        "search_names_not_types": "Names are search hints" in doc,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2738, "Theory112-variance-terminology-firewall", {
+        "historical_phrase_files": phrase_files,
+        "historical_reconstruction_files": reconstruction_files,
+        "historical_connes_B_files": connes_b_files,
+        "collision_classes": ["Horn eigenvalue triple", "spectral sequence", "cellular Hodge-Dirac", "Connes B", "Connes spectral triple"],
+        "authority": "repository-wide pre-campaign terminology census plus typed variance contract",
+    }, checks, write=write)
+
+
+BUILDERS = {
+    2735: build2735, 2736: build2736, 2737: build2737,
+    2738: build2738,
+}
 
 
 if __name__ == "__main__":

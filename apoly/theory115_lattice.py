@@ -117,7 +117,7 @@ def build2919(write=False):
 
 def build2920(write=False):
     return receipt(2920, "Theory115-Koszul-four-corner-base-change",
-        ("Koszul four-corner", "finite free in every degree", "derived tensor"),
+        ("Koszul four-corner", "finite free in each degree", "derived scalar extensions"),
         {"K2_free_ranks": [1, 2, 1], "K3_free_ranks": [1, 3, 3, 1],
          "corners": ["R", "F", "Rhat", "Fhat"],
          "theorem": "finite-free Koszul cdgas commute with scalar extension to all four formal-local corners"},

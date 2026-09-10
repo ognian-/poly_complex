@@ -183,7 +183,7 @@ def build2938(write=False):
 
 def build2939(write=False):
     return receipt(2939, "Theory115-index-Koszul-attachment-comparison",
-        ("Index--Koszul comparison", "same object class", "marking-sensitive higher cell"),
+        ("Index--Koszul comparison", "same object isomorphism class", "marking-sensitive higher cell"),
         {"index_object": "R/(t^2){zeta-bar}",
          "Koszul_torsion_object": "R/(t^2){[s1]}",
          "unmarked_category": "Coh_Z(Spec R)",

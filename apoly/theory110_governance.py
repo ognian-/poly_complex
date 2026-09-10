@@ -180,6 +180,7 @@ def build2603(write=False):
 
 def build2604(write=False):
     text = (ROOT / "theory110-prospective-heldouts.md").read_text()
+    flat = " ".join(text.split())
     heldouts = (
         ("H1", "bigraded-Rees-loss", "regular two-parameter base"),
         ("H2", "nested-relift-associator", "three composable quotients"),
@@ -198,7 +199,7 @@ def build2604(write=False):
         "two_deliberately_hostile_targets": all(
             term in text for term in ("H7", "H8", "must remain invisible")),
         "search_order_frozen": "lexicographic" in text,
-        "scores_have_no_authority": "no proof authority" in text,
+        "scores_have_no_authority": "no proof authority" in flat,
         "storage_parity_is_a_heldout": heldouts[-1][1] == "storage-query-parity",
         "Kahler_target_is_source_fixed": r"fixed \((A,\theta)\)" in text,
         "historical_work_replays_zero": True,

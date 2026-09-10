@@ -2671,3 +2671,32 @@ the failed completion routes. The successor priority is the
 gap-stratified Banach flow, response convergence, higher n=14 Postnikov data,
 source-native Work2 coherence, and changing-amplitude singular families as
 orthogonal probes.
+
+## Theory 112 -- navigate by passages and their relative receivers
+
+The spectral-linking campaign closes the finite weighted-graph metric, a
+genuine infinite circle family, and a variance-correct JLO bridge.  It also
+proves that unitary, unbounded-Morita, KK/cyclic, metric, and reconstruction
+equivalence are strictly different levels.  The appropriate roadmap unit is
+therefore no longer a relation arrow alone but
+
+\[
+X\to Y\quad\text{together with}\quad\operatorname{Rel}(X\to Y),
+\]
+
+the smallest typed receiver retaining what the arrow forgets.
+
+This principle reconnects old islands without flattening them.  Real KO
+retains the `n=14` torsion lost by KU; a walking adjunction supplies MateUX
+triangles while preserving the missing Work2 realization functor; derived
+cotangent/Tor data retain nilpotent amplitude lost by C*-reduction; JLO
+transgression retains heat/metric response lost in cyclic class.  The
+recursive grammar now has 1,651 productions and its spectral chart retains
+19,968 new candidates.
+
+The next wide-impact campaign should jointly probe spectral Yoneda completion,
+real-KO attachment realization, the `AdjUX -> Work2` pseudofunctor, and a dg
+spectral receiver for nonreduced geometry.  Their common test is whether
+relative receivers compose; their orthogonality prevents one successful
+analogy from dictating the ontology.  See the
+[Theory 112 roadmap integration](theory112-roadmap-integration.md).

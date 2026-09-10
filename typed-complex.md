@@ -7704,3 +7704,36 @@ native reconstruction; the completion route remained a certified residual.
 See [Theory 111](theory-111.md), the
 [roadmap map](theory111-roadmap-integration.md), and the
 [successor frontier](theory111-successor-frontier.md).
+
+## Theory 112 -- spectral linking and relative receivers
+
+Works 2735--2798 turn spectral geometry into a native receiver family.  A
+doubled endpoint-flag Dirac realizes weighted graph distance exactly, but its
+metric, Hodge, spectrum, orientation, and K-homology fields are provably
+distinct.  Unitary spectral equivalence preserves the Connes metric;
+differentiable Morita correspondence preserves unbounded K-homological data;
+bare Morita equivalence leaves an internal Lipschitz kernel.  This is the
+first fully computed hierarchy from incidence through metric and cyclic
+semantics.
+
+JLO supplies the variance-correct adapter to the existing negative-cyclic and
+factorial-HKR line.  Its transgression is a relative fold: cyclic class is
+preserved while the primitive records metric/heat loss.  The shifted circle
+Dirac family closes common domain, compact resolvent, spectral dimension one,
+gap-stratified response, and JLO wall-crossing in a genuinely infinite model;
+finite Fourier compression retains a rank-one multiplicativity residual.
+
+Three old frontiers gain stronger adjacent receivers.  The next `n=14` row is
+`(Z/2)^3`, invisible to complex KU but visible to real KO.  MateUX triangles
+exist natively in the walking adjunction, reducing Work2 to a realization
+pseudofunctor problem.  A changing-amplitude Artin family collapses to one
+C*-spectral point while cotangent and Tor data separate its lci and non-lci
+fibres.
+
+These results establish the **relative receiver principle**: store a passage
+together with the minimal typed object that records what it forgets.  Fold
+chooses the passage; poly incidence supplies locality; ETP stores operations
+and defects; EML supplies guarded jets; factorization controls squares, heat,
+and singular strata; Work2 records higher witness existence; object-per-
+relative-dimension places the residual.  See [Theory 112](theory-112.md) and
+the [successor frontier](theory112-successor-frontier.md).

@@ -66,7 +66,7 @@ Status: active. Date: 2026-09-10.
 | 2794 | complete | native promotion dispositions |
 | 2795 | complete | Lean formal core |
 | 2796 | complete | independent reconstruction |
-| 2797 | planned | grammar, atlas, roadmap, and synthesis |
+| 2797 | complete | grammar, atlas, roadmap, and synthesis |
 | 2798 | planned | independent capstone |
 
 > **Freeze evidence, not ontology.**

@@ -1,6 +1,6 @@
 # Theory 115 -- Formal-Local Categorical Excess and Lattice Index
 
-Status: prospectively frozen discovery campaign. Date: 2026-09-10.
+Status: theorem synthesis complete; independent capstone pending. Date: 2026-09-10.
 Works 2911--2958.
 
 ## Governing question
@@ -105,4 +105,3 @@ exactly, and an independent capstone distinguishes proved identifications,
 guarded comparisons, and retained near-misses.
 
 > **Freeze evidence, not ontology.**
-

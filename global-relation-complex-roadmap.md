@@ -2762,3 +2762,43 @@ Koszul augmentation descends through the relevant singularity quotients,
 compute its relative category if it does, compare full singular support, and
 measure the nodal repair with a nontruncating invariant. See the
 [Theory 114 roadmap integration](theory114-roadmap-integration.md).
+
+## Theory 115 -- navigate from a loss to its supported history
+
+Theory 115 resolves the first categorical-excess campaign without producing
+a universal kernel. `Perf` formal gluing is valid, but the Koszul
+augmentation is conservative and non-full: objects survive while maps lose
+an exterior direction. Infinite Tor amplitude prevents either naive functor
+on the classical singular quotient. The correct exponent-sensitive route is
+instead
+
+\[
+ \text{marked lattice pair}\to\text{relative Tate index }R/(t^m)
+ \to S_m(\operatorname{Coh}_Z)\to m[Q].
+\]
+
+This upgrades the roadmap unit to
+
+\[
+ (\text{passage},\text{first loss},\text{relative receiver},
+ \text{exact history},\text{adapter},\text{source/variance guard}).
+\]
+
+The history field matters: `R/(t^2)` and `Q direct-sum Q` have the same
+supported `K_0` class but different t-actions and extension cells. Likewise,
+the lattice quotient and Koszul torsion have the same abstract cyclic type
+but different source attachments. The global relation complex must retain
+both distinctions.
+
+The recursive grammar now has 1,765 productions and stores 84 new reflective
+routes. Its first Theory 115 compression promotes the three-step relative
+Tate/index/history path only after native proof. The nodal conductor also
+reopens through pro-excision, establishing that old connectivity failures
+can sometimes be bypassed by changing the level of comparison rather than
+weakening a hypothesis.
+
+The next roadmap centre is a filtered, higher-rank categorical-excess
+calculus: test Smith-position lattice flags, filtered Hochschild/THH/TC
+observers, formal singular receivers, and a pro-local comparison with the
+Land--Tamme repair. See the
+[Theory 115 roadmap integration](theory115-roadmap-integration.md).

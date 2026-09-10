@@ -7818,3 +7818,53 @@ comparison adapter, and the source/variance guard that makes the adapter
 legal. These form a guarded observer span, not one universal coefficient
 ontology. See [Theory 114](theory-114.md) and the
 [categorical-excess frontier](theory114-successor-frontier.md).
+
+## Theory 115 -- formal-local categorical excess and exact history
+
+Works 2911--2958 turn the marked `t^2` coincidence into a typed local
+construction. Over the trait `R=Q[t]_(t)`, the generic normalized exterior
+generator and its integral representative form the lattice pair
+
+\[
+ t^2R\zeta=Rs_2\subset R\zeta.
+\]
+
+Its quotient is the supported object `R/(t^2)`. Braunling--Groechenig--
+Wolfson's relative Tate index realizes this quotient categorically, and its
+canonical t-adic filtration is a nonsplit object of the Waldhausen `S_2`
+construction. Thus the coefficient, its support, and its attachment history
+occupy distinct relative ranks. Passing to `K_0` returns `2[Q]` but forgets
+the extension shape.
+
+This object is isomorphic to the marked Koszul torsion, but the two source
+attachments are different. Their intrinsic bridge is the project-level
+boundary
+
+\[
+ b_{12}=t^2s_1+(x-ty)s_2,
+\]
+
+not an unmarked canonical equality. Formal gluing holds for both classical
+and derived `Perf` categories. The augmentation between them is conservative
+but non-full, has zero object kernel, and has a nonzero mapping defect. Its
+generic exterior augmentation has infinite Tor amplitude, so neither naive
+variance descends to the classical singular quotient.
+
+The lineage roles consequently sharpen. Poly supplies the syzygy and exact
+boundary; factorization becomes an integral lattice position and divisor;
+fold separates classical truncation, generic normalization, supported index,
+and exact-history stages; ETP types the rank-skipping transfer; Work2 gains a
+source-native `S_m` history and a conductor pro-excision reopening;
+object-per-relative-dimension places pair, quotient, extension flag, and
+decategorified class at successive ranks. EML remains a lawful lazy scalar
+compiler but gains no categorical proof role in this campaign.
+
+The reusable typed-complex unit is now
+
+\[
+ (\text{passage},\text{integral lattice defect},\text{supported object},
+ \text{exact history},\text{observer},\text{attachment/variance guards}).
+\]
+
+See [Theory 115](theory-115.md) and the
+[filtered categorical-excess frontier](theory115-successor-frontier.md).

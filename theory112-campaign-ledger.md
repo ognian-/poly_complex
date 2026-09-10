@@ -46,7 +46,7 @@ Status: active. Date: 2026-09-10.
 | 2774 | complete | domain and compact resolvent |
 | 2775 | complete | bounded commutators |
 | 2776 | complete | summability and heat trace |
-| 2777 | planned | gap-stratified perturbation |
+| 2777 | complete | gap-stratified perturbation |
 | 2778 | planned | resolvent-response convergence |
 | 2779 | planned | finite truncation control |
 | 2780 | planned | infinite JLO transgression |

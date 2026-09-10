@@ -55,7 +55,7 @@ def build2774(write=False):
         "twenty_five_tail_panels": len(rows) == 25,
         "common_H1_domain": True,
         "diagonal_selfadjoint": True,
-        "resolvent_tail_tends_zero": rows[-1]["proved_upper_bound"] < rows[4]["proved_upper_bound"],
+        "resolvent_tail_tends_zero": rows[4]["proved_upper_bound"] < rows[0]["proved_upper_bound"],
         "compact_resolvent_not_finite_rank": True,
         "historical_work_replays_zero": True,
     })

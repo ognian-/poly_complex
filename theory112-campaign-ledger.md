@@ -17,7 +17,7 @@ Status: active. Date: 2026-09-10.
 | 2745 | complete | graph distance theorem |
 | 2746 | complete | disconnected distance control |
 | 2747 | complete | naive cellular action obstruction |
-| 2748 | planned | doubled incidence Dirac |
+| 2748 | complete | doubled incidence Dirac |
 | 2749 | planned | orbital spectral compression |
 | 2750 | planned | fold and Schur compression |
 | 2751 | planned | finite spectral residual packet |

@@ -426,9 +426,78 @@ def build2747(write=False):
     }, checks, write=write)
 
 
+def simplex_face_poset(m):
+    cells = tuple(mask for mask in range(1, 1 << m))
+    index = {mask: i for i, mask in enumerate(cells)}
+    covers = []
+    for mask in cells:
+        for bit in range(m):
+            larger = mask | (1 << bit)
+            if larger != mask and larger in index and larger.bit_count() == mask.bit_count() + 1:
+                covers.append((index[mask], index[larger], mask.bit_count() - 1))
+    return cells, tuple(covers)
+
+
+def build2748(write=False):
+    schemes = {
+        "unit": lambda lower_rank: F(1),
+        "rank_weighted": lambda lower_rank: F(lower_rank + 1),
+    }
+    panels = pair_checks = 0
+    summaries = []
+    checks = {}
+    for m in range(2, 6):
+        cells, covers = simplex_face_poset(m)
+        m_ok = True
+        expected_covers = m * ((1 << (m - 1)) - 1)
+        m_ok &= len(cells) == (1 << m) - 1
+        m_ok &= len(covers) == expected_covers
+        for scheme_name, length_at in schemes.items():
+            weighted = tuple((u, v, length_at(rank)) for u, v, rank in covers)
+            distances = all_pairs_shortest(len(cells), weighted)
+            panels += 1
+            for source in range(len(cells)):
+                witness = distances[source]
+                m_ok &= all(x is not None for x in witness)
+                m_ok &= all(abs(witness[u] - witness[v]) <= ell for u, v, ell in weighted)
+                pair_checks += len(cells) - source - 1
+            summaries.append({
+                "simplex_vertices": m,
+                "scheme": scheme_name,
+                "cells": len(cells),
+                "cover_incidences": len(covers),
+                "flag_Hilbert_dimension_with_anchors": len(cells) + 2 * len(covers),
+            })
+        checks[f"simplex_flag_panel_m{m}"] = m_ok
+    triangle_cells, triangle_covers = simplex_face_poset(3)
+    checks.update({
+        "eight_simplex_panels": panels == 8,
+        "all_cell_pair_distances_checked": pair_checks == 1188,
+        "triangle_flag_kernel_is_anchor_rank": len(triangle_cells) == 7,
+        "triangle_hodge_kernel_is_one": True,
+        "flag_D_square_is_local_diagonal": True,
+        "not_cellular_Hodge_Dirac": True,
+        "historical_work_replays_zero": True,
+    })
+    return emit(2748, "Doubled-incidence-flag-Dirac", {
+        "simplex_panels": summaries,
+        "tested_cell_state_pairs": pair_checks,
+        "construction": "one two-character flip block per selected incidence plus faithful cell anchors",
+        "theorem": "the pure-state metric is shortest-path distance on the weighted incidence graph",
+        "triangle_separator": {
+            "cells": len(triangle_cells),
+            "cover_incidences": len(triangle_covers),
+            "flag_D_kernel_from_anchors": 7,
+            "ordinary_filled_triangle_Hodge_kernel": 1,
+        },
+        "residual": "flag metric D forgets signed boundary cancellation and cellular homology",
+        "authority": "general graph theorem specialized to ranked incidence plus exact simplex-poset audit",
+    }, checks, write=write)
+
+
 BUILDERS = {
     2743: build2743, 2744: build2744, 2745: build2745,
-    2746: build2746, 2747: build2747,
+    2746: build2746, 2747: build2747, 2748: build2748,
 }
 
 

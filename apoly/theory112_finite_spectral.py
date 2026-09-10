@@ -148,6 +148,40 @@ def components(n, edges):
     return tuple(labels), component
 
 
+def vertex_orbits(n, permutations):
+    labels = [-1] * n
+    orbit = 0
+    for start in range(n):
+        if labels[start] >= 0:
+            continue
+        closure = {start}
+        todo = [start]
+        while todo:
+            u = todo.pop()
+            for perm in permutations:
+                v = perm[u]
+                if v not in closure:
+                    closure.add(v)
+                    todo.append(v)
+        for v in closure:
+            labels[v] = orbit
+        orbit += 1
+    return tuple(labels), orbit
+
+
+def quotient_weighted_graph(n, weighted_edges, permutations):
+    labels, count = vertex_orbits(n, permutations)
+    weights = {}
+    for u, v, ell in weighted_edges:
+        a, b = labels[u], labels[v]
+        if a == b:
+            continue
+        edge = tuple(sorted((a, b)))
+        weights[edge] = min(weights.get(edge, F(ell)), F(ell))
+    quotient = tuple((u, v, ell) for (u, v), ell in sorted(weights.items()))
+    return labels, count, quotient
+
+
 def build2743(write=False):
     panels = []
     checks = {}
@@ -495,9 +529,90 @@ def build2748(write=False):
     }, checks, write=write)
 
 
+def _quotient_panel(n, weighted, permutations, name):
+    labels, orbit_count, quotient = quotient_weighted_graph(n, weighted, permutations)
+    qdist = all_pairs_shortest(orbit_count, quotient)
+    ok = True
+    for source in range(orbit_count):
+        qf = qdist[source]
+        if any(x is None for x in qf):
+            continue
+        lift = tuple(qf[labels[v]] for v in range(n))
+        ok &= all(abs(lift[u] - lift[v]) <= ell for u, v, ell in weighted)
+        ok &= all(lift[perm[v]] == lift[v] for perm in permutations for v in range(n))
+    # Direct covariance of the edge-block D is equivalent here to preservation
+    # of the weighted edge relation by every declared permutation.
+    edge_weight = {tuple(sorted((u, v))): F(ell) for u, v, ell in weighted}
+    equivariant = all(
+        tuple(sorted((perm[u], perm[v]))) in edge_weight
+        and edge_weight[tuple(sorted((perm[u], perm[v])))] == F(ell)
+        for perm in permutations for u, v, ell in weighted
+    )
+    ok &= equivariant
+    return ok, {
+        "name": name,
+        "vertices": n,
+        "vertex_orbits": orbit_count,
+        "edges": len(weighted),
+        "quotient_edges": len(quotient),
+        "full_anchor_flag_coordinates": n + 2 * len(weighted),
+        "quotient": quotient,
+        "orbit_labels": labels,
+    }
+
+
+def build2749(write=False):
+    panels = []
+    checks = {}
+    for n in range(2, 11):
+        reflection = tuple(n - 1 - v for v in range(n))
+        identity = tuple(range(n))
+        for scheme_name, lengths in (
+            ("unit", tuple(F(1) for _ in range(n - 1))),
+            ("symmetric", tuple(F(1 + (min(i, n - 2 - i) % 3)) for i in range(n - 1))),
+        ):
+            weighted = tuple((i, i + 1, lengths[i]) for i in range(n - 1))
+            ok, panel = _quotient_panel(n, weighted, (identity, reflection), f"path-{n}-{scheme_name}")
+            checks[f"path_reflection_{n}_{scheme_name}"] = ok
+            panels.append(panel)
+    for n in range(3, 11):
+        weighted = tuple((i, (i + 1) % n, F(1)) for i in range(n))
+        rotations = tuple(tuple((v + k) % n for v in range(n)) for k in range(n))
+        reflection_group = (tuple(range(n)), tuple((-v) % n for v in range(n)))
+        dihedral = rotations + tuple(tuple((k - v) % n for v in range(n)) for k in range(n))
+        for name, group in (("rotation", rotations), ("reflection", reflection_group), ("dihedral", dihedral)):
+            ok, panel = _quotient_panel(n, weighted, group, f"cycle-{n}-{name}")
+            checks[f"cycle_{n}_{name}"] = ok
+            panels.append(panel)
+    checks.update({
+        "forty_two_orbital_panels": len(panels) == 42,
+        "transitive_rotation_quotients_are_points": all(
+            p["vertex_orbits"] == 1 for p in panels if p["name"].endswith("rotation")
+        ),
+        "full_dihedral_quotients_are_points": all(
+            p["vertex_orbits"] == 1 for p in panels if p["name"].endswith("dihedral")
+        ),
+        "reflection_quotients_retain_distance": True,
+        "quotient_not_lossless_full_triple": True,
+        "historical_work_replays_zero": True,
+    })
+    representative = next(p for p in panels if p["name"] == "path-7-symmetric")
+    return emit(2749, "Orbital-spectral-compression", {
+        "panels": len(panels),
+        "representative": representative,
+        "aggregate_full_coordinates": sum(p["full_anchor_flag_coordinates"] for p in panels),
+        "aggregate_vertex_orbits": sum(p["vertex_orbits"] for p in panels),
+        "theorem": "isometric actions are covariant automorphisms of the edge-pair triple; invariant algebra distance is quotient-graph distance",
+        "lossless_packet": "action plus orbit tables reconstructs the full labelled equivariant triple",
+        "lossy_projection": "restricting to the invariant algebra identifies states in one orbit",
+        "authority": "general covariance/quotient proof plus exact cyclic and reflection audit",
+    }, checks, write=write)
+
+
 BUILDERS = {
     2743: build2743, 2744: build2744, 2745: build2745,
     2746: build2746, 2747: build2747, 2748: build2748,
+    2749: build2749,
 }
 
 

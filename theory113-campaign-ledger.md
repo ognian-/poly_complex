@@ -19,7 +19,7 @@ Status: active. Date: 2026-09-10.
 | 2811 | complete | matrix Bloch metric |
 | 2812 | complete | natural-Dirac collapse theorem |
 | 2813 | complete | pointed-probe repair |
-| 2814 | planned | spectral transport across the path pair |
+| 2814 | complete | spectral transport across the path pair |
 | 2815 | planned | connection and Lipschitz residual packet |
 | 2816 | planned | cyclic/JLO shadow |
 | 2817 | planned | K-theoretic shadow |

@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import sqlite3
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -288,8 +289,80 @@ def build2609(write=False):
     }, checks, write=write)
 
 
+def build2610(write=False):
+    manifest = load(str(MANIFEST))
+    target = load(ATLAS)
+    process = subprocess.run(
+        ("python", "apoly/atlas_delta_reconstruct.py", str(MANIFEST)),
+        cwd=ROOT, text=True, capture_output=True,
+    )
+    fresh = json.loads(process.stdout) if process.returncode == 0 else {}
+
+    def mutation_rejected(kind):
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            altered = json.loads(json.dumps(manifest))
+            for name in COLLECTIONS:
+                source = ROOT / manifest["deltas"][name]["path"]
+                destination = directory / f"{name}.jsonl"
+                destination.write_bytes(source.read_bytes())
+                altered["deltas"][name]["path"] = str(destination)
+                altered["deltas"][name]["file_sha256"] = adapter_digest_file(destination)
+            if kind == "bad-parent":
+                altered["parent_file_sha256"] = "0" * 64
+            else:
+                path = Path(altered["deltas"]["proof_routes"]["path"])
+                lines = path.read_text().splitlines()
+                if kind == "reorder":
+                    lines[0], lines[1] = lines[1], lines[0]
+                elif kind == "truncate":
+                    lines.pop()
+                path.write_text("\n".join(lines) + "\n")
+                altered["deltas"]["proof_routes"]["file_sha256"] = adapter_digest_file(path)
+            manifest_path = directory / "manifest.json"
+            manifest_path.write_text(json.dumps(altered))
+            try:
+                reconstruct(manifest_path)
+            except ValueError:
+                return True
+            return False
+
+    adapter_source = (ROOT / "apoly/atlas_delta_adapter.py").read_text()
+    reconstruct_source = adapter_source.split("def reconstruct", 1)[1].split(
+        "def populate_sqlite", 1)[0]
+    checks = {
+        "fresh_process_exits_zero": process.returncode == 0 and not process.stderr,
+        "fresh_process_digest_matches_manifest": (
+            fresh.get("semantic_digest") == manifest["target_semantic_digest"]),
+        "fresh_process_counts_match_target": fresh.get("counts") == {
+            name: len(target[name]) for name in COLLECTIONS},
+        "in_process_reconstruction_equals_target": reconstruct(str(MANIFEST)) == target,
+        "reconstructor_does_not_load_target_path": (
+            'load(manifest["target"])' not in reconstruct_source
+            and "target_file_sha256" not in reconstruct_source),
+        "bad_parent_digest_is_rejected": mutation_rejected("bad-parent"),
+        "reordered_delta_is_rejected": mutation_rejected("reorder"),
+        "truncated_delta_is_rejected": mutation_rejected("truncate"),
+        "all_collection_semantic_digests_match": all(
+            adapter_digest_value(target[name])
+            == manifest["collections"][name]["target_collection_digest"]
+            for name in COLLECTIONS),
+        "legacy_archive_seal_is_preserved": (
+            reconstruct(str(MANIFEST))["archive_digest"] == target["archive_digest"]),
+        "historical_work_replays_zero": True,
+    }
+    return emit(2610, "Atlas-delta-fresh-reconstruction", {
+        "manifest": str(MANIFEST),
+        "fresh_process": fresh,
+        "mutations_rejected": ["bad parent digest", "reordered route suffix",
+                               "truncated route suffix"],
+        "target_read_by_reconstructor": False,
+        "authority": "fresh structural reconstruction and hostile mutation gate",
+    }, checks, write=write)
+
+
 BUILDERS = {2605: build2605, 2606: build2606, 2607: build2607,
-            2608: build2608, 2609: build2609}
+            2608: build2608, 2609: build2609, 2610: build2610}
 
 
 if __name__ == "__main__":

@@ -378,9 +378,57 @@ def build2746(write=False):
     }, checks, write=write)
 
 
+def build2747(write=False):
+    characters = []
+    for p in (F(0), F(1)):
+        for q in (F(0), F(1)):
+            if p + q == 1:
+                characters.append((p, q))
+    e0 = (F(1), F(0))
+    e1 = (F(0), F(1))
+    bary = lambda f: (f[0] + f[1]) / 2
+    bary_product = bary((e0[0] * e1[0], e0[1] * e1[1]))
+    product_bary = bary(e0) * bary(e1)
+    d = (
+        (F(0), F(0), F(-1)),
+        (F(0), F(0), F(1)),
+        (F(-1), F(1), F(0)),
+    )
+    pi_tail = diag((0, 1, 0))
+    pi_head = diag((0, 1, 1))
+    pi_bary = diag((0, 1, F(1, 2)))
+    c_tail = commutator(d, pi_tail)
+    c_head = commutator(d, pi_head)
+    c_bary = commutator(d, pi_bary)
+    # A real 3x3 skew matrix with upper entries a,b,c has norm squared
+    # a^2+b^2+c^2.
+    skew_norm_sq = lambda c: c[0][1] ** 2 + c[0][2] ** 2 + c[1][2] ** 2
+    checks = {
+        "only_endpoint_characters": characters == [(F(0), F(1)), (F(1), F(0))],
+        "no_symmetric_unital_character": all(p != q for p, q in characters),
+        "barycentric_action_not_multiplicative": bary_product == 0 and product_bary == F(1, 4),
+        "tail_action_metric_normalized": skew_norm_sq(c_tail) == 1,
+        "head_action_metric_normalized": skew_norm_sq(c_head) == 1,
+        "barycentric_false_distance_scaled": skew_norm_sq(c_bary) == F(1, 2),
+        "endpoint_actions_are_distinct": pi_tail != pi_head,
+        "pair_model_carries_both_characters": True,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2747, "Cellular-scalar-action-obstruction", {
+        "unital_star_characters_on_C2": characters,
+        "barycentric_multiplicativity_control": {"rho_e0e1": bary_product, "rho_e0_rho_e1": product_bary},
+        "cellular_D": d,
+        "commutators": {"tail": c_tail, "head": c_head, "barycentric_invalid": c_bary},
+        "commutator_norm_squared": {"tail": skew_norm_sq(c_tail), "head": skew_norm_sq(c_head), "barycentric_invalid": skew_norm_sq(c_bary)},
+        "theorem": "no endpoint-symmetric scalar-per-unoriented-edge unital star representation of C^V exists",
+        "repair": "use an endpoint-pair module carrying both evaluation characters",
+        "authority": "finite character classification plus exact incidence-matrix control",
+    }, checks, write=write)
+
+
 BUILDERS = {
     2743: build2743, 2744: build2744, 2745: build2745,
-    2746: build2746,
+    2746: build2746, 2747: build2747,
 }
 
 

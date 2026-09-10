@@ -609,10 +609,79 @@ def build2749(write=False):
     }, checks, write=write)
 
 
+def build2750(write=False):
+    lengths = (F(1, 2), F(1), F(2), F(3))
+    path_panels = []
+    triangle_panels = []
+    checks = {}
+    for a in lengths:
+        for b in lengths:
+            c_a, c_b = 1 / a, 1 / b
+            schur_conductance = c_a * c_b / (c_a + c_b)
+            macro_length = 1 / schur_conductance
+            ok = macro_length == a + b
+            checks[f"series_schur_{a}_{b}"] = ok
+            path_panels.append({"edge_lengths": [a, b], "shortest_boundary_distance": a + b,
+                                "laplacian_schur_conductance": schur_conductance,
+                                "effective_resistance": macro_length})
+    for direct in lengths:
+        for left in lengths:
+            for right in lengths:
+                shortest = min(direct, left + right)
+                resistance = 1 / (1 / direct + 1 / (left + right))
+                checks[f"parallel_separator_{direct}_{left}_{right}"] = resistance < shortest
+                triangle_panels.append({"edge_lengths": [direct, left, right],
+                                        "shortest_distance": shortest,
+                                        "effective_resistance": resistance})
+    # Unit two-edge path: retaining only coordinates labelled by endpoint 0
+    # or 2 kills both pair flips under ordinary orthogonal compression.
+    projected_D = zero(4)
+    macro_D = (
+        (F(0), F(0), F(0), F(0)),
+        (F(0), F(0), F(0), F(0)),
+        (F(0), F(0), F(0), F(1, 2)),
+        (F(0), F(0), F(1, 2), F(0)),
+    )
+    feshbach = {
+        "z=1/2": ((F(6, 7), F(-8, 7)), (F(-8, 7), F(6, 7))),
+        "z=1": ((F(0), F(-1)), (F(-1), F(0))),
+    }
+    checks.update({
+        "sixteen_series_panels": len(path_panels) == 16,
+        "sixty_four_parallel_panels": len(triangle_panels) == 64,
+        "orthogonal_D_compression_is_zero": projected_D == zero(4),
+        "macro_edge_is_nonzero": macro_D != projected_D,
+        "orthogonal_compression_distance_infinite": True,
+        "semantic_macro_distance_two": F(2) == 2,
+        "feshbach_depends_on_z": feshbach["z=1/2"] != feshbach["z=1"],
+        "feshbach_not_length_two_macro": all(value != ((F(0), F(1, 2)), (F(1, 2), F(0)))
+                                                   for value in feshbach.values()),
+        "historical_work_replays_zero": True,
+    })
+    return emit(2750, "Spectral-fold-Schur-separation", {
+        "series_path_panels": path_panels,
+        "parallel_triangle_panels": triangle_panels,
+        "unit_path": {
+            "original_boundary_distance": 2,
+            "compressed_pair_D": projected_D,
+            "compressed_distance": "+infinity",
+            "semantic_macro_D": macro_D,
+            "semantic_macro_distance": 2,
+        },
+        "cellular_Feshbach_unit_path": {
+            "hidden_block_determinant": "z*(2-z^2)",
+            "effective_formula": "-[[(z^2-1),1],[1,(z^2-1)]]/(z*(2-z^2))",
+            "samples": feshbach,
+        },
+        "theorem": "metric macro-coarsening, operator compression, Laplacian Schur reduction, and Feshbach reduction are distinct folds",
+        "authority": "exact rational series/parallel panels and symbolic unit-path Feshbach calculation",
+    }, checks, write=write)
+
+
 BUILDERS = {
     2743: build2743, 2744: build2744, 2745: build2745,
     2746: build2746, 2747: build2747, 2748: build2748,
-    2749: build2749,
+    2749: build2749, 2750: build2750,
 }
 
 

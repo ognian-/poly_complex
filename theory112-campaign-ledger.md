@@ -58,7 +58,7 @@ Status: active. Date: 2026-09-10.
 | 2786 | complete | changing-amplitude non-lci family |
 | 2787 | complete | singular spectral regularity gate |
 | 2788 | complete | spectral/singular observer comparison |
-| 2789 | planned | topological-singular receiver theorem |
+| 2789 | complete | topological-singular receiver theorem |
 | 2790 | planned | Conjecture 5.8 combined verdict |
 | 2791 | planned | reflective search freeze |
 | 2792 | planned | spectral grammar delta |

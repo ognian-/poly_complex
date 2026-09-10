@@ -45,19 +45,19 @@ Status: active. Date: 2026-09-10.
 | 2837 | complete | JLO transgression residual |
 | 2838 | complete | fourteen-address equivariance |
 | 2839 | complete | AdjUX realization verdict |
-| 2840 | planned | derived-spectral receiver definition |
-| 2841 | planned | Artin lci resolution |
-| 2842 | planned | Artin non-lci resolution |
-| 2843 | planned | Artin Hodge fingerprints |
-| 2844 | planned | Artin dg-quotient comparison |
-| 2845 | planned | flat degeneration construction |
-| 2846 | planned | exact flatness theorem |
-| 2847 | planned | generic lci fibre |
-| 2848 | planned | special non-lci fibre |
-| 2849 | planned | flat-family resolution comparison |
-| 2850 | planned | derived Hodge response |
-| 2851 | planned | base-change relative receiver |
-| 2852 | planned | derived-spectral theorem |
+| 2840 | complete | derived-spectral receiver definition |
+| 2841 | complete | Artin lci resolution |
+| 2842 | complete | Artin non-lci resolution |
+| 2843 | complete | Artin Hodge fingerprints |
+| 2844 | complete | Artin dg-quotient comparison |
+| 2845 | complete | flat degeneration construction |
+| 2846 | complete | exact flatness theorem |
+| 2847 | complete | generic lci fibre |
+| 2848 | complete | special non-lci fibre |
+| 2849 | complete | flat-family resolution comparison |
+| 2850 | complete | derived Hodge response |
+| 2851 | complete | base-change relative receiver |
+| 2852 | complete | derived-spectral theorem |
 | 2853 | planned | four-front relative-receiver theorem |
 | 2854 | planned | fold/ETP/EML/factorization adapters |
 | 2855 | planned | object-per-relative-dimension theorem |

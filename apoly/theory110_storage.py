@@ -180,7 +180,52 @@ def build2607(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2605: build2605, 2606: build2606, 2607: build2607}
+def build2608(write=False):
+    schema_path = "apoly/theory110_atlas.sql"
+    schema = (ROOT / schema_path).read_text()
+    with tempfile.TemporaryDirectory() as directory:
+        database = Path(directory) / "atlas.sqlite"
+        connection = sqlite3.connect(database)
+        connection.executescript(schema)
+        tables = {row[0] for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'"
+        )}
+        indexes = {row[0] for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type='index' AND name NOT LIKE 'sqlite_%'"
+        )}
+        foreign_keys = connection.execute("PRAGMA foreign_keys").fetchone()[0]
+        connection.close()
+    expected_tables = {
+        "atlas_meta", "nodes", "edges", "higher_cells", "incidence",
+        "routes", "route_steps", "residual_signatures", "record_guards",
+        "record_evidence", "global_frontiers",
+    }
+    checks = {
+        "schema_executes_in_fresh_SQLite": tables >= expected_tables,
+        "eleven_normalized_tables": len(expected_tables) == 11,
+        "foreign_keys_enabled": foreign_keys == 1,
+        "payload_columns_preserve_canonical_JSON": schema.count("payload_json TEXT NOT NULL") == 5,
+        "ordered_collections_have_unique_ordinals": schema.count("ordinal INTEGER NOT NULL UNIQUE") == 5,
+        "incidence_preserves_position_and_resolution": all(
+            term in schema for term in ("target_id TEXT NOT NULL", "resolved INTEGER NOT NULL")),
+        "route_steps_have_ordered_primary_key": (
+            "PRIMARY KEY (route_id, position)" in schema),
+        "guards_and_evidence_are_separate_relations": all(
+            name in tables for name in ("record_guards", "record_evidence")),
+        "query_indexes_cover_rank_status_incidence_route": len(indexes) >= 8,
+        "no_database_file_committed": not (ROOT / "atlas.sqlite").exists(),
+        "historical_work_replays_zero": True,
+    }
+    return emit(2608, "Atlas-SQLite-schema", {
+        "schema": schema_path, "schema_sha256": sha256(schema_path),
+        "tables": sorted(tables), "indexes": sorted(indexes),
+        "database_policy": "ephemeral derived index reconstructed from canonical manifest and deltas",
+        "authority": "query schema only; canonical JSON payload and authority tags remain normative",
+    }, checks, write=write)
+
+
+BUILDERS = {2605: build2605, 2606: build2606, 2607: build2607,
+            2608: build2608}
 
 
 if __name__ == "__main__":

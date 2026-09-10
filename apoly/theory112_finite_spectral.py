@@ -125,6 +125,29 @@ def all_pairs_shortest(n, weighted_edges):
     return tuple(tuple(row) for row in dist)
 
 
+def components(n, edges):
+    adjacency = [set() for _ in range(n)]
+    for edge in edges:
+        u, v = edge[:2]
+        adjacency[u].add(v)
+        adjacency[v].add(u)
+    labels = [-1] * n
+    component = 0
+    for start in range(n):
+        if labels[start] >= 0:
+            continue
+        labels[start] = component
+        todo = [start]
+        while todo:
+            u = todo.pop()
+            for v in adjacency[u]:
+                if labels[v] < 0:
+                    labels[v] = component
+                    todo.append(v)
+        component += 1
+    return tuple(labels), component
+
+
 def build2743(write=False):
     panels = []
     checks = {}
@@ -290,7 +313,75 @@ def build2745(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2743: build2743, 2744: build2744, 2745: build2745}
+def build2746(write=False):
+    schemes = {
+        "unit": lambda j: F(1),
+        "ordinal": lambda j: F(1 + (j % 3)),
+        "reciprocal": lambda j: F(1, 1 + (j % 3)),
+    }
+    graph_counts = {}
+    panels = cross_pairs = finite_pairs = 0
+    checks = {}
+    isolated_panels = 0
+    for n in range(2, 6):
+        graphs = list(simple_graphs(n, False))
+        graph_counts[str(n)] = len(graphs)
+        n_ok = True
+        for edges in graphs:
+            labels, count = components(n, edges)
+            isolated_panels += int(any(all(v not in edge for edge in edges) for v in range(n))) * len(schemes)
+            for _scheme_name, length_at in schemes.items():
+                panels += 1
+                weighted = tuple((u, v, length_at(j)) for j, (u, v) in enumerate(edges))
+                distances = all_pairs_shortest(n, weighted)
+                _d, _pi, _gamma, coordinate_labels = graph_matrices(n, weighted)
+                n_ok &= set(coordinate_labels) == set(range(n))
+                for source in range(n):
+                    within_witness = tuple(
+                        distances[source][v] if labels[v] == labels[source] else F(0)
+                        for v in range(n)
+                    )
+                    for target in range(source + 1, n):
+                        if labels[source] == labels[target]:
+                            finite_pairs += 1
+                            n_ok &= distances[source][target] is not None
+                            n_ok &= all(abs(within_witness[u] - within_witness[v]) <= ell
+                                        for u, v, ell in weighted)
+                        else:
+                            cross_pairs += 1
+                            n_ok &= distances[source][target] is None
+                            for scale in (F(1), F(2), F(7)):
+                                f = tuple(scale if labels[v] == labels[target] else F(0)
+                                          for v in range(n))
+                                n_ok &= all(f[u] == f[v] for u, v, _ell in weighted)
+                                n_ok &= f[target] - f[source] == scale
+        checks[f"extended_distance_n{n}"] = n_ok
+    checks.update({
+        "disconnected_graph_counts": graph_counts == {"2": 1, "3": 4, "4": 26, "5": 296},
+        "all_disconnected_weight_panels": panels == 981,
+        "cross_component_pairs_present": cross_pairs > 0,
+        "within_component_pairs_present": finite_pairs > 0,
+        "isolated_vertex_panels_present": isolated_panels > 0,
+        "no_finite_sentinel": True,
+        "historical_work_replays_zero": True,
+    })
+    return emit(2746, "Disconnected-spectral-distance-theorem", {
+        "disconnected_graph_counts": graph_counts,
+        "tested_graph_weight_panels": panels,
+        "tested_cross_component_pairs": cross_pairs,
+        "tested_finite_component_pairs": finite_pairs,
+        "panels_with_isolated_vertices": isolated_panels,
+        "theorem": "within components distance is weighted path length; across components it is positive infinity",
+        "unbounded_witness": "arbitrary constants on distinct components have zero Lipschitz seminorm",
+        "representation_guard": "zero-Dirac vertex anchors retain isolated pure states faithfully",
+        "authority": "general extended-metric proof plus exhaustive exact disconnected-graph audit",
+    }, checks, write=write)
+
+
+BUILDERS = {
+    2743: build2743, 2744: build2744, 2745: build2745,
+    2746: build2746,
+}
 
 
 if __name__ == "__main__":

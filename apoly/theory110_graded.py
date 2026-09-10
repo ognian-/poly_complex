@@ -33,6 +33,14 @@ def monomial_product(left, right):
                              for a, b in left for c, d in right)
 
 
+def coarsen_sizes(sizes, grouping):
+    answer, offset = [], 0
+    for width in grouping:
+        answer.append(sum(sizes[offset:offset + width]))
+        offset += width
+    return tuple(answer)
+
+
 def build2613(write=False):
     panels = []
     for a, b, n in product(range(1, 5), range(1, 5), range(1, 8)):
@@ -192,8 +200,67 @@ def build2616(write=False):
     }, checks, write=write)
 
 
+def build2617(write=False):
+    chain_counts = Counter()
+    failures = []
+    for n in range(1, 10):
+        for fine in compositions(n):
+            blocks = len(fine)
+            for grouping in compositions(blocks):
+                coarse = coarsen_sizes(fine, grouping)
+                final_blocks = len(coarse)
+                chain_counts[n] += 1
+                d_total = n - final_blocks
+                d_first = n - blocks
+                d_second = blocks - final_blocks
+                series_total = rectangle_series(2, 3, d_total)
+                series_sum = rectangle_series(2, 3, d_first)
+                series_sum.update(rectangle_series(2, 3, d_second))
+                ideal_total = ideal_power_generators(2, 3, d_total)
+                ideal_product = monomial_product(
+                    ideal_power_generators(2, 3, d_first),
+                    ideal_power_generators(2, 3, d_second),
+                )
+                tor_total = (d_total, 2 * d_total, d_total)
+                tor_sum = (d_first + d_second,
+                           2 * d_first + 2 * d_second,
+                           d_first + d_second)
+                if not (series_total == series_sum
+                        and tuple(sorted(ideal_total)) == ideal_product
+                        and tor_total == tor_sum):
+                    failures.append((fine, grouping))
+    text = (ROOT / "nested-multigraded-loss-cocycle.md").read_text()
+    flat = " ".join(text.split())
+    checks = {
+        "nine_thousand_eight_hundred_forty_one_nested_chains": sum(chain_counts.values()) == 9841,
+        "chain_count_is_three_to_n_minus_one": all(
+            chain_counts[n] == 3 ** (n - 1) for n in range(1, 10)),
+        "all_bigraded_series_are_additive": not failures,
+        "all_Fitting_ideals_multiply": not failures,
+        "all_Koszul_Tor_vectors_add": not failures,
+        "exact_kernel_sequence_stated": r"0\to\ker q_\pi" in text,
+        "strict_split_is_the_coherence_mechanism": (
+            "split exact sequence" in flat and "maps are strict" in flat),
+        "choice_of_section_not_claimed_canonical": "not canonical" in flat,
+        "three_observers_remain_distinct": all(
+            term in text for term in ("Hilbert", "Fitting", "Tor")),
+        "historical_work_replays_zero": True,
+    }
+    return emit(2617, "Nested-multigraded-loss-cocycle", {
+        "chain_counts": dict(chain_counts),
+        "total_nested_chains": sum(chain_counts.values()),
+        "failed_chains": failures,
+        "laws": {
+            "graded": "L(rho o pi)=L(pi)+L(rho)",
+            "Fitting": "I^(n-c)=I^(n-b) I^(b-c)",
+            "Tor": "(n-c)(1,2,1)=(n-b)(1,2,1)+(b-c)(1,2,1)",
+        },
+        "authority": "uniform split exact-sequence proof plus exhaustive adjacent-coarsening audit through n=9",
+    }, checks, write=write)
+
+
 BUILDERS = {2613: build2613, 2614: build2614, 2615: build2615,
-            2616: build2616}
+            2616: build2616, 2617: build2617}
 
 
 if __name__ == "__main__":

@@ -61,7 +61,7 @@ Status: active. Date: 2026-09-10.
 | 2789 | complete | topological-singular receiver theorem |
 | 2790 | complete | Conjecture 5.8 combined verdict |
 | 2791 | complete | reflective search freeze |
-| 2792 | planned | spectral grammar delta |
+| 2792 | complete | spectral grammar delta |
 | 2793 | planned | recursive candidate search |
 | 2794 | planned | native promotion dispositions |
 | 2795 | planned | Lean formal core |

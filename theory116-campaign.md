@@ -1,6 +1,6 @@
 # Theory 116 -- Higher-Rank Excess and Filtered Cyclotomic Localization
 
-Status: theorem synthesis complete; independent review and capstone pending.
+Status: complete discovery campaign; independently capped.
 Date: 2026-09-10.
 Works 2959--3014.
 
@@ -64,7 +64,7 @@ Lean; the recursive atlas and grammar reconstruct exactly; and an independent
 capstone separates proved theorems, guarded source applications, and open
 receivers.
 
-The native and synthesis phases through Work 3012 are complete. Works 3013
-and 3014 remain the independent review and final capstone gates.
+The native, reflective, formal, clean-room, recursive-integration, synthesis,
+independent-review, and final capstone gates all pass through Work 3014.
 
 > **Freeze evidence, not ontology.**

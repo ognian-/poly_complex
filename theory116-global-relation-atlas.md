@@ -41,4 +41,12 @@ Every higher incidence resolves to an evidence edge. Both grammar and atlas
 reconstruct content- and semantics-exactly from the recursive manifests. This
 is the **canonical recursive default** for Theory 116.
 
+## Final closure delta
+
+The final manifest at `atlas-deltas/theory116/final/manifest.json` appends
+Works 3010--3014 and one independent closure cell to the Work-3010 atlas. It
+does not rewrite the earlier delta. The resulting global counts are 2,726
+nodes, 3,889 edges, 3,451 higher cells, 121,185 proof routes, and 1,672
+residual signatures.
+
 > **Freeze evidence, not ontology.**

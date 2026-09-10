@@ -1,6 +1,6 @@
 # Theory 116 campaign ledger
 
-Status: synthesis complete; independent capstone pending. Date: 2026-09-10.
+Status: complete. Date: 2026-09-10.
 
 | Work | status | lane |
 |---:|---|---|
@@ -13,7 +13,7 @@ Status: synthesis complete; independent capstone pending. Date: 2026-09-10.
 | 3010 | complete | recursive grammar and atlas |
 | 3011 | complete | cross-lineage consequences |
 | 3012 | complete | theorem and roadmap synthesis |
-| 3013 | pending | independent campaign review |
-| 3014 | pending | final capstone and recursive closure |
+| 3013 | complete | independent campaign review |
+| 3014 | complete | final capstone and recursive closure |
 
 > **Freeze evidence, not ontology.**

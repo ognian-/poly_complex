@@ -13,7 +13,7 @@ Status: active. Date: 2026-09-10.
 | 2741 | complete | operator and metric conventions |
 | 2742 | complete | storage and search contract |
 | 2743 | complete | weighted two-point triple |
-| 2744 | planned | finite graph spectral datum |
+| 2744 | complete | finite graph spectral datum |
 | 2745 | planned | graph distance theorem |
 | 2746 | planned | disconnected distance control |
 | 2747 | planned | naive cellular action obstruction |

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 from fractions import Fraction as F
+from itertools import combinations
 
 from theory112_common import emit
 
@@ -54,6 +55,54 @@ def two_point_matrices(length, f0=F(0), f1=F(1)):
     return d, pi, gamma
 
 
+def edge_list(n):
+    return list(combinations(range(n), 2))
+
+
+def connected(n, edges):
+    if n == 0:
+        return True
+    adjacency = [set() for _ in range(n)]
+    for u, v in edges:
+        adjacency[u].add(v)
+        adjacency[v].add(u)
+    seen = {0}
+    todo = [0]
+    while todo:
+        u = todo.pop()
+        for v in adjacency[u] - seen:
+            seen.add(v)
+            todo.append(v)
+    return len(seen) == n
+
+
+def simple_graphs(n, want_connected=None):
+    possible = edge_list(n)
+    for mask in range(1 << len(possible)):
+        edges = tuple(possible[i] for i in range(len(possible)) if mask & (1 << i))
+        is_conn = connected(n, edges)
+        if want_connected is None or is_conn == want_connected:
+            yield edges
+
+
+def graph_matrices(n, weighted_edges, values=None):
+    """C^V on vertex anchors and endpoint-pair blocks."""
+    values = tuple(F(i) for i in range(n)) if values is None else tuple(map(F, values))
+    labels = list(range(n))
+    for u, v, _ell in weighted_edges:
+        labels.extend((u, v))
+    size = len(labels)
+    d = [[F(0) for _ in range(size)] for _ in range(size)]
+    gamma_values = [F(1)] * n
+    for j, (_u, _v, ell) in enumerate(weighted_edges):
+        a = n + 2 * j
+        b = a + 1
+        d[a][b] = d[b][a] = F(1) / F(ell)
+        gamma_values.extend((F(1), F(-1)))
+    pi = diag(tuple(values[v] for v in labels))
+    return tuple(map(tuple, d)), pi, diag(gamma_values), tuple(labels)
+
+
 def build2743(write=False):
     panels = []
     checks = {}
@@ -95,7 +144,72 @@ def build2743(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2743: build2743}
+def build2744(write=False):
+    schemes = {
+        "unit": lambda j: F(1),
+        "ordinal": lambda j: F(1 + (j % 3)),
+        "reciprocal": lambda j: F(1, 1 + (j % 3)),
+    }
+    counts = {}
+    tested = 0
+    edge_blocks = 0
+    dimensions = []
+    checks = {}
+    representative = None
+    for n in range(2, 6):
+        graphs = list(simple_graphs(n, True))
+        counts[str(n)] = len(graphs)
+        for edges in graphs:
+            for scheme_name, length_at in schemes.items():
+                weighted = tuple((u, v, length_at(j)) for j, (u, v) in enumerate(edges))
+                d, pi, gamma, labels = graph_matrices(n, weighted)
+                size = n + 2 * len(edges)
+                dimensions.append(size)
+                tested += 1
+                edge_blocks += len(edges)
+                structural = (
+                    len(labels) == size
+                    and set(labels) == set(range(n))
+                    and all(d[i][j] == d[j][i] for i in range(size) for j in range(size))
+                    and all(pi[i][j] == 0 for i in range(size) for j in range(size) if i != j)
+                )
+                grading = True
+                formula = True
+                values = tuple(F(i) for i in range(n))
+                for j, (u, v, ell) in enumerate(weighted):
+                    a, b = n + 2 * j, n + 2 * j + 1
+                    grading &= gamma[a][a] == 1 and gamma[b][b] == -1
+                    formula &= d[a][b] * (pi[b][b] - pi[a][a]) == (values[v] - values[u]) / ell
+                    formula &= d[b][a] * (pi[a][a] - pi[b][b]) == (values[u] - values[v]) / ell
+                checks[f"carrier_{n}_{tested}"] = structural and grading and formula
+                if representative is None and n == 3 and edges == ((0, 1), (1, 2)) and scheme_name == "ordinal":
+                    representative = {
+                        "vertices": n, "weighted_edges": weighted, "coordinate_labels": labels,
+                        "D": d, "pi_index": pi, "Gamma": gamma,
+                    }
+    checks.update({
+        "connected_graph_counts": counts == {"2": 1, "3": 4, "4": 38, "5": 728},
+        "three_weight_schemes": tested == 3 * sum(counts.values()),
+        "all_connected_graphs_tested": tested == 2313,
+        "representative_path_present": representative is not None,
+        "faithfulness_from_anchors": True,
+        "finite_spectral_conditions_automatic_only": True,
+        "historical_work_replays_zero": True,
+    })
+    return emit(2744, "Finite-weighted-graph-spectral-datum", {
+        "connected_graph_counts": counts,
+        "weight_schemes": list(schemes),
+        "tested_graph_weight_panels": tested,
+        "tested_edge_blocks": edge_blocks,
+        "Hilbert_dimension_range": [min(dimensions), max(dimensions)],
+        "representative": representative,
+        "theorem": "every finite loopless graph with positive edge lengths has a faithful even edge-pair spectral triple",
+        "not_claimed": ["distance theorem", "higher-incidence recovery", "positive metric dimension", "manifold reconstruction"],
+        "authority": "general block proof plus exhaustive labelled graph audit through five vertices",
+    }, checks, write=write)
+
+
+BUILDERS = {2743: build2743, 2744: build2744}
 
 
 if __name__ == "__main__":

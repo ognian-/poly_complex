@@ -35,7 +35,7 @@ Status: active. Date: 2026-09-10.
 | 2763 | complete | chain/cochain variance adapter |
 | 2764 | complete | finite JLO definition |
 | 2765 | complete | entire cyclic closure |
-| 2766 | planned | two-point JLO computation |
+| 2766 | complete | two-point JLO computation |
 | 2767 | planned | graph Chern pairing |
 | 2768 | planned | HKR/de Rham bridge |
 | 2769 | planned | orientation-cycle gate |

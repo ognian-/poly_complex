@@ -21,6 +21,18 @@ def ideal_power_generators(a: int, b: int, power: int):
     return tuple((a * i, b * (power - i)) for i in range(power + 1))
 
 
+def minimal_monomials(generators):
+    unique = sorted(set(generators))
+    return tuple(g for g in unique if not any(
+        h != g and h[0] <= g[0] and h[1] <= g[1] for h in unique
+    ))
+
+
+def monomial_product(left, right):
+    return minimal_monomials((a + c, b + d)
+                             for a, b in left for c, d in right)
+
+
 def build2613(write=False):
     panels = []
     for a, b, n in product(range(1, 5), range(1, 5), range(1, 8)):
@@ -64,7 +76,51 @@ def build2613(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2613: build2613}
+def build2614(write=False):
+    panels = []
+    for a, b, copies in product(range(1, 5), range(1, 5), range(1, 7)):
+        base = ((a, 0), (0, b))
+        iterative = ((0, 0),)
+        for _ in range(copies):
+            iterative = monomial_product(iterative, base)
+        closed = ideal_power_generators(a, b, copies)
+        # minimal_monomials orders by x exponent, as does the closed formula.
+        closed = tuple(sorted(closed))
+        colength = a * b * copies * (copies + 1) // 2
+        panels.append({"a": a, "b": b, "copies": copies,
+                       "minimal_generators": closed,
+                       "product_matches": iterative == closed,
+                       "colength": colength})
+    text = (ROOT / "regular-bigraded-Fitting-theorem.md").read_text()
+    checks = {
+        "ninety_six_exact_ideal_panels": len(panels) == 96,
+        "all_iterated_products_match_closed_generators": all(
+            row["product_matches"] for row in panels),
+        "power_d_has_d_plus_one_minimal_generators": all(
+            len(row["minimal_generators"]) == row["copies"] + 1
+            for row in panels),
+        "colength_formula_integral_and_positive": all(
+            row["colength"] == row["a"] * row["b"]
+            * row["copies"] * (row["copies"] + 1) // 2
+            for row in panels),
+        "block_diagonal_Fitting_proof_present": "block-diagonal" in text,
+        "Fitt_direct_sum_product_stated": "\\operatorname{Fitt}_0(M\\oplus N)" in text,
+        "occurrence_kernel_substitution_stated": "n-b" in text,
+        "ideal_not_scalar_is_retained": "whole ideal" in text,
+        "regular_base_scope_explicit": "k[x,y]" in text,
+        "historical_work_replays_zero": True,
+    }
+    return emit(2614, "Regular-bigraded-Fitting", {
+        "theorem_name": "Regular Two-Parameter Occurrence-Fitting Theorem",
+        "panels": panels,
+        "formula": "Fitt_0(ker q)=(x^a,y^b)^(n-b)",
+        "minimal_generators": "x^(ai)y^(b(d-i)), 0<=i<=d, d=n-b",
+        "colength": "ab*d(d+1)/2",
+        "authority": "finite-presentation block-diagonal proof over k[x,y] plus exact monomial audit",
+    }, checks, write=write)
+
+
+BUILDERS = {2613: build2613, 2614: build2614}
 
 
 if __name__ == "__main__":

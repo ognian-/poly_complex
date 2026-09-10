@@ -7917,3 +7917,50 @@ The typed-complex unit is now
 
 See [Theory 116](theory-116.md) and the
 [pointed spectral successor frontier](theory116-successor-frontier.md).
+
+## Theory 117 -- presentation descent and incidence residuals
+
+Works 3015--3070 test whether the selected point can be carried into a
+spectral observer and whether formal, homological, pro, and multiparameter
+axes can coexist without being flattened.  The first answer is sharply
+split.  The canonical nilpotent action and its power-rank profile recover the
+Smith partition, and filtered relative HH0 plus a derived coefficient word
+separate `(1,3)` from `(2,2)`.  Ordinary traces collide.  A Smith matrix
+treated as an endomorphism can separate only after a noncanonical
+source-target identification.  Thus pointedness must descend through the
+native presentation groupoid before any trace theorem is invoked.
+
+The nonregular wall acquires complementary receivers.  A finite DG quotient
+turns its exact sequences into two shifts, while the coherent factorization
+`(y,y^2)` sees parity modules carrying `x-ty` and `x`; formal support instead
+sees the base annihilator `t^2`.  Coderived machinery licenses the ambient
+receiver but does not manufacture detection.  Coherent pre-quotient history
+and noncompact bar data remain distinct from the finite compact probe.
+
+The pro/Tor experiment proves that two indices can form a genuine external
+grid while still lacking a categorical comparison.  A constant residual
+grid permits finite interchange; a triangular Mittag--Leffler control shows
+that inverse limit need not commute with unbounded direct-sum realization.
+
+In two parameters, equal divisor shadows are separated by the canonical
+codimension-two residual
+
+\[
+ C_{a,b}=\mathbb Q[t,u]_{(t,u)}/(t^a,u^b)
+\]
+
+and its exact extension.  Its rectangle area `ab`, together with perimeter
+`a+b`, recovers the unordered branch orders.  This places divisor,
+intersection object, extension, and cross-observer coherence on successive
+relative ranks.
+
+The typed-complex unit is consequently refined to
+
+\[
+ (\text{presentation groupoid},\text{selected object},
+  \text{relative history},\text{observer resolution},
+  \text{incidence residuals},\text{guards}).
+\]
+
+See [Theory 117](theory-117.md) and the
+[cross-lineage consequences](theory117-cross-lineage-consequences.md).

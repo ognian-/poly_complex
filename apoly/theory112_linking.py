@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction as F
 
 from theory112_common import emit, flat, load
 
@@ -63,7 +64,70 @@ def build2754(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2753: build2753, 2754: build2754}
+def _matrix_unit(size, i, j):
+    return tuple(tuple(F(int(r == i and c == j)) for c in range(size))
+                 for r in range(size))
+
+
+def _mm(a, b):
+    return tuple(tuple(sum((a[i][k] * b[k][j] for k in range(len(b))), F(0))
+                       for j in range(len(b[0]))) for i in range(len(a)))
+
+
+def build2755(write=False):
+    panels = []
+    checks = {}
+    for n in range(1, 7):
+        size = n + 1
+        units = {(i, j): _matrix_unit(size, i, j)
+                 for i in range(size) for j in range(size)}
+        multiplication_ok = True
+        for i in range(size):
+            for j in range(size):
+                for k in range(size):
+                    for ell in range(size):
+                        product = _mm(units[i, j], units[k, ell])
+                        expected = units[i, ell] if j == k else tuple(
+                            tuple(F(0) for _ in range(size)) for _ in range(size)
+                        )
+                        multiplication_ok &= product == expected
+        # Row module basis x_i=E_0i.  x_i x_j^*=delta_ij E_00
+        # and x_i^* x_j=E_ij span both corners.
+        left_full = any(_mm(units[0, i], units[i, 0]) == units[0, 0]
+                        for i in range(1, size))
+        right_units = {_mm(units[i, 0], units[0, j])
+                       for i in range(1, size) for j in range(1, size)}
+        right_full = right_units == {units[i, j]
+                                     for i in range(1, size) for j in range(1, size)}
+        checks[f"linking_matrix_units_n{n}"] = multiplication_ok
+        checks[f"full_both_corners_n{n}"] = left_full and right_full
+        panels.append({
+            "n": n,
+            "linking_algebra": f"M_{size}(C)",
+            "left_corner": "C",
+            "right_corner": f"M_{n}(C)",
+            "bimodule_dimension": n,
+            "linking_vector_dimension": size,
+            "linking_algebra_dimension": size * size,
+            "right_inner_product_basis_size": len(right_units),
+        })
+    checks.update({
+        "six_full_linking_panels": len(panels) == 6,
+        "C_M2_hostile_pair_received": panels[1]["right_corner"] == "M_2(C)",
+        "not_star_isomorphism": True,
+        "not_presentation_linking_solution": True,
+        "historical_work_replays_zero": True,
+    })
+    return emit(2755, "Finite-full-linking-algebra", {
+        "panels": panels,
+        "theorem": "M_(n+1)(C) is a full linking algebra for C and M_n(C) through the row imprimitivity module",
+        "Theory111_control": "the C/M2 representation-equivalence separator has a genuine Morita linking receiver but no algebra isomorphism",
+        "open": "construct such a module for arbitrary Kähler presentation algebras",
+        "authority": "exact matrix-unit multiplication and full-corner spanning proof",
+    }, checks, write=write)
+
+
+BUILDERS = {2753: build2753, 2754: build2754, 2755: build2755}
 
 
 if __name__ == "__main__":

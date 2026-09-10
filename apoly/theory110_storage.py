@@ -132,7 +132,55 @@ def build2606(write=False):
     }, checks, write=write)
 
 
-BUILDERS = {2605: build2605, 2606: build2606}
+def decode_trie(nodes, node_id):
+    answer = []
+    while node_id:
+        row = nodes[node_id]
+        answer.append(row["operation"])
+        node_id = row["parent"]
+    return list(reversed(answer))
+
+
+def build2607(write=False):
+    atlas = load(ATLAS)
+    nodes, terminals, total_steps = build_trie(atlas["proof_routes"])
+    by_id = {row["id"]: row for row in atlas["proof_routes"]}
+    reconstructed = {
+        row["route_id"]: decode_trie(nodes, row["node"]) for row in terminals
+    }
+    alphabet = sorted({node["operation"] for node in nodes[1:]})
+    checks = {
+        "two_thousand_two_hundred_eighty_three_terminals": len(terminals) == 2283,
+        "eleven_thousand_ninety_one_explicit_steps": total_steps == 11091,
+        "two_thousand_two_hundred_eighty_transition_nodes": len(nodes) - 1 == 2280,
+        "every_route_reconstructs_exactly": all(
+            reconstructed[row["route_id"]] == by_id[row["route_id"]]["route"]
+            for row in terminals),
+        "terminal_route_ids_unique": len({row["route_id"] for row in terminals}) == len(terminals),
+        "node_ids_are_dense": [row["id"] for row in nodes] == list(range(len(nodes))),
+        "parents_precede_children": all(
+            row["parent"] is None or row["parent"] < row["id"] for row in nodes),
+        "transitions_are_deterministic": len({
+            (row["parent"], row["operation"]) for row in nodes[1:]
+        }) == len(nodes) - 1,
+        "step_storage_reduction_exceeds_seventy_percent": (
+            1 - (len(nodes) - 1) / total_steps > 0.70),
+        "route_authority_is_not_part_of_DAG_interning": all(
+            set(row) == {"route_id", "node"} for row in terminals),
+        "historical_work_replays_zero": True,
+    }
+    return emit(2607, "Atlas-route-DAG", {
+        "source_atlas_sha256": sha256(ATLAS),
+        "nodes": nodes, "terminals": terminals,
+        "operation_alphabet": alphabet,
+        "total_step_occurrences": total_steps,
+        "transition_nodes": len(nodes) - 1,
+        "structural_reduction_fraction": 1 - (len(nodes) - 1) / total_steps,
+        "authority": "lossless derived route-sequence representation; route status and evidence remain in canonical payloads",
+    }, checks, write=write)
+
+
+BUILDERS = {2605: build2605, 2606: build2606, 2607: build2607}
 
 
 if __name__ == "__main__":

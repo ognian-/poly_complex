@@ -52,7 +52,7 @@ Status: active. Date: 2026-09-10.
 | 2780 | complete | infinite JLO transgression |
 | 2781 | complete | infinite analytic theorem |
 | 2782 | complete | next n=14 Postnikov row |
-| 2783 | planned | attachment K-homology observer |
+| 2783 | complete | attachment K-homology observer |
 | 2784 | planned | source-native MateUX triangle |
 | 2785 | planned | spectral pseudonaturality residual |
 | 2786 | planned | changing-amplitude non-lci family |

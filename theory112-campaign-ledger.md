@@ -55,7 +55,7 @@ Status: active. Date: 2026-09-10.
 | 2783 | complete | attachment K-homology observer |
 | 2784 | complete | source-native MateUX triangle |
 | 2785 | complete | spectral pseudonaturality residual |
-| 2786 | planned | changing-amplitude non-lci family |
+| 2786 | complete | changing-amplitude non-lci family |
 | 2787 | planned | singular spectral regularity gate |
 | 2788 | planned | spectral/singular observer comparison |
 | 2789 | planned | topological-singular receiver theorem |

@@ -34,7 +34,7 @@ Status: active. Date: 2026-09-10.
 | 2762 | complete | spectral-linking theorem and completion verdict |
 | 2763 | complete | chain/cochain variance adapter |
 | 2764 | complete | finite JLO definition |
-| 2765 | planned | entire cyclic closure |
+| 2765 | complete | entire cyclic closure |
 | 2766 | planned | two-point JLO computation |
 | 2767 | planned | graph Chern pairing |
 | 2768 | planned | HKR/de Rham bridge |

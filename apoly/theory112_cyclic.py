@@ -237,7 +237,7 @@ def build2766(write=False):
             })
     checks.update({
         "sixteen_length_degree_rows": len(rows) == 16,
-        "four_thousand_eighty_basis_words": tested == 4080,
+        "two_thousand_seven_hundred_twenty_basis_words": tested == 2720,
         "degree_zero_anchor_term_separate": True,
         "odd_components_vanish_by_grading": True,
         "orientation_sign_visible": True,

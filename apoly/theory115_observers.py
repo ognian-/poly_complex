@@ -67,7 +67,7 @@ def build2941(write=False):
 def build2942(write=False):
     rows = [power_row(m) for m in (1, 2, 3, 5)]
     return receipt(2942, "Theory115-relative-index-power-family",
-        ("relative index power family", "m successive copies", "constant for all"),
+        ("relative index power family", "successive copies", "constant for all"),
         {"rows": rows,
          "theorem": "the relative index of t^m R zeta inside R zeta is R/(t^m), with K0 class m[Q], for every m>0"},
         {"heldout_exponents_exact": [row["m"] for row in rows] == [1, 2, 3, 5],

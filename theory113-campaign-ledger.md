@@ -11,7 +11,7 @@ Status: active. Date: 2026-09-10.
 | 2803 | complete | derived-spectral source contract |
 | 2804 | complete | prospective hostile heldouts |
 | 2805 | complete | recursive storage and search contract |
-| 2806 | planned | nonlinear path presentation pair |
+| 2806 | complete | nonlinear path presentation pair |
 | 2807 | planned | all-Hilbert fibre equivalence |
 | 2808 | planned | normalized spectral probes |
 | 2809 | planned | universal oscillation seminorm |

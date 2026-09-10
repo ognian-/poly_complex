@@ -64,7 +64,7 @@ Status: active. Date: 2026-09-10.
 | 2856 | complete | prospective search freeze |
 | 2857 | complete | recursive grammar search |
 | 2858 | complete | native search dispositions |
-| 2859 | planned | Lean formal core |
+| 2859 | complete | Lean formal core |
 | 2860 | planned | independent reconstruction |
 | 2861 | planned | recursive atlas and synthesis |
 | 2862 | planned | independent capstone |

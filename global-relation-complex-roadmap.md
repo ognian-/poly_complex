@@ -2700,3 +2700,38 @@ spectral receiver for nonreduced geometry.  Their common test is whether
 relative receivers compose; their orthogonality prevents one successful
 analogy from dictating the ontology.  See the
 [Theory 112 roadmap integration](theory112-roadmap-integration.md).
+
+## Theory 113 -- navigate by passage, residual, and adapter
+
+Theory 113 resolves the four-way probe proposed by Theory 112.  Spectral
+Yoneda closes one nonlinear presentation pair and computes the universal
+normalized commutator seminorm, but natural Dirac selection collapses and
+global Kähler completion remains open.  Explicit real Clifford cycles close
+the low `n=14` row and separate ordinary split two-type from stable `Sq^2`
+coherence.  The `AdjUX -> Work2` map is obstructed by an integral identity
+boundary rather than merely missing from a registry.  A dg/bar receiver and
+two flat Artin walls show exactly how cotangent and Tor amplitude survive
+C-star reduction.
+
+The roadmap unit is now
+
+\[
+ (X\to Y,\operatorname{Rel}(X/Y),\operatorname{Adapter}).
+\]
+
+This adds a composition question to every stored loss.  A fold may retain a
+relative fibre; ETP may type its transfer; factorization may locate it; EML
+may refine an analytic scalar patch; and object-per-relative-dimension may
+place it.  None of those operations is assumed to transport a residual until
+an adapter is proved in the relevant category.
+
+The recursive grammar has 1,683 productions and the new chart retains 38,112
+candidate routes.  Its first self-catalytic payoff was concrete: it exposed
+that the native flat construction had rank four while the heldout demanded
+rank three, leading to the exact family
+`Q[t,x,y]/(x^2-t y,xy,y^2)`.
+
+The next roadmap centre is a composable relative-receiver calculus tested
+simultaneously on a coupled Kähler completion move, the global real `n=14`
+attachment, the unimodular Work2 boundary, and a basis-free derived spectral
+receiver.  See the [Theory 113 successor frontier](theory113-successor-frontier.md).

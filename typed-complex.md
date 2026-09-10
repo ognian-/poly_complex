@@ -7737,3 +7737,42 @@ and defects; EML supplies guarded jets; factorization controls squares, heat,
 and singular strata; Work2 records higher witness existence; object-per-
 relative-dimension places the residual.  See [Theory 112](theory-112.md) and
 the [successor frontier](theory112-successor-frontier.md).
+
+## Theory 113 -- jointly separating receiver fibres
+
+Works 2799--2862 make the relative-receiver principle constructive on four
+orthogonal seams.  The all-Hilbert normalized probe fibration has oscillation
+seminorm `diam spectrum`, scalar kernel, and half-dual-norm state metric; a
+nontrivial Kähler path presentation transports the full pointed fibre.
+Full intertwiner naturality cannot instead choose a canonical compact-
+resolvent Dirac, so pointed spectral data and Connes reconstruction remain
+honestly extra.
+
+Real ABS symbols realize the `n=14` `(eta^2,eta,eta)` row.  Its ordinary
+two-type has zero first k-invariant after factor restriction, while stable
+`Sq^2(eta)=eta^2` remains nonzero and complex KU kills the packet.  In the
+Work2 line, the desired `AdjUX` realization is exactly obstructed: its source
+boundary is `I_14`, the historical target boundary is zero, and private
+chords give a unimodular obstruction basis.  Free completion and KK/JLO
+shadows close only with declared enlargement or information loss.
+
+The derived line gains two genuine flat lci/non-lci walls.  A normalized bar
+dg receiver specializes strictly and gives exact based Hodge response, while
+cotangent perfection and residue Tor growth jump and C-star reduction stays
+the point.  The rank-four family keeps Hilbert function fixed; a second
+rank-three family meets the stricter prospective heldout.
+
+These panels share a diagram
+
+```text
+rich object -> coarse receiver
+      \
+       -> typed relative receiver,
+```
+
+and the pair is jointly separating on each frozen panel.  Their relative
+receivers do not live in one category.  Poly supplies exact matrices and
+polynomial certificates; fold retains the fibre; ETP types its operations;
+EML refines only guarded analytic scalar regions; factorization localizes the
+loss; Work2 tests incidence reflection; and object-per-dimension uses
+relative attachment rank.  Full details are in [Theory 113](theory-113.md).

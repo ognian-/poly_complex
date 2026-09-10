@@ -66,7 +66,7 @@ Status: active. Date: 2026-09-10.
 | 2858 | complete | native search dispositions |
 | 2859 | complete | Lean formal core |
 | 2860 | complete | independent reconstruction |
-| 2861 | planned | recursive atlas and synthesis |
+| 2861 | complete | recursive atlas and synthesis |
 | 2862 | planned | independent capstone |
 
 > **Freeze evidence, not ontology.**

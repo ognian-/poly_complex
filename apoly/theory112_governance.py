@@ -157,9 +157,29 @@ def build2740(write=False):
     }, write)
 
 
+def build2741(write=False):
+    return _receipt(2741, "Theory112-spectral-conventions",
+                    "theory112-spectral-conventions.md", {
+        "edge_scale": ("inverse edge-length scaling", "difference quotient"),
+        "distance_extended": ("extended reals", "`+infinity`"),
+        "operator_domain": ("`Dom(D)`", "bounded extension"),
+        "compactness_convention": ("(1+D^2)^(-1/2)",),
+        "grading_convention": ("Gamma", "anticommutes"),
+        "fold_convention": ("Feshbach--Schur", "z"),
+        "equivalence_levels": ("Unitary spectral", "Metric spectral", "K-homological"),
+    }, {
+        "edge_operator_scale": "inverse edge length",
+        "distance_codomain": "nonnegative extended reals",
+        "resolvent_compactness_test": "(1+D^2)^(-1/2) compact",
+        "fold_receiver": "spectral-parameter Feshbach--Schur complement",
+        "authority": "fixed campaign convention; no existence theorem",
+    }, write)
+
+
 BUILDERS = {
     2735: build2735, 2736: build2736, 2737: build2737,
     2738: build2738, 2739: build2739, 2740: build2740,
+    2741: build2741,
 }
 
 

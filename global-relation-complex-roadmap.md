@@ -2837,3 +2837,35 @@ Land--Tamme homological repair to conductor pro stages—remains unpromoted.
 This is the next roadmap test: construct a finite two-axis grid, and separately
 seek a pointed spectral receiver whose THH genuinely accepts the marked
 coefficient. See the [Theory 116 roadmap integration](theory116-roadmap-integration.md).
+
+## Theory 117 -- descend points and retain incidence residuals
+
+Theory 117 proves that “pointed” is not sufficient unless the point descends
+through its native presentation groupoid.  The canonical nilpotent action,
+filtered relative HH0, and derived coefficient words recover Smith memory;
+ordinary traces collide, while a chosen Smith endomorphism fails independent
+source/target basis invariance.  Pointed cyclotomic recovery is consequently
+a descent problem rather than a request for a stronger trace name.
+
+The wall and multiparameter experiments add complementary dimensions.  A
+finite DG quotient records two shifts; coherent history records the exact
+sequences before quotient; factorization parity sees `x-ty`; formal support
+sees `t^2`.  In two parameters, equal divisor data is repaired by the actual
+codimension-two object `S/(t^a,u^b)` and its extension.  Perimeter plus area
+recovers the unordered branch multiplicities on this family.
+
+The roadmap unit is now
+
+\[
+ (\text{presentation groupoid},\text{selected object},
+  \text{relative history},\text{observer resolution},
+  \text{incidence residuals},\text{interchange/source guards}).
+\]
+
+The recursive grammar has 1,860 productions and the Theory 117 chart retains
+306 newly adjudicated routes.  Four guarded macros are promoted; pointed
+cyclotomic descent, universal pro/realization interchange, and universal
+two-dimensional Smith classification remain explicit nonrules.  The next
+roadmap centre is [presentation-invariant cyclotomic descent, noncompact wall
+history, guarded bivariate realization, and multibranch
+excess](theory117-successor-frontier.md).

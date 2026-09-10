@@ -48,7 +48,7 @@ Status: active. Date: 2026-09-10.
 | 2776 | complete | summability and heat trace |
 | 2777 | complete | gap-stratified perturbation |
 | 2778 | complete | resolvent-response convergence |
-| 2779 | planned | finite truncation control |
+| 2779 | complete | finite truncation control |
 | 2780 | planned | infinite JLO transgression |
 | 2781 | planned | infinite analytic theorem |
 | 2782 | planned | next n=14 Postnikov row |

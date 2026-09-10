@@ -14,7 +14,7 @@ Status: active. Date: 2026-09-10.
 | 2806 | complete | nonlinear path presentation pair |
 | 2807 | complete | all-Hilbert fibre equivalence |
 | 2808 | complete | normalized spectral probes |
-| 2809 | planned | universal oscillation seminorm |
+| 2809 | complete | universal oscillation seminorm |
 | 2810 | planned | commutative finite metric |
 | 2811 | planned | matrix Bloch metric |
 | 2812 | planned | natural-Dirac collapse theorem |

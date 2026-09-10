@@ -7868,3 +7868,52 @@ The reusable typed-complex unit is now
 
 See [Theory 115](theory-115.md) and the
 [filtered categorical-excess frontier](theory115-successor-frontier.md).
+
+## Theory 116 -- marked observer resolution and relative envelopes
+
+Works 2959--3014 lift the rank-one formal-local defect to a higher-rank
+marked relative presentation. For a diagonal DVR flag, the supported quotient
+is a sum of cyclic modules. Its full Fitting valuations and t-adic Rees layers
+both recover the unmarked Smith multiset; exact nilpotent action retains
+extension history; ordered ports retain attachment. Determinant, K0, support,
+and scalar metric shadows occupy strict lower resolutions.
+
+The observer is now part of the type. Unpointed THH, TC, or continuous K of a
+fixed ambient category cannot recover a Smith flag absent from its input.
+With the symmetric marked coefficient retained, however,
+
+\[
+ HH_0(R;Q_{\mathbf a})=Q_{\mathbf a}
+\]
+
+and its Rees layers recover the partition. This yields the reusable
+coefficient-first rule: retain the smallest object carrying the loss before
+applying localization or generic normalization.
+
+The presentation-sensitive counterpart factors the current non-CI wall
+through the regular envelope
+`B2=Q[t,x,y]/(x^2,xy-ty^2)`. Multiplication by `y^3` produces an exact
+annihilator--image--cokernel cell with coherent image killed by `t^2`.
+Chen/Burke--Walker factorization applies to the envelope; a relative Koszul
+attachment then recovers the intended target and generic exterior direction.
+This is a nested fold with explicit presentation loss, not an extension of a
+regular-sequence theorem across specialization.
+
+Two parameters give independent rank-skipping boundaries and a higher
+Fitting packet `(t^2u^2; (t^2,u^2))`. Object-per-relative-dimension therefore
+has concrete equation, quotient, exact-history, comparison, and coherence
+ranks. ETP carries the transfers; poly carries their formulas; factorization
+provides a regular chart; fold controls exits; Work2 provides stable, exact,
+formal, and pro histories; EML receives a legal integral coefficient adapter
+without being assigned categorical authority.
+
+The typed-complex unit is now
+
+\[
+ (\text{relative presentation},\text{marked defect},F^\bullet,
+  \text{envelope},\text{history},\text{observer resolution},
+  \text{first loss},\text{guards}).
+\]
+
+See [Theory 116](theory-116.md) and the
+[pointed spectral successor frontier](theory116-successor-frontier.md).

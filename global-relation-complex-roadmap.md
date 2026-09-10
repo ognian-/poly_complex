@@ -2802,3 +2802,38 @@ calculus: test Smith-position lattice flags, filtered Hochschild/THH/TC
 observers, formal singular receivers, and a pro-local comparison with the
 Land--Tamme repair. See the
 [Theory 115 roadmap integration](theory115-roadmap-integration.md).
+
+## Theory 116 -- preserve the point before choosing the observer
+
+Theory 116 closes the higher-rank lattice and filtered-Hochschild frontiers
+in a precise finite laboratory. The same supported torsion object has a
+resolution ladder:
+
+\[
+ \text{ordered ports}\to\text{Smith multiset}\to\text{exact filtration}
+ \to\text{total valuation}\to\text{support}\to\text{ambient value}.
+\]
+
+Full Fitting and Rees profiles recover the Smith multiset. The exact filtered
+object retains additional extension action. Ambient THH/TC and continuous K
+are not “weaker theories”; they are resolution zero for the selected flag
+because the flag is not in their input. This turns observer choice into a
+typed routing problem rather than a contest among invariant names.
+
+The second advance is a presentation-envelope route. The non-CI wall is
+resolved into a regular complete-intersection chart plus a coherent relative
+attachment. Annihilator, image, cokernel, generic exterior direction, and
+classicalization loss are separate cells. The new canonical search macros
+therefore say:
+
+```text
+preserve a filtered coefficient before localization;
+factor a bad presentation through a source-native envelope.
+```
+
+The recursive grammar has 1,804 productions and the Theory 116 atlas retains
+160 newly adjudicated reflective routes. A tempting third macro—joining
+Land--Tamme homological repair to conductor pro stages—remains unpromoted.
+This is the next roadmap test: construct a finite two-axis grid, and separately
+seek a pointed spectral receiver whose THH genuinely accepts the marked
+coefficient. See the [Theory 116 roadmap integration](theory116-roadmap-integration.md).

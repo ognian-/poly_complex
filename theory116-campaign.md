@@ -1,6 +1,7 @@
 # Theory 116 -- Higher-Rank Excess and Filtered Cyclotomic Localization
 
-Status: prospectively frozen discovery campaign. Date: 2026-09-10.
+Status: theorem synthesis complete; independent review and capstone pending.
+Date: 2026-09-10.
 Works 2959--3014.
 
 ## Governing question
@@ -62,5 +63,8 @@ graded by information retained; the finite algebraic spine passes warning-free
 Lean; the recursive atlas and grammar reconstruct exactly; and an independent
 capstone separates proved theorems, guarded source applications, and open
 receivers.
+
+The native and synthesis phases through Work 3012 are complete. Works 3013
+and 3014 remain the independent review and final capstone gates.
 
 > **Freeze evidence, not ontology.**

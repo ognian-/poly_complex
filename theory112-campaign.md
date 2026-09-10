@@ -1,6 +1,6 @@
 # Theory 112 Campaign -- Spectral Linking and Reconstruction Residuals
 
-Status: active discovery campaign. Date: 2026-09-10. Works 2735--2798
+Status: complete discovery campaign. Date: 2026-09-10. Works 2735--2798
 (64 sequential Works).
 
 ## Governing question

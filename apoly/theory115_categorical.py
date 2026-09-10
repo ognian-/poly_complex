@@ -46,7 +46,7 @@ def build2929(write=False):
 
 def build2930(write=False):
     return receipt(2930, "Theory115-derived-Perf-formal-gluing",
-        ("Derived formal gluing", "Perf(K_{3,R})", "derived Artin"),
+        ("Derived formal gluing", "affine derived scheme", "Koszul cdga"),
         {"derived_scheme": "Z3=Spec K3_R", "closed": "t=0",
          "open": "Spec K3_F", "completion": "Spec of derived t-completion",
          "puncture": "Perf(K3_Fhat)",

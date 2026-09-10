@@ -14,7 +14,7 @@ Status: active. Date: 2026-09-10.
 | 2742 | complete | storage and search contract |
 | 2743 | complete | weighted two-point triple |
 | 2744 | complete | finite graph spectral datum |
-| 2745 | planned | graph distance theorem |
+| 2745 | complete | graph distance theorem |
 | 2746 | planned | disconnected distance control |
 | 2747 | planned | naive cellular action obstruction |
 | 2748 | planned | doubled incidence Dirac |

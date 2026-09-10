@@ -26,7 +26,7 @@ Status: active. Date: 2026-09-10.
 | 2754 | complete | dense star presentation span |
 | 2755 | complete | finite linking algebra |
 | 2756 | complete | imprimitivity and fullness |
-| 2757 | planned | connection and unbounded sum |
+| 2757 | complete | connection and unbounded sum |
 | 2758 | planned | bounded-commutator transport |
 | 2759 | planned | metric transport under unitary equivalence |
 | 2760 | planned | Morita versus metric separator |

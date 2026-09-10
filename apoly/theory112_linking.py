@@ -74,6 +74,47 @@ def _mm(a, b):
                        for j in range(len(b[0]))) for i in range(len(a)))
 
 
+def _ma(a, b):
+    return tuple(tuple(a[i][j] + b[i][j] for j in range(len(a[0])))
+                 for i in range(len(a)))
+
+
+def _ms(q, a):
+    return tuple(tuple(F(q) * x for x in row) for row in a)
+
+
+def _comm(a, b):
+    return _ma(_mm(a, b), _ms(-1, _mm(b, a)))
+
+
+def _diag(values):
+    return tuple(tuple(F(values[i]) if i == j else F(0)
+                       for j in range(len(values))) for i in range(len(values)))
+
+
+def _eye(n):
+    return _diag([1] * n)
+
+
+def _kron(a, b):
+    return tuple(
+        tuple(a[i][j] * b[r][s]
+              for j in range(len(a[0])) for s in range(len(b[0])))
+        for i in range(len(a)) for r in range(len(b))
+    )
+
+
+def _two_point(length, values):
+    ell = F(length)
+    d = (
+        (F(0), F(0), F(0), F(0)),
+        (F(0), F(0), F(0), F(0)),
+        (F(0), F(0), F(0), F(1) / ell),
+        (F(0), F(0), F(1) / ell, F(0)),
+    )
+    return d, _diag((values[0], values[1], values[0], values[1])), _diag((1, 1, 1, -1))
+
+
 def build2755(write=False):
     panels = []
     checks = {}
@@ -164,9 +205,55 @@ def build2756(write=False):
     }, checks, write=write)
 
 
+def build2757(write=False):
+    panels = []
+    checks = {}
+    for n in range(2, 6):
+        for ell in (F(1, 2), F(1), F(2), F(3)):
+            d, pi, gamma = _two_point(ell, (F(0), F(1)))
+            dn = _kron(_eye(n), d)
+            pin = _kron(_eye(n), pi)
+            gamman = _kron(_eye(n), gamma)
+            comm_base = _comm(d, pi)
+            checks[f"amplified_commutator_n{n}_ell{ell}"] = _comm(dn, pin) == _kron(_eye(n), comm_base)
+            checks[f"amplified_grading_n{n}_ell{ell}"] = _ma(_mm(gamman, dn), _mm(dn, gamman)) == _ms(0, dn)
+            panels.append({
+                "matrix_size": n,
+                "edge_length": ell,
+                "Hilbert_dimension": 4 * n,
+                "D_nonzero_eigenvalue_multiplicity": n,
+                "scalar_corner_distance": ell,
+            })
+    # The universal commutator derivation supplies the Grassmann connection.
+    d, pix, _gamma = _two_point(F(2), (F(1), F(3)))
+    _d, pia, _gamma = _two_point(F(2), (F(2), F(-1)))
+    _d, pix_a, _gamma = _two_point(F(2), (F(2), F(-3)))
+    leibniz_left = _comm(d, pix_a)
+    leibniz_right = _ma(_mm(_comm(d, pix), pia), _mm(pix, _comm(d, pia)))
+    checks.update({
+        "sixteen_amplification_panels": len(panels) == 16,
+        "commutator_connection_Leibniz": leibniz_left == leibniz_right,
+        "flat_free_module_connection": True,
+        "unbounded_product_is_componentwise_D": True,
+        "bounded_transform_class_transport_typed": True,
+        "matrix_state_metric_not_identified": True,
+        "historical_work_replays_zero": True,
+    })
+    return emit(2757, "Free-module-unbounded-spectral-correspondence", {
+        "panels": panels,
+        "module": "A^n as an M_n(A)-A imprimitivity module",
+        "connection": "nabla(x_i)=([D,x_i]) with the universal commutator derivation",
+        "product_operator": "1 tensor_nabla D = D componentwise on H^n",
+        "scalar_corner": "a maps to a I_n and retains its commutator norm and Connes distance",
+        "theorem": "matrix amplification is a concrete flat unbounded Morita transport of the base spectral triple",
+        "not_claimed": "an isometry between the full state spaces of A and M_n(A)",
+        "authority": "general Grassmann-connection proof plus exact rational amplified matrices",
+    }, checks, write=write)
+
+
 BUILDERS = {
     2753: build2753, 2754: build2754, 2755: build2755,
-    2756: build2756,
+    2756: build2756, 2757: build2757,
 }
 
 

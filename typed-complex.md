@@ -8021,3 +8021,53 @@ complex unit is therefore refined to
 See [Theory 118](theory-118.md), the
 [native search adjudication](theory118-native-surprise-adjudication.md), and
 the [recursive integration](theory118-recursive-integration.md).
+
+## Theory 119 -- curvature, incidence residuals, and receiver changes
+
+Works 3135--3190 add curvature without collapsing the older typed axes. Over
+`S=Q[t,u,v]`, the three rank-one factors tensor to a rank-eight object with
+
+\[
+d^2=(t^2+u^2+v^2)\operatorname{id}.
+\]
+
+Its restrictions to all seven coordinate quotient faces, their twelve cover
+arrows, and six square faces form a potential-preserving diagram. The signed
+incidence differential and factor differential totalize to the same
+curvature; finite tensor-first and incidence-first folds are related by the
+literal Koszul permutation. Poly supplies the equations and quotient rings,
+factorization supplies the curved object, ETP types the face operations,
+fold performs the signed totalization, Work2 topology supplies incidence
+homology and coherence, and object-per-relative-dimension locates each loss.
+
+The coordinate hypothesis is structural. For the noncoordinate ideals
+`(x),(y),(x+y)` in `Q[x,y]/(x,y)^N`, `N=2,3,4`, the augmented incidence
+complex has one-dimensional `H1`. That object is exactly the failure of
+distributivity and belongs at relative degree one. Adding it repairs the
+three finite controls, but choosing a representative is not yet functorial.
+Thus relative dimension can preserve semantics at an attachment point even
+when absolute face counts and metric packets cannot.
+
+The coefficient/Frobenius experiment adds a receiver axis. A natural linear
+raw tensor diagonal is zero in characteristic zero, and the ordinary derived
+algebraic Tate request is homologically zero. The canonical Tate diagonal
+lives in spectra. Its coefficiented cyclotomic relift is still open. The same
+boundary clarifies EML: fan-out is a cartesian wiring cell
+`A -> A times A`, not a tensor-factorization map `A -> A tensor A`; a
+basis-chosen substitute retains a nontrivial descent cocycle.
+
+The typed-complex unit through Theory 119 is therefore
+
+\[
+\boxed{(
+\text{carrier/category},\text{potential},\text{ordered/cartesian ports},
+\text{incidence lattice},\text{relative residual degree},
+\text{receiver},\text{observer resolution},
+\text{guard debt},\text{authority},\text{first loss}
+).}
+\]
+
+The full-parent reflective pass scans the 1,928-rule grammar and complete
+atlas without exceeding S2. All 692 candidate routes remain available at
+their original authority. See [Theory 119](theory-119.md) and the
+[native reflection adjudication](theory119-native-adjudication.md).

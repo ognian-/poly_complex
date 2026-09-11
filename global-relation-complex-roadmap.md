@@ -2917,3 +2917,51 @@ construction would fill several independent route holes at once, then return
 to native proof rather than treating connectivity as authority. See the
 [Theory 118 native adjudication](theory118-native-surprise-adjudication.md)
 and [recursive integration](theory118-recursive-integration.md).
+
+## Theory 119 -- route through curvature and change receiver when necessary
+
+Theory 119 resolves the old factorization/incidence R20 frontier in the
+smallest honest scope. A finite free rank-eight factorization over three
+coordinate branches restricts to the seven-face cube and commutes with signed
+incidence totalization. This is a genuine fold/factorization/ETP theorem, not
+just matching invariants. Hostile coefficients survive the construction and
+show that Euler and metric scalarizations remain nonconservative.
+
+The noncoordinate control changes the roadmap more deeply. Its failed Cech
+exactness is not noise: `H1` is exactly the distributivity defect and becomes
+a relative-dimension object at the failed attachment. The next generalization
+should therefore seek a derived intersection-poset totalizer whose correction
+object is canonical, rather than adding ad hoc scalar metrics or assuming all
+arrangements are coordinate.
+
+The Frobenius line establishes a receiver-change rule. Algebraic module and
+ordinary derived targets cannot host the desired natural operation; spectra
+can host the Tate diagonal because induced mixed terms vanish. A future
+coefficiented construction must explicitly provide spectral enhancement,
+`C_p` action, cyclic compatibility, and independent-port descent.
+
+The roadmap unit becomes
+
+\[
+(\text{carrier/category},\text{potential},\text{port geometry},
+ \text{incidence lattice},\text{relative residual},\text{receiver},
+ \text{observer packet},\text{first separator},\text{authority}).
+\]
+
+The highest-value successors are:
+
+1. construct the smallest coefficiented spectral Tate square, beginning with
+   a finite square-zero coefficient and `p=2`;
+2. replace chosen noncoordinate complements by a derived, functorial
+   intersection-poset correction and test a fourth line;
+3. compare finite curved totalization with complete/coderived receivers before
+   attempting unbounded Fubini;
+4. join the EML cartesian-copy boundary to its branch sheaf and analytic jet
+   tower; and
+5. enrich metric search with coefficient-word and incidence-homology sidecars
+   rather than asking scalar geometry to classify alone.
+
+The recursive grammar now has 1,979 productions, and the Theory 119 atlas
+retains all 692 new search contacts, eleven new residual signatures, and the
+four guarded macros. See the [Theory 119 recursive
+integration](theory119-recursive-integration.md).

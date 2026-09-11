@@ -13,7 +13,7 @@ ROWS = {
     3136: ("Theory119-source-contract", "theory119-source-contract.md",
            ("Positselski", "Nikolaus--Scholze", "Source facts", "Nonclaims")),
     3137: ("Theory119-type-variance-contract", "theory119-type-variance-contract.md",
-           ("CurvedComplex", "potential-preserving", "variance", "Tate")),
+           ("CurvedComplex", "Potential-preserving", "variance", "Tate")),
     3138: ("Theory119-laboratory-contract", "theory119-laboratory-contract.md",
            ("L1", "L4", "seven", "noncoordinate", "hostile")),
     3139: ("Theory119-prospective-heldouts", "theory119-prospective-heldouts.md",
@@ -23,7 +23,7 @@ ROWS = {
     3141: ("Theory119-storage-snapshot", "theory119-storage-snapshot.md",
            ("1,928", "2,848", "121,657", "immutable")),
     3142: ("Theory119-campaign-inventory", "theory119-campaign-inventory.md",
-           ("3135--3190", "curved factorization", "Frobenius", "capstone")),
+           ("3135--3142", "curved factorization", "Frobenius", "capstone")),
 }
 
 

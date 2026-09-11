@@ -620,8 +620,8 @@ def run(work: int, write: bool = False):
         **common, **parent_checks,
         "all_shortlist_adjudicated": len(adjudication) == len(shortlist) == 16,
         "scoped_composites_promoted": sum(row["verdict"].startswith("promote-scoped") for row in adjudication) == 4,
-        "negative_separators_promoted": sum(row["verdict"] == "promote-negative-separator" for row in adjudication) == 4,
-        "frontier_debts_retained": sum(row["verdict"].startswith("retain") for row in adjudication) == 7,
+        "negative_separators_promoted": sum(row["verdict"] == "promote-negative-separator" for row in adjudication) == 5,
+        "frontier_debts_retained": sum(row["verdict"].startswith("retain") for row in adjudication) == 6,
         "receiver_scoped_promoted": sum(row["verdict"] == "promote-receiver-scoped" for row in adjudication) == 1,
         "search_rows_not_wholesale_promoted": all(not row["search_row_promoted_wholesale"] for row in adjudication),
     }

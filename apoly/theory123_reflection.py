@@ -290,7 +290,7 @@ def allowed(path, proposal, strategy):
 def candidate_row(seed, target, path, strategy, disposition="route"):
     debts = [step["axis"] for step in path if step.get("axis")]
     lanes = sorted({step["lane"] for step in path})
-    signature = f"{seed}->{target}:" + "/".join(step["id"] for step in path)
+    signature = f"{strategy}:{seed}->{target}:" + "/".join(step["id"] for step in path)
     exact = not debts and all(step["status"] == "exact" for step in path)
     response_orders = [PROFILES[node][2] for node in (seed, target) if node in PROFILES]
     return {
@@ -382,8 +382,12 @@ def make_parent_sample(rules, atlas, candidates):
         "atlas_digest": digest_value(atlas),
         "keyword_contact_counts": matches,
         "keyword_contact_sample": sample,
-        "candidate_counts": dict(sorted(Counter(
-            (row["strategy"], row["disposition"]) for row in candidates).items())),
+        "candidate_counts": {
+            f"{strategy}:{disposition}": count
+            for (strategy, disposition), count in sorted(Counter(
+                (row["strategy"], row["disposition"])
+                for row in candidates).items())
+        },
         "search_basis": "all unary proof-backed parent productions plus typed Theory123 overlay",
         "multi_input_parent_rules": sum(len(row.get("input_sorts", [])) > 1 for row in rules),
         "multi_input_rule_policy": "retained in parent grammar but not flattened into unary paths",

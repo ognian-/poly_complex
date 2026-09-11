@@ -1,6 +1,6 @@
 # Theory 119 campaign ledger
 
-Status: synthesis complete; independent capstone pending.
+Status: complete.
 Date: 2026-09-11.
 
 | Work | status | lane |
@@ -13,6 +13,6 @@ Date: 2026-09-11.
 | 3183--3185 | complete | clean room, Lean core, and hostile assurance |
 | 3186--3188 | complete | recursive grammar, full-candidate atlas, and roadmap integration |
 | 3189 | complete | theorem, cross-lineage consequences, and successor frontier |
-| 3190 | pending | independent capstone |
+| 3190 | complete | independent recursive capstone |
 
 > **Freeze evidence, not ontology.**

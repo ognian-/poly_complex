@@ -1,6 +1,6 @@
 # Theory 119 -- Curved incidence and the spectral receiver boundary
 
-Status: complete scoped mathematics; independent capstone pending.
+Status: complete scoped theory and independent capstone.
 Date: 2026-09-11. Works 3135--3190.
 
 ## Theorem 119.A -- finite-flat coordinate curved incidence

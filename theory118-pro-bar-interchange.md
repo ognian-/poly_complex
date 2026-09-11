@@ -146,8 +146,8 @@ The receiver is the presentable category
 whose object is the skeletal diagram
 
 \[
-\operatorname{sk}_0\operatorname{Bar}	o
-\operatorname{sk}_1\operatorname{Bar}	o\cdots.           \tag{118.59}
+\operatorname{sk}_0\operatorname{Bar}\to
+\operatorname{sk}_1\operatorname{Bar}\to\cdots.           \tag{118.59}
 \]
 
 Its colimit exists and maps by augmentation to (B_3).  The filtered object

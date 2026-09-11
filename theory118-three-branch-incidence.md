@@ -78,7 +78,7 @@ form the exact augmented incidence complex
 \xrightarrow{\gamma}T_{123}\longrightarrow0.             \tag{118.22}
 \]
 
-In particular (eta\alpha=0) and (gamma\beta=0).
+In particular (\beta\alpha=0) and (\gamma\beta=0).
 
 The clean proof is multigraded.  For a monomial (t^iu^jv^k), let (L)
 be the nonempty set of branch thresholds it has not crossed.  The surviving

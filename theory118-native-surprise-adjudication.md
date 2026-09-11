@@ -29,7 +29,7 @@ A native disposition distinguishes:
 | C2 | toric lattice index determines stack inertia | (mathbb A^1) and the trivial gerbe (mathbb A^1\times B\mu _2) have the same fan/lattice index and inertia orders (1,2) | refuted |
 | C3 | a cone face poset determines saturation | (mathbb N) and (langle2,3\rangle\subset\mathbb Z) have the same one-ray face poset, while (1\notin\langle2,3\rangle) and (2\cdot1\inlangle2,3\rangle) | refuted |
 | C4 | associahedral reassociation makes EML associative | for (E(x,y)=e^x-\log y), (E(E(0,1),1)=e) but (E(0,E(1,1))=0) | refuted |
-| C5 | Mittag--Leffler alone permits unbounded realization interchange | the triangular tower gives (prod_n\mathbb Q) versus (igoplus_n\mathbb Q) | refuted; uniform amplitude is load-bearing |
+| C5 | Mittag--Leffler alone permits unbounded realization interchange | the triangular tower gives (\prod_n\mathbb Q) versus (\bigoplus_n\mathbb Q) | refuted; uniform amplitude is load-bearing |
 | C6 | the divisor shadow determines higher incidence | split and coupled normal-crossing modules have the same height-one data and a nonzero codimension-two residual | refuted |
 | C7 | ordinary trace can replace the coefficient word | partitions ((1,3)) and ((2,2)) have zero positive-power traces but different (W_2,W_3) elementary divisors | refuted |
 | C8 | equality after a semantic observer supplies a proof filler | two parallel arrows in a free category can map to the same terminal arrow while no 2-cell between them exists | refuted |

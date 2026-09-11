@@ -14,7 +14,7 @@ F^0=D_1\oplus D_2\oplus D_3,
 \quad F^2=T_{123},                                        \tag{118.32}
 \]
 
-with differential (eta,gamma).  The augmentation in (118.22) is a
+with differential (\beta,\gamma).  The augmentation in (118.22) is a
 quasi-isomorphism
 
 \[
@@ -88,13 +88,13 @@ coefficient, while the seven-face component separates pair and triple
 incidence.  No single scalar target is required.
 
 Presentation descent also commutes with (118.36).  An independent target
-basis change induces the cokernel map (ar b); tensoring (ar b) with
+basis change induces the cokernel map (\bar b); tensoring (\bar b) with
 every face yields a natural transformation of diagrams, and totalization
 preserves its naturality square.
 
 ## 4. Fubini is a signed chain isomorphism
 
-Let (K^ullet) be a bounded coefficient complex.  On a homogeneous tensor,
+Let (K^\bullet) be a bounded coefficient complex.  On a homogeneous tensor,
 the double-complex differential is
 
 \[

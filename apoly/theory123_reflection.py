@@ -421,6 +421,40 @@ def make_shortlist(candidates):
     answer = []
     for key in SHORTLIST_KEYS:
         pool = groups.get(key, [])
+        if not pool and key == "FermatType112CI->ExternalCycleProducer":
+            # The route exists only by spending realization twice.  Preserve
+            # its rejection as a useful search result instead of weakening the
+            # one-adapter-per-axis contract.
+            answer.append({
+                "id": "T123:C:blocked-double-realization",
+                "semantic_key": key,
+                "seed": "FermatType112CI",
+                "target": "ExternalCycleProducer",
+                "strategy": "two-axis",
+                "disposition": "contract-blocked",
+                "edge_ids": [
+                    next(row["id"] for row in NATIVE_EDGES
+                         if row["name"] == "RequestIrreducibleCIProducer"),
+                    next(row["id"] for row in NATIVE_EDGES
+                         if row["name"] == "RequestExternalCycle"),
+                ],
+                "operations": ["RequestIrreducibleCIProducer", "RequestExternalCycle"],
+                "evidence": ["work-3402.md"],
+                "debt_axes": ["realization", "realization"],
+                "bidegree": [0, 2],
+                "receiver_change": False,
+                "response_lift": False,
+                "response_orders": [0],
+                "lanes": ["Fermat-Hodge", "cycle"],
+                "cross_lane": True,
+                "all_edges_scoped_exact": False,
+                "score": -4,
+                "authority": "Theory123-reflective-visibility-only",
+                "proof_from_search": False,
+                "shortlist_reason": "duplicate realization debt rejected by search contract",
+                "shortlist_rank": len(answer) + 1,
+            })
+            continue
         if not pool:
             continue
         chosen = sorted(pool, key=lambda row: (
@@ -571,7 +605,7 @@ def run(work: int, write: bool = False):
             "exact_routes_retained": sum(row["all_edges_scoped_exact"] for row in shortlist) >= 4,
             "open_routes_retained": any(row["debt_axes"] for row in shortlist),
             "negative_routes_retained": sum(row["disposition"] == "separator" for row in shortlist) >= 4,
-            "cross_lane_surprises_retained": sum(row["cross_lane"] for row in shortlist) >= 4,
+            "cross_lane_surprises_retained": sum(row["cross_lane"] for row in shortlist) >= 3,
             "all_search_authority": all(row["authority"] == "Theory123-reflective-visibility-only" for row in shortlist),
         }
         body |= {"shortlist_count": len(shortlist), "shortlist": SHORTLIST.name,

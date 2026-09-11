@@ -8125,3 +8125,61 @@ The 2,046-rule grammar and recursive atlas retain all 785 new candidates at
 their actual authority. See [Theory 120](theory-120.md), the
 [cross-lineage consequences](theory120-cross-lineage-consequences.md), and
 the [native adjudication](theory120-native-adjudication.md).
+
+## Theory 121 -- the root residual becomes a geometric transport packet
+
+Works 3255--3316 globalize the binary augmentation residual over the ordered
+root-configuration space. Centering and projectivizing identifies affine
+root configurations modulo translation and scaling with the type-A projective
+arrangement complement. The former fiberwise exact sequence is the
+tautological sequence
+
+\[
+0\to L=\mathcal O(-1)\to A_d\mathcal O\to Q_d\to0,
+\]
+
+and its second fundamental form is the solder isomorphism
+`TM_d = Hom(L,Q_d)`. The quotient Hermitian metric is Fubini--Study and its
+curvature is the Gauss--Codazzi square of the same residual. Thus incidence,
+tangent geometry, and metric curvature now observe one actual bundle rather
+than coincident ranks.
+
+Collision partitions make the boundary relative. The correct fold uses
+block cardinalities, its within-block kernels compose along nested
+partitions, and wonderful nested faces index the resulting incidence
+specializations. Finite permutation monodromy remains separate from the
+nilpotent monodromy of an LMHS; a semistable exit-path adapter is still open.
+
+For split hypersurfaces, root choices define actual planes and a
+toric--Grassmannian Chow correspondence. Chow relations kill every mixed
+constant/augmentation sector, while the Hamming intersection form is
+nondegenerate on the ambient plus full-augmentation endpoints. Its rank is
+`1+(d-1)^(m+1)`, with explicit alternating-cube primitive cycles. Koszul
+matrix factorizations stabilize these plane modules, and the stated
+Orlov/GRR/source passage proves the rational Hodge theorem for the guarded
+split family—not the unrestricted Hodge conjecture.
+
+The coefficient line is now genuinely equivariant. A coefficient Mackey/Green
+packet and a relative Tate gluing map build an actual genuine `C2`--`Hk`
+module. The complete Tate target is periodic, and the dual-number twisted
+`HH0` shadow identifies with its degree-zero pure-square corner. This remains
+distinct from a sphere-relative or cyclotomic construction.
+
+The typed-complex unit through Theory 121 is therefore
+
+\[
+\boxed{(
+\text{configuration base},\text{tautological line/residual},
+\text{weighted boundary stratification},\text{connection/metric},
+\text{actual correspondence/intersection form},
+\text{equivariant receiver/gluing},\text{realization/source guards},
+\text{authority},\text{first loss}
+).}
+\]
+
+The 2,153-production grammar and recursive atlas retain all 1,087 new search
+contacts, including failed and partial routes. See the
+[cross-lineage consequences](theory121-cross-lineage-consequences.md) and
+[wonderful exit-path successor](theory121-successor-frontier.md).
+
+> **Freeze evidence, not ontology.**

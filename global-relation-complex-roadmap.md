@@ -3003,3 +3003,53 @@ compute its Gauss--Manin/monodromy defect, explicitly carry one factorization
 generator to a Chow cycle, raise the coefficient Tate edge by one homotopy
 layer, and turn Schubert or toric similarities into genuine correspondences
 before using them as cycle producers.
+
+## Theory 121 -- transport one residual through geometry, cycles, and genuine Tate
+
+Theory 121 completes the proposed horizontal residual realization in a
+stronger but carefully scoped form. Ordered affine roots modulo `Aff1` are the
+projective type-A arrangement complement, and the centered-root exact sequence
+is the restriction of the tautological line/quotient sequence. Its second
+fundamental form is the tangent solder map; its quotient metric is
+Fubini--Study. Multiplicity-weighted collision folds compose on the wonderful
+nested boundary, while finite braid permutations are proved not to be an
+LMHS nilpotent operator.
+
+The same root labels construct actual planes on the split hypersurface.
+Their universal toric--Grassmannian correspondence, Chow relations, and
+Hamming intersection form isolate a nondegenerate primitive packet of rank
+`(d-1)^(m+1)`. Under the pinned split-family Hodge-rank theorem, these planes
+realize every rational Hodge class in that family. This is the first campaign
+where factorization, augmentation, incidence, moduli tangent geometry, Chow
+cycles, and a Hodge benchmark are joined by actual maps throughout.
+
+In characteristic two, restriction and transfer upgrade the coefficient
+edge to a Mackey/Green packet; proper Tate gluing then builds a genuine
+`C2`--`Hk` module with periodic Tate homotopy. A dual-number twisted-Hochschild
+shadow reaches its degree-zero pure-square corner. Sphere-relative and
+cyclotomic enhancements remain open and separately typed.
+
+The roadmap unit becomes
+
+\[
+(\text{base and boundary},\text{tautological residual},
+ \text{weighted/nested transport},\text{metric connection},
+ \text{actual cycle correspondence},\text{equivariant gluing receiver},
+ \text{realization guards},\text{authority and first loss}).
+\]
+
+The grammar has 2,153 productions. The recursive atlas has 3,031 nodes,
+4,192 edges, 3,552 higher cells, 124,401 proof routes, and 1,739 residual
+signatures; all 1,087 reflective contacts remain at their actual authority.
+
+The next roadmap centre is [wonderful exit-path and cycle
+transport](theory121-successor-frontier.md): compute logarithmic residues on
+the wonderful boundary, build a semistable nearby/vanishing-cycle comparison,
+specialize the actual plane correspondence, probe an off-diagonal normal
+function, and independently test the first cyclic/cyclotomic coherence of the
+relative Tate packet.
+
+This successor is a route toward better cycle transport, not an unrestricted
+Hodge claim.
+
+> **Freeze evidence, not ontology.**

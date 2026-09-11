@@ -1,6 +1,6 @@
 # Theory 121 campaign inventory
 
-Status: prospective allocation. Date: 2026-09-11.
+Status: completed allocation through roadmap integration; synthesis and independent capstone pending. Date: 2026-09-11.
 
 | works | lane | intended closure artifact |
 |---:|---|---|
@@ -12,8 +12,8 @@ Status: prospective allocation. Date: 2026-09-11.
 | 3303--3310 | reflection | masked deck, exact/backward/S1/S2/neighborhood/source/diverse/meta search, shortlist and native adjudication |
 | 3311--3318 | verification/integration | independent reconstruction, formal core, hostile audit, recursive grammar and atlas, roadmap, synthesis theorem, capstone |
 
-The allocation may split when evidence demands it. A negative Work keeps its
-number and records the obstruction.
+The allocation was completed without rewriting a negative Work. Every
+obstruction keeps its number and remains available to later reflection.
 
 This prospective inventory makes no unrestricted Hodge claim.
 

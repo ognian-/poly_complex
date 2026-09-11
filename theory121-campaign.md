@@ -1,6 +1,6 @@
 # Theory 121 -- Wonderful horizontal realization and genuine Tate gluing
 
-Status: complete discovery campaign pending independent final capstone.
+Status: complete discovery campaign and independent final capstone.
 Date: 2026-09-11.
 Provisional Works 3255--3318.
 

@@ -1,6 +1,6 @@
 # Theory 121 -- Wonderful root residuals, explicit cycles, and genuine Tate gluing
 
-Status: complete scoped theory pending independent final capstone.
+Status: complete scoped theory and independent final capstone.
 Date: 2026-09-11. Works 3255--3318.
 
 ## Theorems 121.A--D -- root moduli and the wonderful collision receiver

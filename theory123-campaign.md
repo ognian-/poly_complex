@@ -1,6 +1,7 @@
 # Theory 123 campaign -- nested regulator and Hodge-locus comparison
 
-Status: prospective charter. Date: 2026-09-11. Scope: Works 3383--3446.
+Status: complete discovery campaign and independent capstone. Date: 2026-09-11.
+Scope: Works 3383--3446.
 
 Theory 123 asks whether the exact collision packet of Theory 122 acquires new
 meaning when viewed simultaneously through Fermat Hodge loci, nonlinear period
@@ -35,5 +36,17 @@ remain immutable prefixes, every heuristic route retains non-proof authority,
 and the synthesis states every missing global, analytic, motivic, or cyclotomic
 side. Success may be a commuting comparison, an exact normalization, or a
 proved separator. It is not an unrestricted Hodge theorem.
+
+> **Freeze evidence, not ontology.**
+
+## Closure outcome
+
+All eight lanes closed at their declared scope.  The campaign produced a
+nonlinear second-response obstruction, an exact double-fold-to-Connes local
+chain, a receiver-separated excess comparison, microlocal and finite genuine
+frontiers, response-aware reflection, independent reconstruction, formal
+checks, and an append-only global integration.  Global cycle production,
+analytic integration, syntomic/cyclotomic comparison, and unrestricted Hodge
+remain open exactly where the final synthesis states them.
 
 > **Freeze evidence, not ontology.**

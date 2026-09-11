@@ -1,6 +1,6 @@
 # Theory 123 campaign inventory
 
-Status: prospective. Date: 2026-09-11.
+Status: complete. Date: 2026-09-11.
 
 | Works | Lane | Required stopping artifact |
 |---|---|---|
@@ -18,5 +18,12 @@ alter their contracts. A lane may close negatively if it names the first exact
 obstruction and preserves the next experiment. The unrestricted Hodge,
 motivic, analytic, circle, Frobenius, and cyclotomic targets remain outside the
 campaign unless literally constructed.
+
+> **Freeze evidence, not ontology.**
+
+Every lane reached its required stopping artifact.  Works 3443--3446 provide
+standalone reconstruction, formal/hostile assurance, append-only integration,
+scoped synthesis, successor frontier, and the independent final capstone.  The
+machine-readable digest inventory is `theory123-campaign-inventory.json`.
 
 > **Freeze evidence, not ontology.**

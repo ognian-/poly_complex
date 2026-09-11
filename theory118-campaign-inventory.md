@@ -1,6 +1,6 @@
 # Theory 118 prospective campaign inventory
 
-Status: prospectively frozen implementation map.
+Status: completed implementation map.
 Date: 2026-09-11.
 
 ## Work allocation

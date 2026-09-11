@@ -1,6 +1,6 @@
 # Theory 118 -- Coefficiented Incidence Shadows and Surprise-Driven Reflection
 
-Status: prospectively frozen discovery campaign.
+Status: complete discovery campaign.
 Date: 2026-09-11.
 Provisional Works 3071--3134.
 

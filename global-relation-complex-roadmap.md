@@ -3131,3 +3131,36 @@ This frontier improves classic-Hodge readiness but proves no unrestricted
 Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 124 -- marked multilinear transport
+
+Theory 124 replaces diagonal and unary approximations by genuine multi-input
+objects. The degree-seven benchmark acquires an exact plane-intersection
+projector and a full polarized obstruction quotient. The open angular unit is
+a genuine higher-Chow class but its compact boundary remains visible. A
+factorization idempotent constructs the missing marked microlocal receiver,
+Euler transitions lead to an algebraic upper mixed complex, and a third fold
+raises angular data to a closed Milnor-`K_2`/Gersten boundary on a
+permutohedral wonderful corner.
+
+The roadmap unit becomes
+
+\[
+(\text{carrier and relative rank},\text{coinput hypergraph},
+ \text{polarized response},\text{incidence marking},
+ \text{receiver-changing adapter},\text{higher boundary coherence},
+ \text{global/geometric obligation},\text{authority}).
+\]
+
+The recursive grammar now refuses seventeen routes that would appear under
+unary flattening. Its next centre is [global producers and geometric
+coherence](theory124-successor-frontier.md): unrestricted incidence or an
+external cycle correspondence, instantiated semiregularity and analytic
+response, compact Bloch closure, global marked nearby cycles, a geometric
+circle/cyclotomic lift, and a coupled triple residual. Instance-aware
+hypergraph reflection should identify the smallest missing coinputs without
+promoting its own suggestions.
+
+This advances the Hodge benchmark but proves no unrestricted Hodge conjecture.
+
+> **Freeze evidence, not ontology.**

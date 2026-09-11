@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 123; each theorem retains
+Status: **cumulative integration map through Theory 124; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -8252,6 +8252,45 @@ topology now share actual comparison chains, while the global Bloch class,
 external cycle producer, full Beltrami response, upper circle action, and
 cyclotomic Frobenius remain typed gaps.  The append-only grammar has 2,310
 productions and the atlas retains heuristic and negative routes separately.
+
+This does not prove an unrestricted Hodge statement.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 124 -- marked multilinearity and multi-input receivers
+
+Theory 124 adds **incidence marking** to relative dimension and response order.
+The same finite multiplicative data can now be retained as a plane-intersection
+projector, a factorization idempotent on vanishing cycles, a unit--socle mixed
+operator, or a triple tensor packet. These are distinct receivers connected
+only by constructed maps.
+
+The full polarized response shows why this matters: diagonal jets see only a
+rank-108 lower bound, while all coinputs expose a rank-447 obstruction quotient
+and a 96-dimensional radical. At relative dimension three, alternating fold,
+the Koszul cube, two angular coordinates, and a Milnor `K_2` Gersten boundary
+form an explicit higher receiver chain. On the topological side, a marked
+microlocal idempotent splits `186=36+150`, and an independently constructed
+upper mixed complex is quasi-isomorphic to the periodic Tate model.
+
+The typed-complex unit through Theory 124 is
+
+\[
+\boxed{(
+\text{base/stratum},\text{carrier and relative rank},
+\text{coinput incidence},\text{response order/nullhomotopy},
+\text{receiver/comparison map},\text{factorization or monodromy marking},
+\text{globalization and geometric-coherence guard},
+\text{authority},\text{first loss}
+).}
+\]
+
+Recursive search now operates on typed hyperedges rather than flattened paths.
+It may expose missing coinputs as obligations, but only atlas witnesses and
+native adjudication supply instance authority. EML and ETP gain higher-arity
+and marked receiver constraints; neither gains an unproved universal analytic
+or categorical theorem. See [Theory 124](theory-124.md) and its
+[successor frontier](theory124-successor-frontier.md).
 
 This does not prove an unrestricted Hodge statement.
 

@@ -34,7 +34,18 @@ The resulting 2,153-production grammar reconstructs exactly from its parent
 manifest and delta.  Every production retains seven guards and an evidence
 address; the 1,087 search candidates are not installed as rules.
 
-The atlas portion will append every candidate and negative route without
-altering this proof-bearing grammar boundary.
+The recursive atlas appends sixty campaign Work nodes plus the Theory 121
+node, eight phase coherences, eighteen cross-lineage bridge cells, eighteen
+residual signatures, and all 1,087 reflection candidates.  The ninety-six
+shortlisted routes carry their native dispositions; the other 991 remain
+candidate-unselected. Negative, split, partial, open, and long proof routes
+are preserved rather than replaced by a shortest path.
+
+The resulting global counts are 3,031 nodes, 4,192 edges, 3,552 higher cells,
+124,401 proof routes, and 1,739 residual signatures. Six Theory 120 frontiers
+are marked partially—not fully—resolved: the cycle correspondence,
+tautological metric, split Hodge theorem, and genuine relative Tate packet
+provide real new arrows while their general or cyclotomic targets remain
+open.
 
 > **Freeze evidence, not ontology.**

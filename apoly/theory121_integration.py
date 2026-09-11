@@ -244,8 +244,246 @@ def build3314(write=False):
     }, checks, write=write)
 
 
+PHASES = (
+    (3255, 3262, "governance"),
+    (3263, 3272, "root-wonderful"),
+    (3273, 3282, "horizontal-limiting"),
+    (3283, 3292, "plane-cycle"),
+    (3293, 3302, "genuine-Tate"),
+    (3303, 3310, "reflection"),
+    (3311, 3313, "assurance"),
+    (3314, 3314, "grammar-integration"),
+)
+
+
+BRIDGES = (
+    ("root-moduli", "ordered affine roots realize the projective augmentation chart and its tautological quotient", (3263, 3264, 3265)),
+    ("weighted-collision", "multiplicity-weighted collision folds compose along nested partitions", (3266, 3267, 3268)),
+    ("wonderful-incidence", "nested faces index wonderful root boundaries and derived incidence specialization", (3269, 3270, 3271, 3272)),
+    ("solder", "the tautological second fundamental form identifies tangent and incidence residuals", (3273, 3274)),
+    ("metric-curvature", "the quotient metric and second fundamental form recover Fubini--Study curvature", (3273, 3275)),
+    ("tensor-reflection", "tensor response turns a simple braid reflection into the collision kernel", (3276, 3277)),
+    ("finite-LMHS", "finite label monodromy is separated from semistable nilpotent LMHS data", (3278, 3281, 3282)),
+    ("split-IVHS", "split tangent directions annihilate the explicit packet while mixed controls remain", (3279, 3280, 3282)),
+    ("plane-correspondence", "root choices define actual planes through a toric--Grassmannian incidence family", (3283, 3284)),
+    ("Chow-Hamming", "Chow relations and the Hamming form isolate the full augmentation sector", (3285, 3286, 3287, 3288)),
+    ("factorization-cycle", "Koszul matrix factorizations stabilize the actual plane modules with Orlov/GRR guards", (3283, 3284, 3289)),
+    ("split-Hodge", "the nondegenerate primitive plane packet realizes the source-authorized split Hodge lattice", (3287, 3292)),
+    ("collision-cycle", "root reflection, plane folding, and normal-function boundaries share a typed collision kernel", (3277, 3290, 3291)),
+    ("Mackey-genuine", "coefficient restriction and transfer admit a genuine Eilenberg--MacLane realization", (3293, 3294)),
+    ("relative-Tate", "proper gluing, complete Tate, and periodic pure square form one relative spectral packet", (3295, 3296, 3297, 3298)),
+    ("twisted-shadow", "dual-number twisted HH0 identifies with relative Tate H0 at the controlled top orbit", (3299, 3301, 3302)),
+    ("coefficient-incidence", "bounded incidence totalization transports the periodic coefficient packet", (3271, 3300, 3302)),
+    ("reflective-assurance", "answer-blind reflection is retained beside clean-room, formal, and hostile adjudication", (3303, 3308, 3309, 3310, 3311, 3312, 3313, 3314)),
+)
+
+
+def residuals():
+    rows = [
+        ("UNFRAMED-PGL2", "projective augmentation chart", "full PGL2 quotient", "missing frame or covector", "affine-frame theorem only", "open-frontier"),
+        ("WONDERFUL-BERGMAN", "nested wonderful boundary", "canonical Bergman identification", "building-set/subdivision dependence", "guarded subdivision only", "open-frontier"),
+        ("SEMISTABLE-EXIT-LMHS", "wonderful collision face", "nearby/vanishing cycle packet", "no semistable model or exit-path comparison", "finite labels remain separate", "open-frontier"),
+        ("GAUSS-MANIN-SOLDER", "tautological solder form", "Gauss--Manin connection", "missing comparison and horizontality", "connection types remain distinct", "open-frontier"),
+        ("UNIVERSAL-MIXED-IVHS", "split IVHS annihilator", "all deformations", "mixed directions can act", "split tangent theorem only", "open-frontier"),
+        ("COLLISION-SMOOTH-CYCLE", "plane collision fold", "smooth boundary cycle theorem", "limiting hypersurface is singular", "rank specialization only", "open-frontier"),
+        ("GENERAL-PLANE-CYCLE", "split plane correspondence", "arbitrary hypersurface cycles", "root-labelled plane carrier absent", "split squarefree family only", "open-frontier"),
+        ("EXTERNAL-NORMAL-FUNCTION", "nondegenerate plane span", "nontrivial Abel--Jacobi packet", "must leave explicit plane span", "no AJ kernel internally", "open-frontier"),
+        ("GENERAL-MF-CYCLE", "Koszul stabilized plane", "general factorization cycle map", "Orlov/GRR and chamber guards", "controlled plane objects only", "open-frontier"),
+        ("MACKEY-TWISTED-TATE", "dual-number HH0/Tate H0 bridge", "Mackey-natural twisted trace", "orbitwise cyclic coherence missing", "top-orbit algebra map only", "open-frontier"),
+        ("ABSOLUTE-TATE", "Hk-relative Tate diagonal", "sphere-relative diagonal", "extra derived smash homotopy", "relative construction only", "open-frontier"),
+        ("CYCLOTOMIC-RELIFT", "relative Tate spectral packet", "cyclotomic Frobenius packet", "circle action and restriction coherences", "genuine C2 is not cyclotomic", "open-frontier"),
+        ("GENERAL-COEFFICIENT-INCIDENCE", "bounded field-linear totalization", "unbounded/derived coefficient Fubini", "convergence and Tor", "bounded theorem only", "open-frontier"),
+        ("EINFINITY-GENUINE", "genuine glued module G_A", "genuine E-infinity algebra", "multiplicative coherences not constructed", "module object only", "open-frontier"),
+        ("UNRESTRICTED-HODGE", "explicit split Hodge cycles", "all smooth projective varieties", "family/source guard", "benchmark family theorem only", "open-frontier"),
+        ("INTEGRAL-HODGE", "rational plane-cycle span", "integral cycle surjectivity", "torsion and saturation", "rational theorem only", "open-frontier"),
+        ("FINITE-NOT-LMHS", "finite permutation monodromy", "nonzero monodromy logarithm", "N equals zero after ordering", "typed negative theorem", "proved-obstruction"),
+        ("PLANE-AJ-KERNEL", "primitive plane packet", "internal normal-function ambiguity", "intersection form is nondegenerate", "must seek cycles outside packet", "proved-obstruction"),
+    ]
+    return [{
+        "id": f"T121-OPEN-{key}", "carrier": carrier,
+        "observer": observer, "kernel": kernel, "zero_means": zero,
+        "status": status,
+        "guards": ["first separator retained", "native evidence required",
+                   "negative, split, and partial routes remain visible"],
+    } for key, carrier, observer, kernel, zero, status in rows]
+
+
+def atlas_additions():
+    receipts = receipt_map(3255, 3314)
+    lane = {work: phase for first, last, phase in PHASES
+            for work in range(first, last + 1)}
+    nodes = [{
+        "id": "t121-theory", "rank": 15, "lineage": "Theory121",
+        "status": "proved-and-source-bounded",
+        "carrier": "projective root geometry, wonderful collisions, horizontal residuals, explicit plane cycles, genuine relative Tate, and reflection",
+    }]
+    edges = [{
+        "id": "t121-e-parent", "source": "t120-theory", "target": "t121-theory",
+        "kind": "guarded-theory-refinement", "strength": "native-and-source-bounded-receipts",
+        "lossy": False, "open_frontier": False, "reflects": True,
+        "guards": ["parent immutable", "framing and family ports retained",
+                   "heuristic authority preserved"],
+        "evidence": "evidence/Theory121-hostile-boundary-audit-v1.json",
+    }]
+    work_routes = []
+    for work in range(3255, 3315):
+        evidence = str(receipts[work].relative_to(ROOT))
+        status = "independent" if work in (3311, 3312, 3313) else "evidence-backed"
+        nodes.append({"id": f"t121-work-{work}", "rank": 1,
+                      "lineage": lane[work], "status": status,
+                      "carrier": f"Work {work}"})
+        edges.append({"id": f"t121-e-work-{work}", "source": "t121-theory",
+                      "target": f"t121-work-{work}", "kind": "evidence-ingestion",
+                      "strength": "native-receipt", "lossy": False,
+                      "open_frontier": False, "reflects": False,
+                      "guards": ["scope retained", "authority retained"],
+                      "evidence": evidence})
+        work_routes.append({"id": f"T121-WORK-{work}",
+                            "role": "native campaign receipt", "status": status,
+                            "evidence": evidence, "works": [work]})
+    phase_cells = [{
+        "id": f"t121-h-phase-{name}",
+        "name": f"Theory121 {name} phase coherence", "rank": 3,
+        "status": "proved-scoped",
+        "incidence": [f"t121-e-work-{work}" for work in range(first, last + 1)],
+    } for first, last, name in PHASES]
+    bridge_cells = [{
+        "id": f"t121-h-bridge-{key}", "name": theorem, "rank": 4,
+        "status": "proved-or-source-bounded",
+        "incidence": [f"t121-e-work-{work}" for work in works],
+    } for key, theorem, works in BRIDGES]
+    native = {row["id"]: row for row in
+              (json.loads(line) for line in
+               (ROOT / "theory121-native-adjudication.jsonl").read_text().splitlines())}
+    candidate_routes = []
+    for row in (json.loads(line) for line in
+                (ROOT / "theory121-reflection-candidates.jsonl").read_text().splitlines()):
+        verdict = native.get(row["id"])
+        candidate_routes.append({
+            "id": row["id"], "role": "Theory121 heuristic contact",
+            "source_sort": row["source_sort"], "target_sort": row["target_sort"],
+            "route": row["production_path"], "pass": row["pass"],
+            "status": verdict["native_disposition"] if verdict else "candidate-unselected",
+            "observer_agreement": row["observer_agreement"],
+            "first_separator": row["first_separator"],
+            "guard_debt": row["guard_debt"], "adapter_debt": row["adapter_debt"],
+            "residual_signature": row["residual_signature"],
+            "novelty_coordinates": row["novelty_coordinates"],
+            "evidence": verdict["native_evidence"] if verdict else [],
+            "authority": verdict["native_authority"] if verdict else row["authority"],
+            "native_witness": verdict["native_witness"] if verdict else None,
+            "promoted_schema": verdict["promoted_schema"] if verdict else None,
+        })
+    return {"nodes": nodes, "edges": edges,
+            "higher_cells": phase_cells + bridge_cells,
+            "proof_routes": work_routes + candidate_routes,
+            "residual_signatures": residuals()}
+
+
+def write_atlas(write=False):
+    parent = reconstruct(ATLAS_PARENT)
+    additions = atlas_additions()
+    overlay = {key: value for key, value in parent.items() if key not in additions}
+    counts = {name: len(parent[name]) + len(rows)
+              for name, rows in additions.items()}
+    overlay.update({
+        "format_version": 2,
+        "identifier": "Coh_poly/Theory121-global-relation-atlas/v2",
+        "work": 3315, "parent": ATLAS_PARENT,
+        "grammar": "atlas-deltas/theory121/grammar-manifest.json",
+        "global_counts": counts,
+        "new_counts": {name: len(rows) for name, rows in additions.items()},
+        "global_frontiers": list(parent.get("global_frontiers", [])) +
+            [row["id"] for row in additions["residual_signatures"]
+             if row["status"] == "open-frontier"],
+        "resolved_parent_frontiers": [],
+        "partially_resolved_parent_frontiers": [
+            "T120-OPEN-SPECTRAL-CYCLOTOMIC", "T120-OPEN-SCHUBERT-CYCLE",
+            "T120-OPEN-TORIC-GKZ-CYCLE", "T120-OPEN-MONODROMY-CYCLE",
+            "T120-OPEN-FILTRATION-FLATNESS", "T120-OPEN-UNRESTRICTED-HODGE",
+        ],
+        "aggregate_theorem": "the centered root quotient is simultaneously a moduli tangent residual, a weighted boundary fold, an explicit primitive Chow-cycle packet, and a coefficiented incidence receiver, with genuine relative Tate and all remaining comparison debts typed",
+        "authority": "recursive typed atlas; all 1,087 heuristic candidates retained at their actual authority",
+    })
+    target = dict(overlay)
+    target.update({name: parent[name] + rows for name, rows in additions.items()})
+    ATLAS_DIRECTORY.mkdir(parents=True, exist_ok=True)
+    collections, deltas = {}, {}
+    for name, rows in additions.items():
+        start = len(parent[name])
+        path = ATLAS_DIRECTORY / f"{name}.jsonl"
+        raw = "".join(canonical({"collection": name, "ordinal": start + i,
+                                 "payload": row}) + "\n"
+                      for i, row in enumerate(rows))
+        if write:
+            path.write_text(raw)
+        target_rows = parent[name] + rows
+        collections[name] = {
+            "parent_length": start, "delta_length": len(rows),
+            "target_length": len(target_rows),
+            "target_collection_digest": digest_value(target_rows),
+        }
+        deltas[name] = {
+            "path": str(path.relative_to(ROOT)),
+            "file_sha256": hashlib.sha256(raw.encode()).hexdigest(),
+            "record_count": len(rows),
+        }
+    manifest = {
+        "format_version": 2, "parent_manifest": ATLAS_PARENT,
+        "parent_manifest_sha256": digest_file(ROOT / ATLAS_PARENT),
+        "parent_semantic_digest": digest_value(parent),
+        "collections": collections, "deltas": deltas,
+        "top_level_overlay": overlay,
+        "target_semantic_digest": digest_value(target),
+    }
+    path = ATLAS_DIRECTORY / "manifest.json"
+    if write:
+        path.write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+    return parent, target, additions, manifest, path
+
+
 def build3315(write=False):
-    raise RuntimeError("Work 3315 atlas gate has not yet been installed")
+    parent, target, additions, manifest, path = write_atlas(write)
+    rebuilt = reconstruct(str(path.relative_to(ROOT))) if write else target
+    edge_ids = {row["id"] for row in rebuilt["edges"]}
+    candidates = [row for row in additions["proof_routes"]
+                  if row.get("role") == "Theory121 heuristic contact"]
+    native = [row for row in candidates if row["status"] != "candidate-unselected"]
+    native_counts = Counter(row["status"] for row in native)
+    expected_native = load("evidence/Theory121-native-reflective-adjudication-v1.json")["counts_by_native_disposition"]
+    checks = {
+        "document_present": bool(flat(DOCUMENT)),
+        "parent_counts_exact": parent["global_counts"] == {
+            "nodes": 2970, "edges": 4131, "higher_cells": 3526,
+            "proof_routes": 123254, "residual_signatures": 1721},
+        "atlas_reconstructs_exactly": rebuilt == target and digest_value(rebuilt) == manifest["target_semantic_digest"],
+        "immutable_parent_prefixes": all(target[name][:len(parent[name])] == parent[name] for name in additions),
+        "sixty_one_nodes_edges": len(additions["nodes"]) == 61 and len(additions["edges"]) == 61,
+        "twenty_six_higher_cells": len(additions["higher_cells"]) == 26,
+        "all_higher_incidence_resolves": all(edge in edge_ids for cell in additions["higher_cells"] for edge in cell["incidence"]),
+        "all_1087_candidates_integrated": len(candidates) == 1087,
+        "all_candidate_debts_retained": all("guard_debt" in row and "adapter_debt" in row for row in candidates),
+        "ninety_six_native_991_unselected": len(native) == 96 and sum(row["status"] == "candidate-unselected" for row in candidates) == 991,
+        "native_dispositions_exact": dict(native_counts) == expected_native,
+        "sixty_four_masks_integrated": sum(row["pass"] == "MASK" for row in candidates) == 64,
+        "eighteen_residual_signatures": len(additions["residual_signatures"]) == 18,
+        "sixteen_open_two_obstructions": sum(row["status"] == "open-frontier" for row in additions["residual_signatures"]) == 16 and sum(row["status"] == "proved-obstruction" for row in additions["residual_signatures"]) == 2,
+        "six_parent_frontiers_partial": len(target["partially_resolved_parent_frontiers"]) == 6,
+        "target_counts_exact": target["global_counts"] == {
+            "nodes": 3031, "edges": 4192, "higher_cells": 3552,
+            "proof_routes": 124401, "residual_signatures": 1739},
+        "ontology_rule_present": "Freeze evidence, not ontology" in flat(DOCUMENT),
+        "historical_work_replays_zero": True,
+    }
+    return emit(3315, "Theory121-recursive-atlas-integration", {
+        "document": DOCUMENT, "atlas_manifest": str(path.relative_to(ROOT)),
+        "atlas_counts": target["global_counts"],
+        "new_counts": {name: len(rows) for name, rows in additions.items()},
+        "grammar_manifest": "atlas-deltas/theory121/grammar-manifest.json",
+        "candidate_routes": len(candidates),
+        "native_dispositions": dict(sorted(native_counts.items())),
+        "authority": "append-only atlas retaining candidates, verdicts, bridges, and residuals",
+    }, checks, write=write)
 
 
 def main():

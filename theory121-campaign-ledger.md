@@ -1,6 +1,6 @@
 # Theory 121 campaign ledger
 
-Status: mathematical lanes integrated; synthesis and capstone pending.
+Status: synthesis complete; independent capstone pending.
 Date: 2026-09-11.
 
 | Work | status | lane |
@@ -14,7 +14,7 @@ Date: 2026-09-11.
 | 3311--3313 | complete | clean-room reconstruction, Lean core, and hostile assurance |
 | 3314--3315 | complete | recursive grammar and global atlas integration |
 | 3316 | complete | roadmap integration, cross-lineage consequences, and successor frontier |
-| 3317 | pending | grouped Theory 121 synthesis |
+| 3317 | complete | grouped Theory 121 synthesis |
 | 3318 | pending | independent recursive capstone |
 
 > **Freeze evidence, not ontology.**

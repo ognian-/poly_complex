@@ -1,6 +1,6 @@
 # Theory 121 campaign inventory
 
-Status: completed allocation through roadmap integration; synthesis and independent capstone pending. Date: 2026-09-11.
+Status: completed allocation pending independent final capstone. Date: 2026-09-11.
 
 | works | lane | intended closure artifact |
 |---:|---|---|

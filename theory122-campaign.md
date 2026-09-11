@@ -1,6 +1,6 @@
 # Theory 122 -- Semistable transport and bivariant Hodge realization
 
-Status: complete discovery campaign pending independent final capstone. Date: 2026-09-11.
+Status: complete discovery campaign and independent final capstone. Date: 2026-09-11.
 Works 3319--3382.
 
 ## Starting boundary

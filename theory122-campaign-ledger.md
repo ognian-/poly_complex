@@ -1,6 +1,6 @@
 # Theory 122 campaign ledger
 
-Status: synthesis complete; capstone pending. Date: 2026-09-11.
+Status: complete. Date: 2026-09-11.
 
 | Works | Lane | Status |
 |---:|---|---|
@@ -14,10 +14,9 @@ Status: synthesis complete; capstone pending. Date: 2026-09-11.
 | 3377--3379 | assurance | complete |
 | 3380 | recursive integration | complete |
 | 3381 | synthesis and roadmap | complete |
-| 3382 | independent capstone | pending |
+| 3382 | independent capstone | complete |
 
 Every completed Work has its own commit and passing receipt. No historical
 work replay was required.
 
 > **Freeze evidence, not ontology.**
-

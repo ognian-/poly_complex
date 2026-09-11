@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 118; each theorem retains
+Status: **cumulative integration map through Theory 122; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:

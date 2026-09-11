@@ -57,3 +57,4 @@ import EnvLean.WittCechStrongMorse
 import EnvLean.RelativeStrategyDerivedEffectivity
 import EnvLean.RelativeHandleGITStabilization
 import EnvLean.RelativePresentationDescent
+import EnvLean.Theory123Core

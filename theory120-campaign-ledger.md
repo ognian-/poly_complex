@@ -1,6 +1,6 @@
 # Theory 120 campaign ledger
 
-Status: complete pending final capstone.
+Status: complete.
 Date: 2026-09-11.
 
 | Work | status | lane |
@@ -13,6 +13,6 @@ Date: 2026-09-11.
 | 3240--3247 | complete | full-parent multi-strategy reflection and native adjudication |
 | 3248--3250 | complete | clean-room reconstruction, Lean core, and hostile assurance |
 | 3251--3253 | complete | recursive grammar/atlas, unified synthesis, and successor frontier |
-| 3254 | pending | independent recursive capstone |
+| 3254 | complete | independent recursive capstone |
 
 > **Freeze evidence, not ontology.**

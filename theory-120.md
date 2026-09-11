@@ -1,6 +1,6 @@
 # Theory 120 -- Canonical residual receivers and Hodge realization--relift
 
-Status: complete scoped theory pending independent final capstone.
+Status: complete scoped theory and independent final capstone.
 Date: 2026-09-11. Works 3191--3254.
 
 ## Theorem 120.A -- edge-faithful coefficient Tate relift

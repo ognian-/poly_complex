@@ -2965,3 +2965,41 @@ The recursive grammar now has 1,979 productions, and the Theory 119 atlas
 retains all 692 new search contacts, eleven new residual signatures, and the
 four guarded macros. See the [Theory 119 recursive
 integration](theory119-recursive-integration.md).
+
+## Theory 120 -- follow the residual into its realization receiver
+
+Theory 120 closes the two highest-priority Theory 119 constructions at their
+smallest honest scale. The dual-number pure square has a natural degree-zero
+Tate receiver, though no full cyclotomic lift. The noncoordinate incidence
+failure has a canonical dg cofiber, though no functorial chain complement or
+arbitrary-arrangement truncation formula.
+
+The larger gain is a realization route. Binary factorization objects produce
+an augmentation lattice through a derivative determinant. That lattice maps
+onto the rank-two incidence residual with one centered-root kernel line.
+After tensoring, this becomes a canonical filtration of the explicit Hodge
+lattice. A derived spectral packet then types the noncommutative Hodge
+pullback; monodromy, Orlov, Todd/GRR, Chow, and cycle class form successive
+guarded adapters. The lift nerve records separately whether a class has a
+cycle and how many homologically distinct alternatives remain.
+
+The roadmap unit becomes
+
+\[
+(\text{generator},\text{indexed assembly},\text{relative residual},
+ \text{derived/spectral receiver},\text{realization passage},
+ \text{lift nerve},\text{family connection},\text{authority}).
+\]
+
+The grammar now has 2,046 productions. The pre-capstone atlas has 2,967
+nodes, 4,128 edges, 3,525 higher cells, 123,251 proof routes, and 1,721
+residual signatures. It retains all 785 Theory 120 candidates, including
+partial Schubert, toric, EML, and spectral contacts that were not promoted.
+
+The next centre is [horizontal residual
+realization](theory120-successor-frontier.md): globalize the
+augmentation--incidence exact sequence over root configuration space,
+compute its Gauss--Manin/monodromy defect, explicitly carry one factorization
+generator to a Chow cycle, raise the coefficient Tate edge by one homotopy
+layer, and turn Schubert or toric similarities into genuine correspondences
+before using them as cycle producers.

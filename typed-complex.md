@@ -8071,3 +8071,57 @@ The full-parent reflective pass scans the 1,928-rule grammar and complete
 atlas without exceeding S2. All 692 candidate routes remain available at
 their original authority. See [Theory 119](theory-119.md) and the
 [native reflection adjudication](theory119-native-adjudication.md).
+
+## Theory 120 -- residual receivers and guarded realization
+
+Works 3191--3254 replace two previously chosen or impossible targets by
+canonical receivers. For `A=F2[e]/e^2`, degree-zero Tate cohomology quotients
+the mixed coefficient orbit and receives pure squares naturally; subsequent
+multiplication recovers Frobenius while exposing the nilpotent class it
+forgets. For a noncoordinate ideal arrangement, the dg mapping cofiber of the
+complete augmented quotient diagram replaces a nonfunctorial complement. On
+pairwise-distinct lines in a square-zero rank-two radical its sole residual
+has dimension `n-2`; repeated lines prove that higher incidence faces remain
+load-bearing.
+
+The factorization and realization lines now meet explicitly. A binary
+rank-one matrix factorization folds its derivative response by a determinant
+to a boundary--bulk class. Root evaluation gives the augmentation lattice.
+The latter has the affine-natural exact quotient
+
+\[
+0\to Q(a-\bar a1)\to A_F\to
+Q^d/\operatorname{span}(1,a)\to0,
+\]
+
+whose target is precisely the square-zero incidence residual. Three such
+quotients canonically filter the rank-216 Thom--Sebastiani lattice with
+graded dimensions `(1,15,75,125)`.
+
+Realization requires its own packet: `Ktop`, `HN`, `HP`, `HH`, their maps,
+and the inverse-image defining noncommutative Hodge classes. Very-general
+monodromy, Orlov transfer, GRR/Todd, Chow grading, and the classical cycle
+map remain separate guarded arrows. A cycle-lift nerve stores both the
+cokernel obstruction to existence and the kernel torsor of alternatives.
+Abel--Jacobi refines only the latter.
+
+The typed-complex unit through Theory 120 is therefore
+
+\[
+\boxed{(
+\text{carrier/category},\text{coefficient/potential},
+\text{ports/presentation},\text{indexed incidence},
+\text{relative cofiber or lift nerve},\text{receiver packet},
+\text{realization map},\text{family/connection guard},
+\text{observer resolution},\text{authority},\text{first loss}
+).}
+\]
+
+EML remains a lawful lazy analytic refinement and cartesian wiring language;
+it has not acquired an unproved categorical Hodge map. Fold now includes Tate
+quotient, determinant, signed tensor, incidence totalization, and relative
+lift operations. Object-per-relative-dimension locates each lost object.
+The 2,046-rule grammar and recursive atlas retain all 785 new candidates at
+their actual authority. See [Theory 120](theory-120.md), the
+[cross-lineage consequences](theory120-cross-lineage-consequences.md), and
+the [native adjudication](theory120-native-adjudication.md).

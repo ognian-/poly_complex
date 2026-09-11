@@ -1,6 +1,6 @@
 # Theory 120 -- Canonical Residual Receivers and Hodge Realization--Relift
 
-Status: prospective discovery campaign.
+Status: complete discovery campaign pending independent final capstone.
 Date: 2026-09-11.
 Provisional Works 3191--3254.
 

@@ -263,6 +263,23 @@ def generate(write=False):
     }
 
 
+def load_frozen():
+    """Read the Work 3175 ledger without rerunning candidate generation."""
+    prior.GRAMMAR_MANIFEST = GRAMMAR
+    raw_rules = reconstruct_grammar(GRAMMAR)
+    rules = prior.normalize_rules()
+    rows = [json.loads(line) for line in CANDIDATES.read_text().splitlines()]
+    selected = [json.loads(line) for line in SHORTLIST.read_text().splitlines()]
+    sample = json.loads(SAMPLE.read_text())
+    digests = {
+        "query_sha256": hashlib.sha256(QUERY.read_bytes()).hexdigest(),
+        "candidate_sha256": hashlib.sha256(CANDIDATES.read_bytes()).hexdigest(),
+        "shortlist_sha256": hashlib.sha256(SHORTLIST.read_bytes()).hexdigest(),
+        "sample_sha256": hashlib.sha256(SAMPLE.read_bytes()).hexdigest(),
+    }
+    return raw_rules, rules, rows, selected, sample, digests
+
+
 ROWS = {
     3175: ("Theory119-reflection-seed-deck", ("Twenty-four answer-free queries", "F1", "F8")),
     3176: ("Theory119-full-grammar-fixed-point", ("Full inherited grammar", "1,928", "fixed point")),
@@ -275,7 +292,11 @@ ROWS = {
 
 def build(work, write=False):
     slug, tokens = ROWS[work]
-    raw_rules, rules, rows, selected, sample, digests = generate(write=write)
+    if work == 3175 or not all(path.exists() for path in
+                               (QUERY, CANDIDATES, SHORTLIST, SAMPLE)):
+        raw_rules, rules, rows, selected, sample, digests = generate(write=write)
+    else:
+        raw_rules, rules, rows, selected, sample, digests = load_frozen()
     counts = Counter(row["pass"] for row in rows)
     origins = Counter(row["origin"] for row in rows)
     text = flat(DOCUMENT)

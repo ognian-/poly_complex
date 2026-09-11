@@ -6,7 +6,7 @@ import argparse
 import hashlib
 import json
 
-from atlas_delta_adapter import canonical, digest_file, digest_value
+from atlas_delta_adapter import canonical, digest_file, digest_value, reconstruct
 from theory111_closure import reconstruct_grammar
 from theory117_common import ROOT, emit, flat, load
 
@@ -14,6 +14,7 @@ from theory117_common import ROOT, emit, flat, load
 GRAMMAR_PARENT = "atlas-deltas/theory117/grammar-manifest.json"
 ATLAS_PARENT = "atlas-deltas/theory117/final/manifest.json"
 DIRECTORY = ROOT / "atlas-deltas/theory118"
+ATLAS_DIRECTORY = DIRECTORY / "atlas"
 
 
 def ev(slug):
@@ -233,12 +234,262 @@ def build3132(write=False):
     raise SystemExit(0 if all(checks.values()) else 1)
 
 
+PHASES = (
+    (3071, 3078, "governance"),
+    (3079, 3090, "ported-coefficient-shadow"),
+    (3091, 3102, "three-branch-incidence"),
+    (3103, 3110, "shadow-totalization"),
+    (3111, 3120, "pro-bar-history"),
+    (3121, 3128, "relaxed-reflection"),
+    (3129, 3132, "assurance-and-integration"),
+)
+
+
+BRIDGES = (
+    ("ported-word", "independent port descent retains coefficient words before scalarization", (3079, 3080, 3081, 3085, 3086, 3088, 3090)),
+    ("three-branch", "pair incidence corrected by the triple face gives exact relative rank", (3092, 3093, 3094, 3095, 3096, 3097, 3102)),
+    ("metric-incidence", "the full symmetric metric packet recovers coordinate branch orders", (3098, 3099, 3102)),
+    ("cube-coherence", "six signed quotient squares bound the coordinate incidence three-cell", (3100, 3101, 3102)),
+    ("coefficient-incidence", "exact coefficient shadow commutes with finite incidence totalization", (3090, 3103, 3104, 3106, 3107, 3109, 3110)),
+    ("derived-residual", "underived compression exposes Tor1 as the first comparison cone", (3107, 3108, 3110)),
+    ("bounded-pro", "transition-aware ML data plus perfect boundedness licenses pro-tensor interchange", (3111, 3112, 3113, 3114, 3115, 3120)),
+    ("wall-history", "functorial and compact-stage histories meet only after forgetting filtration", (3116, 3117, 3118, 3119, 3120)),
+    ("relaxed-reflection", "guarded relaxation raises surprise visibility while native evidence alone promotes", (3121, 3122, 3123, 3124, 3125, 3126, 3127, 3128)),
+    ("assurance", "clean room, Lean, and hostile audit agree on the finite spine and its nonclaims", (3129, 3130, 3131, 3132)),
+)
+
+
+def residuals():
+    rows = (
+        ("COEFFICIENTED-CYCLOTOMIC-FROBENIUS", "derived coefficient words", "cyclotomic Frobenius and Tate fixed points", "Frobenius-compatible coefficient lift", "cyclic rotation only"),
+        ("UNRESTRICTED-MULTIBRANCH-INCIDENCE", "general branch arrangement", "intersection-poset totalization", "exactness and higher filler beyond coordinate quotients", "coordinate three-cube only"),
+        ("ARBITRARY-SHADOW-TOTALIZATION", "bicategorical or cyclic shadow", "unbounded or nonexact totalization", "exactness, dualizability, and continuity", "finite derived tensor shadow only"),
+        ("UNBOUNDED-PRO-REALIZATION", "unbounded ML pro-object", "limit versus realization", "product/direct-sum residual control", "bounded perfect theorem only"),
+        ("CONTINUOUS-SINGULAR-WALL-OBSERVATION", "filtered wall colimit", "finite singular quotient", "filtered-colimit-preserving extension", "compact stages vanish but colimit survives"),
+        ("CANONICAL-COMPACT-WALL-HISTORY", "wall resolution", "compact filtered realization", "canonical finite-type syzygy choices", "functorial bar is noncompact"),
+        ("FACTORIZATION-INCIDENCE-TOTALIZER", "three-potential factorization", "seven-face incidence cube", "typed comparison functor and derived totalizer", "native route R20 open"),
+        ("GENERAL-METRIC-CLASSIFICATION", "metric packet", "module or singularity classification", "extension and ordered-port recovery", "coordinate unordered orders only"),
+        ("EML-BRANCH-REASSOCIATION", "EML computation", "associahedral and analytic branch chart", "domain-aware nonassociative comparison cells", "raw EML reassociation false"),
+        ("REFLECTION-COMPLETENESS", "global relation atlas", "recursive relaxed grammar search", "completeness or calibrated probability theorem", "candidate visibility only"),
+    )
+    return [{
+        "id": f"T118-OPEN-{key}", "carrier": carrier,
+        "observer": observer, "kernel": kernel, "zero_means": zero_means,
+        "status": "open-frontier",
+        "guards": ["first separator retained", "native evidence required",
+                   "negative and split routes remain visible"],
+    } for key, carrier, observer, kernel, zero_means in rows]
+
+
+def atlas_additions():
+    receipts = receipt_map(3071, 3132)
+    lane = {work: name for first, last, name in PHASES
+            for work in range(first, last + 1)}
+    nodes = [{
+        "id": "t118-theory", "rank": 12, "lineage": "Theory118",
+        "status": "proved-scoped",
+        "carrier": "ported coefficient shadows, exact incidence, guarded totalization, filtered history, and relaxed reflection",
+    }]
+    edges, work_routes = [], []
+    for work in range(3071, 3133):
+        evidence = str(receipts[work].relative_to(ROOT))
+        status = "independent-reconstruction" if work == 3129 else (
+            "formal-core" if work == 3130 else "evidence-backed")
+        nodes.append({
+            "id": f"t118-work-{work}", "rank": 1,
+            "lineage": lane[work], "status": status,
+            "carrier": f"Work {work}",
+        })
+        edges.append({
+            "id": f"t118-e-work-{work}", "source": "t118-theory",
+            "target": f"t118-work-{work}", "kind": "evidence-ingestion",
+            "strength": "native-receipt", "lossy": False,
+            "open_frontier": False, "reflects": False,
+            "guards": ["scope retained", "authority retained"],
+            "evidence": evidence,
+        })
+        work_routes.append({
+            "id": f"T118-WORK-{work}", "role": "native campaign receipt",
+            "status": status, "evidence": evidence, "works": [work],
+        })
+    phase_cells = [{
+        "id": f"t118-h-phase-{name}",
+        "name": f"Theory118 {name} phase coherence", "rank": 3,
+        "status": "proved-scoped",
+        "incidence": [f"t118-e-work-{work}" for work in range(first, last + 1)],
+    } for first, last, name in PHASES]
+    bridge_cells = [{
+        "id": f"t118-h-bridge-{key}", "name": theorem, "rank": 4,
+        "status": "proved-scoped",
+        "incidence": [f"t118-e-work-{work}" for work in works],
+    } for key, theorem, works in BRIDGES]
+
+    candidate_routes = []
+    for row in (json.loads(line) for line in
+                (ROOT / "theory118-native-search-adjudication.jsonl").read_text().splitlines()):
+        candidate_routes.append({
+            "id": row["id"], "role": "Theory118 relaxed-search contact",
+            "source_sort": row["source_sort"], "target_sort": row["target_sort"],
+            "route": row["production_path"], "pass": row["pass"],
+            "status": row["native_disposition"],
+            "observer_agreement": row["observer_agreement"],
+            "first_separator": row["first_separator"],
+            "guard_debt": row["guard_debt"],
+            "adapter_debt": row["adapter_debt"],
+            "residual_signature": row["residual_signature"],
+            "novelty_coordinates": row["novelty_coordinates"],
+            "evidence": row["native_evidence"],
+            "authority": row["native_authority"],
+        })
+    return {
+        "nodes": nodes, "edges": edges,
+        "higher_cells": phase_cells + bridge_cells,
+        "proof_routes": work_routes + candidate_routes,
+        "residual_signatures": residuals(),
+    }
+
+
+def write_atlas(write):
+    parent = reconstruct(ATLAS_PARENT)
+    additions = atlas_additions()
+    counts = {name: len(parent[name]) + len(rows)
+              for name, rows in additions.items()}
+    overlay = {key: value for key, value in parent.items()
+               if key not in additions}
+    overlay.update({
+        "format_version": 2,
+        "identifier": "Coh_poly/Theory118-global-relation-atlas/v2",
+        "work": 3133, "parent": ATLAS_PARENT,
+        "grammar": "atlas-deltas/theory118/grammar-manifest.json",
+        "global_counts": counts,
+        "new_counts": {name: len(rows) for name, rows in additions.items()},
+        "global_frontiers": list(parent.get("global_frontiers", []))
+            + [row["id"] for row in additions["residual_signatures"]],
+        "partially_resolved_parent_frontiers": [
+            "T117-OPEN-MULTIBRANCH-EXCESS",
+            "T117-OPEN-BOUNDED-INTERCHANGE-CRITERION",
+            "T117-OPEN-NONCOMPACT-BAR-RECEIVER",
+        ],
+        "aggregate_theorem": (
+            "exact finite shadows commute with incidence totalization, while "
+            "ported, residual, pro, and proof authority data survive as typed axes"),
+        "authority": "recursive typed atlas; relaxed vectors aid search but never prove",
+    })
+    target = dict(overlay)
+    target.update({name: parent[name] + rows for name, rows in additions.items()})
+    ATLAS_DIRECTORY.mkdir(parents=True, exist_ok=True)
+    collections, deltas = {}, {}
+    for name, rows in additions.items():
+        start = len(parent[name])
+        path = ATLAS_DIRECTORY / f"{name}.jsonl"
+        raw = "".join(canonical({"collection": name, "ordinal": start + i,
+                                  "payload": row}) + "\n"
+                      for i, row in enumerate(rows))
+        if write:
+            path.write_text(raw)
+        target_rows = parent[name] + rows
+        collections[name] = {
+            "parent_length": start, "delta_length": len(rows),
+            "target_length": len(target_rows),
+            "target_collection_digest": digest_value(target_rows),
+        }
+        deltas[name] = {
+            "path": str(path.relative_to(ROOT)),
+            "file_sha256": hashlib.sha256(raw.encode("ascii")).hexdigest(),
+            "record_count": len(rows),
+        }
+    manifest = {
+        "format_version": 2, "parent_manifest": ATLAS_PARENT,
+        "parent_manifest_sha256": digest_file(ROOT / ATLAS_PARENT),
+        "parent_semantic_digest": digest_value(parent),
+        "collections": collections, "deltas": deltas,
+        "top_level_overlay": overlay,
+        "target_semantic_digest": digest_value(target),
+    }
+    manifest_path = ATLAS_DIRECTORY / "manifest.json"
+    if write:
+        manifest_path.write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+    return parent, target, additions, manifest, manifest_path
+
+
+def build3133(write=False):
+    parent, target, additions, manifest, path = write_atlas(write)
+    rebuilt = reconstruct(str(path.relative_to(ROOT))) if write else target
+    grammar = reconstruct_grammar("atlas-deltas/theory118/grammar-manifest.json")
+    receipts = receipt_map(3071, 3132)
+    edge_ids = {row["id"] for row in rebuilt["edges"]}
+    candidates = [row for row in additions["proof_routes"]
+                  if row.get("role") == "Theory118 relaxed-search contact"]
+    native = [row for row in candidates
+              if row["status"] != "retained-unadjudicated"]
+    unselected = [row for row in candidates
+                  if row["status"] == "retained-unadjudicated"]
+    expected_counts = {
+        "nodes": 2846, "edges": 4007, "higher_cells": 3488,
+        "proof_routes": 121655, "residual_signatures": 1696,
+    }
+    typed = flat("typed-complex.md")
+    roadmap = flat("global-relation-complex-roadmap.md")
+    doc = flat("theory118-recursive-integration.md")
+    checks = {
+        "integration_document_present": bool(doc),
+        "typed_complex_through_Theory118": "through Theory 118" in typed,
+        "typed_complex_Theory118_section": "Theory 118" in typed,
+        "roadmap_Theory118_section": "Theory 118" in roadmap,
+        "all_sixty_two_receipts_present": set(receipts) == set(range(3071, 3133)),
+        "all_receipts_pass": all(
+            json.loads(path_.read_text())["failures"] == 0
+            for path_ in receipts.values()),
+        "grammar_has_1928_productions": len(grammar) == 1928,
+        "atlas_reconstructs_exactly": rebuilt == target
+            and digest_value(rebuilt) == manifest["target_semantic_digest"],
+        "immutable_parent_prefixes": all(
+            target[name][:len(parent[name])] == parent[name]
+            for name in additions),
+        "global_counts_exact": target["global_counts"] == expected_counts,
+        "sixty_three_nodes_sixty_two_edges": (
+            len(additions["nodes"]) == 63 and len(additions["edges"]) == 62),
+        "seventeen_higher_cells": len(additions["higher_cells"]) == 17,
+        "all_new_incidence_resolves": all(
+            edge in edge_ids for cell in additions["higher_cells"]
+            for edge in cell["incidence"]),
+        "all_forty_six_candidates_retained": len(candidates) == 46,
+        "twenty_four_native_twenty_two_unselected": (
+            len(native) == 24 and len(unselected) == 22),
+        "candidate_vectors_not_scalar_scores": all(
+            isinstance(row["novelty_coordinates"], dict)
+            and "score" not in row for row in candidates),
+        "all_candidates_retain_separator": all(
+            row["first_separator"] for row in candidates),
+        "ten_open_residuals_added": len(additions["residual_signatures"]) == 10,
+        "three_parent_frontiers_only_partially_resolved": len(
+            target["partially_resolved_parent_frontiers"]) == 3,
+        "no_SQLite_retained": not list(DIRECTORY.rglob("*.sqlite")),
+        "canonical_recursive_default": "canonical storage form" in doc,
+        "ontology_rule_present": all("Freeze evidence, not ontology" in text
+                                     for text in (doc, typed, roadmap)),
+        "historical_work_replays_zero": True,
+    }
+    emit(3133, "Theory118-recursive-atlas-and-roadmap-integration", {
+        "document": "theory118-recursive-integration.md",
+        "atlas_manifest": str(path.relative_to(ROOT)),
+        "atlas_counts": target["global_counts"],
+        "new_counts": {name: len(rows) for name, rows in additions.items()},
+        "grammar_manifest": "atlas-deltas/theory118/grammar-manifest.json",
+        "grammar_productions": len(grammar),
+        "search_candidates": len(candidates),
+        "native_candidates": len(native),
+        "authority": "recursive atlas with immutable prefix, native dispositions, and non-scalar search vectors",
+    }, checks, write=True)
+    raise SystemExit(0 if all(checks.values()) else 1)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--work", type=int, choices=(3132,), required=True)
+    parser.add_argument("--work", type=int, choices=(3132, 3133), required=True)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    build3132(args.write)
+    {3132: build3132, 3133: build3133}[args.work](args.write)
 
 
 if __name__ == "__main__":

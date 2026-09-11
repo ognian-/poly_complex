@@ -2869,3 +2869,51 @@ two-dimensional Smith classification remain explicit nonrules.  The next
 roadmap centre is [presentation-invariant cyclotomic descent, noncompact wall
 history, guarded bivariate realization, and multibranch
 excess](theory117-successor-frontier.md).
+
+## Theory 118 -- search the first separator, then prove the adapter
+
+Theory 118 partially closes all four Theory 117 successor directions without
+erasing their wider forms. Ported graph descent carries a native arrow into
+presentation-invariant derived coefficient words, but stops before
+cyclotomic Frobenius. A strict coordinate three-cube upgrades two-branch
+excess to seven-face incidence with an actual coherence cell, while retaining
+unrestricted multibranch incidence as open. Exact finite coefficient shadows
+commute with this incidence totalization. A nonconstant bounded ML tower
+admits the desired perfect-coefficient interchange, while the unbounded
+product/direct-sum obstruction survives. The wall bar receives a presentable
+filtered home, but canonicality, compact stages, and singular-quotient
+continuity cannot all be demanded at once.
+
+The roadmap unit becomes
+
+\[
+(\text{ported presentation},\text{selected coefficient},
+ \text{incidence/historical fibre},\text{observer subpacket},
+ \text{first separator},\text{guard/adapter debt},\text{authority}).
+\]
+
+The search policy changes in a useful way. Strict composability remains the
+first pass, but discovery may then compare a proper observer subpacket, relax
+exactly one guard, insert exactly one typed adapter, or select two orthogonal
+debts. The output is a Pareto-style novelty vector rather than a scalar truth
+score. Negative calibrations, malformed assistant rows, longer routes, and
+unadjudicated candidates remain in the atlas. Native reconstruction alone
+can turn a candidate into a guarded production.
+
+The recursive grammar now has 1,928 productions. The Theory 118 atlas adds 46
+search contacts with their varying connectedness and native status, plus ten
+explicit residual frontiers. The next high-value centre is not simply “more
+relaxation.” It is to construct one of the currently missing comparison
+objects:
+
+1. a Frobenius-compatible coefficiented cyclotomic lift;
+2. a non-coordinate intersection-poset incidence theorem;
+3. a three-potential factorization/incidence totalizer;
+4. a residual-corrected unbounded pro realization; or
+5. a domain- and branch-aware EML/associahedral comparison chart.
+
+The reflective engine should use the enlarged atlas to rank where one such
+construction would fill several independent route holes at once, then return
+to native proof rather than treating connectivity as authority. See the
+[Theory 118 native adjudication](theory118-native-surprise-adjudication.md)
+and [recursive integration](theory118-recursive-integration.md).

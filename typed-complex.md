@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 107; each theorem retains
+Status: **cumulative integration map through Theory 118; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -7964,3 +7964,60 @@ The typed-complex unit is consequently refined to
 
 See [Theory 117](theory-117.md) and the
 [cross-lineage consequences](theory117-cross-lineage-consequences.md).
+
+## Theory 118 -- ported shadows, incidence totalization, and relaxed reflection
+
+Works 3071--3134 strengthen the unified carrier at three previously weak
+interfaces. First, an independently based lattice arrow is represented by a
+ported graph, quotient map, and cokernel before any coefficient shadow is
+applied. Its square-zero augmentation ideal and derived cyclic words retain
+the hostile Smith pair `(1,3)` versus `(2,2)`; ordinary power trace and Euler
+scalarization do not. “Pointed” now means pointed *after descent through the
+presentation groupoid*, not a chosen endomorphism in coordinates.
+
+Second, three coordinate branches produce all seven nonempty faces and the
+exact signed incidence complex
+
+\[
+0\to C\to\bigoplus_iD_i\to\bigoplus_{i<j}P_{ij}
+ \to T_{123}\to0.
+\]
+
+The residual is the kernel of pair incidence onto the triple face. The strict
+Boolean quotient cube supplies six square fillers and a coherence 3-cell.
+This gives concrete relative semantic ranks zero through five: comparison,
+branches, pairs, triple, extension, and coherence. The metric packet
+`(e1,e2,e3)` recovers unordered coordinate orders, while each proper
+projection collides.
+
+Third, exact perfect-coefficient shadow commutes with finite incidence
+totalization. This is the first proved bridge in which the coefficient/EML
+side and the ETP/object-per-dimension incidence side genuinely compose rather
+than merely coexist. Its underived control retains `Tor_1` as the comparison
+cone. A nonconstant pro-derived tower likewise admits a bounded perfect
+interchange, while an unbounded triangular control retains the
+product/direct-sum residual.
+
+The wall history now has an honest presentable filtered receiver. Its
+standard bar is functorial but noncompact; a finite-type resolution has
+compact stages but chosen syzygy generators. Factorization parity, formal
+support, singular shift, filtered history, and the underlying colimit form a
+jointly separating span, not one secretly universal observer.
+
+Finally, reflection can search proper observer similarities and exactly one
+guard or adapter debt. Every candidate retains its first separator and a
+vector of novelty coordinates; native work alone promotes a rule. The typed
+complex unit is therefore refined to
+
+\[
+\boxed{(
+\text{ported presentation},\text{selected coefficient},
+\text{incidence diagram},\text{relative rank},
+\text{exact/pro history},\text{observer packet},
+\text{debt budget},\text{authority},\text{first residual}
+).}
+\]
+
+See [Theory 118](theory-118.md), the
+[native search adjudication](theory118-native-surprise-adjudication.md), and
+the [recursive integration](theory118-recursive-integration.md).

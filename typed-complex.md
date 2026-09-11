@@ -8183,3 +8183,35 @@ contacts, including failed and partial routes. See the
 [wonderful exit-path successor](theory121-successor-frontier.md).
 
 > **Freeze evidence, not ontology.**
+
+## Theory 122 -- boundary information survives by changing receiver
+
+Theory 122 carries one root collision through an actual sequence of typed
+receivers. The finite fold kernel maps into a selected sign eigenspace of
+vanishing cohomology; its ordered connection descends with half residue; its
+metric becomes a ramified cone; and the plane anti-difference, though zero in
+reduced central Chow, survives as a dual-number extension, excess `Tor`, and
+factorization first jet. Boundary--bulk identifies the last of these with the
+same vanishing packet.
+
+The typed-complex unit is correspondingly refined to
+
+\[
+(\text{ordered/coarse base},\text{link monodromy},\text{spectral multidegree},
+ \text{connection/residue},\text{reduced/nonreduced/derived receiver},
+ \text{cycle/factorization realization},\text{authority}).
+\]
+
+Mixed IVHS supplies an actual off-diagonal response, while the absence of an
+ordinary homologically trivial producer keeps normal-function receivers
+inactive. In the equivariant sector, `RO(C_2)` cells and higher twisted
+Hochschild groups refine the degree-zero packet, and a nonzero Connes
+operator marks the exact boundary before cyclic/cyclotomic promotion.
+
+The rule “same information” now means a constructed transport map between
+declared receivers, not equality of their underlying objects. See
+[Theory 122](theory-122.md) and its [successor frontier](theory122-successor-frontier.md).
+
+This does not prove an unrestricted Hodge statement.
+
+> **Freeze evidence, not ontology.**

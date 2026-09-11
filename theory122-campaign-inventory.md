@@ -1,6 +1,6 @@
 # Theory 122 campaign inventory
 
-Status: prospective. Date: 2026-09-11.
+Status: completed allocation pending independent final capstone. Date: 2026-09-11.
 
 | works | lane | intended closure artifact |
 |---:|---|---|

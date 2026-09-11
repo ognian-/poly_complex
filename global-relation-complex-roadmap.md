@@ -3053,3 +3053,41 @@ This successor is a route toward better cycle transport, not an unrestricted
 Hodge claim.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 122 -- transport boundary information instead of forcing one receiver
+
+Theory 122 resolves the simple-collision frontier by constructing a genuine
+map from the finite root-fold anti-invariant packet into hypersurface
+vanishing cohomology. The map is an isomorphism in the first control and a
+proper multidegree-selected inclusion in the next, exposing a large new
+vanishing complement. Finite monodromy remains distinct from nilpotent LMHS:
+after the minimal finite cover, `N=0`.
+
+The same collision direction is followed through regular/coarse connection
+descent, Gauss--Manin residue, quotient metric, flat plane specialization,
+dual-number thickening, derived excess, and matrix-factorization first jet.
+This establishes a roadmap principle:
+
+\[
+\boxed{\text{when a realization forgets information, change receiver and
+transport the residual rather than declaring it zero.}}
+\]
+
+The Hodge benchmark now includes a rank-108 off-diagonal IVHS response. It
+does not yet include an ordinary homologically trivial producer; a closed
+higher-Chow boundary precycle is the next precise candidate. The cyclic line
+extends degreewise by edgewise subdivision but encounters a computed Connes
+operator obstruction before cyclotomic structure.
+
+The grammar now has 2,232 productions. The atlas has 3,097 nodes, 4,258
+edges, 3,574 higher cells, 125,265 proof routes, and 1,757 residual
+signatures. Its next centre is [nested regulator
+coherence](theory122-successor-frontier.md): globalize the higher boundary
+cycle, compare its regulator boundary with Connes `B`, construct a two-
+collision wonderful/vanishing square, and resolve the derived upper genuine
+gluing comparison.
+
+This is a route toward stronger cycle production and cyclic transport, not
+an unrestricted Hodge claim.
+
+> **Freeze evidence, not ontology.**

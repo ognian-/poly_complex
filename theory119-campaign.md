@@ -1,6 +1,6 @@
 # Theory 119 -- Curved Incidence Totalization and the Spectral Frobenius Boundary
 
-Status: prospective discovery campaign.
+Status: mathematical campaign complete; independent capstone pending.
 Date: 2026-09-11.
 Provisional Works 3135--3190.
 

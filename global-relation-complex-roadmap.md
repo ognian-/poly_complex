@@ -3164,3 +3164,43 @@ promoting its own suggestions.
 This advances the Hodge benchmark but proves no unrestricted Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 125 -- instance-aware Cycle--Response Comparison Nerve
+
+Theory 125 makes atlas composition depend on witness identity as well as sort.
+This change supports the first end-to-end partial Hodge certificate whose
+filled pieces are all actual maps: an alternating plane cycle realizes a
+perfect complex and primitive residue; its Atiyah class and semiregularity map
+agree with the completed rank-144 first IVHS response. The resulting
+ComparisonNerve keeps its second-order Kuranishi and family-descent horns open
+rather than replacing them by dimensional analogies.
+
+Two orthogonal discoveries enlarge the roadmap. Compact motivic completion is
+a three-input incidence problem on distinct carriers, instantiated by a
+cyclic-cover source with rank at least 12. Factorization marking is intrinsic
+over a rank-two boundary arrangement: joint monodromy selects rank 36 inside
+186 globally on the separable family, while diagonal forgetting destroys the
+selection. The corrected Grassmannian computation also closes all 21 split
+quadratic points infinitesimally without claiming a global classification.
+
+The roadmap unit becomes
+
+\[
+(\text{instance and carrier},\text{incidence coinputs},
+ \text{cycle/perfect/response receiver},\text{comparison nerve},
+ \text{boundary-axis marking},\text{globalization or elevator debt},
+ \text{authority}).
+\]
+
+The next centre is [full-kernel transport and global
+carriers](theory125-successor-frontier.md): compute the polarized Hessian on
+the 612-dimensional kernel, compare it with the perfect-complex Kuranishi
+obstruction, test a coupled marked-nearby family, leave the split
+Grassmannian neighborhood globally, seek the angular second carrier, separate
+the cyclic correspondence from its degree-changing elevator, and construct
+the missing \(R_1\)-marked pairing.
+
+This advances the guarded Hodge benchmark but proves no unrestricted Hodge
+conjecture.
+
+> **Freeze evidence, not ontology.**

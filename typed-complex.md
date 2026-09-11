@@ -8295,3 +8295,47 @@ or categorical theorem. See [Theory 124](theory-124.md) and its
 This does not prove an unrestricted Hodge statement.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 125 -- instance-aware comparison nerves
+
+Theory 125 promotes the grammar's typed sorts to witness-bearing instances.
+Every composable object now carries its base, coefficient domain, incidence
+interface, marking, response order, nullhomotopy, evidence, and authority.
+Multi-input rules fire only when all witnesses unify; removal or corruption of
+one coinput is retained as a negative route.
+
+The alternating Fermat datum supplies the first substantial comparison nerve.
+It is represented as an eight-plane Chow cycle, a perfect complex, a primitive
+residue, an Atiyah obstruction, and a rank-144 first IVHS response. Explicit
+realization and semiregularity maps fill two triangles, while the full
+612-kernel Kuranishi comparison and family descent remain open horns. Compact
+higher Chow contributes a three-input, two-carrier incidence adapter; marked
+nearby cycles show that two boundary meridians intrinsically recover a
+rank-36 factorization summand which diagonal monodromy forgets.
+
+The typed-complex unit through Theory 125 is therefore
+
+\[
+\boxed{(
+\text{semantic sort and witness identity},
+\text{base/carrier/incidence},
+\text{coinputs and relative rank},
+\text{response order/nullhomotopy},
+\text{receiver/comparison edge},
+\text{factorization or boundary-axis marking},
+\text{local/global and open/compact guard},
+\text{authority},\text{first loss}
+).}
+\]
+
+Factorization, fold, ETP, EML, poly/Hodge, and Work2 topology now meet through
+constructed receiver-changing edges rather than shared vocabulary. The
+append-only grammar has 2,459 productions and the atlas has 3,283 nodes, 4,444
+edges, 3,636 higher cells, 126,188 proof routes, and 1,801 residual
+signatures. See [Theory 125](theory-125.md), its [cross-lineage
+consequences](theory125-cross-lineage-consequences.md), and the [successor
+frontier](theory125-successor-frontier.md).
+
+This does not prove an unrestricted Hodge statement.
+
+> **Freeze evidence, not ontology.**

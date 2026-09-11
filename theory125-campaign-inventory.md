@@ -1,6 +1,6 @@
 # Theory 125 campaign inventory
 
-Status: prospective. Date: 2026-09-11.
+Status: complete. Date: 2026-09-11.
 
 | Works | Lane | Required stopping artifact |
 |---|---|---|
@@ -13,10 +13,12 @@ Status: prospective. Date: 2026-09-11.
 | 3563--3570 | reflection | two-axis search, sieve, shortlist, native adjudication |
 | 3571--3574 | closure | reconstruction, formal audit, integration, capstone |
 
-Works 3511--3518 are prospective and immutable after closure. The later lanes
-may redirect after a first exact obstruction, but must preserve failed routes
-and their authority. Works 3563--3570 cannot turn heuristic visibility into a
-proof. The final audit states the residual gap to an unrestricted Hodge
-conjecture.
+All 64 Work documents are present. The machine-readable inventory records the
+exact SHA-256 digest of each of the 63 pre-capstone receipts. Works 3511--3518
+remained immutable governance; later lanes redirected only after recording
+their first exact obstruction. Works 3563--3570 retained heuristic visibility,
+native adjudication, independent reconstruction, formal assurance, and
+append-only integration as distinct authorities. The capstone states the
+residual gap to an unrestricted Hodge conjecture.
 
 > **Freeze evidence, not ontology.**

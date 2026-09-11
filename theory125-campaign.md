@@ -1,6 +1,6 @@
 # Theory 125 campaign -- instance-aware Cycle--Response Comparison Nerve
 
-Status: prospective discovery campaign. Date: 2026-09-11.
+Status: complete discovery campaign and independent capstone. Date: 2026-09-11.
 Scope: Works 3511--3574.
 
 The campaign attempts one end-to-end Hodge-producer certificate on the guarded
@@ -29,5 +29,21 @@ cycle, normal function, or search route cannot fill a different certificate
 port by relabelling. Every Work receives a receipt and separate commit. The
 campaign may prove a guarded family theorem, never an unrestricted Hodge
 conjecture without all six ports and the universal quantifier.
+
+> **Freeze evidence, not ontology.**
+
+## Completion
+
+All 64 Works are complete. The campaign constructed instance-aware search,
+an exact local Grassmannian obstruction, an external compact higher-Chow
+producer, a full first-response map, an explicit alternating perfect complex
+and first semiregularity comparison, an incidence-matched compact-completion
+adapter, and a global joint-monodromy marking on the separable family.
+
+It did not construct an ordinary external nonplane cycle, the full
+612-kernel Hessian/Kuranishi comparison, a global classification of the
+Grassmannian incidence, a compact angular class, or a coupled-family marked
+nearby comparison. Those are retained as successor ports. No unrestricted
+Hodge conjecture is claimed.
 
 > **Freeze evidence, not ontology.**

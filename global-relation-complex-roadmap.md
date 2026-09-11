@@ -3091,3 +3091,43 @@ This is a route toward stronger cycle production and cyclic transport, not
 an unrestricted Hodge claim.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 123 -- nonlinear response and nested regulator
+
+Theory 123 makes response order and receiver transition searchable coordinates.
+The Fermat benchmark recovers plane and next complete-intersection tangent
+codimensions, but the explicit type-`(1,1,2)` object is a reducible plane sum
+with zero projection to the 150-dimensional vanishing complement.  A
+Griffiths--Dwork nullhomotopy nevertheless raises the rank-108 tangent map to
+a rank-132 second-response packet and produces an explicit integrability
+obstruction outside acceleration.
+
+Independently, a double collision folds to a relative-order-two mixed class.
+Blowup leaves an angular unit; coherent excess passes through a K-Euler class
+to Gysin, purity, and Fubini--Study curvature; factorization selects the
+36-dimensional vanishing packet; tame localization sends the angular unit to
+`dlog`; and Laurent HKR identifies its first jet with Connes `B`.  Microlocal
+multiplicity and monodromy give another receiver, but do not create a Chow
+cycle or remember the selected factorization summand.
+
+The roadmap unit becomes
+
+\[
+(\text{stratified carrier},\text{relative dimension},\text{response order},
+ \text{nullhomotopy},\text{receiver transition},\text{marking},
+ \text{globalization/colimit debt},\text{authority}).
+\]
+
+The 2,310-production grammar and recursive atlas retain 252 reflective records
+and 44 hostile falsifiers at their actual authority.  The next centre is to
+construct, rather than infer, one of three missing adapters: a global
+higher-Chow/Bloch representative with regulator, a factorization-marked
+equivariant characteristic cycle tied to the vanishing complement, or the
+upper circle/Euler-transition system.  In parallel, the explicit nonlinear
+response should be integrated into a local analytic Hodge-locus equation and
+tested on an irreducible/nonplane cycle family.
+
+This frontier improves classic-Hodge readiness but proves no unrestricted
+Hodge conjecture.
+
+> **Freeze evidence, not ontology.**

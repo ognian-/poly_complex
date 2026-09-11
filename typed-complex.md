@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 122; each theorem retains
+Status: **cumulative integration map through Theory 123; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -8211,6 +8211,47 @@ operator marks the exact boundary before cyclic/cyclotomic promotion.
 The rule “same information” now means a constructed transport map between
 declared receivers, not equality of their underlying objects. See
 [Theory 122](theory-122.md) and its [successor frontier](theory122-successor-frontier.md).
+
+This does not prove an unrestricted Hodge statement.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 123 -- response order and receiver-changing transport
+
+Theory 123 adds a second grading to object-per-relative-dimension: **response
+order**.  A tangent-kernel class cannot move to second order without retaining
+the nullhomotopy used by Griffiths--Dwork reduction.  This makes a typed
+computational cell carry not just an object and attachment rank, but also the
+order at which it becomes visible and the witness that transports it there.
+
+The two-collision model supplies the first long receiver-changing chain.  A
+double-sign fold class becomes an angular unit after blowup; its coherent
+self-intersection passes through K-theory to Gysin, purity, and curvature;
+its factorization jet selects a vanishing packet; and its tame boundary reaches
+`dlog` and a first Connes jet.  Microlocal characteristic cycles preserve total
+Milnor/monodromy data but require a factorization marking to recover that
+selected packet.  None of these receiver changes is an identity of objects.
+
+The typed-complex unit through Theory 123 is therefore
+
+\[
+\boxed{(
+\text{base/stratum},\text{carrier and attachment rank},
+\text{response order/nullhomotopy},\text{receiver and comparison map},
+\text{monodromy/factorization marking},\text{metric or regulator realization},
+\text{local/global and finite/colimit guard},
+\text{authority},\text{first loss}
+).}
+\]
+
+EML gains an exact local branch-and-first-jet route through the angular unit,
+logarithmic regulator, and Connes `B`; this is not a new universality theorem.
+ETP gains response-graded and receiver-marked objects rather than an ontology
+fixed by dimension.  Fold, factorization, poly/Hodge, metrics, and Work2
+topology now share actual comparison chains, while the global Bloch class,
+external cycle producer, full Beltrami response, upper circle action, and
+cyclotomic Frobenius remain typed gaps.  The append-only grammar has 2,310
+productions and the atlas retains heuristic and negative routes separately.
 
 This does not prove an unrestricted Hodge statement.
 

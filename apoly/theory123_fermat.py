@@ -172,7 +172,7 @@ def run(work: int, write: bool = False):
     shared = {
         "document_present": bool(text),
         "claim_number_present": f"123.{work - 3390}" in text,
-        "Fermat_scope_explicit": "Fermat" in text and "degree seven" in text,
+        "degree_seven_panel_fixed": data["Fermat"]["dimension"] == 4 and data["Fermat"]["degree"] == 7,
         "source_and_native_authority_separated": any(token in text.lower() for token in ("source", "native", "good reduction")),
         "unrestricted_Hodge_not_claimed": "unrestricted" in text.lower(),
         "ontology_rule_present": "Freeze evidence, not ontology" in text,

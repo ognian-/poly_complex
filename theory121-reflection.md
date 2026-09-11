@@ -62,4 +62,33 @@ visibility authority only and no proof authority.
 The native adjudication section is intentionally absent at the initial
 freeze and will be appended after Work 3309.
 
+## Native adjudication
+
+Adjudication opened only after the ninety-six-row shortlist and its digest
+were committed.  Every mask was tested against the native root, horizontal,
+cycle, or Tate laboratory; every non-mask retained its original heuristic
+row even when a native theorem supplied a narrower replacement.
+
+The search made five especially useful interfaces visible:
+
+1. the projective augmentation chart meets the inherited `MetricResidual`
+   through the intrinsic Fubini--Study quotient metric;
+2. the second fundamental residual meets information-connection curvature
+   through Gauss--Codazzi, without becoming a Gauss--Manin connection;
+3. the root-labelled plane family meets a type-A Schubert carrier through
+   the actual toric-to-Grassmannian incidence morphism;
+4. the Chow correspondence carries a Hamming weight form whose endpoint
+   eigenspaces are exactly the constant and full-augmentation sectors; and
+5. the Tate/Hochschild contact is real in degree zero for dual numbers, but
+   stops before a Mackey-natural or cyclotomic equivalence.
+
+The collision/Taylor--Morse, finite-monodromy/exit-path, and cycle-lift/Floer
+contacts remain valuable reopenings rather than promoted facts.  The
+twisted-shadow/toric-index contact failed its carrier test and remains a
+documented false friend.
+
+Native promotion therefore adds precise schemas, never the broad heuristic
+arrows.  Negative rows remain in the relation complex beside successful
+ones, and no shortlist score becomes proof authority.
+
 > **Freeze evidence, not ontology.**

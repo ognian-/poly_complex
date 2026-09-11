@@ -1,6 +1,6 @@
 # Theory 124 campaign inventory
 
-Status: prospective. Date: 2026-09-11.
+Status: complete. Date: 2026-09-11.
 
 | Works | Lane | Required stopping artifact |
 |---|---|---|
@@ -18,5 +18,12 @@ The final lanes cannot revise Works 3447--3454. A negative result closes a lane
 only at its first exact obstruction and names the next viable experiment.
 Unrestricted Hodge, geometric circle, Frobenius, and cyclotomic claims remain
 outside scope unless constructed literally.
+
+> **Freeze evidence, not ontology.**
+
+The exact digest inventory contains 63 pre-capstone receipts. Work 3510 checks
+that inventory, the 64-subject commit chain, the current Lean core, all
+append-only manifests, and every campaign document without replaying any
+historical Work.
 
 > **Freeze evidence, not ontology.**

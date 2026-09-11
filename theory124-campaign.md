@@ -1,6 +1,6 @@
 # Theory 124 campaign -- marked cycles, analytic response, and three-fold coherence
 
-Status: prospective discovery campaign. Date: 2026-09-11.
+Status: complete discovery campaign and independent capstone. Date: 2026-09-11.
 Scope: Works 3447--3510.
 
 Theory 124 tests the five exact openings left by Theory 123: a cycle outside the
@@ -29,5 +29,17 @@ constructed arrow or the first exact obstruction plus a viable next test.
 Search is visibility only; citations retain source scope; local vanishing,
 microlocal, K-theoretic, and Hodge objects are never cast as Chow producers.
 No result is promoted to an unrestricted Hodge, circle, or Frobenius theorem.
+
+> **Freeze evidence, not ontology.**
+
+## Outcome
+
+All 64 Works completed with separate commits. The campaign closed the
+factorization-marked microlocal receiver and native multi-input search;
+constructed the full polarized response, a genuine open higher-Chow class,
+the upper algebraic mixed model, and triple-fold `K_2` coherence; and froze
+the exact global or geometric obstruction at every remaining frontier. The
+final capstone independently reconstructs the finite spine and append-only
+state without historical replay. No unrestricted Hodge claim is made.
 
 > **Freeze evidence, not ontology.**

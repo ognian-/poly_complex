@@ -3363,3 +3363,38 @@ scoped Fermat benchmark and the reusable discovery grammar, not the
 unrestricted Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 131 -- relation charts and loss-aware transport
+
+Theory 131 sharpens the roadmap from matching numbers to constructing or
+rejecting their adapters.  Chain coordinates expose four residual-$21$
+supports but prove nonidentifiability without the supertrace.  Matching-plane
+relations form the first boundary of an exact coefficient object, while
+classical Abel--Jacobi vanishes and makes a higher-Chow boundary chain the
+next cycle-level target.  Marked Hessians and the canonical relative
+rank-$36$ quotient provide the right period carrier locally, but object
+higher Kodaira--Spencer and global period comparison remain open.
+
+Local toric quotient resolution now closes the SNC hypothesis needed for
+strict multi-$V$ existence and proper direct-image strictness.  The remaining
+nearby problem is rational comparison, not filtration existence.  Separately,
+the tropical Catalan cover provides a metric fold laboratory: determinantal
+multiplicity transports normalized toric volume across wall multisets, while
+the Gram residual records the shape that this shadow forgets.
+
+The Catalan fibre also changes how the global relation complex should be
+searched.  Its Dyck-wall and Tamari-associahedral structures share vertices,
+dimension, and edge count but only a provable partial incidence transition.
+The grammar must therefore store charts, overlaps, and two-sided residual
+incidence, rather than demand either identity or disconnection.  This model
+generalizes to other near-morphisms in the atlas.
+
+The next roadmap centre is **residual transport across singular walls**:
+construct a Gram-valued or otherwise shape-sensitive wall law; use its
+relative-fold mechanism to guide higher-Chow boundary and filtered
+period/nearby comparisons; and return to the explicit Atiyah supertrace only
+with genuine cocycle representatives.  The partial Catalan atlas should be
+used as a controlled benchmark for reflective chart discovery.  These are
+scoped routes toward stronger cycle geometry, not unrestricted Hodge.
+
+> **Freeze evidence, not ontology.**

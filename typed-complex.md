@@ -8557,3 +8557,60 @@ integration](theory130-recursive-integration.md), and the [successor
 frontier](theory130-successor-frontier.md).
 
 > **Freeze evidence, not ontology.**
+
+## Theory 131 -- partial charts, loss-aware folds, and local strictness
+
+Theory 131 makes several Theory 130 interfaces concrete without pretending
+that they all close.  The Ext2 receiver now has an exact 564-coordinate
+support skeleton and four $S_3$-stable residual-$21$ candidates, while an
+abstract completion family proves that the existing rank data alone permits
+every kernel dimension from 0 through 21.  The missing chain supertrace is
+therefore a genuine datum, not bookkeeping.
+
+The matching packets acquire an exact augmented coefficient Čech object whose
+first boundary is the 1,380-dimensional relation kernel.  Fourier cycles
+realize those relations homologically and the classical Abel--Jacobi target
+vanishes; a higher-Chow precycle is now the first missing regulator object.
+The unweighted nerve instead has a unique-up-to-scale explicit $S_6$
+intertwiner to the signed matching-graph eigenspace, not yet to geometric
+edge Ext.
+
+Marked two-jets retain the Hessian block forgotten by ordinary cyclic trace,
+obey a semidirect composition law, and survive EML tree-to-DAG folding and
+reverse cotrace.  The nested period fold has a canonical relative image
+quotient of dimension 36 and a local convergent analytic period germ, while
+the object $L_\infty$ and global period adapters stay open.  The quotient
+singularities now have explicit regular toric fans and eighteen smooth local
+SNC charts; strict multi-$V$ exists and pushes forward there under its source
+hypotheses, but does not rationalize the cyclotomic rank-36 halves.
+
+The tropical Catalan laboratory adds a new type of relation.  One Catalan
+vertex set supports two nonisomorphic incidence charts: adjacent Dyck wall
+swaps have a canonical cubical completion, while binary-tree rotations form
+the associahedron.  Their common edges are exactly leaf-guarded rotations.
+Edge-length matrices carry both normalized toric volume and a Gram-shape
+residual; equal multiplicity can have unequal metric distortion.  Deleting
+dangling trees is consequently represented as a reconstructible,
+loss-aware residual fold rather than an untyped contraction.
+
+The typed-complex unit through Theory 131 is
+
+\[
+\boxed{(
+\text{carrier and coefficient category},
+\text{incidence chart and partial transition},
+\text{operation or fold},
+\text{linear/metric response},
+\text{shadow and retained loss},
+\text{local/global and descent guard},
+\text{proof path, separator, and authority}
+).}
+\]
+
+Reflection now admits partial-chart, shadow, residual, and stopping-object
+productions.  Two-axis relaxation exposes guarded surprises while manual
+adjudication and formal type separators prevent cardinality, rank, order, or
+degree from becoming an invented map.  Search remains an aid; this is not the
+unrestricted Hodge conjecture.
+
+> **Freeze evidence, not ontology.**

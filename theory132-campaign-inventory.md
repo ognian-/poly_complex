@@ -1,6 +1,6 @@
 # Theory 132 campaign inventory
 
-Status: prospectively frozen. Date: 2026-09-12. Claim 132.11.
+Status: complete pre-capstone inventory. Date: 2026-09-13. Claim 132.11.
 
 | Works | Phase | Required stopping artifact |
 |---|---|---|
@@ -17,8 +17,10 @@ Status: prospectively frozen. Date: 2026-09-12. Claim 132.11.
 | 4168--4179 | rank-one-dynamics | guarded Cartan/flag/coding/trace chart |
 | 4180--4191 | reflection-integration | adjudicated grammar/atlas delta and capstone |
 
-All later phases are conditional on their own inputs, not on success in every
-earlier lane. The campaign may retain partial charts and failures, and it does
-not claim unrestricted Hodge.
+All 143 pre-capstone Works have one passing receipt and a frozen receipt hash
+in `theory132-campaign-inventory.json`; Work 4191 independently checks that
+inventory before closing the 144-Work chain.  Later phases remain conditional
+on their own inputs, not on success in every earlier lane. The campaign
+retains partial charts and failures, and it does not claim unrestricted Hodge.
 
 > **Freeze evidence, not ontology.**

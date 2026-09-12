@@ -391,6 +391,12 @@ def run(work, write=False):
             "residual_zero_after_saturation": verdict["absolute_external_residual_after_saturation"] == 0,
             "no_integral_claim": not verdict["integral_Hodge_claimed"],
             "no_family_claim": not verdict["family_or_variational_Hodge_claimed"],
+            "Fermat_source_decomposition_present": all(token in
+                (ASSIST / "sources/arxiv/2603.20715v1/source/Arxiv.v2.tex").read_text()
+                for token in ("Fermat-eq1", "Fermat-eq2", "dim_{\\ol\\Q} H_\\dR(\\bc)=1")),
+            "prime_degree_source_theorem_present": all(token in
+                (ASSIST / "sources/arxiv/1105.3177v2/source/main.tex").read_text()
+                for token in ("Fermat hypersurfaces of prime degree", "The Hodge conjecture over $\\C$ holds")),
         },
     }
     result = emit(work, SLUGS[work], {

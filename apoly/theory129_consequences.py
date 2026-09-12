@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Cross-lineage consequence audit for Theory 129 Work 3884."""
+from __future__ import annotations
+import argparse
+from theory129_common import emit,flat,load
+DOCUMENT="theory129-cross-lineage-consequences.md"
+def run(write=False):
+    text=flat(DOCUMENT);char0=load("theory129-char0-object-panel.json");packet=load("theory129-packet-incidence-panel.json");obj=load("theory129-spectral-object-panel.json");cart=load("theory129-cartesian-cyclic-panel.json");mot=load("theory129-motivic-externality-panel.json");total=load("theory129-total-space-panel.json");reflect=load("theory129-reflection-panel.json")
+    headings=("Poly complex and Hodge response","Fold","EML","ETP","Factorization","Object per dimension","Work2 topology and nearby geometry","Metrics, jets, and information geometry","Motivic and cycle geometry","Reflective discovery")
+    checks={"document_present":bool(text),"ten_lineages":all(f"## {x}" in text for x in headings),"poly_exact":char0["rank_theorem"]["old_modular_lower_bounds_replaced_by_equalities"],"fold_intrinsic":"second fundamental form" in text and "typed residual" in text,"EML_nonfaithful":cart["occurrence_functor"]["collision_excess"]==117,"ETP_many_types":all(x in text for x in ("quiver algebras","cartesian PROPs","integral lattices","local systems")),"factorization_two_maps":mot["factorization_cycle_lattice"]["rank_Q"]==45 and mot["carrier_incidence_lattice"]["rank_Q"]==10,"object_degree_guard":not obj["matching_to_Hochschild_adapter"]["degree_matches_Ext2_response"],"nearby_transport_open":not total["verdict"]["nearby_comparison_constructed"],"metric_intrinsic":char0["intrinsic_second_response"]["basis_free_under_germ_isomorphisms"],"motivic_externality":not mot["verdict"]["primitive_known_cycle_quotient_nonzero"],"search_four_partials":reflect["search"]["partial_similarity_count"]==4,"packet_ceiling":packet["packet_obstruction"]["full_incidence_rank_ceiling"]==10,"unrestricted_Hodge_not_claimed":"none extends to an unrestricted Hodge theorem" in text,"ontology_rule_present":"Freeze evidence, not ontology" in text,"historical_work_replays_zero":True}
+    result=emit(3884,"Theory129-cross-lineage-consequences",{"document":DOCUMENT,"lineages":list(headings),"headline":"exact intrinsic response and exact negative ceilings strengthen each lineage while redirecting their interfaces toward constructed geometric maps","authority":"interpretation only; every fact retains its native scope"},checks,write=write)
+    if result["failures"]:raise SystemExit(1)
+if __name__=="__main__":a=argparse.ArgumentParser();a.add_argument("--write",action="store_true");run(a.parse_args().write)

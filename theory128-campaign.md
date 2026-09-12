@@ -1,6 +1,6 @@
 # Theory 128 campaign charter
 
-Status: complete discovery campaign pending independent capstone. Date: 2026-09-12. Claim 128.1.
+Status: complete discovery campaign and independent capstone. Date: 2026-09-12. Claim 128.1.
 
 Works 3728--3807 form one discovery campaign, with every Work receiving a
 separate commit.  The campaign asks whether Theory 127's numerically adjacent

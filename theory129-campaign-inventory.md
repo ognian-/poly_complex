@@ -1,6 +1,6 @@
 # Theory 129 campaign inventory
 
-Status: prospectively frozen. Date: 2026-09-12. Claim 129.8.
+Status: complete pre-capstone inventory. Date: 2026-09-12. Claim 129.8.
 
 The allocation is:
 

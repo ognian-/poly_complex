@@ -1,6 +1,6 @@
 # Theory 129 campaign charter
 
-Status: complete discovery campaign pending independent capstone. Date: 2026-09-12. Claim 129.1.
+Status: complete discovery campaign and independent capstone. Date: 2026-09-12. Claim 129.1.
 
 Works 3808--3887 form one discovery campaign, with every Work receiving a
 separate commit.  It asks whether the matching--Kneser incidence channel can

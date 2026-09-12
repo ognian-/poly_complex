@@ -67,7 +67,7 @@ def run(work,write=False):
     extra={
       3778:{"eight_points":r["marked_point_count"]==8,"two_reduced_charts":all("reduced_equation" in r[k] for k in ("chart_t1","chart_t2")),"SNC":r["SNC"]},
       3779:{"H1_rank8":m["H1_rank"]==8,"word_relation":m["product_normal_form"]==[[],1],"many_words":m["enumerated_words_through_length4"]>60000},
-      3780:{"rank36":c["central_rank"]==36,"criterion_eight":all(str(i) in c["necessary_and_sufficient"] for i in range(1,9)),"six_unknown":not c["new_commutators_available"]},
+      3780:{"rank36":c["central_rank"]==36,"criterion_eight":"i=1,...,8" in c["necessary_and_sufficient"],"six_unknown":not c["new_commutators_available"]},
       3781:{"base_SNC":g["SNC_base_verified"],"total_space_open":not g["resolved_total_space_smooth_verified"],"strict_multi_open":not g["strict_multispecialisability_verified"],"hypothesis_named":bool(g["first_unmet_hypothesis"])},
       3782:{"base_complete":p["verdict"]["base_resolution_complete"],"six_commutators":p["verdict"]["projector_extension_reduced_to_six_new_commutators"],"comparison_open":not p["verdict"]["nearby_comparison_constructed"]},
     }

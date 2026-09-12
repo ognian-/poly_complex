@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 129, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 130, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -3327,5 +3327,39 @@ map through matching incidence, a changed perfect object whose cyclic shadow
 can receive rank 543, and a cartesian--Hochschild occurrence PROP.  These must
 be pursued together with the external motivic carrier, six-meridian descent,
 and characteristic-zero upper certificates, without weakening their guards.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 130 -- chain objects, matching-cycle coverage, and marked response
+
+Theory 130 constructs the first changed perfect object large enough to receive
+the intrinsic rank-543 response. Its strict cube Maurer--Cartan differential,
+relative first-order family, and source-bounded semiregularity square turn the
+old receiver problem into two concrete questions: compute the explicit chain
+supertrace and identify its possible 21-dimensional kernel. The formal period
+chart through cubic order supplies a second route to the same missing
+object--period comparison.
+
+The rational Hodge sector of the Fermat fourfold is now completely covered by
+matching planes, but this success moves the universal frontier rather than
+closing it. The new tasks are to understand the 1,380 plane relations in Chow
+and Abel--Jacobi theory, compare the nine-dimensional support-nerve homology to
+edge Ext by an equivariant correspondence, and transport those constructions
+beyond the one Fermat instance. Nearby-cycle work similarly has explicit
+order-42 germ transport but still requires toric resolution, strict multi-$V$,
+and rational descent.
+
+The next roadmap centre is therefore a **marked transgression and matching-
+nerve object campaign**: construct the chain Atiyah supertrace; seek an
+$S_6$-equivariant nerve--Ext adapter; test whether packet relations act on
+twisted plane objects or their regulators; build the toric strict-$V$ model;
+and compare third-order object response with the rank-24 cubic period return.
+Folded EML response and cyclic jets provide the computational laboratory for
+the necessary marked Hessian receiver.
+
+The append-only global relation complex retains successes, open horns,
+near-matches, and negative routes at distinct authority. This improves a
+scoped Fermat benchmark and the reusable discovery grammar, not the
+unrestricted Hodge conjecture.
 
 > **Freeze evidence, not ontology.**

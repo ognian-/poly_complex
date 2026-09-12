@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 129; each theorem retains
+Status: **cumulative integration map through Theory 130; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -8501,5 +8501,59 @@ The canonical storage delta is
 `atlas-deltas/theory128/{grammar-manifest.json,atlas/manifest.json}`.  Search
 may traverse the stored partial similarities, but only native or independently
 checked fillers enter proof closure.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 130 -- chain-realized objects, formal response, and cycle coverage
+
+Theory 130 replaces the changed-receiver wish by an actual filtered perfect
+object. Rank-one hypersurface matrix factorizations and oriented adjacent
+derived-Hom cocycles give a strict square-zero cube Maurer--Cartan element;
+its totalization $E_{11}$ has derived endomorphism cohomology
+
+\[
+(1,101,564,78,6).
+\]
+
+The object extends over the 588-dimensional lift locus. The
+Buchweitz--Flenner comparison identifies its projected second obstruction
+with the exact rank-543 residue response, leaving a chain-coordinate matrix
+and at most 21 invisible dimensions as explicit debt. Independently, the
+selected Hodge ideal is computed formally through order three; the order-21
+nearby chart supplies actual local monodromy and branch-germ matrices but
+stops before strict multi-$V$ descent.
+
+The cycle chart changes scale: all 1,860 rational Hodge characters of the
+degree-seven Fermat fourfold are covered by fifteen matching-plane packets.
+Their support nerve has $H_2\cong\mathbb Q^9$ with an oriented $S_6$ module,
+while the 1,380 cohomological packet relations remain unlifted to Chow and
+Abel--Jacobi data. Folded EML DAGs preserve first, second, and reverse
+response; ordinary cyclic two-jet trace forgets precisely the Hessian block,
+which identifies a marked-transgression frontier. The factor-two occurrence
+adapter is promoted only in its integral lattice type.
+
+The typed-complex unit through Theory 130 is therefore
+
+\[
+\boxed{(
+\text{chain/MF presentation and perfect object},
+\text{Maurer--Cartan/gauge data},
+\text{object-relative deformation base},
+\text{formal period ideal and globalization guard},
+\text{nearby cover/character/descent marking},
+\text{cycle packet and support nerve},
+\text{cartesian response and marked cyclic receiver},
+\text{proof path, authority, and first loss}
+).}
+\]
+
+Reflection now searches these interfaces with 48 typed schemas while retaining
+ten open adapters and every rejected cast. Search exposes candidates; only
+native, source-bounded, independently reconstructed, or formal evidence enters
+closure. The Fermat instance is not the unrestricted Hodge conjecture.
+
+See [Theory 130](theory-130.md), the [recursive
+integration](theory130-recursive-integration.md), and the [successor
+frontier](theory130-successor-frontier.md).
 
 > **Freeze evidence, not ontology.**

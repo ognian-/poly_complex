@@ -1,5 +1,7 @@
 # Theory 127 campaign -- Gorenstein complements, operadic DAG recovery, and trace--cotrace relift
 
+Status: complete discovery campaign and independent capstone. Date: 2026-09-12.
+
 **Prospective Charter 127.1.** Date: 2026-09-12. Scope: Works 3644--3727.
 
 The campaign follows the exact Theory 126 separators rather than enlarging
@@ -27,3 +29,8 @@ no finite response, cycle, or categorical comparison is promoted to the
 unrestricted Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
+
+All 84 Works reached their scoped stopping artifacts.  The capstone binds the
+83 prior passing receipts by exact digest and leaves the equivariant
+24-packet, cartesian-DAG, derived shadow--coshadow, motivic, nearby, global-
+incidence, analytic, and unrestricted-Hodge fronts explicit.

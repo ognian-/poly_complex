@@ -1,6 +1,6 @@
 # Theory 128 campaign inventory
 
-Status: prospectively frozen. Date: 2026-09-12. Claim 128.8.
+Status: complete pre-capstone inventory. Date: 2026-09-12. Claim 128.8.
 
 The allocation is:
 
@@ -21,5 +21,11 @@ Routing is conditional: a construction unlocks its naturality and receiver
 tests; a separator routes to the smallest corrected type.  Every phase emits a
 stopping artifact.  Empty or negative outcomes remain first-class.  No range
 contains an unrestricted Hodge claim.
+
+Execution preserved the allocation exactly.  The machine-readable
+`theory128-campaign-inventory.json` records the path and SHA-256 digest of
+each passing receipt for Works 3728--3805.  Work 3806 freezes this inventory;
+Work 3807 is intentionally excluded because it verifies the frozen state and
+creates the final capstone receipt.
 
 > **Freeze evidence, not ontology.**

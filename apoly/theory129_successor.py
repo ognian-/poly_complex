@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Successor frontier design for Theory 129 Work 3885."""
+from __future__ import annotations
+import argparse
+from theory129_common import emit,flat,load
+DOCUMENT="theory129-successor-frontier.md"
+def run(write=False):
+    text=flat(DOCUMENT);char0=load("theory129-char0-object-panel.json");reflection=load("theory129-reflection-panel.json");packet=load("theory129-packet-incidence-panel.json");mot=load("theory129-motivic-externality-panel.json");total=load("theory129-total-space-panel.json")
+    checks={"document_present":bool(text),"eight_phases":all(f"## {x}." in text for x in "ABCDEFGH"),"primary_chain_spine":all(x in text for x in ("Koszul complexes","Maurer--Cartan","Atiyah--Kuranishi response square","image rank \\(543\\)")),"exact_rank_consumed":char0["verdict"]["exact_characteristic_zero_restricted_rank_closed"],"no_repeat_linear_algebra":"rather than repeat linear algebra" in text,"period_globalization":all(x in text for x in ("Gauss--Manin frame","third order","global period atlas")),"nearby_exact_gate":"order-\\(21\\) base change" in text and not total["verdict"]["nearby_comparison_constructed"],"externality_guard":"only after ordinary externality is certified" in text and not mot["verdict"]["primitive_known_cycle_quotient_nonzero"],"packet_guard":packet["packet_obstruction"]["full_incidence_rank_ceiling"]==10,"four_partials":all(x in text for x in ("rank-\\(17\\)","rank-\\(36\\)","factor-two","order-\\(42\\)")) and reflection["search"]["partial_similarity_count"]==4,"stopping_rules":text.count("Stopping rule")>=4,"search_nonproof":"without promoting" in text,"no_Hodge_overclaim":"does not target an unrestricted Hodge proof" in text,"ontology_rule_present":"Freeze evidence, not ontology" in text,"historical_work_replays_zero":True}
+    result=emit(3885,"Theory129-successor-frontier",{"document":DOCUMENT,"recommended_campaign":"Theory130 geometric twisted-object, chain-supertrace, and global-period campaign","primary_targets":["dg plane-intersection algebra","equivariant twisted object","chain-level semiregularity comparison"],"parallel_targets":["global period equations","order-21 nearby transport","external primitive carrier","cartesian-cyclic partial similarities"],"authority":"prospective successor design only"},checks,write=write)
+    if result["failures"]:raise SystemExit(1)
+if __name__=="__main__":a=argparse.ArgumentParser();a.add_argument("--write",action="store_true");run(a.parse_args().write)

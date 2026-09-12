@@ -1,6 +1,6 @@
 # Theory 131 campaign charter
 
-Status: complete discovery campaign pending independent capstone. Date: 2026-09-12. Claim 131.1.
+Status: complete discovery campaign and independent capstone. Date: 2026-09-12. Claim 131.1.
 
 Works 3968--4047 form one extended successor campaign, with every Work
 receiving a separate commit. It tests whether the residual interfaces left by

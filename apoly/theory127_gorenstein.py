@@ -370,7 +370,7 @@ def run(work, write=False):
         3659: {
             "P_not_rational": char0["P_not_Q_rational"],
             "power_basis_witness": len(char0["P_leading_coefficient_power_basis"]) == 6,
-            "correct_field_named": "Q(alpha)" in text,
+            "correct_field_named": r"\mathbf Q(\alpha)" in text,
         },
         3660: {
             "exact_sequence": all(token in text for token in ("coker", "dual", "exact")),

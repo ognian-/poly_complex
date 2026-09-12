@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 124; each theorem retains
+Status: **cumulative integration map through Theory 126; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -8337,5 +8337,39 @@ consequences](theory125-cross-lineage-consequences.md), and the [successor
 frontier](theory125-successor-frontier.md).
 
 This does not prove an unrestricted Hodge statement.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 126 -- full-kernel transport and exact failed edges
+
+Theory 126 makes a kernel's **object-relative domain** first-class.  The full
+Hodge tangent kernel has dimension 612, but the alternating direct-sum perfect
+object lifts only on a 588-dimensional subspace.  The 24-dimensional mismatch
+is retained as an incidence edge, not erased by the signed semiregularity
+image.  Response restriction, acceleration quotient, and radical therefore
+belong to the witness, not merely to a dimension label.
+
+Three other laboratories sharpen the same principle.  A coupled nearby map
+must mark its full discriminant; an off-boundary critical value blocks the
+product without-slope adapter.  Global factorization gains a second orbit of
+15 linear carriers and 45 incidences, but their cycles remain in the known
+plane span.  Distinct compact angular carriers cancel tame boundary, while a
+cyclic ordinary-cycle bridge requires a codimension-three correspondence
+before localization.  Finally, the proposed \(R_1\)-marked rank-96 pairing is
+identically zero because kernel annihilates image; this promotes a derived
+kernel--cokernel successor, not a scalar duality.
+
+The typed-complex unit through Theory 126 is
+
+\[
+\boxed{(\text{instance/carrier},\text{object-relative domain},
+\text{incidence or discriminant marking},\text{response/nullhomotopy},
+\text{receiver and Chow bidegree},\text{exact failed edge},
+\text{derived successor},\text{authority}).}
+\]
+
+The grammar has 2,535 productions and the atlas has 3,348 nodes, 4,509 edges,
+3,656 higher cells, 126,466 routes, and 1,813 residual signatures.  This does
+not prove an unrestricted Hodge statement.
 
 > **Freeze evidence, not ontology.**

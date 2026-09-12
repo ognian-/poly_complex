@@ -3204,3 +3204,36 @@ This advances the guarded Hodge benchmark but proves no unrestricted Hodge
 conjecture.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 126 -- full-kernel transport and global-carrier separators
+
+Theory 126 computes the complete finite polarized Hessian on the
+612-dimensional kernel, then discovers that the chosen perfect object has the
+smaller lift domain \(L_{588}\).  This turns the next comparison from a vague
+rank match into two precise routes: compute the signed second-lift supertrace
+on \(L\), or construct a glued object that internalizes the 24 mismatch
+directions.
+
+The global laboratories add an exact type-B Grassmannian orbit, a compact
+distinct-carrier angular cycle, a discriminant obstruction for coupled nearby
+cycles, and a corrected codimension-three localization bridge.  Ordinary
+\(R_1\)-marked multiplication separates the rank-96 spaces by vanishing;
+derived kernel--cokernel geometry becomes the strongest immediate frontier.
+
+The roadmap unit becomes
+
+\[
+(\text{object-relative deformation domain},\text{global carrier orbit},
+ \text{boundary/discriminant completion},\text{response receiver},
+ \text{motivic bidegree},\text{exact zero composite},
+ \text{derived connecting adapter},\text{authority}).
+\]
+
+The next campaign should exploit exact failed composites: derive the
+kernel--cokernel pairing, test a cone perfect object on the two mismatch
+orbits, and certify the compact angular class in the Gersten quotient.  In
+parallel it should enlarge the nearby boundary to the discriminant and retain
+the global incidence scheme problem.  This improves the guarded Hodge
+benchmark but proves no unrestricted Hodge conjecture.
+
+> **Freeze evidence, not ontology.**

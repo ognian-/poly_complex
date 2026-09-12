@@ -1,6 +1,6 @@
 # Theory 126 campaign inventory
 
-**Prospective Inventory 126.8.** Status: frozen. Date: 2026-09-12.
+**Inventory 126.8.** Status: complete. Date: 2026-09-12.
 
 | Works | Lane | Required stopping artifact |
 |---|---|---|
@@ -16,5 +16,9 @@
 Every lane must produce its stopping artifact and receipt. Search cannot change
 authority. The final inventory retains all failures and states why the result
 does or does not approach the unrestricted Hodge conjecture.
+
+The completed campaign contains 69 separately committed Works.  The capstone
+binds the 68 prior passing receipts by exact digest; its own receipt closes the
+sequence.
 
 > **Freeze evidence, not ontology.**

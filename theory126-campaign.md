@@ -1,6 +1,8 @@
 # Theory 126 campaign -- full-kernel transport and global carriers
 
-**Prospective Charter 126.1.** Date: 2026-09-12. Scope: Works 3575--3643.
+Status: complete discovery campaign and independent capstone. Date: 2026-09-12.
+
+**Charter 126.1.** Scope: Works 3575--3643.
 
 The campaign tests whether the explicit alternating perfect complex and the
 full 612-dimensional Hodge-tangent kernel meet at second order. Orthogonal

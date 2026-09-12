@@ -156,7 +156,7 @@ def populate_sqlite(connection: sqlite3.Connection, atlas: dict, schema: str):
              evidence if isinstance(evidence, str) else None, payload(row)))
         for position, operation in enumerate(row.get("route", [])):
             connection.execute("INSERT INTO route_steps VALUES (?,?,?)",
-                               (row["id"], position, operation))
+                               (row["id"], position, scalar(operation)))
     for ordinal, row in enumerate(atlas["residual_signatures"]):
         connection.execute(
             "INSERT INTO residual_signatures VALUES (?,?,?,?,?,?,?)",

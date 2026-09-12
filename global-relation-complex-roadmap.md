@@ -3237,3 +3237,43 @@ the global incidence scheme problem.  This improves the guarded Hodge
 benchmark but proves no unrestricted Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 127 -- Gorenstein complements, guarded DAGs, and cyclic closure
+
+Theory 127 resolves the strongest exact-zero frontier from Theory 126: the
+useful pairing was not image with image, but kernel with the complementary
+cokernel under Macaulay duality.  This canonical receiver transports the
+finite Hessian without choosing an arbitrary complement and turns its losses
+into conormal, radical-annihilator, and output-cokernel packets.
+
+Three previously reopened subjects now attach to this spine.  Expression-tree
+recovery supplies a free nonsymmetric operad and 59 bounded search indexes;
+typed diagonal structure is separately necessary for shared DAGs.  Folded
+EML retains branch-aware ambient second jets.  Morita trace and cotrace give a
+native shadow/coshadow comparison in the matrix chart while an upper-
+triangular algebra freezes the universal failure.  Their joint rank-one
+occurrence cell is the first guarded syntax--wiring--response--duality--trace
+composite.
+
+The geometric laboratories sharpen four frontiers rather than closing them
+by analogy.  The eight-plane object has a square-zero 24-dimensional
+off-diagonal radical but no degree-one gluing and too small an Ext2 receiver.
+All 45 type-B germs are reduced, while remote components remain open.  The
+compact angular class is decomposable two-torsion and its explicit fixed-plane
+correspondence has zero localization boundary.  The coupled discriminant is
+an eight-line arrangement whose base resolves after one blowup, but total-
+space strict multispecialisability and six new meridian compatibilities are
+still missing.
+
+The next centre should construct, not infer, one of four adapters: an
+equivariant map among the matching 24-dimensional packets; a canonical
+object-visible response quotient or larger perfect receiver; a non-torsion
+varying motivic elevator; or resolved total-space nearby descent with a
+horizontal rank-36 projector.  Cartesian operadic DAG recovery and a derived
+Hochschild shadow/coshadow comparison are orthogonal high-value tracks.
+
+The 2,629-production grammar and 3,429-node atlas retain all routes at their
+actual authority.  This advances a guarded instance benchmark, not the
+unrestricted Hodge conjecture.
+
+> **Freeze evidence, not ontology.**

@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 126; each theorem retains
+Status: **cumulative integration map through Theory 127; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -8371,5 +8371,51 @@ The typed-complex unit through Theory 126 is
 The grammar has 2,535 productions and the atlas has 3,348 nodes, 4,509 edges,
 3,656 higher cells, 126,466 routes, and 1,813 residual signatures.  This does
 not prove an unrestricted Hodge statement.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 127 -- complementary receivers and guarded computational wiring
+
+Theory 127 replaces a vanished image--image pairing by the canonical
+Macaulay--Gorenstein duality
+
+\[
+\ker(P:R_7\to R_{22})\;\dashv\;
+\operatorname{coker}(P:R_8\to R_{23}),
+\]
+
+whose two sides both have dimension 612.  This makes the full polarized
+Hessian a genuinely typed map into a complementary receiver.  Restriction to
+the chosen perfect object's lift locus exposes rather than hides the exact
+24-dimensional conormal, 36-dimensional output loss, and receiver-rank
+obstructions.
+
+The computational side gains two separate layers.  A free nonsymmetric
+operad recovers ordered EML expression trees and supplies canonical normal
+forms, but copying belongs to a typed diagonal/cartesian wiring layer.  A
+tree may fold to a shared DAG only when value, domain, branch sheet,
+occurrence provenance, and ambient first and second jets agree.  Morita
+shadow/coshadow cells then close and open finite endomorphism diagrams through
+trace and cotrace; the upper-triangular control proves that these are not a
+universal identification.
+
+The typed-complex unit through Theory 127 is therefore
+
+\[
+\boxed{(\text{instance and coefficient authority},
+\text{syntax tree and wiring theory},
+\text{domain/branch/occurrence jet},
+\text{kernel--cokernel complementary receiver},
+\text{shadow/coshadow closure},
+\text{derived or motivic carrier},
+\text{local/global and fiber/horizontal guard},
+\text{first exact loss},\text{authority}).}
+\]
+
+The append-only grammar has 2,629 productions and the atlas has 3,429 nodes,
+4,590 edges, 3,682 higher cells, 126,891 routes, and 1,827 residual
+signatures.  Search can see the matching 12+12 decompositions of three
+24-dimensional packets, but no natural map is promoted without construction.
+This does not prove an unrestricted Hodge statement.
 
 > **Freeze evidence, not ontology.**

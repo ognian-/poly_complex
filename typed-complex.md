@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 130; each theorem retains
+Status: **cumulative integration map through Theory 132; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -8612,5 +8612,56 @@ productions.  Two-axis relaxation exposes guarded surprises while manual
 adjudication and formal type separators prevent cardinality, rank, order, or
 degree from becoming an invented map.  Search remains an aid; this is not the
 unrestricted Hodge conjecture.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 132 -- metric, motivic, measured, and discrete relative objects
+
+Theory 132 turns the residual-transport proposal into several exact but
+carefully nonidentified models.  A tropical wall carries a common tangential
+Gram form, while its normal Schur form, lattice discriminant, distortion, and
+loop holonomy remain relative objects.  This is the first metric fold that can
+both forget shape and relift it when the retained residual is supplied.
+
+The Fermat cycle lane constructs genuine localization chains for every axis
+Fourier boundary and isolates the mixed obstruction as a rank-36 quotient with
+a nonzero Picard pairing.  A coupled Fermat pencil supplies a whole-VHS
+filtered nearby square and a 2,592-dimensional vanishing packet, while the
+selected normal function remains open.  Thus boundary, period, and descent
+now meet in one typed comparison nerve without being collapsed.
+
+Condensed coefficients acquire a genuinely noncommutative completed-solid
+model from $\mathrm{SL}_2(\mathbb Z_2)$.  Its cylinder-observable commutant is
+the opposite completed group algebra; normalized Haar, real probability, and
+$L^2$ are separated by explicit denominator and receiver obstructions.  The
+same congruence tower exposes $\mathfrak{sl}_2(\mathbb F_2)$ layers and their
+commutator bracket.
+
+Finite group actions then provide three loss-aware views--stabilizer IRS,
+rooted Schreier graph, and orbital Hecke algebra--and a Palm model adds
+root-conditioning, measured groupoids, factor graphs, and modular correction.
+Representation deformations carry the Hecke correspondence object per degree.
+Rank-one dynamics adds Cartan/Jordan/flag projections, periodic trace, and a
+Fredholm fold whose zero pressure Hessian is a useful stopping object.
+
+The typed-complex unit through Theory 132 is
+
+\[
+\boxed{(
+\text{carrier and coefficient category},
+\text{absolute or relative boundary},
+\text{incidence/action/correspondence},
+\text{object per degree or filtration},
+\text{metric/measure/differential response},
+\text{folded shadow plus retained residual},
+\text{local/global/descent guard},
+\text{proof path, separator, and authority}
+).}
+\]
+
+Reflection now searches pairs, triples, and quadruples.  Exact sort-and-guard
+matching is intentionally sparse; relaxed similarity keeps guard debt and
+requires native adjudication.  Nine open adapters remain typed requests.  The
+Fermat instance and its new boundaries are not unrestricted Hodge.
 
 > **Freeze evidence, not ontology.**

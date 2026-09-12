@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 130, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 132, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -3396,5 +3396,34 @@ period/nearby comparisons; and return to the explicit Atiyah supertrace only
 with genuine cocycle representatives.  The partial Catalan atlas should be
 used as a controlled benchmark for reflective chart discovery.  These are
 scoped routes toward stronger cycle geometry, not unrestricted Hodge.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 132 -- metric, motivic, measured, and discrete residual transport
+
+Theory 132 establishes that residual transport is not one universal functor
+but a reusable relative pattern.  Across a tropical wall it retains a common
+tangential metric and records the normal Schur, lattice, distortion, radical,
+and holonomy data needed for relifting.  Across the cycle/period boundary it
+constructs axis localization chains and a whole-VHS nearby square while
+exposing the mixed rank-36 precycle and selected normal function as the first
+missing fillers.
+
+The roadmap also gains a nonabelian completed-solid coefficient, an exact
+congruence/cylinder commutant, finite stabilizer--Schreier--orbital and
+deformation--Hecke comparison objects, a Palm measured-root pilot, and a
+rank-one Cartan--flag--trace chart.  These are mutually searchable because
+they share typed operations--restriction, completion, rooting, linearization,
+push--pull, trace, determinant, and residual relift--not because their carriers
+have been declared identical.
+
+The immediate frontier has two coupled levels.  Mathematically, construct a
+mixed multi-carrier higher-Chow precycle and its selected nearby/normal-function
+image; build a mixing two-generator Anosov/Palm operator receiver; and compare
+the congruence Lie layer with integral representation deformation.  For
+reflection, refine the empty strict channel into adapter-aware typing while
+retaining all partial scores and exact counterexamples.  The global arbitrary-
+class cycle pass and universal quantifier remain wholly open, so this remains
+a scoped route toward, not unrestricted Hodge.
 
 > **Freeze evidence, not ontology.**

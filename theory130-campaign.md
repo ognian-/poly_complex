@@ -1,6 +1,6 @@
 # Theory 130 campaign charter
 
-Status: prospectively frozen. Date: 2026-09-12. Claim 130.1.
+Status: complete discovery campaign pending independent capstone. Date: 2026-09-12. Claim 130.1.
 
 Works 3888--3967 form one discovery campaign, with every Work receiving a
 separate commit. It asks whether the exact intrinsic second response from
@@ -21,5 +21,10 @@ No historical Work is replayed. A local algebra model, formal solution, raw
 Ext dimension, residue jet, spectrum, or known-plane boundary remains
 nonproof at the geometric/global interfaces. The campaign makes no
 unrestricted Hodge claim.
+
+All nine phases have now run.  The campaign constructed the chain-realized
+object and scoped response square, discovered the cubic period return and
+matching-plane coverage theorem, and retained every analytic, Chow, nearby,
+and universal boundary for the capstone.
 
 > **Freeze evidence, not ontology.**

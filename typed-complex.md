@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 128; each theorem retains
+Status: **cumulative integration map through Theory 129; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,52 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 129 -- exact incidence, cyclic occurrence, and intrinsic response
+
+Theory 129 tests the three proposed mediators rather than assuming them.  The
+physical matching--edge incidence has rank ten, and the choice-aligned cube
+map contracts to rank seven, so it cannot realize the 23-dimensional common
+packet.  The changed cube radical algebra and its cones expose a genuine
+Hochschild layer, including a rank-14 residual adapter, but every computed
+object/Morita receiver remains below the exact response rank 543 or lacks its
+chain-level Atiyah map.
+
+The EML wiring theory now maps strictly to occurrence matrices and onward to
+bounded Hochschild--Mitchell cyclic objects.  This linearization is useful but
+nonfaithful: 132 bounded terms collapse to 15 occurrence vectors.  On the
+motivic side the uniformizer elevator is complete and the 45 factorization
+divisors form an integral occurrence lattice of index \(2^{15}\), yet their
+primitive image modulo known planes is zero.  Blowing up the total source
+resolves its underlying space and
+reveals two Milnor-216 and six Milnor-72 branches; the map still awaits an
+order-21 V-filtration and rank-36 transport.
+
+Most importantly, exact elimination of every polarized pair over
+\(\mathbf Q(\zeta_{14})\) proves response ranks 579 and 543.  The
+kernel-to-cokernel Hessian is recognized as the intrinsic second fundamental
+response, so source acceleration is exactly the information a fold must
+quotient while preserving its residual.  The local residue two-jet is now
+identified up to the scalar 12; the global period atlas and object
+Kuranishi/semiregularity square remain open.
+
+The typed-complex unit through Theory 129 is
+
+\[
+\boxed{(\text{carrier and incidence torsor},\text{module character and map rank},
+\text{object/Ext/Hochschild degree},\text{syntax/occurrence/cyclic closure},
+\text{cycle span and integral defect},\text{total-space branch and transport},
+\text{kernel--cokernel two-jet},\text{authority and first residual}).}
+\]
+
+The canonical delta is
+`atlas-deltas/theory129/{grammar-manifest.json,atlas/manifest.json}`; canonical
+JSONL remains authoritative and SQLite is a reconstructed query adapter.
+Search may cross all retained partial similarities, but cannot promote them.
+This records the framework through Theory 129 and proves no unrestricted
+Hodge statement.
 
 > **Freeze evidence, not ontology.**
 

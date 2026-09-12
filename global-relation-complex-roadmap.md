@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 129, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,39 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 129 -- exact incidence and intrinsic response frontier
+
+Theory 129 closes the characteristic-zero upper-rank gap: the full and
+object-lift-restricted second responses have exact ranks 579 and 543 over
+\(\mathbf Q(\zeta_{14})\) and over \(\mathbf C\).  It also identifies their
+kernel--cokernel target as the coordinate-covariant second fundamental form.
+This makes the missing Hodge benchmark arrow unambiguously geometric: a
+changed perfect object and its chain-level Kuranishi/Atiyah semiregularity
+supertrace, rather than another rank calculation.
+
+The negative laboratories are equally useful. Known matching incidence stops
+at rank ten (rank seven on the typed cube image); factorization recombination
+stays inside the known plane span; bounded occurrence is nonfaithful; local
+monodromy spectra do not determine projector commutation. These exact limits
+redirect the roadmap toward remote geometric correspondences, external cycle
+producers, and explicit V-filtration transport.
+
+The next discovery campaign should focus on three constructed adapters:
+
+1. a geometric receiver-changing object on the Fermat family with its actual
+   dg/Yoneda obstruction and semiregularity map;
+2. an order-21 normalized semistable/V-multifiltration chart transporting the
+   six branch monodromies to the parent rank-36 local system;
+3. a remote incidence or cycle carrier outside the known plane span.
+
+In parallel, the bounded cartesian--cyclic EML chart should be extended only
+where dualizability and trace hypotheses are explicit, and the intrinsic
+two-jet chart should be globalized toward actual period-locus equations.
+Theory 129 advances a single guarded instance and does not prove unrestricted
+Hodge.
 
 > **Freeze evidence, not ontology.**
 

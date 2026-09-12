@@ -3277,3 +3277,22 @@ actual authority.  This advances a guarded instance benchmark, not the
 unrestricted Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
+
+## Theory 128 -- equivariant packets, cartesian DAGs, and cyclic receivers
+
+Theory 128 adds a representation-theoretic packet triangle, a bounded
+cartesian EML/DAG chart, and a low-degree Hochschild shadow/coshadow chart.  It
+also promotes meridian words, a nonzero but known-plane motivic boundary,
+matching--Kneser incidence, and analytic normalization into searchable typed
+relations.  The atlas now reconstructs 3,504 nodes, 4,665 edges, 3,712 higher
+cells, 127,347 routes, and 1,840 residual signatures; the grammar has 2,716
+productions.
+
+The high-value unresolved intersection is no longer an untyped wish.  It is a
+choice among three concrete mediators: a geometrically natural rank-23 packet
+map through matching incidence, a changed perfect object whose cyclic shadow
+can receive rank 543, and a cartesian--Hochschild occurrence PROP.  These must
+be pursued together with the external motivic carrier, six-meridian descent,
+and characteristic-zero upper certificates, without weakening their guards.
+
+> **Freeze evidence, not ontology.**

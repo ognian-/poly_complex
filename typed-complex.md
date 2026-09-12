@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 127; each theorem retains
+Status: **cumulative integration map through Theory 128; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -8417,5 +8417,43 @@ The append-only grammar has 2,629 productions and the atlas has 3,429 nodes,
 signatures.  Search can see the matching 12+12 decompositions of three
 24-dimensional packets, but no natural map is promoted without construction.
 This does not prove an unrestricted Hodge statement.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 128 -- equivariant packets, cartesian DAGs, and derived cyclicity
+
+Theory 128 refines the 24-dimensional coincidence into a typed triangle.  The
+lift mismatch (M=K_{612}/L_{588}) and conormal (C_L) are canonically dual
+and both have (S_3)-character ((24,2,0)); the square-zero cube radical
+(N) has character ((24,0,0)).  Their common isotypic capacity has dimension
+23, but the distinct characters and 96-dimensional equivariant Hom space do
+not select a canonical (N\to M) edge.
+
+The recovered EML operad now has a bounded cartesian/Lawvere layer with typed
+diagonal, deletion, and symmetry.  It recovers canonical maximal-sharing DAG
+incidence while retaining occurrence addresses and separating semantic
+sharing from physical caching.  Its guarded finite grammar transports value,
+domain, logarithm sheet, ambient gradient, full Hessian, radical, and
+refinement residual.
+
+The cyclic layer is lifted from a matrix chart to explicit Hochschild chains
+and cochains through degree two, with chain-level shadow, cochain-level
+coshadow, and an adjoint occurrence square.  The triangular-algebra control
+(\dim HH_0=2\ne1=\dim HH^0) blocks an unjustified universal identification,
+and a bare Gorenstein dual pair still lacks the multiplication, unit, and
+differential required for Hochschild theory.
+
+New adjacent charts record the eight-point SNC base and
+(\mathbb Z\times F_7) meridian word type, a non-torsion uniformizer elevator
+whose boundary is the known plane, the rank-ten matching--edge incidence
+channel, and the formula-level analytic/cyclotomic Hessian scalar (12).
+Total-space admissibility, six monodromy commutators, an external cycle,
+exact characteristic-zero ranks, and the object/Kuranishi comparison remain
+open typed ports.
+
+The canonical storage delta is
+`atlas-deltas/theory128/{grammar-manifest.json,atlas/manifest.json}`.  Search
+may traverse the stored partial similarities, but only native or independently
+checked fillers enter proof closure.
 
 > **Freeze evidence, not ontology.**

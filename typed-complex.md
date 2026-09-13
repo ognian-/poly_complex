@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 137; each theorem retains
+Status: **cumulative integration map through Theory 138; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,94 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 138 -- typed folds, spectral cartography, and two-place response
+
+Theory 138 makes fold an operation on the typed complex itself.  Its usable
+object is not a bare quotient but the quotient-plus-fibre packet
+
+\[
+(X\xrightarrow qY,\ K_q,\ I_q,\ s_q,\delta_q,\mathcal A_q),
+\]
+
+where the collapsed fibre, its attachment incidence, a possible relift
+section, the first lost semantic datum, and the authority of the comparison
+travel together.  Composition, base change, relative fold, and nested fold
+then have typed laws.  Presentation folds and receipt folds are exactly
+reconstructive; semantic folds are reconstructive only after their residual
+fibres are retained.  This gives object-per-relative-dimension a concrete
+meaning: the same residual can sit in different absolute dimensions while
+occupying the same attachment-relative degree.
+
+No canonical spectrum is assigned to this object.  Instead, a guarded
+portfolio observes different structure: the scalar graph Laplacian sees only
+the chosen one-skeleton; Hodge Laplacians require a signed boundary complex;
+sheaf spectra require restriction maps; hypergraph spectra retain genuine
+coinputs; nonlinear \(p\)-spectra, curvature transport, magnetic holonomy,
+and persistent/zigzag spectra answer still different questions.  Exact
+collision and mutation tables show both separation and blindness.  Fold is
+therefore read spectrally as a quotient together with the fibre mode that the
+quotient erased, not as an automatic isospectral operation.
+
+The spectral layer did more than catalogue observers.  Typed reflection
+correctly routed eight held-out mutation classes and clustered the open
+discrete-Lie horns, while also proving that the highest-priority missing
+coinputs cannot be recovered from present spectra alone.  Spectral scores
+remain heuristic visibility data; native mathematics and external checkers
+alone promote relations.
+
+The trace-$47$ carrier now supports an actual rational two-place deformation.
+On a guarded rational interval it remains Schottky over \(\mathbf R\), its
+real character and length response vary, and its \(2\)-adic closure remains
+the same index-four open subgroup \(P\).  The principal
+\(\operatorname{Sym}^2\) lift supplies explicit flags, singular-value gaps,
+and a response jet, but does not license a nonprincipal higher-rank theorem.
+For a nonunitary bundle twist, fixed-point traces retain Jordan extension
+data which the Fredholm determinant forgets.  Thus trace/cotrace and
+determinant are different typed observers rather than competing formulas.
+
+The Iwasawa calculation exposes an especially useful coefficient bifurcation:
+
+\[
+R\Gamma(G,C_{\rm cts}(G,\mathbf Z_2))\simeq\mathbf Z_2[0],
+\qquad
+R\Gamma(G,\mathbf Z_2[[G]])\simeq\mathbf Z_2[-3].
+\]
+
+The second statement is relifted from Poincare duality on the torsion-free
+open subgroup \(P\) by a finite-index Frobenius pairing.  The ambient group
+\(G=\mathrm{SL}_2(\mathbf Z_2)\) itself contains \(-I\), has infinite
+\(2\)-cohomological dimension, and is not a duality group.  Hence regular
+cohomological concentration, Cohen--Macaulay behaviour, finite cohomological
+dimension, and group duality are separate types.  The first regular
+Bockstein is zero, an informative stop rather than a missing computation.
+
+The typed-complex unit through Theory 138 is therefore
+
+\[
+\boxed{(
+\text{carrier and coefficient topology},
+\text{absolute/relative boundary and fold stage},
+\text{operation, incidence, action, or transfer},
+\text{fibre, attachment, section, and residual},
+\text{chosen spectral observer and its coinputs},
+\text{response jet, flag, holonomy, and Jordan data},
+\text{domain, stability, completion, and base-change guards},
+\text{proof route, rejected cast, and authority}
+).}
+\]
+
+The immediate boundary is equally explicit: a fold spectral sequence,
+quantitative metric-shape residual transport, operator cotrace for Jordan
+extensions, a locally analytic transfer object on \(P\), nonprincipal
+higher-rank families, scalable global signed boundaries, perfectoid
+comparison, and the classic Hodge conjecture remain open.
+
+See [Theory 138](theory-138.md), the [append-only atlas
+delta](atlas-deltas/theory138/atlas/manifest.json), and the [successor
+frontier](theory138-successor-frontier.md).
 
 > **Freeze evidence, not ontology.**
 

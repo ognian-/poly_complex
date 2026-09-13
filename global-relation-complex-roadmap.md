@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 137, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 138, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,66 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 138 -- fold-spectral geometry and discrete-Lie response
+
+Theory 138 adds a new discovery instrument without mistaking it for a theorem
+oracle.  Fold now acts on the typed atlas as a quotient-plus-fibre operation:
+the quotient, collapsed packet, attachment incidence, optional section,
+residual, and proof authority form one reconstructive object.  The associated
+fold algebra supplies compositional, relative, nested, and base-change tests.
+This makes lost information searchable and permits a future spectral sequence
+to measure successive losses rather than merely noting that a quotient was
+taken.
+
+Spectral search is now plural and typed.  Scalar, Hodge, sheaf, hypergraph,
+nonlinear, curvature, magnetic, and persistent observers have explicit
+coinput requirements and mutation-detection profiles.  They successfully
+route and rank held-out atlas mutations, but collisions are preserved as
+evidence that no one spectrum governs the global complex.  The next search
+advance should learn which observer portfolio to request for a typed horn,
+localize the responsible fibre, and hand a concrete construction to its
+native checker.
+
+The discrete-Lie chart is no longer a static example.  One rational family
+varies its real Schottky character while retaining its open \(2\)-adic
+closure; its principal symmetric-square lift adds higher-rank flag response;
+and its nonunitary transfer operator separates Jordan-sensitive trace from
+determinant data.  Completed coefficients then split sharply: coinduced
+functions concentrate in degree zero, while the regular Iwasawa algebra
+concentrates in degree three.  The torsion-free open subgroup is a solid
+duality group, whereas ambient \(\mathrm{SL}_2(\mathbf Z_2)\) is not.  This
+is a reusable warning that a shared cohomology profile does not identify
+duality type.
+
+The immediate roadmap centre is a coupled **fold spectral sequence,
+operator-cotrace, and locally analytic transfer campaign**:
+
+1. construct an exact couple or filtered complex for nested/relative folds,
+   with quantitative residual transport when metric conditions fail;
+2. retain nilpotent extension data by a trace/cotrace or derived determinant
+   object, then test its compatibility with fold and response jets;
+3. build locally analytic transfer on the actual open subgroup \(P\), compare
+   it with regular and coinduced completed coefficients, and keep topology
+   explicit;
+4. leave the principal \(\operatorname{Sym}^2\) laboratory through a genuinely
+   nonprincipal higher-rank deformation with independently checked flags;
+5. introduce a scalable global signed boundary before using Hodge spectra as
+   global search invariants;
+6. pursue the nonzero Hecke--Bockstein through a noncoinduced modular carrier;
+7. reactivate the perfectoid source port only by constructing a completed
+   solid tensor comparison; and
+8. use these tools on the higher-Chow detector and filtered-period benchmark,
+   without upgrading a local or selected-cycle result to classic Hodge.
+
+The append-only atlas and proof grammar now make every one of these residuals
+adjacent to its supporting and obstructing paths.  A disposable SQLite view
+supports larger queries, but canonical JSONL manifests remain source of truth.
+Heuristic reflection may propose routes across the chart; it cannot supply the
+global signed boundary, nonprincipal lift, perfectoid descent, rational
+equivalence, or universal quantifier that those routes still require.
 
 > **Freeze evidence, not ontology.**
 

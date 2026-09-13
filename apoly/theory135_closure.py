@@ -115,7 +115,7 @@ def run(work: int, write: bool = False):
             "Theory135-classic-Hodge-gap-audit-v1.json", "Theory135-cross-lineage-consequences-v1.json",
             "Theory135-campaign-inventory-v1.json")]
         extras = {"twenty_four_steps": all(f"{i}. " in text for i in range(1, 25)),
-                  "five_success_modes": all(token in text for token in ("explicit admissible source", "higher incidence map", "[22] obstruction", "canonical factorization seed", "derived averaging replacement")),
+                  "five_success_modes": all(token in text for token in ("explicit admissible source", "higher incidence map", "\\([22]\\) obstruction", "canonical factorization seed", "derived averaging replacement")),
                   "all_major_pass": all(row["failures"] == 0 for row in major),
                   "inventory117": inventory["count"] == 117,
                   "inventory_intact": all(digest_file(ROOT / row["receipt"]) == row["sha256"] for row in inventory["entries"]),

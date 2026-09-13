@@ -49,7 +49,7 @@ def run(work: int, write: bool = False):
                 "operator_norm_xi": 1, "corner_norm_unit": 1}
     panel = {"pair_groupoid": groupoid, "finite_imprimitivity": full,
              "coupled_link": link, "Parseval": parseval,
-             "moment_residual_norm2": moment["residual_norm2"],
+             "moment_residual_norm2": int(moment["residual_norm2"]),
              "moment_linking_constructed": False,
              "conjecture_5_8": False, "historical_replays": 0}
     if write and work == 5081:

@@ -1,6 +1,6 @@
 # Theory 134 combined successor campaign
 
-Status: prospectively governed discovery campaign. Date: 2026-09-13. Claim 134.1.
+Status: complete discovery campaign and independent capstone. Date: 2026-09-13. Claim 134.1.
 
 Works 4312--4431 form a 120-Work campaign, each Work receiving a separate commit. Its ten independently closable phases are:
 

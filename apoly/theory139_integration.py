@@ -80,14 +80,15 @@ def work_title(work):
 
 
 def receipts(works):
-    wanted=set(works); found={}
-    for path in (ROOT/"evidence").glob("*.json"):
-        try: row=json.loads(path.read_text())
-        except Exception: continue
-        work=row.get("work")
-        if work in wanted and row.get("failures")==0:
-            if work in found: raise ValueError(f"duplicate passing receipt {work}")
-            found[work]=path
+    found={}
+    for work in works:
+        text=(ROOT/f"work-{work}.md").read_text()
+        match=re.search(r"\((evidence/[^)]+\.json)\)",text)
+        if not match: raise ValueError(f"missing receipt link {work}")
+        path=ROOT/match.group(1); row=json.loads(path.read_text())
+        if row.get("work") != work or row.get("failures") != 0:
+            raise ValueError(f"nonpassing receipt {work}")
+        found[work]=path
     return found
 
 
@@ -213,7 +214,8 @@ def additions():
     for name,inputs,out,work,status in PROMOTIONS:
         routes.append({"id":f"T139-PROMOTION-{name}","role":"proof grammar promotion","status":status,
                        "evidence":str(evidence[work].relative_to(ROOT)),"route":[*inputs,out],"authority":"semantic-executable"})
-    for i,row in enumerate(load("theory139-reflective-candidates.jsonl")):
+    candidate_rows=[json.loads(line) for line in (ROOT/"theory139-reflective-candidates.jsonl").read_text().splitlines() if line]
+    for i,row in enumerate(candidate_rows):
         routes.append({"id":f"T139-CANDIDATE-{i:02d}","role":"heuristic candidate","status":row["decision"],
                        "evidence":"theory139-reflective-candidates.jsonl","route":[row["left"],row["right"]],
                        "authority":"heuristic-nonproof"})

@@ -430,7 +430,7 @@ def run(work: int, write: bool = False):
                   "roadmap_status": "through Theory 136" in roadmap,
                   "roadmap_section": "## Theory 136 --" in roadmap,
                   "three_lanes": all(token in typed for token in ("higher-Chow", "star-switch", "derived averaging")),
-                  "stops_retained": all(token in roadmap for token in ("target Chow nontriviality", "completed solid", "classic Hodge"))}
+                  "stops_retained": all(token in roadmap.lower() for token in ("target chow nontriviality", "completed solid", "classic hodge"))}
         body = {"document": DOCUMENTS[work], "updated": ["typed-complex.md", "global-relation-complex-roadmap.md"],
                 "authority": "cumulative integration with explicit open gates"}
     elif work == 4669:

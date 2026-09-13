@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 135; each theorem retains
+Status: **cumulative integration map through Theory 136; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,69 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 136 -- higher incidence, intrinsic residuals, and derived averaging
+
+Theory 136 turns the preceding motivic horn into explicit algebra on both
+sides.  Forty-nine rational functions on coordinate lines give an integral
+cubical higher-Chow source cycle with the required degree-zero root boundary.
+After base change to the universal degree-seven hypersurface, 98 graph
+components form a selected target precycle with a 686-plane boundary and
+explicit tame orders.  A Kerr--Lewis--Müller-Stach-type Deligne current is
+therefore available at the chain level.  The target class's nontriviality
+modulo cubical boundaries and rational equivalence, and a nonzero regulator
+pairing, remain open.  A three-packet common pencil exists but is locally
+trivial by coordinate scaling, so it supplies a useful zero intrinsic
+variation rather than the desired filtered-period comparison.
+
+The local metric residual is now filled intrinsically.  The missing
+(S_4[22]) is the degree-zero divisor module on the three boundary points of
+​(overline M_{0,4}).  An ordered-edge star-switch orbit of genuine local
+tree metrics covers the entire rank-eight Hessian cokernel, and the quadratic
+covariance of a regular factorization ray selects its ordered edge
+equivariantly.  For every (k\ge4), nonzero cut metrics affinely span the
+whole edge space, giving a general signed equivariant filler; positivity,
+sparsity, and a uniform ternary proof remain separate questions.
+
+Vector-valued transfer supplies an object-per-relative-degree extension.
+Finite-dimensional unitary local systems lift the Schottky trace-class
+operator, primitive determinant, and transverse jet tower.  An exact
+rank-two character family relifts the value fold to first through fourth
+response jets, and periodic character traces give a common receiver for
+bundle and potential response.  Its susceptibility is negative at the exact
+probe, so it is not the positive scalar pressure metric.  A finite
+superconnection records the mixed response curvature without being promoted
+to a global JLO or geometric-bundle theorem.
+
+Finally, derived averaging replaces Reynolds division by homotopy fixed
+points, homotopy orbits, the norm, and its Tate cofiber.  The same schema
+distinguishes invertible-order contraction, finite (p)-torsion residuals,
+coinduced acyclicity, and the length-one procyclic Iwasawa resolution.  A
+source-bounded condensed/solid comparison types the continuous receiver, but
+the completed (SL_2(\mathbb Z_2)) cylinder and perfectoid comparison are
+still open.
+
+The typed-complex unit through Theory 136 is therefore
+
+\[
+\boxed{(
+\text{coefficiented carrier and boundary model},
+\text{incidence or correspondence with properness guard},
+\text{object per degree, jet, branch, or completion level},
+\text{group action and intrinsic selector},
+\text{folded value plus response or Tate residual},
+\text{metric, regulator, period, or derived observer},
+\text{external checker, separator, proof path, and authority}
+).}
+\]
+
+Reflection now searches 80 residualized signatures.  Checked schema extension
+strictly enlarged unary visibility and exposed a new modular question for the
+ordered-edge star-switch module.  It did not promote target Chow
+nontriviality, regulator nonvanishing, pressure positivity, completed
+condensed cohomology, or the classic Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
 

@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 135, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 136, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,65 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 136 -- explicit higher cycles, response relifts, and derived residuals
+
+Theory 136 resolves much of the construction debt that Theory 135 exposed.
+The motivic lane now has an explicit normalized cubical source cycle, a
+selected algebraic target precycle over universal hypersurface incidence,
+complete tame-symbol ledgers, and a Deligne-current formula.  This moves the
+classic-Hodge benchmark from “find a candidate” to two hard, honest tests:
+detect whether the target class survives higher-Chow rational equivalence,
+and pair its regulator nontrivially.  The existing common pencil is
+isotrivial, so filtered nearby comparison must use a genuinely nonisotrivial
+family rather than extracting signal from a zero Kodaira--Spencer direction.
+
+The factorization and metric lanes now provide their own intrinsic choice.
+The covariance-selected star-switch construction fills the complete first
+local-Hessian cokernel and identifies its formerly missing ([22]) with the
+three-point boundary augmentation of ​(overline M_{0,4}).  General cut
+metrics prove signed carrier sufficiency for (k\ge4), shifting the frontier
+from mere existence to positive, sparse, canonical realizations and a uniform
+ternary proof.  This is a productive model for future residual problems: find
+a geometric orbit, then find an invariant statistic selecting the adapter.
+
+The analytic and differential lanes also separate value from response more
+cleanly.  A unitary bundle twist preserves the transverse jet tower while its
+character parameter creates an independent response degree.  Periodic orbit
+decorations receive both potential and holonomy response, and a finite
+superconnection packages their mixed curvature.  Exact negativity prevents
+identification with the positive pressure metric, providing a robust search
+separator rather than a failed goal.
+
+Derived averaging reactivates the condensed and (p)-adic roadmap.  Norm and
+Tate objects replace division by group order, regular/coinduced modules explain
+why bad characteristic can still be acyclic, and the procyclic completed
+resolution shows that topology changes the degree pattern.  The next concrete
+tests are the modular Tate residual of the ordered-edge permutation module and
+the completed solid cohomology of the congruence cylinder.
+
+The immediate roadmap centre is a **detector, modular residual, and completed
+comparison campaign**:
+
+1. build a target higher-Chow detector and a nonzero regulator/period pairing;
+2. replace the isotrivial pencil by a nonisotrivial nearby chart and compare
+   its filtered period with the selected regulator only after nontriviality;
+3. compute modular derived invariants of the star-switch induced module,
+   testing the newly discovered factorization--Tate bridge;
+4. construct the completed solid (SL_2(\mathbb Z_2)) cylinder and compare
+   finite, continuous, and condensed invariants without termwise-limit claims;
+5. seek positive or sparse cut fillers and prove the tested ternary family
+   uniformly; and
+6. use the new boundary-augmentation, covariance-selector, unitary-response,
+   and derived-average schemas to expose further candidates, with external
+   checkers remaining final authority.
+
+Target Chow nontriviality, nonzero regulator pairing, filtered comparison,
+arbitrary-cycle passage, descent/global compatibility, and the universal
+quantifier remain open.  In particular, this does not prove the classic Hodge
+conjecture.
 
 > **Freeze evidence, not ontology.**
 

@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 139; each theorem retains
+Status: **cumulative integration map through Theory 140; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,71 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 140 -- braided restart, residual transgression, and three-input reflection
+
+Theory 140 reactivates three frontiers without identifying their carriers:
+categorical Kähler deformation, the scoped Fermat laboratory toward classic
+Hodge, and nonprincipal discrete Lie geometry.  Their common structure is an
+observer-relative residual packet, not a common cohomology theory.  Each chart
+records its source, coefficient category, attachment filtration, response
+operator, authority, and first separator.
+
+In the cycle chart, the frozen plane-relation class acquires a two-term
+filtered observer.  Its nonzero active-line vector is Galois invariant and
+transgresses on the first page.  Incidence carries that line to the selected
+Fermat plane sector, but the corresponding target higher-Chow filler and a
+nonzero regulator remain open.  The mapping cone retains a rank-one residual;
+this is a precise localization of the missing cycle datum, not a proof of
+classic Hodge.
+
+The tropical chart separates the invariant tangential Gram form from its
+normal Schur response.  Across the test wall the normal values are
+\(1/4\) and \(1/9\), with jump \(-5/36\); primitive lattice denominators
+restore an exact coarea scalar while the matrix-shape residual and possible
+holonomy survive.  The nearby chart supplies an exact rank-three nilpotent
+orbit with \(N^3=0\), horizontal flag motion, and a nonzero second-jet
+\(N^2\).  It matches the Fermat nonzero-square/zero-cube predicate only by a
+typed profile adapter: ranks and group actions forbid a carrier cast.
+
+On the discrete-Lie side, an explicit nonprincipal \(\mathrm{SL}_3\) chart
+meets the nearby orbit through the identity
+\([E_{01},E_{12}]=E_{02}=(E_{01}+E_{12})^2\).  Thus a composite root is
+literally a nilpotent second jet.  The active-line Chow/Ext comparison is also
+an exact shape adapter, while log-determinant separates metric response from
+unipotent transport.  Together these examples establish that the unified
+residual calculus is multimodal: boundary, commutator, jet, metric current,
+and determinant observers may share incidence while obeying different laws.
+
+The categorical Kähler lane gains a genuine coupled \(A_3\) matrix object and
+an independently bounded functional-calculus proof of strict initial source
+mass decay on an open neighborhood.  A finite acyclic valued extension DAG
+also admits a reverse-topological scale solution.  Neither result supplies
+all-time mass monotonicity, a harmonic path, arbitrary-factor norms, or the
+global conclusions of the source conjectures.
+
+Three-input reflection now ranges over typed triples and preserves exact,
+heuristic, hostile, and open authority separately.  Its strongest routes are
+root--period--mass flow, Ext--Chow--valued transport,
+metric--phase--DAG scaling, and Schottky--nearby--metric comparison.  Search
+makes these constructions visible; independent mathematics remains the only
+promotion path.
+
+The typed-complex unit through Theory 140 is therefore
+
+\[
+\boxed{(
+\text{carrier and coefficient},
+\text{filtered attachment and active line},
+\text{observer mode and response jet},
+\text{metric/branch/determinant residual},
+\text{exact, relaxed, or hostile adapter},
+\text{local/global and descent guard},
+\text{proof path and authority}
+).}
+\]
 
 > **Freeze evidence, not ontology.**
 

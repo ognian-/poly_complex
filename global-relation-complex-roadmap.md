@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 139, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 140, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,50 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 140 -- braided residual laboratory and construction frontier
+
+Theory 140 runs categorical Kähler, classic Hodge, and discrete Lie questions
+as a braided campaign.  The payoff is not a declaration that they are one
+theory, but a set of exact, loss-aware interfaces.  A Chow relation line
+transgresses through a filtered observer; tropical wall crossing separates
+coarea from matrix shape; a nilpotent nearby orbit exposes a second jet; and
+a nonprincipal \(\mathrm{SL}_3\) root commutator realizes that same jet shape.
+Determinant and representation guards record where these paths stop.
+
+The campaign also makes two source-conjecture laboratories genuinely
+nontrivial.  A coupled matrix \(A_3\) object has strict initial mass decay on
+an explicit open neighborhood, while finite acyclic same-phase extension
+DAGs admit recursively constructed scales.  These results strengthen the
+local analytic and combinatorial sides of the categorical Kähler benchmark,
+but do not imply a harmonic path, all-time mass flow, factorwise harmonic
+norms, or any global conjecture.
+
+The next construction frontier should follow the four highest-value braided
+routes while retaining their native types:
+
+1. build a genuine target higher-Chow precycle whose boundary is the active
+   Fermat relation, then compute a nonzero regulator or normal-function image;
+2. compare that object with actual nearby-cycle and filtered-period data,
+   rather than only the common nilpotence profile;
+3. construct an equivariant harmonic path for the explicit nonprincipal
+   discrete-Lie carrier and test whether its composite-root second jet drives
+   the matrix mass inequality beyond the initial interval;
+4. derive factor harmonic norms for the valued extension DAG instead of
+   assuming them, and determine exactly when cycles obstruct the recursion;
+5. transport the primitive coarea correction around tropical loops and retain
+   the full matrix-shape holonomy when scalar transport closes; and
+6. keep arbitrary-cycle, descent, global incidence, and universal-quantifier
+   gates explicit for classic Hodge.
+
+Reflection should prioritize multi-input horns that request a construction:
+an attachment filler, comparison morphism, harmonic path, or norm.  A shared
+rank, nilpotence length, or active-line dimension is useful routing evidence
+but never an identification.  The append-only atlas and disposable SQLite
+view now preserve all exact paths, partial similarities, hostile separators,
+and open ports for later search.
 
 > **Freeze evidence, not ontology.**
 

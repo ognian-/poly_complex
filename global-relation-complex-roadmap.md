@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 132, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 133, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,38 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 133 -- constructed adapters, mixing limits, and metric residuals
+
+Theory 133 closes three successor probes from Theory 132.  First, exhaustive
+coordinate carriers and nonlinear determinant carriers give an exact
+rank/cokernel boundary picture; the surviving fully mixed Fourier sector is
+now a sharply typed request for root-sensitive carrier divisors.  Second, the
+rank-36 boundary quotient is identified with the extra nearby factor, and a
+minimal rank-72 coefficient repair constructs the first rational filtered
+injection, leaving precisely the motivic regulator edge open.  Third,
+integral deformation, congruence Lie theory, completed Hecke correspondences,
+mixing Schottky dynamics, finite-to-infinite Palm limits, and a positive
+pressure metric have explicit comparison objects.
+
+The residual principle has also become algebraic: failed metric transport is
+a symmetric-bilinear cocycle whose rank and determinant record lost shape.
+Object-per-dimension therefore has a genuine rank-three-to-rank-zero metric
+model, while factorization receives tensor, CRT, Fredholm, and determinant
+examples without identifying their semantic carriers.
+
+The immediate roadmap centre is a **root-sensitive motivic comparison
+campaign**.  Construct one admissible mixed multi-carrier precycle, compute
+its tame boundaries, and only then ask whether its regulator meets the
+rank-72 nearby relift and second response.  In parallel, replace the locally
+constant Schottky roof by a geometric transfer receiver and compare its
+pressure form with the residual metric atlas.  Adapter-aware reflection
+should target these exact missing ports and preserve unsuccessful carrier
+families as negative geometry.  Passing from the Fermat instance to arbitrary
+rational Hodge classes, and then the universal quantifier, remains wholly
+open; the roadmap is toward, not unrestricted Hodge.
 
 > **Freeze evidence, not ontology.**
 

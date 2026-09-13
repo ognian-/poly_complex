@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 132; each theorem retains
+Status: **cumulative integration map through Theory 133; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,71 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 133 -- constructed adapters and residual-bearing limits
+
+Theory 133 replaces several typed requests from Theory 132 by explicit
+adapters.  The complete coordinate-hyperplane carrier family on the Fermat
+fourfold has a certified rank-1,904 divisor image and a 3,241-dimensional
+cokernel whose 3,240 nonconstant directions are fully mixed Fourier modes.
+Determinantal nonlinear carriers cancel residual surfaces and connect remote
+matching packets, but provably span the same image; a degree-14 orbit carrier
+and a closed Gersten triangle widen the geometry without manufacturing the
+missing selected higher-Chow class.
+
+The selected boundary quotient is canonically the extra rank-36
+Thom--Sebastiani factor in the nearby packet.  Equal rank does not give a map:
+a \(\mu_3\)-character separator blocks the bare comparison.  Adjoining the
+minimal augmentation factor \(I_3\) produces instead a rational,
+monodromy-compatible rank-72 injection, while the nonzero second response
+still forms an open motivic-regulator horn.  This is now a precise local
+comparison problem rather than a dimension analogy.
+
+Integral representation deformation gains a Smith-theoretic torsion class
+whose Bockstein is exactly the characteristic-two stabilizer jump and the
+central congruence-Lie direction.  The finite Hecke correspondence lifts to
+the completed \(2\)-adic cylinder, splits by integral idempotents, and acts on
+the deformation complex and its torsion; characteristic three supplies the
+nilpotent collision that makes the coefficient guard essential.
+
+Two explicit hyperbolics satisfy rational ping-pong and generate a rank-two
+Schottky group.  Its four-state no-inverse code has an exact finite Fredholm
+fold and a positive rank-three pressure Hessian.  Uniform periodic laws then
+converge through exact Palm kernels to the Parry Palm law; Campbell, Kac,
+stabilizer-IRS, rooted-Schreier, and Markov-resolvent comparisons close for
+this selected system while the geometric roof and full Koopman receiver stay
+separate.
+
+The pressure Hessian supplies an object-per-dimension metric wall lattice.
+Unimodular chart folds preserve lengths, angles, and volume despite
+order-four holonomy.  If exact isometry fails, the lost bilinear form is not
+discarded: it lies in \(\operatorname{Sym}^2(V^*)\), obeys a pullback cocycle,
+and has a factored determinant response.  An unfilled holonomy loop and a
+failed flat filling remain different typed objects.
+
+The typed-complex unit through Theory 133 is
+
+\[
+\boxed{(
+\text{source and target sorts},
+\text{carrier and coefficient category},
+\text{ranked incidence or action},
+\text{boundary/character/filtered/completion/Palm/metric adapter},
+\text{response and folded shadow},
+\text{transported residual},
+\text{local/global and descent guard},
+\text{proof path, separator, and authority}
+).}
+\]
+
+Reflection now searches adapter signatures at arities two through four.  Its
+strict and guard-debt channels retain alternative proof paths and partial
+similarities, but native adjudication alone promotes a candidate.  The
+selected mixed precycle, motivic regulator square, global period atlas,
+geometric Ruelle comparison, arbitrary-cycle pass, and unrestricted Hodge
+quantifier remain open.
 
 > **Freeze evidence, not ontology.**
 

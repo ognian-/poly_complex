@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 134; each theorem retains
+Status: **cumulative integration map through Theory 135; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,61 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 135 -- relative closure, analytic completion, and symmetry fillers
+
+Theory 135 realizes three previously open adapters and discovers a fourth.
+The injective 756-face Kummer boundary is not cancelled absolutely: doubling
+the source with opposite boundaries produces a 216-dimensional relative
+kernel.  Its signed root-difference seam reconstructs the two selected plane
+packets and is Galois stable.  This is a genuine formal relative cycle, but an
+algebraic seam remains absent.  The finite reduced 343-plane packet cannot
+receive a varying morphism from the connected source.  Its finite incidence
+graph does push the root trace zero-cycle, while Bloch localization supplies
+a nonzero invariant higher-Chow source class whose higher-dimensional target
+correspondence is still missing.
+
+The Schottky chart now has a genuine analytic receiver.  Twelve exact complex
+disk containments define a holomorphic graph-directed system and a bounded,
+trace-class weighted composition operator on four Bergman spaces.  Its
+fixed-point Jacobian expands the symbolic determinant into a transverse jet
+tower: the old four-state determinant is exactly the constant-section
+\(k=0\) factor, and the positive jets are a nontrivial retained residual.
+An exact pair of period-five orbits separates the geometric roof from the
+three symbolic Livšic classes, promoting the finite shape hint to a positive
+rank-four pressure metric.
+
+The local-integrability and factorization lines meet representation-theoretically.
+The eight-dimensional \(S_4\)-cokernel of the local Hessian splits as
+\([31]\oplus[22]\oplus[211]\).  The known incompatible tree-field orbit is
+the six-dimensional \([31]\oplus[211]\) part, and the small eight-ray
+factorization orbit maps equivariantly onto it with trivial-plus-sign kernel.
+The larger regular orbit carries the whole cokernel noncanonically; \([22]\)
+remains the exact open residual.
+
+The typed-complex unit through Theory 135 is therefore
+
+\[
+\boxed{(
+\text{carrier and coefficient category},
+\text{absolute or relative boundary},
+\text{morphism/correspondence/localization arrow},
+\text{object per degree or analytic jet layer},
+\text{symmetry module and equivariant filler},
+\text{folded shadow plus retained residual},
+\text{metric/pressure response},
+\text{guard, external checker, proof path, and authority}
+).}
+\]
+
+Reflection now searches 56 signatures through strict and two-axis relaxed
+channels.  Native adjudication promotes finite-group Reynolds averaging,
+exact-sequence boundary lifting, equivariant orbit filling, and two-witness
+quotient separation as reusable rules.  Completion towers across motivic and
+analytic categories remain a heuristic pattern, and the selected Fermat
+benchmark remains far from the unrestricted Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
 

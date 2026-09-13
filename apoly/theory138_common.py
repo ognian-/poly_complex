@@ -22,7 +22,17 @@ def canonical(value) -> str:
 
 
 def digest(value) -> str:
-    return hashlib.sha256(canonical(value).encode()).hexdigest()
+    return hashlib.sha256(canonical(serial(value)).encode()).hexdigest()
+
+
+def serial(value):
+    if isinstance(value, Q):
+        return value.numerator if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
+    if isinstance(value, dict):
+        return {str(key): serial(item) for key, item in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [serial(item) for item in value]
+    return value
 
 
 def scaffold(entries: dict[int, tuple[str, str, str]], slugs: dict[int, str]) -> None:
@@ -67,6 +77,6 @@ def phase_common(work: int, document: str) -> dict[str, bool]:
 
 __all__ = [
     "ASSIST", "ROOT", "Q", "THEORY", "FIRST_WORK", "LAST_WORK", "emit",
-    "flat", "load", "rank_mod", "sha256", "canonical", "digest",
+    "flat", "load", "rank_mod", "sha256", "canonical", "digest", "serial",
     "scaffold", "phase_common",
 ]

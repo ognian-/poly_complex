@@ -6,7 +6,7 @@ import argparse
 import json
 from fractions import Fraction as Q
 
-from theory141_common import ROOT, emit, matmul, phase_common
+from theory141_common import ROOT, emit, matmul, phase_common, serial
 
 
 DOCUMENTS = {
@@ -99,7 +99,7 @@ def compute():
 def run(work: int, write: bool = False):
     p = compute()
     if write and work == 5166:
-        PANEL.write_text(json.dumps(p, sort_keys=True, indent=2) + "\n")
+        PANEL.write_text(json.dumps(serial(p), sort_keys=True, indent=2) + "\n")
     c, s, e, sep = p["carriers"], p["signatures"], p["exact"], p["separators"]
     extras = {
         5162: {"four": len(c) == 4, "four_laws": len({x["law"] for x in c.values()}) == 4,

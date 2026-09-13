@@ -101,11 +101,11 @@ def run(work: int, write: bool=False):
         body={"document":DOCUMENTS[work],"consequence_map":CONSEQUENCES.name,"result":rows,
               "authority":"typed consequence edges with status retained"}
     elif work == 5029:
-        text=flat(DOCUMENTS[work]); headings=re.findall(r"^## \d+\. ",text,re.MULTILINE)
+        text=(ROOT/DOCUMENTS[work]).read_text(); headings=re.findall(r"^## \d+\. ",text,re.MULTILINE)
         checks={"twelve":len(headings)==12,"intrinsic_smoothing":"Intrinsic adic smoothing" in text,
                 "bounded_coefficient":"bounded cross-place coefficient" in text,
                 "analytic_regular":"Analytic-regular" in text,"signed":"signed boundary" in text,
-                "higher_rank":"nonprincipal" in text,"Hodge":"classic-Hodge" in text}
+                "higher_rank":"nonprincipal" in text.lower(),"Hodge":"classic-Hodge" in text}
         body={"document":DOCUMENTS[work],"frontiers":len(headings),"authority":"ranked successor strategy"}
     elif work == 5030:
         inv=inventory(5029); scope=scope_rows()

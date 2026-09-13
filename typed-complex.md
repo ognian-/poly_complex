@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 140; each theorem retains
+Status: **cumulative integration map through Theory 141; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,71 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 141 -- completion, harmonic folds, and spectral reflection
+
+Theory 141 uses the global atlas as its primary object while treating
+categorical Kähler, classic Hodge, and discrete Lie geometry as adaptive
+benchmarks.  Its four-place (N)-spine keeps nearby monodromy, an
+(A_2) composite root, Hermitian mass response, and valued norm defects on
+separate carriers.  The useful output is a guarded adapter family, not a
+universal (N).
+
+The analytic laboratories sharpen two source questions.  For Q5.18, the
+small-scale response is exactly minus a sum of squared intertwining defects,
+and the large-scale response is a negative projector overlap on the
+nondegenerate (1!-!2!-!1) slice.  Only a bounded-middle
+divided-difference inequality remains for that slice.  For Q6.24, the space
+of all finite-dimensional non-Archimedean norms is the metric completion of
+the diagonalizable norms; exterior-power coordinates extend singular data
+and the source potential continuously.  Rank-one non-expansiveness is
+equivalent to nonpositive weight on every directed cycle, while higher rank
+requires joint word growth.  Attainment and extension of `Core` beyond the
+source domain remain open.
+
+The Fermat line now composes an earlier global higher-incidence construction
+with the later local observer, repairing an apparent missing target filler.
+Cyclotomic orbit sums give rational descent, and a new cubic correction
+extends the nonisotrivial incidence germ through an exact order-six jet.
+Neither tested geometric family supplies the desired nearby logarithm: the
+smooth germ and the finite-order coefficient degeneration both have (N=0).
+Higher-Chow relations among already algebraic cycles also run opposite to
+the classic-Hodge input direction, so regulator nonvanishing, a semistable
+unipotent degeneration, and reverse algebraicity remain explicit ports.
+
+On the nonprincipal (mathrm{SL}_3) carrier, generator/inverse tangent
+vectors cancel pairwise at the symmetric-space basepoint.  This
+inverse-pair fold constructs an equivariant discrete harmonic Cayley-tree
+map.  Unfolding the valued loops to an acyclic framed star also yields an
+explicit source-definition harmonic path; refolding fails because expanding
+loop holonomy prevents a common non-expansive norm.  The fold fibre therefore
+has a precise meaning: it stores holonomy or joint growth.  Along the Cartan
+axis, (2+5=7) converts composite-root addition into exact squared-energy
+factorization.  This is a norm-square observer adapter, not an identification
+of Lie brackets with energy or mass laws.
+
+Reflection now uses a 33-object, 48-edge local chart with exact, guarded,
+open, and separator layers.  Its node and edge Hodge Laplacians expose ten
+unfilled relation cycles; residual-preserving macrofolds compress long paths
+without deleting their fibres.  Two-to-four-input, two-axis relaxed search
+is additionally prioritized by layer tension.  It produced two scoped
+theorems and reopened an EML--relative-fold--condensed branch-sheaf route,
+but all candidates remain non-authoritative until manually proved.
+
+The typed-complex unit through Theory 141 is therefore
+
+\[
+\boxed{(
+\text{typed carrier and coefficient},
+\text{incidence/attachment and observer},
+\text{completion or asymptotic chart},
+\text{fold boundary plus retained residual fibre},
+\text{exact/guarded/open/separator relation},
+\text{spectral priority and proof authority}
+).}
+\]
 
 > **Freeze evidence, not ontology.**
 

@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 140, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 141, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,48 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 141 -- residual-preserving completion and harmonic-fold frontier
+
+Theory 141 confirms that progress accelerates when a fold records what its
+quotient cannot carry.  All-norm completion retains the diagonal/Core domain
+defect; a framed-star unfolding carries an explicit harmonic path while its
+refold fibre records loop holonomy; and higher-incidence composition repairs
+the target Chow filler while nontriviality and regulator data remain in the
+fibre.  Root-height addition also acquires an exact energy-factorization
+observer, giving reflection a new norm-square schema without conflating its
+carriers.
+
+The next frontier should combine construction with the new spectral routing:
+
+1. settle the Q5.18 **bounded-middle** rectangular divided-difference
+   inequality, first on the nondegenerate (1!-!2!-!1) slice and only
+   then in larger quivers;
+2. seek coercive minimization of the extended all-norm potential and either
+   extend `Core` continuously or prove that a minimizer is diagonalizable;
+3. evaluate the descended order-six incidence jet against the Deligne
+   receiver, while separately building a **semistable** degeneration with
+   nontrivial unipotent nearby monodromy;
+4. implement the classic-Hodge **reverse algebraicity** port: accept an
+   unrepresented rational Hodge class before selecting a carrier, rather
+   than only studying relations among known algebraic cycles;
+5. reconstruct the framed harmonic path after refolding by retaining a
+   holonomy local system or prove a sharp joint-growth obstruction;
+6. develop the reopened EML/condensed **branch-sheaf** fold so logarithmic
+   monodromy is stored as a relative fibre and can interact with perfectoid
+   and analytic descent;
+7. fill the ten unfilled cycles of the local relation chart with genuine
+   comparison cells where possible, and use their Hodge spectrum to select
+   new multi-input construction requests; and
+8. extend residual-preserving macrofolds and multi-observer spectra to lazy
+   indexed regions of the full atlas without replacing canonical JSONL by a
+   mutable database.
+
+The three external tracks remain benchmarks, not quotas.  Progress on them
+is valuable both for the mathematics and because each unresolved interface
+adds a sharply typed search port to the global complex.
 
 > **Freeze evidence, not ontology.**
 

@@ -89,7 +89,7 @@ def consequence_rows() -> list[dict]:
         {"from": "nilpotent orbit", "to": "filtered period", "gain": "horizontal first and second response jets", "status": "proved-normal-form"},
         {"from": "SL3 composite root", "to": "nearby second jet", "gain": "commutator equals nilpotent square", "status": "proved-exact-adapter"},
         {"from": "metric wall", "to": "unipotent nearby", "gain": "log-determinant detects nonidentification", "status": "rejected-carrier-cast"},
-        {"from": "coupled A3 curvature", "to": "source mass flow", "gain": "strict initial decay on an open matrix neighborhood", "status": "proved-local-in-time"},
+        {"from": "categorical Kähler coupled A3 curvature", "to": "source mass flow", "gain": "strict initial decay on an open matrix neighborhood", "status": "proved-local-in-time"},
         {"from": "finite extension DAG", "to": "valued scales", "gain": "reverse-topological feasibility without spherical completeness", "status": "proved-conditioned-finite"},
         {"from": "three-input reflection", "to": "braided frontier", "gain": "four construction-directed routes with guards", "status": "heuristic-nonproof"},
     ]
@@ -137,7 +137,7 @@ def run(work: int, write: bool = False):
             "open": any(row["status"].startswith("open") for row in rows),
             "rejected": any(row["status"].startswith("rejected") for row in rows),
             "heuristic": "heuristic-nonproof" in statuses,
-            "three_tracks": all(any(token in row["from"] + row["to"] for row in rows) for token in ("Chow", "SL3", "Kahler")),
+            "three_tracks": all(any(token in row["from"] + row["to"] for row in rows) for token in ("Chow", "SL3", "Kähler")),
             "multimodal": all(any(token in row["gain"] for row in rows) for token in ("Ext1", "Schur", "nilpotent")),
         }
         body = {"document": DOCUMENTS[work], "consequence_map": CONSEQUENCES.name, "result": rows, "authority": "typed consequence edges with status retained"}

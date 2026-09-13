@@ -1,6 +1,6 @@
 # Theory 133 constructed-adapter campaign
 
-Status: prospectively frozen. Date: 2026-09-13. Claim 133.1.
+Status: complete discovery campaign and independent capstone. Date: 2026-09-13. Claim 133.1.
 
 Works 4192--4311 form a 120-Work discovery campaign, each Work receiving a
 separate commit. Its ten independently closable phases are:
@@ -20,5 +20,11 @@ The campaign pursues constructed arrows, not common vocabulary. A maximal
 carrier cokernel, non-descent character, Tor class, pressure degeneracy, or
 metric defect is a successful stopping object. No Fermat computation is an
 arbitrary-cycle theorem, and nothing here claims unrestricted Hodge.
+
+All ten phases completed in 120 separately committed Works. The campaign
+constructed the full linear-carrier cokernel, nonlinear determinant routes, a
+minimal nearby coefficient relift, integral Hecke--Bockstein naturality,
+mixing Palm/operator limits, and a residual-bearing metric fold. Its selected
+motivic regulator and every arbitrary-cycle or universal step remain open.
 
 > **Freeze evidence, not ontology.**

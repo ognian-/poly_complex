@@ -1,6 +1,6 @@
 # Theory 133 campaign inventory
 
-Status: prospective. Date: 2026-09-13. Claim 133.10.
+Status: complete pre-capstone inventory. Date: 2026-09-13. Claim 133.10.
 
 | Works | Phase | Closure criterion |
 |---|---|---|
@@ -18,5 +18,10 @@ Status: prospective. Date: 2026-09-13. Claim 133.10.
 Every phase is conditional on its own evidence and accepts a typed negative
 closure. Every Work receives a separate commit. No row claims unrestricted
 Hodge.
+
+All 119 pre-capstone Works have one passing receipt and a frozen receipt hash
+in `theory133-campaign-inventory.json`; Work 4311 independently checks the
+inventory before closing the 120-Work chain. Partial, negative, and open
+objects remain searchable at their declared authority.
 
 > **Freeze evidence, not ontology.**

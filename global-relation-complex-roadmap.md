@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 133, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 134, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,56 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 134 -- local geometry, root-sensitive boundaries, and geometric transfer
+
+Theory 134 makes three roadmap corrections.  First, local metric objects must
+carry a compatibility differential: exact four-point tree fibers can fail to
+integrate to a global valuation.  This turns object-per-dimension from a rank
+catalogue into a relative descent problem and gives metric reflection a sharp
+negative test.  Second, factorization, Catalan, and type-B derived geometry
+meet through ray configurations, perfect replacements, and observers, while
+count equality and observer vanishing are explicitly too weak to identify
+their carriers.  Third, topology-changing neural folds retain collision and
+ramification data rather than borrowing the semantics of ambient isotopy.
+
+The root-sensitive lane has crossed a genuine representation threshold: an
+arity-three difference basis spans all 216 fully mixed directions and its
+diagonal Galois closure maps exactly to the rank-twelve nearby receiver.  The
+same calculation exposes the next motivic obstruction.  The naive Kummer
+external-product chain has injective total boundary, so the next campaign must
+construct compensating face cells or move to a relative target before seeking
+its Fermat incidence pushforward, tame symbols, admissibility, regulator, or
+normal function.
+
+The dynamics lane now separates symbolic and geometric information.  A
+nonconstant derivative roof refines periodic words by exact matrix traces;
+its multiplicity-preserving orbit atlas collapses to the old Fredholm series,
+and finite trace shape adds an independent metric-response line.  The next
+analytic task is concrete: choose a guarded Hölder or holomorphic boundary
+space, prove boundedness and a spectral property for the geometric transfer
+operator, establish its periodic trace identity, and only then compare
+determinant and pressure metrics.
+
+The immediate roadmap centre is therefore a **relative closure and analytic
+receiver campaign**:
+
+1. solve the 756-face Kummer boundary by compensating/relative cells and test
+   incidence pushforward to the selected Fermat relation;
+2. retain local-tree compatibility as a cohomological obstruction and probe
+   whether the two extra factorization-ray orbits supply useful fillers;
+3. compare the type-B perfect replacement and geometric Hecke correspondence
+   with existing object-per-degree actions without identifying receivers;
+4. construct a genuine geometric transfer operator for the guarded roof and
+   pass from finite shape covariance to a pressure limit; and
+5. use two-axis reflection to expose cross-lineage candidates while keeping
+   every failed implication as a residual search boundary.
+
+These steps improve the selected benchmark and the global discovery grammar.
+They do not supply arbitrary-cycle passage, a universal algebraicity
+extraction, or the classic Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
 

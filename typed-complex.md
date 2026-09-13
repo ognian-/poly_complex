@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 133; each theorem retains
+Status: **cumulative integration map through Theory 134; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,77 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 134 -- local metric fields, residual folds, root arity, and geometric shape
+
+Theory 134 adds four mutually constraining kinds of local structure.  On the
+degree-three four-variable exponent simplex, the discrete Hessian is faithful
+modulo the four-dimensional affine gauge and turns every tested M-convex
+valuation into a field of local tree pseudometrics.  An explicit field whose
+individual fibers all satisfy the four-point condition nevertheless fails the
+augmented-rank test, so a relative object-per-dimension metric now carries a
+separate global integrability cell.  Coefficient-ratio balance and
+majorization are retained as asymptotic sieves, not promoted to a complete
+boundedness criterion.
+
+Product coefficients acquire exact assignment and valuation models.  Their
+factorization cone first differs from the full Lorentzian ratio cone at
+\((n,k)=(3,4)\), where 32 additional rays split into two symmetry orbits.
+Type-B Fuss--Catalan counts meet the harmonic Catalan sequence at \(m=1\),
+while the typed atlas blocks the tempting inference from count equality to
+fan, associahedral, or variety identity.  Separately, a reflection-diagonal
+symbolic-power excess is represented by a two-homology Koszul object; a
+spherical observer kills the excess and a perfect replacement retains its
+derived origin.  Observer-zero is therefore a relative shadow, not
+object-zero.
+
+The fold layer now distinguishes embedded evolution from quotient dynamics.
+An explicit Hopf carrier remains linked under the source-bounded monotone
+embedding theorem, whereas an explicit four-layer residual fold unlinks only
+after collisions.  Its 98-point finite collision excess, branch locus,
+orientation chambers, and mapping-cylinder residual preserve the information
+lost by the quotient.  Absolute value gives both an exact ResNet block and a
+guarded EML macro, but the complex branch is not silently inferred.
+
+Root-sensitive representation reaches arity three.  Six one-coordinate root
+differences tensor to an exact 216-dimensional basis for the fully mixed
+sector, reconstructing both a selected cyclotomic character and its rational
+Galois trace.  Kummer functions on \((\mathbf P^1)^3\) realize the eight-corner
+stencils.  The decisive new boundary calculation is negative: the pure
+product-star differential \(C_3^{216}\to C_2^{756}\) is injective, so this
+naive prechain has no nonzero absolute cycle.  The rank-twelve diagonal
+character receiver is exact, but an incidence pushforward, compensating face
+cells, tame/admissibility proof, and regulator remain absent.
+
+The Schottky chart gains the exact Möbius derivative cocycle and a
+nonconstant guarded logarithmic roof.  Primitive word orbits refine by matrix
+trace and exact length polynomial; retaining trace-class multiplicities makes
+their Euler product collapse back to the finite symbolic Fredholm series.
+At period four, trace shape adds a fourth covariance direction orthogonal to
+the three old pressure coordinates, with an explicit square-root metric
+adapter.  This is finite-period geometry, not yet a boundary-space transfer
+operator, trace theorem, Ruelle determinant, or limiting pressure metric.
+
+The typed-complex unit through Theory 134 is
+
+\[
+\boxed{(
+\text{local object and global compatibility cell},
+\text{operation/fan/factorization chart},
+\text{embedded or quotient fold plus ramification residual},
+\text{root arity and boundary complex},
+\text{character/nearby receiver},
+\text{periodic trace and metric response},
+\text{guard, stopping object, proof path, and authority}
+).}
+\]
+
+Reflection now has 58 signatures and separate strict, guard-relaxed,
+type-relaxed, and jointly relaxed channels.  The search proposes; four native
+sieves and manual adjudication decide.  The selected Fermat benchmark remains
+far short of arbitrary-cycle passage or the classic Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
 

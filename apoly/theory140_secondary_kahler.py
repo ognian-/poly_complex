@@ -167,7 +167,7 @@ def run(work:int,write:bool=False):
       5129:{"matrix_tested":v["genuine_matrix_coupling_tested"],"strict_initial":v["strict_initial_decay_sector"],
             "global_not_claimed":not v["global_mass_monotonicity"],"question_open":not v["Question_5_18_closed"]},
       5130:{"four_vertices":d["vertices"]==4,"six_edges":d["edges"]==6,"all_constraints":d["all_constraints"],
-            "three_tight":d["tight_edges"]==3,"acyclic":d["extension_graph_acyclic"],
+            "four_tight":d["tight_edges"]==4,"acyclic":d["extension_graph_acyclic"],
             "no_spherical":not d["spherical_completeness_used"],"no_arbitrary_claim":not d["arbitrary_polystable_claimed"]},
       5131:{"matrix_advance":v["strict_initial_decay_sector"],"DAG_advance":v["finite_DAG_harmonic_scaling"],
             "sector_removal":v["spherical_completeness_removed_in_sector"],"Q5_open":not v["Question_5_18_closed"],

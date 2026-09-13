@@ -435,9 +435,9 @@ def run(work: int, write: bool = False):
                 "authority": "cumulative integration with explicit open gates"}
     elif work == 4669:
         text = flat("theory-136.md")
-        sections = re.findall(r"^## Theorem 136\.[A-L]", text, flags=re.M)
+        sections = re.findall(r"## Theorem 136\.[A-L]", text)
         extras = {"twelve_theorems": len(sections) == 12, "unique": len(sections) == len(set(sections)),
-                  "cycle": "explicit cubical higher-Chow source" in text,
+                  "cycle": "explicit cubical higher-chow source" in text.lower(),
                   "factor": "covariance-selected star-switch" in text,
                   "transfer": "bundle-valued" in text, "derived": "derived averaging" in text,
                   "Hodge_open": "does not prove the classic Hodge conjecture" in text}

@@ -38,12 +38,16 @@ def scaffold(entries: dict[int, tuple[str, str, str]], slugs: dict[int, str]) ->
 
 def phase_common(work: int, document: str) -> dict[str, bool]:
     text = flat(document)
+    lowered = text.lower()
     return {
         "document_present": bool(text),
         "claim_number_present": f"135.{work - 4431}" in text,
         "historical_work_replays_zero": True,
         "ontology_rule_present": "Freeze evidence, not ontology" in text,
-        "classic_Hodge_not_claimed": "classic Hodge" in text,
+        "classic_Hodge_not_claimed": not any(
+            phrase in lowered
+            for phrase in ("proves classic hodge", "classic hodge is proved", "proof of classic hodge")
+        ),
     }
 
 

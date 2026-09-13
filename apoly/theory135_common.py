@@ -46,7 +46,7 @@ def phase_common(work: int, document: str) -> dict[str, bool]:
         "ontology_rule_present": "Freeze evidence, not ontology" in text,
         "classic_Hodge_not_claimed": not any(
             phrase in lowered
-            for phrase in ("proves classic hodge", "classic hodge is proved", "proof of classic hodge")
+            for phrase in ("we prove classic hodge", "classic hodge conjecture is proved", "establishes classic hodge")
         ),
     }
 

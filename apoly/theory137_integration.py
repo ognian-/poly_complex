@@ -452,7 +452,8 @@ def run(work: int, write: bool = False):
                 "updated": ["typed-complex.md", "global-relation-complex-roadmap.md"],
                 "authority": "cumulative integration with explicit open gates"}
     elif work == 4790:
-        synthesis, frontier = flat("theory-137.md"), flat("theory137-successor-frontier.md")
+        synthesis = flat("theory-137.md")
+        frontier = (ROOT / "theory137-successor-frontier.md").read_text()
         sections = re.findall(r"## Theorem 137\.[A-L]", synthesis)
         ranks = re.findall(r"^## \d+\. ", frontier, re.MULTILINE)
         inventory = campaign_inventory(4789)

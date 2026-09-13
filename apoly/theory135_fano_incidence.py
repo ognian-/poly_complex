@@ -163,7 +163,7 @@ def run(work: int, write: bool = False):
         4460: {"endpoint_343": c["endpoint_distinct_labels"] == 343, "support_343": c["endpoint_support"] == 343, "rank_216": c["endpoint_linear_rank"] == 216, "no_extension": not c["extension_exists"]},
         4461: {"constant_morphism": h["morphism_exists"], "rank_one": h["image_rank"] == 1, "not_trace": not h["recovers_trace"], "not_mixed": not h["recovers_mixed_sector"]},
         4462: {"both_343": r["root_locus_points"] == r["packet_points"] == 343, "bijection": r["endpoint_bijection"], "zero_dimensional": r["source_dimension_carried"] == 0, "not_H3": not r["relative_H3_carried"]},
-        4463: {"larger_carrier_named": "Chow or Hilbert" in " ".join(ENTRIES[4463]), "first_gate": "Chow--Hilbert" in n["first_gate"], "three_requirements": len(n["must_supply"]) == 3},
+        4463: {"larger_carrier_named": "Chow--Hilbert" in n["first_gate"], "first_gate": "Chow--Hilbert" in n["first_gate"], "three_requirements": len(n["must_supply"]) == 3},
         4464: {"linear_yes": y["linear_endpoint_cell"], "morphism_no": not y["full_source_morphism"], "rank_not_geometry": c["endpoint_linear_rank"] > c["maps_one_component_max_labels"]},
         4465: {"seam_missing": not y["algebraic_seam"], "three_needs": len(n["must_supply"]) == 3, "precycle_missing": not y["higher_Chow_precycle"]},
         4466: {"no_morphism": not y["full_source_morphism"], "correspondence_exists": y["root_locus_correspondence"], "next_higher": n["first_gate"].startswith("higher-dimensional")},

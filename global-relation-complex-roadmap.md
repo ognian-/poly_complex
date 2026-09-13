@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 136, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 137, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,64 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 137 -- detector descent, modular parity, and completed geometry
+
+Theory 137 confirms that the roadmap's strongest gains come from coupling a
+hard open theorem to orthogonal exact laboratories.  The classic-Hodge route
+now has three nonvacuous pieces: a formal cross-packet detector surviving all
+known rulings, an anti-invariant current/test channel, and a nonisotrivial
+marked incidence jet with exact filtered response.  What remains is not “find
+some geometry,” but a short list of construction gates: make a detector
+descend through global rational equivalence; evaluate a nonzero regulator
+pairing on the resulting class; extend the marked family past second order and
+algebraize it; then build arbitrary-cycle and global descent mechanisms.  The
+universal quantifier is untouched, so the selected benchmark does not prove
+classic Hodge.
+
+The modular and factorization fronts now provide a reusable model for how the
+global relation complex should treat failed exactness.  An integral map may be
+even on a free quotient, admit a canonical half-star relift, and still leave a
+separate $(\mathbb Z/2)^4$ torsion packet.  A tempting Bockstein source was
+computed and shown to vanish.  Search can therefore remove a whole false
+family of routes and ask for a noncoinduced modular carrier instead.  This is a
+self-catalytic negative result: the atlas becomes smaller in the wrong
+direction and more precise in the promising one.
+
+The completed observable cylinder and the open Schottky closure make topology
+and coefficient category operational.  A continuous coinduced contraction is
+proved before the solid/condensed comparison is invoked.  One integral free
+group representation is simultaneously real discrete and $2$-adically open
+dense, so several previously separate observers can now be tested on the same
+words without equating their outputs.  The perfectoid source port is suitably
+placed for a future completed tensor--descent theorem, while function, measure,
+group-algebra, and arbitrary-module receivers remain distinct.
+
+The next roadmap centre should pursue five coupled objects:
+
+1. a cross-packet higher-Chow detector or specialization invariant that truly
+   descends through rational equivalence;
+2. an evaluated anti-invariant KLM pairing, preferably along the explicit
+   marked family;
+3. the third incidence obstruction and algebraization of the order-two jet;
+4. a noncoinduced modular tree object whose Bockstein can see the four Hessian
+   torsion classes;
+5. a locally analytic transfer operator on the open Schottky closure, with a
+   guarded perfectoid tensor-descent comparison as an orthogonal coefficient
+   track.
+
+Minimum-support positive fillers and integral saturation are bounded
+secondary laboratories.  Typed reflection should prioritize compositions
+among the five primary objects, retain failed action and coefficient tests as
+negative cells, and use heuristic scores only to order native work.  This is a
+sharper and more connected attack surface, not an unrestricted Hodge theorem.
+
+The Theory-137 atlas contains $4{,}450$ nodes, $5{,}611$ edges, $4{,}086$
+higher cells, $136{,}150$ proof routes, and $1{,}942$ residual signatures; its
+grammar has $3{,}712$ productions.  The canonical JSONL manifests remain the
+source of truth and SQLite remains a disposable query adapter.
 
 > **Freeze evidence, not ontology.**
 

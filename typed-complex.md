@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 136; each theorem retains
+Status: **cumulative integration map through Theory 137; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,118 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 137 -- parity relifts, completed cylinders, and two-place geometry
+
+Theory 137 turns five high-leverage residuals into constructions while making
+the remaining motivic boundary substantially sharper.  In the cycle lane, the
+selected cross-packet difference survives normalization and all currently
+known ruling relations in a formal rank-$433$ quotient.  Fourier tame
+functionals and an anti-invariant KLM-current sector give two independent
+detector shapes, but neither is proved invariant under global rational
+equivalence and the regulator pairing is still unevaluated.  The typed chain
+
+\[
+\text{precycle}\longrightarrow
+\text{formal quotient / current}\dashrightarrow
+\text{Chow class / nonzero regulator}
+\]
+
+therefore records a real advance and the precise missing adapter rather than
+promoting a formal detection to motivic nontriviality.
+
+The incidence lane acquires genuine motion.  Its common tangent support has
+rank $64$, of which $36$ directions are projective gauge, leaving a
+$28$-dimensional nonisotrivial quotient.  The explicit anti-invariant
+direction
+
+\[
+G_-=x_1x_2(x_4^5-x_5^5)
+\]
+
+admits a rational second-order correction preserving all $686$ marked planes.
+The associated marked response jet retains principal and acceleration blocks:
+Jacobian multiplication has ranks $(6,635,635,6)$, with $G_-^2\ne0$ and
+$G_-^3=0$, while the acceleration has ranks $(6,733,733,6)$.  This is an
+order-two analytic/formal result; third-order obstruction, algebraization as a
+higher-Chow family, and a differentiated regulator comparison remain open.
+The rank-six branch near-match fails its action test and is stored as a
+rejected intertwiner, not an identification.
+
+The factorization and modular lanes now meet integrally.  The ordered-edge
+star module is the permutation module $\mathbb Z[S_4/C_2]$; its stabilizer-prime
+Tate packet is coefficient-sensitive.  The local Hessian Smith form is
+
+\[
+\operatorname{coker}H\cong\mathbb Z^8\oplus(\mathbb Z/2)^4.
+\]
+
+The direct star image is twice the free quotient, and division before
+reduction produces a unique intrinsic $S_4$-equivariant half-star map which is
+integrally surjective onto $\mathbb Z^8$.  The factor-ray orbit maps onto this
+free residual through its two-element selector fibres.  The four torsion
+classes do not follow: the observable Bockstein computed below is zero, so a
+future torsion bridge must use a noncoinduced modular carrier.
+
+Completion is no longer represented only by finite approximations.  For the
+coinduced observable carrier $C_{\mathrm{cts}}(G,\mathbb Z_2)$, insertion of
+the evaluation point gives an explicit continuous contracting homotopy.
+Finite $C_2,C_3,S_3$ models verify $1{,}704$ rows, and compatibility with the
+congruence and coefficient limits yields the completed observable cylinder.
+After separately checking solidity and the profinite comparison hypotheses,
+continuous, solid, and condensed invariants agree with $\mathbb Z_2[0]$.
+This observable cylinder is still distinct from measures, Iwasawa algebras,
+trivial coefficients, and arbitrary continuous modules.
+
+One integral representation supplies a new two-place chart.  The same free
+group is a real discrete Schottky group and is dense in an index-four open
+subgroup of $\mathrm{SL}_2(\mathbb Z_2)$.  Exact congruence images grow as
+$3,12,96,768,6144,49152$, exposing all
+$\mathfrak{sl}_2(\mathbb F_2)$ leading directions.  Real translation length,
+$2$-adic trace-discriminant depth, the nonlinear character two-jet, the
+coinduced cylinder, and the finite-index Iwasawa adapter are now adjacent
+observers of one arithmetic carrier.  They are not collapsed.  A perfectoid
+coefficient is attached as a typed source port only; completed tensor descent
+is not proved.
+
+Finally, object-per-relative-dimension gains a uniform positive ternary
+theorem.  Split differences fill the kernel of the local edge-sum map and the
+transpose of the remaining Hessian map is multiplication by a nonzero
+quadratic.  Hence ternary split configurations and Hessians fill every local
+field outside characteristic two.  A strictly positive dependence upgrades
+signed spanning to positive-cone spanning over $\mathbb Q$ and $\mathbb R$;
+conic Carathéodory gives a support bound, and a dictionary-relative
+minimum-norm selector is equivariant.  Characteristic two retains exactly one
+residual scalar per base, while integrality, minimum support, and
+presentation-independent selection remain open.
+
+The typed-complex unit through Theory 137 is therefore
+
+\[
+\boxed{(
+\text{carrier and coefficient topology},
+\text{absolute or relative boundary},
+\text{operation, incidence, or group action},
+\text{object per degree / filtration / congruence depth},
+\text{marked response and parity data},
+\text{folded shadow plus reconstructing residual},
+\text{local, completion, descent, and positivity guards},
+\text{proof route, rejected casts, and authority}
+).}
+\]
+
+Reflection searches this richer chart with $114$ signatures and $25$ schemas,
+including strict and debt-visible multi-input paths through arity four.  Native
+adjudication—not score—promoted nine routes and discovered the noncoinduced
+Bockstein requirement.  Target Chow nontriviality, a nonzero regulator,
+all-order family integration, perfectoid comparison, arbitrary cycles, and the
+classic Hodge conjecture remain open.
+
+See [Theory 137](theory-137.md), the [append-only atlas
+delta](atlas-deltas/theory137/atlas/manifest.json), and the [successor
+frontier](theory137-successor-frontier.md).
 
 > **Freeze evidence, not ontology.**
 

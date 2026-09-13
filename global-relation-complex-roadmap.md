@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 138, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 139, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,50 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 139 -- residual transgression and the analytic completion boundary
+
+Theory 139 realizes the roadmap's three leading experiments.  Attachment
+filtration gives nested folds exact couples and spectral sequences;
+quantitative Schur and curvature residuals cover the near-exact metric case.
+The Jordan datum becomes a degree-one Ext/Hochschild cotrace and a
+local-system-valued periodic mark over the determinant shadow.  The actual
+open (2)-adic closure acquires a (K(4))-uniform chart, twelve-coset analytic
+gluing, Mahler/distribution coefficients, and a Lazard cohomology calculation.
+
+The synthesis is the observer-relative residual relift.  For
+(F\to X\to Q\to F[1]), an observer can make the fibre acyclic, recover it by
+a connecting transgression, or—when exactness is unavailable—measure it by a
+quantitative defect.  Derived analyticization supplies the first striking
+acyclic instance: its fibre contains explicit continuous nonanalytic Mahler
+tails but disappears under (R\Gamma(P,-)).  The Jordan extension supplies
+the transgressive instance, and the metric fold supplies the quantitative one.
+
+The negative results determine the immediate roadmap more sharply than a
+forced merger would:
+
+1. construct intrinsic smoothing before claiming a **canonical adic Selberg**
+   operator; bounded translations and a coordinate regularizer are not enough;
+2. seek a congruence-continuous bounded coefficient or a typed cross-place
+   correspondence before asking for a **continuous Jordan** cotrace on (P);
+3. compute the **analytic-regular** distribution-coefficient profile instead
+   of inferring it from distribution base change;
+4. use residual transgression to localize stable spectral modes and to build a
+   scalable signed global boundary;
+5. revisit nonprincipal higher rank, Hecke--Bockstein, perfectoid solid tensor,
+   and general-lattice reconstruction with the new coefficient and completion
+   guards; and
+6. apply the filtration to the higher-Chow and filtered-period benchmark while
+   retaining every missing arbitrary-cycle and descent gate to **classic
+   Hodge**.
+
+Reflection should now search for exact triangles, their observer boundaries,
+and quantitative substitutes rather than only shared labels.  Infinite-tail
+tests must accompany finite truncations, and coefficient continuity must be
+checked before cross-place adjacency is scored highly.  These changes make the
+atlas a better source of surprises without turning it into an authority.
 
 > **Freeze evidence, not ontology.**
 

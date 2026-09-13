@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 138; each theorem retains
+Status: **cumulative integration map through Theory 139; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,68 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 139 -- filtered folds, derived cotrace, and analytic coefficient fibres
+
+Theory 139 upgrades nested and relative fold from a static quotient-plus-fibre
+packet to an attachment-filtered complex.  Its exact couple and spectral
+sequence locate lost incidence by page: ordinary attachments appear as
+(d_1), rank-skipping attachments as later (d_r), and the abutment retains
+only an associated graded until extension data is supplied.  Integral base
+change exposes torsion that rational pages erase.  Outside exact equitable
+folds, a Schur coupling norm controls eigenvalue and eigenspace motion, while
+curvature and persistence retain their own typed residuals.
+
+The Jordan lane identifies the lost datum precisely.  Ordinary trace,
+determinant, all determinant response jets, and degree-zero cyclic traces kill
+the upper-triangular radical.  Its normalized upper entry is instead a crossed
+cocycle ([\beta]\in H^1(F_2,\mathbf Q_\alpha)), equivalently an Ext or
+Hochschild degree-one class.  Restriction to primitive cyclic orbits is
+resonance-selective and local-system-valued.  The correct “derived determinant”
+object is therefore the fibre packet
+
+\[
+(\det\operatorname{gr}E,\delta(\mathrm{id})=[\beta],
+  \{[\beta]|_{\langle p\rangle}\}),
+\]
+
+not a new scalar determinant.
+
+On the adic side, the actual carrier is the index-four closure (P), not the
+commutative reference model.  It is not uniform: its verified uniform core is
+(K(4)\cong\mathbf Z_2^3) with twelve cosets and a noncommutative BCH law.
+This supports continuous, fixed-radius, locally analytic, derived analytic,
+Iwasawa, and analytic-distribution objects as separate types.  Lazard and
+finite-quotient comparison compute the trivial-(mathbf Q_2) profile in
+degrees zero and three; coinduced functions remain in degree zero and regular
+measures in degree three.
+
+Two negative fibres are equally important.  Generator translation is bounded
+but supplies no compact smoothing; only a coordinate-dependent Mahler
+regularizer produces the current adic Fredholm laboratory.  The nonunitary
+Jordan coefficient cannot extend continuously to compact (P), because its
+determinant has nonzero (2)-adic valuation.  Thus cotrace and adic charts
+share word incidence but not that coefficient.
+
+The resulting typed-complex unit adds an observer-relative fibre mode:
+
+\[
+\boxed{(
+\text{source, quotient, fibre, attachment filtration},
+\text{observer and coefficient},
+\text{acyclic/transgressive/quantitative mode},
+\text{radius/topology/compactness stage},
+\text{authority and first separator}
+).}
+\]
+
+The executable grammar rule
+`ReliftResidualByObserverBoundary` applies to an exact triangle only with its
+observer and coefficient declared; metric variants require an explicit defect
+bound.  Search may use this shared shape, but continuity, tail, and authority
+guards can—and now do—terminate superficially strong routes.
 
 > **Freeze evidence, not ontology.**
 

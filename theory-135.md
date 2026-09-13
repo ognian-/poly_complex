@@ -40,9 +40,9 @@ The rational trace defines a nonzero degree-zero cycle
 (\rho\in CH_0((\mu_7)^3)), with 49 coefficients (6), 294 coefficients
 (-1), and zero pushforward to (CH_0((\mathbf P^1)^3)).  Bloch localization
 therefore supplies a nonzero class in
-(CH^3((\mathbf P^1)^3\setminus(\mu_7)^3,1)) with boundary (ho), and
+(CH^3((\mathbf P^1)^3\setminus(\mu_7)^3,1)) with boundary (\rho), and
 finite-group averaging supplies a rational Galois-invariant lift.  The finite
-incidence graph pushes (ho) to the selected homologically-zero plane
+incidence graph pushes (\rho) to the selected homologically-zero plane
 difference.  Transport of the higher class itself, an explicit admissible
 representative, target tame symbols, and a regulator remain open.
 

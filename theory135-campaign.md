@@ -1,6 +1,6 @@
 # Theory 135 successor campaign
 
-Status: complete discovery campaign pending independent capstone.
+Status: complete discovery campaign and independent capstone.
 
 Claim 135.1. Theory 135 is a 120-Work campaign, Works 4432--4551, in ten twelve-Work phases:
 prospective governance; doubled relative Kummer chains; the selected Fermat-plane

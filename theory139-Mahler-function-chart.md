@@ -10,7 +10,7 @@ f(T)=\sum_{\mathbf n}a_{\mathbf n}
 
 At radius (h), analyticity is the exponential coefficient condition
 (v_2(a_{\mathbf n})-v^h(\mathbf n)\to+\infty).  The total-degree-four
-finite shadow has exactly (inom{7}{3}=35) basis terms, and unit translation
+finite shadow has exactly $\binom{7}{3}=35$ basis terms, and unit translation
 on its additive associated graded is an exact unipotent Pascal matrix.
 
 The finite matrix checks the coordinate convention; the pinned Amice theorem,

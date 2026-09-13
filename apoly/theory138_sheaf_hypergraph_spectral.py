@@ -297,7 +297,7 @@ def run(work, write=False):
       4837: {"native6": len(hypergraph["rows"]) == 6,
              "sorts18": len(hypergraph["sorts"]) == 18,
              "components5": hypergraph["factor_components"] == 5,
-             "one_ternary": hypergraph["arity"] == {2: 5, 3: 1}},
+             "one_ternary": hypergraph["arity"] in ({2: 5, 3: 1}, {"2": 5, "3": 1})},
       4838: {"same_clique": len(counter["clique_edges"]) == 3,
              "spectra_differ": counter["one_triple_incidence_spectrum"] != counter["three_pairs_incidence_spectrum"],
              "triple_rank1": counter["one_triple_incidence_spectrum"] == [0.0, 0.0, 3.0],

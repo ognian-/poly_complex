@@ -152,8 +152,8 @@ def run(work: int, write: bool = False):
     elif work == 5033:
         catkah = SOURCE_PATHS["catkah_v1"].read_text()
         checks = {"all_sources_pinned": all(v["exists"] and v["sha256"] for v in sources.values()),
-                  "source_conj34": "conj:slicing" in catkah,
-                  "source_conj58": "conj:completion_of_doubled_quiver" in catkah,
+                  "source_conj34": "The collection of subcategories" in catkah and "Z_\\Omega" in catkah,
+                  "source_conj58": "depends only on $A$ and $\\theta$" in catkah and "C(Q,I,\\theta)" in catkah,
                   "source_conj710": "conj:bubbling" in catkah,
                   "six_wave_tracks": sum(1 for k in sources if k.startswith("wave19_")) == 6}
         body = {"document": DOCUMENTS[work], "source_ledger": SOURCES.name,

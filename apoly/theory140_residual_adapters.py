@@ -87,7 +87,7 @@ def compute():
 def run(work: int, write: bool = False):
     p = compute()
     if write and work == 5126:
-        PANEL.write_text(json.dumps(p, sort_keys=True, indent=2) + "\n")
+        PANEL.write_text(json.dumps(p, default=str, sort_keys=True, indent=2) + "\n")
     s, ec, rn, mn, v = (p[k] for k in ("signatures", "Ext_Chow", "root_nearby", "metric_nearby", "verdict"))
     extras = {
         5122: {"five_modalities": len(s) == 5, "all_rank_one": all(x["active_rank"] == 1 for x in s.values()),

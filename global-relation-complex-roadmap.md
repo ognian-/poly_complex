@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 150, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 151, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,70 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 151 -- receiver-aware relative attachment
+
+Theory 151 closes the four tractable Theory 150 construction ports at their
+honest scopes.  It builds polarized two-log direct-sum and tensor VHS models,
+finishes the native absolute $K_2$ boundary calculation, computes the actual
+same-matching Fermat plane lattice and its integral saturation, and replaces
+the response stencil by a direct bivariate Arb jet.  The common gain is not a
+claim that these objects coincide.  It is a receiver-aware attachment schema:
+a mixed relative face may survive faithfully, be killed by a quotient, become
+homologically exact, or leave an integral cokernel.
+
+The next frontier should be driven by seven sharply typed residuals.
+
+1. **Single-carrier two-log geometry.**  Construct an actual two-boundary
+   semistable septic family, or prove an obstruction.  The existing direct sum
+   is a septic-summand VHS with mixed kernel $(gh)$; the tensor model has the
+   desired mixed face but weight eight and a product carrier.  A Hodge
+   filtration, integral structure, admissibility, and geometric family map
+   must accompany any promotion.  Extend the local four-cone fan only after a
+   native higher-base compatibility test.
+2. **A nonzero modulus class.**  The forced vertical correction is now known
+   to complete one global tame boundary, and its boundary restriction is not
+   one.  Do not iterate that ansatz.  Search new supports or relative pairs
+   whose modulus condition is built in, then construct the Čech--Gersten
+   total cocycle before asking a regulator to receive it.  The Kummer
+   zero-overlap representative is a positive control, not a septic transfer.
+3. **Seven-adic primitive closure.**  The coefficient problem is solved:
+   $S=A_6^{\otimes3}$ consists of explicit integral plane cycles and has Gram
+   discriminant $7^{540}$.  Compute its embedding into integral primitive
+   cohomology at seven, using integral periods, crystalline/étale comparison,
+   or an explicit unimodular ambient lattice.  The unknown index is a power of
+   seven dividing $7^{270}$; all other primes are eliminated.
+4. **Globalize the response jet only through guarded continuation.**  The
+   exact negative Hessian belongs to one local polar-repaired germ.  Seek a
+   certified branch tube and transport equation, compare it with the source
+   projected-normal construction, and test more complexes and times.  Local
+   negativity should seed candidates, never discharge the global quantifier.
+5. **Make receiver behavior searchable.**  Add rule schemas for faithful
+   representation, quotient by a relative face, exact totalization,
+   saturation/cokernel, and multigraded jet extraction.  Search should retain
+   coefficient localization: equality over $\mathbf Q$ cannot erase a
+   $7$-primary residual, and an Arb germ cannot erase an analytic-continuation
+   debt.  Negative routes should generate narrower constructors rather than
+   disappear.
+
+The classic Hodge benchmark is now unusually concentrated.  The explicit
+rank-216 plane sector is primitive away from seven; the remaining local
+embedding at seven is a real next calculation.  Even its complete resolution
+would establish only this plane-generated rational sector, not reverse cycle
+construction for arbitrary Hodge classes.  The categorical Kähler benchmark
+has an exact replacement-flow base derivative but retains the source-flow,
+branch-tube, all-time, and all-complexes gaps.  The higher-Chow benchmark has a
+positive Kummer total cocycle and a negative native exact model, but no
+correspondence between those carriers.
+
+The 6,704-production grammar and 172,552-record lazy atlas should prioritize
+intersections of these residuals: a seven-adic receiver for the plane lattice,
+a motivic receiver for a new modulus construction, and a filtered Hodge
+receiver for a single-family two-log cone.  Four strict, four relaxed, and
+four catalytic negative routes are all retained.  Search remains a visibility
+engine; the next native construction supplies authority.
 
 > **Freeze evidence, not ontology.**
 

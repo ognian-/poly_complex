@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 141, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 142, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,63 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 142 -- local-system residuals and the next construction frontier
+
+Theory 142 closes several long-standing local ports without confusing them
+with their global benchmarks.  The finite degree-zero Kähler mass problem is
+controlled by one positive divided-difference kernel; the all-norm potential
+attains a minimum on its complete CAT(0) carrier; non-expansiveness is exactly
+path-product boundedness; Schottky holonomy refolds as an associated-bundle
+section; and the explicit nonprincipal pair is Zariski dense with boundary
+maps.  These results leave the full superconnection and source-Core clauses
+visible rather than using benchmark language to hide them.
+
+On the Hodge side, the fixed Fermat reverse pass is now constructive, the
+plane relation projector is explicit, and a genuine semistable tame--nearby
+carrier exists.  The order-seven incidence lift reaches a first mixed
+order-eight residual.  The remaining universal problem has consequently
+split into precise interfaces: moving-graph regulator evaluation, deformation
+transport, a Fermat/semistable comparison, integral issues, and extension from
+the fixed character/Fourier presentation to arbitrary varieties.
+
+The EML and reflection lanes provide reusable machinery for those interfaces.
+Branch gluing is twisted graph cohomology; illegal DAG unfolding is a separate
+lattice quotient; affine local-system sections unify branch and holonomy
+folds; and cyclic contraction identifies the exact homological residual of a
+macrofold.  The enriched chart now supports typed Hodge, magnetic, and
+curvature features, while all 137,425 inherited proof routes remain available
+under lazy overlapping macrocharts.  Search may propose rule extensions, but
+only a native checker can promote them.
+
+The next high-value frontier is therefore:
+
+1. construct the **complete-positive** rectangular factorization that would
+   transport the degree-zero mass theorem into the genuine complex/
+   superconnection source, or certify its first mixed-channel obstruction;
+2. define a source-compatible **boundary Core** and decide whether the new
+   all-norm minimum is harmonic or diagonalizable in the sense of Q6.24;
+3. write normalized moving graph functions for a parity-allowed Fermat
+   relation and evaluate its first **regularized KLM** coefficient;
+4. connect the actual tame--nearby edge to the Fermat relation and continue
+   the mixed order-eight incidence correction without assuming formal
+   convergence;
+5. generalize the reverse Fourier--Galois section first through controlled
+   deformations, keeping the arbitrary-variety and integral quantifiers last;
+6. fill the remaining **five independent** cycles of the enriched local chart
+   with native comparison cells or sharp coefficient/law separators;
+7. develop twisted sheaf and higher-cell spectra on lazy global macrocharts,
+   testing whether spectral localization predicts native constructions better
+   than degree tension alone; and
+8. compare cyclotomic branch classes with analytic periods only after an
+   explicit untilt and period morphism have been supplied.
+
+Categorical Kähler, classic Hodge, and discrete Lie geometry remain adaptive
+benchmarks.  Their main value is to force reusable constructions and honest
+stopping objects into the atlas; no score or local instance is a global
+theorem.
 
 > **Freeze evidence, not ontology.**
 

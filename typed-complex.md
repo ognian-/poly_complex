@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 141; each theorem retains
+Status: **cumulative integration map through Theory 142; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,79 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 142 -- residual local systems, reverse sections, and lazy geometry
+
+Theory 142 replaces several analogy-level bridges by native maps while keeping
+their coefficients and quantifiers visible.  For every finite degree-zero
+Hermitian quiver with charges in the upper half-plane, the mass derivative is
+an exact negative phase Dirichlet form.  Its edge coefficient is the positive
+cosine divided-difference
+\(- (\cos u-\cos v)/(u-v)\), so the old small-, middle-, and large-amplitude
+regimes become one theorem; this does not yet supply the complete-positive
+rectangular factorization required by the full superconnection source.
+
+The non-Archimedean line now identifies the all-norm space as the complete
+CAT(0) carrier and proves attainment of the extended coercive convex
+potential there.  A common non-expansive norm exists exactly when the directed
+path semigroup is uniformly product-bounded.  This removes spherical
+completeness from minimization, but does not manufacture the source's
+diagonal `Core` or prove diagonal attainment.  Holonomy is retained by the
+associated norm bundle: equivariant norm maps are its sections, and plain
+folding is exactly the fixed-norm special case.
+
+The explicit nonprincipal Schottky pair has full \(\mathfrak{sl}_3\) Lie
+closure, hence is Zariski dense, and its contraction domains give transverse
+boundary line and hyperplane maps.  On the same root-coordinate carrier, the
+mass loss is a positive phase-weighted root energy.  Cartan speeds and phase
+divided differences remain different coefficients, so this is a common
+carrier theorem rather than an identity of observers.
+
+The classic-Hodge benchmark gains three sharply scoped constructions.  The
+selected Fermat incidence family extends through order seven and first meets
+a mixed residual at order eight.  A nodal semistable elliptic family supplies
+actual nonzero square-zero Picard--Lefschetz monodromy together with a local
+\(K_2\) tame-boundary carrier.  Most importantly, Fourier inversion on the
+343-plane packets and Galois orbit summation give a rational reverse section
+for every class in the fixed degree-seven Fermat fourfold's 1,860-dimensional
+primitive Hodge sector; \(1-sc\) projects onto its 1,380-dimensional relation
+space.  Deformation transport, a regularized KLM coefficient, integral
+saturation, and arbitrary varieties remain open.
+
+Folded EML DAGs now carry two independent losses.  Their branch cohomology
+\(H^1(\Gamma;\mathbb Z)\) detects failure of local logarithm sheets to glue,
+whereas the unfolding quotient
+\(Q_U=\mathbb Z^O/\Delta_U\mathbb Z^G\) detects occurrence sheets that cannot
+descend to shared gates.  Condensed, profinite, and cyclotomic coefficient
+ports preserve these classes with an explicit untilt/period guard.  Together
+with the holonomy lane this yields the affine local-system fold theorem:
+an affine parallel section exists exactly when its twisted \(H^1\) class
+vanishes.  Positive weighted unitary Dirichlet forms have kernel exactly the
+holonomy-invariant parallel sections.
+
+The local relation chart has grown to 42 objects, 72 edges, and 26 higher
+cells while its unfilled first-cycle dimension falls from ten to five.  A
+signed magnetic spectrum detects branch holonomy; Forman curvature and typed
+Hodge leverage add non-authoritative search coordinates.  Contracting a
+connected subgraph retains exactly its intrinsic \(H_1\) as the cyclic fold
+residual, and nested residual-valued macrofolds compose associatively without
+deleting any proof route.  Relaxed recursive search proposed these patterns;
+native graph proofs, not the scores, admitted them to the grammar.
+
+The typed-complex unit through Theory 142 is therefore
+
+\[
+\boxed{(
+\text{carrier, coefficient, and local system},
+\text{incidence, sheet, filtration, and observer},
+\text{exact/guarded affine transport},
+\text{fold boundary plus homological residual},
+\text{typed spectrum and lazy macrochart},
+\text{quantifier, proof route, separator, and authority}
+).}
+\]
 
 > **Freeze evidence, not ontology.**
 

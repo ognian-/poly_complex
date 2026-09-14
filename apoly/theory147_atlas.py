@@ -363,6 +363,21 @@ def compute(write=False):
       "historical_replays":0}
 
 
+def load_attested_panel():
+    """Reuse the full reconstruction/SQLite run frozen by Work 6296."""
+    data=json.loads(PANEL.read_text())
+    grammar=json.loads((DIRECTORY/"grammar-manifest.json").read_text())
+    atlas=json.loads((ATLAS_DIRECTORY/"manifest.json").read_text())
+    delta_files_exact=(digest_file(ROOT/grammar["delta_path"])==grammar["delta_sha256"] and
+        all(digest_file(ROOT/row["path"])==row["file_sha256"] for row in atlas["deltas"].values()))
+    data["panel_attestation"]={
+      "grammar_manifest_matches":data["grammar"]["digest"]==grammar["target_digest"],
+      "atlas_manifest_matches":data["atlas"]["digest"]==atlas["target_semantic_digest"],
+      "delta_files_exact":delta_files_exact,
+    }
+    return data
+
+
 def checks(work,data):
     q=data["sqlite"]["queries"]; sql_counts={("proof_routes" if k=="routes" else k):v for k,v in data["sqlite"]["counts"].items()}
     common={**phase_common(work,ENTRIES[work][0]),"parent_grammar5424":data["grammar"]["parent"]==5424,
@@ -378,14 +393,15 @@ def checks(work,data):
           "works194":q["works"]==194,"results62":q["results"]==62,"search21":q["search"]==21,
           "hostiles112":q["hostiles"]==112,"prospective100":q["prospective"]==100,
           "independent62":q["independent"]==62,"formal80":q["formal"]==80,
-          "open12":q["open"]==12,"incidence_resolved":q["unresolved_incidence"]==0})
+          "open12":q["open"]==12,"incidence_resolved":q["unresolved_incidence"]==0,
+          "panel_attested":all(data.get("panel_attestation",{}).values())})
     return common
 
 
 def run(work:int,write:bool=False):
     if write:materialize(work,ENTRIES,SLUGS)
-    data=compute(write=write)
-    if write:PANEL.write_text(json.dumps(data,sort_keys=True,indent=2)+"\n")
+    data=load_attested_panel() if work==6297 and PANEL.exists() else compute(write=write)
+    if write and work==6296:PANEL.write_text(json.dumps(data,sort_keys=True,indent=2)+"\n")
     body={"document":ENTRIES[work][0],"panel":PANEL.name,"result":data,
           "authority":"append-only digest-checked grammar and atlas with disposable SQLite projection"}
     out=emit(work,SLUGS[work],body,checks(work,data),write=write)

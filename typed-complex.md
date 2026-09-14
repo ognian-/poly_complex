@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 150; each theorem retains
+Status: **cumulative integration map through Theory 151; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,94 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 151 -- relative attachment, faithful faces, and exact losses
+
+Theory 151 tests the mixed-face proposal against four independent clients and
+finds a precise common structure without imposing a common ontology.  Let
+
+\[
+ A=\mathbf Q[g,h]/(g^2,h^2).
+\]
+
+The Fermat septic response sector and two tensor-product monodromy logarithms
+both represent all four basis states $1,g,h,gh$ faithfully.  By contrast, the
+coordinate-pullback direct sum is a genuine polarized weight-four VHS over
+$(\Delta^*)^2$, but its representation factors exactly through
+$A/(gh)$: it retains two rank-520 axes, has interior cone rank 1,040, and
+kills precisely the mixed face.  The tensor product is a weight-eight VHS of
+dimension 44,435,556 with mixed rank 270,400 and interior cone rank 6,391,840.
+An explicit symmetric polarization block verifies $N^TQ+QN=0$.  These are
+honest polarized two-log models, but neither is a single two-parameter septic
+fourfold; the four-cone fan is local and rational, not a universal weak fan.
+
+The $K_2$ client shows that a filled face need not survive its receiver.  On
+the infinity chart the transition is
+
+\[
+ \{f,r_0\}=\{f,q\}+\{f,r_\infty\}.
+\]
+
+The horizontal boundary $(-1,1)$ forces the vertical correction $(1,-1)$,
+yet the completed cycle is exactly the tame boundary of the global symbol
+$\{f,r_0\}$ and has zero regulator.  It is also not modulus-admissible.  In
+contrast, Sato's global Kummer Gersten cycle restricts equally on both charts,
+so it gives an explicit Čech-degree-zero/Gersten-degree-one total cocycle with
+zero overlap-$K_2$ component; its nonzero regulator proves total nonexactness
+and retains the rank-at-least-eighteen result.  No artificial overlap symbol is
+needed.
+
+For the 343 same-matching Fermat planes, actual geometric intersections are
+$0,1,-5,31$ according to zero, one, two, or three matching labels.  The
+intersection matrix satisfies $M^2=49M$ and has rank 217.  Its primitive
+balanced coefficient lattice is
+
+\[
+ S=A_6\otimes A_6\otimes A_6,
+\]
+
+with an explicit basis whose elements are alternating sums of eight planes.
+The Ramanujan packet factors as $C=BT$ and
+
+\[
+ \operatorname{Smith}(T)=1,7^{\times80},49^{\times125},343^{\times10}.
+\]
+
+The saturated geometric Gram has Smith factors
+$49^{\times125},343^{\times75},2401^{\times15},16807$ and discriminant
+$7^{540}$.  Hence the remaining primitive cohomological index, if nontrivial,
+is seven-primary and divides $7^{270}$; away from seven the plane lattice is
+already primitive in its rational cohomological span.  This completes
+coefficient saturation, not the classic Hodge conjecture or the seven-adic
+primitive closure.
+
+The analytic client now evaluates the entire polar-repaired superconnection
+over $\mathbf C[\epsilon,t]/(\epsilon^3,t^2)$ by two 216-dimensional Arb
+matrix exponentials.  All 192 inverse, square-root, separation, and
+principal-log guards are positive.  The $\epsilon t$ coefficient vanishes
+exactly, while twice the $\epsilon^2t$ coefficient encloses the true local
+mixed derivative in a width below $10^{-38}$ interval near
+$-46.35710824353116$.  This closes the former finite-difference remainder for
+the replacement fixture; it does not turn the polar repair into the source
+projected-normal flow or prove an all-time/global Kähler statement.
+
+These clients yield the relative-attachment rule:
+
+\[
+ \boxed{\text{axes supply boundary data; a typed relative face supplies an
+ attachment; the receiver decides survival, exactness, or residual.}}
+\]
+
+The square algebra models faithful interaction and its one-face quotient; the
+Gersten receiver detects exact filling; the integral plane receiver exposes a
+seven-primary cokernel; and the jet receiver locates a higher multidegree
+response.  Carrier, coefficient, branch, locality, authority, kernel, and
+cokernel remain part of the type.  The global root now has 172,552 lazy
+records: 7,328 nodes, 8,570 edges, 4,540 higher cells, 150,000 proof routes,
+and 2,114 residual signatures.  Its 6,704 productions retain four strict,
+four debt-bearing, and four catalytic negative routes.
 
 > **Freeze evidence, not ontology.**
 

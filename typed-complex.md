@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 147; each theorem retains
+Status: **cumulative integration map through Theory 148; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,120 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 148 -- stable charts, a cycle compiler, and persistent scale fibres
+
+Theory 148 turns the preceding construction requests into a connected proof
+pipeline on one substantial benchmark.  Its geometric front end is an exact
+signed Čech--de Rham totalizer for the standard affine cover of
+\(\mathbf P^1\).  At mode bound four it has dimensions \((10,17,9)\), ranks
+\((9,8)\), and cohomology \((1,0,1)\); deleting the total-complex sign makes
+\(D^2\) visibly nonzero.  Two address choices into a redundant three-chart
+refinement are chain-homotopic, and the residue class \(t^{-1}dt\) agrees with
+the localization and point-Gysin receivers through explicit comparison
+arrows.  The degree-seven Fermat charts add Euler--Jacobian unit witnesses,
+localized transition units, and triple cocycles.  A separate rational metric
+cover has nerve \((4,5,2,0)\), a certified stability radius \(1/10\), and a
+bi-Lipschitz margin law; no metric nerve is silently identified with
+algebraic descent.
+
+The cycle back end records the data that a cohomology coordinate lacks:
+homogeneous and localized ideals, regular/Koszul witnesses, effective
+projective coverage, saturation, codimension, admissible faces, conormal
+transition matrices, triple descent, and guarded GAGA.  For a matching plane
+in the Fermat fourfold it proves
+
+\[
+  F=\sum_{i=0}^2 L_iQ_i,
+  \qquad
+  (A_0,A_1,A_2)^{16}\subseteq(A_0^6,A_1^6,A_2^6),
+\]
+
+with the degree-sixteen bound sharp by the \((5,5,5)\) monomial.  This yields
+a reusable construct--descend--intersect-receivers certificate, rather than a
+rule that calls arbitrary Hodge vectors cycles.
+
+On the smooth Fermat fourfold
+\(X_7\subset\mathbf P^5\), the generator independently enumerates 6,666
+primitive characters and identifies the 1,860-dimensional rational
+primitive \((2,2)\) sector as 310 free Galois orbits of size six.  All are
+covered by fifteen matching packets.  The overlap is retained: their direct
+sum has dimension 3,240 and relation kernel 1,380.  A 343-label Ramanujan
+kernel, taking coefficients \(6\) and \(-1\), has Fourier support on exactly
+one six-character orbit; its six translates have exact rank six and
+normalized self-pairing \(6/7\).  Root-labelled matching planes, local LCI
+descent, character evaluation, and geometric intersection therefore give
+four independent receivers.  The resulting sparse compiler accepts a typed
+rational target, keeps all alternate matching routes, clears denominators,
+and emits a lazy algebraic-cycle macrocomplex.  It proves algebraicity of the
+entire rational Hodge sector of this fixed Fermat instance, with the ambient
+Lefschetz class giving total rational rank 1,861.  It does not establish
+integral saturation, deformation transport, arbitrary varieties, or the
+classic Hodge conjecture.
+
+The compiler runs inside a persistent five-axis representation:
+
+\[
+  (\text{cover},\text{semantic expansion},\text{algebraic degree},
+    \text{filtration/jet},\text{approximation}).
+\]
+
+An e-class is confined to a fully typed fibre.  Exact, lossy, approximate,
+and open refinement arrows connect fibres; naturality squares and coherence
+cubes record when refinements commute.  Of 1,860 virtual Fermat basis
+macrocells, a demand query materializes only one 343-plane family.  A matched
+twelve-query experiment gives the same decisions for flat typed search,
+ordinary congruence e-classes, and the hybrid engine, while the hybrid keeps
+the requested proof route and higher interaction cells.  This supports a
+persistent multiscale proof representation, not a universal performance
+claim.
+
+The K2 experiment supplies an especially informative failed lift.  The
+horizontal tame component has a nonzero corner on all 42 coefficient
+channels, so it is not itself a cycle.  A same-surface cap that cancels that
+corner necessarily erases the fixed vertical response; all 729 coefficients
+in the declared prism ansatz confirm the scoped obstruction.  Seven
+admissible graph chains realize the tame divisor as a Bloch boundary, which
+promotes a boundary--graph relift and a bi-relative Gersten--Bloch totalizer,
+not an absolute higher-Chow class.  Mixed irreducible support and a second
+cubical parameter remain live.
+
+Three orthogonal clients test that scale discipline.  Morita compression
+reduces index multiplicity from four to two and exposes the virtual primitive
+class \(2[D_x]-[D_z]\), but no positive two-axis index-one triple.  The
+nonnormal block
+\(B(e)=\left(\begin{smallmatrix}1&e\\0&2\end{smallmatrix}\right)\)
+has an exact polar factor and
+\(r''(e)=(27-6e^2)/(9+e^2)^{5/2}>1/10\) on \(|e|\le1/10\), but that interval
+does not transfer to the full Kähler superconnection response.  Normalized
+Fox subdivision preserves energy two, while a quadratic edge path converges
+to its continuum energy with exact error \(1/(3n^2)\); a surface Corlette map
+is still absent.
+
+The resulting typed-complex unit is
+
+\[
+\boxed{(
+\text{local chart and comparison cover},
+\text{cycle provenance and descent},
+\text{Galois/matching/Fourier fold},
+\text{scale-indexed typed fibre},
+\text{lazy macrocell and retained proof routes},
+\text{boundary/metric/integral residual},
+\text{native receiver, authority, and open filler}
+).}
+\]
+
+Reflection promotes the Galois-trace fold, descent/receiver intersection,
+lazy cycle compilation, proof-relevant scale fibres, boundary--graph relift,
+rational metric refinement, and normalized energy subdivision.  The global
+atlas now contains 6,691 nodes, 7,898 edges, 4,498 higher cells, 148,529
+routes, and 2,087 residual signatures; its grammar has 5,997 productions.
+All 3,240 Fermat orbit--matching routes remain searchable.  Ninety-three
+read-free reconstructions and eighty warning-free Lean shadows independently
+assure the finite core.
 
 > **Freeze evidence, not ontology.**
 

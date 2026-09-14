@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 142, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 143, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,73 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 143 -- response-complete folds and the next global adapters
+
+Theory 143 supplies the first global spectral chart that is useful without
+being granted proof authority.  It separates evidence incidence from semantic
+incidence, makes weights and connections part of the type, and uses slow modes
+and leakage only to nominate finite regions.  Its exact mathematical core is
+the block triple ((A,B,C)): an exact fold has (B=0), while a nonexact fold
+retains the Schur--Feshbach response, internal spectrum, fibre homology, and
+holonomy.  This response-complete fold should now be the default search and
+comparison interface.
+
+The benchmark braid produced asymmetric but valuable progress.  The
+categorical Kähler route has a local complete-positivity no-go and a viable
+incidence-Hilbert replacement; the exponential apartment has an exact
+polyhedral Core theorem.  The Fermat jet reaches order twenty-one, a split
+IVHS map has a moving right inverse, and the node has compatible local
+higher-Chow, residue, monodromy, and period coefficients.  The discrete-Lie
+example is now (P_1)-Anosov and carries a connection spectrum.  Integral,
+étale, de Rham, and Fontaine branch realizations meet at a typed Tate object,
+with finite-free condensed base change but no varying-untilt descent.
+
+The local relation chart is no longer missing cellular fillers: five
+residual-labelled (2)-cells kill its bare incidence (H_1).  One residual is
+proved nonzero and four remain comparison problems.  This distinction between
+cellular closure and semantic flatness is the next reflective search target.
+The four reflection-born theorems show that multi-input search is productive,
+but the three nonpromoted candidates are equally important stopping objects.
+
+The next high-value frontier is therefore a construction campaign with eight
+coupled objectives:
+
+1. lift the incidence-Hilbert factorization from degree zero into the actual
+   superconnection complex, calculate every Krein channel, and either obtain
+   complex-global positivity or freeze the first uncancelled mixed block;
+2. construct a global Fermat--node degeneration adapter with normalized graph
+   functions, outer cap, admissibility, and specialization, then test whether
+   its local residue pairs nontrivially with the resulting higher-Chow class;
+3. continue the selected Fermat deformation beyond order twenty-one while
+   separating formal extension, convergence, algebraization, and passage to
+   arbitrary rational Hodge classes;
+4. globalize the tame--nearby--period square over that same family, retaining
+   weight, Hodge, and monodromy filtrations as different ranked objects;
+5. reactivate condensed/perfectoid comparison by constructing a chosen-untilt
+   analytic family and testing descent of the Tate-mediated branch class;
+6. use response-complete spectral folds to rank these construction sites,
+   but require stability under weight/connection perturbation and a native
+   checker before grammar promotion;
+7. attack the four open residual relation cells directly, seeking either a
+   comparison morphism or a computable nonzero semantic curvature; and
+8. extend the adjoint connection spectrum from the one Schottky example to a
+   controlled deformation family, testing what remains of the Anosov boundary
+   and prefix-fold theorem without inferring lattice classification.
+
+The central proposed spine is a **Fermat--node response prism**: one face is
+the IVHS right-inverse deformation, one the higher-Chow specialization, one
+the filtered nearby period, and one the Tate/coefficient realization.  A
+successful prism would close a substantial fixed-family comparison while
+also testing the fold/residual calculus across algebraic, analytic, and
+coefficient changes.  It would still leave the arbitrary-variety and
+universal quantifiers of classic Hodge untouched.
+
+The global atlas remains canonical as recursive JSONL deltas; SQLite and
+operator matrices are disposable lazy views.  Search should retain every
+proof path and partial similarity, not only an extracted shortest proof.
 
 > **Freeze evidence, not ontology.**
 

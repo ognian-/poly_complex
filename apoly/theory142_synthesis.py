@@ -6,6 +6,10 @@ import argparse
 import hashlib
 import itertools
 import json
+import os
+from pathlib import Path
+import re
+import subprocess
 
 from theory142_assurance import chain
 from theory142_common import ROOT, digest, emit, load, phase_common, scaffold
@@ -104,6 +108,10 @@ The stable sector composes residuals by the mapping-cone octahedron, while
 nonlinear, analytic, perfectoid-period, and universal Hodge/Kähler claims
 remain guarded frontiers.  The atlas grows as a proof-bearing discovery
 substrate without freezing these sectors into one ontology.
+The warning-free Lean kernel checks campaign arithmetic, Fermat and atlas
+dimension identities, cone and contraction Euler laws, a divided-difference
+sign lemma, the square-energy kernel, and the carrier/scope separators that
+prevent local results from acquiring global types.
 """),
 }
 SLUGS={w:"Theory142-"+d[10:-3] for w,(d,_t,_b) in ENTRIES.items()};SLUGS[5451]="Theory142-synthesis-theorem"
@@ -255,10 +263,15 @@ def scope_audit():
 
 def capstone():
  integration=load("theory142-integration-panel.json");assurance=load("theory142-assurance-panel.json");c=chain(5450)
+ formal=run_lean();source=(ROOT/"env-lean/EnvLean/Theory142Core.lean").read_text()
+ statements=re.findall(r"\btheorem\s+([A-Za-z0-9_]+)",source)
  return {"theory":142,"range":[5302,5451],"planned_works":150,"prior_receipts":c,
   "grammar":integration["grammar"],"atlas_counts":integration["atlas_counts"],"native_theorems":len(THEOREMS),
   "native_promotions":len(PROMOTIONS),"reflective_promotions":3,"open_frontiers":len(OPEN),
   "assurance":assurance,"stable_residual":residual_panel(),"benchmarks":benchmark(),
+  "formal":{"file":"env-lean/EnvLean/Theory142Core.lean","statements":statements,
+   "returncode":formal.returncode,"stdout":formal.stdout,"stderr":formal.stderr,
+   "warning_free":formal.returncode==0 and not formal.stdout and not formal.stderr},
   "historical_replays":0,"global_claims":{"categorical_Kahler":False,"classic_Hodge":False,
    "universal_residual_transport":False,"perfectoid_EML_descent":False}}
 
@@ -286,8 +299,19 @@ def checks(work,data):
   "grammar4502":data["grammar"]==4502,"atlas":data["atlas_counts"]=={"nodes":5191,"edges":6398,"higher_cells":4268,"proof_routes":137722,"residual_signatures":2005},
   "theorems26":data["native_theorems"]==26,"promotions32":data["native_promotions"]==32,"open15":data["open_frontiers"]==15,
   "assured":data["assurance"]["receipt_chain"]["all_exact"],"stable_not_universal":not data["stable_residual"]["universal_all_residuals"],
+  "formal40":len(data["formal"]["statements"])>=40,"formal_warning_free":data["formal"]["warning_free"],
   "commitments60":len(commitment_rows(True))==60 and all(x["opened"] for x in commitment_rows(True)),
   "no_replay":data["historical_replays"]==0,"stops":not any(data["global_claims"].values())}
+
+
+def run_lean():
+ lean=Path("/home/ogi-agent/.local/lean-4.33.0");glibc=Path("/home/ogi-agent/.local/glibc-chroot")
+ packages=sorted((ROOT/"env-lean/.lake/packages").glob("*/.lake/build/lib/lean"));env=dict(os.environ)
+ env["LEAN_PATH"]=":".join(str(p) for p in (ROOT/"env-lean/.lake/build/lib/lean",lean/"lib/lean",*packages))
+ cmd=(str(glibc/"lib64/ld-linux-x86-64.so.2"),"--library-path",
+  f"{glibc}/lib64:{glibc}/usr/lib64:{lean}/lib/lean",str(lean/"bin/lean"),
+  "-DwarningAsError=true","env-lean/EnvLean/Theory142Core.lean")
+ return subprocess.run(cmd,cwd=ROOT,env=env,text=True,capture_output=True)
 
 
 def run(work:int,write:bool=False):

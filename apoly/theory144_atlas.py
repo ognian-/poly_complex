@@ -262,11 +262,12 @@ def compute(write=False):
 
 def checks(work,d):
  base={"no_replay":d["historical_replays"]==0,"prefix":d["prefix_exact"]}
+ sql_counts={("proof_routes" if k=="routes" else k):v for k,v in d["sqlite"]["counts"].items()}
  if work==5737:return {**base,"parent4706":d["grammar"]["parent"]==4706,"delta222":d["grammar"]["delta"]==222,"target4928":d["grammar"]["target"]==4928}
  if work==5738:return {**base,"new":d["atlas"]["new_counts"]=={"nodes":228,"edges":228,"higher_cells":49,"proof_routes":456,"residual_signatures":17},"global":d["atlas"]["global_counts"]=={"nodes":5626,"edges":6833,"higher_cells":4364,"proof_routes":138492,"residual_signatures":2039}}
- if work==5739:return {**base,"SQL_counts":d["sqlite"]["counts"]==d["atlas"]["global_counts"],"works135":d["sqlite"]["queries"]["works"]==135,"objects28":d["sqlite"]["queries"]["objects"]==28,"residual4":d["sqlite"]["queries"]["residuals"]==4,"promotions60":d["sqlite"]["queries"]["promotions"]==60,"hostiles64":d["sqlite"]["queries"]["hostiles"]==64,"incidence":d["sqlite"]["queries"]["unresolved_incidence"]==0}
- if work==5740:return {**base,"grammar4928":d["grammar"]["target"]==4928,"atlas_counts":d["sqlite"]["counts"]==d["atlas"]["global_counts"],"digest":d["sqlite"]["semantic_digest"]==d["atlas"]["digest"]}
- return {**base,"grammar":d["grammar"]["target"]==4928,"atlas":d["atlas"]["global_counts"]["nodes"]==5626,"all_collections":d["sqlite"]["counts"]==d["atlas"]["global_counts"],"search_routes":d["sqlite"]["queries"]["spectral"]==26 and d["sqlite"]["queries"]["grammar"]==144,"open17":d["sqlite"]["queries"]["open"]==17}
+ if work==5739:return {**base,"SQL_counts":sql_counts==d["atlas"]["global_counts"],"works135":d["sqlite"]["queries"]["works"]==135,"objects28":d["sqlite"]["queries"]["objects"]==28,"residual4":d["sqlite"]["queries"]["residuals"]==4,"promotions60":d["sqlite"]["queries"]["promotions"]==60,"hostiles64":d["sqlite"]["queries"]["hostiles"]==64,"incidence":d["sqlite"]["queries"]["unresolved_incidence"]==0}
+ if work==5740:return {**base,"grammar4928":d["grammar"]["target"]==4928,"atlas_counts":sql_counts==d["atlas"]["global_counts"],"digest":d["sqlite"]["semantic_digest"]==d["atlas"]["digest"]}
+ return {**base,"grammar":d["grammar"]["target"]==4928,"atlas":d["atlas"]["global_counts"]["nodes"]==5626,"all_collections":sql_counts==d["atlas"]["global_counts"],"search_routes":d["sqlite"]["queries"]["spectral"]==26 and d["sqlite"]["queries"]["grammar"]==144,"open17":d["sqlite"]["queries"]["open"]==17}
 
 
 def run(work:int,write:bool=False):

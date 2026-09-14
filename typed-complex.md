@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 148; each theorem retains
+Status: **cumulative integration map through Theory 149; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,96 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 149 -- lazy fibres, typed interactions, and residual-directed proof synthesis
+
+Theory 149 makes the global relation complex executable without turning its
+index into a second source of truth.  A chain of 53 content-addressed atlas
+manifests is exposed through 270 typed source segments.  The current atlas has
+6,917 nodes, 8,136 edges, 4,516 higher cells, 149,224 retained proof routes,
+and 2,097 residual signatures.  A metadata-only SQLite view indexes all
+170,890 records by source offset, payload digest, fibre, adjacency, incidence,
+route token, and residual observer; semantic payloads remain in the canonical
+base and JSONL deltas.  A handle is valid only for its root-manifest and source
+digests.  Thus the multiscale engine can inspect a bounded chart or one object
+without materializing the atlas.
+
+The common operation layer is now a typed interaction calculus rather than a
+list of analogous verbs.  Its fifteen operations include signed totalization
+and boundary, refinement and residual transport, localization and descent,
+base change, boundary relift, receiver intersection, metric and interval
+propagation, rational-to-integral saturation, virtual materialization, and
+fold.  Six higher relations distinguish
+
+\[
+  \text{commutes-with},\qquad \text{requires},\qquad
+  \text{obstructs},\qquad \text{creates-residual}.
+\]
+
+Every application retains carrier, coefficient, degree, branch, orientation,
+marking, locality, analytic domain, metric, scale, approximation, authority,
+quantifier, and guard debt.  The elementary fixtures are deliberately
+separating: omitting the total-complex sign changes zero into (12), two
+different refinements have the same coarsening, and a rational rank-two
+lattice map has Smith index two.
+
+Reflection now works backward from a typed residual.  Binary through
+four-input constructors are explored with homological, degree, coefficient,
+locality, authority, branch, and metric sieves.  Strict routes require all
+guards; relaxed routes retain their debts and failed leaves.  Flat,
+e-graph-like, and residual-aware hybrid modes use matched finite budgets, and
+all alternate skeletons remain in the atlas.  Search only makes a proof shape
+visible: signed-chain, Čech, Smith, cycle, or analytic checkers remain external
+sources of authority.
+
+The three clients expose why these distinctions matter.
+
+* Over
+  (B=\operatorname{Spec}\mathbb Q[t,1/(1-t^2)]), the diagonal degree-seven
+  family has 343 flat root-plane families for one fixed matching.  Their
+  Ramanujan translates give a rank-216 rational relative cycle packet.  After
+  the degree-49 Kummer cover adjoining seventh roots of (1+t) and (1-t),
+  all 1,860 fixed-Fermat directions transport.  Downstairs, exact character
+  enumeration shows that the rank-216 packet is the entire
+  (\mu_7^2)-invariant sector; the rank-1,644 complement is precisely the
+  nontrivial-monodromy obstruction to single-valued horizontal transport.
+* On (\mathbf P^1\times\mathbf P^1), the mixed-support pair
+  ([D_0,f]+[D_\lambda,f^{-1}]) is Bloch-closed and varies over
+  (\lambda\in\mathbb G_m).  It is nevertheless the tame-symbol image of the
+  one global symbol 
+  \(\{f,s_0/s_\lambda\}\), hence Gersten-exact.  Its second-cube
+  compactification also fails admissibility at (\lambda=\infty).  A useful
+  nonzero cap must therefore use nontrivial Čech (K_2) gluing or richer
+  support, not merely add a cancelling divisor.
+* The algebraic two-chart cover of (\mathbf P^1) and its analytic annular
+  refinement carry an exact comparison cell: algebraic residue and normalized
+  analytic period both send (dt/t) to (1).  The bare interval nerve cannot
+  see this class.  Coordinate-Euclidean gluing has distortion factor in
+  ([1/4,4]), whereas the Fubini--Study line element is exactly invariant;
+  shrinking the cover improves the former bound while preserving the class.
+
+The typed-complex unit through Theory 149 is therefore
+
+\[
+\boxed{(
+\text{content-addressed semantic fibre},
+\text{typed interaction and higher relation},
+\text{proof skeleton with open ports},
+\text{relative family and monodromy action},
+\text{cycle/receiver or exactness sieve},
+\text{metric choice and distortion residual},
+\text{native evidence, authority, and quantifier}
+).}
+\]
+
+The 6,259-production grammar records these constructions and their failures.
+The strongest next objects are a non-isotrivial cycle transport, a Čech
+(K_2) class escaping one global tame symbol, and a higher-dimensional
+residue--period/metric comparison.  Integral Fermat saturation, general
+deformation transport, a nonzero Fermat higher-Chow cap, and the classic Hodge
+conjecture remain open.
 
 > **Freeze evidence, not ontology.**
 

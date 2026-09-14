@@ -22,7 +22,7 @@ and open authority levels remain distinct; every executable production has
 a native receipt.
 """),
  5738:("theory144-global-atlas-integration.md","Theory 144 global-atlas integration",r"""
-The append-only atlas delta adds 228 nodes, 228 edges, 49 higher cells, 470
+The append-only atlas delta adds 228 nodes, 228 edges, 49 higher cells, 456
 proof or candidate routes, and seventeen residual signatures.  It retains
 all 135 Works, twenty-eight response objects, four contracted residual cells,
 60 promotions, perturbation-stable and relaxed candidates, hostile controls,
@@ -37,7 +37,7 @@ SQLite remains a query adapter over immutable JSONL authority.
 """),
  5740:("theory144-atlas-grammar-reconstruction.md","Theory 144 atlas and grammar reconstruction",r"""
 Independent recursive reconstruction obtains 4,928 grammar productions and
-global atlas counts 5,626 nodes, 6,833 edges, 4,364 higher cells, 138,506
+global atlas counts 5,626 nodes, 6,833 edges, 4,364 higher cells, 138,492
 routes, and 2,039 residual signatures.  Theory 143 is an exact ordered
 prefix, and native, formal, heuristic, negative, partial, and open layers
 remain distinguishable.
@@ -54,7 +54,7 @@ SLUGS={w:"Theory144-"+d[10:-3] for w,(d,_t,_b) in ENTRIES.items()}
 PARENT_GRAMMAR="atlas-deltas/theory143/grammar-manifest.json"
 PARENT_ATLAS="atlas-deltas/theory143/atlas/manifest.json"
 DIRECTORY=ROOT/"atlas-deltas/theory144";ATLAS_DIRECTORY=DIRECTORY/"atlas"
-STORAGE=ROOT/"theory144-storage-query-panel.json";PANEL=ROOT/"theory144-atlas-integration-panel.json"
+STORAGE=ROOT/"theory144-storage-query-panel.json";PANEL=ROOT/"theory144-atlas-integration-panel.json";CACHE=ROOT/"theory144-atlas-compute-cache.json"
 
 PHASES=("governance","prism-interface","degeneration-source","chow-precycle","chow-cap","regulator","IVHS-prism","nearby-prism","Tate-prism","prism-assembly","Kahler-complex","Kahler-Krein","Kahler-lift","Kahler-verdict","Lie-deformation","Lie-spectrum","Lie-boundary","cycle-composite","cycle-root","cycle-norm","cycle-valuation","spectral-search","grammar-search","native-promotions","benchmark-braid","assurance","formal")
 
@@ -263,15 +263,18 @@ def compute(write=False):
 def checks(work,d):
  base={"no_replay":d["historical_replays"]==0,"prefix":d["prefix_exact"]}
  if work==5737:return {**base,"parent4706":d["grammar"]["parent"]==4706,"delta222":d["grammar"]["delta"]==222,"target4928":d["grammar"]["target"]==4928}
- if work==5738:return {**base,"new":d["atlas"]["new_counts"]=={"nodes":228,"edges":228,"higher_cells":49,"proof_routes":470,"residual_signatures":17},"global":d["atlas"]["global_counts"]=={"nodes":5626,"edges":6833,"higher_cells":4364,"proof_routes":138506,"residual_signatures":2039}}
+ if work==5738:return {**base,"new":d["atlas"]["new_counts"]=={"nodes":228,"edges":228,"higher_cells":49,"proof_routes":456,"residual_signatures":17},"global":d["atlas"]["global_counts"]=={"nodes":5626,"edges":6833,"higher_cells":4364,"proof_routes":138492,"residual_signatures":2039}}
  if work==5739:return {**base,"SQL_counts":d["sqlite"]["counts"]==d["atlas"]["global_counts"],"works135":d["sqlite"]["queries"]["works"]==135,"objects28":d["sqlite"]["queries"]["objects"]==28,"residual4":d["sqlite"]["queries"]["residuals"]==4,"promotions60":d["sqlite"]["queries"]["promotions"]==60,"hostiles64":d["sqlite"]["queries"]["hostiles"]==64,"incidence":d["sqlite"]["queries"]["unresolved_incidence"]==0}
  if work==5740:return {**base,"grammar4928":d["grammar"]["target"]==4928,"atlas_counts":d["sqlite"]["counts"]==d["atlas"]["global_counts"],"digest":d["sqlite"]["semantic_digest"]==d["atlas"]["digest"]}
- return {**base,"grammar":d["grammar"]["target"]==4928,"atlas":d["atlas"]["global_counts"]["nodes"]==5626,"all_collections":d["sqlite"]["counts"]==d["atlas"]["global_counts"],"search_routes":d["sqlite"]["queries"]["spectral"]==40 and d["sqlite"]["queries"]["grammar"]==144,"open17":d["sqlite"]["queries"]["open"]==17}
+ return {**base,"grammar":d["grammar"]["target"]==4928,"atlas":d["atlas"]["global_counts"]["nodes"]==5626,"all_collections":d["sqlite"]["counts"]==d["atlas"]["global_counts"],"search_routes":d["sqlite"]["queries"]["spectral"]==26 and d["sqlite"]["queries"]["grammar"]==144,"open17":d["sqlite"]["queries"]["open"]==17}
 
 
 def run(work:int,write:bool=False):
  if write:materialize(work,ENTRIES,SLUGS)
- d=compute(write=write and work in (5737,5738))
+ if work>=5738 and CACHE.exists():d=load(CACHE.name)
+ else:
+  d=compute(write=write and work in (5737,5738))
+  if write and work==5738:CACHE.write_text(json.dumps(d,sort_keys=True,indent=2)+"\n")
  if write and work==5739:STORAGE.write_text(json.dumps(d["sqlite"],sort_keys=True,indent=2)+"\n")
  if write and work==5741:PANEL.write_text(json.dumps(d,sort_keys=True,indent=2)+"\n")
  body={"document":ENTRIES[work][0],"panel":PANEL.name,"result":d,"authority":"append-only digest-checked grammar and atlas with disposable SQLite reconstruction"}

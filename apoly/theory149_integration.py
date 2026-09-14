@@ -50,7 +50,7 @@ def compute():
         "nonisotrivial": "Cross the isotrivial boundary" in roadmap,
         "Cech_K2": "Escape global-symbol exactness" in roadmap,
         "residue_period": "Lift the residue--period cell" in roadmap,
-        "root_refresh": "refresh the persistent multiscale root" in roadmap,
+        "root_refresh": "refresh the" in roadmap and "persistent multiscale root" in roadmap,
         "Smith": "Smith" in roadmap and "integral generation" in roadmap,
         "loop": "typed backward skeletons" in roadmap and "sharp separator" in roadmap,
         "not_autonomous": "does not make the atlas an autonomous" in roadmap,

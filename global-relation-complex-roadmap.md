@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 148, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 149, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,75 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 149 -- interaction-aware federation and construction-led search
+
+Theory 149 changes the atlas from a large readable memory into a lazily
+executable substrate.  Its canonical Theory 149 root contains 170,890 records
+across 53 manifests.  Typed handles load one digest-checked payload at a time;
+the metadata index exposes fibres, adjacency, higher incidence, proof routes,
+guard debt, and residual observers without copying semantic payloads.  A
+39-record persistent multiscale adapter demonstrates how a whole atlas can be
+represented by one virtual root, selected handles, rule schemas, higher
+relations, and proof-skeleton digests.
+
+The search frontier should now be organized by interactions, not only by
+objects.  Backward synthesis has seven semantic sieves and adaptive local
+arity, while the interaction calculus knows when totalization, refinement,
+descent, base change, relift, receiver evaluation, metric propagation,
+saturation, materialization, and fold commute, require another witness,
+obstruct a target, or create a residual.  The immediate engineering task is
+to make this calculus denser only when native clients produce comparison
+maps.  Grammar recursion should prioritize open ports and rare cross-lineage
+interactions, retain every failed leaf, and call external mathematical
+checkers before promotion.
+
+The client results give three unusually precise successor programmes.
+
+1. **Cross the isotrivial boundary.**  The diagonal Fermat family is solved at
+   the correct level: rank 216 descends, rank 1,644 carries nontrivial
+   monodromy, and all rank 1,860 transport on a degree-49 Kummer cover.  The
+   next family should vary periods genuinely.  Compute a Picard--Fuchs or
+   Gauss--Manin block, transport one explicit plane-cycle orbit until its first
+   nonzero infinitesimal variation, and distinguish invariant, Hodge-locus,
+   and algebraic-spread conditions.  Do not extrapolate the diagonal result.
+2. **Escape global-symbol exactness.**  The first mixed-support Bloch cycle is
+   closed but is one global tame-symbol boundary.  Build a genuine Čech
+   (K_2) cocycle on a multi-chart surface, prove triple compatibility, repair
+   the (\lambda=\infty) cubical corner, and only then test a normalized
+   regulator and Fermat response.  Gersten exactness is now an early search
+   sieve that should save substantial effort.
+3. **Lift the residue--period cell.**  On the controlled (\mathbf P^1)
+   cover, (\operatorname{res}(dt/t)=(2\pi i)^{-1}\oint dt/t=1), while metric
+   choice separates Euclidean distortion from Fubini--Study isometry.  Extend
+   this to a surface normal-crossing cover where residues, Gysin maps,
+   intersection forms, Kähler metrics, and refinement margins coexist.  The
+   coefficient complex, not the bare nerve, must carry the class.
+
+Two horizontal tasks amplify all three programmes.  First, refresh the
+persistent multiscale root after each atlas delta so cache invalidation and
+lazy federation become a normal append step.  Second, connect the new Smith
+saturation operation to the fixed Fermat intersection lattice; rational rank
+is no longer an acceptable proxy for integral generation.
+
+The practical discovery loop is now
+
+\[
+\text{open atlas residual}
+\longrightarrow \text{typed backward skeletons}
+\longrightarrow \text{native client construction}
+\longrightarrow \text{comparison or sharp separator}
+\longrightarrow \text{new interaction and retained routes}.
+\]
+
+This loop is self-catalytic in a limited, testable sense: each certified
+interaction increases future search connectivity, while each separator adds
+a sieve or better output port.  It does not make the atlas an autonomous
+prover.  The classic Hodge reverse-cycle construction, integral saturation,
+general categorical Kähler conjectures, condensed/perfectoid comparison, and
+the other global benchmark tracks retain their stated open authority.
 
 > **Freeze evidence, not ontology.**
 

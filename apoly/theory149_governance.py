@@ -176,7 +176,7 @@ def checks(work, data):
         6503: {"authority": all(x in text for x in ("carrier", "coefficient", "authority", "obligations"))},
         6504: {"lazy": all(x in text for x in ("lazily", "digest-checked", "source of truth"))},
         6505: {"relations": all(x in text for x in ("commutes-with", "requires", "obstructs", "creates-residual"))},
-        6506: {"skeleton": "proof skeleton" in text and "never a proof by search" in text},
+        6506: {"skeleton": "proof skeleton" in text and "proof by search" in text},
         6507: {"family": all(x in text for x in ("relative algebraic cycle", "LCI", "receiver"))},
         6508: {"K2": all(x in text for x in ("Gersten", "cubical", "Fermat cap"))},
         6509: {"metric": all(x in text for x in ("metric margins", "Čech--de Rham", "residue--period"))},

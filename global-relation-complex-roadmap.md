@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 146, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 147, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,79 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 147 -- residual-complete folds and construction-level comparison cells
+
+Theory 147 executes the Theory 146 centre rather than merely renaming it.  Its
+canonical atlas has 6,409 nodes, 7,616 edges, 4,459 higher cells, 144,587
+proof, search, and negative routes, and 2,075 residual signatures; the grammar
+has 5,704 productions.  The counts are navigation metadata.  The authority
+still lies in native constructions, analytic arguments, exact computation,
+independent reconstruction, and scoped formal proof.
+
+The campaign changes the roadmap in five ways.
+
+1. The geometric Hodge triangle now starts from actual toric Milnor \(K_2\)
+   symbols, not a coefficient wish.  Their desired vertical response is exact,
+   but tame reciprocity forces a horizontal boundary.  A rank-six integral
+   symplectic \(C_7\) receiver solves the old \(A_2\)-rank obstruction.  The
+   remaining comparison requires an absolute K2 cap and a geometric Fermat
+   monodromy map; neither can be replaced by Fourier cancellation.
+2. Observer loss is controlled by a positive Gram kernel, a composition
+   cocycle, and a curvature difference.  Polar mass, compression leakage,
+   conditional variance, Schur self-energy, and transfer response now share
+   a typed positive-residual calculus without sharing a carrier.
+3. The Kähler polar chart has an exact shear Hessian and coercive tube, while
+   the coupled chart still lacks a coupled interval Hessian certificate.  The
+   spectral chart satisfies order zero, first order, reality, and corrected
+   rational orientation, but needs an integral Morita normalization to remove
+   its index multiplicity four.
+4. A correspondence equipment now treats coefficient maps as vertical,
+   EML/ETP/observer/condensed relations as horizontal proarrows, and mates or
+   Beck--Chevalley comparisons as higher cells.  Transverse and excess
+   base-change squares are distinguished exactly by Tor.  This is the
+   compositional home for object-per-dimension and residual-complete fold.
+5. The matched search experiment supports a hybrid persistent representation:
+   e-classes compress congruent alternatives, while typed higher cells retain
+   guards, commuting diamonds, proof routes, and missing joins.  Exact
+   Strassen factorization shows that decomposition changes can be searched
+   independently of schedule changes.
+
+The next roadmap centre should construct four missing cells in parallel.
+
+First, seek a genuine horizontal tame-boundary killer over a controlled
+Fermat family and test whether the resulting absolute higher-Chow class has a
+nonzero normalized regulator.  Only after that should it be connected to the
+forward Chern observer.  This is the narrow classic-Hodge benchmark; it does
+not address arbitrary varieties or arbitrary rational Hodge classes.
+
+Second, test primitive integral spectral duality by changing the Morita
+fundamental class, module, or normalization while preserving the already
+proved orientation and metric frame.  Multiplicity four is data to explain,
+not a scalar to divide away without an integral construction.
+
+Third, turn the numerical coupled polar Hessian into a proof by interval
+control of the full second derivative and its analytic remainder.  Compare
+the resulting repaired metric response with the source categorical-Kähler
+formula only through an explicit natural transformation; the shear chart
+cannot provide that identification by itself.
+
+Fourth, construct a Fox--Corlette comparison from the discrete harmonic
+cocycle and its relative surface energy to the continuous Jacobi/Green
+response.  The adapter must state convergence, normalization, marking, and
+conformal dependence.  Its failure modes should enter the discrete-Lie atlas
+rather than being hidden by the rose fold.
+
+Reflection should now search for chain maps, mates, and residual-preserving
+comparison cells rather than feature overlap alone.  The three residual
+calculi supply an early type dispatch; the equipment supplies source and
+target ports; the hybrid store preserves alternative proofs.  This makes
+search more selective without making it authoritative.  Classic Hodge,
+global categorical Kähler, primitive integral reconstruction, general Connes
+reconstruction, arbitrary perfectoid-untilt effectivity, interaction
+universality, and discrete-Lie classification remain open.
 
 > **Freeze evidence, not ontology.**
 

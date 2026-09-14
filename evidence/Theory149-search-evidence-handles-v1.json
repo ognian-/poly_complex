@@ -1,0 +1,1020 @@
+{
+  "adaptive": {
+    "2": {
+      "rejections": 5,
+      "solutions": 1
+    },
+    "3": {
+      "rejections": 3,
+      "solutions": 3
+    },
+    "4": {
+      "rejections": 2,
+      "solutions": 4
+    },
+    "8": {
+      "rejections": 2,
+      "solutions": 4
+    }
+  },
+  "archive_digest": "c6e484e77dea9555abb42ac99352164753a1e55197fbe9326de34a25274e4b87",
+  "check_count": 6,
+  "checks": {
+    "claim_number_present": true,
+    "document_present": true,
+    "forbidden_promotions_absent": true,
+    "historical_work_replays_zero": true,
+    "ontology_rule_present": true,
+    "synthesis_fact": true
+  },
+  "constructors": [
+    {
+      "authority": "native-check-required",
+      "constraints": [
+        [
+          "degree",
+          "2"
+        ],
+        [
+          "coefficient",
+          "Q"
+        ],
+        [
+          "homological_degree",
+          "1"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "native Bloch checker",
+      "guards": [
+        "all-faces-admissible",
+        "descent-closed"
+      ],
+      "inputs": [
+        "ClosedBlochCycle",
+        "FaceCertificate",
+        "DescentCertificate"
+      ],
+      "name": "HigherChowFromBloch",
+      "output": "AbsoluteHigherChowClass",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "2"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "Gersten boundary checker",
+      "guards": [
+        "componentwise-boundary-zero"
+      ],
+      "inputs": [
+        "RelativeChain",
+        "AuxiliarySupport",
+        "ParameterBoundary"
+      ],
+      "name": "CloseMixedSupport",
+      "output": "ClosedBlochCycle",
+      "residual": "parameter-boundary"
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "2"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "hostile control",
+      "guards": [
+        "single-support-boundary-zero"
+      ],
+      "inputs": [
+        "RelativeChain"
+      ],
+      "name": "CloseSingleSupport",
+      "output": "ClosedBlochCycle",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "3"
+        ],
+        [
+          "branch",
+          "mu7-marked"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "relative cycle-class comparison",
+      "guards": [
+        "horizontal-cycle-class"
+      ],
+      "inputs": [
+        "RelativeFermatCycle",
+        "BranchTransport"
+      ],
+      "name": "TransportRelativeFermat",
+      "output": "FamilyCycleCompiler",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "3"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "family native checker",
+      "guards": [
+        "matching-compatible",
+        "flat-LCI"
+      ],
+      "inputs": [
+        "FixedFermatCycle",
+        "SmoothFamily",
+        "FlatLCIWitness"
+      ],
+      "name": "BuildRelativeFermat",
+      "output": "RelativeFermatCycle",
+      "residual": "nonmatching-packets"
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "1"
+        ],
+        [
+          "metric",
+          "Fubini-Study"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "residue-period checker",
+      "guards": [
+        "normalized-period",
+        "restriction-chain-map"
+      ],
+      "inputs": [
+        "CommonCover",
+        "CechDeRhamData",
+        "MetricMargin"
+      ],
+      "name": "CompareResiduePeriod",
+      "output": "MetricAlgebraicComparison",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "1"
+        ],
+        [
+          "metric",
+          "Fubini-Study"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "relaxed metric candidate",
+      "guards": [
+        "identify-metrics"
+      ],
+      "inputs": [
+        "CommonCover",
+        "DistortionResidual"
+      ],
+      "name": "MetricNearMatch",
+      "output": "MetricAlgebraicComparison",
+      "residual": "metric-choice"
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "1"
+        ],
+        [
+          "metric",
+          "Fubini-Study"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "alternate residue presentation",
+      "guards": [
+        "normalized-period",
+        "restriction-chain-map"
+      ],
+      "inputs": [
+        "CommonCover",
+        "CechDeRhamData",
+        "MetricMargin"
+      ],
+      "name": "CompareResiduePeriodAlternate",
+      "output": "MetricAlgebraicComparison",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "1"
+        ],
+        [
+          "metric",
+          "Fubini-Study"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "four-input chart fixture",
+      "guards": [
+        "four-chart-compatible"
+      ],
+      "inputs": [
+        "CommonCover",
+        "CechDeRhamData",
+        "MetricMargin",
+        "FaceCertificate"
+      ],
+      "name": "FourChartComparison",
+      "output": "MetricAlgebraicComparison",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "coefficient",
+          "Z"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "negative control",
+      "guards": [],
+      "inputs": [
+        "WrongIntegralCycle"
+      ],
+      "name": "WrongCoefficientBridge",
+      "output": "FamilyCycleCompiler",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "4"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "negative control",
+      "guards": [],
+      "inputs": [
+        "WrongDegreeCycle"
+      ],
+      "name": "WrongDegreeBridge",
+      "output": "FamilyCycleCompiler",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "locality",
+          "germ"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "negative control",
+      "guards": [],
+      "inputs": [
+        "WrongLocalCycle"
+      ],
+      "name": "WrongLocalityBridge",
+      "output": "FamilyCycleCompiler",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "authority",
+          "theorem"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "negative control",
+      "guards": [],
+      "inputs": [
+        "FixedFermatCycle"
+      ],
+      "name": "WrongAuthorityBridge",
+      "output": "FamilyCycleCompiler",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "homological_degree",
+          "0"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "negative control",
+      "guards": [],
+      "inputs": [
+        "RelativeChain"
+      ],
+      "name": "WrongHomologicalBridge",
+      "output": "AbsoluteHigherChowClass",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "branch",
+          "principal-log"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "negative control",
+      "guards": [],
+      "inputs": [
+        "FixedFermatCycle"
+      ],
+      "name": "WrongBranchBridge",
+      "output": "FamilyCycleCompiler",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "metric",
+          "Euclidean"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "negative control",
+      "guards": [],
+      "inputs": [
+        "CommonCover"
+      ],
+      "name": "WrongMetricBridge",
+      "output": "MetricAlgebraicComparison",
+      "residual": ""
+    },
+    {
+      "authority": "heuristic-schema",
+      "constraints": [
+        [
+          "degree",
+          "1"
+        ]
+      ],
+      "cost": 1,
+      "evidence": "arity control",
+      "guards": [],
+      "inputs": [
+        "CommonCover",
+        "CommonCover",
+        "CommonCover",
+        "CommonCover",
+        "CommonCover",
+        "CommonCover",
+        "CommonCover",
+        "CommonCover",
+        "CommonCover"
+      ],
+      "name": "ArityNineBridge",
+      "output": "MetricAlgebraicComparison",
+      "residual": ""
+    }
+  ],
+  "facts": {
+    "6592": true,
+    "6593": true,
+    "6594": true,
+    "6595": true,
+    "6596": true,
+    "6597": true,
+    "6598": true,
+    "6599": true,
+    "6600": true,
+    "6601": true,
+    "6602": true,
+    "6603": true,
+    "6604": true,
+    "6605": true,
+    "6606": true,
+    "6607": true,
+    "6608": true,
+    "6609": true,
+    "6610": true,
+    "6611": true,
+    "6612": true,
+    "6613": true,
+    "6614": true,
+    "6615": true,
+    "6616": true,
+    "6617": true,
+    "6618": true,
+    "6619": true,
+    "6620": true,
+    "6621": true,
+    "6622": true,
+    "6623": true,
+    "6624": true,
+    "6625": true,
+    "6626": true,
+    "6627": true,
+    "6628": true,
+    "6629": true,
+    "6630": true,
+    "6631": false
+  },
+  "failures": 0,
+  "format_version": 1,
+  "historical_work_replays": 0,
+  "identifier": "Coh_poly/work6615-Theory149-search-evidence-handles-evidence/v1",
+  "modes": {
+    "egraph": {
+      "budget": 64,
+      "generated": 2,
+      "shared": 1,
+      "solutions": 2,
+      "states": 3
+    },
+    "flat": {
+      "budget": 64,
+      "generated": 3,
+      "shared": 0,
+      "solutions": 3,
+      "states": 4
+    },
+    "hybrid": {
+      "budget": 64,
+      "generated": 2,
+      "shared": 1,
+      "solutions": 2,
+      "states": 3
+    }
+  },
+  "native_checkers": {
+    "absent": {
+      "accepted": false,
+      "checker": "unregistered",
+      "reason": "checker-absent"
+    },
+    "cech": {
+      "accepted": true,
+      "checker": "cech-descent",
+      "reason": "native-check-passed"
+    },
+    "cech_bad": {
+      "accepted": false,
+      "checker": "cech-descent",
+      "reason": "native-check-failed"
+    },
+    "signed": {
+      "accepted": true,
+      "checker": "signed-total",
+      "reason": "native-check-passed"
+    },
+    "smith": {
+      "accepted": true,
+      "checker": "smith-index",
+      "reason": "native-check-passed"
+    },
+    "smith_bad": {
+      "accepted": false,
+      "checker": "smith-index",
+      "reason": "native-check-failed"
+    },
+    "unsigned": {
+      "accepted": false,
+      "checker": "signed-total",
+      "reason": "native-check-failed"
+    }
+  },
+  "passed": 6,
+  "rank_skipping_chart": {
+    "collections": [
+      "edges",
+      "higher_cells",
+      "nodes"
+    ],
+    "size": 4
+  },
+  "relaxed": {
+    "AbsoluteHigherChowClass": {
+      "partials": 1,
+      "rejections": 1,
+      "solutions": 1,
+      "states": 4
+    },
+    "FamilyCycleCompiler": {
+      "partials": 0,
+      "rejections": 5,
+      "solutions": 1,
+      "states": 3
+    },
+    "MetricAlgebraicComparison": {
+      "partials": 0,
+      "rejections": 2,
+      "solutions": 3,
+      "states": 4
+    }
+  },
+  "sieves_observed": [
+    "arity",
+    "authority",
+    "branch",
+    "coefficient",
+    "degree",
+    "guard",
+    "homological",
+    "locality",
+    "metric"
+  ],
+  "strict": {
+    "AbsoluteHigherChowClass": {
+      "partials": 1,
+      "rejections": 2,
+      "solutions": 0,
+      "states": 3
+    },
+    "FamilyCycleCompiler": {
+      "partials": 0,
+      "rejections": 5,
+      "solutions": 1,
+      "states": 3
+    },
+    "MetricAlgebraicComparison": {
+      "partials": 0,
+      "rejections": 4,
+      "solutions": 1,
+      "states": 2
+    }
+  },
+  "types": {
+    "AbsoluteHigherChowClass": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "CH2(S,1)",
+        "coefficient": "Q",
+        "degree": "2",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 1,
+      "sort": "AbsoluteHigherChowClass",
+      "source": "requested-output"
+    },
+    "AuxiliarySupport": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "moving divisor",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "AuxiliarySupport",
+      "source": "requested-output"
+    },
+    "BranchTransport": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "mu7-marked",
+        "carrier": "mu7 torsor",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "BranchTransport",
+      "source": "requested-output"
+    },
+    "CechDeRhamData": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "forms and overlaps",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "CechDeRhamData",
+      "source": "requested-output"
+    },
+    "ClosedBlochCycle": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "z2(S,1)",
+        "coefficient": "Q",
+        "degree": "2",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 1,
+      "sort": "ClosedBlochCycle",
+      "source": "requested-output"
+    },
+    "CommonCover": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "P1 analytic cover",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "Fubini-Study",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "CommonCover",
+      "source": "requested-output"
+    },
+    "DescentCertificate": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "Cech descent",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "DescentCertificate",
+      "source": "requested-output"
+    },
+    "DistortionResidual": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "metric distortion",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "Euclidean",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "DistortionResidual",
+      "source": "requested-output"
+    },
+    "FaceCertificate": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "cubical faces",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "FaceCertificate",
+      "source": "requested-output"
+    },
+    "FamilyCycleCompiler": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "mu7-marked",
+        "carrier": "relative CH3 family",
+        "coefficient": "Q",
+        "degree": "3",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "FamilyCycleCompiler",
+      "source": "requested-output"
+    },
+    "FixedFermatCycle": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "native-exact",
+        "branch": "none",
+        "carrier": "Fermat rank-six packet",
+        "coefficient": "Q",
+        "degree": "3",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "FixedFermatCycle",
+      "source": "requested-output"
+    },
+    "FlatLCIWitness": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "relative LCI",
+        "coefficient": "Q",
+        "degree": "3",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "FlatLCIWitness",
+      "source": "requested-output"
+    },
+    "MetricAlgebraicComparison": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "common analytic cover",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "Fubini-Study",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "MetricAlgebraicComparison",
+      "source": "requested-output"
+    },
+    "MetricMargin": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "annular interval",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "Fubini-Study",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "MetricMargin",
+      "source": "requested-output"
+    },
+    "ParameterBoundary": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "compactification boundary",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "ParameterBoundary",
+      "source": "requested-output"
+    },
+    "RelativeChain": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "relative divisors",
+        "coefficient": "Q",
+        "degree": "2",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 1,
+      "sort": "RelativeChain",
+      "source": "requested-output"
+    },
+    "RelativeFermatCycle": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "mu7-marked",
+        "carrier": "relative plane cycle",
+        "coefficient": "Q",
+        "degree": "3",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "RelativeFermatCycle",
+      "source": "requested-output"
+    },
+    "ResiduePeriodCell": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "Cech-deRham comparison",
+        "coefficient": "Q",
+        "degree": "1",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "Fubini-Study",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "ResiduePeriodCell",
+      "source": "requested-output"
+    },
+    "SmoothFamily": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "mu7-marked",
+        "carrier": "degree-seven family",
+        "coefficient": "Q",
+        "degree": "3",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "SmoothFamily",
+      "source": "requested-output"
+    },
+    "WrongDegreeCycle": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "cycle",
+        "coefficient": "Q",
+        "degree": "4",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "WrongDegreeCycle",
+      "source": "requested-output"
+    },
+    "WrongIntegralCycle": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "integral lattice",
+        "coefficient": "Z",
+        "degree": "3",
+        "locality": "global",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "WrongIntegralCycle",
+      "source": "requested-output"
+    },
+    "WrongLocalCycle": {
+      "fibre": {
+        "analytic_domain": "not-applicable",
+        "approximation": "exact",
+        "authority": "candidate",
+        "branch": "none",
+        "carrier": "cycle",
+        "coefficient": "Q",
+        "degree": "3",
+        "locality": "germ",
+        "marking": "unmarked",
+        "metric": "none",
+        "orientation": "unspecified",
+        "quantifier": "finite-fixture",
+        "scale": "native"
+      },
+      "homological_degree": 0,
+      "sort": "WrongLocalCycle",
+      "source": "requested-output"
+    }
+  },
+  "work": 6615
+}

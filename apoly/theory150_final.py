@@ -32,8 +32,8 @@ and a full superconnection pipeline is enclosed by rigorous complex balls up
 to a sharply isolated derivative-remainder gap.
 
 The conclusions below retain carrier, coefficient, branch, metric, authority,
-and quantifier. They do not prove the classic Hodge conjecture, integral
-Fermat Hodge saturation, a Fermat higher-Chow cap, the categorical Kähler
+and quantifier. They do not prove the classic Hodge conjecture,
+integral Fermat Hodge saturation, a Fermat higher-Chow cap, the categorical Kähler
 paper's open conjecture, or a universal weak-fan theorem.
 
 ## 1. Corrected trust boundary

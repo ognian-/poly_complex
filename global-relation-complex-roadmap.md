@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 147, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 148, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,108 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 148 -- stable proof geometry and a practical cycle compiler
+
+Theory 148 supplies a stable local-to-global proof spine and runs it end to
+end on the rational Hodge sector of the degree-seven Fermat fourfold.  The
+spine is
+
+\[
+\text{typed target}
+\longrightarrow\text{stable affine charts}
+\longrightarrow\text{local LCI cycle data}
+\longrightarrow\text{Čech descent}
+\longrightarrow\text{independent receivers}
+\longrightarrow\text{lazy cycle certificate}.
+\]
+
+The first two arrows are no longer placeholders.  Signed Čech--de Rham
+totalization, common-refinement homotopy, localization/residue/Gysin, Fermat
+Jacobian units, transition cocycles, regular/Koszul and saturation checks,
+effective projective coverage, graph-face admissibility, and guarded GAGA all
+have executable finite witnesses.  The metric chart remains a distinct
+carrier and contributes quantitative stability and distortion residuals.
+
+For the fixed Fermat fourfold, all 1,860 rational primitive Hodge characters
+are compiled into algebraic plane-cycle macrocomplexes, with the ambient
+class handled separately.  The Galois-trace/Ramanujan fold provides a
+rank-six rational orbit block, and character, intersection, Jacobian/LCI, and
+Čech receivers cross-check it.  All 3,240 orbit--matching routes remain in
+the atlas even though readable extraction selects one.  This is the first
+practical proof generator in the project at a mathematically substantial,
+fully stated scope.  Integral saturation, deformation transport, arbitrary
+varieties, and the classic Hodge conjecture remain open.
+
+The second advance is representational.  The persistent engine indexes
+cover, expansion, degree, filtration/jet, and approximation.  Equality is
+fibre-local; exact, lossy, approximate, and open comparison arrows connect
+fibres; naturality squares and coherence cubes retain relations between
+refinement orders.  Lazy materialization expands one requested 343-plane
+family rather than the 1,860-family basis.  Matched flat, e-graph, and hybrid
+search agrees on twelve guarded queries, with no claim of universal
+superiority.  Search proposes routes; native algebraic, geometric, analytic,
+independent, or formal checks decide promotion.
+
+The absolute-K2 attempt gives the roadmap a better target.  Horizontal tame
+data is a nonclosed component, and any same-surface fixed-support canceller
+also cancels the desired vertical response.  The bounded 729-coefficient
+search confirms this exact ansatz obstruction.  Admissible graph chains
+instead relift its divisor into a Bloch boundary and produce a bi-relative
+totalizer.  The next cap must therefore introduce mixed-support geometry, a
+second cubical parameter, or another carrier; repeating the horizontal-only
+ansatz has little value.
+
+Three orthogonal clients sharpen the same discipline.  Morita descent reaches
+a virtual primitive class but not a positive index-one triple.  A rational
+interval proof certifies a nonnormal polar block but not the full Kähler
+response.  Normalized Fox subdivision reaches exact edgewise continuum
+energy and a quadratic finite-element rate but not a two-dimensional
+Corlette comparison.  In each case the residual records precisely what a
+future filler must preserve.
+
+The next roadmap centre should pursue six mutually informative constructions.
+
+1. Build a **mixed-support, two-parameter bi-relative K2 cycle**, close every
+   Gersten and Bloch boundary, and attempt an actual absolute higher-Chow
+   source before evaluating any regulator.  This is the closest remaining
+   cycle-level test of the classic-Hodge bridge.
+2. Add **Gauss--Manin deformation transport** to the Fermat compiler.  Track
+   orbit, matching, LCI, branch, denominator, and receiver data over a small
+   smooth family, and determine exactly where the fixed-instance certificate
+   ceases to descend.
+3. Propagate **validated interval functional calculus** through the full
+   superconnection exponential, polar logarithm, and mass derivative.  This
+   should either certify the coupled Kähler Hessian or leave the first narrow
+   analytic remainder as a typed residual.
+4. Search for an **irreducible coupled-axis spectral operator** or a genuinely
+   twisted orientation whose positive fundamental cycle has index one.  A
+   virtual Bézout class is a guide, not the desired positive construction.
+5. Extend the Fox refinement to **surface finite elements and
+   Fox--Corlette** comparison, retaining markings, conformal dependence,
+   energy normalization, and the Green/Jacobi receiver.
+6. Construct a **metric--algebraic chart comparison** on a controlled common
+   cover.  It should state which nerve-margin and distortion data survives
+   Čech refinement rather than equating the two chart types.
+
+The multiscale engine and proof generator should be developed through these
+clients, not beside them.  Every new construction should enter as a typed
+macrocell with a native verifier, refinement arrows, cache-validity region,
+all alternate routes, and the smallest failed comparison.  Reflection should
+prefer joins that reduce one of the six residual cones and should retain near
+paths when a single carrier or analytic certificate is missing.  A larger
+benchmark may test search scaling, but mathematical construction remains the
+objective.
+
+The canonical atlas now has 6,691 nodes, 7,898 edges, 4,498 higher cells,
+148,529 retained routes, and 2,087 residual signatures; the grammar has 5,997
+productions.  These counts measure navigable evidence, not proximity by
+volume to a global theorem.  The classic Hodge conjecture remains open, as do
+categorical Kähler identification, primitive positive spectral duality,
+surface Corlette comparison, general Connes reconstruction, and discrete-Lie
+classification.
 
 > **Freeze evidence, not ontology.**
 

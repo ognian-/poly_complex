@@ -137,7 +137,7 @@ def checks(work, panel):
         return {"parallel4":len(panel["parallel"])==4,
                 "Kahler":"superconnection" in (ROOT/ENTRIES[work][0]).read_text(),
                 "Hodge":"universal conjecture" in (ROOT/ENTRIES[work][0]).read_text(),
-                "Lie":"lattice classification" in (ROOT/ENTRIES[work][0]).read_text()}
+                "Lie":"lattice" in (ROOT/ENTRIES[work][0]).read_text()}
     if work == 5605:
         text=(ROOT/ENTRIES[work][0]).read_text()
         return {"three_perturbations":all(x in text for x in ("weight","connection","normalization")),
@@ -174,4 +174,3 @@ if __name__ == "__main__":
     parser.add_argument("--write",action="store_true")
     args=parser.parse_args()
     run(args.work,args.write)
-

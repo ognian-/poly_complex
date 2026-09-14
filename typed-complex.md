@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 145; each theorem retains
+Status: **cumulative integration map through Theory 146; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,151 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 146 -- observer defects, interaction cells, and geometric coefficient relifts
+
+Theory 146 tests whether the mature typed complex can turn broad reflective
+suggestions into new mathematics without flattening their authority.  It does
+so across ten carriers and leaves the failed comparisons in place.
+
+The Hodge lane independently reconstructs the forward chain
+
+\[
+\text{resolution}\to\text{matrix factorization}\to
+\check C\text{ech--Atiyah cocycle}\to\operatorname{ch}\to
+\text{Griffiths/Jacobian character}.
+\]
+
+For the source preprint arXiv:2609.12759v1 it also finds three normalization
+gates that have to be resolved before its displayed formulas can be used as a
+native theorem: the resolution sign and direct-sum power, a Kapustin--Li
+factor, and a repeated Delsarte coordinate.  A split-quadric factorization and
+the degree-33 Shioda character target check exactly.  This is a usable forward
+cycle observer, not the missing reverse construction from an arbitrary Hodge
+class to an algebraic cycle.
+
+The old 98-component Hodge residual is solved completely at coefficient
+level.  Over \(\mathbb Z[\zeta_7]\), the two packets have response
+
+\[
+R_{ij}=3\zeta_7^{2(i+j)},\qquad 0\le i,j<7.
+\]
+
+Every component is nonzero, every row sum is zero, the constant observer
+therefore vanishes, and the matched character observer is 147.  A marked
+integral prefix gives an exact graph primitive.  Dividing by
+\(\zeta_7^2-1\) gives a translation-equivariant primitive over
+\(\mathbb Q(\zeta_7)\), with exact denominator seven.  What remains is now
+geometric rather than linear algebra: independent admissible \(K_2\) symbols,
+a graph motion in the relevant family, and a nonzero regulator or nearby
+comparison.
+
+The interaction lane replaces a loose analogy with typed local data.  An
+interaction patch records its interface, cell types, guards, semantics,
+observers, residuals, and provenance.  The elementary EML gate, copying,
+erasure, and the constant state receive principal and auxiliary ports; shared
+EML DAGs retain value and first-jet response.  Guarded feedback evaluates by
+the GoI/Schur formula
+
+\[
+a+b(1-d)^{-1}c,
+\]
+
+while singular feedback remains an explicit obstruction.  Commuting rewrite
+pairs and genuine common reducts have higher fillers; a missing join and an
+observer-only equality do not.  Symbolic index transport and \(\operatorname{Iter}_D\)
+show that the same language acts on virtual families without materializing
+their instances.  The first matched bucket benchmark is positive but makes no
+general complexity claim against e-graphs.
+
+Phantom exactification becomes relative and gauge-covariant.  A flat local
+system transports the signed contractible pair, and simultaneous gauge change
+leaves Schur execution invariant.  An unequal auxiliary pair has a visible
+rank-one remainder.  Homological contraction, semantic equality, and regular
+CW realization consequently remain three different certificates.
+
+The Kähler and spectral lanes reveal the strongest shared law.  If a linear
+star-preserving observer \(E\) is applied to a normal element \(x\), then
+
+\[
+[E(x),E(x)^*]
+=\delta_E(x^*,x)-\delta_E(x,x^*),\qquad
+\delta_E(u,v)=E(uv)-E(u)E(v).
+\]
+
+For compression by \(p\), this becomes
+
+\[
+[pxp,(pxp)^*]=px^*(1-p)xp-px(1-p)x^*p.
+\]
+
+Thus a normal source can acquire a nonnormal shadow precisely through leakage.
+This diagnoses both the projected coefficient in the categorical-Kähler
+formula and a finite spectral cutoff.  In the coupled rank-two Kähler fixture
+the source element is normal but the projected \(\Omega\) is not, so the
+source spectral-argument flow is undefined as stated.  A separately labelled
+polar-unitary repair has a stable negative mixed Hessian on a small numerical
+tube; its positive polar factor is an indispensable mass residual, and no
+global categorical claim follows.
+
+The parallel laboratories add genuine structure.  An explicit threefold
+\(A_2\) morsification supplies disjoint marked paths, a primitive symplectic
+plane, the integral \(B_3\) action and its mod-two Weyl quotient.  Chosen
+transport embeds such a pair in the rank-520 Fermat lattice, while prescribed
+Fermat--SNC addresses and unmarked descent remain open.  A noncommutative
+\(M_2\)-valued circle spectral triple has a self-adjoint Sobolev Dirac
+operator, compact resolvent, dimension one, coherent Galerkin tower, and
+scalar Lipschitz kernel.  An isospectral one-Pauli degeneration has a larger
+kernel, proving that moments alone do not reconstruct metric geometry.
+
+For varying untilts, the canonical comparison object is first a derived solid
+proarrow
+
+\[
+\mathcal C_{xy}=L_y\mathbin{\widehat\otimes}^{\mathbf L}L_x^\vee,
+\]
+
+not an assumed linear isomorphism.  Analytic automorphism orbits promote it to
+a semilinear conormal arrow, and exact \(\mathbb Q_7\) disc germs reproduce
+holonomy one and two at first-jet level.  For the dense Anosov family, a
+two-state transfer operator gives an explicit pressure-zero entropy response.
+The same deformation coordinates make graph energy rise while entropy falls.
+A relative surface two-cell adds the genus-two relator, conformal structure,
+Jacobi Green operator, and surface energy as residuals rather than pretending
+that the rose fold preserved them.
+
+These constructions refine the typed-complex unit to
+
+\[
+\boxed{(
+\text{carrier and coefficient object},
+\text{principal/auxiliary interface and incidence},
+\text{operation, proarrow, or guarded execution},
+\text{observer with multiplicativity/leakage defect},
+\text{fold shadow plus mass, seam, holonomy, or marking residual},
+\text{value, jet, Hessian, pressure, and spectral response},
+\text{domain, branch, metric, filtration, and authority guards},
+\text{all proof paths, failed joins, and open fillers}
+).}
+\]
+
+The append-only atlas contains 6,140 nodes, 7,347 edges, 4,427 higher cells,
+143,936 retained routes, and 2,063 residual signatures; the grammar contains
+5,424 productions.  Theory 146 retains all 4,288 strict and near reflective
+candidates.  Native adjudication promotes five scoped cross-track relations,
+rejects the proposed pressure--energy identity, and leaves the
+Hodge--K2--vanishing join open.  Eighty-three read-free checks and eighty-one
+warning-free Lean theorems independently guard the finite kernel.  The search
+remains a visibility mechanism; classic Hodge, global categorical Kähler,
+unmarked root descent, general Connes reconstruction, analytic untilt
+effectivity, and discrete-Lie classification remain open.
+
+The successor chart is organized around a geometric Hodge triangle, an
+observer-defect calculus, a correspondence equipment, relative surface cells,
+and a matched interaction benchmark.  These are construction requests, not
+names for equivalences already present.
 
 > **Freeze evidence, not ontology.**
 

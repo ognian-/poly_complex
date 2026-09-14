@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 145, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 146, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,80 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 146 -- from reflective visibility to construction and sharp obstruction
+
+Theory 146 completes the six-part Theory 145 frontier at the strongest scope
+the evidence permits.  The canonical atlas now has 6,140 nodes, 7,347 edges,
+4,427 higher cells, 143,936 proof or candidate routes, and 2,063 residual
+signatures; its grammar has 5,424 productions.  The new delta retains all
+4,288 multi-input candidates, 96 prospective negative controls, 83 independent
+finite checks, and every alternate or failed route.  Counts are navigation
+metadata, not mathematical authority.
+
+The principal gains are structural:
+
+1. the matrix-factorization--Chern--Jacobian chain is a precise forward
+   observer with source-normalization gates and an equally precise missing
+   reverse algebraic-cycle arrow;
+2. the 98-component Fermat response has exact marked-integral and
+   cyclotomic-equivariant coefficient primitives, moving its obstruction from
+   linear algebra to geometric \(K_2\) realization and regulator theory;
+3. interaction patches now support principal ports, guarded GoI/Schur
+   execution, EML DAG jets, higher critical-pair cells, observer changes,
+   symbolic indexed lifts, and mismatch residuals;
+4. observer nonnormality is controlled exactly by multiplicativity defect,
+   and compression defect is controlled by leakage imbalance;
+5. sheaf/gauge phantom contraction, condensed conormal proarrows, marked
+   Picard--Lefschetz transport, spectral seams, polar mass, and surface
+   relators all fit one residual-complete fold discipline without becoming one
+   untyped functor; and
+6. the Kähler, spectral, untilt, and Anosov laboratories each produced either
+   a new scoped construction or a sharp failure that changes the next target.
+
+The next roadmap centre should attack three intersections rather than merely
+enlarge the atlas.
+
+First, form a **geometric Hodge triangle**.  Start from the exact coefficient
+primitive, construct independent admissible \(K_2\) symbols and an actual
+graph family, compare its boundary to the marked vanishing plane in a chosen
+Fermat--SNC pencil, and only then test a normalized higher-Chow/regulator
+pairing.  In parallel, use the forward Chern/Jacobian observer to state the
+minimum provenance and surjectivity data a reverse cycle construction would
+need.  This is the narrowest honest route toward the classic Hodge gap.
+
+Second, develop an **observer-defect calculus**.  Treat multiplicativity
+defect, compression leakage, polar mass, Schur complement, Fourier seam, and
+metric response as typed components of one packet.  The immediate Kähler task
+is to replace or justify the source argument on nonnormal projected
+coefficients, then derive its mixed Hessian analytically before attempting
+coercivity.  The spectral task is to add reality, grading, orientability,
+regularity, and duality tests to the explicit noncommutative circle model.
+
+Third, develop a **correspondence equipment with relative cells**.  Compose
+solid untilt proarrows without assuming invertibility; promote only analytic
+orbit arrows; track path-marking groupoids; and let relative two-cells retain
+surface relators and Green operators.  This supplies a common grammar for
+condensed/perfectoid transport, vanishing paths, and discrete-Lie harmonic
+response while keeping their coefficient categories distinct.
+
+The resulting relative surface chart is a test of what a fold must retain
+when a one-skeleton presentation acquires geometric two-cell data.
+
+Two orthogonal engineering tests should accompany these intersections.  Run
+interaction search on a genuinely matched persistent-e-graph or compiler
+fixture, and extend symbolic indexed lifting to reductions whose algebraic
+decomposition changes rather than merely their schedule.  Preserve all
+proof paths, but use observer defects and residual types to focus refinement
+on the smallest mismatch cone.
+
+Success in the next campaign means constructing one of the missing arrows or
+proving a new no-go at its exact type.  It does not mean promoting the exact
+coefficient homotopy to a cycle, the polar repair to the source theorem, one
+spectral triple to Connes reconstruction, or one dense surface family to a
+classification.
 
 > **Freeze evidence, not ontology.**
 

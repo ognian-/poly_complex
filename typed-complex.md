@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 149; each theorem retains
+Status: **cumulative integration map through Theory 150; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,79 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 150 -- bi-variation, surface comparison, and integral interaction depth
+
+Theory 150 replaces three previously schematic frontier ports by explicit
+clients. The degree-seven Fermat fourfold now sits in the genuinely
+two-parameter family
+
+\[
+\sum_{i=0}^{5}x_i^7+u\,x_0^5x_1x_2+v\,x_3^5x_4x_5=0.
+\]
+
+The two Kodaira--Spencer classes are independent in the Fermat Jacobian ring.
+Their multiplication operators on the holomorphic residue piece each have
+rank five; their pure squares vanish, while their mixed product has rank four.
+Thus the point, two directional edges, and mixed response face are a literal
+object-per-relative-dimension square: the face carries information absent
+from either edge. Its algebra is $\mathbf Q[g,h]/(g^2,h^2)$, which has the
+same multiplication table as two commuting tensor-Jordan logarithms. The
+adapter is exact, but a polarized nilpotent orbit still needs a Hodge
+filtration, form, and carrier comparison. A hybrid family combines the known
+semistable Fermat pencil with a transverse nonzero Kodaira--Spencer direction;
+it has one true rank-520 nilpotent logarithm, not two.
+
+The surface common-cover client uses the double Čech object of
+$\mathbf P^1_s\times\mathbf P^1_t$ with its $\mathbf N^2$ log corner. The
+bidegree-$(1,1)$ coefficient $d\log s\wedge d\log t$ has iterated residue,
+normalized torus period, and oriented divisor intersection all equal to one.
+Its cubical square admits an integral signed chain map to the $2\times2$
+subdivision. Product Fubini--Study geometry is isometric under chart inversion,
+whereas coordinate Euclidean two-form distortion is $[R^{-4},R^4]$ and
+improves from 16 to $81/16$ when $R$ shrinks from 2 to $3/2$. The cubical
+double-Čech chart is kept distinct from the ordinary nerve of the four opens.
+
+Higher $K$-theory now has positive and negative clients on one Gersten
+interface. Sato's marked Kummer family supplies inverse-boundary two-support
+cycles and a source-proved nonzero transcendental regulator; its very-general
+indecomposable packet has rank at least eighteen. The native rational-surface
+family remains a global tame boundary. At $\lambda=\infty$ its local symbol
+exponents are $+1$ and $-1$: they obey reciprocity but fail the modulus-one
+condition individually, and constants or parameter units cannot repair them.
+An admissible relative correction and Kummer-to-Fermat receiver remain open.
+
+The Fermat Ramanujan coefficient packet has acquired its exact integral shape.
+Its $343\times216$ matrix has Smith factors
+
+\[
+1,\qquad 7^{\times80},\qquad49^{\times125},\qquad343^{\times10}.
+\]
+
+The saturation index is $7^{360}$ and the saturated metric discriminant is
+$7^{108}$. A single direction has only factors $1,7,\ldots,7$; combining 36
+rationally orthogonal blocks creates factors 49 and 343 and an additional
+cross-block index $7^{180}$. This is an exact example of incidence/fold
+creating arithmetic depth invisible in isolated components. It concerns the
+coefficient lattice inside $\mathbf Z^{343}$, not the integral Hodge lattice.
+
+Interaction syntax now has lossless dialect/version lenses, guarded partial
+composition on the linear fragment, separately typed structural copy and
+erase, and proof-tree versus shared-DAG costs. The full polar superconnection
+client runs in 160-bit complex-ball arithmetic through the graded exponential,
+polar factor, principal logarithm, nuclear mass, and three strictly negative
+response stencils. The exact Hessian sign remains open at the uniform
+third-metric and fourth-coupling derivative remainder bounds; the polar repair
+is not the paper's source flow.
+
+The append-only root now contains 171,728 records: 7,133 nodes, 8,360 edges,
+4,528 higher cells, 149,600 proof routes, and 2,107 residual signatures. Its
+6,491-production grammar retains four strict and three debt-bearing new
+routes. JSONL, SQLite, and lazy federation agree exactly with zero copied
+semantic payloads. This strengthens a controlled discovery substrate; it does
+not prove the classic Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
 

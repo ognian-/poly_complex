@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 149, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 150, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,48 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 150 -- mixed faces, relative symbols, and integral attachment depth
+
+Theory 150 produces three reusable kinds of interaction evidence. A genuine
+Fermat bi-variation has vanishing pure quadratic response and a nonzero mixed
+response. The log surface places residue, torus period, intersection, signed
+subdivision, and metric distortion on one coefficient-bearing double-Čech
+carrier. The Smith calculation proves that globally attached direction blocks
+can acquire two extra layers of prime-adic depth although they are rationally
+orthogonal and individually have only first-order torsion.
+
+These results prioritize five successor constructions:
+
+1. turn the square-zero jet/pre-cone adapter into an admissible polarized
+   nilpotent orbit, preferably using a genuine two-boundary septic degeneration
+   rather than the eight-dimensional product carrier;
+2. extract an explicit $K_2$ Čech representative from the regulator-nonzero
+   Kummer cycle, and separately build the two-corner modulus correction for
+   the native $\lambda=\infty$ obstruction;
+3. compute the integral plane cycle-class map so the exact coefficient Smith
+   quotient can be compared with the primitive integral Hodge lattice;
+4. replace the negative ball stencils' finite-difference debt by a
+   Taylor/Fréchet jet enclosing third metric and fourth coupling derivatives;
+5. search for interactions whose components appear independent over one
+   coefficient system but not another, using mixed-face and prime-adic depth.
+
+The classic Hodge benchmark has moved from finding a non-isotrivial direction
+to the harder reverse-cycle and integral cycle-map ports. A rank-two variation,
+exact response blocks, and a 7-primary coefficient saturation are inputs, not
+a proof for arbitrary Hodge classes. The categorical Kähler benchmark now has
+a rigorous full-pipeline point enclosure but lacks derivative remainders and
+still differs from the source flow. The K2 benchmark has a nonzero receiver on
+a Kummer carrier but no Fermat transfer.
+
+Reflection should exploit the 6,491 productions and 171,728 lazy records by
+preserving alternate proof presentations, dialect remainders, and guard debt.
+The highest-value surprise pattern is now concrete: a fold or attachment may
+be exact in a coarse/rational shadow while producing new mixed, metric, or
+prime-adic information at the next relative dimension. Search should propose
+where this happens; native mathematics must construct and certify it.
 
 > **Freeze evidence, not ontology.**
 

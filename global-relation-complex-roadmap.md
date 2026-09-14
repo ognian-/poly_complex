@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 143, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 144, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,49 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 144 -- response prisms and the square-zero transport web
+
+Theory 144 turns four formerly loose similarities into typed residual cells.
+The normalized branch/nearby totalizer, affine-root/nearby nilpotence adapter,
+finite moment/spectrum reconstruction, and fixed-base tropical/condensed
+completion now have explicit commuting parts and explicit remainders.  Their
+shared square-zero/dual-number spine, together with the virtual multiplicity
+fold and relative-rank incidence cube, is the current reusable transport
+kernel across poly, ETP, EML, fold, factorization, nearby/Hodge, categorical
+Kahler, Coxeter, condensed/perfectoid, spectral, and discrete-Lie charts.
+
+The append-only atlas now contains 5,626 nodes, 6,833 edges, 4,364 higher
+cells, 138,492 retained proof or candidate routes, and 2,039 residual
+signatures; its grammar has 4,928 productions.  Theory 144 contributes 20
+native or scoped cross-lineage links and retains eight open links as named
+missing morphisms.  Four operator perturbations leave sixteen pair bridges
+stable in their top twenty; the recursive grammar retains 78 exact covers
+and 66 one-facet requests, and independent adjudication promotes four native
+rules.  These counts measure searchable evidence, not mathematical truth by
+frequency.
+
+The successor frontier should construct rather than merely compare:
+
+1. a relation-level, non-plane higher-Chow carrier with a Cech/hypercover cap
+   and an actual regulator/nearby pairing;
+2. coupled higher-rank Kahler channel absorption, retaining the metric-change
+   residual when the rank-one tangent-cone argument no longer separates;
+3. a canonical coefficient functor from the affine-root model to the
+   rank-520 vanishing-cycle lattice;
+4. a Galerkin/resolvent passage from finite Newton--Schatten reconstruction to
+   the unbounded Connes chart;
+5. descent of the conormal coefficient line across varying untilts; and
+6. harmonic-metric and density stability along the projective-Anosov arc.
+
+Reflection should also pursue the stable surprises joining the affine-root
+core to the Anosov boundary chart and the operadic remainder to tropical
+completion.  They remain candidates until their requested adapters exist.
+The global higher-Chow cycle pass, arbitrary Hodge-class step, coupled
+categorical theorem, varying-untilt comparison, unbounded spectral theorem,
+and Lie classification remain open.
 
 > **Freeze evidence, not ontology.**
 

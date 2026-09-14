@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 143; each theorem retains
+Status: **cumulative integration map through Theory 144; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,77 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 144 -- square-zero response objects and relative-rank incidence
+
+Theory 144 supplies a common response calculus without identifying the
+lineages that use it.  Its central algebraic spine is the exact equivalence
+between a square-zero endomorphism and an action of the dual numbers.  In
+different typed charts this describes logarithmic deck shift, unipotent
+nearby transport, homogenized affine-root translation, and first-jet
+response.  The carrier, coefficient line, guard, and authority remain part of
+the object, so this common spine is a transport mechanism rather than an
+untyped equivalence.
+
+The Fermat--node prism gives the spine a geometric test.  An explicit septic
+SNC pencil and its semistable resolution have a sextic-threefold double locus
+whose nearby block has rank 520, integral and Tate-line realizations, and
+square-zero monodromy.  Its ambient period/Tate face is flat.  The selected
+plane route is not: a nonzero gauge-normalized second IVHS response, a
+third-order Hilbert obstruction, and a Cech cap defect prevent the individual
+cycle prism from globalizing.  The failure is retained as an incidence cell
+pointing to relation-level higher-Chow carriers, not discarded as noise.
+
+The same discipline sharpens two other charts.  The actual minimal rank-one
+categorical-Kahler complex has three exact mass-response channels; its free
+Gram form is indefinite, but its realizable phase triangle absorbs the one
+adverse Krein channel and proves strict decrease on the minimal sector,
+finite orthogonal sums, and guarded unitary descent.  Coupled higher-rank
+channels remain open.  The explicit nonprincipal Schottky representation in
+SL(3) has Weil cohomology dimensions (0,8,0), an unobstructed character germ,
+a nonconstant exact adjoint spectrum, and a uniform projective-Anosov arc.
+Lie-bracket closure proves its base is Zariski dense, while property (T)
+proves it is not a lattice; no classification claim is made.
+
+Four comparison residuals now have precise stopping objects:
+
+* branch and nearby monodromy share a normalized totalizer, while their
+  operadic EML--polynomial remainder remains typed;
+* affine-root and nearby nilpotence agree algebraically, while the specific
+  root-to-vanishing-cycle coefficient functor remains missing;
+* finite Schatten moments reconstruct the finite adjoint spectrum, while
+  unbounded spectral-triple completion remains open;
+* tropical and condensed completion commute over a fixed base, while
+  varying-untilt descent remains open.
+
+Virtual folding preserves multiplicity and algebraic response, but preserves
+metric data only under an orthogonality guard.  The relative-rank cube has
+oriented ranks (7,5,1) and satisfies the boundary-square-zero law.  Thus
+object-per-dimension has become object-per-relative-semantic-rank: ambient
+geometric dimension alone no longer determines an attachment's role.
+
+The typed-complex unit through Theory 144 is
+
+\[
+\boxed{(
+\text{carrier, base, and coefficient line},
+\text{relative rank and incidence address},
+\text{local operation or indexed family},
+\text{square-zero/response-jet structure},
+\text{fold shadow, multiplicity, and retained response},
+\text{metric, branch, filtration, and normalization guards},
+\text{residual prism or coherence cell},
+\text{proof paths, separators, and authority}
+).}
+\]
+
+The global relation complex may search across these fields, but promotion
+still requires a typed adapter and independent proof.  In particular, Theory
+144 does not assert the unrestricted Hodge conjecture, the full categorical
+Kahler conjectures, a universal untilt comparison, an unbounded Connes
+reconstruction theorem, or a classification of discrete Lie subgroups.
 
 > **Freeze evidence, not ontology.**
 

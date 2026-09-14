@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 146; each theorem retains
+Status: **cumulative integration map through Theory 147; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,121 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 147 -- residual calculi, correspondence equipment, and proof-relevant interaction
+
+Theory 147 follows the construction requests of Theory 146 and discovers that
+the common structure is not one universal residual value.  Its three residual
+calculi form a typed dispatcher:
+
+\[
+\begin{array}{c|c|c}
+\text{residual type}&\text{governing law}&\text{instances}\\ \hline
+\text{chain}&d^2=0&\text{Gersten tame, Fox, Hochschild}\\
+\text{positive}&\Gamma_{EF}=E(\Gamma_F)+\Gamma_E&
+  \text{observer leakage and conditional variance}\\
+\text{derived}&\operatorname{Cone}/\operatorname{Tor}&
+  \text{base change and self-intersection}.
+\end{array}
+\]
+
+The geometric Hodge triangle now has actual Milnor \(K_2\) edge symbols on
+seven toric divisors.  Their vertical tame symbols recover the cyclotomic
+response, but reciprocity necessarily produces a horizontal boundary.  The
+construction is therefore an exact relative class and not an absolute
+higher-Chow class.  On the Picard--Lefschetz side, a single \(A_2\) plane is
+provably too small for the \(\Phi_7\)-action.  A rank-six integral receiver,
+with an invariant unimodular symplectic form and a coupled three-\(A_2\)
+chart, realizes the required coefficient action.  The missing cells are now
+precise: an admissible horizontal cap and a geometric Fermat \(C_7\)
+monodromy map.  Neither is supplied by the coefficient calculation.
+
+For a unital completely positive observer \(E\), the defect
+
+\[
+\Gamma_E(a,b)=E(a^*b)-E(a)^*E(b)
+\]
+
+is a positive Stinespring Gram kernel.  Under composition it obeys an
+additive cocycle law.  For compression, the two directional Gram defects
+differ by the curvature of the observed output.  Nested folds therefore do
+not have to discard leakage: they can retain one positive shell at each
+observer change, exactly as conditional variances add over a tower.  This
+strengthens the earlier fold from a value-preserving quotient into a
+residual-complete observer construction.
+
+The categorical-Kähler repair is now locally analytic on the invertible polar
+domain.  A Sylvester equation splits first response into positive mass and
+unitary phase; together they reconstruct the coefficient, while phase alone
+forgets the curvature-bearing mass.  In the exact shear chart the phase
+Hessian is \(1/4\), with an explicit coercive tube.  The genuinely coupled
+fixture still has only a numerical Hessian, so the source Kähler flow and a
+uniform coupled sign remain open rather than being inferred from the shear.
+
+The spectral line reaches a real two-axis \(M_2\)-bimodule circle model.  It
+satisfies order zero, first order, and the checked reality signs; its two
+Pauli directions force a scalar Lipschitz kernel.  A Morita correction turns
+the candidate Hochschild chain into a closed orientation cycle representing
+the identity.  The integral index pairing, however, has multiplicity four.
+Thus rational orientation is real progress, while primitive integral
+Poincaré duality and general Connes reconstruction remain distinct ports.
+
+These examples organize into a genuine correspondence equipment.  Objects
+and coefficient changes are vertical, analytic or derived relations are
+horizontal proarrows, and compatible comparison maps are two-cells.
+Companions, conjoints, mates, and derived Beck--Chevalley cells distinguish a
+transverse square from an excess self-intersection by its \(\operatorname{Tor}\)
+residual.  EML gates enter as guarded analytic relation proarrows; generalized
+ETP homomorphisms enter as multi-operation proarrows; fold is horizontal
+contraction with mate and residual data retained.  This gives
+object-per-dimension a compositional role without declaring every proarrow
+invertible.
+
+The interaction benchmark compares two real implementations on the same
+scalar grammar and eight guarded queries.  A union--find e-graph and a
+proof-relevant typed reducer agree on all answers.  For eight independent
+redexes, the typed complex records 256 terms, 1,792 commuting diamonds, and
+40,320 proof paths, while congruence stores 24 e-nodes.  The appropriate
+architecture is consequently hybrid: e-classes compress alternatives and
+higher typed cells retain guards, routes, and missing joins.  Separately, the
+exact \(2\times2\) matrix-multiplication tensor admits the seven-term Strassen
+decomposition.  This is a change of algebraic decomposition, not a schedule
+permutation; IEEE stability remains a later hardware guard.
+
+The discrete-Lie lane obtains exact first and second entropy response and the
+integrated covariance \(1/8\) from a two-state transfer operator.  The same
+positive-defect datum becomes a dynamical response after propagation by a
+Green resolvent.  A genus-two adjoint Fox complex has ranks \((8,8)\) and
+cohomology \((0,16,0)\); an explicit deformation cocycle is closed,
+coclosed, and has energy two.  Folding the surface to its rose keeps the
+cocycle but loses one unit of marked energy.  Relative dimension is exactly
+the sidecar needed to state that loss.  A convergence and normalization map
+to the continuous Corlette jet is still absent.
+
+The resulting typed-complex unit is
+
+\[
+\boxed{(
+\text{carrier and relative dimension},
+\text{vertical arrow or horizontal proarrow},
+\text{typed incidence and higher mate},
+\text{chain/positive/derived residual calculus},
+\text{observer, metric, jet, and integral structure},
+\text{fold/e-class/decomposition shadow},
+\text{guards, all proof paths, authority, and missing filler}
+).}
+\]
+
+The append-only atlas now contains 6,409 nodes, 7,616 edges, 4,459 higher
+cells, 144,587 retained routes, and 2,075 residual signatures; the grammar
+contains 5,704 productions.  Its SQLite query projection is exact, but JSONL
+remains the source of truth.  Reflection promotes the cross-carrier
+square-zero schema, the three-calculus dispatcher, defect--Green response,
+and proof-relevant e-classes.  Search makes these candidates visible; native
+algebra, geometry, analysis, independent reconstruction, and scoped formal
+proof remain the only sources of authority.
 
 > **Freeze evidence, not ontology.**
 

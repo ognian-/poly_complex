@@ -101,7 +101,7 @@ def synthesis_checks(data):
         "Freeze evidence, not ontology",
     )
     stops = ("integral Fermat saturation", "non-isotrivial deformation transport",
-             "nonzero Fermat higher-Chow cap", "general algebraic--analytic comparison",
+             "nonzero\nFermat higher-Chow cap", "general algebraic--analytic comparison",
              "classic Hodge conjecture")
     return {**common_checks(6701, data), "prefix199": data["assurance"]["chain"]["count"] == 199,
             "required_synthesis": all(x in text for x in required),

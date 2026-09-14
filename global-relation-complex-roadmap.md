@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 144, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 145, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,70 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 145 -- holonomy-normal folds and construction-level benchmarks
+
+Theory 145 converts all six Theory 144 successor targets into either a scoped
+construction or a sharply smaller missing arrow.  The global atlas now has
+5,876 nodes, 7,083 edges, 4,400 higher cells, 139,119 retained proof or
+candidate routes, and 2,051 residual signatures; the grammar has 5,155
+productions.  These counts describe navigable evidence, not truth by volume.
+
+The cycle benchmark constructs a closed non-plane higher-Chow relation, then
+proves that this first carrier is exact and regulator-zero.  The failure is
+useful: the Fourier/incidence calculation localizes the next source to a
+98-component graph-response homotopy built from independent symbols.  The
+Kähler benchmark supplies a genuinely coupled rank-two open tube but leaves
+its actual Hessian and noncompact coercivity open.  The root benchmark gives
+integral braid and mod-two Weyl coefficient functors after a symplectic
+marking, with the marking groupoid retained.  The spectral benchmark reaches
+an actual unbounded circle triple and identifies the exact Feshbach seam
+needed for coherent finite reconstruction.  The untilt benchmark constructs
+the comparison torsor and finite flat descent obstruction but not analytic
+comparison arrows.  The Lie benchmark promotes the entire explicit arc to
+Zariski-dense, nonlattice, graph-harmonic projective-Anosov geometry.
+
+The most reusable theorem is group-valued spanning-tree normal form:
+
+```text
+flat edge transports on a connected graph
+  -> gauge-trivial tree
+  -> b1 chord holonomies modulo simultaneous conjugacy
+  -> associated invariant/equivariant descent test.
+```
+
+It gives one exact relative-fold language for EML winding, root braid
+markings, untilt periods, and Lie holonomy without identifying their groups or
+coefficient categories.  The parallel response sieve routes a vanishing
+first jet toward a Hessian rather than toward premature constancy.  Both
+should become high-priority grammar macros after dependent source/target
+ports are added; the current flat feature grammar retains mixed-carrier false
+positives as negative training evidence.
+
+The next roadmap centre has six coordinated construction targets:
+
+1. build the 98-component independent-\(K_2\) graph homotopy, close its
+   Gersten/Čech boundaries, and test a normalized specialization/regulator;
+2. compute the actual coupled-Kähler Hessian and seek a coercive comparison
+   with the dissipation floor before enlarging the tube;
+3. realize the marked Picard--Lefschetz pair by explicit vanishing paths and
+   test Hurwitz descent to an unmarked integral coefficient functor;
+4. move the coherent resolvent/action/seam package from the circle to a
+   genuinely noncommutative unbounded spectral model;
+5. construct analytic conormal comparison arrows on a controlled family of
+   untilts and test Čech effectivity rather than postulating it; and
+6. compare Cayley harmonic energy, boundary response, pressure, and a
+   surface-harmonic model on the dense Anosov arc.
+
+The first target is the primary global-adapter attack.  The other five are
+orthogonal benchmarks and sources of reusable relations.  Reflection should
+rank missing arrows and seek surprising multi-input routes, while native
+mathematics, independent reconstruction, and scoped formalization remain the
+only promotion path.  None of these results proves classic Hodge, global
+categorical Kähler, general Connes reconstruction, or a classification of
+discrete Lie subgroups.
 
 > **Freeze evidence, not ontology.**
 

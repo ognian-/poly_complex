@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 144; each theorem retains
+Status: **cumulative integration map through Theory 145; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,128 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 145 -- relation carriers, torsor descent, and dense harmonic response
+
+Theory 145 attacks the six stopping objects left by Theory 144 and closes
+several of them in deliberately scoped models.  The higher-Chow track now has
+an actual non-plane relation carrier on the smooth sextic threefold.  With
+
+\[
+ f=F_7|_Y/x_1^7,\qquad g=x_2/x_3,
+\]
+
+the tame boundary of \(\{f,g\}\) has four divisor terms and its
+codimension-two boundary cancels exactly.  This is a closed Gersten/Bloch
+relation in \(CH^2(Y,1)\), but it is also the boundary of the original global
+\(K_2\) symbol, so its Chow class, regulator, and nearby pairing are zero.  A
+tautological cap becomes scalar on \(\mathcal O_Y(7)^\times\), while deck
+weight prevents scalar descent.  Coordinate-supported attempts encounter a
+second no-go: Picard rank one makes closed common-factor caps regulator-zero.
+The Fermat Fourier tensor nevertheless retains a 343-entry signed incidence
+object with vanishing marginals and a nonzero 1,176-entry support response.
+Its trace shadow is zero while its 98-component graph residual is not.  The
+next cycle object is therefore an incidence-compatible family of independent
+symbols, not another single decomposable symbol.
+
+The categorical-Kähler benchmark moves beyond separated blocks.  A genuine
+rank-two \(A_2\) complex has a noncommuting off-diagonal differential and no
+common orthogonal rank-one splitting.  Sign-flip unitary covariance makes its
+mass-flow response even in the coupling, hence kills the first coupling jet.
+Analyticity, the source half-plane gap, and the strict separated dissipation
+floor then give an open compact tube of genuinely coupled complexes on which
+mass still decreases.  Finite coupling graphs inherit a multivariable tube,
+with their mixed Hessian retained.  Computing that Hessian and controlling it
+against a degenerating noncompact dissipation margin are still required for a
+global categorical statement.
+
+The formerly missing root coefficient now exists with its marking visible.
+The rank-520 integral symplectic vanishing lattice contains a marked
+hyperbolic plane whose Picard--Lefschetz transvections satisfy the braid
+relation.  Integrally their full twist acts by \(-I\), so they form a marked
+\(B_3\) representation rather than a Weyl action.  Modulo two they become
+involutions and generate \(GL_2(\mathbb F_2)\cong W(A_2)\).  Changes of the
+symplectic pair act by conjugation; the invariant unmarked receiver is the
+action groupoid of markings, not a preferred root basis.  Geometric vanishing
+paths and choice-free integral descent remain open.
+
+The norm--spectral residual closes for one genuine unbounded model.  The
+circle triple
+
+\[
+ (\mathbb C[z,z^{-1}],L^2(S^1),-i\,d/d\theta)
+\]
+
+has declared Sobolev domain, compact resolvent, spectral dimension one, and
+bounded commutators.  Its nested Fourier--Galerkin tower has exact finite
+Newton polynomials and convergent resolvent, zeta, and heat shadows.  Hard
+cutoff preserves the commutator but leaves a norm-one Feshbach seam; cyclic
+closure repairs multiplication but makes the commutator grow like \(2N\).
+The coherent tower together with inclusions, algebra action, and seam
+residual reconstructs the circle triple.  Unordered spectra alone do not, and
+general noncommutative Connes reconstruction is not inferred.
+
+Varying-untilt descent now has a finite, exact comparison mechanism.  Once
+conormal lines from distinct untilts have first been placed in a common
+coefficient category, their isomorphisms form a \(\mathbb G_m\)-torsor.  A
+four-chart flat Čech model has loop holonomy \(h\); it admits a nonzero
+parallel frame exactly when \(h=1\).  The examples with transitions
+\((2,3,5,1/30)\) and \((2,3,5,1/15)\) give exact positive and negative cases.
+Valuation linearizes the class into the unique harmonic edge channel of
+\(C_4\), and finite-free condensation with the rank-520 lattice preserves it.
+This proves the descent algebra after comparison arrows are supplied; it
+does not construct analytic arrows or effectivity over arbitrary
+Fargues--Fontaine untilts.
+
+The discrete-Lie benchmark advances most strongly.  For the whole explicit
+projective-Anosov Schottky arc, an exact degree-18 determinant of eight Lie
+words has no root on a rational enclosure of the parameter interval, as
+verified by its Sturm chain.  Hence every representation on the arc is
+Zariski dense.  Faithfulness and property (T) make every one a nonlattice.
+The inverse-pair Cayley orbit maps are equivariant and graph-harmonic for the
+entire arc, while their normalized energy is
+
+\[
+ E(s)=208+56s+8s^2,\qquad s=\log_{10}(1+t).
+\]
+
+Thus tension stays zero while energy, mixed boundary flags, the adjoint
+spectrum, and the density certificate provide distinct response channels.
+
+These constructions reveal a new common spine.  A group-valued flat
+connection on a connected finite graph can be gauge-trivialized on a
+spanning tree; a response-complete fold retains one chord holonomy per cycle,
+modulo simultaneous conjugation.  This includes EML deck winding,
+Picard--Lefschetz braid transport, conormal-line descent, and labelled
+Anosov-rose folding.  For an associated representation, invariant tensors
+descend, chosen frames generally do not, and equivariant tensors remain
+line- or bundle-valued.  A second spine is the filtered response sequence
+\((F,F',F'',\ldots)\): symmetry can force a first jet to vanish without
+making the Hessian vanish.
+
+The typed-complex unit through Theory 145 is therefore
+
+\[
+\boxed{(
+\text{carrier and coefficient category},
+\text{flat connection, torsor, and marking groupoid},
+\text{relative incidence and operation family},
+\text{fold shadow plus chord holonomies or seam residual},
+\text{value, jet, Hessian, and spectral response},
+\text{domain, branch, metric, filtration, and topology guards},
+\text{proof paths, separators, residuals, and authority}
+).}
+\]
+
+Reflection searches a forty-object local chart with four perturbed observers
+and twelve two-to-five-input schemas.  It produced three independently proved
+cross-track laws, but also exposed false covers caused by flat feature typing;
+dependent ports remain a search frontier.  Search is a candidate generator,
+never the theorem oracle.  Classic Hodge, global categorical Kähler,
+choice-free integral root descent, general Connes reconstruction, analytic
+untilt effectivity, and discrete-Lie classification remain open.
 
 > **Freeze evidence, not ontology.**
 

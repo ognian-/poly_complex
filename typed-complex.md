@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 142; each theorem retains
+Status: **cumulative integration map through Theory 143; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,114 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 143 -- lazy spectra, response-complete folds, and residual cells
+
+Theory 143 equips the global relation complex with a lazy family of typed
+operators without turning spectral rank into mathematical authority.  The
+evidence graph and semantic graph are different carriers: the former records
+provenance attachments, while the latter records mathematical relations.
+Their weighted Laplacians have weight-sensitive slow modes.  The semantic
+two-core supplies a useful search chart, but neither an eigenvector nor a
+small eigenvalue is itself a relation.  Every spectral datum is therefore
+typed by carrier, coefficient, degree, boundary condition, weight,
+connection, fold, and normalization.
+
+For an orthogonal fold projection (P) and self-adjoint operator (L), the
+new primitive is not merely the quotient (A=PLP), but the block triple
+
+\[
+  A=PLP,\qquad B=(1-P)LP,\qquad C=(1-P)L(1-P).
+\]
+
+The fold is spectrally exact exactly when (B=0).  Otherwise its observable
+response is the Schur--Feshbach family
+
+\[
+  A-z-B^*(C-z)^{-1}B,
+\]
+
+with fibre homology and holonomy retained beside it.  Equitable partitions
+and connection-equitable partitions are exact special cases; pendant-tree
+self-energy, nested elimination, chain-retract Hodge splitting, and
+mapping-cone residuals show how the same mechanism survives graph, local-
+system, and chain-complex changes of presentation.
+
+This makes the five formerly unfilled local relation cycles into honest
+residual (2)-cells.  Attaching their cellular boundaries kills the bare
+incidence (H_1), but semantic flatness is a separate equation saying that
+the attached residual vanishes.  The smooth-Fermat/nodal-monodromy cycle has
+a proved nonzero residual; four comparison cells remain open.  Thus higher
+incidence can store both a proposed coherence and the exact reason it fails.
+
+The categorical Kähler benchmark yields a decisive separator.  Entrywise
+positivity of the phase divided-difference kernel does not imply complete
+positivity: a two-phase (2\times2) Gram minor is negative, and the failure is
+local at every phase.  The surviving construction is an incidence-Hilbert
+factorization with a channel-Gram criterion and explicit Krein residual.
+The complex/superconnection cancellation remains open.  Independently, a
+finite exponential apartment has a critical minimum exactly when zero lies
+in the relative interior of its weight polytope; its Hessian kernel is the
+common annihilator and its normal fan is the boundary Core chart.  This gives
+Q6.24 a genuine apartment theorem without identifying it with the source's
+global harmonic statement.
+
+The fixed Fermat incidence computation advances from order seven through
+order twenty-one over all 686 planes and three audit primes.  Its corrections
+are controlled by the full tangent map, and a split IVHS map has an explicit
+moving right inverse.  A nodal chart supplies a relative higher-Chow graph
+boundary, local residue coefficient one, logarithmic period coefficient one,
+and a filtered tame--nearby comparison square.  The outer cap, global
+specialization, nonzero regulator, arbitrary-class passage, algebraization,
+and universal quantifier are still missing; this remains evidence toward,
+not a proof of, classic Hodge.
+
+The logarithm branch class now factors through the Tate object in four typed
+realizations: integral deck shift, étale cyclotomic class, de Rham
+(d\log), and Fontaine period.  Finite-free graph cohomology commutes with
+the tested condensed and (p)-adic base changes.  Prime, tower, untilt,
+embedding, orientation, and period normalization remain explicit choices, so
+there is no invented map from (mathbb C) to a perfectoid field and no
+varying-untilt descent theorem.
+
+On the discrete-Lie benchmark, the adjoint rose complex for the explicit
+(mathrm{SL}_3) pair has trivial twisted (H^0), a positive connection
+gap, and a nonzero Cartan/root fold leakage.  The two-sided cone and transverse
+boundary maps promote the example to a (P_1)-Anosov representation; its
+prefix partition is equitable for the boundary transfer operator.  This is
+strong boundary dynamics, not a lattice theorem or a classification of
+discrete subgroups.
+
+EML trees become constraint DAGs with unit-triangular internal Jacobian.
+Eliminating internal gates gives the same Schur response as chain-rule
+automatic differentiation, including the second jet.  Tree-to-DAG folding is
+exact on equal consumer germs and records leakage on unequal consumers;
+branch response is carried by the Tate comparison.  EML, fold, factorization,
+and spectral response are consequently one operational chart rather than
+four analogies.
+
+Reflection searched a 24-object result chart with multi-input and leakage
+coordinates.  Seven candidates produced four native theorems--Schur response
+base change, residual-cell naturality, the (A_2) root/Core theorem, and the
+prefix response fold--while three remained open.  The append-only atlas now
+contains 5,398 nodes, 6,605 edges, 4,315 higher cells, 138,036 routes, and
+2,022 residual signatures; the proof grammar has 4,706 productions.
+
+The typed-complex unit through Theory 143 is therefore
+
+\[
+\boxed{(
+\text{carrier/coefficient/degree and operator family},
+\text{weight/connection/boundary normalization},
+\text{quotient block plus leakage and internal response},
+\text{fibre homology/holonomy/branch residual},
+\text{higher relation cell and semantic curvature},
+\text{local/global/descent and quantifier guard},
+\text{proof route, search score, separator, and authority}
+).}
+\]
 
 > **Freeze evidence, not ontology.**
 

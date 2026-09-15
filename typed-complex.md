@@ -2,8 +2,8 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 158; each theorem retains
-its own declared scope and source boundary**.
+Status: **cumulative integration map through the Theory 158 completion
+supplement; each theorem retains its own declared scope and source boundary**.
 
 Source snapshots:
 
@@ -252,6 +252,129 @@ rigidity invariant.  The native Work2 composite tail, higher-Chow realization,
 global EML equational theory, arbitrary-fan derived polyvectors, and a truly
 global response sheaf remain open.  They are now connected by exact ports
 rather than solved by analogy.
+
+> **Freeze evidence, not ontology.**
+
+### Theory 158 completion supplement -- addressed incidence, integral residue, and costed realization
+
+The completion audit adds the finite clients that the campaign charter named
+but its original closure did not instantiate.  The active-normal Klyachko
+calculus now runs without changing definitions on
+
+\[
+\mathbb P^1,\quad \mathbb P^2,\quad
+\mathbb P^1\!\times\!\mathbb P^1,\quad \mathbb P^3,
+\quad\operatorname{Bl}_p\mathbb P^3.
+\]
+
+Their active-rank strata are respectively
+
+\[
+(1,2),\ (1,6,3),\ (1,4,4),\ (1,12,18,4),\ (1,9,15,6),
+\]
+
+and their global polyvector profiles are
+
+\[
+(1,3),\ (1,8,10),\ (1,6,9),\ (1,15,45,35),\ (1,12,36,31).
+\]
+
+For every enumerated weight, stacking wedge-with-active-normal maps gives an
+actual constraint cell with kernel dimension
+$\binom{n-i}{k-i}$.  This is the finite pole-cancellation realization of the
+many-ary ETP intersection.  In particular, the different strata of
+$\mathbb P^2$ and $\mathbb P^1\times\mathbb P^1$ show that ambient dimension
+does not determine attachment semantics: object-per-dimension needs the
+addressed fan incidence.
+
+Restriction of infinitesimal projective transformations and all their
+exterior wedges to a coordinate line is surjective for $n=1,2,3$.  The target
+profiles
+
+\[
+(1,3),\qquad(1,5,4),\qquad(1,7,11,5)
+\]
+
+come from
+$T_{\mathbb P^n}|_{\mathbb P^1}\cong
+\mathcal O(2)\oplus\mathcal O(1)^{n-1}$; the restriction kernels are
+$(0,0)$, $(0,3,6)$, and $(0,8,34,30)$.  Thus minimal curves are now genuine
+receivers of the toric/Lie polyvector packet rather than a verbal Kähler
+analogy.
+
+The supplement also supplies an actual integral non-toric client.  The ten
+Schubert classes of $\operatorname{Gr}(2,5)$, indexed by partitions in a
+$2\times3$ rectangle, have Hilbert profile
+
+\[
+(1,1,2,2,2,1,1)
+\]
+
+and presentation
+
+\[
+A^*(\operatorname{Gr}(2,5))
+ \cong \mathbb Z[c_1,c_2]/(h_4,h_5).
+\]
+
+Integral Pieri matrices recover the degree $5$ of the Plücker embedding;
+rectangle complementation gives a unimodular Poincaré pairing.  Multiplication
+by $\sigma_1$ satisfies hard Lefschetz over $\mathbb Q$, but the degree-zero
+and degree-one integral maps have Smith invariant $(5)$ and hence cokernel
+$\mathbb Z/5$; the remaining tested maps are unimodular.  This is a useful
+typed residual: rationalization makes Lefschetz invertible while an integral
+torsion fibre survives.  The same basis has the exact Weyl factorization
+
+\[
+x_1^{a+1}x_2^b-x_1^b x_2^{a+1}
+ =(x_1-x_2)s_{(a,b)}(x_1,x_2),
+\]
+
+and divided differences recover $s_{(a,b)}$.  The symbolic Koszul cell on
+$(h_4,h_5)$ has square zero, but it is not silently identified with the
+Work2 boundary; it is a concrete target for a future integral observer map.
+
+The addressed EML branch sheaf now has a realization layer.  For the
+three-port second-jet/reverse-cotrace fixture, recomputing every logarithm and
+caching one chart logarithm plus the addressed gate tape are semantically
+equal.  A declared CPU-like cost selects the tape (cost $64$ versus $135$),
+while a storage-hostile cost selects recomputation ($39$ versus $120$).
+Coalescing a complete lifted logarithm is cheaper but invalid because it kills
+the rank-two relative branch lattice.  Cache entries therefore carry input,
+domain, chart, overlap component, port, sheet, jet order, error-budget, and
+hardware-epoch guards; invalidation changes the realization, not the exact
+semantic section.
+
+The supplement search uses the common V3 driver and three meta layers.  It
+finds nine candidates, including a genuine later-round re-entry, recovers two
+masked targets, passes three carrier ablations, retains two rejected
+coincidences, and promotes nothing automatically.  Append-only publication
+raises the grammar to 8,880 productions and the current atlas to 8,910 nodes,
+10,272 edges, 4,680 higher cells, 153,358 proof routes, and 2,385 residual
+signatures.  All 179,605 records are available from the default zero-copy
+multiscale federation, and all 358 supplement records have explicit lazy
+handles.  The new finite core is independently reconstructed by 501 read-free
+checks and shadowed by 64 warning-free Lean theorems with 18 scope
+separators.
+
+The refined typed unit is
+
+\[
+\boxed{(
+\text{carrier and addressed incidence},
+\text{operation and constraint presentation},
+\text{observer, restriction, and response},
+\text{integral/rational and branch/cost realization},
+\text{forgotten fibre and reconstruction},
+\text{proof forest, separator, and authority}
+).}
+\]
+
+Classic Hodge still lacks an arbitrary rational-class cycle-production map;
+categorical Kähler Conjecture 5.8 still lacks the all-Hilbert
+dagger-compatible comparison; higher-rank discrete-Lie rigidity still lacks
+a lattice invariant.  The supplement gives those searches better finite
+receivers, not solutions.
 
 > **Freeze evidence, not ontology.**
 

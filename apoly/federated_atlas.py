@@ -58,6 +58,11 @@ class TypedFibre:
     orientation: str
     locality: str
     scale: str
+    receiver: str
+    stratum: str
+    level: str
+    variance: str
+    metric: str
     authority: str
     quantifier: str
     guards: tuple[str, ...]
@@ -161,10 +166,15 @@ def type_fibre(payload):
         degree=str(fibre.get("degree", payload.get("degree", payload.get("rank", "unspecified")))),
         branch=str(fibre.get("branch", "marked" if "branch" in joined else "none-recorded")),
         orientation=str(fibre.get("orientation", "retained" if "orientation" in joined else "unspecified")),
-        locality=str(payload.get("locality", "local" if any("local" in x.lower() for x in guards) else "unspecified")),
-        scale=canonical(payload.get("scale", {})),
-        authority=str(payload.get("authority", payload.get("status", "unspecified"))),
-        quantifier=str(payload.get("quantifier", "scoped-record")),
+        locality=str(fibre.get("locality", payload.get("locality", "local" if any("local" in x.lower() for x in guards) else "unspecified"))),
+        scale=str(fibre.get("scale", canonical(payload.get("scale", {})))),
+        receiver=str(fibre.get("receiver", payload.get("receiver", "unspecified"))),
+        stratum=str(fibre.get("stratum", payload.get("stratum", "unspecified"))),
+        level=str(fibre.get("level", payload.get("level", "unspecified"))),
+        variance=str(fibre.get("variance", payload.get("variance", "unspecified"))),
+        metric=str(fibre.get("metric", payload.get("metric", "unspecified"))),
+        authority=str(fibre.get("authority", payload.get("authority", payload.get("status", "unspecified")))),
+        quantifier=str(fibre.get("quantifier", payload.get("quantifier", "scoped-record"))),
         guards=guards,
     )
 
@@ -177,7 +187,8 @@ CREATE TABLE records(
  wrapper TEXT NOT NULL, payload_digest TEXT NOT NULL, source_digest TEXT NOT NULL,
  root_digest TEXT NOT NULL, name TEXT, status TEXT, lineage TEXT, rank_value INTEGER,
  carrier TEXT, coefficient TEXT, degree_value TEXT, branch TEXT, orientation TEXT,
- locality TEXT, scale TEXT, authority TEXT, quantifier TEXT, guards_json TEXT,
+ locality TEXT, scale TEXT, receiver TEXT, stratum TEXT, level TEXT,
+ variance TEXT, metric TEXT, authority TEXT, quantifier TEXT, guards_json TEXT,
  UNIQUE(collection,ordinal));
 CREATE INDEX records_collection_ordinal ON records(collection,ordinal);
 CREATE INDEX records_name ON records(name);
@@ -221,11 +232,12 @@ class FederatedAtlas:
         fibre = type_fibre(payload)
         rank_value = payload.get("rank") if isinstance(payload.get("rank"), int) else None
         self.connection.execute(
-            "INSERT INTO records VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO records VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (record_id, collection, ordinal, source, offset, length, wrapper, pdigest, source_digest,
              self.root_digest, payload.get("name"), payload.get("status"), str(payload.get("lineage", "")),
              rank_value, fibre.carrier, fibre.coefficient, fibre.degree, fibre.branch,
-             fibre.orientation, fibre.locality, fibre.scale, fibre.authority, fibre.quantifier,
+             fibre.orientation, fibre.locality, fibre.scale, fibre.receiver, fibre.stratum,
+             fibre.level, fibre.variance, fibre.metric, fibre.authority, fibre.quantifier,
              canonical(fibre.guards)))
         for i, token in enumerate(payload.get("features", [])):
             self.connection.execute("INSERT INTO features VALUES (?,?,?)", (record_id, i, str(token)))
@@ -311,7 +323,7 @@ class FederatedAtlas:
 
     def fibre(self, record_id):
         row = self.connection.execute(
-            "SELECT carrier,coefficient,degree_value,branch,orientation,locality,scale,authority,quantifier,guards_json "
+            "SELECT carrier,coefficient,degree_value,branch,orientation,locality,scale,receiver,stratum,level,variance,metric,authority,quantifier,guards_json "
             "FROM records WHERE id=?", (record_id,)).fetchone()
         if row is None:
             raise KeyError(record_id)
@@ -380,11 +392,12 @@ class FederatedAtlas:
     def record_meta(self, record_id):
         row = self.connection.execute(
             "SELECT collection,ordinal,name,status,lineage,carrier,coefficient,degree_value,branch,"
-            "orientation,locality,scale,authority,quantifier FROM records WHERE id=?", (record_id,)).fetchone()
+            "orientation,locality,scale,receiver,stratum,level,variance,metric,authority,quantifier FROM records WHERE id=?", (record_id,)).fetchone()
         if row is None:
             raise KeyError(record_id)
         keys = ("collection", "ordinal", "name", "status", "lineage", "carrier", "coefficient",
-                "degree", "branch", "orientation", "locality", "scale", "authority", "quantifier")
+                "degree", "branch", "orientation", "locality", "scale", "receiver", "stratum",
+                "level", "variance", "metric", "authority", "quantifier")
         return dict(zip(keys, row))
 
     def export_sqlite(self, path: Path):

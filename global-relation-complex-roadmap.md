@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 156, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 157, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,94 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 157 -- transport the common calculi, not just their shadows
+
+Theory 157 answers most of Theory 156's finite construction requests.  The
+categorical quotient has a canonical colax tensor structure and a strong
+relative module structure; the nearby model is an actual constructible
+circle/torus complex; the metric comparison is an exact conformal fold with
+different completions; graph changes are exact Schur reductions with
+determinant and harmonic reconstruction; four Fano fixtures now carry full
+finite Poincaré--Lefschetz--primitive--positivity packages; a Grassmannian
+supplies the first non-toric client; active-block higher cells complete the
+stable-tree Work2 tower; and a shared EML DAG carries branch, jet, cotrace,
+path-factorization, and cost data.
+
+Two reusable common calculi emerged.  First, cyclic derived coinvariants,
+circle local-system cohomology, excision, and one-variable nearby
+totalization are the same fixed-module residual cone
+$V\xrightarrow{T-I}V$; commuting pairs extend it to a Koszul complex.
+Second, graph Kron reduction and tangent-linearized EML folding are both
+block elimination with retained reconstruction.  Their receiver-specific
+data remain distinct.  Stability contributes a third operation: central
+coefficient extraction from the full tree polynomial.  Object-per-dimension
+then resolves the histories of the resulting common top class.
+
+The next campaigns should exploit these common calculi at a larger but still
+falsifiable scale:
+
+1. **Naturalize the residual cone.**  Replace the coincidence of four fixed
+   finite clients by an explicit natural transformation between cyclic group
+   homology, constructible cellular cochains, excision, and nearby Koszul
+   models on a declared subcategory.  Test morphisms, base change, mapping
+   cones, and two commuting generators.  The first failure of naturality is a
+   useful residual, not a reason to discard the shared schema.
+2. **Build a typed elimination operad.**  Give block elimination a common
+   interface carrying eliminated variables, boundary ports, reconstruction,
+   determinant line, symmetry/positivity, branches, and cotrace.  Test graph
+   Laplacians, EML constraints, linear systems, and one nonlinear
+   factorization client.  Seek composition and nested-fold laws without
+   identifying their receivers.
+3. **Make stability survive graph transport.**  Lift Kron reduction to a
+   multigraded tree polynomial that remembers source-profile imbalance.
+   Determine whether central-coefficient extraction commutes with either
+   Schur factorization and record the exact correction when it does not.
+   This is the most direct route connecting metric Hessians, Catalan and
+   associahedral data, factorization, and Work2 cells.
+4. **Seek an actual below-top geometric map.**  The active-block f-vector and
+   Fano/Schubert Hilbert vectors demonstrably differ, while their top classes
+   agree.  Construct a filtered chain-to-Chow correspondence, spectral
+   sequence, or quotient map whose top augmentation is the known fold; reject
+   rank matching without a map.  This would turn object-per-dimension from a
+   history resolution into a cohomological comparison tool.
+5. **Upgrade the integral and non-toric lane.**  Identify when the tested
+   integral presentations are actual Chow rings, compute the first torsion
+   opportunity, and extend the Weyl/divided-difference packet beyond
+   $\operatorname{Gr}(2,4)$.  The Weyl-order factor must remain visible under
+   base change and cannot be normalized away over $\mathbb Z$.
+6. **Pass from one EML DAG to a branch sheaf of DAGs.**  Treat consumer
+   occurrences as addressed ports, deck data as a local system, and
+   forward/reverse response as a functorial jet packet.  Test nested sharing,
+   higher jets, branch collision, and cost-aware coarsening.  Compare its
+   constraint Jacobian to the elimination operad and its monodromy to the
+   residual-cone transformation.
+7. **Enlarge the relative dagger sector carefully.**  Determine the maximal
+   class of unitary translation modules on which orthogonal-projection
+   coinvariants, relative half-braiding, and dagger commute.  Then test one
+   categorical or diagrammatic lift.  The explicit unitary tensor-square
+   obstruction forbids treating this sector as a global strong functor.
+8. **Use reflection as an orchestrated experiment.**  V2's two meta layers
+   produced a real delayed wave, then plateaued.  The next engine change
+   should be motivated by the open ports above: add typed naturality squares,
+   elimination interfaces, and grading-preservation predicates; rerun masked
+   and ablation controls; preserve longer proof forests; and retain zero
+   automatic promotion.
+9. **Keep the three external benchmarks adversarial.**  Classic Hodge must
+   receive a genuine arbitrary-class cycle mechanism, not another finite
+   positivity package.  Categorical Kähler must receive the missing global
+   dagger comparison diagram, not just the unitary relative sector.  The
+   discrete-Lie track must receive a higher-rank rigidity invariant, not just
+   a $\mathbb Z^2$ Koszul complex or $\mathrm{SL}_2$ Plücker minors.
+
+The high-value target is now a **relative transport calculus**: common local
+operations should compose across carriers while their determinant, branch,
+completion, grading, coefficient, and authority residuals remain
+reconstructible.  Success means that a theorem proved in one chart exposes a
+precisely typed construction or obstruction in another; it does not mean all
+charts have become one ontology.
 
 > **Freeze evidence, not ontology.**
 

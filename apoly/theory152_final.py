@@ -15,12 +15,12 @@ from theory152_common import ROOT, emit, materialize, phase_common
 SYNTHESIS = r"""
 The campaign opens the Langlands program as a typed atlas continent by
 constructing a narrow corridor whose native and sourced portions can be told
-apart.  It first repairs Wave 22's productive near-miss.  Geometric
-\(PGL_2\) has parity-separated Schubert closures, dimensions \(n\), dual
+apart.  It first repairs Wave 22's productive near-miss.  Geometric \(PGL_2\)
+has parity-separated Schubert closures, dimensions \(n\), dual
 \(SL_2\), and \(V_1^2=V_2+V_0\).  Geometric \(SL_2\) has a total rank-one
 closure order, dimensions \(2n\), dual \(PGL_2\), and
-\(W_1^2=W_2+W_1+W_0\).  The two packages cannot be spliced.  A third
-\(GL_2\) client retains its center and verifies
+\(W_1^2=W_2+W_1+W_0\).  The two packages cannot be spliced.  A third \(GL_2\)
+client retains its center and verifies
 
 \[
   IC_{(1,0)}\star IC_{(1,0)}
@@ -63,8 +63,8 @@ proof routes, and 2,122 residual signatures: 173,346 addressable records with
 no semantic payload copied into the current-root adapter.
 
 This is a scoped unramified rank-one corridor.  It does not prove geometric
-Satake, local or global Langlands, Fargues--Scholze, or the classic Hodge
-conjecture.  Native categorical reconstruction, Iwahori/ramified Hecke,
+Satake, local or global Langlands, Fargues--Scholze, or the classic Hodge conjecture.
+Native categorical reconstruction, Iwahori/ramified Hecke,
 Weil--Deligne parameters, global trace, higher-rank root data, and the
 Hodge/EML transfers remain explicit successor ports.
 """

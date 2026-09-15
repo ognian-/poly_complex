@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 152; each theorem retains
+Status: **cumulative integration map through Theory 153; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,61 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 153 -- braid, extension, collision, and default multiscale search
+
+Theory 153 populates the first genuinely rank-two interaction chart.  Its
+finite algebra fibre is the type-$A_2$ Iwahori--Hecke algebra
+
+\[
+(T_s-q)(T_s+1)=0,
+\qquad T_sT_tT_s=T_tT_sT_t,
+\]
+
+verified on all $216$ basis triples and in a two-dimensional
+Burau--Hecke receiver.  The full twist acts by $q^3$; at
+$q=1+\epsilon$, $\epsilon^2=0$, its first response is $1+3\epsilon$.
+Thus the Coxeter specialization forgets a detectable pure-braid/jet
+residual.
+
+The extension fibre is the one-arrow quiver $1\to2$.  The family
+$M_a=(k\xrightarrow{a}k)$ has a nonsplit open orbit for $a\ne0$ and the
+split object at $a=0$.  They have equal $K_0$ and additive trace but
+endomorphism dimensions one and two.  Kernel and cokernel both jump by one
+at the wall.  Underived BGP reflection is therefore valid on the surjective
+open chart and fails at the wall; the sourced derived equivalence retains the
+correction.  For the positive scalar moment equation
+$\lambda=|a|^2$, the Kähler chart excludes that wall and its inverse
+conditioning grows as $\lambda^{-1/2}$ toward it.
+
+The collision fibre retains the five partitions of three points, their
+three pairwise diagonals, $B_3$ path histories, the $S_3$ endpoint quotient,
+Ran disjoint product, and sourced fusion.  A source-pinned Iwahori
+distinguished triangle maps under alternating Frobenius trace to the Hecke
+quadratic relation.  This is an exact source-plus-native adapter; it does not
+identify the coefficient jet with categorical $\operatorname{Ext}^1$.
+
+The resulting 24-field **BraidExtensionCollisionFibre** supports a residual
+totalizer retaining pure braid, extension class, kernel/cokernel jump,
+$q$-jet response, and collision base-change debt.  Relative dimension now
+includes Coxeter length, partition rank, collision codimension, Ext degree,
+cohomological degree, Hecke degree, jet order, and coherence rank.  Fold
+groups the disjoint family, fusion fibre, extension triangle, and receiver;
+ETP hosts their mixed-arity operation family.  Folded EML remains a
+compiler-shape candidate only.
+
+Finally, `AtlasSearchQuery` gives the atlas a common zero-copy search entry
+point.  It stages strict, one-/two-axis relaxed, bounded multi-input, and
+higher-cell search over an immutable root plus a current overlay.  A matched
+ablation passed six gates, so this driver is now the default **proposal**
+interface.  It has no promotion method: native or source-pinned external
+checkers remain authoritative.
+
+This finite chart does not construct categorical braid coherence,
+nearby-cycle base change, affine Iwahori translations, a general geometric
+Satake equivalence, or the classic Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
 

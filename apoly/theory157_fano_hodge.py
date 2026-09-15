@@ -296,7 +296,7 @@ def checks(work, data):
         "perfect_pairings": all(x["pairing_ranks"] == x["hilbert"] for x in f.values()),
         "hard_Lefschetz": all(x["lefschetz_ranks"] == x["hilbert"][:x["top"] // 2 + 1] for x in f.values()),
         "primitive_dimensions": [x["dimension"] for x in f[(3, 2)]["primitive"]] == [1, 3, 6, 10, 6],
-        "primitive_positive": all(all(p["inertia"] == (p["dimension"], 0, 0)
+        "primitive_positive": all(all(tuple(p["inertia"]) == (p["dimension"], 0, 0)
                                      for p in x["primitive"]) for x in f.values()),
         "smith_digest": len(integral["sha256"]) == 64,
         "smith_four": len(integral["fixtures"]) == 4,

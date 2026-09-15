@@ -2,8 +2,8 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through the Theory 158 completion
-supplement, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 159, opened 2026-09-04
+after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,93 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 159 -- derived receivers after arithmetic incidence
+
+Theory 159 proves that factorization is not merely another labelled example.
+It supplies a compact laboratory in which address, isotropy, ordered
+refinement, topology, metric weight, homology, derived support, and arithmetic
+extension are all simultaneously visible and can be folded one at a time.
+The decisive bridge is the cyclic filtration: its canonical extension class
+connects factor substitution to \(\operatorname{Ext}^1\), squarefree
+topology, Balmer support, and Fitting multiplicity.  This is the model for how
+future atlas continents should meet--by constructed maps and measured losses,
+not by shared vocabulary.
+
+The Work2 comparison and building response give equally useful failures.  A
+real top-pair map into the \(\operatorname{Gr}(2,5)\) Koszul presentation is
+blocked from becoming a canonical degreewise comparison by the surjective
+degree-four differential and an integral \(\mathbb Z/5\) Lefschetz residue.
+The first adequate target must therefore see a derived conormal or fifth jet.
+The rank-two Weil--Deligne fixture and finite radial tree receiver share a
+response interface, but monodromy, radial state, and rank-six boundary leakage
+remain separate data.
+
+The next campaigns should pursue the following coupled frontiers.
+
+1. **Construct the derived fifth-order Work2 receiver.**  Build the conormal
+   complex of \((h_4,h_5)\), retain internal grading and integral Smith data,
+   and ask whether the top-pair chain map lifts naturally.  Compare it to a
+   genuinely folded EML fifth jet rather than infer from the current second
+   jet.  Success is an explicit commuting map; failure is an addressed
+   kernel, cokernel, or torsion class.
+
+2. **Turn the new receiver toward the two Hodge benchmarks.**  For
+   categorical Kähler Conjecture 5.8 the required object remains an
+   all-Hilbert dagger-compatible comparison.  For classic Hodge it remains an
+   arbitrary-class higher-Chow cycle pass and regulator, not another finite
+   Lefschetz calculation.  Use the \(\mathbb Z/5\) obstruction and fifth-jet
+   threshold to choose constructions, never as evidence that either
+   conjecture is settled.
+
+3. **Raise the rank-one spectral corridor.**  Replace the single radial
+   \(PGL_2\)-type client by typed apartment, Iwahori, and higher-rank building
+   fixtures.  Preserve algebra, positivity, state, spectral measure, and
+   boundary leakage separately.  Only a constructed lattice invariant and
+   transfer can advance higher-rank discrete-Lie rigidity.
+
+4. **Enlarge ramified parameters without declaring Langlands.**  Build a
+   small category of Weil--Deligne pairs and intertwiners, test the natural
+   residual cone on it, and compare unramified faces to Hecke receivers with
+   conventions explicit.  Global Langlands/Fargues--Scholze requires actual
+   parameter and automorphic categories and reciprocity, which remain absent.
+
+5. **Test cyclic flags as a decomposition-space candidate.**  Verify or
+   refute the active--inert pullback squares before adding Hall or
+   Bost--Connes structure.  Weighted Beck--Chevalley and the explicit
+   cross-\(n\) prism are inputs; cyclic middle objects may be too narrow, and
+   that failure should become an atlas separator.  In parallel, study whether
+   weighted factor Hodge response gives any analytic cancellation useful for
+   prime asymptotics.
+
+6. **Reopen folded EML DAGs operadically.**  Combine copy/cotrace, Catalan
+   bracket fibres, associahedral coherence, and the signed chart.  The target
+   is an addressed fold on shared DAGs that preserves branch and higher-jet
+   response.  This is also the natural test for the still-open
+   factorization-algebra interpretation.
+
+7. **Make signed spectral charts a regular proposal lens.**  The 10--15--6
+   chart recovered six masked targets, while the same-\(L_0\) hostile pair
+   proves why no single Laplacian may dominate.  Extend the common driver with
+   degreewise Hodge, sheaf connection, Schur--Feshbach, address, and leakage
+   lenses; compare them prospectively under masks, perturbations, causal
+   ablations, and delayed re-entry.  Keep every route and keep automatic
+   promotion at zero.
+
+8. **Grow the atlas by typed incidence rather than record count.**  The
+   9,302-production grammar and 180,431-record current root now expose all 826
+   Theory 159 additions lazily.  New work should preferentially fill the 20
+   explicit open horns or create justified partial charts between them.  A
+   search candidate is valuable when it identifies the next missing map or a
+   sharp obstruction, not merely when it raises connectivity.
+
+This continuation keeps classic Hodge, categorical Kähler Conjecture 5.8,
+higher-rank discrete-Lie rigidity, global Langlands/Fargues--Scholze, and
+prime asymptotics as ongoing adversarial benchmarks.  Their role is to expose
+missing receiver types and force the global relation complex to become more
+expressive; finite successes do not change their open status.
 
 > **Freeze evidence, not ontology.**
 

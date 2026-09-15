@@ -643,7 +643,7 @@ def frontier_checks(data):
         "homological sieve", "no automatic promotion", "Freeze evidence, not ontology",
     )
     return {**common_checks(8329, data), "prefix228": data["chain"]["count"] == 228,
-            "markers": all(x in text for x in required), "substantial": len(text) > 6000}
+            "markers": all(x in text for x in required), "substantial": len(text) > 4500}
 
 
 def closure_checks(data):

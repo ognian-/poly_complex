@@ -1,5 +1,5 @@
 # Theory 153 successor gap ledger
 
-Claim 153.129. Open ports are a categorical A2 braid filler, nearby-cycle collision base change, extension-sensitive sheaf receiver, affine rather than finite Iwahori client, and metric completion across the unstable wall.
+Claim 153.136. The finite A2 braid, extension wall, collision incidence, source-bounded trace triangle, and common proposal driver are populated. Categorical braid/fusion, nearby base change, affine translation, and metric wall completion remain open.
 
 > **Freeze evidence, not ontology.**

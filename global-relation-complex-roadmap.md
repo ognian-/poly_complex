@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 151, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 152, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,61 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 152 -- grow the Langlands continent from its exact rank-one seam
+
+Theory 152 establishes a trustworthy first seam rather than attempting the
+whole Langlands program at once.  Three integral root data are separated, the
+$GL_2$ minuscule convolution retains determinant and Tate coordinates, a
+symbolic-$q$ spherical Hecke client meets the dual-$SL_2$ character ring, and
+factorization/fold acquire collision and constant-term receivers.  The finite
+three-point Hecke operator is connected by typed algebra quotients whose
+positive, state, and spectral losses are explicit.
+
+The next campaign should widen this seam in five mutually checking directions.
+
+1. **Build a braid-sensitive A2/Iwahori client.**  Move beyond rank one with
+   explicit $A_2$ root and coroot lattices, affine Weyl alcoves, Bruhat order,
+   parahoric/Iwahori levels, quadratic Hecke relations, braid coherence, and
+   the spherical idempotent or center.  Keep simply connected, adjoint, and
+   central forms separate.  This is the cheapest test that the new root-data
+   fields scale rather than merely describe $A_1$.
+2. **Construct the sheaf--K0--function comparison as an executable loss
+   diagram.**  A small finite stratified correspondence should carry a split
+   and nonsplit extension, graded and ungraded Grothendieck groups, two
+   Frobenius conventions, and trace functions.  It should expose exactly which
+   kernels appear at each receiver before any native geometric-Satake claim is
+   contemplated.
+3. **Resolve collision base-change locally.**  Build an indexed two- and
+   three-point factorization fixture with a diagonal, disjoint locus,
+   specialization, fusion, and associator cube.  Compare its two nested fold
+   orders and retain the excess/nearby residual when Beck--Chevalley is not
+   exact.  This directly tests the higher-cell value of the new continent.
+4. **Open the ramified parameter branch.**  Add an Iwahori-to-spherical
+   receiver, then type a minimal Weil--Deligne object $(r,N)$ and its $N=0$
+   specialization.  An unramified Satake parameter can fill only that guarded
+   face; it is not yet local Langlands or an $L$-packet.
+5. **Probe the condensed/perfectoid receiver without promotion.**  Place the
+   existing completed solid convolution beside the source-bounded
+   Fargues--Scholze Hecke-stack and spectral-action objects.  Ask for one
+   explicit base-change or compactness adapter.  Failure should produce a
+   narrower coefficient/continuity residual rather than an ontology merge.
+
+Reflection should use the six strict, eight relaxed, and eight negative routes
+as a local chart.  The most valuable cross-checks are the poly/Chebyshev
+presentation versus $A_2$ character multiplication, Coxeter--Schubert braid
+cells versus factorization associators, and fold boundary residuals versus
+parabolic constant terms.  The analytic folded-EML DAG, discrete-Lie/global
+trace, and Hodge/$K_2$ routes should remain visible but debt-bearing until they
+receive actual semantic adapters.
+
+The 6,901-production grammar and 173,346-record atlas now make this a genuine
+searchable continent, but search still proposes rather than proves.  Native
+geometric Satake, local and global Langlands, the Fargues--Scholze bridge, and
+the classic Hodge benchmark remain open.  Their progress will measure the
+atlas's practical discovery power, not be inferred from connectivity scores.
 
 > **Freeze evidence, not ontology.**
 

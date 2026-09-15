@@ -102,7 +102,7 @@ def write_grammar(write=False):
 
 def additions():
  ev=receipts();nodes=[{"id":"t153-theory","name":"Theory 153 braid extension collision and common search","rank":24,"lineage":"theory153","status":"scoped-synthesis","carrier":"typed A2 interaction continent"}]
- edges=[]
+ edges=[{"id":"t153-e-parent","source":"t152-theory","target":"t153-theory","kind":"guarded-continent-extension","strength":"native-source-scoped","lossy":False,"open_frontier":False,"reflects":True,"guards":GUARDS,"evidence":ev[7351]}]
  for w in range(7215,7352):
   nodes.append({"id":f"t153-work-{w}","name":title(w),"rank":1,"lineage":f"theory153-{phase(w)}","status":"evidence-backed","carrier":title(w)})
   edges.append({"id":f"t153-e-work-{w}","source":"t153-theory","target":f"t153-work-{w}","kind":"evidence-ingestion","strength":"scoped receipt","lossy":False,"open_frontier":False,"reflects":False,"guards":GUARDS,"evidence":ev[w]})
@@ -128,12 +128,12 @@ def additions():
  cells=[{"id":f"t153-h-{name}","name":f"Theory153 {name} coherence","rank":3,"status":"proved-scoped","incidence":[f"t153-e-work-{w}" for w in range(a,b+1)]} for name,a,b in PHASES]
  cells.extend((
   {"id":"t153-h-Hecke","name":"A2 Hecke braid coherence","rank":2,"status":"native-exact","incidence":["t153-x-hecke-burau","t153-x-hecke-jet","t153-x-hecke-q1"]},
-  {"id":"t153-h-extension","name":"extension receiver triangle","rank":2,"status":"native-exact","incidence":["t153-x-ext-K0","t153-x-ext-End","t153-x-ext-wall"]},
+  {"id":"t153-h-extension-receiver","name":"extension receiver triangle","rank":2,"status":"native-exact","incidence":["t153-x-ext-K0","t153-x-ext-End","t153-x-ext-wall"]},
   {"id":"t153-h-wall","name":"BGP Kahler wall square","rank":2,"status":"native-source-scoped","incidence":["t153-x-wall-BGP","t153-x-BGP-Kahler","t153-x-Kahler-excision"]},
-  {"id":"t153-h-collision","name":"collision braid cell","rank":2,"status":"native-exact-shadow","incidence":["t153-x-partition-B3","t153-x-B3-pure"]},
+  {"id":"t153-h-collision-braid","name":"collision braid cell","rank":2,"status":"native-exact-shadow","incidence":["t153-x-partition-B3","t153-x-B3-pure"]},
   {"id":"t153-h-fusion","name":"collision fusion extension cell","rank":3,"status":"source-bounded","incidence":["t153-x-collision-fusion","t153-x-fusion-nearby","t153-x-nearby-triangle"]},
   {"id":"t153-h-trace","name":"triangle Hecke trace cell","rank":2,"status":"native-source-scoped","incidence":["t153-x-triangle-quadratic","t153-x-quad-Hecke"]},
-  {"id":"t153-h-search","name":"common driver adjudication cell","rank":3,"status":"matched-scoped","incidence":["t153-x-driver-fibre","t153-x-driver-decision","t153-x-driver-total"]},
+  {"id":"t153-h-search-adjudication","name":"common driver adjudication cell","rank":3,"status":"matched-scoped","incidence":["t153-x-driver-fibre","t153-x-driver-decision","t153-x-driver-total"]},
   {"id":"t153-h-triple","name":"braid extension collision open horn","rank":3,"status":"open-filler","incidence":["t153-x-nearby-triangle","t153-x-ext-wall","t153-x-partition-B3"]},
   {"id":"t153-h-relative","name":"relative A2 dimensions","rank":8,"status":"native-schema","incidence":["t153-x-collision-rank","t153-x-total-fibre"]},
   {"id":"t153-h-zero-copy","name":"zero-copy search persistence","rank":2,"status":"native-executable","incidence":["t153-x-driver-fibre","t153-x-driver-decision"]},
@@ -183,6 +183,11 @@ def write_atlas(write=False):
  if write:mp.write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n")
  return parent,target,new,manifest,mp
 
+def lazy_summary(path):
+ atlas=FederatedAtlas(ROOT,latest=str(path.relative_to(ROOT)))
+ try:return atlas.summary()
+ finally:atlas.connection.close()
+
 def run(work,write=False):
  if write:materialize(work,ENTRIES,SLUGS)
  if work==7352:
@@ -191,9 +196,9 @@ def run(work,write=False):
   checks={**phase_common(work,ENTRIES[work][0]),"parent6901":len(parent)==6901,"receipts137":sum(x["name"].startswith("T153RecordWork") for x in rows)==137,"results32":len(RESULTS)==32,"routes26":sum(x["name"].startswith(("T153Route","T153Negative")) for x in rows)==26,"opens7":len(OPEN)==7,"delta202":len(rows)==202,"target7103":len(rebuilt)==7103,"recursive":data["grammar"]["recursive_exact"]}
   if write:GRAMMAR_PANEL.write_text(json.dumps(data,sort_keys=True,indent=2)+"\n")
  else:
-  grammar=json.loads(GRAMMAR_PANEL.read_text())["grammar"];parent,target,new,manifest,path=write_atlas(write);lazy=FederatedAtlas(ROOT,latest=str(path.relative_to(ROOT))).summary() if write else {"counts":manifest["top_level_overlay"]["global_counts"],"indexed_records":sum(manifest["top_level_overlay"]["global_counts"].values()),"unique_ids":sum(manifest["top_level_overlay"]["global_counts"].values()),"semantic_payloads_copied":0}
+  grammar=json.loads(GRAMMAR_PANEL.read_text())["grammar"];parent,target,new,manifest,path=write_atlas(write);lazy=lazy_summary(path) if write else {"counts":manifest["top_level_overlay"]["global_counts"],"indexed_records":sum(manifest["top_level_overlay"]["global_counts"].values()),"unique_ids":sum(manifest["top_level_overlay"]["global_counts"].values()),"semantic_payloads_copied":0}
   data={"grammar":grammar,"atlas":{"parent_counts":{k:len(parent[k]) for k in new},"new_counts":{k:len(v) for k,v in new.items()},"global_counts":manifest["top_level_overlay"]["global_counts"],"digest":manifest["target_semantic_digest"],"path":str(path.relative_to(ROOT)),"prefix_exact":all(target[k][:len(parent[k])]==parent[k] for k in new),"source_digests_exact":all(digest_file(ROOT/x["path"])==x["file_sha256"] for x in manifest["deltas"].values()),"lazy":lazy,"SQLite_metadata_exact":lazy["indexed_records"]==lazy["unique_ids"]==sum(manifest["top_level_overlay"]["global_counts"].values())}}
-  checks={**phase_common(work,ENTRIES[work][0]),"grammar_link":grammar["target"]==7103,"parent_counts":data["atlas"]["parent_counts"]=={"nodes":7496,"edges":8758,"higher_cells":4554,"proof_routes":150416,"residual_signatures":2122},"new_counts":data["atlas"]["new_counts"]=={"nodes":170,"edges":191,"higher_cells":17,"proof_routes":420,"residual_signatures":7},"prefix":data["atlas"]["prefix_exact"],"digests":data["atlas"]["source_digests_exact"],"lazy":lazy["counts"]==data["atlas"]["global_counts"],"SQLite":data["atlas"]["SQLite_metadata_exact"],"zero_copy":lazy["semantic_payloads_copied"]==0}
+  checks={**phase_common(work,ENTRIES[work][0]),"grammar_link":grammar["target"]==7103,"parent_counts":data["atlas"]["parent_counts"]=={"nodes":7496,"edges":8758,"higher_cells":4554,"proof_routes":150416,"residual_signatures":2122},"new_counts":data["atlas"]["new_counts"]=={"nodes":170,"edges":192,"higher_cells":17,"proof_routes":420,"residual_signatures":7},"prefix":data["atlas"]["prefix_exact"],"digests":data["atlas"]["source_digests_exact"],"lazy":lazy["counts"]==data["atlas"]["global_counts"],"SQLite":data["atlas"]["SQLite_metadata_exact"],"zero_copy":lazy["semantic_payloads_copied"]==0}
   if write:ATLAS_PANEL.write_text(json.dumps(data,sort_keys=True,indent=2)+"\n")
  result=emit(work,SLUGS[work],data,checks,write=write)
  if result["failures"]:raise SystemExit(result)

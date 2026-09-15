@@ -141,7 +141,10 @@ def compute(write=False):
       "zero_copy":first["payloads_copied"]==0,
       "hostile_rejection":all(x["promotion"]=="forbidden-to-driver" for x in first["queries"]),
     }
-    data={"result":first,"acceptance":acceptance,"default_driver":all(acceptance.values()),
+    result_manifest={"path":RESULT_PATH.name,"digest":first["digest"],"atlas_root":first["atlas_root"],
+                     "query_digests":[x["digest"] for x in first["queries"]],
+                     "promotion":first["promotion"],"payloads_copied":first["payloads_copied"]}
+    data={"result_manifest":result_manifest,"acceptance":acceptance,"default_driver":all(acceptance.values()),
           "counts":{"queries":len(first["queries"]),"relaxed":relaxed,"rejected":rejected,
                     "higher_cells":higher,"triple_complete":len(triple_complete)},
           "anchors":{n:{"required":sorted(required_anchors[n]),"visible":sorted(visible[n])} for n in required_anchors},

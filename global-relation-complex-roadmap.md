@@ -2,7 +2,8 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 158, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through the Theory 158 completion
+supplement, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -126,6 +127,79 @@ The target is a global relation complex in which forgetting is never merely
 loss: its fibre is either reconstructible, composed by an exact sequence, or
 left as a precise open horn.  That is a stronger unification principle than
 common numerical shadows, while remaining falsifiable at every adapter.
+
+> **Freeze evidence, not ontology.**
+
+### Theory 158 completion supplement -- use the new finite receivers
+
+The completion supplement changes the next campaign in three ways.  First,
+Klyachko filtration is no longer supported only by a threefold and its
+blow-up: five smooth complete toric fixtures share the exact active-normal
+kernel calculus, and projective minimal-curve restriction is a constructed
+surjection through exterior degree three.  Second,
+$A^*(\operatorname{Gr}(2,5))$ supplies an integral, non-toric Schubert/Weyl
+and rank-two Koszul receiver with a visible $\mathbb Z/5$ Lefschetz residual.
+Third, branch-sheaf EML now separates exact semantics from machine-dependent
+realization and guarded caching.
+
+The next campaigns should exploit these additions in the following order:
+
+1. **Make the Klyachko formula functorial in dimension and fan maps.**  Prove
+   the active-normal kernel formula on a declared smooth-fan category, then
+   test a second star subdivision and blow-down.  Compose its restriction to
+   minimal rational curves and ask for the naturality square, not just the
+   dimension profile.  Singular fans remain a separate reflexive/derived
+   receiver.
+2. **Construct the Work2-to-presentation map.**  Send the $q=5$ oriented
+   active-block complex into the explicit
+   $\mathbb Z[c_1,c_2]/(h_4,h_5)$ Koszul presentation of
+   $\operatorname{Gr}(2,5)$, or exhibit the first integral kernel/cokernel
+   obstruction.  Compare the old first-response homology with the relation
+   syzygy before asking for a higher-Chow class.  Do not infer this map from
+   their common rank-two language.
+3. **Transport the integral Lefschetz residual.**  Determine whether the
+   observed $\mathbb Z/5$ cokernel is functorial under a family, restriction,
+   or correspondence.  Keep the rational isomorphism and integral Smith
+   fibre simultaneously.  This is a sharper Hodge-facing test than another
+   rational Betti-number match.
+4. **Extend branch-cost extraction to a singular and larger DAG.**  Use a
+   three-chart discriminant cover with several shared consumers.  Search over
+   recomputation, addressed tapes, precision, and local validity regions,
+   while certifying value, second jet, and reverse cotrace.  Add approximate
+   implementations only with composable error residuals.
+5. **Use minimal curves as the Kähler benchmark interface.**  Feed the exact
+   restriction packets into relative-Barlet confinement and presentation
+   folds.  Progress on categorical Conjecture 5.8 still requires a
+   family-level all-Hilbert dagger comparison; homogeneous curve surjectivity
+   alone is only a finite receiver.
+6. **Keep classic Hodge and discrete-Lie adversarial.**  The Schubert basis
+   gives ten honest algebraic cycles but no arbitrary-class cycle-production
+   pass.  Weyl characters and projective Lie restriction give integral local
+   coefficients but no higher-rank lattice cohomology or rigidity transfer.
+7. **Exploit, but do not trust, delayed reflection.**  The supplement's
+   three-layer search produced a new candidate only after atlas re-entry.
+   Preserve this recursive mechanism, the two masked targets, carrier
+   ablations, all proof routes, and rejected name/rank coincidences.  Direct
+   more search toward integral torsion transport, curve naturality, and an
+   actual Work2--Koszul filler; only external proofs may change authority.
+8. **Keep the zero-copy federation as the default substrate.**  Every new
+   proof route, residual, and failed cast should enter the append-only root
+   and acquire a lazy handle.  Cost models and caches are realization data;
+   they must never replace the source-pinned semantic object.
+
+The highest-value immediate experiment is now a three-way square: a
+Work2 presentation observer into the $\operatorname{Gr}(2,5)$ Koszul complex,
+its restriction or comparison along a minimal-curve receiver, and the
+integral-to-rational Lefschetz map.  A commuting square would connect Work2,
+factorization, object-per-dimension, toric restriction, and the Hodge
+benchmark through actual arrows.  A noncommuting square with an explicit
+$\mathbb Z/5$ or response class would be nearly as valuable because it would
+name the missing derived receiver.
+
+The prior residual-bicategory, composable fan-modification, and singular
+branch-descent frontiers remain active.  The supplement does not replace
+them; it gives them better test objects and a stronger current-root search
+substrate.
 
 > **Freeze evidence, not ontology.**
 

@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 152, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 153, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,40 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 153 -- categorical wall transport after default search
+
+Theory 153 closes the finite $A_2$/Iwahori client requested by Theory 152 and
+turns multiscale interaction search into the default proposal interface.  Its
+most useful mathematical discovery is not an unguarded identification: the
+coefficient jet, categorical extension, and collision wall are three
+different axes.  They meet through a source-pinned triangle-to-trace adapter,
+while the positive Kähler/BGP chart and the rank-drop residual cover
+complementary open and boundary strata.
+
+The next campaign should attack this chart vertically rather than merely add
+more finite analogies:
+
+1. construct an explicit categorical $A_2$ braid client, preferably through
+   Bott--Samelson/Rouquier or a small stratified-sheaf model, and compare its
+   cone triangles with the current Hecke shadow;
+2. calculate nearby/vanishing-cycle base change on one explicit collision
+   family and retain an extension-sensitive sheaf receiver above $K_0$;
+3. add affine translations, Bernstein/center data, and the spherical
+   idempotent to the Iwahori fibre, keeping local-Langlands parameter debt;
+4. seek a stratified or completed metric whose boundary object records the
+   $\lambda^{-1/2}$ distortion instead of demanding a smooth extension;
+5. let the default driver choose scale and query combinations adaptively,
+   but benchmark every proposed promotion against native checkers and retain
+   all negative residuals.
+
+The prospective higher cell has braid homotopy, extension triangle, and
+collision base change as faces.  Constructing its categorical filler would
+turn the strongest current source-bounded route into a reusable theorem
+schema and could feed the Langlands, Kähler, nearby-cycle, and Hodge
+benchmarks simultaneously.
 
 > **Freeze evidence, not ontology.**
 

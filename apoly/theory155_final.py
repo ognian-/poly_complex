@@ -68,7 +68,7 @@ inert sheet, so the pair can/variation diagrams from Theory 154 occur on all
 three walls.  Their specializations commute on overlaps, and the two
 adjacent variation vectors span the rank-two triple vanishing plane.
 
-The adjacent canonical and variation maps produce
+The adjacent canonical and variation maps produce the negative matrix
 
 \[
 B=\begin{pmatrix}-2&1\\1&-2\end{pmatrix},
@@ -332,7 +332,7 @@ def synthesis_checks(data):
         "sixteen products", "\\operatorname{Proj}(A_K)", "Schur form", "pair of pants",
         "weight twelve", "48-field", "exactly one absent face", "176,165-record",
         "7,530 productions", "266 read-free", "160 warning-free", "40 explicit scope stops",
-        "classic Hodge", "Conjecture 5.8", "higher-rank rigidity",
+        "Classic Hodge", "Conjecture 5.8", "higher-rank rigidity",
         "Freeze evidence, not ontology",
     )
     return {

@@ -180,10 +180,11 @@ class SearchRecordV2:
 
 class AdaptiveAtlasSearchDriver:
     def __init__(self, root: Path, manifest: str, overlay: Iterable[dict] = (),
-                 adapters: Iterable[AdapterWitness | dict] = (), commuting_squares=()):
+                 adapters: Iterable[AdapterWitness | dict] = (), commuting_squares=(),
+                 atlas=None):
         self.root = Path(root)
         self.manifest = manifest
-        self.atlas = FederatedAtlas(self.root, latest=manifest)
+        self.atlas = atlas if atlas is not None else FederatedAtlas(self.root, latest=manifest)
         self.registry = AdapterRegistry(adapters, commuting_squares)
         self.overlay = {row["id"]: self._overlay_record(row) for row in overlay}
         self._record_cache = {}

@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 157, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 158, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,121 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 158 -- compose residuals, then construct the missing receivers
+
+Theory 158 turns two of Theory 157's common calculi into natural or
+obstruction-sensitive structures.  The residual cone is now a functor on the
+category of endomorphisms and intertwiners; its rank-two extension records
+commutator curvature rather than silently violating $d^2=0$.  Schur
+elimination composes with reconstruction, determinant, and energy, but a
+sharp two-profile fixture proves that its ordinary Kron shadow forgets the
+central stability coefficient.  The useful common object is therefore a
+typed elimination packet, not the reduced matrix alone.
+
+Three new geometric laboratories make that distinction productive.  The
+canonical-nefness source contributes a four-part transport architecture:
+flat operator, proper charged-family confinement, retained transverse
+response, and a closing dimension cycle.  Klyachko filtrations make
+polyvector weights into a many-ary ETP intersection and show that a toric
+star subdivision changes both support and coefficient fibres.  The complete
+active-block Work2 tower maps degreewise onto the tested Chow profiles, but a
+literal kernel witness prevents descent through bare Chow; the minimal
+observer-response relift is an honest chain complex and locates the missing
+relations and syzygies.
+
+Branch-sheaf EML supplies the analytic counterpart.  A shared three-port DAG
+has a $\mathbb Z^3$ branch torsor, diagonal monodromy, rank-two relative
+history, and gluing through second jets.  Successive scalar and exponential
+projections give a split addressed kernel extension whose splitting becomes
+noncanonical after port forgetting.  This makes branch history a literal
+residual-composition client and gives ETP a restriction-equalizer operation
+beyond subspace intersections.
+
+The roadmap should now prioritize constructions that use these exact
+failures, in the following coupled order:
+
+1. **Build the typed residual bicategory on actual clients.**  Objects should
+   be observers with declared receivers; horizontal arrows should be carrier
+   maps, vertical arrows forgetting/reconstruction maps, and two-cells the
+   naturality squares.  Compose the kernel, boundary-response, support--fibre,
+   determinant, and transverse packets only when coefficient and variance
+   types match.  Test associativity on a three-stage finite linear example,
+   then record the first coherence obstruction.  Do not manufacture a direct
+   sum of unlike residuals.
+2. **Lift elimination to filtered and graded fibres.**  Generalize the sharp
+   $16\ne17$ counterexample into a criterion for when central-coefficient
+   extraction commutes with Schur reduction.  Treat active-ray Klyachko
+   filtration and source-imbalance grading as coefficient bundles over the
+   reduced operator.  Compare determinant-line, character, and response
+   reconstructions; block-pivot and nonsymmetric cases must remain separate.
+3. **Continue Work2--Chow from first response to relation syzygies.**  Replace
+   the abstract positive homology of $J(C,\phi)$ by a presentation complex for
+   the finite Chow quotient.  Construct a second-response or mapping-cone
+   comparison and ask whether its first nonzero class has a higher-Chow or
+   regulator representative.  The q=5 four-term witness is the smallest
+   exact test.  Only after that should the q=7 middle packet or native Work2
+   composite seams be refined.
+4. **Make toric modifications functorial.**  Test the weightwise Klyachko
+   inclusion and its $(0,3,9,4)$ cokernel on a second star subdivision and a
+   blow-down composition.  Determine whether deleted-support and
+   filtration-shift packets obey an octahedral or additivity law.  Extend
+   vector brackets to higher Schouten operations and compare with HKR only
+   after the derived receiver is constructed.
+5. **Enlarge branch descent without hiding singularities.**  Replace the
+   two-slit cover by a small branched algebraic/analytic cover with genuine
+   discriminant strata.  Carry value, port torsor, domains, two-jets, and
+   cotrace through Čech descent.  Compare its kernel sequence with the natural
+   cone only on the fixed deck module, and use failures to seed the EML
+   equational frontier rather than claiming completeness.
+6. **Transfer the Kähler proof architecture, not its theorem statement.**
+   Search each benchmark for the four required roles: a flat or functorial
+   operator, a proper moduli object, a retained transverse response, and a
+   closing inequality or exactness cycle.  For categorical Kähler Conjecture
+   5.8 the decisive missing object remains a proper/global all-Hilbert linking
+   completion with dagger comparison.  Finite presentation shadows or the
+   geometric source theorem cannot substitute for it.
+7. **Use the toric parabolic response as a discrete-Lie local coefficient.**
+   The exact sequence $0\to12\to15\to3\to0$ is a useful rank-three parabolic
+   model.  The next test must place it on an actual higher-rank lattice or
+   building quotient and compute a cohomological, spectral, or boundary
+   rigidity response.  A larger finite Lie-algebra example alone is not
+   progress on rigidity.
+8. **Give classic Hodge a genuine cycle-production experiment.**  The toric
+   algebraic sector and Work2 relation complex now supply source and target
+   models.  The next meaningful bridge is a chain-level higher-Chow or
+   regulator map whose boundary and period images commute.  Finite hard
+   Lefschetz and Hodge--Riemann checks remain controls, not evidence for an
+   arbitrary-class cycle pass.
+9. **Make reflection test the new diagrams, not merely add vocabulary.**  The
+   three-layer run reached a clean plateau but independently recovered two
+   real finite statements.  Add productions only for constructed residual
+   squares, second-response maps, and functorial fan modifications.  Keep
+   masked response/toric/branch holdouts, causal ablations, complete proof
+   forests, deterministic caps, and zero automatic promotion.  A homological
+   sieve becomes worthwhile when it ranks explicit chain candidates; it
+   must not turn matching Betti vectors into morphisms.
+10. **Keep all three benchmarks as adversarial regression tests.**  Classic
+    Hodge requires an arbitrary cycle construction; categorical Kähler
+    requires all-Hilbert dagger comparison; discrete-Lie requires a genuine
+    higher-rank lattice invariant.  Improvement means filling one of these
+    typed ports or proving a sharper no-go result, not increasing a score.
+
+The immediate high-value successor should combine three small but interacting
+constructions: a three-stage residual-composition coherence test, the q=5
+presentation-syzygy lift, and a composable pair of toric fan modifications.
+Each has a finite external checker, each can expose a new exact sequence, and
+together they test whether the observer-response calculus really transports
+between algebraic, combinatorial, and geometric carriers.  A singular
+three-chart EML cover and one higher-rank lattice coefficient can run as
+orthogonal probes once their input objects are explicit.
+
+The target is a global relation complex in which forgetting is never merely
+loss: its fibre is either reconstructible, composed by an exact sequence, or
+left as a precise open horn.  That is a stronger unification principle than
+common numerical shadows, while remaining falsifiable at every adapter.
 
 > **Freeze evidence, not ontology.**
 

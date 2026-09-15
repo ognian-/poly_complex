@@ -189,9 +189,10 @@ def compute():
                 (((2, 1), (-1, 0), (0, -1)), (1, 0))]
     for matrix in matrices:
         for weights, theta in fixtures:
-            covariance.append(cone_witness(weights, theta) is not None ==
-                (cone_witness(tuple(transform(matrix, x) for x in weights),
-                              transform(matrix, theta)) is not None))
+            before = cone_witness(weights, theta) is not None
+            after = cone_witness(tuple(transform(matrix, x) for x in weights),
+                                 transform(matrix, theta)) is not None
+            covariance.append(before == after)
     global_weights = ((1, 0), (-1, 0), (0, 1))
     point_active = ((-1, 0),)
     theta = (1, 0)

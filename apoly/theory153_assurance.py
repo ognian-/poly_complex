@@ -13,7 +13,7 @@ ROWS=[
  ("hostile-assurance","Theory 153 hostile assurance","Twenty-eight governance, interaction, and driver controls reject homonym collapse, extension erasure, wall-crossing by underived reflection, score promotion, and other unsound casts."),
  ("prefix-receipt-assurance","Theory 153 prefix receipt assurance","Every prior Theory 153 Work has exactly one sequential Work commit and a digest-valid zero-failure evidence record; no historical Work is replayed."),
  ("source-authority-audit","Theory 153 source and authority audit","Four primary source trees and all native phase panels are content-pinned. Finite proof, formal shadow, source theorem, heuristic proposal, and open categorical filler remain distinct."),
- ("successor-gap-ledger","Theory 153 successor gap ledger","The finite A2 braid, extension wall, collision incidence, source-bounded trace triangle, and common proposal driver are populated. Categorical braid/fusion, nearby base change, affine translation, and metric wall completion remain open."),
+ ("assurance-successor-gap-ledger","Theory 153 assurance successor gap ledger","The finite A2 braid, extension wall, collision incidence, source-bounded trace triangle, and common proposal driver are populated. Categorical braid/fusion, nearby base change, affine translation, and metric wall completion remain open."),
  ("assurance-theorem","Theory 153 pre-integration assurance theorem","One hundred eleven read-free checks, seventy-nine warning-free Lean theorems, twenty-eight hostile controls, source pins, sequential receipts, driver determinism, and scoped gaps agree through Work 7350."),
 ]
 ENTRIES={7345+i:(f"theory153-{s}.md",t,b) for i,(s,t,b) in enumerate(ROWS)};SLUGS={7345+i:f"Theory153-{s}" for i,(s,_,_) in enumerate(ROWS)}

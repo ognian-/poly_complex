@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 151; each theorem retains
+Status: **cumulative integration map through Theory 152; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,89 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 152 -- a typed Langlands continent and its rank-one corridor
+
+Theory 152 absorbs the first Langlands material as a continent of typed
+receivers, not as a new name for an old Hecke or spectral object.  The central
+record is a 22-field **LanglandsFibre**: root datum and isogeny; geometric and
+dual groups; local, global, or geometric scope; field and residue cardinality;
+level; coweight, component, and dominance; semantic layer; coefficients;
+cohomological shift and Tate twist; Frobenius convention; parameter and
+ramification type; normalization; receiver; authority; and guard debt.
+
+The Wave 22 fixture revealed why these fields are load-bearing.  Three
+rank-one clients must be kept parallel:
+
+* for geometric $PGL_2$, coweights are $n\omega^\vee$, the coroot step is two,
+  components have parity $n\bmod2$, closures preserve parity, dimensions are
+  $n$, and the dual $SL_2$ law is $V_1^2=V_2+V_0$;
+* for geometric $SL_2$, coweights are $n\alpha^\vee$, the closure order is
+  total, dimensions are $2n$, and the first dual $PGL_2$ representation is
+  three-dimensional with $W_1^2=W_2+W_1+W_0$;
+* for $GL_2$, the central coordinate is retained.  The pinned minuscule
+  calculation is
+
+  \[
+    IC_{(1,0)}\star IC_{(1,0)}
+      =IC_{(2,0)}\oplus IC_{(1,1)}(-1).
+  \]
+
+The determinant point $(1,1)$ is not the tensor unit, and its $(-1)$ Tate
+twist is not decoration.  The category descends through graded $K_0$,
+ungraded $K_0$, central quotient, Frobenius trace, and spectrum by explicit
+receiver maps.  Forgetting twist and killing the center commute, but have
+different kernels; split and nonsplit extensions can have the same $K_0$ and
+trace.  Thus decategorification remains searchable without being reversible.
+
+On the function side, set $q=s^2$, $T_0=1$, and $T_1=X$.  The exact client
+reconstructs
+
+\[
+ XT_n=T_{n+1}+qT_{n-1},\qquad
+ \Psi_n=T_n-T_{n-2},\qquad C_n=s^{-n}T_n,
+\]
+
+and the rank-one Satake transform
+
+\[
+ C_n\longmapsto z^n+z^{n-2}+\cdots+z^{-n}.
+\]
+
+The character basis obeys $C_1C_n=C_{n+1}+C_{n-1}$.  The normalized radial
+basis instead carries the root residual $(q+1)/q$; this boundary coefficient
+drives the exact Dyck/Kesten moment fold.  The native three-point operator
+$O=J-I$ is now connected honestly.  At $q=1$ it is a non-p-adic degenerate
+positive shadow.  At $q=2$ there is an exact algebra quotient, but a radial
+basis vector acquires a negative diagonal and neither the vacuum functional
+nor the continuous Kesten spectral measure descends.  Algebra, positive
+basis, state, and spectrum are therefore four different receiver levels.
+
+Factorization and fold also gain genuine new roles.  The content-pinned
+Beilinson--Drinfeld source supplies disjoint external product and
+collision/fusion coherence.  Convolution is a pull--tensor--proper-push fold
+over intermediate modifications; the **constant-term fold** totalizes
+coweight-graded compact-support fibres.  A nested fold may first factorize
+disjoint points, fuse on a diagonal, totalize weight fibres, and then pass to
+$K_0$ or trace, provided its base-change cells and boundary residuals remain
+attached.  This yields seven independent object-per-relative-dimension ranks:
+component, Schubert, perverse, Tate, highest-weight, Hecke-radius, and moment
+degree.
+
+The exact poly/character/Hecke intersection and the source-bounded
+factorization receiver give six strict routes.  Eight relaxed candidates
+connect Coxeter--Schubert, ETP, folded EML DAGs, condensed/solid coefficients,
+Fargues--Scholze, discrete-Lie trace, Hodge/$K_2$, and ramified Hecke; eight
+catalytic negatives retain the cheapest falsifiers.  The global root now has
+173,346 lazy records: 7,496 nodes, 8,758 edges, 4,554 higher cells, 150,416
+proof routes, and 2,122 residual signatures.  Its grammar has 6,901
+productions.
+
+This scoped corridor does not prove geometric Satake, a local or global
+Langlands correspondence, Fargues--Scholze, or the classic Hodge conjecture.
+Those source theorems and open bridges retain their own authority.
 
 > **Freeze evidence, not ontology.**
 

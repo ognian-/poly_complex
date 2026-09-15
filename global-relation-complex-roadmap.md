@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 159, opened 2026-09-04
+Status: **long-range project roadmap through Theory 160, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,75 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 160 -- receiver-preserving unification after graded incidence
+
+Theory 160 confirms a productive shape for the global relation complex.  A
+lineage becomes broadly reusable when it exposes a compositional carrier, a
+loss-aware fold, and more than one independent receiver.  Positive-monoid
+factorization now has simplicial incidence, Dirichlet duality, exterior and
+divisor-topological shadows, cyclic subgroup flags, determinant orientation,
+and exponent relifts.  These do not form one unidentified object; they form a
+small higher chart whose comparison cells say exactly where agreement occurs.
+
+The next campaigns should pursue seven coupled frontiers.
+
+1. **Make decomposition-space structure operational.**  Extend the strict
+   positive-monoid nerve from its divisor coalgebra to a genuinely typed
+   incidence/convolution category.  Determine which divided-power basis gives
+   the correct multiplication, verify every active--inert and local-finiteness
+   condition used, and treat a failed Hall compatibility as a useful residual.
+   Test whether cyclic subgroup flags define their own decomposition object or
+   only a functorial section of the factor-word carrier.
+
+2. **Relift cyclic and completed coefficients.**  The finite complex
+   semisimple receiver is exact, while the derived 2-adic and complex Banach
+   completions have no comparison functor.  Construct the smallest honest
+   bornological/solid or base-change square that can compare them, or prove a
+   sharper obstruction.  Do not transfer Puschnigg's theorem across a
+   coefficient wall by analogy.
+
+3. **Raise the building and Weil--Deligne port.**  Replace the single spherical
+   A2 fixture by an affine truncation or a second rank, preserving apartments,
+   parabolic types, Hecke action, boundary leakage, and monodromy filtration.
+   Ask whether the common q-parameter extends to a natural transformation.
+   Only constructed parameter and automorphic categories could turn this port
+   toward Langlands or higher-rank discrete-Lie rigidity.
+
+4. **Generalize pointwise stability before repairing any theorem.**  Extend the
+   diagonal Gm proof to a small torus and a nontrivial odd module, with the point
+   support and fixed character explicit.  Compare orbit-map limits, invariant
+   monomials, super-Hilbert packets, and exit strata.  The same-topology
+   projective-superline family should remain the hostile control.
+
+5. **Finish the Lawvere--Anick bridge.**  Build a finite multi-object or bounded
+   polynomial fragment with an explicit enveloping ringoid and a verified
+   rewriting system.  Measure how nullaries, copying, EML folding, and
+   trace/cotrace change its bar and Anick complexes.  The unary T2 collapse is a
+   calibration point, not evidence for the whole theory.
+
+6. **Use the joint spectral chart prospectively.**  Mask new comparison cells
+   before computing the observers; route with signed Hodge, arithmetic weight,
+   nonbacktracking, Schur response, leakage, address, parity, and sheaf rank;
+   then adjudicate every proposal externally.  Relax one or two axes to seek
+   surprises, but retain all false positives and keep automatic promotion at
+   zero.
+
+7. **Return the four scalar Möbius routes to richer carriers.**  Their
+   tetrahedral scalar coherence is proved.  The valuable question is which
+   pairwise comparisons lift to chain, determinant-line, cyclic, or
+   representation-valued receivers and what obstruction prevents the others.
+   This is the prototype for reflection discovering a common shadow without
+   erasing the distinctions that make the next theorem possible.
+
+The 9,830-production grammar and 181,427-record current root make these ports
+available to multi-input search.  Growth should be judged by new proved
+incidence and sharper obstructions, not raw record count.  Classic Hodge,
+categorical Kähler Conjecture 5.8, higher-rank discrete-Lie rigidity, global
+Langlands/Fargues--Scholze, and prime asymptotics remain adversarial benchmarks
+at their explicit missing maps.
 
 > **Freeze evidence, not ontology.**
 

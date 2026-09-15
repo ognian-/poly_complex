@@ -109,7 +109,7 @@ def document_state(last):
         state["synthesis"]=has("theory160-completion-synthesis.md",(
             "Claim 160.178","strict Segal/decomposition-space object","middle coefficient mismatch",
             "determinant line","complex Banach receiver","seven masked faces","28 apartments",
-            "ordinary specialization","6,143","103 warning-free Lean theorems",
+            "ordinary p=q=0","6,143","103 warning-free Lean theorems",
             "181,427 unique records","five global benchmarks remain open"))
     if last>=8678:
         state["theory"]=has("theory-160.md",(

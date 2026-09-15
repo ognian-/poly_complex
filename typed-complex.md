@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 156; each theorem retains
+Status: **cumulative integration map through Theory 157; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,232 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 157 -- guarded transport, literal common calculi, and lossless folds
+
+Theory 157 takes the transport questions left by Theory 156 through eight
+different finite laboratories and then lets a bounded two-layer reflective
+loop propose their intersections.  The result is a sharper form of the typed
+complex.  A typed relation is no longer only a map with a guard: it is a
+packet
+
+\[
+ (\text{carrier},\text{ports},\text{operation},\text{receiver},
+   \text{reconstruction},\text{residual},\text{authority})
+\]
+
+whose different projections may agree without identifying the packet.  This
+distinction is what lets previously separate lineages share literal
+calculus while retaining different semantics.
+
+The categorical wall now has a maximal elementary positive result.  For
+$D_\infty\twoheadrightarrow C_2$ with translation kernel $K\cong\mathbb Z$,
+translation coinvariants
+
+\[
+ F(M)=k[C_2]\otimes_{k[D_\infty]}M
+\]
+
+carry a canonical colax symmetric comparison
+$F(M\otimes N)\to F(M)\otimes F(N)$.  On the two-dimensional swap module
+its source has dimension two, its target dimension one, and the tensorator
+kernel has dimension one, so it is not strong.  Nevertheless, if one factor
+is inflated from $C_2$, the projection formula is an isomorphism.  Thus $F$
+is a strong $\operatorname{Rep}(C_2)$-module functor and transports the target
+flip as an honest **relative** half-braiding.  A failed invariant-line
+sequence records non-left-exactness; the cyclic two-term resolution records
+its derived correction; tensor-square homology still rules out derived
+strongness; and the ordinary pairing does not descend.  On finite-dimensional
+unitary translation representations, orthogonal projection does canonically
+identify coinvariants with invariants and repairs a small dagger-compatible
+relative sector.  A unitary $D_\infty$ counterexample still prevents global
+monoidality.
+
+The nearby lane is now constructible rather than only a matrix packet.  A
+three-chart circle cover with transition word $(C,C,C)$ gauges to
+$(I,I,Z)$, making its cellular differential the holonomy residual $Z-I$.
+The permutation and dual-number response systems have cohomology dimensions
+$(3,3)$ and $(2,2)$; their associated graded response has $(4,4)$, and the
+first response differential cuts it back to $(2,2)$.  Cutting the closing
+edge gives an interval with cohomology $(3,0)$, and regluing is exactly the
+mapping cone of $Z-I$.  Two commuting directions give the ordinary
+three-term Koszul complex on a torus, with profiles $(2,4,2)$ and $(1,2,1)$.
+Modulo three the exceptional response vanishes, but the independently
+retained strict response keeps $(1,2,1)$.  This is an explicit warning that
+coefficient change, filtration, and strict direction are separate axes.
+
+The first major cross-lineage theorem is therefore literal:
+
+\[
+ \boxed{V\xrightarrow{\,T-I\,}V}
+\]
+
+simultaneously computes cyclic derived coinvariants, circle local-system
+cohomology, cut-and-reglue excision, and one-generator nearby Koszul data,
+once the same monodromy module is fixed.  For two commuting monodromies it
+extends to the usual rank-two Koszul totalization.  The common object is the
+residual cone—not a declaration that group homology, constructible sheaves,
+and nearby cycles are globally identical.
+
+Metric transport has also become exact while remaining completion-sensitive.
+On $z=e^{t+i\phi}$,
+
+\[
+ g_{\mathrm{FS}}=\operatorname{sech}^2(t)
+ (dt^2+d\phi^2),\qquad g_{\log}=dt^2+d\phi^2.
+\]
+
+The conformal factor reconstructs either open-orbit metric, but the cap has
+radial length $\pi$, collapsing angular circumference, and curvature one;
+the cylinder is complete in the radial directions, has constant angular
+circumference, and curvature zero.  It is therefore not a quasi-isometry.
+The angular generator survives on the cylinder and contracts after the cap
+point is adjoined.  A nontrivial meridian local system cannot extend as an
+ordinary local system, but it can extend constructibly with the cap as a
+singular stratum and nearby residual $T-I$.  Metric completion, branch
+monodromy, and constructible gluing now meet on an exact guarded interface.
+
+For the weighted graph $K_{2,q}$ with source-edge weights $a,b$, eliminating
+the sinks produces conductance $qab/(a+b)$ and determinant residual
+$(a+b)^q$; eliminating the sources produces a complete sink graph with edge
+weight $(a+b)/q$ and residual $q^2ab$.  Both Schur factorizations reconstruct
+
+\[
+ q\,ab(a+b)^{q-1}
+\]
+
+and preserve boundary Dirichlet energy after harmonic extension.  At
+$a=b=1/(2q)$ the reduced graph is exactly the uniform softmax Hessian.  For
+profiles $(a_i),(b_i)$, the edge weight is
+$a_i a_j/A+b_i b_j/B$; it becomes rank-one softmax type exactly when every
+minor $a_i b_j-a_j b_i$ vanishes.  These Plücker minors are the retained
+factorization residual.
+
+The polynomial and Hodge sectors gain genuine below-top structure.  Four
+source-guarded Fano-quiver quotient fixtures have Hilbert vectors
+
+\[
+ (1,2,1),\ (1,4,1),\ (1,6,16,6,1),\
+ (1,4,10,20,26,20,10,4,1).
+\]
+
+Their point-normalized multiplication pairings are perfect, their
+anticanonical Lefschetz maps have full expected rank, and all exact primitive
+forms are positive after the declared sign.  Exact Smith computations find
+no nonunit invariant factor in the four *candidate integral presentations*;
+this is not an integral Chow theorem.  The non-toric client
+$\operatorname{Gr}(2,4)$ has Hilbert vector $(1,1,2,1,1)$, the usual finite
+Pieri products, and Plücker degree two.  Its Weyl lift has
+$\Delta=x_1-x_2$ and
+
+\[
+ \partial(\Delta f)=2f,
+\]
+
+so rational inversion divides by two and the Weyl order remains an integral
+residual.  The machinery now tests Poincaré duality, Lefschetz, primitive
+decomposition, positivity, torsion candidates, and non-toric Weyl transport;
+it still supplies no general Hodge-class-to-cycle construction.
+
+The Work2 line acquires the missing higher cells in its stable-tree
+laboratory.  A rank-$d$ object is the orbit face obtained by tying an active
+block of $d+1$ coordinates containing the unique zero, with outside signs
+fixed.  For $q=5$, ten three-cells have boundary rank nine and fill the old
+$H_2\cong\mathbb F_2^9$ residual.  For $q=7$, 280 three-cells have boundary
+rank 209 and fill $H_2\cong\mathbb F_2^{209}$.  Continuing all active blocks
+gives
+
+\[
+\begin{array}{c|c|c}
+q&f\text{-vector}&\text{boundary ranks}\\ \hline
+3&(6,6,1)&(5,1)\\
+5&(30,60,40,10,1)&(29,31,9,1)\\
+7&(140,420,490,280,84,14,1)&(139,281,209,71,13,1).
+\end{array}
+\]
+
+Each full complex is contractible and its deleted-top boundary is a sphere.
+This is a literal object-per-dimension tower: relative attachment data, not
+dimension alone, reconstructs every face.  Folding it to the common Chow
+point class retains the entire face-poset fibre.  It does not fill the 157
+nonliteral addressed seams of the native Work2-50 tail.  Also, for $q=5$ its
+f-vector differs from the Chow Hilbert vector $(1,6,16,6,1)$, so the top-class
+augmentation is not a hidden degreewise duality.
+
+EML becomes a genuine fold client.  The shared program
+
+\[
+ u=E(x,1),\qquad v=E(u,u),\qquad z=E(v,u)
+\]
+
+uses three EML gates, while its unfolded tree uses five.  A lossless fold
+keeps the three consumer addresses of $u$.  Forward jets, reverse cotrace,
+and directed paths all give the same derivative.  If local edge responses
+are $a,b,c,d,e$, the response is simultaneously
+
+\[
+ abd+acd+ae=a[d(b+c)+e].
+\]
+
+Independent logarithm deck integers at the two consumers behave differently:
+the inner shift is killed by the next exponential, while the outer shift
+survives.  Hence equal output value and first jet need not determine branch
+history.  Sharing beats recomputation only when one store and three loads
+cost less than two EML gates; both alternatives and the cost algebra remain
+in the fold.
+
+Writing the EML DAG as constraint equations reveals the second literal common
+calculus.  Its internal Jacobian is unit lower triangular, and block Gaussian
+elimination yields the same three-path response.  Kron reduction and EML
+folding are therefore both Schur-style elimination equipped with a
+reconstruction map.  They are not the same receiver: one has a symmetric
+positive Laplacian, energy, and determinant line; the other has a
+nonsymmetric analytic Jacobian, branch sheets, and path cotrace.
+
+For odd $q=2n+1$, the full $K_{2,q}$ tree polynomial has a central stability
+slice
+
+\[
+ q\binom{2n}{n}(ab)^{n+1}.
+\]
+
+At $a=b$ its fraction of all weighted trees is
+$\binom{2n}{n}/2^{2n}$, and its count is $q(n+1)C_n$.  Thus stability is a
+central-coefficient extraction linking factorization, softmax determinant,
+Catalan/associahedral enumeration, and Work2 history.  Kron reduction forgets
+that grading unless it is explicitly retained.
+
+The V2 reflective loop searched these packets with V3 multi-input entry,
+depth-ten recursive saturation, two meta-grammar layers, delayed candidate
+re-entry, novelty control, and complete proof forests.  It produced twelve
+distinct candidates in rounds $9,3,0$, passed five masked holdouts and four
+causal ablations, rejected sixteen hard-axis attacks, and promoted nothing.
+External adjudication proved the fixed-module residual-cone intersection,
+kept useful Schur and branch questions guarded, and retained a rank-only false
+positive.  The append-only atlas now has 8,574 nodes, 9,936 edges, 4,639
+higher cells, 152,760 proof routes, and 2,193 residual signatures; its grammar
+has 8,282 productions.
+
+The typed-complex unit through Theory 157 is therefore
+
+\[
+\boxed{(
+\text{ranked carrier and addressed incidence},
+\text{operation/constraint and coefficient},
+\text{domain/branch/stratum/completion},
+\text{response and receiver},
+\text{fold plus reconstruction},
+\text{residual and open horn},
+\text{all proof paths and authority}
+).}
+\]
+
+Classic Hodge, categorical-Kähler Conjecture 5.8, higher-rank discrete-Lie
+rigidity, global EML equational completeness, and the native Work2 composite
+tail remain open.  They are now better-instrumented benchmark ports, not
+consequences of the finite laboratories.
 
 > **Freeze evidence, not ontology.**
 

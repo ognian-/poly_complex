@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 157; each theorem retains
+Status: **cumulative integration map through Theory 158; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -18,6 +18,9 @@ homology / topology lineage:
 
 external EML source:
   arXiv:2603.21852v2, 2026-04-04
+
+external Kähler and toric sources:
+  arXiv:2609.14435v1 and arXiv:2609.14315v1, content-pinned
 ```
 
 This document does not merge the two Git histories, mutate either theorem
@@ -26,6 +29,229 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 158 -- natural residuals, response relifts, and typed composition
+
+Theory 158 asks a stricter question than whether several lineages have the
+same numerical shadow: when one representation forgets information, can the
+lost part be made into an object that composes naturally?  Its answer is a
+guarded **observer--response calculus**.  Given a chain complex $C$ and an
+observer $phi$, the minimal first-response image is
+
+\[
+ J_d(C,\phi)=\operatorname{im}\bigl(c\longmapsto
+   (\phi_d(c),\phi_{d-1}(\partial c))\bigr),
+ \qquad D(v,r)=(r,0).
+\]
+
+The equation $D^2=0$ follows from $\partial^2=0$, and a chain map together
+with commuting observer squares induces a map of response complexes.  This
+construction does not identify every residual.  Instead it gives a common
+interface for asking which value was retained, which attachment response was
+forgotten, how it can be reconstructed, and what happens under a second
+forgetting.
+
+The simplest exact client is now genuinely natural.  Objects are
+finite-dimensional endomorphism pairs $(V,T)$ and morphisms are intertwiners.
+On this category
+
+\[
+ (V,T)\longmapsto [V\xrightarrow{\,T-I\,}V]
+\]
+
+is a functor, not only a repeated matrix pattern.  It simultaneously retains
+the four fixed-module interpretations established in Theory 157.  The
+identity disc and punctured swap client have profiles $(2,2)$ and $(1,1)$;
+two commuting endomorphisms give the three-term Koszul object with profile
+$(1,2,1)$.  For noncommuting endomorphisms, the would-be square is the
+commutator; the explicit fixture has curvature
+$\operatorname{diag}(1,-1)$.  Integral base change also retains its Tor
+correction.  For composable surjections, kernels fit into the natural short
+exact sequence
+
+\[
+ 0\longrightarrow\ker f\longrightarrow\ker(gf)
+ \longrightarrow\ker g\longrightarrow0.
+\]
+
+Two sections show that its vector-space splitting is not canonical, while
+the determinant line composes without choosing a section.  Double-category
+and operadic descriptions are therefore useful complementary charts, but the
+five residual kinds below are not collapsed into one untyped residual
+algebra.
+
+The elimination lane makes the reconstruction packet equally explicit.  For
+the symmetric matrix
+
+\[
+\begin{pmatrix}
+6&-1&-1&-1\\-1&5&-1&0\\-1&-1&4&-1\\-1&0&-1&3
+\end{pmatrix},
+\]
+
+eliminating the last two variables in either order gives
+
+\[
+ \begin{pmatrix}57/11&-15/11\\-15/11&52/11\end{pmatrix}.
+\]
+
+The pivot histories $(4,11/4)$ and $(3,11/3)$ differ, but both have product
+$11$ and reconstruct the full determinant $249$; harmonic extension also
+reconstructs energy $340/11$.  Block pivots repair a fixture on which both
+scalar first pivots vanish, and a nonsymmetric EML Jacobian remains a
+separately typed receiver.  Crucially, ordinary Kron data is not enough for
+the stability grading.  The profiles
+
+\[
+ ((1,1),(1,2),(1,2)),\qquad ((1,1),(1,2),(2,1))
+\]
+
+have the same conductance $11/6$, hidden determinant $18$, and total tree
+weight $33$, but central coefficients $16$ and $17$.  Thus central extraction
+provably does not factor through ordinary Kron reduction.  Grading is a
+reconstruction field, not decorative metadata.
+
+The Kähler lane imports a different kind of transport from the content-pinned
+source arXiv:2609.14435v1.  Its theorem concerns a smooth Kähler morphism over
+a disc: nefness of the canonical bundle on one fibre propagates to every
+fibre.  The reusable proof packet has four parts: flat transport of the
+boundary class and a hard-Lefschetz operator; proper confinement of charged
+curve germs in a relative Barlet space; retention of a transverse deformation
+response; and an ordered dimension cycle ending in
+$n+\ell\le n$ with $\ell>0$.  Semismallness, minimal-degree control, and the
+reduced-germ argument are essential guards.  This is a strong geometric
+model of residual confinement, but it is not the categorical Kähler paper
+and does not prove its Conjecture 5.8.
+
+The content-pinned toric source arXiv:2609.14315v1 supplies a second major
+client.  A weight $u$ is addressed by the rays on which
+$\langle u,v_\rho\rangle=-1$; their span rank $i(u)$ controls the local
+polyvector factor
+
+\[
+ q^{i(u)}(1+q)^{3-i(u)}.
+\]
+
+For $\mathbb P^3$ the active-rank strata are $(1,12,18,4)$ and the
+polyvector dimensions are $(1,15,45,35)$.  For the toric point blow-up they
+are $(1,9,15,6)$ and $(1,12,36,31)$.  Exact exterior-algebra enumeration
+checks all predicted Klyachko intersections, wedge closure, and the vector
+Schouten bracket.  The blow-up loss
+
+\[
+ (0,3,9,4)=(0,0,3,4)+(0,3,6,0)
+\]
+
+splits into four deleted weights and six surviving weights whose active rank
+changes.  This is an exact support--fibre residual: changing the polytope
+support alone misses part of the answer.  Klyachko intersection also gives a
+literal many-ary ETP meet in a subspace lattice, while exterior degree gives
+object-per-dimension a genuine operation rank and controlled rank skips.
+
+The Work2 comparison now reaches below the common top class.  Canonical
+integral orientations make the complete $q=5$ and $q=7$ active-block towers
+honest chain complexes.  Labelling a rank-$d$ cell by the common monomial
+factor of its vertices spans the full reversed Chow profiles
+
+\[
+ (1,6,16,6,1),\qquad (1,8,29,64,29,8,1).
+\]
+
+It nevertheless fails to descend through bare Chow in the middle, with
+residual dimensions $(0,0,4,4,0)$ and $(0,0,6,26,34,6,0)$.  At $q=5$ an
+explicit four-term rank-two chain has zero Chow value but boundary response
+$(-2,2,0,0,0,0)$.  The response relift repairs exactly this failure.  Its
+chain ranks and homology are
+
+\[
+\begin{array}{c|c|c}
+q&\dim J_\bullet&H_\bullet(J)\\ \hline
+5&(1,6,20,10,1)&(1,0,6,1,0)\\
+7&(1,8,35,90,63,14,1)&(1,0,1,21,14,7,0).
+\end{array}
+\]
+
+The forgotten kernel is a subcomplex, and the long exact sequence shifts its
+positive homology to $(0,6,1,0,0)$ and
+$(0,1,21,14,7,0,0)$.  This is the first degreewise Work2--Chow comparison
+map with an exact obstruction, but it is not yet a higher-Chow cycle map or a
+presentation resolution.
+
+EML now lives on a sheaf rather than under a hidden principal-branch
+convention.  Two slit charts of $\mathbb C^\times$ have transition zero on
+the upper overlap and one on the lower overlap.  Three logarithmic consumers
+of a shared node carry a $\mathbb Z^3$ torsor; diagonal monodromy leaves a
+rank-two relative branch lattice.  The nested chain
+
+\[
+ a_0=1,\qquad a_j=E(a_{j-1},y),\quad 1\le j\le3,
+\]
+
+glues in value, first jet, and second jet for all 54 tested chart sections.
+The scalar output sees only the last sheet; exponentiating once more kills
+that sheet too.  Every positive-order jet is blind to locally constant deck
+offsets.  Consequently the branch projection has an exact kernel extension
+of ranks $2+1=3$; a last-port splitting exists while addresses are retained
+but is not permutation-invariant after forgetting ports.  The compatible
+sections form an ETP equalizer, and the same DAG agrees with its unfolded tree
+and direct Hessian propagation at five fixtures.
+
+These clients reveal five distinct residual kinds:
+
+1. kernel extensions;
+2. boundary-response relifts;
+3. support--coefficient-fibre changes;
+4. determinant reconstruction lines;
+5. transverse dimension excess.
+
+Their common structure is observer, forgotten fibre, reconstruction, and
+composition—not a common coefficient object.  The nonlinear EML constraint
+system strengthens this conclusion: its unit lower-triangular Jacobian solves
+the first response, while the same elimination solves the second response
+after the Hessian is retained as a forcing term.  At a toric fixed point,
+evaluation $\mathfrak{sl}_4\to T_{[1:0:0:0]}\mathbb P^3$ has rank three and
+kernel twelve, explaining the exact vector-field sequence
+$0\to12\to15\to3\to0$; higher losses $(3,9,4)$ are not exterior powers of
+that tangent response.  The finite toric Hodge client has even Betti profiles
+$(1,1,1,1)$ and $(1,2,2,1)$, and for $L=H-E/2$ obtains $L^3=7/8$ and
+primitive signed value $7$.
+
+The bounded three-layer reflective run used 26 native carriers, 30 guarded
+rules, five recursive rounds as a cap, and no automatic promotion.  It
+produced 16 candidates and 27 proof-compression views, passed three masked
+holdouts and four causal ablations, and reached a genuine fixed plateau
+without touching any cap.  Independent adjudication promoted exactly two
+finite statements: the weightwise Klyachko inclusion has mapping-cone
+cokernel $(0,3,9,4)$, and the Work2 forgotten-kernel homology follows from
+its short exact sequence.  Rank coincidences and receiver-changing analogies
+remain rejected or open.
+
+The append-only grammar now has 8,728 productions.  The atlas has 8,851
+nodes, 10,213 edges, 4,661 higher cells, 153,206 proof routes, and 2,316
+residual signatures; all 179,247 records are available through the persistent
+current-root index.  Theory 158's typed-complex unit is therefore
+
+\[
+\boxed{(
+\text{carrier and addressed interface},
+\text{observer and response},
+\text{operation, grading, and coefficient fibre},
+\text{domain/branch/stratum/metric},
+\text{forgetting and reconstruction},
+\text{composable residual exact sequence},
+\text{proof forest, separator, and authority}
+).}
+\]
+
+Classic Hodge still lacks an arbitrary-class algebraic-cycle pass;
+categorical Kähler Conjecture 5.8 still lacks the all-Hilbert
+dagger-compatible comparison; higher-rank discrete-Lie still lacks a lattice
+rigidity invariant.  The native Work2 composite tail, higher-Chow realization,
+global EML equational theory, arbitrary-fan derived polyvectors, and a truly
+global response sheaf remain open.  They are now connected by exact ports
+rather than solved by analogy.
 
 > **Freeze evidence, not ontology.**
 

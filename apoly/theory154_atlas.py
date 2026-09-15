@@ -287,7 +287,7 @@ def additions():
             "evidence": "theory154-interactions-panel.json",
         })
     cells = [{
-        "id": f"t154-h-{name}", "name": f"Theory154 {name} coherence",
+        "id": f"t154-h-phase-{name}", "name": f"Theory154 {name} phase coherence",
         "rank": 3, "status": "proved-scoped",
         "incidence": [f"t154-e-work-{work}" for work in range(first, last + 1)],
         "fiber": F(carrier="higher-receipt-cell", receiver="coherence"),

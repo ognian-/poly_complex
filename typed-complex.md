@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 155; each theorem retains
+Status: **cumulative integration map through Theory 156; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,156 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 156 -- obstruction, resolution, trees, and bounded reflection
+
+Theory 156 follows the categorical wall left by Theory 155 while deliberately
+crossing it with a source-pinned Fano-quiver laboratory, stable-tree exchange
+histories, compact and logarithmic metric receivers, and an orchestrated
+search-feedback loop.  Its strongest conclusion is not that these carriers
+are identical.  It is that several of them now meet on one exact weighted
+graph object, while the places where they do not meet have sharper kernels.
+
+The missing categorical face has become a concrete obstruction diagram.  Over
+$\mathbb F_2$, the six-dimensional truncated affine crossed product
+
+\[
+  u^3=0,\qquad t^2=1,\qquad tu=(u+u^2)t
+\]
+
+maps onto the collision algebra $\mathbb F_2[C_2]$, but its kernel is
+four-dimensional and contains translation information.  There are two
+reflection sections, and restriction along them is not choice-independent.
+Translation coinvariants are a left adjoint but are not strong monoidal: an
+explicit pair has one-dimensional coinvariants separately and a
+two-dimensional tensor-coinvariant receiver.  Meanwhile the regular
+collision object in the symmetric target category has the honest flip
+half-braiding and satisfies its hexagon.  Thus the target centre exists, but
+neither quotienting translations nor choosing a reflection manufactures the
+desired diagrammatic source functor.  The absent strong comparison is now a
+typed two-part residual rather than a vague categorical ambition.
+
+The nearby-cycle lane isolates where noncommutativity lives.  Adjacent
+$A_2$ meridians have a rank-two commutator, so the naive two-operator Koszul
+totalization is curved.  After blowing up the collision, each strict-transform
+chart pairs one meridian with the central full twist and becomes strict.  The
+finite chart complex has homology ranks $(2,4,2)$.  Lifting the Hecke parameter
+to dual numbers adds the central response $3\varepsilon I$ and changes the
+filtered ranks to $(1,2,1)$; modulo three this response disappears.  This is
+an exact finite linear-algebra model of resolved overlap and coefficient
+seams.  It is not yet the derived sheaf-valued multi-nearby functor, its
+filtration, or its global descent.
+
+The metric lane contributes two complementary facts.  The log-sum-exp moment
+Hessian is exactly
+
+\[
+  \operatorname{diag}(p)-pp^{\mathsf T},
+\]
+
+the weighted Laplacian of the complete graph; every principal cofactor is the
+corresponding spanning-tree sum.  At a boundary, however, the compact
+Fubini--Study chart and the logarithmic collision chart have different metric
+completions: the former has finite radial length and collapsing angular
+orbits, while the latter is an infinite cylinder with noncollapsing phase.
+Their relative fold therefore retains the completion profile instead of
+declaring an isometry.  For $q$ points, the radial $d\log$ residue is
+$\binom q2$, and the chosen affine normalization sends the full twist to
+$4\binom q2$.  Incidence, winding, and metric residue are now different
+receivers of the same pair-wall count.
+
+The source-pinned paper *Degrees of Fano Quiver Moduli* supplies the first
+substantial exact Fano client.  A sparse rational Chow reducer independently
+recovers the anticanonical degrees
+
+\[
+  8,\quad 6,\quad 12128256,\quad 230
+\]
+
+for the tested $K_{2,q}^m$ cases, and the partition formula additionally gives
+$4678810092768240$ for $(q,m)=(3,3)$ and $23548$ for $(7,1)$.  All tested
+stable spanning-tree complement monomials represent the same rational top
+Chow point class.  The central MacMahon values agree through $q=13$.  Two
+apparent source inconsistencies remain visible rather than silently repaired:
+the main displayed binomial specialization gives $24$ instead of the table's
+$6$ at $q=3$, and the $q=1,m=2$ prose gives $2$ where the proposition and
+geometry give $8$.  The rank-one covering quiver, Weyl anti-invariants,
+Vandermonde factor, toric Stanley--Reisner presentation, ETP support, and
+factorization histories are recorded as separate adapters.
+
+The main-branch Work2 lineage gains a genuinely new finite topological
+laboratory.  A stable tree of $K_{2,2n+1}$ is a word with $n$ plus signs, one
+zero, and $n$ minus signs.  Moving the zero gives the exchange graph; equal-sign
+swaps fill triangles and mixed-sign swaps fill hexagons.  The resulting
+multipermutohedral two-complex has
+
+\[
+ H_1=0,\qquad \dim H_2=0,9,209
+\]
+
+for $q=3,5,7$.  Triangle-only and hexagon-only presentations retain different
+$H_1$ residuals, proving that both polygon types carry information.  This is a
+strong Work2-style history object, but it does not solve the native Work2-50
+composite-tail problem; the atlas keeps the two frontiers distinct.
+
+The unexpected unifier is the same-graph tree--cotree relation.  For a weighted
+connected graph,
+
+\[
+ C_G(w)=\Bigl(\prod_{e\in E(G)}w_e\Bigr)\Psi_G(w^{-1}).
+\]
+
+For $K_{2,q}$ with side weights $a,b$,
+
+\[
+ \Psi=q\,ab(a+b)^{q-1}.
+\]
+
+When $q=2n+1$, stability selects its central coefficient
+$q\binom{2n}{n}$, equivalently $q(n+1)C_n$.  The stable cotree sum is
+$q\binom{2n}{n}(ab)^n$, its Chow image is that coefficient times the point
+class, and multiplication by $\Delta=b-a$ turns its symmetric polynomial into
+the Weyl anti-invariant required by the covering-quiver channel.  Thus
+Laplacian determinant, factorization complement, toric Chow class, Catalan
+shadow, Weyl lift, and Work2 history are one reconstructible
+object-per-dimension packet **when the graph is fixed**.  Complete-graph
+softmax trees and stable bipartite trees remain different fibres.
+
+Reflection now has an explicit bounded feedback architecture:
+
+\[
+ \text{V3 retrieval}\to\text{guarded recursive fixed point}
+ \to\text{one meta-grammar layer}\to\text{temporary overlay}\to\text{V3}.
+\]
+
+Four rounds expose successively a tree--metric history candidate, a
+Weyl--tree--metric fold candidate, and an exceptional
+Weyl--metric--nearby candidate, then reach a local plateau.  Five masked
+holdouts pass; four seed ablations remove exactly the expected downstream
+discoveries; a hostile universal-integral query is rejected.  All eighteen
+source rules, eighteen macro views, parallel proof routes, guards, and
+residuals survive publication.  The loop performs zero promotions.  The
+global atlas now contains the candidates so later search can connect them,
+but their mathematical ingestion still requires new native or source-bounded
+work.
+
+For the earlier lineages this is a real, if uneven, strengthening.  The poly
+complex gains an exact Chow and graph-polynomial sector; factorization gains
+tree/cotree reciprocity and exchange histories; ETP gains toric,
+multi-nearby, metric, and categorical typed operations; object-per-dimension
+gains a six-rank tree totalizer; fold gains completion-sensitive and
+history-preserving examples; and Work2 gains an exact exchange complex.  EML
+does not acquire a new universality theorem here.  Its uniform DAG remains a
+valid refinement fibre, now surrounded by stronger factorization, response,
+and history data on which a later folded-EML comparison can operate.
+
+The classic-Hodge, categorical-Kähler Conjecture 5.8, and higher-rank
+discrete-Lie tracks remain benchmark clients.  They gain explicit cycle,
+metric, nearby, covering, and history laboratories, but respectively still
+lack the general cycle pass, the all-Hilbert dagger-compatible comparison,
+and a higher-rank rigidity argument.
 
 > **Freeze evidence, not ontology.**
 

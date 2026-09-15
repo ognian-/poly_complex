@@ -6,7 +6,7 @@ import argparse
 import json
 from fractions import Fraction as F
 
-from theory154_common import ROOT, emit, materialize, phase_common
+from theory154_common import ROOT, emit, materialize, phase_common, serial
 
 
 ROWS = [
@@ -112,7 +112,7 @@ def run(work, write=False):
         materialize(work, ENTRIES, SLUGS)
     data = compute()
     if write:
-        PANEL.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n")
+        PANEL.write_text(json.dumps(serial(data), sort_keys=True, indent=2) + "\n")
     result = emit(work, SLUGS[work], data, checks(work, data), write=write)
     if result["failures"]:
         raise SystemExit(result)
@@ -124,4 +124,4 @@ if __name__ == "__main__":
     parser.add_argument("--work", type=int, choices=tuple(ENTRIES), required=True)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.work, args.write), sort_keys=True, indent=2))
+    print(json.dumps(serial(run(args.work, args.write)), sort_keys=True, indent=2))

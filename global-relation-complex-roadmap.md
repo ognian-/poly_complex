@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 153, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 154, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,51 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 154 -- modular collision divisor and the missing affine face
+
+Theory 154 validates the vertical strategy proposed by Theory 153.  The
+strongest exact discovery is the collision--Hecke extension bridge:
+$T\mapsto S$ at $q=1$ over $\mathbb F_2$, with the shared square-zero
+radical representing the nonsplit nearby self-extension.  Its
+discriminant $(q+1)^2$ links coefficient ramification to the collision wall.
+The oriented $b$-metric independently retains the phase and deck data that
+the scalar Kähler moment receiver loses.  A source-pinned Rouquier complex
+sits above the Hecke shadow, while a finite Bernstein algebra extends it in
+the affine direction.
+
+The next frontier should try to fill, or sharply obstruct, the remaining
+categorical wall horn:
+
+1. build a finite modular/parity or Soergel client in characteristic two and
+   ask whether the nearby nonsplit extension is visible before $K_0$;
+2. replace the normalized pair pullback by a proper three-point family and
+   calculate nearby/vanishing base-change and factorization compatibility on
+   overlapping pair diagonals;
+3. add one honest affine-Hecke categorical generator, its Bernstein/center
+   action, and the spherical object, then compare its boundary with the
+   finite Rouquier face;
+4. globalize the oriented boundary chart using logarithmic, edge, or fibred
+   boundary metrics and test which distortion/monodromy residues survive
+   relative fold;
+5. seek a natural comparison between boundary winding and affine weight,
+   retaining the failure as a residual if only the common $\mathbb Z$
+   receiver exists;
+6. improve the current-root proposal index: the 175k-record cold build is
+   exact but expensive, so a digest-keyed disposable persistent projection
+   and learned coarse charts should be benchmarked without changing JSONL
+   authority;
+7. feed every exact bridge, obstruction, and alternate proof route into the
+   continuing classic-Hodge, categorical-Kähler, and discrete-Lie benchmark
+   tracks rather than interpreting benchmark proximity as proof.
+
+The adaptive driver should increasingly choose its own scale and receiver
+charts, but every relaxed edge must stay adapter-backed and every promotion
+must remain an act of rigorous external adjudication.  The open affine face
+is a productive target, not an ontological commitment: a precise
+non-fillability theorem would be as valuable as a filler.
 
 > **Freeze evidence, not ontology.**
 

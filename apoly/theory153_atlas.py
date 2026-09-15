@@ -90,10 +90,12 @@ def grammar_rows():
  return rows
 
 def write_grammar(write=False):
- parent=reconstruct_grammar(PARENT_GRAMMAR);rows=grammar_rows();target=parent+rows;DIRECTORY.mkdir(parents=True,exist_ok=True);path=DIRECTORY/"grammar-delta.jsonl"
- raw="".join(canonical({"ordinal":len(parent)+i,"production":r})+"\n" for i,r in enumerate(rows))
+ parent=reconstruct_grammar(PARENT_GRAMMAR);rows=grammar_rows()
+ for i,row in enumerate(rows):row["id"]=f"P{len(parent)+i+1}"
+ target=parent+rows;DIRECTORY.mkdir(parents=True,exist_ok=True);path=DIRECTORY/"grammar.jsonl"
+ raw="".join(canonical({"ordinal":len(parent)+i,"payload":r})+"\n" for i,r in enumerate(rows))
  if write:path.write_text(raw)
- manifest={"format_version":1,"parent_manifest":PARENT_GRAMMAR,"parent_manifest_sha256":digest_file(ROOT/PARENT_GRAMMAR),"parent_length":len(parent),"parent_digest":digest_value(parent),"delta_path":str(path.relative_to(ROOT)),"delta_sha256":hashlib.sha256(raw.encode("ascii")).hexdigest(),"delta_length":len(rows),"target_length":len(target),"target_digest":digest_value(target)}
+ manifest={"format_version":2,"kind":"grammar-delta","parent_manifest":PARENT_GRAMMAR,"parent_manifest_sha256":digest_file(ROOT/PARENT_GRAMMAR),"parent_length":len(parent),"parent_target_digest":digest_value(parent),"delta_path":str(path.relative_to(ROOT)),"delta_sha256":hashlib.sha256(raw.encode("ascii")).hexdigest(),"delta_length":len(rows),"target_length":len(target),"target_digest":digest_value(target)}
  mp=DIRECTORY/"grammar-manifest.json"
  if write:mp.write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n")
  return parent,rows,manifest,mp

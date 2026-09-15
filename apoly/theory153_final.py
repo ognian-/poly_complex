@@ -84,10 +84,15 @@ ENTRIES={
 SLUGS={7357:"Theory153-full-campaign-assurance",7358:"Theory153-synthesis"};PANEL=ROOT/"theory153-full-assurance-panel.json";SYNTHESIS_PANEL=ROOT/"theory153-synthesis-panel.json"
 def load(name):return json.loads((ROOT/name).read_text())
 
+def validated_lazy():
+ atlas=FederatedAtlas(ROOT,latest="atlas-deltas/theory153/atlas/manifest.json")
+ try:return atlas.summary()
+ finally:atlas.connection.close()
+
 def integration_state(validate_lazy):
  grammar=load("atlas-deltas/theory153/grammar-manifest.json");manifest=load("atlas-deltas/theory153/atlas/manifest.json");atlas=load("theory153-atlas-integration-panel.json")["atlas"];documents=load("theory153-document-integration-panel.json");multiscale=load("theory153-multiscale-panel.json");search=load("theory153-search-panel.json")
  source_exact=digest_file(ROOT/grammar["delta_path"])==grammar["delta_sha256"] and all(digest_file(ROOT/x["path"])==x["file_sha256"] for x in manifest["deltas"].values())
- lazy=FederatedAtlas(ROOT,latest="atlas-deltas/theory153/atlas/manifest.json").summary() if validate_lazy else {"counts":atlas["global_counts"],"indexed_records":sum(atlas["global_counts"].values()),"unique_ids":sum(atlas["global_counts"].values()),"semantic_payloads_copied":0}
+ lazy=validated_lazy() if validate_lazy else {"counts":atlas["global_counts"],"indexed_records":sum(atlas["global_counts"].values()),"unique_ids":sum(atlas["global_counts"].values()),"semantic_payloads_copied":0}
  return {"grammar":{"count":grammar["target_length"],"digest":grammar["target_digest"]},"atlas":atlas,"documents":documents,"multiscale":multiscale,"search":search,"lazy":lazy,"source_digests_exact":source_exact}
 
 def python_compile():

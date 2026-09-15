@@ -11,7 +11,7 @@ from theory152_common import emit as _emit
 
 THEORY = 158
 FIRST_WORK = 8101
-LAST_WORK = 8330
+LAST_WORK = 8360
 
 
 def emit(work: int, slug: str, body: dict, checks: dict, *, write: bool = False):

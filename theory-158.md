@@ -347,3 +347,106 @@ erase them.
 > **Freeze evidence, not ontology.**
 
 > **Freeze evidence, not ontology.**
+
+## Completion supplement: finite receivers promised by the charter
+
+The post-closure audit found that the original Theory 158 theorem was exact
+for Works 8101--8330, but four promised finite controls had not been
+instantiated: the low-dimensional toric family, an actual integral non-toric
+Chow/Weyl client, hardware-aware branch-sheaf realization, and publication
+through the current multiscale root.  Works 8331--8360 close precisely those
+items without replaying or weakening the preceding theorem.
+
+One active-normal exterior-algebra construction now handles
+$\mathbb P^1$, $\mathbb P^2$, $\mathbb P^1\times\mathbb P^1$,
+$\mathbb P^3$, and $\operatorname{Bl}_p\mathbb P^3$.  Their active-rank
+strata are
+
+\[
+(1,2),\ (1,6,3),\ (1,4,4),\ (1,12,18,4),\ (1,9,15,6),
+\]
+
+and their polyvector dimensions are
+
+\[
+(1,3),\ (1,8,10),\ (1,6,9),\ (1,15,45,35),\ (1,12,36,31).
+\]
+
+At every enumerated weight and exterior degree, the intersection of the
+wedge-with-active-normal kernels has dimension
+$\binom{n-i}{k-i}$.  These are explicit finite pole-cancellation cells.
+The unequal strata of the two toric surfaces are a sharp reminder that
+object-per-dimension needs addressed incidence, not dimension alone.
+
+The projective Lie action also supplies genuine geometric morphisms.
+Restriction to a coordinate line is surjective through all exterior degrees
+for $n=1,2,3$, with target profiles
+$(1,3)$, $(1,5,4)$, and $(1,7,11,5)$.  The corresponding kernels are
+$(0,0)$, $(0,3,6)$, and $(0,8,34,30)$.  This makes minimal rational curves
+typed receivers for Klyachko/Lie polyvectors and a guarded input to the
+Kähler deformation architecture.
+
+The non-toric fixture is the integral Chow ring
+
+\[
+A^*(\operatorname{Gr}(2,5))
+ \cong \mathbb Z[c_1,c_2]/(h_4,h_5).
+\]
+
+Its ten rectangle-indexed Schubert classes have Hilbert profile
+$(1,1,2,2,2,1,1)$.  Integral Pieri matrices recover degree five, Poincaré
+complementation is unimodular, and multiplication by $\sigma_1$ is hard
+Lefschetz over $\mathbb Q$.  Over $\mathbb Z$, however, the degree-zero and
+degree-one maps have Smith invariant $(5)$ and cokernel $\mathbb Z/5$; the
+remaining tested maps are unimodular.  The exact residual is therefore not a
+failure of rational Lefschetz but information discarded by rationalization.
+Weyl alternants factor as
+
+\[
+x_1^{a+1}x_2^b-x_1^b x_2^{a+1}
+=(x_1-x_2)s_{(a,b)},
+\]
+
+and divided differences recover the Schur characters.  The symbolic Koszul
+boundary on $(h_4,h_5)$ squares to zero.  It is now a concrete presentation
+receiver for Work2, but no Work2-to-Grassmannian chain map is claimed.
+
+The addressed EML sheaf acquires an explicitly costed realization layer.
+On the three-port, second-jet, reverse-cotrace fixture, recomputation and an
+addressed base-log tape have identical semantics.  A declared CPU-like
+algebra selects the tape, $64<135$, while a storage-hostile algebra selects
+recomputation, $39<120$.  A nominally cheaper coalesced lifted logarithm is
+invalid: it identifies the port sheets and kills the relative
+$\mathbb Z^2$ branch lattice.  Domain, chart, overlap, port, sheet, jet,
+error-budget, and hardware-epoch guards therefore belong to the realization
+packet.  A cache invalidation changes an implementation, not the exact local
+section.
+
+The supplement reflection used the common V3 search, sixteen registered
+rules, three meta layers, masked targets, carrier ablations, and delayed
+re-entry.  It surfaced nine candidates and fifteen lossless macro views.  A
+new candidate appeared only after a later atlas round returned an earlier
+candidate, demonstrating genuine recursive visibility.  External checking
+accepts three finite results, keeps three interfaces guarded, and rejects the
+Schur-name collision and a matching $(3,6)$ rank pair for lack of a map.
+No search result is promoted automatically.
+
+The complete finite supplement has 501 independent read-free checks and 64
+warning-free Lean shadows, including 18 scope separators.  Together with the
+original controls, 134 hostile boundaries pass.  The append-only grammar has
+8,880 productions.  The current atlas has 8,910 nodes, 10,272 edges, 4,680
+higher cells, 153,358 proof routes, and 2,385 residual signatures: 179,605
+unique records in total.  Every one of the 358 supplement records is exposed
+as a content-addressed lazy handle in the zero-copy multiscale federation.
+
+The completion changes the reach of the unified theory but not its global
+truth status.  Poly now has both toric character and non-toric Schubert
+clients; factorization carries Weyl denominators, Koszul relations, and Smith
+residue; ETP has uniform active-normal intersections; EML separates analytic
+semantics from costed realization; fold can retain integral, restriction,
+branch, and machine residuals; object-per-dimension is strengthened by
+addressed fan incidence; and Work2 has an explicit non-toric presentation to
+target next.  Classic Hodge, categorical Kähler Conjecture 5.8, and
+higher-rank discrete-Lie rigidity remain open at their defining global maps.
+
+> **Freeze evidence, not ontology.**

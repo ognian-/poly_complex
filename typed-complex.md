@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 159; each theorem retains
+Status: **cumulative integration map through Theory 160; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -141,6 +141,101 @@ residual signatures: 180,431 records.  All 826 Theory 159 records are exposed
 as zero-copy lazy handles.  Classic Hodge, categorical Kähler Conjecture 5.8,
 higher-rank discrete-Lie rigidity, global Langlands/Fargues--Scholze, and
 prime asymptotics remain open at their defining missing maps.
+
+> **Freeze evidence, not ontology.**
+
+## Theory 160 -- graded incidence, pointwise stability, and receiver-preserving unification
+
+Theory 160 begins with a correction that changes the factorization lineage
+substantially.  The full nerve of the positive-integer multiplication monoid is
+a strict Segal/decomposition-space object.  Its fixed-\(n\) long-edge fibre is
+locally finite and supplies the divisor incidence coproduct, but is not itself
+closed under the outer faces and therefore is not a simplicial object.  Linear
+dualization gives Dirichlet convolution coefficientwise.  Ordinary basis
+multiplication fails the bialgebra test already at \(4\), where the middle
+coefficient is one on one side and two on the other; divided-power normalization
+repairs the exponent-sector compatibility by Vandermonde.  This is a useful
+conditional incidence/Hall shadow, not an automatic Hall algebra.
+
+The prime sector has two complementary realizations.  The prime exterior
+superalgebra sends repeated primes to zero and has superdimension \(\mu(n)\).
+For squarefree \(n\), its determinant line is the oriented top homology of the
+open divisor nerve; for nonsquarefree \(n\), an explicit
+\(d\mapsto\operatorname{lcm}(d,p)\) closure contracts that nerve.  Exponent
+vectors, local Fitting lengths, and divided powers relift the multiplicity that
+the fermionic projection intentionally loses.  Consequently four routes to
+\(\mu(n)\)--incidence inversion, divisor topology, exterior superdimension,
+and cyclic incidence--form six pairwise comparisons only at the common integer
+receiver.  Their richer carriers are not identified.
+
+Finite complex group algebras give a rigorously bounded cyclic receiver:
+semisimplicity makes positive Hochschild homology vanish and periodic cyclic
+homology records conjugacy classes in even parity.  Ordinary and super
+commutator quotients distinguish exterior parity.  Puschnigg's analytic local
+cyclic theory lives over complex Banach completions and does not directly apply
+to the native derived \(2\)-adic completed algebra; the missing
+coefficient-changing comparison functor is now an explicit open edge.
+
+The joint relation chart has 12 nodes, 18 adapters, and 7 faces.  Signed
+incidence gives \(B_1B_2=0\), a graded Dirac/Hodge packet, nonbacktracking
+moments, Schur response, quotient leakage, arithmetic weights, address, and
+super-sheaf rank.  Masking each established face in turn recovers all seven
+under the full guards.  Relaxation exposes 35 candidates and their false
+positives without promoting any of them.  The open-divisor complexes for
+\(12\) and \(18\) are unweighted-isomorphic but separate under prime-ratio
+weights; similarly, \(\mathbb P^1\), \(\mathbb P^{1|1}\), and
+\(\mathbb P^{1|2}\) have one topology and different sheaf/Hilbert responses.
+
+The spherical \(A_2\) building of \(PGL_3(\mathbb F_2)\) supplies seven
+points, seven lines, 21 chambers, a six-dimensional \(q=2\) Hecke image, a
+six-state exact radial fold, and 28 thin hexagonal apartments.  Small rank-two
+and rank-three Weil--Deligne objects satisfy \(\Phi N\Phi^{-1}=2N\), admit a
+rank-three-to-rank-two quotient, tensor products, monodromy cones, and a
+pointwise degeneration wall.  The common parameter \(q=2\) is a typed port;
+without the missing categories and functors it is neither geometric Satake nor
+local or global Langlands.
+
+An independent reading of arXiv:2609.14904 reveals that its globally quantified
+polynomial-coextension criterion accepts the origin in the ordinary
+\(p=q=0\) scalar example although the stated semistable locus excludes it.
+Requiring the lifted coaction globally collapses eligibility to the trivial
+one-parameter subgroup.  Pointwise orbit-map extension repairs every one of
+2,200 tested diagonal \(G_m\) fixtures, but is not promoted beyond that class.
+The separately reconstructed \(\mathbb P^{1|q}\) charts show why stability and
+topology must carry odd conormal rank, Hilbert, super-Hilbert, and Berezinian
+receivers.
+
+Finally, the unary \(\mathbb F_2\) evaluation of the existing unital polynomial
+Lawvere theory is the full transformation monoid \(T_2\).  Its constant zero
+is a left zero and explicitly contracts the positive normalized bar complex;
+the unit-only \(C_2\) submonoid retains one class in every tested degree.  This
+corrects Wave 23's conflation: Work 48 already has nullary zero and one, whereas
+the older braided fragment has the nullary gap.  The 18 displayed equations
+remain sound but are not known complete, so the full Lawvere--Anick comparison
+is still an open homological horn.
+
+The typed-complex unit through Theory 160 is
+
+\[
+\boxed{(
+\text{carrier, address, and isotropy},
+\text{simplicial/incidence rank},
+\text{coefficient, completion, degree, and parity},
+\text{operation, convolution, fold, and pointwise limit},
+\text{metric, spectrum, sheaf, and response},
+\text{receiver plus retained kernel/residual},
+\text{local/global/source guard},
+\text{all proof routes, negatives, opens, and authority}
+).}
+\]
+
+The append-only grammar now has 9,830 productions.  The current atlas contains
+9,334 nodes, 10,696 edges, 4,719 higher cells, 153,987 proof routes, and 2,691
+residual signatures: 181,427 records.  Five federated multi-input probes expose
+strict candidates, partial similarities, residual follow-ups, and open horns
+through zero-copy handles; external reconstruction remains mandatory.  Classic
+Hodge, categorical Kähler Conjecture 5.8, higher-rank discrete-Lie rigidity,
+global Langlands/Fargues--Scholze, and prime asymptotics remain open.
 
 > **Freeze evidence, not ontology.**
 

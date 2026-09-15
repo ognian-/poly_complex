@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse,json
 
-from theory153_common import ROOT,emit,materialize,phase_common,digest
+from theory153_common import ROOT,emit,materialize,phase_common,digest,serial
 from theory153_exact import collision_panel,hecke_panel,jet_panel,quiver_panel
 
 PANEL=ROOT/"theory153-interactions-panel.json"
@@ -99,4 +99,4 @@ def run(work,write=False):
  if r["failures"]:raise SystemExit(r)
  return r
 if __name__=="__main__":
- p=argparse.ArgumentParser();p.add_argument("--work",type=int,choices=tuple(ENTRIES),required=True);p.add_argument("--write",action="store_true");a=p.parse_args();print(json.dumps(run(a.work,a.write),sort_keys=True,indent=2))
+ p=argparse.ArgumentParser();p.add_argument("--work",type=int,choices=tuple(ENTRIES),required=True);p.add_argument("--write",action="store_true");a=p.parse_args();print(json.dumps(serial(run(a.work,a.write)),sort_keys=True,indent=2))

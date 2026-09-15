@@ -94,7 +94,7 @@ def checks(work,d):
 def run(work,write=False):
  if write:materialize(work,ENTRIES,SLUGS)
  d=compute()
- if write:PANEL.write_text(json.dumps(d,sort_keys=True,indent=2)+"\n")
+ if write:PANEL.write_text(json.dumps(serial(d),sort_keys=True,indent=2)+"\n")
  r=emit(work,SLUGS[work],d,checks(work,d),write=write)
  if r["failures"]:raise SystemExit(r)
  return r

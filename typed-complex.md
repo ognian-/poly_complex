@@ -2,8 +2,8 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through the Theory 158 completion
-supplement; each theorem retains its own declared scope and source boundary**.
+Status: **cumulative integration map through Theory 159; each theorem retains
+its own declared scope and source boundary**.
 
 Source snapshots:
 
@@ -29,6 +29,118 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 159 -- arithmetic incidence and response-spectral complexes
+
+Theory 159 adds arithmetic factorization as a native test of the typed-complex
+architecture, but it does so with three deliberately different carriers:
+
+\[
+\text{addressed block flags}
+\longrightarrow
+\text{ordered factor refinements}
+\longrightarrow
+\mathcal F(n)=N\{d:1<d<n,\ d\mid n\}.
+\]
+
+The first carrier retains ports, nested partitions, and wreath-product
+isotropy; the second retains ordered refinement and adjacent mergers; the
+third retains only open-divisor incidence.  The arrows are typed folds, not
+identifications.  Finite-set corollas, disjoint union, and uniform
+substitution decategorify to addition and multiplication, while the symmetric
+quotient records the isotropy that cardinality forgets.
+
+The augmented signed chains of \(\mathcal F(n)\) satisfy
+\(\partial^2=0\).  For \(n>1\), reduced degree \(-1\) detects primes,
+the reduced Euler characteristic is \(\mu(n)\), and ordered factorization
+counts are the \(f\)-vector.  If \(n\) is squarefree then
+\(\mathcal F(n)\simeq S^{\omega(n)-2}\); if \(n\) is nonsquarefree an
+explicit lcm closure contracts it.  The complete unweighted shape recovers
+the exponent multiset but not the prime labels: \(12\) and \(18\) are the
+hostile pair, separated only after labelled or metric response is restored.
+Binary bracketings form Catalan fibres, whereas their associahedral coherence
+spaces have Euler characteristic one.
+
+The most important unexpected relation comes from putting the canonical
+cyclic group on a factor word.  Prefix products give a subgroup filtration
+whose quotients have the factor sizes, and mixed-radix coordinates realize
+the corresponding coset blocks.  Every cut \(n=ab\) has the exact sequence
+
+\[
+0\longrightarrow \mathbb Z/b
+\xrightarrow{\,\times a\,}\mathbb Z/ab
+\longrightarrow\mathbb Z/a\longrightarrow0,
+\]
+
+whose class is \(1\) in
+\(\operatorname{Ext}^1_{\mathbb Z}(\mathbb Z/a,\mathbb Z/b)
+\cong\mathbb Z/\gcd(a,b)\).  Thus all proper cuts split exactly for
+squarefree \(n\), selecting the same arithmetic boundary as the
+sphere/contractible dichotomy without identifying the two proofs.  Balmer
+support sees the prime support of the residual; local Fitting lengths relift
+the lost exponents.
+
+Cross-integer maps \(d\mapsto d\) and \(d\mapsto md\) are connected by an
+explicit prism chain homotopy.  Weighted finite pushforward obeys composition
+and Beck--Chevalley, and multiplication pushforward is Dirichlet convolution.
+A finite exit-path classifier, the genuine
+\(\operatorname{Perf}(\mathbb Z)\) torsion client, and their source
+boundaries enter as separate adapters; full exodromy and parametrized-spectra
+claims do not.
+
+The Work2 lane now reaches a real noncanonical comparison with the Koszul
+presentation of
+\(A^*(\operatorname{Gr}(2,5))=\mathbb Z[c_1,c_2]/(h_4,h_5)\).
+For \(q=7\), the degree-four response differential surjects onto the
+eight-dimensional degree-five term, forcing any map to a zero-differential
+target to vanish there.  Minimal-line Lefschetz compatibility then exposes
+the integral \(\mathbb Z/5\) residual.  Ordinary minimal-line and second-jet
+receivers kill both degree-four and degree-five relations; the first honest
+successor port is a derived conormal or fifth-order receiver, not a claimed
+canonical comparison.
+
+A rank-two Weil--Deligne fixture has
+\(\Phi=\operatorname{diag}(2,1)\), \(N=E_{12}\), and
+\(\Phi N\Phi^{-1}=2N\).  Its \(N=0\) face makes monodromy forgetting
+explicit.  Separately, the normalized radial fold of the depth-two
+three-regular tree has ten vertices and a three-dimensional Jacobi receiver.
+Finite and infinite root moments first differ in degree six by \(3/2\);
+full boundary leakage has rank six while radial leakage has rank one.  This
+is a precise residual interface, not local Langlands or an identification of
+a finite ball with the Bruhat--Tits building.
+
+Finally, a signed local relation chart with 10 nodes, 15 edges, and 6 faces
+links factorization, Work2/Chow, minimal-curve, and folded-EML regions.  Its
+incidence matrices satisfy \(B_1B_2=0\), and it supports Hodge, heat,
+sheaf/connection, Schur--Feshbach, and masked-routing observers.  A filled and
+unfilled pair has the same \(L_0\) but different higher homology; metric
+perturbation changes trace powers without changing homology.  Six masked
+targets were recovered by multiscale routing, but none was promoted by
+search.
+
+The typed-complex unit through Theory 159 is therefore
+
+\[
+\boxed{(
+\text{carrier and address},
+\text{signed incidence and rank},
+\text{operation/substitution/fold},
+\text{coefficient and variance},
+\text{state, metric, spectrum, and response},
+\text{retained residual},
+\text{source/local/global guard},
+\text{proof routes and authority}
+).}
+\]
+
+The append-only grammar has 9,302 productions.  The current atlas has 9,103
+nodes, 10,465 edges, 4,695 higher cells, 153,641 proof routes, and 2,527
+residual signatures: 180,431 records.  All 826 Theory 159 records are exposed
+as zero-copy lazy handles.  Classic Hodge, categorical Kähler Conjecture 5.8,
+higher-rank discrete-Lie rigidity, global Langlands/Fargues--Scholze, and
+prime asymptotics remain open at their defining missing maps.
 
 > **Freeze evidence, not ontology.**
 

@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 155, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 156, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,74 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 156 -- turn exact graph unification into transport, not analogy
+
+Theory 156 closes several finite laboratories and sharpens the remaining
+categorical wall.  The affine-to-collision quotient loses a four-dimensional
+translation ideal; its two reflection sections disagree, and translation
+coinvariants fail a direct strong-monoidal test.  The collision target still
+has an honest half-braiding.  Multi-nearby overlap becomes strict on resolved
+exceptional charts and develops a coefficient-sensitive response filtration.
+Moment Hessians become graph Laplacians, compact and logarithmic completions
+separate, Fano quiver degrees and stable point classes become executable, and
+stable-tree exchanges provide a new Work2 two-complex.  On one fixed graph,
+tree/cotree reciprocity then joins metric determinants, factorization,
+stability, Chow, Weyl anti-invariants, Catalan coefficients, and retained
+history.
+
+The bounded V3--recursive--meta-grammar feedback loop is now a common search
+driver.  It generated three useful cross-lineage questions before a measured
+plateau, passed masked holdouts and causal ablations, retained every proof
+route, and promoted nothing.  The next campaign should use this machinery to
+construct missing maps rather than multiply descriptions of the same finite
+fixtures:
+
+1. **Categorify the collision comparison or prove a minimal no-go result.**
+   Keep the full affine translation ideal and both reflection sections.  Test
+   a bimodule, correspondence, or derived quotient on the first tensor square;
+   ask whether a relative or lax monoidal functor can carry the target
+   half-braiding even though ordinary coinvariants are not strong.
+2. **Lift resolved finite nearby charts to a sheaf-valued comparison.**  Build
+   the smallest two-parameter derived nearby/vanishing client on the blow-up,
+   retain the mixed filtration and coefficient seam, and distinguish descent
+   between strict charts from equality of finite monodromy matrices.
+3. **Transport metric shape across a compact wall.**  Use the exact Hessian
+   Laplacian and tree cofactor on a common toric graph, but preserve the finite
+   cap/infinite-cylinder completion residual.  Seek a logarithmic,
+   Gromov--Hausdorff, or measured comparison rather than an impossible smooth
+   isometry.
+4. **Extend the Fano laboratory beyond top degree.**  Source-check the two
+   apparent paper inconsistencies, test integral torsion separately from the
+   rational Chow reducer, compute products below top degree, and compare the
+   covering-quiver Weyl anti-invariant with a genuinely non-toric client.
+5. **Add Work2 higher coherence.**  Identify native three-cell candidates for
+   the measured $H_2$ exchange residual and compare their boundaries with the
+   original Work2-50 composite tails.  A matching boundary is a reopening
+   signal, not permission to identify the lineages.
+6. **Return to folded EML DAGs.**  Apply fold to a small EML macro-DAG carrying
+   value, Jacobian, factorization history, branch/domain data, and recomputation
+   cost.  Test whether the new tree/cotree and Work2 fibres compress repeated
+   subexpressions without losing analytic guards.
+7. **Deepen the feedback loop through adjudicated additions only.**  Add a
+   second meta layer only after measuring its new yield and false-positive
+   rate.  Use same-graph, coefficient, receiver, and completion ablations;
+   keep every candidate route in the atlas; let native proofs, formal
+   reconstructions, or pinned sources alone alter status.
+8. **Use the benchmark tracks as adversarial clients.**  For classic Hodge,
+   demand an actual cycle construction rather than more degree agreement.  For
+   categorical Kähler, demand the missing dagger-compatible functor.  For
+   discrete Lie groups, demand a higher-rank invariant or rigidity step rather
+   than a larger finite Weyl example.
+
+The high-value question is now whether exact same-carrier bridges can be
+transported through changes of graph, coefficient, completion, and categorical
+receiver.  Each successful transport should become a typed atlas morphism;
+each failure should become a reconstructible relative residual.  That is the
+route from a rich collection of local coincidences toward a global relation
+theory.
 
 > **Freeze evidence, not ontology.**
 

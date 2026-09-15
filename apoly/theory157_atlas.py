@@ -335,7 +335,7 @@ def additions():
             "fiber": candidate["fiber"], "semantic_key": candidate["semantic_key"],
         })
         edges.append({
-            "id": f"t157-e-candidate-{candidate['round']}-{candidate['meta_layer']}-{candidate['semantic_key'][:8]}",
+            "id": f"t157-e-candidate-{candidate['round']}-{candidate['layer']}-{candidate['semantic_key'][:8]}",
             "source": phase_ids["feedback-v2"], "target": candidate["id"],
             "kind": "candidate-trace-publication", "strength": "heuristic-only", "lossy": True,
             "open_frontier": True, "reflects": False, "guards": [candidate["guard"]],

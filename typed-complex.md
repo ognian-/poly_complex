@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 154; each theorem retains
+Status: **cumulative integration map through Theory 155; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -26,6 +26,141 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 155 -- a lower categorical-wall filler
+
+Theory 155 tests the most important unresolved horn left by Theory 154.  Its
+outcome is deliberately two-level.  The lower horn is now filled by honest
+objects and exact functors at finite-module, constructible-$H^0$,
+projective-category, and logarithmic-boundary receivers.  The strong
+monoidal horn still has one missing face: no functor has yet been constructed
+from the affine diagrammatic Hecke category to the collision
+parity/factorization category, and the Bernstein central action has not been
+lifted to a coherent half-braiding.
+
+The modular face is no longer merely a $K_0$ shadow.  For the proper finite
+map $z\mapsto z^2$, the source-pinned proper-even theorem makes the
+$\mathbb F_2$ constant pushforward an actual parity complex on the
+two-stratum collision space.  Its open local system is the regular
+$\mathbb F_2[C_2]$ module and hence the nonsplit extension
+
+\[
+0\longrightarrow\mathbf 1\longrightarrow\mathbb F_2[C_2]
+ \longrightarrow\mathbf 1\longrightarrow0
+\]
+
+before $K_0$.  The nilpotent $N=S+I$ has rank one, $N^2=0$, and
+$\operatorname{im}N=\ker N$; the algebra has only the idempotents zero and
+one.  Thus the extension is intrinsic to the object.  The usual rank-one
+reflection realization cannot be carried naively into characteristic two:
+$-\alpha=\alpha$ and the Cartan entry $2$ vanishes.  This is a separator,
+not evidence that the collision parity object is already an affine Soergel
+generator.
+
+The proper three-point face is carried by the universal monic cubic root
+cover.  This proper cubic family is finite flat of rank three.  On the ordered-root chart its
+discriminant is the squared product of the three root differences.  Each
+smooth pair diagonal has the normal slice $u^2=t$ plus an inert sheet, and
+the three pair can/variation clients glue through a common triple
+specialization.  The two adjacent variation vectors span the vanishing
+plane, with the negative $A_2$ pairing
+
+\[
+\begin{pmatrix}-2&1\\1&-2\end{pmatrix}.
+\]
+
+Its determinant is three.  Modulo two the diagonal entries disappear but
+the cross-pairings remain, giving the nondegenerate matrix
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.  This is an
+unexpected strengthening: modular reduction loses each isolated
+self-pairing while preserving the coupling between adjacent collision
+walls.  Finite $H^0$ base change is exact in this laboratory, but ordered
+normalization changes pair and triple special ranks; neither fact is a
+general derived or mixed nearby-cycle theorem.
+
+On the affine face, the additive Karoubi category
+$\operatorname{Proj}(A_K)$ of the rank-one Bernstein affine Hecke algebra is
+an honest categorical receiver.  The regular projective represents the
+algebra through its endomorphisms, the central Laurent invariant acts
+naturally, and the generic spherical idempotent produces a projective
+$A_Ke_+$.  At $q=1$ in characteristic two its denominator vanishes and
+$T+1$ becomes the square-zero radical.  More sharply,
+
+\[
+H_1(\mathbb F_2)\;\cong\;\mathbb F_2[C_2],\qquad T\longmapsto g,
+\]
+
+as algebras: all sixteen products in the two four-element algebras agree.
+Consequently their finite module categories are exactly equivalent, and the
+specialized regular Hecke projective corresponds to the regular collision
+local system before $K_0$.  This equivalence applies to collision local
+systems whose monodromy factors through $C_2$; it does not identify the
+projective category with the monoidal diagrammatic Hecke category.
+
+The metric face globalizes the pair cylinder over the finite ordered
+three-point configuration space.  The $S_3$-invariant Kähler metric
+
+\[
+\sum_{i<j}|d\log(x_i-x_j)|^2+\sum_i|dx_i|^2
+\]
+
+is positive and complete both toward collision and the affine end.  Blowing
+up the triple diagonal gives the exceptional $\mathbb P^1$ with the three
+pair directions $0,-1,\infty$.  In $b=qa$ coordinates the logarithmic block
+has radial coefficient three and the relative fold retains the connection
+and positive Schur residual
+
+\[
+\frac23\bigl(A^2-AB+B^2\bigr),\qquad
+A=1/q,\quad B=1/(1+q).
+\]
+
+The shape receiver is therefore the pair of pants, and the retained radial,
+connection, and Schur data reconstruct the original block exactly.  More
+generally the common-dilation norm for $n$ ordered points is
+$\binom n2$, reading the incidence count of pair walls directly from the
+metric residue.
+
+The topological face distinguishes root permutation from central winding.
+The braid abelianization gives $B_3\to\mathbb Z$ and, after choosing positive
+orientation and the length-two alcove normalization, the guarded map
+
+\[
+\omega(\beta)=2\,\exp(\beta)\in2\mathbb Z.
+\]
+
+The full twist has trivial $S_3$ permutation, exponent six, and affine
+weight twelve.  Thus the weight receiver recovers central information lost
+by root permutation, although the exponent-zero braid
+$\sigma_1\sigma_2^{-1}$ proves that the map remains a quotient rather than
+an equivalence.
+
+These faces form the 48-field **CategoricalWallTotalizer**.  Their relation
+clarifies every original lineage.  The poly/factorization line supplies the
+discriminant and collision incidence; object-per-dimension keeps stalks,
+extensions, forms, projectives, metrics, and coherence cells in their native
+degrees; ETP hosts their mixed-arity operations and guarded adapters; EML is
+still a possible analytic refinement inside a fibre rather than a universal
+categorical identification; and fold is the loss-and-reconstruction ledger
+that joins the receivers.  The old topological line supplies braid,
+covering, and boundary information that algebraic permutation alone loses.
+
+Search V3 operates directly on the typed atlas through a digest-keyed,
+disposable SQLite metadata index while the append-only JSONL sources remain
+authority.  It selects informative scale, receiver, stratum, level, and
+metric charts, schedules horns first, and permits three-axis relaxation only
+through a registered commuting cube.  Pairwise squares do not silently
+stand in for cubical coherence.  Masked modular and metric holdouts pass, and
+the published Theory 155 root recovers both the complete lower horn and the
+one-face strong residual without an overlay.  The driver proposes and cannot
+promote.
+
+The classic Hodge, categorical Kähler Conjecture 5.8, and discrete-Lie
+tracks gain exact laboratories, not proofs.  The missing algebraic-cycle
+pass, all-Hilbert dagger comparison, and higher-rank rigidity remain named
+atlas residuals.
 
 > **Freeze evidence, not ontology.**
 

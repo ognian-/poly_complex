@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 154, opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 155, opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -11,6 +11,57 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 155 -- from the lower filler to the strong categorical face
+
+Theory 155 resolves most of the concrete successor coordinates named by
+Theory 154.  The modular collision extension is now visible in a genuine
+proper-even parity object before $K_0$; the proper cubic cover coherently
+glues all three pair clients at finite $H^0$; the affine Bernstein algebra
+has an honest projective-category receiver; the finite Hecke and collision
+module categories agree exactly at $q=1$ over $\mathbb F_2$; the local
+metric cylinder globalizes to an $S_3$-invariant logarithmic Kähler
+laboratory; and oriented braid exponent gives a guarded affine-weight map.
+Persistent indexing and registered commuting cubes make current-root V3
+search practical without changing proof authority.
+
+The next frontier should attack the remaining strong face while exploiting
+the new lower closure:
+
+1. construct the smallest diagrammatic affine-to-collision comparison
+   candidate, starting from the rank-one generator, its square-zero
+   characteristic-two specialization, and the proper-even parity object;
+   test monoidality on the first nontrivial convolution rather than assuming
+   it from the module-category equivalence;
+2. lift the natural Bernstein central action toward a half-braiding and
+   retain the first failed hexagon or naturality square as a categorical
+   obstruction if no lift exists;
+3. replace the finite-stalk overlap square by a derived multi-parameter nearby
+   client on the cubic discriminant, tracking filtration, normalization, and
+   base-change residuals separately;
+4. transport the wonderful scale--shape metric through a compact stratified
+   Kähler model, preserving the radial coefficient, connection, Schur
+   residual, and boundary incidence under fold rather than demanding a
+   smooth extension across the divisor;
+5. seek a categorical central winding object whose decategorification is
+   $\omega(\beta)=2\exp(\beta)$ and whose kernel remembers pure braid data;
+   compare it with the prospective half-braiding without identifying the two;
+6. run current-root V3 horn and multi-input searches over every new object,
+   gradually adding relaxation axes only through registered commuting cubes;
+   the engine should expose candidates and guard debt, while external
+   adjudication alone may add proofs to the atlas;
+7. use the three benchmark tracks as clients of these constructions: ask
+   whether the derived boundary package helps the classic Hodge cycle pass,
+   whether the categorical metric comparison advances categorical-Kähler
+   Conjecture 5.8, and whether the central extension supplies a higher-rank
+   discrete-Lie invariant.
+
+The preferred outcome is an actual strong filler, but a source-bounded
+non-fillability or obstruction theorem would be equally valuable.  The
+module-category equivalence is strong enough to make the comparison
+question precise and weak enough that it does not predetermine its answer.
 
 > **Freeze evidence, not ontology.**
 

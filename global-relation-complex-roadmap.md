@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 160, opened 2026-09-04
+Status: **long-range project roadmap through Theory 161, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,87 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 161 -- construct the missing descent witnesses
+
+Theory 161 validates relative-fibre structure as a cross-continent search
+language. Its strongest positive result is the literal identification of the
+level-two tropical Hasse complex with the (C_2(mathbf F_2)) symplectic
+building. Its strongest negative result is equally reusable: finite clean
+base change does not justify passage through an inverse limit. Between them,
+categorified divided incidence, richer Möbius receivers, pointwise witnesses,
+mixed jets, Weil--Deligne quotients, and folded EML branch descent show that a
+quotient becomes useful only when its fibre, constancy law, and reconstruction
+residual are retained.
+
+The next campaigns should pursue eight coupled frontiers.
+
+1. **Fill the rich Möbius horn.** Three of six scalar comparisons now lift to
+   determinant-line or chain receivers. Construct one missing
+   recurrence-to-chain or recurrence-to-determinant transformation and test
+   its two-dimensional coherence. The common incidence-algebra schema should
+   generate candidates on Boolean, divisor, and other locally finite posets,
+   but it must not identify their posets or coefficient functors.
+
+2. **Develop the tropical/building identification vertically.** Determine
+   exactly which part of the level-(m) signed complex maps to finite
+   symplectic buildings, congruence quotients, or Tits/Steinberg receivers.
+   Move beyond genus two only through a symbolic indexed construction. Build
+   the cone-stack refinement or record its failed descent cocycle; do not
+   replace it by the coarse colimit.
+
+3. **Raise the discrete-Lie corridor.** Add a genuine thick affine (C_2) or
+   another rank-two building client with parabolic types, apartments, Hecke
+   action, radial-fold residual, and boundary response. Compare its
+   coefficient-object category to the tested Weil--Deligne tensor/quotient
+   category. A shared (q) remains a routing feature until a functor exists.
+
+4. **Turn pointwise witnesses into functorial stability data.** Generalize the
+   rank-two diagonal cone/Farkas equivalence to a small reductive or explicitly
+   nonreductive action and let odd modules modify the tested receiver rather
+   than merely accompany it. For the semiabelian lane, construct the smallest
+   normal-quotient or mixed-period map receiving the total first and
+   off-diagonal second jets. Keep the preliminary source theorem guarded.
+
+5. **Resolve the completion square honestly.** Let the inverse-limit
+   counterexample guide a derived, condensed/solid, or bornological comparison
+   with hypotheses strong enough for base change. Compute a first completed
+   Hochschild/cyclic client only after fixing coefficient category and
+   topology. This is also the natural place to reconnect the paused
+   condensed/perfectoid lane; no canonical
+   (mathbf C)-to-(mathbf Z_p) comparison should be guessed.
+
+6. **Complete one bounded Lawvere--Anick model.** Promote the Boolean
+   multiobject skeleton from ANF normal forms to an explicit enveloping
+   ringoid, admissible order, terminating/confluent presentation, and resolved
+   critical pairs. In parallel, lift folded EML from bounded branch addresses
+   to a sheaf of local elementary germs. Parameterize compact trace/cotrace by
+   enrichment so linear and relational snakes share an equation schema
+   without sharing trace semantics.
+
+7. **Make relative-fibre search prospective by default.** Mask new quotient
+   and comparison cells before feature calculation. Search on kernel/fibre,
+   descent constancy, lost receiver, reconstruction witness, coefficient, and
+   variance; then relax at most two axes and preserve every mismatch. Reuse
+   the five new rule schemas recursively and measure whether they discover new
+   fillers rather than merely retrieving Theory 161.
+
+8. **Use the standing conjectures as construction tests.** Classic Hodge still
+   needs the arbitrary-class algebraic-cycle pass and full comparison.
+   Categorical Kähler Conjecture 5.8 still needs an all-Hilbert global dagger
+   comparison. Discrete-Lie needs affine lattice transfer; Langlands needs
+   parameter and automorphic categories with reciprocity; prime asymptotics
+   needs analytic continuation and cancellation. Progress means building one
+   missing map or a sharper obstruction, not moving a score.
+
+The 10,478-production grammar and 182,659-record root make every Theory 161
+route, counterexample, and open horn available to the common multi-input
+driver. The next high-value centre is the intersection of items 1, 2, and 3:
+a receiver-valued incidence construction transported through level/building
+quotients, with the completion and EML/Lawvere lanes retained as orthogonal
+tests of the same descent grammar.
 
 > **Freeze evidence, not ontology.**
 

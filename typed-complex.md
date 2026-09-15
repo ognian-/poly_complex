@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 160; each theorem retains
+Status: **cumulative integration map through Theory 161; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -21,6 +21,10 @@ external EML source:
 
 external Kähler and toric sources:
   arXiv:2609.14435v1 and arXiv:2609.14315v1, content-pinned
+
+external tropical-level and semiabelian sources:
+  arXiv:2609.14895v1 and arXiv:2609.14927v1, content-pinned;
+  the latter remains explicitly preliminary
 ```
 
 This document does not merge the two Git histories, mutate either theorem
@@ -29,6 +33,141 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 161 -- relative fibres, level structures, and witnessed descent
+
+Theory 161 makes the phrase *same total, different fibres* operational. A
+typed object now records not only its total carrier, but its base or level,
+coefficient fibre, quotient map, descent predicate, reconstruction witness,
+and the receiver lost by passage to the quotient. This is the common shape
+behind divided-power cardinality, congruence level, point support, mixed Betti
+coordinates, coefficient completion, building folds, and shared EML DAGs. It
+is a reusable interface, not an assertion that those clients are one object.
+
+The divided-power sector is lifted from coefficients to labelled coloured
+finite sets. Subset cuts and colourwise shuffles satisfy the relevant
+Beck--Chevalley and bialgebra squares; cardinality gives Vandermonde. The
+ordinary monomial basis fails multiplicativity by the exact
+shuffle/automorphism fibre, beginning with coefficient (1) versus (2).
+Thus the earlier divided-power repair now has a categorified witness, but no
+general Hall algebra or exact-category realization is inferred.
+
+The four scalar routes to (mu(n)) acquire richer receivers. For squarefree
+support the open divisor complex is a simplex boundary, its alternating
+maximal-flag cycle is primitive, and prime permutations act on its top line by
+the determinant sign. The divisor-to-cyclic-subgroup map is an integral chain
+isomorphism. Three of the six pairwise comparisons therefore lift above the
+integer receiver; the full receiver-valued tetrahedral three-cell remains an
+open horn. Boolean ANF later supplies a second exact client of the same
+locally-finite-poset incidence--Möbius schema, with its different poset and
+coefficient convention retained.
+
+The source-pinned genus-two level construction is reconstructed directly for
+levels (2,3,4,5), with cell counts
+
+\[
+(15,45,15),\quad(40,240,160),\quad(120,1440,960),\quad
+(312,9360,6240).
+\]
+
+A level-5 triple proves that pairwise isotropic edges do not determine a
+signed ternary face. Reduction
+(Delta_2[4]\toDelta_2[2]) is a simplicial surjection with eight-element
+vertex fibres, while odd coprime Chinese remaindering retains a two-valued
+relative-sign torsor. Most strikingly, an independent construction shows
+
+\[
+\boxed{\text{the vertex--triangle Hasse complex of }\Delta_2[2]
+       \cong W(3,2),}
+\]
+
+the spherical (C_2) symplectic building over (mathbf F_2). This is a
+literal incidence isomorphism. It is not an affine (A_2) apartment: two
+versus three vertex types and their link geometry give an explicit separator.
+The source's Tits quotient, Steinberg summand, and weight-zero compact-support
+comparison remain at their stated scope.
+
+Pointwise stability is extended to (T=(mathbf G_m)^2). Across 24,000 exact
+support/weight/character fixtures, membership in the active rational cone is
+equivalent to an integral monomial witness; failure gives an integral Farkas
+separator. A global cone and a point-support cone can give opposite answers.
+Odd conormal rank and ordinary/super Hilbert packets distinguish four
+supergeometries with the same reduction. The cross-phase audit caught and
+repaired a Python chained-comparison error in the separate unimodular-
+covariance fixture; all nine corrected checks pass, while the 24,000 cone
+tests were unaffected.
+
+The preliminary semiabelian source is ingested with all hypotheses intact.
+For (c=t-wb), total differentiation contains the term (-w\,db) omitted by
+the Betti-leaf derivative, and the Hessian contains the symmetric off-diagonal
+(w)--(b) interaction. Exact realification, linear quotient,
+central-bracket, determinantal-stratum, height, and 175 quadratic
+nef-compensation fixtures supply useful receivers. They neither reprove the
+source's dense-torsion/full-rank theorem nor identify its normal
+mixed-Shimura quotient formula with the linear shadows.
+
+Coefficient fibres expose a sharp completion wall. The two-periodic cyclic
+resolution over trivial (mathbf F_p)-coefficients gives positive homology
+exactly when (p\mid n); ((g-1)^p=0) in (mathbf F_p[C_p]). Finite group
+rings carry an exact Frobenius trace/cotrace snake. The rings
+((mathbf Z/p^k)[T]/T^d) form a surjective two-depth system, but
+
+\[
+(\varprojlim_k\mathbf Z/2^k)\otimes\mathbf Q\ne
+\varprojlim_k((\mathbf Z/2^k)\otimes\mathbf Q),
+\]
+
+as witnessed by the compatible 2-adic unit. Completion is therefore not an
+untyped relabeling, and no complex-bornological/adic cyclic comparison is
+installed.
+
+Small Weil--Deligne objects satisfy
+(Phi NPhi^{-1}=qN), close under the tested tensor rule, admit an explicit
+rank-three-to-rank-two quotient, and retain the rank-drop family
+((Phi,tN)). Equality of building thickness and Frobenius parameter (q)
+is only an arithmetic port. Folded EML gives another exact quotient
+laboratory: a seven-gate repeated tree hash-conses to three gates while value,
+fifth-order jet, and reverse derivative descend. Unfolded logarithm branches
+descend precisely when branch addresses are constant on occurrence fibres.
+The five-leaf associahedron has its expected 14 vertices and 21 edges, but an
+explicit regular-domain counterexample proves that its rotations are syntax,
+not EML equalities.
+
+The bounded Boolean Lawvere skeleton on objects (0,1,2) has exhaustive
+cartesian product witnesses. Möbius inversion on the Boolean cube gives all
+278 ANF normal forms through arity three. In finite relations, cup and cap
+satisfy both snake identities while trace of a deterministic map can be
+multivalued or empty. These results sharpen, rather than close, the
+Lawvere--Anick horn: an enveloping ringoid, admissible global order, complete
+critical-overlap resolution, and coefficient bimodule are still missing.
+
+The typed-complex unit through Theory 161 is therefore
+
+\[
+\boxed{(
+\text{total carrier and relative fibre},
+\text{level/base and quotient incidence},
+\text{operation, fold, or degeneration},
+\text{coefficient, branch, rank, and parity},
+\text{descent predicate and reconstruction witness},
+\text{receiver plus retained residual},
+\text{local/global/source guard},
+\text{all routes, negatives, opens, and authority}
+).}
+\]
+
+Five new guarded rule schemas--incidence--Möbius, compact snake,
+quotient-fibre descent, rank-stratified degeneration, and pointwise
+witness/separator--are available to reflection. Six masked bridges were
+recovered canonically; two-axis relaxation produced auditable near-neighbours
+with zero automatic promotion. The append-only grammar has 10,478
+productions. The atlas has 9,630 nodes, 10,992 edges, 4,751 higher cells,
+154,405 proof routes, and 2,881 residual signatures: 182,659 records. Classic
+Hodge, categorical Kähler Conjecture 5.8, higher-rank discrete-Lie rigidity,
+global Langlands/Fargues--Scholze, and prime asymptotics remain open at their
+explicit missing maps.
 
 > **Freeze evidence, not ontology.**
 

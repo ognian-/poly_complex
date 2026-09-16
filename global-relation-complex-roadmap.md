@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 166, opened 2026-09-04
+Status: **long-range project roadmap through Theory 167, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,33 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 167 -- navigate naturality squares, not just endpoint matches
+
+Theory 167 turns several former analogies into addressed local constructions.
+Fine occurrence actions, HDA cubes, integral sign lines, a finite Hodge
+completion and propagator, two-node semistable chain maps, a radius-one affine
+representation packet, an infinite arithmetic KMS carrier, and weighted
+tree/context/DAG semantics now occupy distinct but connected atlas charts.
+The counterfactual search graph is itself stored as a mathematical object; its
+failed held-out controller is a retained negative route.
+
+The next roadmap centre is **naturality before scale**.  Build a small category
+of cyclic complexes and test whether HodgePDCompletion and its propagator
+commute with genuine morphisms.  Globalize the semistable client one step to a
+proper family, complete one higher signed tree-transfer coherence, thicken the
+affine radius-one client to a bounded Bruhat--Tits ball, and compare the
+Toeplitz arithmetic dynamics with a sourced Bost--Connes corner.  In parallel,
+freeze a heterogeneous prospective search suite and test context, spectral,
+and multiscale controllers under equal cost.
+
+The desired atlas object is a naturality comparison nerve: edges are
+constructed adapters, 2-cells are commuting or defective squares, and higher
+cells record independent compositions.  This enriches reflection with lawful
+relations between relations while keeping classical Hodge, categorical
+Kahler, Satake/Langlands, prime asymptotics, and efficient factoring open.
 
 > **Freeze evidence, not ontology.**
 

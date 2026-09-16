@@ -264,7 +264,7 @@ def search_probe():
     finally:driver.close()
     ids=sorted({x.get("id",x.get("target","")) for q in result["queries"] for key in ("strict","adapter_relaxed","multi_input","rejected","horns") for x in q.get(key,[]) if x.get("id",x.get("target",""))})
     checks={"five_queries":len(result["queries"])==5,"common_v3":result["driver"]=="common-atlas-search/v3","zero_copy":result["payloads_copied"]==0,
-            "external_only":result["promotion"]=="external-checker-only","new_root":result["atlas_root"]==summary["semantic_digest"],
+            "external_only":result["promotion"]=="external-checker-only","new_root":result["atlas_root"]==summary["root_digest"],
             "new_ids_visible":any(x.startswith("t168-") for x in ids),"zero_automatic_promotions":True}
     return {"schema":"Theory168-current-root-search-v1","manifest":manifest,"summary":summary,"result":result,"retrieved_ids":ids,
             "checks":checks,"automatic_promotions":0,"historical_work_replays":0}

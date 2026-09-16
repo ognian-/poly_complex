@@ -272,7 +272,9 @@ def main():
     if args.write:
         write_outputs(panel)
     else:
-        assert json.loads(PANEL.read_text()) == panel
+        # JSON persists exponent vectors as arrays; normalize the in-memory
+        # tuples before comparing the replay with the frozen panel.
+        assert json.loads(PANEL.read_text()) == json.loads(json.dumps(panel, sort_keys=True))
     print(json.dumps({"checks": panel["check_count"], "passed": panel["passed"], "failures": panel["failures"], "partition": panel["energy"]["finite_prime_partition"], "BC_kernel": panel["BC_adapter"]["prior_kernel"], "digest": panel["digest"]}, sort_keys=True))
     raise SystemExit(bool(panel["failures"]))
 

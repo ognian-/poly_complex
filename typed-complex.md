@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 162; each theorem retains
+Status: **cumulative integration map through Theory 163; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -33,6 +33,94 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 163 -- multiplicity, moments, and adaptive descent
+
+Theory 163 adds a new typed layer between a rank statistic and a semantic
+quotient.  A declared finite chart
+
+\[
+X=\bigoplus_{\rho}X_\rho
+\]
+
+has local commuting grading operators (N_i|_{X_\rho}=\rho_i).  Polynomial
+operators (P(N)), binomial operators, finite-difference commutators,
+Vandermonde coproducts, shifted operation laws, and fold defects are therefore
+available only with their chart and coefficient ring attached.  Rational
+Lagrange projectors exist on separated finite spectra; modular collisions and
+equal-character/different-incidence pairs prevent treating them as universal
+invariants.
+
+The nonsquarefree Möbius frontier now has an actual carrier.  For an addressed
+exponent chart (e), the coloured occurrence quotient
+
+\[
+\pi:\mathcal B(O_e)^\circ\longrightarrow
+\left(\prod_p[0,e_p]\right)^\circ
+\]
+
+is an orbit map and a surjective map of augmented order-complex chains, with
+fibre (prod_p\binom{e_p}{a_p}).  Squarefree orientation pushes forward
+isomorphically.  If a colour repeats, an equal-colour transposition cancels
+the pushforward while the primitive source orientation survives in
+(ker\pi_*) with determinant isotropy.  The exponent target contracts, but
+the lost multiplicity is retained simultaneously by labelled fibres,
+prime-addressed Fitting lengths, divided-power coefficients, and weighted
+orbit operators.  The full exponent chart satisfies
+
+\[
+[D_p,U_p]=e_pI-2N_p.
+\]
+
+This is the first exact bridge among the factorization, rich-Möbius,
+object-per-dimension, polynomial-rank, cyclic-subgroup, and spectral lines.
+It is not yet a complete irreducible decomposition of the quotient kernel.
+
+The geometric client supplies a complementary lesson.  For fixed-degree
+effective zero-cycles, degree plus normalized histogram reconstructs every
+multiplicity and addition becomes a degree-weighted mixture.  Across degrees,
+normalization erases common scaling.  In the source-pinned
+Chow--Wasserstein model of arXiv:2609.15965v2, resolution fibres may collapse
+under the stated descent argument while distinct normalization branches over
+one Chow point remain separated even when all measure-only moments agree.
+Thus degree, resolution witness, normalization branch, metric, and source
+authority are separate type coordinates.  The source's degree-two endpoint
+repair is retained as a source-reconstructed analytic theorem with an
+independent finite symmetric-root check, not as a project proof of its global
+dependencies.
+
+Reflection now has a live operator layer.  A finite `OperatorChart` separates
+structural incidence from verified signed boundaries, quarantines
+hypothetical sidecars, and exposes structural, polynomial-rank, Hodge,
+weighted, isotypic, and grading-moment observers through a content-addressed
+cache.  A bounded outer controller reruns the common V3 driver, recomputes one
+observer tier at a time when collisions persist, delays new evidence by one
+round, and sends all candidates to an external review queue.  On a frozen
+synthetic interface benchmark, V3 and static Hodge each recover (0/1),
+active recomputation recovers (1/1), and full feedback adds one review-only
+candidate; every mode has zero promotions.  The benchmark establishes the
+orchestration mechanism, not arithmetic prevalence.
+
+The typed-complex unit through Theory 163 is therefore
+
+\[
+\boxed{(
+\text{carrier and local rank chart},
+\text{signed boundary authority},
+\text{multiplicity and symmetry packet},
+\text{metric/measure plus external degree},
+\text{normalization branch and address},
+\text{observer tower and residual},
+\text{source/proof authority and open horn}
+).}
+\]
+
+P3 wedge/Schouten and ETP pair/triple responses are exact grading clients;
+normalization branches give a Work2 hostile control.  Classic Hodge,
+categorical Kähler, higher-rank discrete Lie, global Langlands,
+condensed-perfectoid comparison, and prime asymptotics all remain open.
 
 > **Freeze evidence, not ontology.**
 

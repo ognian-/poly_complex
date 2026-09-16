@@ -144,7 +144,9 @@ def write_outputs(panel):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--write",action="store_true");args=parser.parse_args();p=build_panel()
     if args.write:write_outputs(p)
-    else:assert PANEL.exists() and json.loads(PANEL.read_text())==p
+    else:
+        persisted=json.loads(PANEL.read_text());canonical=json.loads(json.dumps(p))
+        assert PANEL.exists() and persisted==canonical
     print(json.dumps({"relation_checks":p["relations"]["total_checks"],"symmetry_units":len(p["symmetry"]["units"]),"checks":p["check_count"],"passed":p["passed"],"failures":p["failures"],"digest":p["digest"]},sort_keys=True));raise SystemExit(bool(p["failures"]))
 
 

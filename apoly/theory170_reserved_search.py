@@ -354,7 +354,10 @@ def build_panel():
     }
     raw = canonical(panel).encode()
     panel["digest"] = hashlib.sha256(raw).hexdigest()
-    return json.loads(json.dumps(panel)), ledger
+    # Persisted JSON normalizes tuple-valued state addresses to arrays.  Apply
+    # the same normalization in verifier mode so the prospective ledger is
+    # compared semantically rather than against Python container spelling.
+    return json.loads(json.dumps(panel)), json.loads(json.dumps(ledger))
 
 
 def write_outputs(panel, ledger):

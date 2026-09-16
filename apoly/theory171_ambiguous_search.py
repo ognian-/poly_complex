@@ -196,10 +196,11 @@ class Runner:
         for step in range(len(self.observers) + 1):
             candidates = nearest(self.train, tuple(trace)); targets = sorted({self.train[i]["target"] for i in candidates})
             prediction, confidence, unique = majority(self.train, candidates)
-            states.append({"candidates": candidates, "targets": targets, "available": available, "budget": budget, "prediction": prediction, "confidence": str(confidence), "terminal": len(targets) == 1})
-            if len(targets) == 1:
+            terminal = len(targets) == 1
+            observer = None if terminal else self.action(policy, candidates, available, budget, step, tuple(trace))
+            states.append({"candidates": candidates, "targets": targets, "available": available, "budget": budget, "prediction": prediction, "confidence": str(confidence), "terminal": terminal, "trace": tuple(trace), "next_action": observer})
+            if terminal:
                 break
-            observer = self.action(policy, candidates, available, budget, step, tuple(trace))
             if observer is None:
                 break
             response = client["responses"][observer]; trace.append((observer, response)); route.append(observer)
@@ -250,8 +251,7 @@ def build():
         for x in results:
             for state in x["states"]:
                 candidates = tuple(state["candidates"]); available = tuple(state["available"]); budget = state["budget"]
-                action = runner.action(name, candidates, available, budget, len(x["route"]), tuple(x["trace"])) if not state["terminal"] else None
-                all_states.append((name, candidates, tuple(state["targets"]), available, budget, action, state["terminal"]))
+                all_states.append((name, candidates, tuple(state["targets"]), available, budget, state["next_action"], state["terminal"]))
     raw_states = set(all_states); signatures = {(x[0], x[2], x[4], x[5], x[6]) for x in raw_states}
     graph = counterfactual(packet, rows, train)
     # Per-client oracle among frozen arms, used only after all arms have run.

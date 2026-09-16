@@ -457,7 +457,11 @@ def run(work, write=False):
         checks = {**phase_common(work, ENTRIES[work][0]), "prefix": data["prefix"]["all_exact"],
             "grammar": data["grammar"]["recursive_exact"], "atlas": data["atlas"]["prefix_exact"],
             "search": data["search"]["default_driver"] and data["search"]["payloads_copied"] == 0,
-            "integration": all(data["integration"].values()),
+            "integration": (data["integration"]["typed_theory162"]
+                            and data["integration"]["roadmap_theory162"]
+                            and data["integration"]["typed_rule"]
+                            and data["integration"]["roadmap_rule"]
+                            and data["integration"]["historical_work_replays"] == 0),
             "spine": data["spine"]["present"], "synthesis": data["synthesis"]["present"],
             "assurance": all(data["assurance"].values()), "zero_promotion": data["automatic_promotions"] == 0,
             "no_replay": data["historical_work_replays"] == 0}

@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 165; each theorem retains
+Status: **cumulative integration map through Theory 166; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -33,6 +33,62 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 166 -- semantic integral descent
+
+Theory 166 strengthens five interfaces at once.  The 38 endpoint cycles now
+pass through their native source semantics: 16 license exact orientation
+lines, 15 license guarded lines, and 7 frontier or separator cases remain
+visible but unpromoted.  Every line is a sign torsor; neither endpoint order
+nor search selects a canonical generator or retrofits a source boundary.
+
+The Young quotient is now integral.  A transitive orbit summand splits over a
+ring exactly when its orbit size is invertible, and over the integers its
+extension obstruction has that exact order.  Although 318 of 422 census
+summands are integrally nonsplit, the full kernel has one torsion-free
+product-sign homology line for repeated exponents and base-changes to every
+tested characteristic.  Thus object-per-dimension can store extension class,
+not only rational isotype and rank.
+
+A two-node barbell specialization is glued through three charts with pair
+overlaps edge, edge, vertex and a vertex triple overlap.  Its signed
+Čech--cellular totalization recovers Betti vector ((1,2,0)), while the
+specialization cone has ((0,0,2)).  Variation identifies the two vanishing
+loops with two normalization differences and two Gersten residues, equivariant
+under independent branch swaps and node exchange.
+
+Finite projective planes supply thick spherical (A_2(q)) buildings for
+(q=2,3,5).  Their projective-frame apartments span all (q^3) Steinberg
+homology dimensions, (BB^{\mathsf T}=qI+J), and chamber adjacency satisfies
+the (A_2) Hecke laws.  This embeds the earlier hexagon as an apartment type
+without confusing spherical thickness with an affine building or Satake.
+
+Finally, finite Gibbs matrix algebras satisfy 62,208 exact KMS checks, and a
+binary virtual arithmetic carrier performs shifts, phases, and formal energy
+with zero factor queries.  Möbius and factor-complex topology are optional,
+factor-dependent observers.  Succinct representation is therefore separated
+from factor recovery and from analytic completion.
+
+The typed unit through Theory 166 is
+
+\[
+\boxed{(
+\text{carrier and native source authority},
+\text{orientation torsor and attachment},
+\text{coefficient extension and base change},
+\text{Čech degree, specialization, and variation},
+\text{apartment, thickness, and Steinberg receiver},
+\text{finite KMS or virtual realization},
+\text{observer cost and retained residual},
+\text{external proof authority}
+).}
+\]
+
+Prospective native masks again have causal vector ((0,0,1,1)).  A genuine
+two-input current-root query copies no semantic payload and promotes nothing;
+independent reconstruction and formal shadows remain the authorities.
 
 > **Freeze evidence, not ontology.**
 

@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 165, opened 2026-09-04
+Status: **long-range project roadmap through Theory 166, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,45 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 166 -- semantic integral descent
+
+Theory 166 completes the finite pressure tests chosen by Theory 165.  Native
+source inspection turns 31 endpoint cycles into exact or guarded orientation
+torsors and withholds 7 frontier/separator cases.  Integral orbit extensions
+replace rational averaging, and their nonsplitting orders coexist with
+torsion-free determinant homology.  A genuine triple-overlap Čech model glues
+two local vanishing cycles.  Projective-plane buildings add spherical
+thickness, Steinberg apartment span, exact incidence spectra, and chamber
+Hecke laws.  Finite KMS identities coexist with a succinct factor-independent
+shift--phase--energy carrier and a detached factor observer.
+
+This changes the global atlas in three useful ways:
+
+1. A cell may carry a line without a generator, and semantic authority may
+   promote, guard, or refuse that line independently of endpoint topology.
+2. A fold residual may be an extension class or a totalized overlap degree,
+   not merely a kernel rank.
+3. Computational realization now records observer query cost, separating a
+   cheap semantic action from an expensive arithmetic receiver.
+
+The next roadmap frontier has four coupled targets.  First, test higher
+attachment coherence of the 31 orientation torsors over integral extension
+data.  Second, realize the two-node graph skeleton inside a source-native
+semistable algebraic family and construct sheaf-level nearby, monodromy, and
+weight objects.  Third, use the spherical residues to build a bounded thick
+affine client and a genuine parahoric comparison before reopening
+Satake/Langlands or lattice rigidity.  Fourth, place the virtual arithmetic
+core in an infinite operator-algebra carrier with controlled finite-state
+limits, leaving every factor observer and analytic cancellation hypothesis
+explicit.
+
+The reflection layer should search across orientation class, extension order,
+Čech overlap degree, Steinberg span, and query cost.  It remains a proposal
+engine: source-native construction, independent reconstruction, or formal
+proof is required before atlas promotion.
 
 > **Freeze evidence, not ontology.**
 

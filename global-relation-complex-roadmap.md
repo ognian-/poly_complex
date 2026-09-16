@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 162, opened 2026-09-04
+Status: **long-range project roadmap through Theory 163, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,71 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 163 -- multiplicity, moments, and adaptive descent
+
+Theory 163 fills the repeated-prime frontier from Theory 162 and makes active
+operator recomputation part of the discovery infrastructure.  Multiplicity
+is no longer a single exponent vector or scalar Möbius value.  It is a typed
+packet with a labelled occurrence chain, exponent quotient, determinant
+kernel class, Fitting lengths, divided-power coefficients, external cycle
+degree, weighted quotient operator, and branch/address residual.  Polynomial
+rank operators (P(N)) give these packets a common local calculus, but their
+charts and coefficient rings remain explicit.
+
+The atlas gains 614 records and the grammar 318 productions.  The current-root
+driver searches six new three-input intersections without copying semantic
+payloads.  Its strict returns are candidate visibility, not proof.  A separate
+four-mode ablation establishes that dynamic observer recomputation can expose
+a frozen hidden target which static retrieval and static Hodge spectra miss;
+the occurrence client used for that causal test remains deliberately
+synthetic until the native client is connected.
+
+The next campaigns should pursue seven coupled frontiers.
+
+1. **Replace the synthetic client by native arithmetic clients.** Export the
+   proved occurrence quotient, weighted operator, determinant kernel, and
+   Chow branch chart directly into `OperatorChart`.  Re-run the prospective
+   masks without using labels derived from the answers.
+
+2. **Decompose the multiplicity kernel.** Determine more of the
+   (prod_p\mathfrak S_{e_p})-isotypic structure of (ker\pi_*), compare it
+   to the weighted invariant sector, and test whether the Fitting and
+   divided-power receivers satisfy a guarded universal property.
+
+3. **Glue local polynomial-rank charts.** Construct transition maps and a
+   Čech obstruction for overlapping rank coordinates.  Establish precisely
+   when (P(N)) is a chain map, when its commutator is curvature, and when a
+   curved or relative receiver is required.
+
+4. **Scale signed operator search honestly.** Add verified boundary sidecars
+   to selected native atlas patches, then replace dense finite diagnostics by
+   sparse exact or certified numerical methods.  Unsigned incidence and
+   hypothetical completions must remain separate channels.
+
+5. **Use Chow normalization as a benchmark, not a shortcut.** Compare degree,
+   factor powers, Wasserstein geometry, resolution descent, and normalization
+   branches with higher-Chow and nearby-cycle constructions.  The decisive
+   Hodge gap remains an arbitrary algebraic-cycle construction and global
+   period comparison.
+
+6. **Reconnect the long-running benchmarks through explicit maps.** Seek the
+   categorical Kähler off-diagonal dagger comparison, an affine-building and
+   lattice-rigidity transfer for discrete Lie groups, a solid/condensed
+   comparison for completed multiplicity packets, and actual reciprocity
+   categories for Langlands.  Shared observers alone do not fill these horns.
+
+7. **Keep search self-catalytic but externally adjudicated.** Let collision
+   patterns propose new observers and rule schemas, retain all proof paths and
+   failures, and use prospective masks plus ablation to measure gains.  No
+   observer equality, spectrum, or grammar return may promote itself.
+
+This frontier advances a global theory of loss-labelled mathematical
+representations.  It does not prove the classic Hodge conjecture, categorical
+Kähler Conjecture 5.8, higher-rank lattice rigidity, global Langlands, or
+prime asymptotics.
 
 > **Freeze evidence, not ontology.**
 

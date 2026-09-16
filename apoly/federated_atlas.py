@@ -398,7 +398,20 @@ class FederatedAtlas:
         keys = ("collection", "ordinal", "name", "status", "lineage", "carrier", "coefficient",
                 "degree", "branch", "orientation", "locality", "scale", "receiver", "stratum",
                 "level", "variance", "metric", "authority", "quantifier")
-        return dict(zip(keys, row))
+        out = dict(zip(keys, row))
+        # Residual payloads live in their own normalized table.  Earlier search
+        # clients looked for these fields in ``records`` metadata and therefore
+        # silently replaced exact residual semantics with a generic fallback.
+        # Expose the normalized row without changing the persistent schema or
+        # copying the canonical payload.
+        residual = self.connection.execute(
+            "SELECT observer,kernel,zero_means FROM residuals WHERE record_id=?",
+            (record_id,),
+        ).fetchone()
+        if residual is not None:
+            out.update(zip(("observer", "kernel", "zero_means"), residual))
+            out["residual"] = residual[2]
+        return out
 
     def export_sqlite(self, path: Path):
         """Write a disposable metadata projection; payload bytes remain external."""

@@ -1,0 +1,120 @@
+{
+  "automatic_promotions": 0,
+  "budget": 8,
+  "contains_outcomes": false,
+  "costs": {
+    "boundary": 3,
+    "context": 1,
+    "cyclic": 3,
+    "derived": 4,
+    "domain": 3,
+    "fock": 4,
+    "integrality": 3,
+    "monodromy": 3,
+    "multiscale": 7,
+    "orientation": 1,
+    "parity": 1,
+    "phase": 2,
+    "rank": 1,
+    "robust": 4,
+    "signed": 3,
+    "stability": 1,
+    "topology": 4
+  },
+  "digest": "7f0e37f2b8621417297101dead61f9799ab8445544a980206e50696620fff0b0",
+  "fixture": "theory171-prospective-clients.json",
+  "fixture_digest": "b99bc182bfac94990938763be57d9771cac6c4eb2fbd841646b5e350744eed1c",
+  "historical_work_replays": 0,
+  "holdout_count": 8,
+  "observers": [
+    "boundary",
+    "context",
+    "cyclic",
+    "derived",
+    "domain",
+    "fock",
+    "integrality",
+    "monodromy",
+    "multiscale",
+    "orientation",
+    "parity",
+    "phase",
+    "rank",
+    "robust",
+    "signed",
+    "stability",
+    "topology"
+  ],
+  "policies": {
+    "exact-lookahead": {
+      "kind": "adaptive",
+      "rule": "maximize expected training accuracy, minimize expected cost, lexical tie break"
+    },
+    "fixed": {
+      "kind": "fixed",
+      "order": [
+        "context",
+        "orientation",
+        "parity",
+        "rank",
+        "stability",
+        "phase",
+        "boundary",
+        "cyclic",
+        "domain",
+        "integrality",
+        "monodromy",
+        "signed",
+        "derived",
+        "fock",
+        "robust",
+        "topology",
+        "multiscale"
+      ]
+    },
+    "greedy": {
+      "kind": "adaptive",
+      "rule": "maximum target-Gini reduction per cost; lexical tie break"
+    },
+    "multiscale-first": {
+      "first": "multiscale",
+      "kind": "adaptive",
+      "then": "greedy"
+    },
+    "reserved-risk": {
+      "first": "stability",
+      "kind": "guarded",
+      "reservation": 4,
+      "shifted": "robust",
+      "stable": "exact-lookahead"
+    },
+    "shift-guard": {
+      "first": "stability",
+      "kind": "guarded",
+      "shifted": "robust",
+      "stable": "greedy"
+    }
+  },
+  "prediction": "nearest training response rows on paid observations; lexical target majority on ties",
+  "primary_hypothesis": "reserved-risk strictly improves shifted-holdout accuracy over exact-lookahead and costs less on all holdouts than multiscale-first",
+  "schema": "Theory171-ambiguous-policy-freeze-v1",
+  "stop": "submit when nearest rows have one target, or when no affordable action remains",
+  "training_ids": [
+    "TR-0-0",
+    "TR-0-1",
+    "TR-1-0",
+    "TR-1-1",
+    "TR-2-0",
+    "TR-2-1",
+    "TR-3-0",
+    "TR-3-1",
+    "TR-4-0",
+    "TR-4-1",
+    "TR-5-0",
+    "TR-5-1",
+    "TR-6-0",
+    "TR-6-1",
+    "TR-7-0",
+    "TR-7-1"
+  ]
+}

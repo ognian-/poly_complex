@@ -1,0 +1,110 @@
+{
+  "automatic_promotions": 0,
+  "budget": 9,
+  "contains_outcomes": false,
+  "costs": {
+    "local": 1,
+    "multiscale": 8,
+    "noisy_drift": 2,
+    "orientation": 1,
+    "pair": 1,
+    "rank": 1,
+    "robust": 5
+  },
+  "digest": "1bd9950500a7e03626a3d730a585afce4117d241afc9b4e251aab92d2f8561f2",
+  "fixture": "theory172-latent-clients.json",
+  "fixture_digest": "149feb53f356be7750e36bc3ece3b2e4b507e5ffbfbebc1c9d16a7da0b0ebf9e",
+  "historical_work_replays": 0,
+  "policies": {
+    "cheap-fixed": {
+      "decoder": "training pair/local map",
+      "route": [
+        "local",
+        "pair"
+      ]
+    },
+    "multiscale-first": {
+      "decoder": "multiscale response",
+      "route": [
+        "multiscale"
+      ]
+    },
+    "noisy-flip": {
+      "decoder": "reverse local iff detector says shifted",
+      "route": [
+        "pair",
+        "local",
+        "noisy_drift"
+      ]
+    },
+    "noisy-gate": {
+      "conditional": "buy robust iff detector says shifted",
+      "decoder": "robust response if bought, otherwise training pair/local map",
+      "route": [
+        "pair",
+        "local",
+        "noisy_drift"
+      ]
+    },
+    "robust-reserve": {
+      "decoder": "robust response",
+      "route": [
+        "pair",
+        "robust"
+      ]
+    },
+    "training-exact": {
+      "decoder": "training pair/local map",
+      "route": [
+        "pair",
+        "local"
+      ],
+      "rule": "minimum-cost perfect training subset"
+    },
+    "training-greedy": {
+      "decoder": "training pair/local map",
+      "route": [
+        "pair",
+        "local"
+      ],
+      "rule": "cost-normalized training information gain"
+    }
+  },
+  "primary_hypothesis": "noisy-flip strictly improves shifted accuracy over training-exact but remains fallible; robust-reserve is exact and cheaper than multiscale-first; cheap, noisy-flip, and robust-reserve form a strict holdout Pareto chain",
+  "schema": "Theory172-latent-policy-freeze-v1",
+  "sealed_holdout_count": 16,
+  "training_ids": [
+    "TR-0-0-0",
+    "TR-0-0-1",
+    "TR-0-1-0",
+    "TR-0-1-1",
+    "TR-1-0-0",
+    "TR-1-0-1",
+    "TR-1-1-0",
+    "TR-1-1-1",
+    "TR-2-0-0",
+    "TR-2-0-1",
+    "TR-2-1-0",
+    "TR-2-1-1",
+    "TR-3-0-0",
+    "TR-3-0-1",
+    "TR-3-1-0",
+    "TR-3-1-1",
+    "TR-4-0-0",
+    "TR-4-0-1",
+    "TR-4-1-0",
+    "TR-4-1-1",
+    "TR-5-0-0",
+    "TR-5-0-1",
+    "TR-5-1-0",
+    "TR-5-1-1",
+    "TR-6-0-0",
+    "TR-6-0-1",
+    "TR-6-1-0",
+    "TR-6-1-1",
+    "TR-7-0-0",
+    "TR-7-0-1",
+    "TR-7-1-0",
+    "TR-7-1-1"
+  ]
+}

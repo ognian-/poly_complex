@@ -274,7 +274,11 @@ def main():
         p=write_policy_outputs();print(json.dumps({"policy_digest":p["digest"],"results_present":p["results_present"]},sort_keys=True));return
     panel,ledger=build_panel(not args.skip_multiscale)
     if args.write:write_outputs(panel,ledger)
-    elif not args.skip_multiscale:assert PANEL.exists() and json.loads(PANEL.read_text())==panel
+    elif not args.skip_multiscale:
+        # Compare in the persisted JSON domain: route words are tuples in memory
+        # and arrays after serialization, but carry identical evidence.
+        persisted=json.loads(PANEL.read_text());canonical=json.loads(json.dumps(panel))
+        assert PANEL.exists() and persisted==canonical
     print(json.dumps({"comparison":panel["comparison"],"counterfactual_states":ledger["state_count"],"multiscale_candidates":len(panel["multiscale"]["unique_candidate_ids"]),"checks":panel["check_count"],"passed":panel["passed"],"failures":panel["failures"],"digest":panel["digest"]},sort_keys=True));raise SystemExit(bool(panel["failures"]))
 
 

@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 166; each theorem retains
+Status: **cumulative integration map through Theory 167; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -25,6 +25,10 @@ external Kähler and toric sources:
 external tropical-level and semiabelian sources:
   arXiv:2609.14895v1 and arXiv:2609.14927v1, content-pinned;
   the latter remains explicitly preliminary
+
+Theory 167 campaign sources:
+  Wave 25 partial-action and automata proposals, independently corrected;
+  pinned Theory 157 Chow authority and Theory 166 successor frontiers
 ```
 
 This document does not merge the two Git histories, mutate either theorem
@@ -33,6 +37,51 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 167 -- partial actions, Hodge completion, and weighted contexts
+
+Theory 167 adds a layer in which *definedness itself* is typed.  A partial
+operation is no longer silently totalized; independent operations generate an
+HDA, while quotienting is separated into set congruence, equitable linear
+descent, relational image, and controller-bearing cascade.  This distinction
+lets the occurrence and exponent faces of factorization coexist without
+erasing the fibre that relates them.
+
+The HodgePDCompletion pilot adds a second compositional layer.  A finite cyclic
+complex equipped with an adapted splitting may acquire an acyclic dual pair,
+a nondegenerate quotient, a middle pairing twist, and a special propagator.
+The propagator decorates weighted trees; one-hole contexts retain attachment
+response; typed DAG folding introduces sharing with copy provenance.  Thus
+object-per-dimension becomes object-per-relative-rank: cubical degree,
+cohomological degree, filtration step, tree arity, and context depth are
+different addressed axes rather than one universal dimension semantics.
+
+The typed-complex unit through Theory 167 is
+
+\[
+\boxed{(
+\text{carrier/category/completion},
+\text{partial action and definedness},
+\text{incidence and orientation},
+\text{degree/filtration/arity/context},
+\text{pairing/splitting/propagator},
+\text{folded shadow plus relift residual},
+\text{local/global and coefficient guard},
+\text{controller/history/cost},
+\text{proof path, separator, and authority}
+).}
+\]
+
+New guarded productions include partial-action-to-HDA, equitable descent,
+fibre-controller cascade, HodgePD completion, semistable diagonal monodromy,
+apartment orientation, KMS completion, weighted context composition, typed
+tree-to-DAG fold, and counterfactual search action.  Their negative types are
+equally important: equitable descent is not an automaton congruence; an HDA is
+not a Peiffer or Koszul cell; finite Hodge completion is not classical Hodge;
+bounded nearby and affine models are not their global theories; a Moore
+quotient is not a portable controller; and search is not proof authority.
 
 > **Freeze evidence, not ontology.**
 

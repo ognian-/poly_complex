@@ -211,7 +211,16 @@ def route_ledger(last):
 
 
 def compute(work):
-    last=min(work-1,9615);masks=prospective_masks();search=actual_search();independent=independent_state();formal=formal_state();python=python_state();hostile=hostile_state();provenance=chain(last);ledger=route_ledger(last);orientation=orientation_reaudit()
+    last=min(work-1,9615)
+    # The first and final validation works execute the costly external paths.
+    # Intermediate works reuse their content-addressed panels while extending
+    # the commit/receipt ledger one step at a time.
+    if work not in (9609,9616) and PANEL.exists():
+        prior=load(PANEL.relative_to(ROOT));masks=load(MASKS.relative_to(ROOT));search=load(SEARCH.relative_to(ROOT))
+        independent=load(INDEPENDENT.relative_to(ROOT));formal=load(FORMAL.relative_to(ROOT));hostile=load(HOSTILE.relative_to(ROOT));python=prior["python"]
+    else:
+        masks=prospective_masks();search=actual_search();independent=independent_state();formal=formal_state();python=python_state();hostile=hostile_state()
+    provenance=chain(last);ledger=route_ledger(last);orientation=orientation_reaudit()
     return {"work":work,"orientation":orientation,"masks":masks,"search":search,
             "independent":independent,"formal":formal,"python":python,"hostile":hostile,
             "provenance":provenance,"ledger":ledger,"automatic_promotions":0,"historical_work_replays":0}

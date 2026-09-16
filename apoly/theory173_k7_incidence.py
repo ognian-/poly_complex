@@ -146,7 +146,7 @@ def compose_zero(left, right):
         by_middle.setdefault(column, []).append((row, value))
     residual = Counter()
     for middle, column, value in right["entries"]:
-        for row, other in by_middle.get(middle, ()): 
+        for row, other in by_middle.get(middle, ()):
             residual[(row, column)] += other * value
     return {key: value for key, value in residual.items() if value}
 

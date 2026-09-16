@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 164; each theorem retains
+Status: **cumulative integration map through Theory 165; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -33,6 +33,93 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 165 -- equivariant local descent and arithmetic dynamics
+
+Theory 165 turns five bounded ports from Theory 164 into family or explicit
+local constructions.  For an exponent vector (e), the colour group
+(G_e=\prod_iS_{e_i}) acts degreewise on occurrence flags.  Every exponent
+flag has stabilizer equal to the product of symmetric groups on its colour
+increments, and the kernel of the orbit map is the direct sum of reduced
+transitive permutation modules
+
+\[
+K_k\cong\bigoplus_{a\in D_e^{(k)}}
+\ker\bigl(\mathbb Q[G_e/H_a]\to\mathbb Q\bigr).
+\]
+
+Young's rule supplies the product-Specht multiplicities in characteristic
+zero.  The only kernel homology for a repeated pattern is the restricted
+determinant line in degree (\Omega-2); all other rational isotypes are
+acyclic.  This is a family theorem over (\mathbb Q), not a modular
+semisimplicity statement.
+
+Three rational charts (x=t, y=t/(t+1), z=1/t) now form an honest finite
+triple-overlap Čech client.  Its bounded polynomial (H^1) dimensions for
+budgets (0,1,2,3) are (6,3,0,0).  Coordinate, Jacobian, and Hessian
+cocycles compose exactly.  Pullback transports the square observable and its
+edge weights covariantly, while reusing the same coordinate formula does not.
+The denominator wall excludes characteristics (2,3,5) in this fixture.
+
+The local family (xy=t) supplies the missing specialization carrier.  The
+generic annulus has one vanishing loop; the special cross is contractible;
+normalization has branches (a,b); and the relative interval class maps to
+(b-a).  Endpoint identification kills that difference, and variation
+identifies the loop with the signed branch line.  This is a finite local
+chain comparison, not the derived nearby-cycle functor or a global
+semistable family.
+
+The occurrence (A_2) link extends to the thin affine window apartment.
+Coroot translations, the finite-Weyl retraction, orientation character, and
+regular Hecke operators satisfy their Coxeter, quadratic, and braid laws.
+Finite balls retain boundary leakage.  Thickness, Satake equivalence,
+lattice rigidity, and global Langlands remain absent.
+
+Signed incidence now scales beyond two fixtures.  An atlas-wide endpoint
+scan accepts exactly 38 higher cells with a unique primitive full-support
+unit cycle and rejects 4,745 others by typed causes.  The accepted sidecars
+close to a 227-cell signed chart with sparse Hodge ranks (70,108,38).
+Endpoint reconstruction licenses an algebraic boundary, but does not infer
+the source's semantic orientation.
+
+Finally, the factorization line gains a finite algebraic dynamics gateway.
+Multiplication shifts (U_m), formal prime-word energy (H), and cyclotomic
+phases satisfy
+
+\[
+U_mU_k=U_{mk},\qquad [H,U_m]=\log(m)U_m,\qquad
+E_rU_m=U_mE_{mr}.
+\]
+
+Finite partition traces, Möbius supertraces, Dirichlet inversion, and the
+factor-complex Euler/heat-supertrace port agree exactly.  These data are
+Bost--Connes-adjacent, but no (C^*)-completion, KMS classification, analytic
+continuation, prime cancellation, or polynomial-bit factorization algorithm
+has been produced.  The explicit cutoff carrier is itself exponential in the
+bit length of its endpoint.
+
+The typed unit through Theory 165 is therefore
+
+\[
+\boxed{(
+\text{equivariant carrier and stabilizer},
+\text{local charts, overlaps, and two-jets},
+\text{relative specialization and branch line},
+\text{affine apartment and Hecke parameter},
+\text{verified signed boundary and sparse certificate},
+\text{semigroup shift, energy, and phase},
+\text{analytic/algorithmic residual},
+\text{authority}
+).}
+\]
+
+Three prospectively frozen native masks all exhibit the same causal ablation:
+V3-only and static-spectral modes recover none; active recomputation and the
+full adaptive loop recover all; promotion remains external.  Search proposes
+connections in this typed space, while independent mathematics remains the
+source of truth.
 
 > **Freeze evidence, not ontology.**
 

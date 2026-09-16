@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 167; each theorem retains
+Status: **cumulative integration map through Theory 168; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -37,6 +37,42 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 168 -- naturality as a typed higher relation
+
+Theory 168 makes naturality itself part of the global relation complex.  A
+small category of cyclic CDGAs supports natural radical quotient, dual-pair
+extension, projection, propagator, and middle-twist transformations, while a
+nonadapted morphism leaves an explicit defect.  Parallel lanes construct a
+proper two-parameter semistable curve, the five-face signed K4 transfer law,
+a radius-two affine A2 building ball, and a sourced Bost--Connes corner
+comparison.  Each construction has its own authority and stopping boundary.
+
+The typed-complex unit through Theory 168 is
+
+\[
+\boxed{(
+\text{carrier and source category},
+\text{typed morphism or partial action},
+\text{operation, fold, or completion},
+\text{filtration/arity/radius/phase},
+\text{natural transformation or commuting square},
+\text{higher coherence cell or defective horn},
+\text{retained residual and relift data},
+\text{prospective observer/cost/history},
+\text{proof path, separator, and authority}
+).}
+\]
+
+The comparison nerve has filled cells only for checked equalities.  Missing
+Koszul signs, nonadapted splittings, diagonal information loss, bounded/global
+Hecke gaps, absent universal faithfulness, and unpaid search access remain
+unfilled horns.  Its cellular homology measures the evidence arrangement and
+is never substituted for source homology.  A prospectively frozen controller
+benchmark supplies 3,820 states and 23,040 observation squares; search is not
+proof and has zero promotion authority.
 
 > **Freeze evidence, not ontology.**
 

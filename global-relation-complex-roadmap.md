@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 167, opened 2026-09-04
+Status: **long-range project roadmap through Theory 168, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,34 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 168 -- fill selected residual squares one level higher
+
+Theory 168 completes the previous roadmap's six finite targets and assembles
+them into a naturality comparison nerve.  It proves strict naturality on a
+small HodgePDCompletion category, realizes the two-node shadow in a proper
+family, verifies the signed K4 boundary, detects new radius-two affine depth,
+places the arithmetic Toeplitz system against a sourced Bost--Connes corner,
+and runs a genuinely prospective heterogeneous controller comparison.
+
+The next roadmap centre is **homotopy-coherent residual filling**.  The first
+target is a correction 2-morphism for a splitting-changing Hodge map.  It
+should be compared with filtered logarithmic de Rham/nearby objects on the
+proper semistable family and with one higher signed-transfer boundary.  The
+affine and arithmetic lanes should meet through a sourced local
+Satake/parahoric square, not through a global Langlands claim.  A second
+pre-registered controller suite should test whether multiscale-first routing
+survives changed observer costs and a new lineage.
+
+The seven degree-one classes of the finite comparison catalogue are a
+prioritization device for missing fillers.  They are not source cohomology.
+Reflection may navigate them and propose 2- or 3-cells, but only native proof,
+independent reconstruction, formal checking, or a sharp negative result may
+change atlas authority.  Classical Hodge, categorical Kähler, general nearby
+cycles, Satake/Langlands, prime asymptotics, and universal controller
+portability remain open benchmark tracks.
 
 > **Freeze evidence, not ontology.**
 

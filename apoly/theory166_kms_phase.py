@@ -21,7 +21,7 @@ ROWS=[
  ("factor-observer-separation","Factor-observer separation theorem","Shift, phase, and formal energy make zero factor queries, while Mobius and factor-complex receivers attach as optional factor-dependent sidecars."),
  ("Mobius-sidecar","Finite Mobius observer sidecar","A finite factor-aware observer computes Mobius values with one factor query per index and remains detached from the virtual dynamics core."),
  ("thermodynamic-firewall","Finite-to-thermodynamic firewall","A finite Gibbs KMS state supplies neither an infinite-volume limit, a phase transition, nor a Bost--Connes C-star completion."),
- ("prime-algorithmic-firewall","Prime and algorithmic firewall","Succinct shifts do not compute Mobius without factors, prove cancellation or prime asymptotics, or yield polynomial-time integer factorization."),
+ ("prime-algorithmic-firewall","Prime and algorithmic firewall","Succinct shifts do not compute Mobius without factors, prove cancellation or prime asymptotics, or produce an efficient integer-factor routine."),
  ("finite-KMS-synthesis","Theory 166 finite-KMS synthesis","Exact finite KMS dynamics and a lazy factor-independent semigroup-phase core coexist with an explicitly optional factor observer and sharp analytic scope guards."),
 ]
 ENTRIES={9593+i:(f"theory166-{s}.md",t,b) for i,(s,t,b) in enumerate(ROWS)}

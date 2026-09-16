@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 163, opened 2026-09-04
+Status: **long-range project roadmap through Theory 164, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,90 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 164 -- native clients, isotypic descent, and local gluing
+
+Theory 164 converts the principal Theory 163 hypotheses into native finite
+clients.  The occurrence client is now the signed mapping cone of the actual
+order-complex map from labelled Boolean occurrence flags to exponent flags;
+the Chow clients use oriented support and normalization incidence.  On these
+carriers, prospective active-observer recovery retains the strict four-mode
+separation, and an actual current-root V3 run recovers the occurrence mask
+with zero copied payloads and no automatic promotion.
+
+The campaign exposes several new internal structures.  Rational central
+projectors split the colour kernel for the \(S_3\) and
+\(S_2\times S_2\) fixtures: the determinant character is the unique surviving
+top homology, while nontrivial standard sectors can remain as exact chain
+information.  Prime-weighted quotient data and isotypic kernel data are
+therefore complementary, not interchangeable.  Two overlapping rank charts
+produce a one-dimensional affine Čech obstruction detected by the second
+difference; quadratic refinement kills it, and coefficient reduction reveals
+a genuine characteristic wall.  A sparse exact backend agrees with dense
+Hodge calculations, and an endpoint-cycle criterion supplies two verified
+signed sidecars while refusing a receipt star that is not a boundary.
+
+The cross-lineage bridges also become more precise.  The normalization
+divisor \([a]-[b]\) is a Gersten/higher-Chow boundary precycle killed by nodal
+pushforward, and the corresponding branch connector becomes a topological
+loop after endpoint identification.  The occurrence source itself is the
+spherical Coxeter complex of type \(A_{\Omega-1}\); the colour group is the
+Young subgroup, and the determinant class is restricted apartment
+orientation.  The \(A_2\) hexagon is an affine-apartment vertex link, but no
+affine building or lattice action has been supplied.  Finally, the finite
+free presentation of \(\mathbb Z/p^e\) gives matching
+\(H_0\) and \(\operatorname{Tor}_1\) truncation packets over
+\(\mathbb Z/p^n\), with stabilization detecting \(e\).  This passes to the
+already justified finite condensed channel; unrestricted solid and
+perfectoid comparison remain open.
+
+The next campaigns should pursue eight coupled frontiers.
+
+1. **Generalize the colour-kernel theorem.** Compute the
+   \(\prod_i S_{e_i}\)-isotypic chain complex for arbitrary exponent patterns,
+   using induced representations and Specht data, and distinguish acyclic
+   information from homological determinant information.
+
+2. **Pass from two bounded charts to genuine descent.** Add a third chart,
+   non-affine transition functions, triple-overlap coherence, and higher Čech
+   obstructions.  Determine when rank curvature is a coordinate artifact and
+   when it represents an intrinsic obstruction.
+
+3. **Scale signed-sidecar discovery.** Apply the endpoint-cycle test across
+   atlas incidence, attach signs only when a boundary is verified, and use
+   sparse exact or certified spectral calculations to measure coverage and
+   failure modes.
+
+4. **Build the missing nearby-cycle comparison.** Replace the nodal quotient
+   analogy by an explicit local family such as \(xy=t\), with specialization,
+   monodromy, and a map comparing the Gersten boundary to its vanishing-cycle
+   or regulator receiver.
+
+5. **Promote the Coxeter link to an affine client.** Introduce translations,
+   thickness, Hecke operators, and a genuine group action before making any
+   building or discrete-Lie rigidity claim.
+
+6. **Test solid and perfectoid transport.** Prove or refute monoidal transport
+   of the finite \(p\)-primary packet, retain the Tor and transition data, and
+   study perfectoid base change without conflating finite condensed exactness
+   with unrestricted solidification.
+
+7. **Use native intersections prospectively.** Search Čech/isotypic/branch,
+   apartment/coefficient/factorization, and Chow/nearby/Hodge intersections
+   with frozen masks, matched ablations, and external adjudication.  Preserve
+   failed and alternative routes in the atlas.
+
+8. **Keep the three external benchmarks honest.** Classic Hodge still lacks
+   arbitrary cycle construction and a global period comparison; categorical
+   Kähler Conjecture 5.8 lacks its global dagger map; discrete-Lie rigidity
+   lacks an ambient lattice action.  Progress is measured by explicit maps,
+   not shared vocabulary.
+
+The resulting direction is no longer a synthetic search demonstration: it is
+a native, signed, representation-aware, locally glued testbed.  It is still a
+scoped testbed rather than a proof of any global benchmark.
 
 > **Freeze evidence, not ontology.**
 

@@ -1,0 +1,89 @@
+{
+  "automatic_promotions": 0,
+  "budget": 10,
+  "contains_outcomes": false,
+  "costs": {
+    "branch": 3,
+    "chain": 2,
+    "context": 1,
+    "dilation": 2,
+    "fibre": 3,
+    "multiscale": 5,
+    "pairing": 2,
+    "phase": 3,
+    "rank": 1,
+    "signed": 1,
+    "spectral": 3,
+    "topology": 4
+  },
+  "digest": "308afff88c36da39cc6098a4c16c9a406f3404056b964e092b3c719ee7969f0d",
+  "fixture": "theory170-prospective-clients.json",
+  "fixture_digest": "ea8774cf5791dd64f7514f580af5484e488a8995aea71413fe656fcd7e0e557e",
+  "historical_work_replays": 0,
+  "holdout_count": 6,
+  "observers": [
+    "branch",
+    "chain",
+    "context",
+    "dilation",
+    "fibre",
+    "multiscale",
+    "pairing",
+    "phase",
+    "rank",
+    "signed",
+    "spectral",
+    "topology"
+  ],
+  "policies": {
+    "fixed": {
+      "kind": "fixed",
+      "order": [
+        "context",
+        "rank",
+        "signed",
+        "chain",
+        "dilation",
+        "pairing",
+        "branch",
+        "fibre",
+        "phase",
+        "spectral",
+        "topology",
+        "multiscale"
+      ]
+    },
+    "greedy": {
+      "kind": "adaptive",
+      "rule": "maximum target-Gini reduction per cost; lexical tie break"
+    },
+    "multiscale-first": {
+      "first": "multiscale",
+      "kind": "adaptive",
+      "then": "greedy"
+    },
+    "reserved-lookahead": {
+      "kind": "adaptive",
+      "rule": "exact training cost-to-go; preserve cheapest decisive observer budget",
+      "tie_break": "accuracy, lower expected cost, lexical observer"
+    }
+  },
+  "prediction": "nearest training response rows on paid observations; unique lexical majority on ties",
+  "primary_hypothesis": "cost-to-go reservation weakly improves holdout accuracy and strictly improves mean holdout cost over multiscale-first",
+  "schema": "Theory170-policy-freeze-v1",
+  "stop": "submit when all nearest rows have one target, or when no affordable action remains",
+  "training_ids": [
+    "H0",
+    "HX",
+    "S0",
+    "T0",
+    "TX",
+    "A0",
+    "AX",
+    "B0",
+    "BX",
+    "F0",
+    "FN",
+    "C0"
+  ]
+}

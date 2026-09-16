@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 163; each theorem retains
+Status: **cumulative integration map through Theory 164; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -33,6 +33,90 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 164 -- native clients, isotypic descent, and local gluing
+
+Theory 164 replaces the synthetic multiplicity probe by two native operator
+clients.  The occurrence client is the signed mapping cone of the proved
+order-complex map
+
+\[
+\pi_*:C_*(\mathcal B(O_e)^\circ)\longrightarrow C_*(D_e^\circ),
+\]
+
+and the Chow client is the oriented support/normalization incidence nerve of
+an effective zero-cycle.  Prospective masks on the real carriers retain the
+Theory 163 causal pattern: V3 and static spectra recover (0/1), while active
+and full-adaptive modes recover (1/1).  The same pattern survives an actual
+current-root V3 run.  Prime-weighted incidence recovers the occurrence mask;
+external degree and normalization address recover the two Chow masks.  No
+mode can promote its own result.
+
+The colour kernel now has representation content.  For one colour of
+multiplicity three,
+
+\[
+K_0\cong2\,\mathrm{Std},\qquad
+K_1\cong\mathrm{sgn}\oplus2\,\mathrm{Std}.
+\]
+
+The standard part is an exact boundary isomorphism and the sign line is the
+unique homology.  The analogous (S_2\times S_2) computation has unique top
+homology (\chi_{11}).  Thus a quotient can lose both homological determinant
+data and acyclic nontrivial isotypes.  Isotypic data still cannot locate the
+repeated prime in the 12/18 hostile pair; the prime-weighted invariant sector
+does.  These receivers are complementary.
+
+Two overlapping rank charts with (n=m+1) give the first explicit bounded
+polynomial Čech complex.  Affine local polynomials have a one-dimensional
+overlap cokernel detected by (1,-2,1).  The values of (n^2) realize the class
+with value (2), while admitting quadratic local polynomials kills it.  The
+same value is the variation of the commutator curvature weights (1,3,5).
+Modulo two the separator vanishes; modulo three it persists.  This is
+cohomology of a degree-bounded observer sheaf, not of unrestricted polynomial
+functions.
+
+The signed operator layer now has an exact sparse backend and two verified
+sidecars on existing atlas squares.  A receipt-incidence star has no endpoint
+cycle and is deliberately rejected as a 2-boundary.  Sparse and dense Hodge
+ranks and traces agree on occurrence, Chow, Čech, and isotypic clients;
+row-sum and Rayleigh-residual statements remain certified bounds rather than
+complete spectra.
+
+Three guarded bridges sharpen the global picture.  The branch divisor
+\(\operatorname{div}(z)=[a]-[b]\) is an honest Gersten/higher-Chow boundary
+precycle; it dies under nodal pushforward, while a branch connector becomes a
+loop after endpoint identification.  An actual nearby-cycle functor is still
+missing.  More strongly, the occurrence source on \(\Omega\) labels is exactly
+the spherical Coxeter complex of type \(A_{\Omega-1}\); colour isotropy is its
+Young subgroup, and the determinant line is the restricted apartment
+orientation.  For \(\Omega=3\) this hexagon is a vertex link in the thin affine
+\(A_2\) apartment, not an affine building or lattice action.  Finally, the
+finite presentation of \(\mathbb Z/p^e\) yields
+
+\[
+H_0\cong\operatorname{Tor}_1\cong\mathbb Z/p^{\min(e,n)}
+\]
+
+after tensoring with \(\mathbb Z/p^n\).  The first stabilization index recovers
+\(e\) in the condensed finite-coefficient channel; the Tor term, unrestricted
+solidification, and perfectoid base change remain explicit residuals.
+
+The typed-complex unit through Theory 164 is therefore
+
+\[
+\boxed{(
+\text{native carrier and signed map},
+\text{quotient plus isotypic kernel},
+\text{local chart and Čech budget},
+\text{sparse operator and certificate},
+\text{branch/apartment/coefficient comparison},
+\text{lost datum and relift witness},
+\text{authority and open global horn}
+).}
+\]
 
 > **Freeze evidence, not ontology.**
 

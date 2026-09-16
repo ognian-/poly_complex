@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 164, opened 2026-09-04
+Status: **long-range project roadmap through Theory 165, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,72 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 165 -- equivariant local descent and arithmetic dynamics
+
+Theory 165 completes six of the eight explicit Theory 164 frontiers at their
+honest finite or family-level authority.  The occurrence quotient now has a
+characteristic-zero Young-subgroup theorem rather than a pair of character
+tables.  Three nonlinear charts give a genuine bounded Čech complex with
+triple coherence and covariant two-jet transport.  The nodal analogy becomes
+an explicit (xy=t) specialization/variation chain model.  The Coxeter link
+extends to a thin affine apartment with translations and a regular Hecke
+action.  Signed-sidecar discovery scales to all 4,783 current-root higher
+cells and accepts 38.  The factorization complex acquires exact algebraic
+shift--energy--phase dynamics and Möbius/Dirichlet traces.
+
+The campaign's most useful global lesson is a separation principle.  The
+same relation complex can retain all of the following at once without
+collapsing them:
+
+- a family theorem over (mathbb Q) and its unresolved modular extension;
+- a finite Čech calculation and unresolved unrestricted sheaf descent;
+- a local vanishing-cycle chain and unresolved derived/global nearby theory;
+- a thin affine Hecke client and unresolved building/Satake/Langlands data;
+- an endpoint-verified boundary and unresolved semantic orientation;
+- finite arithmetic dynamics and unresolved analytic completion,
+  equilibrium theory, prime cancellation, and bit-efficient algorithms.
+
+That separation is productive rather than merely defensive.  The determinant
+line now passes from occurrence kernels to affine Weyl orientation; relative
+boundaries pass from normalization intervals to Gersten divisors; Hessian
+cocycles pass through bounded descent; and factor-complex parity enters a
+Dirichlet supertrace.  None of those shared receivers identifies the source
+carriers.
+
+The next roadmap frontier should pressure-test four missing kinds of
+structure together.
+
+1. **Semantic orientation and higher attachment.** Revisit the 38 accepted
+   endpoint cycles in their native lineages.  Promote only those for which a
+   source operation or comparison supplies orientation; retain the rest as
+   algebraic sidecars.  Test relative-rank and object-per-dimension laws on
+   the resulting attached three-cells.
+
+2. **Integral equivariance and global specialization.** Replace rational
+   Young projectors by integral resolutions and modular extension data.
+   Glue two or more nodal charts into a semistable Čech/nearby client so that
+   monodromy, branch interchange, and specialization interact globally.
+
+3. **Thickness, completion, and virtuality.** Add a finite thick
+   (A_2(q)) building client and compare its spherical/affine Hecke data to
+   the occurrence apartment.  In parallel, replace the explicit arithmetic
+   cutoff by a succinct virtual correspondence and construct controlled
+   finite (C^*)- or KMS toy models before asking for Bost--Connes
+   completion.
+
+4. **Analytic and algorithmic witnesses.** Prime asymptotics require a
+   transfer, trace-formula, or cancellation mechanism absent from incidence
+   topology.  Efficient factorization requires succinct access that does not
+   assume divisors.  Search should target these missing witnesses, not infer
+   them from Möbius agreement.
+
+Three frozen native masks all require active typed recomputation, which is
+evidence that the reflection loop can expose real hidden distinctions.  It
+remains a proposal engine: the atlas stores candidates and losses, while
+external reconstruction, formalization, or proof supplies authority.
 
 > **Freeze evidence, not ontology.**
 

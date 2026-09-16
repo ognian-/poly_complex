@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 161, opened 2026-09-04
+Status: **long-range project roadmap through Theory 162, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,86 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 162 -- receiver-valued descent
+
+Theory 162 validates receiver choice and descent data as a productive centre
+of the global relation complex.  The rich squarefree Möbius horn is filled,
+the Work2 fifth-order obstruction becomes a universal shifted mapping family,
+three unrelated jumps become finite exit diagrams, degree-zero adic
+completion is computed without erasing its base-change wall, and the bounded
+Boolean Lawvere client acquires a genuine normalizer and resolution shadow.
+The search layer also demonstrates delayed candidate re-entry: a heuristic
+proposal becomes visible to later registered rules only when a subsequent V3
+round returns its identifier.  This improves discovery without changing
+authority.
+
+The next campaigns should pursue eight coupled frontiers.
+
+1. **Make rich Möbius coherence multiplicity-aware.** Replace radical support
+   by a labelled occurrence/exponent carrier and ask whether divided-power or
+   Fitting data admit a determinant-twisted recurrence complex.  A successful
+   lift must specialize to the squarefree tetrahedron and explain, rather than
+   discard, repeated-prime contraction.
+
+2. **Construct the first geometric Work2 transgression.** The universal
+   \(h_5\) mapping family is canonical, but no member is.  Seek a normal
+   function, higher-Chow boundary, regulator, or incidence class that selects
+   a section and accounts for the \(\mathbf Z/5\) lattice.  Failure should be
+   returned as an automorphism or integral-normalization obstruction, not as
+   a forced zero map.
+
+3. **Raise finite exit diagrams toward sheaf/exodromy semantics.** Build one
+   actual constructible sheaf or exit-path functor whose local model is the
+   tested two-stratum category.  Compare its specialization, nearby/vanishing
+   cycle, monodromy, and conormal data.  This is the natural bridge among EML
+   branch covers, Work2 rank degeneration, and factor collisions.
+
+4. **Continue completion in the correct coefficient category.** Compute a
+   first positive completed Hochschild/cyclic group under a declared derived,
+   bornological, solid, or condensed convention.  Reconnect condensed and
+   perfectoid charts only through an explicit comparison functor and a base-
+   change theorem strong enough to survive the existing p-adic counterexample.
+
+5. **Unbound the Lawvere--Anick client one controlled step.** Add arity three
+   as an object or a second finite algebra, construct its enveloping ringoid,
+   enumerate new critical overlaps, and measure whether the terminal bar
+   contraction agrees with an Anick differential.  In parallel, test whether
+   folded EML DAGs admit the same rule-resolution interface without confusing
+   analytic branches with Boolean coefficients.
+
+6. **Turn the determinant/building port into a chosen-map theorem.** The
+   building cycle rank \(q^4\) is correct and the sign receiver is shared, but
+   the Möbius line has no canonical apartment.  Add parabolic type, Hecke
+   action, boundary orientation, or an equivariant apartment average.  This is
+   the strongest immediate route toward the affine/discrete-Lie benchmark and
+   toward a genuine Steinberg receiver rather than a dimension match.
+
+7. **Use recursive search to propose descent hypotheses, not identities.**
+   Search over carrier, receiver, stratum, specialization, symmetry, residual,
+   and reconstruction witness.  Continue delayed re-entry, ablations, hostile
+   hard axes, and two-layer meta-grammar.  Prefer candidates that predict a
+   missing map or a falsifiable obstruction; retain rejected and longer proof
+   paths.  The current root contains 9,933 nodes, 11,295 edges, 4,770 higher
+   cells, 154,721 proof routes, and 2,965 residual signatures.
+
+8. **Keep the five standing conjectures as construction benchmarks.** Classic
+   Hodge still needs an arbitrary-class algebraic-cycle pass.  Categorical
+   Kähler Conjecture 5.8 still needs a global dagger-compatible section beyond
+   the finite shifted line.  Discrete-Lie needs an affine higher-rank transfer;
+   Langlands needs parameter and automorphic categories with reciprocity; and
+   prime asymptotics needs analytic continuation and cancellation.  A local
+   receiver is progress only when its missing global map remains visible.
+
+The 11,042-production grammar and 183,684-record atlas make every Theory 162
+result, alternative, negative, candidate, and open horn available to the
+common search driver.  The highest-value successor intersection is items 1,
+2, and 3: a multiplicity-aware oriented recurrence, a geometrically selected
+conormal transgression, and a constructible exit object that can compare their
+specializations.  Completion, rule resolution, and building geometry provide
+orthogonal coefficient, rewriting, and representation tests.
 
 > **Freeze evidence, not ontology.**
 

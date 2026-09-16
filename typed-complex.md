@@ -2,7 +2,7 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 161; each theorem retains
+Status: **cumulative integration map through Theory 162; each theorem retains
 its own declared scope and source boundary**.
 
 Source snapshots:
@@ -35,6 +35,101 @@ falsifiable route toward a global theory.
 The governing rule is inherited from Work 130:
 
 > **Freeze evidence, not ontology.**
+
+## Theory 162 -- receiver-valued descent
+
+Theory 162 turns the open phrase *compare these representations* into a more
+precise construction problem: choose the receiver in which a comparison is
+supposed to live, retain the descent data needed to reach that receiver, and
+record what is lost.  The common packet is
+
+\[
+(\text{carrier},\text{receiver},\text{quotient or stratum},
+ \text{specialization},\text{symmetry},\text{residual},
+ \text{reconstruction witness}).
+\]
+
+This is a reusable interface, not a claim that its clients are one object.
+
+The receiver-valued Möbius horn is now filled on ordered squarefree support.
+The signed sum of maximal Boolean flags is a primitive integral cycle; the
+terminal-divisor cone realizes the recurrence as a chain boundary; the
+divisor--cyclic-subgroup correspondence is a chain isomorphism; and the
+exterior generator maps to the same cycle.  All six pairwise faces among
+recurrence, divisor chains, the determinant line, and cyclic flags therefore
+cohere in the determinant-twisted receiver.  Forgetting the prime order does
+not leave a preferred sign: it descends to a determinant local system.
+Repeated primes remain an exponent/Fitting/divided-power residual rather than
+being silently identified with their radical support.
+
+The Work2 comparison is repaired by separating three gradings which earlier
+attempts flattened: polynomial weight, cellular degree, and cotangent-complex
+degree.  In the presentation of \(\operatorname{Gr}(2,5)\),
+
+\[
+h_4=c_1^4-3c_1^2c_2+c_2^2,
+\qquad
+h_5=c_1^5-4c_1^3c_2+3c_1c_2^2.
+\]
+
+At the origin both relations have zero ordinary Jacobian and occupy the
+shifted relation term of the cotangent complex.  The reversed Work2 clients
+at \(q=5,7\) have a one-dimensional shifted \(h_5\) channel although the
+unshifted degree-five channel vanishes.  Tensor--Hom adjunction therefore
+gives a canonical universal family
+
+\[
+W_q\longrightarrow L_{\operatorname{Gr}(2,5)}\otimes
+\operatorname{RHom}(W_q,L_{\operatorname{Gr}(2,5)})^\vee,
+\]
+
+but it does not choose a nonzero integral member.  The \(\mathbf Z/5\)
+residue remains the obstruction to pretending otherwise.  EML's fifth jet is
+a useful order calibration, not a map from analytic germs to the conormal
+line.
+
+Factor collision, the Work2 rank drop, and EML branch collision admit one
+finite two-stratum exit-category schema with a specialization arrow and an
+open-stratum involution.  Their fibres are respectively a sign line, a
+closed-only shifted line, and an invariant-plus-sign branch space.  This
+promotes rank jumps to finite constructible diagrams while also proving that
+rank equality alone does not identify them.  It is a bounded classifier, not
+the full infinity-categorical exodromy theorem.
+
+The coefficient lane now has an honest degree-zero completed receiver.  For
+the towers \((\mathbf Z/p^k)[C_p]\), \(p=2,3,5,7\), continuous
+\(HH_0=HC_0\) is defined by inverse limit and equals
+\(\mathbf Z_p[C_p]\).  The modular augmentation element satisfies the
+expected \(p\)-nilpotence, and the Work2 Smith class survives precisely at
+\(p=5\).  Inverse limit still fails to commute with rational base change.
+Positive completed cyclic homology and any solid/condensed comparison remain
+open; the degree-zero construction is deliberately not renamed as either.
+
+The Boolean Lawvere client is strengthened from a skeleton to a bounded
+rule-resolution laboratory.  The objects \(\mathbf F_2^n\), \(n=0,1,2\),
+and all maps give a 301-morphism linearized ringoid.  Algebraic normal form is
+unique for all 278 operations through arity three; the idempotence, ordering,
+and mod-two cancellation overlaps resolve; and the terminal object contracts
+positive bar chains.  This is an Anick-shaped bounded client, not a resolution
+of the unrestricted polynomial Lawvere theory.
+
+Orthogonal probes retain useful failures.  The natural Palm arrow length has
+a three-dimensional kernel and is not a Lip-norm on the full unit algebra.
+A trivial delta/F-gauge gr-zero loses Fitting multiplicity.  One exp--log
+block has a certified interval but not a global effective propagation
+theorem.  The symplectic building incidence graph has first Betti number
+\(q^4\) for \(q=2,3,5\), providing a Steinberg-sized receiver, while the
+Möbius line enters it only after a noncanonical apartment choice.
+
+Finally, the common V3 driver searched the Theory 161 root plus a typed
+Theory 162 overlay.  It recovered three masked clients, produced eleven
+candidates over two meta-layers, admitted conclusions only after later-round
+identifier re-entry, and reached a bounded three-round fixed point.  All
+candidates and rejected paths enter the atlas; none are automatically
+promoted.  The resulting global root has 183,684 virtual records and the
+grammar has 11,042 productions.  Search is now an effective visibility aid,
+while native panels, independent reconstruction, formal shadows, and human
+mathematical judgment remain the source of theorem authority.
 
 ## Theory 161 -- relative fibres, level structures, and witnessed descent
 

@@ -30,7 +30,11 @@ Seven scoped conclusions are established.
    \[
    \mathbb Q\{1,x\}[[u]]\,dx\wedge dy.
    \]
-   The two charge towers survive product totalization.  The identity
+   The two charge towers survive product totalization in the (u)-adically
+   complete negative-cyclic/second-kind receiver.  The (u,d) term is
+   related to the Connes direction only through the source-authorized curved
+   HKR comparison; no standalone matrix-factorization (B)-operator or
+   Laurent-periodic comparison is claimed.  The identity
    supertrace density of the displayed Koszul stabilization is zero, so a
    marked closed endomorphism or another factorization is an explicit
    residual rather than an assumed bridge.
@@ -104,6 +108,16 @@ Four relations are now visible enough to retain but not to promote:
 Search retains these candidates and their missing adapters.  It supplies no
 theorem authority.
 
+The inherited lineages are also re-evaluated explicitly.  Work2 gains a
+filtered and holonomy-sensitive way to separate observer vanishing from a
+native filler.  ETP gains local coefficient objects, oriented attachments,
+parity differentials, and completion-typed constraints.  EML gains possible
+ports into parity and continuation, but no new generator theorem.  Fold now
+reaches \(m_6/F_6\), object-per-dimension becomes a parity-plus-multi-rank
+calculus, and the persistent-Laplacian pair proves that spectral snapshots do
+not determine filtered attachment.  These are typed gains, not
+identifications of the lineages.
+
 ## Benchmark consequences
 
 Classic Hodge is sharpened but not solved: \(\rho\) is localized to one
@@ -125,4 +139,3 @@ The next high-value fronts are therefore concrete:
 
 No classic Hodge, categorical Kähler, discrete-Lie, global curved-HKR, or
 real-suspension theorem is claimed.
-

@@ -391,6 +391,8 @@ def reconstruct_curved():
     expected = {q for q in range(-7, 25)
                 if (q >= -7 and (q + 7) % 6 == 0) or (q >= -5 and (q + 5) % 6 == 0)}
     stored = load("theory182-cusp-twisted-de-Rham.json")
+    completion = load("theory182-cusp-charge-completion.json")
+    adapter = load("theory182-broader-curved-adapter.json")
     factorization = load("theory182-cusp-matrix-factorization.json")
     trace = load("theory182-cusp-factorization-trace.json")
     checks = {
@@ -406,6 +408,9 @@ def reconstruct_curved():
         "factorization_square": factorization["potential_identity"],
         "identity_density_zero": trace["identity_density_zero"],
         "marked_trace_open": trace["residual"].startswith("construct"),
+        "negative_cyclic_typed": completion["cyclic_typing"].startswith("u-adically"),
+        "periodic_not_constructed": completion["periodic_cyclic_typing"].endswith("not constructed"),
+        "Connes_guard_retained": "no standalone" in adapter["Connes_status"],
     }
     return seal({"schema": "Theory182-closure-curved-validation-v1", "slices": slices,
                  "checks": checks, "passed": sum(checks.values()),

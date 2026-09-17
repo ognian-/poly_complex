@@ -1,7 +1,7 @@
 # Broader curved scope
 
-**Claim 182.134.** No arbitrary potential, sheafified category, or nonzero factorization Chern character is inferred.
+**Claim 182.134.** No arbitrary potential, sheafified category, standalone matrix-factorization Connes operator, periodic comparison, or nonzero Chern character is inferred.
 
-The scoped machine-checkable phase record is `theory182-broader-curved-panel.json` (digest `69c3faca658de884101a250874927220c85b51cc6d8fadbaea0d9eebb1a8da3e`).
+The scoped machine-checkable phase record is `theory182-broader-curved-panel.json` (digest `ffb247e46d44e9be61f01f1e0a8bd57bee557a6aa90db557d7f91a2a69210773`).
 
 > **Freeze evidence, not ontology.**

@@ -278,6 +278,20 @@ def atlas_additions():
                       "target": "t182-" + target, "kind": kind, "strength": "typed-checked",
                       "lossy": "analogy" in kind, "open_frontier": "residual" in kind,
                       "reflects": True, "guards": GUARDS, "evidence": expected_evidence(13024)})
+    inherited_links = (
+        ("object-rank-input", "t171-work-10429", "object-per-dimension multi-rank input"),
+        ("ETP-input", "t158-etp", "typed finite-limit and constraint input"),
+        ("EML-fold-input", "t175-eml-fold", "branch-aware expression-fold input"),
+        ("Work2-input", "t175-support-union", "native support and filler input"),
+        ("typed-fold-input", "t179-typed-fold", "typed relation-fold input"),
+        ("spectral-input", "t179-relation-spectrum", "folded spectral-tension input"),
+    )
+    for ident, source, kind in inherited_links:
+        edges.append({"id": "t182-e-" + ident, "source": source,
+                      "target": "t182-recursive-engine", "kind": kind,
+                      "strength": "typed-search-input", "lossy": False,
+                      "open_frontier": False, "reflects": True,
+                      "guards": GUARDS, "evidence": expected_evidence(13024)})
     cell_rows = (
         ("anti-projector-square", ["involution", "minus projector", "rho"]),
         ("solid-reduction-square", ["completed comparison", "mod-two span map"]),

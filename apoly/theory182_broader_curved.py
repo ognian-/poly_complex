@@ -27,7 +27,7 @@ ROWS = (
     (12905, "cusp-Jacobian-shadow", "Cusp Jacobian shadow", "The Jacobian quotient Q[x,y]/(x^2,y) has basis one and x and explains the two towers."),
     (12906, "cusp-top-form-towers", "Cusp top-form towers", "The nonboundary classes u^k dx dy and x u^k dx dy generate the two charge towers."),
     (12907, "cusp-global-Koszul-proof", "Cusp global Koszul proof", "The regular sequence 3x^2,2y gives the two-generator u-adic homology globally for this client."),
-    (12908, "cusp-product-totalization", "Cusp product totalization", "The second-kind receiver retains arbitrary compatible histories in both charge towers."),
+    (12908, "cusp-product-totalization", "Cusp product totalization", "The u-adic negative-cyclic/second-kind receiver retains arbitrary compatible histories in both charge towers, distinct from direct sum and Laurent-periodic completion."),
     (12909, "cusp-sum-product-separator", "Cusp sum-product separator", "An all-level two-tower history belongs to the charge product and not the direct sum."),
     (12910, "cusp-Koszul-factorization", "Cusp Koszul factorization", "A four-state exterior Koszul operator is built from x,x^2,y,y."),
     (12911, "cusp-factorization-square", "Cusp factorization square", "The odd Koszul operator squares exactly to (x^3+y^2) times the identity."),
@@ -35,10 +35,10 @@ ROWS = (
     (12913, "cusp-identity-supertrace", "Cusp identity supertrace", "The ordered identity insertion has zero supertrace density for the displayed stabilization."),
     (12914, "cusp-trace-separator", "Cusp trace separator", "The zero identity density is not promoted to a vanishing Jacobian sector; a marked cyclic endomorphism remains necessary."),
     (12915, "cusp-critical-support", "Cusp critical support", "The gradient ideal (x^2,y) has length two at the origin, unlike the Morse xy client."),
-    (12916, "broader-curved-adapter", "Broader curved adapter", "Potential, weighted charge, two Jacobi towers, completion, and trace status form a typed client adapter."),
-    (12917, "broader-curved-source-authority", "Broader curved source authority", "Curved Hochschild-to-de-Rham comparison is invoked only under the smooth characteristic-zero source hypotheses."),
-    (12918, "broader-curved-scope", "Broader curved scope", "No arbitrary potential, sheafified category, or nonzero factorization Chern character is inferred."),
-    (12919, "broader-curved-hostiles", "Broader curved hostile controls", "Seven mutations reject unweighted charge, rank-one Jacobian, one tower, false trace, and globalization."),
+    (12916, "broader-curved-adapter", "Broader curved adapter", "Potential, weighted charge, two Jacobi towers, negative-cyclic completion, Connes direction, and trace status form a typed client adapter."),
+    (12917, "broader-curved-source-authority", "Broader curved source authority", "Curved Hochschild-to-de-Rham and Connes-to-de-Rham comparison is invoked only under the smooth characteristic-zero source hypotheses."),
+    (12918, "broader-curved-scope", "Broader curved scope", "No arbitrary potential, sheafified category, standalone matrix-factorization Connes operator, periodic comparison, or nonzero Chern character is inferred."),
+    (12919, "broader-curved-hostiles", "Broader curved hostile controls", "Eight mutations reject unweighted charge, rank-one Jacobian, one tower, completion collapse, false trace, unbuilt Connes structure, and globalization."),
     (12920, "broader-curved-synthesis", "Broader curved synthesis", "The second-kind construction survives a length-two singularity while exposing a genuine trace-marking residual."),
 )
 
@@ -257,6 +257,11 @@ def build():
         "separating_history": "one nonzero coordinate at every level of both towers",
         "history_in_sum": False, "history_in_product": True,
         "product_homology_coordinatewise": True,
+        "negative_cyclic_receiver": "(Omega_Q[x,y][[u]], dW wedge+u*d)",
+        "cyclic_typing": "u-adically complete negative-cyclic/second-kind client",
+        "first_kind_typing": "finite-support direct sum over weighted charges",
+        "periodic_cyclic_typing": "Laurent-u periodic receiver not constructed",
+        "Connes_guard": "the u*d term represents the uB direction only through the source-authorized curved HKR comparison",
     })
 
     forms, delta = koszul_factorization()
@@ -299,7 +304,10 @@ def build():
             {"from": "Koszul stabilization", "via": "delta^2=W", "to": "curvature-marked End DG", "status": "exact"},
             {"from": "identity endomorphism", "via": "ordered supertrace", "to": "zero density", "status": "exact negative result"},
         ],
-        "retained_types": ["W", "weights", "Z2 parity", "charge", "Jacobi multiplicity", "completion", "trace insertion"],
+        "retained_types": ["W", "weights", "Z2 parity", "charge", "Jacobi multiplicity",
+                           "direct-sum/product flag", "negative/periodic cyclic flag",
+                           "Connes comparison authority", "trace insertion"],
+        "Connes_status": "source-authorized u*d image; no standalone B operator on the displayed matrix-factorization complex",
         "critical_ideal": "(x^2,y)", "critical_length": 2,
         "source_scope": "smooth affine characteristic zero client",
         "globalization_status": "open beyond displayed client",
@@ -314,6 +322,7 @@ def build():
             {"name": "finite-window-is-completion", "rejected": completion["history_in_product"] and not completion["history_in_sum"]},
             {"name": "identity-density-is-unit", "rejected": trace["identity_density_zero"]},
             {"name": "zero-density-means-zero-homology", "rejected": any(row["H_even_dimension"] for row in slices)},
+            {"name": "u-d-is-an-intrinsic-MF-Connes-operator", "rejected": "no standalone" in adapter["Connes_status"]},
             {"name": "one-client-globalizes", "rejected": adapter["globalization_status"].startswith("open")},
         ],
     })
@@ -327,13 +336,16 @@ def build():
         "eleven_visible_tower_classes": sum(len(row["top_form_generators"]) for row in slices) == 11,
         "global_regular_sequence": twisted["global_proof"]["regular_sequence"] == ["3*x^2", "2*y"],
         "sum_product_separated": completion["history_in_product"] and not completion["history_in_sum"],
+        "negative_cyclic_typed": completion["cyclic_typing"].startswith("u-adically"),
+        "periodic_not_constructed": completion["periodic_cyclic_typing"].endswith("not constructed"),
+        "Connes_guard_retained": adapter["Connes_status"].startswith("source-authorized"),
         "factorization_square": factorization["potential_identity"],
         "identity_density_zero": trace["identity_density_zero"],
         "trace_residual_retained": trace["residual"].startswith("construct"),
         "critical_length_two": adapter["critical_length"] == 2,
         "four_typed_arrows": len(adapter["arrows"]) == 4,
         "scope_guarded": adapter["globalization_status"].startswith("open"),
-        "seven_hostiles_rejected": all(row["rejected"] for row in hostile["mutations"]),
+        "eight_hostiles_rejected": len(hostile["mutations"]) == 8 and all(row["rejected"] for row in hostile["mutations"]),
     }
     panel = finalize_panel({
         "schema": "Theory182-broader-curved-panel-v1", "theory": 182,

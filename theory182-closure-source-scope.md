@@ -4,6 +4,6 @@
 
 Ten source contracts and seven authority levels remain pinned beside native and heuristic layers.
 
-The scoped machine-checkable phase record is `theory182-actual-closure-panel.json` (digest `1812ea1020e1b9e70b7bcf7571e774aa98a5ea0d702895073f966457fcb3b0bc`).
+The scoped machine-checkable phase record is `theory182-actual-closure-panel.json` (digest `77d61ee640460452a9e6ee9b66b6ff8a687176fca9aa3599b67757eb020bc3bc`).
 
 > **Freeze evidence, not ontology.**

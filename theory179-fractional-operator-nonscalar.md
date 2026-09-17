@@ -1,0 +1,7 @@
+# Fractional realization operator is non-scalar
+
+**Claim 179.33.** Every truncation beyond the first level has distinct positive eigenvalues and nontrivial multiplicities.
+
+The scoped machine-checkable phase record is `theory179-fractional-realization-panel.json` (digest `4f816547207377623b9af9f5fa73a4df6eb74d49b1a9096fbeb21c816eaf4be4`).
+
+> **Freeze evidence, not ontology.**

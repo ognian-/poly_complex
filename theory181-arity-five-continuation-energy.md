@@ -1,0 +1,7 @@
+# Arity-five continuation energy
+
+**Claim 181.112.** Exact metric energy is integrated across every bounded adjacent-wall interval.
+
+The scoped machine-checkable phase record is `theory181-arity-five-transfer-panel.json` (digest `416174ce1971b0ffd995d28fc563f8a7ca7b5fe181055dffb4a2fb57f026f2a5`).
+
+> **Freeze evidence, not ontology.**

@@ -15,6 +15,64 @@ The governing rule is:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 184 -- secondary coherence, cyclic image, and atlas-wide stateful discovery
+
+Theory 184 makes the first atlas-wide deployment of ordered-state adapter
+discovery while keeping proof authority local.  All five parent collections
+are scanned, and all 31,269 parent nodes and edges receive either a typed
+proposal route or an explicit insufficient-state residual.  Sixteen masked
+counterfactual clients recover the intended adapter first, but their identical
+rankings split under exact checks into eight certifications and eight
+obstructions.  The split is the calibration: search exposes obligations;
+receiver-local mathematics decides them.
+
+The RDIC line acquires a general theorem.  If chain maps (f,g:C\to D) are
+related by (f-g=d_Dh+hd_C), their cones are explicitly isomorphic by
+
+\[
+T_h=\begin{pmatrix}1&h\\0&1\end{pmatrix}.
+\]
+
+For three paths, (k=h_{01}+h_{12}-h_{02}) is a degree-one cycle in the
+Hom complex.  A native secondary filler exists exactly when
+(k=d_Dq-qd_C).  A nonzero filled client and a closed nonfillable hostile
+client make the distinction between observer cancellation, free attachment,
+and native coherent filling exact.  Relative-rank addresses organize these
+cells, but no arbitrary real suspension or general coherent-diagram
+realization is inferred.
+
+The cusp line also becomes exact at its present boundary.  For
+(W=x^3+y^2), the even endomorphism basis
+((1,\theta_x\theta_y)) maps to the Jacobi basis ((1,x)) by
+
+\[
+\begin{pmatrix}0&0\\0&-6\end{pmatrix}.
+\]
+
+Thus the marked socle (u)-tower is an isomorphism, whereas the identity
+tower is kernel and the unit tower is a free rank-one cokernel.  The next
+curved problem is no longer to search for another mark on the same object,
+but to construct an alternate object, cotrace, or chain-level mixed-complex
+adapter capable of seeing the unit.
+
+The ordinary tensor/product comparison is now classified.  The image of
+(M\otimes_R R^I\to M^I) is precisely the set of families contained in one
+finitely generated submodule.  For a free module this is finite global basis
+support; for the directed perfectoid root union it is a uniform finite-stage
+bound.  Infinite free modules show sharply why flatness is insufficient.
+Completed, solid, and nuclear tensor products remain different functors whose
+image theorems require separately specified topologies and categories.
+
+The next roadmap centre is **chain-level state completion**: seek a
+unit-producing cotrace or prove its categorical obstruction, extend the Hom
+obstruction calculus to higher coherent diagrams, formulate a genuine
+solid/nuclear product-image theorem, and actively enrich the atlas records
+that currently lack enough state for a responsible proposal.  The Fermat
+regulator, classic Hodge, categorical Kähler, and discrete-Lie arithmeticity
+remain external benchmark receivers.
+
+> **Freeze evidence, not ontology.**
+
 ## Theory 183 -- spatial coherence, marked curvature, and stateful discovery
 
 Theory 183 turns three Theory 182 residuals into scoped mathematics.  The

@@ -1,0 +1,107 @@
+{
+  "absent_transition": "guard failure plus retained residual",
+  "digest": "0a1e1f295629d5bdd500bbcbb6559da439c7ac53e653a2633a9a20e90f4f5574",
+  "higher_cells": [
+    {
+      "commutes": true,
+      "name": "scan-record commute"
+    },
+    {
+      "commutes": false,
+      "name": "quotient-before-check",
+      "residual": "unsafe extraction"
+    }
+  ],
+  "schema": "Theory179-prospective-partial-automaton-v1",
+  "sink_state": null,
+  "state_coordinates": [
+    "domain",
+    "carrier",
+    "observation",
+    "adapter",
+    "obligation",
+    "authority",
+    "residual"
+  ],
+  "states": [
+    {
+      "authority": "input",
+      "id": "masked",
+      "residual": null
+    },
+    {
+      "authority": "observation",
+      "id": "occurrence-scanned",
+      "residual": null
+    },
+    {
+      "authority": "provenance",
+      "id": "history-recorded",
+      "residual": null
+    },
+    {
+      "authority": "search-only",
+      "id": "candidate-ranked",
+      "residual": null
+    },
+    {
+      "authority": "request",
+      "id": "checker-requested",
+      "residual": "unadjudicated"
+    },
+    {
+      "authority": "exact-checker",
+      "id": "certified",
+      "residual": null
+    },
+    {
+      "authority": "exact-negative",
+      "id": "obstructed",
+      "residual": "witness"
+    }
+  ],
+  "transitions": [
+    {
+      "guard": "typed carrier",
+      "name": "scan",
+      "source": "masked",
+      "target": "occurrence-scanned",
+      "track": "occurrence"
+    },
+    {
+      "guard": "feature provenance",
+      "name": "record",
+      "source": "occurrence-scanned",
+      "target": "history-recorded",
+      "track": "history"
+    },
+    {
+      "guard": "domain-sorted library",
+      "name": "rank",
+      "source": "history-recorded",
+      "target": "candidate-ranked",
+      "track": "search"
+    },
+    {
+      "guard": "no proof promotion",
+      "name": "request",
+      "source": "candidate-ranked",
+      "target": "checker-requested",
+      "track": "search"
+    },
+    {
+      "guard": "exact equality",
+      "name": "pass",
+      "source": "checker-requested",
+      "target": "certified",
+      "track": "checker"
+    },
+    {
+      "guard": "explicit witness",
+      "name": "fail",
+      "source": "checker-requested",
+      "target": "obstructed",
+      "track": "checker"
+    }
+  ]
+}

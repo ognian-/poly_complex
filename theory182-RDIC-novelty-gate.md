@@ -1,7 +1,7 @@
 # RDIC novelty gate
 
-**Claim 182.13.** Promotion requires a pair invisible to ordinary homology and scalar rank multisets but separated by native filtered attachment data.
+**Claim 182.175.** A promoted invariant must separate data invisible to ordinary homology and scalar rank multisets.
 
-The scoped machine-checkable phase record is `theory182-governance-panel.json` (digest `20fa76950efef07d4e7a23efb4f5504bb500e190925763412206a2d6d5773a04`).
+The scoped machine-checkable phase record is `theory182-RDIC-homology-panel.json` (digest `9dd62a0decd402fa0093742e48dc1681e2a23f8aa546df54696a7bdfc4f3e3df`).
 
 > **Freeze evidence, not ontology.**

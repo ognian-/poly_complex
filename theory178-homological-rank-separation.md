@@ -1,0 +1,7 @@
+# Homological/rank separation
+
+**Claim 178.83.** The middle object has homological degree one and trace rank three halves.
+
+The scoped machine-checkable phase record is `theory178-RDIC-attachment-panel.json` (digest `9ac5f88f02d1aba9a0d6271d050046019608594749aac0c6d42263db91a1ae10`).
+
+> **Freeze evidence, not ontology.**

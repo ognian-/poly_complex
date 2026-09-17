@@ -15,6 +15,45 @@ The governing rule is:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 182 -- exact detectors, sixth transfer, and real-rank homology
+
+Theory 182 decides two inherited comparison questions and turns RDIC homology
+from a direction note into two scoped mathematical receivers.  The selected
+Fermat cycle lies in a rank-one anti-invariant packet sector, but six primary
+detectors are provably blind; its Chow nontriviality is therefore localized
+to a higher regulator, a nonisotrivial spread, or arithmetic specialization.
+The displayed integral-perfectoid completed tensor/product comparison is
+sharply false: modulo two its image has finite coordinate span, while the
+successive-root sequence has unbounded span.
+
+The polynomial transfer reaches arity six.  All 155,245 admissible sixth
+obstructions and comparisons close, so the repaired arity-five data passes
+its first complete next-coherence audit.  The response fan now has 21 exact
+rational walls.  Curved comparison also survives beyond the Morse client:
+the cusp \(x^3+y^2\) has two Jacobi/charge towers.  Its zero identity
+supertrace exposes a marked-endomorphism residual rather than erasing the
+nonzero twisted homology.
+
+RDIC now has a strict real-rank filtered homology on face-monotone enriched
+incidence complexes.  It recovers integral cellular chains and torsion
+exactly.  Two filtered paths with the same ordinary complex, homology, rank
+multisets, and every snapshot Laplacian spectrum have different barcodes, so
+continuation is a genuinely new invariant.  A second q-free receiver removes
+integer degree while retaining parity, orientation, real multi-rank, and a
+square-zero odd attachment.  It is deliberately not promoted to a theory of
+real suspension objects.
+
+The next roadmap centre is **secondary detection and spatial coherent RDIC**:
+compute one anti-invariant regulator; classify positive repairs of the failed
+solid tensor comparison; find a marked cusp boundary--bulk class; and realize
+the projection attachment spatially before passing to homotopy-coherent
+attachments.  Arity-wall persistence, semisimple parity, and product-
+completion analogies remain search candidates with their missing adapters.
+Classic Hodge and categorical Kähler are sharpened benchmarks, while
+discrete-Lie is unchanged.
+
+> **Freeze evidence, not ontology.**
+
 ## Theory 181 -- selected incidence, next coherence, and source-native products
 
 Theory 181 replaces three former placeholders by scoped mathematical objects.

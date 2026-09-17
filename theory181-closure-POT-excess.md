@@ -4,6 +4,6 @@
 
 Virtual ranks zero and minus twenty-seven remain separated by rank-27 excess.
 
-The scoped machine-checkable phase record is `theory181-actual-closure-panel.json` (digest `d8c0f94b69cf540079d93b414c6f5ae3a8573149f182003c41b198668e09d163`).
+The scoped machine-checkable phase record is `theory181-actual-closure-panel.json` (digest `8fedc26aa52d5be6f96ba50ae3fb1ce95860c9ebb3205de11783356fc5ccf725`).
 
 > **Freeze evidence, not ontology.**

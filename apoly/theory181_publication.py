@@ -268,6 +268,7 @@ def atlas_additions():
         ("excess-search", "checked excess-switch relation", "recursive-search"),
         ("coherence-search", "checked next-coherence relation", "recursive-search"),
         ("product-search", "typed product-shape bridge", "recursive-search"),
+        ("unified-reflection-chart", "unified inherited-lineage reflection chart", "recursive-search"),
         ("classic-Hodge-benchmark", "classic Hodge benchmark", "benchmark-integration"),
         ("integrated-theorem", "Theory 181 integrated theorem", "benchmark-integration"),
         ("negative-ledger", "Theory 181 negative ledger", "benchmark-integration"),
@@ -312,6 +313,28 @@ def atlas_additions():
                       "lossy": "shape" in kind or "horn" in kind,
                       "open_frontier": "horn" in kind, "reflects": True,
                       "guards": GUARDS, "evidence": expected_evidence(12768)})
+    inherited_links = (
+        ("object-rank-chart", "t171-work-10429", "relative-rank/object-per-dimension input"),
+        ("etp-chart", "t158-etp", "typed finite-limit/ETP input"),
+        ("eml-fold-chart", "t175-eml-fold", "folded EML input"),
+        ("work2-chart", "t175-support-union", "native Work2 incidence input"),
+        ("typed-fold-chart", "t179-typed-fold", "typed fold input"),
+        ("spectral-chart", "t179-relation-spectrum", "spectral tension input"),
+        ("morita-chart", "t180-spatial-Morita", "Morita transport input"),
+        ("rdic-chart", "t180-Sierpinski-RDIC", "RDIC carrier input"),
+        ("rdic-spectrum-chart", "t180-RDIC-spectrum", "RDIC spectral input"),
+    )
+    for ident, source, kind in inherited_links:
+        edges.append({"id": "t181-e-" + ident, "source": source,
+                      "target": "t181-unified-reflection-chart", "kind": kind,
+                      "strength": "typed-search-input", "lossy": False,
+                      "open_frontier": False, "reflects": True, "guards": GUARDS,
+                      "evidence": expected_evidence(12768)})
+    edges.append({"id": "t181-e-search-unified-chart", "source": "t181-recursive-search",
+                  "target": "t181-unified-reflection-chart",
+                  "kind": "guarded joint reflection", "strength": "heuristic-only",
+                  "lossy": True, "open_frontier": True, "reflects": True,
+                  "guards": GUARDS, "evidence": expected_evidence(12768)})
     integration_cells = json.loads((ROOT / "theory181-integration-higher-cells.json").read_text())["cells"]
     for index, row in enumerate(integration_cells, 1):
         cells.append({"id": f"t181-cell-{index:02d}", "name": row["name"], "rank": 2,
@@ -386,7 +409,7 @@ def write_atlas(write=False):
         "append_only": all(len(target[key]) == len(parent[key]) + len(new[key]) for key in new),
         "all_256_works": sum(row.get("lineage") == "theory181-work" for row in new["nodes"]) == 256,
         "ten_phases": sum(row.get("lineage") == "theory181-phase" for row in new["nodes"]) == 10,
-        "twenty_four_concepts": sum(row.get("lineage") == "theory181-concept" for row in new["nodes"]) == 24,
+        "twenty_five_concepts": sum(row.get("lineage") == "theory181-concept" for row in new["nodes"]) == 25,
         "fourteen_higher_cells": len(new["higher_cells"]) == 14,
         "unique_structural_ids": len(structural) == len(set(structural)),
         "disjoint_parent_ids": not (set(structural) & parent_ids),

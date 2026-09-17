@@ -68,10 +68,21 @@ RULES = (
     {"name": "GlobalPerfectoidComparison", "inputs": ("FinitePerfectoidSystem", "TensorLimitComparison"), "output": "GlobalPerfectoidSolidComparison", "authority": "proof-gated", "guard": "completed tensor commutes with limit"},
     {"name": "CycleClass", "inputs": ("SelectedChowCycle", "SmoothProjectiveTarget"), "output": "SelectedHodgeClass", "authority": "standard", "guard": "cycle class; here zero"},
     {"name": "ClassicHodgeSurjectivity", "inputs": ("GlobalAlgebraicCycleSpan", "AllRationalHodgeClasses"), "output": "ClassicHodgeResolved", "authority": "proof-gated", "guard": "global surjectivity"},
+    {"name": "BuildRelativeRankAtlas", "inputs": ("VirtualRankVector", "ArityRank", "ChargeRank", "CompletionDepth"), "output": "RelativeRankAtlas", "authority": "native-exact-shape", "guard": "ranks retained, never equated"},
+    {"name": "BuildMetricWallFan", "inputs": ("CoherentM5", "CoefficientFeatureMap"), "output": "MetricWallFan", "authority": "native-exact", "guard": "coherent coefficient family"},
+    {"name": "NestedTransferFold", "inputs": ("CoherentM5", "MetricWallFan", "RelativeRankAtlas"), "output": "NestedTransferFold", "authority": "native-exact-shape", "guard": "arity and parameter filtration"},
+    {"name": "SpatialMoritaTransport", "inputs": ("SpatialKernel", "IdentityAmplification"), "output": "MoritaSpatialCarrier", "authority": "native-exact", "guard": "same spatial kernel"},
+    {"name": "RDICSpectralCarrier", "inputs": ("NonproductRDIC", "RDICSpectrum"), "output": "SpectralRDICCarrier", "authority": "native-exact-scoped", "guard": "point-set and spectral realization"},
+    {"name": "SpectralSearchFeatures", "inputs": ("SpectralRDICCarrier", "TypedRuleComplex"), "output": "SpectralSearchFeatures", "authority": "heuristic-only", "guard": "spectral score is not proof"},
+    {"name": "Work2ThreeWayTest", "inputs": ("ObserverVanishing", "FormalFiller", "NativeIncidence"), "output": "Work2ThreeWayVanishing", "authority": "native-exact-shape", "guard": "three meanings remain distinct"},
+    {"name": "ETPConstraintLift", "inputs": ("TypedOperations", "ConstraintGuards"), "output": "ETPConstraintComplex", "authority": "native-exact-shape", "guard": "multi-operation typing"},
+    {"name": "EMLCoefficientEncode", "inputs": ("EMLExpressionSchema", "CoefficientFormula"), "output": "EMLCoefficientEncoding", "authority": "exact-scoped", "guard": "geometry remains external"},
+    {"name": "IntegrateReflectionChart", "inputs": ("POTExcessPair", "NestedTransferFold", "CyclicSecondKind", "CompletedSolidProduct", "MoritaSpatialCarrier", "SpectralSearchFeatures", "Work2ThreeWayVanishing", "ETPConstraintComplex", "EMLCoefficientEncoding"), "output": "UnifiedReflectionChart", "authority": "heuristic-only", "guard": "jointly searchable, not identified"},
 )
 
 AUTHORITY_ORDER = {name: index for index, name in enumerate(
-    ("native-exact", "native-exact-shape", "standard", "source-authorized", "proof-gated", "proposal-only"))}
+    ("native-exact", "native-exact-scoped", "native-exact-shape", "exact-scoped",
+     "standard", "source-authorized", "proof-gated", "heuristic-only", "proposal-only"))}
 
 
 def closure(initial, hidden=()):
@@ -126,6 +137,16 @@ def build():
         {"name": "perfectoid-global", "initial": ["OnePointProfinite", "FreeSolidSource", "Derived2Completion", "IntegralPerfectoid"], "target": "GlobalPerfectoidSolidComparison"},
         {"name": "selected-nonzero", "initial": ["FermatZeroLocus", "SmoothGrassmannian", "SelectedEtaleCarrier", "SeparableCarrier", "Rank27Obstruction", "SelectedUniversalFamily", "ValuationInsertion", "HigherChowLift"], "target": "SelectedChowNonzero"},
         {"name": "classic-Hodge", "initial": ["SelectedChowCycle", "SmoothProjectiveTarget"], "target": "ClassicHodgeResolved"},
+        {"name": "global-reflection", "initial": [
+            "FermatZeroLocus", "SmoothGrassmannian", "SelectedEtaleCarrier", "SeparableCarrier",
+            "Rank27Obstruction", "OldM4F4", "Arity5Demand", "ComparisonGauge", "M2F2", "M3F3",
+            "PolynomialSDR", "CoefficientFeatureMap", "MFxy", "SmoothQxy", "CharacteristicZero",
+            "ProductTotalization", "OnePointProfinite", "FreeSolidSource", "Derived2Completion",
+            "VirtualRankVector", "ArityRank", "ChargeRank", "CompletionDepth", "SpatialKernel",
+            "IdentityAmplification", "NonproductRDIC", "RDICSpectrum", "TypedRuleComplex",
+            "ObserverVanishing", "FormalFiller", "NativeIncidence", "TypedOperations",
+            "ConstraintGuards", "EMLExpressionSchema", "CoefficientFormula"],
+         "target": "UnifiedReflectionChart"},
     ]
     outcomes = []
     for client in clients:
@@ -140,6 +161,7 @@ def build():
         {"name": "NextCoherentArity", "output": "CoherentM5", "constituents": outcomes[1]["paths"], "guards_retained": True},
         {"name": "CyclicChargeCompletion", "output": "CyclicSecondKind", "constituents": outcomes[2]["paths"], "guards_retained": True},
         {"name": "ProfiniteSolidCompletion", "output": "CompletedSolidProduct", "constituents": outcomes[3]["paths"], "guards_retained": True},
+        {"name": "UnifiedInheritedReflection", "output": "UnifiedReflectionChart", "constituents": outcomes[7]["paths"], "guards_retained": True},
     ]
     search = seal({
         "schema": "Theory181-recursive-search-v1", "rules": list(RULES),
@@ -179,6 +201,12 @@ def build():
         "CompletedSolidProduct": {"completion", "product", "topological", "measure"},
         "TwoRouteSelectedChowLift": {"support", "cycle", "boundary", "incidence"},
         "FinitePerfectoidSystem": {"completion", "topological", "descent"},
+        "NestedTransferFold": {"fold", "graded", "metric", "incidence"},
+        "SpectralRDICCarrier": {"spectral", "incidence", "selfsimilar", "metric"},
+        "MoritaSpatialCarrier": {"Morita", "kernel", "metric", "trace"},
+        "Work2ThreeWayVanishing": {"incidence", "observer", "filler", "effectivity"},
+        "ETPConstraintComplex": {"constraint", "typed", "multioperation", "incidence"},
+        "EMLCoefficientEncoding": {"syntax", "coefficient", "expression", "graded"},
     }
     similarities = []
     for left, right in itertools.combinations(tags, 2):
@@ -239,15 +267,20 @@ def build():
     ]
     negative = seal({"schema": "Theory181-search-negative-ledger-v1", "routes": negatives})
     checks = {
-        "nineteen_rules": len(RULES) == 19,
-        "seven_clients": len(outcomes) == 7,
-        "four_success_clients": sum(row["reached"] for row in outcomes) == 4,
+        "twenty_nine_rules": len(RULES) == 29,
+        "eight_clients": len(outcomes) == 8,
+        "five_success_clients": sum(row["reached"] for row in outcomes) == 5,
         "three_blocked_clients": len(blocked) == 3,
         "selected_cycle_multihop": len(outcomes[0]["paths"][0]) >= 3,
         "arity_path_three_steps": outcomes[1]["paths"][0] == ["AuditNextCoherence", "RepairComparisonGauge", "BuildCoherentM5"],
         "cyclic_path_two_steps": outcomes[2]["paths"][0] == ["CurvedHKRxy", "ChargeProductTotalize"],
         "solid_path_two_steps": outcomes[3]["paths"][0] == ["FreeSolidProfinite", "DerivedTwoComplete"],
-        "four_macros": len(macros) == 4 and all(row["guards_retained"] for row in macros),
+        "five_macros": len(macros) == 5 and all(row["guards_retained"] for row in macros),
+        "inherited_layers_reached": outcomes[7]["reached"] and all(
+            sort in closure(clients[7]["initial"])[0] for sort in
+            ("RelativeRankAtlas", "NestedTransferFold", "MoritaSpatialCarrier",
+             "SpectralRDICCarrier", "SpectralSearchFeatures", "Work2ThreeWayVanishing",
+             "ETPConstraintComplex", "EMLCoefficientEncoding")),
         "six_masked_top_one": calibration["top_one"] == 6,
         "partial_similarities": len(similarities) > 0,
         "excess_checked": checked[0]["authority"] == "native-exact",

@@ -514,18 +514,37 @@ def reconstruct_solid():
 
 def reconstruct_search():
     checked = load("theory181-search-checked-relations.json")
+    recursive = load("theory181-recursive-search.json")
     excess = load("theory181-two-POT-excess-comparison.json")
     repair = load("theory181-arity-four-coherence-repair.json")
     arity = load("theory181-arity-five-transfer-panel.json")
     cyclic = load("theory181-curved-second-kind-charge-completion.json")
     solid = load("theory181-free-solid-derived-completion.json")
     authorities = [row["authority"] for row in checked["checked_relations"]]
+    global_client = next(row for row in recursive["clients"] if row["name"] == "global-reflection")
+    known = set(global_client["initial"])
+    changed = True
+    while changed:
+        changed = False
+        for rule in recursive["rules"]:
+            if set(rule["inputs"]) <= known and rule["output"] not in known:
+                known.add(rule["output"])
+                changed = True
+    inherited_outputs = {
+        "RelativeRankAtlas", "NestedTransferFold", "MoritaSpatialCarrier",
+        "SpectralRDICCarrier", "SpectralSearchFeatures", "Work2ThreeWayVanishing",
+        "ETPConstraintComplex", "EMLCoefficientEncoding", "UnifiedReflectionChart",
+    }
     checks = {
         "three_relations": len(checked["checked_relations"]) == 3,
         "excess_receiver": excess["excess_obstruction_rank"] == 27 and not excess["same_K_class"],
         "coherence_receiver": repair["changed_ordered_quadruples"] == 120 and arity["checks"]["R5_all_closed"],
         "product_shape_receiver": "product" in cyclic["second_kind_homology"] and solid["completed_reduced_module"] == "product_i Z_2",
         "authority_profile": authorities == ["native-exact", "native-exact", "native-exact-shape"],
+        "twenty_nine_rules": len(recursive["rules"]) == 29,
+        "global_reflection_reached": global_client["reached"] and global_client["target"] in known,
+        "inherited_lineages_explicit": inherited_outputs <= known,
+        "global_chart_heuristic_only": global_client["authority"] == "heuristic-only",
         "zero_automatic_promotions": checked["automatic_promotions"] == 0,
     }
     return seal({"schema": "Theory181-closure-search-validation-v1", "checks": checks,
@@ -566,7 +585,8 @@ def build():
             "profinite coordinate inverse limit and 2-completion hierarchy",
             "receiver-local checks for three search proposals",
         ],
-        "heuristic_only": ["recursive ranking", "partial similarity", "abductive requests"],
+        "heuristic_only": ["recursive ranking", "partial similarity", "abductive requests",
+                           "unified inherited-lineage reflection chart"],
         "open": ["rho Chow nontriviality", "classic Hodge span", "categorical Kahler conjectures",
                  "discrete-Lie arithmeticity", "global curved comparison",
                  "global perfectoid solid comparison", "arity six"],

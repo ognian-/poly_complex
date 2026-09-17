@@ -4,6 +4,6 @@
 
 Seven decisive theorem routes remain individually addressable.
 
-The scoped machine-checkable phase record is `theory181-publication-panel.json` (digest `b4f3f7c973a627bc41ec2fddc0a3611718cabe1b740e0e9afdd11e8973f69cde`).
+The scoped machine-checkable phase record is `theory181-publication-panel.json` (digest `3445aa60eb395e69fa7644322efcd90c2b442a8d77d60c3d02e2910290c63828`).
 
 > **Freeze evidence, not ontology.**

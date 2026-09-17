@@ -15,6 +15,50 @@ The governing rule is:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 180 -- virtual cycles, higher transfer metrics, and typed completion
+
+Theory 180 turns the missing Chow-cycle port into a guarded constructor.  A
+perfect obstruction theory, insertion, and proper target map produce a
+rational Chow class and hence a Hodge class, but an isolated perfect complex
+does not.  On the degree-seven Fermat fourfold the regular matching-plane
+clients reproduce the known rank-1,860 span and add zero novel rank.  The
+1,380-dimensional cohomological relation kernel therefore remains the first
+Chow-level frontier; virtual terminology alone does not fill it.
+
+The polynomial transfer line now reaches arity four.  All 3,856 admissible
+quaternary obstruction cycles close, giving 275 nonzero m4 entries and 202 F4
+comparisons.  Higher arity reveals new support walls at 1/4 and 3/4 in
+addition to 0 and 1/2.  The coefficient response carries the positive metric
+
+\[
+g(t)=1444-880t+2464t^2,
+\]
+
+and the four walls compactify to a regular O(4) divisor on P1.  Recursive
+search proposed this divisor and the transverse critical cycle of the xy
+matrix factorization; derivative and Jacobian checkers, rather than search
+scores, supplied their authority.
+
+Three successor fronts also acquire native clients.  Identity-amplified
+Morita contexts transport a fixed spatial kernel under normalized trace.  A
+nonproduct Sierpinski tower supplies point-set, incidence, refinement, and
+spectral data with distinct topological, Hausdorff, and spectral ranks.  The
+2-adic countable free-module client proves that direct sum, completed direct
+sum, and full product are strictly different, separating profinite from
+second-kind completion and reopening condensed mathematics without claiming
+solidification.
+
+The next roadmap centre is **virtual relation production with typed limits**:
+construct an actual incidence or stable-map POT whose pushforward tests one
+of the 1,380 Fermat relations; extend the curved endomorphism receiver to a
+cyclic second-kind comparison; determine whether the new arity-four walls
+persist at arity five; put source-native condensed or solid structure on the
+restricted-product client; and use the nonproduct RDIC spectrum as a masked
+search benchmark.  Categorical Kahler, discrete-Lie arithmeticity, classic
+Hodge, and perfectoid descent remain open external benchmarks.
+
+> **Freeze evidence, not ontology.**
+
 ## Theory 168 -- fill selected residual squares one level higher
 
 Theory 168 completes the previous roadmap's six finite targets and assembles

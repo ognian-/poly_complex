@@ -1,0 +1,297 @@
+{
+  "digest": "1a531f763312739f7dbdf56ef647afa42dce5adaa30d3d03302c0e2619006c32",
+  "multi_input_rule_count": 24,
+  "policy": "reachability proposes; external checker certifies",
+  "rules": [
+    {
+      "authority": "exact-scoped",
+      "checker": "chain",
+      "guard": "finite Hilbert A-modules",
+      "inputs": [
+        "ProjectionModule",
+        "NativeInclusion"
+      ],
+      "lineage": "RDIC",
+      "name": "BuildSpatialCone",
+      "output": "SpatialCone"
+    },
+    {
+      "authority": "exact-scoped",
+      "checker": "chain",
+      "guard": "fixed orthonormal frame",
+      "inputs": [
+        "SpatialCone",
+        "MoritaFrame"
+      ],
+      "lineage": "RDIC",
+      "name": "CoordinateSpatialCone",
+      "output": "ExactSpatialChain"
+    },
+    {
+      "authority": "exact-scoped",
+      "checker": "contraction",
+      "guard": "p idempotent",
+      "inputs": [
+        "ExactSpatialChain",
+        "ProjectionSplit"
+      ],
+      "lineage": "RDIC",
+      "name": "ContractSpatialCone",
+      "output": "SpatialContraction"
+    },
+    {
+      "authority": "exact-scoped",
+      "checker": "cone",
+      "guard": "dH+Hd=id",
+      "inputs": [
+        "SpatialContraction",
+        "IdentityZeroPaths"
+      ],
+      "lineage": "RDIC",
+      "name": "FillCoherentCone",
+      "output": "CoherentCone"
+    },
+    {
+      "authority": "exact-scoped",
+      "checker": "cone",
+      "guard": "carrier registered",
+      "inputs": [
+        "CoherentCone",
+        "OccurrenceAddresses"
+      ],
+      "lineage": "Work2",
+      "name": "RecordNativeFiller",
+      "output": "NativeFillerHistory"
+    },
+    {
+      "authority": "exact-scoped",
+      "checker": "Jacobi",
+      "guard": "graded commutator zero",
+      "inputs": [
+        "CuspFactorization",
+        "ThetaMarks"
+      ],
+      "lineage": "factorization",
+      "name": "BuildClosedCuspMark",
+      "output": "ClosedSocleMark"
+    },
+    {
+      "authority": "source-authorized-client",
+      "checker": "Jacobi",
+      "guard": "characteristic zero",
+      "inputs": [
+        "ClosedSocleMark",
+        "DerivativeOrientation",
+        "JacobiQuotient"
+      ],
+      "lineage": "factorization",
+      "name": "EvaluateBoundaryBulk",
+      "output": "NonzeroSocleTrace"
+    },
+    {
+      "authority": "exact-scoped",
+      "checker": "tower",
+      "guard": "u-adic product",
+      "inputs": [
+        "NonzeroSocleTrace",
+        "ChargeProduct"
+      ],
+      "lineage": "curved",
+      "name": "CompleteMarkedTower",
+      "output": "MarkedTowerHistory"
+    },
+    {
+      "authority": "exact",
+      "checker": "product",
+      "guard": "finite projective coefficient",
+      "inputs": [
+        "RootTowerStages",
+        "FiniteProjectivity"
+      ],
+      "lineage": "solid",
+      "name": "RepairFiniteProjective",
+      "output": "StagewiseProductIso"
+    },
+    {
+      "authority": "exact-definition",
+      "checker": "stage",
+      "guard": "ordered coordinate stages",
+      "inputs": [
+        "StagewiseProductIso",
+        "StageHistory"
+      ],
+      "lineage": "solid",
+      "name": "ObserveStageBound",
+      "output": "StageBoundedObserver"
+    },
+    {
+      "authority": "exact-negative",
+      "checker": "stage",
+      "guard": "infinite stage supremum",
+      "inputs": [
+        "StageBoundedObserver",
+        "UnboundedStageSequence"
+      ],
+      "lineage": "solid",
+      "name": "DetectUnboundedStage",
+      "output": "PerfectoidProductObstruction"
+    },
+    {
+      "authority": "exact-definition",
+      "checker": "barcode",
+      "guard": "face-closed filtration",
+      "inputs": [
+        "SnapshotCollision",
+        "StructureMaps"
+      ],
+      "lineage": "RDIC",
+      "name": "BuildContinuation",
+      "output": "ContinuationObject"
+    },
+    {
+      "authority": "exact-scoped",
+      "checker": "barcode",
+      "guard": "equal snapshots unequal intervals",
+      "inputs": [
+        "ContinuationObject",
+        "BarcodePair"
+      ],
+      "lineage": "spectral",
+      "name": "DetectSpectralNonfaithfulness",
+      "output": "SpectralNonfaithfulness"
+    },
+    {
+      "authority": "observation",
+      "checker": null,
+      "guard": "typed carriers",
+      "inputs": [
+        "CurrentClients",
+        "OccurrenceAutomaton"
+      ],
+      "lineage": "automata",
+      "name": "ScanCurrentOccurrences",
+      "output": "AddressedFeatures"
+    },
+    {
+      "authority": "provenance",
+      "checker": null,
+      "guard": "ordered operations",
+      "inputs": [
+        "AddressedFeatures",
+        "HistoryAutomaton"
+      ],
+      "lineage": "automata",
+      "name": "RecordCurrentHistories",
+      "output": "StatefulFeatures"
+    },
+    {
+      "authority": "proposal-only",
+      "checker": null,
+      "guard": "masked target",
+      "inputs": [
+        "StatefulFeatures",
+        "AdapterLibrary"
+      ],
+      "lineage": "foundry",
+      "name": "RankFoundryCandidate",
+      "output": "RankedProposal"
+    },
+    {
+      "authority": "request",
+      "checker": null,
+      "guard": "no promotion",
+      "inputs": [
+        "RankedProposal",
+        "CheckerRegistry"
+      ],
+      "lineage": "foundry",
+      "name": "RequestFoundryChecker",
+      "output": "CheckerRequest"
+    },
+    {
+      "authority": "checker-promoted",
+      "checker": "foundry",
+      "guard": "receiver-local",
+      "inputs": [
+        "CheckerRequest",
+        "PrimitiveWitnesses"
+      ],
+      "lineage": "foundry",
+      "name": "AdjudicateFoundry",
+      "output": "FoundryAdjudication"
+    },
+    {
+      "authority": "exact-scoped",
+      "checker": "product",
+      "guard": "pA finite projective",
+      "inputs": [
+        "SpatialCone",
+        "FiniteProjectivity"
+      ],
+      "lineage": "cross",
+      "name": "BridgeProjectionDualizability",
+      "output": "ProjectionProductBridge"
+    },
+    {
+      "authority": "exact-scoped",
+      "checker": "Jacobi",
+      "guard": "ordered trace",
+      "inputs": [
+        "NonzeroSocleTrace",
+        "HistoryAutomaton"
+      ],
+      "lineage": "cross",
+      "name": "BridgeMarkHistory",
+      "output": "MarkBeforeTraceCell"
+    },
+    {
+      "authority": "heuristic-only",
+      "checker": null,
+      "guard": "coefficient categories differ",
+      "inputs": [
+        "MarkedTowerHistory",
+        "ContinuationObject"
+      ],
+      "lineage": "cross",
+      "name": "CompareHistoryShapes",
+      "output": "OrderedHistoryCandidate"
+    },
+    {
+      "authority": "proposal-only",
+      "checker": null,
+      "guard": "missing coefficient functor",
+      "inputs": [
+        "QFreeRDIC",
+        "ClosedSocleMark"
+      ],
+      "lineage": "cross",
+      "name": "CompareParityMarks",
+      "output": "ParityMarkCandidate"
+    },
+    {
+      "authority": "proposal-only",
+      "checker": null,
+      "guard": "missing operadic attachment law",
+      "inputs": [
+        "CoherentCone",
+        "ETPConstraint"
+      ],
+      "lineage": "cross",
+      "name": "LiftETPCoherence",
+      "output": "CoherentETPCandidate"
+    },
+    {
+      "authority": "proposal-only",
+      "checker": null,
+      "guard": "missing analytic branch adapter",
+      "inputs": [
+        "MarkBeforeTraceCell",
+        "EMLFold"
+      ],
+      "lineage": "cross",
+      "name": "LiftEMLHistory",
+      "output": "HistoryAwareEMLCandidate"
+    }
+  ],
+  "schema": "Theory183-recursive-rule-library-v1"
+}

@@ -15,6 +15,52 @@ The governing rule is:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 183 -- spatial coherence, marked curvature, and stateful discovery
+
+Theory 183 turns three Theory 182 residuals into scoped mathematics.  The
+projection chart is now an actual Hilbert-module mapping cone
+
+\[
+pA\longrightarrow A\oplus pA\longrightarrow A,
+\qquad A=M_2(\mathbb C),\quad p=\operatorname{diag}(1,0),
+\]
+
+with explicit adjoints, invertible Laplacians, and a contraction retaining
+the projection provenance.  That contraction fills an identity-versus-zero
+path defect and gives an exact triangular comparison between the two
+mapping-cone totalizations.  This is the first native homotopy-coherent RDIC
+attachment, while general coherent diagrams and real suspensions remain open.
+
+The cusp factorization also acquires the missing mark.  For
+\(W=x^3+y^2\), the closed even endomorphism
+\(\theta_x\theta_y\) has ordered boundary--bulk density \(-6x\), nonzero in
+\(\mathbb Q[x,y]/(x^2,y)\).  It selects the socle tower
+\(xu^kdx\wedge dy\), but not the unit tower, and does not by itself construct
+a global curved HKR, Connes, or loop--formal-stack comparison.
+
+Completed tensor/product failure is now separated from its positive region.
+Finite projective coefficients commute with arbitrary products, every fixed
+perfectoid root stage \(A_n\) is finite free and product preserving, and the
+bounded-stage target is exact.  The completed limit still fails because the
+sequence \((\pi_i)_i\) has unbounded root depth.  Thus stage history, rather
+than flatness alone, is the decisive datum on this client.
+
+All three automata tracks now act on current spatial, curved, solid, and
+persistence clients.  A prospective foundry ranks the intended adapter first
+on eight masked positive/hostile twins; receiver-local checkers certify four
+and obstruct four, after which four derived adapters become available.  The
+twenty-four-rule recursive layer reaches two exact cross-lineage bridges and
+retains four analogical ports without automatic promotion.
+
+The next roadmap centre is **atlas-wide stateful adapter discovery**.  Search
+should attempt the unit-tower cusp mark, globalize coherent RDIC attachment,
+classify completed tensor/product images under solid or nuclear hypotheses,
+and return ordered-history machinery to the Fermat anti-invariant regulator.
+Classic Hodge, categorical Kähler, discrete-Lie arithmeticity, real
+suspensions, and the unbounded curved loop--formal-stack bridge remain open.
+
+> **Freeze evidence, not ontology.**
+
 ## Theory 182 -- exact detectors, sixth transfer, and real-rank homology
 
 Theory 182 decides two inherited comparison questions and turns RDIC homology

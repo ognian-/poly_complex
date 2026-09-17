@@ -1,0 +1,9 @@
+# Theory 178 receipt preflight
+
+**Claim 178.238.** All 224 prepublication Work receipts and their evidence files are present and green.
+
+All 224 prepublication receipts are present.
+
+The scoped machine-checkable phase record is `theory178-publication-panel.json` (digest `08072eeb343618ce04ef1b5eef489e5e372dab61d15bf1c0451025b8e8ca1057`).
+
+> **Freeze evidence, not ontology.**

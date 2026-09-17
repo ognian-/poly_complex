@@ -20,7 +20,7 @@ from theory175_differential_relift import (
     Rat, RationalContraction, add, determinant, eval_vector, scale,
     serial_rat, serial_vector, specialized,
 )
-from theory176_common import ROOT, digest, finalize_panel, write_claims, write_json
+from theory176_common import ROOT, canonical, digest, finalize_panel, write_claims, write_json
 
 
 PANEL = ROOT / "theory176-cross-pole-panel.json"
@@ -254,7 +254,7 @@ def main():
     if args.write: write_outputs(*values)
     else:
         for path, value in zip((PANEL, PACKET, LATTICE, TRANSITION, HOSTILE), values):
-            assert json.loads(path.read_text()) == value
+            assert canonical(json.loads(path.read_text())) == canonical(value)
     panel = values[0]
     print(json.dumps({"checks": panel["check_count"], "passed": panel["passed"], "failures": panel["failures"], "digest": panel["digest"]}, sort_keys=True))
     raise SystemExit(bool(panel["failures"]))

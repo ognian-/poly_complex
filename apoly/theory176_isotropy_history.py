@@ -6,7 +6,7 @@ import argparse
 import itertools
 import json
 
-from theory176_common import ROOT, digest, file_digest, finalize_panel, write_claims, write_json
+from theory176_common import ROOT, canonical, digest, file_digest, finalize_panel, write_claims, write_json
 
 
 PANEL = ROOT / "theory176-isotropy-history-panel.json"
@@ -257,7 +257,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument("--write",action="store_true");args=parser.parse_args();values=build()
     if args.write:write_outputs(*values)
     else:
-        for path,value in zip((PANEL,ADAPTER,TESTS,HOSTILE,SCHEMA),values):assert json.loads(path.read_text())==value
+        for path,value in zip((PANEL,ADAPTER,TESTS,HOSTILE,SCHEMA),values):assert canonical(json.loads(path.read_text()))==canonical(value)
     panel=values[0];print(json.dumps({"checks":panel["check_count"],"passed":panel["passed"],"failures":panel["failures"],"digest":panel["digest"]},sort_keys=True));raise SystemExit(bool(panel["failures"]))
 
 

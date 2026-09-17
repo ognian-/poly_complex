@@ -15,6 +15,52 @@ The governing rule is:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 181 -- selected incidence, next coherence, and source-native products
+
+Theory 181 replaces three former placeholders by scoped mathematical objects.
+The selected 686-plane Fermat relation is now the pushforward of a proper
+finite-etale incidence correspondence with its intrinsic rank-zero POT, and
+the same cycle is the boundary of the Theory 136 higher-Chow class.  It is
+homologically trivial, but neither its vanishing nor its nonvanishing in Chow
+has been proved.  Restricting the ambient Fano POT to the same support gives a
+different virtual theory of rank -27; a rank-27 excess obstruction explains
+its zero virtual class without erasing the ordinary incidence cycle.
+
+Arity five detects information invisible at arity four.  The old defining
+comparison identities were individually valid, but the stored comparison
+gauge missed the sign transport on the internal F2--F2 split.  Repairing that
+one convention changes 120 ordered quadruples.  All 24,617 fifth obstruction
+cycles and comparison identities then close over Q[t], with 638 nonzero m5
+and 542 nonzero F5 entries.  The repaired response fan loses the old 3/4 wall
+as a gauge artifact and has walls
+
+\[
+0,\quad 1/4,\quad 3/10,\quad 1/2,\quad 1.
+\]
+
+The curved and condensed fronts now have source-native product receivers.
+For W=xy, charge slices of the twisted de Rham differential
+\(dW\wedge+u d\) give global homology \(\mathbb Q[[u]]dx\wedge dy\), and the
+matrix-factorization supertrace density selects its generator.  For the
+one-point profinite space \(S=\mathbb N\cup\{\infty\}\), the free solid module
+has underlying coordinates
+\(\mathbb Z\oplus\prod_i\mathbb Z\); after reduced 2-completion this is the
+full product \(\prod_i\mathbb Z_2\), strictly beyond the earlier restricted
+\(c_0\) completion.  Finite perfectoid base change is exact, while the global
+completed-tensor/inverse-limit comparison remains open.
+
+The next roadmap centre is **nontriviality, global comparison, and one-higher
+coherence**: construct a regulator or Abel--Jacobi-type detector for the
+selected Chow cycle; prove or sharply reject the solid tensor-limit map on an
+instantiated perfectoid client; extend the corrected transfer to arity six;
+and test the cyclic curved adapter beyond xy.  Recursive reflection should
+continue to propose excess, coherence, and completion bridges, but local
+checkers retain all theorem authority.  Classic Hodge, the categorical
+Kahler conjectures, and discrete-Lie arithmeticity remain external
+benchmarks, not conclusions.
+
+> **Freeze evidence, not ontology.**
+
 ## Theory 180 -- virtual cycles, higher transfer metrics, and typed completion
 
 Theory 180 turns the missing Chow-cycle port into a guarded constructor.  A

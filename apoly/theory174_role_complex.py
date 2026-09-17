@@ -189,12 +189,19 @@ def build():
         {"path": str(phantom_path), "sha256": file_digest(phantom_path), "purpose": "masked method chart E"},
         {"path": "theory174-holdout-commitment.json", "sha256": file_digest(ROOT / "theory174-holdout-commitment.json"), "purpose": "forbidden-pattern contract only"},
     ]
+    # Preserve the observed pre-reveal state on later reconstruction.  The
+    # access log is a temporal receipt, not a query about today's filesystem.
+    reveal_present_at_freeze = (
+        json.loads(ACCESS.read_text())["target_reveal_present"]
+        if ACCESS.exists()
+        else (ROOT / "theory174-holdout-reveal.json").exists()
+    )
     access = {
         "schema": "Theory174-holdout-access-log-v1",
         "accessed": accessed,
         "forbidden_patterns": ["theory173", "Theory173", "T173"],
         "forbidden_accesses": [],
-        "target_reveal_present": (ROOT / "theory174-holdout-reveal.json").exists(),
+        "target_reveal_present": reveal_present_at_freeze,
     }
     access["digest"] = digest(access)
 

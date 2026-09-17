@@ -134,7 +134,14 @@ def build():
         "K7_digest_matches": file_digest(ROOT / source_rows[1]["path"]) == source_rows[1]["sha256"],
         "Work2_digest_matches": file_digest(ROOT / source_rows[2]["path"]) == source_rows[2]["sha256"],
         "phantom_reference_digest_matches": file_digest(Path(source_rows[3]["path"])) == source_rows[3]["sha256"],
-        "target_hidden": not holdout["target_visible"] and not (ROOT / "theory174-holdout-reveal.json").exists(),
+        # The holdout condition is temporal.  After the reveal is published,
+        # reconstruct it from the immutable access log rather than pretending
+        # that the current working tree is still pre-reveal.
+        "target_hidden": not holdout["target_visible"] and (
+            not json.loads((ROOT / "theory174-holdout-access-log.json").read_text())["target_reveal_present"]
+            if (ROOT / "theory174-holdout-access-log.json").exists()
+            else not (ROOT / "theory174-holdout-reveal.json").exists()
+        ),
         "Theory173_blacklisted": len(holdout["forbidden_files"]) == 3,
         "four_effectivity_levels_retained": "observer zero is not native fillability" in scope_stops,
         "virtual_native_firewall": "phantom completion is not receiver-native construction" in scope_stops,

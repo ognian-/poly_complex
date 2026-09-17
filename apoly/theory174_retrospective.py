@@ -105,8 +105,17 @@ def build():
 
     candidate_commit = git_output("log", "-1", "--format=%H", "--", PORTFOLIO.name)
     candidate_commit_position = int(git_output("rev-list", "--count", candidate_commit))
-    pre_reveal_head = git_output("rev-parse", "HEAD")
-    pre_reveal_position = int(git_output("rev-list", "--count", pre_reveal_head))
+    # This is a temporal receipt.  Once frozen, later campaign commits must not
+    # be mistaken for part of the pre-reveal history on reconstruction.
+    frozen_scorecard = json.loads(SCORECARD.read_text()) if SCORECARD.exists() else None
+    pre_reveal_head = (
+        frozen_scorecard["pre_reveal_head"] if frozen_scorecard
+        else git_output("rev-parse", "HEAD")
+    )
+    pre_reveal_position = (
+        frozen_scorecard["pre_reveal_position"] if frozen_scorecard
+        else int(git_output("rev-list", "--count", pre_reveal_head))
+    )
     frozen_blob = subprocess.check_output(["git", "show", f"{candidate_commit}:{PORTFOLIO.name}"], cwd=ROOT)
     frozen_blob_digest = __import__("hashlib").sha256(frozen_blob).hexdigest()
 

@@ -22,7 +22,7 @@ HOSTILE = ROOT / "theory191-cusp-duality-hostiles.json"
 RESIDUALS = ROOT / "theory191-cusp-duality-residuals.json"
 
 ROWS = (
-    (15473, "cusp-duality-contract", "Cusp-duality contract", "The modular cusp, its parabolic stabilizer, horocycle quotient, Fourier dual, and truncations remain separately typed."),
+    (15473, "modular-cusp-duality-contract", "Modular cusp-duality contract", "The modular cusp, its parabolic stabilizer, horocycle quotient, Fourier dual, and truncations remain separately typed."),
     (15474, "parabolic-translation-subgroup", "Parabolic translation subgroup", "The powers of T form an addressed infinite cyclic subgroup of PSL2(Z)."),
     (15475, "translation-matrix-law", "Translation matrix law", "T-to-m times T-to-n equals T-to-(m+n) exactly."),
     (15476, "cusp-horocycle-quotient", "Cusp horocycle quotient", "The stabilizer identifies x modulo one on every horizontal cusp section."),

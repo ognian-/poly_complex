@@ -423,7 +423,8 @@ def build():
 
     all_subjects = subprocess.check_output(["git", "log", "--format=%s"], cwd=ROOT, text=True).splitlines()
     expected = [f"Work {work}" for work in range(14864, 14576, -1)]
-    subjects = all_subjects[:288]
+    start = all_subjects.index("Work 14864") if "Work 14864" in all_subjects else -1
+    subjects = all_subjects[start:start + 288] if start >= 0 else []
     work_files = [ROOT / f"work-{work}.md" for work in range(14577, 14889)]
     evidence_files = []
     for path in work_files:

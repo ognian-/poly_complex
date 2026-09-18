@@ -85,6 +85,12 @@ def diagonals():
     return [(a, b) for a in range(8) for b in range(a + 1, 8) if b - a not in (1, 7)]
 
 
+def crosses(left, right):
+    a, b = left
+    c, d = right
+    return len({a, b, c, d}) == 4 and ((a < c < b < d) or (c < a < d < b))
+
+
 def chamber_for_order(order):
     return tuple(sorted(canonical_subset(order[a + 1:b + 1]) for a, b in diagonals()))
 
@@ -157,11 +163,15 @@ def build():
     diagonal_rows = [{"diagonal": list((a, b)), "divisor": list(canonical_subset(fixed_order[a + 1:b + 1]))}
                      for a, b in diagonals()]
     fixed_set = {tuple(row["divisor"]) for row in diagonal_rows}
-    compatible_pairs = all(compatible_partitions(a, b) for a, b in itertools.combinations(fixed_set, 2))
+    incidence_matches = all(
+        (not crosses(tuple(left["diagonal"]), tuple(right["diagonal"]))) ==
+        compatible_partitions(tuple(left["divisor"]), tuple(right["divisor"]))
+        for left, right in itertools.combinations(diagonal_rows, 2)
+    )
     chamber = seal({
         "schema": "Theory192-k7-boundary-divisor-chamber-v1", "cyclic_order": list(fixed_order),
         "diagonal_map": diagonal_rows, "unique_divisors": len(fixed_set),
-        "all_pairs_compatible": compatible_pairs,
+        "compatibility_matches_noncrossing": incidence_matches,
         "face_map": "a noncrossing diagonal set maps to the intersection of its boundary divisors",
     })
     orders = []
@@ -239,7 +249,7 @@ def build():
         "compatibility": "S subset T, T subset S, S disjoint T, or S union T is all labels",
         "incompatible_pair_count": incompatible_count,
         "relation_support_connected": len(seen) == len(divisor_list),
-        "fixed_chamber_pairwise_compatible": compatible_pairs,
+        "fixed_chamber_incidence_matches_noncrossing": incidence_matches,
         "product_rule": "D_S D_T=0 for incompatible stable bipartitions",
     })
     cycle = seal({
@@ -278,7 +288,7 @@ def build():
         "one_hundred_nineteen_divisors": len(divisor_list) == 119,
         "type_counts": types == {2: 28, 3: 56, 4: 35},
         "twenty_chamber_divisors": len(fixed_set) == 20,
-        "chamber_compatible": compatible_pairs,
+        "chamber_incidence_matches": incidence_matches,
         "two_thousand_five_hundred_twenty_chambers": len(orders) == len(chambers) == 2520,
         "orbit_covers_all": len(memberships) == 119,
         "orbit_multiplicities": multiplicities == {"2": [720], "3": [360], "4": [288]},

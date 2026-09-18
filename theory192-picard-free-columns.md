@@ -2,6 +2,6 @@
 
 **Claim 192.216.** Ninety-nine nonpivot boundary classes give an explicit quotient coordinate system.
 
-The scoped machine-checkable phase record is `theory192-mbar08-chow-panel.json` (digest `e33d77ee5a6851edd9361d4c2c2b2239e78d31d98318f332da60d2ed3360e88c`).
+The scoped machine-checkable phase record is `theory192-mbar08-chow-panel.json` (digest `e674a3067e8e13d22602bbf32713d69999d6d0848447f32f89fd0d3b4613f288`).
 
 > **Freeze evidence, not ontology.**

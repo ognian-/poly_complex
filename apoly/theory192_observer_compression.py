@@ -55,11 +55,11 @@ ROWS = (
 )
 
 
-def null_vector(matrix, p):
+def null_vector(matrix, p, column_count=None):
     """Return a nonzero right-kernel vector over F_p when one exists."""
     a = [[x % p for x in row] for row in matrix]
     rows = len(a)
-    cols = len(a[0]) if rows else 0
+    cols = len(a[0]) if rows else int(column_count or 0)
     pivots = []
     r = 0
     for c in range(cols):
@@ -157,7 +157,7 @@ def build():
         for d in range(2, 13):
             for m in (0, max(0, d // 2), d - 1):
                 matrix = [[pow(i + 1, j, p) for j in range(d)] for i in range(m)]
-                witness = null_vector(matrix, p)
+                witness = null_vector(matrix, p, d)
                 kernel_rows.append({"p": p, "m": m, "d": d, "rank": rank_mod(matrix, p),
                                     "witness": witness,
                                     "annihilated": witness is not None and all(sum(x * y for x, y in zip(row, witness, strict=True)) % p == 0 for row in matrix)})

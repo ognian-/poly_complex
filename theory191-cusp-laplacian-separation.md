@@ -1,0 +1,7 @@
+# Cusp Laplacian separation
+
+**Claim 191.279.** The hyperbolic Laplacian preserves each integer Fourier mode.
+
+The scoped machine-checkable phase record is `theory191-cusp-duality-panel.json` (digest `324c875447a726c86e62c0dae3e22dd7e2053491c5fee75deb709d94e8e076e7`).
+
+> **Freeze evidence, not ontology.**

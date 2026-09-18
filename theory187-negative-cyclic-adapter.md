@@ -1,7 +1,7 @@
-# Negative-cyclic adapter
+# Negative-cyclic source adapter
 
-**Claim 187.46.** Leading Hochschild cycle, Connes support, target tower, existence authority, and explicitness debt travel as one typed packet.
+**Claim 187.210.** The CKK mixed-complex equivalence transports the twisted-de-Rham unit to a source class while retaining the explicit-coefficient residual.
 
-The scoped machine-checkable phase record is `theory187-cusp-negative-cyclic-panel.json` (digest `5d0de843d7a60ae48f3b1f8930dd16e48169d693d29bdda5074c631670b56aa2`).
+The scoped machine-checkable phase record is `theory187-integration-panel.json` (digest `ea7af1783982d214e3321980550a725cf602f5573126740b942c3d07662a4074`).
 
 > **Freeze evidence, not ontology.**

@@ -229,8 +229,10 @@ def build():
     proof=load("theory186-proof-ledger.json"); publication_checks={"claims_256":len(proof["claims"])==256,"routes_seven":len(proof["theorem_routes"])==7,
         "scope_seven":len(proof["scope_guards"])==7,"reconstruction_green":load("theory186-publication-reconstruction.json")["grammar_matches"] and load("theory186-publication-reconstruction.json")["atlas_matches"]}
     publication=seal({"schema":"Theory186-closure-publication-validation-v1","checks":publication_checks,"passed":sum(publication_checks.values()),"failures":sum(not v for v in publication_checks.values())})
-    subjects=subprocess.check_output(["git","log","-232","--format=%s"],cwd=ROOT,text=True).splitlines()
+    all_subjects=subprocess.check_output(["git","log","--format=%s"],cwd=ROOT,text=True).splitlines()
     expected=[f"Work {work}" for work in range(14040,13808,-1)]
+    prefix_start=all_subjects.index("Work 14040") if "Work 14040" in all_subjects else -1
+    subjects=all_subjects[prefix_start:prefix_start+232] if prefix_start >= 0 else []
     work_files=[ROOT/f"work-{w}.md" for w in range(13809,14065)]
     evidence_files=[]
     for path in work_files:

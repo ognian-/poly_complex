@@ -21,7 +21,7 @@ ROWS = (
     (15851, "promise-observer-contract", "Promised observer contract", "Coordinate count, coordinate construction, aggregate arithmetic, and unrestricted lower bounds remain separate cost models."),
     (15852, "prefix-worst-case-gate", "Prefix worst-case gate", "Prime-square clients may establish prefix-query lower bounds without being promoted to arbitrary adaptive observers."),
     (15853, "recursive-certificate-contract", "Recursive certificate contract", "Every factor-prime leaf is recursively justified or declared a base case while factor acquisition remains priced."),
-    (15854, "spatial-rdic-contract", "Spatial RDIC contract", "Cubical incidence, valuation weights, scalar completion, and real cell dimension remain distinct structures."),
+    (15854, "governance-spatial-rdic-contract", "Spatial RDIC contract", "Cubical incidence, valuation weights, scalar completion, and real cell dimension remain distinct structures."),
     (15855, "completion-contract", "Completion contract", "A completion theorem names its metric, coefficient domain, dense subobject, and newly added points."),
     (15856, "iwasawa-contract", "Iwasawa completion contract", "Finite group rings, inverse limits, augmentation gradings, and perfection are not identified without explicit maps."),
     (15857, "perfectoid-firewall", "Perfectoid firewall", "Failure or success of characteristic-p Frobenius is recorded before any perfectoid or solid promotion."),

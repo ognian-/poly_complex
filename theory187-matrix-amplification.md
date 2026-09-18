@@ -1,7 +1,7 @@
-# Negative-cyclic matrix amplification
+# Fifth-coherence amplification
 
-**Claim 187.42.** Scalar matrix amplification and normalized trace preserve the class-level lift for sizes one through six.
+**Claim 187.70.** Tensoring the one-dimensional obstruction with Q^m preserves defect and filler ranks for m=1 through 8.
 
-The scoped machine-checkable phase record is `theory187-cusp-negative-cyclic-panel.json` (digest `5d0de843d7a60ae48f3b1f8930dd16e48169d693d29bdda5074c631670b56aa2`).
+The scoped machine-checkable phase record is `theory187-five-simplex-panel.json` (digest `1e823a5eb2b1833e642b8cdeb6156e084789c1ab75f0ccbf14ccaae5a74cf5b2`).
 
 > **Freeze evidence, not ontology.**

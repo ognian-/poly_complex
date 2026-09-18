@@ -2,7 +2,7 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 168, opened 2026-09-04
+Status: **long-range project roadmap through Theory 185, opened 2026-09-04
 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
@@ -12,6 +12,62 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 185 -- active enrichment, tetrahedral coherence, and coordinate completion
+
+Theory 185 follows the chain-level state-completion frontier without merging
+unlike notions of completion.  A deterministic, two-witness incidence overlay
+recovers routing state for 4,719 of the 5,271 parent node/edge records that had
+none.  All native state remains unchanged, ambiguous inferences remain
+multivalued, 552 residuals become an active-query queue, and inferred state is
+proposal-only.  A 128-record masked holdout records both the gain and the
+limits of this mechanism.
+
+The coherence line advances from triangles to the first tetrahedral
+obstruction.  For four maps and face fillers, the oriented defect
+
+\[
+r=q_{123}-q_{023}+q_{013}-q_{012}
+\]
+
+is a degree-two Hom cycle.  A native third filler exists precisely when
+\(r=\delta s\).  Explicit fillable and nonfillable rational clients, together
+with matrix amplifications, separate signed observer cancellation from a
+native third cell.  Relative ranks remain addresses for these layers, not a
+claim that noninteger Euclidean cells have been constructed.
+
+For the cusp \(W=x^3+y^2\), the target Koszul complex for
+\((3x^2,2y)\) now has an explicit projection onto the Jacobi basis \((1,x)\),
+an explicit section by top forms, and a monomial contraction.  This section
+extends coefficientwise to \(\mathbb Q[[u]]\).  It deliberately does not erase
+the source-side obstruction: the displayed zero-Hochschild-length map
+\(\operatorname{diag}(0,-6)\) cannot hit the unit.  Any same-generator lift,
+if it exists, must therefore use positive Hochschild length.
+
+The completion line obtains a positive theorem in a precisely named category.
+For coordinate linearly compact spaces \(LC(J)=k^J\) with finite-coordinate
+topology,
+
+\[
+LC(J)\widehat\otimes LC(K)\cong LC(J\times K),
+\]
+
+and reindexing proves compatibility with arbitrary coordinate products.  The
+infinite identity matrix separates this completion from the ordinary tensor,
+whose elements have uniformly finite tensor rank.  No presentation-independent
+solid, nuclear, condensed, or arbitrary linearly compact theorem is inferred.
+
+The enriched foundry has twenty-four masked counterfactual clients.  Rankings
+recover all intended adapters, but exact local checkers divide them into twelve
+certifications and twelve obstructions.  Seven rounds of recursive integration
+produce four exact scoped bridges and eight guarded successor ports.  The next
+centre is therefore **source-side and presentation-independent completion**:
+compute the positive-length cusp/Morita complex, extend bounded higher
+coherence beyond one tetrahedron, seek a presentation-independent topological
+tensor theorem, validate inferred atlas state, and apply the checked adapters
+to the external Hodge, categorical Kähler, discrete-Lie, and EML receivers.
 
 > **Freeze evidence, not ontology.**
 

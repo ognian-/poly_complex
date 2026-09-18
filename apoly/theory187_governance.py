@@ -46,13 +46,17 @@ PHASES = (
     ("independent-closure", 14297, 14320, 24),
 )
 
+# Theory 187 starts immediately after the closed Theory 186 campaign.  This is
+# part of the append-only baseline, not a query for the mutable current HEAD.
+PARENT_HEAD = "3561e4d9aa97457eae10ff7d906a6d361926bc21"
+
 
 def build():
     parent = json.loads((ROOT / "theory186-actual-closure-panel.json").read_text())
     baseline = seal({
         "schema": "Theory187-baseline-commitment-v1", "parent_theory": 186,
         "parent_work_range": [13809, 14064], "parent_claims": 256,
-        "parent_head": __import__("subprocess").check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "parent_head": PARENT_HEAD,
         "parent_closure_digest": parent["digest"], "historical_work_replays": 0,
         "append_only": True,
     })

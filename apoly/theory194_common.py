@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import numbers
 import re
 from fractions import Fraction
 from pathlib import Path
@@ -17,8 +18,14 @@ LAST_WORK = 16488
 
 
 def json_default(value):
-    if isinstance(value, Fraction):
-        return int(value) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
+    if isinstance(value, numbers.Integral):
+        return int(value)
+    if isinstance(value, numbers.Rational):
+        numerator_attr = value.numerator
+        denominator_attr = value.denominator
+        numerator = int(numerator_attr() if callable(numerator_attr) else numerator_attr)
+        denominator = int(denominator_attr() if callable(denominator_attr) else denominator_attr)
+        return numerator if denominator == 1 else f"{numerator}/{denominator}"
     if isinstance(value, (set, frozenset, tuple)):
         return list(value)
     raise TypeError(type(value).__name__)

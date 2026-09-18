@@ -1,7 +1,7 @@
-# Cusp duality contract
+# Cusp-duality contract
 
-**Claim 191.10.** Parabolic characters, Fourier modes, modular geometry, and automorphic spectra remain typed layers.
+**Claim 191.265.** The modular cusp, its parabolic stabilizer, horocycle quotient, Fourier dual, and truncations remain separately typed.
 
-The scoped machine-checkable phase record is `theory191-governance-panel.json` (digest `31b8064b73fcb2c6709e1d55e8d370311688d18ba171f79a6292b36ea2b0f46c`).
+The scoped machine-checkable phase record is `theory191-cusp-duality-panel.json` (digest `324c875447a726c86e62c0dae3e22dd7e2053491c5fee75deb709d94e8e076e7`).
 
 > **Freeze evidence, not ontology.**

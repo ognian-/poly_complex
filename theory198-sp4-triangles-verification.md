@@ -1,0 +1,9 @@
+# Sp4 triangle obstruction verification
+
+**Claim 198.214.** The Lagrangian graph has girth three and 160 triangles. The finite or symbolic checker independently verifies the scoped assertion.
+
+The high-girth prescribed-flow formula is therefore inapplicable.
+
+The scoped machine-checkable phase record is `theory198-discrete-lie-panel.json` (digest `367aca4d8d6bff13cec8d00cf18b47302522c44222c930a3f50274556c6f5933`).
+
+> **Freeze evidence, not ontology.**

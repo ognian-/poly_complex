@@ -63,3 +63,4 @@ import EnvLean.Theory204Kernel
 import EnvLean.Theory205Kernel
 import EnvLean.Theory206Kernel
 import EnvLean.Theory207Kernel
+import EnvLean.Theory208Kernel

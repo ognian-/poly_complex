@@ -1,0 +1,9 @@
+# Maximal all-n theorem
+
+**Claim 208.89.** For every n the Catalan source residual is rank one, and any guarded comparison equivalence transfers that result to TL_n.
+
+Unconditional TL_n residual one remains proved only through n=8.
+
+The scoped phase record is `theory208-comparison-panel.json` (digest `ed568ebf754f61a94230cffbf266b73a7fad46448662aff7002c68b8683839b9`).
+
+> **Freeze evidence, not ontology.**

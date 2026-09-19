@@ -67,3 +67,8 @@ import EnvLean.Theory202K7TL6
 import EnvLean.CyclicLaurentRepresentation
 import EnvLean.CyclicCoverNaturality
 import EnvLean.CyclicResultant
+import EnvLean.PerfectMatching
+import EnvLean.AnnularTLAction
+import EnvLean.AnnularTLRotation
+import EnvLean.AnnularTLNoncrossing
+import EnvLean.AnnularTLGram

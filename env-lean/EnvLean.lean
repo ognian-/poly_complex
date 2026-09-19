@@ -60,3 +60,4 @@ import EnvLean.RelativePresentationDescent
 import EnvLean.Theory123Core
 import EnvLean.ClaimAuthority
 import EnvLean.TraceSupertraceSeparation
+import EnvLean.FiniteGraphChain

@@ -43,7 +43,7 @@ PHASES = {
   ("distant-relation", "Distant TL relation", "The finite TL6 client verifies commutation for distant generators.", "No affine wraparound law is inferred from linear adjacency."),
   ("annular-rotation", "Annular port rotation", "Rotation transports the addressed generators and preserves the finite basis.", "Minimal order and orientation are tested."),
   ("trace-cotrace", "Trace/cotrace closure", "Closure is represented as a typed lossy fold from matching data to scalar loop data.", "The full matching state remains recoverable only before closure."),
-  ("annular-hostiles", "Annular hostile controls", "Crossing, reversed-port, and erased-loop conventions are distinguished by exact residuals.", "Failed laws are retained rather than frozen as impossible."),
+  ("annular-hostiles", "Annular hostile controls", "Crossing inputs and erased-loop conventions are distinguished, while port reversal is adjudicated as a symmetry.", "Failed laws and unexpected symmetries are both retained."),
   ("annular-synthesis", "Finite annular synthesis", "Native Catalan carriers now connect generic matching kernels to exact TL clients.", "A full planar algebra remains beyond this finite phase."))),
  "lift": (129, 19745, (
   ("k7-two-faces", "Addressed K7 two-faces", "The 300 associahedral two-faces are reconstructed with oriented edge boundaries.", "Pentagons and squares retain occurrence addresses."),

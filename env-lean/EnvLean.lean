@@ -59,3 +59,4 @@ import EnvLean.RelativeHandleGITStabilization
 import EnvLean.RelativePresentationDescent
 import EnvLean.Theory123Core
 import EnvLean.Theory203Kernel
+import EnvLean.Theory204Kernel

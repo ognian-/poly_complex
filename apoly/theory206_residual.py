@@ -345,7 +345,7 @@ def build(write=False):
     }, checks)
     if write:
         write_json(ROOT / "theory206-residual.json", result)
-        write_json(ROOT / "theory206-residual-panel.json", panel)
+        write_json(ROOT / "theory206-residual-computation-panel.json", panel)
     return panel, result
 
 

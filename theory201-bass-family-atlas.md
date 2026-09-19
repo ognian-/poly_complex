@@ -1,0 +1,9 @@
+# Bass-Serre family atlas consequence
+
+**Claim 201.56.** All thirty-six C_m*C_n clients through degree seven satisfy the positive-moment identity. The result receives a typed atlas address without automatic promotion.
+
+Stabilizer traces remain unnormalized until the operator trace is formed.
+
+The scoped machine-checkable phase record is `theory201-bass-chain-panel.json` (digest `c00e6a663c02168ce13ba867944fa1591541b7d518dfa47645afa80d1c2c4a4a`).
+
+> **Freeze evidence, not ontology.**

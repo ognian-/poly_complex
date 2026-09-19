@@ -171,7 +171,10 @@ def build(write=False):
             "bijection": len(set(old_triangulations)) == 132,
             "rotation_is_diagonal_flip": rotation_match,
             "new_vertex_to_diagonals": [sorted(row) for row in triangulations],
-            "vertex_face_address": vertex_to_address,
+            # JSON object keys are strings.  Normalize before sealing so the
+            # packet digest survives a write/read round trip.
+            "vertex_face_address": {str(key): value
+                                    for key, value in vertex_to_address.items()},
         },
         "one_skeleton": {"edges": len(edges),
                          "face_poset_matches_graph": edge_vertex_sets == graph_edge_sets},

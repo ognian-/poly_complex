@@ -64,3 +64,5 @@ import EnvLean.FiniteGraphChain
 import EnvLean.TwoTermMappingCone
 import EnvLean.CommonSpineComparison
 import EnvLean.Theory202K7TL6
+import EnvLean.CyclicLaurentRepresentation
+import EnvLean.CyclicCoverNaturality

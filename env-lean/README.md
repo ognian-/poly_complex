@@ -12,7 +12,7 @@ Trusted formal-verification layer for `theory-1.md`.
 ## Use
 
 ```bash
-cd /home/ogi/github/poly_complex
+cd /home/ogi-agent/github/poly_complex
 ./lean-env.sh status        # versions + pinned Mathlib
 ./lean-env.sh build         # lake build
 ./lean-env.sh lake build EnvLean
@@ -24,6 +24,15 @@ Or directly:
 export PATH="$HOME/.elan/bin:$PATH"
 cd env-lean
 lake build
+```
+
+On the musl development host, the wrapper also recognizes the pinned toolchain
+at `$HOME/.local/lean-4.33.0` together with the user-local glibc runtime.  The
+locations can be overridden with `POLY_LEAN_ROOT` and `POLY_GLIBC_ROOT`.  A
+fresh upstream GNU/Linux toolchain can be adapted to that runtime once with:
+
+```bash
+./env-lean/prepare-musl-toolchain.sh
 ```
 
 ## Verified (see `EnvLean/Basic.lean`)

@@ -58,3 +58,4 @@ import EnvLean.RelativeStrategyDerivedEffectivity
 import EnvLean.RelativeHandleGITStabilization
 import EnvLean.RelativePresentationDescent
 import EnvLean.Theory123Core
+import EnvLean.ClaimAuthority

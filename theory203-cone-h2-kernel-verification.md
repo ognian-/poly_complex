@@ -1,6 +1,6 @@
 # Cone H2/kernel theorem verification
 
-**Claim 203.102.** Top cone homology is naturally the kernel of the induced first-homology map. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.102.** Top cone homology is naturally the kernel of the induced first-homology map. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The statement records all chain-map assumptions.
 

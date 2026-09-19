@@ -1,6 +1,6 @@
 # Finite cyclic cover inflation verification
 
-**Claim 203.146.** For M dividing N, functions on the M-cycle inflate canonically to the N-cycle. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.146.** For M dividing N, functions on the M-cycle inflate canonically to the N-cycle. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Variance and divisibility witnesses remain explicit.
 

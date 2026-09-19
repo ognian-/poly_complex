@@ -1,6 +1,6 @@
 # Cyclic cover intertwining verification
 
-**Claim 203.150.** Inflation intertwines shifts and therefore every polynomial cyclic action. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.150.** Inflation intertwines shifts and therefore every polynomial cyclic action. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The theorem formalizes actual finite-cover functoriality.
 

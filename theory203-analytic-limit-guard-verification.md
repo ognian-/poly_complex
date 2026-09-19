@@ -1,6 +1,6 @@
 # Analytic determinant-limit guard verification
 
-**Claim 203.186.** Mahler convergence, Fuglede-Kadison determinants, and small-divisor estimates remain source or analytic obligations. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.186.** Mahler convergence, Fuglede-Kadison determinants, and small-divisor estimates remain source or analytic obligations. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The formal algebraic kernel does not promote those claims.
 

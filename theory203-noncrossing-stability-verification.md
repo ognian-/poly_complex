@@ -1,6 +1,6 @@
 # Noncrossing stability theorem verification
 
-**Claim 203.210.** Noncrossing is invariant under order isomorphism, and the already-paired generator branch preserves it. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.210.** Noncrossing is invariant under order isomorphism, and the already-paired generator branch preserves it. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 General adjacent cyclic reconnection requires a cyclic-order and adjacency interface and remains open.
 

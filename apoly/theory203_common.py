@@ -84,7 +84,7 @@ def finalize_panel(panel, checks):
 COMPANION_ROLES = (
     ("", "", ""),
     ("-verification", " verification",
-     " The kernel, exact reconstruction, or scoped checker independently verifies the assertion."),
+     " The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion."),
     ("-guard", " guard",
      " Assumptions, coefficient system, authority, axiom boundary, and first information loss remain explicit."),
     ("-atlas", " atlas consequence",

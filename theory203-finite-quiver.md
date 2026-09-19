@@ -1,8 +1,8 @@
 # Addressed finite quiver chains
 
-**Claim 203.65.** Vertices and parallel directed edge occurrences generate finite free chain modules.
+**Claim 203.65.** Addressed vertex and directed edge occurrence types generate free Finsupp chain modules.
 
-The carrier is suitable for Work2 and typed relation graphs, not only simple graphs.
+Under explicit Fintype hypotheses they are finite-dimensional; parallel occurrences remain distinct.
 
 The scoped phase record is `theory203-graph-panel.json` (digest `44e903fb68a34c7476722b5c9324c8f7435c159e7302ef1b2b63d94a2290dad5`).
 

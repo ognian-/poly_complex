@@ -1,6 +1,6 @@
 # Theory203 campaign contract verification
 
-**Claim 203.2.** Theory203 restores a reusable Lean kernel while retaining receiver-local authority. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.2.** Theory203 restores a reusable Lean kernel while retaining receiver-local authority. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Works remain granular; Git commits occur only at independently validated phase boundaries.
 

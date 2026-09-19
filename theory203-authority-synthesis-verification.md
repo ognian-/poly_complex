@@ -1,6 +1,6 @@
 # Authority-kernel synthesis verification
 
-**Claim 203.30.** The proof boundary is now represented inside the formal language and the campaign evidence model. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.30.** The proof boundary is now represented inside the formal language and the campaign evidence model. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Later lanes reuse this boundary rather than inventing campaign-local authority enums.
 

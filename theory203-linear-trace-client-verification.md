@@ -1,6 +1,6 @@
 # Finite-dimensional linear trace client verification
 
-**Claim 203.42.** Component values arise from genuine finite-dimensional linear-map traces. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.42.** Component values arise from genuine finite-dimensional linear-map traces. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The two-degree identity client reconstructs total trace two and supertrace zero.
 

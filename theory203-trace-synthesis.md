@@ -1,6 +1,6 @@
 # Trace-kernel synthesis
 
-**Claim 203.61.** Positive analytic and derived signed receivers now share a formal polynomial envelope but remain distinct fibres.
+**Claim 203.61.** Faithful-positive algebraic and finite signed receivers now share a formal polynomial envelope but remain distinct fibres.
 
 The theorem, clients, and counterexamples are independently addressable.
 

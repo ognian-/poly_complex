@@ -1,6 +1,6 @@
 # Faithful positive unit theorem verification
 
-**Claim 203.46.** A faithful positive real-valued trace on a nontrivial unital star ring is strictly positive on one. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.46.** A faithful positive real-valued trace on a nontrivial unital star ring is strictly positive on one. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Nonnegativity without faithfulness is retained as a hostile boundary.
 

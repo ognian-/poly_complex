@@ -1,6 +1,6 @@
 # Annular Gram balance verification
 
-**Claim 203.214.** Overlay components define a symmetric relabel-invariant Gram kernel, and an explicit three-clause surgery law implies generator self-adjointness. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.214.** Overlay components define a symmetric relabel-invariant Gram kernel, and an explicit three-clause surgery law implies generator self-adjointness. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The surgery law for the concrete quotient statistic, matrix positivity, and completion remain separate obligations.
 

@@ -1,6 +1,6 @@
 # Temperley-Lieb reconnection relations verification
 
-**Claim 203.202.** Weighted reconnection satisfies the universal quadratic relation on every perfect-matching basis state. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.202.** Weighted reconnection satisfies the universal quadratic relation on every perfect-matching basis state. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Neighboring and distant relations are retained as explicit reconnection residuals rather than inferred from finite panels.
 

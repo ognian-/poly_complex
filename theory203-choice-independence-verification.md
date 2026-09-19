@@ -1,6 +1,6 @@
 # Path-choice rank independence verification
 
-**Claim 203.114.** Different admissible path replacements yield the same primary cone Betti dimensions. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.114.** Different admissible path replacements yield the same primary cone Betti dimensions. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The chain maps themselves need not be equal.
 

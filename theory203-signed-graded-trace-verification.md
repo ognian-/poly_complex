@@ -1,6 +1,6 @@
 # Signed graded trace envelope verification
 
-**Claim 203.34.** A finite graded trace retains degree, component values, total trace, and supertrace. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.34.** A finite graded trace retains degree, component values, total trace, and supertrace. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The envelope preserves the parity data erased by either scalar observer.
 

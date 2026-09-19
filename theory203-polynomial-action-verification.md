@@ -1,6 +1,6 @@
 # Polynomial cyclic action verification
 
-**Claim 203.134.** Polynomial evaluation at the cyclic shift is a ring representation into endomorphisms. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.134.** Polynomial evaluation at the cyclic shift is a ring representation into endomorphisms. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Multiplication becomes composition without finite-instance enumeration.
 

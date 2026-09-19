@@ -1,8 +1,8 @@
-# Parallel-edge graph control atlas consequence
+# Parallel-edge carrier guard atlas consequence
 
-**Claim 203.92.** Two addressed parallel edges create the expected independent cycle direction. The result receives a typed formal-kernel atlas address without retroactive authority promotion.
+**Claim 203.92.** The edge index is an occurrence type, so parallel edges remain distinct basis elements. The result receives a typed formal-kernel atlas address without retroactive authority promotion.
 
-This validates occurrence-sensitive rather than set-valued incidence.
+No dedicated two-parallel-edge regression theorem is promoted by this phase.
 
 The scoped phase record is `theory203-graph-panel.json` (digest `44e903fb68a34c7476722b5c9324c8f7435c159e7302ef1b2b63d94a2290dad5`).
 

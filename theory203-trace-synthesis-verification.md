@@ -1,6 +1,6 @@
 # Trace-kernel synthesis verification
 
-**Claim 203.62.** Positive analytic and derived signed receivers now share a formal polynomial envelope but remain distinct fibres. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.62.** Faithful-positive algebraic and finite signed receivers now share a formal polynomial envelope but remain distinct fibres. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The theorem, clients, and counterexamples are independently addressable.
 

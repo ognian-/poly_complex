@@ -1,6 +1,6 @@
 # No metadata promotion theorem verification
 
-**Claim 203.22.** Source, proposal, numerical, and external receipts carry no eliminator to their annotated proposition. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.22.** Source, proposal, numerical, and external receipts carry no eliminator to their annotated proposition. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Only a kernel proof or a separately proved sound checker yields the proposition.
 

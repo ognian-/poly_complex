@@ -1,6 +1,6 @@
 # Characteristic-two parity hostile verification
 
-**Claim 203.54.** Parity signs collapse in characteristic two, so the ordered-real separator does not transfer unchanged. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.54.** Parity signs collapse in characteristic two, so the ordered-real separator does not transfer unchanged. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The coefficient guard is mathematical rather than bureaucratic.
 

@@ -1,6 +1,6 @@
 # Trace-kernel synthesis atlas consequence
 
-**Claim 203.64.** Positive analytic and derived signed receivers now share a formal polynomial envelope but remain distinct fibres. The result receives a typed formal-kernel atlas address without retroactive authority promotion.
+**Claim 203.64.** Faithful-positive algebraic and finite signed receivers now share a formal polynomial envelope but remain distinct fibres. The result receives a typed formal-kernel atlas address without retroactive authority promotion.
 
 The theorem, clients, and counterexamples are independently addressable.
 

@@ -1,6 +1,6 @@
 # Semantic phase commit policy verification
 
-**Claim 203.6.** A Work receipt is an evidence address, whereas a commit is a coherent validated mathematical state. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.6.** A Work receipt is an evidence address, whereas a commit is a coherent validated mathematical state. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Existing history and content digests remain immutable.
 

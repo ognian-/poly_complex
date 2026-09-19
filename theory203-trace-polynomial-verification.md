@@ -1,6 +1,6 @@
 # Trace polynomial specialization verification
 
-**Claim 203.38.** Evaluation at one gives total trace and evaluation at minus one gives supertrace. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.38.** Evaluation at one gives total trace and evaluation at minus one gives supertrace. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 This exposes root-of-unity trace evaluations as a future formal family.
 

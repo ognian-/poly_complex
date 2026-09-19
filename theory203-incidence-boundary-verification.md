@@ -1,6 +1,6 @@
 # Incidence boundary kernel verification
 
-**Claim 203.70.** Every addressed edge maps to target minus source and total augmentation vanishes. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.70.** Every addressed edge maps to target minus source and total augmentation vanishes. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Loops and parallel occurrences retain their identities.
 

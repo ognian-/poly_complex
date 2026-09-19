@@ -1,6 +1,6 @@
 # Zero-trace faithfulness hostile verification
 
-**Claim 203.58.** The zero functional is nonnegative but can coincide with a zero supertrace because it is not faithful. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.58.** The zero functional is nonnegative but can coincide with a zero supertrace because it is not faithful. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The hostile proves the necessity of the strict-unit hypothesis.
 

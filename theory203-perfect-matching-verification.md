@@ -1,6 +1,6 @@
 # Perfect-matching formal carrier verification
 
-**Claim 203.194.** A perfect matching is represented by a fixed-point-free involution with addressed endpoints. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.194.** A perfect matching is represented by a fixed-point-free involution with addressed endpoints. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The carrier is reusable for Brauer, chord, fold, and TL clients.
 

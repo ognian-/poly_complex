@@ -1,6 +1,6 @@
 # Two-term mapping-cone constructor verification
 
-**Claim 203.98.** A chain map between two-term complexes has an explicit signed mapping cone. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.98.** A chain map between two-term complexes has an explicit signed mapping cone. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 The differential-square proof is kernel checked.
 

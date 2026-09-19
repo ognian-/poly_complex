@@ -1,8 +1,8 @@
-# Component augmentation theorem
+# Connected augmentation theorem
 
-**Claim 203.73.** A component certificate identifies the incidence range with the componentwise augmentation kernel.
+**Claim 203.73.** A connected-chain certificate identifies the incidence range with the global augmentation kernel.
 
-The certificate makes path choices explicit.
+The certificate supplies an explicit linear lift of augmentation-zero chains; a multi-component certificate is not yet formalized.
 
 The scoped phase record is `theory203-graph-panel.json` (digest `44e903fb68a34c7476722b5c9324c8f7435c159e7302ef1b2b63d94a2290dad5`).
 

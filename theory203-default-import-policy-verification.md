@@ -1,6 +1,6 @@
 # Default formal-kernel import policy verification
 
-**Claim 203.14.** Every new formal kernel must enter the default EnvLean build graph. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.14.** Every new formal kernel must enter the default EnvLean build graph. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 A source file outside the root import graph does not count as active proof coverage.
 

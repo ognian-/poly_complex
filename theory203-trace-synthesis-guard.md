@@ -1,6 +1,6 @@
 # Trace-kernel synthesis guard
 
-**Claim 203.63.** Positive analytic and derived signed receivers now share a formal polynomial envelope but remain distinct fibres. Assumptions, coefficient system, authority, axiom boundary, and first information loss remain explicit.
+**Claim 203.63.** Faithful-positive algebraic and finite signed receivers now share a formal polynomial envelope but remain distinct fibres. Assumptions, coefficient system, authority, axiom boundary, and first information loss remain explicit.
 
 The theorem, clients, and counterexamples are independently addressable.
 

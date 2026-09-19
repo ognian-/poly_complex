@@ -1,6 +1,6 @@
 # Positive/supertrace separation theorem verification
 
-**Claim 203.50.** A positive trace nonzero on one cannot equal a signed trace that annihilates one. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.50.** A positive trace nonzero on one cannot equal a signed trace that annihilates one. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 This formalizes the Theory202 completion separator without asserting a Lefschetz theorem.
 

@@ -1,6 +1,6 @@
 # Annular formal-kernel synthesis verification
 
-**Claim 203.222.** Matching, quadratic TL action, rotation covariance, noncrossing guards, and overlay Gram structure become reusable constructors. The kernel, exact reconstruction, or scoped checker independently verifies the assertion.
+**Claim 203.222.** Matching, quadratic TL action, rotation covariance, noncrossing guards, and overlay Gram structure become reusable constructors. The phase panel records this claim's authority and scope boundary; this receipt does not by itself promote the semantic assertion.
 
 Cyclic noncrossing closure, full affine TL relations, non-pointed TLJ tubes, and Markov closure remain successor fronts.
 

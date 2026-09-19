@@ -1,0 +1,9 @@
+# Comparison authority kernel atlas consequence
+
+**Claim 208.148.** Lean distinguishes abstract, source-native, target-realized, and comparison-equivalent states. The result receives a typed atlas address without automatic promotion.
+
+Authority is data, not a proposition inferred from rank.
+
+The scoped phase record is `theory208-formal-panel.json` (digest `734c24aec937b9a75a03c403d114cae3409ddc17107ad8e15d959a1521249046`).
+
+> **Freeze evidence, not ontology.**

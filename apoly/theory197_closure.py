@@ -382,10 +382,13 @@ def commit_order_reconstruction(require_commits):
     ).stdout.splitlines()
     work_numbers = [int(match.group(1)) for line in output if (match := re.fullmatch(r"Work (\d+)", line))]
     present = {number for number in work_numbers if 17089 <= number <= 17344}
+    closure_present = {number for number in work_numbers if 17345 <= number <= 17360}
     checks = {
         "preclosure_unique": len(present) == 256 if require_commits else len(present) in (0, 256),
         "preclosure_contiguous": present == set(range(17089, 17345)) if require_commits else (not present or present == set(range(17089, 17345))),
-        "closure_reserved": not any(17345 <= number <= 17360 for number in work_numbers),
+        "closure_reserved": not closure_present if require_commits else (
+            not closure_present or closure_present == set(range(17345, 17361))
+        ),
     }
     return seal({"schema": "Theory197-closure-commit-order-v1", "checks": checks,
                  "failures": sum(not value for value in checks.values()),

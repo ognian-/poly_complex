@@ -1,0 +1,9 @@
+# Nonlinear building-stability frontier verification
+
+**Claim 199.246.** Six missing structures separate scalar coercivity from approximate building rigidity. The finite or symbolic checker independently verifies the scoped assertion.
+
+Global approximate superrigidity remains open.
+
+The scoped machine-checkable phase record is `theory199-quantitative-observers-panel.json` (digest `e6c022950d69586e37f83567953d4081c4732b5842395d0bf95fedd606a51798`).
+
+> **Freeze evidence, not ontology.**

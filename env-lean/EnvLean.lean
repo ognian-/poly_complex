@@ -61,3 +61,6 @@ import EnvLean.Theory123Core
 import EnvLean.ClaimAuthority
 import EnvLean.TraceSupertraceSeparation
 import EnvLean.FiniteGraphChain
+import EnvLean.TwoTermMappingCone
+import EnvLean.CommonSpineComparison
+import EnvLean.Theory202K7TL6

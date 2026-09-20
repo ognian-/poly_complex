@@ -93,7 +93,7 @@ MODULES = {
     "spectral": ("apoly/theory213_spectral.py",),
     "formal": ("env-lean/EnvLean/RelativeRankFive.lean", "env-lean/EnvLean/MellinPacket.lean",
                "env-lean/EnvLean/Theory213Kernel.lean"),
-    "publication": ("env-lean/Theory213Export.lean", "apoly/theory213_publication.py"),
+    "publication": ("env-lean/Theory213Export.lean",),
 }
 
 

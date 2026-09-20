@@ -33,10 +33,10 @@ def build(write=False):
             "strict_d5_rank": completion["strict_d5_rank"],
             "betti_H4_H5": completion["betti_H4_H5"],
             "all_boundaries_close": completion["all_boundaries_close"],
-            "relative_facet_profile": dict(sorted(Counter(
-                len(row["relative_four_facets"]) for row in records).items())),
-            "deep_facet_profile": dict(sorted(Counter(
-                len(row["deep_four_facets"]) for row in records).items())),
+            "relative_facet_profile": {str(key): value for key, value in sorted(Counter(
+                len(row["relative_four_facets"]) for row in records).items())},
+            "deep_facet_profile": {str(key): value for key, value in sorted(Counter(
+                len(row["deep_four_facets"]) for row in records).items())},
             "primitive_H4": primitive,
             "d5_registry_digest": digest(records),
         })

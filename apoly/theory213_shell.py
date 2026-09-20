@@ -72,11 +72,12 @@ def support_summary(client):
     records = client["primitive_H4"]["representatives"]
     return {
         "rank": client["primitive_H4"]["residual_rank"],
-        "support_histogram": dict(sorted(Counter(row["support"] for row in records).items())),
-        "four_cube_support_histogram": dict(sorted(Counter(
-            row["four_cube_support"] for row in records).items())),
-        "theta_prism_support_histogram": dict(sorted(Counter(
-            row["theta_prism_support"] for row in records).items())),
+        "support_histogram": {str(key): value for key, value in sorted(Counter(
+            row["support"] for row in records).items())},
+        "four_cube_support_histogram": {str(key): value for key, value in sorted(Counter(
+            row["four_cube_support"] for row in records).items())},
+        "theta_prism_support_histogram": {str(key): value for key, value in sorted(Counter(
+            row["theta_prism_support"] for row in records).items())},
         "mixed_representatives": sum(row["theta_prism_support"] > 0 for row in records),
         "registry_digest": digest(records),
     }

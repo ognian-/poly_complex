@@ -4,6 +4,6 @@
 
 This is an explicit object-per-dimension counterexample to premature rank projection.
 
-The scoped phase record is `theory213-rankfive-panel.json` (digest `ab659c5df58555beba10047b8725f7a88ddc6b09261c8758a95fcf4824e7cd06`).
+The scoped phase record is `theory213-rankfive-panel.json` (digest `f9fc8e78019f72cc3b0d5deea2cef52ddb83c34c6768a2e8ed7f07c6486f51d2`).
 
 > **Freeze evidence, not ontology.**

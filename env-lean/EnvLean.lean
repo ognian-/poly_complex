@@ -77,3 +77,7 @@ import EnvLean.Theory212Kernel
 import EnvLean.RelativeRankFive
 import EnvLean.MellinPacket
 import EnvLean.Theory213Kernel
+import EnvLean.RelativeRankSix
+import EnvLean.ResidueJetFinite
+import EnvLean.CircleMellin
+import EnvLean.Theory214Kernel

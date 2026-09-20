@@ -65,3 +65,6 @@ import EnvLean.Theory206Kernel
 import EnvLean.Theory207Kernel
 import EnvLean.Theory208Kernel
 import EnvLean.Theory209Kernel
+import EnvLean.RelativeGreenHomology
+import EnvLean.CapStableCocycle
+import EnvLean.Theory210Kernel

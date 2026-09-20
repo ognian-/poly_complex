@@ -74,3 +74,6 @@ import EnvLean.Theory211Kernel
 import EnvLean.CollisionCylinder
 import EnvLean.MixedShellAuthority
 import EnvLean.Theory212Kernel
+import EnvLean.RelativeRankFive
+import EnvLean.MellinPacket
+import EnvLean.Theory213Kernel

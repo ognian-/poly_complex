@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import itertools
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from fractions import Fraction
 
 from theory204_k7_two_lift import operations_commute
@@ -767,4 +767,46 @@ def native_four_completion(client, include_theta_prisms=True):
         "betti_H0_to_H4": betti,
         "d4_rank": rank,
         "all_boundaries_are_cycles": not any(combine(client["d3"], column) for column in d4),
+    }
+
+
+def homology_three_representatives(client, four_completion):
+    """Integral dependency representatives for H3 after the registered d4 image."""
+    cycle_echelon = IntegralEchelon()
+    cycles = []
+    for address, column in enumerate(client["d3"]):
+        independent, relation = cycle_echelon.add(column, address)
+        if not independent:
+            relation = {key: value for key, value in relation.items() if value}
+            if combine(client["d3"], relation):
+                raise ValueError("d3 dependency is not a cycle")
+            cycles.append(relation)
+    quotient = IntegralEchelon()
+    for address, column in enumerate(four_completion["d4"]):
+        quotient.add(column, ("d4", address))
+    boundary_rank = len(quotient.rows)
+    representatives = []
+    cube_count = len(client["cubes"])
+    for cycle_address, cycle in enumerate(cycles):
+        independent, _relation = quotient.add(cycle, ("cycle", cycle_address))
+        if independent:
+            kinds = Counter(
+                "cube" if client["higher_addresses"][address] < cube_count else "theta"
+                for address in cycle
+            )
+            representatives.append({
+                "cycle_address": cycle_address, "support": len(cycle),
+                "cube_support": kinds["cube"], "theta_support": kinds["theta"],
+                "coefficient_set": sorted({str(value) for value in cycle.values()}),
+                "integral": all(value.denominator == 1 for value in cycle.values()),
+                "cycle": serial_chain(cycle),
+            })
+    if len(representatives) != four_completion["betti_H0_to_H4"][3]:
+        raise ValueError("residual H3 representatives do not match rank arithmetic")
+    return {
+        "cycle_kernel_rank": len(cycles), "d4_image_rank": boundary_rank,
+        "residual_rank": len(representatives), "representatives": representatives,
+        "all_integral": all(row["integral"] for row in representatives),
+        "all_mixed_cube_theta": all(row["cube_support"] and row["theta_support"]
+                                    for row in representatives),
     }

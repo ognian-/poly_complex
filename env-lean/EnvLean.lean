@@ -89,3 +89,7 @@ import EnvLean.TypedConstruction216
 import EnvLean.ContextLensH4
 import EnvLean.PlanarMellin216
 import EnvLean.Theory216Kernel
+import EnvLean.ContextualH4Completion217
+import EnvLean.ProjectionTrace217
+import EnvLean.RecursiveSynthesis217
+import EnvLean.Theory217Kernel

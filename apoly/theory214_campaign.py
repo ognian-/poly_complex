@@ -93,7 +93,7 @@ MODULES = {
     "propagation": ("apoly/theory214_propagation.py",),
     "formal": ("env-lean/EnvLean/RelativeRankSix.lean", "env-lean/EnvLean/ResidueJetFinite.lean",
                "env-lean/EnvLean/CircleMellin.lean", "env-lean/EnvLean/Theory214Kernel.lean"),
-    "publication": ("env-lean/Theory214Export.lean", "apoly/theory214_publication.py"),
+    "publication": ("env-lean/Theory214Export.lean",),
 }
 
 

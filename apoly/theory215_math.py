@@ -272,6 +272,22 @@ def halfline_root_moments(max_power=16):
     return rows
 
 
+def finite_path_root_moment(vertices, power):
+    """Root adjacency moment on the path with vertices 0,...,vertices-1."""
+    if vertices < 1 or power < 0:
+        raise ValueError("positive vertex count and nonnegative power required")
+    states = {0: 1}
+    for _step in range(power):
+        next_states = defaultdict(int)
+        for vertex, count in states.items():
+            if vertex + 1 < vertices:
+                next_states[vertex + 1] += count
+            if vertex:
+                next_states[vertex - 1] += count
+        states = dict(next_states)
+    return states.get(0, 0)
+
+
 def tl_linear_product(n, left, right, delta=2):
     out = defaultdict(Q)
     for upper, left_coefficient in left.items():

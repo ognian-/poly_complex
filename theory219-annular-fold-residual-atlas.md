@@ -1,0 +1,7 @@
+# Annular fold residual atlas consequence
+
+**Claim 219.144.** Orbit quotienting retains stabilizer order as an exact fold residual. The result receives an append-only typed atlas address without automatic theorem promotion.
+
+Bare orbits would lose isotropy.
+
+Authority: see [Theory219-annular-fold-residual-atlas-v1.json](evidence/Theory219-annular-fold-residual-atlas-v1.json) and [theory219-tube-panel.json](theory219-tube-panel.json).

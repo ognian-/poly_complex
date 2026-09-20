@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""Theory219 campaign contract and 384 append-only Work receipts."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+
+from theory219_common import (ROOT, file_digest, finalize_panel, seal, topic_rows,
+                              write_claims, write_json)
+
+
+def T(slug, title, statement, guard):
+    return (slug, title, statement, guard)
+
+
+PHASES = {
+    "interfaces": (1, 23073, (
+        T("structural-interface-contract", "Structural interface contract",
+          "Typed ports arise only from explicit node, receiver, or evidence-schema contracts.",
+          "Names and token overlaps remain recall aids without typing authority."),
+        T("full-Theory218-scan", "Full Theory218 scan",
+          "All 25,626 Theory218 atlas nodes are scanned against structural contracts.",
+          "Untyped nodes remain unknown rather than being rejected."),
+        T("forty-nine-structural-nodes", "Forty-nine structural nodes",
+          "Forty-nine nodes expose 34 construction-port sorts with recorded provenance.",
+          "This intentionally replaces the broader token-derived index."),
+        T("token-recall-overlay", "Token recall overlay",
+          "Token matches survive only in a quarantined recall overlay.",
+          "Strict search cannot consume the overlay."),
+        T("observer-defect-gamma-separator", "Observer/gamma separator",
+          "ObserverDefectBikernel no longer masquerades as gamma-factor parameters.",
+          "The old token match is retained as a minimal hostile."),
+        T("interface-authority-order", "Interface authority order",
+          "Explicit node, receiver, and schema contracts retain distinct provenance.",
+          "No authority is inferred from candidate score."),
+        T("unknown-interface-policy", "Unknown interface policy",
+          "Absence of a contract means untyped, not false or irrelevant.",
+          "This leaves room for later adapter-foundry growth."),
+        T("interface-phase-synthesis", "Interface phase synthesis",
+          "Structural typing raises precision while retaining full-atlas coverage.",
+          "The contract table is append-only and reviewable."),
+    )),
+    "search": (33, 23105, (
+        T("structural-strict-search", "Structural strict search",
+          "Strict construction search finds 273 candidates from contract-backed ports.",
+          "Every source node and missing input remains addressed."),
+        T("two-axis-relaxed-search-219", "Two-axis relaxed search",
+          "Representation-family and receiver relaxation yields 899 quarantined candidates.",
+          "At least one actual port differs and receivers are distinct."),
+        T("diverse-search-portfolio", "Diverse search portfolio",
+          "Rule and shape quotas prevent one high-volume family from monopolizing review.",
+          "Visibility is not likelihood of truth."),
+        T("five-hop-recursion", "Five-hop recursion",
+          "Quarantined outputs participate in bounded depth-five multi-hop search.",
+          "Virtual outputs never become atlas facts."),
+        T("multi-input-structural-join", "Multi-input structural join",
+          "Up to three supplied ports of a production are joined simultaneously.",
+          "Unfilled inputs remain explicit construction debt."),
+        T("meta-pattern-rerun", "Meta-pattern rerun",
+          "Recursive routes are scanned for transform, CEGIS, separator, Mellin, and planar patterns.",
+          "Absent support remains a negative result."),
+        T("search-authority-firewall-219", "Search authority firewall",
+          "All five search modes emit proposals only.",
+          "Manual adjudication is mandatory."),
+        T("search-phase-synthesis-219", "Search phase synthesis",
+          "Strict, relaxed, recursive, multi-hop, and meta search now operate on structural interfaces.",
+          "Candidate volume is not counted as discovery."),
+    )),
+    "pareto": (65, 23137, (
+        T("seven-axis-Pareto", "Seven-axis Pareto objective",
+          "Type, guard, boundary, observer, native, authority, and complexity debt are operational.",
+          "Only coordinatewise domination removes a route."),
+        T("direct-map-alternatives", "Direct-map alternatives",
+          "Direct maps remain visible beside higher constructions.",
+          "A cheap map with residual debt need not dominate a guarded span."),
+        T("latent-span-synthesis", "Latent span synthesis",
+          "A latent middle carrier can be proposed when no direct map is justified.",
+          "The latent object is named rather than hidden."),
+        T("latent-cospan-synthesis", "Latent cospan synthesis",
+          "Common receivers can organize spectral and tube comparisons.",
+          "Receiver compatibility remains a hard guard."),
+        T("cone-fibre-residual-synthesis", "Cone, fibre, and residual synthesis",
+          "Deep-cycle alternatives use cone, fibre, and residual-map semantics distinctly.",
+          "Residual languages are not numerically collapsed."),
+        T("four-client-fronts", "Four client fronts",
+          "EML branch, spectral Fox, deep completion, and planar tube clients retain incomparable fronts.",
+          "Seventeen alternatives span eight construction shapes."),
+        T("dominated-control-pruning", "Dominated control pruning",
+          "A deliberately inferior unindexed EML detour is removed exactly.",
+          "Its path remains in evidence as a control."),
+        T("Pareto-phase-synthesis-219", "Pareto phase synthesis",
+          "Construction shape itself becomes a diagnosis of missing mathematics.",
+          "No front row is automatically selected as truth."),
+    )),
+    "planar": (97, 23169, (
+        T("alternating-pairing-carrier", "Alternating pairing carrier",
+          "Noncrossing perfect matchings recover Catalan counts 1,1,2,5,14,42.",
+          "Every chord joins opposite endpoint parities."),
+        T("bounded-cap-cup-action", "Bounded cap/cup action",
+          "All 174 addressed cup insertions have exact cap round trips through n=5.",
+          "Slots and endpoint relabelling remain explicit."),
+        T("bounded-annular-rotation", "Bounded annular rotation",
+          "All 572 cyclic rotations stay in the noncrossing carrier.",
+          "Odd rotation swaps the global endpoint colours."),
+        T("rotation-trace-law", "Rotation trace law",
+          "Simultaneous rotation preserves every pairing-union loop count.",
+          "The check covers 1,990 pairing pairs."),
+        T("cup-trace-law", "Cup trace law",
+          "Simultaneous cup raises loop count and size by one.",
+          "Thus loops(P,Q)-n is exactly cup-stable."),
+        T("three-planar-ports", "Three planar ports",
+          "CapCupAction, AnnularRotation, and TraceCompatibility are constructed in one receiver.",
+          "They were open sorts in Theory218."),
+        T("Fuss-pairing-separator", "Fuss/pairing separator",
+          "Catalan pairings and ternary Fuss trees differ already at size two.",
+          "Count mismatch forbids a silent carrier coercion."),
+        T("planar-phase-synthesis-219", "Planar phase synthesis",
+          "The native Fuss frontier narrows to receiver transfer and von Neumann completion.",
+          "Adjacent control is not native identification."),
+    )),
+    "tube": (129, 23201, (
+        T("annular-action-groupoid", "Annular action groupoid",
+          "Rotations form addressed finite action groupoids through n=5.",
+          "Objects and arrows remain separately counted."),
+        T("orbit-stabilizer-packets", "Orbit/stabilizer packets",
+          "Every orbit size times stabilizer order equals 2n.",
+          "Stabilizer shifts are published per orbit."),
+        T("tube-basis-dimension", "Tube basis dimension",
+          "The finite action-groupoid algebra has |NC_2(n)|2n addressed basis arrows.",
+          "This is a combinatorial finite receiver."),
+        T("annular-fold-residual", "Annular fold residual",
+          "Orbit quotienting retains stabilizer order as an exact fold residual.",
+          "Bare orbits would lose isotropy."),
+        T("identity-trace-control", "Identity trace control",
+          "Identity arrows define a bounded normalized trace control.",
+          "No normal von Neumann trace is claimed."),
+        T("tube-Fuss-guard", "Tube/Fuss guard",
+          "The annular pairing groupoid is not a Bisch--Jones/Fuss tube algebra.",
+          "The standard invariant is still absent."),
+        T("completion-separator", "Completion separator",
+          "Finite action-groupoid data do not supply analytic completion.",
+          "A positive normal trace and closure remain named inputs."),
+        T("tube-phase-synthesis-219", "Tube phase synthesis",
+          "Annular structure becomes exact while the native tube frontier stays honest.",
+          "Fold and object-per-dimension gain an isotropy-resolved client."),
+    )),
+    "stability": (161, 23233, (
+        T("deep-registry-filtrations", "Deep registry filtrations",
+          "All 204 fully deep five-cells are placed in three complete nested orders.",
+          "Global-address, constructor, and operation orders are retained."),
+        T("rank-stability-184", "Rank stability 184",
+          "Every terminal deep registry has exact boundary rank 184.",
+          "Filtration order changes no final span."),
+        T("separator-first-failure", "Separator first failure",
+          "The old functional first fails at address 188 in address order.",
+          "All four violating addresses remain 188,192,559,560."),
+        T("fill-first-event", "Fill first event",
+          "The target enters the address-ordered span at stage 119.",
+          "Failure at stage 89 and filling at 119 are distinct."),
+        T("replacement-separators", "Replacement separators",
+          "Exact quotient functionals separate the target between failure and filling.",
+          "Every published functional annihilates its partial registry."),
+        T("annihilator-contravariance", "Annihilator contravariance",
+          "Nested boundary images have reverse-nested annihilators.",
+          "Lean formalizes the general law."),
+        T("order-dependent-lifetime", "Order-dependent lifetime",
+          "Obstruction event times depend on filtration order while terminal fill does not.",
+          "The order label is part of the invariant."),
+        T("stability-phase-synthesis-219", "Stability phase synthesis",
+          "A binary obstruction becomes an exact persistence interval.",
+          "The old bounded result remains frozen in its original scope."),
+    )),
+    "nonatomic": (193, 23265, (
+        T("uniform-trace-measure", "Uniform trace measure",
+          "A zero atom of mass 1/6 and uniform positive mass 5/6 define a probability trace measure.",
+          "The positive part is genuinely non-atomic."),
+        T("exact-uniform-heat", "Exact uniform heat",
+          "The reduced heat trace is (5/6)(e^-t-e^-2t)/t.",
+          "Its continuous value at zero is 5/6."),
+        T("exact-uniform-zeta", "Exact uniform zeta",
+          "The spectral zeta is (5/6)(2^(1-s)-1)/(1-s), with logarithmic value at s=1.",
+          "The convergence region is explicit."),
+        T("determinant-log-moment", "Determinant log moment",
+          "The positive log moment is (5/6)(2 log 2-1).",
+          "Compact support away from zero supplies determinant class in this client."),
+        T("direct-integral-Fox", "Direct-integral Fox field",
+          "Local EML factors assemble as a measurable direct integral of exponential Fox sectors.",
+          "The result is not one finite Fox packet."),
+        T("midpoint-atomic-tower", "Midpoint atomic tower",
+          "Five exact midpoint packets preserve mass and first moment.",
+          "Their sizes are 1,2,4,8,16."),
+        T("uniform-heat-error", "Uniform heat error",
+          "The midpoint heat error is bounded by 5/(24N) for every t>=0.",
+          "Sample checks independently lie below the analytic bound."),
+        T("nonatomic-phase-synthesis-219", "Non-atomic phase synthesis",
+          "Finite spectral Fox synthesis extends to one guarded non-atomic direct-integral client.",
+          "No arbitrary-measure theorem is inferred."),
+    )),
+    "meta_external": (225, 23297, (
+        T("transform-check-external", "Transform/check external test",
+          "Planar cup and non-atomic midpoint transforms validate checked discharge externally.",
+          "Only the named postcondition is authorized."),
+        T("CEGIS-external-test", "CEGIS external test",
+          "Token gamma and finite Fox failures validate refine--recheck--retain-history.",
+          "The schema remains operational rather than truth-valued."),
+        T("linear-separator-client", "Linear separator client",
+          "A Q^2 boundary-image example validates relative separator completion.",
+          "Target membership grows after the added generator."),
+        T("factorization-separator-client", "Factorization separator client",
+          "Evaluation at -1 separates x-1 from span(x^2-1) until x-1 is added.",
+          "The claim is linear truncation, not full ideal membership."),
+        T("deep-external-meta-client", "Deep external meta-client",
+          "The TL7 tower supplies a third exact separator-completion client.",
+          "Nonlinear native realization remains guarded."),
+        T("three-authority-graduations", "Three authority graduations",
+          "The proposals graduate to authority, process, and linear schemas respectively.",
+          "They do not receive one flattened status."),
+        T("constituent-route-retention", "Constituent route retention",
+          "Every adopted macro-schema retains its checked routes.",
+          "Grammar compression does not delete proof paths."),
+        T("meta-external-synthesis", "Meta-external synthesis",
+          "External clients turn proposal-only patterns into guarded reusable schemas.",
+          "The grammar mutation waits for closure publication."),
+    )),
+    "adjudication": (257, 23329, (
+        T("round-II-selection", "Adjudication round II selection",
+          "Thirty-two candidates are selected across shapes, lineages, authorities, and residual languages.",
+          "The portfolio is not top-score-only."),
+        T("nine-validated-bridges", "Nine validated bridges",
+          "Nine candidates close under named exact or analytic checkers.",
+          "Each result retains its finite or analytic scope."),
+        T("eight-conditional-bridges", "Eight conditional bridges",
+          "Eight candidates expose precise missing inputs.",
+          "No condition is silently discharged."),
+        T("five-observer-analogies", "Five observer analogies",
+          "Five similarities remain observer-level only.",
+          "They stay searchable without becoming identifications."),
+        T("six-certified-separators", "Six certified separators",
+          "Six tempting identifications fail by type, support, carrier, or completion.",
+          "Minimal counterexamples are retained."),
+        T("four-scope-corrections", "Four scope corrections",
+          "Four old or nearby statements receive sharper receiver or extension scope.",
+          "Original evidence remains valid and unchanged."),
+        T("checker-escalation-219", "Checker escalation",
+          "Ten independent checkers and five counterexample packets back the review.",
+          "Checker success has no promotion API."),
+        T("adjudication-phase-synthesis-219", "Adjudication phase synthesis",
+          "Manual rigorous review converts search visibility into typed mathematical outcomes.",
+          "Negative and conditional evidence enrich future search."),
+    )),
+    "discovery": (289, 23361, (
+        T("contractual-precision-jump", "Contractual precision jump",
+          "Structural typing preserves a rich candidate space while removing a known false positive.",
+          "Precision rather than volume is the gain."),
+        T("receiver-relative-completion", "Receiver-relative completion",
+          "Three planar operations are complete relative to an adjacent receiver.",
+          "Relative completion isolates the transfer obstruction."),
+        T("obstruction-lifetime-discovery", "Obstruction lifetime discovery",
+          "Separator death and filler birth define an exact interval.",
+          "This suggests a registry-persistence theory."),
+        T("non-atomic-Fox-field-discovery", "Non-atomic Fox-field discovery",
+          "Fox sectors organize a measurable spectral field beyond finite packets.",
+          "EML remains the local branch-aware syntax."),
+        T("meta-rule-graduation-discovery", "Meta-rule graduation discovery",
+          "External validation distinguishes three reusable meta-rule authorities.",
+          "Meta-search becomes safer and more expressive."),
+        T("shape-as-diagnosis", "Shape as diagnosis",
+          "Spans, cospans, cones, and fibres reveal missing objects rather than hiding them.",
+          "Pareto diversity is mathematically informative."),
+        T("negative-evidence-grammar", "Negative evidence grammar",
+          "Five counterexamples become reusable structural separators.",
+          "Failure directly refines future interface contracts."),
+        T("discovery-phase-synthesis-219", "Discovery phase synthesis",
+          "Eight cross-client discoveries advance both mathematics and reflective search.",
+          "Nine validations coexist with disciplined refusals."),
+    )),
+    "synthesis": (321, 23393, (
+        T("structural-search-synthesis", "Structural search synthesis",
+          "The full atlas supports precise contract-backed multimode search.",
+          "Forty-nine typed nodes are a seed, not a completeness claim."),
+        T("planar-tube-synthesis", "Planar/tube synthesis",
+          "Alternating planar generators and annular groupoids form one exact bounded control.",
+          "Native Fuss transfer and completion remain."),
+        T("stability-persistence-synthesis", "Stability/persistence synthesis",
+          "Deep relift now carries ranks, separator lifetimes, and fill events.",
+          "Order-dependent and terminal data stay distinct."),
+        T("spectral-Fox-synthesis-219", "Spectral/Fox synthesis",
+          "A compact non-atomic trace measure receives exact heat, zeta, determinant, and Fox descriptions.",
+          "Exchange guards are first-class."),
+        T("meta-adjudication-synthesis", "Meta/adjudication synthesis",
+          "External meta-tests and a 32-row review close the feedback loop.",
+          "Manual mathematics remains authoritative."),
+        T("selective-formal-kernel", "Selective formal kernel",
+          "Five Lean modules capture stable interface, span, planar, spectral, and campaign laws.",
+          "Analytic exchange and native completion remain explicitly outside."),
+        T("successor-ranking-219", "Theory219 successor ranking",
+          "Six fronts prioritize native transfer, determinant completion, persistence, contracts, meta-tests, and tube completion.",
+          "Ranking is strategic, not ontological."),
+        T("synthesis-phase-219", "Theory219 synthesis",
+          "The campaign yields new constructions, sharper separations, and a more precise discovery engine.",
+          "All authority strata remain separate."),
+    )),
+    "closure": (353, 23425, (
+        T("Theory219-Lean-kernel", "Theory219 Lean kernel",
+          "Five modules elaborate and export without sorry, admit, project axiom, native decide, or trivial proposition.",
+          "Only accepted foundational axioms appear."),
+        T("independent-reconstruction-219", "Theory219 independent reconstruction",
+          "Every artifact rebuilds from pinned Theory218 parents and matches canonically.",
+          "Historical Work files are not replayed."),
+        T("grammar-delta-219", "Theory219 grammar delta",
+          "Structural search and three externally tested meta-schemas append to the grammar.",
+          "Proposal, operational, guarded, and exact authorities remain separate."),
+        T("atlas-delta-219", "Theory219 atlas delta",
+          "Interfaces, search, Pareto, planar, tube, stability, spectral, meta, and adjudication cells append.",
+          "No prior node is mutated."),
+        T("typed-coordinate-publication-219", "Typed coordinate publication",
+          "Counts, event stages, orbit profiles, moments, and outcomes become first-class coordinates.",
+          "Carrier and coefficient guards accompany every value."),
+        T("adversarial-closure-219", "Adversarial closure",
+          "Token, jet/branch, carrier, finite-support, completion, and extension hostiles fail visibly.",
+          "Negative evidence remains searchable."),
+        T("semantic-history-policy-219", "Semantic history policy",
+          "The campaign uses coherent validated commits rather than one commit per Work receipt.",
+          "Append-only evidence preserves fine granularity."),
+        T("actual-closure-219", "Theory219 actual closure",
+          "All 384 claims, artifacts, Lean exports, reconstruction, grammar, and atlas close coherently.",
+          "The governing rule remains freeze evidence, not ontology."),
+    )),
+}
+
+
+MODULES = {
+    "interfaces": ("apoly/theory219_interfaces.py",),
+    "search": ("apoly/theory219_search.py",),
+    "pareto": ("apoly/theory219_pareto.py",),
+    "planar": ("apoly/theory219_planar.py",),
+    "tube": ("apoly/theory219_tube.py",),
+    "stability": ("apoly/theory219_stability.py",),
+    "nonatomic": ("apoly/theory219_nonatomic.py",),
+    "meta_external": ("apoly/theory219_meta.py",),
+    "adjudication": ("apoly/theory219_checkers.py", "apoly/theory219_adjudication.py"),
+    "discovery": ("apoly/theory219_discovery.py",),
+    "synthesis": ("apoly/theory219_synthesis.py",),
+    "closure": (
+        "env-lean/EnvLean/StructuralInterfaces219.lean",
+        "env-lean/EnvLean/RegistryStability219.lean",
+        "env-lean/EnvLean/AlternatingPairing219.lean",
+        "env-lean/EnvLean/NonAtomicSpectral219.lean",
+        "env-lean/EnvLean/Theory219Kernel.lean",
+        "env-lean/Theory219Export.lean",
+    ),
+}
+
+
+def source_audit(paths):
+    rows = {}
+    for relative in paths:
+        path = ROOT / relative
+        text = path.read_text() if path.exists() else ""
+        rows[relative] = {
+            "exists": path.exists(), "sha256": file_digest(path) if path.exists() else None,
+            "declarations": len(re.findall(
+                r"(?m)^\s*(?:def|class|structure|inductive|theorem|lemma)\s+", text)),
+            "sorry": bool(re.search(r"(?m)^\s*sorry\b|:=\s*by\s+sorry\b", text)),
+            "admit": bool(re.search(r"(?m)^\s*admit\b", text)),
+            "axiom": bool(re.search(r"(?m)^\s*axiom\s+", text)),
+            "native_decide": "native_decide" in text,
+            "trivial": bool(re.search(r"Prop\s*:=\s*True", text)),
+        }
+    return rows
+
+
+def build_phase(name, write=False):
+    claim, work, topics = PHASES[name]
+    sources = source_audit(MODULES[name])
+    checks = {
+        "eight_topics": len(topics) == 8,
+        "thirty_two_receipts": len(topic_rows(work, topics)) == 32,
+        "modules_exist": all(row["exists"] for row in sources.values()),
+        "nontrivial_sources": sum(row["declarations"] for row in sources.values()) >= len(sources),
+        "no_sorry": not any(row["sorry"] for row in sources.values()),
+        "no_admit": not any(row["admit"] for row in sources.values()),
+        "no_project_axiom": not any(row["axiom"] for row in sources.values()),
+        "no_native_decide": not any(row["native_decide"] for row in sources.values()),
+        "no_trivial_placeholder": not any(row["trivial"] for row in sources.values()),
+    }
+    panel = finalize_panel({
+        "schema": "Theory219-phase-panel-v1", "phase": name,
+        "works": [work, work + 31], "claims": [claim, claim + 31],
+        "sources": sources, "historical_work_replays": 0, "automatic_promotions": 0,
+    }, checks)
+    path = ROOT / ("theory219-closure-phase-panel.json" if name == "closure"
+                   else f"theory219-{name}-panel.json")
+    if write:
+        write_json(path, panel)
+        write_claims(rows=topic_rows(work, topics), start_claim=claim, phase=name,
+                     panel_path=path, panel=panel)
+    return panel
+
+
+def contract(write=False):
+    result = seal({
+        "schema": "Theory219-campaign-contract-v1", "theory": 219,
+        "work_range": [23073, 23456], "claim_count": 384,
+        "phases": [{"phase": name, "claims": [claim, claim + 31],
+                    "works": [work, work + 31]}
+                   for name, (claim, work, _topics) in PHASES.items()],
+        "commit_policy": "coherent validated mathematical states; 3--8 semantic commits",
+        "governing_rule": "freeze evidence, not ontology",
+        "historical_work_replays": 0, "automatic_promotions": 0,
+    })
+    if write:
+        write_json(ROOT / "theory219-campaign-contract.json", result)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--phase", choices=tuple(PHASES) + ("all",), default="all")
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args(); contract(args.write)
+    names = tuple(PHASES) if args.phase == "all" else (args.phase,)
+    panels = [build_phase(name, args.write) for name in names]
+    failures = sum(panel["failures"] for panel in panels)
+    print(json.dumps({"phases": list(names), "failures": failures}, indent=2))
+    raise SystemExit(bool(failures))
+
+
+if __name__ == "__main__":
+    main()

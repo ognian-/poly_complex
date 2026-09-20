@@ -85,3 +85,7 @@ import EnvLean.ContextThetaDiamond
 import EnvLean.FoxTailBound
 import EnvLean.PlanarTraceSpectral
 import EnvLean.Theory215Kernel
+import EnvLean.TypedConstruction216
+import EnvLean.ContextLensH4
+import EnvLean.PlanarMellin216
+import EnvLean.Theory216Kernel

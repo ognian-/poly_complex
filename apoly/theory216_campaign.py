@@ -165,7 +165,8 @@ def build_phase(name, write=False):
         "sources": sources, "historical_work_replays": 0,
         "automatic_promotions": 0,
     }, checks)
-    path = ROOT / f"theory216-{name}-panel.json"
+    path = ROOT / ("theory216-closure-phase-panel.json" if name == "closure"
+                   else f"theory216-{name}-panel.json")
     if write:
         write_json(path, panel)
         write_claims(rows=topic_rows(work, topics), start_claim=claim, phase=name,
@@ -203,4 +204,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

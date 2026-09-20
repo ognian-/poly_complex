@@ -1,0 +1,7 @@
+# Three native relative fillers atlas consequence
+
+**Claim 217.76.** Each formerly residual primitive class now has an explicit composite filler using one newly exposed context. The result receives a typed atlas address without automatic theorem promotion.
+
+Filler relations retain every cell coefficient.
+
+Authority: see [Theory217-three-native-relative-fillers-atlas-v1.json](evidence/Theory217-three-native-relative-fillers-atlas-v1.json) and the phase panel [theory217-h4_fillers-panel.json](theory217-h4_fillers-panel.json).

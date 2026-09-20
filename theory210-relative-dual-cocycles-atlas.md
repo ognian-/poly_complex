@@ -1,0 +1,9 @@
+# Relative dual cocycles atlas consequence
+
+**Claim 210.68.** Primitive integral cochains annihilate projected native boundaries and normalize the admitted residue through TL8. The result receives a typed atlas address without automatic promotion.
+
+Full functionals and their gauges are reconstructible.
+
+The scoped phase record is `theory210-cocycle-panel.json` (digest `d95931d21c0d8ecf140043571ab00ff5b30b0b352df31cc746ef26fb4668dfad`).
+
+> **Freeze evidence, not ontology.**

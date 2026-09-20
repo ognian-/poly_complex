@@ -93,3 +93,8 @@ import EnvLean.ContextualH4Completion217
 import EnvLean.ProjectionTrace217
 import EnvLean.RecursiveSynthesis217
 import EnvLean.Theory217Kernel
+import EnvLean.ConstructionSynthesis218
+import EnvLean.DeepRelift218
+import EnvLean.EMLFoxFit218
+import EnvLean.FussOperad218
+import EnvLean.Theory218Kernel

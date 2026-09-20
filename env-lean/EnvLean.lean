@@ -68,3 +68,6 @@ import EnvLean.Theory209Kernel
 import EnvLean.RelativeGreenHomology
 import EnvLean.CapStableCocycle
 import EnvLean.Theory210Kernel
+import EnvLean.BallotCapForest
+import EnvLean.CollisionKernel
+import EnvLean.Theory211Kernel

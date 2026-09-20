@@ -81,3 +81,7 @@ import EnvLean.RelativeRankSix
 import EnvLean.ResidueJetFinite
 import EnvLean.CircleMellin
 import EnvLean.Theory214Kernel
+import EnvLean.ContextThetaDiamond
+import EnvLean.FoxTailBound
+import EnvLean.PlanarTraceSpectral
+import EnvLean.Theory215Kernel

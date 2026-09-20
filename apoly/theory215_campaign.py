@@ -82,7 +82,7 @@ PHASES = {
     )),
     "publication": (225, 22017, (
         ("kernel-barrel-215", "Theory215 kernel barrel", "Every Theory215 Lean module enters the default build and declaration export.", "Unimported declarations do not count."),
-        ("independent-reconstruction-215", "Theory215 independent reconstruction", "All six mathematical clients rerun freshly from pinned Theory214 and earlier typed parents.", "Historical Work replay is not used."),
+        ("independent-reconstruction-215", "Theory215 independent reconstruction", "All seven mathematical and propagation clients rerun freshly from pinned Theory214 and earlier typed parents.", "Historical Work replay is not used."),
         ("typed-coordinates-215", "Theory215 typed coordinates", "H4 strata, pole lattices, tail bounds, spectral densities, tube atoms, and trace kernels become first-class coordinates.", "Carrier and authority guards accompany every fingerprint."),
         ("atlas-publication-215", "Theory215 atlas publication", "The append-only atlas gains contextual-fibration, Fox-analytic, TLJ, subfactor, and Jones charts.", "Theory214 remains pinned and reconstructible."),
         ("search-adapters-215", "Theory215 search adapters", "New executable schemas expose planar spectral and contextual-cell relations to recursive multiscale search.", "Search proposes and external authority adjudicates."),
@@ -102,7 +102,10 @@ MODULES = {
     "jones": ("apoly/theory215_jones.py",),
     "formal": ("env-lean/EnvLean/ContextThetaDiamond.lean", "env-lean/EnvLean/FoxTailBound.lean",
                "env-lean/EnvLean/PlanarTraceSpectral.lean", "env-lean/EnvLean/Theory215Kernel.lean"),
-    "publication": ("env-lean/Theory215Export.lean", "apoly/theory215_publication.py"),
+    # The publication script performs its own source audit; the phase source audit
+    # here is reserved for the exported kernel barrel, whose declarations are the
+    # actual formal publication surface.
+    "publication": ("env-lean/Theory215Export.lean",),
 }
 
 

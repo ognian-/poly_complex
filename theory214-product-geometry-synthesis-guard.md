@@ -1,0 +1,9 @@
+# Product geometry synthesis guard
+
+**Claim 214.63.** Associahedral coherence and Work2 filler authority meet in an explicit product-cell calculus. Carrier, convention, branch, contour, multiplicity, coefficient, incidence, receiver, and authority remain explicit.
+
+The tetrahedral top constructor remains a focused open path.
+
+The scoped phase record is `theory214-product-panel.json` (digest `a4e1673be3813ae6365224513c397e69a4e7aa88f532d6d23480906f5426f498`).
+
+> **Freeze evidence, not ontology.**

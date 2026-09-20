@@ -1,0 +1,9 @@
+# TL7 rank-six exactness guard
+
+**Claim 214.15.** Thirty-six native cells have boundary rank thirty-six and kill the entire TL7 H5 obligation. Carrier, convention, branch, contour, multiplicity, coefficient, incidence, receiver, and authority remain explicit.
+
+The exact integral client creates no H6.
+
+The scoped phase record is `theory214-ranksix-panel.json` (digest `0fe51fa801988e36594d1f3eb28e33b9b376e1e3bb3991d6b6caba59389bbc3c`).
+
+> **Freeze evidence, not ontology.**

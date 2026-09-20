@@ -71,3 +71,6 @@ import EnvLean.Theory210Kernel
 import EnvLean.BallotCapForest
 import EnvLean.CollisionKernel
 import EnvLean.Theory211Kernel
+import EnvLean.CollisionCylinder
+import EnvLean.MixedShellAuthority
+import EnvLean.Theory212Kernel

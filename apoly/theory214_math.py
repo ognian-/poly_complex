@@ -347,9 +347,10 @@ ZETA = {
 EULER_GAMMA = 0.5772156649015328606
 
 
-def gamma_power_residue_jet(multiplicity, log_z):
-    """Coefficient of s^(r-1) in Gamma(1+s)^r exp(-log(z)s)."""
-    degree = multiplicity - 1
+def gamma_regular_jet(multiplicity, log_z, degree):
+    """Finite jet of Gamma(1+s)^r exp(-log(z)s) through ``degree``."""
+    if multiplicity < 1 or degree < 0:
+        raise ValueError("positive multiplicity and nonnegative degree required")
     logarithm = [0.0] * (degree + 1)
     if degree:
         logarithm[1] = -(multiplicity * EULER_GAMMA + log_z)
@@ -361,9 +362,16 @@ def gamma_power_residue_jet(multiplicity, log_z):
         exponential[order] = sum(
             k * logarithm[k] * exponential[order - k]
             for k in range(1, order + 1)) / order
-    return {"multiplicity": multiplicity, "required_jet_order": degree,
-            "log_series": logarithm, "regular_jet": exponential,
-            "residue": exponential[degree]}
+    return {"multiplicity": multiplicity, "degree": degree,
+            "log_series": logarithm, "regular_jet": exponential}
+
+
+def gamma_power_residue_jet(multiplicity, log_z):
+    """Coefficient of s^(r-1) in Gamma(1+s)^r exp(-log(z)s)."""
+    degree = multiplicity - 1
+    packet = gamma_regular_jet(multiplicity, log_z, degree)
+    return {**packet, "required_jet_order": degree,
+            "residue": packet["regular_jet"][degree]}
 
 
 def finite_pole_chambers(depth, lower, upper):

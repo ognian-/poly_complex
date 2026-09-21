@@ -1,0 +1,7 @@
+# D8 induced source correspondence: residual
+
+**Claim 227.177.** induction from C4 supplies an integral D8-equivariant chain correspondence, explicitly not a cellular incidence map. Unresolved native, global, analytic, or source debt is stored rather than coerced to zero.
+
+Theory227 follows freeze evidence, not ontology; this receipt records a scoped mathematical state, not an automatic promotion.
+
+Authority: see [Theory227-d8_induced_source-residual-v1.json](evidence/Theory227-d8_induced_source-residual-v1.json) and [theory227-d8_induced_source-phase-panel.json](theory227-d8_induced_source-phase-panel.json).

@@ -15,6 +15,11 @@ The governing rule is:
 
 > **Freeze evidence, not ontology.**
 
+The standing operational protocol for recurrent external stress tests is the
+[incremental benchmark halo](benchmark-halo-protocol.md): persistent benchmark
+state, fresh bounded subagents, delta-driven deep attacks, and main-agent
+adjudication around a free discovery frontier.
+
 ## Theory 185 -- active enrichment, tetrahedral coherence, and coordinate completion
 
 Theory 185 follows the chain-level state-completion frontier without merging

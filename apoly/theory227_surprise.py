@@ -32,7 +32,7 @@ def build(write=False):
         {
             "id": "T227-S3-recursive-context-completion",
             "status": "bounded-exact-construction",
-            "observation": "Fifty parent rules yield 638 one-context edges and 102 new peaks; 88 further licensed normal-form edges close those peaks.",
+            "observation": "Fifty parent rules yield 638 one-context edges and 102 new peaks; 88 evaluator-generated bounded normal-form edges close those peaks. They are not source-licensed rules.",
             "consequence": "Completion is recursively productive across one context layer but still does not recover the full semantic kernel.",
             "meta_rule": "CompleteContextByDisplayedNormalFormsWithoutClaimingPresentation",
         },

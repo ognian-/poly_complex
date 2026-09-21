@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claim-local primary-source registry for the Theory227 named clients."""
+"""Claim-local source registry for the Theory227 named clients."""
 from __future__ import annotations
 
 import argparse
@@ -41,8 +41,8 @@ SOURCES = (
         "title": "Duals and finite projective modules",
         "url": "https://stacks.math.columbia.edu/tag/0FNJ",
         "locator": "Lemma 15.74.1",
-        "claim_scope": "Dualizable modules are precisely finite projectives in the displayed module setting.",
-        "use": "Licenses dualizability of eA and its tensor-limit behavior in the fixed receiver.",
+        "claim_scope": "In the ordinary module setting, an object with a left dual is finite projective.",
+        "use": "Supplies the ordinary-module dual-to-finite-projective criterion; the displayed eA limit comparison is an exact local idempotent calculation, not source-licensed solid theory.",
         "authority": "source-scoped algebra theorem",
     },
     {

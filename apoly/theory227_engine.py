@@ -103,16 +103,16 @@ def build(write=False):
          "residual": "source license and target moment asymmetry", "measure": [6, 4]},
         {"id": "T227-D2", "shape": "full cap-leakage factor", "status": "bounded-exact",
          "residual": "native two-sided closure", "measure": [51, 144, 39, 12, 105]},
-        {"id": "T227-D3", "shape": "induced D8 source span", "status": "bounded-exact",
+        {"id": "T227-D3", "shape": "induced D8 source chain correspondence", "status": "bounded-exact",
          "residual": "changed disconnected source", "measure": [12, 18, 8]},
         {"id": "T227-D4", "shape": "W33 apartment-overlap nerve", "status": "finite-exact",
          "residual": "no measurable boundary", "measure": [1620, 81, 80]},
         {"id": "T227-D5", "shape": "one-context Squier completion", "status": "bounded-exact",
          "residual": "semantic incompleteness", "measure": [638, 102, 88, 0]},
-        {"id": "T227-D6", "shape": "non-CM product cycle-period square", "status": "bounded-source-exact",
+        {"id": "T227-D6", "shape": "non-CM product divisor/Hodge-type square", "status": "bounded-source-exact",
          "residual": "codimension-one only", "measure": [1, 4, 1, 3]},
-        {"id": "T227-D7", "shape": "finite-projective split-v Cech square", "status": "bounded-source-exact",
-         "residual": "split cover only", "measure": [1, 2, 4, 1]},
+        {"id": "T227-D7", "shape": "finite-projective algebraic Cech square on a split v-cover", "status": "bounded-source-exact",
+         "residual": "algebraic descent only; solid descent absent", "measure": [1, 2, 4, 1]},
     ]
     residuals = [
         {"family": "curvature", "payload": [6, 4], "coercion": "forbidden-to-chain-without-balance"},
@@ -120,13 +120,13 @@ def build(write=False):
         {"family": "normalizer-extension", "payload": [4, 32, 8], "coercion": "do-not-erase-kernel"},
         {"family": "context-confluence", "payload": [102, 88, 0], "coercion": "bounded-only"},
         {"family": "Hodge-scope", "payload": "nonTate-ambient/codimension-one", "coercion": "not-primitive-general"},
-        {"family": "descent-effectivity", "payload": "split-v-cover", "coercion": "not-nonsplit-global"},
+        {"family": "descent-effectivity", "payload": "algebraic-on-split-v-cover", "coercion": "not-solid-or-nonsplit-global"},
     ]
     traces = {
         "harmonic": ["close-orbit", "stack-defects", "factor-leakage", "compare-moment", "retain-source-debt"],
         "building": ["induce-source", "enumerate-W33", "retain-normalizer-kernel", "glue-finite-overlaps", "retain-measurability-debt"],
         "planar": ["whisker-rules", "enumerate-peaks", "complete-88", "test-semantics", "retain-presentation-debt"],
-        "Hodge": ["name-nonCM-product", "compute-Kunneth", "span-divisors", "compare-period", "retain-higher-codimension-debt"],
+        "Hodge": ["name-nonCM-product", "compute-Kunneth", "span-divisors", "record-Hodge-type", "retain-higher-codimension-debt"],
         "condensed": ["split-idempotent", "base-change-components", "build-Cech", "verify-equalizer", "retain-nonsplit-debt"],
     }
     automata = []
@@ -134,9 +134,15 @@ def build(write=False):
         previous = None
         for step, action in enumerate(actions):
             event = f"T227-A-{len(automata)+1:03d}"
+            if action == "retain-normalizer-kernel":
+                prospective = "guard-and-continue"
+            elif action.startswith("retain-"):
+                prospective = "request-manual-input"
+            else:
+                prospective = "continue"
             automata.append({"event": event, "client": client, "step": step,
                              "occurrence_automaton": action, "history_predecessor": previous,
-                             "prospective_automaton": "request-manual-input" if action.startswith("retain-") else "continue"})
+                             "prospective_automaton": prospective})
             previous = event
     rules = artifacts["surprise"]["guarded_meta_rules"]
     result = seal({
@@ -160,7 +166,11 @@ def build(write=False):
         "seven_operational_diagrams": len(diagrams) == 7,
         "six_residuals_no_coercion": len(residuals) == 6 and result["normalized_residuals"]["cross_family_coercions"] == 0,
         "five_traces_twenty_five_events": len(traces) == 5 and len(automata) == 25,
-        "six_prospective_stops_present": sum(row["prospective_automaton"] == "request-manual-input" for row in automata) == 6,
+        "five_terminal_prospective_stops": sum(row["prospective_automaton"] == "request-manual-input" for row in automata) == 5
+            and all(row["step"] == len(traces[row["client"]]) - 1 for row in automata
+                    if row["prospective_automaton"] == "request-manual-input"),
+        "normalizer_kernel_is_guard_not_stop": next(row for row in automata
+            if row["occurrence_automaton"] == "retain-normalizer-kernel")["prospective_automaton"] == "guard-and-continue",
         "meta_rules_keep_debt": all(row["promotion_debt"] for row in rules),
         "diagram_values_pinned": diagrams[1]["measure"] == [51, 144, 39, 12, 105]
             and diagrams[3]["measure"] == [1620, 81, 80],

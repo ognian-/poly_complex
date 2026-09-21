@@ -294,7 +294,7 @@ def build(write=False):
         "parent": load("theory226-lie-w2.json")["digest"],
         "combinatorics": combinatorics, "exact": exact,
         "source_replacement_theorem": {
-            "construction": "For H=C4 normal in D8, induce the frozen H-chain complex N to Ind_H^D8 N=N direct-sum N. The map F_ind(x,y)=F(x)+sF(y) is integral, cellular, and D8-equivariant.",
+            "construction": "For H=C4 normal in D8, induce the frozen H-chain complex N to Ind_H^D8 N=N direct-sum N. The map F_ind(x,y)=F(x)+sF(y) is an integral D8-equivariant chain correspondence; it is not a cellular incidence map.",
             "meaning": "Reflection symmetry is supplied by a functorial replacement carrier rather than retrofitted onto N. The unit N -> Res Ind N retains the old source as one addressed coset.",
             "residual": "The replacement changes the source and its cone homology; it does not create a reflection action on the frozen source itself.",
         },

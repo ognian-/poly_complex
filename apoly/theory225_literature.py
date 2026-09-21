@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Theory225 bounded literature consumption and Coxeter provenance audit.
 
-This artifact starts from the four Theory224 Wave-30 cards.  It consumes only
-the finite-dimensional inverse-trace pinching lemma behind W30-C004, and only
-for the exact addressed degree-two Gram matrix constructed in Theory225.
-W30-C001, C006, and C007 remain probes.  Separately, it pins the primary
+This artifact starts from the four Theory224 Wave-30 cards. It consumes the
+finite terminating two-choice audit method behind W30-C001 for the bounded
+planar client and the inverse-trace pinching lemma behind W30-C004 for the
+exact addressed degree-two Gram matrix. W30-C006 and C007 remain probes.
+Separately, it pins the primary
 sources needed for the finite-real-Coxeter interval premise used by the
 Theory225 factor theorem.  Neither lane creates a search rule or an automatic
 theorem import.
@@ -229,13 +230,40 @@ def _pinching_exact(metric: dict) -> dict:
     }
 
 
-def _wave30_rows(parent: dict, pinching: dict) -> list[dict]:
+def _wave30_rows(parent: dict, pinching: dict, planar: dict) -> list[dict]:
     rows = copy.deepcopy(parent["cards"])
     for row in rows:
         card_id = row["id"]
         row["theory224_intake_status"] = row["intake_status"]
         row["theory224_disposition"] = row["disposition"]
-        if card_id == "W30-C004":
+        if card_id == "W30-C001":
+            row["intake_status"] = "consumed-bounded-method"
+            row["import_status"] = "source-scoped-method-only"
+            row["disposition"] = "consumed finite terminating two-choice audit method"
+            row["theory225_status"] = "consumed-bounded-method"
+            row["theory225_consumed"] = True
+            row["theory225_consumption"] = {
+                "client": "Theory225 bounded native planar rewrite system",
+                "result": "theory225-planar-local.json#baseline",
+                "hypothesis_match": {
+                    "finite_state_space": planar["bounds"],
+                    "terminating_orientation": planar["baseline"][
+                        "terminating_measure"],
+                    "complete_two_choice_audit": planar["baseline"][
+                        "critical_two_choice_pairs"],
+                },
+                "consumed_claim": (
+                    "the finite terminating two-choice critical-pair audit method, "
+                    "instantiated on the licensed bounded planar relation system"),
+                "not_consumed": [
+                    "graph deletion--loopy-contraction recurrence",
+                    "forest or Boolean-activity expansion",
+                    "graph-polynomial identities and variables",
+                    "a completeness or confluence theorem for the planar receiver",
+                ],
+                "source_authority": "source-scoped method plus exact bounded enumeration",
+            }
+        elif card_id == "W30-C004":
             row["intake_status"] = "consumed-exact-finite-instance"
             row["import_status"] = "source-scoped-single-instance"
             row["disposition"] = "consumed finite pinching instance; no reusable import"
@@ -269,12 +297,7 @@ def _wave30_rows(parent: dict, pinching: dict) -> list[dict]:
         else:
             row["theory225_status"] = "probed-retained-unconsumed"
             row["theory225_consumed"] = False
-            if card_id == "W30-C001":
-                assessment = (
-                    "Theory225's Coxeter intervals are generally non-Boolean and its factor "
-                    "proof is finite Mobius reindexing, not a forest/activity decomposition. "
-                    "No oriented fold relation system was supplied for a diamond audit.")
-            elif card_id == "W30-C006":
+            if card_id == "W30-C006":
                 assessment = (
                     "Theory225 has no new meet-semilattice guard-history client with fixed "
                     "polarity and accepted-value sets; importing four-valued path semantics "
@@ -296,8 +319,9 @@ def build(write: bool = False):
     parent = load("theory224-literature.json")
     metric = load("theory225-metric.json")
     coxeter = load("theory225-coxeter.json")
+    planar = load("theory225-planar-local.json")
     pinching = _pinching_exact(metric)
-    wave30 = _wave30_rows(parent, pinching)
+    wave30 = _wave30_rows(parent, pinching, planar)
     sources = []
     for source in COXETER_SOURCES:
         public = copy.deepcopy(source)
@@ -314,14 +338,16 @@ def build(write: bool = False):
             "theory224_literature_file_sha256": file_digest("theory224-literature.json"),
             "theory225_metric": metric["digest"],
             "theory225_coxeter": coxeter["digest"],
+            "theory225_planar_local": planar["digest"],
         },
         "wave30_cards": wave30,
         "consumption_summary": {
-            "consumed": ["W30-C004"],
-            "retained_unconsumed": ["W30-C001", "W30-C006", "W30-C007"],
+            "consumed": ["W30-C001", "W30-C004"],
+            "retained_unconsumed": ["W30-C006", "W30-C007"],
             "statement": (
-                "Only W30-C004's finite inverse-trace pinching lemma is consumed, "
-                "and only as the exact G_2 instance; no Wave-30 card becomes a "
+                "W30-C001's terminating two-choice method and W30-C004's finite "
+                "inverse-trace pinching lemma are consumed on exact bounded clients; "
+                "no Wave-30 card becomes a reusable unguarded "
                 "search production or an automatic theorem import."),
         },
         "coxeter_primary_sources": sources,
@@ -378,8 +404,8 @@ def build(write: bool = False):
         "immediate_grammar_changes": [],
         "automatic_promotions": 0,
         "authority": (
-            "one exact finite matrix consumption; pinned source-scoped finite-Coxeter "
-            "premise provenance; all other probes withheld"),
+            "one bounded method consumption, one exact finite matrix consumption, pinned "
+            "source-scoped finite-Coxeter premise provenance; remaining probes withheld"),
     })
 
     by_id = {row["id"]: row for row in wave30}
@@ -388,15 +414,18 @@ def build(write: bool = False):
     metric_probe = metric["trace_pinching_probe"]
     checks = {
         "parent_artifacts_have_valid_digests": valid_digest(parent)
-            and valid_digest(metric) and valid_digest(coxeter),
+            and valid_digest(metric) and valid_digest(coxeter) and valid_digest(planar),
         "all_four_wave30_cards_preserved": set(by_id) == {
             "W30-C001", "W30-C004", "W30-C006", "W30-C007"},
-        "only_c004_consumed": [row["id"] for row in wave30
-                               if row["theory225_consumed"]] == ["W30-C004"],
-        "three_probes_retained_unconsumed": all(
+        "c001_and_c004_consumed": [row["id"] for row in wave30
+                                   if row["theory225_consumed"]] == ["W30-C001", "W30-C004"],
+        "two_probes_retained_unconsumed": all(
             by_id[card]["theory225_status"] == "probed-retained-unconsumed"
             and not by_id[card]["theory225_consumed"]
-            for card in ("W30-C001", "W30-C006", "W30-C007")),
+            for card in ("W30-C006", "W30-C007")),
+        "c001_matches_planar_audit": by_id["W30-C001"]["theory225_consumption"]
+            ["hypothesis_match"]["complete_two_choice_audit"]
+            == planar["baseline"]["critical_two_choice_pairs"],
         "c004_matches_metric_excess": metric_probe["excess"] == pinching["excess"],
         "c004_matches_metric_traces": metric_probe["trace_inverse"] == pinching["trace_inverse"]
             and metric_probe["pinched_trace_inverse"] == pinching["pinched_trace_inverse"],

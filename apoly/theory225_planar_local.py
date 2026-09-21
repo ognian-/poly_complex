@@ -170,8 +170,11 @@ def cached_relations(cursor):
 
 
 def measure(config):
-    _, word, scalar = config
-    return len(word), canonical(word), scalar
+    source, word, scalar = config
+    # Include the addressed source so this is a total deterministic order even
+    # when configurations from different source objects carry the same word.
+    # Rewrites never change ``source``, hence this does not alter orientation.
+    return len(word), canonical(source), canonical(word), scalar
 
 
 def reductions(config):
@@ -385,7 +388,9 @@ def analyze_variant(initial, semantic_classes, states, outgoing, labels, enabled
             {"left": list(left), "right": list(right), "count": count}
             for (left, right), count in sorted(family_pairs.items(), key=lambda row: canonical(row[0]))
         ],
-        "terminating_measure": "(word length, canonical addressed word, scalar-loop count), lexicographically",
+        "terminating_measure": (
+            "(word length, canonical addressed source, canonical addressed word, "
+            "scalar-loop count), lexicographically"),
         "confluence_verdict": (
             "all bounded critical pairs join" if critical == joinable else
             "bounded orientation has explicit unjoinable critical pairs"

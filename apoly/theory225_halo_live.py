@@ -21,11 +21,17 @@ CLIENT_FILES = {
     "condensed-perfectoid": "benchmark-clients/condensed-perfectoid-v3.json",
 }
 V2_FILES = {name: path.replace("-v3", "-v2") for name, path in CLIENT_FILES.items()}
-AGENTS = {
+BLIND_AGENTS = {
     "classical-hodge": "t225_hodge_sentinel",
     "categorical-kahler": "t225_kahler_sentinel",
     "discrete-lie": "t225_lie_sentinel",
     "condensed-perfectoid": "t225_condensed_sentinel",
+}
+CONDITIONED_AGENTS = {
+    "classical-hodge": "t225_hodge_conditioned_clean",
+    "categorical-kahler": "t225_kahler_conditioned_clean",
+    "discrete-lie": "t225_lie_conditioned_clean",
+    "condensed-perfectoid": "t225_condensed_conditioned_clean",
 }
 FRONTIER_FILES = (
     "metric", "harmonic", "coxeter", "planar-local", "literature", "search", "engine",
@@ -51,15 +57,16 @@ def client_state(spec, observations=(), proposals=(), partial=()):
     })
 
 
-def role_chain(client, v2, v3, blind, conditioned, frontier):
+def role_chain(client, v2, blind, conditioned, frontier):
     assignment = seal({
         "schema": "FreshRoleAssignment-v2", "campaign": "Theory225", "client": client,
-        "role": "sentinel", "agent_instance": AGENTS[client], "desired_conclusion": None,
-        "blind_client_spec": v2["digest"], "current_client_spec": v3["digest"],
+        "role": "sentinel pair", "blind_agent_instance": BLIND_AGENTS[client],
+        "conditioned_agent_instance": CONDITIONED_AGENTS[client], "desired_conclusion": None,
+        "frozen_client_spec": v2["digest"],
         "blind_allowed_slice": {
-            "project_commit": v3["version_pins"]["project_commit"],
-            "atlas_digest": v3["version_pins"]["atlas_semantic_digest"],
-            "grammar_digest": v3["version_pins"]["grammar_digest"],
+            "project_commit": v2["version_pins"]["project_commit"],
+            "atlas_digest": v2["version_pins"]["atlas_semantic_digest"],
+            "grammar_digest": v2["version_pins"]["grammar_digest"],
             "frontier_artifacts": [],
         },
         "conditioned_allowed_slice": frontier,
@@ -72,7 +79,7 @@ def role_chain(client, v2, v3, blind, conditioned, frontier):
     })
     blind_output = seal({
         "schema": "SentinelOutput-v2", "stage": "blind", "input": blind_input["digest"],
-        "agent_instance": AGENTS[client], "report": blind,
+        "agent_instance": BLIND_AGENTS[client], "report": blind,
         "raw_transport_log_retained": False,
         "provenance_grade": "integrator-retained abstraction of completed collaboration turn",
         "authority": "fresh-agent report; not mathematical authority",
@@ -80,11 +87,12 @@ def role_chain(client, v2, v3, blind, conditioned, frontier):
     conditioned_input = seal({
         "schema": "SentinelInput-v2", "stage": "conditioned",
         "assignment": assignment["digest"], "blind_output_parent": blind_output["digest"],
-        "client_spec": v3["digest"], "allowed_frontier": frontier,
+        "client_spec": v2["digest"], "allowed_frontier": frontier,
     })
     conditioned_output = seal({
         "schema": "SentinelOutput-v2", "stage": "conditioned",
-        "input": conditioned_input["digest"], "agent_instance": AGENTS[client],
+        "input": conditioned_input["digest"],
+        "agent_instance": CONDITIONED_AGENTS[client],
         "report": conditioned, "raw_transport_log_retained": False,
         "provenance_grade": "integrator-retained abstraction of completed collaboration turn",
         "authority": "fresh-agent report; requires main-integrator adjudication",
@@ -119,7 +127,8 @@ REPORTS = {
             "boundary route is diagonal and the Mbar08 route lacks the conjectural receiver."),
         "conditioned": (
             "The relation-Hodge receiver supplies an exact bounded HarmonicMomentComparison, "
-            "common forward arrows, compressed adjoint caps, and a ReverseLeakageCone. It turns "
+            "slotwise native/dagger-coincident forward arrows, compressed adjoint caps, and a "
+            "ReverseLeakageCone. It turns "
             "the old noncentral defect into relation energy and names rank-37 native reverse "
             "leakage, but constructs none of the four hard output sorts."),
         "observations": [
@@ -181,7 +190,7 @@ def build(write=False):
         spec, old = specs[client], old_specs[client]
         before = client_state(spec)
         after = client_state(spec, report["observations"], report["proposals"], report["partial"])
-        chain = role_chain(client, old, spec, report["blind"], report["conditioned"], frontier)
+        chain = role_chain(client, old, report["blind"], report["conditioned"], frontier)
         labels = ("assignment", "blind-input", "blind-output", "conditioned-input", "conditioned-output")
         pointers = {}
         for label, packet in zip(labels, chain):
@@ -281,15 +290,16 @@ def build(write=False):
         "grammar_digest": specs["classical-hodge"]["version_pins"]["grammar_digest"],
         "client_specifications": {name: {"version": spec["spec_version"], "digest": spec["digest"]}
                                   for name, spec in specs.items()},
-        "blind_specifications": {name: {"version": old_specs[name]["spec_version"],
-                                         "digest": old_specs[name]["digest"]}
-                                  for name in old_specs},
+        "client_specification_scope": "v3 packets contain campaign-state publication metadata and were not exposed to clean conditioned roles",
+        "frozen_run_specifications": {name: {"version": old_specs[name]["spec_version"],
+                                              "digest": old_specs[name]["digest"]}
+                                      for name in old_specs},
         "frontier_delta_digests": frontier, "frontier_delta_digest": digest(frontier),
         "fresh_role_assignments": assignments, "sentinel_deltas": deltas,
         "deep_attack_packets": deep_pointers,
         "deep_lane_budget": {"maximum": 2, "used": 2,
                              "selected": ["categorical-kahler", "discrete-lie"]},
-        "ordering_receipt": "every conditioned input carries its blind-output digest",
+        "ordering_receipt": "artifact dependency only: every conditioned input carries its blind-output digest; this is not a raw execution chronology",
         "raw_agent_transport_logs_retained": False,
         "provenance_limit": "packets preserve integrator-retained reports, not transport transcripts",
         "automatic_promotions": 0,
@@ -319,8 +329,13 @@ def build(write=False):
     delta_packets = [packet_files[p["path"]] for p in deltas.values()]
     checks = {
         "four_fresh_role_chains": len(assignments) == len(deltas) == 4,
-        "blind_v2_conditioned_v3": all(old_specs[n]["spec_version"] == 2
-                                        and specs[n]["spec_version"] == 3 for n in specs),
+        "one_frozen_v2_spec_across_both_stages": all(
+            old_specs[n]["spec_version"] == 2
+            and packet_files[packet_files[deltas[n]["path"]]["blind_packet"]["path"].replace(
+                "blind-output", "blind-input")]["client_spec"] == old_specs[n]["digest"]
+            and packet_files[packet_files[deltas[n]["path"]]["conditioned_packet"]["path"].replace(
+                "conditioned-output", "conditioned-input")]["client_spec"] == old_specs[n]["digest"]
+            for n in specs),
         "blind_conditioned_parent_chain": all(
             packet_files[row["conditioned_packet"]["path"]]["input"]
             == packet_files[row["conditioned_packet"]["path"].replace("conditioned-output", "conditioned-input")]["digest"]

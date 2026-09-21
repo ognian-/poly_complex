@@ -6,21 +6,29 @@ set_option linter.style.header false
 
 namespace EnvLean.HarmonicReceiver225
 
-variable {n : Type*} [Fintype n] [DecidableEq n]
+variable {ι κ : Type*} [Fintype ι] [DecidableEq ι]
+  [Fintype κ] [DecidableEq κ]
 
 /-- The source moment residual factors as negative relation energy once the
 two cup-cap composites agree. -/
 theorem source_residual_is_negative_relation_energy
-    (A N U W : Matrix n n ℚ)
+    (A N : Matrix ι κ ℚ) (U W : Matrix κ ι ℚ)
     (hAW : A * W = A * U) (hNU : N * U = A * U) :
     A * U - N * W = -((A - N) * (U - W)) := by
-  rw [sub_mul, mul_sub, mul_sub, hAW, hNU]
-  abel
+  calc
+    A * U - N * W = -(A * U - A * W - N * U + N * W) := by
+      rw [hAW, hNU]
+      abel
+    _ = -((A - N) * (U - W)) := by
+      rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub]
+      abel
 
 /-- The target residual is always a Leibniz/mapping-cone boundary. -/
-theorem target_residual_is_Leibniz_boundary (A N U W : Matrix n n ℚ) :
-    -U * A + W * N = -(U * (A - N) + (U - W) * N) := by
-  noncomm_ring
+theorem target_residual_is_Leibniz_boundary
+    (A N : Matrix ι κ ℚ) (U W : Matrix κ ι ℚ) :
+    -(U * A) + W * N = -(U * (A - N) + (U - W) * N) := by
+  rw [Matrix.mul_sub, Matrix.sub_mul]
+  abel
 
 structure TwoTermProfile where
   sourceDim : ℕ

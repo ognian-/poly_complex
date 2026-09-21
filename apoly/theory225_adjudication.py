@@ -62,8 +62,9 @@ def build(write=False):
         ))
     for mask in search["masked_recovery"]:
         rows.append(item(
-            "mask:" + mask["name"], "masked-calibration", "successful alternate reconstruction",
-            mask["best"]["authority"], "The masked named rule is not needed for the recovered route.",
+            "mask:" + mask["name"], "masked-calibration", "visibility/macro-alias calibration",
+            mask["best"]["authority"],
+            "A Direct* macro exposes the same known output after the decomposed named rule is masked; this calibrates visibility, not independent rediscovery.",
             [], [pointer("theory225-search.json")], [search_panel],
         ))
     halo_rows = {}
@@ -85,12 +86,19 @@ def build(write=False):
             [deep_pointer], [pointer("theory225-halo-live-computation-panel.json")],
         ))
     for card in literature["wave30_cards"]:
-        consumed = card.get("status") in {"consumed", "method-consumed"}
+        consumed = bool(card.get("theory225_consumed"))
+        if consumed:
+            consumption = card["theory225_consumption"]
+            statement = (consumption["consumed_claim"] + "; client: "
+                         + consumption["client"] + ".")
+            missing = consumption["not_consumed"]
+        else:
+            statement = card.get("proposal", "retain typed source card")
+            missing = card.get("remaining_debt", card.get("debt", []))
         rows.append(item(
             "literature:" + card["id"], "source-method",
             "scoped method consumption" if consumed else "unconsumed method probe",
-            "source scoped", card.get("decision", card.get("proposal", "retain typed source card")),
-            card.get("remaining_debt", card.get("debt", [])),
+            "source scoped", statement, missing,
             [pointer("theory225-literature.json")], [pointer("theory225-literature-computation-panel.json")],
         ))
     for rule in engine["three_automata_and_meta_grammar"]["meta_rules"]:
@@ -129,6 +137,11 @@ def build(write=False):
                                              for p in r["evidence_references"] + r["checker_references"]),
         "all_proposals_name_debt": all(r["unresolved_obligations"] for r in rows
                                         if r["authority_after"] == "proposal"),
+        "consumed_literature_ids_match": sorted(
+            r["candidate_id"].split(":", 1)[1] for r in rows
+            if r["source"] == "source-method"
+            and r["conclusion_class"] == "scoped method consumption")
+            == sorted(literature["consumption_summary"]["consumed"]),
         "benchmark_authority_unchanged": set(result["benchmark_authority_delta"].values()) == {"none"},
         "fifteen_open_zero_discharged": result["hard_obligations"] == 15 and not result["hard_discharges"],
         "no_automatic_promotions": result["automatic_promotions"] == 0

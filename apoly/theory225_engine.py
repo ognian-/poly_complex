@@ -129,7 +129,7 @@ def diagrams(metric, harmonic, coxeter, planar):
         {"id": "T225-D-harmonic", "shape": "relation-Hodge compression square",
          "residual_family": "reverse-leakage", "exact_commutes": True,
          "executable_measure": receiver["harmonic_dimensions"],
-         "interpretation": "moment residual factors through relation energy; native reverse leakage remains"},
+         "interpretation": "source moment residual factors through relation energy; target is a distinct Leibniz boundary and native reverse leakage remains"},
         {"id": "T225-D-stabilizer", "shape": "localized complex-of-groups span",
          "residual_family": "isotropy/native-realization", "exact_commutes": True,
          "executable_measure": cone["differential_ranks"],

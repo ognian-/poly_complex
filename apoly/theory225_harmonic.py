@@ -127,15 +127,16 @@ GH3=H3.transpose()*G3*H3; GH4=H4.transpose()*G4*H4
 T3=msum([md*E+D*m for md,E,D,m in zip(Md,Es,Ds,Ms)],ns,ns)
 T4=-msum([m*D+E*md for m,D,E,md in zip(Ms,Ds,Es,Md)],nt,nt)
 
-compressed=[]
+compressed=[]; compressed_forward=[]
 for slot,(U,N,A,W,E,D) in enumerate(zip(Us,Ns,As,Ws,Es,Ds)):
  barU=c4*U*H3; barW=c4*W*H3
  barN=c3*N*H4; barA=c3*A*H4
+ compressed_forward.append(barU)
  compressed.append({{
   "slot":slot,
   "U_forward_leakage_rank":int(((identity_matrix(QQ,nt)-P4)*U*H3).rank()),
   "W_forward_leakage_rank":int(((identity_matrix(QQ,nt)-P4)*W*H3).rank()),
-  "common_forward_arrow":bool(barU==barW),
+  "native_dagger_forward_coincident":bool(barU==barW),
   "compressed_caps_equal":bool(barN==barA),
   "compressed_is_Gram_adjoint":bool(barN==GH3.inverse()*barU.transpose()*GH4),
   "compressed_cap_cup_scalar":bool(barN*barU==x*identity_matrix(QQ,H3.ncols())),
@@ -237,6 +238,8 @@ print(json.dumps({{
                          "degree_4":block_rank_profile(sum_right,G4,H4,C4)}},
  }},
  "compressed_arrows":compressed,
+ "cross_slot_forward_difference_ranks":[
+   int((compressed_forward[s]-compressed_forward[0]).rank()) for s in range(7)],
  "reverse_leakage":{{
   "slot_ranks":[int(L.rank()) for L in leakages],
   "stack_rank":int(Lambda.rank()),"kernel_dimension":int(Lambda.right_kernel().dimension()),
@@ -344,9 +347,13 @@ def build(write=False):
         },
         "compressed_common_arrows": {
             "slots": data["compressed_arrows"],
+            "cross_slot_difference_ranks_from_slot_zero": data[
+                "cross_slot_forward_difference_ranks"],
             "theorem": (
-                "All seven forward arrows agree from H_3 to H_4. Compressed caps agree with their "
-                "Gram adjoints and compressed-cap after cup equals 4I."),
+                "For each of the seven addressed slots, the compressed native cup equals its "
+                "compressed dagger counterpart. In the same slot, compressed caps agree with "
+                "their Gram adjoints and compressed-cap after cup equals 4I. No cross-slot "
+                "equality is asserted."),
             "guard": "compression is metric-dependent and is not a native restriction of the reverse arrows",
         },
         "reverse_leakage_cone": {
@@ -372,7 +379,8 @@ def build(write=False):
             "client": "categorical-kahler",
             "advance": "bounded RelationHarmonicCompression and ReverseLeakageCone(14,5)",
             "hard_discharges": [],
-            "partial_routes": ["same bounded harmonic subcarrier", "compressed off-diagonal common arrows"],
+            "partial_routes": ["same bounded harmonic subcarrier",
+                               "slotwise native/dagger-coincident compressed arrows"],
             "named_blocker": "rank-six reverse leakage in every addressed slot",
             "next_input": "a source-licensed native harmonic projection or a theorem killing the leakage cone",
         },
@@ -425,11 +433,13 @@ def build(write=False):
         "source_residual_kills_harmonics": moment["source_kills_harmonics"],
         "moment_Hodge_block_profiles": moment["Hodge_block_ranks"] == {
             "degree_3": [[0, 0], [0, 6]], "degree_4": [[0, 4], [4, 4]]},
-        "compressed_common_scaled_dagger_arrows": all(
+        "compressed_slotwise_scaled_dagger_arrows": all(
             row["U_forward_leakage_rank"] == row["W_forward_leakage_rank"] == 0
-            and row["common_forward_arrow"] and row["compressed_caps_equal"]
+            and row["native_dagger_forward_coincident"] and row["compressed_caps_equal"]
             and row["compressed_is_Gram_adjoint"] and row["compressed_cap_cup_scalar"]
             for row in data["compressed_arrows"]),
+        "distinct_slots_not_conflated": data["cross_slot_forward_difference_ranks"][0] == 0
+            and all(rank in (5, 6) for rank in data["cross_slot_forward_difference_ranks"][1:]),
         "native_reverse_leakage": all(
             row["native_cap_reverse_leakage_rank"] == 6
             and row["Gram_adjoint_reverse_leakage_rank"] == 6 for row in data["compressed_arrows"]),

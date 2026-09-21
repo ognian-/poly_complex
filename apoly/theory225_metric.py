@@ -264,12 +264,16 @@ def build(write=False):
                 "is an isometry, hence defines an all-degree Hilbert direct system and a chain "
                 "of nonunital trace-preserving matrix corners."),
             "proof_steps": [
-                "each finite Gram factor is a real polynomial with positive leading coefficient, so its finite-degree positivity chamber contains a ray",
+                "for degree n, x^(-n)G_n(x) tends entrywise to the identity: diagonal joins have n blocks and distinct joins have at most n-1; hence the finite symmetric family is positive definite on a sufficiently large ray",
                 "the canonical connection has metric parallel transport on that ray",
                 "the pointwise scaled cup is an isometry because A U=x I",
                 "a composite of metric isometries is a metric isometry",
             ],
             "choice_data": ["positive parameters x_n", "one addressed cup slot s_n", "transport path inside the positive ray"],
+            "geometric_scope_note": (
+                "The x=5/2 degree-three-to-four shape calculation is algebraic in a nonsingular "
+                "but nonpositive target fibre; it is not used as Hilbert geometry. Positive "
+                "transport is asserted only along rays where both endpoint forms are positive."),
             "authority": "general finite-dimensional argument using the established all-n factorization",
         },
         "fold_residual": (

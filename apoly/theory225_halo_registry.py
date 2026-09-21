@@ -19,6 +19,7 @@ from theory225_common import (ROOT, file_digest, finalize_panel, load, seal,
 CLIENTS = ("classical-hodge", "categorical-kahler", "discrete-lie",
            "condensed-perfectoid")
 PRE_FRONTIER_COMMIT = "6b5cfc840"
+FROZEN_V2_MANIFEST_DIGEST = "55cee5737b3ace9a63b86493d5f5ffdee01cb906683b1d16f62bd73dd815491f"
 
 
 def reseal(value):
@@ -28,7 +29,14 @@ def reseal(value):
 
 
 def build(write=False):
-    prior_manifest = load("benchmark-clients/manifest.json")
+    # The predecessor is immutable. Never derive it from the current manifest:
+    # doing so makes a deterministic v3 replay overwrite its own v2 parent.
+    prior_manifest = load("benchmark-clients/manifest-v2.json")
+    if (prior_manifest.get("schema") != "BenchmarkClientManifest-v2"
+            or prior_manifest.get("registry_version") != 2
+            or prior_manifest.get("digest") != FROZEN_V2_MANIFEST_DIGEST
+            or not valid_digest(prior_manifest)):
+        raise RuntimeError("benchmark manifest-v2 is not the frozen Theory224 predecessor")
     prior = {name: load(f"benchmark-clients/{name}-v2.json") for name in CLIENTS}
     coxeter = load("theory225-coxeter.json")
     atlas_manifest = load("atlas-deltas/theory224/atlas/manifest.json")
@@ -58,7 +66,7 @@ def build(write=False):
             spec["campaign_state"]["bounded_advances"] = [
                 "RelationHarmonicCompression",
                 "ReverseLeakageCone(14,5)",
-                "MomentResidualAsRelationEnergy",
+                "SourceMomentResidualAsRelationEnergy",
             ]
         if name == "discrete-lie":
             certificate = {
@@ -120,12 +128,12 @@ def build(write=False):
             ["bounded_partial_witnesses"][0]
             ["certificate"]["native_realization"],
         "manifest_digest_valid": valid_digest(manifest),
+        "frozen_v2_manifest_retained": prior_manifest["digest"] == FROZEN_V2_MANIFEST_DIGEST,
         "no_automatic_promotions": result["automatic_promotions"] == 0,
     }
     panel = finalize_panel({"schema": "Theory225-halo-registry-panel-v1",
                             "result_digest": result["digest"]}, checks)
     if write:
-        write_json(ROOT / "benchmark-clients/manifest-v2.json", prior_manifest)
         for row, entry in zip(specs, entries):
             write_json(ROOT / entry["path"], row)
         write_json(ROOT / "benchmark-clients/manifest.json", manifest)

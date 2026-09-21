@@ -157,7 +157,13 @@ def build(write=False):
             "formulas": {"vertices": "2(q+1)(q^2+1)",
                          "edges": "(q+1)^2(q^2+1)", "b1": "q^4",
                          "relative_H1_rank": "q^4-1",
-                         "cone_after_integral_transfer": "H0=Z/4, H1=Z^(q^4)"},
+                         "conditional_cone_after_integral_transfer": "H0=Z/4, H1=Z^(q^4)"},
+             "conditional_cone_guard": (
+                 "The displayed general cone profile is conditional on a connected thick "
+                 "building graph, the stated source homology, and primitive/injective inclusion "
+                 "of the apartment orientation class. The executable panel proves the graph "
+                 "counts and relative rank q^4-1, and proves the full cone only for the explicit "
+                 "B2/C4 thin-apartment client."),
             "finite_rows": [{"q": q, "vertices": 2 * (q + 1) * (q * q + 1),
                              "edges": (q + 1) ** 2 * (q * q + 1),
                              "b1": q ** 4, "relative_apartment_rank": q ** 4 - 1}

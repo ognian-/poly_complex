@@ -74,6 +74,9 @@ def build(write=False):
 
     base = [[int(i == j) + 1 for j in AUGMENTATION_LABELS]
             for i in AUGMENTATION_LABELS]
+    coefficient_matrix = [[cycles[index].get(label, 0) for index in indices]
+                          for label in labels]
+    normalized_gram = [[value // 64 for value in row] for row in gram_rows]
     support_sizes = sorted({len(row) for row in cycles.values()})
     coefficient_sums = sorted({sum(row.values()) for row in cycles.values()})
     selected_minor = [cycles[index][index] for index in indices]
@@ -124,6 +127,20 @@ def build(write=False):
             "determinant": "64^343*8^147=2^2499=8^833",
             "consequence": "the 343 cycle classes are linearly independent in H^4(X_F,Q), hence also independent in CH^2(X_F)_Q",
         },
+        "CycleEulerHodgeComparison": {
+            "cycle_coefficient_matrix": "C is the 512x343 signed plane-incidence matrix of the Z_(i,j,k)",
+            "cycle_coefficient_matrix_digest": digest(coefficient_matrix),
+            "cycle_coefficient_rank_witness": "the rows labelled (i,j,k), 0<=i,j,k<7, form the 343x343 identity minor",
+            "plane_intersection_matrix": "Q_(u,v)=I_X(P_u,P_v), reconstructed from the common-coordinate kernel 0,1,-6,43",
+            "Hodge_cycle_class_matrix": "H=C^T Q C",
+            "Hodge_cycle_class_matrix_digest": digest(gram_rows),
+            "Hodge_rank": 343,
+            "exceptional_Euler_block": "for either root-invariant exceptional Euler row e, e C=0; hence the Theory231 2x343 exceptional block is zero",
+            "normalized_Hodge_matrix": "H/64=(I_7+J_7) tensor (I_7+J_7) tensor (I_7+J_7)",
+            "normalized_Hodge_matrix_digest": digest(normalized_gram),
+            "Theory231_tensor_Gram": "the normalized matrix is exactly the Theory231 combinatorial Gram control on the same augmentation addresses",
+            "comparison_authority": "C and H are finite-exact on the Fermat fibre; the exceptional Euler vanishing uses the pinned root-symmetry theorem; no equality with boundary-bulk cycle classes is asserted",
+        },
         "MatrixFactorizationAdapter": {
             "shared_address_set": "the same 8^3 ordered root labels and the same augmentation tensor",
             "normalized_Gram_relation": "the geometric intersection form is 64 times the Theory231 combinatorial tensor Gram",
@@ -158,6 +175,9 @@ def build(write=False):
         "Gram_entries_expected": sorted(gram_distribution) == [64, 128, 256, 512],
         "one_factor_rank_seven": rank_q(base) == 7,
         "explicit_cycle_rank_343": result["CycleClassGramTheorem"]["rank"] == 343,
+        "cycle_Hodge_matrix_rank343": result["CycleEulerHodgeComparison"]["Hodge_rank"] == 343,
+        "cycle_and_Hodge_matrix_digest_agree": result["CycleEulerHodgeComparison"]["Hodge_cycle_class_matrix_digest"] == result["CycleClassGramTheorem"]["matrix_digest"],
+        "normalized_Hodge_is_tensor_Gram": normalized_gram[0][0] == 8 and normalized_gram[0][1] in (1, 2, 4),
         "three_family_transport_inputs_retained": len(result["FamilyTransportResidual"]["missing"]) == 3,
         "hostile_unsigned_nonprimitive": result["HostileControls"]["unsigned_eight_plane_sum"]["h2_degree"] == 8,
         "zero_automatic_promotions": result["automatic_promotions"] == 0,

@@ -111,3 +111,8 @@ import EnvLean.FussPartition221
 import EnvLean.GramWall221
 import EnvLean.ReceiverLadder221
 import EnvLean.Theory221Kernel
+import EnvLean.MarkovObstruction222
+import EnvLean.JoinGram222
+import EnvLean.BarHistory222
+import EnvLean.ConstructionSketch222
+import EnvLean.Theory222Kernel

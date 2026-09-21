@@ -75,7 +75,8 @@ def certificate(name, path, scope):
 
 def build(write=False):
     governance = load("theory228-governance.json")
-    prior_manifest = load("benchmark-clients/manifest.json")
+    prior_path = "benchmark-clients/manifest-v5.json" if (ROOT / "benchmark-clients/manifest-v5.json").exists() else "benchmark-clients/manifest.json"
+    prior_manifest = load(prior_path)
     if prior_manifest.get("registry_version") != 5 or not valid_digest(prior_manifest):
         raise RuntimeError("Theory228 halo must extend the frozen v5 registry")
     prior = {name: load(f"benchmark-clients/{name}-v5.json") for name in CLIENTS}

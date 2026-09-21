@@ -45,6 +45,7 @@ def source_pin(version, relative):
 def build(write=False):
     baseline_full = subprocess.run(("git", "rev-parse", BASELINE_COMMIT), cwd=ROOT,
                                    text=True, capture_output=True, check=True).stdout.strip()
+    benchmark_path = "benchmark-clients/manifest-v5.json" if (ROOT / "benchmark-clients/manifest-v5.json").exists() else "benchmark-clients/manifest.json"
     pins = {
         "baseline_commit": baseline_full,
         "parent_closure": {"path": "theory227-closure-panel.json",
@@ -58,10 +59,10 @@ def build(write=False):
                     "sha256": file_digest("atlas-deltas/theory227/grammar-manifest.json"),
                     "semantic_digest": digest_value(reconstruct_grammar(
                         "atlas-deltas/theory227/grammar-manifest.json"))},
-        "benchmarks": {"path": "benchmark-clients/manifest.json",
-                       "sha256": file_digest("benchmark-clients/manifest.json"),
-                       "digest": load("benchmark-clients/manifest.json")["digest"],
-                       "registry_version": load("benchmark-clients/manifest.json")["registry_version"]},
+        "benchmarks": {"path": benchmark_path,
+                       "sha256": file_digest(benchmark_path),
+                       "digest": load(benchmark_path)["digest"],
+                       "registry_version": load(benchmark_path)["registry_version"]},
     }
     sources = {version: source_pin(version, relative) for version, relative in TARGETS.items()}
     waves = {name: {"path": str(ASSIST / name), "sha256": file_digest(ASSIST / name)}

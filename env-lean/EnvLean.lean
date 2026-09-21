@@ -128,3 +128,4 @@ import EnvLean.HaloAuthority224
 import EnvLean.Theory224Kernel
 import EnvLean.Theory225Kernel
 import EnvLean.Theory226Kernel
+import EnvLean.Theory227Kernel

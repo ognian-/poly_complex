@@ -1,0 +1,7 @@
+# Named finite-free condensed client: hostile controls
+
+**Claim 226.377.** Countable products, varying ranks, non-ML towers, and wrong tensor bases are rejected.
+
+Descent cannot repair a failed tensor map. Freeze evidence, not ontology; preserve receiver and authority.
+
+Authority: see [Theory226-condensed-named-hostiles-v1.json](evidence/Theory226-condensed-named-hostiles-v1.json) and [theory226-condensed_named-phase-panel.json](theory226-condensed_named-phase-panel.json).

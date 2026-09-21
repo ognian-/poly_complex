@@ -1,0 +1,7 @@
+# Conditioned sentinel packets
+
+**Claim 224.457.** Each conditioned input names its blind output parent.
+
+Ordering is content-addressed. Freeze evidence, not ontology; retain explicit scope and authority.
+
+Authority: see [Theory224-live-sentinels-conditioned-packets-v1.json](evidence/Theory224-live-sentinels-conditioned-packets-v1.json) and [theory224-live_sentinels-phase-panel.json](theory224-live_sentinels-phase-panel.json).

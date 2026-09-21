@@ -45,7 +45,7 @@ def hodge_packet():
         [0, 0, 0],
     ]
     fibres = [row[:2] for row in cycles]
-    primitive = [row[2] - row[0] - row[1] for row in cycles]
+    reduced_diagonal = [row[2] - row[0] - row[1] for row in cycles]
     return {
         "object": "X=E x E over Q, E:y^2=x^3-x+1",
         "elliptic_discriminant": -368,
@@ -57,21 +57,21 @@ def hodge_packet():
         "cycle_class_matrix": cycles,
         "cycle_class_rank": matrix_rank(cycles),
         "fibre_span_rank": matrix_rank(fibres),
-        "diagonal_cross_Kunneth_rank": int(any(primitive[2:])),
-        "primitive_diagonal_vector": primitive,
+        "diagonal_cross_Kunneth_rank": int(any(reduced_diagonal[2:])),
+        "reduced_diagonal_vector": reduced_diagonal,
         "intersection_matrix": intersection,
         "intersection_rank": matrix_rank(intersection),
         "intersection_determinant": 2,
         "intersection_signature": [1, 2],
-        "primitive_diagonal_square": -2,
+        "reduced_diagonal_square": -2,
         "rational_Hodge_class_dimension": 3,
         "cycle_span_is_all_Hdg2": True,
-        "period_comparison": (
-            "The diagonal correspondence acts as identity on H^1(E), and the three algebraic "
-            "classes commute with Betti-de Rham comparison and F^1 by functoriality."),
+        "Hodge_type_control": (
+            "The three displayed algebraic divisor classes lie in rational Hodge type (1,1); "
+            "no independent filtered-period comparison theorem is claimed."),
         "authority_split": {
             "matrices": "exact-computational",
-            "NS_rank_and_period": "source-scoped classical theorem",
+            "NS_rank_and_Hodge_type": "source-scoped classical theorem",
         },
         "hostile_controls": {
             "drop_diagonal": {"cycle_rank": matrix_rank(fibres), "misses_cross_Kunneth": True},
@@ -112,10 +112,10 @@ def condensed_packet():
             "effective_equalizer": difference_rank == 1,
             "canonical_descent_datum": "the two pullbacks of P_B agree by the identity cocycle",
         },
-        "dualizable_limit_theorem": {
-            "statement": "Tensoring by a finite projective/dualizable object preserves limits as well as colimits; hence P tensor lim M_n -> lim(P tensor M_n) is an isomorphism whenever the named limit exists in the receiver.",
+        "idempotent_limit_comparison": {
+            "statement": "For the displayed idempotent P=eA, tensoring is the component projection M -> eM; hence it commutes with the named coordinatewise inverse limit.",
             "p_adic_instance": "For M_n=A/2^n and P=eA, both sides are eA; after either component base change they become A0 or 0 as recorded above.",
-            "solid_scope": "applied inside one fixed complete solid A-module receiver; no arbitrary change of condensed ring",
+            "receiver_scope": "exact algebraic idempotent calculation; any solid/condensed lift remains withheld",
         },
         "hostile_controls": {
             "replace_P_by_countable_product": "not dualizable; limit preservation is not licensed",
@@ -134,17 +134,17 @@ def build(write=False):
         "schema": "Theory227-named-nonTate-and-finite-projective-clients-v1",
         "parents": {
             "Theory226_named": load("theory226-named-clients.json")["digest"],
-            "benchmark_manifest_v4": load("benchmark-clients/manifest.json")["digest"],
+            "benchmark_manifest_v4": load("benchmark-clients/manifest-v4.json")["digest"],
         },
         "classical_Hodge": hodge, "condensed_perfectoid": condensed,
         "source_ports": [
             {"claim": "Lefschetz (1,1) and NS(E x E) for End(E)=Z", "authority": "source-scoped"},
-            {"claim": "finite projectives are dualizable and finite faithfully flat descent is effective", "authority": "source-scoped"},
-            {"claim": "split finite faithfully flat maps are v-covers", "authority": "source-scoped"},
+            {"claim": "finite projectives are dualizable; faithfully flat module descent is effective; finite projectivity descends", "authority": "source-scoped across separate source ports"},
+            {"claim": "the named map is independently classified as a v-cover; only its algebraic module descent is proved here", "authority": "source-scoped and receiver-separated"},
         ],
         "benchmark_effect": {
             "classical-hodge": "first same-object control on a non-Tate ambient Hodge structure, but still codimension one",
-            "condensed-perfectoid": "extends fixed finite-free coordinates to a nonfree finite-projective and an effective split v-cover",
+            "condensed-perfectoid": "extends fixed finite-free coordinates to a nonfree finite projective and algebraic descent on a map independently classified as a split v-cover",
             "hard_discharges": [],
         },
         "automatic_promotions": 0,
@@ -161,7 +161,7 @@ def build(write=False):
         "base_change_detects_components": condensed["component_base_change"]["rank_stratification_retained"],
         "split_Cech_equalizer": condensed["split_v_cover"]["difference_rank"] == 1
             and condensed["split_v_cover"]["equalizer_dimension"] == 1,
-        "dualizable_guard_retained": "finite projective/dualizable" in condensed["dualizable_limit_theorem"]["statement"],
+        "idempotent_limit_guard_retained": "component projection" in condensed["idempotent_limit_comparison"]["statement"],
         "zero_hard_discharges": not result["benchmark_effect"]["hard_discharges"],
         "no_automatic_promotions": result["automatic_promotions"] == 0,
     }

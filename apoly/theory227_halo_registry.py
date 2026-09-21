@@ -21,7 +21,9 @@ def certificate(path, result, scope, outputs):
 
 
 def build(write=False):
-    prior_manifest = load("benchmark-clients/manifest.json")
+    # Read the immutable parent, not the conventional manifest that this
+    # builder itself advances to v5.
+    prior_manifest = load("benchmark-clients/manifest-v4.json")
     if prior_manifest.get("schema") != "BenchmarkClientManifest-v4" or not valid_digest(prior_manifest):
         raise RuntimeError("Theory227 must extend the frozen v4 benchmark registry")
     prior = {name: load(f"benchmark-clients/{name}-v4.json") for name in CLIENTS}
@@ -59,7 +61,7 @@ def build(write=False):
         "classical-hodge": [certificate(
             "theory227-named-clients.json", named,
             "X=E x E for one named non-CM elliptic curve; rational codimension-one classes only",
-            ("NonTateAmbientHodgePacket", "SameObjectDivisorCycleMap", "FilteredPeriodControl"))],
+            ("NonTateAmbientHodgePacket", "SameObjectDivisorCycleMap", "HodgeTypeControl"))],
         "categorical-kahler": [certificate(
             "theory227-harmonic-receiver.json", harmonic,
             "x=4 finite rational relation carrier, all 24 addresses; source license remains absent",
@@ -71,7 +73,7 @@ def build(write=False):
         "condensed-perfectoid": [certificate(
             "theory227-named-clients.json", named,
             "one disconnected perfectoid coefficient, one idempotent projective, one split finite v-cover",
-            ("FiniteProjectiveComparison", "SplitVDescentEqualizer", "SolidBaseChangeInstance"))],
+            ("FiniteProjectiveComparison", "AlgebraicSplitDescentOnVCover", "IdempotentLimitComparison"))],
     }
     next_inputs = {
         "classical-hodge": "a named higher-codimension non-Tate primitive class and executable cycle producer or exact obstruction",

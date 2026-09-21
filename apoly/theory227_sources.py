@@ -51,8 +51,17 @@ SOURCES = (
         "url": "https://stacks.math.columbia.edu/tag/058Q",
         "locator": "Section 10.83",
         "claim_scope": "Finite projectivity descends along faithfully flat ring maps.",
-        "use": "Licenses the algebraic effective-descent portion of the split finite cover.",
-        "authority": "source-scoped faithfully-flat descent theorem",
+        "use": "Licenses preservation of finite projectivity after the algebraic descent datum has been made effective by the separate module-descent source.",
+        "authority": "source-scoped descent-of-property theorem; not effectivity by itself",
+    },
+    {
+        "id": "EFFECTIVE-MODULE-DESCENT",
+        "title": "Effective descent for modules along faithfully flat ring maps",
+        "url": "https://stacks.math.columbia.edu/tag/023N",
+        "locator": "Proposition 35.3.9",
+        "claim_scope": "Every module descent datum along a faithfully flat ring map is effective, with inverse given by the displayed equalizer/H0 construction.",
+        "use": "Licenses only the algebraic module equalizer in the named split cover; it does not license solid or condensed descent.",
+        "authority": "source-scoped effective algebraic module descent theorem",
     },
     {
         "id": "DIAMONDS-V-COVER",
@@ -76,17 +85,19 @@ def build(write=False):
             "exact_local": ["j and discriminant arithmetic", "cycle and intersection matrices",
                             "idempotent tensor identities", "split Cech matrix ranks"],
             "source_scoped": [row["id"] for row in SOURCES],
-            "withheld": ["higher-codimension Hodge", "arbitrary/nonsplit solid v-descent",
-                         "general perfectoid realization"],
+        "withheld": ["higher-codimension Hodge", "arbitrary/nonsplit solid v-descent",
+                         "general perfectoid realization", "filtered period comparison"],
         },
         "automatic_promotions": 0,
     })
     checks = {
-        "six_claim_local_sources": len(SOURCES) == len({row["id"] for row in SOURCES}) == 6,
+        "seven_claim_local_sources": len(SOURCES) == len({row["id"] for row in SOURCES}) == 7,
         "all_https": all(row["url"].startswith("https://") for row in SOURCES),
         "all_located_and_scoped": all(row["locator"] and row["claim_scope"] for row in SOURCES),
         "local_exact_separated": bool(result["authority_partition"]["exact_local"]),
-        "withheld_scope_nonempty": len(result["authority_partition"]["withheld"]) == 3,
+        "withheld_scope_nonempty": len(result["authority_partition"]["withheld"]) == 4,
+        "solid_descent_not_source_licensed": all(
+            "solid" not in row["claim_scope"].lower() for row in SOURCES),
         "no_automatic_promotions": result["automatic_promotions"] == 0,
     }
     panel = finalize_panel({"schema": "Theory227-sources-panel-v1",

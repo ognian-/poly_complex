@@ -18,14 +18,17 @@ ROLE_IDS = ("harmonic-attacker", "building-planar-attacker", "blind-four-client-
 
 
 def build(write=False):
-    head = subprocess.run(("git", "rev-parse", "HEAD"), cwd=ROOT, text=True,
-                          capture_output=True, check=True).stdout.strip()
+    baseline_full = subprocess.run(("git", "rev-parse", BASELINE_COMMIT), cwd=ROOT,
+                                   text=True, capture_output=True, check=True).stdout.strip()
     atlas_manifest = "atlas-deltas/theory226/atlas/manifest.json"
     grammar_manifest = "atlas-deltas/theory226/grammar-manifest.json"
-    benchmark_manifest = "benchmark-clients/manifest.json"
+    # Pin the immutable pre-campaign registry.  The conventional manifest path
+    # advances to v5 during this campaign and therefore cannot be a baseline
+    # input for deterministic reconstruction.
+    benchmark_manifest = "benchmark-clients/manifest-v4.json"
     pins = {
         "baseline_commit": BASELINE_COMMIT,
-        "current_head_at_construction": head,
+        "construction_boundary_commit": baseline_full,
         "Theory226_closure": {
             "path": "theory226-closure-panel.json",
             "sha256": file_digest("theory226-closure-panel.json"),

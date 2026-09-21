@@ -1,0 +1,7 @@
+# Contragredient positroid shadow: cross-lineage relation
+
+**Claim 229.341.** the 28-point open positroid locus has exact cyclic and dihedral orbit profiles and orthogonal complement requires inverse-transpose action. The relation enters the atlas without identifying objects or observer theories.
+
+Theory229 follows freeze evidence, not ontology; this receipt records a scoped mathematical state, not automatic theorem promotion.
+
+Authority: see [Theory229-contragredient_shadow-relation-v1.json](evidence/Theory229-contragredient_shadow-relation-v1.json) and [theory229-contragredient_shadow-phase-panel.json](theory229-contragredient_shadow-phase-panel.json).

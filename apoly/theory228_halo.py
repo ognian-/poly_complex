@@ -75,7 +75,9 @@ def certificate(name, path, scope):
 
 def build(write=False):
     governance = load("theory228-governance.json")
-    prior_path = "benchmark-clients/manifest-v5.json" if (ROOT / "benchmark-clients/manifest-v5.json").exists() else "benchmark-clients/manifest.json"
+    prior_path = "benchmark-clients/manifest-v5.json"
+    if not (ROOT / prior_path).is_file():
+        raise FileNotFoundError("Theory228 halo requires the immutable benchmark v5 archive")
     prior_manifest = load(prior_path)
     if prior_manifest.get("registry_version") != 5 or not valid_digest(prior_manifest):
         raise RuntimeError("Theory228 halo must extend the frozen v5 registry")
@@ -206,8 +208,6 @@ def build(write=False):
         for name, delta in deltas.items():
             write_json(directory / f"{name}-delta.json", delta)
         write_json(directory / "run-manifest.json", run_manifest)
-        if not (ROOT / "benchmark-clients/manifest-v5.json").exists():
-            write_json(ROOT / "benchmark-clients/manifest-v5.json", prior_manifest)
         for spec, entry in zip(specs, entries):
             write_json(ROOT / entry["path"], spec)
         write_json(ROOT / "benchmark-clients/manifest.json", manifest)

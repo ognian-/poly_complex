@@ -107,6 +107,8 @@ def build(write=False):
     parents = {name: load(name)["digest"] for name in (
         "theory228-observer-relative.json", "theory228-hodge-karoubi.json",
         "theory228-wave31-adapters.json", "theory228-cyclic-planar.json")}
+    inherited = load("theory227-search.json")
+    parents["theory227-search.json"] = inherited["digest"]
     states = saturate()
     candidates = []
     for index, target in enumerate(TARGETS, 1):
@@ -122,9 +124,9 @@ def build(write=False):
                       "alternate": alternate})
     result = seal({
         "schema": "Theory228-recursive-typed-search-v1", "parents": parents,
-        "inherited_rule_count": load("theory227-search.json")["rule_count"],
+        "inherited_rule_count": inherited["rule_count"],
         "new_rule_count": len(RULES),
-        "rule_count": load("theory227-search.json")["rule_count"] + len(RULES),
+        "rule_count": inherited["rule_count"] + len(RULES),
         "search_mode": "bounded multi-input forward saturation with at most one explicit abductive input hole per rule",
         "retained_candidate_count": len(candidates), "retained_candidates": candidates,
         "masked_recovery": masks,

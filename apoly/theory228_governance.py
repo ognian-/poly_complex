@@ -17,6 +17,7 @@ from theory228_common import (FIRST_WORK, LAST_WORK, ROOT, file_digest,
 
 BASELINE_COMMIT = "229fde0cd"
 ASSIST = (ROOT / "../poly-assist").resolve()
+ASSIST_ADDRESS = Path("../poly-assist")
 TARGETS = {
     "2609.21356v1": "sources/arxiv/2609.21356",
     "2609.21034v1": "sources/arxiv/2609.21034",
@@ -36,7 +37,7 @@ def source_pin(version, relative):
     metadata = directory / "metadata.md"
     return {
         "version": version, "logical_id": version.removesuffix("v1"),
-        "read_only_path": str(directory), "source_tree_sha256": tree,
+        "read_only_path": str(ASSIST_ADDRESS / relative), "source_tree_sha256": tree,
         "source_file_count": files, "source_tar_sha256": file_digest(tar),
         "metadata_sha256": file_digest(metadata),
     }
@@ -45,7 +46,9 @@ def source_pin(version, relative):
 def build(write=False):
     baseline_full = subprocess.run(("git", "rev-parse", BASELINE_COMMIT), cwd=ROOT,
                                    text=True, capture_output=True, check=True).stdout.strip()
-    benchmark_path = "benchmark-clients/manifest-v5.json" if (ROOT / "benchmark-clients/manifest-v5.json").exists() else "benchmark-clients/manifest.json"
+    benchmark_path = "benchmark-clients/manifest-v5.json"
+    if not (ROOT / benchmark_path).is_file():
+        raise FileNotFoundError("Theory228 requires the immutable benchmark v5 archive")
     pins = {
         "baseline_commit": baseline_full,
         "parent_closure": {"path": "theory227-closure-panel.json",
@@ -65,7 +68,7 @@ def build(write=False):
                        "registry_version": load(benchmark_path)["registry_version"]},
     }
     sources = {version: source_pin(version, relative) for version, relative in TARGETS.items()}
-    waves = {name: {"path": str(ASSIST / name), "sha256": file_digest(ASSIST / name)}
+    waves = {name: {"path": str(ASSIST_ADDRESS / name), "sha256": file_digest(ASSIST / name)}
              for name in WAVE_FILES}
     roles = [
         {"role_id": "t228_exact_source_reader", "role": "exact-source-reader",

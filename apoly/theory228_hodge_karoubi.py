@@ -95,7 +95,7 @@ def build(write=False):
             "cycles": ["E_C", "E_P-E_Q"],
             "ordinary_observer": "[E_C]([E_P]-[E_Q])=0 in rational H^(2,2)(X)",
             "counterobserver": "double DB Massey product = AJ(E_C.(E_P-E_Q)) = integral_P^Q in J(C)",
-            "scope": "source-backed named codimension-two kernel witness; nonzero for the stated example",
+            "scope": "source-backed named codimension-two kernel witness; nonzero for most choices of the distinct points P,Q, exactly as stated by the source",
             "not_a_cycle_producer": True,
         },
         "relative_cyclic_harmonic_carrier": {
@@ -108,7 +108,7 @@ def build(write=False):
             "name": "AbsoluteHodgeKaroubiFoldPacket",
             "route": ["DBSquareZeroExtension", "RelativeCyclicMixedComplex",
                       "KaroubiHarmonicProjection", "ObserverRelativeFold"],
-            "gain": "ordinary cup-product vanishing and a nonzero extension residual can coexist on one named smooth projective carrier; cyclic harmonic projection supplies a canonical receiver for relative square-zero data",
+            "gain": "ordinary cup-product vanishing and a generically nonzero extension residual coexist in the named smooth projective family; cyclic harmonic projection supplies a canonical receiver for relative square-zero data",
             "missing_inputs": ["graded/Koszul-compatible comparison from the Deligne-Beilinson complex to the relative cyclic complex",
                                "proof that the named DB cocycle lands nontrivially in the harmonic summand",
                                "compatibility with the 24-address categorical Kahler receiver",

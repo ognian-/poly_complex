@@ -78,6 +78,7 @@ def build(write=False):
     target_ranks = target["exact"]["curved_relation_Dirac"]["aggregate_curvature_ranks"]
     result = seal({
         "schema": "Theory228-cyclic-deformed-preprojective-source-v1",
+        "parents": {"theory227-harmonic-receiver.json": target["digest"]},
         "source": {
             "paper": "arXiv:2609.00978v1, Towards Categorical Kahler Geometry",
             "path": SOURCE, "sha256": file_digest(SOURCE),

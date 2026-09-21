@@ -7,7 +7,8 @@ import json
 from fractions import Fraction
 from pathlib import Path
 
-from theory228_common import ROOT, finalize_panel, load, seal, tree_digest, valid_digest, write_json
+from theory228_common import (ROOT, file_digest, finalize_panel, load, seal,
+                              tree_digest, valid_digest, write_json)
 
 
 PANELS = (
@@ -47,25 +48,76 @@ def independent_cycle_four():
 
 
 def audit_source_pins():
-    packets = [load("theory228-governance.json"), load("theory228-observer-relative.json"),
-               load("theory228-hodge-karoubi.json"), load("theory228-wave31-adapters.json")]
     rows = []
-    for packet in packets:
-        source_map = packet.get("corpus_sources", packet.get("source_pins", {}))
-        for name, source in source_map.items():
-            path = source.get("read_only_path") or source.get("path")
-            tree_path = path
-            if tree_path and Path(tree_path).suffix == ".tex":
-                tree_path = str(Path(tree_path).parent)
-            elif tree_path and (Path(tree_path) / "source").is_dir():
-                tree_path = str(Path(tree_path) / "source")
-            expected = source.get("source_tree_sha256") or source.get("tree_sha256")
-            match = None
-            if expected and tree_path:
-                actual, count = tree_digest(tree_path)
-                match = actual == expected
-            rows.append({"name": name, "path": path, "exists": Path(path).exists() if path else False,
-                         "tree_pin_present": bool(expected), "tree_pin_matches": match})
+
+    def resolve(path):
+        value = Path(path)
+        return value if value.is_absolute() else (ROOT / value).resolve()
+
+    def add_file(name, path, expected):
+        target = resolve(path); exists = target.is_file()
+        rows.append({"name": name, "kind": "file-sha256", "path": str(path),
+                     "exists": exists, "pin_present": bool(expected),
+                     "matches": exists and bool(expected) and file_digest(target) == expected})
+
+    def add_tree(name, path, expected):
+        target = resolve(path); exists = target.is_dir()
+        actual = tree_digest(target)[0] if exists else None
+        rows.append({"name": name, "kind": "tree-sha256", "path": str(path),
+                     "exists": exists, "pin_present": bool(expected),
+                     "matches": exists and bool(expected) and actual == expected})
+
+    def add_json(name, path, expected):
+        target = resolve(path); exists = target.is_file()
+        packet = load(target) if exists else {}
+        rows.append({"name": name, "kind": "canonical-json-digest", "path": str(path),
+                     "exists": exists, "pin_present": bool(expected),
+                     "matches": exists and valid_digest(packet) and packet.get("digest") == expected})
+
+    governance = load("theory228-governance.json")
+    for name, pin in governance["pins"].items():
+        if isinstance(pin, dict) and pin.get("path") and pin.get("sha256"):
+            add_file("governance-parent-" + name, pin["path"], pin["sha256"])
+    for name, source in governance["corpus_sources"].items():
+        base = Path(source["read_only_path"])
+        add_tree(name + "-tree", base / "source", source["source_tree_sha256"])
+        add_file(name + "-archive", base / "source.tar", source["source_tar_sha256"])
+        add_file(name + "-metadata", base / "metadata.md", source["metadata_sha256"])
+    for name, wave in governance["wave31"].items():
+        add_file("wave31-" + name, wave["path"], wave["sha256"])
+
+    cyclic = load("theory228-cyclic-source.json")
+    add_file("cyclic-source", cyclic["source"]["path"], cyclic["source"]["sha256"])
+
+    corpus = load("theory228-corpus-exact.json")
+    for name, source in corpus["source_pins"].items():
+        path = Path(source["path"])
+        add_file(name + "-tex", path, source["tex_sha256"])
+        add_file(name + "-archive", path.parent.parent / "source.tar", source["mirror_tar_sha256"])
+
+    observer = load("theory228-observer-relative.json")
+    for name, source in observer["source_pins"].items():
+        add_tree("observer-" + name, source["read_only_path"], source["tree_sha256"])
+
+    hodge = load("theory228-hodge-karoubi.json")
+    for name, source in hodge["source_pins"].items():
+        add_file("hodge-" + name, source["path"], source["tex_sha256"])
+        if source.get("source_tree_sha256"):
+            add_tree("hodge-" + name + "-tree", Path(source["path"]).parent,
+                     source["source_tree_sha256"])
+
+    wave = load("theory228-wave31-adapters.json")
+    for name, source in wave["source_pins"].items():
+        add_tree("wave31-source-" + name, source["read_only_path"], source["source_tree_sha256"])
+
+    lean = load("theory228-lean-build-receipt.json")
+    for source in lean["sources"]:
+        add_file("lean-" + Path(source["path"]).name, source["path"], source["sha256"])
+
+    manifest = load("benchmark-clients/manifest.json")
+    add_json("benchmark-manifest-v6", "benchmark-clients/manifest.json", manifest["digest"])
+    for entry in manifest["clients"]:
+        add_json("benchmark-" + entry["client_id"], entry["path"], entry["digest"])
     return rows
 
 
@@ -137,8 +189,9 @@ def build(write=False):
         "Sp4_order_reconstructed": findings["arithmetic_reconstruction"]["Sp4_F3_order"] == 51840,
         "MF_rank_reconstructed": findings["arithmetic_reconstruction"]["MF_m2_d8_rank"] == 343,
         "positroid_counts_reconstructed": findings["arithmetic_reconstruction"]["positroid_counts"] == [4, 8],
-        "all_pinned_paths_exist": all(row["exists"] for row in pins),
-        "all_available_tree_pins_match": all(row["tree_pin_matches"] is not False for row in pins),
+        "all_direct_pinned_paths_exist": all(row["exists"] for row in pins),
+        "all_direct_content_pins_match": all(row["pin_present"] and row["matches"] for row in pins),
+        "at_least_forty_direct_pins_audited": len(pins) >= 40,
         "golay_and_beta_evidence_valid": corpus["C032_condensed_matroids"]["golay_exact_pilot"]["inverse_exact"]
             and corpus["C030_hodge_defect"]["beta_expansion_matches"],
         "wave_guards_retained": len(wave["typed_nonidentifications"]) == 5,

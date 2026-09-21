@@ -105,6 +105,8 @@ def build(write=False):
     cusp = cusp_sen_pilot()
     result = seal({
         "schema": "Theory228-observer-relative-quotient-v1",
+        "parents": {"theory228-corpus-exact.json": exact["digest"],
+                    "theory228-cyclic-planar.json": planar["digest"]},
         "construction": {
             "type": "ObserverRelativeQuotientCertificate",
             "fields": ["source carrier", "quotient/fold", "declared observer family",

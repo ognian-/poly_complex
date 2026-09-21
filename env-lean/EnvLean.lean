@@ -129,3 +129,7 @@ import EnvLean.Theory224Kernel
 import EnvLean.Theory225Kernel
 import EnvLean.Theory226Kernel
 import EnvLean.Theory227Kernel
+import EnvLean.ObserverRelative228
+import EnvLean.Theory228Kernel
+import EnvLean.AdapterKernel229
+import EnvLean.Theory229Kernel

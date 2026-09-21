@@ -1,0 +1,7 @@
+# Reverse leakage
+
+**Claim 225.205.** Every native reverse cap leaks with rank six.
+
+A native strict restriction is therefore unavailable. Freeze evidence, not ontology; retain scope and authority.
+
+Authority: see [Theory225-harmonic-separator-reverse-leakage-v1.json](evidence/Theory225-harmonic-separator-reverse-leakage-v1.json) and [theory225-harmonic_separators-phase-panel.json](theory225-harmonic_separators-phase-panel.json).

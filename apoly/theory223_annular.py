@@ -193,9 +193,11 @@ def build(write=False):
         "strong_components": {
             "cap_only_count": len(caps_only),
             "bidirectional_count": len(bidirectional),
-            "bidirectional_size_histogram": dict(Counter(map(len, bidirectional))),
+            "bidirectional_size_histogram": {str(key): value for key, value in
+                                                sorted(Counter(map(len, bidirectional)).items())},
             "underlying_weak_count": len(weak),
-            "underlying_weak_size_histogram": dict(Counter(map(len, weak))),
+            "underlying_weak_size_histogram": {str(key): value for key, value in
+                                                 sorted(Counter(map(len, weak)).items())},
         },
         "infinite_history_witness": (
             "At degree zero, (cup_0;cap_0)^k gives infinitely many addressed histories. "

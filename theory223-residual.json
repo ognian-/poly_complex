@@ -1,0 +1,513 @@
+{
+  "AST_operations": [
+    "literal",
+    "typed sum",
+    "chain transport",
+    "heterogeneous product"
+  ],
+  "automatic_promotions": 0,
+  "digest": "a27a5022b3e95a9a80d492750edaa5cb6858349c50bd12ccb8c68a1e119e4e61",
+  "families": [
+    "additive",
+    "chain",
+    "contour",
+    "descent",
+    "factorization",
+    "fold",
+    "group",
+    "heterogeneous",
+    "native"
+  ],
+  "normal_form_guarantee": "Within the implemented finite AST, sorting, coefficient collection, zero deletion, set idempotence, and transport distribution produce deterministic normal forms.",
+  "normalization_cases": [
+    {
+      "expect": {
+        "family": "additive",
+        "normal": "counter",
+        "payload": []
+      },
+      "expression": {
+        "family": "additive",
+        "op": "sum",
+        "terms": [
+          {
+            "family": "additive",
+            "op": "literal",
+            "payload": -1
+          },
+          {
+            "family": "additive",
+            "op": "literal",
+            "payload": 1
+          }
+        ]
+      },
+      "name": "Markov-additive-cancellation",
+      "normal": {
+        "family": "additive",
+        "normal": "counter",
+        "payload": []
+      },
+      "passed": true,
+      "rewrite_log": [
+        "normalize-literal:additive",
+        "normalize-literal:additive",
+        "flatten-combine:additive"
+      ]
+    },
+    {
+      "expect": {
+        "family": "factorization",
+        "normal": "counter",
+        "payload": [
+          [
+            "x-1",
+            5
+          ]
+        ]
+      },
+      "expression": {
+        "family": "factorization",
+        "op": "sum",
+        "terms": [
+          {
+            "family": "factorization",
+            "op": "literal",
+            "payload": [
+              [
+                "x-1",
+                2
+              ],
+              [
+                "x-2",
+                1
+              ]
+            ]
+          },
+          {
+            "family": "factorization",
+            "op": "literal",
+            "payload": [
+              [
+                "x-1",
+                3
+              ],
+              [
+                "x-2",
+                -1
+              ]
+            ]
+          }
+        ]
+      },
+      "name": "Mobius-factor-multiplicity",
+      "normal": {
+        "family": "factorization",
+        "normal": "counter",
+        "payload": [
+          [
+            "x-1",
+            5
+          ]
+        ]
+      },
+      "passed": true,
+      "rewrite_log": [
+        "normalize-literal:factorization",
+        "normalize-literal:factorization",
+        "flatten-combine:factorization"
+      ]
+    },
+    {
+      "expect": {
+        "family": "contour",
+        "normal": "counter",
+        "payload": [
+          [
+            "pole-b",
+            1
+          ]
+        ]
+      },
+      "expression": {
+        "family": "contour",
+        "op": "sum",
+        "terms": [
+          {
+            "family": "contour",
+            "op": "literal",
+            "payload": [
+              [
+                "pole-a",
+                2
+              ]
+            ]
+          },
+          {
+            "family": "contour",
+            "op": "literal",
+            "payload": [
+              [
+                "pole-a",
+                -2
+              ],
+              [
+                "pole-b",
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "name": "contour-divisor-cancellation",
+      "normal": {
+        "family": "contour",
+        "normal": "counter",
+        "payload": [
+          [
+            "pole-b",
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "rewrite_log": [
+        "normalize-literal:contour",
+        "normalize-literal:contour",
+        "flatten-combine:contour"
+      ]
+    },
+    {
+      "expect": {
+        "family": "fold",
+        "normal": "counter",
+        "payload": [
+          [
+            "holonomy",
+            1
+          ],
+          [
+            "lost-fibre",
+            2
+          ]
+        ]
+      },
+      "expression": {
+        "family": "fold",
+        "op": "sum",
+        "terms": [
+          {
+            "family": "fold",
+            "op": "literal",
+            "payload": [
+              [
+                "lost-fibre",
+                1
+              ]
+            ]
+          },
+          {
+            "family": "fold",
+            "op": "literal",
+            "payload": [
+              [
+                "lost-fibre",
+                1
+              ],
+              [
+                "holonomy",
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "name": "fold-kernel-multiplicity",
+      "normal": {
+        "family": "fold",
+        "normal": "counter",
+        "payload": [
+          [
+            "holonomy",
+            1
+          ],
+          [
+            "lost-fibre",
+            2
+          ]
+        ]
+      },
+      "passed": true,
+      "rewrite_log": [
+        "normalize-literal:fold",
+        "normalize-literal:fold",
+        "flatten-combine:fold"
+      ]
+    },
+    {
+      "expect": {
+        "family": "native",
+        "normal": "set",
+        "payload": [
+          "positivity",
+          "receiver"
+        ]
+      },
+      "expression": {
+        "family": "native",
+        "op": "sum",
+        "terms": [
+          {
+            "family": "native",
+            "op": "literal",
+            "payload": [
+              "positivity",
+              "receiver"
+            ]
+          },
+          {
+            "family": "native",
+            "op": "literal",
+            "payload": [
+              "receiver"
+            ]
+          }
+        ]
+      },
+      "name": "native-debt-idempotence",
+      "normal": {
+        "family": "native",
+        "normal": "set",
+        "payload": [
+          "positivity",
+          "receiver"
+        ]
+      },
+      "passed": true,
+      "rewrite_log": [
+        "normalize-literal:native",
+        "normalize-literal:native",
+        "flatten-combine:native"
+      ]
+    },
+    {
+      "expect": {
+        "family": "chain",
+        "normal": "noncommutative-polynomial",
+        "payload": [
+          {
+            "coefficient": 1,
+            "word": [
+              "R:h",
+              "map:g",
+              "map:f"
+            ]
+          },
+          {
+            "coefficient": 1,
+            "word": [
+              "map:h",
+              "R:g",
+              "map:f"
+            ]
+          },
+          {
+            "coefficient": 1,
+            "word": [
+              "map:h",
+              "map:g",
+              "R:f"
+            ]
+          }
+        ]
+      },
+      "expected_term_count": 3,
+      "expression": {
+        "family": "chain",
+        "op": "sum",
+        "terms": [
+          {
+            "family": "chain",
+            "op": "literal",
+            "payload": [
+              {
+                "coefficient": 1,
+                "word": [
+                  "map:h",
+                  "map:g",
+                  "R:f"
+                ]
+              }
+            ]
+          },
+          {
+            "family": "chain",
+            "op": "literal",
+            "payload": [
+              {
+                "coefficient": 1,
+                "word": [
+                  "map:h",
+                  "R:g",
+                  "map:f"
+                ]
+              }
+            ]
+          },
+          {
+            "family": "chain",
+            "op": "literal",
+            "payload": [
+              {
+                "coefficient": 1,
+                "word": [
+                  "R:h",
+                  "map:g",
+                  "map:f"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "name": "chain-Leibniz-three-terms",
+      "normal": {
+        "family": "chain",
+        "normal": "noncommutative-polynomial",
+        "payload": [
+          {
+            "coefficient": 1,
+            "word": [
+              "R:h",
+              "map:g",
+              "map:f"
+            ]
+          },
+          {
+            "coefficient": 1,
+            "word": [
+              "map:h",
+              "R:g",
+              "map:f"
+            ]
+          },
+          {
+            "coefficient": 1,
+            "word": [
+              "map:h",
+              "map:g",
+              "R:f"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "rewrite_log": [
+        "normalize-literal:chain",
+        "normalize-literal:chain",
+        "normalize-literal:chain",
+        "flatten-combine:chain"
+      ]
+    },
+    {
+      "expect_families": [
+        "additive",
+        "contour"
+      ],
+      "expression": {
+        "op": "heterogeneous",
+        "terms": [
+          {
+            "family": "additive",
+            "op": "sum",
+            "terms": [
+              {
+                "family": "additive",
+                "op": "literal",
+                "payload": -1
+              },
+              {
+                "family": "additive",
+                "op": "literal",
+                "payload": 1
+              }
+            ]
+          },
+          {
+            "family": "contour",
+            "op": "sum",
+            "terms": [
+              {
+                "family": "contour",
+                "op": "literal",
+                "payload": [
+                  [
+                    "pole-a",
+                    2
+                  ]
+                ]
+              },
+              {
+                "family": "contour",
+                "op": "literal",
+                "payload": [
+                  [
+                    "pole-a",
+                    -2
+                  ],
+                  [
+                    "pole-b",
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "name": "heterogeneous-firewall",
+      "normal": {
+        "family": "heterogeneous",
+        "normal": "typed-product",
+        "payload": [
+          {
+            "family": "additive",
+            "normal": "counter",
+            "payload": []
+          },
+          {
+            "family": "contour",
+            "normal": "counter",
+            "payload": [
+              [
+                "pole-b",
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "rewrite_log": [
+        "normalize-literal:additive",
+        "normalize-literal:additive",
+        "flatten-combine:additive",
+        "normalize-literal:contour",
+        "normalize-literal:contour",
+        "flatten-combine:contour",
+        "retain-heterogeneous-components"
+      ]
+    }
+  ],
+  "operational_diagram_residual": {
+    "diagram": "T223-D-ChainComposite-hostile",
+    "family": "additive-matrix-entry",
+    "nonzero_entries": 1
+  },
+  "parents": {
+    "diagrams": "e8929395a7225a604987b8535a4b611212988722e72fbd024d3fcfb63cf7c64c",
+    "residual_v1": "be2081a8c4e9770ce1821dcf490bb12ea930ea78c9e1e253993e5076ff086591"
+  },
+  "schema": "Theory223-executable-residual-normal-form-v1",
+  "upgrade_over_v1": "Factorization and fold residuals are multiplicity-aware counters rather than sets; chain words remain noncommutative; heterogeneous families never coerce."
+}

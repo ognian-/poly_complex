@@ -1,0 +1,1621 @@
+{
+  "atlas_nodes_considered": 25833,
+  "automatic_promotions": 0,
+  "demand_families": {
+    "annular-analytic": [
+      "annular",
+      "tube",
+      "trace",
+      "spectral",
+      "l2"
+    ],
+    "benchmark-halo": [
+      "hodge",
+      "kahler",
+      "lie",
+      "condensed",
+      "rdic",
+      "fox"
+    ],
+    "boundary-memory": [
+      "markov",
+      "adjoint",
+      "planar",
+      "fuss",
+      "subfactor"
+    ],
+    "factor-positivity": [
+      "mobius",
+      "factor",
+      "gram",
+      "positive",
+      "coxeter"
+    ]
+  },
+  "dependent_unification": {
+    "features": [
+      "joint substitution",
+      "occurs check",
+      "constructor and field guards",
+      "shared dependent indices",
+      "first-conflict path"
+    ],
+    "term_constructors": [
+      "constant",
+      "variable",
+      "application",
+      "closed-record"
+    ],
+    "tests": [
+      {
+        "constraints": [
+          [
+            [
+              "app",
+              "Chain",
+              [
+                [
+                  "var",
+                  "R"
+                ],
+                [
+                  "var",
+                  "k"
+                ]
+              ]
+            ],
+            [
+              "app",
+              "Chain",
+              [
+                [
+                  "const",
+                  "Q"
+                ],
+                [
+                  "const",
+                  "3"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected": true,
+        "name": "chain-instantiation",
+        "passed": true,
+        "result": {
+          "compatible": true,
+          "constraint_count": 1,
+          "failures": [],
+          "substitution": {
+            "R": [
+              "const",
+              "Q"
+            ],
+            "k": [
+              "const",
+              "3"
+            ]
+          }
+        }
+      },
+      {
+        "constraints": [
+          [
+            [
+              "app",
+              "Map",
+              [
+                [
+                  "var",
+                  "A"
+                ],
+                [
+                  "var",
+                  "B"
+                ],
+                [
+                  "const",
+                  "covariant"
+                ]
+              ]
+            ],
+            [
+              "app",
+              "Map",
+              [
+                [
+                  "app",
+                  "Chain",
+                  [
+                    [
+                      "const",
+                      "Q"
+                    ],
+                    [
+                      "var",
+                      "k"
+                    ]
+                  ]
+                ],
+                [
+                  "app",
+                  "Chain",
+                  [
+                    [
+                      "const",
+                      "Q"
+                    ],
+                    [
+                      "app",
+                      "Succ",
+                      [
+                        [
+                          "var",
+                          "k"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "const",
+                  "covariant"
+                ]
+              ]
+            ]
+          ],
+          [
+            [
+              "var",
+              "A"
+            ],
+            [
+              "app",
+              "Chain",
+              [
+                [
+                  "const",
+                  "Q"
+                ],
+                [
+                  "const",
+                  "3"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected": true,
+        "name": "joint-shared-degree",
+        "passed": true,
+        "result": {
+          "compatible": true,
+          "constraint_count": 2,
+          "failures": [],
+          "substitution": {
+            "A": [
+              "app",
+              "Chain",
+              [
+                [
+                  "const",
+                  "Q"
+                ],
+                [
+                  "const",
+                  "3"
+                ]
+              ]
+            ],
+            "B": [
+              "app",
+              "Chain",
+              [
+                [
+                  "const",
+                  "Q"
+                ],
+                [
+                  "app",
+                  "Succ",
+                  [
+                    [
+                      "const",
+                      "3"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "k": [
+              "const",
+              "3"
+            ]
+          }
+        }
+      },
+      {
+        "constraints": [
+          [
+            [
+              "record",
+              [
+                [
+                  "branch",
+                  [
+                    "const",
+                    "principal"
+                  ]
+                ],
+                [
+                  "carrier",
+                  [
+                    "const",
+                    "analytic"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "record",
+              [
+                [
+                  "branch",
+                  [
+                    "const",
+                    "universal-cover"
+                  ]
+                ],
+                [
+                  "carrier",
+                  [
+                    "const",
+                    "analytic"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected": false,
+        "name": "branch-hostile",
+        "passed": true,
+        "result": {
+          "compatible": false,
+          "constraint_count": 1,
+          "failures": [
+            {
+              "kind": "constant",
+              "left": [
+                "const",
+                "principal"
+              ],
+              "path": [
+                "constraint",
+                0,
+                "branch"
+              ],
+              "right": [
+                "const",
+                "universal-cover"
+              ]
+            }
+          ],
+          "substitution": {}
+        }
+      },
+      {
+        "constraints": [
+          [
+            [
+              "var",
+              "X"
+            ],
+            [
+              "app",
+              "Tensor",
+              [
+                [
+                  "var",
+                  "X"
+                ],
+                [
+                  "const",
+                  "Q"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected": false,
+        "name": "occurs-hostile",
+        "passed": true,
+        "result": {
+          "compatible": false,
+          "constraint_count": 1,
+          "failures": [
+            {
+              "kind": "occurs-check",
+              "left": [
+                "var",
+                "X"
+              ],
+              "path": [
+                "constraint",
+                0
+              ],
+              "right": [
+                "app",
+                "Tensor",
+                [
+                  [
+                    "var",
+                    "X"
+                  ],
+                  [
+                    "const",
+                    "Q"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "substitution": {}
+        }
+      },
+      {
+        "constraints": [
+          [
+            [
+              "app",
+              "Chain",
+              [
+                [
+                  "const",
+                  "F2"
+                ],
+                [
+                  "const",
+                  "1"
+                ]
+              ]
+            ],
+            [
+              "app",
+              "Chain",
+              [
+                [
+                  "const",
+                  "Q"
+                ],
+                [
+                  "const",
+                  "1"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected": false,
+        "name": "coefficient-hostile",
+        "passed": true,
+        "result": {
+          "compatible": false,
+          "constraint_count": 1,
+          "failures": [
+            {
+              "kind": "constant",
+              "left": [
+                "const",
+                "F2"
+              ],
+              "path": [
+                "constraint",
+                0,
+                "Chain",
+                0
+              ],
+              "right": [
+                "const",
+                "Q"
+              ]
+            }
+          ],
+          "substitution": {}
+        }
+      },
+      {
+        "constraints": [
+          [
+            [
+              "app",
+              "Span",
+              [
+                [
+                  "var",
+                  "A"
+                ],
+                [
+                  "var",
+                  "B"
+                ]
+              ]
+            ],
+            [
+              "app",
+              "Span",
+              [
+                [
+                  "app",
+                  "Chain",
+                  [
+                    [
+                      "var",
+                      "R"
+                    ],
+                    [
+                      "var",
+                      "k"
+                    ]
+                  ]
+                ],
+                [
+                  "app",
+                  "Spectrum",
+                  [
+                    [
+                      "var",
+                      "R"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            [
+              "var",
+              "B"
+            ],
+            [
+              "app",
+              "Spectrum",
+              [
+                [
+                  "const",
+                  "Q"
+                ]
+              ]
+            ]
+          ],
+          [
+            [
+              "var",
+              "k"
+            ],
+            [
+              "const",
+              "4"
+            ]
+          ]
+        ],
+        "expected": true,
+        "name": "joint-two-latents",
+        "passed": true,
+        "result": {
+          "compatible": true,
+          "constraint_count": 3,
+          "failures": [],
+          "substitution": {
+            "A": [
+              "app",
+              "Chain",
+              [
+                [
+                  "const",
+                  "Q"
+                ],
+                [
+                  "const",
+                  "4"
+                ]
+              ]
+            ],
+            "B": [
+              "app",
+              "Spectrum",
+              [
+                [
+                  "const",
+                  "Q"
+                ]
+              ]
+            ],
+            "R": [
+              "const",
+              "Q"
+            ],
+            "k": [
+              "const",
+              "4"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "digest": "4fb06d4028bf5683d69a63ee841f82aa061c1be6c7782942da7e2f2166f05037",
+  "new_reviewed_live_contracts": {
+    "t223-client-annular": {
+      "contract": {
+        "authority": "Theory223-artifact-backed",
+        "carrier": "typed-complex",
+        "receiver": "t223-client-annular"
+      },
+      "ports": [
+        "ShadedHistory2Complex",
+        "CupCapRelation",
+        "OccurrenceAddress"
+      ],
+      "provenance": [
+        "Theory223-live-client-exact-artifact"
+      ],
+      "state": "reviewed"
+    },
+    "t223-client-dagger": {
+      "contract": {
+        "authority": "Theory223-artifact-backed",
+        "carrier": "typed-complex",
+        "receiver": "t223-client-dagger"
+      },
+      "ports": [
+        "FiniteDaggerFragment",
+        "IncidenceSpectrum",
+        "TubeCompletionDebt"
+      ],
+      "provenance": [
+        "Theory223-live-client-exact-artifact"
+      ],
+      "state": "reviewed"
+    },
+    "t223-client-dependent-types": {
+      "contract": {
+        "authority": "Theory223-artifact-backed",
+        "carrier": "typed-complex",
+        "receiver": "t223-client-dependent-types"
+      },
+      "ports": [
+        "DependentInterface",
+        "JointSubstitution",
+        "UnsatCore"
+      ],
+      "provenance": [
+        "Theory223-live-client-exact-artifact"
+      ],
+      "state": "reviewed"
+    },
+    "t223-client-higher-diagram": {
+      "contract": {
+        "authority": "Theory223-artifact-backed",
+        "carrier": "typed-complex",
+        "receiver": "t223-client-higher-diagram"
+      },
+      "ports": [
+        "OperationalDiagram",
+        "LatentObject",
+        "CommutativityObligation"
+      ],
+      "provenance": [
+        "Theory223-live-client-exact-artifact"
+      ],
+      "state": "reviewed"
+    },
+    "t223-client-incremental": {
+      "contract": {
+        "authority": "Theory223-artifact-backed",
+        "carrier": "typed-complex",
+        "receiver": "t223-client-incremental"
+      },
+      "ports": [
+        "DependencyIndex",
+        "AffectedChart",
+        "PersistentSynthesisState"
+      ],
+      "provenance": [
+        "Theory223-live-client-exact-artifact"
+      ],
+      "state": "reviewed"
+    },
+    "t223-client-markov-memory": {
+      "contract": {
+        "authority": "Theory223-artifact-backed",
+        "carrier": "typed-complex",
+        "receiver": "t223-client-markov-memory"
+      },
+      "ports": [
+        "BoundaryMemory",
+        "GramAdjoint",
+        "DegreeIndexedState"
+      ],
+      "provenance": [
+        "Theory223-live-client-exact-artifact"
+      ],
+      "state": "reviewed"
+    },
+    "t223-client-meta": {
+      "contract": {
+        "authority": "Theory223-artifact-backed",
+        "carrier": "typed-complex",
+        "receiver": "t223-client-meta"
+      },
+      "ports": [
+        "StrictRule",
+        "StagedRule",
+        "ProposalRule",
+        "CheckerEvent"
+      ],
+      "provenance": [
+        "Theory223-live-client-exact-artifact"
+      ],
+      "state": "reviewed"
+    },
+    "t223-client-mobius": {
+      "contract": {
+        "authority": "Theory223-artifact-backed",
+        "carrier": "typed-complex",
+        "receiver": "t223-client-mobius"
+      },
+      "ports": [
+        "KrewerasComplement",
+        "MobiusMultiplicity",
+        "PositiveJoinGram"
+      ],
+      "provenance": [
+        "Theory223-live-client-exact-artifact"
+      ],
+      "state": "reviewed"
+    }
+  },
+  "parent": "4823550104b4df535a3f507d62802aad2ccb15a32053bd303305980aafa6d513",
+  "policy": "Review is demand-driven. Existing reviewed contracts are reused; provisional contracts enter a review queue; opaque nodes produce explicit missing-contract requests. Only Theory223 clients backed by exact artifacts are newly reviewed.",
+  "review_action_histogram": {
+    "blocked-request-missing-contract": 37,
+    "queue-explicit-contract-review": 22,
+    "reuse-reviewed": 5
+  },
+  "review_queue": [
+    {
+      "centrality": 48,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "factor-positivity",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t200-theory",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 35,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "grading",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "factor-positivity",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t216-theory",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 35,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "grading",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "factor-positivity",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t217-theory",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 21,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t215-theory",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 20,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "factor-positivity",
+        "annular-analytic"
+      ],
+      "id": "t203-formal-annulartlgram",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "boundary-memory",
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t144-object-02",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "level",
+        "metric",
+        "orientation",
+        "receiver",
+        "scale",
+        "stratum",
+        "variance"
+      ],
+      "families": [
+        "factor-positivity",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t159-open-05-generalfactorspectrum",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "level",
+        "metric",
+        "orientation",
+        "receiver",
+        "scale",
+        "stratum",
+        "variance"
+      ],
+      "families": [
+        "factor-positivity",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t165-result-21-factorheatsupertrace",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "factor-positivity",
+        "annular-analytic"
+      ],
+      "id": "t203-theorem-6256117dc8dcae394f26",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t215-client-subfactor",
+      "interface_state": "reviewed",
+      "review_action": "reuse-reviewed"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "grading",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t216-client-planar",
+      "interface_state": "reviewed",
+      "review_action": "reuse-reviewed"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "grading",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t217-client-fuss",
+      "interface_state": "reviewed",
+      "review_action": "reuse-reviewed"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "grading",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "factor-positivity",
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t220-client-completion",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 269,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver",
+        "scale"
+      ],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t178-theory",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 65,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "receiver"
+      ],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t199-phase-exact-rdic-l2",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 53,
+      "contract_axes": [],
+      "families": [
+        "boundary-memory",
+        "factor-positivity"
+      ],
+      "id": "t222-theory",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 41,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "factor-positivity"
+      ],
+      "id": "t200-phase-subfactor-integration",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 41,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "degree",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "annular-analytic"
+      ],
+      "id": "t202-phase-tube-fuss",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 37,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "receiver"
+      ],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t191-phase-rdic-realization-spectral",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 36,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "factor-positivity",
+        "annular-analytic"
+      ],
+      "id": "t203-formal-tracesupertraceseparation",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 33,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "factor-positivity"
+      ],
+      "id": "t215-phase-subfactor",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 21,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t213-client-spectral",
+      "interface_state": "reviewed",
+      "review_action": "reuse-reviewed"
+    },
+    {
+      "centrality": 20,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t205-formal-threecelllift",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 17,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t204-formal-k7twocelllift",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 17,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t213-theory",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 5,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "kcn-A2-extension",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 4,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "seg-normal-Ext-torsor",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 4,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver",
+        "scale"
+      ],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t177-phase-rdic-trace-bridge",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 4,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "tx-Ext-residual",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 3,
+      "contract_axes": [
+        "authority",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver"
+      ],
+      "families": [
+        "boundary-memory",
+        "benchmark-halo"
+      ],
+      "id": "t206-client-planar",
+      "interface_state": "reviewed",
+      "review_action": "reuse-reviewed"
+    },
+    {
+      "centrality": 2,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "parallel-scalar-residual",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 2,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "orientation",
+        "receiver",
+        "scale"
+      ],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t178-phase-rdic-spectral",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3218",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3219",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3220",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3221",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3222",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3223",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3224",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3225",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3226",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3227",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3228",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t120-work-3229",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t143-cycle-T143-RC-4",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t144-object-19",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t144-result-46",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "boundary-memory",
+        "benchmark-halo"
+      ],
+      "id": "t145-object-00",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t145-object-10",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t145-object-16",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t145-object-30",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t145-object-31",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t146-result-02",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t146-result-28",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t147-result-21",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t147-result-22",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t147-result-25",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t147-result-50",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t148-result-27",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t148-result-29",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "annular-analytic"
+      ],
+      "id": "t148-result-56",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t148-result-59",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [],
+      "families": [
+        "factor-positivity",
+        "benchmark-halo"
+      ],
+      "id": "t153-work-7229",
+      "interface_state": "opaque",
+      "review_action": "blocked-request-missing-contract"
+    },
+    {
+      "centrality": 1,
+      "contract_axes": [
+        "authority",
+        "branch",
+        "carrier",
+        "coefficient",
+        "degree",
+        "level",
+        "metric",
+        "orientation",
+        "receiver",
+        "scale",
+        "stratum",
+        "variance"
+      ],
+      "families": [
+        "annular-analytic",
+        "benchmark-halo"
+      ],
+      "id": "t157-work-7958",
+      "interface_state": "provisional",
+      "review_action": "queue-explicit-contract-review"
+    }
+  ],
+  "schema": "Theory223-demand-dependent-interface-foundry-v1"
+}

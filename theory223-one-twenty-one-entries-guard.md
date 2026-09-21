@@ -1,0 +1,7 @@
+# Correction entry profile guard
+
+**Claim 223.79.** Each degree-four slot correction has 121 nonzero entries. Types, parameters, residuals, receiver, provenance, and authority remain explicit.
+
+Sparsity is an exact coordinate.
+
+Authority: see [Theory223-one-twenty-one-entries-guard-v1.json](evidence/Theory223-one-twenty-one-entries-guard-v1.json) and [theory223-markov_rank_growth-phase-panel.json](theory223-markov_rank_growth-phase-panel.json).

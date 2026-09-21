@@ -28,16 +28,80 @@ DECISIONS = {
     "completion-analogy": ("observer-level analogy", "analogy", ["common typed receiver theorem"]),
 }
 
+AUTHORITY_TIERS = {
+    "kernel-checked", "exact-computational", "source-scoped",
+    "manual-scoped", "proposal-only",
+}
+
+AUTHORITY_MAP = {
+    "bounded exact": "exact-computational", "bounded-exact": "exact-computational",
+    "symbolic exact": "exact-computational", "symbolic-exact": "exact-computational",
+    "all-degree conditional exact": "exact-computational",
+    "all-degree-conditional-exact": "exact-computational",
+    "bounded source exact": "source-scoped", "bounded-source-exact": "source-scoped",
+    "manual scoped": "manual-scoped", "strict": "manual-scoped",
+    "strict-bounded": "manual-scoped", "proposal": "proposal-only",
+    "analogy": "proposal-only", "protocol": "manual-scoped",
+}
+
+DIRECT_EVIDENCE = {
+    "harmonic-no-go": "theory226-harmonic-native.json",
+    "minimal-leakage": "theory226-harmonic-native.json",
+    "Green-transgression": "theory226-harmonic-extension.json",
+    "slot-mixing": "theory226-slot-mixing.json",
+    "addressed-metric-lift": "theory226-harmonic-extension.json",
+    "planar-completion": "theory226-planar-completion.json",
+    "Squier-cells": "theory226-planar-completion.json",
+    "thick-B2": "theory226-lie-w2.json",
+    "Steinberg-normalizer": "theory226-lie-w2.json",
+    "F1-Hodge": "theory226-named-clients.json",
+    "perfectoid-finite-free": "theory226-named-clients.json",
+    "Kahler-auxiliary": "theory226-harmonic-extension.json",
+    "Lie-globalization": "theory226-lie-w2.json",
+    "nonTate-Hodge": "theory226-named-clients.json",
+    "perfectoid-descent": "theory226-named-clients.json",
+    "completion-analogy": "theory226-surprise.json",
+}
+
+RATIONALES = {
+    "harmonic-no-go": "The exact leakage witness contradicts natural retraction; retain as a negative theorem, not a failed positive search.",
+    "minimal-leakage": "Rank factorization realizes the lower bound, while kernel and cokernel remain visible.",
+    "Green-transgression": "All displayed identities hold only modulo the relation-energy ideal and therefore retain native and homotopy debt.",
+    "slot-mixing": "The symbolic metric identities hold on x>1 and cross-incidence erasure gives a nonzero hostile residual.",
+    "addressed-metric-lift": "Parallelism is exact only after enlarging 55 dimensions to addressed copies, so same-object debt is essential.",
+    "planar-completion": "Every frozen peak joins after licensed edges, but component counts refute semantic completeness.",
+    "Squier-cells": "The three higher-cell shapes are exact on the frozen ledger but do not establish unbounded finite derivation type.",
+    "thick-B2": "The inclusion is a native integral D8 map; measurable and upstream-source stages are independently absent.",
+    "Steinberg-normalizer": "The character calculation is exact over Q; it neither gives an integral splitting nor globalization.",
+    "F1-Hodge": "All interfaces commute on one named Tate surface, while the non-Tate hostile blocks universal extrapolation.",
+    "perfectoid-finite-free": "The six-coordinate ML tower is exact, while countable products and descent remain explicit hostile boundaries.",
+    "Kahler-auxiliary": "The construction combines exact auxiliaries but lacks a licensed receiver and nonlinear moment map.",
+    "Lie-globalization": "One apartment inclusion cannot supply the missing measurable boundary datum or all-panel coherence.",
+    "nonTate-Hodge": "The search has no non-Tate rational class or cycle producer, so the route remains purely prospective.",
+    "perfectoid-descent": "No named v-cover or Cech datum is present; affine tensor exactness cannot substitute for descent.",
+    "completion-analogy": "The shared envelope is useful for search ordering, but the two residual languages have no typed coercion.",
+}
+
 
 def pointer(path):
     row = load(path)
     return {"path": path, "digest": row["digest"]}
 
 
-def item(cid, source, conclusion, authority, statement, missing, evidence, checkers):
+def normalized(authority):
+    if authority in AUTHORITY_TIERS:
+        return authority
+    return AUTHORITY_MAP[authority]
+
+
+def item(cid, source, conclusion, authority, statement, missing, evidence, checkers,
+         rationale):
     return {
         "candidate_id": cid, "source": source, "conclusion_class": conclusion,
-        "authority_before": "candidate", "authority_after": authority,
+        "authority_before": "candidate", "authority_after": normalized(authority),
+        "authority_detail": authority,
+        "adjudicator": "Theory226 main integrator",
+        "rationale": rationale,
         "bounded_statement": statement, "unresolved_obligations": list(missing),
         "evidence_references": list(evidence), "checker_references": list(checkers),
         "automatic_promotion": False,
@@ -54,32 +118,39 @@ def build(write=False):
                      f"its displayed guards, residuals, carrier, and bounded receiver.")
         rows.append(item(candidate["candidate_id"], "recursive-search", conclusion, authority,
                          statement, debts, [pointer("theory226-search.json")],
-                         [pointer("theory226-search-computation-panel.json")]))
+                         [pointer("theory226-search-computation-panel.json"),
+                          pointer(DIRECT_EVIDENCE[candidate["pilot"]])],
+                         RATIONALES[candidate["pilot"]]))
     for mask in search["masked_recovery"]:
         rows.append(item("mask:" + mask["name"], "masked-calibration",
                          "route visibility calibration", mask["best"]["authority"],
                          "The decomposed route recovers a known output after masking a direct macro; this is not independent discovery.",
                          [], [pointer("theory226-search.json")],
-                         [pointer("theory226-search-computation-panel.json")]))
+                         [pointer("theory226-search-computation-panel.json")],
+                         "The route is retained to measure grammar visibility, not to raise the known output's authority."))
     for client, p in halo["sentinel_deltas"].items():
         delta = load(p["path"])
         rows.append(item("halo:" + client, "fresh-benchmark-sentinel", "bounded benchmark delta",
                          "manual scoped", delta["bounded_conclusion"], delta["obligation_ids"],
-                         [p], [pointer("theory226-halo-live-computation-panel.json")]))
+                         [p], [pointer("theory226-halo-live-computation-panel.json")],
+                         "Blind and conditioned role packets expose a bounded delta while every stable hard obligation remains open."))
     for client, p in halo["deep_attack_packets"].items():
         packet = load(p["path"])
         rows.append(item("deep:" + client, "bounded-deep-attack", "exact bounded advance and separator",
                          "bounded exact", packet["separation"], packet["unresolved_obligations"],
-                         [p], [pointer("theory226-halo-live-computation-panel.json")]))
+                         [p], [pointer("theory226-halo-live-computation-panel.json")],
+                         "A structural trigger produced an exact bounded result and an explicit separator, but no standing discharge."))
     for row in surprise["exact_surprises"]:
         rows.append(item("surprise:" + row["id"], "orthogonal-surprise", "exact bounded surprise",
                          row["authority"], row["statement"], [],
-                         [pointer(row["evidence"])], [pointer("theory226-surprise-computation-panel.json")]))
+                         [pointer(row["evidence"])], [pointer("theory226-surprise-computation-panel.json")],
+                         "The relation is retained because an exact counterfactual changes when its guarded structure is erased."))
     for rule in engine["three_automata_and_meta_grammar"]["meta_rules"]:
         rows.append(item("meta:" + rule["name"], "meta-grammar", "retained at declared stage",
                          rule["status"], "The rule remains at its declared stage and cannot promote itself.",
                          rule.get("promotion_debt", []), [pointer("theory226-engine.json")],
-                         [pointer("theory226-engine-computation-panel.json")]))
+                         [pointer("theory226-engine-computation-panel.json")],
+                         "The rule is useful for ordering candidate construction; receiver-local checks retain promotion authority."))
     result = seal({
         "schema": "Theory226-main-manual-adjudication-v1",
         "parents": {"search": search["digest"], "halo": halo["digest"],
@@ -97,7 +168,8 @@ def build(write=False):
             "native D8-equivariant apartment inclusion with H1 restriction 2Reg",
             "same-object F1 cycle-period and fixed-A finite-free tensor-limit packets",
         ],
-        "policy": "visibility, conclusion, authority, and native realization remain separate",
+        "authority_vocabulary": sorted(AUTHORITY_TIERS),
+        "policy": "integrator-authored compiled adjudication ledger: visibility, conclusion, normalized authority, detailed authority, and native realization remain separate",
         "automatic_promotions": 0,
     })
     checks = {
@@ -111,7 +183,11 @@ def build(write=False):
         "all_references_digest_valid": all(valid_digest(load(p["path"])) for x in rows
                                               for p in x["evidence_references"] + x["checker_references"]),
         "proposals_and_analogies_keep_debt": all(x["unresolved_obligations"] for x in rows
-            if x["authority_after"] in {"proposal", "analogy"}),
+            if x["authority_after"] == "proposal-only"),
+        "authority_vocabulary_normalized": all(x["authority_after"] in AUTHORITY_TIERS for x in rows),
+        "all_rows_have_integrator_rationale": all(x["adjudicator"] and x["rationale"] for x in rows),
+        "all_search_rows_have_direct_native_evidence": all(len(x["checker_references"]) >= 2
+            for x in rows if x["source"] == "recursive-search"),
         "benchmark_authority_unchanged": set(result["benchmark_authority_delta"].values()) == {"none"},
         "fifteen_open_zero_discharged": result["hard_obligations"] == 15 and not result["hard_discharges"],
         "no_automatic_promotions": result["automatic_promotions"] == 0

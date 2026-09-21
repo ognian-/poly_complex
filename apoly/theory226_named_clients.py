@@ -225,7 +225,7 @@ def hodge_client(filtered_contract, filtered_predecessor, hodge_scope):
                 "matrix ranks", "intersection determinant", "relation residuals",
                 "hostile-control witnesses",
             ],
-            "standard_source_authorized": [
+            "standard_source_scoped": [
                 "projective-bundle/blow-up Chow presentation of F1",
                 "Betti and algebraic-de-Rham comparison for smooth projective X/Q",
                 "cycle classes respect products and the Hodge filtration",
@@ -391,14 +391,14 @@ def condensed_client(root_ring, source_ledger, negative_panel, prior_finite_free
             ),
             "scope": "finite free objects and continuous matrix maps only",
             "proof_scope": (
-                "formal finite-biproduct/tensor consequence inside the source-authorized symmetric "
+                "formal finite-biproduct/tensor consequence inside the source-scoped symmetric "
                 "monoidal solid-module category; not a new general solidification theorem"
             ),
             "arbitrary_limits_or_modules": False,
         },
         "descent_boundary": {
             "exercised_in_this_client": False,
-            "registered_primary_theorem": {
+            "registered_source_scoped_theorem": {
                 "id": descent_source["id"],
                 "title": descent_source["title"],
                 "url": descent_source["url"],
@@ -445,12 +445,13 @@ def condensed_client(root_ring, source_ledger, negative_panel, prior_finite_free
                 "surjective transitions", "finite-coordinate inverse limit",
             ],
             "standard_derived": ["Mittag-Leffler gives R1 lim=0 for the displayed surjective tower"],
-            "primary_source_authorized": [
+            "source_scoped_inputs": [
                 {
                     "id": analytic_source["id"],
                     "title": analytic_source["title"],
                     "url": analytic_source["url"],
                     "authorized_use": analytic_source["authorized"],
+                    "pin_grade": "bibliographic URL inherited from the Theory182 ledger; no primary-content hash",
                 },
                 {
                     "id": descent_source["id"],
@@ -458,6 +459,7 @@ def condensed_client(root_ring, source_ledger, negative_panel, prior_finite_free
                     "url": descent_source["url"],
                     "authorized_use": descent_source["authorized"],
                     "status_here": "boundary only; descent not exercised",
+                    "pin_grade": "arXiv identifier inherited from the Theory182 ledger; exact version/content hash not pinned",
                 },
             ],
             "open_not_promoted": [
@@ -493,7 +495,7 @@ def build(write=False):
         "authority_tiers": {
             "tier_0_native_exact": "finite matrix, rank, relation, coordinate, and tower checks",
             "tier_1_standard_theorem": "standard geometry, comparison, and derived-limit inputs",
-            "tier_2_primary_source": "solid-module semantics and guarded perfectoid v-descent",
+            "tier_2_source_scoped": "standard solid-module semantics and guarded perfectoid v-descent; bibliographic references are not content hashes",
             "tier_3_open": "universal Hodge, arbitrary solid limits, and unspecified descent",
         },
         "cross_client_rule": (
@@ -507,13 +509,13 @@ def build(write=False):
             "arbitrary completed tensor commuting with inverse limits or products",
             "perfectoid v-descent without a named cover and coherent descent datum",
             "basis choices or root choices are canonical",
-            "a computational check replaces source-authorized geometry or analytic categories",
+            "a computational check replaces source-scoped geometry or analytic categories",
         ],
     })
 
     hodge_hostiles = hodge["hostile_controls"]
     condensed_hostiles = condensed["hostile_controls"]
-    sources = condensed["authority"]["primary_source_authorized"]
+    sources = condensed["authority"]["source_scoped_inputs"]
     checks = {
         "all_parent_digests_valid": all(valid_digest(value) for value in [
             filtered_contract, filtered_predecessor, hodge_scope, root_ring,
@@ -545,9 +547,11 @@ def build(write=False):
         "finite_free_not_promoted_to_arbitrary": not condensed["condensed_solid_receiver"]["arbitrary_limits_or_modules"],
         "descent_not_silently_exercised": not condensed["descent_boundary"]["exercised_in_this_client"],
         "all_condensed_hostiles_rejected": all(row["rejected"] for row in condensed_hostiles),
-        "primary_source_urls_locally_registered": (
+        "source_urls_registered_but_not_content_pinned": (
             sources[0]["url"] == "https://people.mpim-bonn.mpg.de/scholze/Analytic.pdf"
             and sources[1]["url"] == "https://arxiv.org/abs/2403.01951"
+            and all("no primary-content hash" in row["pin_grade"]
+                    or "not pinned" in row["pin_grade"] for row in sources)
         ),
         "perfectoid_realization_remains_open": not condensed["obligation_delta"]["COND_PERFECTOID_REALIZATION_discharged"],
         "no_automatic_promotions": result["automatic_promotions"] == 0,

@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from theory226_common import ROOT, digest, finalize_panel, load, seal, write_json
+from theory226_common import ROOT, digest, file_digest, finalize_panel, load, seal, write_json
 
 
 RUN_DIR = ROOT / "halo-runs/theory226"
@@ -52,10 +52,10 @@ REPORTS = {
         "partials": ["KAH-NATIVE-HARMONIC-NOGO@x=4", "KAH-ADDRESSED-METRIC-LIFT@x>1"],
         "trigger": True,
         "obligation_delta": {
-            "KAH-OFF-DIAGONAL-RESPONSE": "two-slot transport exact but named full response open",
-            "KAH-GEOMETRIC-MORPHISM": "open and sharply obstructed on original carrier",
-            "KAH-SAME-OBJECT-COMPARISON": "open; native closure is full (12,55)",
-            "KAH-NONLINEAR-MOMENT": "unchanged and open",
+            "KAHLER-OFF-DIAGONAL-RESPONSE": "two-slot transport exact but named full response open",
+            "KAHLER-NATIVE-GEOMETRIC-ARROW": "open and sharply obstructed on original carrier",
+            "KAHLER-SAME-OBJECT-COMPARISON": "open; native closure is full (12,55)",
+            "KAHLER-NONLINEAR-MOMENT": "unchanged and open",
         },
         "hostiles": ["same dimensions are not same carrier", "modified arrows are not native",
                      "quotient naturality is not native realization", "formal filler is not geometric",
@@ -105,6 +105,7 @@ def role_packets(client, spec, frontier, report):
         "desired_conclusion": None, "frozen_spec": spec["digest"],
         "blind_allowed_frontier": [], "conditioned_allowed_frontier": frontier,
         "mutation_authority": "none", "automatic_promotion_authority": "none",
+        "execution_evidence_grade": "integrator-retained abstraction of a fresh role; immutable raw transport transcript not retained",
     })
     blind_input = seal({"schema": "SentinelInput-v3", "stage": "blind",
                         "assignment": assignment["digest"], "client_spec": spec["digest"],
@@ -212,12 +213,25 @@ def build(write=False):
     })
     cross_path = "halo-runs/theory226/cross-client-synthesis.json"; packets[cross_path] = cross
 
+    affected_closure = sorted({node for event in artifacts["engine"]["incremental_events"]
+                               for node in event["dependency_closure"]})
     manifest = seal({
         "schema": "HaloRunManifest-v3", "campaign": "Theory226", "run_id": "T226-HALO-02",
         "pre_frontier_commit": "063d3953c", "frozen_manifest": load("benchmark-clients/manifest-v3.json")["digest"],
+        "pre_frontier_atlas": {
+            "path": "atlas-deltas/theory225/atlas/manifest.json",
+            "manifest_sha256": file_digest("atlas-deltas/theory225/atlas/manifest.json"),
+            "semantic_digest": load("atlas-deltas/theory225/atlas/manifest.json")["target_semantic_digest"],
+        },
+        "pre_frontier_grammar": {
+            "path": "atlas-deltas/theory225/grammar-manifest.json",
+            "manifest_sha256": file_digest("atlas-deltas/theory225/grammar-manifest.json"),
+            "target_digest": load("atlas-deltas/theory225/grammar-manifest.json")["target_digest"],
+        },
         "published_manifest": load("benchmark-clients/manifest.json")["digest"],
         "client_specs": {name: specs[name]["digest"] for name in CLIENTS},
         "frontier_delta_digests": frontier, "frontier_delta_digest": digest(frontier),
+        "affected_dependency_closure": affected_closure,
         "fresh_role_assignments": assignments, "sentinel_deltas": deltas,
         "deep_attack_packets": deep_pointers,
         "deep_lane_budget": {"maximum": 2, "used": 2,
@@ -235,11 +249,14 @@ def build(write=False):
         "cross_client_synthesis": {"path": cross_path, "digest": cross["digest"]},
         "hard_obligations": 15, "hard_discharges": [],
         "bounded_partial_witnesses": sum(len(REPORTS[x]["partials"]) for x in CLIENTS),
-        "main_conclusion": "All four fresh conditioned passes found correctly scoped deltas; two structural triggers received bounded attacks; all fifteen standing obligations remain open.",
+        "main_conclusion": "Four integrator-recorded fresh-role conditioned passes found correctly scoped deltas; two structural triggers received bounded attacks; all fifteen standing obligations remain open. Raw transport chronology is not claimed.",
         "automatic_promotions": 0,
     })
     checks = {
         "four_fresh_blind_conditioned_chains": len(assignments) == len(deltas) == 4,
+        "obligation_delta_keys_are_stable_ids": all(
+            set(packets[deltas[c]["path"]]["obligation_delta"])
+            == set(packets[deltas[c]["path"]]["obligation_ids"]) for c in CLIENTS),
         "all_conditioned_parent_blind": all(
             packets[packets[deltas[c]["path"]]["conditioned_packet"]["path"].replace("conditioned-output", "conditioned-input")]["blind_output_parent"]
             == packets[deltas[c]["path"]]["blind_packet"]["digest"] for c in CLIENTS),
@@ -252,6 +269,10 @@ def build(write=False):
         "Hodge_and_condensed_are_positive_controls": all(REPORTS[c]["partials"] and not REPORTS[c]["trigger"] for c in ("classical-hodge", "condensed-perfectoid")),
         "four_cross_client_residuals": len(cross["shared_residual_signatures"]) == 4,
         "raw_transport_not_claimed": not manifest["raw_agent_transport_logs_retained"],
+        "Theory225_atlas_and_grammar_pinned":
+            manifest["pre_frontier_atlas"]["semantic_digest"] == "50a0029c697d5c2bfa8e12041cb0d39f3090f956d87c88eb46a96bc05d9166b3"
+            and manifest["pre_frontier_grammar"]["target_digest"] == "80f521ba8ba48c2aa6ff4deda770ad86646abb9bf73235a26f034c456bd63b58",
+        "affected_dependency_closure_recorded": bool(manifest["affected_dependency_closure"]),
         "no_automatic_promotions": result["automatic_promotions"] == manifest["automatic_promotions"] == 0,
     }
     panel = finalize_panel({"schema": "Theory226-live-halo-panel-v1", "result_digest": result["digest"]}, checks)

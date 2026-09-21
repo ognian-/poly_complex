@@ -21,6 +21,7 @@ def build(write=False):
         {
             "id": "Squier-coherent-completion-port",
             "local_pin": {"path": "theory211-four-cell.json", "digest": squier["digest"]},
+            "pin_grade": "immutable local lineage artifact; not a primary-source content hash",
             "consumed": (
                 "critical branchings of a terminating/confluent presentation suggest generating "
                 "higher coherence cells; Theory226 consumes this only on its frozen bounded ledger"),
@@ -29,12 +30,14 @@ def build(write=False):
         {
             "id": "Solomon-Tits-Steinberg-port",
             "local_pin": {"path": "theory166-thick-building-panel.json", "digest": solomon["digest"]},
+            "pin_grade": "immutable local lineage artifact; external theorem remains source-scoped",
             "consumed": "apartment top cycles and building top homology provide the representation-theoretic reading",
             "withheld": ["affine building", "lattice superrigidity", "global Langlands"],
         },
         {
             "id": "solid-dualizable-limit-port",
             "local_pin": {"path": "theory182-source-ledger.json", "digest": source_ledger["digest"]},
+            "pin_grade": "immutable local ledger; referenced external URLs are not exact-version content pins",
             "consumed": "finite-free coordinates are a bounded solid/analytic-module client",
             "withheld": ["unbounded products", "unspecified v-descent", "arbitrary perfect modules"],
         },

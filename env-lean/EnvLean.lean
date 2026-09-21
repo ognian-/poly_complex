@@ -126,3 +126,4 @@ import EnvLean.PlanarCorner224
 import EnvLean.CoxeterPositivity224
 import EnvLean.HaloAuthority224
 import EnvLean.Theory224Kernel
+import EnvLean.Theory225Kernel

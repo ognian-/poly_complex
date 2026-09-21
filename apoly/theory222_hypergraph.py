@@ -35,6 +35,15 @@ RULES = (
          "NonlocalAdjointCap", "cospan", "native", ("nondegenerate-Gram",), "finite-exact", 2, 1),
     Rule("AdjoinFormalEnvelope", ("NonlocalAdjointCap", "FussDihedralAction"),
          "FormalPlanarEnvelope", "higher-diagram", "native", authority="formal-exact", native_debt=1),
+    Rule("InvertPositiveGram", ("PositiveFiniteReceiver",), "InverseGram",
+         "map", "factorization", ("nondegenerate-Gram",), "finite-exact"),
+    Rule("TransposeCupAction", ("FussCapCupAction",), "TransposedCup",
+         "map", "native", authority="finite-exact"),
+    Rule("ComposeGramAdjoint", ("InverseGram", "TransposedCup", "PositiveFiniteReceiver"),
+         "NonlocalAdjointCap", "cospan", "native", ("nondegenerate-Gram",), "finite-exact", 3, 1),
+    Rule("FreeOneBoundaryEnvelope", ("FussCapCupAction", "FussDihedralAction"),
+         "FormalPlanarEnvelope", "higher-diagram", "native", ("formal-adjunction",),
+         "formal-only", 1, 3),
     Rule("SplitShadedBoxes", ("EvenNoncrossingFussCarrier", "MarkovResidualCocycle"),
          "ShadedBoxSpace", "fibre", "native", ("shading", "multi-input-boundary"), "proposal", 3, 2),
     Rule("CompletePlanarAction", ("ShadedBoxSpace", "NonlocalAdjointCap", "TraceCompatibility"),
@@ -45,10 +54,23 @@ RULES = (
          "TracePreservingComparison", "cospan", "native", ("boxwise-isometry",), "open", 5, 3),
     Rule("PromoteStandardInvariant", ("TracePreservingComparison", "FullPlanarTangleAction"),
          "StandardInvariant", "map", "native", ("positivity-all-degrees",), "open", 3, 2),
+    Rule("RequestStandardInvariant", ("FormalPlanarEnvelope", "PositiveFiniteReceiver",
+                                      "FullPlanarTangleAction", "PositiveMarkovTrace"),
+         "StandardInvariant", "higher-diagram", "native", ("receiver-effectivity",),
+         "conditional", 2, 2),
+    Rule("DirectBischJonesCospan", ("PositiveFiniteReceiver", "BischJonesStandardInvariant"),
+         "StandardInvariant", "cospan", "native", ("full-planar-action", "trace-isometry"),
+         "open", 2, 4),
     Rule("MobiusTransformJoin", ("EvenNCJoinSemilattice",), "MobiusTransformPacket",
          "factorization", "factorization", authority="all-degree-exact"),
+    Rule("BuildJoinZetaMatrix", ("EvenNCJoinSemilattice",), "JoinZetaMatrix",
+         "map", "factorization", authority="all-degree-exact"),
+    Rule("MobiusInvertGramObservable", ("EvenNCJoinSemilattice", "FiniteFussGramReceiver"),
+         "MobiusTransformPacket", "factorization", "factorization", authority="all-degree-exact", cost=2),
     Rule("FactorJoinGram", ("MobiusTransformPacket", "FiniteFussGramReceiver"),
          "AllDegreeGramFactorization", "factorization", "factorization", authority="all-degree-exact"),
+    Rule("ZetaDiagonalGramFactor", ("JoinZetaMatrix", "MobiusTransformPacket"),
+         "AllDegreeGramFactorization", "factorization", "factorization", authority="all-degree-exact", cost=2),
     Rule("ExposeDiscriminantSeven", ("AllDegreeGramFactorization",), "GramDiscriminant7",
          "observer", "factorization", authority="finite-exact"),
     Rule("BuildCapHistoryCategory", ("FussCapCupAction", "DerivationHistory"),
@@ -89,9 +111,13 @@ RULES = (
 
 
 def dominates(left, right):
-    a = (len(left["missing"]), len(left["guards"]), left["native_debt"], left["cost"])
-    b = (len(right["missing"]), len(right["guards"]), right["native_debt"], right["cost"])
-    return all(x <= y for x, y in zip(a, b)) and any(x < y for x, y in zip(a, b))
+    weak = (set(left["missing"]) <= set(right["missing"])
+            and set(left["guards"]) <= set(right["guards"])
+            and left["native_debt"] <= right["native_debt"] and left["cost"] <= right["cost"])
+    strict = (set(left["missing"]) < set(right["missing"])
+              or set(left["guards"]) < set(right["guards"])
+              or left["native_debt"] < right["native_debt"] or left["cost"] < right["cost"])
+    return weak and strict
 
 
 def pareto(rows, width=24):
@@ -101,9 +127,10 @@ def pareto(rows, width=24):
                                           row["native_debt"], row["cost"], row["expression"]))[:width]
 
 
-def synthesize(target, seeds, *, depth=5, latent_budget=3):
+def synthesize(target, seeds, *, depth=5, latent_budget=3, rules=None):
+    rules = RULES if rules is None else tuple(rules)
     by_output = {}
-    for rule in RULES: by_output.setdefault(rule.output, []).append(rule)
+    for rule in rules: by_output.setdefault(rule.output, []).append(rule)
 
     @lru_cache(None)
     def rec(sort, remaining, stack):
@@ -195,7 +222,7 @@ def build(write=False):
     checks = {
         "all_atlas_nodes_indexed": result["indexed_nodes"] == 25771,
         "search_surface_exceeds_parent": result["searchable_interfaces"] > 5000,
-        "twenty_nine_rules": len(RULES) == 29,
+        "thirty_eight_rules": len(RULES) == 38,
         "eight_pilots": len(PILOTS) == 8 and all(row["candidate_count"] for row in pilot_rows),
         "markov_formal_route_complete": not by_name["markov-native"]["pareto"][0]["missing"],
         "standard_invariant_retains_latent_debt": any(row["missing"] for row in by_name["standard-invariant"]["pareto"]),
@@ -225,4 +252,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

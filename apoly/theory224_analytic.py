@@ -123,11 +123,11 @@ def build(write=False):
         "varying_parameter_test": {
             **data["varying"],
             "interpretation": (
-                "Choosing a separately positive parameter in each degree preserves finite "
-                "positivity. A Moore-Penrose-style algebra corner remains idempotent and "
-                "ordinary-trace preserving, but once U#U is nonscalar it fails to preserve "
-                "the pre-existing source dagger. Thus moving the positivity wall is not a "
-                "compatible repair of the fixed-parameter tower."),
+                "For the tested parameter sequence (2,3,4,5,6), the separately positive "
+                "finite fibres and Moore-Penrose-style normalized slot-zero corners remain "
+                "idempotent and ordinary-trace preserving, but the displayed degree 2->3 and "
+                "3->4 transitions fail to preserve the pre-existing source Gram dagger. This "
+                "does not exclude other varying forms, weights, connections, or normalizations."),
         },
         "analytic_ladder": [
             {"stage": "bounded positive Gram spaces and norm-one generators", "status": "constructed-exact"},

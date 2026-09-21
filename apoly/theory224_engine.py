@@ -93,15 +93,15 @@ def snapshot(versions):
             for node, (kind, _version) in NODES.items() if kind in {"chart", "portfolio"}}
 
 
-def incremental_events():
+def incremental_events(source_digests):
     versions = {node: version for node, (_kind, version) in NODES.items()}
     outputs = snapshot(versions); initial = dict(outputs); rows = []
-    events = (
-        ("T224-I1", ["input:relative-boundary"], "relative-ranks-and-saturation-v2"),
-        ("T224-I2", ["input:planar-corner"], "relations-seams-positive-corners-v2"),
-        ("T224-I3", ["input:coxeter-factor"], "finite-non-A-and-obstruction-v2"),
-        ("T224-I4", ["input:halo-registry"], "four-client-temporal-v2"),
-    )
+    events = tuple((identifier, [node], source_digests[node]) for identifier, node in (
+        ("T224-I1", "input:relative-boundary"),
+        ("T224-I2", "input:planar-corner"),
+        ("T224-I3", "input:coxeter-factor"),
+        ("T224-I4", "input:halo-registry"),
+    ))
     for identifier, changed, new_version in events:
         before = dict(outputs)
         for node in changed:
@@ -110,15 +110,16 @@ def incremental_events():
         affected = sorted(node for node in closure
                           if NODES[node][0] in {"chart", "portfolio"})
         fresh = snapshot(versions)
+        actually_changed = sorted(node for node in fresh if fresh[node] != before[node])
         for node in affected:
             outputs[node] = fresh[node]
-        actually_changed = sorted(node for node in outputs if outputs[node] != before[node])
         untouched = sorted(set(outputs) - set(affected))
         rows.append({"id": identifier, "changed": changed, "new_version": new_version,
                      "dependency_closure": closure, "affected_outputs": affected,
                      "actually_changed_outputs": actually_changed,
-                     "unchanged_digest_receipt": all(outputs[node] == before[node]
+                     "unchanged_digest_receipt": all(fresh[node] == before[node]
                                                      for node in untouched),
+                     "receipt_kind": "fresh full recomputation against the declared dependency graph",
                      "untouched_outputs": untouched})
     return initial, outputs, rows
 
@@ -139,10 +140,14 @@ def dependent_cases():
             (B, app("BoundaryState", const("Q"), const("3"), const("rank6"))),
             (B, app("BoundaryState", const("Q"), const("4"), const("rank45"))),
         ]},
-        {"id": "coxeter-type-erasure-hostile", "expected": False, "constraints": [
+        {"id": "coxeter-retained-type-mismatch", "expected": False, "constraints": [
             (B, app("ParabolicFactor", const("A3"), const("rank1"))),
             (B, app("ParabolicFactor", const("B3"), const("rank1"))),
         ]},
+        {"id": "coxeter-type-erasure-lossy-collision", "expected": True, "constraints": [
+            (B, app("ParabolicFactor", const("rank1"))),
+            (B, app("ParabolicFactor", const("rank1"))),
+        ], "guard_verdict": "unification succeeds only because the Coxeter type was lost; reject upstream"},
     ]
     for row in cases:
         row["result"] = unify_constraints(row["constraints"])
@@ -166,6 +171,7 @@ def operational_diagrams(boundary, planar, coxeter):
          "objects": ["rooted-history", "rotated-history", "unrooted-seam", "receiver"],
          "parallel_boundary_paths": True, "residual_family": "planar-seam",
          "executable_measure": seam["rotation-cup-failures"] + seam["rotation-cap-failures"],
+         "ill_typed_composites": seam["rotation-cap-ill-typed"],
          "exact_commutes": False,
          "interpretation": "root-cut covariance requires explicit seam residual"},
         {"id": "T224-D-Coxeter-factor", "shape": "commuting-factorization-square",
@@ -194,13 +200,14 @@ def normalized_residuals(boundary, planar, coxeter, b11):
          "payload": transition_terms},
         {"family": "planar-seam", "normal": "addressed-failure-counter",
          "payload": [["cap", seam["rotation-cap-failures"]],
-                     ["cup", seam["rotation-cup-failures"]]]},
+                     ["cup", seam["rotation-cup-failures"]],
+                     ["ill-typed-cap", seam["rotation-cap-ill-typed"]]]},
         {"family": "factorization", "normal": "typed-loss-counter",
          "payload": [["A3-rank-only", coxeter["hostile_rank_only_verdict"]["A3_failures"]],
                      ["B3-rank-only", coxeter["hostile_rank_only_verdict"]["B3_failures"]]]},
         {"family": "native-realization", "normal": "typed-obligation-set",
-         "payload": sorted({obligation for routes in b11["clients"].values()
-                            for route in routes for obligation in route["hard_residuals"]})},
+         "payload": sorted({row["id"] for client in b11["clients"].values()
+                            for row in client["hard_obligation_state"]})},
     ]
     # A heterogeneous product is the only legal common envelope: components
     # remain independently typed and are never numerically combined.
@@ -266,6 +273,7 @@ def build(write=False):
     boundary = load("theory224-boundary.json")
     planar = load("theory224-planar.json")
     coxeter = load("theory224-coxeter.json")
+    halo_registry = load("theory224-halo-registry.json")
     backtest = load("theory224-halo-backtest.json")
     b11 = load("theory224-halo-backtest-B11.json")
     parent_interfaces = load("theory223-interfaces.json")
@@ -273,7 +281,12 @@ def build(write=False):
     parent_residual = load("theory223-residual.json")
     parent_incremental = load("theory223-incremental.json")
     parent_meta = load("theory223-meta.json")
-    initial, final, events = incremental_events()
+    initial, final, events = incremental_events({
+        "input:relative-boundary": boundary["digest"],
+        "input:planar-corner": planar["digest"],
+        "input:coxeter-factor": coxeter["digest"],
+        "input:halo-registry": halo_registry["digest"],
+    })
     cases = dependent_cases()
     diagrams = operational_diagrams(boundary, planar, coxeter)
     residuals = normalized_residuals(boundary, planar, coxeter, b11)

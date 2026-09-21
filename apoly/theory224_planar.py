@@ -120,8 +120,18 @@ def named_planar_relations():
                 if n:
                     left = apply_word(source, (("D", 2 * n - 2), ("R", 1)))
                     right = apply_word(source, (("R", 1), ("D", 0)))
-                    seam["rotation-cap-tests"] += 1
-                    if left != right:
+                    # At n=1 the cap lands in degree zero, where the chosen
+                    # rotation generator is deliberately not defined.  Those
+                    # two shaded composites are ill typed, not failed planar
+                    # equations.  Keep them visible without contaminating the
+                    # count of comparisons whose two sides exist.
+                    if left is None or right is None:
+                        seam["rotation-cap-ill-typed"] += 1
+                        seam_first.setdefault("rotation-cap-ill-typed", {
+                            "source": source, "left_value": left, "right_value": right})
+                    else:
+                        seam["rotation-cap-tests"] += 1
+                    if left is not None and right is not None and left != right:
                         seam["rotation-cap-failures"] += 1
                         seam_first.setdefault("rotation-cap", {
                             "source": source, "left_value": left, "right_value": right})
@@ -183,7 +193,7 @@ def named_planar_relations():
         "failures": {key: value for key, value in sorted(failures.items()) if value},
         "loop_relation": "D_i U_i = delta identity; the stored loop exponent is one",
         "seam_obstruction": {**dict(sorted(seam.items())), "first_witnesses": seam_first,
-            "meaning": "linear-slot rotation covariance fails exactly at the root cut; a cyclicly addressed cup/cap or transported cut is required"},
+            "meaning": "within the exhaustively enumerated degree-at-most-four rooted carrier, defined linear-slot rotation covariance failures occur at the root cut; a cyclicly addressed cup/cap or transported cut is required"},
     }
 
 

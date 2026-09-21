@@ -489,6 +489,12 @@ def build(write=False):
     groups.extend(group_i2(m) for m in (3, 4, 5, 6, 8))
     clients = [analyze_group(group) for group in groups]
     indexed = {row["label"]: row for row in clients}
+    threshold_certificates = {
+        "B3": {"exact_root": "4+sqrt(6)", "defining_factor": "x^2 - 8*x + 10",
+               "isolating_interval": [6, 7]},
+        "I2": {"formula": "m-1",
+               "defining_factorization": "x*(x-1)*(x-(m-1))"},
+    }
 
     def compact_profile(row):
         return sorted((profile["element_rank"], profile["complement_parabolic_type"],
@@ -515,6 +521,7 @@ def build(write=False):
             "join_policy": "join is used only after exhaustive unique-minimum verification inside NC(W,c)",
         },
         "clients": clients,
+        "threshold_certificates": threshold_certificates,
         "type_A_recovery": {
             "A2_bottom": indexed["A2"]["factor_profiles"][0]["polynomial"],
             "A3_bottom": indexed["A3"]["factor_profiles"][0]["polynomial"],
@@ -558,9 +565,16 @@ def build(write=False):
                                              and result["type_A_recovery"]["B2_equals_I2_4_profile"]),
         "rank_only_hostile_fails_A3_B3": (indexed["A3"]["rank_only_hostile_failure_count"] > 0
                                            and indexed["B3"]["rank_only_hostile_failure_count"] > 0),
-        "B3_principal_threshold_is_4_plus_sqrt6": abs(indexed["B3"]["principal_threshold"] - (4 + math.sqrt(6))) < 1e-12,
-        "I2_thresholds_are_m_minus_1": all(abs(indexed[f"I2({m})"]["principal_threshold"] - (m - 1)) < 1e-12
-                                           for m in (3, 4, 5, 6, 8)),
+        "B3_exact_threshold_factor_certificate": any(
+            "(x^2 - 8*x + 10)" in row["factorization"]
+            for row in indexed["B3"]["factor_profiles"])
+            and threshold_certificates["B3"]["exact_root"] == "4+sqrt(6)",
+        "B3_numerical_root_matches_exact_certificate": abs(
+            indexed["B3"]["principal_threshold"] - (4 + math.sqrt(6))) < 1e-12,
+        "I2_exact_threshold_factorizations": all(any(
+            f"(x - {m - 1})" in row["factorization"]
+            for row in indexed[f"I2({m})"]["factor_profiles"])
+            for m in (3, 4, 5, 6, 8)),
         "no_all_W_claim": "not an all-finite-Coxeter theorem" in result["scope_guard"],
         "no_automatic_promotions": result["automatic_promotions"] == 0,
     }

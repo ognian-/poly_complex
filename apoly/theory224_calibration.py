@@ -35,9 +35,10 @@ def build(write=False):
              all(row["three_parameter_span_dimension"] > row["common_core_dimension"]
                  for row in boundary["parameter_family"])},
         {"id": "T224-H05", "mutation": "treat root-cut covariance as ordinary planar equality",
-         "observed": "32 cup and 128 cap seam failures", "passed":
+         "observed": "32 cup and 126 defined cap seam failures; two n=1 cap composites are ill typed", "passed":
              planar["native_planar_relations"]["seam_obstruction"]["rotation-cup-failures"] == 32
-             and planar["native_planar_relations"]["seam_obstruction"]["rotation-cap-failures"] == 128},
+             and planar["native_planar_relations"]["seam_obstruction"]["rotation-cap-failures"] == 126
+             and planar["native_planar_relations"]["seam_obstruction"]["rotation-cap-ill-typed"] == 2},
         {"id": "T224-H06", "mutation": "call bounded action-kernel completion a planar presentation",
          "observed": "degree/length/receiver scope guard", "passed":
              "not a universal" in planar["critical_pair_completion"]["scope_guard"]},
@@ -47,8 +48,8 @@ def build(write=False):
         {"id": "T224-H08", "mutation": "extrapolate x=4 positivity to all degrees",
          "observed": "q5(4)=-30 and isolated weight -120", "passed":
              coxeter["fixed_type_A_even_NC"]["smallest_fixed_parameter_failures"][0]["q_m"] == -30},
-        {"id": "T224-H09", "mutation": "repair positivity with a degree-varying parameter",
-         "observed": "old dagger fails from degree two", "passed":
+        {"id": "T224-H09", "mutation": "claim the tested varying-parameter corners preserve the old dagger",
+         "observed": "for x=(2,3,4,5,6), normalized slot-zero corners fail in the displayed degree 2->3 and 3->4 transitions", "passed":
              any(not row["old_dagger_preserved"]
                  for row in analytic["varying_parameter_test"]["transitions"])},
         {"id": "T224-H10", "mutation": "reconstruct Coxeter factors from rank alone",
@@ -65,9 +66,10 @@ def build(write=False):
          "observed": "lazy regression and unchanged Engine-v2 digest", "passed":
              not etp["lazy_import_policy"]["global_rule_imported"]
              and etp["default_engine_v2"]["byte_semantic_parity"]},
-        {"id": "T224-H14", "mutation": "treat halo route change as theorem discharge",
-         "observed": "all fifteen hard obligations survive B11", "passed":
-             all("obligation-discharged" not in row["classes"]
+        {"id": "T224-H14", "mutation": "treat interface availability as theorem discharge",
+         "observed": "all fifteen hard-state digests survive snapshot-derived B11", "passed":
+             all(row["hard_state_before"] == row["hard_state_after"]
+                 and not row["discharged_obligations"]
                  for row in backtest["route_deltas"]["B11"].values())},
     ]
     hostile_fronts = {
@@ -81,7 +83,7 @@ def build(write=False):
         row["front"] = hostile_fronts[row["id"]]
     metrics = {
         "masked_exact_routes": sum(row["recovered"] for row in search["masked_recovery"]),
-        "temporal_client_deltas": sum(backtest["oracle_delta_recovery"].values()),
+        "temporal_client_deltas": sum(backtest["benchmark_route_signals"].values()),
         "hostile_rejections": sum(row["passed"] for row in hostiles),
         "hard_obligations_discharged": 0,
         "automatic_promotions": 0,
@@ -95,7 +97,7 @@ def build(write=False):
         "masked_recovery": search["masked_recovery"],
         "temporal_four_arm": {
             "utility_grade": backtest["utility_grade"],
-            "oracle_delta_recovery": backtest["oracle_delta_recovery"],
+            "benchmark_route_signals": backtest["benchmark_route_signals"],
             "attribution": (
                 "B10 exposes input-mathematics effects, B01 machinery effects, and B11 their "
                 "interaction; route deltas do not discharge client obligations."),
@@ -109,8 +111,9 @@ def build(write=False):
     })
     checks = {
         "three_masked_routes": metrics["masked_exact_routes"] == 3,
-        "four_temporal_client_deltas": metrics["temporal_client_deltas"] == 4,
-        "grade_A_temporal_utility": result["temporal_four_arm"]["utility_grade"] == "A",
+        "honest_temporal_no_signal_recorded": metrics["temporal_client_deltas"] == 0,
+        "snapshot_temporal_utility_graded": result["temporal_four_arm"]["utility_grade"]
+            == "C-valid-no-benchmark-signal",
         "fourteen_hostiles": len(hostiles) == 14 and all(row["passed"] for row in hostiles),
         "hostiles_cover_seven_fronts": len({row["front"] for row in hostiles}) == 7
             and all(row["observed"] for row in hostiles),

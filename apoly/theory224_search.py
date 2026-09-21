@@ -119,7 +119,8 @@ def masked(name, removed, seeds, target):
 
 def build(write=False):
     parents = {name: load(f"theory224-{name}.json") for name in
-               ("boundary", "planar", "coxeter", "analytic", "halo-backtest", "etp-regression")}
+               ("boundary", "planar", "coxeter", "analytic", "halo-backtest",
+                "etp-regression", "literature")}
     pilots = []
     for name, seeds, target in PILOTS:
         rows = synthesize(target, frozenset(seeds), RULES224, depth=9, latent_budget=3)
@@ -147,6 +148,11 @@ def build(write=False):
         "pilots": pilots,
         "masked_recovery": masks,
         "multi_client_capability_gate": multi_client,
+        "literature_method_probes": [{
+            "id": card["id"], "status": card["intake_status"],
+            "consumed_by_search": card["consumed_by_search"],
+            "candidate_application": card["proposal"],
+        } for card in parents["literature"]["cards"]],
         "new_capabilities": [
             "relative and quotient/cone output shapes",
             "negative saturation verdicts as first-class search outputs",
@@ -183,6 +189,8 @@ def build(write=False):
         "multi_client_gate_has_four_capabilities": len(multi_client) == 4
             and all(len(clients) >= 2 for clients in multi_client.values()),
         "ETP_stays_lazy": "no blanket" in result["ETP_policy"],
+        "literature_is_explicitly_unconsumed": all(
+            not row["consumed_by_search"] for row in result["literature_method_probes"]),
         "no_automatic_promotions": result["automatic_promotions"] == 0,
     }
     panel = finalize_panel({"schema": "Theory224-search-v3-panel-v1",

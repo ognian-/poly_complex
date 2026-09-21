@@ -1,250 +1,312 @@
 #!/usr/bin/env python3
-"""Leakage-resistant four-arm Theory222 -> Theory223 benchmark-halo backtest."""
+"""Snapshot-derived Theory222 -> Theory223 four-arm halo backtest.
+
+Every fact and rule is read from an immutable git tree.  The four arms vary
+reviewed interface facts and generic construction machinery independently.
+Client-named rules are excluded before search, and interface availability is
+never treated as an obligation discharge.
+"""
 from __future__ import annotations
 
 import argparse
-import itertools
+import ast
+import hashlib
 import json
+import subprocess
+from collections import defaultdict
 
-from theory224_common import ROOT, canonical, digest, finalize_panel, load, seal, write_json
+from theory224_common import ROOT, digest, finalize_panel, load, seal, write_json
 
 
-AUTHORITY = {"proposal": 0, "shape-only": 1, "source-scoped": 2,
-             "finite-exact": 3, "conditional": 4, "all-n-exact": 5}
-QUANTIFIER = {"point": 0, "bounded": 1, "finite-family": 2, "all-n": 3}
 PINS = {
-    "theory222_commit": "a0b6bacd5",
-    "theory222_atlas": "f2bd7af7a7af8b274204a4a276a44a15bf728539b6d3582f17f1c06d856c49ad",
-    "theory222_grammar": "656cc00a21f9e8f698053f66042b91520cf5363dd7a07e9e8e860825723d3b61",
-    "theory223_commit": "f70f5005f",
-    "theory223_atlas": "039947e2c430d2e7e778744470a8a73532d6a9fd645859e51693ecc49336e284",
-    "theory223_grammar": "2bed813e7bee3b3cd469d54f58f17bcd845f65febb0cc5012c4105a3a38585a7",
+    "theory222": {
+        "commit": "a0b6bacd5", "interfaces": "theory222-interfaces.json",
+        "rules": "apoly/theory222_hypergraph.py",
+        "atlas_manifest": "atlas-deltas/theory222/atlas/manifest.json",
+        "grammar_manifest": "atlas-deltas/theory222/grammar-manifest.json",
+        "atlas_digest": "f2bd7af7a7af8b274204a4a276a44a15bf728539b6d3582f17f1c06d856c49ad",
+        "grammar_digest": "656cc00a21f9e8f698053f66042b91520cf5363dd7a07e9e8e860825723d3b61",
+    },
+    "theory223": {
+        "commit": "f70f5005f", "interfaces": "theory223-interfaces.json",
+        "rules": "apoly/theory223_search.py",
+        "atlas_manifest": "atlas-deltas/theory223/atlas/manifest.json",
+        "grammar_manifest": "atlas-deltas/theory223/grammar-manifest.json",
+        "atlas_digest": "039947e2c430d2e7e778744470a8a73532d6a9fd645859e51693ecc49336e284",
+        "grammar_digest": "2bed813e7bee3b3cd469d54f58f17bcd845f65febb0cc5012c4105a3a38585a7",
+    },
 }
 
-
-BASE_FACTS = (
-    ("f-class", "SelectedHodgeClass", "source-scoped", "point"),
-    ("f-wall", "PositivityPacket", "finite-exact", "bounded"),
-    ("f-response", "DiagonalResponse", "finite-exact", "bounded"),
-    ("f-diagram", "DiagramPacket", "shape-only", "bounded"),
-    ("f-building", "BuildingIncidence", "finite-exact", "finite-family"),
-    ("f-trace", "TraceRank", "finite-exact", "finite-family"),
-    ("f-solid", "SolidCarrier", "source-scoped", "finite-family"),
-    ("f-free", "FiniteFreeCarrier", "finite-exact", "finite-family"),
-)
-DELTA_FACTS = (
-    ("d-multiplicity", "PositivityPacket", "all-n-exact", "all-n"),
-    ("d-operational", "DiagramPacket", "finite-exact", "finite-family"),
-    ("d-boundary", "BoundaryRankProfile", "finite-exact", "finite-family"),
-    ("d-history", "ShadedHistory2Complex", "finite-exact", "bounded"),
-    ("d-dagger", "FiniteDaggerFragment", "finite-exact", "bounded"),
-    ("d-spectrum", "IncidenceSpectrum", "finite-exact", "bounded"),
-    ("d-normalizer", "ResidualNormalizer", "finite-exact", "finite-family"),
-)
-
-
-def rule(identifier, inputs, output, clients, shape, authority, residuals):
-    return {"id": identifier, "inputs": inputs, "output": output, "clients": clients,
-            "shape": shape, "authority": authority, "soft_residuals": residuals}
-
-
-BASE_RULES = (
-    rule("AttachClassObserver", ("SelectedHodgeClass", "PositivityPacket"), "HodgeWitness",
-         ("classical-hodge",), "span", "source-scoped", ("finite-quantifier-only", "cycle-not-constructed")),
-    rule("ShapeResponseDiagram", ("DiagonalResponse", "DiagramPacket"), "KahlerWitness",
-         ("categorical-kahler",), "higher-diagram", "shape-only", ("shape-only", "off-diagonal-missing")),
-    rule("PairIncidenceRank", ("BuildingIncidence", "TraceRank"), "LieWitness",
-         ("discrete-lie",), "span", "finite-exact", ("solid-input-missing", "globalization-missing")),
-    rule("PairFiniteFreeSolid", ("FiniteFreeCarrier", "SolidCarrier"), "CondensedWitness",
-         ("condensed-perfectoid",), "span", "source-scoped", ("trace-compatibility-missing", "limit-exchange-missing")),
-)
-ENGINE_RULES = (
-    rule("ComposeTypedThreeSourceSpan", ("BuildingIncidence", "TraceRank", "SolidCarrier"), "LieWitness",
-         ("discrete-lie",), "three-source-span", "conditional", ("globalization-missing",)),
-    rule("ComposeTypedThreeSourceSpan", ("FiniteFreeCarrier", "SolidCarrier", "TraceRank"), "CondensedWitness",
-         ("condensed-perfectoid",), "three-source-span", "conditional", ("limit-exchange-missing",)),
-    rule("IndexOperationalDiagram", ("DiagonalResponse", "DiagramPacket", "BoundaryRankProfile"), "KahlerWitness",
-         ("categorical-kahler",), "relative-higher-diagram", "conditional", ("off-diagonal-missing", "native-receiver-missing")),
-    rule("NormalizeTypedResidual", ("SelectedHodgeClass", "PositivityPacket", "ResidualNormalizer"), "HodgeWitness",
-         ("classical-hodge",), "residual-corrected-span", "all-n-exact", ("cycle-not-constructed",)),
-)
-
-
-TARGETS = {
-    "classical-hodge": "HodgeWitness",
-    "categorical-kahler": "KahlerWitness",
-    "discrete-lie": "LieWitness",
-    "condensed-perfectoid": "CondensedWitness",
+CLIENT_FILES = {
+    "classical-hodge": "benchmark-clients/classical-hodge-v2.json",
+    "categorical-kahler": "benchmark-clients/categorical-kahler-v2.json",
+    "discrete-lie": "benchmark-clients/discrete-lie-v2.json",
+    "condensed-perfectoid": "benchmark-clients/condensed-perfectoid-v2.json",
 }
+FORBIDDEN_RULE_STEMS = ("hodge", "kahler", "condensed", "discretelie")
 
 
-def fact_rows(rows, rename=False):
-    answer = []
-    for index, (identifier, sort, authority, quantifier) in enumerate(rows):
-        answer.append({"id": f"r{index}" if rename else identifier, "sort": sort,
-                       "authority": authority, "quantifier": quantifier})
-    return answer
+def git_blob(commit: str, path: str) -> bytes:
+    return subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT)
 
 
-def candidates(client_id, facts, rules):
-    by_sort = {}
-    for row in facts: by_sort.setdefault(row["sort"], []).append(row)
+def git_json(commit: str, path: str):
+    return json.loads(git_blob(commit, path))
+
+
+def full_commit(short: str) -> str:
+    return subprocess.check_output(
+        ["git", "rev-parse", f"{short}^{{commit}}"], cwd=ROOT, text=True
+    ).strip()
+
+
+def literal(node, default=None):
+    try:
+        return ast.literal_eval(node)
+    except (ValueError, TypeError):
+        return default
+
+
+def rules_from_source(commit: str, path: str, era: str):
+    """Extract Rule declarations from pinned source without importing it."""
+    tree = ast.parse(git_blob(commit, path), filename=f"{commit}:{path}")
+    calls = None
+    for node in tree.body:
+        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            if any(isinstance(target, ast.Name) and target.id == "RULES" for target in targets):
+                calls = node.value.elts
+                break
+    if calls is None:
+        raise AssertionError(f"RULES not found in {commit}:{path}")
     rows = []
-    hard = [item["id"] for item in load(f"benchmark-clients/{client_id}-v1.json")["hard_obligations"]]
-    for instance, construction in enumerate(rules):
-        if client_id not in construction["clients"] or construction["output"] != TARGETS[client_id]:
-            continue
-        choices = [by_sort.get(sort, ()) for sort in construction["inputs"]]
-        if any(not choice for choice in choices): continue
-        for selected in itertools.product(*choices):
-            authority_rank = min([AUTHORITY.get(row["authority"], 0) for row in selected]
-                                 + [AUTHORITY[construction["authority"]]])
-            quantifier_rank = min(QUANTIFIER[row["quantifier"]] for row in selected)
-            rows.append({"rule": construction["id"], "rule_instance": instance,
-                "expression": f"{construction['id']}({','.join(row['sort'] for row in selected)})",
-                "input_ids": [row["id"] for row in selected], "input_sorts": [row["sort"] for row in selected],
-                "output": construction["output"], "shape": construction["shape"],
-                "authority_rank": authority_rank,
-                "authority": max((name for name, value in AUTHORITY.items() if value == authority_rank),
-                                 key=lambda name: AUTHORITY[name]),
-                "quantifier_rank": quantifier_rank,
-                "quantifier": max((name for name, value in QUANTIFIER.items() if value == quantifier_rank),
-                                  key=lambda name: QUANTIFIER[name]),
-                "hard_residuals": hard,
-                "soft_residuals": list(construction["soft_residuals"]),
-                "native_debt": len(hard) + len(construction["soft_residuals"]),
+    for index, call in enumerate(calls):
+        positional = [literal(arg) for arg in call.args]
+        keywords = {item.arg: literal(item.value) for item in call.keywords}
+        name, inputs, output, shape, residual = positional[:5]
+        guards = positional[5] if len(positional) > 5 else ()
+        authority = (keywords.get("authority") or keywords.get("status")
+                     or (positional[6] if len(positional) > 6 else "proposal"))
+        cost = keywords.get("cost", positional[7] if len(positional) > 7 else 1)
+        native_debt = keywords.get("native_debt", positional[8] if len(positional) > 8 else 0)
+        level = keywords.get("level", positional[9] if len(positional) > 9 else "expression")
+        lexical = f"{name} {output}".lower()
+        rows.append({
+            "id": f"{era}-R{index:02d}", "name": name, "inputs": list(inputs),
+            "output": output, "shape": shape, "residual": residual,
+            "guards": list(guards), "authority": authority, "cost": cost,
+            "native_debt": native_debt, "level": level,
+            "source": f"{commit}:{path}",
+            "excluded_benchmark_shortcut": any(stem in lexical for stem in FORBIDDEN_RULE_STEMS),
+        })
+    return rows
+
+
+def interface_facts(commit: str, path: str, era: str):
+    packet = git_json(commit, path)
+    contracts = packet.get("reviewed_contracts", packet.get("new_reviewed_live_contracts", {}))
+    by_sort = defaultdict(list)
+    for identifier, row in sorted(contracts.items()):
+        for port in row.get("ports", ()):
+            by_sort[port].append({
+                "contract": identifier,
+                "authority": row.get("contract", {}).get("authority", "reviewed"),
+                "provenance": row.get("provenance", []), "snapshot": era,
             })
-    rows.sort(key=lambda row: (len(row["hard_residuals"]), len(row["soft_residuals"]),
-                               -row["quantifier_rank"], -row["authority_rank"], row["expression"], row["input_ids"]))
-    # Preserve a small diverse portfolio: the best route for each rule/shape pair.
-    seen, portfolio = set(), []
-    for row in rows:
-        key = (row["rule"], row["shape"])
-        if key not in seen: seen.add(key); portfolio.append(row)
-    return portfolio[:5]
+    return dict(by_sort)
 
 
-def arm(identifier, include_facts, include_engine, rename=False, extra_fact=False,
-        omit_rule_instance=None):
-    raw_facts = list(BASE_FACTS) + (list(DELTA_FACTS) if include_facts else [])
-    if extra_fact: raw_facts.append(("unrelated", "OrthogonalSurprise", "proposal", "point"))
-    facts = fact_rows(raw_facts, rename)
-    rules = list(BASE_RULES) + (list(ENGINE_RULES) if include_engine else [])
-    if omit_rule_instance is not None:
-        rules = [row for index, row in enumerate(rules) if index != omit_rule_instance]
-    clients = {client: candidates(client, facts, rules) for client in TARGETS}
-    return seal({"schema": "BenchmarkTemporalBacktestArm-v1", "arm": identifier,
-        "facts_mode": "certified-delta" if include_facts else "Theory222-only",
-        "machinery_mode": "generic-Engine-v2" if include_engine else "Theory222-only",
-        "visible_fact_sorts": sorted({row["sort"] for row in facts}),
-        "visible_rule_ids": sorted({row["id"] for row in rules}),
-        "clients": clients,
-        "full_benchmark_targets_reached": [], "automatic_promotions": 0})
+def close(facts, rules):
+    available = set(facts)
+    derivations = {sort: {"kind": "reviewed-interface", "evidence": rows}
+                   for sort, rows in facts.items()}
+    changed = True
+    while changed:
+        changed = False
+        for rule in rules:
+            if rule["excluded_benchmark_shortcut"] or rule["output"] in available:
+                continue
+            if all(item in available for item in rule["inputs"]):
+                available.add(rule["output"])
+                derivations[rule["output"]] = {
+                    "kind": "derived", "rule": rule["name"], "rule_id": rule["id"],
+                    "inputs": rule["inputs"], "shape": rule["shape"],
+                    "residual": rule["residual"], "guards": rule["guards"],
+                    "authority": rule["authority"],
+                }
+                changed = True
+    return available, derivations
 
 
-def route_deltas(before, after):
-    deltas = {}
-    for client in TARGETS:
-        old, new = before["clients"][client], after["clients"][client]
-        old_rules = {row["rule"]: row for row in old}; new_rules = {row["rule"]: row for row in new}
-        classes = set()
-        if set(new_rules) - set(old_rules): classes.add("new-route")
-        for name in set(old_rules) & set(new_rules):
-            a, b = old_rules[name], new_rules[name]
-            if b["quantifier_rank"] > a["quantifier_rank"]: classes.add("quantifier-strengthened")
-            if b["authority_rank"] > a["authority_rank"]: classes.add("authority-strengthened")
-            if set(b["soft_residuals"]) < set(a["soft_residuals"]): classes.add("residual-reduced")
-            elif set(b["soft_residuals"]) != set(a["soft_residuals"]): classes.add("residual-sharpened-or-split")
-        old_hard = {item for row in old for item in row["hard_residuals"]}
-        new_hard = {item for row in new for item in row["hard_residuals"]}
-        if old_hard - new_hard: classes.add("obligation-discharged")
-        if not classes: classes.add("unchanged")
-        deltas[client] = {"classes": sorted(classes),
-            "old_route_count": len(old), "new_route_count": len(new),
-            "hard_obligations_before": sorted(old_hard), "hard_obligations_after": sorted(new_hard)}
-    return deltas
+def obligation_state(spec):
+    return [{
+        "id": row["id"], "expected_type": row["expected_type"], "status": "open",
+        "normalized_residual": {
+            "family": "NativeRealizationDebt", "required_output": row["expected_type"],
+            "discharge_test": row["discharge_test"],
+        },
+        "discharge_certificate": None,
+    } for row in spec["hard_obligations"]]
 
 
-def semantic_summary(packet):
-    return {client: [{key: row[key] for key in ("rule", "input_sorts", "output", "shape",
-                                                "authority_rank", "quantifier_rank",
-                                                "hard_residuals", "soft_residuals")}
-                     for row in routes]
-            for client, routes in packet["clients"].items()}
+def arm(identifier, facts, rules, fact_era, machinery_era, specs):
+    available, derivations = close(facts, rules)
+    clients = {}
+    for client_id, spec in specs.items():
+        initial = set(spec["initial_interfaces"])
+        expected = {row["expected_type"] for row in spec["hard_obligations"]}
+        hard = obligation_state(spec)
+        covered = sorted(initial & available)
+        clients[client_id] = {
+            "required_interfaces": sorted(initial), "covered_interfaces": covered,
+            "missing_interfaces": sorted(initial - available),
+            "available_obligation_types": sorted(expected & available),
+            "availability_is_not_discharge": True,
+            "target_available": spec["target_interface"] in available,
+            "routes": {sort: derivations[sort] for sort in covered},
+            "hard_obligation_state": hard, "hard_state_digest": digest(hard),
+            "discharged_obligations": [],
+        }
+    return seal({
+        "schema": "BenchmarkTemporalSnapshotArm-v2", "arm": identifier,
+        "fact_snapshot": fact_era, "machinery_snapshot": machinery_era,
+        "fact_sort_count": len(facts), "available_sort_count": len(available),
+        "derived_sort_count": len(available - set(facts)), "available_sorts": sorted(available),
+        "active_rule_ids": [row["id"] for row in rules if not row["excluded_benchmark_shortcut"]],
+        "excluded_rule_ids": [row["id"] for row in rules if row["excluded_benchmark_shortcut"]],
+        "clients": clients, "automatic_promotions": 0,
+    })
+
+
+def route_delta(before, after):
+    result = {}
+    for client, old in before["clients"].items():
+        new = after["clients"][client]
+        classes = []
+        if set(new["covered_interfaces"]) - set(old["covered_interfaces"]):
+            classes.append("new-exact-interface-coverage")
+        if set(new["available_obligation_types"]) - set(old["available_obligation_types"]):
+            classes.append("new-obligation-type-adjacency-only")
+        if new["target_available"] and not old["target_available"]:
+            classes.append("target-sort-adjacency-only")
+        if new["hard_state_digest"] != old["hard_state_digest"]:
+            classes.append("hard-state-changed")
+        if not classes:
+            classes.append("unchanged")
+        result[client] = {
+            "classes": classes,
+            "new_interfaces": sorted(set(new["covered_interfaces"]) - set(old["covered_interfaces"])),
+            "new_obligation_type_adjacency": sorted(
+                set(new["available_obligation_types"]) - set(old["available_obligation_types"])),
+            "hard_state_before": old["hard_state_digest"],
+            "hard_state_after": new["hard_state_digest"],
+            "discharged_obligations": new["discharged_obligations"],
+        }
+    return result
 
 
 def build(write=False):
-    registry = load("theory224-halo-registry.json")
+    specs = {name: load(path) for name, path in CLIENT_FILES.items()}
+    snapshots = {}
+    for era, pin in PINS.items():
+        snapshots[era] = {
+            "commit": full_commit(pin["commit"]),
+            "interface_blob_sha256": hashlib.sha256(git_blob(pin["commit"], pin["interfaces"])).hexdigest(),
+            "rule_blob_sha256": hashlib.sha256(git_blob(pin["commit"], pin["rules"])).hexdigest(),
+            "atlas_manifest_blob_sha256": hashlib.sha256(git_blob(pin["commit"], pin["atlas_manifest"])).hexdigest(),
+            "grammar_manifest_blob_sha256": hashlib.sha256(git_blob(pin["commit"], pin["grammar_manifest"])).hexdigest(),
+            "atlas_digest": git_json(pin["commit"], pin["atlas_manifest"])["target_semantic_digest"],
+            "grammar_digest": git_json(pin["commit"], pin["grammar_manifest"])["target_digest"],
+        }
+    base_facts = interface_facts(PINS["theory222"]["commit"], PINS["theory222"]["interfaces"], "Theory222")
+    delta_facts = interface_facts(PINS["theory223"]["commit"], PINS["theory223"]["interfaces"], "Theory223")
+    combined_facts = {key: list(value) for key, value in base_facts.items()}
+    for key, value in delta_facts.items():
+        combined_facts.setdefault(key, []).extend(value)
+    base_rules = rules_from_source(PINS["theory222"]["commit"], PINS["theory222"]["rules"], "T222")
+    delta_rules = rules_from_source(PINS["theory223"]["commit"], PINS["theory223"]["rules"], "T223")
     arms = {
-        "B00": arm("B00", False, False),
-        "B10": arm("B10", True, False),
-        "B01": arm("B01", False, True),
-        "B11": arm("B11", True, True),
+        "B00": arm("B00", base_facts, base_rules, "Theory222", "Theory222", specs),
+        "B10": arm("B10", combined_facts, base_rules, "Theory222+223", "Theory222", specs),
+        "B01": arm("B01", base_facts, base_rules + delta_rules, "Theory222", "Theory222+223", specs),
+        "B11": arm("B11", combined_facts, base_rules + delta_rules, "Theory222+223", "Theory222+223", specs),
     }
-    deltas = {name: route_deltas(arms["B00"], arms[name]) for name in ("B10", "B01", "B11")}
-    expected = {
-        "classical-hodge": {"quantifier-strengthened", "new-route"},
-        "categorical-kahler": {"new-route", "authority-strengthened"},
-        "discrete-lie": {"new-route", "residual-reduced"},
-        "condensed-perfectoid": {"new-route", "residual-reduced"},
+    deltas = {name: route_delta(arms["B00"], arms[name]) for name in ("B10", "B01", "B11")}
+    benchmark_signals = {client: row["classes"] != ["unchanged"]
+                         for client, row in deltas["B11"].items()}
+    global_delta = {
+        name: {
+            "new_available_sorts": sorted(set(arms[name]["available_sorts"])
+                                          - set(arms["B00"]["available_sorts"])),
+            "new_available_sort_count": len(set(arms[name]["available_sorts"])
+                                            - set(arms["B00"]["available_sorts"])),
+        } for name in ("B10", "B01", "B11")
     }
-    recovered = {client: bool(set(deltas["B11"][client]["classes"]) & wanted)
-                 for client, wanted in expected.items()}
-    renamed = arm("B11-renamed", True, True, rename=True)
-    unrelated = arm("B11-unrelated", True, True, extra_fact=True)
-    forbidden_tokens = (
-        PINS["theory223_atlas"], PINS["theory223_grammar"], PINS["theory223_commit"],
-        "adjudication-label", "successor-ranking", "benchmark-shortcut",
-    )
-    baseline_serialized = canonical(arms["B00"])
-    hostile = {
-        "B00_reconstructs": canonical(arm("B00", False, False)) == canonical(arms["B00"]),
-        "identifier_renaming_invariant": semantic_summary(renamed) == semantic_summary(arms["B11"]),
-        "unrelated_input_preserves_routes": semantic_summary(unrelated) == semantic_summary(arms["B11"]),
-        "hard_obligations_retained": all("obligation-discharged" not in row["classes"]
-            for row in deltas["B11"].values()),
-        "spectral_fact_alone_not_used": all("IncidenceSpectrum" not in route["input_sorts"]
-            for routes in arms["B11"]["clients"].values() for route in routes),
-        "no_full_target": all(not packet["full_benchmark_targets_reached"] for packet in arms.values()),
+    all_hard_unchanged = all(
+        row["hard_state_before"] == row["hard_state_after"]
+        and not row["discharged_obligations"] for row in deltas["B11"].values())
+    excluded_names = [row["name"] for row in base_rules + delta_rules
+                      if row["excluded_benchmark_shortcut"]]
+    active_names = {row["name"] for row in base_rules + delta_rules
+                    if not row["excluded_benchmark_shortcut"]}
+    hostiles = {
+        "commits_resolve_to_full_hashes": all(len(row["commit"]) == 40 for row in snapshots.values()),
+        "manifest_digests_match_frozen_expectations": all(
+            snapshots[era]["atlas_digest"] == PINS[era]["atlas_digest"]
+            and snapshots[era]["grammar_digest"] == PINS[era]["grammar_digest"] for era in PINS),
+        "facts_are_snapshot_derived": bool(base_facts) and bool(delta_facts),
+        "rules_are_snapshot_derived": len(base_rules) == 38 and len(delta_rules) == 28,
+        "benchmark_named_rules_excluded": bool(excluded_names)
+            and not (set(excluded_names) & active_names),
+        "hard_states_unchanged": all_hard_unchanged,
+        "availability_never_discharges": all(
+            row["availability_is_not_discharge"]
+            for packet in arms.values() for row in packet["clients"].values()),
         "no_automatic_promotion": all(packet["automatic_promotions"] == 0 for packet in arms.values()),
-        "baseline_has_no_future_oracle_leakage": not any(
-            token in baseline_serialized for token in forbidden_tokens),
     }
-    grade = "A" if sum(recovered.values()) == 4 else "B" if sum(recovered.values()) >= 3 else "C"
-    result = seal({"schema": "Theory224-four-arm-benchmark-temporal-backtest-v1",
-        "registry": registry["digest"], "pins": PINS,
-        "fact_allowlist": [row[1] for row in BASE_FACTS + DELTA_FACTS],
-        "rule_allowlist": sorted({row["id"] for row in BASE_RULES + ENGINE_RULES}),
-        "forbidden_inputs": ["benchmark verdicts", "adjudication labels", "successor rankings",
-                             "benchmark-named shortcuts"],
+    signal_count = sum(benchmark_signals.values())
+    grade = "B-exact-interface-delta" if signal_count else "C-valid-no-benchmark-signal"
+    result = seal({
+        "schema": "Theory224-four-arm-snapshot-temporal-backtest-v2",
+        "snapshots": snapshots,
+        "extraction": {
+            "base_fact_sorts": len(base_facts), "delta_fact_sorts": len(delta_facts),
+            "base_rule_count": len(base_rules), "delta_rule_count": len(delta_rules),
+            "excluded_benchmark_shortcut_rules": excluded_names,
+            "method": "git-show immutable blobs plus AST Rule extraction",
+        },
         "arms": {name: packet["digest"] for name, packet in arms.items()},
-        "route_deltas": deltas, "oracle_delta_recovery": recovered,
-        "utility_grade": grade, "hostile_controls": hostile,
+        "route_deltas": deltas, "benchmark_route_signals": benchmark_signals,
+        "global_frontier_delta": global_delta, "utility_grade": grade,
+        "hostile_controls": hostiles,
         "interpretation": (
-            "The four arms separate stronger mathematical inputs from generic search machinery. "
-            "Route strengthening is progress, but all fifteen hard benchmark obligations remain open."),
-        "authority": "temporal calibration only", "automatic_promotions": 0})
+            "The real Theory222-to-Theory223 snapshots enlarge the generic frontier substrate, "
+            "but under exact type names and with client-shaped shortcuts removed they do not "
+            "change any stable benchmark hard state. This calibrated result supersedes the "
+            "earlier synthetic recovery fixture."),
+        "authority": "snapshot-derived temporal calibration; no benchmark theorem authority",
+        "automatic_promotions": 0,
+    })
     checks = {
-        "pins_match_manifests": load("atlas-deltas/theory222/atlas/manifest.json")["target_semantic_digest"] == PINS["theory222_atlas"]
-            and load("atlas-deltas/theory222/grammar-manifest.json")["target_digest"] == PINS["theory222_grammar"]
-            and load("atlas-deltas/theory223/atlas/manifest.json")["target_semantic_digest"] == PINS["theory223_atlas"]
-            and load("atlas-deltas/theory223/grammar-manifest.json")["target_digest"] == PINS["theory223_grammar"],
-        "four_arms": set(arms) == {"B00", "B10", "B01", "B11"},
-        "facts_and_machinery_separated": arms["B10"]["machinery_mode"] == "Theory222-only"
-            and arms["B01"]["facts_mode"] == "Theory222-only",
-        "grade_A_or_B": grade in {"A", "B"},
-        "at_least_three_known_deltas": sum(recovered.values()) >= 3,
-        "all_hostiles_pass": all(hostile.values()),
-        "every_hard_gate_remains": all(len(row["hard_obligations_after"]) == len(
-            load(f"benchmark-clients/{client}-v1.json")["hard_obligations"])
-            for client, row in deltas["B11"].items()),
-        "arm_digests_valid": all(bool(packet["digest"]) for packet in arms.values()),
+        "four_snapshot_arms": set(arms) == {"B00", "B10", "B01", "B11"},
+        "facts_and_machinery_independently_varied":
+            arms["B10"]["machinery_snapshot"] == "Theory222"
+            and arms["B01"]["fact_snapshot"] == "Theory222",
+        "snapshot_blob_hashes_recorded": all(
+            len(row["interface_blob_sha256"]) == len(row["rule_blob_sha256"]) == 64
+            for row in snapshots.values()),
+        "all_hostiles_pass": all(hostiles.values()),
+        "all_fifteen_obligations_remain_open": all_hard_unchanged
+            and sum(len(row["hard_obligation_state"]) for row in arms["B11"]["clients"].values()) == 15,
+        "global_frontier_delta_is_nonempty": global_delta["B11"]["new_available_sort_count"] > 0,
+        "grade_is_honest": grade in {"B-exact-interface-delta", "C-valid-no-benchmark-signal"},
         "no_automatic_promotions": result["automatic_promotions"] == 0,
     }
-    panel = finalize_panel({"schema": "Theory224-halo-backtest-panel-v1",
+    panel = finalize_panel({"schema": "Theory224-halo-backtest-panel-v2",
                             "result_digest": result["digest"]}, checks)
     if write:
-        for name, packet in arms.items(): write_json(ROOT / f"theory224-halo-backtest-{name}.json", packet)
+        for name, packet in arms.items():
+            write_json(ROOT / f"theory224-halo-backtest-{name}.json", packet)
         write_json(ROOT / "theory224-halo-backtest.json", result)
         write_json(ROOT / "theory224-halo-backtest-computation-panel.json", panel)
     return panel, result
@@ -254,8 +316,8 @@ def main():
     parser = argparse.ArgumentParser(); parser.add_argument("--write", action="store_true")
     args = parser.parse_args(); panel, result = build(args.write)
     print(json.dumps({"failures": panel["failures"], "grade": result["utility_grade"],
-                      "recovered": result["oracle_delta_recovery"],
-                      "B11_deltas": result["route_deltas"]["B11"]}, indent=2))
+                      "benchmark_signals": result["benchmark_route_signals"],
+                      "B11_global_delta": result["global_frontier_delta"]["B11"]}, indent=2))
     raise SystemExit(bool(panel["failures"]))
 
 

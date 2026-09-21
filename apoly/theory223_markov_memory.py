@@ -46,10 +46,12 @@ def operator_payload(n):
 
 
 def sage_analysis():
+    lows = [operator_payload(n) for n in range(3)]
     p3 = operator_payload(3)
     p4 = operator_payload(4)
     source = f'''import json
 from sage.all import QQ, PolynomialRing, matrix
+p_low={lows!r}
 p3={p3!r}
 p4={p4!r}
 
@@ -67,6 +69,18 @@ def matrices(payload, ring, parameter):
     return gs,gt,out
 
 R=PolynomialRing(QQ,'x'); x=R.gen(); F=R.fraction_field(); xf=F(x)
+low_profiles=[]
+for low in p_low:
+ gs,gt,ops=matrices(low,QQ,QQ(4)); inv=gs.inverse(); slots=[]; differences=[]
+ for slot,u,native in ops:
+  d=inv*u.transpose()*gt-native; differences.append(d)
+  columns=[c for c in range(d.ncols()) if any(d[r,c] for r in range(d.nrows()))]
+  slots.append({{"slot":int(slot),"rank":int(d.rank()),"nonzero_columns":columns,
+                "nonzero_entries":sum(bool(v) for row in d.rows() for v in row)}})
+ aggregate=None
+ for d in differences: aggregate=d if aggregate is None else aggregate.augment(d)
+ low_profiles.append({{"n":low["n"],"slots":slots,
+                       "combined_image_rank":int(aggregate.rank()) if aggregate is not None else 0}})
 g3,g4,ops3=matrices(p3,F,xf)
 symbolic=[]; differences=[]
 for slot,u,native in ops3:
@@ -99,7 +113,7 @@ for slot,u,native in ops4:
     d=adjoint-native; differences4.append(d)
     columns=[c for c in range(d.ncols()) if any(d[r,c] for r in range(d.nrows()))]
     degree4.append({{"slot":int(slot),"rank":int(d.rank()),
-      "nonzero_columns":len(columns),
+      "nonzero_column_indices":columns,"nonzero_columns":len(columns),
       "nonzero_entries":sum(bool(v) for row in d.rows() for v in row),
       "adjoint_identity":u.transpose()*g5q==g4q*adjoint}})
 pairwise=[]
@@ -113,6 +127,7 @@ for d in differences4:
     aggregate=d if aggregate is None else aggregate.augment(d)
     cumulative.append(int(aggregate.rank()))
 out={{
+ "low_degree_x4":low_profiles,
  "degree_three":symbolic,
  "degree_three_combined_image_rank":int(combined.rank()),
  "degree_three_endpoint_vectors_equal":symbolic[0]["correction_vector"]==symbolic[-1]["correction_vector"],
@@ -139,6 +154,9 @@ def build(write=False):
     for row in rows3:
         row["target_occurrences"] = [p3["target"][index]
                                      for index in row["nonzero_columns"]]
+    for row in rows4:
+        row["target_occurrences"] = [p4["target"][index]
+                                     for index in row["nonzero_column_indices"]]
     result = seal({
         "schema": "Theory223-minimal-Markov-boundary-memory-v1",
         "parent": parent["digest"],
@@ -155,6 +173,7 @@ def build(write=False):
                 "addressed target coordinates.  One scalar channel per slot is necessary and "
                 "sufficient; the common correction-state space has dimension six."),
         },
+        "low_degree_specializations": analysis["low_degree_x4"],
         "degree_four_specialization": {
             "loop_parameter": 4,
             "slot_rows": rows4,

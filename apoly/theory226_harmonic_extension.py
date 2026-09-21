@@ -268,8 +268,8 @@ def build(write=False):
         },
         "native_closure_theorem": {
             "statement": (
-                "At x=4 every one of the seven native caps sends H4 onto all twelve "
-                "source directions after adjoining H3.  The seven cup quotient lines then "
+                "At x=4 every one of the seven native caps restricts to a surjection from H4 "
+                "onto all twelve source directions.  The seven cup quotient lines then "
                 "span the four-dimensional target correction quotient.  Hence the smallest "
                 "native cup/cap-stable pair containing (H3,H4) is the full pair (V3,V4)."),
             "slot_profiles": data["closure"]["slots"],
@@ -353,6 +353,11 @@ def build(write=False):
             "general_lemma": (
                 "Whenever U_s^dagger U_s=xI and U_s^dagger B_s=0, C_s is metric-skew and "
                 "(Gamma4+C_s) makes x^(-1/2)U_s parallel."),
+            "all_degree_addressed_corollary": (
+                "Combining this lemma with Theory225's all-degree pure-normal theorem gives, "
+                "in every nonsingular positive chamber, a (2n+1)-copy addressed target bundle "
+                "on which all degree-n cup insertions are simultaneously parallel.  This is an "
+                "address-preserving dilation, not a native-carrier connection."),
             "exact_degree_3_4_controls": metric_rows,
             "seven_copy_lift": {
                 "source": "one copy of V3 with Gamma3",

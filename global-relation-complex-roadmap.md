@@ -2,8 +2,8 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 185, with a scoped
-Theory 239 Hodge update; opened 2026-09-04 after Theory 65**.
+Status: **long-range project roadmap through Theory 185, with scoped
+Theory 239--240 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,50 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 240 -- a native semistable collision receiver
+
+Theory 240 closes two of Theory 239's five interfaces on one sharply bounded
+receiver.  The root collision is not an (A_1) singularity of the fourfold:
+its local type is ((2,8,8,8,8)), with Milnor number (2401).  Its selected
+algebraic sector is a rank-(49) subspace of the (231)-dimensional middle
+minus-one band.  Degree-eight quasi-homogeneous semistable reduction now puts
+that packet on the same native regular model as its limiting mixed Hodge
+structure.
+
+The exceptional component contains (64) signed surface differences.  Their
+row and column complete-intersection relations have rank (15), and their raw
+intersection values (2,-14,98) give
+
+\[
+ 128(I_7+J_7)^{\otimes2},
+ \qquad \det=2^{385}.
+\]
+
+This is exactly the generic anti-plane Gram.  Tracing the labelled strict
+transforms therefore supplies a nondegenerate selected rational rank-(49)
+relative Chow specialization, not merely a formal observer residual.  It
+does not supply integral saturation, arbitrary-class specialization, or a
+cycle producer away from the split wall.
+
+Three completion interfaces remain.  The categorical lane now has a genuine
+relative total-space Landau--Ginzburg semiorthogonal decomposition and a
+base-change-natural matrix-factorization Chern observer, but no sheaf-side
+relative projector or classical (ch_2) square.  The higher-cycle lane now
+separates (CH^3(U,1)) localization, (CH^2(C,1)) gluing, and degree-zero
+prelog cycles, but has no admissible Bloch precycle.  The global wall lane
+separates incidence dominance from primitive novelty and points to a
+K-theory elevator followed by a degree-correct proper return; that return is
+not constructed.
+
+The next centre is therefore **exceptional-packet globalization**: construct
+or obstruct the proper return to (CH^2) of nonsplit octics, build one fully
+admissible higher-cycle generator with all tame symbols, compute the selected
+categorical projection and Chern comparison, and close the filtered nearby
+square on the explicit Gram basis.  These are routes toward the classical
+Hodge benchmark; its arbitrary-class quantifier remains open.
 
 > **Freeze evidence, not ontology.**
 

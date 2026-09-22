@@ -2,8 +2,8 @@
 
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
-Status: **long-range project roadmap through Theory 185, opened 2026-09-04
-after Theory 65**.
+Status: **long-range project roadmap through Theory 185, with a scoped
+Theory 239 Hodge update; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,37 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 239 -- Hodge bridge foundry detour
+
+The split-octic atlas cell now carries more than a rank fingerprint.  Its 343
+explicit codimension-two cycles form a horizontal equivariant algebraic
+subvariation on the smooth split family, descend through the \(S_8^3\) root
+action, and give a same-object \(\mathbb Q(2)\) cycle-class and filtered-period
+comparison on very-general split fibres.  Target exhaustion has mixed
+exact/source authority: the cycle injection is exact here, while primitive
+rank 343 is supplied by pinned arXiv:2609.03784v1.  Their abstract invariant space is
+zero; combined with Theory 233's full root monodromy this gives no nonzero
+global rational section.  Descent, global sections, and chosen bases therefore
+remain distinct relations in the atlas.
+
+The literal supports encounter an exact codimension-at-least-36 plane wall in
+full octic moduli.  The Hodge roadmap is consequently no longer "increase the
+rank."  It is to construct one of four typed missing interfaces: relative
+Chow specialization at a collision, a proper replacement-cycle
+correspondence, a same-family relative Orlov--Chow diagram, or an admissible
+higher-Chow filtered regulator.  Normal-function walls, nearby traces,
+mixed-Hodge-module clients, and intrinsic-span cokernels are now available as
+guards and local tests, not substitutes for those interfaces.
+
+The next general campaign should resume the unified frontier and recurrent
+benchmark halo while keeping this Hodge packet as a focused lane.  Search can
+rank and recombine its residuals, but manual mathematics remains the ingestion
+authority.  The split-family theorem, the zero-invariant calculation, and the
+codimension-36 wall are permanent fixtures; the ontology beyond the wall
+remains open.
 
 > **Freeze evidence, not ontology.**
 

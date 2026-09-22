@@ -18,4 +18,4 @@ Theory239 was a Hodge-centered detour. It made three strict but bounded Hodge ad
 
 ## Verdict
 
-The split-octic cycle sub-VHS and filtered period square are now exact restricted-family bridges; the literal-plane wall is an exact negative theorem. The missing global effective-cycle mechanism, relative Chow specialization, and limiting comparison prevent a classical-Hodge discharge. Automatic promotions: 0.
+The split-octic cycle sub-VHS and filtered period square are now mixed exact/source restricted-family bridges; the literal-plane wall is an exact negative theorem. The missing global effective-cycle mechanism, relative Chow specialization, and limiting comparison prevent a classical-Hodge discharge. Automatic promotions: 0.

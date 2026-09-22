@@ -13,7 +13,7 @@ Every retained candidate and macro was reviewed against the same-object, coeffic
 | T239-C007 | `CertifiedNontrivialCycleCandidateSet` | retain-abductive-hole | CycleClassNontrivialityChecker, SparseCycleCandidateSystem, finite-zero-dimensional-only |
 | T239-C008 | `CharacterVersusFixedPointSeparator` | retain-abductive-hole | GenuineLocalSystemLift, Strong2Representation, character-not-complete, rational-VHS-to-spectral-lift |
 | T239-C009 | `CheckedFamilyCycleMacro` | retain-proposal | expansion-before-registration, proposal-not-promotion |
-| T239-C010 | `CollisionNearbyHodgePacket` | retain-source-scoped | none |
+| T239-C010 | `CollisionNearbyHodgePacket` | retain-abductive-hole | SameCollisionLMHSInstantiation, same-collision-common-receiver |
 | T239-C011 | `ConservativeEquivariantDescentAudit` | retain-abductive-hole | GenuineLocalSystemLift, rational-VHS-to-spectral-lift |
 | T239-C012 | `ControlledWallCycleTransport` | retain-abductive-hole | ProperRelativeCycleCorrespondence, new-effective-cycle-mechanism |
 | T239-C013 | `ConventionFixedPlaneOrlovMap` | retain-mixed-exact-source | none |
@@ -36,8 +36,8 @@ Every retained candidate and macro was reviewed against the same-object, coeffic
 | T239-C030 | `LiteralPlaneTransportObstruction` | admit-negative-exact | none |
 | T239-C031 | `LocalEquivariantNisnevichPresentation` | retain-abductive-hole | EquivariantGabberHypotheses |
 | T239-C032 | `LocalMovingCycleChart` | retain-abductive-hole | EquivariantGabberHypotheses, GerstenMovingInput, local-chart-only |
-| T239-C033 | `MonodromyEquivariantSpecializationSquare` | retain-abductive-hole | RelativeChowSpecialization, algebraic-specialization-naturality, local-moving-cycle-input-open |
-| T239-C034 | `NoNonzeroGlobalLabelledSection` | admit-negative-exact | none |
+| T239-C033 | `MonodromyEquivariantSpecializationSquare` | retain-abductive-hole | RelativeChowSpecialization, SameCollisionLMHSInstantiation, algebraic-specialization-naturality, local-moving-cycle-input-open, same-collision-common-receiver |
+| T239-C034 | `NoNonzeroGlobalRationalSectionUnderFullS8CubedMonodromy` | admit-negative-mixed-source | none |
 | T239-C035 | `NormalFunctionRankWall` | retain-source-scoped | none |
 | T239-C036 | `ObstructionResolvedHodgeFingerprint` | retain-guarded-schema | typed-components-not-object-identification |
 | T239-C037 | `OcticInfinitesimalWallDetector` | retain-abductive-hole | OcticAbelJacobiNormalFunction, same-family-normal-function |

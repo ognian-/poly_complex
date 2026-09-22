@@ -73,7 +73,6 @@ def route_inputs(candidate, rules_by_name):
         rule = rules_by_name[name]
         leaves.update(item for item in rule.inputs if item not in produced and item in SEEDS)
         produced.add(rule.output)
-    leaves.update(candidate["missing"])
     return sorted(leaves)
 
 
@@ -124,6 +123,7 @@ def build(write=False):
         available = set(row["input_types"])
         for index, action in enumerate(row["calls_postorder"]):
             rule = rule_by_name[action]
+            environment_missing = sorted(set(rule["inputs"]) - available)
             steps.append({
                 "schema": "AtlasTrajectoryStep/v4", "theory": 239,
                 "candidate_id": row["candidate_id"], "lineage_group": row["lineage_group"],
@@ -131,11 +131,14 @@ def build(write=False):
                 "state": {"rich_state": row["rich_state"], "available_types": sorted(available),
                           "target_type": row["output_type"], "step_index": index},
                 "action": action, "action_inputs": rule["inputs"], "action_output": rule["output"],
-                "environment_missing": sorted(set(rule["inputs"]) - available),
+                "environment_missing": environment_missing,
+                "executable": not environment_missing,
+                "tainted_output": bool(environment_missing),
                 "quality_label": row["quality_label"], "sample_weight": 1.0,
                 "terminal": index == len(row["calls_postorder"]) - 1,
             })
-            available.add(rule["output"])
+            if not environment_missing:
+                available.add(rule["output"])
     statistics = {
         "records": len(records), "new_Hodge_records": len(new),
         "inherited_records": len(parent["records"]), "steps": len(steps),
@@ -153,6 +156,8 @@ def build(write=False):
         "feature_firewall": ["candidate/work identifiers excluded", "manual decision excluded from features", "prose and result paths excluded", "authority remains a ceiling"],
         "RL_enabled": False, "automatic_promotions": 0,
     })
+    current_steps = [step for step in steps if step.get("theory") == 239]
+    steps_by_candidate = {row["candidate_id"]: [step for step in current_steps if step["candidate_id"] == row["candidate_id"]] for row in new}
     checks = {
         "parent_retained_exactly": records[:len(parent["records"])] == parent["records"],
         "all_search_candidates_exported": len(new) == search["candidate_count"],
@@ -161,6 +166,8 @@ def build(write=False):
         "fifty_current_rules": len(current_rules) == 50,
         "all_provenance_pinned": all(len(row["provenance"]["source_digest"]) == 64 for row in new),
         "debt_censoring_retained": any(row["quality_label"].startswith("censored") for row in new),
+        "every_missing_type_exposed_by_step": all(set(row["missing_types"]) <= {item for step in steps_by_candidate[row["candidate_id"]] for item in step["environment_missing"]} for row in new),
+        "invalid_records_have_nonexecutable_step": all(any(not step["executable"] for step in steps_by_candidate[row["candidate_id"]]) for row in new if not row["trajectory_environment_valid"]),
         "zero_hard_discharges": not any(row["benchmark_hard_discharge"] for row in new),
         "RL_disabled": not result["RL_enabled"], "zero_promotions": result["automatic_promotions"] == 0,
     }

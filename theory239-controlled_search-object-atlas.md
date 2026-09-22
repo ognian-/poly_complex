@@ -1,0 +1,7 @@
+# Relaxation-controlled Hodge search: same-object and family guard atlas consequence
+
+**Claim 239.712.** one- and two-hole search propagates declared inherited debt; final semantic review adds any hidden common-receiver debt before publication. Object, family, codimension, bidegree, coefficients, Tate twist, filtration, and monodromy remain explicit. The result receives an append-only typed address; search and literature proximity cannot promote it.
+
+Theory 239 follows freeze evidence, not ontology. Literature and search expose candidates; exact local checks, hostile controls, explicit residuals, and manual receiver-local proof determine authority.
+
+Authority: see [Theory239-controlled_search-object-atlas-v1.json](evidence/Theory239-controlled_search-object-atlas-v1.json) and [theory239-controlled_search-phase-panel.json](theory239-controlled_search-phase-panel.json).

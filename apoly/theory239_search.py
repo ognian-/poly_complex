@@ -22,17 +22,17 @@ class Rule:
 
 
 RULES = (
-    Rule("FormAugmentationCycleSubVHS", ("FlatRank343Cycles", "PrimitiveSplitOcticVHS", "SmoothProperCycleCompatibility"), "HorizontalPrimitiveCycleSubVHS", "family", "mixed-exact-source", 2),
+    Rule("FormAugmentationCycleSubVHS", ("FlatRank343Cycles", "AmbientPrimitiveSplitVHS", "SplitFamilyRelativeCycleClassCompatibility"), "HorizontalPrimitiveCycleSubVHS", "family", "mixed-exact-source", 2),
     Rule("DescendAugmentationSubVHS", ("HorizontalPrimitiveCycleSubVHS", "S8CubedRootAction"), "UnorderedRank343AlgebraicSubVHS", "family", "algebraic-exact"),
-    Rule("ComputeAugmentationInvariants", ("UnorderedRank343AlgebraicSubVHS", "AdjacentTranspositionAction"), "NoNonzeroGlobalLabelledSection", "global", "negative-exact"),
+    Rule("ComputeAugmentationInvariants", ("UnorderedRank343AlgebraicSubVHS", "AdjacentTranspositionAction"), "NoNonzeroGlobalRationalSectionUnderFullS8CubedMonodromy", "global", "negative-mixed-source"),
     Rule("BuildRestrictedCycleClass", ("FlatRank343Cycles", "FlatRank343Gram", "VeryGeneralSplitOcticHodgeRank"), "RestrictedCycleClassMap", "fibre", "mixed-exact-source", 2),
-    Rule("CompareRestrictedPeriod", ("HorizontalPrimitiveCycleSubVHS", "BettiDeRhamQ2Comparison"), "RestrictedFilteredPeriodComparison", "family", "mixed-exact-source", 2),
+    Rule("CompareRestrictedPeriod", ("HorizontalPrimitiveCycleSubVHS", "SplitFamilyBettiDeRhamQ2Comparison"), "RestrictedFilteredPeriodComparison", "family", "mixed-exact-source", 2),
     Rule("CloseRestrictedPrimitiveSpan", ("RestrictedCycleClassMap", "SameFibreTargetMembership"), "ExplicitPrimitiveHodgeSpan", "fibre", "mixed-exact-source"),
     Rule("AdjoinHyperplaneSquare", ("ExplicitPrimitiveHodgeSpan", "HyperplaneSquare"), "ExplicitFullMiddleHodgeSpan", "fibre", "mixed-exact-source"),
     Rule("ComputeLiteralPlaneWall", ("PlaneHilbertIncidence", "OcticParameterSpace"), "PlaneLocusCodimension36", "global", "finite-exact"),
     Rule("ObstructLiteralPlaneTransport", ("PlaneLocusCodimension36", "FlatRank343Cycles"), "LiteralPlaneTransportObstruction", "global", "negative-exact"),
     Rule("ReplaceLiteralPlanes", ("LiteralPlaneTransportObstruction", "ProperRelativeCycleCorrespondence"), "ControlledWallCycleTransport", "global", "conditional", 3, ("new-effective-cycle-mechanism",)),
-    Rule("BuildA1CollisionPacket", ("A1NearbyPacket", "A1VanishingLine", "LMHSPacket"), "CollisionNearbyHodgePacket", "local", "mixed-exact-source", 2),
+    Rule("BuildA1CollisionPacket", ("A1NearbyPacket", "A1VanishingLine", "LMHSPacket", "SameCollisionLMHSInstantiation"), "CollisionNearbyHodgePacket", "local", "conditional", 2, ("same-collision-common-receiver",)),
     Rule("PresentC2CollisionLocally", ("C2RootCollisionPair", "EquivariantGabberC2", "EquivariantGabberHypotheses"), "LocalEquivariantNisnevichPresentation", "local", "source-scoped", 2),
     Rule("MoveCycleInLocalChart", ("LocalEquivariantNisnevichPresentation", "GerstenMovingInput"), "LocalMovingCycleChart", "local", "conditional", 2, ("local-chart-only",)),
     Rule("CompareCollisionSpecialization", ("CollisionNearbyHodgePacket", "RelativeChowSpecialization"), "MonodromyEquivariantSpecializationSquare", "family", "conditional", 3, ("algebraic-specialization-naturality", "local-moving-cycle-input-open")),
@@ -77,10 +77,12 @@ RULES = (
 
 SEEDS = {
     "FlatRank343Cycles": "theory233-boundary-bulk.json", "FlatRank343Gram": "theory233-boundary-bulk.json",
-    "PrimitiveSplitOcticVHS": "theory239-hodge-bridge.json", "SmoothProperCycleCompatibility": "theory149-Fermat-family-panel.json",
+    "AmbientPrimitiveSplitVHS": "theory233-boundary-bulk.json plus the standard smooth-proper Gauss-Manin VHS on that same split family",
+    "SplitFamilyRelativeCycleClassCompatibility": "theory233-boundary-bulk.json plus the standard relative algebraic-cycle class compatibility instantiated on that same split family",
     "S8CubedRootAction": "theory239-hodge-mathematics.json", "AdjacentTranspositionAction": "theory239-hodge-mathematics.json",
-    "VeryGeneralSplitOcticHodgeRank": "theory238-crosslineage.json", "BettiDeRhamQ2Comparison": "theory226-named-clients.json",
-    "SameFibreTargetMembership": "theory238-crosslineage.json", "HyperplaneSquare": "standard algebraic cycle",
+    "VeryGeneralSplitOcticHodgeRank": "source:2609.03784v1 Corollary projective, pinned by theory233-boundary-bulk.json",
+    "SplitFamilyBettiDeRhamQ2Comparison": "standard Betti-de Rham comparison instantiated on the Theory233 complex split family with Q(2)/(2 pi i)^2 retained",
+    "SameFibreTargetMembership": "theory233-boundary-bulk.json: the 343 relative plane-difference cycles are algebraic codimension-two classes on the same split-octic fibre", "HyperplaneSquare": "standard algebraic cycle",
     "PlaneHilbertIncidence": "theory239-hodge-mathematics.json", "OcticParameterSpace": "theory239-hodge-mathematics.json",
     "A1NearbyPacket": "theory235-frontier.json", "A1VanishingLine": "theory235-frontier.json", "LMHSPacket": "theory169-semistable-log-panel.json",
     "C2RootCollisionPair": "theory235-frontier.json", "EquivariantGabberC2": "source:2609.21771v1",
@@ -104,6 +106,7 @@ SEEDS = {
 
 
 AUTHORITY = {"finite-exact": 0, "algebraic-exact": 0, "negative-exact": 0, "negative-source": 1,
+             "negative-mixed-source": 2,
              "mixed-exact-source": 2, "source-scoped": 3, "schema": 4, "conditional": 5,
              "proposal": 6, "analogy": 7, "input": 0}
 
@@ -200,18 +203,29 @@ def build(write=False):
     macros = macro_candidates(candidates)
     status_counts = Counter(row["status"] for row in candidates)
     scale_counts = Counter(scale for row in candidates for scale in set(row["scale_path"]))
+    target_interfaces = ["HorizontalPrimitiveCycleSubVHS", "MonodromyEquivariantSpecializationSquare", "SameObjectOrlovChowCycleClassDiagram", "FilteredRegulatorNormalFunction", "ControlledWallCycleTransport"]
+    target_rows = {target: [row for row in candidates if row["output"] == target] for target in target_interfaces}
+    completion_rows = [row for row in candidates if row["output"] == "CompleteHodgeBridgePacket"]
+    completion_missing = sorted({item for target in target_interfaces for row in target_rows[target] for item in row["missing"]})
+    completion_residuals = sorted({item for target in target_interfaces for row in target_rows[target] for item in row["residuals"]})
+    completion_frontier = {
+        "output": "CompleteHodgeBridgePacket", "status": "out-of-budget-high-debt",
+        "required_inputs": target_interfaces, "missing": completion_missing,
+        "residuals": completion_residuals, "declared_missing_cap": 2,
+        "retained_candidate": False,
+    }
     result = seal({
         "schema": "Theory239-guarded-recursive-Hodge-search-v1",
         "rule_count": len(RULES), "seed_count": len(SEEDS), "seed_provenance": SEEDS,
         "rounds": rounds, "candidate_count": len(candidates), "retained_candidates": candidates,
         "status_counts": dict(status_counts), "scale_counts": dict(scale_counts),
         "macro_rule_candidates": macros,
-        "target_interfaces": ["HorizontalPrimitiveCycleSubVHS", "MonodromyEquivariantSpecializationSquare", "SameObjectOrlovChowCycleClassDiagram", "FilteredRegulatorNormalFunction", "ControlledWallCycleTransport"],
+        "target_interfaces": target_interfaces,
+        "bounded_completion_frontier": completion_frontier,
         "search_modes": ["exact", "one/two-hole abductive", "multiscale", "recursive", "meta-grammar"],
         "hard_guards": ["same-object/family", "coefficient/Tate twist", "filtration", "effectivity", "monodromy/descent", "authority"],
         "automatic_promotions": 0,
     })
-    target_rows = {target: [row for row in candidates if row["output"] == target] for target in result["target_interfaces"]}
     checks = {
         "at_least_forty_rules": len(RULES) >= 40,
         "all_seeds_provenanced": all(SEEDS.values()),
@@ -222,7 +236,7 @@ def build(write=False):
         "horizontal_target_grounded": any(not row["missing"] for row in target_rows["HorizontalPrimitiveCycleSubVHS"]),
         "other_four_retain_debt": all(any(row["missing"] or row["residuals"] for row in target_rows[target]) for target in result["target_interfaces"][1:]),
         "current_frontier_grounded": any(row["output"] == "Theory239HodgeFrontierPacket" and not row["missing"] for row in candidates),
-        "complete_packet_not_grounded": all(row["missing"] or row["residuals"] for row in candidates if row["output"] == "CompleteHodgeBridgePacket"),
+        "completion_absent_beyond_two_hole_budget": not completion_rows and len(completion_missing) > completion_frontier["declared_missing_cap"],
         "macro_candidates": len(macros) >= 2,
         "macros_proposal_only": all(row["authority"] == "proposal" and not row["promotion"] for row in macros),
         "zero_promotions": result["automatic_promotions"] == 0,

@@ -50,8 +50,8 @@ DECISIONS = {
         "Expansion checks the observed instances only; it gives no theorem that registers the anti-unified macro as a general rule.",
     ),
     "CollisionNearbyHodgePacket": (
-        "retain-source-scoped",
-        "Nearby/vanishing Hodge data are legitimate on the source collision receiver, but no relative Chow specialization is present.",
+        "retain-abductive-hole",
+        "The A1 nearby data and semistable LMHS came from distinct clients; a same-collision common-receiver instantiation is still required before the packet exists.",
     ),
     "ConservativeEquivariantDescentAudit": (
         "retain-abductive-hole",
@@ -145,9 +145,9 @@ DECISIONS = {
         "retain-abductive-hole",
         "The nearby Hodge packet does not provide the missing relative Chow specialization or algebraic naturality square.",
     ),
-    "NoNonzeroGlobalLabelledSection": (
-        "admit-negative-exact",
-        "The exact S8^3 augmentation action has zero invariant rank; this obstructs a global labelled basis without erasing the descended sub-local-system.",
+    "NoNonzeroGlobalRationalSectionUnderFullS8CubedMonodromy": (
+        "admit-negative-mixed-source",
+        "The augmentation invariant calculation is exact; the geometric H^0 conclusion additionally uses the full S8^3 monodromy identification retained from Theory233 and does not erase the descended sub-local-system.",
     ),
     "NormalFunctionRankWall": (
         "retain-source-scoped",

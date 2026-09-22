@@ -109,7 +109,8 @@ def build(write=False):
             "triple_lattice_rank": 7 ** 3,
             "triple_invariant_rank_under_S8_cubed": 0,
             "scaled_triple_gram_determinant_exponent": 6 * (7 ** 3) + 3 * (7 ** 2) * 3,
-            "theorem": "the rank-343 cycle lattice descends equivariantly as a local system, but under full S8^3 root monodromy it has no nonzero globally flat labelled section",
+            "theorem": "the abstract S8^3-invariant subspace of Aug(Q^8)^tensor3 is zero; using the full S8^3 root monodromy of the Theory233 unordered split family, H^0(B_unord,L_Q)=0",
+            "monodromy_input": "full S8^3 root monodromy on the unordered split family, retained from Theory233",
             "scope": "the invariant-section obstruction does not erase the descended algebraic sub-local-system",
         },
         "plane_wall": {

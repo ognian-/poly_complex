@@ -2,8 +2,9 @@
 
 ## A unified direction for arithmetic carriers, homological labels, EML representations, higher rewriting, and symbolic compilation
 
-Status: **cumulative integration map through Theory 168; each theorem retains
-its own declared scope and source boundary**.
+Status: **cumulative integration map through Theory 168, with a scoped
+Theory 239 Hodge update; each theorem retains its own declared scope and
+source boundary**.
 
 Source snapshots:
 
@@ -37,6 +38,54 @@ a global result.  It gives the lineages a common prospective language and a
 falsifiable route toward a global theory.
 
 The governing rule is inherited from Work 130:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 239 -- an equivariant Hodge subvariation and a geometric wall
+
+The Hodge detour supplies a new typed-complex pattern in which a geometric
+cycle carrier, its local system, its invariant sections, and its support locus
+must be stored separately.  The 343 explicit plane-difference cycles on the
+smooth split-octic family form a horizontal \(S_8^3\)-equivariant algebraic
+subvariation, with Gram form \(64(I_7+J_7)^{\otimes3}\).  Its descent to the
+unordered family is genuine.  The abstract invariant space is zero, and with
+the full root monodromy recorded in Theory 233 this gives
+\(H^0(B_{\mathrm{unord}},L_\mathbb Q)=0\).  Equivariant descent is therefore
+not represented as a global choice of labels.
+
+On a very-general split fibre, the same named cycle-class map is an isomorphism
+onto the primitive rational Hodge target and its Tate-normalized Betti/de Rham
+square commutes generatorwise.  This is a mixed exact/source
+restricted-family bridge: exact Gram injectivity is combined with the
+primitive-rank theorem in pinned arXiv:2609.03784v1; the source's
+Hodge-locus/reduced-Burau proof is not independently reconstructed here.
+It stops at the full-moduli wall: octics containing any literal plane have
+codimension at least 36, so the supports themselves cannot be generically
+transported.
+
+The typed residue of that failed fold is not a scalar.  It contains the
+relative support, monodromy action, Chow specialization, limiting filtration,
+and effectivity debt.  Four missing input sorts now name the boundary:
+`RelativeChowSpecialization`, `GlobalOrlovFamily`,
+`AdmissibleHigherChowCycle`, and `ProperRelativeCycleCorrespondence`.
+Search keeps these holes visible and no route may turn the codimension-36
+obstruction into nonexistence of all replacement cycles.
+
+This enriches the typed-complex unit by distinguishing
+
+\[
+\boxed{(
+\text{relative cycle support},
+\text{equivariant local system},
+\text{fixed-section observer},
+\text{cycle-class and filtered realization},
+\text{wall/specialization residual},
+\text{authority}
+).}
+\]
+
+The construction advances a restricted Hodge client and the global search
+grammar; it is not the classical Hodge conjecture.
 
 > **Freeze evidence, not ontology.**
 

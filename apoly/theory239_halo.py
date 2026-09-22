@@ -71,7 +71,7 @@ def render(result):
         "",
         "## Verdict",
         "",
-        "The split-octic cycle sub-VHS and filtered period square are now exact restricted-family bridges; the literal-plane wall is an exact negative theorem. The missing global effective-cycle mechanism, relative Chow specialization, and limiting comparison prevent a classical-Hodge discharge. Automatic promotions: 0.",
+        "The split-octic cycle sub-VHS and filtered period square are now mixed exact/source restricted-family bridges; the literal-plane wall is an exact negative theorem. The missing global effective-cycle mechanism, relative Chow specialization, and limiting comparison prevent a classical-Hodge discharge. Automatic promotions: 0.",
         "",
     ])
     return "\n".join(lines)

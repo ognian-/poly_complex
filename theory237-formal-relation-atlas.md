@@ -1,0 +1,7 @@
+# Selective Lean kernel: cross-lineage relation atlas consequence
+
+**Claim 237.824.** twenty-one Lean theorems check the stable algebraic kernel with no unexpected axioms. The relation enters the atlas without identifying distinct carriers. The result receives an append-only typed address; learned ranking and source proximity cannot promote it.
+
+Theory 237 follows freeze evidence, not ontology; this scoped receipt never turns a learned rank or source proximity into mathematical authority.
+
+Authority: see [Theory237-formal-relation-atlas-v1.json](evidence/Theory237-formal-relation-atlas-v1.json) and [theory237-formal-phase-panel.json](theory237-formal-phase-panel.json).

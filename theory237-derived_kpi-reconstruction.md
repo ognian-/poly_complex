@@ -1,0 +1,7 @@
+# Correction-sensitive derived K(pi): independent reconstruction
+
+**Claim 237.549.** derived special fibre retains Tor1 while the underived shadow erases it. A computation, formal proof, source locator, or independent derivation tests it.
+
+Theory 237 follows freeze evidence, not ontology; this scoped receipt never turns a learned rank or source proximity into mathematical authority.
+
+Authority: see [Theory237-derived_kpi-reconstruction-v1.json](evidence/Theory237-derived_kpi-reconstruction-v1.json) and [theory237-derived_kpi-phase-panel.json](theory237-derived_kpi-phase-panel.json).

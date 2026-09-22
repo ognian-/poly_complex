@@ -1,0 +1,7 @@
+# Pinned relaxation-controlled campaign: hostile control
+
+**Claim 238.13.** the baseline, role order, immutable guards, prospective boundary, and authority firewall are pinned. Erasing the decisive datum changes the witness, exposes a counterexample, or leaves named debt.
+
+Theory 238 follows freeze evidence, not ontology; relaxed search proposes where to look, while exact checkers, explicit residuals, and manual mathematics determine what may be claimed.
+
+Authority: see [Theory238-governance-hostile-v1.json](evidence/Theory238-governance-hostile-v1.json) and [theory238-governance-phase-panel.json](theory238-governance-phase-panel.json).

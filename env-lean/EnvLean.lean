@@ -135,3 +135,4 @@ import EnvLean.AdapterKernel229
 import EnvLean.Theory229Kernel
 import EnvLean.NativeRepair230
 import EnvLean.Theory230Kernel
+import EnvLean.Theory233Kernel

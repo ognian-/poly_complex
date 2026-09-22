@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--240 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--241 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,53 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 241 -- componentwise Hodge return and collision derivative
+
+Theory 241 advances all four interfaces left by Theory 240 on the selected
+rank-49 packet.  Multiplying each generic plane difference by the ordered
+DVR uniformizer gives an explicit decomposable class in
+\(CH^3(X_K,1)\); localization returns the exceptional difference after the
+common strict-transform component cancels.  Separately, ordered pairs of
+planes meeting in a line carry a proper universal difference cycle over a
+nonsplit octic incidence cover of expected codimension 67.  Its square is
+\(43+43-2(-6)=98\), exactly the exceptional diagonal.  This is a genuine
+locuswise return, not transport to a general point of full octic moduli.
+
+The displayed integral lattice has Smith profile
+
+\[
+ (\mathbb Z/128)^{36}\oplus(\mathbb Z/1024)^{12}
+ \oplus\mathbb Z/8192,
+\]
+
+and the labelled strict-transform map closes the selected nearby/cycle-class
+square integrally modulo torsion.  Ambient saturation remains a 2-primary
+question.  The same Gram constructs the invariant rational Chow Casimir
+\(\Pi_{49}=\frac1{128}\sum D_{bc}\times D_{bc}\): a basis-free summand
+descends even when no labelled generator does.
+
+Two new infinitesimal results sharpen the next frontier.  The anti-plane IVHS
+has rank 64, leaving exactly three quadric-smoothing tangent directions beyond
+the pair-plane incidence.  First order cannot tell whether they are nilpotent
+directions of a nonreduced Hodge locus or genuine replacement-cycle arcs.
+Meanwhile the colliding matrix factorizations satisfy
+\(q_+-q_-=16sG\), producing a rank-49 Walker top-Jacobi derivative.  The
+static central comparison is zero, and the Walker--HKR--Todd--Orlov bridge to
+classical \(ch_2\) remains open.
+
+The next centre is a **second-response and component-spread follow-up**:
+compute the exact obstruction ideal on the three excess directions; construct
+a gluable weakly equivariantly semiregular object on the ordered incidence
+cover; resolve its ordering-torsor/sign descent; write the relative
+factorization matrices and classical Chern comparison; and compute the
+ambient 2-primary saturation and strict-closure lengths.  Only after those
+componentwise tests should the atlas attack the truly global coverage
+question: how an arbitrary input \((X,\alpha)\) reaches an algebraic seed.
+No current result answers that quantifier, so the classical Hodge conjecture
+remains open.
 
 > **Freeze evidence, not ontology.**
 

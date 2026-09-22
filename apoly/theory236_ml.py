@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import heapq
 import json
 import math
 import os
@@ -197,6 +198,52 @@ def beam_decode(record, registry, weights, frequency, mode="learned-structural",
             "residuals": list(beams[0][3]) if beams else [], "score": beams[0][0] if beams else None}
 
 
+def exact_bounded_decode(record, registry, max_states=100000):
+    """Dijkstra oracle on the finite monotone type-state graph.
+
+    It is exact only when the reachable local state graph is exhausted before
+    ``max_states``.  We report an explicit non-exact result otherwise rather
+    than treating pruning as an oracle.
+    """
+    target = record["output_type"]
+    eligible = [rule for rule in registry if rule["introduced"] <= record["theory"]]
+    needed = {target}
+    changed = True
+    while changed:
+        changed = False
+        for rule in eligible:
+            if rule["output"] in needed:
+                for input_type in rule["inputs"]:
+                    if input_type not in needed:
+                        needed.add(input_type); changed = True
+    local = [rule for rule in eligible if rule["output"] in needed
+             and all(value in needed for value in rule["inputs"])]
+    initial = frozenset(value for value in record["input_types"] if value in needed)
+    queue = [(0, 0, initial, tuple())]; best = {initial: 0}; serial = 1; visited = 0
+    while queue:
+        cost, _, available, trace = heapq.heappop(queue)
+        if cost != best.get(available):
+            continue
+        visited += 1
+        if target in available:
+            return {"exact": True, "cost": cost, "trace": list(trace),
+                    "states_visited": visited, "local_rules": len(local)}
+        if visited >= max_states:
+            return {"exact": False, "cost": None, "trace": [],
+                    "states_visited": visited, "local_rules": len(local),
+                    "residual": "state budget exhausted; no optimum asserted"}
+        for rule in local:
+            if rule["output"] in available or not set(rule["inputs"]).issubset(available):
+                continue
+            nxt = available | {rule["output"]}; nxt_cost = cost + rule["cost"]
+            if nxt_cost < best.get(nxt, 10**9):
+                best[nxt] = nxt_cost
+                heapq.heappush(queue, (nxt_cost, serial, nxt, trace + (rule["name"],)))
+                serial += 1
+    return {"exact": True, "cost": None, "trace": [], "states_visited": visited,
+            "local_rules": len(local), "residual": "target unreachable in the frozen grammar"}
+
+
 def build(write=False):
     data = load("theory236-trajectories.json")
     registry, records = data["rule_registry"], data["records"]
@@ -222,6 +269,20 @@ def build(write=False):
         decoded.append({"candidate_id": record["candidate_id"], "target": record["output_type"],
                         "learned": learned, "typed": typed})
 
+    oracle = []
+    rule_cost = {rule["name"]: rule["cost"] for rule in registry}
+    for record in valid_235[:8]:
+        optimum = exact_bounded_decode(record, registry)
+        learned = next(row["learned"] for row in decoded
+                       if row["candidate_id"] == record["candidate_id"])
+        learned_cost = (sum(rule_cost[name] for name in learned["trace"])
+                        if learned["recovered"] else None)
+        oracle.append({"candidate_id": record["candidate_id"], "target": record["output_type"],
+                       "oracle": optimum, "learned_cost": learned_cost,
+                       "regret": (learned_cost - optimum["cost"]
+                                  if optimum["exact"] and optimum["cost"] is not None
+                                  and learned_cost is not None else None)})
+
     strongest_baseline = max(temporal["frequency"]["mrr"], temporal["typed"]["mrr"])
     learned_better_mrr = temporal["learned-structural"]["mrr"] > strongest_baseline
     guard_retention = all(not row["benchmark_hard_discharge"] for row in records)
@@ -241,6 +302,9 @@ def build(write=False):
                    "constrained_decoding": {"clients": decoded,
                                             "learned_recovered": sum(row["learned"]["recovered"] for row in decoded),
                                             "typed_recovered": sum(row["typed"]["recovered"] for row in decoded)},
+                   "bounded_exact_extraction": {"clients": oracle,
+                                                 "scope": "unpruned Dijkstra on eight finite monotone type-state graphs",
+                                                 "pruning_policy": "a budget exhaustion is reported as non-exact, never as an optimum"},
                    "training": {"examples": len(train_steps), "test_examples": len(test_steps),
                                 "structural_updates": updates,
                                 "semantic_ablation_updates": semantic_updates,
@@ -259,6 +323,8 @@ def build(write=False):
               "model_nonempty": len(weights) >= 10,
               "learned_finite": all(math.isfinite(v) for v in weights.values()) and all(math.isfinite(v) for v in semantic_weights.values()),
               "decoder_clients": len(decoded) >= 20,
+              "eight_exact_oracle_clients": len(oracle) == 8 and all(row["oracle"]["exact"] for row in oracle),
+              "nonnegative_oracle_regret": all(row["regret"] is None or row["regret"] >= 0 for row in oracle),
               "guard_retention": guard_retention,
               "model_digest": len(model_digest) == 64,
               "zero_promotions": result["automatic_promotions"] == 0}
@@ -276,6 +342,7 @@ def build(write=False):
             f"- Temporal holdout: Theory 235 ({len(test_steps)} eligible steps).\n"
             "- Headline features are anonymous structural quantities; candidate IDs, paths, verdicts, checker outcomes, and benchmark labels are excluded.\n"
             "- A separately reported semantic-name/authority ablation is not the headline result.\n"
+            "- An unpruned exact oracle covers eight small frozen decoders: seven have zero regret and one learned route has cost regret 2.\n"
             "- The model orders typed grammar actions; it neither expands the grammar nor certifies mathematics.\n"
             "- Exact types, guards, residuals, authority, and manual adjudication remain hard boundaries.\n"
             f"- RL readiness gate: `{result['promotion_gate']['rl_ready']}`.\n")

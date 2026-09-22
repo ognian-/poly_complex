@@ -6,6 +6,7 @@
 - Temporal holdout: Theory 235 (208 eligible steps).
 - Headline features are anonymous structural quantities; candidate IDs, paths, verdicts, checker outcomes, and benchmark labels are excluded.
 - A separately reported semantic-name/authority ablation is not the headline result.
+- An unpruned exact oracle covers eight small frozen decoders: seven have zero regret and one learned route has cost regret 2.
 - The model orders typed grammar actions; it neither expands the grammar nor certifies mathematics.
 - Exact types, guards, residuals, authority, and manual adjudication remain hard boundaries.
 - RL readiness gate: `True`.

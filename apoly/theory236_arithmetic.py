@@ -297,6 +297,46 @@ def monoid_power_theorem(bound=80, max_exponent=8):
             "authority": "exact for Z/m power maps; not an arbitrary finite or noncommutative monoid theorem"}
 
 
+def radical(n):
+    return math.prod(prime_factors(n))
+
+
+def v2(n):
+    value = 0
+    while n and n % 2 == 0:
+        value += 1; n //= 2
+    return value
+
+
+def cyclotomic_values_at_two(bound=120):
+    values = {1: 1}
+    # 2^n-1 = product_{d|n} Phi_d(2).
+    for n in range(2, max(bound, 341) + 1):
+        proper = [d for d in range(1, n) if n % d == 0]
+        denominator = math.prod(values[d] for d in proper)
+        values[n] = (2 ** n - 1) // denominator
+    clients, mismatches = [], []
+    for n in range(2, bound + 1):
+        factors = prime_factors(n)
+        squarefree = all(exponent == 1 for exponent in factors.values())
+        expected_minus = n // radical(n)
+        expected_plus = min(factors) if squarefree else 1
+        row = {"n": n, "Phi_n_2": str(values[n]),
+               "v2_minus": v2(values[n] - 1), "expected_minus": expected_minus,
+               "v2_plus": v2(values[n] + 1), "expected_plus": expected_plus,
+               "squarefree": squarefree}
+        clients.append(row)
+        if row["v2_minus"] != expected_minus or row["v2_plus"] != expected_plus:
+            mismatches.append(row)
+    return {"theorem": "v2(Phi_n(2)-1)=n/rad(n); v2(Phi_n(2)+1) is the least prime factor for squarefree n and one otherwise",
+            "bound": bound, "clients": clients, "mismatches": mismatches,
+            "pseudoprime_341_observer": {"n": 341, "v2_minus": v2(values[341]-1),
+                                          "v2_plus": v2(values[341]+1),
+                                          "expected_plus": 11},
+            "hostile_n15": next(row for row in clients if row["n"] == 15),
+            "efficiency_guard": "computing Phi_n(2) explicitly is not an efficient integer-factorization algorithm"}
+
+
 def monoid_packet(bound=200):
     clients, all_count, all_witness = [], True, True
     for n in range(2, bound + 1):
@@ -328,11 +368,13 @@ def build(write=False):
     aks = bounded_aks()
     monoid = monoid_packet()
     powers = monoid_power_theorem()
+    cyclotomic = cyclotomic_values_at_two()
     result = seal({
         "schema": "Theory236-arithmetic-v1",
         "BoundedAKS": aks,
         "MonoidZeroFactorization": monoid,
         "MonoidPowerMapTheorem": powers,
+        "CyclotomicFactorObserver": cyclotomic,
         "interaction": "transient-cycle and automata coordinates may schedule guarded tests, but none replaces the full AKS packet or manufactures a nontrivial idempotent",
         "hostile_controls": {
             "one_quotient": aks["single_fold_composite_passers_below_701"],
@@ -360,6 +402,10 @@ def build(write=False):
         "power_tail_period_exact": not powers["tail_period_mismatches"],
         "power_idempotent_criterion_exact": not powers["idempotent_criterion_mismatches"],
         "hostile_orbit_misses_idempotent": not powers["hostile_m15_x3_k3"]["support_reached"],
+        "cyclotomic_119_clients": len(cyclotomic["clients"]) == 119,
+        "cyclotomic_valuations_exact": not cyclotomic["mismatches"],
+        "cyclotomic_341_extracts_11": cyclotomic["pseudoprime_341_observer"]["v2_plus"] == 11,
+        "cyclotomic_n15_not_prime_certificate": cyclotomic["hostile_n15"]["v2_minus"] == 1,
         "zero_promotions": result["automatic_promotions"] == 0,
     }
     panel = finalize_panel({"schema": "Theory236-arithmetic-panel-v1",

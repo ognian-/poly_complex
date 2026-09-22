@@ -1,0 +1,3 @@
+# Theory 241 pair-plane IVHS separator
+
+For a single plane, the exact Jacobian multiplication rank is 36, matching the plane incidence codimension. For a line-sharing difference `(q_a-q_b)q_cq_d`, the rank is 64, while the ordered pair-plane incidence has codimension 67. The three extra Hodge tangent directions are exactly the quadratic deformations along the common line, with basis `x0^2,x0*x1,x1^2`; they smooth the reducible pair to a quadric. The sum class has the same rank 64 and is explained by the quadric incidence, but the difference class is not. Thus first IVHS cannot distinguish an obstructed/nonreduced anti-class Hodge locus from genuine replacement cycles. The polarized second response on this three-dimensional space is now the decisive finite test.

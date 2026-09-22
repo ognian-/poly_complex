@@ -1,0 +1,5 @@
+# Theory 241 higher-cycle divisor obstruction
+
+On the natural integral slice `Z_b={ell_1b=0}`, the ratio `(x-T^4)/(x+T^4)` has divisor `sum_c(Q_+,bc-Q_-,bc)`; root ratios produce only sign-symmetric differences. Including the symmetric `Z'_c` slices gives a rank-78 divisor space in the 128-component carrier. The desired `sign-minus tensor Aug_b tensor Aug_c` packet has rank 49, and an exact rank calculation shows zero intersection with that divisor space. Thus no refinement of the obvious one-root ratios can produce even one target augmentation generator.
+
+A different construction succeeds. Over the ordered DVR, multiply each generic plane difference by the uniformizer class `{r}`. The decomposable higher cycle `(P_+,r)-(P_-,r)` is closed on the generic fibre, and localization gives `(Q_++P_0)-(Q_-+P_0)=Q_+-Q_-`. Augmentation therefore constructs 49 independent higher cycles with the desired nonzero boundaries. This fills the selected ordered external-boundary branch; descent and the singular regulator remain open.

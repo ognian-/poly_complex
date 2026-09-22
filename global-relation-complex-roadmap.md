@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--241 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--242 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -14,6 +14,43 @@ executable evidence.
 The governing rule is:
 
 > **Freeze evidence, not ontology.**
+
+## Theory 242 -- exact pure-slice response and sign-period separation
+
+The Theory 241 three-dimensional anti-plane Hodge tangent excess now has
+an exact second-order calculation at a smooth signed-Fermat fibre. Five
+first-order-annihilating pole-two observers give a polarized rank-five
+response. On the explicit pure complement the quadratic obstruction
+ideal is `(A², AB, B²+2AC, BC, C²)`, with maximal radical and a
+length-five quotient. Every nonzero pure complement direction is blocked
+to second order, even with arbitrary ambient acceleration. The mixed
+incidence/complement Hessian and full local Hodge scheme remain open.
+
+The ordered plane-difference family also carries a native rank-one
+relative rational Chow projector with denominator 98. Its generator
+changes sign under pair swap, but the projector descends to the unordered
+open. The nested collision cover separates the order-four kernel from
+the sign quotient: only the latter kills ordinary trace on the selected
+rank-49 lattice. The selected Casimir is a subprojector of the rank-301
+minus-one vanishing projector, leaving a rank-252 unresolved complement.
+
+A closed difference-ray construction supplies 64 local Gelfand--Leray
+periods in the collision normal form. Their Fourier transform separates
+all 49 selected directions, while unweighted phase average is zero.
+The period scales as `t^(3/2)` and carries the same sign character.
+This is local Gamma/Mellin evidence, not a native Fox H contour or a
+global rational filtered comparison. The psRDIC chart records its real
+valuation separately from integer incidence degree.
+
+The highest-value successor has **two exact inputs**: calculate mixed
+incidence/complement second response on the same smooth family, and
+construct a same-family rational filtered Gauss--Manin comparison from
+the local period tensor to the Chow Casimir, retaining orientation and
+2-primary data. The analogous sign-square pattern is a candidate to
+test, not an identification. The arbitrary `(X, alpha)` coverage gap of
+classical Hodge is unchanged. The three other standing benchmark clients
+have no change this campaign. See [Theory 242](theory242.md) for the
+scoped synthesis and authority boundaries.
 
 ## Theory 241 -- componentwise Hodge return and collision derivative
 

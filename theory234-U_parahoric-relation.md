@@ -1,0 +1,7 @@
+# Unipotent-resolved parahoric fibre: cross-lineage relation
+
+**Claim 234.341.** the 81 apartment addresses form an explicit class-three U(F3) torsor with derived order nine and center order three. The relation enters the atlas without identifying its carriers.
+
+Theory234 follows freeze evidence, not ontology; this receipt records a scoped mathematical state, not automatic theorem promotion.
+
+Authority: see [Theory234-U_parahoric-relation-v1.json](evidence/Theory234-U_parahoric-relation-v1.json) and [theory234-U_parahoric-phase-panel.json](theory234-U_parahoric-phase-panel.json).

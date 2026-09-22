@@ -28,8 +28,8 @@ search as the final shape of the theory.
    it before execution and close it only when the requested scope is complete.
 3. Advance the primary discovery frontier. Benchmarks and literature must
    stress and enrich that frontier, not replace it.
-4. Run the recurrent benchmark halo and corpus-observatory lanes described
-   below.
+4. Run the recurrent benchmark halo, corpus-observatory, and verifier-
+   constrained trajectory-policy lanes described below.
 5. Adjudicate candidates with receiver-local mathematics. Search, agreement
    among agents, and source proximity never promote a claim automatically.
 6. Validate in proportion to the claim: exact checks, hostile examples,
@@ -84,6 +84,32 @@ or combine roles rather than silently omitting a lane.
   authority boundaries. A computational receipt or formal shadow is not a
   kernel-checked proof of deeper analytic or geometric claims.
 
+## Recurring trajectory-policy lane
+
+Every substantial campaign advances or at least evaluates the verifier-
+constrained Atlas Trajectory Synthesis lane.  The learned component ranks
+typed construction actions; it never proves, promotes, or mutates the atlas.
+
+- Export canonical, version-pinned trajectories from proof forests, search
+  traces, hostile controls, and manual adjudications.  Generated companion
+  receipts are one mathematical family, not independent training examples.
+- Run deterministic typed execution and exact guard rejection around every
+  learned proposal.  Manual receiver-local adjudication remains the only
+  promotion boundary and `automatic_promotions = 0` remains invariant.
+- Report temporal and whole-lineage holdouts, hostile abstention, useful
+  partial constructions, effective sample size, leakage audits, and equal-
+  checker-budget comparisons with symbolic baselines.  Candidate volume and
+  model confidence are not success criteria.
+- Start with cheap baselines and supervised ranking.  Return-conditioned or
+  reinforcement training requires an explicit campaign-local readiness gate;
+  it is never enabled merely because the lane is recurring.
+- Keep schemas, code, model cards, digests, and evaluation receipts in this
+  repository.  Store weights and large training artifacts under
+  `/home/ogi-agent/poly-ml`, addressed by content hash; do not commit large
+  binary checkpoints to the mathematical repository.
+- A no-path output is always bounded by the frozen atlas, grammar, visible
+  slice, model, and search budget, and must record reopening conditions.
+
 ## Records and commits
 
 - Keep individual `work-*.md` records and evidence artifacts as the fine-grain
@@ -102,6 +128,9 @@ or combine roles rather than silently omitting a lane.
   blind/conditioned passes, role packets, authority rules, and cadence.
 - [`corpus-observatory.md`](corpus-observatory.md): read-only 2026-corpus intake,
   recurring reader roles, and the literature authority pipeline.
+- [`atlas-trajectory-synthesis-protocol.md`](atlas-trajectory-synthesis-protocol.md):
+  recurring learned proposal lane, deterministic environment, data and
+  leakage rules, evaluation, storage, and authority boundary.
 - [`global-relation-complex-roadmap.md`](global-relation-complex-roadmap.md):
   long-range mathematical direction and the current global-atlas program.
 

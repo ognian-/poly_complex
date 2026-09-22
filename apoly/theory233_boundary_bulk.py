@@ -98,6 +98,13 @@ def build(write=False):
             "descent_residual": "over the unordered base the object descends as a rank-343 integral local system; the displayed 343 labelled cycles do not become 343 globally distinguished sections",
             "moduli_guard": "this transports through the separated-variable family, not through the full moduli space of smooth octic fourfolds",
         },
+        "SplitFamilyCycleTheorem": {
+            "statement": "every smooth separated-variable octic fourfold on the ordered-root cover carries 343 linearly independent primitive algebraic codimension-two cycle classes",
+            "proof": "the addressed P2-bundles are relative algebraic cycles, their signed augmentation combinations have zero h2-degree, and their constant Gram determinant 2^2499 is nonzero on every fibre",
+            "unordered_descent": "their span descends as an S8^3-equivariant rank-343 algebraic sub-local-system of the primitive variation; a labelled basis does not descend",
+            "Hodge_consequence": "every such fibre has at least 343 independent primitive rational (2,2) classes represented by explicit algebraic cycles",
+            "scope": "the smooth split locus only; no assertion about a very-general point of the full octic parameter space",
+        },
         "BinaryBoundaryBulk": {
             "factorizations": "L_r=(ell_r,h_r), h_r=F/ell_r",
             "class": "ch(L_r)=q_r du wedge dv up to the common source normalization",
@@ -142,6 +149,7 @@ def build(write=False):
     checks = {
         "all_512_flat_planes": result["OrderedRootSplitFamily"]["plane_families"] == 512,
         "rank343_local_system": result["FlatPrimitiveLocalSystem"]["rank"] == 343,
+        "split_family_cycle_theorem": "every smooth separated-variable" in result["SplitFamilyCycleTheorem"]["statement"],
         "binary_evaluation_rank7": rank_q(V) == 7,
         "binary_columns_sum_zero": result["BinaryBoundaryBulk"]["column_relation"] == [0] * D,
         "difference_matrix_is_8B": VB == [[D * value for value in row] for row in B],

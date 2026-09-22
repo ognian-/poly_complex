@@ -131,6 +131,15 @@ def build(write=False):
             "fold": "G times_N (standard apartment chambers) -> building chambers",
             "residual": "forgetting the apartment address loses an 81-element fibre together with torus isotropy and transition data",
         },
+        "UnipotentFibreTheorem": {
+            "Borel_order": torus_order * (P ** 4),
+            "positive_roots": 4,
+            "unipotent_radical_order": P ** 4,
+            "BN_pair_identification": "for a fixed chamber c, apartments containing c are B/(B intersect N)=B/T; in the split BN-pair this is the underlying U(F3)-torsor",
+            "fibre_equals_unipotent_order": fibre == P ** 4,
+            "consequence": "the 81-fold residual is precisely the positive-root/unipotent datum discarded by restricting the building to one apartment",
+            "guard": "the fibre is naturally a U-torsor after a base apartment/chamber choice, not a canonically based copy of U",
+        },
         "Theory232ReceiverComparison": {
             "full_normalizer": "the Theory230/231 order-32 apartment normalizer is the finite N=T(F3) semidirect W",
             "minimal_groupoid": "quotienting one central C2 gives the order-16 Q used in Theory232; its residual C2 kernel is the remaining torus action invisible on chambers",
@@ -170,6 +179,7 @@ def build(write=False):
         "apartment_count1620": apartment_count == 1620,
         "addressed_count12960": addressed_chambers == 12960,
         "fibre81": fibre == 81,
+        "fibre_is_unipotent_radical": result["UnipotentFibreTheorem"]["fibre_equals_unipotent_order"] and result["UnipotentFibreTheorem"]["Borel_order"] == 324,
         "three_open_geometric_interfaces": len(result["ParahoricReductionInterface"]["still_open"]) == 3,
         "four_hostile_controls": len(result["HostileControls"]) == 4,
         "zero_automatic_promotions": result["automatic_promotions"] == 0,

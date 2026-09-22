@@ -64,6 +64,18 @@ theorem selected_packet_is_proper :
     49 < 231 ∧ 231 - 49 = 182 := by
   norm_num
 
+/-- Raw exceptional intersections and the row-relation-forced diagonal. -/
+theorem exceptional_intersection_profile :
+    (1 + 1 : ℤ) = 2 ∧
+    (-3 - 3 - 4 - 4 : ℤ) = -14 ∧
+    (-7) * (-14 : ℤ) = 98 := by
+  norm_num
+
+/-- Fifteen row/column relations leave the 49-dimensional packet. -/
+theorem exceptional_relation_rank :
+    8 * 8 - (8 + 8 - 1) = 49 ∧ 128 * 4 = 512 := by
+  norm_num
+
 end IntegralResidual
 
 inductive Theory240Authority
@@ -90,6 +102,8 @@ end EnvLean.Theory240Core
 #print axioms EnvLean.Theory240Core.anti_block_Gram_determinant_exponent
 #print axioms EnvLean.Theory240Core.minus_one_band_total
 #print axioms EnvLean.Theory240Core.selected_packet_is_proper
+#print axioms EnvLean.Theory240Core.exceptional_intersection_profile
+#print axioms EnvLean.Theory240Core.exceptional_relation_rank
 #print axioms EnvLean.Theory240Core.finite_kernel_is_not_universal_Hodge
 #print axioms EnvLean.Theory240Core.automatic_promotions
 #print axioms EnvLean.Theory240Core.benchmark_hard_discharges

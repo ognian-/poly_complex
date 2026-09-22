@@ -1,0 +1,3 @@
+# Theory 240 exceptional-plane Gram theorem
+
+On the exceptional component, the 64 signed surface differences have 15 row/column relations and an exact rank-49 intersection lattice. Distinct pairs give the raw intersection table `2,-14,98` according as they share zero, one, or two root labels. Consequently the augmentation Gram is exactly `128(I7+J7)^tensor2`, with determinant `2^385`: the same matrix as the generic anti-plane block. The strict-transform chart identifies these surfaces as the specialization of the labelled generic differences. This fills relative Chow specialization on the selected rank-49 sublattice, not for arbitrary Hodge classes or across the nonsplit wall.

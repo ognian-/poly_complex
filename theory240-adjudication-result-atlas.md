@@ -1,0 +1,7 @@
+# Complete manual candidate adjudication: result atlas consequence
+
+**Claim 240.516.** all forty-one candidates receive receiver-local decisions with four disposition classes and zero automatic promotion. The scoped theorem, construction, obstruction, or negative result is retained. The result receives an append-only typed address; search and literature proximity cannot promote it.
+
+Theory240 freezes evidence rather than ontology. Search and literature expose candidates; exact calculations, source hypotheses, hostile controls, and receiver-local mathematical judgment determine authority.
+
+Authority: see [Theory240-adjudication-result-atlas-v1.json](evidence/Theory240-adjudication-result-atlas-v1.json) and [theory240-adjudication-phase-panel.json](theory240-adjudication-phase-panel.json).

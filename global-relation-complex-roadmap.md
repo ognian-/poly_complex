@@ -15,6 +15,39 @@ The governing rule is:
 
 > **Freeze evidence, not ontology.**
 
+## Theory 249 — labelled Hodge separators and finite filtered certificates
+
+The later Theory 249 campaign adds a useful *negative* native comparison:
+the selected Theory 248 flat octic class has reduced Hodge locus equal to
+the split axis in an explicit two-parameter nonsplit slice. This changes
+the next search question from “spread this labelled class” to “find a new
+flat Hodge class, or a new direction, that survives the same-family period
+test and can be realized algebraically.” Its curve-factor semistable
+boundary, rank-two integral Gram block and restricted DB companion are
+separate coordinates, not substitutes for exceptional fourfold Chow,
+full integral saturation or the normalized filtered-period square.
+
+`FilteredSPC` introduces a checkable finite-target constructor: solve
+same-grade dependencies with actual local solvers, then require a uniform
+positive-gain return. The Lean-checked finite kernel and Hensel/chain
+pilots expand the atlas's filtered construction vocabulary. The
+Matrix–Schubert ETP proof archive remains a deliberately negative
+adapter instance until an additive proof filtration and effective
+quotients are constructed. Its 256 ordered routes and higher comparison
+cells remain intact; search may share prefixes but cannot merge them by
+endpoint alone. The trajectory policy evaluated this lane without a
+learned update. This is an addition to the global relation complex's
+typing and falsifier repertoire, not a claim of universal compression.
+
+The successor should combine new-class nonsplit Hodge search, the
+regular fourfold boundary/exceptional-Chow receiver, the full
+line-plus-nonline integral inclusion matrix, and a genuine filtered
+proof-fibre adapter if one can be certified. Reopen blocked contacts
+when new native input sorts appear. All unrestricted Hodge and other
+standing hard gates remain open.
+
+> **Freeze evidence, not ontology.**
+
 ## Theory 248 — relative cycle transport and an explicit nonline receiver
 
 The Hodge detour now has a native algebraic answer to one previously open

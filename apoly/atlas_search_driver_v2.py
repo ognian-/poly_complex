@@ -27,6 +27,7 @@ AXES = (
     "stratum", "level", "variance", "metric",
 )
 HARD_AXES = ("authority", "quantifier")
+COARSE_SLICE_LIMIT = 192
 
 
 def words(value) -> set[str]:
@@ -190,6 +191,7 @@ class AdaptiveAtlasSearchDriver:
         self._record_cache = {}
         self.payloads_copied = 0
         self._overlay_neighbors = self._build_overlay_neighbors()
+        self._coarse_selection = {}
 
     def close(self):
         self.atlas.connection.close()
@@ -266,26 +268,79 @@ class AdaptiveAtlasSearchDriver:
             frontier = nxt
         return out
 
+    def _coarse_match_ids(self, source, pattern):
+        """Select one lineage representative at a time under the old slice cap.
+
+        Each matching record is distinct within a source. ID order is stable
+        within a lineage, and the lineage name breaks round ties. Empty lineage
+        is one explicit ``unclassified`` family, not a wildcard. This is a
+        retrieval diversity heuristic, not a typed or mathematical judgment.
+        """
+        if source == "labels":
+            matches = """SELECT id, COALESCE(NULLIF(lineage, ''), 'unclassified') AS family
+                         FROM records
+                         WHERE lower(coalesce(name,'')) LIKE ?
+                            OR lower(coalesce(lineage,'')) LIKE ?
+                            OR lower(coalesce(carrier,'')) LIKE ?"""
+            parameters = (pattern, pattern, pattern)
+        elif source in {"features", "route_steps", "guards"}:
+            matches = f"""SELECT DISTINCT records.id,
+                                  COALESCE(NULLIF(records.lineage, ''), 'unclassified') AS family
+                           FROM {source} JOIN records ON records.id = {source}.record_id
+                           WHERE lower({source}.token) LIKE ?"""
+            parameters = (pattern,)
+        else:
+            raise ValueError(f"unknown coarse retrieval source: {source}")
+        rows = self.atlas.connection.execute(f"""
+            WITH matches AS ({matches}),
+            ranked AS (
+                SELECT id, family,
+                       ROW_NUMBER() OVER (PARTITION BY family ORDER BY id) AS family_rank,
+                       COUNT(*) OVER () AS matched_records
+                FROM matches
+            )
+            SELECT id, family, matched_records FROM ranked
+            ORDER BY family_rank, family, id LIMIT {COARSE_SLICE_LIMIT}
+        """, parameters).fetchall()
+        total = rows[0][2] if rows else 0
+        receipt = {
+            "source": source, "matched_records": total,
+            "selected_records": len(rows),
+            "selected_lineages": len({row[1] for row in rows}),
+            "omitted_by_slice_cap": total - len(rows),
+        }
+        return [row[0] for row in rows], receipt
+
     def _coarse_universe(self, query):
         # Expected targets are evaluation labels and never seed retrieval.
+        # Overlay and explicit/local seeds bypass the per-token source cap.
         wanted = words(query.required_tokens + query.optional_tokens +
                        tuple(x for channel in query.channels for x in channel))
         ids = set(self.overlay)
-        con = self.atlas.connection
+        slices = []
         for token in sorted(wanted):
             pattern = "%" + token + "%"
             if not query.mask_labels:
-                ids.update(x[0] for x in con.execute(
-                    "SELECT id FROM records WHERE lower(coalesce(name,'')) LIKE ? OR lower(coalesce(lineage,'')) LIKE ? OR lower(coalesce(carrier,'')) LIKE ? LIMIT 192",
-                    (pattern, pattern, pattern)))
-            ids.update(x[0] for x in con.execute(
-                "SELECT record_id FROM features WHERE lower(token) LIKE ? LIMIT 192", (pattern,)))
-            ids.update(x[0] for x in con.execute(
-                "SELECT record_id FROM route_steps WHERE lower(token) LIKE ? LIMIT 192", (pattern,)))
-            ids.update(x[0] for x in con.execute(
-                "SELECT record_id FROM guards WHERE lower(token) LIKE ? LIMIT 192", (pattern,)))
+                matched, receipt = self._coarse_match_ids("labels", pattern)
+                ids.update(matched)
+                slices.append({"token": token, **receipt})
+            for source in ("features", "route_steps", "guards"):
+                matched, receipt = self._coarse_match_ids(source, pattern)
+                ids.update(matched)
+                slices.append({"token": token, **receipt})
         seeds = {x for channel in query.channels for x in channel if self._exists(x)}
         ids.update(self._local_ids(seeds, query.hops))
+        self._coarse_selection = {
+            "method": "lineage-round-robin-then-id/v1",
+            "slice_limit": COARSE_SLICE_LIMIT,
+            "slices": slices,
+            "truncated_slices": sum(row["omitted_by_slice_cap"] > 0 for row in slices),
+            # The same record can match multiple slices; this is not a count
+            # of unique records absent from the final union.
+            "omitted_matching_rows_across_slices": sum(
+                row["omitted_by_slice_cap"] for row in slices),
+            "explicit_and_local_seed_ids_bypass_cap": True,
+        }
         return [self.record(x) for x in sorted(ids) if self._exists(x)]
 
     def _repair(self, record, query):
@@ -446,7 +501,9 @@ class AdaptiveAtlasSearchDriver:
         recovered = sorted(set(query.expected_targets) & selected_ids)
         result = {
             "query": asdict(query),
-            "stages": {"coarse_records": len(coarse), "fine_records": len(fine), "beam_width": query.beam_width},
+            "stages": {"coarse_records": len(coarse), "fine_records": len(fine),
+                       "beam_width": query.beam_width,
+                       "coarse_selection": self._coarse_selection},
             "strict": strict, "adapter_relaxed": relaxed,
             "multi_input": [x for x in joins if x["admissible"]],
             "horns": horns, "residual_followups": residuals, "rejected": rejected,

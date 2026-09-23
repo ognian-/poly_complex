@@ -32,6 +32,8 @@ PARENT_CONE_SOURCE_SHA256 = "2a59abe8eb7b57f6bfd68f2ec85c4c4b452824e114e1924e92b
 MAX_DEPTH = 8
 MAX_HOLES = 3
 MAX_ROUTES = 24
+MAX_OVERFLOW_DIAGNOSTICS = 24
+MAX_PROPOSAL_QUESTIONS = 64
 
 
 def port(sort: str, coefficient: str = "Q", branch: str = "ordered-s",
@@ -223,12 +225,115 @@ class Constructor:
         self.rules = tuple(rules)
         self.guards = frozenset(certified_guards)
         self.rejections: list[dict[str, Any]] = []
+        # These are exploratory side channels, never executable solve() rows.
+        self.overflow_partials: list[dict[str, Any]] = []
+        self.overflow_pruned_count = 0
+        self.proposal_questions: list[dict[str, Any]] = []
         self.calls = 0
 
     def reject(self, path, name, reason, detail=None):
         if len(self.rejections) < 256:
             self.rejections.append({"path": path, "attempt": name,
                                     "reason": reason, "detail": detail})
+
+    @staticmethod
+    def step(rule, inputs, output):
+        return {"rule": rule.name, "inputs": inputs, "output": output,
+                "shape": rule.shape, "hard_guards": rule.hard_guards,
+                "guard_debt": rule.guard_debt, "residual": rule.residual,
+                "evidence": rule.evidence, "rule_authority": rule.authority,
+                "execution_authority": "typed-plan-only"}
+
+    @staticmethod
+    def obligation_count(holes, substitution):
+        """Count occurrence-addressed obligations, not interchangeable sorts.
+
+        Sharing requires an explicit identical obligation/context/occurrence
+        contract and unrestricted resources. Generated holes have no such
+        contract, so even identical substituted ports remain separate.
+        """
+        obligations = set()
+        for index, hole in enumerate(holes):
+            sharing = hole.get("share")
+            if (isinstance(sharing, dict) and sharing.get("resource") == "unrestricted"
+                    and all(sharing.get(key) is not None for key in
+                            ("obligation_id", "context", "occurrence"))):
+                identity = ("explicit-share",
+                            json.dumps(sharing["obligation_id"], sort_keys=True, default=str),
+                            json.dumps(sharing["context"], sort_keys=True, default=str),
+                            json.dumps(sharing["occurrence"], sort_keys=True, default=str))
+            else:
+                identity = ("distinct-appearance", index)
+            obligations.add((identity, substitute(hole["expected"], substitution)))
+        return len(obligations)
+
+    def retain_overflow(self, path, rule, inputs, output, index, state):
+        self.overflow_pruned_count += 1
+        env = state["substitution"]
+        holes = [{**hole, "expected": substitute(hole["expected"], env)}
+                 for hole in state["holes"]]
+        pending = [{"id": f"?{path}/{rule.name}[{i}]",
+                    "expected": substitute(term, env),
+                    "reason": "not-expanded-after-hole-cap"}
+                   for i, term in enumerate(inputs) if i > index]
+        confirmed_steps = [
+            {**step, "inputs": [substitute(term, env) for term in step["inputs"]],
+             "output": substitute(step["output"], env)}
+            for step in state["steps"]]
+        proposed_step = self.step(rule, [substitute(term, env) for term in inputs],
+                                  substitute(output, env))
+        row = {
+            "path": path, "rule": rule.name, "status": "stopped-by-search-budget",
+            "authority": "proposal-only-not-executable", "pruning_reason": "max-holes-exceeded",
+            "hole_limit": MAX_HOLES,
+            "independent_obligation_count": self.obligation_count(holes, env),
+            "holes": holes, "unexpanded_inputs": pending,
+            "confirmed_steps": confirmed_steps, "proposed_step": proposed_step,
+            "skeleton_rules": [step["rule"] for step in state["steps"]] + [rule.name],
+            "visible_seed_ids": sorted({seed.id for seed in state["leaves"]}),
+            "guard_debt": sorted(set(state["debt"] + list(rule.guard_debt))),
+            "residuals": sorted(set(state["residuals"] +
+                                    ([] if rule.residual == "none" else [rule.residual]))),
+            "substitution": {name: substitute(value, env) for name, value in sorted(env.items())},
+            "stopped_before_expanding_remaining_inputs": bool(pending),
+        }
+        if row not in self.overflow_partials:
+            self.overflow_partials.append(row)
+            # Rootward diagnostics survive a flood of deeper search branches.
+            self.overflow_partials.sort(key=lambda item: (
+                item["path"].count("/"), item["path"], item["rule"],
+                item["independent_obligation_count"],
+                [hole["id"] for hole in item["holes"]]))
+            del self.overflow_partials[MAX_OVERFLOW_DIAGNOSTICS:]
+
+    def retain_proposal_question(self, expected, substitution, path,
+                                 same_sort_seeds, same_sort_rules):
+        normalized = substitute(expected, substitution)
+        overflow = any(row["path"] == path for row in self.overflow_partials)
+        failures = [row for row in self.rejections if row["path"] == path]
+        blocked_by_type = bool(failures) and all(
+            row["reason"] in {"hard-type-unification", "hard-output-unification"}
+            for row in failures)
+        state = ("stopped-by-search-budget" if overflow else
+                 "no-compatible-visible-producer" if blocked_by_type else
+                 "visible-producer-incomplete-or-guarded")
+        question = {
+            "path": path, "expected": normalized,
+            "status": state, "authority": "proposal-only-not-executable",
+            "question": ("Is there another native producer for this exact typed context?"
+                         if normalized[2][4] == const("native") else
+                         "Is there another producer for this exact typed context?"),
+            "visible_same_sort_seeds": sorted(seed.id for seed in same_sort_seeds),
+            "visible_same_sort_rules": sorted(rule.name for rule in same_sort_rules),
+            "visible_rejections": [{"attempt": row["attempt"], "reason": row["reason"]}
+                                   for row in failures],
+            "does_not_discharge_hard_rejections": True,
+        }
+        if question not in self.proposal_questions:
+            self.proposal_questions.append(question)
+            self.proposal_questions.sort(key=lambda item: (
+                item["path"].count("/"), item["path"], repr(item["expected"])))
+            del self.proposal_questions[MAX_PROPOSAL_QUESTIONS:]
 
     def solve(self, expected, substitution=None, depth=MAX_DEPTH, path="target"):
         self.calls += 1
@@ -272,37 +377,38 @@ class Constructor:
                                                 f"{path}/{rule.name}[{index}]")
                         for child in child_rows:
                             holes = state["holes"] + child["holes"]
-                            if len(holes) > MAX_HOLES:
-                                continue
-                            following.append({"substitution": child["substitution"],
+                            merged = {"substitution": child["substitution"],
                                 "steps": state["steps"] + child["steps"],
                                 "leaves": state["leaves"] + child["leaves"],
                                 "holes": holes, "debt": state["debt"] + child["debt"],
                                 "residuals": state["residuals"] + child["residuals"],
-                                "cost": state["cost"] + child["cost"]})
+                                "cost": state["cost"] + child["cost"]}
+                            if self.obligation_count(holes, child["substitution"]) > MAX_HOLES:
+                                self.retain_overflow(path, rule, inputs, output, index, merged)
+                                continue
+                            following.append(merged)
                     partial = following[:MAX_ROUTES]
                     if not partial:
                         break
                 for state in partial:
-                    step = {"rule": rule.name, "inputs": inputs, "output": output,
-                            "shape": rule.shape, "hard_guards": rule.hard_guards,
-                            "guard_debt": rule.guard_debt, "residual": rule.residual,
-                            "evidence": rule.evidence, "rule_authority": rule.authority,
-                            "execution_authority": "typed-plan-only"}
-                    state["steps"].append(step)
+                    state["steps"].append(self.step(rule, inputs, output))
                     state["debt"].extend(rule.guard_debt)
                     if rule.residual != "none":
                         state["residuals"].append(rule.residual)
                     state["cost"] += rule.cost
                     rows.append(state)
-        # Only an absent producer may become a latent input.  A present but
-        # incompatible seed/rule is hard-blocked, never laundered into ?target.
+        # Only an absent producer may become a strict latent input. A present
+        # but incompatible producer stays hard-blocked. Its failure may still
+        # invite a separate, proposal-only question about another producer.
         if not rows and not same_sort_seeds and not same_sort_rules:
             row = empty_state(substitution)
             row["holes"] = [{"id": f"?{path}", "expected": expected,
                              "reason": "no-visible-constructor-or-seed"}]
             row["cost"] = 1
             rows.append(row)
+        elif not rows:
+            self.retain_proposal_question(expected, substitution, path,
+                                          same_sort_seeds, same_sort_rules)
         rows.sort(key=lambda row: (len(row["holes"]), len(set(row["debt"])),
                                    row["cost"], [x["rule"] for x in row["steps"]]))
         return rows[:MAX_ROUTES]
@@ -379,6 +485,9 @@ def run_chart(chart, seeds, rules=RULES):
             row["status"] == "syntactic-complete-checker-ready" for row in packets),
         "partial_count": sum(row["status"] == "partial-latent" for row in packets),
         "packets": packets, "hard_rejections": executor.rejections,
+        "overflow_partials": executor.overflow_partials,
+        "overflow_pruned_count": executor.overflow_pruned_count,
+        "proposal_questions": executor.proposal_questions,
         "rejection_histogram": dict(sorted(Counter(row["reason"] for row in executor.rejections).items())),
         "authority": "typed-constructor-output-only; no mathematical promotion",
     }

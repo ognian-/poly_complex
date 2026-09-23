@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--252 frontier updates; opened 2026-09-04 after Theory 65**.
+Theory 239--253 frontier updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -14,6 +14,26 @@ executable evidence.
 The governing rule is:
 
 > **Freeze evidence, not ontology.**
+
+## Theory 253 — concrete filtered bridge and global search visibility
+
+The rational-jet simple-root return is now formalized branch-locally through
+finite quotients and a compatible formal limit. An unlike coupled two-term
+HPL receiver verifies finite transfer identities. A post-enumeration ETP
+prefix module preserves two addressed routes and an archived higher-cell
+address, while exact hostiles keep the native pre-enumeration grade open.
+The whole existing atlas/grammar/coordinate corpus is indexed for retrieval,
+but only the source-reviewed mechanism subset has operation addresses.
+Prospective four-question search remained bounded-negative before a separate
+manual Mellin/pole-order separator; later feedback exposed a guarded finite
+recipe but no contour map or search first-origin discovery. Independent review
+corrected code/provenance defects before publication. The benchmark halo is
+unchanged, and the policy lane remains no-update. See [Theory 253](theory253.md).
+
+The next high-value cuts are a native ETP history return, genuinely longer
+chain transfer, and source-native guarded contour transport. Search should
+target exact missing producer ports with prospective effort accounting, not
+interpret all indexed metadata as an executable global grammar.
 
 ## Theory 252 — native finite comparison and a metric descent guard
 

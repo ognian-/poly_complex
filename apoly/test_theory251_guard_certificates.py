@@ -70,6 +70,25 @@ class GuardCertificateTests(unittest.TestCase):
                                      bindings={"boundary": "b"}, evidence="receipt",
                                      issuer="reviewer")
 
+    def test_incident_map_invalidates_but_unrelated_map_does_not(self):
+        s = self.initial()
+        cert = s["guard_certificates"][0]
+        unrelated = append_probe(s, {"id": "unrelated-map", "candidate_id": "c",
+                                     "outcome": "inconclusive", "evidence": "typed",
+                                     "new_objects": {"x": {"sort": "Other", "category": "other"},
+                                                     "y": {"sort": "Other", "category": "other"}},
+                                     "new_maps": {"xy": {"source": "x", "target": "y",
+                                                         "authority": "candidate"}}})
+        self.assertTrue(certificate_applies(unrelated, cert,
+                                            {"boundary": "b", "observer": "o"}))
+        incident = append_probe(s, {"id": "incident-map", "candidate_id": "c",
+                                    "outcome": "narrowed-hypothesis", "evidence": "typed",
+                                    "new_objects": {"x": {"sort": "Other", "category": "other"}},
+                                    "new_maps": {"bx": {"source": "b", "target": "x",
+                                                        "authority": "candidate"}}})
+        self.assertFalse(certificate_applies(incident, cert,
+                                             {"boundary": "b", "observer": "o"}))
+
     def test_typed_map_only_enters_through_probe(self):
         s = state()
         report = append_probe(s, {"id": "map", "candidate_id": "candidate",

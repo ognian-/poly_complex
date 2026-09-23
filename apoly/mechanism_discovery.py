@@ -134,7 +134,7 @@ def validate_state(state: dict) -> None:
 
 def _certificate_dependencies(state: dict, bindings: dict[str, str],
                               source_versions: dict[str, str]) -> dict:
-    """Snapshot only the bound occurrences and their incident facts.
+    """Snapshot bound occurrences and every incident relation/map fact.
 
     This is intentionally conservative: a new fact incident to a bound object
     changes the fingerprint. An unrelated object or relation does not.
@@ -144,12 +144,15 @@ def _certificate_dependencies(state: dict, bindings: dict[str, str],
         raise ValueError("certificate binding names absent object")
     relations = sorted((tuple(rel) for rel in state["relations"]
                         if rel[1] in ids or rel[2] in ids))
+    maps = {name: morphism for name, morphism in state.get("maps", {}).items()
+            if morphism.get("source") in ids or morphism.get("target") in ids}
     pinned = state.get("source_versions", {})
     if any(pinned.get(path) != value for path, value in source_versions.items()):
         raise ValueError("certificate source version is not the state pin")
     return {"bindings": dict(sorted(bindings.items())),
             "objects": {oid: state["objects"][oid] for oid in sorted(ids)},
             "relations": relations,
+            "maps": dict(sorted(maps.items())),
             "source_versions": dict(sorted(source_versions.items()))}
 
 

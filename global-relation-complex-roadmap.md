@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--250 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--252 frontier updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,30 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 252 — native finite comparison and a metric descent guard
+
+The full apartment normalizer now acts on an addressed finite W(3,3)
+overlap, with an integral equivariant chain inclusion and nontrivial
+pointwise-kernel homology action. This closes a finite precursor, not the
+named-lattice/measurable/global part of the discrete-Lie benchmark.
+FilteredSPC has a quotient-effective rational-jet Hensel client and a
+conditional Lean prefix kernel with a constant-root branch type; its ETP neighbour remains path-sensitive
+and has no certified native additive grade. A prospective small-graph
+probe found the first exact native metric-chart descent separator of this
+campaign: pairwise isometry plus a triple cocycle misses cross-chart
+shortcuts. The union-isometry criterion and addressed shortcut residual
+are now available for future fold/descent search.
+
+The next investigation should test whether the finite normalizer action
+can be transported to a named lattice complex of groups, formalize the
+concrete filtered polynomial gain, and try the metric criterion on
+nontrivial overlaps. Retrieval's generic-guard false positives and
+unmeasured manual-review cost remain search debts; the exact graph
+result is not credited as autonomous search discovery. See
+[Theory 252](theory252.md) for proofs, controls and authority boundaries.
 
 > **Freeze evidence, not ontology.**
 

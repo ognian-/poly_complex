@@ -119,4 +119,99 @@ theorem seed_independent (positive : 0 < A) (y₀ : Jet A)
 
 end Causal
 
+/-!
+The polynomial Hensel client is not globally causal on every coefficient
+vector: the chosen constant root must be part of the type.  The following
+branch-restricted copy of the finite kernel is the appropriate interface for
+that client.  It still assumes the concrete map's gain certificate.
+-/
+
+/-- Finite jets whose constant coefficient is the chosen rational branch
+value. The predicate works uniformly even at `A = 0`; the positive-target
+theorems below use `0 < A`. -/
+def BranchJet (A : ℕ) (a : ℚ) :=
+  {x : Jet A // ∀ k : Fin A, k.val = 0 → x k = a}
+
+def BranchAgree {A : ℕ} {a : ℚ} (r : ℕ)
+    (x y : BranchJet A a) : Prop := Agree r x.1 y.1
+
+theorem branch_agree_all {A : ℕ} {a : ℚ}
+    {x y : BranchJet A a} (h : BranchAgree A x y) : x = y := by
+  apply Subtype.ext
+  exact agree_all h
+
+/-- A return that stays inside one constant-root branch and improves every
+input difference by one coefficient *on that branch*. -/
+structure BranchCausal (A : ℕ) (a : ℚ) where
+  T : BranchJet A a → BranchJet A a
+  gain : ∀ (r : ℕ) (x y : BranchJet A a),
+    BranchAgree r x y → BranchAgree (r + 1) (T x) (T y)
+
+def branchIterate {A : ℕ} {a : ℚ}
+    (T : BranchJet A a → BranchJet A a) :
+    ℕ → BranchJet A a → BranchJet A a
+  | 0, x => x
+  | n + 1, x => T (branchIterate T n x)
+
+namespace BranchCausal
+
+variable {A : ℕ} {a : ℚ} (C : BranchCausal A a)
+
+/-- The degree-zero seed equation holds automatically inside a fixed
+constant-root branch, once the return has been shown to preserve it. -/
+theorem seed (x₀ : BranchJet A a) :
+    BranchAgree 1 (C.T x₀) x₀ := by
+  intro k hk
+  have hzero : k.val = 0 := by omega
+  calc
+    (C.T x₀).1 k = a := (C.T x₀).2 k hzero
+    _ = x₀.1 k := (x₀.2 k hzero).symm
+
+theorem increment (x₀ : BranchJet A a) (n : ℕ) :
+    BranchAgree (n + 1)
+      (branchIterate C.T (n + 1) x₀)
+      (branchIterate C.T n x₀) := by
+  induction n with
+  | zero => simpa [branchIterate] using C.seed x₀
+  | succ n ih =>
+      have hg := C.gain (n + 1)
+        (branchIterate C.T (n + 1) x₀)
+        (branchIterate C.T n x₀) ih
+      simpa [branchIterate, Nat.succ_eq_add_one, Nat.add_assoc] using hg
+
+theorem finite_fixed (positive : 0 < A) (x₀ : BranchJet A a) :
+    C.T (branchIterate C.T (A - 1) x₀) =
+      branchIterate C.T (A - 1) x₀ := by
+  have h := C.increment x₀ (A - 1)
+  have hA : A - 1 + 1 = A := by omega
+  rw [hA] at h
+  have he := branch_agree_all h
+  calc
+    C.T (branchIterate C.T (A - 1) x₀) =
+        branchIterate C.T ((A - 1) + 1) x₀ := rfl
+    _ = branchIterate C.T A x₀ := by rw [hA]
+    _ = branchIterate C.T (A - 1) x₀ := he
+
+/-- Uniqueness is only *inside the chosen branch*. A second constant root
+may yield a distinct fixed point in a different branch. -/
+theorem fixed_unique (x y : BranchJet A a)
+    (hx : C.T x = x) (hy : C.T y = y) : x = y := by
+  have h : ∀ n : ℕ, BranchAgree n x y := by
+    intro n
+    induction n with
+    | zero => exact agree_zero x.1 y.1
+    | succ n ih =>
+        have hg := C.gain n x y ih
+        simpa [hx, hy, Nat.succ_eq_add_one] using hg
+  exact branch_agree_all (h A)
+
+theorem seed_independent (positive : 0 < A)
+    (x₀ y₀ : BranchJet A a) :
+    branchIterate C.T (A - 1) x₀ =
+      branchIterate C.T (A - 1) y₀ := by
+  exact C.fixed_unique _ _ (C.finite_fixed positive x₀)
+    (C.finite_fixed positive y₀)
+
+end BranchCausal
+
 end EnvLean.FilteredSPC252

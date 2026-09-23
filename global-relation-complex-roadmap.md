@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--243 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--244 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,28 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 244 — local algebraic Hodge correspondence and the global passage
+
+Theory 244 supplies a native algebraic cone correspondence from primitive
+Fermat-surface cohomology to the full local odd Milnor sector of the selected
+split-octic collision. The (C_8\times C_8) edge-pair is now an actual
+integral exceptional Chow construction, not only a matching spectral shape.
+It exposes a known index-(2^{90}) componentwise extension of the displayed
+rank-49 lattice. The 175 rational Hodge directions of the local odd sector
+have algebraic cone images; 48 still lack explicit surface divisor equations.
+
+The decisive frontier is now **native transport**, not local existence:
+calibrate labelled real rays and canonical Thom–Sebastiani against the cone
+map; calculate which classes persist as Hodge classes and as algebraic cycles
+on the selected smooth global octic; and carry the double-locus/prelog and
+integral (2)-primary data through that passage. Higher-IVHS analysis must
+use a projective-coordinate/Gauss–Manin covariant jet, since the raw cubic is
+gauge-dependent. Search should retain the successful local cone route and
+the blocked global exits as distinct typed cells. No arbitrary-class Hodge
+claim follows from this selected-family theorem.
 
 > **Freeze evidence, not ontology.**
 

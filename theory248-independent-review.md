@@ -153,8 +153,9 @@ the two multisets `(1,4,5,6)` and `(2,3,4,7)`, 24 each; the
 coordinate permutations of `a` generate 12 four-character rational
 orbits. Rational orbit projectors therefore give explicit
 cohomologically spanning **Q-divisor recipes** for the missing
-directions. This does not establish an integral basis or Smith
-saturation.
+directions. The independent enumeration and a rerun of the finite
+nonline checker agree (11 passes). This does not establish an
+integral basis or Smith saturation.
 
 ## 3. Restricted DB/Connes map: qualified pass, wording correction
 

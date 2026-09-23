@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--247 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--248 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,39 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 248 — relative cycle transport and an explicit nonline receiver
+
+The Hodge detour now has a native algebraic answer to one previously open
+*restricted* transport question. A selected Fermat residual graph class
+extends, after a finite étale parameter cover, to a relative Chow class on
+a smooth non-Fermat 3+3 split-sum octic pencil. Its decomposable higher-Chow
+product has a nonzero same-family regulator. The construction keeps branch,
+deck, surviving-projector, coefficient, and same-family guards; it does not
+spread the entire rational orbit or a general nonsplit octic cycle.
+
+A second, orthogonally found route gives explicit nonline curves on the
+fixed Fermat octic surface. Graph pairing and resolved degree-eight transfer
+detect a character absent from the line span; permutations and rational
+projectors cover its full 48-character rational complement. This is a
+constructive rational surface input, not integral Smith saturation.
+
+The two routes show why the atlas should retain distinct mechanisms even
+when their numerical outputs agree. Native relative cycle transport,
+character-level surface realization, same-family regulator, semistable
+specialization, and DB mixed comparison have different effectivity and
+coefficient guards. Theory 248's blind/conditioned search recovers useful
+typed construction plans and a guarded graph-to-surface adapter, but its
+proof debt remains separate from the receiver-local arguments. The learned
+trajectory lane makes no update on three effective mathematical families.
+
+The strongest successor is a **nonsplit native Chow/filtered-period bridge**,
+with an independent regular model for the \(t=\pm2\) split-pencil boundary.
+The integral nonline curve lattice and relative DB mixed-complex chain model
+are parallel exact frontiers. All fifteen unrestricted benchmark hard gates
+remain open; the other three standing clients receive no-change receipts.
 
 > **Freeze evidence, not ontology.**
 

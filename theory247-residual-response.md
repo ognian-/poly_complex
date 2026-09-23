@@ -77,14 +77,16 @@ the new information is that the *residual dual-join packet by itself*
 has this property and that one residual orbit has a named hostile
 nonsplit tangent.
 
-Second, the residual divisor is still existential. Graphs of obvious
+Second, the initial residual divisor input was existential. Graphs of obvious
 coordinate-permutation and diagonal Fermat-curve automorphisms pair
 triple characters (A) with (-\sigma A). Here
 (A=(1,1,6)) and (-B=(3,3,2)) for (B=(5,5,6)), which are not
-permutations. Those elementary graphs cannot realize this orbit;
-a genuinely different correspondence is needed. This is an
-obstruction only to that elementary graph family, not to the
-algebraicity given by Lefschetz ((1,1)) and Ran's join.
+permutations. Those elementary graphs cannot realize this orbit.
+The later [quotient-graph construction](theory247-explicit-correspondence.md)
+supplies precisely the different correspondence needed, via a
+genus-three quotient of the Fermat curve. The mismatch remains a
+useful separator for the elementary automorphism-graph family,
+not an obstruction to algebraicity.
 
 Authority: the finite monomial census and nine-orbit certificate have
 ten exact checks; the geometric character/cycle and IVHS

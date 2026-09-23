@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--246 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--247 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,37 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 247 — explicit hidden quotient as a cross-lineage Hodge bridge
+
+The Wave-33 Hodge intake was pinned and adjudicated against the newer
+Theory-246 frontier rather than treated as a theorem source. Its
+literature targets sharpened source and coefficient guards; an
+orthogonal construction then supplied a genuinely new *fixed-fibre*
+bridge. An eightfold Fermat-curve fold to a genus-three hyperelliptic
+curve exposes a hidden automorphism. Pulling back its graph, applying
+a rational character projector and using Ran's join produces explicit
+algebraic surfaces for all 45 residual rational Hodge orbits of the
+Fermat octic. The residual packet independently detects every
+first-order deformation tangent. A decomposable higher-Chow regulator
+is nonzero on the same fibre. These are stronger special-fibre
+connections among fold, factorization/projectors, object-per-dimension,
+Chow and IVHS; none produces a relative cycle automatically.
+
+The next roadmap centre is **relative transport of an explicit
+correspondence**, not a larger special-fibre count. Restrict to a
+compatible Hodge-locus stratum, construct a family of quotient graphs
+if possible, and test a native relative Ran join with filtered periods
+and regulator. The semistable ray-to-exceptional-Chow cospan still needs
+orientation, deck, Tate and integral 2-primary control. The DB/Connes
+mixed-map and nonline Fermat-surface divisor list are orthogonal
+comparators. Common-atlas search should retain the fixed-fibre proof
+route and expose exactly the three relative holes without equating an
+incidence-complete chart to native effectivity. The unrestricted
+classical Hodge conjecture and all standing hard benchmark gates
+remain open.
 
 > **Freeze evidence, not ontology.**
 

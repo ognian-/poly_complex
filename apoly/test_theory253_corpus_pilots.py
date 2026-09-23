@@ -8,6 +8,10 @@ class SourcePilots(unittest.TestCase):
         row = f2_terminal_family()
         self.assertEqual(row["isomorphism_classes"], 3)
         self.assertEqual(row["projective_line_F2_count"], 3)
+        self.assertEqual(row["proper_truncation_d1"], [1, 0])
+        self.assertEqual(row["proper_truncation_class_count"], 1)
+        self.assertTrue(all(item["radical_dimensions"] == [0, 1]
+                            for item in row["terminal_representations"]))
         self.assertEqual(set(row["terminal_arrow_pairs"]),
                          {(0, 1), (1, 0), (1, 1)})
 
@@ -18,6 +22,9 @@ class SourcePilots(unittest.TestCase):
                     "delta2_a_to_d", "delta2_only_nonzero_entry"):
             self.assertTrue(row[key], key)
         self.assertEqual(row["e2_rank_over_Q"], 2)
+        self.assertEqual(row["d0_rank_over_Q"], 1)
+        self.assertEqual(row["e1_rank_over_Q"], 2)
+        self.assertEqual(row["page2_differential_rank_over_Q"], 1)
         self.assertFalse(row["bv_rank_one_guard_met"])
 
 

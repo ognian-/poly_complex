@@ -168,8 +168,10 @@ would all need fresh local verification.
 
 The optional addressed-prefix overlay is deliberately a diagnostic rather
 than an atlas constructor. Reversing reducer enumeration leaves the exact
-route set and higher cell unchanged: recall is `2/2` complete routes and
-`1/1` higher comparison; both orders perform 12 divisibility checks and
+route set and archived higher-cell address unchanged: recall is `2/2`
+complete routes and `1/1` archived higher comparison. The local whiskered
+boundary identity is checked independently, but the full higher-cell payload
+is not reconstructed independently. Both orders perform 12 divisibility checks and
 3 exact polynomial reductions; verified false history merges are `0`.
 No speedup is measured or claimed. Sharing the terminal polynomial state
 saves a state in the endpoint observer but not an exact edge check; the two

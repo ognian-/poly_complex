@@ -66,8 +66,11 @@ prefixes admits a *post-enumeration search grade* `(0,1,2,2)`. Extending a
 prefix by native edges gains one grade; the effective quotient drops basis
 coordinates above the requested grade. The endpoint-forgetting kernel is
 stable under this return, so descent is valid while the sidecar preserves
-both histories. The exact overlay recovers `2/2` routes and `1/1` higher
-comparison with zero false merges; it performs the same 12 divisibility
+both histories. The exact overlay recovers `2/2` routes and matches the
+archived `1/1` higher-comparison address with zero false merges. The local
+whiskered polynomial-difference boundary identity is independently checked;
+the complete higher-cell payload is **not** independently reconstructed.
+The overlay performs the same 12 divisibility
 checks and three reductions in either traversal order, so no speedup is
 claimed.
 

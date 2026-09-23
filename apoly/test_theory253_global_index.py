@@ -57,6 +57,15 @@ class GlobalIndexTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.index.retrieve(source_sort="", target_sort="X")
 
+    def test_first_step_cannot_borrow_its_own_output(self):
+        result = self.index.bidirectional_questions(
+            source_sort="BoundaryInclusion", target_sort="ResponseMinor",
+            alias_budget=0, limit=100)
+        circular = [row for row in result["cards"]
+                    if row["production_path"] == ["P52", "P55"]]
+        self.assertEqual(len(circular), 1)
+        self.assertIn("Response", circular[0]["missing_input_sorts"])
+
     def test_segment_reconstruction_is_stable(self):
         grammar, ghandles = grammar_chain(ROOT, "atlas-deltas/theory252/grammar-manifest.json")
         coords, chandles = coordinate_chain(ROOT, "theory252-coordinate-delta.json")

@@ -27,6 +27,13 @@ class MellinProbe(unittest.TestCase):
             finite_atomic_packet(self.atoms + [("e1", 4, Fraction(1))],
                                  subtract_zero_mode=True)
 
+    def test_empty_or_zero_weight_measure_has_no_poles(self):
+        for atoms in ([], [("empty", 2, Fraction(0))],
+                      [("only_zero", 0, Fraction(3))]):
+            row = finite_atomic_packet(atoms, subtract_zero_mode=True, through=2)
+            self.assertEqual(row["moments"], ["0", "0", "0"])
+            self.assertEqual(row["gamma_pole_orders"], [0, 0, 0])
+
 
 if __name__ == "__main__":
     unittest.main()

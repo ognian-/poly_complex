@@ -16,8 +16,10 @@ receiver is the split radical-square-zero two-arrow quiver over `𝔽₂`.
 Its projective at the source has terminal `𝔽₂²`; a rank-one quotient is a
 nonzero linear functional `𝔽₂²→𝔽₂`. The three arrow pairs `(1,0)`, `(0,1)`,
 and `(1,1)` are nonisomorphic because both vertex spaces are one-dimensional
-and `𝔽₂^×` is trivial. Yet every quotient has the same sole proper radical
-truncation, the simple source module. Thus the terminal ambiguity fibre has
+and `𝔽₂^×` is trivial. The code constructs each two-arrow
+representation, computes its radical dimensions `(0,1)` and quotient-top
+dimensions `(1,0)`, and enumerates one proper-truncation class. Thus the
+terminal ambiguity fibre has
 three points, `|ℙ¹(𝔽₂)|=3`. This is an orthogonal exact hostile for any
 provenance compression that mistakes all proper truncations for a unique
 terminal completion. It does **not** assert an equivalence between modules
@@ -30,7 +32,10 @@ conclusions need additional module guards. Our four-generator bicomplex has
 `d₀(c)=b`, `d₁(a)=b`, `d₁(c)=d`, and `K(b)=c`, with bidegrees
 `a=(0,1), b=(1,1), c=(1,0), d=(2,0)`. Exact matrix checks give
 `d₀²=d₁²=d₀d₁+d₁d₀=0`, `d₀K+Kd₀=1−π`, and the three strong side conditions.
-The first-page differential on `E₁=⟨a,d⟩` is zero, so `E₂=E₁`, while
+Exact rational rank computes `rank(d₀)=1`, hence
+`dim E₁=dim ker(d₀)−dim im(d₀)=4−2=2`; the explicit retract projection
+identifies the classes `⟨a,d⟩`. The induced first-page differential has
+rank zero, so `dim E₂=2`, while
 the source's `δ₂=d₁Kd₁` convention sends `[a]` to `[d]` nontrivially
 (a total-complex convention may change this sign). Here `A=ℚ` and
 `rank_A E₂=2`, so the source's rank-one BV conclusion is **not** invoked.

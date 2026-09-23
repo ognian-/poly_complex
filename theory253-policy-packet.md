@@ -82,3 +82,27 @@ surface. The next justified policy action is to wait for receiver-local
 adjudication, then export canonical Theory253 families and run a **prospective**
 equal-checker-budget comparison with named near-miss controls. No candidate is
 promoted by this packet.
+
+## Post-feedback disposition
+
+After the manual Q253-B receiver and bounded search feedback, the campaign
+exported four grouped, compact family summaries in
+[`theory253-trajectories.jsonl`](theory253-trajectories.jsonl): formal simple
+root, coupled two-term HPL, post-enumeration ETP, and finite Mellin separator.
+They retain baseline digests, guards, hostiles, residuals, provenance, manual
+decision, and origin. They are **not training-ready step trajectories**: typed
+per-step state hashes, substitutions, checker requests/outcomes, and compatible
+action-registry entries are absent. The source-pilot receipts remain distinct
+advisory literature examples and were not counted as independent training
+families. [`theory253_policy_postfeedback.py`](apoly/theory253_policy_postfeedback.py)
+checks the four-family export and that the one Q253-B exact checker request
+remained manual-first-origin, nonpromoting, and without a contour map.
+
+The prior `0/4` exact-endpoint coverage applies **only to the four frozen
+initial questions** and the frozen Theory236 registry, not the new
+post-feedback state. No new temporal holdout, whole-lineage holdout, matched
+hostile abstention, or equal actual human/source/checker effort comparison was
+possible from these four heterogeneous coarse summaries. Thus the model is
+unchanged, no weights are updated, and return-conditioned/RL readiness stays
+closed. The export is a provenance-rich seed for a later compatible action
+registry and prospective equal-effort experiment, not evidence of policy gain.

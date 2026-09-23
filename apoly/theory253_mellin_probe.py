@@ -37,7 +37,9 @@ def finite_atomic_packet(atoms: list[tuple[str, int, Fraction]],
                                   for lam, row in sorted(grouped.items())},
         "moments": [str(value) for value in moments],
         "gamma_pole_residues": [str(value) for value in residues],
-        "gamma_pole_orders": [1 for _ in residues],
+        # A zero positive measure has identically zero Mellin transform;
+        # Gamma's formal poles are cancelled by zero coefficients.
+        "gamma_pole_orders": [1 if moment else 0 for moment in moments],
         "authority": "exact finite coefficients; contour shift requires separate analytic guards",
         "automatic_promotions": 0,
     }

@@ -377,12 +377,16 @@ class GlobalMechanismIndex:
         def add(path: list[dict], source_used: str, target_used: str, middle: str | None):
             ids = [row["id"] for row in path]
             missing = []
+            # A two-hop intermediate is available only *after* its first
+            # producer has received every input.  Preloading `middle` here
+            # would hide a circular first-step demand such as
+            # Response + BoundaryInclusion -> Response.
             known = {source_used}
-            if middle:
-                known.add(middle)
             for row in path:
                 missing.extend(str(sort) for sort in row.get("input_sorts", ())
                                if sort not in known)
+                if row.get("output_sort"):
+                    known.add(str(row["output_sort"]))
             family_ids = sorted({contract["id"] for row in path
                                  for contract in self.contracts_by_family.get(row.get("family"), ())})
             alias_debt = []

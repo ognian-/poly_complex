@@ -27,6 +27,10 @@ NO_PATH_CLASSES = {
     "incompatible-supplied-producer", "no-visible-producer",
     "source-unexamined", "budget-stop", "proved-scoped-obstruction",
 }
+SERVICE_CLASSES = {
+    "atlas-retrieval", "construction-sketch", "spectral-refinement",
+    "contract-proposal", "abductive-question",
+}
 
 
 def canonical(value: Any) -> str:
@@ -351,6 +355,28 @@ def append_probe(state: dict, event: dict) -> dict:
             raise ValueError("invalid new relation")
         if relation not in result["relations"]:
             result["relations"].append(relation)
+    validate_state(result)
+    return result
+
+
+def append_service_report(state: dict, report: dict) -> dict:
+    """Preserve a proposal service's output without importing its authority.
+
+    The service report may retain candidate addresses, rejected applications,
+    and diagnostic partials. It never changes objects, guards, or relations;
+    only an independently adjudicated ProbeOutcome may do that.
+    """
+    validate_state(state)
+    required = {"id", "service", "source_digest", "scope", "candidates",
+                "partials", "rejections", "spent", "authority"}
+    if required - report.keys() or report.get("service") not in SERVICE_CLASSES:
+        raise ValueError("invalid service report")
+    if report["authority"] not in {"retrieval-only", "proposal-only", "bounded-finite-check"}:
+        raise ValueError("service cannot assert theorem authority")
+    if report["id"] in {old["id"] for old in state.get("service_reports", ())}:
+        raise ValueError("duplicate service report")
+    result = deepcopy(state)
+    result.setdefault("service_reports", []).append(deepcopy(report))
     validate_state(result)
     return result
 

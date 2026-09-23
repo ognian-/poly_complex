@@ -58,6 +58,14 @@ maps. The verifier-constrained trajectory policy may later schedule actions,
 subject to its own readiness gate. All services emit candidate packets into
 the same state; none promotes a mathematical claim.
 
+The first executable common-state bridge stores each service's candidate
+addresses, diagnostic partials, hard rejections, bounded spend and authority
+as an append-only `ServiceReport`. Appending such a report leaves mathematical
+objects, relations and guard certificates unchanged. Only a separate
+receiver-local `ProbeOutcome` can add a new candidate object or refine a
+guard; that separation prevents retrieval or spectral resemblance from
+masquerading as a construction.
+
 Machine outcomes distinguish at least: an incompatible **supplied** producer,
 no visible producer for the exact context, an unexamined or unavailable source,
 a search-budget stop, and a *proved* obstruction for a specified producer
@@ -66,6 +74,13 @@ native-realization data invite source inspection or explicit debt. They never
 act as wildcard proofs; hard mismatches remain hard rejections. A partial
 over the expansion budget can survive as a non-executable research question
 with its skeleton, independent holes and pruning reason.
+
+Guard certificates must be scoped to the bound objects, maps and source
+version they certify. A state-level `same-family` flag is not transferable to
+a newly substituted class; the proposal service must also compare the
+binding's family axis, and later versions should fingerprint the full guard
+dependency tuple and invalidate it on mutation. Theory 250's wrong-family
+hostile catches the first failure mode, not every possible stale certificate.
 
 ## Visibility funnel and review
 

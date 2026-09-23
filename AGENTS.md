@@ -77,6 +77,10 @@ or combine roles rather than silently omitting a lane.
   effectivity, functoriality, and native-realization guards whenever relevant.
 - Heuristic, spectral, multiscale, automata, and abductive searches expose
   candidates; exact local checkers and mathematical arguments decide them.
+- For substantial search-facing campaigns, use reviewed portable mechanism
+  contracts and a frozen question → proposal → probe → feedback record when
+  applicable. A changed receiver or missing producer is a guarded research
+  question, not a theorem or an executable construction.
 - Do not replay old work merely as a trust ritual. Replay only after a changed
   dependency, schema migration, explicit audit request, concrete failure
   signal, or when an old result is a necessary input to a new proof.
@@ -131,6 +135,9 @@ typed construction actions; it never proves, promotes, or mutates the atlas.
 - [`atlas-trajectory-synthesis-protocol.md`](atlas-trajectory-synthesis-protocol.md):
   recurring learned proposal lane, deterministic environment, data and
   leakage rules, evaluation, storage, and authority boundary.
+- [`mechanism-discovery-protocol.md`](mechanism-discovery-protocol.md): reviewed
+  portable techniques, visibility, typed investigation feedback, and
+  first-origin evaluation without automatic promotion.
 - [`global-relation-complex-roadmap.md`](global-relation-complex-roadmap.md):
   long-range mathematical direction and the current global-atlas program.
 

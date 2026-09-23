@@ -3,7 +3,7 @@
 import unittest
 
 from mechanism_discovery import (
-    append_probe, branch_question, match_contract, propose, validate_contract,
+    append_probe, append_service_report, branch_question, match_contract, propose, validate_contract,
     validate_library,
 )
 from theory250_library import library as theory250_library
@@ -120,6 +120,21 @@ class MechanismDiscoveryTests(unittest.TestCase):
         self.assertEqual(s["branches"], [])
         self.assertEqual(next_state["branches"][0]["parent_question"], s["question"])
         self.assertEqual(next_state["branches"][0]["status"], "proposal-only")
+
+    def test_service_report_is_nonpromoting_append_only_observation(self):
+        s = state()
+        report = {"id": "memory-1", "service": "atlas-retrieval",
+                  "source_digest": "frozen-digest", "scope": "test context",
+                  "candidates": ["atlas-id"], "partials": [], "rejections": [],
+                  "spent": {"queries": 1}, "authority": "retrieval-only"}
+        nxt = append_service_report(s, report)
+        self.assertNotIn("service_reports", s)
+        self.assertEqual(nxt["service_reports"][0]["candidates"], ["atlas-id"])
+        self.assertEqual(nxt["objects"], s["objects"])
+        with self.assertRaises(ValueError):
+            append_service_report(nxt, report)
+        with self.assertRaises(ValueError):
+            append_service_report(s, {**report, "authority": "proved-theorem"})
 
     def test_family_diverse_portfolio(self):
         variants = [{**CONTRACT, "id": f"observer.refine.{i}",

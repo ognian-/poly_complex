@@ -30,5 +30,7 @@ kernel is now formalized in
 Both `./lean-env.sh lake env lean EnvLean/Theory248Tangent249.lean` and
 `./lean-env.sh build EnvLean.Theory248Tangent249` pass. The kernel proves
 the finite exponent-addition and rank-two coordinate-map identities for
-the four selected Theory 248 characters. It does **not** formalize the
-relative Chow construction, Hodge locus, or geometric nonvanishing.
+the four selected Theory 248 characters. Its append-only Theory 249 section
+also checks the mixed monomial product and socle test used in the new period
+obstruction. It does **not** formalize the relative Chow construction,
+Hodge locus, Gauss–Manin connection, or geometric nonvanishing.

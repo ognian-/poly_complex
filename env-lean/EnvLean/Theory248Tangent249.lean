@@ -57,4 +57,27 @@ theorem tangent_coordinates_surjective (x y : ℚ) :
   refine ⟨x, y, 0, 0, ?_⟩
   simp [tangentCoordinates]
 
+/-! The exact finite multiplication supporting Theory 249's mixed-direction
+period obstruction. Nonvanishing of the selected coefficient and the
+geometric Gauss–Manin interpretation remain outside this module. -/
+
+def qMixed : Exp := ![3, 1, 1, 1, 1, 1]
+def mixedTarget : Exp := ![3, 1, 6, 5, 5, 6]
+def periodTest : Exp := ![3, 5, 0, 1, 1, 0]
+def socle : Exp := ![6, 6, 6, 6, 6, 6]
+
+theorem mixed_one_survives : mulExp qMixed pOne = some mixedTarget := by
+  decide
+
+theorem mixed_other_three_vanish :
+    mulExp qMixed pThree = none ∧
+    mulExp qMixed pFive = none ∧
+    mulExp qMixed pSeven = none := by
+  decide
+
+theorem mixed_period_pairing :
+    mulExp qMixed periodTest = some pSeven ∧
+    mulExp pOne pSeven = some socle := by
+  decide
+
 end Theory248Tangent249

@@ -36,6 +36,10 @@ nontrivial overlaps. Retrieval's generic-guard false positives and
 unmeasured manual-review cost remain search debts; the exact graph
 result is not credited as autonomous search discovery. See
 [Theory 252](theory252.md) for proofs, controls and authority boundaries.
+The combined [proposed successor scope](next-campaign-filteredspc-astra2.md)
+also carries the unfinished FilteredSPC and Astra Audit II work to completion
+at explicit bounded contracts, with global atlas search and prospective
+discovery evaluation as central tests; it does not open a new campaign yet.
 
 > **Freeze evidence, not ontology.**
 

@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--244 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--245 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,31 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 245 — native smooth split returns and root-orbit folds
+
+The local Fermat-surface cone correspondence has a genuine smooth-octic Chow
+return on the ordered split family with transverse Fermat surface fixed.
+Projective joins with the two colliding roots yield a 175-dimensional rational
+algebraic packet whose specialization is the local cone difference. Across
+all root augmentations the same special-family construction has rank 1225;
+an explicit cross-pair line is outside the old rank-49 packet. The root-swap
+fold retains a rank-175 sign local system and an addressed two-primary
+invariant/coinvariant defect. None of this supplies a general nonsplit-octic
+cycle, full Hodge span, labelled real-thimble comparison, or ambient integral
+saturation.
+
+ConstructionSketch V3 now supplies a bounded typed plan executor coupled to
+the common atlas V3 retrieval, with retained partial diagrams, hard guards,
+masked recovery, and incremental affected-chart checks. Its plans remain
+proposals until receiver-local mathematics adjudicates them. The immediate
+roadmap centre is the same-smooth-fourfold rational Chow/filtered-period
+square and full Hodge-span quotient for the joins, then a controlled
+transverse-surface deformation seeking replacement cycles. The search
+frontier is to enlarge reviewed ports and source-dependent incremental
+charts while using the sign-fold adapter to find cross-lineage surprises.
 
 > **Freeze evidence, not ontology.**
 

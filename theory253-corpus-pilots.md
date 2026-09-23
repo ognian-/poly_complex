@@ -31,12 +31,21 @@ conclusions need additional module guards. Our four-generator bicomplex has
 `a=(0,1), b=(1,1), c=(1,0), d=(2,0)`. Exact matrix checks give
 `d₀²=d₁²=d₀d₁+d₁d₀=0`, `d₀K+Kd₀=1−π`, and the three strong side conditions.
 The first-page differential on `E₁=⟨a,d⟩` is zero, so `E₂=E₁`, while
-`d₂=[d₁Kd₁]` sends `[a]` to `[d]` nontrivially. Here `A=ℚ` and
+the source's `δ₂=d₁Kd₁` convention sends `[a]` to `[d]` nontrivially
+(a total-complex convention may change this sign). Here `A=ℚ` and
 `rank_A E₂=2`, so the source's rank-one BV conclusion is **not** invoked.
 The useful adapter is the guarded page-survival construction, not a generic
 claim that HPL transfer automatically creates a BV algebra.
 
 Both tests pass via `python3 apoly/test_theory253_corpus_pilots.py -v`.
+The read-only [mechanism handoff](apoly/theory253_source_mechanisms.py)
+validates four distinct, locally anchored source mechanisms from these two
+papers against exact pinned TeX hashes, retaining their subject, predicate,
+required inputs, and source version. A changed `PageDifferential` research
+need rescans just that need and returns one guarded contact, not a target
+theorem. Its dedicated test passes. This exercises the audit's
+multiple-mechanisms-per-paper and event-triggered interface on *actual*
+mirrored sources, rather than only synthetic regression text.
 These examples enrich search with a precise ambiguity-hostile and a
 constructive unlike page-two mechanism. They have not discharged any
 standing benchmark or become automatically executable general atlas rules.

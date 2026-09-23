@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--248 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--250 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,42 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 250 — operational mechanisms and a first-IVHS kernel frontier
+
+The second Astra audit is ingested as a *mechanism-to-investigation* layer,
+not as an automatic theorem engine. A reviewed portable technique retains
+its relational input pattern, source, essential guards, preservation/loss,
+positive and hostile instance, and cheapest target test. Frozen questions,
+proposal identities, exact or manual probe outcomes, and revised questions
+now share an append-only research state. ConstructionSketch preserves
+oversized partials and missing-producer questions; retrieval exposes its
+deterministic cap losses. The first pilot found a useful Hodge kernel question
+before its exact answer, while Work2, spectral, discrete-Lie and RDIC controls
+showed proposal reuse and nonpromoting boundaries. It does **not** yet measure
+a general increase in surprise rate under equal actual reviewer cost.
+
+For the fixed Fermat octic and Theory 249's mixed (q), exact IVHS screening
+finds 15 of 45 explicit residual rational orbit packets wholly killed at
+first order. Across the full 5,881 primitive rational Hodge characters, 625
+complete size-four orbits are killed, giving 2,500 primitive directions plus
+the hyperplane square. The character-Galois and distinct-monomial arguments
+make this a rational kernel statement, but a first-order kernel is not a
+native relative Chow family or full Hodge locus. The strongest next test is
+one labelled residual packet: construct or exclude its relative split-axis
+cycle, then compute second and higher same-family periods before attempting
+any nonsplit lift.
+
+The global search frontier should now test these portable moves on a genuinely
+held-out lineage with source visibility and human/checker spend controlled.
+The literature handoff should preserve mechanism *subject* and hypotheses:
+Goodwillie invariance of rational (HP) is not formal étaleness of (J^p),
+the octic line-lattice table is not full saturation, and negative-weight
+normal-function zeros are not a weight-zero Hodge locus. Kähler,
+discrete-Lie, condensed-perfectoid, DB and integral comparison hard gates
+remain open and available to this improved search without forced ontology.
 
 > **Freeze evidence, not ontology.**
 

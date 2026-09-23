@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--245 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--246 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,32 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 246 — dual joins and a precise nonsplit boundary
+
+The full rational Hodge span on the **single Fermat octic fourfold** is
+now assembled by two geometries: all 15 coordinate-pair/surface joins
+cover 5701 primitive directions, while curve-product divisor joins on
+3+3 coordinate splits fill the 180 residual; \(h^2\) makes 5882 total.
+The rational same-\(X\) Chow/Betti/de Rham square is explicit, and a
+selected plane has a residue coordinate. An exact mixed IVHS witness
+shows that one labelled join class loses Hodge type along a nonsplit
+deformation. This completes a known special-Fermat instance in our
+typed atlas, not the unrestricted classical Hodge benchmark.
+
+The independent prime-polynomial tower now has a proved
+boundary-aware **conditional** adaptive normality transfer and a
+finite Lean crossing-window kernel. Its uniform exceptional-digit
+estimate at polylogarithmically growing degree remains open. The
+rising-factorial gamma ratio is a virtual-product/Fox-adjacent
+macrocell, not an analytic normality shortcut. Common-atlas V3
+search retains both the successful Fermat route and the named
+nonsplit/uniformity holes. The next campaign should make
+curve-product divisor and period representatives explicit, explore
+relative Chow and higher IVHS under controlled nonsplit deformation,
+and attack the prime uniformity estimate with tracked constants.
 
 > **Freeze evidence, not ontology.**
 

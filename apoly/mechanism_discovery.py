@@ -334,6 +334,13 @@ def append_probe(state: dict, event: dict) -> dict:
     if event["id"] in {old["id"] for old in state["events"]}:
         raise ValueError("duplicate event ID")
     result = deepcopy(state)
+    # A positive probe may disclose a new *candidate* object. It must not
+    # silently replace a frozen object or turn a source fibre into a native
+    # target-family construction.
+    for oid, obj in event.get("new_objects", {}).items():
+        if oid in result["objects"] or not obj.get("sort") or not obj.get("category"):
+            raise ValueError("probe object must be fresh and typed")
+        result["objects"][oid] = obj
     result["events"].append(event)
     for guard, status in event.get("guard_updates", {}).items():
         if status not in {"certified", "unknown", "refuted"}:

@@ -91,15 +91,32 @@ def feedback(write=False):
     first = load("theory250-preprobe.json")
     assert valid_digest(first)
     frozen = load("theory250-frozen-questions.json")
-    rows = library_build()["contracts"]
-    events = load("theory250-probe-events.json")["events"]
+    library = library_build()
+    rows = library["contracts"]
+    packet = load("theory250-probe-events.json")
+    assert packet["preprobe_digest"] == first["digest"]
+    events = packet["events"]
     states = {row["id"]: row for row in frozen["problems"]}
+    visible_candidates = {
+        row["problem_id"]: {
+            item["id"] for arm in ("strict", "abductive")
+            for item in row[arm]["portfolio"]
+        } for row in first["results"]
+    }
+    evidence_digests = {}
     returned = []
     for event in events:
+        if event["state_id"] not in states or event["candidate_id"] not in visible_candidates[event["state_id"]]:
+            raise ValueError("probe does not name a pre-probe candidate")
+        for path in event["evidence"]:
+            if not (ROOT / path).is_file():
+                raise ValueError(f"probe evidence missing: {path}")
+            evidence_digests[path] = file_digest(path)
         state = states[event["state_id"]]
         states[event["state_id"]] = append_probe(state, event)
     for state in states.values():
         returned.append({"state_id": state["id"],
+                         "state": state,
                          "events": state["events"],
                          "portfolio": propose(state, rows, allow_missing=True,
                                                portfolio_limit=state["budgets"]["portfolio"]),
@@ -107,7 +124,13 @@ def feedback(write=False):
     result = seal({
         "schema": "Theory250-feedback-round-v1",
         "preprobe_digest": first["digest"],
+        "preprobe_library_digest": first["library_digest"],
+        "feedback_library_digest": library["digest"],
+        "feedback_library_has_new_higher_response_contract": any(
+            row["id"] == "hodge.first-jet-to-relative-test.v1" for row in rows),
         "events_source": "theory250-probe-events.json",
+        "events_source_sha256": file_digest("theory250-probe-events.json"),
+        "evidence_sha256": evidence_digests,
         "results": returned,
         "authority": "typed investigation update; no automatic theorem promotion",
         "automatic_promotions": 0,

@@ -6,6 +6,7 @@ from mechanism_discovery import (
     append_probe, branch_question, match_contract, propose, validate_contract,
     validate_library,
 )
+from theory250_library import library as theory250_library
 
 
 CONTRACT = {
@@ -96,6 +97,21 @@ class MechanismDiscoveryTests(unittest.TestCase):
             append_probe(nxt, {"id": "probe-1", "candidate_id": before["id"],
                                "outcome": "inconclusive", "evidence": "duplicate"})
 
+    def test_probe_adds_fresh_typed_object_without_rewriting_frozen_question(self):
+        s = state()
+        event = {"id": "new-witness", "candidate_id": "proposal-1",
+                 "outcome": "exact-positive", "evidence": "exact-receipt",
+                 "new_objects": {"c": {"sort": "CandidateClass",
+                                       "category": "candidate_class"}},
+                 "new_relations": [["killed_by_first_ivhs", "c", "o"]]}
+        nxt = append_probe(s, event)
+        self.assertNotIn("c", s["objects"])
+        self.assertIn(["killed_by_first_ivhs", "c", "o"], nxt["relations"])
+        with self.assertRaises(ValueError):
+            append_probe(s, {**event, "id": "overwrite",
+                             "new_objects": {"b": {"sort": "Wrong",
+                                                   "category": "candidate_class"}}})
+
     def test_changed_question_retains_comparison_debt(self):
         s = state()
         next_state = branch_question(s, {"id": "relative-receiver",
@@ -138,6 +154,23 @@ class MechanismDiscoveryTests(unittest.TestCase):
         self.assertTrue(checked["separated_by_first_moment"])
         self.assertIn("supplied atoms only", checked["authority"])
         self.assertEqual(row["automatic_promotions"], 0)
+
+    def test_hodge_same_family_guard_is_binding_sensitive(self):
+        contract = next(row for row in theory250_library()
+                        if row["id"] == "obstruction.kernel-reformulation.v1")
+        s = state()
+        s["objects"] = {
+            "class": {"sort": "FlatRationalClass", "category": "class",
+                      "axes": {"family": "wrong-family"}},
+            "direction": {"sort": "MixedOcticDirection", "category": "deformation",
+                          "axes": {"family": "target-family"}},
+        }
+        s["relations"] = [["obstructed_along", "class", "direction"]]
+        s["guards"] = {"same-family-IVHS": "certified",
+                       "rational-orbit-control": "certified"}
+        row = propose(s, [contract])
+        self.assertEqual(row["portfolio"], [])
+        self.assertIn("hard-axis-mismatch", [x["reason"] for x in row["rejections"]])
 
 
 if __name__ == "__main__":

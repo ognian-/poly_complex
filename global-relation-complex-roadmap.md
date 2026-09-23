@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--242 Hodge updates; opened 2026-09-04 after Theory 65**.
+Theory 239--243 Hodge updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -14,6 +14,41 @@ executable evidence.
 The governing rule is:
 
 > **Freeze evidence, not ontology.**
+
+## Theory 243 -- mixed-response closure and Fermat-surface split
+
+The selected signed-Fermat anti-plane Hodge tangent now has a full
+incidence/normal **second-order** calculation: all mixed terms vanish on
+the entire pair-plane incidence tangent, and the five normal quadrics
+obstruct every nonzero normal direction even with arbitrary incidence
+mixing and acceleration. Higher arcs tangent to incidence and the full
+Hodge local ring remain open.
+
+Euler reflection puts the selected local Mellin periods into a
+cyclotomic Fourier frame. Its Hermitian metric is a tensor cycle
+Laplacian; the rational support projector has the shape of the rank-49
+Chow Gram. Hermitian and Chow **bilinear** pairings differ, and the
+root half-phase, orientation, Tate, local-to-global ray map and
+2-primary data are not supplied by this frame identity. Saito gives
+the structural proper filtered nearby/Gauss--Manin bridge on the
+native reduced-SNC model, while Blanco gives the local period endpoint;
+the explicit rational coordinate comparison remains missing.
+
+The former undifferentiated rank-252 sign complement has a local
+Fermat-octic-surface Hodge classification: 126 rational Hodge and 126
+without rational Hodge classes, conditional on the inherited P49
+projector acting in this same local receiver. Actual lines in three
+surface pairings span 127 primitive dimensions, 78 beyond one pairing;
+48 further rational Hodge dimensions are surface divisors by Lefschetz
+`(1,1)` but lack explicit representatives. Cohomological
+Thom--Sebastiani does not yet make these global octic Chow classes.
+
+The next high-value frontier is an **algebraic** Thom--Sebastiani and
+Borel--Moore/local-to-semistable map for the explicit affine planes,
+an actual rational ray-to-exceptional pairing with the half-phase and
+integral guards, explicit nonline divisors for the 48, and higher IVHS
+jets along incidence. The arbitrary `(X,alpha)` classical-Hodge
+constructor is still absent. See [Theory 243](theory243.md).
 
 ## Theory 242 -- exact pure-slice response and sign-period separation
 

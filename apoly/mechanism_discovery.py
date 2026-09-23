@@ -29,7 +29,8 @@ NO_PATH_CLASSES = {
 }
 SERVICE_CLASSES = {
     "atlas-retrieval", "construction-sketch", "spectral-refinement",
-    "contract-proposal", "abductive-question",
+    "contract-proposal", "abductive-question", "meta-grammar",
+    "literature-mechanism", "trajectory-policy",
 }
 
 
@@ -117,6 +118,77 @@ def validate_state(state: dict) -> None:
     if any(status not in {"certified", "unknown", "refuted"}
            for status in state["guards"].values()):
         raise ValueError("invalid guard status")
+    for certificate in state.get("guard_certificates", ()):
+        required = {"id", "guard", "bindings", "dependency_digest", "evidence",
+                    "issuer", "source_versions"}
+        if required - certificate.keys() or certificate["guard"] not in state["guards"]:
+            raise ValueError("invalid guard certificate")
+    for name, morphism in state.get("maps", {}).items():
+        if not name or morphism.get("source") not in state["objects"] or (
+            morphism.get("target") not in state["objects"]
+        ) or morphism.get("authority") not in {
+            "candidate", "source-scoped", "computational", "proved", "formally-verified"
+        }:
+            raise ValueError("invalid typed map")
+
+
+def _certificate_dependencies(state: dict, bindings: dict[str, str],
+                              source_versions: dict[str, str]) -> dict:
+    """Snapshot only the bound occurrences and their incident facts.
+
+    This is intentionally conservative: a new fact incident to a bound object
+    changes the fingerprint. An unrelated object or relation does not.
+    """
+    ids = set(bindings.values())
+    if any(oid not in state["objects"] for oid in ids):
+        raise ValueError("certificate binding names absent object")
+    relations = sorted((tuple(rel) for rel in state["relations"]
+                        if rel[1] in ids or rel[2] in ids))
+    pinned = state.get("source_versions", {})
+    if any(pinned.get(path) != value for path, value in source_versions.items()):
+        raise ValueError("certificate source version is not the state pin")
+    return {"bindings": dict(sorted(bindings.items())),
+            "objects": {oid: state["objects"][oid] for oid in sorted(ids)},
+            "relations": relations,
+            "source_versions": dict(sorted(source_versions.items()))}
+
+
+def append_guard_certificate(state: dict, *, guard: str, bindings: dict[str, str],
+                             evidence: str, issuer: str,
+                             source_versions: dict[str, str] | None = None) -> dict:
+    """Record a manually authorized, dependency-scoped certificate.
+
+    A certificate checks *applicability* of a prior receiver-local judgment;
+    this function does not prove the guard or promote theorem authority.
+    """
+    validate_state(state)
+    if state["guards"].get(guard) != "certified" or not evidence or not issuer:
+        raise ValueError("guard must already be certified with evidence and issuer")
+    sources = source_versions or {}
+    dependencies = _certificate_dependencies(state, bindings, sources)
+    row = {"guard": guard, "bindings": dict(sorted(bindings.items())),
+           "dependency_digest": digest(dependencies), "evidence": evidence,
+           "issuer": issuer, "source_versions": dict(sorted(sources.items()))}
+    row["id"] = digest(row)[:24]
+    result = deepcopy(state)
+    if row["id"] in {old["id"] for old in result.get("guard_certificates", ())}:
+        raise ValueError("duplicate guard certificate")
+    result.setdefault("guard_certificates", []).append(row)
+    return result
+
+
+def certificate_applies(state: dict, certificate: dict,
+                        bindings: dict[str, str | None]) -> bool:
+    if state["guards"].get(certificate["guard"]) != "certified":
+        return False
+    if any(bindings.get(role) != oid for role, oid in certificate["bindings"].items()):
+        return False
+    try:
+        current = _certificate_dependencies(state, certificate["bindings"],
+                                            certificate["source_versions"])
+    except ValueError:
+        return False
+    return digest(current) == certificate["dependency_digest"]
 
 
 @dataclass(frozen=True)
@@ -201,7 +273,7 @@ def match_contract(contract: dict, state: dict, allow_missing: bool = False,
     return matches, rejections
 
 
-def _guard_debt(contract, state):
+def _guard_debt(contract, state, bindings=None, strict_certificates=False):
     debt = []
     for guard in contract["required_guards"]:
         status = state["guards"].get(guard, "unknown")
@@ -209,6 +281,12 @@ def _guard_debt(contract, state):
             return None, guard
         if status != "certified":
             debt.append(guard)
+        elif strict_certificates and not any(
+            certificate["guard"] == guard and
+            certificate_applies(state, certificate, bindings or {})
+            for certificate in state.get("guard_certificates", ())
+        ):
+            debt.append(f"uncertified-context:{guard}")
     return debt, None
 
 
@@ -271,7 +349,8 @@ def run_checked_instance(contract: dict, state: dict, bindings: dict) -> dict:
 
 
 def propose(state: dict, contracts: list[dict], *, allow_missing=False,
-            portfolio_limit=8, max_bindings=32) -> dict:
+            portfolio_limit=8, max_bindings=32,
+            strict_certificates=False) -> dict:
     """Return proposal-only research moves and a measured visibility funnel."""
     validate_state(state)
     rows, rejections, visibility = [], [], Counter()
@@ -283,13 +362,13 @@ def propose(state: dict, contracts: list[dict], *, allow_missing=False,
         rejections.extend(local_rejections)
         if matches:
             visibility["relationally_retrieved"] += 1
-        debt, refuted = _guard_debt(contract, state)
-        if refuted:
-            if matches:
+        for match in matches:
+            debt, refuted = _guard_debt(contract, state, match.bindings,
+                                       strict_certificates)
+            if refuted:
                 rejections.append({"contract": contract["id"], "reason": "hard-guard-refuted",
                                    "guard": refuted})
-            continue
-        for match in matches:
+                continue
             if contract["capability"] == "checked-instance" and (
                 debt or match.missing_roles or match.type_debt
             ):
@@ -355,6 +434,14 @@ def append_probe(state: dict, event: dict) -> dict:
             raise ValueError("invalid new relation")
         if relation not in result["relations"]:
             result["relations"].append(relation)
+    for name, morphism in event.get("new_maps", {}).items():
+        if name in result.get("maps", {}):
+            raise ValueError("probe map must be fresh")
+        result.setdefault("maps", {})[name] = morphism
+    for path, version in event.get("source_version_updates", {}).items():
+        if not path or not version:
+            raise ValueError("invalid source version update")
+        result.setdefault("source_versions", {})[path] = version
     validate_state(result)
     return result
 

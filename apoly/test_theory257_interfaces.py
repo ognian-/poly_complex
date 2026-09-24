@@ -150,6 +150,21 @@ class ReviewedInterfaceTests(unittest.TestCase):
         wrong_sort["objects"]["right"]["sort"] = "EvidenceReceipt"
         self.assertEqual(registry.run(wrong_sort, round_id="wrong-sort")["portfolio"], [])
 
+    def test_recipe_provenance_does_not_require_identical_role_vocabulary(self):
+        record = deepcopy(self.record)
+        record["relation_kinds"] = ["historical-source-receipt"]
+        registry = self.registry(records=[record])
+        state = self.state(registry)
+        result = registry.run(state, round_id="recipe-provenance")
+        partials = result["reports"][1]["partials"]
+        self.assertEqual(len(partials), 1)
+        self.assertEqual(partials[0]["matched_recipe_sources"], [self.contract["id"]])
+        self.assertFalse(partials[0]["executable"])
+        self.assertFalse(partials[0]["semantic_entailment"])
+        state["objects"]["right"]["sort"] = "WrongSort"
+        rejected = registry.run(state, round_id="rejected-recipe")
+        self.assertEqual(rejected["reports"][1]["partials"], [])
+
     def test_unknown_axes_stay_debt_and_holes_are_named_not_constructed(self):
         contract = deepcopy(self.contract)
         contract["roles"]["map"] = {"sorts": ["ActualMap"], "category": "map"}

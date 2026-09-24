@@ -167,6 +167,10 @@ class ReviewedInterfaces:
         self.contracts = self._unique(contracts, "contract")
         self.bindings = self._unique(bindings, "binding")
         self.pins: dict[str, str] = {}
+        # A 28k-record tranche shares a few hundred native source files. Read
+        # and parse each once during admission; the cache is discarded before
+        # use. Every run still verifies current source bytes in _check_pins.
+        self._admission_sources: dict[tuple[str, str, bool], Any] = {}
         for record in self.records.values():
             self._validate_record(record)
         for contract in self.contracts.values():
@@ -181,6 +185,7 @@ class ReviewedInterfaces:
             "schema": SCHEMA, "records": self.records,
             "contracts": self.contracts, "bindings": self.bindings,
         })
+        del self._admission_sources
 
     @staticmethod
     def _unique(rows, kind: str) -> dict[str, dict]:
@@ -198,6 +203,30 @@ class ReviewedInterfaces:
             raise ValueError("conflicting source versions in one registry")
         self.pins[ref["path"]] = ref["sha256"]
 
+    def _read_admission(self, ref: dict) -> Any:
+        key = (ref["path"], ref["sha256"], "line" in ref)
+        if key not in self._admission_sources:
+            raw = _verified_bytes(self.root, ref)
+            def reject_constant(value):
+                raise ValueError(f"non-JSON numeric constant: {value}")
+            if "line" in ref:
+                self._admission_sources[key] = [json.loads(line, parse_constant=reject_constant)
+                                                for line in raw.splitlines()]
+            else:
+                self._admission_sources[key] = json.loads(raw, parse_constant=reject_constant)
+        value = self._admission_sources[key]
+        if "line" in ref:
+            line = ref["line"]
+            if type(line) is not int or line < 1 or not isinstance(value, list) or line > len(value):
+                raise ValueError("SourceRef line absent or invalid")
+            value = value[line - 1]
+        value = json_pointer(value, ref.get("json_pointer", ""))
+        if ref.get("record_id") is not None and (
+            not isinstance(value, dict) or value.get("id") != ref["record_id"]
+        ):
+            raise ValueError("source record ID mismatch")
+        return value
+
     def _validate_record(self, record: dict) -> None:
         _required(record, {"id", "source_ref", "payload_sha256", "relation_role",
                            "disposition", "operative_claim", "authority", "reviewed_by",
@@ -208,7 +237,7 @@ class ReviewedInterfaces:
             not isinstance(kind, str) or not kind for kind in record["relation_kinds"]
         ):
             raise ValueError("record evidence and explicit relation_kinds required")
-        payload = read_source(self.root, record["source_ref"])
+        payload = self._read_admission(record["source_ref"])
         if digest(payload) != record["payload_sha256"]:
             raise ValueError("record payload hash mismatch")
         if record["source_ref"].get("record_id") != record["id"]:
@@ -259,7 +288,7 @@ class ReviewedInterfaces:
             raise ValueError("guarded binding needs dependency occurrences")
         if not binding["evidence"]:
             raise ValueError("binding needs receiver-local review evidence")
-        payload = read_source(self.root, binding["native_source"])
+        payload = self._read_admission(binding["native_source"])
         if digest(payload) != binding["native_payload_sha256"]:
             raise ValueError("native payload hash mismatch")
         _check_schema(payload, binding["required_fields"])
@@ -414,8 +443,26 @@ class ReviewedInterfaces:
                                      expose_questions)
 
         def evidence(state):
+            # A reviewed recipe names its source records explicitly. Those
+            # associations are provenance, not new predicates or bindings.
+            # Do not require historical role labels to equal current question
+            # predicates, and do not retrieve an anchor for a rejected recipe.
+            matched = contracts.run(state)["candidates"]
+            matched_contracts = {row["contract_id"] for row in matched}
+            anchor_ids = {
+                rid for cid in matched_contracts
+                for rid in self.contracts[cid].get("atlas_ids", ())
+            }
+            anchor_ids.update(record["id"] for record in self.records.values()
+                              if matched_contracts & set(record.get("contract_ids", ())))
             found = self.search_records(relation_kinds=[rel[0] for rel in state["relations"]],
+                                        record_ids=anchor_ids,
                                         limit=limit)
+            for hit in found["hits"]:
+                hit["matched_recipe_sources"] = sorted(
+                    cid for cid in matched_contracts
+                    if hit["record"]["id"] in self.contracts[cid].get("atlas_ids", ())
+                    or cid in hit["record"].get("contract_ids", ()))
             return {"candidates": [], "partials": found["hits"], "rejections": [],
                     "spent": {"reviewed_dispositions": len(self.records), "exact_checker_calls": 0},
                     "visibility": found["visibility"], "authority": "retrieval-only"}

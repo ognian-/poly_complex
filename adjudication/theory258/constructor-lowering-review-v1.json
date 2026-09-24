@@ -1,0 +1,48 @@
+{
+  "schema": "Theory258IndependentLoweringReview-v1",
+  "reviewer_role": "constructor lane; independent adversarial review of main lowering implementation",
+  "reviewed_files": {
+    "apoly/theory258_lowering.py": "718607b12c428577e81724f39aea06a27f12065f2033019659394fd6b8c9f981",
+    "apoly/test_theory258_lowering.py": "637f73a4deedf8c4de24a49404a2593d9da779427788464813e6ac09f6b978d3"
+  },
+  "blind_questions_key_or_corpus_read": false,
+  "existing_lowering_tests": {"passed": 11, "failed": 0},
+  "additional_adversarial_checks": {
+    "native_feedback_scopes_retained": 7,
+    "resigned_mutations_rejected": 28,
+    "mutated_fields": ["actual_input", "candidate_id", "reviewer", "checker"],
+    "all_feedback_original_question_discharged": false,
+    "guard_updates_created": 0,
+    "automatic_promotions": 0
+  },
+  "findings": [
+    {
+      "id": "checker-not-pinned-in-question",
+      "classification": "material provenance-freeze gap",
+      "cause": "QuestionLowerer.pins does not include apoly/theory258_constructors.py; instantiate records the checker hash after execution instead of binding the pre-proposal version",
+      "read_only_reproduction": "After proposing a native Hall question, mock only lowering.file_sha for the constructor path to return 64 zeros. instantiate and feedback accept that changed hash and emit exact-positive. No repository file is modified.",
+      "observed": {"constructor_in_proposal_pins": false, "changed_hash_accepted": true},
+      "requested_fix": "Pin constructor code before proposals, verify before execution, and preserve that exact version in adjudication; also pin lowering implementation when runtime implementation-freeze enforcement is intended",
+      "status_at_review": "reported to main before held-out execution"
+    },
+    {
+      "id": "duplicate-path-digest-overwrite",
+      "classification": "material source-provenance validation gap",
+      "cause": "The dict comprehension building path-to-digest pins overwrites earlier digests for repeated source paths; _verify checks only the final path digest, not each descriptor source digest",
+      "read_only_reproduction": "Copy descriptor_library(), change the first repeated-source descriptor quotient.hidden-exchange.v1 sha256 to 64 zeros, retain a later correct digest for the same source, and construct QuestionLowerer(copied_rows). It accepts the incorrect descriptor hash.",
+      "observed": {"incorrect_descriptor_digest_accepted": true, "actual_path_pin_still_correct": true},
+      "requested_fix": "Reject conflicting digests for a repeated source path or validate each descriptor source sha256 against the path pin",
+      "status_at_review": "reported to main before held-out execution"
+    },
+    {
+      "id": "per-packet-probe-accounting",
+      "classification": "accounting limitation; not a theorem-authority bypass",
+      "cause": "Repeated instantiate calls on one interpretation packet are allowed while each feedback reports construction_calls=1",
+      "requested_fix_or_scope": "Enforce an explicit per-packet budget or label the count as this-adjudication-only and separately count total campaign/evaluation calls",
+      "status_at_review": "reported to main for evaluation accounting"
+    }
+  ],
+  "bounded_conclusion": "Issued-adjudication validation rejects re-signed mathematical output/input mutations; original global questions remain undischarged. Fix the two provenance gaps before using the version-frozen held-out lane.",
+  "constructor_frozen_files_changed_by_review": false,
+  "automatic_promotions": 0
+}

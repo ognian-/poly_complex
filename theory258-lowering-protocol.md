@@ -16,8 +16,9 @@ become finite data by renaming.
 The first implementation uses deterministic transparent lexical/concept
 retrieval over the source-reviewed technique descriptions, then lowers a
 candidate to an explicit interface plan. This is bounded semantic assistance,
-not unrestricted natural-language understanding. The unchanged literal
-retrieval arm is retained at equal card budgets. Search results remain
+not unrestricted natural-language understanding. A literal metadata baseline
+over the same global index is retained at equal card budgets; it is not claimed
+to be bit-for-bit the Theory257 ranking implementation. Search results remain
 non-executable; supplied data can be submitted separately for exact checking.
 
 Development questions exercise the five finite receivers, deficient coinputs,

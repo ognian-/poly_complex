@@ -1,0 +1,57 @@
+{
+  "schema": "Theory258IndependentLoweringReview-v2",
+  "supersedes_only_open_findings_from": "adjudication/theory258/constructor-lowering-review-v1.json",
+  "old_review_preserved": true,
+  "reviewer_role": "constructor lane; independent adversarial recheck of main lowering fixes",
+  "blind_questions_key_or_corpus_read": false,
+  "reviewed_files": {
+    "apoly/theory258_lowering.py": "f586dcc9fb090f315c8f42a7fe62fdce4becaa5a229b10b9fb648f1404ce9af6",
+    "apoly/test_theory258_lowering.py": "65827e3cf4b7e2b99b4f6d4000f86bd07e9c9e446a08566ae9764eb943c29f00"
+  },
+  "unchanged_constructor_freeze": {
+    "apoly/theory258_constructors.py": "cd72459d85b57f916c266e19697354789055f9c38e3ab1dc432af843244337b9",
+    "theory258-constructors.md": "4d7e208ae11116dd3cdaa430d70900552f0ea040a07d5c5d2cfebf356190f1a5",
+    "adjudication/theory258/constructor-native-v1.json": "a6b9c2694236780919245f1c91451b8368098a1cd671dec74f4dd500808fe67a"
+  },
+  "commands": [
+    "PYTHONPATH=apoly python3 -m unittest test_theory258_lowering -v",
+    "PYTHONPATH=apoly python3 -m unittest test_theory258_lowering test_theory258_constructors"
+  ],
+  "tests": {
+    "lowering_passed": 19,
+    "new_lowering_regression_methods": 8,
+    "combined_lowering_and_constructor_passed": 41,
+    "failures": 0,
+    "errors": 0
+  },
+  "finding_dispositions": [
+    {
+      "id": "checker-not-pinned-in-question",
+      "status": "fixed and independently rechecked",
+      "repair": "Constructor and lowering code are pinned before proposal; entry verification rejects code-version changes; checker adjudication uses the exact prior pin",
+      "regression": "For each of constructor and lowering paths, simulate a changed file digest without disk changes; proposal, instantiation and feedback reject it. Restoring the expected digest permits the still-unused actual probe. The emitted checker hash equals the proposal pin."
+    },
+    {
+      "id": "duplicate-path-digest-overwrite",
+      "status": "fixed and independently rechecked",
+      "repair": "Conflicting descriptor hashes for a repeated source path are rejected. Every descriptor hash is additionally compared with the final pin, covering reserved library/constructor/lowering paths",
+      "regression": "Original repeated-source wrong-hash attack rejects. Single-descriptor attacks using wrong hashes for all three reserved path classes also reject."
+    },
+    {
+      "id": "per-packet-probe-accounting",
+      "status": "fixed within process-local frozen-packet scope",
+      "repair": "One actual constructor attempt is allowed per frozen interpretation packet in one QuestionLowerer instance",
+      "regression": "A repeated identical proposal has the same freeze digest and cannot permit a second constructor call. Rejected input and internal checker exceptions consume the attempt. Missing manual review and pre-execution code-version rejection do not consume an actual constructor call. Feedback makes no additional constructor call."
+    }
+  ],
+  "test_isolation": "Each test receives a fresh lowerer and independent budget. The hard one-probe policy is explicitly tested within a single instance and packet; it was not relaxed to accommodate independent malformed-input fixtures.",
+  "remaining_scope_limits": [
+    "One-probe enforcement is process-local per frozen packet, not a persistent global campaign ledger; the evaluation driver remains responsible for aggregate and equal-arm accounting.",
+    "Reviewer/evidence strings record manual adjudication provenance; they are not a cryptographic reviewer identity system.",
+    "Code digest guards detect file changes in the reviewed pipeline; arbitrary malicious mutation of the Python runtime is outside these tests.",
+    "No lexical proposal or finite receiver result discharges the original global question automatically."
+  ],
+  "recommendation": "Freeze the reviewed lowering implementation and tests for held-out execution; no unresolved material blocker remains in the reviewed constructor-instantiation-feedback scope.",
+  "constructor_frozen_files_changed_by_review": false,
+  "automatic_promotions": 0
+}

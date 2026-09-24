@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--254 frontier updates; opened 2026-09-04 after Theory 65**.
+Theory 239--255 frontier updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,31 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 255 — map-before-cone receiver discipline
+
+The Batch011 adjudication produced a reusable finite arrow-cone receiver
+and an ordered two-stage kernel residual, but it also exposed a crucial
+atlas distinction. A three-way incidence horn, generated production-input
+edges, and an evidence-ingestion edge are searchable links with different
+authority; none supplies a coefficient-bearing mathematical map by itself.
+The toric Klyachko inclusion and the local second-root chart do supply
+actual finite maps, so their exact residuals can be retained without
+retroactively filling the older toric monodromy horn or claiming full
+root-stack `K`-theory. Theory128's receipt remains provenance, alongside
+its separate equivariant character separator. An independently enumerated
+$\mathbb P^2$ point blow-up carries the same deleted-support/surviving-fibre
+split as the earlier $\mathbb P^3$ fixture, giving the toric mechanism a
+second fixed-fan test without asserting a general natural transformation.
+
+Search should now prioritize source/target carrier, coefficient, degree,
+action, orientation, and a commuting square **before** constructing a
+cone or native filler. A source-scoped weighted-conormal challenge and
+surviving-weight fibre loss test provide the next toric/stacky frontier.
+The four benchmark clients and the grammar keep their prior hard gates;
+no global theorem is inferred from this finite adapter.
 
 > **Freeze evidence, not ontology.**
 

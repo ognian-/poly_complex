@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--257 frontier updates; opened 2026-09-04 after Theory 65**.
+Theory 239--258 frontier updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -14,6 +14,36 @@ executable evidence.
 The governing rule is:
 
 > **Freeze evidence, not ontology.**
+
+## Theory 258 — operational questions, finite witnesses, and incidence folds
+
+Two disjoint bulk tranches now supply 55,974 source-role judgments, with exact
+instance applicability, exceptions and inherited authority retained. This
+does not reprove 55,974 theorems or make every port executable. The remaining
+atlas stays visible alongside the reviewed layer.
+
+Question-to-interface lowering now retains 45 guarded interpretations and
+five actual finite constructors. In a twelve-question new-instance holdout,
+the interpretation arm reaches a source-backed mechanism on 8/12 questions,
+versus 5/12 for global metadata. Three questions also supply actual native
+inputs and obtain checked witnesses or obstructions. Metadata retains broader
+partial-contact coverage, false contacts remain high, and every arm misses
+the zero exterior-generator/vacuity receiver. Do not tune away that result.
+
+Two complementary fold criteria sharpen the mathematics: an acyclic kernel
+homotopy corrects a graded section to a rational chain section, while constant
+blockwise downset counts let a finite poset's zeta and Möbius operators descend
+integrally to block-constant functions. Neither criterion means all operations,
+isotropy or geometric realizations survive a quotient.
+
+The next centre is **receiver-complete routing and incidence-preserving
+folds**: rational/integral affine images, ring-valued cohomology, totalization,
+isotropy and zero-carrier interfaces; then actual incidence, trace-action and
+DPO clients. Fuse metadata, reviewed meanings and interface plans at a fixed
+review budget, deduplicating repeated source families without losing alternate
+derivations. Continue disjoint source-role coverage in parallel. Fresh halo,
+read-only corpus and trajectory-readiness lanes ran; all fifteen benchmark
+hard gates remain open. See [Theory258](theory258.md).
 
 ## Theory 257 — source roles, native inputs, and question lowering
 

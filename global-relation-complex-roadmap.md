@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--255 frontier updates; opened 2026-09-04 after Theory 65**.
+Theory 239--256 frontier updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,30 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 256 — tower guards and source-scope before wiring
+
+The full-census wiring backlog is valuable as a source of receiver-local
+questions, not as a preauthorized graph of maps. Theory256 finds a
+sharp ordinary-cochain boundary for finite-free graph towers: surjective
+$p$-adic coefficient reductions commute with the fixed-graph cohomology
+limit, while stagewise finite-free $(\mathbb Z,\times p)$ has
+$R^1\!\varprojlim=\mathbb Z_p/\mathbb Z$. The latter is a reusable hostile
+for an unguarded condensed/unbounded comparison, not a refutation of a
+specified solid-tensor theorem. The next bridge must name the actual
+completed-solid receiver functor and its tower/derived-completion guards.
+
+The campaign also distinguishes three other search outcomes: a bounded
+native Lucas packet that still lacks a verified generic grammar binding;
+an explicit rank-49 smooth split-octic Chow slice that remains separate
+from nonsplit nearby/thimble/period comparison; and a Cartan contact
+already implicit in the Theory199/220 known-map boundary. These outcomes
+should improve triage by preserving positive fixtures, exact separators,
+and open ports as different atlas relations. None discharges a v31
+benchmark obligation; the grammar and coordinate registry are unchanged.
+See [Theory 256](theory256.md).
 
 > **Freeze evidence, not ontology.**
 

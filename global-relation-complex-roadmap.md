@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--256 frontier updates; opened 2026-09-04 after Theory 65**.
+Theory 239--257 frontier updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,35 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 257 — source roles, native inputs, and question lowering
+
+The representative 27,987-record adjudication tranche distinguishes historical
+source meanings from actual executable constructions. Receipts, saved search
+histories, named formal statements, proposed higher cells and multi-input
+signatures remain useful, but do not acquire theorem authority by registration.
+Shared source-family arguments scale only with exact instance applicability;
+finite native checks and general proofs are counted separately.
+
+The campaign corrects the lax/strict relational quotient boundary, adds a
+named Lucas-certificate identity check, recovers an existing EML Hessian
+correction, and clarifies several numerical-coordinate meanings. The new live
+reviewed consumer retains the whole atlas alongside adjudicated records,
+eight guarded recipes and three finite source-data admissions. It preserves
+all coinput and native-realization debt.
+
+The key diagnostic is not a new candidate count: manual source reading finds
+the mechanisms behind eight benchmark questions, while literal typed two-hop
+retrieval finds no paths. The next centre is **mathematical question lowering**
+into explicit role, incidence, coinput, coefficient and guard constraints.
+Retain competing interpretations and missing maps rather than silently
+identifying similarly named sorts. Combine that work with scaled reviewed
+source-role coverage and actual constructor instantiation. Four benchmark
+clients retain all fifteen hard gates; the learned-policy lane has useful
+family-grouped traces but not sufficient independent data for training claims.
+See [Theory257](theory257.md) and its separate coverage/effort boundaries.
 
 > **Freeze evidence, not ontology.**
 

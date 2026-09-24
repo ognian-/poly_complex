@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--253 frontier updates; opened 2026-09-04 after Theory 65**.
+Theory 239--254 frontier updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -12,6 +12,33 @@ in their native work items, theory syntheses, atlases, source certificates, and
 executable evidence.
 
 The governing rule is:
+
+> **Freeze evidence, not ontology.**
+
+## Theory 254 checkpoint — provisional records to native questions
+
+The intervening theory series is retained in its own append-only work,
+atlas, grammar, benchmark and synthesis records; this checkpoint does not
+rewrite that history. Theory254 adds one exact finite spectral-gap/Mellin
+separator and a scope-aware adjudication lesson: an old local residual
+may coexist with later or parallel native positive constructions on a
+different carrier. In particular, split smooth-octic Chow returns must
+be recognized without being mistaken for nonsplit/global Hodge passage.
+
+The large atlas is now searchable as metadata, but proposed relations
+still need source-native ports and receiver-local checks. The high-value
+roadmap move is therefore **question refinement before promotion**:
+inspect a packet's operative source claim and current successor/parallel
+neighborhood; test its weakest receiver map with a hostile; keep valid
+partial routes and exact obstructions; then publish only scoped output.
+The wiring assistant supplies source-pinned leads, not authority.
+
+Four native targets remain especially valuable: tube/bar operator plus
+trace comparison, continuous near-zero spectrum with analytic Mellin
+guards, a labelled nonsplit Chow/period square, and a common completed
+solid/filtered-period receiver. A positive construction in any one would
+strengthen both its benchmark and the general atlas. The standing four
+benchmark clients retain all 15 hard gates at this checkpoint.
 
 > **Freeze evidence, not ontology.**
 

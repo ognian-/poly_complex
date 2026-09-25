@@ -6731,3 +6731,32 @@ histories with honest weights. Continue disjoint review as supporting
 infrastructure, not as a replacement for mathematical discoveries. All15
 hard benchmark gates remain open. Fresh blind/corpus and independent review
 ran; policy trajectories were exported, but training readiness was not met.
+
+## Theory264 — liftable geometry and proof-carrying construction
+
+[Theory264](theory264.md) constructs the finite-flat degree-eight plane-cover
+comparison after eight source node blowups, and transports the nonzero Chow
+boundary through the degree64 product map. Supplied higher transfer coherences
+and stationary finite-type algebraization now reach an actual bounded solid
+model. Positive statistical folds retain conditional Fisher loss; squared
+Plücker magnitudes provide a source-native probability client.
+
+Andrews–Curtis is a scoped additional lane: exact ordinary/stable certificates,
+expanded-cost macros, native fold lifts, nonabelian Fox transport and selective
+Lean kernels. The first equal-probe macro experiment showed no advantage;
+geometric realization remains a promising missing producer, not a free move.
+No scored challenge or standing conjecture is claimed resolved.
+
+Source-role coverage is195933/279845(about70.01%), not a theorem count.
+Four native interfaces,25 named objects and524 typed coordinates are exposed
+through `apoly/theory264_live_search.py`. New coinput resolution preserves
+ambiguity and verifies the actual pair. The3/12 changed source portfolios
+provide guarded contacts; sparse family labels gave no measured diversity
+gain. The twelve supplied native cases and guard repairs are documented with
+honest source exposure. All15 hard benchmark gates remain open.
+
+Next: semistable product/regulator and resolved octic join; explicit
+integral-solid/completion comparison; realization-preserving AC macros and
+rotation inputs; source-family/context refinement plus native coinput
+production. Keep recurring blind/corpus/policy lanes and disjoint review,
+while measuring actual mathematical constructions rather than record volume.

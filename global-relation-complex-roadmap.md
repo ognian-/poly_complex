@@ -6897,3 +6897,40 @@ while retaining alternate proof paths. All recurrent lanes ran; no training
 readiness or standing hard benchmark discharge is claimed. Next pursue octic
 endpoints/support, genuinely upper-unbounded defects, orientation-aware
 capped search, and current-service receiver-aware discovery together.
+
+## Theory269 — full endpoint support and fibre-aware construction
+
+[Theory269](theory269.md) completes the fixed ramified octic model over all
+eight endpoints and glues the weighted modifications and integral fan repairs
+projectively. Retaining the original parameter R=s rho is decisive. The actual
+exceptional-support sequence CH_2(E)->CH_2(Y')->CH_2(Y)->0 replaces a surrogate
+rank test. Next construct the named joined boundary and evaluate its restriction
+to the common open; neither the global model nor a nonzero resolved cycle alone
+proves that it survives contraction.
+
+The solid line now has O=fib(1-s_F), a two-sided lower-escape exchange criterion,
+and genuinely upper-unbounded nonzero limits whose nonzero stage defects die by
+growing nilpotent bonds. A persistent block keeps a completion defect despite
+outer exchange. The finite noncommutative inverse kernel is Lean-checked; an
+actual nonzero outer O or a stronger all-object exchange guard remains a frontier.
+
+AC search retains literal orientation and proves finite-cap feasibility under
+queue exhaustion. Its new fresh-panel comparison shows no compression or cost
+gain over the corresponding literal policy. Seek a genuinely useful residual-
+aware compression without discarding exact-target/cap data.
+
+The maintained search operator adds `interfaces`: output-sort matching against
+supplied raw occurrences, ordered coinputs, explicit holes and existing macro-
+templates, with no payload validation or execution implied. The live engine has
+76 rules, 82 macro-interfaces and 54 supplied catalogue objects. Three new native
+receivers expose endpoint charts, finite Jordan/Roos shadows and oriented AC.
+The receiver/polarity pilot adds a useful Mellin shared-family coinput lead but
+has only 52 reviewed annotations and two retained polarity errata; it is not a
+whole-atlas classifier or default ranking upgrade. Preserve both unknown and
+cross-receiver debt, expand evidence-backed coverage with independent questions,
+and instantiate worthwhile coinputs rather than equating metadata with witnesses.
+
+Fresh blind halo, read-only corpus, independent review and trajectory readiness
+lanes ran. All 15 standing hard gates remain open. Training remains disabled for
+lack of independent holdouts. Manual and configuration snapshots preserve the
+new seven-command behavior without freezing the maintained operator forever.

@@ -1,5 +1,10 @@
 # Theory260 — composable receivers and comparison-aware folds
 
+Current integration: [publication v2](theory260-publication-v2.json),
+[final closure](theory260-closure-panel-v2.json), and
+[declared-input correction](theory260-publication-correction.md).
+The first publication and validation snapshot remain preserved.
+
 Works38431–38454 extend Theory259 by making several nearby mathematical
 mechanisms actually compose. Baseline is
 `b1482742c050345b808b917e468e8c1e28f91646`. The explicit campaign goal,
@@ -82,7 +87,7 @@ The [main adjudication](theory260-search-findings.md) and
 [independent audit](theory260-heldout-independent-review.md) preserve these
 limitations, wrong-object preliminary negatives and wasted checks.
 
-The live [search wrapper](apoly/theory260_live_search.py) combines whole-atlas
+The live [search wrapper](apoly/theory260_live_search_v2.py) combines whole-atlas
 source retrieval with a separately capped construction-program channel. It
 does not treat both channels as one equal-budget arm, and does not bind
 arbitrary atlas records to constructor inputs. The held-out construction test
@@ -122,7 +127,7 @@ not omission of the lane.
 
 ## Publication and successor
 
-The append-only [publication](theory260-publication.json) retains scoped
+The append-only [publication](theory260-publication-v2.json) retains scoped
 mathematics, source-scoped contracts, negative examples, seven coordinate
 clarifications and named residuals. Global grammar interfaces remain
 non-executable without an explicit reviewed payload/program. Independent
@@ -133,6 +138,16 @@ Post-evaluation integration review also found a mutable pin-dictionary alias.
 A separate live-wrapper hardening layer detaches those dictionaries and
 confines CLI output paths; the frozen evaluation implementation is unchanged.
 This provenance correction is not an additional performance experiment.
+Final review also corrected the standalone formal-substitution declaration:
+its input is a truncated jet, not the polynomial from which a jet might be
+constructed. P44393 supersedes P44384's input binding without erasing it.
+The construction implementation and held-out outcomes are unchanged.
+
+The live full index exposes 280,340 records with 492 coordinates. A separate
+six-query development comparison changes the top four source-role contacts
+on three queries and surfaces five new-tranche review occurrences. These are
+indexing/ranking effects, not independently adjudicated discoveries or proof
+that the added coverage caused the constructor gains.
 
 The strongest successor is **object-addressed compositional discovery**:
 

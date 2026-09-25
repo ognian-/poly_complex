@@ -6590,11 +6590,11 @@ a scoped route toward, not unrestricted Hodge.
 ## Theory260 — from reviewed roles to composable constructions
 
 The current [Theory260 synthesis](theory260.md) and
-[publication](theory260-publication.json) supersede the historical frontier
+[publication](theory260-publication-v2.json) supersede the historical frontier
 above without rewriting it. Source-role review now covers 111,948 of the fixed
 279,845 historical records; this is not a count of re-proved theorems or
 executable atlas-port bindings. The live entry point is
-`apoly/theory260_live_search.py`, combining whole-atlas retrieval and a separately
+`apoly/theory260_live_search_v2.py`, combining whole-atlas retrieval and a separately
 capped, supplied-input constructor planner.
 
 The new mathematical centre is **object-addressed compositional discovery**.

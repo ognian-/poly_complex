@@ -6586,3 +6586,33 @@ class cycle pass and universal quantifier remain wholly open, so this remains
 a scoped route toward, not unrestricted Hodge.
 
 > **Freeze evidence, not ontology.**
+
+## Theory260 — from reviewed roles to composable constructions
+
+The current [Theory260 synthesis](theory260.md) and
+[publication](theory260-publication.json) supersede the historical frontier
+above without rewriting it. Source-role review now covers 111,948 of the fixed
+279,845 historical records; this is not a count of re-proved theorems or
+executable atlas-port bindings. The live entry point is
+`apoly/theory260_live_search.py`, combining whole-atlas retrieval and a separately
+capped, supplied-input constructor planner.
+
+The new mathematical centre is **object-addressed compositional discovery**.
+Finite profunctors compose through exact coends; nonrepresentable relations
+can have a representable composite. Branching cut rows ask for families of
+representatives, not forced single-object maps. Integral graph transfer is
+functorial despite non-natural contraction choices; graph-changing compatible
+towers and localized double-cone arrow comparisons are proved with explicit
+guards. The enriched paper supplies a source-scoped extension contract, not
+an unrestricted equipment structure on the entire atlas.
+
+Next, bind requested goals to actual input occurrences; construct family-valued
+cut transports and noninvertible comparison squares; replace strict tower
+compatibility by specified coherent homotopies; and evaluate realistic
+prose-to-object translation separately from source-role coverage. Continue
+disjoint adjudication, fresh four-client sentinels, primary read-only corpus
+intake and family-aware trajectory-policy readiness. The composed test solves
+all eight curated multistep tasks, but no whole-atlas compounding rate or hard
+benchmark discharge follows from that result. All fifteen hard gates remain
+open. Exact evidence, alternate paths and failed comparisons remain available
+for later reopening.

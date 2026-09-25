@@ -12287,3 +12287,26 @@ requires native adjudication.  Nine open adapters remain typed requests.  The
 Fermat instance and its new boundaries are not unrestricted Hodge.
 
 > **Freeze evidence, not ontology.**
+
+## Theory260 — comparison-aware compositional receivers
+
+The [current synthesis](theory260.md) adds actual finite Set-profunctors,
+coend composition, representability witnesses and comparison-sensitive fold
+certificates. A relation can remain useful before it is representable: two
+nonrepresentable inputs may compose to a representable result. A branching
+incidence row can require a coproduct of representables. Neither observation
+identifies all atlas relations with maps or makes the global atlas an equipment.
+
+The live planner composes supplied filtered maps, formal jets, graph cocycles,
+finite categories and cochain arrows through checked intermediate objects.
+Addresses, chain degree, filtration level, coefficient and variance remain
+different fields. Natural transferred maps do not imply natural choices of
+contractions; the corresponding defects and localized arrow comparisons are
+retained rather than erased by a fold.
+
+Source-role coverage has reached 111,948 historical records. It enriches
+retrieval, not automatic proof authority or constructor binding. New guarded
+declarations and seven value-preserving coordinate clarifications are
+append-only. The next structural addition is input-occurrence-aware goals,
+family-valued representability and coherent comparison squares, with all
+fifteen standing benchmark hard gates still open.

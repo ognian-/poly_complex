@@ -3,7 +3,7 @@
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped
-Theory 239--258 frontier updates; opened 2026-09-04 after Theory 65**.
+Theory 239--259 frontier updates; opened 2026-09-04 after Theory 65**.
 
 This document is a strategy, not a theorem ledger.  It does not promote a
 prospective global object, identify all existing charts with one category, or
@@ -14,6 +14,36 @@ executable evidence.
 The governing rule is:
 
 > **Freeze evidence, not ontology.**
+
+## Theory 259 — receiver-complete mechanisms and structural translation
+
+Three disjoint tranches now supply 83,961 completed historical source-role
+judgments, roughly 30% of the frozen census, not that many re-proved theorems.
+Ten new finite supplied-input constructors turn earlier coefficient, isotropy,
+totalization, incidence, trace-action and DPO requests into actual mechanisms.
+Seven numerical-coordinate refinements preserve historical values and expose
+authority, axis and provenance distinctions.
+
+A coefficient-natural integral graph contraction now separates ordinary
+inverse-limit comparison (no surjectivity needed for fixed-graph coefficient
+towers) from explicit derived lim¹ residuals. Arbitrary cochain bonding can
+break the comparison even on an interval-plus-loop graph. This is a sharper
+ordinary/derived adapter, not a solid/perfectoid theorem.
+
+The frozen four-card fusion reaches a scoped mechanism on 11/16 new questions,
+against 10/16 for earlier interpretations and 4/16 for metadata. Partial
+contacts reach 15/16, but useful older constructors are sometimes displaced
+and implicit polynomial branches remain missed. Eight selected subproblems
+actually execute after manual translation. The later larger live registry
+was not used to claim those held-out gains.
+
+The successor is **structure-aware question translation and receiver-preserving
+portfolios**: actual filtered-map, branch-root and multiplicative-descent
+inputs; budget-aware retention of alternative mechanisms; coefficient-natural
+tower residuals; and one chain-valued poset-mutation comparison. Continue
+disjoint review, primary corpus intake, four-client sentinels and family-grouped
+trajectory readiness. All fifteen hard benchmark gates remain open.
+See [Theory259](theory259.md).
 
 ## Theory 258 — operational questions, finite witnesses, and incidence folds
 

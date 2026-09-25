@@ -7024,3 +7024,43 @@ rules/interfaces/catalogue remain79/85/54. Five reusable Lean quadratic
 lemmas supplement, but do not formalize, the deeper arguments. Fresh blind
 halo, read-only2026 intake, independent review and trajectory-readiness
 evaluation continue; all15 standing benchmark obligations remain open.
+
+## Theory273 — relations descend, native observers still matter
+
+[Theory273](theory273.md) proves a split inclusion of the eight endpoint
+minus-character Chow groups into the global octic minus-character group.
+Invariant overlap relations vanish under the correct C4 projector. The
+same nonzero boundary and a lifted transitive symmetry give a dimension
+lower bound of four, not an exact rank or independence of all signed terms.
+Local endpoint relations, a scalar anti-character pairing and the full
+motivic cocycle are the next geometric frontier. The corrected strict-Q
+repair count and the reason invariant pairings fail remain explicit.
+
+In the solid completion kernel, an actual E-local t-invertible object is
+nonzero although all its derived global sections vanish. Its counit
+cofiber and nonzero native detecting map identify the missing information.
+Cellular objects admit a positive section-detection criterion; invisible
+compact probes live in their own subcategory, not necessarily compactly
+in the ambient category. Perfectoid/descent realization remains separate.
+
+The fixed triple-Gamma Mellin receiver now has entire logarithm-plane
+continuation, a convergent coalesced-pole residue series and actual cyclic
+monodromy of length three. This is stronger than contour-transfer algebra
+and does not grant ordinary integrals outside their convergence sector.
+The orthogonal corpus lane constructs projective diagonal probes and
+separates joint detection from value-only reconstruction.
+
+The fresh paid AC alignment policy gives the same9/12 successes as both
+controls with more calls; a future adaptive allocation must earn its cost.
+Source discovery expands to87 reviewed cards and72 result/grammar aliases,
+with independently authored questions and retained as-of-parent statuses.
+Explicit finite relation probes are constructed, but no text-to-native
+binding is invented. The atlas reaches44488 grammar declarations and580
+coordinates; native rules/interfaces/catalogue remain79/85/54.
+
+Five general Lean quotient/detector kernels accompany the geometric proof.
+Fresh blind halo, read-only mirrored corpus, independent reviews and five
+canonical trajectory families ran. Training remains readiness-deferred;
+Kähler/Lie receive honest no-change sentinels and all15 standing hard gates
+remain open. Preserve this evidence and the negative scheduling result,
+not a fixed taxonomy of which lineage may contribute next.

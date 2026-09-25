@@ -14,8 +14,8 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory269 freezes their current contents in
-`theory269-search-manual-snapshot.md` and `theory269-search-config.json`.
+immutable campaign evidence. Theory270 freezes their current contents in
+`theory270-search-manual-snapshot.md` and `theory270-search-config.json`.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -85,6 +85,15 @@ unless a separate current receiver binding checks actual inputs.
 
 ## The seven commands
 
+Theory270 makes source indexing **lazy**: `interfaces` and `native` check
+their pinned dependencies without building the whole-atlas text indexes.
+`query` and `coordinates` still materialize that source index when needed.
+Unmaterialized means not requested, never empty, unavailable or no-path.
+The native envelope records `source_retrieval.status=not-requested`; its
+same-instance digest, independent goal and exact guards remain mandatory.
+The Python API can request both channels with `propose(..., include_source=True)`.
+This is an initialization change, not a new mathematical retrieval ranker.
+
 | Command | What it does | What it does not do |
 |---|---|---|
 | `info` | Report the configured backend and data-file pins. | Build a catalogue, run a query or verify all historical mathematics. |
@@ -115,6 +124,11 @@ Theory269's receiver-family/polarity/obligation experiment annotates only a
 small source-reviewed calibration slice; it is not a globally installed
 classifier or evidence of whole-atlas semantic completeness.
 
+Theory270's four prospectively frozen receiver questions retain both useful
+Mellin coinput contacts and substantial lexical misses. Faster native startup
+does not repair those misses. See `theory270-retrieval-review.md` before
+interpreting an absent recent proof as a mathematical obstruction.
+
 ### From an output sort to a supplied-input request
 
 ```
@@ -138,6 +152,20 @@ goal/evidence to run the actual checker. The catalogue is still opt-in. An empty
 result means no matching registered interface under this output sort, not a
 mathematical impossibility. Historical backends without this API reject the
 command rather than silently using current rules.
+
+Three supplied-input receivers were added in Theory270:
+
+| Interface | Output sort | Exact scope |
+|---|---|---|
+| `supplied-triple-Mellin` | `TripleMellinCertificate` | Gamma(s)^3 Gamma(a-s), rational 1<a<2 and z>0, fixed upward contours, real Log, order-three coefficient; analytic proof is separately cited. |
+| `target-stabilizer-AC` | `TargetStabilizerACResult` | Supplied ordered relators and fixed caps; simultaneous row/generator involution must fix the literal target. |
+| `coarse-odd-cycle` | `CoarseOddCycleCertificate` | Four supplied exact weights in a fixed formal cycle observer; not a general Chow solver. |
+
+For an executable example use `search-examples/t270-Mellin-family-inputs.json`,
+the matching `-request.json` and independently read `-goal.json` with the
+same `native --execute` pattern above. `t270-AC-fold` and
+`t270-cycle-balanced` supply the other two examples. The new operands are
+explicit inputs, not silently added to the inherited opt-in catalogue.
 
 Theory269 adds `endpoint-chart`, `finite-Jordan-Roos`, and
 `oriented-AC-search`. The first checks local polynomial chart identities, not

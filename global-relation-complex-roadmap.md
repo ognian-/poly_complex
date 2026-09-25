@@ -6798,3 +6798,30 @@ solid comparison; bounded AC witness/embedding acquisition; constructive
 coinput routing and a prospectively evaluated retrieval intervention.
 Continue disjoint review and preserve negative search results rather than
 replacing mathematical progress by record counts.
+
+## Theory266 — acquired witnesses and preserved images
+
+[Theory266](theory266.md) constructs the resolved split-octic join and detects
+the nonzero nearby image using a rational flat polarized retraction. The
+decomposable higher-normal-function argument keeps general admissibility
+separate from the unavailable dimension-restricted support comparison.
+Central Chow nonvanishing, ambient semistability and nonsplit span remain open.
+
+A growing-rank coherent solid tower now has an actual compact-completion
+receiver and all-index denominator separators. Raw unique-occurrence AC
+presentations acquire witnesses before native stable compilation, complementing
+atomic search without claiming general AC or equal acquisition cost.
+
+Two-hop native construction is operational; the prospective source-origin
+retrieval intervention is mixed and remains experimental. Historical
+source-role coverage reaches251907/279845, about90.02%, not proof coverage.
+The current entry point is `apoly/theory266_live_search.py`, with39 named
+operands,539 coordinates and44450 grammar declarations. A corrected census
+coordinate and five rejected evidence bindings remain visible append-only.
+
+All recurring lanes ran; three generic linear kernels are Lean-checked.
+Correlated policy trajectories do not justify training. All fifteen standing
+hard gates remain open, with Kähler and discrete-Lie no-change receipts.
+Next: controlled ambient support/weight comparison, E-local versus derived
+completion beyond the uniform fixture, native AC witness exposure, and
+receiver-sensitive deterministic search with the final disjoint review frame.

@@ -1,0 +1,82 @@
+{
+  "schema": "Theory265TechniqueContracts-v1",
+  "automatic_promotions": 0,
+  "main_review": "theory265-main-mathematics.md",
+  "contracts": [
+    {
+      "id": "linear.complete-left-annihilator.v1",
+      "capability": "checked-instance",
+      "roles": {"operator": "RationalSquareMatrix", "class": "RationalVector"},
+      "required_guards": ["same dimension 1..64", "exact rational coefficients"],
+      "move": "replace an incomplete supplied detector by a basis of the full left nullspace, then evaluate it",
+      "expansion": ["cokernel-annihilator", "monodromy-detector"],
+      "preserves": ["matrix", "vector", "original inconclusive observation"],
+      "forgets": ["no canonical geometric basis is claimed"],
+      "source": "theory265-inputs.md",
+      "positive": "theory265-hodge.json#complete_detection",
+      "hostile": "a nonzero invariant vector may belong to Im(N); supplied zero row may be incomplete",
+      "target_test": "PN=0, Pv; full-basis theorem agrees with augmented rank",
+      "native_hook": "apoly/theory265_search.py:cokernel-annihilator",
+      "remaining": ["nilpotency, Hodge type, regulator origin and geometric realization are separate"]
+    },
+    {
+      "id": "statistical.parameter-relative-sufficient-partition.v1",
+      "capability": "checked-instance",
+      "roles": {"measure": "PositiveFeatureMeasure", "parameter": "ParameterTangent"},
+      "required_guards": ["same carrier and ordered support", "positive rational masses", "actual rational parameter columns"],
+      "move": "partition equal projected features, retain conditional law, check restricted Fisher residual",
+      "expansion": ["sufficient-statistic", "restricted-fisher"],
+      "preserves": ["full supplied parameter-family information", "conditional probabilities", "ambient loss residual"],
+      "forgets": ["ambient information transverse to the supplied parameter map may be lost"],
+      "source": "theory265-inputs.md",
+      "positive": "theory265-inputs.json",
+      "hostile": "reversed support or zero masses must be rejected; a missing parameter map must not be guessed",
+      "target_test": "exact L-transpose R L and projected-feature equality",
+      "native_hook": "apoly/theory265_search.py:sufficient-statistic",
+      "remaining": ["no arbitrary signed measure or continuous-family implementation"]
+    },
+    {
+      "id": "geometric.regulator-annihilator-trace.v1",
+      "capability": "research-recipe",
+      "roles": {"family": "ProjectiveSemistableSurface", "cycle": "PrimitiveHigherCycle", "detector": "MonodromyAnnihilatingCorrespondence"},
+      "required_guards": ["actual geometric maps", "admissibility and Tate degrees", "PN=0 on the entire receiver", "nonzero detected Kummer increment"],
+      "move": "resolve the receiver, transport the cycle and push a compatible detector through finite trace",
+      "preserves": ["actual cycle", "proper boundary", "branch orientation", "source hypotheses"],
+      "forgets": ["an individual resolution need not be equivariant"],
+      "source": "theory265-hodge.md",
+      "positive": "named plane product with degree64 trace",
+      "hostile": "Chow nonvanishing or N-invariance alone does not imply a nonzero regulator coinvariant",
+      "target_test": "construct the comparison and compute the detected image",
+      "remaining": ["resolved octic join", "nearby/trace compatibility", "nonzero octic image"]
+    },
+    {
+      "id": "completion.product-denominator-quantifier.v1",
+      "capability": "research-recipe",
+      "roles": {"tower": "BoundedSolidQuotientTower", "product": "CompactSolidProduct", "localization": "ScalarInversion"},
+      "required_guards": ["source compactness hypotheses", "fixed coefficient ring", "actual limit and tensor functors"],
+      "move": "apply derived global sections, distinguish uniform, degreewise-uniform and unrestricted denominator bounds",
+      "preserves": ["coefficient index", "product index", "quantifier order"],
+      "forgets": ["global sections alone need not reconstruct a solid object"],
+      "source": "theory265-solid.md",
+      "positive": "integral compact-product tensor/limit comparison",
+      "hostile": ["p^(-j) separates X from Y", "p^(-i) separates Y from Z"],
+      "target_test": "produce a denominator family violating the proposed uniform bound",
+      "remaining": ["arbitrary nonstationary or unbounded comparisons"]
+    },
+    {
+      "id": "presentation.witnessed-stable-substitution.v1",
+      "capability": "checked-instance",
+      "roles": {"presentation": "OrderedBalancedFreeGroupRelators", "witness": "AddressedConjugatedRelatorProduct"},
+      "required_guards": ["literal free-group equality", "rank and expanded-cost limits", "no self-witness for a changed row"],
+      "move": "compile each factor by conjugate/multiply/restore, then introduce or substitute only the checked defining word",
+      "preserves": ["ordered words", "native atomic trace", "actual helper address", "expanded cost"],
+      "forgets": ["macro length is not atomic length"],
+      "source": "theory265-ac.md",
+      "positive": "checked x=r0*r1^(-1) in the (xy,y) presentation",
+      "hostile": "false target word, unisolated generator deletion and raw certificate injection",
+      "target_test": "exact free reduction, atomic replay and endpoint equality",
+      "native_hook": "apoly/theory265_search.py:ac-witness-introduction",
+      "remaining": ["witness acquisition", "general AC reachability"]
+    }
+  ]
+}

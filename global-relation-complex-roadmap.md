@@ -6760,3 +6760,41 @@ integral-solid/completion comparison; realization-preserving AC macros and
 rotation inputs; source-family/context refinement plus native coinput
 production. Keep recurring blind/corpus/policy lanes and disjoint review,
 while measuring actual mathematical constructions rather than record volume.
+
+## Theory265 — native realization and constructive missing inputs
+
+[Theory265](theory265.md) resolves the original plane-product family to a
+projective reduced semistable surface. Proper boundary transport, an odd
+monodromy projector and degree-64 trace detect a nonzero decomposable local
+regulator singularity. The dual-complex invariants are f=(36,160,128),
+boundary ranks=(35,119), Betti=(1,6,9); they are not smooth-fibre Betti
+numbers. The resolved octic join and nonzero image are still missing.
+
+Integral compact-solid completion realizes the full stationary fixture;
+two all-index denominator examples separate localization/completion and
+localization/product failures. Missing-input search constructs a coarsest
+parameter-relative sufficient statistic and a complete rational annihilator,
+while preserving absent geometry and parameter maps as genuine debt.
+Witnessed stable AC substitutions and checked polygon triangulations yield
+native certificates with explicit bounds. Geometry acquisition remains open,
+and the geometric/atomic experiment is not an equal-information comparison.
+
+The eighth disjoint historical tranche reaches223920/279845(80.0157%)
+source-role coverage, not theorem verification. The fixed twelve-question,
+cap-four retrieval comparison has no changed portfolios: increased coverage
+alone did not improve that cutoff. Native construction gains are measured
+separately. The current search entry point is
+`apoly/theory265_live_search.py`, with32 named operands,532 typed coordinates
+and44442 grammar declarations, not44442 executable constructors.
+
+Fresh blind/corpus and independent review ran; five algebraic equations are
+Lean-checked. Correlated policy trajectories were exported but training
+readiness was not met. Categorical Kähler and discrete Lie retain no-change
+receipts; all fifteen standing hard benchmark gates remain open.
+
+Next: acquire and transport witnesses through new receivers—resolved octic
+join with trace/nearby compatibility and image detection; nonstationary
+solid comparison; bounded AC witness/embedding acquisition; constructive
+coinput routing and a prospectively evaluated retrieval intervention.
+Continue disjoint review and preserve negative search results rather than
+replacing mathematical progress by record counts.

@@ -8,8 +8,12 @@ Suppose a countable tower C_n of cochain complexes is supplied with normalized
 stage contractions (i_n,p_n,s_n) onto zero-differential graded groups H_n:
 
 \[
- pi=1,\quad 1-ip=ds+sd,\quad ps=si=s^2=0.
+pi=1,\quad 1-ip=ds+sd,\quad ps=si=s^2=0.
 \]
+
+Here “stage contractions” includes that i and p are cochain maps:
+di=0 and pd=0. These are hypotheses, not consequences of the displayed
+ungraded identities alone.
 
 Let F denote the shift using arbitrary supplied cochain bonding maps and set
 bar F=pFi. On R(C) with D(x,y)=(dx,(1-F)x-dy), use

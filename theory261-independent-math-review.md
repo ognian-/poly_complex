@@ -141,3 +141,16 @@ finding. The new three-term control independently verifies that removing
 the graph-degree restriction genuinely requires the stated -sFs term.
 All conclusions retain rational/integral, actual-cycle/weight-support,
 finite-check/all-stage, and algebraic/native-completed boundaries.
+
+## Reviewed byte pins
+
+These identify the reviewed versions, not a request to freeze later ontology.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| theory261-cm-cycle-theorem.md | 6ee747b298f973990e921215d86965db73fcab3e0bc6a57fcafe7ed36eabc5c7 |
+| apoly/theory261_cm_cycles.py, after cache correction | 911362d2a08a9ca6c9cfd3409c05d5b4378a4d7c09a391a36698f4ed717e2206 |
+| theory261-character-stabilizers.md | 140547e83ba4097afb6c8a500bdbb0dd9934b8e8439c0269c072f35355fe9ed5 |
+| apoly/theory261_lattices.py | 15ba452a2da46eb89876dc16dc6834b470b62b6ec9e3a20917b96d3a7a41663a |
+| theory261-general-roos-transfer.md | 769472e37033ffdada350f9712deba147e903ae9b46de78706a190625a89b62c |
+| tests/test_theory261_general_roos.py | 65fee2ae1c329288cd4c7e46f427f9104ad580b0e8cabe93508f78bf15bf3cc1 |

@@ -6616,3 +6616,40 @@ all eight curated multistep tasks, but no whole-atlas compounding rate or hard
 benchmark discharge follows from that result. All fifteen hard gates remain
 open. Exact evidence, alternate paths and failed comparisons remain available
 for later reopening.
+
+## Theory261 — named objects, native cycles and coherent transfer
+
+The [Theory261 synthesis](theory261.md) and
+[publication](theory261-publication.json) advance the current frontier without
+rewriting the preceding states. The live entry point is now
+`apoly/theory261_live_search.py`: whole-atlas advisory retrieval is paired
+with exact object-bound goals and a small reviewed native catalogue. Retrieved
+source cards are not executable inputs. The fifth disjoint review tranche
+brings source-role coverage to 139,935/279,845; this is not a theorem-reproof
+or port-binding count.
+
+The new mathematical mechanisms are integral character-kernel detection
+(including finite stabilizer residuals), explicit rational divisor-product
+synthesis on the fixed Gaussian CM elliptic powers, a same-family octic
+higher-Chow unit boundary, and homotopy-corrected all-degree Roos transfer.
+The CM result is a constructive treatment of a classical special case.
+The boundary is a smooth-puncture, decomposable class, not a semistable
+collision solution. The split-object Atiyah trace obstruction is sharpened
+to a kernel lower bound of 84; it does not determine the nonsplit E11 map.
+
+The immediate successor is **same-object mechanism transport**: compute that
+nonsplit chain-level Atiyah map; construct a genuine semistable higher-Chow
+boundary with component and regulator controls; and supply a completed/solid
+realization for the corrected algebraic Roos comparison. Develop structural
+object resolution, finite-family representability and noninvertible comparison
+squares in parallel. Continue source-role adjudication, but measure progress
+by useful receiver-local constructions and obstructions, not census coverage.
+
+Twenty independently authored, post-freeze search instances receive twenty
+correct scoped dispositions. On the five common-rule cases both engines
+succeed, with nine versus eighteen primitive checker calls; this is bounded
+targeting evidence, not a global discovery-rate estimate. All fifteen hard
+benchmark gates remain open. Fresh blind/corpus and search/review roles ran;
+the policy lane exported trajectories but did not justify model training.
+Historical evidence, alternate routes and authority-narrowing corrections
+remain available for future discovery.

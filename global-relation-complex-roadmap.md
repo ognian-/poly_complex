@@ -6693,3 +6693,41 @@ construct compatible resolved quotient/join specialization for the new graph
 boundary and actual projectively graded E11 cocycles. Native pre-enumeration
 ETP grades, nonlinear/general-ring SPC and dg/model-enriched execution remain
 reopenable frontiers, not permanently excluded subjects.
+
+## Theory263 — two-order transport and operational source memory
+
+The [Theory263 synthesis](theory263.md) proves normalized two-order
+filtered/completed-Roos transport with nonzero target differential and retained
+bond homotopies. Prescribed comparison search now respects intended legs,
+not just existence of any natural map. A ramified quotient-node resolution
+transports the same nonzero graph-unit boundary with its factor-two valuation
+and principal rational-bridge corrections; the octic join and singular
+regulator are still missing.
+
+Wave35's selected primary sources yield guarded smooth/deck contracts,
+finite graded metric recovery, leaf-tree factorization, and two precise
+source-proof corrections. The source search's tree-Fisher contact then
+supports a manual product-law/Fisher-kernel synthesis. That contact existed
+before the new bulk tranche, so its mathematical yield is not credited to a
+ranking delta. This is the intended manual/search/literature feedback loop,
+with exact native proof rather than automatic ingestion.
+
+The sixth disjoint historical review brings source-role coverage to
+167,946/279,845(60.0139%), not that many re-proved theorems or executable
+bindings. Three contradictory Work links and28 coordinate refinements remain
+visible with exact source meaning. The fixed12-question contrast changes7
+review portfolios:6 useful scoped new contacts and3 weak histories, including
+one crowding regression. Four native interfaces separately give14 correct
+scoped decisions on known-lineage post-freeze instances. The live entry point
+is `apoly/theory263_live_search.py`; the source and native channels remain
+distinct, with20 named native objects and516 total typed coordinates.
+
+The strongest next scope is **geometric and higher-coherent transport**:
+plane-cover/refined-join maps, genuinely supplied completed/solid comparisons,
+metric folds of positive Fisher block geometry, and a native tropical flag
+receiver. In search, develop missing-coinput resolution and cost-aware
+forward/backward routing while retaining low-guard surprises and correlated
+histories with honest weights. Continue disjoint review as supporting
+infrastructure, not as a replacement for mathematical discoveries. All15
+hard benchmark gates remain open. Fresh blind/corpus and independent review
+ran; policy trajectories were exported, but training readiness was not met.

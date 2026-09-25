@@ -1,0 +1,272 @@
+{
+  "schema": "Theory264-independent-native-guard-review-v1",
+  "reviewer": "transport construction author, reviewing other native receivers",
+  "source_exposed": true,
+  "fresh_blind_pass": false,
+  "whole_lineage_holdout": false,
+  "reviewed_scope": [
+    "Fisher coinput wrapper",
+    "exact rational Fisher receiver and parameter pullback",
+    "named plane-cover input port"
+  ],
+  "historical_pre_repair_pins": {
+    "apoly/theory264_search.py": "b797df917e232669cd718a7d6ea03b283717c6fe445b44186b32bd43e2dc87b4",
+    "apoly/theory264_fisher.py": "062cae30e40d709d1ae0532a9778df0385e52139a1470187a03ce26190e39b6f",
+    "apoly/theory264_plane_cover.py": "ecbac8c577583a7f174a0a895dcd82a78516fb3224ed9d2c22cd606222302ccb"
+  },
+  "pre_repair_pin_source": {
+    "path": "theory264-search-freeze.json",
+    "sha256": "e87d0eb78119bde38397b65ff5e424a663ecd95062d2148d8804831c5e392fa3",
+    "preserved": true
+  },
+  "pins": {
+    "apoly/theory264_search.py": "de8dc55e9c8c33d8409ee1a6e60e70f69c7b449eff09add225be0027ec566fcc",
+    "apoly/theory264_fisher.py": "cffa3eae2e1b6706ae60f94fbe92e1784539f80404ad3fb7a95d676bcd03cdd7",
+    "apoly/theory264_plane_cover.py": "ecbac8c577583a7f174a0a895dcd82a78516fb3224ed9d2c22cd606222302ccb",
+    "tests/test_theory264_search.py": "cbfbf6837dcbecdcd6e7f0959d73cebf9ed2f99130393debd0541c50c2a94143",
+    "tests/test_theory264_fisher.py": "2fa02264fe982f0b15d12afca47cac4f2eafaacdc5dd77b3d3a8ac495f61891b",
+    "tests/test_theory264_plane_cover.py": "d4ba4dedb90a37aabff143beb28737c19985dd3a0cf78f879f7a6174f1a5648f"
+  },
+  "review_document": {
+    "path": "theory264-native-guard-review.md",
+    "sha256": "5ab941c900f1bf07ccc81acfa2e40ae32a72b52c76930e7058ea6e6f8308a31c"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "location": "theory264_search.fisher_pair",
+      "input": "matching support with masses null or integer 7",
+      "before": "uncaught TypeError before list guard",
+      "after": "native rejected event and no-certificate",
+      "fixed_by": "root",
+      "independently_retested": true
+    },
+    {
+      "id": "F2",
+      "location": "theory264_fisher.rational",
+      "input": "mass/feature/parameter entry '1/0'",
+      "before": "uncaught ZeroDivisionError",
+      "after": "ValueError normalized; wrapper emits native rejection",
+      "fixed_by": "root",
+      "independently_retested": true
+    },
+    {
+      "id": "F3",
+      "location": "theory264_fisher.pullback",
+      "input": "matrix [[0.5]], columns [[1]]",
+      "before": "silently returned floating result [[0.5]]",
+      "after": "exact rational matrix and column guards reject; exact [[18]] control retained",
+      "fixed_by": "root",
+      "independently_retested": true
+    }
+  ],
+  "post_repair_checks": {
+    "all_passed": true,
+    "case_count": 26,
+    "cases": [
+      {
+        "case": "null-masses",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "scalar-masses",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "zero-denominator-masses",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "zero-denominator-feature",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "wrong-carrier",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "wrong-order",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "duplicate-support",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "short-label-list",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "bool-label",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "short-features",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "valid-fisher-pair",
+        "expected": "constructed",
+        "native_status": "constructed",
+        "passed": true,
+        "status": "constructed"
+      },
+      {
+        "case": "float-pullback",
+        "expected": "ValueError",
+        "passed": true,
+        "status": "ValueError"
+      },
+      {
+        "case": "nonsquare-pullback",
+        "expected": "ValueError",
+        "passed": true,
+        "status": "ValueError"
+      },
+      {
+        "case": "zero-denominator-column",
+        "expected": "ValueError",
+        "passed": true,
+        "status": "ValueError"
+      },
+      {
+        "case": "bool-column",
+        "expected": "ValueError",
+        "passed": true,
+        "status": "ValueError"
+      },
+      {
+        "case": "valid-exact-pullback",
+        "passed": true,
+        "result": [
+          [
+            18
+          ]
+        ]
+      },
+      {
+        "case": "plane-hostile-{'central_t': True}",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "plane-hostile-{'central_t': 2.0}",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "plane-hostile-{'reduced_source': 1}",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "plane-hostile-{'unit_exponent': True}",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "plane-hostile-{'family': None}",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "plane-hostile-{'unit_exponent': '1'}",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "plane-hostile-{'reduced_source': True}",
+        "expected": "no-certificate",
+        "native_status": "rejected",
+        "passed": true,
+        "status": "no-certificate"
+      },
+      {
+        "case": "valid-plane--2",
+        "expected": "constructed",
+        "native_status": "constructed",
+        "passed": true,
+        "status": "constructed"
+      },
+      {
+        "case": "valid-plane-2",
+        "expected": "constructed",
+        "native_status": "constructed",
+        "passed": true,
+        "status": "constructed"
+      },
+      {
+        "case": "coinput-unique-and-ambiguous-contexts",
+        "passed": true
+      }
+    ]
+  },
+  "repository_tests": [
+    {
+      "command": "PYTHONPATH=apoly python -m unittest discover -s tests -p 'test_theory264_search.py' -v",
+      "count": 6,
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=apoly python -m unittest discover -s tests -p 'test_theory264_fisher.py' -v",
+      "count": 9,
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=apoly python -m unittest discover -s tests -p 'test_theory264_plane_cover.py' -v",
+      "count": 5,
+      "exit_code": 0
+    }
+  ],
+  "plane_guard_defects_found": 0,
+  "caveats": [
+    "resolved-input checks context, not full mathematical admissibility",
+    "bounded native review, not exhaustive malformed-object audit",
+    "no re-proof of entire plane finite-flat geometry",
+    "repairs occurred after independent search questions; separate v2 freeze author owns disclosure"
+  ],
+  "reviewed_source_edits_by_reviewer": false,
+  "automatic_promotions": 0
+}

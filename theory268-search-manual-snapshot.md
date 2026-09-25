@@ -1,0 +1,296 @@
+# Search operator manual
+
+Use the maintained entry point from the repository root:
+
+```
+python apoly/atlas_search.py info
+python apoly/atlas_search.py query 'Which support is lost under proper contraction?'
+```
+
+The default configuration is the repository's `search-current.json`, containing
+`backend` and `data` with explicit atlas, grammar, coordinate and source-registry
+paths. The operator imports that backend's API; it never runs its module main.
+In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
+it is not a question-search command.
+
+`search-manual.md` and `search-current.json` are maintained pointers, not
+immutable campaign evidence. Theory268 freezes their then-current contents in
+`theory268-search-manual-snapshot.md` and `theory268-search-config.json`.
+Future campaigns should make new snapshots and pin them, not require this
+manual to remain forever unchanged. To select an existing frozen configuration:
+
+```
+python apoly/atlas_search.py --config theory268-search-config.json info
+```
+
+Place the global `--config` option before the command. There is no silent
+fallback to an earlier backend or atlas. Missing dependencies fail closed.
+
+### Python environment in this checkout
+
+The short `python` commands in this manual assume an activated compatible
+environment, as described in `SETUP.md`. This checkout's system Python lacks
+SymPy, which the live backend imports. The installed audited interpreter is
+`/home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python`, run through
+`/home/ogi-agent/.local/bin/glibc-local-run`. That wrapper changes the working
+directory to `/`: use absolute paths for the CLI and **every** request, given,
+goal, configuration, overlay or adapter file. For example, after the current
+configuration has been published:
+
+```bash
+SEARCH_REPO=/home/ogi-agent/github/poly_complex
+SEARCH_RUNNER=/home/ogi-agent/.local/bin/glibc-local-run
+SEARCH_PYTHON=/home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python
+"$SEARCH_RUNNER" "$SEARCH_PYTHON" "$SEARCH_REPO/apoly/atlas_search.py" native \
+  --request "$SEARCH_REPO/search-examples/manual-chain-request.json" \
+  --given "$SEARCH_REPO/search-examples/manual-chain-inputs.json" \
+  --execute --goal "$SEARCH_REPO/search-examples/manual-chain-goal.json" \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed the supplied Q degree-zero chain and expected goal' \
+  --checker-budget 1
+```
+
+The default configuration path is resolved from the CLI's repository location,
+so it is already absolute. A supplied `--config` path must also be absolute
+under this wrapper. Do not interpret a missing package or relative-path failure
+as a mathematical refusal, and do not install packages just to mask it.
+
+## Authority and output
+
+Successful command results are JSON on stdout; this CLI has no result-overwrite
+or atlas-write option. Payload, configuration and dependency validation errors
+give a JSON rejection on stderr and exit code2. Command-line syntax errors
+(unknown/missing options) use the standard argparse usage message and exit2;
+`--help` prints help text. Planning or bounded search outcomes may be partial or empty without being errors or
+nonexistence proofs. Derived indexes may create/update disposable caches under
+the system temporary directory; canonical atlas files are not changed.
+
+The result names the actual backend, data paths and configuration digest.
+Source retrieval, typed declarations, proposal charts and native checking are
+different operations:
+
+```
+question ------------> advisory source cards / guarded chart proposals
+structured request
+ + supplied objects -> object binding -> unexecuted plan
+ + independent goal + reviewer/evidence + budget -> native checker result
+```
+
+There is no arrow that turns a retrieved card into a supplied mathematical
+object. The historical source-role registry, including its279845-record
+Theory267 census, is not a list of279845 executable theorems. Literal
+`native`, `proved` or `semantic_executable` fields remain historical attribution
+unless a separate current receiver binding checks actual inputs.
+`automatic_promotions=0` throughout.
+
+## The six commands
+
+| Command | What it does | What it does not do |
+|---|---|---|
+| `info` | Report the configured backend and data-file pins. | Build a catalogue, run a query or verify all historical mathematics. |
+| `query` | Retrieve bounded metadata, reviewed source-role cards and guarded interpretations. | Bind raw objects or execute a native constructor. |
+| `native` | Bind an explicit reviewed interface to supplied object occurrences; plan by default. | Infer operands from prose, source cards or equal sort names. |
+| `chart` | Run common V3 against the configured atlas using explicit query JSON. | Promote chart matches, adapter assertions, horns or proposed fillers. |
+| `grammar` | Return exact matching production declarations and their source addresses. | Execute a production because its historical flag says executable. |
+| `coordinates` | Match exact typed fields and expose active interpretation/erratum annotations. | Infer semantic equivalence from equal scalars, shape, rank or a shared label. |
+
+### Advisory retrieval
+
+```
+python apoly/atlas_search.py query 'finite-free solid tensor product comparison' --limit 4
+```
+
+`--limit` is1–16 per inherited retrieval arm, not one shared total across all
+arms. Read each card's actual operative scope, retained debt and source pins.
+Metadata similarity and reviewed-role similarity have different meanings;
+neither is a theorem or input inhabitance check. An empty or truncated result
+is bounded by the configured index, tokenizer and cap.
+
+The current inherited default uses deterministic token accumulation. The
+Theory267 manually anchored portfolio filter remains a failed experiment, not
+an installed production filter: one anchor was a stop word, unconditional top1
+prevented semantic abstention, and some useful controls were discarded.
+
+### Supplied native objects: plan, then explicitly execute
+
+The request file contains exactly `interface` and `inputs`. Inputs are names of
+explicit `id/type/value` objects in the separate supplied JSON list. Supported
+sorts/interfaces come from the selected backend, not arbitrary atlas labels.
+The small pinned native catalogue is excluded by default; use `--catalogue`
+only when intentionally using those supplied examples. It is not the atlas.
+
+The checked-in manual example supplies the rational one-dimensional complex
+in degree zero:
+
+```
+python apoly/atlas_search.py native \
+  --request search-examples/manual-chain-request.json \
+  --given search-examples/manual-chain-inputs.json
+```
+
+This returns `planning-only`. Inspect the bound goal, object digests, source
+pins, proposed steps and any planning residuals. The example request is
+
+```json
+{"interface":"rational-homology","inputs":["manual-chain"]}
+```
+
+The independently supplied expected-goal file specifies the exact expression
+`rational-chain-contraction(object manual-chain)`, its output type and accepted
+statuses. Review it against the intended question; do not regard a newly
+computed plan's own goal as independent authorization. To authorize the named
+example explicitly:
+
+```
+python apoly/atlas_search.py native \
+  --request search-examples/manual-chain-request.json \
+  --given search-examples/manual-chain-inputs.json \
+  --execute --goal search-examples/manual-chain-goal.json \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed the supplied Q degree-zero complex and expected goal' \
+  --checker-budget 1
+```
+
+Replace the reviewer/evidence with truthful input-review information. The CLI
+requires them, the independent goal and an explicit budget; it does not assert
+that a named reviewer actually performed a mathematical proof. `--max-steps`
+bounds planning at1–32; `--checker-budget` is0–128 primitive checker calls.
+Native receivers can impose further domain, native-atom, size or work caps.
+One primitive call is not one constant-time computation. A zero checker budget
+is permitted and yields the receiver's bounded stop, not a fabricated result.
+
+Execution reproposes and runs in one live instance. Saved envelopes are not
+accepted as fresh authority after restart; the backend checks issuance, input
+digests, source pins and the separately requested goal. Wrong names, ambiguous
+aliases, wrong types, forged intermediate packets and receiver guards may stop
+before any checker call. Constructed, obstructed, rejected and budget-stop
+outcomes retain their different meanings. Reaching a finite native receiver
+does not discharge a larger benchmark automatically.
+
+### Common V3 chart proposals
+
+```
+python apoly/atlas_search.py chart --request search-examples/manual-chart.json
+```
+
+This calls `CoherentAdaptiveAtlasSearchDriver` from
+`apoly/atlas_search_driver_v3.py` with the **configured current atlas**, not a
+hard-coded historical snapshot. The JSON names a chart, bounded channels or
+tokens, explicit axis constraints, and search budgets. Empty channels allow a
+bounded token-selected coarse universe. Optional `--overlay` and `--adapters`
+files provide caller-supplied proposal rows and adapter declarations; absent
+files mean empty registries, not invented comparison maps.
+
+V3 supports adaptive selection among scale/receiver/stratum/level/metric
+charts, horn-first expansion, bounded multi-input joins, explicit relaxation
+strata and source pointers. Authority and quantifier are hard axes. Relaxed
+axes require directed adapter witnesses with retained guard, cost and residual;
+multiple repairs need declared commuting squares, and three-axis repairs need
+the corresponding cube condition. Declaring a square/cube in an input file is
+not independent verification of a mathematical coherence theorem.
+The CLI requires adapter costs to be literal nonnegative integers, rejects
+unknown row fields and duplicate names, and checks that square/cube declarations
+name distinct supplied adapters. It does not use the historical API's integer
+coercion to accept negative, Boolean, fractional or string-valued costs.
+
+Preserve the carrier, coefficients, branch, orientation, degree, variance and
+actual interface of every diagram. A complete incidence horn is a proposal
+with listed faces, not a native higher filler. Unsigned incidence alone is not
+a differential, chain map, signed boundary or Laplacian. The CLI bounds chart
+channels, rows and numeric budgets and rejects unknown or mistyped fields;
+it does not manufacture missing receiver semantics.
+
+### Exact grammar declarations
+
+```
+python apoly/atlas_search.py grammar --output-sort GuardedResearchQuestion --limit 4
+python apoly/atlas_search.py grammar --id P44311
+```
+
+Selectors `--id`, `--name`, `--input-sort`, `--output-sort` match exact strings
+and combine by AND. At least one selector is required. Returned payloads retain
+arity, separate ordered coinputs, guards, residuals and provenance. An arity
+mismatch is exposed, not repaired; this command admits no executable binding.
+Use a reviewed `native` interface with actual operands for execution.
+
+### Typed coordinates and interpretation guards
+
+```
+python apoly/atlas_search.py coordinates --id coord-t267-octic-strata
+python apoly/atlas_search.py coordinates \
+  --coordinate-type NamedIntersectionAndBoundaryProfile --coefficient Z
+```
+
+Exact selectors are `--id`, `--carrier`, `--coordinate-type`, `--observer`,
+`--coefficient`, `--normalization`, and optionally `--axes-json` for the entire
+ordered axes structure. Selectors combine by AND. There is intentionally no
+value-only similarity/equality command. The return contains the raw typed
+declaration, source address, live reviewed role and active warning/binding
+supplement where supplied by the backend.
+
+Equal values on different carriers, rational versus integral ranks, support
+flags versus dimensions, a diagnostic float versus an exact quantity, and a
+normalization exponent versus its exponential are not interchangeable. Keep
+shape, axis order, branch, normalization and observer with the values. Active
+errata can reject an old interpretation while retaining its historical payload;
+do not suppress that warning because the raw coordinate has an exactness flag.
+
+## Callable advanced APIs versus defaults and pilots
+
+These components exist but are not silently composed by `query` or `native`.
+They need their own supplied client data, budgets, checks and campaign-local
+prospective evaluation:
+
+| Component | Actual callable surface | Current authority/status |
+|---|---|---|
+| Common multiscale/adaptive charts | `AtlasSearchQueryV3`, `CoherentAdaptiveAtlasSearchDriver.run`; CLI `chart`. | Callable proposal engine, opt-in. Missing comparisons stay guarded. |
+| Collision-driven spectral loop | `atlas_adaptive_spectral_loop_v1.V3SearchBackend`, `AdaptiveSpectralLoop.run`, `AdaptiveLoopConfig`. | Callable bounded outer controller, not default whole-atlas native execution. Requires a real diagnostic client; `OccurrenceMobiusClientStub` is explicitly synthetic. |
+| Construction sketches | `theory245_sketch_v3.Constructor.solve`, `run_chart(Chart, seeds, rules)`. | Callable bounded typed-plan/partial-hole API on supplied seeds and rule ports; not a universal executable constructor. Its historical CLI reruns a campaign panel. |
+| Abductive/refinement proposals | V3 residual/horn channels and the sketch API's partial/overflow/proposal-question channels. | Guarded missing-input questions, not invented producers. Distinct occurrence/context holes cannot be merged solely because sorts agree. |
+| Feedback/meta-grammar | `atlas_feedback_loop_v2.run_feedback_v2` with explicit search callback, seeds, rules and two template layers. | Callable bounded visibility engine. First-layer candidates can feed one second-layer template in the same round; further visibility waits for a later retrieval round. Not theorem promotion. |
+| Native construction | Selected live backend's `propose` and `run`; CLI `native`. | Current reviewed interface set only, explicit raw inputs and external execution authorization. |
+| Unified learned/spectral theorem engine | None. | Planned research direction, not a callable product or established performance claim. |
+
+The spectral controller builds finite disposable operator charts, detects
+observer collisions, proposes a guarded refinement overlay and retrieves again
+in later rounds. Its modes are `v3`, `static-spectral`, `active-recomputation`
+and `full-adaptive`; observer, round, overlay and candidate budgets are explicit.
+Operator hypotheses must be supplied: verified signed boundary/chain identities
+cannot be inferred from atlas incidence. Hypothetical operators remain in
+quarantine. Structural, polynomial/rank, Hodge/weighted or finer observations
+have their own coefficient, metric, orientation and native-realization guards.
+Observer agreement is not equality of mathematical objects.
+
+The Theory268 AC exact-heat comparison is a separately frozen finite pilot,
+not a default search policy. It charged graph preparation separately, found no
+additional fold benefit and no overall speedup. Its independent post-freeze
+review also gives an orbit-Pareto counterexample: discarding the literal fibre
+can lose a feasible **capped exact-goal** certificate, not merely worsen its
+cost. The quotient-path lifting theorem remains valid with a retained witness
+and paid final orientation, but the heuristic is not capped-complete. See
+`theory268-ac-independent-review.md`; do not retroactively repair its frozen
+experiment. Other historical spectral or
+sketch panels do not establish performance on a new receiver. New comparisons
+must freeze questions, visibility and budgets first, retain failed/partial
+results and compare question-level usefulness under declared checker budgets.
+
+## Recovery and maintenance
+
+For a refusal, inspect whether the cause is unresolved input, wrong supplied
+type, incompatible receiver, missing guard, a planning hole, a source pin
+change, or a checker budget. Change only the relevant supplied input or budget
+and preserve the failed packet. A missing producer is a research obligation;
+changing a receiver requires a comparison, not an alias.
+
+Run focused operator tests with:
+
+```
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_search_manual.py -v
+```
+
+When updating the maintained pointer, publish the actual backend/data first,
+test all six commands against those paths, then freeze a campaign-specific
+configuration/manual snapshot with its evidence pins. Keep successful examples,
+partial plans, hostile refusals and cost receipts separate. Do not mark the
+whole index executable, enable training by default, or replace historical
+source authority with confidence scores.

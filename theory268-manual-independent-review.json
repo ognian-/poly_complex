@@ -1,0 +1,194 @@
+{
+  "schema": "Theory268ManualIndependentReview-v1",
+  "campaign": "Theory268",
+  "role": "independent maintained manual, CLI and authorization-boundary reviewer",
+  "authority": "advisory implementation/documentation review; not live-data theorem validation",
+  "automatic_promotions": 0,
+  "repository_baseline": "92f9a812d3531a80878ff65ad541db0a6b7bcedf",
+  "review_head": "048548edd70625f41e7f1e37aecdf768bd4454a6",
+  "review_document": {
+    "path": "theory268-manual-independent-review.md",
+    "sha256": "887e8cb3305e6293c7003559d5217f6f9c11900f0f98bd89d9a02677827aec80"
+  },
+  "input_pins": [
+    {
+      "path": "search-manual.md",
+      "sha256": "deec07d78e12d61b0cd68abbf8d02d416f4fb8b57adb0480f2d1055fd2f88dec"
+    },
+    {
+      "path": "search-current.json",
+      "sha256": "ef235d2883553e81ef9582d0ccf4aecbefcb48a05c0750edebd85a5e82e53bf9"
+    },
+    {
+      "path": "apoly/atlas_search.py",
+      "sha256": "e8aea2da16090f765a6db6b5e0e81565043bbb3ca70592d24739dac4ffa206a9"
+    },
+    {
+      "path": "tests/test_search_manual.py",
+      "sha256": "d590c203535c58e57cf882e85739b4c17684d67ec6a7f33dcddddb33ac0df083"
+    },
+    {
+      "path": "search-examples/manual-chain-inputs.json",
+      "sha256": "19ee74a8febec8a7d6aa9aa703f694b65cea03790aaec9395a28b94bfa9797e7"
+    },
+    {
+      "path": "search-examples/manual-chain-request.json",
+      "sha256": "65c744952978a0ba808870e11c45e2ae2acca5ca514b0e53b46778b6bb8be65b"
+    },
+    {
+      "path": "search-examples/manual-chain-goal.json",
+      "sha256": "8b10edda0dab0d2c2cccd0a798c4cfcd47393e03439601c3bd37f238724d7e1a"
+    },
+    {
+      "path": "search-examples/manual-chart.json",
+      "sha256": "ed9390d0f7c4b1f6568f0d806243d62233007288f8b9dac538ab5cb2d45cbea2"
+    },
+    {
+      "path": "apoly/theory268_live_search.py",
+      "sha256": "bfe4f3309c3ea3bc84d118bb2099d2e7bc6babc681535d0b89ebff469f59521d"
+    },
+    {
+      "path": "apoly/theory267_live_search.py",
+      "sha256": "78ee30d017886442ffe29f8b902ce1b4aad0d8859be69ef8667948c5651d0f76"
+    },
+    {
+      "path": "apoly/theory261_live_search.py",
+      "sha256": "638787e12ceb0225fc1f0ede6862f5c9c6f81cff77c8cf7cad8ba5bbeabc54f1"
+    },
+    {
+      "path": "apoly/atlas_search_driver_v3.py",
+      "sha256": "f3c5f3c51c4031c12a4b1523242483ad25134083ea99205ea9c10ea68f0d9cac"
+    },
+    {
+      "path": "apoly/atlas_search_driver_v2.py",
+      "sha256": "ed552f074ade99431547a69ea213f1dd714ea8b8dee07f6261340c82684f9de9"
+    },
+    {
+      "path": "apoly/atlas_adaptive_spectral_loop_v1.py",
+      "sha256": "16a095e0d985780c14d658d0b6f6b5cf83772f93d8dba70cbc00ba37984603f3"
+    },
+    {
+      "path": "apoly/theory245_sketch_v3.py",
+      "sha256": "7af52c005042407320f1a59d5fcd123e28d4694b8fea47f2bd1dc5166dc7a62b"
+    },
+    {
+      "path": "apoly/atlas_feedback_loop_v2.py",
+      "sha256": "cb1f69218dcea36f71940ddc0358bb9587c4f090303130867ab74cc00de21f85"
+    },
+    {
+      "path": "apoly/persistent_federated_atlas.py",
+      "sha256": "60868726df0b397d2c69516b8279caaa16e1fe3357c846bc0f09f39c1ce233b8"
+    },
+    {
+      "path": "theory267-retrieval-review.md",
+      "sha256": "e1c4a01cdef6deae60fd0c5e2688a90cc8c979f81335b095c45b67cc031500e1"
+    },
+    {
+      "path": "theory268-ac-independent-review.md",
+      "sha256": "718a2fcf2bfd7faddc4c8dfc8832441d8b1c1a8fb17f1f75bca13547a78ae0fc"
+    },
+    {
+      "path": "theory268-search-independent-review.json",
+      "sha256": "b63a7d1f3dd646299d312b61949d3b950561448a5df8bfca8a456b8fcdf42eed"
+    }
+  ],
+  "verdict": "No remaining blocker in inspected manual/CLI contract after two owner-applied corrections; final current-data publication and six-command smoke gate remain main-owned.",
+  "resolved_findings": [
+    {
+      "id": "syntax-error-output-scope",
+      "before": "manual overgeneralized all invalid input as JSON",
+      "resolution": "manual now distinguishes argparse usage/exit2, help text, successful JSON, and payload/config/dependency JSON rejections",
+      "owner": "/root/t267_blind"
+    },
+    {
+      "id": "adapter-cost-coercion",
+      "before": "historical AdapterWitness parser allowed int-coerced or negative costs behind CLI",
+      "resolution": "CLI strict row validation rejects bool, fraction, string, negative and excessive costs; exact fields/names/axes/coherence references checked",
+      "owner": "/root/t267_blind",
+      "authority_impact": "proposal-budget input guard only; no theorem promotion or canonical atlas mutation"
+    }
+  ],
+  "test_execution": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_search_manual.py -v",
+    "passed": 11,
+    "failed": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 0.074,
+    "large_live_backend_mocked": true,
+    "native_real_execution_review": "theory268-search-independent-review.json",
+    "native_real_requests": 13
+  },
+  "commands_reviewed": [
+    "info",
+    "query",
+    "native",
+    "chart",
+    "grammar",
+    "coordinates"
+  ],
+  "routing": {
+    "configuration": "explicit backend and atlas/grammar/coordinate/source-registry data",
+    "missing_data_fallback": false,
+    "current_pointer_label_is_smoke_receipt": false,
+    "configured_atlas_reaches_common_V3": true,
+    "backend_main_function_run": false
+  },
+  "execution_authorization": {
+    "planning_default": true,
+    "catalogue_default": false,
+    "execute_flag_required": true,
+    "external_expected_goal_required": true,
+    "reviewer_and_evidence_required": true,
+    "explicit_checker_budget_required": true,
+    "live_issuance_and_source_pins_verified": true,
+    "reviewer_text_claimed_authentication": false
+  },
+  "writes": {
+    "canonical_atlas_write_option": false,
+    "result_overwrite_option": false,
+    "derived_temporary_SQLite_cache_possible": true,
+    "reviewer_modified_production_files": false,
+    "reviewer_installed_packages": false,
+    "reviewer_ran_catalogue_builders": false
+  },
+  "advanced_API_names_verified": [
+    "AtlasSearchQueryV3",
+    "CoherentAdaptiveAtlasSearchDriver.run",
+    "V3SearchBackend",
+    "AdaptiveSpectralLoop.run",
+    "AdaptiveLoopConfig",
+    "theory245_sketch_v3.Constructor.solve",
+    "theory245_sketch_v3.run_chart",
+    "run_feedback_v2"
+  ],
+  "advanced_default_composition_claimed": false,
+  "environment": {
+    "system_python_sympy_available": false,
+    "audited_wrapper": "/home/ogi-agent/.local/bin/glibc-local-run",
+    "audited_python": "/home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python",
+    "wrapper_changes_cwd_to_root": true,
+    "absolute_CLI_and_input_paths_documented": true,
+    "missing_dependency_is_mathematical_refusal": false
+  },
+  "nonclaims": [
+    "current Theory268 six-command live smoke pass in this review",
+    "all historical source-role records are executable or theorem-verified",
+    "generic source-record to native operand binding",
+    "whole-atlas route completeness",
+    "advanced API correctness/performance theorem",
+    "caller-declared square/cube is mathematically proved",
+    "automatic promotion"
+  ],
+  "pending_main_gate": [
+    "publish all configured current-data artifacts",
+    "run six actual commands against current configuration",
+    "freeze matching manual and configuration snapshots with evidence pins"
+  ],
+  "reopening_conditions": [
+    "CLI behavior changes",
+    "routing or maintained pointer changes",
+    "input serialization/adapter contract changes",
+    "native execution authorization changes",
+    "concrete operator failure"
+  ]
+}

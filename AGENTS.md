@@ -77,6 +77,11 @@ or combine roles rather than silently omitting a lane.
   effectivity, functoriality, and native-realization guards whenever relevant.
 - Heuristic, spectral, multiscale, automata, and abductive searches expose
   candidates; exact local checkers and mathematical arguments decide them.
+- Maintain `search-manual.md` and `search-current.json` when search entry
+  points, data, defaults or authority boundaries change. Test the documented
+  recipes against the actual current backend; distinguish defaults, callable
+  services, historical pilots and planned capabilities. Freeze campaign-local
+  manual/configuration snapshots so later maintenance preserves old evidence.
 - For substantial search-facing campaigns, use reviewed portable mechanism
   contracts and a frozen question → proposal → probe → feedback record when
   applicable. A changed receiver or missing producer is a guarded research
@@ -138,6 +143,8 @@ typed construction actions; it never proves, promotes, or mutates the atlas.
 - [`mechanism-discovery-protocol.md`](mechanism-discovery-protocol.md): reviewed
   portable techniques, visibility, typed investigation feedback, and
   first-origin evaluation without automatic promotion.
+- [`search-manual.md`](search-manual.md): maintained operational entry points,
+  mode selection, typed inputs, current-data routing and execution boundaries.
 - [`global-relation-complex-roadmap.md`](global-relation-complex-roadmap.md):
   long-range mathematical direction and the current global-atlas program.
 

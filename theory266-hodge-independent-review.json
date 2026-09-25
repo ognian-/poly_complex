@@ -1,0 +1,103 @@
+{
+  "schema": "Theory266-hodge-independent-review-v1",
+  "review_entry_commit": "0808f2dd27a488138a7fb8fce2490ccc8b31eb44",
+  "automatic_promotions": 0,
+  "independence": {
+    "mathematical_claims_blinded": false,
+    "request_inputs_constructed_independently": true,
+    "requests_frozen_before_new_SearchEngine_bindings": true,
+    "not_an_independent_mathematical_family": true,
+    "producer_sha256_at_freeze": "f4693705669dcf7fe1bd82babe95a1862b1422fd13ef9d3a4371a15c3b7011fa"
+  },
+  "frozen_requests": [
+    {
+      "id": "split_semisimple_rational_retraction",
+      "producer": "polarized_retraction",
+      "arguments": {
+        "injection": [[1, 0], [0, 1], [1, 0]],
+        "source_transport": [[1, 0], [0, -1]],
+        "target_transport": [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+        "target_pairing": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+      },
+      "expected": {"accept": true, "retraction": [["1/2", "0", "1/2"], ["0", "1", "0"]]},
+      "reason": "A rational split invariant subspace; no ambient-unipotence requirement belongs in this linear receiver."
+    },
+    {
+      "id": "isotropic_restriction_despite_nondegenerate_ambient",
+      "producer": "polarized_retraction",
+      "arguments": {
+        "injection": [[1], [1]],
+        "source_transport": [[1]],
+        "target_transport": [[1, 0], [0, 1]],
+        "target_pairing": [[1, 0], [0, -1]]
+      },
+      "expected": {"accept": false, "reason_contains": "degenerate"},
+      "reason": "G=0; identity transports and injectivity do not repair a degenerate restricted form."
+    },
+    {
+      "id": "missing_equivariance",
+      "producer": "polarized_retraction",
+      "arguments": {
+        "injection": [[1], [0]],
+        "source_transport": [[1]],
+        "target_transport": [[-1, 0], [0, 1]],
+        "target_pairing": [[1, 0], [0, 1]]
+      },
+      "expected": {"accept": false, "reason_contains": "intertwine"},
+      "reason": "Pairing is preserved but B J differs from J A."
+    },
+    {
+      "id": "unpreserved_pairing",
+      "producer": "polarized_retraction",
+      "arguments": {
+        "injection": [[1], [0]],
+        "source_transport": [[1]],
+        "target_transport": [[1, 1], [0, 1]],
+        "target_pairing": [[1, 0], [0, 1]]
+      },
+      "expected": {"accept": false, "reason_contains": "preserve"},
+      "reason": "The inclusion is invariant but the supplied Euclidean form is not preserved."
+    },
+    {
+      "id": "degenerate_ambient_even_with_good_restriction",
+      "producer": "polarized_retraction",
+      "arguments": {
+        "injection": [[1], [0]],
+        "source_transport": [[1]],
+        "target_transport": [[1, 0], [0, 1]],
+        "target_pairing": [[1, 0], [0, 0]]
+      },
+      "expected": {"accept": false, "reason_contains": "degenerate"},
+      "reason": "The receiver requires a nondegenerate ambient pairing, even though other splitting methods might apply."
+    },
+    {
+      "id": "negative_unit_at_other_collision",
+      "producer": "join_packet",
+      "arguments": {"family": "Theory248-C_t-to-D_t-over-R8=1-t2/4", "central_t": -2, "unit_exponent": -3},
+      "expected": {"accept": true, "native_nearby_coinvariant_nonzero": true, "Sasaki_residue_dimension_guard": false},
+      "reason": "An inverse unit reverses/scales the Kummer branch; it does not force zero."
+    },
+    {
+      "id": "constant_unit_is_zero",
+      "producer": "join_packet",
+      "arguments": {"family": "Theory248-C_t-to-D_t-over-R8=1-t2/4", "central_t": 2, "unit_exponent": 0},
+      "expected": {"accept": true, "native_nearby_coinvariant_nonzero": false},
+      "reason": "The exponent-zero class has zero branch increment."
+    },
+    {
+      "id": "unproved_collision",
+      "producer": "join_packet",
+      "arguments": {"family": "Theory248-C_t-to-D_t-over-R8=1-t2/4", "central_t": 0, "unit_exponent": 1},
+      "expected": {"accept": false, "reason_contains": "named split family"},
+      "reason": "The packet proves only the two collisions t=plus/minus2."
+    },
+    {
+      "id": "boolean_exponent_is_not_an_integer_request",
+      "producer": "join_packet",
+      "arguments": {"family": "Theory248-C_t-to-D_t-over-R8=1-t2/4", "central_t": 2, "unit_exponent": true},
+      "expected": {"accept": false, "reason_contains": "integral unit exponents"},
+      "reason": "Exact typed guards must reject Python booleans."
+    }
+  ],
+  "review_status": "requests frozen; mathematical and guard audit in progress"
+}

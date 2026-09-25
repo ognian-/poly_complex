@@ -6653,3 +6653,43 @@ benchmark gates remain open. Fresh blind/corpus and search/review roles ran;
 the policy lane exported trajectories but did not justify model training.
 Historical evidence, alternate routes and authority-narrowing corrections
 remain available for future discovery.
+
+## Theory262 — finite-precision construction and coherent comparison
+
+The [Theory262 synthesis](theory262.md) advances two reusable mechanism lanes
+alongside the same-object frontier. FilteredSPC now has supplied finite linear
+compilation, lossless ordered histories, exact quotient-kernel transport and
+a genuine three-term perturbation client. Eight additive transport lemmas
+are Lean-checked. Finite ordinary profunctors now support noninvertible
+comparison cells, internal-Hom residual construction, weighted/Kan witnesses
+and family representation; the weakly enriched derived setting remains a
+source-scoped contract, not an implemented universal receiver.
+
+The Hodge lane constructs a nonzero graph-unit collision boundary on the
+inherited semistable quotient-curve product, explicitly distinguishing its
+singular-fibre homological Chow target from a smooth regulator or fourfold
+lift. Historical retrieval recovered Theory249's geometry and prevented
+counting that prerequisite as new. The E11 chain-level pilot uses the
+inherited **septic**, correcting earlier octic wording; its global Čech,
+Atiyah and period data remain missing. The Roos lane now realizes corrected
+maps on an actual complete uniform-t-adic countable product, not on an
+arbitrary solid or perfectoid receiver.
+
+The current live entry point is `apoly/theory262_live_search.py`. Whole-atlas
+advisory retrieval and explicitly bound constructor execution remain separate.
+Fourteen independently authored post-strategy instances have correct scoped
+dispositions; backward residual search helps an obstruction case and costs
+more on a positive case. No universal speedup follows. Targeted source-role
+coverage is139,959/279,845, not a theorem-reproof count. All15 hard benchmark
+gates remain open. Fresh blind and conditioned corpus work, cross-review and
+the trajectory-policy readiness lane ran; no model training was justified.
+
+The strongest successor is **two-order construction transport**: compare
+stagewise positive-filtration HPL followed by completed Roos with the reverse
+order, retaining bond homotopies and nonzero transferred differentials.
+Separate t-adic gain from bounded column filtration. Extend search to maps
+with prescribed legs/class actions, not just any natural map. In parallel,
+construct compatible resolved quotient/join specialization for the new graph
+boundary and actual projectively graded E11 cocycles. Native pre-enumeration
+ETP grades, nonlinear/general-ring SPC and dg/model-enriched execution remain
+reopenable frontiers, not permanently excluded subjects.

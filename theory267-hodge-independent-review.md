@@ -128,3 +128,22 @@ Verdict: no mathematical blocker found for the stated scoped packet; the one
 native malformed-input handler issue is corrected and rechecked. The original
 octic central Chow image and ambient exceptional-support construction remain
 open obligations.
+
+## Append-only followup: fourfold bidegrees
+
+After the initial review was frozen, the main manuscript added the external
+product with P². The updated manuscript SHA256 is
+`dd750f56c06b592438e0222f49ffaee9fe65c40e34f0c4cffe0c5c375b34b7cf`;
+the compatible exact-source packet SHA256 is
+`19bb5fe051c5809c951e3b946bffc574f25ec1f9739eb8200ce4c1a7e957538f`.
+The original review pins above still describe the originally reviewed version.
+
+The new paragraph is correct within the same guards. The product cycle A×h
+has codimension two and nonzero H⁴ class by Künneth; multiplication by the
+Kummer class gives CH³ of the punctured fourfold in higher degree one. Its
+central boundary is (L0−L0)×h=0. On the resolution it is E×h. Intersecting
+E×h with the external product of an ample divisor on F2 and another hyperplane
+on P² has positive degree, so the resolved boundary is nonzero in CH². Proper
+pushforward kills the E factor. This supplies precisely (p,n,d)=(3,1,4),
+without changing the example into the split octic or deciding the octic's
+specific boundary. No new formal-geometric claim is added to the Lean kernel.

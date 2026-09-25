@@ -48,12 +48,22 @@ class ChargedMeter(aq.Meter):
     """
     def __init__(self, ledger):
         object.__setattr__(self, "_ledger", ledger)
+        object.__setattr__(self, "_partial", None)
         super().__init__()
 
     def __setattr__(self, name, value):
         old = getattr(self, name, 0)
         if name in aq.Meter.__dataclass_fields__ and name != "peak_projected_word_length" and value > old:
-            self._ledger.pay("acquisition_" + name, value - old)
+            try:
+                self._ledger.pay("acquisition_" + name, value - old)
+            except Exhausted as error:
+                # The rejected increment has not happened. Preserve exactly the
+                # packet already constructed, including previously checked steps.
+                partial = self._partial
+                if partial is not None:
+                    partial.status, partial.reason = "bounded_stop", str(error)
+                error.acquisition = None if partial is None else asdict(partial)
+                raise
         object.__setattr__(self, name, value)
 
 
@@ -62,14 +72,35 @@ class ChargedCompiler(sub.Compiler):
         super().__init__(source, budget=ledger.native_cap, limits=limits)
         self.ledger = ledger
         self.prefix_length, self.prefix_work = prefix
+        self.failed_attempt = None
 
     def emit(self, move):
         if self.prefix_length + len(self.moves) >= self.limits.max_path_length:
             raise ac.GuardError("combined prefix/compiler path limit")
         self.ledger.pay("compiler_native", native=True)
-        super().emit(move)
-        if self.prefix_work + self.work - sum(map(len, self.source)) > self.limits.max_work:
-            raise ac.GuardError("combined prefix/compiler work limit")
+        # The historical compiler mutates its move/cost lists before checking
+        # caps. This wrapper keeps an accepted prefix separate from an attempted
+        # paid atom; it performs only one native application, with no free replay.
+        try:
+            move_id = ac.move_table(self.spec).index(move)
+        except ValueError as error:
+            raise ac.GuardError("move not in receiver") from error
+        self.atomic_probes += 1
+        state = ac.apply(self.state, move_id, self.spec)
+        total = sum(map(len, state))
+        work, peak = self.work + total, max(self.peak, total)
+        combined_work = self.prefix_work + work - sum(map(len, self.source))
+        reason = ("compiler cost limit" if total > self.limits.max_total_relator_length
+                  or work > self.limits.max_work else
+                  "combined prefix/compiler work limit" if combined_work > self.limits.max_work else None)
+        if reason is not None:
+            self.failed_attempt = {"move": move_id, "source": self.state, "state": state,
+                                   "work": work, "peak": peak, "combined_work": combined_work,
+                                   "reason": reason, "accepted": False,
+                                   "scope": "paid native endpoint; excluded from accepted capped prefix"}
+            raise ac.GuardError(reason)
+        self.moves.append(move_id)
+        self.state, self.work, self.peak = state, work, peak
 
 
 def witness_cost(packet, ledger):
@@ -105,7 +136,10 @@ def compile_charged(packet, ledger, limits, prefix):
     except ac.GuardError as error:
         return {"status": "bounded_stop", "reason": str(error),
                 "moves": tuple(compiler.moves), "state": compiler.state,
-                "work": compiler.work, "peak": compiler.peak}
+                "work": compiler.work, "peak": compiler.peak,
+                "atomic_probes": compiler.atomic_probes,
+                "failed_attempt": compiler.failed_attempt,
+                "partial_scope": "moves/state/work/peak describe accepted compiler prefix only; not a complete certificate"}
 
 
 def run(source, *, arm, budget=4096, named_budget=16384,
@@ -141,7 +175,9 @@ def run(source, *, arm, budget=4096, named_budget=16384,
                     packet = acquire_charged(state, ledger, acquisition_limits)
                 except Exhausted as error:
                     attempts.append({"source": state, "prefix": path, "status": "quota_interrupted_acquisition",
-                                     "before": before, "after": ledger.receipt(), "reason": str(error)})
+                                     "before": before, "after": ledger.receipt(), "reason": str(error),
+                                     "acquisition": getattr(error, "acquisition", None),
+                                     "partial_scope": "checked steps retained; no acquired aggregate witness or native certificate inferred"})
                     raise
                 item = {"source": state, "prefix": path, "acquisition": asdict(packet)}
                 attempts.append(item)
@@ -220,6 +256,7 @@ def acquire_charged(source, ledger, limits=aq.AcquisitionLimits()):
         matrix.append(row)
     det = matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
     result = aq.Acquisition("bounded_stop", source, "unique-occurrence scan exhausted", meter, det)
+    meter._partial = result
     if abs(det) != 1:
         result.status, result.reason = "guard_rejected", "non-unimodular abelianization"
         return result
@@ -247,6 +284,7 @@ def acquire_charged(source, ledger, limits=aq.AcquisitionLimits()):
     result.helper_row, result.target_row, result.generator = row, target, generator
     result.helper_sign, result.defining_word = epsilon, defining
     current = source[target]
+    result.projected_word = current
     meter.peak_projected_word_length = len(current)
     if max(len(current), len(defining)) > limits.max_intermediate_word_length:
         result.reason, result.projected_word = "initial/defining word-length budget exhausted", current
@@ -285,6 +323,7 @@ def acquire_charged(source, ledger, limits=aq.AcquisitionLimits()):
         result.steps.append({"status": "checked", "before": current, "after": projected,
                              "offset": offset, "occurrence_sign": delta,
                              "factor": asdict(factor), "correction": correction})
+        result.projected_word = projected
         meter.occurrence_rewrites += 1
         meter.peak_projected_word_length = max(meter.peak_projected_word_length, len(projected))
         current = projected

@@ -1,0 +1,51 @@
+{
+  "schema": "Theory264PostQuestionGuardRepairFreeze-v2",
+  "baseline_commit": "fb44242d643d0ddd43301712742c1cf8492af6bd",
+  "author": "AC receiver author, separate skeptical reviewer of Fisher/plane work",
+  "freeze_order": "V1 implementation frozen before questions; this V2 snapshot follows a disclosed guard-only patch after questions and before executing these twelve targets",
+  "target_execution_on_new_instances_before_freeze": false,
+  "scope": "frozen wrapper and immediate receiver/dispatch dependencies; remaining committed dependency history pinned by baseline",
+  "pins": {
+    "apoly/theory264_search.py": "de8dc55e9c8c33d8409ee1a6e60e70f69c7b449eff09add225be0027ec566fcc",
+    "apoly/theory264_fisher.py": "cffa3eae2e1b6706ae60f94fbe92e1784539f80404ad3fb7a95d676bcd03cdd7",
+    "apoly/theory264_plane_cover.py": "ecbac8c577583a7f174a0a895dcd82a78516fb3224ed9d2c22cd606222302ccb",
+    "apoly/theory264_transport.py": "d4d4f0364a2bb5648a47f4ce6e9ccdc02abbee5960160e25d6784524d95825dc",
+    "apoly/theory264_ac_receiver.py": "b00553e89276080b798d67450de548d040c96473e96ea7c66fee4dd78ade68cc",
+    "apoly/presentation_residual_core.py": "e50c56ca0e546f25a0137bb1a6c3be9a4ab06c74fadd14f8da10386ce312c7b7",
+    "apoly/theory263_search.py": "4f61ea4a370ea5b4f013c204b2b06cca2a906fce9c1e5489124888a52d9d95f5",
+    "apoly/theory263_leaf_information.py": "90e3dd5c388bb643d069d445a00a6d30392f59e4c22e751a9172c3698b13adc6",
+    "apoly/theory262_search.py": "e466d225cd11276011669fb9636a874b006e5a45496d0294b32408a539df4843",
+    "apoly/theory262_semistable.py": "5bc086cf8236cc2a7feb55045a36d2d5db752dfb099c02e284b2cfc46907bf0f",
+    "apoly/theory261_search.py": "c634669ab018fa3f7584d2654620bc4e112a3ce5415fc227d9d9d0c9d1bf3273",
+    "apoly/theory261_extensions.py": "8ed4e5c8ec4ad67da2c00f5fb1e2f3451299c02802db8d5813f8c40de8ae5d0e",
+    "apoly/theory260_planner.py": "f0316cf8a285cbfdb64aaae81ac387de850dc7048a294dc46f2407a55a208cd4",
+    "apoly/theory258_constructors.py": "cd72459d85b57f916c266e19697354789055f9c38e3ab1dc432af843244337b9"
+  },
+  "checker_budget_per_question": 1,
+  "coinput_resolution_is_not_a_native_checker_call": true,
+  "whole_lineage_holdout": false,
+  "automatic_promotions": 0,
+  "original_freeze": {
+    "path": "theory264-search-freeze.json",
+    "sha256": "e87d0eb78119bde38397b65ff5e424a663ecd95062d2148d8804831c5e392fa3"
+  },
+  "question_sha256": "86cfc90128cdac2fbf83b09113cf202196384a99ec87ba00ec2950bdd566b12c",
+  "key_sha256": "81a6eb269ed008bd35c6c68c57e71c02875ca0556f19884688b9f2de3effbbf8",
+  "guard_patch": {
+    "cause": "independent review exposed malformed masses and rational/parameter inputs escaping the declared guard boundary",
+    "changes": [
+      "Fisher rational parsing normalizes zero-denominator failures to ValueError",
+      "Fisher pullback requires an exact rectangular rational matrix and parameter columns; floats rejected",
+      "search pair adapter validates masses is a list before length inspection"
+    ],
+    "regression": {
+      "path": "tests/test_theory264_fisher.py",
+      "sha256": "2fa02264fe982f0b15d12afca47cac4f2eafaacdc5dd77b3d3a8ac495f61891b"
+    },
+    "main_reported_regression_tests_passed": 20,
+    "mathematical_formulas_changed": false,
+    "question_or_key_changed": false,
+    "exposure": "post-question patch is explicitly disclosed; not unchanged-code blind evaluation"
+  },
+  "receiver_cap_note": "AC native replay conservatively defaults to max_path_length2000, not the sibling official100000; word cap10000 and work cap5000000 agree. These supplied small traces and all published training paths fit the smaller cap."
+}

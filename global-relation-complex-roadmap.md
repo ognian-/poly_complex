@@ -6962,3 +6962,34 @@ manual coinput construction. Do not infer retrieval quality from startup gains.
 All recurring lanes ran; training remains readiness-deferred, Kähler/Lie
 sentinels unchanged, and all15 hard benchmark gates open. Preserve these
 receiver-local discoveries and failures as evidence, not a frozen ontology.
+
+## Theory271 — concentrated support and unrestricted fixed-receiver exchange
+
+[Theory271](theory271.md) concentrates the actual nonzero octic boundary on
+the endpoint/toric-repair locus. The intermediate weighted model loses its odd
+cycle exactly under a deck-fixed support argument. Next compute the surviving
+surface coefficients and a global detector-compatible motivic representative;
+do not drop toric sectors or confuse local nonzero classes with global images.
+
+Uniform depth-two compact presentations plus independently indexed derived AB6
+prove canonical tensor/product exchange for ALL solid objects in the fixed
+B=Z[t,(1+t)^-1], compact-E receiver. Every countable outer defect vanishes there.
+The old fixed-receiver counterexample search closes by a theorem, while its
+failed attempts and convergent-cell alternate proof remain preserved. Completion
+defect, specified perfectoid receiver transport and effective descent now carry
+the remaining problem. This is a scoped TensorLimitExchange discharge, not an
+unqualified ComparisonNerve or perfectoid theorem.
+
+The natural signed AC transformation class supplies an exact obstruction to
+enlarging the cost-preserving C2 quotient. Fresh tests do not show a practical
+fold speedup. A complex Mellin branch sector separates actual contour existence
+from a still-valid formal residue. Both separators guide better next receivers.
+
+The maintained search service adds opt-in reviewed receiver/polarity/family
+portfolios with selected-source freshness checks. The curated comparison gives
+more useful reading leads, not autonomous mathematics or whole-atlas semantic
+coverage. Expand reviewed aliases/obligation status and independent questions;
+retain cross-receiver and unknown slots. The atlas now has44472 grammar
+declarations and570 coordinates; native rules/interfaces/catalogue remain
+79/85/54. Six new Lean kernels are additive algebra only. Fresh halo, read-only
+2026 corpus, skeptical review and trajectory readiness lanes all ran.

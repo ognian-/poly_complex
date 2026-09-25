@@ -39,7 +39,7 @@ def load_config(path):
     if type(config) is not dict or not {'backend','data'}<=config.keys():
         raise ValueError('configuration requires backend and data')
     backend=config['backend'];data=config['data']
-    if type(backend) is not str or re.fullmatch(r'theory\d+_live_search',backend) is None:
+    if type(backend) is not str or re.fullmatch(r'theory\d+_live_search(?:_current)?',backend) is None:
         raise ValueError('backend must name a local versioned live-search module')
     if not (ROOT/'apoly'/f'{backend}.py').is_file():raise ValueError('backend implementation unavailable: '+backend)
     if type(data) is not dict or set(data)!=DATA_KEYS:raise ValueError('data requires atlas/grammar/coordinates/registry only')
@@ -215,6 +215,10 @@ def dispatch(args,config):
     try:
         if args.command=='query':
             text(args.question,'question');live.verify()
+            if args.receiver_scope:
+                if not hasattr(live,'source_proposals'):raise ValueError('configured backend has no receiver portfolios')
+                return live.source_proposals(args.question,args.receiver_scope,args.limit,args.polarity)
+            if args.polarity:raise ValueError('--polarity requires --receiver-scope')
             return live.source.query(args.question,limit=args.limit)
         if args.command=='coordinates':
             live.verify();return coordinates(args,live)
@@ -238,6 +242,8 @@ def parser():
     sub.add_parser('info',help='report configured backend and pinned data paths without querying')
     q=sub.add_parser('query',help='advisory retrieval only; no native execution')
     q.add_argument('question');q.add_argument('--limit',type=int,default=4)
+    q.add_argument('--receiver-scope',help='explicit reviewed reading scope, not a native input sort')
+    q.add_argument('--polarity',choices=['supplied-witness','condition','separator','missing-witness'])
     i=sub.add_parser('interfaces',help='find registered interfaces from exact output sort and supplied raw objects; no execution')
     i.add_argument('--output-sort',required=True);i.add_argument('--given',required=True)
     i.add_argument('--catalogue',action='store_true');i.add_argument('--limit',type=int,default=16)

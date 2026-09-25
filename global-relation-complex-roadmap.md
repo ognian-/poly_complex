@@ -6993,3 +6993,34 @@ retain cross-receiver and unknown slots. The atlas now has44472 grammar
 declarations and570 coordinates; native rules/interfaces/catalogue remain
 79/85/54. Six new Lean kernels are additive algebra only. Fresh halo, read-only
 2026 corpus, skeptical review and trajectory readiness lanes all ran.
+
+## Theory272 — native residuals become explicit constructions
+
+[Theory272](theory272.md) represents the actual odd octic boundary by
+16 positive and16 negative genus-nine ruled endpoint surfaces, with
+coefficients±1/2. Separate plane equations exclude the entire toric-repair
+locus; generic source valuations determine multiplicities. These are
+32 terms, not32 independent Chow classes. The next geometric task is a
+global compatible pairing or same-cycle motivic total cocycle.
+
+In the fixed solid B/E receiver, the remaining completion defect is the
+shifted t-invertible coreflection of LM. All compact probes, including
+derived lim1 information, are needed for the native criterion. An exact
+classification covers arbitrary polynomial denominator sets; linear growth
+alone fails. The inherited outer exchange stays closed. Perfectoid
+realization still needs an actual receiver adapter and descent.
+
+Signed AC paths admit paid transport preserving minimum peak; endpoint
+alignment adds at most four atoms. The frozen macro-first policy showed
+no fresh solve gain. A new alignment portfolio deserves a distinct test.
+The Mellin family now has inward angular Abel boundary values and a
+three-sheet second transfer response; individual monodromy remains separate.
+
+The source-reading layer expands to75 reviewed cards with30 explicit
+same-result aliases, scoped-status links and retained cross-receiver/unknown
+channels. It is not a global type classifier or a native binding engine.
+The current atlas has44479 grammar declarations and574 coordinates; native
+rules/interfaces/catalogue remain79/85/54. Five reusable Lean quadratic
+lemmas supplement, but do not formalize, the deeper arguments. Fresh blind
+halo, read-only2026 intake, independent review and trajectory-readiness
+evaluation continue; all15 standing benchmark obligations remain open.

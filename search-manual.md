@@ -14,8 +14,8 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory271 freezes their current contents in
-`theory271-search-manual-snapshot.md` and `theory271-search-config.json`.
+immutable campaign evidence. Theory272 freezes their current contents in
+`theory272-search-manual-snapshot.md` and `theory272-search-config.json`.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -129,7 +129,9 @@ Mellin coinput contacts and substantial lexical misses. Faster native startup
 does not repair those misses. See `theory270-retrieval-review.md` before
 interpreting an absent recent proof as a mathematical obstruction.
 
-Theory271 adds an **opt-in reading portfolio**, not a whole-atlas type classifier:
+Theory271 introduced an **opt-in reading portfolio**; Theory272 extends it
+with reviewed result-family aliases and scoped status links. It is not a
+whole-atlas type classifier:
 
 ```
 python apoly/atlas_search.py query 'ordinary solid tensor product depth and inverse limit' \
@@ -138,8 +140,8 @@ python apoly/atlas_search.py query 'ordinary solid tensor product depth and inve
 
 Here `--limit` is one TOTAL displayed review cap (1–16), unlike bare `query`.
 The backend searches the global metadata and reviewed-role indices at64 each,
-and a separately pinned63-card reading-contract index (52 inherited annotations
-plus11 recent main-read anchors). It reserves up to six same-scope family-distinct
+and a separately pinned75-card reading-contract index (63 parent cards plus12
+reviewed Theory271 anchors). It reserves up to six same-scope family-distinct
 cards at limit8, one labelled cross-receiver surprise and one unknown audit.
 Unfilled slots are retained. Scope labels are reading families, not exact sorts;
 polarity requests rank sources but nonmatching cards retain `polarity-debt`.
@@ -156,10 +158,30 @@ The reviewed `_current` backend facade checks each selected source digest at
 issuance and retains it for subsequent verification, including unknown cards.
 Invalid API caps and polarities are rejected before global index construction.
 The current contract library is frozen at the parent mathematical frontier;
-new Theory271 records are globally indexed but not retrospectively inserted
-into this prospective comparison. Family diversity is exact only among reviewed
-contracts; the unknown audit may duplicate a known family under another record
-address. No global recall, learned performance or autonomous discovery is claimed.
+new Theory272 records are globally indexed but not retrospectively inserted
+into its prospective comparison. Explicit, source-pinned aliases for the same
+reviewed result are deduplicated across channels while retaining their proof
+addresses. Unreviewed aliases can still duplicate a family; the system never
+pretends it has classified every unknown record.
+
+Scoped status links distinguish a historical open question from a later proof
+in the **same** receiver. In particular, fixed-B/E all-object outer exchange
+is closed, while completion and transport to a specified perfectoid site
+remain different questions. A status link supplies no native input object,
+does not delete an older proof route, and cannot close another receiver's debt.
+All selected source, alias and status dependencies remain pinned.
+These library notes are explicitly as of the parent Theory271 frontier,
+not an exhaustive current debt ledger: Theory272's new native completion
+criterion and endpoint formula are available in the global atlas and its
+append-only frontier updates, outside the frozen comparison library.
+
+`finite-equivariant-graph-chains` and `counterfactual-response-observer` are
+also reviewed reading scopes. They may suggest adjacent mechanisms for Lie
+or Kähler questions; neither is a native building or conjecture receiver.
+The six-question Theory272 comparison uses equal display caps, but curation
+saw the independently authored questions and added source coverage. It is
+not a blind holdout or a pure ranking-algorithm comparison. No global recall,
+learned performance or autonomous discovery is claimed.
 
 ### From an output sort to a supplied-input request
 

@@ -6934,3 +6934,31 @@ Fresh blind halo, read-only corpus, independent review and trajectory readiness
 lanes ran. All 15 standing hard gates remain open. Training remains disabled for
 lack of independent holdouts. Manual and configuration snapshots preserve the
 new seven-command behavior without freezing the maintained operator forever.
+
+## Theory270 — actual lost images and target-fixed construction
+
+[Theory270](theory270.md) computes the named octic boundary: its coarse
+surface cycle is zero, while its smooth-model boundary is a nonzero class in
+the exceptional-support image. Thus the next Hodge input is an explicit
+exceptional motivic cocycle or a different cycle, not an assumed surviving
+coarse class. The exact image-fixedness kernel has eight Lean theorems.
+
+The solid comparison now includes every ordinary derived input without
+amplitude bounds and uniform finite envelopes of solid products/cofibers/
+retracts. Arbitrary solid coefficients, completion and perfectoid realization
+remain separate. Genuine AC state compression follows from an exact-target
+stabilizer; fresh capped empirical savings remain modest.
+
+A supplied triple-Gamma contour family turns the Mellin coinput question
+into an actual guarded construction. Three new native APIs give79 rules and
+85 interfaces, with54 inherited catalogue objects,44467 grammar declarations
+and565 coordinates. Native/interface operations now defer whole-atlas text
+indexing while retaining pins and independent-goal checks. Query memory and
+ranking are unchanged; independent questions reveal both useful obligations
+and missed recent exact anchors. Next combine receiver/polarity indexing,
+family deduplication and guarded cross-receiver surprise proposals with
+manual coinput construction. Do not infer retrieval quality from startup gains.
+
+All recurring lanes ran; training remains readiness-deferred, Kähler/Lie
+sentinels unchanged, and all15 hard benchmark gates open. Preserve these
+receiver-local discoveries and failures as evidence, not a frozen ontology.

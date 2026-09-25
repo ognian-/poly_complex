@@ -6865,3 +6865,35 @@ trajectory training remains disabled for lack of clean holdouts. All fifteen
 standing hard obligations remain open; Kähler and discrete-Lie receive compact
 no-change receipts. Continue discovery on the actual octic support, controlled
 solid defect and paid spectral AC fronts, not historical replay or archive splitting.
+
+## Theory268 — retained geometry and maintained search operations
+
+[Theory268](theory268.md) constructs the actual ramified split-octic's
+projective reduced-SNC model over all sixteen line interiors, including the
+128 distinguished points. The all-m quotient fan has an integral convex
+support certificate; four arithmetic kernels are Lean-checked. Eight
+endpoints, global extension, the joined boundary and contraction survival
+remain. Solid completion gains the natural outer exchange-defect triangle,
+an upper-bounded comparison criterion with noncompact growing towers, and
+strict global/rowwise/coefficientwise denominator distinctions.
+
+Native AC row transports and witnessed quotient paths now carry exact costs.
+An independent capped-feasibility counterexample shows that orbit dominance
+cannot forget target orientation. The finite prospective heat comparison has
+lower online calls but no all-in speedup or demonstrated fold advantage.
+
+Use [search-manual.md](search-manual.md) and `apoly/atlas_search.py` with
+`search-current.json` for maintained operations, not a historical campaign's
+module main. Six commands separate retrieval, current V3 charts, grammar,
+coordinates and explicit native checking. The current backend has73 rules,
+79 interfaces and51 literal catalogue inputs,44461 grammar declarations and
+554 coordinates. These are not279845 generic executable record bindings.
+Campaign snapshots preserve evidence while the operating manual evolves.
+
+The role-portfolio experiment recovers useful older equitable/symmetry guards
+but also wrong-receiver contacts and duplicate obligations; it stays
+experimental. Next make receiver identity and witness polarity operational,
+while retaining alternate proof paths. All recurrent lanes ran; no training
+readiness or standing hard benchmark discharge is claimed. Next pursue octic
+endpoints/support, genuinely upper-unbounded defects, orientation-aware
+capped search, and current-service receiver-aware discovery together.

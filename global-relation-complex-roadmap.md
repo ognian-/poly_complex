@@ -6825,3 +6825,43 @@ hard gates remain open, with Kähler and discrete-Lie no-change receipts.
 Next: controlled ambient support/weight comparison, E-local versus derived
 completion beyond the uniform fixture, native AC witness exposure, and
 receiver-sensitive deterministic search with the final disjoint review frame.
+
+## Theory267 — discarded support, native exposure and full historical memory
+
+[Theory267](theory267.md) gives an exact quadric degeneration where nearby
+nonvanishing survives on a resolution but its exceptional central boundary
+contracts to zero. Its P² product matches the octic bidegrees without being
+the octic. The actual ramified split-octic now has explicit interior equations
+and sixteen-line/eight-endpoint/128-coefficient-zero-point strata. An ambient
+resolution and its true support kernel remain the next geometric targets.
+
+All-object solid completion now has an E-local, t-invertible comparison
+defect. For the specified nonzero integral-polynomial localizations, the
+comparison is an equivalence iff the constant is ±1, including noncompact
+positive examples. Controlled outer coefficient towers and the actual
+perfectoid comparison remain open.
+
+AC gains paid witness exposure, exact legal masks, real move-path squares
+and a weighted equitable fold of a217-vertex finite move graph. No general
+AC theorem, native quotient-path lift or spectral search speedup is claimed.
+Four reusable support-descent statements are Lean-checked.
+
+The fixed historical279845-record census is completely source-role reviewed,
+not mathematically reproved or generically executable. Later atlas additions
+are outside that denominator. The current entry point is
+`apoly/theory267_live_search.py`, using the corrected manifest-v3 and native
+catalogue-v2, with46 explicit inputs,69 native rules,75 interfaces,548
+coordinates and44457 archived grammar declarations. The two precise coordinate
+operand supplements and failed prevalidation versions remain visible.
+
+Native two-hop constructions are successful; the separate keyword-anchor
+retrieval filter is not and remains undeployed. Adopted deterministic scoring
+is a reproducibility fix, not a relevance improvement. Next evaluate typed
+receiver/missing-input retrieval over the complete historical source memory,
+with hypotheses, witnesses and separators in distinct review slots.
+
+All fresh recurrent lanes ran. Corpus intake used pinned receiver prerequisites;
+trajectory training remains disabled for lack of clean holdouts. All fifteen
+standing hard obligations remain open; Kähler and discrete-Lie receive compact
+no-change receipts. Continue discovery on the actual octic support, controlled
+solid defect and paid spectral AC fronts, not historical replay or archive splitting.

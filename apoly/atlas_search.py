@@ -198,22 +198,29 @@ def dispatch(args,config):
         return {'backend':config['backend'],'data':config['data'],
             'backend_declared_current':getattr(backend,'CURRENT',None),
             'data_pins':{k:{'path':p,'sha256':sha(repository_path(p))} for k,p in config['data'].items()},
-            'commands':['info','query','native','chart','grammar','coordinates'],
+            'commands':['info','query','interfaces','native','chart','grammar','coordinates'],
             'default_execution':False,'catalogue_default':False,
             'scope':'source visibility, common V3 chart proposals, exact declarations, and separately supplied native inputs remain distinct'}
     if args.command=='chart':return chart(args,config)
     if args.command=='grammar':return grammar(args,config)
     request=given=goal=None
     if args.command=='native':request,given,goal=native_request(args)
+    if args.command=='interfaces':
+        text(args.output_sort,'output-sort');bounded(args.limit,1,64,'limit')
+        given=read_json(args.given)
+        if type(given) is not list:raise ValueError('given must be a list of explicit objects')
     backend=load_backend(config)
     live=backend.AtlasObjectBoundSearch(given=given or [],
-        use_catalogue=args.catalogue if args.command=='native' else False,config=config['data'])
+        use_catalogue=args.catalogue if args.command in ('native','interfaces') else False,config=config['data'])
     try:
         if args.command=='query':
             text(args.question,'question');live.verify()
             return live.source.query(args.question,limit=args.limit)
         if args.command=='coordinates':
             live.verify();return coordinates(args,live)
+        if args.command=='interfaces':
+            if not hasattr(live,'interfaces'):raise ValueError('configured historical backend has no interface discovery')
+            return live.interfaces(args.output_sort,args.limit)
         envelope=live.propose(request,max_steps=args.max_steps)
         if not args.execute:return {'mode':'planning-only','envelope':envelope}
         if envelope.get('translation',{}).get('status')!='bound':
@@ -231,6 +238,9 @@ def parser():
     sub.add_parser('info',help='report configured backend and pinned data paths without querying')
     q=sub.add_parser('query',help='advisory retrieval only; no native execution')
     q.add_argument('question');q.add_argument('--limit',type=int,default=4)
+    i=sub.add_parser('interfaces',help='find registered interfaces from exact output sort and supplied raw objects; no execution')
+    i.add_argument('--output-sort',required=True);i.add_argument('--given',required=True)
+    i.add_argument('--catalogue',action='store_true');i.add_argument('--limit',type=int,default=16)
     n=sub.add_parser('native',help='plan supplied structured inputs; execute only with explicit review and goal')
     n.add_argument('--request',required=True,help='JSON file with exactly interface and inputs')
     n.add_argument('--given',required=True,help='JSON file containing explicit id/type/value object list')
@@ -256,7 +266,7 @@ def main(argv=None):
         # Prevent two consumers from silently sharing a single exhausted stdin.
         json_inputs=[getattr(args,k,None) for k in ('request','given','goal','overlay','adapters','axes_json')]
         if json_inputs.count('-')>1:raise ValueError('at most one JSON input may use stdin')
-        if hasattr(args,'limit'):bounded(args.limit,1,16,'limit')
+        if hasattr(args,'limit'):bounded(args.limit,1,64 if args.command=='interfaces' else 16,'limit')
         config,ref=load_config(args.config)
         result=dispatch(args,config)
         output={'schema':'AtlasSearchOperatorResult-v1','command':args.command,'configuration':ref,

@@ -14,8 +14,8 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory268 freezes their then-current contents in
-`theory268-search-manual-snapshot.md` and `theory268-search-config.json`.
+immutable campaign evidence. Theory269 freezes their current contents in
+`theory269-search-manual-snapshot.md` and `theory269-search-config.json`.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -83,12 +83,13 @@ Theory267 census, is not a list of279845 executable theorems. Literal
 unless a separate current receiver binding checks actual inputs.
 `automatic_promotions=0` throughout.
 
-## The six commands
+## The seven commands
 
 | Command | What it does | What it does not do |
 |---|---|---|
 | `info` | Report the configured backend and data-file pins. | Build a catalogue, run a query or verify all historical mathematics. |
 | `query` | Retrieve bounded metadata, reviewed source-role cards and guarded interpretations. | Bind raw objects or execute a native constructor. |
+| `interfaces` | Match an exact output sort to admitted macro-interfaces and supplied raw object occurrences; report missing input sorts. | Validate payloads, invent coinputs, infer a theorem from matching sorts, or execute anything. |
 | `native` | Bind an explicit reviewed interface to supplied object occurrences; plan by default. | Infer operands from prose, source cards or equal sort names. |
 | `chart` | Run common V3 against the configured atlas using explicit query JSON. | Promote chart matches, adapter assertions, horns or proposed fillers. |
 | `grammar` | Return exact matching production declarations and their source addresses. | Execute a production because its historical flag says executable. |
@@ -110,6 +111,42 @@ The current inherited default uses deterministic token accumulation. The
 Theory267 manually anchored portfolio filter remains a failed experiment, not
 an installed production filter: one anchor was a stop word, unconditional top1
 prevented semantic abstention, and some useful controls were discarded.
+Theory269's receiver-family/polarity/obligation experiment annotates only a
+small source-reviewed calibration slice; it is not a globally installed
+classifier or evidence of whole-atlas semantic completeness.
+
+### From an output sort to a supplied-input request
+
+```
+python apoly/atlas_search.py interfaces --output-sort EndpointChartCertificate \
+  --given search-examples/t269-endpoint-inputs.json
+```
+
+This new Theory269 backend operation enumerates **registered macro-interfaces**,
+including their existing multi-step constructor templates. It does not search
+arbitrary paths through historical grammar declarations. Matching requires the
+exact output sort and ordered input sorts. It returns explicit `interface`/
+`inputs` requests for matching supplied occurrences and positional holes where
+sorts are absent. Distinct same-sort occurrences remain distinct; repeated use
+of an occurrence is permitted by this Cartesian wiring language. It reports
+the combination count before the1–64 result cap. The default is16.
+
+Raw sort declarations are only claims. Even a malformed payload can appear in
+this list: `payload_guards_checked=false` and `checker_calls=0` make that debt
+explicit. Inspect the request, then use `native` with independently reviewed
+goal/evidence to run the actual checker. The catalogue is still opt-in. An empty
+result means no matching registered interface under this output sort, not a
+mathematical impossibility. Historical backends without this API reject the
+command rather than silently using current rules.
+
+Theory269 adds `endpoint-chart`, `finite-Jordan-Roos`, and
+`oriented-AC-search`. The first checks local polynomial chart identities, not
+the global geometric proof. The second computes finite rational periodic
+shadows, not arbitrary solid limits. The third keeps orientation and exact
+ordered targets with explicit native resource caps. Its online quota stop is
+not capped infeasibility; an exhausted finite queue is a separator only for
+the stated alphabet, input, target and atom/peak/work caps. None is a new
+automatic benchmark solver.
 
 ### Supplied native objects: plan, then explicitly execute
 
@@ -269,7 +306,11 @@ can lose a feasible **capped exact-goal** certificate, not merely worsen its
 cost. The quotient-path lifting theorem remains valid with a retained witness
 and paid final orientation, but the heuristic is not capped-complete. See
 `theory268-ac-independent-review.md`; do not retroactively repair its frozen
-experiment. Other historical spectral or
+experiment. Theory269 repairs finite-cap completeness by retaining the literal
+orientation and expanding swapped targets normally. Its frozen fresh panel
+shows identical outcomes and costs to the corresponding literal search;
+the repaired encoding is not state compression or an efficiency result.
+Other historical spectral or
 sketch panels do not establish performance on a new receiver. New comparisons
 must freeze questions, visibility and budgets first, retain failed/partial
 results and compare question-level usefulness under declared checker budgets.
@@ -289,7 +330,7 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_search_ma
 ```
 
 When updating the maintained pointer, publish the actual backend/data first,
-test all six commands against those paths, then freeze a campaign-specific
+test all seven commands against those paths, then freeze a campaign-specific
 configuration/manual snapshot with its evidence pins. Keep successful examples,
 partial plans, hostile refusals and cost receipts separate. Do not mark the
 whole index executable, enable training by default, or replace historical

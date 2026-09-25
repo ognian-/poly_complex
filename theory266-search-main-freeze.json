@@ -1,0 +1,24 @@
+{
+  "schema": "Theory266MainAuthoredSearchQuestions-v1",
+  "baseline": "7f8af1f48d5d5d54c1e6497b3935e9834229eb29",
+  "exposure": "Additional main-implementation-authored questions, after the independent mathematical requests and after initial interface implementation, before these executions. Not independent holdouts.",
+  "automatic_promotions": 0,
+  "pairing_input": {
+    "injection": [[1, 0], [0, 1], [1, 0]],
+    "source_transport": [[1, 0], [0, -1]],
+    "target_transport": [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+    "target_pairing": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+  },
+  "requests": [
+    {"id": "main-nonfixed-detection", "source_detector": [[1, 0]], "source_vector": [3, 7], "checker_budget": 2, "question": "Transfer a valid detector through the constructed rational retraction, including a source vector that is not fixed by transport.", "expected": "detected 3; source_fixed_by_transport false; no geometry inferred"},
+    {"id": "main-incomplete-zero", "source_detector": [[0, 0]], "source_vector": [3, 7], "checker_budget": 2, "question": "Retain an inconclusive zero from the supplied zero detector, without declaring this nonzero coinvariant zero.", "expected": "detected 0; zero explicitly inconclusive"},
+    {"id": "main-noninvariant-detector", "source_detector": [[0, 1]], "source_vector": [3, 7], "checker_budget": 2, "question": "Reject a detector which does not annihilate source transport minus identity, retaining the acquired retraction.", "expected": "second-stage annihilator guard rejection"},
+    {"id": "main-twohop-budget-one", "source_detector": [[1, 0]], "source_vector": [3, 7], "checker_budget": 1, "question": "With one primitive checker call, retain the retraction but do not claim the two-step transferred detector.", "expected": "budget stop with one partial construction"},
+    {"id": "main-missing-detector", "omit_detector_operand": true, "checker_budget": 2, "question": "Do not invent the missing detector operand for an otherwise supplied pairing input.", "expected": "unresolved named input; zero checker calls"}
+  ],
+  "supplemental_boundary_checks": [
+    "Reject a forged retraction through the transfer callback's native recomputation, separately from SearchEngine execution.",
+    "Reject an attempted registry insertion of a proved retraction or acquired witness as a raw intermediate sort.",
+    "Reject a modified serialized acquisition even when its claimed digest is recomputed; retain acquisition-revalidation counters."
+  ]
+}

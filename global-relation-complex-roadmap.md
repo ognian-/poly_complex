@@ -7096,3 +7096,29 @@ trajectory families support the new results. All15 standing hard obligations
 remain open. Pursue actual Chow response, geometric solid defect factorization,
 native spectral adapters and better coinput experiments; preserve these
 successes and failures as evidence rather than fixed ontology.
+
+## Theory275 — native operator calculus and actual support response
+
+[Theory275](theory275.md) evaluates an elliptic response on the original
+endpoint support: square-16, rank2, trace16, with ambient Gysin descent still
+open. The solid quotient admits an exact finite-column kernel criterion for
+native row-finite/common-pole operators, monic and completion-unit inverses,
+and a surviving nonmonic2-adic recurrence defect. These supply effective
+mathematics beyond section-only comparisons.
+
+An actual Z^r group-ring product boundary realizes repeated Mellin poles
+invisible to its common Betti/determinant/NS summaries. Exact finite-cover
+and aliasing laws connect factorization, fold, RDIC and Fox-H without
+identifying the product complex with the torus cellular complex. The old
+circle result is retained explicitly. A2026 finite-trace commutator source
+adds a guarded realization obstruction, not an assumed common receiver.
+
+Ordered-role matching restores some known coinputs under overlays but remains
+an opt-in, outcome-informed repair with retained regressions. The atlas gains
+nine guarded schemas and six typed coordinates; executable rules/interfaces/
+objects remain79/85/54. Four formal algebraic kernels, fresh blind halo,
+source intake, independent reviews and trajectory readiness accompany the
+results. All15 hard gates remain open. Next: support Gysin descent,
+coefficient-sensitive denominators, dependent spectral factors and fresh
+mixed-arity search with explicit aggregate costs. This is only the first
+of four autonomous successors; later scopes follow actual preceding results.

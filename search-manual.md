@@ -14,8 +14,8 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory274 freezes their current contents in
-`theory274-search-manual-snapshot.md` and `theory274-search-config.json`.
+immutable campaign evidence. Theory275 freezes their current contents in
+`theory275-search-manual-snapshot.md` and `theory275-search-config.json`.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -363,6 +363,36 @@ reading library and its as-of-Theory272 scoped status snapshot. Those curated
 statuses are not a fresh all-atlas classification. The campaign-local
 coordinate-action probe executes supplied maps; it is not a new global native
 binding. Current native rules/interfaces/catalogue remain79/85/54.
+
+### Theory275 opt-in ordered-role experiment
+
+`apoly/theory275_search_matched.py:MatchedRoleContentDriver` is a callable
+campaign-local V3 subclass, not the default `query` or `chart` ranker. Set
+`repaired=True`, supply one ordered `roles` declaration per channel (each
+with `name` and `positive_tokens`), and set `overlay_role` explicitly for
+an authored overlay. Mount only guarded proposal overlays and directed
+adapters as in the frozen example code. Its `run(query)` accepts a V3 query.
+The module CLI runs the historical experiment, not an arbitrary-question
+service; do not overwrite or routinely rerun its frozen receipts.
+
+The policy separates guard fields from label/feature/route tokens, reserves
+distinct non-overlay records through maximum-cardinality matching, and keeps
+ordered coinputs and hard authority/quantifier gates. It is NOT a native
+type checker or semantic negation parser. One required positive token can
+suffice, with others still missing. Matching does not imply a native map.
+
+The eight-question experiment restores known coinputs displaced by overlays
+and exposes a real greedy failure, preserved before its outcome-informed
+correction. It also loses projective contacts and misses exact5882 anchors.
+No default promotion or global performance claim follows. Read
+`theory275-search.md`, its review and main adjudication before adapting it.
+New questions require new frozen budgets and receiver-local review.
+
+The current atlas includes Theory275's support response, native solid
+operators and group-ring spectral mathematics. Their proposal schemas add
+no executor bindings: rules/interfaces/catalogue remain79/85/54. The
+inherited87-card/72-alias reading library still has its explicitly
+as-of-Theory272 status; new records are not silently reclassified by it.
 
 ### Exact grammar declarations
 

@@ -7202,3 +7202,32 @@ controlled higher-arrangement/finite-cover limits, and a genuinely missing
 native producer on fresh source-mechanism questions. These are a successor
 recommendation, not a fifth campaign begun under the four-campaign authorization.
 Preserve the unresolved benchmark boundaries and full paths.
+
+## Theory279 — costed native mechanisms and limits that separate
+
+[Theory279](theory279.md) reactivates AC with a genuinely new paid
+cyclic-streaming relator compiler. A guarded infinite family has linear
+atoms versus the named restored-factor compiler's quadratic count. On the
+frozen structural panel it reduces calls but C2 produces shorter paths;
+no generic advantage or conjecture solution follows.
+
+Repeated mixed arithmetic objects now have corrected integral lattices,
+opposite selected-place jets and a compositional relative dg model. Finite
+character kernels give exact spectral products and a controlled logarithmic
+limit. Three order escapes do not imply the full spectral law: persistent
+Fourier annihilators retain information lost by determinant convergence.
+The actual Hodge single-cycle projector and eight-branch exceptional
+detector sharpen the trace question without evaluating its two coordinates.
+
+Nine guarded schemas, six coordinates and one literal finite constructor
+extend the operational atlas; supplied rules/interfaces/objects are82/88/54.
+Five parent queries are manually adjudicated at18 occupied reservations;
+AC retrieval misses remain recorded. Fresh halo, read-only sources and an
+orthogonal reopening, independent reviews, three Lean kernels and grouped
+policy-readiness work run. All15 hard gates stay open; no learned policy or
+generic source binding is promoted.
+
+Next: actual compact-support trace representatives; native coefficient
+endomorphism algebra; persistent-Fourier finite-image limits; cost-aware
+streaming/primitive-core AC proposals; fresh source-to-supplied-mechanism
+questions. Full guards and alternate derivations remain first-class.

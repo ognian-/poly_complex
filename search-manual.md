@@ -14,9 +14,9 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory278 freezes their current contents in
-`theory278-search-manual-snapshot.md` and `theory278-current-config.json`.
-Its separate `theory278-search-config.json` deliberately pins the parent
+immutable campaign evidence. Theory279 freezes their current contents in
+`theory279-search-manual-snapshot.md` and `theory279-current-config.json`.
+Its separate `theory279-search-config.json` deliberately pins the parent
 backend used by the prospective experiment, not the new current endpoint.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
@@ -390,9 +390,10 @@ No default promotion or global performance claim follows. Read
 `theory275-search.md`, its review and main adjudication before adapting it.
 New questions require new frozen budgets and receiver-local review.
 
-The current atlas includes Theory278's actual Hodge response receiver,
-native algebraic companions and arithmetic place, real-weight spectral laws
-and torus-fold residuals. Supplied rules/interfaces/catalogue are81/87/54. The
+The current atlas includes Theory279's single-cycle Hodge response obstruction,
+repeated mixed arithmetic jets, finite character-kernel products and controlled
+logarithmic limits, and paid cyclic-streaming AC construction.
+Supplied rules/interfaces/catalogue are82/88/54. The
 inherited87-card/72-alias reading library still has its explicitly
 as-of-Theory272 status; new records are not silently reclassified by it.
 
@@ -483,6 +484,49 @@ It checks the coprime spectrum and applicable diagonal product law. The example
 diag(1,3), N=3 has rank0 despite the identity map's rank2; the infinite law
 equality is a separate written Haar argument, not runtime analytic proof.
 Real weights, booleans, singular matrices and extra fields are rejected.
+
+### Theory279 exact character kernels and AC construction
+
+The new `character-kernel-exact` interface computes exact finite rank and
+pseudodeterminant from three addressed character kernels, without constructing
+the full Gram matrix. It requires literal `CharacterKernelInput` fields:
+`weights` (three integers1..6), `N` (integer2..32), `matrix` (integer2x2,
+entries -32..32 and nonzero determinant), and `coefficient` equal to `Z`.
+Booleans, fractional weights, singular matrices and extra fields are rejected.
+
+```
+python apoly/atlas_search.py native \
+  --given search-examples/t279-kernel-inputs.json \
+  --request search-examples/t279-kernel-request.json \
+  --execute --goal search-examples/t279-kernel-goal.json \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed literal integer character kernels, not an infinite limit' \
+  --checker-budget 1
+```
+
+Use absolute paths under the audited wrapper. The example has `N=7`, weights
+`[1,2,1]`, matrix `[[1,0],[2,7]]`, rank42 and pseudodeterminant `7^56`.
+The output retains kernel sizes, common intersection, character orders and
+Smith data. Runtime checks do not execute the written logarithmic-limit proof.
+Three escaping character orders suffice for that guarded logarithmic limit;
+they do not guarantee convergence of the entire spectral law. Escape of
+every fixed nonzero Fourier character is necessary and sufficient for the
+whole image measure to approach Haar, hence sufficient for a fixed continuous
+spectral multiplier. It is not asserted necessary for one observer's law.
+
+Theory279's AC compiler is a separate callable service in
+`apoly/theory279_ac.py`, **not** a new `native` interface or default solver.
+Its unique-occurrence cyclic-core guard and all fourteen permitted moves,
+literal ordered endpoints and paid costs remain mandatory. Read
+`theory279-ac-proof.md` and `theory279-ac.md`: on the frozen panel it reduces
+construction calls, but C2 returns shorter paths. Do not rerun the frozen
+experiment to answer an arbitrary new question.
+
+The five-question source experiment reviews all18 occupied reservations;
+it recovers known Hodge/solid mechanisms but misses the needed AC mechanism.
+The new finite producer is manually derived, not autonomously discovered.
+See `theory279-search-adjudication.md`. No default retrieval ranker, learned
+policy or generic atlas-record binding is promoted.
 
 ### Exact grammar declarations
 

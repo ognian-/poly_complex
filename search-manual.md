@@ -14,8 +14,10 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory277 freezes their current contents in
-`theory277-search-manual-snapshot.md` and `theory277-search-config.json`.
+immutable campaign evidence. Theory278 freezes their current contents in
+`theory278-search-manual-snapshot.md` and `theory278-current-config.json`.
+Its separate `theory278-search-config.json` deliberately pins the parent
+backend used by the prospective experiment, not the new current endpoint.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -388,9 +390,9 @@ No default promotion or global performance claim follows. Read
 `theory275-search.md`, its review and main adjudication before adapting it.
 New questions require new frozen budgets and receiver-local review.
 
-The current atlas includes Theory277's proper residual curve correspondence,
-native arithmetic jets and weighted-root spectral mathematics. One separately
-reviewed bounded constructor is added: rules/interfaces/catalogue are80/86/54. The
+The current atlas includes Theory278's actual Hodge response receiver,
+native algebraic companions and arithmetic place, real-weight spectral laws
+and torus-fold residuals. Supplied rules/interfaces/catalogue are81/87/54. The
 inherited87-card/72-alias reading library still has its explicitly
 as-of-Theory272 status; new records are not silently reclassified by it.
 
@@ -445,6 +447,42 @@ into this input. The catalogue remains54 objects; no new automatic binding.
 The campaign's parent-backend finite-chain calibration is a separate known
 recipe, with twelve attempts/nine checker calls and equal ranks but different
 detector descent. It is not evidence that Chow relations were supplied.
+
+### Theory278 curated mechanisms and supplied torus-fold constructor
+
+`apoly/theory278_search.py:select_contracts` is a bounded callable pilot on
+an explicit reviewed registry, exact receiver label and a parent portfolio.
+Its six-card registry distinguishes positive mechanisms, denied inferences,
+input contracts and missing producers. The campaign CLI is a frozen experiment,
+not a general question service; do not routinely rerun its write-once outputs.
+It retains unknown contacts and all parent output sections. Registry curation
+saw the questions and adds source-reading cost: this is not a held-out ranker.
+Two additional known recipes become exposed, three supplied finite families
+execute, and no autonomous theorem or source-to-object binding is claimed.
+Read `theory278-search-adjudication.md` before adapting the contracts.
+Ordinary `query`/`chart` defaults are unchanged.
+
+The separate native receiver is callable with a literal bounded input:
+
+```
+python apoly/atlas_search.py native \
+  --given search-examples/t278-fold-inputs.json \
+  --request search-examples/t278-fold-request.json \
+  --execute --goal search-examples/t278-fold-goal.json \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed integral torus map and finite quotient; no analytic execution' \
+  --checker-budget 1
+```
+
+Use absolute paths under the audited wrapper. `TorusFoldInput` requires exactly
+`weights` (three integers1..3), `N` (integer2..4), `matrix` (integer2x2, entries
+-3..3, determinant nonzero), and `coefficient` equal to `Z`.
+`torus-fold-exact` constructs actual boundary/Gram matrices, characteristic
+polynomials, rank, pseudodeterminant and finite image with fibre multiplicity.
+It checks the coprime spectrum and applicable diagonal product law. The example
+diag(1,3), N=3 has rank0 despite the identity map's rank2; the infinite law
+equality is a separate written Haar argument, not runtime analytic proof.
+Real weights, booleans, singular matrices and extra fields are rejected.
 
 ### Exact grammar declarations
 

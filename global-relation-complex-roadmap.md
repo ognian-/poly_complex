@@ -7172,3 +7172,33 @@ independent reviews, three Lean kernels and grouped trajectory readiness ran;
 all15 hard gates remain open. Pursue embedding-sensitive response, arithmetic
 irreducible recurrences, real-weight/resolved-arrangement spectral laws, and
 actual mechanism-to-constructor probes. This is campaign three of four.
+
+## Theory278 — real spectral folds and native arithmetic/Hodge receivers
+
+[Theory278](theory278.md) completes the fourth authorized autonomous campaign.
+The actual affine Milnor receiver now has an equivariant global/local MHS
+comparison. Actual-cycle symmetries and the twisted TS rule reduce its possible
+cohomological response from882 dimensions to two conjugate (2,2) coordinates;
+their values, Chow consequences and projective transport remain open.
+
+Pure-denominator native companions extend the rational-root line. A mixed
+quadratic has an actual Prüfer-lattice comparison, a specified Q2 action and
+different selected roots in invisible versus completed receivers. Underlying
+object equality does not erase this coherent arithmetic-place distinction.
+Real-weight A2 laws and rank-two arrangements retain measure/divisor data,
+including metric-dependent leading coefficients. Infinite torus folds preserve
+Haar laws; finite images depend on the matrix, not just its determinant.
+
+The supplied torus-fold constructor raises rules/interfaces to81/87;54 literal
+objects remain. Ten guarded schemas and nine coordinates expose the results.
+The mechanism experiment connects curated known source contracts to three
+explicit finite constructor families, not autonomous new mathematics. Default
+ranking and source-to-object admission remain unchanged. All15 standing gates
+stay open; fresh halo, read-only corpus/orthogonal challenge, independent review,
+three Lean kernels and trajectory readiness accompany the campaign.
+
+Pursue actual two-coordinate periods, repeated mixed arithmetic-place objects,
+controlled higher-arrangement/finite-cover limits, and a genuinely missing
+native producer on fresh source-mechanism questions. These are a successor
+recommendation, not a fifth campaign begun under the four-campaign authorization.
+Preserve the unresolved benchmark boundaries and full paths.

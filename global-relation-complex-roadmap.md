@@ -7064,3 +7064,35 @@ canonical trajectory families ran. Training remains readiness-deferred;
 Kähler/Lie receive honest no-change sentinels and all15 standing hard gates
 remain open. Preserve this evidence and the negative scheduling result,
 not a fixed taxonomy of which lineage may contribute next.
+
+## Theory274 — native probe completion and role-aware discovery
+
+[Theory274](theory274.md) strengthens the fixed central-octic minus-Chow
+bound to eight via a lifted block exchange, without asserting invariance of
+the inherited boundary or global Hodge completion. Compact-source Q-null
+maps admit finite R-cell factorizations; explicit uniform-pole presentations
+and infinite native products expose exactly why finite coordinate tests can
+miss invisible solid information. Fixed-E exchange remains a distinct result.
+
+A continuous positive-trace Hilbert complex connects RDIC's integer degree
+and trace ranks to Mellin poles, determinant-class collisions and logarithmic
+heat response. Reduced L2 acyclicity is distinguished from nonzero unreduced
+homology. Group/subfactor realization remains a named adapter obligation.
+Labeled coordinate maps recover rational skyscraper support, sharpening the
+old value-only failure without claiming general derived reconstruction.
+
+Corrected Wave36 ingestion is paired with an actual matched six-question
+overlay experiment: no new non-overlay ingredients, but meaningful coinput,
+guard-only and self-match diagnostics. Existing5882 coordinates are not
+missing exports. Search defaults do not change from noisy token evidence;
+the next engineering frontier is role/content-aware coinput selection with
+native supplied-input adjudication. Fresh adaptive AC loses to single search
+on two of eight cases, so it also earns no default promotion.
+
+The atlas now exposes44497 grammar declarations and587 typed coordinates;
+native rules/interfaces/catalogue remain79/85/54. Five selective Lean kernels,
+fresh blind halo, read-only source intake, independent reviews and six grouped
+trajectory families support the new results. All15 standing hard obligations
+remain open. Pursue actual Chow response, geometric solid defect factorization,
+native spectral adapters and better coinput experiments; preserve these
+successes and failures as evidence rather than fixed ontology.

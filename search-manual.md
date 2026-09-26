@@ -14,8 +14,8 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory273 freezes their current contents in
-`theory273-search-manual-snapshot.md` and `theory273-search-config.json`.
+immutable campaign evidence. Theory274 freezes their current contents in
+`theory274-search-manual-snapshot.md` and `theory274-search-config.json`.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -308,7 +308,8 @@ This calls `CoherentAdaptiveAtlasSearchDriver` from
 `apoly/atlas_search_driver_v3.py` with the **configured current atlas**, not a
 hard-coded historical snapshot. The JSON names a chart, bounded channels or
 tokens, explicit axis constraints, and search budgets. Empty channels allow a
-bounded token-selected coarse universe. Optional `--overlay` and `--adapters`
+bounded token-selected coarse universe, but do not supply coinput roles for
+multi-input joins. Optional `--overlay` and `--adapters`
 files provide caller-supplied proposal rows and adapter declarations; absent
 files mean empty registries, not invented comparison maps.
 
@@ -330,6 +331,38 @@ with listed faces, not a native higher filler. Unsigned incidence alone is not
 a differential, chain map, signed boundary or Laplacian. The CLI bounds chart
 channels, rows and numeric budgets and rejects unknown or mistyped fields;
 it does not manufacture missing receiver semantics.
+
+### Creative overlays: the Theory274 corrected recipe
+
+Use two or more explicit channels when asking for a coinput construction.
+Supply directed adapter declarations **and** name the permitted axes in
+`relaxable_axes`; an adapter file with an empty axis list enables no repairs.
+Keep authority and quantifier hard. Use a fixed receiver when comparing
+overlay-on/off arms; an unspecified overlay receiver can otherwise conflict
+with adaptive chart selection. The actual request and adapter shapes are
+frozen in `theory274-search-design.json` and the full twelve-run receipt is
+`theory274-search-attempt-001.jsonl`.
+
+That six-question experiment found no new non-overlay ingredient IDs. It did
+exercise actual two-input joins and guarded receiver adapters. An authored
+self-match is not independent confirmation: it can fill both channel pools
+and displace more useful distinct-role ingredients. Token hits appearing only
+in denial/guard prose are not constructive content. Inspect the retained
+role diagnostics and source passages, not only a `strict` label. Role-aware
+ranking is a successor experiment, not an already installed default.
+
+For a supposed numerical/export gap, use exact `coordinates` and `grammar`
+lookups before inferring absence from lexical charts. Both
+`coord-t246-fermat-hodge` and `coord-t246-two-join` already contain5882;
+an older returned residual does not override them. Count matched same-query
+arms at identical review budgets, distinguish source-authored first origin
+from search-first findings, and keep every truncated miss bounded.
+
+Theory274 updates the authoritative atlas, but inherits the87-card/72-alias
+reading library and its as-of-Theory272 scoped status snapshot. Those curated
+statuses are not a fresh all-atlas classification. The campaign-local
+coordinate-action probe executes supplied maps; it is not a new global native
+binding. Current native rules/interfaces/catalogue remain79/85/54.
 
 ### Exact grammar declarations
 
@@ -429,3 +462,4 @@ configuration/manual snapshot with its evidence pins. Keep successful examples,
 partial plans, hostile refusals and cost receipts separate. Do not mark the
 whole index executable, enable training by default, or replace historical
 source authority with confidence scores.
+

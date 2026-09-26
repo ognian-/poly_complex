@@ -10,8 +10,8 @@ that any successor has already been completed.
 | Campaign | Status | Baseline / closure / validation |
 | --- | --- | --- |
 | Theory275 | Complete: reviewed and validated | Baseline `ed4c57550`; closure `e77bada0f`; `theory275-validation.json`, `theory275-closure.json` |
-| Theory276 | Next: planning from completed Theory275 | Support Gysin descent, integral recurrence denominators, dependent spectral factors and fresh mixed-arity search; not yet executed |
-| Theory277 | Pending predecessor results | Not scoped in advance |
+| Theory276 | Complete: reviewed and validated | Baseline `b093fb46b`; closure `d40034de0`; `theory276-validation.json`, `theory276-closure.json` |
+| Theory277 | Next: planning from completed Theory276 | Explicit ambient Chow residual, repeated arithmetic response, weighted root strata and receiver-qualified constructor probes; not yet executed |
 | Theory278 | Pending predecessor results | Not scoped in advance |
 
 ## First frontier to evaluate
@@ -56,3 +56,17 @@ Mellin multiplicity and finite-cover residuals. Search retains its failed
 greedy pass, outcome-informed matching repair and lack of overlay discovery
 gain. Four formal kernels and all seven operator surfaces passed. All15
 standing hard gates remain open. This is1/4 delivered, not goal completion.
+
+## Theory276 delivery
+
+Works39014–39040;65 typed atlas records,9 guarded proposal schemas and7
+coordinates. Full affine support response32 and a principal-divisor ambient
+residual are proved, with its nonvanishing still open. Arithmetic recurrence
+objects now have native completion towers, rational invisible images and
+prime-support decompositions with slope-equivariant separation. Root
+incidence changes spectral exponent to1/k, with exact finite-cover checks.
+The21-run mixed-arity search found no added ingredient over its matched
+baseline; duplicate unary capacity and semantic denials remain explicit.
+Four formal kernels, independent reviews and eight current CLI recipes
+passed. All15 standing hard gates remain open. This is2/4 delivered; the
+active goal requires two further campaigns.

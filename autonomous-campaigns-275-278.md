@@ -3,16 +3,17 @@
 User authorization: after the current goal completes, set the next goal to
 autonomously deliver four further campaigns, each following the frontier its
 predecessor identifies. Theory274 closed at `a87f4717b` with validated receipts
-in `theory274-closure.json` and `theory274-validation.json`. The new four-campaign
-goal is active. This ledger is a maintained progress document, not evidence
-that any successor has already been completed.
+in `theory274-closure.json` and `theory274-validation.json`. All four successor
+campaigns are now delivered, independently reviewed, validated and committed.
+The closure and validation receipts below establish completion; this maintained
+ledger summarizes them without replacing their frozen evidence.
 
 | Campaign | Status | Baseline / closure / validation |
 | --- | --- | --- |
 | Theory275 | Complete: reviewed and validated | Baseline `ed4c57550`; closure `e77bada0f`; `theory275-validation.json`, `theory275-closure.json` |
 | Theory276 | Complete: reviewed and validated | Baseline `b093fb46b`; closure `d40034de0`; `theory276-validation.json`, `theory276-closure.json` |
 | Theory277 | Complete: reviewed and validated | Baseline `c94227d06`; closure `b628ab552`; `theory277-validation.json`, `theory277-closure.json` |
-| Theory278 | Next: planning from completed Theory277 | Actual correspondence response, irreducible arithmetic recurrences, real-weight/arrangement spectra and mechanism-to-constructor probes; scope to be frozen |
+| Theory278 | Complete: reviewed and validated | Baseline `56c420715`; closure `2d56111f6`; `theory278-validation.json`, `theory278-closure.json` |
 
 ## First frontier to evaluate
 
@@ -90,3 +91,49 @@ The validation harness's write-once export call was corrected to a pure check,
 with its failure preserved. All15 hard gates remain open. This is3/4 delivered;
 the active goal still requires Theory278. Concrete questions are preserved in
 `theory277-successor-planning.md`, not counted as completed mathematics.
+
+## Theory278 delivery
+
+Works39067–39094;74 typed atlas records,10 guarded declarations and9 coordinates.
+The actual affine Hodge cycle response is constrained to two conjugate
+coordinates by an algebraic nearby-cycle comparison, shifted/twisted TS and
+the symmetries of the proper signed correspondence. Neither coordinate has
+yet been evaluated. A native Prüfer comparison for the mixed polynomial
+2z²-z+2 supplies a selected Q2-root action and distinguishes arithmetic places
+that disappear on forgetting the shift.
+
+Real-weight A2 and rank-two arrangement spectral laws retain both divisor
+orders and metric/measure coefficients. Infinite torus folds preserve the
+normalized law; exact finite quotients retain matrix-sensitive aliasing.
+The supplied-input `torus-fold-exact` constructor raises the native surface
+to81 rules/87 interfaces/54 catalogue objects. Curated mechanism search
+reaches three known finite families; its24 review slots were adjudicated.
+This is not an autonomous-discovery or default-ranking improvement claim.
+
+Three finite Lean kernels, independent mathematical and integration reviews,
+the fresh blind four-client halo, read-only corpus intake, orthogonal source
+review and nine current CLI recipes passed. The trajectory lane exports four
+curated families comprising26 steps; it makes no independent-sample, holdout
+or trained-policy claim. All15 hard gates remain open. This is4/4 delivered.
+
+## Four-campaign completion
+
+Together, Theories275–278 contribute274 typed atlas records,37 grammar
+declarations,30 coordinates,107 work addresses (38988–39094), and14 selectively
+formalized Lean kernels. These are publication counts, not independent
+theorems or additional bulk-adjudication percentages. All four campaign
+closure receipts report `scope_complete: true`; their validation receipts
+record successful atlas round trips and campaign-local checks.
+
+No automatic promotions, generic atlas-record-to-port bindings, learned-policy
+deployment or global benchmark solutions are claimed. Fresh benchmark and
+literature subagents, independent review, trajectory readiness and selective
+formalization ran throughout the sequence. AC continuation was intentionally
+deferred where no concrete new move mechanism justified another experiment.
+
+The strongest next frontier is recorded in [Theory278](theory278.md): evaluate
+the remaining actual cycle coordinates; extend native arithmetic-place
+comparisons coherently; retain divisor and measure data in wider spectral
+arrangements; and construct a genuinely missing producer exposed by reviewed
+mechanism search. This ledger closes the authorized four-campaign sequence;
+it does not authorize or count a fifth campaign.

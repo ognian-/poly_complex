@@ -7122,3 +7122,29 @@ results. All15 hard gates remain open. Next: support Gysin descent,
 coefficient-sensitive denominators, dependent spectral factors and fresh
 mixed-arity search with explicit aggregate costs. This is only the first
 of four autonomous successors; later scopes follow actual preceding results.
+
+## Theory276 — arithmetic towers and incidence-sensitive spectral rank
+
+[Theory276](theory276.md) extends the elliptic functional over the full affine
+epsilon support and constructs an actual ambient residual representative
+K_+-K_-. The remaining Hodge question is now an explicit cycle evaluation,
+with full kernel descent and projective infinity still separate. Arithmetic
+recurrences acquire native cotensor/tower/completion realizations and rational
+invisible prime-support decompositions; underlying equivalence does not
+preserve distinct decorated shift slopes.
+
+Dependent A-type roots give a native group-chain spectral law, scaled Fox-H
+packet and unequal-beta factorization. Exponent1/k is independent of the
+unchanged chain/module ranks. Exact finite-cover collision residuals and an
+independent A2 local proof retain more than common Betti/determinant shadows.
+The classical Dyson theorem remains source input, not a new proof claim.
+
+Mixed-arity search now enforces aggregate cost but shows no additional
+ingredient over the matched baseline; duplicate-slot and lost-contact failures
+stay visible. No default ranking or native-binding promotion follows. The
+atlas adds nine schemas and seven guarded coordinates; rules/interfaces/
+objects remain79/85/54. Fresh halo, read-only corpus, skeptical reviews,
+four Lean kernels and grouped trajectory readiness run; all15 hard gates stay
+open. Next: actual residual-cycle analysis, repeated/split arithmetic response,
+weighted root collision strata and receiver-qualified constructor probes.
+This closes only the second of four autonomous campaigns.

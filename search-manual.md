@@ -14,8 +14,8 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory275 freezes their current contents in
-`theory275-search-manual-snapshot.md` and `theory275-search-config.json`.
+immutable campaign evidence. Theory276 freezes their current contents in
+`theory276-search-manual-snapshot.md` and `theory276-search-config.json`.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -388,11 +388,29 @@ No default promotion or global performance claim follows. Read
 `theory275-search.md`, its review and main adjudication before adapting it.
 New questions require new frozen budgets and receiver-local review.
 
-The current atlas includes Theory275's support response, native solid
-operators and group-ring spectral mathematics. Their proposal schemas add
+The current atlas includes Theory276's full-affine support/residual response,
+native arithmetic towers and root-incidence spectral mathematics. Their proposal schemas add
 no executor bindings: rules/interfaces/catalogue remain79/85/54. The
 inherited87-card/72-alias reading library still has its explicitly
 as-of-Theory272 status; new records are not silently reclassified by it.
+
+### Theory276 opt-in mixed-arity experiment
+
+`apoly/theory276_search.py:MixedArityDriver` extends the ordered-role pilot.
+Construct it on an explicit atlas manifest, assign `roles` with `name` and
+`positive_tokens`, then call `run` on a validated V3 request with explicit
+channels and budgets. It considers unary, binary and ternary proposals;
+the summed adapter cost has a separate rejection gate. Its CLI reproduces
+the frozen experiment, not an arbitrary-question service. Do not routinely
+replay frozen outputs. The ordinary `query` and `chart` defaults are unchanged.
+
+The21-run fresh comparison found no new ingredients over the matched baseline.
+It also exposed a duplicate-unary slot under two role representations and
+retained one lost contact. Source review did not turn lexical roles into native
+maps. Read `theory276-search.md`, its review and main adjudication before reuse.
+The next experiment must deduplicate unary occurrence keys, qualify receivers
+and retain semantic-denial/unknown-producer debt; it must not silently rewrite
+these results. The new mathematics is searchable data, not new executor bindings.
 
 ### Exact grammar declarations
 
@@ -492,4 +510,3 @@ configuration/manual snapshot with its evidence pins. Keep successful examples,
 partial plans, hostile refusals and cost receipts separate. Do not mark the
 whole index executable, enable training by default, or replace historical
 source authority with confidence scores.
-

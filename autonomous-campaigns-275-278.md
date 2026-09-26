@@ -9,7 +9,7 @@ that any successor has already been completed.
 
 | Campaign | Status | Baseline / closure / validation |
 | --- | --- | --- |
-| Theory275 | Pending planning and execution | Inherits Theory274 frontier; no closure yet |
+| Theory275 | Running: native operators, group spectral receiver, response and role-aware search | Baseline `ed4c57550`; `theory275-plan.md`; no closure yet |
 | Theory276 | Pending predecessor results | Not scoped in advance |
 | Theory277 | Pending predecessor results | Not scoped in advance |
 | Theory278 | Pending predecessor results | Not scoped in advance |

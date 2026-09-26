@@ -7312,3 +7312,34 @@ training or automatic promotion. Next pursue actual projective transport,
 nonscalar composition, addressed operator-valued spectral transport, new
 paid AC producers, side-aware multivariate pinches and executable source
 mechanisms. See [Theory282](theory282.md) and its main admission.
+
+### Theory283 — canonical partial lifts and explicit boundary information
+
+Works39217–39248 identify the same Hodge cycle's reduced projective infinity:
+two rational and four genus-three curves, over a four-singularity weighted
+receiver. Strict closures split the rank-two ordinary Chow quotient, while
+projected cohomology retains the unknown global infinity kernel. Naive
+degree-zero modulus transport is obstructed; relative hypercohomology is a
+different possible successor receiver.
+
+The actual native counit extension now gives a canonical all-scalar
+commutator partial lift on ker(P tensor_k L→P), with scalar normalizer
+rigidity but missing full multiplication. Noncommuting free-group couplings
+share determinant and low moments yet require a full fixed-frame matrix
+spectral measure beyond every diagonal corner measure. Two-parameter
+opposed pinches have exceptional cancellation invisible to bare pole counts.
+
+AC's expanded paid producer improves selected paths and yields an exact
+all-n family, but does not improve prospective success and costs more in
+the wide box. These negative measurements remain part of the frontier.
+One supplied exact pole-geometry interface raises native counts to86/92/54;
+twelve guarded schemas and eight typed coordinates preserve all old data.
+Source search gives useful partial contacts, not automatic producer bindings.
+
+Fresh blind/conditioned halo, read-only corpus and orthogonal category
+review, independent reconstruction, selective Lean and six grouped policy
+families ran. All15 global hard gates remain open, Kähler unchanged, and
+training disabled. Next: actual infinity cohomology, products of canonical
+native lifts, higher framed correlations, broader paid AC recognition and
+multivariate collision geometry with genuinely unseen supplied search tasks.
+See [Theory283](theory283.md); no global benchmark solution is inferred.

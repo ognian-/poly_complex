@@ -1,13 +1,37 @@
 # Search operator manual
 
-Current extension: Theory282. The supplied `free-matrix-trace-exact`
+Current extension: Theory283. The supplied `unit-pole-separation-exact`
+interface accepts `UnitPoleSeparationInput` and returns a diagnostic
+`UnitPoleSeparationCertificate`. Use `search-examples/t283-poles-{request,inputs,goal}.json`.
+Fields are exactly `left`, `right`, `contour`, `branch`, `coefficient`.
+Ordered factors are Gamma(s-alpha) and Gamma(beta-s), with1..8 total factors.
+Rationals are literal[n,d], |n|<=32,1<=d<=32; branch=-4..4, coefficient `Q`.
+It computes the strict vertical strip and every opposite-side collision,
+retaining occurrences. The default example has an opposed collision and an
+invalid separator: `constructed` means a diagnostic certificate, not a native
+analytic contour. Convergence, curved contours and parameter singularity order
+are not certified. Booleans, extra fields and bad denominators are rejected.
+Current supplied rules/interfaces/catalogue:86/92/54.
+
+`apoly/theory283_ac.py` exposes a separate paid depth-four/all-helper producer,
+not a default AC solver. The frozen panel gained no successes and increased
+wide-box cost, although selected certificates improved. Its all-n path theorem
+is post-panel and must not be counted as fresh prospective successes.
+
+The fixed three-question source portfolio (`theory283-search.md`) yielded two
+useful partial contacts and one false producer contact. Six supplied pole
+probes follow independent source and input review. No new ranking comparison,
+blind discovery, or atlas-record-to-port binding is claimed. Retrieval/chart
+defaults and learned-policy authority are unchanged.
+
+Previous extension: Theory282. The supplied `free-matrix-trace-exact`
 interface accepts `FreeMatrixTraceInput` and returns `FreeMatrixTraceCertificate`.
 Use `search-examples/t282-free-matrix-{request,inputs,goal}.json` with the
 absolute launcher below. Literal guards: integer c=1..4, moment_order=0..4,
 coefficient `Z`, no extra fields or booleans. For c2,p2 it returns the exact
 normalized moment836 of the declared free-group two-slot matrix operator.
 It does not execute infinite analytic limits or infer an unspecified action.
-The current supplied catalogue has85 rules,91 interfaces and54 objects.
+At that cutoff the supplied catalogue had85 rules,91 interfaces and54 objects.
 
 `apoly/theory282_ac.py` adds separately callable sound interval-resource
 pruning to the paid AC portfolio. It preserves complete bounded Pareto
@@ -76,10 +100,10 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory282 freezes their current contents in
-`theory282-search-manual-snapshot.md` and `theory282-current-config.json`.
-Its `theory282-search-design.json` embeds the parent Theory281 configuration
-used by the matched role experiment, not the new current endpoint.
+immutable campaign evidence. Theory283 freezes their current contents in
+`theory283-search-manual-snapshot.md` and `theory283-current-config.json`.
+Its `theory283-search-design.json` pins the parent Theory282 data used by the
+fixed source portfolio, not the new current endpoint.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -452,10 +476,11 @@ No default promotion or global performance claim follows. Read
 `theory275-search.md`, its review and main adjudication before adapting it.
 New questions require new frozen budgets and receiver-local review.
 
-The current atlas includes Theory282's actual affine Hodge intersections,
-native nonscalar mapping extension, free-group matrix heat-Mellin receiver,
-certified paid AC pruning and genuine opposed-pole pinching, together with
-all preserved Theory280/281 inputs. Supplied rules/interfaces/catalogue are85/91/54. The
+The current atlas includes Theory283's projective same-cycle Chow quotient,
+canonical native commutator partial lifts, noncommuting framed spectral
+measure, all-helper paid AC families and two-parameter opposed-pole
+cancellation, together with all preserved earlier inputs. Supplied
+rules/interfaces/catalogue are86/92/54. The
 inherited87-card/72-alias reading library still has its explicitly
 as-of-Theory272 status; new records are not silently reclassified by it.
 

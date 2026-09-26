@@ -7231,3 +7231,34 @@ Next: actual compact-support trace representatives; native coefficient
 endomorphism algebra; persistent-Fourier finite-image limits; cost-aware
 streaming/primitive-core AC proposals; fresh source-to-supplied-mechanism
 questions. Full guards and alternate derivations remain first-class.
+
+### Theory280 — native responses across retained residuals
+
+Works39121–39154 establish the actual product-open Hodge trace with its
+rank-two weight-three lift ambiguity, and the full-center normalization
+blowup including q=0. The trace scalar and Chow/projective obligations stay
+open. A faithful completed native scalar subalgebra and coherent arithmetic
+jet actions strengthen condensed comparison without claiming the full dg
+endomorphism algebra. Persistent Fourier relations now retain disconnected
+subgroup laws and their reduced determinants; the identity-component fold
+can erase all positive spectrum. Controlled Gamma confluence preserves the
+actual Mellin germ and its logarithmic response. Paid Nielsen coordinates
+strictly extend the AC recognizer and add two successes on a frozen bounded
+structural panel; generic AC and hard instances remain separate questions.
+
+Ten guarded schemas, seven coordinates and one bounded lattice-moment
+interface enter the atlas. Counts and exact input guards live in the
+publication manifest, not in informal numerical similarities. The matched
+role experiment recovers known receivers but no missing producer. Subsequent
+search should distinguish producers, premises, obstructions and research
+questions while preserving all four as useful source types. Source matches
+still do not execute constructions. The current backend/manual are updated
+and separately validated; retrospective proofs and metadata remain immutable.
+
+Fresh blind halo, mirrored source reading, historical surprise, independent
+reviews, six finite Lean kernels and grouped trajectory evaluation ran.
+All15 hard cards and their ASTs remain open/unchanged; no training or automatic
+promotion is enabled. Successor scope is recorded in [Theory280](theory280.md):
+actual compact-support pullback evaluation, native scalar-centralizer/derived
+maps, multi-component spectra, Pareto-aware paid AC proposals, two-parameter
+Mellin collisions, and producer-aware source-to-probe experiments.

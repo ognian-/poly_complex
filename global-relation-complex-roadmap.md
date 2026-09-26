@@ -7148,3 +7148,27 @@ four Lean kernels and grouped trajectory readiness run; all15 hard gates stay
 open. Next: actual residual-cycle analysis, repeated/split arithmetic response,
 weighted root collision strata and receiver-qualified constructor probes.
 This closes only the second of four autonomous campaigns.
+
+## Theory277 — actual correspondences, coherent jets and weighted collisions
+
+[Theory277](theory277.md) normalizes the actual affine residual and presents
+its signed Chow class by a proper product-curve correspondence. Its ambient
+value remains open; source genus cannot replace the addressed pushforward.
+Native arithmetic jets now retain nonsplit coherent actions, a primitive-content
+rationality criterion and derived intertwiners including their shifted term.
+General primitive irreducibles and geometric perfectoid realization remain.
+
+Weighted A2 incidence supplies a positive beta-product proof of the full Mellin
+law, a sharp exponent/logarithm wall and equal-cover determinant separators.
+An actual bounded integer constructor computes finite root matrices with alias
+guards. This adds one rule/interface (80/86), not general analytic execution;
+the54-object catalogue and87-card/72-alias historical reading library remain.
+Nine guarded schemas and eight typed coordinates expose the new results.
+
+Unary search canonicalization repairs duplicate slots but adds no ingredient
+over all parent sections. Main source review retains a conditional Theory121
+nested-boundary reopening, not a claimed ranking victory. Fresh halo/source,
+independent reviews, three Lean kernels and grouped trajectory readiness ran;
+all15 hard gates remain open. Pursue embedding-sensitive response, arithmetic
+irreducible recurrences, real-weight/resolved-arrangement spectral laws, and
+actual mechanism-to-constructor probes. This is campaign three of four.

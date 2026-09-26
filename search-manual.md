@@ -14,8 +14,8 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory276 freezes their current contents in
-`theory276-search-manual-snapshot.md` and `theory276-search-config.json`.
+immutable campaign evidence. Theory277 freezes their current contents in
+`theory277-search-manual-snapshot.md` and `theory277-search-config.json`.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -362,7 +362,7 @@ Theory274 updates the authoritative atlas, but inherits the87-card/72-alias
 reading library and its as-of-Theory272 scoped status snapshot. Those curated
 statuses are not a fresh all-atlas classification. The campaign-local
 coordinate-action probe executes supplied maps; it is not a new global native
-binding. Current native rules/interfaces/catalogue remain79/85/54.
+binding. At that historical cutoff native rules/interfaces/catalogue were79/85/54.
 
 ### Theory275 opt-in ordered-role experiment
 
@@ -388,9 +388,9 @@ No default promotion or global performance claim follows. Read
 `theory275-search.md`, its review and main adjudication before adapting it.
 New questions require new frozen budgets and receiver-local review.
 
-The current atlas includes Theory276's full-affine support/residual response,
-native arithmetic towers and root-incidence spectral mathematics. Their proposal schemas add
-no executor bindings: rules/interfaces/catalogue remain79/85/54. The
+The current atlas includes Theory277's proper residual curve correspondence,
+native arithmetic jets and weighted-root spectral mathematics. One separately
+reviewed bounded constructor is added: rules/interfaces/catalogue are80/86/54. The
 inherited87-card/72-alias reading library still has its explicitly
 as-of-Theory272 status; new records are not silently reclassified by it.
 
@@ -411,6 +411,40 @@ maps. Read `theory276-search.md`, its review and main adjudication before reuse.
 The next experiment must deduplicate unary occurrence keys, qualify receivers
 and retain semantic-denial/unknown-producer debt; it must not silently rewrite
 these results. The new mathematics is searchable data, not new executor bindings.
+
+### Theory277 unary slots and supplied weighted-root constructor
+
+`apoly/theory277_search.py:UnaryCanonicalDriver` is opt-in. Use the same
+explicit atlas/roles/query setup as the parent, set `policy='mixed-arity'`
+and `canonicalize_unary=True`, then call `run(query)`. It merges only repeated
+singleton occurrences, retaining their role alternatives and ordered multi-input
+bindings. Its CLI is a frozen campaign runner, not arbitrary-question search.
+The eighteen-run comparison found no new ingredient over all parent output
+sections. Receiver and denial annotations remain unverified debts; ordinary
+`query` and `chart` ranking defaults are unchanged. Read the source-level review
+before interpreting `strict` as mathematical applicability.
+
+One actual new native interface is callable on **supplied** objects:
+
+```
+python apoly/atlas_search.py native \
+  --given search-examples/t277-root-inputs.json \
+  --request search-examples/t277-root-request.json \
+  --execute --goal search-examples/t277-root-goal.json \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed explicit integer weights and cyclic quotient; finite certificate only' \
+  --checker-budget 1
+```
+
+As above, use absolute paths under `glibc-local-run`. `WeightedRootInput`
+has exactly three integer weights1..6, integer N2..5 and coefficient `Z`.
+`weighted-root-exact` returns exact boundary/Gram, rank, pseudodeterminant and
+Laurent/finite trace data with alias guards. It does not execute an infinite
+analytic operator, prove the Fox-H theorem at runtime, or cast arbitrary records
+into this input. The catalogue remains54 objects; no new automatic binding.
+The campaign's parent-backend finite-chain calibration is a separate known
+recipe, with twelve attempts/nine checker calls and equal ranks but different
+detector descent. It is not evidence that Chow relations were supplied.
 
 ### Exact grammar declarations
 

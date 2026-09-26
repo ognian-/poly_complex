@@ -7284,3 +7284,31 @@ remain open, Kähler unchanged, no learned training or automatic promotion.
 The next mathematical bottlenecks are actual corner intersections, native
 nonscalar End, matrix/nonamenable spectral receivers, cheap certified AC
 pruning, and genuine contour pinching. See [Theory281](theory281.md).
+
+### Theory282 — native extensions and addressed information
+
+Works39186–39216 evaluate the actual affine Hodge pair(-1,-1), proving
+nonvanishing and rational span for the specified cycle and rotation without
+projective passage or integral saturation. The native mapping algebra now
+has an explicit scalar-bimodule quotient, genuine nonscalars, maximal
+commutative scalar field and computed center; its multiplication remains
+uncomputed. A nonamenable free-group matrix operator supplies spectral,
+heat and Mellin data, and demonstrates that even the full scalar spectral
+law forgets named corner information. No finite Fox-H packet is inferred
+for that law. The separate opposed-pole gamma family gives a genuine cubic
+pinch, with two retained contour proofs.
+
+Certified AC resource pruning preserves complete bounded Pareto archives
+while reducing paid calls, without new successes. Search ranking is unchanged;
+a retrieved pole registry was nevertheless instantiated on actual inputs.
+Ten guarded schemas, seven typed coordinates and a bounded free-matrix moment
+constructor are published. Current search exposes85 supplied rules,91
+interfaces and54 catalogue objects; source records still do not bind themselves.
+
+Fresh blind/conditioned halo, read-only corpus plus orthogonal surprise,
+independent reviews, four selective Lean kernels and grouped trajectory
+evaluation ran. All15 global hard cards stay open, Kähler unchanged, no
+training or automatic promotion. Next pursue actual projective transport,
+nonscalar composition, addressed operator-valued spectral transport, new
+paid AC producers, side-aware multivariate pinches and executable source
+mechanisms. See [Theory282](theory282.md) and its main admission.

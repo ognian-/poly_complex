@@ -1,6 +1,27 @@
 # Search operator manual
 
-Current extension: Theory281. The new supplied `dihedral-trace-exact`
+Current extension: Theory282. The supplied `free-matrix-trace-exact`
+interface accepts `FreeMatrixTraceInput` and returns `FreeMatrixTraceCertificate`.
+Use `search-examples/t282-free-matrix-{request,inputs,goal}.json` with the
+absolute launcher below. Literal guards: integer c=1..4, moment_order=0..4,
+coefficient `Z`, no extra fields or booleans. For c2,p2 it returns the exact
+normalized moment836 of the declared free-group two-slot matrix operator.
+It does not execute infinite analytic limits or infer an unspecified action.
+The current supplied catalogue has85 rules,91 interfaces and54 objects.
+
+`apoly/theory282_ac.py` adds separately callable sound interval-resource
+pruning to the paid AC portfolio. It preserves complete bounded Pareto
+archives only under its stated paid-reserve conditions. The frozen48-source
+panel shows checker-call savings, not a new default solver or success gain.
+
+The Theory282 receiver-scoped role experiment is opt-in and returned identical
+on/off results. One selected historical pole registry was actually invoked
+on four supplied packets; this is local mechanism reuse, not rank improvement.
+Pole sides, total integrand multiplicity, and parameter pole order are distinct.
+See `theory282-search.md` and its independent review. Default retrieval/chart
+semantics and the learned-policy boundary are unchanged.
+
+Previous extension: Theory281. The supplied `dihedral-trace-exact`
 interface accepts `DihedralTraceInput` and returns `DihedralTraceCertificate`.
 Use `search-examples/t281-dihedral-{request,inputs,goal}.json` with the absolute
 launcher below. Literal guards: n=3..32, a=1..4, moment_order=0..4, coefficient
@@ -55,9 +76,9 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory281 freezes their current contents in
-`theory281-search-manual-snapshot.md` and `theory281-current-config.json`.
-Its `theory281-search-design.json` embeds the parent Theory280 configuration
+immutable campaign evidence. Theory282 freezes their current contents in
+`theory282-search-manual-snapshot.md` and `theory282-current-config.json`.
+Its `theory282-search-design.json` embeds the parent Theory281 configuration
 used by the matched role experiment, not the new current endpoint.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
@@ -431,10 +452,10 @@ No default promotion or global performance claim follows. Read
 `theory275-search.md`, its review and main adjudication before adapting it.
 New questions require new frozen budgets and receiver-local review.
 
-The current atlas includes Theory281's compact Hodge dual representatives,
-native scalar fraction field, actual dihedral heat-Mellin receiver,
-paid Pareto AC archives and two-parameter Gamma confluence, together with
-the preserved Theory280 inputs. Supplied rules/interfaces/catalogue are84/90/54. The
+The current atlas includes Theory282's actual affine Hodge intersections,
+native nonscalar mapping extension, free-group matrix heat-Mellin receiver,
+certified paid AC pruning and genuine opposed-pole pinching, together with
+all preserved Theory280/281 inputs. Supplied rules/interfaces/catalogue are85/91/54. The
 inherited87-card/72-alias reading library still has its explicitly
 as-of-Theory272 status; new records are not silently reclassified by it.
 

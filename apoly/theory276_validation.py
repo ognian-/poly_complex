@@ -36,7 +36,8 @@ def validate():
       run([sys.executable,'-m','unittest','discover','-s',str(ROOT/'tests'),'-p','test_search_manual.py','-v']),
       run([sys.executable,str(ROOT/'apoly/theory276_auxiliary.py'),'--check']),
       run([sys.executable,str(ROOT/'apoly/theory276_spectral.py'),'--check']),
-      run([sys.executable,str(ROOT/'apoly/theory276_spectral_review.py')]),
+      run([sys.executable,'-m','unittest','discover','-s',str(ROOT/'apoly'),
+           '-p','theory276_spectral_review.py','-v']),
       run([sys.executable,str(ROOT/'apoly/theory276_hodge.py')]),
       run([sys.executable,str(ROOT/'apoly/theory276_hodge_review.py')]),
       run([sys.executable,str(ROOT/'apoly/theory276_solid_review.py')])]

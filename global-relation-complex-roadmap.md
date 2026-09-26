@@ -7262,3 +7262,25 @@ promotion is enabled. Successor scope is recorded in [Theory280](theory280.md):
 actual compact-support pullback evaluation, native scalar-centralizer/derived
 maps, multi-component spectra, Pareto-aware paid AC proposals, two-parameter
 Mellin collisions, and producer-aware source-to-probe experiments.
+
+### Theory281 — actual representatives and cross-lineage producers
+
+Works39155–39185 construct compact Hodge dual currents with direct periods,
+while leaving two integer nontransverse corner intersections unevaluated.
+Native finite-cell cofibers extend the condensed scalar action to
+Frac(Z2[[t]]), not the full End algebra. An actual infinite-dihedral boundary
+has kernel mass1/2 and reduced determinant2 across a family whose heat
+exponents vary; beta integration supplies its native Mellin gamma packet.
+This strengthens RDIC, fold, spectral and Fox-H without a higher-rank claim.
+Paid Pareto AC archives recover scoped resource failures but not generic
+success improvement. Two independent Gamma collision parameters preserve
+the actual germ, and contour walls retain inhomogeneous corrections.
+
+The supplied dihedral constructor and guarded schemas enter the current
+atlas; source-role distinctions stay an opt-in review aid. Fresh blind halo,
+read-only exact-source/historical intake, independent reviews, four Lean
+kernels and grouped trajectory evaluation ran. All15 hard global cards
+remain open, Kähler unchanged, no learned training or automatic promotion.
+The next mathematical bottlenecks are actual corner intersections, native
+nonscalar End, matrix/nonamenable spectral receivers, cheap certified AC
+pruning, and genuine contour pinching. See [Theory281](theory281.md).

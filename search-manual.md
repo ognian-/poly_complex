@@ -1,6 +1,25 @@
 # Search operator manual
 
-Current extension: Theory280. For a supplied integer relation lattice use
+Current extension: Theory281. The new supplied `dihedral-trace-exact`
+interface accepts `DihedralTraceInput` and returns `DihedralTraceCertificate`.
+Use `search-examples/t281-dihedral-{request,inputs,goal}.json` with the absolute
+launcher below. Literal guards: n=3..32, a=1..4, moment_order=0..4, coefficient
+`Z`, no extra fields or booleans. For n7,a2,moment2 it returns rank6,
+moment560 and pseudodeterminant9834496. It preserves aliasing when n<=ap;
+it does not infer an unspecified group action or execute infinite analysis.
+
+The paid AC Pareto service is separately callable in `apoly/theory281_ac.py`
+(`portfolio`, `frontier`, `choose`), not a new default AC solver. Archive
+selection requires already verified same-source/target certificates. It
+recovers the two scoped cap controls but has no generic-panel success gain.
+
+`apoly/theory281_search.py:SourceRoleDriver` is an opt-in matched reading
+experiment with ten source-reviewed role annotations. It retains producers,
+premises, obstructions, questions and unknowns. Neither role labels nor scores
+bind source records to constructor inputs; it is not a whole-atlas classifier.
+Default query/chart ranking and the learned-policy boundary remain unchanged.
+
+The inherited Theory280 integer relation-lattice service uses
 `relation-lattice-moment-exact` with `RelationLatticeMomentInput`; its output
 is `RelationLatticeMomentCertificate`. The example files are
 `search-examples/t280-lattice-{request,inputs,goal}.json`.
@@ -36,9 +55,9 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory280 freezes their current contents in
-`theory280-search-manual-snapshot.md` and `theory280-current-config.json`.
-Its `theory280-search-design.json` embeds the parent Theory279 configuration
+immutable campaign evidence. Theory281 freezes their current contents in
+`theory281-search-manual-snapshot.md` and `theory281-current-config.json`.
+Its `theory281-search-design.json` embeds the parent Theory280 configuration
 used by the matched role experiment, not the new current endpoint.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
@@ -412,10 +431,10 @@ No default promotion or global performance claim follows. Read
 `theory275-search.md`, its review and main adjudication before adapting it.
 New questions require new frozen budgets and receiver-local review.
 
-The current atlas includes Theory280's actual product-open Hodge trace,
-faithful native completed scalar action, disconnected Fourier spectral limits,
-paid Nielsen AC transport and controlled split-Gamma confluence.
-Supplied rules/interfaces/catalogue are83/89/54. The
+The current atlas includes Theory281's compact Hodge dual representatives,
+native scalar fraction field, actual dihedral heat-Mellin receiver,
+paid Pareto AC archives and two-parameter Gamma confluence, together with
+the preserved Theory280 inputs. Supplied rules/interfaces/catalogue are84/90/54. The
 inherited87-card/72-alias reading library still has its explicitly
 as-of-Theory272 status; new records are not silently reclassified by it.
 

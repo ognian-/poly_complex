@@ -11,8 +11,8 @@ that any successor has already been completed.
 | --- | --- | --- |
 | Theory275 | Complete: reviewed and validated | Baseline `ed4c57550`; closure `e77bada0f`; `theory275-validation.json`, `theory275-closure.json` |
 | Theory276 | Complete: reviewed and validated | Baseline `b093fb46b`; closure `d40034de0`; `theory276-validation.json`, `theory276-closure.json` |
-| Theory277 | Next: planning from completed Theory276 | Explicit ambient Chow residual, repeated arithmetic response, weighted root strata and receiver-qualified constructor probes; not yet executed |
-| Theory278 | Pending predecessor results | Not scoped in advance |
+| Theory277 | Complete: reviewed and validated | Baseline `c94227d06`; closure `b628ab552`; `theory277-validation.json`, `theory277-closure.json` |
+| Theory278 | Next: planning from completed Theory277 | Actual correspondence response, irreducible arithmetic recurrences, real-weight/arrangement spectra and mechanism-to-constructor probes; scope to be frozen |
 
 ## First frontier to evaluate
 
@@ -70,3 +70,23 @@ baseline; duplicate unary capacity and semantic denials remain explicit.
 Four formal kernels, independent reviews and eight current CLI recipes
 passed. All15 standing hard gates remain open. This is2/4 delivered; the
 active goal requires two further campaigns.
+
+## Theory277 delivery
+
+Works39041–39066;72 typed atlas records,9 declarations and8 coordinates.
+The actual residual has a normalization and proper signed product-curve
+correspondence, with ambient value still open. Native repeated recurrences
+retain coherent nilpotent length; primitive content exactly controls
+rationality, and derived intertwiners retain the shifted term. Weighted A2
+incidence has a positive beta/Mellin law, a critical logarithm, and exact
+equal-cover/different-spectrum witnesses. One supplied-input constructor
+raises the native surface to80 rules/86 interfaces;54 catalogue objects stay.
+
+The18-run unary repair adds no ingredient over all parent sections. Fixed
+source review retains a conditional Theory121 reopening and12 actual finite
+calibrations, not a new discovery-ranking claim. Three Lean kernels, independent
+reviews, four-client/source/trajectory lanes and nine current CLI recipes passed.
+The validation harness's write-once export call was corrected to a pure check,
+with its failure preserved. All15 hard gates remain open. This is3/4 delivered;
+the active goal still requires Theory278. Concrete questions are preserved in
+`theory277-successor-planning.md`, not counted as completed mathematics.

@@ -1,0 +1,102 @@
+{
+  "schema": "Theory275SolidIndependentReview-v1",
+  "baseline_commit": "ed4c5755048c9e8cfd70469de0dff74c7136ebdb",
+  "role": "independent skeptical reviewer after blind freeze and exact-source read",
+  "authority": "independently reconstructed receiver-local review; main admission external",
+  "automatic_promotions": 0,
+  "source": {
+    "path": "theory275-solid-review.md",
+    "sha256": "1625d2d95666e4e2ff01c250db449fee0d775b698a3c455ad8a905c55bc94115"
+  },
+  "reviewed_proof": {
+    "path": "theory275-solid.md",
+    "sha256": "19b614cd6346abc8a951dd2c89d206bd1729f91e5dc0c4cb3b56884cad2a4819"
+  },
+  "source_boundary": {
+    "path": "theory275-corpus.md",
+    "sha256": "e5572d3ee25c746f225f73e2cf90d55bb9eb9483b081f100b16d5da288f3c145",
+    "actual_authors": ["Christopher Brav", "Grigorii Konovalov"],
+    "paper": "2403.08472v3",
+    "chapter_sha256": "ddf7a53a80bd6ad7e0a808908d12f9a57c11bb8dd5cbefd5f0de05a2b376527c",
+    "new_operator_theorems_are_source_quotations": false
+  },
+  "prerequisites": [
+    {"path": "theory266-solid.md", "sha256": "c2c1ac8dcc96584a27f546b0426e9ed3925b636255c88aad16dd1366f793dca7"},
+    {"path": "theory271-solid-all-object.md", "sha256": "6d3fceace34b5ab6fd66f1de2146a753980f4741e2acfe471a4f7c45c2a6a95b"},
+    {"path": "theory273-solid.md", "sha256": "24135f12ba4dffe61089157e8579453798116c9c50274f5d0aa6b1cd2b12bafc"},
+    {"path": "theory274-solid.md", "sha256": "b17061cfa42cdd085b5eda3559725f2dda2a493443165ed78a1078ca2ec31f3b"}
+  ],
+  "prerequisite_findings": {
+    "compact_G_in_N": "Verified by localization adjunction and filtered-colimit-preserving inclusion; no compactness of X or of H in N assumed.",
+    "endomorphism_algebras": "Derived End_N(R)=C[0] and End_E-local(E)=A[0] supply actual coherent scalar actions.",
+    "Gamma": "Exact and colimit-preserving from compact R in N, but not conservative on N.",
+    "quotient_kernel": "ker Q=Loc_N(R); target K=ker Gamma_C; these are not identified.",
+    "compact_source_factorization": "Reconstructed from reflector adjunction, counit triangle, Ind-perfect presentation and compactness.",
+    "negative_rank_test": "Actual section-map infinite fraction-field rank obstructs a perfect finite-cell intermediary."
+  },
+  "claim_reviews": [
+    {
+      "claim_id": "T275-SOLID-FINITE-COLUMN",
+      "verdict": "accepted within supplied matrix class",
+      "reconstruction": "Finite-column native factorization proves sufficiency. Alternate coordinate-separation argument proves row-finite finite-rank column span has finite support; contraposition gives infinite section image rank and compact-source obstruction.",
+      "guards": ["row-finite", "one common entry pole bound on G", "actual native maps", "G compact in N", "infinite all-index support proof"],
+      "product_receiver": "All row-finite C matrices act on X; precompose with rho from compact G for necessity.",
+      "falsifiers_checked": ["finite column with infinitely many nonzero rows is still Q-null", "identity remains non-Q-null", "infinite-row rank-one matrices are outside this class"]
+    },
+    {
+      "claim_id": "T275-SOLID-MONIC-RECURRENCE",
+      "verdict": "accepted with coefficient/receiver distinction",
+      "reconstruction": "Actual inverse x to initial data plus p(L)x uses finite A expressions on Y; localization supplies fiber R^d and cofiber R^d[1].",
+      "guards": ["monic or A-unit-normalized leading coefficient", "A coefficients on G", "C coefficients allowed separately on X", "degree0 gives zero fiber"],
+      "falsifier_checked": "z-t^-1 has zero fiber on G but fiber R on X; the latter kernel vector family has no uniform pole bound."
+    },
+    {
+      "claim_id": "T275-SOLID-COMPLETE-UNIT",
+      "verdict": "accepted via actual inverse limit, not section reconstruction",
+      "reconstruction": "Finite geometric inverses on native Y/t^n plus compatible completeness Y=Rlim Y/t^n; then t-localization.",
+      "guards": ["u congruent to plus or minus1 modulo t", "native reductions", "coherent inverse-limit maps"],
+      "quotient_strictness": "Repaired and accepted: any proposed row-finite representative V of inverse(1-tL) forces (1-tL)V-1 finite-column; columns outside that support force infinitely many nonzero entries in every fixed row."
+    },
+    {
+      "claim_id": "T275-SOLID-NONMONIC-OBSTRUCTION",
+      "verdict": "accepted",
+      "reconstruction": "Binary digits give Psi surjectivity; divisibility gives kernel and converse recurrence; exact t-localization computes Gamma cofiber as Z2[[t]][1/t]/C; rationally independent2-adic constants give infinite C rank; compact cofiber then has nonzero Q image.",
+      "guards": ["ordinary2-adic ring only", "no native completion identification", "exact derived Gamma", "compact cofiber in N", "infinite-rank argument separate from finite tests"],
+      "additional_hostiles": ["scalar2 has noninvertible Q action", "1-2tL is already invertible on G, so nonmonicity alone is not an obstruction"]
+    }
+  ],
+  "requested_repairs": [
+    {
+      "issue": "An infinite-row inverse need not by itself exclude a row-finite representative after quotienting.",
+      "resolution": "Explicit finite-column residual contradiction supplied by reviewer and incorporated by author.",
+      "status": "resolved in reviewed final proof"
+    },
+    {
+      "issue": "Scalar coherence should refer to the derived endomorphism algebra, not only an abstract degree-zero group.",
+      "resolution": "Author added localization-adjunction identity RHom_S(B,E)=A[0].",
+      "status": "clarified in reviewed final proof"
+    }
+  ],
+  "validation": {
+    "commands": ["python -m unittest discover -s apoly -p 'test_theory275_solid.py' -v", "python apoly/theory275_solid.py"],
+    "files": [
+      {"path": "apoly/theory275_solid.py", "sha256": "2a5b808f382cf305cf441a13edf93b4463c84aeb33cfe81160198d3fcb137563"},
+      {"path": "apoly/test_theory275_solid.py", "sha256": "45e6994dd3b169e41cef008500bc9efde8832bde75af8d132ad6a8adf0447acd"}
+    ],
+    "test_count": 13,
+    "test_failures": 0,
+    "finite_identities": 134,
+    "mathematical_families": 1,
+    "repeat_reason": "Final execution followed author's added guard test; prior12-test suite also passed.",
+    "native_category_execution": false,
+    "formal_series_solver": false,
+    "infinite_support_decision": false,
+    "finite_checks_prove_infinite_claims": false,
+    "Lean_verified": false
+  },
+  "unresolved_blocking_findings": [],
+  "residuals": ["classification beyond supplied matrix class", "additional coefficient-sensitive recurrence denominators", "native geometric defect presentation", "specified perfectoid tower/site realization", "effective descent and ComparisonNerve"],
+  "standing_hard_discharges": 0,
+  "automatic_atlas_or_grammar_changes": false,
+  "final_verdict": "Accept as receiver-local mathematically reconstructed claims after recorded ancillary repair, subject to main-agent adjudication; no source-scope widening or standing global discharge."
+}

@@ -9,8 +9,8 @@ that any successor has already been completed.
 
 | Campaign | Status | Baseline / closure / validation |
 | --- | --- | --- |
-| Theory275 | Running: native operators, group spectral receiver, response and role-aware search | Baseline `ed4c57550`; `theory275-plan.md`; no closure yet |
-| Theory276 | Pending predecessor results | Not scoped in advance |
+| Theory275 | Complete: reviewed and validated | Baseline `ed4c57550`; closure `e77bada0f`; `theory275-validation.json`, `theory275-closure.json` |
+| Theory276 | Next: planning from completed Theory275 | Support Gysin descent, integral recurrence denominators, dependent spectral factors and fresh mixed-arity search; not yet executed |
 | Theory277 | Pending predecessor results | Not scoped in advance |
 | Theory278 | Pending predecessor results | Not scoped in advance |
 
@@ -44,3 +44,15 @@ Update this ledger with actual closure commits and validation paths as each
 campaign finishes. Completion of the active goal requires four genuinely
 delivered campaigns, not four plans or work-item collections. No global
 conjecture solution or predetermined theorem count is promised.
+
+## Theory275 delivery
+
+Works38988–39013;63 typed atlas records,9 guarded proposal schemas and6
+coordinates. Native executor surface remains79 rules/85 interfaces/54
+objects. The actual support response has square-16/rank2/trace16 with
+ambient descent open. Native invisible operator ideals and recurrence
+cofibers are proved; an actual abelian group-ring product boundary supplies
+Mellin multiplicity and finite-cover residuals. Search retains its failed
+greedy pass, outcome-informed matching repair and lack of overlay discovery
+gain. Four formal kernels and all seven operator surfaces passed. All15
+standing hard gates remain open. This is1/4 delivered, not goal completion.

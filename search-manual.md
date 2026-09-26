@@ -1,5 +1,27 @@
 # Search operator manual
 
+Current extension: Theory280. For a supplied integer relation lattice use
+`relation-lattice-moment-exact` with `RelationLatticeMomentInput`; its output
+is `RelationLatticeMomentCertificate`. The example files are
+`search-examples/t280-lattice-{request,inputs,goal}.json`.
+The literal bounds are zero to two independent integer rows with entries
+at most32 in absolute value, weights1..4, moment0..4 and coefficient `Z`.
+For `[[0,2]]`, weights `[1,2,1]`, moment2 it returns768, zero mass1/2 and
+two components. It does not infer convergence from a finite sequence.
+Use the absolute-path launcher recipe below when the environment is inactive.
+
+Theory280's paid Nielsen AC producer is separately callable in
+`apoly/theory280_ac.py` (`propose`, `execute`, `run_arm`); it is not a new
+default solver or atlas-native interface. Its depth-two witness search and
+resource accounting are in `theory280-ac.md`. The full AC conjecture and
+generic primitive recognition remain open.
+
+The matched role pilot remains opt-in. The ten Theory280 fixed source
+reservations yielded seven known-input partials and three false contacts,
+zero new ingredients. Empty adapters and source role coverage are not
+constructor bindings. Read `theory280-search-adjudication.md` before
+interpreting overlay gains; no default ranking or learned policy was changed.
+
 Use the maintained entry point from the repository root:
 
 ```
@@ -14,10 +36,10 @@ In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
 it is not a question-search command.
 
 `search-manual.md` and `search-current.json` are maintained pointers, not
-immutable campaign evidence. Theory279 freezes their current contents in
-`theory279-search-manual-snapshot.md` and `theory279-current-config.json`.
-Its separate `theory279-search-config.json` deliberately pins the parent
-backend used by the prospective experiment, not the new current endpoint.
+immutable campaign evidence. Theory280 freezes their current contents in
+`theory280-search-manual-snapshot.md` and `theory280-current-config.json`.
+Its `theory280-search-design.json` embeds the parent Theory279 configuration
+used by the matched role experiment, not the new current endpoint.
 Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
@@ -390,10 +412,10 @@ No default promotion or global performance claim follows. Read
 `theory275-search.md`, its review and main adjudication before adapting it.
 New questions require new frozen budgets and receiver-local review.
 
-The current atlas includes Theory279's single-cycle Hodge response obstruction,
-repeated mixed arithmetic jets, finite character-kernel products and controlled
-logarithmic limits, and paid cyclic-streaming AC construction.
-Supplied rules/interfaces/catalogue are82/88/54. The
+The current atlas includes Theory280's actual product-open Hodge trace,
+faithful native completed scalar action, disconnected Fourier spectral limits,
+paid Nielsen AC transport and controlled split-Gamma confluence.
+Supplied rules/interfaces/catalogue are83/89/54. The
 inherited87-card/72-alias reading library still has its explicitly
 as-of-Theory272 status; new records are not silently reclassified by it.
 

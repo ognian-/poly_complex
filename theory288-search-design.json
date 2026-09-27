@@ -1,0 +1,51 @@
+{
+  "schema": "Theory288DualPathWorkloadFreeze-v1",
+  "baseline_commit": "d1f3f9f7a3e9fc6a0ce5845c44e198d4af49c250",
+  "freeze_stage": "post-blind post-source pre-implementation pre-outcomes",
+  "automatic_promotions": 0,
+  "source_tex_sha256": "de1beb8da27ab73388ebb2d2e23037dd6b463320841c321339bfe0cd8d6120db",
+  "parent_checker_sha256": "6b066baa950377cfc01dff88427eac0406849bbb91c83186397ebac8661e26b0",
+  "receiver": {
+    "presentation": "central-dual-number",
+    "base_quiver": {
+      "vertices": ["E", "Phi"],
+      "arrows": [
+        {"id": "n", "source": "E", "target": "E", "weight": 1},
+        {"id": "c", "source": "E", "target": "Phi", "weight": 0},
+        {"id": "v", "source": "Phi", "target": "E", "weight": 1}
+      ],
+      "relations": []
+    },
+    "epsilon_loops": [{"id": "epsE", "vertex": "E"}, {"id": "epsPhi", "vertex": "Phi"}]
+  },
+  "jobs": [
+    {"id": "Q1-nilpotent-zero-cycle", "kind": "polynomial", "degree_bound": 0, "side": "left", "terms": [{"source": "E", "target": "E", "arrows": ["epsE"], "coefficient": [1,1]}]},
+    {"id": "Q2-nonmonomial-transport", "kind": "polynomial", "degree_bound": 0, "side": "left", "terms": [{"source": "E", "target": "Phi", "arrows": ["c","epsPhi"], "coefficient": [1,1]}, {"source": "E", "target": "Phi", "arrows": ["epsE","c"], "coefficient": [-1,1]}]},
+    {"id": "Q3-separated-epsilon-square", "kind": "polynomial", "degree_bound": 0, "side": "left", "terms": [{"source": "E", "target": "Phi", "arrows": ["epsE","c","epsPhi"], "coefficient": [1,1]}]},
+    {"id": "Q4-augmentation-invisible-jet", "kind": "polynomial", "degree_bound": 0, "side": "left", "terms": [{"source": "E", "target": "Phi", "arrows": ["c","epsPhi"], "coefficient": [1,1]}]},
+    {"id": "Q5-relation-after-transport", "kind": "polynomial", "degree_bound": 1, "side": "left", "relations": [{"source": "E", "target": "E", "arrows": ["c","v"]}], "terms": [{"source": "E", "target": "E", "arrows": ["c","epsPhi","v"], "coefficient": [1,1]}]},
+    {"id": "Q6-free-base-same-word", "kind": "polynomial", "degree_bound": 1, "side": "left", "terms": [{"source": "E", "target": "E", "arrows": ["c","epsPhi","v"], "coefficient": [1,1]}]},
+    {"id": "Q7-omitted-source-projective", "kind": "polynomial", "degree_bound": 1, "side": "left", "relations": [{"source": "E", "target": "E", "arrows": ["c","v"]}], "terms": [{"source": "Phi", "target": "E", "arrows": ["epsPhi","v"], "coefficient": [1,1]}]},
+    {"id": "Q8-right-opposite-law", "kind": "right-law", "degree_bound": 1, "side": "right", "a": {"source": "Phi", "target": "E", "arrows": ["v","epsE"]}, "b": {"source": "E", "target": "Phi", "arrows": ["c"]}},
+    {"id": "Q9-high-degree-epsilon", "kind": "polynomial", "degree_bound": 3, "side": "left", "terms": [{"source": "E", "target": "E", "arrows": ["n","n","n","epsE"], "coefficient": [1,1]}]},
+    {"id": "Q10-wrong-vertex-epsilon", "kind": "polynomial", "degree_bound": 0, "side": "left", "terms": [{"source": "E", "target": "Phi", "arrows": ["epsPhi","c"], "coefficient": [1,1]}]},
+    {"id": "Q11-uncertified-base-zero-loop", "kind": "polynomial", "degree_bound": 0, "side": "left", "extra_base_arrow": {"id": "z", "source": "E", "target": "E", "weight": 0}, "terms": [{"source": "E", "target": "E", "arrows": ["z"], "coefficient": [1,1]}]}
+  ],
+  "arms": [
+    {"id": "guarded-regular", "recipe": "all projectives, regular modules, cutoff at literal bound, opposite right law"},
+    {"id": "augmentation-only", "recipe": "same algebra but quotient modules that kill epsilon; retain nonfaithfulness debt"},
+    {"id": "single-E-projective", "recipe": "regular module restricted to source/target index E; retain coverage debt"},
+    {"id": "cutoff-zero", "recipe": "all regular projectives at cutoff zero; retain literal-degree debt"},
+    {"id": "wrong-variance", "recipe": "all regular projectives, adequate cutoff, same-order right operators; semantic rejection"}
+  ],
+  "feedback": [
+    {"job": "Q4-augmentation-invisible-jet", "parent_arm": "augmentation-only", "repair": "restore faithful regular projectives, not only the augmentation quotient"},
+    {"job": "Q7-omitted-source-projective", "parent_arm": "single-E-projective", "repair": "restore the Phi-indexed regular projective"},
+    {"job": "Q9-high-degree-epsilon", "parent_arm": "cutoff-zero", "repair": "increase cutoff to declared literal degree bound"}
+  ],
+  "budgets": {"checker_calls_per_arm": 11, "feedback_calls": 3, "maximum_vertices": 4, "maximum_base_arrows": 6, "maximum_relations": 8, "maximum_terms": 32, "maximum_literal_length": 12, "maximum_cutoff": 6, "maximum_full_basis_dimension": 512, "maximum_base_extension_attempts": 8192, "maximum_composition_products": 262144},
+  "independent_holdout": false,
+  "mathematical_family_count": 1,
+  "first_origin": "parent suggests central dual numbers; pinned source supplies regular projectives; author specifies receiver, jobs and checks",
+  "non_claims": ["no arbitrary nonmonomial quotient solver", "no Hodge or conormal realization", "no rational source coefficient cast", "no atlas-record binding", "no independent or learned gain", "no global no-path statement", "no native benchmark discharge"]
+}

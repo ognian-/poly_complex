@@ -7617,3 +7617,32 @@ open; learned training remains disabled without independent readiness.
 Continue two-parameter mixed marked Hodge loci, actual integral adapters,
 native filler gluing and higher fold/cochain witness transport. See
 [Theory293](theory293.md) and its [successor seed](theory293-successor-seed.md).
+
+### Theory294 — curved Hodge germs and spectral native residuals
+
+Works39629–39674 classify exact marked rational Hodge germs in the actual
+two-parameter octic. Infinitely many curved germs carry explicit rank-two
+planes; the old diagonal quadratic/quartic cycle ansatz cannot realize them.
+A literal octic Gamma/Fox-H integral computes their normalized projective
+period coordinate. This is analytic guidance, not a geometric cycle producer.
+The calibrated special-fibre inverse and unprojected period-kernel quadratics
+are actual constructions; quartic ambiguity and integral-lattice debt remain.
+
+Spectral circulation proves that exact coarse heat transport can hide a
+native filling mode, and real spectra can hide integral torsion. Relative
+cell lifting requires a compatible lifted1-skeleton and native fibres over
+its prescribed boundaries. Native completion directions are left-L
+independent yet unit-associated over A. Work2 products produce a secondary
+comparison and explicit boundary2W. Fifth AW–Whitney maps and real sphere
+gluing are checked; all-arity enrichment remains open.
+
+Five guarded services bring native counts118/124/54, with22 new grammar
+schemas and13 coordinates. Initialization collects inherited declarations
+once without caching verdicts, retaining reviewed package-aware source pins.
+Source ranking is unchanged. Paid AC stripping has no solve gain. Fresh
+halo/corpus/orthogonal reviews and four Lean kernels ran;81 campaign tests
+pass. Seven origin trajectory families plus one companion are exported;
+training remains off and all15 broad benchmark obligations remain open.
+Pursue actual cycle producers on the curved germs, absolute period/lattice
+adapters and information-preserving native fold packets. See
+[Theory294](theory294.md) and [its successor](theory294-successor-seed.md).

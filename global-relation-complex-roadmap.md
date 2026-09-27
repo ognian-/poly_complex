@@ -7582,3 +7582,38 @@ and nine grouped policy families ran. All15 broad standing gates remain open;
 training remains intentionally disabled. Continue special-fibre cycle
 construction, effective torsion filling, native completion kernels and f4.
 See [Theory292](theory292.md) and its [successor seed](theory292-successor-seed.md).
+
+### Theory293 — special-fibre generation and proof-relevant circulation
+
+Works39591–39628 exhaust the rational e-Hodge sector of the smooth T0
+octic fibre with four actual signed rational cycle classes, Gram32I4.
+A regular connection and rational Betti character-orbit argument replace
+the singular chart and rational-looking coefficient shortcuts. The two
+new classes depart Hodge type at first order along the original family;
+other fibres, full cohomology, integral saturation and old W/E11 remain.
+
+An explicit admissible integral cubical chain fills2Z while the primitive
+Work2 class retains exact order2. Native quadratic relations and leading
+entries construct a faithful skew-series subalgebra with centerF[[d2]],
+without a whole-algebra or solid comparison. Nonzero fourth AW–Whitney
+comparison extends the actual bar receiver through length4; zero f5 has
+residualu/120. The strict ETP interpretation is not conflated with transfer.
+
+The requested circulation extension now has an actual realized typed
+history carrier, cover gluing, square/pentagon comparisons, and an exact
+local-to-global fold path-lifting criterion. Quotient reachability can
+fabricate composites when native within-fibre transport is erased.
+Higher comparison-cell lifting and stream-enriched atlas descent remain.
+
+A positive Gamma multiplication operator supplies a genuine individual
+heat/Mellin/determinant client. Finite-noise constructors certify uniform
+spectral bounds; finite arbitrary observations cannot. Paid AC cyclic
+priority yields no gain and is not a new default. Four supplied services
+bring counts113/119/54, with19 schemas and14 typed coordinates.
+
+Fresh blind/corpus/orthogonal roles, five independent reviews, three Lean
+kernels and eight grouped policy families ran. All15 broad cards remain
+open; learned training remains disabled without independent readiness.
+Continue two-parameter mixed marked Hodge loci, actual integral adapters,
+native filler gluing and higher fold/cochain witness transport. See
+[Theory293](theory293.md) and its [successor seed](theory293-successor-seed.md).

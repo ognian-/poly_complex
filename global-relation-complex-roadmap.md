@@ -7555,3 +7555,30 @@ kernels and grouped policy evaluation ran; all15 broad gates remain open.
 Continue the actual algebraic complement and limiting filtration,
 compatible higher-layer towers, and repaired/even native lifts. See
 [Theory291](theory291.md) and its [successor seed](theory291-successor-seed.md).
+
+### Theory292 — actual complements, exact torsion and compatible towers
+
+Works39548–39590 construct the actual rank22 complement connection and
+limiting Hodge flag. Maximal flat real H22 equals the known algebraic rank2
+plane; a countable-section argument proves very-general rational e-Hodge
+generation for this family. Special fibres, other sectors and integral
+saturation remain. Generic complementary flat-cycle searches now have a
+theorem-level obstruction, not merely a failed factor ansatz.
+
+The native Work2 hexagon has exact integral order2 over C via its full tame
+vector and smooth-complex comparison. Actual admissible chain repairs retain
+residuals; an explicit2Z filler remains. Compatible ordinary native towers
+give a faithful F[[c]] subalgebra and distinct complete receiver topologies,
+without a whole-algebra faithfulness or solid-comparison claim.
+
+Arity5 transfer and an actual arity3 AW–Whitney comparison give length3 bar
+equivalence; a nonzero fourth residual blocks silent extension. Unequal
+Mellin slopes and certified-noise spectral recovery advance guarded analytic
+receivers. Paid AC prefix sharing gives no new solves. Four supplied services
+bring counts109/115/54;20 schemas and15 coordinates retain receiver guards.
+
+Fresh blind/corpus/orthogonal roles, independent reviews, three Lean kernels
+and nine grouped policy families ran. All15 broad standing gates remain open;
+training remains intentionally disabled. Continue special-fibre cycle
+construction, effective torsion filling, native completion kernels and f4.
+See [Theory292](theory292.md) and its [successor seed](theory292-successor-seed.md).

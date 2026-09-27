@@ -7455,3 +7455,26 @@ Continue filtered-period tests of the actual nearby pair, strict native
 ideal filtration, frame-invariant spectral observations, unequal Gamma
 factor contour packets, relation-aware native path actions and paid AC escape
 composition. See [Theory287](theory287.md).
+
+### Theory288 — filtered obstruction and native conormal detection
+
+Works39396–39427 test the actual nearby pair rather than only its limiting
+type: a global F³ residue proves the specified real plane has zero smooth
+F² intersection on a small punctured disk. This route cannot supply the
+desired rational algebraic surfaces; broader Hodge questions remain open.
+The actual native algebra gains a nonzero relative-differential conormal
+quotient, I>I², augmentation self-extensions and strict principal Tor towers.
+
+Unknown constant-frame spectral recovery retains phase and shortword guards.
+Shifted Gamma families gain native contour bounds and canceled pole data.
+Certified dual-number path relations reopen one zero-cycle family and detect
+middle-extension information lost on constituents. The paid AC composition
+panel gains no source; completion capacity becomes the next design issue.
+
+Two supplied services bring current counts94/100/54, with14 schemas and7
+typed coordinates. Fresh blind/conditioned halo, read-only source roles,
+independent review, four Lean kernels and grouped trajectory evaluation ran.
+All15 broad gates remain open; learned training remains unready. Continue
+extension-sensitive reconstruction with actual receiver maps, not an
+identification of distinct square-zero algebras. See [Theory288](theory288.md)
+and its [successor seed](theory288-successor-seed.md).

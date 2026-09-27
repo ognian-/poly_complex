@@ -1,6 +1,34 @@
 # Search operator manual
 
-Current extension: Theory288. Two new explicitly supplied interfaces:
+Current extension: Theory289. Two new explicitly supplied interfaces:
+
+- `unequal-gamma-contour-exact`: UnequalGammaContourInput → UnequalGammaContourCertificate.
+  Exact p,q integers1..4; shift/log_real/log_imag_pi/truncation bounded rational
+  strings; supplied-log branch, coefficient Q, T>=1 and |theta/pi|<(p+q)/2.
+  Constructs residue plus proved vertical/cap bounds, not either contour value.
+- `square-zero-extension-exact`: SquareZeroExtensionInput → SquareZeroExtensionCertificate.
+  Literal finite rational algebra and bimodule tables, dimensions1..4 each,
+  normalized cocycle, element and regular/constituents observer. Coefficients
+  [n,d] reduced with |n|<=128,d<=32. Validate base/unit/module/cocycle laws.
+  Left/right variance is retained; right_order must be opposite. A partial
+  constituent observer is not a zero proof. Algebra splitting is distinct
+  from regular-module splitting. See apoly/theory289_search.py for field sets.
+
+Use `search-examples/t289-{contour,extension}-{request,inputs,goal}.json`
+with the audited absolute launcher below. Outer accepted statuses remain
+[constructed,obstructed]; inspect the inner certificate. Current rules,
+interfaces and catalogue:96/102/54. Callable services, not default ranking.
+No atlas-source casting or automatic promotion.
+
+The frozen extension workload has9 jobs,4 equal9-call arms and3 feedback
+probes: two repairs and one noncocycle no-op. It checks finite supplied middle
+objects rather than identifying them by constituent agreement. The atlas also
+records the actual complex Hodge exclusion, full noncentral conormal, old
+commutator survival and full-support unknown-scale spectral recovery.
+The AC online-only improvement does not survive prefix charging at64 calls;
+see theory289-ac.md. Source/provisional/chart/learned-policy guards persist.
+
+Previous extension: Theory288. Two explicitly supplied interfaces:
 
 - `shifted-gamma-contour-exact`: ShiftedGammaContourInput → ShiftedGammaContourCertificate.
   Exact fields: N,r integer1..3; shift, log_real, log_imag_pi, truncation

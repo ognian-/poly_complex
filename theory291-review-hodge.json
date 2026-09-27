@@ -1,0 +1,180 @@
+{
+  "schema": "Theory291IndependentHodgeReview-v1",
+  "campaign": "Theory291",
+  "role": "independent skeptical reviewer and exact-source reader",
+  "automatic_promotions": 0,
+  "verdict": "accepted within corrected receiver-local scopes; main adjudication still required",
+  "baseline_commit": "ea4475e799e78a4e906df8e032092e1474295438",
+  "reviewed_pins": {
+    "theory291-hodge.md": "8fa876a3fcf410c17d40501202fe9003094e3953918b16c1d9bdca8f0abc6a36",
+    "theory291-native-cycles.md": "79c357a2a919acec7ee0b241e2db0a1a5e3959585170d85ac354642e49af3cf2",
+    "apoly/theory291_hodge.py": "3f1a0d94cdbb167f60391a90126d8fc4a11e33c7a95ad34e53de7bb84d918a86",
+    "apoly/theory291_hodge_cycles.py": "6e414d8e4a805043414ab313ea2ce45a4131243a95c8d7a59d156b3362e7c74d",
+    "tests/test_theory291_hodge.py": "713ad95803a39847cf7ac0304509ed69f5ad7584581d26fa9b8c9d068cb3a147"
+  },
+  "corrections": [
+    {
+      "id": "source-to-inherited-volume-sign",
+      "severity": "material signed-identity correction",
+      "evidence": "Theory288-hodge.md defines Omega=-standard; source intro.tex defines standard Omega.",
+      "old_values": {
+        "CI_coefficient": "-1/4",
+        "flat_cycle_scalar": "+256*i",
+        "Fermat_period_over_2pii_squared": "+i*a^3*b^3/256"
+      },
+      "corrected_values": {
+        "CI_coefficient": "+1/4",
+        "flat_cycle_scalar": "-256*i",
+        "Fermat_period_over_2pii_squared": "-i*a^3*b^3/256"
+      },
+      "unchanged": [
+        "Gram32I2",
+        "rank2",
+        "GM and flat-line equations",
+        "marked compact-chart period formulas",
+        "monodromy"
+      ],
+      "status": "corrected by producer and independently checked"
+    },
+    {
+      "id": "missing-x4-square-numerator",
+      "severity": "transcription error with failed projective-degree guard",
+      "old_numerator": "x0^2*x1^2*x3^2*x2*x5*(x4^8-x1^8)",
+      "corrected_numerator": "x0^2*x1^2*x3^2*x4^2*x2*x5*(x4^8-x1^8)",
+      "actual_basis_entries": [
+        [
+          3,
+          1,
+          [
+            2,
+            2,
+            2,
+            10
+          ]
+        ],
+        [
+          3,
+          1,
+          [
+            2,
+            10,
+            2,
+            2
+          ]
+        ]
+      ],
+      "corrected_ordinary_degree": 18,
+      "corrected_lowest_R_weight": 6,
+      "status": "corrected by producer; underlying matrix inputs were already correct"
+    }
+  ],
+  "independent_computations": {
+    "gauge": {
+      "input": "actual full24 Theory290 connection plus submitted rational block gauges",
+      "method": "assemble full P,A; check MP+P'=PA and offblock vanishing; use squarefree annihilator instead of submitted Jordan routine",
+      "full24_identity": true,
+      "offblock_zero": true,
+      "gauge_determinant": "16*(T-2)^32",
+      "residue_squarefree_annihilator": "C(C-1/4)(C-1/2)(C-3/4)=0",
+      "eigenspace_dimensions": {
+        "0": 4,
+        "1/4": 6,
+        "1/2": 8,
+        "3/4": 6
+      },
+      "derivative_omission_nonzero_entries": 62
+    },
+    "cycles": {
+      "method": "independently reconstruct six factors and determinant; cyclotomic512-element average; sparse monomial convolution for socle pairing",
+      "literal_F_identity": true,
+      "determinant_monomials": 36,
+      "projected_monomials": 4,
+      "projector_group_order": 512,
+      "unshifted_character_false_negative_terms": 0,
+      "socle_Gram": [
+        [
+          -67108864,
+          0
+        ],
+        [
+          0,
+          -67108864
+        ]
+      ],
+      "intersection_Gram": [
+        [
+          32,
+          0
+        ],
+        [
+          0,
+          32
+        ]
+      ],
+      "intersection_Gram_determinant": 1024,
+      "source_period_factor": "1/(2*8^6)",
+      "inherited_volume_sign": -1
+    }
+  },
+  "written_checks": [
+    "monic complete-intersection regular sequence",
+    "independent square classes by coordinate-divisor valuations",
+    "domain and saturated ideal",
+    "rank16 relative monic flatness and constant Hilbert polynomial",
+    "connected finite cover meeting Fermat and punctured R disk",
+    "actual relative-cycle transport; no variational conjecture",
+    "Fermat character purity at the equality basepoint",
+    "flat equality extends full class without erasing generic Hodge projection",
+    "analytic gauge convergence from 4/n majorant",
+    "canonical extension distinguished from original lattice",
+    "marked pole3 Euler coefficients and two inherited chart constants"
+  ],
+  "source": {
+    "id": "1812.03964v5",
+    "archive": "../poly-assist/sources/arxiv/1812.03964v5/source.tar",
+    "archive_sha256": "d914abad20b8cc5eb58fa736bbfb112556e1818b64b47408f9bf2397d855873e",
+    "passages": [
+      {
+        "member": "intro.tex",
+        "sha256": "0ee429a8e0e35e562b9358bdd6cde953aca73957023396a6401be119f0083d66",
+        "scope": "CI class theorem and period theorem, lines3-37"
+      },
+      {
+        "member": "s4.tex",
+        "sha256": "b12c67b81796fc049cfb43f52a09485a54988b097cc15c11ac6355022425f856",
+        "scope": "additive CI cycles and intersection corollary, lines1-44"
+      }
+    ],
+    "authority": "selected primary-source formulas; hypotheses independently matched; not whole-paper verification",
+    "read_only": true
+  },
+  "test_execution": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/sage-10.9/bin/python /home/ogi-agent/github/poly_complex/tests/test_theory291_hodge.py",
+    "passed": 18,
+    "failed": 0,
+    "seconds": 7.251
+  },
+  "own_image_assembly": {
+    "producers": [
+      "A=e[Z]",
+      "B=rho_q^*e[Z]"
+    ],
+    "Phi": "Phi(u,v)=uA+vB",
+    "observer": "O(alpha)=(alpha.A,alpha.B)",
+    "identity": "O Phi=32 I2",
+    "inverse_on_image": "Phi O/32",
+    "own_image_only": true,
+    "old_Theory284_map_supplied": false,
+    "external_target_membership_or_integral_saturation_claimed": false
+  },
+  "residuals": [
+    "full rational Hodge exhaustion",
+    "limiting Hodge filtration",
+    "all remaining marked periods",
+    "old Theory284 projected-boundary producer map",
+    "effective e-projected cycles",
+    "integral saturation and arithmetic branch descent",
+    "identification of excluded W with new algebraic plane"
+  ],
+  "authority_boundary": "Advisory reconstruction and review, not Lean verification or automatic atlas promotion."
+}

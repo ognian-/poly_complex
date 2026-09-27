@@ -1,6 +1,47 @@
 # Search operator manual
 
-Current extension: Theory290. Five new explicitly supplied interfaces:
+Current extension: Theory291. Four new explicitly supplied interfaces:
+
+- `relative-shift-gamma-exact`: RelativeShiftGammaInput → RelativeShiftGammaCertificate.
+  Exact fields p,q,walls (literal integers1..3), relative_shift (bounded rational
+  string in[1/2,2]), log_real, log_imag_pi, truncation, branch=supplied-log,
+  coefficient=Q. Require truncation>=1 and strict decay sector. Outputs all
+  q-fold residue jets plus uniform analytic tails/caps; no individual value.
+- `rational-cochain-law-exact`: RationalCochainLawInput → RationalCochainLawCertificate.
+  Fields carrier=two-triangles, coefficient=Q, operation=Alexander-Whitney,
+  law_id from1,2,3,4,5,43,4380,4396,4435,4473,4512. Exact coordinate-polynomial
+  identity or nonzero residual on the INFINITE underlying Q^11 carrier.
+- `rational-cochain-etp-exact`: RationalCochainETPInput → RationalCochainETPCertificate.
+  Same carrier/coefficient/operation, selected premise and conclusion law IDs,
+  model_class=general. Checks actual premise and conclusion polynomial laws.
+  Finite-set scope and Whitney strict-associativity casts reject.
+- `glued-transfer-four-exact`: GluedTransferInput → GluedTransferCertificate.
+  carrier=two-triangles, coefficient=Q, convention=shifted-b, inputs a list of
+  1..4 homogeneous {degree,values} cochains. Degree0..2; ranks4,5,2 respectively;
+  exact integers/rational strings with numerator and denominator bounds1000.
+  Gluing checks shared faces. Shift is |sa|=|a|-1; no all-arity theorem claimed.
+
+Use `search-examples/t291-{relative,law,interpretation,transfer}-`
+`{request,inputs,goal}.json` with the absolute launcher below. For example,
+substitute t291-transfer-request.json, t291-transfer-inputs.json and
+t291-transfer-goal.json into the native command. Current counts105/111/54
+are native rules/interfaces/literal catalogue objects. All four services
+are opt-in; the current backend and data manifests are Theory291.
+
+The four authored probes, six hostile controls and three repair-feedback
+events test construction capability, not blind discovery or ranking yield.
+Source-record retrieval never supplies a native input automatically. Actual
+all-order native ideal-layer separation, rank2 algebraic cycles and integral
+Work2 nonfilling are mathematical schemas, not finite-table executors.
+The new direct spectral API `theory291_spectral.recover(callback,R,budget)`
+acquires coefficients lazily; native-family membership is still assumed.
+Its valid-callback cost counts acquired addresses, not upstream arithmetic.
+Malformed external callbacks may raise without a complete failure-cost log.
+ETP's complete pinned table stays separately indexed, not millions of
+automatically composable atlas edges. Other search modes and authority
+boundaries below are unchanged; training remains disabled.
+
+Previous extension: Theory290. Five explicitly supplied interfaces:
 
 - `multiwall-gamma-contour-exact`: MultiwallGammaInput → MultiwallGammaCertificate.
   Fields p,q,walls are integers1..4; shift/log_real/log_imag_pi/truncation

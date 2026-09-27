@@ -1,0 +1,186 @@
+# Theory291 — full resonant normalization of the actual rank24 connection
+
+Advisory receiver-local proof, baseline
+`ea4475e799e78a4e906df8e032092e1474295438`; automatic_promotions=0.
+Design: `theory291-hodge-design.md`. Input: the literal rational
+Gauss--Manin matrix in `apoly/theory290_hodge_gm.py`, whose residue-class
+construction and smooth-projective receiver are inherited without change.
+This proof does not use a fitted scalar period equation.
+
+The full T-local monodromy has exact order4. The actual R8 pullback has
+trivial monodromy and admits a holomorphic horizontal frame. These
+conclusions now follow from actual resonant lattice modifications, not
+from exponentiating the diagonalizable but resonant Theory290 residue.
+The limiting Hodge filtration is not computed.
+
+## 1. Exact logarithmic lattice modifications
+
+Put x=T-2 and retain the convention nabla b=b M, where b is a row of
+basis sections. For a meromorphic invertible matrix P, b_new=b P has
+
+    A=P^-1 M P+P^-1 dP/dT.                         (1)
+
+The eight global symmetry blocks are exactly Theory290's blocks. On
+each block the following algorithm operates over Q(T). Compute its
+residue C=lim_(T->2) x A. Choose a constant rational basis of its primary
+spaces ker(C-lambda I)^n, without assuming diagonalizability. Multiply
+each basis vector belonging to lambda<0 by x; keep the others unchanged.
+Apply (1) and repeat until every eigenvalue is in [0,1).
+
+Each step remains logarithmic. Before the powers of x are inserted,
+the residue preserves the selected primary sum and its complement.
+Consequently the off-diagonal residue blocks vanish; multiplying either
+regular off-diagonal block by x or x^-1 can create at most a simple pole.
+The selected diagonal residue acquires +1. The new off-diagonal residue
+can create resonant Jordan terms: it is retained, not thrown away.
+The complete cumulative gauges, elementary steps, original and normalized
+matrices are frozen in `theory291-hodge.json`. Every displayed equality
+is checked by rational cancellation against the actual input matrix.
+
+The cumulative gauge determinants in character order are
+
+| character | indices | determinant |
+| --- | --- | --- |
+| (0,2,2) | 3,10 | -x^3 |
+| (0,2,6) | 16,22 | -x^3 |
+| (1,1,2) | 0,4,6,11 | -4x^5 |
+| (1,1,6) | 5,12,13,19 | -x^4 |
+| (2,0,2) | 1,7 | -x^3 |
+| (2,0,6) | 14,20 | -x^3 |
+| (3,3,2) | 2,8,9,18 | -x^7 |
+| (3,3,6) | 15,17,21,23 | -4x^4 |
+
+These are honest lattice changes, invertible on a punctured disk. The
+resulting total residue has spectrum
+
+    lambda       0   1/4   1/2   3/4
+    multiplicity 4    6     8     6.              (2)
+
+All four primary nilpotent parts are ZERO. The code checks the ranks
+of all powers on every primary space, including repeated eigenvalues
+inside four-dimensional blocks. This last calculation is the resonant
+information absent from Theory290.
+
+## 2. Convergent analytic reduction and monodromy
+
+Here is a direct argument supplying the analytic step after the exact
+calculation. Diagonalize the normalized semisimple C by a constant
+matrix. Write A=C/x+B(x), with B holomorphic. Seek H(0)=I such that
+
+    H^-1 A H+H^-1 H'=C/x.
+
+If H=I+sum_(n>=1) H_n x^n and B=sum_(k>=0) B_k x^k, the coefficients obey
+
+    (n I+ad_C) H_n = -sum_(k=0)^(n-1) B_k H_(n-1-k). (3)
+
+In the diagonal basis the denominators are n+lambda_i-lambda_j. By
+(2) their absolute values are at least n-3/4>0, so every coefficient is
+uniquely defined. This also proves convergence, not just formality:
+entrywise the inverse denominator is bounded by 4/n; after absorbing the
+finite matrix dimension into a constant, the coefficients are dominated
+by those of h'=K b(x)h, h(0)=1, where b is any convergent nonnegative
+coefficient majorant of B. Its analytic exponential majorant converges
+on a smaller disk. Thus H is holomorphic and invertible there.
+
+Horizontal coordinate columns satisfy y'=-A y. In the resulting frame
+their fundamental matrix is x^-C, and their monodromy is conjugate to
+
+    exp(-2*pi*i*C).                               (4)
+
+Its eigenvalues (1,-i,-1,i) have multiplicities (4,6,8,6). It has exact
+order4 because both fourth-root eigenvalues occur. The dual period
+convention inverts these eigenvalues; the order and multiplicities are
+unchanged. Equation (4) is justified only AFTER (1)--(3). Applying it
+directly to the old resonant residue would not have been valid.
+
+On the actual branch R^8=1-T^2/4 with T(0)=2,
+x=R^8 h(R), h(0)=-1 and h holomorphic nonzero. The normalized connection
+is C(8 dR/R+dlog h). Choose one holomorphic branch of log h and remove
+its regular term by h^-C. Since 8C is diagonalizable with integral
+eigenvalues (0,2,4,6), multiplication by R^-8C gives a single-valued
+meromorphic lattice modification with ZERO connection. Therefore the
+full R-pullback has no logarithmic solutions and its strip-zero
+canonical extension is the free bundle generated by the horizontal
+frame. This is an analytic/logarithmic statement on all24 directions.
+It does not compute the limiting Hodge flag or initial values of every
+marked period. A fourth-order cyclic cover already kills the T-monodromy;
+the prescribed eighth-order cover certainly does.
+
+## 3. New algebraic flat lines and marked periods
+
+The independent native construction in `theory291-native-cycles.md`
+identifies two explicit rational lines. Put Delta=T^2-4 and retain the
+zero-based Theory290 basis indices:
+
+    l_plus=b8-b9, l_minus=b12-b13,
+    v_plus=(2/T)l_plus, v_minus=(2/T)l_minus.
+
+Exact Griffiths--Dwork reduction and matrix multiplication give
+
+    D v_plus = -5T/(2Delta) v_plus,
+    D v_minus= -3T/(2Delta) v_minus.               (5)
+
+On a^8=4-T^2, a'/a=T/(4Delta), so a^10 v_plus and a^6 v_minus
+are actual flat sections. The native cycle proof shows their span is
+the complexification of a rank2 rational algebraic plane, with an
+explicit rational Gram matrix. The minus line is precisely the missing
+line complementary to the cyclic module generated by w_minus in
+Theory290; the plus line belongs to the different (3,3,2) symmetry block.
+
+One can now compute their ACTUAL marked periods, not just infer ranks.
+Use exactly the inherited compact-chart orientation, beta^4=-1 and
+nonzero compact periods P_plus,P_minus from Theory289. The numerators are
+
+    l_plus: x0^2*x1^2*x3^2*x4^2*x2*x5*(x4^8-x1^8), pole3,
+    l_minus:x2^5*x5^5*(x4^8-x1^8), pole3.
+
+In the actual chart x1=1, x0^4=R^4 a_local-T/2 and
+(x3,x4,x2,x5)=R(b_local,d_local,q,h), the volume contributes
+R^8/(4x0^3). The leading numerator factor x4^8-1 is -1. Thus the
+leading R-powers are R^-10 and R^-6, with scalar factors -1/(4beta)
+and -1/(4beta^3), respectively.
+
+For a central weighted-homogeneous numerator P of weight m, the SAME
+closed Leray-tube Euler calculation as Theory289 gives
+
+    Res(PV/F^2)=-(m/8)Res(PV/F),
+    Res(PV/F^3)=m(m-8)/128 Res(PV/F).              (6)
+
+Indeed differentiating i_E(PV/F^2) gives
+((m-8)P/F^2+16P/F^3)V. The relevant m are6 and10. Compact transport
+and the holomorphic-unit argument already proved in Theory289 then give
+
+    integral_Gamma0 l_plus
+       = R^-10*(3P_plus/(128beta)+O(R^4)),
+    integral_Gamma0 l_minus
+       = R^-6*(-5P_minus/(128beta^3)+O(R^4)).       (7)
+
+Equation (5) now determines these periods exactly on the connected
+sufficiently small punctured R-disk: the quotient by T R^-10 or
+T R^-6 is constant. Matching (7), with T(0)=2, gives
+
+    integral_Gamma0 l_plus = 3P_plus*T/(256beta)*R^-10,
+    integral_Gamma0 l_minus=-5P_minus*T/(256beta^3)*R^-6. (8)
+
+The Gamma1 periods are i times the first and -i times the second, by
+the literal rho_q action. In particular both lines have nonzero marked
+period, and their pairing with the actual marked W is nonsingular.
+This is consistent with, and does not change, W intersect smooth F2=0:
+it is a pairing with a different algebraic plane, not an identification
+of W with that plane or a claim that W is a Hodge substructure.
+
+## 4. Guards, authority, and residuals
+
+The rational GM chart requires T(T^2-4)!=0. Its T=0 singularity is only
+a basis-chart failure; the native Fermat cycle proof uses its own valid
+Jacobian basis there. All local statements near T=2 use sufficiently
+small punctured disks and the inherited branch/marking. The R-frame is
+analytic, not an asserted rational-function horizontal frame.
+
+Exact companion: `apoly/theory291_hodge.py`; native companion:
+`apoly/theory291_hodge_cycles.py`; tests `tests/test_theory291_hodge.py`.
+Source-scoped complete-intersection input is pinned in the native proof;
+the normalization and analytic recurrence above are receiver-local.
+No Lean formalization is claimed. No full Hodge-generation theorem,
+limiting filtration, integral saturation, or E11 Atiyah computation is
+asserted. E11 retains its actual septic/global-producer residual.

@@ -7524,3 +7524,34 @@ and grouped policy evaluation ran; all15 broad gates remain open. Continue
 mixed native cycles, full resonant normalization, higher-Chow fillers and
 actual second-layer tensors. See [Theory290](theory290.md) and its
 [successor seed](theory290-successor-seed.md).
+
+### Theory291 — native mixed cycles and all-order higher realization
+
+Works39503–39547 replace several missing producers by actual constructions.
+Mixed degree(2,2,4) regular-sequence surfaces yield a rational algebraic
+plane with Gram32I2 in the projected octic receiver. Its flat lines and
+marked periods are explicit; full24 canonical normalization gives local
+T-monodromy of exact order4 and trivialization on the actual R8 cover.
+Neither result exhausts Hodge classes or computes the limiting Hodge flag.
+
+Alternating native field embeddings prove c^n lies in I^n minus I^(n+1)
+for every n>=1, including the old second-layer witness with both action
+corrections. Ordinary algebra is not silently promoted to a solid map.
+The actual Work2 primitive hexagon has norm detector -1 and no integral
+or odd-multiple higher-Chow filler; exact torsion and even/rational
+fillings remain open. Rational assembly is now native on the new cycle
+plane, not automatically on the old projected-boundary target.
+
+Nonzero arity4 transfer, exact two-facet gluing and an interpreted strict
+Q-cochain ETP magma strengthen the coherence line. Lazy spectral support
+and relative-shift Mellin estimates advance their guarded receivers.
+Fully paid AC caching yields no new certificates and retains its controls.
+Four supplied services bring counts105/111/54, with20 schemas and13 typed
+coordinates. The new atlas paths retain the distinction between source,
+proof, computation and callable construction.
+
+Fresh blind/corpus/orthogonal roles, independent cross-reviews, three Lean
+kernels and grouped policy evaluation ran; all15 broad gates remain open.
+Continue the actual algebraic complement and limiting filtration,
+compatible higher-layer towers, and repaired/even native lifts. See
+[Theory291](theory291.md) and its [successor seed](theory291-successor-seed.md).

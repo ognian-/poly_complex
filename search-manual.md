@@ -1,6 +1,41 @@
 # Search operator manual
 
-Current extension: Theory292. Four new explicitly supplied interfaces:
+Current extension: Theory293. Four new explicitly supplied interfaces:
+
+- `native-fold-lift-exact`: NativeFoldLiftInput → NativeFoldLiftCertificate.
+  Literal directed graph/fibre map, native-tagged edges and quotient word;
+  at most64 vertices,256 edges,64 steps. Returns a lifted native edge history
+  or an inner obstruction. Edge authority is a supplied assumption, not a
+  source-provenance proof. Outer constructed does not mean the word lifts.
+- `gamma-spectral-heat-exact`: GammaSpectralHeatInput → GammaSpectralHeatCertificate.
+  receiver=gamma-multiplication-positive-trace,coefficient=Q; rational
+  shape,power in[1/2,2],positive time,terms1..3. Actual spectral exponent,
+  determinant, heat coefficients and absolute remainder; no tube-algebra cast.
+  shape,power,time use rational strings with |numerator|<=32,denominator<=16.
+  Q describes parameters, not all Gamma-valued output constants.
+- `special-fibre-cycle-assembly-exact`: SpecialFibreCycleInput → SpecialFibreCycleCertificate.
+  carrier=Fermat-octic-T0-e-Hodge4,coefficient=Q,basis=A,B,C,D,
+  four bounded rational coordinates. Actual signed rational cycle assembly;
+  no unknown target membership or integral saturation inference.
+- `cochain-comparison-four-exact`: CochainComparisonFourInput → CochainComparisonFourCertificate.
+  dimension1|2,arity2..4,direction=whitney-to-aw or aw-to-whitney;
+  homogeneous exact cochains. Not a strict magma map or all-length bar map.
+
+Use `search-examples/t293-{fold,heat,cycles,comparison}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Current
+rules/interfaces/catalogue113/119/54; current backend/data are Theory293.
+These are opt-in services, not a changed default ranker. Four authored
+probes,eight hostiles,three feedback events establish bounded capability,
+not blind discovery or source-record binding. All provisional and ordinary
+search authority boundaries below remain; learned training remains disabled.
+
+Direct APIs add `theory293_spectral.construct` (an explicit finite-noise
+producer certificate, not inference from arbitrary callback samples), and
+`theory293_coherence.circle_service` (the named real-circle triangulated
+cochain receiver, not a scheme/Chow comparison). General stream enrichment
+and automatic whole-atlas native-history realization remain research goals.
+
+Previous extension: Theory292. Four new explicitly supplied interfaces:
 
 - `unequal-slope-gamma-exact`: UnequalSlopeGammaInput → UnequalSlopeGammaCertificate.
   Positive literal slopes/shift in[1/2,2], p,q,walls1..3, supplied logarithm;

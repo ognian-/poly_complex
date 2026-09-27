@@ -1,6 +1,38 @@
 # Search operator manual
 
-Current extension: Theory286. Two new explicit supplied diagnostic interfaces:
+Current extension: Theory287. Two new explicitly supplied interfaces:
+
+- `paired-gamma-contour-exact`: PairedGammaContourInput → PairedGammaContourCertificate.
+  Exact fields: r (integer1..4), log_real, log_imag_pi, truncation (rational
+  strings, reduced |numerator|<=32, denominator<=16), branch=`supplied-log`,
+  coefficient=`Q`. Require truncation>=1 and |log_imag_pi|<r. Constructs
+  the paired opposing-Gamma analytic contour value with removable branches,
+  explicit vertical tails and horizontal cap bounds. Not a general Fox-H
+  constructor or quadrature result.
+- `path-algebra-defect-exact`: PathDefectInput → PathDefectCertificate.
+  See apoly/theory287_search.py for strict literal fields. Retains1..4 vertices,
+  <=6 arrows, zero-weight DAG, <=8 monomial relations, source/target projectives,
+  Q coefficients, cutoff0..6 and declared bound0..12. A visible
+  `partial-receiver` is not a zero proof. Opposite right variance is a hard guard.
+
+Use `search-examples/t287-{contour,path}-{request,inputs,goal}.json` with
+the audited absolute launcher below, exactly as the previous supplied examples.
+Canonical goals retain [constructed,obstructed]; inspect inner certificate
+status and residual. Current rules/interfaces/catalogue:92/98/54. No source
+record is bound by a name or a matching fingerprint.
+
+The opt-in path workload has ten authored questions, five equal-call recipes
+and three feedback calls: two repairs, one no-op. It adds a genuine multi-object
+receiver, not a new default ranker. The separate paid AC comparison has24 fresh
+sources and binding per-source reserves16/64/256: successes0→0,8→9,13→14,
+at higher total native work. No generic speedup or global AC conclusion.
+Current atlas/grammar/coordinates include nearby injection, regular native
+commutators, analytic contour transfer and observer budgets. Source-role,
+provisional, chart, learned-policy and manual promotion boundaries are unchanged.
+Native contour and path services are grouped separately with mellin and search;
+see the preserved Theory286 policy correction for the historical distinction.
+
+Previous extension: Theory286. Two explicit supplied diagnostic interfaces:
 
 - `gamma-collision-residue-exact`: GammaCollisionInput → GammaCollisionCertificate.
   Exact fields: coefficient=`Q`, point as rational string, branch=`formal-Log`,

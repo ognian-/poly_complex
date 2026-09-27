@@ -1,6 +1,40 @@
 # Search operator manual
 
-Current extension: Theory285. The supplied `gamma-ratio-normalize-exact`
+Current extension: Theory286. Two new explicit supplied diagnostic interfaces:
+
+- `gamma-collision-residue-exact`: GammaCollisionInput → GammaCollisionCertificate.
+  Exact fields: coefficient=`Q`, point as rational string, branch=`formal-Log`,
+  factors of slope/shift/exponent. There are1..8 ordered factors; nonzero
+  integral slopes |d|<=8, exponents±1, rational numerator/denominator<=64
+  in absolute value/positive value. Every local argument d*point+shift must
+  be an integer in[-8,8]. Returns a signed order, regular jet and residue
+  polynomial with retained exp(-point*ell). It does NOT construct a contour.
+- `regular-algebra-defect-exact`: RegularDefectInput → RegularDefectCertificate.
+  Actual finite regular-module matrices for polynomial/tensor-polynomial,
+  right-law/tensor-right-law, and harmonic-defect jobs. Coefficient Q,
+  <=32 terms, generator/word weights<=12, declared bounds0..12, cutoffs0..6,
+  tensor cutoff sum<=8. Rational coefficients [n,d] with |n|<=128,1<=d<=32.
+  Strict field sets are enforced; see apoly/theory286_search.py.
+  Opposite right-action order is a hard guard. A constructed diagnostic
+  may still contain `partial-cutoff`: inspect its inner status and residual,
+  not merely the outer execution status.
+
+Use `search-examples/t286-{collision,regular}-{request,inputs,goal}.json`
+with the absolute audited launcher below. Goals independently retain the
+canonical accepted statuses [constructed,obstructed]; the payload determines
+what was actually proved. Current supplied rules/interfaces/catalogue:90/96/54.
+Neither service binds a retrieved record to a native input.
+
+The opt-in regular-module workload (theory286-search.md) runs five recipes on
+nine literal jobs, plus two paid feedback repairs. This is one authored
+family, not default query ranking or a global discovery-rate result.
+The opt-in64-source paid AC comparison (theory286-ac.md) gains18→29 complete
+certificates at770→1920 fallback calls. Equal1024 caps are not binding here;
+no speedup or hard challenge result follows. Source-role/query/chart defaults
+and learned-policy boundaries remain unchanged. The new actual map, residual
+and jet coordinates are searchable without identifying equal fingerprints.
+
+Previous extension: Theory285. The supplied `gamma-ratio-normalize-exact`
 interface accepts `GammaRatioInput` and returns `GammaRatioCertificate`.
 Use `search-examples/t285-gamma-{request,inputs,goal}.json` with the absolute
 launcher below. Fields: `factors`, `points`, `coefficient` exactly `Q`.

@@ -1,6 +1,36 @@
 # Search operator manual
 
-Current extension: Theory284. The supplied `framed-first-response-exact`
+Current extension: Theory285. The supplied `gamma-ratio-normalize-exact`
+interface accepts `GammaRatioInput` and returns `GammaRatioCertificate`.
+Use `search-examples/t285-gamma-{request,inputs,goal}.json` with the absolute
+launcher below. Fields: `factors`, `points`, `coefficient` exactly `Q`.
+There are1..16 factors with distinct string IDs and exact fields `id`,
+`direction`, `exponent`, `shift`; direction/exponent are literal integers±1.
+Rationals use[n,d], |n|<=128,1<=d<=16; shifts additionally satisfy |n/d|<=8.
+There are0..64 requested points. Booleans and extra fields are rejected.
+The example retains four occurrences and produces pole orders[1,0,1,1].
+The certificate includes canceled factors and rational zeros. `constructed`
+does NOT certify contour convergence, residues or a source-record binding.
+Current supplied rules/interfaces/catalogue:88/94/54.
+
+`apoly/theory285_compression_typed.py` is an opt-in reversible typed-plan
+serializer, NOT default search ranking. Its frozen parent-engine experiment
+uses the audited Python runtime below (bytecode contract pins are runtime
+specific). It abstained on all15 eligible subtrees in93 interface templates.
+One ten-request parameter family has serialized cost70→52; that is neither
+independent-family discovery nor savings over existing shared-DAG execution.
+Source cards without native AST bindings cannot receive a fabricated typed
+compression score. See theory285-compression.md and its frozen feedback.
+
+`apoly/theory285_ac.py` is a separate paid cyclic-overlap terminal heuristic.
+The frozen16-source panel improved5→6 successes at338→504 calls, not a
+generic speedup or hard AC solve. `symbolic_letters` counts free-reduction
+input letters, not total symbolic work. Default query/chart ranking, current
+source-role gate, catalogue membership and learned-policy authority remain
+unchanged. New geometry/native algebra schemas are reviewed mathematical
+constructions, not executable atlas-record casts.
+
+Previous extension: Theory284. The supplied `framed-first-response-exact`
 interface accepts `FramedDepthInput` and returns `FramedDepthCertificate`.
 Use `search-examples/t284-frame-{request,inputs,goal}.json` with the absolute
 launcher below. Literal fields: `m` integer0..64, `c` integer1..4,
@@ -8,7 +38,7 @@ launcher below. Literal fields: `m` integer0..64, `c` integer1..4,
 extra/missing fields are rejected. Example m7,c2,phase−1 gives first order4
 and response8. This is the fixed F2 power-coupled family and named frame,
 not reconstruction of an unspecified group action or arbitrary spectral law.
-Current supplied rules/interfaces/catalogue:87/93/54.
+At that cutoff supplied rules/interfaces/catalogue were87/93/54.
 
 `apoly/theory284_search_v2.py` provides the current opt-in manual `source_role`
 gate and reexports the candidate-side positive `Driver`. Both source and

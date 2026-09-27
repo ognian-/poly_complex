@@ -7499,3 +7499,28 @@ and grouped policy evaluation ran; all15 standing gates remain open.
 Continue coefficient-aware noncentral higher extensions, actual period
 kernels and support-efficient observers. See [Theory289](theory289.md) and
 its [successor seed](theory289-successor-seed.md).
+
+### Theory290 — native construction and rational coherence
+
+Works39460–39502 develop the original lines into actual cycle and operation
+constructors. The octic receiver gains its full24-dimensional connection,
+rank4+3 cyclic modules and a full noncanonical logarithmic lattice. Native
+separated-factor surfaces include a primitive square84 class but all vanish
+under the target projector: mixed-factor constructions are now a precise
+frontier. Work2 edges lift to integral admissible higher-Chow graphs; actual
+two-fillers remain a new obstruction problem.
+
+The ordinary native second conormal is presented by W2/W3, with unavoidable
+action corrections and a right-L-linear regular receiver. Rational forms,
+low-arity commutative simplex transfer and integral saturation become
+executable. Full pinned ETP general/finite tables are separately indexed;
+receiver interpretation is not inferred from universal syntax. Spectral
+candidate support shrinks, multiwall Gamma transfer is analytic, and paid
+AC filtering has a retained no-gain result.
+
+Five services bring counts101/107/54, with21 schemas and13 coordinates.
+Fresh blind/corpus roles, independent reconstruction, four Lean kernels
+and grouped policy evaluation ran; all15 broad gates remain open. Continue
+mixed native cycles, full resonant normalization, higher-Chow fillers and
+actual second-layer tensors. See [Theory290](theory290.md) and its
+[successor seed](theory290-successor-seed.md).

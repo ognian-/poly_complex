@@ -1,6 +1,48 @@
 # Search operator manual
 
-Current extension: Theory289. Two new explicitly supplied interfaces:
+Current extension: Theory290. Five new explicitly supplied interfaces:
+
+- `multiwall-gamma-contour-exact`: MultiwallGammaInput → MultiwallGammaCertificate.
+  Fields p,q,walls are integers1..4; shift/log_real/log_imag_pi/truncation
+  are parent bounded rational strings; branch=supplied-log, coefficient=Q.
+  T>=1 and strict decay sector are required. All crossed residues and actual
+  contour bounds are retained; no individual contour value is manufactured.
+- `filtered-order-two-exact`: FilteredOrderTwoInput → FilteredOrderTwoCertificate.
+  Actual finite rational H,J,N tables with explicit first/second cocycles,
+  ideal product and both action corrections. Use the frozen example, or the
+  exact field contract in apoly/theory290_search.py. Dimensions1..4 per layer;
+  the second layer must equal the image of the ideal product. Native-E1 casts
+  reject: these finite Q examples are selected-law receivers only.
+- `second-cocycle-solve-exact`: the same input → SecondCocycleSolveCertificate.
+  Solves the normalized second cocycle only after all mixed shapes pass.
+  A mixed obstruction cannot be repaired by guessing a second cocycle.
+- `etp-pinned-query`: ETPQueryInput → ETPPinnedOutcome. Exact fields premise,
+  conclusion (law IDs1..4694) and model_class=general or finite. The complete
+  pinned tables retain explicit/implicit source statuses, finite unknowns,
+  and direct proof/countermodel declarations. This is source lookup, not a
+  local Lean proof replay or a receiver interpretation.
+- `integral-assembly-exact`: IntegralAssemblyInput → IntegralAssemblyCertificate.
+  Exact matrix/target/coefficient fields, coefficient=Z, integral matrix at
+  most5x5, entries in[-10000,10000]. Reports integral membership, rational
+  lift and minimum target order; algebraic cycle provenance is NOT checked.
+
+Use `search-examples/t290-{multiwall,order2,correction,etp,assembly}-`
+`{request,inputs,goal}.json` with the absolute launcher below. For example,
+substitute t290-etp-request.json, t290-etp-inputs.json, t290-etp-goal.json
+in the native command. Current rules/interfaces/catalogue:101/107/54.
+All new services are opt-in, not a new default ranker. The default backend
+and current atlas/grammar/coordinate manifests are Theory290.
+
+The5 supplied probes and3 feedback events demonstrate new construction
+capabilities on authored examples, not a blind search gain. The full ETP
+table is separately indexed under external/etp/theory290, NOT imported as
+millions of composable atlas edges. Inherited source-role, provisional,
+spectral/chart and learned-policy boundaries remain. Outer constructed
+status means a certificate exists: inspect its inner obstruction or unknown.
+The spectral decoder is conditional on a native input family; its API takes
+the candidate ball and distinguishes acquired from inspected addresses.
+
+Previous extension: Theory289. Two explicitly supplied interfaces:
 
 - `unequal-gamma-contour-exact`: UnequalGammaContourInput → UnequalGammaContourCertificate.
   Exact p,q integers1..4; shift/log_real/log_imag_pi/truncation bounded rational

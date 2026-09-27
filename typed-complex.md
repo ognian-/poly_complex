@@ -12310,3 +12310,25 @@ declarations and seven value-preserving coordinate clarifications are
 append-only. The next structural addition is input-occurrence-aware goals,
 family-valued representability and coherent comparison squares, with all
 fifteen standing benchmark hard gates still open.
+
+## Theory290 — native zero sets, rational chains and interpreted operations
+
+The [Theory290 campaign](theory290.md) adds actual complete-intersection
+cycle constructors and primitive divisor/graph witnesses for Work2 edges,
+not merely numerical cycle labels. Rational polynomial forms connect to
+oriented simplex cochains through Whitney integration and low-arity
+commutative coherence. Producer-lattice saturation is distinct from both
+integration denominators and a chosen solution's denominator.
+
+Keep complex dimension, algebraic codimension, cohomological degree, real
+cycle dimension, simplicial degree, coherence arity, ideal order and RDIC
+trace rank as separate coordinates. The full ETP implication graph is now
+available as a pinned source service, but transporting it requires an actual
+lawful receiver interpretation. No magma implication creates missing
+additive, rational or algebraic-geometric structure.
+
+The full24 period connection, native order-two algebra and actual cycle
+ansatz separator exemplify the same organizing principle: expose the
+complete receiver and its lost information before judging whether a fold
+or observer can support a native reconstruction. The current search manual
+is operational; its five new services do not automatically bind atlas records.

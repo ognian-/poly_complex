@@ -7478,3 +7478,24 @@ All15 broad gates remain open; learned training remains unready. Continue
 extension-sensitive reconstruction with actual receiver maps, not an
 identification of distinct square-zero algebras. See [Theory288](theory288.md)
 and its [successor seed](theory288-successor-seed.md).
+
+### Theory289 — extension-sensitive reconstruction
+
+Works39428–39459 classify the full ordinary noncentral conormal and detect
+the old commutator erased by centralization. A Jacobi defect blocks only the
+specified central order-three lift. The opposite actual global residue now
+excludes the complex nearby plane from F² and computes its flat annihilator
+and restricted quotient lattice, not the full canonical extension.
+
+Full-support spectral augmentation includes short words and unknown scale.
+Unequal Gamma powers gain proved contour bounds. Finite noncentral cocycle
+tables expose middle-object information lost on constituents and supply
+exact algebra-section obstructions. AC online gains fail strict prefix
+charging at64; preparation-aware exploration remains the frontier.
+
+Two literal services yield96/102/54;16 schemas and8 coordinates are added.
+Fresh blind/corpus/orthogonal roles, independent reviews, four Lean kernels
+and grouped policy evaluation ran; all15 standing gates remain open.
+Continue coefficient-aware noncentral higher extensions, actual period
+kernels and support-efficient observers. See [Theory289](theory289.md) and
+its [successor seed](theory289-successor-seed.md).

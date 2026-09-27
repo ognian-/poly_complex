@@ -1,6 +1,36 @@
 # Search operator manual
 
-Current extension: Theory287. Two new explicitly supplied interfaces:
+Current extension: Theory288. Two new explicitly supplied interfaces:
+
+- `shifted-gamma-contour-exact`: ShiftedGammaContourInput → ShiftedGammaContourCertificate.
+  Exact fields: N,r integer1..3; shift, log_real, log_imag_pi, truncation
+  bounded rational strings; branch=`supplied-log`; coefficient=`Q`.
+  Require truncation>=1 and |log_imag_pi|<r. Retains the canceled lattice,
+  genuine crossed pole, residue jet, differential operator and explicit
+  vertical/cap bounds. Not an arbitrary Fox-H or unequal-power receiver.
+- `dual-path-defect-exact`: DualPathDefectInput → DualPathDefectCertificate.
+  Exact literal central-dual-number presentation, rational coefficients,
+  base weighted monomial quiver and per-vertex epsilon loops. Finite normal
+  forms justify this specific zero-cycle family. Keep selected projectives,
+  variance, cutoff, declared degree and regular/augmentation observer.
+  `partial-receiver` is not zero; exact normal forms are separately retained.
+
+Use `search-examples/t288-{contour,path}-{request,inputs,goal}.json` with
+the audited absolute launcher below. Canonical accepted statuses remain
+[constructed,obstructed]; inspect the inner certificate and residual.
+Current rules/interfaces/catalogue:94/100/54. New services are callable,
+not default ranking. No atlas-source casting or automatic promotion.
+
+The opt-in relation workload has11 questions,5 recipes and3 feedback calls:
+all3 repair inadequate action observers. It does not outperform its exact
+normal-form baseline on polynomial equality. The separate paid AC comparison
+has16 fresh plus10 inherited unresolved sources; no extra solutions at
+64/256/512 reserves. The atlas also records a smooth-Hodge obstruction for
+the actual nearby pair, native conormal detection and unknown-frame word
+recovery. These are scoped mathematical results, not global conjecture solves.
+Source-role, provisional, chart and learned-policy boundaries are unchanged.
+
+Previous extension: Theory287. Two explicitly supplied interfaces:
 
 - `paired-gamma-contour-exact`: PairedGammaContourInput → PairedGammaContourCertificate.
   Exact fields: r (integer1..4), log_real, log_imag_pi, truncation (rational

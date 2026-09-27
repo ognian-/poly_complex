@@ -7426,3 +7426,32 @@ All15 broad gates remain open; training remains disabled. Follow actual
 nearby transport, relative moving corrections, higher native ideal powers,
 finite observation budgets and new independent supplied mechanism families.
 See [Theory286](theory286.md) and its append-only policy clarification.
+
+### Theory287 — nearby survival and regular native residuals
+
+Works39361–39395 construct a cycle-compatible compact-support injection of
+the specified central pair into limiting Tate cohomology. Smooth-fibre Hodge
+persistence and algebraic surfaces remain the decisive next inputs. The
+literal pencil boundary has a relative no-go at collision; an explicitly
+moved boundary has a native relative family and total-space cube homotopy.
+
+Actual native tensor coefficient maps prove two-sided regularity of every
+elementary commutator with nontrivial field factors, hence all ideal powers
+nonzero and a polynomial subalgebra. Regularity is in the supplied centralizer,
+not automatically the entire underlying algebra. Higher-order spectral
+responses now retain noise, address and frame budgets. Opposing Gamma pairs
+gain genuine analytic contour transfer with explicit closing bounds.
+
+Multi-object monomial-quiver projectives, corner algebra and two paid feedback
+repairs supply a new literal mechanism receiver. Non-shortening AC acquisition
+adds one solved source at each larger binding budget, at higher total work.
+Two services bring current rules/interfaces/catalogue to92/98/54; sixteen
+schemas and twelve coordinates enrich the atlas without automatic binding.
+
+Fresh blind four-client halo, post-blind readonly corpus, orthogonal reopening,
+independent cross-reviews, four Lean kernels and grouped policy evaluation
+ran. All15 standing gates remain open; learned training remains unready.
+Continue filtered-period tests of the actual nearby pair, strict native
+ideal filtration, frame-invariant spectral observations, unequal Gamma
+factor contour packets, relation-aware native path actions and paid AC escape
+composition. See [Theory287](theory287.md).

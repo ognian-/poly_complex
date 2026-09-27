@@ -1,6 +1,56 @@
 # Search operator manual
 
-Current extension: Theory293. Four new explicitly supplied interfaces:
+Current extension: Theory294. Five new explicitly supplied interfaces:
+
+- `calibrated-cycle-inverse-exact`: CalibratedCycleInverseInput →
+  CalibratedCycleInverseCertificate. Named Fermat-octic-T0-e-Hodge4,
+  coefficient=Q, calibration=Theory293-actual-Betti-residue-comparison.
+  Supply24 rows, each four rational coefficients of a0² times powers
+  1,zeta8,zeta8²,zeta8³. Full reconstruction and rational cycle coefficients
+  are checked; external Betti calibration provenance is NOT verified.
+- `octic-projective-period-exact`: OcticProjectivePeriodInput →
+  OcticProjectivePeriodCertificate. block1|3, order1..15,
+  receiver=octic-marked-local-projective-period, coefficient=Q.
+  Returns a normalized local jet and Fox-H adapter, not absolute periods.
+- `spectral-fold-leakage-exact`: SpectralFoldLeakageInput →
+  SpectralFoldLeakageCertificate. Explicit operator, isometric inclusion,
+  receiver matrices over Q, each at most8x8. The operator and receiver
+  must be selfadjoint. A constructed certificate can have NONZERO leakage;
+  inspect exact_heat_intertwining. It never infers a native filler.
+- `cochain-comparison-five-exact`: CochainComparisonFiveInput →
+  CochainComparisonFiveCertificate. dimension1|2, arity2..5,
+  direction=whitney-to-aw|aw-to-whitney, homogeneous exact cochains.
+  Finite length-five identities, not a strict magma or all-arity map.
+- `gamma-product-heat-exact`: GammaProductHeatInput →
+  GammaProductHeatCertificate. shape_a,shape_b,power_a,power_b are rational
+  STRINGS in[1/8,2] with inherited numerator32/denominator16 bounds;
+  receiver=independent-gamma-product-positive-trace, coefficient=Q.
+  Leading heat collision and log determinant, not a global error bound or
+  a group/subfactor receiver. Q labels parameters, not every output constant.
+
+Use `search-examples/t294-{inverse,period,fold,comparison,heat}-`
+`{request,inputs,goal}.json` with the absolute launcher below.
+Current rules/interfaces/catalogue118/124/54; backend/data Theory294.
+New wrappers reject exponent or expression-shaped rational strings before
+parsing, and retain each receiver's tighter coefficient bounds.
+Five authored probes,ten hostiles,four feedback records establish guarded
+capability, not blind discovery or automatic source-record bindings.
+
+Initialization now collects inherited native declarations once, preserving
+all contracts and pins; package-qualified dependencies are also pinned.
+Registries and verdicts are never cached across instances. Advisory indexing
+remains lazy and unchanged; no new ranking or learned default is claimed.
+Final corrected measurements and probes are in
+theory294-search-performance-final.json and theory294-native-probes-final.json.
+Earlier development receipts are retained but do not pin the final backend.
+
+Direct `theory294_coherence.sphere_service` addresses the named radial
+tetrahedral real-sphere receiver. General enrichment, all-length comparisons
+and algebraic Chow adapters are still research goals. Historical extension
+blocks below retain their THEN-current counts; only this header and the
+current configuration define today's default.
+
+Previous extension: Theory293. Four explicitly supplied interfaces:
 
 - `native-fold-lift-exact`: NativeFoldLiftInput → NativeFoldLiftCertificate.
   Literal directed graph/fibre map, native-tagged edges and quotient word;

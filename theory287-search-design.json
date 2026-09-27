@@ -1,0 +1,46 @@
+{
+  "schema": "Theory287PathWorkloadFreeze-v1",
+  "baseline_commit": "4a719a077e991d952d7a7a534bce4a0eb481b29b",
+  "automatic_promotions": 0,
+  "freeze_stage": "post-source pre-implementation pre-outcomes",
+  "source_tex_sha256": "de1beb8da27ab73388ebb2d2e23037dd6b463320841c321339bfe0cd8d6120db",
+  "quiver": {
+    "vertices": ["E", "Phi"],
+    "arrows": [
+      {"id": "n", "source": "E", "target": "E", "weight": 1},
+      {"id": "c", "source": "E", "target": "Phi", "weight": 0},
+      {"id": "v", "source": "Phi", "target": "E", "weight": 1}
+    ],
+    "relations": []
+  },
+  "jobs": [
+    {"id": "Q1-orthogonal-idempotents", "kind": "polynomial", "degree_bound": 0, "side": "left", "terms": [{"source": "E", "target": "E", "arrows": [], "coefficient": [1,1]}, {"source": "Phi", "target": "Phi", "arrows": [], "coefficient": [-1,1]}]},
+    {"id": "Q2-zero-weight-off-diagonal", "kind": "polynomial", "degree_bound": 0, "side": "left", "terms": [{"source": "E", "target": "Phi", "arrows": ["c"], "coefficient": [1,1]}]},
+    {"id": "Q3-opposite-source-projective", "kind": "polynomial", "degree_bound": 1, "side": "left", "terms": [{"source": "Phi", "target": "E", "arrows": ["v"], "coefficient": [1,1]}]},
+    {"id": "Q4-parallel-path-defect", "kind": "polynomial", "degree_bound": 2, "side": "left", "terms": [{"source": "Phi", "target": "E", "arrows": ["v","n"], "coefficient": [1,1]}, {"source": "Phi", "target": "E", "arrows": ["v","c","v"], "coefficient": [-1,1]}]},
+    {"id": "Q5-noncommuting-corner", "kind": "polynomial", "degree_bound": 2, "side": "left", "terms": [{"source": "E", "target": "E", "arrows": ["n","c","v"], "coefficient": [1,1]}, {"source": "E", "target": "E", "arrows": ["c","v","n"], "coefficient": [-1,1]}]},
+    {"id": "Q6-monomial-ideal-zero", "kind": "polynomial", "degree_bound": 1, "side": "left", "relations": [{"source": "E", "target": "E", "arrows": ["c","v"]}], "terms": [{"source": "E", "target": "E", "arrows": ["c","v"], "coefficient": [1,1]}]},
+    {"id": "Q7-same-path-free-receiver", "kind": "polynomial", "degree_bound": 1, "side": "left", "terms": [{"source": "E", "target": "E", "arrows": ["c","v"], "coefficient": [1,1]}]},
+    {"id": "Q8-right-law", "kind": "right-law", "degree_bound": 1, "side": "right", "a": {"source": "Phi", "target": "E", "arrows": ["v"]}, "b": {"source": "E", "target": "Phi", "arrows": ["c"]}},
+    {"id": "Q9-noncomposable-literal", "kind": "polynomial", "degree_bound": 1, "side": "left", "terms": [{"source": "E", "target": "E", "arrows": ["c","n"], "coefficient": [1,1]}]},
+    {"id": "Q10-high-loop", "kind": "polynomial", "degree_bound": 3, "side": "left", "terms": [{"source": "E", "target": "E", "arrows": ["n","n","n"], "coefficient": [1,1]}]}
+  ],
+  "arms": [
+    {"id": "cutoff-zero", "recipe": "all projectives, cutoff zero; all other guards retained"},
+    {"id": "single-E-projective", "recipe": "degree-aware cutoff, only projective indexed E; retain coverage debt"},
+    {"id": "wrong-variance", "recipe": "degree-aware all projectives, use same rather than opposite right composition"},
+    {"id": "erase-vertices", "recipe": "collapse vertices and every endpoint to E while keeping arrow IDs and weights; changed receiver, zero-weight-cycle guard, never transport its answer back"},
+    {"id": "guarded-projectives", "recipe": "degree-aware cutoff, all projectives, exact endpoints and monomial ideal, opposite right composition"}
+  ],
+  "budgets": {"checker_calls_per_arm": 10, "feedback_calls": 3, "maximum_vertices": 4, "maximum_arrows": 6, "maximum_relations": 8, "maximum_terms": 32, "maximum_cutoff": 6, "maximum_basis_dimension": 512, "maximum_extension_attempts": 8192, "maximum_composition_products": 262144},
+  "feedback": [
+    {"job": "Q3-opposite-source-projective", "parent_arm": "single-E-projective", "repair": "restore all vertex projectives"},
+    {"job": "Q8-right-law", "parent_arm": "wrong-variance", "repair": "restore opposite composition"},
+    {"job": "Q10-high-loop", "parent_arm": "cutoff-zero", "repair": "increase cutoff to declared bound"}
+  ],
+  "independent_holdout": false,
+  "mathematical_family_count": 1,
+  "family_relation_to_theory286": "new literal multi-object and monomial-quotient receiver; same regular-detection mechanism lineage, not independent training evidence",
+  "first_origin": "parent supplied multi-object frontier; exact source paragraph supplies quiver weights; author supplies monomial family and frozen questions",
+  "non_claims": ["no Hodge analytic or rational Betti construction", "no native benchmark discharge", "no general nonmonomial quotient normal-form algorithm", "no completed identity from fixed truncation", "no independent family holdout gain", "no default ranking improvement"]
+}

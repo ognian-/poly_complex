@@ -1,6 +1,40 @@
 # Search operator manual
 
-Current extension: Theory291. Four new explicitly supplied interfaces:
+Current extension: Theory292. Four new explicitly supplied interfaces:
+
+- `unequal-slope-gamma-exact`: UnequalSlopeGammaInput → UnequalSlopeGammaCertificate.
+  Positive literal slopes/shift in[1/2,2], p,q,walls1..3, supplied logarithm;
+  strict scaled sector and truncation>=max(1,1/right_slope). See the exact
+  example for field names. Returns crossed-pole jets and analytic bounds.
+- `octic-orthogonal-projection-exact`: OcticProjectionInput → OcticProjectionCertificate.
+  carrier=octic-e-full24, coefficient=Q(T), domain=T*(T^2-4)!=0,
+  interpretation=de-Rham-not-Betti;24 bounded literal rational constants.
+  Retains plane and residual. No Betti rationality or algebraic membership cast.
+- `glued-transfer-five-exact`: GluedFifthInput → GluedFifthCertificate.
+  two-triangles, Q, shifted-b;arity1..5;homogeneous degrees0..2,ranks4,5,2.
+  Actual transferred operations and shared-face gluing, not all-arity proof.
+- `cochain-comparison-three-exact`: CochainComparisonInput → CochainComparisonCertificate.
+  dimension1|2,arity2|3,direction=whitney-to-aw or aw-to-whitney.
+  Actual higher Taylor component; not a strict magma map or full bar map.
+
+Use `search-examples/t292-{slopes,projection,fifth,comparison}-`
+`{request,inputs,goal}.json` with the absolute launcher below. For example,
+substitute t292-projection-request.json, t292-projection-inputs.json and
+t292-projection-goal.json into the native command. Current counts109/115/54
+are rules/interfaces/catalogue objects. Current backend/data are Theory292.
+All new services are opt-in; no default ranker or source-port casting changed.
+The four authored probes,eight hostiles,three feedback events demonstrate
+capability, not blind discovery or global ranking improvement.
+
+The direct API `theory292_spectral.recover_noisy(callback,R,budget,c,P,delta)`
+adds certified-noise recovery, exact reference/data guards and charges failed
+callback attempts. It assumes native-family and uniform-error certificates;
+address counts exclude upstream arithmetic. AC DAG costs are event tariffs,
+not primitive RAM counts. Very-general e-Hodge generation, native completion
+and exact Work2 torsion are mathematical schemas, not automated deep proofs.
+Training remains disabled. Other modes and provisional authority are unchanged.
+
+Previous extension: Theory291. Four new explicitly supplied interfaces:
 
 - `relative-shift-gamma-exact`: RelativeShiftGammaInput → RelativeShiftGammaCertificate.
   Exact fields p,q,walls (literal integers1..3), relative_shift (bounded rational

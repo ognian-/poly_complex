@@ -19,11 +19,15 @@ def close():
     search=read('theory285-search-review.json')
     assert all(file_sha(ROOT/p)==h for p,h in search['artifact_pins'].items())
     assert search['successful_original_runtime_reconstruction']['receipt_exact_reconstruction']
+    endpoint=read('theory285-endpoint-review.json')
+    assert endpoint['accepted'] is True
+    assert all(file_sha(ROOT/p)==h for p,h in endpoint['pins'].items())
     install('theory285-final-review.json',json_data({'schema':'Theory285FinalReview-v1',
       'reviewer':'main, integrating independent reviews and live validation',
       'verdict':'accept completed scoped campaign','scope_complete':True,
       'publication_review':pin('theory285-publication-review.json'),
       'search_review':pin('theory285-search-review.json'),
+      'endpoint_repair_review':pin('theory285-endpoint-review.json'),
       'mathematical_reviews':validation['independent_reviews'],
       'validation':pin('theory285-validation.json'),
       'clarifications':pin('theory285-guard-clarifications.md'),

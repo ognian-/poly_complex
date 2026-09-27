@@ -7375,3 +7375,33 @@ Fresh-agent allocation failed, so reused threads and exposure were disclosed;
 no fresh blind or learned-performance claim is made. The15 broad gates
 remain open, Kahler unchanged. Continue explicit native realizations behind
 the newly proved existence laws. See [Theory284](theory284.md).
+
+### Theory285 — explicit realizations and guarded compression
+
+Works39285–39322 construct the selected29-component equivariant completion,
+its rank-three Picard blocks and I_e=0; the projected proper/affine receiver
+is Q(-2)^2. The fixed corrected pencil chain gains an admissible integral
+three-surface Bloch primitive. The original octic comparison and family-level
+admissibility remain separate targets, not consequences of rank agreement.
+
+The actual native algebra contains a supplied-linear nonscalar unit and a
+nonzero product in its underlying residual ideal square. Inserted addressed
+spectral responses recover arbitrary reduced-word couplings, with explicit
+finite-window blindness. The Gamma quotient normalizer retains cancellations,
+zeros and occurrence multiplicity. Paid cyclic-overlap AC descent yields one
+additional fresh-panel certificate at higher total checker cost.
+
+The compression-paper lane implements a reversible typed dictionary and
+preserves its negative result: no paid positive macro on the current native
+interface corpus. A one-family serialization control is not a shared-DAG or
+checker gain. A conditioned all-degree coefficient-detection source lead
+remains unbound to a supplied completed-algebra receiver.
+
+Append-only15 schemas and12 coordinates, one supplied constructor and updated
+manual/configuration retain old evidence. Current native counts88/94/54;
+all atlas records are not executable. Fresh blind four-client halo, read-only
+corpus and orthogonal reading, independent reviews, four Lean kernels and
+grouped policy evaluation ran. All15 broad gates remain open and training
+disabled. Next transport the explicit constructions to the original Hodge
+receiver, coefficient-linear higher ideals, residue jets and truly supplied
+mechanism workloads. See [Theory285](theory285.md) and its guard clarifications.

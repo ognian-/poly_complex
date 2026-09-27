@@ -7343,3 +7343,35 @@ training disabled. Next: actual infinity cohomology, products of canonical
 native lifts, higher framed correlations, broader paid AC recognition and
 multivariate collision geometry with genuinely unseen supplied search tasks.
 See [Theory283](theory283.md); no global benchmark solution is inferred.
+
+### Theory284 — native composition and projected algebraicity
+
+Works39249–39284 close a selected Hodge subproblem: all rational Hodge
+classes in eH4 of the actual equivariant SNC completion are algebraic.
+The full projected boundary is a signed divisor-incidence cokernel, using
+actual equivariant H3 vanishing. This is not full unprojected Hodge; explicit
+Picard data and the original endpoint comparison remain successor work.
+The actual pencil separately gains a primitive counterterm and four-curve
+limit, with generic cubical-face and modulus defects still visible.
+
+The native condensed algebra now has an actual normal-order product on
+L⊗_k T, canonical commutator ideal and quotient H, and a specified underlying
+nonscalar unit. Next study that ideal's products and the quadratic-linear
+centralizer instead of replacing native multiplication with a matched model.
+For the framed free-group operator, the first response measures word-power
+distance and phase, while every fixed prefix misses distant pairs. Actual
+four-gamma Mellin transport has two noncommuting argument monodromies.
+
+Paid AC row acquisition showed no new source successes and higher costs.
+Source-role search retained zero retrieved bindings and a real missing-pin
+bug was repaired in a separate v2 gate. One supplied framed constructor
+raises native counts to87/93/54; all new mathematical schemas stay distinct
+from executable inputs. Append-only10 grammar schemas and9 typed coordinates
+retain coefficient, frame, branch, support and realization guards.
+
+Four-client sentinels, conditioned read-only corpus, orthogonal reopening,
+cross-reviews, four Lean kernels and seven grouped policy families ran.
+Fresh-agent allocation failed, so reused threads and exposure were disclosed;
+no fresh blind or learned-performance claim is made. The15 broad gates
+remain open, Kahler unchanged. Continue explicit native realizations behind
+the newly proved existence laws. See [Theory284](theory284.md).

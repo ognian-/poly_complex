@@ -1,6 +1,33 @@
 # Search operator manual
 
-Current extension: Theory283. The supplied `unit-pole-separation-exact`
+Current extension: Theory284. The supplied `framed-first-response-exact`
+interface accepts `FramedDepthInput` and returns `FramedDepthCertificate`.
+Use `search-examples/t284-frame-{request,inputs,goal}.json` with the absolute
+launcher below. Literal fields: `m` integer0..64, `c` integer1..4,
+`phase` integer+1 or−1, `coefficient` exactly `Z`. Booleans, floats,
+extra/missing fields are rejected. Example m7,c2,phase−1 gives first order4
+and response8. This is the fixed F2 power-coupled family and named frame,
+not reconstruction of an unspecified group action or arbitrary spectral law.
+Current supplied rules/interfaces/catalogue:87/93/54.
+
+`apoly/theory284_search_v2.py` provides the current opt-in manual `source_role`
+gate and reexports the candidate-side positive `Driver`. Both source and
+payload SHA256 strings are mandatory for an attested role. Its v1 experiment
+is frozen for provenance; see `theory284-search-erratum.md` for the missing-pin
+bug and correction. Driver scores never attest a source role, and attestation
+never binds an atlas record to a native port. The frozen two-query experiment
+had zero applicable source pairs. Three supplied pole diagnostics and a manual
+Gamma cancellation construction are separate, not ranking improvement.
+
+`apoly/theory284_ac.py:portfolio` is separately callable paid relator-row
+acquisition, not a default AC solver. Frozen24-source successes stayed5wide/
+4tight with substantially more calls; one shorter path worsened other costs.
+Default query/chart ranking, catalogue membership and learned-policy authority
+are unchanged. New atlas schemas include projected Hodge lifting and actual
+native multiplication, but those are mathematical schemas, not executable
+casts from source cards. Use grammar/coordinate lookups with their guards.
+
+Previous extension: Theory283. The supplied `unit-pole-separation-exact`
 interface accepts `UnitPoleSeparationInput` and returns a diagnostic
 `UnitPoleSeparationCertificate`. Use `search-examples/t283-poles-{request,inputs,goal}.json`.
 Fields are exactly `left`, `right`, `contour`, `branch`, `coefficient`.
@@ -11,7 +38,7 @@ retaining occurrences. The default example has an opposed collision and an
 invalid separator: `constructed` means a diagnostic certificate, not a native
 analytic contour. Convergence, curved contours and parameter singularity order
 are not certified. Booleans, extra fields and bad denominators are rejected.
-Current supplied rules/interfaces/catalogue:86/92/54.
+At that cutoff supplied rules/interfaces/catalogue were86/92/54.
 
 `apoly/theory283_ac.py` exposes a separate paid depth-four/all-helper producer,
 not a default AC solver. The frozen panel gained no successes and increased
@@ -476,11 +503,11 @@ No default promotion or global performance claim follows. Read
 `theory275-search.md`, its review and main adjudication before adapting it.
 New questions require new frozen budgets and receiver-local review.
 
-The current atlas includes Theory283's projective same-cycle Chow quotient,
+At Theory283, the atlas added the projective same-cycle Chow quotient,
 canonical native commutator partial lifts, noncommuting framed spectral
 measure, all-helper paid AC families and two-parameter opposed-pole
-cancellation, together with all preserved earlier inputs. Supplied
-rules/interfaces/catalogue are86/92/54. The
+cancellation, together with all preserved earlier inputs. At that cutoff,
+supplied rules/interfaces/catalogue were86/92/54. The
 inherited87-card/72-alias reading library still has its explicitly
 as-of-Theory272 status; new records are not silently reclassified by it.
 

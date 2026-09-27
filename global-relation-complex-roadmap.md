@@ -7405,3 +7405,24 @@ grouped policy evaluation ran. All15 broad gates remain open and training
 disabled. Next transport the explicit constructions to the original Hodge
 receiver, coefficient-linear higher ideals, residue jets and truly supplied
 mechanism workloads. See [Theory285](theory285.md) and its guard clarifications.
+
+### Theory286 — actual transport and residual interaction
+
+Works39323–39360 identify the actual original-octic endpoint and its rank-two
+central contraction kernel, construct the relative/total-space Bloch family
+while preserving collision face excess, and prove a nonzero square in the
+actual supplied-linear condensed ideal. Two-time spectral response gives
+noise-aware finite-query bounds; Gamma regular jets produce local residues.
+Actual regular modules now supply the formerly missing completed-algebra
+separating receiver, with guarded finite-cutoff feedback.
+
+The larger paid AC panel gains18→29 certificates at higher total cost, not
+completeness or speedup. Two literal services raise current counts to90/96/54;
+default query/chart ranking and source binding remain unchanged. Fifteen
+schemas and eleven typed coordinates retain all receiver and branch guards.
+Fresh blind/conditioned halo, readonly corpus and orthogonal reopening,
+independent reviews, four Lean kernels and grouped policy evaluation ran.
+All15 broad gates remain open; training remains disabled. Follow actual
+nearby transport, relative moving corrections, higher native ideal powers,
+finite observation budgets and new independent supplied mechanism families.
+See [Theory286](theory286.md) and its append-only policy clarification.

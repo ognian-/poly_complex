@@ -1,0 +1,99 @@
+{
+  "schema": "Theory300NativeIndependentReview-v1",
+  "baseline": "92b9639a989c7bb8b37701ece169ad56fb0c5ca2",
+  "automatic_promotions": 0,
+  "verdict": "accept bounded receiver-local native and integral-chain claims and corrected helper; no remaining mandatory repair at pinned revision",
+  "reviewed_sha256": {
+    "theory300-native.md": "307f2366106270193c39ec848620cbd0ef1896c573984418d7747e1016e82a05",
+    "theory300-native.json": "b3dfea3c0ae2caf05a2c37e68914e74e6619bf260dc209e4f9c386eef15362ca",
+    "apoly/theory300_native.py": "c196b1e4b226b091f6864133f04303754233bd260f243552088dda2610ccb3c3",
+    "tests/test_theory300_native.py": "7bd98d0ae36cbd1c7df179b3a03eb2356da31eda7296a23b5db40bf9469229d7",
+    "theory291-solid.md": "439947eaa5098ba36f75b6854fd5ba808a8d7e935d042ebb5bf30304c3d39a9b",
+    "theory297-native-solid.md": "089f3def70911420464f9a0ba8df74f2ba578eaeb77088f2f14fb862c29afcb2",
+    "theory298-native-solid.md": "d2ee240d0a6867c39fcb9b0b6b22fbac7e153c23b785f3e673eb7cb10033d560",
+    "theory299-native.md": "ed0a3483ee6973dab69c2f60f8019577c01e88c1f65c2889c784d2ef18d39f14",
+    "theory299-review-native.md": "6fe1bc5a58741fe549faff3f4ef82eeff0636021a3dd5b38950b616b035bfbc2",
+    "theory300-review-native.md": "2358580aceab6b91d2a7578973b551bcd9f4edb1437560a21027bd30494c2761"
+  },
+  "independent_exact_checks": {
+    "independent_one_sided_matrix_identities": 8,
+    "independent_words_checked": 30,
+    "native_word_levels": [
+      {
+        "jacobian": "-1/u",
+        "n": 1
+      },
+      {
+        "jacobian": "-1/u**2",
+        "n": 2
+      },
+      {
+        "jacobian": "u**(-3)",
+        "n": 3
+      },
+      {
+        "jacobian": "u**(-4)",
+        "n": 4
+      }
+    ],
+    "old_equal_shift_blind_spot_reproduced": true,
+    "right_s_parity_reconstructed": true,
+    "staircase_face_counts": [
+      16,
+      65,
+      55,
+      14,
+      1
+    ],
+    "staircase_failures": {
+      "Cprime": [],
+      "D": [
+        [
+          1,
+          [
+            2,
+            0,
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    "whole_ideal_support_levels": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "independent_reproduction_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly:/home/ogi-agent/github/poly_complex /home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python -c '\nimport sympy as s,json\nfrom itertools import permutations,combinations,product\nfrom collections import Counter\npatterns=set()\nfor order in permutations(range(4)):\n v=[(0,0,0,0)];cur=[0]*4\n for i in order:\n  cur[i]=1;v.append(tuple(cur))\n for r in range(1,6):\n  for subset in combinations(range(5),r):\n   blocks={};labels=[]\n   for j in range(4):\n    col=tuple(v[i][j] for i in subset)\n    if all(x==0 for x in col):labels.append(0)\n    elif all(x==1 for x in col):labels.append(1)\n    else:\n     if col not in blocks:blocks[col]=len(blocks)+2\n     labels.append(blocks[col])\n   patterns.add((r-1,tuple(labels)))\ncounts=Counter(d for d,_ in patterns);assert [counts[i] for i in range(5)]==[16,65,55,14,1]\nx,y,t=s.symbols(\"x y t\")\ngraphs={}\nfor name,f in ((\"C\",((t+1)/(t-1))**2),(\"Cprime\",((t+2)/(t-2))**2),(\"D\",(t+2)/(t+1))):\n r=s.cancel(f.subs(t,x/(x-1)));n,d=map(s.expand,s.fraction(r))\n assert s.gcd(n,d)==1\n graphs[name]=s.expand(y*(n-d)-n)\nq=s.symbols(\"q0:4\");failed={}\nfor name in (\"Cprime\",\"D\"):\n fails=[]\n for dim,labels in patterns:\n  coords=[s.Integer(k) if k<2 else q[k-2] for k in labels]\n  f=graphs[\"C\"].subs({x:coords[0],y:coords[1]},simultaneous=True)\n  g=graphs[name].subs({x:coords[2],y:coords[3]},simultaneous=True)\n  if any(p!=0 and not p.free_symbols for p in (f,g)):continue\n  if dim==0 or f==0 or g==0 or s.Poly(s.gcd(f,g),*q[:dim]).total_degree()>0:fails.append((dim,labels))\n failed[name]=sorted(fails)\nassert failed[\"Cprime\"]==[]\nassert failed[\"D\"]==[(1,(2,0,2,1))]\none_sided=0\nfor n in range(1,5):\n size=2*n+1\n ellbase=s.symbols(\"l0:\"+str(n+1));vbase=s.symbols(\"v0:\"+str(n+1));xx=s.symbols(\"x0:\"+str(size))\n ell=[ellbase[(i+1)//2] for i in range(size)]\n vv=[vbase[i//2] for i in range(size)]\n section=lambda a:s.Matrix(size,size,lambda i,j:a[i] if i==j else a[j]-a[j-1] if i<j and j%2==0 else 0)\n D=s.diag(*ell);V=section(vv);X=section(xx)\n for diff in (X*D-section([xx[i]*ell[i] for i in range(size)]),V*X-section([vv[i]*xx[i] for i in range(size)])):\n  assert all(s.expand(z)==0 for z in diff);one_sided+=1\n ambient={(i,j) for i in range(size) for j in range(size) if i==j or (i<j and j%2==0)}\n ideal={(i,j) for i in range(size) for j in range(size) if j%2==0 and j-i>=2}\n compose=lambda A,B:{(i,l) for i,j in A for k,l in B if j==k}\n assert compose(ambient,ideal)<=ideal and compose(ideal,ambient)<=ideal\n power=ideal\n for _ in range(n):power=compose(power,ideal)\n assert not power\nb,u,sv=s.symbols(\"b u sv\",nonzero=True);word_checks=0;rows=[]\nfor n in range(1,5):\n shifts=s.symbols(\"z1:\"+str(n+1),nonzero=True)\n be=[b+sum((-1)**k*shifts[k-1]/u for k in range(1,j+1)) for j in range(n+1)]\n bv=[be[i//2] for i in range(2*n+1)]\n uv=[(-1)**((i+1)//2)*u for i in range(2*n+1)]\n size=2*n+1\n B=s.Matrix(size,size,lambda i,j:bv[i] if i==j else bv[j]-bv[j-1] if i<j and j%2==0 else 0)\n theta=s.diag(*[(1-v)/2 for v in uv]);e=theta*B-B*theta\n assert s.factor(s.Matrix(be[1:]).jacobian(shifts).det())==(-1)**(n*(n+1)//2)/u**n\n for indices in product(range(2),repeat=n):\n  W=s.eye(size)\n  for k in indices:W=W*e*B**k\n  expected=s.prod(shifts)*s.prod(be[j+1]**k for j,k in enumerate(indices))\n  assert s.cancel(W[0,-1]-expected)==0\n  assert all(s.expand(W[i,j])==0 for i in range(size) for j in range(size) if (i,j)!=(0,size-1))\n  word_checks+=1\n sn=sv+sum((-1)**j*u*be[j] for j in range(n))\n expected_sn=sv+u*(b+sum((-1)**j*be[j] for j in range(1,n)))\n assert s.expand(sn-expected_sn)==0\n if n==2:\n  defect=s.factor((e**2*B-B*e**2)[0,-1]);assert s.cancel(defect-shifts[0]*shifts[1]*(shifts[1]-shifts[0])/u)==0\n rows.append({\"n\":n,\"jacobian\":str((-1)**(n*(n+1)//2)/u**n)})\nprint(json.dumps({\"staircase_face_counts\":[counts[i] for i in range(5)],\"staircase_failures\":failed,\"independent_one_sided_matrix_identities\":one_sided,\"whole_ideal_support_levels\":[1,2,3,4],\"independent_words_checked\":word_checks,\"native_word_levels\":rows,\"right_s_parity_reconstructed\":True,\"old_equal_shift_blind_spot_reproduced\":True},sort_keys=True))\n'",
+  "preserved_failure": {
+    "initial_implementation_sha256": "f95a05c102b59a34a10b0ab8c72ca1e6d177d50c4ce7c490c85de05f24687775",
+    "issue": "nonfinite SymPy oo/nan/zoo accepted as shifts, resulting in all-nan e matrix",
+    "mathematical_claim_affected": false,
+    "public_service_exposure": false,
+    "author_repair": "finite and nonzero certified exact expressions only",
+    "independent_retest": "oo,-oo,nan,zoo and unconstrained symbol rejected"
+  },
+  "narrowed_hostile": "equal-shift blindness is asserted for the level-two receiver which kills I^3, not every larger receiver",
+  "authority": {
+    "actual_source_fields_preserved": true,
+    "whole_ideal_power_vanishing_verified_by_support_argument": true,
+    "rational_numerical_shadow_not_a_native_proof": true,
+    "all_degree_H_left_independence": "actual independent automorphisms plus infinite-field grid and triangular affine change",
+    "free_subalgebra": "actual F-free associative subalgebra, least-word-length proof",
+    "restricted_localization": "right K=F(theta)(s,b) closure only; denominator clearing in actual H-bimodule",
+    "cancellation_safe_cubical_obstruction": true,
+    "formal_Lean_verification": false
+  },
+  "nonclaims": [
+    "whole associated-graded spanning",
+    "full right-H closure",
+    "multiplicative closure of separately localized layers",
+    "analytic coefficient continuity",
+    "solid realization",
+    "chain homotopy K-C",
+    "no-go for all moving comparisons",
+    "literal Heisenberg triangulation"
+  ]
+}

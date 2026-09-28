@@ -7693,3 +7693,30 @@ without their required native triggers. Continue explicit graph columns,
 the8-versus16 integral cycle gap, native product comparisons and genuinely
 realized completion/spectral adapters. See [Theory296](theory296.md) and
 [its successor](theory296-successor-seed.md).
+
+### Theory297 — effective cycles and compatible projection incidence
+
+Works39752–39793 construct integral signed8ABCD representatives, closing the
+named Fermat cycle-image gap. A simultaneous resolved correspondence adds
+rank3871 to the rational H22 algebraicity receiver, now rank10171; the
+remaining non-Tate rank4536 is not covered. Explicit512 binary planes span
+the both-zero rank343 receiver on every smooth fibre, with a343 signed-cycle
+rational basis. Graph-to-ABCD columns and plane integral saturation remain.
+
+A direct integral normalization and perturbed-current half-period prove
+literal Work2 T has exact order two, independently of the still-open full
+product square. Native conormal directions are countably left-L independent.
+Higher cochain comparison now has a glued rational polynomial-form receiver.
+
+RDIC has exact coisometric reconstruction with real module trace dimension,
+a Hamilton-compatible4/3 example, gap-controlled normalization and an exact
+compressed-chain leakage law. Projection alone does not transport chains or
+noncentral Kähler moments. Actual finite circulation spectra are reconstructed
+with retained metrics and Schur response; no group/tube binding is inferred.
+
+Three supplied interfaces bring counts125/131/54. Additions are26 guarded
+schemas and14 typed coordinates. Search assisted a genuine manual Kähler
+reopening; no autonomous discovery gain or source binding is claimed.
+Fresh halo/corpus/review, four Lean kernels and grouped trajectory readiness
+ran; all15 standing broad gates remain open. See [Theory297](theory297.md)
+and [its effective-column/projection successor](theory297-successor-seed.md).

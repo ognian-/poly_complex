@@ -1,6 +1,42 @@
 # Search operator manual
 
-Current extension: Theory314. Eight primitives and two composed interfaces:
+Current extension: Theory315. Ten primitives and two composed interfaces:
+
+| Interface | Required literal input | Output scope |
+|---|---|---|
+| supplied-isogeny-cycle | SuppliedIsogenyCycleInput: actual degree1..3 number-field maps, beta, channels and normalization roots | special-fibre native cycle recipe, not generic Hodge inversion |
+| coherent-relative-thom | NativeRelativeChainInput: named ball, endpoints, relative subcomplex, actual chain | all-chain two-face coherent complex; no arbitrary Chow return |
+| varying-linear-Hom | VaryingLinearHomInput: literal sparse f1, theta, gauges, arity<=5 | NativeVaryingLinearHomAnalysis; inspect positive_comparison and obstruction, not just constructed |
+| filtered-path-operation | FilteredPathInput: same coefficient object, W/F, endpoint polynomial, word | actual transferred operation and inclusion with full input provenance |
+| primitive-integral-family | PrimitiveIntegralPortInput: Z, primitive covector, boundary | saturated kernel and exact periodic minimum data |
+| primitive-integral-minimum | verified derived NativePrimitiveIntegralFamily | minimum and all minimizers |
+| octonionic-trace-module | OctonionicTraceInput: C, central-supported-octonionic-module, rational t in(0,1] | actual central module of trace8t; real-t theorem broader than literal service |
+| octonionic-multiplication-residual | verified derived NativeOctonionicTraceModule | product/fold/law-spectrum residuals; no ordinary associativity |
+| Grushin-spectral-mode | GrushinSpectralInput: nonzero integer mode, Hermite index0..32 | actual mean-zero Friedrichs mode, full zero mode explicitly excluded from heat claim |
+| bounded-isogeny-completeness | BoundedIsogenySystemInput: named system, degree3 | bounded affine/infinity multiplicity census |
+| primitive-port-to-minimum | PrimitiveIntegralPortInput | two actual constructors, budget2 |
+| octonionic-trace-to-residual | OctonionicTraceInput | two actual constructors, budget2 |
+
+Exact examples: search-examples/t315-{supplied-isogeny-cycle,
+coherent-relative-thom,varying-linear-Hom,filtered-path-operation,
+Grushin-spectral-mode,bounded-isogeny-completeness,hom-obstruction,
+metric,rdic}-{inputs,request,goal}.json. For metric and rdic CLI execution use
+their cli-goal.json files; the independent goal.json retains the pre-proof
+question label. Use native --request FILE --given FILE --execute --goal FILE
+--reviewer NAME --evidence DESCRIPTION --checker-budget 1 (2 for composed paths).
+The existing launcher below applies unchanged.
+
+Query: query "octonionic multiplication trace fold" --limit 2.
+Grammar: grammar --output-sort NativeOctonionicTraceModule --limit 2.
+Coordinates: coordinates --id coord-t315-law-spectrum --limit 2.
+Backend/data315:201 native rules,212 interfaces,54 catalogue objects;
+45081 grammar records and987 coordinates. New schemas may be proof contracts,
+not executable rules. Source matching supplies no automatic record binding.
+Two full prospective questions predate proof; all executions are post-proof.
+No autonomous discovery, learned gain or global recall improvement is claimed.
+All15 broad benchmark gates remain open. Earlier modes remain callable.
+
+Previous extension: Theory314. Eight primitives and two composed interfaces:
 
 | Interface | Literal input / guard | Output scope |
 |---|---|---|

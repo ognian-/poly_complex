@@ -1,6 +1,27 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory313 constructive receiver transport
+## Current frontier — Theory315 native comparison and tracial multiplication
+
+The atlas now connects actual degree-three elliptic maps and special-fibre
+non-Tate cycles, all-chain coherent relative Work2 arithmetic, varying unary
+Hom laws, same-object filtered transfer, saturated primitive integral ports,
+and an actual Grushin operator. RDIC adds octonionic multiplication on positive
+tracial modules with a trace14t derivation projection and exact law spectrum.
+Ordinary chain degree, finite indexing, trace rank and derivation dimension
+remain distinct but related by explicit maps.
+
+See [Theory315 synthesis](theory315.md) and
+[successor](theory315-successor-seed.md). Search has201 native rules,
+212 interfaces,54 catalogue objects,987 coordinates and45081 grammar records.
+Two pre-proof questions now execute via manually constructed two-stage paths;
+no autonomous theorem discovery or automatic atlas-record binding is claimed.
+Uniform10635/4072 Hodge accounting and all15 broad benchmark gates remain
+unchanged. Fresh blind/corpus/orthogonal and policy lanes ran, with selective
+Lean and independent reviews. Current priorities are higher cap coherence,
+common-field cycle descent, filtered geometric realization and genuinely
+multiplicative tracial folds—not more bare numerical fingerprints.
+
+## Theory313 historical frontier — constructive receiver transport
 
 An actual crosswise correspondence now produces two non-Tate Hodge classes
 on a specified special locus, beyond the old divisor-product receiver.

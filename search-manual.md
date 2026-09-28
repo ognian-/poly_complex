@@ -1,6 +1,49 @@
 # Search operator manual
 
-Current extension: Theory294. Five new explicitly supplied interfaces:
+Current extension: Theory295. Two new explicitly supplied interfaces:
+
+- `integral-fold-image-exact`: IntegralFoldImageInput →
+  IntegralFoldImageCertificate. Fields boundary_matrix,target,coefficient=Z,
+  receiver=finite-integral-chain-image. Matrices at most8x8, exact bounded
+  rational syntax with integral entries; target one column.
+  A constructed certificate may report integral_chain_exists=false.
+  Rational feasibility and permitted directed filling are different questions.
+- `uniform-gamma-collision-exact`: UniformGammaCollisionInput →
+  UniformGammaCollisionCertificate. Exact fields r0,r1,v0,v1,eta,shift and
+  receiver=independent-gamma-product-positive-trace. Positive compact box:
+  r1>=r0>0,0<v0<=v1,0<eta<min(r0/2,1/(4v1)),
+  eta<shift<1/v1-eta. Rational literals only, not expressions or floats.
+  Reports existence of C in the uniform remainder; does not compute C.
+
+Use `search-examples/t295-{lattice,collision-box}-{request,inputs,goal}.json`
+with the absolute launcher below. The old t295-collision files are preserved
+development evidence missing r1; they are NOT current valid examples.
+Current rules/interfaces/catalogue120/126/54; backend/data Theory295.
+No catalogue or source-record binding was added. Review the inner verdict.
+
+Direct `theory295_coherence.service` accepts literal ordered interval/triangle
+cochains with an integer arity_cap1..12. It implements the all-finite-arity
+comparison at a bounded requested tuple. This is callable library code,
+NOT a registered native interface. The direct-sum bar theorem does not
+extend continuously to the naive decreasing word-length completion.
+
+The new rank24 octic pointwise algebraicity theorem is a reviewed mathematical
+schema, not an executable algorithm generating every cycle equation. Typed
+multi-input proof sketches retain the RelativePicardSpread hole when a
+relative family is requested; Q-to-Z and out-of-sector casts are rejected.
+
+One-pass initialization remains default. End-to-end cold source cost still
+includes lazy materialization: the frozen run measured3.5769s initialization,
+64.6272s first source query, then0.3735/0.2067/0.1963s warm queries.
+The first ranker-only0.1031s excludes materialization; do not report it as
+the whole-query cost. No statistical speedup or learned-default claim.
+
+See theory295-search.md, theory295-native-probes-final.json and independent
+theory295-review-search.json. These are authored capability probes,
+not blind discovery yield. automatic_promotions=0.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory294. Five explicitly supplied interfaces:
 
 - `calibrated-cycle-inverse-exact`: CalibratedCycleInverseInput →
   CalibratedCycleInverseCertificate. Named Fermat-octic-T0-e-Hodge4,

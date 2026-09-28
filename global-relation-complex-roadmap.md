@@ -1,5 +1,20 @@
 # Global Relation Complex Roadmap
 
+## Theory295 frontier update
+
+The octic lane now has pointwise rational algebraicity on its entire smooth
+rank24 e-sector, via actual curve-product domination and exceptional
+corrections. This does not solve unrestricted Hodge or produce a relative
+flat family. Ordered cochain comparison is all-finite-arity in dimensions1,2,
+with a proved obstruction to naive word completion. Spectral folds now retain
+integer lattices and hidden modes; Gamma collisions have a compact-uniform
+remainder. See [synthesis](theory295.md), [integration](theory295-main-integration.md)
+and [successor](theory295-successor-seed.md). Current search has120 supplied
+rules/126 interfaces/54 objects, two new literal services, no automatic
+source binding, and an explicitly measured cold materialization cost.
+All standing broad benchmark gates remain open. The next emphasis is
+relative/effective cycle construction and information-preserving completion.
+
 ## A federated, proof-bearing atlas for mathematical discovery, formalization, and computation
 
 Status: **long-range project roadmap through Theory 185, with scoped

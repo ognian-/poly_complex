@@ -7842,3 +7842,28 @@ give140/146/54 rules/interfaces/catalogue objects. Fresh blind/corpus/review,
 four selective Lean kernels and guarded trajectory feedback ran; training
 and all15 general benchmark discharges remain off. See [Theory302](theory302.md)
 and its [compact-cycle/coefficient frontier](theory302-successor-seed.md).
+
+## Theory303 — compact Chow geometry and native coefficient curvature
+
+Fourth authorized campaign: actual graph-average projectors acquire calibrated
+rational cycle coordinates and rank-one Chow realizations. Exact primary-source
+finite-dimensional-motive nilpotence closes their residual at smooth Fermat
+octics, giving the selected middle Hodge-orbit Tate summands. Numerical period
+input, integral saturation and arbitrary projective varieties remain separate.
+Orthogonal compactification produces entire native CI Hilbert components and
+an integral opposite-component Chow relation, with multiplicities retained.
+
+The metric separator holds uniformly on the negative frequency axis; equal
+stiffness admits an exact optimal pole-gap probe. Centralizer averaging in the
+native coefficient algebra creates a second-order curvature whose quotient
+class survives every permitted restricted correction. Inverting a forbidden
+diagonal denominator is formal filling, not native realization. New conormal
+directions or a curved receiver, not more fractions in the obstructed module,
+are the productive next question.
+
+Default303 search exposes143/149/54 supplied rules/interfaces/catalogue objects,
+with14 new schemas and8 guarded coordinates. Fresh blind, source, independent
+review, exact probes and four selective Lean kernels ran. Training remains
+off, all15 broad benchmark gates open. See [Theory303](theory303.md) and the
+[reviewed successor seed](theory303-successor-seed.md). The four-campaign
+authorization closes here; its successor requires a new scope.

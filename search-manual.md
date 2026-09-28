@@ -1,6 +1,49 @@
 # Search operator manual
 
-Current extension: Theory302. Three new explicitly supplied interfaces:
+Current extension: Theory303. Three new explicitly supplied interfaces:
+
+- `factored-octic-cycle-coordinates`: FactoredOcticCoordinateInput →
+  FactoredOcticCoordinateCertificate. Fields character (even length2..16,
+  entries1..7, full unit orbit middle), pairings (one to four literal rationals),
+  membership, coefficient=Q,
+  receiver=standard-fermat-octic-intrinsic-orbit-pairings.
+  membership=null returns the ORBIT PROJECTION conditional on actual intrinsic
+  pairings, not an arbitrary whole class or numerical-period conversion.
+  Optional membership={receiver:native-orbit-cycle-combination,coefficients:[...]}
+  explicitly constructs that orbit class and checks the pairings against its
+  exact Gram matrix. The scoped Chow-projector equality uses the precise
+  finite-dimensional-motive/nilpotence source premise, not a claim that the
+  checker proves the source theorem. The graph-average circuit is compact;
+  expanding its actual cycles can still be exponential.
+- `native-octic-projective-family`: OcticProjectiveFamilyInput →
+  NativeOcticProjectiveFamily. Fields blocks (exactly two surface4/six6),
+  chart=finite|reciprocal, parameter (rational), component=plus|minus,
+  coefficient=Q,receiver=fixed-fermat-octic-two-block-projective-family.
+  Reciprocal parameter0 constructs infinity with actual cofactors. Equations
+  live in Q(i,a) inside C, i²=-1,a⁴=2, fixed roots: rational input does not
+  assert descent to Q. Native flat saturated CI fibers need not be smooth,
+  reduced or irreducible; the Hilbert components themselves are smooth.
+- `native-coefficient-curvature`: NativeCoefficientCurvatureInput →
+  NativeCoefficientCurvatureCertificate. Fields x,y,coefficient=Q,
+  receiver=native-fixed-E-degree-two-prefix-corrections. Each correction has
+  numerator sparse terms and denominators [{prefix,source}]. Source is a
+  nonzero Q[b,s] polynomial; prefix0,1,2 only. Numerator powers are ordered
+  b,s,u,Y1,Y2; only u may have negative powers. Max24 terms,8 denominators,
+  coefficient cap10^6, powers0..4 (u:-4..4). Returns the exact residual -1/u
+  in the native diagonal quotient for these corrections. This is not a
+  general ideal-membership algorithm or exclusion of all K sections.
+
+Use `search-examples/t303-{coordinate,projective,curvature}-`
+`{request,inputs,goal}.json` with the launcher below. Counts143/149/54
+(rules/interfaces/catalogue); backend/data Theory303. Literal inputs only:
+no source-ID casts, Boolean/float rationals or assertion-only membership.
+Independent goal, reviewer, evidence and checker budget remain mandatory.
+Six predecessor source questions and ten post-proof charts do not establish
+new autonomous discovery or learned gains. Current receipts:
+theory303-native-probes.json, theory303-search-reviewed.json,
+theory303-sketch.json, theory303-validation.json. automatic_promotions=0.
+
+Previous extension: Theory302. Three new explicitly supplied interfaces:
 
 - `conditional-triangle-interval-recovery`: TriangleSpectralEnclosureInput →
   ConditionalTriangleEnclosures. Fields epsilon,codes,observations,coefficient=Q,

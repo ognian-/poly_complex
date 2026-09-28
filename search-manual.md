@@ -1,6 +1,47 @@
 # Search operator manual
 
-Current extension: Theory304. Four new explicitly supplied interfaces:
+Current extension: Theory305. Four new explicitly supplied interfaces:
+
+- `noisy-triangle-certified-enclosure`: NoisyTriangleEnclosureInput →
+  NoisyTriangleEnclosureCertificate. Fields epsilon,codes,samples,coefficient=Q,
+  receiver=noisy-addressed-native-triangle-model. One to four positive distinct
+  codes, positive intervention, exactly2m distinct negative-frequency samples
+  {z,response(2x2),entry_error>=0}. Literal integers/fractions,512-bit input cap.
+  Certifies coefficient/pole/residue/geometry boxes for EVERY compatible native
+  model, not existence. Tests remaining matrix samples and constant energy;
+  overlapping poles/insufficient error separation refuse certification.
+- `native-Laurent-C-Ore-jet`: NativeLaurentOreInput →
+  NativeLaurentOreCertificate. Fields precision(1..7),terms,coefficient=Q,
+  receiver=native-completed-Laurent-C-Ore-jet. Same32-term/12-token/96-total
+  limits as the polynomial service, adding Cinv to C,e,s,u,uinv. Only the
+  actual completed C inverse is implemented; all-univariate localization is
+  a written theorem, not a parser for arbitrary rational expressions.
+- `Work2-K7-metric-refinement`: Work2K7MetricRefinementInput →
+  Work2K7MetricRefinementCertificate. Fields filled,weighted,retain_facet
+  (literal booleans),coefficient=Q,receiver=addressed-Work2-K7-chain. Uses the
+  pinned actual K7 incidence. Preserves harmonic metric and retains eliminated
+  pencil/reconstruction; one retained mode is not the complete spectrum.
+- `ordered-Heisenberg-Massey-evaluation`: OrderedHeisenbergMasseyInput →
+  OrderedHeisenbergMasseyCertificate. Fields g,h (four integers),scaling
+  (three integers p,q,r),coefficient=Q,
+  receiver=ordered-integral-Heisenberg-circle-nerve. Absolute integer cap10^6.
+  Evaluates the integral ordered cocycle and the exact coboundary correction
+  under (px,qy,pqz,rt), not an arbitrary Massey triple or strict DGA map.
+
+Use `search-examples/t305-{noisy,laurent,k7,ordered}-`
+`{request,inputs,goal}.json` with the maintained launcher below. Counts151/157/54
+(rules/interfaces/catalogue); backend/data Theory305. Independent goal,
+reviewer, evidence and checker budget remain mandatory. No source-ID casts.
+Six frozen predecessor questions (36 contacts),12 post-proof sketches and four
+supplied constructions do not establish autonomous discovery or ranking gain.
+The finite quadratic quotient is searchable as a reviewed mathematical schema
+and coordinate packet; it is not an executable saturation algorithm.
+Current receipts: theory305-native-probes.json, theory305-search-reviewed.json,
+theory305-sketch.json, theory305-validation.json. automatic_promotions=0.
+Prior blocks describe their THEN-current scope. Frozen prior manual snapshots
+are unchanged; search-current.json alone chooses the live backend/data.
+
+Previous extension: Theory304. Four new explicitly supplied interfaces:
 
 - `quotient-cycle-refinement`: QuotientCycleRefinementInput →
   QuotientCycleRefinementCertificate. Fields dimensions=[lower,middle,upper]

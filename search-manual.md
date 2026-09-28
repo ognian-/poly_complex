@@ -1,6 +1,45 @@
 # Search operator manual
 
-Current extension: Theory300. Three new explicitly supplied interfaces:
+Current extension: Theory301. Three new explicitly supplied interfaces:
+
+- `active-triangle-response-inverse`: ActiveTriangleResponseInput →
+  ActiveTriangleInverseCertificate. Fields epsilon,codes,constant_block,
+  poles=[{pole,residue}], coefficient=Q,
+  receiver=addressed-active-mass-triangle-response. One to eight distinct
+  positive codes, positive probe, complete separated-pole response. Checks
+  normalized rank-one residues, recovered code addresses and constant energy;
+  reconstructs the native metric from response data, not a hidden geometry copy.
+- `finite-active-triangle-probes`: ActiveTriangleFamilyInput →
+  FiniteActiveProbeCertificate. Fields apices=[[p,h],...],codes,coefficient=Q,
+  receiver=addressed-active-mass-triangle-family. Simulates a finite separating
+  family on GIVEN geometry. This is not an unknown-geometry discovery service.
+- `fermat-octic-block-producer`: EvenOcticCharacterInput →
+  EvenOcticBlockProducer. Fields character,coefficient=Q,
+  receiver=standard-fermat-octic-even-dimensional. Even length2..16 and whole
+  rational unit orbit Hodge checked. Returns actual native block-CI recipes,
+  not numerical period coordinates or a general/deformed-fibre Hodge theorem.
+
+Use `search-examples/t301-{inverse,probes,blocks}-`
+`{request,inputs,goal}.json` with the launcher below. Current counts:
+137 rules/143 interfaces/54 catalogue objects; backend/data Theory301.
+Literal rational scalars have reduced numerator/denominator caps10^6.
+No source IDs, parser expressions, booleans or floats are accepted as data.
+An independent goal, reviewer, evidence and checker budget remain mandatory.
+
+Exact active probes remove a passive fold ambiguity by supplying additional
+native observations; they do not prove passive uniqueness, unknown-incidence
+recovery or noisy stability. Prefix-localized tensor and block-join proofs are
+available as guarded mathematical schemas, not arbitrary record-to-port casts.
+Six predecessor-data questions yield36 exact source contacts; ten authored
+multi-input charts preserve missing native inputs and conditional plans.
+No autonomous theorem discovery, automatic binding or learned-ranking gain.
+
+Current receipts: `theory301-native-probes.json`,
+`theory301-search-reviewed.json`, `theory301-sketch.json`,
+`theory301-validation.json`. automatic_promotions=0.
+Historical blocks retain their then-current scope and counts.
+
+Previous extension: Theory300. Three new explicitly supplied interfaces:
 
 - `singular-marked-ruler-exact`: SingularMarkedRulerInput →
   SingularMarkedRulerCertificate. Fields R,rho,a,b,s,coefficient=Q,

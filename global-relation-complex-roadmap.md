@@ -7801,3 +7801,26 @@ reviews and four Lean kernels ran. Source corrections, exact guard repairs,
 grouped trajectories and all15 unchanged broad gates are recorded. No source
 binding or learned improvement is implied. See [Theory300](theory300.md) and
 its [controlled-probe/compositional successor](theory300-successor-seed.md).
+
+## Theory301 — active recovery and all-dimensional native composition
+
+Second of the four authorized campaigns. Actual point/curve/fourfold complete
+intersections and their saturated singular joins now produce every rational
+middle Hodge block in every even-dimensional Fermat octic. This constructive
+known-case compiler retains rational orbit ranks and does not imply general
+Hodge, arbitrary deformations, integral cycles or numerical period coordinates.
+
+Addressed positive mass interventions remove the passive triangle-response
+ambiguity. Exact response-only inversion checks the full constant energy and
+recovers geometry in the known incidence model. A sharp arbitrary-list bound
+is binomial(m,2)+1 probes; noisy stability and adaptive optimality are separate.
+The native restricted coefficient tensor algebra retains all prefix
+denominators and embeds in the actual associated graded. Terminal-only
+localization fails actual middle products; a filtered coefficient section,
+full right-H action and solid realization remain unpaid.
+
+Three supplied interfaces give137/143/54 rules/interfaces/catalogue objects,
+12 schemas and7 guarded coordinates appended. Fresh blind/corpus/independent
+review and four selective Lean kernels ran. Three grouped trajectories do not
+enable training; all15 general benchmark gates remain open. See
+[Theory301](theory301.md) and its [stable/native-extension frontier](theory301-successor-seed.md).

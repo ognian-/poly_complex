@@ -1,6 +1,40 @@
 # Search operator manual
 
-Current extension: Theory308. Two exact literal services with DIFFERENT
+Current extension: Theory309. Three additional exact literal services:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| native-nonlinear-sharp-selection | F2 / actual-octic-native-sharp-class | tail:48 literal integer bits in the native code |
+| integral-K7-core-reduction | Z / addressed-K7-integral-core | degree:1..8, port:20 literal integers in -8..8 |
+| rational-factor-retraction | Q / rational-rectangular-factor-retraction | u,v:opposite composable matrices, dimensions1..16, uv idempotent |
+
+Selection returns a sharp COSET CLASS and an exact full175 integer numerator
+(the vector is half that numerator), with full123 address and minimum4wt.
+The section is equivariant and nonlinear; its particular vector output need
+not be equivariant. Arbitrary48-bit words outside the code are rejected.
+Current selection uses theory309_selection_v2.py: the reviewed packet and
+source/producer hashes are checked on every call, without a receiver cache.
+The core reduction retains integral reconstruction and torsion; cancelling
+unit chain pairs is not discarding their metric or spectral response.
+Retraction returns q=v(uv)u and maps a=(uv)u,b=v(uv). It is finite rational
+linear algebra, not an automatically supplied Chow correspondence.
+
+Examples: search-examples/t309-{selection,reduction,retraction}-{inputs,request,goal}.json.
+Use the launcher below with native --request ... --given ... --execute
+--goal ... --reviewer NAME --evidence DESCRIPTION --checker-budget 1.
+Literal receiver and coefficient hostiles reject. Rational literals retain
+the512-bit coefficient cap; floats and expression strings are not accepted.
+Live data/backend Theory309:166 rules,172 interfaces,54 catalogue objects.
+Seven new coordinates and ten grammar entries expose the proved receivers.
+Frozen retrieval:16 manually adjudicated predecessor contacts; bindings0.
+The three post-proof executions demonstrate operation, not ranking gain.
+Receipts: theory309-native-probes.json and theory309-validation.json.
+All15 broad benchmark gates remain open; automatic_promotions=0.
+Older blocks describe their THEN-current scope; search-current.json selects
+the actual live backend. For the now-executable native octic section use
+the new service above, not the generic Theory308 carry-group service below.
+
+Previous extension: Theory308. Two exact literal services with DIFFERENT
 coefficient types:
 
 | Interface | Coefficient / receiver | Additional fields |

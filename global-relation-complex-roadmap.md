@@ -1,6 +1,24 @@
 # Global Relation Complex Roadmap
 
-## Theory308 current frontier — native lifts and their irreducible residuals
+## Theory309 current frontier — nonlinear sections and integral spectral memory
+
+The native sharp-section obstruction now has a constructive complement:
+an equivariant nonlinear section exists for every one of the2^44 code tails,
+proved by546 complete fixed-fiber certificates. Additivity still fails.
+Integral chain contraction of the actual K7 spring is constructive, but
+the11+10 spectral split cannot be unimodular because its projector contains
+19/48. Retain metric gluing and dynamic response rather than erase unit pairs.
+The actual Prym boundary Chow corners now retract through graded curves,
+giving native cycles in their even realization without an octic bridge.
+
+See [Theory309](theory309.md) and [successor](theory309-successor-seed.md).
+Current search has166 rules/172 interfaces/54 catalogue objects and three
+new literal constructors; all15 broad benchmark gates remain open. Fresh
+blind/corpus/orthogonal/review lanes ran; trajectory training is gated off.
+The next mathematical target is residual-fiber norms, lattice-aware spectral
+gluing and actual relative cycle transport, not additional observer counts.
+
+## Theory308 historical frontier — native lifts and their irreducible residuals
 
 The307–308 continuation closes the named Prym Fourier-sector/graph-average
 comparison in rational Chow, constructs a native48-dimensional octic carry

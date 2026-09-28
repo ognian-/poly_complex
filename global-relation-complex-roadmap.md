@@ -7867,3 +7867,29 @@ review, exact probes and four selective Lean kernels ran. Training remains
 off, all15 broad benchmark gates open. See [Theory303](theory303.md) and the
 [reviewed successor seed](theory303-successor-seed.md). The four-campaign
 authorization closes here; its successor requires a new scope.
+
+## Theory304 — integral lattice and constructive response, with wave39
+
+New authorization advances303 and ingests eight corrected wave39 mechanisms.
+The actual192-line plus48-CI octic lattice reaches rank176 over Z; its integral
+degree kernel has rank175, with discriminants2^420 and2^423. Full NS saturation
+remains a structured2-primary problem. The older square-minus24 divisor is
+primitive, and actual graph projectors operate on the universal cycle family.
+
+Exact2m negative samples now produce native metric geometry in the addressed
+rational model. Unequal-stiffness compact design has a rigorous enclosure;
+noisy extraction remains open. The actual polynomial coefficient algebra
+has a faithful curved Ore presentation, strict completion and an obstruction
+invariant under all quadratic coefficient lifts within that receiver.
+Quotient-kernel refinement retains rational homology with full boundary data.
+The native Heisenberg circle model retains full Massey indeterminacy and a
+complex-map guard. A sequence of actual collinear-point blowups separates
+volume convergence from special Fujita's canonical condition.
+
+Default304 exposes147/153/54 supplied rules/interfaces/catalogue objects,
+with19 new schemas and11 typed coordinates. All48 predecessor contacts are
+adjudicated; a source real-form separator constrains an old profinite-only
+route. Eight source contracts, fresh blind halo, independent reviews, four
+Lean kernels and grouped policy feedback ran; no learned gain or new broad
+benchmark discharge. See [Theory304](theory304.md), the operational
+[manual](search-manual.md), and its [successor](theory304-successor-seed.md).

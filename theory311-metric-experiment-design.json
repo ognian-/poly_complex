@@ -1,0 +1,31 @@
+{
+  "schema": "Theory311MetricPortExperimentPredeclaration-v1",
+  "baseline": "c07f455c2de5c5134b34cfaa85930a87b0232fbb",
+  "frozen_before_computation": true,
+  "purpose": "A bounded transfer comparison, not a global search or learning claim.",
+  "training_visible": "Theory310 actual unit K7 receiver and its four-port certificate only.",
+  "test_receivers": [
+    {"id": "native_scaled_metric", "dimension": 21, "energy": "K310 unchanged", "metric": "2 I21", "loads": "E310 unchanged"},
+    {"id": "native_one_mass_changed", "dimension": 21, "energy": "K310 unchanged", "metric": "I21 + e1 e1^t", "loads": "E310 unchanged"},
+    {"id": "coupled_scaled_receiver", "dimension": 22, "energy": "diag(K310,3)+(e1-e21)(e1-e21)^t", "metric": "diag(2 I21,3)", "loads": "diag(E310,1)"}
+  ],
+  "strategies": [
+    {"id": "lexicographic", "ordered_native_coordinate_indices": [0, 1, 2, 3]},
+    {"id": "recurrence_transfer", "ordered_native_coordinate_indices": [1, 2, 7, 12]}
+  ],
+  "per_receiver_per_strategy_budget": {
+    "selected_ports": 4,
+    "exact_joint_hidden_Krylov_rank_queries": 4,
+    "query_schedule": "One full hidden Krylov rank query for each prefix of the predeclared ordering.",
+    "candidate_reordering_after_test_feedback": false,
+    "unqueried_candidates": "No test-time score is computed for unselected candidates."
+  },
+  "outcomes": ["initial observed and hidden dimensions", "hidden dimensions opened at each prefix", "number of queries to full reopening, or bounded failure", "final hidden deficit"],
+  "guards": {
+    "companion_receipts_are_independent_training_examples": false,
+    "whole_lineage_holdout": false,
+    "temporal_test_after_design_freeze": true,
+    "learned_policy_or_global_search_gain_claimed": false,
+    "automatic_promotions": 0
+  }
+}

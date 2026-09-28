@@ -1,6 +1,42 @@
 # Search operator manual
 
-Current extension: Theory309. Three additional exact literal services:
+Current extension: Theory310. Four additional guarded services:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| native-genus3-cycle-recipe | Q / native-smooth-two-parameter-octic-constant-genus3-crossed-sector | beta:four residues; left,right:h1,h2,f+,f- with deck guards |
+| native-residual-minimum-six | Z / actual-octic-nonframe-minimum-six | parity_hex:one of12 registered full175 native parity addresses |
+| native-K7-integer-port-gluing | Z / native-K7-spectral-gluing | ports:1..4 lists of21 literal integers in−8..8 |
+| rank-one-rational-normalization | Q / literal-rank-one-idempotent | matrix:square1..8, pivot:[row,column], exact rational literals |
+
+The first returns a correspondence RECIPE for the proved all-fibre336
+cycle sector, not expanded equations or arbitrary Hodge-class inversion.
+Type-only sectors and incompatible elliptic channels reject. The minimum
+service covers exactly the12 native classes of minimum6, not the full lattice.
+The port service preserves the1536-class integer gluing and full21-state
+metric/operator data while reporting newly visible hidden modes. Matrix
+normalization is finite linear algebra, not a supplied Chow correspondence.
+
+The minimum/port defaults route through theory310_runtime.py, rechecking
+the separate transitive proof-code closure and byte-pinned receiver data on
+every call. The earlier committed core functions retain their narrower
+listed-dependency checks; use these wrappers for standalone current calls.
+
+Examples: search-examples/t310-{genus3,minimum,ports,normalization}-{inputs,request,goal}.json.
+With the documented launcher below, use native --request ... --given ...
+--execute --goal ... --reviewer NAME --evidence DESCRIPTION --checker-budget 1.
+Also tested: coordinates --id coord-t310-nonfermat-growth and
+grammar --output-sort NativeRank336CycleReceiver --limit 2.
+Live backend/data Theory310:170 rules,176 interfaces,54 catalogue objects.
+Eight new coordinates and12 schemas retain full receiver guards. Frozen
+predecessor retrieval had20 adjudicated contacts:2 useful premises,2 recoveries,
+7 partial,9 unrelated; no new bindings or autonomous discovery credit.
+Four positive executions and9 hostiles are in theory310-native-probes.json.
+Full CLI validation: theory310-validation.json. All15 broad benchmark gates
+remain open; automatic_promotions=0. Earlier sections describe then-current
+capabilities; search-current.json selects the actual current backend.
+
+Previous extension: Theory309. Three additional exact literal services:
 
 | Interface | Coefficient / receiver | Additional fields |
 |---|---|---|

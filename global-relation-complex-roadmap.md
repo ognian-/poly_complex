@@ -8011,3 +8011,21 @@ Current307 adds three literal services, eight grammar schemas and five
 coordinates. Four blind clients, read-only source intake, independent review,
 24-contact adjudication and trajectory readiness ran. No training or standing
 benchmark discharge; no historical source bindings. See theory307.md.
+
+## Theory310 — native constant factors and integral projection memory
+
+The all-smooth-fibre non-Fermat octic construction now retains the fixed
+genus-three factors before elliptic truncation:304 additional algebraic
+directions, a rank336 native cycle sector containing old32, and covered
+algebraicity-projector rank10507. The4200 complement is not a Hodge count.
+The next concrete Hodge receiver is the128-dimensional type-only constant
+sector, still missing a correspondence, followed by the varying-factor blocks.
+
+Native residual geometry has a12-class nonframe minimum-six orbit and
+four-bit integer gluing. K7 retains its1536-class gluing quotient and exactly
+four additional integer ports reopen its ten hidden modes. Two even Prym
+corners are normalized Tate retracts under source-authorized curve nilpotence.
+These enrich common projection/residual mechanisms without conflating their
+receivers. Four new scoped services,12 schemas and8 coordinates are current;
+all15 broad benchmark gates remain open. See [Theory310](theory310.md) and
+its [successor](theory310-successor-seed.md).

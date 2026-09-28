@@ -1,6 +1,52 @@
 # Search operator manual
 
-Current extension: Theory303. Three new explicitly supplied interfaces:
+Current extension: Theory304. Four new explicitly supplied interfaces:
+
+- `quotient-cycle-refinement`: QuotientCycleRefinementInput →
+  QuotientCycleRefinementCertificate. Fields dimensions=[lower,middle,upper]
+  (each0..64), down,up,core,lower_core,mode=kernel|support,
+  coefficient=Q,receiver=finite-rational-quotient-refinement. Matrices contain
+  exact integers or integer/fraction strings, never floats or expressions.
+  Coordinate cores are sorted distinct index lists. Checks down*up=0 and the
+  subcomplex condition, then retains quotient cycles and all incoming boundaries.
+  Preserves the NAMED rational homology degree, not integral torsion or metrics.
+- `sampled-triangle-response-inverse`: SampledTriangleResponseInput →
+  SampledTriangleInverseCertificate. Fields epsilon,codes,samples,coefficient=Q,
+  receiver=sampled-addressed-triangle-response. One to eight addressed positive
+  distinct codes; exactly2m samples {z,response} with distinct negative z and
+  symmetric2x2 responses. Integer/fraction literals, at most512bits. Reconstructs
+  poles from samples and checks full native energy. Collisions require another
+  intervention. No noisy extraction or unrestricted black-box authentication.
+- `native-curved-Ore-jet`: NativeCurvedOreInput → NativeCurvedOreCertificate.
+  Fields precision(1..7),terms=[{coefficient,word}],coefficient=Q,
+  receiver=native-polynomial-curved-Ore-jet. Words use C,e,s,u,uinv; at most32
+  terms,12tokens each,96total. Coefficients have numerator/denominator<=10^6;
+  intermediate normal terms<=4096. Retains curvature and word order. No C
+  inverse or coefficient-section assertion; Laurent-u equality is a symbolic
+  shadow, not an oracle for nonvanishing in the actual quadratic field.
+- `Heisenberg-Massey-defining-system`: HeisenbergMasseyInput →
+  HeisenbergMasseyCertificate. Fields circle(bool),triple(three coordinate rows
+  of length3 or4),scaling(null or four nonzero integers of absolute value<=64),
+  coefficient=Q,receiver=native-Heisenberg-defining-system. All top-level fields
+  including nullable scaling are required by this interface. Triple one-forms
+  must be closed and adjacent products exact. Calculates the whole affine
+  Massey set. Optional circle-product scaling must preserve the group law;
+  constructed output can correctly report holomorphic=false or nontrivial=false.
+
+Use `search-examples/t304-{quotient,samples,curved,massey}-`
+`{request,inputs,goal}.json` with the launcher below. Current counts147/153/54
+(rules/interfaces/catalogue); backend/data Theory304. No source-ID casts.
+Independent goal, reviewer, evidence and checker budget remain mandatory.
+Eight predecessor questions (48 contacts),16 post-proof sketches and the
+four supplied services are not autonomous-discovery or ranking-gain evidence.
+The quotient method is callable on actual chains, not automatically applied
+to the atlas or its hypothetical spectral charts. Current receipts:
+theory304-native-probes.json, theory304-search-reviewed.json,
+theory304-sketch.json, theory304-validation.json. automatic_promotions=0.
+Every following extension block describes its THEN-current scope and counts;
+the maintained search-current.json alone selects the current backend/data.
+
+Previous extension: Theory303. Three new explicitly supplied interfaces:
 
 - `factored-octic-cycle-coordinates`: FactoredOcticCoordinateInput →
   FactoredOcticCoordinateCertificate. Fields character (even length2..16,

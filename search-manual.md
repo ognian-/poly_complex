@@ -1,6 +1,42 @@
 # Search operator manual
 
-Current extension: Theory313. Four primitives and one composed interface:
+Current extension: Theory314. Eight primitives and two composed interfaces:
+
+| Interface | Literal input / guard | Output scope |
+|---|---|---|
+| degree-two-nonTate-cycle | DegreeTwoNonTateInput; Q, named degree2 locus, beta, two ±1 branches, both channels, exact map_kind and degrees2/64 | new special-locus native cycle recipe; not arbitrary class inversion |
+| higher-Hom-five-jet | NonminimalHomFiveInput; Q, named-nonminimal-Hom-arity-five, strict-source or transferred-source | complete named classification, positive witness or inherited obstruction |
+| filtered-bracket-memory | FilteredBracketInput; Q, named-Heisenberg-Grushin-filtered-law; case heisenberg or grushin | bracket/kernel-limit certificate, not analytic operator calculus |
+| finite-boundary-completeness | FiniteCompletenessInput; Q, named-finite-polynomial-completeness; case escape or trace | exact named family census, not all-cycle completeness |
+| quotient-differential-realization | QuotientDifferentialInput; Q, A2-mu2-Kahler-weight2; four integer coefficients | descent witness or cotorsion separator; constructed does not mean realizable |
+| coupled-boundary-family | IntegralBoundaryDatum; Z, coupled-three-state-integral-pencil; integer boundary≤256bits | actual complete76-residue family |
+| integral-boundary-minimum | derived NativeCoupledBoundaryFamily only | exact minimum and all minimizers |
+| nonproduct-thom-chain | derived NativeThomCapGraphSquare only | explicit non-product admissible PL ball, no Chow return |
+| boundary-to-integral-minimum | IntegralBoundaryDatum | two actual constructors; checker budget2 |
+| graph-to-nonproduct-ball | existing GeometricRepresentativeSquareInput | graph→cap→ball; checker budget3 |
+
+Exact fields: search-examples/t314-{nontate,higher-hom,filtered,finite,quotient,
+integral-boundary,nonproduct}-{inputs,request,goal}.json. Use the launcher below
+with native --request ... --given ... --execute --goal ... --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1 (2 for integral-boundary;3 for
+nonproduct). For integral-boundary CLI execution use
+search-examples/t314-integral-boundary-cli-goal.json, the matching translated
+goal. The other goal file retains the independent prospective goal used by
+the direct engine; its AST is identical but its label/status list differs.
+
+Query: query "filtered bracket integral boundary" --limit 2.
+Grammar: grammar --output-sort NativeDegreeTwoIsogenyNonTateCycleRecipe --limit 2.
+Coordinates: coordinates --id coord-t314-boundary-energy --limit 2.
+Backend/data314:191 native rules,200 interfaces,54 catalogue objects;
+45061 grammar records and972 coordinates. Ten native results and16 hostile/
+budget controls are frozen. Thirty-two source contacts were adjudicated,
+not automatically wired. Seven origin families, no learning/training gain,
+zero new source-record bindings, all15 broad benchmark gates open.
+The boundary semantic AST was frozen before proof; a required display label
+was repaired afterward before implementation. This is not an autonomous
+discovery claim. Earlier modes remain callable with their documented guards.
+
+Previous extension: Theory313. Four primitives and one composed interface:
 
 | Interface | Required input | Guarded output |
 |---|---|---|

@@ -8139,3 +8139,29 @@ episodes were initially misgrouped as hom; mathematical and execution
 evidence is unchanged. See [Theory313](theory313.md),
 [adjudication](theory313-main-integration.md) and
 [successor](theory313-successor-seed.md).
+
+## Theory314 — relative realizations and retained construction data
+
+Explicit degree-two maps enlarge the special non-Tate cycle loci, with
+native Gram16384I2; uniform10635/4072 is unchanged. Work2 constructs a
+non-product admissible PL4-ball with actual mixed ordinary/face boundary.
+The full arity-five Hom equations retain every lower choice and gauge;
+for the strict native pair, a bar logarithm linearizes the complete moduli
+torsor. Integral boundary response is now an all-integer quadratic
+quasipolynomial with minimal periods76,5,59,22 for four actual ports.
+
+Corrected wave40 methods supply a checked filtered bracket/approach model,
+independent rational path/cone transfer, finite branch-completeness controls
+and a quotient-differential closedness criterion. Source hypotheses and
+printed errors are adjudicated rather than copied; historical contacts are
+not falsely called first ingestions. Two real composed native paths now run:
+boundary→family→minimum and graph→cap→non-product chain.
+
+The publication adds17 guarded grammar schemas and14 typed coordinates;
+all32 source contacts are source-record adjudicated, without inferred port
+bindings. Fresh blind/corpus/orthogonal work, independent reviews, selective
+Lean and seven-origin trajectory evaluation ran. All15 broad obligations
+remain open; no learned improvement is claimed. See [Theory314](theory314.md),
+[main integration](theory314-main-integration.md),
+[source review](theory314-corpus.md) and the
+[successor](theory314-successor-seed.md).

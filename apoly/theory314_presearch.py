@@ -19,23 +19,34 @@ def build():
         'schema':'Theory314SourceProbes-v1','questions':rows,
         'deck_sha256':file_sha(ROOT/'theory314-search-questions.json'),
         'source_only':True,'automatic_promotions':0}))
+    prospective()
+
+def prospective():
     from theory313_interfaces import engine as native_engine
     packet=json.loads((ROOT/'theory314-prospective-question.json').read_text())
     runner=native_engine([])
     missing=[r for r in ('coupled-boundary-family','integral-boundary-minimum') if r not in runner._rules]
     assert len(missing)==2
+    goal={**packet['goal'],'label':'prospective integral boundary to exact minimum'}
     try:
-        runner.plan(packet['goal'],max_steps=2,max_nodes=24,max_candidates=3)
+        runner.plan(goal,max_steps=2,max_nodes=24,max_candidates=3)
     except ValueError as e:
         outcome={'status':'undeclared-required-constructor','error':str(e)}
     else:
         raise AssertionError('unexpected predecessor constructor')
-    install('theory314-prospective-baseline.json',json_data({
-        'schema':'Theory314ProspectiveBaseline-v1','question_sha256':file_sha(ROOT/'theory314-prospective-question.json'),
+    install('theory314-prospective-baseline-v2.json',json_data({
+        'schema':'Theory314ProspectiveBaseline-v2','question_sha256':file_sha(ROOT/'theory314-prospective-question.json'),
+        'normalized_goal':goal,
+        'schema_correction':'add required display label only; frozen AST, operands, target and budgets unchanged; v1 stopped at goal schema validation',
+        'chronology':'label repaired after manual metric mathematics, before interface implementation; no claim of a fully executed v1 baseline plan',
         'missing_rules':missing,'missing_raw_sort':'IntegralBoundaryDatum',
         'predecessor_rule_count':len(runner._rules),'plan_outcome':outcome,
         'interpretation':'named family and consumer absent from pinned engine, not a mathematical obstruction',
         'automatic_promotions':0}))
 
 if __name__=='__main__':
-    build()
+    import sys
+    if sys.argv[1:]==['prospective']:
+        prospective()
+    else:
+        build()

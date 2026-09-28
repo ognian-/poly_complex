@@ -7748,3 +7748,33 @@ Lean kernels ran. Trajectory export has an append-only disjoint action
 correction; dependent families are not independent samples and training stays
 off. All15 broad gates remain open. See [Theory298](theory298.md) and its
 [native non-Tate/compatible-family successor](theory298-successor-seed.md).
+
+## Theory299 — constructive metric families and enlarged native receivers
+
+The marked-ruler source now has a guarded exact local receiver, corrected
+singular-real controls, signed quintic reconstruction, and a repeated-root /
+Jacobian / positive-energy-Hessian bridge. Its isolated collision has quartic
+energy along the infinitesimal zero mode, so no finite flex is inferred.
+Actual triangle metrics glue over unit interfaces. Static Schur folding loses
+horizontal shape; retained fibre data or an addressed frequency response
+recover it in the specified model. A fixed-target free-parameter numerical
+pilot explores conditioning without asserting global optimization.
+
+Two new actual elliptic maps enlarge the non-Tate algebraic receiver8→32,
+total10203 with complementary projector4504. Integral plane/ABCD gluing has
+index4 and two explicit integral half-coset witnesses; their integral algebraic
+cycle representatives remain open. Full gauge-image invariance is classified,
+while original equivariance and smooth gauge strata remain separate issues.
+Native moved products pass all151 face patterns but require boundary correction
+before homotopy comparison. Actual right-K localization, an infinite second
+ideal-layer family and a continuous nonformal Heisenberg receiver advance the
+completion lanes without identifying different coefficient topologies.
+
+Three supplied services bring counts131/137/54;15 schemas and13 guarded
+coordinates are appended. Nine predecessor-data queries yield54 source
+contacts; ten multi-input charts expose missing inputs. Fresh blind halo,
+read-only corpus, independent review and four Lean kernels ran. Three
+conservative post-outcome trajectory groups do not constitute independent
+training evidence. All15 broad benchmark gates remain open; no AC native
+trigger or learned-policy readiness was fabricated. See [Theory299](theory299.md)
+and its [constructive-family successor](theory299-successor-seed.md).

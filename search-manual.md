@@ -1,6 +1,54 @@
 # Search operator manual
 
-Current extension: Theory298. Three new explicitly supplied interfaces:
+Current extension: Theory299. Three new explicitly supplied interfaces:
+
+- `marked-ruler-stop-exact`: MarkedRulerStopInput → MarkedRulerStopCertificate.
+  Fields R,rho,a,b,s,coefficient=Q,receiver=oriented-marked-ruler-stop.
+  Positive radii, nonzero inverse-chart denominator and exact polynomial root
+  are checked. Returns placement, Jacobian/Hessian and collision data.
+  A rejected singular chart need not mean geometric nonexistence; a Hessian
+  zero mode need not mean nonlinear flexibility.
+- `metric-triangle-gluing-exact`: MetricTriangleGluingInput →
+  MetricTriangleGluingCertificate. Fields p,h,q,k,coefficient=Q,
+  receiver=two-euclidean-triangles-unit-interface. Positive heights and
+  common unit edge give actual finite-element stiffness. Returns the Schur
+  response AND lost interpolation/vertical-energy data. Static response
+  alone does not recover the horizontal shape.
+- `full-gauge-image-exact`: FullGaugeImageInput → FullGaugeImageCertificate.
+  Fields blocks,coefficient=Q,receiver=finite-square-coefficient-frame.
+  One to eight bounded rational square matrices; sum c_i^T c_i=I.
+  Reports full-unitary IMAGE invariance separately from equivariance for
+  the original conjugation action. Constructed need not mean either is true.
+
+Use `search-examples/t299-{stop,triangle,gauge}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Counts:
+131 rules/137 interfaces/54 catalogue objects; backend/data Theory299.
+Stop/triangle scalars have reduced numerator/denominator caps10^6. Gauge
+matrices use inherited bounded rational syntax, not that same denominator
+cap. Floats, arbitrary expressions, Boolean inputs and source IDs reject.
+Literal data are required; historical records are not automatically bound.
+
+Latest atlas/grammar/coordinate/chart services use append-only Theory299.
+Nine frozen predecessor-data queries produced54 checked source occurrences,
+not autonomous new constructions. Ten authored multi-input charts keep
+native Theta, boundary correction, half-cycle producer, addressed response
+and original-equivariance requirements visible. No new learned/spectral
+ranking default or whole-atlas composability claim is introduced.
+
+New proof schemas include actual nonTate32 cycle receivers, index-four
+integral lattice gluing, marked-ruler reconstruction, strict right-K conormal
+localization and continuous Heisenberg higher operations. Total10203 and
+complement4504 are projector ranks, NOT counts of rational Hodge classes.
+Exact algebra, scoped geometric proof, numerical conditioning and four
+Lean kernels retain distinct authority. No global constructibility or Hodge
+claim follows from the metric source.
+
+Current receipts: `theory299-native-probes.json`,
+`theory299-search-reviewed.json`, `theory299-sketch.json`,
+`theory299-validation.json`. automatic_promotions=0.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory298. Three new explicitly supplied interfaces:
 
 - `nested-coisometry-exact`: NestedCoisometryInput →
   NestedCoisometryCertificate. Fields d1,d2,w0,w1,w2,v0,v1,v2,

@@ -7824,3 +7824,21 @@ Three supplied interfaces give137/143/54 rules/interfaces/catalogue objects,
 review and four selective Lean kernels ran. Three grouped trajectories do not
 enable training; all15 general benchmark gates remain open. See
 [Theory301](theory301.md) and its [stable/native-extension frontier](theory301-successor-seed.md).
+
+## Theory302 — native moving cycles and strict completed words
+
+Third authorized campaign: quartic cross-block Koszul syzygies integrate to
+global affine Hilbert charts inside fixed Fermat octics. Actual parameter
+lines move Chow-equivalent representatives; no general ambient deformation
+or additional Hodge class is inferred. The native free F-word algebra embeds
+closed and strictly after ordinary I-adic completion, with finite support in
+each degree. K sections, derived/solid comparisons and whole-algebra separation
+remain distinct obligations.
+
+Conditional spectral error boxes now bound metric parameters and addresses;
+native origin and pole extraction are premises. Exact weak-probe degeneration
+separates identifiability from uniform conditioning. Three supplied services
+give140/146/54 rules/interfaces/catalogue objects. Fresh blind/corpus/review,
+four selective Lean kernels and guarded trajectory feedback ran; training
+and all15 general benchmark discharges remain off. See [Theory302](theory302.md)
+and its [compact-cycle/coefficient frontier](theory302-successor-seed.md).

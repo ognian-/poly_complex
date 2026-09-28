@@ -1,6 +1,37 @@
 # Search operator manual
 
-Current extension: Theory301. Three new explicitly supplied interfaces:
+Current extension: Theory302. Three new explicitly supplied interfaces:
+
+- `conditional-triangle-interval-recovery`: TriangleSpectralEnclosureInput →
+  ConditionalTriangleEnclosures. Fields epsilon,codes,observations,coefficient=Q,
+  receiver=conditional-native-triangle-spectral-enclosures. Each observation
+  has lambda,lambda_error,residue(2x2),residue_entry_error. Disjoint positive
+  pole boxes and positive total residue required. Returned coordinate bounds
+  are CONDITIONAL on one native response in the boxes; they certify neither
+  native existence nor extraction from noisy frequency data.
+- `native-octic-skew-join`: OcticSkewJoinInput → NativeOcticSkewJoin.
+  Fields blocks (one to four point2/surface4/six6),upper_entries,
+  coefficient=Q,receiver=fixed-fermat-octic-skew-join-family. Rational skew
+  parameters construct actual fixed-Fermat CI equations. Output retains
+  Q(i,a,eta), i²=-1,a⁴=2,eta⁸=-1 with fixed root choices; input Q does not
+  assert the equations are defined over Q. Fibers need not be smooth/integral.
+- `native-completed-word-jet`: CompletedWordJetInput → NativeCompletedWordJet.
+  Fields precision(1..9),expression,coefficient=Q,
+  receiver=native-completed-free-word-jets. Strict finite noncommutative
+  grammar const/generator/add/mul/neg/inverse_one_minus; indices0..16.
+  Inversion requires zero augmentation. Native ordinary I-adic jets, not
+  a filtered K section, analytic limit or solid completion.
+
+Use `search-examples/t302-{interval,join,words}-`
+`{request,inputs,goal}.json` with the launcher below. Counts140/146/54
+(rules/interfaces/catalogue); backend/data Theory302. Services are literal
+bounded instances, never implicit casts from source IDs. Independent goal,
+reviewer, evidence and checker budget are mandatory. Six predecessor queries
+and ten authored charts are not autonomous-discovery or learned-gain evidence.
+Current receipts: theory302-native-probes.json, theory302-search-reviewed.json,
+theory302-sketch.json, theory302-validation.json. automatic_promotions=0.
+
+Previous extension: Theory301. Three new explicitly supplied interfaces:
 
 - `active-triangle-response-inverse`: ActiveTriangleResponseInput →
   ActiveTriangleInverseCertificate. Fields epsilon,codes,constant_block,

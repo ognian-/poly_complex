@@ -1,6 +1,59 @@
 # Search operator manual
 
-Current extension: Theory296. Two new explicitly supplied interfaces:
+Current extension: Theory297. Three new explicitly supplied interfaces:
+
+- `projection-incidence-exact`: ProjectionIncidenceInput →
+  ProjectionIncidenceCertificate. Fields projection,blocks,coefficient=Q,
+  receiver=finite-rational-projection-incidence. Literal bounded rational
+  matrices, symmetric idempotent target projection. Returns the frame
+  operator, exact residual and, when the target range is full, a rational
+  dual. A constructed certificate need NOT report a Parseval frame.
+  Does not infer von Neumann dimension or multiplication compatibility.
+- `chain-coisometry-leakage-exact`: ChainCoisometryInput →
+  ChainCoisometryCertificate. Fields d1,d2,w0,w1,w2,coefficient=Q,
+  receiver=finite-rational-chain-coisometry. Checks d1*d2=0 and all three
+  coisometries, then computes the compressed boundary and its square.
+  NONZERO boundary square is a valid negative certificate, not a chain map.
+- `octic-integral-scheme-assembly-exact`: OcticIntegralSchemeInput →
+  OcticIntegralSchemeCertificate. Four integer basis_coefficients of
+  absolute value at most32, coefficient=Z,
+  receiver=Fermat-octic-saturated-8ABCD. Returns explicit signed schemes
+  and inverse-image substitutions in the reviewed marked lattice. The
+  target is the SIGNED Fermat equation
+  `x0^8+x1^8+x3^8+x4^8-x2^8-x5^8=0`, not the all-plus coordinate model.
+  Fixed-scheme admissibility uses the reviewed theorem. No arbitrary Hodge
+  membership, marking authentication or graph-column calibration is implied.
+
+Use `search-examples/t297-{projection,leakage,cycles}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Counts are
+125 rules/131 interfaces/54 catalogue objects; backend/data Theory297.
+Exact input sorts and bounded syntax are mandatory. Historical record
+addresses do not automatically bind to these ports. Inspect inner verdicts.
+
+All current source/grammar/coordinate/chart services use the append-only
+Theory297 data. Lazy direct source indexing and ranking remain unchanged.
+The six frozen predecessor-data source questions produced36 review
+occurrences; the useful Parseval/Stinespring contacts led to a manually
+constructed noncentral Kähler moment obstruction. Five authored multi-input
+charts retain the chain-leakage and moment/inverse-presentation holes.
+This is source-assisted mathematics and capability testing, not a measured
+autonomous discovery rate or a new learned default.
+
+New mathematical schemas include the8ABCD integral cycle image, the
+rank3871 zero-pair algebraicity receiver, an explicit rational343-plane
+basis, and the directly normalized Work2 order-two cycle. The latter no
+longer awaits the full integral product square, which remains a separate
+open theorem. Receiver rank10171 is NOT a number of Hodge classes. RDIC
+reconstruction retains target identification, kernel and chain leakage;
+degreewise projection alone does not preserve homology or moment relations.
+
+Authoritative probes: `theory297-native-probes-reviewed.json`,
+`theory297-search-reviewed.json`, and `theory297-validation.json`.
+Development probe receipts are retained but superseded as described in
+`theory297-service-erratum.md`. No source binding or automatic promotion.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory296. Two new explicitly supplied interfaces:
 
 - `marked-octic-lattice-exact`: MarkedOcticLatticeInput →
   MarkedOcticLatticeCertificate. Fields coordinates (four exact bounded

@@ -7893,3 +7893,30 @@ route. Eight source contracts, fresh blind halo, independent reviews, four
 Lean kernels and grouped policy feedback ran; no learned gain or new broad
 benchmark discharge. See [Theory304](theory304.md), the operational
 [manual](search-manual.md), and its [successor](theory304-successor-seed.md).
+
+## Theory305 — quadratic folds, native inverses and actual family boundaries
+
+The actual primitive octic discriminant now has its full quadratic form.
+Its123-dimensional two-torsion form has singular radical111 and Arf-zero
+quotient12, giving the complete nonzero isotropy count2^122+2^116-1 from4096
+quotient elements. Integral norm data remain in the fibers; saturation is not
+proved. An actual quartic-wall fiber splits into four integral degree16 cycles
+on the sixfold. A separately constructed smooth genus4 double-cover family
+has a source-valid relative Prym receiver and a genuinely new nodal fixed locus.
+
+Noisy native-model samples now produce certified pole and geometry enclosures;
+existence remains separate. Actual Work2 K7 refinement retains metric and
+eliminated pencil data, including a guard against artificial Schur poles.
+Native curved localization admits all separate-univariate completed inverses
+while retaining the scoped section obstruction. Ordered integral Heisenberg
+cochains compare the named Massey triple with full ambiguity and corrected
+orientation. Bounded exceptional complexity controls the canonical moment
+in the explicit blowup receiver.
+
+Current305 exposes151/157/54 rules/interfaces/catalogue objects with17new
+schemas and10typed coordinates. Thirty-six predecessor contacts and12authored
+sketches are reviewed; no autonomous-discovery or learned-gain claim follows.
+Fresh blind halo, source/adapter/surprise readers, independent reviews,63tests,
+fourLean kernels and grouped policy evaluation ran. All15broad gates remain
+open. See [Theory305](theory305.md), [main adjudication](theory305-main-integration.md),
+and the [norm/family/feasibility successor](theory305-successor-seed.md).

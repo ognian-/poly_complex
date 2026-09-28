@@ -1,6 +1,44 @@
 # Search operator manual
 
-Current extension: Theory310. Four additional guarded services:
+Current extension: Theory311. Four further reviewed literal services:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| native-diagonal-Fermat-cycle | Q / native-smooth-octic-diagonal-Fermat-constant-sector | beta:four residues; left,right:named compatible curve channels |
+| native-five-orbit-minimum | Z / actual-octic-five-new-minimum-orbits | parity_hex:one of84 registered full175 parity addresses |
+| changed-metric-dual-ports | Z / changed-native-K7-integral-metric | case:native_scaled_metric, native_one_mass_changed or coupled_scaled_receiver; ports:up to4 integer vectors |
+| named-Prym-boundary-recipe | Q / named-five-nodal-Prym-boundaries | root_index:literal integer0..4 |
+
+The diagonal service covers the128 newly proved constant directions; it
+returns an actual guarded correspondence recipe, not arbitrary class inversion.
+The minimum service is only the five new orbits (36min6,48min8); previous
+minimum-six service retains the old12. The ports have21 entries (22 for
+coupled), each integer in−8..8. Integer dual loads may raise outside the
+integer state lattice: ambient discriminant and native gluing labels differ.
+The boundary recipe includes the fifth-root choice, normalized-to-native
+elliptic scaling, half-pivot and symbolic normalization maps. It is not
+expanded Fourier cycles or an octic comparison. Fresh runtime pins guard
+all four services; literal coefficient/receiver/type mismatches reject.
+
+Current examples: search-examples/t311v2-{diagonal,minimum,ports,boundary}-{inputs,request,goal}.json.
+With the launcher below: native --request ... --given ... --execute --goal ...
+--reviewer NAME --evidence DESCRIPTION --checker-budget 1.
+Also tested: coordinates --id coord-t311-diagonal-growth and
+grammar --output-sort NativeRank128CycleRecipe --limit 2.
+Backend/data311:174 supplied rules,180 interfaces,54 catalogue objects;
+12 added grammar schemas and10 new guarded coordinates. Existing modes and
+historical pilots keep their previous scopes. No new source-record bindings.
+
+The five frozen predecessor questions yielded20 adjudicated contacts, not
+autonomous discoveries. Four positive/nine hostile engine runs are in
+theory311-native-probes-v2.json; full CLI checks in theory311-validation.json.
+The earlier v1 receipt is preserved: v2 adds the previously implicit root
+scaling/normalization to the boundary response. Exact same-lineage port-order
+tests do not establish learned or universal ranking gains. All15 broad
+benchmark gates remain open; automatic_promotions=0. search-current.json
+selects current routing; older sections describe their then-current state.
+
+Previous extension: Theory310. Four additional guarded services:
 
 | Interface | Coefficient / receiver | Additional fields |
 |---|---|---|

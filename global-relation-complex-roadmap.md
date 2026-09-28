@@ -8029,3 +8029,30 @@ These enrich common projection/residual mechanisms without conflating their
 receivers. Four new scoped services,12 schemas and8 coordinates are current;
 all15 broad benchmark gates remain open. See [Theory310](theory310.md) and
 its [successor](theory310-successor-seed.md).
+
+## Theory311 — constant debt paid, variable geometry exposed
+
+Actual diagonal Fermat quotients and the odd-slot deck adapter supply the128
+previously type-only native directions. The all-fibre constant sector is464;
+covered algebraicity-projector rank10635 leaves a4072 projector complement,
+not a Hodge-class count. A separate varying rank4 block has rational Hodge
+rank0 off its isogeny locus and2 on it, with actual special-locus cycles.
+These special gains are not counted uniformly. The next primary target is
+varying elliptic correspondences, native character survival and explicit
+isogeny loci, rather than recertifying the paid constant block.
+
+Five native lattice orbits add84 exact minimum classes. Nonunimodular
+spectral gluing now retains H-perp/H as the ambient discriminant and keeps
+raised dual loads distinct from lattice vectors. Three changed/coupled
+metric pilots expose the consequence for port selection and composition.
+All actual Prym pivots are1/2; its odd factor is explicit and non-CM, ruling
+out a shortcut through the fixed CM octic factors while leaving varying
+comparisons open. Integer degree, real rank and metric norm stay separate.
+
+Current311 adds four guarded services,12 schemas and10 coordinates. Fresh
+blind/post-blind source work, independent review, a same-lineage port pilot,
+31 Python tests (29 pass,2 Sage-only skips), direct Sage metric checks and
+two selective Lean kernels support the bounded results. Training remains
+closed and all15 broad gates open. See [Theory311](theory311.md),
+[adjudication](theory311-main-integration.md) and
+[successor](theory311-successor-seed.md).

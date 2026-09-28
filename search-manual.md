@@ -1,6 +1,37 @@
 # Search operator manual
 
-Current extension: Theory306. Seven new explicit literal interfaces. Each
+Current extension: Theory307. Three exact literal services, each requiring
+coefficient Q and the named receiver:
+
+| Interface | Receiver | Fields |
+|---|---|---|
+| rational-sign-projectors | finite-rational-commuting-involutions | generators (1..4 commuting involutions, size1..16) |
+| one-sided-projector-repair | rational-one-sided-projector-flag | P1,P2,E (common size1..16) |
+| port-complete-gluing | rational-port-complete-gluing | components,coupling,probes |
+
+Component fields are K,G,external,ports. At most4 components,24 total states,
+4 external columns total,4 joint ports per component,8 spectral probes.
+Metrics must be positive definite; energies and coupling symmetric. All
+future coupling ports must be retained before reduction. Stored spectral
+factors alone do not encode incidence of an arbitrary future port.
+Exact rational literals only,512-bit coefficient cap; no floats or expressions.
+Sign-projector output is a finite representation certificate, not a Chow
+realization. Repair checks actual one-sided idempotent equations, not just
+ranks. Port gluing is energy coupling, not native cellular attachment.
+
+Use search-examples/t307-{characters,projectors,metric}-{inputs,request,goal}.json
+with the maintained launcher below. Live backend/data Theory307;
+161 rules,167 interfaces,54 catalogue objects. Integral norm minima and
+rational Prym coefficient descent are proved/source-scoped schemas, not
+generic executable cycle or saturation algorithms. The Sage exact norm
+companion requires actual rational matrix inputs and rejects floating LDL.
+Six frozen questions/24 contacts were manually adjudicated; three supplied
+construction probes and six hostile engine checks show operability, not
+ranking gains, autonomous discovery or historical source bindings.
+Receipts: theory307-native-probes.json, theory307-contact-agent.json,
+theory307-validation.json. automatic_promotions=0.
+
+Previous extension: Theory306. Seven new explicit literal interfaces. Each
 requires `coefficient: Q` and exactly the named receiver/fields; no source-ID
 casts, inferred module, geometric witness or port binding is permitted.
 

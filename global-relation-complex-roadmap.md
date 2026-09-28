@@ -7950,3 +7950,25 @@ learned-gain claim. Fresh halo/corpus/review and selective Lean lanes ran;
 all15 broad gates remain open. See [Theory306](theory306.md),
 [main adjudication](theory306-main-integration.md), and its
 [reviewed successor](theory306-successor-seed.md).
+
+## Theory307 — rational graded projectors and loss-aware composition
+
+The named exponent-two Prym receiver now has an explicit rational singular
+tau/Fourier coefficient adapter and three repaired rational boundary Chow
+projectors. One-sided cumulative projectors cannot safely be subtracted;
+the noncommutative correction is separately proved and selectively formalized.
+Deep Fourier vanishing remains source-scoped. Exact comparison with graph
+averaging is the next native Chow question, not a consequence of equal Betti
+realization.
+
+An exact rank48 frame on the actual175-dimensional octic lattice certifies
+minima4wt(p) for2^44 code-section cosets. A signed144-class minimum-eight family
+has16 native S4 orbits; the rank127 orthogonal residual and63 zero-tail radical
+remain. Metric folds compose when all internal coupling ports are retained;
+the K7 example activates nine formerly invisible modes. Native cellular
+realization of that coupling is still distinct from pencil algebra.
+
+Current307 adds three literal services, eight grammar schemas and five
+coordinates. Four blind clients, read-only source intake, independent review,
+24-contact adjudication and trajectory readiness ran. No training or standing
+benchmark discharge; no historical source bindings. See theory307.md.

@@ -1,0 +1,103 @@
+{
+  "schema": "Theory301IndependentMetricReview-v1",
+  "reviewer_role": "fresh skeptical reviewer after frozen blind and corpus lanes",
+  "date_utc": "2026-09-28",
+  "status": "accepted-after-executable-boundary-correction",
+  "automatic_promotions": 0,
+  "main_adjudication_required": true,
+  "expected_review_conclusions_read": false,
+  "reviewed_final_sha256": {
+    "theory301-metric.md": "1c075ac642ad78542774bf9b9358eb254d914f92bfcea51ea6d7d2bb20e3212d",
+    "apoly/theory301_metric.py": "354b95142d4e1ec0dae70412d53ded017bd68e51fdc77dd5590061714e272fb3",
+    "tests/test_theory301_metric.py": "b2a445c46411eb1d170d97ea42153b85b0f0dcf5274d2d714d046c9fb3e281c4",
+    "theory301-metric.json": "0dad383f0665c6e950cdbacdb4bc64a7c83a4fe2df032463514fa569a5d5edcc"
+  },
+  "supporting_read_sha256": {
+    "apoly/theory300_metric.py": "1cac94c417203d8c38978db6e3ca17335bc804191e0319b9fe90f76d0b0d162a",
+    "apoly/theory301_interfaces.py": "a5c5286bd92728d419bba85c998f2c83aec82d6c7c021c603e8064669ce87db7",
+    "tests/test_theory301_interfaces.py": "b93a3e2f051dd6e06039152604da04bf6dd563071c2ee0ba5f9d24d747a588ac",
+    "apoly/theory301_probe.py": "892d96eb3f0c240351e69f15916674a8de174b0aef2c7564aaeb163baa143faa",
+    "apoly/theory295_native.py": "f5aa7fb7f593af448c64abd58fae91040af3f6ea37ec3233bdb6f949b467ed8e"
+  },
+  "scope": "known unit-base independent-triangle incidence, positive heights and masses, distinct known addressed codes, exact full two-port rational response",
+  "independent_reconstruction": {
+    "barycentric_gradients": [["-1","(p-1)/h"],["1","-p/h"],["0","1/h"]],
+    "stiffness": "(h/2)*G*G^t",
+    "area": "h/2",
+    "hidden_a": "1/(2*h)",
+    "w": ["1-p","p"],
+    "mass": "1+epsilon*c",
+    "schur": "zI-D-sum_i (a_i^2/mass_i)*w_i*w_i^t/(z-a_i/mass_i)",
+    "symbolic_native_energy_check": true,
+    "symbolic_mass_schur_check": true,
+    "inverse_derivation": ["r=1^t*S*1=a^2/mass", "lambda=a/mass", "mass=r/lambda^2", "a=r/lambda", "h=lambda/(2*r)", "w=S*1/r", "code=(mass-1)/epsilon"],
+    "pole_non_cancellation": "positive 1^t*S*1 for each apex and each collision sum",
+    "code_matching": "known distinct codes make normalized mass identify an address",
+    "constant_term_required": true,
+    "leading_polynomial_part_assumed": "zI as explicit input-format convention"
+  },
+  "finite_probe_proof": {
+    "collision_polynomial": "a_i-a_j+epsilon*(a_i*c_j-a_j*c_i)",
+    "nonzero_reason": "if both coefficients vanish then a_i=a_j>0 and c_i=c_j, contradicting distinct codes",
+    "bad_parameters_bound": "binomial(m,2)",
+    "guaranteed_distinct_positive_probe_count": "binomial(m,2)+1",
+    "authority": "independently reconstructed all-size argument"
+  },
+  "sharpness": {
+    "origin": "independent reviewer hostile construction, subsequently included by main",
+    "codes": "distinct positive primes c_i",
+    "a_i": "c_i/(c_i+1)",
+    "h_i": "(c_i+1)/(2*c_i)",
+    "collision_factorization": "(c_i-c_j)*(1-epsilon*c_i*c_j)/((c_i+1)*(c_j+1))",
+    "collision_parameters": "1/(c_i*c_j), one distinct positive parameter per pair",
+    "ordered_list": "all pair collision parameters followed by1",
+    "used_exactly": "binomial(m,2)+1",
+    "all_size_reason": "unique prime factorization distinguishes pair products; epsilon1 cannot be a pair root",
+    "finite_checks": {"m": [1,2,3,4,5,6], "used": [1,2,4,7,11,16]},
+    "adaptive_minimax_lower_bound_claimed": false,
+    "fixed_strategy_optimality_claimed": false
+  },
+  "issue_history": [
+    {
+      "id": "T301-METRIC-NORMALIZED-RESIDUE-COMPARISON",
+      "severity": "literal native service blocker; not a written-theorem error",
+      "initial_code_sha256": "6955092ae663a9a8ceb1f66ef2ee7d07cb3eef9cad1a13f7a32eb69bae2815c7",
+      "cause": "final expected Matrix compared to original nested-list residue rather than normalized local Matrix",
+      "reproduction": "d=forward([(0,1)],[1],1); inverse(1,[1],d['constant_block'].tolist(),[(q,S.tolist()) for q,S in d['poles']])",
+      "observed_failure": "ValueError: full response reconstruction failed",
+      "main_correction": "retain normalized (pole,Matrix) pairs and compare those",
+      "new_regression": "test_literal_matrix_packet",
+      "reviewer_retest_direct": "pass",
+      "reviewer_retest_native_service": "pass",
+      "status": "resolved"
+    },
+    {
+      "id": "T301-INTERFACE-INPROGRESS-DEPENDENCY",
+      "observed_failure": "initial full interface suite could not find theory301-hodge.md while that lane was still writing it",
+      "classification": "in-progress publication dependency, not mathematical evidence",
+      "metric_verdict_affected": false,
+      "final_search_review": "deferred until final publication readiness"
+    }
+  ],
+  "verification": {
+    "audited_runner": "/home/ogi-agent/.local/bin/glibc-local-run",
+    "audited_python": "/home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python",
+    "metric_test_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly:/home/ogi-agent/github/poly_complex /home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python /home/ogi-agent/github/poly_complex/tests/test_theory301_metric.py -v",
+    "final_metric_tests": 13,
+    "final_metric_tests_passed": 13,
+    "native_literal_service_smoke": "active_inverse_service(fixtures()[0][4]) passes with unique_in_known_model=true and automatic_promotions=0",
+    "independent_exact_single_apex_roundtrips": 135,
+    "single_apex_grid": {"p": ["-2","0","1/3","1","3"], "h": ["1/7","1/2","2"], "code": ["1","3/2","5"], "epsilon": ["1/3","1","4"]},
+    "pole_order_permutation_checked": true,
+    "independent_hostile_rejections": ["negative pole", "duplicate pole", "negative residue", "antisymmetric residue", "full-rank residue", "missing pole", "extra pole"],
+    "existing_hostile_tests_retained": ["wrong constant block", "wrong code assignment", "collision", "nonpositive or repeated codes", "bad probe count"],
+    "all_size_proof_from_tests_claimed": false,
+    "Lean_proof_claimed": false
+  },
+  "remaining_guards": ["known incidence and addressed unit base", "positive heights", "physically available independently addressed hidden mass interventions", "distinct positive known codes", "exact rational response packet with full constant block", "rational arithmetic not noisy pole extraction"],
+  "nonclaims": ["unknown-incidence reconstruction", "uniform numerical conditioning", "noisy inverse stability", "unaddressed hidden-basis recovery", "global geometric inverse problem", "adaptive minimax lower bound", "standing benchmark hard discharge"],
+  "scope_notes": ["finite_probe simulates supplied geometry; response inverse itself takes no hidden geometry", "public native service currently caps codes at8; mathematical theorem all finite m", "whole search publication is not reviewed by this packet"],
+  "reviewer_implementation_edits": false,
+  "files_written": ["theory301-review-metric.md", "theory301-review-metric.json"],
+  "commits_by_reviewer": 0
+}

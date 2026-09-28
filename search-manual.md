@@ -1,6 +1,40 @@
 # Search operator manual
 
-Current extension: Theory311. Four further reviewed literal services:
+Current extension: Theory312. Five constructive services:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| geometric-representative-square | Z / P1-times-P1-graph-square | endpoints:four integers in−100..100, distinct in each pair |
+| cross-rank-interchange-law | finite-set / common-unit-interchange | horizontal,vertical:two tables of size1..8; unit:literal index |
+| strict-coherent-fold-test | Q / named-DGA-contraction | case:ideal-kernel or Heisenberg-times-circle |
+| varying-graph-arithmetic | Q / native-varying-graph-Tate-surface-block | beta:four residues; map:diagonal or anti-diagonal-two-isogeny; left,right:plus or minus |
+| nested-integral-fold | Z / nested-three-state-integral-fold | none; exact named nonsplitZ4 receiver |
+
+These return concrete graph-square recipes, finite law certificates, strict
+or obstructed fold certificates, native family recipes, and an integral
+gluing certificate. Graph outputs explicitly retain the parameter locus,
+root choices and deck/degree64 guards. They do not validate numerical s,t
+that were not supplied, solve arbitrary isogenies or increase the uniform
+Hodge count. Execution `status` and descriptive `recipe_status` are distinct.
+
+Examples: search-examples/t312-{square,interchange,fold,graph,integral,nonformal-fold}-{inputs,request,goal}.json.
+Use the launcher below with native --request ... --given ... --execute
+--goal ... --reviewer NAME --evidence DESCRIPTION --checker-budget 1.
+For source visibility: query "nested integral gluing extension" --limit 2.
+For declarations: grammar --output-sort NativeVaryingGraphRecipe --limit 2.
+For coordinates: coordinates --id coord-t312-nested-glue --limit 2.
+Interfaces and charts remain callable through their documented typed inputs.
+
+Backend/data312:179 supplied rules,185 interfaces,54 catalogue objects;
+11 added grammar schemas and8 coordinates. Six positive/fourteen hostile
+executions are recorded in theory312-native-probes.json. Six prospective
+predecessor questions produced24 adjudicated contacts, not autonomous proofs.
+Current source-record bindings added:0; learning remains disabled. Historical
+pilots and advanced modes retain their scopes. The final campaign validation
+tests documented dispatch routes and the current configuration. All15 broad
+benchmark gates remain open; automatic_promotions=0.
+
+Previous extension: Theory311. Four further reviewed literal services:
 
 | Interface | Coefficient / receiver | Additional fields |
 |---|---|---|

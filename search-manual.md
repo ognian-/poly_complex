@@ -1,6 +1,54 @@
 # Search operator manual
 
-Current extension: Theory297. Three new explicitly supplied interfaces:
+Current extension: Theory298. Three new explicitly supplied interfaces:
+
+- `nested-coisometry-exact`: NestedCoisometryInput →
+  NestedCoisometryCertificate. Fields d1,d2,w0,w1,w2,v0,v1,v2,
+  coefficient=Q, receiver=finite-rational-nested-coisometry.
+  Literal1..8 by1..8 matrices; source chain and coisometries checked.
+  Returns the full two-stage curvature history. Final zero does not prove
+  intermediate zero, acyclic kernel or quasi-isomorphism.
+- `relative-gauge-moment-exact`: RelativeGaugeMomentInput →
+  RelativeGaugeMomentCertificate. Fields a,blocks,coefficient=Q,
+  receiver=finite-rational-relative-gauge. One to eight coefficient matrices,
+  K=sum c_i^T c_i=1. Computes the commutant, dependency projection and
+  full/relative moments. Nonzero full residual is a valid certificate;
+  no full-unitary gauge equivalence or smooth-stratum existence is inferred.
+- `overlap-circulation-response-exact`: OverlapCirculationResponseInput →
+  OverlapCirculationResponseCertificate. Fields weights=[w1,w2],
+  coefficient=Q, receiver=addressed-two-triangle-response. Two positive
+  literal rationals, reduced numerator/denominator at most10^6. Fixed actual
+  triangles012,123; hides edges02,12. Returns matrix response overQ(z),
+  weighted spectrum and joint/sequential elimination. Poles need not be
+  eigenvalues; no arbitrary filler or group/tube binding.
+
+Use `search-examples/t298-{nested,relative,overlap}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Counts:
+128 rules/134 interfaces/54 catalogue objects; backend/data Theory298.
+Matrices use the inherited strict bounded rational syntax; floats, Boolean
+entries, arbitrary expressions and source IDs are not literal inputs.
+Outer constructed status certifies computation, not vanishing of defects.
+
+All current source/grammar/coordinate/chart services use append-only T298
+data. Eight frozen predecessor-data queries yielded48 anchored review
+occurrences: chiefly inherited mechanisms, useful guards and near-matches,
+not autonomous new constructions. Eight authored multi-input charts retain
+acyclic-kernel, dependency-image, commutant, bistochastic and coefficient
+premises. No learned default or source-record binding has been introduced.
+
+New proof schemas expose the saturated integral rank343 plane image,
+rank8 non-Tate correspondence, explicit Work2 power-family homotopies,
+continuous piecewise-smooth receiver and relative-gauge presentation.
+Rank10179 is an algebraicity RECEIVER rank, not the number of Hodge classes.
+Actual numeric marked graph columns and the general Hodge benchmark remain
+open. Every proof schema requires its own stated geometric/analytic inputs.
+
+Current receipts: `theory298-native-probes-reviewed.json`,
+`theory298-search-reviewed.json`, `theory298-sketch.json`,
+`theory298-validation.json`. automatic_promotions=0.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory297. Three new explicitly supplied interfaces:
 
 - `projection-incidence-exact`: ProjectionIncidenceInput →
   ProjectionIncidenceCertificate. Fields projection,blocks,coefficient=Q,

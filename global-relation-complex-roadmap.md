@@ -7720,3 +7720,31 @@ reopening; no autonomous discovery gain or source binding is claimed.
 Fresh halo/corpus/review, four Lean kernels and grouped trajectory readiness
 ran; all15 standing broad gates remain open. See [Theory297](theory297.md)
 and [its effective-column/projection successor](theory297-successor-seed.md).
+
+## Theory298 — saturated cycles and compatible noncentral transport
+
+The full integral both-zero rank343 lattice now has explicit plane-cycle
+generators and discriminant2^1623; old triple differences have index2^438.
+Root monodromy distinguishes fibrewise algebraicity from individual descent.
+An actual non-Tate rank8 elliptic/quartic correspondence raises the rational
+algebraicity receiver to10179, leaving4528. Selected degree3/6 graph cycles
+are nonzero/spanning; numerical marked columns remain unpaid. Projector ranks
+are not rational Hodge dimensions, and cohomological idempotence is not Chow
+idempotence.
+
+RDIC composes projection losses and chain curvature, retains kernel homology,
+and supports noncentral Hamilton-equivariant module incidences. A relative-
+gauge moment presentation is now constructive; full-gauge enlargement remains
+separate. Work2 has explicit power-family parity/fillers, the conormal has a
+presented noncentral H[Y] submodule, and polynomial higher comparison extends
+to a named real piecewise-smooth receiver. Overlapping native fillers exhibit
+isospectrality with different addressed matrix responses.
+
+Three supplied services bring counts128/134/54. Append-only additions are
+22schemas and15coordinates, with826 coordinate records total. Eight source
+queries yielded48 checked contacts, not autonomous discoveries; eight guarded
+charts retain missing hypotheses. Fresh halo/corpus/review and four selective
+Lean kernels ran. Trajectory export has an append-only disjoint action
+correction; dependent families are not independent samples and training stays
+off. All15 broad gates remain open. See [Theory298](theory298.md) and its
+[native non-Tate/compatible-family successor](theory298-successor-seed.md).

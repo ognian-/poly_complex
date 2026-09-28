@@ -1,5 +1,26 @@
 # Global Relation Complex Roadmap
 
+## Theory308 current frontier — native lifts and their irreducible residuals
+
+The307–308 continuation closes the named Prym Fourier-sector/graph-average
+comparison in rational Chow, constructs a native48-dimensional octic carry
+group, and gives an actual integer CW realization of the composed spring.
+Each closes a specific producer gap without solving the broad benchmarks.
+
+New separators are productive:4096 native additive sections exist but none
+is everywhere sharp-norm-bearing; identical metric energy can hide different
+integral torsion. Keep native actions, carry fibers, attaching maps and
+integral sidecars through folds. The successor is nonlinear sharp selection,
+integral metric reduction and actual geometric cycle comparison, not more
+observer identifications. See [Theory308](theory308.md) and its
+[successor seed](theory308-successor-seed.md).
+
+The current launcher is Theory308:163 rules,169 interfaces,54 catalogue
+objects; two new literal services, nine grammar entries and six coordinates.
+All15 broad gates remain open. Recurrent blind/corpus/review/trajectory lanes
+ran; training remains disabled without independent holdouts. Older updates
+below retain their historical scopes rather than being rewritten.
+
 ## Theory295 frontier update
 
 The octic lane now has pointwise rational algebraicity on its entire smooth

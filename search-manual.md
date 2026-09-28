@@ -1,6 +1,42 @@
 # Search operator manual
 
-Current extension: Theory307. Three exact literal services, each requiring
+Current extension: Theory308. Two exact literal services with DIFFERENT
+coefficient types:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| binary-code-carry | F2 / finite-binary-code-carry-group | H,left,right |
+| native-K7-CW-spring | Z / addressed-K7-CW-spring | degree,mode,port |
+
+Carry H is a full-row-rank binary matrix with1..8 rows and1..64 columns.
+Each address is {tail,carry}: literal integer bit lists of the corresponding
+lengths; tails must lie in ker H. The result is an abstract finite group
+certificate and support-syndrome membership, NOT a lattice minimum. The
+native octic frame/norm binding remains an exact Sage companion and proof.
+
+CW degree is a literal integer1..8; mode is incidence or weight; port is
+facet or balanced. It uses the pinned addressed K7 differential, computes
+chain and energy internally, and returns integral homology with the lift
+guard. Same energy can have different
+integral torsion. This is a genuine CW construction backed by a written
+attaching-map argument, not a regular-polyhedral realization or a
+homology-preserving refinement of the original K7 boundary. The balanced
+top attachment is an existence theorem, not an explicit coordinate map.
+
+Use search-examples/t308-{carry,cellular}-{inputs,request,goal}.json with the
+maintained launcher below. Live backend/data Theory308;163 rules,
+169 interfaces,54 catalogue objects. Four hostile coefficient/receiver
+fixtures reject. Six new typed coordinates and mathematical schemas expose
+the native carry, sharp-norm obstruction and actual Chow graph-projector
+result without automatically supplying their hypotheses. Four frozen
+questions/16 source contacts and two post-proof constructor probes establish
+scoped operation, not improved ranking or autonomous discovery. Added
+historical source-to-port bindings:0. Receipts: theory308-native-probes.json,
+theory308-contact-agent.json, theory308-validation.json.
+automatic_promotions=0. Older blocks describe their THEN-current scope;
+search-current.json alone selects the actual live backend.
+
+Previous extension: Theory307. Three exact literal services, each requiring
 coefficient Q and the named receiver:
 
 | Interface | Receiver | Fields |

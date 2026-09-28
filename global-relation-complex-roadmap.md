@@ -7778,3 +7778,26 @@ conservative post-outcome trajectory groups do not constitute independent
 training evidence. All15 broad benchmark gates remain open; no AC native
 trigger or learned-policy readiness was fabricated. See [Theory299](theory299.md)
 and its [constructive-family successor](theory299-successor-seed.md).
+
+## Theory300 — actual Fermat cycle coverage and native metric/word fibres
+
+First of the four authorized successor campaigns. Actual signed-coordinate
+graphs route all5701 opposite-pair rational Hodge dimensions into inherited
+divisor producers;45 native CI routes supply180 more. The specific Fermat
+octic fourfold's rational degree-four Hodge space is exhausted (5882 including
+h²), reconstructing a classical known case inside the atlas. All-fibre and
+general Hodge, integral halves and numerical graph calibration remain open.
+
+Singular marked-ruler fibres now have a complete zero/one/two native-lift
+classification. Full multi-apex response determines pole moments but leaves
+positive-dimensional equal-height metric fibres; a nonisometric pair has
+identical entire response. Native independent shifts give all-degree free
+word layers and right-K localizations. Equal-boundary correction cannot repair
+the specified raw staircase adapter by second-factor movement alone.
+
+Three supplied interfaces bring counts134/140/54;12 guarded schemas and10
+coordinates are appended. Fresh blind halo, read-only corpus, independent
+reviews and four Lean kernels ran. Source corrections, exact guard repairs,
+grouped trajectories and all15 unchanged broad gates are recorded. No source
+binding or learned improvement is implied. See [Theory300](theory300.md) and
+its [controlled-probe/compositional successor](theory300-successor-seed.md).

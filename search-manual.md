@@ -1,6 +1,48 @@
 # Search operator manual
 
-Current extension: Theory299. Three new explicitly supplied interfaces:
+Current extension: Theory300. Three new explicitly supplied interfaces:
+
+- `singular-marked-ruler-exact`: SingularMarkedRulerInput →
+  SingularMarkedRulerCertificate. Fields R,rho,a,b,s,coefficient=Q,
+  receiver=singular-oriented-marked-ruler-stop. Positive radii and q=0
+  checked. Returns zero, one or two actual native lifts. The old regular
+  stop service keeps its q!=0 contract; chart rejection is not nonexistence.
+- `multi-apex-response-exact`: MultiApexResponseInput →
+  MultiApexResponseCertificate. Fields apices=[[p,h],...],coefficient=Q,
+  receiver=unit-base-independent-triangle-family. One to eight apices with
+  positive height. Computes the full addressed rational response, pole
+  multiplicities and moment fibres. Three equal heights need not determine
+  their geometry. More than two incident triangles need not be planar.
+- `fermat-octic-producer-route`: FermatOcticCharacterInput →
+  FermatOcticProducerRoute. Fields character=[a0,...,a5],coefficient=Q,
+  receiver=signed-fermat-octic-fourfold-at-zero. Six integers1..7 with
+  sum0 mod8 and ALL unit conjugates middle type. Returns a signed-coordinate
+  construction recipe, not numerical cycle coordinates or all-fibre cycles.
+
+Use `search-examples/t300-{singular,response,fermat}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Counts:
+134 rules/140 interfaces/54 catalogue objects; current backend/data Theory300.
+Metric scalars are literal reduced rationals with numerator/denominator
+caps10^6. Boolean/Float/expression inputs, extra fields and source IDs reject.
+Planning is not execution; supply independent goal, reviewer, evidence and
+checker budget as in the established recipes below.
+
+Current atlas/grammar/coordinate/chart services use append-only Theory300.
+Six frozen predecessor-data questions yield36 checked source occurrences;
+ten authored guarded charts retain missing native inputs. No source-record
+binding, autonomous theorem discovery or learned ranking improvement is claimed.
+The Fermat Hodge receiver is now exhausted by actual cycle producers, a
+constructive realization of a known classical case. All-fibre/general Hodge,
+integral halves and numerical divisor coordinates remain separate debts.
+New native word-layer and metric-fibre schemas are proved at their stated
+receivers, not executable casts from arbitrary atlas records.
+
+Current receipts: `theory300-native-probes-v2.json`,
+`theory300-search-reviewed.json`, `theory300-sketch.json`,
+`theory300-validation.json`. automatic_promotions=0.
+Historical blocks describe their then-current scope and counts.
+
+Previous extension: Theory299. Three new explicitly supplied interfaces:
 
 - `marked-ruler-stop-exact`: MarkedRulerStopInput → MarkedRulerStopCertificate.
   Fields R,rho,a,b,s,coefficient=Q,receiver=oriented-marked-ruler-stop.

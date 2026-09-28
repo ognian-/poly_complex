@@ -7661,3 +7661,35 @@ training remains off and all15 broad benchmark obligations remain open.
 Pursue actual cycle producers on the curved germs, absolute period/lattice
 adapters and information-preserving native fold packets. See
 [Theory294](theory294.md) and [its successor](theory294-successor-seed.md).
+
+### Theory296 — relative cycle producers and controlled completions
+
+Works39716–39751 continue Theory295's pointwise cycle theorem with relative
+Hilbert spread retaining special fibres, rational trace descent on marked
+curves, and an actual cyclic-six elliptic isogeny realizing the k=1 germ.
+An actual rank6300 Tate-surface projector admits rational algebraic H22
+classes by curve-product reduction; non-Tate and zero-pair sectors remain.
+The marked ABCD integral intersection lattice is8Z4 with Gram2048I4;
+explicit signed integral scheme orbits construct16A,...,16D. The remaining
+integral Chow quotient is killed by2, not proved nonzero.
+
+Native involution gives unique invariant-unit/odd-log factorization in an
+ordinary I-adic completion. All-dimensional ordered cochain comparison
+extends to coefficient-adic series with finite word support per coefficient,
+not unrestricted word products. Integral unit cancellation has exact filler
+lifts and indispensable spectral cross-block residuals. A literal matched
+finite/Gamma trace supplies Mellin bounds without a group/tube identification.
+
+Work2's target half-period is conditional on a precise integral product
+comparison in D(Z); the actual secondary cycle's order remains1or2. Two
+supplied services bring rules/interfaces/catalogue to122/128/54;13 schemas
+and eight guarded coordinates enter the atlas. Direct source construction
+removes duplicate index builds while preserving frozen-query rankings.
+
+Fresh blind halo, read-only corpus, independent mathematical/search review,
+four Lean kernels and grouped trajectory readiness ran. All15 broad benchmark
+cards remain open; learned training and AC reopening are deliberate no-ops
+without their required native triggers. Continue explicit graph columns,
+the8-versus16 integral cycle gap, native product comparisons and genuinely
+realized completion/spectral adapters. See [Theory296](theory296.md) and
+[its successor](theory296-successor-seed.md).

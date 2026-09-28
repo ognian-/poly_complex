@@ -1,6 +1,37 @@
 # Search operator manual
 
-Current extension: Theory312. Five constructive services:
+Current extension: Theory313. Four primitives and one composed interface:
+
+| Interface | Required input | Guarded output |
+|---|---|---|
+| nonTate-crosswise-cycle | NonTateCrosswiseInput: Q, named N2222-special receiver; beta, left/right, left_u/right_u="7/9", map="literal-u7over9-J-to-Ei" | special non-Tate family recipe, no uniform rank increment |
+| thom-cap-graph-square | NativeGraphSquareWitness produced by the existing graph constructor, not raw input | explicit integral NativeThomCapGraphSquare |
+| graph-square-to-Thom-cap | existing GeometricRepresentativeSquareInput | two-rule graph→cap path; checker budget2 |
+| nonminimal-hom-transport | NonminimalHomInput: Q, named-nonminimal-Hom-arity-three; case strict-source or transferred-source | positive arity3 repair or complete obstruction certificate |
+| coupled-integral-spectral | CoupledIntegralSpectralInput: Q, coupled-three-state-integral-pencil; frequency exact rational string | exact response, stage-domain flags and integral-glue guards |
+
+Exact receiver strings and all input fields are in
+search-examples/t313-{nontate,hom,hom-obstruction,spectral,thom}-{inputs,request,goal}.json.
+Use native --request ... --given ... --execute --goal ... --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1 (2 for thom). The cap interface
+expands two real constructors; the consumer checks the entire derived packet.
+An obstructed Hom certificate is a constructed result, not a constructed
+morphism. Non-Tate recipes require the labelled special locus and root
+choices; they do not validate unspecified numerical complex parameters.
+
+For source visibility: query "integral Thom cap nonminimal Hom" --limit 2.
+For declarations: grammar --output-sort NativeNonTateCrosswiseRecipe --limit 2.
+For coordinates: coordinates --id coord-t313-boundary-energy --limit 2.
+Current backend/data313:183 native rules,190 interfaces,54 catalogue objects,
+45044 grammar records and958 coordinates. Five positive paths and13 hostile/
+budget probes are in theory313-native-probes.json. The cap goal was frozen
+before its adapter existed and now executes unchanged; manual mathematics
+supplied that adapter. This is not autonomous theorem discovery or a learned
+holdout gain. Source-record bindings added:0; training off; all15 broad
+benchmark gates remain open; automatic_promotions=0. Earlier modes retain
+their documented scopes. Actual current CLI recipes are campaign-tested.
+
+Previous extension: Theory312. Five constructive services:
 
 | Interface | Coefficient / receiver | Additional fields |
 |---|---|---|

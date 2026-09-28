@@ -1,19 +1,20 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory312 constructive arithmetic and rank interactions
+## Current frontier — Theory313 constructive receiver transport
 
-Actual geometric representatives, principal equivalences and a native
-movement square now complement the Work2 effectivity ladder. Cross-rank
-interchange and ideal-kernel descent produce laws; full lower-component
-ambiguity detects when coherent comparison cannot be made strict. Nested
-integral folds retain nonsplit extension data. See the Theory312 entry at
-the end of this roadmap and [the successor](theory312-successor-seed.md).
+An actual crosswise correspondence now produces two non-Tate Hodge classes
+on a specified special locus, beyond the old divisor-product receiver.
+Work2 supplies an integral Thom-cap realization of its actual graph square.
+Nonminimal Hom transport retains every lower-component ambiguity while
+constructing exact primitives; coupled metric folds retain nonsplit state
+gluing and expose a genuine integer/continuous energy gap. See the Theory313
+entry below and [successor](theory313-successor-seed.md).
 
-Current search uses179 supplied rules,185 interfaces and54 catalogue objects,
-with948 typed coordinates and45033 grammar records. The selected varying
-graph cycles refine the existing covered Hodge sector:10635 covered and4072
-remaining projector dimensions are unchanged. All15 broad benchmark gates
-remain open. Earlier dated frontier entries below are historical states.
+Current search uses183 supplied rules,190 interfaces and54 catalogue objects,
+with958 typed coordinates and45044 grammar records. A prospective frozen
+graph→cap goal now executes as two constructors after manual completion.
+The special-locus gains do not change uniform10635/4072 projector accounting.
+All15 broad benchmark gates remain open. Earlier entries are historical.
 
 ## Theory309 historical frontier — nonlinear sections and integral spectral memory
 
@@ -8104,3 +8105,37 @@ Fresh blind halo, post-blind corpus/orthogonal intake, independent review,
 closed and all15 broad benchmark gates open. See [Theory312](theory312.md),
 [main adjudication](theory312-main-integration.md) and the
 [successor](theory312-successor-seed.md).
+
+## Theory313 — constructive receiver transport
+
+The new crosswise correspondence passes beyond the old divisor-product
+obstruction: two actual cycles span the rational Hodge space in a rank8
+non-Tate receiver at s²=t²=-49/8. Native Gram4096I2 follows from explicit
+degree16 curve maps, resolved degree8 surface domination, both varying
+channels and degree64 native transfer. A separately discovered CM-zero
+graph basis supplies32 Tate-sector cycles at s=t=0. The loci differ, so
+these are not additive gains on one fibre; uniform10635/4072 stays fixed.
+
+Work2 supplies a literal integral Thom-cap realization of the actual graph
+square, with distinct face and topological degrees and explicit admissibility.
+Object-per-dimension gains complete Hom obstruction transport with both
+source and target differentials nonzero, including exact repair and all372
+binary lower-component directions. A coupled integral spectral receiver
+retains nonsplit Z4 gluing and proves integer boundary minimum25 versus
+continuous50/19. These are native operations and comparison maps, not merely
+new labels or numerical analogies.
+
+A pre-implementation frozen graph→cap goal now executes as two checked
+constructors. Four primitives and one macro interface are published, along
+with11 schemas and10 guarded coordinates. All24 source contacts were
+adjudicated without inferred bindings. Fresh blind and post-blind source/
+orthogonal lanes, four independent reviews and origin-grouped policy work
+ran. All15 hard benchmark obligations remain open, and training remains off.
+
+Current trajectory/halo authority is explicitly resolved by
+[metadata correction](theory313-policy-correction.json) to the v2 receipts;
+the v1 atlas scoped receipts are retained historical provenance. Two thom
+episodes were initially misgrouped as hom; mathematical and execution
+evidence is unchanged. See [Theory313](theory313.md),
+[adjudication](theory313-main-integration.md) and
+[successor](theory313-successor-seed.md).

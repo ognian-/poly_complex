@@ -1,6 +1,21 @@
 # Global Relation Complex Roadmap
 
-## Theory309 current frontier — nonlinear sections and integral spectral memory
+## Current frontier — Theory312 constructive arithmetic and rank interactions
+
+Actual geometric representatives, principal equivalences and a native
+movement square now complement the Work2 effectivity ladder. Cross-rank
+interchange and ideal-kernel descent produce laws; full lower-component
+ambiguity detects when coherent comparison cannot be made strict. Nested
+integral folds retain nonsplit extension data. See the Theory312 entry at
+the end of this roadmap and [the successor](theory312-successor-seed.md).
+
+Current search uses179 supplied rules,185 interfaces and54 catalogue objects,
+with948 typed coordinates and45033 grammar records. The selected varying
+graph cycles refine the existing covered Hodge sector:10635 covered and4072
+remaining projector dimensions are unchanged. All15 broad benchmark gates
+remain open. Earlier dated frontier entries below are historical states.
+
+## Theory309 historical frontier — nonlinear sections and integral spectral memory
 
 The native sharp-section obstruction now has a constructive complement:
 an equivariant nonlinear section exists for every one of the2^44 code tails,
@@ -8056,3 +8071,36 @@ two selective Lean kernels support the bounded results. Training remains
 closed and all15 broad gates open. See [Theory311](theory311.md),
 [adjudication](theory311-main-integration.md) and
 [successor](theory311-successor-seed.md).
+
+## Theory312 — constructive arithmetic and cross-rank law production
+
+Work2 now has actual elliptic graph divisors, cup duals, principal rational
+equivalences, a literal anti-diagonal degree-two isogeny and an integral
+two-cube comparing orders of moving representatives. Native deck descent
+retains sixteen Tate surface characters. This improves construction inside
+the inherited covered sector; the10635/4072 projector accounting is unchanged.
+A pulled elliptic divisor times a surface divisor cannot reach the selected
+non-Tate component. The successor must change the cycle producer, not count
+more presentations of the same covered classes.
+
+Object-per-dimension now includes actual hypothesis-sensitive law producers:
+typed interchange on Q8→V4, an all-arity ideal-kernel criterion for strict
+transferred multiplication, and a noncontractible Heisenberg×circle
+obstruction after quotienting by all relevant lower-component ambiguity.
+Strict output can coexist with a nonzero higher comparison; folds must retain
+that comparison. These build on the original stronger program rather than
+replacing it with rank bookkeeping.
+
+Integral metric folds compose through an extension, not generally a direct
+sum: two Z/2 stages can have total Z/4, changing the required projector
+denominator. The geometric raw-staircase obstruction also survives movement
+of both factors when their shared nonface boundary is fixed. Read-only source
+intake suggests a Thom-cap face/topological double complex as a distinct
+receiver, not an automatic integral comparison or a return map to Chow.
+
+Five guarded services,11 grammar schemas and8 typed coordinates are published.
+Fresh blind halo, post-blind corpus/orthogonal intake, independent review,
+24-contact adjudication and grouped trajectory export ran; training remains
+closed and all15 broad benchmark gates open. See [Theory312](theory312.md),
+[main adjudication](theory312-main-integration.md) and the
+[successor](theory312-successor-seed.md).

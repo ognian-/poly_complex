@@ -1,6 +1,48 @@
 # Search operator manual
 
-Current extension: Theory295. Two new explicitly supplied interfaces:
+Current extension: Theory296. Two new explicitly supplied interfaces:
+
+- `marked-octic-lattice-exact`: MarkedOcticLatticeInput →
+  MarkedOcticLatticeCertificate. Fields coordinates (four exact bounded
+  rationals), coefficient=Q, receiver=octic-Fermat-Theory293-ABCD-Betti.
+  Tests membership in the saturated8-span. A constructed result may say
+  integral=false. Does not authenticate the supplied geometric marking or
+  construct an integral Chow cycle.
+- `integral-unit-cancellation-exact`: IntegralUnitCancellationInput →
+  IntegralUnitCancellationCertificate. Fields boundary_matrix,coefficient=Z,
+  receiver=finite-free-chain-unit-pivot. Exact integral2..8 by2..8 matrix with
+  first pivot+1 or-1. Returns reduced boundary and integral SDR maps. Not a
+  native directed filler; lossless spectra require the cancelled pair and
+  metric cross blocks.
+
+Use `search-examples/t296-{lattice,cancel}-{request,inputs,goal}.json` with
+the absolute launcher below. Counts122 rules/128 interfaces/54 literal
+catalogue objects. Backend/data Theory296; no new source-record bindings.
+
+Source memory is still lazy. The current direct-build adapter constructs
+metadata and reviewed-role deterministic indexes once each, streams the
+gzip registry, and preserves ranking, source guards, errata and annotations.
+Five frozen old-data query results match exactly apart from timing/additive
+pins. Cold unprofiled query35.115s; warm0.237/0.241/0.254/0.279s in one run.
+The old1103.422s profiler run is instrumentation-heavy, NOT a speedup baseline.
+This removes redundant indexing, not the cost of reading the whole atlas.
+
+Theory296's relative Hilbert/trace schema closes the relative rational
+existence hole with pointwise algebraicity on every fibre and an algebraic
+marked base. It supplies neither effective equations nor integral cycles.
+The rank6300 projector and its Hodge profile have guarded typed coordinates;
+6300 is receiver rank, not a count of Hodge classes. The Work2 half-period
+remains a conditional target awaiting the integral product-comparison square.
+
+Direct `theory296_coherence` generalizes polynomial contraction and normalized
+comparison to arbitrary finite simplex dimension. Its coefficient-adic
+completion keeps finite word support per coefficient; it is not a native
+interface or the naive word-product completion. See theory296-search.md,
+theory296-native-probes-v2.json and theory296-validation.json. Proof sketches,
+source retrieval and literal execution remain separate. automatic_promotions=0.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory295. Two new explicitly supplied interfaces:
 
 - `integral-fold-image-exact`: IntegralFoldImageInput →
   IntegralFoldImageCertificate. Fields boundary_matrix,target,coefficient=Z,

@@ -7920,3 +7920,33 @@ Fresh blind halo, source/adapter/surprise readers, independent reviews,63tests,
 fourLean kernels and grouped policy evaluation ran. All15broad gates remain
 open. See [Theory305](theory305.md), [main adjudication](theory305-main-integration.md),
 and the [norm/family/feasibility successor](theory305-successor-seed.md).
+
+## Theory306 — native deformation, norm-aware folds and spectral memory
+
+The primitive octic lattice now carries an actual integral S4 action, with
+cofactor branches and all111 radical coordinates retained in its norm sidecar.
+The sixfold's eight native components have self/pair intersections-1984/320;
+their primitive block is the A7 dual form scaled by-2304. These are actual
+geometric comparisons, not ambient saturation or a full Hodge spanning claim.
+The explicit Prym family now meets the good-fibration guards at all five
+nodal parameters; complex relative Chow projectors remain source-scoped.
+
+Metric development reaches a genuine variation/constraint/relation complex,
+a nonzero second-order no-lift obstruction,938-gate EML jet compilation,
+permitted rational/square-root singular lifts, and an actual pM_n coefficient
+extension with fractional trace cohomology dimensions. Integer degree is not
+replaced by real rank. Shared noisy witnesses certify existence where they
+pass; bounded failure does not certify infeasibility. K7 minimal observations
+and staged20->3->2 refinements retain both hidden modes and dynamic residuals.
+The native parser now executes separate Q[C] polynomial inverses; a corrected
+integral Heisenberg swap gives two independent Massey classes modulo full
+ambiguity.
+
+Current306 exposes158/164/54 supplied rules/interfaces/catalogue objects,
+with20 new grammar schemas and12 typed coordinates. Ten frozen questions,
+60 adjudicated source contacts and16 authored sketches are distinct from
+the seven supplied executions. There is no new autonomous-discovery or
+learned-gain claim. Fresh halo/corpus/review and selective Lean lanes ran;
+all15 broad gates remain open. See [Theory306](theory306.md),
+[main adjudication](theory306-main-integration.md), and its
+[reviewed successor](theory306-successor-seed.md).

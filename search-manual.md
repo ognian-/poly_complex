@@ -1,6 +1,53 @@
 # Search operator manual
 
-Current extension: Theory305. Four new explicitly supplied interfaces:
+Current extension: Theory306. Seven new explicit literal interfaces. Each
+requires `coefficient: Q` and exactly the named receiver/fields; no source-ID
+casts, inferred module, geometric witness or port binding is permitted.
+
+| Interface | Receiver | Additional fields |
+|---|---|---|
+| `marked-ruler-deformation` | `native-marked-ruler-deformation` | R,rho,a,b,point[3],direction[3] |
+| `finite-module-deformation` | `finite-matrix-module-deformation` | matrix_size,projection_rank |
+| `permitted-singular-construction` | `singular-marked-ruler-permitted-operations` | R,rho,a,b,midpoint,allowed |
+| `separate-rational-Ore-jet` | `native-separate-rational-Ore-jet` | precision,terms |
+| `ordered-Heisenberg-swap` | `ordered-Heisenberg-swap` | elements[3][4],scales[3] |
+| `shared-noisy-witness` | `shared-noisy-native-triangle-witness` | epsilon,codes,samples,geometry |
+| `minimal-observed-pencil` | `rational-dual-load-observed-pencil` | K,G,C |
+
+The supplied example prefixes are respectively `t306-deformation`,
+`t306-module`, `t306-construction`, `t306-rational`, `t306-ordered`,
+`t306-witness`, `t306-pencil` under `search-examples/`, each with
+`-inputs.json`, `-request.json`, `-goal.json`. Use the maintained launcher
+below. The output sorts and exact schemas are recorded in those examples.
+
+Deformation requires a native rational stop and tangent direction and returns
+the actual relation complex and second-order obstruction, not a motion.
+Module uses1<=projection_rank<=matrix_size<=8 and actual pM_n coefficients.
+Construction emits only declared rational/add/mul/div/sqrt steps on the
+singular chart, not a global root or physical-motion algorithm.
+Rational Ore accepts Q[C] polynomial/inverse tokens through degree4,
+precision1..5,16 terms,8 tokens/word,48 tokens total; mixed denominators reject.
+Ordered coordinates/scales are integers with absolute value<=10^6.
+Shared witness checks one/two positive-height rational geometries against all
+2m negative-frequency2x2 sample boxes simultaneously;512-bit input cap.
+The pencil takes rational symmetric K, positive G, n<=24 and1..4 dual-load
+columns C; it retains a hidden-spectrum sidecar. All other rational fields
+use the inherited bounded exact literal parser, not executable strings.
+
+Current backend/data: Theory306;158 rules,164 interfaces,54 catalogue objects.
+Noisy bounded witness *search* and composed K7 refinement remain callable
+Python companions. EML is a checked938-gate native pilot, not a general-purpose
+fast jet or implicit-root service. Integral norm and Prym schemas are reviewed
+mathematical routes, not automatic saturation/Chow constructors.
+Ten predecessor questions/60 source contacts were manually adjudicated;
+16 post-proof sketches and seven supplied executions test operability, not
+autonomous discovery, new historical bindings or measured ranking gain.
+Receipts: theory306-native-probes.json, theory306-search-reviewed.json,
+theory306-sketch.json, theory306-validation.json. automatic_promotions=0.
+Previous blocks describe their THEN-current scopes; immutable campaign-local
+snapshots remain unchanged. search-current.json selects the actual backend.
+
+Previous extension: Theory305. Four new explicitly supplied interfaces:
 
 - `noisy-triangle-certified-enclosure`: NoisyTriangleEnclosureInput →
   NoisyTriangleEnclosureCertificate. Fields epsilon,codes,samples,coefficient=Q,

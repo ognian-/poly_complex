@@ -1,0 +1,107 @@
+{
+  "schema": "Theory304ReviewNative-v1",
+  "role": "independent skeptical native review by corpus/Massey-lane agent",
+  "automatic_promotions": 0,
+  "baseline_commit": "1e4646c5e02f3f5e6da64ddc0c2181cb1a5788e3",
+  "verdict": "accept within stated V receiver; no mathematical error or must-fix issue found",
+  "authority": "advisory independent written reconstruction plus bounded exact computation",
+  "conditioned_review": true,
+  "blind_discovery": false,
+  "author_files_modified": false,
+  "inputs": [
+    {
+      "path": "theory304-native.md",
+      "sha256": "8b63125e2b17fb81a299cdf0c198389281af2630ec1b03cc50fd93faa611a4cc"
+    },
+    {
+      "path": "apoly/theory304_native.py",
+      "sha256": "b3683dda390ba1525b22abd995fbd7bc7dac5f23ae8460ca884fed1d64ee7d41"
+    },
+    {
+      "path": "apoly/test_theory304_native.py",
+      "sha256": "908716e762e177924d98d8a7e71bd215a9dbcbc8244e1658a1697a35a95a5902"
+    },
+    {
+      "path": "theory301-native.md",
+      "sha256": "1a28160a41538d31cdb3b03d18a5adeb669741c445ed6c3cb50a2d50110831b6"
+    },
+    {
+      "path": "apoly/theory301_native.py",
+      "sha256": "baf3dcc4a012b39909a9eec22f82e626106019703f15822e9b40f0562fcbd762"
+    },
+    {
+      "path": "theory303-native.md",
+      "sha256": "8e45be73fb8a359b6b8f36ddb2aa1029508b2e27dbb3aa321d580ccb956ff109"
+    },
+    {
+      "path": "theory300-native.md",
+      "sha256": "307f2366106270193c39ec848620cbd0ef1896c573984418d7747e1016e82a05"
+    }
+  ],
+  "claims_reviewed": [
+    {
+      "claim": "Derivation respects skew coefficient algebra",
+      "result": "accepted",
+      "reason": "delta(c) even and central over E; delta(z) odd with same conjugation; no c-z relation imposed."
+    },
+    {
+      "claim": "Faithful Ore algebra O=V",
+      "result": "accepted using inherited actual native injection",
+      "reason": "Least z-count maps to independent polynomial basis under invertible shear s->S_n."
+    },
+    {
+      "claim": "Strict V intersect I^n=(e)^n",
+      "result": "accepted all n",
+      "reason": "Z-count filtration equals algebraic ideal powers; native leading terms survive."
+    },
+    {
+      "claim": "Native curved completion",
+      "result": "accepted for named closed filtration topology",
+      "reason": "Compatible quotient injections and unique preimage compatibility; finite support per degree."
+    },
+    {
+      "claim": "No polynomial coefficient section after arbitrary quadratic E-lift",
+      "result": "accepted inside V/(e)^3 and V_hat",
+      "reason": "Exact inner normalization g=(1+u'u^-1)/2; odd layer forced zero; whole P2 correction image is diagonal ideal with nonzero residual."
+    }
+  ],
+  "must_fix": [],
+  "author_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/ogi-agent/github/poly_complex:/home/ogi-agent/github/poly_complex/apoly /home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python -m unittest apoly.test_theory304_native -v",
+    "tests": 9,
+    "exit_code": 0
+  },
+  "independent_check": {
+    "expected_algorithm": "recursive two-rule local rewriting; no author derivative/binomial routine reused",
+    "python_source": "from functools import lru_cache\nfrom itertools import product\nimport json\nimport sympy as s\nfrom apoly import theory304_native as author\nu=s.Symbol(\"u\", nonzero=True)\ndef combine(*parts):\n    out={}\n    for part in parts:\n        for w,c in part.items():\n            out[w]=s.expand(out.get(w,0)+c)\n    return {w:c for w,c in out.items() if c != 0}\ndef times(poly,k):\n    return {w:s.expand(k*c) for w,c in poly.items() if k*c != 0}\n@lru_cache(None)\ndef rewrite(word,precision):\n    if word.count(\"e\") >= precision:\n        return {}\n    for i in range(len(word)-1):\n        if word[i]==\"s\" and word[i+1] in (\"C\",\"e\"):\n            prefix,suffix=word[:i],word[i+2:]\n            parity=(-1)**prefix.count(\"e\")\n            if word[i+1]==\"C\":\n                swapped=prefix+(\"C\",\"s\")+suffix\n                defect=prefix+(\"e\",\"e\")+suffix\n                scalar=-parity/u\n            else:\n                swapped=prefix+(\"e\",\"s\")+suffix\n                defect=prefix+(\"C\",\"e\")+suffix\n                scalar=-parity*u\n            return combine(rewrite(swapped,precision),times(rewrite(defect,precision),scalar))\n    return {word:s.Integer(1)}\ndef independent(word,precision):\n    scalar=s.Integer(1); plain=[]; count=0\n    for token in word:\n        if token in (\"u\",\"uinv\"):\n            scalar*=(-1)**count*(u if token==\"u\" else 1/u)\n        else:\n            plain.append(token)\n            count+=token==\"e\"\n    poly=times(rewrite(tuple(plain),precision),scalar)\n    out={}\n    for word,c in poly.items():\n        power=sum(token==\"s\" for token in word)\n        core=tuple(token for token in word if token!=\"s\")\n        assert word==core+(\"s\",)*power\n        out[(core,power)]=s.expand(c)\n    return out\nwords=[w for n in range(5) for w in product((\"C\",\"e\",\"s\",\"u\",\"uinv\"),repeat=n)]\nwords += [w for n in (5,6) for w in product((\"C\",\"e\",\"s\"),repeat=n)]\nchecks=0\nfor precision in (2,3,5,7):\n    for word in words:\n        actual=author.ONE\n        for token in word:\n            actual=author.multiply(actual,author.generator(token),precision)\n        expected=independent(word,precision)\n        assert actual==expected,(word,precision,actual,expected)\n        checks+=1\n# A separate symbolic section calculation, not using the Ore multiplication.\nb,y1,y2,sv=s.symbols(\"b y1 y2 sv\")\nx2=2*b*y1**2+3*y2*sv+u\nz2=y1*y2**2-sv**2+u*b\nres=-1/u+u*(y1-b)*z2+(y2-b)*x2\nassert s.expand(res.subs({y1:b,y2:b}))==-1/u\nprint(json.dumps({\"independent_rewrite_word_cases\":len(words),\"precision_values\":[2,3,5,7],\"normal_form_comparisons\":checks,\"all_pass\":True,\"symbolic_diagonal_residual\":\"-1/u\",\"qualification\":\"finite companion; not an actual-E nonzero oracle or replacement for all-degree proof\"},sort_keys=True))\n",
+    "invocation": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/ogi-agent/github/poly_complex:/home/ogi-agent/github/poly_complex/apoly /home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python - < script.py",
+    "exit_code": 0,
+    "output": {
+      "all_pass": true,
+      "independent_rewrite_word_cases": 1753,
+      "normal_form_comparisons": 7012,
+      "precision_values": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "qualification": "finite companion; not an actual-E nonzero oracle or replacement for all-degree proof",
+      "symbolic_diagonal_residual": "-1/u"
+    }
+  },
+  "unchanged_debt": [
+    "full associated-graded or I-conormal spanning",
+    "unrestricted middle-H coefficient action",
+    "sections into the rest of A/I^3",
+    "new native coefficient inverses/localizations",
+    "analytic or solid realization"
+  ],
+  "non_claims": [
+    "No kernel-checked formal proof",
+    "No actual-E nonzero oracle from Laurent shadow",
+    "No blanket all-A PBW",
+    "No broad benchmark or AC discharge",
+    "No new independent lineage or training sample count"
+  ]
+}

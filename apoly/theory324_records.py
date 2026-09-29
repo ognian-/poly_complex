@@ -59,16 +59,16 @@ def build():
       'training_enabled':False,'reinforcement_learning_enabled':False,'return_conditioning_enabled':False,
       'weights_written':False,'readiness':'closed','automatic_promotions':0}))
     config=read('search-current.json');assert config['backend']=='theory324_live_search_current'
-    install('theory324-current-config-v1.json',json_data(config))
-    install('theory324-search-manual-snapshot-v1.md',(ROOT/'search-manual.md').read_bytes())
-    spec=read('theory324-publication-spec.json');contracts=[]
+    install('theory324-current-config-v2.json',json_data(config))
+    install('theory324-search-manual-snapshot-v2.md',(ROOT/'search-manual.md').read_bytes())
+    spec=read('theory324-publication-spec-v2.json');contracts=[]
     for i,(name,ins,out,slug,guards) in enumerate(spec['schemas']):
         comp=next(c for c in spec['components'] if c[0]==slug)
         contracts.append({'id':'T324-mechanism-'+name,'inputs':ins,'output':out,'premises':guards,
           'source':pin(comp[2]),'residual_or_nonclaim':comp[5],
           'authority':'reviewed literal implementation' if i<4 else 'guarded written mathematical contract; not executable',
           'default_record_binding':False,'automatic_promotions':0})
-    install('theory324-mechanism-contracts.json',json_data({'schema':'Theory324PortableMechanisms-v1',
+    install('theory324-mechanism-contracts-v2.json',json_data({'schema':'Theory324PortableMechanisms-v2',
       'contracts':contracts,'native_feedback':pin('theory324-native-probes.json'),
       'sketch_feedback':pin('theory324-sketch-feedback.json'),
       'first_origin':'manual, blind-independent and source-conditioned mathematics','automatic_promotions':0}))

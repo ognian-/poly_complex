@@ -7,8 +7,7 @@ from theory257_adjudication import ROOT, install, json_data, file_sha
 from theory154_atlas import fast_materialize
 from theory111_closure import reconstruct_grammar
 from theory323_live_search_current import CURRENT as PARENT
-from theory324_live_search_current import CURRENT
-from theory324_publish import SPEC, FIRST_WORK
+from theory324_publish_v2 import CURRENT, SPEC, FIRST_WORK
 
 
 def read(path):
@@ -43,7 +42,7 @@ def validate():
                 check(child)
 
     spec = read(SPEC)
-    publication = read('theory324-publication-v1.json')
+    publication = read('theory324-publication-v2.json')
     check(publication)
     check(read('theory324-runtime-dependencies.json'))
     from theory324_services import verify
@@ -85,8 +84,8 @@ def validate():
     assert cm['records'] == [json.loads(line) for line in (ROOT / cm['jsonl']).read_text().splitlines()]
     for row in cm['records']:
         assert digest_value({key: value for key, value in row.items() if key != 'semantic_hash'}) == row['semantic_hash']
-    for live, frozen in [('search-current.json', 'theory324-current-config-v1.json'),
-                         ('search-manual.md', 'theory324-search-manual-snapshot-v1.md')]:
+    for live, frozen in [('search-current.json', 'theory324-current-config-v2.json'),
+                         ('search-manual.md', 'theory324-search-manual-snapshot-v2.md')]:
         assert (ROOT / live).read_bytes() == (ROOT / frozen).read_bytes()
     for number in range(FIRST_WORK, FIRST_WORK + len(spec['works'])):
         check(read(f'evidence/Theory324-work-{number}-v1.json'))
@@ -138,7 +137,7 @@ def validate():
     assert sketch['first_origin_discoveries'] == 0
     assert len({f['coefficient_profile'] for f in sketch['families']}) == 4
     assert sum('parent_episode_id' in r for r in trajectories) == 1
-    assert all(r['id'].startswith('T324-mechanism-') for r in read('theory324-mechanism-contracts.json')['contracts'])
+    assert all(r['id'].startswith('T324-mechanism-') for r in read('theory324-mechanism-contracts-v2.json')['contracts'])
 
     from theory324_validation_run import cli_cases, FORMAL_KERNELS
     cases = cli_cases()
@@ -150,6 +149,8 @@ def validate():
         assert result['exit_code'] == 0, name
         response = result['response']
         assert response['backend'] == 'theory324_live_search_current'
+        assert response['data'] == CURRENT
+        assert response['configuration']['sha256'] == file_sha(ROOT/'theory324-current-config-v2.json')
         assert response['automatic_promotions'] == 0 and response['atlas_mutated'] is False
         if name.startswith('native-'):
             assert response['result']['result']['status'] == 'constructed'
@@ -180,14 +181,16 @@ def validate():
                'theory324-specialization-review.md','theory324-runtime-review.md','theory324-publication-review.md']
     assert all((ROOT / path).is_file() for path in reviews)
     for path in ('theory324-source-adjudication.json', 'theory324-corpus.json', 'theory324-chart-validation-v1.json', 'theory324-chart-code-pins-v1.json',
-                 'theory324-mechanism-contracts.json', 'theory324-blind-halo.json'):
+                 'theory324-mechanism-contracts-v2.json', 'theory324-blind-halo.json',
+                 'theory324-activation.json', 'theory324-metadata-supersession.json'):
         check(read(path))
     references = {key: pin('theory324-' + name) for key, name in (
-        ('publication', 'publication-v1.json'), ('mathematics_tests', 'tests.json'), ('formal', 'formal.json'),
+        ('publication', 'publication-v2.json'), ('mathematics_tests', 'tests.json'), ('formal', 'formal.json'),
         ('policy', 'policy.json'), ('trajectories', 'trajectories.jsonl'), ('halo', 'conditioned-halo.json'),
-        ('runtime', 'runtime-dependencies.json'), ('mechanisms', 'mechanism-contracts.json'),
+        ('runtime', 'runtime-dependencies.json'), ('mechanisms', 'mechanism-contracts-v2.json'),
         ('source_adjudication', 'source-adjudication.json'), ('blind', 'blind-halo.json'), ('corpus', 'corpus.json'),
         ('main_integration', 'main-integration.md'), ('chart_audit','chart-validation-v1.json'), ('sketch_feedback', 'sketch-feedback.json'),
+        ('metadata_supersession','metadata-supersession.json'),('activation','activation.json'),('cache','cache-final.json'),
     )}
     output = json_data({
         'schema': 'Theory324Validation-v1', **references,

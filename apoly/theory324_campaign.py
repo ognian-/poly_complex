@@ -18,7 +18,7 @@ def schemas():
  ('UniformMetricTransport',['NamedDifferential','TwoPositiveMetricBounds','FixedTraceAndMeasure'],'SingularValueAndLogComparison','specialization',['uniform positive constants required; convergence also needs weak/zero-atom hypotheses']),
  ('DiffuseStarLogCollapse',['StarMultiplicationFamily','CoefficientMetric','NormalizedDiffuseTrace'],'KernelJumpAndReducedLogResidual','specialization',['rank d>=2 for collapse; d1 is a no-jump control']),
  ('CertifiedSpectralResponse',['ActualSelfAdjointDomain','RationalTrialSpace','SpectralIsolation'],'ResponseAndHeatEnclosure','rdic',['operator membership and exact tails; not equality with Ritz values']),
- ('NativeRelativeGauge',['AlgebraicMarkedPair','BifilteredCechCone','GaugeHomotopy'],'FilteredRelativeComparison','fold',['unshifted Hodge and shifted complex weight; keep graded acyclic pair']),
+ ('NativeRelativeGauge',['AlgebraicMarkedPair','BifilteredCechCone','GaugeHomotopy'],'FilteredRelativeComparison','fold',['unshifted Hodge and shifted complex weight; retain the underlying-acyclic diagonal pair, which is not W-graded acyclic']),
  ('NearbyDivisorProjection',['ResolvedK3Boundary','SpecializedNearbyDivisorLattice'],'NonzeroProjectedBoundary','Hodge',['nearby lattice not full central NS; coefficient guards retained']),
  ('K3PositiveHodgeResidue',['ProjectedBoundary','PositiveK3HodgePlane','AdmissibleLogExpansion'],'ResidueLowerBoundWithEffectiveDebt','Hodge',['bound one; no effective remainder or numerical radius supplied']),
  ('EquivariantMarkedRetract',['ActualQuadricRulings','SignSourceAction','ExtendingCorrespondences'],'IntegralMarkedOrRationalInvariantSplit','Hodge',['no integral invariant retraction in middle-factor class; marked integral retract exists']),
@@ -51,6 +51,6 @@ COORDS=[
  c('invariant-projector',[['1/2','-1/2'],['-1/2','1/2']],['A','B'],'Hodge','ChowProjectorMatrix','Q','sign source action, middle-factor invariant projector'),
  c('relative-Betti',[0,1,1],['H0','H1','H2'],'fold','RelativeBettiVector','Q','P1 relative to two marked points, not old real cone')]
 if __name__=='__main__':
- install('theory324-publication-spec.json',json_data({'title':'Projected degeneration, native relative geometry and metric transport',
+ install('theory324-publication-spec-v2.json',json_data({'title':'Projected degeneration, native relative geometry and metric transport',
   'components':COMPONENTS,'schemas':schemas(),'works':WORKS,'coordinates':COORDS}))
  print(len(WORKS),len(schemas()),len(COORDS))

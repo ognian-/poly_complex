@@ -4,7 +4,7 @@ import re
 import subprocess
 
 from theory257_adjudication import ROOT, install, json_data, file_sha
-from theory324_publish import SPEC, FIRST_WORK
+from theory324_publish_v2 import SPEC, FIRST_WORK
 
 
 def read(path): return json.loads((ROOT / path).read_text())
@@ -21,7 +21,7 @@ def close():
         assert pin(row['path']) == row
     from theory324_services import verify
     verify()
-    spec = read(SPEC); publication = read('theory324-publication-v1.json')
+    spec = read(SPEC); publication = read('theory324-publication-v2.json')
     assert (publication['work_addresses'], publication['grammar_added'], publication['coordinates_added']) == (
         len(spec['works']), len(spec['schemas']), len(spec['coordinates']))
     tests = read('theory324-tests.json')
@@ -70,13 +70,14 @@ def close():
                        'multiscale': 'inherited modes unchanged; new current-data chart smoke tested', 'new_primitives': 4, 'record_bindings': 0},
             'trajectory': {'episodes': policy['raw_episodes'], 'origins': policy['origin_family_count'],
                            'training': 'off; no independent learned temporal or lineage holdouts'},
-            'runtime': pin('theory324-runtime-dependencies.json'), 'advisory_chart_snapshot':validation['chart_audit']},
+            'runtime': pin('theory324-runtime-dependencies.json'), 'advisory_chart_snapshot':validation['chart_audit'], 'bounded_cache':validation['cache']},
         'authority': 'written proof, exact computation, source premises and selective formal kernels remain distinct; constructed analysis may be negative',
         'trace_metric_clarification': pin('theory324-specialization-review.md'),
         'final_publication_review': pin('theory324-publication-review.md'),
         'successor': 'theory324-successor-seed.md', 'all_fifteen_broad_obligations_open': True,
         'authorized_continuation_position': 'one requested extended campaign; no automatic successor',
-        'evidence_version_note':'Early star-collision receipt v1 preserved with archived draft proof/code; reviewed active receipt v2 includes the explicit upper-tail hypothesis.',
+        'metadata_supersession':validation['metadata_supersession'],
+        'evidence_version_note':'Active metadata v2 preserves v1 and corrects the underlying-acyclic guard and current routing. Early star-collision receipt v1 is preserved with archived draft proof/code; active mathematical receipt v2 includes the explicit upper-tail hypothesis. One extra EOF blank line in the pinned CLI is cosmetic and preserved.',
         'all_required_bounded_work_complete': True, 'automatic_promotions': 0}
     assert (ROOT / result['successor']).is_file()
     raw = json_data(result); path = ROOT / 'theory324-closure.json'

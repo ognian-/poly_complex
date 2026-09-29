@@ -1,6 +1,30 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory323 explicit detectors and honest filtered comparison
+## Current frontier — Theory324 projected residue and native relative geometry
+
+The explicit K3 boundary survives the specialized nearby divisor quotient,
+and positivity gives a projected logarithmic coefficient at least one. The
+effective remainder and radius remain missing. Sixfold marked integral and
+sign-equivariant rational retractions now have explicit specialization and
+decomposable-quotient compatibility; there is still no old-octic map.
+
+The actual pair `(P1,{0,infinity})` has a native bifiltered relative cone and
+gauge homotopies. Its diagonal acyclic pair cannot be discarded under the
+weight-graded comparison. A fixed disk around the K3 I4 limit contains two
+nearby I2 fibres, exposing the missing two-fibre categorical gluing input.
+
+All-rank finite-flat star collisions link algebra, trace rank and metric
+degeneration; uniform metric bounds and two-sided logarithmic tail guards
+clarify what survives transport. Actual-domain spectral certificates now
+bound response, nonlinear remainder and complete heat traces more sharply.
+
+Search261/273 rules/interfaces,45229 grammar declarations and1102 coordinates;
+the current advisory chart has a separately enforced code closure and retains
+the bounded shared disk cache. Fresh blind/corpus/review lanes ran; no learned
+gain or automatic promotion is asserted. All15 broad benchmark gates remain
+open. See [Theory324](theory324.md) and its [successor](theory324-successor-seed.md).
+
+## Theory323 historical frontier — explicit detectors and honest filtered comparison
 
 The resolved K3 higher cycle now has the explicit degeneration boundary
 `m(Cplus-Cminus)`, with square `-4m²`. A non-Tate sixfold product has an

@@ -58,7 +58,7 @@ def tests_and_formal():
 
 def cli_cases():
     from theory324_interfaces import SPECS
-    from theory324_publish import SPEC
+    from theory324_publish_v2 import SPEC
     spec = read(SPEC)
     coordinate = 'coord-t324-K3-boundary-square'
     assert any(row[0] == 'K3-boundary-square' for row in spec['coordinates'])
@@ -69,7 +69,7 @@ def cli_cases():
 
     cases = [
         ('info', ['info']),
-        ('query', ['query', 'degeneration rational flux nonmonogenic spectral', '--limit', '2']),
+        ('query', ['query', 'projected degeneration relative gauge metric spectral', '--limit', '2']),
         ('grammar', ['grammar', '--output-sort', 'NativeSpectralResponse', '--limit', '2']),
         ('coordinates', ['coordinates', '--id', coordinate, '--limit', '2']),
         ('chart', ['chart', '--request', str(ROOT / 'search-examples/t324-chart.json')]),
@@ -88,7 +88,7 @@ def cli_cases():
 
 
 def cli(names=None):
-    base = [sys.executable, str(ROOT / 'apoly/theory324_search.py'), '--config', str(ROOT / 'theory324-current-config-v1.json')]
+    base = [sys.executable, str(ROOT / 'apoly/theory324_search.py'), '--config', str(ROOT / 'theory324-current-config-v2.json')]
     cases = cli_cases()
     if names is not None:
         assert set(names) <= {n for n, _ in cases}, 'unknown CLI validation case'

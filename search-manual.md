@@ -1,6 +1,56 @@
 # Search operator manual
 
-Current extension: **Theory323**. Recommended entrypoint:
+Current extension: **Theory324**. Recommended entrypoint:
+`python apoly/theory324_search.py` (use the Sage launcher below for inherited
+symbolic dependencies).
+
+Active metadata is publication v2, correcting one schema guard: the relative
+diagonal pair is acyclic **only before taking weight gradeds**, not W-graded
+acyclic. Proofs and native services are unchanged; v1 evidence is retained.
+The CLI always supplies the data in `search-current.json`. The frozen backend's
+bare `CURRENT` constant still names v1: direct API callers must explicitly pass
+`config=json.load(open('search-current.json'))['data']` to use current v2 data.
+See [version clarification](theory324-publication-clarification.md).
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| star-collision-metric | StarCollisionMetricInput | finite-flat star, trace ranks, conditional metric bounds |
+| spectral-response-certificate | SpectralResponseInput | exact actual-domain response and complete heat enclosure |
+| algebraic-relative-gauge | AlgebraicRelativeGaugeInput | native two-point relative cone, mixed weights and gauges |
+| projected-K3-detector | ProjectedK3Input | nearby divisor projection, marked/invariant retract or effective regulator debt |
+
+Examples: `search-examples/t324-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the literal
+analysis ran: a missing effective regulator bound stays missing, and conditional
+metric constants are not certified metrics.
+
+Query: `query "projected degeneration relative gauge metric spectral" --limit 2`.
+Grammar: `grammar --output-sort NativeSpectralResponse --limit 2`.
+Coordinates: `coordinates --id coord-t324-K3-boundary-square --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json`.
+Current backend has261 rules,273 interfaces,54 catalogue objects,45229 grammar
+declarations and1102 coordinates. No generic record-to-port binding was added.
+
+The current chart routes through `theory324_chart_guard.run_chart`, which
+checks an immutable expected code manifest before imports/execution and after
+closure, as well as constructor-frozen canonical source pins around the run.
+Its11-file closure is **separate** from native service verification. Output
+remains advisory. `code_closure_status()` exposes the checked closure metadata.
+The guard/interpreter are trusted; this is not malicious-process isolation.
+Use this entrypoint rather than bypassing it with older chart APIs.
+
+Source and chart retain the Theory323 shared disk cache, **2 GiB/3 snapshots**
+under `/home/ogi-agent/.cache/poly-complex/atlas-v2`, with reader leases. No
+unbounded /tmp builder is used. Historical entrypoints remain unchanged.
+Eight questions and48 source-contact reviews preceded concrete AST execution;
+four post-proof sketches and explicit native feedback remain bounded. Search
+did recover relevant mechanisms, but no ranking gain or autonomous theorem
+discovery is claimed. All15 broad gates remain open; policy training is off.
+See [current integration](theory324-main-integration.md) and
+[chart boundary](theory324-chart.md).
+
+Previous extension: **Theory323**. Historical entrypoint:
 `python apoly/theory323_search.py` (use the Sage launcher below for inherited
 symbolic dependencies).
 
@@ -332,7 +382,7 @@ PYTHONDONTWRITEBYTECODE=1 \
 PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly \
 /home/ogi-agent/.local/bin/glibc-local-run \
 /home/ogi-agent/.local/sage-10.9/bin/python \
-/home/ogi-agent/github/poly_complex/apoly/atlas_search.py \
+/home/ogi-agent/github/poly_complex/apoly/theory324_search.py \
 --config /home/ogi-agent/github/poly_complex/search-current.json info
 ```
 

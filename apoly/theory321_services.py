@@ -6,8 +6,8 @@ import json
 from theory257_adjudication import ROOT,file_sha
 from theory316_services import literal
 
-DEPENDENCY_PATH='theory321-runtime-dependencies.json'
-DEPENDENCY_SHA='b4ebd08d43ee96dfb871e0c5c58e339391a980268c58031e96166aeb89e97a35'
+DEPENDENCY_PATH='theory321-runtime-dependencies-v2.json'
+DEPENDENCY_SHA='70df230f845d67555271d76faa82c26a0a96539eeea085ea5ccd46c60a0c0ba8'
 
 def verify():
     raw=(ROOT/DEPENDENCY_PATH).read_bytes()

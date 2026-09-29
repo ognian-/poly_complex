@@ -1,6 +1,42 @@
 # Search operator manual
 
-Current extension: Theory320 (active publication v2). Six new literal analyses:
+Current extension: Theory321. Six new literal analyses:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| collision-flat-closure | FlatCollisionInput | actual t4 flat special fibre, not naive nonpure scheme |
+| actual-trace-spectral-domain | ActualTraceSpectralInput | invariant actual trace relations, adjoints and reducing harmonic spectrum |
+| filtered-period-realization | FilteredPeriodInput | smooth type-filtered period cube; support and homotopy-filtration losses retained |
+| Gaussian-Chow-transport | GaussianChowInput | actual integer-map Chow and higher Kummer transport in the old native span |
+| atomic-collision-spectrum | AtomicCollisionInput | supplied atom/operator spectrum; base-generator kernel profile explicitly labelled |
+| resolved-ruler-metric | ResolvedRulerMetricInput | reconstructed signed branch with positive metric and transported response singularity |
+
+Examples: `search-examples/t321-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the analysis ran;
+negative flags, service budgets and written-proof scopes remain binding. The
+atomic receiver requires an actual supplied atom, not a diffuse-limit inference.
+Smooth comparison is not strict wedge/AW equality or a rational W/F/DB inverse.
+
+Query: `query "collision trace period Gaussian" --limit 2`.
+Grammar: `grammar --output-sort NativeActualTraceSpectral --limit 2`.
+Coordinates: `coordinates --id coord-t321-CM-profile --limit 2`.
+Chart: `chart --request search-examples/t321-chart.json` (use absolute paths
+with the launcher below). Backend321 has249 native rules,261 interfaces,
+54 catalogue objects,45190 grammar declarations and1068 coordinates. All
+inherited services remain. Complete source guards precede execution/caches.
+The versioned321 constructor raises finite rule/interface capacity to512;
+all old checks and operational methods remain, and historical sources are pinned.
+
+Ten pre-proof semantic questions yielded60 reviewed declaration passages.
+Six bounded post-proof sketches use depth4, holes<=2 and calls<=64 per family.
+These are callable experiments, not default autonomous theorem discovery.
+The spectral/multiscale/reflective/abductive modes keep their established
+boundaries; no ranking gain or new automatic record binding is claimed.
+All15 broad benchmark gates remain open. Policy training is off;28 exported
+episodes are grouped into six mathematical origins, not independent examples.
+
+Previous extension: Theory320 (active publication v2). Six new literal analyses:
 
 The v2 metadata records the native Chow residual's partial discharge and fixes
 inherited halo trigger labels; counts are unchanged. See

@@ -1,6 +1,31 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory320 native Chow symmetry and singular interfaces
+## Current frontier — Theory321 actual special fibres and period geometry
+
+The missing elliptic t4 fibre now has a native flat closure with complete
+component multiplicities. Sixteen actual CM divisors give36 rational H22
+classes and a new surface beyond the earlier six coordinate products, while
+proving that this calibration has no nondivisor Hodge quotient. Native octic
+Gaussian Chow transport and an actual higher Kummer family remain within the
+old two-class plane; decomposable higher products do not repair DB-zero input.
+
+RDIC now classifies invariant relations on actual trace images and supplies
+singular adjoints and a reducing selfadjoint harmonic spectrum. A supplied
+tracial atom/operator retains collision information lost by diffuse or
+Betti-only folding. Actual smooth correction forms retain all eight periods;
+their comparison exposes precise relative-support and filtration debts.
+Resolved ruler metrics keep fixed-parameter response singularities visible.
+
+See [synthesis](theory321.md), [main integration](theory321-main-integration.md)
+and [successor](theory321-successor-seed.md). Current search has249 native
+rules/261 interfaces,54 catalogue objects,45190 grammar declarations and1068
+typed coordinates. All15 broad benchmark gates and uniform10635/complement4072
+native Hodge accounting remain open/unchanged. Next: a genuinely different
+nondivisor producer, relative filtered support repair, nonharmonic spectra,
+and actual nearby/atomic comparison maps. New source contacts are questions,
+not automatic bindings or theorem promotions.
+
+## Theory320 historical frontier — native Chow symmetry and singular interfaces
 
 The three native channel residuals now vanish in rational Chow by an actual
 deck/projector/Poincare proof, not by Betti faithfulness. An explicit split

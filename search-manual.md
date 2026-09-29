@@ -1,6 +1,44 @@
 # Search operator manual
 
-Current extension: Theory317. Nine literal constructors:
+Current extension: Theory318. Eight literal constructors:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| native-von-Neumann-cohomology | ModuleCohomologyInput | actual weighted module complex, trace cohomology, primitive/range/gap flags and chart transport |
+| sharp-ruler-quartic | RulerQuarticInput | exact repaired Gram, local all-points bound, sharp jet and equality reconstruction |
+| branch-permutation-cycle-descent | NativeBranchPermutationInput | signed native channel transport and minimal class field on the named two-class pilot |
+| supported-nonproduct-Thom-comparison | SupportedGraphInput | actual nonproduct chain, supported caps, Cech period and puncture boundary flux |
+| terminating-higher-projection | TerminatingProjectionInput | all-arity coefficient A-infinity projection, not a filtered geometric DB square |
+| two-boundary-integral-response | TwoBoundaryIntegralInput | both complete elimination orders, all ties and noncyclic quotient memory |
+| logarithm-Cech-projection | CechProjectionInput | actual two-component overlap obstruction with independent projection module |
+| four-corner-graded-coherence | FourCornerInput | balanced M4 correspondence and retained octonionic parenthesization signs |
+
+Literal examples: `search-examples/t318-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. `constructed` means the analysis
+ran: the default module example has no L2 primitive, the default logarithm
+has no global correction, and the default Hodge class does not descend to B.
+Those flags must not be converted into positive realization claims.
+
+Query: `query "module cohomology ruler quartic overlap" --limit 2`.
+Grammar: `grammar --output-sort NativeModuleCohomology --limit 2`.
+Coordinates: `coordinates --id coord-t318-integral-Smith --limit 2`.
+Chart: `chart --request search-examples/t318-chart.json` (use absolute paths
+with the resource-aware launcher below). Backend/data318:229 native rules,
+241 interfaces,54 catalogue objects,45141 grammar records and1030 coordinates.
+All inherited services, including compositions, remain available. New
+runtime calls recheck the complete reviewed source closure before consulting
+warm mathematical caches; no generic atlas-record binding is introduced.
+
+Ten pre-proof semantic questions and80 bounded source contacts are preserved.
+Four manually shaped post-proof sketch families use depth3, up to2 holes and
+64 total recursive calls per family; eight exact probes retain their positive
+instances and separators. This develops executable mathematical receivers,
+not a demonstrated ranking gain or autonomous theorem discovery. Existing
+spectral/multiscale/abductive modes and their authority boundaries are unchanged.
+All15 broad benchmark gates remain open; automatic_promotions=0.
+
+Previous extension: Theory317. Nine literal constructors:
 
 | Interface | Literal input sort | Output scope |
 |---|---|---|

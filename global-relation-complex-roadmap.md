@@ -1,6 +1,33 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory317 chart-bearing descent and spectral memory
+## Current frontier — Theory318 cohomological incidence and metric certificates
+
+Actual RDIC module coboundaries now distinguish reduced cohomology, exact
+primitive integrability and uniform filling. A native power-weighted complex
+has fixed fractional reduced ranks but a sharp a=1/2 test-primitive threshold;
+its determinant-class and gap behavior differ. Nonconstant gauges glue the
+complex, while the spatial connection retains an explicit w' defect.
+
+The ruler gains an all-points local quartic bound with sharp limiting4/7,
+exact coefficient repair and geometric equality reconstruction. Supported
+nonproduct Thom chains retain ordinary-boundary flux after puncturing.
+Signed literal Hodge channels determine a minimal native class field below
+the old channel base; the coefficient higher projection is all-arity and
+terminating, while the geometric comparison remains unfiltered. Integral
+metric memory is noncyclic Z/4 plus Z/176. Logarithm overlaps and balanced
+four-corner tensors retain their period/associator residuals.
+
+See [synthesis](theory318.md), [main adjudication](theory318-main-integration.md)
+and [successor](theory318-successor-seed.md). Current search has229 native
+rules,241 interfaces,54 catalogue objects,1030 coordinates and45141 grammar
+records. All inherited services remain available. Four manually shaped
+sketches and80 capped source contacts expose guarded questions, not an
+autonomous theorem or measured ranking gain. All15 broad benchmark gates
+and uniform10635/4072 Hodge accounting remain open/unchanged. The next
+organizing problem is support- and domain-aware totalization, not erasure
+of the residuals now made constructive.
+
+## Theory317 historical frontier — chart-bearing descent and spectral memory
 
 Actual P² chart/metric/law cocycles now supply a geometric psRDIC client and
 transport spectral projections. Native octic cycle descent uses combined

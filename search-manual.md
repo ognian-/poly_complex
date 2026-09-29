@@ -1,6 +1,51 @@
 # Search operator manual
 
-Current extension: Theory322 (active operational publication v2). Four new literal analyses:
+Current extension: **Theory323**. Recommended entrypoint:
+`python apoly/theory323_search.py` (use the Sage launcher below for inherited
+symbolic dependencies).
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| nonmonogenic-trace-collision | NonmonogenicTraceInput | actual local slice, trace kernels and logarithmic residual |
+| controlled-domain-spectrum | ControlledDomainInput | actual-domain parameter/heat bounds and rational Temple intervals |
+| rational-flux-comparison | RationalFluxInput | Tate-refiltered comparison; old filtration obstruction |
+| K3-degeneration-retraction | K3DegenerationInput | product retract, degeneration or unevaluated membrane detector |
+
+Examples: `search-examples/t323-<interface>-{inputs,request,goal}.json`.
+Execution retains external reviewer/evidence/goal/budget requirements.
+Constructed means analysis ran, not a nonzero numeric regulator or an octic
+map. Old mixed bulk periods remain source-side data, not target periods.
+
+Query: `query "degeneration rational flux nonmonogenic spectral" --limit 2`.
+Grammar: `grammar --output-sort NativeControlledDomainSpectrum --limit 2`.
+Coordinates: `coordinates --id coord-t323-K3-boundary-square --limit 2`.
+Chart: `chart --request search-examples/t323-chart.json`.
+Backend323 has257 rules,269 interfaces,54 catalogue objects,45216 grammar
+declarations and1090 coordinates. No automatic record binding is added.
+
+Current source and chart share one digest-keyed disk cache under
+`/home/ogi-agent/.cache/poly-complex/atlas-v2`, capped by default at **2 GiB
+and three snapshots**. Reader leases prevent active-entry eviction; closing
+the source/driver releases its lease. Cold construction writes SQLite directly
+to disk. Only validated owned derived files are evictable; canonical evidence
+and old cache locations are never adopted/deleted. Pressure raises a guarded
+error. Limits count logical bytes, not filesystem block rounding; lexical
+query indexes still use process memory. See `theory323-cache.md` and runtime
+review for POSIX/cooperating-process and source-pin guarantees.
+
+Historical `apoly/atlas_search.py` and old direct APIs remain unchanged for
+pinned evidence. Their chart path can still use the old tempfile cache. Use
+the new entrypoint or `theory323_source_index.ManagedChartDriver` for current
+disk-backed charts. The user cleared the obsolete /tmp cache; this campaign
+did not delete it. Same-data storage comparison retains all48 ordered results;
+it is not evidence of a ranking gain.
+
+Eight semantic questions preceded construction; four bounded sketches and
+native examples are post-proof. Advanced search modes remain callable, not
+autonomous theorem engines. All fifteen broad benchmark obligations remain
+open; grouped trajectory-policy evaluation keeps training off.
+
+Previous extension: Theory322 (active operational publication v2). Four new literal analyses:
 
 The [reviewed corrections](theory322-operational-clarifications.md) preserve
 per-family coefficient profiles, the feedback-parent link and T322 contract
@@ -1608,8 +1653,8 @@ interpreting overlay gains; no default ranking or learned policy was changed.
 Use the maintained entry point from the repository root:
 
 ```
-python apoly/atlas_search.py info
-python apoly/atlas_search.py query 'Which support is lost under proper contraction?'
+python apoly/theory323_search.py info
+python apoly/theory323_search.py query 'Which support is lost under proper contraction?'
 ```
 
 The default configuration is the repository's `search-current.json`, containing
@@ -1627,7 +1672,7 @@ Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
 ```
-python apoly/atlas_search.py --config theory268-search-config.json info
+python apoly/theory323_search.py --config theory268-search-config.json info
 ```
 
 Place the global `--config` option before the command. There is no silent
@@ -1714,7 +1759,7 @@ This is an initialization change, not a new mathematical retrieval ranker.
 ### Advisory retrieval
 
 ```
-python apoly/atlas_search.py query 'finite-free solid tensor product comparison' --limit 4
+python apoly/theory323_search.py query 'finite-free solid tensor product comparison' --limit 4
 ```
 
 `--limit` is1–16 per inherited retrieval arm, not one shared total across all
@@ -1742,7 +1787,7 @@ refreshes those statuses through the Theory272 frontier. It is not a
 whole-atlas type classifier:
 
 ```
-python apoly/atlas_search.py query 'ordinary solid tensor product depth and inverse limit' \
+python apoly/theory323_search.py query 'ordinary solid tensor product depth and inverse limit' \
   --receiver-scope solid-module-comparison --polarity condition --limit 8
 ```
 
@@ -1805,7 +1850,7 @@ coefficient-mismatch hostile is rejected. See `theory273-probe-feedback.json`.
 ### From an output sort to a supplied-input request
 
 ```
-python apoly/atlas_search.py interfaces --output-sort EndpointChartCertificate \
+python apoly/theory323_search.py interfaces --output-sort EndpointChartCertificate \
   --given search-examples/t269-endpoint-inputs.json
 ```
 
@@ -1861,7 +1906,7 @@ The checked-in manual example supplies the rational one-dimensional complex
 in degree zero:
 
 ```
-python apoly/atlas_search.py native \
+python apoly/theory323_search.py native \
   --request search-examples/manual-chain-request.json \
   --given search-examples/manual-chain-inputs.json
 ```
@@ -1880,7 +1925,7 @@ computed plan's own goal as independent authorization. To authorize the named
 example explicitly:
 
 ```
-python apoly/atlas_search.py native \
+python apoly/theory323_search.py native \
   --request search-examples/manual-chain-request.json \
   --given search-examples/manual-chain-inputs.json \
   --execute --goal search-examples/manual-chain-goal.json \
@@ -1908,7 +1953,7 @@ does not discharge a larger benchmark automatically.
 ### Common V3 chart proposals
 
 ```
-python apoly/atlas_search.py chart --request search-examples/manual-chart.json
+python apoly/theory323_search.py chart --request search-examples/manual-chart.json
 ```
 
 This calls `CoherentAdaptiveAtlasSearchDriver` from
@@ -2036,7 +2081,7 @@ before interpreting `strict` as mathematical applicability.
 One actual new native interface is callable on **supplied** objects:
 
 ```
-python apoly/atlas_search.py native \
+python apoly/theory323_search.py native \
   --given search-examples/t277-root-inputs.json \
   --request search-examples/t277-root-request.json \
   --execute --goal search-examples/t277-root-goal.json \
@@ -2072,7 +2117,7 @@ Ordinary `query`/`chart` defaults are unchanged.
 The separate native receiver is callable with a literal bounded input:
 
 ```
-python apoly/atlas_search.py native \
+python apoly/theory323_search.py native \
   --given search-examples/t278-fold-inputs.json \
   --request search-examples/t278-fold-request.json \
   --execute --goal search-examples/t278-fold-goal.json \
@@ -2101,7 +2146,7 @@ entries -32..32 and nonzero determinant), and `coefficient` equal to `Z`.
 Booleans, fractional weights, singular matrices and extra fields are rejected.
 
 ```
-python apoly/atlas_search.py native \
+python apoly/theory323_search.py native \
   --given search-examples/t279-kernel-inputs.json \
   --request search-examples/t279-kernel-request.json \
   --execute --goal search-examples/t279-kernel-goal.json \
@@ -2137,8 +2182,8 @@ policy or generic atlas-record binding is promoted.
 ### Exact grammar declarations
 
 ```
-python apoly/atlas_search.py grammar --output-sort GuardedResearchQuestion --limit 4
-python apoly/atlas_search.py grammar --id P44311
+python apoly/theory323_search.py grammar --output-sort GuardedResearchQuestion --limit 4
+python apoly/theory323_search.py grammar --id P44311
 ```
 
 Selectors `--id`, `--name`, `--input-sort`, `--output-sort` match exact strings
@@ -2150,8 +2195,8 @@ Use a reviewed `native` interface with actual operands for execution.
 ### Typed coordinates and interpretation guards
 
 ```
-python apoly/atlas_search.py coordinates --id coord-t267-octic-strata
-python apoly/atlas_search.py coordinates \
+python apoly/theory323_search.py coordinates --id coord-t267-octic-strata
+python apoly/theory323_search.py coordinates \
   --coordinate-type NamedIntersectionAndBoundaryProfile --coefficient Z
 ```
 
@@ -2177,7 +2222,7 @@ prospective evaluation:
 
 | Component | Actual callable surface | Current authority/status |
 |---|---|---|
-| Common multiscale/adaptive charts | `AtlasSearchQueryV3`, `CoherentAdaptiveAtlasSearchDriver.run`; CLI `chart`. | Callable proposal engine, opt-in. Missing comparisons stay guarded. |
+| Common multiscale/adaptive charts | `AtlasSearchQueryV3`, `theory323_source_index.ManagedChartDriver.run`; current CLI `chart` (historical driver unchanged). | Callable proposal engine, opt-in. Missing comparisons stay guarded. |
 | Collision-driven spectral loop | `atlas_adaptive_spectral_loop_v1.V3SearchBackend`, `AdaptiveSpectralLoop.run`, `AdaptiveLoopConfig`. | Callable bounded outer controller, not default whole-atlas native execution. Requires a real diagnostic client; `OccurrenceMobiusClientStub` is explicitly synthetic. |
 | Construction sketches | `theory245_sketch_v3.Constructor.solve`, `run_chart(Chart, seeds, rules)`. | Callable bounded typed-plan/partial-hole API on supplied seeds and rule ports; not a universal executable constructor. Its historical CLI reruns a campaign panel. |
 | Abductive/refinement proposals | V3 residual/horn channels and the sketch API's partial/overflow/proposal-question channels. | Guarded missing-input questions, not invented producers. Distinct occurrence/context holes cannot be merged solely because sorts agree. |

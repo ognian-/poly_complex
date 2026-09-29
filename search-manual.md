@@ -1,6 +1,46 @@
 # Search operator manual
 
-Current extension: Theory321. Six new literal analyses:
+Current extension: Theory322 (active operational publication v2). Four new literal analyses:
+
+The [reviewed corrections](theory322-operational-clarifications.md) preserve
+per-family coefficient profiles, the feedback-parent link and T322 contract
+IDs. The specialization hostile labeled coefficient is an unknown-field
+rejection, not a coefficient-binding test. Original receipts remain frozen;
+active sketches, policy, trajectories and contracts use their v2 records.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| flat-spectral-specialization | FlatSpectralInput | finite-flat regular representation, fixed-metric spectra and kernel discontinuity |
+| nonharmonic-transmission-spectrum | NonharmonicTransmissionInput | actual singular channel and unequal-length spectral response |
+| relative-cone-period-repair | RelativeConePeriodInput | cone/corner repair retaining boundary flux and shifted filtration |
+| nondivisor-higher-cycle | NondivisorHigherCycleInput | actual quadric primitive or resolved K3 higher-cycle closure |
+
+Examples: `search-examples/t322-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the analysis ran.
+It does not imply a numeric nonzero regulator, a correspondence to the old
+octic, kernel continuity under weak convergence, or a rational filtered inverse.
+The diffuse range statement uses trace-Hilbert closure, not operator-norm closure.
+
+Query: `query "specialization relative quadric spectral" --limit 2`.
+Grammar: `grammar --output-sort NativeNonharmonicTransmission --limit 2`.
+Coordinates: `coordinates --id coord-t322-quadric-middle --limit 2`.
+Chart: `chart --request search-examples/t322-chart.json` (use absolute paths
+with the launcher below). Backend322 has253 native rules,265 interfaces,
+54 catalogue objects,45202 grammar declarations and1078 coordinates. The
+inherited512-capacity constructor and all old services remain; dependency
+guards precede execution and cached results. No record-to-port binding is added.
+
+Eight pre-proof semantic questions yielded48 reviewed contacts. Four bounded
+post-proof sketches use depth4, holes<=2, calls<=64 per family. Native probes
+include an actual corrective feedback request and retain nine hostile/budget
+outcomes. These are callable experiments, not default autonomous discovery.
+Spectral/multiscale/reflective/abductive/automata modes retain their earlier
+authority boundaries; no ranking improvement is measured. All15 broad benchmark
+gates remain open. Policy training is off;19 episodes have four origin groups.
+The named K3 source-general theorem is not executable numerical genericity.
+
+Previous extension: Theory321. Six new literal analyses:
 
 | Interface | Literal input sort | Output scope |
 |---|---|---|

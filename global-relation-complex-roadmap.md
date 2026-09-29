@@ -1,6 +1,29 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory321 actual special fibres and period geometry
+## Current frontier — Theory322 relative realizations and specialization spectra
+
+Actual ruling planes on a quadric now supply a primitive nondivisor algebraic
+class outside the full divisor ring. Its cellular diagonal also proves a
+higher-detector limitation; an explicitly resolved Kummer K3 cycle reopens that
+direction on a non-Tate receiver. Generic regulator nonvanishing stays source-
+scoped, with no numeric certificate or map to the standing octic.
+
+A finite-flat regular representation connects algebraic collision to nilpotent
+and tracial spectra. Weak spectral convergence does not preserve kernel mass;
+the degenerating evaluation metric explains why spectrum conventions cannot
+be silently exchanged. Nonharmonic RDIC channels have actual domains and
+spectral equations; unequal transmission lengths produce a new gap response.
+Relative cone/corner repairs retain full-costar flux and eight bulk periods,
+with shifted-filtration and rational-comparison debt exposed.
+
+See [synthesis](theory322.md), [integration](theory322-main-integration.md),
+and [successor](theory322-successor-seed.md). Search253/265 rules/interfaces,
+54 catalogue objects,45202 grammar declarations,1078 coordinates. All15 broad
+gates and native octic accounting stay unchanged. Next: actual regulator and
+geometric comparison maps, rational filtered relative realization, and
+spectral control under geometric specialization. automatic_promotions=0.
+
+## Theory321 historical frontier — actual special fibres and period geometry
 
 The missing elliptic t4 fibre now has a native flat closure with complete
 component multiplicities. Sixteen actual CM divisors give36 rational H22

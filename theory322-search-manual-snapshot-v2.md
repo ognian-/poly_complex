@@ -1,0 +1,2234 @@
+# Search operator manual
+
+Current extension: Theory322 (active operational publication v2). Four new literal analyses:
+
+The [reviewed corrections](theory322-operational-clarifications.md) preserve
+per-family coefficient profiles, the feedback-parent link and T322 contract
+IDs. The specialization hostile labeled coefficient is an unknown-field
+rejection, not a coefficient-binding test. Original receipts remain frozen;
+active sketches, policy, trajectories and contracts use their v2 records.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| flat-spectral-specialization | FlatSpectralInput | finite-flat regular representation, fixed-metric spectra and kernel discontinuity |
+| nonharmonic-transmission-spectrum | NonharmonicTransmissionInput | actual singular channel and unequal-length spectral response |
+| relative-cone-period-repair | RelativeConePeriodInput | cone/corner repair retaining boundary flux and shifted filtration |
+| nondivisor-higher-cycle | NondivisorHigherCycleInput | actual quadric primitive or resolved K3 higher-cycle closure |
+
+Examples: `search-examples/t322-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the analysis ran.
+It does not imply a numeric nonzero regulator, a correspondence to the old
+octic, kernel continuity under weak convergence, or a rational filtered inverse.
+The diffuse range statement uses trace-Hilbert closure, not operator-norm closure.
+
+Query: `query "specialization relative quadric spectral" --limit 2`.
+Grammar: `grammar --output-sort NativeNonharmonicTransmission --limit 2`.
+Coordinates: `coordinates --id coord-t322-quadric-middle --limit 2`.
+Chart: `chart --request search-examples/t322-chart.json` (use absolute paths
+with the launcher below). Backend322 has253 native rules,265 interfaces,
+54 catalogue objects,45202 grammar declarations and1078 coordinates. The
+inherited512-capacity constructor and all old services remain; dependency
+guards precede execution and cached results. No record-to-port binding is added.
+
+Eight pre-proof semantic questions yielded48 reviewed contacts. Four bounded
+post-proof sketches use depth4, holes<=2, calls<=64 per family. Native probes
+include an actual corrective feedback request and retain nine hostile/budget
+outcomes. These are callable experiments, not default autonomous discovery.
+Spectral/multiscale/reflective/abductive/automata modes retain their earlier
+authority boundaries; no ranking improvement is measured. All15 broad benchmark
+gates remain open. Policy training is off;19 episodes have four origin groups.
+The named K3 source-general theorem is not executable numerical genericity.
+
+Previous extension: Theory321. Six new literal analyses:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| collision-flat-closure | FlatCollisionInput | actual t4 flat special fibre, not naive nonpure scheme |
+| actual-trace-spectral-domain | ActualTraceSpectralInput | invariant actual trace relations, adjoints and reducing harmonic spectrum |
+| filtered-period-realization | FilteredPeriodInput | smooth type-filtered period cube; support and homotopy-filtration losses retained |
+| Gaussian-Chow-transport | GaussianChowInput | actual integer-map Chow and higher Kummer transport in the old native span |
+| atomic-collision-spectrum | AtomicCollisionInput | supplied atom/operator spectrum; base-generator kernel profile explicitly labelled |
+| resolved-ruler-metric | ResolvedRulerMetricInput | reconstructed signed branch with positive metric and transported response singularity |
+
+Examples: `search-examples/t321-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the analysis ran;
+negative flags, service budgets and written-proof scopes remain binding. The
+atomic receiver requires an actual supplied atom, not a diffuse-limit inference.
+Smooth comparison is not strict wedge/AW equality or a rational W/F/DB inverse.
+
+Query: `query "collision trace period Gaussian" --limit 2`.
+Grammar: `grammar --output-sort NativeActualTraceSpectral --limit 2`.
+Coordinates: `coordinates --id coord-t321-CM-profile --limit 2`.
+Chart: `chart --request search-examples/t321-chart.json` (use absolute paths
+with the launcher below). Backend321 has249 native rules,261 interfaces,
+54 catalogue objects,45190 grammar declarations and1068 coordinates. All
+inherited services remain. Complete source guards precede execution/caches.
+The versioned321 constructor raises finite rule/interface capacity to512;
+all old checks and operational methods remain, and historical sources are pinned.
+
+Ten pre-proof semantic questions yielded60 reviewed declaration passages.
+Six bounded post-proof sketches use depth4, holes<=2 and calls<=64 per family.
+These are callable experiments, not default autonomous theorem discovery.
+The spectral/multiscale/reflective/abductive modes keep their established
+boundaries; no ranking gain or new automatic record binding is claimed.
+All15 broad benchmark gates remain open. Policy training is off;28 exported
+episodes are grouped into six mathematical origins, not independent examples.
+
+Previous extension: Theory320 (active publication v2). Six new literal analyses:
+
+The v2 metadata records the native Chow residual's partial discharge and fixes
+inherited halo trigger labels; counts are unchanged. See
+[publication clarifications](theory320-publication-clarifications.md) for the
+pre-proof semantic questions versus post-proof execution chronology.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| elliptic-cycle-response | EllipticCycleResponseInput | actual named regular-section Chow family and fixed-reference singular L2 response |
+| closed-interface-transmission | ClosedTransmissionInput | sufficient ambient cochain matching; read restricted-trace clarification |
+| weighted-triple-link-fold | WeightedTripleLinkInput | actual eight-period correction cube and transported metric |
+| native-Chow-deck-reduction | NativeChowDeckInput | actual rational-Chow channel relations, not ambient integral saturation |
+| relative-filtered-homotopy | RelativeFilteredHomotopyInput | universal sign certificate plus written relative geometric existence |
+| reconstructed-constraint-unfolding | PerturbedRulerInput | literal circle perturbation and reconstructed positive-s branches |
+
+Examples: `search-examples/t320-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the analysis ran;
+inspect negative inner flags. The joint response concerns the reference t0 germ,
+not arbitrary supplied fibres. RDIC's ambient criterion is sufficient, not a
+complete classification of matching domains; its append-only clarification is
+part of the receiver. Relative smooth primitives are not computed by the service.
+
+Query: `query "cycle Chow transmission period" --limit 2`.
+Grammar: `grammar --output-sort NativeClosedTransmission --limit 2`.
+Coordinates: `coordinates --id coord-t320-Chow-residuals --limit 2`.
+Chart: `chart --request search-examples/t320-chart.json` (use absolute paths
+with the launcher below). Current backend320 has243 native rules,255 interfaces,
+54 catalogue objects,45175 grammar declarations and1056 coordinates. All old
+services remain; complete source dependency guards precede cached analyses.
+
+Ten pre-proof questions produced60 reviewed contacts. Six bounded post-proof
+sketches retain missing inputs (depth4, holes<=2, calls<=64). They are callable
+experiments, not default autonomous theorem discovery. Existing spectral,
+multiscale, reflective and abductive modes retain their scope. No ranking gain
+or automatic record binding is claimed. All15 broad benchmark gates remain open.
+
+Previous extension: Theory319. Eight literal analyses:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| weighted-stratified-totalization | StratifiedModuleInput | vertical trace ranks, range/moment separators and scoped minimal-domain totalization |
+| period-retaining-cochain-fold | ParallelPeriodFoldInput | invertible weighted mean/period cochain fold retaining graded law |
+| supported-triple-Thom-comparison | SupportedTripleInput | actual nonproduct six-chain, triple caps and seven overlap corrections |
+| changed-isogeny-cycle-transport | ChangedIsogenyInput | literal degree-two transport; Chow four-channel identity versus class-only reduction |
+| commutative-higher-projection | CommutativeProjectionInput | suspended shuffle plus inherited A-infinity checks, not a geometric primitive solver |
+| rank-changing-metric-repair | RankChangingMetricInput | weighted sharp bound, rank-zero separator and exact coefficient repair |
+| hyperkahler-Dolbeault-obstruction | HyperkahlerDolbeaultInput | actual constant Dolbeault/curvature observers on the named projective torus |
+| Chern-support-normalization | ChernSupportInput | formal rank-two Chern correction and support inequality; no geometric producer supplied |
+
+Examples: `search-examples/t319-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. The status `constructed` means
+the analysis ran, not that every requested filler exists. In particular the
+Chern service explicitly does not construct a bundle or cycle.
+
+Query: `query "module cohomology ruler quartic overlap" --limit 2`.
+Grammar: `grammar --output-sort NativeStratifiedModuleAnalysis --limit 2`.
+Coordinates: `coordinates --id coord-t319-integral-Smith --limit 2`.
+Chart: `chart --request search-examples/t319-chart.json` (absolute paths with
+the launcher below). Current backend319 has237 native rules,249 interfaces,
+54 catalogue objects,45159 grammar records and1044 coordinates. All inherited
+services remain. Complete runtime dependency guards run before cached analyses.
+
+Twelve pre-proof questions yield71 capped source contacts. Six campaign-local
+post-proof sketches use depth4, at most2 holes and64 recursive calls per family;
+their exact companion checks retain missing geometric inputs. They are
+callable experiments, not autonomous default theorem discovery. No ranking
+gain or new generic source-record binding is claimed. Existing spectral,
+multiscale, reflective and abductive modes retain their documented boundaries.
+All15 broad benchmark gates remain open; automatic_promotions=0.
+
+Previous extension: Theory318. Eight literal constructors:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| native-von-Neumann-cohomology | ModuleCohomologyInput | actual weighted module complex, trace cohomology, primitive/range/gap flags and chart transport |
+| sharp-ruler-quartic | RulerQuarticInput | exact repaired Gram, local all-points bound, sharp jet and equality reconstruction |
+| branch-permutation-cycle-descent | NativeBranchPermutationInput | signed native channel transport and minimal class field on the named two-class pilot |
+| supported-nonproduct-Thom-comparison | SupportedGraphInput | actual nonproduct chain, supported caps, Cech period and puncture boundary flux |
+| terminating-higher-projection | TerminatingProjectionInput | all-arity coefficient A-infinity projection, not a filtered geometric DB square |
+| two-boundary-integral-response | TwoBoundaryIntegralInput | both complete elimination orders, all ties and noncyclic quotient memory |
+| logarithm-Cech-projection | CechProjectionInput | actual two-component overlap obstruction with independent projection module |
+| four-corner-graded-coherence | FourCornerInput | balanced M4 correspondence and retained octonionic parenthesization signs |
+
+Literal examples: `search-examples/t318-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. `constructed` means the analysis
+ran: the default module example has no L2 primitive, the default logarithm
+has no global correction, and the default Hodge class does not descend to B.
+Those flags must not be converted into positive realization claims.
+
+Query: `query "module cohomology ruler quartic overlap" --limit 2`.
+Grammar: `grammar --output-sort NativeModuleCohomology --limit 2`.
+Coordinates: `coordinates --id coord-t318-integral-Smith --limit 2`.
+Chart: `chart --request search-examples/t318-chart.json` (use absolute paths
+with the resource-aware launcher below). Backend/data318:229 native rules,
+241 interfaces,54 catalogue objects,45141 grammar records and1030 coordinates.
+All inherited services, including compositions, remain available. New
+runtime calls recheck the complete reviewed source closure before consulting
+warm mathematical caches; no generic atlas-record binding is introduced.
+
+Ten pre-proof semantic questions and80 bounded source contacts are preserved.
+Four manually shaped post-proof sketch families use depth3, up to2 holes and
+64 total recursive calls per family; eight exact probes retain their positive
+instances and separators. This develops executable mathematical receivers,
+not a demonstrated ranking gain or autonomous theorem discovery. Existing
+spectral/multiscale/abductive modes and their authority boundaries are unchanged.
+All15 broad benchmark gates remain open; automatic_promotions=0.
+
+Previous extension: Theory317. Nine literal constructors:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| native-channel-cycle-descent | NativeChannelFieldInput | actual combined normalization roots, native cycle-class minimal field; inspect realizability |
+| transverse-three-graph-chains | TripleGraphInput | actual shuffle chains and integral triple caps on the supplied product submodule |
+| geometric-filtered-comparison | ProjectiveBundleFilteredComparisonInput | strict-real filtered curvature obstruction, not a positive DB comparison |
+| singular-hom-comparison | SingularCoefficientHomInput | coefficient-CDGA SDR and arity-two correction, not native S,T |
+| complex-projective-chart-transport | ProjectiveChartsInput | exact Q(i) fibres of P2 charts/metrics/laws; tangent analysis is not a global splitting |
+| iterated-integral-minimum | IteratedIntegralInput | both complete orders, all minimizers and mod22 correction |
+| weight-law-spectral-family | WeightSpectralInput | power/flat law spectra, reduced determinant class and uniformity flags |
+| invariant-Laurent-primitive | InvariantLaurentInput | finite-isogeny descent, primitive or retained period obstruction |
+| noncentral-corner-correspondence | BalancedCornerInput | actual balanced corner multiplication; distinct modules, retained associator |
+
+Literal examples: `search-examples/t317-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the declared
+analysis ran; inspect negative flags before claiming the requested map exists.
+
+Query: `query "chart overlap period weighted law" --limit 2`.
+Grammar: `grammar --output-sort NativeProjectiveChartTransport --limit 2`.
+Coordinates: `coordinates --id coord-t317-integral-period --limit 2`.
+Chart: `chart --request search-examples/t317-chart.json` (use absolute paths
+with the host launcher below). Backend/data317:221 native rules,233 interfaces,
+54 catalogue objects,45122 grammar records and1017 coordinates. Earlier native
+services and documented compositions remain available.
+
+Theory317 replaces repeated historical engine reconstruction with one-pass
+declaration assembly. It preserves all inherited438 source pins,224 interfaces
+and212 rules exactly; full source/plan/registry checks remain active. A fresh
+wrapped process initialized in0.58s on this host; the old initialized-module
+constructor took182s. These are disclosed local runtime observations, not
+search-quality evidence or a cold/warm cross-process speedup ratio.
+
+Four manually shaped sketch investigations retain their pre-proof semantic
+questions and post-proof contracts. Eight exact probes expose intertwining,
+weight lower bounds, periods and integral congruence memory. Receiver-axis
+chart requests use actual carrier/coefficient/variance/receiver fields;
+operator-domain and realization belong in the receiver contract, not in
+invented V3 axis names. Unknown metadata and absent adapters do not become
+mathematical transports. The64-contact source review found useful partials
+but no source-origin theorem or demonstrated ranking gain. All15 broad
+benchmark gates remain open; automatic_promotions=0.
+
+Previous extension: Theory316. Eleven primitives and one composed interface:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| common-field-cycle-descent | CommonFieldCycleInput | actual normalized-product class descent, minimal field and trace; inspect realizability flag |
+| three-face-coherence | NativeThreeFaceChainInput | new simplex6 terminal-cochain totalization, separate graph-product comparison |
+| differential-filtered-transfer | DifferentialFilteredTransferInput | active odd differential, actual endpoint subalgebra, filtered operation |
+| relative-higher-Hom | RelativeHigherHomInput | G F^-1 on the actual target; first unary map must be invertible |
+| unimodular-lattice-transport | UnimodularLatticeTransportInput | transformed primitive port, all integral minimizers |
+| integral-Schur-minimum | IntegralSchurInput | exact congruence correction retained alongside real Schur form |
+| multiplicative-octonion-fold | OctonionFoldInput | analysis of product/unit/coisometry; constructed need not mean multiplicative |
+| local-octonion-repair | OctonionRepairInput | real local distance bound with supplied automorphism/radius guard |
+| diffuse-law-spectrum | DiffuseLawSpectrumInput | actual central weighted law spectrum, kernel, gap and reduced heat |
+| diffuse-law-Mellin | verified derived NativeDiffuseLawSpectrum | reduced Mellin strip and determinant, not arbitrary Fox-H integration |
+| invariant-polynomial-primitive | InvariantPolynomialFormInput | diagonal mu_m over Q; closed form gives invariant primitive; nonclosed is not a non-descent proof |
+| diffuse-law-to-Mellin | DiffuseLawSpectrumInput | two real constructors, checker budget2 |
+
+Literal examples: `search-examples/t316-<interface>-{inputs,request,goal}.json`
+for the ten raw primitives and the composed interface. The derived-only Mellin
+service is reached through the composed path, not a raw forged spectrum.
+Run `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1` (2 for the composed interface).
+Hostile and negative-analysis examples are retained separately.
+
+Query: `query "integral congruence weighted law spectrum" --limit 2`.
+Grammar: `grammar --output-sort NativeDiffuseLawMellin --limit 2`.
+Coordinates: `coordinates --id coord-t316-diffuse-law-ranks --limit 2`.
+Backend/data316:212 native rules,224 interfaces,54 catalogue objects,
+45102 grammar records and1001 coordinates. Declarations and numeric matches
+do not automatically bind atlas records to input ports.
+
+The frozen source review returned62/64 contacts and recovered useful partials,
+but no new construction originated in retrieval and no ranking gain was shown.
+Three post-proof sketches completed and one exposed an exact uniform-repair
+separator; do not label these autonomous discoveries. Source-selected hops0/2
+returned the same selected pairs. A relaxation ceiling with no supplied
+adapters or semantic axes does not authorize mathematical transport.
+All15 broad benchmark gates remain open; earlier services remain callable.
+
+### Resource-aware launcher
+
+Check `SETUP.md` first. On this audited host the working arithmetic backend is
+the local Sage10.9 Python through the glibc wrapper. Use a fresh disk-backed
+temporary directory if shared `/tmp` lacks space; never erase unrelated caches.
+
+```bash
+mkdir -p /home/ogi-agent/.cache/poly-complex
+task_tmp=$(mktemp -d /home/ogi-agent/.cache/poly-complex/search.XXXXXX)
+TMPDIR="$task_tmp" \
+PATH=/home/ogi-agent/.local/sage-10.9/bin:$PATH \
+SAGE_LOCAL=/home/ogi-agent/.local/sage-10.9 \
+SINGULARPATH=/home/ogi-agent/.local/sage-10.9/share/singular/LIB \
+PYTHONDONTWRITEBYTECODE=1 \
+PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly \
+/home/ogi-agent/.local/bin/glibc-local-run \
+/home/ogi-agent/.local/sage-10.9/bin/python \
+/home/ogi-agent/github/poly_complex/apoly/atlas_search.py \
+--config /home/ogi-agent/github/poly_complex/search-current.json info
+```
+
+The wrapper changes working directory: give scripts, configuration, examples
+and output paths absolutely. Cold full-source indexes can still take minutes;
+Theory317 native initialization is now subsecond on this host. Reuse a client for a bounded
+batch and close it afterward. Do not treat cold-start time as a failed theorem
+or benchmark it against a warm client without disclosure. System Python lacks
+the arithmetic libraries here. The historical launcher below is preserved;
+this host-specific addition is the tested current environment, not a universal
+installation requirement. Campaign-local manual/configuration snapshots retain
+the recipes actually used.
+
+Previous extension: Theory315. Ten primitives and two composed interfaces:
+
+| Interface | Required literal input | Output scope |
+|---|---|---|
+| supplied-isogeny-cycle | SuppliedIsogenyCycleInput: actual degree1..3 number-field maps, beta, channels and normalization roots | special-fibre native cycle recipe, not generic Hodge inversion |
+| coherent-relative-thom | NativeRelativeChainInput: named ball, endpoints, relative subcomplex, actual chain | all-chain two-face coherent complex; no arbitrary Chow return |
+| varying-linear-Hom | VaryingLinearHomInput: literal sparse f1, theta, gauges, arity<=5 | NativeVaryingLinearHomAnalysis; inspect positive_comparison and obstruction, not just constructed |
+| filtered-path-operation | FilteredPathInput: same coefficient object, W/F, endpoint polynomial, word | actual transferred operation and inclusion with full input provenance |
+| primitive-integral-family | PrimitiveIntegralPortInput: Z, primitive covector, boundary | saturated kernel and exact periodic minimum data |
+| primitive-integral-minimum | verified derived NativePrimitiveIntegralFamily | minimum and all minimizers |
+| octonionic-trace-module | OctonionicTraceInput: C, central-supported-octonionic-module, rational t in(0,1] | actual central module of trace8t; real-t theorem broader than literal service |
+| octonionic-multiplication-residual | verified derived NativeOctonionicTraceModule | product/fold/law-spectrum residuals; no ordinary associativity |
+| Grushin-spectral-mode | GrushinSpectralInput: nonzero integer mode, Hermite index0..32 | actual mean-zero Friedrichs mode, full zero mode explicitly excluded from heat claim |
+| bounded-isogeny-completeness | BoundedIsogenySystemInput: named system, degree3 | bounded affine/infinity multiplicity census |
+| primitive-port-to-minimum | PrimitiveIntegralPortInput | two actual constructors, budget2 |
+| octonionic-trace-to-residual | OctonionicTraceInput | two actual constructors, budget2 |
+
+Exact examples: search-examples/t315-{supplied-isogeny-cycle,
+coherent-relative-thom,varying-linear-Hom,filtered-path-operation,
+Grushin-spectral-mode,bounded-isogeny-completeness,hom-obstruction,
+metric,rdic}-{inputs,request,goal}.json. For metric and rdic CLI execution use
+their cli-goal.json files; the independent goal.json retains the pre-proof
+question label. Use native --request FILE --given FILE --execute --goal FILE
+--reviewer NAME --evidence DESCRIPTION --checker-budget 1 (2 for composed paths).
+The existing launcher below applies unchanged.
+
+Query: query "octonionic multiplication trace fold" --limit 2.
+Grammar: grammar --output-sort NativeOctonionicTraceModule --limit 2.
+Coordinates: coordinates --id coord-t315-law-spectrum --limit 2.
+Backend/data315:201 native rules,212 interfaces,54 catalogue objects;
+45081 grammar records and987 coordinates. New schemas may be proof contracts,
+not executable rules. Source matching supplies no automatic record binding.
+Two full prospective questions predate proof; all executions are post-proof.
+No autonomous discovery, learned gain or global recall improvement is claimed.
+All15 broad benchmark gates remain open. Earlier modes remain callable.
+
+Previous extension: Theory314. Eight primitives and two composed interfaces:
+
+| Interface | Literal input / guard | Output scope |
+|---|---|---|
+| degree-two-nonTate-cycle | DegreeTwoNonTateInput; Q, named degree2 locus, beta, two ±1 branches, both channels, exact map_kind and degrees2/64 | new special-locus native cycle recipe; not arbitrary class inversion |
+| higher-Hom-five-jet | NonminimalHomFiveInput; Q, named-nonminimal-Hom-arity-five, strict-source or transferred-source | complete named classification, positive witness or inherited obstruction |
+| filtered-bracket-memory | FilteredBracketInput; Q, named-Heisenberg-Grushin-filtered-law; case heisenberg or grushin | bracket/kernel-limit certificate, not analytic operator calculus |
+| finite-boundary-completeness | FiniteCompletenessInput; Q, named-finite-polynomial-completeness; case escape or trace | exact named family census, not all-cycle completeness |
+| quotient-differential-realization | QuotientDifferentialInput; Q, A2-mu2-Kahler-weight2; four integer coefficients | descent witness or cotorsion separator; constructed does not mean realizable |
+| coupled-boundary-family | IntegralBoundaryDatum; Z, coupled-three-state-integral-pencil; integer boundary≤256bits | actual complete76-residue family |
+| integral-boundary-minimum | derived NativeCoupledBoundaryFamily only | exact minimum and all minimizers |
+| nonproduct-thom-chain | derived NativeThomCapGraphSquare only | explicit non-product admissible PL ball, no Chow return |
+| boundary-to-integral-minimum | IntegralBoundaryDatum | two actual constructors; checker budget2 |
+| graph-to-nonproduct-ball | existing GeometricRepresentativeSquareInput | graph→cap→ball; checker budget3 |
+
+Exact fields: search-examples/t314-{nontate,higher-hom,filtered,finite,quotient,
+integral-boundary,nonproduct}-{inputs,request,goal}.json. Use the launcher below
+with native --request ... --given ... --execute --goal ... --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1 (2 for integral-boundary;3 for
+nonproduct). For integral-boundary CLI execution use
+search-examples/t314-integral-boundary-cli-goal.json, the matching translated
+goal. The other goal file retains the independent prospective goal used by
+the direct engine; its AST is identical but its label/status list differs.
+
+Query: query "filtered bracket integral boundary" --limit 2.
+Grammar: grammar --output-sort NativeDegreeTwoIsogenyNonTateCycleRecipe --limit 2.
+Coordinates: coordinates --id coord-t314-boundary-energy --limit 2.
+Backend/data314:191 native rules,200 interfaces,54 catalogue objects;
+45061 grammar records and972 coordinates. Ten native results and16 hostile/
+budget controls are frozen. Thirty-two source contacts were adjudicated,
+not automatically wired. Seven origin families, no learning/training gain,
+zero new source-record bindings, all15 broad benchmark gates open.
+The boundary semantic AST was frozen before proof; a required display label
+was repaired afterward before implementation. This is not an autonomous
+discovery claim. Earlier modes remain callable with their documented guards.
+
+Previous extension: Theory313. Four primitives and one composed interface:
+
+| Interface | Required input | Guarded output |
+|---|---|---|
+| nonTate-crosswise-cycle | NonTateCrosswiseInput: Q, named N2222-special receiver; beta, left/right, left_u/right_u="7/9", map="literal-u7over9-J-to-Ei" | special non-Tate family recipe, no uniform rank increment |
+| thom-cap-graph-square | NativeGraphSquareWitness produced by the existing graph constructor, not raw input | explicit integral NativeThomCapGraphSquare |
+| graph-square-to-Thom-cap | existing GeometricRepresentativeSquareInput | two-rule graph→cap path; checker budget2 |
+| nonminimal-hom-transport | NonminimalHomInput: Q, named-nonminimal-Hom-arity-three; case strict-source or transferred-source | positive arity3 repair or complete obstruction certificate |
+| coupled-integral-spectral | CoupledIntegralSpectralInput: Q, coupled-three-state-integral-pencil; frequency exact rational string | exact response, stage-domain flags and integral-glue guards |
+
+Exact receiver strings and all input fields are in
+search-examples/t313-{nontate,hom,hom-obstruction,spectral,thom}-{inputs,request,goal}.json.
+Use native --request ... --given ... --execute --goal ... --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1 (2 for thom). The cap interface
+expands two real constructors; the consumer checks the entire derived packet.
+An obstructed Hom certificate is a constructed result, not a constructed
+morphism. Non-Tate recipes require the labelled special locus and root
+choices; they do not validate unspecified numerical complex parameters.
+
+For source visibility: query "integral Thom cap nonminimal Hom" --limit 2.
+For declarations: grammar --output-sort NativeNonTateCrosswiseRecipe --limit 2.
+For coordinates: coordinates --id coord-t313-boundary-energy --limit 2.
+Current backend/data313:183 native rules,190 interfaces,54 catalogue objects,
+45044 grammar records and958 coordinates. Five positive paths and13 hostile/
+budget probes are in theory313-native-probes.json. The cap goal was frozen
+before its adapter existed and now executes unchanged; manual mathematics
+supplied that adapter. This is not autonomous theorem discovery or a learned
+holdout gain. Source-record bindings added:0; training off; all15 broad
+benchmark gates remain open; automatic_promotions=0. Earlier modes retain
+their documented scopes. Actual current CLI recipes are campaign-tested.
+
+Previous extension: Theory312. Five constructive services:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| geometric-representative-square | Z / P1-times-P1-graph-square | endpoints:four integers in−100..100, distinct in each pair |
+| cross-rank-interchange-law | finite-set / common-unit-interchange | horizontal,vertical:two tables of size1..8; unit:literal index |
+| strict-coherent-fold-test | Q / named-DGA-contraction | case:ideal-kernel or Heisenberg-times-circle |
+| varying-graph-arithmetic | Q / native-varying-graph-Tate-surface-block | beta:four residues; map:diagonal or anti-diagonal-two-isogeny; left,right:plus or minus |
+| nested-integral-fold | Z / nested-three-state-integral-fold | none; exact named nonsplitZ4 receiver |
+
+These return concrete graph-square recipes, finite law certificates, strict
+or obstructed fold certificates, native family recipes, and an integral
+gluing certificate. Graph outputs explicitly retain the parameter locus,
+root choices and deck/degree64 guards. They do not validate numerical s,t
+that were not supplied, solve arbitrary isogenies or increase the uniform
+Hodge count. Execution `status` and descriptive `recipe_status` are distinct.
+
+Examples: search-examples/t312-{square,interchange,fold,graph,integral,nonformal-fold}-{inputs,request,goal}.json.
+Use the launcher below with native --request ... --given ... --execute
+--goal ... --reviewer NAME --evidence DESCRIPTION --checker-budget 1.
+For source visibility: query "nested integral gluing extension" --limit 2.
+For declarations: grammar --output-sort NativeVaryingGraphRecipe --limit 2.
+For coordinates: coordinates --id coord-t312-nested-glue --limit 2.
+Interfaces and charts remain callable through their documented typed inputs.
+
+Backend/data312:179 supplied rules,185 interfaces,54 catalogue objects;
+11 added grammar schemas and8 coordinates. Six positive/fourteen hostile
+executions are recorded in theory312-native-probes.json. Six prospective
+predecessor questions produced24 adjudicated contacts, not autonomous proofs.
+Current source-record bindings added:0; learning remains disabled. Historical
+pilots and advanced modes retain their scopes. The final campaign validation
+tests documented dispatch routes and the current configuration. All15 broad
+benchmark gates remain open; automatic_promotions=0.
+
+Previous extension: Theory311. Four further reviewed literal services:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| native-diagonal-Fermat-cycle | Q / native-smooth-octic-diagonal-Fermat-constant-sector | beta:four residues; left,right:named compatible curve channels |
+| native-five-orbit-minimum | Z / actual-octic-five-new-minimum-orbits | parity_hex:one of84 registered full175 parity addresses |
+| changed-metric-dual-ports | Z / changed-native-K7-integral-metric | case:native_scaled_metric, native_one_mass_changed or coupled_scaled_receiver; ports:up to4 integer vectors |
+| named-Prym-boundary-recipe | Q / named-five-nodal-Prym-boundaries | root_index:literal integer0..4 |
+
+The diagonal service covers the128 newly proved constant directions; it
+returns an actual guarded correspondence recipe, not arbitrary class inversion.
+The minimum service is only the five new orbits (36min6,48min8); previous
+minimum-six service retains the old12. The ports have21 entries (22 for
+coupled), each integer in−8..8. Integer dual loads may raise outside the
+integer state lattice: ambient discriminant and native gluing labels differ.
+The boundary recipe includes the fifth-root choice, normalized-to-native
+elliptic scaling, half-pivot and symbolic normalization maps. It is not
+expanded Fourier cycles or an octic comparison. Fresh runtime pins guard
+all four services; literal coefficient/receiver/type mismatches reject.
+
+Current examples: search-examples/t311v2-{diagonal,minimum,ports,boundary}-{inputs,request,goal}.json.
+With the launcher below: native --request ... --given ... --execute --goal ...
+--reviewer NAME --evidence DESCRIPTION --checker-budget 1.
+Also tested: coordinates --id coord-t311-diagonal-growth and
+grammar --output-sort NativeRank128CycleRecipe --limit 2.
+Backend/data311:174 supplied rules,180 interfaces,54 catalogue objects;
+12 added grammar schemas and10 new guarded coordinates. Existing modes and
+historical pilots keep their previous scopes. No new source-record bindings.
+
+The five frozen predecessor questions yielded20 adjudicated contacts, not
+autonomous discoveries. Four positive/nine hostile engine runs are in
+theory311-native-probes-v2.json; full CLI checks in theory311-validation.json.
+The earlier v1 receipt is preserved: v2 adds the previously implicit root
+scaling/normalization to the boundary response. Exact same-lineage port-order
+tests do not establish learned or universal ranking gains. All15 broad
+benchmark gates remain open; automatic_promotions=0. search-current.json
+selects current routing; older sections describe their then-current state.
+
+Previous extension: Theory310. Four additional guarded services:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| native-genus3-cycle-recipe | Q / native-smooth-two-parameter-octic-constant-genus3-crossed-sector | beta:four residues; left,right:h1,h2,f+,f- with deck guards |
+| native-residual-minimum-six | Z / actual-octic-nonframe-minimum-six | parity_hex:one of12 registered full175 native parity addresses |
+| native-K7-integer-port-gluing | Z / native-K7-spectral-gluing | ports:1..4 lists of21 literal integers in−8..8 |
+| rank-one-rational-normalization | Q / literal-rank-one-idempotent | matrix:square1..8, pivot:[row,column], exact rational literals |
+
+The first returns a correspondence RECIPE for the proved all-fibre336
+cycle sector, not expanded equations or arbitrary Hodge-class inversion.
+Type-only sectors and incompatible elliptic channels reject. The minimum
+service covers exactly the12 native classes of minimum6, not the full lattice.
+The port service preserves the1536-class integer gluing and full21-state
+metric/operator data while reporting newly visible hidden modes. Matrix
+normalization is finite linear algebra, not a supplied Chow correspondence.
+
+The minimum/port defaults route through theory310_runtime.py, rechecking
+the separate transitive proof-code closure and byte-pinned receiver data on
+every call. The earlier committed core functions retain their narrower
+listed-dependency checks; use these wrappers for standalone current calls.
+
+Examples: search-examples/t310-{genus3,minimum,ports,normalization}-{inputs,request,goal}.json.
+With the documented launcher below, use native --request ... --given ...
+--execute --goal ... --reviewer NAME --evidence DESCRIPTION --checker-budget 1.
+Also tested: coordinates --id coord-t310-nonfermat-growth and
+grammar --output-sort NativeRank336CycleReceiver --limit 2.
+Live backend/data Theory310:170 rules,176 interfaces,54 catalogue objects.
+Eight new coordinates and12 schemas retain full receiver guards. Frozen
+predecessor retrieval had20 adjudicated contacts:2 useful premises,2 recoveries,
+7 partial,9 unrelated; no new bindings or autonomous discovery credit.
+Four positive executions and9 hostiles are in theory310-native-probes.json.
+Full CLI validation: theory310-validation.json. All15 broad benchmark gates
+remain open; automatic_promotions=0. Earlier sections describe then-current
+capabilities; search-current.json selects the actual current backend.
+
+Previous extension: Theory309. Three additional exact literal services:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| native-nonlinear-sharp-selection | F2 / actual-octic-native-sharp-class | tail:48 literal integer bits in the native code |
+| integral-K7-core-reduction | Z / addressed-K7-integral-core | degree:1..8, port:20 literal integers in -8..8 |
+| rational-factor-retraction | Q / rational-rectangular-factor-retraction | u,v:opposite composable matrices, dimensions1..16, uv idempotent |
+
+Selection returns a sharp COSET CLASS and an exact full175 integer numerator
+(the vector is half that numerator), with full123 address and minimum4wt.
+The section is equivariant and nonlinear; its particular vector output need
+not be equivariant. Arbitrary48-bit words outside the code are rejected.
+Current selection uses theory309_selection_v2.py: the reviewed packet and
+source/producer hashes are checked on every call, without a receiver cache.
+The core reduction retains integral reconstruction and torsion; cancelling
+unit chain pairs is not discarding their metric or spectral response.
+Retraction returns q=v(uv)u and maps a=(uv)u,b=v(uv). It is finite rational
+linear algebra, not an automatically supplied Chow correspondence.
+
+Examples: search-examples/t309-{selection,reduction,retraction}-{inputs,request,goal}.json.
+Use the launcher below with native --request ... --given ... --execute
+--goal ... --reviewer NAME --evidence DESCRIPTION --checker-budget 1.
+Literal receiver and coefficient hostiles reject. Rational literals retain
+the512-bit coefficient cap; floats and expression strings are not accepted.
+Live data/backend Theory309:166 rules,172 interfaces,54 catalogue objects.
+Seven new coordinates and ten grammar entries expose the proved receivers.
+Frozen retrieval:16 manually adjudicated predecessor contacts; bindings0.
+The three post-proof executions demonstrate operation, not ranking gain.
+Receipts: theory309-native-probes.json and theory309-validation.json.
+All15 broad benchmark gates remain open; automatic_promotions=0.
+Older blocks describe their THEN-current scope; search-current.json selects
+the actual live backend. For the now-executable native octic section use
+the new service above, not the generic Theory308 carry-group service below.
+
+Previous extension: Theory308. Two exact literal services with DIFFERENT
+coefficient types:
+
+| Interface | Coefficient / receiver | Additional fields |
+|---|---|---|
+| binary-code-carry | F2 / finite-binary-code-carry-group | H,left,right |
+| native-K7-CW-spring | Z / addressed-K7-CW-spring | degree,mode,port |
+
+Carry H is a full-row-rank binary matrix with1..8 rows and1..64 columns.
+Each address is {tail,carry}: literal integer bit lists of the corresponding
+lengths; tails must lie in ker H. The result is an abstract finite group
+certificate and support-syndrome membership, NOT a lattice minimum. The
+native octic frame/norm binding remains an exact Sage companion and proof.
+
+CW degree is a literal integer1..8; mode is incidence or weight; port is
+facet or balanced. It uses the pinned addressed K7 differential, computes
+chain and energy internally, and returns integral homology with the lift
+guard. Same energy can have different
+integral torsion. This is a genuine CW construction backed by a written
+attaching-map argument, not a regular-polyhedral realization or a
+homology-preserving refinement of the original K7 boundary. The balanced
+top attachment is an existence theorem, not an explicit coordinate map.
+
+Use search-examples/t308-{carry,cellular}-{inputs,request,goal}.json with the
+maintained launcher below. Live backend/data Theory308;163 rules,
+169 interfaces,54 catalogue objects. Four hostile coefficient/receiver
+fixtures reject. Six new typed coordinates and mathematical schemas expose
+the native carry, sharp-norm obstruction and actual Chow graph-projector
+result without automatically supplying their hypotheses. Four frozen
+questions/16 source contacts and two post-proof constructor probes establish
+scoped operation, not improved ranking or autonomous discovery. Added
+historical source-to-port bindings:0. Receipts: theory308-native-probes.json,
+theory308-contact-agent.json, theory308-validation.json.
+automatic_promotions=0. Older blocks describe their THEN-current scope;
+search-current.json alone selects the actual live backend.
+
+Previous extension: Theory307. Three exact literal services, each requiring
+coefficient Q and the named receiver:
+
+| Interface | Receiver | Fields |
+|---|---|---|
+| rational-sign-projectors | finite-rational-commuting-involutions | generators (1..4 commuting involutions, size1..16) |
+| one-sided-projector-repair | rational-one-sided-projector-flag | P1,P2,E (common size1..16) |
+| port-complete-gluing | rational-port-complete-gluing | components,coupling,probes |
+
+Component fields are K,G,external,ports. At most4 components,24 total states,
+4 external columns total,4 joint ports per component,8 spectral probes.
+Metrics must be positive definite; energies and coupling symmetric. All
+future coupling ports must be retained before reduction. Stored spectral
+factors alone do not encode incidence of an arbitrary future port.
+Exact rational literals only,512-bit coefficient cap; no floats or expressions.
+Sign-projector output is a finite representation certificate, not a Chow
+realization. Repair checks actual one-sided idempotent equations, not just
+ranks. Port gluing is energy coupling, not native cellular attachment.
+
+Use search-examples/t307-{characters,projectors,metric}-{inputs,request,goal}.json
+with the maintained launcher below. Live backend/data Theory307;
+161 rules,167 interfaces,54 catalogue objects. Integral norm minima and
+rational Prym coefficient descent are proved/source-scoped schemas, not
+generic executable cycle or saturation algorithms. The Sage exact norm
+companion requires actual rational matrix inputs and rejects floating LDL.
+Six frozen questions/24 contacts were manually adjudicated; three supplied
+construction probes and six hostile engine checks show operability, not
+ranking gains, autonomous discovery or historical source bindings.
+Receipts: theory307-native-probes.json, theory307-contact-agent.json,
+theory307-validation.json. automatic_promotions=0.
+
+Previous extension: Theory306. Seven new explicit literal interfaces. Each
+requires `coefficient: Q` and exactly the named receiver/fields; no source-ID
+casts, inferred module, geometric witness or port binding is permitted.
+
+| Interface | Receiver | Additional fields |
+|---|---|---|
+| `marked-ruler-deformation` | `native-marked-ruler-deformation` | R,rho,a,b,point[3],direction[3] |
+| `finite-module-deformation` | `finite-matrix-module-deformation` | matrix_size,projection_rank |
+| `permitted-singular-construction` | `singular-marked-ruler-permitted-operations` | R,rho,a,b,midpoint,allowed |
+| `separate-rational-Ore-jet` | `native-separate-rational-Ore-jet` | precision,terms |
+| `ordered-Heisenberg-swap` | `ordered-Heisenberg-swap` | elements[3][4],scales[3] |
+| `shared-noisy-witness` | `shared-noisy-native-triangle-witness` | epsilon,codes,samples,geometry |
+| `minimal-observed-pencil` | `rational-dual-load-observed-pencil` | K,G,C |
+
+The supplied example prefixes are respectively `t306-deformation`,
+`t306-module`, `t306-construction`, `t306-rational`, `t306-ordered`,
+`t306-witness`, `t306-pencil` under `search-examples/`, each with
+`-inputs.json`, `-request.json`, `-goal.json`. Use the maintained launcher
+below. The output sorts and exact schemas are recorded in those examples.
+
+Deformation requires a native rational stop and tangent direction and returns
+the actual relation complex and second-order obstruction, not a motion.
+Module uses1<=projection_rank<=matrix_size<=8 and actual pM_n coefficients.
+Construction emits only declared rational/add/mul/div/sqrt steps on the
+singular chart, not a global root or physical-motion algorithm.
+Rational Ore accepts Q[C] polynomial/inverse tokens through degree4,
+precision1..5,16 terms,8 tokens/word,48 tokens total; mixed denominators reject.
+Ordered coordinates/scales are integers with absolute value<=10^6.
+Shared witness checks one/two positive-height rational geometries against all
+2m negative-frequency2x2 sample boxes simultaneously;512-bit input cap.
+The pencil takes rational symmetric K, positive G, n<=24 and1..4 dual-load
+columns C; it retains a hidden-spectrum sidecar. All other rational fields
+use the inherited bounded exact literal parser, not executable strings.
+
+Current backend/data: Theory306;158 rules,164 interfaces,54 catalogue objects.
+Noisy bounded witness *search* and composed K7 refinement remain callable
+Python companions. EML is a checked938-gate native pilot, not a general-purpose
+fast jet or implicit-root service. Integral norm and Prym schemas are reviewed
+mathematical routes, not automatic saturation/Chow constructors.
+Ten predecessor questions/60 source contacts were manually adjudicated;
+16 post-proof sketches and seven supplied executions test operability, not
+autonomous discovery, new historical bindings or measured ranking gain.
+Receipts: theory306-native-probes.json, theory306-search-reviewed.json,
+theory306-sketch.json, theory306-validation.json. automatic_promotions=0.
+Previous blocks describe their THEN-current scopes; immutable campaign-local
+snapshots remain unchanged. search-current.json selects the actual backend.
+
+Previous extension: Theory305. Four new explicitly supplied interfaces:
+
+- `noisy-triangle-certified-enclosure`: NoisyTriangleEnclosureInput →
+  NoisyTriangleEnclosureCertificate. Fields epsilon,codes,samples,coefficient=Q,
+  receiver=noisy-addressed-native-triangle-model. One to four positive distinct
+  codes, positive intervention, exactly2m distinct negative-frequency samples
+  {z,response(2x2),entry_error>=0}. Literal integers/fractions,512-bit input cap.
+  Certifies coefficient/pole/residue/geometry boxes for EVERY compatible native
+  model, not existence. Tests remaining matrix samples and constant energy;
+  overlapping poles/insufficient error separation refuse certification.
+- `native-Laurent-C-Ore-jet`: NativeLaurentOreInput →
+  NativeLaurentOreCertificate. Fields precision(1..7),terms,coefficient=Q,
+  receiver=native-completed-Laurent-C-Ore-jet. Same32-term/12-token/96-total
+  limits as the polynomial service, adding Cinv to C,e,s,u,uinv. Only the
+  actual completed C inverse is implemented; all-univariate localization is
+  a written theorem, not a parser for arbitrary rational expressions.
+- `Work2-K7-metric-refinement`: Work2K7MetricRefinementInput →
+  Work2K7MetricRefinementCertificate. Fields filled,weighted,retain_facet
+  (literal booleans),coefficient=Q,receiver=addressed-Work2-K7-chain. Uses the
+  pinned actual K7 incidence. Preserves harmonic metric and retains eliminated
+  pencil/reconstruction; one retained mode is not the complete spectrum.
+- `ordered-Heisenberg-Massey-evaluation`: OrderedHeisenbergMasseyInput →
+  OrderedHeisenbergMasseyCertificate. Fields g,h (four integers),scaling
+  (three integers p,q,r),coefficient=Q,
+  receiver=ordered-integral-Heisenberg-circle-nerve. Absolute integer cap10^6.
+  Evaluates the integral ordered cocycle and the exact coboundary correction
+  under (px,qy,pqz,rt), not an arbitrary Massey triple or strict DGA map.
+
+Use `search-examples/t305-{noisy,laurent,k7,ordered}-`
+`{request,inputs,goal}.json` with the maintained launcher below. Counts151/157/54
+(rules/interfaces/catalogue); backend/data Theory305. Independent goal,
+reviewer, evidence and checker budget remain mandatory. No source-ID casts.
+Six frozen predecessor questions (36 contacts),12 post-proof sketches and four
+supplied constructions do not establish autonomous discovery or ranking gain.
+The finite quadratic quotient is searchable as a reviewed mathematical schema
+and coordinate packet; it is not an executable saturation algorithm.
+Current receipts: theory305-native-probes.json, theory305-search-reviewed.json,
+theory305-sketch.json, theory305-validation.json. automatic_promotions=0.
+Prior blocks describe their THEN-current scope. Frozen prior manual snapshots
+are unchanged; search-current.json alone chooses the live backend/data.
+
+Previous extension: Theory304. Four new explicitly supplied interfaces:
+
+- `quotient-cycle-refinement`: QuotientCycleRefinementInput →
+  QuotientCycleRefinementCertificate. Fields dimensions=[lower,middle,upper]
+  (each0..64), down,up,core,lower_core,mode=kernel|support,
+  coefficient=Q,receiver=finite-rational-quotient-refinement. Matrices contain
+  exact integers or integer/fraction strings, never floats or expressions.
+  Coordinate cores are sorted distinct index lists. Checks down*up=0 and the
+  subcomplex condition, then retains quotient cycles and all incoming boundaries.
+  Preserves the NAMED rational homology degree, not integral torsion or metrics.
+- `sampled-triangle-response-inverse`: SampledTriangleResponseInput →
+  SampledTriangleInverseCertificate. Fields epsilon,codes,samples,coefficient=Q,
+  receiver=sampled-addressed-triangle-response. One to eight addressed positive
+  distinct codes; exactly2m samples {z,response} with distinct negative z and
+  symmetric2x2 responses. Integer/fraction literals, at most512bits. Reconstructs
+  poles from samples and checks full native energy. Collisions require another
+  intervention. No noisy extraction or unrestricted black-box authentication.
+- `native-curved-Ore-jet`: NativeCurvedOreInput → NativeCurvedOreCertificate.
+  Fields precision(1..7),terms=[{coefficient,word}],coefficient=Q,
+  receiver=native-polynomial-curved-Ore-jet. Words use C,e,s,u,uinv; at most32
+  terms,12tokens each,96total. Coefficients have numerator/denominator<=10^6;
+  intermediate normal terms<=4096. Retains curvature and word order. No C
+  inverse or coefficient-section assertion; Laurent-u equality is a symbolic
+  shadow, not an oracle for nonvanishing in the actual quadratic field.
+- `Heisenberg-Massey-defining-system`: HeisenbergMasseyInput →
+  HeisenbergMasseyCertificate. Fields circle(bool),triple(three coordinate rows
+  of length3 or4),scaling(null or four nonzero integers of absolute value<=64),
+  coefficient=Q,receiver=native-Heisenberg-defining-system. All top-level fields
+  including nullable scaling are required by this interface. Triple one-forms
+  must be closed and adjacent products exact. Calculates the whole affine
+  Massey set. Optional circle-product scaling must preserve the group law;
+  constructed output can correctly report holomorphic=false or nontrivial=false.
+
+Use `search-examples/t304-{quotient,samples,curved,massey}-`
+`{request,inputs,goal}.json` with the launcher below. Current counts147/153/54
+(rules/interfaces/catalogue); backend/data Theory304. No source-ID casts.
+Independent goal, reviewer, evidence and checker budget remain mandatory.
+Eight predecessor questions (48 contacts),16 post-proof sketches and the
+four supplied services are not autonomous-discovery or ranking-gain evidence.
+The quotient method is callable on actual chains, not automatically applied
+to the atlas or its hypothetical spectral charts. Current receipts:
+theory304-native-probes.json, theory304-search-reviewed.json,
+theory304-sketch.json, theory304-validation.json. automatic_promotions=0.
+Every following extension block describes its THEN-current scope and counts;
+the maintained search-current.json alone selects the current backend/data.
+
+Previous extension: Theory303. Three new explicitly supplied interfaces:
+
+- `factored-octic-cycle-coordinates`: FactoredOcticCoordinateInput →
+  FactoredOcticCoordinateCertificate. Fields character (even length2..16,
+  entries1..7, full unit orbit middle), pairings (one to four literal rationals),
+  membership, coefficient=Q,
+  receiver=standard-fermat-octic-intrinsic-orbit-pairings.
+  membership=null returns the ORBIT PROJECTION conditional on actual intrinsic
+  pairings, not an arbitrary whole class or numerical-period conversion.
+  Optional membership={receiver:native-orbit-cycle-combination,coefficients:[...]}
+  explicitly constructs that orbit class and checks the pairings against its
+  exact Gram matrix. The scoped Chow-projector equality uses the precise
+  finite-dimensional-motive/nilpotence source premise, not a claim that the
+  checker proves the source theorem. The graph-average circuit is compact;
+  expanding its actual cycles can still be exponential.
+- `native-octic-projective-family`: OcticProjectiveFamilyInput →
+  NativeOcticProjectiveFamily. Fields blocks (exactly two surface4/six6),
+  chart=finite|reciprocal, parameter (rational), component=plus|minus,
+  coefficient=Q,receiver=fixed-fermat-octic-two-block-projective-family.
+  Reciprocal parameter0 constructs infinity with actual cofactors. Equations
+  live in Q(i,a) inside C, i²=-1,a⁴=2, fixed roots: rational input does not
+  assert descent to Q. Native flat saturated CI fibers need not be smooth,
+  reduced or irreducible; the Hilbert components themselves are smooth.
+- `native-coefficient-curvature`: NativeCoefficientCurvatureInput →
+  NativeCoefficientCurvatureCertificate. Fields x,y,coefficient=Q,
+  receiver=native-fixed-E-degree-two-prefix-corrections. Each correction has
+  numerator sparse terms and denominators [{prefix,source}]. Source is a
+  nonzero Q[b,s] polynomial; prefix0,1,2 only. Numerator powers are ordered
+  b,s,u,Y1,Y2; only u may have negative powers. Max24 terms,8 denominators,
+  coefficient cap10^6, powers0..4 (u:-4..4). Returns the exact residual -1/u
+  in the native diagonal quotient for these corrections. This is not a
+  general ideal-membership algorithm or exclusion of all K sections.
+
+Use `search-examples/t303-{coordinate,projective,curvature}-`
+`{request,inputs,goal}.json` with the launcher below. Counts143/149/54
+(rules/interfaces/catalogue); backend/data Theory303. Literal inputs only:
+no source-ID casts, Boolean/float rationals or assertion-only membership.
+Independent goal, reviewer, evidence and checker budget remain mandatory.
+Six predecessor source questions and ten post-proof charts do not establish
+new autonomous discovery or learned gains. Current receipts:
+theory303-native-probes.json, theory303-search-reviewed.json,
+theory303-sketch.json, theory303-validation.json. automatic_promotions=0.
+
+Previous extension: Theory302. Three new explicitly supplied interfaces:
+
+- `conditional-triangle-interval-recovery`: TriangleSpectralEnclosureInput →
+  ConditionalTriangleEnclosures. Fields epsilon,codes,observations,coefficient=Q,
+  receiver=conditional-native-triangle-spectral-enclosures. Each observation
+  has lambda,lambda_error,residue(2x2),residue_entry_error. Disjoint positive
+  pole boxes and positive total residue required. Returned coordinate bounds
+  are CONDITIONAL on one native response in the boxes; they certify neither
+  native existence nor extraction from noisy frequency data.
+- `native-octic-skew-join`: OcticSkewJoinInput → NativeOcticSkewJoin.
+  Fields blocks (one to four point2/surface4/six6),upper_entries,
+  coefficient=Q,receiver=fixed-fermat-octic-skew-join-family. Rational skew
+  parameters construct actual fixed-Fermat CI equations. Output retains
+  Q(i,a,eta), i²=-1,a⁴=2,eta⁸=-1 with fixed root choices; input Q does not
+  assert the equations are defined over Q. Fibers need not be smooth/integral.
+- `native-completed-word-jet`: CompletedWordJetInput → NativeCompletedWordJet.
+  Fields precision(1..9),expression,coefficient=Q,
+  receiver=native-completed-free-word-jets. Strict finite noncommutative
+  grammar const/generator/add/mul/neg/inverse_one_minus; indices0..16.
+  Inversion requires zero augmentation. Native ordinary I-adic jets, not
+  a filtered K section, analytic limit or solid completion.
+
+Use `search-examples/t302-{interval,join,words}-`
+`{request,inputs,goal}.json` with the launcher below. Counts140/146/54
+(rules/interfaces/catalogue); backend/data Theory302. Services are literal
+bounded instances, never implicit casts from source IDs. Independent goal,
+reviewer, evidence and checker budget are mandatory. Six predecessor queries
+and ten authored charts are not autonomous-discovery or learned-gain evidence.
+Current receipts: theory302-native-probes.json, theory302-search-reviewed.json,
+theory302-sketch.json, theory302-validation.json. automatic_promotions=0.
+
+Previous extension: Theory301. Three new explicitly supplied interfaces:
+
+- `active-triangle-response-inverse`: ActiveTriangleResponseInput →
+  ActiveTriangleInverseCertificate. Fields epsilon,codes,constant_block,
+  poles=[{pole,residue}], coefficient=Q,
+  receiver=addressed-active-mass-triangle-response. One to eight distinct
+  positive codes, positive probe, complete separated-pole response. Checks
+  normalized rank-one residues, recovered code addresses and constant energy;
+  reconstructs the native metric from response data, not a hidden geometry copy.
+- `finite-active-triangle-probes`: ActiveTriangleFamilyInput →
+  FiniteActiveProbeCertificate. Fields apices=[[p,h],...],codes,coefficient=Q,
+  receiver=addressed-active-mass-triangle-family. Simulates a finite separating
+  family on GIVEN geometry. This is not an unknown-geometry discovery service.
+- `fermat-octic-block-producer`: EvenOcticCharacterInput →
+  EvenOcticBlockProducer. Fields character,coefficient=Q,
+  receiver=standard-fermat-octic-even-dimensional. Even length2..16 and whole
+  rational unit orbit Hodge checked. Returns actual native block-CI recipes,
+  not numerical period coordinates or a general/deformed-fibre Hodge theorem.
+
+Use `search-examples/t301-{inverse,probes,blocks}-`
+`{request,inputs,goal}.json` with the launcher below. Current counts:
+137 rules/143 interfaces/54 catalogue objects; backend/data Theory301.
+Literal rational scalars have reduced numerator/denominator caps10^6.
+No source IDs, parser expressions, booleans or floats are accepted as data.
+An independent goal, reviewer, evidence and checker budget remain mandatory.
+
+Exact active probes remove a passive fold ambiguity by supplying additional
+native observations; they do not prove passive uniqueness, unknown-incidence
+recovery or noisy stability. Prefix-localized tensor and block-join proofs are
+available as guarded mathematical schemas, not arbitrary record-to-port casts.
+Six predecessor-data questions yield36 exact source contacts; ten authored
+multi-input charts preserve missing native inputs and conditional plans.
+No autonomous theorem discovery, automatic binding or learned-ranking gain.
+
+Current receipts: `theory301-native-probes.json`,
+`theory301-search-reviewed.json`, `theory301-sketch.json`,
+`theory301-validation.json`. automatic_promotions=0.
+Historical blocks retain their then-current scope and counts.
+
+Previous extension: Theory300. Three new explicitly supplied interfaces:
+
+- `singular-marked-ruler-exact`: SingularMarkedRulerInput →
+  SingularMarkedRulerCertificate. Fields R,rho,a,b,s,coefficient=Q,
+  receiver=singular-oriented-marked-ruler-stop. Positive radii and q=0
+  checked. Returns zero, one or two actual native lifts. The old regular
+  stop service keeps its q!=0 contract; chart rejection is not nonexistence.
+- `multi-apex-response-exact`: MultiApexResponseInput →
+  MultiApexResponseCertificate. Fields apices=[[p,h],...],coefficient=Q,
+  receiver=unit-base-independent-triangle-family. One to eight apices with
+  positive height. Computes the full addressed rational response, pole
+  multiplicities and moment fibres. Three equal heights need not determine
+  their geometry. More than two incident triangles need not be planar.
+- `fermat-octic-producer-route`: FermatOcticCharacterInput →
+  FermatOcticProducerRoute. Fields character=[a0,...,a5],coefficient=Q,
+  receiver=signed-fermat-octic-fourfold-at-zero. Six integers1..7 with
+  sum0 mod8 and ALL unit conjugates middle type. Returns a signed-coordinate
+  construction recipe, not numerical cycle coordinates or all-fibre cycles.
+
+Use `search-examples/t300-{singular,response,fermat}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Counts:
+134 rules/140 interfaces/54 catalogue objects; current backend/data Theory300.
+Metric scalars are literal reduced rationals with numerator/denominator
+caps10^6. Boolean/Float/expression inputs, extra fields and source IDs reject.
+Planning is not execution; supply independent goal, reviewer, evidence and
+checker budget as in the established recipes below.
+
+Current atlas/grammar/coordinate/chart services use append-only Theory300.
+Six frozen predecessor-data questions yield36 checked source occurrences;
+ten authored guarded charts retain missing native inputs. No source-record
+binding, autonomous theorem discovery or learned ranking improvement is claimed.
+The Fermat Hodge receiver is now exhausted by actual cycle producers, a
+constructive realization of a known classical case. All-fibre/general Hodge,
+integral halves and numerical divisor coordinates remain separate debts.
+New native word-layer and metric-fibre schemas are proved at their stated
+receivers, not executable casts from arbitrary atlas records.
+
+Current receipts: `theory300-native-probes-v2.json`,
+`theory300-search-reviewed.json`, `theory300-sketch.json`,
+`theory300-validation.json`. automatic_promotions=0.
+Historical blocks describe their then-current scope and counts.
+
+Previous extension: Theory299. Three new explicitly supplied interfaces:
+
+- `marked-ruler-stop-exact`: MarkedRulerStopInput → MarkedRulerStopCertificate.
+  Fields R,rho,a,b,s,coefficient=Q,receiver=oriented-marked-ruler-stop.
+  Positive radii, nonzero inverse-chart denominator and exact polynomial root
+  are checked. Returns placement, Jacobian/Hessian and collision data.
+  A rejected singular chart need not mean geometric nonexistence; a Hessian
+  zero mode need not mean nonlinear flexibility.
+- `metric-triangle-gluing-exact`: MetricTriangleGluingInput →
+  MetricTriangleGluingCertificate. Fields p,h,q,k,coefficient=Q,
+  receiver=two-euclidean-triangles-unit-interface. Positive heights and
+  common unit edge give actual finite-element stiffness. Returns the Schur
+  response AND lost interpolation/vertical-energy data. Static response
+  alone does not recover the horizontal shape.
+- `full-gauge-image-exact`: FullGaugeImageInput → FullGaugeImageCertificate.
+  Fields blocks,coefficient=Q,receiver=finite-square-coefficient-frame.
+  One to eight bounded rational square matrices; sum c_i^T c_i=I.
+  Reports full-unitary IMAGE invariance separately from equivariance for
+  the original conjugation action. Constructed need not mean either is true.
+
+Use `search-examples/t299-{stop,triangle,gauge}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Counts:
+131 rules/137 interfaces/54 catalogue objects; backend/data Theory299.
+Stop/triangle scalars have reduced numerator/denominator caps10^6. Gauge
+matrices use inherited bounded rational syntax, not that same denominator
+cap. Floats, arbitrary expressions, Boolean inputs and source IDs reject.
+Literal data are required; historical records are not automatically bound.
+
+Latest atlas/grammar/coordinate/chart services use append-only Theory299.
+Nine frozen predecessor-data queries produced54 checked source occurrences,
+not autonomous new constructions. Ten authored multi-input charts keep
+native Theta, boundary correction, half-cycle producer, addressed response
+and original-equivariance requirements visible. No new learned/spectral
+ranking default or whole-atlas composability claim is introduced.
+
+New proof schemas include actual nonTate32 cycle receivers, index-four
+integral lattice gluing, marked-ruler reconstruction, strict right-K conormal
+localization and continuous Heisenberg higher operations. Total10203 and
+complement4504 are projector ranks, NOT counts of rational Hodge classes.
+Exact algebra, scoped geometric proof, numerical conditioning and four
+Lean kernels retain distinct authority. No global constructibility or Hodge
+claim follows from the metric source.
+
+Current receipts: `theory299-native-probes.json`,
+`theory299-search-reviewed.json`, `theory299-sketch.json`,
+`theory299-validation.json`. automatic_promotions=0.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory298. Three new explicitly supplied interfaces:
+
+- `nested-coisometry-exact`: NestedCoisometryInput →
+  NestedCoisometryCertificate. Fields d1,d2,w0,w1,w2,v0,v1,v2,
+  coefficient=Q, receiver=finite-rational-nested-coisometry.
+  Literal1..8 by1..8 matrices; source chain and coisometries checked.
+  Returns the full two-stage curvature history. Final zero does not prove
+  intermediate zero, acyclic kernel or quasi-isomorphism.
+- `relative-gauge-moment-exact`: RelativeGaugeMomentInput →
+  RelativeGaugeMomentCertificate. Fields a,blocks,coefficient=Q,
+  receiver=finite-rational-relative-gauge. One to eight coefficient matrices,
+  K=sum c_i^T c_i=1. Computes the commutant, dependency projection and
+  full/relative moments. Nonzero full residual is a valid certificate;
+  no full-unitary gauge equivalence or smooth-stratum existence is inferred.
+- `overlap-circulation-response-exact`: OverlapCirculationResponseInput →
+  OverlapCirculationResponseCertificate. Fields weights=[w1,w2],
+  coefficient=Q, receiver=addressed-two-triangle-response. Two positive
+  literal rationals, reduced numerator/denominator at most10^6. Fixed actual
+  triangles012,123; hides edges02,12. Returns matrix response overQ(z),
+  weighted spectrum and joint/sequential elimination. Poles need not be
+  eigenvalues; no arbitrary filler or group/tube binding.
+
+Use `search-examples/t298-{nested,relative,overlap}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Counts:
+128 rules/134 interfaces/54 catalogue objects; backend/data Theory298.
+Matrices use the inherited strict bounded rational syntax; floats, Boolean
+entries, arbitrary expressions and source IDs are not literal inputs.
+Outer constructed status certifies computation, not vanishing of defects.
+
+All current source/grammar/coordinate/chart services use append-only T298
+data. Eight frozen predecessor-data queries yielded48 anchored review
+occurrences: chiefly inherited mechanisms, useful guards and near-matches,
+not autonomous new constructions. Eight authored multi-input charts retain
+acyclic-kernel, dependency-image, commutant, bistochastic and coefficient
+premises. No learned default or source-record binding has been introduced.
+
+New proof schemas expose the saturated integral rank343 plane image,
+rank8 non-Tate correspondence, explicit Work2 power-family homotopies,
+continuous piecewise-smooth receiver and relative-gauge presentation.
+Rank10179 is an algebraicity RECEIVER rank, not the number of Hodge classes.
+Actual numeric marked graph columns and the general Hodge benchmark remain
+open. Every proof schema requires its own stated geometric/analytic inputs.
+
+Current receipts: `theory298-native-probes-reviewed.json`,
+`theory298-search-reviewed.json`, `theory298-sketch.json`,
+`theory298-validation.json`. automatic_promotions=0.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory297. Three new explicitly supplied interfaces:
+
+- `projection-incidence-exact`: ProjectionIncidenceInput →
+  ProjectionIncidenceCertificate. Fields projection,blocks,coefficient=Q,
+  receiver=finite-rational-projection-incidence. Literal bounded rational
+  matrices, symmetric idempotent target projection. Returns the frame
+  operator, exact residual and, when the target range is full, a rational
+  dual. A constructed certificate need NOT report a Parseval frame.
+  Does not infer von Neumann dimension or multiplication compatibility.
+- `chain-coisometry-leakage-exact`: ChainCoisometryInput →
+  ChainCoisometryCertificate. Fields d1,d2,w0,w1,w2,coefficient=Q,
+  receiver=finite-rational-chain-coisometry. Checks d1*d2=0 and all three
+  coisometries, then computes the compressed boundary and its square.
+  NONZERO boundary square is a valid negative certificate, not a chain map.
+- `octic-integral-scheme-assembly-exact`: OcticIntegralSchemeInput →
+  OcticIntegralSchemeCertificate. Four integer basis_coefficients of
+  absolute value at most32, coefficient=Z,
+  receiver=Fermat-octic-saturated-8ABCD. Returns explicit signed schemes
+  and inverse-image substitutions in the reviewed marked lattice. The
+  target is the SIGNED Fermat equation
+  `x0^8+x1^8+x3^8+x4^8-x2^8-x5^8=0`, not the all-plus coordinate model.
+  Fixed-scheme admissibility uses the reviewed theorem. No arbitrary Hodge
+  membership, marking authentication or graph-column calibration is implied.
+
+Use `search-examples/t297-{projection,leakage,cycles}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Counts are
+125 rules/131 interfaces/54 catalogue objects; backend/data Theory297.
+Exact input sorts and bounded syntax are mandatory. Historical record
+addresses do not automatically bind to these ports. Inspect inner verdicts.
+
+All current source/grammar/coordinate/chart services use the append-only
+Theory297 data. Lazy direct source indexing and ranking remain unchanged.
+The six frozen predecessor-data source questions produced36 review
+occurrences; the useful Parseval/Stinespring contacts led to a manually
+constructed noncentral Kähler moment obstruction. Five authored multi-input
+charts retain the chain-leakage and moment/inverse-presentation holes.
+This is source-assisted mathematics and capability testing, not a measured
+autonomous discovery rate or a new learned default.
+
+New mathematical schemas include the8ABCD integral cycle image, the
+rank3871 zero-pair algebraicity receiver, an explicit rational343-plane
+basis, and the directly normalized Work2 order-two cycle. The latter no
+longer awaits the full integral product square, which remains a separate
+open theorem. Receiver rank10171 is NOT a number of Hodge classes. RDIC
+reconstruction retains target identification, kernel and chain leakage;
+degreewise projection alone does not preserve homology or moment relations.
+
+Authoritative probes: `theory297-native-probes-reviewed.json`,
+`theory297-search-reviewed.json`, and `theory297-validation.json`.
+Development probe receipts are retained but superseded as described in
+`theory297-service-erratum.md`. No source binding or automatic promotion.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory296. Two new explicitly supplied interfaces:
+
+- `marked-octic-lattice-exact`: MarkedOcticLatticeInput →
+  MarkedOcticLatticeCertificate. Fields coordinates (four exact bounded
+  rationals), coefficient=Q, receiver=octic-Fermat-Theory293-ABCD-Betti.
+  Tests membership in the saturated8-span. A constructed result may say
+  integral=false. Does not authenticate the supplied geometric marking or
+  construct an integral Chow cycle.
+- `integral-unit-cancellation-exact`: IntegralUnitCancellationInput →
+  IntegralUnitCancellationCertificate. Fields boundary_matrix,coefficient=Z,
+  receiver=finite-free-chain-unit-pivot. Exact integral2..8 by2..8 matrix with
+  first pivot+1 or-1. Returns reduced boundary and integral SDR maps. Not a
+  native directed filler; lossless spectra require the cancelled pair and
+  metric cross blocks.
+
+Use `search-examples/t296-{lattice,cancel}-{request,inputs,goal}.json` with
+the absolute launcher below. Counts122 rules/128 interfaces/54 literal
+catalogue objects. Backend/data Theory296; no new source-record bindings.
+
+Source memory is still lazy. The current direct-build adapter constructs
+metadata and reviewed-role deterministic indexes once each, streams the
+gzip registry, and preserves ranking, source guards, errata and annotations.
+Five frozen old-data query results match exactly apart from timing/additive
+pins. Cold unprofiled query35.115s; warm0.237/0.241/0.254/0.279s in one run.
+The old1103.422s profiler run is instrumentation-heavy, NOT a speedup baseline.
+This removes redundant indexing, not the cost of reading the whole atlas.
+
+Theory296's relative Hilbert/trace schema closes the relative rational
+existence hole with pointwise algebraicity on every fibre and an algebraic
+marked base. It supplies neither effective equations nor integral cycles.
+The rank6300 projector and its Hodge profile have guarded typed coordinates;
+6300 is receiver rank, not a count of Hodge classes. The Work2 half-period
+remains a conditional target awaiting the integral product-comparison square.
+
+Direct `theory296_coherence` generalizes polynomial contraction and normalized
+comparison to arbitrary finite simplex dimension. Its coefficient-adic
+completion keeps finite word support per coefficient; it is not a native
+interface or the naive word-product completion. See theory296-search.md,
+theory296-native-probes-v2.json and theory296-validation.json. Proof sketches,
+source retrieval and literal execution remain separate. automatic_promotions=0.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory295. Two new explicitly supplied interfaces:
+
+- `integral-fold-image-exact`: IntegralFoldImageInput →
+  IntegralFoldImageCertificate. Fields boundary_matrix,target,coefficient=Z,
+  receiver=finite-integral-chain-image. Matrices at most8x8, exact bounded
+  rational syntax with integral entries; target one column.
+  A constructed certificate may report integral_chain_exists=false.
+  Rational feasibility and permitted directed filling are different questions.
+- `uniform-gamma-collision-exact`: UniformGammaCollisionInput →
+  UniformGammaCollisionCertificate. Exact fields r0,r1,v0,v1,eta,shift and
+  receiver=independent-gamma-product-positive-trace. Positive compact box:
+  r1>=r0>0,0<v0<=v1,0<eta<min(r0/2,1/(4v1)),
+  eta<shift<1/v1-eta. Rational literals only, not expressions or floats.
+  Reports existence of C in the uniform remainder; does not compute C.
+
+Use `search-examples/t295-{lattice,collision-box}-{request,inputs,goal}.json`
+with the absolute launcher below. The old t295-collision files are preserved
+development evidence missing r1; they are NOT current valid examples.
+Current rules/interfaces/catalogue120/126/54; backend/data Theory295.
+No catalogue or source-record binding was added. Review the inner verdict.
+
+Direct `theory295_coherence.service` accepts literal ordered interval/triangle
+cochains with an integer arity_cap1..12. It implements the all-finite-arity
+comparison at a bounded requested tuple. This is callable library code,
+NOT a registered native interface. The direct-sum bar theorem does not
+extend continuously to the naive decreasing word-length completion.
+
+The new rank24 octic pointwise algebraicity theorem is a reviewed mathematical
+schema, not an executable algorithm generating every cycle equation. Typed
+multi-input proof sketches retain the RelativePicardSpread hole when a
+relative family is requested; Q-to-Z and out-of-sector casts are rejected.
+
+One-pass initialization remains default. End-to-end cold source cost still
+includes lazy materialization: the frozen run measured3.5769s initialization,
+64.6272s first source query, then0.3735/0.2067/0.1963s warm queries.
+The first ranker-only0.1031s excludes materialization; do not report it as
+the whole-query cost. No statistical speedup or learned-default claim.
+
+See theory295-search.md, theory295-native-probes-final.json and independent
+theory295-review-search.json. These are authored capability probes,
+not blind discovery yield. automatic_promotions=0.
+Historical blocks below describe their THEN-current scope and counts.
+
+Previous extension: Theory294. Five explicitly supplied interfaces:
+
+- `calibrated-cycle-inverse-exact`: CalibratedCycleInverseInput →
+  CalibratedCycleInverseCertificate. Named Fermat-octic-T0-e-Hodge4,
+  coefficient=Q, calibration=Theory293-actual-Betti-residue-comparison.
+  Supply24 rows, each four rational coefficients of a0² times powers
+  1,zeta8,zeta8²,zeta8³. Full reconstruction and rational cycle coefficients
+  are checked; external Betti calibration provenance is NOT verified.
+- `octic-projective-period-exact`: OcticProjectivePeriodInput →
+  OcticProjectivePeriodCertificate. block1|3, order1..15,
+  receiver=octic-marked-local-projective-period, coefficient=Q.
+  Returns a normalized local jet and Fox-H adapter, not absolute periods.
+- `spectral-fold-leakage-exact`: SpectralFoldLeakageInput →
+  SpectralFoldLeakageCertificate. Explicit operator, isometric inclusion,
+  receiver matrices over Q, each at most8x8. The operator and receiver
+  must be selfadjoint. A constructed certificate can have NONZERO leakage;
+  inspect exact_heat_intertwining. It never infers a native filler.
+- `cochain-comparison-five-exact`: CochainComparisonFiveInput →
+  CochainComparisonFiveCertificate. dimension1|2, arity2..5,
+  direction=whitney-to-aw|aw-to-whitney, homogeneous exact cochains.
+  Finite length-five identities, not a strict magma or all-arity map.
+- `gamma-product-heat-exact`: GammaProductHeatInput →
+  GammaProductHeatCertificate. shape_a,shape_b,power_a,power_b are rational
+  STRINGS in[1/8,2] with inherited numerator32/denominator16 bounds;
+  receiver=independent-gamma-product-positive-trace, coefficient=Q.
+  Leading heat collision and log determinant, not a global error bound or
+  a group/subfactor receiver. Q labels parameters, not every output constant.
+
+Use `search-examples/t294-{inverse,period,fold,comparison,heat}-`
+`{request,inputs,goal}.json` with the absolute launcher below.
+Current rules/interfaces/catalogue118/124/54; backend/data Theory294.
+New wrappers reject exponent or expression-shaped rational strings before
+parsing, and retain each receiver's tighter coefficient bounds.
+Five authored probes,ten hostiles,four feedback records establish guarded
+capability, not blind discovery or automatic source-record bindings.
+
+Initialization now collects inherited native declarations once, preserving
+all contracts and pins; package-qualified dependencies are also pinned.
+Registries and verdicts are never cached across instances. Advisory indexing
+remains lazy and unchanged; no new ranking or learned default is claimed.
+Final corrected measurements and probes are in
+theory294-search-performance-final.json and theory294-native-probes-final.json.
+Earlier development receipts are retained but do not pin the final backend.
+
+Direct `theory294_coherence.sphere_service` addresses the named radial
+tetrahedral real-sphere receiver. General enrichment, all-length comparisons
+and algebraic Chow adapters are still research goals. Historical extension
+blocks below retain their THEN-current counts; only this header and the
+current configuration define today's default.
+
+Previous extension: Theory293. Four explicitly supplied interfaces:
+
+- `native-fold-lift-exact`: NativeFoldLiftInput → NativeFoldLiftCertificate.
+  Literal directed graph/fibre map, native-tagged edges and quotient word;
+  at most64 vertices,256 edges,64 steps. Returns a lifted native edge history
+  or an inner obstruction. Edge authority is a supplied assumption, not a
+  source-provenance proof. Outer constructed does not mean the word lifts.
+- `gamma-spectral-heat-exact`: GammaSpectralHeatInput → GammaSpectralHeatCertificate.
+  receiver=gamma-multiplication-positive-trace,coefficient=Q; rational
+  shape,power in[1/2,2],positive time,terms1..3. Actual spectral exponent,
+  determinant, heat coefficients and absolute remainder; no tube-algebra cast.
+  shape,power,time use rational strings with |numerator|<=32,denominator<=16.
+  Q describes parameters, not all Gamma-valued output constants.
+- `special-fibre-cycle-assembly-exact`: SpecialFibreCycleInput → SpecialFibreCycleCertificate.
+  carrier=Fermat-octic-T0-e-Hodge4,coefficient=Q,basis=A,B,C,D,
+  four bounded rational coordinates. Actual signed rational cycle assembly;
+  no unknown target membership or integral saturation inference.
+- `cochain-comparison-four-exact`: CochainComparisonFourInput → CochainComparisonFourCertificate.
+  dimension1|2,arity2..4,direction=whitney-to-aw or aw-to-whitney;
+  homogeneous exact cochains. Not a strict magma map or all-length bar map.
+
+Use `search-examples/t293-{fold,heat,cycles,comparison}-`
+`{request,inputs,goal}.json` with the absolute launcher below. Current
+rules/interfaces/catalogue113/119/54; current backend/data are Theory293.
+These are opt-in services, not a changed default ranker. Four authored
+probes,eight hostiles,three feedback events establish bounded capability,
+not blind discovery or source-record binding. All provisional and ordinary
+search authority boundaries below remain; learned training remains disabled.
+
+Direct APIs add `theory293_spectral.construct` (an explicit finite-noise
+producer certificate, not inference from arbitrary callback samples), and
+`theory293_coherence.circle_service` (the named real-circle triangulated
+cochain receiver, not a scheme/Chow comparison). General stream enrichment
+and automatic whole-atlas native-history realization remain research goals.
+
+Previous extension: Theory292. Four new explicitly supplied interfaces:
+
+- `unequal-slope-gamma-exact`: UnequalSlopeGammaInput → UnequalSlopeGammaCertificate.
+  Positive literal slopes/shift in[1/2,2], p,q,walls1..3, supplied logarithm;
+  strict scaled sector and truncation>=max(1,1/right_slope). See the exact
+  example for field names. Returns crossed-pole jets and analytic bounds.
+- `octic-orthogonal-projection-exact`: OcticProjectionInput → OcticProjectionCertificate.
+  carrier=octic-e-full24, coefficient=Q(T), domain=T*(T^2-4)!=0,
+  interpretation=de-Rham-not-Betti;24 bounded literal rational constants.
+  Retains plane and residual. No Betti rationality or algebraic membership cast.
+- `glued-transfer-five-exact`: GluedFifthInput → GluedFifthCertificate.
+  two-triangles, Q, shifted-b;arity1..5;homogeneous degrees0..2,ranks4,5,2.
+  Actual transferred operations and shared-face gluing, not all-arity proof.
+- `cochain-comparison-three-exact`: CochainComparisonInput → CochainComparisonCertificate.
+  dimension1|2,arity2|3,direction=whitney-to-aw or aw-to-whitney.
+  Actual higher Taylor component; not a strict magma map or full bar map.
+
+Use `search-examples/t292-{slopes,projection,fifth,comparison}-`
+`{request,inputs,goal}.json` with the absolute launcher below. For example,
+substitute t292-projection-request.json, t292-projection-inputs.json and
+t292-projection-goal.json into the native command. Current counts109/115/54
+are rules/interfaces/catalogue objects. Current backend/data are Theory292.
+All new services are opt-in; no default ranker or source-port casting changed.
+The four authored probes,eight hostiles,three feedback events demonstrate
+capability, not blind discovery or global ranking improvement.
+
+The direct API `theory292_spectral.recover_noisy(callback,R,budget,c,P,delta)`
+adds certified-noise recovery, exact reference/data guards and charges failed
+callback attempts. It assumes native-family and uniform-error certificates;
+address counts exclude upstream arithmetic. AC DAG costs are event tariffs,
+not primitive RAM counts. Very-general e-Hodge generation, native completion
+and exact Work2 torsion are mathematical schemas, not automated deep proofs.
+Training remains disabled. Other modes and provisional authority are unchanged.
+
+Previous extension: Theory291. Four new explicitly supplied interfaces:
+
+- `relative-shift-gamma-exact`: RelativeShiftGammaInput → RelativeShiftGammaCertificate.
+  Exact fields p,q,walls (literal integers1..3), relative_shift (bounded rational
+  string in[1/2,2]), log_real, log_imag_pi, truncation, branch=supplied-log,
+  coefficient=Q. Require truncation>=1 and strict decay sector. Outputs all
+  q-fold residue jets plus uniform analytic tails/caps; no individual value.
+- `rational-cochain-law-exact`: RationalCochainLawInput → RationalCochainLawCertificate.
+  Fields carrier=two-triangles, coefficient=Q, operation=Alexander-Whitney,
+  law_id from1,2,3,4,5,43,4380,4396,4435,4473,4512. Exact coordinate-polynomial
+  identity or nonzero residual on the INFINITE underlying Q^11 carrier.
+- `rational-cochain-etp-exact`: RationalCochainETPInput → RationalCochainETPCertificate.
+  Same carrier/coefficient/operation, selected premise and conclusion law IDs,
+  model_class=general. Checks actual premise and conclusion polynomial laws.
+  Finite-set scope and Whitney strict-associativity casts reject.
+- `glued-transfer-four-exact`: GluedTransferInput → GluedTransferCertificate.
+  carrier=two-triangles, coefficient=Q, convention=shifted-b, inputs a list of
+  1..4 homogeneous {degree,values} cochains. Degree0..2; ranks4,5,2 respectively;
+  exact integers/rational strings with numerator and denominator bounds1000.
+  Gluing checks shared faces. Shift is |sa|=|a|-1; no all-arity theorem claimed.
+
+Use `search-examples/t291-{relative,law,interpretation,transfer}-`
+`{request,inputs,goal}.json` with the absolute launcher below. For example,
+substitute t291-transfer-request.json, t291-transfer-inputs.json and
+t291-transfer-goal.json into the native command. Current counts105/111/54
+are native rules/interfaces/literal catalogue objects. All four services
+are opt-in; the current backend and data manifests are Theory291.
+
+The four authored probes, six hostile controls and three repair-feedback
+events test construction capability, not blind discovery or ranking yield.
+Source-record retrieval never supplies a native input automatically. Actual
+all-order native ideal-layer separation, rank2 algebraic cycles and integral
+Work2 nonfilling are mathematical schemas, not finite-table executors.
+The new direct spectral API `theory291_spectral.recover(callback,R,budget)`
+acquires coefficients lazily; native-family membership is still assumed.
+Its valid-callback cost counts acquired addresses, not upstream arithmetic.
+Malformed external callbacks may raise without a complete failure-cost log.
+ETP's complete pinned table stays separately indexed, not millions of
+automatically composable atlas edges. Other search modes and authority
+boundaries below are unchanged; training remains disabled.
+
+Previous extension: Theory290. Five explicitly supplied interfaces:
+
+- `multiwall-gamma-contour-exact`: MultiwallGammaInput → MultiwallGammaCertificate.
+  Fields p,q,walls are integers1..4; shift/log_real/log_imag_pi/truncation
+  are parent bounded rational strings; branch=supplied-log, coefficient=Q.
+  T>=1 and strict decay sector are required. All crossed residues and actual
+  contour bounds are retained; no individual contour value is manufactured.
+- `filtered-order-two-exact`: FilteredOrderTwoInput → FilteredOrderTwoCertificate.
+  Actual finite rational H,J,N tables with explicit first/second cocycles,
+  ideal product and both action corrections. Use the frozen example, or the
+  exact field contract in apoly/theory290_search.py. Dimensions1..4 per layer;
+  the second layer must equal the image of the ideal product. Native-E1 casts
+  reject: these finite Q examples are selected-law receivers only.
+- `second-cocycle-solve-exact`: the same input → SecondCocycleSolveCertificate.
+  Solves the normalized second cocycle only after all mixed shapes pass.
+  A mixed obstruction cannot be repaired by guessing a second cocycle.
+- `etp-pinned-query`: ETPQueryInput → ETPPinnedOutcome. Exact fields premise,
+  conclusion (law IDs1..4694) and model_class=general or finite. The complete
+  pinned tables retain explicit/implicit source statuses, finite unknowns,
+  and direct proof/countermodel declarations. This is source lookup, not a
+  local Lean proof replay or a receiver interpretation.
+- `integral-assembly-exact`: IntegralAssemblyInput → IntegralAssemblyCertificate.
+  Exact matrix/target/coefficient fields, coefficient=Z, integral matrix at
+  most5x5, entries in[-10000,10000]. Reports integral membership, rational
+  lift and minimum target order; algebraic cycle provenance is NOT checked.
+
+Use `search-examples/t290-{multiwall,order2,correction,etp,assembly}-`
+`{request,inputs,goal}.json` with the absolute launcher below. For example,
+substitute t290-etp-request.json, t290-etp-inputs.json, t290-etp-goal.json
+in the native command. Current rules/interfaces/catalogue:101/107/54.
+All new services are opt-in, not a new default ranker. The default backend
+and current atlas/grammar/coordinate manifests are Theory290.
+
+The5 supplied probes and3 feedback events demonstrate new construction
+capabilities on authored examples, not a blind search gain. The full ETP
+table is separately indexed under external/etp/theory290, NOT imported as
+millions of composable atlas edges. Inherited source-role, provisional,
+spectral/chart and learned-policy boundaries remain. Outer constructed
+status means a certificate exists: inspect its inner obstruction or unknown.
+The spectral decoder is conditional on a native input family; its API takes
+the candidate ball and distinguishes acquired from inspected addresses.
+
+Previous extension: Theory289. Two explicitly supplied interfaces:
+
+- `unequal-gamma-contour-exact`: UnequalGammaContourInput → UnequalGammaContourCertificate.
+  Exact p,q integers1..4; shift/log_real/log_imag_pi/truncation bounded rational
+  strings; supplied-log branch, coefficient Q, T>=1 and |theta/pi|<(p+q)/2.
+  Constructs residue plus proved vertical/cap bounds, not either contour value.
+- `square-zero-extension-exact`: SquareZeroExtensionInput → SquareZeroExtensionCertificate.
+  Literal finite rational algebra and bimodule tables, dimensions1..4 each,
+  normalized cocycle, element and regular/constituents observer. Coefficients
+  [n,d] reduced with |n|<=128,d<=32. Validate base/unit/module/cocycle laws.
+  Left/right variance is retained; right_order must be opposite. A partial
+  constituent observer is not a zero proof. Algebra splitting is distinct
+  from regular-module splitting. See apoly/theory289_search.py for field sets.
+
+Use `search-examples/t289-{contour,extension}-{request,inputs,goal}.json`
+with the audited absolute launcher below. Outer accepted statuses remain
+[constructed,obstructed]; inspect the inner certificate. Current rules,
+interfaces and catalogue:96/102/54. Callable services, not default ranking.
+No atlas-source casting or automatic promotion.
+
+The frozen extension workload has9 jobs,4 equal9-call arms and3 feedback
+probes: two repairs and one noncocycle no-op. It checks finite supplied middle
+objects rather than identifying them by constituent agreement. The atlas also
+records the actual complex Hodge exclusion, full noncentral conormal, old
+commutator survival and full-support unknown-scale spectral recovery.
+The AC online-only improvement does not survive prefix charging at64 calls;
+see theory289-ac.md. Source/provisional/chart/learned-policy guards persist.
+
+Previous extension: Theory288. Two explicitly supplied interfaces:
+
+- `shifted-gamma-contour-exact`: ShiftedGammaContourInput → ShiftedGammaContourCertificate.
+  Exact fields: N,r integer1..3; shift, log_real, log_imag_pi, truncation
+  bounded rational strings; branch=`supplied-log`; coefficient=`Q`.
+  Require truncation>=1 and |log_imag_pi|<r. Retains the canceled lattice,
+  genuine crossed pole, residue jet, differential operator and explicit
+  vertical/cap bounds. Not an arbitrary Fox-H or unequal-power receiver.
+- `dual-path-defect-exact`: DualPathDefectInput → DualPathDefectCertificate.
+  Exact literal central-dual-number presentation, rational coefficients,
+  base weighted monomial quiver and per-vertex epsilon loops. Finite normal
+  forms justify this specific zero-cycle family. Keep selected projectives,
+  variance, cutoff, declared degree and regular/augmentation observer.
+  `partial-receiver` is not zero; exact normal forms are separately retained.
+
+Use `search-examples/t288-{contour,path}-{request,inputs,goal}.json` with
+the audited absolute launcher below. Canonical accepted statuses remain
+[constructed,obstructed]; inspect the inner certificate and residual.
+Current rules/interfaces/catalogue:94/100/54. New services are callable,
+not default ranking. No atlas-source casting or automatic promotion.
+
+The opt-in relation workload has11 questions,5 recipes and3 feedback calls:
+all3 repair inadequate action observers. It does not outperform its exact
+normal-form baseline on polynomial equality. The separate paid AC comparison
+has16 fresh plus10 inherited unresolved sources; no extra solutions at
+64/256/512 reserves. The atlas also records a smooth-Hodge obstruction for
+the actual nearby pair, native conormal detection and unknown-frame word
+recovery. These are scoped mathematical results, not global conjecture solves.
+Source-role, provisional, chart and learned-policy boundaries are unchanged.
+
+Previous extension: Theory287. Two explicitly supplied interfaces:
+
+- `paired-gamma-contour-exact`: PairedGammaContourInput → PairedGammaContourCertificate.
+  Exact fields: r (integer1..4), log_real, log_imag_pi, truncation (rational
+  strings, reduced |numerator|<=32, denominator<=16), branch=`supplied-log`,
+  coefficient=`Q`. Require truncation>=1 and |log_imag_pi|<r. Constructs
+  the paired opposing-Gamma analytic contour value with removable branches,
+  explicit vertical tails and horizontal cap bounds. Not a general Fox-H
+  constructor or quadrature result.
+- `path-algebra-defect-exact`: PathDefectInput → PathDefectCertificate.
+  See apoly/theory287_search.py for strict literal fields. Retains1..4 vertices,
+  <=6 arrows, zero-weight DAG, <=8 monomial relations, source/target projectives,
+  Q coefficients, cutoff0..6 and declared bound0..12. A visible
+  `partial-receiver` is not a zero proof. Opposite right variance is a hard guard.
+
+Use `search-examples/t287-{contour,path}-{request,inputs,goal}.json` with
+the audited absolute launcher below, exactly as the previous supplied examples.
+Canonical goals retain [constructed,obstructed]; inspect inner certificate
+status and residual. Current rules/interfaces/catalogue:92/98/54. No source
+record is bound by a name or a matching fingerprint.
+
+The opt-in path workload has ten authored questions, five equal-call recipes
+and three feedback calls: two repairs, one no-op. It adds a genuine multi-object
+receiver, not a new default ranker. The separate paid AC comparison has24 fresh
+sources and binding per-source reserves16/64/256: successes0→0,8→9,13→14,
+at higher total native work. No generic speedup or global AC conclusion.
+Current atlas/grammar/coordinates include nearby injection, regular native
+commutators, analytic contour transfer and observer budgets. Source-role,
+provisional, chart, learned-policy and manual promotion boundaries are unchanged.
+Native contour and path services are grouped separately with mellin and search;
+see the preserved Theory286 policy correction for the historical distinction.
+
+Previous extension: Theory286. Two explicit supplied diagnostic interfaces:
+
+- `gamma-collision-residue-exact`: GammaCollisionInput → GammaCollisionCertificate.
+  Exact fields: coefficient=`Q`, point as rational string, branch=`formal-Log`,
+  factors of slope/shift/exponent. There are1..8 ordered factors; nonzero
+  integral slopes |d|<=8, exponents±1, rational numerator/denominator<=64
+  in absolute value/positive value. Every local argument d*point+shift must
+  be an integer in[-8,8]. Returns a signed order, regular jet and residue
+  polynomial with retained exp(-point*ell). It does NOT construct a contour.
+- `regular-algebra-defect-exact`: RegularDefectInput → RegularDefectCertificate.
+  Actual finite regular-module matrices for polynomial/tensor-polynomial,
+  right-law/tensor-right-law, and harmonic-defect jobs. Coefficient Q,
+  <=32 terms, generator/word weights<=12, declared bounds0..12, cutoffs0..6,
+  tensor cutoff sum<=8. Rational coefficients [n,d] with |n|<=128,1<=d<=32.
+  Strict field sets are enforced; see apoly/theory286_search.py.
+  Opposite right-action order is a hard guard. A constructed diagnostic
+  may still contain `partial-cutoff`: inspect its inner status and residual,
+  not merely the outer execution status.
+
+Use `search-examples/t286-{collision,regular}-{request,inputs,goal}.json`
+with the absolute audited launcher below. Goals independently retain the
+canonical accepted statuses [constructed,obstructed]; the payload determines
+what was actually proved. Current supplied rules/interfaces/catalogue:90/96/54.
+Neither service binds a retrieved record to a native input.
+
+The opt-in regular-module workload (theory286-search.md) runs five recipes on
+nine literal jobs, plus two paid feedback repairs. This is one authored
+family, not default query ranking or a global discovery-rate result.
+The opt-in64-source paid AC comparison (theory286-ac.md) gains18→29 complete
+certificates at770→1920 fallback calls. Equal1024 caps are not binding here;
+no speedup or hard challenge result follows. Source-role/query/chart defaults
+and learned-policy boundaries remain unchanged. The new actual map, residual
+and jet coordinates are searchable without identifying equal fingerprints.
+
+Previous extension: Theory285. The supplied `gamma-ratio-normalize-exact`
+interface accepts `GammaRatioInput` and returns `GammaRatioCertificate`.
+Use `search-examples/t285-gamma-{request,inputs,goal}.json` with the absolute
+launcher below. Fields: `factors`, `points`, `coefficient` exactly `Q`.
+There are1..16 factors with distinct string IDs and exact fields `id`,
+`direction`, `exponent`, `shift`; direction/exponent are literal integers±1.
+Rationals use[n,d], |n|<=128,1<=d<=16; shifts additionally satisfy |n/d|<=8.
+There are0..64 requested points. Booleans and extra fields are rejected.
+The example retains four occurrences and produces pole orders[1,0,1,1].
+The certificate includes canceled factors and rational zeros. `constructed`
+does NOT certify contour convergence, residues or a source-record binding.
+Current supplied rules/interfaces/catalogue:88/94/54.
+
+`apoly/theory285_compression_typed.py` is an opt-in reversible typed-plan
+serializer, NOT default search ranking. Its frozen parent-engine experiment
+uses the audited Python runtime below (bytecode contract pins are runtime
+specific). It abstained on all15 eligible subtrees in93 interface templates.
+One ten-request parameter family has serialized cost70→52; that is neither
+independent-family discovery nor savings over existing shared-DAG execution.
+Source cards without native AST bindings cannot receive a fabricated typed
+compression score. See theory285-compression.md and its frozen feedback.
+
+`apoly/theory285_ac.py` is a separate paid cyclic-overlap terminal heuristic.
+The frozen16-source panel improved5→6 successes at338→504 calls, not a
+generic speedup or hard AC solve. `symbolic_letters` counts free-reduction
+input letters, not total symbolic work. Default query/chart ranking, current
+source-role gate, catalogue membership and learned-policy authority remain
+unchanged. New geometry/native algebra schemas are reviewed mathematical
+constructions, not executable atlas-record casts.
+
+Previous extension: Theory284. The supplied `framed-first-response-exact`
+interface accepts `FramedDepthInput` and returns `FramedDepthCertificate`.
+Use `search-examples/t284-frame-{request,inputs,goal}.json` with the absolute
+launcher below. Literal fields: `m` integer0..64, `c` integer1..4,
+`phase` integer+1 or−1, `coefficient` exactly `Z`. Booleans, floats,
+extra/missing fields are rejected. Example m7,c2,phase−1 gives first order4
+and response8. This is the fixed F2 power-coupled family and named frame,
+not reconstruction of an unspecified group action or arbitrary spectral law.
+At that cutoff supplied rules/interfaces/catalogue were87/93/54.
+
+`apoly/theory284_search_v2.py` provides the current opt-in manual `source_role`
+gate and reexports the candidate-side positive `Driver`. Both source and
+payload SHA256 strings are mandatory for an attested role. Its v1 experiment
+is frozen for provenance; see `theory284-search-erratum.md` for the missing-pin
+bug and correction. Driver scores never attest a source role, and attestation
+never binds an atlas record to a native port. The frozen two-query experiment
+had zero applicable source pairs. Three supplied pole diagnostics and a manual
+Gamma cancellation construction are separate, not ranking improvement.
+
+`apoly/theory284_ac.py:portfolio` is separately callable paid relator-row
+acquisition, not a default AC solver. Frozen24-source successes stayed5wide/
+4tight with substantially more calls; one shorter path worsened other costs.
+Default query/chart ranking, catalogue membership and learned-policy authority
+are unchanged. New atlas schemas include projected Hodge lifting and actual
+native multiplication, but those are mathematical schemas, not executable
+casts from source cards. Use grammar/coordinate lookups with their guards.
+
+Previous extension: Theory283. The supplied `unit-pole-separation-exact`
+interface accepts `UnitPoleSeparationInput` and returns a diagnostic
+`UnitPoleSeparationCertificate`. Use `search-examples/t283-poles-{request,inputs,goal}.json`.
+Fields are exactly `left`, `right`, `contour`, `branch`, `coefficient`.
+Ordered factors are Gamma(s-alpha) and Gamma(beta-s), with1..8 total factors.
+Rationals are literal[n,d], |n|<=32,1<=d<=32; branch=-4..4, coefficient `Q`.
+It computes the strict vertical strip and every opposite-side collision,
+retaining occurrences. The default example has an opposed collision and an
+invalid separator: `constructed` means a diagnostic certificate, not a native
+analytic contour. Convergence, curved contours and parameter singularity order
+are not certified. Booleans, extra fields and bad denominators are rejected.
+At that cutoff supplied rules/interfaces/catalogue were86/92/54.
+
+`apoly/theory283_ac.py` exposes a separate paid depth-four/all-helper producer,
+not a default AC solver. The frozen panel gained no successes and increased
+wide-box cost, although selected certificates improved. Its all-n path theorem
+is post-panel and must not be counted as fresh prospective successes.
+
+The fixed three-question source portfolio (`theory283-search.md`) yielded two
+useful partial contacts and one false producer contact. Six supplied pole
+probes follow independent source and input review. No new ranking comparison,
+blind discovery, or atlas-record-to-port binding is claimed. Retrieval/chart
+defaults and learned-policy authority are unchanged.
+
+Previous extension: Theory282. The supplied `free-matrix-trace-exact`
+interface accepts `FreeMatrixTraceInput` and returns `FreeMatrixTraceCertificate`.
+Use `search-examples/t282-free-matrix-{request,inputs,goal}.json` with the
+absolute launcher below. Literal guards: integer c=1..4, moment_order=0..4,
+coefficient `Z`, no extra fields or booleans. For c2,p2 it returns the exact
+normalized moment836 of the declared free-group two-slot matrix operator.
+It does not execute infinite analytic limits or infer an unspecified action.
+At that cutoff the supplied catalogue had85 rules,91 interfaces and54 objects.
+
+`apoly/theory282_ac.py` adds separately callable sound interval-resource
+pruning to the paid AC portfolio. It preserves complete bounded Pareto
+archives only under its stated paid-reserve conditions. The frozen48-source
+panel shows checker-call savings, not a new default solver or success gain.
+
+The Theory282 receiver-scoped role experiment is opt-in and returned identical
+on/off results. One selected historical pole registry was actually invoked
+on four supplied packets; this is local mechanism reuse, not rank improvement.
+Pole sides, total integrand multiplicity, and parameter pole order are distinct.
+See `theory282-search.md` and its independent review. Default retrieval/chart
+semantics and the learned-policy boundary are unchanged.
+
+Previous extension: Theory281. The supplied `dihedral-trace-exact`
+interface accepts `DihedralTraceInput` and returns `DihedralTraceCertificate`.
+Use `search-examples/t281-dihedral-{request,inputs,goal}.json` with the absolute
+launcher below. Literal guards: n=3..32, a=1..4, moment_order=0..4, coefficient
+`Z`, no extra fields or booleans. For n7,a2,moment2 it returns rank6,
+moment560 and pseudodeterminant9834496. It preserves aliasing when n<=ap;
+it does not infer an unspecified group action or execute infinite analysis.
+
+The paid AC Pareto service is separately callable in `apoly/theory281_ac.py`
+(`portfolio`, `frontier`, `choose`), not a new default AC solver. Archive
+selection requires already verified same-source/target certificates. It
+recovers the two scoped cap controls but has no generic-panel success gain.
+
+`apoly/theory281_search.py:SourceRoleDriver` is an opt-in matched reading
+experiment with ten source-reviewed role annotations. It retains producers,
+premises, obstructions, questions and unknowns. Neither role labels nor scores
+bind source records to constructor inputs; it is not a whole-atlas classifier.
+Default query/chart ranking and the learned-policy boundary remain unchanged.
+
+The inherited Theory280 integer relation-lattice service uses
+`relation-lattice-moment-exact` with `RelationLatticeMomentInput`; its output
+is `RelationLatticeMomentCertificate`. The example files are
+`search-examples/t280-lattice-{request,inputs,goal}.json`.
+The literal bounds are zero to two independent integer rows with entries
+at most32 in absolute value, weights1..4, moment0..4 and coefficient `Z`.
+For `[[0,2]]`, weights `[1,2,1]`, moment2 it returns768, zero mass1/2 and
+two components. It does not infer convergence from a finite sequence.
+Use the absolute-path launcher recipe below when the environment is inactive.
+
+Theory280's paid Nielsen AC producer is separately callable in
+`apoly/theory280_ac.py` (`propose`, `execute`, `run_arm`); it is not a new
+default solver or atlas-native interface. Its depth-two witness search and
+resource accounting are in `theory280-ac.md`. The full AC conjecture and
+generic primitive recognition remain open.
+
+The matched role pilot remains opt-in. The ten Theory280 fixed source
+reservations yielded seven known-input partials and three false contacts,
+zero new ingredients. Empty adapters and source role coverage are not
+constructor bindings. Read `theory280-search-adjudication.md` before
+interpreting overlay gains; no default ranking or learned policy was changed.
+
+Use the maintained entry point from the repository root:
+
+```
+python apoly/atlas_search.py info
+python apoly/atlas_search.py query 'Which support is lost under proper contraction?'
+```
+
+The default configuration is the repository's `search-current.json`, containing
+`backend` and `data` with explicit atlas, grammar, coordinate and source-registry
+paths. The operator imports that backend's API; it never runs its module main.
+In particular, `python apoly/theory267_live_search.py` **builds a catalogue**;
+it is not a question-search command.
+
+`search-manual.md` and `search-current.json` are maintained pointers, not
+immutable campaign evidence. Theory283 freezes their current contents in
+`theory283-search-manual-snapshot.md` and `theory283-current-config.json`.
+Its `theory283-search-design.json` pins the parent Theory282 data used by the
+fixed source portfolio, not the new current endpoint.
+Future campaigns should make new snapshots and pin them, not require this
+manual to remain forever unchanged. To select an existing frozen configuration:
+
+```
+python apoly/atlas_search.py --config theory268-search-config.json info
+```
+
+Place the global `--config` option before the command. There is no silent
+fallback to an earlier backend or atlas. Missing dependencies fail closed.
+
+### Python environment in this checkout
+
+The short `python` commands in this manual assume an activated compatible
+environment, as described in `SETUP.md`. This checkout's system Python lacks
+SymPy, which the live backend imports. The installed audited interpreter is
+`/home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python`, run through
+`/home/ogi-agent/.local/bin/glibc-local-run`. That wrapper changes the working
+directory to `/`: use absolute paths for the CLI and **every** request, given,
+goal, configuration, overlay or adapter file. For example, after the current
+configuration has been published:
+
+```bash
+SEARCH_REPO=/home/ogi-agent/github/poly_complex
+SEARCH_RUNNER=/home/ogi-agent/.local/bin/glibc-local-run
+SEARCH_PYTHON=/home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python
+"$SEARCH_RUNNER" "$SEARCH_PYTHON" "$SEARCH_REPO/apoly/atlas_search.py" native \
+  --request "$SEARCH_REPO/search-examples/manual-chain-request.json" \
+  --given "$SEARCH_REPO/search-examples/manual-chain-inputs.json" \
+  --execute --goal "$SEARCH_REPO/search-examples/manual-chain-goal.json" \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed the supplied Q degree-zero chain and expected goal' \
+  --checker-budget 1
+```
+
+The default configuration path is resolved from the CLI's repository location,
+so it is already absolute. A supplied `--config` path must also be absolute
+under this wrapper. Do not interpret a missing package or relative-path failure
+as a mathematical refusal, and do not install packages just to mask it.
+
+## Authority and output
+
+Successful command results are JSON on stdout; this CLI has no result-overwrite
+or atlas-write option. Payload, configuration and dependency validation errors
+give a JSON rejection on stderr and exit code2. Command-line syntax errors
+(unknown/missing options) use the standard argparse usage message and exit2;
+`--help` prints help text. Planning or bounded search outcomes may be partial or empty without being errors or
+nonexistence proofs. Derived indexes may create/update disposable caches under
+the system temporary directory; canonical atlas files are not changed.
+
+The result names the actual backend, data paths and configuration digest.
+Source retrieval, typed declarations, proposal charts and native checking are
+different operations:
+
+```
+question ------------> advisory source cards / guarded chart proposals
+structured request
+ + supplied objects -> object binding -> unexecuted plan
+ + independent goal + reviewer/evidence + budget -> native checker result
+```
+
+There is no arrow that turns a retrieved card into a supplied mathematical
+object. The historical source-role registry, including its279845-record
+Theory267 census, is not a list of279845 executable theorems. Literal
+`native`, `proved` or `semantic_executable` fields remain historical attribution
+unless a separate current receiver binding checks actual inputs.
+`automatic_promotions=0` throughout.
+
+## The seven commands
+
+Theory270 makes source indexing **lazy**: `interfaces` and `native` check
+their pinned dependencies without building the whole-atlas text indexes.
+`query` and `coordinates` still materialize that source index when needed.
+Unmaterialized means not requested, never empty, unavailable or no-path.
+The native envelope records `source_retrieval.status=not-requested`; its
+same-instance digest, independent goal and exact guards remain mandatory.
+The Python API can request both channels with `propose(..., include_source=True)`.
+This is an initialization change, not a new mathematical retrieval ranker.
+
+| Command | What it does | What it does not do |
+|---|---|---|
+| `info` | Report the configured backend and data-file pins. | Build a catalogue, run a query or verify all historical mathematics. |
+| `query` | Retrieve bounded metadata, reviewed source-role cards and guarded interpretations. | Bind raw objects or execute a native constructor. |
+| `interfaces` | Match an exact output sort to admitted macro-interfaces and supplied raw object occurrences; report missing input sorts. | Validate payloads, invent coinputs, infer a theorem from matching sorts, or execute anything. |
+| `native` | Bind an explicit reviewed interface to supplied object occurrences; plan by default. | Infer operands from prose, source cards or equal sort names. |
+| `chart` | Run common V3 against the configured atlas using explicit query JSON. | Promote chart matches, adapter assertions, horns or proposed fillers. |
+| `grammar` | Return exact matching production declarations and their source addresses. | Execute a production because its historical flag says executable. |
+| `coordinates` | Match exact typed fields and expose active interpretation/erratum annotations. | Infer semantic equivalence from equal scalars, shape, rank or a shared label. |
+
+### Advisory retrieval
+
+```
+python apoly/atlas_search.py query 'finite-free solid tensor product comparison' --limit 4
+```
+
+`--limit` is1–16 per inherited retrieval arm, not one shared total across all
+arms. Read each card's actual operative scope, retained debt and source pins.
+Metadata similarity and reviewed-role similarity have different meanings;
+neither is a theorem or input inhabitance check. An empty or truncated result
+is bounded by the configured index, tokenizer and cap.
+
+The current inherited default uses deterministic token accumulation. The
+Theory267 manually anchored portfolio filter remains a failed experiment, not
+an installed production filter: one anchor was a stop word, unconditional top1
+prevented semantic abstention, and some useful controls were discarded.
+Theory269's receiver-family/polarity/obligation experiment annotates only a
+small source-reviewed calibration slice; it is not a globally installed
+classifier or evidence of whole-atlas semantic completeness.
+
+Theory270's four prospectively frozen receiver questions retain both useful
+Mellin coinput contacts and substantial lexical misses. Faster native startup
+does not repair those misses. See `theory270-retrieval-review.md` before
+interpreting an absent recent proof as a mathematical obstruction.
+
+Theory271 introduced an **opt-in reading portfolio**; Theory272 added result-family
+aliases and scoped status links. Theory273 adds reviewed grammar aliases and
+refreshes those statuses through the Theory272 frontier. It is not a
+whole-atlas type classifier:
+
+```
+python apoly/atlas_search.py query 'ordinary solid tensor product depth and inverse limit' \
+  --receiver-scope solid-module-comparison --polarity condition --limit 8
+```
+
+Here `--limit` is one TOTAL displayed review cap (1–16), unlike bare `query`.
+The backend searches the global metadata and reviewed-role indices at64 each,
+and a separately pinned87-card reading-contract index (75 parent cards plus12
+reviewed Theory272 anchors). It reserves up to six same-scope family-distinct
+cards at limit8, one labelled cross-receiver surprise and one unknown audit.
+Unfilled slots are retained. Scope labels are reading families, not exact sorts;
+polarity requests rank sources but nonmatching cards retain `polarity-debt`.
+All cards remain non-executable with actual query inputs unsupplied.
+
+Useful scopes include `solid-module-comparison`, `higher-chow-localization`,
+`ordinary-AC-ordered-relators` and `mellin-residue-contour`. Unknown scope names
+are rejected: use the unfiltered bare query for an unreviewed island. Unknown
+records are never called mathematically incompatible. One cross-receiver card
+is a proposal with adapter debt, not a license to transport a theorem.
+
+This is a curated rescue of missed anchors and a bounded source-review tool.
+The reviewed `_current` backend facade checks each selected source digest at
+issuance and retains it for subsequent verification, including unknown cards.
+Invalid API caps and polarities are rejected before global index construction.
+The current contract library is frozen at the parent mathematical frontier;
+new Theory273 records are globally indexed but not retrospectively inserted
+into its prospective comparison. Explicit, source-pinned aliases for the same
+reviewed result are deduplicated across channels while retaining their proof
+addresses. Unreviewed aliases can still duplicate a family; the system never
+pretends it has classified every unknown record.
+
+Scoped status links distinguish a historical open question from a later proof
+in the **same** receiver. In particular, fixed-B/E all-object outer exchange
+is closed, while completion and transport to a specified perfectoid site
+remain different questions. A status link supplies no native input object,
+does not delete an older proof route, and cannot close another receiver's debt.
+All selected source, alias and status dependencies remain pinned. The72 reviewed
+aliases include grammar declarations whose literal evidence path AND receipt
+digest match the reviewed claim; a matching output sort or nearby file does
+not create a native binding. Family aliases never consume extra review slots.
+These library notes are explicitly as of the parent Theory272 frontier,
+not an exhaustive current debt ledger: Theory273's global Chow splitting,
+invisible localized completion defect and actual Mellin monodromy are available in the global atlas and its
+append-only frontier updates, outside the frozen comparison library.
+
+`finite-equivariant-graph-chains` and `counterfactual-response-observer` are
+also reviewed reading scopes. They may suggest adjacent mechanisms for Lie
+or Kähler questions; neither is a native building or conjecture receiver.
+The six-question Theory273 comparison uses equal display caps, but curation
+saw the independently authored questions and added source coverage. It is
+not a blind holdout or a pure ranking-algorithm comparison. No global recall,
+learned performance or autonomous discovery is claimed.
+
+Theory273 also runs an actual finite relation probe after source review:
+`search-examples/t273-relations-inputs.json`, `-request.json` and `-goal.json`.
+The positive complex has rational H_0 of rank2; adding a relation that kills
+an endpoint lowers it to1. Both homology constructions succeed, but the same
+endpoint detector descends only in the first case. This is an explicit finite
+receiver, not a manufactured presentation of the octic Chow groups. Its
+coefficient-mismatch hostile is rejected. See `theory273-probe-feedback.json`.
+
+### From an output sort to a supplied-input request
+
+```
+python apoly/atlas_search.py interfaces --output-sort EndpointChartCertificate \
+  --given search-examples/t269-endpoint-inputs.json
+```
+
+This new Theory269 backend operation enumerates **registered macro-interfaces**,
+including their existing multi-step constructor templates. It does not search
+arbitrary paths through historical grammar declarations. Matching requires the
+exact output sort and ordered input sorts. It returns explicit `interface`/
+`inputs` requests for matching supplied occurrences and positional holes where
+sorts are absent. Distinct same-sort occurrences remain distinct; repeated use
+of an occurrence is permitted by this Cartesian wiring language. It reports
+the combination count before the1–64 result cap. The default is16.
+
+Raw sort declarations are only claims. Even a malformed payload can appear in
+this list: `payload_guards_checked=false` and `checker_calls=0` make that debt
+explicit. Inspect the request, then use `native` with independently reviewed
+goal/evidence to run the actual checker. The catalogue is still opt-in. An empty
+result means no matching registered interface under this output sort, not a
+mathematical impossibility. Historical backends without this API reject the
+command rather than silently using current rules.
+
+Three supplied-input receivers were added in Theory270:
+
+| Interface | Output sort | Exact scope |
+|---|---|---|
+| `supplied-triple-Mellin` | `TripleMellinCertificate` | Gamma(s)^3 Gamma(a-s), rational 1<a<2 and z>0, fixed upward contours, real Log, order-three coefficient; analytic proof is separately cited. |
+| `target-stabilizer-AC` | `TargetStabilizerACResult` | Supplied ordered relators and fixed caps; simultaneous row/generator involution must fix the literal target. |
+| `coarse-odd-cycle` | `CoarseOddCycleCertificate` | Four supplied exact weights in a fixed formal cycle observer; not a general Chow solver. |
+
+For an executable example use `search-examples/t270-Mellin-family-inputs.json`,
+the matching `-request.json` and independently read `-goal.json` with the
+same `native --execute` pattern above. `t270-AC-fold` and
+`t270-cycle-balanced` supply the other two examples. The new operands are
+explicit inputs, not silently added to the inherited opt-in catalogue.
+
+Theory269 adds `endpoint-chart`, `finite-Jordan-Roos`, and
+`oriented-AC-search`. The first checks local polynomial chart identities, not
+the global geometric proof. The second computes finite rational periodic
+shadows, not arbitrary solid limits. The third keeps orientation and exact
+ordered targets with explicit native resource caps. Its online quota stop is
+not capped infeasibility; an exhausted finite queue is a separator only for
+the stated alphabet, input, target and atom/peak/work caps. None is a new
+automatic benchmark solver.
+
+### Supplied native objects: plan, then explicitly execute
+
+The request file contains exactly `interface` and `inputs`. Inputs are names of
+explicit `id/type/value` objects in the separate supplied JSON list. Supported
+sorts/interfaces come from the selected backend, not arbitrary atlas labels.
+The small pinned native catalogue is excluded by default; use `--catalogue`
+only when intentionally using those supplied examples. It is not the atlas.
+
+The checked-in manual example supplies the rational one-dimensional complex
+in degree zero:
+
+```
+python apoly/atlas_search.py native \
+  --request search-examples/manual-chain-request.json \
+  --given search-examples/manual-chain-inputs.json
+```
+
+This returns `planning-only`. Inspect the bound goal, object digests, source
+pins, proposed steps and any planning residuals. The example request is
+
+```json
+{"interface":"rational-homology","inputs":["manual-chain"]}
+```
+
+The independently supplied expected-goal file specifies the exact expression
+`rational-chain-contraction(object manual-chain)`, its output type and accepted
+statuses. Review it against the intended question; do not regard a newly
+computed plan's own goal as independent authorization. To authorize the named
+example explicitly:
+
+```
+python apoly/atlas_search.py native \
+  --request search-examples/manual-chain-request.json \
+  --given search-examples/manual-chain-inputs.json \
+  --execute --goal search-examples/manual-chain-goal.json \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed the supplied Q degree-zero complex and expected goal' \
+  --checker-budget 1
+```
+
+Replace the reviewer/evidence with truthful input-review information. The CLI
+requires them, the independent goal and an explicit budget; it does not assert
+that a named reviewer actually performed a mathematical proof. `--max-steps`
+bounds planning at1–32; `--checker-budget` is0–128 primitive checker calls.
+Native receivers can impose further domain, native-atom, size or work caps.
+One primitive call is not one constant-time computation. A zero checker budget
+is permitted and yields the receiver's bounded stop, not a fabricated result.
+
+Execution reproposes and runs in one live instance. Saved envelopes are not
+accepted as fresh authority after restart; the backend checks issuance, input
+digests, source pins and the separately requested goal. Wrong names, ambiguous
+aliases, wrong types, forged intermediate packets and receiver guards may stop
+before any checker call. Constructed, obstructed, rejected and budget-stop
+outcomes retain their different meanings. Reaching a finite native receiver
+does not discharge a larger benchmark automatically.
+
+### Common V3 chart proposals
+
+```
+python apoly/atlas_search.py chart --request search-examples/manual-chart.json
+```
+
+This calls `CoherentAdaptiveAtlasSearchDriver` from
+`apoly/atlas_search_driver_v3.py` with the **configured current atlas**, not a
+hard-coded historical snapshot. The JSON names a chart, bounded channels or
+tokens, explicit axis constraints, and search budgets. Empty channels allow a
+bounded token-selected coarse universe, but do not supply coinput roles for
+multi-input joins. Optional `--overlay` and `--adapters`
+files provide caller-supplied proposal rows and adapter declarations; absent
+files mean empty registries, not invented comparison maps.
+
+V3 supports adaptive selection among scale/receiver/stratum/level/metric
+charts, horn-first expansion, bounded multi-input joins, explicit relaxation
+strata and source pointers. Authority and quantifier are hard axes. Relaxed
+axes require directed adapter witnesses with retained guard, cost and residual;
+multiple repairs need declared commuting squares, and three-axis repairs need
+the corresponding cube condition. Declaring a square/cube in an input file is
+not independent verification of a mathematical coherence theorem.
+The CLI requires adapter costs to be literal nonnegative integers, rejects
+unknown row fields and duplicate names, and checks that square/cube declarations
+name distinct supplied adapters. It does not use the historical API's integer
+coercion to accept negative, Boolean, fractional or string-valued costs.
+
+Preserve the carrier, coefficients, branch, orientation, degree, variance and
+actual interface of every diagram. A complete incidence horn is a proposal
+with listed faces, not a native higher filler. Unsigned incidence alone is not
+a differential, chain map, signed boundary or Laplacian. The CLI bounds chart
+channels, rows and numeric budgets and rejects unknown or mistyped fields;
+it does not manufacture missing receiver semantics.
+
+### Creative overlays: the Theory274 corrected recipe
+
+Use two or more explicit channels when asking for a coinput construction.
+Supply directed adapter declarations **and** name the permitted axes in
+`relaxable_axes`; an adapter file with an empty axis list enables no repairs.
+Keep authority and quantifier hard. Use a fixed receiver when comparing
+overlay-on/off arms; an unspecified overlay receiver can otherwise conflict
+with adaptive chart selection. The actual request and adapter shapes are
+frozen in `theory274-search-design.json` and the full twelve-run receipt is
+`theory274-search-attempt-001.jsonl`.
+
+That six-question experiment found no new non-overlay ingredient IDs. It did
+exercise actual two-input joins and guarded receiver adapters. An authored
+self-match is not independent confirmation: it can fill both channel pools
+and displace more useful distinct-role ingredients. Token hits appearing only
+in denial/guard prose are not constructive content. Inspect the retained
+role diagnostics and source passages, not only a `strict` label. Role-aware
+ranking is a successor experiment, not an already installed default.
+
+For a supposed numerical/export gap, use exact `coordinates` and `grammar`
+lookups before inferring absence from lexical charts. Both
+`coord-t246-fermat-hodge` and `coord-t246-two-join` already contain5882;
+an older returned residual does not override them. Count matched same-query
+arms at identical review budgets, distinguish source-authored first origin
+from search-first findings, and keep every truncated miss bounded.
+
+Theory274 updates the authoritative atlas, but inherits the87-card/72-alias
+reading library and its as-of-Theory272 scoped status snapshot. Those curated
+statuses are not a fresh all-atlas classification. The campaign-local
+coordinate-action probe executes supplied maps; it is not a new global native
+binding. At that historical cutoff native rules/interfaces/catalogue were79/85/54.
+
+### Theory275 opt-in ordered-role experiment
+
+`apoly/theory275_search_matched.py:MatchedRoleContentDriver` is a callable
+campaign-local V3 subclass, not the default `query` or `chart` ranker. Set
+`repaired=True`, supply one ordered `roles` declaration per channel (each
+with `name` and `positive_tokens`), and set `overlay_role` explicitly for
+an authored overlay. Mount only guarded proposal overlays and directed
+adapters as in the frozen example code. Its `run(query)` accepts a V3 query.
+The module CLI runs the historical experiment, not an arbitrary-question
+service; do not overwrite or routinely rerun its frozen receipts.
+
+The policy separates guard fields from label/feature/route tokens, reserves
+distinct non-overlay records through maximum-cardinality matching, and keeps
+ordered coinputs and hard authority/quantifier gates. It is NOT a native
+type checker or semantic negation parser. One required positive token can
+suffice, with others still missing. Matching does not imply a native map.
+
+The eight-question experiment restores known coinputs displaced by overlays
+and exposes a real greedy failure, preserved before its outcome-informed
+correction. It also loses projective contacts and misses exact5882 anchors.
+No default promotion or global performance claim follows. Read
+`theory275-search.md`, its review and main adjudication before adapting it.
+New questions require new frozen budgets and receiver-local review.
+
+At Theory283, the atlas added the projective same-cycle Chow quotient,
+canonical native commutator partial lifts, noncommuting framed spectral
+measure, all-helper paid AC families and two-parameter opposed-pole
+cancellation, together with all preserved earlier inputs. At that cutoff,
+supplied rules/interfaces/catalogue were86/92/54. The
+inherited87-card/72-alias reading library still has its explicitly
+as-of-Theory272 status; new records are not silently reclassified by it.
+
+### Theory276 opt-in mixed-arity experiment
+
+`apoly/theory276_search.py:MixedArityDriver` extends the ordered-role pilot.
+Construct it on an explicit atlas manifest, assign `roles` with `name` and
+`positive_tokens`, then call `run` on a validated V3 request with explicit
+channels and budgets. It considers unary, binary and ternary proposals;
+the summed adapter cost has a separate rejection gate. Its CLI reproduces
+the frozen experiment, not an arbitrary-question service. Do not routinely
+replay frozen outputs. The ordinary `query` and `chart` defaults are unchanged.
+
+The21-run fresh comparison found no new ingredients over the matched baseline.
+It also exposed a duplicate-unary slot under two role representations and
+retained one lost contact. Source review did not turn lexical roles into native
+maps. Read `theory276-search.md`, its review and main adjudication before reuse.
+The next experiment must deduplicate unary occurrence keys, qualify receivers
+and retain semantic-denial/unknown-producer debt; it must not silently rewrite
+these results. The new mathematics is searchable data, not new executor bindings.
+
+### Theory277 unary slots and supplied weighted-root constructor
+
+`apoly/theory277_search.py:UnaryCanonicalDriver` is opt-in. Use the same
+explicit atlas/roles/query setup as the parent, set `policy='mixed-arity'`
+and `canonicalize_unary=True`, then call `run(query)`. It merges only repeated
+singleton occurrences, retaining their role alternatives and ordered multi-input
+bindings. Its CLI is a frozen campaign runner, not arbitrary-question search.
+The eighteen-run comparison found no new ingredient over all parent output
+sections. Receiver and denial annotations remain unverified debts; ordinary
+`query` and `chart` ranking defaults are unchanged. Read the source-level review
+before interpreting `strict` as mathematical applicability.
+
+One actual new native interface is callable on **supplied** objects:
+
+```
+python apoly/atlas_search.py native \
+  --given search-examples/t277-root-inputs.json \
+  --request search-examples/t277-root-request.json \
+  --execute --goal search-examples/t277-root-goal.json \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed explicit integer weights and cyclic quotient; finite certificate only' \
+  --checker-budget 1
+```
+
+As above, use absolute paths under `glibc-local-run`. `WeightedRootInput`
+has exactly three integer weights1..6, integer N2..5 and coefficient `Z`.
+`weighted-root-exact` returns exact boundary/Gram, rank, pseudodeterminant and
+Laurent/finite trace data with alias guards. It does not execute an infinite
+analytic operator, prove the Fox-H theorem at runtime, or cast arbitrary records
+into this input. The catalogue remains54 objects; no new automatic binding.
+The campaign's parent-backend finite-chain calibration is a separate known
+recipe, with twelve attempts/nine checker calls and equal ranks but different
+detector descent. It is not evidence that Chow relations were supplied.
+
+### Theory278 curated mechanisms and supplied torus-fold constructor
+
+`apoly/theory278_search.py:select_contracts` is a bounded callable pilot on
+an explicit reviewed registry, exact receiver label and a parent portfolio.
+Its six-card registry distinguishes positive mechanisms, denied inferences,
+input contracts and missing producers. The campaign CLI is a frozen experiment,
+not a general question service; do not routinely rerun its write-once outputs.
+It retains unknown contacts and all parent output sections. Registry curation
+saw the questions and adds source-reading cost: this is not a held-out ranker.
+Two additional known recipes become exposed, three supplied finite families
+execute, and no autonomous theorem or source-to-object binding is claimed.
+Read `theory278-search-adjudication.md` before adapting the contracts.
+Ordinary `query`/`chart` defaults are unchanged.
+
+The separate native receiver is callable with a literal bounded input:
+
+```
+python apoly/atlas_search.py native \
+  --given search-examples/t278-fold-inputs.json \
+  --request search-examples/t278-fold-request.json \
+  --execute --goal search-examples/t278-fold-goal.json \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed integral torus map and finite quotient; no analytic execution' \
+  --checker-budget 1
+```
+
+Use absolute paths under the audited wrapper. `TorusFoldInput` requires exactly
+`weights` (three integers1..3), `N` (integer2..4), `matrix` (integer2x2, entries
+-3..3, determinant nonzero), and `coefficient` equal to `Z`.
+`torus-fold-exact` constructs actual boundary/Gram matrices, characteristic
+polynomials, rank, pseudodeterminant and finite image with fibre multiplicity.
+It checks the coprime spectrum and applicable diagonal product law. The example
+diag(1,3), N=3 has rank0 despite the identity map's rank2; the infinite law
+equality is a separate written Haar argument, not runtime analytic proof.
+Real weights, booleans, singular matrices and extra fields are rejected.
+
+### Theory279 exact character kernels and AC construction
+
+The new `character-kernel-exact` interface computes exact finite rank and
+pseudodeterminant from three addressed character kernels, without constructing
+the full Gram matrix. It requires literal `CharacterKernelInput` fields:
+`weights` (three integers1..6), `N` (integer2..32), `matrix` (integer2x2,
+entries -32..32 and nonzero determinant), and `coefficient` equal to `Z`.
+Booleans, fractional weights, singular matrices and extra fields are rejected.
+
+```
+python apoly/atlas_search.py native \
+  --given search-examples/t279-kernel-inputs.json \
+  --request search-examples/t279-kernel-request.json \
+  --execute --goal search-examples/t279-kernel-goal.json \
+  --reviewer 'operator-name' \
+  --evidence 'reviewed literal integer character kernels, not an infinite limit' \
+  --checker-budget 1
+```
+
+Use absolute paths under the audited wrapper. The example has `N=7`, weights
+`[1,2,1]`, matrix `[[1,0],[2,7]]`, rank42 and pseudodeterminant `7^56`.
+The output retains kernel sizes, common intersection, character orders and
+Smith data. Runtime checks do not execute the written logarithmic-limit proof.
+Three escaping character orders suffice for that guarded logarithmic limit;
+they do not guarantee convergence of the entire spectral law. Escape of
+every fixed nonzero Fourier character is necessary and sufficient for the
+whole image measure to approach Haar, hence sufficient for a fixed continuous
+spectral multiplier. It is not asserted necessary for one observer's law.
+
+Theory279's AC compiler is a separate callable service in
+`apoly/theory279_ac.py`, **not** a new `native` interface or default solver.
+Its unique-occurrence cyclic-core guard and all fourteen permitted moves,
+literal ordered endpoints and paid costs remain mandatory. Read
+`theory279-ac-proof.md` and `theory279-ac.md`: on the frozen panel it reduces
+construction calls, but C2 returns shorter paths. Do not rerun the frozen
+experiment to answer an arbitrary new question.
+
+The five-question source experiment reviews all18 occupied reservations;
+it recovers known Hodge/solid mechanisms but misses the needed AC mechanism.
+The new finite producer is manually derived, not autonomously discovered.
+See `theory279-search-adjudication.md`. No default retrieval ranker, learned
+policy or generic atlas-record binding is promoted.
+
+### Exact grammar declarations
+
+```
+python apoly/atlas_search.py grammar --output-sort GuardedResearchQuestion --limit 4
+python apoly/atlas_search.py grammar --id P44311
+```
+
+Selectors `--id`, `--name`, `--input-sort`, `--output-sort` match exact strings
+and combine by AND. At least one selector is required. Returned payloads retain
+arity, separate ordered coinputs, guards, residuals and provenance. An arity
+mismatch is exposed, not repaired; this command admits no executable binding.
+Use a reviewed `native` interface with actual operands for execution.
+
+### Typed coordinates and interpretation guards
+
+```
+python apoly/atlas_search.py coordinates --id coord-t267-octic-strata
+python apoly/atlas_search.py coordinates \
+  --coordinate-type NamedIntersectionAndBoundaryProfile --coefficient Z
+```
+
+Exact selectors are `--id`, `--carrier`, `--coordinate-type`, `--observer`,
+`--coefficient`, `--normalization`, and optionally `--axes-json` for the entire
+ordered axes structure. Selectors combine by AND. There is intentionally no
+value-only similarity/equality command. The return contains the raw typed
+declaration, source address, live reviewed role and active warning/binding
+supplement where supplied by the backend.
+
+Equal values on different carriers, rational versus integral ranks, support
+flags versus dimensions, a diagnostic float versus an exact quantity, and a
+normalization exponent versus its exponential are not interchangeable. Keep
+shape, axis order, branch, normalization and observer with the values. Active
+errata can reject an old interpretation while retaining its historical payload;
+do not suppress that warning because the raw coordinate has an exactness flag.
+
+## Callable advanced APIs versus defaults and pilots
+
+These components exist but are not silently composed by `query` or `native`.
+They need their own supplied client data, budgets, checks and campaign-local
+prospective evaluation:
+
+| Component | Actual callable surface | Current authority/status |
+|---|---|---|
+| Common multiscale/adaptive charts | `AtlasSearchQueryV3`, `CoherentAdaptiveAtlasSearchDriver.run`; CLI `chart`. | Callable proposal engine, opt-in. Missing comparisons stay guarded. |
+| Collision-driven spectral loop | `atlas_adaptive_spectral_loop_v1.V3SearchBackend`, `AdaptiveSpectralLoop.run`, `AdaptiveLoopConfig`. | Callable bounded outer controller, not default whole-atlas native execution. Requires a real diagnostic client; `OccurrenceMobiusClientStub` is explicitly synthetic. |
+| Construction sketches | `theory245_sketch_v3.Constructor.solve`, `run_chart(Chart, seeds, rules)`. | Callable bounded typed-plan/partial-hole API on supplied seeds and rule ports; not a universal executable constructor. Its historical CLI reruns a campaign panel. |
+| Abductive/refinement proposals | V3 residual/horn channels and the sketch API's partial/overflow/proposal-question channels. | Guarded missing-input questions, not invented producers. Distinct occurrence/context holes cannot be merged solely because sorts agree. |
+| Feedback/meta-grammar | `atlas_feedback_loop_v2.run_feedback_v2` with explicit search callback, seeds, rules and two template layers. | Callable bounded visibility engine. First-layer candidates can feed one second-layer template in the same round; further visibility waits for a later retrieval round. Not theorem promotion. |
+| Native construction | Selected live backend's `propose` and `run`; CLI `native`. | Current reviewed interface set only, explicit raw inputs and external execution authorization. |
+| Unified learned/spectral theorem engine | None. | Planned research direction, not a callable product or established performance claim. |
+
+The spectral controller builds finite disposable operator charts, detects
+observer collisions, proposes a guarded refinement overlay and retrieves again
+in later rounds. Its modes are `v3`, `static-spectral`, `active-recomputation`
+and `full-adaptive`; observer, round, overlay and candidate budgets are explicit.
+Operator hypotheses must be supplied: verified signed boundary/chain identities
+cannot be inferred from atlas incidence. Hypothetical operators remain in
+quarantine. Structural, polynomial/rank, Hodge/weighted or finer observations
+have their own coefficient, metric, orientation and native-realization guards.
+Observer agreement is not equality of mathematical objects.
+
+The Theory268 AC exact-heat comparison is a separately frozen finite pilot,
+not a default search policy. It charged graph preparation separately, found no
+additional fold benefit and no overall speedup. Its independent post-freeze
+review also gives an orbit-Pareto counterexample: discarding the literal fibre
+can lose a feasible **capped exact-goal** certificate, not merely worsen its
+cost. The quotient-path lifting theorem remains valid with a retained witness
+and paid final orientation, but the heuristic is not capped-complete. See
+`theory268-ac-independent-review.md`; do not retroactively repair its frozen
+experiment. Theory269 repairs finite-cap completeness by retaining the literal
+orientation and expanding swapped targets normally. Its frozen fresh panel
+shows identical outcomes and costs to the corresponding literal search;
+the repaired encoding is not state compression or an efficiency result.
+Other historical spectral or
+sketch panels do not establish performance on a new receiver. New comparisons
+must freeze questions, visibility and budgets first, retain failed/partial
+results and compare question-level usefulness under declared checker budgets.
+
+## Recovery and maintenance
+
+For a refusal, inspect whether the cause is unresolved input, wrong supplied
+type, incompatible receiver, missing guard, a planning hole, a source pin
+change, or a checker budget. Change only the relevant supplied input or budget
+and preserve the failed packet. A missing producer is a research obligation;
+changing a receiver requires a comparison, not an alias.
+
+Run focused operator tests with:
+
+```
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_search_manual.py -v
+```
+
+When updating the maintained pointer, publish the actual backend/data first,
+test all seven commands against those paths, then freeze a campaign-specific
+configuration/manual snapshot with its evidence pins. Keep successful examples,
+partial plans, hostile refusals and cost receipts separate. Do not mark the
+whole index executable, enable training by default, or replace historical
+source authority with confidence scores.

@@ -75,4 +75,3 @@ def build():
     print('PASS recurrent records',len(rows),'episodes',len(contracts),'mechanism contracts')
 
 if __name__=='__main__':build()
-

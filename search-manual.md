@@ -1,6 +1,50 @@
 # Search operator manual
 
-Current extension: Theory316. Eleven primitives and one composed interface:
+Current extension: Theory317. Nine literal constructors:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| native-channel-cycle-descent | NativeChannelFieldInput | actual combined normalization roots, native cycle-class minimal field; inspect realizability |
+| transverse-three-graph-chains | TripleGraphInput | actual shuffle chains and integral triple caps on the supplied product submodule |
+| geometric-filtered-comparison | ProjectiveBundleFilteredComparisonInput | strict-real filtered curvature obstruction, not a positive DB comparison |
+| singular-hom-comparison | SingularCoefficientHomInput | coefficient-CDGA SDR and arity-two correction, not native S,T |
+| complex-projective-chart-transport | ProjectiveChartsInput | exact Q(i) fibres of P2 charts/metrics/laws; tangent analysis is not a global splitting |
+| iterated-integral-minimum | IteratedIntegralInput | both complete orders, all minimizers and mod22 correction |
+| weight-law-spectral-family | WeightSpectralInput | power/flat law spectra, reduced determinant class and uniformity flags |
+| invariant-Laurent-primitive | InvariantLaurentInput | finite-isogeny descent, primitive or retained period obstruction |
+| noncentral-corner-correspondence | BalancedCornerInput | actual balanced corner multiplication; distinct modules, retained associator |
+
+Literal examples: `search-examples/t317-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the declared
+analysis ran; inspect negative flags before claiming the requested map exists.
+
+Query: `query "chart overlap period weighted law" --limit 2`.
+Grammar: `grammar --output-sort NativeProjectiveChartTransport --limit 2`.
+Coordinates: `coordinates --id coord-t317-integral-period --limit 2`.
+Chart: `chart --request search-examples/t317-chart.json` (use absolute paths
+with the host launcher below). Backend/data317:221 native rules,233 interfaces,
+54 catalogue objects,45122 grammar records and1017 coordinates. Earlier native
+services and documented compositions remain available.
+
+Theory317 replaces repeated historical engine reconstruction with one-pass
+declaration assembly. It preserves all inherited438 source pins,224 interfaces
+and212 rules exactly; full source/plan/registry checks remain active. A fresh
+wrapped process initialized in0.58s on this host; the old initialized-module
+constructor took182s. These are disclosed local runtime observations, not
+search-quality evidence or a cold/warm cross-process speedup ratio.
+
+Four manually shaped sketch investigations retain their pre-proof semantic
+questions and post-proof contracts. Eight exact probes expose intertwining,
+weight lower bounds, periods and integral congruence memory. Receiver-axis
+chart requests use actual carrier/coefficient/variance/receiver fields;
+operator-domain and realization belong in the receiver contract, not in
+invented V3 axis names. Unknown metadata and absent adapters do not become
+mathematical transports. The64-contact source review found useful partials
+but no source-origin theorem or demonstrated ranking gain. All15 broad
+benchmark gates remain open; automatic_promotions=0.
+
+Previous extension: Theory316. Eleven primitives and one composed interface:
 
 | Interface | Literal input sort | Output scope |
 |---|---|---|
@@ -61,8 +105,8 @@ PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly \
 ```
 
 The wrapper changes working directory: give scripts, configuration, examples
-and output paths absolutely. Cold full-source indexes and inherited native
-initialization can take minutes; reuse an initialized client for a bounded
+and output paths absolutely. Cold full-source indexes can still take minutes;
+Theory317 native initialization is now subsecond on this host. Reuse a client for a bounded
 batch and close it afterward. Do not treat cold-start time as a failed theorem
 or benchmark it against a warm client without disclosure. System Python lacks
 the arithmetic libraries here. The historical launcher below is preserved;

@@ -1,6 +1,26 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory316 coherent descent and spectral uniformity
+## Current frontier — Theory317 chart-bearing descent and spectral memory
+
+Actual P² chart/metric/law cocycles now supply a geometric psRDIC client and
+transport spectral projections. Native octic cycle descent uses combined
+normalization roots and actual degree64 correspondences. Integral triple
+graph caps are geometrically realized; period1 excludes the proposed pullback
+from exact simplex decorations. A named complex F-filtered geometric map and
+rational PL model retain a strict-real obstruction and full W/F diagram debt.
+Integer elimination retains mod22 memory; weighted spectra separate determinant
+class from kernel rank; noncentral balanced corners have actual trace ranks;
+Laurent quotient descent retains its global period obstruction.
+
+See [synthesis](theory317.md), [sector](theory317-psrdic-sector.md) and
+[successor](theory317-successor-seed.md). Current search has221 native rules,
+233 interfaces,54 catalogue objects,1017 coordinates and45122 grammar records.
+One-pass initialization preserves verification and removes repeated historical
+construction. Receiver-axis/sketch experiments expose precise debts; no
+autonomous theorem discovery or ranker gain is claimed. All15 broad benchmark
+gates and uniform10635/4072 Hodge accounting remain open/unchanged.
+
+## Theory316 historical frontier — coherent descent and spectral uniformity
 
 Actual coupled cycle classes now have a minimal product-root field and explicit
 trace representatives. Constructive Work2 supplies a supported three-face repair

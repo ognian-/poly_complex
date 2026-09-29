@@ -1,6 +1,41 @@
 # Search operator manual
 
-Current extension: Theory318. Eight literal constructors:
+Current extension: Theory319. Eight new literal analyses:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| weighted-stratified-totalization | StratifiedModuleInput | vertical trace ranks, range/moment separators and scoped minimal-domain totalization |
+| period-retaining-cochain-fold | ParallelPeriodFoldInput | invertible weighted mean/period cochain fold retaining graded law |
+| supported-triple-Thom-comparison | SupportedTripleInput | actual nonproduct six-chain, triple caps and seven overlap corrections |
+| changed-isogeny-cycle-transport | ChangedIsogenyInput | literal degree-two transport; Chow four-channel identity versus class-only reduction |
+| commutative-higher-projection | CommutativeProjectionInput | suspended shuffle plus inherited A-infinity checks, not a geometric primitive solver |
+| rank-changing-metric-repair | RankChangingMetricInput | weighted sharp bound, rank-zero separator and exact coefficient repair |
+| hyperkahler-Dolbeault-obstruction | HyperkahlerDolbeaultInput | actual constant Dolbeault/curvature observers on the named projective torus |
+| Chern-support-normalization | ChernSupportInput | formal rank-two Chern correction and support inequality; no geometric producer supplied |
+
+Examples: `search-examples/t319-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. The status `constructed` means
+the analysis ran, not that every requested filler exists. In particular the
+Chern service explicitly does not construct a bundle or cycle.
+
+Query: `query "module cohomology ruler quartic overlap" --limit 2`.
+Grammar: `grammar --output-sort NativeStratifiedModuleAnalysis --limit 2`.
+Coordinates: `coordinates --id coord-t319-integral-Smith --limit 2`.
+Chart: `chart --request search-examples/t319-chart.json` (absolute paths with
+the launcher below). Current backend319 has237 native rules,249 interfaces,
+54 catalogue objects,45159 grammar records and1044 coordinates. All inherited
+services remain. Complete runtime dependency guards run before cached analyses.
+
+Twelve pre-proof questions yield71 capped source contacts. Six campaign-local
+post-proof sketches use depth4, at most2 holes and64 recursive calls per family;
+their exact companion checks retain missing geometric inputs. They are
+callable experiments, not autonomous default theorem discovery. No ranking
+gain or new generic source-record binding is claimed. Existing spectral,
+multiscale, reflective and abductive modes retain their documented boundaries.
+All15 broad benchmark gates remain open; automatic_promotions=0.
+
+Previous extension: Theory318. Eight literal constructors:
 
 | Interface | Literal input sort | Output scope |
 |---|---|---|

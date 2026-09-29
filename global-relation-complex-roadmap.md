@@ -1,6 +1,32 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory318 cohomological incidence and metric certificates
+## Current frontier — Theory319 supported totalization and geometric producers
+
+The actual RDIC complex now has stratified minimal closed totalization;
+zero strata and flat weights separate trace ranks, primitives and logarithmic
+moments. Weighted mean/period folding retains metric, cohomology and graded
+law. Constructive Work2 supplies a nonproduct integral six-chain with seven
+overlap corrections and agreeing triple caps. Rank-changing metrics have
+sharp bounds and explicit zero-stratum failures.
+
+The native Hodge plane has literal degree-two c-to-ic transport and a
+four-channel Chow identity, but two-generator reduction remains cohomological.
+The coefficient projection is C-infinity; complex curvature endpoints have
+an actual F-filtered homotopy. A projective hyper-Kähler torus supplies actual
+bundle/obstruction examples, while a supplied Weil/Kummer source realization
+admits surfaces minus complete intersections by finite-support localization.
+Fixed-bundle deformation cannot manufacture a missing Chern class.
+
+See [Theory319 synthesis](theory319.md), [main integration](theory319-main-integration.md)
+and [successor](theory319-successor-seed.md). Search now preserves237 native
+rules,249 interfaces,54 catalogue objects,45159 grammar records and1044
+coordinates. Six conditional sketches retain precise producer debts; no
+autonomous discovery or ranking improvement is claimed. All15 broad gates
+and uniform10635/complement4072 remain open. The next frontier is actual
+interface matching, relative/filtered comparison and new geometric input,
+not merely observing another vanishing invariant.
+
+## Theory318 historical frontier — cohomological incidence and metric certificates
 
 Actual RDIC module coboundaries now distinguish reduced cohomology, exact
 primitive integrability and uniform filling. A native power-weighted complex

@@ -1,6 +1,76 @@
 # Search operator manual
 
-Current extension: Theory315. Ten primitives and two composed interfaces:
+Current extension: Theory316. Eleven primitives and one composed interface:
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| common-field-cycle-descent | CommonFieldCycleInput | actual normalized-product class descent, minimal field and trace; inspect realizability flag |
+| three-face-coherence | NativeThreeFaceChainInput | new simplex6 terminal-cochain totalization, separate graph-product comparison |
+| differential-filtered-transfer | DifferentialFilteredTransferInput | active odd differential, actual endpoint subalgebra, filtered operation |
+| relative-higher-Hom | RelativeHigherHomInput | G F^-1 on the actual target; first unary map must be invertible |
+| unimodular-lattice-transport | UnimodularLatticeTransportInput | transformed primitive port, all integral minimizers |
+| integral-Schur-minimum | IntegralSchurInput | exact congruence correction retained alongside real Schur form |
+| multiplicative-octonion-fold | OctonionFoldInput | analysis of product/unit/coisometry; constructed need not mean multiplicative |
+| local-octonion-repair | OctonionRepairInput | real local distance bound with supplied automorphism/radius guard |
+| diffuse-law-spectrum | DiffuseLawSpectrumInput | actual central weighted law spectrum, kernel, gap and reduced heat |
+| diffuse-law-Mellin | verified derived NativeDiffuseLawSpectrum | reduced Mellin strip and determinant, not arbitrary Fox-H integration |
+| invariant-polynomial-primitive | InvariantPolynomialFormInput | diagonal mu_m over Q; closed form gives invariant primitive; nonclosed is not a non-descent proof |
+| diffuse-law-to-Mellin | DiffuseLawSpectrumInput | two real constructors, checker budget2 |
+
+Literal examples: `search-examples/t316-<interface>-{inputs,request,goal}.json`
+for the ten raw primitives and the composed interface. The derived-only Mellin
+service is reached through the composed path, not a raw forged spectrum.
+Run `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1` (2 for the composed interface).
+Hostile and negative-analysis examples are retained separately.
+
+Query: `query "integral congruence weighted law spectrum" --limit 2`.
+Grammar: `grammar --output-sort NativeDiffuseLawMellin --limit 2`.
+Coordinates: `coordinates --id coord-t316-diffuse-law-ranks --limit 2`.
+Backend/data316:212 native rules,224 interfaces,54 catalogue objects,
+45102 grammar records and1001 coordinates. Declarations and numeric matches
+do not automatically bind atlas records to input ports.
+
+The frozen source review returned62/64 contacts and recovered useful partials,
+but no new construction originated in retrieval and no ranking gain was shown.
+Three post-proof sketches completed and one exposed an exact uniform-repair
+separator; do not label these autonomous discoveries. Source-selected hops0/2
+returned the same selected pairs. A relaxation ceiling with no supplied
+adapters or semantic axes does not authorize mathematical transport.
+All15 broad benchmark gates remain open; earlier services remain callable.
+
+### Resource-aware launcher
+
+Check `SETUP.md` first. On this audited host the working arithmetic backend is
+the local Sage10.9 Python through the glibc wrapper. Use a fresh disk-backed
+temporary directory if shared `/tmp` lacks space; never erase unrelated caches.
+
+```bash
+mkdir -p /home/ogi-agent/.cache/poly-complex
+task_tmp=$(mktemp -d /home/ogi-agent/.cache/poly-complex/search.XXXXXX)
+TMPDIR="$task_tmp" \
+PATH=/home/ogi-agent/.local/sage-10.9/bin:$PATH \
+SAGE_LOCAL=/home/ogi-agent/.local/sage-10.9 \
+SINGULARPATH=/home/ogi-agent/.local/sage-10.9/share/singular/LIB \
+PYTHONDONTWRITEBYTECODE=1 \
+PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly \
+/home/ogi-agent/.local/bin/glibc-local-run \
+/home/ogi-agent/.local/sage-10.9/bin/python \
+/home/ogi-agent/github/poly_complex/apoly/atlas_search.py \
+--config /home/ogi-agent/github/poly_complex/search-current.json info
+```
+
+The wrapper changes working directory: give scripts, configuration, examples
+and output paths absolutely. Cold full-source indexes and inherited native
+initialization can take minutes; reuse an initialized client for a bounded
+batch and close it afterward. Do not treat cold-start time as a failed theorem
+or benchmark it against a warm client without disclosure. System Python lacks
+the arithmetic libraries here. The historical launcher below is preserved;
+this host-specific addition is the tested current environment, not a universal
+installation requirement. Campaign-local manual/configuration snapshots retain
+the recipes actually used.
+
+Previous extension: Theory315. Ten primitives and two composed interfaces:
 
 | Interface | Required literal input | Output scope |
 |---|---|---|

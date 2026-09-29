@@ -1,6 +1,26 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory315 native comparison and tracial multiplication
+## Current frontier — Theory316 coherent descent and spectral uniformity
+
+Actual coupled cycle classes now have a minimal product-root field and explicit
+trace representatives. Constructive Work2 supplies a supported three-face repair
+on a new terminal chart. Differential endpoint transfer gains a filtered formal
+model and a separate real projective-bundle companion; higher Hom retains its
+distinct noncommutative target. Integral Schur elimination retains congruence
+energy. RDIC classifies real multiplicative folds, proves guarded nonlinear
+repair and supplies a diffuse trace spectrum whose vanishing weight obstructs
+uniform repair. Closed invariant polynomial forms have all-weight Euler primitives.
+
+See [synthesis](theory316.md) and [successor](theory316-successor-seed.md).
+Current search has212 native rules,224 interfaces,54 catalogue objects,
+1001 coordinates and45102 grammar records. Frozen source review recovered useful
+partials but did not originate a new construction; deeper neighborhoods did not
+change selected pairs. Receiver-specific semantic axes are the next search test.
+All15 broad benchmark gates and uniform10635/4072 Hodge accounting remain open/
+unchanged. Native-channel descent, transverse geometric coherence, filtered
+geometric DB and noncentral correspondence realization are explicit frontiers.
+
+## Theory315 historical frontier — native comparison and tracial multiplication
 
 The atlas now connects actual degree-three elliptic maps and special-fibre
 non-Tate cycles, all-chain coherent relative Work2 arithmetic, varying unary

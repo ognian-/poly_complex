@@ -1,0 +1,139 @@
+{
+  "schema": "Theory316IndependentGeometryReview-v1",
+  "baseline_commit": "09d57415f6b1b75cc084197b85fd40bf785db37b",
+  "reviewer_role": "fresh blind Hodge/Kahler sentinel after freeze and distinct common-field construction",
+  "authority": "advisory independent reconstruction; main integrator alone adjudicates",
+  "automatic_promotions": 0,
+  "source_pins": [
+    {
+      "path": "theory316-geometry.md",
+      "sha256": "ad45723db7adc01953fec8aa4662c267b194708b916e0254894fd133f25c0d63"
+    },
+    {
+      "path": "theory316-geometry.json",
+      "sha256": "f40080be55fb8e1c2633d895fc4c2d933f4af2d12feee21cda8c6fd2f78609d5"
+    },
+    {
+      "path": "apoly/theory316_geometry.py",
+      "sha256": "89658d9dbfa816d5e50e8d16dc7027ee8eb3276fd7388366601c00638d3820ff"
+    },
+    {
+      "path": "tests/test_theory316_geometry.py",
+      "sha256": "919d8655f84eb53c8202dbf6019b0f6213ec2ec666666f94ab8a2373dc2c959c"
+    },
+    {
+      "path": "apoly/theory315_geometry.py",
+      "sha256": "68df7c451f98a4334529bc0040e17a41b629a1ecbfd1b3ca874bee2774c6f6b3"
+    },
+    {
+      "path": "apoly/theory313_geometry.py",
+      "sha256": "ab5f10ea033b4faa995652fa6f5245656b07730910a120754f8a57efd2efa994"
+    },
+    {
+      "path": "env-lean/EnvLean/Theory316Geometry.lean",
+      "sha256": "73f519930d2344cf47d8f295ad23b2119b4afe792e3c4b3d06f04bba1d986bdd"
+    },
+    {
+      "path": "theory316-review-geometry.md",
+      "sha256": "eecc1b8d7df9e3b298854cda92cfa6d2b970bdea4ed8c81fa790e46ef2d3151e"
+    }
+  ],
+  "verdict": "supported within the explicitly changed finite simplex receiver and separate supplied graph-product receiver; no mathematical blocker found",
+  "author_files_edited": false,
+  "corrections_requested": [],
+  "independent_checks": {
+    "absolute_basis": 168,
+    "relative_basis": 88,
+    "full_differential_comparisons": 256,
+    "primitive_equations": 7,
+    "triple_closedness_equations": 1,
+    "product_axis_sign_checks": 27,
+    "pair_only_hostile": {
+      "simplex": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "triple_vertex": 6,
+      "coefficient": -1
+    },
+    "wrong_triple_sign_coefficient": -2,
+    "corrected_square_zero": true,
+    "nonzero_Q": [
+      [
+        [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        -1
+      ],
+      [
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        -1
+      ]
+    ],
+    "nonzero_K": [
+      [
+        [
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        -1
+      ],
+      [
+        [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        -1
+      ]
+    ],
+    "unsigned_graph_sign_hostile": "tensor differential minus unsigned source image on WWW = 2 WAW - 2 WBW"
+  },
+  "new_tests": {
+    "count": 8,
+    "failures": 0,
+    "errors": 0
+  },
+  "formal_review": {
+    "kernel_read": true,
+    "lean_rerun": false,
+    "scope": "noncommutative cancellation and conditional corrected-square ring identities; no geometry/support formalization"
+  },
+  "additional_scope_observation": "Every relative stratum is a simplex modulo its nonempty facet, hence integrally acyclic; the finite address filtration makes the corrected total relative complex acyclic. Pair-only D^2 nevertheless genuinely fails.",
+  "retained_debts": [
+    "same-object transverse Thom realization",
+    "comparison to Theory315 non-product four-ball",
+    "map between graph-product Betti target and simplex chart carrying K",
+    "functorial subdivision",
+    "global geometric cohomology identification",
+    "four-and-higher-face coherence",
+    "arbitrary algebraic return"
+  ],
+  "reproduction": {
+    "runtime": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly TMPDIR=/home/ogi-agent/.cache/poly-complex-t316.qmLBq9 /home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/sage-10.9/bin/python",
+    "checker_python": "from itertools import combinations, product\nfrom collections import defaultdict\nimport theory316_geometry as owner\nV=tuple(range(7)); edges=((0,3),(3,4),(4,5))\ndef cob(c,s): return sum((-1)**j*c(s[:j]+s[j+1:]) for j in range(len(s)))\ndef a(i,s): return cob(lambda e:int(e==edges[i]),s)\ndef H(i,j,s):\n x,y,z,w=s\n return a(i,(x,y,w))*a(j,(y,z,w))-a(i,(x,z,w))*a(j,(x,y,z))\ndef Q(s):\n return sum(e*a(i,s[:3])*H(j,k,s[2:]) for i,j,k,e in ((0,1,2,1),(1,0,2,-1),(2,0,1,1)))+sum(e*H(i,j,s[:4])*a(k,s[3:]) for i,j,k,e in ((0,1,2,-1),(0,2,1,1),(1,2,0,-1)))\ndef K(s): return 0 if 0 in s else Q((0,)+s)\ndef diff(state,relative=True,triple=-1):\n out=defaultdict(int)\n for (I,s),c in state.items():\n  if relative and 6 not in s: continue\n  p=len(I); remaining=[j for j in range(3) if j not in I]\n  if len(s)>1:\n   for j in range(len(s)): out[I,s[:j]+s[j+1:]]+=c*(-1)**(p+j)\n  for i in remaining:\n   if len(s)>2: out[tuple(sorted(I+(i,))),s[2:]]+=c*(-1)**sum(j<i for j in remaining)*a(i,s[:3])\n  for i,j in combinations(remaining,2):\n   if len(s)>3:\n    exponent=p+sum(k<i for k in remaining)+sum(k<j for k in remaining)\n    out[tuple(sorted(I+(i,j))),s[3:]]+=c*(-1)**exponent*H(i,j,s[:4])\n  if not I and len(s)>4: out[(0,1,2),s[4:]]+=c*triple*K(s[:5])\n return {k:c for k,c in out.items() if c and (not relative or 6 in k[1])}\ncounts={'absolute_basis':0,'relative_basis':0,'owner_full_differential_comparisons':0}\nfor size in range(4):\n for I in combinations(range(3),size):\n  lower=max((3+i for i in I),default=0)\n  for length in range(1,8-lower):\n   for s in combinations(range(lower,7),length):\n    state={(I,s):1}\n    for relative in (False,True):\n     if relative and 6 not in s: continue\n     d=diff(state,relative)\n     assert not diff(d,relative)\n     counts['relative_basis' if relative else 'absolute_basis']+=1\n     actual=owner.ThreeFaceComplex('lower-facet' if relative else 'empty').differential({I:{s:1}})\n     assert {(J,t):n for J,c in actual.items() for t,n in c.items()}==d\n     counts['owner_full_differential_comparisons']+=1\nhostile={((),(0,1,3,4,5,6)):1}\nassert diff(diff(hostile,triple=0),triple=0)=={((0,1,2),(6,)):-1}\nassert diff(diff(hostile,triple=1),triple=1)=={((0,1,2),(6,)):-2}\nassert not diff(diff(hostile))\nassert all(cob(K,s)==Q(s) for s in combinations(V,6))\nassert cob(Q,V)==0\nsigns=0\nfor word in product('WAB',repeat=3):\n fixed={j for j,w in enumerate(word) if w!='W'}\n remaining=[j for j in range(3) if j not in fixed]\n for r,j in enumerate(remaining):\n  assert (-1)**sum(fixed)*(-1)**sum(i<j for i in fixed)==(-1)**r*(-1)**sum(fixed|{j})\n  signs+=1\nassert counts=={'absolute_basis':168,'relative_basis':88,'owner_full_differential_comparisons':256}\nassert signs==27\nprint(counts, 'product_axis_sign_checks', signs, 'all_passed', True)\n",
+    "independence": "cochains, cap terms and totalization recomputed without producer helpers; producer differential used only for comparison"
+  },
+  "conclusion": "The finite coherence repair and separate 27-generator forward comparison are supported. No broad standing benchmark gate is discharged."
+}

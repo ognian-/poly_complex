@@ -1,6 +1,25 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory319 supported totalization and geometric producers
+## Current frontier — Theory320 native Chow symmetry and singular interfaces
+
+The three native channel residuals now vanish in rational Chow by an actual
+deck/projector/Poincare proof, not by Betti faithfulness. An explicit split
+hyperholomorphic bundle on E^4 supplies a flat cycle family with a length-four
+collision. Its Chow transport survives a missing L2 response primitive in the
+fixed metric: this is a joint geometric/trace separator, not a new Hodge case.
+RDIC has closed transmission domains with weighted traces. The actual overlap
+cube folds with all eight periods and their metric; relative F-homotopies and
+reconstructed ruler perturbations advance the other native frontiers.
+
+See [synthesis](theory320.md), [main integration](theory320-main-integration.md)
+and [successor](theory320-successor-seed.md). Search243/255 native rules/interfaces,
+54 catalogue objects,45175 grammar declarations and1056 coordinates. Six new
+receivers preserve negative flags and scoped authority. All15 broad gates and
+uniform10635/complement4072 accounting remain open/unchanged. Next: actual
+producer input beyond the calibrated span, trace-image matching, relative
+filtered realization of the full correction cube and higher/family invariants.
+
+## Theory319 historical frontier — supported totalization and geometric producers
 
 The actual RDIC complex now has stratified minimal closed totalization;
 zero strata and flat weights separate trace ranks, primitives and logarithmic

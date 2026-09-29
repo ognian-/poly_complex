@@ -1,6 +1,44 @@
 # Search operator manual
 
-Current extension: Theory319. Eight new literal analyses:
+Current extension: Theory320 (active publication v2). Six new literal analyses:
+
+The v2 metadata records the native Chow residual's partial discharge and fixes
+inherited halo trigger labels; counts are unchanged. See
+[publication clarifications](theory320-publication-clarifications.md) for the
+pre-proof semantic questions versus post-proof execution chronology.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| elliptic-cycle-response | EllipticCycleResponseInput | actual named regular-section Chow family and fixed-reference singular L2 response |
+| closed-interface-transmission | ClosedTransmissionInput | sufficient ambient cochain matching; read restricted-trace clarification |
+| weighted-triple-link-fold | WeightedTripleLinkInput | actual eight-period correction cube and transported metric |
+| native-Chow-deck-reduction | NativeChowDeckInput | actual rational-Chow channel relations, not ambient integral saturation |
+| relative-filtered-homotopy | RelativeFilteredHomotopyInput | universal sign certificate plus written relative geometric existence |
+| reconstructed-constraint-unfolding | PerturbedRulerInput | literal circle perturbation and reconstructed positive-s branches |
+
+Examples: `search-examples/t320-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the analysis ran;
+inspect negative inner flags. The joint response concerns the reference t0 germ,
+not arbitrary supplied fibres. RDIC's ambient criterion is sufficient, not a
+complete classification of matching domains; its append-only clarification is
+part of the receiver. Relative smooth primitives are not computed by the service.
+
+Query: `query "cycle Chow transmission period" --limit 2`.
+Grammar: `grammar --output-sort NativeClosedTransmission --limit 2`.
+Coordinates: `coordinates --id coord-t320-Chow-residuals --limit 2`.
+Chart: `chart --request search-examples/t320-chart.json` (use absolute paths
+with the launcher below). Current backend320 has243 native rules,255 interfaces,
+54 catalogue objects,45175 grammar declarations and1056 coordinates. All old
+services remain; complete source dependency guards precede cached analyses.
+
+Ten pre-proof questions produced60 reviewed contacts. Six bounded post-proof
+sketches retain missing inputs (depth4, holes<=2, calls<=64). They are callable
+experiments, not default autonomous theorem discovery. Existing spectral,
+multiscale, reflective and abductive modes retain their scope. No ranking gain
+or automatic record binding is claimed. All15 broad benchmark gates remain open.
+
+Previous extension: Theory319. Eight literal analyses:
 
 | Interface | Literal input sort | Output scope |
 |---|---|---|

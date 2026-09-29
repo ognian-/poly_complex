@@ -1,6 +1,34 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory322 relative realizations and specialization spectra
+## Current frontier — Theory323 explicit detectors and honest filtered comparison
+
+The resolved K3 higher cycle now has the explicit degeneration boundary
+`m(Cplus-Cminus)`, with square `-4m²`. A non-Tate sixfold product has an
+actual primitive nondivisor class and split higher-Chow correspondence, with
+symmetric rational and marked integral retractions distinguished. Its
+fixed-parameter regulator remains an unevaluated membrane/period problem;
+no native octic map or general Hodge producer is supplied.
+
+An actual rational full-costar quotient and Laurent compact-support de Rham
+contraction realize a Tate-refiltered flux model. The inherited depth-shifted
+filtration is provably incompatible with that Tate target. Boundary flux and
+source-side bulk periods survive with their different transport scopes.
+
+The elliptic flat closure has a concrete length-three nonmonogenic transverse
+slice. Its regular representation, metric degeneration and trace spectra give
+an actual algebra-to-von-Neumann comparison with a kernel jump and logarithmic
+continuity guards. Closed-domain RDIC perturbation bounds and rational Temple
+intervals control the full spectral families rather than truncated roots.
+
+Current search uses257 rules/269 interfaces,54 catalogue objects,45216 grammar
+declarations and1090 coordinates. Source and chart share a bounded disk-backed
+cache outside /tmp. Scoped source retrieval, four construction sketches and
+explicit native feedback retain their honest authority; training remains off.
+Fresh blind/corpus/review lanes ran; all15 broad benchmark obligations remain
+open. See [synthesis](theory323.md), [integration](theory323-main-integration.md),
+and [successor](theory323-successor-seed.md). automatic_promotions=0.
+
+## Theory322 historical frontier — relative realizations and specialization spectra
 
 Actual ruling planes on a quadric now supply a primitive nondivisor algebraic
 class outside the full divisor ring. Its cellular diagonal also proves a

@@ -60,7 +60,7 @@ def tests_and_formal():
     paths = [f'apoly/test_theory325_{name}.py' for name, _ in TEST_SUITES]
     require_files(paths + ['tests/test_search_manual.py', 'lean-env.sh',
                            'env-lean/EnvLean/Theory325Core.lean'])
-    requested = os.environ.get('THEORY325_STDLIB_PYTHON', 'python3')
+    requested = os.environ.get('THEORY325_STDLIB_PYTHON', '/usr/bin/python3')
     stdlib_python = shutil.which(requested)
     require(stdlib_python is not None, 'stdlib Python executable unavailable: ' + requested)
     env = dict(os.environ)

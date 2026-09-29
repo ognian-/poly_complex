@@ -1,6 +1,30 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory324 projected residue and native relative geometry
+## Current frontier — Theory325 effective periods and coherent constructions
+
+An actual Kummer matching-cycle period has a certified complex radius1/8 and
+lower bound pi²|a+1|/4. The fixed two-fibre domain's primitive matching coordinate
+and phase winding obstruct naive exact isolated-fibre gluing. The homogeneous
+period ODE is derived; the normal function's inhomogeneous forcing and normalized
+extension data remain the next effective-regulator task, not a supplied bound.
+
+The relative Cech complex now has an actual associative product, strict finite
+inclusion, all-arity coherent projections and a nonzero external relative/log
+pairing. Strict projection and naive weight-erasure obstructions survive.
+A finite etale cyclic cover supplies a positive metric and Haar trace, with
+uniform logarithmic tails through a closing spectral gap. Moving finite-cover
+sampling shows exactly why weak convergence alone is insufficient. Actual-domain
+isolated-cluster response and heat certificates survive internal crossings.
+
+Search265/277 rules/interfaces,45243 grammar declarations and1114 coordinates.
+Four new literal analyses, four bounded post-proof sketches and48 adjudicated
+declaration contacts are exposed without generic record binding. Fresh blind
+four-client and read-only corpus roles, orthogonal reopening, independent review
+and grouped trajectory evaluation ran. Training stays off; all15 broad gates
+remain open. See [integration](theory325-main-integration.md) and
+[successor](theory325-successor-seed.md).
+
+## Theory324 historical frontier — projected residue and native relative geometry
 
 The explicit K3 boundary survives the specialized nearby divisor quotient,
 and positivity gives a projected logarithmic coefficient at least one. The

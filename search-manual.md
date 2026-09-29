@@ -1,6 +1,46 @@
 # Search operator manual
 
-Current extension: **Theory324**. Recommended entrypoint:
+Current extension: **Theory325**. Recommended entrypoint:
+`python apoly/theory325_search.py` (use the Sage launcher below).
+Both the CLI configuration and the new backend's `CURRENT` select the reviewed
+Theory325 data. Explicit old configurations remain historical snapshots.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| geometric-cyclic-trace | GeometricCyclicTraceInput | native cyclic cover metric, Haar spectrum and no-gap log control |
+| isolated-crossing-cluster | IsolatedCrossingClusterInput | actual-domain isolated bottom-cluster response through internal crossings |
+| multiplicative-relative-cone | MultiplicativeRelativeConeInput | associative relative algebra and coherent, not strict, projections |
+| two-fibre-period-obstruction | TwoFibrePeriodInput | effective closed-period disk, phase wall or unproduced regulator data |
+
+Examples: `search-examples/t325-<interface>-{inputs,request,goal}.json`.
+Use `native --request FILE --given FILE --execute --goal FILE --reviewer NAME
+--evidence DESCRIPTION --checker-budget 1`. Constructed means the literal
+analysis ran. The Hodge period disk is **not** an effective regulator radius;
+its strict wrapper rejects malformed inputs rather than wrapping a rejection
+receipt as a successful construction. All inner residual flags remain visible.
+
+Query: `query "effective matching period relative product geometric trace" --limit 2`.
+Grammar: `grammar --output-sort NativeIsolatedCrossingCluster --limit 2`.
+Coordinates: `coordinates --id coord-t325-period-disk --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json` (inherited request).
+Backend325 has265 rules,277 interfaces,54 opt-in catalogue objects,45243 grammar
+declarations and1114 coordinates. No generic atlas-record-to-port bindings.
+
+CLI325 deliberately reuses the unchanged reviewed CLI324 operator with explicit
+new backend/configuration. The advisory chart still runs through the immutable
+Theory32411-file code guard; this is separate from the native dependency closure.
+The trusted interpreter/guard assumptions remain, not malicious-process isolation.
+Source and chart use the existing shared outside-/tmp cache capped at2GiB and
+three snapshots. Eight frozen questions,48 declaration-contact reviews and four
+post-proof typed sketches expose useful mechanisms, but do not establish a
+ranking gain or autonomous discovery. All15 broad benchmark gates remain open;
+trajectory training is off. See [integration](theory325-main-integration.md),
+[search receipts](theory325-search.md) and the ten actual CLI validation receipts.
+
+The sections below preserve historical modes and snapshots. Their versioned
+counts/defaults are historical, not overrides of the current configuration.
+
+Previous extension: **Theory324**. Historical entrypoint:
 `python apoly/theory324_search.py` (use the Sage launcher below for inherited
 symbolic dependencies).
 

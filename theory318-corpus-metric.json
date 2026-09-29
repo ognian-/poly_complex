@@ -1,0 +1,180 @@
+{
+  "schema": "Theory318CorpusMetric-v1",
+  "baseline": "bd5b584933c11071ea4db19db7654c45ce461434",
+  "automatic_promotions": 0,
+  "source": {
+    "arxiv": "2609.22077v1",
+    "path": "../poly-assist/sources/arxiv/2609.22077v1/source/paperThomson__2_.tex",
+    "sha256": "d4bc3e53c12f0163e220e91bfc78ff8c9153d4d9f4ef6b0169a03d2adc636414",
+    "read_only": true,
+    "companion_repository_executed": false
+  },
+  "blindness": {
+    "own_packet": "theory318-blind-geometry.md",
+    "own_sha256": "6b42dcd61f1229b47fc0fded79f128c9b4c76409313c1ee62767933885119637",
+    "strict_four_client_packet": "theory318-blind-rdic.md",
+    "strict_four_client_sha256": "49fa96433ebc380926d3532648dde98ab914037850ed6949eca328c0db49f001",
+    "source_read_after_release": true
+  },
+  "mechanisms": [
+    {
+      "id": "degree12-hermite-minorant",
+      "source_labels": [
+        "eq:hermite",
+        "lem:minorant"
+      ],
+      "source_guards": [
+        "s >= 0",
+        "distinct interior A,B,C,D",
+        "inner product in [-1,1)"
+      ],
+      "target_status": "deferred-no-spherical-target-realization",
+      "falsifier": "minorant alone does not establish the polynomial configuration energy bound"
+    },
+    {
+      "id": "actual-three-point-PSD",
+      "source_labels": [
+        "lem:moment",
+        "eq:counting",
+        "prop:certificate"
+      ],
+      "target_status": "not-transferred",
+      "retained_guard": "actual projected complex coordinates and repeated-index counting are required",
+      "falsifier": "arbitrary native Gram labels do not realize the spherical Q_k moments"
+    },
+    {
+      "id": "exact-coefficient-repair-margin",
+      "source_labels": [
+        "eq:coulomb-correction-bounds",
+        "lem:pd"
+      ],
+      "target_status": "independently-reconstructed-native-implementation",
+      "target": "theory318-ruler.md section 3",
+      "native_example": {
+        "coefficient_error": [
+          "-1/1000",
+          "1/500",
+          "-1/1000"
+        ],
+        "correction_row_norm": "1/500",
+        "claimed_floor": "2",
+        "retained_floor": "999/500"
+      },
+      "guards": [
+        "exact rational coefficient map and right inverse",
+        "symmetric proposal",
+        "exact Sylvester floor",
+        "repair norm strictly below floor"
+      ],
+      "falsifier": "false positivity floor or exhausted reserve rejects"
+    },
+    {
+      "id": "equality-reconstruction",
+      "source_labels": [
+        "prop:moment-unique",
+        "prop:gram-unique"
+      ],
+      "target_status": "independently-reconstructed-native-implementation",
+      "target": "theory318-ruler.md section 4",
+      "guards": [
+        "local s > 0 chart",
+        "all original equations",
+        "positive actual circle radii"
+      ],
+      "falsifier": "a sharp bound without a native zero-energy placement is not an existence certificate"
+    },
+    {
+      "id": "transverse-rigidity-localization",
+      "source_labels": [
+        "lem:rigidity",
+        "eq:slice",
+        "eq:tail-hessian"
+      ],
+      "target_status": "native-local-modulus-only",
+      "target": "theory318-ruler.md sections 1,2,4",
+      "guards": [
+        "ruler kernel is obstructed, not a symmetry orbit",
+        "full all-points box inequality",
+        "no global sphere packing localization transfer"
+      ],
+      "falsifier": "other exact stop (-1,0,-1) refutes any positive global E >= c(s-1)^4"
+    },
+    {
+      "id": "CM-stationary-family-hostile",
+      "source_labels": [
+        "prop:cm-counterexample",
+        "lem:cm-variation",
+        "lem:cm-slow",
+        "lem:cm-fast"
+      ],
+      "target_status": "native-independent-family-versus-transverse-hostile",
+      "target_point": [
+        2,
+        0,
+        1
+      ],
+      "family_derivative": 0,
+      "family_second_derivative": 14,
+      "full_gradient": [
+        14,
+        2,
+        0
+      ],
+      "guard": "native hostile lies outside certified local box and concerns the declared ambient constraint energy"
+    }
+  ],
+  "authority": {
+    "source_reported_Lean": [
+      "logarithmic global minimum and equality",
+      "Coulomb global minimum and equality",
+      "eventual sufficiently large Riesz exponents",
+      "first completely monotonic counterexample"
+    ],
+    "not_in_reported_completed_Lean_scope": [
+      "all s >= 0 companion extension",
+      "four other CM variation families"
+    ],
+    "source_Lean_rebuilt_here": false,
+    "native_written": [
+      "universal real-box quartic lower bound",
+      "sharp limiting constant 4/7",
+      "exact coefficient repair and positivity reserve",
+      "actual equality marks"
+    ],
+    "native_formal": {
+      "path": "env-lean/EnvLean/Theory318Metric.lean",
+      "theorems": [
+        "jet_sos",
+        "jet_lower_bound",
+        "jet_equality",
+        "obstruction_pairing"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "excludes": [
+        "analytic local-box theorem",
+        "implicit-function argument",
+        "source certificates",
+        "full geometric equality reconstruction"
+      ]
+    }
+  },
+  "validation": {
+    "test_path": "tests/test_theory318_ruler.py",
+    "tests_passed": 12,
+    "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/ogi-agent/github/poly_complex:/home/ogi-agent/github/poly_complex/apoly /home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python /home/ogi-agent/github/poly_complex/tests/test_theory318_ruler.py -v",
+    "Lean_command": "./lean-env.sh lake env lean EnvLean/Theory318Metric.lean",
+    "Lean_exit_code": 0
+  },
+  "files": {
+    "apoly/theory318_ruler.py": "7d309a02cdd90bdc298e24f5dc4578b9ec156b4db9fb2606c8e37ba10ac7c4ea",
+    "tests/test_theory318_ruler.py": "9d44bb96dba4e001dfd5ef44e23fed1ce5a988e876d2abedfa45b066e78de273",
+    "theory318-ruler.md": "e2d0f1e3f3fbcc180e88b47e6157a7f004778db242ae799026107c60dd1cdea8",
+    "theory318-ruler.json": "36dcb585438f7c4aa757fac63b35cddf0449f4a392314a9c8f4b206f0d944df2",
+    "env-lean/EnvLean/Theory318Metric.lean": "c05929a9b84bfe04c5c6c67d95f535a5f45e6dc1a6883a2f527fcc72436e2804",
+    "theory318-corpus-metric.md": "fca3070ddfb3c117efc75381511aa69bb8cc84688519c3118d063a653e94666f"
+  }
+}

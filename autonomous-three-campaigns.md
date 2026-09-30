@@ -33,3 +33,14 @@ documentation are published. No broad benchmark obligation was discharged.
 Theory333 is now scoped from the proved comparison kernel, actual source-
 projector debt and current contacts. Two autonomous campaigns remain; the
 goal is not complete merely because the first has been delivered.
+
+## Second campaign delivered
+
+Theory333 closed at `adfc6bc87` after validated publication at `0fc46ec1b`.
+It delivered noncontractible-cover source descent, a split ordinary topology
+comparison kernel and scoped surjectivity, and signed current-cone transport
+with a geometric-current separator. Validation observed 45 Python tests,
+four Lean kernels and 22 actual CLI recipes. Works 40883–40897 and typed
+search/atlas/grammar/coordinate/source/halo/policy deltas are committed.
+The third campaign follows the resulting topology, cup-arithmetic and metric
+frontiers. All fifteen broad gates remain open; one campaign remains.

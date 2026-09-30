@@ -1,6 +1,36 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory325 effective periods and coherent constructions
+## Current frontier — Theory328 geometric compiler and native global continuation
+
+Actual polynomial-ideal producers on the Fermat cubic supply a full rational
+Hodge span:405 planes, rank21, primitive rank20, selected Gram determinant27.
+A complete receiver comparison reconstructs signed rational cycles; a short
+observer panel or matching Hilbert polynomial does not. This exhausts a
+specific receiver, not the universal Hodge problem. The next producer task is
+new geometric span growth with an equally complete target comparison, together
+with actual Work2 chains for class relations.
+
+An ambient Kummer Abel-strip membrane recipe and native J-anchored infinite
+Čech action now supply previously missing geometric inputs. Regularized
+regulator normalization, effective jets, global Gauss–Manin data and enhanced
+singular comparison remain explicit. Exact incident tensor-rank minimality
+and a codimension-two isogeny graph strengthen native constructive geometry;
+the graph's tropical fold uses a marked cap class before pushforward.
+
+Nonabelian S3-by-circle trace limits, an ordinary infinite-coefficient
+completion defect invisible to Koszul, projective infinity reconstruction,
+a nonsplit coarse central twist and an actual Hermitian Kummer Green metric
+provide new receivers without pretending they are generic building,
+perfectoid, algebraization or Ricci-flat theorems.
+
+Current search has289/301 supplied rules/interfaces,45311 grammar declarations
+and1163 coordinates, with nine reviewed constructors and residual-directed
+feedback. Fresh blind four-client/corpus/orthogonal review lanes ran. Six
+conservative trajectory groups are not independent training examples; learning
+stays off and all15 broad gates stay open. See [Theory328](theory328.md),
+[integration](theory328-main-integration.md) and [successor](theory328-successor-seed.md).
+
+## Theory325 historical frontier — effective periods and coherent constructions
 
 An actual Kummer matching-cycle period has a certified complex radius1/8 and
 lower bound pi²|a+1|/4. The fixed two-fibre domain's primitive matching coordinate

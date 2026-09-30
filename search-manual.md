@@ -1,6 +1,57 @@
 # Search operator manual
 
-Current extension: **Theory327**. Recommended entrypoint:
+Current extension: **Theory328**. Recommended entrypoint:
+`python apoly/theory328_search.py` (use the Sage launcher below).
+CLI and backend `CURRENT` select the same reviewed Theory328 data.
+Explicit old configurations are historical snapshots.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| cubic-plane-compiler | CubicPlaneCompilerInput | actual ideals, complete405-plane comparison and signed class reconstruction |
+| quadric-cycle-compiler | QuadricCycleCompilerInput | actual ruling planes and full cellular primitive class |
+| minimum-incident-filling | MinimumIncidentInput | fixed-beta two-endpoint exact segment minimum |
+| marked-graph-fibre-fold | MarkedGraphFoldInput | actual isogeny graph, full H4 marking and explicit cap-plus-push H2 fold |
+| nearzero-cluster-green | NearZeroClusterGreenInput | actual-domain linear nonzero gap, reduced Green and separate cluster response |
+| nonabelian-cover-log | NonabelianCoverLogInput | genuine S3 deck complex, all-degree trace and guarded all-n logarithmic limit |
+| nonperfect-Artin-realization | NonperfectArtinInput | ordinary completion separator or native infinite-skyscraper realization |
+| native-relative-membrane | NativeRelativeMembraneInput | J-relative native Čech transfer or geometric Abel-strip membrane recipe |
+| projective-stack-metric | ProjectiveStackMetricInput | infinity inverse, coarse central twist or actual Hermitian Kummer Green client |
+
+Examples: `search-examples/t328-<interface>-{inputs,request,goal}.json`.
+Execute with `native --request FILE --given FILE --execute --goal FILE
+--reviewer NAME --evidence DESCRIPTION --checker-budget 1`.
+**Constructed means the requested guarded analysis ran.** Internal obstruction,
+source, effectivity and broader missing-input fields remain authoritative.
+Fermat cubic completeness requires actual cycles and the full Hodge comparison;
+it is not an arbitrary Hodge recognizer. Membrane output is a geometric recipe,
+not emitted cap coordinates or a regularized regulator. Zero coupling keeps
+its missing individual Green bound. Ordinary completion is not solid exchange.
+The supplied metric is Hermitian, not Ricci-flat. No generic record binding.
+
+Query: `query "geometric cycle compiler full comparison native membrane" --limit 2`.
+Grammar: `grammar --output-sort NativeFullCubicPlaneClass --limit 2`.
+Coordinates: `coordinates --id coord-t328-Fermat-span --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json` (inherited guarded request).
+Interfaces: `interfaces --output-sort NativeFullCubicPlaneClass
+--given search-examples/t328-cubic-plane-compiler-inputs.json --limit 2`.
+
+Current backend has289 supplied rules,301 interfaces,54 opt-in catalogue
+objects,45311 grammar declarations and1163 typed coordinates. Twelve pre-proof
+questions yielded72 source-read declaration contacts; nine post-proof sketches
+complete named local inputs and reject wrong coefficients. Sixteen native
+analyses and thirteen guard/budget rejections are preserved. Fifteen actual
+CLI recipes test current routing and execution. These are not autonomous
+first-origin discoveries or measured ranking gain.
+
+Inherited spectral/multiscale/abductive chart modes remain advisory, with the
+separate immutable Theory324 code guard. Shared outside-/tmp cache stays
+capped at2GiB/three snapshots. The interpreter/guard is trusted, not a
+malicious-code sandbox. All15 broad benchmark gates stay open and training
+stays off. See [search](theory328-search.md), [integration](theory328-main-integration.md)
+and [validation](theory328-validation.json). Campaign-local snapshots preserve
+the tested manual/configuration. Historical counts below never override this.
+
+Previous extension: **Theory327**. Historical entrypoint:
 `python apoly/theory327_search.py` (use the Sage launcher below).
 The CLI and backend `CURRENT` select the same reviewed Theory327 data.
 Explicit old configurations remain historical snapshots.

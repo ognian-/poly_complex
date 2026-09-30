@@ -1,6 +1,57 @@
 # Search operator manual
 
-Current extension: **Theory326**. Recommended entrypoint:
+Current extension: **Theory327**. Recommended entrypoint:
+`python apoly/theory327_search.py` (use the Sage launcher below).
+The CLI and backend `CURRENT` select the same reviewed Theory327 data.
+Explicit old configurations remain historical snapshots.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| incident-segment-synthesis | IncidentSegmentSynthesisInput | complete moments, finite incident/Steiner filling or bounded obstruction |
+| theta-isogeny-lift | ThetaIsogenyLiftInput | actual divisor, marked tropical class and vertex-genus residual |
+| regular-coherent-receiver | RegularCoherentReceiverInput | primitive local regulator-cut obstruction or all-arity finite-bar repair |
+| mixed-cluster-response | MixedClusterResponseInput | common-domain mixed Hessian/projector jets and guarded internal gap |
+| noncyclic-cover-logarithm | NoncyclicCoverLogInput | deck-equivariant torus-cover log measure with critical kernel convention |
+| vector-cubic-correction | VectorCubicCorrectionInput | certified cubic solution correction on actual domain |
+| derived-Artin-transport | DerivedArtinTransportInput | trace-compatible Koszul tower and variance-correct derived comparison |
+| boundary-stack-current | BoundaryStackCurrentInput | marked quartic reconstruction, nonsplit stack tangent or smooth Green current |
+
+Examples: `search-examples/t327-<interface>-{inputs,request,goal}.json`.
+Execute with `native --request FILE --given FILE --execute --goal FILE
+--reviewer NAME --evidence DESCRIPTION --checker-budget 1`.
+**Constructed means the requested analysis ran**, including negative or
+conditional outputs. It does not supply an ambient regulator integral,
+arbitrary algebraic cycle lift, categorical equivalence, unbounded solid
+exchange, KE metric or global Lie extension. A positive coupling floor
+requires the literal operator point to belong to its declared annulus.
+
+Query: `query "incident filling theta isogeny global membrane mixed projector derived Artin" --limit 2`.
+Grammar: `grammar --output-sort NativeIncidentSegmentCertificate --limit 2`.
+Coordinates: `coordinates --id coord-t327-moment-grades --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json` (inherited guarded request).
+Interfaces: `interfaces --output-sort NativeIncidentSegmentCertificate
+--given search-examples/t327-incident-segment-synthesis-inputs.json --limit 2`.
+
+Backend327 has280 supplied rules,292 interfaces,54 opt-in catalogue objects,
+45286 grammar declarations and1149 typed coordinates. No generic record-to-port
+binding was added. Ten prospective questions produced60 parent contacts;
+eight bounded post-proof sketches expose/complete named premises and reject
+wrong coefficients. Thirteen native analyses and nine hostile/budget checks
+are distinguished from new mathematics and from improved retrieval claims.
+Fourteen actual CLI recipes test current routing and explicit execution.
+
+Spectral/multiscale/abductive chart modes remain advisory inherited services,
+with the separate immutable Theory32411-file code guard. Source and chart
+share the outside-/tmp cache capped at2GiB/three snapshots. Interpreter and
+guard are trusted, not a malicious-code sandbox. All15 broad hard gates
+stay open; training is off. See [search](theory327-search.md),
+[integration](theory327-main-integration.md) and [validation](theory327-validation.json).
+The campaign-local manual/config snapshots preserve this operational evidence.
+
+The sections below preserve historical modes and snapshots. Their versioned
+counts/defaults do not override the current configuration.
+
+Previous extension: **Theory326**. Historical entrypoint:
 `python apoly/theory326_search.py` (use the Sage launcher below).
 Both this CLI and its backend's `CURRENT` select the reviewed Theory326 data.
 Explicit older configurations remain historical snapshots.

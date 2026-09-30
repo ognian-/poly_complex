@@ -8458,3 +8458,30 @@ The current search manual is tested and snapshotted; atlas storage stays under
 the bounded outside-/tmp cache policy. See [Theory326](theory326.md),
 [main integration](theory326-main-integration.md) and
 [successor](theory326-successor.md).
+
+## Theory327 — native synthesis and coherent analytic transport
+
+Complete moments now construct finite incident fillings on exact rational-
+offset spaces; a Steiner pilot proves minimal segment count2. A specified
+actual complex theta-isogeny divisor lifts its full marked tropical class.
+Its bare genus4 graph loses6, restored by six initial genus1 vertex curves
+to divisor arithmetic genus10. General algebraic lifts and a global model of
+the irrational ray remain open.
+
+The actual Kummer logarithmic cut is primitive in the two-fibre neighborhood,
+so a regulator membrane must use ambient relative-chain data. All-arity
+normalized finite-bar repair and a finite log-scaled Tate square are supplied,
+with the old W obstruction retained. Mixed actual-domain cluster jets, a
+guarded internal gap, cubic correction, noncyclic equivariant logarithmic
+limits, a variance-correct derived coordinate tower, nonsplit stack tangent
+clients and smooth scalar Green potentials extend the native tools.
+
+Eight strict interfaces,21 guarded schemas and17 coordinates are active.
+All15 broad benchmark gates stay open. Fresh blind/conditioned halo,
+read-only corpus and orthogonal intake, cross-assigned full-proof reviews,
+selective Lean and corrected grouped trajectories ran; training stays off.
+Active trajectory/question provenance is resolved by the
+[append-only clarification](theory327-publication-clarification.md), preserving
+v1 atlas receipts. See [Theory327](theory327.md),
+[main mathematics](theory327-main-integration.md) and
+[global relative-chain successor](theory327-successor.md).

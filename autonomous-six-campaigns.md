@@ -17,3 +17,18 @@ Integer incidence, real rank, algebraic images and native constructions remain
 distinct. Work records and evidence are the fine-grain layer; commits mark
 validated mathematical phases. Final delivery will record all six closures,
 cross-campaign discoveries, unchanged benchmark gates and remaining debt.
+
+## First closure — Theory336
+
+[Theory336](theory336.md) closes works40931–40946: native coherent torus cup
+gauges and triple comparisons, two genuine approximation producers with a
+nonzero kernel difference, and the actual same-surface Abel spectral operator
+with fractional current inverses and a positive heat–Mellin boundary.
+Validation passed45 Python tests,4 selective Lean kernels and22 real CLI
+recipes. The full223,337,495-byte capture is preserved losslessly as a
+9,335,797-byte deterministic gzip artifact; old evidence remains unchanged.
+The source audit checks24 file pins and17 exact primary passages.
+
+Next scope is result-driven: actual covering transfers, cofinal-filtration
+splitting comparisons, and the first operator-specific heat/Mellin coefficient.
+This is one of six closures; the active goal remains unfinished.

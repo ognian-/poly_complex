@@ -1,6 +1,33 @@
 # Search operator manual
 
-Current extension: **Theory337**. Recommended entrypoint:
+Current extension: **Theory338**. Entrypoint `python apoly/theory338_search.py`
+with the working launcher below; frozen configuration `theory338-current-config.json`.
+
+Supplied native literals: `torus-cover-tower` (NativeTorusCoverTowerInput →
+NativeTorusCoverTower; chain-tower/projection-tower/gauge-residual),
+`de-rham-Abel-heat` (AbelDeRhamHeatInput → NativeAbelDeRhamHeat;
+relative/absolute/dirichlet-hostile), `ordinary-comparison-divisibility`
+(OrdinaryComparisonDivisibilityInput → NativeOrdinaryAbstractComparisonSplit;
+divisibility/abstract-split/comparison-complex). The last returns a written
+abstract-existence certificate and finite division companion, not a chosen
+continuous or infinite A-linear section. Mixed heat retains the nonzero full
+metric-force correction; the Dirichlet mode is a hostile domain control.
+
+Example prefixes: `search-examples/t338-overlap-projection-tower`,
+`t338-pole-relative`, `t338-uniform-abstract-split`, with `-{inputs,request,goal}.json`.
+Query `query "cover tower abstract splitting differential heat" --limit 2`;
+grammar `grammar --output-sort NativeTorusCoverTower --limit 2`;
+coordinates `coordinates --id coord-t338-tower-cells --limit 2`;
+chart `chart --request search-examples/t324-chart.json`. Use native syntax below.
+
+Current counts326 rules,338 interfaces,45453 grammar declarations,1235
+coordinates,54 opt-in catalogue objects. Nine native events, six hostile
+controls and three post-proof sketches are distinct from twelve prospective
+selected metadata declarations. No record binding or ranking-gain claim.
+Inherited discovery services stay advisory; training/promotion remain off.
+See [integration](theory338-main-integration.md), [validation](theory338-validation.json).
+
+Previous extension: **Theory337**. Historical entrypoint:
 `python apoly/theory337_search.py` with the working Sage launcher below.
 Mutable routing and CLI select the reviewed Theory337 data; its frozen
 configuration is `theory337-current-config.json`.

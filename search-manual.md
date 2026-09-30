@@ -1,9 +1,55 @@
 # Search operator manual
 
-Current extension: **Theory334**. Recommended entrypoint:
+Current extension: **Theory335**. Recommended entrypoint:
+`python apoly/theory335_search.py` with the working Sage launcher below.
+CLI/backend CURRENT and `search-current.json` select reviewed Theory335 data;
+the frozen campaign configuration is `theory335-current-config.json`.
+
+New supplied literal interfaces:
+
+- `native-integral-torus-map`: NativeIntegralTorusMapInput → NativeIntegralTorusMap;
+  torus-map/covering-map/singular-map/filler-transport/map-composition.
+  Actual f_A, lifted PL representative, integer chains and pullback precede
+  binary cup/law transport. Strict AW/composition can fail; Q and J correct
+  differentials, while the selected(16,2)/(3,9) period residuals remain.
+- `variable-polar-metric`: VariablePolarMetricInput → NativeVariablePolarMetric;
+  admission/variational/old-poisson-hostile. Use the same-S_a actual Abel
+  metric, not the different marked A1 carrier. Integer m>J+1 supplies a
+  new high-order H0^m inverse; endpoints stay rejected. Full form/density,
+  coefficient derivatives and metric-L2 RHS adapter remain explicit.
+  No variable heat, fractional scale, global regulator or old-Poisson fix.
+- `support-approximation-lift`: SupportApproximationInput → NativeSupportApproximation;
+  shared-factor-lift/representative-change/independent-obstruction. Native
+  truncation supplies a nonzero common-factor lift on the compact product;
+  independent coordinates still obstruct it. The exact image iff is written
+  for compact ordinary sections, not a generic continuity/solid checker.
+  Diagonal absorption can change preimages by a nonzero kernel class.
+
+Example prefixes: `search-examples/t335-overlap-map-composition`,
+`t335-pole-R-m4`, `t335-uniform-representative-change`, each with
+`-{inputs,request,goal}.json`. Follow the explicit native syntax below and
+use these actual prefixes. Query:
+`query "natural geometric transport exact compact image same surface metric" --limit 2`.
+Grammar: `grammar --output-sort NativeIntegralTorusMap --limit 2`.
+Coordinates: `coordinates --id coord-t335-map-degree-cup --limit 2`;
+`coord-t335-composition-filler-periods` and `coord-t335-metric-eigen-bounds`
+retain their actual marked receiver scopes. Chart:
+`chart --request search-examples/t324-chart.json`.
+Current counts:317 rules,329 interfaces,54 opt-in catalogue objects,
+45411 grammar declarations and1215 coordinates. Fourteen supplied analyses,
+six cast/budget controls and three producer-hole sketches are post-proof
+companions, not first-origin discoveries or measured ranking gains. The
+twelve prospective declaration contacts were frozen before new code and
+manually triaged without record bindings. Inherited reflective, spectral,
+multiscale, abductive, automata and meta-grammar services stay advisory.
+Training/promotion remain off. Cache remains outside /tmp,2GiB/three snapshots.
+[Scope](theory335-main-integration.md);
+[actual execution receipts](theory335-validation.json).
+
+Previous extension: **Theory334**. Historical entrypoint:
 `python apoly/theory334_search.py` with the working Sage launcher below.
-CLI/backend CURRENT and `search-current.json` use reviewed Theory334 data;
-the frozen campaign configuration is `theory334-current-config.json`.
+Use `--config theory334-current-config.json` for its frozen data;
+the mutable default now selects Theory335.
 
 New supplied literal interfaces:
 

@@ -1,6 +1,30 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory334 native geometric laws and metric admission
+## Current frontier — Theory335 natural producers and metric transport
+
+Actual integral torus maps now transport cup laws and native integer fillers,
+with explicit PL geometry, chain homotopies and retained period differences.
+Work2 and object-per-dimension therefore gain genuine geometric/ranked law
+transport, not only typing. Selected comparison obstructions remain(16,2)
+and(3,9), rather than free higher coherence. The compact ordinary comparison
+image has an exact eventual-support criterion and actual truncation producer;
+weak diagonal absorption exposes a nonzero preimage kernel difference. A
+nonzero shared-factor image on the uncountable compact parameter complements
+the independent-coordinate obstruction. Actual same-S_a Abel geometry replaces
+a rejected different-carrier metric cast and supplies integer high-order
+polar-current inverses, with all form, boundary and forcing adapters retained.
+
+Current search selects Theory335:317 supplied rules,329 interfaces,45411
+grammar declarations and1215 guarded coordinates. Native post-proof execution,
+prospective declaration contacts, source-scoped reading and selective algebraic
+Lean kernels have distinct authority. Fresh recurring lanes ran; learning and
+automatic promotions stay off, all15 broad gates remain open. Next frontier:
+native higher comparison gauges/subdivision, broader support-approximation
+producers, and an actual same-carrier spectral realization before fractional
+or heat transport. See [integration](theory335-main-integration.md),
+[synthesis](theory335.md) and [successor](theory335-successor-seed.md).
+
+## Theory334 historical frontier — native geometric laws and metric admission
 
 Three autonomous continuations advanced source-local descent on
 noncontractible covers, actual polar corrections and uniform/weak

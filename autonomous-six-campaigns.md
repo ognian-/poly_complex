@@ -63,6 +63,22 @@ Next: full graded AW homotopy, naturality limits of splitting, and all-orders
 adapter-sensitive forcing-energy expansion. Three of six campaigns are complete;
 the goal remains active.
 
+## Fifth closure — Theory340
+
+[Theory340](theory340.md) closes works40995–41010. Chosen secondary
+cover comparisons compose strictly on their actual local lift carrier while
+the primary residual remains nonzero. Ordinary splitting arrows carry a
+two-sided gauge/transport law; an actual nonidentity coefficient arrow has
+an obstruction against every ordinary section. Full-force polarized heat
+gives the differential Ward law and Gamma-normalized highest-pole cancellation
+without dropping the metric correction or admitting excluded norm endpoints.
+
+Validation passes34 Python tests,4 Lean kernels and20 current CLI recipes.
+Independent review found and repaired one output-label defect; frozen
+pre-review records are retained. All15 global gates remain open. Next:
+recoverable cover proof charts, global diagram descent and positive Gram/Schur
+response. Five of six campaigns are complete; the goal remains active.
+
 ## Fourth closure — Theory339
 
 [Theory339](theory339.md) closes works40979–40994. Full graded cover comparison

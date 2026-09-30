@@ -1,6 +1,22 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory338 coherent towers, abstract splitting and corrected heat
+## Current frontier — Theory339 graded secondary fillers and full-force continuation
+
+The full graded signed-cover law carries nonclosed differential inputs and a
+nonzero primary tower residual with native integral secondary filler. Ordinary
+comparison normal form extends to all section parameters; actual omega+1
+shears obstruct invariance under all extension automorphisms, not every narrower
+naturality category. Full finite normal jets yield all-order heat coefficients,
+whole-plane forcing Mellin continuation and an actual next-residue separator.
+
+Current search339:329 rules,341 interfaces,45467 declarations,1242 coordinates.
+Fresh halo/corpus/skeptic and grouped no-training trajectory lanes run; all15
+hard gates open. Next: three-stage secondary coherence, augmented-splitting
+transport and polarized full-force differential response.
+See [integration](theory339-main-integration.md), [successor](theory339-successor-seed.md)
+and [six-campaign record](autonomous-six-campaigns.md).
+
+## Theory338 historical frontier — coherent towers, abstract splitting and corrected heat
 
 Actual signed cover transfers and canonical closed AW fillers compose strictly.
 Alternative gauges retain exact period obstructions. Actual support modules

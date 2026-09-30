@@ -1,6 +1,32 @@
 # Search operator manual
 
-Current extension: **Theory338**. Entrypoint `python apoly/theory338_search.py`
+Current extension: **Theory339**. Entrypoint `python apoly/theory339_search.py`
+with the working launcher below; frozen configuration `theory339-current-config.json`.
+
+Supplied native literals: `graded-cover-homotopy` (NativeGradedCoverInput →
+NativeGradedCoverHomotopy; graded-projection/closed11-compatibility/secondary-tower),
+`comparison-shear` (OrdinaryComparisonShearInput → NativeOrdinaryComparisonShear;
+any-parameter/shear-action/discrete-control), `all-orders-Abel-Mellin`
+(AbelAllOrdersMellinInput → NativeAbelAllOrdersMellin;
+all-orders/mellin-continuation/top-only-hostile). Graded primary tower residuals
+retain their native secondary filler. Shears compute only named principal-part
+restrictions, not a chosen global continuous section. Mellin continuation
+retains full jets and Gamma cancellation; continued values are not norm admission.
+
+Example prefixes: `search-examples/t339-overlap-secondary-tower`,
+`t339-uniform-shear-action`, `t339-pole-mellin-continuation`, with
+`-{inputs,request,goal}.json`. Query `query "graded secondary shear all-order Mellin" --limit 2`;
+grammar `grammar --output-sort NativeGradedCoverHomotopy --limit 2`;
+coordinates `coordinates --id coord-t339-secondary-map --limit 2`;
+chart `chart --request search-examples/t324-chart.json`. Use native syntax below.
+
+Current counts329 rules,341 interfaces,45467 grammar declarations,1242
+coordinates,54 opt-in catalogue objects. Nine native events, six hostile controls
+and three post-proof sketches are separate from twelve prospective declarations.
+No automatic record binding or ranking-gain claim. Training/promotion remain off.
+See [integration](theory339-main-integration.md), [validation](theory339-validation.json).
+
+Previous extension: **Theory338**. Historical entrypoint `python apoly/theory338_search.py`
 with the working launcher below; frozen configuration `theory338-current-config.json`.
 
 Supplied native literals: `torus-cover-tower` (NativeTorusCoverTowerInput →

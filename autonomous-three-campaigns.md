@@ -20,3 +20,16 @@ native receiver are supplied and a complete argument is adjudicated.
 Individual work records remain the recovery layer. Commits follow meaningful
 validated phases. Later scopes and completion receipts are appended, not used
 to rewrite earlier evidence.
+
+## First campaign delivered
+
+Theory332 closed at `1c60af2fc` after validated publication at `22ea554e6`.
+The actual receipt records 41 Python tests, four selective Lean kernels and
+21 CLI recipes. Native overlap prisms, analytic nonexact polar correction,
+and a nonzero uniform-to-weak derived comparison kernel are committed.
+Works 40868–40882, typed deltas, source/halo/policy receipts and updated search
+documentation are published. No broad benchmark obligation was discharged.
+
+Theory333 is now scoped from the proved comparison kernel, actual source-
+projector debt and current contacts. Two autonomous campaigns remain; the
+goal is not complete merely because the first has been delivered.

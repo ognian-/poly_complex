@@ -1,6 +1,57 @@
 # Search operator manual
 
-Current extension: **Theory325**. Recommended entrypoint:
+Current extension: **Theory326**. Recommended entrypoint:
+`python apoly/theory326_search.py` (use the Sage launcher below).
+Both this CLI and its backend's `CURRENT` select the reviewed Theory326 data.
+Explicit older configurations remain historical snapshots.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| tropical-moment-cycle | TropicalMomentCycleInput | full endpoint moments, marked Koszul lift, irrational-period theta/product cycles |
+| abelian-tower-variance | AbelianTowerVarianceInput | actual coordinate-support tower; pullback and trace distinguished |
+| Kummer-forcing-relative-repair | KummerForcingRelativeInput | fixed forcing polar part, primitive bulk character, normalized relative repair |
+| offdiagonal-cluster | OffdiagonalClusterInput | actual-domain coupled cluster, external gap and response bounds |
+| coupled-cover-logarithm | CoupledCoverLogInput | quantitative cyclic logarithmic approximation and exceptional kernel |
+| actual-domain-correction | ActualDomainCorrectionInput | certified local semilinear correction on the actual operator domain |
+| marked-geometric-mechanism | MarkedGeometricMechanismInput | marked-root missing sheet, stacky transition or guarded Kummer current |
+
+Examples: `search-examples/t326-<interface>-{inputs,request,goal}.json`.
+Execute with `native --request FILE --given FILE --execute --goal FILE
+--reviewer NAME --evidence DESCRIPTION --checker-budget 1`.
+**Constructed means the literal analysis ran**, not that its open conclusion
+became true. In particular: tropical cycles are not classical algebraic lifts;
+the normal-function regular jets remain missing; semilinear correction is not
+a Kähler–Einstein metric; finite Artin towers are not an unbounded condensed
+comparison. Unknown input fields and missing checker budgets are rejected.
+
+Query: `query "tropical moment Artin variance Kummer forcing offdiagonal cluster logarithmic approximation" --limit 2`.
+Grammar: `grammar --output-sort NativeTropicalMomentCycle --limit 2`.
+Coordinates: `coordinates --id coord-t326-moment-grades --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json` (inherited guarded request).
+Interfaces: `interfaces --output-sort NativeTropicalMomentCycle
+--given search-examples/t326-tropical-moment-cycle-inputs.json --limit 2`.
+
+Backend326 has272 native rules,284 interfaces,54 opt-in catalogue objects,
+45265 grammar declarations and1132 typed coordinates. No generic atlas-record-
+to-port binding was added. The CLI reuses the reviewed operator with explicit
+new configuration; its advisory chart still has the separate immutable
+Theory32411-file code guard. Source/chart share the outside-/tmp cache capped
+at2GiB/three snapshots. Interpreter and guard are trusted, not a malicious-code
+sandbox.
+
+Twelve frozen questions produced72 bounded declaration contacts; six post-proof
+sketch families and14 native analyses preserve the named missing producers.
+Eight native hostile/budget probes and six sketch coefficient-mismatch probes
+remain separate from mathematical discoveries. These runs establish callable
+guarded mechanisms, **not improved ranking, independent training samples or
+autonomous discovery**. All15 broad benchmark gates remain open; training is
+off. See [integration](theory326-main-integration.md),
+[search](theory326-search.md) and the thirteen actual CLI validation receipts.
+
+The sections below preserve historical modes and snapshots. Their versioned
+counts/defaults do not override the current configuration.
+
+Previous extension: **Theory325**. Historical entrypoint:
 `python apoly/theory325_search.py` (use the Sage launcher below).
 Both the CLI configuration and the new backend's `CURRENT` select the reviewed
 Theory325 data. Explicit old configurations remain historical snapshots.

@@ -1,8 +1,48 @@
 # Search operator manual
 
-Current extension: **Theory333**. Recommended entrypoint:
+Current extension: **Theory334**. Recommended entrypoint:
+`python apoly/theory334_search.py` with the working Sage launcher below.
+CLI/backend CURRENT and `search-current.json` use reviewed Theory334 data;
+the frozen campaign configuration is `theory334-current-config.json`.
+
+New supplied literal interfaces:
+
+- `geometric-torus-cup`: GeometricTorusCupInput → NativeGeometricTorusCup;
+  torus-cup/integral-laws/geometric-intersection. Retain oriented lifts,
+  integer periods, AW cochains and native integer primitives. Two filler
+  routes may have a nonzero closed period residual, not a boundary.
+- `polar-sobolev-admission`: PolarSobolevInput → NativePolarSobolev;
+  admission/bessel/heat/poisson-hostile. Normal order-j forcing requires
+  s>j+1. Bessel changes the operator, metric and domain; continued Gamma
+  values cannot replace positive norm admission.
+- `compact-product-support-escape`: CompactProductEscapeInput → NativeCompactProductNonimage;
+  support-escape/weak-row/hostile-diagonal. The actual compact product has
+  a nonzero cokernel; the written countable-compact onto theorem and the
+  compact kernel split retain distinct scopes. No solid/perfectoid cast.
+
+Example prefixes: `search-examples/t334-overlap-integral-laws`,
+`t334-pole-bessel`, `t334-uniform-support-escape`, each with
+`-{inputs,request,goal}.json`. Use explicit native execution syntax below.
+Query: `query "native geometric laws compact escape spectral admission" --limit 2`.
+Grammar: `grammar --output-sort NativeGeometricTorusCup --limit 2`.
+Coordinates: `coordinates --id coord-t334-torus-chain --limit 2`;
+also `coord-t334-filler-period-residual` for the named(8,-6) residual.
+Chart: `chart --request search-examples/t324-chart.json`.
+Current counts:314 rules,326 interfaces,54 opt-in catalogue objects,
+45398 grammar declarations and1209 coordinates. Fourteen supplied analyses,
+six global-cast/budget controls and three bounded post-proof sketches are
+separate from twelve prospective declaration contacts. These are not
+first-origin discoveries or measured ranking gains. Inherited reflective,
+spectral, multiscale, abductive and meta-grammar services remain advisory;
+no historical record is automatically bound. Cache stays outside /tmp,
+capped at2GiB/three snapshots. Training and promotion stay off.
+[Scope](theory334-main-integration.md);
+[actual execution receipts](theory334-validation.json).
+
+Previous extension: **Theory333**. Historical entrypoint:
 `python apoly/theory333_search.py` with the working Sage launcher below.
-CLI/backend CURRENT and `search-current.json` use reviewed Theory333 data.
+Use `--config theory333-current-config.json` for its frozen data;
+the mutable default now selects Theory334.
 
 New supplied literal interfaces:
 

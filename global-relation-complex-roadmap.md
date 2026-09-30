@@ -1,6 +1,28 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory331 native boundary-aware realization
+## Current frontier — Theory334 native geometric laws and metric admission
+
+Three autonomous continuations advanced source-local descent on
+noncontractible covers, actual polar corrections and uniform/weak
+coefficients into native arithmetic and metric receivers. Work2 constructs
+integral torus cup products, geometric intersections and relation fillers;
+different valid fillers retain a non-boundary period residual(8,-6).
+Object-per-dimension transports actual graded laws, not just rank labels.
+Compactness preserves the split comparison kernel but does not force onto:
+countable compact parameters are positive, while the independent product
+has a nonzero cokernel. Actual polar currents have strict thresholds1/3/4
+and a new Bessel/positive Mellin receiver, preserving the old H^-1 gate.
+
+Current search selects Theory334:314 rules,326 interfaces,45398 grammar
+declarations and1209 coordinates. Supplied execution is distinct from
+advisory retrieval and post-proof sketches. Promotions and training stay
+off; all15 broad gates remain open. Next frontier: natural cup/filler maps,
+compact approximation criteria, and variable-metric/heat transport with
+geometric-source debt retained. See [integration](theory334-main-integration.md),
+[synthesis](theory334.md), [successor](theory334-successor-seed.md), and
+[three-campaign record](autonomous-three-campaigns.md).
+
+## Theory331 historical frontier — native boundary-aware realization
 
 The unchanged cubic now has an actual degree-six residual cycle and six
 integral principal-divisor functions relating it to the old scroll/hyperplane

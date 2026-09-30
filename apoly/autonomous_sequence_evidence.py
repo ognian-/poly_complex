@@ -31,11 +31,12 @@ def check(n):
                 for p,d in v[k].items():verify(p,d)
         for p in v.get('passages',[]):
             if isinstance(p,dict) and 'sha256' in p and 'lines' in p:
-                assert local is not None,('unresolved passage source',p)
-                lo,hi=p['lines'];lines=(ROOT/local).read_text().splitlines(keepends=True)
+                passage_source=p.get('file',p.get('path',local))
+                assert passage_source is not None,('unresolved passage source',p)
+                lo,hi=p['lines'];lines=(ROOT/passage_source).read_text().splitlines(keepends=True)
                 d=sha256(''.join(lines[lo-1:hi]).encode()).hexdigest()
-                assert d==p['sha256'],('changed primary passage',local,lo,hi)
-                passages.append(dict(path=local,lines=[lo,hi],sha256=d))
+                assert d==p['sha256'],('changed primary passage',passage_source,lo,hi)
+                passages.append(dict(path=passage_source,lines=[lo,hi],sha256=d))
         for k,z in v.items():
             if k not in ('passages','file_sha256_pins','file_pins','target'):walk(z,local)
     for p in spec['corpus_packets']:

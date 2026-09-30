@@ -1,8 +1,45 @@
 # Search operator manual
 
-Current extension: **Theory336**. Recommended entrypoint:
+Current extension: **Theory337**. Recommended entrypoint:
+`python apoly/theory337_search.py` with the working Sage launcher below.
+Mutable routing and CLI select the reviewed Theory337 data; its frozen
+configuration is `theory337-current-config.json`.
+
+Supplied literal interfaces:
+
+- `rectangular-torus-transfer`: NativeRectangularTorusTransferInput →
+  NativeRectangularTorusTransfer; chain-transfer/projection-formula/normalized-trace.
+  Actual signed deck sheets give chain transfer and an integer AW law filler.
+  Rational normalization is guarded; closed half-periods obstruct an integral cast.
+- `actual-Abel-heat-normalization`: ActualAbelHeatNormalizationInput →
+  NativeActualAbelHeatNormalization; normalization/mellin-residue/endpoint-hostile.
+  Full divisor density and actual Dirichlet image estimates supply the first
+  forcing-energy residue. T remains symbolic; not a trace zeta/determinant.
+- `filtration-gauge`: FiltrationGaugeInput → NativeFiltrationGauge;
+  filtration-change/splitting-transport/eventual-equality. Compact cofinal
+  section gauges retain their support-kernel corrections; no whole-comparison
+  or continuous/solid section is inferred.
+
+Example prefixes `search-examples/t337-overlap-projection-formula`,
+`t337-pole-mellin-residue`, `t337-uniform-splitting-transport`, each with
+`-{inputs,request,goal}.json`. Query: `query "signed covering filtration gauge
+actual first heat residue" --limit 2`. Grammar: `grammar --output-sort
+NativeRectangularTorusTransfer --limit 2`. Coordinates: `coordinates --id
+coord-t337-cover-cell-counts --limit 2`. Chart: `chart --request
+search-examples/t324-chart.json`. Use the explicit native syntax below.
+
+Current counts323 rules,335 interfaces,54 opt-in catalogue objects,
+45439 grammar declarations,1228 coordinates. Nine native events, six hostile
+controls and three post-proof sketches are separate from twelve selected
+prospective metadata declarations. No record binding, autonomous discovery
+or ranking-gain claim. All inherited discovery services remain advisory;
+training/promotion stay off. Cache remains outside /tmp,2GiB/three snapshots.
+See [integration](theory337-main-integration.md) and
+[executed validation](theory337-validation.json).
+
+Previous extension: **Theory336**. Historical entrypoint:
 `python apoly/theory336_search.py` with the working Sage launcher below.
-CLI/backend CURRENT and `search-current.json` select reviewed Theory336 data;
+Its frozen CLI/backend CURRENT selects reviewed Theory336 data;
 the frozen configuration is `theory336-current-config.json`.
 
 New supplied literal interfaces:

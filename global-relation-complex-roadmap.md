@@ -1,6 +1,23 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory336 coherent gauges, producer fibres and spectral geometry
+## Current frontier — Theory337 signed cover laws and first actual residues
+
+Actual rectangular covers have signed transfer/deck identities, integer AW
+projection fillers and closed-class denominator obstructions. Ordinary compact
+kernel sections vary by nonzero cofinal-filtration gauges with a strict cocycle.
+The actual Abel force has a proved leading heat coefficient/remainder and first
+Mellin residue; tangential cutoff data remain symbolic, endpoints divergent.
+
+Current search selects Theory337:323 rules,335 interfaces,45439 grammar
+declarations and1228 coordinates. Fresh halo/corpus/review and deterministic
+grouped trajectory lanes ran; training/promotion stay off and all15 broad gates
+remain open. Next: actual cover towers/filler coherence, abstract ordinary
+splittings through divisibility/injectivity, and differential-compatible heat
+boundary realization. See [integration](theory337-main-integration.md),
+[successor](theory337-successor-seed.md), [validation](theory337-validation.json)
+and [six-campaign record](autonomous-six-campaigns.md).
+
+## Theory336 historical frontier — coherent gauges, producer fibres and spectral geometry
 
 Actual lifted AW path integrals repair the selected binary torus comparison
 without erasing old evidence. Native plane fillings give strict triple

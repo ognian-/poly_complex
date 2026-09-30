@@ -62,3 +62,18 @@ Independent source and native reviews retain current file/passages pins.
 Next: full graded AW homotopy, naturality limits of splitting, and all-orders
 adapter-sensitive forcing-energy expansion. Three of six campaigns are complete;
 the goal remains active.
+
+## Fourth closure — Theory339
+
+[Theory339](theory339.md) closes works40979–40994. Full graded cover comparison
+has necessary nonclosed differential terms and a nonzero primary tower residual
+with native integral secondary filler. The ordinary split extends to any section
+parameter, while actual omega+1 shears obstruct an all-automorphism invariant
+section. Full forcing jets yield all-order heat/Mellin coefficients and a genuine
+next-residue top-only separator. No continuous/solid or global cycle cast follows.
+
+Validation passes34 Python tests,3 Lean kernels and20 actual CLI recipes.
+Current/historical evidence pins are explicitly distinguished and reconstructed;
+all15 hard gates remain open. Next: secondary coherence, augmented splitting
+transport and full-force polarized Ward response. Four of six campaigns close;
+the goal remains active.

@@ -1,6 +1,28 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory330 local operators and boundary-aware realization
+## Current frontier — Theory331 native boundary-aware realization
+
+The unchanged cubic now has an actual degree-six residual cycle and six
+integral principal-divisor functions relating it to the old scroll/hyperplane
+span. Work2 realizes derived specialization as a cylinder with effective
+Laurent fillings and native cup-law transport. Actual Kummer tube/normal-pole
+analysis separates smooth cut extension from impossible scalar ambient
+smoothing, while finite common-center covers admit signed Hom totalization.
+The actual metric supplies trace-quotient/DtN gluing; declared continuous
+coefficients supply an exact fracture and a nonzero H1 class invisible at
+every point, plus finite-free completed base change.
+
+Current search selects Theory331:305 supplied rules,317 interfaces,
+45370 grammar declarations and1195 typed coordinates. Fourteen supplied
+analyses and ten post-proof sketches are not autonomous discoveries. All15
+broad benchmark gates remain open, including global regulator and unbounded
+solid/perfectoid obligations. Strongest next frontier: genuine overlap prisms
+without common-center guards, nonexact ambient counterterms with curvature
+retained, stronger coefficient topology, and boundary/geometric transport.
+See [integration](theory331-main-integration.md), [synthesis](theory331.md)
+and [successor](theory331-successor-seed.md).
+
+## Theory330 historical frontier — local operators and boundary-aware realization
 
 Actual Chow correspondences, pointed comparison fillers, support-retaining
 cover specialization, weak Dirichlet forcing and the original polynomial
@@ -8559,10 +8581,10 @@ v1 atlas receipts. See [Theory327](theory327.md),
 [main mathematics](theory327-main-integration.md) and
 [global relative-chain successor](theory327-successor.md).
 
-## Theory330 continuation: local operators with retained realization debt
+## Theory330 historical continuation: local operators with retained realization debt
 
-The active current-data entrypoint is `apoly/theory330_search.py`, configured
-by `search-current.json`; `search-manual.md` and its Theory330 frozen snapshot
+At closure the current-data entrypoint was `apoly/theory330_search.py`, configured
+by its frozen Theory330 config; `search-manual.md` and its Theory330 frozen snapshot
 distinguish current defaults from historical pilots. The campaign extends
 Theory329 using corrected wave42 mechanisms rather than treating every source
 claim as an executable adapter.
@@ -8590,3 +8612,23 @@ separately. Follow `theory330-successor-seed.md` for boundary-aware realization,
 ambient cut transport, actual overlap descent, derived cover specialization and
 declared continuous-section comparison. Do not substitute scalar agreement
 for these missing geometric interfaces.
+
+## Theory331 continuation: residual-preserving native boundary realizations
+
+The active entrypoint is `apoly/theory331_search.py`, with maintained current
+config/manual and campaign-local immutable snapshots. Actual residual-cycle
+divisors, cylinder derived/cup arithmetic, normal-pole separators, finite
+overlap totalization, variational flux gluing and continuous coefficient
+comparison make previously named adapters into supplied native receivers.
+They also expose failures that observer agreement misses: dependent geometric
+representatives, ambient curvature retained after scalar correction, outer
+boundary flux and family H1 invisible at every point.
+
+Continue these failures as constructive inputs, not rejection bureaucracy.
+Probe general convex overlap prism producers, nonexact ambient corrections
+with prescribed curvature/current data, normalization-component emission for
+the actual residual surface, stronger/uniform coefficient topologies and
+finite-free completed comparisons that can be declared in a genuine analytic
+or solid client. Retain original cup/intersection and algebra-law transport
+as central Work2/object-per-dimension operations. None of these scoped results
+closes the fifteen broad benchmark gates by vocabulary or numerical fit.

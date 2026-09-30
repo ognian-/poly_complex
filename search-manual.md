@@ -1,6 +1,55 @@
 # Search operator manual
 
-Current extension: **Theory330**. Recommended entrypoint:
+Current extension: **Theory331**. Recommended entrypoint:
+`python apoly/theory331_search.py` with the working Sage launcher below.
+CLI and backend `CURRENT` use the same reviewed Theory331 data.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| cubic-residual-Chow-producer | CubicResidualChowInput | actual degree-six surface or six integral principal-divisor functions |
+| derived-cover-geometric-cup | DerivedCoverCupInput | cylinder Tor, exact Laurent filling or native integral cup transport |
+| ambient-cut-overlap-totalizer | AmbientOverlapInput | actual tube/normal-pole separator or signed finite convex-overlap comparison |
+| boundary-flux-Schur-gluing | BoundaryFluxInput | theorem-defined weak interface gluing or separate exact finite Schur companion |
+| continuous-fracture-Roos-completion | ContinuousFractureInput | declared section fracture, pointwise-invisible derived debt or finite-free completion |
+
+Example prefixes: `search-examples/t331-geometry-residual`,
+`t331-work2-cycle-filling`, `t331-hodge-overlap`,
+`t331-metric-boundary-flux-gluing`, `t331-completion-selection-obstruction`.
+Each has `-{inputs,request,goal}.json`. Run `native --request FILE --given FILE
+--execute --goal FILE --reviewer NAME --evidence DESCRIPTION --checker-budget 1`.
+Execution requires independent declared authority and goal; it never binds an
+arbitrary historical record. A constructed output may be a separator or
+theorem-defined analytic object, not an emitted PDE function. The residual
+surface is a new representative in the old span, not full Hodge exhaustion.
+Cut extension is not scalar smoothing of the old ambient primitive. Convex
+overlap guards are strong/common-center, and section topology is explicit.
+
+Query: `query "actual residual Chow cylinder continuous section boundary flux" --limit 2`.
+Grammar: `grammar --output-sort NativeCubicResidualChow --limit 2`.
+Coordinates: `coordinates --id coord-t331-residual-Gram --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json`.
+Interfaces: `interfaces --output-sort NativeCubicResidualChow
+--given search-examples/t331-geometry-residual-inputs.json --limit 2`.
+
+Current counts: 305 supplied rules, 317 interfaces, 54 opt-in catalogue
+objects, 45370 grammar declarations and 1195 typed coordinates. Ten
+prospective questions returned thirty exact-declaration contacts; fourteen
+supplied analyses, eleven hostile/budget rejections and ten bounded post-proof
+sketches are preserved. These are not autonomous discovery or ranking gains.
+Inherited reflective, spectral, multiscale, abductive and recursive
+meta-grammar chart modes remain advisory under the immutable Theory324 guard.
+Global metadata retrieval and supplied-object execution remain distinct.
+Cache stays outside /tmp, capped at2GiB/three snapshots. Training is off and
+all fifteen broad hard benchmark gates stay open. See
+[scope](theory331-main-integration.md), [feedback](theory331-search.md),
+and [executed validation](theory331-validation.json).
+
+Working CAS:
+`/home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/sage-10.9/bin/python`.
+Use absolute config/input paths, or launch `/usr/bin/bash -c` and change into
+the repository inside that shell. Lean4.33 runs through `./lean-env.sh`.
+
+Previous extension: **Theory330**. Historical entrypoint:
 `python apoly/theory330_search.py` using the working Sage launcher below.
 The CLI and backend `CURRENT` select the same reviewed Theory330 data.
 Old configurations are historical snapshots, not current defaults.

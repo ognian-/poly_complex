@@ -8422,3 +8422,39 @@ remain open; no learned improvement is claimed. See [Theory314](theory314.md),
 [main integration](theory314-main-integration.md),
 [source review](theory314-corpus.md) and the
 [successor](theory314-successor-seed.md).
+
+## Theory326 — marked tropical construction and analytic extension
+
+The current frontier now includes a complete endpoint-moment/Koszul comparison,
+an explicit irrational-period theta cycle and its six-cell product two-cycle,
+with original integral period markings preserved. This is a constructive
+tropical Hodge receiver, not an automatic classical algebraic lifting theorem.
+The next bridge must name a degeneration and supply its phase/log/deformation
+data. The older in-house Work2/poly/fold lines contribute actual incidences,
+fillings and residuals, not only a classification of external statements.
+
+The fixed Kummer higher-cycle normal function has a proved inhomogeneous
+forcing principal part, while its holomorphic remainder and regular jets stay
+open. Primitive two-fibre characters and a unit-log-normalized relative first
+homotopy sharpen the comparison; the old weight obstruction survives alongside
+the new F/DecW receiver. Higher coherence and native category/octic maps remain
+separate construction tasks.
+
+Actual-domain off-diagonal spectral coupling and a certified local semilinear
+correction strengthen the metric/RDIC line. A quantitative cyclic-cover log
+rate retains its kernel and uniformity guards. Corrected Wave41 intake also
+supplies variance-resolved abelian support towers, marked-root missing-sheet
+data, stacky inertia and an irrational current probe. These are bounded native
+applications rather than wholesale adoption of general source claims.
+
+Seven new strict interfaces,22 grammar declarations and18 typed coordinates
+are active. Twelve prospective questions,72 bounded declaration contacts and
+six post-proof sketch families have explicit origin/authority; no ranking
+improvement or autonomous discovery is inferred. Fresh blind and conditioned
+four-client halo, read-only corpus intake, independent cross-review and
+family-grouped trajectory export ran. All15 broad benchmark gates remain open,
+scoped earlier condensed results remain preserved, and training is off.
+The current search manual is tested and snapshotted; atlas storage stays under
+the bounded outside-/tmp cache policy. See [Theory326](theory326.md),
+[main integration](theory326-main-integration.md) and
+[successor](theory326-successor.md).

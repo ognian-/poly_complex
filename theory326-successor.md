@@ -26,7 +26,8 @@ not an already executed next campaign.
    enhanced model restoring old-W behavior from the proved no-repair statement
    for the unchanged operations.
 5. **Actual coupled spectral geometry.** Quantify the internal avoided-crossing
-   gap, preserve exterior-cluster controls, and evaluate the native correction
+   gap, construct the full mixed parameter Hessian and projector second
+   derivative, preserve exterior-cluster controls, and evaluate the native correction
    on a second residual family. Pursue a first-order tracial realization only
    when its domain and module producer are explicit. Do not call the current
    semilinear construction a KE metric.

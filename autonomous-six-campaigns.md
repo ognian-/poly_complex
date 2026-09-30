@@ -47,3 +47,18 @@ and independent reviews retain their own exact pins and authority. Next:
 cover-tower coherence, abstract ordinary injective splitting and a genuinely
 differential-compatible boundary heat receiver. Two of six closures are done;
 the active goal remains unfinished.
+
+## Third closure — Theory338
+
+[Theory338](theory338.md) closes works40963–40978: strict actual signed cover
+tower and canonical AW-filler composition, abstract ordinary comparison
+splitting via support-preserving divisibility and injectivity, and the actual
+relative/absolute differential heat receiver with an exact order2 metric-force
+correction. The last is nonzero even at constant cutoff. Abstract splitting
+does not become a selected continuous/solid constructor.
+
+Validation passes38 Python tests,3 Lean kernels and20 actual CLI recipes.
+Independent source and native reviews retain current file/passages pins.
+Next: full graded AW homotopy, naturality limits of splitting, and all-orders
+adapter-sensitive forcing-energy expansion. Three of six campaigns are complete;
+the goal remains active.

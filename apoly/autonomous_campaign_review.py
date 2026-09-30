@@ -49,6 +49,10 @@ def probes(n):
               'concrete_AST_post_manual_proof':True,'automatic_promotions':0}
         for mode in c['modes']:
             e=execute(c['slug']+'-'+mode,mod.fixture(mode));assert e['probe']['status']=='constructed',e;events.append(e)
+        for extra in c.get('extra_fixtures',[]):
+            packet=mod.fixture(extra['mode']);packet.update(deepcopy(extra['updates']))
+            e=execute(c['slug']+'-'+extra['label'],packet)
+            assert e['probe']['status']=='constructed',e;events.append(e)
         p=mod.fixture(c['modes'][0]);p['promote_to_global_theorem']=True
         e=execute(c['slug']+'-global-hostile',p);assert e['probe']['status']=='no-certificate',e;hostiles.append(e)
         e=execute(c['slug']+'-zero-budget',mod.fixture(c['modes'][0]),0)

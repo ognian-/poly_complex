@@ -8632,3 +8632,27 @@ finite-free completed comparisons that can be declared in a genuine analytic
 or solid client. Retain original cup/intersection and algebra-law transport
 as central Work2/object-per-dimension operations. None of these scoped results
 closes the fifteen broad benchmark gates by vocabulary or numerical fit.
+
+## Theory332 — native prisms, nonexact correction and a topology kernel
+
+The next autonomous continuation supplies actual addressed overlap prisms
+whose target projector is paid by a source term, including nonzero triple
+and quadruple controls. Original centers need lie only in their own patches;
+a total-intersection source reference remains. On the actual marked Kummer
+tube a nonexact analytic correction removes the polar part while retaining
+changed curvature and supported PV current contacts. Uniform coefficient
+topology yields an actual uniform-to-weak derived map with a nonzero
+global-support kernel, separate from discontinuous selection.
+
+All proofs, sources, finite companions and four selective Lean kernels keep
+their separate authority. The four standing broad obligations remain open;
+discrete-Lie and AC are unchanged. Source contact and supplied AST execution
+are not automatic record bindings or first-origin discoveries. Fresh blind
+halo, conditioned read-only corpus roles, main/peer mathematical review,
+bounded sketches and grouped trajectory evaluation ran; training is off.
+
+The result-driven successor should construct facewise union source receivers
+on noncontractible covers, classify support/selection in the actual derived
+comparison kernel, and form a signed local current cone carrying both
+curvature and contacts. Preserve native geometric Chow/cup records, and
+reactivate them only when actual compatible inputs become available.

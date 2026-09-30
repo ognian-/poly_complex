@@ -1,6 +1,41 @@
 # Search operator manual
 
-Current extension: **Theory331**. Recommended entrypoint:
+Current extension: **Theory332**. Recommended entrypoint:
+`python apoly/theory332_search.py` with the Sage launcher below. CLI/backend
+CURRENT and `search-current.json` use the reviewed Theory332 data.
+
+New supplied literal interfaces:
+
+- `native-overlap-prism-descent`: OverlapPrismInput → NativeOverlapPrism;
+  modes prism/reference retain own-patch centers, actual overlap references,
+  target projector and signed triple/quadruple comparisons. The global source
+  reference remains a guard.
+- `native-nonexact-pole-counterterm`: NonexactPoleInput → NativeNonexactPole;
+  counterterm/current modes preserve the inherited analytic normal root,
+  changed curvature and supported PV contacts. No normalized regulator.
+- `uniform-fracture-comparison`: UniformFractureInput → NativeUniformFracture;
+  four uniform modes and the singleton-family parameter expose ordinary
+  section fracture, countable derived comparison and support/selection debt.
+
+Example prefixes: `search-examples/t332-overlap-prism`,
+`t332-pole-counterterm`, `t332-uniform-singleton-kernel`, each with
+`-{inputs,request,goal}.json`. Use the inherited explicit native syntax below.
+Query: `query "native overlap polar correction uniform derived comparison" --limit 2`.
+Grammar: `grammar --output-sort NativeOverlapPrism --limit 2`.
+Coordinates: `coordinates --id coord-t332-pole-orders --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json`.
+Current counts: 308 supplied rules, 320 interfaces, 54 opt-in catalogue
+objects, 45378 grammar declarations and 1199 coordinates. Ten supplied
+analyses, six hostile/budget rejections, three bounded post-proof sketches
+and twelve prospectively retrieved declarations are recorded; none is a
+measured autonomous-discovery or ranking gain. All inherited reflective,
+spectral, multiscale, abductive and meta-grammar modes remain advisory.
+No historical record is automatically bound. Shared cache is outside /tmp,
+capped at 2GiB/three snapshots; training and automatic promotion are off.
+Scope: [main adjudication](theory332-main-integration.md). Actual executed
+recipes and authority are frozen in [validation](theory332-validation.json).
+
+Previous extension: **Theory331**. Historical entrypoint:
 `python apoly/theory331_search.py` with the working Sage launcher below.
 CLI and backend `CURRENT` use the same reviewed Theory331 data.
 

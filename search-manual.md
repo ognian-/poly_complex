@@ -1,6 +1,41 @@
 # Search operator manual
 
-Current extension: **Theory332**. Recommended entrypoint:
+Current extension: **Theory333**. Recommended entrypoint:
+`python apoly/theory333_search.py` with the working Sage launcher below.
+CLI/backend CURRENT and `search-current.json` use reviewed Theory333 data.
+
+New supplied literal interfaces:
+
+- `facewise-union-prism-descent`: FacewiseUnionInput → NativeFacewiseDescent;
+  ring-prism/facewise-prism/common-reference. Each actual face supplies its
+  union source and intersection target. The square annulus requires no
+  global contraction; arbitrary Čech-input products remain debt.
+- `signed-polar-current-cone`: PolarCurrentConeInput → NativePolarCurrentCone;
+  cone/separator/rescale. Curvature, supported contacts, filter legs and
+  order-zero geometric-source debt are retained. No global regulator.
+- `uniform-weak-kernel-splitting`: UniformWeakKernelInput → NativeUniformWeakKernel;
+  kernel-split/surjective-lift/hostile-threshold. This is ordinary section
+  cohomology; onto is scoped to omega+1, not all compact parameters.
+
+Example prefixes: `search-examples/t333-overlap-ring-prism`,
+`t333-pole-separator`, `t333-uniform-selection-only`, each with
+`-{inputs,request,goal}.json`. Use explicit native execution syntax below.
+Query: `query "source-local descent split topology signed current cones" --limit 2`.
+Grammar: `grammar --output-sort NativeFacewiseDescent --limit 2`.
+Coordinates: `coordinates --id coord-t333-ring-betti --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json`.
+Current counts: 311 supplied rules, 323 interfaces, 54 opt-in catalogue
+objects, 45387 grammar declarations and 1203 coordinates. Eleven supplied
+analyses, six global-cast/budget controls and three bounded post-proof
+sketches are separate from twelve prospective declaration contacts.
+These are not autonomous first-origin discoveries or measured ranking gains.
+Inherited spectral/multiscale/abductive/meta-grammar modes remain advisory;
+no historical record is automatically bound. Shared cache stays outside
+/tmp, capped at 2GiB/three snapshots. Training and promotion remain off.
+Scope: [main integration](theory333-main-integration.md).
+Actual recipes: [validation](theory333-validation.json).
+
+Previous extension: **Theory332**. Historical entrypoint:
 `python apoly/theory332_search.py` with the Sage launcher below. CLI/backend
 CURRENT and `search-current.json` use the reviewed Theory332 data.
 

@@ -8656,3 +8656,23 @@ on noncontractible covers, classify support/selection in the actual derived
 comparison kernel, and form a signed local current cone carrying both
 curvature and contacts. Preserve native geometric Chow/cup records, and
 reactivate them only when actual compatible inputs become available.
+
+## Theory333 — native local sources and classified information loss
+
+Addressed face-union sources remove the total-intersection guard while
+retaining actual overlap prisms and source-projector corrections. An actual
+square-annulus cover supplies nontrivial global topology rather than a
+disguised global contraction. The ordinary uniform-to-weak H1 map now has
+an explicit support/selection kernel split and is onto for omega+1.
+Signed local polar-current cones retain both curvature and contacts; a
+third-normal-jet test separates exact supported currents from ordinary
+divisor integration, not from Hodge cohomology classes.
+
+Continue with compact-product support escape, actual geometric torus cup
+arithmetic, and all-frequency Sobolev admission for higher-jet forcing.
+Preserve local/global, current/geometric-chain, and ordinary/solid category
+distinctions as mathematically useful residuals. The tested current search
+is Theory333; literal execution and advisory retrieval remain separate.
+Fresh blind work, conditioned read-only sources, disclosed reused roles,
+independent challenges and grouped non-training policy evaluation run.
+All fifteen broad benchmark obligations remain open.

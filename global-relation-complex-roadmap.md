@@ -1,6 +1,26 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory335 natural producers and metric transport
+## Current frontier — Theory336 coherent gauges, producer fibres and spectral geometry
+
+Actual lifted AW path integrals repair the selected binary torus comparison
+without erasing old evidence. Native plane fillings give strict triple
+coherence; zero-period gauges retain explicit harmonic and potential data.
+Two finite-factor approximation producers have the same image but a genuinely
+nonzero support-kernel difference. The actual surface's Abel metric now has a
+positive Dirichlet connection realization, all-real interior current admission
+and fractional inverses at7/2 and9/2. Positivity gives a same-current extended
+heat–Mellin identity, with divergence retained at the excluded endpoints.
+
+Current search selects Theory336:320 supplied rules,332 interfaces,45425
+grammar declarations and1221 guarded coordinates. Fresh recurring lanes ran;
+learning and automatic promotions remain off. All15 broad gates remain open.
+The next frontier is actual covering/transfer law transport, filtration-dependent
+producer splittings, and operator-specific heat asymptotics/Mellin normalization
+before global realization. See [integration](theory336-main-integration.md),
+[synthesis](theory336.md), [successor](theory336-successor-seed.md), and the
+[six-campaign sequence](autonomous-six-campaigns.md).
+
+## Theory335 historical frontier — natural producers and metric transport
 
 Actual integral torus maps now transport cup laws and native integer fillers,
 with explicit PL geometry, chain homotopies and retained period differences.

@@ -1,6 +1,47 @@
 # Search operator manual
 
-Current extension: **Theory335**. Recommended entrypoint:
+Current extension: **Theory336**. Recommended entrypoint:
+`python apoly/theory336_search.py` with the working Sage launcher below.
+CLI/backend CURRENT and `search-current.json` select reviewed Theory336 data;
+the frozen configuration is `theory336-current-config.json`.
+
+New supplied literal interfaces:
+
+- `coherent-torus-gauge`: NativeCoherentTorusGaugeInput → NativeCoherentTorusGauge;
+  period-normalized/binary-composition/triple-coherence. Actual lifted AW
+  path integrals supply a strict binary gauge; normalization retains harmonic
+  periods and an actual potential. Native plane fillings supply strict triple
+  comparisons, not arbitrary subdivision or all-arity coherence.
+- `abel-spectral-realization`: AbelSpectralRealizationInput → NativeAbelSpectralRealization;
+  admission/spectral-inverse/old-poisson-hostile. The same-S_a Abel cube has
+  its own positive Dirichlet connection operator and spectral scale. Actual
+  R and H admit exponents7/2 and9/2; equality endpoints remain excluded.
+  Keep full pushed test forms/PV and the metric-L2 force adapter. Spectral
+  powers are not H0^s; the positive heat–Mellin identity gives no residue yet.
+- `finite-factor-producer`: FiniteFactorProducerInput → NativeFiniteFactorProducer;
+  weighted-lift/producer-interaction/one-factor-control. Two actual producers
+  can differ by nonzero support-kernel data. Generic nonvanishing is unknown,
+  not false; the two-coordinate witness and one-coordinate zero control have
+  separately proved status. Faithful pullback requires a surjectivity guard.
+
+Example prefixes: `search-examples/t336-overlap-triple-coherence`,
+`t336-pole-R-seven-halves`, `t336-uniform-producer-interaction`, each with
+`-{inputs,request,goal}.json`. Use the explicit native syntax below.
+Query: `query "coherent cup gauges producer fibres Abel spectral realization" --limit 2`.
+Grammar: `grammar --output-sort NativeCoherentTorusGauge --limit 2`.
+Coordinates: `coordinates --id coord-t336-geometric-cup-periods --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json`.
+Current counts:320 rules,332 interfaces,54 opt-in catalogue objects,
+45425 grammar declarations and1221 coordinates. Eleven supplied analyses,
+six cast/budget controls and three post-proof sketches are distinct from
+twelve prospectively selected metadata declarations. No record binding,
+first-origin discovery or measured ranking gain is claimed. Inherited
+reflective/spectral/multiscale/abductive/automata/meta-grammar services remain
+advisory. Training and promotion stay off; cache stays outside /tmp with
+2GiB/three-snapshot caps. See [scope](theory336-main-integration.md) and
+[executed validation](theory336-validation.json).
+
+Previous extension: **Theory335**. Historical entrypoint:
 `python apoly/theory335_search.py` with the working Sage launcher below.
 CLI/backend CURRENT and `search-current.json` select reviewed Theory335 data;
 the frozen campaign configuration is `theory335-current-config.json`.

@@ -1,6 +1,22 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory337 signed cover laws and first actual residues
+## Current frontier — Theory338 coherent towers, abstract splitting and corrected heat
+
+Actual signed cover transfers and canonical closed AW fillers compose strictly.
+Alternative gauges retain exact period obstructions. Actual support modules
+are divisible and ordinary-DVR injective, giving an abstract comparison normal
+form and bounded formality without a chosen continuous/solid section.
+Same-Abel relative/absolute heat commutes with d/delta, while the marked-force
+correction has exact normal order2. Leading residues persist locally, not whole spectra.
+
+Search selects Theory338:326 rules,338 interfaces,45453 declarations,1235
+coordinates. Fresh halo/corpus/review and grouped trajectory evaluation run;
+training/promotion off; all15 hard gates open. Next: full graded AW homotopy,
+naturality limits of abstract sections, and all-orders adapter-sensitive energy.
+See [integration](theory338-main-integration.md), [successor](theory338-successor-seed.md)
+and [six-campaign record](autonomous-six-campaigns.md).
+
+## Theory337 historical frontier — signed cover laws and first actual residues
 
 Actual rectangular covers have signed transfer/deck identities, integer AW
 projection fillers and closed-class denominator obstructions. Ordinary compact

@@ -1,6 +1,17 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory329 producer-bearing geometry and native comparison
+## Current frontier — Theory330 local operators and boundary-aware realization
+
+Actual Chow correspondences, pointed comparison fillers, support-retaining
+cover specialization, weak Dirichlet forcing and the original polynomial
+fracture advance the constructive frontier. Search now selects Theory330:
+300 supplied rules, 312 interfaces, 45352 grammar declarations and 1184 typed
+coordinates. These are scoped operations; all fifteen broad benchmark gates
+remain open. See the appended Theory330 continuation below,
+[main integration](theory330-main-integration.md),
+[synthesis](theory330.md) and [successor](theory330-successor-seed.md).
+
+## Theory329 historical frontier — producer-bearing geometry and native comparison
 
 An explicit integral cubic containing an actual rational normal cubic scroll
 now has literal finite-field gradient certificates and a properness proof of
@@ -8547,3 +8558,35 @@ Active trajectory/question provenance is resolved by the
 v1 atlas receipts. See [Theory327](theory327.md),
 [main mathematics](theory327-main-integration.md) and
 [global relative-chain successor](theory327-successor.md).
+
+## Theory330 continuation: local operators with retained realization debt
+
+The active current-data entrypoint is `apoly/theory330_search.py`, configured
+by `search-current.json`; `search-manual.md` and its Theory330 frozen snapshot
+distinguish current defaults from historical pilots. The campaign extends
+Theory329 using corrected wave42 mechanisms rather than treating every source
+claim as an executable adapter.
+
+Actual Gram-dual external-product cycles now form a rational **Chow** projector
+on the supplied cubic cycle span. Weighted scroll section producers retain
+their fixed-divisor chamber, and Fischer/Koszul supplies an all-degree PDE
+argument independent of its finite Q1 companion. Native torus-cover Fitting
+support survives an order-erasing fold and exposes nonflat specialization.
+The actual Kummer cut gains a polar correction and guarded finite part; ordered
+J/N formulas fill changes between pointed integration homotopies. An actual
+metric patch admits genuinely supplied L2 forcing in a declared Dirichlet
+receiver, with quantitative overlap-observability guards. The polynomial
+coefficient fracture reconstructs the original module in D(k[x]); a stationary
+injective tower retains nonzero derived lim1 even though its ordinary limit is
+the desired raw module.
+
+These are scoped constructions, not broad benchmark discharges. All fifteen
+standing hard obligations remain open; discrete-Lie is unchanged. Five supplied
+executors and sixteen guarded proof schemas add no automatic atlas-record
+bindings. Eleven typed coordinates retain carrier, coefficients, axes and
+authority. The fresh blind/conditioned halo, read-only source intake, explicit
+runtime rejection repair and non-training trajectory evaluation are recorded
+separately. Follow `theory330-successor-seed.md` for boundary-aware realization,
+ambient cut transport, actual overlap descent, derived cover specialization and
+declared continuous-section comparison. Do not substitute scalar agreement
+for these missing geometric interfaces.

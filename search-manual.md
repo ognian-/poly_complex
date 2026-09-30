@@ -1,6 +1,58 @@
 # Search operator manual
 
-Current extension: **Theory329**. Recommended entrypoint:
+Current extension: **Theory330**. Recommended entrypoint:
+`python apoly/theory330_search.py` using the working Sage launcher below.
+The CLI and backend `CURRENT` select the same reviewed Theory330 data.
+Old configurations are historical snapshots, not current defaults.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| cycle-correspondence-chambers | CycleCorrespondenceInput | actual Chow projector, weighted F1 sections, or all-degree PDE analysis |
+| torus-cover-full-support | TorusCoverSupportInput | native Laurent cover, full Fitting support and specialization debt |
+| cut-and-contraction-comparison | CutContractionInput | actual cut finite part or J/N pointed comparison fillers |
+| patch-Dirichlet-observability | PatchDirichletInput | supplied weak Dirichlet forcing, finite observation or flip certificate |
+| polynomial-fracture-injective-tower | PolynomialFractureInput | ordinary S-fracture, stationary injective limit or nonzero lim1 |
+
+Examples: `search-examples/t330-<interface>-{inputs,request,goal}.json`.
+Run with `native --request FILE --given FILE --execute --goal FILE
+--reviewer NAME --evidence DESCRIPTION --checker-budget 1`.
+Constructed means the guarded analysis ran. A weak solution is uniquely
+defined by its receiver and estimates, not emitted as a PDE function. A
+finite part is not an ordinary integral or regulator; a Chow projector is not
+full Hodge exhaustion; the polynomial fracture is in D(k[x]), not D(k[[x]]).
+Keep every internal authority and residual field. No source-record binding
+is inferred from contact, coordinate equality or shared terminology.
+
+Query: `query "actual Chow projector full Fitting polynomial fracture" --limit 2`.
+Grammar: `grammar --output-sort NativeCycleCorrespondence --limit 2`.
+Coordinates: `coordinates --id coord-t330-Chow-projector --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json`.
+Interfaces: `interfaces --output-sort NativeCycleCorrespondence
+--given search-examples/t330-cycle-correspondence-chambers-inputs.json --limit 2`.
+
+Current counts: 300 supplied rules, 312 interfaces, 54 opt-in catalogue
+objects, 45352 grammar declarations and 1184 typed coordinates. Ten frozen
+questions returned thirty metadata contacts; all receive exact-declaration
+receiver triage, not historical-theorem revalidation. Twelve native analyses,
+nine guard/budget rejections and ten post-proof missing-input sketches are
+preserved. These are not autonomous discoveries or measured ranking gains.
+
+The inherited reflective, spectral, multiscale, abductive and recursive
+meta-grammar chart modes remain advisory under the immutable Theory324 guard.
+Global metadata retrieval remains distinct from supplied-object composition.
+Shared cache stays outside /tmp, bounded by 2GiB and three snapshots. Training
+is off and all fifteen broad hard benchmark gates remain open. See
+[scope and authority](theory330-main-integration.md),
+[search feedback](theory330-search.md) and [validation](theory330-validation.json).
+
+The current machine's working CAS command is
+`/home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/sage-10.9/bin/python`.
+For CLI recipes, run that launcher with `/usr/bin/bash -c` to `cd` to this
+repository before invoking the Python command, or supply absolute config and
+input paths. This installation is Sage10.9/SymPy1.14, not SETUP's historical
+Sage10.7 pin. Lean4.33 is available through `./lean-env.sh`.
+
+Previous extension: **Theory329**. Historical entrypoint:
 `python apoly/theory329_search.py` (use the Sage launcher below).
 CLI and backend `CURRENT` select the same reviewed Theory329 data.
 Explicit old configurations are historical snapshots.

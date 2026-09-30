@@ -32,3 +32,18 @@ The source audit checks24 file pins and17 exact primary passages.
 Next scope is result-driven: actual covering transfers, cofinal-filtration
 splitting comparisons, and the first operator-specific heat/Mellin coefficient.
 This is one of six closures; the active goal remains unfinished.
+
+## Second closure — Theory337
+
+[Theory337](theory337.md) closes works40947–40962. Actual signed covering
+transfer repairs the ordinary AW law with an integer filler; a closed winding
+class obstructs integral normalized transfer. Cofinal kernel sections have
+nonzero gauge corrections and a strict coordinate cocycle. The actual Abel
+force now has a first heat/Mellin normalization with a proved remainder,
+while cutoff integrals stay symbolic and excluded endpoints divergent.
+
+Validation passed40 Python tests,4 Lean kernels and20 CLI recipes. The source
+and independent reviews retain their own exact pins and authority. Next:
+cover-tower coherence, abstract ordinary injective splitting and a genuinely
+differential-compatible boundary heat receiver. Two of six closures are done;
+the active goal remains unfinished.

@@ -1,6 +1,32 @@
 # Search operator manual
 
-Current extension: **Theory339**. Entrypoint `python apoly/theory339_search.py`
+Current extension: **Theory340**. Entrypoint `python apoly/theory340_search.py`
+with the working launcher below; frozen configuration `theory340-current-config.json`.
+
+Supplied native literals: `secondary-cover-coherence` (NativeSecondaryCoverInput →
+NativeSecondaryCoverCoherence; three-stage-associator/signed-sheet-coherence/identity-stage-control),
+`augmented-splitting-transport` (AugmentedSplittingTransportInput →
+NativeAugmentedSplittingTransport; transport-defect/gauge-square/loop-obstruction),
+`full-force-Ward` (AbelFullForceWardInput → NativeAbelFullForceWard;
+full-force-Ward/coefficient-polarization/omitted-term-hostile). Actual secondary
+coherence retains nonstrict primary maps. Ordinary gauges retain both coefficient
+actions and loop obstructions. Full Ward retains delta, mass and nonzero Q;
+its correction is signed, not a positive norm or trace.
+
+Example prefixes `search-examples/t340-overlap-three-stage-associator`,
+`t340-uniform-loop-obstruction`, `t340-pole-full-force-Ward`, with
+`-{inputs,request,goal}.json`. Query `query "secondary coherence splitting transport Ward" --limit 2`;
+grammar `grammar --output-sort NativeSecondaryCoverCoherence --limit 2`;
+coordinates `coordinates --id coord-t340-secondary-composite --limit 2`;
+chart `chart --request search-examples/t324-chart.json`. Use native syntax below.
+
+Current counts332 rules,344 interfaces,45481 grammar declarations,1249
+coordinates,54 opt-in catalogue objects. Nine native events/six hostile controls
+and three post-proof sketches remain separate from twelve prospective declarations.
+No automatic metadata binding or learned/ranking gain claim. See
+[integration](theory340-main-integration.md), [validation](theory340-validation.json).
+
+Previous extension: **Theory339**. Historical entrypoint `python apoly/theory339_search.py`
 with the working launcher below; frozen configuration `theory339-current-config.json`.
 
 Supplied native literals: `graded-cover-homotopy` (NativeGradedCoverInput →

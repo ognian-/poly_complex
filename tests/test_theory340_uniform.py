@@ -42,6 +42,11 @@ class TransportTests(unittest.TestCase):
     def test_identity_loop_invariant(self):
         f=dict(beta=[1,0],alpha=[1,0],h=[1,2])
         for u in itertools.product(range(3),repeat=2):self.assertEqual(m.gauge(f,u,u,3),f)
+    def test_equal_nonidentity_actions_not_identity(self):
+        f=dict(beta=[2,0],alpha=[2,0],h=[1,0]);r=m.loop_obstruction(f,3)
+        self.assertTrue(r['same_coefficient_action_loop'])
+        self.assertFalse(r['identity_action_loop'])
+        self.assertFalse(r['section_preserving_gauge_exists'])
     def test_associativity(self):
         p=m.fixture();f,g=p['f'],p['g'];h=p['loop']
         self.assertEqual(m.compose(h,m.compose(g,f,3),3),m.compose(m.compose(h,g,3),f,3))

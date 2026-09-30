@@ -1,6 +1,22 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory339 graded secondary fillers and full-force continuation
+## Current frontier — Theory340 secondary coherence, chosen transport and Ward
+
+Actual three-stage secondary fillers agree by their common lifted-simplex
+carrier while the primary residual remains nonzero. Chosen ordinary extension
+maps have two-sided Hom/gauge transport and a genuine nonidentity-loop
+section obstruction. Same-boundary full forces admit a differential Ward and
+Gamma-normalized Mellin shift; metric correction and lower jets survive.
+
+Current search340:332 rules,344 interfaces,45481 declarations,1249 coordinates.
+Fresh halo/source/skeptic, native execution, grouped no-training trajectories
+and four selective Lean kernels run. All15 hard gates remain open. Next:
+all-tree interval-chart folding, diagram-level chosen-data descent and a
+positive Gram/Schur response for forces with equal leading poles.
+See [integration](theory340-main-integration.md), [successor](theory340-successor-seed.md)
+and [six-campaign record](autonomous-six-campaigns.md).
+
+## Theory339 historical frontier — graded secondary fillers and full-force continuation
 
 The full graded signed-cover law carries nonclosed differential inputs and a
 nonzero primary tower residual with native integral secondary filler. Ordinary

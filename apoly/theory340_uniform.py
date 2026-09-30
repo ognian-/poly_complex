@@ -52,7 +52,8 @@ def loop_obstruction(f,ell):
     return dict(coefficient_difference=c,valuation=r,obstruction=low,
       section_preserving_gauge_exists=solvable,chosen_gauge=u,
       solution_torsor_dimension=r if solvable else None,
-      solution_count=ell**r if solvable else 0,identity_action_loop=c==[0]*B)
+      solution_count=ell**r if solvable else 0,same_coefficient_action_loop=c==[0]*B,
+      identity_action_loop=f['alpha']==f['beta']==[1]+[0]*(B-1))
 
 def receive_packet(p):
     if type(p) is not dict:raise ValueError('literal augmented splitting packet')

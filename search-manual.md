@@ -1,6 +1,56 @@
 # Search operator manual
 
-Current extension: **Theory328**. Recommended entrypoint:
+Current extension: **Theory329**. Recommended entrypoint:
+`python apoly/theory329_search.py` (use the Sage launcher below).
+CLI and backend `CURRENT` select the same reviewed Theory329 data.
+Explicit old configurations are historical snapshots.
+
+| Interface | Literal input sort | Output scope |
+|---|---|---|
+| nonlinear-scroll-producer | NonlinearScrollInput | pinned smooth cubic, actual scroll ideal and complete comparison on its produced span |
+| proper-section-trace | ProperSectionTraceInput | oriented compact geometric five-chain and reduced three-plane boundary |
+| marked-chain-cap-push | MarkedChainCapInput | finite graph/cap chains, pushforward and subdivision homotopy |
+| regulator-higher-comparison | RegulatorHigherInput | closed-period operator, cut-pole obstruction, native anchor or pointed integration homotopy |
+| patch-supported-Green | PatchSupportedGreenInput | actual A1-patch forcing and inverse on the supplied supported-potential range |
+| completion-fracture-cone | CompletionFractureInput | ordinary same-site nonzero cone, Koszul masking and punctured pullback |
+
+Examples: `search-examples/t329-<interface>-{inputs,request,goal}.json`.
+Execute with `native --request FILE --given FILE --execute --goal FILE
+--reviewer NAME --evidence DESCRIPTION --checker-budget 1`.
+**Constructed means the guarded analysis ran.** Its internal obstruction,
+source, effectivity and broader missing-input fields remain authoritative.
+The nonlinear scroll grows the actual producer span to dimension2; it does not
+exhaust that fibre's rational Hodge space. The proper-section trace is a native
+geometric fundamental chain/current, not an emitted finite triangulation.
+The regulator obstruction concerns this meromorphic primitive, not every
+regularization. The inverse covers a supplied range, not arbitrary forcing.
+The ordinary point-supported completion square is not a solid/perfectoid
+exchange theorem. No atlas-record-to-port binding is inferred from proximity.
+
+Query: `query "nonlinear scroll native section trace completion fracture" --limit 2`.
+Grammar: `grammar --output-sort NativeScrollProducerSpan --limit 2`.
+Coordinates: `coordinates --id coord-t329-scroll-Gram --limit 2`.
+Chart: `chart --request search-examples/t324-chart.json` (inherited guarded request).
+Interfaces: `interfaces --output-sort NativeScrollProducerSpan
+--given search-examples/t329-nonlinear-scroll-producer-inputs.json --limit 2`.
+
+Current backend has295 supplied rules,307 interfaces,54 opt-in catalogue
+objects,45331 grammar declarations and1173 typed coordinates. Ten prospective
+questions returned30 metadata contacts; eight were source-checked and22 remain
+unadjudicated. Eight post-proof sketches complete supplied local inputs and
+reject wrong receivers. Ten native analyses and ten guard/budget rejections
+are preserved. Twelve actual CLI recipes test current routing and execution.
+These are not autonomous first-origin discoveries or measured ranking gain.
+
+Inherited spectral/multiscale/abductive chart modes remain advisory, with the
+separate immutable Theory324 code guard. Shared outside-/tmp cache stays
+capped at2GiB/three snapshots. The interpreter/guard is trusted, not a
+malicious-code sandbox. All15 broad benchmark gates stay open and training
+stays off. See [search](theory329-search.md), [integration](theory329-main-integration.md)
+and [validation](theory329-validation.json). Campaign-local snapshots preserve
+the tested manual/configuration. Historical counts below never override this.
+
+Previous extension: **Theory328**. Historical entrypoint:
 `python apoly/theory328_search.py` (use the Sage launcher below).
 CLI and backend `CURRENT` select the same reviewed Theory328 data.
 Explicit old configurations are historical snapshots.

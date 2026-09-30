@@ -1,6 +1,38 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory328 geometric compiler and native global continuation
+## Current frontier — Theory329 producer-bearing geometry and native comparison
+
+An explicit integral cubic containing an actual rational normal cubic scroll
+now has literal finite-field gradient certificates and a properness proof of
+smoothness in characteristic zero. The native normal sequence gives the
+intersection Gram matrix [[3,3],[3,7]], determinant12 and primitive square4.
+This is genuine nonlinear producer-span growth beyond the hyperplane square,
+with complete comparison on the two-dimensional produced span. Exact-fibre
+Hodge exhaustion is deliberately not inferred from generic-fibre literature.
+
+Work2 constructs a proper-section five-chain with reduced oriented boundary,
+and marked finite cap/push chains with a subdivision homotopy. The Kummer
+regulator lane supplies closed-period transport but exposes a fourth-order
+cut pole in its attempted primitive. Native anchor higher corrections and a
+pointed singular integration product homotopy provide actual comparison maps.
+
+Actual A1-patch forcing has a supplied-range Green estimate and a harmonic-
+moment separator to unsupported range extension. The ordinary cyclic-isogeny
+completion cone retains its nonzero defect before Koszul and has a native
+punctured pullback; this does not silently become solid/perfectoid transport.
+
+Current search has295/307 supplied rules/interfaces,45331 grammar declarations
+and1173 coordinates. Six reviewed literal constructors and eight sketches
+preserve exact obstruction feedback. Fresh blind four-client, corpus and
+orthogonal lanes ran; trajectories have four conservative origin groups,
+not independent training samples. Learning stays off and all15 broad gates
+remain open. The strongest successor is coupled producer-bearing geometry,
+boundary regularization with explicitly controlled residues, and actual
+metric/coefficient comparison beyond the supplied ranges. See
+[Theory329](theory329.md), [integration](theory329-main-integration.md) and
+[successor](theory329-successor-seed.md).
+
+## Theory328 historical frontier — geometric compiler and native global continuation
 
 Actual polynomial-ideal producers on the Fermat cubic supply a full rational
 Hodge span:405 planes, rank21, primitive rank20, selected Gram determinant27.

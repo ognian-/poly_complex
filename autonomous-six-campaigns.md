@@ -63,6 +63,37 @@ Next: full graded AW homotopy, naturality limits of splitting, and all-orders
 adapter-sensitive forcing-energy expansion. Three of six campaigns are complete;
 the goal remains active.
 
+## Sixth closure — Theory341
+
+[Theory341](theory341.md) closes works41011–41026 at validated publication
+commit `876721ba8a7f9d582d7c75d4a1082946bbe24f94`. Recoverable signed-cover
+proof charts retain all routes and the nonzero primary defect. Simultaneous
+ordinary diagram descent retains actual coefficient/cycle obstructions.
+Strict full-force Gram response has a fixed exterior-square forcing measure,
+while a separate finite hostile rejects a general Schur fixed-measure inference.
+The actual Abel Schur representation question stays open.
+
+The harness permission interruption is resolved. The unchanged full validation
+passes40 Python tests,4 Lean kernels and20 current CLI recipes; the executed
+content audit and lossless capture pass. Earlier partial/incomplete checkpoints
+remain historical evidence and are not relabeled as full validation.
+
+All six mathematical campaigns are now closed. Final sequence delivery still
+requires the combined completion audit and committed cross-campaign synthesis.
+All15 global hard gates remain open; automatic_promotions=0.
+
+### Chronological closure index
+
+Prior journal entries retain their original append order and intermediate
+status statements. The chronological sequence is:
+
+1. Theory336 — works40931–40946.
+2. Theory337 — works40947–40962.
+3. Theory338 — works40963–40978.
+4. Theory339 — works40979–40994.
+5. Theory340 — works40995–41010.
+6. Theory341 — works41011–41026.
+
 ## Fifth closure — Theory340
 
 [Theory340](theory340.md) closes works40995–41010. Chosen secondary

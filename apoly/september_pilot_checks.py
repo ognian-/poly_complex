@@ -577,6 +577,105 @@ def check_annular_resolution_controls():
             "automatic_promotions": 0}
 
 
+def check_signature_truncation_control():
+    """Two based rectangles: levels one/two vanish, level three does not.
+
+    This exact BV polygon is a finite-truncation separator, not a check of
+    the full Hambly--Lyons theorem or of the supplied converse proof.
+    """
+    steps = [(1, 0), (0, 1), (-1, 0), (0, -1),
+             (-1, 0), (0, 1), (1, 0), (0, -1)]
+    signature = {(): Fraction(1)}
+    for step in steps:
+        exponential = {(): Fraction(1)}
+        factorial = 1
+        for degree in range(1, 4):
+            factorial *= degree
+            for word in product(range(2), repeat=degree):
+                value = Fraction(prod(step[i] for i in word), factorial)
+                if value:
+                    exponential[word] = value
+        following = {}
+        for left, a in signature.items():
+            for right, b in exponential.items():
+                if len(left) + len(right) <= 3:
+                    word = left + right
+                    following[word] = following.get(word, Fraction(0)) + a * b
+        signature = {word: value for word, value in following.items() if value}
+    assert all(not signature.get(word, 0)
+               for degree in (1, 2) for word in product(range(2), repeat=degree))
+    assert signature[(0, 0, 1)] == 1
+    return {"schema": "SeptemberFiniteSignatureControl-v1",
+            "steps": steps, "zero_levels": [1, 2],
+            "level_three_xxy": int(signature[(0, 0, 1)]),
+            "nonzero_level_three": {"".join("xy"[i] for i in word): int(value)
+                                     for word, value in signature.items()
+                                     if len(word) == 3},
+            "authority": "exact-finite-computational",
+            "scope": "degree-three tensor product for one eight-step BV polygon; no all-level identity or native factoring-tree assertion",
+            "automatic_promotions": 0}
+
+
+def check_fano_shallow_cover_control():
+    """Exhaust every native subset of one explicitly realized Fano plane."""
+    edges = [tuple(i for i in range(1, 8) if i in (a, b, a ^ b))
+             for a, b in combinations(range(1, 8), 2)]
+    edges = sorted(set(edges))
+    assert len(edges) == 7 and all(len(edge) == 3 for edge in edges)
+    assert all(sum(v in edge for edge in edges) == 3 for v in range(1, 8))
+    cover_counts = {2: 0, 3: 0}
+    minimum_maximum = 7
+    for selected in product((0, 1), repeat=7):
+        degrees = [sum(chosen for edge, chosen in zip(edges, selected) if v in edge)
+                   for v in range(1, 8)]
+        if min(degrees) >= 1:
+            minimum_maximum = min(minimum_maximum, max(degrees))
+            for maximum in cover_counts:
+                cover_counts[maximum] += max(degrees) <= maximum
+    assert cover_counts[2] == 0 and cover_counts[3] > 0
+    assert minimum_maximum == 3
+    return {"schema": "SeptemberFiniteFanoCoverControl-v1",
+            "edges": edges, "subsets_checked": 128,
+            "cover_counts": {str(k): v for k, v in cover_counts.items()},
+            "minimum_cover_maximum_degree": minimum_maximum,
+            "authority": "exact-finite-computational",
+            "scope": "one seven-edge Fano plane; no general floating-variable algorithm, local lemma or topological matching theorem verification",
+            "automatic_promotions": 0}
+
+
+def check_formal_ck_coefficient_control():
+    """Check scalar coefficient/index bookkeeping, not Clifford analysis."""
+    from math import factorial
+
+    def closed(k, ell):
+        if k >= ell:
+            return (Fraction(factorial(k - ell),
+                             2 ** (2 * ell) * factorial(k) * factorial(ell)),
+                    k - ell, 2 * ell)
+        return (Fraction(-factorial(ell - k - 1),
+                         2 ** (2 * k + 1) * factorial(k) * factorial(ell)),
+                ell - k - 1, 2 * k + 1)
+
+    checked = 0
+    for k in range(9):
+        for ell in range(1, 10):
+            coefficient, layer, power = closed(k, ell)
+            old_coefficient, old_layer, old_power = closed(ell - 1, k)
+            assert coefficient == -old_coefficient / (2 * ell)
+            assert (layer, power) == (old_layer, old_power + 1)
+            checked += 1
+    # With g_k=(k!)^2 independent of y, the kth layer is k! z^k.
+    coefficients = [factorial(k) for k in range(13)]
+    ratios = [Fraction(coefficients[k + 1], coefficients[k]) for k in range(12)]
+    assert ratios == list(range(1, 13))
+    return {"schema": "SeptemberFiniteFormalCKControl-v1",
+            "recurrence_cases": checked, "factorial_growth_ratios": list(map(int, ratios)),
+            "transverse_constant_layer": "z^k g_k/k!",
+            "authority": "exact-finite-computational",
+            "scope": "finite scalar coefficients and layer indices; no convergence, Clifford PDE, Fischer decomposition or Bessel operator theorem verification",
+            "automatic_promotions": 0}
+
+
 def check_colon_variable_controls():
     """Generator-resolved colons; the hostile case is NOT an edge ideal."""
     def divides(a, b):

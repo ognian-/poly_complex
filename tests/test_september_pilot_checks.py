@@ -10,10 +10,32 @@ from september_pilot_checks import (check_02778, check_matrix_mechanisms,
                                     check_colon_variable_controls,
                                     check_ehrhart_profile_controls,
                                     check_eml_variant_controls,
-                                    check_annular_resolution_controls)
+                                    check_annular_resolution_controls,
+                                    check_signature_truncation_control,
+                                    check_fano_shallow_cover_control,
+                                    check_formal_ck_coefficient_control)
 
 
 class SeptemberLocalChecks(unittest.TestCase):
+    def test_signature_truncation_does_not_supply_tree_factorization(self):
+        result = check_signature_truncation_control()
+        self.assertEqual(result["zero_levels"], [1, 2])
+        self.assertEqual(result["level_three_xxy"], 1)
+        self.assertEqual(result["automatic_promotions"], 0)
+
+    def test_fano_plane_needs_three_cover_degrees(self):
+        result = check_fano_shallow_cover_control()
+        self.assertEqual(result["subsets_checked"], 128)
+        self.assertEqual(result["cover_counts"]["2"], 0)
+        self.assertEqual(result["minimum_cover_maximum_degree"], 3)
+        self.assertEqual(result["automatic_promotions"], 0)
+
+    def test_formal_ck_recurrence_is_not_convergence(self):
+        result = check_formal_ck_coefficient_control()
+        self.assertEqual(result["recurrence_cases"], 81)
+        self.assertEqual(result["factorial_growth_ratios"], list(range(1, 13)))
+        self.assertEqual(result["automatic_promotions"], 0)
+
     def test_annular_local_state_not_detected_by_top_bracket_coefficient(self):
         result = check_annular_resolution_controls()
         self.assertEqual(result["resolution_winding_numbers"], [0, 1, 1, 1, 1])

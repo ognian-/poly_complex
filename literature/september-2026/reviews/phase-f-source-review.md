@@ -139,4 +139,3 @@ training off: these advisory cards are not validated proof trajectories.
 Default atlas and grammar receivers are unchanged. The immediate continuation
 is full-denominator actual reading and later receiver-local adjudication,
 not a final corpus synthesis or a goal-completion claim.
-

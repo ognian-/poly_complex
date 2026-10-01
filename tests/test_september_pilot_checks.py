@@ -14,9 +14,25 @@ from september_pilot_checks import (check_02778, check_matrix_mechanisms,
                                     check_signature_truncation_control,
                                     check_fano_shallow_cover_control,
                                     check_formal_ck_coefficient_control)
+from september_pilot_checks import (check_singular_feedback_kernel_control,
+                                    check_mean_field_cutoff_control)
 
 
 class SeptemberLocalChecks(unittest.TestCase):
+    def test_feedback_pseudoinverse_must_retain_relay_kernel(self):
+        result = check_singular_feedback_kernel_control()
+        self.assertEqual(result["actual_amplitude"], "2/3")
+        self.assertEqual(result["printed_lower_bound"], "3/4")
+        self.assertEqual(result["violation"], "1/12")
+        self.assertEqual(result["retained_kernel_component"], ["1/3"] * 3)
+        self.assertEqual(result["automatic_promotions"], 0)
+
+    def test_mean_field_max_cutoff_product_is_not_sum_bound(self):
+        result = check_mean_field_cutoff_control()
+        self.assertEqual(len(result["cases"]), 4)
+        self.assertEqual(result["cases"][-1]["alternative_cutoff"], 16)
+        self.assertEqual(result["automatic_promotions"], 0)
+
     def test_signature_truncation_does_not_supply_tree_factorization(self):
         result = check_signature_truncation_control()
         self.assertEqual(result["zero_levels"], [1, 2])

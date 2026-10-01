@@ -13,6 +13,75 @@ HEIGHT_ROWS = [("01100", "10001", "10100", "01001"),
                ("10010", "01001", "01010", "10001")]
 
 
+def check_singular_feedback_kernel_control():
+    """Exact periodic FIR relay counterexample, not general feedback dynamics."""
+    size = 3
+    h = [[Fraction(1, 3) - int(i == j) for j in range(size)]
+         for i in range(size)]
+
+    def multiply(a, b):
+        return [[sum(a[i][k] * b[k][j] for k in range(size))
+                 for j in range(size)] for i in range(size)]
+
+    def act(a, x):
+        return [sum(a[i][j] * x[j] for j in range(size))
+                for i in range(size)]
+
+    h2 = multiply(h, h)
+    assert multiply(h2, h) == h
+    assert multiply(h, h2) == h
+    assert all(h2[i][j] == h2[j][i] for i in range(size)
+               for j in range(size))
+    # The four Penrose identities hold for h_dagger=h.
+    u = [Fraction(2, 3), Fraction(-1, 3), Fraction(-1, 3)]
+    relay = [int(value > Fraction(1, 2)) - int(value < Fraction(-1, 2))
+             for value in u]
+    assert relay == [1, 0, 0]
+    assert [-value for value in act(h, relay)] == u
+    w = [relay[i] + act(h, u)[i] for i in range(size)]
+    assert w == [Fraction(1, 3)] * size
+    assert act(h, w) == [0, 0, 0]
+    norm_dagger = max(sum(abs(value) for value in row) for row in h)
+    claimed_lower = 1 / norm_dagger
+    amplitude = max(abs(value) for value in u)
+    assert amplitude == Fraction(2, 3)
+    assert claimed_lower == Fraction(3, 4)
+    assert claimed_lower - amplitude == Fraction(1, 12)
+    return {"schema": "SeptemberFeedbackKernelControl-v1",
+            "period": size,
+            "stable_FIR_coefficients": ["-2/3", "1/3", "1/3"],
+            "relay_deadzone": "1/2", "relay_output": relay,
+            "periodic_solution": list(map(str, u)),
+            "retained_kernel_component": list(map(str, w)),
+            "actual_amplitude": str(amplitude),
+            "printed_lower_bound": str(claimed_lower),
+            "violation": str(claimed_lower - amplitude),
+            "authority": "exact-finite-computational",
+            "scope": "singular P=3 deadzone relay lower-bound claim only; no stability or general dynamics theorem",
+            "automatic_promotions": 0}
+
+
+def check_mean_field_cutoff_control():
+    """Printed max cutoff fails; an exact sum-based witness needs no PDE claim."""
+    cases = []
+    for n in (2, 4, 8, 16):
+        a, delta = Fraction(1, n**2), Fraction(1, n**6)
+        printed_cutoff = n**3
+        product_value = printed_cutoff * (a + delta)
+        claimed_bound = Fraction(1, n) + Fraction(1, n**3)
+        assert product_value > claimed_bound
+        # A dyadic alternative is bounded by both reciprocal square roots.
+        repaired_cutoff = n
+        assert repaired_cutoff * (a + delta) <= claimed_bound
+        cases.append({"N": n, "printed_product": str(product_value),
+                      "printed_claimed_bound": str(claimed_bound),
+                      "alternative_cutoff": repaired_cutoff})
+    return {"schema": "SeptemberMeanFieldCutoffControl-v1", "cases": cases,
+            "authority": "exact-finite-computational",
+            "scope": "scalar cutoff products only; not Euler-Poisson convergence",
+            "automatic_promotions": 0}
+
+
 def check_divisor_pair_controls():
     """Exact 08596 instances; no probabilistic or asymptotic theorem claim."""
     def small_divisor(n):

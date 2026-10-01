@@ -1,6 +1,33 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory343 native higher transport and cross-lineage clients
+## Current frontier — Theory344 native fillings, finite choices and moving walls
+
+The original constructive Work2 role now has actual486 signed square cells
+and240 primitive native integral fillers. Graph, square skeleton, full torus,
+bare bouquet and honest deck quotient remain distinct; H1/H2 fold images3/9
+retain information rational rank erases. Object-per-dimension carries an
+all-finite ordinary-dimensional Hom/bar hierarchy with nonclosed input jets,
+and actual noninvertible module maps lift to pointed algebras without losing
+image-section incompatibility. These are laws between ranks, not rank labels.
+
+Actual4D form-domain homothety and degree-dependent current adapters move the
+native Schur wall to epsilon=1-c^2. Mass tilt, exterior spectral transport,
+compact-scale uniformity and the distinct covariant convention survive. The
+finite filled Hodge spectrum loses240 zero modes but keeps the same gap3;
+integral cochain/fold data supplies an orthogonal observer. None is an
+unrestricted cycle producer, full Fox/tracial spectrum or standing solution.
+
+Independent prospective cross-lineage exploration has explicit role/namespace
+misses: a declaration/coordinate is not automatically an atlas seed. Search
+must next gain reviewed namespace-safe source adapters and genuine typed
+producer interfaces, rather than merely longer lexical channels. All15 gates
+remain open. The primary successor targets native3-cell completion and cup
+geometry, rankwise choice transport, real output-chunk re-entry, and controlled
+nonconstant metric/domain comparisons. See [integration](theory344-main-integration.md),
+[adjudication](theory344-exploration-adjudication.md),
+[successor](theory344-successor-seed.md).
+
+## Theory343 historical frontier — native higher transport and cross-lineage clients
 
 Genuine signed four-dimensional covering carriers now realize the nonzero
 pentagon residual by a native quaternary attachment. All proof ASTs, rotation

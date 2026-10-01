@@ -1,6 +1,92 @@
 # Search operator manual
 
-Current extension: **Theory343**. Entrypoint `python apoly/theory343_search.py`
+Current extension: **Theory344**. Entrypoint `python apoly/theory344_search.py`
+with the working launcher below; frozen configuration `theory344-current-config.json`.
+
+Four new supplied-literal services are registered:
+
+- `signed-native-attachment`: Theory344SignedNativeAttachmentInput-v1 ->
+  Theory344SignedNativeAttachment; congruence-2cells or
+  arbitrary-dimensional-hierarchy. The public literal is the frozen3^4 square
+  recipe or fixed5D witness. The lower indexed class accepts a wider bounded
+  family; the written theorem covers all finite ordinary dimensions/stages.
+  Preserve these different scopes. Actual486 square cells kill240 integral
+  graph cycles; the honest deck fold retains3/9 cokernels.
+- `noninvertible-module-diagram`: NoninvertibleModuleDiagramInput ->
+  NativeNoninvertibleModuleDiagram; noninvertible-square, parallel-choice,
+  finite-tower, pointed-lift. Require actual coefficient-compatible D'T=PD,
+  intrinsic x-actions and all arrow occurrences. The affine choice system
+  counts sections on the image, not ambient off-image extensions. Ordinary
+  finite diagrams do not supply infinite/solid/condensed realization.
+- `actual-metric-current-heat`: ActualMetricHeatTransportInput ->
+  NativeMetricCurrentAndSchurTransport; metric-domain, native-current,
+  shifted-wall, Mellin-tilt. Actual4D form domains, degree-aware current
+  conventions, mass-one heat operator and compact positive scale guards are
+  retained. The fixed-functional wall is epsilon=1-c^2; the covariant branch
+  keeps wall0. Rational leading Fox controls are not the full Abel heat data.
+- `filled-finite-Hodge-diagnostic`: ActualFiniteCongruenceHodgeInput ->
+  NativeFiniteHodgeAndFoldDiagnostic; filled-Hodge-spectrum, integral-fold,
+  cochain-descent. Explicit signed d0,d1 and unit cell inner products are
+  supplied; no metadata-to-Hilbert, Abel or tracial spectrum cast is allowed.
+
+Expected current inventory is346 rules,358 interfaces,45535 declarations and
+1286 coordinates; actual publication/probe/validation receipts determine it.
+Examples use `search-examples/t344-{family}-{mode}-{inputs,request,goal}.json`.
+The maintained recipe forms, validated against current backend/data, are:
+
+```text
+info
+query "Native square fillings, all-dimensional comparison and metric-displaced Schur walls" --limit 2
+grammar --output-sort Theory344SignedNativeAttachment --limit 2
+coordinates --id coord-t344-square-face-vector --limit 2
+chart --request search-examples/t324-chart.json
+native --request search-examples/t344-cross-cochain-descent-request.json --given search-examples/t344-cross-cochain-descent-inputs.json --execute --goal search-examples/t344-cross-cochain-descent-goal.json --reviewer "Theory344 main" --evidence "reviewed literal receiver; exact local proof with retained debt" --checker-budget 1
+```
+
+Use absolute paths with `glibc-local-run`, which starts at `/`; the frozen
+344 config selects current data. Supplied inputs are not atlas-record bindings.
+Native events and four-family sketch feedback are post-proof reconstruction.
+Thirteen native fixtures, four authority-rejection controls and four zero-budget
+stops remain distinct; a budget stop is not a mathematical guard rejection.
+
+The current engine corrects a concrete inherited boundary: old342's6D rotation
+has no actual4D Abel chart binding. `forcing-covariance` chart-isometry now
+returns no-certificate under a fresh pinned contract. Force-basis/cutoff modes
+retain fixed4D algebra, with legacy6D metadata explicitly historical. The
+correction remains active when only the new344 extensions are omitted.
+Historical342/343 configurations and evidence are unchanged, not relabelled
+as corrected. The new actual4D homothety is a separate native service.
+Current344 CLI emits a pinned declaration caution, and grammar lookup of
+P45498/P45507 attaches it to the exact historical record. The abstract isometry
+law remains conditional on a genuine native isometry; the concrete unbound
+six-coordinate input is the rejected part.
+
+Broad default search is still metadata retrieval. Fresh diverse exploration
+is opt-in: [deck](theory344-exploration-questions.json),
+[executed report](theory344-exploration-report.md),
+[root adjudication](theory344-exploration-adjudication.md). On pinned343 it ran
+16 metadata queries,18 V3 charts, eight typed partials and two feedback rounds.
+Both role pairs missed genuine seed materialization: grammar/coordinate IDs
+are not automatically atlas-node IDs. A `seeded` or `multi_input` label can
+describe lexical channel processing, not inhabited coinputs. Inspect exact
+namespace existence, declaration sources and missing-input sorts before using
+channels. Do not invent an alias or native binding to hide this failure.
+
+The real graph diagnostic found identical Laplacians despite108 changed seam
+signs, recovering a known separator. The new filled spectrum removes240 zero
+modes while leaving gap3 unchanged. Spectra guide only the supplied finite
+client; there was no stub-based spectral outer loop. All16 cards retain their
+conditional/rejected/analogy dispositions; no ranking gain or global recall
+is claimed. Future queries require a fresh visibility/config/budget freeze.
+Training/RL/weights remain off, companions grouped, automatic_promotions=0.
+
+Ingress1MB/5000-list/node/depth limits are unchanged. Chunked arbitrary cochains
+are lossless. The6456-address hierarchy evidence is output, not an admitted
+input list; re-entry requires a separate lossless output-chunk adapter.
+See [integration](theory344-main-integration.md),
+[validation](theory344-validation.json), [successor](theory344-successor-seed.md).
+
+Previous extension: **Theory343**. Historical entrypoint `python apoly/theory343_search.py`
 with the working launcher below; frozen configuration `theory343-current-config.json`.
 
 Four supplied native services are registered, never implicitly fed from
@@ -74,6 +160,10 @@ and [successor](theory343-successor-seed.md).
 
 Previous extension: **Theory342**. Historical entrypoint `python apoly/theory342_search.py`
 with the working launcher below; frozen configuration `theory342-current-config.json`.
+
+Historical native-chart claim below is withheld in current344: its six-coordinate
+rotation does not bind to the actual4D Abel chart. Historical evidence is kept
+as recorded; use the fresh344 form-domain/current service for admitted transport.
 
 Supplied native literals: `three-dimensional-cover-comparison`
 (NativeThreeDimensionalCoverInput → NativeThreeDimensionalCoverComparison;

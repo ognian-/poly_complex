@@ -5,10 +5,27 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apoly"))
 from september_pilot_checks import (check_02778, check_matrix_mechanisms,
                                     check_commutator_encoding_and_witness,
-                                    check_divisor_pair_controls)
+                                    check_divisor_pair_controls,
+                                    check_lefschetz_characteristic_controls,
+                                    check_colon_variable_controls)
 
 
 class SeptemberLocalChecks(unittest.TestCase):
+    def test_same_graded_profile_different_lefschetz_ranks(self):
+        result = check_lefschetz_characteristic_controls()
+        self.assertEqual(result["two_variable_graded_dimensions"], [1, 2, 1])
+        self.assertEqual(result["adjacent_ranks_by_characteristic"],
+                         {"2": [1, 1], "3": [1, 1]})
+        self.assertEqual(result["square_ranks_by_characteristic"], {"2": 0, "3": 1})
+        self.assertEqual(result["three_variable_middle_ranks"], {"2": 2, "3": 3})
+        self.assertEqual(result["automatic_promotions"], 0)
+
+    def test_variable_tests_do_not_replace_full_colon_generators(self):
+        result = check_colon_variable_controls()
+        self.assertEqual(result["lost_generator"], [0, 2])
+        self.assertFalse(result["hostile_is_edge_ideal"])
+        self.assertEqual(result["automatic_promotions"], 0)
+
     def test_divisor_identity_does_not_certify_inverse_sampler(self):
         result = check_divisor_pair_controls()
         self.assertEqual(result["positive"]["minimum_defect"], 1)

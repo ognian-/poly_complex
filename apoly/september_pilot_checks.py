@@ -253,6 +253,93 @@ def check_commutator_encoding_and_witness():
             "automatic_promotions": 0}
 
 
+def check_lefschetz_characteristic_controls():
+    """Tiny quotient rings only: a dimension profile does not encode map rank."""
+    def rank_mod_prime(matrix, prime):
+        rows = [[value % prime for value in row] for row in matrix]
+        pivot_row = 0
+        for column in range(len(rows[0])):
+            found = next((i for i in range(pivot_row, len(rows))
+                          if rows[i][column]), None)
+            if found is None:
+                continue
+            rows[pivot_row], rows[found] = rows[found], rows[pivot_row]
+            inverse = pow(rows[pivot_row][column], -1, prime)
+            rows[pivot_row] = [value * inverse % prime
+                               for value in rows[pivot_row]]
+            for i in range(len(rows)):
+                if i != pivot_row:
+                    scale = rows[i][column]
+                    rows[i] = [(x - scale * y) % prime
+                               for x, y in zip(rows[i], rows[pivot_row])]
+            pivot_row += 1
+            if pivot_row == len(rows):
+                break
+        return pivot_row
+
+    def basis(variables, degree):
+        return [exponents for exponents in product((0, 1), repeat=variables)
+                if sum(exponents) == degree]
+
+    def raising(variables, degree):
+        source, target = basis(variables, degree), basis(variables, degree + 1)
+        return [[sum(tuple(exponent + (i == variable)
+                           for i, exponent in enumerate(column)) == row
+                         for variable in range(variables))
+                 for column in source] for row in target]
+
+    profile = [len(basis(2, degree)) for degree in range(3)]
+    ranks = {str(prime): [rank_mod_prime(raising(2, degree), prime)
+                         for degree in range(2)] for prime in (2, 3)}
+    # In k[x,y]/(x^2,y^2), (x+y)^2 = 2xy; the basis is unchanged.
+    square_ranks = {str(prime): rank_mod_prime([[2]], prime)
+                    for prime in (2, 3)}
+    three_variable_ranks = {str(prime): rank_mod_prime(raising(3, 1), prime)
+                            for prime in (2, 3)}
+    assert profile == [1, 2, 1] and ranks == {"2": [1, 1], "3": [1, 1]}
+    assert square_ranks == {"2": 0, "3": 1}
+    assert three_variable_ranks == {"2": 2, "3": 3}
+    theta_sum, threshold = 3, 2  # a=(1,1,1), q=2 in the source criterion.
+    assert theta_sum > threshold
+    return {"schema": "SeptemberFiniteLefschetzControls-v1",
+            "two_variable_graded_dimensions": profile,
+            "adjacent_ranks_by_characteristic": ranks,
+            "square_ranks_by_characteristic": square_ranks,
+            "three_variable_middle_ranks": three_variable_ranks,
+            "q2_digit_defect": theta_sum - threshold,
+            "authority": "exact-finite-computational",
+            "scope": "displayed square-zero polynomial quotients in characteristics 2 and 3 only; no general source theorem",
+            "automatic_promotions": 0}
+
+
+def check_colon_variable_controls():
+    """Generator-resolved colons; the hostile case is NOT an edge ideal."""
+    def divides(a, b):
+        return all(x <= y for x, y in zip(a, b))
+
+    def colon(generators, monomial):
+        candidates = sorted(set(tuple(max(0, x - y) for x, y in zip(g, monomial))
+                                for g in generators))
+        return [g for g in candidates if not any(h != g and divides(h, g)
+                                                for h in candidates)]
+
+    edge_colon = colon([(1, 1, 0), (0, 1, 1)], (0, 1, 0))
+    general_colon = colon([(2, 0), (0, 2)], (1, 0))
+    variable_only = [(1, 0)]
+    assert edge_colon == [(0, 0, 1), (1, 0, 0)]
+    assert general_colon == [(0, 2), (1, 0)]
+    assert not any(divides(g, (0, 2)) for g in variable_only)
+    return {"schema": "SeptemberFiniteColonControls-v1",
+            "path_edge_colon_minimal_generators": edge_colon,
+            "general_monomial_colon_minimal_generators": general_colon,
+            "variable_only_projection": variable_only,
+            "lost_generator": [0, 2],
+            "hostile_is_edge_ideal": False,
+            "authority": "exact-finite-computational",
+            "scope": "two displayed monomial ideals only; hostile control does not refute the edge-ideal source theorem",
+            "automatic_promotions": 0}
+
+
 if __name__ == "__main__":
     import json
     print(json.dumps(check_02778(), sort_keys=True, indent=2))

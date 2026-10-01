@@ -1,7 +1,7 @@
 """Bounded source-instance checks, not whole-paper or atlas theorem promotion."""
 from fractions import Fraction
 from itertools import combinations, combinations_with_replacement, product
-from math import gcd, isqrt
+from math import comb, gcd, isqrt, prod
 
 
 P1 = ["00000", "10000", "01000", "10100", "01100", "10010", "01010",
@@ -309,6 +309,271 @@ def check_lefschetz_characteristic_controls():
             "q2_digit_defect": theta_sum - threshold,
             "authority": "exact-finite-computational",
             "scope": "displayed square-zero polynomial quotients in characteristics 2 and 3 only; no general source theorem",
+            "automatic_promotions": 0}
+
+
+def check_ehrhart_profile_controls():
+    """Exact 10513 counts, not independent proof of its triangulation theorem."""
+    def compositions(total, parts):
+        if parts == 1:
+            yield (total,)
+            return
+        for first in range(total + 1):
+            for rest in compositions(total - first, parts - 1):
+                yield (first, *rest)
+
+    def cayley_diagonal_count(d, alpha, beta, dilation, offset):
+        # Sum over b0 explicitly, but convolve identical remaining fibres.
+        total = 0
+        for b0 in range(dilation + 1):
+            degree = dilation - b0
+            constant = alpha * b0 + offset
+            coefficients = [1] + [0] * degree
+            for _ in range(d):
+                coefficients = [sum(coefficients[j] * (constant + beta * (i - j))
+                                    for j in range(i + 1))
+                                for i in range(degree + 1)]
+            total += coefficients[degree]
+        return total
+
+    def h_coefficients(values, dimension, indices):
+        return [sum((-1) ** (r - k) * comb(dimension + 1, r - k) * values[k]
+                    for k in range(r + 1)) for r in indices]
+
+    # Independent tiny uncompressed reconstruction of the convolution route.
+    for d in (1, 2, 3):
+        for k in range(4):
+            direct = sum(prod(2 * b[0] + 5 * b[i] + 1
+                              for i in range(1, d + 1))
+                         for b in compositions(k, d + 1))
+            assert direct == cayley_diagonal_count(d, 2, 5, k, 1)
+
+    values = [cayley_diagonal_count(20, 50, 800, k, 1) for k in range(21)]
+    h = h_coefficients(values, 40, (18, 19, 20))
+    printed = [949 ** 20 - 2879 * 899 ** 19 + 1288210 * 849 ** 18,
+               899 ** 20 - 1829 * 849 ** 19, 849 ** 20]
+    assert h == printed
+    assert 100 * (h[0] - h[1]) > h[2] > 0
+    assert 100 * (h[2] - h[1]) > h[2]
+    smooth_values = [cayley_diagonal_count(20, 5000, 80000, k, k + 1)
+                     for k in range(21)]
+    smooth_h = h_coefficients(smooth_values, 40, (18, 19, 20))
+    assert 100 * (smooth_h[0] - smooth_h[1]) > smooth_h[2] > 0
+    assert 100 * (smooth_h[2] - smooth_h[1]) > 3 * smooth_h[2]
+
+    smooth_series = [sum(prod((1000 * (b[0] + b[i]) + k + 1)
+                             * (1000 * b[i] + k + 1) for i in range(1, 4))
+                        for b in compositions(k, 4)) for k in (1, 2, 3)]
+    assert smooth_series == [8096288256, 82112599942290, 1074277139082321920]
+    series_defect = smooth_series[0] * smooth_series[2] - smooth_series[1] ** 2
+    assert series_defect == 1955178315558917866776927420
+
+    gorenstein_values = [1] + [sum(prod((b[0] + b[i] + 1) ** 12
+                                      * (2 * b[i] + 1) ** 12 for i in range(1, 4))
+                                 for b in compositions(k, 4)) for k in (1, 2, 3)]
+    assert gorenstein_values[1:] == [75249823744, 28580771904240372372,
+                                    11304054820081833547500261376]
+    gh = h_coefficients(gorenstein_values, 75, (1, 2, 3))
+    gorenstein_defect = gh[0] * gh[2] - gh[1] ** 2
+    assert gorenstein_defect == 33767772755382700161244430421001196588
+    interior_defect = (gorenstein_values[1] * gorenstein_values[3]
+                       - gorenstein_values[2] ** 2)
+    assert interior_defect == 33767610161455765017372268884710005360
+
+    smooth_interior = []
+    for k in (5, 6, 7):
+        terms = []
+        for shifted in compositions(k - 4, 4):
+            b = tuple(x + 1 for x in shifted)
+            w = prod((1000 * (b[0] + b[i]) + k - 1)
+                     * (2000 * b[i] + k - 1) for i in range(1, 4))
+            terms.append(w ** 30)
+        assert len(terms) == {5: 4, 6: 10, 7: 20}[k]
+        smooth_interior.append(sum(terms))
+    assert (107 * smooth_interior[1] ** 2
+            < 100 * smooth_interior[0] * smooth_interior[2]
+            < 108 * smooth_interior[1] ** 2)
+    return {"schema": "SeptemberFiniteEhrhartControls-v1",
+            "dimension40_h_indices": [18, 19, 20], "dimension40_h_values": h,
+            "dimension40_smooth_h_values": smooth_h,
+            "smooth_dimension9_counts": smooth_series,
+            "smooth_dimension9_log_concavity_defect": series_defect,
+            "gorenstein_dimension75_counts": gorenstein_values[1:],
+            "gorenstein_h_values": gh, "gorenstein_h_defect": gorenstein_defect,
+            "gorenstein_interior_series_defect": interior_defect,
+            "smooth_dimension183_interior_interval_verified": True,
+            "tiny_direct_composition_cross_checks": 12,
+            "authority": "exact-finite-computational",
+            "scope": "displayed integer-count/coefficient instances; geometric IDP, smoothness and Gorenstein proofs remain source-scoped",
+            "automatic_promotions": 0}
+
+
+def check_eml_variant_controls():
+    """Exact rational multiplexer and formal-exponential quotient controls."""
+    def beta(m):
+        return 2 * m if m >= 0 else -2 * m - 1
+
+    def ibeta(p):
+        return p // 2 if p % 2 == 0 else -(p + 1) // 2
+
+    def unpack(x):
+        integer = x.numerator // x.denominator
+        odd, level = beta(integer) + 1, 0
+        while odd % 2 == 0:
+            odd //= 2
+            level += 1
+        return Fraction(ibeta((odd - 1) // 2)) + x - integer, level
+
+    def rho(value, level):
+        integer = value.numerator // value.denominator
+        return Fraction(ibeta(2 ** level * (2 * beta(integer) + 1) - 1)) + value - integer
+
+    def shift(x):
+        value, level = unpack(x)
+        return rho(value, level + 1)
+
+    def diamond(x, y):
+        if y == x:
+            return shift(x)
+        if y == shift(x):
+            return rho(x, 0)
+        u, lx = unpack(x)
+        v, ly = unpack(y)
+        if ly == 0:
+            if lx == 1:
+                return u + v
+            if lx == 2:
+                return u - v
+            if lx == 3:
+                return u * v
+            if lx == 4 and v != 0:
+                return u / v
+        return x
+
+    samples = sorted({Fraction(m, denominator) for m in range(-8, 9)
+                      for denominator in (1, 2, 3)})
+    operations_checked = 0
+    for x in samples:
+        value, level = unpack(x)
+        assert rho(value, level) == x
+        encoded_x = diamond(x, diamond(x, x))
+        assert encoded_x == rho(x, 0)
+        for y in samples:
+            encoded_y = diamond(y, diamond(y, y))
+            left = encoded_x
+            expected = (x + y, x - y, x * y, x / y if y else None)
+            for result in expected:
+                left = diamond(left, left)
+                if result is not None:
+                    assert diamond(left, encoded_y) == result
+                    operations_checked += 1
+
+    t_values = (Fraction(2), Fraction(3, 2), Fraction(-1), Fraction(1, 3))
+    for t in t_values:
+        assert (t ** 3 - t) / (t ** 2 - t) - 1 == t
+    assert 1 ** 2 - 1 == 0
+    return {"schema": "SeptemberFiniteEMLVariantControls-v1",
+            "rational_sample_count": len(samples),
+            "multiplexer_arithmetic_checks": operations_checked,
+            "formal_exponential_quotient_checks": len(t_values),
+            "formal_t1_denominator_zero": True,
+            "authority": "exact-finite-computational",
+            "scope": "bounded rational diamond instances and formal t=exp(z) algebra only; no analytic completeness or training guarantee",
+            "automatic_promotions": 0}
+
+
+def check_annular_resolution_controls():
+    """Reconstruct source 11084's cut-open resolutions as exact cycle graphs."""
+    # Figure's bottom-to-top rows: (crossing number, braid letter).
+    crossing_rows = [((1, -2), (7, 4)), ((2, 1), (8, -5)),
+                     ((3, 1), (9, -5)), ((4, 1), (10, -5)),
+                     ((5, -2), (11, 4)), ((6, 1), (12, 5))]
+    state = tuple(map(int, "000000011100"))
+
+    def resolution(bits):
+        graph = {(level, strand): [] for level in range(7) for strand in range(6)}
+
+        def edge(x, y, winding=0):
+            graph[x].append((y, winding))
+            graph[y].append((x, -winding))
+
+        affected = {}
+        for level, crossings in enumerate(crossing_rows):
+            active = set()
+            for number, letter in crossings:
+                i = abs(letter) - 1
+                active.update((i, i + 1))
+                corners = ((level, i), (level, i + 1),
+                           (level + 1, i), (level + 1, i + 1))
+                affected[number] = corners
+                turnback = (bits[number - 1] == 0) == (letter < 0)
+                if turnback:
+                    edge(corners[0], corners[1])
+                    edge(corners[2], corners[3])
+                else:
+                    edge(corners[0], corners[2])
+                    edge(corners[1], corners[3])
+            for i in range(6):
+                if i not in active:
+                    edge((level, i), (level + 1, i))
+        edge((0, 2), (0, 3))
+        edge((6, 2), (6, 3))
+        for i in (0, 1, 4, 5):
+            edge((6, i), (0, i), 1)
+        assert all(len(neighbors) == 2 for neighbors in graph.values())
+        remaining, components, winding_numbers = set(graph), [], []
+        while remaining:
+            start = min(remaining)
+            previous, current, winding, vertices = None, start, 0, set()
+            while True:
+                vertices.add(current)
+                neighbor, increment = next((v, w) for v, w in graph[current]
+                                           if v != previous)
+                winding += increment
+                previous, current = current, neighbor
+                if current == start:
+                    break
+            remaining -= vertices
+            components.append(vertices)
+            winding_numbers.append(abs(winding))
+        assert all(w in (0, 1) for w in winding_numbers)
+        return components, winding_numbers, affected
+
+    components, winding, corners = resolution(state)
+    assert sorted(winding) == [0, 1, 1, 1, 1]
+    outgoing = [i + 1 for i, bit in enumerate(state) if bit == 0]
+    incoming = [i + 1 for i, bit in enumerate(state) if bit == 1]
+    essential_counts = {}
+    for number in outgoing + incoming:
+        changed = list(state)
+        changed[number - 1] = 1 - changed[number - 1]
+        next_components, next_winding, _ = resolution(changed)
+        essential_counts[str(number)] = sum(next_winding)
+        if number in (1, 2, 3, 4, 5):
+            involved = [i for i, c in enumerate(components)
+                        if c.intersection(corners[number])]
+            assert len(involved) == 2
+            assert sorted(winding[i] for i in involved) == [0, 1]
+            assert len(next_components) == 4 and sum(next_winding) == 4
+        else:
+            assert sum(next_winding) == 2
+
+    # Top-annular coefficient in the displayed mirror-half calculation.
+    coefficient = {}
+    for exponent, value in [(2, -1), (-2, -1), (6, 1), (2, -1),
+                            (-2, 2), (-6, -1), (-6, 1), (-2, -1),
+                            (2, 2), (6, -1)]:
+        coefficient[exponent] = coefficient.get(exponent, 0) + value
+    assert all(value == 0 for value in coefficient.values())
+    return {"schema": "SeptemberFiniteAnnularControls-v1",
+            "enhanced_state": "000000011100",
+            "resolution_winding_numbers": sorted(winding),
+            "outgoing_crossings": outgoing, "incoming_crossings": incoming,
+            "single_toggle_essential_counts": essential_counts,
+            "outgoing_contractible_essential_merges": [1, 2, 3, 4, 5],
+            "displayed_top_coefficient_zero": True,
+            "authority": "exact-finite-computational",
+            "scope": "figure-code cut-open cycle graph and displayed Laurent cancellation; not full AKh, diagram-isotopy, hyperbolicity or a general wrapping theorem",
             "automatic_promotions": 0}
 
 

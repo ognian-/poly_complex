@@ -7,10 +7,37 @@ from september_pilot_checks import (check_02778, check_matrix_mechanisms,
                                     check_commutator_encoding_and_witness,
                                     check_divisor_pair_controls,
                                     check_lefschetz_characteristic_controls,
-                                    check_colon_variable_controls)
+                                    check_colon_variable_controls,
+                                    check_ehrhart_profile_controls,
+                                    check_eml_variant_controls,
+                                    check_annular_resolution_controls)
 
 
 class SeptemberLocalChecks(unittest.TestCase):
+    def test_annular_local_state_not_detected_by_top_bracket_coefficient(self):
+        result = check_annular_resolution_controls()
+        self.assertEqual(result["resolution_winding_numbers"], [0, 1, 1, 1, 1])
+        self.assertEqual(result["incoming_crossings"], [8, 9, 10])
+        self.assertTrue(result["displayed_top_coefficient_zero"])
+        self.assertEqual(result["automatic_promotions"], 0)
+
+    def test_eml_variant_native_encoding_and_singular_denominator(self):
+        result = check_eml_variant_controls()
+        self.assertGreater(result["multiplexer_arithmetic_checks"], 1000)
+        self.assertEqual(result["formal_exponential_quotient_checks"], 4)
+        self.assertTrue(result["formal_t1_denominator_zero"])
+        self.assertEqual(result["automatic_promotions"], 0)
+
+    def test_exact_ehrhart_trough_and_log_concavity_separators(self):
+        result = check_ehrhart_profile_controls()
+        h = result["dimension40_h_values"]
+        self.assertGreater(h[0], h[1])
+        self.assertLess(h[1], h[2])
+        self.assertGreater(result["gorenstein_h_defect"], 0)
+        self.assertTrue(result["smooth_dimension183_interior_interval_verified"])
+        self.assertEqual(result["tiny_direct_composition_cross_checks"], 12)
+        self.assertEqual(result["automatic_promotions"], 0)
+
     def test_same_graded_profile_different_lefschetz_ranks(self):
         result = check_lefschetz_characteristic_controls()
         self.assertEqual(result["two_variable_graded_dimensions"], [1, 2, 1])

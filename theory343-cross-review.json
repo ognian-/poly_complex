@@ -1,0 +1,176 @@
+{
+  "schema": "Theory343CrossIndependentReview-v1",
+  "baseline_commit": "384ff2f444a2b35aecf5aff5aaba4991aaaea181",
+  "foundation_HEAD": "f15b1c50c96c401e3232a5c4019dfb87cc44d49b",
+  "role": "fresh-independent-skeptical-followup",
+  "authority": "advisory-written-proof-review-and-independent-finite-exact-controls",
+  "automatic_promotions": 0,
+  "prior_review_overwritten": false,
+  "final_verdict": "repaired finite adapters valid under stated guards; no unresolved substantive defect",
+  "revision_history": [
+    {
+      "initial_cross_py_sha256": "9331ccb6a186f21bf4218cd3c269875822370d6f4f7ae1261d499a7f945b5bd9",
+      "initial_cross_tests_sha256": "993407aa5aec6f4dc94facbea8646aa7f5db3f3847671bd297a51abe8e12b4e9",
+      "defects": [
+        {
+          "id": "fixed-field-bool-int-alias",
+          "observation": {
+            "packet_mode": "positive-moment",
+            "input_automatic_promotions": false,
+            "accepted": true,
+            "input_type": "bool",
+            "output_automatic_promotions": 0
+          },
+          "severity": "strict-type-authority-guard-defect-not-promotion-bypass",
+          "repair": "exact type/value validation for every fixed field",
+          "final_false_alias_rejected": true,
+          "authored_float_alias_rejected": true
+        },
+        {
+          "id": "signed-deck-square-check-incomplete",
+          "observation": "initial 26244 loop checked translated edge boundary, not old embedding sign times actual deck permutation",
+          "severity": "computation-label-scope-defect;written-equivariance-proof-valid",
+          "repair": "translate old sorted basis and compare its permutation sign times old orientation against translated orientation",
+          "independent_signed_squares": 26244
+        }
+      ]
+    }
+  ],
+  "pins": [
+    {
+      "path": "apoly/theory343_cross.py",
+      "sha256": "fdc69fcf2a10bdb4a005bf56fb67b25f9dedc0c9527e8f21bacbefa3ea887a27"
+    },
+    {
+      "path": "theory343-cross.md",
+      "sha256": "3ae06bc36629dd845f0f5b636b3aff8eaf53305a12dd9729034e6e4f1347c488"
+    },
+    {
+      "path": "tests/test_theory343_cross.py",
+      "sha256": "f92481b4f57ff1aa50de161925e99e4364fcbab59d1535780bb3bc629af63f22"
+    },
+    {
+      "path": "apoly/theory237_mathematics.py",
+      "sha256": "99446aba3da0861638976d5c958de95ea38ff7545f24e6ef2eee6cfb4a90eb19"
+    },
+    {
+      "path": "apoly/theory343_overlap.py",
+      "sha256": "128f74d235baa9cfaa5c54c9a80a63fa21e15936e5fc8b32ad4eec4829d65b91"
+    }
+  ],
+  "source_read_scope": {
+    "historical_graph_recipe": "apoly/theory237_mathematics.py:170-196",
+    "historical_campaign_executed": false,
+    "all_fourteen_source_cards_reaudited": false,
+    "source_prompted_new_adapter_not_automatic_promotion": true
+  },
+  "execution": {
+    "launcher": "/home/ogi-agent/.local/bin/glibc-local-run",
+    "python": "/home/ogi-agent/.local/sage-10.9/bin/python",
+    "PYTHONPATH": "/home/ogi-agent/github/poly_complex/apoly",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "independent_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly /home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/sage-10.9/bin/python -B - <<'PY'\nfrom itertools import product\nfrom fractions import Fraction as F\nimport json, sys, time\nfrom sage.all import QQ, GF, matrix, identity_matrix\nimport theory343_cross as native\nstart=time.perf_counter()\nvertices=list(product(range(3),repeat=4))\nindex={v:i for i,v in enumerate(vertices)}\nvid=lambda v:sum(v[a]*3**a for a in range(4))\ndef add(v,h):return tuple((v[a]+h[a])%3 for a in range(4))\nedges=[(v,i) for v in vertices for i in range(4)]\nunits=[tuple(int(a==i) for a in range(4)) for i in range(4)]\n# Independent 1-skeleton: all nonempty Boolean4 increments at every cube.\ncells=set()\nfor v in vertices:\n    for mask in range(1,16):\n        w=tuple((v[a]+((mask>>a)&1))%3 for a in range(4))\n        cells.add(tuple(sorted((vid(v),vid(w)))))\ncells=tuple(sorted(cells));cell_index={c:i for i,c in enumerate(cells)}\nassert len(cells)==1215\nr=native.graph_embedding()\nassert len(r['vertex_map'])==81 and len(r['embedded_edge_indices'])==324\nrows=r['embedded_edge_indices']\ngraph_data={}\nembed_data={}\nfor column,((v,i),row) in enumerate(zip(edges,rows)):\n    w=add(v,units[i]);a,b=vid(v),vid(w);cell=tuple(sorted((a,b)));sign=1 if a<b else -1\n    assert row==dict(source=list(v),direction=i,target=list(w),native_edge_index=cell_index[cell],orientation=sign)\n    graph_data[index[v],column]=-1;graph_data[index[w],column]=1\n    embed_data[cell_index[cell],column]=sign\nassert r['vertex_map']==[dict(source=list(v),native_index=vid(v)) for v in vertices]\nBgraph=matrix(QQ,81,324,graph_data)\nBnative=matrix(QQ,81,1215,{(c[0],j):-1 for j,c in enumerate(cells)} | {(c[1],j):1 for j,c in enumerate(cells)})\nE=matrix(QQ,1215,324,embed_data)\nPv=matrix(QQ,81,81,{(vid(v),index[v]):1 for v in vertices})\nassert Bnative*E==Pv*Bgraph\nassert Bgraph.rank()==80 and E.rank()==324 and Pv.rank()==81\nsigned_squares=0\nfor h in vertices:\n    for v,i in edges:\n        w=add(v,units[i]);a,b=vid(v),vid(w);sigma=tuple(sorted((a,b)));embedding_sign=1 if a<b else -1\n        # Apply deck action to sorted sigma, preserving its entered order.\n        endpoint_points=[vertices[0]]*2\n        for position,s in enumerate(sigma):\n            endpoint_points[position]=tuple((s//3**a)%3 for a in range(4))\n        entered=tuple(vid(add(p,h)) for p in endpoint_points)\n        deck_sign=1 if entered[0]<entered[1] else -1\n        translated_v,translated_w=add(v,h),add(w,h)\n        translated_sign=1 if vid(translated_v)<vid(translated_w) else -1\n        assert tuple(sorted(entered))==tuple(sorted((vid(translated_v),vid(translated_w))))\n        assert embedding_sign*deck_sign==translated_sign\n        signed_squares+=1\nseams=sum(row['orientation']==-1 for row in rows)\nassert signed_squares==26244 and seams==108\nK=matrix(QQ,3,3,{(1,0):1,(2,1):1,(0,2):1})\nN=identity_matrix(QQ,3)+K+K*K;P=N/3\nassert P*P==P and P.rank()==1 and (identity_matrix(QQ,3)-P).rank()==2\nNm=N.change_ring(GF(3));Km=K.change_ring(GF(3));Im=identity_matrix(GF(3),3)\nassert Nm*Nm==0 and Nm!=0 and Nm==(Km-Im)**2 and (Km-Im)**3==0\nA=[(F(1,6),F(0)),(F(1,3),F(1)),(F(1,2),F(4))]\nB=[(F(1,6),F(0)),(F(5,6),F(2))]\nmoments=[]\nfor atoms in (A,B):\n    assert all(w>0 and x>=0 for w,x in atoms) and sum(w for w,x in atoms)==1\n    moments.append(dict(total_mass=str(sum(w for w,x in atoms)),zero_mass=str(sum(w for w,x in atoms if x==0)),positive_mass=str(sum(w for w,x in atoms if x>0)),first_moment=str(sum(w*x for w,x in atoms)),positive_zeta_at_one=str(sum(w/x for w,x in atoms if x>0))))\nactual=native.positive_moment()\nassert moments==[actual['A'],actual['B']]\nassert moments[0]['first_moment']!=moments[1]['first_moment']\nguards=[]\nfor field,value in [('automatic_promotions',1),('automatic_promotions',False),('coefficient','F3=Q'),('extra','global'),('mode','unknown')]:\n    p=native.fixture('positive-moment');p[field]=value\n    try:native.receive_packet(p)\n    except ValueError:guards.append(dict(field=field,value=value,rejected=True))\n    else:guards.append(dict(field=field,value=value,rejected=False))\nprint(json.dumps(dict(schema='Theory343CrossIndependentControls-v1',status='passed',python=sys.version,executable=sys.executable,graph=dict(vertices=81,edges=324,independent_native_edges=len(cells),boundary_rank=int(Bgraph.rank()),H1_dimension=324-int(Bgraph.rank()),vertex_permutation_rank=int(Pv.rank()),edge_embedding_rank=int(E.rank()),signed_chain_matrix_square=True,signed_deck_squares=signed_squares,seam_signs=seams),averaging=dict(Q_projector_rank=int(P.rank()),Q_complement_rank=2,F3_norm_rank=int(Nm.rank()),F3_norm_square_zero=True,F3_norm_equals_kappa_minus_one_squared=True),atoms=moments,guard_trials=guards,automatic_promotions=0,wall_seconds=round(time.perf_counter()-start,3)),sort_keys=True))\n\nPY",
+    "authored_test_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly /home/ogi-agent/.local/bin/glibc-local-run /home/ogi-agent/.local/sage-10.9/bin/python -B -m unittest discover -s /home/ogi-agent/github/poly_complex/tests -p test_theory343_cross.py -v",
+    "authored_tests": {
+      "count": 6,
+      "status": "passed",
+      "seconds": 0.158
+    },
+    "created_files": [
+      "theory343-cross-review.md",
+      "theory343-cross-review.json"
+    ]
+  },
+  "independent_receipt": {
+    "atoms": [
+      {
+        "first_moment": "7/3",
+        "positive_mass": "5/6",
+        "positive_zeta_at_one": "11/24",
+        "total_mass": "1",
+        "zero_mass": "1/6"
+      },
+      {
+        "first_moment": "5/3",
+        "positive_mass": "5/6",
+        "positive_zeta_at_one": "5/12",
+        "total_mass": "1",
+        "zero_mass": "1/6"
+      }
+    ],
+    "automatic_promotions": 0,
+    "averaging": {
+      "F3_norm_equals_kappa_minus_one_squared": true,
+      "F3_norm_rank": 1,
+      "F3_norm_square_zero": true,
+      "Q_complement_rank": 2,
+      "Q_projector_rank": 1
+    },
+    "executable": "/home/ogi-agent/.local/sage-10.9/bin/python",
+    "graph": {
+      "H1_dimension": 244,
+      "boundary_rank": 80,
+      "edge_embedding_rank": 324,
+      "edges": 324,
+      "independent_native_edges": 1215,
+      "seam_signs": 108,
+      "signed_chain_matrix_square": true,
+      "signed_deck_squares": 26244,
+      "vertex_permutation_rank": 81,
+      "vertices": 81
+    },
+    "guard_trials": [
+      {
+        "field": "automatic_promotions",
+        "rejected": true,
+        "value": 1
+      },
+      {
+        "field": "automatic_promotions",
+        "rejected": true,
+        "value": false
+      },
+      {
+        "field": "coefficient",
+        "rejected": true,
+        "value": "F3=Q"
+      },
+      {
+        "field": "extra",
+        "rejected": true,
+        "value": "global"
+      },
+      {
+        "field": "mode",
+        "rejected": true,
+        "value": "unknown"
+      }
+    ],
+    "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:50:00) [GCC 14.3.0]",
+    "schema": "Theory343CrossIndependentControls-v1",
+    "status": "passed",
+    "wall_seconds": 0.432
+  },
+  "limited_conclusions": [
+    "Exact addressed historical translation graph embeds injectively and deck-equivariantly through degree1 in the actual signed native torus.",
+    "Graph boundary rank and H1 are graph statements, not full torus homology or building equivalence.",
+    "Rational C3 averaging and characteristic-three norm have distinct idempotent versus square-zero laws.",
+    "Finite positive atom measures with equal zero/positive masses can have different first and inverse moments.",
+    "Fixed finite input recipes and typed guards do not bind sources to unsupplied mathematical ports."
+  ],
+  "unchanged_clients": [
+    "standing benchmark hard gates",
+    "actual Abel/PSL2Z spectra",
+    "tracial projection producer",
+    "global building and lattice realization",
+    "automatic promotion boundary"
+  ],
+  "reopening_conditions": [
+    "changed historical graph recipe",
+    "changed native cell/vertex order",
+    "changed signed deck action",
+    "changed coefficient ring",
+    "changed finite atom recipe",
+    "changed exact receiver type/authority guard"
+  ]
+}

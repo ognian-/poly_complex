@@ -1,6 +1,39 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory344 native fillings, finite choices and moving walls
+## Current frontier — Theory345 integral three-cell arithmetic and retained choices
+
+The constructive Work2 receiver now attaches324 real addressed3-cells,
+giving primitive integral H2=Z6, actual cycle fillers and signed seam cups.
+No4cells are inferred: H3=Z84 and the honest fold retains an80-dimensional
+kernel and nonzero top-transfer correction. Intersection is explicitly
+ambient. Object-per-dimension now carries actual coefficient/category
+normalization,noncentral right projectors,off-diagonal laws and simultaneous
+choice obstructions,not only relative-rank labels.
+
+Full signed higher-map output can reenter through a separately bounded
+8127-column capture retaining every face,residual,minimum and gauge. The
+same4D nonconstant conformal form has common form domain,first-jet remainder
+and a necessary gradient current correction; its analytic port is a written
+conditional theorem receipt,not numerical operator execution. Explicit
+quaternionic loops gain a uniform mixed-Hessian margin.
+
+Corrected wave43 supplies actual conic/coefficient and determinantal clients,
+actual relative rational Chow projectors/finite-flat graph correspondences,
+product Kähler representatives and marked-fan reconstruction. Source-global
+category,PDE,Tate and toric no-map claims remain source-scoped. All15 gates
+are open; named cycles are not an arbitrary Hodge-cycle compiler.
+
+Namespace-safe visibility distinguishes declarations from actual node seeds.
+The prospective deck and two-hop charts yielded useful debts,but no native
+producer or first-origin theorem. Current345 adds six explicit supplied
+services; metadata remains the broad default. Next: actual4-cell/dual and
+cycle-class clients,larger coefficient choice diagrams,new capture families,
+nonconstant heat parametrix,actual free seeds and nonconstant smooth-DVR
+correspondences. See [integration](theory345-main-integration.md),
+[adjudication](theory345-exploration-adjudication.md),
+[successor](theory345-successor-seed.md).
+
+## Theory344 historical frontier — native fillings, finite choices and moving walls
 
 The original constructive Work2 role now has actual486 signed square cells
 and240 primitive native integral fillers. Graph, square skeleton, full torus,

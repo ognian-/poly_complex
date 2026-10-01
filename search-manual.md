@@ -1,6 +1,89 @@
 # Search operator manual
 
-Current extension: **Theory344**. Entrypoint `python apoly/theory344_search.py`
+Current extension: **Theory345**. Entrypoint `python apoly/theory345_search.py`
+with the working launcher below; frozen configuration `theory345-current-config.json`.
+
+Six new supplied-literal services are registered:
+
+- `integral-three-skeleton`: Theory345IntegralThreeSkeletonInput-v1 ->
+  Theory345IntegralThreeSkeleton. Use the module's exact addressed-3cells
+  fixture, with the exact schema and ordered address/sign recipe.
+  Actual324 coordinate cubes give primitive H2=Z6 and signed cup laws.
+  No4cells: H3=Z84. The honest quotient retains9/27 cokernels and nonzero
+  top-transfer correction chains; intersection uses an ambient4-class.
+- `coefficient-normalization`: CoefficientAwareNormalizationInput ->
+  NativeCoefficientAwareNormalization. Modes reedy-dual-number,
+  cyclic-integer,cyclic-characteristic-two,free-segments,source-q2-guard.
+  Actual composition and declared coefficients are required. Right
+  projectors are noncentral; retain choice fibres, off-diagonal laws,
+  parity,lower support,wraparound and N1 multiplicity.
+- `lossless-hierarchy-reentry`: Theory345HierarchyReentryInput-v1 ->
+  NativeLosslessSignedHierarchyReentry. The lossless-hierarchy fixture
+  supplies the small pinned repository-local capture envelope. Its12
+  chunks reconstruct8127 full columns/8,092,950 bytes and all signed
+  equations/gauges. No digest surrogate, arbitrary path or global mesh
+  exhaustion;1MB/5000 ordinary inline ingress is unchanged.
+- `nonconstant-metric-jet`: Theory345MetricJetInput-v1 ->
+  NativeGuardedMetricAndMixedHessian. Modes conformal-form and
+  quaternionic-mixed-Hessian. Analytic fields are conditional written
+  theorem parameter receipts, NOT evaluation of a supplied phi/current
+  or numerical variable operator. Preserve form-versus-operator domains,
+  distributional Riesz meaning and the dphi wedge correction. The fixed
+  quaternionic loops have a written global negative determinant bound;
+  floating samples are diagnostic and actual free seed maps remain missing.
+- `named-geometric-construction`: NamedGeometricConstructionInput ->
+  NativeNamedGeometricConstruction. Modes cox-conic,rank-minors,
+  chow-specialization,degree-two-transfer,kahler-cone. Constructors name
+  actual conic/maps/minor schemes/relative P1xP1 cycles/product FS forms.
+  Characteristic2 unramifiedness for the conic and inseparability for the
+  degree2 finite-flat transfer are different guards. No general Chow lift,
+  automatic Porteous class or nonlinear global PDE is provided.
+- `marked-fan-duality`: Theory345ToricDualityInput-v1 ->
+  NativeMarkedFanAndDualitySeparator. Complete marked Hirzebruch fans
+  retain formal equivariant tangent weights; ordinary Betti is lossy.
+  The categorical control is finite formal duality, not a sheaf category.
+
+Expected current inventory:352 rules,364 interfaces,45556 declarations and
+1302 coordinates; publication/probe/validation receipts are authoritative.
+Actual recipes validated at the current versioned data include:
+
+```text
+info
+query "Integral three-cell arithmetic, retained normalization fibres and lossless metric-aware constructions" --limit 2
+grammar --output-sort Theory345IntegralThreeSkeleton --limit 2
+coordinates --id coord-t345-three-cell-face-vector --limit 2
+chart --request search-examples/t324-chart.json
+native --request search-examples/t345-geometric-degree-two-transfer-request.json --given search-examples/t345-geometric-degree-two-transfer-inputs.json --execute --goal search-examples/t345-geometric-degree-two-transfer-goal.json --reviewer "Theory345 main" --evidence "reviewed literal receiver; exact local proof with retained debt" --checker-budget 1
+```
+
+Use absolute paths with `glibc-local-run`. Examples use
+`search-examples/t345-{family}-{mode}-{inputs,request,goal}.json`.
+Sixteen fixture executions, six authority rejections and six zero-budget
+stops are post-proof checks, not sixteen independent discoveries or twelve
+mathematical guard rejections. All six typed sketches retain the exact
+missing producer; coefficients are hard guards. Training/RL/weights remain
+off and companions are grouped by six origins.
+
+Broad default search remains metadata retrieval; advanced charts/sketches/
+spectral/feedback are opt-in services, not one automatic theorem engine.
+New exact visibility API: `theory345_visibility.resolve(index, exact_id)`
+on the actual global source index returns the declaration/source pointer
+and a `chart_node_seed` ONLY when that exact ID is an actual node.
+`node_channels` consumes its `atlas_node_exists` ledger. Grammar/coordinate
+declarations expose typed interfaces but never become operands or aliases.
+The prospective frozen344 deck returned28 contacts,only7 node IDs. Source-
+derived two-hop charts returned three metadata pairs and one incomplete
+horn; no native payloads/checker calls or first-origin theorem. The full
+[adjudication](theory345-exploration-adjudication.md) retains exact debts.
+Empty expected-target arrays do not establish held-out recovery.
+
+The inherited344 rejection of the unbound3426D rotation and declaration
+cautions remain active, even with345 extensions omitted. Historical342/343
+evidence/configurations remain unchanged. Runtime pins include the complete
+capture, not merely its manifest. See [integration](theory345-main-integration.md),
+[validation](theory345-validation.json),[successor](theory345-successor-seed.md).
+
+Previous extension: **Theory344**. Historical entrypoint `python apoly/theory344_search.py`
 with the working launcher below; frozen configuration `theory344-current-config.json`.
 
 Four new supplied-literal services are registered:

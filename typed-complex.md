@@ -12332,3 +12332,29 @@ ansatz separator exemplify the same organizing principle: expose the
 complete receiver and its lost information before judging whether a fold
 or observer can support a native reconstruction. The current search manual
 is operational; its five new services do not automatically bind atlas records.
+
+## Theory345 constructive extension — actual higher cells and retained choices
+
+The new [integral3-skeleton](theory345-overlap.md) attaches actual coordinate
+cubes,gives primitive H2=Z6 and native integral fillers,and realizes signed
+cup laws. H3=Z84 survives until actual4-cells exist. Its honest quotient
+retains9/27 integral image defects and nonzero top-transfer corrections;
+the intersection pairing uses a separately named ambient fundamental class.
+This advances Work2's cohomological arithmetic,not merely its filling gate.
+
+[Coefficient-aware normalization](theory345-normalization.md) supplies
+actual category composition,noncentral representable projectors,off-diagonal
+laws and parallel choice obstructions. Free/cyclic factorization keeps
+coefficient,parity,lower-support and occurrence residuals. These are laws
+transported between typed algebras,rather than rank bookkeeping alone.
+[Lossless re-entry](theory345-uniform.md) retains complete signed Hom
+columns,all faces and prescribed gauges without relaxing inline ingress.
+
+The same-domain [nonconstant metric](theory345-pole.md),actual
+[Cox/Chow/product-form clients](theory345-geometric.md) and
+[marked-fan/categorical separators](theory345-cross.md) preserve their
+distinct analytic,cycle and source authority. They do not infer missing
+global receivers from numerical agreement. [Integration](theory345-main-integration.md)
+and [successor](theory345-successor-seed.md) retain the new constructions
+and exact remaining maps. All15 standing gates remain open;metadata
+visibility and executable operands remain different structures.

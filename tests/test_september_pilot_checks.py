@@ -4,10 +4,20 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apoly"))
 from september_pilot_checks import (check_02778, check_matrix_mechanisms,
-                                    check_commutator_encoding_and_witness)
+                                    check_commutator_encoding_and_witness,
+                                    check_divisor_pair_controls)
 
 
 class SeptemberLocalChecks(unittest.TestCase):
+    def test_divisor_identity_does_not_certify_inverse_sampler(self):
+        result = check_divisor_pair_controls()
+        self.assertEqual(result["positive"]["minimum_defect"], 1)
+        self.assertEqual(result["accepted_invalid"]["minimum_defect"], 0)
+        self.assertEqual(result["N8_accepted_candidates"], [5])
+        self.assertEqual(result["empty_acceptance_windows_N4_to_300"],
+                         [4, 6, 9, 10, 18, 25])
+        self.assertEqual(result["automatic_promotions"], 0)
+
     def test_complete_source_fiber_and_height_certificate(self):
         result = check_02778()
         self.assertEqual(len(result["fiber_monomials"]), 5)

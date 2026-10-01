@@ -1,6 +1,7 @@
 """Bounded source-instance checks, not whole-paper or atlas theorem promotion."""
 from fractions import Fraction
 from itertools import combinations, combinations_with_replacement, product
+from math import gcd, isqrt
 
 
 P1 = ["00000", "10000", "01000", "10100", "01100", "10010", "01010",
@@ -10,6 +11,52 @@ HEIGHT_ROWS = [("01100", "10001", "10100", "01001"),
                ("10100", "00011", "10010", "00101"),
                ("01010", "00101", "01100", "00011"),
                ("10010", "01001", "01010", "10001")]
+
+
+def check_divisor_pair_controls():
+    """Exact 08596 instances; no probabilistic or asymptotic theorem claim."""
+    def small_divisor(n):
+        return next(d for d in range(isqrt(n), 0, -1) if n % d == 0)
+
+    def inspect(n_input, f):
+        inverse = pow(f, -1, n_input)
+        r = (f * inverse - 1) // n_input
+        n = n_input * r
+        m = small_divisor(n)
+        defect = m + n // m - f - inverse
+        factored = (f - m) * (n // m - f) - 1
+        assert f * defect == factored
+        return {"N": n_input, "f": f, "inverse": inverse, "r": r,
+                "small_divisor": m, "minimum_defect": defect,
+                "factored_numerator": factored}
+
+    def accepted(n_input):
+        return [f for f in range(1, n_input - 1)
+                if 2 * f > n_input and gcd(f, n_input) == 1
+                and 2 * ((f * pow(f, -1, n_input) - 1) // n_input) >= f]
+
+    positive, hostile = inspect(5, 2), inspect(8, 5)
+    assert positive["minimum_defect"] == 1
+    assert hostile["minimum_defect"] == 0 and accepted(8) == [5]
+    empty = [n for n in range(4, 301)
+             if any(n % d == 0 for d in range(2, isqrt(n) + 1))
+             and not accepted(n)]
+    assert empty == [4, 6, 9, 10, 18, 25]
+    # The source's complement union uses a<b<a/k; it omits squares.
+    x, k = 4, Fraction(1, 2)
+    complement = {n for n in range(1, x + 1)
+                  if small_divisor(n) ** 2 >= k * n}
+    union = {a * b for a in range(1, isqrt(x // 2) + 1)
+             for b in range(a + 1, x // a + 1) if b < a / k}
+    assert 4 in complement and 4 not in union
+    return {"schema": "SeptemberFiniteDivisorControls-v1",
+            "positive": positive, "accepted_invalid": hostile,
+            "N8_accepted_candidates": accepted(8),
+            "empty_acceptance_windows_N4_to_300": empty,
+            "square_omitted_from_printed_complement_union": 4,
+            "authority": "exact-finite-computational",
+            "scope": "literal k=1/2 algorithm and displayed finite instances only",
+            "automatic_promotions": 0}
 
 
 def check_02778():

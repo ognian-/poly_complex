@@ -1,6 +1,78 @@
 # Search operator manual
 
-Current extension: **Theory342**. Entrypoint `python apoly/theory342_search.py`
+Current extension: **Theory343**. Entrypoint `python apoly/theory343_search.py`
+with the working launcher below; frozen configuration `theory343-current-config.json`.
+
+Four supplied native services are registered, never implicitly fed from
+metadata records:
+
+- `four-dimensional-cover-comparison`: NativeFourDimensionalCoverInput ->
+  NativeFourDimensionalCoverComparison; graded-transfer, quaternary-comparison,
+  fold-fibres. Full indexed carrier/cochain recipes reconstruct every signed
+  incidence and coefficient. The unchanged1MB and5000-per-list limits remain;
+  the new explicit construction budget is400000 occurrence cells. The default
+  reconstructs376650 cells across five occurrences and checks an addressed
+ 31-cell closure, not every global Hom column. All five proof routes survive.
+- `principal-part-module-transport`: PrincipalPartTransportInput ->
+  NativePrincipalPartTransport; isomorphism-transport, section-torsor,
+  truncation-separator, square-zero-lift. Actual R_B maps, two-sided inverses,
+  image-section torsors and pointed base/augmentation data are required.
+- `joint-Schur-Mellin-wall`: JointSchurWallInput -> NativeJointSchurWall;
+  joint-wall, diagonal-scaling, Mellin-kernel. Uniform same-domain heat premises
+  remain distinct from exact rational model diagnostics. A changing-force
+  fractional exponent is not a fixed-force spectral measure. The Fox packet
+  represents the leading crossover kernel, not the whole Schur function.
+- `cross-lineage-exact-probe`: CrossLineageProbeInput -> NativeCrossLineageProbe;
+  congruence-embedding, averaging-separator, positive-moment. These exact finite
+  source-prompted clients do not authorize coefficient casts or global building,
+  actual Abel-spectrum, Hodge or tracial identifications.
+
+Example prefixes `search-examples/t343-overlap-quaternary-comparison`,
+`t343-uniform-square-zero-lift`, `t343-pole-diagonal-scaling` and
+`t343-cross-congruence-embedding`, with `-{inputs,request,goal}.json`.
+The exact maintained validation recipes are:
+
+```text
+info
+query "Integral four-dimensional coherence, native section transport and joint Schur-Fox wall" --limit 2
+grammar --output-sort NativeFourDimensionalCoverComparison --limit 2
+coordinates --id coord-t343-four-dimensional-face-vector --limit 2
+chart --request search-examples/t324-chart.json
+native --request search-examples/t343-cross-congruence-embedding-request.json --given search-examples/t343-cross-congruence-embedding-inputs.json --execute --goal search-examples/t343-cross-congruence-embedding-goal.json --reviewer "Theory343 main" --evidence "reviewed literal receiver; exact local proof with retained debt" --checker-budget 1
+```
+
+Use absolute paths with `glibc-local-run`: it starts its process at `/`.
+Use the frozen343 config explicitly for replay. Current planned inventory is
+342 rules,354 interfaces,45522 declarations and1275 coordinates; the actual
+publication/probe/validation receipts are the authority for those inventories.
+Thirteen supplied native events and eight hostile/budget controls are
+post-proof recovery, not prospective discoveries.
+
+Broad default search remains metadata retrieval. Diverse exploration is an
+explicit service: [frozen deck](theory343-exploration-questions.json),
+[executed recipe](apoly/theory343_exploration.py) and
+[root adjudication](theory343-exploration-adjudication.md). Eight metadata/V3
+queries, four source-informed hop-two role branches, seven partial sketches
+and two feedback rounds searched the PRE-campaign342 atlas. Their frozen code
+versions, requests and full outputs survive. That prospective recipe is not
+silently rerun on343 or promoted into a new default. To explore the current
+atlas, freeze a new question/config/visibility packet first. Role-informed
+channels and compatible explicit seeds can expose new contacts; generic guard
+prose still causes false contacts. Never relax coefficients, authority,
+quantifiers or native realization to improve rank. The spectral outer
+controller needs an actual diagnostic client; its stub was not run here.
+
+Fourteen cards were manually adjudicated. They yielded a native finite
+congruence-graph embedding and concrete separators; the six-query frontier
+deck also prompted a pointed square-zero adapter. Gamma confluence remains
+a conditional missing-map route, not the cause of the root-first uniform
+Schur proof. No atlas-wide recall, ranking improvement, learned gain or
+standing hard-gate discharge follows. Grouped trajectories are exported;
+training, RL, weights and automatic promotions remain off. See
+[integration](theory343-main-integration.md), [validation](theory343-validation.json)
+and [successor](theory343-successor-seed.md).
+
+Previous extension: **Theory342**. Historical entrypoint `python apoly/theory342_search.py`
 with the working launcher below; frozen configuration `theory342-current-config.json`.
 
 Supplied native literals: `three-dimensional-cover-comparison`

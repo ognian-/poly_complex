@@ -1,6 +1,41 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory341 proof charts, diagram descent and positive forcing
+## Current frontier — Theory343 native higher transport and cross-lineage clients
+
+Genuine signed four-dimensional covering carriers now realize the nonzero
+pentagon residual by a native quaternary attachment. All proof ASTs, rotation
+edges, input differentials and gauges survive lossless indexed representation.
+Actual finite module isomorphisms transport intrinsic actions and chosen
+sections; kernel translations obstruct every invariant section. The new
+pointed square-zero adapter connects these constructions to rankwise ETP
+coefficient algebras without erasing the image or base/augmentation guards.
+
+The same-domain Schur wall has a uniform two-parameter crossover and a genuine
+Fox/Mellin leading kernel, with changing-force fractional exponents separated
+from fixed spectral measures. Prospective global cross-lineage exploration
+prompted a native signed injection of the finite congruence graph into the
+four-torus and exact coefficient/moment separators. Gamma-confluence and CM
+choice contacts retain their exact missing maps, rather than being coerced
+into identifications. All15 standing hard gates remain open.
+
+Current343 search exposes four new literal services and opt-in role/channel,
+multiscale/sketch/feedback exploration. The default remains metadata search;
+role-ranking and missing producer debt still limit discovery. Next: the
+typed arbitrary-dimension attachment hierarchy, congruence2-cell clients,
+nonisomorphic coefficient arrows, metric-domain heat transport and a new
+prospective role-sensitive question set. See [integration](theory343-main-integration.md),
+[adjudication](theory343-exploration-adjudication.md), [successor](theory343-successor-seed.md).
+
+## Theory342 historical frontier — tertiary geometry, intrinsic modules and covariance
+
+Actual3D covers retain nonzero tertiary comparison and all full proof fibres.
+Finite R_B Smith/nilpotent classification gives the image-section criterion;
+domain-correct force covariance preserves exterior measure but not Schur
+thresholds. Its compact-input amendment and earlier failed v1 receipts remain
+intact. See [integration](theory342-main-integration.md) and
+[successor](theory342-successor-seed.md).
+
+## Theory341 historical frontier — proof charts, diagram descent and positive forcing
 
 Finite actual signed cover chains now have a recoverable all-parenthesization
 proof forest: equal transported secondary maps keep the primary defect and

@@ -3,7 +3,8 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apoly"))
-from september_pilot_checks import check_02778, check_matrix_mechanisms
+from september_pilot_checks import (check_02778, check_matrix_mechanisms,
+                                    check_commutator_encoding_and_witness)
 
 
 class SeptemberLocalChecks(unittest.TestCase):
@@ -13,6 +14,15 @@ class SeptemberLocalChecks(unittest.TestCase):
         self.assertEqual(sorted(map(len, result["components"])), [1, 4])
         self.assertEqual(result["Pstar_decompositions"], [])
         self.assertTrue(all(value == 0 for value in result["height_sum"].values()))
+        self.assertEqual(result["automatic_promotions"], 0)
+
+    def test_commutator_transverse_witness_and_characteristic_guard(self):
+        result = check_commutator_encoding_and_witness()
+        self.assertEqual(result["matrix_pair_cases"], 6561)
+        self.assertEqual(result["inherited_rank"], 2)
+        self.assertEqual(result["zero_padding_rank"], 0)
+        self.assertEqual(result["transverse_extension_rank"], 2)
+        self.assertEqual(result["characteristic_two_image"], [0, 0, 0])
         self.assertEqual(result["automatic_promotions"], 0)
 
     def test_exact_matrix_hessian_and_compression_controls(self):

@@ -123,13 +123,20 @@ records. `automatic_promotions = 0`; `composable = false` always.
 
 ## Handoff and validation
 
-Run `python apoly/september_intake.py --root literature/september-2026 validate
---assignment literature/september-2026/assignments/batch-####.json` (as one
-shell command). The default paths are the matching reading and mechanism
-shards; explicit `--readings` and `--mechanisms` support correction shards.
-Successful validation records a byte-pinned shard manifest, not proof
-verification. Hand off the row counts, incomplete sources, exact output paths
-and limitations. Never claim campaign coverage from your batch alone.
+Readers use the nonpublishing `validate_batch` function in
+`apoly/september_intake.py` for their dry run, passing decoded assignment,
+reading and mechanism rows and `partial=True` when the main agent owns part of
+the assignment. Do not invoke the publishing CLI or write a validated manifest
+from a reader role. Hand off row counts, incomplete sources, exact output
+paths, byte hashes and limitations. Never claim campaign coverage from your
+batch alone.
+
+The main integrator serializes publication with
+`python apoly/september_intake.py --root literature/september-2026 validate
+--assignment literature/september-2026/assignments/batch-####.json` (one shell
+command). The default paths are the matching reading and mechanism shards;
+explicit `--readings` and `--mechanisms` support correction shards. Successful
+validation records a byte-pinned manifest, not proof verification.
 
 The main integrator may use `--partial` with separately named immutable shards
 to publish already-read papers while a long source remains pending. This does

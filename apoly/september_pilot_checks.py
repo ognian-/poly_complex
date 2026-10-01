@@ -116,6 +116,96 @@ def check_matrix_mechanisms():
             "automatic_promotions": 0}
 
 
+def check_commutator_encoding_and_witness():
+    """Exact finite controls for 05386; not its primary-decomposition theorem."""
+    def multiply(a, b):
+        return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(2))
+                           for j in range(2)) for i in range(2))
+
+    def encode(a):
+        return (a[0][0] - a[1][1], a[0][1] + a[1][0],
+                a[0][1] - a[1][0])
+
+    def cross(a, b):
+        return (a[1] * b[2] - a[2] * b[1],
+                a[2] * b[0] - a[0] * b[2],
+                a[0] * b[1] - a[1] * b[0])
+
+    def twist(a):
+        return (-a[0], -a[1], a[2])
+
+    matrices = [((a, b), (c, d))
+                for a, b, c, d in product((-1, 0, 1), repeat=4)]
+    count = 0
+    for a, b in product(matrices, repeat=2):
+        ab, ba = multiply(a, b), multiply(b, a)
+        bracket = tuple(tuple(ab[i][j] - ba[i][j] for j in range(2))
+                        for i in range(2))
+        assert encode(bracket) == twist(cross(encode(a), encode(b)))
+        count += 1
+
+    basis = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+
+    def recursive_value(vectors):
+        value = cross(vectors[0], vectors[1])
+        for vector in vectors[2:]:
+            value = cross(twist(value), vector)
+        return value
+
+    def jacobian(vectors):
+        # Each variable block occurs linearly. Replacing a block by a basis
+        # vector evaluates its exact partial derivative, not a numerical step.
+        columns = []
+        for index in range(len(vectors)):
+            for vector in basis:
+                replaced = list(vectors)
+                replaced[index] = vector
+                columns.append(recursive_value(replaced))
+        return [list(row) for row in zip(*columns)]
+
+    def rank(matrix):
+        rows = [[Fraction(value) for value in row] for row in matrix]
+        pivot_row = 0
+        for column in range(len(rows[0])):
+            found = next((i for i in range(pivot_row, len(rows))
+                          if rows[i][column]), None)
+            if found is None:
+                continue
+            rows[pivot_row], rows[found] = rows[found], rows[pivot_row]
+            pivot = rows[pivot_row][column]
+            rows[pivot_row] = [value / pivot for value in rows[pivot_row]]
+            for i in range(len(rows)):
+                if i != pivot_row:
+                    scale = rows[i][column]
+                    rows[i] = [x - scale * y
+                               for x, y in zip(rows[i], rows[pivot_row])]
+            pivot_row += 1
+            if pivot_row == len(rows):
+                break
+        return pivot_row
+
+    q = (basis[0], basis[0])
+    zero = (0, 0, 0)
+    ranks = [rank(jacobian(vectors))
+             for vectors in (q, (*q, zero), (*q, basis[0]))]
+    assert ranks == [2, 0, 2]
+    assert all(recursive_value(vectors) == zero
+               for vectors in (q, (*q, zero), (*q, basis[0])))
+    # The traceless-coordinate map (x,y,z)->(2x,y+z,y-z) is
+    # not injective mod2: nonzero (1,0,0) has zero image.
+    characteristic_two_image = tuple(value % 2 for value in (2, 0, 0))
+    assert characteristic_two_image == zero
+    return {"schema": "SeptemberCommutatorFiniteControls-v1",
+            "matrix_pair_cases": count,
+            "inherited_rank": ranks[0], "zero_padding_rank": ranks[1],
+            "transverse_extension_rank": ranks[2],
+            "characteristic_two_nonzero_preimage": [1, 0, 0],
+            "characteristic_two_image": list(characteristic_two_image),
+            "authority": "exact-finite-computational",
+            "scope": "finite encoding and k2-to-k3 witness controls only; no general radicality, component count or atlas binding",
+            "automatic_promotions": 0}
+
+
 if __name__ == "__main__":
     import json
     print(json.dumps(check_02778(), sort_keys=True, indent=2))

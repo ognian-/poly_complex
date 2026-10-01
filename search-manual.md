@@ -3,6 +3,34 @@
 Current extension: **Theory345**. Entrypoint `python apoly/theory345_search.py`
 with the working launcher below; frozen configuration `theory345-current-config.json`.
 
+Separate ongoing **Theory346 September literature intake** is available through
+`python apoly/september_intake.py`. It searches published source-reading
+mechanism cards, not atlas paths or executable constructions. Its full inventory
+contains 3,140 targets; inventory coverage is not reading completion. See the
+[intake instructions](literature/september-2026/reader-instructions.md) and
+[scope](theory346-scope.md). This opt-in library does not change the Theory345
+atlas backend or the broad metadata default.
+
+```bash
+python apoly/september_intake.py --root literature/september-2026 index rebuild
+python apoly/september_intake.py --root literature/september-2026 query "integral divisor chip firing effective representative" --limit 4
+python apoly/september_intake.py --root literature/september-2026 coverage
+```
+
+The ignored `search.sqlite` is rebuildable from byte-pinned published JSONL.
+Only validated shards enter the index; validation checks sources, fields and
+coverage attestations, not theorem correctness. Results retain proof/reading
+limits and missing target inputs, are family-deduplicated and non-composable,
+and recheck their issued source pins. Ranking is lexical FTS5 BM25, not a
+semantic proof search. A new shard invalidates the old index until explicit
+rebuild. In-progress/unpublished readings are excluded; empty results are
+bounded by the currently published slice. `automatic_promotions = 0`.
+
+Immutable full-denominator progress exports use
+`python apoly/september_intake.py --root literature/september-2026 snapshot
+--label NEW-LABEL` as one command. Snapshot `pending` entries are logistical
+statuses, never generated reading receipts or negative mathematical labels.
+
 Six new supplied-literal services are registered:
 
 - `integral-three-skeleton`: Theory345IntegralThreeSkeletonInput-v1 ->

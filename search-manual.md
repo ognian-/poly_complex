@@ -1,6 +1,35 @@
 # Search operator manual
 
-Current extension: **Theory340**. Entrypoint `python apoly/theory340_search.py`
+Current extension: **Theory341**. Entrypoint `python apoly/theory341_search.py`
+with the working launcher below; frozen configuration `theory341-current-config.json`.
+
+Supplied native literals: `cover-proof-chart` (NativeCoverChartInput →
+NativeCoverProofChart; interval-chart/pentagon/fold-reconstruction),
+`principal-part-diagram-descent` (PrincipalPartDiagramInput →
+NativePrincipalPartDiagramDescent; simultaneous-descent/cycle-obstruction/nonunit-obstruction),
+`full-force-Gram` (AbelFullForceGramInput → NativeAbelFullForceGram;
+heat-Gram/full-jet-Schur/tensor-Mellin). All-route secondary equality retains
+the nonzero primary residual. Diagram gauges retain coefficient actions and
+full-cycle debt; pointwise RREF is not a module-linear selector. Delta has an
+actual exterior-square forcing measure, not a trace/FK determinant. Schur is
+positive but generally not a fixed positive-measure observer.
+
+Example prefixes `search-examples/t341-overlap-pentagon`,
+`t341-uniform-cycle-obstruction`, `t341-pole-tensor-Mellin`, with
+`-{inputs,request,goal}.json`. Query `query "proof chart diagram descent heat Gram" --limit 2`;
+grammar `grammar --output-sort NativeCoverProofChart --limit 2`;
+coordinates `coordinates --id coord-t341-chart-size --limit 2`;
+chart `chart --request search-examples/t324-chart.json`. Use native syntax below.
+
+Current counts335 rules,347 interfaces,45495 grammar declarations,1256
+coordinates,54 opt-in catalogue objects. Nine native events/six hostile controls
+and three post-proof sketches remain separate from twelve prospective declarations.
+No automatic record binding, global gate discharge or learned/ranking gain claim.
+Full jets, same relative OR absolute domain, symbolic cutoff integrals, and
+Gamma-normalized Mellin convergence/continuation guards stay attached.
+See [integration](theory341-main-integration.md), [validation](theory341-validation.json).
+
+Previous extension: **Theory340**. Historical entrypoint `python apoly/theory340_search.py`
 with the working launcher below; frozen configuration `theory340-current-config.json`.
 
 Supplied native literals: `secondary-cover-coherence` (NativeSecondaryCoverInput →
@@ -20,7 +49,7 @@ grammar `grammar --output-sort NativeSecondaryCoverCoherence --limit 2`;
 coordinates `coordinates --id coord-t340-secondary-composite --limit 2`;
 chart `chart --request search-examples/t324-chart.json`. Use native syntax below.
 
-Current counts332 rules,344 interfaces,45481 grammar declarations,1249
+Historical counts332 rules,344 interfaces,45481 grammar declarations,1249
 coordinates,54 opt-in catalogue objects. Nine native events/six hostile controls
 and three post-proof sketches remain separate from twelve prospective declarations.
 No automatic metadata binding or learned/ranking gain claim. See

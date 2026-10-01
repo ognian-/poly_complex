@@ -1,6 +1,26 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory340 secondary coherence, chosen transport and Ward
+## Current frontier — Theory341 proof charts, diagram descent and positive forcing
+
+Finite actual signed cover chains now have a recoverable all-parenthesization
+proof forest: equal transported secondary maps keep the primary defect and
+all routes. Quadratic intervals do not hide cubic split and map-size costs.
+Ordinary diagram descent has an actual Hom gauge/cokernel criterion, full-cycle
+obstructions and nonisomorphic module cokernels hidden by equal field ranks.
+Same-boundary full forces have strict Gram/Schur response; Delta is an actual
+exterior-square forcing spectral measure, while Schur need not have a fixed
+positive measure. Full-jet Mellin continuation keeps all analytic guards.
+
+Current search341:335 rules,347 interfaces,45495 declarations,1256 coordinates.
+Fresh halo/source/skeptic, supplied native execution, grouped no-training
+trajectory evaluation and four selective Lean kernels run. All15 hard gates
+remain open. Next: actual higher-dimensional/nonlocal comparisons, intrinsic
+module-cokernel/coherent-choice data, and metric/cutoff covariance of the
+exterior-square measure. The six authorized campaigns end after341 closes.
+See [integration](theory341-main-integration.md), [successor](theory341-successor-seed.md)
+and [six-campaign record](autonomous-six-campaigns.md).
+
+## Theory340 historical frontier — secondary coherence, chosen transport and Ward
 
 Actual three-stage secondary fillers agree by their common lifted-simplex
 carrier while the primary residual remains nonzero. Chosen ordinary extension

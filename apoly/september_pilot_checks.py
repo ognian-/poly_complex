@@ -1,6 +1,6 @@
 """Bounded source-instance checks, not whole-paper or atlas theorem promotion."""
 from fractions import Fraction
-from itertools import combinations, combinations_with_replacement
+from itertools import combinations, combinations_with_replacement, product
 
 
 P1 = ["00000", "10000", "01000", "10100", "01100", "10010", "01010",
@@ -56,6 +56,63 @@ def check_02778():
             "quadratic_edges": edges, "components": components,
             "Pstar_decompositions": decompositions, "height_sum": height_sum,
             "scope": "exact displayed instances only; no census or atlas binding",
+            "automatic_promotions": 0}
+
+
+def check_matrix_mechanisms():
+    """Finite real-matrix controls, not the general analytic source theorem.
+
+    For phi(T)=tr(TT*)+tr((TT*)^2), the z*zbar coefficient follows
+    directly by multiplying A+zB+zbar C+z*zbar D, independently of
+    the source's spectral functional calculus.
+    """
+    def transpose(a):
+        return tuple(zip(*a))
+
+    def multiply(a, b):
+        return tuple(tuple(sum(x * y for x, y in zip(row, column))
+                           for column in zip(*b)) for row in a)
+
+    def trace(a):
+        return sum(a[i][i] for i in range(len(a)))
+
+    def inspect(t, s):
+        tt, st = transpose(t), transpose(s)
+        a, b = multiply(t, tt), multiply(s, tt)
+        c, d = multiply(t, st), multiply(s, st)
+        direct = trace(d) + trace(multiply(a, d)) + trace(multiply(d, a))
+        direct += trace(multiply(b, c)) + trace(multiply(c, b))
+        spectral = trace(d) + 2 * trace(multiply(a, d))
+        spectral += 2 * trace(multiply(multiply(s, multiply(tt, t)), st))
+        assert direct == spectral
+        assert direct >= trace(d)
+        return direct
+
+    matrices = [((a,), (b,)) for a, b in product((-1, 0, 1), repeat=2)]
+    count = 0
+    for t, s in product(matrices, repeat=2):
+        inspect(t, s)
+        count += 1
+    identity = ((1, 0), (0, 1))
+    repeated_value = inspect(identity, identity)
+    assert repeated_value == 10
+    # Erasing the linear term gives phi=tr((TT*)^2). At T=0 its
+    # mixed Hessian is zero even for nonzero S, not strictly positive.
+    zero_limit_hostile = inspect(((0,), (0,)), ((1,), (0,))) - 1
+    assert zero_limit_hostile == 0
+    # A complemented isometry alone does not make compression multiplicative.
+    swap = ((0, 1), (1, 0))
+    compressed_swap = swap[0][0]
+    compressed_product = multiply(swap, swap)[0][0]
+    assert compressed_swap == 0 and compressed_product == 1
+    return {"schema": "SeptemberFiniteMatrixControls-v1",
+            "real_two_by_one_hessian_cases": count,
+            "repeated_singular_value_control": repeated_value,
+            "zero_limit_hostile_hessian": zero_limit_hostile,
+            "compression_of_swap": compressed_swap,
+            "compression_of_swap_squared": compressed_product,
+            "authority": "exact-finite-computational",
+            "scope": "displayed real finite matrix instances; no general source theorem or atlas binding",
             "automatic_promotions": 0}
 
 

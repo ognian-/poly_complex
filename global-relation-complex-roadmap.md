@@ -8827,3 +8827,47 @@ is Theory333; literal execution and advisory retrieval remain separate.
 Fresh blind work, conditioned read-only sources, disclosed reused roles,
 independent challenges and grouped non-training policy evaluation run.
 All fifteen broad benchmark obligations remain open.
+
+## The closed six-campaign continuation, Theory336–341
+
+The six autonomous campaigns are closed as a single requested delivery; see
+[the cumulative synthesis](autonomous-six-campaigns-synthesis.md),
+[delivery ledger](autonomous-six-campaigns-delivery.json), and its preserved
+[publication errata](autonomous-six-campaigns-publication-errata.json).
+Their signed cover/cup compiler, ordinary coefficient comparison and actual
+metric-force analysis are the native predecessors of Theory342. This is a
+late roadmap cross-reference, not a retrospective claim that this paragraph
+was present in those frozen campaign snapshots. All prior evidence remains.
+
+## Theory342 — higher comparison, intrinsic modules and metric covariance
+
+This new campaign starts from the actual Theory341 successor and does not
+extend the previously closed six-campaign goal. The current-data entrypoint
+is `apoly/theory342_search.py`; current configuration, tested manual recipes
+and immutable campaign snapshots retain literal-execution boundaries.
+
+Actual oriented 3D Freudenthal cover towers now produce an integral nonzero
+tertiary comparison. Lossless folding shares interval/split structure while
+retaining all addressed secondary proof maps and their distinct value fibres.
+Equal boundary is not equality of proof maps. The native global torus is not
+contractible; the filler construction uses specified local simplex-product
+carriers. Independently reconstructed nilpotent x-actions recover intrinsic
+finite truncated-ring module lengths, and unit Smith pivots exactly classify
+the existence of an image section. These are not canonical infinite choices.
+
+Actual Euclidean chart-isometry transport and constant force-basis covariance
+preserve the exterior forcing measure up to its determinant weight. They do
+not preserve the Schur quotient: the swap wall changes its Mellin threshold
+from3 to4. Finite cutoff change retains a full signed cross/quadratic residual.
+The measure is a forcing measure, not a tracial determinant or algebraic cycle.
+
+Continue toward arbitrary-dimensional minimum-bracket comparison, a genuine
+four-dimensional higher filler, proof-fibre coherence charts, compatible
+coefficient transport, and nonisometric metric/boundary-layer analysis.
+Reactivate Hodge only through an actual projective receiver, supplied Chow
+producer and same-object comparison square; none is furnished by the present
+real torus or analytic positivity. All fifteen standing gates remain open.
+Fresh blind halo, post-blind read-only corpus intake, independent skeptical
+controls, root adjudication and grouped non-training policy evaluation ran.
+See [Theory342](theory342.md) and its
+[result-driven successor](theory342-successor-seed.md).

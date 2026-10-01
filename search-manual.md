@@ -1,6 +1,58 @@
 # Search operator manual
 
-Current extension: **Theory341**. Entrypoint `python apoly/theory341_search.py`
+Current extension: **Theory342**. Entrypoint `python apoly/theory342_search.py`
+with the working launcher below; frozen configuration `theory342-current-config.json`.
+
+Supplied native literals: `three-dimensional-cover-comparison`
+(NativeThreeDimensionalCoverInput → NativeThreeDimensionalCoverComparison;
+graded-transfer/tertiary-comparison/fold-fibres), `principal-part-module-invariants`
+(PrincipalPartInvariantInput → NativePrincipalPartInvariant;
+intrinsic-cokernel/module-section/same-rank-hostile), and `forcing-covariance`
+(AbelForcingCovarianceInput → NativeAbelForcingCovariance;
+chart-isometry/force-basis/cutoff-residual). These execute supplied literal
+packets, not implicit bindings from retrieved atlas records. The 3D search
+examples use the reviewed compact carrier recipe: its ordered occurrences
+are deterministically reconstructed, their canonical hashes checked, and
+the unchanged detailed native checker then run. No registry byte cap was
+increased. Detailed packets remain callable directly in the native module;
+their size may exceed the search registry cap. See the append-only
+[input amendment](theory342-runtime-amendment.md). The current campaign-local
+manual snapshot and runtime dependency manifest are v2; failed v1 evidence
+is preserved, not presented as an admitted execution.
+Default compact packets fit the unchanged byte and literal limits; larger
+native packets can still hit the5000-entry list bound. Registry fit alone
+does not establish CLI admission. The maximum graded fixture with6144
+source coefficients is an explicitly preserved operational stop.
+
+The actual signed 3D receiver retains a nonzero tertiary comparison and every
+secondary-map fibre. Its graded and tertiary default cochain evaluations are
+nonvacuous; the fold mode evaluates top Q and discloses its empty above-degree
+Omega evaluation. Intrinsic finite R_B modules retain nilpotent x-action and
+unit-pivot section guards, not only field ranks. Chart isometries transport
+the actual operator domain; a constant force-basis change scales the exterior
+forcing measure but can change the Schur–Mellin threshold. Cutoff changes
+retain cross and quadratic terms. No trace/FK, global Hodge or infinite-module
+receiver is inferred.
+
+Example prefixes `search-examples/t342-overlap-tertiary-comparison`,
+`t342-uniform-module-section`, `t342-pole-force-basis`, and
+`t342-pole-swapped-Schur-threshold`, with `-{inputs,request,goal}.json`.
+Query `query "signed tertiary module section forcing covariance" --limit 2`;
+grammar `grammar --output-sort NativeThreeDimensionalCoverComparison --limit 2`;
+coordinates `coordinates --id coord-t342-three-dimensional-face-vector --limit 2`;
+chart `chart --request search-examples/t324-chart.json`. Use native syntax below.
+
+Current counts338 rules,350 interfaces,45509 grammar declarations,1265
+coordinates,54 opt-in catalogue objects. Ten supplied native events/six hostile
+controls and three post-proof sketches are separate from twelve prospective
+metadata contacts. The latter are manually triaged, not executable bindings.
+The grouped trajectory lane runs deterministic checks; training and promotion
+remain off. No atlas-wide recall, first-origin search discovery, learned gain
+or standing hard-gate discharge is claimed. See
+[integration](theory342-main-integration.md), [validation](theory342-validation.json)
+and [successor](theory342-successor-seed.md).
+
+Previous extension: **Theory341**. Historical entrypoint `python apoly/theory341_search.py`
 with the working launcher below; frozen configuration `theory341-current-config.json`.
 
 Supplied native literals: `cover-proof-chart` (NativeCoverChartInput →
@@ -21,7 +73,7 @@ grammar `grammar --output-sort NativeCoverProofChart --limit 2`;
 coordinates `coordinates --id coord-t341-chart-size --limit 2`;
 chart `chart --request search-examples/t324-chart.json`. Use native syntax below.
 
-Current counts335 rules,347 interfaces,45495 grammar declarations,1256
+Historical counts335 rules,347 interfaces,45495 grammar declarations,1256
 coordinates,54 opt-in catalogue objects. Nine native events/six hostile controls
 and three post-proof sketches remain separate from twelve prospective declarations.
 No automatic record binding, global gate discharge or learned/ranking gain claim.

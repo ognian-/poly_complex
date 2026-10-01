@@ -8966,3 +8966,21 @@ Fresh blind halo, post-blind read-only corpus intake, independent skeptical
 controls, root adjudication and grouped non-training policy evaluation ran.
 See [Theory342](theory342.md) and its
 [result-driven successor](theory342-successor-seed.md).
+
+## Theory346 — whole-corpus source-mechanism reservoir (ongoing)
+
+The next unusually large intake freezes the existing mirrored September-ID
+corpus, not all remote September submissions: 3,140 canonical targets with
+aliases, older versions and source exceptions retained. Disjoint fresh
+subagent readings publish hypotheses, proof roadmaps, local construction
+mechanisms and separate speculative atlas uses. The complete-denominator
+ledger marks unread targets pending instead of manufacturing reading receipts.
+See [the scope](theory346-scope.md) and
+[the reading/backlog guide](literature/september-2026/README.md).
+
+An opt-in lexical library searches published advisory mechanisms. It does not
+replace the Theory345 atlas backend, bind constructors, train a policy or
+discharge benchmarks. This campaign remains ongoing until the entire frozen
+set is reconciled. Its broad source reservoir is intended to feed later
+constructive Work2/object-per-dimension/fold/compiler advances, including
+distant and historical openings rather than only today's benchmark vocabulary.

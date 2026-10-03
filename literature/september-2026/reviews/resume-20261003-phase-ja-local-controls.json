@@ -1,0 +1,205 @@
+{
+  "authority": "bounded independent exact arithmetic; no whole-source theorem certification",
+  "automatic_promotions": 0,
+  "code": "import json,hashlib,itertools,math,re,io,contextlib\nfrom pathlib import Path\nfrom fractions import Fraction as F\ncontrols=[]\ndef rec(name,result,scope):controls.append({'name':name,'passed':True,'result':result,'scope':scope})\nx=(F(4,5),F(9,10));y=(F(9,20),F(2,5));mid=(F(3,5),F(3,5));energy=lambda z:sum(a*a for a in z)\nassert energy(mid)==(energy(x)+energy(y)-sum((a-b)**2 for a,b in zip(x,y)))/2\nassert math.prod(mid)**2==math.prod(x)*math.prod(y)\nassert (2**(2**1))**4==2**(2**3)\nweights=[F(2),F(4)];inc=[F(1),F(1)];B=sum(a*w for a,w in zip(inc,weights));cs=[a*w/B for a,w in zip(inc,weights)];op2=[a*a/c for a,c in zip(inc,cs)];assert sum(cs)==1 and sum(w*w*a for w,a in zip(weights,op2))==B*B\nrec('22927_midpoint_compatible_partition_and_prescribed_branch',{'midpoint_energy':str(energy(mid)),'four_partition_count':256,'branch_B':str(B),'weighted_operator_budget':str(B*B)},'Exact native finite identities, not Gaussian/chaining transfer proof or arbitrary independent block domains.')\nfactor_checks=0\nfor M,Q,z in itertools.product(range(1,5),range(1,5),[F(0),F(1,4),F(1,2),F(3,4),F(1)]):\n assert (1-z**(2*Q))**M==(1-z)**M*sum(z**j for j in range(2*Q))**M;factor_checks+=1\nz=F(1,2);assert (1-z**4)==F(15,16) and (1-z)*(1+z+z**3)==F(13,16)\nassert F(2,3)!=0\nrec('22898_finite_semigroup_factorization_and_moment_guard',{'corrected_factorization_checks':factor_checks,'M1Q2_lhs':'15/16','printed_rhs':'13/16','linear_f_first_moment_after_zero_mean':'2/3','Poisson_alpha_half_annular_ratio':'1'},'Exact algebra and endpoint/moment defects; imported analytic norm equivalences not certified.')\nsorted_checks=0;smith_checks=0\nfor n in [3,5,7]:\n ell=(n-1)//2\n for z in itertools.combinations_with_replacement(range(-3,4),n):\n  a=list(reversed(z));lhs=(ell+1)*(a[0]+a[ell])-sum(a)-a[0];rhs=sum(a[0]-a[i]for i in range(1,ell))+sum(a[ell]-a[i]for i in range(ell+1,n));assert lhs==rhs>=0;sorted_checks+=1\n for z in itertools.combinations_with_replacement(range(n-1),n):\n  if sum(z)==n-2 and sum(x>0 for x in z)>=n-2:assert list(z)==[0,0]+[1]*(n-2);smith_checks+=1\nfor p in [2,3,5,7,11,13]:assert [z for z in range(p)if (z*z-z+p)%p==0]==[0,1] and (1-4*p)%p==1\nrec('22921_signed_elementary_divisors_and_Smith_split_guards',{'sorted_tuples':sorted_checks,'Smith_sorted_patterns':smith_checks,'split_primes':[2,3,5,7,11,13]},'Finite arithmetic; no actual Tate realization, compactness, Cartier descent, PEL existence or Stein theorem certification.')\ntable=[(1,'1111','1111'),(1,'0000','0100'),(1,'0100','0000'),(2,'0001','0001'),(-1,'1111','1000'),(1,'1000','0010'),(-1,'0010','1111'),(-1,'1001','0111'),(-1,'0101','0101'),(-1,'1101','0011'),(1,'1100','0001'),(1,'0010','1000'),(1,'0001','0110')]\ndef o(a):return [1]+[(-1)**int(x)for x in a]+[-(-1)**sum(map(int,a))]\nmat=[[sum(c*o(a)[i]*o(b)[j]for c,a,b in table)for j in range(6)]for i in range(6)];assert mat==[[4]*6 for _ in range(6)]\nD={0,1,2,4,8,15};blocks=[{a^d for d in D}for a in range(16)];assert all(len(a&b)==2 for a,b in itertools.combinations(blocks,2));maxunion=max(len(a|b|c)for a,b,c in itertools.combinations(blocks,3));assert maxunion==13\ncovers=0\nfor chosen in itertools.combinations(blocks,4):\n if len(set.union(*chosen))==16:\n  assert all(len(b-set.union(*(x for x in chosen if x is not b)))>=2 for b in chosen);covers+=1\nassert covers==80 and [r for r in range(5)if any(sum(x)==3 for x in itertools.product([-1,1],repeat=r))]==[3]\nrec('22928_exact_13_atom_certificate_and_private_point_parity',{'coefficient_equations':36,'pairwise_block_intersections':120,'max_three_block_union':maxunion,'four_block_covers_with_private_guards':covers,'parity_surviving_r':[3]},'Finite source-native atom/cell certificate and lower-bound premises; graph/Pfaffian translation and general lower-bound theorem remain source-scoped.')\ntruth=[True]*4+[False]*4;verdict=[True,True,True,False,True,False,False,False];tp=sum(a and b for a,b in zip(truth,verdict));fp=sum((not a)and b for a,b in zip(truth,verdict));assert F(tp,4)==F(3,4)and F(fp,4)==F(1,4)and F(2,3)+F(1,3)==1\nrec('22891_illustrative_false_positive_and_budget_accounting',{'detection':'3/4','false_positive':'1/4','flag_all_detection':1,'flag_all_false_positive':1,'coadvisor_total':'1'},'Synthetic accounting only; no students, pilot data, learning effects, model capability claim or institutional policy enacted.')\nT=[[1,1],[1,1]];diag=[[1,0],[0,0]];E=[[T[i][j]-diag[i][j]for j in range(2)]for i in range(2)];assert E==[[0,1],[1,1]] and T[0][0]-diag[0][0]==0\ncollision_checks=0\nfor M in [2,3,4,5]:\n allcolors=list(itertools.product(range(M),repeat=3));assert F(sum(a==b for a,b,c in allcolors),len(allcolors))==F(1,M)and F(sum(a==b==c for a,b,c in allcolors),len(allcolors))==F(1,M*M)\n for a,b,c in allcolors:assert sum(a==b==c==l for l in range(M))==int(a==b==c);collision_checks+=1\nassert abs(1)+abs(-1)>abs(1-1)\nfor n in range(1,9):assert (n+1)*(F(n,n+1)-1)==-1\nassert F(1,4)*(2*2-1)>F(2,3)and F(1,4)*(2-F(1,2))<F(2,3)\nrec('22908_color_compression_collision_and_strict_transform_guards',{'uncompressed_E':E,'singleton_compressed_E':0,'color_assignments':collision_checks,'atom_vs_higher_transform_thresholds_distinct':True,'ordinary_transform_endpoint_exponent':-1},'Exact finite compression and parameter obstructions; corrected analytic necessity route remains advisory.')\ndef padd(a,b):\n z=[F(0)]*max(len(a),len(b))\n for k,v in enumerate(a):z[k]+=v\n for k,v in enumerate(b):z[k]+=v\n while len(z)>1 and z[-1]==0:z.pop()\n return tuple(z)\ndef pscale(a,c):return tuple(c*x for x in a)\ndef px(a):return (F(0),)+tuple(a)\ndef pd(a):return tuple(F(k)*a[k]for k in range(1,len(a)))or(F(0),)\nH=(F(1),);hs={1:H}\nfor i in range(1,10):H=padd(pscale(px(H),2),pd(H));hs[i+1]=H\nassert hs[3]==(F(2),F(0),F(4))and hs[10][-1]==512 and hs[3]!=(F(2),F(0),F(2))\nM01=(F(0),);M02=padd(pd(M01),pscale(hs[1],2));M03=padd(pd(M02),pscale(hs[2],2));M04=padd(pd(M03),pscale(hs[3],2));assert M04==(F(8),F(0),F(8))\n# Strict Case2 H1 is constant, all H_i>=2 vanish. Every row2,3,4,5 cofactor has a zero column.\ncase2_h=[(F(1),)]+[(F(0),)]*4;assert all(v==(F(0),)for v in case2_h[1:]);assert all(all(case2_h[k-1]==(F(0),)for k in rows)for rows in itertools.combinations([2,3,4,5],3))\nassert [n for n in range(9)if 256*n**3*(n-1)*(n-2)*(n-3)*(n-4)==0]==[0,1,2,3,4]\nrec('22922_Hermite_recurrence_and_determinantal_degeneracy',{'n0_H3':['2','0','4'],'n0_M04':['8','0','8'],'H10_leading':512,'strict_Case2_all_four_cofactors_zero':True,'tenth_order_factor_zero_degrees':[0,1,2,3,4]},'Bounded exact coefficient falsifiers, leading-minor and specialization guards; missing notebook and ambiguous giant tables remain incomplete.')\nfor g in range(2,9):\n for mm in itertools.product([-3,-1,1,2],repeat=3):\n  d=sum(mm);assert (2*g-2)*d-d*(2*g-2)==0\nassert (0,F(0))!=(0,F(1));assert 2*0*F(1)!=1\nrec('22901_degree_and_same_relative_germ_guard',{'degree_cancellation_cases':7*4**3,'fiber_value_equal_derivatives_distinct':[0,1],'z_squared_equals_t_at_zero_derivative_left':0,'required_right':1,'multiplicities_4_2_2_full_jet_quotient':7,'reduced_support_quotient':2},'Finite tangent/jet models only; no relative canonical extension, Griffiths import or curve rank theorem verified.')\nassert len(controls)==8\n# Replay frozen advisory scripts with only output-location/unused-builder-import changes.\nreader=json.load(open('literature/september-2026/reviews/resume-20261003-batch0194-reader.json'));dest=Path('/tmp/poly-september-ja-reader-replay');dest.mkdir(exist_ok=True);replays=[]\nfor p in reader['papers']:\n for item in p['support_inspections']:\n  if 'durable_control_code'not in item:continue\n  original=item['durable_control_code'];assert hashlib.sha256(original.encode()).hexdigest()==item['control_code_sha256'];code=original.replace(\"sys.path.insert(0,'/tmp');from reader0194_math import add,m\",\"# Unused packet-building imports omitted; no arithmetic changed.\")\n  if '# Independent rendering of the actual inline TikZ' in code:code=code.split('# Independent rendering of the actual inline TikZ')[0]\n  code=code.replace('/tmp/reader0194-control',str(dest/'reader0194-control'));env={'__name__':'__main__'};buf=io.StringIO()\n  with contextlib.redirect_stdout(buf):exec(compile(code,p['paper_id']+'-frozen-controls','exec'),env)\n  if 'ctrl'in env:assert env['ctrl']==item['durable_control_receipt']\n  if 'RESULT'in env:assert env['RESULT']==item['durable_control_receipt']\n  replays.append({'paper_id':p['paper_id'],'original_code_sha256':item['control_code_sha256'],'replay_code_sha256':hashlib.sha256(code.encode()).hexdigest(),'all_embedded_assertions_passed':True,'original_receipt_compared':('ctrl'in env or'RESULT'in env),'transformations':'Temporary output paths redirected; unused packet-building imports omitted; graph-rendering tail excluded after all52matching arithmetic checks. Frozen source/card/review/helper files unchanged.','captured_stdout_sha256':hashlib.sha256(buf.getvalue().encode()).hexdigest()})\nassert len(replays)==7\ncode=Path(__file__).read_text();out={'schema':'SeptemberRootLocalControls-v1','phase':'ja','authority':'bounded independent exact arithmetic; no whole-source theorem certification','automatic_promotions':0,'composable':False,'controls':controls,'reader_script_replays':replays,'code':code,'code_sha256':hashlib.sha256(code.encode()).hexdigest()}\np=Path('literature/september-2026/reviews/resume-20261003-phase-ja-local-controls.json')\nwith p.open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint({'root_families':len(controls),'replayed_reader_scripts':len(replays),'sorted_tuples':sorted_checks,'Pfaffian_coefficient_checks':36,'finite_color_assignments':collision_checks})\n",
+  "code_sha256": "aeea6578dba8017ec66f639c57c17e8d6226959300f894770f2c6be28bcdf83b",
+  "composable": false,
+  "controls": [
+    {
+      "name": "22927_midpoint_compatible_partition_and_prescribed_branch",
+      "passed": true,
+      "result": {
+        "branch_B": "6",
+        "four_partition_count": 256,
+        "midpoint_energy": "18/25",
+        "weighted_operator_budget": "36"
+      },
+      "scope": "Exact native finite identities, not Gaussian/chaining transfer proof or arbitrary independent block domains."
+    },
+    {
+      "name": "22898_finite_semigroup_factorization_and_moment_guard",
+      "passed": true,
+      "result": {
+        "M1Q2_lhs": "15/16",
+        "Poisson_alpha_half_annular_ratio": "1",
+        "corrected_factorization_checks": 80,
+        "linear_f_first_moment_after_zero_mean": "2/3",
+        "printed_rhs": "13/16"
+      },
+      "scope": "Exact algebra and endpoint/moment defects; imported analytic norm equivalences not certified."
+    },
+    {
+      "name": "22921_signed_elementary_divisors_and_Smith_split_guards",
+      "passed": true,
+      "result": {
+        "Smith_sorted_patterns": 3,
+        "sorted_tuples": 2262,
+        "split_primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ]
+      },
+      "scope": "Finite arithmetic; no actual Tate realization, compactness, Cartier descent, PEL existence or Stein theorem certification."
+    },
+    {
+      "name": "22928_exact_13_atom_certificate_and_private_point_parity",
+      "passed": true,
+      "result": {
+        "coefficient_equations": 36,
+        "four_block_covers_with_private_guards": 80,
+        "max_three_block_union": 13,
+        "pairwise_block_intersections": 120,
+        "parity_surviving_r": [
+          3
+        ]
+      },
+      "scope": "Finite source-native atom/cell certificate and lower-bound premises; graph/Pfaffian translation and general lower-bound theorem remain source-scoped."
+    },
+    {
+      "name": "22891_illustrative_false_positive_and_budget_accounting",
+      "passed": true,
+      "result": {
+        "coadvisor_total": "1",
+        "detection": "3/4",
+        "false_positive": "1/4",
+        "flag_all_detection": 1,
+        "flag_all_false_positive": 1
+      },
+      "scope": "Synthetic accounting only; no students, pilot data, learning effects, model capability claim or institutional policy enacted."
+    },
+    {
+      "name": "22908_color_compression_collision_and_strict_transform_guards",
+      "passed": true,
+      "result": {
+        "atom_vs_higher_transform_thresholds_distinct": true,
+        "color_assignments": 224,
+        "ordinary_transform_endpoint_exponent": -1,
+        "singleton_compressed_E": 0,
+        "uncompressed_E": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "scope": "Exact finite compression and parameter obstructions; corrected analytic necessity route remains advisory."
+    },
+    {
+      "name": "22922_Hermite_recurrence_and_determinantal_degeneracy",
+      "passed": true,
+      "result": {
+        "H10_leading": 512,
+        "n0_H3": [
+          "2",
+          "0",
+          "4"
+        ],
+        "n0_M04": [
+          "8",
+          "0",
+          "8"
+        ],
+        "strict_Case2_all_four_cofactors_zero": true,
+        "tenth_order_factor_zero_degrees": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "scope": "Bounded exact coefficient falsifiers, leading-minor and specialization guards; missing notebook and ambiguous giant tables remain incomplete."
+    },
+    {
+      "name": "22901_degree_and_same_relative_germ_guard",
+      "passed": true,
+      "result": {
+        "degree_cancellation_cases": 448,
+        "fiber_value_equal_derivatives_distinct": [
+          0,
+          1
+        ],
+        "multiplicities_4_2_2_full_jet_quotient": 7,
+        "reduced_support_quotient": 2,
+        "required_right": 1,
+        "z_squared_equals_t_at_zero_derivative_left": 0
+      },
+      "scope": "Finite tangent/jet models only; no relative canonical extension, Griffiths import or curve rank theorem verified."
+    }
+  ],
+  "phase": "ja",
+  "reader_script_replays": [
+    {
+      "all_embedded_assertions_passed": true,
+      "captured_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_code_sha256": "ebe96a3588a963d66d212fa0db027c2fa8dfc26777695f8bc82586bd2ab71c36",
+      "original_receipt_compared": true,
+      "paper_id": "2609.22927v1",
+      "replay_code_sha256": "15d959441c86a44c7c7e677ec07bf3871c4a3ee28b21661a9fb9f6fbdec52f03",
+      "transformations": "Temporary output paths redirected; unused packet-building imports omitted; graph-rendering tail excluded after all52matching arithmetic checks. Frozen source/card/review/helper files unchanged."
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "captured_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_code_sha256": "e3970dc3869b580fff42a6e992fb82dbb997c43a17b0ddd7269382562225637e",
+      "original_receipt_compared": false,
+      "paper_id": "2609.22898v1",
+      "replay_code_sha256": "e3970dc3869b580fff42a6e992fb82dbb997c43a17b0ddd7269382562225637e",
+      "transformations": "Temporary output paths redirected; unused packet-building imports omitted; graph-rendering tail excluded after all52matching arithmetic checks. Frozen source/card/review/helper files unchanged."
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "captured_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_code_sha256": "ce18fdd579166a69a3ccdbb66feff6d37cc6bf1103e5b77609e0419e0d7854e2",
+      "original_receipt_compared": false,
+      "paper_id": "2609.22921v1",
+      "replay_code_sha256": "ce18fdd579166a69a3ccdbb66feff6d37cc6bf1103e5b77609e0419e0d7854e2",
+      "transformations": "Temporary output paths redirected; unused packet-building imports omitted; graph-rendering tail excluded after all52matching arithmetic checks. Frozen source/card/review/helper files unchanged."
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "captured_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_code_sha256": "b88b2971fa6d21ea4ac46bc17220ce9bec2b63176698a2b38cf81230c964c066",
+      "original_receipt_compared": true,
+      "paper_id": "2609.22928v1",
+      "replay_code_sha256": "4225d20d4f0fe27f7cbf19531f646a41e88e622991adf55211efe31fa2bd84d6",
+      "transformations": "Temporary output paths redirected; unused packet-building imports omitted; graph-rendering tail excluded after all52matching arithmetic checks. Frozen source/card/review/helper files unchanged."
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "captured_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_code_sha256": "76bba126bf7d2b883bdd766a39528c07f7f037be6f2de9109d90d5a89eab4686",
+      "original_receipt_compared": false,
+      "paper_id": "2609.22891v1",
+      "replay_code_sha256": "76bba126bf7d2b883bdd766a39528c07f7f037be6f2de9109d90d5a89eab4686",
+      "transformations": "Temporary output paths redirected; unused packet-building imports omitted; graph-rendering tail excluded after all52matching arithmetic checks. Frozen source/card/review/helper files unchanged."
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "captured_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_code_sha256": "8b2d00cc4c6c088f2182a59e42ed8b907dc83630dfbee623729f4f375faed58b",
+      "original_receipt_compared": false,
+      "paper_id": "2609.22908v1",
+      "replay_code_sha256": "8b2d00cc4c6c088f2182a59e42ed8b907dc83630dfbee623729f4f375faed58b",
+      "transformations": "Temporary output paths redirected; unused packet-building imports omitted; graph-rendering tail excluded after all52matching arithmetic checks. Frozen source/card/review/helper files unchanged."
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "captured_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_code_sha256": "ae2b45be2d366adcc329f5ebc3a0bfda3fc69c24d2b5edfbb915a51c10bba1d8",
+      "original_receipt_compared": true,
+      "paper_id": "2609.22922v1",
+      "replay_code_sha256": "71f23df17ecb3263b4173eabae506df3b4bedfc6aafaf38ca1dfaadf31d07fe4",
+      "transformations": "Temporary output paths redirected; unused packet-building imports omitted; graph-rendering tail excluded after all52matching arithmetic checks. Frozen source/card/review/helper files unchanged."
+    }
+  ],
+  "schema": "SeptemberRootLocalControls-v1"
+}

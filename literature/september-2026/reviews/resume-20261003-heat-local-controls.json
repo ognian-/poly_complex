@@ -1,0 +1,173 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json,hashlib,math\nfrom pathlib import Path\nfrom fractions import Fraction as F\ndef clean(a):\n a=list(a)\n while len(a)>1 and not a[-1]:a.pop()\n return a\ndef add(a,b):return clean([(a[i]if i<len(a)else F(0))+(b[i]if i<len(b)else F(0))for i in range(max(len(a),len(b)))])\ndef scale(a,c):return clean([x*c for x in a])\ndef mul(a,b):\n out=[F(0)]*(len(a)+len(b)-1)\n for i,x in enumerate(a):\n  for j,y in enumerate(b):out[i+j]+=x*y\n return clean(out)\ndef diff(a,k=1):\n for _ in range(k):a=clean([i*x for i,x in enumerate(a)][1:]or[F(0)])\n return a\ndef heat(a,n,t):\n out=[F(0)];power=a\n for j in range((len(a)-1)//2+1):\n  out=add(out,scale(power,(-t/F(2*n))**j/F(math.factorial(j))));power=diff(power,2)\n return out\ndef product(xs):\n a=[F(1)]\n for x in xs:a=mul(a,[-F(x),F(1)])\n return a\nheatbasis=0\nfor d in range(9):\n f=[F(0)]*d+[F(1)];n=9;t=F(2,5)\n assert heat(mul([0,1],f),n,t)==add(mul([0,1],heat(f,n,t)),scale(diff(heat(f,n,t)),-t/F(n)));heatbasis+=1\nheatdeleted=0;heatsums=0;means=0;diffdeleted=0;diffsums=0\nfor n in range(2,9):\n roots=list(range(-n,-n+n));p=product(roots)\n for t in [F(0),F(2,5),F(1)]:\n  q=heat(p,n,t);total=[F(0)]\n  assert q[-1]==1 and q[-2]==p[-2];means+=1\n  for k,x in enumerate(roots):\n   deleted=heat(product(roots[:k]+roots[k+1:]),n,t);assert q==add(mul([-F(x),1],deleted),scale(diff(deleted),-t/F(n)));total=add(total,deleted);heatdeleted+=1\n  assert total==diff(q);heatsums+=1\n for k in range(1,n):\n  q=diff(p,k);d=n-k;total=[F(0)]\n  assert q[-1]==F(math.factorial(n),math.factorial(d))\n  assert -q[-2]/(d*q[-1])==-p[-2]/n\n  for j,x in enumerate(roots):\n   deleted=diff(product(roots[:j]+roots[j+1:]),k-1);assert len(deleted)-1==d;assert q==add(mul([-F(x),1],diff(deleted)),scale(deleted,k));total=add(total,deleted);diffdeleted+=1\n  assert total==q;diffsums+=1\nassert (heatbasis,heatdeleted,heatsums,means,diffdeleted,diffsums)==(9,105,21,21,168,28)\nellipse=[]\nfor t in [F(1,4),F(2,5),F(1)]:\n ax,ay=1+t,1-t;det=ax*ay;assert det==1-t*t;ellipse.append({'t':str(t),'axes':[str(ax),str(ay)],'determinant':str(det),'planar_density_factor_relative_to_1_over_pi':str(1/det)if det else None})\nradial=[];t=F(1,4)\nfor s in [F(3,4),F(1)]:\n r=s-t/s;cdf=(s*s-t)/(1-t);root=r+2*t/s;assert root*root==r*r+4*t and root>0;assert cdf==r*(r+root)/(2*(1-t));jac=1-t*t/s**4;assert jac>0;radial.append({'initial_s':str(s),'r':str(r),'CDF':str(cdf),'jacobian':str(jac)})\nassert radial[-1]['CDF']=='1' and (F(1)-F(1,4))==F(3,4)\ninner=1-t*t/F(1,4)**4;assert inner==-15\nassert t/((1-t)*F(1,2))==F(2,3)\nchernoff=[]\nfor n,C,u in [(7,F(2),F(3)),(5,F(1),F(1)),(11,F(3,2),F(1,5))]:\n lam=F(n)*u/(2*C*C+C*u);assert 0<lam<F(n)/C;ex=-lam*u+lam*lam*C*C/(n-lam*C);target=-F(n)*u*u/(2*(2*C*C+C*u));assert ex==target;chernoff.append({'kind':'heat','n':n,'C':str(C),'u':str(u),'lambda':str(lam),'exponent':str(ex)})\nfor n,d,C,u in [(7,4,F(2),F(3)),(5,3,F(1),F(1)),(11,9,F(3,2),F(1,5))]:\n lam=F(d*d)*u/(2*n*C*C+d*C*u);assert 0<lam<F(d)/C;ex=-lam*u+n*lam*lam*C*C/(d*d-d*lam*C);target=-F(d*d)*u*u/(2*(2*n*C*C+d*C*u));assert ex==target;chernoff.append({'kind':'differentiation','n':n,'d':d,'lambda':str(lam),'exponent':str(ex)})\nbinomial=0\nfor n in range(2,21):\n for k in range(n):\n  d=n-k;prod=math.prod(F(d+j,j)for j in range(1,k+1));assert prod==math.comb(n,k)\n  for C in [1,2,4]:assert math.prod(1+F(C*d,j)for j in range(1,k+1))<=math.comb(n,k)**C\n  binomial+=1\nassert binomial==209\ncontrols=[\n {'id':'fixed-n-heat-coefficient-identities','counts':{'monomial_basis_degree_0_through_8':heatbasis,'deleted_product_checks':heatdeleted,'derivative_sum_checks':heatsums,'barycenter_checks':means},'n_range':[2,8],'times':['0','2/5','1'],'scope':'Exact finite rational coefficient identities; no random-root convergence or all-degree formal proof.'},\n {'id':'equal-degree-derivative-identities','n_range':[2,8],'orders':'1 through n-1','deleted_checks':diffdeleted,'sum_normalization_and_barycenter_checks':diffsums,'scope':'One fewer derivative in deleted polynomial and factorial leading coefficient; k0 directly original polynomial; no normalized d0 law.'},\n {'id':'circular-heat-ellipse-boundary','cases':ellipse,'scope':'Finite transport matrices and density normalization factor. Singular t1 rejects generic planar Jacobian; no semicircle analytic theorem certification.'},\n {'id':'circular-derivative-outer-branch','t':'1/4','outer_cases':radial,'surviving_mass':'3/4','inner_s':'1/4','inner_jacobian':str(inner),'near_zero_mass_coefficient':'2/3','scope':'Exact circular CDF/inverse/Jacobian shadows; positivity excludes inner branch, no general radial convergence proof.'},\n {'id':'Chernoff-degree-and-time-guards','cases':chernoff,'p0_example':'3/4','p0_decay_exponents':['-3/4','-1/2'],'p0_endpoint':'1/2 gives exponent0','p2_kernel':'Integral_0^1 r^-1 dr diverges; planar pole bound unavailable.','t1_zero_kernel':'1/t=1 so no zero-transform exclusion','scope':'Finite exponent algebra plus explicit integrability/normalization boundaries; no concentration measure proof.'},\n {'id':'binomial-potential-telescope','n_range':[2,20],'orders':'0 through n-1','cases':binomial,'C_values':[1,2,4],'identity':'product_j(1+d/j)=binom(n,k), d=n-k','bound':'product_j(1+C d/j)<=binom(n,k)^C for these integer C','scope':'Finite exact potential-normalization product shadows. No optimal or probabilistic entropy rate is certified.'}\n]\np=Path('literature/september-2026/reviews/resume-20261003-heat-local-controls.json');code=Path(__file__).read_bytes();out={'schema':'SeptemberRootLocalControls-v1','paper_id':'2609.24867v1','controls':controls,'code':code.decode(),'code_sha256':hashlib.sha256(code).hexdigest(),'automatic_promotions':0,'composable':False,'source_theorems_verified':False}\nwith p.open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint('root heat bounded control families',len(controls),'exact identity checks',heatbasis,heatdeleted,heatsums,diffdeleted,diffsums,'binomial',binomial)\n",
+  "code_sha256": "e9af13d5d056aa6c0b00041f86200c7c12ca584cf41d394e9a74cbf3d38551b6",
+  "composable": false,
+  "controls": [
+    {
+      "counts": {
+        "barycenter_checks": 21,
+        "deleted_product_checks": 105,
+        "derivative_sum_checks": 21,
+        "monomial_basis_degree_0_through_8": 9
+      },
+      "id": "fixed-n-heat-coefficient-identities",
+      "n_range": [
+        2,
+        8
+      ],
+      "scope": "Exact finite rational coefficient identities; no random-root convergence or all-degree formal proof.",
+      "times": [
+        "0",
+        "2/5",
+        "1"
+      ]
+    },
+    {
+      "deleted_checks": 168,
+      "id": "equal-degree-derivative-identities",
+      "n_range": [
+        2,
+        8
+      ],
+      "orders": "1 through n-1",
+      "scope": "One fewer derivative in deleted polynomial and factorial leading coefficient; k0 directly original polynomial; no normalized d0 law.",
+      "sum_normalization_and_barycenter_checks": 28
+    },
+    {
+      "cases": [
+        {
+          "axes": [
+            "5/4",
+            "3/4"
+          ],
+          "determinant": "15/16",
+          "planar_density_factor_relative_to_1_over_pi": "16/15",
+          "t": "1/4"
+        },
+        {
+          "axes": [
+            "7/5",
+            "3/5"
+          ],
+          "determinant": "21/25",
+          "planar_density_factor_relative_to_1_over_pi": "25/21",
+          "t": "2/5"
+        },
+        {
+          "axes": [
+            "2",
+            "0"
+          ],
+          "determinant": "0",
+          "planar_density_factor_relative_to_1_over_pi": null,
+          "t": "1"
+        }
+      ],
+      "id": "circular-heat-ellipse-boundary",
+      "scope": "Finite transport matrices and density normalization factor. Singular t1 rejects generic planar Jacobian; no semicircle analytic theorem certification."
+    },
+    {
+      "id": "circular-derivative-outer-branch",
+      "inner_jacobian": "-15",
+      "inner_s": "1/4",
+      "near_zero_mass_coefficient": "2/3",
+      "outer_cases": [
+        {
+          "CDF": "5/12",
+          "initial_s": "3/4",
+          "jacobian": "65/81",
+          "r": "5/12"
+        },
+        {
+          "CDF": "1",
+          "initial_s": "1",
+          "jacobian": "15/16",
+          "r": "3/4"
+        }
+      ],
+      "scope": "Exact circular CDF/inverse/Jacobian shadows; positivity excludes inner branch, no general radial convergence proof.",
+      "surviving_mass": "3/4",
+      "t": "1/4"
+    },
+    {
+      "cases": [
+        {
+          "C": "2",
+          "exponent": "-9/4",
+          "kind": "heat",
+          "lambda": "3/2",
+          "n": 7,
+          "u": "3"
+        },
+        {
+          "C": "1",
+          "exponent": "-5/6",
+          "kind": "heat",
+          "lambda": "5/3",
+          "n": 5,
+          "u": "1"
+        },
+        {
+          "C": "3/2",
+          "exponent": "-11/240",
+          "kind": "heat",
+          "lambda": "11/24",
+          "n": 11,
+          "u": "1/5"
+        },
+        {
+          "d": 4,
+          "exponent": "-9/10",
+          "kind": "differentiation",
+          "lambda": "3/5",
+          "n": 7
+        },
+        {
+          "d": 3,
+          "exponent": "-9/26",
+          "kind": "differentiation",
+          "lambda": "9/13",
+          "n": 5
+        },
+        {
+          "d": 9,
+          "exponent": "-9/290",
+          "kind": "differentiation",
+          "lambda": "9/29",
+          "n": 11
+        }
+      ],
+      "id": "Chernoff-degree-and-time-guards",
+      "p0_decay_exponents": [
+        "-3/4",
+        "-1/2"
+      ],
+      "p0_endpoint": "1/2 gives exponent0",
+      "p0_example": "3/4",
+      "p2_kernel": "Integral_0^1 r^-1 dr diverges; planar pole bound unavailable.",
+      "scope": "Finite exponent algebra plus explicit integrability/normalization boundaries; no concentration measure proof.",
+      "t1_zero_kernel": "1/t=1 so no zero-transform exclusion"
+    },
+    {
+      "C_values": [
+        1,
+        2,
+        4
+      ],
+      "bound": "product_j(1+C d/j)<=binom(n,k)^C for these integer C",
+      "cases": 209,
+      "id": "binomial-potential-telescope",
+      "identity": "product_j(1+d/j)=binom(n,k), d=n-k",
+      "n_range": [
+        2,
+        20
+      ],
+      "orders": "0 through n-1",
+      "scope": "Finite exact potential-normalization product shadows. No optimal or probabilistic entropy rate is certified."
+    }
+  ],
+  "paper_id": "2609.24867v1",
+  "schema": "SeptemberRootLocalControls-v1",
+  "source_theorems_verified": false
+}

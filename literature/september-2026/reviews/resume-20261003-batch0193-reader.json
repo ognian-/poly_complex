@@ -1,0 +1,2067 @@
+{
+  "assignment_id": "batch-0193",
+  "assignment_pin": {
+    "path": "literature/september-2026/assignments/batch-0193.json",
+    "sha256": "80cc5fd4843548f8aac0e3993f3064fe47c769138693b2d2b2d49f398c7fd221"
+  },
+  "authority": "advisory-source-scoped",
+  "automatic_promotions": 0,
+  "baseline_commit": "0e94c1ae4683ca1a86073ec57c90659ef94c9a5e",
+  "benchmark_halo": {
+    "all_gates": "open",
+    "changes": 0,
+    "frozen_blind_parent_packet": "literature/september-2026/reviews/resume-20261003-blind-benchmark.json",
+    "gates": 15,
+    "native_contacts": [],
+    "standing_clients": 4
+  },
+  "bounded_controls": {
+    "code": "from fractions import Fraction as F\nfrom math import factorial\ndef qmul(a,b):\n w,x,y,z=a;v,p,q,r=b\n return (w*v-x*p-y*q-z*r,w*p+x*v+y*r-z*q,w*q-x*r+y*v+z*p,w*r+x*q-y*p+z*v)\nqi=(0,1,0,0);nqi=(0,-1,0,0)\na=(1,2,3,4)\nsigma=qmul(qmul(nqi,a),qi)\nassert sigma==(1,2,-3,-4)\np_for_a1=(0,0,0,0)\nassert p_for_a1==(0,0,0,0)\nassert 4*2**2 != 8*2**2\nphi=[F(1,factorial(k)) for k in range(4)]\netd4=[phi[1]-3*phi[2]+4*phi[3],2*phi[2]-4*phi[3],phi[2]-4*phi[3],4*phi[3]-9*phi[2]]\nassert sum(etd4)==F(-7,2)\nassert phi[1]+phi[2]==F(3,2)\ndef ca(a,b):return (a[0]+b[0],a[1]+b[1])\ndef cm(a,b):return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])\ndef cc(a):return (F(a),F(0))\ndef ci(a):return (F(0),F(a))\ndef mv(A,v):return [tuple(sum(x[k] for x in [cm(a,b) for a,b in zip(row,v)]) for k in range(2)) for row in A]\ndef mm(A,B):return [[tuple(sum(x[k] for x in [cm(a,b) for a,b in zip(row,col)]) for k in range(2)) for col in zip(*B)] for row in A]\nchecks=[]\nfor x,s in [(F(0),F(2)),(F(3,2),F(5,2)),(F(-3,2),F(5,2))]:\n Ps=[[cc(1),cc(0),cc(0)],[ci(x),cc(0),cc(0)],[cc(-x*x),cc(0),cc(0)]]\n mats=[Ps]\n for eps in [1,-1]:\n  d=s*(s+eps*x)\n  mats.append([[cc(0),cc(0),cc(0)],[ci(-2*x/d),cc((x*x+eps*x*s+2)/d),ci(F(eps,1)/s)],[cc(x*(x-eps*s)/d),ci(F(-eps,1)/s),cc(2/d)]])\n r=[cc(1),ci(x),cc(-x*x)]\n assert mv(mats[1],r)==[cc(0)]*3 and mv(mats[2],r)==[cc(0)]*3\n for M in mats:assert mm(M,M)==M\n for i in range(3):\n  for j in range(3):\n   assert tuple(sum(M[i][j][k] for M in mats) for k in range(2))==cc(int(i==j))\n checks.append(str(x))\ndef clip(x):return min(F(4),max(F(1,4),x))\nmetrics=[F(100)]+[F(1,1000)]*4\nplateau=[]\nfor scale in [F(1,25),F(1),F(250)]:\n output=[clip(scale*x) for x in metrics];assert sum(output)/5==1\n plateau.append({'scale':str(scale),'output':[str(x) for x in output]})\nassert F(67,72576000)*F(2520,67)==F(360,10368000)\nassert 525*2304==1209600\nvariation_true=F(1);variation_printed=F(0);assert variation_true!=variation_printed\nRESULT={\n '22847_inner_involution_on_(1,2,3,4)':sigma,\n '22847_printed_p_for_a1':[0,0,0,0],\n '22847_real_dimensions_M2H_vs_M4C':[16,32],\n '22864_ETD4_sum_b_at_zero':str(sum(etd4)),\n '22864_HO_stage4_sum_at_zero':str(phi[1]+phi[2]),\n '22864_exact_projector_idempotence_sum_fast_annihilation_xi':checks,\n '22862_clipping_nonunique_scale_plateau':plateau,\n '22842_mass_saturation_identity':str(F(360,10368000)),\n '22842_525_times2304':525*2304,\n '22883_b_u_variation_at_t1_true_vs_printed':[str(variation_true),str(variation_printed)],\n 'authority':'bounded exact arithmetic controls; no continuum proof certification'\n}\nprint(json.dumps(RESULT,sort_keys=True))\n",
+    "code_sha256": "d9bb4d3407a2868ceee4745967c0e96e2bcd46dd5b5ae9e69c7d42388e385f43",
+    "language": "Python3 standard-library Fraction",
+    "results": {
+      "22842_525_times2304": 1209600,
+      "22842_mass_saturation_identity": "1/28800",
+      "22847_inner_involution_on_(1,2,3,4)": [
+        1,
+        2,
+        -3,
+        -4
+      ],
+      "22847_printed_p_for_a1": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "22847_real_dimensions_M2H_vs_M4C": [
+        16,
+        32
+      ],
+      "22862_clipping_nonunique_scale_plateau": [
+        {
+          "output": [
+            "4",
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "scale": "1/25"
+        },
+        {
+          "output": [
+            "4",
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "scale": "1"
+        },
+        {
+          "output": [
+            "4",
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "scale": "250"
+        }
+      ],
+      "22864_ETD4_sum_b_at_zero": "-7/2",
+      "22864_HO_stage4_sum_at_zero": "3/2",
+      "22864_exact_projector_idempotence_sum_fast_annihilation_xi": [
+        "0",
+        "3/2",
+        "-3/2"
+      ],
+      "22883_b_u_variation_at_t1_true_vs_printed": [
+        "1",
+        "0"
+      ],
+      "authority": "bounded exact arithmetic controls; no continuum proof certification"
+    },
+    "scope": "selected local identities and literal frozen formula obstructions only; not global theorem verification",
+    "status": "executed assertions passed"
+  },
+  "composable": false,
+  "coverage_summary": {
+    "actual_ancillary_lines": 2452,
+    "all_assigned_math_unions_complete": true,
+    "all_source_math_output_untruncated": true,
+    "card_count": 54,
+    "chunk_raw_byte_spans_rehashed": true,
+    "essential_visual_assets_viewed": 17,
+    "essential_visual_pages_viewed": 17,
+    "independent_pin_recheck_passed": true,
+    "mathematical_lines": 15251,
+    "mathematical_members": 9,
+    "source_count": 8
+  },
+  "freeze_statement": "This three-file nonpublishing advisory packet is immutable after the final handoff; root alone integrates and publishes.",
+  "frozen": true,
+  "mathematical_claims_verified": false,
+  "mirror_writes": 0,
+  "owned_paper_ids": [
+    "2609.22842v1",
+    "2609.22847v1",
+    "2609.22855v1",
+    "2609.22862v1",
+    "2609.22864v1",
+    "2609.22875v1",
+    "2609.22877v1",
+    "2609.22883v1"
+  ],
+  "packet_files": [
+    {
+      "bytes": 87016,
+      "path": "literature/september-2026/readings/batch-0193-resume-v1.jsonl",
+      "sha256": "9d68f283b04fc8d65045554a7cf0755e509d398cd493a38685d49fd612028b8c"
+    },
+    {
+      "bytes": 181695,
+      "path": "literature/september-2026/mechanisms/batch-0193-resume-v1.jsonl",
+      "sha256": "dd29a14d473721d0a31fbe8421d4a748ee02e360c15504551b4983cf61f6cef8"
+    }
+  ],
+  "papers": {
+    "2609.22842v1": {
+      "card_count": 9,
+      "essential_assets_complete": true,
+      "limitations": [
+        "Complete decoded-source traversal is reading, not independent theorem certification. Imported results and empirical claims remain source-asserted; no atlas binding, native execution or automatic promotion.",
+        "Mass/local normalization, Siegel\u2013Weil, Gundlach ring dimensions, ideal principality, Leech uniqueness, harmonic transformations/addition formula, Cohen\u2013Tits and Jordan classification remain imported and unverified.",
+        "Printed finite scheme/eigenmatrix/code computations are not globally certified; selected bounded identity controls do not replace them.",
+        "The trace construction forgets the right-I action; the quinary code alone gives norm/theta data.",
+        "The claim that every315-point 5-design must have these angles is explicitly open at lines2250\u20132253. All2532 mathematical lines and13 README lines were read; there are no essential external assets/includes."
+      ],
+      "members": {
+        "../poly-assist/sources/arxiv/2609.22842v1/source/00README.json": {
+          "actual_interval_union": [
+            [
+              1,
+              13
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 260,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 13,
+              "manually_traversed": true,
+              "payload_sha256": "89651a9c42bba182d93764f884bcbc155f823e96766fdd69864e1fbe3198effb",
+              "preserved_newline_text_span_sha256": "97019ef22d9cac1004b0d1eb48251a9ddec7512bee86348ec8c677252c9dc974",
+              "raw_source_byte_span_sha256": "97019ef22d9cac1004b0d1eb48251a9ddec7512bee86348ec8c677252c9dc974",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 13,
+          "raw_sha256": "97019ef22d9cac1004b0d1eb48251a9ddec7512bee86348ec8c677252c9dc974",
+          "ref": {
+            "line_count": 13,
+            "path": "../poly-assist/sources/arxiv/2609.22842v1/source/00README.json",
+            "sha256": "97019ef22d9cac1004b0d1eb48251a9ddec7512bee86348ec8c677252c9dc974",
+            "text_sha256": "97019ef22d9cac1004b0d1eb48251a9ddec7512bee86348ec8c677252c9dc974"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "97019ef22d9cac1004b0d1eb48251a9ddec7512bee86348ec8c677252c9dc974"
+        },
+        "../poly-assist/sources/arxiv/2609.22842v1/source/hall_janko_simple_group_icosian_leech_lattice-final.tex": {
+          "actual_interval_union": [
+            [
+              1,
+              2532
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 111494,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 300,
+              "manually_traversed": true,
+              "payload_sha256": "0322d6cdd0c131e0cd4927a1b19c2c6d259ac23537a39a1d5a64533f4f47a3a4",
+              "preserved_newline_text_span_sha256": "f7cedf842ac8a05ae4083d261ad4e9be0f09d6cc0e4072dd9c7d6fc964514f27",
+              "raw_source_byte_span_sha256": "f7cedf842ac8a05ae4083d261ad4e9be0f09d6cc0e4072dd9c7d6fc964514f27",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 600,
+              "manually_traversed": true,
+              "payload_sha256": "cdb70fcb72159d3689a4b888b3b1f459c7813d21f1986ae9a52f23d7e6c1147c",
+              "preserved_newline_text_span_sha256": "765361e5d6f0db12e4777b54c61deae642047f2e22e5e176b329e19487e32507",
+              "raw_source_byte_span_sha256": "765361e5d6f0db12e4777b54c61deae642047f2e22e5e176b329e19487e32507",
+              "start_line": 301
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 900,
+              "manually_traversed": true,
+              "payload_sha256": "04768641baa7f5fdeb10e742d055675bc2468c2fde98ec976a5b06d554200be7",
+              "preserved_newline_text_span_sha256": "006b079a5bcaa84415e11a6a203cd1d90421fd5898b0da892650c93d411f0452",
+              "raw_source_byte_span_sha256": "006b079a5bcaa84415e11a6a203cd1d90421fd5898b0da892650c93d411f0452",
+              "start_line": 601
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1200,
+              "manually_traversed": true,
+              "payload_sha256": "9e1f86b54a7cee87328ceb3370298d8e120deaaecd72a7a851825173b4f35eae",
+              "preserved_newline_text_span_sha256": "136e80863f2511b6aa0261ac23359a069a67c63e84ca282fda27a6edcf9e8905",
+              "raw_source_byte_span_sha256": "136e80863f2511b6aa0261ac23359a069a67c63e84ca282fda27a6edcf9e8905",
+              "start_line": 901
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1500,
+              "manually_traversed": true,
+              "payload_sha256": "85660eb2d66e55ac415a2b1af811d32e2a16301428896757f934b9117e6c0f40",
+              "preserved_newline_text_span_sha256": "62afdfee570966bc8e8c502f6a1c41e6a14f9e33a9dacb81e26a8a641991dbd1",
+              "raw_source_byte_span_sha256": "62afdfee570966bc8e8c502f6a1c41e6a14f9e33a9dacb81e26a8a641991dbd1",
+              "start_line": 1201
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1800,
+              "manually_traversed": true,
+              "payload_sha256": "e352074522b35bbca9b817bb991c50f239d018a7f344b49de7085d62919a9590",
+              "preserved_newline_text_span_sha256": "70bc81f1acb75af3693d6c001972b57fabee0508fd3c6a7804cb7ed7852371a8",
+              "raw_source_byte_span_sha256": "70bc81f1acb75af3693d6c001972b57fabee0508fd3c6a7804cb7ed7852371a8",
+              "start_line": 1501
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 2100,
+              "manually_traversed": true,
+              "payload_sha256": "8b8907781f30840046887db14d4efbe150850f2a44f59b84dae840c172b44b40",
+              "preserved_newline_text_span_sha256": "e0d72f6c274db92ad030abcc9281c4bb9586ce69b0469b29ce8e7da0dc2e7183",
+              "raw_source_byte_span_sha256": "e0d72f6c274db92ad030abcc9281c4bb9586ce69b0469b29ce8e7da0dc2e7183",
+              "start_line": 1801
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 2350,
+              "manually_traversed": true,
+              "payload_sha256": "70e4b07869912efb4d463ddad891e21c206273d5142c69a1d410da39bb6872fc",
+              "preserved_newline_text_span_sha256": "12d15ca40706095e73a6b90b1c0437ad3b670cbe2916ff3fd2ff15b8f3f84666",
+              "raw_source_byte_span_sha256": "12d15ca40706095e73a6b90b1c0437ad3b670cbe2916ff3fd2ff15b8f3f84666",
+              "start_line": 2101
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 2532,
+              "manually_traversed": true,
+              "payload_sha256": "c3858d0dee3c9f6055a4c31acf865db8113127e285fdf67c3f42ad4321d62872",
+              "preserved_newline_text_span_sha256": "c812c8f9d89d3eb25f6770ec34990a94c48ff41a5fb2a22e253aa81f897be096",
+              "raw_source_byte_span_sha256": "c812c8f9d89d3eb25f6770ec34990a94c48ff41a5fb2a22e253aa81f897be096",
+              "start_line": 2351
+            }
+          ],
+          "line_count": 2532,
+          "raw_sha256": "edd8db8ea58f5cb1f924dd3dad2ff1da42341c484af7ca1d59bdc3e3736c3b65",
+          "ref": {
+            "bytes": 111494,
+            "line_count": 2532,
+            "mtime_ns": 1789802276000000000,
+            "path": "../poly-assist/sources/arxiv/2609.22842v1/source/hall_janko_simple_group_icosian_leech_lattice-final.tex",
+            "reader_encoding": "plain",
+            "replacement_characters": 0,
+            "role": "primary_tex",
+            "root_document": true,
+            "sha256": "edd8db8ea58f5cb1f924dd3dad2ff1da42341c484af7ca1d59bdc3e3736c3b65",
+            "text_encoding": "utf-8-with-replacement",
+            "text_sha256": "edd8db8ea58f5cb1f924dd3dad2ff1da42341c484af7ca1d59bdc3e3736c3b65"
+          },
+          "replacement_characters": 0,
+          "role": "mathematical",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "edd8db8ea58f5cb1f924dd3dad2ff1da42341c484af7ca1d59bdc3e3736c3b65"
+        }
+      },
+      "persisted": true,
+      "reading_depth": "structural-read",
+      "title": "The Hall-Janko Simple Group and the Icosian Leech Lattice",
+      "unread_parts": []
+    },
+    "2609.22847v1": {
+      "bounded_controls": {
+        "code": "a=(1,0,0,0); a_prime=1; p=(a3,a2,0,-(sqrt(norm2-a1*a1)-a0))=(0,0,0,0). For size2 Jordan block, scalar q=j+k conjugation leaves real superdiagonal1; i*J has superdiagonali. Real algebra dimensions4n*n and8n*n differ.",
+        "results": [
+          {
+            "control": "printed scalar witness a=1",
+            "result": "p=0; asserted invertibility fails; isolated witness gap only"
+          },
+          {
+            "control": "printed Jordan equality for size2 block",
+            "result": "superdiagonals1 versus i; missing scaling witness"
+          },
+          {
+            "control": "full complex algebra isomorphism wording",
+            "result": "dimension mismatch; block-real image required"
+          }
+        ],
+        "scope": "Exact printed-identity checks, not theorem counterexamples or certification."
+      },
+      "card_count": 6,
+      "essential_assets_complete": true,
+      "limitations": [
+        "Complete decoded-source traversal is reading, not independent theorem certification. Imported results and empirical claims remain source-asserted; no atlas binding, native execution or automatic promotion.",
+        "Frozen raw/text hashes differ due100 replacement characters; full decoded traversal does not meet complete-depth authority. Mirror bytes unchanged; reopen only after authorized corrected decoding/source revision.",
+        "Source line80 calls M_n(H) isomorphic to all M_2n(C) as real algebras; dimensions4n\u00b2 versus8n\u00b2 show image must be restricted block-real subalgebra.",
+        "Lemma yingwen witness308 can be zero for a=1 although paper asserts nonzero; p=1 would repair that isolated branch, but no source rewrite or theorem certification.",
+        "i-Jordan printed equality760\u2013762 conjugates a block with superdiagonal1 then equates i times a block with superdiagonal1; nontrivial blocks need an additional diagonal scaling witness.",
+        "Right/left eigenvalue introductory formula139 has Ax omitted; orientation conventions vary in proof335\u2013339; lemma602 retains left i-eigenvalue wording; exact reconstruction needed.",
+        "QC1 imports nonsingular cocycle witness selection448 and quaternion complex similarity; unitary-congruence theorem900 and infinite-dimensional remark909 lack full proofs.",
+        "Nonnegative triangular induction excludes mu=0 at1286 and calls sqrt(lambda) positive1291 even when lambda=0; singular branch needs explicit handling.",
+        "Polar proof1574 assumes transformed A upper triangular without witness; block separation uses distinct nonnegative singular values. No conventional quaternion transpose anti-multiplicativity inferred."
+      ],
+      "members": {
+        "../poly-assist/sources/arxiv/2609.22847v1/source/00README.json": {
+          "actual_interval_union": [
+            [
+              1,
+              13
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 220,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 13,
+              "manually_traversed": true,
+              "payload_sha256": "65274019574ad1a0eacfc8c6aa0d56e89e033b11716b11ea2d997fd2eae8da95",
+              "preserved_newline_text_span_sha256": "2b9d6f88a2553d3fe9a7bd7ace3d17e33829b3525ebebe3f90275bca8b0d53a5",
+              "raw_source_byte_span_sha256": "2b9d6f88a2553d3fe9a7bd7ace3d17e33829b3525ebebe3f90275bca8b0d53a5",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 13,
+          "raw_sha256": "2b9d6f88a2553d3fe9a7bd7ace3d17e33829b3525ebebe3f90275bca8b0d53a5",
+          "ref": {
+            "line_count": 13,
+            "path": "../poly-assist/sources/arxiv/2609.22847v1/source/00README.json",
+            "sha256": "2b9d6f88a2553d3fe9a7bd7ace3d17e33829b3525ebebe3f90275bca8b0d53a5",
+            "text_sha256": "2b9d6f88a2553d3fe9a7bd7ace3d17e33829b3525ebebe3f90275bca8b0d53a5"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "2b9d6f88a2553d3fe9a7bd7ace3d17e33829b3525ebebe3f90275bca8b0d53a5"
+        },
+        "../poly-assist/sources/arxiv/2609.22847v1/source/i-conjugate.tex": {
+          "actual_interval_union": [
+            [
+              1,
+              1753
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 120771,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 200,
+              "manually_traversed": true,
+              "payload_sha256": "4241af3a31d73407561cf4fb13e6dbcdaa934fda7d953b46cb7f9bee04eb8f3b",
+              "preserved_newline_text_span_sha256": "1f504bded7261f32ec91aaa0aa5242cc6bedaed7c9b43781de48bae5fc8d0c0f",
+              "raw_source_byte_span_sha256": "1f504bded7261f32ec91aaa0aa5242cc6bedaed7c9b43781de48bae5fc8d0c0f",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 400,
+              "manually_traversed": true,
+              "payload_sha256": "6a6b13f566cd9963ce5212134a575c3a656e9fb9d25a9b968b310fea2f02f1de",
+              "preserved_newline_text_span_sha256": "4225ae1b66c0978c1883699e59d87c1ecf2788a0f91075be5d5e92991f4b5209",
+              "raw_source_byte_span_sha256": "4225ae1b66c0978c1883699e59d87c1ecf2788a0f91075be5d5e92991f4b5209",
+              "start_line": 201
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 600,
+              "manually_traversed": true,
+              "payload_sha256": "276112766790062299dc8494885faee2fc483fc9d450cdf29baaddca8c17fe42",
+              "preserved_newline_text_span_sha256": "5dda0e3eda628bea8f6a2fef0518a1ba54d792f5b06c33dd1906cc699d622ce3",
+              "raw_source_byte_span_sha256": "5dda0e3eda628bea8f6a2fef0518a1ba54d792f5b06c33dd1906cc699d622ce3",
+              "start_line": 401
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 800,
+              "manually_traversed": true,
+              "payload_sha256": "003cfb116df1e5c328b44861aa43c29c280c0735bf3992e8b7fea2b1e95df435",
+              "preserved_newline_text_span_sha256": "34dc9990d6f048d66f6d15c6147f7cd442d321697af31f6aefd7c57aeed19a03",
+              "raw_source_byte_span_sha256": "dff186ee0a5eef2dfdade40da9b062b2673c8c99c79de6467791aa3c4fe2dd1c",
+              "start_line": 601
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1000,
+              "manually_traversed": true,
+              "payload_sha256": "cc2d941c96a97632dbd25407e475dcea2994e659f73b3f5c9e82cf529ac551bc",
+              "preserved_newline_text_span_sha256": "c9d4f0e4a60bbfc37773f4289fdcc3e235bb814028d1c93088b4455ff16fd93a",
+              "raw_source_byte_span_sha256": "f63515678e3a505aa2c447bbfb7818a54cae258948cd915dd975db51e73880c6",
+              "start_line": 801
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1250,
+              "manually_traversed": true,
+              "payload_sha256": "328d9feda49f5a81fd2d823dc4d52130c5b04569f20b0685d8bb9e36e0d2a1ac",
+              "preserved_newline_text_span_sha256": "a42d1dfaac9a36e1e18f2a9b5bd964980bbce0f6ee6ad283bba9b28c73494f02",
+              "raw_source_byte_span_sha256": "a42d1dfaac9a36e1e18f2a9b5bd964980bbce0f6ee6ad283bba9b28c73494f02",
+              "start_line": 1001
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1500,
+              "manually_traversed": true,
+              "payload_sha256": "357f43c3adfb013bd285643ddf8b14530501ae4ef05521a6d5bf277c307e9f5c",
+              "preserved_newline_text_span_sha256": "0e9a90fb29f93dd47e203bc21de3d579ecddbf3cc7d093d5f941be039897512e",
+              "raw_source_byte_span_sha256": "0e9a90fb29f93dd47e203bc21de3d579ecddbf3cc7d093d5f941be039897512e",
+              "start_line": 1251
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1753,
+              "manually_traversed": true,
+              "payload_sha256": "0a46f1df4f9ad60ae1a2f7ff4ee90b1a714592222e55fab23721b73e61f6f4d7",
+              "preserved_newline_text_span_sha256": "b997207e2e419ebe0fd81ced4dc48450380a71ae2c3dc0c600ff3ebc09145cbf",
+              "raw_source_byte_span_sha256": "a3a125ac2deb261a8e0873fe7d548cca9f2c5ab5dfe1b5c779f1d67513ac4174",
+              "start_line": 1501
+            }
+          ],
+          "line_count": 1753,
+          "raw_sha256": "9ef1e9dfaae7a803545e2769b8dad186c12c1a279a74cb76af04440515f6545a",
+          "ref": {
+            "bytes": 120771,
+            "line_count": 1753,
+            "mtime_ns": 1789803127000000000,
+            "path": "../poly-assist/sources/arxiv/2609.22847v1/source/i-conjugate.tex",
+            "reader_encoding": "plain",
+            "replacement_characters": 100,
+            "role": "primary_tex",
+            "root_document": true,
+            "sha256": "9ef1e9dfaae7a803545e2769b8dad186c12c1a279a74cb76af04440515f6545a",
+            "text_encoding": "utf-8-with-replacement",
+            "text_sha256": "0f42e4ba7e5d376ea5d05a90152ae6b214c2c2fd6a5dd87a21b0854cda8578e8"
+          },
+          "replacement_characters": 100,
+          "role": "mathematical",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "0f42e4ba7e5d376ea5d05a90152ae6b214c2c2fd6a5dd87a21b0854cda8578e8"
+        }
+      },
+      "persisted": true,
+      "reading_depth": "incomplete",
+      "replacement_lines": [
+        {
+          "count": 51,
+          "line": 644
+        },
+        {
+          "count": 12,
+          "line": 824
+        },
+        {
+          "count": 25,
+          "line": 861
+        },
+        {
+          "count": 4,
+          "line": 1650
+        },
+        {
+          "count": 8,
+          "line": 1661
+        }
+      ],
+      "title": "$\\boldsymbol{i}$-conjugate for quaternionic matrices and related properties",
+      "unread_parts": [
+        "Frozen UTF-8 replacement decoding loses100 characters in mathematical/commented support at lines644,824,861,1650,1661. All1753 decoded lines traversed; original lost meanings not recovered or replaced."
+      ]
+    },
+    "2609.22855v1": {
+      "card_count": 6,
+      "essential_assets_complete": true,
+      "limitations": [
+        "Complete decoded-source traversal is reading, not independent theorem certification. Imported results and empirical claims remain source-asserted; no atlas binding, native execution or automatic promotion.",
+        "All 2,277 primary lines, macros, active/commented bibliography and README were read; there are no linked include files or visual assets.",
+        "The printed index convention, WLOD equality, moment claim, discount notation and several summation inequalities require repair. These defects do not certify a counterexample to an appropriately corrected theorem.",
+        "The finite and infinite regimes use different dependence assumptions; no ruin-probability statement or actuarial recommendation is inferred."
+      ],
+      "members": {
+        "../poly-assist/sources/arxiv/2609.22855v1/source/00README.json": {
+          "actual_interval_union": [
+            [
+              1,
+              13
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 218,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 13,
+              "manually_traversed": true,
+              "payload_sha256": "1a1fede1a361867e7d46b1d198436ba15f5c51c313b94abbce4db25a86249150",
+              "preserved_newline_text_span_sha256": "bc7bd749639be72782bb306eb85d42394a64d1edc501ff8a91a30314ca735a33",
+              "raw_source_byte_span_sha256": "bc7bd749639be72782bb306eb85d42394a64d1edc501ff8a91a30314ca735a33",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 13,
+          "raw_sha256": "bc7bd749639be72782bb306eb85d42394a64d1edc501ff8a91a30314ca735a33",
+          "ref": {
+            "line_count": 13,
+            "path": "../poly-assist/sources/arxiv/2609.22855v1/source/00README.json",
+            "sha256": "bc7bd749639be72782bb306eb85d42394a64d1edc501ff8a91a30314ca735a33",
+            "text_sha256": "bc7bd749639be72782bb306eb85d42394a64d1edc501ff8a91a30314ca735a33"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "bc7bd749639be72782bb306eb85d42394a64d1edc501ff8a91a30314ca735a33"
+        },
+        "../poly-assist/sources/arxiv/2609.22855v1/source/CKPW29V28.tex": {
+          "actual_interval_union": [
+            [
+              1,
+              2277
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 136488,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 260,
+              "manually_traversed": true,
+              "payload_sha256": "ff02d082009c7210de8fbba8303657f1e4a3f13a9fbaf9c817bfdb5838392f40",
+              "preserved_newline_text_span_sha256": "2db34a8f0cdabfd4ce39e491a4d4f25c631373ec7769095ac18c3343d0ab92b7",
+              "raw_source_byte_span_sha256": "2db34a8f0cdabfd4ce39e491a4d4f25c631373ec7769095ac18c3343d0ab92b7",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 500,
+              "manually_traversed": true,
+              "payload_sha256": "d4de841f2493b37417ab87578fde48f2007de6a8636950390f0b410a121e2bdf",
+              "preserved_newline_text_span_sha256": "edf78387e672e47b0e074194a166532e16419f1e21916f0d1fe17a9e454d29e9",
+              "raw_source_byte_span_sha256": "edf78387e672e47b0e074194a166532e16419f1e21916f0d1fe17a9e454d29e9",
+              "start_line": 261
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 750,
+              "manually_traversed": true,
+              "payload_sha256": "cdea7b1a5910586178fc20ce59351d4e73548a2e87b4e0b5679a09d09a2e7208",
+              "preserved_newline_text_span_sha256": "4981200755d246d4dc9f8e996afaf2d6fc17eaf18f00e1ee252260ac0c4e8997",
+              "raw_source_byte_span_sha256": "4981200755d246d4dc9f8e996afaf2d6fc17eaf18f00e1ee252260ac0c4e8997",
+              "start_line": 501
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1000,
+              "manually_traversed": true,
+              "payload_sha256": "ac9a38d8c6a424c952be3be4bb93ed01bc7939afe5760b9bb71c68c8b6cb7d71",
+              "preserved_newline_text_span_sha256": "1cfc52f5e5e4cd0f1ac8a5726bee9aca956de19def3978621978894605c00a98",
+              "raw_source_byte_span_sha256": "1cfc52f5e5e4cd0f1ac8a5726bee9aca956de19def3978621978894605c00a98",
+              "start_line": 751
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1250,
+              "manually_traversed": true,
+              "payload_sha256": "6066950f39963530e0d69fb953058510eb1fe6379b60006ffd0d0db50be268a6",
+              "preserved_newline_text_span_sha256": "b461f45a297eed5b9a608e6096d98304093a0fdd17f081edab8543ead3dd11a8",
+              "raw_source_byte_span_sha256": "b461f45a297eed5b9a608e6096d98304093a0fdd17f081edab8543ead3dd11a8",
+              "start_line": 1001
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1550,
+              "manually_traversed": true,
+              "payload_sha256": "90761d6d44a4767360517dcd88a9d13b89178ca12f9e939e9d01665311b8e539",
+              "preserved_newline_text_span_sha256": "0459a92392304d58794c52367bd15eef136fa562863ee989d46356484c50f55d",
+              "raw_source_byte_span_sha256": "0459a92392304d58794c52367bd15eef136fa562863ee989d46356484c50f55d",
+              "start_line": 1251
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1900,
+              "manually_traversed": true,
+              "payload_sha256": "650e5ea3f17f1e26c3ce69faa486210de37c5e30f510509a9e389adc48b25a9e",
+              "preserved_newline_text_span_sha256": "acb30a6ec863860c348dac902f4efde53cdc327674a033317b6da685132ae364",
+              "raw_source_byte_span_sha256": "acb30a6ec863860c348dac902f4efde53cdc327674a033317b6da685132ae364",
+              "start_line": 1551
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 2277,
+              "manually_traversed": true,
+              "payload_sha256": "2402426ed45a232d1d4c400e7e059281abc543a1b3d2328d22290fc2e1cfc3af",
+              "preserved_newline_text_span_sha256": "48ec9c74605e334c10876e6a82ccb59bdb07df28e310e461cf2219d5d9617402",
+              "raw_source_byte_span_sha256": "48ec9c74605e334c10876e6a82ccb59bdb07df28e310e461cf2219d5d9617402",
+              "start_line": 1901
+            }
+          ],
+          "line_count": 2277,
+          "raw_sha256": "ca9d338c3a9f0ed34c741be1ba4a9047e09c78e8fd8567c9ed0f265c18740ca4",
+          "ref": {
+            "bytes": 136488,
+            "line_count": 2277,
+            "mtime_ns": 1789803965000000000,
+            "path": "../poly-assist/sources/arxiv/2609.22855v1/source/CKPW29V28.tex",
+            "reader_encoding": "plain",
+            "replacement_characters": 0,
+            "role": "primary_tex",
+            "root_document": true,
+            "sha256": "ca9d338c3a9f0ed34c741be1ba4a9047e09c78e8fd8567c9ed0f265c18740ca4",
+            "text_encoding": "utf-8-with-replacement",
+            "text_sha256": "ca9d338c3a9f0ed34c741be1ba4a9047e09c78e8fd8567c9ed0f265c18740ca4"
+          },
+          "replacement_characters": 0,
+          "role": "mathematical",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "ca9d338c3a9f0ed34c741be1ba4a9047e09c78e8fd8567c9ed0f265c18740ca4"
+        }
+      },
+      "persisted": true,
+      "reading_depth": "structural-read",
+      "title": "Asymptotic estimations for a nonstandard bidimensional risk model with dependent claims and constant interest force",
+      "unread_parts": []
+    },
+    "2609.22862v1": {
+      "card_count": 6,
+      "essential_assets_complete": true,
+      "limitations": [
+        "Complete decoded-source traversal is reading, not independent theorem certification. Imported results and empirical claims remain source-asserted; no atlas binding, native execution or automatic promotion.",
+        "All 1,327 primary lines, linked references.bib 547, bu1.bbl 279, bu2.bbl 165 and README 29 were manually traversed. Packaging class/style headers only 1-40 each were inspected and explicitly excluded from mathematical coverage.",
+        "All five linked visuals were actually viewed; PDF pages were rendered only into /tmp with the pinned temporary renderer. Figures are source observations, not reproduced experiments.",
+        "Raw experimental datasets, code, trained checkpoints, split witnesses and structural coordinates are not included in the frozen source tree; empirical conclusions remain source asserted.",
+        "Scale uniqueness, empty-edge conventions, sequence identity guarantees and matched total parameter capacity require additional witnesses."
+      ],
+      "members": {
+        "../poly-assist/sources/arxiv/2609.22862v1/source/00README.json": {
+          "actual_interval_union": [
+            [
+              1,
+              29
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 542,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 29,
+              "manually_traversed": true,
+              "payload_sha256": "b230b93283449a2b090fa3a166c742559405c91853466bf7d5db4ec8765571fb",
+              "preserved_newline_text_span_sha256": "70c6192592ad22025f47af32a64e7c2f41ea43d76d62c1917d7580c0d2b1694f",
+              "raw_source_byte_span_sha256": "70c6192592ad22025f47af32a64e7c2f41ea43d76d62c1917d7580c0d2b1694f",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 29,
+          "raw_sha256": "70c6192592ad22025f47af32a64e7c2f41ea43d76d62c1917d7580c0d2b1694f",
+          "ref": {
+            "line_count": 29,
+            "path": "../poly-assist/sources/arxiv/2609.22862v1/source/00README.json",
+            "sha256": "70c6192592ad22025f47af32a64e7c2f41ea43d76d62c1917d7580c0d2b1694f",
+            "text_sha256": "70c6192592ad22025f47af32a64e7c2f41ea43d76d62c1917d7580c0d2b1694f"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "70c6192592ad22025f47af32a64e7c2f41ea43d76d62c1917d7580c0d2b1694f"
+        },
+        "../poly-assist/sources/arxiv/2609.22862v1/source/abbrvnat-jmgm.bst": {
+          "actual_interval_union": [
+            [
+              1,
+              40
+            ]
+          ],
+          "all_lines_manually_traversed": false,
+          "bytes": 28064,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 40,
+              "manually_traversed": true,
+              "payload_sha256": "3b8d5e4051c33df1ad6c3e7c019c7838497f1ed708fa51a3b198d2debc60261b",
+              "preserved_newline_text_span_sha256": "2331c8ffca09b512d7ab6b4bdfe40b6a4788c7f53a13d071f6bc276a09edd335",
+              "raw_source_byte_span_sha256": "2331c8ffca09b512d7ab6b4bdfe40b6a4788c7f53a13d071f6bc276a09edd335",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "Packaging license/interface header only, actual lines1\u201340; remaining class/style implementation not read and not included in mathematical coverage.",
+          "line_count": 1438,
+          "not_traversed_packaging_lines": [
+            [
+              41,
+              1438
+            ]
+          ],
+          "raw_sha256": "797ea12380d1f2ac634811fe3eb5d7d0a84da24128806eb2c33a85440f4cf6df",
+          "ref": {
+            "line_count": 1438,
+            "path": "../poly-assist/sources/arxiv/2609.22862v1/source/abbrvnat-jmgm.bst",
+            "sha256": "797ea12380d1f2ac634811fe3eb5d7d0a84da24128806eb2c33a85440f4cf6df",
+            "text_sha256": "797ea12380d1f2ac634811fe3eb5d7d0a84da24128806eb2c33a85440f4cf6df"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "797ea12380d1f2ac634811fe3eb5d7d0a84da24128806eb2c33a85440f4cf6df"
+        },
+        "../poly-assist/sources/arxiv/2609.22862v1/source/bu1.bbl": {
+          "actual_interval_union": [
+            [
+              1,
+              279
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 13052,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 279,
+              "manually_traversed": true,
+              "payload_sha256": "b36275df7cb461ad2df36dcd2406eac2175594422ed568d0dfd3af00966d9297",
+              "preserved_newline_text_span_sha256": "6b5dcbc9078bc8300942020afca3e0a605ba6e901e208aa16821478f3c7ca754",
+              "raw_source_byte_span_sha256": "6b5dcbc9078bc8300942020afca3e0a605ba6e901e208aa16821478f3c7ca754",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 279,
+          "raw_sha256": "6b5dcbc9078bc8300942020afca3e0a605ba6e901e208aa16821478f3c7ca754",
+          "ref": {
+            "line_count": 279,
+            "path": "../poly-assist/sources/arxiv/2609.22862v1/source/bu1.bbl",
+            "sha256": "6b5dcbc9078bc8300942020afca3e0a605ba6e901e208aa16821478f3c7ca754",
+            "text_sha256": "6b5dcbc9078bc8300942020afca3e0a605ba6e901e208aa16821478f3c7ca754"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "6b5dcbc9078bc8300942020afca3e0a605ba6e901e208aa16821478f3c7ca754"
+        },
+        "../poly-assist/sources/arxiv/2609.22862v1/source/bu2.bbl": {
+          "actual_interval_union": [
+            [
+              1,
+              165
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 7762,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 165,
+              "manually_traversed": true,
+              "payload_sha256": "0fdc8f339fd6f9a6aeb48f4ff7417ed7dfa0fe87741eb9fd316197d263811cbb",
+              "preserved_newline_text_span_sha256": "a8890fecac5521d853f8aa576b543012dec4694c18e6c9b066cd2baeeffdf02f",
+              "raw_source_byte_span_sha256": "a8890fecac5521d853f8aa576b543012dec4694c18e6c9b066cd2baeeffdf02f",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 165,
+          "raw_sha256": "a8890fecac5521d853f8aa576b543012dec4694c18e6c9b066cd2baeeffdf02f",
+          "ref": {
+            "line_count": 165,
+            "path": "../poly-assist/sources/arxiv/2609.22862v1/source/bu2.bbl",
+            "sha256": "a8890fecac5521d853f8aa576b543012dec4694c18e6c9b066cd2baeeffdf02f",
+            "text_sha256": "a8890fecac5521d853f8aa576b543012dec4694c18e6c9b066cd2baeeffdf02f"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "a8890fecac5521d853f8aa576b543012dec4694c18e6c9b066cd2baeeffdf02f"
+        },
+        "../poly-assist/sources/arxiv/2609.22862v1/source/elsarticle.cls": {
+          "actual_interval_union": [
+            [
+              1,
+              40
+            ]
+          ],
+          "all_lines_manually_traversed": false,
+          "bytes": 44541,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 40,
+              "manually_traversed": true,
+              "payload_sha256": "2e86509990f1d1f690fc796771e1f7a4b553a3189de7083324668f988a53f60a",
+              "preserved_newline_text_span_sha256": "00188fea245fe18d78ceccbe16e558a0f9ed926ac959e004fba9a298d485cc14",
+              "raw_source_byte_span_sha256": "00188fea245fe18d78ceccbe16e558a0f9ed926ac959e004fba9a298d485cc14",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "Packaging license/interface header only, actual lines1\u201340; remaining class/style implementation not read and not included in mathematical coverage.",
+          "line_count": 1379,
+          "not_traversed_packaging_lines": [
+            [
+              41,
+              1379
+            ]
+          ],
+          "raw_sha256": "23a341acd0e35c20148c836fc6e9251549aa45b059fc1750356ca2f3f11f3cb0",
+          "ref": {
+            "line_count": 1379,
+            "path": "../poly-assist/sources/arxiv/2609.22862v1/source/elsarticle.cls",
+            "sha256": "23a341acd0e35c20148c836fc6e9251549aa45b059fc1750356ca2f3f11f3cb0",
+            "text_sha256": "23a341acd0e35c20148c836fc6e9251549aa45b059fc1750356ca2f3f11f3cb0"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "23a341acd0e35c20148c836fc6e9251549aa45b059fc1750356ca2f3f11f3cb0"
+        },
+        "../poly-assist/sources/arxiv/2609.22862v1/source/main.tex": {
+          "actual_interval_union": [
+            [
+              1,
+              1327
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 100707,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 220,
+              "manually_traversed": true,
+              "payload_sha256": "1a288e98b442fd913b03694f8347cf2b8a977976dfee19c8a844b85d2a0858f9",
+              "preserved_newline_text_span_sha256": "74fbf3487fa1aa3639f8543d29c2e2fe8c06d3534cac02bce74b531fa4500f78",
+              "raw_source_byte_span_sha256": "74fbf3487fa1aa3639f8543d29c2e2fe8c06d3534cac02bce74b531fa4500f78",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 420,
+              "manually_traversed": true,
+              "payload_sha256": "7ec521dc0b79f5f164120356502249c5bcda8462dab01e54a29c14f985f3a572",
+              "preserved_newline_text_span_sha256": "25ceeb69040b2a29afa9b017acbd949ebc5d7d6f9e844d709fc0e176a3ffa0db",
+              "raw_source_byte_span_sha256": "25ceeb69040b2a29afa9b017acbd949ebc5d7d6f9e844d709fc0e176a3ffa0db",
+              "start_line": 221
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 620,
+              "manually_traversed": true,
+              "payload_sha256": "8e18256c8873148471941febd64bf599a86b78d3904d8d6b73169716b1513fae",
+              "preserved_newline_text_span_sha256": "a4c49677f78b95ebc930142eb11b803b83082bdd9666b31c2cb4595c4e9c9feb",
+              "raw_source_byte_span_sha256": "a4c49677f78b95ebc930142eb11b803b83082bdd9666b31c2cb4595c4e9c9feb",
+              "start_line": 421
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 820,
+              "manually_traversed": true,
+              "payload_sha256": "5cefba10e6ca6cb677c1f44fead812a1701fa13e55770b71c60bcb17de08d533",
+              "preserved_newline_text_span_sha256": "d59f4fc218ef993b788410617af727c0e5f418c862a77c3f75c1ec32935c77b2",
+              "raw_source_byte_span_sha256": "d59f4fc218ef993b788410617af727c0e5f418c862a77c3f75c1ec32935c77b2",
+              "start_line": 621
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1040,
+              "manually_traversed": true,
+              "payload_sha256": "0feb00f89ab593b1d8f1247b98367cc7a8c4ca866824ab07f37e740e4806d6df",
+              "preserved_newline_text_span_sha256": "7d5eac9a21ff7c68c6fa48a07bf100aa6fe3a5047d67a605c0c93fe8c5342727",
+              "raw_source_byte_span_sha256": "7d5eac9a21ff7c68c6fa48a07bf100aa6fe3a5047d67a605c0c93fe8c5342727",
+              "start_line": 821
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1327,
+              "manually_traversed": true,
+              "payload_sha256": "a1f0bc6c9be5f3c53ebfd2bb1c952c49d1d914b34244df453496a29a3921b90e",
+              "preserved_newline_text_span_sha256": "27a73c957c7a0d0bd4411d60d47c6a5b4e6fa39ff5f3824e4c8cc5addb1df509",
+              "raw_source_byte_span_sha256": "27a73c957c7a0d0bd4411d60d47c6a5b4e6fa39ff5f3824e4c8cc5addb1df509",
+              "start_line": 1041
+            }
+          ],
+          "line_count": 1327,
+          "raw_sha256": "35048805437762d588b3a7a7ccfb62844cb7844d81262d6734ed1ef3e40f21e0",
+          "ref": {
+            "bytes": 100707,
+            "line_count": 1327,
+            "mtime_ns": 1789804038000000000,
+            "path": "../poly-assist/sources/arxiv/2609.22862v1/source/main.tex",
+            "reader_encoding": "plain",
+            "replacement_characters": 0,
+            "role": "primary_tex",
+            "root_document": true,
+            "sha256": "35048805437762d588b3a7a7ccfb62844cb7844d81262d6734ed1ef3e40f21e0",
+            "text_encoding": "utf-8-with-replacement",
+            "text_sha256": "35048805437762d588b3a7a7ccfb62844cb7844d81262d6734ed1ef3e40f21e0"
+          },
+          "replacement_characters": 0,
+          "role": "mathematical",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "35048805437762d588b3a7a7ccfb62844cb7844d81262d6734ed1ef3e40f21e0"
+        },
+        "../poly-assist/sources/arxiv/2609.22862v1/source/references.bib": {
+          "actual_interval_union": [
+            [
+              1,
+              547
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 21142,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 275,
+              "manually_traversed": true,
+              "payload_sha256": "7703715b8f1eb9fc52aad19fcfa5530215680b60a18caa0b4cd3ebd465b1eb47",
+              "preserved_newline_text_span_sha256": "486099615513077c8ef5c42cecc9b10b95f41b77b4398a8e92592d3688e20001",
+              "raw_source_byte_span_sha256": "486099615513077c8ef5c42cecc9b10b95f41b77b4398a8e92592d3688e20001",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 547,
+              "manually_traversed": true,
+              "payload_sha256": "f4111d3c97a5290be94d4e43d9d92c5d15c9e5fee86f97a50da50b40d75104d1",
+              "preserved_newline_text_span_sha256": "4b68b91910adc3fe7c46aefcda5bd5897ff7f5fe90addab41f2ae728e34c5234",
+              "raw_source_byte_span_sha256": "4b68b91910adc3fe7c46aefcda5bd5897ff7f5fe90addab41f2ae728e34c5234",
+              "start_line": 276
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 547,
+          "raw_sha256": "0b6a11d46acbf831a3f5acb51b716f759d7b6c6e25d593fd47c18bae7878f5a1",
+          "ref": {
+            "line_count": 547,
+            "path": "../poly-assist/sources/arxiv/2609.22862v1/source/references.bib",
+            "sha256": "0b6a11d46acbf831a3f5acb51b716f759d7b6c6e25d593fd47c18bae7878f5a1",
+            "text_sha256": "0b6a11d46acbf831a3f5acb51b716f759d7b6c6e25d593fd47c18bae7878f5a1"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "0b6a11d46acbf831a3f5acb51b716f759d7b6c6e25d593fd47c18bae7878f5a1"
+        }
+      },
+      "persisted": true,
+      "reading_depth": "structural-read",
+      "title": "CurvFlow-DTA: dual-graph discrete Ricci curvature flow for drug--target affinity prediction",
+      "unread_parts": [],
+      "visual_assets": [
+        {
+          "bytes": 3910041,
+          "observation": "Viewed original PNG: separate per-entity cached drug/protein flow, pair horizon selector with 1536 features and ordered five/three encoder reads; fixed topology schematic, no empirical witness.",
+          "observed": true,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/home/ogi-agent/github/poly-assist/sources/arxiv/2609.22862v1/source/fig_architecture.png",
+              "render_sha256": "900680c709447b8fea7f2722afcb44460d9b667ac05b789390e7201f7286dbd2"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22862v1/source/fig_architecture.png",
+          "sha256": "900680c709447b8fea7f2722afcb44460d9b667ac05b789390e7201f7286dbd2"
+        },
+        {
+          "bytes": 368036,
+          "observation": "Viewed both pocket closeups on page 0: yellow ligands, blue pocket, red attribution and purple overlap; displayed AUPRC 0.198 versus degree 0.179 and 0.171 versus 0.122, enrichment 3.2 and 3.9. Colors illustrate selected examples without coordinate/ranking reproduction.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/fig_casestudy-0.png",
+              "render_sha256": "fe7d68ae61c335122ef3a8830e6db17bdaf97de7f2e4f277fa5853a8689d73b4"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22862v1/source/fig_casestudy.pdf",
+          "sha256": "ca89edc51ff6205ce5dae3c2b9b110a82389d2bd3f2ecc0d77f69ef5ca025069"
+        },
+        {
+          "bytes": 30041,
+          "observation": "Viewed all six panels on page 0: Davis affinity median 5, protein median 707, drug weight 454; KIBA medians 12,620,378, with long tails in lengths/weights.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/fig_dataset_stats-0.png",
+              "render_sha256": "a3bff3f111d49288c61e4ceda410ee8fd9a3bb3c1f169bf5afb1e53975b6b580"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22862v1/source/fig_dataset_stats.pdf",
+          "sha256": "337c9e717eeb681453f22305fa977996d52b7586a3629a907c211e3a0f74553b"
+        },
+        {
+          "bytes": 25410,
+          "observation": "Viewed page 0: training loss declines substantially below validation, validation plateaus; selected epochs 193 Davis and 230 KIBA, one seed only.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/fig_losscurve-0.png",
+              "render_sha256": "3f289cd7ef36995cefd02ad7debcfff7413d58a32d06118cb6ad6fc667f598d7"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22862v1/source/fig_losscurve.pdf",
+          "sha256": "eaaacdac8b368a1f78a7561d9b443d37c09f165a232a126e960fc35fe132ef45"
+        },
+        {
+          "bytes": 56425,
+          "observation": "Viewed page 0: Davis has dense measured-affinity 5 column and substantial residual scatter; KIBA clouds cluster near 10-15 with deviations from identity.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/fig_scatter-0.png",
+              "render_sha256": "903906f9daea80299606ce747c22190f72ed77bcfadd3e799fa07c395a79063e"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22862v1/source/fig_scatter.pdf",
+          "sha256": "8f14aaa236e598ef311042bd541a2325f807f76eca60a1b0817c13c2ab64c047"
+        }
+      ]
+    },
+    "2609.22864v1": {
+      "card_count": 8,
+      "essential_assets_complete": true,
+      "limitations": [
+        "Complete decoded-source traversal is reading, not independent theorem certification. Imported results and empirical claims remain source-asserted; no atlas binding, native execution or automatic promotion.",
+        "Every frozen mathematical line was manually traversed: main.tex196 and body.tex2033, including commented alternate proofs and method coefficients; refs.bib1257 and README17 were also fully read.",
+        "All twelve essential local PDF pages were rendered only into /tmp and actually viewed; raw and rendered hashes and page observations are embedded in the review.",
+        "The generic spectral/AP reasoning is fixed-wavenumber and fixed-step; no independent continuum or uniform-accuracy theorem is certified.",
+        "Separate supplementary coefficient material referred to at body392 is absent. The available commented ETD4RK/HO tables fail exact consistency controls, so the named method instantiation witness is incomplete.",
+        "External reproducibility code and raw numerical/timing outputs are not part of the frozen tree and were not downloaded."
+      ],
+      "members": {
+        "../poly-assist/sources/arxiv/2609.22864v1/source/00README.json": {
+          "actual_interval_union": [
+            [
+              1,
+              17
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 292,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 17,
+              "manually_traversed": true,
+              "payload_sha256": "4d007de18ce7e14de7dc6818128ce26d9770a15164fb3c025df2e6e57546724f",
+              "preserved_newline_text_span_sha256": "a44ce530aa1e0c4dd648b74f79c4f8bc096820ebb1d50db0e4b786ba5951a22b",
+              "raw_source_byte_span_sha256": "a44ce530aa1e0c4dd648b74f79c4f8bc096820ebb1d50db0e4b786ba5951a22b",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 17,
+          "raw_sha256": "a44ce530aa1e0c4dd648b74f79c4f8bc096820ebb1d50db0e4b786ba5951a22b",
+          "ref": {
+            "line_count": 17,
+            "path": "../poly-assist/sources/arxiv/2609.22864v1/source/00README.json",
+            "sha256": "a44ce530aa1e0c4dd648b74f79c4f8bc096820ebb1d50db0e4b786ba5951a22b",
+            "text_sha256": "a44ce530aa1e0c4dd648b74f79c4f8bc096820ebb1d50db0e4b786ba5951a22b"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "a44ce530aa1e0c4dd648b74f79c4f8bc096820ebb1d50db0e4b786ba5951a22b"
+        },
+        "../poly-assist/sources/arxiv/2609.22864v1/source/body.tex": {
+          "actual_interval_union": [
+            [
+              1,
+              2033
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 113691,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 240,
+              "manually_traversed": true,
+              "payload_sha256": "08bd86c51e73625c018092655d5182798d960a9efeced89c2413405b6d7e87e1",
+              "preserved_newline_text_span_sha256": "2ae31719221821a6c2333c0a7a662a94addcc2f5d46f75e8ff5c187826959a77",
+              "raw_source_byte_span_sha256": "2ae31719221821a6c2333c0a7a662a94addcc2f5d46f75e8ff5c187826959a77",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 500,
+              "manually_traversed": true,
+              "payload_sha256": "272add11580aee4bf47c036f47f756726d4598908dae96f06d8f254e55e670c4",
+              "preserved_newline_text_span_sha256": "ddeb5256529f75fa096742f4801d75662c08cdb70d3cc648a197c627c96b0c18",
+              "raw_source_byte_span_sha256": "ddeb5256529f75fa096742f4801d75662c08cdb70d3cc648a197c627c96b0c18",
+              "start_line": 241
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 740,
+              "manually_traversed": true,
+              "payload_sha256": "448b9cc674b0786db2fb1dd9eb6a1c68ab5cba674c300486a5c0245029855d1e",
+              "preserved_newline_text_span_sha256": "0e8932241936704472cfb36abc302855b80ece6ba387cb0490abb2f5c12ef667",
+              "raw_source_byte_span_sha256": "0e8932241936704472cfb36abc302855b80ece6ba387cb0490abb2f5c12ef667",
+              "start_line": 501
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1000,
+              "manually_traversed": true,
+              "payload_sha256": "177771b1780457cc3cc97e91dee187010362de615f625992ffb583d6a37d9434",
+              "preserved_newline_text_span_sha256": "7927d60c3f925010f8507984d673cb3bbd6d4356171fa744a3e3add43aa2663c",
+              "raw_source_byte_span_sha256": "7927d60c3f925010f8507984d673cb3bbd6d4356171fa744a3e3add43aa2663c",
+              "start_line": 741
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1250,
+              "manually_traversed": true,
+              "payload_sha256": "88cac071b6eb0d474f4129107f42d6f2f82d515d283fc07369a42ac0da7b8163",
+              "preserved_newline_text_span_sha256": "20ebffaa5593ea07c37bf5f309653b5c1ac539144323a9d09d2800a7daac7121",
+              "raw_source_byte_span_sha256": "20ebffaa5593ea07c37bf5f309653b5c1ac539144323a9d09d2800a7daac7121",
+              "start_line": 1001
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1500,
+              "manually_traversed": true,
+              "payload_sha256": "811e04edfe9a00bffb437833e17940ffb70bf63e71d3fb8b92bfa090d9002982",
+              "preserved_newline_text_span_sha256": "b9b288e60c0b0b073776a05e707913c5bdab4f1182fd727e2ceff701890274d3",
+              "raw_source_byte_span_sha256": "b9b288e60c0b0b073776a05e707913c5bdab4f1182fd727e2ceff701890274d3",
+              "start_line": 1251
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1770,
+              "manually_traversed": true,
+              "payload_sha256": "bf673adfbcdc46eeff4ee425c305a72c0661cd19d2b3639ecc342309b9546875",
+              "preserved_newline_text_span_sha256": "8d0527b835fda39112e1746be078ef2fdcb3ba1c0ce97dfcbdeeafa5f9bc24aa",
+              "raw_source_byte_span_sha256": "8d0527b835fda39112e1746be078ef2fdcb3ba1c0ce97dfcbdeeafa5f9bc24aa",
+              "start_line": 1501
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 2033,
+              "manually_traversed": true,
+              "payload_sha256": "43f9383346f4ec6befb00c90e2974b0199db975fc0b43bed28f3e40d7bb49623",
+              "preserved_newline_text_span_sha256": "5c1249c404c660060295ce59a256553077e3870f5c109e28ab8e03a3e14deb82",
+              "raw_source_byte_span_sha256": "5c1249c404c660060295ce59a256553077e3870f5c109e28ab8e03a3e14deb82",
+              "start_line": 1771
+            }
+          ],
+          "line_count": 2033,
+          "raw_sha256": "0720f1ea6cc11724179cda4110586e711b310d93e81744eb13a49cd0f32151f2",
+          "ref": {
+            "bytes": 113691,
+            "line_count": 2033,
+            "mtime_ns": 1789784166000000000,
+            "path": "../poly-assist/sources/arxiv/2609.22864v1/source/body.tex",
+            "reader_encoding": "plain",
+            "replacement_characters": 0,
+            "role": "primary_tex",
+            "root_document": false,
+            "sha256": "0720f1ea6cc11724179cda4110586e711b310d93e81744eb13a49cd0f32151f2",
+            "text_encoding": "utf-8-with-replacement",
+            "text_sha256": "0720f1ea6cc11724179cda4110586e711b310d93e81744eb13a49cd0f32151f2"
+          },
+          "replacement_characters": 0,
+          "role": "mathematical",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "0720f1ea6cc11724179cda4110586e711b310d93e81744eb13a49cd0f32151f2"
+        },
+        "../poly-assist/sources/arxiv/2609.22864v1/source/main.tex": {
+          "actual_interval_union": [
+            [
+              1,
+              196
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 6183,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 196,
+              "manually_traversed": true,
+              "payload_sha256": "a66aff2387611c1cfaef509e2dc0d3bd76b4b0c94522cfaf77762bd130b4c304",
+              "preserved_newline_text_span_sha256": "e95afc5676d73b82df4dc81e63a6877c504a232a7c4bbe5397dec1c1289ca69e",
+              "raw_source_byte_span_sha256": "e95afc5676d73b82df4dc81e63a6877c504a232a7c4bbe5397dec1c1289ca69e",
+              "start_line": 1
+            }
+          ],
+          "line_count": 196,
+          "raw_sha256": "e95afc5676d73b82df4dc81e63a6877c504a232a7c4bbe5397dec1c1289ca69e",
+          "ref": {
+            "bytes": 6183,
+            "line_count": 196,
+            "mtime_ns": 1789784166000000000,
+            "path": "../poly-assist/sources/arxiv/2609.22864v1/source/main.tex",
+            "reader_encoding": "plain",
+            "replacement_characters": 0,
+            "role": "primary_tex",
+            "root_document": true,
+            "sha256": "e95afc5676d73b82df4dc81e63a6877c504a232a7c4bbe5397dec1c1289ca69e",
+            "text_encoding": "utf-8-with-replacement",
+            "text_sha256": "e95afc5676d73b82df4dc81e63a6877c504a232a7c4bbe5397dec1c1289ca69e"
+          },
+          "replacement_characters": 0,
+          "role": "mathematical",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "e95afc5676d73b82df4dc81e63a6877c504a232a7c4bbe5397dec1c1289ca69e"
+        },
+        "../poly-assist/sources/arxiv/2609.22864v1/source/refs.bib": {
+          "actual_interval_union": [
+            [
+              1,
+              1257
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 37406,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 300,
+              "manually_traversed": true,
+              "payload_sha256": "41e797ec9d98ded0010880e5358492ec381e14c8217a440fd3388b934b630bde",
+              "preserved_newline_text_span_sha256": "8a7324b5338476a580d7f5254cab2a29c75a76ea5f11f5f37375960c74b25feb",
+              "raw_source_byte_span_sha256": "8a7324b5338476a580d7f5254cab2a29c75a76ea5f11f5f37375960c74b25feb",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 650,
+              "manually_traversed": true,
+              "payload_sha256": "1310f7e5c5c66cbf490179cba3c9ff97bbffaeb4e83cc600758ccd35c6ed5c29",
+              "preserved_newline_text_span_sha256": "aa20d9a328bde857fedd5b9d30507c25d2c4206e9e6e866daed905f882325db7",
+              "raw_source_byte_span_sha256": "aa20d9a328bde857fedd5b9d30507c25d2c4206e9e6e866daed905f882325db7",
+              "start_line": 301
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 950,
+              "manually_traversed": true,
+              "payload_sha256": "6a252e5e59dcbd89d9bed51811631329ade3bf0aee1a91024ab5bf46632ef025",
+              "preserved_newline_text_span_sha256": "25d6b148263f4c17cd721cbc69cc9476e959c37f4d1b749311a3ec85886f921e",
+              "raw_source_byte_span_sha256": "25d6b148263f4c17cd721cbc69cc9476e959c37f4d1b749311a3ec85886f921e",
+              "start_line": 651
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1257,
+              "manually_traversed": true,
+              "payload_sha256": "2a78052734ab5516d02e67a61c4f43bf5203e49d483f1ea6414fbd3bd7a4a0d7",
+              "preserved_newline_text_span_sha256": "2a78052734ab5516d02e67a61c4f43bf5203e49d483f1ea6414fbd3bd7a4a0d7",
+              "raw_source_byte_span_sha256": "2a78052734ab5516d02e67a61c4f43bf5203e49d483f1ea6414fbd3bd7a4a0d7",
+              "start_line": 951
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 1257,
+          "raw_sha256": "97ec246b760defa71a10a1376fb9eadcad3d4b47ee3f70dc244d8f6dfc3eaa24",
+          "ref": {
+            "line_count": 1257,
+            "path": "../poly-assist/sources/arxiv/2609.22864v1/source/refs.bib",
+            "sha256": "97ec246b760defa71a10a1376fb9eadcad3d4b47ee3f70dc244d8f6dfc3eaa24",
+            "text_sha256": "97ec246b760defa71a10a1376fb9eadcad3d4b47ee3f70dc244d8f6dfc3eaa24"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "97ec246b760defa71a10a1376fb9eadcad3d4b47ee3f70dc244d8f6dfc3eaa24"
+        }
+      },
+      "persisted": true,
+      "reading_depth": "incomplete",
+      "title": "Asymptotic-Preserving Exponential Integrators applied to the Hyperbolic Korteweg-de Vries System",
+      "unread_parts": [
+        "The separately referenced supplementary method-coefficient witness is not present in the frozen tree. Available commented ETD4RK and HO tables are fully read but inconsistent; the external reproducibility repository was not fetched."
+      ],
+      "visual_assets": [
+        {
+          "bytes": 53180,
+          "observation": "Viewed three panels page0: tau1e-2 through1e-8 curves nearly overlap along order2 guides for u,v,w over displayed finite time-step range.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/ETD2RK_AA_c_1.2_tf_5-0.png",
+              "render_sha256": "28e2df0c14ed84a94019edf038caa6c2ef89cf309e30751d58cbb57c6a76f01f"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/ETD2RK_AA_c_1.2_tf_5.pdf",
+          "sha256": "332b9f5a148f2986563580ff869c9e4965933a0fd3bb290f47fe7e167431ce5e"
+        },
+        {
+          "bytes": 51598,
+          "observation": "Viewed three panels page0: order4 trend with nonmonotone transitions for several tau and a small-step error floor; finite sampled evidence only.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/ETD4RK_AA_c_1.2_tf_5-0.png",
+              "render_sha256": "6a63e9e01d7f6a36d9f16084480674bb4b74f843e65b28513876a1c7f0af7ba8"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/ETD4RK_AA_c_1.2_tf_5.pdf",
+          "sha256": "98d4c6603929ca87ee34e3de338717a2afee4eb3910661e4642b6ef830f2a1d8"
+        },
+        {
+          "bytes": 48682,
+          "observation": "Viewed three panels page0: order4 trends for u,v,w, auxiliary curves retain tau-dependent deviations in transition range.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/HochbruckOstermann_AA_c_1.2_tf_5-0.png",
+              "render_sha256": "b081527e2e0eac1ee59ada798f463894de6e8ecacad71a1ab6cc91fa0362c825"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/HochbruckOstermann_AA_c_1.2_tf_5.pdf",
+          "sha256": "76e06100f68d38735e449752840e1a72119c950a1cf1f5fa7e593555ea476b47"
+        },
+        {
+          "bytes": 53364,
+          "observation": "Viewed page0: u roughly order2, while auxiliary v,w small-tau curves oscillate/plateau around1e-5 to1e-3 instead of common order2 decay.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/Lawson2b_AA_c_1.2_tf_5-0.png",
+              "render_sha256": "764db2969bdedcec59112abe3c6c6ac600c6854695dcd7a63e8ffa7e2988e014"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/Lawson2b_AA_c_1.2_tf_5.pdf",
+          "sha256": "cc0762ced6af5c51ff6dcf6c8739636b0aaa99f0b3e1073a4902eb4899754b9a"
+        },
+        {
+          "bytes": 51291,
+          "observation": "Viewed page0: u irregular tau-dependent fourth-order transitions and floor; v,w small-tau curves plateau irregularly around1e-4 to1e-3.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/Lawson4_AA_c_1.2_tf_5-0.png",
+              "render_sha256": "bda356de5647cb84f8e8e7c95efd5db12234a9a17869621fd5d0cca50cbdfa53"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/Lawson4_AA_c_1.2_tf_5.pdf",
+          "sha256": "38322d178334b18e1c06b8d4365359319c0e514b51c57fee274e73754159183f"
+        },
+        {
+          "bytes": 19347,
+          "observation": "Viewed page0: ETD2RK curve lies below/left of AGSA(3,4,2) at displayed u-error/runtime levels, tau1e-5 tf1.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/Pet_Runtime_Exp_vs_ImEx_tau_1.0e-05_order_2-0.png",
+              "render_sha256": "f037a81f0625dbecf992105f691a4c842047693f582297dac559ab4fd210a398"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/Pet_Runtime_Exp_vs_ImEx_tau_1.0e-05_order_2.pdf",
+          "sha256": "b52911d0895fca9fca8bf7411e9649b88e80bbc2754c160bae5b943de85680a1"
+        },
+        {
+          "bytes": 20074,
+          "observation": "Viewed page0: ETD3RK and ARK3(2)4L[2]SA close, ARS(4,4,3) higher runtime; all approach error floor near5e-8.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/Pet_Runtime_Exp_vs_ImEx_tau_1.0e-05_order_3-0.png",
+              "render_sha256": "53d858394722c2656772f113c87ab758a3de2b686fa236f26acf2939fd170148"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/Pet_Runtime_Exp_vs_ImEx_tau_1.0e-05_order_3.pdf",
+          "sha256": "996d685a166bceeb0ff694f73e10939b6ec8a5bc2af7154f56d0391e3564e700"
+        },
+        {
+          "bytes": 22048,
+          "observation": "Viewed page0: four methods converge to roughly5e-8 floor; recent ARK4(3)7L[2]SA competitive/better at strict tolerances. This is one machine/problem u-error comparison.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/Pet_Runtime_Exp_vs_ImEx_tau_1.0e-05_order_4-0.png",
+              "render_sha256": "2b7c3f0584db1a5fa812f2423c9c7dfd1d2695cb29d172f2d6686f81055640b9"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/Pet_Runtime_Exp_vs_ImEx_tau_1.0e-05_order_4.pdf",
+          "sha256": "63ac7ea72e9294b9191b5b78cf23b251838df43064f0fa3ac751241a8d28536b"
+        },
+        {
+          "bytes": 16795,
+          "observation": "Viewed page0: left tail roughly 1e-12 on 1e-11 vertical scale, smaller than zero-order example; no continuum certification.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/first_order_wp-0.png",
+              "render_sha256": "337708edfd539027e01c658cadcc7d5ceadc87579e24810d0f92d8f907b9783e"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/first_order_wp.pdf",
+          "sha256": "4440568eeb450bcf302d9217c59be31ce6d3737dab75abfa761f7d1ec57cb41b"
+        },
+        {
+          "bytes": 18883,
+          "observation": "Viewed page0: u has an oscillatory left tail about 2e-4, with exact/KdV curves near zero there; central soliton clipped by narrow vertical scale. No experiment reproduced.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/unprepared-0.png",
+              "render_sha256": "4a26172ae812301fdbd11bf90c656ce3b07daf79757f27b419edbcba8bcb05aa"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/unprepared.pdf",
+          "sha256": "1f4fd208482e6fdf0d6bb9765e9503bb599a99576efe36373b87e162fdc20718"
+        },
+        {
+          "bytes": 16038,
+          "observation": "Viewed page0: narrow 1e-12 vertical scale and tiny residual tail, source u/exact/KdV nearly coincide; no analytic uniform bound follows.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/wellprepared-0.png",
+              "render_sha256": "057b5bc54fce650bb087c7dac125dec7eed0d3499209b1285860de690798b646"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/wellprepared.pdf",
+          "sha256": "31b04d0384800e1fead50fcd56476c1d2dd1bb0f3df75fdf42fb710576921c29"
+        },
+        {
+          "bytes": 17271,
+          "observation": "Viewed page0: oscillatory left tail up to roughly 1e-7, central wave clipped; illustrates finite preparation residual.",
+          "observed": true,
+          "page_count": 1,
+          "pages": [
+            {
+              "observed": true,
+              "page": 0,
+              "render_path": "/tmp/poly-september-0193-visuals/zero_order_wp-0.png",
+              "render_sha256": "c666be64f8a4a802910ecd824d71160acf9d3fc0c6f86448a17b800d18c6d903"
+            }
+          ],
+          "path": "../poly-assist/sources/arxiv/2609.22864v1/source/img/zero_order_wp.pdf",
+          "sha256": "1f7f0c9e612beeef81fa22b062ac367558634dedbc0fb787b230490469586d7a"
+        }
+      ]
+    },
+    "2609.22875v1": {
+      "card_count": 6,
+      "essential_assets_complete": true,
+      "limitations": [
+        "Complete decoded-source traversal is reading, not independent theorem certification. Imported results and empirical claims remain source-asserted; no atlas binding, native execution or automatic promotion.",
+        "Uniform irreducible progression/twin estimates, function-field Mertens, integer congruence estimate and exponent-pair bound imported without proof here.",
+        "Integer r1 small-order density case omitted at881. Distinct-exponent lower count uses <=n where definition is <n; boundary adjustment should be reconstructed.",
+        "No figures/includes or external mathematical support. Full inline bibliography and README traversed.",
+        "Novelty/history and cited future bibliography dates are source attribution only."
+      ],
+      "members": {
+        "../poly-assist/sources/arxiv/2609.22875v1/source/00README.json": {
+          "actual_interval_union": [
+            [
+              1,
+              13
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 213,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 13,
+              "manually_traversed": true,
+              "payload_sha256": "c5bd5a62e724338acc07bd9344034387f1de9f870e45ee319dbc2d01f9df1f42",
+              "preserved_newline_text_span_sha256": "d1f6b1a71c9accb812ec5121d1fff7910c025ca7bb201948bacdb40941bc14e5",
+              "raw_source_byte_span_sha256": "d1f6b1a71c9accb812ec5121d1fff7910c025ca7bb201948bacdb40941bc14e5",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 13,
+          "raw_sha256": "d1f6b1a71c9accb812ec5121d1fff7910c025ca7bb201948bacdb40941bc14e5",
+          "ref": {
+            "line_count": 13,
+            "path": "../poly-assist/sources/arxiv/2609.22875v1/source/00README.json",
+            "sha256": "d1f6b1a71c9accb812ec5121d1fff7910c025ca7bb201948bacdb40941bc14e5",
+            "text_sha256": "d1f6b1a71c9accb812ec5121d1fff7910c025ca7bb201948bacdb40941bc14e5"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "d1f6b1a71c9accb812ec5121d1fff7910c025ca7bb201948bacdb40941bc14e5"
+        },
+        "../poly-assist/sources/arxiv/2609.22875v1/source/main.tex": {
+          "actual_interval_union": [
+            [
+              1,
+              973
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 48395,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 250,
+              "manually_traversed": true,
+              "payload_sha256": "30193cfdf420487b36a6901168e3234786b57a5debd5ea253d26f75ae6894830",
+              "preserved_newline_text_span_sha256": "e27c55ddde3ac61ef8e33dc441bad714bf497243f70aed7a82bb5850b8d20ba2",
+              "raw_source_byte_span_sha256": "e27c55ddde3ac61ef8e33dc441bad714bf497243f70aed7a82bb5850b8d20ba2",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 500,
+              "manually_traversed": true,
+              "payload_sha256": "1f90703983b132aa69fae05ec669768c2cb6be8d90579f7a4a2ab8d10016016f",
+              "preserved_newline_text_span_sha256": "5b3a000b5b0a394881d733db7196add0e452e190858b54f07f8efa04fb86c962",
+              "raw_source_byte_span_sha256": "5b3a000b5b0a394881d733db7196add0e452e190858b54f07f8efa04fb86c962",
+              "start_line": 251
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 750,
+              "manually_traversed": true,
+              "payload_sha256": "ebbedc91b29afbcf791ccd185364f927af5923a98d250f8fdc680f2027b2c71b",
+              "preserved_newline_text_span_sha256": "09dc4e16c0b984bf6dfc147ffd82321610d6bcbfbcb4accc26225d0f4e2b4e36",
+              "raw_source_byte_span_sha256": "09dc4e16c0b984bf6dfc147ffd82321610d6bcbfbcb4accc26225d0f4e2b4e36",
+              "start_line": 501
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 973,
+              "manually_traversed": true,
+              "payload_sha256": "6d846cac58567c18dfcfa16b0ff3fbcfeb46ff0a47d00ca0e78a95d1f1faac24",
+              "preserved_newline_text_span_sha256": "6d846cac58567c18dfcfa16b0ff3fbcfeb46ff0a47d00ca0e78a95d1f1faac24",
+              "raw_source_byte_span_sha256": "6d846cac58567c18dfcfa16b0ff3fbcfeb46ff0a47d00ca0e78a95d1f1faac24",
+              "start_line": 751
+            }
+          ],
+          "line_count": 973,
+          "raw_sha256": "37537b1139963204ec97fb6737b998eb6e30ae21a30f2b429d0578689e2c9d9f",
+          "ref": {
+            "bytes": 48395,
+            "line_count": 973,
+            "mtime_ns": 1789805842000000000,
+            "path": "../poly-assist/sources/arxiv/2609.22875v1/source/main.tex",
+            "reader_encoding": "plain",
+            "replacement_characters": 0,
+            "role": "primary_tex",
+            "root_document": true,
+            "sha256": "37537b1139963204ec97fb6737b998eb6e30ae21a30f2b429d0578689e2c9d9f",
+            "text_encoding": "utf-8-with-replacement",
+            "text_sha256": "37537b1139963204ec97fb6737b998eb6e30ae21a30f2b429d0578689e2c9d9f"
+          },
+          "replacement_characters": 0,
+          "role": "mathematical",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "37537b1139963204ec97fb6737b998eb6e30ae21a30f2b429d0578689e2c9d9f"
+        }
+      },
+      "persisted": true,
+      "reading_depth": "structural-read",
+      "title": "Romanoff type theorems for polynomials over finite fields",
+      "unread_parts": []
+    },
+    "2609.22877v1": {
+      "card_count": 6,
+      "essential_assets_complete": true,
+      "limitations": [
+        "Complete decoded-source traversal is reading, not independent theorem certification. Imported results and empirical claims remain source-asserted; no atlas binding, native execution or automatic promotion.",
+        "Hardy/Sobolev constants, profile existence/two-sided asymptotics, fractional homogeneous-function formula, compact embeddings, Brezis\u2013Lieb and strong minimum principle imported and not independently reconstructed.",
+        "Strict L2 and interaction margins essential; constants not uniform at mass threshold or colliding poles. lambda_geom is a sufficient lower endpoint, not a nonexistence classification.",
+        "Whole-space dilation sees total mass and can lower threshold below S_mu_max; no bounded-domain result transported to R^N.",
+        "All2082 primary lines, inline bibliography and13 README lines traversed; no essential external assets/includes."
+      ],
+      "members": {
+        "../poly-assist/sources/arxiv/2609.22877v1/source/00README.json": {
+          "actual_interval_union": [
+            [
+              1,
+              13
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 230,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 13,
+              "manually_traversed": true,
+              "payload_sha256": "538d57f6a0d9a3dfc4cf2c9ba418b6b6ea3b908e0bd4a8bbc526ed3f8f6a8bed",
+              "preserved_newline_text_span_sha256": "dee16582df2fa40878646837bd6a14e22e57b693ee8dfe34f783d55a1e8b9f95",
+              "raw_source_byte_span_sha256": "dee16582df2fa40878646837bd6a14e22e57b693ee8dfe34f783d55a1e8b9f95",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 13,
+          "raw_sha256": "dee16582df2fa40878646837bd6a14e22e57b693ee8dfe34f783d55a1e8b9f95",
+          "ref": {
+            "line_count": 13,
+            "path": "../poly-assist/sources/arxiv/2609.22877v1/source/00README.json",
+            "sha256": "dee16582df2fa40878646837bd6a14e22e57b693ee8dfe34f783d55a1e8b9f95",
+            "text_sha256": "dee16582df2fa40878646837bd6a14e22e57b693ee8dfe34f783d55a1e8b9f95"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "dee16582df2fa40878646837bd6a14e22e57b693ee8dfe34f783d55a1e8b9f95"
+        },
+        "../poly-assist/sources/arxiv/2609.22877v1/source/Multipolar_BN_problem.tex": {
+          "actual_interval_union": [
+            [
+              1,
+              2082
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 101041,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 300,
+              "manually_traversed": true,
+              "payload_sha256": "40f8209f8fe02b5677ce439319a6639f47b1d2203da7ed7d0fb28d6cead5325f",
+              "preserved_newline_text_span_sha256": "a263573b398d67b1c939a108b2cdf86a8ecf49bbae602978d9b9e00dc1648ea6",
+              "raw_source_byte_span_sha256": "a263573b398d67b1c939a108b2cdf86a8ecf49bbae602978d9b9e00dc1648ea6",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 600,
+              "manually_traversed": true,
+              "payload_sha256": "babad68711dc9fc46424786873df1f9d26ce921e33a730d344504015fde85ad0",
+              "preserved_newline_text_span_sha256": "f55a0f09662a0ba767951b4b5b282ef96c7ad330c69814cf961d7b02bf6fc153",
+              "raw_source_byte_span_sha256": "f55a0f09662a0ba767951b4b5b282ef96c7ad330c69814cf961d7b02bf6fc153",
+              "start_line": 301
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 900,
+              "manually_traversed": true,
+              "payload_sha256": "f70303ddf2c53b3e6daa0a2086d4d455911dfa641690def8ae5c3918a2dda31f",
+              "preserved_newline_text_span_sha256": "39eab82cbfbb1953e26cd543080d70bab11ed413ca6488bda20ad7acfa4f7b3c",
+              "raw_source_byte_span_sha256": "39eab82cbfbb1953e26cd543080d70bab11ed413ca6488bda20ad7acfa4f7b3c",
+              "start_line": 601
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1200,
+              "manually_traversed": true,
+              "payload_sha256": "cef69738c9dc22dc42c8a77814af1efb87468a77be1b23166c8687eb499c6d0c",
+              "preserved_newline_text_span_sha256": "55bb362a4da2242c19114e4298ab77596d7cd06411a1be4eb8e70757c89ea1d7",
+              "raw_source_byte_span_sha256": "55bb362a4da2242c19114e4298ab77596d7cd06411a1be4eb8e70757c89ea1d7",
+              "start_line": 901
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1500,
+              "manually_traversed": true,
+              "payload_sha256": "9dac2c1123879cadcddd7610d21c0fb7e08752ff4fc6670a3c58d9a521d059bc",
+              "preserved_newline_text_span_sha256": "2f8b57c5096f1e3a1ab4708ee2f9f7ecad2b4457b15a7bd6c791ea5702d0ff8f",
+              "raw_source_byte_span_sha256": "2f8b57c5096f1e3a1ab4708ee2f9f7ecad2b4457b15a7bd6c791ea5702d0ff8f",
+              "start_line": 1201
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1800,
+              "manually_traversed": true,
+              "payload_sha256": "40969aebc8c13b8fb53b2b7876b6bd592977e9bba504e847cb63ddfd7c938350",
+              "preserved_newline_text_span_sha256": "692e0315cf7206bc130fc2b124a8cb84d93001d826fc60a0d20fc5e0746c6017",
+              "raw_source_byte_span_sha256": "692e0315cf7206bc130fc2b124a8cb84d93001d826fc60a0d20fc5e0746c6017",
+              "start_line": 1501
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 2082,
+              "manually_traversed": true,
+              "payload_sha256": "d81163080f09cfe17cdd66f272f190c6c0f727d66bab9a00ef487261a48693a0",
+              "preserved_newline_text_span_sha256": "e07e44e6cbb4e8079231df584fe553f01e165003617c02bda16421cc8912ba69",
+              "raw_source_byte_span_sha256": "e07e44e6cbb4e8079231df584fe553f01e165003617c02bda16421cc8912ba69",
+              "start_line": 1801
+            }
+          ],
+          "line_count": 2082,
+          "raw_sha256": "46d35fb7bd4f61db3e6c56ae25e64eab3a15c9a608a17f3a9060173c416af2c0",
+          "ref": {
+            "bytes": 101041,
+            "line_count": 2082,
+            "mtime_ns": 1789806042000000000,
+            "path": "../poly-assist/sources/arxiv/2609.22877v1/source/Multipolar_BN_problem.tex",
+            "reader_encoding": "plain",
+            "replacement_characters": 0,
+            "role": "primary_tex",
+            "root_document": true,
+            "sha256": "46d35fb7bd4f61db3e6c56ae25e64eab3a15c9a608a17f3a9060173c416af2c0",
+            "text_encoding": "utf-8-with-replacement",
+            "text_sha256": "46d35fb7bd4f61db3e6c56ae25e64eab3a15c9a608a17f3a9060173c416af2c0"
+          },
+          "replacement_characters": 0,
+          "role": "mathematical",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "46d35fb7bd4f61db3e6c56ae25e64eab3a15c9a608a17f3a9060173c416af2c0"
+        }
+      },
+      "persisted": true,
+      "reading_depth": "structural-read",
+      "title": "A fractional Brezis-Nirenberg problem with multipolar Hardy potentials",
+      "unread_parts": []
+    },
+    "2609.22883v1": {
+      "card_count": 7,
+      "essential_assets_complete": true,
+      "limitations": [
+        "Complete decoded-source traversal is reading, not independent theorem certification. Imported results and empirical claims remain source-asserted; no atlas binding, native execution or automatic promotion.",
+        "No external includes or visual assets are present; all macros, inline bibliography and README were read.",
+        "Clock facts and martingale representation are imported, not verified. Several explicit estimate, derivative, copy-swap and normalization defects are retained as source proof debts.",
+        "The scalar variation control falsifies the printed derivative equation, not a corrected maximum principle. No optimal-control theorem is certified."
+      ],
+      "members": {
+        "../poly-assist/sources/arxiv/2609.22883v1/source/00README.json": {
+          "actual_interval_union": [
+            [
+              1,
+              13
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 228,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 13,
+              "manually_traversed": true,
+              "payload_sha256": "4e0e5a7906c18be7380fb7d9177f2126d3605809d8f4a73a1cfb012254f93818",
+              "preserved_newline_text_span_sha256": "8cdadad1c9502ed8017fbb8f4179e913e9f1d23a216997f372e5a53f8198f5ff",
+              "raw_source_byte_span_sha256": "8cdadad1c9502ed8017fbb8f4179e913e9f1d23a216997f372e5a53f8198f5ff",
+              "start_line": 1
+            }
+          ],
+          "inspection_scope": "All ancillary lines manually traversed; linked bibliography or README, not mathematical proof coverage.",
+          "line_count": 13,
+          "raw_sha256": "8cdadad1c9502ed8017fbb8f4179e913e9f1d23a216997f372e5a53f8198f5ff",
+          "ref": {
+            "line_count": 13,
+            "path": "../poly-assist/sources/arxiv/2609.22883v1/source/00README.json",
+            "sha256": "8cdadad1c9502ed8017fbb8f4179e913e9f1d23a216997f372e5a53f8198f5ff",
+            "text_sha256": "8cdadad1c9502ed8017fbb8f4179e913e9f1d23a216997f372e5a53f8198f5ff"
+          },
+          "replacement_characters": 0,
+          "role": "ancillary",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "8cdadad1c9502ed8017fbb8f4179e913e9f1d23a216997f372e5a53f8198f5ff"
+        },
+        "../poly-assist/sources/arxiv/2609.22883v1/source/Meanfield-SDE-arXiv.tex": {
+          "actual_interval_union": [
+            [
+              1,
+              2078
+            ]
+          ],
+          "all_lines_manually_traversed": true,
+          "bytes": 101500,
+          "chunks": [
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 300,
+              "manually_traversed": true,
+              "payload_sha256": "9f87d194d85080ea7094b3c54323eeabdcf50fec9e8d46f69643115716ca02a3",
+              "preserved_newline_text_span_sha256": "02f5b24d6d2fcf63334ad94a1e51bd4e7ba681b90514e809254710a44751f18b",
+              "raw_source_byte_span_sha256": "02f5b24d6d2fcf63334ad94a1e51bd4e7ba681b90514e809254710a44751f18b",
+              "start_line": 1
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 600,
+              "manually_traversed": true,
+              "payload_sha256": "b3970a98aee0eb37ac5130002b1777f626e062e30f9d894f466680b695711862",
+              "preserved_newline_text_span_sha256": "e8b01afd3d97cbc3d9a6ec70ed9ede8e3b94484a377d7378c64f423aefeb8c62",
+              "raw_source_byte_span_sha256": "e8b01afd3d97cbc3d9a6ec70ed9ede8e3b94484a377d7378c64f423aefeb8c62",
+              "start_line": 301
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 900,
+              "manually_traversed": true,
+              "payload_sha256": "cb080be32b7e343d7e49e5d8211e3bba929f34b82d07a00df14624182d6bb9fc",
+              "preserved_newline_text_span_sha256": "75cc1a022caaf70948cc3d9d8e2b8bc00f88e1072736b7167a2b6bc5de201a46",
+              "raw_source_byte_span_sha256": "75cc1a022caaf70948cc3d9d8e2b8bc00f88e1072736b7167a2b6bc5de201a46",
+              "start_line": 601
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1200,
+              "manually_traversed": true,
+              "payload_sha256": "324e15259b7444cd7fe7a6980ecdf039104ba9b0239f5965a95a1467911fa52f",
+              "preserved_newline_text_span_sha256": "364be2ce55119578148c9a69e357b4ff0736410ca7cc0c5020ea1b372517b979",
+              "raw_source_byte_span_sha256": "364be2ce55119578148c9a69e357b4ff0736410ca7cc0c5020ea1b372517b979",
+              "start_line": 901
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1500,
+              "manually_traversed": true,
+              "payload_sha256": "79c23f2f3583caca65ec1a6010d3a7fc38f020d4d4c6c1c705abe2d758746c9d",
+              "preserved_newline_text_span_sha256": "480f84937c577b6ecf2221c2a97dd3d89a08153ab5a9a433cbe9dd3cfa580ddb",
+              "raw_source_byte_span_sha256": "480f84937c577b6ecf2221c2a97dd3d89a08153ab5a9a433cbe9dd3cfa580ddb",
+              "start_line": 1201
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 1800,
+              "manually_traversed": true,
+              "payload_sha256": "1d56b7b4a3dd5d8b085a94882d4f19b1e8b9e1cbff4c3754dceb0ce0acba8b7d",
+              "preserved_newline_text_span_sha256": "e8d8935a8b242f2ac648342f252e534c5a18b3dea7f0061dc48f78561a4d0c42",
+              "raw_source_byte_span_sha256": "e8d8935a8b242f2ac648342f252e534c5a18b3dea7f0061dc48f78561a4d0c42",
+              "start_line": 1501
+            },
+            {
+              "delivered_untruncated": true,
+              "display": "one-based numbered read_source_text(ref).splitlines()",
+              "end_line": 2078,
+              "manually_traversed": true,
+              "payload_sha256": "d840375b4bcc366255d5cee2cf699126ed20a93c0e8d4de25e34c2dfef9608e3",
+              "preserved_newline_text_span_sha256": "786eaeb411e7e1f74a5753623ade04e64ded3037bc80e989adb62b6f8e437717",
+              "raw_source_byte_span_sha256": "786eaeb411e7e1f74a5753623ade04e64ded3037bc80e989adb62b6f8e437717",
+              "start_line": 1801
+            }
+          ],
+          "line_count": 2078,
+          "raw_sha256": "c8b43a1b049549bb27c862f9ed6aebc5447ed1e0d4d3dfe176567db444a3f2f7",
+          "ref": {
+            "bytes": 101500,
+            "line_count": 2078,
+            "mtime_ns": 1789806842000000000,
+            "path": "../poly-assist/sources/arxiv/2609.22883v1/source/Meanfield-SDE-arXiv.tex",
+            "reader_encoding": "plain",
+            "replacement_characters": 0,
+            "role": "primary_tex",
+            "root_document": true,
+            "sha256": "c8b43a1b049549bb27c862f9ed6aebc5447ed1e0d4d3dfe176567db444a3f2f7",
+            "text_encoding": "utf-8-with-replacement",
+            "text_sha256": "c8b43a1b049549bb27c862f9ed6aebc5447ed1e0d4d3dfe176567db444a3f2f7"
+          },
+          "replacement_characters": 0,
+          "role": "mathematical",
+          "source_and_chunk_pin_recheck": true,
+          "text_sha256": "c8b43a1b049549bb27c862f9ed6aebc5447ed1e0d4d3dfe176567db444a3f2f7"
+        }
+      },
+      "persisted": true,
+      "reading_depth": "structural-read",
+      "title": "Mean-field stochastic differential equations driven by sub-diffusions and their control problem",
+      "unread_parts": []
+    }
+  },
+  "protocol_pins": {
+    "AGENTS.md": "b33054b19d7e863e12eaa4e561cae61511c256c8f0be58d44593d0d6d725e0bb",
+    "literature/september-2026/reader-instructions.md": "c1573f1c4fd91c7eea9ad92a55fa1572f66a70793626ee21d675947abd068255",
+    "literature/september-2026/schema-review.md": "bf3b690ead2d2fcd26ef17f468b1f4a01c2f162639c0cd2b7f5412bc4743d2e7",
+    "theory346-scope.md": "0cd8028fae1840bc5e2403815d6776cd4f8725e6bb057c06d1ae5bdc592751d9"
+  },
+  "publication_attempted": false,
+  "reader_id": "exact-source-skeptical-orthogonal-resume-20261004-batch0193",
+  "role_provenance": {
+    "parent_hypotheses_consumed": false,
+    "prior_packets": "0188,22737,22749,22772 preserved byte-for-byte",
+    "publication_owner": "root",
+    "reason": "fresh-thread server cap",
+    "role": "NEW bounded independent exact-source skeptical orthogonal reader193",
+    "thread": "reused finished reader0188 thread"
+  },
+  "schema": "SeptemberIndependentReaderReview-v1",
+  "temporary_renderer": {
+    "configuration": {
+      "bytes": 5074153,
+      "corpus_writes": false,
+      "download_url": "https://files.pythonhosted.org/packages/7b/b6/cebacc1601ddfdcd1e6a1dc321533d215ceccf9b825fa9b91b11c6dc39fb/pypdfium2-5.13.0-py3-none-musllinux_1_2_x86_64.whl",
+      "package": "pypdfium2",
+      "paper_downloads": false,
+      "prior_attempt": "manylinux wheel rejected because glibc loader unavailable; use native musl wheel.",
+      "purpose": "Read-only rendering of already pinned local PDF assets, outside corpus.",
+      "schema": "SeptemberTemporaryRenderer-v1",
+      "sha256": "9c777edba28d1d5fd15435ed3a78ee2fdb93dd069be37cb53b559bc122793770",
+      "temporary_import_path": "/tmp/poly-september-pdf-renderer/9c777edba28d1d5fd15435ed3a78ee2fdb93dd069be37cb53b559bc122793770",
+      "version": "5.13.0",
+      "wheel": "pypdfium2-5.13.0-py3-none-musllinux_1_2_x86_64.whl"
+    },
+    "mirror_writes": false,
+    "outputs_under": "/tmp/poly-september-0193-visuals",
+    "procedure_ref": "literature/september-2026/reviews/resume-20261003-pdf-renderer.json",
+    "procedure_sha256": "2cb3e8670722c155ff45425f6f017ffec80c73f99d85489f473a54567580c048"
+  },
+  "tool_truncation": {
+    "initial_combined_protocol_assignment_output_truncated": true,
+    "repair": "Scope and reader instructions reread complete; schema read1-165 and166-325; all owned assignment refs reprinted in untruncated concise form. AGENTS complete within first command envelope. No source mathematics displayed in truncated call.",
+    "source_math_outputs_untruncated": true
+  },
+  "trajectory_lane": {
+    "evaluated": true,
+    "export": false,
+    "learned_gains_claimed": false,
+    "outcome": "no-change; raw source authority remains advisory",
+    "reinforcement_learning": false,
+    "training": false
+  },
+  "validation": {
+    "assignment_id": "batch-0193",
+    "assignment_missing_papers": [],
+    "assignment_source_count": 10,
+    "automatic_promotions": 0,
+    "composable": false,
+    "depths": {
+      "incomplete": 2,
+      "structural-read": 8
+    },
+    "mathematical_claims_verified": false,
+    "mechanism_count": 60,
+    "native_checker_calls": 0,
+    "partial": false,
+    "previous_histories_filtered_to_assignment": true,
+    "previous_mechanism_paths": [
+      "literature/september-2026/mechanisms/batch-0193-root.jsonl"
+    ],
+    "previous_reading_paths": [
+      "literature/september-2026/readings/batch-0193-root.jsonl"
+    ],
+    "publication_complete": true,
+    "schema": "SeptemberBatchValidation-v1",
+    "source_count": 10,
+    "theorem_verification": false,
+    "validation_scope": "fields, pinned source bytes, anchors and coverage attestations only"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "authority": "bounded independently reconstructed exact arithmetic; no source theorem certification",
+  "automatic_promotions": 0,
+  "code": "import json,hashlib,itertools\nfrom pathlib import Path\nfrom fractions import Fraction as F\nfrom math import factorial\ncontrols=[]\ndef receipt(name,result,scope):controls.append({'name':name,'passed':True,'result':result,'scope':scope})\n# F2[x]: g=x+1, p=x, every power has residue1. Strict degree is essential.\ndef pmul(a,b):\n c=0\n while b:\n  if b&1:c^=a\n  a<<=1;b>>=1\n return c\ndef ppow(a,n):\n c=1\n for _ in range(n):c=pmul(c,a)\n return c\nchecks=0\nfor n in range(2,9):\n for f in range(1<<n,1<<(n+1)):\n  for k in range(n):\n   power=ppow(3,k)\n   if f&1==1:\n    h=f^power;assert h&1==0 and h.bit_length()-1==n and h!=2;checks+=1\nassert (3^1)==2\nreceipt('22875_forbidden_F2_residue_and_degree_boundary',{'proper_divisor_checks':checks,'n_equals_deg_p_counterboundary':'g=x+1,f=x+1,k=0 gives f-1=x, irreducible'},'Finite proper-divisor instances; not global density or imported exponent-pair verification.')\n# Quaternion multiplication and the literally printed scalar/Jordan witness.\ndef qm(a,b):\n w,x,y,z=a;v,p,q,r=b\n return(w*v-x*p-y*q-z*r,w*p+x*v+y*r-z*q,w*q-x*r+y*v+z*p,w*r+x*q-y*p+z*v)\ni=(0,1,0,0);q=(0,0,1,1);qinv=(0,0,F(-1,2),F(-1,2));one=(1,0,0,0)\nassert qm(q,qinv)==one and qm(qm(q,one),qinv)==one and qm(i,one)!=one\na=(1,0,0,0);printed_p=(0,0,0,-(1-1));assert printed_p==(0,0,0,0)\nreceipt('22847_scalar_Jordan_and_real_dimension_guards',{'scalar_witness_p':[0,0,0,0],'conjugated_superdiagonal':one,'i_times_target_superdiagonal':i,'n2_real_dimensions':[16,32]},'Literal scalar witness, block equality and full complex algebra wording only; corrected spectral classification remains an obligation.')\n# Cutoff identity, valid for signed arguments too.\ncutoff_checks=0\nfor a,b,p,q in itertools.product([F(-2),F(-1,2),F(0),F(1,3),F(2)],repeat=4):\n assert (a*p-b*q)**2==(p-q)*(a*a*p-b*b*q)+p*q*(a-b)**2;cutoff_checks+=1\nassert F(2)*F(3,4)-2*F(3,4)==0\nreceipt('22877_exact_cutoff_identity_and_strict_L2_boundary',{'identity_checks':cutoff_checks,'critical_beta_equals_N_over_2_tail_exponent':-1},'Exact algebra and logarithmic-tail exponent; no fractional embedding, compactness or existence theorem certification.')\n# Deterministic clock S_t=t, b=0,delta=u,sigma=0,ubar=0,v=1.\nassert F(1)==F(1)*F(1) and F(1)!=F(0)\nkappa=F(1,10);x=F(40);C=F(1);a=F(1)\nlhs=(2*C*x*a+C*C*a*a)/kappa;rhs=x*x/4+5*C*C*a*a/kappa;assert lhs>rhs\nreceipt('22883_variation_Young_and_flat_clock_measures',{'true_variation_T1':'1','printed_variation_T1':'0','printed_Young_left':str(lhs),'printed_Young_right':str(rhs),'flat_interval_Z_dt_integral':'1','flat_interval_Z_dL_integral':'0'},'Literal derivative and bound obstructions; unit flat interval supplies dt/dL distinction, not a corrected maximum principle.')\n# A Pareto tail ratio has negative printed logarithmic exponent; WLOD equality also fails.\nq=F(1,3);lap=(q+q*q)/2;sum_two_lap=lap*lap;printed_same_variable=(q*q+q**4)/2\nassert lap*lap==sum_two_lap and lap!=printed_same_variable\nassert F(2)**(-3)==F(1,8) and F(2)**3==8\nreceipt('22855_Pareto_index_and_iid_Laplace_equality',{'Pareto_alpha3_ratio_v2':'1/8','printed_log_index':-3,'positive_index_assertion':3,'sqrt_iid_two_laplace':str(lap),'printed_E_same_variable_twice':str(printed_same_variable)},'Tail exponent identity and independent two-point interarrival obstruction at rate log3; no corrected discounted-tail theorem certification.')\n# The scale is nonunique even though every clipped output is identical.\nmetric=[F(100)]+[F(1,1000)]*4\nplateau=[]\nfor scale in [F(1,25),F(1),F(250)]:\n output=[min(F(4),max(F(1,4),scale*v))for v in metric];assert sum(output)/5==1;plateau.append({'scale':str(scale),'output':list(map(str,output))})\nreceipt('22862_scale_clipping_plateau',plateau,'Generic positive-input scale uniqueness fails; this is not evidence that the paper simulated this input.')\n# Printed zero-argument method consistency; radial projector identities replayed separately from frozen reader code.\nphi=[F(1,factorial(k))for k in range(4)]\nweights=[phi[1]-3*phi[2]+4*phi[3],2*phi[2]-4*phi[3],phi[2]-4*phi[3],4*phi[3]-9*phi[2]]\nassert sum(weights)==F(-7,2) and (phi[1]-phi[2])+phi[2]+phi[2]==F(3,2)\nreceipt('22864_printed_ETD_and_HO_consistency_rejection',{'ETD4_sum_b_at_zero':str(sum(weights)),'HO_stage4_sum':str(phi[1]+phi[2]),'required_each':'1'},'Targets only the frozen commented coefficient tables; generic fixed-grid AP mechanism and unavailable code kept separate.')\n# Degree14 two-place harmonic cancellation and the Q(sqrt5) separator determinant.\ndef qa(a,b):return(a[0]+b[0],a[1]+b[1])\ndef qn(a):return(-a[0],-a[1])\ndef qx(a,b):return(a[0]*b[0]+5*a[1]*b[1],a[0]*b[1]+a[1]*b[0])\ndef qs(a,k):return(a[0]*k,a[1]*k)\ndef qp(a,n):\n z=(F(1),F(0))\n for _ in range(n):z=qx(z,a)\n return z\nassert F(56)-F(7,8)*64==0 and -F(7,8)*24+F(21,136)*136==0\ntau=(F(1,2),F(1,2));rm=(F(1),F(-1,5));rp=(F(1),F(1,5))\ndef R(u,v):return qa(qa(qx(v,v),qs(qx(u,v),F(-7,8))),qs(qx(u,u),F(21,136)))\nr0=R((F(1),F(0)),(F(1),F(0)));det=qa(qa(R(rm,rp),qn(r0)),qx(qp(tau,10),qa(R(rp,rm),qn(r0))))\nassert det==(F(-2875,136),F(-1265,136)) and r0==(F(19,68),F(0))\nassert F(67,72576000)*F(2520,67)==F(360,10368000) and 525*2304==1209600\nreceipt('22842_two_place_separator_and_mass_category',{'degree14_Laplacian_coefficients':['0','0'],'D5_Qsqrt5_coefficients':list(map(str,det)),'mass_saturation':'1/28800','frame_order_upper_bound':1209600},'Exact scalar arithmetic and harmonic cancellation; no full scheme, code enumeration, lattice classification or imported Jordan theorem certification.')\nassert len(controls)==8\ncode=Path(__file__).read_text();out={'schema':'SeptemberRootLocalControls-v1','phase':'iz','authority':'bounded independently reconstructed exact arithmetic; no source theorem certification','automatic_promotions':0,'composable':False,'controls':controls,'code':code,'code_sha256':hashlib.sha256(code.encode()).hexdigest()}\ndest=Path('literature/september-2026/reviews/resume-20261003-phase-iz-local-controls.json')\nwith dest.open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint({'families':len(controls),'cutoff_checks':cutoff_checks,'F2_proper_divisor_checks':checks})\n",
+  "code_sha256": "18ccc36fc1d11c60df1adcb14a5682564778f831b17498426db82b3b4db06389",
+  "composable": false,
+  "controls": [
+    {
+      "name": "22875_forbidden_F2_residue_and_degree_boundary",
+      "passed": true,
+      "result": {
+        "n_equals_deg_p_counterboundary": "g=x+1,f=x+1,k=0 gives f-1=x, irreducible",
+        "proper_divisor_checks": 1792
+      },
+      "scope": "Finite proper-divisor instances; not global density or imported exponent-pair verification."
+    },
+    {
+      "name": "22847_scalar_Jordan_and_real_dimension_guards",
+      "passed": true,
+      "result": {
+        "conjugated_superdiagonal": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "i_times_target_superdiagonal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "n2_real_dimensions": [
+          16,
+          32
+        ],
+        "scalar_witness_p": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "scope": "Literal scalar witness, block equality and full complex algebra wording only; corrected spectral classification remains an obligation."
+    },
+    {
+      "name": "22877_exact_cutoff_identity_and_strict_L2_boundary",
+      "passed": true,
+      "result": {
+        "critical_beta_equals_N_over_2_tail_exponent": -1,
+        "identity_checks": 625
+      },
+      "scope": "Exact algebra and logarithmic-tail exponent; no fractional embedding, compactness or existence theorem certification."
+    },
+    {
+      "name": "22883_variation_Young_and_flat_clock_measures",
+      "passed": true,
+      "result": {
+        "flat_interval_Z_dL_integral": "0",
+        "flat_interval_Z_dt_integral": "1",
+        "printed_Young_left": "810",
+        "printed_Young_right": "450",
+        "printed_variation_T1": "0",
+        "true_variation_T1": "1"
+      },
+      "scope": "Literal derivative and bound obstructions; unit flat interval supplies dt/dL distinction, not a corrected maximum principle."
+    },
+    {
+      "name": "22855_Pareto_index_and_iid_Laplace_equality",
+      "passed": true,
+      "result": {
+        "Pareto_alpha3_ratio_v2": "1/8",
+        "positive_index_assertion": 3,
+        "printed_E_same_variable_twice": "5/81",
+        "printed_log_index": -3,
+        "sqrt_iid_two_laplace": "2/9"
+      },
+      "scope": "Tail exponent identity and independent two-point interarrival obstruction at rate log3; no corrected discounted-tail theorem certification."
+    },
+    {
+      "name": "22862_scale_clipping_plateau",
+      "passed": true,
+      "result": [
+        {
+          "output": [
+            "4",
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "scale": "1/25"
+        },
+        {
+          "output": [
+            "4",
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "scale": "1"
+        },
+        {
+          "output": [
+            "4",
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "scale": "250"
+        }
+      ],
+      "scope": "Generic positive-input scale uniqueness fails; this is not evidence that the paper simulated this input."
+    },
+    {
+      "name": "22864_printed_ETD_and_HO_consistency_rejection",
+      "passed": true,
+      "result": {
+        "ETD4_sum_b_at_zero": "-7/2",
+        "HO_stage4_sum": "3/2",
+        "required_each": "1"
+      },
+      "scope": "Targets only the frozen commented coefficient tables; generic fixed-grid AP mechanism and unavailable code kept separate."
+    },
+    {
+      "name": "22842_two_place_separator_and_mass_category",
+      "passed": true,
+      "result": {
+        "D5_Qsqrt5_coefficients": [
+          "-2875/136",
+          "-1265/136"
+        ],
+        "degree14_Laplacian_coefficients": [
+          "0",
+          "0"
+        ],
+        "frame_order_upper_bound": 1209600,
+        "mass_saturation": "1/28800"
+      },
+      "scope": "Exact scalar arithmetic and harmonic cancellation; no full scheme, code enumeration, lattice classification or imported Jordan theorem certification."
+    }
+  ],
+  "phase": "iz",
+  "schema": "SeptemberRootLocalControls-v1"
+}

@@ -86,3 +86,32 @@ The primary mathematical successor is chosen from actual mechanisms and
 missing native inputs found during this sweep. Source coverage does not
 replace the constructive Work2, object-per-dimension, fold and geometric
 compiler frontier; it supplies a broader reservoir for those campaigns.
+
+## Resumption after session recovery, 2026-10-03
+
+The full original objective resumes from commit
+`16e3140025904dd64df055aa465f26d850ee879c`, following the recovery of
+Work41141–41371. The frozen inventory still contains 3,140 targets. Phase IK
+published 1,842 receipts and 5,186 advisory cards; 1,298 targets across 138
+assignments remain pending. The abandoned thread stays paused; this thread
+owns continuation and serial publication.
+
+The [resumption baseline](literature/september-2026/reviews/resume-20261003-baseline.json)
+pins the inventory, assignment, atlas, grammar, benchmark and execution
+dependencies. The [pending queue](literature/september-2026/reviews/resume-20261003-pending-queue.json)
+is a frozen logistics snapshot, not a source-reading ledger. A fresh
+[blind sentinel](literature/september-2026/reviews/resume-20261003-blind-benchmark.json)
+preceded renewed corpus work. All fifteen broad benchmark gates remain open.
+
+First reconcile the unissued packets from batches 0143, 0170 and 0211 with
+source-specific independent reviews; then continue disjoint pending batches.
+Unfinished packets and missing companions do not count as published coverage.
+Commit coherent validated cohorts and retain individual reading shards and
+work records; create cumulative snapshots at cohort boundaries. Existing
+evidence and snapshots remain unchanged. The
+[trajectory-policy receipt](literature/september-2026/reviews/resume-20261003-trajectory-policy.json)
+checks the advisory boundary and keeps training closed.
+
+Closure still requires the entire inventory, honest source exceptions,
+independent source-fidelity and retrieval controls, and the final downstream
+adjudication synthesis. Resumption does not reduce the completion criteria.

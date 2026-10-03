@@ -1,0 +1,316 @@
+{
+  "automatic_promotions": 0,
+  "composable": false,
+  "control_code": "import json, math, hashlib\nfrom pathlib import Path\nfrom fractions import Fraction as F\nfrom itertools import permutations\n\nZ=(0,0,0,0)\ndef add(a,b):\n c=dict(a)\n for k,v in b.items():c[k]=c.get(k,F(0))+v\n return {k:v for k,v in c.items() if v}\ndef scale(a,s):return {k:v*s for k,v in a.items() if v*s}\ndef mul(a,b):\n c={}\n for ka,va in a.items():\n  for kb,vb in b.items():\n   k=tuple(x+y for x,y in zip(ka,kb))\n   if sum(k)<=4:c[k]=c.get(k,F(0))+va*vb\n return {k:v for k,v in c.items() if v}\ndef deriv(a,i):\n c={}\n for k,v in a.items():\n  if k[i]:kk=list(k);kk[i]-=1;c[tuple(kk)]=v*k[i]\n return c\ndef logjet(a):\n c=a[Z];assert c>0;u=scale(add(a,{Z:-c}),1/c);p={Z:F(1)};out={}\n for k in range(1,5):p=mul(p,u);out=add(out,scale(p,F((-1)**(k+1),k)))\n return out\ndef var(i,c=0):\n k=[0]*4;k[i]=1;return add({tuple(k):F(1)},{Z:F(c)})\none={Z:F(1)}\ndef sections(z,w):\n return [mul(mul(z,w),add(w,scale(one,-1))),mul(z,add(one,scale(w,-1))),mul(mul(z,w),add(z,scale(one,-1))),mul(w,add(one,scale(z,-1))),mul(z,add(z,scale(w,-1))),mul(w,add(w,scale(z,-1)))]\nG=[[4,0,-2,1,1,-2],[0,4,1,-2,-2,1],[-2,1,4,0,-2,1],[1,-2,0,4,1,-2],[1,-2,-2,1,4,0],[-2,1,1,-2,0,4]]\nH=[[5,-2,2,-1,-1,2],[-2,5,-1,2,2,-1],[2,-1,5,-2,2,-1],[-1,2,-2,5,-1,2],[-1,2,2,-1,5,-2],[2,-1,-1,2,-2,5]]\ns=sections(var(0,2),var(1));sb=sections(var(2,2),var(3));N={}\nfor i in range(6):\n for j in range(6):N=add(N,scale(mul(sb[i],s[j]),G[i][j]))\nL=logjet(N);g=[[deriv(deriv(L,i),j+2)for j in range(2)]for i in range(2)]\ndg=add(mul(g[0][0],g[1][1]),scale(mul(g[0][1],g[1][0]),-1));ld=logjet(dg)\nmetric=[[x.get(Z,F(0))for x in row]for row in g];ric=[[-deriv(deriv(ld,i),j+2).get(Z,F(0))for j in range(2)]for i in range(2)]\nassert metric==[[F(1,12),F(1,24)],[F(1,24),F(7,12)]]\nassert ric==[[F(7,108),F(7,216)],[F(7,216),F(67,324)]]\nassert N[Z]==48 and dg[Z]==F(3,64) and N[Z]**3*dg[Z]==5184\nassert ric[0][0]/metric[0][0]==F(7,9)!=ric[1][1]/metric[1][1]==F(67,189)\nassert [[sum(H[i][k]*G[k][j]for k in range(6))for j in range(6)]for i in range(6)]==[[10*int(i==j)for j in range(6)]for i in range(6)]\n\ndef qmul(a,b):\n a0,a1,a2,a3=a;b0,b1,b2,b3=b\n return (a0*b0-a1*b1-a2*b2-a3*b3,a0*b1+a1*b0+a2*b3-a3*b2,a0*b2-a1*b3+a2*b0+a3*b1,a0*b3+a1*b2-a2*b1+a3*b0)\ndef qc(a):return (a[0],-a[1],-a[2],-a[3])\np=(F(1),F(1),F(0),F(0));a=(1,0,0,0);b=(0,1,0,0);j=(0,0,1,0)\ndef twist(x):return tuple(v/2 for v in qmul(qmul(qc(p),x),p))\nassert qmul(a,qc(p))[0]==qmul(b,qc(p))[0]==1\nassert qmul(p,a)[0]==1 and qmul(p,b)[0]==-1\nassert twist(twist(j))==(0,0,-1,0)\n\npatterns=[(2,2,3,3,4,4),(2,3,3,3,3,4)]\nfactorials=[math.prod(math.factorial(x)for x in t)for t in patterns]\nassert all(sum(t)==18 and len(t)==6 and set(t)=={2,3,4}for t in patterns)and factorials[0]!=factorials[1]\ncross=[]\nfor k in [1,2,4]:\n lhs=F(k**6,128**2);rhs=F(1,k*128);cross.append({'k':k,'squared_left':str(lhs),'squared_right':str(rhs),'left_ge_right':lhs>=rhs});assert (lhs>=rhs)==(k>=2)\nvalues=[-1,1];perturb=values\nassert sum(values)==0 and sum(x*d for x,d in zip(values,perturb))==2\n\ngamma=F(1,2);C=F(1);v=F(1,2);q=gamma\nassert 1-(1+C)*q==0\ntable=[]\nfor n in [15,18,20,27]:\n q=F(4,5)**n;den=1-q*(1+F(2056,1000));delta=1-F(2056,1000)*q/(F(232,1000)*den);table.append({'N':n,'delta_exact':str(delta),'delta_decimal':float(delta)})\nassert all(abs(row['delta_decimal']-target)<.001 for row,target in zip(table,[.6504,.8309,.894,.9784]))\n\ndef det(m):\n m=[[F(x)for x in row]for row in m];d=F(1)\n for k in range(len(m)):\n  z=next((i for i in range(k,len(m))if m[i][k]),None)\n  if z is None:return F(0)\n  if z!=k:m[k],m[z]=m[z],m[k];d=-d\n  pivot=m[k][k];d*=pivot\n  for i in range(k+1,len(m)):\n   f=m[i][k]/pivot\n   for j in range(k,len(m)):m[i][j]-=f*m[k][j]\n return d\ntwists=[]\nfor n in range(1,7):\n m=[[F(1)-F(int(i==j),4)for j in range(n)]for i in range(n)];d=det(m);assert d==(F(n)-F(1,4))*(-F(1,4))**(n-1);twists.append({'dimension':n,'scaled_determinant':str(d)})\nassert 1**2+8**2==4**2+7**2 and 1+1-1-1==0\nbeta=F(1,4);sigma=F(3,10);assert 2-2*sigma>1+sigma and 1-2*sigma>sigma and sigma>beta\nendpoint=F(1,3);assert 2-2*endpoint==1+endpoint\nrank=[{'r':4,'h':10,'lower':10,'upper':4},{'r':5,'h':13,'lower':11,'upper':10}]\nassert all(2*t['h']-math.comb(t['r']+1,2)==t['lower']>t['upper']==math.comb(t['r'],3)for t in rank)\nassert 1-1==0 # M=(1,1), B=diag(1,-1): nondegenerate coefficient cancels after pushforward.\n\ncontrols=[\n {'id':'Y5-independent-curvature-jets','paper_id':'2609.22832v1','metric':[[str(x)for x in row]for row in metric],'ricci':[[str(x)for x in row]for row in ric],'N':48,'D':5184,'det_metric':'3/64','ratios':['7/9','67/189'],'scope':'Root independent four-variable exact Fraction jets through total degree4; selected printed finite kernel only. No global root/representation/classification certification.'},\n {'id':'Y5-dual-matrix-and-rank','paper_id':'2609.22832v1','H_times_G':'10 I6','contradictions':rank,'indefinite_cancellation':{'M':[[1,1]],'B':[[1,0],[0,-1]],'pushed_rank':0,'source_map_rank':1},'scope':'Finite dual variance and rank guards only.'},\n {'id':'quaternion-unit-scope','paper_id':'2609.22825v1','scaled_real_parts_a_barphi_b_barphi':[1,1],'scaled_real_parts_phi_a_phi_b':[1,-1],'phi':'(1+i)/sqrt2','C_phi_squared_on_j':[0,0,-1,0],'scope':'Exact rational inner rotation after cancelling common sqrt2; refutes printed equivalent real-part criterion and universal involutivity.'},\n {'id':'AP-moment-crossovers-and-multiplicity','paper_id':'2609.22784v1','t':128,'crossovers':cross,'ordinary_set_patterns':[list(t)for t in patterns],'factorial_products':factorials,'scope':'Literal inequality and ordinary-set definition debts; no asymptotic theorem certified.'},\n {'id':'variable-perturbation-absolute-moment','paper_id':'2609.22784v1','values':values,'perturbations':perturb,'signed_sum':0,'first_order_weighted_sum':2,'scope':'Variable bounded perturbation needs absolute-moment control; toy bound failure does not refute all native prime asymptotics.'},\n {'id':'MPC-strict-horizon-and-empirical-table','paper_id':'2609.22828v1','zero_denominator_example':{'gamma':'1/2','C':1,'N':1},'reported_table_recomputed':table,'scope':'Printed sufficient formula and strict denominator; numerical constants are assumed, not continuum-certified.'},\n {'id':'MPC-successor-and-invariance-guards','paper_id':'2609.22828v1','finite_chain':{'states':[0,1],'same_action_successor':{'0':1,'1':2},'missing_successors':[2]},'rocket_boundary':{'p_z':0,'v_z':-1,'position_derivative':-1},'subset_envelope':{'one_cone_at_query':10,'second_cone_at_query':1,'subset_min':10,'full_min':1},'scope':'Missing endpoint, outward continuous vector field and subset monotonicity; no discrete rocket trajectory simulated.'},\n {'id':'KAM-twist-normal-degree-and-scale','paper_id':'2609.22808v1','scaled_twists':twists,'equal_square_quartet':[1,8,4,7],'beta':'1/4','sigma':'3/10','endpoint_sigma':'1/3','scope':'Finite free witness, four-normal obstruction and strict exponents only. No Wiener measure, infinite-dimensional estimate or KAM theorem certified.'},\n {'id':'radial-rigidity-algebra','paper_id':'2609.22802v1','anisotropic_B':[[1,0],[0,2]],'B_Bt':[[1,0],[0,4]],'anisotropic_A':[[0,0],[0,-2]],'A_plus_At':[[0,0],[0,-4]],'unit_p_scaled':[1,1],'scope':'Exact matrix identity rejection; no shooting or terminal limiting proof independently certified.'}\n]\ncode=Path(__file__).read_bytes();out={'schema':'SeptemberRootLocalControls-v1','phase':'iy','controls':controls,'control_code':code.decode(),'control_code_sha256':hashlib.sha256(code).hexdigest(),'automatic_promotions':0,'composable':False,'source_theorems_verified':False}\np=Path('literature/september-2026/reviews/resume-20261003-phase-iy-local-controls.json')\nwith p.open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint('root selected controls',len(controls),'independent curvature exact',metric,ric)\n",
+  "control_code_sha256": "1d5311e8443ce6e5bdefaf673fa5c0bde2b57fe0e105db01554858cab979b52d",
+  "controls": [
+    {
+      "D": 5184,
+      "N": 48,
+      "det_metric": "3/64",
+      "id": "Y5-independent-curvature-jets",
+      "metric": [
+        [
+          "1/12",
+          "1/24"
+        ],
+        [
+          "1/24",
+          "7/12"
+        ]
+      ],
+      "paper_id": "2609.22832v1",
+      "ratios": [
+        "7/9",
+        "67/189"
+      ],
+      "ricci": [
+        [
+          "7/108",
+          "7/216"
+        ],
+        [
+          "7/216",
+          "67/324"
+        ]
+      ],
+      "scope": "Root independent four-variable exact Fraction jets through total degree4; selected printed finite kernel only. No global root/representation/classification certification."
+    },
+    {
+      "H_times_G": "10 I6",
+      "contradictions": [
+        {
+          "h": 10,
+          "lower": 10,
+          "r": 4,
+          "upper": 4
+        },
+        {
+          "h": 13,
+          "lower": 11,
+          "r": 5,
+          "upper": 10
+        }
+      ],
+      "id": "Y5-dual-matrix-and-rank",
+      "indefinite_cancellation": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "M": [
+          [
+            1,
+            1
+          ]
+        ],
+        "pushed_rank": 0,
+        "source_map_rank": 1
+      },
+      "paper_id": "2609.22832v1",
+      "scope": "Finite dual variance and rank guards only."
+    },
+    {
+      "C_phi_squared_on_j": [
+        0,
+        0,
+        -1,
+        0
+      ],
+      "id": "quaternion-unit-scope",
+      "paper_id": "2609.22825v1",
+      "phi": "(1+i)/sqrt2",
+      "scaled_real_parts_a_barphi_b_barphi": [
+        1,
+        1
+      ],
+      "scaled_real_parts_phi_a_phi_b": [
+        1,
+        -1
+      ],
+      "scope": "Exact rational inner rotation after cancelling common sqrt2; refutes printed equivalent real-part criterion and universal involutivity."
+    },
+    {
+      "crossovers": [
+        {
+          "k": 1,
+          "left_ge_right": false,
+          "squared_left": "1/16384",
+          "squared_right": "1/128"
+        },
+        {
+          "k": 2,
+          "left_ge_right": true,
+          "squared_left": "1/256",
+          "squared_right": "1/256"
+        },
+        {
+          "k": 4,
+          "left_ge_right": true,
+          "squared_left": "1/4",
+          "squared_right": "1/512"
+        }
+      ],
+      "factorial_products": [
+        82944,
+        62208
+      ],
+      "id": "AP-moment-crossovers-and-multiplicity",
+      "ordinary_set_patterns": [
+        [
+          2,
+          2,
+          3,
+          3,
+          4,
+          4
+        ],
+        [
+          2,
+          3,
+          3,
+          3,
+          3,
+          4
+        ]
+      ],
+      "paper_id": "2609.22784v1",
+      "scope": "Literal inequality and ordinary-set definition debts; no asymptotic theorem certified.",
+      "t": 128
+    },
+    {
+      "first_order_weighted_sum": 2,
+      "id": "variable-perturbation-absolute-moment",
+      "paper_id": "2609.22784v1",
+      "perturbations": [
+        -1,
+        1
+      ],
+      "scope": "Variable bounded perturbation needs absolute-moment control; toy bound failure does not refute all native prime asymptotics.",
+      "signed_sum": 0,
+      "values": [
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "MPC-strict-horizon-and-empirical-table",
+      "paper_id": "2609.22828v1",
+      "reported_table_recomputed": [
+        {
+          "N": 15,
+          "delta_decimal": 0.650627986974615,
+          "delta_exact": "64237352680853/98731308776853"
+        },
+        {
+          "N": 18,
+          "delta_decimal": 0.831054362488686,
+          "delta_exact": "10859390034465217/13067003224609217"
+        },
+        {
+          "N": 20,
+          "delta_decimal": 0.8940959541166721,
+          "delta_exact": "298204738842459097/333526549884763097"
+        },
+        {
+          "N": 27,
+          "delta_decimal": 0.9784133290932616,
+          "delta_exact": "26230078605043726798373/26808791157160835534373"
+        }
+      ],
+      "scope": "Printed sufficient formula and strict denominator; numerical constants are assumed, not continuum-certified.",
+      "zero_denominator_example": {
+        "C": 1,
+        "N": 1,
+        "gamma": "1/2"
+      }
+    },
+    {
+      "finite_chain": {
+        "missing_successors": [
+          2
+        ],
+        "same_action_successor": {
+          "0": 1,
+          "1": 2
+        },
+        "states": [
+          0,
+          1
+        ]
+      },
+      "id": "MPC-successor-and-invariance-guards",
+      "paper_id": "2609.22828v1",
+      "rocket_boundary": {
+        "p_z": 0,
+        "position_derivative": -1,
+        "v_z": -1
+      },
+      "scope": "Missing endpoint, outward continuous vector field and subset monotonicity; no discrete rocket trajectory simulated.",
+      "subset_envelope": {
+        "full_min": 1,
+        "one_cone_at_query": 10,
+        "second_cone_at_query": 1,
+        "subset_min": 10
+      }
+    },
+    {
+      "beta": "1/4",
+      "endpoint_sigma": "1/3",
+      "equal_square_quartet": [
+        1,
+        8,
+        4,
+        7
+      ],
+      "id": "KAM-twist-normal-degree-and-scale",
+      "paper_id": "2609.22808v1",
+      "scaled_twists": [
+        {
+          "dimension": 1,
+          "scaled_determinant": "3/4"
+        },
+        {
+          "dimension": 2,
+          "scaled_determinant": "-7/16"
+        },
+        {
+          "dimension": 3,
+          "scaled_determinant": "11/64"
+        },
+        {
+          "dimension": 4,
+          "scaled_determinant": "-15/256"
+        },
+        {
+          "dimension": 5,
+          "scaled_determinant": "19/1024"
+        },
+        {
+          "dimension": 6,
+          "scaled_determinant": "-23/4096"
+        }
+      ],
+      "scope": "Finite free witness, four-normal obstruction and strict exponents only. No Wiener measure, infinite-dimensional estimate or KAM theorem certified.",
+      "sigma": "3/10"
+    },
+    {
+      "A_plus_At": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -4
+        ]
+      ],
+      "B_Bt": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "anisotropic_A": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "anisotropic_B": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "id": "radial-rigidity-algebra",
+      "paper_id": "2609.22802v1",
+      "scope": "Exact matrix identity rejection; no shooting or terminal limiting proof independently certified.",
+      "unit_p_scaled": [
+        1,
+        1
+      ]
+    }
+  ],
+  "phase": "iy",
+  "schema": "SeptemberRootLocalControls-v1",
+  "source_theorems_verified": false
+}

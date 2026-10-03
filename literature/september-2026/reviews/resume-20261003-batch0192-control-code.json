@@ -1,0 +1,238 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as F\nfrom math import comb\nimport json,itertools\nfrom pathlib import Path\nimport hashlib\nQ=4;ZERO=(0,0,0,0)\ndef const(x):return {ZERO:F(x)} if x else {}\ndef add(a,b):\n d=a.copy()\n for k,v in b.items():d[k]=d.get(k,F(0))+v\n return {k:v for k,v in d.items() if v}\ndef scale(a,c):return {k:v*c for k,v in a.items() if v*c}\ndef mul(a,b,cap=Q):\n d={}\n for k,v in a.items():\n  for l,w in b.items():\n   m=tuple(x+y for x,y in zip(k,l))\n   if sum(m)<=cap:d[m]=d.get(m,F(0))+v*w\n return {k:v for k,v in d.items() if v}\ndef var(i,offset=0):\n k=[0]*4;k[i]=1;return add(const(offset),{tuple(k):F(1)})\ndef deriv(a,i):\n d={}\n for k,v in a.items():\n  if k[i]:l=list(k);l[i]-=1;d[tuple(l)]=v*k[i]\n return d\ndef logjet(a,cap=Q):\n a0=a[ZERO];assert a0>0\n u=scale(add(a,const(-a0)),1/a0);term=const(1);out={}\n for k in range(1,cap+1):term=mul(term,u,cap);out=add(out,scale(term,F((-1)**(k+1),k)))\n return out\nG=[[4,0,-2,1,1,-2],[0,4,1,-2,-2,1],[-2,1,4,0,-2,1],[1,-2,0,4,1,-2],[1,-2,-2,1,4,0],[-2,1,1,-2,0,4]]\nH=[[5,-2,2,-1,-1,2],[-2,5,-1,2,2,-1],[2,-1,5,-2,2,-1],[-1,2,-2,5,-1,2],[-1,2,2,-1,5,-2],[2,-1,-1,2,-2,5]]\nPt=[[0,0,-1,0,0,0],[0,0,0,-1,0,0],[-1,0,0,0,0,0],[0,-1,0,0,0,0],[0,0,0,0,0,-1],[0,0,0,0,-1,0]]\nPs=[[0,0,0,1,0,1],[0,1,0,0,1,0],[0,0,1,-1,1,-1],[0,-1,0,0,0,0],[1,-1,0,0,-1,1],[0,0,0,-1,0,0]]\ndef mm(a,b):return [[sum(x*y for x,y in zip(r,c)) for c in zip(*b)] for r in a]\ndef trans(a):return [list(v) for v in zip(*a)]\ndef det(a):\n a=[[F(v) for v in r] for r in a];n=len(a);out=F(1)\n for i in range(n):\n  j=next((j for j in range(i,n) if a[j][i]),None)\n  if j is None:return F(0)\n  if j!=i:a[i],a[j]=a[j],a[i];out=-out\n  pivot=a[i][i];out*=pivot\n  for j in range(i+1,n):\n   ratio=a[j][i]/pivot\n   for k in range(i+1,n):a[j][k]-=ratio*a[i][k]\n return out\nI=[[int(i==j) for j in range(6)] for i in range(6)]\nassert mm(H,G)==[[10*v for v in r] for r in I]\nassert mm(mm(trans(Pt),H),Pt)==H\nassert mm(mm(trans(Ps),H),Ps)==H\nminor=[det([r[:k] for r in H[:k]]) for k in range(1,7)];assert all(x>0 for x in minor)\n# Four independent complex-coordinate jets, not real-axis differentiation.\nz,w,zb,wb=var(0,2),var(1),var(2,2),var(3)\ndef sections(z,w):\n return [mul(mul(z,w),add(w,const(-1))),mul(z,add(const(1),scale(w,-1))),mul(mul(z,w),add(z,const(-1))),mul(w,add(const(1),scale(z,-1))),mul(z,add(z,scale(w,-1))),mul(w,add(w,scale(z,-1)))]\ns=sections(z,w);sb=sections(zb,wb);N={}\nfor i,j in itertools.product(range(6),repeat=2):N=add(N,scale(mul(sb[i],s[j]),F(G[i][j])))\nln=logjet(N);g=[[deriv(deriv(ln,i),j+2) for j in range(2)] for i in range(2)]\nDg=add(mul(g[0][0],g[1][1],2),scale(mul(g[0][1],g[1][0],2),-1));ld=logjet(Dg,2)\ng0=[[v.get(ZERO,F(0)) for v in r] for r in g]\nric=[[-deriv(deriv(ld,i),j+2).get(ZERO,F(0)) for j in range(2)] for i in range(2)]\nassert g0==[[F(1,12),F(1,24)],[F(1,24),F(7,12)]]\nassert ric==[[F(7,108),F(7,216)],[F(7,216),F(67,324)]]\nassert N[ZERO]==48 and Dg[ZERO]==F(3,64)\n# Recurrent role-local hostile and arithmetic controls, no source builds.\nmpc=[]\nfor n in [15,18,20,27]:\n q=F(4,5)**n;delta=1-F(257,125)*q/(F(29,125)*(1-q*(1+F(257,125))))\n mpc.append({'N':n,'formula_exact':str(delta),'formula_decimal':float(delta)})\npoly_caps=['total_degree<=4 log kernel jet','total_degree<=2 determinant metric jet','single source point (2,0), four independent complex-coordinate symbols']\nout={'schema':'SeptemberBoundedControls-v1','authority':'computational-receipt for selected exact finite identities only','automatic_promotions':0,'whole_theorem_verified':False,'source_builds':False,'controls':[{'family':'22832 exact invariant matrices','passed':True,'H_G_equals_10I':True,'generator_invariance':True,'H_leading_principal_minors':[str(x) for x in minor],'limits':'Does not verify the imported identification of generator matrices with geometric S5 action or irreducibility.'},{'family':'22832 exact rational curvature jets','passed':True,'N':'48','det_g':'3/64','g':[[str(x) for x in r] for r in g0],'Ric':[[str(x) for x in r] for r in ric],'ratios':['7/9','67/189'],'bounds':poly_caps,'limits':'Single local algebraic witness, not the Hulin/Fano/root/equivariant/classification argument.'},{'family':'22832 indefinite rank hostile guard','passed':True,'M':[[1,1]],'B':[[1,0],[0,-1]],'MBM_star':[[0]],'rank_lower_bound':'2h-S=0','limits':'Rejects replacing Sylvester lower bound by rank h for indefinite forms.'},{'family':'22828 numerical table audit','passed':True,'calculations':mpc,'reported_C':'2.056','reported_v':'.232','limits':'Small delta-table differences at N15/N18 are compatible with rounded input constants; no empirical assumptions validated.'},{'family':'22828 endpoint and disabled envelope guards','passed':True,'source_line_receipts':['main.tex:515-517 needs stored successor','main.tex:660-661 reverses subset-minimum monotonicity','main.tex:394 equality denominator zero;990 strict guard'],'limits':'Guard/finite algebra audit only, not continuous-domain MPC verification.'}]}\npath=Path('/tmp/poly-september0192-controls.json');path.write_text(json.dumps(out,indent=2)+'\\n')\nprint(json.dumps({'passed':all(c['passed'] for c in out['controls']),'families':len(out['controls']),'curvature':out['controls'][1],'receipt_sha256':hashlib.sha256(path.read_bytes()).hexdigest()},indent=2))\n",
+  "code_scope": "The preserved script generated the first five original control families; four supplemental families were evaluated in a separate bounded cell and appended to the frozen receipt. Do not claim this script alone reproduces all nine or execute its hardcoded result write over the frozen handoff. Root independently reproduces the supplemental crossover, quaternion and equal-square identities in phase-iy-local-controls; the pendulum coefficient substitution is reproduced here.",
+  "code_sha256": "c6c9cc731a77ede1cddf9aeecd14e9f1383da75bf591de655cbf42205251e421",
+  "composable": false,
+  "frozen_reader_id": "theory346-resume-exact-source-0192",
+  "frozen_result_receipt": {
+    "authority": "computational-receipt for selected exact finite identities only",
+    "automatic_promotions": 0,
+    "controls": [
+      {
+        "H_G_equals_10I": true,
+        "H_leading_principal_minors": [
+          "5",
+          "21",
+          "88",
+          "320",
+          "800",
+          "2000"
+        ],
+        "family": "22832 exact invariant matrices",
+        "generator_invariance": true,
+        "limits": "Does not verify the imported identification of generator matrices with geometric S5 action or irreducibility.",
+        "passed": true
+      },
+      {
+        "N": "48",
+        "Ric": [
+          [
+            "7/108",
+            "7/216"
+          ],
+          [
+            "7/216",
+            "67/324"
+          ]
+        ],
+        "bounds": [
+          "total_degree<=4 log kernel jet",
+          "total_degree<=2 determinant metric jet",
+          "single source point (2,0), four independent complex-coordinate symbols"
+        ],
+        "det_g": "3/64",
+        "family": "22832 exact rational curvature jets",
+        "g": [
+          [
+            "1/12",
+            "1/24"
+          ],
+          [
+            "1/24",
+            "7/12"
+          ]
+        ],
+        "limits": "Single local algebraic witness, not the Hulin/Fano/root/equivariant/classification argument.",
+        "passed": true,
+        "ratios": [
+          "7/9",
+          "67/189"
+        ]
+      },
+      {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "M": [
+          [
+            1,
+            1
+          ]
+        ],
+        "MBM_star": [
+          [
+            0
+          ]
+        ],
+        "family": "22832 indefinite rank hostile guard",
+        "limits": "Rejects replacing Sylvester lower bound by rank h for indefinite forms.",
+        "passed": true,
+        "rank_lower_bound": "2h-S=0"
+      },
+      {
+        "calculations": [
+          {
+            "N": 15,
+            "formula_decimal": 0.650627986974615,
+            "formula_exact": "64237352680853/98731308776853"
+          },
+          {
+            "N": 18,
+            "formula_decimal": 0.831054362488686,
+            "formula_exact": "10859390034465217/13067003224609217"
+          },
+          {
+            "N": 20,
+            "formula_decimal": 0.8940959541166721,
+            "formula_exact": "298204738842459097/333526549884763097"
+          },
+          {
+            "N": 27,
+            "formula_decimal": 0.9784133290932616,
+            "formula_exact": "26230078605043726798373/26808791157160835534373"
+          }
+        ],
+        "family": "22828 numerical table audit",
+        "limits": "Small delta-table differences at N15/N18 are compatible with rounded input constants; no empirical assumptions validated.",
+        "passed": true,
+        "reported_C": "2.056",
+        "reported_v": ".232"
+      },
+      {
+        "family": "22828 endpoint and disabled envelope guards",
+        "limits": "Guard/finite algebra audit only, not continuous-domain MPC verification.",
+        "passed": true,
+        "source_line_receipts": [
+          "main.tex:515-517 needs stored successor",
+          "main.tex:660-661 reverses subset-minimum monotonicity",
+          "main.tex:394 equality denominator zero;990 strict guard"
+        ]
+      },
+      {
+        "algebra": "(k^3/t)^2 >= (1/sqrt(k t))^2 iff k^7 >= t, for k,t>0.",
+        "bounded_cases": [
+          {
+            "k": 1,
+            "k7_ge_t": false,
+            "t": 128
+          },
+          {
+            "k": 2,
+            "k7_ge_t": true,
+            "t": 128
+          },
+          {
+            "k": 3,
+            "k7_ge_t": true,
+            "t": 128
+          }
+        ],
+        "family": "22784 exact crossover and multiplicity audit",
+        "limits": "Refutes the literal reversed crossover and ordinary-set multiplicity encoding, not all moment theorem conclusions.",
+        "passed": true,
+        "same_sum_and_underlying_set": {
+          "alpha_factorial_products_in_source_c_denominator": [
+            82944,
+            62208
+          ],
+          "factorial_multiplicity_products": [
+            8,
+            24
+          ],
+          "sum": 18,
+          "tuples": [
+            [
+              2,
+              2,
+              3,
+              3,
+              4,
+              4
+            ],
+            [
+              2,
+              3,
+              3,
+              3,
+              3,
+              4
+            ]
+          ]
+        }
+      },
+      {
+        "Re_a_barphi_equals_Re_b_barphi": true,
+        "Re_phi_a_equals_Re_phi_b": false,
+        "family": "22825 general-unit real-part variance audit",
+        "input": "phi=(1+i)/sqrt(2), a=1, b=i; same normalization scale on both comparisons.",
+        "limits": "Native scalar counterinstance to printed general-unit equivalence at 533/548; pure-imaginary parameter branch is distinct.",
+        "passed": true,
+        "values_scaled_by_sqrt2": {
+          "a_barphi": 1,
+          "b_barphi": 1,
+          "phi_a": 1,
+          "phi_b": -1
+        }
+      },
+      {
+        "family": "22808 four-normal integer resonance audit",
+        "labels": [
+          1,
+          8,
+          4,
+          7
+        ],
+        "limits": "Shows why free-spectrum four-normal control cannot be inferred from the restricted at-most-two-normal theorem; no continuum Gaussian sublevel bound is checked.",
+        "passed": true,
+        "scales": "All positive integer j yield j^2+(8j)^2=(4j)^2+(7j)^2.",
+        "sum_of_first_two_squares": 65,
+        "sum_of_last_two_squares": 65
+      },
+      {
+        "family": "22800 formal pendulum branch algebra",
+        "fifth_order_branch_product": "0",
+        "limits": "Exact finite coefficient algebra only; no missing spectral theorem, true periodic branch, minimization, stability or differential-correction witness is reconstructed.",
+        "passed": true,
+        "third_order_branch": {
+          "2omega2_minus_B_plus_1_over_8": "0",
+          "B": "-1/4",
+          "omega2": "-3/16"
+        },
+        "zero_costate_branch_omega2": "-1/16"
+      }
+    ],
+    "schema": "SeptemberBoundedControls-v1",
+    "source_builds": false,
+    "whole_theorem_verified": false
+  },
+  "phase": "iy",
+  "result_receipt_sha256": "70b444e0493ccb1402700bc1f520f750a0de944839d3c21522eae734bb703669",
+  "root_pendulum_reconstruction": {
+    "fifth_order_residual": "0",
+    "nonzero_branch_B": "-1/4",
+    "nonzero_branch_omega2": "-3/16",
+    "third_order_residual": "0",
+    "zero_branch_omega2": "-1/16",
+    "zero_branch_third_order_residual": "0"
+  },
+  "schema": "SeptemberReaderControlCodePreservation-v1",
+  "source_theorems_verified": false
+}

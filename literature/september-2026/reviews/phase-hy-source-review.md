@@ -1,0 +1,19 @@
+# PhaseHX–HY — finite correspondence folds and analytic algebraization
+
+Publications456–457 finish assignment0244: ten receipts/49 cards, nine structural and one explicitly incomplete. The newly read2609.24701v1 contributes nine advisory mechanisms after all5131 primary lines and279 generated bibliography lines were actually traversed. Its claimed arithmetic classification remains source-asserted; the backlog does not certify it.
+
+The most promising structures are complementary: a finite étale cover reconstructs base/fibre isogenies and a torsor action; correspondence saturation makes quotient outputs single-valued; Picard torsion corrects numerical common polarization; determinant saturation and a bounded convex body supply guarded invariant metrics; finite Fourier support makes a normalized rotation finite-order; finite orbit area and slice extension feed Kähler–Moishezon/GAGA algebraization. The arithmetic route uses strictly positive model atoms, equidistribution and nonarchimedean tubes to turn small abelian points into bi-finite geometric correspondences. A Dyck-word grammar becomes a finite support relation only after these independent semantic finiteness producers.
+
+None of these reductions erases its residual: keep covering subgroups and cocycles, effective-cycle multiplicities, Pic0 defects, compact rotations, Fourier coefficients and boundary graphs. An analytic support polytope is not the whole Fourier packet; finite support equivalence is not an identity of cycles. This makes the source a useful fold/Work2/poly/metric candidate without claiming a native atlas binding.
+
+Proof dependencies are explicit. Exceptional-map d-versus-d^l normalization is inconsistent as printed; the iterated cover has the analogous exponent issue. Reducible model fibres need a componentwise argument rather than the asserted unique Frobenius component. The general ramification lemma needs a named local/all-conjugate-place guard. Most importantly, the converse exceptional/CM proof does not display how virtual abelianity of the full backward field transfers through its finite torsor cover. Finite degree alone is not that producer. Dinh–Sibony analytic rigidity, equilibrium/lamination, quotient/purity, finite-area extension, GAGA and arithmetic equidistribution/index theorems are imported, not independently reconstructed. Long commented draft proofs are inactive.
+
+Publication456 retained an inaccurate navigation span for the final theorem. Publication457 is an append-only reading correction pointing to5051–5058 and4283–4291 and aligning the section map to actual headers. The initial bytes, cards and previous snapshot remain preserved; the current ledger selects the corrected receipt. This changes navigation, not the paper's mathematical authority.
+
+Reading v1 hash9a12c5d842e0711f92220a74e2ad211e8bc7c86ee57f1eb1a07a2dbdcc657d77; corrected v2 b26c68838017968915135fbfb1ab504ef30931eeee82a9cc200f1f31058ca149; cards01e7601699e377b6c8ffde91fa7486ae5efc920e3dad1045adbe1524058a6b72.
+
+Coverage1798 receipts /5061 cards /1342 pending;1748 structural +1 selected-deep +49 incomplete;1781 indexed families. Three frozen known-family questions rank1 with source pins and authority clamps; these are access checks, not blind discovery.
+
+Current ledgerc588e3bc4f3e25d6b28f00b86ba841311734d01ad004f3a9d87f8ad9e82478c6; backlogbcfe92ae62cddf884da98a3919271685556e132126d4fdb54519ecaf4f0bc2c6; shard manifested79d65b588a50e8dc84b8d3a0584ec825c3dffaed42f3e0e91b21a3faac4dd7; index563f4b7dc68dc6efca5692015a8da4b160e551808b05f33e569b16fd9d62a13c.
+
+Standing benchmarks unchanged. Corpus readers active; trajectory-policy lane evaluated only for authority boundaries, training0. Native checker calls, verified bindings and promotions0. Mirror stays read-only. Commits remain blocked by the established read-only Git metadata restriction. Full goal stays active because1342 source readings remain, plus honest incomplete-material debt.

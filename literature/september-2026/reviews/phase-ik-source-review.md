@@ -1,0 +1,19 @@
+# PhaseIK — preserved jets, source-aware gluing and one-time loss
+
+Publication 471 completes the ten-source Batch 0245 receipt handoff. The root actually traversed all 13,029 primary lines of 2609.24739v1, including every inverse appendix, the Nash–Moser application, geometric closure and Lean exposition. Three illustrative PDF figures were not rendered; captions and surrounding constructions were read. The row conservatively retains incomplete visual-asset depth, not an unread primary-text placeholder.
+
+Three advisory mechanism cards preserve distinct mathematical transitions:
+
+- A normalized first jet gives the correction-independent inverse pressure Hessian shape S = MMᵀ/2. Tangential tilt and scalar pressure amplitude disappear under this specific normalization; distinct eigenlines and Fourier harmonics can separate an already-constructed family.
+- Weak elliptic boundary residuals differ from physical conormal data by source-dependent Poisson-transpose moments. Physicalization precedes reference conormal conversion, both outward interface signs remain positive, and the outer Robin factor order is retained. At energy regularity there need not be a data-only physicalization.
+- Factoring the Cartesian inverse as RX G iotaY JY puts the regularity-changing source adapter outside the internal inverse composition. Every Leibniz term contains exactly one differentiated JY factor; its order is therefore paid once, conditional on actual graded inverse/retract identities.
+
+The paper's headline MHS existence and exact-symmetry theorem remains source-asserted. Visible AUTHOR QUERY comments flag mixed analytic product estimates, cap domains, invertible source reductions, all-order gluing, weighted principal estimates, angular smoothing, sharp/smooth cutoff distinctions and full-scale tame regularity. Base Neumann smallness is not automatically a full-scale inverse estimate. A finite cell-frequency cutoff leaves an infinite-dimensional transverse problem. The reading preserves these obligations rather than treating the later Nash–Moser application as independent verification of them.
+
+The elementary geometric observer calculation is separately interpretable: a local determinant margin is followed by a global universal-cover near-identity argument, and the critical-axis Hessian is calculated before a Fourier congruence separates symmetries. This observer does not itself construct an equilibrium. The Lean appendix displays definitions and statements; the external repository and its reported Lean 4.33.1 check were not inspected or compiled. No local formal-verification claim is made.
+
+Three frozen known-family access tests rank the expected paper first, with issued source pins and authority clamps rechecked. These tests establish access to known cards, not blind discovery, recall, native construction or a search-performance gain.
+
+Coverage is 1,842 receipts / 5,186 cards / 1,298 pending: 1,787 structural, 1 selected-deep and 54 incomplete; 1,825 indexed paper families. Reading SHA-256 ebef3b7e362397f08b0c78841aac10847e4f633ea1ef28a745811495530de13e; cards 76a1d05d5714fa43e6cbe6c0207a505b2c2f8e0231c906746c52d2ea0add9923. Ledger a94d1d6b8fe7c4fda1c1d307067edfca4a632ff7d6b5fab03f32edf7007c0bf5; backlog 53fe458d6cd3dbffb38c66c5be778e01c9422b7c568294ab201887cf938c1474; snapshot manifest 1ef7687f4a396011e1e4529d9e2e4d7dfaf2a7bc83ef54bb55017aaec6524ba1; disposable index d11e53fbb526a801f8bfaf8402fba6c1628fbddead56f867814664dc5d2acd40.
+
+Three fresh corpus-reader lanes remain active. All four standing benchmark clients are unchanged; no new native receiver, binding, checker call, trajectory training or automatic promotion. The mirror remains read-only and the complete September goal remains active. The execution environment has now changed from restricted to unrestricted filesystem access; the earlier Git write blocker can be rechecked for an ordinary coherent milestone commit without rewriting history.

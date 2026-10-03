@@ -1,0 +1,13 @@
+# PhaseIC — coupled optimization and bounded exponent projections
+
+Publications461–462 add two full primary-text readings:389 lines of2609.24722v1 and443 of2609.24724v1, plus the latter's short bibliography and native TikZ geometry. Five source-scoped cards become searchable. The Coulomb receipt is explicitly incomplete because its six essential numerical/structural PDFs remain unviewed; available-local-renderer checks were negative and no installation/download was made.
+
+The optimization source is empirical. It retains active–fixed long-range terms and mixes80% anomaly-targeting with20% random centers; this suggests a bounded search-budget pilot, not a proved relevance policy or complexity improvement. Polar-coordinate stationary points need Cartesian feasibility checks. Lowest-known energy is not global minimality; software is withheld. Local complex bond phase and amplitude are complementary, and mean absolute order is not absolute complex mean; numerical maps and datasets are not verified here.
+
+The divisor-graph paper gives a useful narrow-window prime-exponent projection, prime-seven bridge and explicit path-template candidate. Its printed coincidence signs disagree with the map's kernel(1,1,1), whose multiplicative shift is30. More seriously, positive small a−b log2(3) makes r2^a/3^b>r, not near1 forr>1. An inhomogeneous/orbit producer is missing from that sharpness step. Path starting-name/end-append and global simultaneous routing debts remain explicit. The conditional bridge proof depends on the half-open theorem; these are not verified infinite planarity or minor certificates.
+
+Coverage1810 receipts /5096 cards /1330 pending;1759 structural +1 selected-deep +50 incomplete;1793 indexed families. Four frozen known-family access questions rank1 with source pins and authority clamps. No blind discovery claim.
+
+Coulomb readingec2267d030446d9a6048eff23e541ea68a36079908848546257b0e288798609e; cardsc4e1ba909daddf5be268d4a110805acf8d42aefb779661813388e7e241837546. Divisor reading792c63a31add0cd7425bda158fa61d5a55a98cda3760670ad182014e32dfc3d0; cardsee47cbbe0d6552415681a0e4c009a782a99f77831f3ff96a9b4825f80c3110db. Ledger7c52698c32e6fe341ae89a5bdca31425dc7a519ea044dad776593e2323877e27; backloga980a4d9e775676958192f1fd931126946d3196dee994205a86fa0ff3fbb06e4; manifest44bcda5ec22b3a452a2730477ab820bf74dbdee9680ede31ad054735fabc839c; indexadfb4423287fd5e512292116fd7da2e6b2893aa68c1326b9026a78d1272fd96e.
+
+Standing benchmark clients unchanged; corpus readers active; trajectory-policy lane evaluated without training. Native calls/bindings/promotions0. Goal stays active, mirror read-only, existing Git metadata commit blocker unchanged.

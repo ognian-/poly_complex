@@ -1,0 +1,71 @@
+{
+  "automatic_promotions": 0,
+  "canonical_replay_equal": true,
+  "code": "from fractions import Fraction as F\nfrom math import comb,factorial\nfrom itertools import product\nimport json\nchecks=[]\ndef put(name,cases,assertions,scope):checks.append(dict(family=name,cases=cases,assertions=assertions,passed=True,scope=scope))\ndef k(N):return max(j for j in range(N+1) if max(5-j,0)+5*j<=N)\nrows=[]\nfor N in range(5,121):\n a=k(N);assert a==min((N-5)//4,N//5)\n if not N<4*a+9:rows.append([N,a,4*a+9-N])\nassert rows[0]==[29,5,0] and [34,6,-1] in rows\nput('Native derivative-depth guards',116,117,'Finite N5..120; first strict cutoff fails at29, negative remainder at34. No repaired extraction theorem.')\nassert 5<=9<4*2+9 and 2>1 and 4>=max(5-1,0) and 5>=5\nassert 4+5==9\nassert max(5-6,0)+5*6>4*6+5\nassert k(25)+2==7>k(29)+1==6\nassert comb(10,4)+comb(10,5)==462\nput('Partition exclusion, degree and formal mixed-jet obstruction',3,5,'Literal finite inequalities and a formal Gamma=identity specialization; no analytically realized PDE counterexample.')\ndef phase(power):return ((1,0),(0,1),(-1,0),(0,-1))[power%4]\ndef mul(a,b):return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])\nfor a,b in ((2,0),(1,1),(0,2)):\n assert mul(phase(a),phase(-b))==(((-1)**((a-b)//2)),0)\nfor a,b in ((1,0),(0,1)):\n cross=phase(3+a-b);printed=(((-1)**((1+a-b)//2)),0)\n assert cross==(-printed[0],-printed[1]) and cross!=printed\nput('Native class3 and class4 conjugate phases',5,5,'Integer-pair arithmetic; class3 phase passes, class4 printed subtraction is opposite to the J coefficient.')\ndef mm(a,b):return [[sum(x*y for x,y in zip(r,c)) for c in zip(*b)] for r in a]\nfor N in range(5,32,2):\n n=(N-1)//2;A=[[1,N],[-1,N+2]];B=[[F(N+2,2*N+2),F(-N,2*N+2)],[F(1,2*N+2),F(1,2*N+2)]]\n assert mm(A,B)==mm(B,A)==[[1,0],[0,1]]\n C=[[N,n+1,-n],[1,n+1,n],[-1,n+1,n+2]]\n assert C[0]==[(n+1)*x-n*y for x,y in zip(C[1],C[2])]\n assert mm(C,[[1],[-1],[1]])==[[0],[0],[0]]\n assert C[1][0]*C[2][1]-C[2][0]*C[1][1]!=0\nput('Reduced inversion and bounded singular alternate',14,56,'Exact finite rank-two obstruction within the printed probe family, without universal identifiability claims.')\ndef pq(N):\n kk=(N-5)//4;n0=N-4*kk;ps=F(1);qs=F(1)\n for t in range(kk+1):ps*=F(N+6,n0+4*t+6);qs*=F(1,n0+4*t+6)\n return ps,qs\nfor N in range(5,121):\n p,q=pq(N);kk=(N-5)//4\n assert p==(N+6)**(kk+1)*q and p-(N+5)*q>=q\n if N>=9:assert pq(N-4)[1]==(N+6)*q\n assert 1-F(N+5,N+6)==F(1,N+6)\np,q=pq(9);assert (p,q)==(F(15,11),F(1,165));assert q/p==F(1,225)!=F(1,15)\nput('Recursive products and actual reparametrized rate',116,346,'Algebra of printed products; positive exponents support only the guarded source limit, and do not certify the stronger stated final rate.')\ndef derivative(poly,slot):\n out={}\n for a,c in poly.items():\n  if a[slot]:\n   aa=list(a);aa[slot]-=1;aa=tuple(aa)\n   out[aa]=out.get(aa,F(0))+c*a[slot]\n return out\nfor kap in (3,5,7):\n n=(kap-1)//2\n g1={}\n for j in range(kap+2):g1[(kap+1-j,j,j,kap+1-j)]=F(-comb(kap+1,j),kap+1)\n g2={(n+1,n+1,n+1,n+1):F(-2**(kap+1),kap+1)}\n n1,n2=derivative(g1,1),derivative(g2,1)\n pure=(0,kap,kap+1,0);balanced=(n+1,n,n+1,n+1)\n assert n1[pure]==-1 and n2.get(pure,0)==0\n assert n1[balanced]==-comb(kap,n) and n2[balanced]==-2**kap\n assert n1[pure]*n2[balanced]-n2.get(pure,0)*n1[balanced]==2**kap\nput('Independently differentiated two-coupling potential',3,9,'Exact four-slot coefficient dictionaries; factorial conversion and inverse scattering remain separate analytic obligations.')\nfor T in (1,2,4,8,16):assert 2*T>T\nput('Literal unitary free-flow L1 target hostile bound',5,5,'For a unit-norm orbit the time integral on[-T,T] grows2T; not a continuum solver certificate.')\nOUTPUT=dict(schema='SeptemberRootFiniteControls-v1',paper_id='2609.23628v1',families=checks,\n family_count=len(checks),cases=sum(x['cases'] for x in checks),assertions=sum(x['assertions'] for x in checks),\n automatic_promotions=0,source_program_execution=False,analytic_estimates_verified=False)\nif __name__=='__main__':print(json.dumps(OUTPUT,sort_keys=True))\n",
+  "code_sha256": "e39e53a6f73a1b3051a8e146ee75f0a3bfbf14c07861e42d188a895a8444d29e",
+  "phase": "jv",
+  "results": {
+    "analytic_estimates_verified": false,
+    "assertions": 543,
+    "automatic_promotions": 0,
+    "cases": 262,
+    "families": [
+      {
+        "assertions": 117,
+        "cases": 116,
+        "family": "Native derivative-depth guards",
+        "passed": true,
+        "scope": "Finite N5..120; first strict cutoff fails at29, negative remainder at34. No repaired extraction theorem."
+      },
+      {
+        "assertions": 5,
+        "cases": 3,
+        "family": "Partition exclusion, degree and formal mixed-jet obstruction",
+        "passed": true,
+        "scope": "Literal finite inequalities and a formal Gamma=identity specialization; no analytically realized PDE counterexample."
+      },
+      {
+        "assertions": 5,
+        "cases": 5,
+        "family": "Native class3 and class4 conjugate phases",
+        "passed": true,
+        "scope": "Integer-pair arithmetic; class3 phase passes, class4 printed subtraction is opposite to the J coefficient."
+      },
+      {
+        "assertions": 56,
+        "cases": 14,
+        "family": "Reduced inversion and bounded singular alternate",
+        "passed": true,
+        "scope": "Exact finite rank-two obstruction within the printed probe family, without universal identifiability claims."
+      },
+      {
+        "assertions": 346,
+        "cases": 116,
+        "family": "Recursive products and actual reparametrized rate",
+        "passed": true,
+        "scope": "Algebra of printed products; positive exponents support only the guarded source limit, and do not certify the stronger stated final rate."
+      },
+      {
+        "assertions": 9,
+        "cases": 3,
+        "family": "Independently differentiated two-coupling potential",
+        "passed": true,
+        "scope": "Exact four-slot coefficient dictionaries; factorial conversion and inverse scattering remain separate analytic obligations."
+      },
+      {
+        "assertions": 5,
+        "cases": 5,
+        "family": "Literal unitary free-flow L1 target hostile bound",
+        "passed": true,
+        "scope": "For a unit-norm orbit the time integral on[-T,T] grows2T; not a continuum solver certificate."
+      }
+    ],
+    "family_count": 7,
+    "paper_id": "2609.23628v1",
+    "schema": "SeptemberRootFiniteControls-v1",
+    "source_program_execution": false
+  },
+  "schema": "SeptemberRootFiniteControls-v1",
+  "scope": "Root independently reconstructs finite23628 cutoff/partition/degree/phase/matrix/product/potential witnesses;23653 exact18families are preserved in their original helper packet. No continuum analytic theorem or repaired source theorem is certified.",
+  "source_program_execution": false
+}

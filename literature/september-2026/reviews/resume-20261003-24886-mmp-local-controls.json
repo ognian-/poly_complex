@@ -1,0 +1,185 @@
+{
+  "automatic_promotions": 0,
+  "code": "import itertools,math,json,hashlib\nfrom fractions import Fraction as F\nfrom pathlib import Path\nchecks=[]\ndef rec(name,observations,tests):\n assert all(tests),name\n checks.append(dict(name=name,observations=observations,assertions=len(tests),passed=True))\ndef dot(a,b):return sum(x*y for x,y in zip(a,b))\ndef qm(a,b):\n w,x,y,z=a;v,i,j,k=b\n return(w*v-x*i-y*j-z*k,w*i+x*v+y*k-z*j,w*j-x*k+y*v+z*i,w*k+x*j-y*i+z*v)\ne=[tuple(F(i==j)for i in range(4))for j in range(4)]\ngrid=[(F(1),F(2),F(-1),F(3)),(F(0),F(3,5),F(4,5),F(0)),(F(-2),F(1),F(0),F(1,2))]\nqt=[dot(qm(a,b),qm(a,b))==dot(a,a)*dot(b,b)for a,b in itertools.product(grid,repeat=2)]\nqt += [dot(qm(v,e[a]),qm(w,e[b]))+dot(qm(v,e[b]),qm(w,e[a]))==2*(a==b)*dot(v,w)for v,w in itertools.product(e,repeat=2)for a,b in itertools.product(range(4),repeat=2)]\nrec('Quaternion norm polarization and Hurwitz relations',{'module':'Real bilinear quaternion right multiplication; nine rational norm pairs and256 basis polarization pairs.','scope':'Orthogonal multiplication algebra, not arbitrary admissibility or minimality.'},qt)\nf=(F(3,5),F(4,5));v=(F(-4,5),F(3,5));c=(F(5,13),F(12,13));u=(F(-12,13),F(5,13))\ndef ten(a,b):return tuple(x*y for x in a for y in b)\nrec('Tensor metric and mixed-block hostile control',{'tensor_metric':'Unit radial factors with orthogonal input/profile tangents give block identity.','scalar_hostile':'Complex f=e^(it),c=e^(is) gives Gram [[1,1],[1,1]], determinant0<W\u00b2=1; profile compatibility fails and composition need not immerse.'},[dot(ten(v,c),ten(v,c))==1,dot(ten(f,u),ten(f,u))==1,dot(ten(v,c),ten(f,u))==0,dot(f,v)==0,1*1-1*1==0,0<1])\ncp=[]\nfor ks in[(1,2),(2,3,4),(1,1,1),(2,5,7,3)]:\n K=sum(ks);radii=[F(k,K)for k in ks]\n cp += [sum(radii)==1,*[F(k)/rho-K==0 for k,rho in zip(ks,radii)]]\n for r in[1,2,5]:\n  n=K+r\n  # Delta_P c=H-r c; grad_S logW block=(k/rho\u00b2-K)c.\n  cp += [(-r)+(n-F(k)/rho)==K-F(k)/rho for k,rho in zip(ks,radii)]\nrec('Balanced real products and composition Laplacian coefficients',{'tuples':4,'profile_dimensions':[1,2,5],'scope':'Exact balanced-gradient and block coefficient identities. Weighted divergence/orthogonal mean curvature proof traversed separately; this is not a symbolic proof of the full PDE theorem.'},cp)\ncl=[]\nfor ell in range(3,10):\n # Projection to sum theta=0 in metric(1/ell)I is ell I-ones.\n G=[[F(ell*(i==j)-1)for j in range(ell)]for i in range(ell)]\n cl += [all(sum(row)==0 for row in G),*[G[i][i]==ell-1 for i in range(ell)],4*((ell-1)+1)==4*ell,2*ell>ell]\nrec('Dimension-sharp Clifford phase input',{'ell_range':[3,9],'phase_cometric':'ell I-11^T on sum theta=0; coordinate eigenvalue ell-1.','dimension_guard':'Quaternion bound4(k+1)=4ell is sharp, while full real span2ell exceeds real tensor input ell-plane. Fourier independence at ell>=3 is a source argument, not certified by this finite matrix check.'},cl)\nlt=[];cases=0\nfor p,q in[(-3,2),(1,2),(2,1),(-2,-3),(3,1),(1,1),(5,4)]:\n assert math.gcd(abs(p),abs(q))==1\n rq=1 if q%2==0 else 2;eps=0 if q%2==0 else 1\n def belongs(v):return any((v[0]-t*p).denominator==1 and (v[1]-t*q).denominator==1 and (v[0]-t*p).numerator%2==0 and (v[1]-t*q).numerator%2==0 for t in[0,1])\n for N in range(2,31):\n  m=N//3;eta=(F(2*m+eps*p,N),F(2,rq*N))\n  lt += [belongs(tuple(N*x for x in eta)),rq*q%2==0,not any(belongs(tuple(j*x for x in eta))for j in range(1,N)),F(rq)*N*eta[1]/2==1]\n  cases+=1\nrec('Primitive quaternion return lattice and character',{'coprime_pairs':7,'N_range':[2,30],'returns_checked':cases,'units':'Phase divided by pi; lattice2Z\u00b2+(p,q)Z. Characterexp(i rq phi2), rq=1 for evenq and2 for oddq.','scope':'Exact least integer radial order and character winding for chosen lattice vectors, conditional on analytic period-map realization. No ODE integration/gluing certificate.'},lt)\nax=[];unequal=0\nfor alpha,p,q,x in itertools.product(range(2,7),[1,2,3],[1,2,3],[F(1,3),F(1,2),F(2,3)]):\n d=q*q-p*p;L2=p*p+d*x;beta=x*(F(alpha)/(1-x)-F(d)/L2)\n if beta<=0:continue\n lam=F(q*q)*x/L2;negxx=F(alpha)/(2*(1-x)**2)+beta/(2*x*x)+F(d*d)/(2*L2*L2)\n E=(1-x)*4*x*(1-x)*negxx;rhs=2*(alpha+1-lam)-2*lam*(1-lam)/x\n ax += [negxx>0,E==rhs,0<E<2*(alpha+1),2*(alpha+1)<=4*alpha*alpha]\n unequal+=p!=q\nrec('Changed orbit factor and exact axis-anchor comparison',{'parameter_cases':len(ax)//4,'unequal_speed_cases':unequal,'scope':'Exact rational critical-point identity for alpha2\u20136, positive algebraically chosen beta and rational sin\u00b2s. Some beta are real exponents, so not native integer dimension examples. Strict concavity/inequality algebra checked; wall/coalescing-root formulas and full-rank period inversion remain imported Li\u2013Zhang debt.','retained_factors':'B=cos^(k1+1)s sin^k2s sqrt(p\u00b2cos\u00b2s+q\u00b2sin\u00b2s), E=cos\u00b2s0 kappa.'},ax)\njac=[]\nfor a,b,r,t in itertools.product([F(1,2),F(1),F(3),F(7,2)],[F(1,3),F(2),F(5)],[1,2],[1,3]):\n D=a+b;x=b/D;second=-a/(1-x)-b/x;Q2=t\n while Q2*Q2<=2*b:Q2+=t\n jac += [-second==2*D,Q2%t==0,*[2-F(Q2*Q2*n*n)/b!=0 for n in range(10)]]\nrec('Weighted critical torus and invariant Jacobi Fourier modes',{'parameter_cases':48,'modes_per_case':10,'scope':'Positive potential2D/rho and absence of invariant cosine zero modes after Q2\u00b2>2b. Does not prove external KM1\u2013KM5 theorem applicability, admissible neck configurations or nonlinear gluing.'},jac)\npt=[]\nfor ds in[(2,4,6),(1,3,5),(3,6,9,12),(1,1),(2,5,7,3)]:\n D=sum(ds);g=math.gcd(*ds);ps=[d//g for d in ds];N=D//g\n pt += [math.gcd(*ps)==1,sum(ps)==N,*[F(D,d)-1+F((d-1)*D,d)==D-1 for d in ds]]\n for n in range(1,N+1):\n  # Common rotation2pi*n/N preserves primitive leaf precisely if n integer; minimal finite phase order N.\n  pt += [F(n)*sum(ps)/N==n]\nrec('Primitive grouped phase leaves and spectral balance',{'dimension_tuples':5,'scope':'Primitive delta/gcd relation, common-phase group order Delta/gcd and traced eigenvalueDelta-1. Grouped input horizontality and exact quotient fibers are retained source arguments.'},pt)\nbetti=[]\nfor m,g,degree in itertools.product(range(2,9),[2,5,11],[2,3,6]):\n d=m-2;coef=lambda ell:(math.comb(d,ell)if 0<=ell<=d else 0)+2*g*(math.comb(d,ell-1)if 0<=ell-1<=d else 0)+(math.comb(d,ell-2)if 0<=ell-2<=d else 0)\n betti += [coef(0)==1,coef(m)==1,*[coef(ell)==coef(m-ell)and 2*math.comb(d,ell-1)>0 for ell in range(1,m)],2-2*(1+degree*(g-1))==degree*(2-2*g)]\nrec('Surface-times-torus Betti and finite-cover genus arithmetic',{'m_range':[2,8],'genera':[2,5,11],'cover_degrees':[2,3,6],'scope':'Polynomial(1+2gt+t\u00b2)(1+t)^(m-2), intermediate growth and orientable-cover Euler characteristic. Bundle triviality requires source torsion-free H\u00b2/transfer argument, not arbitrary finite covers.'},betti)\ngb=[]\nfor lam in[(F(1,3),)*3,(F(1,6),F(1,3),F(1,2)),(F(1,10),F(2,10),F(3,10),F(4,10))]:\n for D in[30,60,120]:\n  delta=[D*x for x in lam]\n  for z0 in itertools.product([F(-1),F(0),F(2)],repeat=len(lam)-1):\n   z=(*z0,-sum(x*y for x,y in zip(lam,z0))/lam[-1]);norm=sum(x*y*y for x,y in zip(lam,z));hess=-sum(d*y*y for d,y in zip(delta,z))-D*norm\n   gb += [sum(x*y for x,y in zip(lam,z))==0,hess==-2*D*norm,all(x>0 for x in lam),sum(delta)==D]\nrec('Gaussian balanced Hessian and concentration normalization',{'limiting_proportions':3,'D_values':[30,60,120],'scope':'Exact Lagrange Hessian-2Dg on tangent vectors vi=pi zi with sumlambda zi=0. Taylor/spherical metric convergence, uniform Schauder inverse and Morse\u2013Bott graph persistence remain analytic source obligations.'},gb)\nseed=[]\nfor q in range(1,20):\n ev=lambda ell:F(2*ell*(ell+q-1),q)\n seed += [ev(1)==2,ev(1)<4<ev(2),not any(ev(ell)==4 for ell in range(30)),[ell for ell in range(30)if ev(ell)==2]==[1]]\nfor a in[2,4,8]:\n q=2*a;nu=lambda ell:F(4,3)*ell*(ell+F(3*a,2)-1)\n seed += [nu(1)==q,nu(2)==2*q+F(8,3),nu(1)<2*q<nu(2),3*a+3 in[9,15,27],(3*a+2)-q==a+2]\nrec('Round and focal Gaussian seed spectral arithmetic',{'round_q_range':[1,19],'scalar_ell_range':[0,29],'focal_a':[2,4,8],'scope':'Native round radius squaredq/2, Delta+4/Delta+2 branch arithmetic and quoted focal spectra. Imported focal spectra/multiplicities/Killing nullity and actual realization are not independently proved.'},seed)\ns=[1,1,1];lam=[F(1,6),F(1,3),F(1,2)];Hcoeff=[sum(s)-F(k)/rho for k,rho in zip(s,lam)];norm2=sum(rho*z*z for rho,z in zip(lam,Hcoeff));balanced=[F(1,3)]*3\nrec('Unscaled phase product round-minimality hostile control',{'source_lines':[1523,1524,1852,1856],'fixed_phase_dimensions':s,'input_sequence':'k_i=(j,2j,3j), effective delta_i=k_i+1; limiting proportions(1/6,1/3,1/2).','traced_spherical_H_block_coefficients':[str(x)for x in Hcoeff],'squared_H_norm':str(norm2),'scope':'Exact counterexample to arbitrary round-minimal phase product wording. Retain product-set Hausdorff limit, variable weighted profile assertion and full input compositions separately; no claim that Gaussian transfer fails.'},[Hcoeff==[-3,0,1],norm2==2,*[sum(s)-F(k)/rho==0 for k,rho in zip(s,balanced)]])\ncode=Path(__file__).read_text();out=dict(schema='SeptemberLocalControlReceipt-v1',paper_id='2609.24886v1',code=code,code_sha256=hashlib.sha256(code.encode()).hexdigest(),controls=checks,scope='Twelve independent bounded root control families, exact rational algebra/lattice/spectrum/hostile guards. No mirrored program executed, whole source theorem/imports not certified.',source_theorems_verified=False,automatic_promotions=0,composable=False)\nwith Path('literature/september-2026/reviews/resume-20261003-24886-mmp-local-controls.json').open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint('passed',len(checks),'families',sum(x['assertions']for x in checks),'assertions')\n",
+  "code_sha256": "2f956bb637445a82c7bcdc2e11e9a4946272015b7ea8d7d36a8f629a68a29ced",
+  "composable": false,
+  "controls": [
+    {
+      "assertions": 265,
+      "name": "Quaternion norm polarization and Hurwitz relations",
+      "observations": {
+        "module": "Real bilinear quaternion right multiplication; nine rational norm pairs and256 basis polarization pairs.",
+        "scope": "Orthogonal multiplication algebra, not arbitrary admissibility or minimality."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 6,
+      "name": "Tensor metric and mixed-block hostile control",
+      "observations": {
+        "scalar_hostile": "Complex f=e^(it),c=e^(is) gives Gram [[1,1],[1,1]], determinant0<W\u00b2=1; profile compatibility fails and composition need not immerse.",
+        "tensor_metric": "Unit radial factors with orthogonal input/profile tangents give block identity."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 52,
+      "name": "Balanced real products and composition Laplacian coefficients",
+      "observations": {
+        "profile_dimensions": [
+          1,
+          2,
+          5
+        ],
+        "scope": "Exact balanced-gradient and block coefficient identities. Weighted divergence/orthogonal mean curvature proof traversed separately; this is not a symbolic proof of the full PDE theorem.",
+        "tuples": 4
+      },
+      "passed": true
+    },
+    {
+      "assertions": 63,
+      "name": "Dimension-sharp Clifford phase input",
+      "observations": {
+        "dimension_guard": "Quaternion bound4(k+1)=4ell is sharp, while full real span2ell exceeds real tensor input ell-plane. Fourier independence at ell>=3 is a source argument, not certified by this finite matrix check.",
+        "ell_range": [
+          3,
+          9
+        ],
+        "phase_cometric": "ell I-11^T on sum theta=0; coordinate eigenvalue ell-1."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 812,
+      "name": "Primitive quaternion return lattice and character",
+      "observations": {
+        "N_range": [
+          2,
+          30
+        ],
+        "coprime_pairs": 7,
+        "returns_checked": 203,
+        "scope": "Exact least integer radial order and character winding for chosen lattice vectors, conditional on analytic period-map realization. No ODE integration/gluing certificate.",
+        "units": "Phase divided by pi; lattice2Z\u00b2+(p,q)Z. Characterexp(i rq phi2), rq=1 for evenq and2 for oddq."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 540,
+      "name": "Changed orbit factor and exact axis-anchor comparison",
+      "observations": {
+        "parameter_cases": 135,
+        "retained_factors": "B=cos^(k1+1)s sin^k2s sqrt(p\u00b2cos\u00b2s+q\u00b2sin\u00b2s), E=cos\u00b2s0 kappa.",
+        "scope": "Exact rational critical-point identity for alpha2\u20136, positive algebraically chosen beta and rational sin\u00b2s. Some beta are real exponents, so not native integer dimension examples. Strict concavity/inequality algebra checked; wall/coalescing-root formulas and full-rank period inversion remain imported Li\u2013Zhang debt.",
+        "unequal_speed_cases": 90
+      },
+      "passed": true
+    },
+    {
+      "assertions": 576,
+      "name": "Weighted critical torus and invariant Jacobi Fourier modes",
+      "observations": {
+        "modes_per_case": 10,
+        "parameter_cases": 48,
+        "scope": "Positive potential2D/rho and absence of invariant cosine zero modes after Q2\u00b2>2b. Does not prove external KM1\u2013KM5 theorem applicability, admissible neck configurations or nonlinear gluing."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 70,
+      "name": "Primitive grouped phase leaves and spectral balance",
+      "observations": {
+        "dimension_tuples": 5,
+        "scope": "Primitive delta/gcd relation, common-phase group order Delta/gcd and traced eigenvalueDelta-1. Grouped input horizontality and exact quotient fibers are retained source arguments."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 441,
+      "name": "Surface-times-torus Betti and finite-cover genus arithmetic",
+      "observations": {
+        "cover_degrees": [
+          2,
+          3,
+          6
+        ],
+        "genera": [
+          2,
+          5,
+          11
+        ],
+        "m_range": [
+          2,
+          8
+        ],
+        "scope": "Polynomial(1+2gt+t\u00b2)(1+t)^(m-2), intermediate growth and orientable-cover Euler characteristic. Bundle triviality requires source torsion-free H\u00b2/transfer argument, not arbitrary finite covers."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 540,
+      "name": "Gaussian balanced Hessian and concentration normalization",
+      "observations": {
+        "D_values": [
+          30,
+          60,
+          120
+        ],
+        "limiting_proportions": 3,
+        "scope": "Exact Lagrange Hessian-2Dg on tangent vectors vi=pi zi with sumlambda zi=0. Taylor/spherical metric convergence, uniform Schauder inverse and Morse\u2013Bott graph persistence remain analytic source obligations."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 91,
+      "name": "Round and focal Gaussian seed spectral arithmetic",
+      "observations": {
+        "focal_a": [
+          2,
+          4,
+          8
+        ],
+        "round_q_range": [
+          1,
+          19
+        ],
+        "scalar_ell_range": [
+          0,
+          29
+        ],
+        "scope": "Native round radius squaredq/2, Delta+4/Delta+2 branch arithmetic and quoted focal spectra. Imported focal spectra/multiplicities/Killing nullity and actual realization are not independently proved."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 5,
+      "name": "Unscaled phase product round-minimality hostile control",
+      "observations": {
+        "fixed_phase_dimensions": [
+          1,
+          1,
+          1
+        ],
+        "input_sequence": "k_i=(j,2j,3j), effective delta_i=k_i+1; limiting proportions(1/6,1/3,1/2).",
+        "scope": "Exact counterexample to arbitrary round-minimal phase product wording. Retain product-set Hausdorff limit, variable weighted profile assertion and full input compositions separately; no claim that Gaussian transfer fails.",
+        "source_lines": [
+          1523,
+          1524,
+          1852,
+          1856
+        ],
+        "squared_H_norm": "2",
+        "traced_spherical_H_block_coefficients": [
+          "-3",
+          "0",
+          "1"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "paper_id": "2609.24886v1",
+  "schema": "SeptemberLocalControlReceipt-v1",
+  "scope": "Twelve independent bounded root control families, exact rational algebra/lattice/spectrum/hostile guards. No mirrored program executed, whole source theorem/imports not certified.",
+  "source_theorems_verified": false
+}

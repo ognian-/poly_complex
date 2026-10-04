@@ -1,0 +1,877 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as F\nfrom itertools import product, combinations\nfrom math import comb, factorial, gcd\nfrom collections import defaultdict\nimport hashlib,json\nfrom pathlib import Path\nfamilies=[]\ndef receipt(pid,name,cases,assertions,details):\n families.append(dict(paper_id='2609.'+pid+'v1',name=name,status='pass',cases=cases,assertions=assertions,details=details,scope='Independent bounded arithmetic only; no universal theorem certification or promotion.'))\ndef det(a):\n a=[list(map(F,row)) for row in a];out=F(1)\n for j in range(len(a)):\n  k=next((k for k in range(j,len(a)) if a[k][j]),None)\n  if k is None:return F(0)\n  if j!=k:a[j],a[k]=a[k],a[j];out=-out\n  v=a[j][j];out*=v\n  for k in range(j+1,len(a)):\n   ratio=a[k][j]/v\n   for h in range(j,len(a)):a[k][h]-=ratio*a[j][h]\n return out\ndef convolution(a,b,n,mod=None):\n c=[0]*(n+1)\n for i,x in enumerate(a):\n  for j,y in enumerate(b):\n   if i+j<=n:c[i+j]+=x*y\n return [x%mod for x in c] if mod else c\ndef poly_power(a,k,n,mod=None):\n c=[1]+[0]*n\n for _ in range(k):c=convolution(c,a,n,mod)\n return c\n# Formal-series test uses reciprocal-series inversion, not Bernoulli recurrence.\ncount=assertions=0\nfor p in [7,11,13,17,19,23,29,31,37,41]:\n n=(p-1)//2;order=n+1\n exp=[pow(factorial(i+1),-1,p) for i in range(order+1)]\n f=[1]\n for k in range(1,order+1):f.append(-sum(exp[i]*f[k-i] for i in range(1,k+1))%p)\n fm=[x*(-1)**i%p for i,x in enumerate(f)]\n half=[pow(2,-i,p)*pow(factorial(i),-1,p)%p for i in range(order+1)]\n assert poly_power(f,p+1,order,p)==f;assertions+=order+1\n lhs=poly_power(convolution(f,fm,order,p),n+1,order,p)\n rhs=convolution(half,f,order,p)\n assert lhs==rhs;assertions+=order+1\n assert factorial(p)%p==0;assertions+=1;count+=1\nreceipt('23684','Finite quotient Frobenius by reciprocal series',count,assertions,dict(primes=[7,11,13,17,19,23,29,31,37,41],degree='(p+1)/2',hostile='Factorial denominator at degree p-1 of (exp(t)-1)/t is noninvertible; no infinite-series assertion.'))\n# Evaluate all cyclic quadratic relations and the product on fresh finite grids.\ncases=assertions=solutions=0\nfor p in [2,3,5]:\n for r in range(2,8 if p<5 else 6):\n  for x in product(range(p),repeat=r):\n   cases+=1\n   vanishes=all((x[i]*x[(j+1)%r]-x[j]*x[(i+1)%r])%p==0 for i in range(r) for j in range(i+1,r))\n   if vanishes:\n    assert (x[0]-x[1])*x[-1]**(r-2)*sum(x)%p==0;assertions+=1;solutions+=1\nreceipt('23712','Cycle obstruction on characteristic two three five grids',cases,assertions,dict(common_zero_vectors=solutions,scope='Evaluation at common zeros; this does not prove ideal membership or primality.'))\n# New colex receiver instance beyond the reader dimension bound.\ndef macaulay(c,i):\n terms=[]\n for r in range(i,0,-1):\n  if not c:break\n  a=r\n  while comb(a+1,r)<=c:a+=1\n  terms.append((a,r));c-=comb(a,r)\n assert c==0\n return terms\nd,m=6,2;coeff=[comb(d,i)*m**i for i in range(d+1)]\nfs={0:{()}};cases=assertions=0;g=[1];h=[]\nfor i,c in enumerate(coeff[1:],1):\n terms=macaulay(c,i);gi=sum(comb(a-1,r) if a>r else 0 for a,r in terms);hi=sum(comb(a-1,r-1) for a,r in terms)\n fs[i]=set(sorted(combinations(range(1,d*m+1),i),key=lambda x:tuple(reversed(x)))[:c])\n assert sum(1 not in f for f in fs[i])==gi;assertions+=1\n assert sum(1 in f for f in fs[i])==hi;assertions+=1\n for f in fs[i]:\n  for x in f:assert tuple(y for y in f if y!=x) in fs[i-1];assertions+=1\n  cases+=1\n g.append(gi);h.append(hi)\nreceipt('23694','New six-dimensional colex deletion link reconstruction',cases,assertions,dict(d=d,m=m,g=g,h=h,root_preservation_not_asserted=True))\n# Characteristic polynomial by an independent deletion recurrence, exact determinants.\ncases=assertions=0\nfor n in range(3,15):\n for x in range(-3,7):\n  paths=[1,x]\n  for j in range(2,n+1):paths.append(x*paths[-1]-paths[-2])\n  cycle=paths[n]-paths[n-2]-2\n  a=[[int(i==j)*x for j in range(n+1)] for i in range(n+1)]\n  for i in range(n):j=(i+1)%n;a[i][j]=a[j][i]=-1\n  a[0][n]=a[n][0]=-1\n  assert det(a)==x*cycle-paths[n-1];assertions+=1;cases+=1\nreceipt('23707','Pendant-cycle characteristic polynomials by deletion',cases,assertions,dict(cycle_lengths=[3,14],integer_evaluation_points=[-3,6],no_spectral_limit_or_large_order_classification=True))\n# A different invariant finite population reconstructs means and the statistic price.\nsamples=[]\nfor x in product([-3,-1,1,3],repeat=2):\n px=F(3 if abs(x[0])==abs(x[1]) else 1,32)\n for noise in product([-1,1],repeat=2):samples.append((x,(x[0]+noise[0],x[1]+noise[1]),px/4))\nassert sum(p for x,y,p in samples)==1\nmass=defaultdict(F);num=defaultdict(lambda:[F(0),F(0)])\nfor x,y,p in samples:\n mass[y]+=p\n for j in range(2):num[y][j]+=p*x[j]\nmeans={y:tuple(z/mass[y] for z in num[y]) for y in mass}\nsmass=defaultdict(F);snum=defaultdict(lambda:[F(0),F(0)])\nfor y,p in mass.items():\n s=sum(y);smass[s]+=p\n for j in range(2):snum[s][j]+=p*means[y][j]\nsmeans={s:tuple(z/smass[s] for z in snum[s]) for s in smass}\nfull=restricted=price=F(0);assertions=1\nfor x,y,p in samples:\n full+=p*sum((means[y][j]-x[j])**2 for j in range(2))\n restricted+=p*sum((smeans[sum(y)][j]-x[j])**2 for j in range(2))\n price+=p*sum((means[y][j]-smeans[sum(y)][j])**2 for j in range(2))\n assert means[tuple(reversed(y))]==tuple(reversed(means[y]));assertions+=1\nassert restricted-full==price and price>0;assertions+=2\nreceipt('23683','Non-Gaussian invariant population and lossy-statistic price',len(samples),assertions,dict(clean_risk=str(full),statistic_risk=str(restricted),price=str(price),target_attainability_guard=True,source_training_not_replayed=True))\n# Unit phases chosen as rational complex pairs; no transcendental logarithm needed.\ndef cmul(a,b):return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])\ndef cdiv(a,b):\n den=b[0]**2+b[1]**2\n return ((a[0]*b[0]+a[1]*b[1])/den,(a[1]*b[0]-a[0]*b[1])/den)\ncases=assertions=0\nphases=[(F(1),F(0)),(F(0),F(1)),(F(3,5),F(4,5)),(F(5,13),F(12,13))]\nfor q in product(map(F,range(-2,3)),repeat=2):\n if q==(0,0):continue\n for vel in product(map(F,range(-2,3)),repeat=2):\n  for phase in phases:\n   qp,vp=cmul(q,phase),cmul(vel,phase)\n   assert qp[0]**2+qp[1]**2==q[0]**2+q[1]**2;assertions+=1\n   assert cdiv(vp,qp)==cdiv(vel,q);assertions+=1;cases+=1\nreceipt('23685','Phase-invariant matching coordinates with rational unit phases',cases,assertions,dict(q_nonzero=True,coordinates='norm squared and exact complex derivative/value ratio',logarithm_or_interval_program_not_evaluated=True))\n# Biased tie-producing random walk; direct first-minimum probability and renewal.\nlaw=[(-2,F(1,4)),(0,F(1,2)),(1,F(1,4))];strict=[F(1)];weak=[F(1)];cases=assertions=0\nfor n in range(1,8):\n dn=un=terminal=F(0)\n for word in product(law,repeat=n):\n  path=[0];prob=F(1)\n  for z,p in word:path.append(path[-1]+z);prob*=p\n  dn+=prob*all(v<0 for v in path[1:]);un+=prob*all(v>=0 for v in path[1:])\n  first=path.index(min(path));terminal+=prob*(first==n)\n  assert (first==n)==all(path[j]>path[-1] for j in range(n));assertions+=1;cases+=1\n strict.append(dn);weak.append(un)\n assert sum(strict[j]*weak[n-j] for j in range(n+1))==1;assertions+=1\n assert terminal==dn;assertions+=1\nreceipt('23696','First-minimum renewal under a new asymmetric lattice law',cases,assertions,dict(increments=[-2,0,1],probabilities=['1/4','1/2','1/4'],horizons=[1,7],ties_included=True,no_continuum_renewal_claim=True))\n# Genuine finite arrow labels telescope; endpoint-only isotropy alternatives fail.\ncases=assertions=0\nperm=[1,2,0,4,5,3]\nfor potentials in product(range(3),repeat=6):\n labels=[potentials[perm[i]]-potentials[i] for i in range(6)]\n for i in range(6):\n  assert perm[perm[perm[i]]]==i;assertions+=1\n  assert labels[i]+labels[perm[i]]+labels[perm[perm[i]]]==0;assertions+=1\n  assert (labels[i]+1)+(labels[perm[i]]+1)+(labels[perm[perm[i]]]+1)==3;assertions+=1\n cases+=1\nreceipt('23702','Tagged finite three-cycles and genuine arrow-label telescopes',cases,assertions,dict(potential_values=[0,2],endpoint_preserving_label_shift='Adding one to every arrow preserves endpoint order but produces nonunit label three.'))\n# Exact weighted Holder conversion on a finite discrete measure, all small signals.\ncases=assertions=0\nmu=[F(1,6),F(1,3),F(1,2)];bases=[2,3,5]\nfor q in [2,3,4,5]:\n for vals in product(range(-3,4),repeat=3):\n  l1=sum(m*abs(v) for m,v in zip(mu,vals))\n  weighted=sum(m*b**(q-1)*abs(v)**q for m,b,v in zip(mu,bases,vals))\n  inverse=sum(m/F(b) for m,b in zip(mu,bases))\n  assert l1**q<=weighted*inverse**(q-1);assertions+=1;cases+=1\nreceipt('23709','Weighted Lq to L1 conversion on independent finite laws',cases,assertions,dict(q_values=[2,3,4,5],zero_signal_included=True,scope='Exact finite Holder inequality; no singular PDE or limit proof.'))\n# Fresh Egyptian axes other than Sylvester; direct lattice counts test integral layering.\ncases=assertions=0;records=[]\nfor axes in [(3,3,3),(2,4,4),(2,3,6)]:\n M=axes[-1]\n for k in range(4):\n  aa=axes[:-1]+((k+1)*M,)\n  for n in range(1,5):\n   count=sum(sum(F(x,a) for x,a in zip(v,aa))<=n for v in product(*[range(n*a+1) for a in aa]))\n   base_axes=axes\n   base=sum(sum(F(x,a) for x,a in zip(v,base_axes))<=n for v in product(*[range(n*a+1) for a in base_axes]))\n   facet=sum(sum(F(x,a) for x,a in zip(v,axes[:-1]))<=n for v in product(*[range(n*a+1) for a in axes[:-1]]))\n   assert count==base+k*(base-facet);assertions+=1;cases+=1\n   records.append(dict(axes=list(axes),k=k,dilation=n,count=count,base=base,removed_facet=facet))\nreceipt('23710','Fresh non-Sylvester Egyptian families by direct lattice valuation',cases,assertions,dict(records=records,missing_dimension_seven_witness_not_reconstructed=True))\nout=dict(schema='SeptemberRootIndependentControls-v1',batch='batch-0217',families=families,mathematical_families=len(families),assertions=sum(f['assertions'] for f in families),source_program_executions=0,mirror_writes=0,automatic_promotions=0,composable=False)\nwith Path('/tmp/poly-september-0217-root-independent-controls.json').open('x') as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(dict(families=out['mathematical_families'],assertions=out['assertions'],cases=sum(f['cases'] for f in families))))\n",
+  "code_sha256": "7d1dcb158a1052b04b305a9ce0fad8010282acdba53613cf941fa54b499b56d2",
+  "original_failed_attempt": {
+    "cause": "Root checker normalized a new finite invariant population by 128 instead of its signal-law total weight 32; no source claim is refuted.",
+    "code_sha256": "3ebc8e9505aa3cc70891a4faa60beb0b1d0a430bd3595b935afa6fcae56fe63b",
+    "error": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"root-original-independent-controls\", line 95, in <module>\nAssertionError\n",
+    "original_code": "from fractions import Fraction as F\nfrom itertools import product, combinations\nfrom math import comb, factorial, gcd\nfrom collections import defaultdict\nimport hashlib,json\nfrom pathlib import Path\nfamilies=[]\ndef receipt(pid,name,cases,assertions,details):\n families.append(dict(paper_id='2609.'+pid+'v1',name=name,status='pass',cases=cases,assertions=assertions,details=details,scope='Independent bounded arithmetic only; no universal theorem certification or promotion.'))\ndef det(a):\n a=[list(map(F,row)) for row in a];out=F(1)\n for j in range(len(a)):\n  k=next((k for k in range(j,len(a)) if a[k][j]),None)\n  if k is None:return F(0)\n  if j!=k:a[j],a[k]=a[k],a[j];out=-out\n  v=a[j][j];out*=v\n  for k in range(j+1,len(a)):\n   ratio=a[k][j]/v\n   for h in range(j,len(a)):a[k][h]-=ratio*a[j][h]\n return out\ndef convolution(a,b,n,mod=None):\n c=[0]*(n+1)\n for i,x in enumerate(a):\n  for j,y in enumerate(b):\n   if i+j<=n:c[i+j]+=x*y\n return [x%mod for x in c] if mod else c\ndef poly_power(a,k,n,mod=None):\n c=[1]+[0]*n\n for _ in range(k):c=convolution(c,a,n,mod)\n return c\n# Formal-series test uses reciprocal-series inversion, not Bernoulli recurrence.\ncount=assertions=0\nfor p in [7,11,13,17,19,23,29,31,37,41]:\n n=(p-1)//2;order=n+1\n exp=[pow(factorial(i+1),-1,p) for i in range(order+1)]\n f=[1]\n for k in range(1,order+1):f.append(-sum(exp[i]*f[k-i] for i in range(1,k+1))%p)\n fm=[x*(-1)**i%p for i,x in enumerate(f)]\n half=[pow(2,-i,p)*pow(factorial(i),-1,p)%p for i in range(order+1)]\n assert poly_power(f,p+1,order,p)==f;assertions+=order+1\n lhs=poly_power(convolution(f,fm,order,p),n+1,order,p)\n rhs=convolution(half,f,order,p)\n assert lhs==rhs;assertions+=order+1\n assert factorial(p)%p==0;assertions+=1;count+=1\nreceipt('23684','Finite quotient Frobenius by reciprocal series',count,assertions,dict(primes=[7,11,13,17,19,23,29,31,37,41],degree='(p+1)/2',hostile='Factorial denominator at degree p-1 of (exp(t)-1)/t is noninvertible; no infinite-series assertion.'))\n# Evaluate all cyclic quadratic relations and the product on fresh finite grids.\ncases=assertions=solutions=0\nfor p in [2,3,5]:\n for r in range(2,8 if p<5 else 6):\n  for x in product(range(p),repeat=r):\n   cases+=1\n   vanishes=all((x[i]*x[(j+1)%r]-x[j]*x[(i+1)%r])%p==0 for i in range(r) for j in range(i+1,r))\n   if vanishes:\n    assert (x[0]-x[1])*x[-1]**(r-2)*sum(x)%p==0;assertions+=1;solutions+=1\nreceipt('23712','Cycle obstruction on characteristic two three five grids',cases,assertions,dict(common_zero_vectors=solutions,scope='Evaluation at common zeros; this does not prove ideal membership or primality.'))\n# New colex receiver instance beyond the reader dimension bound.\ndef macaulay(c,i):\n terms=[]\n for r in range(i,0,-1):\n  if not c:break\n  a=r\n  while comb(a+1,r)<=c:a+=1\n  terms.append((a,r));c-=comb(a,r)\n assert c==0\n return terms\nd,m=6,2;coeff=[comb(d,i)*m**i for i in range(d+1)]\nfs={0:{()}};cases=assertions=0;g=[1];h=[]\nfor i,c in enumerate(coeff[1:],1):\n terms=macaulay(c,i);gi=sum(comb(a-1,r) if a>r else 0 for a,r in terms);hi=sum(comb(a-1,r-1) for a,r in terms)\n fs[i]=set(sorted(combinations(range(1,d*m+1),i),key=lambda x:tuple(reversed(x)))[:c])\n assert sum(1 not in f for f in fs[i])==gi;assertions+=1\n assert sum(1 in f for f in fs[i])==hi;assertions+=1\n for f in fs[i]:\n  for x in f:assert tuple(y for y in f if y!=x) in fs[i-1];assertions+=1\n  cases+=1\n g.append(gi);h.append(hi)\nreceipt('23694','New six-dimensional colex deletion link reconstruction',cases,assertions,dict(d=d,m=m,g=g,h=h,root_preservation_not_asserted=True))\n# Characteristic polynomial by an independent deletion recurrence, exact determinants.\ncases=assertions=0\nfor n in range(3,15):\n for x in range(-3,7):\n  paths=[1,x]\n  for j in range(2,n+1):paths.append(x*paths[-1]-paths[-2])\n  cycle=paths[n]-paths[n-2]-2\n  a=[[int(i==j)*x for j in range(n+1)] for i in range(n+1)]\n  for i in range(n):j=(i+1)%n;a[i][j]=a[j][i]=-1\n  a[0][n]=a[n][0]=-1\n  assert det(a)==x*cycle-paths[n-1];assertions+=1;cases+=1\nreceipt('23707','Pendant-cycle characteristic polynomials by deletion',cases,assertions,dict(cycle_lengths=[3,14],integer_evaluation_points=[-3,6],no_spectral_limit_or_large_order_classification=True))\n# A different invariant finite population reconstructs means and the statistic price.\nsamples=[]\nfor x in product([-3,-1,1,3],repeat=2):\n px=F(3 if abs(x[0])==abs(x[1]) else 1,128)\n for noise in product([-1,1],repeat=2):samples.append((x,(x[0]+noise[0],x[1]+noise[1]),px/4))\nassert sum(p for x,y,p in samples)==1\nmass=defaultdict(F);num=defaultdict(lambda:[F(0),F(0)])\nfor x,y,p in samples:\n mass[y]+=p\n for j in range(2):num[y][j]+=p*x[j]\nmeans={y:tuple(z/mass[y] for z in num[y]) for y in mass}\nsmass=defaultdict(F);snum=defaultdict(lambda:[F(0),F(0)])\nfor y,p in mass.items():\n s=sum(y);smass[s]+=p\n for j in range(2):snum[s][j]+=p*means[y][j]\nsmeans={s:tuple(z/smass[s] for z in snum[s]) for s in smass}\nfull=restricted=price=F(0);assertions=1\nfor x,y,p in samples:\n full+=p*sum((means[y][j]-x[j])**2 for j in range(2))\n restricted+=p*sum((smeans[sum(y)][j]-x[j])**2 for j in range(2))\n price+=p*sum((means[y][j]-smeans[sum(y)][j])**2 for j in range(2))\n assert means[tuple(reversed(y))]==tuple(reversed(means[y]));assertions+=1\nassert restricted-full==price and price>0;assertions+=2\nreceipt('23683','Non-Gaussian invariant population and lossy-statistic price',len(samples),assertions,dict(clean_risk=str(full),statistic_risk=str(restricted),price=str(price),target_attainability_guard=True,source_training_not_replayed=True))\n# Unit phases chosen as rational complex pairs; no transcendental logarithm needed.\ndef cmul(a,b):return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])\ndef cdiv(a,b):\n den=b[0]**2+b[1]**2\n return ((a[0]*b[0]+a[1]*b[1])/den,(a[1]*b[0]-a[0]*b[1])/den)\ncases=assertions=0\nphases=[(F(1),F(0)),(F(0),F(1)),(F(3,5),F(4,5)),(F(5,13),F(12,13))]\nfor q in product(map(F,range(-2,3)),repeat=2):\n if q==(0,0):continue\n for vel in product(map(F,range(-2,3)),repeat=2):\n  for phase in phases:\n   qp,vp=cmul(q,phase),cmul(vel,phase)\n   assert qp[0]**2+qp[1]**2==q[0]**2+q[1]**2;assertions+=1\n   assert cdiv(vp,qp)==cdiv(vel,q);assertions+=1;cases+=1\nreceipt('23685','Phase-invariant matching coordinates with rational unit phases',cases,assertions,dict(q_nonzero=True,coordinates='norm squared and exact complex derivative/value ratio',logarithm_or_interval_program_not_evaluated=True))\n# Biased tie-producing random walk; direct first-minimum probability and renewal.\nlaw=[(-2,F(1,4)),(0,F(1,2)),(1,F(1,4))];strict=[F(1)];weak=[F(1)];cases=assertions=0\nfor n in range(1,8):\n dn=un=terminal=F(0)\n for word in product(law,repeat=n):\n  path=[0];prob=F(1)\n  for z,p in word:path.append(path[-1]+z);prob*=p\n  dn+=prob*all(v<0 for v in path[1:]);un+=prob*all(v>=0 for v in path[1:])\n  first=path.index(min(path));terminal+=prob*(first==n)\n  assert (first==n)==all(path[j]>path[-1] for j in range(n));assertions+=1;cases+=1\n strict.append(dn);weak.append(un)\n assert sum(strict[j]*weak[n-j] for j in range(n+1))==1;assertions+=1\n assert terminal==dn;assertions+=1\nreceipt('23696','First-minimum renewal under a new asymmetric lattice law',cases,assertions,dict(increments=[-2,0,1],probabilities=['1/4','1/2','1/4'],horizons=[1,7],ties_included=True,no_continuum_renewal_claim=True))\n# Genuine finite arrow labels telescope; endpoint-only isotropy alternatives fail.\ncases=assertions=0\nperm=[1,2,0,4,5,3]\nfor potentials in product(range(3),repeat=6):\n labels=[potentials[perm[i]]-potentials[i] for i in range(6)]\n for i in range(6):\n  assert perm[perm[perm[i]]]==i;assertions+=1\n  assert labels[i]+labels[perm[i]]+labels[perm[perm[i]]]==0;assertions+=1\n  assert (labels[i]+1)+(labels[perm[i]]+1)+(labels[perm[perm[i]]]+1)==3;assertions+=1\n cases+=1\nreceipt('23702','Tagged finite three-cycles and genuine arrow-label telescopes',cases,assertions,dict(potential_values=[0,2],endpoint_preserving_label_shift='Adding one to every arrow preserves endpoint order but produces nonunit label three.'))\n# Exact weighted Holder conversion on a finite discrete measure, all small signals.\ncases=assertions=0\nmu=[F(1,6),F(1,3),F(1,2)];bases=[2,3,5]\nfor q in [2,3,4,5]:\n for vals in product(range(-3,4),repeat=3):\n  l1=sum(m*abs(v) for m,v in zip(mu,vals))\n  weighted=sum(m*b**(q-1)*abs(v)**q for m,b,v in zip(mu,bases,vals))\n  inverse=sum(m/F(b) for m,b in zip(mu,bases))\n  assert l1**q<=weighted*inverse**(q-1);assertions+=1;cases+=1\nreceipt('23709','Weighted Lq to L1 conversion on independent finite laws',cases,assertions,dict(q_values=[2,3,4,5],zero_signal_included=True,scope='Exact finite Holder inequality; no singular PDE or limit proof.'))\n# Fresh Egyptian axes other than Sylvester; direct lattice counts test integral layering.\ncases=assertions=0;records=[]\nfor axes in [(3,3,3),(2,4,4),(2,3,6)]:\n M=axes[-1]\n for k in range(4):\n  aa=axes[:-1]+((k+1)*M,)\n  for n in range(1,5):\n   count=sum(sum(F(x,a) for x,a in zip(v,aa))<=n for v in product(*[range(n*a+1) for a in aa]))\n   base_axes=axes\n   base=sum(sum(F(x,a) for x,a in zip(v,base_axes))<=n for v in product(*[range(n*a+1) for a in base_axes]))\n   facet=sum(sum(F(x,a) for x,a in zip(v,axes[:-1]))<=n for v in product(*[range(n*a+1) for a in axes[:-1]]))\n   assert count==base+k*(base-facet);assertions+=1;cases+=1\n   records.append(dict(axes=list(axes),k=k,dilation=n,count=count,base=base,removed_facet=facet))\nreceipt('23710','Fresh non-Sylvester Egyptian families by direct lattice valuation',cases,assertions,dict(records=records,missing_dimension_seven_witness_not_reconstructed=True))\nout=dict(schema='SeptemberRootIndependentControls-v1',batch='batch-0217',families=families,mathematical_families=len(families),assertions=sum(f['assertions'] for f in families),source_program_executions=0,mirror_writes=0,automatic_promotions=0,composable=False)\nwith Path('/tmp/poly-september-0217-root-independent-controls.json').open('x') as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(dict(families=out['mathematical_families'],assertions=out['assertions'],cases=sum(f['cases'] for f in families))))\n",
+    "partial_families": [
+      {
+        "assertions": 268,
+        "cases": 10,
+        "details": {
+          "degree": "(p+1)/2",
+          "hostile": "Factorial denominator at degree p-1 of (exp(t)-1)/t is noninvertible; no infinite-series assertion.",
+          "primes": [
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            29,
+            31,
+            37,
+            41
+          ]
+        },
+        "name": "Finite quotient Frobenius by reciprocal series",
+        "paper_id": "2609.23684v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 72,
+        "cases": 7428,
+        "details": {
+          "common_zero_vectors": 72,
+          "scope": "Evaluation at common zeros; this does not prove ideal membership or primality."
+        },
+        "name": "Cycle obstruction on characteristic two three five grids",
+        "paper_id": "2609.23712v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 2928,
+        "cases": 728,
+        "details": {
+          "d": 6,
+          "g": [
+            1,
+            11,
+            49,
+            115,
+            142,
+            87,
+            18
+          ],
+          "h": [
+            1,
+            11,
+            45,
+            98,
+            105,
+            46
+          ],
+          "m": 2,
+          "root_preservation_not_asserted": true
+        },
+        "name": "New six-dimensional colex deletion link reconstruction",
+        "paper_id": "2609.23694v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 120,
+        "cases": 120,
+        "details": {
+          "cycle_lengths": [
+            3,
+            14
+          ],
+          "integer_evaluation_points": [
+            -3,
+            6
+          ],
+          "no_spectral_limit_or_large_order_classification": true
+        },
+        "name": "Pendant-cycle characteristic polynomials by deletion",
+        "paper_id": "2609.23707v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      }
+    ],
+    "repair": "Replace px denominator 128 with 32; preserve original failed attempt."
+  },
+  "phase": "jz",
+  "results": {
+    "assertions": 26090,
+    "automatic_promotions": 0,
+    "batch": "batch-0217",
+    "composable": false,
+    "families": [
+      {
+        "assertions": 268,
+        "cases": 10,
+        "details": {
+          "degree": "(p+1)/2",
+          "hostile": "Factorial denominator at degree p-1 of (exp(t)-1)/t is noninvertible; no infinite-series assertion.",
+          "primes": [
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            29,
+            31,
+            37,
+            41
+          ]
+        },
+        "name": "Finite quotient Frobenius by reciprocal series",
+        "paper_id": "2609.23684v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 72,
+        "cases": 7428,
+        "details": {
+          "common_zero_vectors": 72,
+          "scope": "Evaluation at common zeros; this does not prove ideal membership or primality."
+        },
+        "name": "Cycle obstruction on characteristic two three five grids",
+        "paper_id": "2609.23712v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 2928,
+        "cases": 728,
+        "details": {
+          "d": 6,
+          "g": [
+            1,
+            11,
+            49,
+            115,
+            142,
+            87,
+            18
+          ],
+          "h": [
+            1,
+            11,
+            45,
+            98,
+            105,
+            46
+          ],
+          "m": 2,
+          "root_preservation_not_asserted": true
+        },
+        "name": "New six-dimensional colex deletion link reconstruction",
+        "paper_id": "2609.23694v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 120,
+        "cases": 120,
+        "details": {
+          "cycle_lengths": [
+            3,
+            14
+          ],
+          "integer_evaluation_points": [
+            -3,
+            6
+          ],
+          "no_spectral_limit_or_large_order_classification": true
+        },
+        "name": "Pendant-cycle characteristic polynomials by deletion",
+        "paper_id": "2609.23707v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 67,
+        "cases": 64,
+        "details": {
+          "clean_risk": "11/8",
+          "price": "35/8",
+          "source_training_not_replayed": true,
+          "statistic_risk": "23/4",
+          "target_attainability_guard": true
+        },
+        "name": "Non-Gaussian invariant population and lossy-statistic price",
+        "paper_id": "2609.23683v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 4800,
+        "cases": 2400,
+        "details": {
+          "coordinates": "norm squared and exact complex derivative/value ratio",
+          "logarithm_or_interval_program_not_evaluated": true,
+          "q_nonzero": true
+        },
+        "name": "Phase-invariant matching coordinates with rational unit phases",
+        "paper_id": "2609.23685v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 3293,
+        "cases": 3279,
+        "details": {
+          "horizons": [
+            1,
+            7
+          ],
+          "increments": [
+            -2,
+            0,
+            1
+          ],
+          "no_continuum_renewal_claim": true,
+          "probabilities": [
+            "1/4",
+            "1/2",
+            "1/4"
+          ],
+          "ties_included": true
+        },
+        "name": "First-minimum renewal under a new asymmetric lattice law",
+        "paper_id": "2609.23696v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 13122,
+        "cases": 729,
+        "details": {
+          "endpoint_preserving_label_shift": "Adding one to every arrow preserves endpoint order but produces nonunit label three.",
+          "potential_values": [
+            0,
+            2
+          ]
+        },
+        "name": "Tagged finite three-cycles and genuine arrow-label telescopes",
+        "paper_id": "2609.23702v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 1372,
+        "cases": 1372,
+        "details": {
+          "q_values": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "scope": "Exact finite Holder inequality; no singular PDE or limit proof.",
+          "zero_signal_included": true
+        },
+        "name": "Weighted Lq to L1 conversion on independent finite laws",
+        "paper_id": "2609.23709v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      },
+      {
+        "assertions": 48,
+        "cases": 48,
+        "details": {
+          "missing_dimension_seven_witness_not_reconstructed": true,
+          "records": [
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 20,
+              "count": 20,
+              "dilation": 1,
+              "k": 0,
+              "removed_facet": 10
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 84,
+              "count": 84,
+              "dilation": 2,
+              "k": 0,
+              "removed_facet": 28
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 220,
+              "count": 220,
+              "dilation": 3,
+              "k": 0,
+              "removed_facet": 55
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 455,
+              "count": 455,
+              "dilation": 4,
+              "k": 0,
+              "removed_facet": 91
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 20,
+              "count": 30,
+              "dilation": 1,
+              "k": 1,
+              "removed_facet": 10
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 84,
+              "count": 140,
+              "dilation": 2,
+              "k": 1,
+              "removed_facet": 28
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 220,
+              "count": 385,
+              "dilation": 3,
+              "k": 1,
+              "removed_facet": 55
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 455,
+              "count": 819,
+              "dilation": 4,
+              "k": 1,
+              "removed_facet": 91
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 20,
+              "count": 40,
+              "dilation": 1,
+              "k": 2,
+              "removed_facet": 10
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 84,
+              "count": 196,
+              "dilation": 2,
+              "k": 2,
+              "removed_facet": 28
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 220,
+              "count": 550,
+              "dilation": 3,
+              "k": 2,
+              "removed_facet": 55
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 455,
+              "count": 1183,
+              "dilation": 4,
+              "k": 2,
+              "removed_facet": 91
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 20,
+              "count": 50,
+              "dilation": 1,
+              "k": 3,
+              "removed_facet": 10
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 84,
+              "count": 252,
+              "dilation": 2,
+              "k": 3,
+              "removed_facet": 28
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 220,
+              "count": 715,
+              "dilation": 3,
+              "k": 3,
+              "removed_facet": 55
+            },
+            {
+              "axes": [
+                3,
+                3,
+                3
+              ],
+              "base": 455,
+              "count": 1547,
+              "dilation": 4,
+              "k": 3,
+              "removed_facet": 91
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 22,
+              "count": 22,
+              "dilation": 1,
+              "k": 0,
+              "removed_facet": 9
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 95,
+              "count": 95,
+              "dilation": 2,
+              "k": 0,
+              "removed_facet": 25
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 252,
+              "count": 252,
+              "dilation": 3,
+              "k": 0,
+              "removed_facet": 49
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 525,
+              "count": 525,
+              "dilation": 4,
+              "k": 0,
+              "removed_facet": 81
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 22,
+              "count": 35,
+              "dilation": 1,
+              "k": 1,
+              "removed_facet": 9
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 95,
+              "count": 165,
+              "dilation": 2,
+              "k": 1,
+              "removed_facet": 25
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 252,
+              "count": 455,
+              "dilation": 3,
+              "k": 1,
+              "removed_facet": 49
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 525,
+              "count": 969,
+              "dilation": 4,
+              "k": 1,
+              "removed_facet": 81
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 22,
+              "count": 48,
+              "dilation": 1,
+              "k": 2,
+              "removed_facet": 9
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 95,
+              "count": 235,
+              "dilation": 2,
+              "k": 2,
+              "removed_facet": 25
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 252,
+              "count": 658,
+              "dilation": 3,
+              "k": 2,
+              "removed_facet": 49
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 525,
+              "count": 1413,
+              "dilation": 4,
+              "k": 2,
+              "removed_facet": 81
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 22,
+              "count": 61,
+              "dilation": 1,
+              "k": 3,
+              "removed_facet": 9
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 95,
+              "count": 305,
+              "dilation": 2,
+              "k": 3,
+              "removed_facet": 25
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 252,
+              "count": 861,
+              "dilation": 3,
+              "k": 3,
+              "removed_facet": 49
+            },
+            {
+              "axes": [
+                2,
+                4,
+                4
+              ],
+              "base": 525,
+              "count": 1857,
+              "dilation": 4,
+              "k": 3,
+              "removed_facet": 81
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 23,
+              "count": 23,
+              "dilation": 1,
+              "k": 0,
+              "removed_facet": 7
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 102,
+              "count": 102,
+              "dilation": 2,
+              "k": 0,
+              "removed_facet": 19
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 274,
+              "count": 274,
+              "dilation": 3,
+              "k": 0,
+              "removed_facet": 37
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 575,
+              "count": 575,
+              "dilation": 4,
+              "k": 0,
+              "removed_facet": 61
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 23,
+              "count": 39,
+              "dilation": 1,
+              "k": 1,
+              "removed_facet": 7
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 102,
+              "count": 185,
+              "dilation": 2,
+              "k": 1,
+              "removed_facet": 19
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 274,
+              "count": 511,
+              "dilation": 3,
+              "k": 1,
+              "removed_facet": 37
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 575,
+              "count": 1089,
+              "dilation": 4,
+              "k": 1,
+              "removed_facet": 61
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 23,
+              "count": 55,
+              "dilation": 1,
+              "k": 2,
+              "removed_facet": 7
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 102,
+              "count": 268,
+              "dilation": 2,
+              "k": 2,
+              "removed_facet": 19
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 274,
+              "count": 748,
+              "dilation": 3,
+              "k": 2,
+              "removed_facet": 37
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 575,
+              "count": 1603,
+              "dilation": 4,
+              "k": 2,
+              "removed_facet": 61
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 23,
+              "count": 71,
+              "dilation": 1,
+              "k": 3,
+              "removed_facet": 7
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 102,
+              "count": 351,
+              "dilation": 2,
+              "k": 3,
+              "removed_facet": 19
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 274,
+              "count": 985,
+              "dilation": 3,
+              "k": 3,
+              "removed_facet": 37
+            },
+            {
+              "axes": [
+                2,
+                3,
+                6
+              ],
+              "base": 575,
+              "count": 2117,
+              "dilation": 4,
+              "k": 3,
+              "removed_facet": 61
+            }
+          ]
+        },
+        "name": "Fresh non-Sylvester Egyptian families by direct lattice valuation",
+        "paper_id": "2609.23710v1",
+        "scope": "Independent bounded arithmetic only; no universal theorem certification or promotion.",
+        "status": "pass"
+      }
+    ],
+    "mathematical_families": 10,
+    "mirror_writes": 0,
+    "schema": "SeptemberRootIndependentControls-v1",
+    "source_program_executions": 0
+  },
+  "results_sha256": "c7452a852614fb03e854caad72e76f2e946e09464535636c8cdd9d030dbde6b7",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

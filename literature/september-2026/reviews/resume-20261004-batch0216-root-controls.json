@@ -1,0 +1,149 @@
+{
+  "automatic_promotions": 0,
+  "combined_assertions": 64224,
+  "combined_families": 15,
+  "direct_code": "from fractions import Fraction as F\nfrom itertools import product,permutations,combinations\nfrom math import comb,isqrt\nimport json\nfamilies=[];assertions=0;start=0\ndef check(p):\n global assertions\n assert p;assertions+=1\ndef save(pid,name,cases,scope):\n global start\n families.append(dict(paper_id='2609.'+pid+'v1',name=name,cases=cases,assertions=assertions-start,passed=True,scope=scope));start=assertions\ndef mm(A,B):return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]\n\n# Formal coefficient jets of the native differential equation, not numerical spectra.\nI=[[1,0],[0,1]];J=[[1,0],[0,-1]];cases=0\nfor l,a,b in product(range(-2,3),repeat=3):\n A=[[1j*l,-1j*a],[1j*b,-1j*l]];Ap=mm(mm(J,A),J);Ak=I;Bpk=I\n check(mm(A,A)==[[a*b-l*l,0],[0,a*b-l*l]])\n for k in range(1,9):\n  Ak=mm(Ak,A);Bpk=mm(Bpk,Ap)\n  check(Bpk==mm(mm(J,Ak),J));check(sum(Ak[i][i] for i in range(2))==sum(Bpk[i][i] for i in range(2)));cases+=1\n if a:check(A[0][1]!=A[0][0]-1j*l)\nsave('23660','formal Dirac fundamental-series coefficients and trace conjugacy',cases,'Integer-complex jets through order8 only; trace agreement does not identify fundamental solutions, prove Floquet exhaustion, or certify spectral curves.')\n\ndef qm(a,b):\n w,x,y,z=a;v,p,q,r=b\n return(w*v-x*p-y*q-z*r,w*p+x*v+y*r-z*q,w*q-x*r+y*v+z*p,w*r+x*q-y*p+z*v)\ndef qn(a):return sum(x*x for x in a)\nqq=list(product(range(-1,2),repeat=4));cases=0\nfor a,b in product(qq,qq):\n aa=qm(a,a);Q=tuple(aa[i]-2*b[0]*a[i]+(qn(b) if i==0 else 0) for i in range(4))\n check((qn(Q)==0)==(a[0]==b[0] and qn(a)==qn(b)));cases+=1\n for g in [(1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)]:\n  gc=(g[0],-g[1],-g[2],-g[3]);ag=qm(qm(g,a),gc);check(ag[0]==a[0] and qn(ag)==qn(a))\nsave('23682','full quaternion scalar pseudo-resolvent zero classes',cases,'81x81 exact quaternion scalar pairs and four unit conjugations. This is a bounded normal scalar instance, with no infinite Calkin, additive-dual, or general normal-Weyl theorem verification.')\n\ncases=0;full_failures=0\nfor h in range(1,7):\n for r in [F(h,8),F(h,3)]:\n  measures=[]\n  for j in range(4):\n   R=2**j*r;outer=max(F(0),h+R)-max(F(0),h-R)\n   if j:\n    R0=2**(j-1)*r;inner=max(F(0),h+R0)-max(F(0),h-R0)\n   else:inner=0\n   clipped=outer-inner;full=2*R-(2*R0 if j else 0)\n   check(0<clipped<=full);measures.append(clipped)\n   if clipped<full:check(clipped/full!=1);full_failures+=1\n  for values in product(range(-1,2),repeat=4):\n   alpha=[m*v for m,v in zip(measures,values)];tail=[sum(alpha[j:]) for j in range(5)];coeff=[tail[0],F(0),F(0),F(0)]\n   for j in range(3):coeff[j]-=tail[j+1];coeff[j+1]+=tail[j+1]\n   check([c/m for c,m in zip(coeff,measures)]==list(values));check(sum(coeff)==sum(alpha));cases+=1\ncheck(full_failures>0)\nsave('23672','actual halfspace annular masses and weighted telescoping',cases,'Twelve positive geometries and81 density patterns each. Clipped normalization and total mass are checked separately; no infinite molecular convergence or Hardy-space characterization is certified.')\n\ncases=0\nfor entries in product(range(-1,2),repeat=4):\n A=[list(entries[:2]),list(entries[2:])]\n for f in product(range(-2,3),repeat=2):\n  Tf=[sum(A[i][j]*f[j] for j in range(2)) for i in range(2)]\n  for b in range(-2,3):\n   Tbf=[sum(A[i][j]*b*f[j] for j in range(2)) for i in range(2)]\n   check([b*t-v for t,v in zip(Tf,Tbf)]==[0,0]);cases+=1\nfor b in [-3,-2,-1]:\n for f in [-3,-2,-1,1,2,3]:check(b*abs(f)-abs(b*f)!=0)\nsave('23662','constant-shift commutator cancellation requires linear algebra',cases,'All81 two-by-two integer linear maps and signed constants, plus literal absolute-value countermodels. This verifies a local typing boundary, not a global Calderon-Zygmund counterexample.')\n\ndef pc(a,b):return tuple(a[b[i]] for i in range(len(a)))\ndef inv(a):return tuple(a.index(i) for i in range(len(a)))\ndef group(gens):\n S={tuple(range(len(gens[0])))};todo=list(S)\n while todo:\n  a=todo.pop()\n  for b in gens:\n   c=pc(a,b)\n   if c not in S:S.add(c);todo.append(c)\n return S\ncases=0;ps=list(permutations(range(3)))\nfor a,b,c in product(ps,repeat=3):\n original=(a,b,c);moves=[(pc(pc(a,b),inv(a)),a,c),(a,pc(pc(b,c),inv(b)),b)]\n for move in moves:\n  check(pc(pc(move[0],move[1]),move[2])==pc(pc(a,b),c));check(group(move)==group(original));cases+=1\nsave('23663','three-factor Hurwitz moves preserve entire generated subgroup',cases,'All216 triples in S3 with both adjacent moves. No claim of all-degree realizability, transitivity from arbitrary factors, or proof of the conditional triple premise.')\n\ncases=0\nfor rates in product(range(-1,2),repeat=3):\n for coeff in product(range(-2,3),repeat=3):\n  q=len(set(rates));mom=[sum(c*r**k for c,r in zip(coeff,rates)) for k in range(q)]\n  groups=[sum(c for c,r in zip(coeff,rates) if r==u) for u in set(rates)]\n  check(all(x==0 for x in mom)==all(x==0 for x in groups));cases+=1\ncheck([sum(c*r**k for c,r in zip([1,-2,1],[-1,0,1])) for k in range(3)]==[0,0,2])\nsave('23674','collision-grouped frequency moments with all native rows',cases,'3,375 exact signed exponential-coefficient/rate patterns. This finite moment algebra does not prove holomorphic partitions, geometric null directions, or the unavailable Lean claim.')\n\ndef beta(n,a):\n out=1/(a+1)\n for j in range(1,n):out*=F(j)/(j+a+1)\n return out\ncases=0\nfor alpha in [F(-3,4),F(-1,2),F(1,2)]:\n weights=[(1+alpha)*beta(j,alpha) for j in range(1,6)]\n for a,b in product([F(-1,4),F(0),F(1,4)],[F(1,5),F(2,5)]):\n  C=[[F(comb(k,j))*a**(k-j)*b**j if j<=k else F(0) for k in range(1,6)] for j in range(1,6)]\n  W=[[F(comb(k-1,j-1))*a**(k-j)*b**j if j<=k else F(0) for k in range(1,6)] for j in range(1,6)]\n  for k,l in product(range(1,6),repeat=2):\n   lhs=sum(C[j-1][k-1]*C[j-1][l-1]*j*j*weights[j-1] for j in range(1,6))\n   rhs=k*l*sum(W[j-1][k-1]*W[j-1][l-1]*weights[j-1] for j in range(1,6))\n   check(lhs==rhs);cases+=1\nsave('23667','dense nonzero-center polynomial compression and weighted Gram equality',cases,'Degree5 matrices for18 affine symbols/weights retain derivative coefficients and1+alpha. Finite Gram equality does not prove essential norm or compactness statements.')\n\n# Reconstruct the signed law recursion on a new four-event product CSP.\ndef subsets(S):\n S=sorted(S)\n return[frozenset(S[i] for i in range(len(S)) if mask>>i&1) for mask in range(1<<len(S))]\nworlds=list(product(range(2),repeat=4));eps=[F(1,50),F(1,60),F(1,70),F(1,80)]\nprob={s:__import__('functools').reduce(lambda x,y:x*y,[eps[i] if s[i] else 1-eps[i] for i in range(4)],F(1)) for s in worlds}\nbad=lambda i,s:bool(s[i] and s[(i+1)%4]);edges={frozenset((i,(i+1)%4)) for i in range(4)}\ndef dist(D):\n ds={(i,j):0 if i==j else 1 if frozenset((i,j)) in edges else 99 for i in D for j in D}\n for k in D:\n  for i in D:\n   for j in D:ds[i,j]=min(ds[i,j],ds[i,k]+ds[k,j])\n return ds\ndef select(D,d,a,B):\n T={a};R=set()\n while True:\n  candidates=sorted(b for b in D-T-R if min(d[b,t] for t in T)==2)\n  if not candidates:return frozenset(T),frozenset(R)\n  b=candidates[0];(T if b in B else R).add(b)\nZ=lambda D:sum(prob[s] for s in worlds if all(not bad(i,s) for i in D))\nmu=lambda D,s:prob[s]/Z(D) if all(not bad(i,s) for i in D) else F(0)\nglobald=dist(set(range(4)))\nfor a in range(4):\n p=sum(prob[s] for s in worlds if bad(a,s));neighbors=sum(1 for b in range(4) if 1<=globald[a,b]<=2);check(p<=F(1,100)*F(1,2)*F(1,2)**neighbors)\ncases=0\nfor D in subsets(set(range(4))):\n d=dist(D)\n for a in D:\n  minus=D-{a};trees={select(D,d,a,B)[0] for B in subsets(D) if a in B};terms=[]\n  for T in trees:\n   _,R=select(D,d,a,T);free=D-T-R;near={b for b in free if any(d[b,t]==1 for t in T)};far={b for b in D if min(d[b,t] for t in T)>2}\n   E=lambda s,T=T,near=near:all(bad(i,s) for i in T) and all(not bad(i,s) for i in near)\n   theta=sum(prob[s] for s in worlds if E(s));lam=(-1)**(len(T)-1)*Z(far)/Z(D)\n   check(sum((int(E(s))-theta)*mu(far,s) for s in worlds)==0);terms.append((far,E,theta,lam))\n  for s in worlds:\n   rhs=sum(lam*((int(E(s))-theta)*mu(far,s)+theta*(mu(far,s)-mu(minus,s))) for far,E,theta,lam in terms)\n   check(rhs==mu(minus,s)-mu(D,s));cases+=1\nsave('23671','signed law recursion on four overlapping rare events',cases,'Exact source law normalization and zero centered mass on all rooted induced subfamilies of a new C4 CSP. No general recursive sampler, runtime, infinite roulette, or spectral theorem certification.')\n\ndef dot(a,b):return sum(x*y for x,y in zip(a,b))\nunits=[(F(1),F(0)),(F(0),F(1)),(F(3,5),F(4,5)),(F(-3,5),F(4,5))]\nzs=[(F(i,5),F(j,5)) for i,j in product(range(-5,6),repeat=2) if i*i+j*j<=25];cases=0\nfor e in units:\n for scale in [F(1),F(2),F(3)]:\n  x=tuple(scale*t for t in e);p=e;eta=tuple(x[i]-p[i] for i in range(2));check(dot(p,p)==1)\n  for z in zs:check(dot(eta,tuple(z[i]-p[i] for i in range(2)))<=0);cases+=1\nx=(F(6,5),F(8,5));coordinate_clip=tuple(min(F(1),t) for t in x)\ncheck(dot(coordinate_clip,coordinate_clip)>1);check(dot((F(3,5),F(4,5)),(F(3,5),F(4,5)))==1)\nsave('23676','global spatial-ball normal projection versus pointwise clipping',cases,'Twelve rational vector-ball projections and all81 rational disk tests; coordinate clipping violates the global constraint. No PDE/FEM convergence or reproduction of absent experiments.')\n\nRESULT=dict(schema='SeptemberRootIndependentFiniteControls-v1',families=families,total_assertions=assertions,all_assertions_passed=True,source_programs_executed=False,mathematical_source_theorems_verified=False,automatic_promotions=0)\nif __name__=='__main__':print(json.dumps(RESULT,sort_keys=True,indent=2))\n",
+  "direct_code_sha256": "18bb43c8fa5ffb9529f95da9f62826eaf81cf916b66de8793693d66115d2b6f7",
+  "direct_results": {
+    "all_assertions_passed": true,
+    "automatic_promotions": 0,
+    "families": [
+      {
+        "assertions": 2225,
+        "cases": 1000,
+        "name": "formal Dirac fundamental-series coefficients and trace conjugacy",
+        "paper_id": "2609.23660v1",
+        "passed": true,
+        "scope": "Integer-complex jets through order8 only; trace agreement does not identify fundamental solutions, prove Floquet exhaustion, or certify spectral curves."
+      },
+      {
+        "assertions": 32805,
+        "cases": 6561,
+        "name": "full quaternion scalar pseudo-resolvent zero classes",
+        "paper_id": "2609.23682v1",
+        "passed": true,
+        "scope": "81x81 exact quaternion scalar pairs and four unit conjugations. This is a bounded normal scalar instance, with no infinite Calkin, additive-dual, or general normal-Weyl theorem verification."
+      },
+      {
+        "assertions": 2005,
+        "cases": 972,
+        "name": "actual halfspace annular masses and weighted telescoping",
+        "paper_id": "2609.23672v1",
+        "passed": true,
+        "scope": "Twelve positive geometries and81 density patterns each. Clipped normalization and total mass are checked separately; no infinite molecular convergence or Hardy-space characterization is certified."
+      },
+      {
+        "assertions": 10143,
+        "cases": 10125,
+        "name": "constant-shift commutator cancellation requires linear algebra",
+        "paper_id": "2609.23662v1",
+        "passed": true,
+        "scope": "All81 two-by-two integer linear maps and signed constants, plus literal absolute-value countermodels. This verifies a local typing boundary, not a global Calderon-Zygmund counterexample."
+      },
+      {
+        "assertions": 864,
+        "cases": 432,
+        "name": "three-factor Hurwitz moves preserve entire generated subgroup",
+        "paper_id": "2609.23663v1",
+        "passed": true,
+        "scope": "All216 triples in S3 with both adjacent moves. No claim of all-degree realizability, transitivity from arbitrary factors, or proof of the conditional triple premise."
+      },
+      {
+        "assertions": 3376,
+        "cases": 3375,
+        "name": "collision-grouped frequency moments with all native rows",
+        "paper_id": "2609.23674v1",
+        "passed": true,
+        "scope": "3,375 exact signed exponential-coefficient/rate patterns. This finite moment algebra does not prove holomorphic partitions, geometric null directions, or the unavailable Lean claim."
+      },
+      {
+        "assertions": 450,
+        "cases": 450,
+        "name": "dense nonzero-center polynomial compression and weighted Gram equality",
+        "paper_id": "2609.23667v1",
+        "passed": true,
+        "scope": "Degree5 matrices for18 affine symbols/weights retain derivative coefficients and1+alpha. Finite Gram equality does not prove essential norm or compactness statements."
+      },
+      {
+        "assertions": 560,
+        "cases": 512,
+        "name": "signed law recursion on four overlapping rare events",
+        "paper_id": "2609.23671v1",
+        "passed": true,
+        "scope": "Exact source law normalization and zero centered mass on all rooted induced subfamilies of a new C4 CSP. No general recursive sampler, runtime, infinite roulette, or spectral theorem certification."
+      },
+      {
+        "assertions": 986,
+        "cases": 972,
+        "name": "global spatial-ball normal projection versus pointwise clipping",
+        "paper_id": "2609.23676v1",
+        "passed": true,
+        "scope": "Twelve rational vector-ball projections and all81 rational disk tests; coordinate clipping violates the global constraint. No PDE/FEM convergence or reproduction of absent experiments."
+      }
+    ],
+    "mathematical_source_theorems_verified": false,
+    "schema": "SeptemberRootIndependentFiniteControls-v1",
+    "source_programs_executed": false,
+    "total_assertions": 53414
+  },
+  "direct_results_sha256": "949ae813d5b1a0da9feef0005b02f93db6c34104ab7d3304853afb175fc991ba",
+  "helper_controls": {
+    "automatic_promotions": 0,
+    "code_sha256": "0b914b5eeb50f1bb78bbc7c5fb221901c25385f8d6f31651bb844a40c224fd0b",
+    "code_utf8": "from fractions import Fraction as F\nfrom itertools import product,combinations\nfrom math import comb\nimport json\nassertions=0;families=[]\ndef check(b):\n global assertions\n assertions+=1\n assert b\ndef record(name,cases,scope):families.append(dict(name=name,cases=cases,scope=scope,status='passed'))\ndef mul(A,B):return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)]for row in A]\ndef add(A,B):return [[a+b for a,b in zip(x,y)]for x,y in zip(A,B)]\ndef scale(A,c):return [[c*a for a in row]for row in A]\ndef ident(n):return [[int(i==j)for j in range(n)]for i in range(n)]\n# Abstract centre-product gluing with a different intersection and character grid.\nP=list(product(range(4),range(6)));cases=0\nfor k,l in P:\n vals={}\n for z,h in P:\n  cls=min((z,h),((z+2)%4,(h+3)%6))\n  phase=(F(k*z,4)+F(l*h,6))%1\n  vals.setdefault(cls,set()).add(phase)\n well=all(len(v)==1 for v in vals.values())\n check(well==((k-l)%2==0));check(len(vals)==12)\n if well:\n  for x,y in product(P,repeat=2):\n   lhs=(F(k*((x[0]+y[0])%4),4)+F(l*((x[1]+y[1])%6),6))%1\n   rhs=(F(k*x[0],4)+F(l*x[1],6)+F(k*y[0],4)+F(l*y[1],6))%1\n   check(lhs==rhs)\n cases+=1\nrecord('centre-product-character-gluing-Z4-Z6',cases,'All24 character pairs on(Z4xZ6)/<(2,3)>; descent iff restrictions to diagonalZ2 agree. Abstract finite gluing only, no Spin Cartan existence.')\n# Full small triangular matrix family, beyond the reader two-parameter shadow.\ncases=0\nfor n,values in [(3,range(-2,3)),(4,range(-1,2))]:\n pos=list(combinations(range(n),2))\n for coeff in product(values,repeat=len(pos)):\n  N=[[0]*n for _ in range(n)]\n  for (i,j),a in zip(pos,coeff):N[i][j]=a\n  I=ident(n);M=add(I,N);inverse=I;power=I\n  for d in range(1,n):power=mul(power,N);inverse=add(inverse,scale(power,(-1)**d))\n  check(mul(M,inverse)==I);check(mul(inverse,M)==I)\n  # Native M(gamma,delta)/m(gamma,delta) are column coefficients.\n  coeff_vector=[[i-2]for i in range(n)]\n  check(mul(inverse,mul(M,coeff_vector))==coeff_vector)\n  cases+=1\nrecord('integer-triangular-basis-orientation',cases,'All125 rank3 and729 rank4 strictly-upper parameter matrices; both inverse orders and column-coefficient recovery. No KLV order, recursion or multiplicity theorem.')\n# Derive integral positive simples by indecomposability at new higher ranks.\ncases=0\nfor n in range(17,21):\n twolam=tuple(n-1-i for i in range(n));positive=[]\n for i,j in combinations(range(n),2):\n  for sign in [-1,1]:\n   r=tuple(int(k==i)+sign*int(k==j)for k in range(n))\n   if sum(a*b for a,b in zip(twolam,r))%2==0:positive.append(r)\n sums={tuple(a+b for a,b in zip(x,y))for x,y in product(positive,repeat=2)}\n simples=set(positive)-sums;expected=set()\n for parity in [0,1]:\n  idx=list(range(parity,n,2))\n  for i,j in zip(idx,idx[1:]):expected.add(tuple(int(k==i)-int(k==j)for k in range(n)))\n  i,j=idx[-2:];expected.add(tuple(int(k==i)+int(k==j)for k in range(n)))\n check(simples==expected);check(len(simples)==n)\n check(len(positive)==sum(len(range(parity,n,2))*(len(range(parity,n,2))-1)for parity in [0,1]))\n for r in positive:\n  inner=F(sum(a*b for a,b in zip(twolam,r)),2)\n  delta=tuple(-inner*x for x in r)\n  check(all(x.denominator==1 for x in delta));check(sum(delta)%2==0)\n  cases+=1\nrecord('integral-simple-indecomposability-high-rank',cases,'Ranks17..20; roots selected directly by integral rho/2 pairing, then positives indecomposable under addition. Reflected differences lie in even-sum integer D lattice. No translation/cross-action functor is constructed.')\n# Direct matrix reconstruction of the literal theta image and its chamber hostile.\ncases=0\nfor p in range(9,13):\n n=2*p;theta=[[0]*n for _ in range(n)]\n for i in range(0,n-2,2):theta[i][i+1]=theta[i+1][i]=-1\n theta[n-2][n-2]=1;theta[n-1][n-1]=-1\n check(mul(theta,theta)==ident(n))\n a,b,c=n-4,n-3,n-2\n alpha=[[int(i==a)-int(i==c)]for i in range(n)]\n actual=[z[0]for z in mul(theta,alpha)]\n printed=[-int(i==b)+int(i==c)for i in range(n)]\n expected=[-int(i==b)-int(i==c)for i in range(n)]\n check(actual==expected);check(actual!=printed)\n beta=[int(i==b)-int(i==c)for i in range(n)]\n sbeta=[[int(i==j)-beta[i]*beta[j]for j in range(n)]for i in range(n)]\n check([z[0]for z in mul(sbeta,[[x]for x in beta])]==printed)\n cases+=1\nrecord('theta-end-image-new-ranks',cases,'p9..12 direct involution matrices; printed image equals s_beta(beta), hence lies in moved positive chamber, and differs from actual theta image. Printed-step debt only, no theorem counterexample or silent source repair.')\n# Independent Boolean subset enumeration instead of the reader binomial formula.\ncases=0\nfor p in range(13,16):\n total=0;weighted=0;bins=[0]*(p+1)\n for mask in range(1<<p):\n  k=mask.bit_count();sgn=1 if k%2==0 else -1\n  total+=sgn;weighted+=sgn*(2 if mask==(1<<p)-1 else 1);bins[k]+=1;cases+=1\n check(total==0);check(weighted==(-1)**p)\n check(bins==[comb(p,k)for k in range(p+1)])\n check((weighted<0)==(p%2==1))\nrecord('full-subset-weighted-virtual-cancellation',cases,'All57344 Boolean subsets atp13..15; C=2 full subset gives(-1)^p, ordinary alternating sum0. Constants/support supplied as conditional scalar inputs, not proved KLV data; negative virtual coefficients are not negative composition multiplicities.')\n# Row-by-row signatures at larger p, retaining I/II as labels beyond totals.\ncases=0\nfor p in range(9,13):\n for label,rows,expected in [('A',[('+',3)]+[('+',2)]*(2*p-2)+[('+',1)],(2*p+1,2*p-1)),('B1',[('+',3)]+[('+',2)]*(2*p-2)+[('-',1),('+',1),('+',1)],(2*p+2,2*p)),('B2-I',[('-',3)]+[('+',2)]*(2*p-2)+[('+',1)]*3,(2*p+2,2*p)),('B2-II',[('-',3)]+[('+',2)]*(2*p-2)+[('+',1)]*3,(2*p+2,2*p)),('C',[('+',3)]+[('+',2)]*(2*p-2)+[('+',1)]*3,(2*p+3,2*p-1))]:\n  got=[0,0]\n  for start,length in rows:\n   for k in range(length):got[((0 if start=='+'else 1)+k)%2]+=1\n  check(tuple(got)==expected);cases+=1\nrecord('alternating-signed-row-signatures-new-ranks',cases,'p9..12 alternating individual box signs. I/II totals coincide and cannot identify distinct real orbits. No associated-variety, occurrence or unitarity proof.')\nRESULT=dict(schema='SeptemberRootIndependentFiniteControls-v1',paper_id='2609.23675v1',families=families,family_count=len(families),executed_assertions=assertions,source_programs_executed=False,source_theorems_verified=False,automatic_promotions=0)\nprint(json.dumps(RESULT,sort_keys=True))\n",
+    "results": {
+      "automatic_promotions": 0,
+      "executed_assertions": 10810,
+      "families": [
+        {
+          "cases": 24,
+          "name": "centre-product-character-gluing-Z4-Z6",
+          "scope": "All24 character pairs on(Z4xZ6)/<(2,3)>; descent iff restrictions to diagonalZ2 agree. Abstract finite gluing only, no Spin Cartan existence.",
+          "status": "passed"
+        },
+        {
+          "cases": 854,
+          "name": "integer-triangular-basis-orientation",
+          "scope": "All125 rank3 and729 rank4 strictly-upper parameter matrices; both inverse orders and column-coefficient recovery. No KLV order, recursion or multiplicity theorem.",
+          "status": "passed"
+        },
+        {
+          "cases": 614,
+          "name": "integral-simple-indecomposability-high-rank",
+          "scope": "Ranks17..20; roots selected directly by integral rho/2 pairing, then positives indecomposable under addition. Reflected differences lie in even-sum integer D lattice. No translation/cross-action functor is constructed.",
+          "status": "passed"
+        },
+        {
+          "cases": 4,
+          "name": "theta-end-image-new-ranks",
+          "scope": "p9..12 direct involution matrices; printed image equals s_beta(beta), hence lies in moved positive chamber, and differs from actual theta image. Printed-step debt only, no theorem counterexample or silent source repair.",
+          "status": "passed"
+        },
+        {
+          "cases": 57344,
+          "name": "full-subset-weighted-virtual-cancellation",
+          "scope": "All57344 Boolean subsets atp13..15; C=2 full subset gives(-1)^p, ordinary alternating sum0. Constants/support supplied as conditional scalar inputs, not proved KLV data; negative virtual coefficients are not negative composition multiplicities.",
+          "status": "passed"
+        },
+        {
+          "cases": 20,
+          "name": "alternating-signed-row-signatures-new-ranks",
+          "scope": "p9..12 alternating individual box signs. I/II totals coincide and cannot identify distinct real orbits. No associated-variety, occurrence or unitarity proof.",
+          "status": "passed"
+        }
+      ],
+      "family_count": 6,
+      "paper_id": "2609.23675v1",
+      "schema": "SeptemberRootIndependentFiniteControls-v1",
+      "source_programs_executed": false,
+      "source_theorems_verified": false
+    },
+    "results_sha256": "281b22c519bb89d8a72b7a3f11ccb1d824217e5b5d8dd11760fec03a0987ec12",
+    "schema": "SeptemberRootBoundedControls-v1",
+    "source_theorems_verified": false
+  },
+  "phase": "jy",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

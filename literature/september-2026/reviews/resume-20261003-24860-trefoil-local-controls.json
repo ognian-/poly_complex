@@ -1,0 +1,875 @@
+{
+  "automatic_promotions": 0,
+  "code": "import itertools,math,json,hashlib,random\nfrom fractions import Fraction as F\nfrom pathlib import Path\nchecks=[]\ndef rec(name,observations,tests):\n assert all(tests),name\n checks.append(dict(name=name,observations=observations,assertions=len(tests),passed=True))\ndef sub(a,b):return tuple(x-y for x,y in zip(a,b))\ndef dot(a,b):return sum(x*y for x,y in zip(a,b))\ndef cross(a,b):return(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])\ndef det(a,b,c):return dot(a,cross(b,c))\ndef sphere(u,v):\n d=F(1)+u*u+v*v;return(2*u/d,2*v/d,(u*u+v*v-1)/d)\ndef hull(P):\n if any(det(sub(P[j],P[i]),sub(P[k],P[i]),sub(P[l],P[i]))==0 for i,j,k,l in itertools.combinations(range(6),4)):return None\n facets=[]\n for i,j,k in itertools.combinations(range(6),3):\n  signs=[det(sub(P[j],P[i]),sub(P[k],P[i]),sub(P[l],P[i]))for l in range(6)if l not in[i,j,k]]\n  if all(x>0 for x in signs)or all(x<0 for x in signs):facets.append((i,j,k))\n edges={tuple(sorted(e))for f in facets for e in itertools.combinations(f,2)};deg=[sum(i in e for e in edges)for i in range(6)];return facets,edges,deg\ndef convex2(P):\n def orient(a,b,c):return(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])\n pts=sorted(P);lo=[];hi=[]\n for seq,out in[(pts,lo),(pts[::-1],hi)]:\n  for p in seq:\n   while len(out)>1 and orient(out[-2],out[-1],p)<=0:out.pop()\n   out.append(p)\n return lo[:-1]+hi[:-1]\nrng=random.Random(24860);pool=[(F(i),F(j))for i in range(-4,5)for j in range(-4,5)];models=[];counts={'regular':0,'irregular':0};attempts=0\nwhile min(counts.values())<3:\n attempts+=1;uv=rng.sample(pool,5);P=[sphere(*p)for p in uv]+[(F(0),F(0),F(1))];H=hull(P)\n if H is None:continue\n faces,edges,deg=H;key='regular'if sorted(deg)==[4]*6 else 'irregular'if sorted(deg)==[3,3,4,4,5,5]else None\n assert key is not None\n if counts[key]==3:continue\n counts[key]+=1;models.append(dict(kind=key,P=P,uv=uv,faces=faces,edges=edges,degrees=deg))\nrec('Six independent exact spherical hull/stereographic sentinels',{'models':[{k:([[str(t)for t in q]for q in v]if k in['P','uv']else v)for k,v in m.items()if k!='edges'}for m in models],'selection_attempts':attempts,'scope':'Six selected general-position rational models; not a distributional Monte Carlo estimate or proof of all hull types.'},[len(models)==6,*[dot(p,p)==1 for m in models for p in m['P']],*[len(m['faces'])==8 and len(m['edges'])==12 for m in models],*[len(convex2(m['uv']))==m['degrees'][5]for m in models]])\ndef pierce(P,tri,edge):\n a,b,c=[P[i]for i in tri];p,q=[P[i]for i in edge];A=sub(b,a);B=sub(c,a);C=tuple(-x for x in sub(q,p));rhs=sub(p,a);D=det(A,B,C)\n if not D:return 0\n u=det(rhs,B,C)/D;v=det(A,rhs,C)/D;t=det(A,B,rhs)/D\n if not(0<u and 0<v and u+v<1 and 0<t<1):return 0\n return 1 if dot(cross(A,B),sub(q,p))>0 else -1\ncycles=list(itertools.permutations(range(6)));census=[];diagtests=[];orbittests=[]\ndef orbit(seq):\n return{seq[k:]+seq[:k]for k in range(6)}|{tuple(reversed(seq[k:]+seq[:k]))for k in range(6)}\nfor m in models:\n P=m['P'];cache={}\n def ix(tri,e):\n  key=tri,e\n  if key not in cache:cache[key]=pierce(P,tri,e)\n  return cache[key]\n trefoils=[];zero=0;nonzero_mixed=0;all_diagonals=0;irreg_zero_guard=0\n missing=set(itertools.combinations(range(6),2))-m['edges'];diagonal_faces={e:[t for t in itertools.combinations([i for i in range(6)if i not in e],3)if ix(t,e)]for e in missing}\n for seq in cycles:\n  es=[(seq[i],seq[(i+1)%6])for i in range(6)];ds=[sum(ix((seq[(j-1)%6],seq[j],seq[(j+1)%6]),e)for e in es)for j in range(6)]\n  nz=all(ds);is_t=ds==[1]*6 or ds==[-1]*6\n  if is_t:trefoils.append((seq,ds[0]))\n  if not nz:zero+=1\n  if nz and not is_t:nonzero_mixed+=1\n  if missing<={tuple(sorted(e))for e in es}:\n   all_diagonals+=1\n   if sum(x==0 for x in ds)>=2:irreg_zero_guard+=1\n ct=dict(kind=m['kind'],trefoil_orderings=len(trefoils),zero_triangle_orderings=zero,mixed_nonzero_orderings=nonzero_mixed,all_diagonal_orderings=all_diagonals,irregular_two_zero_guard=irreg_zero_guard,trefoil_representative=list(trefoils[0][0])if trefoils else None,trefoil_sign=trefoils[0][1]if trefoils else None)\n census.append(ct);orbittests.extend([nonzero_mixed==0,len(trefoils)==(12 if m['kind']=='regular'else 0),len({min(orbit(seq))for seq in cycles})==60,all(len(orbit(seq))==12 for seq in cycles)])\n if m['kind']=='regular':\n  shared=[set(fs[0])&set(fs[1])for fs in diagonal_faces.values()if len(fs)==2];connectors={tuple(sorted(x))for x in shared if len(x)==2};chosen=missing|connectors\n  diagtests.extend([all(len(fs)==2 for fs in diagonal_faces.values()),len(connectors)==3,connectors<=m['edges'],len(chosen)==6,all(sum(i in e for e in chosen)==2 for i in range(6)),len({frozenset(tuple(sorted((seq[i],seq[(i+1)%6])))for i in range(6))for seq,_ in trefoils})==1])\n else:\n  diagtests.extend([sorted(sum(i in e for e in missing)for i in range(6))==[0,0,1,1,2,2],irreg_zero_guard==all_diagonals])\nrec('Exact signed triangle-intersection census and dihedral orbit guards',{'census':census,'orderings_checked':4320,'scope':'Intersection criterion evaluated on six exact native-type geometric sentinels; imported Calvo theorem not re-proved.'},orbittests)\nrec('Regular connector cycle versus irregular diagonal path',{'regular_models':3,'irregular_models':3,'scope':'Exact local geometry of selected models; no universal realization/uniqueness theorem.'},diagtests)\nrec('Exchangeable-label and planar-hull probability algebra',{'cosets':60,'orbit_size':12,'triangle_choices':10,'beta_prime_vertex_law':'p3=p5=(1-q)/3, p4=(1+2q)/3; q=1-30 E[X\u00b2]','handedness':'Reflection changes determinant sign; equal handedness uses the sampling law, not a second trefoil cycle per fixed hull.'},[F(12,720)==F(1,60),math.comb(5,3)==10,*[F(1-q,3)+F(1+2*q,3)+F(1-q,3)==1 for q in[F(0),F(1,4),F(1,2),F(1)]],F(5,16)!=F(1,4)])\ngrid=[(F(i,2),F(j,3))for i in range(-3,4)for j in range(-3,4)];derivatives=[]\nfor x,y in grid:\n d=1+x*x+y*y;qx=1/d-2*x*x/d**2;py=-1/d+2*y*y/d**2;derivatives.append((qx-py)/2==1/d**2)\nrec('Stokes density normalization and primitive coefficient',{'rational_grid':len(grid),'normalization':'Integral0\u221e 2r/(1+r\u00b2)\u00b2 dr =1','one_form':'(x dy-y dx)/(2\u03c0(1+x\u00b2+y\u00b2)); oriented boundary sum is signed; probability content takes absolute value.'},derivatives+[F(1)-F(0)==1])\nreflecttests=[];bx,by=F(3,5),F(4,5)\nfor ax,ay in grid:\n rx=(2*bx*bx-1)*ax+2*bx*by*ay;ry=2*bx*by*ax+(2*by*by-1)*ay\n reflecttests.extend([rx*rx+ry*ry==ax*ax+ay*ay,rx*bx+ry*by==ax*bx+ay*by,rx*by-ry*bx==-(ax*by-ay*bx)])\n# Antisymmetry alone is insufficient: L(a,b)=b-a gives negative shared-vertex covariance.\nvs=[F(-1),F(1)];crossmean=sum((b-a)*(c-b)for a,b,c in itertools.product(vs,repeat=3))/8\nrec('Conditional reflection cancellation with antisymmetry-only hostile control',{'fixed_reference':[str(bx),str(by)],'rational_pairs':len(grid),'antisymmetry_only_cross_mean':str(crossmean),'scope':'Exact reflection invariants and finite hostile example; radial-law/Fubini proof remains separately scoped.'},reflecttests+[crossmean==-1])\ndef det4(A):\n return sum(((-1)**sum(p[i]>p[j]for i in range(4)for j in range(i+1,4)))*math.prod(A[i][p[i]]for i in range(4))for p in itertools.permutations(range(4)))\nbp=[]\nfor h,s,t in itertools.product([F(-2),F(0),F(3,2)],repeat=3):\n co,si=F(3,5),F(4,5);M=[[co,-si,0,-h*si-s*co],[si,co,0,h*co-s*si],[co,0,-si,-h*si-t*co],[si,0,co,h*co-t*si]];D=det4(M)\n bp.extend([abs(D)==abs(t-s),((h*co-s*si)*(h*si+t*co)-(h*co-t*si)*(h*si+s*co))==h*(t-s)])\nrec('Blaschke-Petkantschin Jacobian and line numerator',{'exact_parameter_models':27,'phi_domain':'[0,\u03c0), with signed h and ordered s,t; no extra2 factor.','scale':'s=A u,t=A v,A=sqrt(1+h\u00b2): h\u00b2/A^7; h-integral4/15.'},bp)\n# Laurent polynomials in formal \u03c0; exact endpoint integration-by-parts recurrence.\ndef add(a,b):\n out=dict(a)\n for k,v in b.items():out[k]=out.get(k,F(0))+v\n return{k:v for k,v in out.items()if v}\ndef mul(a,b):\n out={}\n for k,v in a.items():\n  for l,w in b.items():out[k+l]=out.get(k+l,F(0))+v*w\n return{k:v for k,v in out.items()if v}\ndef scale(a,c):return{k:v*c for k,v in a.items()if v*c}\nC=[{}];S=[{}]\nfor k in range(1,4):\n C.append(scale(S[k-1],-F(k,2)));S.append(add({k:-F(1,2)},scale(C[k-1],F(k,2))))\nJ=add(scale(add(mul({1:F(1)},S[2]),scale(S[3],-1)),F(1,2)),scale(add({3:F(1,3)},scale(C[2],-1)),F(1,2)))\nEL=mul(J,{-3:F(1,15)});EX=scale(EL,3);Q=add({0:F(1)},scale(EX,-30));P=scale(Q,F(1,60))\nrec('Independent exact angular moment and final probability coefficients',{'angular_overlap':'For \u03b4\u2208[0,\u03c0], integrate cos\u03b1 cos(\u03b1-\u03b4): ((\u03c0-\u03b4)cos\u03b4+sin\u03b4)/2.','angular_integral':{str(k):str(v)for k,v in J.items()},'edge_second_moment':{str(k):str(v)for k,v in EL.items()},'triangle_second_moment':{str(k):str(v)for k,v in EX.items()},'q':{str(k):str(v)for k,v in Q.items()},'p':{str(k):str(v)for k,v in P.items()},'h_integral':'h=tan\u03b3 then u=sin\u03b3 gives \u222b_-1^1 u\u00b2(1-u\u00b2)du =4/15.','scope':'Exact coefficient reconstruction, conditional on the stated substitutions/measure and imported knot receiver; no full source proof certificate.'},[J=={3:F(1,6),1:-F(5,8)},EL=={0:F(1,90),-2:-F(1,24)},EX=={0:F(1,30),-2:-F(1,8)},Q=={-2:F(15,4)},P=={-2:F(1,16)},2*(F(1,3)-F(1,5))==F(4,15),*[0<F(15,4)/z<1 and 0<F(1,3)-F(5,4)/z<1 for z in[F(9),F(10)]]])\na=(2.,0.);b=(-2.,1.);crossab=a[0]*b[1]-a[1]*b[0];B=math.sqrt(crossab**2+sum((x-y)**2 for x,y in zip(a,b)));aa=sum(x*x for x in a)-sum(x*y for x,y in zip(a,b));bb=-sum(x*x for x in b)+sum(x*y for x,y in zip(a,b));actual=math.atan(aa/B)-math.atan(bb/B);collapsed=math.atan(B/(1+sum(x*y for x,y in zip(a,b))))\nrec('Principal-arctangent branch and genericity hostile guards',{'comment_native_pair':[list(a),list(b)],'actual_angle':actual,'collapsed_principal_angle':collapsed,'scope':'Native commented branch warning reproduced numerically; no high-precision integral attestation.'},[abs(actual-collapsed-math.pi)<1e-14,actual>0,collapsed<0,hull([(F(1),F(0),F(0)),(F(-1),F(0),F(0)),(F(0),F(1),F(0)),(F(0),F(-1),F(0)),(F(0),F(0),F(1)),(F(0),F(0),F(-1))])is None])\ncandidate=[]\nfor beta in range(2,6):\n for z in[F(1,4),F(1),F(3)]:\n  # radial coefficient A(z)=(1-(1+z)^-(\u03b2-1))/(2z); d(A(r\u00b2)(xdy-ydx))=2(A+zA')dxdy\n  w=(1+z)**(-(beta-1));A=(1-w)/(2*z);Ap=((beta-1)*(1+z)**(-beta)*z-(1-w))/(2*z*z);candidate.append(2*(A+z*Ap)==(beta-1)*(1+z)**(-beta))\nrec('Inactive beta-prime radial primitive candidate',{'integer_beta_cases':4,'radii_squared':[str(F(1,4)),str(F(1)),str(F(3))],'scope':'Twelve rational derivative identities in commented generalization705\u2013729; not a new p3=p5 law or knot probability.'},candidate)\ncode=Path(__file__).read_text();out=dict(schema='SeptemberLocalControlReceipt-v1',paper_id='2609.24860v1',code=code,code_sha256=hashlib.sha256(code.encode()).hexdigest(),controls=checks,scope='Ten independent bounded root families; source propositions/imported knot classification and analytic measure arguments remain advisory. No mirrored source program executed.',source_theorems_verified=False,automatic_promotions=0,composable=False)\nwith Path('literature/september-2026/reviews/resume-20261003-24860-trefoil-local-controls.json').open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint('passed',len(checks),'families',sum(x['assertions']for x in checks),'assertions;4320 orderings on6 rational models')\n",
+  "code_sha256": "11a670538a0b9168e49ce553ec3ac5c5303c8ea93be967e1bdd585b887bce994",
+  "composable": false,
+  "controls": [
+    {
+      "assertions": 49,
+      "name": "Six independent exact spherical hull/stereographic sentinels",
+      "observations": {
+        "models": [
+          {
+            "P": [
+              [
+                "8/17",
+                "0",
+                "15/17"
+              ],
+              [
+                "-2/3",
+                "-2/3",
+                "1/3"
+              ],
+              [
+                "4/9",
+                "-1/9",
+                "8/9"
+              ],
+              [
+                "0",
+                "3/5",
+                "4/5"
+              ],
+              [
+                "-2/11",
+                "-6/11",
+                "9/11"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            "degrees": [
+              4,
+              5,
+              4,
+              3,
+              3,
+              5
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                2,
+                5
+              ],
+              [
+                0,
+                3,
+                5
+              ],
+              [
+                1,
+                2,
+                4
+              ],
+              [
+                1,
+                3,
+                5
+              ],
+              [
+                1,
+                4,
+                5
+              ],
+              [
+                2,
+                4,
+                5
+              ]
+            ],
+            "kind": "irregular",
+            "uv": [
+              [
+                "4",
+                "0"
+              ],
+              [
+                "-1",
+                "-1"
+              ],
+              [
+                "4",
+                "-1"
+              ],
+              [
+                "0",
+                "3"
+              ],
+              [
+                "-1",
+                "-3"
+              ]
+            ]
+          },
+          {
+            "P": [
+              [
+                "2/3",
+                "-2/3",
+                "1/3"
+              ],
+              [
+                "-2/3",
+                "-2/3",
+                "1/3"
+              ],
+              [
+                "-1/3",
+                "2/3",
+                "2/3"
+              ],
+              [
+                "0",
+                "-4/5",
+                "3/5"
+              ],
+              [
+                "4/9",
+                "4/9",
+                "7/9"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            "degrees": [
+              5,
+              4,
+              4,
+              3,
+              3,
+              5
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                0,
+                3,
+                5
+              ],
+              [
+                0,
+                4,
+                5
+              ],
+              [
+                1,
+                2,
+                5
+              ],
+              [
+                1,
+                3,
+                5
+              ],
+              [
+                2,
+                4,
+                5
+              ]
+            ],
+            "kind": "irregular",
+            "uv": [
+              [
+                "1",
+                "-1"
+              ],
+              [
+                "-1",
+                "-1"
+              ],
+              [
+                "-1",
+                "2"
+              ],
+              [
+                "0",
+                "-2"
+              ],
+              [
+                "2",
+                "2"
+              ]
+            ]
+          },
+          {
+            "P": [
+              [
+                "-2/11",
+                "6/11",
+                "9/11"
+              ],
+              [
+                "2/7",
+                "-3/7",
+                "6/7"
+              ],
+              [
+                "1/9",
+                "-4/9",
+                "8/9"
+              ],
+              [
+                "4/21",
+                "8/21",
+                "19/21"
+              ],
+              [
+                "3/13",
+                "-4/13",
+                "12/13"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            "degrees": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                2,
+                5
+              ],
+              [
+                0,
+                3,
+                5
+              ],
+              [
+                1,
+                2,
+                4
+              ],
+              [
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                5
+              ],
+              [
+                3,
+                4,
+                5
+              ]
+            ],
+            "kind": "regular",
+            "uv": [
+              [
+                "-1",
+                "3"
+              ],
+              [
+                "2",
+                "-3"
+              ],
+              [
+                "1",
+                "-4"
+              ],
+              [
+                "2",
+                "4"
+              ],
+              [
+                "3",
+                "-4"
+              ]
+            ]
+          },
+          {
+            "P": [
+              [
+                "8/17",
+                "0",
+                "15/17"
+              ],
+              [
+                "2/3",
+                "1/3",
+                "2/3"
+              ],
+              [
+                "2/7",
+                "-3/7",
+                "6/7"
+              ],
+              [
+                "-1/9",
+                "-4/9",
+                "8/9"
+              ],
+              [
+                "2/11",
+                "-6/11",
+                "9/11"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            "degrees": [
+              3,
+              5,
+              5,
+              4,
+              3,
+              4
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                5
+              ],
+              [
+                0,
+                2,
+                5
+              ],
+              [
+                1,
+                2,
+                4
+              ],
+              [
+                1,
+                3,
+                4
+              ],
+              [
+                1,
+                3,
+                5
+              ],
+              [
+                2,
+                3,
+                4
+              ],
+              [
+                2,
+                3,
+                5
+              ]
+            ],
+            "kind": "irregular",
+            "uv": [
+              [
+                "4",
+                "0"
+              ],
+              [
+                "2",
+                "1"
+              ],
+              [
+                "2",
+                "-3"
+              ],
+              [
+                "-1",
+                "-4"
+              ],
+              [
+                "1",
+                "-3"
+              ]
+            ]
+          },
+          {
+            "P": [
+              [
+                "-1/9",
+                "4/9",
+                "8/9"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "6/19",
+                "-6/19",
+                "17/19"
+              ],
+              [
+                "-4/9",
+                "4/9",
+                "7/9"
+              ],
+              [
+                "2/3",
+                "1/3",
+                "2/3"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            "degrees": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                1,
+                4
+              ],
+              [
+                0,
+                3,
+                5
+              ],
+              [
+                0,
+                4,
+                5
+              ],
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                2,
+                4
+              ],
+              [
+                2,
+                3,
+                5
+              ],
+              [
+                2,
+                4,
+                5
+              ]
+            ],
+            "kind": "regular",
+            "uv": [
+              [
+                "-1",
+                "4"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "3",
+                "-3"
+              ],
+              [
+                "-2",
+                "2"
+              ],
+              [
+                "2",
+                "1"
+              ]
+            ]
+          },
+          {
+            "P": [
+              [
+                "6/11",
+                "-2/11",
+                "9/11"
+              ],
+              [
+                "-8/21",
+                "-4/21",
+                "19/21"
+              ],
+              [
+                "-1",
+                "0",
+                "0"
+              ],
+              [
+                "-4/9",
+                "4/9",
+                "7/9"
+              ],
+              [
+                "-8/17",
+                "0",
+                "15/17"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            "degrees": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                5
+              ],
+              [
+                0,
+                2,
+                3
+              ],
+              [
+                0,
+                3,
+                5
+              ],
+              [
+                1,
+                2,
+                4
+              ],
+              [
+                1,
+                4,
+                5
+              ],
+              [
+                2,
+                3,
+                4
+              ],
+              [
+                3,
+                4,
+                5
+              ]
+            ],
+            "kind": "regular",
+            "uv": [
+              [
+                "3",
+                "-1"
+              ],
+              [
+                "-4",
+                "-2"
+              ],
+              [
+                "-1",
+                "0"
+              ],
+              [
+                "-2",
+                "2"
+              ],
+              [
+                "-4",
+                "0"
+              ]
+            ]
+          }
+        ],
+        "scope": "Six selected general-position rational models; not a distributional Monte Carlo estimate or proof of all hull types.",
+        "selection_attempts": 10
+      },
+      "passed": true
+    },
+    {
+      "assertions": 24,
+      "name": "Exact signed triangle-intersection census and dihedral orbit guards",
+      "observations": {
+        "census": [
+          {
+            "all_diagonal_orderings": 24,
+            "irregular_two_zero_guard": 24,
+            "kind": "irregular",
+            "mixed_nonzero_orderings": 0,
+            "trefoil_orderings": 0,
+            "trefoil_representative": null,
+            "trefoil_sign": null,
+            "zero_triangle_orderings": 720
+          },
+          {
+            "all_diagonal_orderings": 24,
+            "irregular_two_zero_guard": 24,
+            "kind": "irregular",
+            "mixed_nonzero_orderings": 0,
+            "trefoil_orderings": 0,
+            "trefoil_representative": null,
+            "trefoil_sign": null,
+            "zero_triangle_orderings": 720
+          },
+          {
+            "all_diagonal_orderings": 96,
+            "irregular_two_zero_guard": 84,
+            "kind": "regular",
+            "mixed_nonzero_orderings": 0,
+            "trefoil_orderings": 12,
+            "trefoil_representative": [
+              0,
+              1,
+              5,
+              3,
+              2,
+              4
+            ],
+            "trefoil_sign": 1,
+            "zero_triangle_orderings": 708
+          },
+          {
+            "all_diagonal_orderings": 24,
+            "irregular_two_zero_guard": 24,
+            "kind": "irregular",
+            "mixed_nonzero_orderings": 0,
+            "trefoil_orderings": 0,
+            "trefoil_representative": null,
+            "trefoil_sign": null,
+            "zero_triangle_orderings": 720
+          },
+          {
+            "all_diagonal_orderings": 96,
+            "irregular_two_zero_guard": 84,
+            "kind": "regular",
+            "mixed_nonzero_orderings": 0,
+            "trefoil_orderings": 12,
+            "trefoil_representative": [
+              0,
+              1,
+              5,
+              4,
+              3,
+              2
+            ],
+            "trefoil_sign": 1,
+            "zero_triangle_orderings": 708
+          },
+          {
+            "all_diagonal_orderings": 96,
+            "irregular_two_zero_guard": 84,
+            "kind": "regular",
+            "mixed_nonzero_orderings": 0,
+            "trefoil_orderings": 12,
+            "trefoil_representative": [
+              0,
+              3,
+              1,
+              5,
+              2,
+              4
+            ],
+            "trefoil_sign": -1,
+            "zero_triangle_orderings": 708
+          }
+        ],
+        "orderings_checked": 4320,
+        "scope": "Intersection criterion evaluated on six exact native-type geometric sentinels; imported Calvo theorem not re-proved."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 24,
+      "name": "Regular connector cycle versus irregular diagonal path",
+      "observations": {
+        "irregular_models": 3,
+        "regular_models": 3,
+        "scope": "Exact local geometry of selected models; no universal realization/uniqueness theorem."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 7,
+      "name": "Exchangeable-label and planar-hull probability algebra",
+      "observations": {
+        "beta_prime_vertex_law": "p3=p5=(1-q)/3, p4=(1+2q)/3; q=1-30 E[X\u00b2]",
+        "cosets": 60,
+        "handedness": "Reflection changes determinant sign; equal handedness uses the sampling law, not a second trefoil cycle per fixed hull.",
+        "orbit_size": 12,
+        "triangle_choices": 10
+      },
+      "passed": true
+    },
+    {
+      "assertions": 50,
+      "name": "Stokes density normalization and primitive coefficient",
+      "observations": {
+        "normalization": "Integral0\u221e 2r/(1+r\u00b2)\u00b2 dr =1",
+        "one_form": "(x dy-y dx)/(2\u03c0(1+x\u00b2+y\u00b2)); oriented boundary sum is signed; probability content takes absolute value.",
+        "rational_grid": 49
+      },
+      "passed": true
+    },
+    {
+      "assertions": 148,
+      "name": "Conditional reflection cancellation with antisymmetry-only hostile control",
+      "observations": {
+        "antisymmetry_only_cross_mean": "-1",
+        "fixed_reference": [
+          "3/5",
+          "4/5"
+        ],
+        "rational_pairs": 49,
+        "scope": "Exact reflection invariants and finite hostile example; radial-law/Fubini proof remains separately scoped."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 54,
+      "name": "Blaschke-Petkantschin Jacobian and line numerator",
+      "observations": {
+        "exact_parameter_models": 27,
+        "phi_domain": "[0,\u03c0), with signed h and ordered s,t; no extra2 factor.",
+        "scale": "s=A u,t=A v,A=sqrt(1+h\u00b2): h\u00b2/A^7; h-integral4/15."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 8,
+      "name": "Independent exact angular moment and final probability coefficients",
+      "observations": {
+        "angular_integral": {
+          "1": "-5/8",
+          "3": "1/6"
+        },
+        "angular_overlap": "For \u03b4\u2208[0,\u03c0], integrate cos\u03b1 cos(\u03b1-\u03b4): ((\u03c0-\u03b4)cos\u03b4+sin\u03b4)/2.",
+        "edge_second_moment": {
+          "-2": "-1/24",
+          "0": "1/90"
+        },
+        "h_integral": "h=tan\u03b3 then u=sin\u03b3 gives \u222b_-1^1 u\u00b2(1-u\u00b2)du =4/15.",
+        "p": {
+          "-2": "1/16"
+        },
+        "q": {
+          "-2": "15/4"
+        },
+        "scope": "Exact coefficient reconstruction, conditional on the stated substitutions/measure and imported knot receiver; no full source proof certificate.",
+        "triangle_second_moment": {
+          "-2": "-1/8",
+          "0": "1/30"
+        }
+      },
+      "passed": true
+    },
+    {
+      "assertions": 4,
+      "name": "Principal-arctangent branch and genericity hostile guards",
+      "observations": {
+        "actual_angle": 2.150436067158601,
+        "collapsed_principal_angle": -0.9911565864311923,
+        "comment_native_pair": [
+          [
+            2.0,
+            0.0
+          ],
+          [
+            -2.0,
+            1.0
+          ]
+        ],
+        "scope": "Native commented branch warning reproduced numerically; no high-precision integral attestation."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 12,
+      "name": "Inactive beta-prime radial primitive candidate",
+      "observations": {
+        "integer_beta_cases": 4,
+        "radii_squared": [
+          "1/4",
+          "1",
+          "3"
+        ],
+        "scope": "Twelve rational derivative identities in commented generalization705\u2013729; not a new p3=p5 law or knot probability."
+      },
+      "passed": true
+    }
+  ],
+  "paper_id": "2609.24860v1",
+  "schema": "SeptemberLocalControlReceipt-v1",
+  "scope": "Ten independent bounded root families; source propositions/imported knot classification and analytic measure arguments remain advisory. No mirrored source program executed.",
+  "source_theorems_verified": false
+}

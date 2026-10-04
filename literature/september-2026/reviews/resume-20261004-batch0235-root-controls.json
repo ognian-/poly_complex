@@ -1,0 +1,1029 @@
+{
+  "automatic_promotions": 0,
+  "code": "import ast,collections,hashlib,json\nfrom fractions import Fraction as F\nfrom itertools import product\nfrom pathlib import Path\nV=json.loads(Path('literature/september-2026/reviews/resume-20261004-batch0235-reader.json').read_text())\nR=json.loads(Path('/tmp/poly-september-0235-root-reviewed-cards.json').read_text())\nH=lambda b:hashlib.sha256(b).hexdigest()\nfamilies={}\n# I(a)=integral_0^(pi/2) cos(x)^a dx. Integrating d(sin x cos^(a+1)x)\n# gives I(a+2)/I(a)=(a+1)/(a+2) for a>-1. Boundary terms vanish.\n# T4(cos x)=8 cos^4 x-8 cos^2 x+1; c4/c0 is twice its normalized integral.\nrows=[]\nfor a in [F(3,2),F(5,4),F(7,4),F(2),F(5,2)]:\n moment2=(a+1)/(a+2);moment4=moment2*(a+3)/(a+4)\n ratio=2*(8*moment4-8*moment2+1)\n assert ratio==2*a*(a-2)/((a+2)*(a+4))\n feedback=a*ratio**2/F((1-16)**2)\n if a==F(3,2):assert feedback==F(6,148225)\n if a==2:assert feedback==0\n rows.append(dict(alpha=str(a),c4_over_c0=str(ratio),formal_feedback=str(feedback)))\nfamilies['fourth_harmonic_by_integration_by_parts']={'status':'pass','cases':len(rows),'rows':rows,'derivation':'Cosine-power moment recurrence plus exact Chebyshev coefficient reconstructs the nonzero fourth harmonic. The range resolvent at frequency4 has denominator225.','scope':'Exact selected coefficient reconstruction with alpha>-1; does not certify full Lyapunov-Schmidt remainder or a repaired PDE theorem.'}\n# Gaussian moments follow from integration by parts with the normalized real\n# density exp(-x^2/2): E x^(2k)=(2k-1) E x^(2k-2), E1=1.\ndef moment(k):\n if k%2:return F(0)\n out=F(1)\n for j in range(1,k,2):out*=j\n return out\ndef pairing(a,b):return sum(x*y*moment(i+j)for i,x in enumerate(a)for j,y in enumerate(b))\nk1=[0,1];k2=[1,0,1];k3=[0,3,0,1]\nassert pairing(k2,[1])==2 and pairing(k2,k2)==6\nassert pairing(k1,k3)==6\nassert pairing([-1,0,1],[1])==0\nfamilies['literal_plus_polynomial_gaussian_pairing']={'status':'pass','mean_K2':'2','norm_square_K2':'6','pair_K1_K3':'6','scope':'N=1 normalized real Gaussian and literal plus finite exponential. The sign-reversed polynomial is a diagnostic alternate, not an adopted source repair.'}\n# Independent diagonalization uses character sums and differences, rather than\n# a grid matrix inverse. Integral m,n imply equal parity of a=m+n,b=m-n.\nsamples=[]\nfor alpha in [F(1,5),F(1,3),F(3,7),F(2,3),F(1)]:\n target=min(F(4),1+1/alpha)\n best=None\n for a,b in product(range(-10,11),repeat=2):\n  if (a-b)%2 or (a==b==0):continue\n  val=a*a/alpha+b*b\n  assert val>=target\n  best=val if best is None else min(best,val)\n assert best==target\n samples.append(dict(alpha=str(alpha),minimum_positive_Laplace=str(best),second_minus_J=str(best-4)))\ncover_alpha=F(1,3);m,n=F(1,2),F(0)\ncover_value=(m+n)**2/cover_alpha+(m-n)**2-4\nassert cover_value==-3\nfamilies['character_parity_and_double_cover']={'status':'pass','bounded_lattice':[-10,10],'samples':samples,'cover_degree':2,'nonconstant_cover_minus_J':str(cover_value),'derivation':'For the standard lattice, a,b have equal parity: a nonzero even pair costs at least4 because alpha<=1; an odd pair costs at least1+1/alpha. Both values have explicit attaining characters. A theta-period4pi cover admits m=1/2,n=0.','scope':'Selected exact spectral formula and covering guard; ambient geometry, balancing and arbitrary immersion theorem remain imports/source assertions.'}\n# Reproduce five retained failed reader programs after exhaustive manual\n# reconstruction against the fully reviewed final versions, preserving errors.\nfailed=[]\nclass Count(ast.NodeTransformer):\n def visit_Assert(self,node):\n  node=self.generic_visit(node)\n  call=ast.Expr(value=ast.Call(func=ast.Name(id='__root_count__',ctx=ast.Load()),args=[ast.Constant(node.lineno)],keywords=[]))\n  return [ast.copy_location(call,node),node]\nallowed={'fractions','itertools','math','functools','collections','json'}\nfor pid,p in V['sources'].items():\n for f in p.get('control_failed_attempts',[]):\n  assert R['retained_failed_code_variant_review']['all_five_original_programs_fully_reconstructed_and_manually_reviewed']\n  code=f['code'];assert H(code.encode())==f['code_sha256']\n  tree=ast.parse(code)\n  for node in ast.walk(tree):\n   if isinstance(node,ast.Import):assert all(a.name in allowed for a in node.names)\n   if isinstance(node,ast.ImportFrom):assert node.module in allowed\n   if isinstance(node,ast.Call)and isinstance(node.func,ast.Name):assert node.func.id not in {'open','eval','exec','compile','input','__import__'}\n   if isinstance(node,ast.Call)and isinstance(node.func,ast.Attribute):assert node.func.attr not in {'open','read_text','read_bytes','write_text','write_bytes','unlink','mkdir','rename','replace','system','run','Popen'}\n  counter=collections.Counter();ns={'__name__':'root_failed_control','__root_count__':lambda line:counter.update([line])}\n  try:exec(compile(ast.fix_missing_locations(Count().visit(tree)),'root-failed-'+pid,'exec'),ns)\n  except Exception as e:error=repr(e)\n  else:raise AssertionError('Expected retained failure did not recur')\n  assert error==f['error']and json.loads(json.dumps(ns['OUTPUT'],sort_keys=True))==f['partial_results']\n  failed.append(dict(paper_id=pid,code_sha256=f['code_sha256'],original_error=error,partial_results=f['partial_results'],dynamic_assert_executions=sum(counter.values()),original_failure_and_partial_results_reproduced=True,whole_original_program_manually_reviewed=True,review_method=R['retained_failed_code_variant_review']))\nassert len(failed)==5\nresult=dict(schema='SeptemberRootIndependentControls-v1',families=families,retained_failed_reader_controls=failed,archived_reader_controls=[],source_programs_executed=0,source_theorems_verified=False,automatic_promotions=0)\nwith Path('/tmp/poly-september-0235-root-controls-final.json').open('x')as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(dict(passed=True,root_families=len(families),retained_original_failures=len(failed),failed_dynamic_assert_executions=sum(x['dynamic_assert_executions']for x in failed))))\n",
+  "code_sha256": "6eb47df7a76f31c05a0c80df21fe9ac471664b0e5b545dd344a3ec9dd0c5fd66",
+  "family_count": 3,
+  "phase": "kr",
+  "results": {
+    "archived_reader_controls": [],
+    "automatic_promotions": 0,
+    "families": {
+      "character_parity_and_double_cover": {
+        "bounded_lattice": [
+          -10,
+          10
+        ],
+        "cover_degree": 2,
+        "derivation": "For the standard lattice, a,b have equal parity: a nonzero even pair costs at least4 because alpha<=1; an odd pair costs at least1+1/alpha. Both values have explicit attaining characters. A theta-period4pi cover admits m=1/2,n=0.",
+        "nonconstant_cover_minus_J": "-3",
+        "samples": [
+          {
+            "alpha": "1/5",
+            "minimum_positive_Laplace": "4",
+            "second_minus_J": "0"
+          },
+          {
+            "alpha": "1/3",
+            "minimum_positive_Laplace": "4",
+            "second_minus_J": "0"
+          },
+          {
+            "alpha": "3/7",
+            "minimum_positive_Laplace": "10/3",
+            "second_minus_J": "-2/3"
+          },
+          {
+            "alpha": "2/3",
+            "minimum_positive_Laplace": "5/2",
+            "second_minus_J": "-3/2"
+          },
+          {
+            "alpha": "1",
+            "minimum_positive_Laplace": "2",
+            "second_minus_J": "-2"
+          }
+        ],
+        "scope": "Selected exact spectral formula and covering guard; ambient geometry, balancing and arbitrary immersion theorem remain imports/source assertions.",
+        "status": "pass"
+      },
+      "fourth_harmonic_by_integration_by_parts": {
+        "cases": 5,
+        "derivation": "Cosine-power moment recurrence plus exact Chebyshev coefficient reconstructs the nonzero fourth harmonic. The range resolvent at frequency4 has denominator225.",
+        "rows": [
+          {
+            "alpha": "3/2",
+            "c4_over_c0": "-6/77",
+            "formal_feedback": "6/148225"
+          },
+          {
+            "alpha": "5/4",
+            "c4_over_c0": "-10/91",
+            "formal_feedback": "5/74529"
+          },
+          {
+            "alpha": "7/4",
+            "c4_over_c0": "-14/345",
+            "formal_feedback": "343/26780625"
+          },
+          {
+            "alpha": "2",
+            "c4_over_c0": "0",
+            "formal_feedback": "0"
+          },
+          {
+            "alpha": "5/2",
+            "c4_over_c0": "10/117",
+            "formal_feedback": "10/123201"
+          }
+        ],
+        "scope": "Exact selected coefficient reconstruction with alpha>-1; does not certify full Lyapunov-Schmidt remainder or a repaired PDE theorem.",
+        "status": "pass"
+      },
+      "literal_plus_polynomial_gaussian_pairing": {
+        "mean_K2": "2",
+        "norm_square_K2": "6",
+        "pair_K1_K3": "6",
+        "scope": "N=1 normalized real Gaussian and literal plus finite exponential. The sign-reversed polynomial is a diagnostic alternate, not an adopted source repair.",
+        "status": "pass"
+      }
+    },
+    "retained_failed_reader_controls": [
+      {
+        "code_sha256": "e5ed2609becf0d12473a9759088e3f24a2436d48348a7e63ac7d8e707444142b",
+        "dynamic_assert_executions": 1,
+        "original_error": "AssertionError()",
+        "original_failure_and_partial_results_reproduced": true,
+        "paper_id": "2609.24360v1",
+        "partial_results": {},
+        "review_method": {
+          "all_five_original_programs_fully_reconstructed_and_manually_reviewed": true,
+          "method": "All current-code lines were previously fully reviewed. Exhaustive equal-interval map plus every replacement reconstructs each original program without omission; all partial results and original errors read.",
+          "tool": "5fabc2"
+        },
+        "whole_original_program_manually_reviewed": true
+      },
+      {
+        "code_sha256": "d286535ae11eb122cd0fb67646822e72a7aa2796e9d2273da89ed6adac5417b9",
+        "dynamic_assert_executions": 21369,
+        "original_error": "AssertionError()",
+        "original_failure_and_partial_results_reproduced": true,
+        "paper_id": "2609.24363v1",
+        "partial_results": {
+          "N84_square_decompositions": {
+            "bounded_old_min": "6",
+            "degree_four_vectors": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                -1,
+                1,
+                0
+              ],
+              [
+                -1,
+                1,
+                1
+              ],
+              [
+                1,
+                -1,
+                -1
+              ],
+              [
+                1,
+                -1,
+                0
+              ],
+              [
+                1,
+                0,
+                -1
+              ]
+            ],
+            "finite_cases": 343,
+            "new_linear_transform_determinant": -1,
+            "scope": "this elliptic isogeny class, not all targets of X0(84)",
+            "status": "pass"
+          },
+          "bounded_four_square_witnesses": {
+            "finite_cases": 64,
+            "m_range": [
+              1,
+              64
+            ],
+            "scope": "finite existence only, not a proof of imported Lagrange theorem or actual source lattice",
+            "status": "pass",
+            "witnesses": {
+              "1": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "10": [
+                0,
+                0,
+                1,
+                3
+              ],
+              "11": [
+                0,
+                1,
+                1,
+                3
+              ],
+              "12": [
+                0,
+                2,
+                2,
+                2
+              ],
+              "13": [
+                0,
+                0,
+                2,
+                3
+              ],
+              "14": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "15": [
+                1,
+                1,
+                2,
+                3
+              ],
+              "16": [
+                0,
+                0,
+                0,
+                4
+              ],
+              "17": [
+                0,
+                0,
+                1,
+                4
+              ],
+              "18": [
+                0,
+                0,
+                3,
+                3
+              ],
+              "19": [
+                0,
+                1,
+                3,
+                3
+              ],
+              "2": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "20": [
+                0,
+                0,
+                2,
+                4
+              ],
+              "21": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "22": [
+                0,
+                2,
+                3,
+                3
+              ],
+              "23": [
+                1,
+                2,
+                3,
+                3
+              ],
+              "24": [
+                0,
+                2,
+                2,
+                4
+              ],
+              "25": [
+                0,
+                0,
+                0,
+                5
+              ],
+              "26": [
+                0,
+                0,
+                1,
+                5
+              ],
+              "27": [
+                0,
+                1,
+                1,
+                5
+              ],
+              "28": [
+                1,
+                1,
+                1,
+                5
+              ],
+              "29": [
+                0,
+                0,
+                2,
+                5
+              ],
+              "3": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "30": [
+                0,
+                1,
+                2,
+                5
+              ],
+              "31": [
+                1,
+                1,
+                2,
+                5
+              ],
+              "32": [
+                0,
+                0,
+                4,
+                4
+              ],
+              "33": [
+                0,
+                1,
+                4,
+                4
+              ],
+              "34": [
+                0,
+                0,
+                3,
+                5
+              ],
+              "35": [
+                0,
+                1,
+                3,
+                5
+              ],
+              "36": [
+                0,
+                0,
+                0,
+                6
+              ],
+              "37": [
+                0,
+                0,
+                1,
+                6
+              ],
+              "38": [
+                0,
+                1,
+                1,
+                6
+              ],
+              "39": [
+                1,
+                1,
+                1,
+                6
+              ],
+              "4": [
+                0,
+                0,
+                0,
+                2
+              ],
+              "40": [
+                0,
+                0,
+                2,
+                6
+              ],
+              "41": [
+                0,
+                0,
+                4,
+                5
+              ],
+              "42": [
+                0,
+                1,
+                4,
+                5
+              ],
+              "43": [
+                0,
+                3,
+                3,
+                5
+              ],
+              "44": [
+                0,
+                2,
+                2,
+                6
+              ],
+              "45": [
+                0,
+                0,
+                3,
+                6
+              ],
+              "46": [
+                0,
+                1,
+                3,
+                6
+              ],
+              "47": [
+                1,
+                1,
+                3,
+                6
+              ],
+              "48": [
+                0,
+                4,
+                4,
+                4
+              ],
+              "49": [
+                0,
+                0,
+                0,
+                7
+              ],
+              "5": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "50": [
+                0,
+                0,
+                1,
+                7
+              ],
+              "51": [
+                0,
+                1,
+                1,
+                7
+              ],
+              "52": [
+                0,
+                0,
+                4,
+                6
+              ],
+              "53": [
+                0,
+                0,
+                2,
+                7
+              ],
+              "54": [
+                0,
+                1,
+                2,
+                7
+              ],
+              "55": [
+                1,
+                1,
+                2,
+                7
+              ],
+              "56": [
+                0,
+                2,
+                4,
+                6
+              ],
+              "57": [
+                0,
+                2,
+                2,
+                7
+              ],
+              "58": [
+                0,
+                0,
+                3,
+                7
+              ],
+              "59": [
+                0,
+                1,
+                3,
+                7
+              ],
+              "6": [
+                0,
+                1,
+                1,
+                2
+              ],
+              "60": [
+                1,
+                1,
+                3,
+                7
+              ],
+              "61": [
+                0,
+                0,
+                5,
+                6
+              ],
+              "62": [
+                0,
+                1,
+                5,
+                6
+              ],
+              "63": [
+                1,
+                1,
+                5,
+                6
+              ],
+              "64": [
+                0,
+                0,
+                0,
+                8
+              ],
+              "7": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "8": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "9": [
+                0,
+                0,
+                0,
+                3
+              ]
+            }
+          },
+          "degree_equation_dual_scale": {
+            "b": "[-3,3]^2",
+            "delta": "1..5",
+            "finite_cases": 1470,
+            "nu": "1..6",
+            "scope": "homogeneous identity only; integer degree alone is not homology lift",
+            "status": "pass"
+          },
+          "hermite_parity_lattice": {
+            "basis": "G/2",
+            "finite_cases": 2401,
+            "guard": "assumes source coefficient matrix Smith factors/kernel; missing 84x4 witness not reconstructed",
+            "status": "pass"
+          },
+          "orientation_and_rank_hostiles": {
+            "column_U_inverse_B": [
+              [
+                "1/2"
+              ],
+              [
+                "1/2"
+              ]
+            ],
+            "finite_cases": 2,
+            "rank_zero_rejected": true,
+            "row_B_U_inverse": [
+              [
+                "1",
+                "0"
+              ]
+            ],
+            "scope": "orientation falsifier, not an error in declared later row convention",
+            "status": "pass"
+          },
+          "printed_target_base_changes": {
+            "N160": [
+              [
+                "12",
+                "8"
+              ],
+              [
+                "8",
+                "8"
+              ]
+            ],
+            "N256_degree_two": [
+              [
+                "8",
+                "4",
+                "4",
+                "8"
+              ],
+              [
+                "4",
+                "8",
+                "4",
+                "8"
+              ],
+              [
+                "4",
+                "4",
+                "8",
+                "8"
+              ],
+              [
+                "8",
+                "8",
+                "8",
+                "16"
+              ]
+            ],
+            "N84": [
+              [
+                "12",
+                "8",
+                "8"
+              ],
+              [
+                "8",
+                "8",
+                "4"
+              ],
+              [
+                "8",
+                "4",
+                "8"
+              ]
+            ],
+            "degree_four": "2*A2",
+            "finite_cases": 4,
+            "guard": "arithmetic conditional on actual old/lift lattices",
+            "status": "pass"
+          },
+          "reduced_denominator_divisibility": {
+            "delta": "1..5",
+            "finite_cases": 8000,
+            "guard": "old-form integral inclusion assumed",
+            "numerator/denominator": "1..20",
+            "old denominator factor q": "1..4",
+            "status": "pass"
+          },
+          "shimura_congruence_basis": {
+            "basis": "e1,(ei-e1)/h",
+            "dimension": "2..4",
+            "finite_cases": 3875,
+            "guard": "actual Shimura kernel equality and duality identification not checked",
+            "h": "1..5",
+            "numerators": "[-2,2]^n",
+            "status": "pass"
+          },
+          "smith_full_rank_column_lift": {
+            "columns": "[-3,3]^2",
+            "finite_cases": 7056,
+            "invariants": "s1=1..3, s2=s1*t, t=1..3",
+            "scope": "chosen matrices only, no source B_d reconstructed",
+            "status": "pass",
+            "unimodular_pairs": 16
+          }
+        },
+        "review_method": {
+          "all_five_original_programs_fully_reconstructed_and_manually_reviewed": true,
+          "method": "All current-code lines were previously fully reviewed. Exhaustive equal-interval map plus every replacement reconstructs each original program without omission; all partial results and original errors read.",
+          "tool": "5fabc2"
+        },
+        "whole_original_program_manually_reviewed": true
+      },
+      {
+        "code_sha256": "827511139a71ea620fbf00f842eb798d21a13f15db9b81a1e4dc5f937ab0d4a6",
+        "dynamic_assert_executions": 460863,
+        "original_error": "TypeError(\"rec() got multiple values for argument 'n'\")",
+        "original_failure_and_partial_results_reproduced": true,
+        "paper_id": "2609.24373v1",
+        "partial_results": {
+          "corral_base_parities": {
+            "finite_cases": 49,
+            "h_range": [
+              2,
+              50
+            ],
+            "missing_inner": "h+1+floor(h/2)",
+            "missing_width": "h",
+            "status": "pass"
+          },
+          "counting_capacity_bounds": {
+            "finite_cases": 5341,
+            "guard": "positive n>=2; no extrapolation of bound to degenerate n=1",
+            "h_range": [
+              2,
+              50
+            ],
+            "n_range": [
+              2,
+              110
+            ],
+            "status": "pass"
+          },
+          "mono_fence_guard": {
+            "finite_cases": 1920,
+            "h_range": [
+              1,
+              30
+            ],
+            "hostile": "k<h makes left/right boundary overlap",
+            "k_range": [
+              1,
+              64
+            ],
+            "status": "pass"
+          }
+        },
+        "review_method": {
+          "all_five_original_programs_fully_reconstructed_and_manually_reviewed": true,
+          "method": "All current-code lines were previously fully reviewed. Exhaustive equal-interval map plus every replacement reconstructs each original program without omission; all partial results and original errors read.",
+          "tool": "5fabc2"
+        },
+        "whole_original_program_manually_reviewed": true
+      },
+      {
+        "code_sha256": "6337ba2b107705e25bb851b65754766f3749026f3fb811dd8b060a9569de958b",
+        "dynamic_assert_executions": 15638,
+        "original_error": "ValueError('Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit')",
+        "original_failure_and_partial_results_reproduced": true,
+        "paper_id": "2609.24396v1",
+        "partial_results": {
+          "covariance_difference": {
+            "cases": 625,
+            "correct_bound": "(norm(a)+norm(b))*norm(a-b)",
+            "scalar_hostile": {
+              "a": 0,
+              "b": 1,
+              "left": 1,
+              "printed_2_abs_a_abs_difference": 0
+            },
+            "status": "pass"
+          },
+          "difference_Lambda_identity": {
+            "cases": 6561,
+            "guard": "unprojected noise gives an upper bound for projected covariance, not equality",
+            "positive_term_w_cannot_be_dropped": "1/2",
+            "status": "pass"
+          },
+          "skew_energy_and_projection_residual": {
+            "cases": 441,
+            "guard": "F uses one half of T adjoint T; exact cancellation needs invariant range",
+            "normalization_ratio": 2,
+            "status": "pass"
+          },
+          "spectral_tail_squared_exponent": {
+            "cases": 36,
+            "correct_power": "-2*(higher_order-lower_order)",
+            "printed_growing_power": "+(higher_order-lower_order)",
+            "status": "pass"
+          },
+          "sum_before_Young": {
+            "cases": 6561,
+            "guard": "one summed Cauchy-Schwarz estimate; no infinite copies of epsilon",
+            "status": "pass"
+          },
+          "three_dimensional_energy_Young_exponent": {
+            "cases": 7,
+            "correct_time_bound": "1+x^2 when exponent is below two",
+            "small_velocity_hostile": {
+              "s": "9/4",
+              "x": "1/4",
+              "x_squared": "1/16",
+              "x_to_3_over_2": "1/8"
+            },
+            "status": "pass"
+          },
+          "three_dimensional_strict_compactness_exponents": {
+            "cases": 6,
+            "endpoint": "s=3/2 only yields p=1 in the displayed time estimate",
+            "rows": [
+              {
+                "mode_holder": [
+                  "7/4",
+                  "7/3"
+                ],
+                "p": "27/26",
+                "p_max": "14/13",
+                "s": "7/4"
+              },
+              {
+                "mode_holder": [
+                  "8/5",
+                  "8/3"
+                ],
+                "p": "15/14",
+                "p_max": "8/7",
+                "s": "2"
+              },
+              {
+                "mode_holder": [
+                  "3/2",
+                  "3"
+                ],
+                "p": "11/10",
+                "p_max": "6/5",
+                "s": "9/4"
+              },
+              {
+                "mode_holder": [
+                  "4/3",
+                  "4"
+                ],
+                "p": "7/6",
+                "p_max": "4/3",
+                "s": "3"
+              },
+              {
+                "mode_holder": [
+                  "16/13",
+                  "16/3"
+                ],
+                "p": "27/22",
+                "p_max": "16/11",
+                "s": "4"
+              }
+            ],
+            "status": "pass"
+          },
+          "uniform_initial_mode_tail": {
+            "cases": 20,
+            "guard": "uniform mode-by-mode initial-tail control is stronger than coordinatewise convergence",
+            "status": "pass"
+          },
+          "unsupported_lower_mode_exponent_hostile": {
+            "cases": 29,
+            "guard": "l2 summability does not imply lr summability when r<2",
+            "rows": [
+              [
+                2,
+                "1/2",
+                1
+              ],
+              [
+                3,
+                "1/3",
+                1
+              ],
+              [
+                4,
+                "1/4",
+                1
+              ],
+              [
+                5,
+                "1/5",
+                1
+              ],
+              [
+                6,
+                "1/6",
+                1
+              ],
+              [
+                7,
+                "1/7",
+                1
+              ],
+              [
+                8,
+                "1/8",
+                1
+              ],
+              [
+                9,
+                "1/9",
+                1
+              ],
+              [
+                10,
+                "1/10",
+                1
+              ],
+              [
+                11,
+                "1/11",
+                1
+              ],
+              [
+                12,
+                "1/12",
+                1
+              ],
+              [
+                13,
+                "1/13",
+                1
+              ],
+              [
+                14,
+                "1/14",
+                1
+              ],
+              [
+                15,
+                "1/15",
+                1
+              ],
+              [
+                16,
+                "1/16",
+                1
+              ],
+              [
+                17,
+                "1/17",
+                1
+              ],
+              [
+                18,
+                "1/18",
+                1
+              ],
+              [
+                19,
+                "1/19",
+                1
+              ],
+              [
+                20,
+                "1/20",
+                1
+              ],
+              [
+                21,
+                "1/21",
+                1
+              ],
+              [
+                22,
+                "1/22",
+                1
+              ],
+              [
+                23,
+                "1/23",
+                1
+              ],
+              [
+                24,
+                "1/24",
+                1
+              ],
+              [
+                25,
+                "1/25",
+                1
+              ],
+              [
+                26,
+                "1/26",
+                1
+              ],
+              [
+                27,
+                "1/27",
+                1
+              ],
+              [
+                28,
+                "1/28",
+                1
+              ],
+              [
+                29,
+                "1/29",
+                1
+              ],
+              [
+                30,
+                "1/30",
+                1
+              ]
+            ],
+            "status": "pass"
+          },
+          "weighted_product_rule": {
+            "cases": 405,
+            "guard": "retain weight on dissipation and use full derivative of the squared norm",
+            "status": "pass"
+          }
+        },
+        "review_method": {
+          "all_five_original_programs_fully_reconstructed_and_manually_reviewed": true,
+          "method": "All current-code lines were previously fully reviewed. Exhaustive equal-interval map plus every replacement reconstructs each original program without omission; all partial results and original errors read.",
+          "tool": "5fabc2"
+        },
+        "whole_original_program_manually_reviewed": true
+      },
+      {
+        "code_sha256": "e26b8757671c6e1f3e9cfb68414e0b4c7b775dad15a5349e2620f118f784c8a3",
+        "dynamic_assert_executions": 2241,
+        "original_error": "AssertionError()",
+        "original_failure_and_partial_results_reproduced": true,
+        "paper_id": "2609.24406v1",
+        "partial_results": {
+          "Gauss_Ricci_potential_identity": {
+            "cases": 1620,
+            "status": "pass"
+          },
+          "rank_one_projection_spherical_radius": {
+            "cases": 124,
+            "guard": "real vectors are a finite subfamily of Hermitian projectors; symbolic P^2=P and trace P=1 remain the source proof",
+            "status": "pass"
+          }
+        },
+        "review_method": {
+          "all_five_original_programs_fully_reconstructed_and_manually_reviewed": true,
+          "method": "All current-code lines were previously fully reviewed. Exhaustive equal-interval map plus every replacement reconstructs each original program without omission; all partial results and original errors read.",
+          "tool": "5fabc2"
+        },
+        "whole_original_program_manually_reviewed": true
+      }
+    ],
+    "schema": "SeptemberRootIndependentControls-v1",
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

@@ -1,0 +1,150 @@
+{
+  "automatic_promotions": 0,
+  "code": "import itertools, json, math, random\nfrom fractions import Fraction as F\n\nout = {}\nassertions = 0\ndef check(condition):\n    global assertions\n    assertions += 1\n    assert condition\n\ncases = 0\nfor a, b, c in itertools.product(range(-3, 4), repeat=3):\n    vertices = [(a, 1, 0), (b, 0, 1), (c, -1, -1)]\n    for weights in [(F(1, 2), F(1, 3), F(1, 6)), (F(1, 7), F(2, 7), F(4, 7))]:\n        value = lambda p: 2*p[0] - 3*p[1] + p[2] + 5\n        bary = tuple(sum(w*p[i] for w,p in zip(weights, vertices)) for i in range(3))\n        check(value(bary) == sum(w*value(p) for w,p in zip(weights, vertices)))\n        cases += 1\ncheck(1-(-1)**2 == 0 and 1-1**2 == 0 and 1-0**2 == 1)\nout['23630_affine_convexity_guard'] = {'cases': cases, 'nonaffine_endpoint_zero_hostile': True, 'geometry_certified': False}\n\ndef rank(matrix, p=None):\n    a = [[F(x) if p is None else x % p for x in row] for row in matrix]\n    r = 0\n    for j in range(len(a[0])):\n        k = next((k for k in range(r, len(a)) if a[k][j]), None)\n        if k is None: continue\n        a[r], a[k] = a[k], a[r]\n        q = 1/a[r][j] if p is None else pow(a[r][j], -1, p)\n        a[r] = [x*q if p is None else x*q % p for x in a[r]]\n        for k in range(len(a)):\n            if k == r: continue\n            q = a[k][j]\n            a[k] = [x-q*y if p is None else (x-q*y)%p for x,y in zip(a[k],a[r])]\n        r += 1\n    return r\ncheck(rank([[1,0], [0,1]]) == 2)\ncheck(rank([[1], [1]]) == 1)\nclip_cases = 0\nfor data in itertools.product(range(5), repeat=3):\n    if list(data) != sorted(data): continue\n    for h in range(5):\n        low = tuple(min(x,h) for x in data)\n        high = tuple(max(x-h,0) for x in data)\n        check(all(x == y+z for x,y,z in zip(data,low,high)))\n        check(list(low) == sorted(low) and list(high) == sorted(high))\n        delta = lambda xs: (xs[0], xs[1]-xs[0], xs[2]-xs[1])\n        check(all(x == y+z for x,y,z in zip(delta(data),delta(low),delta(high))))\n        clip_cases += 1\nout['23629_carrier_and_chain_clipping'] = {'cases': clip_cases, 'ambient_disjoint_restrictions_coincide_on_diagonal_face': True, 'all_posets_certified': False}\n\nphase_cases = 0\nfor n in range(2,35):\n    for t in range(-5,n+6):\n        values = [(j-t)**2-t*t for j in range(n+1)]\n        check(all((v-j)%2 == 0 for j,v in enumerate(values)))\n        check(max(values)-min(values) >= ((n+1)//2)**2)\n        phase_cases += 1\ncheck(max([0,1,100])-min([0,1,100]) == 100)\ncheck(max([0,1])-min([0,1]) == 1)\nout['23633_phase_and_support_guards'] = {'cases': phase_cases, 'unsupported_value_changes_global_width': True, 'minimum_over_general_phase_lattices_certified': False}\n\ntree_cases = 0\nfor m in range(4,17):\n    for attachment in range(1,m):\n        colors = [i%2 for i in range(m-1)] + [1-(attachment-1)%2]\n        larger = max(colors.count(0),colors.count(1))\n        for k in range(1,6):\n            bad = not any(l>=3 and l%2 for l in [attachment-1,m-1-attachment])\n            side = k + larger + int(bad)\n            check(side-colors.count(0) >= k and side-colors.count(1) >= k)\n            tree_cases += 1\nedges = [(0,1),(0,2),(0,3),(1,4),(1,5)]\nalpha = max(len(s) for mask in range(64) if not any(mask>>a&1 and mask>>b&1 for a,b in edges) for s in [[i for i in range(6) if mask>>i&1]])\ncheck(alpha == 4)\nout['23634_bipartite_embeddings'] = {'cases': tree_cases, 'double_star_independence': alpha, 'universal_tree_deletion_certified': False}\n\ndef integer_ceiling_root(x,d):\n    low,high = 0,x+1\n    while high-low > 1:\n        mid = (high+low)//2\n        if mid**d >= x: high=mid\n        else: low=mid\n    check((high-1)**d < x <= high**d)\n    return high\ngates = {}\nfor n in range(2,46):\n    gate = max([n+1] + [integer_ceiling_root(n**d*math.comb(n-1,d-1),d) for d in range(1,n)])\n    check(gate <= n*(n+1)//2)\n    gates[n] = gate\ncheck(gates[2] == 3 and F(2,2)+1 == 2)\ncheck(min(1,0) == 0 and min(2,0) == 0)\nout['23637_separate_scalar_bounds'] = {'dimensions': [2,45], 'numeric_n2_V4_false_comparison': [3,2], 'principal_vs_primary_coordinate_valuation': [1,0], 'variety_or_geometric_theorem_certified': False}\n\ndef determinant(a):\n    return sum((-1)**sum(p[i]>p[j] for i in range(len(a)) for j in range(i+1,len(a)))*math.prod(a[i][p[i]] for i in range(len(a))) for p in itertools.permutations(range(len(a))))\nrng = random.Random(202610040215)\ndet_cases = 0\nfor n in range(1,5):\n    for _ in range(13):\n        a = [[rng.randrange(-7,8) for _ in range(n)] for _ in range(n)]\n        b = [[rng.randrange(-7,8) for _ in range(n)] for _ in range(n)]\n        avg = [[F(x+y,2) for x,y in zip(ar,br)] for ar,br in zip(a,b)]\n        actual = F(sum(determinant([a[i] if bits[i] else b[i] for i in range(n)]) for bits in itertools.product([0,1],repeat=n)),2**n)\n        check(actual == determinant(avg)); det_cases += 1\ncheck(F(1-1,2) != determinant([[F(1+1,2)]]))\ncheck(F(-8,3) != F(8,3))\nout['23638_dense_row_average'] = {'independent_matrices': det_cases, 'seed':202610040215, 'lift_dependent_sign_hostile':True, 'unknot_numeric_conflict': ['-8/3','8/3'], 'curve_isotopy_certified':False}\n\npairs = list(itertools.combinations(range(4),2))\npolarization = [[0]*len(pairs) for _ in range(5)]\nfor j,(a,b) in enumerate(pairs):\n    # Separate x/y derivative contributions before their determinant pairing.\n    contributions = [(a+b-1,(3-a)*b), (a+b-1,-a*(3-b))]\n    for exponent,coefficient in contributions:\n        polarization[exponent][j] += coefficient\n    check(polarization[a+b-1][j] == 3*(b-a))\ncheck(rank(polarization) == 5)\nfor p,wanted in [(2,3),(3,0),(5,5),(7,5),(17,5)]:check(rank(polarization,p) == wanted)\nout['23639_polarization_reconstruction'] = {'matrix':polarization, 'characteristic_rank_cases':5, 'bundle_and_cohomology_certified':False}\n\nG = list(itertools.permutations(range(3))); ident = (0,1,2)\ncompose = lambda p,q: tuple(p[q[i]] for i in range(3))\ndef power(p,m):\n    q=ident\n    for _ in range(m):q=compose(q,p)\n    return q\ndimensions=[1,1,2]\ndef character(v,p):\n    if v==0:return 1\n    if v==1:return (-1)**sum(p[i]>p[j] for i in range(3) for j in range(i+1,3))\n    return sum(p[i]==i for i in range(3))-1\nsphere=[]\nfor orders in [(2,3,7),(2,4,5),(3,3,4),(2,2,3,3)]:\n    torsion=[[p for p in G if power(p,m)==ident] for m in orders]\n    actual=sum(math.prod([1]) for xs in itertools.product(*torsion) if __import__('functools').reduce(compose,xs,ident)==ident)\n    average=lambda v,ts:F(sum(character(v,p) for p in ts),len(ts))\n    predicted=F(math.prod(len(ts) for ts in torsion),6)*sum(F(dimensions[v])**(2-len(orders))*math.prod(average(v,ts) for ts in torsion) for v in range(3))\n    check(predicted==actual);sphere.append({'orders':orders,'count':actual})\n# Quaternion-group two-dimensional character: two central squares and six -1 squares.\nquaternion_indicator=F(2*2+6*(-2),8)\ncheck(quaternion_indicator == -1)\nout['23652_extra_sphere_and_FS_guards']={'independent_sphere_cases':sphere,'quaternion_FS_indicator':str(quaternion_indicator),'general_group_or_orbifold_limit_certified':False,'historical_sphere_description_qualified':True}\n\nout['authority']={'families':8,'executed_assertions':assertions,'source_program_execution':False,'source_theorems_verified':False,'automatic_promotions':0}\nprint(json.dumps(out,sort_keys=True))\n",
+  "code_sha256": "ad343cba9d8c78de8036102d8800700f5ddaddd2f20d11686c42db1013449731",
+  "phase": "jw",
+  "results": {
+    "23629_carrier_and_chain_clipping": {
+      "all_posets_certified": false,
+      "ambient_disjoint_restrictions_coincide_on_diagonal_face": true,
+      "cases": 175
+    },
+    "23630_affine_convexity_guard": {
+      "cases": 686,
+      "geometry_certified": false,
+      "nonaffine_endpoint_zero_hostile": true
+    },
+    "23633_phase_and_support_guards": {
+      "cases": 957,
+      "minimum_over_general_phase_lattices_certified": false,
+      "unsupported_value_changes_global_width": true
+    },
+    "23634_bipartite_embeddings": {
+      "cases": 585,
+      "double_star_independence": 4,
+      "universal_tree_deletion_certified": false
+    },
+    "23637_separate_scalar_bounds": {
+      "dimensions": [
+        2,
+        45
+      ],
+      "numeric_n2_V4_false_comparison": [
+        3,
+        2
+      ],
+      "principal_vs_primary_coordinate_valuation": [
+        1,
+        0
+      ],
+      "variety_or_geometric_theorem_certified": false
+    },
+    "23638_dense_row_average": {
+      "curve_isotopy_certified": false,
+      "independent_matrices": 52,
+      "lift_dependent_sign_hostile": true,
+      "seed": 202610040215,
+      "unknot_numeric_conflict": [
+        "-8/3",
+        "8/3"
+      ]
+    },
+    "23639_polarization_reconstruction": {
+      "bundle_and_cohomology_certified": false,
+      "characteristic_rank_cases": 5,
+      "matrix": [
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    "23652_extra_sphere_and_FS_guards": {
+      "general_group_or_orbifold_limit_certified": false,
+      "historical_sphere_description_qualified": true,
+      "independent_sphere_cases": [
+        {
+          "count": 1,
+          "orders": [
+            2,
+            3,
+            7
+          ]
+        },
+        {
+          "count": 4,
+          "orders": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "count": 3,
+          "orders": [
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "count": 30,
+          "orders": [
+            2,
+            2,
+            3,
+            3
+          ]
+        }
+      ],
+      "quaternion_FS_indicator": "-1"
+    },
+    "authority": {
+      "automatic_promotions": 0,
+      "executed_assertions": 4823,
+      "families": 8,
+      "source_program_execution": false,
+      "source_theorems_verified": false
+    }
+  },
+  "results_sha256": "5063e2d8a54dba3eb36c20b004df12cc3234215a80cd8eb99583168535db1c85",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

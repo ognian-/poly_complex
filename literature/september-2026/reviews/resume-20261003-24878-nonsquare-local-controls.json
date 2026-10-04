@@ -1,0 +1,1440 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json,hashlib,itertools,math\nfrom fractions import Fraction as F\nfrom pathlib import Path\ncontrols=[]\ndef record(name,result,checks):\n assert all(checks);controls.append(dict(name=name,result=result,assertions=len(checks),passed=True))\ndef gale(mask,N):\n zeros=[i for i in range(N)if not mask>>i&1]\n return all((b-a-1)%2==0 for a,b in zip(zeros,zeros[1:]))\ndef vertices(d,n):\n N=d+n;return [sum(1<<i for i in c)for c in itertools.combinations(range(N),d)if gale(sum(1<<i for i in c),N)]\ndef g(d,n):\n l=d//2;return math.comb(l+n,l)+(math.comb(l+n-1,l-1)if l else 0)if d%2==0 else 2*math.comb(l+n,l)\ndef sigma(l,k):\n if l<0 or k<0:return 0\n return sum(math.comb(l,i)*math.comb(k+l-i,l)for i in range(min(l,k)+1))\ndef swap(N):return tuple(i^1 if i^1<N else i for i in range(N))\ndef mu(N):return tuple(3-i if i<4 else i^1 for i in range(N))\ndef permute(mask,p):return sum(1<<p[i]for i in range(len(p))if mask>>i&1)\ndef equilibria(P,Q,N,p):\n qset={permute(m,p)for m in Q};full=(1<<N)-1;return {m for m in P if full^m in qset}\ndef e_formula(d,n):\n l,k=d//2,n//2\n if d%2==0:return sigma(l,k)+sigma(l-1,k-1 if n%2==0 else k)\n return sigma(l,k)+sigma(l,k-1)if n%2==0 else 2*sigma(l,k)\ncases=[];checks=[]\nfor d in range(2,9):\n for n in range(2,11):\n  if d+n>16:continue\n  P,Q=vertices(d,n),vertices(n,d);N=d+n;E=equilibria(P,Q,N,swap(N));cases.append(dict(d=d,n=n,P_vertices=len(P),Q_vertices=len(Q),swap_equilibria_including_artificial=len(E)));checks.extend([len(P)==g(d,n),len(Q)==g(n,d),len(E)==e_formula(d,n)])\nrecord('Gale evenness and all four swap parity count formulas',cases,checks)\nident=[];checks=[]\nfor l in range(1,5):\n for k in range(1,5):\n  N=2*(l+k);P,Q=vertices(2*l,2*k),vertices(2*k,2*l);actual=len(equilibria(P,Q,N,tuple(range(N))));printed=math.comb(l+k,l)+math.comb(l+k-1,l-1);correct=2*math.comb(l+k,l);ratio=F(actual,len(P));product=F(2)/(1+F(l,l+2*k))*math.prod(F(k+i,2*k+i)for i in range(1,l+1));ident.append(dict(l=l,k=k,count=actual,printed_count=printed,corrected_count=correct,fraction=str(ratio)));checks.extend([actual==correct,ratio==product,actual!=printed])\nrecord('Identity-label lemma fails; two circular domino phases supply the missing family',{'cases':ident,'root_argument':'For positive even numbers of ones and zeros, Gale evenness of a mask and its complement means all circular runs are even. Exactly one of the two alternating perfect matchings of the even cycle pairs equal bits. Each matching admits binomial(l+k,l) choices of which pairs are ones; the two families are disjoint because both matching conditions force a constant mask, excluded by d,n>0. Thus E=2binomial(l+k,l), and E/g tends to2^(1-l), not the printed2^-l. For d=n4 this gives12 and agrees with the later source second-best identity observation2274.', 'scope':'Exact finite controls and explicit local circular-run argument; retain the falsified printed lemma1761\u20131819 without rewriting source evidence.'},checks)\ndef bits(s):return sum(1<<i for i,c in enumerate(s)if c=='1')\ndef rotate(mask,N,s):return ((mask<<s)|(mask>>(N-s)))&((1<<N)-1)if s else mask\ndef common_face(P,rows):\n common=rows[0]\n for x in rows[1:]:common&=x\n return {v for v in P if v&common==common}\nobstructions=[];checks=[]\nfor k in range(1,7):\n N=4+2*k;P=vertices(4,2*k);base=[bits(s+'0'*(2*k-2))for s in ['011110','110110','111100']];tris=[tuple(rotate(m,N,s)for m in base)for s in range(0,N,2)];flat=[x for t in tris for x in t];checks.extend([len(set(flat))==len(flat),all(common_face(P,list(t))==set(t)for t in tris),len(P)-(2*k*k+4*k)==len(tris)]);obstructions.append(dict(d=4,n=2*k,triangles=len(tris),distinct_vertices=len(flat),forced_deficit=len(tris)))\nfor k in range(1,6):\n N=6+2*k;P=vertices(6,2*k);tetbase=[bits(s+'0'*(2*k-2))for s in ['01111110','11011110','11110110','11111100']];tets=[tuple(rotate(m,N,s)for m in tetbase)for s in range(0,N,2)];tris=[]\n for j in range(2*k-2):\n  base=[bits(s+'0'*j+'11'+'0'*(2*k-3-j)+'0')for s in ['011110','110110','111100']]\n  tris.extend(tuple(rotate(m,N,s)for m in base)for s in range(0,N,2))\n flat=[v for face in tets+tris for v in face];forced=2*len(tets)+len(tris);checks.extend([len(flat)==len(set(flat)),all(common_face(P,list(t))==set(t)for t in tets+tris),forced==2*k*(k+3),len(P)-e_formula(6,2*k)==forced]);obstructions.append(dict(d=6,n=2*k,tetrahedra=len(tets),triangles=len(tris),distinct_vertices=len(flat),forced_deficit=forced))\nrecord('Source disjoint triangle and tetrahedron obstruction families',obstructions,checks)\nN8=[bits(''.join('1'if str(i)in s else '0'for i in range(1,9)))for s in ['1234','1237','1245','1256','1268','1278','1348','1378','1458','1568','2345','2356','2367','2678','3456','3467','3478','4567','4578','5678']]\nwantperms={(2,1,5,6,3,4,8,7),(3,4,1,2,7,8,5,6),(6,5,8,7,2,1,4,3),(7,8,4,3,6,5,1,2)};best=[];hist={}\nfor p in itertools.permutations(range(8)):\n count=len(equilibria(N8,N8,8,p));hist[count]=hist.get(count,0)+1\n if count==16:best.append(tuple(x+1 for x in p))\nrecord('Full40320 label permutations of the printed N8 incidence list',{'max_count':max(hist),'maximizers':best,'histogram':hist,'scope':'Only the20 printed incidence masks; general4polytope classification and realizability remain imported.'},[max(hist)==16,set(best)==wantperms,len(best)==4])\nP=vertices(4,4);best=[];hist={}\nfor q in itertools.permutations(range(7)):\n p=q+(7,);count=len(equilibria(P,P,8,p));hist[count]=hist.get(count,0)+1\n if count==16:best.append(tuple(x+1 for x in p))\nnormalized={(7,2,1,4,3,6,5,8),(1,6,7,4,5,2,3,8),(3,2,5,4,7,6,1,8),(5,6,3,4,1,2,7,8)}\nP45,Q45=vertices(4,5),vertices(5,4);E45=equilibria(P45,Q45,9,swap(9))\nrecord('Cyclic4x4 normalized census and explicit4x5 lower witness',{'normalized_permutations':5040,'cyclic4x4_histogram':hist,'maximizers':best,'cyclic4x5_vertices':len(P45),'cyclic4x5_equilibria_including_artificial':len(E45),'cyclic4x5_Nash':len(E45)-1,'global4x5_upper_bound_reproduced':False},[max(hist)==16,sorted(hist)[-2]==12,set(best)==normalized,len(P45)==27,len(E45)==18])\ndef det(A):\n A=[[F(x)for x in row]for row in A];d=F(1)\n for j in range(len(A)):\n  k=next((k for k in range(j,len(A))if A[k][j]),None)\n  if k is None:return F(0)\n  if k!=j:A[j],A[k]=A[k],A[j];d=-d\n  v=A[j][j];d*=v\n  for k in range(j+1,len(A)):\n   t=A[k][j]/v\n   for z in range(j,len(A)):A[k][z]-=t*A[j][z]\n return d\ndef solve(A,b):\n A=[[F(x)for x in row]+[F(z)]for row,z in zip(A,b)];N=len(A)\n for j in range(N):\n  k=next((k for k in range(j,N)if A[k][j]),None)\n  if k is None:return None\n  A[j],A[k]=A[k],A[j];v=A[j][j];A[j]=[x/v for x in A[j]]\n  for k in range(N):\n   if k!=j:\n    t=A[k][j];A[k]=[x-t*y for x,y in zip(A[k],A[j])]\n return tuple(row[-1]for row in A)\ndef poly_vertices(normals,b):\n D=len(normals[0]);out={}\n for c in itertools.combinations(range(len(normals)),D):\n  x=solve([normals[i]for i in c],[b[i]for i in c])\n  if x is None or any(sum(u*v for u,v in zip(row,x))>rhs for row,rhs in zip(normals,b)):continue\n  tight=tuple(i for i,(row,rhs)in enumerate(zip(normals,b))if sum(u*v for u,v in zip(row,x))==rhs);out[x]=tight\n return out\nA=[[int(i==j%3)for j in range(6)]for i in range(3)];B=[[9,0,0,2,4,4],[0,9,0,4,2,4],[0,0,9,4,4,2]]\npnormal=[[-int(i==j)for j in range(3)]for i in range(3)]+[list(c)for c in zip(*B)];qnormal=A+[[-int(i==j)for j in range(6)]for i in range(6)];pv=poly_vertices(pnormal,[0]*3+[1]*6);qv=poly_vertices(qnormal,[1]*3+[0]*6);pairs=[];indices={};checks=[]\nfor x,px in pv.items():\n for y,qy in qv.items():\n  if set(px)|set(qy)!=set(range(9)):continue\n  assert not set(px)&set(qy);normal=[pnormal[i]+[0]*6 if i in px else [0]*3+qnormal[i]for i in range(9)];d=det(normal);assert d;ix=1 if d>0 else -1;indices[x]=ix;pairs.append((x,y))\n  if any(x)and any(y):\n   xn=[z/sum(x)for z in x];yn=[z/sum(y)for z in y];u=[sum(a*b for a,b in zip(row,yn))for row in A];v=[sum(xn[i]*B[i][j]for i in range(3))for j in range(6)];checks.extend([all(z==0 or u[i]==max(u)for i,z in enumerate(xn)),all(z==0 or v[j]==max(v)for j,z in enumerate(yn))])\nedges=[(x,y)for x,y in itertools.combinations(pv,2)if len(set(pv[x])&set(pv[y]))==2];checks.extend([len(pv)==14,len(qv)==27,len(pairs)==14,len(edges)==21,all(len(t)==3 for t in pv.values()),all(len(t)==6 for t in qv.values()),list(indices.values()).count(1)==7,list(indices.values()).count(-1)==7,all(indices[x]==-indices[y]for x,y in edges)])\nrecord('Exact native3x6 payoff and index reconstruction',{'P_vertices':len(pv),'Q_vertices':len(qv),'equilibria_including_artificial':len(pairs),'Nash_equilibria':len(pairs)-1,'P_edges':len(edges),'index_counts':{'plus':7,'minus':7},'normalized_best_response_checks':True,'scope':'Exact rational native finite game only; no general planar-coloring theorem certified.'},checks)\ngraphs=[(['abcdea','af','bg','ch','dm','en','fghmnf'],'abcde fghmn'),(['abcdea','af','bg','dm','en','fgh','cm','hm','nf','hn'],'abcde fghmn'),(['abcdefa','hm','nm','ng','gb','hc','ga','hd','me','nf'],'abcdef ghmn'),(['abcdefa','hm','nm','ne','gb','hc','ga','hd','mg','nf'],'abcdef ghmn'),(['abcdefa','an','bn','ch','dg','eg','fm','ghmn'],'abcdef ghmn')]\ngraphrows=[];checks=[]\nfor chains,names in graphs:\n nodes=list(names.replace(' ',''));idx={v:i for i,v in enumerate(nodes)};edges={tuple(sorted((idx[a],idx[b])))for chain in chains for a,b in zip(chain,chain[1:])};ind=[m for m in range(1<<10)if all(not(m>>a&1 and m>>b&1)for a,b in edges)];best=max(2*a.bit_count()for a in ind for b in ind if not a&b and a.bit_count()==b.bit_count());degrees=[sum(i in edge for edge in edges)for i in range(10)];graphrows.append(dict(vertices=10,edges=len(edges),degrees=degrees,balanced_stable_bound=best));checks.extend([len(edges)==15,degrees==[3]*10,best<=8])\nrecord('Five printed seven-facet graph obstructions',graphrows,checks)\ndef add(a,b):\n c=[F(0)]*max(len(a),len(b))\n for i,v in enumerate(a):c[i]+=v\n for i,v in enumerate(b):c[i]+=v\n while len(c)>1 and not c[-1]:c.pop()\n return c\ndef scale(a,s):return [s*v for v in a]\ndef mul(a,b):\n c=[F(0)]*(len(a)+len(b)-1)\n for i,x in enumerate(a):\n  for j,y in enumerate(b):c[i+j]+=x*y\n return c\ndef binpoly(linear,l):\n p=[F(1)]\n for j in range(l):p=mul(p,[linear[0]-j,linear[1]])\n return scale(p,F(1,math.factorial(l)))\ndef sigpoly(l,shift,parity):\n p=[F(0)]\n for i in range(l+1):p=add(p,scale(binpoly([F(-parity,2)+shift+l-i,F(1,2)],l),math.comb(l,i)))\n return p\npolys=[];checks=[]\nfor l in range(2,9):\n for oddd,oddn in itertools.product(range(2),repeat=2):\n  S=sigpoly(l,0,oddn)\n  if not oddd:E=add(S,sigpoly(l-1,-1 if not oddn else 0,oddn))\n  else:E=add(S,sigpoly(l,-1,oddn))if not oddn else scale(S,2)\n  G=scale(binpoly([l,F(1)],l),2)if oddd else add(binpoly([l,F(1)],l),binpoly([l-1,F(1)],l-1));D=add(G,scale(E,-1));num=l*(l+1)if oddd else math.comb(l+oddn,2);want=F(num,math.factorial(l));checks.extend([len(D)==l,D[-1]==want]);polys.append(dict(l=l,odd_d=oddd,odd_n=oddn,deficit_polynomial_in_n=[str(x)for x in D],leading_coefficient=str(want)))\nrecord('Exact parity deficit polynomials and same-degree odd-even proof repair',{'polynomials':polys,'literal_debt':'For odd d/even n, sigma(l,k-1) has degree l and the same leading coefficient as sigma(l,k), not degree l-1. Preserve both leading terms in1902\u20131930 and2019\u20132025. Independent polynomial reconstruction supports the displayed deficit formulas after that repair.'},checks)\nmus=[];checks=[]\nfor l in range(2,5):\n for k in range(2,6):\n  N=2*(l+k);P,Q=vertices(2*l,2*k),vertices(2*k,2*l);Es=equilibria(P,Q,N,swap(N));Em=equilibria(P,Q,N,mu(N));want=sigma(l,k)-sigma(l-2,k-2);mus.append(dict(d=2*l,n=2*k,swap=len(Es),mu=len(Em),gap=len(Es)-len(Em)));checks.extend([len(Em)==want,len(Es)-len(Em)==e_formula(2*l-2,2*k-2)])\nrecord('Mu perturbation counts and exact smaller-game gap',mus,checks)\n# One explicit positive diagonal game verifies ordinary-count doubling including\n# the new pure equilibrium, rather than applying a positive-payoff formula to0.\njoin=[];checks=[]\nfor a,b in [(F(1),F(1)),(F(2),F(3)),(F(7,3),F(5,2))]:\n p,q=1/(1+b),1/(1+a);x=[p,1-p];y=[q,1-q];row=[a*q,1-q];col=[b*p,1-p];join.append(dict(a=str(a),b=str(b),x=[str(z)for z in x],y=[str(z)for z in y]));checks.extend([0<p<1,0<q<1,row[0]==row[1],col[0]==col[1]])\nrecord('Positive-payoff block augmentation finite mixing sentinel',{'examples':join,'count_convention':'If the old positive nondegenerate game has N ordinary equilibria, the block augmentation has2N+1, and including artificial changes E=N+1 to2E. New pure equilibrium and artificial point are separate; the positive mixed-join formula does not apply to old0.'},checks)\nrecord('High-dimensional search and precision authority boundaries',{'cyclic8x8_vertices':g(8,8),'swap_equilibria':e_formula(8,8),'mu_equilibria':sigma(4,4)-sigma(2,2),'reported_all15_factorial_census_replayed':False,'reported_global4x5_census_replayed':False,'rounded_close_moment_points':[[float(round(F(i,1000),2)),float(round(F(i*i,1000000),2))]for i in range(3)],'scope':'Finite formula and collision sentinel; no all15! census, asymptotic digit law, complexity theorem or unique-general-maximizer certification.'},[g(8,8)==660,e_formula(8,8)==384,sigma(4,4)-sigma(2,2)==308,len({(round(F(i,1000),2),round(F(i*i,1000000),2))for i in range(3)})==1])\ncode=Path(__file__).read_text();out=dict(schema='SeptemberLocalControlReceipt-v1',paper_id='2609.24878v1',reader_id='theory346-resume-root-0249-nonsquare24878',scope='Eleven native bounded combinatorial/rational/polynomial families; missing general computational witnesses and imported theorems remain unverified.',code=code,code_sha256=hashlib.sha256(code.encode()).hexdigest(),controls=controls,automatic_promotions=0,composable=False,source_theorems_verified=False)\nwith Path('literature/september-2026/reviews/resume-20261003-24878-nonsquare-local-controls.json').open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint('passed',len(controls),'families',sum(x['assertions']for x in controls),'assertions')\n",
+  "code_sha256": "0e094a6684f544472e739d4216005f4f22b5320c011653aca2023b508eb15a85",
+  "composable": false,
+  "controls": [
+    {
+      "assertions": 180,
+      "name": "Gale evenness and all four swap parity count formulas",
+      "passed": true,
+      "result": [
+        {
+          "P_vertices": 4,
+          "Q_vertices": 4,
+          "d": 2,
+          "n": 2,
+          "swap_equilibria_including_artificial": 4
+        },
+        {
+          "P_vertices": 5,
+          "Q_vertices": 6,
+          "d": 2,
+          "n": 3,
+          "swap_equilibria_including_artificial": 4
+        },
+        {
+          "P_vertices": 6,
+          "Q_vertices": 9,
+          "d": 2,
+          "n": 4,
+          "swap_equilibria_including_artificial": 6
+        },
+        {
+          "P_vertices": 7,
+          "Q_vertices": 12,
+          "d": 2,
+          "n": 5,
+          "swap_equilibria_including_artificial": 6
+        },
+        {
+          "P_vertices": 8,
+          "Q_vertices": 16,
+          "d": 2,
+          "n": 6,
+          "swap_equilibria_including_artificial": 8
+        },
+        {
+          "P_vertices": 9,
+          "Q_vertices": 20,
+          "d": 2,
+          "n": 7,
+          "swap_equilibria_including_artificial": 8
+        },
+        {
+          "P_vertices": 10,
+          "Q_vertices": 25,
+          "d": 2,
+          "n": 8,
+          "swap_equilibria_including_artificial": 10
+        },
+        {
+          "P_vertices": 11,
+          "Q_vertices": 30,
+          "d": 2,
+          "n": 9,
+          "swap_equilibria_including_artificial": 10
+        },
+        {
+          "P_vertices": 12,
+          "Q_vertices": 36,
+          "d": 2,
+          "n": 10,
+          "swap_equilibria_including_artificial": 12
+        },
+        {
+          "P_vertices": 6,
+          "Q_vertices": 5,
+          "d": 3,
+          "n": 2,
+          "swap_equilibria_including_artificial": 4
+        },
+        {
+          "P_vertices": 8,
+          "Q_vertices": 8,
+          "d": 3,
+          "n": 3,
+          "swap_equilibria_including_artificial": 6
+        },
+        {
+          "P_vertices": 10,
+          "Q_vertices": 14,
+          "d": 3,
+          "n": 4,
+          "swap_equilibria_including_artificial": 8
+        },
+        {
+          "P_vertices": 12,
+          "Q_vertices": 20,
+          "d": 3,
+          "n": 5,
+          "swap_equilibria_including_artificial": 10
+        },
+        {
+          "P_vertices": 14,
+          "Q_vertices": 30,
+          "d": 3,
+          "n": 6,
+          "swap_equilibria_including_artificial": 12
+        },
+        {
+          "P_vertices": 16,
+          "Q_vertices": 40,
+          "d": 3,
+          "n": 7,
+          "swap_equilibria_including_artificial": 14
+        },
+        {
+          "P_vertices": 18,
+          "Q_vertices": 55,
+          "d": 3,
+          "n": 8,
+          "swap_equilibria_including_artificial": 16
+        },
+        {
+          "P_vertices": 20,
+          "Q_vertices": 70,
+          "d": 3,
+          "n": 9,
+          "swap_equilibria_including_artificial": 18
+        },
+        {
+          "P_vertices": 22,
+          "Q_vertices": 91,
+          "d": 3,
+          "n": 10,
+          "swap_equilibria_including_artificial": 20
+        },
+        {
+          "P_vertices": 9,
+          "Q_vertices": 6,
+          "d": 4,
+          "n": 2,
+          "swap_equilibria_including_artificial": 6
+        },
+        {
+          "P_vertices": 14,
+          "Q_vertices": 10,
+          "d": 4,
+          "n": 3,
+          "swap_equilibria_including_artificial": 8
+        },
+        {
+          "P_vertices": 20,
+          "Q_vertices": 20,
+          "d": 4,
+          "n": 4,
+          "swap_equilibria_including_artificial": 16
+        },
+        {
+          "P_vertices": 27,
+          "Q_vertices": 30,
+          "d": 4,
+          "n": 5,
+          "swap_equilibria_including_artificial": 18
+        },
+        {
+          "P_vertices": 35,
+          "Q_vertices": 50,
+          "d": 4,
+          "n": 6,
+          "swap_equilibria_including_artificial": 30
+        },
+        {
+          "P_vertices": 44,
+          "Q_vertices": 70,
+          "d": 4,
+          "n": 7,
+          "swap_equilibria_including_artificial": 32
+        },
+        {
+          "P_vertices": 54,
+          "Q_vertices": 105,
+          "d": 4,
+          "n": 8,
+          "swap_equilibria_including_artificial": 48
+        },
+        {
+          "P_vertices": 65,
+          "Q_vertices": 140,
+          "d": 4,
+          "n": 9,
+          "swap_equilibria_including_artificial": 50
+        },
+        {
+          "P_vertices": 77,
+          "Q_vertices": 196,
+          "d": 4,
+          "n": 10,
+          "swap_equilibria_including_artificial": 70
+        },
+        {
+          "P_vertices": 12,
+          "Q_vertices": 7,
+          "d": 5,
+          "n": 2,
+          "swap_equilibria_including_artificial": 6
+        },
+        {
+          "P_vertices": 20,
+          "Q_vertices": 12,
+          "d": 5,
+          "n": 3,
+          "swap_equilibria_including_artificial": 10
+        },
+        {
+          "P_vertices": 30,
+          "Q_vertices": 27,
+          "d": 5,
+          "n": 4,
+          "swap_equilibria_including_artificial": 18
+        },
+        {
+          "P_vertices": 42,
+          "Q_vertices": 42,
+          "d": 5,
+          "n": 5,
+          "swap_equilibria_including_artificial": 26
+        },
+        {
+          "P_vertices": 56,
+          "Q_vertices": 77,
+          "d": 5,
+          "n": 6,
+          "swap_equilibria_including_artificial": 38
+        },
+        {
+          "P_vertices": 72,
+          "Q_vertices": 112,
+          "d": 5,
+          "n": 7,
+          "swap_equilibria_including_artificial": 50
+        },
+        {
+          "P_vertices": 90,
+          "Q_vertices": 182,
+          "d": 5,
+          "n": 8,
+          "swap_equilibria_including_artificial": 66
+        },
+        {
+          "P_vertices": 110,
+          "Q_vertices": 252,
+          "d": 5,
+          "n": 9,
+          "swap_equilibria_including_artificial": 82
+        },
+        {
+          "P_vertices": 132,
+          "Q_vertices": 378,
+          "d": 5,
+          "n": 10,
+          "swap_equilibria_including_artificial": 102
+        },
+        {
+          "P_vertices": 16,
+          "Q_vertices": 8,
+          "d": 6,
+          "n": 2,
+          "swap_equilibria_including_artificial": 8
+        },
+        {
+          "P_vertices": 30,
+          "Q_vertices": 14,
+          "d": 6,
+          "n": 3,
+          "swap_equilibria_including_artificial": 12
+        },
+        {
+          "P_vertices": 50,
+          "Q_vertices": 35,
+          "d": 6,
+          "n": 4,
+          "swap_equilibria_including_artificial": 30
+        },
+        {
+          "P_vertices": 77,
+          "Q_vertices": 56,
+          "d": 6,
+          "n": 5,
+          "swap_equilibria_including_artificial": 38
+        },
+        {
+          "P_vertices": 112,
+          "Q_vertices": 112,
+          "d": 6,
+          "n": 6,
+          "swap_equilibria_including_artificial": 76
+        },
+        {
+          "P_vertices": 156,
+          "Q_vertices": 168,
+          "d": 6,
+          "n": 7,
+          "swap_equilibria_including_artificial": 88
+        },
+        {
+          "P_vertices": 210,
+          "Q_vertices": 294,
+          "d": 6,
+          "n": 8,
+          "swap_equilibria_including_artificial": 154
+        },
+        {
+          "P_vertices": 275,
+          "Q_vertices": 420,
+          "d": 6,
+          "n": 9,
+          "swap_equilibria_including_artificial": 170
+        },
+        {
+          "P_vertices": 352,
+          "Q_vertices": 672,
+          "d": 6,
+          "n": 10,
+          "swap_equilibria_including_artificial": 272
+        },
+        {
+          "P_vertices": 20,
+          "Q_vertices": 9,
+          "d": 7,
+          "n": 2,
+          "swap_equilibria_including_artificial": 8
+        },
+        {
+          "P_vertices": 40,
+          "Q_vertices": 16,
+          "d": 7,
+          "n": 3,
+          "swap_equilibria_including_artificial": 14
+        },
+        {
+          "P_vertices": 70,
+          "Q_vertices": 44,
+          "d": 7,
+          "n": 4,
+          "swap_equilibria_including_artificial": 32
+        },
+        {
+          "P_vertices": 112,
+          "Q_vertices": 72,
+          "d": 7,
+          "n": 5,
+          "swap_equilibria_including_artificial": 50
+        },
+        {
+          "P_vertices": 168,
+          "Q_vertices": 156,
+          "d": 7,
+          "n": 6,
+          "swap_equilibria_including_artificial": 88
+        },
+        {
+          "P_vertices": 240,
+          "Q_vertices": 240,
+          "d": 7,
+          "n": 7,
+          "swap_equilibria_including_artificial": 126
+        },
+        {
+          "P_vertices": 330,
+          "Q_vertices": 450,
+          "d": 7,
+          "n": 8,
+          "swap_equilibria_including_artificial": 192
+        },
+        {
+          "P_vertices": 440,
+          "Q_vertices": 660,
+          "d": 7,
+          "n": 9,
+          "swap_equilibria_including_artificial": 258
+        },
+        {
+          "P_vertices": 25,
+          "Q_vertices": 10,
+          "d": 8,
+          "n": 2,
+          "swap_equilibria_including_artificial": 10
+        },
+        {
+          "P_vertices": 55,
+          "Q_vertices": 18,
+          "d": 8,
+          "n": 3,
+          "swap_equilibria_including_artificial": 16
+        },
+        {
+          "P_vertices": 105,
+          "Q_vertices": 54,
+          "d": 8,
+          "n": 4,
+          "swap_equilibria_including_artificial": 48
+        },
+        {
+          "P_vertices": 182,
+          "Q_vertices": 90,
+          "d": 8,
+          "n": 5,
+          "swap_equilibria_including_artificial": 66
+        },
+        {
+          "P_vertices": 294,
+          "Q_vertices": 210,
+          "d": 8,
+          "n": 6,
+          "swap_equilibria_including_artificial": 154
+        },
+        {
+          "P_vertices": 450,
+          "Q_vertices": 330,
+          "d": 8,
+          "n": 7,
+          "swap_equilibria_including_artificial": 192
+        },
+        {
+          "P_vertices": 660,
+          "Q_vertices": 660,
+          "d": 8,
+          "n": 8,
+          "swap_equilibria_including_artificial": 384
+        }
+      ]
+    },
+    {
+      "assertions": 48,
+      "name": "Identity-label lemma fails; two circular domino phases supply the missing family",
+      "passed": true,
+      "result": {
+        "cases": [
+          {
+            "corrected_count": 4,
+            "count": 4,
+            "fraction": "1",
+            "k": 1,
+            "l": 1,
+            "printed_count": 3
+          },
+          {
+            "corrected_count": 6,
+            "count": 6,
+            "fraction": "1",
+            "k": 2,
+            "l": 1,
+            "printed_count": 4
+          },
+          {
+            "corrected_count": 8,
+            "count": 8,
+            "fraction": "1",
+            "k": 3,
+            "l": 1,
+            "printed_count": 5
+          },
+          {
+            "corrected_count": 10,
+            "count": 10,
+            "fraction": "1",
+            "k": 4,
+            "l": 1,
+            "printed_count": 6
+          },
+          {
+            "corrected_count": 6,
+            "count": 6,
+            "fraction": "2/3",
+            "k": 1,
+            "l": 2,
+            "printed_count": 5
+          },
+          {
+            "corrected_count": 12,
+            "count": 12,
+            "fraction": "3/5",
+            "k": 2,
+            "l": 2,
+            "printed_count": 9
+          },
+          {
+            "corrected_count": 20,
+            "count": 20,
+            "fraction": "4/7",
+            "k": 3,
+            "l": 2,
+            "printed_count": 14
+          },
+          {
+            "corrected_count": 30,
+            "count": 30,
+            "fraction": "5/9",
+            "k": 4,
+            "l": 2,
+            "printed_count": 20
+          },
+          {
+            "corrected_count": 8,
+            "count": 8,
+            "fraction": "1/2",
+            "k": 1,
+            "l": 3,
+            "printed_count": 7
+          },
+          {
+            "corrected_count": 20,
+            "count": 20,
+            "fraction": "2/5",
+            "k": 2,
+            "l": 3,
+            "printed_count": 16
+          },
+          {
+            "corrected_count": 40,
+            "count": 40,
+            "fraction": "5/14",
+            "k": 3,
+            "l": 3,
+            "printed_count": 30
+          },
+          {
+            "corrected_count": 70,
+            "count": 70,
+            "fraction": "1/3",
+            "k": 4,
+            "l": 3,
+            "printed_count": 50
+          },
+          {
+            "corrected_count": 10,
+            "count": 10,
+            "fraction": "2/5",
+            "k": 1,
+            "l": 4,
+            "printed_count": 9
+          },
+          {
+            "corrected_count": 30,
+            "count": 30,
+            "fraction": "2/7",
+            "k": 2,
+            "l": 4,
+            "printed_count": 25
+          },
+          {
+            "corrected_count": 70,
+            "count": 70,
+            "fraction": "5/21",
+            "k": 3,
+            "l": 4,
+            "printed_count": 55
+          },
+          {
+            "corrected_count": 140,
+            "count": 140,
+            "fraction": "7/33",
+            "k": 4,
+            "l": 4,
+            "printed_count": 105
+          }
+        ],
+        "root_argument": "For positive even numbers of ones and zeros, Gale evenness of a mask and its complement means all circular runs are even. Exactly one of the two alternating perfect matchings of the even cycle pairs equal bits. Each matching admits binomial(l+k,l) choices of which pairs are ones; the two families are disjoint because both matching conditions force a constant mask, excluded by d,n>0. Thus E=2binomial(l+k,l), and E/g tends to2^(1-l), not the printed2^-l. For d=n4 this gives12 and agrees with the later source second-best identity observation2274.",
+        "scope": "Exact finite controls and explicit local circular-run argument; retain the falsified printed lemma1761\u20131819 without rewriting source evidence."
+      }
+    },
+    {
+      "assertions": 38,
+      "name": "Source disjoint triangle and tetrahedron obstruction families",
+      "passed": true,
+      "result": [
+        {
+          "d": 4,
+          "distinct_vertices": 9,
+          "forced_deficit": 3,
+          "n": 2,
+          "triangles": 3
+        },
+        {
+          "d": 4,
+          "distinct_vertices": 12,
+          "forced_deficit": 4,
+          "n": 4,
+          "triangles": 4
+        },
+        {
+          "d": 4,
+          "distinct_vertices": 15,
+          "forced_deficit": 5,
+          "n": 6,
+          "triangles": 5
+        },
+        {
+          "d": 4,
+          "distinct_vertices": 18,
+          "forced_deficit": 6,
+          "n": 8,
+          "triangles": 6
+        },
+        {
+          "d": 4,
+          "distinct_vertices": 21,
+          "forced_deficit": 7,
+          "n": 10,
+          "triangles": 7
+        },
+        {
+          "d": 4,
+          "distinct_vertices": 24,
+          "forced_deficit": 8,
+          "n": 12,
+          "triangles": 8
+        },
+        {
+          "d": 6,
+          "distinct_vertices": 16,
+          "forced_deficit": 8,
+          "n": 2,
+          "tetrahedra": 4,
+          "triangles": 0
+        },
+        {
+          "d": 6,
+          "distinct_vertices": 50,
+          "forced_deficit": 20,
+          "n": 4,
+          "tetrahedra": 5,
+          "triangles": 10
+        },
+        {
+          "d": 6,
+          "distinct_vertices": 96,
+          "forced_deficit": 36,
+          "n": 6,
+          "tetrahedra": 6,
+          "triangles": 24
+        },
+        {
+          "d": 6,
+          "distinct_vertices": 154,
+          "forced_deficit": 56,
+          "n": 8,
+          "tetrahedra": 7,
+          "triangles": 42
+        },
+        {
+          "d": 6,
+          "distinct_vertices": 224,
+          "forced_deficit": 80,
+          "n": 10,
+          "tetrahedra": 8,
+          "triangles": 64
+        }
+      ]
+    },
+    {
+      "assertions": 3,
+      "name": "Full40320 label permutations of the printed N8 incidence list",
+      "passed": true,
+      "result": {
+        "histogram": {
+          "0": 16,
+          "2": 2124,
+          "4": 12184,
+          "6": 16760,
+          "8": 7892,
+          "10": 1212,
+          "12": 128,
+          "16": 4
+        },
+        "max_count": 16,
+        "maximizers": [
+          [
+            2,
+            1,
+            5,
+            6,
+            3,
+            4,
+            8,
+            7
+          ],
+          [
+            3,
+            4,
+            1,
+            2,
+            7,
+            8,
+            5,
+            6
+          ],
+          [
+            6,
+            5,
+            8,
+            7,
+            2,
+            1,
+            4,
+            3
+          ],
+          [
+            7,
+            8,
+            4,
+            3,
+            6,
+            5,
+            1,
+            2
+          ]
+        ],
+        "scope": "Only the20 printed incidence masks; general4polytope classification and realizability remain imported."
+      }
+    },
+    {
+      "assertions": 5,
+      "name": "Cyclic4x4 normalized census and explicit4x5 lower witness",
+      "passed": true,
+      "result": {
+        "cyclic4x4_histogram": {
+          "2": 240,
+          "4": 1602,
+          "6": 2128,
+          "8": 888,
+          "10": 80,
+          "12": 98,
+          "16": 4
+        },
+        "cyclic4x5_Nash": 17,
+        "cyclic4x5_equilibria_including_artificial": 18,
+        "cyclic4x5_vertices": 27,
+        "global4x5_upper_bound_reproduced": false,
+        "maximizers": [
+          [
+            1,
+            6,
+            7,
+            4,
+            5,
+            2,
+            3,
+            8
+          ],
+          [
+            3,
+            2,
+            5,
+            4,
+            7,
+            6,
+            1,
+            8
+          ],
+          [
+            5,
+            6,
+            3,
+            4,
+            1,
+            2,
+            7,
+            8
+          ],
+          [
+            7,
+            2,
+            1,
+            4,
+            3,
+            6,
+            5,
+            8
+          ]
+        ],
+        "normalized_permutations": 5040
+      }
+    },
+    {
+      "assertions": 35,
+      "name": "Exact native3x6 payoff and index reconstruction",
+      "passed": true,
+      "result": {
+        "Nash_equilibria": 13,
+        "P_edges": 21,
+        "P_vertices": 14,
+        "Q_vertices": 27,
+        "equilibria_including_artificial": 14,
+        "index_counts": {
+          "minus": 7,
+          "plus": 7
+        },
+        "normalized_best_response_checks": true,
+        "scope": "Exact rational native finite game only; no general planar-coloring theorem certified."
+      }
+    },
+    {
+      "assertions": 15,
+      "name": "Five printed seven-facet graph obstructions",
+      "passed": true,
+      "result": [
+        {
+          "balanced_stable_bound": 8,
+          "degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "edges": 15,
+          "vertices": 10
+        },
+        {
+          "balanced_stable_bound": 8,
+          "degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "edges": 15,
+          "vertices": 10
+        },
+        {
+          "balanced_stable_bound": 8,
+          "degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "edges": 15,
+          "vertices": 10
+        },
+        {
+          "balanced_stable_bound": 6,
+          "degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "edges": 15,
+          "vertices": 10
+        },
+        {
+          "balanced_stable_bound": 8,
+          "degrees": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "edges": 15,
+          "vertices": 10
+        }
+      ]
+    },
+    {
+      "assertions": 56,
+      "name": "Exact parity deficit polynomials and same-degree odd-even proof repair",
+      "passed": true,
+      "result": {
+        "literal_debt": "For odd d/even n, sigma(l,k-1) has degree l and the same leading coefficient as sigma(l,k), not degree l-1. Preserve both leading terms in1902\u20131930 and2019\u20132025. Independent polynomial reconstruction supports the displayed deficit formulas after that repair.",
+        "polynomials": [
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "1/2"
+            ],
+            "l": 2,
+            "leading_coefficient": "1/2",
+            "odd_d": 0,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "3/2",
+              "3/2"
+            ],
+            "l": 2,
+            "leading_coefficient": "3/2",
+            "odd_d": 0,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "0",
+              "3"
+            ],
+            "l": 2,
+            "leading_coefficient": "3",
+            "odd_d": 1,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "1",
+              "3"
+            ],
+            "l": 2,
+            "leading_coefficient": "3",
+            "odd_d": 1,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "0",
+              "3",
+              "1/2"
+            ],
+            "l": 3,
+            "leading_coefficient": "1/2",
+            "odd_d": 0,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "3/2",
+              "5/2",
+              "1"
+            ],
+            "l": 3,
+            "leading_coefficient": "1",
+            "odd_d": 0,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "1",
+              "2"
+            ],
+            "l": 3,
+            "leading_coefficient": "2",
+            "odd_d": 1,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "2",
+              "2"
+            ],
+            "l": 3,
+            "leading_coefficient": "2",
+            "odd_d": 1,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "5/4",
+              "17/8",
+              "1/4"
+            ],
+            "l": 4,
+            "leading_coefficient": "1/4",
+            "odd_d": 0,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "13/8",
+              "37/12",
+              "15/8",
+              "5/12"
+            ],
+            "l": 4,
+            "leading_coefficient": "5/12",
+            "odd_d": 0,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "0",
+              "25/6",
+              "5/4",
+              "5/6"
+            ],
+            "l": 4,
+            "leading_coefficient": "5/6",
+            "odd_d": 1,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "5/4",
+              "25/6",
+              "7/4",
+              "5/6"
+            ],
+            "l": 4,
+            "leading_coefficient": "5/6",
+            "odd_d": 1,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "0",
+              "25/6",
+              "5/3",
+              "23/24",
+              "1/12"
+            ],
+            "l": 5,
+            "leading_coefficient": "1/12",
+            "odd_d": 0,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "13/8",
+              "29/8",
+              "11/4",
+              "7/8",
+              "1/8"
+            ],
+            "l": 5,
+            "leading_coefficient": "1/8",
+            "odd_d": 0,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "3/2",
+              "15/4",
+              "3/4",
+              "1/4"
+            ],
+            "l": 5,
+            "leading_coefficient": "1/4",
+            "odd_d": 1,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "37/12",
+              "15/4",
+              "11/12",
+              "1/4"
+            ],
+            "l": 5,
+            "leading_coefficient": "1/4",
+            "odd_d": 1,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "5/3",
+              "31/8",
+              "17/16",
+              "5/16",
+              "1/48"
+            ],
+            "l": 6,
+            "leading_coefficient": "1/48",
+            "odd_d": 0,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "27/16",
+              "479/120",
+              "169/48",
+              "71/48",
+              "7/24",
+              "7/240"
+            ],
+            "l": 6,
+            "leading_coefficient": "7/240",
+            "odd_d": 0,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "0",
+              "49/10",
+              "7/3",
+              "49/24",
+              "7/24",
+              "7/120"
+            ],
+            "l": 6,
+            "leading_coefficient": "7/120",
+            "odd_d": 1,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "11/8",
+              "49/10",
+              "79/24",
+              "49/24",
+              "1/3",
+              "7/120"
+            ],
+            "l": 6,
+            "leading_coefficient": "7/120",
+            "odd_d": 1,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "0",
+              "49/10",
+              "161/60",
+              "53/24",
+              "7/16",
+              "19/240",
+              "1/240"
+            ],
+            "l": 7,
+            "leading_coefficient": "1/240",
+            "odd_d": 0,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "27/16",
+              "349/80",
+              "3061/720",
+              "33/16",
+              "5/9",
+              "3/40",
+              "1/180"
+            ],
+            "l": 7,
+            "leading_coefficient": "1/180",
+            "odd_d": 0,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "11/6",
+              "469/90",
+              "41/24",
+              "7/9",
+              "1/12",
+              "1/90"
+            ],
+            "l": 7,
+            "leading_coefficient": "1/90",
+            "odd_d": 1,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "153/40",
+              "469/90",
+              "25/12",
+              "7/9",
+              "11/120",
+              "1/90"
+            ],
+            "l": 7,
+            "leading_coefficient": "1/90",
+            "odd_d": 1,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "2",
+              "47/24",
+              "7669/1440",
+              "2929/1440",
+              "1019/1152",
+              "19/144",
+              "47/2880",
+              "1/1440"
+            ],
+            "l": 8,
+            "leading_coefficient": "1/1440",
+            "odd_d": 0,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "221/128",
+              "2593/560",
+              "59/12",
+              "1301/480",
+              "323/384",
+              "19/120",
+              "1/64",
+              "1/1120"
+            ],
+            "l": 8,
+            "leading_coefficient": "1/1120",
+            "odd_d": 0,
+            "odd_n": 1
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "0",
+              "761/140",
+              "261/80",
+              "267/80",
+              "51/64",
+              "9/40",
+              "3/160",
+              "1/560"
+            ],
+            "l": 8,
+            "leading_coefficient": "1/560",
+            "odd_d": 1,
+            "odd_n": 0
+          },
+          {
+            "deficit_polynomial_in_n": [
+              "93/64",
+              "761/140",
+              "208/45",
+              "267/80",
+              "521/576",
+              "9/40",
+              "29/1440",
+              "1/560"
+            ],
+            "l": 8,
+            "leading_coefficient": "1/560",
+            "odd_d": 1,
+            "odd_n": 1
+          }
+        ]
+      }
+    },
+    {
+      "assertions": 24,
+      "name": "Mu perturbation counts and exact smaller-game gap",
+      "passed": true,
+      "result": [
+        {
+          "d": 4,
+          "gap": 4,
+          "mu": 12,
+          "n": 4,
+          "swap": 16
+        },
+        {
+          "d": 4,
+          "gap": 6,
+          "mu": 24,
+          "n": 6,
+          "swap": 30
+        },
+        {
+          "d": 4,
+          "gap": 8,
+          "mu": 40,
+          "n": 8,
+          "swap": 48
+        },
+        {
+          "d": 4,
+          "gap": 10,
+          "mu": 60,
+          "n": 10,
+          "swap": 70
+        },
+        {
+          "d": 6,
+          "gap": 6,
+          "mu": 24,
+          "n": 4,
+          "swap": 30
+        },
+        {
+          "d": 6,
+          "gap": 16,
+          "mu": 60,
+          "n": 6,
+          "swap": 76
+        },
+        {
+          "d": 6,
+          "gap": 30,
+          "mu": 124,
+          "n": 8,
+          "swap": 154
+        },
+        {
+          "d": 6,
+          "gap": 48,
+          "mu": 224,
+          "n": 10,
+          "swap": 272
+        },
+        {
+          "d": 8,
+          "gap": 8,
+          "mu": 40,
+          "n": 4,
+          "swap": 48
+        },
+        {
+          "d": 8,
+          "gap": 30,
+          "mu": 124,
+          "n": 6,
+          "swap": 154
+        },
+        {
+          "d": 8,
+          "gap": 76,
+          "mu": 308,
+          "n": 8,
+          "swap": 384
+        },
+        {
+          "d": 8,
+          "gap": 154,
+          "mu": 656,
+          "n": 10,
+          "swap": 810
+        }
+      ]
+    },
+    {
+      "assertions": 12,
+      "name": "Positive-payoff block augmentation finite mixing sentinel",
+      "passed": true,
+      "result": {
+        "count_convention": "If the old positive nondegenerate game has N ordinary equilibria, the block augmentation has2N+1, and including artificial changes E=N+1 to2E. New pure equilibrium and artificial point are separate; the positive mixed-join formula does not apply to old0.",
+        "examples": [
+          {
+            "a": "1",
+            "b": "1",
+            "x": [
+              "1/2",
+              "1/2"
+            ],
+            "y": [
+              "1/2",
+              "1/2"
+            ]
+          },
+          {
+            "a": "2",
+            "b": "3",
+            "x": [
+              "1/4",
+              "3/4"
+            ],
+            "y": [
+              "1/3",
+              "2/3"
+            ]
+          },
+          {
+            "a": "7/3",
+            "b": "5/2",
+            "x": [
+              "2/7",
+              "5/7"
+            ],
+            "y": [
+              "3/10",
+              "7/10"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "assertions": 4,
+      "name": "High-dimensional search and precision authority boundaries",
+      "passed": true,
+      "result": {
+        "cyclic8x8_vertices": 660,
+        "mu_equilibria": 308,
+        "reported_all15_factorial_census_replayed": false,
+        "reported_global4x5_census_replayed": false,
+        "rounded_close_moment_points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "scope": "Finite formula and collision sentinel; no all15! census, asymptotic digit law, complexity theorem or unique-general-maximizer certification.",
+        "swap_equilibria": 384
+      }
+    }
+  ],
+  "paper_id": "2609.24878v1",
+  "reader_id": "theory346-resume-root-0249-nonsquare24878",
+  "schema": "SeptemberLocalControlReceipt-v1",
+  "scope": "Eleven native bounded combinatorial/rational/polynomial families; missing general computational witnesses and imported theorems remain unverified.",
+  "source_theorems_verified": false
+}

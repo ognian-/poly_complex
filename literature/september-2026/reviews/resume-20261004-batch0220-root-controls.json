@@ -1,0 +1,132 @@
+{
+  "automatic_promotions": 0,
+  "case_count": 2311,
+  "code": "from collections import Counter\nfrom fractions import Fraction as F\nfrom functools import lru_cache\nfrom itertools import combinations, product\nfrom math import comb, isqrt\nimport json\n\nOUT = {}\n# Ordered positive versus signed/zero-inclusive lattice counts, independently tallied.\npositive = Counter(x*x+y*y+z*z for x,y,z in product(range(1,6),repeat=3))\npairs = Counter(x*x+y*y for x,y in product(range(1,6),repeat=2))\nsigned = Counter(x*x+y*y+z*z for x,y,z in product(range(-5,6),repeat=3))\nfor n in range(1,26):\n    square = int(isqrt(n)**2 == n)\n    assert signed[n] == 8*positive[n] + 12*pairs[n] + 6*square\nassert positive[1] == 0 and signed[1] == 6 and positive[3] == 1 and signed[3] == 8\nOUT['2609.23794v1'] = dict(family='ordered-positive versus signed zero-inclusive counts',cases=25,\n    hostile_n1=dict(positive=0,signed=6),positive_n3=dict(positive=1,signed=8),scope='n1..25 only')\n\n# Exact finite circle: negative Laurent mode is orthogonal to the three nonnegative modes.\nroots = [(F(1),F(0)),(F(0),F(1)),(F(-1),F(0)),(F(0),F(-1))]\ndef cmul(a,b): return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])\ndef cpow(a,n):\n    out=(F(1),F(0))\n    for _ in range(n): out=cmul(out,a)\n    return out\nmeans=[]\nfor n in range(3):\n    values=[cpow(z,n+1) for z in roots]\n    mean=(sum(x[0] for x in values)/4,sum(x[1] for x in values)/4)\n    assert mean == (0,0); means.append(list(map(str,mean)))\nassert all(z[0]**2+z[1]**2==1 for z in roots)\nOUT['2609.23804v1']=dict(family='four-point Haar negative-mode shadow',cases=3,analysis=means,norm_squared=1,\n    scope='finite modes0..2, not infinite Haar/frame classification; aliasing resumes at mode3')\n\n# Boolean local sensitivity, disjoint sensitive blocks, and independent certificate intervals.\nboolean_cases=0\nfor n in range(1,7):\n    for values in product([0,1],repeat=n+1):\n        for k in range(n+1):\n            vertex=(1<<k)-1; allbits=(1<<n)-1\n            sensitive={s for s in range(1,allbits+1) if values[(vertex^s).bit_count()] != values[k]}\n            @lru_cache(None)\n            def pack(avail):\n                if not avail: return 0\n                first=avail&-avail; best=pack(avail^first); sub=avail\n                while sub:\n                    if sub&first and sub in sensitive: best=max(best,1+pack(avail^sub))\n                    sub=(sub-1)&avail\n                return best\n            cert=n\n            for fixed in range(allbits+1):\n                free=allbits^fixed; lo=k-(vertex&free).bit_count(); hi=k+(free&~vertex).bit_count()\n                if all(values[j]==values[k] for j in range(lo,hi+1)): cert=min(cert,fixed.bit_count())\n            sensitivity=sum((1<<j) in sensitive for j in range(n))\n            assert sensitivity<=pack(allbits)<=cert\n            boolean_cases+=1\nOUT['2609.23781v1']=dict(family='independent symmetric Boolean block packing/certificates',cases=boolean_cases,\n    guard='full Boolean cube, n1..6; native general degree envelopes not inferred')\n\n# Arc Kayles induced-subgraph mex, with pendant guard falsifier P4 versus C4.\n@lru_cache(None)\ndef sg(n,edges,mask):\n    reachable={sg(n,edges,mask&~((1<<a)|(1<<b))) for a,b in edges if mask>>a&1 and mask>>b&1}\n    out=0\n    while out in reachable: out+=1\n    return out\npath=((0,1),(0,2),(1,3)); cycle=tuple(sorted(path+((2,3),)))\nassert sg(4,path,15)==2 and sg(4,cycle,15)==0\ngraphs=[]\nfor n in range(5):\n    allpairs=list(combinations(range(n),2))\n    for bits in product([0,1],repeat=len(allpairs)):\n        edges=tuple(e for e,b in zip(allpairs,bits) if b); graphs.append((n,edges,sg(n,edges,(1<<n)-1)))\nunions=0\nfor n,e,g in graphs[:12]:\n    for m,f,h in graphs[:12]:\n        shifted=tuple((a+n,b+n) for a,b in f)\n        assert sg(n+m,e+shifted,(1<<(n+m))-1)==g^h; unions+=1\nOUT['2609.23777v1']=dict(family='finite induced-subgraph SG and private-pendant guard',cases=len(graphs)+unions,\n    graphs=len(graphs),disjoint_unions=unions,private_pendant_path_SG=2,extra_leaf_edge_cycle_SG=0,\n    scope='normal-play finite undirected endpoint deletion, no PSPACE or abstract-clock theorem')\n\n# Exact energy score at matching mean but differing law; m3 ordered U score and dependent-noise bias.\ndef energy_score(q,p):\n    cross=sum(a*b*abs(x-y) for x,a in q.items() for y,b in p.items())\n    selfdist=sum(a*b*abs(x-y) for x,a in q.items() for y,b in q.items())\n    return cross-selfdist/2\nP={0:F(1,3),3:F(2,3)}; Q={2:F(1)}\nassert sum(x*p for x,p in P.items())==sum(x*p for x,p in Q.items())==2\nassert energy_score(Q,P)-energy_score(P,P)==F(2,3)\np=F(1,3); expectation=F(0)\nfor xs in product([0,1],repeat=3):\n    mass=F(1)\n    for x in xs:mass*=p if x else 1-p\n    empirical=F(sum(xs),3)-F(sum(abs(a-b) for i,a in enumerate(xs) for j,b in enumerate(xs) if i!=j),12)\n    expectation+=mass*empirical\nassert expectation==p-p*(1-p)==F(1,9)\nassert p-expectation==F(2,9)\nOUT['2609.23789v1']=dict(family='law distinction and independent m3 ordered-pair score',cases=10,\n    equal_means=2,score_gap='2/3',iid_expected_score='1/9',shared_noise_expected_score='1/3',\n    scope='finite probability laws only; no neural approximation/supplement certification')\n\n# Original triangle versus k-copy subdivision receiver: palette and chromatic number distinct.\noriginal=((0,1),(1,2),(0,2)); receiver=[]\nfor j,(a,b) in enumerate(original):\n    for c in range(3):\n        v=3+3*j+c;receiver.extend([(a,v),(b,v)])\ndef colorable(n,edges,k):\n    return any(all(colors[a]!=colors[b] for a,b in edges) for colors in product(range(k),repeat=n))\nassert not colorable(3,original,2) and colorable(3,original,3)\nassert all((a<3)!=(b<3) for a,b in receiver)\nassert receiver and not colorable(12,receiver,1)\nOUT['2609.23803v1']=dict(family='bipartite subdivision chromatic guard',cases=4,\n    original_chromatic=3,receiver_chromatic=2,construction_palette=3,\n    scope='only chromatic obstruction; source game reductions and pass scheduling remain source assertions')\n\n# Incompressible Euler affine local jets; pressure Hessian and time derivative chosen compatibly.\ndef mm(A,B):return [[sum(A[i][k]*B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]\ndef curl(A):return [A[2][1]-A[1][2],A[0][2]-A[2][0],A[1][0]-A[0][1]]\njet_cases=0; nonzero_enstrophy=0\nfor a,w in product(range(-3,4),repeat=2):\n    A=[[F(a),F(-w),F(0)],[F(w),F(a),F(0)],[F(0),F(0),F(-2*a)]]\n    B=mm(A,A);tau=sum(B[i][i] for i in range(3));Ap=[[-B[i][j]+(tau/3 if i==j else 0) for j in range(3)] for i in range(3)]\n    H=[[-tau/3 if i==j else F(0) for j in range(3)] for i in range(3)]\n    assert sum(A[i][i] for i in range(3))==sum(Ap[i][i] for i in range(3))==0\n    assert all(Ap[i][j]+B[i][j]+H[i][j]==0 for i,j in product(range(3),repeat=2))\n    omega=curl(A);omega_t=curl(Ap)\n    assert omega_t==[sum(A[i][j]*omega[j] for j in range(3)) for i in range(3)]\n    derivative=sum(x*y for x,y in zip(omega,omega_t));assert derivative==-8*a*w*w\n    nonzero_enstrophy+=derivative!=0;jet_cases+=1\nOUT['2609.23772v1']=dict(family='compatible rational affine Euler jets and stretching',cases=jet_cases,\n    nonzero_enstrophy_derivatives=nonzero_enstrophy,scope='local instantaneous compatible jets; no global realization or arbitrary-order classification')\n\n# Direct geometric-factor convolution rather than the native recurrence implementation.\ndef convolution(a,b):\n    out=[0]*(len(a)+len(b)-1)\n    for i,x in enumerate(a):\n        for j,y in enumerate(b):out[i+j]+=x*y\n    return out\nrows=0; dips=[]\nfor r in range(1,14):\n    coeff=[1]\n    for n in range(13):\n        if n:\n            factor=[int(j%n==0) for j in range(n*(r-1)+1)]\n            coeff=convolution(coeff,factor)\n        assert coeff==coeff[::-1] and sum(coeff)==r**n\n        unimodal=all(coeff[j]>=coeff[j-1] for j in range(1,(len(coeff)-1)//2+1))\n        if r%2==0 or n>=11 or r==1:assert unimodal\n        if r>1 and r%2 and n==2:\n            assert not unimodal;dips.append(r)\n        rows+=1\neven_degree=convolution([1,1,0,1,1],[1]);odd_degree=convolution([1,1,0,1,1],[1,0,1])\nassert even_degree==[1,1,0,1,1] and odd_degree==[1,1,1,2,1,1,1]\nOUT['2609.23779v1']=dict(family='independent direct-factor coefficient and closure guard',cases=rows+2,\n    rows=rows,odd_n2_dips=dips,even_degree_hostile=even_degree,odd_degree_positive=odd_degree,\n    scope='r1..13 n0..12; no all-n Fourier uniform proof or historical Maple witness')\n\n# Preorder canonical network recursion independent of the reader heap representation.\ndef network(bits,n):\n    if n==0:return F(1),F(1)\n    half=2**(n-1)-1;r,d=network(bits[1:1+half],n-1);s,e=network(bits[1+half:],n-1)\n    return (r+s,d+e) if bits[0] else (r*s/(r+s),min(d,e))\nnetwork_cases=0\nfor n in range(4):\n    for bits in product([0,1],repeat=2**n-1):\n        r,d=network(bits,n);s,e=network(tuple(1-b for b in bits),n)\n        assert r*s==1 and F(1,e)<=r<=d and 1<=d<=2**n\n        network_cases+=1\nOUT['2609.23802v1']=dict(family='independent preorder network complement duality',cases=network_cases,\n    scope='depth0..3 unit-edge binary environments only; singular ODE and missing Lean witness not certified')\n\n# A different exact seven-column finite population and a three-observation bootstrap falsifier.\nenergies=[F(x) for x in [2,3,5,7,11,13,17]];N=len(energies);mu=sum(energies);checks=0\nfor q in range(1,N+1):\n    estimates=[F(N,q)*sum(energies[i] for i in S) for S in combinations(range(N),q)]\n    assert sum(estimates)/len(estimates)==mu\n    variance=sum((x-mu)**2 for x in estimates)/len(estimates)\n    assert variance==F(N-q,q*(N-1))*(N*sum(x*x for x in energies)-mu*mu)\n    checks+=len(estimates)\nbootstrap=sorted(sum(x) for x in product([0,0,9],repeat=3))\nrank=(F(39,40)*len(bootstrap)).__ceil__();lower=18-bootstrap[rank-1]\nassert lower==-9\nOUT['2609.23810v1']=dict(family='seven-column variance and different bootstrap guard',cases=checks+27,\n    finite_subsets=checks,mu=str(mu),three_observation_sample=[0,0,9],bootstrap_lower_radicand=lower,\n    scope='fixed uniform design and explicit nearest-rank quantile only; no empirical coverage/stopping theorem')\n\nassert len(OUT)==10\nprint(json.dumps(OUT,sort_keys=True,indent=2))\n",
+  "code_sha256": "31cfe67b7e7dce22e7e0fda878fc1f9494431f52e7ce07129db8ba8505b71a5c",
+  "family_count": 10,
+  "phase": "kc",
+  "results": {
+    "2609.23772v1": {
+      "cases": 49,
+      "family": "compatible rational affine Euler jets and stretching",
+      "nonzero_enstrophy_derivatives": 36,
+      "scope": "local instantaneous compatible jets; no global realization or arbitrary-order classification"
+    },
+    "2609.23777v1": {
+      "cases": 220,
+      "disjoint_unions": 144,
+      "extra_leaf_edge_cycle_SG": 0,
+      "family": "finite induced-subgraph SG and private-pendant guard",
+      "graphs": 76,
+      "private_pendant_path_SG": 2,
+      "scope": "normal-play finite undirected endpoint deletion, no PSPACE or abstract-clock theorem"
+    },
+    "2609.23779v1": {
+      "cases": 171,
+      "even_degree_hostile": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "family": "independent direct-factor coefficient and closure guard",
+      "odd_degree_positive": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "odd_n2_dips": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "rows": 169,
+      "scope": "r1..13 n0..12; no all-n Fourier uniform proof or historical Maple witness"
+    },
+    "2609.23781v1": {
+      "cases": 1536,
+      "family": "independent symmetric Boolean block packing/certificates",
+      "guard": "full Boolean cube, n1..6; native general degree envelopes not inferred"
+    },
+    "2609.23789v1": {
+      "cases": 10,
+      "equal_means": 2,
+      "family": "law distinction and independent m3 ordered-pair score",
+      "iid_expected_score": "1/9",
+      "scope": "finite probability laws only; no neural approximation/supplement certification",
+      "score_gap": "2/3",
+      "shared_noise_expected_score": "1/3"
+    },
+    "2609.23794v1": {
+      "cases": 25,
+      "family": "ordered-positive versus signed zero-inclusive counts",
+      "hostile_n1": {
+        "positive": 0,
+        "signed": 6
+      },
+      "positive_n3": {
+        "positive": 1,
+        "signed": 8
+      },
+      "scope": "n1..25 only"
+    },
+    "2609.23802v1": {
+      "cases": 139,
+      "family": "independent preorder network complement duality",
+      "scope": "depth0..3 unit-edge binary environments only; singular ODE and missing Lean witness not certified"
+    },
+    "2609.23803v1": {
+      "cases": 4,
+      "construction_palette": 3,
+      "family": "bipartite subdivision chromatic guard",
+      "original_chromatic": 3,
+      "receiver_chromatic": 2,
+      "scope": "only chromatic obstruction; source game reductions and pass scheduling remain source assertions"
+    },
+    "2609.23804v1": {
+      "analysis": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cases": 3,
+      "family": "four-point Haar negative-mode shadow",
+      "norm_squared": 1,
+      "scope": "finite modes0..2, not infinite Haar/frame classification; aliasing resumes at mode3"
+    },
+    "2609.23810v1": {
+      "bootstrap_lower_radicand": -9,
+      "cases": 154,
+      "family": "seven-column variance and different bootstrap guard",
+      "finite_subsets": 127,
+      "mu": "58",
+      "scope": "fixed uniform design and explicit nearest-rank quantile only; no empirical coverage/stopping theorem",
+      "three_observation_sample": [
+        0,
+        0,
+        9
+      ]
+    }
+  },
+  "results_sha256": "99451f951759b705f76b3be55a12744d78f567cb2e09c3b8fd2a0a6133682f11",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

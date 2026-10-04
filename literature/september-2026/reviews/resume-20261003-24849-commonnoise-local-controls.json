@@ -1,0 +1,59 @@
+{
+  "schema": "SeptemberBoundedLocalControls-v1",
+  "paper_id": "2609.24849v1",
+  "phase": "jq",
+  "controls": [
+    {
+      "family": "matrix-state-embedded-gain-orientation",
+      "cases": 9,
+      "assertions": 273,
+      "passed": true,
+      "scope": "Independent d=2/control-dimension1 finite global blocks. Exact h/h\u00b2 gains, affine weighting, positive O and nonzero auxiliary diagonal. No Riccati stochastic solution or all driver identities certified."
+    },
+    {
+      "family": "conditional-centered-private-covariance",
+      "cases": 30,
+      "assertions": 80,
+      "passed": true,
+      "scope": "Exact finite centered signs and shared-private mixture; common marks retained. Shows dependence debt, without constructing Brownian copies or certifying conditional law convergence."
+    },
+    {
+      "family": "finite-conditional-martingale-energy",
+      "cases": 125,
+      "assertions": 375,
+      "passed": true,
+      "scope": "Exact two-stage conditional-expectation variance identity. Possible stable kernel only: no continuous martingale representation/It\u00f4 estimate or source T4 promotion."
+    },
+    {
+      "family": "diagonal-and-mixed-supremum-rate-guards",
+      "cases": 9,
+      "assertions": 27,
+      "passed": true,
+      "scope": "N-dependent finite spiky/rotating-cell controls. Not fixed limiting-kernel obstructions or universal rate ceilings; each stronger rate requires its own native hypotheses."
+    },
+    {
+      "family": "marked-law-rulewise-guard",
+      "cases": 3,
+      "assertions": 3,
+      "passed": true,
+      "scope": "Equal X marginals with past Z=X versus Z=-X give different cost for the same rule alpha=Z. This does not claim different optimized LQ values; only the rulewise-law transfer needs its marks."
+    }
+  ],
+  "families": 5,
+  "assertions": 758,
+  "code": "from fractions import Fraction as F\nfrom itertools import product\nfrom pathlib import Path\nimport json\nOUT=[];TOTAL=0;START=0\ndef ck(x):\n global TOTAL\n assert x\n TOTAL+=1\ndef done(name,n,scope):\n global START\n OUT.append(dict(family=name,cases=n,assertions=TOTAL-START,passed=True,scope=scope));START=TOTAL\ndef mat(m,n,fn):return [[F(fn(i,j))for j in range(n)]for i in range(m)]\ndef tr(A):return [list(z)for z in zip(*A)]\ndef mm(A,B):return [[sum(A[i][k]*B[k][j]for k in range(len(B)))for j in range(len(B[0]))]for i in range(len(A))]\ndef add(*As):return [[sum(A[i][j]for A in As)for j in range(len(As[0][0]))]for i in range(len(As[0]))]\ndef scale(c,A):return [[c*x for x in row]for row in A]\ndef mv(A,x):return [sum(a*b for a,b in zip(row,x))for row in A]\ndef dot(x,y):return sum(a*b for a,b in zip(x,y))\n# Two-dimensional state blocks make transpose orientation visible.\nncase=0\nfor N,seed in product([2,3,4],[1,2,3]):\n h=F(1,N);K=[[[F(3+i),F(1)],[F(1),F(2+i)]]for i in range(N)]\n kb={}\n for i in range(N):\n  kb[i,i]=mat(2,2,lambda a,b:0)\n  for j in range(i+1,N):\n   kb[i,j]=mat(2,2,lambda a,b:F((i+2*j+3*a+2*b+seed)%5-2,50));kb[j,i]=tr(kb[i,j])\n C=[[[F(i+1,3)],[F(seed,4)]]for i in range(N)];FF=[[[F(seed,5)],[F(i+1,7)]]for i in range(N)]\n E=[mat(2,2,lambda a,b:F(i+2*a-b+seed,9))for i in range(N)]\n GE={(i,j):mat(2,2,lambda a,b:F(int(a==b),7)if i==j else F((i+j+2*a-b+seed)%5-2,13))for i in range(N)for j in range(N)}\n R=[F(2+i)for i in range(N)];Y=[[F(i+1,3),F(seed-i,5)]for i in range(N)];D=[[F(seed+i,6),F(i-1,7)]for i in range(N)];iot=[F(seed+i,4)for i in range(N)]\n P=mat(2*N,2*N,lambda a,b:h*K[a//2][a%2][b%2]if a//2==b//2 else h*h*kb[a//2,b//2][a%2][b%2]);ck(P==tr(P));ck(all(P[i][i]>sum(abs(P[i][j])for j in range(2*N)if j!=i)for i in range(2*N)))\n CG=mat(2*N,N,lambda a,b:C[b][a%2][0]if a//2==b else 0);Rs=mat(N,N,lambda i,j:h*R[i]if i==j else 0)\n Es=[];Fs=[];Ds=[]\n for r in range(N):\n  Es.append(mat(2*N,2*N,lambda a,b:(E[r][a%2][b%2]if b//2==r else 0)+h*GE[r,b//2][a%2][b%2]if a//2==r else 0))\n  Fs.append(mat(2*N,N,lambda a,b:FF[r][a%2][0]if a//2==r and b==r else 0));Ds.append([D[r][a%2]if a//2==r else F(0)for a in range(2*N)])\n O=add(Rs,*[mm(mm(tr(fr),P),fr)for fr in Fs]);U=add(mm(tr(CG),P),*[mm(mm(tr(fr),P),er)for fr,er in zip(Fs,Es)])\n pg=[h*Y[i][a]for i in range(N)for a in range(2)];gamma=mv(tr(CG),pg)\n for fr,dr in zip(Fs,Ds):gamma=[a+b for a,b in zip(gamma,mv(mm(tr(fr),P),dr))]\n gamma=[z+h*R[i]*iot[i]for i,z in enumerate(gamma)]\n for i in range(N):\n  oi=R[i]+mm(mm(tr(FF[i]),K[i]),FF[i])[0][0];ck(oi>=R[i]>0)\n  ui=add(mm(tr(C[i]),K[i]),mm(mm(tr(FF[i]),K[i]),E[i]))\n  for j in range(N):\n   vt=add(mm(tr(C[i]),kb[i,j]),mm(mm(tr(FF[i]),K[i]),GE[i,j]))\n   want=scale(h,add(ui,scale(h,vt)))if i==j else scale(h*h,vt)\n   ck(U[i][2*j:2*j+2]==want[0]);ck(O[i][j]==(h*oi if i==j else 0))\n   if i==j:ck(U[i][2*i:2*i+2]!=scale(h,ui)[0])\n  gi=dot(tr(C[i])[0],Y[i])+dot(mm(tr(FF[i]),K[i])[0],D[i])+R[i]*iot[i];ck(gamma[i]==h*gi)\n ncase+=1\ndone('matrix-state-embedded-gain-orientation',ncase,'Independent d=2/control-dimension1 finite global blocks. Exact h/h\u00b2 gains, affine weighting, positive O and nonzero auxiliary diagonal. No Riccati stochastic solution or all driver identities certified.')\n# Conditional mixture shows the missing private-independence contribution exactly.\nncase=0\nfor N,rho,mark in product(range(2,7),[F(0),F(1,2),F(1)],[F(-3),F(2)]):\n h=F(1,N);ind=sum((sum(s)*h)**2 for s in product([-1,1],repeat=N))/F(2**N)\n shared=sum((sum([s+mark]*N)*h-mark)**2 for s in [-1,1])/2\n ck(ind==h and shared==1);mixed=(1-rho)*ind+rho*shared;ck(mixed==h+rho*(1-h))\n if rho:ck(mixed>h)\n ncase+=1\ndone('conditional-centered-private-covariance',ncase,'Exact finite centered signs and shared-private mixture; common marks retained. Shows dependence debt, without constructing Brownian copies or certifying conditional law convergence.')\n# Finite martingale energy is an advisory kernel for the omitted scalar estimate.\nncase=0\npaths=list(product([-1,1],repeat=2))\nfor a,b,c in product(range(-2,3),repeat=3):\n Y={(s,t):F(a*s+b*t+c*s*t)for s,t in paths};m0=sum(Y.values())/4;m1={s:sum(Y[s,t]for t in [-1,1])/2 for s in [-1,1]}\n variance=sum((y-m0)**2 for y in Y.values())/4\n first=sum((m1[s]-m0)**2 for s in [-1,1])/2;second=sum((Y[s,t]-m1[s])**2 for s,t in paths)/4\n ck(variance==first+second);ck(variance<=sum(y*y for y in Y.values())/4);ck(first>=0 and second>=0);ncase+=1\ndone('finite-conditional-martingale-energy',ncase,'Exact two-stage conditional-expectation variance identity. Possible stable kernel only: no continuous martingale representation/It\u00f4 estimate or source T4 promotion.')\n# Diagonal and labelwise temporal maxima remain separate from interface compatibility.\nncase=0\nfor k in range(2,11):\n N=k*k;h=F(1,N);hs=h*h*N*k*k;diag=h*N*(h*k)**2;ck(hs==1 and diag==h);ck(diag>h*h)\n grid=[[F(i==j)for j in range(N)]for i in range(N)];outer=max(sum(z*z for z in row)*h for row in grid);inner=sum(max(row[j]**2 for row in grid)*h for j in range(N));ck(outer==h and inner==1);ncase+=1\ndone('diagonal-and-mixed-supremum-rate-guards',ncase,'N-dependent finite spiky/rotating-cell controls. Not fixed limiting-kernel obstructions or universal rate ceilings; each stronger rate requires its own native hypotheses.')\n# Equal state marginals alone cannot transfer every past-dependent rule.\nncase=0\nfor prob in [F(1,4),F(1,2),F(3,4)]:\n law={-1:prob,1:1-prob};costA=sum(w*(s-s)**2 for s,w in law.items());costB=sum(w*(s-(-s))**2 for s,w in law.items());ck(costA==0 and costB==4);ncase+=1\ndone('marked-law-rulewise-guard',ncase,'Equal X marginals with past Z=X versus Z=-X give different cost for the same rule alpha=Z. This does not claim different optimized LQ values; only the rulewise-law transfer needs its marks.')\nPath('/tmp/poly-september-root-24849-local-controls.json').open('x').write(json.dumps(OUT,indent=2)+'\\n');print('24849 root',len(OUT),'families',TOTAL,'assertions',[x['cases']for x in OUT])\n",
+  "code_sha256": "cc899c4da9db144333dee2136dde735e736106a31c0091c8fdac02905dec2ab0",
+  "reader_replay": {
+    "families": 11,
+    "canonical_replay_equal": true,
+    "all_math_and_assertions_preserved": true,
+    "reviewed_code_lines": 204,
+    "code_sha256": "edfb7b0d21ac49ea9a624b6a86fa8866ba4ae962775a6cdddc68cdf6abca7e4b",
+    "results_sha256": "9e74e0b268d4ebd91951bc74e97fa283e82c712b5a354505d606d1c1185eaa19",
+    "source_program_execution": false
+  },
+  "source_program_execution": false,
+  "whole_source_theorems_verified": false,
+  "automatic_promotions": 0,
+  "composable": false
+}

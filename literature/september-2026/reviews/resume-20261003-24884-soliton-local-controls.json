@@ -1,0 +1,943 @@
+{
+  "assertions": 11822,
+  "authority": "independent-finite-control",
+  "automatic_promotions": 0,
+  "code": "import json,hashlib\nfrom pathlib import Path\nfrom fractions import Fraction as F\nfrom itertools import product,combinations_with_replacement\nfrom math import factorial,comb\ncount=0;families=[]\ndef check(x):\n global count\n count+=1\n assert x\n\ndef family(name,scope,data):families.append(dict(name=name,scope=scope,results=data,passed=True))\n\n# Exponential moments on[-1,infinity), with the common e^a factor removed.\nmoments=[]\nfor a in [F(i,4)for i in range(1,21)]:\n mass=1/a;first=1/a**2-1/a;second=2/a**3-2/a**2+1/a\n check(second>0);check((first==0)==(a==1));check((first>0)==(a<1));moments.append(dict(a=a,mass=mass,first=first,second=second))\nfor b in [F(i,4)for i in range(-8,9)if i]:\n derivative=sum(F(2*j, factorial(2*j))*b**(2*j-1)/F(2*j+1)for j in range(1,8))\n check((derivative>0)==(b>0))\nfamily('full Reeb minimization and moment signs','Exact normalized improper moment formulas and finite symmetric-fiber exponential-series signs. A valid cone-positive arbitrary fiber lift need not minimize full volume; no moment-measure existence theorem is certified.',dict(ray_moments=moments,fiber_series_orders=7))\n\n# Native ylogy and facet shift cancel log singularities; literal2744 does not.\nfor coefficient in [F(1),F(1,2),F(2)]:check((1-coefficient==0)==(coefficient==1))\nwrong=[]\nfor C in range(1,21):\n y=F(1,2*C*C);density=1/y;lhs=density/(C*y);rhs=C/y\n check(lhs>rhs and lhs/rhs==2);wrong.append(dict(C=C,y=y,density=density,lhs_over_rhs=lhs/rhs))\nfamily('Guillemin coefficient and determinant notation','For U=ylogy, shifted x=y\u22121 and affineell=1\u2212y yield native MA density1/y. Literal multiplicative2744 forces bounded density and fails these finite points; the two-sided intended bound remains a separate reconstruction. No main theorem is refuted.',dict(native_log_coefficient=1,half_coefficient_residual=F(1,2),literal_countermodels=wrong))\n\n# y=rho/e, z=eta for the full Legendre map; an inverse Va/2 uses2eta.\ncoordinate_cases=[]\nfor eta in [F(i,3)for i in range(-12,13)]:\n t=F(2,7);correct=t+eta*eta/2;literal=t+2*eta*eta\n check(literal-correct==F(3,2)*eta*eta)\n check((literal==correct)==(eta==0));coordinate_cases.append(dict(eta=eta,actual_F=correct,literal_F=literal))\nfamily('tangential dual coordinate factor','Exact quadratic shadow U=ylogy+z\u00b2/2, using t=rho/e. The half-map inverse changes z and F; no smooth extension theorem is independently certified.',dict(cases=coordinate_cases))\n\n# A native affine V can make the sqrt-map T(r,z)=(2r,z).\nfor R,eta in product([F(1,2),F(1),F(2)],[F(-1),F(0),F(1)]):\n lifted=[R/2,eta];check([2*lifted[0],lifted[1]]==[R,eta]);check(lifted!=[R,eta])\nfor eta0 in [F(-2),F(-1),F(1),F(2)]:\n eps=abs(eta0)/4;check(abs(2*eta0-eta0)>eps)\nfamily('corner ODE endpoint and product centering','Exact map with Vnormal=2log2\u22121 and V=z\u00b2/2 has T=(2r,z): T(gamma1)=b, gamma1 differs from b. Re zeta must center ateta0/2 wheneta=2Re zeta; the literal centereta0 misses a small native dual neighborhood.',dict(sqrt_map_cases=9,nonzero_center_cases=4))\n\n# Scaled positive matrices need both trace and determinant for lower ellipticity.\nmatrices=0;congruences=0\nfor a,d,b in product(range(1,7),range(1,7),range(-5,6)):\n det=a*d-b*b\n if det<=0:continue\n T=a+d;lower=F(det,T)\n check(a>=lower and d>=lower);check((F(a)-lower)*(F(d)-lower)-b*b>=0)\n inv=[[F(d,det),F(-b,det)],[F(-b,det),F(a,det)]]\n for q1,q2 in product([F(1,2),F(1),F(2)],repeat=2):\n  H=[[q1*q1*inv[0][0],q1*q2*inv[0][1]],[q1*q2*inv[1][0],q2*q2*inv[1][1]]]\n  check(H[0][0]>0 and H[1][1]>0 and H[0][0]*H[1][1]-H[0][1]**2>0);congruences+=1\n matrices+=1\ncheck(F(1,1000000)>0)\nfamily('scaled Hessian determinant/trace and dual congruence','Exact2x2 SPD algebra verifies det/trace lower bound and positive Q M^-1 Q. Bounded diagonals alone allow diag(1,epsilon); real/complex domain and pure derivative identities remain required.',dict(matrices=matrices,diagonal_congruences=congruences,diagonal_only_degenerate_example=[1,F(1,1000000)]))\n\n# Fully symmetric third tensors obey the native insertion Cauchy inequality.\ntensor_cases=0\nfor h1,h2 in product(range(1,4),repeat=2):\n inv=[F(1,h1),F(1,h2)]\n for a,b,c,d in product(range(-1,2),repeat=4):\n  tensors=[[[a,b],[b,c]],[[b,c],[c,d]]]\n  for v in product(range(-1,2),repeat=2):\n   if v==(0,0):continue\n   B=[[sum(v[k]*tensors[k][i][j]for k in range(2))for j in range(2)]for i in range(2)]\n   g=[sum(v[j]*B[i][j]for j in range(2))for i in range(2)]\n   hvv=h1*v[0]**2+h2*v[1]**2\n   Q=sum(inv[i]*inv[j]*B[i][j]**2 for i,j in product(range(2),repeat=2))\n   check(sum(inv[i]*g[i]**2 for i in range(2))<=hvv*Q);tensor_cases+=1\nfamily('tensor insertion and log-Hessian sign','Exact symmetric tensor inequality supports the cancellation with denominatorphi_vv. Printed repeated-index/H notation cannot replace it. Primal log-Hessian sign+1 and dual\u22121 remain distinct native equations; no MA solution is verified.',dict(tensor_cases=tensor_cases))\n\n# Reversed Bregman divergences shrink on nested one-dimensional segments.\ndef f(x):return x*x+x**4\ndef df(x):return 2*x+4*x**3\ndef D(x,y):return f(x)-f(y)-df(y)*(x-y)\nbregman_cases=0\nfor a,x,y,b in combinations_with_replacement([F(i,2)for i in range(-4,5)],4):\n check(0<=D(x,y)<=D(a,b))\n for lam in [F(1,4),F(1,2),F(3,4)]:\n  z=lam*x+(1-lam)*y;defect=f(z)-lam*f(x)-(1-lam)*f(y)\n  check(-lam*D(x,y)<=defect<=0);bregman_cases+=1\nfamily('nested Bregman and Jensen defects','Independent convex polynomial finite reconstruction of the ray argument. Limit convergence, full gradient image, and interior/face domains remain analytic hypotheses; no OT compactness theorem is certified.',dict(cases=bregman_cases))\n\n# The bound at an auxiliary maximum reaches the center through G only.\ntransfer_cases=0\nfor eps,delta,etamax,C in product([F(1,2),F(1),F(2)],[F(1,4),F(1,2)],range(1,5),range(1,5)):\n if delta>eps:continue\n lambda_bar=F(C,1)/delta;Gbar=delta*etamax*lambda_bar;lambda_center=Gbar/eps\n check(lambda_center<=F(C*etamax,1)/eps);transfer_cases+=1\ncheck(100>4)\nfamily('Pogorelov maximum transfer','Finite algebra Gcenter<=Gmaximum with boundedeta and positiveeps supplies the center Hessian bound. Evaluating a maximizer-only differential inequality directly at the center is unjustified; no global estimate follows without transfer.',dict(cases=transfer_cases,unguarded_center_value=100,guarded_example_bound=4))\n\n# Products of cutoff squares control the reciprocal sum.\ncutoff_cases=0\nfor m in range(5):\n for eta in product([F(1,4),F(1,2),F(3,4),F(1)],repeat=m):\n  P=F(1)\n  for x in eta:P*=x*x\n  check(P*sum(1/(x*x)for x in eta)<=m);cutoff_cases+=1\nfor ui in range(-10,1):check(F(1,2)-ui>=F(1,2))\ncheck(F(1,2)-10<0)\nfamily('cutoff products and normal derivative sign','Exact product-cutoff inequality and ui<=0 guard for derivativeexp(\u2212xui). Uniformly shrinkingr using the normal log bound supplies the guard; literal x<0 alone does not.',dict(cutoff_cases=cutoff_cases,missing_ui_sign_countervalue=F(-19,2)))\n\n# Even polynomial derivatives and corner inverse Jacobians are exact.\nwhitney_cases=0\nfor j in range(9):\n for c in range(-3,4):\n  derivative_even=factorial(2*j)*c;derivative_square=factorial(j)*c\n  check(F(factorial(j),factorial(2*j))*derivative_even==derivative_square);whitney_cases+=1\nfor A,B,C in product(range(1,4),range(1,4),range(-2,3)):\n J=[[A,0],[C,B]];check(J[0][0]*J[1][1]-J[0][1]*J[1][0]==A*B>0)\nfamily('quantitative even-factorization and corner Jacobian','Finite polynomial derivative factorj!/(2j)! and positive triangular inverse Jacobian. Smooth Whitney factorization/complex Evans\u2013Krylov remain imports, with uniform neighborhoods and derivatives required.',dict(polynomial_cases=whitney_cases,jacobian_cases=45))\n\n# Exact box-times-positive-orthant slab volumes and scaling coefficients.\nvolume_cases=[]\nfor gamma,m in product(range(1,5),range(4)):\n weights=list(range(1,gamma+1));den=factorial(gamma)\n for w in weights:den*=w\n A=F(2**m,den);shift=sum(weights)\n for t in [F(10),F(20),F(50),F(100)]:\n  volume=A*(t+shift)**gamma;check(volume/t**gamma>=A)\n  volume_cases.append(dict(gamma=gamma,bounded_dimensions=m,t=t,normalized=volume/t**gamma,coefficient=A))\n for lam,a in product([F(1,2),F(1),F(2)],repeat=2):check(A*(lam/(2*a))**gamma>0)\nfamily('recession slab and soliton scaling','Exact model[-1,infinity)^gamma\u00d7[-1,1]^m with positive cone weights. Polynomial leadingA and lambda/(2a)^gamma agree with the source; torus angular factor(2pi)^n and Cao\u2013Zhou are separate normalization/import guards. No geometric soliton is constructed.',dict(cases=volume_cases,compact_gamma0_volume_convention=1))\n\n# Continuum weighted-Futaki identities, native bounded1D xi0 instance.\ndef integrate(lines,gradient=False):\n cuts={F(-1),F(1)}\n for a,b in lines:\n  for c,d in lines:\n   if a!=c:\n    x=F(d-b,a-c)\n    if -1<x<1:cuts.add(x)\n cuts=sorted(cuts);value=F(0)\n for l,r in zip(cuts,cuts[1:]):\n  x=(l+r)/2;a,b=max(lines,key=lambda v:v[0]*x+v[1]);value+=a*(r*r-l*l)/2+(0 if gradient else b*(r-l))\n return value\nfutaki_cases=0;strict_cases=0\nall_lines=list(product(range(-2,3),range(-1,2)))\nfor line1,line2 in product(all_lines,repeat=2):\n lines=[line1,line2];f0=max(b for a,b in lines);p0=next(a for a,b in lines if b==f0)\n endpoints=sum(max(a*x+b for a,b in lines)for x in [F(-1),F(1)])\n functional=2*endpoints-2*integrate(lines);derivative_integral=2*integrate(lines,True)\n gap=integrate(lines)-2*f0\n check(functional==derivative_integral);check(functional>=2*gap>=0)\n if gap>0:check(functional>0);strict_cases+=1\n futaki_cases+=1\nfor p,b in all_lines:check(2*integrate([(p,b)],True)==0)\nfamily('supporting affine and weighted Futaki','Exact continuum integration on P[-1,1],xi0,v1,w2 verifies divergence, affine vanishing and supporting-affine lower bound. General exponential tails, Delzant interpretation and Sun\u2013Zhang product invariant formula remain source/import guards.',dict(piecewise_affine_pairs=futaki_cases,strictly_positive_gap_cases=strict_cases))\n\ncheck(len(families)==12)\ncode=Path(__file__).read_bytes();out=dict(schema='SeptemberRootLocalControls-v1',paper_id='2609.24884v1',authority='independent-finite-control',automatic_promotions=0,composable=False,source_theorems_verified=False,families=len(families),assertions=count,controls=families,code=code.decode(),code_sha256=hashlib.sha256(code).hexdigest(),source_program_execution=False)\nwith Path('/tmp/poly-september-root-24884-local-controls.json').open('x')as file:json.dump(out,file,sort_keys=True,indent=2,default=lambda x:str(x)if isinstance(x,F)else None);file.write('\\n')\nprint(dict(families=len(families),assertions=count,all_passed=True,code_sha256=out['code_sha256']))\n",
+  "code_sha256": "d02297e07f9f041301392e272cab545379bdc32b20258bd2ea1c3cba11433412",
+  "composable": false,
+  "controls": [
+    {
+      "name": "full Reeb minimization and moment signs",
+      "passed": true,
+      "results": {
+        "fiber_series_orders": 7,
+        "ray_moments": [
+          {
+            "a": "1/4",
+            "first": "12",
+            "mass": "4",
+            "second": "100"
+          },
+          {
+            "a": "1/2",
+            "first": "2",
+            "mass": "2",
+            "second": "10"
+          },
+          {
+            "a": "3/4",
+            "first": "4/9",
+            "mass": "4/3",
+            "second": "68/27"
+          },
+          {
+            "a": "1",
+            "first": "0",
+            "mass": "1",
+            "second": "1"
+          },
+          {
+            "a": "5/4",
+            "first": "-4/25",
+            "mass": "4/5",
+            "second": "68/125"
+          },
+          {
+            "a": "3/2",
+            "first": "-2/9",
+            "mass": "2/3",
+            "second": "10/27"
+          },
+          {
+            "a": "7/4",
+            "first": "-12/49",
+            "mass": "4/7",
+            "second": "100/343"
+          },
+          {
+            "a": "2",
+            "first": "-1/4",
+            "mass": "1/2",
+            "second": "1/4"
+          },
+          {
+            "a": "9/4",
+            "first": "-20/81",
+            "mass": "4/9",
+            "second": "164/729"
+          },
+          {
+            "a": "5/2",
+            "first": "-6/25",
+            "mass": "2/5",
+            "second": "26/125"
+          },
+          {
+            "a": "11/4",
+            "first": "-28/121",
+            "mass": "4/11",
+            "second": "260/1331"
+          },
+          {
+            "a": "3",
+            "first": "-2/9",
+            "mass": "1/3",
+            "second": "5/27"
+          },
+          {
+            "a": "13/4",
+            "first": "-36/169",
+            "mass": "4/13",
+            "second": "388/2197"
+          },
+          {
+            "a": "7/2",
+            "first": "-10/49",
+            "mass": "2/7",
+            "second": "58/343"
+          },
+          {
+            "a": "15/4",
+            "first": "-44/225",
+            "mass": "4/15",
+            "second": "548/3375"
+          },
+          {
+            "a": "4",
+            "first": "-3/16",
+            "mass": "1/4",
+            "second": "5/32"
+          },
+          {
+            "a": "17/4",
+            "first": "-52/289",
+            "mass": "4/17",
+            "second": "740/4913"
+          },
+          {
+            "a": "9/2",
+            "first": "-14/81",
+            "mass": "2/9",
+            "second": "106/729"
+          },
+          {
+            "a": "19/4",
+            "first": "-60/361",
+            "mass": "4/19",
+            "second": "964/6859"
+          },
+          {
+            "a": "5",
+            "first": "-4/25",
+            "mass": "1/5",
+            "second": "17/125"
+          }
+        ]
+      },
+      "scope": "Exact normalized improper moment formulas and finite symmetric-fiber exponential-series signs. A valid cone-positive arbitrary fiber lift need not minimize full volume; no moment-measure existence theorem is certified."
+    },
+    {
+      "name": "Guillemin coefficient and determinant notation",
+      "passed": true,
+      "results": {
+        "half_coefficient_residual": "1/2",
+        "literal_countermodels": [
+          {
+            "C": 1,
+            "density": "2",
+            "lhs_over_rhs": "2",
+            "y": "1/2"
+          },
+          {
+            "C": 2,
+            "density": "8",
+            "lhs_over_rhs": "2",
+            "y": "1/8"
+          },
+          {
+            "C": 3,
+            "density": "18",
+            "lhs_over_rhs": "2",
+            "y": "1/18"
+          },
+          {
+            "C": 4,
+            "density": "32",
+            "lhs_over_rhs": "2",
+            "y": "1/32"
+          },
+          {
+            "C": 5,
+            "density": "50",
+            "lhs_over_rhs": "2",
+            "y": "1/50"
+          },
+          {
+            "C": 6,
+            "density": "72",
+            "lhs_over_rhs": "2",
+            "y": "1/72"
+          },
+          {
+            "C": 7,
+            "density": "98",
+            "lhs_over_rhs": "2",
+            "y": "1/98"
+          },
+          {
+            "C": 8,
+            "density": "128",
+            "lhs_over_rhs": "2",
+            "y": "1/128"
+          },
+          {
+            "C": 9,
+            "density": "162",
+            "lhs_over_rhs": "2",
+            "y": "1/162"
+          },
+          {
+            "C": 10,
+            "density": "200",
+            "lhs_over_rhs": "2",
+            "y": "1/200"
+          },
+          {
+            "C": 11,
+            "density": "242",
+            "lhs_over_rhs": "2",
+            "y": "1/242"
+          },
+          {
+            "C": 12,
+            "density": "288",
+            "lhs_over_rhs": "2",
+            "y": "1/288"
+          },
+          {
+            "C": 13,
+            "density": "338",
+            "lhs_over_rhs": "2",
+            "y": "1/338"
+          },
+          {
+            "C": 14,
+            "density": "392",
+            "lhs_over_rhs": "2",
+            "y": "1/392"
+          },
+          {
+            "C": 15,
+            "density": "450",
+            "lhs_over_rhs": "2",
+            "y": "1/450"
+          },
+          {
+            "C": 16,
+            "density": "512",
+            "lhs_over_rhs": "2",
+            "y": "1/512"
+          },
+          {
+            "C": 17,
+            "density": "578",
+            "lhs_over_rhs": "2",
+            "y": "1/578"
+          },
+          {
+            "C": 18,
+            "density": "648",
+            "lhs_over_rhs": "2",
+            "y": "1/648"
+          },
+          {
+            "C": 19,
+            "density": "722",
+            "lhs_over_rhs": "2",
+            "y": "1/722"
+          },
+          {
+            "C": 20,
+            "density": "800",
+            "lhs_over_rhs": "2",
+            "y": "1/800"
+          }
+        ],
+        "native_log_coefficient": 1
+      },
+      "scope": "For U=ylogy, shifted x=y\u22121 and affineell=1\u2212y yield native MA density1/y. Literal multiplicative2744 forces bounded density and fails these finite points; the two-sided intended bound remains a separate reconstruction. No main theorem is refuted."
+    },
+    {
+      "name": "tangential dual coordinate factor",
+      "passed": true,
+      "results": {
+        "cases": [
+          {
+            "actual_F": "58/7",
+            "eta": "-4",
+            "literal_F": "226/7"
+          },
+          {
+            "actual_F": "883/126",
+            "eta": "-11/3",
+            "literal_F": "1712/63"
+          },
+          {
+            "actual_F": "368/63",
+            "eta": "-10/3",
+            "literal_F": "1418/63"
+          },
+          {
+            "actual_F": "67/14",
+            "eta": "-3",
+            "literal_F": "128/7"
+          },
+          {
+            "actual_F": "242/63",
+            "eta": "-8/3",
+            "literal_F": "914/63"
+          },
+          {
+            "actual_F": "379/126",
+            "eta": "-7/3",
+            "literal_F": "704/63"
+          },
+          {
+            "actual_F": "16/7",
+            "eta": "-2",
+            "literal_F": "58/7"
+          },
+          {
+            "actual_F": "211/126",
+            "eta": "-5/3",
+            "literal_F": "368/63"
+          },
+          {
+            "actual_F": "74/63",
+            "eta": "-4/3",
+            "literal_F": "242/63"
+          },
+          {
+            "actual_F": "11/14",
+            "eta": "-1",
+            "literal_F": "16/7"
+          },
+          {
+            "actual_F": "32/63",
+            "eta": "-2/3",
+            "literal_F": "74/63"
+          },
+          {
+            "actual_F": "43/126",
+            "eta": "-1/3",
+            "literal_F": "32/63"
+          },
+          {
+            "actual_F": "2/7",
+            "eta": "0",
+            "literal_F": "2/7"
+          },
+          {
+            "actual_F": "43/126",
+            "eta": "1/3",
+            "literal_F": "32/63"
+          },
+          {
+            "actual_F": "32/63",
+            "eta": "2/3",
+            "literal_F": "74/63"
+          },
+          {
+            "actual_F": "11/14",
+            "eta": "1",
+            "literal_F": "16/7"
+          },
+          {
+            "actual_F": "74/63",
+            "eta": "4/3",
+            "literal_F": "242/63"
+          },
+          {
+            "actual_F": "211/126",
+            "eta": "5/3",
+            "literal_F": "368/63"
+          },
+          {
+            "actual_F": "16/7",
+            "eta": "2",
+            "literal_F": "58/7"
+          },
+          {
+            "actual_F": "379/126",
+            "eta": "7/3",
+            "literal_F": "704/63"
+          },
+          {
+            "actual_F": "242/63",
+            "eta": "8/3",
+            "literal_F": "914/63"
+          },
+          {
+            "actual_F": "67/14",
+            "eta": "3",
+            "literal_F": "128/7"
+          },
+          {
+            "actual_F": "368/63",
+            "eta": "10/3",
+            "literal_F": "1418/63"
+          },
+          {
+            "actual_F": "883/126",
+            "eta": "11/3",
+            "literal_F": "1712/63"
+          },
+          {
+            "actual_F": "58/7",
+            "eta": "4",
+            "literal_F": "226/7"
+          }
+        ]
+      },
+      "scope": "Exact quadratic shadow U=ylogy+z\u00b2/2, using t=rho/e. The half-map inverse changes z and F; no smooth extension theorem is independently certified."
+    },
+    {
+      "name": "corner ODE endpoint and product centering",
+      "passed": true,
+      "results": {
+        "nonzero_center_cases": 4,
+        "sqrt_map_cases": 9
+      },
+      "scope": "Exact map with Vnormal=2log2\u22121 and V=z\u00b2/2 has T=(2r,z): T(gamma1)=b, gamma1 differs from b. Re zeta must center ateta0/2 wheneta=2Re zeta; the literal centereta0 misses a small native dual neighborhood."
+    },
+    {
+      "name": "scaled Hessian determinant/trace and dual congruence",
+      "passed": true,
+      "results": {
+        "diagonal_congruences": 2034,
+        "diagonal_only_degenerate_example": [
+          1,
+          "1/1000000"
+        ],
+        "matrices": 226
+      },
+      "scope": "Exact2x2 SPD algebra verifies det/trace lower bound and positive Q M^-1 Q. Bounded diagonals alone allow diag(1,epsilon); real/complex domain and pure derivative identities remain required."
+    },
+    {
+      "name": "tensor insertion and log-Hessian sign",
+      "passed": true,
+      "results": {
+        "tensor_cases": 5832
+      },
+      "scope": "Exact symmetric tensor inequality supports the cancellation with denominatorphi_vv. Printed repeated-index/H notation cannot replace it. Primal log-Hessian sign+1 and dual\u22121 remain distinct native equations; no MA solution is verified."
+    },
+    {
+      "name": "nested Bregman and Jensen defects",
+      "passed": true,
+      "results": {
+        "cases": 1485
+      },
+      "scope": "Independent convex polynomial finite reconstruction of the ray argument. Limit convergence, full gradient image, and interior/face domains remain analytic hypotheses; no OT compactness theorem is certified."
+    },
+    {
+      "name": "Pogorelov maximum transfer",
+      "passed": true,
+      "results": {
+        "cases": 96,
+        "guarded_example_bound": 4,
+        "unguarded_center_value": 100
+      },
+      "scope": "Finite algebra Gcenter<=Gmaximum with boundedeta and positiveeps supplies the center Hessian bound. Evaluating a maximizer-only differential inequality directly at the center is unjustified; no global estimate follows without transfer."
+    },
+    {
+      "name": "cutoff products and normal derivative sign",
+      "passed": true,
+      "results": {
+        "cutoff_cases": 341,
+        "missing_ui_sign_countervalue": "-19/2"
+      },
+      "scope": "Exact product-cutoff inequality and ui<=0 guard for derivativeexp(\u2212xui). Uniformly shrinkingr using the normal log bound supplies the guard; literal x<0 alone does not."
+    },
+    {
+      "name": "quantitative even-factorization and corner Jacobian",
+      "passed": true,
+      "results": {
+        "jacobian_cases": 45,
+        "polynomial_cases": 63
+      },
+      "scope": "Finite polynomial derivative factorj!/(2j)! and positive triangular inverse Jacobian. Smooth Whitney factorization/complex Evans\u2013Krylov remain imports, with uniform neighborhoods and derivatives required."
+    },
+    {
+      "name": "recession slab and soliton scaling",
+      "passed": true,
+      "results": {
+        "cases": [
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1",
+            "gamma": 1,
+            "normalized": "11/10",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1",
+            "gamma": 1,
+            "normalized": "21/20",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1",
+            "gamma": 1,
+            "normalized": "51/50",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1",
+            "gamma": 1,
+            "normalized": "101/100",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "2",
+            "gamma": 1,
+            "normalized": "11/5",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "2",
+            "gamma": 1,
+            "normalized": "21/10",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "2",
+            "gamma": 1,
+            "normalized": "51/25",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "2",
+            "gamma": 1,
+            "normalized": "101/50",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "4",
+            "gamma": 1,
+            "normalized": "22/5",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "4",
+            "gamma": 1,
+            "normalized": "21/5",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "4",
+            "gamma": 1,
+            "normalized": "102/25",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "4",
+            "gamma": 1,
+            "normalized": "101/25",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "8",
+            "gamma": 1,
+            "normalized": "44/5",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "8",
+            "gamma": 1,
+            "normalized": "42/5",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "8",
+            "gamma": 1,
+            "normalized": "204/25",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "8",
+            "gamma": 1,
+            "normalized": "202/25",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/4",
+            "gamma": 2,
+            "normalized": "169/400",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/4",
+            "gamma": 2,
+            "normalized": "529/1600",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/4",
+            "gamma": 2,
+            "normalized": "2809/10000",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/4",
+            "gamma": 2,
+            "normalized": "10609/40000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/2",
+            "gamma": 2,
+            "normalized": "169/200",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/2",
+            "gamma": 2,
+            "normalized": "529/800",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/2",
+            "gamma": 2,
+            "normalized": "2809/5000",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/2",
+            "gamma": 2,
+            "normalized": "10609/20000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1",
+            "gamma": 2,
+            "normalized": "169/100",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1",
+            "gamma": 2,
+            "normalized": "529/400",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1",
+            "gamma": 2,
+            "normalized": "2809/2500",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1",
+            "gamma": 2,
+            "normalized": "10609/10000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "2",
+            "gamma": 2,
+            "normalized": "169/50",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "2",
+            "gamma": 2,
+            "normalized": "529/200",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "2",
+            "gamma": 2,
+            "normalized": "2809/1250",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "2",
+            "gamma": 2,
+            "normalized": "10609/5000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/36",
+            "gamma": 3,
+            "normalized": "128/1125",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/36",
+            "gamma": 3,
+            "normalized": "2197/36000",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/36",
+            "gamma": 3,
+            "normalized": "5488/140625",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/36",
+            "gamma": 3,
+            "normalized": "148877/4500000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/18",
+            "gamma": 3,
+            "normalized": "256/1125",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/18",
+            "gamma": 3,
+            "normalized": "2197/18000",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/18",
+            "gamma": 3,
+            "normalized": "10976/140625",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/18",
+            "gamma": 3,
+            "normalized": "148877/2250000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1/9",
+            "gamma": 3,
+            "normalized": "512/1125",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1/9",
+            "gamma": 3,
+            "normalized": "2197/9000",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1/9",
+            "gamma": 3,
+            "normalized": "21952/140625",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1/9",
+            "gamma": 3,
+            "normalized": "148877/1125000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "2/9",
+            "gamma": 3,
+            "normalized": "1024/1125",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "2/9",
+            "gamma": 3,
+            "normalized": "2197/4500",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "2/9",
+            "gamma": 3,
+            "normalized": "43904/140625",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "2/9",
+            "gamma": 3,
+            "normalized": "148877/562500",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/576",
+            "gamma": 4,
+            "normalized": "1/36",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/576",
+            "gamma": 4,
+            "normalized": "9/1024",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/576",
+            "gamma": 4,
+            "normalized": "9/2500",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 0,
+            "coefficient": "1/576",
+            "gamma": 4,
+            "normalized": "14641/5760000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/288",
+            "gamma": 4,
+            "normalized": "1/18",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/288",
+            "gamma": 4,
+            "normalized": "9/512",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/288",
+            "gamma": 4,
+            "normalized": "9/1250",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 1,
+            "coefficient": "1/288",
+            "gamma": 4,
+            "normalized": "14641/2880000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1/144",
+            "gamma": 4,
+            "normalized": "1/9",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1/144",
+            "gamma": 4,
+            "normalized": "9/256",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1/144",
+            "gamma": 4,
+            "normalized": "9/625",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 2,
+            "coefficient": "1/144",
+            "gamma": 4,
+            "normalized": "14641/1440000",
+            "t": "100"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "1/72",
+            "gamma": 4,
+            "normalized": "2/9",
+            "t": "10"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "1/72",
+            "gamma": 4,
+            "normalized": "9/128",
+            "t": "20"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "1/72",
+            "gamma": 4,
+            "normalized": "18/625",
+            "t": "50"
+          },
+          {
+            "bounded_dimensions": 3,
+            "coefficient": "1/72",
+            "gamma": 4,
+            "normalized": "14641/720000",
+            "t": "100"
+          }
+        ],
+        "compact_gamma0_volume_convention": 1
+      },
+      "scope": "Exact model[-1,infinity)^gamma\u00d7[-1,1]^m with positive cone weights. Polynomial leadingA and lambda/(2a)^gamma agree with the source; torus angular factor(2pi)^n and Cao\u2013Zhou are separate normalization/import guards. No geometric soliton is constructed."
+    },
+    {
+      "name": "supporting affine and weighted Futaki",
+      "passed": true,
+      "results": {
+        "piecewise_affine_pairs": 225,
+        "strictly_positive_gap_cases": 120
+      },
+      "scope": "Exact continuum integration on P[-1,1],xi0,v1,w2 verifies divergence, affine vanishing and supporting-affine lower bound. General exponential tails, Delzant interpretation and Sun\u2013Zhang product invariant formula remain source/import guards."
+    }
+  ],
+  "families": 12,
+  "paper_id": "2609.24884v1",
+  "schema": "SeptemberRootLocalControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

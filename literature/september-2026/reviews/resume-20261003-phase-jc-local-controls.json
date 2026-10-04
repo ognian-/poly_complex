@@ -1,0 +1,319 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json,hashlib,itertools,sys\nfrom fractions import Fraction as F\nfrom pathlib import Path\nr=Path('literature/september-2026');h=lambda b:hashlib.sha256(b).hexdigest();checks=[]\ndef rec(name,observations,passed):\n assert all(passed);checks.append(dict(name=name,observations=observations,assertions=len(passed),passed=True))\ndef product(a,b):\n c=[0]*(len(a)+len(b)-1)\n for i,x in enumerate(a):\n  for j,y in enumerate(b):c[i+j]+=x*y\n return tuple(c)\nfactors=[(1,1),(1,1,1),(1,-1,1)];states={(1,)}\nfor phi in factors:\n states={z for g in states for z in [g,product(g,phi)]if all(x in (0,1)for x in z)}\nfinal=product(product(*factors[:2]),factors[2]);rec('Binary-only intermediate DP rejects an existing full binary factor',{'ordered_irreducible_factors':factors,'final_binary_factor':final,'retained_states':sorted(states),'rejected_intermediate':product(*factors[:2]),'scope':'Exact displayed factor order; no balanced-prime or general complexity theorem.'},[final==(1,1,1,1,1,1),final not in states,not all(x in (0,1)for x in product(*factors[:2]))])\ndef convolve(a,b,p):return [sum(a[i]*b[(k-i)%len(a)]for i in range(len(a)))%p for k in range(len(a))]\nY=[1,2,0];square=convolve(Y,Y,3);cube=convolve(square,Y,3);n=5;alt=[]\nfor k in range(n):\n for H in itertools.combinations(range(n),k):\n  val=sum((-1)**sum(B)*__import__('math').prod(B[i]for i in H)for B in itertools.product((0,1),repeat=n));alt.append(val==0)\ntop=sum((-1)**sum(B)*__import__('math').prod(B)for B in itertools.product((0,1),repeat=n))\nrec('F3 augmentation and strict Boolean degree boundary',{'square':square,'cube':cube,'lower_degree_monomials':len(alt),'top_degree_sum':top,'scope':'Finite central coefficient algebra; one occupancy-layer theorem and imported H27 proof remain unverified.'},[square==[1,1,1],cube==[0,0,0],top==-1,*alt])\nlam=F(2,5);beta=F(3,5);score=2*beta*(1-lam)-(1-beta);correct=[1-2*lam,0];correct[1]=(1-lam)*correct[0]-lam;wrong_res=-1-(1-lam)*correct[0]+lam\nnative=2*F(2,5)*F(4,5)*F(1,5)+F(3,5)*(-F(4,5));substituted=2*F(2,5)*F(4,5)*F(1,5)+F(3,5)*F(4,5)\nrec('Broadcast equilibrium and separate action-layer counterexamples',{'feasible_one_node_score':str(score),'empty_initial_while_iterations':0,'correct_two_node_equilibrium':list(map(str,correct)),'printed_second_residual':str(wrong_res),'native_action_matrix_score':str(native),'substituted_opinion_matrix_score':str(substituted),'scope':'Finite native update checks; no controller invariant, convergence or cost optimality theorem.'},[score==F(8,25),correct==[F(1,5),F(-7,25)],wrong_res==F(-18,25),native==F(-44,125),substituted==F(76,125)])\nratios=[F(3,32)*R*R for R in range(2,11,2)];rec('Kinetic Gaussian redistribution has unbounded printed ratio',{'R_values':list(range(2,11,2)),'log_ratios':list(map(str,ratios)),'zero_angular_ternary_kernel':'Allowed b3=0 makes LT=0; binary coercivity may survive.','scope':'Exact exponent and degeneracy sentinels; no PDE proof or kinetic-limit witness.'},[ratios[1]==F(3,2),all(x>0 for x in ratios),all(x<y for x,y in zip(ratios,ratios[1:])),2*F(-3,2)+3==0,2*F(-3)+6==0])\ndef mul(a,b):return [[sum(a[i][k]*b[k][j]for k in range(len(b)))for j in range(len(b[0]))]for i in range(len(a))]\nd=[[0,0],[1,0]];s=[[0,1],[0,0]];ds=mul(d,s);sd=mul(s,d);rec('Contractible outside-support representative',{'d':d,'h':s,'dh_plus_hd':[[ds[i][j]+sd[i][j]for j in range(2)]for i in range(2)],'degrees':[1,2],'homotopy_object':'zero','scope':'Literal universal representative-support lemma fails; supported-representative mutation theorem remains distinct.'},[mul(d,d)==[[0,0],[0,0]],mul(s,s)==[[0,0],[0,0]],[[ds[i][j]+sd[i][j]for j in range(2)]for i in range(2)]==[[1,0],[0,1]]])\ner=F(0);en=F(0);ed=F(0)\nfor a,b,c,e in itertools.product((-1,2),repeat=4):\n prob=F(2,3)**([a,b,c,e].count(-1))*F(1,3)**([a,b,c,e].count(2));L=[[a*c,a*e],[b*c,b*e]];S=[[F(L[i][j]+L[j][i],2)for j in range(2)]for i in range(2)];num=sum(x*x for row in S for x in row);den=sum(x*x for row in L for x in row);en+=prob*num;ed+=prob*den;er+=prob*num/den\nrec('Attention ratio of moments needs Gaussian normalization symmetry',{'states':16,'ratio_of_expectations':str(en/ed),'expectation_of_ratio':str(er),'figure_counts':[64,11,69],'table_counts':[53,49,42],'scope':'Finite centered independent two-point law and stale classifier counts; no model experiment or random-limit proof.'},[en/ed==F(3,4),er==F(19,25),er!=en/ed,sum([64,11,69])==sum([53,49,42])==144])\nn=4;m=1;Ls=[tuple([int(i!=j)for j in range(n)]+[m])for i in range(n)];hi=tuple([1]*n+[m+1]);lo=tuple([1]*n+[m]);target=tuple([2]+[3]*(n-1)+[3*m+1]);integer=tuple(sum(z[i]for z in [lo,hi,Ls[0]])for i in range(n+1));rational=tuple(sum((F(z[i],m+1)for z in Ls),F(0))+F(hi[i],m+1)+Ls[0][i]for i in range(n+1));dual=F(sum(target[:-1])-target[-1],n-m-1)\nrec('Toric odd endpoint has switched dual and explicit length3 witness',{'m':m,'n':n,'target':target,'integer_length':3,'rational_length':str(F(n+1,m+1)+1),'dual_C_over_mplus1':str(dual),'abstract_simplicial_determinant2':'Extra lattice atom(1,1) between rays(1,0),(1,2); no toric Fano realization asserted.','scope':'Exact specified nef coordinates only; fan, general Hilbert basis and census supplement remain absent.'},[integer==target,rational==target,dual==F(7,2),F(n+1,m+1)+1==dual,1*2-0*1==2])\nfrom math import gcd\ncoef=lambda n,m:m//gcd(n,m);composite=[coef(4,2)*(coef(2,4)*x%4)%2 for x in range(2)];direct=[coef(2,2)*x%2 for x in range(2)];A={0,2};B={0,1,2};tr=lambda S,b,n:{(x+b)%n for x in S};identity=tuple(range(12));inverse=tuple((x-3)%12 for x in range(12))\nrec('Tonal morphism closure stabilizer and mandatory identity boundaries',{'minimal_coefficient_composite':composite,'prescribed_direct':direct,'periodic_seed_same_chord':sorted(A),'target_chords':[sorted(B),sorted(tr(B,2,4))],'transported_single_family_member':'nonidentity inverse','scope':'Bounded literal source countermodels; no repaired categorical ontology, nerve theorem or musical perception claim.'},[composite==[0,0],direct==[0,1],tr(A,2,4)==A,tr(B,2,4)!=B,identity!=inverse,(4*3)%12==0,(4*5)%7==6])\n# Reconstruct reader controls in memory; omit every output/rendering tail.\nreview=json.loads((r/'reviews/resume-20261003-batch0196-reader.json').read_text());replays=[]\nfor p in review['papers']:\n if p['paper_id']=='2609.22975v1':continue\n z=p['support_inspections'][0];code=z['local_control_code'];short=p['paper_id'].split('.')[1].split('v')[0]\n if short=='22972':cut=code.index(\"if __name__=='__main__':\")\n else:cut=code.index(\"Path('/tmp/reader0196-control\")\n prefix=code[:cut]\n if short=='22989':prefix=prefix.replace('from PIL import Image,ImageDraw\\n','')\n env={'__name__':'independent_root_replay'};exec(compile(prefix,'reader196-'+short,'exec'),env);observed=env.get('RESULT',env.get('out'));assert json.loads(json.dumps(observed))==z['local_control_results']\n replays.append(dict(paper_id=p['paper_id'],source_code_sha256=h(code.encode()),replayed_prefix_sha256=h(prefix.encode()),all_embedded_assertions_passed=True,output_receipt_exact=True,output_and_render_tails_excluded=True))\nhc=json.loads(Path('/tmp/poly-september-0196-helper-22975/local-controls.json').read_text());assert h(hc['code_utf8'].encode())==hc['code_sha256'];env={'__name__':'independent_helper_control_replay','__file__':hc['code_path']};exec(compile(hc['code_utf8'],'helper22975-frozen-controls','exec'),env);observed=env['run']();assert json.loads(json.dumps(observed))==hc and len(hc['families'])==12\ncode=Path(__file__).read_text();out=dict(schema='SeptemberLocalControlReceipt-v1',phase='jc',scope='Eight independent root bounded families, seven reader code prefixes and twelve source-first helper families. No whole-source proof, experiment, C++ exhaustive search or formal kernel certification.',code=code,code_sha256=h(code.encode()),controls=checks,reader_script_replays=replays,helper_control_replay=dict(paper_id=hc['paper_id'],code_sha256=hc['code_sha256'],families=12,output_exact=True,output_tail_not_executed=True),automatic_promotions=0,composable=False)\nwith (r/'reviews/resume-20261003-phase-jc-local-controls.json').open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint('passed',len(checks),'root families',len(replays),'reader prefixes',len(hc['families']),'helper families')\n",
+  "code_sha256": "727b1c41b33587f5084e3d6d44a4797a95ff750b75827e1c7a44664b8be7c923",
+  "composable": false,
+  "controls": [
+    {
+      "assertions": 3,
+      "name": "Binary-only intermediate DP rejects an existing full binary factor",
+      "observations": {
+        "final_binary_factor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ordered_irreducible_factors": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "rejected_intermediate": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "retained_states": [
+          [
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "scope": "Exact displayed factor order; no balanced-prime or general complexity theorem."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 34,
+      "name": "F3 augmentation and strict Boolean degree boundary",
+      "observations": {
+        "cube": [
+          0,
+          0,
+          0
+        ],
+        "lower_degree_monomials": 31,
+        "scope": "Finite central coefficient algebra; one occupancy-layer theorem and imported H27 proof remain unverified.",
+        "square": [
+          1,
+          1,
+          1
+        ],
+        "top_degree_sum": -1
+      },
+      "passed": true
+    },
+    {
+      "assertions": 5,
+      "name": "Broadcast equilibrium and separate action-layer counterexamples",
+      "observations": {
+        "correct_two_node_equilibrium": [
+          "1/5",
+          "-7/25"
+        ],
+        "empty_initial_while_iterations": 0,
+        "feasible_one_node_score": "8/25",
+        "native_action_matrix_score": "-44/125",
+        "printed_second_residual": "-18/25",
+        "scope": "Finite native update checks; no controller invariant, convergence or cost optimality theorem.",
+        "substituted_opinion_matrix_score": "76/125"
+      },
+      "passed": true
+    },
+    {
+      "assertions": 5,
+      "name": "Kinetic Gaussian redistribution has unbounded printed ratio",
+      "observations": {
+        "R_values": [
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "log_ratios": [
+          "3/8",
+          "3/2",
+          "27/8",
+          "6",
+          "75/8"
+        ],
+        "scope": "Exact exponent and degeneracy sentinels; no PDE proof or kinetic-limit witness.",
+        "zero_angular_ternary_kernel": "Allowed b3=0 makes LT=0; binary coercivity may survive."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 3,
+      "name": "Contractible outside-support representative",
+      "observations": {
+        "d": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "degrees": [
+          1,
+          2
+        ],
+        "dh_plus_hd": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "h": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "homotopy_object": "zero",
+        "scope": "Literal universal representative-support lemma fails; supported-representative mutation theorem remains distinct."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 4,
+      "name": "Attention ratio of moments needs Gaussian normalization symmetry",
+      "observations": {
+        "expectation_of_ratio": "19/25",
+        "figure_counts": [
+          64,
+          11,
+          69
+        ],
+        "ratio_of_expectations": "3/4",
+        "scope": "Finite centered independent two-point law and stale classifier counts; no model experiment or random-limit proof.",
+        "states": 16,
+        "table_counts": [
+          53,
+          49,
+          42
+        ]
+      },
+      "passed": true
+    },
+    {
+      "assertions": 5,
+      "name": "Toric odd endpoint has switched dual and explicit length3 witness",
+      "observations": {
+        "abstract_simplicial_determinant2": "Extra lattice atom(1,1) between rays(1,0),(1,2); no toric Fano realization asserted.",
+        "dual_C_over_mplus1": "7/2",
+        "integer_length": 3,
+        "m": 1,
+        "n": 4,
+        "rational_length": "7/2",
+        "scope": "Exact specified nef coordinates only; fan, general Hilbert basis and census supplement remain absent.",
+        "target": [
+          2,
+          3,
+          3,
+          3,
+          4
+        ]
+      },
+      "passed": true
+    },
+    {
+      "assertions": 7,
+      "name": "Tonal morphism closure stabilizer and mandatory identity boundaries",
+      "observations": {
+        "minimal_coefficient_composite": [
+          0,
+          0
+        ],
+        "periodic_seed_same_chord": [
+          0,
+          2
+        ],
+        "prescribed_direct": [
+          0,
+          1
+        ],
+        "scope": "Bounded literal source countermodels; no repaired categorical ontology, nerve theorem or musical perception claim.",
+        "target_chords": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        "transported_single_family_member": "nonidentity inverse"
+      },
+      "passed": true
+    }
+  ],
+  "helper_control_replay": {
+    "code_sha256": "b4e3f2cf9c43624c18b4c257a14630a76fef7bd61820b4226428c38233251a61",
+    "families": 12,
+    "output_exact": true,
+    "output_tail_not_executed": true,
+    "paper_id": "2609.22975v1"
+  },
+  "phase": "jc",
+  "reader_script_replays": [
+    {
+      "all_embedded_assertions_passed": true,
+      "output_and_render_tails_excluded": true,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22972v1",
+      "replayed_prefix_sha256": "00c6508740de6f605c33402a478acddaca2c92d297f81bcb868ac3204ec369bc",
+      "source_code_sha256": "49c2ad442937f78f1f91f0aef209ed368e9c1f7ad87529c169b999b77a7bd7a1"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "output_and_render_tails_excluded": true,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22986v1",
+      "replayed_prefix_sha256": "af34bf285627cc9471bd30714b48a45c106ded7413ed987ddd4f1aa242b8b08f",
+      "source_code_sha256": "364a8201ea94b0bf823feb94a897012dab279a2f8990a9a3e90546c63615aadb"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "output_and_render_tails_excluded": true,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22968v1",
+      "replayed_prefix_sha256": "b34b038c6ec959ab6bc21e859b3ecc443c0a8c6fe709f46af6040a31268b64f2",
+      "source_code_sha256": "d4d2309d50eeda87f0e22600fcde4673801a74d7121f14e0e36cdddc9d83a978"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "output_and_render_tails_excluded": true,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22980v1",
+      "replayed_prefix_sha256": "784b31a755938ea3dbfd19ebf6c833f3d00a1214aca17b9a6dbe23562e697fc9",
+      "source_code_sha256": "c775c2bcc332497fd553039fd11ac134f698b5fbfdff6a67f3f2a1cb16792292"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "output_and_render_tails_excluded": true,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22989v1",
+      "replayed_prefix_sha256": "885a3e6761e2a113f9de16b28cc64d8fec49d1f46216d5f9f6b0f1fcc81b3695",
+      "source_code_sha256": "dcf03e9a986a08c15ec4d3bf16debed35a488b4efd117d902fa890b9f7c5b326"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "output_and_render_tails_excluded": true,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22990v1",
+      "replayed_prefix_sha256": "8dd230b4b63e5a18675a5c4b7042f3d2f44019402db8e35e903bf25af37d96b5",
+      "source_code_sha256": "df47f8920ba714a6d11eb90b2b6b801ec631fa879a25e0fda9d9dae4e20ab927"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "output_and_render_tails_excluded": true,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22997v1",
+      "replayed_prefix_sha256": "663c08700684e5f96a8e6feddc5d9dc02c116765e7906c4bdd419d7056c22870",
+      "source_code_sha256": "cad21ad95ccae7062aa4391c15f4a1b36218f393f48635c02073138735d09203"
+    }
+  ],
+  "schema": "SeptemberLocalControlReceipt-v1",
+  "scope": "Eight independent root bounded families, seven reader code prefixes and twelve source-first helper families. No whole-source proof, experiment, C++ exhaustive search or formal kernel certification."
+}

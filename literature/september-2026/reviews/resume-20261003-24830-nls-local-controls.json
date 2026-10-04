@@ -1,0 +1,61 @@
+{
+  "schema": "SeptemberBoundedLocalControls-v1",
+  "phase": "jt",
+  "paper_id": "2609.24830v1",
+  "controls": [
+    {
+      "name": "complex-jet-cubic-gradient-potential-and-error-expansion",
+      "cases": 2401,
+      "assertions": 4802,
+      "passed": true,
+      "scope": "Exact Gaussian-rational local cubic identities. No continuum PDE, forced flux or lowbalance functional identity certified."
+    },
+    {
+      "name": "weighted-selfadjoint-Psquared-commutator-orientation",
+      "cases": 2048,
+      "assertions": 4097,
+      "passed": true,
+      "scope": "Finite real selfadjoint P and real q, exact skew commutator sign with inner product conjugate-first; explicit P2!=P. No spatial kernel or source analytic estimate certified."
+    },
+    {
+      "name": "critical-Strichartz-dual-Sobolev-and-scaling-open-guards",
+      "cases": 256,
+      "assertions": 2305,
+      "passed": true,
+      "scope": "Exact rational exponent identities for 1/2<s<1 and explicit endpoint denominator zero. No embedding/product/local theory or scattering theorem certified."
+    },
+    {
+      "name": "six-frequency-fourth-largest-compressed-kernel-guard",
+      "cases": 15625,
+      "assertions": 6,
+      "passed": true,
+      "scope": "Bounded exact support envelope classification for all six frequency assignments; no multidimensional multiplier/kernel estimate certified."
+    },
+    {
+      "name": "recurrence-product-negative-triangular-exponent-and-terminal-debt",
+      "cases": 36,
+      "assertions": 108,
+      "passed": true,
+      "scope": "Exact finite nested recurrence reconstruction, triangular c exponent and geometric additive budget. No asymptotic dominance over arbitrary polynomial or source bilinear bound certified."
+    },
+    {
+      "name": "dyadic-low-cutoff-small-K-threshold-and-reconstruction",
+      "cases": 99,
+      "assertions": 397,
+      "passed": true,
+      "scope": "Exact independently rounded L choices and hostile L~K failure at tinyK. Source constants and continuum absorption not certified."
+    }
+  ],
+  "families": 6,
+  "assertions": 11715,
+  "cases": 20465,
+  "code": "import json\nfrom fractions import Fraction as F\nfrom itertools import product,permutations\nfrom pathlib import Path\nout=[]\ndef done(name,cases,assertions,scope):out.append(dict(name=name,cases=cases,assertions=assertions,passed=True,scope=scope))\ndef add(z,w):return(z[0]+w[0],z[1]+w[1])\ndef mul(z,w):return(z[0]*w[0]-z[1]*w[1],z[0]*w[1]+z[1]*w[0])\ndef conj(z):return(z[0],-z[1])\ndef scale(a,z):return(a*z[0],a*z[1])\ndef norm(z):return z[0]**2+z[1]**2\ndef cubic(z):return scale(norm(z),z)\n# Source local cancellation derived independently from complex jets.\ncases=assertions=0\nfor a,b,c,d in product(range(-3,4),repeat=4):\n v=(F(a),F(b));dv=(F(c),F(d));drho=2*mul(conj(v),dv)[0];j=mul(conj(v),dv)[1]\n dF=add(scale(2*norm(v),dv),mul(mul(v,v),conj(dv)))\n assert 2*mul(conj(dv),dF)[1]==-2*drho*j;assertions+=1\n # Exact nonlinearity expansion for arbitrary u=v+b.\n bb=(F(c),F(d));u=add(v,bb)\n rhs=add(add(scale(2*norm(v),bb),mul(mul(v,v),conj(bb))),add(add(scale(2*norm(bb),v),mul(conj(v),mul(bb,bb))),cubic(bb)))\n assert add(cubic(u),scale(-1,cubic(v)))==rhs;assertions+=1;cases+=1\ndone('complex-jet-cubic-gradient-potential-and-error-expansion',cases,assertions,'Exact Gaussian-rational local cubic identities. No continuum PDE, forced flux or lowbalance functional identity certified.')\n# Nonidempotent real selfadjoint finite operator, diagonal real weight.\ncases=assertions=0\nfor p11,p12,p22,q1,q2 in product((F(-1,2),F(0),F(1,3),F(1)),repeat=5):\n P=[[p11,p12],[p12,p22]];Q=[q1,q2];PP=[[sum(P[i][k]*P[k][j]for k in range(2))for j in range(2)]for i in range(2)]\n for f in [((F(1),F(2)),(F(3),F(-1))),((F(-2),F(1)),(F(0),F(2)))]:\n  pp=[tuple(sum(PP[i][j]*f[j][k]for j in range(2))for k in range(2))for i in range(2)]\n  A=(F(0),F(0));B=(F(0),F(0))\n  for i in range(2):\n   A=add(A,mul(conj(f[i]),scale(Q[i],pp[i])))\n   comm=tuple(sum((Q[i]-Q[j])*PP[i][j]*f[j][k]for j in range(2))for k in range(2))\n   B=add(B,mul(conj(f[i]),comm))\n  assert B[0]==0 and B[1]==2*A[1];assertions+=2;cases+=1\nassert [[F(1,4),0],[0,F(1,9)]]!=[[F(1,2),0],[0,F(1,3)]];assertions+=1\ndone('weighted-selfadjoint-Psquared-commutator-orientation',cases,assertions,'Finite real selfadjoint P and real q, exact skew commutator sign with inner product conjugate-first; explicit P2!=P. No spatial kernel or source analytic estimate certified.')\n# Exact scattering exponents and scaling gates throughout open interval.\ncases=assertions=0\nfor den in range(3,34):\n for num in range(den//2+1,den):\n  s=F(num,den);theta=(s-F(1,2))/(s-F(1,4));p=4/theta;qs=6/(3-2*s);q=1/(theta/4+(1-theta)/qs);aa=2*p/(p-2);bb=6*p/(p+4);rr=6*p/(3*p-4)\n  assert p>6 and 2/p+3/q==1;assertions+=2\n  assert 2/aa+3/bb==F(3,2)and 2<aa<3;assertions+=2\n  assert 1-1/aa==2/p+1/aa and 1-1/bb==2/q+1/bb;assertions+=2\n  assert 2/p+3/rr==F(3,2)and 1/q==1/rr-F(1,6);assertions+=2\n  a=2*(1-s)/(2*s-1);assert 2*(1-s)-a*(2*s-1)==0;assertions+=1;cases+=1\nassert 2*F(1,2)-1==0;assertions+=1\ndone('critical-Strichartz-dual-Sobolev-and-scaling-open-guards',cases,assertions,'Exact rational exponent identities for 1/2<s<1 and explicit endpoint denominator zero. No embedding/product/local theory or scattering theorem certified.')\n# Compressed sextic kernel frequency cases tested in scalar collinear support envelopes.\ncases=assertions=0\nfor six in product([F(1,64),F(1,32),F(1,2),F(1),F(2)],repeat=6):\n L=sorted(six,reverse=True)[3];S=sorted(six[3:],reverse=True)\n if S[1]<L/64:\n  assert S[0]>=L;assertions+=1\n  lower=S[0]/2-2*S[1]-2*S[2];assert lower>=7*L/16;assertions+=1\n cases+=1\ndone('six-frequency-fourth-largest-compressed-kernel-guard',cases,assertions,'Bounded exact support envelope classification for all six frequency assignments; no multidimensional multiplier/kernel estimate certified.')\n# Iterated recurrence product and additive bound, without logarithmic approximations.\ncases=assertions=0\nfor c in (F(1,2),F(1,3),F(1,4)):\n for k in range(1,13):\n  R0=F(2)**(3*k);d=F(1,5);Rs=[R0*c**j for j in range(k)];coef=[d/R for R in Rs];p=F(1)\n  for x in coef:p*=x\n  assert p==(d/R0)**k*c**(-F(k*(k-1),2));assertions+=1\n  terms=[F(1)];v=F(1)\n  for x in coef:v*=x;terms.append(v)\n  if max(coef)<=F(1,2):assert sum(terms)<=2;assertions+=1\n  # Direct nested equality reconstructed from terminal polynomial debt.\n  terminal=R0**4;B=terminal\n  for x in reversed(coef):B=3+x*B\n  assert B==3*sum(terms[:-1])+p*terminal;assertions+=1;cases+=1\ndone('recurrence-product-negative-triangular-exponent-and-terminal-debt',cases,assertions,'Exact finite nested recurrence reconstruction, triangular c exponent and geometric additive budget. No asymptotic dominance over arbitrary polynomial or source bilinear bound certified.')\n# Adaptive dyadic L must retain threshold when K is tiny, and comparable weights.\ncases=assertions=0\nfor N in [F(2)**j for j in range(4,10)]:\n for H in [N/F(4),N,N*8,N*64]:\n  for K in [F(1,1024),F(1,16),F(1),N/F(512),N/F(64)]:\n   if H/K<128:continue\n   demand=max(4*K,min(H,N)/64);L=F(1)\n   while L<demand:L*=2\n   while L/2>=demand:L/=2\n   assert demand<=L<2*demand;assertions+=1\n   assert 2*K<=L and L>=min(H,N)/64;assertions+=2\n   assert K<=L/4;assertions+=1;cases+=1\nN=F(1024);H=N*64;K=F(1,1024);assert 4*K<N/64;assertions+=1\ndone('dyadic-low-cutoff-small-K-threshold-and-reconstruction',cases,assertions,'Exact independently rounded L choices and hostile L~K failure at tinyK. Source constants and continuum absorption not certified.')\nPath('/tmp/poly-september-root-24830-local-controls.json').open('x').write(json.dumps(out,indent=2)+'\\n');print('24830',len(out),'families',sum(x['assertions']for x in out),'assertions',sum(x['cases']for x in out),'cases')\n",
+  "code_sha256": "68866b3498a0ef25a6e783045e1efef8f17c653f94cec00cbad8c6976a3eb10f",
+  "exact_replay_equal": true,
+  "all_math_and_assertions_preserved": true,
+  "output_only_writes_removed": true,
+  "source_program_execution": false,
+  "whole_source_theorems_verified": false,
+  "automatic_promotions": 0,
+  "composable": false
+}

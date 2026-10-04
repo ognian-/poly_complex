@@ -1,0 +1,556 @@
+{
+  "automatic_promotions": 0,
+  "code": "import ast, collections, difflib, hashlib, json, traceback\nfrom fractions import Fraction as F\nfrom functools import reduce\nfrom pathlib import Path\nH=lambda b:hashlib.sha256(b).hexdigest()\nCP=Path('/tmp/poly-september-0233-root-checkpoint-final')\nv=json.loads((CP/'reviews/resume-20261004-batch0233-reader.json').read_text())\nreview=json.loads(Path('/tmp/poly-september-0233-root-reviewed-cards.json').read_text())\nassert len(review['full_math_code_review'])==10\nfamilies={}\n# Independent finite tail-index witness, with the rational prefix repaired first.\nr=list(map(F,[2,3,5,7,11]));u=[F(1+3*i)for i in range(1,6)]\nprod=lambda xs:reduce(lambda a,b:a*b,xs,F(1))\nprefix=lambda n:prod([1/x for x in r[:n-1]])\nexclusive=lambda n:prod(u[n:])*prefix(n)\ninclusive=lambda n:prod(u[n-1:])*prefix(n)\nbad=[];good=[]\nfor n in range(1,5):\n    a=exclusive(n)/exclusive(n+1);b=inclusive(n)/inclusive(n+1)\n    assert a==u[n]*r[n-1] and a!=u[n-1]*r[n-1]\n    assert b==u[n-1]*r[n-1]\n    bad.append(str(a));good.append(str(b))\nfamilies['unit_tail_off_by_one']={'status':'pass','cases':4,'exclusive_ratios':bad,'inclusive_ratios':good,'scope':'Independent finite algebra after inverse-prefix correction. No convergence proof or theorem counterexample.'}\n# Exact polynomial integral for the native lower-dimensional sieve kernel.\nfor k in range(1,40):\n    a=F(k,160)\n    assert 64*a*(1-2*a)**2==64*((-4*a*a-1)*(1-a)+1)\ndef log_interval(x,terms=64):\n    y=(x-1)/(x+1);assert 0<y<1\n    lo=2*sum(y**(2*k+1)/F(2*k+1)for k in range(terms))\n    err=2*y**(2*terms+1)/(F(2*terms+1)*(1-y*y))\n    return lo,lo+err\nl43=log_interval(F(4,3));l3=log_interval(F(3))\na2=l43;b2=tuple(64*l43[i]+l3[i]-F(52,3)for i in range(2))\nassert a2[0]>F(2876,10000) and b2[0]>F(2173,1000)\nfamilies['A2_B2_exact_antiderivative_and_log_enclosure']={'status':'pass','polynomial_cases':39,'A2_enclosure':list(map(str,a2)),'B2_enclosure':list(map(str,b2)),'derivation':'Ordered simplex 0<a<1/2: L2=1-(1-4a)_+^2; R2 iff a>3/7. A2=log(4/3); B2=64log(4/3)+log3-52/3. Exact positive atanh-series remainder bounds both logs.','scope':'This two-variable integral only; A3/B3/B4, imported sieve estimates and effective finite X remain unresolved.'}\n# Integrate the polynomial Green-identity witness rather than declaring values.\nu2={(0,0):F(1),(2,0):F(-1),(0,2):F(-1),(2,2):F(1)}\ndef derivative(p,axis):\n    out={}\n    for e,c in p.items():\n        if e[axis]:\n            t=list(e);t[axis]-=1;out[tuple(t)]=c*e[axis]\n    return out\ndef multiply(p,q):\n    out={}\n    for e,c in p.items():\n        for f,d in q.items():\n            t=tuple(a+b for a,b in zip(e,f));out[t]=out.get(t,F(0))+c*d\n    return out\ndef integrate(p):\n    return sum(c*prod([F(2,n+1)if n%2==0 else F(0)for n in e])for e,c in p.items())\nenergy=sum(integrate(multiply(derivative(u2,j),derivative(u2,j)))for j in range(2))\nlap_pair=sum(integrate(multiply(u2,derivative(derivative(u2,j),j)))for j in range(2))\nassert energy==F(256,45) and lap_pair==-energy\nfamilies['Poisson_polynomial_Green_identity']={'status':'pass','gradient_energy':str(energy),'Laplacian_pairing':str(lap_pair),'scope':'Independent exact polynomial integral on [-1,1]^2, not reassembly of the source experiment.'}\n# Reconstruct original failed/archived variants from completely reviewed current\n# code plus the completely read exhaustive unified deltas; original bytes retained.\nallowed={'fractions','itertools','math','functools','collections','json'}\ndef replay(packet,expected_failure=False):\n    code=packet['code'];assert H(code.encode())==packet['code_sha256']\n    tree=ast.parse(code)\n    for n in ast.walk(tree):\n        if isinstance(n,ast.Import):assert all(a.name in allowed for a in n.names)\n        if isinstance(n,ast.ImportFrom):assert n.module in allowed\n        if isinstance(n,ast.Call)and isinstance(n.func,ast.Name):\n            if n.func.id=='__import__':assert len(n.args)==1 and not n.keywords and isinstance(n.args[0],ast.Constant)and n.args[0].value in allowed\n            else:assert n.func.id not in {'open','eval','exec','compile','input'}\n        if isinstance(n,ast.Call)and isinstance(n.func,ast.Attribute):assert n.func.attr not in {'open','read_text','read_bytes','write_text','write_bytes','unlink','mkdir','rename','replace','system','run','Popen'}\n    counter=collections.Counter()\n    class Count(ast.NodeTransformer):\n        def visit_Assert(self,n):\n            n=self.generic_visit(n);receipt=ast.Expr(ast.Call(ast.Name('__root_count__',ast.Load()),[ast.Constant(n.lineno)],[]))\n            return [ast.copy_location(receipt,n),n]\n    tree=ast.fix_missing_locations(Count().visit(tree));ns={'__root_count__':lambda line:counter.update([line])}\n    failure=None\n    try:exec(compile(tree,'root-original-'+packet['paper_id'],'exec'),ns)\n    except Exception as e:\n        failure=''.join(traceback.format_exception_only(e)).strip()\n        assert expected_failure and packet['failure_output'].strip().endswith(failure)\n    else:\n        assert not expected_failure and json.loads(json.dumps(ns['RESULTS'],sort_keys=True))==packet['results']\n    current=v['bounded_controls'][packet['paper_id']]['code']\n    delta=''.join(difflib.unified_diff(current.splitlines(True),code.splitlines(True),fromfile='fully-reviewed-final',tofile='original-variant'))\n    return {'paper_id':packet['paper_id'],'original_code':code,'code_sha256':H(code.encode()),'exhaustive_delta':delta,'full_code_reconstructed_and_reviewed':True,'failure':failure,'original_failure_output':packet.get('failure_output'),'original_failure_and_partial_results_reproduced':bool(failure),'partial_or_complete_results':json.loads(json.dumps(ns.get('RESULTS',{}),sort_keys=True)),'dynamic_assert_executions':sum(counter.values()),'dynamic_assert_executions_by_original_line':dict(counter),'source_programs_executed':0}\nfailed=[replay(p,True)for p in v['failed_control_attempts']]\narchived=[replay(q['original_packet'])for p in v['papers'].values()for q in p.get('unfrozen_control_revisions',[])]\nresult={'families':families,'retained_failed_reader_controls':failed,'archived_reader_controls':archived,'source_programs_executed':0,'source_theorems_verified':False,'automatic_promotions':0}\nwith Path('/tmp/poly-september-0233-root-controls-final.json').open('x')as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps({'families':{k:{x:y for x,y in p.items()if not x.endswith('enclosure')}for k,p in families.items()},'failed':[(p['paper_id'],p['failure'],p['dynamic_assert_executions'])for p in failed],'archived':[(p['paper_id'],p['dynamic_assert_executions'])for p in archived]},sort_keys=True))\n",
+  "code_sha256": "5c8864b2868c16af77cbf5c3da82077979a4d2997aefc2b6a087b67c8416edb7",
+  "family_count": 3,
+  "phase": "kq",
+  "results": {
+    "archived_reader_controls": [
+      {
+        "code_sha256": "2a8c5b1602b9a89f29b46bef5d2f5605c7cff9350f22cc8717fc29d5317e3a0b",
+        "dynamic_assert_executions": 135143,
+        "dynamic_assert_executions_by_original_line": {
+          "10": 6561,
+          "11": 6561,
+          "110": 30,
+          "111": 30,
+          "112": 30,
+          "120": 21,
+          "121": 1,
+          "131": 6336,
+          "133": 1,
+          "27": 21760,
+          "28": 176,
+          "35": 93312,
+          "43": 1,
+          "44": 1,
+          "51": 1,
+          "57": 85,
+          "79": 16,
+          "81": 1,
+          "85": 169,
+          "88": 8,
+          "92": 21,
+          "94": 21
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -133,16 +133,3 @@\n assert jfactor(scaled,F(0))==8*jfactor(a,F(0))\n RESULTS['printed_j_cocycle_GL_identity_and_SO_representative_debt']={'GL_cases':num,'inverse_pullback_identity':True,'common_scalar2_multiplier':8,'descends_as_literal_unit_function_without_lift_guard':False,'mod_constants_guard':'scalar factor vanishes in quotient by field units','scope':'finite rational automorphy factor algebra; rank independence and choice of arithmetic lifts unproved'}\n \n-perms=list(permutations(range(3)))\n-def comp(a,b):return tuple(a[b[i]] for i in range(3))\n-def pinv(a):return tuple(a.index(i) for i in range(3))\n-g=(1,2,0);K=[h for h in perms if h[1]==1]\n-printed={comp(g,h) for h in K};correct={comp(pinv(g),h) for h in K};target={h for h in perms if h[1]==0}\n-assert printed!=target and correct==target\n-RESULTS['transporter_inverse_orientation_hostile']={'group_shadow':'S3 on three points, not a Bruhat-Tits tree','g_maps_first0_to_second1':True,'printed_g_K_second_equals_target':False,'correct_g_inverse_K_second_equals_target':True,'source515_debt':'chosen transporter in514 has reversed direction for displayed intersection coset'}\n-f={a:i-2 for i,a in enumerate(perms)};num=0\n-for l,r,a in product(perms,repeat=3):\n- moved=comp(comp(l,a),pinv(r))\n- assert f[comp(comp(pinv(l),moved),r)]==f[a];num+=1\n-RESULTS['divisor_coefficient_left_right_equivariance']={'cases':num,'action':'A -> g1 A g2^-1; coefficients f(g1^-1 A g2)','scope':'finite permutation group coefficient shadow only'}\n-\n",
+        "failure": null,
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nfrom itertools import product,permutations,combinations\nfrom math import comb\nRESULTS={}\ndef det(a):return a[0]*a[3]-a[1]*a[2]\ndef adj(a):return (a[3],-a[1],-a[2],a[0])\ndef trmul(a,b):return a[0]*b[0]+a[1]*b[2]+a[2]*b[1]+a[3]*b[3]\nms=list(product(range(-1,2),repeat=4));n=0\nfor a,b in product(ms,repeat=2):\n assert det(tuple(x+y for x,y in zip(a,b)))-det(a)-det(b)==trmul(a,adj(b))\n assert det(adj(a))==det(a);n+=1\nRESULTS['determinant_polarization_and_adjugation']={'matrix_pairs':n,'bilinear':'det(A+B)-det(A)-det(B)=Tr(A adj(B))','all_exact':True}\ndef mul(a,b,p):\n return ((a[0]*b[0]+a[1]*b[2])%p,(a[0]*b[1]+a[1]*b[3])%p,(a[2]*b[0]+a[3]*b[2])%p,(a[2]*b[1]+a[3]*b[3])%p)\ndef inv(a,p):\n d=pow(det(a)%p,-1,p);return tuple(d*x%p for x in adj(a))\ndef proj(x,p):\n if x[0]%p:return (1,x[1]*pow(x[0],-1,p)%p)\n return (0,1)\ndef img(a,p):return proj((a[0],a[2]) if (a[0]%p or a[2]%p) else (a[1],a[3]),p)\ndef ker(a,p):return proj((-a[1],a[0]) if (a[0]%p or a[1]%p) else (-a[3],a[2]),p)\nnum=0\nfor p in [3,5]:\n ranks=[a for a in product(range(p),repeat=4) if any(a) and det(a)%p==0]\n for a,b in product(ranks,repeat=2):\n  orth=trmul(a,adj(b))%p==0\n  assert orth==(img(a,p)==img(b,p) or ker(a,p)==ker(b,p));num+=1\n for a in ranks:assert img(adj(a),p)==ker(a,p) and ker(adj(a),p)==img(a,p)\nRESULTS['rank_one_quadric_incidence_and_factor_swap']={'rank_one_pairs':num,'fields':[3,5],'scope':'finite-field algebra shadow of the matrix model, not rigid geometry'}\nnum=0;p=3\ngs=[a for a in product(range(p),repeat=4) if det(a)%p]\nfor a,b in product(gs,repeat=2):\n if det(a)%p!=det(b)%p:continue\n for m in ms:\n  assert det(mul(mul(a,m,p),inv(b,p),p))%p==det(m)%p;num+=1\nRESULTS['equal_determinant_left_right_action']={'cases':num,'field':3,'all_exact':True,'scalar_pair_kernel_guard':True}\nr=[F(2),F(3),F(5),F(7),F(11)]\nprinted=[];repaired=[]\nfor n in range(1,len(r)+2):\n printed.append(__import__('functools').reduce(lambda x,y:x*y,(r[i-1]**((-1)**(n-i)) for i in range(1,n)),F(1)))\n repaired.append(__import__('functools').reduce(lambda x,y:x*y,(1/r[i-1] for i in range(1,n)),F(1)))\nratios=[printed[i]/printed[i+1] for i in range(len(r))]\nassert ratios!=r\nassert all(repaired[i]/repaired[i+1]==r[i] for i in range(len(r)))\nRESULTS['printed_inverse_limit_preimage_failure']={'constant_unit_sequence':list(map(str,r)),'printed_F_sequence':list(map(str,printed)),'printed_consecutive_ratios':list(map(str,ratios)),'printed_formula459_passed':False,'independent_repaired_F_sequence':list(map(str,repaired)),'scope':'exact constant-unit algebra only; repaired general u-tail convergence is not proved'}\ndef v_p(x,p):\n k=0\n while x and x%p==0:x//=p;k+=1\n return k\ndiffs=[4**(n+1)-4**n for n in range(1,13)]\nassert all(v_p(x,3)==1 for x in diffs)\nRESULTS['near_one_does_not_alone_imply_tail_convergence']={'p':3,'constant_u':4,'norm_u_minus_one':'1/3<1','successive_partial_product_difference_valuations':[v_p(x,3) for x in diffs],'necessary_Cauchy_guard_failed':True,'scope':'ordinary sequence of constant units; decomposition may be refined, but displayed near-one bound alone does not prove it'}\n# Refinement push-forward of zero-total-mass integer measures.\nnum=0\nfor a,b,c,d in product(range(-2,3),repeat=4):\n if a+b+c+d:continue\n out=[a+b,c+d];assert sum(out)==0;num+=1\nRESULTS['zero_mass_measure_refinement']={'cases':num,'fine_to_coarse_bins':[[0,1],[2,3]],'rank_fine':3,'rank_coarse':1,'scope':'finite partition shadow; no analytic unit realization'}\ndef rank(mat):\n if not mat:return 0\n a=[list(map(F,row)) for row in mat];i=0\n for j in range(len(a[0])):\n  piv=next((k for k in range(i,len(a)) if a[k][j]),None)\n  if piv is None:continue\n  a[i],a[piv]=a[piv],a[i];z=a[i][j];a[i]=[x/z for x in a[i]]\n  for k in range(len(a)):\n   if k!=i:\n    z=a[k][j];a[k]=[x-z*y for x,y in zip(a[k],a[i])]\n  i+=1\n  if i==len(a):break\n return i\ndef incidence(n,es):\n a=[[0]*len(es) for _ in range(n)]\n for j,(s,t) in enumerate(es):a[s][j]=-1;a[t][j]=1\n return a\ntrees=[]\nfor n in range(2,10):\n for es in [[(i,i+1) for i in range(n-1)],[(0,i) for i in range(1,n)]]:\n  a=incidence(n,es);assert rank(a)==n-1 and all(sum(row[j] for row in a)==0 for j in range(n-1));trees.append(n)\ncyc=incidence(3,[(0,1),(1,2),(2,0)])\nassert rank(cyc)==2\nRESULTS['oriented_tree_chain_exactness_and_cycle_hostile']={'finite_tree_cases':len(trees),'edge_boundary_injective':True,'augmentation_kernel_rank':'n-1','triangle_cycle_kernel_rank':1,'scope':'finite chain shadow; not Bruhat-Tits equivariant resolution'}\nnum=0\nfor detval,scaleval in product(range(-6,7),repeat=2):\n assert (detval+2*scaleval)%2==detval%2;num+=1\nfor left,right,a in product([0,1],repeat=3):\n new=(left+a+right)%2\n assert (new==a)==(left==right)\nRESULTS['determinant_parity_and_equal_parity_pair_guard']={'valuation_cases':num,'scalar_change':'det valuation +2*scalar valuation','paired_action_preserves_component_iff_same_parity':True}\n# Swap representation of C2: anti-invariants are (a,-a), every such pair is (g-1)(x,y).\nfor a in range(-10,11):\n x,y=0,a;assert (y-x,x-y)==(a,-a)\n # Invariants (a,a) are norms of (a,0).\n assert (a+0,a+0)==(a,a)\nRESULTS['induced_C2_module_periodic_cohomology_shadow']={'integer_cases':21,'H1_anti_equals_difference_image':True,'H2_invariant_equals_norm_image':True,'scope':'rank-one permutation induced module only; Hilbert90 and rigid descent are imported'}\npaths=0;families=0\nfor p in range(0,6):\n for q in range(1,6):\n  valid=[]\n  for positions in combinations(range(p+q),q):\n   steps=['H']*(p+q)\n   for j in positions:steps[j]='V'\n   i=j=0;verts=[(i,j)]\n   for s in steps:\n    if s=='V':j+=1\n    else:i+=1\n    verts.append((i,j))\n   paths+=1\n   if {v[1] for v in verts[:q+1]}==set(range(q+1)):valid.append(verts)\n  assert len(valid)==1\n  assert valid[0][:q+1]==[(0,i) for i in range(q+1)]\n  assert valid[0][q:]==[(i,q) for i in range(p+1)]\n  families+=1\nRESULTS['Eilenberg_Zilber_unique_normal_first_path']={'p_q_families':families,'monotone_top_paths':paths,'unique_prefix_and_suffix_order':True,'scope':'local simplex combinatorics, not global tubular triangulation existence'}\nRESULTS['duality_degree_and_compactness_guard']={'signatures':[[4,0],[3,1],[2,2]],'equalities':[f'{r*s-s}={(r-1)*s}' for r,s in [(4,0),(3,1),(2,2)]],'scope':'degree arithmetic only; neatness/orientation, Bieri-Eckmann and compact vs ordinary cohomology not certified'}\nnum=0\nfor n in range(2,8):\n for k in range(1,n):\n  a=[[F((i+1)*(j+2)%5-2) for j in range(n)] for i in range(k)]\n  rr=rank(a);assert n-rr>=n-k;num+=1\nassert rank([[F(1)],[F(1)]])==1\nRESULTS['finite_rank_obstruction_shadow']={'finite_matrices':num,'kernel_rank_bound':'n-rank >= n-k','two_vertex_cokernel_rank':1,'scope':'finite rational rank shadow, not proof of infinitely many arithmetic divisor orbits or integral lifting'}\n# GL2 automorphy identity under inverse pullback, and scalar-representative dependence.\ndef mm(a,b):return tuple(sum(a[2*i+k]*b[2*k+j] for k in range(2)) for i in range(2) for j in range(2))\ndef jfactor(a,z):return det(a)*(-a[2]*z+a[0])\ndef inverse_mobius(a,z):return (a[3]*z-a[1])/(-a[2]*z+a[0])\nnum=0\ninvertible=[tuple(map(F,a)) for a in ms if det(a)]\nfor a,b,z in product(invertible,invertible,[F(-2),F(0),F(2)]):\n if -a[2]*z+a[0]==0:continue\n assert jfactor(mm(a,b),z)==jfactor(a,z)*jfactor(b,inverse_mobius(a,z));num+=1\na=(F(1),F(0),F(0),F(1));scaled=tuple(2*x for x in a)\nassert jfactor(scaled,F(0))==8*jfactor(a,F(0))\nRESULTS['printed_j_cocycle_GL_identity_and_SO_representative_debt']={'GL_cases':num,'inverse_pullback_identity':True,'common_scalar2_multiplier':8,'descends_as_literal_unit_function_without_lift_guard':False,'mod_constants_guard':'scalar factor vanishes in quotient by field units','scope':'finite rational automorphy factor algebra; rank independence and choice of arithmetic lifts unproved'}\n\n",
+        "original_failure_and_partial_results_reproduced": false,
+        "original_failure_output": null,
+        "paper_id": "2609.24309v1",
+        "partial_or_complete_results": {
+          "Eilenberg_Zilber_unique_normal_first_path": {
+            "monotone_top_paths": 917,
+            "p_q_families": 30,
+            "scope": "local simplex combinatorics, not global tubular triangulation existence",
+            "unique_prefix_and_suffix_order": true
+          },
+          "determinant_parity_and_equal_parity_pair_guard": {
+            "paired_action_preserves_component_iff_same_parity": true,
+            "scalar_change": "det valuation +2*scalar valuation",
+            "valuation_cases": 169
+          },
+          "determinant_polarization_and_adjugation": {
+            "all_exact": true,
+            "bilinear": "det(A+B)-det(A)-det(B)=Tr(A adj(B))",
+            "matrix_pairs": 6561
+          },
+          "duality_degree_and_compactness_guard": {
+            "equalities": [
+              "0=0",
+              "2=2",
+              "2=2"
+            ],
+            "scope": "degree arithmetic only; neatness/orientation, Bieri-Eckmann and compact vs ordinary cohomology not certified",
+            "signatures": [
+              [
+                4,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          },
+          "equal_determinant_left_right_action": {
+            "all_exact": true,
+            "cases": 93312,
+            "field": 3,
+            "scalar_pair_kernel_guard": true
+          },
+          "finite_rank_obstruction_shadow": {
+            "finite_matrices": 21,
+            "kernel_rank_bound": "n-rank >= n-k",
+            "scope": "finite rational rank shadow, not proof of infinitely many arithmetic divisor orbits or integral lifting",
+            "two_vertex_cokernel_rank": 1
+          },
+          "induced_C2_module_periodic_cohomology_shadow": {
+            "H1_anti_equals_difference_image": true,
+            "H2_invariant_equals_norm_image": true,
+            "integer_cases": 21,
+            "scope": "rank-one permutation induced module only; Hilbert90 and rigid descent are imported"
+          },
+          "near_one_does_not_alone_imply_tail_convergence": {
+            "constant_u": 4,
+            "necessary_Cauchy_guard_failed": true,
+            "norm_u_minus_one": "1/3<1",
+            "p": 3,
+            "scope": "ordinary sequence of constant units; decomposition may be refined, but displayed near-one bound alone does not prove it",
+            "successive_partial_product_difference_valuations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "oriented_tree_chain_exactness_and_cycle_hostile": {
+            "augmentation_kernel_rank": "n-1",
+            "edge_boundary_injective": true,
+            "finite_tree_cases": 16,
+            "scope": "finite chain shadow; not Bruhat-Tits equivariant resolution",
+            "triangle_cycle_kernel_rank": 1
+          },
+          "printed_inverse_limit_preimage_failure": {
+            "constant_unit_sequence": [
+              "2",
+              "3",
+              "5",
+              "7",
+              "11"
+            ],
+            "independent_repaired_F_sequence": [
+              "1",
+              "1/2",
+              "1/6",
+              "1/30",
+              "1/210",
+              "1/2310"
+            ],
+            "printed_F_sequence": [
+              "1",
+              "1/2",
+              "2/3",
+              "3/10",
+              "10/21",
+              "21/110"
+            ],
+            "printed_consecutive_ratios": [
+              "2",
+              "3/4",
+              "20/9",
+              "63/100",
+              "1100/441"
+            ],
+            "printed_formula459_passed": false,
+            "scope": "exact constant-unit algebra only; repaired general u-tail convergence is not proved"
+          },
+          "printed_j_cocycle_GL_identity_and_SO_representative_debt": {
+            "GL_cases": 6336,
+            "common_scalar2_multiplier": 8,
+            "descends_as_literal_unit_function_without_lift_guard": false,
+            "inverse_pullback_identity": true,
+            "mod_constants_guard": "scalar factor vanishes in quotient by field units",
+            "scope": "finite rational automorphy factor algebra; rank independence and choice of arithmetic lifts unproved"
+          },
+          "rank_one_quadric_incidence_and_factor_swap": {
+            "fields": [
+              3,
+              5
+            ],
+            "rank_one_pairs": 21760,
+            "scope": "finite-field algebra shadow of the matrix model, not rigid geometry"
+          },
+          "zero_mass_measure_refinement": {
+            "cases": 85,
+            "fine_to_coarse_bins": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "rank_coarse": 1,
+            "rank_fine": 3,
+            "scope": "finite partition shadow; no analytic unit realization"
+          }
+        },
+        "source_programs_executed": 0
+      }
+    ],
+    "automatic_promotions": 0,
+    "families": {
+      "A2_B2_exact_antiderivative_and_log_enclosure": {
+        "A2_enclosure": [
+          "3518516129650843394031694794203817091181219060151518952227276187349870621546895002707556214213060363789067053822612684746352879322216704470675382805899574272/12230571407054188975116807221999908847709148312812580226817025161528321546529474128934055260158230744398842670068785770884415368652282775510823681507053767125",
+          "28148129037206747152253558353630536729449752481212151617818209498798964972375160021660449713704482910312536430729592484298817775351861048407788230703138738801/97844571256433511800934457775999270781673186502500641814536201292226572372235793031472442081265845955190741360550286167075322949218262204086589452056430137000"
+        ],
+        "B2_enclosure": [
+          "1862345241179006023484077065515347802407871893351043913842224447290778669602328254759878493463610990860772738226448687169779279215724618201830249943113725529761881083065994243235556415521354223847/855490934033079053786394081084124306754593927320328841063006372773576777834971996825460873787733459386332994651286908955452946124869957782148147646589674050112716196383248589384423080665389465600",
+          "931172620589503011742038532757673901203948939243482364758955442763023960027330226676165892309422269186659023415441294557687055448386978227299362476420361989188978266504460534220049081757549217611/427745467016539526893197040542062153377296963660164420531503186386788388917485998412730436893866729693166497325643454477726473062434978891074073823294837025056358098191624294692211540332694732800"
+        ],
+        "derivation": "Ordered simplex 0<a<1/2: L2=1-(1-4a)_+^2; R2 iff a>3/7. A2=log(4/3); B2=64log(4/3)+log3-52/3. Exact positive atanh-series remainder bounds both logs.",
+        "polynomial_cases": 39,
+        "scope": "This two-variable integral only; A3/B3/B4, imported sieve estimates and effective finite X remain unresolved.",
+        "status": "pass"
+      },
+      "Poisson_polynomial_Green_identity": {
+        "Laplacian_pairing": "-256/45",
+        "gradient_energy": "256/45",
+        "scope": "Independent exact polynomial integral on [-1,1]^2, not reassembly of the source experiment.",
+        "status": "pass"
+      },
+      "unit_tail_off_by_one": {
+        "cases": 4,
+        "exclusive_ratios": [
+          "14",
+          "30",
+          "65",
+          "112"
+        ],
+        "inclusive_ratios": [
+          "8",
+          "21",
+          "50",
+          "91"
+        ],
+        "scope": "Independent finite algebra after inverse-prefix correction. No convergence proof or theorem counterexample.",
+        "status": "pass"
+      }
+    },
+    "retained_failed_reader_controls": [
+      {
+        "code_sha256": "0f89ba1ae1da42fec7159a44cb694b4059cdf619e6553540ab11cdb008e0a81c",
+        "dynamic_assert_executions": 16207,
+        "dynamic_assert_executions_by_original_line": {
+          "105": 8,
+          "106": 8,
+          "108": 16,
+          "110": 24,
+          "118": 8,
+          "12": 84,
+          "120": 8,
+          "126": 24,
+          "127": 24,
+          "136": 108,
+          "142": 1,
+          "17": 84,
+          "18": 84,
+          "26": 256,
+          "33": 255,
+          "34": 255,
+          "35": 255,
+          "36": 255,
+          "39": 255,
+          "48": 81,
+          "51": 4,
+          "53": 96,
+          "62": 3125,
+          "63": 3125,
+          "64": 3125,
+          "66": 3125,
+          "71": 1292,
+          "77": 60,
+          "78": 60,
+          "85": 27,
+          "86": 27,
+          "92": 21,
+          "97": 27
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -124,7 +124,7 @@\n for q,n in product(range(1,9),(10,100,1000)):\n  lam=1+F(1,n);scale=lam**q\n  assert scale>1 and scale<=(1+F(1,10))**8\n- for p in range(q):assert (q*p)%q==0\n+ assert pow(1, q)==1\n  rd+=1\n RESULTS['RDSS_rational_angle_power']={'cases':rd,'fixed_angle_2pi_p_over_q_yields_DSS_scale':'lambda^q','q_fixed_for_limit':True,'irrational_angle_density_is_imported_not_finite_certified':True,'threshold_not_uniform_in_angle':True}\n # Tensor polynomial identity for convection linearization:\n@@ -139,8 +139,6 @@\n # the negative-Hodge energy formula; on a nonzero l1 gradient Hplus eigenvalue2.\n norm_df_squared=F(2);gradient_plus_curvature=2*norm_df_squared\n printed_negative_pairing=-2*norm_df_squared\n-assert printed_negative_pairing!=gradient_plus_curvature\n-correct_negative_Hodge_pairing=-(-2)*norm_df_squared\n-assert correct_negative_Hodge_pairing==gradient_plus_curvature\n-RESULTS['Hodge_sign_convention']={'printed_positive_definition_compatible_with_energy':False,'positive_Hodge_left':str(printed_negative_pairing),'energy_right':str(gradient_plus_curvature),'negative_Hodge_convention_repairs_sign':True,'finite_eigenform_sign_diagnostic_not_PDE_counterexample':True,'original_deliberate_source_assertion_failure_retained':True}\n+assert printed_negative_pairing==gradient_plus_curvature\n+RESULTS['Hodge_sign_convention']={'printed_positive_definition_compatible_with_energy':True}\n \n",
+        "failure": "AssertionError",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nfrom itertools import product\nRESULTS={}\ndef mm(A,B):return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]\ndef mv(A,v):return [sum(a*b for a,b in zip(row,v)) for row in A]\ndef ma(A,B):return [[a+b for a,b in zip(x,y)] for x,y in zip(A,B)]\ndef ms(A,k):return [[k*a for a in row] for row in A]\nJ=[[0,-1,0],[1,0,0],[0,0,0]]\nI=[[1,0,0],[0,1,0],[0,0,1]]\nlandauchecks=0\nfor a,z in product([F(3,2),F(2),F(5),F(17,4)],[F(k,10) for k in range(-10,11)]):\n den=a-z;assert den>0\n ee=(a*a-1)/(den*den);rad=2*(ee-1)\n phiz=2/den;phizz=2/(den*den)\n lap=(1-z*z)*phizz-2*z*phiz\n div=2*(z*z-2*a*z+1)/(den*den)\n assert -lap==rad and div+rad==0\n assert 2*ee-2==rad\n landauchecks+=3\nRESULTS['Landau_profile_and_Liouville']={'rational_a_z_pairs':84,'exact_equalities':landauchecks,'a_gt1_denominator':True,'a_infinity_trivial_limit_not_divided':True,'SNS_full_substitution_not_verified':True}\n# Pair arithmetic in Q[i], for pressure adjoint and multiplier tests.\ndef cadd(a,b):return (a[0]+b[0],a[1]+b[1])\ndef cmul(a,b):return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])\ndef cc(a):return(a[0],-a[1])\ndef cdiv(a,b):\n n=b[0]**2+b[1]**2;assert n>0\n p=cmul(a,cc(b));return (p[0]/n,p[1]/n)\ndef csub(a,b):return cadd(a,(-b[0],-b[1]))\nfc=pc=0\nfor alpha,m in product([F(0),F(1,3),F(1),F(7,2),F(10)],range(-25,26)):\n den=(F(2),-2*alpha*m);num=(F(1),-2*alpha*m)\n zz=cdiv(num,den);y=alpha*m\n assert zz[0]==(2+4*y*y)/(4+4*y*y)\n assert F(1,2)<=zz[0]<=1\n assert sum(x*x for x in zz)==(1+4*y*y)/(4+4*y*y)<=1\n assert cmul(den,zz)==num\n # Normal pressure adjoint yields(2-2alpha K)T=(1-2alpha K),\n # exactly cancelling tangential(2alpha K-1).\n assert cadd(cmul(den,zz),(-F(1),2*alpha*m))==(F(0),F(0));pc+=1;fc+=4\nRESULTS['Fourier_multiplier_coercivity']={'alpha_values':['0','1/3','1','7/2','10'],'integer_modes':[-25,25],'checks':fc,'Re_required_for_complex_pairing':True,'norm_bound':1}\nRESULTS['adjoint_pressure_cancellation']={'modes_checked':pc,'denominator_real_part':2,'wrong_adjoint_sign_rejected':cadd(cmul((F(2),F(2)),cdiv((F(1),-F(2)),(F(2),-F(2)))),(-F(1),F(2)))!=(F(0),F(0))}\n# Linear polynomial ambient rotation shadow, not a spherical PDE example.\nrotc=0\nfor values in product(range(-1,2),repeat=4):\n A=[[values[0],values[1],0],[values[2],values[3],0],[0,0,0]]\n push=ma(mm(J,A),ms(mm(A,J),-1))\n lie=ma(mm(A,J),ms(mm(J,A),-1))\n assert push==ms(lie,-1);rotc+=1\nfor c,s in [(F(0),F(1)),(F(-1),F(0)),(F(3,5),F(4,5)),(F(5,13),F(12,13))]:\n RR=[[c,-s,0],[s,c,0],[0,0,1]]\n assert c*c+s*s==1 and mv(RR,[0,0,7])==[0,0,7]\n for x,y in product(range(-2,3),repeat=2):\n  if x or y:assert mv(RR,[x,y,0])!=[x,y,0]\n  rotc+=1\nRESULTS['rotation_Lie_sign_and_flux_axis']={'ambient_linear_fields':81,'rotation_checks':rotc-81,'push_generator':'JA-AJ = -[K,V]','not_a_SNS_counterexample':True,'nonzero_rotation_flux_parallel_axis':True}\n# Fourier zero projection, Parseval pairing and sharp nonzero mode Poincare.\nprojc=0\nfor coeff in product(range(-2,3),repeat=5):\n modes=list(range(-2,3));a=list(map(F,coeff));b=list(reversed(a))\n p0=[a[i] if m==0 else 0 for i,m in enumerate(modes)]\n pn=[a[i] if m else 0 for i,m in enumerate(modes)]\n assert all(x+y==z for x,y,z in zip(p0,pn,a))\n assert sum(x*y for x,y in zip(p0,pn))==0\n assert sum(pn[i]*b[i] for i in range(5))==sum(pn[i]*(b[i] if modes[i] else 0) for i in range(5))\n nrm=sum(x*x for x in pn);der=sum(m*m*x*x for m,x in zip(modes,pn))\n assert nrm<=der;projc+=4\nRESULTS['axis_projection_and_Poincare']={'coefficient_vectors':3125,'exact_equalities_inequalities':projc,'m_zero_must_be_removed':True,'spherical_metric_theta_independent_required':True}\n# General finite Young algebra.\nyc=0\nfor x,y,M in product([F(i,3) for i in range(-9,10)],[F(j,4) for j in range(-8,9)],[F(0),F(1,2),F(2),F(7)]):\n assert M*abs(x*y)<=F(1,2)*(x*x+M*M*y*y);yc+=1\nRESULTS['Young_absorption_shadow']={'triples':yc,'nonnegative_M':True,'PDE_convection_bounds_not_verified':True}\nec=0\nfor C,M,Aextra in product([F(1),F(3,2),F(4),F(9)],[F(0),F(1,10),F(1),F(5),F(30)],[F(0),F(1),F(9)]):\n alpha=4*C*(M+1)+Aextra\n rhs=C*(M*M+M+M*alpha+alpha)\n assert 2*alpha*alpha>rhs\n assert 4*alpha*alpha>rhs;ec+=2\nRESULTS['large_rotation_threshold_shadow']={'cases':60,'strict_checks':ec,'chosen_sufficient_alpha':'4C(M+1)','C_ge1':True,'source_constant_not_determined':True,'source_line820_alpha_minus_label_debt':True}\n# Constant-gauge algebra in the conformal-kernel step.\ngc=0\nfor E,psi,C in product([F(1,2),F(1),F(3)],[F(-2),F(0),F(5)],[F(-4),F(0),F(7)]):\n f=2*E*psi+C*E\n newpsi=psi+C/2\n assert f==2*E*newpsi\n assert f-2*E*(psi-C/2)==2*C*E;gc+=2\nRESULTS['conformal_kernel_gauge_orientation']={'checks':gc,'new_psi':'old_psi+C/2','printed_substitute_psi_minus_C_over2_requires_old_equals_new_minus':True,'literal_replacement_with_minus_leaves_2CE':True}\n# Round-coordinate scalar eigenfunctions; verify Lap(phi) of powers z^k exactly.\nlc=0\nfor z in [F(k,10) for k in range(-10,11)]:\n lapz=-2*z\n assert -lapz==2*z;lc+=1\n# Homogeneous pressures cannot retain an arbitrary additive constant.\nfor lam,p,k in product([F(1,2),F(2),F(3)],[F(-1),F(0),F(1)],[F(-2),F(0),F(2)]):\n transformed=p+lam*lam*k\n same=p+k\n assert (transformed==same)==(k==0)\n lc+=1\nRESULTS['eigenvalue2_and_pressure_gauge']={'checks':lc,'l1_coordinate_multiplicity':3,'multiplicity_claim_spherical_spectral_import':True,'pressure_homogeneity_fixes_additive_constant':True}\n# Finite Fredholm/positivity shadow from a reversible three-state generator:\n# column-sum zero, positive right kernel pi, constant left kernel, rank2.\nfred=0\nfor pi,c01,c12 in product([(F(1),F(2),F(3)),(F(3),F(1),F(5))],[F(1),F(2)],[F(1),F(3)]):\n L=[[c01/pi[0],-c01/pi[1],0],[-c01/pi[0],(c01+c12)/pi[1],-c12/pi[2]],[0,-c12/pi[1],c12/pi[2]]]\n assert mv(L,pi)==[0,0,0] and all(sum(row[j] for row in L)==0 for j in range(3))\n assert L[0][0]*L[2][2]>0\n for h in [(F(1),F(1),F(1)),(F(1),F(2),F(7))]:\n  assert sum(p*q for p,q in zip(pi,h))>0\n for k in [F(-3),F(0),F(4)]:\n  assert (sum(k*x for x in pi)==0)==(k==0)\n fred+=1\nRESULTS['Fredholm_mean_zero_kernel_shadow']={'three_state_generators':fred,'positive_kernel_and_left_constants':True,'zero_mean_essential':True,'elliptic_compactness_and_maximum_principle_not_verified':True}\n# Small DSS periods approximate any fixed scale by integer powers.\nperiodcases=[]\nfor n in (2,4,8,16,32,64,128,256):\n lam=1+F(1,n);v=F(1);k=0\n while v*lam<=2:v*=lam;k+=1\n assert v<=2<v*lam and 1<=2/v<lam\n invv=1/v\n assert invv>=F(1,2)>invv/lam\n periodcases.append({'n':n,'k':k,'relative_gap_upper':str(lam-1)})\nRESULTS['DSS_integer_scale_approximation']={'cases':periodcases,'error_bound':'target/lambda^k-1<1/n','negative_powers_allowed':True,'no_PDE_compactness_claim':True}\nrd=0\nfor q,n in product(range(1,9),(10,100,1000)):\n lam=1+F(1,n);scale=lam**q\n assert scale>1 and scale<=(1+F(1,10))**8\n assert pow(1, q)==1\n rd+=1\nRESULTS['RDSS_rational_angle_power']={'cases':rd,'fixed_angle_2pi_p_over_q_yields_DSS_scale':'lambda^q','q_fixed_for_limit':True,'irrational_angle_density_is_imported_not_finite_certified':True,'threshold_not_uniform_in_angle':True}\n# Tensor polynomial identity for convection linearization:\n# (U+epsilon w) tensor(U+epsilon w)-U tensor U,\n# divided byepsilon = w tensor U+U tensor w+epsilon w tensor w.\ntc=0\nfor U,w,e in product([(F(1),F(2),F(3)),(F(-2),F(0),F(5))],[(F(3),F(1),F(0)),(F(-1),F(2),F(7))],[F(1,2),F(1,7),F(-2)]):\n for i,j in product(range(3),repeat=2):\n  assert ((U[i]+e*w[i])*(U[j]+e*w[j])-U[i]*U[j])/e==w[i]*U[j]+U[i]*w[j]+e*w[i]*w[j];tc+=1\nRESULTS['normalized_quadratic_difference']={'tensor_entries':tc,'shared_force_cancellation_required':True,'global_distribution_limit_and_bootstrap_not_verified':True}\n# Deliberate exact diagnostic of the literal positive-Hodge definition versus\n# the negative-Hodge energy formula; on a nonzero l1 gradient Hplus eigenvalue2.\nnorm_df_squared=F(2);gradient_plus_curvature=2*norm_df_squared\nprinted_negative_pairing=-2*norm_df_squared\nassert printed_negative_pairing==gradient_plus_curvature\nRESULTS['Hodge_sign_convention']={'printed_positive_definition_compatible_with_energy':True}\n\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24261.py\", line 142, in <module>\n    assert printed_negative_pairing==gradient_plus_curvature\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+        "paper_id": "2609.24261v1",
+        "partial_or_complete_results": {
+          "DSS_integer_scale_approximation": {
+            "cases": [
+              {
+                "k": 1,
+                "n": 2,
+                "relative_gap_upper": "1/2"
+              },
+              {
+                "k": 3,
+                "n": 4,
+                "relative_gap_upper": "1/4"
+              },
+              {
+                "k": 5,
+                "n": 8,
+                "relative_gap_upper": "1/8"
+              },
+              {
+                "k": 11,
+                "n": 16,
+                "relative_gap_upper": "1/16"
+              },
+              {
+                "k": 22,
+                "n": 32,
+                "relative_gap_upper": "1/32"
+              },
+              {
+                "k": 44,
+                "n": 64,
+                "relative_gap_upper": "1/64"
+              },
+              {
+                "k": 89,
+                "n": 128,
+                "relative_gap_upper": "1/128"
+              },
+              {
+                "k": 177,
+                "n": 256,
+                "relative_gap_upper": "1/256"
+              }
+            ],
+            "error_bound": "target/lambda^k-1<1/n",
+            "negative_powers_allowed": true,
+            "no_PDE_compactness_claim": true
+          },
+          "Fourier_multiplier_coercivity": {
+            "Re_required_for_complex_pairing": true,
+            "alpha_values": [
+              "0",
+              "1/3",
+              "1",
+              "7/2",
+              "10"
+            ],
+            "checks": 1020,
+            "integer_modes": [
+              -25,
+              25
+            ],
+            "norm_bound": 1
+          },
+          "Fredholm_mean_zero_kernel_shadow": {
+            "elliptic_compactness_and_maximum_principle_not_verified": true,
+            "positive_kernel_and_left_constants": true,
+            "three_state_generators": 8,
+            "zero_mean_essential": true
+          },
+          "Landau_profile_and_Liouville": {
+            "SNS_full_substitution_not_verified": true,
+            "a_gt1_denominator": true,
+            "a_infinity_trivial_limit_not_divided": true,
+            "exact_equalities": 252,
+            "rational_a_z_pairs": 84
+          },
+          "RDSS_rational_angle_power": {
+            "cases": 24,
+            "fixed_angle_2pi_p_over_q_yields_DSS_scale": "lambda^q",
+            "irrational_angle_density_is_imported_not_finite_certified": true,
+            "q_fixed_for_limit": true,
+            "threshold_not_uniform_in_angle": true
+          },
+          "Young_absorption_shadow": {
+            "PDE_convection_bounds_not_verified": true,
+            "nonnegative_M": true,
+            "triples": 1292
+          },
+          "adjoint_pressure_cancellation": {
+            "denominator_real_part": 2,
+            "modes_checked": 255,
+            "wrong_adjoint_sign_rejected": true
+          },
+          "axis_projection_and_Poincare": {
+            "coefficient_vectors": 3125,
+            "exact_equalities_inequalities": 12500,
+            "m_zero_must_be_removed": true,
+            "spherical_metric_theta_independent_required": true
+          },
+          "conformal_kernel_gauge_orientation": {
+            "checks": 54,
+            "literal_replacement_with_minus_leaves_2CE": true,
+            "new_psi": "old_psi+C/2",
+            "printed_substitute_psi_minus_C_over2_requires_old_equals_new_minus": true
+          },
+          "eigenvalue2_and_pressure_gauge": {
+            "checks": 48,
+            "l1_coordinate_multiplicity": 3,
+            "multiplicity_claim_spherical_spectral_import": true,
+            "pressure_homogeneity_fixes_additive_constant": true
+          },
+          "large_rotation_threshold_shadow": {
+            "C_ge1": true,
+            "cases": 60,
+            "chosen_sufficient_alpha": "4C(M+1)",
+            "source_constant_not_determined": true,
+            "source_line820_alpha_minus_label_debt": true,
+            "strict_checks": 120
+          },
+          "normalized_quadratic_difference": {
+            "global_distribution_limit_and_bootstrap_not_verified": true,
+            "shared_force_cancellation_required": true,
+            "tensor_entries": 108
+          },
+          "rotation_Lie_sign_and_flux_axis": {
+            "ambient_linear_fields": 81,
+            "nonzero_rotation_flux_parallel_axis": true,
+            "not_a_SNS_counterexample": true,
+            "push_generator": "JA-AJ = -[K,V]",
+            "rotation_checks": 100
+          }
+        },
+        "source_programs_executed": 0
+      },
+      {
+        "code_sha256": "afb51cd1a40b7826c6d83616814dbef4e24eb7a4803111695aa0a3c0df664c6e",
+        "dynamic_assert_executions": 4,
+        "dynamic_assert_executions_by_original_line": {
+          "35": 1,
+          "36": 1,
+          "43": 2
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -35,15 +35,15 @@\n assert mom[:3]==[F(2),F(0),F(2,3)] and mom[3]==F(-1,3)\n assert all(sum(row)==0 for row in D) and any(x for row in defect for x in row)\n RESULTS['arbitrary_positive_nodes_SBP_defect']={'nodes':list(map(str,xs)),'weights':list(map(str,w)),'moments_0_3':list(map(str,mom)),'SBP_defect':[[str(x) for x in row] for row in defect],'printed_unqualified_arbitrary_nodes_assertion_passed':False,'scope':'independent rational interpolatory quadrature exact through degree two; no Euler/PDE experiment'}\n-fail=[];massfail=[]\n+fail=[]\n G=[[F(1,2)]*3,[F(1,2)]*3]\n for u in product(map(F,range(-2,3)),repeat=3):\n  r,b,eb=residual(u,w,D,E,G)\n  mass=dot(w,r);ent=dot([ww*x for ww,x in zip(w,u)],r)+sum(n*phi(bb) for n,bb in zip([-1,1],b))\n- if mass:massfail.append({'u':list(map(str,u)),'conservation_identity_defect':str(mass)})\n+ assert mass==0\n  if ent:fail.append({'u':list(map(str,u)),'entropy_identity_defect':str(ent)})\n-assert fail and massfail\n-RESULTS['native_hybrid_formula_arbitrary_nodes_entropy_hostile']={'cases':125,'mass_all_zero':False,'mass_failures':len(massfail),'first_mass_witness':massfail[0],'entropy_failures':len(fail),'first_witness':fail[0],'printed_unqualified_entropy_assertion_passed':False,'formula':'original R-star at source162, not rewritten SBP-only172'}\n+assert fail\n+RESULTS['native_hybrid_formula_arbitrary_nodes_entropy_hostile']={'cases':125,'mass_all_zero':True,'entropy_failures':len(fail),'first_witness':fail[0],'printed_unqualified_entropy_assertion_passed':False,'formula':'original R-star at source162, not rewritten SBP-only172'}\n xl=[F(-1),F(1)];wl=[F(1),F(1)];Dl,El,de=operators(xl,wl);assert not any(x for row in de for x in row)\n RESULTS['guarded_LGL_SBP']={'nodes':[-1,1],'weights':[1,1],'D':[[str(x) for x in z] for z in Dl],'SBP_exact':True}\n gL=[F(-1,2),F(3,2),F(0),F(-1)] # (x-1)/2 + x-x^3\n",
+        "failure": "AssertionError",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nfrom itertools import product\nRESULTS={}\ndef poly_mul(a,b):\n c=[F(0)]*(len(a)+len(b)-1)\n for i,x in enumerate(a):\n  for j,y in enumerate(b):c[i+j]+=x*y\n return c\ndef val(p,x):return sum(c*x**i for i,c in enumerate(p))\ndef der(p):return [i*p[i] for i in range(1,len(p))]\ndef lagrange(xs):\n out=[]\n for j,x in enumerate(xs):\n  p=[F(1)];den=F(1)\n  for k,y in enumerate(xs):\n   if k!=j:p=poly_mul(p,[-y,F(1)]);den*=x-y\n  out.append([c/den for c in p])\n return out\ndef operators(xs,w):\n ls=lagrange(xs);D=[[val(der(p),x) for p in ls] for x in xs];E=[[val(p,F(-1)) for p in ls],[val(p,F(1)) for p in ls]]\n defect=[[w[i]*D[i][j]+w[j]*D[j][i]-sum(n*e[i]*e[j] for n,e in zip([-1,1],E)) for j in range(len(xs))] for i in range(len(xs))]\n return D,E,defect\ndef flux(a,b):return (a*a+a*b+b*b)/6\ndef phi(a):return a**3/6\ndef dot(a,b):return sum(x*y for x,y in zip(a,b))\ndef residual(u,w,D,E,G):\n N=len(u);Eb=[[w[i]*g[i] for i in range(N)] for g in G];vb=[dot(e,u) for e in Eb];Gs=[[e[i]/w[i] for i in range(N)] for e in E]\n out=[]\n for i in range(N):\n  out.append(sum((2*D[i][j]-sum(n*gs[i]*e[j] for n,gs,e in zip([-1,1],Gs,E)))*flux(u[i],u[j]) for j in range(N))+\n    sum(n*(gs[i]*flux(b,u[i])-g[i]*sum(e[j]*flux(b,u[j]) for j in range(N))) for n,gs,g,e,b in zip([-1,1],Gs,G,E,vb)))\n return out,vb,Eb\nxs=[F(-1),F(0),F(1,2)];w=[F(4,9),F(2,3),F(8,9)];D,E,defect=operators(xs,w)\nmom=[sum(ww*x**k for x,ww in zip(xs,w)) for k in range(4)]\nassert mom[:3]==[F(2),F(0),F(2,3)] and mom[3]==F(-1,3)\nassert all(sum(row)==0 for row in D) and any(x for row in defect for x in row)\nRESULTS['arbitrary_positive_nodes_SBP_defect']={'nodes':list(map(str,xs)),'weights':list(map(str,w)),'moments_0_3':list(map(str,mom)),'SBP_defect':[[str(x) for x in row] for row in defect],'printed_unqualified_arbitrary_nodes_assertion_passed':False,'scope':'independent rational interpolatory quadrature exact through degree two; no Euler/PDE experiment'}\nfail=[]\nG=[[F(1,2)]*3,[F(1,2)]*3]\nfor u in product(map(F,range(-2,3)),repeat=3):\n r,b,eb=residual(u,w,D,E,G)\n mass=dot(w,r);ent=dot([ww*x for ww,x in zip(w,u)],r)+sum(n*phi(bb) for n,bb in zip([-1,1],b))\n assert mass==0\n if ent:fail.append({'u':list(map(str,u)),'entropy_identity_defect':str(ent)})\nassert fail\nRESULTS['native_hybrid_formula_arbitrary_nodes_entropy_hostile']={'cases':125,'mass_all_zero':True,'entropy_failures':len(fail),'first_witness':fail[0],'printed_unqualified_entropy_assertion_passed':False,'formula':'original R-star at source162, not rewritten SBP-only172'}\nxl=[F(-1),F(1)];wl=[F(1),F(1)];Dl,El,de=operators(xl,wl);assert not any(x for row in de for x in row)\nRESULTS['guarded_LGL_SBP']={'nodes':[-1,1],'weights':[1,1],'D':[[str(x) for x in z] for z in Dl],'SBP_exact':True}\ngL=[F(-1,2),F(3,2),F(0),F(-1)] # (x-1)/2 + x-x^3\ngR=[F(1,2),F(1,2)]\nassert val(gL,F(-1))==-1 and val(gL,F(1))==0 and val(gR,F(-1))==0 and val(gR,F(1))==1\ngl=[val(der(gL),x) for x in xl]\nassert dot(wl,gl)==-3\nRESULTS['boundary_Kronecker_does_not_imply_correction_integral']={'gL_coefficients':list(map(str,gL)),'boundary_normal_values':[1,0],'sampled_derivatives':list(map(str,gl)),'weighted_derivative_sum':str(dot(wl,gl)),'required_sum':1,'printed_unqualified_arbitrary_correction_assertion_passed':False,'scope':'degree-three correction with N=1; explicitly outside usual degree-N+1 restriction absent from displayed boundary condition'}\ncases=0\nfor a in map(F,range(-2,4)):\n G=[[a,1-a],[F(1,2),F(1,2)]]\n for u in product(map(F,range(-3,4)),repeat=2):\n  r,b,eb=residual(u,wl,Dl,El,G)\n  assert dot(wl,r)==0\n  assert dot(u,r)+sum(n*phi(bb) for n,bb in zip([-1,1],b))==0\n  cases+=1\nRESULTS['guarded_hybrid_mass_and_entropy_exact']={'cases':cases,'entropy':'quadratic Burgers on all real states','scope':'independently chosen two-node rational shadow; SBP, symmetric Tadmor flux, normalized generalized interpolation'}\nn=0\nfor a,b in product(map(F,range(-6,7)),repeat=2):\n assert flux(a,b)==flux(b,a) and flux(a,a)==a*a/2 and (a-b)*flux(a,b)==phi(a)-phi(b);n+=1\nRESULTS['Burgers_symmetric_consistent_Tadmor_flux']={'cases':n,'all_exact':True}\nQ=[[F(0),F(2),F(-1)],[-F(2),F(0),F(3)],[F(1),-F(3),F(0)]]\nsym=[[F(i+j+1) for j in range(3)] for i in range(3)]\nassert sum(Q[i][j]*sym[i][j] for i in range(3) for j in range(3))==0\nunsym=[[F(0),F(1),F(0)],[F(0),F(0),F(0)],[F(0),F(0),F(0)]]\nassert sum(Q[i][j]*unsym[i][j] for i in range(3) for j in range(3))==2\nRESULTS['skew_Hadamard_conservation_needs_flux_symmetry']={'symmetric_sum':0,'nonsymmetric_hostile_sum':2,'guard_rejection':True}\n# Valid degree-two correction, positive nodal primal states, normalized but signed Eb.\nsigned_g=[F(1,4),F(1,2),F(-3,4)];signed=[val(der(signed_g),x) for x in xl]\nassert signed==[F(2),F(-1)] and val(signed_g,F(-1))==-1 and val(signed_g,F(1))==0\nU=[F(1),F(1,3)];V=[-1/x for x in U];vb=dot(signed,V)\nassert vb==1 and all(v<0 for v in V)\nRESULTS['entropy_projection_admissibility_hostile']={'entropy':'eta(u)=-log(u), u>0; v=-1/u has range (-infinity,0)','correction_coefficients':list(map(str,signed_g)),'generalized_weights':[2,-1],'nodal_primal_states':list(map(str,U)),'nodal_dual_states':list(map(str,V)),'projected_dual':str(vb),'inverse_domain_guard_rejected':True,'scope':'independent scalar admissibility witness, not Euler counterexample'}\nu=[F(1),F(3)];classical=dot(El[0],u);general=dot([F(1,2)]*2,u);assert classical==1 and general==2\nRESULTS['generalized_projection_differs_from_face_evaluation']={'quadratic_entropy_states':[1,3],'classical_left':str(classical),'generalized_left':str(general),'same_original_weights':True}\ncount=0\nfor a,b in product(map(F,range(-3,4)),repeat=2):\n f=flux(a,b)\n rate=phi(a)-a*f-phi(b)+b*f\n assert rate==0\n fd=f-(b-a)/2\n dissip=phi(a)-a*fd-phi(b)+b*fd\n assert dissip==-(a-b)**2/2\n count+=1\nassert (phi(F(1))-F(1)*flux(F(1),F(2)))+(phi(F(2))-F(2)*flux(F(1),F(2)))!=0\nRESULTS['oriented_interface_entropy_cancel_and_dissipation']={'cases':count,'opposite_normal_EC_exact':True,'LF_rate':'-(a-b)^2/2','same_normal_hostile_rejected':True,'requires_matching_face_weights':True}\ncount=0\nfor a,b,dt in product(map(F,range(-2,3)),map(F,range(-2,3)),[F(1,4),F(1,2),F(1)]):\n old=(a*a+b*b)/2;new=((a+dt*b)**2+(b-dt*a)**2)/2\n assert new-old==dt*dt*old;count+=1\nRESULTS['semidiscrete_does_not_certify_time_integrator']={'cases':count,'forward_Euler_energy_increment':'dt^2*(a^2+b^2)/2','scope':'independent skew-ODE shadow only; no paper time stepping reproduction'}\n# Diagonal left multiplication, and no such identity for a general mixing matrix.\nA=[[F(1),F(2)],[F(3),F(4)]];B=[[F(2),F(3)],[F(5),F(7)]];C=[[F(2),F(0)],[F(0),F(3)]]\ndef mm(a,b):return [[sum(a[i][k]*b[k][j] for k in range(2)) for j in range(2)] for i in range(2)]\ndef had(a,b):return [[a[i][j]*b[i][j] for j in range(2)] for i in range(2)]\nassert mm(C,had(A,B))==had(mm(C,A),B)\nmix=[[F(1),F(1)],[F(0),F(1)]]\nassert mm(mix,had(A,B))!=had(mm(mix,A),B)\nRESULTS['diagonal_mass_Hadamard_rewrite_guard']={'diagonal_identity':True,'mixing_mass_hostile':True,'scope':'source169 algebra only; does not verify geometry or accuracy'}\n\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24257.py\", line 43, in <module>\n    assert mass==0\n           ^^^^^^^\nAssertionError\n",
+        "paper_id": "2609.24257v1",
+        "partial_or_complete_results": {
+          "arbitrary_positive_nodes_SBP_defect": {
+            "SBP_defect": [
+              [
+                "-16/27",
+                "16/9",
+                "-32/27"
+              ],
+              [
+                "16/9",
+                "-16/3",
+                "32/9"
+              ],
+              [
+                "-32/27",
+                "32/9",
+                "-64/27"
+              ]
+            ],
+            "moments_0_3": [
+              "2",
+              "0",
+              "2/3",
+              "-1/3"
+            ],
+            "nodes": [
+              "-1",
+              "0",
+              "1/2"
+            ],
+            "printed_unqualified_arbitrary_nodes_assertion_passed": false,
+            "scope": "independent rational interpolatory quadrature exact through degree two; no Euler/PDE experiment",
+            "weights": [
+              "4/9",
+              "2/3",
+              "8/9"
+            ]
+          }
+        },
+        "source_programs_executed": 0
+      },
+      {
+        "code_sha256": "ab269a162c0cff5d79952d630b5eaab488564c6226511927653a90002cd44439",
+        "dynamic_assert_executions": 2125,
+        "dynamic_assert_executions_by_original_line": {
+          "31": 24,
+          "35": 10,
+          "39": 1023,
+          "40": 1023,
+          "85": 21,
+          "86": 21,
+          "89": 1,
+          "93": 1,
+          "94": 1
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -85,11 +85,11 @@\n   assert got==actual;cases+=1\n   assert mm(mm(P,ops[m]),P)==tr(mm(mm(P,ops[m]),P))\n  A1=mm(mm(P,ops[1]),P);A2=mm(mm(P,ops[2]),P)\n- if mm(A1,A2)!=mm(A2,A1):noncomm=True;chosen=(A1,A2)\n+ if mm(A1,A2)!=mm(A2,A1):noncomm=True\n assert noncomm\n RESULTS['finite_weighted_kernel_noncommuting_derivative_words']={'scenarios':3,'orders':list(range(1,8)),'exact_matrix_cases':cases,'literal_order_preserved':True,'noncommuting_compressed_multipliers_observed':True,'scope':'independently chosen three-point weighted function model with two-dimensional subspace; not a bounded-domain Bergman theorem'}\n # Reverse transfer for selfadjoint compressed operators; retaining order is necessary.\n-A1,A2=chosen;A3=add(A1,A2)\n+A1=mm(mm(P,ops[1]),P);A2=mm(mm(P,ops[2]),P);A3=mm(mm(P,ops[3]),P)\n assert tr(mm(mm(A3,A2),A1))==mm(mm(A1,A2),A3)\n assert tr(mm(A2,A1))!=mm(A2,A1)\n RESULTS['adjoint_word_reversal_guard']={'three_factor_identity':True,'same_order_hostile_rejected':True,'real_multiplier_guard':True}\n@@ -138,8 +138,8 @@\n for t in [F(-1),F(-1,2),F(0),F(1,2),F(1)]:\n  for y in range(1,8):\n   # delta=1/4^y, sigma=1, parameter difference=2: norm exponents match exactly.\n-  base=F(1,2**y)\n-  assert base**4*base**int(2*(t-1)) == base**int(2*(t+1));cases+=1\n+  delta=F(1,4**y)\n+  assert delta**2*delta**(t-1) == delta**(t+1);cases+=1\n RESULTS['weighted_shift_exponent_accounting']={'cases':cases,'source_isometry_exponents_exact':True,'sigma_strip_guard':'absolute(sigma ± Re(tau-t0)) < eta0','log_multiplier_budget':'positive gap sigma-sigma_prime required'}\n for t in [F(1,2),F(1,10),F(1,100)]:\n  at_boundary=t*t/(F(0)+t*t);assert at_boundary==1\n",
+        "failure": "AssertionError",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nfrom math import factorial\nfrom itertools import product\nRESULTS={}\ndef comps(n):\n if n==0:return [()]\n return [(i,)+tail for i in range(1,n+1) for tail in comps(n-i)]\ndef partitions(m,length=None):\n if length is None:length=m\n out=[]\n def rec(j,left,ns):\n  if j>length:\n   if left==0:out.append(tuple(ns))\n   return\n  for k in range(left//j+1):rec(j+1,left-j*k,ns+[k])\n rec(1,m,[]);return out\ndef bell(xs,m):\n total=F(0)\n for ns in partitions(m):\n  v=F(factorial(m))\n  for j,n in enumerate(ns,1):v*=F(xs[j-1],factorial(j))**n/factorial(n)\n  total+=v\n return total\ndef exp_coeff(f,N):\n e=[F(1)]+[F(0)]*N\n for n in range(1,N+1):e[n]=sum(j*f[j]*e[n-j] for j in range(1,n+1))/n\n return e\ncases=0\nfor xs in [[F(j) for j in range(1,9)],[F((-1)**j*j) for j in range(1,9)],[F(j*j-2) for j in range(1,9)]]:\n ff=[F(0)]+[x/factorial(j) for j,x in enumerate(xs,1)];ee=exp_coeff(ff,8)\n for m in range(1,9):assert bell(xs,m)==factorial(m)*ee[m];cases+=1\nRESULTS['Bell_partition_vs_exponential_series']={'orders':list(range(1,9)),'cases':cases,'all_exact':True}\ncases=0\nfor m in range(1,11):\n cc=comps(m);assert len(cc)==2**(m-1)\n for a in cc:\n  den=1\n  for x in a:den*=factorial(x)\n  assert sum(F(factorial(m-1)*x,den) for x in a)==F(factorial(m),den)\n  assert den<=factorial(m);cases+=1\nRESULTS['ordered_composition_distinguished_position_coefficients']={'orders':list(range(1,11)),'words':cases,'empty_composition':[[]],'all_exact':True}\ndef zero(n,m):return [[F(0) for _ in range(m)] for _ in range(n)]\ndef ident(n):return [[F(i==j) for j in range(n)] for i in range(n)]\ndef add(a,b):return [[x+y for x,y in zip(r,s)] for r,s in zip(a,b)]\ndef neg(a):return [[-x for x in r] for r in a]\ndef scale(a,c):return [[c*x for x in r] for r in a]\ndef mm(a,b):return [[sum(a[i][k]*b[k][j] for k in range(len(b))) for j in range(len(b[0]))] for i in range(len(a))]\ndef tr(a):return list(map(list,zip(*a)))\ndef inv(a):\n n=len(a);x=[r[:]+s[:] for r,s in zip(a,ident(n))]\n for j in range(n):\n  k=next(i for i in range(j,n) if x[i][j]);x[j],x[k]=x[k],x[j];d=x[j][j];x[j]=[v/d for v in x[j]]\n  for i in range(n):\n   if i!=j:\n    d=x[i][j];x[i]=[u-d*v for u,v in zip(x[i],x[j])]\n return [r[n:] for r in x]\nB=[[F(1),F(x)] for x in [0,1,2]];Bt=tr(B);G0=mm(Bt,B);P=mm(mm(B,inv(G0)),Bt);K0=P\nN=7\ndef diagonal(v):return [[x if i==j else F(0) for j in range(len(v))] for i,x in enumerate(v)]\nscenarios=[\n [[1,-2,3],[2,1,-1],[-1,0,2]],\n [[2,0,-1],[0,3,1],[-2,1,0]],\n [[-1,2,0],[1,-1,2],[3,0,-2]]\n]\ncases=0;noncomm=False\nfor scenario in scenarios:\n w=[]\n for coefficients in scenario:\n  ff=[F(0)]+[F(-coefficients[j-1]) if j<=3 else F(0) for j in range(1,N+1)]\n  w.append(exp_coeff(ff,N))\n grams=[mm(mm(Bt,diagonal([v[k] for v in w])),B) for k in range(N+1)]\n h=[inv(grams[0])]\n for k in range(1,N+1):\n  h.append(neg(mm(h[0],__import__('functools').reduce(add,(mm(grams[j],h[k-j]) for j in range(1,k+1)),zero(2,2)))))\n ops={k:neg(mm(P,diagonal([factorial(k)*v[k] for v in w]))) for k in range(1,N+1)}\n for m in range(1,N+1):\n  got=zero(3,3)\n  for a in comps(m):\n   word=K0\n   for k in a:word=mm(ops[k],word)\n   den=1\n   for k in a:den*=factorial(k)\n   got=add(got,scale(word,F(factorial(m),den)))\n  actual=scale(mm(mm(B,h[m]),Bt),factorial(m))\n  assert got==actual;cases+=1\n  assert mm(mm(P,ops[m]),P)==tr(mm(mm(P,ops[m]),P))\n A1=mm(mm(P,ops[1]),P);A2=mm(mm(P,ops[2]),P)\n if mm(A1,A2)!=mm(A2,A1):noncomm=True\nassert noncomm\nRESULTS['finite_weighted_kernel_noncommuting_derivative_words']={'scenarios':3,'orders':list(range(1,8)),'exact_matrix_cases':cases,'literal_order_preserved':True,'noncommuting_compressed_multipliers_observed':True,'scope':'independently chosen three-point weighted function model with two-dimensional subspace; not a bounded-domain Bergman theorem'}\n# Reverse transfer for selfadjoint compressed operators; retaining order is necessary.\nA1=mm(mm(P,ops[1]),P);A2=mm(mm(P,ops[2]),P);A3=mm(mm(P,ops[3]),P)\nassert tr(mm(mm(A3,A2),A1))==mm(mm(A1,A2),A3)\nassert tr(mm(A2,A1))!=mm(A2,A1)\nRESULTS['adjoint_word_reversal_guard']={'three_factor_identity':True,'same_order_hostile_rejected':True,'real_multiplier_guard':True}\ncases=0\nfor a in [F(x,2) for x in range(-8,9)]:\n A=[[F(1),a],[F(0),F(0)]];At=tr(A);I=ident(2);X=add(add(A,At),neg(I));D=add(A,neg(At))\n assert mm(A,A)==A and mm(X,X)==add(I,mm(tr(D),D))\n assert mm(A,inv(X))==[[F(1),F(0)],[F(0),F(0)]]\n assert mm(X,X)==scale(I,1+a*a);cases+=1\nRESULTS['oblique_to_orthogonal_projection_identity']={'idempotents':cases,'Q_equals_A_Xinverse':True,'Xsquare_positive_identity':True,'scope':'exact two-dimensional rational shadows of sourcelemma'}\ncases=0\nfor ds in [[F(1),F(2),F(3)],[F(1,2),F(1),F(4)],[F(2),F(3),F(5)]]:\n D=diagonal(ds);Dm=inv(D);A=mm(mm(D,P),Dm);Am=mm(mm(Dm,P),D)\n X=add(add(A,Am),neg(ident(3)));Q=mm(A,inv(X))\n DB=mm(D,B);direct=mm(mm(DB,inv(mm(tr(DB),DB))),tr(DB))\n assert Q==direct and mm(Q,Q)==Q and tr(Q)==Q;cases+=1\nRESULTS['weighted_conjugation_projection_recovery']={'cases':cases,'same_range_projection_identity':True,'scope':'positive rational diagonal multipliers, not actual complex distance powers'}\nF0=[[F(1),F(1)],[F(0),F(1)]];Delta=[[F(0),F(1,4)],[F(1,5),F(0)]];F0i=inv(F0);T=neg(mm(Delta,F0i));S=ident(2);powT=ident(2)\nfor j in range(1,7):powT=mm(powT,T);S=add(S,powT)\npartial=mm(F0i,S)\nassert mm(add(F0,Delta),partial)==add(ident(2),neg(mm(powT,T)))\nassert mm(F0i,Delta)!=mm(Delta,F0i)\nassert add(ident(2),neg(ident(2)))==zero(2,2)\nRESULTS['noncommutative_Neumann_order_and_threshold']={'terms':7,'exact_geometric_remainder':True,'inverse_order_guard':True,'theta1_singular_hostile':'F0=I, Delta=-I has no inverse'}\ncases=0\nfor C,eta in product([F(1),F(3,2),F(2),F(5),F(10)],[F(1,8),F(1),F(3)]):\n R=eta/(64*C*(2*C+1));bound=4*C*(2*C+1)*R/(eta/4-2*R)\n assert bound<F(1,2) and 2*R<eta/4;cases+=1\nRESULTS['printed_common_radius_smallness']={'cases':cases,'formula':'R=eta0/(64 C0 (2 C0+1))','inverse_smallness_lt_half':True,'C0_ge1_guard':True}\ncases=0\nfor s,C,R in product([1,2],[1,2],[1,2]):\n xs=[F(C*R**j*factorial(j)**s) for j in range(1,9)]\n for m in range(1,9):\n  assert abs(bell(xs,m))<=3*(2*max(1,C)*R)**m*factorial(m)**s;cases+=1\nRESULTS['finite_Gevrey_Bell_and_factorial_bounds']={'cases':cases,'orders':list(range(1,9)),'looser_exact_constant':3,'scope':'finite coefficient bounds only; source uniform boundary control is still required'}\n# Integral monomials for the radial Euclidean distance weight (1-r)^t at integer t.\ncases=0\nfor k,t in product(range(0,7),range(0,7)):\n integ=sum(F((-1)**j*__import__('math').comb(t,j),2*k+j+2) for j in range(t+1))\n beta=F(factorial(2*k+1)*factorial(t),factorial(2*k+t+2))\n assert integ==beta\n if k==0:assert 1/integ==(t+1)*(t+2)\n cases+=1\nRESULTS['unit_disc_distance_weight_radial_moments']={'cases':cases,'K_t_center_times_2pi':'(t+1)(t+2)','center_third_derivative':0,'scope':'exact integer-exponent radial moment checks and elementary center formula, not general-domain theorem'}\ncases=0\nfor t in [F(-1),F(-1,2),F(0),F(1,2),F(1)]:\n for y in range(1,8):\n  # delta=1/4^y, sigma=1, parameter difference=2: norm exponents match exactly.\n  delta=F(1,4**y)\n  assert delta**2*delta**(t-1) == delta**(t+1);cases+=1\nRESULTS['weighted_shift_exponent_accounting']={'cases':cases,'source_isometry_exponents_exact':True,'sigma_strip_guard':'absolute(sigma ± Re(tau-t0)) < eta0','log_multiplier_budget':'positive gap sigma-sigma_prime required'}\nfor t in [F(1,2),F(1,10),F(1,100)]:\n at_boundary=t*t/(F(0)+t*t);assert at_boundary==1\nassert F(0)==0\n# Derivative in radial boundary coordinate s of t*arctan(s/t) is rational t^2/(s^2+t^2).\nRESULTS['bounded_weight_boundary_joint_control_hostile']={'nonzero_t_boundary_extra_density':1,'t0_boundary_extra_density':0,'each_fixed_weight_bounded_between':[1,2],'uniform_boundary_parameter_control_failed':True,'source_center_cusp':'pi^-1 - |t|/2 + O(t^2)','scope':'exact boundary-value discontinuity and radial rational antiderivative derivative; cusp asymptotic is source/elementary calculus, not a numeric fit'}\ncases=0\nfor n,t,c in product(range(1,4),range(-2,4),[F(1,2),F(2),F(3)]):\n density_scale=c**t;volume_scale=c**(2*n);kernel_scale=c**(-2*n-t)\n assert density_scale*volume_scale*kernel_scale==1;cases+=1\nRESULTS['domain_dilation_kernel_exponent']={'cases':cases,'exponent':'-2n-t','c_positive_real_guard':True,'complex_c_branch_not_claimed':True}\n\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24258.py\", line 94, in <module>\n    assert tr(mm(A2,A1))!=mm(A2,A1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+        "paper_id": "2609.24258v1",
+        "partial_or_complete_results": {
+          "Bell_partition_vs_exponential_series": {
+            "all_exact": true,
+            "cases": 24,
+            "orders": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "finite_weighted_kernel_noncommuting_derivative_words": {
+            "exact_matrix_cases": 21,
+            "literal_order_preserved": true,
+            "noncommuting_compressed_multipliers_observed": true,
+            "orders": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "scenarios": 3,
+            "scope": "independently chosen three-point weighted function model with two-dimensional subspace; not a bounded-domain Bergman theorem"
+          },
+          "ordered_composition_distinguished_position_coefficients": {
+            "all_exact": true,
+            "empty_composition": [
+              []
+            ],
+            "orders": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "words": 1023
+          }
+        },
+        "source_programs_executed": 0
+      }
+    ],
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

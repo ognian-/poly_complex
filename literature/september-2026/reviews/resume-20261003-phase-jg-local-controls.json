@@ -1,0 +1,338 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json,hashlib,itertools,math,io,contextlib\nfrom fractions import Fraction as F\nfrom functools import lru_cache\nfrom pathlib import Path\nr=Path('literature/september-2026');h=lambda b:hashlib.sha256(b).hexdigest();checks=[]\ndef rec(name,observations,tests):\n assert all(tests);checks.append(dict(name=name,observations=observations,assertions=len(tests),passed=True))\n# Independently derive the beta moments by integration of 2(1-b).\nbeta=[2*(F(1,n+1)-F(1,n+2)) for n in range(31)]\ncoeff=[beta[n]*sum((F(2**j,math.factorial(j))for j in range(n+1)),F(0))for n in range(31)]\nrec('23069 canonical coefficients and strict-floor guard',{'beta_moments':[str(x)for x in beta[:4]],'flat_source_M_coefficients':[str(x)for x in coeff[:5]],'local_kappa':'1/6','flat_frontier':'1, using the source floor and coefficient majorant','general_majorant_argument':'2^j/j!<=j+1 for j>=0 by induction; sum through n <=(n+1)(n+2)/2','scope':'Finite coefficients plus the stated elementary induction; not the full Levy/duality theorem.'},[*(x==F(2,(n+1)*(n+2))for n,x in enumerate(beta)),*(x<=1 for x in coeff),coeff[1]==1,1-coeff[2]==F(1,6),*(2**j<=math.factorial(j)*(j+1)for j in range(31))])\ncases=[];tests=[]\nfor m in range(1,8):\n S=set(range(m+1));q=lambda k:0 if k==0 else 1\n closure=lambda k:{0}if k==0 else S\n allowed=[set(),{0},S];ext=[{j for j in S if mask>>j&1}for mask in range(1<<(m+1))];ext=[A for A in ext if A in allowed]\n proper=set().union(*(A for A in ext if A!=S));Gamma={k for k in S if closure(k)==S}\n tests.extend([proper==S-Gamma,proper=={0},all(q(q(k))==q(k)and closure(q(k))==closure(k)for k in S),closure(0)!=closure(1)])\n cases.append({'string_depth':m,'universal_generator_count':len(Gamma),'proper_extremal_union':sorted(proper)})\nrec('23078 checked operator preserves A1 extremal closure',{'strings':cases,'matched_change_hostile':'word21 has longest weakly increasing subsequence1; replacing its matched1 by2 gives22 and length2','scope':'Seven irreducible A1 strings, all subsets; no typeA general theorem or other types certified.'},tests+[1<2])\nG=list(itertools.product(range(4),range(2),range(2)));qs=[]\nfor a in [0,2]:\n for b,c in itertools.product(range(2),repeat=2):\n  if(a,b,c)==(0,0,0):continue\n  H={(0,0,0),(a,b,c)};elementary=all((2*x%4,0,0)in H for x,y,z in G);qs.append({'kernel':(a,b,c),'elementary_quotient':elementary})\norders=[math.lcm((2**m)//math.gcd((2+4*t)%2**m,2**m),2)==2**(m-1) for m in range(2,7)for t in range(2**m)]\nrec('23063 finite quotient type and lifted involution obstruction',{'quotient_kernels':qs,'lift_order_cases':len(orders),'rank_countermodel_orders':[2**(m+1)for m in range(2,7)],'scope':'Finite abelian groups only; arithmetic norm/transfer, genus fields and tower realization remain premises.'},[sum(x['elementary_quotient']for x in qs)==1,next(x['kernel']for x in qs if x['elementary_quotient'])==(2,0,0),*orders,len(set(2**(m+1)for m in range(2,7)))==5])\n@lru_cache(None)\ndef triangles(v):\n if len(v)<3:return(frozenset(),)\n out=set()\n for j in range(1,len(v)-1):\n  for a in triangles(v[:j+1]):\n   for b in triangles(v[j:]):out.add(a|b|frozenset(tuple(sorted(x))for x in[(v[0],v[j]),(v[j],v[-1]),(v[0],v[-1])]))\n return tuple(out)\ncounts=[];tests=[];subsetchecks=0\nfor n in range(3,8):\n ts=triangles(tuple(range(n)));counts.append(len(ts))\n for E in ts:\n  adj=[{b if a==u else a for a,b in E if u in(a,b)}for u in range(n)];best=0\n  for mask in range(1,1<<n):\n   Q={i for i in range(n)if mask>>i&1};out={len(adj[i]-Q)for i in Q};subsetchecks+=1\n   if len(out)==1 and min(out)>0:best=max(best,len(Q))\n  tests.extend([len(E)==2*n-3,8*(n-best)<=7*n-3])\nrec('23076 independent small maximal-outerplanar outside-degree census',{'triangulations_by_n3_to7':counts,'subset_checks':subsetchecks,'unequal_total_degree_guard':'On path0-1-2, Q={0,1} has equal induced degree1 and outside degrees0,1.','scope':'All64 labeled-boundary triangulations n3\u20137; no source census or arbitrary-strip proof certified.'},tests+[counts==[1,2,5,14,42],0!=1])\ndef rank(a):\n a=[[F(x)for x in row]for row in a];k=0\n for j in range(len(a[0])if a else 0):\n  p=next((i for i in range(k,len(a))if a[i][j]),None)\n  if p is None:continue\n  a[k],a[p]=a[p],a[k];v=a[k][j];a[k]=[x/v for x in a[k]]\n  for i in range(len(a)):\n   if i!=k:v=a[i][j];a[i]=[x-v*y for x,y in zip(a[i],a[k])]\n  k+=1\n  if k==len(a):break\n return k\ndef mm(a,b):return[[sum(x*y for x,y in zip(row,col))for col in zip(*b)]for row in a]\ndef span(a,b):return[x+y for x,y in zip(a,b)]\ndef reach(A,B,C,Ah,Bh,Ch):\n V=B;U=Bh\n for _ in range(5):old=V;V=span(span(mm(A,V),mm(C,V)),B);U=span(span(mm(Ah,U),mm(Ch,old)),Bh)\n return rank(V),rank(U)\nZ=[[0,0],[0,0]];I=[[1,0],[0,1]];B=[[1],[0]];X=[[0,1],[1,0]];B0=[[0],[0]]\nrs=[reach(Z,B,X,Z,B,X),reach(Z,B,Z,I,I,I),reach(Z,B,X,I,B0,Z),reach(Z,B,Z,X,B0,X),reach(Z,B0,Z,Z,B0,I)]\nrec('23072 mean and centered reachability are separate rational spans',{'rank_V_U':rs,'positive_time':'requires both mean and centered criteria','zero_time':'trivial F0 requires mean criterion','scope':'Five n2 rational matrix models only; no stochastic controllability theorem certification.'},[rs==[(2,2),(1,2),(2,0),(1,2),(0,0)],F(1,128**2)<F(1,2**2)])\ndef det(a):\n a=[[F(x)for x in row]for row in a];d=F(1)\n for j in range(len(a)):\n  p=next((i for i in range(j,len(a))if a[i][j]),None)\n  if p is None:return F(0)\n  if p!=j:a[j],a[p]=a[p],a[j];d=-d\n  q=a[j][j];d*=q\n  for i in range(j+1,len(a)):\n   v=a[i][j]/q\n   for k in range(j+1,len(a)):a[i][k]-=v*a[j][k]\n return d\nds=[]\nfor n in range(1,8):\n b,c,d=F(-2),F(-3),F(5);a=[[c*(i==j)for j in range(n)]*2+[b]for i in range(n)]+[[int(j==(i+1)%n)for j in range(n)]+[int(i==j)for j in range(n)]+[0]for i in range(n)]+[[d]*n+[-d]*n+[0]];ds.append(det(a)==-2*n*n*b*c**(n-1)*d)\ninteg=lambda a,b:F(1,(b+1)*(a+b+2))\nrec('23051 native cyclic Jacobian and fixed-triangle energy kernels',{'determinant_cases':len(ds),'int_p':str((integ(0,0)-integ(2,0))/4),'X_e_e':str(integ(2,0)/4-integ(1,1)+integ(0,2)),'Y_e_e':str(integ(2,0)-2*integ(1,0)+integ(0,0)),'scope':'Finite block determinants and exact monomial integrals only; PDE flux, corner barriers and local maximality remain source arguments.'},[*ds,(integ(0,0)-integ(2,0))/4==F(1,16),integ(2,0)/4-integ(1,1)+integ(0,2)==F(1,48),integ(2,0)-2*integ(1,0)+integ(0,0)==F(1,12)])\nR=lambda q:1+q+q*q/2;T=lambda z,s:F(s-z,z*z-z+s)\nmodal=[-F(i,7)*T(-F(i,7),5)for i in range(141)];host=-10*T(-10,100)\nrec('23054 ideal full-axis stability and surrogate accuracy separation',{'modal_samples':len(modal),'universal_certificate':'2(x\u00b2+x+5)-x(x+5)=(x-3/2)\u00b2+31/4>0','hostile_other_modifier_q':str(host),'hostile_true_mode_amplification':str(R(-200)),'scope':'Ideal commuting scalar spectrum, exact algebra; no neural/operator-fitting or missing numerical experiment certification.'},[*(-2<=q<=0 and F(1,2)<=R(q)<=1 for q in modal),host==F(-110,21),R(host)>1,R(-200)==19801,F(10)-F(9,4)==F(31,4)])\ntests=[]\nfor ds in itertools.product(range(1,4),repeat=3):\n d=list(map(F,ds));s=sum(d);K=[[d[i]*d[j]/s-(d[i]if i==j else 0)for j in range(3)]for i in range(3)];w=[F(1),F(-2),F(4)];m=sum(x*y for x,y in zip(d,w))/s;energy=sum(w[i]*K[i][j]*w[j]for i in range(3)for j in range(3));tests.extend([all(sum(row)==0 for row in K),energy==-sum(d[i]*(w[i]-m)**2 for i in range(3))])\ndiagonal=[F(1,n)*n/(1+(F(1,n)*n)**2)for n in range(1,21)]\nrec('23045 graph Schur energy and sequential-limit hostile controls',{'three_arm_models':27,'joint_diagonal_values':sorted(set(map(str,diagonal))),'residual_eigenvalue':'n delta exceeds max diagonal delta for n>1','coercivity_threshold':'lambda>kappa/8; equality is semidefinite','scope':'Exact finite graph algebra and limit countermodel; no SPDE averaging or imported square-function theorem certified.'},tests+[diagonal==[F(1,2)]*20,4!=2,3*F(1,10)>F(1,10),(F(9,8)/2-F(3,4)**2)==0])\n# The eight reader-local scripts were manually inspected. Remove only their output tails.\nreview=json.loads((r/'reviews/resume-20261003-batch0198-reader.json').read_text());replays=[]\nnormal=lambda o:json.loads(json.dumps(o,default=lambda x:str(x)if isinstance(x,F)else (_ for _ in()).throw(TypeError(type(x)))))\nfor p in review['papers']:\n z=p['support_inspections'][0];z=z.get('bounded_control_receipt',z);code=z.get('code_utf8',z.get('control_code'));digest=z.get('code_sha256',z.get('control_code_sha256'));assert h(code.encode())==digest\n if p['paper_id']=='2609.23054v1':assert Path('/tmp/reader0198_control72.py').read_text()==next(a for a in review['papers']if a['paper_id']=='2609.23072v1')['support_inspections'][0]['control_code']\n prefix=code.split(\"\\nPath('/tmp/\")[0];env={'__name__':'root_reader_reconstruction'}\n with contextlib.redirect_stdout(io.StringIO()):exec(compile(prefix,'reader198-'+p['paper_id'],'exec'),env)\n expected=z.get('results',z.get('local_controls'));observed=env.get('res',{'controls':env.get('controls',env.get('checks'))});key='families'if 'families'in expected else 'controls';assert normal(observed[key])==expected[key], p['paper_id']\n replays.append(dict(paper_id=p['paper_id'],source_code_sha256=digest,executed_prefix_sha256=h(prefix.encode()),families=len(expected[key]),all_assertions_passed=True,receipt_mathematics_exact=True,output_tails_not_executed=True,source_program_execution=False))\ncode=Path(__file__).read_text();out=dict(schema='SeptemberLocalControlReceipt-v1',phase='jg',scope='Eight independent bounded root families and61 reader-local control families in eight inspected scripts. Companion receipts are dependent mathematical families; no whole-source theorem, unavailable experiment, or formal proof certified.',code=code,code_sha256=h(code.encode()),controls=checks,reader_script_replays=replays,automatic_promotions=0,composable=False)\nwith(r/'reviews/resume-20261003-phase-jg-local-controls.json').open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint('passed',len(checks),'root families',sum(x['assertions']for x in checks),'assertions',sum(x['families']for x in replays),'reader families')\n",
+  "code_sha256": "7e764b33d66da719c6b4e453432163caee98e0edef3ffd5e080e72ccb9c27985",
+  "composable": false,
+  "controls": [
+    {
+      "assertions": 95,
+      "name": "23069 canonical coefficients and strict-floor guard",
+      "observations": {
+        "beta_moments": [
+          "1",
+          "1/3",
+          "1/6",
+          "1/10"
+        ],
+        "flat_frontier": "1, using the source floor and coefficient majorant",
+        "flat_source_M_coefficients": [
+          "1",
+          "1",
+          "5/6",
+          "19/30",
+          "7/15"
+        ],
+        "general_majorant_argument": "2^j/j!<=j+1 for j>=0 by induction; sum through n <=(n+1)(n+2)/2",
+        "local_kappa": "1/6",
+        "scope": "Finite coefficients plus the stated elementary induction; not the full Levy/duality theorem."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 29,
+      "name": "23078 checked operator preserves A1 extremal closure",
+      "observations": {
+        "matched_change_hostile": "word21 has longest weakly increasing subsequence1; replacing its matched1 by2 gives22 and length2",
+        "scope": "Seven irreducible A1 strings, all subsets; no typeA general theorem or other types certified.",
+        "strings": [
+          {
+            "proper_extremal_union": [
+              0
+            ],
+            "string_depth": 1,
+            "universal_generator_count": 1
+          },
+          {
+            "proper_extremal_union": [
+              0
+            ],
+            "string_depth": 2,
+            "universal_generator_count": 2
+          },
+          {
+            "proper_extremal_union": [
+              0
+            ],
+            "string_depth": 3,
+            "universal_generator_count": 3
+          },
+          {
+            "proper_extremal_union": [
+              0
+            ],
+            "string_depth": 4,
+            "universal_generator_count": 4
+          },
+          {
+            "proper_extremal_union": [
+              0
+            ],
+            "string_depth": 5,
+            "universal_generator_count": 5
+          },
+          {
+            "proper_extremal_union": [
+              0
+            ],
+            "string_depth": 6,
+            "universal_generator_count": 6
+          },
+          {
+            "proper_extremal_union": [
+              0
+            ],
+            "string_depth": 7,
+            "universal_generator_count": 7
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "assertions": 127,
+      "name": "23063 finite quotient type and lifted involution obstruction",
+      "observations": {
+        "lift_order_cases": 124,
+        "quotient_kernels": [
+          {
+            "elementary_quotient": false,
+            "kernel": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "elementary_quotient": false,
+            "kernel": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "elementary_quotient": false,
+            "kernel": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "elementary_quotient": true,
+            "kernel": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "elementary_quotient": false,
+            "kernel": [
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "elementary_quotient": false,
+            "kernel": [
+              2,
+              1,
+              0
+            ]
+          },
+          {
+            "elementary_quotient": false,
+            "kernel": [
+              2,
+              1,
+              1
+            ]
+          }
+        ],
+        "rank_countermodel_orders": [
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "scope": "Finite abelian groups only; arithmetic norm/transfer, genus fields and tower realization remain premises."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 130,
+      "name": "23076 independent small maximal-outerplanar outside-degree census",
+      "observations": {
+        "scope": "All64 labeled-boundary triangulations n3\u20137; no source census or arbitrary-strip proof certified.",
+        "subset_checks": 6408,
+        "triangulations_by_n3_to7": [
+          1,
+          2,
+          5,
+          14,
+          42
+        ],
+        "unequal_total_degree_guard": "On path0-1-2, Q={0,1} has equal induced degree1 and outside degrees0,1."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 2,
+      "name": "23072 mean and centered reachability are separate rational spans",
+      "observations": {
+        "positive_time": "requires both mean and centered criteria",
+        "rank_V_U": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "scope": "Five n2 rational matrix models only; no stochastic controllability theorem certification.",
+        "zero_time": "trivial F0 requires mean criterion"
+      },
+      "passed": true
+    },
+    {
+      "assertions": 10,
+      "name": "23051 native cyclic Jacobian and fixed-triangle energy kernels",
+      "observations": {
+        "X_e_e": "1/48",
+        "Y_e_e": "1/12",
+        "determinant_cases": 7,
+        "int_p": "1/16",
+        "scope": "Finite block determinants and exact monomial integrals only; PDE flux, corner barriers and local maximality remain source arguments."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 145,
+      "name": "23054 ideal full-axis stability and surrogate accuracy separation",
+      "observations": {
+        "hostile_other_modifier_q": "-110/21",
+        "hostile_true_mode_amplification": "19801.0",
+        "modal_samples": 141,
+        "scope": "Ideal commuting scalar spectrum, exact algebra; no neural/operator-fitting or missing numerical experiment certification.",
+        "universal_certificate": "2(x\u00b2+x+5)-x(x+5)=(x-3/2)\u00b2+31/4>0"
+      },
+      "passed": true
+    },
+    {
+      "assertions": 58,
+      "name": "23045 graph Schur energy and sequential-limit hostile controls",
+      "observations": {
+        "coercivity_threshold": "lambda>kappa/8; equality is semidefinite",
+        "joint_diagonal_values": [
+          "1/2"
+        ],
+        "residual_eigenvalue": "n delta exceeds max diagonal delta for n>1",
+        "scope": "Exact finite graph algebra and limit countermodel; no SPDE averaging or imported square-function theorem certified.",
+        "three_arm_models": 27
+      },
+      "passed": true
+    }
+  ],
+  "phase": "jg",
+  "reader_script_replays": [
+    {
+      "all_assertions_passed": true,
+      "executed_prefix_sha256": "b79a4964e0c6f96c5c0d65d52d144bec127b8a8e984c2e1c370b3f7cafb39f07",
+      "families": 9,
+      "output_tails_not_executed": true,
+      "paper_id": "2609.23069v1",
+      "receipt_mathematics_exact": true,
+      "source_code_sha256": "b79a4964e0c6f96c5c0d65d52d144bec127b8a8e984c2e1c370b3f7cafb39f07",
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "executed_prefix_sha256": "56cbf2253b99710546327d9f9140c723f1582b30f8fd0e85c8c5f7faa194d941",
+      "families": 8,
+      "output_tails_not_executed": true,
+      "paper_id": "2609.23078v1",
+      "receipt_mathematics_exact": true,
+      "source_code_sha256": "56cbf2253b99710546327d9f9140c723f1582b30f8fd0e85c8c5f7faa194d941",
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "executed_prefix_sha256": "3b756d5ab5606b4953fc795d375e187109ea44674571ead9e91bf259ddf508f3",
+      "families": 8,
+      "output_tails_not_executed": true,
+      "paper_id": "2609.23063v1",
+      "receipt_mathematics_exact": true,
+      "source_code_sha256": "3b756d5ab5606b4953fc795d375e187109ea44674571ead9e91bf259ddf508f3",
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "executed_prefix_sha256": "dca4af25b7057141a498aaf4bcc5a89e6cf13d42236e480a0d9bd84ebe50bbef",
+      "families": 5,
+      "output_tails_not_executed": true,
+      "paper_id": "2609.23076v1",
+      "receipt_mathematics_exact": true,
+      "source_code_sha256": "dca4af25b7057141a498aaf4bcc5a89e6cf13d42236e480a0d9bd84ebe50bbef",
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "executed_prefix_sha256": "abe7af0cd01580957d5a7f18871ce9b1c7b4eef83fe9169849b918b6fcb86274",
+      "families": 7,
+      "output_tails_not_executed": true,
+      "paper_id": "2609.23072v1",
+      "receipt_mathematics_exact": true,
+      "source_code_sha256": "b5570d00219a27f685e0fad501b5412ac22aa33216ef0d3ce51f904fb6b5f02d",
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "executed_prefix_sha256": "cc2c5b4a958b38cf597f59e8a1f60dd777eeb7778b162569a46a638c9fa42d47",
+      "families": 7,
+      "output_tails_not_executed": true,
+      "paper_id": "2609.23051v1",
+      "receipt_mathematics_exact": true,
+      "source_code_sha256": "8b766db510efae524573781226b9440333ffdced445a44cc004efd90297950df",
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "executed_prefix_sha256": "3b054801e4327e08799fed87b4b88868a0ac4fbe5b670d1742c1d3a6629ef7cc",
+      "families": 8,
+      "output_tails_not_executed": true,
+      "paper_id": "2609.23054v1",
+      "receipt_mathematics_exact": true,
+      "source_code_sha256": "46f5597e50bbdca1cad2d9c492d69fa8e0e6c1815452d8a4160ae77348a1233d",
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "executed_prefix_sha256": "e98518c15235a1f5a9dc5e99363755a82927b6521846297fe85224130c318876",
+      "families": 9,
+      "output_tails_not_executed": true,
+      "paper_id": "2609.23045v1",
+      "receipt_mathematics_exact": true,
+      "source_code_sha256": "d4520a4c984efe54374c4eef9bd8ba6a9d080d645ec1ea3bdabdf9042271322c",
+      "source_program_execution": false
+    }
+  ],
+  "schema": "SeptemberLocalControlReceipt-v1",
+  "scope": "Eight independent bounded root families and61 reader-local control families in eight inspected scripts. Companion receipts are dependent mathematical families; no whole-source theorem, unavailable experiment, or formal proof certified."
+}

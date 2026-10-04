@@ -1,0 +1,233 @@
+{
+  "schema": "SeptemberBoundedLocalControls-v1",
+  "phase": "ju",
+  "controls": [
+    {
+      "paper_id": "2609.23562v1",
+      "family": "Direct finite-sum parity recurrence and excluded prime",
+      "scope": "Independent combination enumeration; no all-prime A quotient or imported terminal theorem.",
+      "cases": 335,
+      "assertions": 336,
+      "passed": true
+    },
+    {
+      "paper_id": "2609.23595v1",
+      "family": "Rational projection crossing and upward-cut direction",
+      "scope": "Fresh rational projection blocks and explicit cube measures; no all-dimension Halmos/max-flow theorem.",
+      "cases": 134,
+      "assertions": 14251,
+      "passed": true
+    },
+    {
+      "paper_id": "2609.23559v1",
+      "family": "Two trace bounds, residual Gram and TY square orbits",
+      "scope": "Independent exact obstruction arithmetic; tensor realization and module-category identification remain source debts.",
+      "cases": 19,
+      "assertions": 19,
+      "passed": true
+    },
+    {
+      "paper_id": "2609.23581v1",
+      "family": "Explicit normalized Jordan words",
+      "scope": "Fresh scalar rectangular blocks and arbitrary-bracketing identity; no all-field structure or Albert embedding proof.",
+      "cases": 84,
+      "assertions": 408,
+      "passed": true
+    },
+    {
+      "paper_id": "2609.23567v1",
+      "family": "Normalization defects and Catalan parse coefficients",
+      "scope": "Different Bernoulli rays and exact recurrence; no general grammar hierarchy or statistical likelihood claim.",
+      "cases": 55,
+      "assertions": 87,
+      "passed": true
+    },
+    {
+      "paper_id": "2609.23584v1",
+      "family": "Independent cellwise modular array checking",
+      "scope": "Chosen finite bases only; source decode and imported packing/nonexistence still excluded.",
+      "cases": 18,
+      "assertions": 126,
+      "passed": true
+    },
+    {
+      "paper_id": "2609.23588v1",
+      "family": "Support-density first derivative and strictness",
+      "scope": "Fresh formal first-order jets and exact radial powers; no PDE existence/regularity theorem.",
+      "cases": 188,
+      "assertions": 189,
+      "passed": true
+    },
+    {
+      "paper_id": "2609.23593v1",
+      "family": "Kernel symmetrization, form decomposition and scaling",
+      "scope": "Fresh five-node kernels and signed potentials; no completed form, endpoint or Weyl certificate.",
+      "cases": 164,
+      "assertions": 272,
+      "passed": true
+    },
+    {
+      "paper_id": "2609.23572v1",
+      "family": "Four-row redundant frame and weighted exponents",
+      "scope": "New rational frame with two kernel vectors; no infinite localized or mixed Fock theorem.",
+      "cases": 653,
+      "assertions": 1908,
+      "passed": true
+    },
+    {
+      "paper_id": "2609.23560v1",
+      "family": "Actual polynomial Poisson derivatives and nonabelian action law",
+      "scope": "Fresh monomial bracket coefficients and matrix families; finite topology/oper proofs excluded.",
+      "cases": 1051,
+      "assertions": 1062,
+      "passed": true
+    }
+  ],
+  "code": "import json,itertools,math\nfrom fractions import Fraction as F\nfrom collections import Counter\nfrom pathlib import Path\nout=[];current=None\n\ndef family(pid,name,scope):\n global current\n current={'paper_id':'2609.'+pid+'v1','family':name,'scope':scope,'cases':0,'assertions':0,'passed':True};out.append(current)\ndef case():current['cases']+=1\ndef check(x):\n current['assertions']+=1\n assert x\n\ndef mm(A,B):return [[sum(x*y for x,y in zip(row,col))for col in zip(*B)]for row in A]\ndef plus(A,B):return [[x+y for x,y in zip(a,b)]for a,b in zip(A,B)]\ndef scale(A,q):return [[q*x for x in row]for row in A]\ndef transpose(A):return list(map(list,zip(*A)))\ndef eye(n):return [[F(i==j)for j in range(n)]for i in range(n)]\ndef jordan(A,B):return scale(plus(mm(A,B),mm(B,A)),F(1,2))\ndef mv(A,x):return [sum(a*b for a,b in zip(row,x))for row in A]\ndef trace(A):return sum(A[i][i]for i in range(len(A)))\n\nfamily('23562','Direct finite-sum parity recurrence and excluded prime','Independent combination enumeration; no all-prime A quotient or imported terminal theorem.')\ndef z(p,idx):\n return sum(math.prod(pow(a,-k,p)for a,k in zip(ns,idx))for ns in itertools.combinations(range(1,(p+1)//2),len(idx)))%p\ndef C(k,r,i):\n v=F((-1)**(r-1)*math.comb(k-r,r-1)*math.comb(r-1,i-1),4**(r-1))\n for j in range(min(i,r-i)):v*=F(k-2*j,k-2*r+2+2*j)\n return v\nfor k in range(3,24,2):\n for r in range(2,(k+1)//2+1):\n  for i in range(1,r):case();check((r-i)*C(k,r,i)+i*C(k,r,i+1)+F(k-2*r+3,2)*C(k,r-1,i)==0)\nfor p in [13,17,19]:\n for a,b in itertools.product(range(1,5),repeat=2):case();check((z(p,[a])*z(p,[b])-z(p,[a,b])-z(p,[b,a])-z(p,[a+b]))%p==0)\ncase();check(z(11,[10])==5);check(sum(z(11,idx)for idx in itertools.product(range(2,5),repeat=4)if sum(idx)==10)%11==7)\n\nfamily('23595','Rational projection crossing and upward-cut direction','Fresh rational projection blocks and explicit cube measures; no all-dimension Halmos/max-flow theorem.')\nfor t in [F(i,7)for i in range(-6,7)]:\n c=(1-t*t)/(1+t*t);s=2*t/(1+t*t);P=[[F(1),F(0)],[F(0),F(0)]];Q=[[c*c,c*s],[c*s,s*s]];B=mm(mm(P,Q),P)\n case();check(mm(Q,Q)==Q);check(trace(B)-trace(mm(B,B))==c*c*s*s);check(c*c+s*s==1)\nfor n in range(1,5):\n N=2**n;downsets=[]\n for cut in range(2**N):\n  D={u for u in range(N)if cut>>u&1}\n  if all(v in D for u in D for v in range(N)if v&u==v):downsets.append(D)\n for x,y in itertools.product(range(N),repeat=2):\n  if x&y!=x:continue\n  case()\n  for D in downsets:check(int(x in D)>=int(y in D))\ncase();check(0<1)\n\nfamily('23559','Two trace bounds, residual Gram and TY square orbits','Independent exact obstruction arithmetic; tensor realization and module-category identification remain source debts.')\nfor a in range(6):case();check(not(24-5*a<=12 and 4+5*a<=12))\nfor x in range(3):\n for y in range(4):\n  z0=5-x-y;N=21-x*x-y*y-z0*z0;M=21-(2-x)**2-(3-y)**2-(5-z0)**2\n  case();check(N<0 or M<0 or (10-2*x-y)**2>4*N or (3+2*x+y)**2>4*M)\ncase();check({frozenset(k*r*r%5 for r in range(1,5))for k in range(1,5)}=={frozenset([1,4]),frozenset([2,3])})\n\nfamily('23581','Explicit normalized Jordan words','Fresh scalar rectangular blocks and arbitrary-bracketing identity; no all-field structure or Albert embedding proof.')\nfor b,c in itertools.product([F(i,3)for i in range(-4,5)],repeat=2):\n es=[[[1,0],[8*c,0]],[[0,8*b],[0,1]],[[1,0],[0,0]],[[0,0],[0,1]]];Y=es[0]\n case()\n for E in es:check(mm(E,E)==E)\n for E in es[1:]:Y=jordan(Y,E)\n check(Y==[[0,b],[c,0]])\nfor q in [F(-3),F(2,7),F(5)]:case();check(jordan([[2,0],[0,1]],[[q/2,0],[0,q]])==scale(eye(2),q))\n\nfamily('23567','Normalization defects and Catalan parse coefficients','Different Bernoulli rays and exact recurrence; no general grammar hierarchy or statistical likelihood claim.')\nfor k in range(1,12):case();check((k+1)*F(1,3*(k+1))==F(1,3));check(F(1,4*k)*F(1,3*(k+1))/F(3,4)==F(1,9*k*(k+1)))\nfor r in [F(1,3),F(2,5),F(3,4)]:\n for n in range(2,9):\n  shorter=sum((1-r)*r**(j-1)for j in range(1,n));reach=r**(n-2);case();check(shorter+reach==1+(1-r)*r**(n-2));check(shorter+reach>1)\nP=[F(0),F(1,2)]\nfor n in range(2,25):P.append(sum(P[j]*P[n-j]for j in range(1,n))/2);case();check(P[n]==F(math.comb(2*n-2,n-1),n*2**(2*n-1)))\n\nfamily('23584','Independent cellwise modular array checking','Chosen finite bases only; source decode and imported packing/nonexistence still excluded.')\nfor k in range(5,23):\n A=[[(4*((j-((i-p)%4)*p)%k)+(i-p)%4)for p in range(3)for j in range(k)]for i in range(4)]\n rows=list(map(set,A));cols=[{A[i][j]for i in range(4)}for j in range(3*k)];rep=Counter(q for row in A for q in row)\n case();check(len(rep)==4*k);check(set(rep.values())=={3});check(all(len(r)==3*k for r in rows));check(all(len(c)==4 for c in cols));check(all(len(rows[i]&rows[j])==2*k for i in range(4)for j in range(i)));check(all(len(r&c)==3 for r in rows for c in cols));check((max(len(cols[i]&cols[j])for i in range(3*k)for j in range(i))<=1)==(k!=6))\n\nfamily('23588','Support-density first derivative and strictness','Fresh formal first-order jets and exact radial powers; no PDE existence/regularity theorem.')\nfor h,d,phi,e in itertools.product([F(1),F(3,2)],[F(-2),F(1,3)],[F(-1),F(2)],[F(1,5),F(3)]):\n dx=d*phi+h*e;dh=h*phi;case();check(2*(d*dx+h*dh)==2*phi*(d*d+h*h)+2*h*d*e)\nfor n,p,q in itertools.product(range(2,6),range(-3,3),range(-5,2)):case();check((1-p)+(q-n)+(n-1)==q-p)\nfor r in [F(1,2),F(2),F(5)]:case();check(r**(-1-(-1))==1)\ncase();check(1-F(-5)+F(-1-2,2)==F(9,2));check(not(-1<-2))\n\nfamily('23593','Kernel symmetrization, form decomposition and scaling','Fresh five-node kernels and signed potentials; no completed form, endpoint or Weyl certificate.')\nfor seed in range(1,8):\n u=[F((seed+i)%7-3,seed+1)for i in range(5)];w=[[F((i+j+seed)%5+1)if i!=j else F(0)for j in range(5)]for i in range(5)]\n b=sum(u[i]*(u[i]-u[j])*w[i][j]for i,j in itertools.product(range(5),repeat=2));s=sum((u[i]-u[j])**2*w[i][j]for i,j in itertools.product(range(5),repeat=2));case();check(2*b==s)\nfor mu,Pp,Pm in itertools.product([F(-2,3),F(0),F(5,2)],range(4),range(4)):\n H,tail,rho,shift=F(11),F(2),F(3),F(7);norm=H+2*mu*Pp+shift;E=H-tail+rho-1+2*mu*(Pp-Pm);case();check(E==norm-tail+rho-1-shift-2*mu*Pm)\nfor N,mu,t in itertools.product(range(1,5),[F(-2,3),F(0),F(5,2)],range(-4,5)):\n case();check(N+2*F(-N,2)==0);check(-2*t-2*mu*t==-2*(1+mu)*t)\ncase();check(not(F(1,3)<F(1,4)and F(1,3)>F(1,4)))\n\nfamily('23572','Four-row redundant frame and weighted exponents','New rational frame with two kernel vectors; no infinite localized or mixed Fock theorem.')\nC0=[[F(1),0],[0,F(1)],[F(1),F(1)],[F(1),F(-1)]];S0=scale(transpose(C0),F(1,3));P0=mm(C0,S0)\ncase();check(mm(S0,C0)==eye(2));check(mm(P0,P0)==P0)\nfor c in itertools.product(range(-2,3),repeat=4):\n pc=mv(P0,c);res=[c[i]-pc[i]for i in range(4)];case();check([pc[i]+res[i]for i in range(4)]==list(c));check(mv(S0,c)==mv(S0,pc));check(not(all(v==0 for v in mv(S0,c)+res))or all(v==0 for v in c))\nfor h in [[-1,-1,1,0],[-1,1,0,1]]:case();check(mv(S0,h)==[0,0]);check(mv(P0,h)==[0,0,0,0]);check(any(h))\nfor a,b in itertools.product([F(0),F(1,3),F(1),F(3,2),F(4)],repeat=2):case();check(b-a==-(max(0,1-b)-max(0,1-a))-(max(0,a-1)-max(0,b-1)))\n\nfamily('23560','Actual polynomial Poisson derivatives and nonabelian action law','Fresh monomial bracket coefficients and matrix families; finite topology/oper proofs excluded.')\nfor p in [3,5,7,11]:\n for a,b in itertools.product(range(2*p+2),repeat=2):\n  # {x^a y^b,x}=-b*x^a*y^(b-1), {x^a y^b,y}=a*x^(a-1)*y^b.\n  bx={}if b%p==0 else {(a,b-1):(-b)%p};by={}if a%p==0 else {(a-1,b):a%p}\n  case();check((not bx and not by)==(a%p==0 and b%p==0))\nfor d in [F(2),F(3),F(5,2)]:\n g=[[d,0],[0,1/d]];gi=[[1/d,0],[0,d]];E=[[0,1],[0,0]];seq=mm(mm(g,E),gi);case();check(seq[0][1]==d*d);check(seq!=E)\nfor n in range(-8,0):\n correct=[(j+n,-j)for j in range(-n+1)];literal=[(j+n,-j)for j in range(n,1)];case();check(all(max(x)<=0 for x in correct));check(any(max(x)>0 for x in literal))\n\nPath('/tmp/poly-september-0213-root-local-controls.json').open('x').write(json.dumps(out,indent=2)+'\\n')\nprint('root families',len(out),'assertions',sum(x['assertions']for x in out),'cases',sum(x['cases']for x in out))\n",
+  "code_sha256": "3cfbde41d4c9772ce61f1c8ac86954732166f7fde45a736c428d16b30b1e30da",
+  "reader_script_replays": [
+    {
+      "paper_id": "2609.23559v1",
+      "code_sha256": "f55941591004f9bbe5c722b086d54a311f4bfbc3293da84b50555cc883a1e10c",
+      "reader_code_lines_fully_reviewed": 125,
+      "families": 9,
+      "canonical_replay_equal": true,
+      "elapsed_seconds": 0.143,
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23562v1",
+      "code_sha256": "7bf361c93be27f63d70f4624154010c14542540771cc94affa50a9feff50d307",
+      "reader_code_lines_fully_reviewed": 171,
+      "families": 11,
+      "canonical_replay_equal": true,
+      "elapsed_seconds": 0.125,
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23567v1",
+      "code_sha256": "37a038bb013506f443557ebe137646284d81d451258516b4d486577d7bc7335e",
+      "reader_code_lines_fully_reviewed": 111,
+      "families": 13,
+      "canonical_replay_equal": true,
+      "elapsed_seconds": 0.028,
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23572v1",
+      "code_sha256": "c7b1f7d116f4fbc14da3219c76a5057731c45d82d647362c5dd6496d1874138b",
+      "reader_code_lines_fully_reviewed": 89,
+      "families": 10,
+      "canonical_replay_equal": true,
+      "elapsed_seconds": 0.044,
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23581v1",
+      "code_sha256": "ec3e37f1d93ed22c3a9acd43e322caff3b15c3c10fe04093a90a7f0db31d8ab0",
+      "reader_code_lines_fully_reviewed": 162,
+      "families": 13,
+      "canonical_replay_equal": true,
+      "elapsed_seconds": 1.014,
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23584v1",
+      "code_sha256": "9c607d82d71aa2b0fd3319de7d84c1cab73854dafdfe6a2e2d4feeebf410532b",
+      "reader_code_lines_fully_reviewed": 117,
+      "families": 8,
+      "canonical_replay_equal": true,
+      "elapsed_seconds": 0.695,
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23588v1",
+      "code_sha256": "2303fbfb1b5f49c0acd63bb96989585f1e0ceff4f7dbf55a4ea43beb9214d3d1",
+      "reader_code_lines_fully_reviewed": 43,
+      "families": 12,
+      "canonical_replay_equal": true,
+      "elapsed_seconds": 0.002,
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23593v1",
+      "code_sha256": "32f812253f61c184b8ed1686cde1fb265639db5e016281e7531b3240518f43a2",
+      "reader_code_lines_fully_reviewed": 47,
+      "families": 13,
+      "canonical_replay_equal": true,
+      "elapsed_seconds": 0.002,
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23595v1",
+      "code_sha256": "0b4d7342423b6d63a88c10d0a4b6142f7918335e60b640ad9f1eea9a221cf544",
+      "reader_code_lines_fully_reviewed": 198,
+      "families": 10,
+      "canonical_replay_equal": true,
+      "elapsed_seconds": 1.16,
+      "source_program_execution": false
+    }
+  ],
+  "helper_control_replays": [
+    {
+      "paper_id": "2609.23560v1",
+      "families": 21,
+      "code_sha256": "949290e25bb94020c3260c58ec9f8b00baf8b8e2775e2fb24ec16a80b7ae547a",
+      "code_lines_fully_reviewed": 121,
+      "canonical_replay_equal": true,
+      "scope_qualification": "Several records are explanatory or duplicate logical-condition shadows, including cotangent_poisson_monomials; replay is not an independent infinite mathematical proof."
+    }
+  ],
+  "original_reader_failed_control_replays": [
+    {
+      "paper_id": "2609.23562v1",
+      "code_sha256": "359b5cc2f1fac1dadeb352ec96fec1cbd236b8a1b499828ffc055da4b82ba309",
+      "failure_reproduced": true,
+      "code_review": "Full successful code plus exact complete unified differences manually read; original computations and failed assertion preserved.",
+      "finite_exception": {
+        "depth": 4,
+        "even_depth_one_weight10": 5,
+        "lhs": 7,
+        "p": 11,
+        "rhs": 3,
+        "weight": 10
+      }
+    },
+    {
+      "paper_id": "2609.23572v1",
+      "code_sha256": "f142077dea2e5e013dfa3a6ac3ea97f32f8d10814289973ec610247458f33aa0",
+      "failure_reproduced": true,
+      "code_review": "Full successful code plus exact complete unified differences manually read; original computations and failed assertion preserved.",
+      "finite_exception": {
+        "P_times_hostile": [
+          0,
+          0,
+          0
+        ],
+        "S_times_hostile": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "root_failed_attempt": {
+    "code_path": "/tmp/poly-september-0213-root-controls-failed-v1.py",
+    "code_sha256": "037a452d46f511751197fe7422edb382c7047597e339cb26464c4bb7608fb2de",
+    "failure": "AssertionError in maximal-height weight10 diagnostic: root independently enumerated only one4+three2 patterns and omitted two3+two2 patterns. Original reader exception remains7; source not falsified.",
+    "repair": "Enumerate all length4 compositions of10 with every part at least2. Cache the unchanged set of downsets once per cube size for replay efficiency.",
+    "source_theorem_falsified": false,
+    "original_code": "import json,itertools,math\nfrom fractions import Fraction as F\nfrom collections import Counter\nfrom pathlib import Path\nout=[];current=None\n\ndef family(pid,name,scope):\n global current\n current={'paper_id':'2609.'+pid+'v1','family':name,'scope':scope,'cases':0,'assertions':0,'passed':True};out.append(current)\ndef case():current['cases']+=1\ndef check(x):\n current['assertions']+=1\n assert x\n\ndef mm(A,B):return [[sum(x*y for x,y in zip(row,col))for col in zip(*B)]for row in A]\ndef plus(A,B):return [[x+y for x,y in zip(a,b)]for a,b in zip(A,B)]\ndef scale(A,q):return [[q*x for x in row]for row in A]\ndef transpose(A):return list(map(list,zip(*A)))\ndef eye(n):return [[F(i==j)for j in range(n)]for i in range(n)]\ndef jordan(A,B):return scale(plus(mm(A,B),mm(B,A)),F(1,2))\ndef mv(A,x):return [sum(a*b for a,b in zip(row,x))for row in A]\ndef trace(A):return sum(A[i][i]for i in range(len(A)))\n\nfamily('23562','Direct finite-sum parity recurrence and excluded prime','Independent combination enumeration; no all-prime A quotient or imported terminal theorem.')\ndef z(p,idx):\n return sum(math.prod(pow(a,-k,p)for a,k in zip(ns,idx))for ns in itertools.combinations(range(1,(p+1)//2),len(idx)))%p\ndef C(k,r,i):\n v=F((-1)**(r-1)*math.comb(k-r,r-1)*math.comb(r-1,i-1),4**(r-1))\n for j in range(min(i,r-i)):v*=F(k-2*j,k-2*r+2+2*j)\n return v\nfor k in range(3,24,2):\n for r in range(2,(k+1)//2+1):\n  for i in range(1,r):case();check((r-i)*C(k,r,i)+i*C(k,r,i+1)+F(k-2*r+3,2)*C(k,r-1,i)==0)\nfor p in [13,17,19]:\n for a,b in itertools.product(range(1,5),repeat=2):case();check((z(p,[a])*z(p,[b])-z(p,[a,b])-z(p,[b,a])-z(p,[a+b]))%p==0)\ncase();check(z(11,[10])==5);check(sum(z(11,idx)for idx in [(4,2,2,2),(2,4,2,2),(2,2,4,2),(2,2,2,4)])%11==7)\n\nfamily('23595','Rational projection crossing and upward-cut direction','Fresh rational projection blocks and explicit cube measures; no all-dimension Halmos/max-flow theorem.')\nfor t in [F(i,7)for i in range(-6,7)]:\n c=(1-t*t)/(1+t*t);s=2*t/(1+t*t);P=[[F(1),F(0)],[F(0),F(0)]];Q=[[c*c,c*s],[c*s,s*s]];B=mm(mm(P,Q),P)\n case();check(mm(Q,Q)==Q);check(trace(B)-trace(mm(B,B))==c*c*s*s);check(c*c+s*s==1)\nfor n in range(1,5):\n N=2**n\n for x,y in itertools.product(range(N),repeat=2):\n  if x&y!=x:continue\n  case()\n  for cut in range(2**N):\n   D={u for u in range(N)if cut>>u&1}\n   if all(v in D for u in D for v in range(N)if v&u==v):check(int(x in D)>=int(y in D))\ncase();check(0<1)\n\nfamily('23559','Two trace bounds, residual Gram and TY square orbits','Independent exact obstruction arithmetic; tensor realization and module-category identification remain source debts.')\nfor a in range(6):case();check(not(24-5*a<=12 and 4+5*a<=12))\nfor x in range(3):\n for y in range(4):\n  z0=5-x-y;N=21-x*x-y*y-z0*z0;M=21-(2-x)**2-(3-y)**2-(5-z0)**2\n  case();check(N<0 or M<0 or (10-2*x-y)**2>4*N or (3+2*x+y)**2>4*M)\ncase();check({frozenset(k*r*r%5 for r in range(1,5))for k in range(1,5)}=={frozenset([1,4]),frozenset([2,3])})\n\nfamily('23581','Explicit normalized Jordan words','Fresh scalar rectangular blocks and arbitrary-bracketing identity; no all-field structure or Albert embedding proof.')\nfor b,c in itertools.product([F(i,3)for i in range(-4,5)],repeat=2):\n es=[[[1,0],[8*c,0]],[[0,8*b],[0,1]],[[1,0],[0,0]],[[0,0],[0,1]]];Y=es[0]\n case()\n for E in es:check(mm(E,E)==E)\n for E in es[1:]:Y=jordan(Y,E)\n check(Y==[[0,b],[c,0]])\nfor q in [F(-3),F(2,7),F(5)]:case();check(jordan([[2,0],[0,1]],[[q/2,0],[0,q]])==scale(eye(2),q))\n\nfamily('23567','Normalization defects and Catalan parse coefficients','Different Bernoulli rays and exact recurrence; no general grammar hierarchy or statistical likelihood claim.')\nfor k in range(1,12):case();check((k+1)*F(1,3*(k+1))==F(1,3));check(F(1,4*k)*F(1,3*(k+1))/F(3,4)==F(1,9*k*(k+1)))\nfor r in [F(1,3),F(2,5),F(3,4)]:\n for n in range(2,9):\n  shorter=sum((1-r)*r**(j-1)for j in range(1,n));reach=r**(n-2);case();check(shorter+reach==1+(1-r)*r**(n-2));check(shorter+reach>1)\nP=[F(0),F(1,2)]\nfor n in range(2,25):P.append(sum(P[j]*P[n-j]for j in range(1,n))/2);case();check(P[n]==F(math.comb(2*n-2,n-1),n*2**(2*n-1)))\n\nfamily('23584','Independent cellwise modular array checking','Chosen finite bases only; source decode and imported packing/nonexistence still excluded.')\nfor k in range(5,23):\n A=[[(4*((j-((i-p)%4)*p)%k)+(i-p)%4)for p in range(3)for j in range(k)]for i in range(4)]\n rows=list(map(set,A));cols=[{A[i][j]for i in range(4)}for j in range(3*k)];rep=Counter(q for row in A for q in row)\n case();check(len(rep)==4*k);check(set(rep.values())=={3});check(all(len(r)==3*k for r in rows));check(all(len(c)==4 for c in cols));check(all(len(rows[i]&rows[j])==2*k for i in range(4)for j in range(i)));check(all(len(r&c)==3 for r in rows for c in cols));check((max(len(cols[i]&cols[j])for i in range(3*k)for j in range(i))<=1)==(k!=6))\n\nfamily('23588','Support-density first derivative and strictness','Fresh formal first-order jets and exact radial powers; no PDE existence/regularity theorem.')\nfor h,d,phi,e in itertools.product([F(1),F(3,2)],[F(-2),F(1,3)],[F(-1),F(2)],[F(1,5),F(3)]):\n dx=d*phi+h*e;dh=h*phi;case();check(2*(d*dx+h*dh)==2*phi*(d*d+h*h)+2*h*d*e)\nfor n,p,q in itertools.product(range(2,6),range(-3,3),range(-5,2)):case();check((1-p)+(q-n)+(n-1)==q-p)\nfor r in [F(1,2),F(2),F(5)]:case();check(r**(-1-(-1))==1)\ncase();check(1-F(-5)+F(-1-2,2)==F(9,2));check(not(-1<-2))\n\nfamily('23593','Kernel symmetrization, form decomposition and scaling','Fresh five-node kernels and signed potentials; no completed form, endpoint or Weyl certificate.')\nfor seed in range(1,8):\n u=[F((seed+i)%7-3,seed+1)for i in range(5)];w=[[F((i+j+seed)%5+1)if i!=j else F(0)for j in range(5)]for i in range(5)]\n b=sum(u[i]*(u[i]-u[j])*w[i][j]for i,j in itertools.product(range(5),repeat=2));s=sum((u[i]-u[j])**2*w[i][j]for i,j in itertools.product(range(5),repeat=2));case();check(2*b==s)\nfor mu,Pp,Pm in itertools.product([F(-2,3),F(0),F(5,2)],range(4),range(4)):\n H,tail,rho,shift=F(11),F(2),F(3),F(7);norm=H+2*mu*Pp+shift;E=H-tail+rho-1+2*mu*(Pp-Pm);case();check(E==norm-tail+rho-1-shift-2*mu*Pm)\nfor N,mu,t in itertools.product(range(1,5),[F(-2,3),F(0),F(5,2)],range(-4,5)):\n case();check(N+2*F(-N,2)==0);check(-2*t-2*mu*t==-2*(1+mu)*t)\ncase();check(not(F(1,3)<F(1,4)and F(1,3)>F(1,4)))\n\nfamily('23572','Four-row redundant frame and weighted exponents','New rational frame with two kernel vectors; no infinite localized or mixed Fock theorem.')\nC0=[[F(1),0],[0,F(1)],[F(1),F(1)],[F(1),F(-1)]];S0=scale(transpose(C0),F(1,3));P0=mm(C0,S0)\ncase();check(mm(S0,C0)==eye(2));check(mm(P0,P0)==P0)\nfor c in itertools.product(range(-2,3),repeat=4):\n pc=mv(P0,c);res=[c[i]-pc[i]for i in range(4)];case();check([pc[i]+res[i]for i in range(4)]==list(c));check(mv(S0,c)==mv(S0,pc));check(not(all(v==0 for v in mv(S0,c)+res))or all(v==0 for v in c))\nfor h in [[-1,-1,1,0],[-1,1,0,1]]:case();check(mv(S0,h)==[0,0]);check(mv(P0,h)==[0,0,0,0]);check(any(h))\nfor a,b in itertools.product([F(0),F(1,3),F(1),F(3,2),F(4)],repeat=2):case();check(b-a==-(max(0,1-b)-max(0,1-a))-(max(0,a-1)-max(0,b-1)))\n\nfamily('23560','Actual polynomial Poisson derivatives and nonabelian action law','Fresh monomial bracket coefficients and matrix families; finite topology/oper proofs excluded.')\nfor p in [3,5,7,11]:\n for a,b in itertools.product(range(2*p+2),repeat=2):\n  # {x^a y^b,x}=-b*x^a*y^(b-1), {x^a y^b,y}=a*x^(a-1)*y^b.\n  bx={}if b%p==0 else {(a,b-1):(-b)%p};by={}if a%p==0 else {(a-1,b):a%p}\n  case();check((not bx and not by)==(a%p==0 and b%p==0))\nfor d in [F(2),F(3),F(5,2)]:\n g=[[d,0],[0,1/d]];gi=[[1/d,0],[0,d]];E=[[0,1],[0,0]];seq=mm(mm(g,E),gi);case();check(seq[0][1]==d*d);check(seq!=E)\nfor n in range(-8,0):\n correct=[(j+n,-j)for j in range(-n+1)];literal=[(j+n,-j)for j in range(n,1)];case();check(all(max(x)<=0 for x in correct));check(any(max(x)>0 for x in literal))\n\nPath('/tmp/poly-september-0213-root-local-controls.json').open('x').write(json.dumps(out,indent=2)+'\\n')\nprint('root families',len(out),'assertions',sum(x['assertions']for x in out),'cases',sum(x['cases']for x in out))\n",
+    "corrected_result": {
+      "families": 10,
+      "assertions": 18658,
+      "cases": 2701,
+      "successful_replay_equal": true
+    }
+  },
+  "root_replay_unchanged_computations_and_assertions": true,
+  "source_program_execution": false,
+  "automatic_promotions": 0,
+  "composable": false,
+  "whole_source_theorems_verified": false
+}

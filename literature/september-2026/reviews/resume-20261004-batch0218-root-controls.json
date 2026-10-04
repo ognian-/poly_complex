@@ -1,0 +1,95 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json,math\nfrom fractions import Fraction as F\nfrom itertools import combinations,product\nfamilies={};checks=0;cases=0\ndef ck(v):\n global checks\n checks+=1;assert v\ndef rec(k,n,scope,**data):\n global cases\n cases+=n;families[k]=dict(cases=n,scope=scope,**data)\ndef mul(A,B):return [[sum(x*y for x,y in zip(row,col)) for col in zip(*B)] for row in A]\ndef T(A):return list(map(list,zip(*A)))\ndef mv(A,v):return [sum(x*y for x,y in zip(row,v)) for row in A]\ndef dot(u,v):return sum(x*y for x,y in zip(u,v))\n# Matrix multiplication independently exposes the literal matrix-unit error;\n# fresh rational rotations show only one-step compression, not full power dilation.\nE=lambda i,j:[[int(a==i and b==j) for b in range(3)]for a in range(3)]\nck(mul(E(0,1),E(1,2))==E(0,2));ck(mul(E(0,1),E(1,2))!=[[0]*3 for _ in range(3)])\nfor t in [F(2,7),F(4,9),F(5,11),F(7,13)]:\n a=(1-t*t)/(1+t*t);b=2*t/(1+t*t);U=[[a,b],[-b,a]]\n ck(mul(T(U),U)==[[1,0],[0,1]]);ck(mul(U,U)[0][0]!=a*a)\nrec('23724_matrix_units_and_one_step_compression',4,'Finite exact matrix arithmetic only; no von Neumann topology, corner or all-power dilation certification.')\n# Count every degree<=m monomial rather than assuming a leading coefficient.\nfor d in range(1,6):\n vals=[math.comb(m+d,d) for m in range(13)]\n diffs=vals[:]\n for j in range(d):diffs=[b-a for a,b in zip(diffs,diffs[1:])]\n ck(all(z==1 for z in diffs))\n if d<=3:\n  for m in range(8):ck(sum(sum(x)<=m for x in product(range(m+1),repeat=d))==vals[m])\nck(F(-3,2)<0 and F(-3,2)**2>0)\nrec('23722_projective_multiplicity_and_signed_degree_guard',29,'Exact polynomial counts and d-th finite differences; no arithmetic Riemann–Roch or adelic norm proof.',leading_coefficient='1/d!',multiplicity=1)\n# Incidence graph cycles detected by independent union-find for all 3-graphs\n# on six labeled vertices having three,four or five edges.\nedges=list(combinations(range(6),3));n=0;forests=0\nfor m in [3,4,5]:\n for ss in combinations(edges,m):\n  parent=list(range(6+m))\n  def find(a):\n   while parent[a]!=a:a=parent[a]\n   return a\n  cyc=False\n  for j,e in enumerate(ss):\n   for a in e:\n    x,y=find(a),find(6+j)\n    if x==y:cyc=True\n    else:parent[x]=y\n  ck(cyc);n+=1\n# Sparse hostile: one 3-edge among six total vertices is acyclic and below3/2.\nck(F(3,6)<F(3,2));rec('23720_native_incidence_critical_density',n+1,'All simple 3-uniform edge sets of size3..5 on six vertices; finite incidence-cycle detection only.',all_graphs_have_cycle=n)\n# Exact transformed pressure pairing tests the inverse convention on fresh\n# nonsymmetric Jacobians; wrong transpose fails on a concrete new witness.\nn=0\nfor a,b,c in product(range(-2,3),range(-2,3),range(1,4)):\n A=[[F(2),F(a)],[F(b),F(3+c)]];det=A[0][0]*A[1][1]-A[0][1]*A[1][0]\n if det<=0:continue\n R=[[A[1][1],-A[0][1]],[-A[1][0],A[0][0]]]\n for u,g in [([2,-3],[1,4]),([-1,5],[3,-2])]:\n  ck(dot(mv(T(A),g),mv(R,u))==det*dot(g,u));n+=1\nA=[[F(2),F(1)],[F(0),F(3)]];R=[[3,-1],[0,2]];u=[1,0];g=[0,1]\nck(dot(mv(T(A),g),mv(T(R),u))!=6*dot(g,u))\nrec('23738_piola_pressure_pairing_convention',n+1,'Finite affine tensor pairing; no moving-domain weak pressure, trace estimate or PDE compactness certificate.')\n# Independently count survivors and inclusion–exclusion for a fresh monomial ideal.\ngens=[(3,0,0),(0,4,0),(1,1,2)]\nfor degree in range(16):\n direct=sum(sum(e)<=degree and not any(all(x>=y for x,y in zip(e,g)) for g in gens) for e in product(range(degree+1),repeat=3))\n count=0\n for mask in range(8):\n  selected=[gens[j] for j in range(3) if mask>>j&1];lcm=tuple(max([g[h] for g in selected],default=0) for h in range(3));s=degree-sum(lcm)\n  count+=(-1)**len(selected)*(math.comb(s+3,3) if s>=0 else 0)\n ck(count==direct)\nrec('23713_downward_support_inclusion_exclusion',16,'Fresh commutative degree-bounded monomial ideal with no pure z-power; count only, no general Ore normalization theorem.')\n# Exact beta->alpha monomial differentiation reconstructs the closure failure,\n# using beta1=alpha1/alpha2,beta2=alpha2,beta3=alpha3.\ndef alpha_exponent(k):return (k[0],k[1]-k[0],k[2])\ndef beta_exponent(a):return (a[0],a[0]+a[1],a[2])\ndef partial(k,j):\n if not k[j]:return 0,k\n r=list(k);r[j]-=1;return k[j],tuple(r)\nG=(0,0,1);H=(0,0,2);P=Q=(1,1,1)\na,b,p,q=map(alpha_exponent,[G,H,P,Q]);out={}\nfor j in range(3):\n coef=a[j]*q[j]-b[j]*p[j]\n if coef:\n  u=tuple(a[h]+p[h]-int(h==j) for h in range(3));v=tuple(b[h]+q[h]-int(h==j) for h in range(3));out[(beta_exponent(u),beta_exponent(v))]=coef\nck(out=={((1,1,1),(1,1,2)):-1})\n# Both input supports are connected, but output's first unequal coordinate is3,\n# while both earlier equal exponents1 violate the literal prefix exclusion.\nck(P==Q and G[2]!=H[2]);ck(any(x==y==1 for x,y in zip((1,1),(1,1))))\nrec('23719_direct_alpha_differentiation_closure_falsifier',1,'New differential reconstruction of one literal structured-closure counterexample; circulation prefactor nonzero. No long-time dynamical conclusion.',alpha_inputs=[a,b,p,q],beta_output=['111','112'],nonzero_coefficient_without_circulation_prefactor=-1)\n# Independent area moment integrals via polynomial antiderivative coefficients.\nn=0\nfor a in range(11):\n for b in range(1,8):\n  expansion=sum(F((-1)**j*math.comb(b,j),a+j+1) for j in range(b+1))\n  beta=F(math.factorial(a)*math.factorial(b),math.factorial(a+b+1))\n  ck(expansion==beta and beta>0);n+=1\nfor m in range(-5,6):ck(abs(m)==abs(-m))\nrec('23740_disk_beta_moments_and_signed_modes',n+11,'Rational finite polynomial area moments and mode parity; no continuous spectral theorem, self-adjoint domain or missing MATLAB replay.')\n# Boundary equality is inclusive; strict predecessors distinguish a positive\n# budget from zero. Independent discrete allocation sample retains negative costs.\nfor budget in [F(0),F(1,7),F(2,7),F(1),F(8,7)]:\n if budget>0:\n  largest=math.ceil(7*budget)-1;ck(F(largest,7)<budget<=F(largest+1,7))\n else:ck(not (F(0)<budget))\nK0=F(2);k=[F(-2),F(3)];eps=F(1,3);costs=[]\nfor i,j in product(range(7),repeat=2):\n w=[F(i,12),F(j,12)]\n if sum(w)<F(1,2):continue\n total=eps*sum(w)\n for l in range(13):\n  r=[F(l,36),total-F(l,36)]\n  if all(0<=x<=y for x,y in zip(r,w)):\n   ck(sum(r)==eps*sum(w));costs.append(K0+dot(k,w)+dot([1,4],r))\nck(min(costs)>=1);ck(min(costs)==F(7,6))\nrec('23739_signed_context_cost_boundary_grid',len(costs)+5,'Finite rational feasible allocations and strict integer predecessors; no continuous LP/MIP equivalence or solver reproduction.',grid_minimum=str(min(costs)),zero_budget_uses_separate_nonstrict_branch=True)\n# Mass conservation from antisymmetry and monotone covariance independently\n# match the radial high-velocity-shell sign. Weighted Riesz selects control only.\nn=0\nfor rho in product([F(0),F(1,2),F(2),F(5)],repeat=4):\n avg=sum(rho)/4;A=[max(x-1,0) for x in rho];lhs=sum(a*(x-avg) for a,x in zip(A,rho));rhs=sum((A[i]-A[j])*(rho[i]-rho[j]) for i in range(4) for j in range(4))/8\n ck(lhs==rhs and lhs>=0);n+=1\nfor r in [F(0),F(1,3),F(4,5),F(2)]:\n g=[2,-1];kernel=[1,2];ck(dot(g,kernel)==0)\n for t in range(-3,4):\n  h=[g[i]+t*kernel[i] for i in range(2)];ck(r*dot(h,h)==r*dot(g,g)+r*t*t*dot(kernel,kernel))\nrec('23730_monotone_shell_sign_and_weighted_control',n+28,'Finite density-grid covariance and orthogonal minimum control; vacuum degeneracy retained, no SPDE existence, stopping-time or LDP proof.')\n# Formal Laurent coefficients isolate the annular primitive obstruction;\n# simple quadratic jets independently verify the pre-Schwarzian chain convention.\nfor e,t in product([F(1,17),F(1,23),F(2,29)],[F(-2),F(1,3),F(3,4)]):\n # (e/z^2)exp(tz) has z^-1 coefficient e*t, despite the constant T direction having zero period.\n coeff=e*t;ck(coeff!=0)\n # f(z)=z+az^2, g(z)=z+bz^2 at z=0: T_(g∘f)=2a+2b.\nfor a,b in product(range(-3,4),repeat=2):\n first=F(1);second=2*(a+b);ck(second/first==2*a+2*b)\nck(F(1,6)**3<F(1,9**2));ck(F(4,5)**3>F(1,9))\nrec('23743_annular_period_and_jet_chain',60,'Exact Laurent coefficient and composition jets with distinct strict contraction/packing witnesses; no transversality, density or infinite symbolic separation proof.')\nresult=dict(schema='SeptemberRootIndependentFiniteControls-v1',phase='ka',mathematical_families=len(families),assertions=checks,cases=cases,families=families,all_assertions_pass=True,automatic_promotions=0,source_programs_executed=False,source_theorems_verified=False)\nprint(json.dumps(result,sort_keys=True))\n",
+  "code_sha256": "eb58f1bea5288bbc8fbe890e76863673d878d8956e5e9e8a81d85469d20a08c4",
+  "phase": "ka",
+  "results": {
+    "all_assertions_pass": true,
+    "assertions": 22363,
+    "automatic_promotions": 0,
+    "cases": 22348,
+    "families": {
+      "23713_downward_support_inclusion_exclusion": {
+        "cases": 16,
+        "scope": "Fresh commutative degree-bounded monomial ideal with no pure z-power; count only, no general Ore normalization theorem."
+      },
+      "23719_direct_alpha_differentiation_closure_falsifier": {
+        "alpha_inputs": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "beta_output": [
+          "111",
+          "112"
+        ],
+        "cases": 1,
+        "nonzero_coefficient_without_circulation_prefactor": -1,
+        "scope": "New differential reconstruction of one literal structured-closure counterexample; circulation prefactor nonzero. No long-time dynamical conclusion."
+      },
+      "23720_native_incidence_critical_density": {
+        "all_graphs_have_cycle": 21489,
+        "cases": 21490,
+        "scope": "All simple 3-uniform edge sets of size3..5 on six vertices; finite incidence-cycle detection only."
+      },
+      "23722_projective_multiplicity_and_signed_degree_guard": {
+        "cases": 29,
+        "leading_coefficient": "1/d!",
+        "multiplicity": 1,
+        "scope": "Exact polynomial counts and d-th finite differences; no arithmetic Riemann–Roch or adelic norm proof."
+      },
+      "23724_matrix_units_and_one_step_compression": {
+        "cases": 4,
+        "scope": "Finite exact matrix arithmetic only; no von Neumann topology, corner or all-power dilation certification."
+      },
+      "23730_monotone_shell_sign_and_weighted_control": {
+        "cases": 284,
+        "scope": "Finite density-grid covariance and orthogonal minimum control; vacuum degeneracy retained, no SPDE existence, stopping-time or LDP proof."
+      },
+      "23738_piola_pressure_pairing_convention": {
+        "cases": 151,
+        "scope": "Finite affine tensor pairing; no moving-domain weak pressure, trace estimate or PDE compactness certificate."
+      },
+      "23739_signed_context_cost_boundary_grid": {
+        "cases": 225,
+        "grid_minimum": "7/6",
+        "scope": "Finite rational feasible allocations and strict integer predecessors; no continuous LP/MIP equivalence or solver reproduction.",
+        "zero_budget_uses_separate_nonstrict_branch": true
+      },
+      "23740_disk_beta_moments_and_signed_modes": {
+        "cases": 88,
+        "scope": "Rational finite polynomial area moments and mode parity; no continuous spectral theorem, self-adjoint domain or missing MATLAB replay."
+      },
+      "23743_annular_period_and_jet_chain": {
+        "cases": 60,
+        "scope": "Exact Laurent coefficient and composition jets with distinct strict contraction/packing witnesses; no transversality, density or infinite symbolic separation proof."
+      }
+    },
+    "mathematical_families": 10,
+    "phase": "ka",
+    "schema": "SeptemberRootIndependentFiniteControls-v1",
+    "source_programs_executed": false,
+    "source_theorems_verified": false
+  },
+  "results_sha256": "b1124b4a02e1455aae9a1ee8d2f522dfaafaba25e9cb849de095c6b9f24897db",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

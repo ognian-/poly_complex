@@ -1,0 +1,995 @@
+{
+  "automatic_promotions": 0,
+  "code": "import ast,collections,hashlib,json\nfrom fractions import Fraction as F\nfrom itertools import product\nfrom pathlib import Path\nV=json.loads(Path('/tmp/poly-september-0237-root-checkpoint-final/reviews/resume-20261004-batch0237-reader.json').read_text())\nR=json.loads(Path('/tmp/poly-september-0237-root-reviewed-cards.json').read_text())\nH=lambda b:hashlib.sha256(b).hexdigest()\nfamilies={}\ndef identity(n):return [[int(i==j) for j in range(n)] for i in range(n)]\ndef add(A,B):return [[a+b for a,b in zip(x,y)] for x,y in zip(A,B)]\ndef neg(A):return [[-a for a in row] for row in A]\ndef mm(A,B):return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]\ndef block(matrix):\n    return [[matrix[i//2][j//2][i%2][j%2] for j in range(2*len(matrix[0]))] for i in range(2*len(matrix))]\nzero=[[0,0],[0,0]];I=identity(2);count=0\nfor s,t,u in product(range(1,4),repeat=3):\n    # Ring coefficients are 2x2 integer matrices; multiplication order matters.\n    A=[[1,s],[0,1]];Ai=[[1,-s],[0,1]]\n    U=[[0,t],[1,0]];W=[[u,0],[1,1]]\n    assert mm(U,W)!=mm(W,U)\n    N=block([[zero,U,W],[zero,zero,W],[zero,zero,zero]])\n    assert mm(mm(N,N),N)==[[0]*6 for _ in range(6)]\n    S=add(add(identity(6),N),mm(N,N));T=add(neg(identity(6)),N)\n    assert mm(T,neg(S))==mm(neg(S),T)==identity(6)\n    b=block([[W],[U],[A]]);c=mm(S,b)\n    B=[[*A[i],*([0]*6)] for i in range(2)]+[[*b[i],*T[i]] for i in range(6)]\n    C=[[*I[i],*([0]*6)] for i in range(2)]+[[*c[i],*identity(6)[i]] for i in range(6)]\n    D=[[*A[i],*([0]*6)] for i in range(2)]+[[0,0,*T[i]] for i in range(6)]\n    Di=[[*Ai[i],*([0]*6)] for i in range(2)]+[[0,0,*neg(S)[i]] for i in range(6)]\n    assert mm(B,C)==D and mm(D,Di)==mm(Di,D)==identity(8)\n    Bi=mm(C,Di);assert mm(B,Bi)==mm(Bi,B)==identity(8)\n    count+=1\nfamilies['ordered_block_elimination_noncommutative_coefficients']={'status':'pass','cases':count,'coefficient_ring':'2x2 integer matrices','lower_block_size':3,'scope':'Finite reconstruction of the separately proved conditional block lemma. All N paths are retained; no direct-finiteness hypothesis or source theorem certification.'}\njet_rows=[]\nfor a,b,c in product(range(-2,3),repeat=3):\n    # Closed-side H(v)=a+b v+c v^2. Reflection 2H(0)-H(-v)\n    # is a+b v-c v^2 on the other side: both value and first jet agree.\n    positive=[F(a),F(b),F(c)];negative=[F(a),F(b),F(-c)]\n    assert positive[:2]==negative[:2]\n    jet_rows.append((a,b,c))\nhostile=[]\nfor k in range(1,10):\n    t=F(1,2**k);beta=t*t;v=t**4\n    # G(beta)=|beta|^(3/2) is C1 with zero first jet but not C2.\n    # In beta=sqrt(v) model, H=t^3, so H/v=1/t is unbounded.\n    quotient=t**3/v;assert quotient==2**k\n    hostile.append(str(quotient))\nfamilies['reflected_C1_boundary_jets_and_C2_guard']={'status':'pass','polynomial_jet_cases':len(jet_rows),'C1_only_hostile_quotients':hostile,'scope':'Reflection algebra checks the extension first jet; the exact acos/exp and clipped-fan limits are proved in the separate conditional hand proof, not sampled here. C1 beta data alone are insufficient; real source coefficient ties and interval certificate remain guarded inputs.'}\nmode_rows=[]\nfor omega in range(1,10):\n    A=omega**2\n    # Formal derivatives of exp(i frequency t) suppress common i^k.\n    # Klein-Gordon residual has coefficient A-frequency^2.\n    literal_residual=A-A*A;correct_residual=A-omega*omega\n    literal_CCR=F(2*A,omega);correct_CCR=F(2*omega,2*omega)\n    assert correct_residual==0 and correct_CCR==1\n    if omega>1:assert literal_residual!=0 and literal_CCR!=1\n    mode_rows.append(dict(omega=omega,A=A,literal_residual=literal_residual,literal_CCR=str(literal_CCR)))\nassert (F(1,2),F(-1,2))!=(F(1,2),F(1,2))\nfamilies['formal_static_modes_frequency_CCR_and_Fourier_sign']={'status':'pass','cases':len(mode_rows),'rows':mode_rows,'scope':'Independent scalar operator-mode derivation at nine positive spectral values; sign of residual is chosen P=d_t^2+A. Does not construct a distributional state, prove positivity on all tests, or repair the causal comparison.'}\nclass Count(ast.NodeTransformer):\n    def visit_Assert(self,node):\n        node=self.generic_visit(node)\n        call=ast.Expr(value=ast.Call(func=ast.Name(id='__root_count__',ctx=ast.Load()),args=[ast.Constant(node.lineno)],keywords=[]))\n        return [ast.copy_location(call,node),node]\nfailed=[];archived=[];allowed={'fractions','itertools','math','functools','collections','json'}\nfor pid,p in V['sources'].items():\n    for key in ('control_failed_attempts','control_prior_versions'):\n        for f in p.get(key,[]):\n            assert any(x['paper_id']==pid for x in R['retained_failed_code_variant_review'])\n            code=f['code'];assert H(code.encode())==f['code_sha256'];tree=ast.parse(code)\n            for node in ast.walk(tree):\n                if isinstance(node,ast.Import):assert all(a.name in allowed for a in node.names)\n                if isinstance(node,ast.ImportFrom):assert node.module in allowed\n                if isinstance(node,ast.Call) and isinstance(node.func,ast.Name):assert node.func.id not in {'open','eval','exec','compile','input','__import__'}\n                if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute):assert node.func.attr not in {'open','read_text','read_bytes','write_text','write_bytes','unlink','mkdir','rename','replace','system','run','Popen'}\n            counter=collections.Counter();ns={'__name__':'root_variant_replay','__root_count__':lambda line:counter.update([line])}\n            error=None\n            try:exec(compile(ast.fix_missing_locations(Count().visit(tree)),'root-variant-'+pid,'exec'),ns)\n            except Exception as e:error=repr(e)\n            actual=json.loads(json.dumps(ns.get('OUTPUT',{}),sort_keys=True))\n            if key=='control_failed_attempts':\n                assert error==f['error'] and actual==f['partial_results']\n                failed.append(dict(paper_id=pid,code_sha256=f['code_sha256'],original_error=error,partial_results=actual,dynamic_assert_executions=sum(counter.values()),original_failure_and_partial_results_reproduced=True))\n            else:\n                assert error is None and actual==f['results']\n                archived.append(dict(paper_id=pid,code_sha256=f['code_sha256'],results=actual,dynamic_assert_executions=sum(counter.values()),archived_results_reproduced=True))\nassert len(failed)==4 and len(archived)==2\nresult=dict(schema='SeptemberRootIndependentControls-v1',families=families,retained_failed_reader_controls=failed,archived_reader_controls=archived,source_programs_executed=0,source_theorems_verified=False,automatic_promotions=0)\nwith Path('/tmp/poly-september-0237-root-controls-final.json').open('x') as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(dict(passed=True,root_families=len(families),retained_original_failures=len(failed),prior_passing_versions=len(archived),failed_dynamic_asserts=sum(x['dynamic_assert_executions'] for x in failed),archived_dynamic_asserts=sum(x['dynamic_assert_executions'] for x in archived))))\n",
+  "code_sha256": "d312e43a25b2985a6d9ad16020ca7b7e0517c25699287ccde6598c830ab14ffd",
+  "family_count": 3,
+  "phase": "kw",
+  "results": {
+    "archived_reader_controls": [
+      {
+        "archived_results_reproduced": true,
+        "code_sha256": "15e61acfc832244eed189cfca8567f6d2ff747ac43070bbe5a1459ae25629925",
+        "dynamic_assert_executions": 91556,
+        "paper_id": "2609.24463v1",
+        "results": {
+          "Turan_independent_integer_rounding": {
+            "cases": 234,
+            "detail": "q2..40 and six successive n>=n0; positivity not a rank computation",
+            "status": "pass"
+          },
+          "asymptotic_residual_density_arithmetic": {
+            "cases": 99,
+            "detail": "q2..100; no claim auxiliary graph exists at small q",
+            "status": "pass"
+          },
+          "authority_scope": {
+            "asymptotic_effectivity": "two rigorously bounded finite q examples do not establish the source universal sufficiently-large-q quantifier",
+            "imports_not_verified": "rigidity theorem, connectivity augmentation min-max, matroid union, linkage and Hakimi; finite arithmetic and n=4 graph controls only",
+            "source_program_executions": 0,
+            "whole_proof_certification": false
+          },
+          "complete_directed_subdivision_survival": {
+            "cases": 104,
+            "detail": "q3..6 abstract disjoint-internal path model; no linkage in an actual source graph certified",
+            "status": "pass"
+          },
+          "even_dimension_Hakimi_count_shadow": {
+            "cases": 240,
+            "detail": "even d2..30; cardinalities x<d, half-degree total defect",
+            "status": "pass"
+          },
+          "explicit_orientation_budget": {
+            "cases": 98,
+            "detail": "q3..100; integer K, two rigidity factors, residual density and greedy neighbor budget",
+            "status": "pass"
+          },
+          "fragment_crossing_edge_bound": {
+            "cases": 368,
+            "detail": "all H/F partitions of every s-connected n=4 graph, s=2,3",
+            "status": "pass"
+          },
+          "half_disjoint_fragment_scaling": {
+            "cases": 64,
+            "detail": {
+              "a": 2,
+              "all_graphs": "all 64 labelled simple n=4 graphs",
+              "b": 3,
+              "recursive_family_states": 7425
+            },
+            "status": "pass"
+          },
+          "independent_C_prescribed_degree_guards": {
+            "cases": 82072,
+            "detail": "q3..50; total defect D, deletion inequality ds<D and all small simple independent-C cardinalities",
+            "status": "pass"
+          },
+          "large_copy_coefficient_cancellation": {
+            "cases": 196,
+            "detail": "d2..8, Delta0..6 and L2,3,7,19; finite algebra shadow of limit, not an augmentation theorem",
+            "status": "pass"
+          },
+          "mixed_defect_weights_partition_one": {
+            "cases": 64,
+            "detail": "all64 dimension triples1..4; sum k_i/K=1",
+            "status": "pass"
+          },
+          "pointwise_deficiency_scaling": {
+            "cases": 546,
+            "detail": "2<=a<=b<=14, integer neighborhood size0..a-1",
+            "status": "pass"
+          },
+          "probabilistic_existence_two_finite_parameters": {
+            "cases": 2,
+            "detail": [
+              {
+                "chebyshev": "20135/40942407",
+                "q": 2000,
+                "r": 2592744,
+                "tail_plus_chebyshev_less_than_one": true
+              },
+              {
+                "chebyshev": "331485/1531715797",
+                "q": 3000,
+                "r": 5809064,
+                "tail_plus_chebyshev_less_than_one": true
+              }
+            ],
+            "status": "pass"
+          },
+          "removable_tree_complete_graph_lower_obstruction": {
+            "cases": 200,
+            "detail": "k1..20,r1..10; edge total below min-degree necessary threshold",
+            "status": "pass"
+          },
+          "rigorous_union_bound_exponential_base": {
+            "cases": 1,
+            "detail": {
+              "base_bound": "<953/1000; factorial tail geometric majorant, no floating e",
+              "e_upper": "2222710781/817689600"
+            },
+            "status": "pass"
+          },
+          "source_sink_C_29_guard": {
+            "cases": 5049,
+            "detail": "q2..100, all deletion sizes0..q-1, both large/small case bound d+1-2s",
+            "status": "pass"
+          },
+          "specialization_one_sided_rank_witness": {
+            "cases": 2,
+            "detail": "noncollinear triangle rank3, collinear rank2: nonzero specialization certifies generic independence; vanishing at one sample does not certify generic dependence",
+            "status": "pass"
+          }
+        }
+      },
+      {
+        "archived_results_reproduced": true,
+        "code_sha256": "ac1a5849c74edd318584d697192d874c7a652a091fd670a6c47fcf77d9d30f5d",
+        "dynamic_assert_executions": 1913,
+        "paper_id": "2609.24465v1",
+        "results": {
+          "CCR_normalization_hostile": {
+            "cases": 4,
+            "details": {
+              "Pauli_Jordan_derivative": 1,
+              "later_2443_derivative": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "printed_commutator_derivative": [
+                "2",
+                "4",
+                "6",
+                "8"
+              ]
+            },
+            "status": "pass"
+          },
+          "Gronwall_missing_factor_hostile": {
+            "cases": 1,
+            "details": {
+              "e_lower_bound": "65/24",
+              "scope": "Eprime=E,E0=1 contradicts literal3017 E(t)<=E0 at t=1; finite-interval exponential constant remains valid"
+            },
+            "status": "pass"
+          },
+          "Lorentz_reflection_involution_and_isometry": {
+            "cases": 125,
+            "details": "3D rational orthonormal frame, inward spacelike unit normal; no geometric propagation certified",
+            "status": "pass"
+          },
+          "Robin_Green_boundary_pairing": {
+            "cases": 125,
+            "details": "same real kappa; different parameters generally leave a boundary flux",
+            "status": "pass"
+          },
+          "different_Robin_parameter_hostile": {
+            "cases": 1,
+            "details": "u=v=1, kappa_u=1,kappa_v=2 gives nonzero Wronskian; equal-parameter guard essential",
+            "status": "pass"
+          },
+          "endpoint_block_determinant_shadow": {
+            "cases": 125,
+            "details": "scalar B and free lower-left entries; no inverse theorem or global branch uniqueness claimed",
+            "status": "pass"
+          },
+          "finite_Taylor_remainder_divisibility": {
+            "cases": 45,
+            "details": "M=0..8 in one normal variable; finite jets do not prove infinite series convergence",
+            "status": "pass"
+          },
+          "finite_reflected_action_normalization": {
+            "cases": 162,
+            "details": "N=1..6, N+1 affine segments sharing reflected squared speed, weights sum one",
+            "status": "pass"
+          },
+          "flat_boundary_matching_nonzero_normal_guard": {
+            "cases": 100,
+            "details": "K=0 only: values/tangential jets agree, normal first derivative reverses; curved K signs remain unaudited",
+            "status": "pass"
+          },
+          "flat_halfspace_reflected_eikonal_and_reversal": {
+            "cases": 225,
+            "details": "positive endpoint heights; branch has one reflection; independent Minkowski polynomial model",
+            "status": "pass"
+          },
+          "future_conormal_sign_and_reversal": {
+            "cases": 36,
+            "details": "signature (-,+,+): raised first covector future iff k0<0; reversed branch lambda changes sign",
+            "status": "pass"
+          },
+          "guarded_trace_absorption_and_kinetic_shift": {
+            "cases": 30,
+            "details": "kappa=0 handled separately; assumes correct maximum-mass and absolute coefficient estimates",
+            "status": "pass"
+          },
+          "null_energy_flux_square_completion": {
+            "cases": 343,
+            "details": "3D orthonormal frame, positive null multiplier; no moving-domain trace theorem established",
+            "status": "pass"
+          },
+          "parity_transport_denominators": {
+            "cases": 228,
+            "details": "odd dimensions have nonzero 2j+4-d; even finite U range ends before zero; d=2 needs separate logarithmic normalization",
+            "status": "pass"
+          },
+          "printed_continuity_homogeneity_hostile": {
+            "cases": 1,
+            "details": "source1193 linear solution seminorm <= C times quadratic input cannot hold for all small scalar rescalings; square root or squared LHS required",
+            "status": "pass"
+          },
+          "printed_ground_evolution_hostile": {
+            "cases": 4,
+            "details": {
+              "A_eigenvalues": [
+                1,
+                4,
+                9,
+                16
+              ],
+              "P_on_exp_iA_coefficient": [
+                0,
+                12,
+                72,
+                240
+              ],
+              "P_on_exp_i_sqrtA_coefficient": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scope": "source2404/2415 versus later2443; scalar spectral mode, not a corrected state theorem"
+            },
+            "status": "pass"
+          },
+          "printed_mass_minimum_bound_hostile": {
+            "cases": 1,
+            "details": "variable nonnegative m² ranges [1,9], source2897 uses minimum1 in lower bound; value9 gives -9 < -1; maximum9 is safe",
+            "status": "pass"
+          },
+          "printed_zero_neighbourhood_cutoff_hostile": {
+            "cases": 1,
+            "details": "line2004 chi=0 on a neighbourhood forces derivative0, contradicting derivative1; chi(z)=z locally satisfies only value0,derivative1",
+            "status": "pass"
+          },
+          "sine_Fourier_oddness_hostile": {
+            "cases": 1,
+            "details": "signed two atoms; the printed plus between delta(k-lambda) and delta(k+lambda) is incompatible with odd sine",
+            "status": "pass"
+          },
+          "time_slice_sign_hostile_and_guarded_identity": {
+            "cases": 16,
+            "details": "source2562 positive advanced term yields (2chi-1)G; correct formal identity uses negative advanced term, as source1244 does",
+            "status": "pass"
+          }
+        }
+      }
+    ],
+    "automatic_promotions": 0,
+    "families": {
+      "formal_static_modes_frequency_CCR_and_Fourier_sign": {
+        "cases": 9,
+        "rows": [
+          {
+            "A": 1,
+            "literal_CCR": "2",
+            "literal_residual": 0,
+            "omega": 1
+          },
+          {
+            "A": 4,
+            "literal_CCR": "4",
+            "literal_residual": -12,
+            "omega": 2
+          },
+          {
+            "A": 9,
+            "literal_CCR": "6",
+            "literal_residual": -72,
+            "omega": 3
+          },
+          {
+            "A": 16,
+            "literal_CCR": "8",
+            "literal_residual": -240,
+            "omega": 4
+          },
+          {
+            "A": 25,
+            "literal_CCR": "10",
+            "literal_residual": -600,
+            "omega": 5
+          },
+          {
+            "A": 36,
+            "literal_CCR": "12",
+            "literal_residual": -1260,
+            "omega": 6
+          },
+          {
+            "A": 49,
+            "literal_CCR": "14",
+            "literal_residual": -2352,
+            "omega": 7
+          },
+          {
+            "A": 64,
+            "literal_CCR": "16",
+            "literal_residual": -4032,
+            "omega": 8
+          },
+          {
+            "A": 81,
+            "literal_CCR": "18",
+            "literal_residual": -6480,
+            "omega": 9
+          }
+        ],
+        "scope": "Independent scalar operator-mode derivation at nine positive spectral values; sign of residual is chosen P=d_t^2+A. Does not construct a distributional state, prove positivity on all tests, or repair the causal comparison.",
+        "status": "pass"
+      },
+      "ordered_block_elimination_noncommutative_coefficients": {
+        "cases": 27,
+        "coefficient_ring": "2x2 integer matrices",
+        "lower_block_size": 3,
+        "scope": "Finite reconstruction of the separately proved conditional block lemma. All N paths are retained; no direct-finiteness hypothesis or source theorem certification.",
+        "status": "pass"
+      },
+      "reflected_C1_boundary_jets_and_C2_guard": {
+        "C1_only_hostile_quotients": [
+          "2",
+          "4",
+          "8",
+          "16",
+          "32",
+          "64",
+          "128",
+          "256",
+          "512"
+        ],
+        "polynomial_jet_cases": 125,
+        "scope": "Reflection algebra checks the extension first jet; the exact acos/exp and clipped-fan limits are proved in the separate conditional hand proof, not sampled here. C1 beta data alone are insufficient; real source coefficient ties and interval certificate remain guarded inputs.",
+        "status": "pass"
+      }
+    },
+    "retained_failed_reader_controls": [
+      {
+        "code_sha256": "c7239b2bf8d1564c8adaf9b1b5e4968f020cce7b270215ea9214b14c0af6a536",
+        "dynamic_assert_executions": 602,
+        "original_error": "AssertionError(('BA', 'A'))",
+        "original_failure_and_partial_results_reproduced": true,
+        "paper_id": "2609.24449v1",
+        "partial_results": {
+          "native_marker_examples": {
+            "cases": 6,
+            "finite_bounds": "Three native periodic maps plus three exact saturation checks.",
+            "status": "pass"
+          },
+          "nonempty_one_sided_obstructions": {
+            "cases": 1020,
+            "finite_bounds": "All binary words lengths1..8; empty opposite head or tail fails saturation. Marker * remains a separate involutive case.",
+            "status": "pass"
+          },
+          "single_marker_local_involution_criterion": {
+            "cases": 10658,
+            "finite_bounds": "49 marker pairs with head/tail lengths0..2; all exact double-radius local binary windows, including empty marker.",
+            "status": "pass"
+          },
+          "unsaturated_periodic_collision_search": {
+            "cases": 1094,
+            "finite_bounds": "All unsaturated markers in previous49-pair domain; period<=8 exact collision search.",
+            "status": "pass",
+            "witnesses": [
+              {
+                "common_image": "B",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "*A",
+                "period": 1
+              },
+              {
+                "common_image": "A",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "*B",
+                "period": 1
+              },
+              {
+                "common_image": "B",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "*AA",
+                "period": 1
+              },
+              {
+                "common_image": "AA",
+                "inputs": [
+                  "AA",
+                  "AB"
+                ],
+                "marker": "*AB",
+                "period": 2
+              },
+              {
+                "common_image": "BB",
+                "inputs": [
+                  "AB",
+                  "BA"
+                ],
+                "marker": "*BA",
+                "period": 2
+              },
+              {
+                "common_image": "A",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "*BB",
+                "period": 1
+              },
+              {
+                "common_image": "B",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "A*",
+                "period": 1
+              },
+              {
+                "common_image": "A",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "B*",
+                "period": 1
+              },
+              {
+                "common_image": "B",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "A*A",
+                "period": 1
+              },
+              {
+                "common_image": "ABAB",
+                "inputs": [
+                  "AABB",
+                  "ABAB"
+                ],
+                "marker": "A*B",
+                "period": 4
+              },
+              {
+                "common_image": "ABAB",
+                "inputs": [
+                  "ABAB",
+                  "ABBA"
+                ],
+                "marker": "B*A",
+                "period": 4
+              },
+              {
+                "common_image": "A",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "B*B",
+                "period": 1
+              },
+              {
+                "common_image": "B",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "A*AA",
+                "period": 1
+              },
+              {
+                "common_image": "AA",
+                "inputs": [
+                  "AA",
+                  "AB"
+                ],
+                "marker": "A*AB",
+                "period": 2
+              },
+              {
+                "common_image": "ABABB",
+                "inputs": [
+                  "AABBB",
+                  "ABABB"
+                ],
+                "marker": "A*BB",
+                "period": 5
+              },
+              {
+                "common_image": "AABAB",
+                "inputs": [
+                  "AABAB",
+                  "AABBA"
+                ],
+                "marker": "B*AA",
+                "period": 5
+              },
+              {
+                "common_image": "BB",
+                "inputs": [
+                  "AB",
+                  "BA"
+                ],
+                "marker": "B*BA",
+                "period": 2
+              },
+              {
+                "common_image": "A",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "B*BB",
+                "period": 1
+              },
+              {
+                "common_image": "B",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "AA*",
+                "period": 1
+              },
+              {
+                "common_image": "BB",
+                "inputs": [
+                  "AB",
+                  "BA"
+                ],
+                "marker": "AB*",
+                "period": 2
+              },
+              {
+                "common_image": "AA",
+                "inputs": [
+                  "AA",
+                  "AB"
+                ],
+                "marker": "BA*",
+                "period": 2
+              },
+              {
+                "common_image": "A",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "BB*",
+                "period": 1
+              },
+              {
+                "common_image": "B",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "AA*A",
+                "period": 1
+              },
+              {
+                "common_image": "AABAB",
+                "inputs": [
+                  "AAABB",
+                  "AABAB"
+                ],
+                "marker": "AA*B",
+                "period": 5
+              },
+              {
+                "common_image": "BB",
+                "inputs": [
+                  "AB",
+                  "BA"
+                ],
+                "marker": "AB*B",
+                "period": 2
+              },
+              {
+                "common_image": "AA",
+                "inputs": [
+                  "AA",
+                  "AB"
+                ],
+                "marker": "BA*A",
+                "period": 2
+              },
+              {
+                "common_image": "ABBAB",
+                "inputs": [
+                  "ABBAB",
+                  "ABBBA"
+                ],
+                "marker": "BB*A",
+                "period": 5
+              },
+              {
+                "common_image": "A",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "BB*B",
+                "period": 1
+              },
+              {
+                "common_image": "B",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "AA*AA",
+                "period": 1
+              },
+              {
+                "common_image": "AABAAAB",
+                "inputs": [
+                  "AAAABAB",
+                  "AABAAAB"
+                ],
+                "marker": "AA*AB",
+                "period": 7
+              },
+              {
+                "common_image": "AABABB",
+                "inputs": [
+                  "AAABBB",
+                  "AABABB"
+                ],
+                "marker": "AA*BB",
+                "period": 6
+              },
+              {
+                "common_image": "BB",
+                "inputs": [
+                  "AB",
+                  "BA"
+                ],
+                "marker": "AB*BA",
+                "period": 2
+              },
+              {
+                "common_image": "ABBBABB",
+                "inputs": [
+                  "ABABBBB",
+                  "ABBBABB"
+                ],
+                "marker": "AB*BB",
+                "period": 7
+              },
+              {
+                "common_image": "AABAAAB",
+                "inputs": [
+                  "AABAAAB",
+                  "AABABAA"
+                ],
+                "marker": "BA*AA",
+                "period": 7
+              },
+              {
+                "common_image": "AA",
+                "inputs": [
+                  "AA",
+                  "AB"
+                ],
+                "marker": "BA*AB",
+                "period": 2
+              },
+              {
+                "common_image": "AABBAB",
+                "inputs": [
+                  "AABBAB",
+                  "AABBBA"
+                ],
+                "marker": "BB*AA",
+                "period": 6
+              },
+              {
+                "common_image": "ABBABBB",
+                "inputs": [
+                  "ABBABBB",
+                  "ABBBBAB"
+                ],
+                "marker": "BB*BA",
+                "period": 7
+              },
+              {
+                "common_image": "A",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "marker": "BB*BB",
+                "period": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "code_sha256": "b2d60a982138a0ef243beb3411b588ecdc4edc9d996d6de682a557e36d6ec30e",
+        "dynamic_assert_executions": 16745,
+        "original_error": "AssertionError()",
+        "original_failure_and_partial_results_reproduced": true,
+        "paper_id": "2609.24458v1",
+        "partial_results": {
+          "annihilation_adjoint_projection": {
+            "cases": 24,
+            "detail": "basis D_j^*D_j=I-E_j; N degree and zero-mode excluded",
+            "status": "pass"
+          },
+          "baby_appendix_B_all_coordinate_pairs": {
+            "cases": 48,
+            "detail": "all 16 basis pairs per three mu values; generator transported through vacuum coordinates",
+            "status": "pass"
+          },
+          "baby_spin_nilpotence_CAR_eta_products": {
+            "cases": 3,
+            "detail": "4x4 real Fraction matrices, ordered negative coordinate before positive; eta polynomial and mixed signs",
+            "status": "pass"
+          },
+          "biased_product_orthonormal_basis": {
+            "cases": 1728,
+            "detail": "n=3, all 27 biases in {1/2,1,2}^3 and 64 basis pairs",
+            "status": "pass"
+          },
+          "bounded_bias_flip_probability": {
+            "cases": 24,
+            "detail": "M>=1; mu in {1/M,1,M}; bound 1/(1+M^4)",
+            "status": "pass"
+          },
+          "conditional_doubled_square_identity": {
+            "cases": 6,
+            "detail": "Appendix A degree-one scaling, all six bias/point cases",
+            "status": "pass"
+          },
+          "intrinsic_carre_du_champ_all_basis_pairs": {
+            "cases": 13824,
+            "detail": "exact pointwise computation from N=sum(I-E_j); no numerical square roots",
+            "status": "pass"
+          },
+          "one_coordinate_necessity_finite_p": {
+            "cases": 12,
+            "detail": [
+              {
+                "mu": "1",
+                "norm_ratio_power_p": "1",
+                "p": 2
+              },
+              {
+                "mu": "2",
+                "norm_ratio_power_p": "289/64",
+                "p": 2
+              },
+              {
+                "mu": "4",
+                "norm_ratio_power_p": "66049/1024",
+                "p": 2
+              },
+              {
+                "mu": "8",
+                "norm_ratio_power_p": "16785409/16384",
+                "p": 2
+              },
+              {
+                "mu": "1",
+                "norm_ratio_power_p": "1",
+                "p": 4
+              },
+              {
+                "mu": "2",
+                "norm_ratio_power_p": "83521/61696",
+                "p": 4
+              },
+              {
+                "mu": "4",
+                "norm_ratio_power_p": "4362470401/267390976",
+                "p": 4
+              },
+              {
+                "mu": "8",
+                "norm_ratio_power_p": "281749955297281/1099243257856",
+                "p": 4
+              },
+              {
+                "mu": "1",
+                "norm_ratio_power_p": "1",
+                "p": 6
+              },
+              {
+                "mu": "2",
+                "norm_ratio_power_p": "24137569/63161344",
+                "p": 6
+              },
+              {
+                "mu": "4",
+                "norm_ratio_power_p": "288136807515649/70094935834624",
+                "p": 6
+              },
+              {
+                "mu": "8",
+                "norm_ratio_power_p": "4729288235396578172929/73768966293301755904",
+                "p": 6
+              }
+            ],
+            "status": "pass"
+          },
+          "p_below_two_Jensen_hostile": {
+            "cases": 1,
+            "detail": "Z takes0,4 equally: (E sqrt Z)^2=1 < E Z=2, rejecting convex p/2 Jensen below p=2",
+            "status": "pass"
+          },
+          "q_colored_gradient_Gram_identity": {
+            "cases": 1020,
+            "detail": "degrees1..4, dimension2 orthogonal base labels, q=-1/2,0,1/2; omitted common i cancels sesquilinearly",
+            "status": "pass"
+          },
+          "q_endpoint_strict_positivity_hostiles": {
+            "cases": 2,
+            "detail": "q=-1 repeated tensor and q=1 antisymmetric difference are null; no endpoint extension",
+            "status": "pass"
+          },
+          "rational_rotation_orientation": {
+            "cases": 3,
+            "detail": "cos=3/5,sin=4/5; x->cx+sy, y->-sx+cy and orthogonality",
+            "status": "pass"
+          },
+          "spectral_Fourier_filter_finite_shadow": {
+            "cases": 27,
+            "detail": "formal cyclic coefficient filter for degrees0..8; degree12 aliases at modulus11, so finite filter cannot prove all-degree projection",
+            "status": "pass"
+          },
+          "unweighted_intrinsic_hostile_distinction": {
+            "cases": 1,
+            "detail": "mu=2, positive point: intrinsic 17/2 versus unweighted 289/64",
+            "status": "pass"
+          }
+        }
+      },
+      {
+        "code_sha256": "913eacf1cbfbb5f84005b88fe3a0d5c0c05cb2532bedb5b5e503e4f12b7a8c1d",
+        "dynamic_assert_executions": 90843,
+        "original_error": "NameError(\"name 'permutations' is not defined\")",
+        "original_failure_and_partial_results_reproduced": true,
+        "paper_id": "2609.24463v1",
+        "partial_results": {
+          "Turan_independent_integer_rounding": {
+            "cases": 234,
+            "detail": "q2..40 and six successive n>=n0; positivity not a rank computation",
+            "status": "pass"
+          },
+          "even_dimension_Hakimi_count_shadow": {
+            "cases": 240,
+            "detail": "even d2..30; cardinalities x<d, half-degree total defect",
+            "status": "pass"
+          },
+          "explicit_orientation_budget": {
+            "cases": 98,
+            "detail": "q3..100; integer K, two rigidity factors, residual density and greedy neighbor budget",
+            "status": "pass"
+          },
+          "fragment_crossing_edge_bound": {
+            "cases": 368,
+            "detail": "all H/F partitions of every s-connected n=4 graph, s=2,3",
+            "status": "pass"
+          },
+          "half_disjoint_fragment_scaling": {
+            "cases": 64,
+            "detail": {
+              "a": 2,
+              "all_graphs": "all 64 labelled simple n=4 graphs",
+              "b": 3,
+              "recursive_family_states": 7425
+            },
+            "status": "pass"
+          },
+          "independent_C_prescribed_degree_guards": {
+            "cases": 82072,
+            "detail": "q3..50; total defect D, deletion inequality ds<D and all small simple independent-C cardinalities",
+            "status": "pass"
+          },
+          "large_copy_coefficient_cancellation": {
+            "cases": 196,
+            "detail": "d2..8, Delta0..6 and L2,3,7,19; finite algebra shadow of limit, not an augmentation theorem",
+            "status": "pass"
+          },
+          "mixed_defect_weights_partition_one": {
+            "cases": 64,
+            "detail": "all64 dimension triples1..4; sum k_i/K=1",
+            "status": "pass"
+          },
+          "pointwise_deficiency_scaling": {
+            "cases": 546,
+            "detail": "2<=a<=b<=14, integer neighborhood size0..a-1",
+            "status": "pass"
+          },
+          "source_sink_C_29_guard": {
+            "cases": 5049,
+            "detail": "q2..100, all deletion sizes0..q-1, both large/small case bound d+1-2s",
+            "status": "pass"
+          }
+        }
+      },
+      {
+        "code_sha256": "8ff735d906cda2266790b02b1490e9920e14f9f296af49de7c555e4c8b004f07",
+        "dynamic_assert_executions": 8427,
+        "original_error": "AssertionError()",
+        "original_failure_and_partial_results_reproduced": true,
+        "paper_id": "2609.24469v1",
+        "partial_results": {
+          "finite_U_closed_reciprocal_identity": {
+            "cases": 24,
+            "details": {
+              "distinct_quadratics": 16,
+              "m": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "scope": "finite inversion-closed truncation; no translation invariance, global convergence or constancy inferred"
+            },
+            "status": "pass"
+          },
+          "generator_weight_compatibility_argument": {
+            "cases": 2784,
+            "details": "(g sigma^-1)(sigma x)=g x, including rational pole markerNone; no unrestricted weight or stabilizer sum certified",
+            "status": "pass"
+          },
+          "inversion_partition_and_normalization_sign": {
+            "cases": 928,
+            "details": "positive-at0 class invariant under normalized inversion; negative-at0 class no sign flip; x≠0",
+            "status": "pass"
+          },
+          "positive_negative_part_correction": {
+            "cases": 21,
+            "details": "(-q)_+=-q+q_+, used to isolate reciprocal remainder",
+            "status": "pass"
+          },
+          "quadratic_transform_and_irrational_root_guards": {
+            "cases": 1092,
+            "details": {
+              "bound": "entries -3..3, determinant ±1; Q=2-x², nonsquare discriminant8",
+              "matrices": 232,
+              "scope": "finite action algebra, not orbit finiteness or convergence"
+            },
+            "status": "pass"
+          },
+          "right_action_composition": {
+            "cases": 1600,
+            "details": "Q^g then action h equals Q^(g h); matrix order is fixed",
+            "status": "pass"
+          }
+        }
+      }
+    ],
+    "schema": "SeptemberRootIndependentControls-v1",
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

@@ -1,0 +1,2148 @@
+{
+  "assertions": 19149,
+  "authority": "independent-finite-control",
+  "automatic_promotions": 0,
+  "batch_id": "batch-0199",
+  "code": "import json, hashlib\nfrom pathlib import Path\nfrom fractions import Fraction as F\nfrom itertools import product\nfrom math import comb\n\nresults=[]\nassertions=0\ndef check(condition):\n global assertions\n assertions+=1\n assert condition\n\ndef record(pid,name,note,data):\n results.append(dict(paper_id='2609.'+pid+'v1',family=name,scope=note,results=data))\n\n# Strict majority is sufficient for every cyclic displacement; equality is not.\ncases=0\nfor n in range(3,12):\n for mask in range(1<<n):\n  S={i for i in range(n)if mask>>i&1}\n  if 2*len(S)<=n:continue\n  for shift in range(n):\n   check(any((i+shift)%n in S for i in S));cases+=1\ncheck(not any((i+1)%8 in {0,2,4,6}for i in {0,2,4,6}))\nrecord('23107','strict-majority cyclic attachments','Finite modular neighbor-pair law and exact equality-threshold falsifier; no Hamiltonicity, toughness or global closure theorem is certified.',dict(cyclic_displacement_cases=cases,half_threshold_falsifier=dict(n=8,neighbors=[0,2,4,6],shift=1)))\n\n# Literal coarse nodes plus upward even increments omit the bottom+1 endpoint.\nparams=[]\nfor L in range(5,16,2):\n for K in range(1,L//2):\n  gaps=[3*L-4*k-2 for k in range(K)for _ in range(L)]\n  check(all(g>1 and g%2 for g in gaps))\n  top=L*K*(3*L-2*K);check(sum(gaps)==top)\n  nodes=[top]\n  for gap in gaps:nodes.append(nodes[-1]-gap)\n  E=2*(3*L)**2;attained={v+e for v in nodes for e in range(0,E+1,2)}\n  check(nodes[-1]==0 and 1 not in attained and top in attained)\n  params.append(dict(L=L,K=K,top=top,fine_even_max=E,missing_bottom_plus_one=True))\nrecord('23106','coarse/fine endpoint parity','Literal finite sweep arithmetic, conditional on legality and independent fine moves. Missing1 refutes the claimed closed-interval inference, not a global asymptotic deck count.',dict(parameter_cases=len(params),cases=params))\n\n# Independent integer Laurent reconstruction of the odd sine identity.\nidentities=[]\nfor s in range(1,13):\n lhs={2*s+1-2*j:(-1)**j*comb(2*s+1,j)for j in range(2*s+2)}\n rhs={}\n for j in range(s+1):\n  c=(-1)**(s+j)*comb(2*s+1,s-j);rhs[2*j+1]=c;rhs[-2*j-1]=-c\n check(lhs==rhs)\n missing=dict(rhs);missing.pop(1);missing.pop(-1);check(missing!=lhs)\n identities.append(dict(s=s,laurent_coefficients=len(lhs),omitted_j0_nonzero=rhs[1]))\nrecord('23119','odd-sine j0 reconstruction','Exact Laurent algebra verifies the finite full coefficient family and diagnoses dropping j=0. It certifies no matrix trace estimate, uniform bound or FPUT dynamics.',dict(cases=identities))\n\n# Common-data right rotations preserve the row Gram but change ordered frames.\ndef mm(A,B):return [[sum(a*b for a,b in zip(row,col))for col in zip(*B)]for row in A]\ndef tr(A):return list(map(list,zip(*A)))\nO=[[F(3,5),F(-4,5)],[F(4,5),F(3,5)]];I=[[F(1),F(0)],[F(0),F(1)]]\ncheck(mm(O,tr(O))==I and O!=I)\nmodels=0\nfor a,b,c,d in product(range(-1,2),repeat=4):\n m=[[F(a),F(b)],[F(c),F(d)]];rot=mm(m,O)\n check(mm(rot,tr(rot))==mm(m,tr(m)))\n check(mm(O,tr(rot))==tr(m));models+=1\npositive=[F(1,j+1)for j in range(1,101)];check(all(x>0 for x in positive));check(min(positive)==F(1,101))\nrecord('23081','right-rotation observation versus target','Exact rational toy observations and Gram identities; finite positive probabilities illustrate why infimum zero does not imply an attained zero. No statistical HDLSS theorem is certified.',dict(rational_models=models,rotation=O,all_sampled_probabilities_positive=True,last_probability=positive[-1]))\n\n# Cardinality and weight objectives differ, even for a three-vertex path.\nweights=[1,100,1];covers=[]\nfor mask in range(8):\n if all((mask>>i&1)or(mask>>(i+1)&1)for i in range(2)):\n  covers.append((mask.bit_count(),sum(weights[i]for i in range(3)if mask>>i&1),mask))\nmincard=min(x[0]for x in covers);minweight=min(x[1]for x in covers)\ncheck(mincard==1 and minweight==2);check(next(x[1]for x in covers if x[2]==2)==100)\ncheck(sum(comb(8,j)for j in [6,7,8])==37);check(comb(8,1)+comb(8,2)==36);check(comb(8,3)+comb(8,4)==126)\ncheck(37+36==73 and 37+126==163 and 73+1+20==94)\nrecord('23094','path objectives and eight-variable arithmetic','The finite path separates cardinality from weight. Native73/163 costs and conditional94 arithmetic retain the imported covering20; neither93 optimum nor the missing covering certificate is verified.',dict(cardinality_minimum=mincard,weight_minimum=minweight,canonical_middle_cost=100,native_W=73,alternative_layer_cost=163,conditional_generic_upper=94))\n\n# Quadratic finite-field norm image, with a rational sum-of-squares descent guard.\ngf9={}\nfor a,b in product(range(3),repeat=2):\n if (a,b)==(0,0):continue\n norm=(a*a+b*b)%3;check(norm!=0);gf9[(a,b)]=norm\ncheck(set(gf9.values())=={1,2})\ninteger_cases=0\nfor a,b,c in product(range(-12,13),repeat=3):\n if a*a+b*b==3*c*c:check((a,b,c)==(0,0,0))\n integer_cases+=1\nfor a,b in product(range(3),repeat=2):check(((a*a+b*b)%3==0)==(a==0 and b==0))\nrecord('23109','quadratic norm classes','GF9/F3 finite norm image and modular sum-of-squares descent premise. Over Q(i), primitive a\u00b2+b\u00b2=3c\u00b2 would force all three divisible by3, excluding norm3 by infinite descent. No octonion orbit, stabilizer or E6 simplicity theorem is certified.',dict(gf9_nonzero_norm_counts={str(v):list(gf9.values()).count(v)for v in [1,2]},integer_box_cases=integer_cases,mod3_descent_premise=True))\n\n# Equal positive viscosity can produce a repeated root in the native quartic.\nr2=F(49,25);lam=F(-49,50);c1sq=F(49,100);c2sq=F(1)\np=lam*lam+r2*lam+c1sq*r2;q=lam*lam+r2*lam+c2sq*r2\ndp=2*lam+r2;dq=2*lam+r2\ncheck(p==0 and dp==0 and q!=0);check(p*q==0 and dp*q+p*dq==0)\nk1=F(51,200);k2=F(1,2);beta4=F(1,2)\nG33=(k1+k2-beta4)*2/(4*k1)-(k1+k2-beta4)*2/(4*k1)\ncheck(G33==0 and G33!=1)\nR=[[F(1),F(0),F(0)],[F(0),F(0),F(0)],[F(0),F(0),F(0)]]\ncross_shear=[[F(i==j)-R[i][j]for j in range(3)]for i in range(3)]\ncheck(any(x for row in cross_shear for x in row))\nrecord('23095','quartic repeated root and Green t0 identities','Exact positive-viscosity/positive-beta shadow identifies a repeated quartic root and literal printed initial Green entries. This diagnoses formula applicability and reconstruction debt; it does not disprove the full semigroup, endpoint or nonlinear PDE theorem.',dict(beta=[F(1,2),F(1,100),F(1,2),F(99,100)],r_squared=r2,lambda_value=lam,quartic_value=p*q,quartic_derivative=dp*q+p*dq,printed_G33_t0=G33,printed_cross_shear_t0=cross_shear))\n\n# Exact Gaussian integer sums for the asymmetric native even-M mode interval.\ndef ipow(k):return [(1,0),(0,1),(-1,0),(0,-1)][k%4]\nsums=[ipow(-k)for k in range(-3,3)]\nreal=F(6+sum(z[0]for z in sums),4);imag=F(sum(z[1]for z in sums),4)\ncheck((real,imag)==(F(5,4),F(-1,4)))\ncheck((-3 in range(-3,3))and(3 not in range(-3,3)))\ncheck(F(1)-F(3,2)==F(-1,2))\nrecord('23086','Nyquist reality and positivity guards','Exact M6/L1 positive two-particle empirical reconstruction at0 equals(5\u2212i)/4; embedding in d2 retains a nonzero imaginary part. Zero-mode mass and damping do not guarantee a real positive density. No Landau trajectory or convergence certificate is claimed.',dict(one_dimensional_shadow=dict(real=real,imag=imag),two_dimensional_embedding=dict(real=3*real,imag=3*imag),zero_mode_one_real_polynomial_at_pi=F(-1,2)))\n\ncode=Path(__file__).read_bytes()\nout=dict(schema='september-intake-root-local-controls-v1',batch_id='batch-0199',authority='independent-finite-control',automatic_promotions=0,composable=False,source_theorems_verified=False,code_sha256=hashlib.sha256(code).hexdigest(),families=len(results),assertions=assertions,controls=results)\ndef encode(x):\n if isinstance(x,F):return str(x)\n raise TypeError(type(x).__name__)\nPath('/tmp/poly-september-0199-root-local-controls.json').open('x').write(json.dumps(out,sort_keys=True,indent=2,default=encode)+'\\n')\nprint(dict(families=len(results),assertions=assertions,all_passed=True,code_sha256=out['code_sha256']))\n",
+  "code_sha256": "43cfeced7171fbe08166417e08c4469b7505f109fc97ac34932625dd01182fd7",
+  "composable": false,
+  "controls": [
+    {
+      "family": "strict-majority cyclic attachments",
+      "paper_id": "2609.23107v1",
+      "results": {
+        "cyclic_displacement_cases": 18864,
+        "half_threshold_falsifier": {
+          "n": 8,
+          "neighbors": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "shift": 1
+        }
+      },
+      "scope": "Finite modular neighbor-pair law and exact equality-threshold falsifier; no Hamiltonicity, toughness or global closure theorem is certified."
+    },
+    {
+      "family": "coarse/fine endpoint parity",
+      "paper_id": "2609.23106v1",
+      "results": {
+        "cases": [
+          {
+            "K": 1,
+            "L": 5,
+            "fine_even_max": 450,
+            "missing_bottom_plus_one": true,
+            "top": 65
+          },
+          {
+            "K": 1,
+            "L": 7,
+            "fine_even_max": 882,
+            "missing_bottom_plus_one": true,
+            "top": 133
+          },
+          {
+            "K": 2,
+            "L": 7,
+            "fine_even_max": 882,
+            "missing_bottom_plus_one": true,
+            "top": 238
+          },
+          {
+            "K": 1,
+            "L": 9,
+            "fine_even_max": 1458,
+            "missing_bottom_plus_one": true,
+            "top": 225
+          },
+          {
+            "K": 2,
+            "L": 9,
+            "fine_even_max": 1458,
+            "missing_bottom_plus_one": true,
+            "top": 414
+          },
+          {
+            "K": 3,
+            "L": 9,
+            "fine_even_max": 1458,
+            "missing_bottom_plus_one": true,
+            "top": 567
+          },
+          {
+            "K": 1,
+            "L": 11,
+            "fine_even_max": 2178,
+            "missing_bottom_plus_one": true,
+            "top": 341
+          },
+          {
+            "K": 2,
+            "L": 11,
+            "fine_even_max": 2178,
+            "missing_bottom_plus_one": true,
+            "top": 638
+          },
+          {
+            "K": 3,
+            "L": 11,
+            "fine_even_max": 2178,
+            "missing_bottom_plus_one": true,
+            "top": 891
+          },
+          {
+            "K": 4,
+            "L": 11,
+            "fine_even_max": 2178,
+            "missing_bottom_plus_one": true,
+            "top": 1100
+          },
+          {
+            "K": 1,
+            "L": 13,
+            "fine_even_max": 3042,
+            "missing_bottom_plus_one": true,
+            "top": 481
+          },
+          {
+            "K": 2,
+            "L": 13,
+            "fine_even_max": 3042,
+            "missing_bottom_plus_one": true,
+            "top": 910
+          },
+          {
+            "K": 3,
+            "L": 13,
+            "fine_even_max": 3042,
+            "missing_bottom_plus_one": true,
+            "top": 1287
+          },
+          {
+            "K": 4,
+            "L": 13,
+            "fine_even_max": 3042,
+            "missing_bottom_plus_one": true,
+            "top": 1612
+          },
+          {
+            "K": 5,
+            "L": 13,
+            "fine_even_max": 3042,
+            "missing_bottom_plus_one": true,
+            "top": 1885
+          },
+          {
+            "K": 1,
+            "L": 15,
+            "fine_even_max": 4050,
+            "missing_bottom_plus_one": true,
+            "top": 645
+          },
+          {
+            "K": 2,
+            "L": 15,
+            "fine_even_max": 4050,
+            "missing_bottom_plus_one": true,
+            "top": 1230
+          },
+          {
+            "K": 3,
+            "L": 15,
+            "fine_even_max": 4050,
+            "missing_bottom_plus_one": true,
+            "top": 1755
+          },
+          {
+            "K": 4,
+            "L": 15,
+            "fine_even_max": 4050,
+            "missing_bottom_plus_one": true,
+            "top": 2220
+          },
+          {
+            "K": 5,
+            "L": 15,
+            "fine_even_max": 4050,
+            "missing_bottom_plus_one": true,
+            "top": 2625
+          },
+          {
+            "K": 6,
+            "L": 15,
+            "fine_even_max": 4050,
+            "missing_bottom_plus_one": true,
+            "top": 2970
+          }
+        ],
+        "parameter_cases": 21
+      },
+      "scope": "Literal finite sweep arithmetic, conditional on legality and independent fine moves. Missing1 refutes the claimed closed-interval inference, not a global asymptotic deck count."
+    },
+    {
+      "family": "odd-sine j0 reconstruction",
+      "paper_id": "2609.23119v1",
+      "results": {
+        "cases": [
+          {
+            "laurent_coefficients": 4,
+            "omitted_j0_nonzero": -3,
+            "s": 1
+          },
+          {
+            "laurent_coefficients": 6,
+            "omitted_j0_nonzero": 10,
+            "s": 2
+          },
+          {
+            "laurent_coefficients": 8,
+            "omitted_j0_nonzero": -35,
+            "s": 3
+          },
+          {
+            "laurent_coefficients": 10,
+            "omitted_j0_nonzero": 126,
+            "s": 4
+          },
+          {
+            "laurent_coefficients": 12,
+            "omitted_j0_nonzero": -462,
+            "s": 5
+          },
+          {
+            "laurent_coefficients": 14,
+            "omitted_j0_nonzero": 1716,
+            "s": 6
+          },
+          {
+            "laurent_coefficients": 16,
+            "omitted_j0_nonzero": -6435,
+            "s": 7
+          },
+          {
+            "laurent_coefficients": 18,
+            "omitted_j0_nonzero": 24310,
+            "s": 8
+          },
+          {
+            "laurent_coefficients": 20,
+            "omitted_j0_nonzero": -92378,
+            "s": 9
+          },
+          {
+            "laurent_coefficients": 22,
+            "omitted_j0_nonzero": 352716,
+            "s": 10
+          },
+          {
+            "laurent_coefficients": 24,
+            "omitted_j0_nonzero": -1352078,
+            "s": 11
+          },
+          {
+            "laurent_coefficients": 26,
+            "omitted_j0_nonzero": 5200300,
+            "s": 12
+          }
+        ]
+      },
+      "scope": "Exact Laurent algebra verifies the finite full coefficient family and diagnoses dropping j=0. It certifies no matrix trace estimate, uniform bound or FPUT dynamics."
+    },
+    {
+      "family": "right-rotation observation versus target",
+      "paper_id": "2609.23081v1",
+      "results": {
+        "all_sampled_probabilities_positive": true,
+        "last_probability": "1/101",
+        "rational_models": 81,
+        "rotation": [
+          [
+            "3/5",
+            "-4/5"
+          ],
+          [
+            "4/5",
+            "3/5"
+          ]
+        ]
+      },
+      "scope": "Exact rational toy observations and Gram identities; finite positive probabilities illustrate why infimum zero does not imply an attained zero. No statistical HDLSS theorem is certified."
+    },
+    {
+      "family": "path objectives and eight-variable arithmetic",
+      "paper_id": "2609.23094v1",
+      "results": {
+        "alternative_layer_cost": 163,
+        "canonical_middle_cost": 100,
+        "cardinality_minimum": 1,
+        "conditional_generic_upper": 94,
+        "native_W": 73,
+        "weight_minimum": 2
+      },
+      "scope": "The finite path separates cardinality from weight. Native73/163 costs and conditional94 arithmetic retain the imported covering20; neither93 optimum nor the missing covering certificate is verified."
+    },
+    {
+      "family": "quadratic norm classes",
+      "paper_id": "2609.23109v1",
+      "results": {
+        "gf9_nonzero_norm_counts": {
+          "1": 4,
+          "2": 4
+        },
+        "integer_box_cases": 15625,
+        "mod3_descent_premise": true
+      },
+      "scope": "GF9/F3 finite norm image and modular sum-of-squares descent premise. Over Q(i), primitive a\u00b2+b\u00b2=3c\u00b2 would force all three divisible by3, excluding norm3 by infinite descent. No octonion orbit, stabilizer or E6 simplicity theorem is certified."
+    },
+    {
+      "family": "quartic repeated root and Green t0 identities",
+      "paper_id": "2609.23095v1",
+      "results": {
+        "beta": [
+          "1/2",
+          "1/100",
+          "1/2",
+          "99/100"
+        ],
+        "lambda_value": "-49/50",
+        "printed_G33_t0": "0",
+        "printed_cross_shear_t0": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "quartic_derivative": "0",
+        "quartic_value": "0",
+        "r_squared": "49/25"
+      },
+      "scope": "Exact positive-viscosity/positive-beta shadow identifies a repeated quartic root and literal printed initial Green entries. This diagnoses formula applicability and reconstruction debt; it does not disprove the full semigroup, endpoint or nonlinear PDE theorem."
+    },
+    {
+      "family": "Nyquist reality and positivity guards",
+      "paper_id": "2609.23086v1",
+      "results": {
+        "one_dimensional_shadow": {
+          "imag": "-1/4",
+          "real": "5/4"
+        },
+        "two_dimensional_embedding": {
+          "imag": "-3/4",
+          "real": "15/4"
+        },
+        "zero_mode_one_real_polynomial_at_pi": "-1/2"
+      },
+      "scope": "Exact M6/L1 positive two-particle empirical reconstruction at0 equals(5\u2212i)/4; embedding in d2 retains a nonzero imaginary part. Zero-mode mass and damping do not guarantee a real positive density. No Landau trajectory or convergence certificate is claimed."
+    }
+  ],
+  "direct_reader_program_replays": [
+    {
+      "actual_results": {
+        "common_data_and_orbit_invariants": 5,
+        "constructed_native_gram_shadow": {
+          "gram_diagonal": [
+            "225/289",
+            "9/25"
+          ],
+          "n": 3,
+          "p": 9,
+          "q": 2,
+          "source_printed_numerals": false
+        },
+        "gram_factor_ambiguity": true,
+        "infimum_without_attainment_control": true,
+        "limits": "Finite algebraic controls and independently chosen instances; no probability limit, density theorem, or statistical recovery theorem certified.",
+        "packing_exact": [
+          {
+            "epsilon": "1/2",
+            "rational_half_angle_parameters": [
+              "0",
+              "1"
+            ],
+            "size": 2
+          },
+          {
+            "epsilon": "1/3",
+            "rational_half_angle_parameters": [
+              "0",
+              "2/5",
+              "1",
+              "5/2"
+            ],
+            "size": 4
+          },
+          {
+            "epsilon": "1/4",
+            "rational_half_angle_parameters": [
+              "0",
+              "4/15",
+              "4/7",
+              "1",
+              "12/7",
+              "18/5"
+            ],
+            "size": 6
+          },
+          {
+            "epsilon": "1/5",
+            "rational_half_angle_parameters": [
+              "0",
+              "1/4",
+              "1/2",
+              "4/5",
+              "5/4",
+              "2",
+              "4"
+            ],
+            "size": 7
+          }
+        ],
+        "positive_density_guard": true,
+        "projection_identity_cases": 7,
+        "rational_angle_count_endpoint_cases": 2450,
+        "sign_block_cases": 688,
+        "weighted_disjoint_set_shadows": 279
+      },
+      "all_math_and_assertions_preserved": true,
+      "code_sha256": "a420b4e6eb72b8903f0562b5a3a9b59c110ec33ba86c7329089773c5e5e0c228",
+      "output_only_print_capture_lines": [
+        90
+      ],
+      "paper_id": "2609.23081v1",
+      "replay_exact_equal": true
+    },
+    {
+      "actual_results": {
+        "Maxwell_tensor_exact_instances": {
+          "Az_zero": true,
+          "nonzero_vectors": 148,
+          "quadratic_form_checks": 3564,
+          "scope": "finite gamma0 tensor controls, not Landau PDE conservation proof"
+        },
+        "denominator_ratio_guard_checks": {
+          "exact_cases": 810,
+          "scope": "scalar ratio shadow of theorem proof, not flux error/PDE trajectory bound"
+        },
+        "finite_flux_rearrangement_padding": {
+          "pair_proposals": 256,
+          "retained_mode_checks": 16,
+          "scope": "reader-chosen rational coefficient/tensor arrays test convolution bookkeeping; they are not source Landau kernel values or a reproduced FINUFFT run",
+          "unrestricted_cyclic_size4_mismatch_modes": [
+            [
+              -2,
+              -2
+            ],
+            [
+              -2,
+              -1
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              -2,
+              1
+            ],
+            [
+              -1,
+              -2
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              -2
+            ],
+            [
+              0,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "zero_padded_size8_matches_retained": true
+        },
+        "fixed_mass_vs_time_integrator_shadow": {
+          "Euler_energy": "101/100",
+          "initial_energy": "1",
+          "instant_energy_derivative": "0",
+          "mass": "1",
+          "scope": "independently chosen tangential field, not a printed Landau particle instance; conservation cannot be transferred from continuous ODE solely by explicit Euler"
+        },
+        "mass_positivity_distinction": {
+          "attenuation_at_modes_plus_minus1": "3/4",
+          "scope": "independent symmetric-mode finite shadow; positivity is not implied by mass preservation or Gaussian attenuation of insufficient strength",
+          "symmetric_three_mode_filtered_kernel_value_at_angle_pi": "-1/2",
+          "zero_mode": "1"
+        },
+        "native_experiment_moment_controls": {
+          "Trubnikov_initial_anisotropy": "1/4",
+          "bump_mass": "1",
+          "energy": "68/25",
+          "equilibrium_T": "263/200",
+          "equilibrium_T_trubnikov": "5/8",
+          "momentum": "3/10",
+          "scope": "checks printed parameter arithmetic, not figures or relaxation dynamics"
+        },
+        "periodic_copy_geometry": {
+          "excluded_copy_cases": 108,
+          "outside_guard_example": {
+            "L": "3/2",
+            "R": "1",
+            "conclusion": "L<=2R can admit neighboring copies",
+            "ell": 1,
+            "q": "-1",
+            "v": "1",
+            "y": "-1"
+          },
+          "scope": "finite coordinate shadow of supnorm reverse-triangle proof"
+        },
+        "printed_even_mode_reality_hostile_control": {
+          "L": "1",
+          "M": 6,
+          "density_at_particle0": [
+            "5/4",
+            "-1/4"
+          ],
+          "guard_needed": "real reconstruction convention, Nyquist handling or symmetrized set before real max floor; do not silently infer absent code",
+          "imaginary_part_nonzero": true,
+          "particle_locations": [
+            "0",
+            "L/2"
+          ],
+          "positive_particle_weights": [
+            "1/2",
+            "1/2"
+          ],
+          "scope": "one-dimensional algebra embeds into d>=2 by fixed extra coordinate; printed asymmetrical set has no Nyquist partner"
+        },
+        "regularity_exponent_controls": {
+          "C1_projection_rate": "s-d/2-1 > 0 strictly",
+          "criterion": "gamma+d+1 > -1",
+          "radial_integrability_samples": 16,
+          "scope": "exact inequalities only; imported Sobolev algebra/lattice-tail estimates not proved",
+          "vacuum_rate_constants": "kappa^-1 and kappa^-2, no kappa0 extension"
+        }
+      },
+      "all_math_and_assertions_preserved": true,
+      "code_sha256": "41167c2da1d2db4e74469819bed96eff2f1f66c46bf797ac124f4c4c048aa08e",
+      "output_only_print_capture_lines": [
+        108
+      ],
+      "paper_id": "2609.23086v1",
+      "replay_exact_equal": true
+    },
+    {
+      "actual_results": {
+        "Case5_J18_literal_domain_control": {
+          "correct_late_time_lower_gap_uses": "c2*t-radius",
+          "printed_extraction_base": "0",
+          "radius": "33",
+          "scope": "appendix algebra debt; speeds independently chosen within stated convolution guards",
+          "speeds": [
+            "1",
+            "2"
+          ],
+          "t": "25"
+        },
+        "Green_initial_identity_and_Riesz_control": {
+          "expected_G33": "1",
+          "scope": "contradicts isolated constant Riesz obstruction argument; does not prove any full L1 kernel/PDE estimate",
+          "source_G24_G42_at_t0_for_xi_direction_e1": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "source_G33_density_coefficient_at_t0": "0",
+          "zero_frequency_correct_two_mode_cross_weight_sum": "0",
+          "zero_frequency_correct_two_mode_diagonal_weight_sum": "1"
+        },
+        "determinant_alone_hostile_control": {
+          "B": "identity2",
+          "determinant": "1 > 0",
+          "guard_restored": "source beta2*beta3 > 0, rather than det alone",
+          "speeds_equal": true
+        },
+        "finite_Routh_Hurwitz_instances_not_global_proof": 36,
+        "finite_positive_damping_family": 72,
+        "leading_projector_exact_controls": {
+          "no_silent_source_repair": true,
+          "reconstructed_checks": "idempotency, pairwise orthogonality, sum identity and A1 P = i c P all pass",
+          "source_conjugacy_mismatch": [
+            [
+              3,
+              2
+            ]
+          ],
+          "source_entry_mismatches": {
+            "P1": [
+              [
+                1,
+                4
+              ]
+            ],
+            "P2": [
+              [
+                1,
+                4
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "P3": [],
+            "P4": []
+          },
+          "source_sum_identity_mismatch": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "literal_A7_hostile_control": {
+          "A_squared": "9",
+          "a": 1,
+          "all_printed_guards_hold": true,
+          "lhs": "1/2",
+          "rhs": "1/6",
+          "t": "8",
+          "tau": "0"
+        },
+        "physical_guard_instance": {
+          "C_squared": "1/2",
+          "alpha_plus_minus": "1/2",
+          "betas": [
+            "1/2",
+            "1/100",
+            "1/2",
+            "99/100"
+          ],
+          "chosen_independently": true,
+          "eta": "3/100",
+          "fprime": "-49/25",
+          "rho_plus_minus": "2",
+          "sound_squared": "1",
+          "speed_squared": [
+            "49/100",
+            "1"
+          ]
+        },
+        "printed_characteristic_polynomial_exact_checks": 189,
+        "scaling_and_threshold_controls": {
+          "A1_printed_n3_alpha0_decay_exponent": "3",
+          "Gaussian_native_scaling_exponent": "3/2",
+          "density_shell_Lp_decay_exponent": "2-5/(2p)",
+          "fixed_constant_cannot_bridge_growth_t_power": "3/2",
+          "initial_shell_conjugate_exponent_threshold": "r2 > 19/10",
+          "shell_volume_at_radius_ct_width_sqrt_t": "t^(5/2)"
+        },
+        "simple_root_claim_hostile_control": {
+          "char_value": "0",
+          "conclusion": "repeated root; global simple Lagrange-projector formula needs regime restriction or limiting/Jordan treatment",
+          "derivative_value": "0",
+          "guard": "equal positive total viscosities 1, physically compatible mu=1/2 lambda_viscosity=1, source narrow pressure condition retained",
+          "lambda": "-49/50",
+          "r_squared": "49/25"
+        },
+        "unequal_pressure_remainder_linear_debt": {
+          "common_pressure_printed_Q1_linear_nminus": "49/100",
+          "common_pressure_printed_Q2_linear_nminus": "-49/100",
+          "printed_braces_linear_parts": "zero at equilibrium",
+          "scope": "literal formula identity fails; corrected unequal P_plus/P_minus formulas must be reconciled"
+        }
+      },
+      "all_math_and_assertions_preserved": true,
+      "code_sha256": "69331b12b77d44d06232c3f78a2fae196fd404b4747a71bee9b6cc78b2419599",
+      "output_only_print_capture_lines": [
+        119
+      ],
+      "paper_id": "2609.23095v1",
+      "replay_exact_equal": true
+    },
+    {
+      "actual_results": {
+        "A_sweep_argument_debt": {
+          "not_claimed_reachable_from_source_top_heavy": true,
+          "only_gap_condition_insufficient": true,
+          "stable_same_cells": [
+            3,
+            3,
+            3,
+            2,
+            2,
+            2
+          ],
+          "strict_staircase": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        "Mobius_content_counts": 319,
+        "binary_short_factor_shuffle_ranks": [
+          [
+            2,
+            [
+              0,
+              2
+            ],
+            1,
+            0
+          ],
+          [
+            2,
+            [
+              1,
+              1
+            ],
+            1,
+            1
+          ],
+          [
+            2,
+            [
+              2,
+              0
+            ],
+            1,
+            0
+          ],
+          [
+            3,
+            [
+              0,
+              3
+            ],
+            1,
+            0
+          ],
+          [
+            3,
+            [
+              1,
+              2
+            ],
+            2,
+            1
+          ],
+          [
+            3,
+            [
+              2,
+              1
+            ],
+            2,
+            1
+          ],
+          [
+            3,
+            [
+              3,
+              0
+            ],
+            1,
+            0
+          ],
+          [
+            4,
+            [
+              0,
+              4
+            ],
+            1,
+            0
+          ],
+          [
+            4,
+            [
+              1,
+              3
+            ],
+            3,
+            1
+          ],
+          [
+            4,
+            [
+              2,
+              2
+            ],
+            5,
+            1
+          ],
+          [
+            4,
+            [
+              3,
+              1
+            ],
+            3,
+            1
+          ],
+          [
+            4,
+            [
+              4,
+              0
+            ],
+            1,
+            0
+          ],
+          [
+            5,
+            [
+              0,
+              5
+            ],
+            1,
+            0
+          ],
+          [
+            5,
+            [
+              1,
+              4
+            ],
+            4,
+            1
+          ],
+          [
+            5,
+            [
+              2,
+              3
+            ],
+            8,
+            2
+          ],
+          [
+            5,
+            [
+              3,
+              2
+            ],
+            8,
+            2
+          ],
+          [
+            5,
+            [
+              4,
+              1
+            ],
+            4,
+            1
+          ],
+          [
+            5,
+            [
+              5,
+              0
+            ],
+            1,
+            0
+          ],
+          [
+            6,
+            [
+              0,
+              6
+            ],
+            1,
+            0
+          ],
+          [
+            6,
+            [
+              1,
+              5
+            ],
+            5,
+            1
+          ],
+          [
+            6,
+            [
+              2,
+              4
+            ],
+            13,
+            2
+          ],
+          [
+            6,
+            [
+              3,
+              3
+            ],
+            17,
+            3
+          ],
+          [
+            6,
+            [
+              4,
+              2
+            ],
+            13,
+            2
+          ],
+          [
+            6,
+            [
+              5,
+              1
+            ],
+            5,
+            1
+          ],
+          [
+            6,
+            [
+              6,
+              0
+            ],
+            1,
+            0
+          ]
+        ],
+        "four_distinct_row_identity_cases": 18480,
+        "limits": "Finite exact identities/ranks/native move checks, not a proof of asymptotic n9 or imported CFL/Radford/four-square theorem.",
+        "native_D22_4": 15,
+        "native_coarse_configuration": {
+          "K": 14,
+          "attained_count": 28435,
+          "cardinality_bound_holds_in_this_control": true,
+          "descent": 28210,
+          "fine_width": 288,
+          "lowest_plus_one_missing": true,
+          "n": 2000,
+          "odd_L": 31,
+          "s": 12,
+          "steps": 434,
+          "w": 1400
+        },
+        "overlap_hostile": {
+          "actual_delta_B": 3,
+          "delta": [
+            1,
+            -2,
+            1,
+            0
+          ],
+          "incorrect_distinct_formula": 2,
+          "old": [
+            9,
+            7,
+            5,
+            3
+          ]
+        },
+        "overlay_product_cases": 24892,
+        "partition_decoder_words": 511,
+        "small_n_decode_guard": "For n<3 all3-decks vanish, so distinct w does not distinguish3-decks; lower asymptotic proof uses sufficiently large n."
+      },
+      "all_math_and_assertions_preserved": true,
+      "code_sha256": "4d66a4b7c7cc841b98b3a84ae2100fd95bfba0513b45fca13080c2e4394458cc",
+      "output_only_print_capture_lines": [
+        122
+      ],
+      "paper_id": "2609.23106v1",
+      "replay_exact_equal": true
+    },
+    {
+      "actual_results": {
+        "counterexample_orders": [
+          {
+            "hamilton_cycle": [
+              5,
+              0,
+              7,
+              1,
+              6,
+              2,
+              8,
+              3,
+              9,
+              4
+            ],
+            "midpoint_sum": 8,
+            "n": 10,
+            "unique_bad_index": 4
+          },
+          {
+            "hamilton_cycle": [
+              5,
+              6,
+              1,
+              7,
+              2,
+              8,
+              3,
+              9,
+              4,
+              10,
+              0
+            ],
+            "midpoint_sum": 10,
+            "n": 11,
+            "unique_bad_index": 5
+          },
+          {
+            "hamilton_cycle": [
+              6,
+              0,
+              8,
+              1,
+              7,
+              2,
+              9,
+              3,
+              10,
+              4,
+              11,
+              5
+            ],
+            "midpoint_sum": 10,
+            "n": 12,
+            "unique_bad_index": 5
+          },
+          {
+            "hamilton_cycle": [
+              6,
+              7,
+              1,
+              8,
+              2,
+              9,
+              3,
+              10,
+              4,
+              11,
+              5,
+              12,
+              0
+            ],
+            "midpoint_sum": 12,
+            "n": 13,
+            "unique_bad_index": 6
+          },
+          {
+            "hamilton_cycle": [
+              7,
+              0,
+              9,
+              1,
+              8,
+              2,
+              10,
+              3,
+              11,
+              4,
+              12,
+              5,
+              13,
+              6
+            ],
+            "midpoint_sum": 12,
+            "n": 14,
+            "unique_bad_index": 6
+          },
+          {
+            "hamilton_cycle": [
+              7,
+              8,
+              1,
+              9,
+              2,
+              10,
+              3,
+              11,
+              4,
+              12,
+              5,
+              13,
+              6,
+              14,
+              0
+            ],
+            "midpoint_sum": 14,
+            "n": 15,
+            "unique_bad_index": 7
+          },
+          {
+            "hamilton_cycle": [
+              8,
+              0,
+              10,
+              1,
+              9,
+              2,
+              11,
+              3,
+              12,
+              4,
+              13,
+              5,
+              14,
+              6,
+              15,
+              7
+            ],
+            "midpoint_sum": 14,
+            "n": 16,
+            "unique_bad_index": 7
+          },
+          {
+            "hamilton_cycle": [
+              8,
+              9,
+              1,
+              10,
+              2,
+              11,
+              3,
+              12,
+              4,
+              13,
+              5,
+              14,
+              6,
+              15,
+              7,
+              16,
+              0
+            ],
+            "midpoint_sum": 16,
+            "n": 17,
+            "unique_bad_index": 8
+          },
+          {
+            "hamilton_cycle": [
+              9,
+              0,
+              11,
+              1,
+              10,
+              2,
+              12,
+              3,
+              13,
+              4,
+              14,
+              5,
+              15,
+              6,
+              16,
+              7,
+              17,
+              8
+            ],
+            "midpoint_sum": 16,
+            "n": 18,
+            "unique_bad_index": 8
+          },
+          {
+            "hamilton_cycle": [
+              9,
+              10,
+              1,
+              11,
+              2,
+              12,
+              3,
+              13,
+              4,
+              14,
+              5,
+              15,
+              6,
+              16,
+              7,
+              17,
+              8,
+              18,
+              0
+            ],
+            "midpoint_sum": 18,
+            "n": 19,
+            "unique_bad_index": 9
+          },
+          {
+            "hamilton_cycle": [
+              10,
+              0,
+              12,
+              1,
+              11,
+              2,
+              13,
+              3,
+              14,
+              4,
+              15,
+              5,
+              16,
+              6,
+              17,
+              7,
+              18,
+              8,
+              19,
+              9
+            ],
+            "midpoint_sum": 18,
+            "n": 20,
+            "unique_bad_index": 9
+          },
+          {
+            "hamilton_cycle": [
+              10,
+              11,
+              1,
+              12,
+              2,
+              13,
+              3,
+              14,
+              4,
+              15,
+              5,
+              16,
+              6,
+              17,
+              7,
+              18,
+              8,
+              19,
+              9,
+              20,
+              0
+            ],
+            "midpoint_sum": 20,
+            "n": 21,
+            "unique_bad_index": 10
+          },
+          {
+            "hamilton_cycle": [
+              11,
+              0,
+              13,
+              1,
+              12,
+              2,
+              14,
+              3,
+              15,
+              4,
+              16,
+              5,
+              17,
+              6,
+              18,
+              7,
+              19,
+              8,
+              20,
+              9,
+              21,
+              10
+            ],
+            "midpoint_sum": 20,
+            "n": 22,
+            "unique_bad_index": 10
+          },
+          {
+            "hamilton_cycle": [
+              11,
+              12,
+              1,
+              13,
+              2,
+              14,
+              3,
+              15,
+              4,
+              16,
+              5,
+              17,
+              6,
+              18,
+              7,
+              19,
+              8,
+              20,
+              9,
+              21,
+              10,
+              22,
+              0
+            ],
+            "midpoint_sum": 22,
+            "n": 23,
+            "unique_bad_index": 11
+          },
+          {
+            "hamilton_cycle": [
+              12,
+              0,
+              14,
+              1,
+              13,
+              2,
+              15,
+              3,
+              16,
+              4,
+              17,
+              5,
+              18,
+              6,
+              19,
+              7,
+              20,
+              8,
+              21,
+              9,
+              22,
+              10,
+              23,
+              11
+            ],
+            "midpoint_sum": 22,
+            "n": 24,
+            "unique_bad_index": 11
+          },
+          {
+            "hamilton_cycle": [
+              12,
+              13,
+              1,
+              14,
+              2,
+              15,
+              3,
+              16,
+              4,
+              17,
+              5,
+              18,
+              6,
+              19,
+              7,
+              20,
+              8,
+              21,
+              9,
+              22,
+              10,
+              23,
+              11,
+              24,
+              0
+            ],
+            "midpoint_sum": 24,
+            "n": 25,
+            "unique_bad_index": 12
+          },
+          {
+            "hamilton_cycle": [
+              13,
+              0,
+              15,
+              1,
+              14,
+              2,
+              16,
+              3,
+              17,
+              4,
+              18,
+              5,
+              19,
+              6,
+              20,
+              7,
+              21,
+              8,
+              22,
+              9,
+              23,
+              10,
+              24,
+              11,
+              25,
+              12
+            ],
+            "midpoint_sum": 24,
+            "n": 26,
+            "unique_bad_index": 12
+          },
+          {
+            "hamilton_cycle": [
+              13,
+              14,
+              1,
+              15,
+              2,
+              16,
+              3,
+              17,
+              4,
+              18,
+              5,
+              19,
+              6,
+              20,
+              7,
+              21,
+              8,
+              22,
+              9,
+              23,
+              10,
+              24,
+              11,
+              25,
+              12,
+              26,
+              0
+            ],
+            "midpoint_sum": 26,
+            "n": 27,
+            "unique_bad_index": 13
+          },
+          {
+            "hamilton_cycle": [
+              14,
+              0,
+              16,
+              1,
+              15,
+              2,
+              17,
+              3,
+              18,
+              4,
+              19,
+              5,
+              20,
+              6,
+              21,
+              7,
+              22,
+              8,
+              23,
+              9,
+              24,
+              10,
+              25,
+              11,
+              26,
+              12,
+              27,
+              13
+            ],
+            "midpoint_sum": 26,
+            "n": 28,
+            "unique_bad_index": 13
+          },
+          {
+            "hamilton_cycle": [
+              14,
+              15,
+              1,
+              16,
+              2,
+              17,
+              3,
+              18,
+              4,
+              19,
+              5,
+              20,
+              6,
+              21,
+              7,
+              22,
+              8,
+              23,
+              9,
+              24,
+              10,
+              25,
+              11,
+              26,
+              12,
+              27,
+              13,
+              28,
+              0
+            ],
+            "midpoint_sum": 28,
+            "n": 29,
+            "unique_bad_index": 14
+          },
+          {
+            "hamilton_cycle": [
+              15,
+              0,
+              17,
+              1,
+              16,
+              2,
+              18,
+              3,
+              19,
+              4,
+              20,
+              5,
+              21,
+              6,
+              22,
+              7,
+              23,
+              8,
+              24,
+              9,
+              25,
+              10,
+              26,
+              11,
+              27,
+              12,
+              28,
+              13,
+              29,
+              14
+            ],
+            "midpoint_sum": 28,
+            "n": 30,
+            "unique_bad_index": 14
+          }
+        ],
+        "direct_toughness_cutsets_n10_to14": 31744,
+        "generalized_Hall_cases": 110592,
+        "half_threshold_hostile_cases": 5,
+        "independently_chosen_clique_splicing_cases": 501,
+        "limits": "Finite exact controls only; imported Hamiltonicity, closure and degree-count pancyclicity theorems remain unverified. Numeric shadows are independently chosen, while counterexample family is native.",
+        "rational_closure_loss_cases": 29450,
+        "strict_neighbor_rotation_checks": 37896,
+        "t6_fails_first_closure_threshold": true
+      },
+      "all_math_and_assertions_preserved": true,
+      "code_sha256": "d1fb510b9912b9ae6a9235d6a0390697701a9b8a135851b3ecab8ff9157a1efc",
+      "output_only_print_capture_lines": [
+        90
+      ],
+      "paper_id": "2609.23107v1",
+      "replay_exact_equal": true
+    },
+    {
+      "actual_results": {
+        "finite_extensions": {
+          "2": {
+            "NX_form_and_inverse_samples": 1248,
+            "SL2_count": 60,
+            "SL2_tensor_kernel_size": 1,
+            "SU_cocycle_checks": 16,
+            "SU_generator_checks": 32,
+            "centre_size": 3,
+            "extension_size": 4,
+            "isotropic_clearing_vectors": 495,
+            "nonassociative_hostile_witness_exists": true,
+            "norm_class_witnesses": 2,
+            "norm_one_Pu_controls": 390,
+            "norm_trace_surjective": true,
+            "octonion_basis_triple_checks": 512,
+            "primitivity_printed_map_controls": 64,
+            "type_radicals": [
+              9,
+              5
+            ]
+          },
+          "3": {
+            "NX_form_and_inverse_samples": 2808,
+            "SL2_count": 720,
+            "SL2_tensor_kernel_size": 2,
+            "SU_cocycle_checks": 81,
+            "SU_generator_checks": 72,
+            "centre_size": 1,
+            "extension_size": 9,
+            "isotropic_clearing_vectors": 300,
+            "nonassociative_hostile_witness_exists": true,
+            "norm_class_witnesses": 12,
+            "norm_one_Pu_controls": 390,
+            "norm_trace_surjective": true,
+            "octonion_basis_triple_checks": 512,
+            "primitivity_printed_map_controls": 144,
+            "type_radicals": [
+              9,
+              5
+            ]
+          }
+        },
+        "limits": "Exact finite extension arithmetic only. Full octonion group identification, imported BSW1/Taylor kernels, global orbit/stabilizer/generation and simplicity theorems remain source-asserted.",
+        "orbit_order_arithmetic_q": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          13
+        ],
+        "rational_nonnorm_mod3_guard": true,
+        "source_printed_examples_and_independent_controls_separate": true
+      },
+      "all_math_and_assertions_preserved": true,
+      "code_sha256": "a4785e71a83bdc1a851009ddc15eaab535a8c246d689905d897295ebef2de69a",
+      "output_only_print_capture_lines": [
+        257
+      ],
+      "paper_id": "2609.23109v1",
+      "replay_exact_equal": true
+    },
+    {
+      "actual_results": {
+        "alias_boundary_counterexamples": [
+          {
+            "N": 4,
+            "actual_trace_quadratic": "3/4",
+            "advertised_weight_quadratic": "5/8",
+            "s": 2
+          },
+          {
+            "N": 6,
+            "actual_trace_quadratic": "33/64",
+            "advertised_weight_quadratic": "35/64",
+            "s": 3
+          },
+          {
+            "N": 8,
+            "actual_trace_quadratic": "1/2",
+            "advertised_weight_quadratic": "63/128",
+            "s": 4
+          },
+          {
+            "N": 10,
+            "actual_trace_quadratic": "115/256",
+            "advertised_weight_quadratic": "231/512",
+            "s": 5
+          },
+          {
+            "N": 12,
+            "actual_trace_quadratic": "859/2048",
+            "advertised_weight_quadratic": "429/1024",
+            "s": 6
+          }
+        ],
+        "coefficient_Chebyshev_hypergeometric_Legendre_cases": 90,
+        "limits": "Exact finite polynomial/trace shadows and native guard controls; no full Toda/FPUT flow, spectral-shift theorem, dimension-uniform analytic estimate or long-time theorem certified.",
+        "missing_j0_falsified_for_s": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "noncommuting_repeated_eigenvalue_divided_difference_cases": 24,
+        "packet_endpoint_control": {
+          "N": 4,
+          "allowed_boundary_modes": [
+            1,
+            3
+          ],
+          "open_proof_K_star_omits_them": true,
+          "theta_star": "pi/4"
+        },
+        "rational_auxiliary_contraction_cases": 15453,
+        "scalar_remainder_differential_cases": 270,
+        "source_literal_debts": [
+          "cor.W840 startsj1 though gamma0 is nonzero",
+          "Bprime777\u2013778 omits factor2",
+          "main.lemma allows equalitys=N/2 despite strict alias guard",
+          "HS.2919 exponentn undefined; intended cubic bound must be supplied",
+          "poisson1118 ball4R bound needs scaling16",
+          "1453 derivative norm printed as f norm",
+          "PSS differentialHS formula used onlyn>=2; n1 needs trace-class handling",
+          "initial support460 permits endpoints absent from openK*1152"
+        ],
+        "spectral_radius_hostile_9_over4": true,
+        "strict_2s_less_N_exact_trace_cases": 108
+      },
+      "all_math_and_assertions_preserved": true,
+      "code_sha256": "131899f1cb590aa51c9e7141da976f8786b2a8b0633f67b9610a8eb65f92992b",
+      "output_only_print_capture_lines": [
+        96
+      ],
+      "paper_id": "2609.23119v1",
+      "replay_exact_equal": true
+    }
+  ],
+  "families": 8,
+  "independent_helper_program_replay": {
+    "actual_families": [
+      {
+        "checks": 65532,
+        "family": "Exhaustive Boolean representation and native boundary constraints",
+        "limits": "Exhaustive within n<=3 only; no asymptotic or real-prototype theorem certification.",
+        "result": {
+          "cube_dimensions": [
+            1,
+            2,
+            3
+          ],
+          "native_guard_checks": 41202,
+          "valid_representation_counts": {
+            "1": 8,
+            "2": 60,
+            "3": 1796
+          }
+        },
+        "status": "pass"
+      },
+      {
+        "checks": 8,
+        "family": "Printed nonexposed-boundary falsifier",
+        "limits": "Printed exact cube instance, not a counterexample to the guarded lemma.",
+        "result": "x1 example is a valid six-prototype rule and violates exposed-only weight conclusion when exposure is omitted.",
+        "status": "pass"
+      },
+      {
+        "checks": 258,
+        "family": "Exact threshold covers and strict margins",
+        "limits": "All covers n<=5 solved exhaustively; global BNN compared only where n<=3 exhaustive ledger exists.",
+        "result": [
+          {
+            "covering_number": 1,
+            "n": 1,
+            "predicted_BNN": 2,
+            "t": 1
+          },
+          {
+            "covering_number": 2,
+            "n": 2,
+            "predicted_BNN": 3,
+            "t": 1
+          },
+          {
+            "covering_number": 2,
+            "n": 2,
+            "predicted_BNN": 3,
+            "t": 2
+          },
+          {
+            "covering_number": 3,
+            "n": 3,
+            "predicted_BNN": 4,
+            "t": 1
+          },
+          {
+            "covering_number": 1,
+            "n": 3,
+            "predicted_BNN": 2,
+            "t": 2
+          },
+          {
+            "covering_number": 3,
+            "n": 3,
+            "predicted_BNN": 4,
+            "t": 3
+          },
+          {
+            "covering_number": 4,
+            "n": 4,
+            "predicted_BNN": 5,
+            "t": 1
+          },
+          {
+            "covering_number": 3,
+            "n": 4,
+            "predicted_BNN": 4,
+            "t": 2
+          },
+          {
+            "covering_number": 3,
+            "n": 4,
+            "predicted_BNN": 4,
+            "t": 3
+          },
+          {
+            "covering_number": 4,
+            "n": 4,
+            "predicted_BNN": 5,
+            "t": 4
+          },
+          {
+            "covering_number": 5,
+            "n": 5,
+            "predicted_BNN": 6,
+            "t": 1
+          },
+          {
+            "covering_number": 4,
+            "n": 5,
+            "predicted_BNN": 5,
+            "t": 2
+          },
+          {
+            "covering_number": 1,
+            "n": 5,
+            "predicted_BNN": 2,
+            "t": 3
+          },
+          {
+            "covering_number": 4,
+            "n": 5,
+            "predicted_BNN": 5,
+            "t": 4
+          },
+          {
+            "covering_number": 5,
+            "n": 5,
+            "predicted_BNN": 6,
+            "t": 5
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "checks": 1292,
+        "family": "One-negative admissible-rank characterization",
+        "limits": "Restricted one-negative optimum; not asserted to equal unrestricted BNN.",
+        "result": {
+          "dimensions": [
+            2,
+            3
+          ],
+          "monotone_nonconstant_cases": 22
+        },
+        "status": "pass"
+      },
+      {
+        "checks": 1642,
+        "family": "Uniform-family lower-shadow construction",
+        "limits": "No optimality claim; nonuniform ranks are not silently admitted.",
+        "result": "Every nonempty tested t-uniform family n<=4 yields a strict Boolean rule.",
+        "status": "pass"
+      },
+      {
+        "checks": 18,
+        "family": "Central-window hypergraph witnesses",
+        "limits": "Finite upper witnesses only; general Chvatal\u2013McDiarmid lower theorem imported.",
+        "result": {
+          "H6_edges": [
+            11,
+            22,
+            44,
+            25,
+            50,
+            37
+          ],
+          "tau_H6": 3,
+          "tau_K4_3": 2,
+          "tau_triangle": 2
+        },
+        "status": "pass"
+      },
+      {
+        "checks": 2044,
+        "family": "Exhaustive weighted/canonical path covers",
+        "limits": "All change patterns n2..10; canonical minimizes cardinality, not arbitrary weights. No asymptotic 11/20 proof by enumeration.",
+        "result": {
+          "canonical_weight_falsifiers": [
+            {
+              "C": 35,
+              "D": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              "W": 21,
+              "n": 6
+            },
+            {
+              "C": 42,
+              "D": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "W": 28,
+              "n": 6
+            },
+            {
+              "C": 70,
+              "D": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "W": 28,
+              "n": 7
+            }
+          ],
+          "printed_example_W": 73
+        },
+        "status": "pass"
+      },
+      {
+        "checks": 15,
+        "family": "Exact density and geometric-component arithmetic",
+        "limits": "Finite rational evaluation of source formula, not probabilistic concentration or imported percolation verification.",
+        "result": [
+          {
+            "density": "0",
+            "extension": "0",
+            "theta": "0"
+          },
+          {
+            "density": "101/725",
+            "extension": "4/25",
+            "theta": "1/5"
+          },
+          {
+            "density": "11/20",
+            "extension": "1/4",
+            "theta": "1/2"
+          },
+          {
+            "density": "261/304",
+            "extension": "3/16",
+            "theta": "3/4"
+          },
+          {
+            "density": "1",
+            "extension": "0",
+            "theta": "1"
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "checks": 2667,
+        "family": "Poisson-ball finite combinatorial guards",
+        "limits": "Finite combinatorics; factorial-moment limit and site-percolation giant theorem remain source/imported assertions.",
+        "result": "Radius-one intersections <=2, separated balls disjoint, union lower bound and EZa=1/2 verified n1..6.",
+        "status": "pass"
+      },
+      {
+        "checks": 1764,
+        "family": "OR-AND matching constructions in both ranges",
+        "limits": "All cube points h1..3,m1..6; source lower-bound proof not independently certified in general.",
+        "result": [
+          {
+            "h": 1,
+            "m": 1,
+            "size": 3
+          },
+          {
+            "h": 1,
+            "m": 2,
+            "size": 3
+          },
+          {
+            "h": 1,
+            "m": 3,
+            "size": 5
+          },
+          {
+            "h": 1,
+            "m": 4,
+            "size": 5
+          },
+          {
+            "h": 1,
+            "m": 5,
+            "size": 7
+          },
+          {
+            "h": 1,
+            "m": 6,
+            "size": 7
+          },
+          {
+            "h": 2,
+            "m": 1,
+            "size": 4
+          },
+          {
+            "h": 2,
+            "m": 2,
+            "size": 4
+          },
+          {
+            "h": 2,
+            "m": 3,
+            "size": 4
+          },
+          {
+            "h": 2,
+            "m": 4,
+            "size": 7
+          },
+          {
+            "h": 2,
+            "m": 5,
+            "size": 7
+          },
+          {
+            "h": 2,
+            "m": 6,
+            "size": 7
+          },
+          {
+            "h": 3,
+            "m": 1,
+            "size": 5
+          },
+          {
+            "h": 3,
+            "m": 2,
+            "size": 5
+          },
+          {
+            "h": 3,
+            "m": 3,
+            "size": 5
+          },
+          {
+            "h": 3,
+            "m": 4,
+            "size": 5
+          },
+          {
+            "h": 3,
+            "m": 5,
+            "size": 9
+          },
+          {
+            "h": 3,
+            "m": 6,
+            "size": 9
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "checks": 240,
+        "family": "Full candidate-set geometry for finite symmetric patterns",
+        "limits": "All240 finite patterns verify size, label and strict separation using all interior candidates; no small-cover rounding or asymptotic guarantee certified.",
+        "result": {
+          "candidate_membership_checks": 50038,
+          "dimensions": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "status": "pass"
+      }
+    ],
+    "all_math_and_assertions_preserved": true,
+    "families": 11,
+    "final_print_excluded_by_module_name": true,
+    "original_code_sha256": "46ec426efe732a2c02a474885ff765a04fa492566f5295b9fdbe46a228bb200e",
+    "paper_id": "2609.23094v1",
+    "result_exact_equal": true
+  },
+  "root_harness_repairs": [
+    "First direct replay adapter used default-spaced JSON when checking a frozen compact-sorted result hash.23081 mathematical replay was exactly equal; only hash serialization failed. Root uses original compactsorted convention for allseven, frozen packets/code/results unchanged.",
+    {
+      "failed_attempt_math_output_frozen": false,
+      "failure": "Initial summation assertion failed because root indexed sweepk1..K.",
+      "repair": "Native1216\u20131251 fully reread: sweepk0..K\u22121. Adapter corrected and guarded toK<=floor(L/2)\u22121; all final8families/19149assertions pass. Frozen reader/source packets untouched.",
+      "scope": "root-independent coarse-node adapter"
+    }
+  ],
+  "schema": "september-intake-root-local-controls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

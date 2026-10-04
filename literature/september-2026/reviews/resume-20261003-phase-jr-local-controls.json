@@ -1,0 +1,223 @@
+{
+  "schema": "SeptemberBoundedLocalControls-v1",
+  "phase": "jr",
+  "controls": [
+    {
+      "paper_id": "2609.23537v1",
+      "family": "rounded-dimension-and-prefactor-guards",
+      "cases": 724,
+      "assertions": 2124,
+      "passed": true,
+      "scope": "Exact independent rational concave profile and nonunit intercept. No entropy/Fisher, curvature, limit or nonsmooth theorem certified."
+    },
+    {
+      "paper_id": "2609.23538v1",
+      "family": "blowup-jacobian-orientation",
+      "cases": 48,
+      "assertions": 96,
+      "passed": true,
+      "scope": "Independent finite polynomial Jacobians in dimensions2..5. Does not prove Hartogs, compactness, analytic cycles, plurigenus invariance or total trivialization."
+    },
+    {
+      "paper_id": "2609.23558v1",
+      "family": "three-dimensional-mixed-inverse-identity",
+      "cases": 64,
+      "assertions": 192,
+      "passed": true,
+      "scope": "Independent nonscalar rectangular projections preserve the actual block identity. Gaussian embeddings, adaptive information, minimax and covering inputs remain source-asserted."
+    },
+    {
+      "paper_id": "2609.23544v1",
+      "family": "finite-trial-gram-and-form-guards",
+      "cases": 648,
+      "assertions": 1971,
+      "passed": true,
+      "scope": "Exact finite trial-space receivers, including full independence/mass denominator. No PDE eigenvalues, degenerating-domain trace, C1 limit or connected-domain counterexample certified."
+    },
+    {
+      "paper_id": "2609.23540v1",
+      "family": "order-boundary-and-curvature-budget",
+      "cases": 76,
+      "assertions": 152,
+      "passed": true,
+      "scope": "Nonnegative-entry comparison does not imply PSD comparison. Independent dimension and endpoint budgets only; no Komlos signing theorem, complete algorithm, arithmetic or bit complexity certified."
+    },
+    {
+      "paper_id": "2609.23543v1",
+      "family": "weak-versus-induced-boolean-receiver",
+      "cases": 720,
+      "assertions": 2880,
+      "passed": true,
+      "scope": "Exact native witness with finite relabellings, one family rather than independent examples. No strong-copy, Johnson classification, container or asymptotic chromatic theorem promoted."
+    },
+    {
+      "paper_id": "2609.23557v1",
+      "family": "absolute-graph-residual-normal-cone",
+      "cases": 1458,
+      "assertions": 4374,
+      "passed": true,
+      "scope": "Independent 3D box and strongly monotone diagonal affine field. Absolute graph certificates keep normal orientation. No tensor-oracle lower bound, global iteration, complexity or imported local kernel certified."
+    },
+    {
+      "paper_id": "2609.23545v1",
+      "family": "covariance-kkt-and-singular-branch-guards",
+      "cases": 457,
+      "assertions": 963,
+      "passed": true,
+      "scope": "Exact finite affine covariance receivers, signed-weight drift and zero-cost null branch. No LAN, measurable conditional projection, statistical attainment or uniform confidence theorem certified."
+    },
+    {
+      "paper_id": "2609.23546v1",
+      "family": "diagonal-versus-full-row-admission",
+      "cases": 12,
+      "assertions": 48,
+      "passed": true,
+      "scope": "Exact independent zero-sum convection row family. Stronger diagonal shift remains an obligation for nonlinear comparison; no actual mesh fit, solver, global inverse or convergence claim."
+    },
+    {
+      "paper_id": "2609.23556v1",
+      "family": "typed-matrix-completion-and-mixed-obstruction",
+      "cases": 280,
+      "assertions": 792,
+      "passed": true,
+      "scope": "Independent unequal rectangular matrix completions plus scalar mixed cross terms. Necessary finite JE algebra only: no microscopic spectrum, JK residue, brane/moduli correspondence or orientation reconciliation."
+    }
+  ],
+  "code": "from fractions import Fraction as F\nfrom itertools import product,permutations\nfrom pathlib import Path\nimport json\nRESULT=[];TOTAL=0;START=0\ndef ck(value):\n global TOTAL\n assert value\n TOTAL+=1\ndef done(paper,name,cases,scope):\n global START\n RESULT.append(dict(paper_id='2609.'+paper+'v1',family=name,cases=cases,assertions=TOTAL-START,passed=True,scope=scope));START=TOTAL\ndef dot(a,b):return sum(x*y for x,y in zip(a,b))\ndef sub(a,b):return [x-y for x,y in zip(a,b)]\ndef mat(m,n,fn):return [[F(fn(i,j))for j in range(n)]for i in range(m)]\ndef tr(A):return [list(z)for z in zip(*A)]\ndef mm(A,B):return [[sum(A[i][k]*B[k][j]for k in range(len(B)))for j in range(len(B[0]))]for i in range(len(A))]\ndef plus(A,B):return [[x+y for x,y in zip(a,b)]for a,b in zip(A,B)]\ndef neg(A):return [[-x for x in a]for a in A]\ndef trace(A):return sum(A[i][i]for i in range(len(A)))\ndef mv(A,x):return [dot(a,x)for a in A]\ndef det(A):\n n=len(A);return sum((-1)**sum(p[i]>p[j]for i in range(n)for j in range(i+1,n))*__import__('functools').reduce(lambda a,b:a*b,[A[i][p[i]]for i in range(n)],F(1))for p in permutations(range(n)))\ndef solve(A,b):\n n=len(b);M=[[F(v)for v in a]+[F(z)]for a,z in zip(A,b)]\n for j in range(n):\n  k=next(i for i in range(j,n)if M[i][j]);M[j],M[k]=M[k],M[j];v=M[j][j];M[j]=[z/v for z in M[j]]\n  for i in range(n):\n   if i!=j:\n    v=M[i][j];M[i]=[x-v*y for x,y in zip(M[i],M[j])]\n return [a[-1]for a in M]\n# Dimension rounding and an independent concave scalar profile.\ncases=0\nfor s,alpha in product([F(i,7)for i in range(1,36)],[F(j,9)for j in range(1,21)]):\n m=(s/alpha).__ceil__();ck(0<=m*alpha-s<alpha)\n a=F(1,1+m);b=a/(1+s);I=lambda x:x*(2-x);ck(0<b<=a<1);ck(I(a)/a<=I(b)/b);cases+=1\nfor n in range(1,25):\n c=F(2,3)**n;a=F(1,4);ck(a/c>a);cases+=1\ndone('23537','rounded-dimension-and-prefactor-guards',cases,'Exact independent rational concave profile and nonunit intercept. No entropy/Fisher, curvature, limit or nonsmooth theorem certified.')\n# Full Jacobian determinant of the codimension-c blow-up chart.\ncases=0\nfor c,x1,seed in product(range(2,6),[-3,-1,1,2],[0,1,2]):\n x=[F(x1)]+[F(seed+j,5)for j in range(1,c)]\n J=mat(c,c,lambda i,j:1 if i==j==0 else x[i]if j==0 else x[0]if i==j else 0)\n ck(det(J)==x[0]**(c-1));ck(det(J)!=0);cases+=1\ndone('23538','blowup-jacobian-orientation',cases,'Independent finite polynomial Jacobians in dimensions2..5. Does not prove Hartogs, compactness, analytic cycles, plurigenus invariance or total trivialization.')\n# Three-dimensional mixed projections; neither inverse is asked to invert the other matrix.\ncases=0\nfor bits in product([-1,2],repeat=6):\n A=[list(map(F,bits[:3])),list(map(F,bits[3:])),[F(0)]*3]\n B=tr([[F(0)]*3,list(map(F,bits[:3])),list(map(F,bits[3:]))])\n P=[[F(1),F(0),F(0)],[F(0),F(1),F(0)]];L=tr(P);Q=[[F(0),F(0)],[F(1),F(0)],[F(0),F(1)]];R=tr(Q);D=plus(A,neg(B))\n ck(mm(mm(L,P),A)==A);ck(mm(mm(B,Q),R)==B)\n rhs=plus(plus(mm(mm(L,P),D),mm(mm(D,Q),R)),neg(mm(mm(mm(mm(L,P),D),Q),R)))\n ck(rhs==D);cases+=1\ndone('23558','three-dimensional-mixed-inverse-identity',cases,'Independent nonscalar rectangular projections preserve the actual block identity. Gaussian embeddings, adaptive information, minimax and covering inputs remain source-asserted.')\n# Full trial Gram/form bounds in dimension two with independent symmetric perturbations.\ncases=0\nfor a,b,c in product([-1,0,1],repeat=3):\n delta=F(1,10);E=[[a*delta,b*delta],[b*delta,c*delta]];M=plus([[F(1),F(0)],[F(0),F(1)]],E);A=plus([[F(1),F(0)],[F(0),F(3)]],neg(E))\n ck(M[0][0]>0 and det(M)>0)\n for z in product([F(-2),F(-1),F(0),F(1),F(2)],repeat=2):\n  if not any(z):continue\n  norm=dot(z,z);mass=dot(z,mv(M,z));energy=dot(z,mv(A,z))\n  ck(mass>=(1-2*delta)*norm);ck(energy<=(3+2*delta)*norm);ck(energy/mass<=(3+2*delta)/(1-2*delta));cases+=1\ndone('23544','finite-trial-gram-and-form-guards',cases,'Exact finite trial-space receivers, including full independence/mass denominator. No PDE eigenvalues, degenerating-domain trace, C1 limit or connected-domain counterexample certified.')\n# Entrywise order and PSD order differ, even for nonnegative rank-one Grams.\ncases=0\nfor t in [F(i,12)for i in range(12)]:\n p=[F(1),F(1)];q=[F(1),t];P=[[x*y for y in p]for x in p];Q=[[x*y for y in q]for x in q];v=[F(1),F(-1)]\n ck(all(Q[i][j]<=P[i][j]for i,j in product(range(2),repeat=2)));ck(dot(v,mv(plus(P,neg(Q)),v))<0);cases+=1\nfor n in range(17,81):\n K=16;H=2**24;eta=F(1,K*n);tau=eta/(K*H*n*n);Delta=eta*tau*tau/K\n ck((1-F(9,K))*n-F(3,2)>F(5*n,K));ck(n*Delta/K+eta*n<1);cases+=1\ndone('23540','order-boundary-and-curvature-budget',cases,'Nonnegative-entry comparison does not imply PSD comparison. Independent dimension and endpoint budgets only; no Komlos signing theorem, complete algorithm, arithmetic or bit complexity certified.')\n# Weak copy has extra comparabilities; finite relabellings remain one mathematical family.\nsets={'x':{1,6},'a':{2,6},'b':{1,2,6},'c':{1,3,6},'d':{2,3,6},'e':{1,2,4,6},'f':{1,2,5,6},'z':{1,2,3,6}}\nedges=[('x','b'),('x','c'),('b','e'),('b','f'),('c','z'),('a','d'),('d','z')];cases=0\nfor perm in permutations(range(1,7)):\n rel={u:{perm[i-1]for i in vals}for u,vals in sets.items()}\n ck(all(rel[u]<rel[v]for u,v in edges));ck(rel['a']<rel['b']);ck(len(rel['x']^rel['a'])==2);ck(len({frozenset(v)for v in rel.values()})==8);cases+=1\ndone('23543','weak-versus-induced-boolean-receiver',cases,'Exact native witness with finite relabellings, one family rather than independent examples. No strong-copy, Johnson classification, container or asymptotic chromatic theorem promoted.')\n# Normal-cone boundary contributions cannot cancel a strongly monotone affine residual.\ncases=0\nfor x,nabs,star in product(list(product([-2,0,2],repeat=3)),list(product([0,1,3],repeat=3)),[(0,0,0),(1,-1,0)]):\n n=[F(s,2)*a if s else F(0)for s,a in zip(x,nabs)];d=sub(x,star);r=[F(i+1)*z+t for i,(z,t)in enumerate(zip(d,n))]\n ck(dot(n,d)>=0);ck(dot(r,d)>=dot(d,d));ck(dot(r,r)>=dot(d,d));cases+=1\ndone('23557','absolute-graph-residual-normal-cone',cases,'Independent 3D box and strongly monotone diagonal affine field. Absolute graph certificates keep normal orientation. No tensor-oracle lower bound, global iteration, complexity or imported local kernel certified.')\n# Constrained KKT solution checks covariance geometry independently of inverse-normalization recipes.\ncases=0;grams=[]\nfor d in product([1,2,5],repeat=3):grams.append([[F(d[i]if i==j else 0)for j in range(3)]for i in range(3)])\nshared=[[F(1),F(9,10),F(9,10)],[F(9,10),F(1),F(7,10)],[F(9,10),F(7,10),F(1)]];grams.append(shared)\nfor G in grams:\n KKT=[row+[F(-1)]for row in G]+[[F(1),F(1),F(1),F(0)]];ans=solve(KKT,[0,0,0,1]);w=ans[:3];V=ans[3]\n ck(sum(w)==1);ck(mv(G,w)==[V]*3)\n for a,b in product([F(-1),F(0),F(1),F(2)],repeat=2):\n  ww=[a,b,1-a-b];dw=sub(ww,w);ck(dot(ww,mv(G,ww))-V==dot(dw,mv(G,dw)));ck(dot(dw,mv(G,dw))>=0);cases+=1\n if G==shared:ck(w==[-1,1,1]);ck(dot(w,[-2,-1,-1])-max([-2,-1,-1])==1)\nfor d1,d2 in product([1,2,3],repeat=2):\n G=[[F(d1),F(0),F(0)],[F(0),F(d2),F(0)],[F(0),F(0),F(0)]];ck(dot([0,0,1],mv(G,[0,0,1]))==0);cases+=1\ndone('23545','covariance-kkt-and-singular-branch-guards',cases,'Exact finite affine covariance receivers, signed-weight drift and zero-cost null branch. No LAN, measurable conditional projection, statistical attainment or uniform confidence theorem certified.')\n# The printed diagonal admission fails for a whole independent row family.\ncases=0\nfor d,theta in product([F(1,3),F(1),F(3),F(7)],[F(1,4),F(1,2),F(3,4)]):\n base=[d,-d/2,-d/2];corrected=(1-theta)*d;alpha=theta*d/2;row=[corrected+alpha,*base[1:]]\n ck(alpha>max(-corrected,0));ck(row[0]>0);ck(sum(row)<0)\n safer=theta*d+F(1,10);ck(corrected+safer+sum(base[1:])>0);cases+=1\ndone('23546','diagonal-versus-full-row-admission',cases,'Exact independent zero-sum convection row family. Stronger diagonal shift remains an obligation for nonlinear comparison; no actual mesh fit, solver, global inverse or convergence claim.')\n# Rectangular matrix D4 completion with unequal internal spaces, then mixed scalar obstruction.\ncases=0\nfor dims,seed in product([(1,2,3,2,2),(2,3,1,2,1),(3,1,2,3,2)],range(8)):\n a,b,c,d,w=dims\n def make(m,n,t):return mat(m,n,lambda i,j:(i*5+j*7+seed*11+t*13)%7-3)\n I=make(a,w,1);J=make(w,b,2);X=make(c,a,3);U=make(b,c,4);Y=make(d,a,5);V=make(b,d,6)\n bulk=trace(mm(mm(I,J),plus(neg(mm(U,X)),mm(V,Y))));one=trace(mm(mm(X,I),mm(J,U)));two=-trace(mm(mm(J,V),mm(Y,I)))\n ck(bulk+one+two==0);cases+=1\nfor i1,j1,i2,j2 in product([-2,-1,1,3],repeat=4):\n cross=i1*j1*i2*j2;repair=-j2*i1*j1*i2;ck(cross!=0);ck(cross+repair==0);ck(cross-repair!=0);cases+=1\ndone('23556','typed-matrix-completion-and-mixed-obstruction',cases,'Independent unequal rectangular matrix completions plus scalar mixed cross terms. Necessary finite JE algebra only: no microscopic spectrum, JK residue, brane/moduli correspondence or orientation reconciliation.')\nPath('/tmp/poly-september-0212-root-local-controls.json').open('x').write(json.dumps(RESULT,indent=2)+'\\n')\nprint('Root0212',len(RESULT),'families',TOTAL,'assertions',sum(x['cases']for x in RESULT),'bounded cases')\n",
+  "code_sha256": "f01849b7f5293581bf4f1d4a507c3bcb39609f0ad4e89be52d3f03b3ebdec2ac",
+  "reader_script_replays": [
+    {
+      "paper_id": "2609.23537v1",
+      "families": 5,
+      "cases": 554,
+      "canonical_replay_equal": true,
+      "all_original_computational_assertions_preserved": true,
+      "execution_seconds": 0.015077754971571267,
+      "original_full_code_sha256": "e3ae03105e9924788905262e6ddcdf3ef81e7616fbe7ba7d62831223a16d2419",
+      "reviewed_prefix_code_sha256": "f22b4037ff3e2e3753b89fed21f7d446813b24655dd33283a083e1a684858fe0",
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23538v1",
+      "families": 8,
+      "cases": 71001,
+      "canonical_replay_equal": true,
+      "all_original_computational_assertions_preserved": true,
+      "execution_seconds": 0.06282307510264218,
+      "original_full_code_sha256": "7cf7c96a4e4d1b258a51fbdfbd926d9eeeaaba958da113f774de25535d59dd38",
+      "reviewed_prefix_code_sha256": "76845b495125c7ffd45d35dd83c687f163fa3b9955a54c29e541420cfe490c37",
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23558v1",
+      "families": 8,
+      "cases": 27371,
+      "canonical_replay_equal": true,
+      "all_original_computational_assertions_preserved": true,
+      "execution_seconds": 0.3901233640499413,
+      "original_full_code_sha256": "3dda00bb205033905f638a3e1dfbb9e816c7468cd739ab8e66324ff9cefc6d9b",
+      "reviewed_prefix_code_sha256": "2971265d75518c8a3f963441217c3219ea8c0eacd85bde60df9bcb2512ee7dda",
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23544v1",
+      "families": 8,
+      "cases": 2132,
+      "canonical_replay_equal": true,
+      "all_original_computational_assertions_preserved": true,
+      "execution_seconds": 0.13080218189861625,
+      "original_full_code_sha256": "cd99490f9cfb8893054e3ed6ef397da4d63578ac3612b2bdb4765deee4d74ae8",
+      "reviewed_prefix_code_sha256": "3597951b5e876fcf9d6b7a0d9195d5ecc21b850c006ee824b4b4df0d997d7ef2",
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23540v1",
+      "families": 9,
+      "cases": 6068,
+      "canonical_replay_equal": true,
+      "all_original_computational_assertions_preserved": true,
+      "execution_seconds": 0.1328752109548077,
+      "original_full_code_sha256": "e7c90a402387342dc5ccdcaf08705ded7d97c640ba44f55b40283d61fe6c1dfe",
+      "reviewed_prefix_code_sha256": "ca5002d33fd9557b3ac95a0efc9fd21a3064c39908e571a09f52684342b88143",
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23543v1",
+      "families": 8,
+      "cases": 34251,
+      "canonical_replay_equal": true,
+      "all_original_computational_assertions_preserved": true,
+      "execution_seconds": 0.5323862920049578,
+      "original_full_code_sha256": "c359af0b0c1e58f2efa5c997b52bf10642a67487938ca6a1d2721293a330b511",
+      "reviewed_prefix_code_sha256": "84179e2672dff59bf11f0dfc7f230aff2d71d4f7061be3813d1651aa25b621e5",
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23557v1",
+      "families": 8,
+      "cases": 20341,
+      "canonical_replay_equal": true,
+      "all_original_computational_assertions_preserved": true,
+      "execution_seconds": 0.6324872219702229,
+      "original_full_code_sha256": "299976e31dfcf68107ca950d5d6c2206a554a10c91d27de70eb3df8b603f6409",
+      "reviewed_prefix_code_sha256": "6a9ac393a70e39b4ab433db89cc50332ae39dac181c818ed37af625f33ff0cb6",
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23545v1",
+      "families": 10,
+      "cases": 23414,
+      "canonical_replay_equal": true,
+      "all_original_computational_assertions_preserved": true,
+      "execution_seconds": 0.2862218109657988,
+      "original_full_code_sha256": "9f81ed6500e92977b46b6d5a6db8055f0955cde83822d475f2eae310f172b179",
+      "reviewed_prefix_code_sha256": "247c867a8e91d204616f5e47a4a5b7e29ad2d6cb98e8ef19de9cf1fd5879e2f6",
+      "source_program_execution": false
+    },
+    {
+      "paper_id": "2609.23546v1",
+      "families": 9,
+      "cases": 1719,
+      "canonical_replay_equal": true,
+      "all_original_computational_assertions_preserved": true,
+      "execution_seconds": 0.2810101140057668,
+      "original_full_code_sha256": "a977b4dd96317dee45a9618f3fc61fea2514f4dae145224e1688cf9f57689d69",
+      "reviewed_prefix_code_sha256": "1e7cd0d7f54ad46926e950302fef6e48fb1ad50a82d05ff0ab51a62e64102538",
+      "source_program_execution": false
+    }
+  ],
+  "helper_control_replays": [
+    {
+      "paper_id": "2609.23556v1",
+      "families": 14,
+      "canonical_replay_equal": true,
+      "all_original_math_and_assertions_preserved": true,
+      "code_lines": 268,
+      "code_sha256": "2be1f4ab03ca9713bf5db5584d29476911d060f9cbfab4f1d6d61474cdafd943",
+      "source_program_execution": false,
+      "diagnostic_repair": "Initial replay harness used results instead of helper singular result after successful mathematical execution; failed before helper output write. Exact original result schema used on retry; prior direct replay artifact preserved."
+    }
+  ],
+  "original_failed_control_replay": {
+    "paper_id": "2609.23556v1",
+    "original_failed_code_sha256": "32635bbf8c69784fab5e68edbe25070dd84b5f81c7c6dbe0793155ae37b279b8",
+    "failure_reproduced": true,
+    "exception": "AssertionError",
+    "failing_equality": "other_q12==printed_m2",
+    "other_node_q1q2": "23414272/15478749",
+    "printed_m2_q1q2": "-23414272/15478749",
+    "ratio": "-1",
+    "positive_square_roots": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "scope": "Original immutable failure preserved; no source or branch/orientation convention repaired.",
+    "source_program_execution": false
+  },
+  "source_program_execution": false,
+  "automatic_promotions": 0,
+  "composable": false,
+  "whole_source_theorems_verified": false
+}

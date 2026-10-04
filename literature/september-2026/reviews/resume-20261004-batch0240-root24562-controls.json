@@ -1,0 +1,64 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as F\nfrom math import lcm\n\nRESULTS={}\n\n# Independent finite support-geometry probes for the separate hand proof.\ncenters=[F(-1,2),F(1,2)]\ncases=0\nfor a in centers:\n    for j in range(65):\n        t=F(j,64)\n        center=t*a\n        radius=1-F(3,4)*t\n        assert radius>0 and abs(center)+radius<=1\n        assert abs(center)+radius==1-F(1,4)*t\n        cases+=1\nassert abs(centers[0]-centers[1])>F(1,4)+F(1,4)\nRESULTS['fiber_support_compression']={\n    'parameter_samples':cases,'centers':[str(x) for x in centers],\n    'final_radius':'1/4','strict_final_disjointness':True,\n    'scope':'Exact finite ball containment; the arbitrary-homeomorphism isotopy argument is a separate hand reconstruction.'}\n\n# A two-periodic lift isotopy need not be invariant under unit translations.\ndef triangle(x):\n    r=x%2\n    if r<=F(1,2):return r\n    if r<=F(3,2):return 1-r\n    return r-2\n\ndef lift(x,s):return x+F(1,4)*4*s*(1-s)*triangle(x)\n\ncases=0\nfor j in range(33):\n    s=F(j,32)\n    for k in range(-128,129):\n        x=F(k,32)\n        assert lift(x+2,s)==lift(x,s)+2\n        assert abs(lift(x,s)-x)<=F(1,8)\n        assert lift(x+F(1,32),s)>lift(x,s)\n        assert lift(x,0)==lift(x,1)==x\n        cases+=1\nunit_defect=lift(F(3,2),F(1,2))-lift(F(1,2),F(1,2))-1\nassert unit_defect==F(-1,4)\nRESULTS['degree_periodicity_vs_translation_invariance']={\n    'grid_pairs':cases,'degree':2,'uniform_displacement_bound':'1/8',\n    'unit_translation_defect':str(unit_defect),\n    'scope':'One-dimensional exact analogue: degree-periodic bounded isotopies are not necessarily unit-periodic. It does not refute a specific BG isotopy or the four-manifold theorem.'}\n\ndef reduce_word(word):\n    stack=[]\n    for x in word:\n        if stack and stack[-1]==-x:stack.pop()\n        else:stack.append(x)\n    return stack\n\nc=[1,2,-1,-2]\ncases=0\nfor n in range(-40,41):\n    word=c*n if n>=0 else [-x for x in c[::-1]]*(-n)\n    reduced=reduce_word(word)\n    assert len(reduced)==4*abs(n)\n    assert sum(1 if x==1 else -1 if x==-1 else 0 for x in reduced)==0\n    assert sum(1 if x==2 else -1 if x==-2 else 0 for x in reduced)==0\n    cases+=1\nRESULTS['subgroup_injection_does_not_alone_detect_H1']={\n    'commutator_power_samples':cases,'power_range':[-40,40],\n    'nonzero_powers_nontrivial':True,'abelianization_exponents':[0,0],\n    'scope':'Finite free-group powers illustrate the need for an abelian detector; a subgroup injection into an arbitrary group does not alone prove H1 injection.'}\n\ncases=0\nfor degrees in [(2,3),(2,3,5),(4,6,9),(1,7,14),(8,12,18)]:\n    d=lcm(*degrees)\n    assert all(d%k==0 for k in degrees)\n    cases+=1\nRESULTS['finite_word_common_cover_degree']={\n    'degree_lists':cases,'scope':'Finite arithmetic of common covering degrees; no imported local isotopy theorem is certified.'}\n\nREPORT={\n    'families':RESULTS,'family_count':len(RESULTS),\n    'source_programs_executed':0,'source_theorems_verified':False,\n    'automatic_promotions':0}\n",
+  "code_and_results_fully_manually_reviewed": true,
+  "code_sha256": "38d3a4ac32d67632de5d606aa35f320ea5f65e04f9571b2057681e59fb217574",
+  "frozen": true,
+  "phase": "ks",
+  "result_tool": "28ec3d",
+  "results": {
+    "code_lines": 81,
+    "code_manually_read_before_execution": {
+      "full_code": true,
+      "tool": "fc788d",
+      "untruncated": true
+    },
+    "code_sha256": "38d3a4ac32d67632de5d606aa35f320ea5f65e04f9571b2057681e59fb217574",
+    "dynamic_assert_executions": 34434,
+    "results": {
+      "automatic_promotions": 0,
+      "families": {
+        "degree_periodicity_vs_translation_invariance": {
+          "degree": 2,
+          "grid_pairs": 8481,
+          "scope": "One-dimensional exact analogue: degree-periodic bounded isotopies are not necessarily unit-periodic. It does not refute a specific BG isotopy or the four-manifold theorem.",
+          "uniform_displacement_bound": "1/8",
+          "unit_translation_defect": "-1/4"
+        },
+        "fiber_support_compression": {
+          "centers": [
+            "-1/2",
+            "1/2"
+          ],
+          "final_radius": "1/4",
+          "parameter_samples": 130,
+          "scope": "Exact finite ball containment; the arbitrary-homeomorphism isotopy argument is a separate hand reconstruction.",
+          "strict_final_disjointness": true
+        },
+        "finite_word_common_cover_degree": {
+          "degree_lists": 5,
+          "scope": "Finite arithmetic of common covering degrees; no imported local isotopy theorem is certified."
+        },
+        "subgroup_injection_does_not_alone_detect_H1": {
+          "abelianization_exponents": [
+            0,
+            0
+          ],
+          "commutator_power_samples": 81,
+          "nonzero_powers_nontrivial": true,
+          "power_range": [
+            -40,
+            40
+          ],
+          "scope": "Finite free-group powers illustrate the need for an abelian detector; a subgroup injection into an arbitrary group does not alone prove H1 injection."
+        }
+      },
+      "family_count": 4,
+      "source_programs_executed": 0,
+      "source_theorems_verified": false
+    }
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

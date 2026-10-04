@@ -1,0 +1,60 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as F\nfrom itertools import product\nimport json\nfrom pathlib import Path\ndef solve(a,b):\n    a=[list(map(F,r))+[F(t)] for r,t in zip(a,b)]\n    for j in range(len(a)):\n        k=next(k for k in range(j,len(a)) if a[k][j]);a[j],a[k]=a[k],a[j]\n        q=a[j][j];a[j]=[x/q for x in a[j]]\n        for k in range(len(a)):\n            if k!=j:\n                q=a[k][j];a[k]=[x-q*y for x,y in zip(a[k],a[j])]\n    return [r[-1] for r in a]\nfamilies=[]\n# All affine scalar coefficients on a tetrahedron, then the full 12-dimensional vector Gram matrix.\nG=[[F(1,6),F(1,24),F(1,24),F(1,24)],\n   [F(1,24),F(1,60),F(1,120),F(1,120)],\n   [F(1,24),F(1,120),F(1,60),F(1,120)],\n   [F(1,24),F(1,120),F(1,120),F(1,60)]]\nV=[[1,0,0,0],[1,1,0,0],[1,0,1,0],[1,0,0,1]]\nchecks=0\nfor c in product([-1,0,1],repeat=4):\n    vals=[sum(x*y for x,y in zip(r,c)) for r in V]\n    assert solve(V,vals)==list(c)\n    mass=sum(F(c[i])*G[i][j]*c[j] for i in range(4) for j in range(4))\n    assert (mass>0)==any(c);checks+=2\n# Exact LDL positivity proves the finite Gram matrix is nonsingular without a floating rank estimate.\nL=[[F(i==j) for j in range(4)]for i in range(4)];D=[]\nfor j in range(4):\n    D.append(G[j][j]-sum(L[j][k]**2*D[k]for k in range(j)))\n    assert D[-1]>0;checks+=1\n    for i in range(j+1,4):L[i][j]=(G[i][j]-sum(L[i][k]*L[j][k]*D[k]for k in range(j)))/D[j]\nassert all(sum(L[i][k]*D[k]*L[j][k]for k in range(4))==G[i][j]for i in range(4)for j in range(4));checks+=16\nfull=[[G[i%4][j%4]if i//4==j//4 else F(0)for j in range(12)]for i in range(12)]\nfor i in range(12):\n    for j in range(12):\n        c=[F(k==i)+F(k==j)for k in range(12)]\n        mass=sum(c[x]*full[x][y]*c[y]for x in range(12)for y in range(12))\n        assert mass==full[i][i]+2*full[i][j]+full[j][j] and mass>0;checks+=1\nfamilies.append(dict(name='full_affine_vector_tetrahedron_mass_and_unisolvent_recovery',passed=True,checks=checks,dimension=12,scalar_coefficient_vectors=81,exact_LDL_pivots=list(map(str,D)),scope='Chosen positive-volume tetrahedron, exact integration and vertex recovery; no cut-cell rank, CFD or geometric mesh theorem certified.'))\n# Pressure-free tangential traction and full-versus-projected complementary residual are different guards.\nn=[F(1),F(0),F(0)];tau=[F(0),F(3),F(0)];w=[F(0),F(2),F(0)]\ntraction=sum(x*y for x,y in zip(tau,w));assert traction==6\nQ=[[F(1),F(0),F(0)],[F(0),F(-1),F(0)],[F(0),F(0),F(0)]]\nfullQn=[sum(Q[i][j]*n[j]for j in range(3))for i in range(3)]\nPtQn=[F(0),fullQn[1],fullQn[2]]\nassert fullQn==[1,0,0] and PtQn==[0,0,0]\nfamilies.append(dict(name='nonzero_tangential_wall_penalty_and_normal_complement',passed=True,checks=3,tangential_term=str(traction),full_Qn=list(map(str,fullQn)),projected_Qn=list(map(str,PtQn)),scope='A symmetric trace-free constant tensor and fixed normal; witnesses only literal removal of a nonzero tangential penalty or missing normal projection.'))\n# Exact finite interpolation shadows the separate infinite-product density argument.\nnodes=[F(0),F(1),F(-1),F(2),F(-2)];ic=0\nfor d in range(1,6):\n    matrix=[[x**j for j in range(d)]for x in nodes[:d]]\n    for values in product([-1,0,1],repeat=d):\n        coeff=solve(matrix,values)\n        assert all(sum(coeff[j]*x**j for j in range(d))==values[k]for k,x in enumerate(nodes[:d]));ic+=1\nfamilies.append(dict(name='finite_coordinate_polynomial_interpolation_shadow',passed=True,checks=ic,coordinate_counts=[1,5],scope='Exact rational interpolation at five fixed nodes only. Uncountable product, Hamel basis selection and closed-pair extension require the separate receiver-local argument; this is not an infinite theorem computation.'))\nout=dict(families=families,source_programs_executed=0,automatic_promotions=0,source_theorems_verified=False)\nwith Path('/tmp/poly-september-0228-root-independent-controls-final.json').open('x')as f:\n    json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(out,sort_keys=True))\n",
+  "code_sha256": "1533464f7f9819bb2048bea4ff129caca88fc2c055bddbc87392c82c14c0a148",
+  "family_count": 3,
+  "phase": "kl",
+  "results": {
+    "automatic_promotions": 0,
+    "families": [
+      {
+        "checks": 326,
+        "dimension": 12,
+        "exact_LDL_pivots": [
+          "1/6",
+          "1/160",
+          "1/180",
+          "1/240"
+        ],
+        "name": "full_affine_vector_tetrahedron_mass_and_unisolvent_recovery",
+        "passed": true,
+        "scalar_coefficient_vectors": 81,
+        "scope": "Chosen positive-volume tetrahedron, exact integration and vertex recovery; no cut-cell rank, CFD or geometric mesh theorem certified."
+      },
+      {
+        "checks": 3,
+        "full_Qn": [
+          "1",
+          "0",
+          "0"
+        ],
+        "name": "nonzero_tangential_wall_penalty_and_normal_complement",
+        "passed": true,
+        "projected_Qn": [
+          "0",
+          "0",
+          "0"
+        ],
+        "scope": "A symmetric trace-free constant tensor and fixed normal; witnesses only literal removal of a nonzero tangential penalty or missing normal projection.",
+        "tangential_term": "6"
+      },
+      {
+        "checks": 363,
+        "coordinate_counts": [
+          1,
+          5
+        ],
+        "name": "finite_coordinate_polynomial_interpolation_shadow",
+        "passed": true,
+        "scope": "Exact rational interpolation at five fixed nodes only. Uncountable product, Hamel basis selection and closed-pair extension require the separate receiver-local argument; this is not an infinite theorem computation."
+      }
+    ],
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "results_sha256": "e672a56df5a0e4835f3926eb37c62992fcb36e275aa089c80533953798e3705b",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "scope": "Exact affine tetrahedron Gram/recovery, tangential/normal wall residual and finite polynomial interpolation; no infinite theorem inferred from finite cases.",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

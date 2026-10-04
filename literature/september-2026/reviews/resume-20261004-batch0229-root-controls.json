@@ -1,0 +1,38 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as Q\nfrom itertools import product, permutations\nfrom math import comb\nfrom pathlib import Path\nimport hashlib,json\ndef cmul(z,w):return(z[0]*w[0]-z[1]*w[1],z[0]*w[1]+z[1]*w[0])\ndef cpow(z,n):\n    out=(Q(1),Q(0))\n    for _ in range(n):out=cmul(out,z)\n    return out\ncoeff={}\nfor name,c,sgn in [('a',2,1),('b',1,-1)]:\n    for k in range(5):\n        imaginary_unit=cpow((Q(0),Q(1)),k)[1]\n        if imaginary_unit:coeff[name+str(k)]=sgn*comb(4,k)*c**(4-k)*imaginary_unit\nassert coeff=={'a1':32,'a3':-8,'b1':-4,'b3':4}\ncharge_cases=0\nfor a,b in product([Q(k,3)for k in range(-4,5)],repeat=2):\n    actual=cpow((Q(2),a),4)[1]-cpow((Q(1),b),4)[1]\n    assert actual==-4*(2*a**3-8*a+b-b**3)\n    charge_cases+=1\n# Independently sum complete finite distributions instead of using native helper.\np=[Q(1,2),Q(1,3),Q(1,6)];t=[Q(1,4),Q(1,4),Q(1,2)];w=[t[i]/p[i]for i in range(3)]\nlaw=[[Q(1,3),Q(2,3)],[Q(2,5),Q(3,5)],[Q(3,4),Q(1,4)]]\nscore=[[-2,3],[1,-4],[2,7]]\nmu=[sum(law[i][j]*score[i][j]for j in range(2))for i in range(3)]\ntarget=sum(t[i]*mu[i]for i in range(3));bias_cases=0\nfor omega in product([Q(1),Q(2)],repeat=3):\n    for m in product([Q(-2),Q(0),Q(3)],repeat=3):\n        augmented=sum(t[i]*m[i]+p[i]*omega[i]*sum(law[i][j]*(score[i][j]-m[i])for j in range(2))for i in range(3))\n        bias=sum(p[i]*(omega[i]-w[i])*(mu[i]-m[i])for i in range(3))\n        assert augmented-target==bias\n        bias_cases+=1\n    assert sum(t[i]*mu[i]for i in range(3))==target\nfor m in product([Q(-2),Q(0),Q(3)],repeat=3):\n    assert sum(t[i]*m[i]+p[i]*w[i]*(mu[i]-m[i])for i in range(3))==target\n    bias_cases+=1\ngram_cases=0;gram_by_n={}\nfor n in [4,5,6]:\n    a=[Q(1),Q(-1)]+[Q(0)]*(n-2)\n    u={(i,j):a[i]+a[j]-Q(n-2,n)*(a[i]-a[j])for i in range(n)for j in range(n)if i!=j}\n    assert sum((a[i]+a[j])**2 for i,j in u)>0\n    for perm in permutations(range(n)):\n        assert sum(2*a[perm[i]]*u[i,j]for i,j in u)==0\n        gram_cases+=1\n    gram_by_n[str(n)]=sum(1 for _ in permutations(range(n)))\nresult=dict(schema='SeptemberIndependentRootControls-v1',phase='km',families={\n    'complex_fourth_power_charge':dict(status='pass',coefficients={k:str(x)for k,x in coeff.items()},rational_pair_cases=charge_cases,scope='Actual independent complex-pair expansion, under assumed H4=1,E4=-1 and vanishing mixed intersections; no dHYM existence or toric-cycle verification.'),\n    'augmented_finite_bias':dict(status='pass',cases=bias_cases,scope='Three observed states, two complete states, exact independent direct summation; moment identity and correct-ratio branch only, no sample-root consistency or efficiency proof.'),\n    'mixed_first_order_zero_overlap':dict(status='pass',permutation_cases=gram_cases,permutations_by_n=gram_by_n,scope='n=4,5,6 independently chosen mixed first-order weights cancel every permutation despite nonzero plus parts; no all-n discrepancy constant verification.')},source_programs_executed=0,source_mirror_writes=0,automatic_promotions=0,formal_verification=False)\ncode=Path(__file__).read_bytes();result['code']=code.decode();result['code_sha256']=hashlib.sha256(code).hexdigest()\nwith Path('/tmp/poly-september-0229-root-controls-final.json').open('x')as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps({k:v for k,v in result.items()if k!='code'},sort_keys=True))\n",
+  "code_sha256": "a6c8f18d5169832cb11991f44e458cf3d99b52124795bdb2d094497bf694fe86",
+  "families": {
+    "augmented_finite_bias": {
+      "cases": 243,
+      "scope": "Three observed states, two complete states, exact independent direct summation; moment identity and correct-ratio branch only, no sample-root consistency or efficiency proof.",
+      "status": "pass"
+    },
+    "complex_fourth_power_charge": {
+      "coefficients": {
+        "a1": "32",
+        "a3": "-8",
+        "b1": "-4",
+        "b3": "4"
+      },
+      "rational_pair_cases": 81,
+      "scope": "Actual independent complex-pair expansion, under assumed H4=1,E4=-1 and vanishing mixed intersections; no dHYM existence or toric-cycle verification.",
+      "status": "pass"
+    },
+    "mixed_first_order_zero_overlap": {
+      "permutation_cases": 864,
+      "permutations_by_n": {
+        "4": 24,
+        "5": 120,
+        "6": 720
+      },
+      "scope": "n=4,5,6 independently chosen mixed first-order weights cancel every permutation despite nonzero plus parts; no all-n discrepancy constant verification.",
+      "status": "pass"
+    }
+  },
+  "formal_verification": false,
+  "phase": "km",
+  "schema": "SeptemberIndependentRootControls-v1",
+  "source_mirror_writes": 0,
+  "source_programs_executed": 0
+}

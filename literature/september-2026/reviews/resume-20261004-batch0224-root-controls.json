@@ -1,0 +1,76 @@
+{
+  "automatic_promotions": 0,
+  "case_count": 1764,
+  "code": "import json\nfrom fractions import Fraction as Q\nfrom itertools import permutations,product,combinations_with_replacement\nfrom pathlib import Path\nfrom math import prod\nRESULTS={}\ndef receipt(pid,n,scope,**extra):\n    RESULTS[pid]=dict(cases=n,scope=scope,**extra)\n# Independent finite normalized-circuit shadow; no Gaussian optimizer claimed.\nn=0\nfor a,b in product(range(1,9),repeat=2):\n    cols=[[Q(a,a+b),Q(b,a+b)]]*2\n    assert all(cols[0][i]-cols[1][i]==0 for i in range(2))\n    for eps in [Q(1,10),Q(1,3)]:\n        w=[Q(1,2)+eps,Q(1,2)-eps]\n        assert sum(w)==1 and min(w)>0\n        assert [sum(w[j]*cols[j][i] for j in range(2)) for i in range(2)]==cols[0]\n        n+=1\nreceipt('2609.23903v1',n,'Positive normalized two-column circuit and finite weight perturbations only.')\n# Exact one-dimensional overlap identity and strict vertex illumination.\nn=0\nfor a,b in product(range(1,8),repeat=2):\n    assert Q(4*a*b,2*(a+b))<=2*min(a,b)\n    for t in [Q(1,5),Q(2,5),Q(3,5)]:\n        assert -1<1-t<1 and -1<-1+t<1\n        n+=1\nreceipt('2609.23913v1',n,'Interval energy bound and strict inward endpoint directions, no general illumination theorem.')\ndef J(x,k):\n    ans=x**k;p=2;rest=x\n    while p*p<=rest:\n        if rest%p==0:\n            ans=ans//(p**k)*(p**k-1)\n            while rest%p==0:rest//=p\n        p+=1\n    if rest>1:ans=ans//(rest**k)*(rest**k-1)\n    return ans\npairs=[(3,23436466,23755788),(4,371514376701,376534775480),(4,864991291575,875993920958)]\nfor k,a,b in pairs:assert a!=b and J(a,k)==J(b,k)\nreceipt('2609.23901v1',3,'Direct independent integer factorization of three source-listed Jordan-totient pairs; no k6 enumeration.',pairs=[list(x) for x in pairs])\n# Compute the small character averages that the native packet declares statically.\ndef compose(a,b):return tuple(a[b[i]] for i in range(len(a)))\nidentity=(0,1,2);transposition=(1,0,2);cycle=(1,2,0)\nC2=[identity,transposition];C3=[identity,cycle,compose(cycle,cycle)]\nfixed=lambda a:sum(i==x for i,x in enumerate(a))\nav2=sum(Q(fixed(x)-1,len(C2)) for x in C2)\nav3=sum(Q(fixed(x)-1,len(C3)) for x in C3)\nV4=[(0,1,2,3,4),(1,0,3,2,4),(2,3,0,1,4),(3,2,1,0,4)]\nassert all(compose(a,b) in V4 for a,b in product(V4,repeat=2))\nav4=sum(Q(fixed(x)-1,4) for x in V4)\nassert (av2,av3,av4)==(1,0,1)\nreceipt('2609.23929v1',3,'Computed permutation-minus-trivial character averages on S3 C2/C3 and A5 V4 only; no CFSG certificate.',averages=[str(av2),str(av3),str(av4)])\n# Finite discrete bathtub, independently selected masses/costs.\ncosts=[Q(0),Q(3),Q(9)];cap=[Q(1,2)]*3;g=[Q(1,2),Q(1,4),Q(0)];n=0\nfor a,b in product(range(7),repeat=2):\n    f=[Q(a,12),Q(b,12),Q(9-a-b,12)]\n    if min(f)<0 or max(f)>Q(1,2):continue\n    assert sum(f)==sum(g) and sum(x*y for x,y in zip(costs,f))>=sum(x*y for x,y in zip(costs,g));n+=1\nreceipt('2609.23923v1',n,'Three-shell bathtub comparison, no PDE eigenvalue theorem.')\nn=0\nfor p,t,s in product([Q(i,8) for i in range(9)],[Q(1,4),Q(1,2),Q(3,4)],[Q(1,3),Q(2,3)]):\n    stage=max(Q(0),(p-t)/(1-t));twice=max(Q(0),(stage-s)/(1-s));joint=t+(1-t)*s\n    assert twice==max(Q(0),(p-joint)/(1-joint));n+=1\nreceipt('2609.23909v1',n,'Exact origin-atom semigroup identity only; no stochastic convergence claim.')\nn=0\nfor eps,r,lam in product([Q(1,7),Q(1,3),Q(1,2)],[Q(1,9),Q(1),Q(7)],[Q(i,7) for i in range(-15,16)]):\n    derivative=3*eps*eps*(lam+r/3)**2+r*r+eps*eps-eps*eps*r*r/3\n    assert derivative>0 and eps*eps*r>0\n    n+=1\nreceipt('2609.23908v1',n,'Independent exact completed-square cubic derivative and P(-r)=-eps^2*r guard only.')\nn=0\nfor h in range(2,10):\n    for a,b in permutations(range(h),2):\n        assert h*a%h==h*b%h==0\n        assert len({(h-i)*a+i*b for i in range(h+1)})==h+1;n+=1\nreceipt('2609.23922v2',n,'Finite cyclic torsion h-fold collisions versus distinct integer two-point sums; no entropy floor proof.')\ndef dot(a,b):return sum(x*y for x,y in zip(a,b))\ndef cross(a,b):return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]\nn=0\nfor a,c in product(product(range(-1,2),repeat=3),repeat=2):\n    b=[1,2,3];den=Q(3);u=Q(7);m=Q(2);j1=Q(11);j2=Q(13);c2=Q(17)\n    rows=[cross(a,b),cross(c,b)]\n    A=[[u/(m*den)*row[1]/j2,-u/(m*den)*c2*row[0]/j1] for row in rows]\n    det=A[0][0]*A[1][1]-A[0][1]*A[1][0]\n    assert det==-c2*u*u*dot(cross(a,b),c)/(m*m*j1*j2*den);n+=1\nreceipt('2609.23918v1',n,'Independent identity-frame torque determinant including singular gradient cases; no nonlinear continuation or simulation proof.')\nn=0\nfor p,q in product([Q(i,7) for i in range(12)],repeat=2):\n    update=lambda x:4*x/(1+x)\n    assert update(p)-update(q)==Q(2)/(1+p)*(p-q)*Q(2)/(1+q);n+=1\nassert update(Q(0))==0 and update(Q(3))==3\nreceipt('2609.23927v1',n,'Exact scalar bilinear Riccati difference including zero covariance; no conditional probability theorem.')\nassert len(RESULTS)==10\nwith Path('/tmp/poly-september-0224-root-independent-control-results.json').open('x') as f:json.dump(RESULTS,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(dict(families=10,cases=sum(x['cases'] for x in RESULTS.values()),results=RESULTS),sort_keys=True))\n",
+  "code_sha256": "42107284956725c189e69e7af74f03cc9f901475dc56719feaf3d5ece9deb25f",
+  "family_count": 10,
+  "phase": "kg",
+  "results": {
+    "2609.23901v1": {
+      "cases": 3,
+      "pairs": [
+        [
+          3,
+          23436466,
+          23755788
+        ],
+        [
+          4,
+          371514376701,
+          376534775480
+        ],
+        [
+          4,
+          864991291575,
+          875993920958
+        ]
+      ],
+      "scope": "Direct independent integer factorization of three source-listed Jordan-totient pairs; no k6 enumeration."
+    },
+    "2609.23903v1": {
+      "cases": 128,
+      "scope": "Positive normalized two-column circuit and finite weight perturbations only."
+    },
+    "2609.23908v1": {
+      "cases": 279,
+      "scope": "Independent exact completed-square cubic derivative and P(-r)=-eps^2*r guard only."
+    },
+    "2609.23909v1": {
+      "cases": 54,
+      "scope": "Exact origin-atom semigroup identity only; no stochastic convergence claim."
+    },
+    "2609.23913v1": {
+      "cases": 147,
+      "scope": "Interval energy bound and strict inward endpoint directions, no general illumination theorem."
+    },
+    "2609.23918v1": {
+      "cases": 729,
+      "scope": "Independent identity-frame torque determinant including singular gradient cases; no nonlinear continuation or simulation proof."
+    },
+    "2609.23922v2": {
+      "cases": 240,
+      "scope": "Finite cyclic torsion h-fold collisions versus distinct integer two-point sums; no entropy floor proof."
+    },
+    "2609.23923v1": {
+      "cases": 37,
+      "scope": "Three-shell bathtub comparison, no PDE eigenvalue theorem."
+    },
+    "2609.23927v1": {
+      "cases": 144,
+      "scope": "Exact scalar bilinear Riccati difference including zero covariance; no conditional probability theorem."
+    },
+    "2609.23929v1": {
+      "averages": [
+        "1",
+        "0",
+        "1"
+      ],
+      "cases": 3,
+      "scope": "Computed permutation-minus-trivial character averages on S3 C2/C3 and A5 V4 only; no CFSG certificate."
+    }
+  },
+  "results_sha256": "0bbacb770baf22efb2c7bd795d71530f51d6363da5a62c2b9f3e19170d9b86d0",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

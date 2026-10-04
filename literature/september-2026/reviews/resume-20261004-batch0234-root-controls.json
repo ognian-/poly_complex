@@ -1,0 +1,54 @@
+{
+  "automatic_promotions": 0,
+  "code": "import itertools,json,hashlib\nfrom fractions import Fraction as Q\nfrom pathlib import Path\nfamilies={}\n# Native finite Heyting receiver: product C3 x C4, top=(2,3).\nV=list(itertools.product(range(3),range(4)))\nmeet=lambda x,y:tuple(min(a,b)for a,b in zip(x,y))\njoin=lambda x,y:tuple(max(a,b)for a,b in zip(x,y))\nle=lambda x,y:all(a<=b for a,b in zip(x,y))\nimp=lambda x,y:tuple(t if a<=b else b for a,b,t in zip(x,y,(2,3)))\nn=0\nfor x,y,z in itertools.product(V,repeat=3):\n assert le(meet(x,z),y)==le(z,imp(x,y));n+=1\n assert imp(x,meet(y,z))==meet(imp(x,y),imp(x,z));n+=1\n assert imp(join(x,y),z)==meet(imp(x,z),imp(y,z));n+=1\n assert (imp(x,y)==(2,3))==le(x,y);n+=1\nfamilies['finite_product_residuation_and_variance']=dict(status='pass',assertions=n,domain='All12 elements and1728 ordered triples of C3xC4.',scope='Finite exact residual laws. No infinite-category or LACC theorem certificate.')\n# Canonical first-camera image change: columns of A and B transform by U^-1.\nA=((1,2,0),(0,1,3),(2,0,1));B=((2,1,0),(1,0,2),(0,3,1));a=(1,2,1);b=(2,1,3)\ndef mm(X,Y):return tuple(tuple(sum(X[i][k]*Y[k][j]for k in range(3))for j in range(3))for i in range(3))\ndef tensor(C,D):return tuple(tuple(tuple(C[j][i]*b[k]-a[j]*D[k][i]for k in range(3))for j in range(3))for i in range(3))\nT=tensor(A,B);n=0;wrong=0\nfor r,s,t in itertools.product((-1,0,1),repeat=3):\n U=((1,r,s),(0,1,t),(0,0,1));W=((1,-r,r*t-s),(0,1,-t),(0,0,1));assert mm(U,W)==((1,0,0),(0,1,0),(0,0,1));n+=1\n changed=tensor(mm(A,W),mm(B,W))\n predicted=tuple(tuple(tuple(sum(W[i][h]*T[i][j][k]for i in range(3))for k in range(3))for j in range(3))for h in range(3))\n assert changed==predicted;n+=1\n transposed=tuple(tuple(tuple(sum(W[h][i]*T[i][j][k]for i in range(3))for k in range(3))for j in range(3))for h in range(3))\n if changed!=transposed:wrong+=1\nassert wrong==26;n+=1\nfamilies['nondiagonal_first_image_inverse_transpose']=dict(status='pass',assertions=n,unipotent_image_changes=27,wrong_first_mode_inverse_rejected=wrong,scope='Exact27 camera reconstructions. Index formula Tnew_h=sum_i(Uinverse)_ih T_i, so first-mode variance is inverse transpose. No full trifocal membership or general geometric proof.')\n# Taylor-remainder/local receiver guard: f(x,y)=x^2+3xy+2y^2, Hessian norm bounded by Frobenius sqrt38<7.\n# For p=0 and |x|,|y|<=h, |f|<=6h^2; a constant normal displacement q survives at order q.\nn=0\nfor den in (1,2,4,8):\n h=Q(1,den)\n for i,j in itertools.product(range(-4,5),repeat=2):\n  x,y=Q(i,4)*h,Q(j,4)*h;f=x*x+3*x*y+2*y*y\n  assert abs(f)<=6*h*h;n+=1\n  q=h;assert abs(q+f)<=q+6*h*h;n+=1\nfor den in (8,16,32,64):\n h=Q(1,den);q=h\n assert q>6*h*h;n+=1\nfamilies['quadratic_local_remainder_retains_normal_error']=dict(status='pass',assertions=n,grid_points=324,hostile_shrinking_radii=4,scope='One C2 polynomial chart at origin, tangent gradient zero, exact rational box bound. q=h is not O(h^2); no full manifold coverage, rollout stability or neural experiment reproduction.')\nresult=dict(families=families,total_assertions=sum(x['assertions']for x in families.values()),source_programs_executed=0,source_theorems_verified=False,automatic_promotions=0,proof_notes=[dict(name='First image coordinate variance',derivation='With canonical first camera[I|0], changing image coordinates by U and world coordinates by diag(Uinverse,1) makes later left camera blocks A Uinverse and B Uinverse. Column h is sum_i oldcolumn_i(Uinverse)_ih. Substitute in T_h=A_h b^T-a B_h^T: Tnew_h=sum_i(Uinverse)_ih T_i. This local multilinear identity has first-mode inverse-transpose variance. It does not prove general tensor membership.',guards=['Invertible U, canonical first camera, column-vector convention, unchanged later image coordinates.']),dict(name='Quadratic chart guard',derivation='For f=x^2+3xy+2y^2 and |x|,|y|<=h, the triangle inequality gives |f|<=6h^2. An independent normal offset q adds at most |q|+6h^2. At x=y=0 and q=h, q/h^2=1/h is unbounded as h decreases. Quadratic error therefore needs q=O(h^2) even in this elementary receiver.',guards=['Local scalar graph at origin; no assertion of arbitrary manifold reconstruction or time dynamics.'])])\nwith Path('/tmp/poly-september-0234-root-controls-final.json').open('x')as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(result,sort_keys=True))\n",
+  "code_sha256": "66ddd016c1bb8c4bd9e1db375648e4aa04d608873fb802765094722a0489092b",
+  "family_count": 3,
+  "phase": "ku",
+  "results": {
+    "automatic_promotions": 0,
+    "families": {
+      "finite_product_residuation_and_variance": {
+        "assertions": 6912,
+        "domain": "All12 elements and1728 ordered triples of C3xC4.",
+        "scope": "Finite exact residual laws. No infinite-category or LACC theorem certificate.",
+        "status": "pass"
+      },
+      "nondiagonal_first_image_inverse_transpose": {
+        "assertions": 55,
+        "scope": "Exact27 camera reconstructions. Index formula Tnew_h=sum_i(Uinverse)_ih T_i, so first-mode variance is inverse transpose. No full trifocal membership or general geometric proof.",
+        "status": "pass",
+        "unipotent_image_changes": 27,
+        "wrong_first_mode_inverse_rejected": 26
+      },
+      "quadratic_local_remainder_retains_normal_error": {
+        "assertions": 652,
+        "grid_points": 324,
+        "hostile_shrinking_radii": 4,
+        "scope": "One C2 polynomial chart at origin, tangent gradient zero, exact rational box bound. q=h is not O(h^2); no full manifold coverage, rollout stability or neural experiment reproduction.",
+        "status": "pass"
+      }
+    },
+    "proof_notes": [
+      {
+        "derivation": "With canonical first camera[I|0], changing image coordinates by U and world coordinates by diag(Uinverse,1) makes later left camera blocks A Uinverse and B Uinverse. Column h is sum_i oldcolumn_i(Uinverse)_ih. Substitute in T_h=A_h b^T-a B_h^T: Tnew_h=sum_i(Uinverse)_ih T_i. This local multilinear identity has first-mode inverse-transpose variance. It does not prove general tensor membership.",
+        "guards": [
+          "Invertible U, canonical first camera, column-vector convention, unchanged later image coordinates."
+        ],
+        "name": "First image coordinate variance"
+      },
+      {
+        "derivation": "For f=x^2+3xy+2y^2 and |x|,|y|<=h, the triangle inequality gives |f|<=6h^2. An independent normal offset q adds at most |q|+6h^2. At x=y=0 and q=h, q/h^2=1/h is unbounded as h decreases. Quadratic error therefore needs q=O(h^2) even in this elementary receiver.",
+        "guards": [
+          "Local scalar graph at origin; no assertion of arbitrary manifold reconstruction or time dynamics."
+        ],
+        "name": "Quadratic chart guard"
+      }
+    ],
+    "source_programs_executed": 0,
+    "source_theorems_verified": false,
+    "total_assertions": 7619
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

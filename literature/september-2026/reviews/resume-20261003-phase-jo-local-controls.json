@@ -1,0 +1,195 @@
+{
+  "schema": "SeptemberBoundedLocalControls-v1",
+  "phase": "jo",
+  "controls": [
+    {
+      "paper_id": "2609.23230v1",
+      "family": "rational-normal-form-inversion",
+      "cases": 323,
+      "assertions": 1293,
+      "passed": true,
+      "scope": "Finite matrix identities and singular endpoint; no Gronwall or PDE estimate."
+    },
+    {
+      "paper_id": "2609.23237v1",
+      "family": "fixed-variable-exponent-dilation-obstruction",
+      "cases": 24,
+      "assertions": 48,
+      "passed": true,
+      "scope": "Input p=2 on [1,2), output p=q on [2,4), rho=2 and indicator length epsilon. Exact qth norm powers refute only the literal universal estimate."
+    },
+    {
+      "paper_id": "2609.23235v1",
+      "family": "normalized-copying-cubic-generator",
+      "cases": 756,
+      "assertions": 4248,
+      "passed": true,
+      "scope": "Finite exact generator/covariance/support controls; no law convergence or uniqueness certified."
+    },
+    {
+      "paper_id": "2609.23216v1",
+      "family": "harmonic-endpoint-and-reciprocal-guards",
+      "cases": 147,
+      "assertions": 304,
+      "passed": true,
+      "scope": "Homogeneous harmonic cubic obstructs the strict little-o implication at the included endpoint; no source PDE theorem refuted by this polynomial alone."
+    },
+    {
+      "paper_id": "2609.23222v1",
+      "family": "Stieltjes-endpoint-and-density-guard",
+      "cases": 45,
+      "assertions": 90,
+      "passed": true,
+      "scope": "Exact polynomial-weight step shadows; no analytic zero density, Sage intervals or continuum PNT bound certified."
+    },
+    {
+      "paper_id": "2609.23224v1",
+      "family": "scalar-Hankel-observability-guards",
+      "cases": 81,
+      "assertions": 162,
+      "passed": true,
+      "scope": "Finite scalar Hankel instances distinguish transfer modes from observed nonzero amplitudes; no all-band minimality theorem."
+    },
+    {
+      "paper_id": "2609.23233v1",
+      "family": "sampled-root-and-shift-obstructions",
+      "cases": 980,
+      "assertions": 4606,
+      "passed": true,
+      "scope": "Exact rational sampled aliases and unwrapped position sign; no physics, analytic completion or global branch classification."
+    },
+    {
+      "paper_id": "2609.23236v1",
+      "family": "receiver-local-residual-and-profile-guards",
+      "cases": 2412,
+      "assertions": 2494,
+      "passed": true,
+      "scope": "Exact synthetic dual/profile checks; absent actual776 sources/tree/shards and analytic lifting are not certified."
+    }
+  ],
+  "code": "from fractions import Fraction as F\nfrom itertools import product,permutations\nimport json\nfrom pathlib import Path\nOUT=[];ASSERTIONS=0;START=0\ndef ck(x):\n global ASSERTIONS\n assert x\n ASSERTIONS+=1\ndef done(pid,name,cases,scope):\n global START\n OUT.append(dict(paper_id='2609.'+pid+'v1',family=name,cases=cases,assertions=ASSERTIONS-START,passed=True,scope=scope));START=ASSERTIONS\ndef mm(A,B):return [[sum(A[i][k]*B[k][j]for k in range(len(B)))for j in range(len(B[0]))]for i in range(len(A))]\ndef dt(A):\n n=len(A)\n return sum((-1)**sum(p[i]>p[j]for i in range(n)for j in range(i+1,n))*prodv(A[i][p[i]]for i in range(n))for p in permutations(range(n)))\ndef prodv(xs):\n z=F(1)\n for x in xs:z*=x\n return z\n# Independent rational Cayley rotations and exact inverse guard.\nn=0\nfor t,b in product([F(k,7)for k in range(-8,9)],[F(k,5)for k in range(-9,10)]):\n c=(1-t*t)/(1+t*t);s=2*t/(1+t*t);R=[[c,s],[-s,c]];Rt=[[c,-s],[s,c]];I=[[F(1),F(0)],[F(0),F(1)]]\n ck(mm(Rt,R)==I);M=mm(mm(Rt,[[1,0],[0,-1]]),R)\n N=[[s*c,-(c*c-s*s)/2],[-(c*c-s*s)/2,-s*c]]\n ck(mm(N,N)==[[F(1,4),0],[0,F(1,4)]]);ck(mm(M,M)==I)\n B=[[I[i][j]+b*N[i][j]for j in range(2)]for i in range(2)];ck(dt(B)==1-b*b/4>0);n+=1\nck(1-F(2)**2/4==0)\ndone('23230','rational-normal-form-inversion',n,'Finite matrix identities and singular endpoint; no Gronwall or PDE estimate.')\n# Independently varied support/exponent pairs remain within a bounded variable p.\nn=0\nfor q,k in product([4,6,8],range(2,10)):\n eps=F(1,2**k);ratioq=2*eps**(1-q//2);claimedq=F(2)**(q//2)\n ck(ratioq>claimedq);ck(2*eps<1);n+=1\ndone('23237','fixed-variable-exponent-dilation-obstruction',n,'Input p=2 on [1,2), output p=q on [2,4), rho=2 and indicator length epsilon. Exact qth norm powers refute only the literal universal estimate.')\n# Exact copying-only cubic generator from independently chosen state/payoff triples.\nn=0\nfor den in range(2,11):\n for a in range(den+1):\n  lam=[F(a,den),F(den-a,den)];N=den\n  for pi0,pi1,w in product([F(1,2),F(2)],[F(1),F(3)],[F(0),F(1,3),F(1)]):\n   pi=[pi0,pi1];fit=[1+w*(z-1)for z in pi];bar=sum(x*y for x,y in zip(lam,fit));ck(bar>0)\n   ps=[[lam[i]*lam[j]*fit[i]/bar for j in range(2)]for i in range(2)];ck(sum(sum(v)for v in ps)==1)\n   moments=[sum(ps[i][j]*F((i==0)-(j==0),N)**k for i in range(2)for j in range(2))for k in range(1,4)]\n   direct=sum(ps[i][j]*((lam[0]+F((i==0)-(j==0),N))**3-lam[0]**3)for i in range(2)for j in range(2))\n   ck(direct==3*lam[0]**2*moments[0]+3*lam[0]*moments[1]+moments[2]);ck(moments[0]==w*lam[0]*(pi0-sum(x*y for x,y in zip(lam,pi)))/(N*bar));ck(moments[1]>=0)\n   if w==0:ck(moments[1]==2*lam[0]*lam[1]/N**2)\n   if a in [0,den]:ck(direct==0)\n   n+=1\ndone('23235','normalized-copying-cubic-generator',n,'Finite exact generator/covariance/support controls; no law convergence or uniqueness certified.')\n# Harmonic cubic and normalization/reciprocal endpoint obstructions.\nn=0\nfor x,y,R in product(range(-3,4),range(-3,4),[F(2),F(3),F(5)]):\n h=lambda u,v:u**3-3*u*v*v\n ck(h(R*x,R*y)==R**3*h(x,y));ck(6*x-6*x==0);n+=1\nfor a in [F(1,3),F(1,5),F(1,7)]:\n mu=1-3*a;bar=(2+mu)/(1-a);ck(bar==3);sigma=(bar-2)/(bar-1);ck(2-bar+sigma*(bar-1)==0)\nfor d,u in product([F(1,32),F(1,16)],[F(1,2),F(1)]):ck(d<=u and 1/d>=1/u)\ndone('23216','harmonic-endpoint-and-reciprocal-guards',n,'Homogeneous harmonic cubic obstructs the strict little-o implication at the included endpoint; no source PDE theorem refuted by this polynomial alone.')\n# Independent step Stieltjes identities retain exact endpoint terms.\nn=0\natoms=[(F(2,5),F(1,3)),(F(3,5),F(2,7)),(F(4,5),F(5,11))]\nfor a,z,k in product([F(0),F(1,5),F(2,5)],[F(3,5),F(4,5),F(1)],range(1,6)):\n S=lambda t:sum(w for b,w in atoms if b>t)\n lhs=sum(w*b**k for b,w in atoms if a<b<=z)\n integ=sum(w*(min(b,z)**k-a**k)for b,w in atoms if b>a)\n rhs=a**k*S(a)+integ-z**k*S(z);ck(lhs==rhs);ck(lhs<=a**k*S(a)+integ);n+=1\ndone('23222','Stieltjes-endpoint-and-density-guard',n,'Exact polynomial-weight step shadows; no analytic zero density, Sage intervals or continuum PNT bound certified.')\n# Hankel identities including zero amplitude and collision guards.\nn=0\nfor lambdas,amps in product([(F(1),F(3),F(7)),(F(-2),F(2),F(5)),(F(1),F(1),F(3))],product([-1,0,2],repeat=3)):\n u=[sum(a*l**k for a,l in zip(amps,lambdas))for k in range(5)];H=dt([[u[i+j]for j in range(3)]for i in range(3)])\n wanted=prodv(amps)*prodv((lambdas[j]-lambdas[i])**2 for i in range(3)for j in range(i+1,3));ck(H==wanted)\n if 0 in amps or len(set(lambdas))<3:ck(H==0)\n else:ck(H!=0)\n n+=1\ndone('23224','scalar-Hankel-observability-guards',n,'Finite scalar Hankel instances distinguish transfer modes from observed nonzero amplitudes; no all-band minimality theorem.')\n# Sampling aliases, rational lifts and backward-shift domain/sign.\nn=0\nfor d,a,j,k in product(range(2,9),range(-3,4),range(-2,3),range(2,6)):\n f=F(a,d);aliased=f+j;ck(all((f*m)%1==(aliased*m)%1 for m in range(8)))\n if j%k:ck((f/k)%1!=(aliased/k)%1)\n for m in [-2,0,3]:ck((m-1)*a-m*a==-a)\n n+=1\ndone('23233','sampled-root-and-shift-obstructions',n,'Exact rational sampled aliases and unwrapped position sign; no physics, analytic completion or global branch classification.')\n# Residual-dual bounds on a new rational polytope and max-profile partition.\nA=[[F(1),F(-1)],[F(-2),F(1)]];b=[F(1),F(2)];lo=[F(-1),F(-1)];hi=[F(2),F(2)];n=0\nfor d,y in product(product([-2,1],repeat=2),product([F(0),F(1,3),F(3,4)],repeat=2)):\n residual=[d[j]+sum(A[i][j]*y[i]for i in range(2))for j in range(2)]\n lb=-sum(y[i]*b[i]for i in range(2))+sum(min(residual[j]*lo[j],residual[j]*hi[j])for j in range(2))\n for x in product([F(k,3)for k in range(-3,7)],repeat=2):\n  if all(sum(row[j]*x[j]for j in range(2))<=bi for row,bi in zip(A,b)):ck(sum(d[j]*x[j]for j in range(2))>=lb);n+=1\nck(F(-1)<0)\nfor p,q in product(product([F(0),F(1,25),F(2,25)],repeat=2),repeat=2):ck(sum(max(a,b)for a,b in zip(p,q))>=max(sum(p),sum(q)))\ndone('23236','receiver-local-residual-and-profile-guards',n,'Exact synthetic dual/profile checks; absent actual776 sources/tree/shards and analytic lifting are not certified.')\nPath('/tmp/poly-september-0202-root-local-controls.json').open('x').write(json.dumps(OUT,indent=2)+'\\n')\nprint('root',len(OUT),'families',ASSERTIONS,'assertions',[(x['paper_id'],x['cases'])for x in OUT])\n",
+  "code_sha256": "d8e65f7f61f6855243af690cc8272337b94141e4769b3b0e690d21e67d44acb9",
+  "reader_script_replays": [
+    {
+      "paper_id": "2609.23216v1",
+      "families": 13,
+      "canonical_replay_equal": true,
+      "all_math_and_assertions_preserved": true,
+      "removed_output_only_print_lines": [
+        [
+          85,
+          85
+        ]
+      ],
+      "reviewed_code_lines": 85,
+      "code_sha256": "719f893c76fc90e7953a226e37b3e2377ad0be22954824371d33fd9b4fe06fe6",
+      "results_sha256": "20a756d6baab35ef7da1369a19169fc271690de352c3babf7b54ae162eb50d11"
+    },
+    {
+      "paper_id": "2609.23222v1",
+      "families": 11,
+      "canonical_replay_equal": true,
+      "all_math_and_assertions_preserved": true,
+      "removed_output_only_print_lines": [
+        [
+          128,
+          128
+        ]
+      ],
+      "reviewed_code_lines": 128,
+      "code_sha256": "334d4ae0a9c18c42cc86ab9c3ed357f1e1fec35129eb000f8fd46727683a9e1d",
+      "results_sha256": "de4673bf7d77dea680f191d60d697d8524065aa4842f41a8df07d2b794354849"
+    },
+    {
+      "paper_id": "2609.23224v1",
+      "families": 14,
+      "canonical_replay_equal": true,
+      "all_math_and_assertions_preserved": true,
+      "removed_output_only_print_lines": [
+        [
+          219,
+          219
+        ]
+      ],
+      "reviewed_code_lines": 219,
+      "code_sha256": "f4403483cf7df2b037b426b727fcd8ff92a71b85ee83f5c1329c39b14818a5d5",
+      "results_sha256": "fa8583b3ff633c185804954090dd18b891af50a0f63d9ea876de0b9b083caff9"
+    },
+    {
+      "paper_id": "2609.23230v1",
+      "families": 9,
+      "canonical_replay_equal": true,
+      "all_math_and_assertions_preserved": true,
+      "removed_output_only_print_lines": [
+        [
+          93,
+          93
+        ]
+      ],
+      "reviewed_code_lines": 93,
+      "code_sha256": "07ef2ca1a4dc1403589584d7494f8223e7dd9347239059c35f1cd21de6dc570e",
+      "results_sha256": "f07fedbc80f2a59c47233f8c3b4295ee8c5fa11297045551965ed399e311787e"
+    },
+    {
+      "paper_id": "2609.23233v1",
+      "families": 13,
+      "canonical_replay_equal": true,
+      "all_math_and_assertions_preserved": true,
+      "removed_output_only_print_lines": [
+        [
+          209,
+          209
+        ]
+      ],
+      "reviewed_code_lines": 209,
+      "code_sha256": "93476ffd544a0c5682cd6c905b46be8a8e33b08f1160b7429f34e7ac4419f75c",
+      "results_sha256": "e44caa335d1329888f73931e324b3c09e3bdfbee98472afc9560c9f5408e1648"
+    },
+    {
+      "paper_id": "2609.23235v1",
+      "families": 10,
+      "canonical_replay_equal": true,
+      "all_math_and_assertions_preserved": true,
+      "removed_output_only_print_lines": [
+        [
+          83,
+          83
+        ]
+      ],
+      "reviewed_code_lines": 83,
+      "code_sha256": "636988a60a6e01437ffc9666ba2223cb8122d18da3e063e2fd0941a6f7b05545",
+      "results_sha256": "fb0d48b21db852fba152518cf595f9a4eaaefbd9feb8e153182bf1359a9d592a"
+    },
+    {
+      "paper_id": "2609.23237v1",
+      "families": 10,
+      "canonical_replay_equal": true,
+      "all_math_and_assertions_preserved": true,
+      "removed_output_only_print_lines": [
+        [
+          39,
+          39
+        ]
+      ],
+      "reviewed_code_lines": 39,
+      "code_sha256": "75b39ffc897fb281de7af84a7cea64784db74c241f7f484896b89a207693e3e3",
+      "results_sha256": "edd70c653c40e6e9ea92289555d35d9897cabf2509be0fc1524659edbcc055f2"
+    }
+  ],
+  "helper_control_replays": [
+    {
+      "paper_id": "2609.23236v1",
+      "families": 12,
+      "canonical_replay_equal": true,
+      "all_math_and_assertions_preserved": true,
+      "removed_output_only_print_lines": [],
+      "reviewed_code_lines": 143,
+      "code_sha256": "a30028b8ddb905b697e64d796d51e33801c8d67b159fc5375f57ce30fd61e175",
+      "results_sha256": "e301c5f508b413cc123379cb8b7963b74d05cd119a288a2424b7587198ddef66"
+    }
+  ],
+  "source_program_execution": false,
+  "automatic_promotions": 0,
+  "composable": false,
+  "whole_source_theorems_verified": false
+}

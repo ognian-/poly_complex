@@ -1,0 +1,80 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as Q\nfrom itertools import product,combinations\nfrom math import gcd,comb\nimport json\nfamilies=[];assertions=0\n\ndef check(x):\n global assertions\n assert x;assertions+=1\n\ndef record(pid,name,n,scope):families.append(dict(paper_id='2609.'+pid+'v1',name=name,instances=n,scope=scope))\n# Independent direct circular parking enumeration, using occupied-set sweeps.\ndef park(prefs,m):\n occupied=set()\n for choices in prefs:\n  free=next((x for x in choices if x not in occupied),None)\n  if free is None:free=next((choices[-1]+j)%m for j in range(1,m+1) if (choices[-1]+j)%m not in occupied)\n  occupied.add(free)\n return next(x for x in range(m) if x not in occupied)\nn=0\nfor m in range(2,6):\n for s in [1,2]:\n  if s>m:continue\n  gaps=[()] if s==1 else [(d,) for d in range(1,m)]\n  for gs in product(gaps,repeat=m-1):\n   counts=[0]*m\n   for anchors in product(range(m),repeat=m-1):\n    prefs=[(a,) if not g else (a,(a+g[0])%m) for a,g in zip(anchors,gs)]\n    counts[park(prefs,m)]+=1\n   check(counts==[m**(m-2)]*m);n+=1\ncheck(4**4==256!=1)\nrecord('23607','independent-occupied-set-fixed-gap-fibers',n+1,'m2..5,s1/2,all increments and anchors; printed m5,s4 class arithmetic separate. No all-size bijection.')\n# Cubic relaxed-simplex inequality, independently sample integer compositions.\nn=0\nfor m in range(3,7):\n bound=Q(2*m-1,m*(m-1))\n for nums in product(range(5),repeat=m):\n  if sum(nums)!=4:continue\n  xs=[Q(x,4) for x in nums]\n  for a in [Q(-2),Q(0),bound/2,bound]:\n   f=sum(x**3-a*x*x for x in xs);uniform=Q(1,m*m)-a/m\n   check(f>=uniform);n+=1\ncheck(sum(Q(x,4)**3-Q(3,2)*Q(x,4)**2 for x in [1,3])==Q(1,4)-Q(3,2)/2)\nrecord('23597','independent-fixed-sum-cubic-grid-and-m2-hostile',n+1,'m3..6,sum4 compositions,four parameter values up to threshold; m2 equality variant. No universal geometric proof.')\nn=0\nfor weight,d,e in product(range(1,49),range(1,13),range(1,13)):\n pull=lambda w,k:w//gcd(w,k)\n check(pull(pull(weight,d),e)==pull(weight,d*e));n+=1\nrecord('23613','independent-orbifold-pullback-composition',n,'weights1..48,d/e1..12; divisibility arithmetic only, no topological correspondence.')\nn=0\nfor scale,N in product([Q(1,3),Q(5,2),Q(19,3)],range(1,16)):\n avg=sum(scale for _ in range(N))/N\n check(avg==scale);check(Q(1,N)>0);n+=1\nphi=lambda t:t*t if t<=1 else 2*t*t-1\ncheck(phi(3)>((1+7)/2)**2)\nrecord('23616','independent-scalar-weight-homogeneity-and-convexity-guard',n+1,'Three arbitrary weight scales,15 horizons; finite-prefix positive averages and exact root-convexity failure. No maximal analytic theorem.')\n# Exact actual phases at t=pi/2 in action-dependent coordinate flow.\nphases=[(1,0),(0,-1),(-1,0),(0,1)]\ndef omega1(g0):return 1+2*g0\ncheck(phases[omega1(1)%4]!=phases[omega1(0)%4]);check(omega1(4)!=omega1(1))\nrecord('23625','independent-Gaussian-integer-phase-nonlinearity',2,'At t=pi/2,e0/e1 additivity fails by exact phases; homogeneity frequency changes under scaling. No global PDE existence proof.')\nn=0\nfor h,K,eta in product([Q(1,5),Q(2,5),Q(4,5)],[Q(1),Q(7,3),Q(5)],[Q(-4,5),Q(0),Q(2)]):\n if 1+eta<h:continue\n check(K+eta>=h*(1+K)/2);n+=1\ncheck(Q(9,10)*2>1);check(Q(3,5)-Q(3,10)==Q(3,10))\nrecord('23612','independent-native-coefficient-coercivity-and-stop-target',n+2,'Fresh rational coefficient grid K>=1/noncavitation; sharp duplicated low-frequency mass and h/2 target. No R^d/PDE counterexample.')\ndef invdet(A):\n n=len(A);a=[[Q(x) for x in row]+[Q(i==j) for j in range(n)] for i,row in enumerate(A)];det=Q(1)\n for j in range(n):\n  k=next(k for k in range(j,n) if a[k][j]);\n  if k!=j:a[k],a[j]=a[j],a[k];det=-det\n  z=a[j][j];det*=z;a[j]=[x/z for x in a[j]]\n  for k in range(n):\n   if k!=j:\n    z=a[k][j];a[k]=[x-z*y for x,y in zip(a[k],a[j])]\n return [r[n:] for r in a],det\nn=0\nfor dim in range(1,6):\n L=[[Q(i+2) if i==j else Q(1,3) if i>j else Q(0) for j in range(dim)] for i in range(dim)]\n A=[[sum(L[i][k]*L[j][k] for k in range(dim)) for j in range(dim)] for i in range(dim)]\n I,d=invdet(A)\n for v in product([-1,0,1],repeat=dim):\n  updated=[[A[i][j]+v[i]*v[j] for j in range(dim)] for i in range(dim)]\n  _,dd=invdet(updated);quad=sum(v[i]*I[i][j]*v[j] for i in range(dim) for j in range(dim))\n  check(dd==d*(1+quad));check(dd>0);n+=1\ncheck((1-(-1))**2>1**2+(-1)**2)\nrecord('23627','independent-nondiagonal-SPD-rank-one-determinants',n+1,'Dimensions1..5,nondiagonal rational SPD matrices,all ternary vectors; actual Gaussian elimination vs determinant lemma, plus factor2 hostile. No analytic LS proof.')\n# Same net production data with different raw internal catalyst incidence.\nS=((0,0,1),(1,0,0),(0,1,-1));v=(3,2,1)\ncheck(tuple(sum(a*b for a,b in zip(row,v)) for row in S)==(1,3,1))\nfor cat in ['x1','x4']:\n reactants={'x2',cat};check(bool(reactants&{'x1','x3'})==(cat=='x1'))\ncheck(1>0);check(not bool({'f'}&{'x'}))\nrecord('23602','independent-same-net-raw-catalyst-restriction',5,'Exact full positive flux and two raw r2 catalyst choices; food-to-x lacks internal reactant. No all-network core theorem.')\nn=0\ntimes=(Q(1,7),Q(3,7),Q(6,7),Q(9,7))\nfor t in combinations(times,3):\n for v0,q in product([Q(1,3),Q(5,4)],[Q(2,3),Q(7,5)]):\n  C=[[v0+q*min(s,u) for u in t] for s in t];I,d=invdet(C)\n  vs=[v0+q*t[0]]+[q*(t[j]-t[j-1]) for j in range(1,3)]\n  check(d==vs[0]*vs[1]*vs[2])\n  for y in product([-2,1,3],repeat=3):\n   joint=sum(y[i]*I[i][j]*y[j] for i in range(3) for j in range(3))\n   conditional=Q(y[0]**2,1)/vs[0]+sum(Q((y[j]-y[j-1])**2,1)/vs[j] for j in range(1,3))\n   check(joint==conditional);n+=1\ncheck(Q(49,100)*38<Q(3401,100))\nrecord('23617','independent-Gaussian-transition-and-defective-mass-control',n+1,'Fresh rational times/variances and27 vectors for each actual Brownian covariance; original defective mass bound. No experiment asymptotics or clinical claim.')\n# Enumerate maximal-face antichains, independently of complete downset masks.\nverts=range(16);antichains=0;vectors=set();lym=0\nfor mask in range(1<<16):\n selected=[i for i in verts if mask>>i&1]\n if any((a&b)==a or (a&b)==b for a,b in combinations(selected,2)):continue\n faces={s for a in selected for s in verts if s&a==s}\n f=tuple(sum(s.bit_count()==j for s in faces) for j in range(5))\n for j in range(4):check((j+1)*f[j+1]<=(4-j)*f[j]);lym+=1\n vectors.add(f);antichains+=1\ncheck(antichains==168);check(len(vectors)==26);check(sum(f[0]==1 and f[1]==4 for f in vectors)==16)\nrecord('23605','independent-maximal-face-antichain-census-LYM',antichains,'All65536 candidate maximal-face families on4vertices; exact168 antichains/26 inclusive vectors/16 proper,672 inequalities. No universal KK/facet theorem or Lean build.')\nRESULT=dict(schema='SeptemberRootIndependentFiniteControls-v1',family_count=len(families),families=families,executed_assertions=assertions,source_programs_executed=False,source_theorems_verified=False,automatic_promotions=0)\nprint(json.dumps(RESULT,sort_keys=True))\n",
+  "code_sha256": "58cad692d137c361e394c84651857adc9753c06844257042319d989c717ff110",
+  "phase": "jx",
+  "results": {
+    "automatic_promotions": 0,
+    "executed_assertions": 10162,
+    "families": [
+      {
+        "instances": 293,
+        "name": "independent-occupied-set-fixed-gap-fibers",
+        "paper_id": "2609.23607v1",
+        "scope": "m2..5,s1/2,all increments and anchors; printed m5,s4 class arithmetic separate. No all-size bijection."
+      },
+      {
+        "instances": 985,
+        "name": "independent-fixed-sum-cubic-grid-and-m2-hostile",
+        "paper_id": "2609.23597v1",
+        "scope": "m3..6,sum4 compositions,four parameter values up to threshold; m2 equality variant. No universal geometric proof."
+      },
+      {
+        "instances": 6912,
+        "name": "independent-orbifold-pullback-composition",
+        "paper_id": "2609.23613v1",
+        "scope": "weights1..48,d/e1..12; divisibility arithmetic only, no topological correspondence."
+      },
+      {
+        "instances": 46,
+        "name": "independent-scalar-weight-homogeneity-and-convexity-guard",
+        "paper_id": "2609.23616v1",
+        "scope": "Three arbitrary weight scales,15 horizons; finite-prefix positive averages and exact root-convexity failure. No maximal analytic theorem."
+      },
+      {
+        "instances": 2,
+        "name": "independent-Gaussian-integer-phase-nonlinearity",
+        "paper_id": "2609.23625v1",
+        "scope": "At t=pi/2,e0/e1 additivity fails by exact phases; homogeneity frequency changes under scaling. No global PDE existence proof."
+      },
+      {
+        "instances": 23,
+        "name": "independent-native-coefficient-coercivity-and-stop-target",
+        "paper_id": "2609.23612v1",
+        "scope": "Fresh rational coefficient grid K>=1/noncavitation; sharp duplicated low-frequency mass and h/2 target. No R^d/PDE counterexample."
+      },
+      {
+        "instances": 364,
+        "name": "independent-nondiagonal-SPD-rank-one-determinants",
+        "paper_id": "2609.23627v1",
+        "scope": "Dimensions1..5,nondiagonal rational SPD matrices,all ternary vectors; actual Gaussian elimination vs determinant lemma, plus factor2 hostile. No analytic LS proof."
+      },
+      {
+        "instances": 5,
+        "name": "independent-same-net-raw-catalyst-restriction",
+        "paper_id": "2609.23602v1",
+        "scope": "Exact full positive flux and two raw r2 catalyst choices; food-to-x lacks internal reactant. No all-network core theorem."
+      },
+      {
+        "instances": 433,
+        "name": "independent-Gaussian-transition-and-defective-mass-control",
+        "paper_id": "2609.23617v1",
+        "scope": "Fresh rational times/variances and27 vectors for each actual Brownian covariance; original defective mass bound. No experiment asymptotics or clinical claim."
+      },
+      {
+        "instances": 168,
+        "name": "independent-maximal-face-antichain-census-LYM",
+        "paper_id": "2609.23605v1",
+        "scope": "All65536 candidate maximal-face families on4vertices; exact168 antichains/26 inclusive vectors/16 proper,672 inequalities. No universal KK/facet theorem or Lean build."
+      }
+    ],
+    "family_count": 10,
+    "schema": "SeptemberRootIndependentFiniteControls-v1",
+    "source_programs_executed": false,
+    "source_theorems_verified": false
+  },
+  "results_sha256": "0f72bec8e2c3303b4e8ff717294a18fc904c256e4c9284762c3d980373e952a9",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

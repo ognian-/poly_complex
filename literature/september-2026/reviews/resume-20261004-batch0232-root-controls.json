@@ -1,0 +1,78 @@
+{
+  "automatic_promotions": 0,
+  "code": "import ast,collections,contextlib,hashlib,io,json\nfrom fractions import Fraction as F\nfrom itertools import product\nfrom math import isqrt\nfrom pathlib import Path\nOUT={}\n# Distinct evaluation of two mixed orders, using exact rescaled row norms.\ncases=0\nfor a,b in product(range(1,9),repeat=2):\n matrix=((a,0),(0,b))\n al_sq=sum(sum(row[j] for row in matrix)**2 for j in range(2))/F(2)\n root2_norms=[]\n for row in matrix:\n  norm2=sum(x*x for x in row);n=isqrt(norm2);assert n*n==norm2;root2_norms.append(n)\n classical_sq=F(sum(root2_norms)**2,2)\n assert classical_sq-al_sq==a*b\n cases+=1\nOUT['mixed_norm_order']={'status':'pass','computed_diagonal_cases':cases,'a1_b2_AL_squared':'5/2','a1_b2_classical_squared':'9/2','scope':'Finite two-radius/two-angle nonnegative functions, radial counting and angular half weights, p=1,q=2. These are not analytic disk functions or a full space separation proof.'}\n# Coefficient reconstruction of the sharp cubic, not point substitution only.\ndef add(a,b):\n c=dict(a)\n for k,v in b.items():c[k]=c.get(k,F(0))+v\n return {k:v for k,v in c.items() if v}\ndef scale(a,c):return {k:v*c for k,v in a.items() if v*c}\ndef mul(a,b):\n c={}\n for (i,j),v in a.items():\n  for (k,l),w in b.items():c[(i+k,j+l)]=c.get((i+k,j+l),F(0))+v*w\n return {k:v for k,v in c.items() if v}\nS={(1,0):F(1)};T={(0,1):F(1)}\nA=add(scale(S,3),T)\nlhs=add(scale(mul(mul(A,A),A),4),scale(mul(S,mul(T,T)),-81))\nB=add(T,scale(S,-6));rhs=mul(mul(B,B),add(scale(T,4),scale(S,3)))\nassert lhs==rhs\nOUT['sharp_cubic_coefficient_identity']={'status':'pass','nonzero_coefficients':{str(k):str(v) for k,v in sorted(lhs.items())},'factor':'(T-6S)^2(4T+3S)','scope':'Exact polynomial identity, nonnegative for S,T>=0; no manifold, PDE or boundary trace theorem verification.'}\n# Reconstruct pressure DoF by integrating xy-1/2 along the descending diagonal.\n# Parametrize x=2t,y=1-t; arc length cancels in its normalized edge average.\ncoefficients=[F(-1,2),F(2),F(-2)]\nedge_average=sum(c/F(k+1) for k,c in enumerate(coefficients))\narea=F(2);integral=area*edge_average\nliteral=area*(edge_average-integral);fixed=area*(edge_average-integral/area)\nassert edge_average==F(-1,6) and integral==F(-1,3) and literal==F(1,3) and fixed==0\nOUT['pressure_mean_diagonal_DoF_reconstruction']={'status':'pass','edge_average':str(edge_average),'area':str(area),'projection_integral':str(integral),'literal_auxiliary_integral':str(literal),'normalized_auxiliary_integral':str(fixed),'scope':'Independent rectangle pressure interpolation by its actual diagonal-edge integral DoF. Finite area guard only.'}\n# Replay the original failed reader-written pure checker with exact failure/partial results.\nnative=json.loads(Path('literature/september-2026/reviews/resume-20261004-batch0232-reader.json').read_text())\nf=native['sources']['2609.24212v1']['control_failed_attempts'][0];code=f['code'];assert hashlib.sha256(code.encode()).hexdigest()==f['code_sha256']\ntree=ast.parse(code);counter=collections.Counter()\nfor node in ast.walk(tree):\n if isinstance(node,ast.ImportFrom):assert node.module in {'fractions','itertools'}\n if isinstance(node,ast.Call) and isinstance(node.func,ast.Name):assert node.func.id not in {'open','eval','exec','compile','input','__import__'}\nclass Count(ast.NodeTransformer):\n def visit_Assert(self,node):\n  node=self.generic_visit(node);receipt=ast.Expr(ast.Call(ast.Name('__count__',ast.Load()),[ast.Constant(node.lineno)],[]));return [ast.copy_location(receipt,node),node]\nnamespace={'__count__':lambda line:counter.update([line])};error=None\ntry:\n with contextlib.redirect_stdout(io.StringIO()):exec(compile(ast.fix_missing_locations(Count().visit(tree)),'root-failed-reader-checker','exec'),namespace)\nexcept Exception as exc:error=repr(exc)\nassert error==f['error'] and json.loads(json.dumps(namespace['OUTPUT']))==f['partial_results']\nfailed={'code':code,'code_sha256':f['code_sha256'],'original_error':error,'partial_results':namespace['OUTPUT'],'exact_original_failure_and_partial_results_replayed':True,'dynamic_assert_executions':sum(counter.values()),'repair':'Replace modular difference used by integer determinant with literal integer subtraction; final code independently read/replayed separately.'}\nresult={'families':OUT,'retained_failed_reader_control':failed,'automatic_promotions':0,'source_programs_executed':0,'source_theorems_verified':False}\nwith Path('/tmp/poly-september-0232-root-controls-final.json').open('x')as f:json.dump(result,f,indent=2,sort_keys=True);f.write('\\n')\nprint(json.dumps({'passed':True,'families':OUT,'failed_control_reproduced':error,'failed_dynamic_assert_executions':failed['dynamic_assert_executions']}))\n",
+  "code_sha256": "60315d358cbbfb472d3b21decf5962e9ee1e58ad3abb11e0a24f5e30c1935b19",
+  "family_count": 3,
+  "phase": "ko",
+  "results": {
+    "automatic_promotions": 0,
+    "families": {
+      "mixed_norm_order": {
+        "a1_b2_AL_squared": "5/2",
+        "a1_b2_classical_squared": "9/2",
+        "computed_diagonal_cases": 64,
+        "scope": "Finite two-radius/two-angle nonnegative functions, radial counting and angular half weights, p=1,q=2. These are not analytic disk functions or a full space separation proof.",
+        "status": "pass"
+      },
+      "pressure_mean_diagonal_DoF_reconstruction": {
+        "area": "2",
+        "edge_average": "-1/6",
+        "literal_auxiliary_integral": "1/3",
+        "normalized_auxiliary_integral": "0",
+        "projection_integral": "-1/3",
+        "scope": "Independent rectangle pressure interpolation by its actual diagonal-edge integral DoF. Finite area guard only.",
+        "status": "pass"
+      },
+      "sharp_cubic_coefficient_identity": {
+        "factor": "(T-6S)^2(4T+3S)",
+        "nonzero_coefficients": {
+          "(0, 3)": "4",
+          "(1, 2)": "-45",
+          "(2, 1)": "108",
+          "(3, 0)": "108"
+        },
+        "scope": "Exact polynomial identity, nonnegative for S,T>=0; no manifold, PDE or boundary trace theorem verification.",
+        "status": "pass"
+      }
+    },
+    "retained_failed_reader_control": {
+      "code": "from itertools import product\nfrom fractions import Fraction as F\nOUTPUT={}\ncube_cases=0\nfor r,q in [(1,2),(1,3),(2,2),(2,3),(3,2)]:\n for flat in product(range(q),repeat=r*r):\n  if not any(flat):continue\n  count=sum(all(sum(v[i]*flat[i*r+j] for i in range(r))%q==0 for j in range(r)) for v in product((0,1),repeat=r))\n  assert count<=2**(r-1)\n  cube_cases+=1\nOUTPUT['cube_half_nonzero']={'status':'pass','finite_torus_matrices':cube_cases,'zero_matrix_count_at_r3':8,'zero_mass_guard_required':True}\ndef mm(A,B,p):\n return [[sum(a*b for a,b in zip(row,col))%p for col in zip(*B)] for row in A]\ndef sub(A,B,p):return [[(a-b)%p for a,b in zip(x,y)] for x,y in zip(A,B)]\ndef add(A,B,p):return [[(a+b)%p for a,b in zip(x,y)] for x,y in zip(A,B)]\ndef eye(n):return [[int(i==j) for j in range(n)] for i in range(n)]\ndef rk(A,p):\n B=[row[:] for row in A];j=0\n for k in range(len(B[0])):\n  z=next((i for i in range(j,len(B)) if B[i][k]%p),None)\n  if z is None:continue\n  B[j],B[z]=B[z],B[j];a=pow(B[j][k],-1,p);B[j]=[v*a%p for v in B[j]]\n  for i in range(len(B)):\n   if i!=j:\n    a=B[i][k];B[i]=[(x-a*y)%p for x,y in zip(B[i],B[j])]\n  j+=1\n  if j==len(B):break\n return j\ndef blk(A,B,C,D):return [x+y for x,y in zip(A,B)]+[x+y for x,y in zip(C,D)]\ndef bd(blocks):\n n=sum(len(b) for b in blocks);A=[[0]*n for _ in range(n)];s=0\n for b in blocks:\n  for i,row in enumerate(b):\n   for j,x in enumerate(row):A[s+i][s+j]=x\n  s+=len(b)\n return A\npairs=0;corrections=0\nfor p in [2,3]:\n n=2;I=eye(n);Z=[[0]*n for _ in range(n)]\n matrices=[list(map(list,[t[:n],t[n:]])) for t in product(range(p),repeat=n*n)]\n for X in matrices:\n  for Y in matrices:\n   E=sub(I,mm(X,Y,p),p);H=sub(I,mm(Y,X,p),p)\n   assert rk(E,p)==rk(H,p)\n   W=mm(mm(mm(blk(I,X,Z,I),blk(I,Z,sub(Z,Y,p),I),p),blk(I,X,Z,I),p),blk(Z,sub(Z,I,p),I,Z),p)\n   expected=blk(sub(add(X,X,p),mm(mm(X,Y,p),X,p),p),sub(mm(X,Y,p),I,p),H,Y)\n   assert W==expected\n   assert rk(sub(W,bd([X,Y]),p),p)<=2*rk(E,p)\n   pairs+=1\n   if pairs%73==0:\n    for r in [2,3,4]:\n     U=eye(n*r)\n     for h in range(r-1):\n      Wh=eye(n*r)\n      slots=list(range(h*n,(h+1)*n))+list(range((r-1)*n,r*n))\n      for i,a in enumerate(slots):\n       for j,b in enumerate(slots):Wh[a][b]=W[i][j]\n      U=mm(U,Wh,p)\n     assert F(rk(sub(bd([X]*r),U,p),p),n*r)<=2*(1-F(1,r))*F(rk(E,p),n)+F(1,r)\n     corrections+=1\nOUTPUT['whitehead_rank_identity']={'status':'pass','all_n2_pairs_F2_F3':pairs}\nOUTPUT['amplified_correction_bound']={'status':'pass','sampled_exact_corrections':corrections,'r_values':[2,3,4]}\nsq=0\nfor p in [2,3]:\n for a in range(p):\n  A=[[0,a],[0,0]]\n  for x,y in product(range(p),repeat=2):\n   T=[[x*z%p for z in row] for row in A];S=[[y*z%p for z in row] for row in A]\n   assert mm(T,S,p)==[[0,0],[0,0]]\n   assert mm(add(eye(2),T,p),add(eye(2),S,p),p)==add(eye(2),add(T,S,p),p)\n   sq+=1\nOUTPUT['square_zero_addition_to_units']={'status':'pass','cases':sq,'diagonal_hostile_A_squared_nonzero':mm([[1,0],[0,0]],[[1,0],[0,0]],3)!=[[0,0],[0,0]]}\ndef det(A):\n if len(A)==1:return A[0][0]\n return sum((-1)**j*A[0][j]*det([row[:j]+row[j+1:] for row in A[1:]]) for j in range(len(A)))\nA2=[[0,-1],[1,1]];A3=[[0,0,1],[1,0,1],[0,1,0]]\nassert [det(A2),det(sub(A2,eye(2),1000000)),det(A3)]==[1,1,1]\nassert det([[A3[i][j]-int(i==j) for j in range(3)] for i in range(3)])==1\nOUTPUT['full_distance_integer_witness']={'status':'pass','A2_A3_determinants':[1,1,1,1],'all_sizes_2_to100_decomposable':all(any(2*a+3*b==n for a in range(n) for b in range(n)) for n in range(2,101))}\nwidth=[]\nfor e in [F(1,5),F(1,2),F(1),F(3,2),F(2,3)]:\n N=(1/e).__floor__()+1\n assert N*e>1 and (N-1)*e<=1\n width.append([str(e),N])\nOUTPUT['open_ball_endpoint']={'status':'pass','exact_eps_width':width,'closed_ball_requires_separate_audit':True}\npartition=0\nfor m in range(1,12):\n for r in range(m,80):\n  sizes=[r//m+int(i<r%m) for i in range(m)]\n  assert sum(sizes)==r and max(sizes)==-(-r//m) and F(max(sizes),r)<=F(1,m)+F(1,r)\n  partition+=1\nOUTPUT['corner_partition_rounding']={'status':'pass','cases':partition,'strict_epsilon_slack_needed':True}\nOUTPUT['growing_triangle_factor_hostile']={'status':'pass','r':[4,16,64],'beta_at_1_over_r':['1/2','1/4','1/8'],'r_times_beta':[2,4,8],'continuity_alone_no_rate':True}\nlengths=[len({(a*x)%4 for x in range(4)}) for a in range(4)]\nassert lengths==[1,4,2,4]\nOUTPUT['nonregular_Z4_scalar_length']={'status':'pass','image_cardinalities':lengths,'normalized_composition_ranks':['0','1','1/2','1'],'two_has_no_inner_inverse':all(2*b*2%4!=2 for b in range(4))}\n",
+      "code_sha256": "81a9c4cb24458bb7d4ed925b8f0c86a1d7ef839cda5746afa4fa4f4d015a1369",
+      "dynamic_assert_executions": 21410,
+      "exact_original_failure_and_partial_results_replayed": true,
+      "original_error": "AssertionError()",
+      "partial_results": {
+        "amplified_correction_bound": {
+          "r_values": [
+            2,
+            3,
+            4
+          ],
+          "sampled_exact_corrections": 279,
+          "status": "pass"
+        },
+        "cube_half_nonzero": {
+          "finite_torus_matrices": 609,
+          "status": "pass",
+          "zero_mass_guard_required": true,
+          "zero_matrix_count_at_r3": 8
+        },
+        "square_zero_addition_to_units": {
+          "cases": 35,
+          "diagonal_hostile_A_squared_nonzero": true,
+          "status": "pass"
+        },
+        "whitehead_rank_identity": {
+          "all_n2_pairs_F2_F3": 6817,
+          "status": "pass"
+        }
+      },
+      "repair": "Replace modular difference used by integer determinant with literal integer subtraction; final code independently read/replayed separately."
+    },
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

@@ -1,0 +1,42 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json\nfrom fractions import Fraction as F\nfrom math import factorial\nfrom pathlib import Path\n# Taylor coefficients of f/e at z=0, generated independently of native Euler conjugation.\norder=8\ndef add(a,b):return [a[i]+b[i] for i in range(order+1)]\ndef scale(a,s):return [x*s for x in a]\ndef mul(a,b):return [sum(a[j]*b[i-j] for j in range(i+1)) for i in range(order+1)]\none=[F(i==0) for i in range(order+1)]\nh=[F(0)]+[F(1,factorial(i)) for i in range(1,order+1)]\neh=one[:];term=one[:]\nfor n in range(1,order+1):\n    term=mul(term,h);eh=add(eh,scale(term,F(1,factorial(n))))\nf_over_e=mul(eh,mul(h,h))\nassert f_over_e[0]==f_over_e[1]==0 and 2*f_over_e[2]==2\nreceipt=dict(schema='SeptemberRootFiniteControl-v1',batch='0226',source_programs_executed=0,automatic_promotions=0,composable=False,families=[dict(name='double_zero_derivative_normalization',status='pass',method='Independent formal Taylor series of exp(exp(z)-1)*(exp(z)-1)^2 through degree8.',second_derivative_divided_by_e_at_zero='2',actual_second_derivative_at_zero='2*e',native_card_error='2609-24008v1-b0226-m17 cheap_test states f_second(0)=2; this is the conjugated polynomial value, not the actual derivative.',falsifier_unchanged='Order of vanishing is exactly2; the differential residual and counterexample scope remain unchanged.',normalized_taylor_coefficients=[str(x) for x in f_over_e])],source_theorems_verified=False)\nwith Path('/tmp/poly-september-0226-root-independent-controls-final.json').open('x') as out:json.dump(receipt,out,sort_keys=True,indent=2);out.write('\\n')\nprint(json.dumps(receipt,sort_keys=True))\n",
+  "code_sha256": "d9bcc2a5ced1321da0aae6b1f1fe4e66b49f06967391c3ba532ec01a9bf70179",
+  "family_count": 1,
+  "phase": "ki",
+  "results": {
+    "automatic_promotions": 0,
+    "batch": "0226",
+    "composable": false,
+    "families": [
+      {
+        "actual_second_derivative_at_zero": "2*e",
+        "falsifier_unchanged": "Order of vanishing is exactly2; the differential residual and counterexample scope remain unchanged.",
+        "method": "Independent formal Taylor series of exp(exp(z)-1)*(exp(z)-1)^2 through degree8.",
+        "name": "double_zero_derivative_normalization",
+        "native_card_error": "2609-24008v1-b0226-m17 cheap_test states f_second(0)=2; this is the conjugated polynomial value, not the actual derivative.",
+        "normalized_taylor_coefficients": [
+          "0",
+          "0",
+          "1",
+          "2",
+          "31/12",
+          "8/3",
+          "107/45",
+          "343/180",
+          "28337/20160"
+        ],
+        "second_derivative_divided_by_e_at_zero": "2",
+        "status": "pass"
+      }
+    ],
+    "schema": "SeptemberRootFiniteControl-v1",
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "results_sha256": "4e36d3ad1539281b075f194550b4daa154cd053aee87504a023e856e112f20d1",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "scope": "Exact formal Taylor coefficient calculation through degree8; no general analytic theorem certification.",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

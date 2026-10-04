@@ -1,0 +1,108 @@
+{
+  "automatic_promotions": 0,
+  "case_count": 888,
+  "code": "import json,math,itertools\nfrom fractions import Fraction as F\nfrom pathlib import Path\nresults={}\ndef record(pid,n,payload):results['2609.'+pid+'v1']=dict(cases=n,result=payload,scope='Exact finite arithmetic or guard witness only; no general source theorem certification.')\n# Independent piecewise polynomial integration of the triangular-rank cost.\ndef integ(p,a,b):return sum(c*(b**(i+1)-a**(i+1))/(i+1) for i,c in enumerate(p))\ne=integ([F(0),F(0),F(0),F(0),F(1,2)],F(0),F(1))+integ([F(0),F(-2),F(5),F(-3),F(1,2)],F(1),F(2))\nassert e==F(37,60)\ncost=F(4,3)-2*e\nassert cost==F(1,10)\nrecord('23940',2,dict(triangular_rank_cross_moment=str(e),full_squared_cost=str(cost),atom_guard='Randomized rank is required at atoms.'))\n# Enumerate isotropic two-planes independently in the four-dimensional F2 space.\nbits=lambda x:[(x>>i)&1 for i in range(4)]\ndef symp(x,y):\n a,b=bits(x),bits(y);return sum(a[i]*b[i+2]+a[i+2]*b[i] for i in range(2))%2\nplanes={frozenset([0,x,y,x^y]) for x,y in itertools.combinations(range(1,16),2) if symp(x,y)==0}\nassert len(planes)==15\nfree=[p for p in planes if len({x&3 for x in p})==4]\nassert len(free)==8\nassert F(11,4)*(2**2+1**2)>12\nrecord('23941',3,dict(F2_Lagrangian_planes=15,transverse_to_fixed_kernel=8,square_box_negative_remainder='p11,n12,(2,1) gives -7/4; independent coordinate bounds do not define the norm ellipsoid.'))\nn=0\ncoprimes=[b for b in range(1,1201) if math.gcd(b,6)==1]\nfor j,b in enumerate(coprimes,1):\n assert F(j,b)>=F(1,3);n+=1\nassert 2*F(1,3)/(192-2*F(1,3))==F(1,287);n+=1\nrecord('23952',n,dict(modified_density_bound='P=6, first400 coprime ranks j/b_j',coefficient='1/287',guard='Modified Schnirelmann density uses j/b_j, not the count at every integer cutoff. Finite rank checks alone do not prove the infimum.'))\nxi=(F(9,41),F(40,41));x=(F(2),F(0))\nassert sum(t*t for t in xi)==1 and sum(a*b for a,b in zip(xi,x))==F(18,41)<F(1,2)\nassert sum(t*t for t in x)>F(1,4)\nrecord('23962',3,dict(orthant_cap_height='18/41 < 1/2',point='(2,0) in x+y>=2',guard='Cone-angle coefficient is necessary; this does not refute fixed-data existence.'))\nZ=((1,0),(0,-1));X=((0,1),(1,0));I=((1,0),(0,1))\ndef mm(a,b):return tuple(tuple(sum(a[i][k]*b[k][j] for k in range(2)) for j in range(2)) for i in range(2))\nassert mm(Z,Z)==mm(X,X)==I\nassert F(1,4)>0 and F(4)>F(2)\nrecord('23948',3,dict(Clifford_norm_squared=1,printed_endpoint_norm_squared=2,missing_D_increment='F=0,D(t)=t/4 gives nonzero solution increments.',variation_guard='sqrt(mu_total)=V2.'))\nn=0\nfor rho,k,e in itertools.product([F(1,9),F(1),F(9)],[F(1,3),F(2),F(7)],[F(1,30),F(1,20),F(1,10)]):\n D=1+(k+1+rho)*e+rho*e*e;Dp=k+1+rho+2*rho*e\n lhs=2*Dp*e*(1+rho*e)-D*(1+2*rho*e)\n assert lhs==2*rho*rho*e**3+3*rho*e*e+(k+1-rho)*e-1;n+=1\n assert 1-rho*e*e>0;n+=1\nrecord('23949',n,dict(cubic_derivative='Independent exact derivative numerator',guard='Physical interval and square outer covariance aspect ratio retained.'))\nn=0\nfor p in (3,5,7):\n for u in range(1,p):\n  assert u*pow(u,-1,p)%p==1;n+=1\n assert (p-1)%p==(-1)%p;n+=1\nassert abs(3-abs(-3))==0 and not 3<=-3<=3;n+=1\nrecord('23964',n,dict(trace_guard='Only prime-to-characteristic indices can be divided.',axis_negative_index=-3,missing_witness='Sage general-cusp evidence remains unavailable.'))\nn=0\nfor k,p,b,a in itertools.product([-7,-2,3,8],range(1,7),[-5,-1,2,4],[-4,0,5]):\n assert a*b-b*(a+k*p*b)==-k*p*b*b!=0;n+=1\nrecord('23972',n,dict(winding_guard='k,p,b nonzero; separate identity-class total-irrationality argument required.',prime_end_guard='Every impression on every relevant side.'))\n# F4 is reconstructed by explicit polynomial bit arithmetic, independently of native Field.\ndef f4mul(a,b):\n z=0\n for i in range(2):\n  for j in range(2):\n   if (a>>i)&1 and (b>>j)&1:z^=1<<(i+j)\n if z&4:z^=7\n return z\ncubes=[];n=0\nfor u,v in itertools.product(range(1,4),(2,3)):\n c={(x,y,z):(x^f4mul(u,z),y^f4mul(v,z)) for x,y,z in itertools.product(range(4),repeat=3)};cubes.append(c)\n for d,t in itertools.product(range(3),range(4)):\n  assert len({s for q,s in c.items() if q[d]==t})==16;n+=1\n for yy,zz in itertools.product((0,2),repeat=2):\n  assert len({c[x,y,z] for x in range(4) for y in (yy,yy+1) for z in (zz,zz+1)})==16;n+=1\nfor a,b in itertools.combinations(cubes,2):\n assert len({(a[q],b[q]) for q in a})==64;n+=1\nrecord('23975',n,dict(F4_family=6,all_pair_superpositions=15,guard='Bounded construction, not symmetric maximum or identification of all six graphic glyphs.'))\n# Preserve old and causal state indices in a separate elementary affine intersection.\nA0=frozenset((1,3));B0=frozenset((2,3));B1=B0&A0;A2=A0&B1\nassert B1==A2==frozenset((3,))\nedges={('A',2):[('A',0),('B',1)],('B',1):[('B',0),('A',0)],('A',0):[],('B',0):[]}\ndef visit(q,stack=()):\n assert q not in stack\n for t in edges[q]:visit(t,stack+(q,))\nvisit(('A',2))\nassert set((0,3))!=set((1,2))\nrecord('23984',7,dict(history_guard='Latest-state recursion may cycle; causal state indices give an acyclic history.',dataset='Native maps and full cycles remain unavailable.'))\nwith Path('/tmp/poly-september-0225-root-independent-control-results.json').open('x') as f:json.dump(results,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(dict(families=len(results),cases=sum(x['cases'] for x in results.values()),all_passed=True)))\n",
+  "code_sha256": "9948ad8a0a8058acb88a6ed5d1f1d7c517fbc169b75df604fe8d1203a515b1f0",
+  "family_count": 10,
+  "phase": "kh",
+  "results": {
+    "2609.23940v1": {
+      "cases": 2,
+      "result": {
+        "atom_guard": "Randomized rank is required at atoms.",
+        "full_squared_cost": "1/10",
+        "triangular_rank_cross_moment": "37/60"
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    },
+    "2609.23941v1": {
+      "cases": 3,
+      "result": {
+        "F2_Lagrangian_planes": 15,
+        "square_box_negative_remainder": "p11,n12,(2,1) gives -7/4; independent coordinate bounds do not define the norm ellipsoid.",
+        "transverse_to_fixed_kernel": 8
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    },
+    "2609.23948v1": {
+      "cases": 3,
+      "result": {
+        "Clifford_norm_squared": 1,
+        "missing_D_increment": "F=0,D(t)=t/4 gives nonzero solution increments.",
+        "printed_endpoint_norm_squared": 2,
+        "variation_guard": "sqrt(mu_total)=V2."
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    },
+    "2609.23949v1": {
+      "cases": 54,
+      "result": {
+        "cubic_derivative": "Independent exact derivative numerator",
+        "guard": "Physical interval and square outer covariance aspect ratio retained."
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    },
+    "2609.23952v1": {
+      "cases": 401,
+      "result": {
+        "coefficient": "1/287",
+        "guard": "Modified Schnirelmann density uses j/b_j, not the count at every integer cutoff. Finite rank checks alone do not prove the infimum.",
+        "modified_density_bound": "P=6, first400 coprime ranks j/b_j"
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    },
+    "2609.23962v1": {
+      "cases": 3,
+      "result": {
+        "guard": "Cone-angle coefficient is necessary; this does not refute fixed-data existence.",
+        "orthant_cap_height": "18/41 < 1/2",
+        "point": "(2,0) in x+y>=2"
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    },
+    "2609.23964v1": {
+      "cases": 16,
+      "result": {
+        "axis_negative_index": -3,
+        "missing_witness": "Sage general-cusp evidence remains unavailable.",
+        "trace_guard": "Only prime-to-characteristic indices can be divided."
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    },
+    "2609.23972v1": {
+      "cases": 288,
+      "result": {
+        "prime_end_guard": "Every impression on every relevant side.",
+        "winding_guard": "k,p,b nonzero; separate identity-class total-irrationality argument required."
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    },
+    "2609.23975v1": {
+      "cases": 111,
+      "result": {
+        "F4_family": 6,
+        "all_pair_superpositions": 15,
+        "guard": "Bounded construction, not symmetric maximum or identification of all six graphic glyphs."
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    },
+    "2609.23984v1": {
+      "cases": 7,
+      "result": {
+        "dataset": "Native maps and full cycles remain unavailable.",
+        "history_guard": "Latest-state recursion may cycle; causal state indices give an acyclic history."
+      },
+      "scope": "Exact finite arithmetic or guard witness only; no general source theorem certification."
+    }
+  },
+  "results_sha256": "e0cddd1a93f4d148e3b3bd5ae452d2f9161fb19e9fa84d2c6d34e5c2bc218f11",
+  "retained_failed_root_version": {
+    "code": "import json,math,itertools\nfrom fractions import Fraction as F\nfrom pathlib import Path\nresults={}\ndef record(pid,n,payload):results['2609.'+pid+'v1']=dict(cases=n,result=payload,scope='Exact finite arithmetic or guard witness only; no general source theorem certification.')\n# Independent piecewise polynomial integration of the triangular-rank cost.\ndef integ(p,a,b):return sum(c*(b**(i+1)-a**(i+1))/(i+1) for i,c in enumerate(p))\ne=integ([F(0),F(0),F(0),F(0),F(1,2)],F(0),F(1))+integ([F(0),F(-2),F(5),F(-3),F(1,2)],F(1),F(2))\nassert e==F(37,60)\ncost=F(4,3)-2*e\nassert cost==F(1,10)\nrecord('23940',2,dict(triangular_rank_cross_moment=str(e),full_squared_cost=str(cost),atom_guard='Randomized rank is required at atoms.'))\n# Enumerate isotropic two-planes independently in the four-dimensional F2 space.\nbits=lambda x:[(x>>i)&1 for i in range(4)]\ndef symp(x,y):\n a,b=bits(x),bits(y);return sum(a[i]*b[i+2]+a[i+2]*b[i] for i in range(2))%2\nplanes={frozenset([0,x,y,x^y]) for x,y in itertools.combinations(range(1,16),2) if symp(x,y)==0}\nassert len(planes)==15\nfree=[p for p in planes if len({x&3 for x in p})==4]\nassert len(free)==8\nassert F(11,4)*(2**2+1**2)>12\nrecord('23941',3,dict(F2_Lagrangian_planes=15,transverse_to_fixed_kernel=8,square_box_negative_remainder='p11,n12,(2,1) gives -7/4; independent coordinate bounds do not define the norm ellipsoid.'))\nn=0\nfor k in range(1,401):\n assert F(sum(math.gcd(j,6)==1 for j in range(1,k+1)),k)>=F(1,3);n+=1\nassert 2*F(1,3)/(192-2*F(1,3))==F(1,287);n+=1\nrecord('23952',n,dict(coprime_prefix_bound='P=6, prefixes1..400',coefficient='1/287',guard='Finite prefix checks alone do not prove every-prefix density.'))\nxi=(F(9,41),F(40,41));x=(F(2),F(0))\nassert sum(t*t for t in xi)==1 and sum(a*b for a,b in zip(xi,x))==F(18,41)<F(1,2)\nassert sum(t*t for t in x)>F(1,4)\nrecord('23962',3,dict(orthant_cap_height='18/41 < 1/2',point='(2,0) in x+y>=2',guard='Cone-angle coefficient is necessary; this does not refute fixed-data existence.'))\nZ=((1,0),(0,-1));X=((0,1),(1,0));I=((1,0),(0,1))\ndef mm(a,b):return tuple(tuple(sum(a[i][k]*b[k][j] for k in range(2)) for j in range(2)) for i in range(2))\nassert mm(Z,Z)==mm(X,X)==I\nassert F(1,4)>0 and F(4)>F(2)\nrecord('23948',3,dict(Clifford_norm_squared=1,printed_endpoint_norm_squared=2,missing_D_increment='F=0,D(t)=t/4 gives nonzero solution increments.',variation_guard='sqrt(mu_total)=V2.'))\nn=0\nfor rho,k,e in itertools.product([F(1,9),F(1),F(9)],[F(1,3),F(2),F(7)],[F(1,30),F(1,20),F(1,10)]):\n D=1+(k+1+rho)*e+rho*e*e;Dp=k+1+rho+2*rho*e\n lhs=2*Dp*e*(1+rho*e)-D*(1+2*rho*e)\n assert lhs==2*rho*rho*e**3+3*rho*e*e+(k+1-rho)*e-1;n+=1\n assert 1-rho*e*e>0;n+=1\nrecord('23949',n,dict(cubic_derivative='Independent exact derivative numerator',guard='Physical interval and square outer covariance aspect ratio retained.'))\nn=0\nfor p in (3,5,7):\n for u in range(1,p):\n  assert u*pow(u,-1,p)%p==1;n+=1\n assert (p-1)%p==(-1)%p;n+=1\nassert abs(3-abs(-3))==0 and not 3<=-3<=3;n+=1\nrecord('23964',n,dict(trace_guard='Only prime-to-characteristic indices can be divided.',axis_negative_index=-3,missing_witness='Sage general-cusp evidence remains unavailable.'))\nn=0\nfor k,p,b,a in itertools.product([-7,-2,3,8],range(1,7),[-5,-1,2,4],[-4,0,5]):\n assert a*b-b*(a+k*p*b)==-k*p*b*b!=0;n+=1\nrecord('23972',n,dict(winding_guard='k,p,b nonzero; separate identity-class total-irrationality argument required.',prime_end_guard='Every impression on every relevant side.'))\n# F4 is reconstructed by explicit polynomial bit arithmetic, independently of native Field.\ndef f4mul(a,b):\n z=0\n for i in range(2):\n  for j in range(2):\n   if (a>>i)&1 and (b>>j)&1:z^=1<<(i+j)\n if z&4:z^=7\n return z\ncubes=[];n=0\nfor u,v in itertools.product(range(1,4),(2,3)):\n c={(x,y,z):(x^f4mul(u,z),y^f4mul(v,z)) for x,y,z in itertools.product(range(4),repeat=3)};cubes.append(c)\n for d,t in itertools.product(range(3),range(4)):\n  assert len({s for q,s in c.items() if q[d]==t})==16;n+=1\n for yy,zz in itertools.product((0,2),repeat=2):\n  assert len({c[x,y,z] for x in range(4) for y in (yy,yy+1) for z in (zz,zz+1)})==16;n+=1\nfor a,b in itertools.combinations(cubes,2):\n assert len({(a[q],b[q]) for q in a})==64;n+=1\nrecord('23975',n,dict(F4_family=6,all_pair_superpositions=15,guard='Bounded construction, not symmetric maximum or identification of all six graphic glyphs.'))\n# Preserve old and causal state indices in a separate elementary affine intersection.\nA0=frozenset((1,3));B0=frozenset((2,3));B1=B0&A0;A2=A0&B1\nassert B1==A2==frozenset((3,))\nedges={('A',2):[('A',0),('B',1)],('B',1):[('B',0),('A',0)],('A',0):[],('B',0):[]}\ndef visit(q,stack=()):\n assert q not in stack\n for t in edges[q]:visit(t,stack+(q,))\nvisit(('A',2))\nassert set((0,3))!=set((1,2))\nrecord('23984',7,dict(history_guard='Latest-state recursion may cycle; causal state indices give an acyclic history.',dataset='Native maps and full cycles remain unavailable.'))\nwith Path('/tmp/poly-september-0225-root-independent-control-results.json').open('x') as f:json.dump(results,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(dict(families=len(results),cases=sum(x['cases'] for x in results.values()),all_passed=True)))\n",
+    "failure": "AssertionError line25: invalid substitution of ordinary integer-cutoff density.",
+    "repair": "Source171 defines inf_j j/b_j; corrected to first400 coprime ranks. Original failure is not a source counterexample.",
+    "sha256": "8c95fb2d3ec34f35496e6c3e18a8a69d6caec4b175f138206de608937e14eb3e"
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

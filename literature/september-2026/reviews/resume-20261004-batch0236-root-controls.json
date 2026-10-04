@@ -1,0 +1,2279 @@
+{
+  "automatic_promotions": 0,
+  "code": "import ast,collections,difflib,hashlib,json,traceback\nfrom fractions import Fraction as F\nfrom itertools import product\nfrom math import gcd\nfrom pathlib import Path\nH=lambda b:hashlib.sha256(b).hexdigest()\nCP=Path('/tmp/poly-september-0236-root-checkpoint-final')\nv=json.loads((CP/'reviews/resume-20261004-batch0236-reader.json').read_text())\nreview=json.loads(Path('/tmp/poly-september-0236-root-reviewed-cards.json').read_text())\nassert len(review['full_math_code_review'])==10 and review['mathematical_card_fields_complete']\nfamilies={}\n# Independent WPO universal-comparator shadow with an optimizer plane.\n# f=0, R=indicator of a finite convex square; every square point is optimal.\ngrid=[F(j,3) for j in range(-3,4)]\npoints=list(product(grid,repeat=2));count=0\nfor y in points:\n    for output in points:\n        valid=all(sum((a-b)**2 for a,b in zip(output,y))<=sum((a-b)**2 for a,b in zip(x,y)) for x in points)\n        assert valid==(output==y);count+=1\nassert sum((a-b)**2 for a,b in zip((-1,-1),(1,1)))==8\nfamilies['all_optimizer_comparator_square']={'status':'pass','cases':count,'scope':'Independent rational square shadow: all-comparator forces the query at a feasible query. An arbitrary chosen optimizer fails at another optimizer query; no general convergence claim.'}\n# Independent exact symmetric lift on n=2..5 with pi=(I+2J)/3.\n# J is averaging, A=(I+pi)^-1=(3I-J)/4; no numeric inverse.\ndef matvec(A,x):return [sum(a*b for a,b in zip(row,x)) for row in A]\ncount=0\nfor n in range(2,6):\n    pi=[[F(i==j,3)+F(2,3*n) for j in range(n)] for i in range(n)]\n    A=[[F(3*(i==j),4)-F(1,4*n) for j in range(n)] for i in range(n)]\n    for f in product((-1,0,2),repeat=n):\n        w=matvec(A,f)\n        lift=[[pi[i][j]*(w[i]+w[j]) for j in range(n)] for i in range(n)]\n        assert [sum(row) for row in lift]==list(f)\n        assert [sum(lift[i][j] for i in range(n)) for j in range(n)]==list(f)\n        count+=1\n    hostile=[[F(i==0 and j==1) for j in range(n)] for i in range(n)]\n    row=matvec(hostile,[1]*n);w=matvec(A,row)\n    Q=[[hostile[i][j]-pi[i][j]*(w[i]+w[j]) for j in range(n)] for i in range(n)]\n    assert [sum(r) for r in Q]==[0]*n\n    assert [sum(Q[i][j] for i in range(n)) for j in range(n)]!=[0]*n\nfamilies['symmetric_lift_equal_marginal_guard']={'status':'pass','cases':count,'dimensions':[2,5],'scope':'Exact independently chosen stochastic kernels and analytic inverse; unequal-marginal hostile matrices remain nonzero in one marginal. No stochastic transport theorem.'}\n# Independent CRT primary-fiber cover, four congruences, mixed prime factors.\n# Keep maximal old primary classes, then reuse them after prime multiplication.\ncount=0;strict=[]\nfor M,p in [(12,2),(12,3),(18,2),(18,3),(20,2),(20,5),(24,2),(24,3)]:\n    power=1\n    while M%(power*p)==0:power*=p\n    N=M//power\n    mods=[d for d in range(2,M+1) if M%d==0]\n    for seed in range(12):\n        classes=[(mods[(seed+2*j)%len(mods)],(seed*seed+3*j+1)%mods[(seed+2*j)%len(mods)]) for j in range(4)]\n        for c in range(M):\n            old={x for x in range(M) if any((x-c*b)%m==0 for m,b in classes)}\n            new={x for x in range(M) if any((x-p*c*b)%m==0 for m,b in classes)}\n            for r in range(N):\n                active=[]\n                for m,b in classes:\n                    primary=1\n                    while m%(primary*p)==0:primary*=p\n                    other=m//primary\n                    if (r-c*b)%other==0:\n                        active.append((primary,b,{y for y in range(power) if (y-c*b)%primary==0}))\n                maximal=[]\n                for item in sorted(active,key=lambda x:x[0]):\n                    if not any(item[2]<=s[2] for s in maximal):maximal.append(item)\n                assert sum(len(a[2]) for a in maximal)==len(set().union(*(a[2] for a in active)))\n                after=[{y for y in range(power) if (y-p*c*b)%primary==0} for primary,b,_ in active]\n                retained=[{y for y in range(power) if (y-p*c*b)%primary==0} for primary,b,_ in maximal]\n                assert set().union(*after)==set().union(*retained)\n                assert len(set().union(*after))<=sum(len(a[2]) for a in maximal)\n            assert len(new)<=len(old)\n            if len(new)<len(old) and len(strict)<3:strict.append({'M':M,'p':p,'c':c,'classes':classes,'old':len(old),'new':len(new)})\n            count+=1\nassert strict\nfamilies['CRT_primary_cover_four_class_shadows']={'status':'pass','cases':count,'strict_examples':strict,'scope':'Explicit four-class families at eight modulus/prime pairs; reconstruct every primary cover and its paired CRT fiber. Not all-modulus exhaustion or infinite density proof.'}\nallowed={'fractions','itertools','math','functools','collections','json'}\ndef replay(packet,expected_failure=False):\n    code=packet['code'];assert H(code.encode())==packet['code_sha256']\n    tree=ast.parse(code)\n    for n in ast.walk(tree):\n        if isinstance(n,ast.Import):assert all(a.name in allowed for a in n.names)\n        if isinstance(n,ast.ImportFrom):assert n.module in allowed\n        if isinstance(n,ast.Call)and isinstance(n.func,ast.Name):\n            if n.func.id=='__import__':assert len(n.args)==1 and not n.keywords and isinstance(n.args[0],ast.Constant)and n.args[0].value in allowed\n            else:assert n.func.id not in {'open','eval','exec','compile','input'}\n        if isinstance(n,ast.Call)and isinstance(n.func,ast.Attribute):assert n.func.attr not in {'open','read_text','read_bytes','write_text','write_bytes','unlink','mkdir','rename','replace','system','run','Popen'}\n    counter=collections.Counter()\n    class Count(ast.NodeTransformer):\n        def visit_Assert(self,n):\n            n=self.generic_visit(n);receipt=ast.Expr(ast.Call(ast.Name('__root_count__',ast.Load()),[ast.Constant(n.lineno)],[]))\n            return [ast.copy_location(receipt,n),n]\n    tree=ast.fix_missing_locations(Count().visit(tree));ns={'__root_count__':lambda line:counter.update([line])}\n    failure=None\n    try:exec(compile(tree,'root-original-'+packet['paper_id'],'exec'),ns)\n    except Exception as e:\n        failure=''.join(traceback.format_exception_only(e)).strip()\n        assert expected_failure and packet['failure_output'].strip().endswith(failure)\n    else:\n        assert not expected_failure and json.loads(json.dumps(ns['RESULTS'],sort_keys=True))==packet['results']\n    current=v['bounded_controls'][packet['paper_id']]['code']\n    delta=''.join(difflib.unified_diff(current.splitlines(True),code.splitlines(True),fromfile='fully-reviewed-final',tofile='original-variant'))\n    return {'paper_id':packet['paper_id'],'original_code':code,'code_sha256':H(code.encode()),'exhaustive_delta':delta,'full_code_reconstructed_and_reviewed':True,'failure':failure,'original_failure_output':packet.get('failure_output'),'original_failure_and_partial_results_reproduced':bool(failure),'partial_or_complete_results':json.loads(json.dumps(ns.get('RESULTS',{}),sort_keys=True)),'dynamic_assert_executions':sum(counter.values()),'dynamic_assert_executions_by_original_line':dict(counter),'source_programs_executed':0}\nfailed=[replay(p,True)for p in v['failed_control_attempts']]\nassert len(failed)==7\nfor old,new in zip(v['failed_control_replays_with_partial_results'],failed):\n    assert old['code_sha256']==new['code_sha256'] and old['failure']==new['failure'] and old['results_before_failure']==new['partial_or_complete_results']\narchived=[replay(q['original_packet'])for p in v['papers'].values()for q in p.get('unfrozen_control_revisions',[])]\nresult={'families':families,'retained_failed_reader_controls':failed,'archived_reader_controls':archived,'source_programs_executed':0,'source_theorems_verified':False,'automatic_promotions':0}\nwith Path('/tmp/poly-september-0236-root-controls-final.json').open('x')as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps({'families':{k:{x:y for x,y in p.items()if not x.endswith('enclosure')}for k,p in families.items()},'failed':[(p['paper_id'],p['failure'],p['dynamic_assert_executions'])for p in failed],'archived':[(p['paper_id'],p['dynamic_assert_executions'])for p in archived]},sort_keys=True))\n",
+  "code_sha256": "d71ef64d421e1ede4c1b344e5eedab14346ec708d060ec2e23f3c0c9123054ec",
+  "family_count": 3,
+  "phase": "kt",
+  "results": {
+    "archived_reader_controls": [
+      {
+        "code_sha256": "48bec7139da35f9a0725b0cb3d87da278bce09bee85fdfcc1f91a9fc2354efe8",
+        "dynamic_assert_executions": 133248,
+        "dynamic_assert_executions_by_original_line": {
+          "116": 526,
+          "117": 526,
+          "118": 161,
+          "128": 10198,
+          "130": 17248,
+          "131": 4652,
+          "139": 1334,
+          "147": 6,
+          "148": 6,
+          "155": 1500,
+          "157": 7500,
+          "159": 10500,
+          "161": 1,
+          "162": 1,
+          "163": 1,
+          "165": 1,
+          "166": 1,
+          "170": 5,
+          "171": 5,
+          "174": 5,
+          "175": 5,
+          "180": 55,
+          "186": 5,
+          "189": 20,
+          "190": 5,
+          "192": 5,
+          "193": 5,
+          "197": 5,
+          "199": 4,
+          "200": 4,
+          "210": 14,
+          "218": 284,
+          "222": 19,
+          "229": 14,
+          "231": 14,
+          "237": 9,
+          "242": 63,
+          "248": 39,
+          "257": 40,
+          "263": 392,
+          "268": 60,
+          "271": 61,
+          "277": 120,
+          "40": 9999,
+          "41": 9999,
+          "44": 9999,
+          "53": 196,
+          "55": 826,
+          "56": 1054,
+          "58": 1,
+          "65": 400,
+          "74": 170,
+          "80": 14592,
+          "81": 5440,
+          "94": 25152,
+          "99": 1
+        },
+        "exhaustive_delta": "",
+        "failure": null,
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nfrom itertools import combinations, combinations_with_replacement, product\nfrom math import gcd,lcm,prod,factorial,isqrt\nRESULTS={}\ndef primes(t):return [p for p in range(2,t+1) if all(p%d for d in range(2,isqrt(p)+1))]\ndef data(sig,j,t):\n out=[]\n for p in primes(t):\n  tails=combinations(range(p+1,t+1),j-1) if sig=='P' else combinations_with_replacement(range(p,t+1),j-1)\n  out += [(p,)+qs for qs in tails]\n return out\ndef coeff(sig,d):\n a=1 if sig=='P' else -1\n for q in d[1:]:a=1-q*a if sig=='P' else q*a-1\n return a\ndef mod(d):return prod(d)\ndef modulus(ds):return lcm(*(mod(d) for d in ds)) if ds else 1\ndef union(sig,ds,a,M=None):\n M=modulus(ds) if M is None else M\n return {x for x in range(M) if any((x-a*coeff(sig,d))%mod(d)==0 for d in ds)}\ndef density(sig,ds,a=0):return F(len(union(sig,ds,a)),modulus(ds))\ndef sets(n,sig,depth):\n s=set(range(1,n//2+1 if sig=='P' else n))\n out=[s]\n for _ in range(depth):\n  s={(n if sig=='P' else -n)%k for k in s if k};out.append(s)\n return out\ndef trajectory(n,a,sig):\n rem=a;qs=[];rs=[a]\n while rem:\n  q=n//rem if sig=='P' else (n+rem-1)//rem\n  rem=(n if sig=='P' else -n)%rem;qs.append(q);rs.append(rem)\n return qs,rs\ndef phi(n):return sum(gcd(n,r)==1 for r in range(1,n+1))\n# Independently chosen finite instances, not a claim that the source printed their numerals.\ncases=0;example={}\nfor sig in ['P','E']:\n for n in range(2,101):\n  for a in range(1,n+1 if sig=='P' else n):\n   qs,rs=trajectory(n,a,sig);assert all(x>y for x,y in zip(rs,rs[1:]))\n   assert all((x<y if sig=='P' else x<=y) for x,y in zip(qs,qs[1:]))\n   terms=[F(1,prod(qs[:i])) for i in range(1,len(qs)+1)]\n   value=sum(((-1)**(i+1)*z if sig=='P' else z) for i,z in enumerate(terms,1))\n   assert value==F(a,n);cases+=1\n  if n==24:example[sig]={'a':13,'quotients':trajectory(n,13,sig)[0],'remainders':trajectory(n,13,sig)[1]}\nRESULTS['finite_rational_expansion_and_quotient_order']={'n':[2,100],'all_starts':True,'cases':cases,'chosen_example_n24':example}\ncases=0\nfor n in range(3,101):\n for sig in ['P','E']:\n  length=max(len(trajectory(n,a,sig)[0]) for a in range(1,n+1 if sig=='P' else n))\n  ss=sets(n,sig,length+3)\n  index=length-1 if sig=='P' else length\n  assert ss[index]=={0} and all(not x for x in ss[index+1:])\n  for k in range(1,len(ss)):\n   if sig=='P' and k+1>=2:assert (length==k+1)==(ss[k]=={0})\n   if sig=='E':assert (length==k)==(ss[k]=={0})\n   cases+=1\nassert sets(4,'P',3)[1]=={0} and sets(4,'P',3)[2]==set()\nRESULTS['zero_terminal_length_criteria']={'n':[3,100],'cases':cases,'zero_removed_next_step':True,'P_t_at_least_2_E_t_at_least_1':True}\ncases=0\nfor n in range(1,201):\n for sig in ['P','E']:\n  actual=sets(n,sig,1)[1]\n  predicted={u for u in range(n+1) if any(((n-u)%p==0 and p*(u+1)<=n-u) if sig=='P' else ((n+u)%p==0 and p*(u+1)<=n+u) for p in primes(2*n+1))}\n  assert actual==predicted;cases+=1\nRESULTS['first_step_prime_divisor_criteria']={'n':[1,200],'cases':cases}\ncases=0\nfor eps in [1,-1]:\n sig='P' if eps==1 else 'E'\n for size in range(4):\n  for qs in product(range(2,6),repeat=size):\n   direct=-sum((1 if (len(qs)-i)%2==0 else -eps)*prod(qs[i-1:]) for i in range(1,len(qs)+2))\n   # i=1 corresponds to source i=2; final negative exponent is a unit inverse.\n   assert direct==coeff(sig,(2,)+qs)\n   for p in [2,3]:\n    d=(p,)+qs;a=coeff(sig,d);m=mod(d)\n    for n in range(16):\n     r=a*n+2*m\n     for q in reversed(qs):\n      assert (n-eps*r)%q==0;r=(n-eps*r)//q\n     assert (r-eps*n)%p==0;cases+=1\nRESULTS['affine_shift_recurrence_and_backward_integrality']={'eps':[1,-1],'tail_length':[0,3],'q':[2,5],'n':[0,15],'cases':cases}\ncases=0;endpoint=[]\nfor sig in ['P','E']:\n for j in range(1,5):\n  for t in range(j+1 if sig=='P' else 2,8):\n   ds=data(sig,j,t)\n   ns=range(t*(t+2),t*(t+2)+51) if sig=='P' else range(1,121)\n   for n in ns:\n    s=sets(n,sig,j)[j]\n    for r in range(1,n+1):\n     interior=(r*(t+2)>n and r*(t+1)<n) if sig=='P' else (r*t>n and r*(t-1)<n)\n     if interior:\n      assert (r in s)==any((r-coeff(sig,d)*n)%mod(d)==0 for d in ds);cases+=1\n    den=t+1 if sig=='P' else t-1\n    if n%den==0:\n     r=n//den;pred=any((r-coeff(sig,d)*n)%mod(d)==0 for d in ds)\n     if pred!=(r in s) and len([x for x in endpoint if x['sig']==sig])<3:endpoint.append({'sig':sig,'j':j,'t':t,'n':n,'r':r,'congruence_predicts':pred,'actual':r in s})\nassert {x['sig'] for x in endpoint}=={'P','E'}\nRESULTS['strict_band_congruence_and_endpoint_hostiles']={'P_n_at_least':'t(t+2), plus next50','E_n':[1,120],'j':[1,4],'t_at_most':7,'interior_cases':cases,'endpoint_witnesses':endpoint}\ndef ie(sig,ds,a):\n out=F(0)\n for k in range(1,len(ds)+1):\n  for B in combinations(ds,k):\n   compatible=all((a*(coeff(sig,d)-coeff(sig,e)))%gcd(mod(d),mod(e))==0 for d,e in combinations(B,2))\n   if compatible:out+=F((-1)**(k+1),lcm(*(mod(d) for d in B)))\n return out\ncases=0;scope=[]\nfor sig in ['P','E']:\n for j in range(1,4):\n  for t in range(2,6):\n   ds=data(sig,j,t);M=modulus(ds)\n   if len(ds)>12 or M>5040:continue\n   aa=range(M) if M<=120 else sorted({0,1,M//2,*primes(min(M,7))})\n   for a in aa:\n    val=density(sig,ds,a);assert val==ie(sig,ds,a)\n    assert density(sig,ds,0)<=val<=density(sig,ds,1)\n    if gcd(a,M)==1:assert val==density(sig,ds,1)\n    cases+=1\n   scope.append([sig,j,t,M,len(ds)])\nRESULTS['CRT_inclusion_exclusion_and_native_shift_extrema']={'max_data':12,'max_modulus':5040,'parameter_scope':'all residues if M<=120; explicit finite sample otherwise','cases':cases,'scopes':scope}\ncases=0\nfor M in range(2,13):\n classes=[(m,b) for m in range(1,M+1) if M%m==0 for b in range(m)]\n for family in combinations_with_replacement(classes,2):\n  uu=[{x for x in range(M) if any((x-a*b)%m==0 for m,b in family)} for a in range(M)]\n  for a in range(M):\n   assert len(uu[0])<=len(uu[a])<=len(uu[1])\n   for p in primes(M):\n    if M%p==0:assert len(uu[(p*a)%M])<=len(uu[a])\n   if gcd(a,M)==1:assert len(uu[a])==len(uu[1])\n   cases+=1\nRESULTS['general_cyclic_dilation_two_class_exhaustion']={'M':[2,12],'all_divisor_moduli_shifts':True,'all_two_class_multisets_and_parameters':True,'cases':cases}\ncases=0\nfor M in range(2,9):\n classes=[(m,b) for m in range(1,M+1) if M%m==0 for b in range(m)]\n for family in combinations_with_replacement(classes,3):\n  counts=[sum(any((x-a*b)%m==0 for m,b in family) for x in range(M)) for a in range(M)]\n  assert all(counts[0]<=v<=counts[1] for v in counts)\n  cases+=1\nRESULTS['general_cyclic_dilation_three_class_exhaustion']={'M':[2,8],'all_divisor_moduli_shifts':True,'all_three_class_multisets':True,'cases':cases}\nweighted=[]\nfor sig,j,T in [('P',1,5),('P',2,4),('P',3,4),('E',1,5),('E',2,3),('E',3,3)]:\n bands=range(j+1 if sig=='P' else 2,T+1);dslist=[data(sig,j,t) for t in bands]\n L=lcm(*(modulus(ds) for ds in dslist))\n values=[sum(density(sig,ds,a)*F(1,(t+1)*(t+2) if sig=='P' else t*(t-1)) for t,ds in zip(bands,dslist)) for a in range(L)]\n assert min(values)==values[0] and max(values)==values[1]\n m=max(L,T);assert factorial(m)%L==0 and (factorial(m)+1)%L==1%L\n weighted.append({'sig':sig,'j':j,'T':T,'L':L,'min':str(min(values)),'max':str(max(values)),'factorial_index_checked':m})\nRESULTS['finite_weighted_extrema_and_factorial_residue_witnesses']={'cases':weighted,'fixed_depth_and_finite_truncation_only':True}\ncases=0\nfor n in range(1,301):\n for j in range(1,6):\n  sp=sets(n,'P',j)[j];se=sets(n,'E',j)[j]\n  assert all(r*(j+2)<n for r in sp if r)\n  for T in range(j+1,9):\n   assert sum(r>0 and r*(T+2)<=n for r in sp)<=F(n,T+2)+1\n  for T in range(2,9):\n   assert sum(r>0 and r*T<=n for r in se)<=F(n,T)+1\n  cases+=1\nassert F(20,4)<6<=F(20,3) and not (F(20,3)<=6<=20)\nassert 6 not in sets(20,'P',2)[2]\nassert (20//2) in sets(20,'P',0)[0]\nfirst={20%a for a in range(1,21)}\nassert 10 not in first and 10 in sets(20,'P',0)[0]\nassert modulus(data('E',3,2))==8 and factorial(2)%8!=0\nRESULTS['tail_bounds_and_literal_interval_comment_qualifications']={'n':[1,300],'j':[1,5],'cases':cases,'active2755_witness':{'n':20,'j':2,'t':2,'r':6,'in_I2':True,'in_printed_interval':False,'in_S2':False},'commented_even_first_image_witness':{'n':20,'S0_contains10':True,'first_image_contains10':False},'commented_distinct_factorial_witness':{'j':3,'t':2,'M_E':8,'T_factorial':2}}\nrows=[]\nfor J in range(4,9):\n j=J-2;ds=data('P',j,J);assert len(ds)==J-1\n M=factorial(J);assert modulus(ds)==M\n U0=union('P',ds,0);U1=union('P',ds,1)\n a=F(sum(phi(r) for r in range(1,J+1)),M);b=F(J*(J+1)//2-2,M)\n assert F(len(U0),M)==a and F(len(U1),M)==b\n assert b-a>=F(j-1,M)\n for d,e in combinations(ds,2):\n  omitted_d=next(a for a in range(2,J+1) if a not in d)\n  omitted_e=next(a for a in range(2,J+1) if a not in e)\n  crt=(coeff('P',d)-coeff('P',e))%gcd(mod(d),mod(e))==0\n  assert crt==({omitted_d,omitted_e}=={2,3})\n rows.append({'j':j,'modulus':M,'alpha':str(a),'beta':str(b),'gap':str(b-a),'global_gap_bound':str(F(j-1,factorial(j+4)))})\nRESULTS['Pierce_one_band_full_union_and_pairwise_CRT']={'j':[2,6],'all_residues_up_to_40320':True,'cases':rows}\nrows=[]\nfor j in range(2,7):\n ds=data('E',j,3);M=6**j\n assert len(ds)==j+1 and modulus(ds)==M\n for d in ds:\n  r=sum(q==3 for q in d[1:])\n  if d[0]==2:assert coeff('E',d)==(3**r+1)//2-mod(d)\n  else:assert coeff('E',d)==-(3**j-1)//2\n a=density('E',ds,0);b=density('E',ds,1)\n assert a==F(1,2**(j-1))-F(1,3**j)\n assert b-a>=F(1,4*3**j)\n selected=ds[:min(3,j)]\n # Exact order is lexicographic, hence d_0,d_1,d_2 before d_*.\n c0=union('E',[ds[0]],1,M);c1=union('E',[ds[1]],1,M)\n assert not c0&c1\n if j>=3:\n  c2=union('E',[ds[2]],1,M);assert not c1&c2\n  assert F(len(c0&c2),M)==(F(1,9*2**j) if j in [3,4] else 0)\n rows.append({'j':j,'M':M,'alpha':str(a),'beta':str(b),'gap':str(b-a),'global_gap_bound':str(F(1,24*3**j))})\nRESULTS['Engel_three_band_valuation_shift_and_gap']={'j':[2,6],'full_moduli_up_to_46656':True,'cases':rows}\ncases=0;records=[]\nfor sig in ['P','E']:\n for j in range(1,4):\n  for t in range(j+1 if sig=='P' else 2,5):\n   ds=data(sig,j,t);dn=data(sig,j,t+1);M=modulus(ds);N=modulus(dn)\n   if N>10080:continue\n   lifted=union(sig,ds,0,N);old=union(sig,ds,0,M);new=union(sig,dn,0,N)\n   assert N%M==0 and len(lifted)*M==len(old)*N and lifted<=new\n   records.append([sig,j,t,M,N]);cases+=1\nRESULTS['aligned_density_monotonicity_via_common_modulus_lift']={'cases':cases,'scopes':records}\ncases=0;values=[]\nfor T in range(2,21):\n pp=primes(T);total=prod(pp)\n if T<=7:\n  for a in range(total):\n   assert density('E',data('E',1,T),a)==1-prod((F(p-1,p) for p in pp))\n A={t:1-prod((F(p-1,p) for p in primes(t))) for t in range(2,T+1)}\n lhs=sum(A[t]*F(1,t*(t-1)) for t in range(2,T+1))\n rhs=sum(F(1,p*(p-1))*prod(F(q-1,q) for q in pp if q<p) for p in pp)-A[T]/T\n assert lhs==rhs;cases+=1;values.append([T,str(lhs),str(A[T]/T)])\nRESULTS['Engel_j1_translation_prime_jump_and_finite_boundary_term']={'T':[2,20],'translation_all_residues_T_at_most7':True,'summation_by_parts_cases':cases,'finite_boundary_not_discarded':values}\nrows=[]\nfor j in range(2,16):\n sp=sum(phi(r) for r in range(1,j+3))\n first=F(1,factorial(j+1));second=F(sp,factorial(j+2))\n improve=first/F(j+2)+(second-first)/F(j+3)\n assert improve==F(1+sp,factorial(j+3)) and improve>F(1,factorial(j+2))\n ae2=F(1,2**j);ae3=F(1,2**(j-1))-F(1,3**j)\n assert (ae2+ae3)/2==F(3,2**(j+1))-F(1,2*3**j)\n rows.append([j,str(improve),str((ae2+ae3)/2)])\nRESULTS['improved_lower_bound_two_band_algebra']={'j':[2,15],'cases':rows}\ncases=0\nfor t in range(2,11):\n geometric=prod(F(r,r-2) for r in range(3,t+1))\n assert geometric==F(t*(t-1),2)\n for j in range(2,9):\n  h=sum(F(1,prod(qs)) for qs in combinations_with_replacement(range(2,t+1),j))\n  scaled=h*2**j\n  partial=sum(prod(F(2,r)**a for r,a in zip(range(3,t+1),aa)) for aa in product(range(j+1),repeat=max(0,t-2)) if sum(aa)<=j) if t<=5 else scaled\n  assert scaled==partial and scaled<=geometric;cases+=1\nupper=[]\nfor j in range(2,41):\n B=2**(j+1);T=isqrt(B)\n if T*T<B:T+=1\n bound=F(T-1,B)+F(1,T)\n assert bound*bound<F(1,2**(j-1))\n upper.append([j,T,str(bound)])\nRESULTS['Engel_complete_homogeneous_geometric_and_strict_cutoff_bound']={'j_h':[2,8],'t':[2,10],'geometric_cases':cases,'cutoff_j':[2,40],'strict_squared_bounds':upper}\ncases=0\nfor t in range(2,10):\n for j in range(1,6):\n  ds=data('P',j,t)\n  ub=sum(F(1,mod(d)) for d in ds)\n  majorant=sum(F(1,p) for p in primes(t))*sum(F(1,r) for r in range(2,t+1))**(j-1)/factorial(j-1)\n  assert ub<=majorant;cases+=1\nRESULTS['Pierce_distinct_tuple_union_bound_majorant']={'t':[2,9],'j':[1,5],'cases':cases,'no_Mertens_Stirling_asymptotic_certification':True}\nbounds=[];cases=0\nfor n in range(9,401):\n e=max(len(trajectory(n,a,'E')[0]) for a in range(1,n))\n m=(n-1).bit_length()-1\n assert e>=m;cases+=1\nfor j in range(2,5):\n for n in range(factorial(j+3)+1,factorial(j+3)+21):\n  d=data('P',j,j+1)[0];M=mod(d)\n  candidates=[r for r in range(n//(j+3)+1,(n-1)//(j+2)+1) if (r-coeff('P',d)*n)%M==0]\n  assert candidates and any(r in sets(n,'P',j)[j] for r in candidates)\n  for r in candidates:\n   qs,rs=trajectory(n,r,'P')\n   assert len(qs)>=1\n  bounds.append({'j':j,'n':n,'witness':candidates[0],'M':M})\nfor j in range(2,8):\n for n in range(2**(j+1)+1,2**(j+1)+21):\n  d=data('E',j,2)[0]\n  candidates=[r for r in range(n//2+1,n) if (r-coeff('E',d)*n)%mod(d)==0]\n  assert candidates and any(r in sets(n,'E',j)[j] for r in candidates)\n  cases+=1\nRESULTS['finite_residue_survival_and_length_lower_bounds']={'E_n':[9,400],'P_j':[2,4],'P_n':'(j+3)!+1 through +20','E_j':[2,7],'E_n_witness':'2^(j+1)+1 through +20','cases':cases,'P_chosen_witnesses':bounds,'no_large_n_asymptotic_certification':True}\n\n",
+        "original_failure_and_partial_results_reproduced": false,
+        "original_failure_output": null,
+        "paper_id": "2609.24412v1",
+        "partial_or_complete_results": {
+          "CRT_inclusion_exclusion_and_native_shift_extrema": {
+            "cases": 526,
+            "max_data": 12,
+            "max_modulus": 5040,
+            "parameter_scope": "all residues if M<=120; explicit finite sample otherwise",
+            "scopes": [
+              [
+                "P",
+                1,
+                2,
+                2,
+                1
+              ],
+              [
+                "P",
+                1,
+                3,
+                6,
+                2
+              ],
+              [
+                "P",
+                1,
+                4,
+                6,
+                2
+              ],
+              [
+                "P",
+                1,
+                5,
+                30,
+                3
+              ],
+              [
+                "P",
+                2,
+                2,
+                1,
+                0
+              ],
+              [
+                "P",
+                2,
+                3,
+                6,
+                1
+              ],
+              [
+                "P",
+                2,
+                4,
+                24,
+                3
+              ],
+              [
+                "P",
+                2,
+                5,
+                120,
+                5
+              ],
+              [
+                "P",
+                3,
+                2,
+                1,
+                0
+              ],
+              [
+                "P",
+                3,
+                3,
+                1,
+                0
+              ],
+              [
+                "P",
+                3,
+                4,
+                24,
+                1
+              ],
+              [
+                "P",
+                3,
+                5,
+                120,
+                4
+              ],
+              [
+                "E",
+                1,
+                2,
+                2,
+                1
+              ],
+              [
+                "E",
+                1,
+                3,
+                6,
+                2
+              ],
+              [
+                "E",
+                1,
+                4,
+                6,
+                2
+              ],
+              [
+                "E",
+                1,
+                5,
+                30,
+                3
+              ],
+              [
+                "E",
+                2,
+                2,
+                4,
+                1
+              ],
+              [
+                "E",
+                2,
+                3,
+                36,
+                3
+              ],
+              [
+                "E",
+                2,
+                4,
+                72,
+                5
+              ],
+              [
+                "E",
+                2,
+                5,
+                1800,
+                8
+              ],
+              [
+                "E",
+                3,
+                2,
+                8,
+                1
+              ],
+              [
+                "E",
+                3,
+                3,
+                216,
+                4
+              ],
+              [
+                "E",
+                3,
+                4,
+                864,
+                9
+              ]
+            ]
+          },
+          "Engel_complete_homogeneous_geometric_and_strict_cutoff_bound": {
+            "cutoff_j": [
+              2,
+              40
+            ],
+            "geometric_cases": 63,
+            "j_h": [
+              2,
+              8
+            ],
+            "strict_squared_bounds": [
+              [
+                2,
+                3,
+                "7/12"
+              ],
+              [
+                3,
+                4,
+                "7/16"
+              ],
+              [
+                4,
+                6,
+                "31/96"
+              ],
+              [
+                5,
+                8,
+                "15/64"
+              ],
+              [
+                6,
+                12,
+                "65/384"
+              ],
+              [
+                7,
+                16,
+                "31/256"
+              ],
+              [
+                8,
+                23,
+                "509/5888"
+              ],
+              [
+                9,
+                32,
+                "63/1024"
+              ],
+              [
+                10,
+                46,
+                "2059/47104"
+              ],
+              [
+                11,
+                64,
+                "127/4096"
+              ],
+              [
+                12,
+                91,
+                "8191/372736"
+              ],
+              [
+                13,
+                128,
+                "255/16384"
+              ],
+              [
+                14,
+                182,
+                "32855/2981888"
+              ],
+              [
+                15,
+                256,
+                "511/65536"
+              ],
+              [
+                16,
+                363,
+                "131239/23789568"
+              ],
+              [
+                17,
+                512,
+                "1023/262144"
+              ],
+              [
+                18,
+                725,
+                "262297/95027200"
+              ],
+              [
+                19,
+                1024,
+                "2047/1048576"
+              ],
+              [
+                20,
+                1449,
+                "524413/379846656"
+              ],
+              [
+                21,
+                2048,
+                "4095/4194304"
+              ],
+              [
+                22,
+                2897,
+                "1048645/1518862336"
+              ],
+              [
+                23,
+                4096,
+                "8191/16777216"
+              ],
+              [
+                24,
+                5793,
+                "2097109/6074400768"
+              ],
+              [
+                25,
+                8192,
+                "16383/67108864"
+              ],
+              [
+                26,
+                11586,
+                "134220769/777523298304"
+              ],
+              [
+                27,
+                16384,
+                "32767/268435456"
+              ],
+              [
+                28,
+                23171,
+                "536871491/6219917950976"
+              ],
+              [
+                29,
+                32768,
+                "65535/1073741824"
+              ],
+              [
+                30,
+                46341,
+                "1073731397/24879134932992"
+              ],
+              [
+                31,
+                65536,
+                "131071/4294967296"
+              ],
+              [
+                32,
+                92682,
+                "8589897517/398066158927872"
+              ],
+              [
+                33,
+                131072,
+                "262143/17179869184"
+              ],
+              [
+                34,
+                185364,
+                "17179841375/1592264635711488"
+              ],
+              [
+                35,
+                262144,
+                "524287/68719476736"
+              ],
+              [
+                36,
+                370728,
+                "34359729091/6369058542845952"
+              ],
+              [
+                37,
+                524288,
+                "1048575/274877906944"
+              ],
+              [
+                38,
+                741456,
+                "68719504523/25476234171383808"
+              ],
+              [
+                39,
+                1048576,
+                "2097151/1099511627776"
+              ],
+              [
+                40,
+                1482911,
+                "2199023403281/1630477887456935936"
+              ]
+            ],
+            "t": [
+              2,
+              10
+            ]
+          },
+          "Engel_j1_translation_prime_jump_and_finite_boundary_term": {
+            "T": [
+              2,
+              20
+            ],
+            "finite_boundary_not_discarded": [
+              [
+                2,
+                "1/4",
+                "1/4"
+              ],
+              [
+                3,
+                "13/36",
+                "2/9"
+              ],
+              [
+                4,
+                "5/12",
+                "1/6"
+              ],
+              [
+                5,
+                "34/75",
+                "11/75"
+              ],
+              [
+                6,
+                "43/90",
+                "11/90"
+              ],
+              [
+                7,
+                "1094/2205",
+                "27/245"
+              ],
+              [
+                8,
+                "257/504",
+                "27/280"
+              ],
+              [
+                9,
+                "164/315",
+                "3/35"
+              ],
+              [
+                10,
+                "1667/3150",
+                "27/350"
+              ],
+              [
+                11,
+                "102226/190575",
+                "61/847"
+              ],
+              [
+                12,
+                "37589/69300",
+                "61/924"
+              ],
+              [
+                13,
+                "1603304/2927925",
+                "809/13013"
+              ],
+              [
+                14,
+                "1740637/3153150",
+                "809/14014"
+              ],
+              [
+                15,
+                "125198/225225",
+                "809/15015"
+              ],
+              [
+                16,
+                "2015303/3603600",
+                "809/16016"
+              ],
+              [
+                17,
+                "5228216/9298575",
+                "13945/289289"
+              ],
+              [
+                18,
+                "4326097/7657650",
+                "13945/306306"
+              ],
+              [
+                19,
+                "784210846/1382205825",
+                "268027/6143137"
+              ],
+              [
+                20,
+                "165731821/290990700",
+                "268027/6466460"
+              ]
+            ],
+            "summation_by_parts_cases": 19,
+            "translation_all_residues_T_at_most7": true
+          },
+          "Engel_three_band_valuation_shift_and_gap": {
+            "cases": [
+              {
+                "M": 36,
+                "alpha": "7/18",
+                "beta": "4/9",
+                "gap": "1/18",
+                "global_gap_bound": "1/216",
+                "j": 2
+              },
+              {
+                "M": 216,
+                "alpha": "23/108",
+                "beta": "7/27",
+                "gap": "5/108",
+                "global_gap_bound": "1/648",
+                "j": 3
+              },
+              {
+                "M": 1296,
+                "alpha": "73/648",
+                "beta": "23/162",
+                "gap": "19/648",
+                "global_gap_bound": "1/1944",
+                "j": 4
+              },
+              {
+                "M": 7776,
+                "alpha": "227/3888",
+                "beta": "19/243",
+                "gap": "77/3888",
+                "global_gap_bound": "1/5832",
+                "j": 5
+              },
+              {
+                "M": 46656,
+                "alpha": "697/23328",
+                "beta": "121/2916",
+                "gap": "271/23328",
+                "global_gap_bound": "1/17496",
+                "j": 6
+              }
+            ],
+            "full_moduli_up_to_46656": true,
+            "j": [
+              2,
+              6
+            ]
+          },
+          "Pierce_distinct_tuple_union_bound_majorant": {
+            "cases": 40,
+            "j": [
+              1,
+              5
+            ],
+            "no_Mertens_Stirling_asymptotic_certification": true,
+            "t": [
+              2,
+              9
+            ]
+          },
+          "Pierce_one_band_full_union_and_pairwise_CRT": {
+            "all_residues_up_to_40320": true,
+            "cases": [
+              {
+                "alpha": "1/4",
+                "beta": "1/3",
+                "gap": "1/12",
+                "global_gap_bound": "1/720",
+                "j": 2,
+                "modulus": 24
+              },
+              {
+                "alpha": "1/12",
+                "beta": "13/120",
+                "gap": "1/40",
+                "global_gap_bound": "1/2520",
+                "j": 3,
+                "modulus": 120
+              },
+              {
+                "alpha": "1/60",
+                "beta": "19/720",
+                "gap": "7/720",
+                "global_gap_bound": "1/13440",
+                "j": 4,
+                "modulus": 720
+              },
+              {
+                "alpha": "1/280",
+                "beta": "13/2520",
+                "gap": "1/630",
+                "global_gap_bound": "1/90720",
+                "j": 5,
+                "modulus": 5040
+              },
+              {
+                "alpha": "11/20160",
+                "beta": "17/20160",
+                "gap": "1/3360",
+                "global_gap_bound": "1/725760",
+                "j": 6,
+                "modulus": 40320
+              }
+            ],
+            "j": [
+              2,
+              6
+            ]
+          },
+          "affine_shift_recurrence_and_backward_integrality": {
+            "cases": 5440,
+            "eps": [
+              1,
+              -1
+            ],
+            "n": [
+              0,
+              15
+            ],
+            "q": [
+              2,
+              5
+            ],
+            "tail_length": [
+              0,
+              3
+            ]
+          },
+          "aligned_density_monotonicity_via_common_modulus_lift": {
+            "cases": 14,
+            "scopes": [
+              [
+                "P",
+                1,
+                2,
+                2,
+                6
+              ],
+              [
+                "P",
+                1,
+                3,
+                6,
+                6
+              ],
+              [
+                "P",
+                1,
+                4,
+                6,
+                30
+              ],
+              [
+                "P",
+                2,
+                3,
+                6,
+                24
+              ],
+              [
+                "P",
+                2,
+                4,
+                24,
+                120
+              ],
+              [
+                "P",
+                3,
+                4,
+                24,
+                120
+              ],
+              [
+                "E",
+                1,
+                2,
+                2,
+                6
+              ],
+              [
+                "E",
+                1,
+                3,
+                6,
+                6
+              ],
+              [
+                "E",
+                1,
+                4,
+                6,
+                30
+              ],
+              [
+                "E",
+                2,
+                2,
+                4,
+                36
+              ],
+              [
+                "E",
+                2,
+                3,
+                36,
+                72
+              ],
+              [
+                "E",
+                2,
+                4,
+                72,
+                1800
+              ],
+              [
+                "E",
+                3,
+                2,
+                8,
+                216
+              ],
+              [
+                "E",
+                3,
+                3,
+                216,
+                864
+              ]
+            ]
+          },
+          "finite_rational_expansion_and_quotient_order": {
+            "all_starts": true,
+            "cases": 9999,
+            "chosen_example_n24": {
+              "E": {
+                "a": 13,
+                "quotients": [
+                  2,
+                  12
+                ],
+                "remainders": [
+                  13,
+                  2,
+                  0
+                ]
+              },
+              "P": {
+                "a": 13,
+                "quotients": [
+                  1,
+                  2,
+                  12
+                ],
+                "remainders": [
+                  13,
+                  11,
+                  2,
+                  0
+                ]
+              }
+            },
+            "n": [
+              2,
+              100
+            ]
+          },
+          "finite_residue_survival_and_length_lower_bounds": {
+            "E_j": [
+              2,
+              7
+            ],
+            "E_n": [
+              9,
+              400
+            ],
+            "E_n_witness": "2^(j+1)+1 through +20",
+            "P_chosen_witnesses": [
+              {
+                "M": 6,
+                "j": 2,
+                "n": 121,
+                "witness": 28
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 122,
+                "witness": 26
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 123,
+                "witness": 30
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 124,
+                "witness": 28
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 125,
+                "witness": 26
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 126,
+                "witness": 30
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 127,
+                "witness": 28
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 128,
+                "witness": 26
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 129,
+                "witness": 30
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 130,
+                "witness": 28
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 131,
+                "witness": 32
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 132,
+                "witness": 30
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 133,
+                "witness": 28
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 134,
+                "witness": 32
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 135,
+                "witness": 30
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 136,
+                "witness": 28
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 137,
+                "witness": 32
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 138,
+                "witness": 30
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 139,
+                "witness": 28
+              },
+              {
+                "M": 6,
+                "j": 2,
+                "n": 140,
+                "witness": 32
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 721,
+                "witness": 129
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 722,
+                "witness": 138
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 723,
+                "witness": 123
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 724,
+                "witness": 132
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 725,
+                "witness": 141
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 726,
+                "witness": 126
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 727,
+                "witness": 135
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 728,
+                "witness": 144
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 729,
+                "witness": 129
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 730,
+                "witness": 138
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 731,
+                "witness": 123
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 732,
+                "witness": 132
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 733,
+                "witness": 141
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 734,
+                "witness": 126
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 735,
+                "witness": 135
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 736,
+                "witness": 144
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 737,
+                "witness": 129
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 738,
+                "witness": 138
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 739,
+                "witness": 147
+              },
+              {
+                "M": 24,
+                "j": 3,
+                "n": 740,
+                "witness": 132
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5041,
+                "witness": 796
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5042,
+                "witness": 752
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5043,
+                "witness": 828
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5044,
+                "witness": 784
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5045,
+                "witness": 740
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5046,
+                "witness": 816
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5047,
+                "witness": 772
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5048,
+                "witness": 728
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5049,
+                "witness": 804
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5050,
+                "witness": 760
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5051,
+                "witness": 836
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5052,
+                "witness": 792
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5053,
+                "witness": 748
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5054,
+                "witness": 824
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5055,
+                "witness": 780
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5056,
+                "witness": 736
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5057,
+                "witness": 812
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5058,
+                "witness": 768
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5059,
+                "witness": 724
+              },
+              {
+                "M": 120,
+                "j": 4,
+                "n": 5060,
+                "witness": 800
+              }
+            ],
+            "P_j": [
+              2,
+              4
+            ],
+            "P_n": "(j+3)!+1 through +20",
+            "cases": 512,
+            "no_large_n_asymptotic_certification": true
+          },
+          "finite_weighted_extrema_and_factorial_residue_witnesses": {
+            "cases": [
+              {
+                "L": 30,
+                "T": 5,
+                "factorial_index_checked": 30,
+                "j": 1,
+                "max": "289/2520",
+                "min": "289/2520",
+                "sig": "P"
+              },
+              {
+                "L": 24,
+                "T": 4,
+                "factorial_index_checked": 24,
+                "j": 2,
+                "max": "7/360",
+                "min": "1/60",
+                "sig": "P"
+              },
+              {
+                "L": 24,
+                "T": 4,
+                "factorial_index_checked": 24,
+                "j": 3,
+                "max": "1/720",
+                "min": "1/720",
+                "sig": "P"
+              },
+              {
+                "L": 30,
+                "T": 5,
+                "factorial_index_checked": 30,
+                "j": 1,
+                "max": "34/75",
+                "min": "34/75",
+                "sig": "E"
+              },
+              {
+                "L": 36,
+                "T": 3,
+                "factorial_index_checked": 36,
+                "j": 2,
+                "max": "43/216",
+                "min": "41/216",
+                "sig": "E"
+              },
+              {
+                "L": 216,
+                "T": 3,
+                "factorial_index_checked": 216,
+                "j": 3,
+                "max": "137/1296",
+                "min": "127/1296",
+                "sig": "E"
+              }
+            ],
+            "fixed_depth_and_finite_truncation_only": true
+          },
+          "first_step_prime_divisor_criteria": {
+            "cases": 400,
+            "n": [
+              1,
+              200
+            ]
+          },
+          "general_cyclic_dilation_three_class_exhaustion": {
+            "M": [
+              2,
+              8
+            ],
+            "all_divisor_moduli_shifts": true,
+            "all_three_class_multisets": true,
+            "cases": 1334
+          },
+          "general_cyclic_dilation_two_class_exhaustion": {
+            "M": [
+              2,
+              12
+            ],
+            "all_divisor_moduli_shifts": true,
+            "all_two_class_multisets_and_parameters": true,
+            "cases": 10198
+          },
+          "improved_lower_bound_two_band_algebra": {
+            "cases": [
+              [
+                2,
+                "7/120",
+                "23/72"
+              ],
+              [
+                3,
+                "11/720",
+                "73/432"
+              ],
+              [
+                4,
+                "13/5040",
+                "227/2592"
+              ],
+              [
+                5,
+                "19/40320",
+                "697/15552"
+              ],
+              [
+                6,
+                "23/362880",
+                "2123/93312"
+              ],
+              [
+                7,
+                "29/3628800",
+                "6433/559872"
+              ],
+              [
+                8,
+                "1/1209600",
+                "19427/3359232"
+              ],
+              [
+                9,
+                "43/479001600",
+                "58537/20155392"
+              ],
+              [
+                10,
+                "47/6227020800",
+                "176123/120932352"
+              ],
+              [
+                11,
+                "59/87178291200",
+                "529393/725594112"
+              ],
+              [
+                12,
+                "1/20118067200",
+                "1590227/4353564672"
+              ],
+              [
+                13,
+                "73/20922789888000",
+                "4774777/26121388032"
+              ],
+              [
+                14,
+                "1/4391202816000",
+                "14332523/156728328192"
+              ],
+              [
+                15,
+                "97/6402373705728000",
+                "43013953/940369969152"
+              ]
+            ],
+            "j": [
+              2,
+              15
+            ]
+          },
+          "strict_band_congruence_and_endpoint_hostiles": {
+            "E_n": [
+              1,
+              120
+            ],
+            "P_n_at_least": "t(t+2), plus next50",
+            "endpoint_witnesses": [
+              {
+                "actual": false,
+                "congruence_predicts": true,
+                "j": 1,
+                "n": 9,
+                "r": 3,
+                "sig": "P",
+                "t": 2
+              },
+              {
+                "actual": false,
+                "congruence_predicts": true,
+                "j": 1,
+                "n": 12,
+                "r": 4,
+                "sig": "P",
+                "t": 2
+              },
+              {
+                "actual": false,
+                "congruence_predicts": true,
+                "j": 1,
+                "n": 15,
+                "r": 5,
+                "sig": "P",
+                "t": 2
+              },
+              {
+                "actual": false,
+                "congruence_predicts": true,
+                "j": 1,
+                "n": 1,
+                "r": 1,
+                "sig": "E",
+                "t": 2
+              },
+              {
+                "actual": false,
+                "congruence_predicts": true,
+                "j": 1,
+                "n": 2,
+                "r": 2,
+                "sig": "E",
+                "t": 2
+              },
+              {
+                "actual": false,
+                "congruence_predicts": true,
+                "j": 1,
+                "n": 3,
+                "r": 3,
+                "sig": "E",
+                "t": 2
+              }
+            ],
+            "interior_cases": 25152,
+            "j": [
+              1,
+              4
+            ],
+            "t_at_most": 7
+          },
+          "tail_bounds_and_literal_interval_comment_qualifications": {
+            "active2755_witness": {
+              "in_I2": true,
+              "in_S2": false,
+              "in_printed_interval": false,
+              "j": 2,
+              "n": 20,
+              "r": 6,
+              "t": 2
+            },
+            "cases": 1500,
+            "commented_distinct_factorial_witness": {
+              "M_E": 8,
+              "T_factorial": 2,
+              "j": 3,
+              "t": 2
+            },
+            "commented_even_first_image_witness": {
+              "S0_contains10": true,
+              "first_image_contains10": false,
+              "n": 20
+            },
+            "j": [
+              1,
+              5
+            ],
+            "n": [
+              1,
+              300
+            ]
+          },
+          "zero_terminal_length_criteria": {
+            "P_t_at_least_2_E_t_at_least_1": true,
+            "cases": 1880,
+            "n": [
+              3,
+              100
+            ],
+            "zero_removed_next_step": true
+          }
+        },
+        "source_programs_executed": 0
+      },
+      {
+        "code_sha256": "4442b2a8592bc0e0980e939e040b406d9eae906b37c80e579f99cb0d9e005670",
+        "dynamic_assert_executions": 1201,
+        "dynamic_assert_executions_by_original_line": {
+          "104": 4,
+          "106": 4,
+          "109": 16,
+          "114": 9,
+          "115": 9,
+          "120": 27,
+          "123": 27,
+          "124": 27,
+          "131": 36,
+          "132": 1,
+          "138": 1,
+          "139": 1,
+          "144": 8,
+          "34": 81,
+          "35": 81,
+          "40": 81,
+          "47": 25,
+          "51": 5,
+          "52": 5,
+          "65": 48,
+          "67": 6,
+          "75": 625,
+          "81": 1,
+          "82": 1,
+          "88": 1,
+          "89": 1,
+          "97": 70
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -81,9 +81,6 @@\n assert actual!=printed\n reverse=sum((a**i*w[2-i] for i in range(3)),F(0));assert reverse==actual\n RESULTS['chronological_index_guard']={'actual_z3':str(actual),'printed_z3':str(printed),'source_assertion_fails':True,'repair':'reverse time index pathwise; i.i.d. reversal gives the same distribution','scope':'chosen deterministic impulse values, not violation of expected-cost formula'}\n-E_shape=(3,2);Sigma_shape=(2,2);S_E_shape=(1,2)\n-assert Sigma_shape[1]!=E_shape[0] and E_shape[1]==Sigma_shape[0]\n-assert S_E_shape[1]==Sigma_shape[0] and Sigma_shape[1]!=S_E_shape[0]\n RESULTS['matrix_orientation_guards']={'E_shape':[3,2],'Sigma_sqrt_shape':[2,2],'literal_Sigma_sqrt_E_product_defined':False,'correct_E_Sigma_sqrt_shape':[3,2],'source_lines':[670,1793],'reverse_optimality_requires_right_multiplication':True}\n # One-covariance ambiguity makes a nonstandard optimum possible.\n beta=F(1,2);A=[[F(0),F(0)],[F(0),beta]];X=lyap(A,I,True)\n",
+        "failure": null,
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nfrom itertools import product\nRESULTS={}\ndef mm(A,B):return [[sum((a*b for a,b in zip(row,col)),F(0)) for col in zip(*B)] for row in A]\ndef tr(A):return [list(x) for x in zip(*A)]\ndef add(A,B):return [[a+b for a,b in zip(x,y)] for x,y in zip(A,B)]\ndef scale(A,s):return [[s*x for x in row] for row in A]\ndef inner(A,B):return sum((a*b for x,y in zip(A,B) for a,b in zip(x,y)),F(0))\ndef solve(A,b):\n A=[list(row)+[z] for row,z in zip(A,b)];n=len(A)\n for j in range(n):\n  q=next(i for i in range(j,n) if A[i][j]);A[j],A[q]=A[q],A[j]\n  d=A[j][j];A[j]=[x/d for x in A[j]]\n  for i in range(n):\n   if i==j:continue\n   d=A[i][j];A[i]=[x-d*y for x,y in zip(A[i],A[j])]\n return [row[-1] for row in A]\nI=[[F(1),F(0)],[F(0),F(1)]]\ndef lyap(A,Q,transpose=False):\n T=tr(A) if transpose else A; U=A if transpose else tr(A)\n basis=[]\n for i in range(2):\n  for j in range(2):\n   E=[[F(0),F(0)],[F(0),F(0)]];E[i][j]=F(1)\n   basis.append(add(E,scale(mm(mm(T,E),U),-1)))\n matrix=[[basis[k][i][j] for k in range(4)] for i in range(2) for j in range(2)]\n x=solve(matrix,[x for row in Q for x in row]);return [x[:2],x[2:]]\ncases=0\nfor a,b,c in product((F(-1,2),F(0),F(1,2)),repeat=3):\n A=[[a,c],[F(0),b]]\n X=lyap(A,I,True)\n for Sigma in (I,[[F(1),F(0)],[F(0),F(0)]],[[F(2),F(1)],[F(1),F(2)]]):\n  Y=lyap(A,Sigma)\n  assert add(mm(mm(tr(A),X),A),add(I,scale(X,-1)))==[[0,0],[0,0]]\n  assert add(mm(mm(A,Y),tr(A)),add(Sigma,scale(Y,-1)))==[[0,0],[0,0]]\n  H=[[F(1,3),F(-1,2)],[F(2,3),F(1,4)]]\n  rhs=add(mm(mm(tr(H),X),A),mm(mm(tr(A),X),H))\n  dX=lyap(A,rhs,True)\n  grad=scale(mm(mm(X,A),Y),2)\n  assert inner(Sigma,dX)==inner(grad,H)\n  cases+=1\nRESULTS['exact_Lyapunov_gradient']={'cases':cases,'systems':'chosen triangular Schur 2x2, B=E=C=I, D=0','scope':'exact finite algebra, not all-system proof'}\ncases=0\nfor beta in (F(-3,4),F(-1,2),F(0),F(1,2),F(3,4)):\n for k1 in (F(-2),F(-1,3),F(0),F(1,3),F(2)):\n  A=[[0,0],[k1,beta]];X=lyap(A,I,True)\n  cost=X[0][0];assert cost==1+k1*k1/(1-beta*beta)\n  if k1==0:\n   Y=lyap(A,[[F(1),F(0)],[F(0),F(0)]])\n   S=[list(mm(X,A)[1])]\n   assert mm(S,Y)==[[0,0]]\n   assert S[0][1]==beta/(1-beta*beta)\n  cases+=1\nRESULTS['printed_singular_example']={'cases':cases,'native_lines':'573-591','minimum_cost':'1','scope':'exact checks of the printed two-state family'}\ntelescoping=[]\nfor beta in (F(-1,2),F(0),F(1,2)):\n for k1 in (F(-1),F(1)):\n  K=[[0,0],[k1,beta]];Ks=[[0,0],[0,F(1,3)]]\n  Xs=lyap(Ks,I,True);x=[[F(1)],[F(0)]];xs=[[F(1)],[F(0)]]\n  cross=F(0)\n  for t in range(8):\n   dx=add(x,scale(xs,-1));p=mm(Xs,xs)\n   nxt=mm(K,x);nxts=mm(Ks,xs);dxn=add(nxt,scale(nxts,-1));pn=mm(Xs,nxts)\n   term=inner(xs,dx)\n   assert term==inner(p,dx)-inner(pn,dxn)\n   cross+=term;x,xs=nxt,nxts\n  assert cross==0;telescoping.append(str(cross))\nRESULTS['costate_telescoping']={'cases':len(telescoping),'horizon':8,'cross_sums':telescoping,'scope':'printed singular-family finite trajectory identity'}\npsd=0\nvectors=list(product(range(-2,3),repeat=2))\nfor v in vectors:\n for w in vectors:\n  V=[[F(v[0]*v[0]),F(v[0]*v[1])],[F(v[1]*v[0]),F(v[1]*v[1])]]\n  W=[[F(w[0]*w[0]),F(w[0]*w[1])],[F(w[1]*w[0]),F(w[1]*w[1])]]\n  assert inner(V,W)==F(sum(x*y for x,y in zip(v,w))**2)>=0;psd+=1\nRESULTS['Loewner_covariance_order']={'cases':psd,'scope':'rank-one 2x2 PSD trace products; not all covariance/theorem verification'}\n# Wrong pathwise chronological equality in line633, valid only after identical-law reversal.\na=F(1,2);w=[F(1),F(2),F(3)]\nactual=sum((a**(2-i)*w[i] for i in range(3)),F(0))\nprinted=sum((a**i*w[i] for i in range(3)),F(0))\nassert actual!=printed\nreverse=sum((a**i*w[2-i] for i in range(3)),F(0));assert reverse==actual\nRESULTS['chronological_index_guard']={'actual_z3':str(actual),'printed_z3':str(printed),'source_assertion_fails':True,'repair':'reverse time index pathwise; i.i.d. reversal gives the same distribution','scope':'chosen deterministic impulse values, not violation of expected-cost formula'}\nRESULTS['matrix_orientation_guards']={'E_shape':[3,2],'Sigma_sqrt_shape':[2,2],'literal_Sigma_sqrt_E_product_defined':False,'correct_E_Sigma_sqrt_shape':[3,2],'source_lines':[670,1793],'reverse_optimality_requires_right_multiplication':True}\n# One-covariance ambiguity makes a nonstandard optimum possible.\nbeta=F(1,2);A=[[F(0),F(0)],[F(0),beta]];X=lyap(A,I,True)\nSigma=[[F(1),F(0)],[F(0),F(0)]];Y=lyap(A,Sigma);S=mm(X,A)\nassert mm(S,Y)==[[0,0],[0,0]]\nstd=inner(I,X);assert std==F(7,3)>2\nRESULTS['singular_active_covariance_falsifier']={'standard_cost':str(std),'standard_minimum':'2','DR_cost':'1','weighted_gradient_zero':True,'system':'A_open=0, B=E=C=I, D=0; K=diag(0,1/2), covariance=diag(1,0)','scope':'independent chosen valid system; refutes dropping the active-covariance positive-definiteness guard'}\ncount=0\nfor beta,db in product((F(-1,2),F(0),F(1,2)),repeat=2):\n if abs(beta+db)>=1:continue\n A=[[0,0],[0,beta]];Ap=[[0,0],[0,beta+db]];E=[[F(1)],[F(0)]]\n x=E;y=E\n for t in range(10):\n  assert x==y;x=mm(A,x);y=mm(Ap,y)\n count+=1\nRESULTS['invisible_stable_perturbations']={'cases':count,'horizon':10,'scope':'printed singular-family chosen gain changes satisfying stability'}\nfrob=0\nM=[F(3),F(4)];norm=F(5)\nfor eps in (F(0),F(1,3),F(1),F(2)):\n center=[F(1),F(2)];worst=[s+eps*m/norm for s,m in zip(center,M)]\n assert sum((x-s)**2 for x,s in zip(worst,center))==eps*eps\n val=sum(x*m for x,m in zip(worst,M))\n assert val==sum(s*m for s,m in zip(center,M))+eps*norm\n for d in product((F(-1),F(0),F(1)),repeat=2):\n  if sum(x*x for x in d)>eps*eps:continue\n  assert sum((s+x)*m for s,x,m in zip(center,d,M))<=val;frob+=1\nRESULTS['Frobenius_certificate']={'finite_competitors':frob,'M':'diag(3,4)','scope':'chosen diagonal certificate exact norm 5, four radii'}\nkl=0\nfor lam in (F(1,3),F(1),F(2)):\n for theta in (2*lam+1,2*lam+3,2*lam+5):\n  second=2*lam*lam/(theta*(theta-2*lam)**2);assert second>0\n  sigma=1/(1-2*lam/theta);assert sigma>1;kl+=1\nRESULTS['KL_domain_convexity']={'cases':kl,'scope':'exact rational second derivative and covariance inflation; entropy duality/log integral and global minimizer not verified','guards':['epsilon>0','Sigma0 positive definite','M nonzero','theta>2 lambda_max']}\nw2=0\nfor lam,s,eps in product((F(1,3),F(1),F(2)),(F(1,2),F(1),F(2)),(F(1,3),F(1),F(2))):\n theta=lam*(1+s/eps);T=theta/(theta-lam)\n assert T*s==s+eps\n worst=(s+eps)**2;cost=lam*worst\n dual=eps*eps*theta+theta*lam*s*s/(theta-lam)\n assert cost==dual and (T*s-s)**2==eps*eps\n assert eps*eps-lam*lam*s*s/(theta-lam)**2==0\n w2+=1\nRESULTS['W2_scalar_certificate']={'cases':w2,'scope':'independently chosen scalar Gaussian covariance/dual stationarity identities with positive nominal variance'}\nquadratic=0\nfor theta,lam,w,z in product((F(2),F(3)),(F(0),F(1)),(F(-2),F(0),F(2)),(F(-3),F(0),F(3))):\n zstar=theta*w/(theta-lam);value=theta*lam*w*w/(theta-lam)\n objective=lam*z*z-theta*(z-w)**2\n assert objective-value==-(theta-lam)*(z-zstar)**2;quadratic+=1\nboundary=[F(z*z-(z-0)**2) for z in range(-5,6)];assert all(x==0 for x in boundary)\nRESULTS['W2_completion_and_boundary']={'interior_cases':quadratic,'boundary_theta_equals_lambda_w0':'identically zero, finite, nonunique maximizer','printed_fixed_w_iff_failure_preserved':True,'scope':'fixed-w boundary qualification; nondegenerate Gaussian expectation still requires strict interior'}\nT=[[F(2),F(0)],[F(0),F(1)]]\nSigma=[[F(1),F(1,2)],[F(1,2),F(1)]]\nout=mm(mm(T,Sigma),tr(T));diff=add(out,scale(Sigma,-1))\ndet=diff[0][0]*diff[1][1]-diff[0][1]*diff[1][0]\nassert det==F(-1,4)\nassert inner([[F(1,2),F(0)],[F(0),F(0)]],diff)>0\nRESULTS['noncommuting_W2_increment']={'increment':[[str(x) for x in row] for row in diff],'determinant':str(det),'positive_cost_increment':True,'scope':'chosen exact transport theta=1, M=diag(1/2,0), Sigma0=[[1,1/2],[1/2,1]]; indefinite covariance increment'}\nactive=[]\nfor N in range(2,10):\n values=[F(i,N) for i in range(1,N)]\n assert max(values)<1\n active.append(str(max(values)))\nRESULTS['closure_not_distribution_attainment']={'finite_stage_suprema':active,'scope':'chosen scalar covariance set (0,1) has supremum 1 in its closure, no actual covariance-1 member; analogy only'}\n",
+        "original_failure_and_partial_results_reproduced": false,
+        "original_failure_output": null,
+        "paper_id": "2609.24421v1",
+        "partial_or_complete_results": {
+          "Frobenius_certificate": {
+            "M": "diag(3,4)",
+            "finite_competitors": 16,
+            "scope": "chosen diagonal certificate exact norm 5, four radii"
+          },
+          "KL_domain_convexity": {
+            "cases": 9,
+            "guards": [
+              "epsilon>0",
+              "Sigma0 positive definite",
+              "M nonzero",
+              "theta>2 lambda_max"
+            ],
+            "scope": "exact rational second derivative and covariance inflation; entropy duality/log integral and global minimizer not verified"
+          },
+          "Loewner_covariance_order": {
+            "cases": 625,
+            "scope": "rank-one 2x2 PSD trace products; not all covariance/theorem verification"
+          },
+          "W2_completion_and_boundary": {
+            "boundary_theta_equals_lambda_w0": "identically zero, finite, nonunique maximizer",
+            "interior_cases": 36,
+            "printed_fixed_w_iff_failure_preserved": true,
+            "scope": "fixed-w boundary qualification; nondegenerate Gaussian expectation still requires strict interior"
+          },
+          "W2_scalar_certificate": {
+            "cases": 27,
+            "scope": "independently chosen scalar Gaussian covariance/dual stationarity identities with positive nominal variance"
+          },
+          "chronological_index_guard": {
+            "actual_z3": "17/4",
+            "printed_z3": "11/4",
+            "repair": "reverse time index pathwise; i.i.d. reversal gives the same distribution",
+            "scope": "chosen deterministic impulse values, not violation of expected-cost formula",
+            "source_assertion_fails": true
+          },
+          "closure_not_distribution_attainment": {
+            "finite_stage_suprema": [
+              "1/2",
+              "2/3",
+              "3/4",
+              "4/5",
+              "5/6",
+              "6/7",
+              "7/8",
+              "8/9"
+            ],
+            "scope": "chosen scalar covariance set (0,1) has supremum 1 in its closure, no actual covariance-1 member; analogy only"
+          },
+          "costate_telescoping": {
+            "cases": 6,
+            "cross_sums": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "horizon": 8,
+            "scope": "printed singular-family finite trajectory identity"
+          },
+          "exact_Lyapunov_gradient": {
+            "cases": 81,
+            "scope": "exact finite algebra, not all-system proof",
+            "systems": "chosen triangular Schur 2x2, B=E=C=I, D=0"
+          },
+          "invisible_stable_perturbations": {
+            "cases": 7,
+            "horizon": 10,
+            "scope": "printed singular-family chosen gain changes satisfying stability"
+          },
+          "matrix_orientation_guards": {
+            "E_shape": [
+              3,
+              2
+            ],
+            "Sigma_sqrt_shape": [
+              2,
+              2
+            ],
+            "correct_E_Sigma_sqrt_shape": [
+              3,
+              2
+            ],
+            "literal_Sigma_sqrt_E_product_defined": false,
+            "reverse_optimality_requires_right_multiplication": true,
+            "source_lines": [
+              670,
+              1793
+            ]
+          },
+          "noncommuting_W2_increment": {
+            "determinant": "-1/4",
+            "increment": [
+              [
+                "3",
+                "1/2"
+              ],
+              [
+                "1/2",
+                "0"
+              ]
+            ],
+            "positive_cost_increment": true,
+            "scope": "chosen exact transport theta=1, M=diag(1/2,0), Sigma0=[[1,1/2],[1/2,1]]; indefinite covariance increment"
+          },
+          "printed_singular_example": {
+            "cases": 25,
+            "minimum_cost": "1",
+            "native_lines": "573-591",
+            "scope": "exact checks of the printed two-state family"
+          },
+          "singular_active_covariance_falsifier": {
+            "DR_cost": "1",
+            "scope": "independent chosen valid system; refutes dropping the active-covariance positive-definiteness guard",
+            "standard_cost": "7/3",
+            "standard_minimum": "2",
+            "system": "A_open=0, B=E=C=I, D=0; K=diag(0,1/2), covariance=diag(1,0)",
+            "weighted_gradient_zero": true
+          }
+        },
+        "source_programs_executed": 0
+      }
+    ],
+    "automatic_promotions": 0,
+    "families": {
+      "CRT_primary_cover_four_class_shadows": {
+        "cases": 1776,
+        "scope": "Explicit four-class families at eight modulus/prime pairs; reconstruct every primary cover and its paired CRT fiber. Not all-modulus exhaustion or infinite density proof.",
+        "status": "pass",
+        "strict_examples": [
+          {
+            "M": 12,
+            "c": 1,
+            "classes": [
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                12,
+                7
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "new": 8,
+            "old": 10,
+            "p": 2
+          },
+          {
+            "M": 12,
+            "c": 3,
+            "classes": [
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                12,
+                7
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "new": 8,
+            "old": 10,
+            "p": 2
+          },
+          {
+            "M": 12,
+            "c": 5,
+            "classes": [
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                12,
+                7
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "new": 8,
+            "old": 10,
+            "p": 2
+          }
+        ]
+      },
+      "all_optimizer_comparator_square": {
+        "cases": 2401,
+        "scope": "Independent rational square shadow: all-comparator forces the query at a feasible query. An arbitrary chosen optimizer fails at another optimizer query; no general convergence claim.",
+        "status": "pass"
+      },
+      "symmetric_lift_equal_marginal_guard": {
+        "cases": 360,
+        "dimensions": [
+          2,
+          5
+        ],
+        "scope": "Exact independently chosen stochastic kernels and analytic inverse; unequal-marginal hostile matrices remain nonzero in one marginal. No stochastic transport theorem.",
+        "status": "pass"
+      }
+    },
+    "retained_failed_reader_controls": [
+      {
+        "code_sha256": "4c25273e09611f79c6051d6617a2f2f09c24e068b4a1ee3455f4371ee87e6d0e",
+        "dynamic_assert_executions": 10358,
+        "dynamic_assert_executions_by_original_line": {
+          "10": 28,
+          "12": 1008,
+          "18": 2197,
+          "21": 1,
+          "22": 1,
+          "27": 28,
+          "29": 28,
+          "33": 1120,
+          "37": 1024,
+          "42": 1170,
+          "48": 2500,
+          "50": 625,
+          "54": 625,
+          "57": 1,
+          "58": 1,
+          "64": 1
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -59,11 +59,11 @@\n RESULTS['empty_clopen_isometry_obstruction']={'nonempty_clopen_needed':True,'empty_indicator_norm':0,'basis_vector_norm':1,'scope':'Finite empty-set obstruction to printed unrestricted clopen statement.'}\n count=0\n for v in product([-2,-1,0,1,2],repeat=4):\n- f=[1,1]*4\n+ f=[1,-1]*4\n  image=[t for x in v for t in (x,-x)]\n  assert max(abs(a+b) for a,b in zip(f,image))==1+max(abs(x) for x in v)\n  count+=1\n-RESULTS['signed_disjoint_support_extremal_norm']={'cases':count,'chosen_finite_model':'Four disjoint positive/negative pairs; f equals 1 on each pair while g has opposite signs.'}\n+RESULTS['signed_disjoint_support_extremal_norm']={'cases':count,'chosen_finite_model':'Four disjoint positive/negative pairs; f takes opposite unit signs on each pair.'}\n for n in range(1,51):\n  e=[F(int(i==n),1) for i in range(1,52)]\n  for j in range(1,n):\n",
+        "failure": "AssertionError",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nfrom itertools import product, combinations\nRESULTS={}\ngrid=[F(i,3) for i in range(-6,7)]\nl1=lambda x:sum(abs(a) for a in x)\neps=[F(1,k) for k in range(3,31)]\nchecks=0\nfor e in eps:\n d=e/16\n assert d<e/8 and 2-d-e/4>2-e/2\n for a,b in product([F(i,5) for i in range(6)],repeat=2):\n  assert abs(a-b)<=a+b\n  checks+=1\nRESULTS['necessary_rank_one_error_budget']={'eps_denominators':[3,30],'checks':checks,'scope':'Scalar budget only; no uniform-convexity modulus is computed.'}\ncases=[]\nfor a,b,y in product(grid,repeat=3):\n z=(a,b,0);v=(0,0,y)\n assert l1(tuple(x+t for x,t in zip(z,v)))==l1(z)+abs(y)\n cases.append((a,b,y))\nRESULTS['disjoint_l1_exact_additivity']={'cases':len(cases),'chosen_control_model':'R^2 direct-l1 R; not a printed Banach-space application.'}\nassert all(l1((F(1),2*y))>=F(9,10)*(1+abs(y)) for y in grid)\nassert l1((0,F(2)))==2\nRESULTS['missing_upper_bound_literal_norm_one_failure']={'cases':len(grid),'chosen_map':'phi(y)=(0,2y), z=(1,0) in l1^2','lower_inequality_satisfied':True,'operator_norm':2,'printed_norm_one_assertion_false_for_this_permitted_map':True,'scope':'Demonstrates absent normalization premise, not a counterexample to the intended theorem.'}\nc=[]\nfor e in eps:\n bound=2*(1-e)**2\n assert bound<2-e\n eta=e/8\n assert 2*(1-eta)**2>2-e\n c.append([str(e),str(bound),str(2-e),str(2*(1-eta)**2)])\nRESULTS['same_epsilon_target_gap_and_parameter_repair']={'cases':len(c),'exact_values':c,'scope':'Source lower bound does not imply its same-epsilon target; a smaller input tolerance repairs the scalar budget if norm guards hold.'}\nfor e,y in product(eps,[F(i,7) for i in range(40)]):\n assert (1-e)**2*(1+y/(1+e)) >= (1-e)**2/(1+e)*(1+y)\nRESULTS['almost_isometric_ideal_renormalization']={'cases':len(eps)*40,'coefficient':'(1-e)^2/(1+e)','requires':'initial operator norm <=1 and ideal upper/lower distortion, fixed y_i'}\nn=5;I=frozenset(range(n));J=[frozenset(c) for k in range(n+1) for c in combinations(range(n),k)]\nup=lambda A:{B for B in J if A<=B}\nfor A,B in product(J,repeat=2):assert up(A)&up(B)==up(A|B)\nRESULTS['finite_subset_filter_basis_intersections']={'I_size':n,'finite_subsets':len(J),'pair_checks':len(J)**2,'scope':'Finite combinatorial identity only; no finite free ultrafilter or countable incompleteness claimed.'}\ns=[]\nfor k in range(1,40):\n for m in range(k,50):\n  assert 1-F(1,m)>=1-F(1,k)\n  s.append([k,m])\nRESULTS['actual_shell_index_monotonicity']={'cases':len(s),'scope':'A point in A_k has shell index m>=k; phi_j/P_m is needed, not the printed phi_k/P_k substitution.'}\nprojchecks=0\nfor values in product([-2,-1,0,1,2],repeat=4):\n for k in range(1,5):\n  assert max(abs(v) for v in values[:k])<=max(abs(v) for v in values)\n  projchecks+=1\n assert max(abs(v) for v in values[:4])==max(abs(v) for v in values)\nRESULTS['coordinate_projection_norm_control']={'vectors':5**4,'prefix_checks':projchecks,'scope':'Finite projection shadow, not ultrapower convergence.'}\nD=[0,0,1,2,2,3]\nfor g in product([-2,-1,0,1,2],repeat=4):\n assert max(abs(g[i]) for i in D)==max(abs(x) for x in g)\nRESULTS['surjective_pullback_sup_norm']={'cases':5**4,'finite_map':D,'scope':'Finite surjection model of composition-isometry, not Stone-Cech/projectivity proof.'}\ng=(0,0,3,0);C=[[],[0,1],[2],[3]]\nassert all(g[i]==0 for i in C[0])\nassert max(abs(0) for i in D)==0 and max(abs(x) for x in g)==3\nRESULTS['empty_clopen_isometry_obstruction']={'nonempty_clopen_needed':True,'empty_indicator_norm':0,'basis_vector_norm':1,'scope':'Finite empty-set obstruction to printed unrestricted clopen statement.'}\ncount=0\nfor v in product([-2,-1,0,1,2],repeat=4):\n f=[1,-1]*4\n image=[t for x in v for t in (x,-x)]\n assert max(abs(a+b) for a,b in zip(f,image))==1+max(abs(x) for x in v)\n count+=1\nRESULTS['signed_disjoint_support_extremal_norm']={'cases':count,'chosen_finite_model':'Four disjoint positive/negative pairs; f takes opposite unit signs on each pair.'}\nfor n in range(1,51):\n e=[F(int(i==n),1) for i in range(1,52)]\n for j in range(1,n):\n  ej=[F(int(i==j),1) for i in range(1,52)]\n  assert l1([a-b for a,b in zip(e,ej)])==2\nRESULTS['separated_basis_compactness_shadow']={'basis_vectors':50,'pair_checks':1225,'scope':'Finite separation only; infinite-dimensional compact embedding impossibility remains analytic.'}\nranks=[];N=20\nweights=[F(1,2**j) for j in range(1,N+1)]\nfor n in range(1,N):\n normtail=max(weights[n:])\n assert normtail==F(1,2**(n+1))\n ranks.append({'truncation':n,'rank':n,'exact_norm_tail':str(normtail)})\nRESULTS['countable_rank_growth_closure_shadow']={'ambient_dimension':N,'truncations':ranks,'scope':'Finite shadow only. Source all-cardinal closedness requires a separate countable-cofinality guard; no finite model proves an aleph_omega claim.'}\nfor n in range(2,101):\n assert 2-F(1,n)<=2 and 2*(1-F(1,n))<2-F(1,n)\nRESULTS['near_norm_attainment_limit_budget']={'n_range':[2,100],'scope':'Scalar limits, not compact/finite-rank membership for kappa=omega_0.'}\nassert [max(2**a,b) for a,b in [(1,1),(2,3),(3,5),(4,12)]]==[2,4,8,16]\nRESULTS['finite_cardinal_max_bound_shadow']={'cases':4,'scope':'Finite max/power checks only; infinite density 2^alpha is not asserted for finite-dimensional l_infinity^a, where native density convention equals a.'}\n\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24414.py\", line 64, in <module>\n    assert max(abs(a+b) for a,b in zip(f,image))==1+max(abs(x) for x in v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+        "paper_id": "2609.24414v1",
+        "partial_or_complete_results": {
+          "actual_shell_index_monotonicity": {
+            "cases": 1170,
+            "scope": "A point in A_k has shell index m>=k; phi_j/P_m is needed, not the printed phi_k/P_k substitution."
+          },
+          "almost_isometric_ideal_renormalization": {
+            "cases": 1120,
+            "coefficient": "(1-e)^2/(1+e)",
+            "requires": "initial operator norm <=1 and ideal upper/lower distortion, fixed y_i"
+          },
+          "coordinate_projection_norm_control": {
+            "prefix_checks": 2500,
+            "scope": "Finite projection shadow, not ultrapower convergence.",
+            "vectors": 625
+          },
+          "disjoint_l1_exact_additivity": {
+            "cases": 2197,
+            "chosen_control_model": "R^2 direct-l1 R; not a printed Banach-space application."
+          },
+          "empty_clopen_isometry_obstruction": {
+            "basis_vector_norm": 1,
+            "empty_indicator_norm": 0,
+            "nonempty_clopen_needed": true,
+            "scope": "Finite empty-set obstruction to printed unrestricted clopen statement."
+          },
+          "finite_subset_filter_basis_intersections": {
+            "I_size": 5,
+            "finite_subsets": 32,
+            "pair_checks": 1024,
+            "scope": "Finite combinatorial identity only; no finite free ultrafilter or countable incompleteness claimed."
+          },
+          "missing_upper_bound_literal_norm_one_failure": {
+            "cases": 13,
+            "chosen_map": "phi(y)=(0,2y), z=(1,0) in l1^2",
+            "lower_inequality_satisfied": true,
+            "operator_norm": 2,
+            "printed_norm_one_assertion_false_for_this_permitted_map": true,
+            "scope": "Demonstrates absent normalization premise, not a counterexample to the intended theorem."
+          },
+          "necessary_rank_one_error_budget": {
+            "checks": 1008,
+            "eps_denominators": [
+              3,
+              30
+            ],
+            "scope": "Scalar budget only; no uniform-convexity modulus is computed."
+          },
+          "same_epsilon_target_gap_and_parameter_repair": {
+            "cases": 28,
+            "exact_values": [
+              [
+                "1/3",
+                "8/9",
+                "5/3",
+                "529/288"
+              ],
+              [
+                "1/4",
+                "9/8",
+                "7/4",
+                "961/512"
+              ],
+              [
+                "1/5",
+                "32/25",
+                "9/5",
+                "1521/800"
+              ],
+              [
+                "1/6",
+                "25/18",
+                "11/6",
+                "2209/1152"
+              ],
+              [
+                "1/7",
+                "72/49",
+                "13/7",
+                "3025/1568"
+              ],
+              [
+                "1/8",
+                "49/32",
+                "15/8",
+                "3969/2048"
+              ],
+              [
+                "1/9",
+                "128/81",
+                "17/9",
+                "5041/2592"
+              ],
+              [
+                "1/10",
+                "81/50",
+                "19/10",
+                "6241/3200"
+              ],
+              [
+                "1/11",
+                "200/121",
+                "21/11",
+                "7569/3872"
+              ],
+              [
+                "1/12",
+                "121/72",
+                "23/12",
+                "9025/4608"
+              ],
+              [
+                "1/13",
+                "288/169",
+                "25/13",
+                "10609/5408"
+              ],
+              [
+                "1/14",
+                "169/98",
+                "27/14",
+                "12321/6272"
+              ],
+              [
+                "1/15",
+                "392/225",
+                "29/15",
+                "14161/7200"
+              ],
+              [
+                "1/16",
+                "225/128",
+                "31/16",
+                "16129/8192"
+              ],
+              [
+                "1/17",
+                "512/289",
+                "33/17",
+                "18225/9248"
+              ],
+              [
+                "1/18",
+                "289/162",
+                "35/18",
+                "20449/10368"
+              ],
+              [
+                "1/19",
+                "648/361",
+                "37/19",
+                "22801/11552"
+              ],
+              [
+                "1/20",
+                "361/200",
+                "39/20",
+                "25281/12800"
+              ],
+              [
+                "1/21",
+                "800/441",
+                "41/21",
+                "27889/14112"
+              ],
+              [
+                "1/22",
+                "441/242",
+                "43/22",
+                "30625/15488"
+              ],
+              [
+                "1/23",
+                "968/529",
+                "45/23",
+                "33489/16928"
+              ],
+              [
+                "1/24",
+                "529/288",
+                "47/24",
+                "36481/18432"
+              ],
+              [
+                "1/25",
+                "1152/625",
+                "49/25",
+                "39601/20000"
+              ],
+              [
+                "1/26",
+                "625/338",
+                "51/26",
+                "42849/21632"
+              ],
+              [
+                "1/27",
+                "1352/729",
+                "53/27",
+                "46225/23328"
+              ],
+              [
+                "1/28",
+                "729/392",
+                "55/28",
+                "49729/25088"
+              ],
+              [
+                "1/29",
+                "1568/841",
+                "57/29",
+                "53361/26912"
+              ],
+              [
+                "1/30",
+                "841/450",
+                "59/30",
+                "57121/28800"
+              ]
+            ],
+            "scope": "Source lower bound does not imply its same-epsilon target; a smaller input tolerance repairs the scalar budget if norm guards hold."
+          },
+          "surjective_pullback_sup_norm": {
+            "cases": 625,
+            "finite_map": [
+              0,
+              0,
+              1,
+              2,
+              2,
+              3
+            ],
+            "scope": "Finite surjection model of composition-isometry, not Stone-Cech/projectivity proof."
+          }
+        },
+        "source_programs_executed": 0
+      },
+      {
+        "code_sha256": "f4e2619ae546a83a8725b8d0b743cf6f0720312e03df93c0cedb05c5ae753e96",
+        "dynamic_assert_executions": 2,
+        "dynamic_assert_executions_by_original_line": {
+          "5": 1,
+          "8": 1
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -1,149 +1,9 @@\n-from fractions import Fraction as F\n-from itertools import product\n+# Literal fixed-w universal statement at main.tex 1469-1470.\n+# Independently chosen scalar lambda=theta=1, w=0.\n+# z^2 - theta*(z-w)^2 is identically zero, hence finite.\n+values=[z*z-(z-0)**2 for z in range(-5,6)]\n+assert all(x==0 for x in values)\n+finite_for_fixed_w=True\n+strictly_positive_dual_gap=(1-1)>0\n+assert finite_for_fixed_w==strictly_positive_dual_gap, 'Printed fixed-w iff fails at theta=lambda, w=0; this is not a counterexample to the Gaussian expectation theorem.'\n RESULTS={}\n-def mm(A,B):return [[sum((a*b for a,b in zip(row,col)),F(0)) for col in zip(*B)] for row in A]\n-def tr(A):return [list(x) for x in zip(*A)]\n-def add(A,B):return [[a+b for a,b in zip(x,y)] for x,y in zip(A,B)]\n-def scale(A,s):return [[s*x for x in row] for row in A]\n-def inner(A,B):return sum((a*b for x,y in zip(A,B) for a,b in zip(x,y)),F(0))\n-def solve(A,b):\n- A=[list(row)+[z] for row,z in zip(A,b)];n=len(A)\n- for j in range(n):\n-  q=next(i for i in range(j,n) if A[i][j]);A[j],A[q]=A[q],A[j]\n-  d=A[j][j];A[j]=[x/d for x in A[j]]\n-  for i in range(n):\n-   if i==j:continue\n-   d=A[i][j];A[i]=[x-d*y for x,y in zip(A[i],A[j])]\n- return [row[-1] for row in A]\n-I=[[F(1),F(0)],[F(0),F(1)]]\n-def lyap(A,Q,transpose=False):\n- T=tr(A) if transpose else A; U=A if transpose else tr(A)\n- basis=[]\n- for i in range(2):\n-  for j in range(2):\n-   E=[[F(0),F(0)],[F(0),F(0)]];E[i][j]=F(1)\n-   basis.append(add(E,scale(mm(mm(T,E),U),-1)))\n- matrix=[[basis[k][i][j] for k in range(4)] for i in range(2) for j in range(2)]\n- x=solve(matrix,[x for row in Q for x in row]);return [x[:2],x[2:]]\n-cases=0\n-for a,b,c in product((F(-1,2),F(0),F(1,2)),repeat=3):\n- A=[[a,c],[F(0),b]]\n- X=lyap(A,I,True)\n- for Sigma in (I,[[F(1),F(0)],[F(0),F(0)]],[[F(2),F(1)],[F(1),F(2)]]):\n-  Y=lyap(A,Sigma)\n-  assert add(mm(mm(tr(A),X),A),add(I,scale(X,-1)))==[[0,0],[0,0]]\n-  assert add(mm(mm(A,Y),tr(A)),add(Sigma,scale(Y,-1)))==[[0,0],[0,0]]\n-  H=[[F(1,3),F(-1,2)],[F(2,3),F(1,4)]]\n-  rhs=add(mm(mm(tr(H),X),A),mm(mm(tr(A),X),H))\n-  dX=lyap(A,rhs,True)\n-  grad=scale(mm(mm(X,A),Y),2)\n-  assert inner(Sigma,dX)==inner(grad,H)\n-  cases+=1\n-RESULTS['exact_Lyapunov_gradient']={'cases':cases,'systems':'chosen triangular Schur 2x2, B=E=C=I, D=0','scope':'exact finite algebra, not all-system proof'}\n-cases=0\n-for beta in (F(-3,4),F(-1,2),F(0),F(1,2),F(3,4)):\n- for k1 in (F(-2),F(-1,3),F(0),F(1,3),F(2)):\n-  A=[[0,0],[k1,beta]];X=lyap(A,I,True)\n-  cost=X[0][0];assert cost==1+k1*k1/(1-beta*beta)\n-  if k1==0:\n-   Y=lyap(A,[[F(1),F(0)],[F(0),F(0)]])\n-   S=[list(mm(X,A)[1])]\n-   assert mm(S,Y)==[[0,0]]\n-   assert S[0][1]==beta/(1-beta*beta)\n-  cases+=1\n-RESULTS['printed_singular_example']={'cases':cases,'native_lines':'573-591','minimum_cost':'1','scope':'exact checks of the printed two-state family'}\n-telescoping=[]\n-for beta in (F(-1,2),F(0),F(1,2)):\n- for k1 in (F(-1),F(1)):\n-  K=[[0,0],[k1,beta]];Ks=[[0,0],[0,F(1,3)]]\n-  Xs=lyap(Ks,I,True);x=[[F(1)],[F(0)]];xs=[[F(1)],[F(0)]]\n-  cross=F(0)\n-  for t in range(8):\n-   dx=add(x,scale(xs,-1));p=mm(Xs,xs)\n-   nxt=mm(K,x);nxts=mm(Ks,xs);dxn=add(nxt,scale(nxts,-1));pn=mm(Xs,nxts)\n-   term=inner(xs,dx)\n-   assert term==inner(p,dx)-inner(pn,dxn)\n-   cross+=term;x,xs=nxt,nxts\n-  assert cross==0;telescoping.append(str(cross))\n-RESULTS['costate_telescoping']={'cases':len(telescoping),'horizon':8,'cross_sums':telescoping,'scope':'printed singular-family finite trajectory identity'}\n-psd=0\n-vectors=list(product(range(-2,3),repeat=2))\n-for v in vectors:\n- for w in vectors:\n-  V=[[F(v[0]*v[0]),F(v[0]*v[1])],[F(v[1]*v[0]),F(v[1]*v[1])]]\n-  W=[[F(w[0]*w[0]),F(w[0]*w[1])],[F(w[1]*w[0]),F(w[1]*w[1])]]\n-  assert inner(V,W)==F(sum(x*y for x,y in zip(v,w))**2)>=0;psd+=1\n-RESULTS['Loewner_covariance_order']={'cases':psd,'scope':'rank-one 2x2 PSD trace products; not all covariance/theorem verification'}\n-# Wrong pathwise chronological equality in line633, valid only after identical-law reversal.\n-a=F(1,2);w=[F(1),F(2),F(3)]\n-actual=sum((a**(2-i)*w[i] for i in range(3)),F(0))\n-printed=sum((a**i*w[i] for i in range(3)),F(0))\n-assert actual!=printed\n-reverse=sum((a**i*w[2-i] for i in range(3)),F(0));assert reverse==actual\n-RESULTS['chronological_index_guard']={'actual_z3':str(actual),'printed_z3':str(printed),'source_assertion_fails':True,'repair':'reverse time index pathwise; i.i.d. reversal gives the same distribution','scope':'chosen deterministic impulse values, not violation of expected-cost formula'}\n-E_shape=(3,2);Sigma_shape=(2,2);S_E_shape=(1,2)\n-assert Sigma_shape[1]!=E_shape[0] and E_shape[1]==Sigma_shape[0]\n-assert S_E_shape[1]==Sigma_shape[0] and Sigma_shape[1]!=S_E_shape[0]\n-RESULTS['matrix_orientation_guards']={'E_shape':[3,2],'Sigma_sqrt_shape':[2,2],'literal_Sigma_sqrt_E_product_defined':False,'correct_E_Sigma_sqrt_shape':[3,2],'source_lines':[670,1793],'reverse_optimality_requires_right_multiplication':True}\n-# One-covariance ambiguity makes a nonstandard optimum possible.\n-beta=F(1,2);A=[[F(0),F(0)],[F(0),beta]];X=lyap(A,I,True)\n-Sigma=[[F(1),F(0)],[F(0),F(0)]];Y=lyap(A,Sigma);S=mm(X,A)\n-assert mm(S,Y)==[[0,0],[0,0]]\n-std=inner(I,X);assert std==F(7,3)>2\n-RESULTS['singular_active_covariance_falsifier']={'standard_cost':str(std),'standard_minimum':'2','DR_cost':'1','weighted_gradient_zero':True,'system':'A_open=0, B=E=C=I, D=0; K=diag(0,1/2), covariance=diag(1,0)','scope':'independent chosen valid system; refutes dropping the active-covariance positive-definiteness guard'}\n-count=0\n-for beta,db in product((F(-1,2),F(0),F(1,2)),repeat=2):\n- if abs(beta+db)>=1:continue\n- A=[[0,0],[0,beta]];Ap=[[0,0],[0,beta+db]];E=[[F(1)],[F(0)]]\n- x=E;y=E\n- for t in range(10):\n-  assert x==y;x=mm(A,x);y=mm(Ap,y)\n- count+=1\n-RESULTS['invisible_stable_perturbations']={'cases':count,'horizon':10,'scope':'printed singular-family chosen gain changes satisfying stability'}\n-frob=0\n-M=[F(3),F(4)];norm=F(5)\n-for eps in (F(0),F(1,3),F(1),F(2)):\n- center=[F(1),F(2)];worst=[s+eps*m/norm for s,m in zip(center,M)]\n- assert sum((x-s)**2 for x,s in zip(worst,center))==eps*eps\n- val=sum(x*m for x,m in zip(worst,M))\n- assert val==sum(s*m for s,m in zip(center,M))+eps*norm\n- for d in product((F(-1),F(0),F(1)),repeat=2):\n-  if sum(x*x for x in d)>eps*eps:continue\n-  assert sum((s+x)*m for s,x,m in zip(center,d,M))<=val;frob+=1\n-RESULTS['Frobenius_certificate']={'finite_competitors':frob,'M':'diag(3,4)','scope':'chosen diagonal certificate exact norm 5, four radii'}\n-kl=0\n-for lam in (F(1,3),F(1),F(2)):\n- for theta in (2*lam+1,2*lam+3,2*lam+5):\n-  second=2*lam*lam/(theta*(theta-2*lam)**2);assert second>0\n-  sigma=1/(1-2*lam/theta);assert sigma>1;kl+=1\n-RESULTS['KL_domain_convexity']={'cases':kl,'scope':'exact rational second derivative and covariance inflation; entropy duality/log integral and global minimizer not verified','guards':['epsilon>0','Sigma0 positive definite','M nonzero','theta>2 lambda_max']}\n-w2=0\n-for lam,s,eps in product((F(1,3),F(1),F(2)),(F(1,2),F(1),F(2)),(F(1,3),F(1),F(2))):\n- theta=lam*(1+s/eps);T=theta/(theta-lam)\n- assert T*s==s+eps\n- worst=(s+eps)**2;cost=lam*worst\n- dual=eps*eps*theta+theta*lam*s*s/(theta-lam)\n- assert cost==dual and (T*s-s)**2==eps*eps\n- assert eps*eps-lam*lam*s*s/(theta-lam)**2==0\n- w2+=1\n-RESULTS['W2_scalar_certificate']={'cases':w2,'scope':'independently chosen scalar Gaussian covariance/dual stationarity identities with positive nominal variance'}\n-quadratic=0\n-for theta,lam,w,z in product((F(2),F(3)),(F(0),F(1)),(F(-2),F(0),F(2)),(F(-3),F(0),F(3))):\n- zstar=theta*w/(theta-lam);value=theta*lam*w*w/(theta-lam)\n- objective=lam*z*z-theta*(z-w)**2\n- assert objective-value==-(theta-lam)*(z-zstar)**2;quadratic+=1\n-boundary=[F(z*z-(z-0)**2) for z in range(-5,6)];assert all(x==0 for x in boundary)\n-RESULTS['W2_completion_and_boundary']={'interior_cases':quadratic,'boundary_theta_equals_lambda_w0':'identically zero, finite, nonunique maximizer','printed_fixed_w_iff_failure_preserved':True,'scope':'fixed-w boundary qualification; nondegenerate Gaussian expectation still requires strict interior'}\n-T=[[F(2),F(0)],[F(0),F(1)]]\n-Sigma=[[F(1),F(1,2)],[F(1,2),F(1)]]\n-out=mm(mm(T,Sigma),tr(T));diff=add(out,scale(Sigma,-1))\n-det=diff[0][0]*diff[1][1]-diff[0][1]*diff[1][0]\n-assert det==F(-1,4)\n-assert inner([[F(1,2),F(0)],[F(0),F(0)]],diff)>0\n-RESULTS['noncommuting_W2_increment']={'increment':[[str(x) for x in row] for row in diff],'determinant':str(det),'positive_cost_increment':True,'scope':'chosen exact transport theta=1, M=diag(1/2,0), Sigma0=[[1,1/2],[1/2,1]]; indefinite covariance increment'}\n-active=[]\n-for N in range(2,10):\n- values=[F(i,N) for i in range(1,N)]\n- assert max(values)<1\n- active.append(str(max(values)))\n-RESULTS['closure_not_distribution_attainment']={'finite_stage_suprema':active,'scope':'chosen scalar covariance set (0,1) has supremum 1 in its closure, no actual covariance-1 member; analogy only'}\n",
+        "failure": "AssertionError: Printed fixed-w iff fails at theta=lambda, w=0; this is not a counterexample to the Gaussian expectation theorem.",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "# Literal fixed-w universal statement at main.tex 1469-1470.\n# Independently chosen scalar lambda=theta=1, w=0.\n# z^2 - theta*(z-w)^2 is identically zero, hence finite.\nvalues=[z*z-(z-0)**2 for z in range(-5,6)]\nassert all(x==0 for x in values)\nfinite_for_fixed_w=True\nstrictly_positive_dual_gap=(1-1)>0\nassert finite_for_fixed_w==strictly_positive_dual_gap, 'Printed fixed-w iff fails at theta=lambda, w=0; this is not a counterexample to the Gaussian expectation theorem.'\nRESULTS={}\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24421.py\", line 8, in <module>\n    assert finite_for_fixed_w==strictly_positive_dual_gap, 'Printed fixed-w iff fails at theta=lambda, w=0; this is not a counterexample to the Gaussian expectation theorem.'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Printed fixed-w iff fails at theta=lambda, w=0; this is not a counterexample to the Gaussian expectation theorem.\n",
+        "paper_id": "2609.24421v1",
+        "partial_or_complete_results": {},
+        "source_programs_executed": 0
+      },
+      {
+        "code_sha256": "8e73891613ac390b976a04a2bcda835beebea535fef434013c23fbefb7b59057",
+        "dynamic_assert_executions": 2,
+        "dynamic_assert_executions_by_original_line": {
+          "10": 1,
+          "7": 1
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -1,102 +1,11 @@\n from fractions import Fraction as F\n-from itertools import product\n+# Independently chosen H1 half-line initial velocity u0(x)=(1-x)+.\n+# v0=theta0=1 satisfy both positive-infimum conditions.\n+initial_velocity_L2_squared=F(1,3)\n+initial_velocity_derivative_L2_squared=F(1)\n+initial_velocity_trace=F(1)\n+assert initial_velocity_L2_squared+initial_velocity_derivative_L2_squared==F(4,3)\n+# Literal theorem omits the trace condition at commented line255.\n+# C([0,infinity);H1) plus u(0,t)=0 for t>0 forces initial trace0.\n+assert initial_velocity_trace==0, 'The unrestricted printed half-line initial-data claim conflicts with continuous H1 trace; zero-order compatibility must be restored.'\n RESULTS={}\n-jets=0\n-for v,theta,u,ux,vx,tx in product((F(1,2),F(2)),(F(1,2),F(3)),(F(-1),F(2)),(F(-1),F(1)),(F(-1,3),F(2,3)),(F(-1,4),F(3,4))):\n- for alpha in (F(0),F(1,16),F(1,4),F(1)):\n-  R=F(2);mu=F(3);uxx=F(2,5);tt=F(-1,7)\n-  mux=alpha*mu*tx/theta\n-  ut=mu*uxx/v+mux*ux/v-mu*ux*vx/v**2-R*tx/v+R*theta*vx/v**2\n-  px=R*tx/v-R*theta*vx/v**2\n-  u_over_mu_t=ut/mu-alpha*u*tt/(mu*theta)\n-  logv_xt=uxx/v-ux*vx/v**2\n-  assert u_over_mu_t+alpha*u*tt/(mu*theta)+px/mu==mux*ux/(mu*v)+logv_xt\n-  h=alpha*(u*tt/(mu*theta)+R*tx/(mu*v)-tx*ux/(theta*v))\n-  sigmax=uxx/v-ux*vx/v**2-R*tx/(mu*v)+R*theta*mux/(mu**2*v)+R*theta*vx/(mu*v**2)\n-  assert u_over_mu_t+h==sigmax\n-  jets+=1\n-RESULTS['divided_momentum_and_stress']={'cases':jets,'scope':'independent pointwise rational jets with v_t=u_x and constitutive derivative mu_x=alpha mu theta_x/theta; not solutions'}\n-entropy=0\n-for v,theta,u,ux,vx,tx,alpha,beta in product((F(1,2),F(2)),(F(1,2),F(2)),(F(-1),F(2)),(F(-1),F(1)),(F(-1,3),F(2,3)),(F(-1,4),F(3,4)),(F(0),F(1,8)),range(4)):\n- R=F(2);cv=F(3);mu=F(3);kappa=F(5);uxx=F(2,5);txx=F(-1,7)\n- mux=alpha*mu*tx/theta\n- ut=mu*uxx/v+mux*ux/v-mu*ux*vx/v**2-R*tx/v+R*theta*vx/v**2\n- heatx=kappa*theta**beta*txx/v+kappa*beta*theta**(beta-1)*tx*tx/v-kappa*theta**beta*tx*vx/v**2\n- tt=(heatx-R*theta*ux/v+mu*ux*ux/v)/cv\n- E_t=u*ut+R*(1-1/v)*ux+cv*(1-1/theta)*tt\n- V=mu*ux*ux/(v*theta)+kappa*theta**(beta-2)*tx*tx/v\n- fluxx=mux*u*ux/v+mu*ux*ux/v+mu*u*uxx/v-mu*u*ux*vx/v**2\n- fluxx+=(1-1/theta)*heatx+kappa*theta**(beta-2)*tx*tx/v\n- fluxx-=R*((tx/v-theta*vx/v**2)*u+(theta/v-1)*ux)\n- assert E_t+V==fluxx;entropy+=1\n-RESULTS['entropy_flux_identity']={'cases':entropy,'beta':'0,1,2,3','scope':'exact pointwise PDE-constrained jets, not integration or weak chain-rule verification'}\n-cases=0\n-for theta,v,tx,tt,txt,ux,beta in product((F(1,2),F(2)),(F(1,2),F(2)),(F(-1,3),F(2,3)),(F(-1,4),F(3,4)),(F(1,5),F(-2,5)),(F(-1),F(1)),range(4)):\n- energy_t=beta*theta**(2*beta-1)*tt*tx**2/v+theta**(2*beta)*tx*txt/v-theta**(2*beta)*tx**2*ux/(2*v**2)\n- after_parts=(theta**beta*tx/v)*(beta*theta**(beta-1)*tx*tt+theta**beta*txt)-ux*theta**(2*beta)*tx**2/(2*v**2)\n- assert energy_t==after_parts;cases+=1\n-RESULTS['weighted_thermal_chain']={'cases':cases,'scope':'exact product-rule/integration-by-parts density algebra; spectral and boundary justification remains source argument'}\n-RESULTS['half_line_compatibility_obstruction']={'velocity_example':'u0=(1-x)+, v0=theta0=1','velocity_H1_norm_squared':'4/3','velocity_trace':'1','required_velocity_trace':'0','Dirichlet_temperature_example':'theta0=1+(1-x)+, u0=0, v0=1; theta0(0)=2 but required trace1','source_comment_line':255,'local_lemma_requires_omitted_conditions_at':[2070,2071],'scope':'exact H1 trace incompatibility, not a failure of the compatibility-guarded PDE theorem'}\n-assert F(1,3)+1==F(4,3) and F(1)!=0\n-small=[]\n-for j in range(101):\n- b=F(j,100);e1=2*b+4*b/(1+b);e2=b+1+2*b/(1+b);peak=2*b+3\n- assert peak-e1==(3-b)/(1+b)>0\n- assert peak-e2==(b*b+b+2)/(1+b)>0\n- assert b*(1-b)/(1+b)<=b/(1+b)\n- small.append((str(peak-e1),str(peak-e2)))\n-RESULTS['small_beta_exponent_gaps']={'cases':len(small),'beta':'0..1 step1/100','minimum_tested_gaps':[str(min(F(a) for a,b in small)),str(min(F(b) for a,b in small))],'scope':'exact finite exponent checks; source supplies universal algebraic formulas'}\n-large=[]\n-for j in range(101,1001):\n- b=F(j,100);peak=2*b+3\n- e1=min((7*b-1)/2,(b+11)/2);e2=min(3*b,b+4)\n- assert peak>e1 and peak>e2\n- a=min(b/2,F(1));c=min(3*b/2,F(3))\n- quartic_a=c+(1-b)/2+a;quartic_b=2*c+(b-1)/2\n- assert max(quartic_a,quartic_b)==e1\n- assert b+min(b,F(2))+(a+c)/2==e2\n- large.append((peak-e1,peak-e2))\n-RESULTS['large_beta_exponent_gaps']={'cases':len(large),'beta':'1.01..10 step1/100','minimum_tested_gaps':[str(min(x for x,y in large)),str(min(y for x,y in large))],'scope':'piecewise rational exponent checks only'}\n-cases=0\n-for b in (F(0),F(1,5),F(1,2),F(4,5),F(1)):\n- a=(1-b)/2;c=(1+b)/2\n- assert a+c==1 and b*a+(b-2)*c==-1\n- assert -b+2*b/(1+b)==b*(1-b)/(1+b)\n- cases+=1\n-RESULTS['weighted_interpolation_indices']={'cases':cases,'scope':'exact exponent bookkeeping, not continuum weighted Young inequality'}\n-checks=[]\n-for Mroot,C1,C2,D,E in product((2,3,5),(F(1),F(3)),(F(1),F(4)),(F(1),F(7)),(F(1),F(2))):\n- M=F(Mroot*Mroot);bound=min(F(1)/M,min(F(1),C2/4)/(C1*(1+M)**3),1/(D*(1+M)**2),1/(E*Mroot))\n- for factor in (F(0),F(1,2),F(1)):\n-  alpha=bound*factor\n-  assert alpha<=1/M and alpha*C1*(1+M)**3<=min(1,C2/4)\n-  assert alpha*D*(1+M)**2<=1 and alpha*alpha*E*E*M<=1\n-  checks.append(str(bound))\n-RESULTS['fixed_bootstrap_smallness']={'cases':len(checks),'scope':'chosen positive aggregate constants and square M; does not compute PDE constants or epsilon0 from data'}\n-cases=0\n-for B,R,v,theta,mu,ux in product((F(1),F(2)),(F(1),F(3)),(F(1,2),F(2)),(F(1,2),F(2)),(F(1),F(4)),(F(-2),F(1))):\n- original=(mu*ux*ux-R*theta*ux)/(B*v)\n- completed=mu*(ux-R*theta/(2*mu))**2/(B*v)-R*R*theta*theta/(4*B*mu*v)\n- assert original==completed;cases+=1\n-RESULTS['temperature_square_completion']={'cases':cases,'scope':'exact source reaction algebra; maximum principle and moving-level integrability remain source argument'}\n-cases=0\n-for theta,C4,p,beta in product((F(1,4),F(1,2),F(1),F(2)),(F(4),F(8)),range(1,7),range(2,6)):\n- if theta<1/C4:continue\n- assert theta**(beta-p-1)<=C4**(p-1)*theta**(beta-2)\n- assert theta**(-p)<=C4**(p-1)*theta**(-1);cases+=1\n-RESULTS['negative_power_reduction']={'cases':cases,'scope':'finite exact power weights assuming the already established positive lower bound'}\n-cases=0\n-for t in (F(0),F(1),F(2),F(5),F(10),F(100)):\n- g=1/(1+t)**2;avg=1/(1+t)-1/(2+t);variation=g-1/(2+t)**2\n- assert g<=avg+variation;cases+=1\n-RESULTS['integrable_variation_decay_shadow']={'cases':cases,'g':'(1+t)^-2','scope':'chosen exact decaying function illustrates source unit-window averaging; not a general analytic proof'}\n-spike_areas=[F(1,2**n) for n in range(1,13)]\n-assert sum(spike_areas)<1\n-RESULTS['integrability_without_variation_falsifier']={'finite_spikes':12,'heights':'1','triangle_half_widths':[str(x) for x in spike_areas],'total_area':str(sum(spike_areas)),'total_variation':24,'scope':'chosen finite prefix of an infinite narrow-spike family; tail geometric sum finite, heights do not decay, infinite variation excludes source assumptions'}\n-endpoint=[]\n-for n in range(1,13):\n- L=F(n*n);a=F(1,n)\n- l2=a*a*L/3;deriv=a*a/L;p4=a**4*L/5\n- assert l2==F(1,3) and deriv==F(1,n**4) and p4==F(1,5*n*n)\n- endpoint.append({'n':n,'L2_squared':str(l2),'derivative_L2_squared':str(deriv),'L4_fourth':str(p4),'supremum':str(a)})\n-RESULTS['p2_endpoint_nonclaim']={'profiles':endpoint,'profile':'a(1-x/L)+ on the half-line','scope':'independent broadening profiles with bounded nondecaying L2 and decaying derivative/Lp>2; not PDE solutions'}\n",
+        "failure": "AssertionError: The unrestricted printed half-line initial-data claim conflicts with continuous H1 trace; zero-order compatibility must be restored.",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\n# Independently chosen H1 half-line initial velocity u0(x)=(1-x)+.\n# v0=theta0=1 satisfy both positive-infimum conditions.\ninitial_velocity_L2_squared=F(1,3)\ninitial_velocity_derivative_L2_squared=F(1)\ninitial_velocity_trace=F(1)\nassert initial_velocity_L2_squared+initial_velocity_derivative_L2_squared==F(4,3)\n# Literal theorem omits the trace condition at commented line255.\n# C([0,infinity);H1) plus u(0,t)=0 for t>0 forces initial trace0.\nassert initial_velocity_trace==0, 'The unrestricted printed half-line initial-data claim conflicts with continuous H1 trace; zero-order compatibility must be restored.'\nRESULTS={}\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24435.py\", line 10, in <module>\n    assert initial_velocity_trace==0, 'The unrestricted printed half-line initial-data claim conflicts with continuous H1 trace; zero-order compatibility must be restored.'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: The unrestricted printed half-line initial-data claim conflicts with continuous H1 trace; zero-order compatibility must be restored.\n",
+        "paper_id": "2609.24435v1",
+        "partial_or_complete_results": {},
+        "source_programs_executed": 0
+      },
+      {
+        "code_sha256": "f7c756a2cf79e888ac8ab54ebad94c1248d66cf088a5a080916ec010628c6d16",
+        "dynamic_assert_executions": 1887,
+        "dynamic_assert_executions_by_original_line": {
+          "13": 256,
+          "16": 256,
+          "31": 512,
+          "37": 256,
+          "40": 1,
+          "44": 101,
+          "45": 101,
+          "46": 101,
+          "53": 101,
+          "56": 101,
+          "57": 101
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -51,10 +51,10 @@\n  b=F(j,100);peak=2*b+3\n  e1=min((7*b-1)/2,(b+11)/2);e2=min(3*b,b+4)\n  assert peak>e1 and peak>e2\n- a=min(b/2,F(1));c=min(3*b/2,F(3))\n+ a=min(b/2,1);c=min(3*b/2,3)\n  quartic_a=c+(1-b)/2+a;quartic_b=2*c+(b-1)/2\n  assert max(quartic_a,quartic_b)==e1\n- assert b+min(b,F(2))+(a+c)/2==e2\n+ assert b+min(b,2)+(a+c)/2==e2\n  large.append((peak-e1,peak-e2))\n RESULTS['large_beta_exponent_gaps']={'cases':len(large),'beta':'1.01..10 step1/100','minimum_tested_gaps':[str(min(x for x,y in large)),str(min(y for x,y in large))],'scope':'piecewise rational exponent checks only'}\n cases=0\n",
+        "failure": "AssertionError",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nfrom itertools import product\nRESULTS={}\njets=0\nfor v,theta,u,ux,vx,tx in product((F(1,2),F(2)),(F(1,2),F(3)),(F(-1),F(2)),(F(-1),F(1)),(F(-1,3),F(2,3)),(F(-1,4),F(3,4))):\n for alpha in (F(0),F(1,16),F(1,4),F(1)):\n  R=F(2);mu=F(3);uxx=F(2,5);tt=F(-1,7)\n  mux=alpha*mu*tx/theta\n  ut=mu*uxx/v+mux*ux/v-mu*ux*vx/v**2-R*tx/v+R*theta*vx/v**2\n  px=R*tx/v-R*theta*vx/v**2\n  u_over_mu_t=ut/mu-alpha*u*tt/(mu*theta)\n  logv_xt=uxx/v-ux*vx/v**2\n  assert u_over_mu_t+alpha*u*tt/(mu*theta)+px/mu==mux*ux/(mu*v)+logv_xt\n  h=alpha*(u*tt/(mu*theta)+R*tx/(mu*v)-tx*ux/(theta*v))\n  sigmax=uxx/v-ux*vx/v**2-R*tx/(mu*v)+R*theta*mux/(mu**2*v)+R*theta*vx/(mu*v**2)\n  assert u_over_mu_t+h==sigmax\n  jets+=1\nRESULTS['divided_momentum_and_stress']={'cases':jets,'scope':'independent pointwise rational jets with v_t=u_x and constitutive derivative mu_x=alpha mu theta_x/theta; not solutions'}\nentropy=0\nfor v,theta,u,ux,vx,tx,alpha,beta in product((F(1,2),F(2)),(F(1,2),F(2)),(F(-1),F(2)),(F(-1),F(1)),(F(-1,3),F(2,3)),(F(-1,4),F(3,4)),(F(0),F(1,8)),range(4)):\n R=F(2);cv=F(3);mu=F(3);kappa=F(5);uxx=F(2,5);txx=F(-1,7)\n mux=alpha*mu*tx/theta\n ut=mu*uxx/v+mux*ux/v-mu*ux*vx/v**2-R*tx/v+R*theta*vx/v**2\n heatx=kappa*theta**beta*txx/v+kappa*beta*theta**(beta-1)*tx*tx/v-kappa*theta**beta*tx*vx/v**2\n tt=(heatx-R*theta*ux/v+mu*ux*ux/v)/cv\n E_t=u*ut+R*(1-1/v)*ux+cv*(1-1/theta)*tt\n V=mu*ux*ux/(v*theta)+kappa*theta**(beta-2)*tx*tx/v\n fluxx=mux*u*ux/v+mu*ux*ux/v+mu*u*uxx/v-mu*u*ux*vx/v**2\n fluxx+=(1-1/theta)*heatx+kappa*theta**(beta-2)*tx*tx/v\n fluxx-=R*((tx/v-theta*vx/v**2)*u+(theta/v-1)*ux)\n assert E_t+V==fluxx;entropy+=1\nRESULTS['entropy_flux_identity']={'cases':entropy,'beta':'0,1,2,3','scope':'exact pointwise PDE-constrained jets, not integration or weak chain-rule verification'}\ncases=0\nfor theta,v,tx,tt,txt,ux,beta in product((F(1,2),F(2)),(F(1,2),F(2)),(F(-1,3),F(2,3)),(F(-1,4),F(3,4)),(F(1,5),F(-2,5)),(F(-1),F(1)),range(4)):\n energy_t=beta*theta**(2*beta-1)*tt*tx**2/v+theta**(2*beta)*tx*txt/v-theta**(2*beta)*tx**2*ux/(2*v**2)\n after_parts=(theta**beta*tx/v)*(beta*theta**(beta-1)*tx*tt+theta**beta*txt)-ux*theta**(2*beta)*tx**2/(2*v**2)\n assert energy_t==after_parts;cases+=1\nRESULTS['weighted_thermal_chain']={'cases':cases,'scope':'exact product-rule/integration-by-parts density algebra; spectral and boundary justification remains source argument'}\nRESULTS['half_line_compatibility_obstruction']={'velocity_example':'u0=(1-x)+, v0=theta0=1','velocity_H1_norm_squared':'4/3','velocity_trace':'1','required_velocity_trace':'0','Dirichlet_temperature_example':'theta0=1+(1-x)+, u0=0, v0=1; theta0(0)=2 but required trace1','source_comment_line':255,'local_lemma_requires_omitted_conditions_at':[2070,2071],'scope':'exact H1 trace incompatibility, not a failure of the compatibility-guarded PDE theorem'}\nassert F(1,3)+1==F(4,3) and F(1)!=0\nsmall=[]\nfor j in range(101):\n b=F(j,100);e1=2*b+4*b/(1+b);e2=b+1+2*b/(1+b);peak=2*b+3\n assert peak-e1==(3-b)/(1+b)>0\n assert peak-e2==(b*b+b+2)/(1+b)>0\n assert b*(1-b)/(1+b)<=b/(1+b)\n small.append((str(peak-e1),str(peak-e2)))\nRESULTS['small_beta_exponent_gaps']={'cases':len(small),'beta':'0..1 step1/100','minimum_tested_gaps':[str(min(F(a) for a,b in small)),str(min(F(b) for a,b in small))],'scope':'exact finite exponent checks; source supplies universal algebraic formulas'}\nlarge=[]\nfor j in range(101,1001):\n b=F(j,100);peak=2*b+3\n e1=min((7*b-1)/2,(b+11)/2);e2=min(3*b,b+4)\n assert peak>e1 and peak>e2\n a=min(b/2,1);c=min(3*b/2,3)\n quartic_a=c+(1-b)/2+a;quartic_b=2*c+(b-1)/2\n assert max(quartic_a,quartic_b)==e1\n assert b+min(b,2)+(a+c)/2==e2\n large.append((peak-e1,peak-e2))\nRESULTS['large_beta_exponent_gaps']={'cases':len(large),'beta':'1.01..10 step1/100','minimum_tested_gaps':[str(min(x for x,y in large)),str(min(y for x,y in large))],'scope':'piecewise rational exponent checks only'}\ncases=0\nfor b in (F(0),F(1,5),F(1,2),F(4,5),F(1)):\n a=(1-b)/2;c=(1+b)/2\n assert a+c==1 and b*a+(b-2)*c==-1\n assert -b+2*b/(1+b)==b*(1-b)/(1+b)\n cases+=1\nRESULTS['weighted_interpolation_indices']={'cases':cases,'scope':'exact exponent bookkeeping, not continuum weighted Young inequality'}\nchecks=[]\nfor Mroot,C1,C2,D,E in product((2,3,5),(F(1),F(3)),(F(1),F(4)),(F(1),F(7)),(F(1),F(2))):\n M=F(Mroot*Mroot);bound=min(F(1)/M,min(F(1),C2/4)/(C1*(1+M)**3),1/(D*(1+M)**2),1/(E*Mroot))\n for factor in (F(0),F(1,2),F(1)):\n  alpha=bound*factor\n  assert alpha<=1/M and alpha*C1*(1+M)**3<=min(1,C2/4)\n  assert alpha*D*(1+M)**2<=1 and alpha*alpha*E*E*M<=1\n  checks.append(str(bound))\nRESULTS['fixed_bootstrap_smallness']={'cases':len(checks),'scope':'chosen positive aggregate constants and square M; does not compute PDE constants or epsilon0 from data'}\ncases=0\nfor B,R,v,theta,mu,ux in product((F(1),F(2)),(F(1),F(3)),(F(1,2),F(2)),(F(1,2),F(2)),(F(1),F(4)),(F(-2),F(1))):\n original=(mu*ux*ux-R*theta*ux)/(B*v)\n completed=mu*(ux-R*theta/(2*mu))**2/(B*v)-R*R*theta*theta/(4*B*mu*v)\n assert original==completed;cases+=1\nRESULTS['temperature_square_completion']={'cases':cases,'scope':'exact source reaction algebra; maximum principle and moving-level integrability remain source argument'}\ncases=0\nfor theta,C4,p,beta in product((F(1,4),F(1,2),F(1),F(2)),(F(4),F(8)),range(1,7),range(2,6)):\n if theta<1/C4:continue\n assert theta**(beta-p-1)<=C4**(p-1)*theta**(beta-2)\n assert theta**(-p)<=C4**(p-1)*theta**(-1);cases+=1\nRESULTS['negative_power_reduction']={'cases':cases,'scope':'finite exact power weights assuming the already established positive lower bound'}\ncases=0\nfor t in (F(0),F(1),F(2),F(5),F(10),F(100)):\n g=1/(1+t)**2;avg=1/(1+t)-1/(2+t);variation=g-1/(2+t)**2\n assert g<=avg+variation;cases+=1\nRESULTS['integrable_variation_decay_shadow']={'cases':cases,'g':'(1+t)^-2','scope':'chosen exact decaying function illustrates source unit-window averaging; not a general analytic proof'}\nspike_areas=[F(1,2**n) for n in range(1,13)]\nassert sum(spike_areas)<1\nRESULTS['integrability_without_variation_falsifier']={'finite_spikes':12,'heights':'1','triangle_half_widths':[str(x) for x in spike_areas],'total_area':str(sum(spike_areas)),'total_variation':24,'scope':'chosen finite prefix of an infinite narrow-spike family; tail geometric sum finite, heights do not decay, infinite variation excludes source assumptions'}\nendpoint=[]\nfor n in range(1,13):\n L=F(n*n);a=F(1,n)\n l2=a*a*L/3;deriv=a*a/L;p4=a**4*L/5\n assert l2==F(1,3) and deriv==F(1,n**4) and p4==F(1,5*n*n)\n endpoint.append({'n':n,'L2_squared':str(l2),'derivative_L2_squared':str(deriv),'L4_fourth':str(p4),'supremum':str(a)})\nRESULTS['p2_endpoint_nonclaim']={'profiles':endpoint,'profile':'a(1-x/L)+ on the half-line','scope':'independent broadening profiles with bounded nondecaying L2 and decaying derivative/Lp>2; not PDE solutions'}\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24435.py\", line 57, in <module>\n    assert b+min(b,2)+(a+c)/2==e2\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+        "paper_id": "2609.24435v1",
+        "partial_or_complete_results": {
+          "divided_momentum_and_stress": {
+            "cases": 256,
+            "scope": "independent pointwise rational jets with v_t=u_x and constitutive derivative mu_x=alpha mu theta_x/theta; not solutions"
+          },
+          "entropy_flux_identity": {
+            "beta": "0,1,2,3",
+            "cases": 512,
+            "scope": "exact pointwise PDE-constrained jets, not integration or weak chain-rule verification"
+          },
+          "half_line_compatibility_obstruction": {
+            "Dirichlet_temperature_example": "theta0=1+(1-x)+, u0=0, v0=1; theta0(0)=2 but required trace1",
+            "local_lemma_requires_omitted_conditions_at": [
+              2070,
+              2071
+            ],
+            "required_velocity_trace": "0",
+            "scope": "exact H1 trace incompatibility, not a failure of the compatibility-guarded PDE theorem",
+            "source_comment_line": 255,
+            "velocity_H1_norm_squared": "4/3",
+            "velocity_example": "u0=(1-x)+, v0=theta0=1",
+            "velocity_trace": "1"
+          },
+          "small_beta_exponent_gaps": {
+            "beta": "0..1 step1/100",
+            "cases": 101,
+            "minimum_tested_gaps": [
+              "1",
+              "25781/14100"
+            ],
+            "scope": "exact finite exponent checks; source supplies universal algebraic formulas"
+          },
+          "weighted_thermal_chain": {
+            "cases": 256,
+            "scope": "exact product-rule/integration-by-parts density algebra; spectral and boundary justification remains source argument"
+          }
+        },
+        "source_programs_executed": 0
+      },
+      {
+        "code_sha256": "f99014089f2ac3db6914fe50960a8c48098ec78427d5fa3c4d2090903fb24763",
+        "dynamic_assert_executions": 1,
+        "dynamic_assert_executions_by_original_line": {
+          "6": 1
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -1,200 +1,7 @@\n from fractions import Fraction as F\n-from itertools import product\n-from math import ceil\n-RESULTS={}\n-def put(k,count,details):RESULTS[k]={'cases':count,'passed':True,'details':details,'scope':'independently chosen exact finite control; no continuum/probability theorem certified'}\n-def mm(A,B):return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)] for row in A]\n-def add(A,B):return [[a+b for a,b in zip(x,y)] for x,y in zip(A,B)]\n-def sc(c,A):return [[c*x for x in row] for row in A]\n-def ident(n):return [[F(i==j) for j in range(n)] for i in range(n)]\n-def inv(A):\n- n=len(A);B=[list(A[i])+ident(n)[i] for i in range(n)]\n- for j in range(n):\n-  k=next(i for i in range(j,n) if B[i][j]);B[j],B[k]=B[k],B[j]\n-  q=B[j][j];B[j]=[x/q for x in B[j]]\n-  for i in range(n):\n-   if i!=j:\n-    q=B[i][j];B[i]=[x-q*y for x,y in zip(B[i],B[j])]\n- return [x[n:] for x in B]\n-def mv(A,v):return [sum(a*b for a,b in zip(row,v)) for row in A]\n-def diag(v):return [[v[i] if i==j else F(0) for j in range(len(v))] for i in range(len(v))]\n-def tr(A):return sum(A[i][i] for i in range(len(A)))\n-def cm(a,b):return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])\n-def ca(a,b):return (a[0]+b[0],a[1]+b[1])\n-def cc(a):return (a[0],-a[1])\n-def cscale(c,a):return (c*a[0],c*a[1])\n-def cmm(A,B):return [[sumc([cm(a,b) for a,b in zip(row,col)]) for col in zip(*B)] for row in A]\n-def sumc(xs):\n- out=(F(0),F(0))\n- for x in xs:out=ca(out,x)\n- return out\n-# Exact native block-support diagnostics; L=100 is within the stated model.\n-count=0\n-for W in range(2,8):\n- L=100;side=W*L\n- dist=lambda x,y:sum(min(abs(a-b),side-abs(a-b)) for a,b in zip(x,y))\n- A=list(product(range(1,W+1),repeat=2));B=list(product(range(W+1,2*W+1),range(1,W+1)))\n- maximum=max(dist(x,y) for x in A for y in B);assert maximum==3*W-2 and maximum>W\n- count+=len(A)*len(B)\n-put('native_block_cutoff',count,'Native neighboring blocks reach 3W-2, not literal W; positive variance is 1/(5W^2).')\n-# Mathematical lazy-walk shadow L=3, independent of the asymptotic L>=100 restriction.\n-pts=list(product(range(3),repeat=2));index={x:i for i,x in enumerate(pts)};n=len(pts);I=ident(n)\n-S=[[F(0) for j in pts] for i in pts]\n-for i,(x,y) in enumerate(pts):\n- for dx,dy in [(0,0),(1,0),(-1,0),(0,1),(0,-1)]:S[i][index[((x+dx)%3,(y+dy)%3)]]+=F(1,5)\n-assert S==list(map(list,zip(*S))) and all(sum(row)==1 for row in S)\n-put('lazy_walk_stochasticity',81,'Exact symmetric nine-point torus shadow, not an asymptotic native instance.')\n-cache={}\n-for t in [F(0),F(1,4),F(1,2),F(3,4)]:\n- T=inv(add(I,sc(-t,S)));pi=sc(1-t,mm(S,T));A=inv(add(I,pi));cache[t]=(T,pi,A)\n- assert all(sum(row)==1/(1-t) for row in T) and all(sum(row)==1 for row in pi)\n- assert mm(add(I,sc(-t,S)),T)==I and mm(add(I,pi),A)==I\n- s=2*t-1;pis=sc(1-s,mm(S,inv(add(I,sc(-s,S)))))\n- assert A==add(I,sc(F(-1,2),pis))\n-put('neumann_inverse_and_A_identity',4,'Full rational inverses, stochastic masses and A=I-pi_(2t-1)/2.')\n-cases=0\n-for u,t in product(cache,repeat=2):\n- if u>t:continue\n- Tu=cache[u][0];Tt=cache[t][0];U=mm(add(I,sc(-u,S)),Tt);Xi=sc(t-u,mm(S,Tt))\n- assert U==add(I,Xi) and all(sum(row)==(1-u)/(1-t) for row in U)\n- B=mm(S,Tt);p=cache[t][1];pp=sc(1/(1-t),add(mm(p,p),sc(-1,p)))\n- # derivative pi'= -S*T +(1-t)*S*T*S*T\n- pd=add(sc(-1,mm(S,Tt)),sc(1-t,mm(mm(mm(S,Tt),S),Tt)))\n- assert pp==pd\n- cases+=1\n-put('flow_transport_and_pi_derivative',cases,'U=I+(t-u)STheta_t and (1-t)pi prime=pi^2-pi.')\n-cases=0\n-for t,(T,pi,A) in cache.items():\n- f=[F((j*j)%7-3) for j in range(n)];v=mv(A,f);lift=add(mm(diag(v),pi),mm(pi,diag(v)))\n- assert mv(lift,[F(1)]*n)==f and lift==list(map(list,zip(*lift)))\n- Fm=[[F((i+1)*(j+1)%11-5) for j in range(n)] for i in range(n)]\n- def Q(B):\n-  f0=mv(B,[F(1)]*n);v0=mv(A,f0);return add(B,sc(-1,add(mm(diag(v0),pi),mm(pi,diag(v0)))))\n- q=Q(Fm);assert mv(q,[F(1)]*n)==[0]*n and mv(list(map(list,zip(*q))),[F(1)]*n)==[0]*n and Q(q)==q\n- # Unequal row/column marginals block the automatic two-sided conclusion.\n- hostile=[[F(i==0 and j==1) for j in range(n)] for i in range(n)]\n- assert mv(list(map(list,zip(*Q(hostile)))),[F(1)]*n)!=[0]*n\n- cases+=1\n-put('two_sided_lift_projection_guard',cases,'Equal row/column sums are essential; asymmetric hostile input retains a nonzero column marginal.')\n-cases=0\n-for t,(T,pi,A) in cache.items():\n- f=[F(j-4) for j in range(n)];v=mv(A,f);L=add(mm(diag(v),pi),mm(pi,diag(v)))\n- B=mm(S,T);pd=sc(1/(1-t),add(mm(pi,pi),sc(-1,pi)));Ad=sc(-1,mm(mm(A,pd),A))\n- Ld=add(add(mm(diag(mv(Ad,f)),pi),mm(pi,diag(mv(Ad,f)))),add(mm(diag(v),pd),mm(pd,diag(v))))\n- g=mv(sc(1/(1-t),add(I,pi)),f);vg=mv(A,g);Lg=add(mm(diag(vg),pi),mm(pi,diag(vg)))\n- left=add(add(mm(B,L),mm(L,B)),sc(-1,add(Ld,Lg)))\n- D=sc(2/(1-t),mm(mm(pi,diag(v)),pi));vd=mv(A,mv(D,[F(1)]*n));QD=add(D,sc(-1,add(mm(diag(vd),pi),mm(pi,diag(vd)))))\n- assert left==QD and add(sc(1-t,Ad),mm(pi,A))==sc(2,mm(mm(A,pi),A))\n- cases+=1\n-put('exact_two_loop_lifting_defect',cases,'Full source lift derivative/commutator identity checked for an independently chosen rational density.')\n-# Fixed-anchor double regularizations on a three-point shadow.\n-pi=[[F(1,2),F(1,3),F(1,6)],[F(1,3),F(1,3),F(1,3)],[F(1,6),F(1,3),F(1,2)]]\n-Ften={a:F((3*a[0]+5*a[1]+7*a[2]+a[0]*a[2])%13-6) for a in product(range(3),repeat=3)}\n-def liftj(f,j):\n- out={}\n- for a in f:\n-  b=list(a);s=F(0)\n-  for k in range(3):b[j]=k;s+=f[tuple(b)]\n-  out[a]=pi[0][a[j]]*s\n- return out\n-def qj(f,j):return {a:f[a]-liftj(f,j)[a] for a in f}\n-z=qj(qj(Ften,0),2);zz=qj(qj(Ften,2),0)\n-assert z==zz and qj(z,0)==z and qj(z,2)==z\n-for a in product(range(3),repeat=2):\n- assert sum(z[(k,*a)] for k in range(3))==0 and sum(z[(*a,k)] for k in range(3))==0\n-Y={a:Ften[a]-z[a] for a in z};L2=liftj(Ften,0);Ln=liftj(Ften,2);both=liftj(Ln,0)\n-assert Y=={a:L2[a]+Ln[a]-both[a] for a in z}\n-put('double_local_projection',27,'Non-neighbor coordinates yield commuting projections, both zero marginals, and inclusion-exclusion reconstruction.')\n-# Parity and second differences on finite cyclic groups.\n-cases=0\n-for size in [3,5,7]:\n- f=[F((j*j+2*j)%11) for j in range(size)]\n- odd=[F(j)-F(size-j) if j else F(0) for j in range(size)]\n- even=[F(min(j,size-j)**2) for j in range(size)];even[0]=-sum(even[1:])\n- assert sum(odd)==sum(even)==0\n- for b in range(size):\n-  for A,sgn in [(odd,-1),(even,1)]:\n-   left=sum(f[(b+r)%size]*A[r] for r in range(size))\n-   right=sum(A[r]*(f[(b+r)%size]-f[(b-r)%size] if sgn<0 else f[(b+r)%size]+f[(b-r)%size]-2*f[b])/2 for r in range(size))\n-   assert left==right\n-  for r in range(1,size):\n-   lhs=sum((f[(b+r)%size]-f[b])**2 for b in range(size))\n-   rhs=-sum(f[b]*(f[(b+r)%size]+f[(b-r)%size]-2*f[b]) for b in range(size))\n-   assert lhs==rhs\n-  cases+=1\n-put('parity_and_gradient_energy',cases,'Odd/even centered identities and exact squared-difference integration by parts.')\n-cases=0\n-for k in range(1,7):\n- for sig in product([1,-1],repeat=k):\n-  changes=sum(sig[j]!=sig[(j+1)%k] for j in range(k));assert changes%2==0\n-  assert (changes==k)==(k%2==0 and all(sig[j]!=sig[(j+1)%k] for j in range(k)))\n-  if changes<k:assert changes<=k-(1 if k%2 else 2)\n-  cases+=1\n-put('cyclic_sign_branch',cases,'Fully alternating implies even order; nonalternating transport uses the parity-improved change count.')\n-e=F(1,10**12);d=F(1,2**17);A=(F(143,2)+9*d)/(F(2,3)-2*d)+20*e\n-theta={2:F(23,100),3:F(7,20)}\n-theta[4]=F(1,3)+(51+6*d+6*e)/(2*A)\n-theta[5]=theta[4]+d+(18+2*d+3*e)/A\n-theta[6]=theta[5]+d+(28+4*d+3*e)/A\n-b1=F(9,2)+e;b2=F(49,2)+2*e;bh=e;checks=[]\n-for k in range(2,6):assert 0<theta[k]<theta[k+1]<1\n-for k in range(3,7):\n- T=3*(k-1) if k%2 else 3*k;P=F(0) if k%2 else 4+2*d;g=theta[k]-theta[k-1]-d;gamma=2*theta[k]+F(2-k,3);delta=theta[k] if k<6 else theta[k]-F(1,6)\n- assert g>0 and gamma>0\n- for r in range(2,k+1):checks.append(A*(1+theta[k]-theta[r]-theta[k+2-r]-2*d)-(2*bh+3+2*d+P+T+e))\n- for q in range(3,k+1):checks.append(A*(theta[k]-theta[k-q+2]-d)-(bh+2*q+2*d+P+T+e))\n- checks.append(A*delta-(b1+min(2*k-1,F(3*(k+1),2))+3+d+P+T+e))\n- if k%2==0:checks.append(A*g-(bh+P+T+1+e))\n- checks.append(A*gamma-(3*k+7+2*d+2*P+2*T+4*e))\n-assert all(x>0 for x in checks)\n-assert A*(2*theta[4]-F(2,3))==51+6*d+6*e\n-assert A*(theta[5]-theta[4]-d)==18+2*d+3*e\n-assert A*(theta[6]-theta[5]-d)==28+4*d+3*e\n-assert A*(theta[2]+d)>b2-bh and A>3*b2-9 and A<108 and (A+1)/2<55\n-put('all_printed_closure_budgets',len(checks),'Exact epsilon=10^-12, every order/r/k budget positive; three bottleneck equalities and rounded exponents checked. Minimum margin '+str(min(checks)))\n-cases=0\n-for n0 in range(3,15):\n- for p in range(2,7):\n-  # interpolation exponent sums: (6-p)/(2p)+(3(p-2))/(2p)=1\n-  assert F(6-p,2*p)+F(3*(p-2),2*p)==1\n-  assert F(6-p,2*p)*F(1,2)+F(3*(p-2),2*p)*F(5,6)==1-F(1,p)\n-  cases+=1\n-put('Schatten_interpolation_exponents',cases,'Source S2/S6 interpolation reproduces M^(-1+1/p); n>6 uses Sn<=S6, not an unbounded loop closure.')\n-cases=0\n-for eta in [F(1,4),F(1,2),F(1),F(2)]:\n- den=1+eta*eta;G=[[(0,eta/den),(1/den,0)],[(1/den,0),(0,eta/den)]]\n- Gstar=[[cc(G[j][i]) for j in range(2)] for i in range(2)]\n- GG=cmm(G,Gstar)\n- for i,j in product(range(2),repeat=2):\n-  lhs=ca(G[i][j],cscale(-1,Gstar[i][j]));rhs=cm((0,2*eta),GG[i][j]);assert lhs==rhs\n- assert GG[0][0][0]==G[0][0][1]/eta\n- cases+=1\n-put('Hermitian_Ward_orientation',cases,'Exact two-by-two H with off-diagonal 1: G-G*=2i eta GG*, positive upper-half-plane orientation.')\n-# Selfchosen diagonal spectral eigenvector extraction, repeated eigenvalue included.\n-for eta in [F(1,10),F(1,3),F(1)]:\n- vals=[F(-1),F(0),F(0),F(2)]\n- for j,lam in enumerate(vals):\n-  img=[eta/((x-lam)**2+eta**2) for x in vals]\n-  assert eta*img[j]==1 and all(eta*x>=0 for x in img)\n-put('spectral_vector_extraction',12,'At the chosen eigenvalue eta Im G dominates that eigenvector diagonal weight; repeated eigenvalues cause no sign issue.')\n-for W,L,eta in product([2,3,5],[3,7],[F(1,100),F(1,4),F(1)]):\n- ell2=min(1/eta,F(L*L));M=W*W*ell2*eta;assert M==min(F(W*W),W*W*L*L*eta)\n-put('crossover_conductance',18,'Exact M=min(W^2,N eta); small finite shadows do not satisfy asymptotic bandwidth claims.')\n-for a in range(21):\n- for u,t in [(F(0),F(1,2)),(F(1,4),F(3,4))]:\n-  left=((1-u)/(1-t))**a*(1-u)**-20;right=(1-t)**-20;assert left<=right\n-put('regularizer_transfer',42,'All printed transfer exponents a=0..20; endpoint t=1 excluded.')\n-for D in [1,2,7,10]:\n- Q=ceil(F(D)+86);Dp=514*Q+D+100;assert -Dp+514*Q+32==-D-68\n-put('mesh_probability_budget',4,'Large finite D prime absorbs polynomial mesh cardinality; no Gaussian tail theorem replay.')\n-m=(F(3,5),F(4,5));m3=cm(cm(m,m),m);m6=cm(m3,m3);assert m3!=m6\n-put('appendix_phase_scope',1,{'phase_once':[str(x) for x in m3],'phase_twice':[str(x) for x in m6],'qualification':'Definition1358 includes phase;3750 repeats it, while3757 strips it. Use1378 or explicitly phase-free molecule convention.'})\n-# Formal finite sums with zero row and column marginals, first subtract before absolute values.\n-F0=[[F((i+2)*(j+3)%7) for j in range(3)] for i in range(3)]\n-rows=[sum(row) for row in F0];cols=[sum(F0[i][j] for i in range(3)) for j in range(3)];tot=sum(rows)\n-Z=[[F0[i][j]-rows[i]/3-cols[j]/3+tot/9 for j in range(3)] for i in range(3)]\n-x=[F(1),F(-2),F(3)];y=[F(4),F(0),F(-1)]\n-assert sum(x[i]*Z[i][j]*y[j] for i in range(3) for j in range(3))==sum((x[i]-x[0])*Z[i][j]*(y[j]-y[0]) for i in range(3) for j in range(3))\n-assert sum(abs(Z[i][j]) for i in range(3) for j in range(3))>0\n-put('cancellation_before_absolute_value',1,'A nonzero tensor with both marginals zero cancels constants; absolute values destroy this property.')\n+m=(F(3,5),F(4,5))\n+def mul(a,b):return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])\n+m3=mul(mul(m,m),m);m6=mul(m3,m3)\n+RESULTS={'literal_source_assertions':{'hard_cutoff_at_W':{'W':2,'x':[1,1],'y':[4,2],'distance':4,'variance':'1/20','asserted_zero':False},'appendix_phase_factor':{'n':3,'t':0,'phase_once':[str(x) for x in m3],'phase_twice':[str(x) for x in m6],'equality':m3==m6},'bound':'Two exact printed-formula diagnostics; neither is a random-matrix theorem counterexample.'}}\n+assert 4<=2 and m3==m6,'Literal abstract cutoff and appendix double phase conflict with the native model / prior graph definition.'\n \n",
+        "failure": "AssertionError: Literal abstract cutoff and appendix double phase conflict with the native model / prior graph definition.",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nm=(F(3,5),F(4,5))\ndef mul(a,b):return (a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0])\nm3=mul(mul(m,m),m);m6=mul(m3,m3)\nRESULTS={'literal_source_assertions':{'hard_cutoff_at_W':{'W':2,'x':[1,1],'y':[4,2],'distance':4,'variance':'1/20','asserted_zero':False},'appendix_phase_factor':{'n':3,'t':0,'phase_once':[str(x) for x in m3],'phase_twice':[str(x) for x in m6],'equality':m3==m6},'bound':'Two exact printed-formula diagnostics; neither is a random-matrix theorem counterexample.'}}\nassert 4<=2 and m3==m6,'Literal abstract cutoff and appendix double phase conflict with the native model / prior graph definition.'\n\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24426.py\", line 6, in <module>\n    assert 4<=2 and m3==m6,'Literal abstract cutoff and appendix double phase conflict with the native model / prior graph definition.'\n           ^^^^^^^^^^^^^^^\nAssertionError: Literal abstract cutoff and appendix double phase conflict with the native model / prior graph definition.\n",
+        "paper_id": "2609.24426v1",
+        "partial_or_complete_results": {
+          "literal_source_assertions": {
+            "appendix_phase_factor": {
+              "equality": false,
+              "n": 3,
+              "phase_once": [
+                "-117/125",
+                "44/125"
+              ],
+              "phase_twice": [
+                "11753/15625",
+                "-10296/15625"
+              ],
+              "t": 0
+            },
+            "bound": "Two exact printed-formula diagnostics; neither is a random-matrix theorem counterexample.",
+            "hard_cutoff_at_W": {
+              "W": 2,
+              "asserted_zero": false,
+              "distance": 4,
+              "variance": "1/20",
+              "x": [
+                1,
+                1
+              ],
+              "y": [
+                4,
+                2
+              ]
+            }
+          }
+        },
+        "source_programs_executed": 0
+      },
+      {
+        "code_sha256": "823af797374c776d154e5a0e2d3c936104ed880dee7d4cdc3ec15c9c28764a2c",
+        "dynamic_assert_executions": 32475,
+        "dynamic_assert_executions_by_original_line": {
+          "40": 9999,
+          "41": 9999,
+          "44": 9999,
+          "53": 196,
+          "55": 826,
+          "56": 1054,
+          "58": 1,
+          "65": 400,
+          "74": 1
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -69,7 +69,7 @@\n  sig='P' if eps==1 else 'E'\n  for size in range(4):\n   for qs in product(range(2,6),repeat=size):\n-   direct=-sum((1 if (len(qs)-i)%2==0 else -eps)*prod(qs[i-1:]) for i in range(1,len(qs)+2))\n+   direct=-sum(((-eps)**(len(qs)+1-i))*prod(qs[i-1:]) for i in range(1,len(qs)+2))\n    # i=1 corresponds to source i=2; final negative exponent is a unit inverse.\n    assert direct==coeff(sig,(2,)+qs)\n    for p in [2,3]:\n",
+        "failure": "AssertionError",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nfrom itertools import combinations, combinations_with_replacement, product\nfrom math import gcd,lcm,prod,factorial,isqrt\nRESULTS={}\ndef primes(t):return [p for p in range(2,t+1) if all(p%d for d in range(2,isqrt(p)+1))]\ndef data(sig,j,t):\n out=[]\n for p in primes(t):\n  tails=combinations(range(p+1,t+1),j-1) if sig=='P' else combinations_with_replacement(range(p,t+1),j-1)\n  out += [(p,)+qs for qs in tails]\n return out\ndef coeff(sig,d):\n a=1 if sig=='P' else -1\n for q in d[1:]:a=1-q*a if sig=='P' else q*a-1\n return a\ndef mod(d):return prod(d)\ndef modulus(ds):return lcm(*(mod(d) for d in ds)) if ds else 1\ndef union(sig,ds,a,M=None):\n M=modulus(ds) if M is None else M\n return {x for x in range(M) if any((x-a*coeff(sig,d))%mod(d)==0 for d in ds)}\ndef density(sig,ds,a=0):return F(len(union(sig,ds,a)),modulus(ds))\ndef sets(n,sig,depth):\n s=set(range(1,n//2+1 if sig=='P' else n))\n out=[s]\n for _ in range(depth):\n  s={(n if sig=='P' else -n)%k for k in s if k};out.append(s)\n return out\ndef trajectory(n,a,sig):\n rem=a;qs=[];rs=[a]\n while rem:\n  q=n//rem if sig=='P' else (n+rem-1)//rem\n  rem=(n if sig=='P' else -n)%rem;qs.append(q);rs.append(rem)\n return qs,rs\ndef phi(n):return sum(gcd(n,r)==1 for r in range(1,n+1))\n# Independently chosen finite instances, not a claim that the source printed their numerals.\ncases=0;example={}\nfor sig in ['P','E']:\n for n in range(2,101):\n  for a in range(1,n+1 if sig=='P' else n):\n   qs,rs=trajectory(n,a,sig);assert all(x>y for x,y in zip(rs,rs[1:]))\n   assert all((x<y if sig=='P' else x<=y) for x,y in zip(qs,qs[1:]))\n   terms=[F(1,prod(qs[:i])) for i in range(1,len(qs)+1)]\n   value=sum(((-1)**(i+1)*z if sig=='P' else z) for i,z in enumerate(terms,1))\n   assert value==F(a,n);cases+=1\n  if n==24:example[sig]={'a':13,'quotients':trajectory(n,13,sig)[0],'remainders':trajectory(n,13,sig)[1]}\nRESULTS['finite_rational_expansion_and_quotient_order']={'n':[2,100],'all_starts':True,'cases':cases,'chosen_example_n24':example}\ncases=0\nfor n in range(3,101):\n for sig in ['P','E']:\n  length=max(len(trajectory(n,a,sig)[0]) for a in range(1,n+1 if sig=='P' else n))\n  ss=sets(n,sig,length+3)\n  index=length-1 if sig=='P' else length\n  assert ss[index]=={0} and all(not x for x in ss[index+1:])\n  for k in range(1,len(ss)):\n   if sig=='P' and k+1>=2:assert (length==k+1)==(ss[k]=={0})\n   if sig=='E':assert (length==k)==(ss[k]=={0})\n   cases+=1\nassert sets(4,'P',3)[1]=={0} and sets(4,'P',3)[2]==set()\nRESULTS['zero_terminal_length_criteria']={'n':[3,100],'cases':cases,'zero_removed_next_step':True,'P_t_at_least_2_E_t_at_least_1':True}\ncases=0\nfor n in range(1,201):\n for sig in ['P','E']:\n  actual=sets(n,sig,1)[1]\n  predicted={u for u in range(n+1) if any(((n-u)%p==0 and p*(u+1)<=n-u) if sig=='P' else ((n+u)%p==0 and p*(u+1)<=n+u) for p in primes(2*n+1))}\n  assert actual==predicted;cases+=1\nRESULTS['first_step_prime_divisor_criteria']={'n':[1,200],'cases':cases}\ncases=0\nfor eps in [1,-1]:\n sig='P' if eps==1 else 'E'\n for size in range(4):\n  for qs in product(range(2,6),repeat=size):\n   direct=-sum(((-eps)**(len(qs)+1-i))*prod(qs[i-1:]) for i in range(1,len(qs)+2))\n   # i=1 corresponds to source i=2; final negative exponent is a unit inverse.\n   assert direct==coeff(sig,(2,)+qs)\n   for p in [2,3]:\n    d=(p,)+qs;a=coeff(sig,d);m=mod(d)\n    for n in range(16):\n     r=a*n+2*m\n     for q in reversed(qs):\n      assert (n-eps*r)%q==0;r=(n-eps*r)//q\n     assert (r-eps*n)%p==0;cases+=1\nRESULTS['affine_shift_recurrence_and_backward_integrality']={'eps':[1,-1],'tail_length':[0,3],'q':[2,5],'n':[0,15],'cases':cases}\ncases=0;endpoint=[]\nfor sig in ['P','E']:\n for j in range(1,5):\n  for t in range(j+1 if sig=='P' else 2,8):\n   ds=data(sig,j,t)\n   ns=range(t*(t+2),t*(t+2)+51) if sig=='P' else range(1,121)\n   for n in ns:\n    s=sets(n,sig,j)[j]\n    for r in range(1,n+1):\n     interior=(r*(t+2)>n and r*(t+1)<n) if sig=='P' else (r*t>n and r*(t-1)<n)\n     if interior:\n      assert (r in s)==any((r-coeff(sig,d)*n)%mod(d)==0 for d in ds);cases+=1\n    den=t+1 if sig=='P' else t-1\n    if n%den==0:\n     r=n//den;pred=any((r-coeff(sig,d)*n)%mod(d)==0 for d in ds)\n     if pred!=(r in s) and len([x for x in endpoint if x['sig']==sig])<3:endpoint.append({'sig':sig,'j':j,'t':t,'n':n,'r':r,'congruence_predicts':pred,'actual':r in s})\nassert {x['sig'] for x in endpoint}=={'P','E'}\nRESULTS['strict_band_congruence_and_endpoint_hostiles']={'P_n_at_least':'t(t+2), plus next50','E_n':[1,120],'j':[1,4],'t_at_most':7,'interior_cases':cases,'endpoint_witnesses':endpoint}\ndef ie(sig,ds,a):\n out=F(0)\n for k in range(1,len(ds)+1):\n  for B in combinations(ds,k):\n   compatible=all((a*(coeff(sig,d)-coeff(sig,e)))%gcd(mod(d),mod(e))==0 for d,e in combinations(B,2))\n   if compatible:out+=F((-1)**(k+1),lcm(*(mod(d) for d in B)))\n return out\ncases=0;scope=[]\nfor sig in ['P','E']:\n for j in range(1,4):\n  for t in range(2,6):\n   ds=data(sig,j,t);M=modulus(ds)\n   if len(ds)>12 or M>5040:continue\n   aa=range(M) if M<=120 else sorted({0,1,M//2,*primes(min(M,7))})\n   for a in aa:\n    val=density(sig,ds,a);assert val==ie(sig,ds,a)\n    assert density(sig,ds,0)<=val<=density(sig,ds,1)\n    if gcd(a,M)==1:assert val==density(sig,ds,1)\n    cases+=1\n   scope.append([sig,j,t,M,len(ds)])\nRESULTS['CRT_inclusion_exclusion_and_native_shift_extrema']={'max_data':12,'max_modulus':5040,'parameter_scope':'all residues if M<=120; explicit finite sample otherwise','cases':cases,'scopes':scope}\ncases=0\nfor M in range(2,13):\n classes=[(m,b) for m in range(1,M+1) if M%m==0 for b in range(m)]\n for family in combinations_with_replacement(classes,2):\n  uu=[{x for x in range(M) if any((x-a*b)%m==0 for m,b in family)} for a in range(M)]\n  for a in range(M):\n   assert len(uu[0])<=len(uu[a])<=len(uu[1])\n   for p in primes(M):\n    if M%p==0:assert len(uu[(p*a)%M])<=len(uu[a])\n   if gcd(a,M)==1:assert len(uu[a])==len(uu[1])\n   cases+=1\nRESULTS['general_cyclic_dilation_two_class_exhaustion']={'M':[2,12],'all_divisor_moduli_shifts':True,'all_two_class_multisets_and_parameters':True,'cases':cases}\ncases=0\nfor M in range(2,9):\n classes=[(m,b) for m in range(1,M+1) if M%m==0 for b in range(m)]\n for family in combinations_with_replacement(classes,3):\n  counts=[sum(any((x-a*b)%m==0 for m,b in family) for x in range(M)) for a in range(M)]\n  assert all(counts[0]<=v<=counts[1] for v in counts)\n  cases+=1\nRESULTS['general_cyclic_dilation_three_class_exhaustion']={'M':[2,8],'all_divisor_moduli_shifts':True,'all_three_class_multisets':True,'cases':cases}\nweighted=[]\nfor sig,j,T in [('P',1,5),('P',2,4),('P',3,4),('E',1,5),('E',2,3),('E',3,3)]:\n bands=range(j+1 if sig=='P' else 2,T+1);dslist=[data(sig,j,t) for t in bands]\n L=lcm(*(modulus(ds) for ds in dslist))\n values=[sum(density(sig,ds,a)*F(1,(t+1)*(t+2) if sig=='P' else t*(t-1)) for t,ds in zip(bands,dslist)) for a in range(L)]\n assert min(values)==values[0] and max(values)==values[1]\n m=max(L,T);assert factorial(m)%L==0 and (factorial(m)+1)%L==1%L\n weighted.append({'sig':sig,'j':j,'T':T,'L':L,'min':str(min(values)),'max':str(max(values)),'factorial_index_checked':m})\nRESULTS['finite_weighted_extrema_and_factorial_residue_witnesses']={'cases':weighted,'fixed_depth_and_finite_truncation_only':True}\ncases=0\nfor n in range(1,301):\n for j in range(1,6):\n  sp=sets(n,'P',j)[j];se=sets(n,'E',j)[j]\n  assert all(r*(j+2)<n for r in sp if r)\n  for T in range(j+1,9):\n   assert sum(r>0 and r*(T+2)<=n for r in sp)<=F(n,T+2)+1\n  for T in range(2,9):\n   assert sum(r>0 and r*T<=n for r in se)<=F(n,T)+1\n  cases+=1\nassert F(20,4)<6<=F(20,3) and not (F(20,3)<=6<=20)\nassert 6 not in sets(20,'P',2)[2]\nassert (20//2) in sets(20,'P',0)[0]\nfirst={20%a for a in range(1,21)}\nassert 10 not in first and 10 in sets(20,'P',0)[0]\nassert modulus(data('E',3,2))==8 and factorial(2)%8!=0\nRESULTS['tail_bounds_and_literal_interval_comment_qualifications']={'n':[1,300],'j':[1,5],'cases':cases,'active2755_witness':{'n':20,'j':2,'t':2,'r':6,'in_I2':True,'in_printed_interval':False,'in_S2':False},'commented_even_first_image_witness':{'n':20,'S0_contains10':True,'first_image_contains10':False},'commented_distinct_factorial_witness':{'j':3,'t':2,'M_E':8,'T_factorial':2}}\nrows=[]\nfor J in range(4,9):\n j=J-2;ds=data('P',j,J);assert len(ds)==J-1\n M=factorial(J);assert modulus(ds)==M\n U0=union('P',ds,0);U1=union('P',ds,1)\n a=F(sum(phi(r) for r in range(1,J+1)),M);b=F(J*(J+1)//2-2,M)\n assert F(len(U0),M)==a and F(len(U1),M)==b\n assert b-a>=F(j-1,M)\n for d,e in combinations(ds,2):\n  omitted_d=next(a for a in range(2,J+1) if a not in d)\n  omitted_e=next(a for a in range(2,J+1) if a not in e)\n  crt=(coeff('P',d)-coeff('P',e))%gcd(mod(d),mod(e))==0\n  assert crt==({omitted_d,omitted_e}=={2,3})\n rows.append({'j':j,'modulus':M,'alpha':str(a),'beta':str(b),'gap':str(b-a),'global_gap_bound':str(F(j-1,factorial(j+4)))})\nRESULTS['Pierce_one_band_full_union_and_pairwise_CRT']={'j':[2,6],'all_residues_up_to_40320':True,'cases':rows}\nrows=[]\nfor j in range(2,7):\n ds=data('E',j,3);M=6**j\n assert len(ds)==j+1 and modulus(ds)==M\n for d in ds:\n  r=sum(q==3 for q in d[1:])\n  if d[0]==2:assert coeff('E',d)==(3**r+1)//2-mod(d)\n  else:assert coeff('E',d)==-(3**j-1)//2\n a=density('E',ds,0);b=density('E',ds,1)\n assert a==F(1,2**(j-1))-F(1,3**j)\n assert b-a>=F(1,4*3**j)\n selected=ds[:min(3,j)]\n # Exact order is lexicographic, hence d_0,d_1,d_2 before d_*.\n c0=union('E',[ds[0]],1,M);c1=union('E',[ds[1]],1,M)\n assert not c0&c1\n if j>=3:\n  c2=union('E',[ds[2]],1,M);assert not c1&c2\n  assert F(len(c0&c2),M)==(F(1,9*2**j) if j in [3,4] else 0)\n rows.append({'j':j,'M':M,'alpha':str(a),'beta':str(b),'gap':str(b-a),'global_gap_bound':str(F(1,24*3**j))})\nRESULTS['Engel_three_band_valuation_shift_and_gap']={'j':[2,6],'full_moduli_up_to_46656':True,'cases':rows}\ncases=0;records=[]\nfor sig in ['P','E']:\n for j in range(1,4):\n  for t in range(j+1 if sig=='P' else 2,5):\n   ds=data(sig,j,t);dn=data(sig,j,t+1);M=modulus(ds);N=modulus(dn)\n   if N>10080:continue\n   lifted=union(sig,ds,0,N);old=union(sig,ds,0,M);new=union(sig,dn,0,N)\n   assert N%M==0 and len(lifted)*M==len(old)*N and lifted<=new\n   records.append([sig,j,t,M,N]);cases+=1\nRESULTS['aligned_density_monotonicity_via_common_modulus_lift']={'cases':cases,'scopes':records}\ncases=0;values=[]\nfor T in range(2,21):\n pp=primes(T);total=prod(pp)\n if T<=7:\n  for a in range(total):\n   assert density('E',data('E',1,T),a)==1-prod((F(p-1,p) for p in pp))\n A={t:1-prod((F(p-1,p) for p in primes(t))) for t in range(2,T+1)}\n lhs=sum(A[t]*F(1,t*(t-1)) for t in range(2,T+1))\n rhs=sum(F(1,p*(p-1))*prod(F(q-1,q) for q in pp if q<p) for p in pp)-A[T]/T\n assert lhs==rhs;cases+=1;values.append([T,str(lhs),str(A[T]/T)])\nRESULTS['Engel_j1_translation_prime_jump_and_finite_boundary_term']={'T':[2,20],'translation_all_residues_T_at_most7':True,'summation_by_parts_cases':cases,'finite_boundary_not_discarded':values}\nrows=[]\nfor j in range(2,16):\n sp=sum(phi(r) for r in range(1,j+3))\n first=F(1,factorial(j+1));second=F(sp,factorial(j+2))\n improve=first/F(j+2)+(second-first)/F(j+3)\n assert improve==F(1+sp,factorial(j+3)) and improve>F(1,factorial(j+2))\n ae2=F(1,2**j);ae3=F(1,2**(j-1))-F(1,3**j)\n assert (ae2+ae3)/2==F(3,2**(j+1))-F(1,2*3**j)\n rows.append([j,str(improve),str((ae2+ae3)/2)])\nRESULTS['improved_lower_bound_two_band_algebra']={'j':[2,15],'cases':rows}\ncases=0\nfor t in range(2,11):\n geometric=prod(F(r,r-2) for r in range(3,t+1))\n assert geometric==F(t*(t-1),2)\n for j in range(2,9):\n  h=sum(F(1,prod(qs)) for qs in combinations_with_replacement(range(2,t+1),j))\n  scaled=h*2**j\n  partial=sum(prod(F(2,r)**a for r,a in zip(range(3,t+1),aa)) for aa in product(range(j+1),repeat=max(0,t-2)) if sum(aa)<=j) if t<=5 else scaled\n  assert scaled==partial and scaled<=geometric;cases+=1\nupper=[]\nfor j in range(2,41):\n B=2**(j+1);T=isqrt(B)\n if T*T<B:T+=1\n bound=F(T-1,B)+F(1,T)\n assert bound*bound<F(1,2**(j-1))\n upper.append([j,T,str(bound)])\nRESULTS['Engel_complete_homogeneous_geometric_and_strict_cutoff_bound']={'j_h':[2,8],'t':[2,10],'geometric_cases':cases,'cutoff_j':[2,40],'strict_squared_bounds':upper}\ncases=0\nfor t in range(2,10):\n for j in range(1,6):\n  ds=data('P',j,t)\n  ub=sum(F(1,mod(d)) for d in ds)\n  majorant=sum(F(1,p) for p in primes(t))*sum(F(1,r) for r in range(2,t+1))**(j-1)/factorial(j-1)\n  assert ub<=majorant;cases+=1\nRESULTS['Pierce_distinct_tuple_union_bound_majorant']={'t':[2,9],'j':[1,5],'cases':cases,'no_Mertens_Stirling_asymptotic_certification':True}\nbounds=[];cases=0\nfor n in range(9,401):\n e=max(len(trajectory(n,a,'E')[0]) for a in range(1,n))\n m=(n-1).bit_length()-1\n assert e>=m;cases+=1\nfor j in range(2,5):\n for n in range(factorial(j+3)+1,factorial(j+3)+21):\n  d=data('P',j,j+1)[0];M=mod(d)\n  candidates=[r for r in range(n//(j+3)+1,(n-1)//(j+2)+1) if (r-coeff('P',d)*n)%M==0]\n  assert candidates and any(r in sets(n,'P',j)[j] for r in candidates)\n  for r in candidates:\n   qs,rs=trajectory(n,r,'P')\n   assert len(qs)>=1\n  bounds.append({'j':j,'n':n,'witness':candidates[0],'M':M})\nfor j in range(2,8):\n for n in range(2**(j+1)+1,2**(j+1)+21):\n  d=data('E',j,2)[0]\n  candidates=[r for r in range(n//2+1,n) if (r-coeff('E',d)*n)%mod(d)==0]\n  assert candidates and any(r in sets(n,'E',j)[j] for r in candidates)\n  cases+=1\nRESULTS['finite_residue_survival_and_length_lower_bounds']={'E_n':[9,400],'P_j':[2,4],'P_n':'(j+3)!+1 through +20','E_j':[2,7],'E_n_witness':'2^(j+1)+1 through +20','cases':cases,'P_chosen_witnesses':bounds,'no_large_n_asymptotic_certification':True}\n\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24412.py\", line 74, in <module>\n    assert direct==coeff(sig,(2,)+qs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+        "paper_id": "2609.24412v1",
+        "partial_or_complete_results": {
+          "finite_rational_expansion_and_quotient_order": {
+            "all_starts": true,
+            "cases": 9999,
+            "chosen_example_n24": {
+              "E": {
+                "a": 13,
+                "quotients": [
+                  2,
+                  12
+                ],
+                "remainders": [
+                  13,
+                  2,
+                  0
+                ]
+              },
+              "P": {
+                "a": 13,
+                "quotients": [
+                  1,
+                  2,
+                  12
+                ],
+                "remainders": [
+                  13,
+                  11,
+                  2,
+                  0
+                ]
+              }
+            },
+            "n": [
+              2,
+              100
+            ]
+          },
+          "first_step_prime_divisor_criteria": {
+            "cases": 400,
+            "n": [
+              1,
+              200
+            ]
+          },
+          "zero_terminal_length_criteria": {
+            "P_t_at_least_2_E_t_at_least_1": true,
+            "cases": 1880,
+            "n": [
+              3,
+              100
+            ],
+            "zero_removed_next_step": true
+          }
+        },
+        "source_programs_executed": 0
+      },
+      {
+        "code_sha256": "41ffabdd606c0273a5a5a1bd1a36253016662790674fc1c64a71ba2fcb3383d6",
+        "dynamic_assert_executions": 1,
+        "dynamic_assert_executions_by_original_line": {
+          "7": 1
+        },
+        "exhaustive_delta": "--- fully-reviewed-final\n+++ original-variant\n@@ -1,280 +1,8 @@\n from fractions import Fraction as F\n-from itertools import combinations, combinations_with_replacement, product\n-from math import gcd,lcm,prod,factorial,isqrt\n-RESULTS={}\n-def primes(t):return [p for p in range(2,t+1) if all(p%d for d in range(2,isqrt(p)+1))]\n-def data(sig,j,t):\n- out=[]\n- for p in primes(t):\n-  tails=combinations(range(p+1,t+1),j-1) if sig=='P' else combinations_with_replacement(range(p,t+1),j-1)\n-  out += [(p,)+qs for qs in tails]\n- return out\n-def coeff(sig,d):\n- a=1 if sig=='P' else -1\n- for q in d[1:]:a=1-q*a if sig=='P' else q*a-1\n- return a\n-def mod(d):return prod(d)\n-def modulus(ds):return lcm(*(mod(d) for d in ds)) if ds else 1\n-def union(sig,ds,a,M=None):\n- M=modulus(ds) if M is None else M\n- return {x for x in range(M) if any((x-a*coeff(sig,d))%mod(d)==0 for d in ds)}\n-def density(sig,ds,a=0):return F(len(union(sig,ds,a)),modulus(ds))\n-def sets(n,sig,depth):\n- s=set(range(1,n//2+1 if sig=='P' else n))\n- out=[s]\n- for _ in range(depth):\n-  s={(n if sig=='P' else -n)%k for k in s if k};out.append(s)\n- return out\n-def trajectory(n,a,sig):\n- rem=a;qs=[];rs=[a]\n- while rem:\n-  q=n//rem if sig=='P' else (n+rem-1)//rem\n-  rem=(n if sig=='P' else -n)%rem;qs.append(q);rs.append(rem)\n- return qs,rs\n-def phi(n):return sum(gcd(n,r)==1 for r in range(1,n+1))\n-# Independently chosen finite instances, not a claim that the source printed their numerals.\n-cases=0;example={}\n-for sig in ['P','E']:\n- for n in range(2,101):\n-  for a in range(1,n+1 if sig=='P' else n):\n-   qs,rs=trajectory(n,a,sig);assert all(x>y for x,y in zip(rs,rs[1:]))\n-   assert all((x<y if sig=='P' else x<=y) for x,y in zip(qs,qs[1:]))\n-   terms=[F(1,prod(qs[:i])) for i in range(1,len(qs)+1)]\n-   value=sum(((-1)**(i+1)*z if sig=='P' else z) for i,z in enumerate(terms,1))\n-   assert value==F(a,n);cases+=1\n-  if n==24:example[sig]={'a':13,'quotients':trajectory(n,13,sig)[0],'remainders':trajectory(n,13,sig)[1]}\n-RESULTS['finite_rational_expansion_and_quotient_order']={'n':[2,100],'all_starts':True,'cases':cases,'chosen_example_n24':example}\n-cases=0\n-for n in range(3,101):\n- for sig in ['P','E']:\n-  length=max(len(trajectory(n,a,sig)[0]) for a in range(1,n+1 if sig=='P' else n))\n-  ss=sets(n,sig,length+3)\n-  index=length-1 if sig=='P' else length\n-  assert ss[index]=={0} and all(not x for x in ss[index+1:])\n-  for k in range(1,len(ss)):\n-   if sig=='P' and k+1>=2:assert (length==k+1)==(ss[k]=={0})\n-   if sig=='E':assert (length==k)==(ss[k]=={0})\n-   cases+=1\n-assert sets(4,'P',3)[1]=={0} and sets(4,'P',3)[2]==set()\n-RESULTS['zero_terminal_length_criteria']={'n':[3,100],'cases':cases,'zero_removed_next_step':True,'P_t_at_least_2_E_t_at_least_1':True}\n-cases=0\n-for n in range(1,201):\n- for sig in ['P','E']:\n-  actual=sets(n,sig,1)[1]\n-  predicted={u for u in range(n+1) if any(((n-u)%p==0 and p*(u+1)<=n-u) if sig=='P' else ((n+u)%p==0 and p*(u+1)<=n+u) for p in primes(2*n+1))}\n-  assert actual==predicted;cases+=1\n-RESULTS['first_step_prime_divisor_criteria']={'n':[1,200],'cases':cases}\n-cases=0\n-for eps in [1,-1]:\n- sig='P' if eps==1 else 'E'\n- for size in range(4):\n-  for qs in product(range(2,6),repeat=size):\n-   direct=-sum((1 if (len(qs)-i)%2==0 else -eps)*prod(qs[i-1:]) for i in range(1,len(qs)+2))\n-   # i=1 corresponds to source i=2; final negative exponent is a unit inverse.\n-   assert direct==coeff(sig,(2,)+qs)\n-   for p in [2,3]:\n-    d=(p,)+qs;a=coeff(sig,d);m=mod(d)\n-    for n in range(16):\n-     r=a*n+2*m\n-     for q in reversed(qs):\n-      assert (n-eps*r)%q==0;r=(n-eps*r)//q\n-     assert (r-eps*n)%p==0;cases+=1\n-RESULTS['affine_shift_recurrence_and_backward_integrality']={'eps':[1,-1],'tail_length':[0,3],'q':[2,5],'n':[0,15],'cases':cases}\n-cases=0;endpoint=[]\n-for sig in ['P','E']:\n- for j in range(1,5):\n-  for t in range(j+1 if sig=='P' else 2,8):\n-   ds=data(sig,j,t)\n-   ns=range(t*(t+2),t*(t+2)+51) if sig=='P' else range(1,121)\n-   for n in ns:\n-    s=sets(n,sig,j)[j]\n-    for r in range(1,n+1):\n-     interior=(r*(t+2)>n and r*(t+1)<n) if sig=='P' else (r*t>n and r*(t-1)<n)\n-     if interior:\n-      assert (r in s)==any((r-coeff(sig,d)*n)%mod(d)==0 for d in ds);cases+=1\n-    den=t+1 if sig=='P' else t-1\n-    if n%den==0:\n-     r=n//den;pred=any((r-coeff(sig,d)*n)%mod(d)==0 for d in ds)\n-     if pred!=(r in s) and len([x for x in endpoint if x['sig']==sig])<3:endpoint.append({'sig':sig,'j':j,'t':t,'n':n,'r':r,'congruence_predicts':pred,'actual':r in s})\n-assert {x['sig'] for x in endpoint}=={'P','E'}\n-RESULTS['strict_band_congruence_and_endpoint_hostiles']={'P_n_at_least':'t(t+2), plus next50','E_n':[1,120],'j':[1,4],'t_at_most':7,'interior_cases':cases,'endpoint_witnesses':endpoint}\n-def ie(sig,ds,a):\n- out=F(0)\n- for k in range(1,len(ds)+1):\n-  for B in combinations(ds,k):\n-   compatible=all((a*(coeff(sig,d)-coeff(sig,e)))%gcd(mod(d),mod(e))==0 for d,e in combinations(B,2))\n-   if compatible:out+=F((-1)**(k+1),lcm(*(mod(d) for d in B)))\n- return out\n-cases=0;scope=[]\n-for sig in ['P','E']:\n- for j in range(1,4):\n-  for t in range(2,6):\n-   ds=data(sig,j,t);M=modulus(ds)\n-   if len(ds)>12 or M>5040:continue\n-   aa=range(M) if M<=120 else sorted({0,1,M//2,*primes(min(M,7))})\n-   for a in aa:\n-    val=density(sig,ds,a);assert val==ie(sig,ds,a)\n-    assert density(sig,ds,0)<=val<=density(sig,ds,1)\n-    if gcd(a,M)==1:assert val==density(sig,ds,1)\n-    cases+=1\n-   scope.append([sig,j,t,M,len(ds)])\n-RESULTS['CRT_inclusion_exclusion_and_native_shift_extrema']={'max_data':12,'max_modulus':5040,'parameter_scope':'all residues if M<=120; explicit finite sample otherwise','cases':cases,'scopes':scope}\n-cases=0\n-for M in range(2,13):\n- classes=[(m,b) for m in range(1,M+1) if M%m==0 for b in range(m)]\n- for family in combinations_with_replacement(classes,2):\n-  uu=[{x for x in range(M) if any((x-a*b)%m==0 for m,b in family)} for a in range(M)]\n-  for a in range(M):\n-   assert len(uu[0])<=len(uu[a])<=len(uu[1])\n-   for p in primes(M):\n-    if M%p==0:assert len(uu[(p*a)%M])<=len(uu[a])\n-   if gcd(a,M)==1:assert len(uu[a])==len(uu[1])\n-   cases+=1\n-RESULTS['general_cyclic_dilation_two_class_exhaustion']={'M':[2,12],'all_divisor_moduli_shifts':True,'all_two_class_multisets_and_parameters':True,'cases':cases}\n-cases=0\n-for M in range(2,9):\n- classes=[(m,b) for m in range(1,M+1) if M%m==0 for b in range(m)]\n- for family in combinations_with_replacement(classes,3):\n-  counts=[sum(any((x-a*b)%m==0 for m,b in family) for x in range(M)) for a in range(M)]\n-  assert all(counts[0]<=v<=counts[1] for v in counts)\n-  cases+=1\n-RESULTS['general_cyclic_dilation_three_class_exhaustion']={'M':[2,8],'all_divisor_moduli_shifts':True,'all_three_class_multisets':True,'cases':cases}\n-weighted=[]\n-for sig,j,T in [('P',1,5),('P',2,4),('P',3,4),('E',1,5),('E',2,3),('E',3,3)]:\n- bands=range(j+1 if sig=='P' else 2,T+1);dslist=[data(sig,j,t) for t in bands]\n- L=lcm(*(modulus(ds) for ds in dslist))\n- values=[sum(density(sig,ds,a)*F(1,(t+1)*(t+2) if sig=='P' else t*(t-1)) for t,ds in zip(bands,dslist)) for a in range(L)]\n- assert min(values)==values[0] and max(values)==values[1]\n- m=max(L,T);assert factorial(m)%L==0 and (factorial(m)+1)%L==1%L\n- weighted.append({'sig':sig,'j':j,'T':T,'L':L,'min':str(min(values)),'max':str(max(values)),'factorial_index_checked':m})\n-RESULTS['finite_weighted_extrema_and_factorial_residue_witnesses']={'cases':weighted,'fixed_depth_and_finite_truncation_only':True}\n-cases=0\n-for n in range(1,301):\n- for j in range(1,6):\n-  sp=sets(n,'P',j)[j];se=sets(n,'E',j)[j]\n-  assert all(r*(j+2)<n for r in sp if r)\n-  for T in range(j+1,9):\n-   assert sum(r>0 and r*(T+2)<=n for r in sp)<=F(n,T+2)+1\n-  for T in range(2,9):\n-   assert sum(r>0 and r*T<=n for r in se)<=F(n,T)+1\n-  cases+=1\n-assert F(20,4)<6<=F(20,3) and not (F(20,3)<=6<=20)\n-assert 6 not in sets(20,'P',2)[2]\n-assert (20//2) in sets(20,'P',0)[0]\n-first={20%a for a in range(1,21)}\n-assert 10 not in first and 10 in sets(20,'P',0)[0]\n-assert modulus(data('E',3,2))==8 and factorial(2)%8!=0\n-RESULTS['tail_bounds_and_literal_interval_comment_qualifications']={'n':[1,300],'j':[1,5],'cases':cases,'active2755_witness':{'n':20,'j':2,'t':2,'r':6,'in_I2':True,'in_printed_interval':False,'in_S2':False},'commented_even_first_image_witness':{'n':20,'S0_contains10':True,'first_image_contains10':False},'commented_distinct_factorial_witness':{'j':3,'t':2,'M_E':8,'T_factorial':2}}\n-rows=[]\n-for J in range(4,9):\n- j=J-2;ds=data('P',j,J);assert len(ds)==J-1\n- M=factorial(J);assert modulus(ds)==M\n- U0=union('P',ds,0);U1=union('P',ds,1)\n- a=F(sum(phi(r) for r in range(1,J+1)),M);b=F(J*(J+1)//2-2,M)\n- assert F(len(U0),M)==a and F(len(U1),M)==b\n- assert b-a>=F(j-1,M)\n- for d,e in combinations(ds,2):\n-  omitted_d=next(a for a in range(2,J+1) if a not in d)\n-  omitted_e=next(a for a in range(2,J+1) if a not in e)\n-  crt=(coeff('P',d)-coeff('P',e))%gcd(mod(d),mod(e))==0\n-  assert crt==({omitted_d,omitted_e}=={2,3})\n- rows.append({'j':j,'modulus':M,'alpha':str(a),'beta':str(b),'gap':str(b-a),'global_gap_bound':str(F(j-1,factorial(j+4)))})\n-RESULTS['Pierce_one_band_full_union_and_pairwise_CRT']={'j':[2,6],'all_residues_up_to_40320':True,'cases':rows}\n-rows=[]\n-for j in range(2,7):\n- ds=data('E',j,3);M=6**j\n- assert len(ds)==j+1 and modulus(ds)==M\n- for d in ds:\n-  r=sum(q==3 for q in d[1:])\n-  if d[0]==2:assert coeff('E',d)==(3**r+1)//2-mod(d)\n-  else:assert coeff('E',d)==-(3**j-1)//2\n- a=density('E',ds,0);b=density('E',ds,1)\n- assert a==F(1,2**(j-1))-F(1,3**j)\n- assert b-a>=F(1,4*3**j)\n- selected=ds[:min(3,j)]\n- # Exact order is lexicographic, hence d_0,d_1,d_2 before d_*.\n- c0=union('E',[ds[0]],1,M);c1=union('E',[ds[1]],1,M)\n- assert not c0&c1\n- if j>=3:\n-  c2=union('E',[ds[2]],1,M);assert not c1&c2\n-  assert F(len(c0&c2),M)==(F(1,9*2**j) if j in [3,4] else 0)\n- rows.append({'j':j,'M':M,'alpha':str(a),'beta':str(b),'gap':str(b-a),'global_gap_bound':str(F(1,24*3**j))})\n-RESULTS['Engel_three_band_valuation_shift_and_gap']={'j':[2,6],'full_moduli_up_to_46656':True,'cases':rows}\n-cases=0;records=[]\n-for sig in ['P','E']:\n- for j in range(1,4):\n-  for t in range(j+1 if sig=='P' else 2,5):\n-   ds=data(sig,j,t);dn=data(sig,j,t+1);M=modulus(ds);N=modulus(dn)\n-   if N>10080:continue\n-   lifted=union(sig,ds,0,N);old=union(sig,ds,0,M);new=union(sig,dn,0,N)\n-   assert N%M==0 and len(lifted)*M==len(old)*N and lifted<=new\n-   records.append([sig,j,t,M,N]);cases+=1\n-RESULTS['aligned_density_monotonicity_via_common_modulus_lift']={'cases':cases,'scopes':records}\n-cases=0;values=[]\n-for T in range(2,21):\n- pp=primes(T);total=prod(pp)\n- if T<=7:\n-  for a in range(total):\n-   assert density('E',data('E',1,T),a)==1-prod((F(p-1,p) for p in pp))\n- A={t:1-prod((F(p-1,p) for p in primes(t))) for t in range(2,T+1)}\n- lhs=sum(A[t]*F(1,t*(t-1)) for t in range(2,T+1))\n- rhs=sum(F(1,p*(p-1))*prod(F(q-1,q) for q in pp if q<p) for p in pp)-A[T]/T\n- assert lhs==rhs;cases+=1;values.append([T,str(lhs),str(A[T]/T)])\n-RESULTS['Engel_j1_translation_prime_jump_and_finite_boundary_term']={'T':[2,20],'translation_all_residues_T_at_most7':True,'summation_by_parts_cases':cases,'finite_boundary_not_discarded':values}\n-rows=[]\n-for j in range(2,16):\n- sp=sum(phi(r) for r in range(1,j+3))\n- first=F(1,factorial(j+1));second=F(sp,factorial(j+2))\n- improve=first/F(j+2)+(second-first)/F(j+3)\n- assert improve==F(1+sp,factorial(j+3)) and improve>F(1,factorial(j+2))\n- ae2=F(1,2**j);ae3=F(1,2**(j-1))-F(1,3**j)\n- assert (ae2+ae3)/2==F(3,2**(j+1))-F(1,2*3**j)\n- rows.append([j,str(improve),str((ae2+ae3)/2)])\n-RESULTS['improved_lower_bound_two_band_algebra']={'j':[2,15],'cases':rows}\n-cases=0\n-for t in range(2,11):\n- geometric=prod(F(r,r-2) for r in range(3,t+1))\n- assert geometric==F(t*(t-1),2)\n- for j in range(2,9):\n-  h=sum(F(1,prod(qs)) for qs in combinations_with_replacement(range(2,t+1),j))\n-  scaled=h*2**j\n-  partial=sum(prod(F(2,r)**a for r,a in zip(range(3,t+1),aa)) for aa in product(range(j+1),repeat=max(0,t-2)) if sum(aa)<=j) if t<=5 else scaled\n-  assert scaled==partial and scaled<=geometric;cases+=1\n-upper=[]\n-for j in range(2,41):\n- B=2**(j+1);T=isqrt(B)\n- if T*T<B:T+=1\n- bound=F(T-1,B)+F(1,T)\n- assert bound*bound<F(1,2**(j-1))\n- upper.append([j,T,str(bound)])\n-RESULTS['Engel_complete_homogeneous_geometric_and_strict_cutoff_bound']={'j_h':[2,8],'t':[2,10],'geometric_cases':cases,'cutoff_j':[2,40],'strict_squared_bounds':upper}\n-cases=0\n-for t in range(2,10):\n- for j in range(1,6):\n-  ds=data('P',j,t)\n-  ub=sum(F(1,mod(d)) for d in ds)\n-  majorant=sum(F(1,p) for p in primes(t))*sum(F(1,r) for r in range(2,t+1))**(j-1)/factorial(j-1)\n-  assert ub<=majorant;cases+=1\n-RESULTS['Pierce_distinct_tuple_union_bound_majorant']={'t':[2,9],'j':[1,5],'cases':cases,'no_Mertens_Stirling_asymptotic_certification':True}\n-bounds=[];cases=0\n-for n in range(9,401):\n- e=max(len(trajectory(n,a,'E')[0]) for a in range(1,n))\n- m=(n-1).bit_length()-1\n- assert e>=m;cases+=1\n-for j in range(2,5):\n- for n in range(factorial(j+3)+1,factorial(j+3)+21):\n-  d=data('P',j,j+1)[0];M=mod(d)\n-  candidates=[r for r in range(n//(j+3)+1,(n-1)//(j+2)+1) if (r-coeff('P',d)*n)%M==0]\n-  assert candidates and any(r in sets(n,'P',j)[j] for r in candidates)\n-  for r in candidates:\n-   qs,rs=trajectory(n,r,'P')\n-   assert len(qs)>=1\n-  bounds.append({'j':j,'n':n,'witness':candidates[0],'M':M})\n-for j in range(2,8):\n- for n in range(2**(j+1)+1,2**(j+1)+21):\n-  d=data('E',j,2)[0]\n-  candidates=[r for r in range(n//2+1,n) if (r-coeff('E',d)*n)%mod(d)==0]\n-  assert candidates and any(r in sets(n,'E',j)[j] for r in candidates)\n-  cases+=1\n-RESULTS['finite_residue_survival_and_length_lower_bounds']={'E_n':[9,400],'P_j':[2,4],'P_n':'(j+3)!+1 through +20','E_j':[2,7],'E_n_witness':'2^(j+1)+1 through +20','cases':cases,'P_chosen_witnesses':bounds,'no_large_n_asymptotic_certification':True}\n+RESULTS={\n+ 'active_printed2755_interval_witness':{'n':20,'j':2,'t':2,'r':6,'in_I_t':F(20,4)<6<=F(20,3),'in_claimed_closed_interval':F(20,3)<=6<=20},\n+ 'commented_even_first_image_witness':{'n':20,'S0_contains10':True,'first_image_contains10':10 in {20%a for a in range(1,21)}},\n+ 'commented_Engel_distinct_factorial_witness':{'j':3,'t':2,'all_twos_modulus':8,'T_factorial':2,'divides':2%8==0}\n+}\n+assert not RESULTS['active_printed2755_interval_witness']['in_I_t'] or RESULTS['active_printed2755_interval_witness']['in_claimed_closed_interval'], 'Literal active line2755 interval inclusion fails at n20,j2,t2,r6; earlier strict S_j bound still yields the needed empty intersection.'\n \n",
+        "failure": "AssertionError: Literal active line2755 interval inclusion fails at n20,j2,t2,r6; earlier strict S_j bound still yields the needed empty intersection.",
+        "full_code_reconstructed_and_reviewed": true,
+        "original_code": "from fractions import Fraction as F\nRESULTS={\n 'active_printed2755_interval_witness':{'n':20,'j':2,'t':2,'r':6,'in_I_t':F(20,4)<6<=F(20,3),'in_claimed_closed_interval':F(20,3)<=6<=20},\n 'commented_even_first_image_witness':{'n':20,'S0_contains10':True,'first_image_contains10':10 in {20%a for a in range(1,21)}},\n 'commented_Engel_distinct_factorial_witness':{'j':3,'t':2,'all_twos_modulus':8,'T_factorial':2,'divides':2%8==0}\n}\nassert not RESULTS['active_printed2755_interval_witness']['in_I_t'] or RESULTS['active_printed2755_interval_witness']['in_claimed_closed_interval'], 'Literal active line2755 interval inclusion fails at n20,j2,t2,r6; earlier strict S_j bound still yields the needed empty intersection.'\n\n",
+        "original_failure_and_partial_results_reproduced": true,
+        "original_failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    ns={};exec(compile(code,str(target),'exec'),ns);results=ns['RESULTS'];packet['results']=results;packet['replay_passed']=True;r['bounded_controls'][paper_id]=packet;r['papers'][paper_id]['bounded_control_results']=results;p.write_text(json.dumps(r,indent=2,sort_keys=True)+'\\n');print(json.dumps({'families':len(results),'family_keys':sorted(results),'all_passed':True},sort_keys=True))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/control24412.py\", line 7, in <module>\n    assert not RESULTS['active_printed2755_interval_witness']['in_I_t'] or RESULTS['active_printed2755_interval_witness']['in_claimed_closed_interval'], 'Literal active line2755 interval inclusion fails at n20,j2,t2,r6; earlier strict S_j bound still yields the needed empty intersection.'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Literal active line2755 interval inclusion fails at n20,j2,t2,r6; earlier strict S_j bound still yields the needed empty intersection.\n",
+        "paper_id": "2609.24412v1",
+        "partial_or_complete_results": {
+          "active_printed2755_interval_witness": {
+            "in_I_t": true,
+            "in_claimed_closed_interval": false,
+            "j": 2,
+            "n": 20,
+            "r": 6,
+            "t": 2
+          },
+          "commented_Engel_distinct_factorial_witness": {
+            "T_factorial": 2,
+            "all_twos_modulus": 8,
+            "divides": false,
+            "j": 3,
+            "t": 2
+          },
+          "commented_even_first_image_witness": {
+            "S0_contains10": true,
+            "first_image_contains10": false,
+            "n": 20
+          }
+        },
+        "source_programs_executed": 0
+      }
+    ],
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

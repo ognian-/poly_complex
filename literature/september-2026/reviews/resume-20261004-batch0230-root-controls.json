@@ -1,0 +1,41 @@
+{
+  "automatic_promotions": 0,
+  "batch": "0230",
+  "code": "from fractions import Fraction as Q\nfrom itertools import product,combinations\n\nRESULTS={}\n# Finite weighted atom Gram-Schmidt, without square roots or supplied norms.\natom_cases=0;orthogonality_checks=0;bound_checks=0\nfor size in range(2,7):\n nodes=list(range(-size//2,-size//2+size))\n for raw_weights in [list(range(1,size+1)),[1]*size]:\n  total=sum(raw_weights);weights=[Q(v,total)for v in raw_weights];basis=[];norms=[]\n  for degree in range(size):\n   vals=[Q(x)**degree for x in nodes]\n   for old,norm in zip(basis,norms):\n    coefficient=sum(w*x*y for w,x,y in zip(weights,vals,old))/norm\n    vals=[x-coefficient*y for x,y in zip(vals,old)]\n   norm=sum(w*x*x for w,x in zip(weights,vals));assert norm>0\n   basis.append(vals);norms.append(norm)\n  for i in range(size):\n   for j in range(size):\n    inner=sum(w*x*y for w,x,y in zip(weights,basis[i],basis[j]))\n    assert inner==(norms[i]if i==j else 0);orthogonality_checks+=1\n  for i,weight in enumerate(weights):\n   partial=Q(0)\n   for vals,norm in zip(basis,norms):\n    partial+=vals[i]**2/norm;assert partial<=1/weight;bound_checks+=1\n   assert partial==1/weight;atom_cases+=1\nRESULTS['finite_atom_christoffel_saturation']=dict(status='pass',node_sets=10,atom_checks=atom_cases,orthogonality_checks=orthogonality_checks,partial_bound_checks=bound_checks,scope='Finite full polynomial spaces only; no infinite Hamburger extremality or q-edge convergence proof.')\n# Compute open positive and closed nonnegative scalar cuts, including the zero endpoint.\nprojection_checks=0\nfor denominator in range(2,10):\n for sign in [-1,0,1]:\n  value=Q(sign,denominator);open_cut=int(value>0);closed_cut=int(value>=0)\n  assert open_cut==int(sign==1);assert closed_cut==int(sign>=0)\n  if sign==0:assert open_cut!=closed_cut\n  projection_checks+=1\nRESULTS['finite_spectral_endpoint_guard']=dict(status='pass',scalar_checks=projection_checks,zero_cut_disagreement_computed=True,scope='Actual finite scalar cuts, not a strong-resolvent spectral convergence theorem.')\n# C2 times square dihedral group from actual permutations, not presentation triples.\nidentity=tuple(range(8));a=tuple((x+4)%8 for x in range(8));b=tuple(4*(x//4)+(x+1)%4 for x in range(8));c=tuple(4*(x//4)+(-x)%4 for x in range(8))\ndef compose(p,q):return tuple(p[q[x]]for x in range(8))\ndef closure(generators):\n seen={identity};todo=[identity]\n while todo:\n  x=todo.pop()\n  for g in generators:\n   y=compose(x,g)\n   if y not in seen:seen.add(y);todo.append(y)\n return frozenset(seen)\ngroup=closure([a,b,c]);rotation=closure([b]);assert len(group)==16 and len(rotation)==4\noutside={x for x in group-rotation if compose(x,x)==identity};assert len(outside)==10\nassert len(closure(list(outside)))==16\nsubgroups={closure([b,x])for x in group};index_two=[s for s in subgroups if len(s)==8]\nabelian=[s for s in index_two if all(compose(x,y)==compose(y,x)for x in s for y in s)]\nassert len(index_two)==3 and len(abelian)==1\nRESULTS['permutation_group_involutions']=dict(status='pass',group_size=len(group),rotation_size=len(rotation),outside_involutions=len(outside),generated_size=len(closure(list(outside))),index_two_containing_rotation=len(index_two),abelian_count=len(abelian),scope='Finite permutation group obstruction only; no class-number enumeration or conductor arithmetic reproduced.')\n# Noncommuting three-dimensional exact quadratic minimization.\ndef transpose(A):return [list(x)for x in zip(*A)]\ndef mm(A,B):return [[sum(x*y for x,y in zip(row,col))for col in zip(*B)]for row in A]\ndef add(A,B):return [[x+y for x,y in zip(a,b)]for a,b in zip(A,B)]\ndef scale(A,s):return [[s*x for x in row]for row in A]\ndef inverse(A):\n n=len(A);rows=[[Q(x)for x in row]+[Q(i==j)for j in range(n)]for i,row in enumerate(A)]\n for j in range(n):\n  k=next(k for k in range(j,n)if rows[k][j]);rows[j],rows[k]=rows[k],rows[j]\n  pivot=rows[j][j];rows[j]=[x/pivot for x in rows[j]]\n  for i in range(n):\n   if i!=j:\n    pivot=rows[i][j];rows[i]=[x-pivot*y for x,y in zip(rows[i],rows[j])]\n return [row[n:]for row in rows]\ndef mv(A,x):return [sum(a*b for a,b in zip(row,x))for row in A]\ndef quad(A,x):return sum(a*b for a,b in zip(x,mv(A,x)))\nI=[[Q(i==j)for j in range(3)]for i in range(3)];minimizations=0;matrix_equalities=0\nfor A,B in [([[1,2,0],[0,1,1],[1,0,1]],[[1,0,1],[2,1,0],[0,1,2]]),([[2,1,0],[0,1,3],[1,0,2]],[[0,1,1],[1,2,0],[2,0,1]])]:\n K=add(mm(transpose(A),A),I);M=add(mm(transpose(B),B),scale(I,2));assert mm(K,M)!=mm(M,K)\n for t in [Q(1,3),Q(1),Q(5,2)]:\n  H=inverse(add(inverse(K),scale(inverse(M),t)))\n  assert H==mm(mm(M,inverse(add(M,scale(K,t)))),K)\n  assert H==mm(mm(K,inverse(add(M,scale(K,t)))),M);assert H==transpose(H);matrix_equalities+=3\n  for U in product([-1,0,1],repeat=3):\n   W=mv(inverse(add(K,scale(M,1/t))),mv(scale(M,1/t),U));D=[u-w for u,w in zip(U,W)]\n   gradient=[x-y for x,y in zip(mv(K,W),mv(scale(M,1/t),D))];assert gradient==[0,0,0]\n   assert quad(K,W)+quad(M,D)/t==quad(H,U);assert quad(H,U)>=0\n   minimizations+=1\nRESULTS['noncommuting_infimal_quadratic_energy']=dict(status='pass',minimizations=minimizations,matrix_equalities=matrix_equalities,scope='Two explicit SPD3x3 matrix pairs and three positive rational t values. No mesh/horizon uniform theorem or raw experiments reproduced.')\nif __name__=='__main__':\n import hashlib,json\n from pathlib import Path\n code=Path(__file__).read_text()\n receipt=dict(schema='SeptemberIndependentFiniteControls-v1',batch='0230',code=code,code_sha256=hashlib.sha256(code.encode()).hexdigest(),families=RESULTS,automatic_promotions=0,source_programs_executed=0,source_theorems_verified=False)\n with Path('/tmp/poly-september-0230-root-controls-final.json').open('x')as f:json.dump(receipt,f,sort_keys=True,indent=2);f.write('\\n')\n print(json.dumps(RESULTS,sort_keys=True))\n",
+  "code_sha256": "2c5f16032236a70d655260239566268f5d601acae75612be6e20bc92c4e55df2",
+  "families": {
+    "finite_atom_christoffel_saturation": {
+      "atom_checks": 40,
+      "node_sets": 10,
+      "orthogonality_checks": 180,
+      "partial_bound_checks": 180,
+      "scope": "Finite full polynomial spaces only; no infinite Hamburger extremality or q-edge convergence proof.",
+      "status": "pass"
+    },
+    "finite_spectral_endpoint_guard": {
+      "scalar_checks": 24,
+      "scope": "Actual finite scalar cuts, not a strong-resolvent spectral convergence theorem.",
+      "status": "pass",
+      "zero_cut_disagreement_computed": true
+    },
+    "noncommuting_infimal_quadratic_energy": {
+      "matrix_equalities": 18,
+      "minimizations": 162,
+      "scope": "Two explicit SPD3x3 matrix pairs and three positive rational t values. No mesh/horizon uniform theorem or raw experiments reproduced.",
+      "status": "pass"
+    },
+    "permutation_group_involutions": {
+      "abelian_count": 1,
+      "generated_size": 16,
+      "group_size": 16,
+      "index_two_containing_rotation": 3,
+      "outside_involutions": 10,
+      "rotation_size": 4,
+      "scope": "Finite permutation group obstruction only; no class-number enumeration or conductor arithmetic reproduced.",
+      "status": "pass"
+    }
+  },
+  "schema": "SeptemberIndependentFiniteControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

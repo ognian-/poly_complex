@@ -1,0 +1,1470 @@
+{
+  "automatic_promotions": 0,
+  "code": "import itertools,json,math\nfrom fractions import Fraction as Q\nfrom pathlib import Path\nR={};N=800\nF=[0,1];L=[2,1]\nfor i in range(2,N+1):F.append(F[-1]+F[-2]);L.append(L[-1]+L[-2])\nprimes=[p for p in range(2,102)if all(p%d for d in range(2,math.isqrt(p)+1))]\ndef vp(x,p):\n assert x>0\n v=0\n while x%p==0:x//=p;v+=1\n return v\ndef part(x,p):return p**vp(x,p)\ndef mu(n):\n s=1;d=2\n while d*d<=n:\n  if n%d==0:\n   n//=d;s=-s\n   if n%d==0:return 0\n  d+=1\n return -s if n>1 else s\ndivisors=[[]for _ in range(N+1)]\nfor d in range(1,N+1):\n for n in range(d,N+1,d):divisors[n].append(d)\ndef mobius(a,n):return sum(mu(n//d)*a[d]for d in divisors[n])\ndef rank(p,seeds):\n a,b=seeds;initial=(a%p,b%p);a,b=initial;first=None\n for n in range(1,6*p*p+1):\n  a,b=b,(a+b)%p\n  if a==0 and first is None:first=n\n  if(a,b)==initial:return first,n\n raise AssertionError('No complete finite state cycle within declared bound')\nranks={};count=0\nfor p in primes:\n phi,fp=rank(p,(0,1));lam,lp=rank(p,(2,1));ranks[p]=dict(phi=phi,lambda_rank=lam,fibonacci_state_period=fp,lucas_state_period=lp)\n assert phi is not None;count+=1\n if p not in(2,5):assert (lam is not None)==(phi%2==0);count+=1\n if p not in(2,5)and lam is not None:assert phi==2*lam;count+=1\n if p not in(2,5):\n  leg=1 if pow(5,(p-1)//2,p)==1 else -1\n  assert (p-leg)%phi==0;count+=1\n  if leg==-1:assert(phi%2==1)==(p%4==1);count+=1\nassert ranks[2]['phi']==ranks[2]['lambda_rank']==3 and ranks[5]['lambda_rank']is None;count+=1\nR['full_modular_rank_cycles']=dict(status='pass',assertions=count,primes=primes,ranks=ranks,scope='Complete finite recurrence-state cycles for26 primes<=101, not an all-prime rank proof. The p=5 Lucas nondivisor conclusion is exact because a full state cycle has no zero.')\n# Literal bounded failures are retained independently from the guarded formulas.\nassert ranks[2]['phi']!=2*ranks[2]['lambda_rank']\nassert ranks[11]['lambda_rank']==5 and part(L[5],11)==11\nassert part(L[28],7)==49 and 7**vp(L[4]+vp(7,7),7)==1\nassert mobius([0]+[part(L[n],7)for n in range(1,N+1)],1)==1\nR['literal_rank_parity_valuation_and_n1_failures']=dict(status='source-literal-failure-preserved',assertions=4,failures=[dict(lines=[344,347],prime=2,phi=3,lambda_rank=3,scope='Printed p!=5 includes2; proof378 excludes2.'),dict(lines=[602,603],prime=11,lambda_rank=5,p_part_L5=11,scope='Odd finite Lucas rank does not imply constant local sequence.'),dict(lines=[435,442],prime=7,rank=4,odd_multiplier=7,actual_p_part_L28=49,printed_parenthesized_exponent_predicts=1),dict(lines=[591,600],prime=7,n=1,actual_transform=1,scope='Displayed zero when r does not divide n needs the separately written n=1 exception.')])\n# Prefix controls use actual recurrence values; ranks obtained from complete modular cycles.\nlocal={};count=0;records=[]\nfor p in primes:\n af=[0]+[part(F[n],p)for n in range(1,N+1)];al=[0]+[part(L[n],p)for n in range(1,N+1)]\n mf=[0]+[mobius(af,n)for n in range(1,N+1)];ml=[0]+[mobius(al,n)for n in range(1,N+1)];phi=ranks[p]['phi'];lam=ranks[p]['lambda_rank']\n kf=3 if p==2 else 5 if p==5 else phi//math.gcd(phi,p-1)\n kl=3 if p==2 else lam if p%20 in(3,7)else 1\n df=math.lcm(*(Q(mf[n],n).denominator for n in range(1,N+1)));dl=math.lcm(*(Q(ml[n],n).denominator for n in range(1,N+1)))\n assert df==kf and dl==kl;count+=1\n assert all(x>=0 for x in mf[1:]);count+=1\n if lam is not None:assert ml[2*lam]<0;count+=1\n else:assert ml[1:]==[1]+[0]*(N-1);count+=1\n assert(kf==1)==(p%5 in(1,4));count+=1\n assert(kl==1)==(p!=2 and p%20 not in(3,7));count+=1\n records.append(dict(prime=p,phi=phi,lambda_rank=lam,fibonacci_prefix_repair=df,lucas_prefix_repair=dl,lucas_negative_index=None if lam is None else 2*lam))\n local[p]=dict(af=af,al=al,mf=mf,ml=ml)\nR['actual_recurrence_prefix_repairs_and_signs']=dict(status='pass',assertions=count,indices=[1,N],primes=primes,records=records,scope='LCM of reduced denominators over explicit800-term prefixes. Agreement is bounded evidence, not proof that no later denominator occurs.')\ncount=0\nfor p in primes:\n for n in range(1,N+1):\n  ef=vp(F[n],p)\n  if p==5:pred=vp(n,5)\n  elif p==2:pred=0 if n%3 else 1 if n%6 else vp(n,2)+2\n  else:pred=vp(F[ranks[p]['phi']],p)+vp(n//ranks[p]['phi'],p)if n%ranks[p]['phi']==0 else 0\n  assert ef==pred;count+=1\n  if p not in(2,3):\n   r=ranks[p]['lambda_rank'];pred=0 if r is None or n%r or(n//r)%2==0 else vp(L[r],p)+vp(n//r,p)\n   assert vp(L[n],p)==pred;count+=1\nR['guarded_valuation_formulas']=dict(status='pass',assertions=count,scope='Actual values n1..800,p<=101; correct c+vp(k) formula is separate from literal parenthesized439.')\nassert Q(local[7]['ml'][8],8)==Q(-3,4) and ranks[7]['lambda_rank']//math.gcd(ranks[7]['lambda_rank'],6)==2\nassert Q(local[3]['ml'][4],4)==Q(-1,2) and ranks[3]['lambda_rank']//math.gcd(ranks[3]['lambda_rank'],2)==1\nassert Q(local[23]['ml'][24],24)==Q(-11,12) and ranks[23]['lambda_rank']//math.gcd(ranks[23]['lambda_rank'],22)==6\nR['literal_lucas_repair_missing_two']=dict(status='source-literal-failure-preserved',assertions=3,source_lines=[618,624],witnesses=[dict(prime=7,rank=4,transform_index=8,reduced_denominator=4,printed_rank_over_gcd=2),dict(prime=3,rank=2,transform_index=4,reduced_denominator=2,printed_rank_over_gcd=1),dict(prime=23,rank=12,transform_index=24,reduced_denominator=12,printed_rank_over_gcd=6)],scope='Denominator witnesses refute literal intermediate623. Main theorem515–527 gives correct rank repair for these primes; no refutation of that theorem.')\n# Independent finite receiver models under the imported odd-prime valuation shape.\ncount=0;models=[]\ndef sparse(p,r,e,n,lucas):\n if n==1:return 1\n if n%r:return 0\n m=n//r\n if m==1:return p**e-1\n sign=1\n if lucas and m%2==0:m//=2;sign=-1\n if m==1:return sign*(p**e-1)if lucas else 0\n j=vp(m,p)\n return sign*p**(e+j-1)*(p-1)if m==p**j and j>=1 else 0\nfor p in(3,5,7):\n for r in range(2,13):\n  if math.gcd(p,r)!=1:continue\n  for e in(1,2):\n   for lucas in(False,True):\n    a=[0]+[1+(p**(e+vp(n//r,p))-1)if n%r==0 and(not lucas or(n//r)%2)else 1 for n in range(1,193)]\n    m=[0]+[mobius(a,n)for n in range(1,193)]\n    for n in range(1,193):assert m[n]==sparse(p,r,e,n,lucas);count+=1\n    repair=(2*r if lucas else r)//math.gcd(2*r if lucas else r,p-1)\n    prefix=math.lcm(*(Q(m[n],n).denominator for n in range(1,193)));assert prefix==repair;count+=1\n    assert all((repair*m[n])%n==0 for n in range(1,193));count+=1\n    models.append(dict(p=p,r=r,e=e,lucas=lucas,prefix_repair=prefix))\nR['independent_rank_models_sparse_transform_and_repair']=dict(status='pass',assertions=count,model_count=len(models),indices=[1,192],models=models,scope='Abstract rank receivers,gcd(p,r)=1,p odd,r>=2,e>=1. All finite model transforms and prefix repairs agree; accompanying hand derivation supplies the general algebra conditional on the valuation shape, not the imported recurrence valuation theorem.')\ncount=0\nfor n in range(1,N+1):\n ml=1 if n==1 else 3 if n==3 else -2 if n==6 else 0\n mf5=1 if n==1 else 4*5**(vp(n,5)-1)if n==5**vp(n,5)else 0\n mf2=1 if n==1 else 1 if n==3 else 6 if n==6 else 2**(vp(n//3,2)+1)if n%3==0 and n//3==2**vp(n//3,2) and n//3>=4 else 0\n assert local[2]['ml'][n]==ml;count+=1\n assert local[5]['mf'][n]==mf5;count+=1\n assert local[2]['mf'][n]==mf2;count+=1\nR['exceptional_prime_transforms']=dict(status='pass',assertions=count,indices=[1,N],scope='Lucas2,Fibonacci2/5; actual recurrence Möbius transforms versus every printed exceptional coefficient. Negative Lucas6 persists under every positive multiplier.')\nA=((1,1),(1,0));P=((1,0),(0,1));count=0;orbit=[]\nfor n in range(1,13):\n P=tuple(tuple(sum(P[i][k]*A[k][j]for k in range(2))for j in range(2))for i in range(2))\n total=sum(all(not(w[i]==w[(i+1)%n]==1)for i in range(n))for w in itertools.product((0,1),repeat=n))\n assert P[0][0]+P[1][1]==L[n]==total;count+=1\n primitive=sum(all(not(w[i]==w[(i+1)%n]==1)for i in range(n))and all(any(w[i]!=w[(i+d)%n]for i in range(n))for d in divisors[n]if d<n)for w in itertools.product((0,1),repeat=n))\n transform=mobius(L,n);assert primitive==transform and transform%n==0 and transform>=0;count+=1\n orbit.append(dict(n=n,fixed=total,primitive=primitive,orbits=primitive//n))\nassert mobius(F,3)==1 and mobius(F,3)%3!=0;count+=1\nR['trace_and_golden_mean_periodic_words']=dict(status='pass',assertions=count,word_lengths=[1,12],records=orbit,scope='Complete finite binary closed-word enumeration with no adjacent11, trace identity and primitive orbit divisibility. Does not itself certify local realizability in nilpotent groups or global infinite density.')\nclasses=[r for r in range(20)if math.gcd(r,20)==1];assert len(classes)==8 and len([r for r in classes if r not in(3,7)])==6\nassert Q(6,8)==Q(3,4) and 1-Q(2,3)==Q(1,3) and Q(3,4)-Q(1,3)==Q(5,12)\nR['conditional_density_arithmetic']=dict(status='pass',assertions=2,reduced_classes=classes,scope='Finite residue arithmetic conditional on PNT in arithmetic progressions and separately imported Lagarias prime-divisor density2/3. No density estimate from finite prime frequencies; original papers/erratum unverified.')\nresult=dict(family_count=len(R),families=R,total_assertions=sum(x['assertions']for x in R.values()),source_programs_executed=0,source_theorems_verified=False,automatic_promotions=0,composable=False)\nwith Path('/tmp/poly-september-0240-root24544-controls-final.json').open('x')as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps({k:v for k,v in result.items()if k!='families'}))\nfor k,v in R.items():print(json.dumps(dict(family=k,**{key:val for key,val in v.items()if key not in ['models','records','ranks']})))\n",
+  "code_and_all_results_fully_manually_reviewed": true,
+  "code_sha256": "e71794b02afb9f7db8351ef78945bc346056ebc64b191fde6e9ee0cf75ead665",
+  "code_tool": "215eda",
+  "combined_family_count": 10,
+  "dynamic_assert_executions": 157385,
+  "frozen": true,
+  "instrumentation_code": "import ast,collections,contextlib,hashlib,io,json,traceback\nfrom pathlib import Path\np=Path('/tmp/poly-september-0240-root24544-controls.py');code=p.read_text();counter=collections.Counter()\nclass Count(ast.NodeTransformer):\n def visit_Assert(self,node):\n  node=self.generic_visit(node);tick=ast.Expr(value=ast.Call(func=ast.Name(id='__root_count__',ctx=ast.Load()),args=[ast.Constant(node.lineno)],keywords=[]));return[ast.copy_location(tick,node),node]\ntree=ast.fix_missing_locations(Count().visit(ast.parse(code)));out=io.StringIO();ns={'__name__':'root_bounded_controls','__root_count__':lambda line:counter.update([line])}\ntry:\n with contextlib.redirect_stdout(out):exec(compile(tree,str(p),'exec'),ns)\nexcept Exception as error:\n record=dict(code=code,code_sha256=hashlib.sha256(code.encode()).hexdigest(),error_type=type(error).__name__,traceback=traceback.format_exc(),partial_results=ns.get('R',{}),stdout=out.getvalue(),dynamic_assert_executions=sum(counter.values()),dynamic_by_original_line=dict(counter))\n with Path('/tmp/poly-september-0240-root24544-control-failure.json').open('x')as f:json.dump(record,f,sort_keys=True,indent=2,default=str);f.write('\\n')\n print(record['traceback']);raise\nresult=json.loads(Path('/tmp/poly-september-0240-root24544-controls-final.json').read_text());assert result['family_count']==9\nrecord=dict(code_sha256=hashlib.sha256(code.encode()).hexdigest(),dynamic_assert_executions=sum(counter.values()),dynamic_assert_executions_by_original_line=dict(sorted(counter.items())),native_declared_assertions=result['total_assertions'],native_counter_scope='Manually enumerated reporting assertions; helper assertions are counted independently by AST instrumentation.',stdout=out.getvalue(),full_code_manual_review_tool='215eda',results=result,source_programs_executed=0,source_theorems_verified=False,automatic_promotions=0)\nwith Path('/tmp/poly-september-0240-root24544-control-exec-final.json').open('x')as f:json.dump(record,f,sort_keys=True,indent=2);f.write('\\n')\nprint(out.getvalue(),end='');print(json.dumps({k:record[k]for k in ['code_sha256','dynamic_assert_executions','native_declared_assertions']}))\n",
+  "native_reporting_assertions": 62848,
+  "phase": "kv",
+  "result_tools": [
+    "b8fa34",
+    "15d4c1"
+  ],
+  "results": {
+    "automatic_promotions": 0,
+    "code_sha256": "e71794b02afb9f7db8351ef78945bc346056ebc64b191fde6e9ee0cf75ead665",
+    "dynamic_assert_executions": 157381,
+    "dynamic_assert_executions_by_original_line": {
+      "103": 19968,
+      "105": 104,
+      "106": 104,
+      "114": 800,
+      "115": 800,
+      "116": 800,
+      "122": 12,
+      "124": 12,
+      "126": 1,
+      "128": 1,
+      "129": 1,
+      "36": 26,
+      "37": 24,
+      "38": 16,
+      "41": 24,
+      "42": 13,
+      "43": 1,
+      "46": 1,
+      "47": 1,
+      "48": 1,
+      "49": 1,
+      "59": 26,
+      "60": 26,
+      "61": 17,
+      "62": 9,
+      "63": 26,
+      "64": 26,
+      "75": 20800,
+      "78": 19200,
+      "80": 1,
+      "81": 1,
+      "82": 1,
+      "9": 94537
+    },
+    "full_code_manual_review_tool": "215eda",
+    "native_counter_scope": "Manually enumerated reporting assertions; helper assertions are counted independently by AST instrumentation.",
+    "native_declared_assertions": 62844,
+    "results": {
+      "automatic_promotions": 0,
+      "composable": false,
+      "families": {
+        "actual_recurrence_prefix_repairs_and_signs": {
+          "assertions": 130,
+          "indices": [
+            1,
+            800
+          ],
+          "primes": [
+            2,
+            3,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            29,
+            31,
+            37,
+            41,
+            43,
+            47,
+            53,
+            59,
+            61,
+            67,
+            71,
+            73,
+            79,
+            83,
+            89,
+            97,
+            101
+          ],
+          "records": [
+            {
+              "fibonacci_prefix_repair": 3,
+              "lambda_rank": 3,
+              "lucas_negative_index": 6,
+              "lucas_prefix_repair": 3,
+              "phi": 3,
+              "prime": 2
+            },
+            {
+              "fibonacci_prefix_repair": 2,
+              "lambda_rank": 2,
+              "lucas_negative_index": 4,
+              "lucas_prefix_repair": 2,
+              "phi": 4,
+              "prime": 3
+            },
+            {
+              "fibonacci_prefix_repair": 5,
+              "lambda_rank": null,
+              "lucas_negative_index": null,
+              "lucas_prefix_repair": 1,
+              "phi": 5,
+              "prime": 5
+            },
+            {
+              "fibonacci_prefix_repair": 4,
+              "lambda_rank": 4,
+              "lucas_negative_index": 8,
+              "lucas_prefix_repair": 4,
+              "phi": 8,
+              "prime": 7
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": 5,
+              "lucas_negative_index": 10,
+              "lucas_prefix_repair": 1,
+              "phi": 10,
+              "prime": 11
+            },
+            {
+              "fibonacci_prefix_repair": 7,
+              "lambda_rank": null,
+              "lucas_negative_index": null,
+              "lucas_prefix_repair": 1,
+              "phi": 7,
+              "prime": 13
+            },
+            {
+              "fibonacci_prefix_repair": 9,
+              "lambda_rank": null,
+              "lucas_negative_index": null,
+              "lucas_prefix_repair": 1,
+              "phi": 9,
+              "prime": 17
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": 9,
+              "lucas_negative_index": 18,
+              "lucas_prefix_repair": 1,
+              "phi": 18,
+              "prime": 19
+            },
+            {
+              "fibonacci_prefix_repair": 12,
+              "lambda_rank": 12,
+              "lucas_negative_index": 24,
+              "lucas_prefix_repair": 12,
+              "phi": 24,
+              "prime": 23
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": 7,
+              "lucas_negative_index": 14,
+              "lucas_prefix_repair": 1,
+              "phi": 14,
+              "prime": 29
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": 15,
+              "lucas_negative_index": 30,
+              "lucas_prefix_repair": 1,
+              "phi": 30,
+              "prime": 31
+            },
+            {
+              "fibonacci_prefix_repair": 19,
+              "lambda_rank": null,
+              "lucas_negative_index": null,
+              "lucas_prefix_repair": 1,
+              "phi": 19,
+              "prime": 37
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": 10,
+              "lucas_negative_index": 20,
+              "lucas_prefix_repair": 1,
+              "phi": 20,
+              "prime": 41
+            },
+            {
+              "fibonacci_prefix_repair": 22,
+              "lambda_rank": 22,
+              "lucas_negative_index": 44,
+              "lucas_prefix_repair": 22,
+              "phi": 44,
+              "prime": 43
+            },
+            {
+              "fibonacci_prefix_repair": 8,
+              "lambda_rank": 8,
+              "lucas_negative_index": 16,
+              "lucas_prefix_repair": 8,
+              "phi": 16,
+              "prime": 47
+            },
+            {
+              "fibonacci_prefix_repair": 27,
+              "lambda_rank": null,
+              "lucas_negative_index": null,
+              "lucas_prefix_repair": 1,
+              "phi": 27,
+              "prime": 53
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": 29,
+              "lucas_negative_index": 58,
+              "lucas_prefix_repair": 1,
+              "phi": 58,
+              "prime": 59
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": null,
+              "lucas_negative_index": null,
+              "lucas_prefix_repair": 1,
+              "phi": 15,
+              "prime": 61
+            },
+            {
+              "fibonacci_prefix_repair": 34,
+              "lambda_rank": 34,
+              "lucas_negative_index": 68,
+              "lucas_prefix_repair": 34,
+              "phi": 68,
+              "prime": 67
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": 35,
+              "lucas_negative_index": 70,
+              "lucas_prefix_repair": 1,
+              "phi": 70,
+              "prime": 71
+            },
+            {
+              "fibonacci_prefix_repair": 37,
+              "lambda_rank": null,
+              "lucas_negative_index": null,
+              "lucas_prefix_repair": 1,
+              "phi": 37,
+              "prime": 73
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": 39,
+              "lucas_negative_index": 78,
+              "lucas_prefix_repair": 1,
+              "phi": 78,
+              "prime": 79
+            },
+            {
+              "fibonacci_prefix_repair": 42,
+              "lambda_rank": 42,
+              "lucas_negative_index": 84,
+              "lucas_prefix_repair": 42,
+              "phi": 84,
+              "prime": 83
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": null,
+              "lucas_negative_index": null,
+              "lucas_prefix_repair": 1,
+              "phi": 11,
+              "prime": 89
+            },
+            {
+              "fibonacci_prefix_repair": 49,
+              "lambda_rank": null,
+              "lucas_negative_index": null,
+              "lucas_prefix_repair": 1,
+              "phi": 49,
+              "prime": 97
+            },
+            {
+              "fibonacci_prefix_repair": 1,
+              "lambda_rank": 25,
+              "lucas_negative_index": 50,
+              "lucas_prefix_repair": 1,
+              "phi": 50,
+              "prime": 101
+            }
+          ],
+          "scope": "LCM of reduced denominators over explicit800-term prefixes. Agreement is bounded evidence, not proof that no later denominator occurs.",
+          "status": "pass"
+        },
+        "conditional_density_arithmetic": {
+          "assertions": 2,
+          "reduced_classes": [
+            1,
+            3,
+            7,
+            9,
+            11,
+            13,
+            17,
+            19
+          ],
+          "scope": "Finite residue arithmetic conditional on PNT in arithmetic progressions and separately imported Lagarias prime-divisor density2/3. No density estimate from finite prime frequencies; original papers/erratum unverified.",
+          "status": "pass"
+        },
+        "exceptional_prime_transforms": {
+          "assertions": 2400,
+          "indices": [
+            1,
+            800
+          ],
+          "scope": "Lucas2,Fibonacci2/5; actual recurrence Möbius transforms versus every printed exceptional coefficient. Negative Lucas6 persists under every positive multiplier.",
+          "status": "pass"
+        },
+        "full_modular_rank_cycles": {
+          "assertions": 104,
+          "primes": [
+            2,
+            3,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            29,
+            31,
+            37,
+            41,
+            43,
+            47,
+            53,
+            59,
+            61,
+            67,
+            71,
+            73,
+            79,
+            83,
+            89,
+            97,
+            101
+          ],
+          "ranks": {
+            "101": {
+              "fibonacci_state_period": 50,
+              "lambda_rank": 25,
+              "lucas_state_period": 50,
+              "phi": 50
+            },
+            "11": {
+              "fibonacci_state_period": 10,
+              "lambda_rank": 5,
+              "lucas_state_period": 10,
+              "phi": 10
+            },
+            "13": {
+              "fibonacci_state_period": 28,
+              "lambda_rank": null,
+              "lucas_state_period": 28,
+              "phi": 7
+            },
+            "17": {
+              "fibonacci_state_period": 36,
+              "lambda_rank": null,
+              "lucas_state_period": 36,
+              "phi": 9
+            },
+            "19": {
+              "fibonacci_state_period": 18,
+              "lambda_rank": 9,
+              "lucas_state_period": 18,
+              "phi": 18
+            },
+            "2": {
+              "fibonacci_state_period": 3,
+              "lambda_rank": 3,
+              "lucas_state_period": 3,
+              "phi": 3
+            },
+            "23": {
+              "fibonacci_state_period": 48,
+              "lambda_rank": 12,
+              "lucas_state_period": 48,
+              "phi": 24
+            },
+            "29": {
+              "fibonacci_state_period": 14,
+              "lambda_rank": 7,
+              "lucas_state_period": 14,
+              "phi": 14
+            },
+            "3": {
+              "fibonacci_state_period": 8,
+              "lambda_rank": 2,
+              "lucas_state_period": 8,
+              "phi": 4
+            },
+            "31": {
+              "fibonacci_state_period": 30,
+              "lambda_rank": 15,
+              "lucas_state_period": 30,
+              "phi": 30
+            },
+            "37": {
+              "fibonacci_state_period": 76,
+              "lambda_rank": null,
+              "lucas_state_period": 76,
+              "phi": 19
+            },
+            "41": {
+              "fibonacci_state_period": 40,
+              "lambda_rank": 10,
+              "lucas_state_period": 40,
+              "phi": 20
+            },
+            "43": {
+              "fibonacci_state_period": 88,
+              "lambda_rank": 22,
+              "lucas_state_period": 88,
+              "phi": 44
+            },
+            "47": {
+              "fibonacci_state_period": 32,
+              "lambda_rank": 8,
+              "lucas_state_period": 32,
+              "phi": 16
+            },
+            "5": {
+              "fibonacci_state_period": 20,
+              "lambda_rank": null,
+              "lucas_state_period": 4,
+              "phi": 5
+            },
+            "53": {
+              "fibonacci_state_period": 108,
+              "lambda_rank": null,
+              "lucas_state_period": 108,
+              "phi": 27
+            },
+            "59": {
+              "fibonacci_state_period": 58,
+              "lambda_rank": 29,
+              "lucas_state_period": 58,
+              "phi": 58
+            },
+            "61": {
+              "fibonacci_state_period": 60,
+              "lambda_rank": null,
+              "lucas_state_period": 60,
+              "phi": 15
+            },
+            "67": {
+              "fibonacci_state_period": 136,
+              "lambda_rank": 34,
+              "lucas_state_period": 136,
+              "phi": 68
+            },
+            "7": {
+              "fibonacci_state_period": 16,
+              "lambda_rank": 4,
+              "lucas_state_period": 16,
+              "phi": 8
+            },
+            "71": {
+              "fibonacci_state_period": 70,
+              "lambda_rank": 35,
+              "lucas_state_period": 70,
+              "phi": 70
+            },
+            "73": {
+              "fibonacci_state_period": 148,
+              "lambda_rank": null,
+              "lucas_state_period": 148,
+              "phi": 37
+            },
+            "79": {
+              "fibonacci_state_period": 78,
+              "lambda_rank": 39,
+              "lucas_state_period": 78,
+              "phi": 78
+            },
+            "83": {
+              "fibonacci_state_period": 168,
+              "lambda_rank": 42,
+              "lucas_state_period": 168,
+              "phi": 84
+            },
+            "89": {
+              "fibonacci_state_period": 44,
+              "lambda_rank": null,
+              "lucas_state_period": 44,
+              "phi": 11
+            },
+            "97": {
+              "fibonacci_state_period": 196,
+              "lambda_rank": null,
+              "lucas_state_period": 196,
+              "phi": 49
+            }
+          },
+          "scope": "Complete finite recurrence-state cycles for26 primes<=101, not an all-prime rank proof. The p=5 Lucas nondivisor conclusion is exact because a full state cycle has no zero.",
+          "status": "pass"
+        },
+        "guarded_valuation_formulas": {
+          "assertions": 40000,
+          "scope": "Actual values n1..800,p<=101; correct c+vp(k) formula is separate from literal parenthesized439.",
+          "status": "pass"
+        },
+        "independent_rank_models_sparse_transform_and_repair": {
+          "assertions": 20176,
+          "indices": [
+            1,
+            192
+          ],
+          "model_count": 104,
+          "models": [
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 1,
+              "r": 2
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 2,
+              "r": 2
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 1,
+              "r": 2
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 2,
+              "r": 2
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 2,
+              "r": 4
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 4,
+              "r": 4
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 2,
+              "r": 4
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 4,
+              "r": 4
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 5,
+              "r": 5
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 5,
+              "r": 5
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 5,
+              "r": 5
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 5,
+              "r": 5
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 7,
+              "r": 7
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 7,
+              "r": 7
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 7,
+              "r": 7
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 7,
+              "r": 7
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 4,
+              "r": 8
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 8,
+              "r": 8
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 4,
+              "r": 8
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 8,
+              "r": 8
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 5,
+              "r": 10
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 10,
+              "r": 10
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 5,
+              "r": 10
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 10,
+              "r": 10
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 3,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 3,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 1,
+              "r": 2
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 1,
+              "r": 2
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 1,
+              "r": 2
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 1,
+              "r": 2
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 3
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 3
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 3
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 3
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 1,
+              "r": 4
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 2,
+              "r": 4
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 1,
+              "r": 4
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 2,
+              "r": 4
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 6
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 6
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 6
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 6
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 7,
+              "r": 7
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 7,
+              "r": 7
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 7,
+              "r": 7
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 7,
+              "r": 7
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 2,
+              "r": 8
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 4,
+              "r": 8
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 2,
+              "r": 8
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 4,
+              "r": 8
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 9,
+              "r": 9
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 9,
+              "r": 9
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 9,
+              "r": 9
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 9,
+              "r": 9
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 12
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 6,
+              "r": 12
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 5,
+              "prefix_repair": 3,
+              "r": 12
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 5,
+              "prefix_repair": 6,
+              "r": 12
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 1,
+              "r": 2
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 2,
+              "r": 2
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 1,
+              "r": 2
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 2,
+              "r": 2
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 1,
+              "r": 3
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 1,
+              "r": 3
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 1,
+              "r": 3
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 1,
+              "r": 3
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 2,
+              "r": 4
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 4,
+              "r": 4
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 2,
+              "r": 4
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 4,
+              "r": 4
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 5,
+              "r": 5
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 5,
+              "r": 5
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 5,
+              "r": 5
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 5,
+              "r": 5
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 1,
+              "r": 6
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 2,
+              "r": 6
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 1,
+              "r": 6
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 2,
+              "r": 6
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 4,
+              "r": 8
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 8,
+              "r": 8
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 4,
+              "r": 8
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 8,
+              "r": 8
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 3,
+              "r": 9
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 3,
+              "r": 9
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 3,
+              "r": 9
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 3,
+              "r": 9
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 5,
+              "r": 10
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 10,
+              "r": 10
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 5,
+              "r": 10
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 10,
+              "r": 10
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 11,
+              "r": 11
+            },
+            {
+              "e": 1,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 2,
+              "r": 12
+            },
+            {
+              "e": 1,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 4,
+              "r": 12
+            },
+            {
+              "e": 2,
+              "lucas": false,
+              "p": 7,
+              "prefix_repair": 2,
+              "r": 12
+            },
+            {
+              "e": 2,
+              "lucas": true,
+              "p": 7,
+              "prefix_repair": 4,
+              "r": 12
+            }
+          ],
+          "scope": "Abstract rank receivers,gcd(p,r)=1,p odd,r>=2,e>=1. All finite model transforms and prefix repairs agree; accompanying hand derivation supplies the general algebra conditional on the valuation shape, not the imported recurrence valuation theorem.",
+          "status": "pass"
+        },
+        "literal_lucas_repair_missing_two": {
+          "assertions": 3,
+          "scope": "Denominator witnesses refute literal intermediate623. Main theorem515–527 gives correct rank repair for these primes; no refutation of that theorem.",
+          "source_lines": [
+            618,
+            624
+          ],
+          "status": "source-literal-failure-preserved",
+          "witnesses": [
+            {
+              "prime": 7,
+              "printed_rank_over_gcd": 2,
+              "rank": 4,
+              "reduced_denominator": 4,
+              "transform_index": 8
+            },
+            {
+              "prime": 3,
+              "printed_rank_over_gcd": 1,
+              "rank": 2,
+              "reduced_denominator": 2,
+              "transform_index": 4
+            },
+            {
+              "prime": 23,
+              "printed_rank_over_gcd": 6,
+              "rank": 12,
+              "reduced_denominator": 12,
+              "transform_index": 24
+            }
+          ]
+        },
+        "literal_rank_parity_valuation_and_n1_failures": {
+          "assertions": 4,
+          "failures": [
+            {
+              "lambda_rank": 3,
+              "lines": [
+                344,
+                347
+              ],
+              "phi": 3,
+              "prime": 2,
+              "scope": "Printed p!=5 includes2; proof378 excludes2."
+            },
+            {
+              "lambda_rank": 5,
+              "lines": [
+                602,
+                603
+              ],
+              "p_part_L5": 11,
+              "prime": 11,
+              "scope": "Odd finite Lucas rank does not imply constant local sequence."
+            },
+            {
+              "actual_p_part_L28": 49,
+              "lines": [
+                435,
+                442
+              ],
+              "odd_multiplier": 7,
+              "prime": 7,
+              "printed_parenthesized_exponent_predicts": 1,
+              "rank": 4
+            },
+            {
+              "actual_transform": 1,
+              "lines": [
+                591,
+                600
+              ],
+              "n": 1,
+              "prime": 7,
+              "scope": "Displayed zero when r does not divide n needs the separately written n=1 exception."
+            }
+          ],
+          "status": "source-literal-failure-preserved"
+        },
+        "trace_and_golden_mean_periodic_words": {
+          "assertions": 25,
+          "records": [
+            {
+              "fixed": 1,
+              "n": 1,
+              "orbits": 1,
+              "primitive": 1
+            },
+            {
+              "fixed": 3,
+              "n": 2,
+              "orbits": 1,
+              "primitive": 2
+            },
+            {
+              "fixed": 4,
+              "n": 3,
+              "orbits": 1,
+              "primitive": 3
+            },
+            {
+              "fixed": 7,
+              "n": 4,
+              "orbits": 1,
+              "primitive": 4
+            },
+            {
+              "fixed": 11,
+              "n": 5,
+              "orbits": 2,
+              "primitive": 10
+            },
+            {
+              "fixed": 18,
+              "n": 6,
+              "orbits": 2,
+              "primitive": 12
+            },
+            {
+              "fixed": 29,
+              "n": 7,
+              "orbits": 4,
+              "primitive": 28
+            },
+            {
+              "fixed": 47,
+              "n": 8,
+              "orbits": 5,
+              "primitive": 40
+            },
+            {
+              "fixed": 76,
+              "n": 9,
+              "orbits": 8,
+              "primitive": 72
+            },
+            {
+              "fixed": 123,
+              "n": 10,
+              "orbits": 11,
+              "primitive": 110
+            },
+            {
+              "fixed": 199,
+              "n": 11,
+              "orbits": 18,
+              "primitive": 198
+            },
+            {
+              "fixed": 322,
+              "n": 12,
+              "orbits": 25,
+              "primitive": 300
+            }
+          ],
+          "scope": "Complete finite binary closed-word enumeration with no adjacent11, trace identity and primitive orbit divisibility. Does not itself certify local realizability in nilpotent groups or global infinite density.",
+          "status": "pass",
+          "word_lengths": [
+            1,
+            12
+          ]
+        }
+      },
+      "family_count": 9,
+      "source_programs_executed": 0,
+      "source_theorems_verified": false,
+      "total_assertions": 62844
+    },
+    "source_programs_executed": 0,
+    "source_theorems_verified": false,
+    "stdout": "{\"family_count\": 9, \"total_assertions\": 62844, \"source_programs_executed\": 0, \"source_theorems_verified\": false, \"automatic_promotions\": 0, \"composable\": false}\n{\"family\": \"full_modular_rank_cycles\", \"status\": \"pass\", \"assertions\": 104, \"primes\": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101], \"scope\": \"Complete finite recurrence-state cycles for26 primes<=101, not an all-prime rank proof. The p=5 Lucas nondivisor conclusion is exact because a full state cycle has no zero.\"}\n{\"family\": \"literal_rank_parity_valuation_and_n1_failures\", \"status\": \"source-literal-failure-preserved\", \"assertions\": 4, \"failures\": [{\"lines\": [344, 347], \"prime\": 2, \"phi\": 3, \"lambda_rank\": 3, \"scope\": \"Printed p!=5 includes2; proof378 excludes2.\"}, {\"lines\": [602, 603], \"prime\": 11, \"lambda_rank\": 5, \"p_part_L5\": 11, \"scope\": \"Odd finite Lucas rank does not imply constant local sequence.\"}, {\"lines\": [435, 442], \"prime\": 7, \"rank\": 4, \"odd_multiplier\": 7, \"actual_p_part_L28\": 49, \"printed_parenthesized_exponent_predicts\": 1}, {\"lines\": [591, 600], \"prime\": 7, \"n\": 1, \"actual_transform\": 1, \"scope\": \"Displayed zero when r does not divide n needs the separately written n=1 exception.\"}]}\n{\"family\": \"actual_recurrence_prefix_repairs_and_signs\", \"status\": \"pass\", \"assertions\": 130, \"indices\": [1, 800], \"primes\": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101], \"scope\": \"LCM of reduced denominators over explicit800-term prefixes. Agreement is bounded evidence, not proof that no later denominator occurs.\"}\n{\"family\": \"guarded_valuation_formulas\", \"status\": \"pass\", \"assertions\": 40000, \"scope\": \"Actual values n1..800,p<=101; correct c+vp(k) formula is separate from literal parenthesized439.\"}\n{\"family\": \"literal_lucas_repair_missing_two\", \"status\": \"source-literal-failure-preserved\", \"assertions\": 3, \"source_lines\": [618, 624], \"witnesses\": [{\"prime\": 7, \"rank\": 4, \"transform_index\": 8, \"reduced_denominator\": 4, \"printed_rank_over_gcd\": 2}, {\"prime\": 3, \"rank\": 2, \"transform_index\": 4, \"reduced_denominator\": 2, \"printed_rank_over_gcd\": 1}, {\"prime\": 23, \"rank\": 12, \"transform_index\": 24, \"reduced_denominator\": 12, \"printed_rank_over_gcd\": 6}], \"scope\": \"Denominator witnesses refute literal intermediate623. Main theorem515\\u2013527 gives correct rank repair for these primes; no refutation of that theorem.\"}\n{\"family\": \"independent_rank_models_sparse_transform_and_repair\", \"status\": \"pass\", \"assertions\": 20176, \"model_count\": 104, \"indices\": [1, 192], \"scope\": \"Abstract rank receivers,gcd(p,r)=1,p odd,r>=2,e>=1. All finite model transforms and prefix repairs agree; accompanying hand derivation supplies the general algebra conditional on the valuation shape, not the imported recurrence valuation theorem.\"}\n{\"family\": \"exceptional_prime_transforms\", \"status\": \"pass\", \"assertions\": 2400, \"indices\": [1, 800], \"scope\": \"Lucas2,Fibonacci2/5; actual recurrence M\\u00f6bius transforms versus every printed exceptional coefficient. Negative Lucas6 persists under every positive multiplier.\"}\n{\"family\": \"trace_and_golden_mean_periodic_words\", \"status\": \"pass\", \"assertions\": 25, \"word_lengths\": [1, 12], \"scope\": \"Complete finite binary closed-word enumeration with no adjacent11, trace identity and primitive orbit divisibility. Does not itself certify local realizability in nilpotent groups or global infinite density.\"}\n{\"family\": \"conditional_density_arithmetic\", \"status\": \"pass\", \"assertions\": 2, \"reduced_classes\": [1, 3, 7, 9, 11, 13, 17, 19], \"scope\": \"Finite residue arithmetic conditional on PNT in arithmetic progressions and separately imported Lagarias prime-divisor density2/3. No density estimate from finite prime frequencies; original papers/erratum unverified.\"}\n"
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false,
+  "supplementary_programs": [
+    {
+      "code": "import json\nfrom pathlib import Path\nL=[2,1]\nfor n in range(2,29):L.append(L[-1]+L[-2])\ndef a(n):\n x=L[n];out=1\n while x%7==0:x//=7;out*=7\n return out\nactual=a(2)-a(4)-a(14)+a(28)\nshifted=a(28)-a(4)\nprinted=a(7)-a(1)\nassert actual==42\nassert shifted==42\nassert printed==0\nassert actual!=printed\nresult=dict(family='literal_AB_missing_rank_index',status='source-literal-failure-preserved',assertions=4,p=7,r=4,s=7,n=28,actual_M28=actual,shifted_sum=shifted,printed_unshifted_sum=printed,source_lines=[629,635],scope='Source634 uses a_d rather than a_(r*d). For admissible odd s7,r4,actual transform42 differs from printed0. The shifted sum and general conditional model agree; no main theorem refutation.')\nwith Path('/tmp/poly-september-0240-root24544-ab-control-final.json').open('x')as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(result,sort_keys=True))\n",
+      "code_sha256": "53ae2a6a8c8bada8333754622a7cc67ffe60f41ff56d56719b8d5c934a4479dd",
+      "full_code_tool": "aa1ed3",
+      "full_result_tool": "30d0ca",
+      "results": {
+        "actual_M28": 42,
+        "assertions": 4,
+        "family": "literal_AB_missing_rank_index",
+        "n": 28,
+        "p": 7,
+        "printed_unshifted_sum": 0,
+        "r": 4,
+        "s": 7,
+        "scope": "Source634 uses a_d rather than a_(r*d). For admissible odd s7,r4,actual transform42 differs from printed0. The shifted sum and general conditional model agree; no main theorem refutation.",
+        "shifted_sum": 42,
+        "source_lines": [
+          629,
+          635
+        ],
+        "status": "source-literal-failure-preserved"
+      }
+    }
+  ]
+}

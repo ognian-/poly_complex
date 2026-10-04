@@ -1,0 +1,248 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json,hashlib,itertools,math\nfrom fractions import Fraction as F\nfrom pathlib import Path\nr=Path('literature/september-2026');h=lambda b:hashlib.sha256(b).hexdigest();checks=[]\ndef rec(name,observations,tests):\n assert all(tests);checks.append(dict(name=name,observations=observations,assertions=len(tests),passed=True))\nts=[]\nfor rho,a,b,x,y in itertools.product([F(-3,4),F(0),F(3,4)],[F(1,2),F(2)],[F(1),F(3)],range(-2,3),range(-2,3)):\n val=a*a*x*x+2*rho*a*b*x*y+b*b*y*y;bound=(1-abs(rho))*min(a*a,b*b)*(x*x+y*y);ts.extend([val>=bound,a*a*b*b*(1-rho*rho)>0])\nrec('23028 elliptic PSD contraction and literal sign guard',{'outer_product_models':len(ts)//2,'source_sign_shadow':'theta5-diffusion3-f2=0; printed plus f is4','differentiated_drift':'partial_v(c G_v)=c J_v for constant c; deleting it changes the operator','scope':'Finite coefficient/concavity kernels; no free-boundary or Holder theorem certified.'},ts+[5-3-2==0,5-3+2==4,F(1,4)**6<1])\nts=[]\nfor d,n,m in itertools.product(range(1,4),[F(2),F(5,2),F(29,10)],[F(6,5),F(3,2),F(19,10)]):\n a=d*n+4;b=d*(m-1)+2;e=2*(n+2-2*m)/(d*(n+1-m)+2);ts.extend([a>b>1,(n+e)/a==(m-1+e)/b,(4+d*n/2)/(n/2)==d+8/n,(2+d*(m-1)/2)/((m-1)/2)==d+4/(m-1)])\nal,ga,m,d=F(-1,2),F(-11,10),F(3,2),1;left=-(m-1)*(al+m)/(al+1)-(ga+d*(al+m-1)+2)*(m-1)**2/((al+1)*(d*(m-1)+2));right=-(m-1)**2*(ga+2*(al+1)/(m-1)+d)/((al+1)*(d*(m-1)+2))\nrec('23022 independent crossover and printed mass cancellation',{'parameter_grid':27,'literal_mass_sides':[str(left),str(right)],'scope':'Exact scaling and one native false identity; no counterexample PDE solution or higher-dimensional existence proved.'},ts+[left!=right,F(1,2)**6<1])\ndef cycles_through_edge(adj,u,v):\n return{frozenset([u,v,x,y])for x in adj[v]-{u}for y in(adj[x]-{u,v})if u in adj[y]and len({u,v,x,y})==4}\ncounts=[]\nfor s in [6,8,10]:\n vs=list(itertools.product(range(s),range(2)));A={v:{((v[0]+1)%s,v[1]),((v[0]-1)%s,v[1]),(v[0],1-v[1])}for v in vs};C=cycles_through_edge(A,(0,0),(1,0));counts.append(len(C));assert all((0,1)in c and(1,1)in c for c in C)\nvs=list(itertools.product(range(2),repeat=3));es={tuple(sorted((a,b)))for a in vs for b in vs if sum(x!=y for x,y in zip(a,b))==1};pairs=[(e,f)for e in es for f in es if not set(e)&set(f)];sep=[any(e[0][i]==e[1][i]and f[0][i]==f[1][i]and e[0][i]!=f[0][i]for i in range(3))for e,f in pairs]\nrec('23031 prescribed four-cycle obstruction and small-cube separation',{'prism_cycle_counts':counts,'ordered_independent_Q3_pairs':len(pairs),'scope':'Three prisms and Q3 only; no imported Hamilton theorem or general complexity proof.'},[counts==[1,1,1],len(pairs)==84,*sep])\nts=[]\nfor n in range(2,17):\n psi=2-F(2,n);w=1/(1-psi/2)**2;ts.extend([w==n*n,0<psi<2])\nfor th in [F(1),F(1,2),F(1,4),F(3,4)]:\n s=2/th;B=1/(s-1);E=B+1;ts.extend([E/2==1/(2-th),B==th/(2-th)])\nrec('23007 dual endpoint and convergence quantifiers',{'all_parameter_shadow':'psi(x)=2-2x is bounded on(0,1), inverse w=x^-2 is unbounded','H1_rate':'takes the square root of the energy rate; fixed-horizon stability precedes sup-delta/time asymptotics','scope':'Finite Tsallis inversions and rate identities plus elementary explicit endpoint shadow; no obstacle PDE proof.'},ts+[1-F(3,2)<0,F(25,3)>F(10,3)])\ndef mutate(B,k):\n return tuple(tuple(-B[i][j]if i==k or j==k else B[i][j]+(abs(B[i][k])*B[k][j]+B[i][k]*abs(B[k][j]))//2 for j in range(len(B)))for i in range(len(B)))\nts=[]\nfor weights in itertools.product([-3,-2,2,3],repeat=3):\n a,b,c=weights;B=((0,a,b),(-a,0,c),(-b,-c,0))\n for k in range(3):M=mutate(B,k);ts.extend([mutate(M,k)==B,all(M[i][j]==-M[j][i]for i in range(3)for j in range(3))])\nrec('23018 signed mutation involution with global-exit boundary',{'rank3_weight_matrices':64,'reduced_word_guard':'Two repeated labels return immediately; depth-three no-return says nothing about longer words.','scope':'Finite independent half-sum mutation formula; no universal exit/cycle-uniqueness theorem.'},ts)\ndef sig(v,k):return sum((math.prod(v[i]for i in a)for a in itertools.combinations(range(len(v)),k)),F(0))\nts=[]\nfor v,k,l in [([1,2,3,4],3,2),([1,2,3,4,5],4,2),([2,3,5,7,11],4,3)]:\n f=sig(v,k)/sig(v,l)\n for t in [F(1,3),F(2),F(5)]:ts.append(sig([t*x for x in v],k)/sig([t*x for x in v],l)==t**(k-l)*f)\ny,rho=F(1,10),F(1,100)\nrec('23006 quotient homogeneity and propagation initialization debt',{'homogeneity_samples':9,'known_ball':'B_(rho/2)(y)','literal_start_ball':'B_rho(2y)','frozen_decoding_replacements':341,'scope':'Finite positive-branch homogeneity and geometry only; imported viscosity/Savin kernels and undecoded source remain unverified.'},ts+[abs(2*y-y)+rho>rho/2,2*3>5,not 2*3>6])\nmoment=lambda n:0 if n%2 else math.prod(range(1,n,2))\npolys=[[1],[0,1],[-1,0,1],[0,-3,0,1],[3,0,-6,0,1]];ts=[]\nfor i,a in enumerate(polys):\n for j,b in enumerate(polys):v=sum(x*y*moment(u+v)for u,x in enumerate(a)for v,y in enumerate(b));ts.append(v==(math.factorial(i)if i==j else 0))\nenergies=[(str(t),str(t*t),str(t-t*t))for t in [F(1,4),F(1,2),F(3,4),F(1)]]\nrec('23001 exact Hermite normalization and retained temporal-noise energy',{'orthogonality_pairs':25,'full_projection_discarded_energies':energies,'scope':'Five Gaussian Hermite polynomials and four constant-mode energies; complex training error and full SPDE solution remain unverified.'},ts+[F(1,2)-F(1,2)**2==F(1,4),F(1,2)**2!=F(1,2)])\nS15=list(range(8))+list(range(9,16));L15=math.lcm(*(math.comb(34,k)for k in S15));S41=[k for k in range(44)if k not in [22,29,30]];L41=math.lcm(*(math.comb(90,k)for k in S41));U=766024327774557453740639808106800;extra=[];ts=[]\nfor t,last in [(0,125),(1,124),(2,124)]:\n for row in range(122,last+1):\n  # Fresh exact n41 restricted-prefix enumeration; archive stops at121.\n  count=min(row//2+1,41+t);coeff=[math.comb(row,k)for k in range(count)];best=min(math.lcm(*(v for k,v in enumerate(coeff)if k not in omitted))for omitted in itertools.combinations(range(count),count-41));extra.append({'defect_bound':t,'row':row,'minimum':str(best)});ts.append(best>=U if t else best>=U)\nrec('23024 native hole witnesses and separate restricted-cost cutoff',{'n15_cost':L15,'n41_cost':str(L41),'fresh_n41_extra_row_cases':extra,'scope':'Exact native witnesses and ten extra n41 row/constraint minima; no analytic PNT/asymptotic theorem or automatic promotion.'},ts+[L15==72382733280,L41==235699793161402293458658402494400,F(U,L41)==F(13,4),math.comb(122,40)>L41,math.comb(122,40)<=U,all(math.comb(j,0)==1 for j in range(20)),len(S41)==41,1+max(S41)-41==3])\nreplay=json.load(open('/tmp/poly-september-0197-root-reader-replays.json'));code=Path(__file__).read_text();out=dict(schema='SeptemberLocalControlReceipt-v1',phase='jh',code=code,code_sha256=h(code.encode()),controls=checks,reader_script_replays=replay['reader_scripts'],helper_control_replays=replay['helper_control_replays'],support_reader_control_replay=replay['support_reader_control_replay'],scope='Eight independent bounded root families, six inspected direct scripts,20 helper families and8 support-only families. Companion families are not independent training data; source theorems remain unverified.',automatic_promotions=0,composable=False)\nwith(r/'reviews/resume-20261003-phase-jh-local-controls.json').open('x')as f:json.dump(out,f,indent=2,sort_keys=True);f.write('\\n')\nprint('passed',len(checks),'root families',sum(x['assertions']for x in checks),'root assertions')\n",
+  "code_sha256": "b3606291218636eb9f2979065e024ed8693c17b3a6f53b75c48d7604b5598993",
+  "composable": false,
+  "controls": [
+    {
+      "assertions": 603,
+      "name": "23028 elliptic PSD contraction and literal sign guard",
+      "observations": {
+        "differentiated_drift": "partial_v(c G_v)=c J_v for constant c; deleting it changes the operator",
+        "outer_product_models": 300,
+        "scope": "Finite coefficient/concavity kernels; no free-boundary or Holder theorem certified.",
+        "source_sign_shadow": "theta5-diffusion3-f2=0; printed plus f is4"
+      },
+      "passed": true
+    },
+    {
+      "assertions": 110,
+      "name": "23022 independent crossover and printed mass cancellation",
+      "observations": {
+        "literal_mass_sides": [
+          "-59/50",
+          "-19/50"
+        ],
+        "parameter_grid": 27,
+        "scope": "Exact scaling and one native false identity; no counterexample PDE solution or higher-dimensional existence proved."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 86,
+      "name": "23031 prescribed four-cycle obstruction and small-cube separation",
+      "observations": {
+        "ordered_independent_Q3_pairs": 84,
+        "prism_cycle_counts": [
+          1,
+          1,
+          1
+        ],
+        "scope": "Three prisms and Q3 only; no imported Hamilton theorem or general complexity proof."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 40,
+      "name": "23007 dual endpoint and convergence quantifiers",
+      "observations": {
+        "H1_rate": "takes the square root of the energy rate; fixed-horizon stability precedes sup-delta/time asymptotics",
+        "all_parameter_shadow": "psi(x)=2-2x is bounded on(0,1), inverse w=x^-2 is unbounded",
+        "scope": "Finite Tsallis inversions and rate identities plus elementary explicit endpoint shadow; no obstacle PDE proof."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 384,
+      "name": "23018 signed mutation involution with global-exit boundary",
+      "observations": {
+        "rank3_weight_matrices": 64,
+        "reduced_word_guard": "Two repeated labels return immediately; depth-three no-return says nothing about longer words.",
+        "scope": "Finite independent half-sum mutation formula; no universal exit/cycle-uniqueness theorem."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 12,
+      "name": "23006 quotient homogeneity and propagation initialization debt",
+      "observations": {
+        "frozen_decoding_replacements": 341,
+        "homogeneity_samples": 9,
+        "known_ball": "B_(rho/2)(y)",
+        "literal_start_ball": "B_rho(2y)",
+        "scope": "Finite positive-branch homogeneity and geometry only; imported viscosity/Savin kernels and undecoded source remain unverified."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 27,
+      "name": "23001 exact Hermite normalization and retained temporal-noise energy",
+      "observations": {
+        "full_projection_discarded_energies": [
+          [
+            "1/4",
+            "1/16",
+            "3/16"
+          ],
+          [
+            "1/2",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "3/4",
+            "9/16",
+            "3/16"
+          ],
+          [
+            "1",
+            "1",
+            "0"
+          ]
+        ],
+        "orthogonality_pairs": 25,
+        "scope": "Five Gaussian Hermite polynomials and four constant-mode energies; complex training error and full SPDE solution remain unverified."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 18,
+      "name": "23024 native hole witnesses and separate restricted-cost cutoff",
+      "observations": {
+        "fresh_n41_extra_row_cases": [
+          {
+            "defect_bound": 0,
+            "minimum": "519350141024463444033647638480901918968800",
+            "row": 122
+          },
+          {
+            "defect_bound": 0,
+            "minimum": "6206769077536825069582069523236585312200",
+            "row": 123
+          },
+          {
+            "defect_bound": 0,
+            "minimum": "30785574624582652345127064835253463148512",
+            "row": 124
+          },
+          {
+            "defect_bound": 0,
+            "minimum": "30541244667244694786832405590529229314000",
+            "row": 125
+          },
+          {
+            "defect_bound": 1,
+            "minimum": "16753230355627853033343472209061352224800",
+            "row": 122
+          },
+          {
+            "defect_bound": 1,
+            "minimum": "6206769077536825069582069523236585312200",
+            "row": 123
+          },
+          {
+            "defect_bound": 1,
+            "minimum": "30785574624582652345127064835253463148512",
+            "row": 124
+          },
+          {
+            "defect_bound": 2,
+            "minimum": "16753230355627853033343472209061352224800",
+            "row": 122
+          },
+          {
+            "defect_bound": 2,
+            "minimum": "6206769077536825069582069523236585312200",
+            "row": 123
+          },
+          {
+            "defect_bound": 2,
+            "minimum": "30785574624582652345127064835253463148512",
+            "row": 124
+          }
+        ],
+        "n15_cost": 72382733280,
+        "n41_cost": "235699793161402293458658402494400",
+        "scope": "Exact native witnesses and ten extra n41 row/constraint minima; no analytic PNT/asymptotic theorem or automatic promotion."
+      },
+      "passed": true
+    }
+  ],
+  "helper_control_replays": [
+    {
+      "code_sha256": "d7a9018c116ac69c2a7dd9cd440a7df7abe63ac4d3fb34fb6bc3e352fa4677bf",
+      "executed_code_sha256": "d7a9018c116ac69c2a7dd9cd440a7df7abe63ac4d3fb34fb6bc3e352fa4677bf",
+      "families": 11,
+      "output_tail_not_executed": true,
+      "paper_id": "2609.23007v1",
+      "reader_state_import_replaced": false,
+      "receipt_mathematics_exact": true,
+      "source_program_execution": false
+    },
+    {
+      "code_sha256": "1f0f0f7b6210c1f3af02ba04d31f4339af98c00d2165dca5b8ed9eb78ac9e491",
+      "executed_code_sha256": "5b8e856a31b94c66477787489c1b9985e5444a3eb33ec4f5b50fcd3935c379ce",
+      "families": 9,
+      "output_tail_not_executed": true,
+      "paper_id": "2609.23024v1",
+      "reader_state_import_replaced": true,
+      "receipt_mathematics_exact": true,
+      "source_program_execution": false
+    }
+  ],
+  "phase": "jh",
+  "reader_script_replays": [
+    {
+      "all_assertions_passed": true,
+      "code_sha256": "b59057fcce0f0815b8eafe518c916d3a1aeb4b5bc2f6f2c57af7f33b42a9ebed",
+      "paper_id": "2609.23001v1",
+      "receipt_mathematics_exact": true,
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "code_sha256": "2b5fca20a4e4f6ec7065f567ab6d3b1ebaeeefbd3154526d91b447a423b3ceed",
+      "paper_id": "2609.23006v1",
+      "receipt_mathematics_exact": true,
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "code_sha256": "ab62e84e5bc9a63e1ad072195d3370017ace88c1a09a0e2676d3ca9061eb507c",
+      "paper_id": "2609.23018v1",
+      "receipt_mathematics_exact": true,
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "code_sha256": "2a7585f82b74321f09e1f52ab1142fbd08197b594a51191b22e2e8a40ce7c134",
+      "paper_id": "2609.23022v1",
+      "receipt_mathematics_exact": true,
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "code_sha256": "a24d349d4cc86dfd91f76a6e7b09d0425648f34b314048c79a986b1a71e4a3a3",
+      "paper_id": "2609.23028v1",
+      "receipt_mathematics_exact": true,
+      "source_program_execution": false
+    },
+    {
+      "all_assertions_passed": true,
+      "code_sha256": "47155ff8537c09332358722990ff0a61417b599450af6669a863375da6e8603b",
+      "paper_id": "2609.23031v1",
+      "receipt_mathematics_exact": true,
+      "source_program_execution": false
+    }
+  ],
+  "schema": "SeptemberLocalControlReceipt-v1",
+  "scope": "Eight independent bounded root families, six inspected direct scripts,20 helper families and8 support-only families. Companion families are not independent training data; source theorems remain unverified.",
+  "support_reader_control_replay": {
+    "code_sha256": "093db3e871a466ae326a7723137cb7edfceed869791262029b945f139eb0b613",
+    "families": 8,
+    "paper_id": "2609.23024v1",
+    "primary_hypotheses_consumed": false,
+    "receipt_mathematics_exact": true,
+    "source_program_execution": false
+  }
+}

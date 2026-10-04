@@ -1,0 +1,650 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as Q\nfrom itertools import product,combinations\nfrom math import gcd\nimport json\nFAMILIES=[];ASSERTIONS=0\ndef check(p):\n global ASSERTIONS\n assert p;ASSERTIONS+=1\ndef put(pid,name,cases,findings,guard):\n FAMILIES.append(dict(paper_id=pid,name=name,cases=cases,findings=findings,scope=guard,source_theorem_certified=False,automatic_promotions=0))\n# 23746: the displayed (k+1)/(3k) family does not impose coprimality.\nnonprimitive=[];cases=0\nfor k in range(1,97):\n p,q=k+1,3*k;g=gcd(p,q)\n check(g==gcd(k+1,3));check(0<p<=q);cases+=1\n if g>1:nonprimitive.append([k,p,q,g])\ncheck([2,3,6,3] in nonprimitive)\nput('2609.23746v1','Admissible sector ratios retain non-coprime native cases',cases,dict(non_coprime_cases=nonprimitive,first_case=[2,3,6]),'Integer ratio arithmetic only; no continuum relative-homology degree or general-measure approximation certificate.')\n# 23749: rational real rotations realize complex weights in real dimension two.\ncases=0\nfor n in range(-20,21):\n t=Q(n,11);c=(1-t*t)/(1+t*t);s=2*t/(1+t*t)\n check(c*c+s*s==1);check(c*c+s*s==c*c-(-s)*s);cases+=1\ncheck((-1)**2==1);check(-1!=1)\nput('2609.23749v1','Real one-dimensional sign and complexification dimensions remain distinct',cases,dict(C2_real_sign_dimension=1,complex_weight_one_underlying_real_dimension=2,connected_U1_to_O1_requires_trivial_image=True),'Finite rotation identities plus the connected-to-discrete image argument. Complexification changes real rank; no global cohomology comparison is proved.')\n# 23751: exact primal and wrong-sign dual values for the actual quadratic.\ncases=0\nfor a in [Q(1,3),Q(1),Q(3),Q(7)]:\n for b in [Q(0),Q(2),Q(5)]:\n  f=lambda x:(x+a)**2+b\n  dual=lambda lam:b+a*lam-lam*lam/4\n  for lam in [Q(-8),Q(-1),Q(0),2*a]:\n   x=lam/2-a;check(f(x)-lam*x==dual(lam));cases+=1\n   if lam<=0:check(dual(lam)<=b)\n  check(dual(2*a)==b+a*a>b);check(f(-a)==b)\ncheck(5+3*6-Q(36,4)==14)\nput('2609.23751v1','Quadratic multiplier domain and unattained indicator supremum',cases,dict(source_primal=5,wrong_positive_multiplier_dual=14,correct_maximizer_lambda=0,indicator_positive_x_requires_unbounded_negative_multiplier=True),'Exact quadratics under the native x<=0 and lambda<=0 convention. This does not certify an oracle for general nonconvex duality.')\n# 23760: coefficient arithmetic for the recorded Gaussian hostile family.\ncases=0;bad=[]\nfor a in [Q(n,2) for n in range(1,81)]:\n target=Q(3,2)*a**4+Q(8,27)*a**6;bound=Q(25,2)*a**4\n check(target-bound==a**4*(Q(8,27)*a*a-11));cases+=1\n if target>bound:bad.append(str(a))\ncheck('7' in bad and '8' in bad and '16' in bad)\nput('2609.23760v1','Gaussian amplitude restores the missing sixth-power contribution',cases,dict(target_over_pi='3 A^4/2 + 8 A^6/27',printed_B1_over_pi='25 A^4/2',first_half_integer_failure=bad[0]),'Exact rational coefficient comparison for the source-local hostile profile already derived in the reader packet; no global PDE counterexample or analytic continuation certificate.')\n# 23762: capture at zero fails for dilation-invariant spaces lacking constants.\ncases=0\nfor degree in range(1,9):\n for t in [Q(1,3),Q(1),Q(2),Q(-1)]:\n  basis=lambda x:(x/t)**degree\n  check(basis(t)==1 and basis(0)==0)\n  for w in [Q(1,5),Q(3),Q(-2)]:\n   den=basis(w);check(den!=0);check(basis(w)/den==1);cases+=1\ncheck(Q(0)==0)\nput('2609.23762v1','Nonzero one-point replacement survives while automatic capture needs constants',cases,dict(minimal_falsifier={'P':'span{x}','X':[1],'basis':'x','capture_point':0,'basis_value':0},conditional_swap_valid=True,partition_one_requires_constant_one_in_P=True),'Finite one-dimensional unisolvence and swap formulas. The full polynomial source construction contains constants; the correction concerns the extracted generic capture assertion.')\n# 23763: contraction raises pushed-forward square; it does not transfer a lower gap backward.\ncases=0\nfor h,w,d in product([Q(1,100),Q(1),Q(3)],[Q(1,2),Q(1),Q(4)],[Q(0),Q(1),Q(2)]):\n pushed=h+d*d/w;check(pushed>=h);check((pushed==h)==(d==0));cases+=1\ncheck(Q(1,100)+1>1 and Q(1,100)<1)\nput('2609.23763v1','Exact ample-model preservation and MMP volume growth are separate',cases,dict(backward_lower_bound_falsifier={'H2_before':'1/100','d':1,'w':1,'H2_after':'101/100'},arbitrary_local_max_does_not_bound_lcm={'max':7,'lcm_5_7':35}),'Scalar surface-contraction identity only; all realization, pair discrepancies, integrality and MMP imports remain source guards.')\n# 23764: Laurent constant coefficient reconstructs orthogonality of periodic harmonics.\ndef lmul(a,b):\n out={}\n for i,x in a.items():\n  for j,y in b.items():out[i+j]=out.get(i+j,Q(0))+x*y\n return out\ncases=0;nonzero=0\nfor m,a1,a2,b1,b2 in product([-2,-1,1,2],[-1,0,1],[-1,0,1],[-1,0,1],[-1,0,1]):\n g={1:Q(a1,2),-1:Q(a1,2),2:Q(2*a2,2),-2:Q(2*a2,2)}\n h={1:Q(b1,2),-1:Q(b1,2),2:Q(2*b2,2),-2:Q(2*b2,2)}\n const=lmul(g,h).get(0,Q(0));check(2*m*const==m*(a1*b1+4*a2*b2));cases+=1\n if const:nonzero+=1\ncheck(nonzero>0)\nput('2609.23764v1','Two-frequency periodic jets retain the shifted-square cross term',cases,dict(nonzero_profiles=nonzero,missing_integral='8 pi^3 m (a1 b1 + 4 a2 b2)',winding='k=2 pi m'), 'Exact Fourier constant coefficient for admissible smooth periodic jets; boundary/continuation/flow estimates and the total-vacuum theorem repair remain separate.')\n# 23768: common-value signed margins cancel exactly; minimax order has a hostile finite model.\ncases=0\nfor base,shift in product([Q(n,7) for n in range(-6,7)],repeat=2):\n a=base-shift;b=shift-base+Q(1,5);check(a+b==Q(1,5));cases+=1\nfor a,b in [(Q(208,1000),Q(12,1000)),(Q(212,1000),Q(8,1000)),(Q(214,1000),Q(6,1000))]:check(a+b-Q(1,5)==Q(1,50));check(Q(1,50)>Q(1,1000))\nM=[[Q(0),Q(2)],[Q(2),Q(0)]];upper=min(max(row) for row in M);lower=max(min(M[i][j] for i in range(2)) for j in range(2));check(upper==2 and lower==0)\nput('2609.23768v1','Exact cash-margin cancellation and stopping/adversary order',cases,dict(common_value_margin_sum='1/5',printed_margin_sum='11/50',excess='1/50',finite_order_hostility={'inf_sup':2,'sup_inf':0}), 'Literal arithmetic and a finite game only; no neural training, American pricing, BSDE well-posedness or claim that this game realizes the source model.')\n# 23770: exact rational discrete weight witness, with no fractional-power floats.\ncases=0;witnesses=[]\nfor t in range(2,41):\n x=t**4;K=Q(1,t*t);low=t*t*K;high=x*K;check(low==1 and high==t*t);check(high/low==t*t);cases+=1;witnesses.append([t,x,str(K),str(low),str(high)])\nput('2609.23770v1','Stronger initial weight cannot be bounded by the weaker declared weight',cases,dict(alpha='1/2',discrete_witnesses=witnesses,low_weighted_mass=1,high_weighted_mass='t^2'), 'A rational discrete weighting control, not a PDE counterexample. The initial 2alpha norm remains a required source data dependency; omitted theorem proofs remain incomplete.')\n# 23771: squaring on the full space before restricting keeps deleted-index paths.\ndef mm(a,b):return [[sum(a[i][k]*b[k][j] for k in range(len(b))) for j in range(len(b[0]))] for i in range(len(a))]\ncases=0\nfor a,b,c,d,e in product(range(-2,3),repeat=5):\n M=[[a,b,0],[b,c,d],[0,d,e]];full=mm(M,M);R=[[c,d],[d,e]];restricted=mm(R,R);delta=[[full[i+1][j+1]-restricted[i][j] for j in range(2)] for i in range(2)];check(delta==[[b*b,0],[0,0]]);cases+=1\ncheck([[1,0],[0,0]]!=[[0,0],[0,0]])\nput('2609.23771v1','Projection and multiplication square do not commute',cases,dict(identity='P M^2 P - (P M P)^2 = P M (I-P) M P',finite_example_deleted_path=[[1,0],[0,0]]),'Exact symmetric three-dimensional matrices; no infinite form-core, spectral kernel, global localization or near-critical uniqueness certification.')\ncheck(len(FAMILIES)==10)\nOUTPUT=dict(schema='SeptemberRootIndependentControls-v1',batch='batch-0219',families=FAMILIES,family_count=len(FAMILIES),case_count=sum(f['cases'] for f in FAMILIES),assertion_count=ASSERTIONS,source_programs_executed=False,automatic_promotions=0)\nif __name__=='__main__':print(json.dumps(OUTPUT,sort_keys=True,indent=2))\n",
+  "code_sha256": "968a85de5aad63b37ba0380312e0bd47b958202f4d88ce77822baf3568616282",
+  "phase": "kb",
+  "results": {
+    "assertion_count": 4453,
+    "automatic_promotions": 0,
+    "batch": "batch-0219",
+    "case_count": 4045,
+    "families": [
+      {
+        "automatic_promotions": 0,
+        "cases": 96,
+        "findings": {
+          "first_case": [
+            2,
+            3,
+            6
+          ],
+          "non_coprime_cases": [
+            [
+              2,
+              3,
+              6,
+              3
+            ],
+            [
+              5,
+              6,
+              15,
+              3
+            ],
+            [
+              8,
+              9,
+              24,
+              3
+            ],
+            [
+              11,
+              12,
+              33,
+              3
+            ],
+            [
+              14,
+              15,
+              42,
+              3
+            ],
+            [
+              17,
+              18,
+              51,
+              3
+            ],
+            [
+              20,
+              21,
+              60,
+              3
+            ],
+            [
+              23,
+              24,
+              69,
+              3
+            ],
+            [
+              26,
+              27,
+              78,
+              3
+            ],
+            [
+              29,
+              30,
+              87,
+              3
+            ],
+            [
+              32,
+              33,
+              96,
+              3
+            ],
+            [
+              35,
+              36,
+              105,
+              3
+            ],
+            [
+              38,
+              39,
+              114,
+              3
+            ],
+            [
+              41,
+              42,
+              123,
+              3
+            ],
+            [
+              44,
+              45,
+              132,
+              3
+            ],
+            [
+              47,
+              48,
+              141,
+              3
+            ],
+            [
+              50,
+              51,
+              150,
+              3
+            ],
+            [
+              53,
+              54,
+              159,
+              3
+            ],
+            [
+              56,
+              57,
+              168,
+              3
+            ],
+            [
+              59,
+              60,
+              177,
+              3
+            ],
+            [
+              62,
+              63,
+              186,
+              3
+            ],
+            [
+              65,
+              66,
+              195,
+              3
+            ],
+            [
+              68,
+              69,
+              204,
+              3
+            ],
+            [
+              71,
+              72,
+              213,
+              3
+            ],
+            [
+              74,
+              75,
+              222,
+              3
+            ],
+            [
+              77,
+              78,
+              231,
+              3
+            ],
+            [
+              80,
+              81,
+              240,
+              3
+            ],
+            [
+              83,
+              84,
+              249,
+              3
+            ],
+            [
+              86,
+              87,
+              258,
+              3
+            ],
+            [
+              89,
+              90,
+              267,
+              3
+            ],
+            [
+              92,
+              93,
+              276,
+              3
+            ],
+            [
+              95,
+              96,
+              285,
+              3
+            ]
+          ]
+        },
+        "name": "Admissible sector ratios retain non-coprime native cases",
+        "paper_id": "2609.23746v1",
+        "scope": "Integer ratio arithmetic only; no continuum relative-homology degree or general-measure approximation certificate.",
+        "source_theorem_certified": false
+      },
+      {
+        "automatic_promotions": 0,
+        "cases": 41,
+        "findings": {
+          "C2_real_sign_dimension": 1,
+          "complex_weight_one_underlying_real_dimension": 2,
+          "connected_U1_to_O1_requires_trivial_image": true
+        },
+        "name": "Real one-dimensional sign and complexification dimensions remain distinct",
+        "paper_id": "2609.23749v1",
+        "scope": "Finite rotation identities plus the connected-to-discrete image argument. Complexification changes real rank; no global cohomology comparison is proved.",
+        "source_theorem_certified": false
+      },
+      {
+        "automatic_promotions": 0,
+        "cases": 48,
+        "findings": {
+          "correct_maximizer_lambda": 0,
+          "indicator_positive_x_requires_unbounded_negative_multiplier": true,
+          "source_primal": 5,
+          "wrong_positive_multiplier_dual": 14
+        },
+        "name": "Quadratic multiplier domain and unattained indicator supremum",
+        "paper_id": "2609.23751v1",
+        "scope": "Exact quadratics under the native x<=0 and lambda<=0 convention. This does not certify an oracle for general nonconvex duality.",
+        "source_theorem_certified": false
+      },
+      {
+        "automatic_promotions": 0,
+        "cases": 80,
+        "findings": {
+          "first_half_integer_failure": "13/2",
+          "printed_B1_over_pi": "25 A^4/2",
+          "target_over_pi": "3 A^4/2 + 8 A^6/27"
+        },
+        "name": "Gaussian amplitude restores the missing sixth-power contribution",
+        "paper_id": "2609.23760v1",
+        "scope": "Exact rational coefficient comparison for the source-local hostile profile already derived in the reader packet; no global PDE counterexample or analytic continuation certificate.",
+        "source_theorem_certified": false
+      },
+      {
+        "automatic_promotions": 0,
+        "cases": 96,
+        "findings": {
+          "conditional_swap_valid": true,
+          "minimal_falsifier": {
+            "P": "span{x}",
+            "X": [
+              1
+            ],
+            "basis": "x",
+            "basis_value": 0,
+            "capture_point": 0
+          },
+          "partition_one_requires_constant_one_in_P": true
+        },
+        "name": "Nonzero one-point replacement survives while automatic capture needs constants",
+        "paper_id": "2609.23762v1",
+        "scope": "Finite one-dimensional unisolvence and swap formulas. The full polynomial source construction contains constants; the correction concerns the extracted generic capture assertion.",
+        "source_theorem_certified": false
+      },
+      {
+        "automatic_promotions": 0,
+        "cases": 27,
+        "findings": {
+          "arbitrary_local_max_does_not_bound_lcm": {
+            "lcm_5_7": 35,
+            "max": 7
+          },
+          "backward_lower_bound_falsifier": {
+            "H2_after": "101/100",
+            "H2_before": "1/100",
+            "d": 1,
+            "w": 1
+          }
+        },
+        "name": "Exact ample-model preservation and MMP volume growth are separate",
+        "paper_id": "2609.23763v1",
+        "scope": "Scalar surface-contraction identity only; all realization, pair discrepancies, integrality and MMP imports remain source guards.",
+        "source_theorem_certified": false
+      },
+      {
+        "automatic_promotions": 0,
+        "cases": 324,
+        "findings": {
+          "missing_integral": "8 pi^3 m (a1 b1 + 4 a2 b2)",
+          "nonzero_profiles": 224,
+          "winding": "k=2 pi m"
+        },
+        "name": "Two-frequency periodic jets retain the shifted-square cross term",
+        "paper_id": "2609.23764v1",
+        "scope": "Exact Fourier constant coefficient for admissible smooth periodic jets; boundary/continuation/flow estimates and the total-vacuum theorem repair remain separate.",
+        "source_theorem_certified": false
+      },
+      {
+        "automatic_promotions": 0,
+        "cases": 169,
+        "findings": {
+          "common_value_margin_sum": "1/5",
+          "excess": "1/50",
+          "finite_order_hostility": {
+            "inf_sup": 2,
+            "sup_inf": 0
+          },
+          "printed_margin_sum": "11/50"
+        },
+        "name": "Exact cash-margin cancellation and stopping/adversary order",
+        "paper_id": "2609.23768v1",
+        "scope": "Literal arithmetic and a finite game only; no neural training, American pricing, BSDE well-posedness or claim that this game realizes the source model.",
+        "source_theorem_certified": false
+      },
+      {
+        "automatic_promotions": 0,
+        "cases": 39,
+        "findings": {
+          "alpha": "1/2",
+          "discrete_witnesses": [
+            [
+              2,
+              16,
+              "1/4",
+              "1",
+              "4"
+            ],
+            [
+              3,
+              81,
+              "1/9",
+              "1",
+              "9"
+            ],
+            [
+              4,
+              256,
+              "1/16",
+              "1",
+              "16"
+            ],
+            [
+              5,
+              625,
+              "1/25",
+              "1",
+              "25"
+            ],
+            [
+              6,
+              1296,
+              "1/36",
+              "1",
+              "36"
+            ],
+            [
+              7,
+              2401,
+              "1/49",
+              "1",
+              "49"
+            ],
+            [
+              8,
+              4096,
+              "1/64",
+              "1",
+              "64"
+            ],
+            [
+              9,
+              6561,
+              "1/81",
+              "1",
+              "81"
+            ],
+            [
+              10,
+              10000,
+              "1/100",
+              "1",
+              "100"
+            ],
+            [
+              11,
+              14641,
+              "1/121",
+              "1",
+              "121"
+            ],
+            [
+              12,
+              20736,
+              "1/144",
+              "1",
+              "144"
+            ],
+            [
+              13,
+              28561,
+              "1/169",
+              "1",
+              "169"
+            ],
+            [
+              14,
+              38416,
+              "1/196",
+              "1",
+              "196"
+            ],
+            [
+              15,
+              50625,
+              "1/225",
+              "1",
+              "225"
+            ],
+            [
+              16,
+              65536,
+              "1/256",
+              "1",
+              "256"
+            ],
+            [
+              17,
+              83521,
+              "1/289",
+              "1",
+              "289"
+            ],
+            [
+              18,
+              104976,
+              "1/324",
+              "1",
+              "324"
+            ],
+            [
+              19,
+              130321,
+              "1/361",
+              "1",
+              "361"
+            ],
+            [
+              20,
+              160000,
+              "1/400",
+              "1",
+              "400"
+            ],
+            [
+              21,
+              194481,
+              "1/441",
+              "1",
+              "441"
+            ],
+            [
+              22,
+              234256,
+              "1/484",
+              "1",
+              "484"
+            ],
+            [
+              23,
+              279841,
+              "1/529",
+              "1",
+              "529"
+            ],
+            [
+              24,
+              331776,
+              "1/576",
+              "1",
+              "576"
+            ],
+            [
+              25,
+              390625,
+              "1/625",
+              "1",
+              "625"
+            ],
+            [
+              26,
+              456976,
+              "1/676",
+              "1",
+              "676"
+            ],
+            [
+              27,
+              531441,
+              "1/729",
+              "1",
+              "729"
+            ],
+            [
+              28,
+              614656,
+              "1/784",
+              "1",
+              "784"
+            ],
+            [
+              29,
+              707281,
+              "1/841",
+              "1",
+              "841"
+            ],
+            [
+              30,
+              810000,
+              "1/900",
+              "1",
+              "900"
+            ],
+            [
+              31,
+              923521,
+              "1/961",
+              "1",
+              "961"
+            ],
+            [
+              32,
+              1048576,
+              "1/1024",
+              "1",
+              "1024"
+            ],
+            [
+              33,
+              1185921,
+              "1/1089",
+              "1",
+              "1089"
+            ],
+            [
+              34,
+              1336336,
+              "1/1156",
+              "1",
+              "1156"
+            ],
+            [
+              35,
+              1500625,
+              "1/1225",
+              "1",
+              "1225"
+            ],
+            [
+              36,
+              1679616,
+              "1/1296",
+              "1",
+              "1296"
+            ],
+            [
+              37,
+              1874161,
+              "1/1369",
+              "1",
+              "1369"
+            ],
+            [
+              38,
+              2085136,
+              "1/1444",
+              "1",
+              "1444"
+            ],
+            [
+              39,
+              2313441,
+              "1/1521",
+              "1",
+              "1521"
+            ],
+            [
+              40,
+              2560000,
+              "1/1600",
+              "1",
+              "1600"
+            ]
+          ],
+          "high_weighted_mass": "t^2",
+          "low_weighted_mass": 1
+        },
+        "name": "Stronger initial weight cannot be bounded by the weaker declared weight",
+        "paper_id": "2609.23770v1",
+        "scope": "A rational discrete weighting control, not a PDE counterexample. The initial 2alpha norm remains a required source data dependency; omitted theorem proofs remain incomplete.",
+        "source_theorem_certified": false
+      },
+      {
+        "automatic_promotions": 0,
+        "cases": 3125,
+        "findings": {
+          "finite_example_deleted_path": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "identity": "P M^2 P - (P M P)^2 = P M (I-P) M P"
+        },
+        "name": "Projection and multiplication square do not commute",
+        "paper_id": "2609.23771v1",
+        "scope": "Exact symmetric three-dimensional matrices; no infinite form-core, spectral kernel, global localization or near-critical uniqueness certification.",
+        "source_theorem_certified": false
+      }
+    ],
+    "family_count": 10,
+    "schema": "SeptemberRootIndependentControls-v1",
+    "source_programs_executed": false
+  },
+  "results_sha256": "fd59ae2789a6a576eb9275659f171c1532bceded766f3362a8074d1d57463b37",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

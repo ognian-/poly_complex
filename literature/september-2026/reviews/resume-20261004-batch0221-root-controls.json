@@ -1,0 +1,253 @@
+{
+  "automatic_promotions": 0,
+  "case_count": 10359,
+  "code": "from fractions import Fraction as F\nfrom itertools import product, permutations\nfrom math import comb, factorial\nimport json\nfrom pathlib import Path\nout={}\ndef save(pid,n,claim,scope,detail):\n assert n>0\n out['2609.'+pid+'v1']=dict(cases=n,claim=claim,scope=scope,result=detail,source_theorem_verified=False)\n# Curvature-minus-four radial mass and contraction of a finite disk dilation.\nn=0\nfor j in range(1,10):\n R=F(j,11);mass=2*R*R/(1-R*R)\n assert mass>0 and mass/(2+mass)==R*R\n for k in range(1,8):\n  a=F(k,9);lhs=a/(1-a*a*R*R);rhs=1/(1-R*R)\n  assert lhs<rhs;n+=1\nsave('23834',n,'Finite radial-mass inversion and strict disk dilation contraction.','Rational radii/scales only; no Fatou or no-wandering proof.',{'radii':9,'scales':7})\n# Observer sees a coin from a latent class; fair replacement stays in that class.\nn=0;examples=[]\nfor a,b,w in product([F(1,4),F(1,2),F(3,4)],repeat=3):\n massA=(a+w*b)/(1+w);massB=1-massA\n postA=(a/(a+w*b),w*b/(a+w*b))\n postB=((1-a)/((1-a)+w*(1-b)),w*(1-b)/((1-a)+w*(1-b)))\n assert sum(postA)==sum(postB)==1\n # A-observation: replace the observed coin by a fair coin in its actual class.\n afterA=postA[0]*(F(1,2)+w*b)/(1+w)+postA[1]*(a+w*F(1,2))/(1+w)\n afterB=postB[0]*(F(1,2)+w*b)/(1+w)+postB[1]*(a+w*F(1,2))/(1+w)\n assert 0<afterA<1 and 0<afterB<1 and massA+massB==1\n joint=massA*afterA\n # Total-expectation reconstruction from the unnormalised class branches.\n direct=(a*(F(1,2)+w*b)+w*b*(a+w*F(1,2)))/(1+w)**2\n assert joint==direct;n+=1\n if afterA!=afterB:examples.append([str(x) for x in (a,b,w,afterA,afterB)])\nsave('23820',n,'Class posterior normalisation reconstructs fair-replacement joint masses.','Finite rational parameters, not the printed theorem proof.',{'nonneutral_examples':len(examples),'first':examples[0]})\n# Pure quaternion multiplication realises the negative Clifford convention.\ndef qm(a,b):\n s,u=a[0],a[1:];t,v=b[0],b[1:]\n return (s*t-sum(x*y for x,y in zip(u,v)),s*v[0]+t*u[0]+u[1]*v[2]-u[2]*v[1],s*v[1]+t*u[1]+u[2]*v[0]-u[0]*v[2],s*v[2]+t*u[2]+u[0]*v[1]-u[1]*v[0])\nn=0\nfor u,v in product(product(range(-1,2),repeat=3),repeat=2):\n ab=qm((0,*u),(0,*v));ba=qm((0,*v),(0,*u));dot=sum(x*y for x,y in zip(u,v))\n assert tuple(x+y for x,y in zip(ab,ba))==(-2*dot,0,0,0);n+=1\nsave('23822',n,'Negative Clifford anticommutator holds in a real quaternion model.','Three-dimensional finite algebra shadow; no holomorphic quadric or leaf-lift certificate.',{'vector_pairs':n})\n# Exact p-variation on a snowflaked radial segment at perfect-cube partitions.\nn=0;rows=[]\nfor j in range(2,9):\n N=j**3\n for p in range(1,7):\n  total=F(N,j**p);assert total==F(j)**(3-p);n+=1\n rows.append({'partition':N,'p2':str(F(N,j*j)),'p4':str(F(N,j**4))})\nsave('23831',n,'Finite snowflake partitions exhibit the variation threshold.','Radial finite metric shadow only; no general groupoid sewing or Lipschitz contraction.',rows)\n# Classical Laguerre polynomials under the printed e^-t scalar product.\ndef lag(n):return [F((-1)**k*comb(n,k),factorial(k)) for k in range(n+1)]\ndef deriv(p):return [F(k)*p[k] for k in range(1,len(p))]\ndef inner(a,b):return sum(x*y*factorial(i+j) for i,x in enumerate(a) for j,y in enumerate(b))\nn=0\nfor k in range(1,13):\n p=lag(k);assert inner(p,p)==1;d=deriv(p);assert inner(d,d)==k;n+=2\n if k>=2:\n  dd=deriv(d);assert inner(dd,dd)==sum(j*j for j in range(1,k));n+=1\nsave('23833',n,'Exact weighted derivative norms distinguish coefficient powers and derivative orders.','Unscaled Laguerre basis and twelve degrees; no truncation/recovery theorem or experiment replay.',{'maximum_degree':12})\n# Translation moves the origin-anchored gap of a clipped affine convex function.\nn=0;gaps=[]\nfor a,b in product(range(1,8),range(1,8)):\n f=lambda x:max(F(0),F(a)+F(b)*x)\n oldgap=f(0);newgap=f(2)\n assert oldgap==a and newgap==a+2*b and oldgap!=newgap\n gaps.append([a,b,str(oldgap),str(newgap)]);n+=1\nsave('23837',n,'A translated starting point changes the origin-anchored clipped-affine gap.','Finite positive rational affine examples; does not refute a theorem with a separately proved reduction.',{'examples':n,'first':gaps[0]})\n# Different rows may meet the same window at different times. Count phases once.\nn=0;different=0\nfor xs in product(range(2),repeat=8):\n A=xs[:4];B=xs[4:]\n separate=max(A)*max(B);same=max(a*b for a,b in zip(A,B))\n assert same<=separate;different+=separate!=same;n+=1\nphase=0\nfor k in range(1,6):\n p=8*(k+1)\n for width in range(1,k+1):\n  for shift in range(k):\n   for s in range(p):\n    assert sum((t-s)%p==0 for t in range(shift,shift+width))<=1;phase+=1\nassert phase==sum(8*(k+1)*k*k for k in range(1,6))\nsave('23821',n+phase,'Window row visibility differs from same-time overlap; guarded phases are counted once.','Binary four-time windows and five finite lattice scales; no stationary process realization theorem.',{'binary_cases':n,'different_visibility':different,'phase_cases':phase})\n# Redescending residual clips do not bound leverage-weighted scores.\nn=0\nfor clip,r in product(range(1,6),range(-12,13)):\n score=F(r,1+F(r*r,clip*clip));assert abs(score)<=F(clip,2)\n if r:\n  leverage=1000*clip;assert abs(leverage*score)>abs(score)\n n+=1\nsave('23835',n,'A bounded residual score becomes unbounded as design leverage grows.','A rational redescending score shadow, not the specific Gumbel objective or minimax theorem.',{'residual_cases':n,'leverage_multiplier':1000})\n# Whole tie levels are preserved; occupancy success agrees with inclusion-exclusion.\nn=0;rows=[]\nfor K in range(2,5):\n for draws in range(1,7):\n  good=sum(set(x)==set(range(K)) for x in product(range(K),repeat=draws))\n  exact=sum((-1)**j*comb(K,j)*(K-j)**draws for j in range(K+1))\n  assert good==exact;n+=K**draws;rows.append([K,draws,str(F(good,K**draws))])\nlevels=[3,3,2,1]\nfor threshold in range(0,5):\n selected=[i for i,x in enumerate(levels) if x>=threshold]\n assert (0 in selected)==(1 in selected);n+=1\nsave('23812',n,'Coupon occupancy retains confidence dependence and threshold ties remain whole.','Four-symbol finite enumeration; no growing-dictionary alignment guarantee.',{'occupancy_probabilities':rows,'tie_levels':levels})\n# A stationary smooth objective can fail global minimality, and a negative\n# cross term cannot be upper-bounded after dropping its positive Young partner.\nn=0\nfor a in range(1,11):\n def f(x):return (x*x-a)**2\n assert f(F(0))==a*a and f(F(a,1))>=0\n # derivative at zero is exactly zero; x=1 is already a strict lower point.\n assert 4*F(0)*(F(0)**2-a)==0 and f(F(1))<f(F(0));n+=1\nfor A,B in product(range(1,11),repeat=2):\n eta=F(1,2);young=eta*A*A+F(B*B,4*eta)\n assert A*B<=young\n if A==B:assert A*B>eta*A*A\n n+=1\nsave('23840',n,'Stationarity alone does not imply an argmin; Young bounds need both terms.','Exact quartic and scalar inequalities only; no denoiser/proximal algorithm replay.',{'stationary_quartics':10,'young_pairs':100})\nassert len(out)==10\np=Path('/tmp/poly-september-0221-root-independent-control-results.json')\nwith p.open('x') as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps({'families':len(out),'cases':sum(x['cases'] for x in out.values()),'per_family':{k:v['cases'] for k,v in out.items()}}))\n",
+  "code_sha256": "5d6d06dbc2b723c434dd05fa5b49ee2398cc7cd593af98526cbf2f0cdce9dbd2",
+  "family_count": 10,
+  "phase": "kd",
+  "results": {
+    "2609.23812v1": {
+      "cases": 6683,
+      "claim": "Coupon occupancy retains confidence dependence and threshold ties remain whole.",
+      "result": {
+        "occupancy_probabilities": [
+          [
+            2,
+            1,
+            "0"
+          ],
+          [
+            2,
+            2,
+            "1/2"
+          ],
+          [
+            2,
+            3,
+            "3/4"
+          ],
+          [
+            2,
+            4,
+            "7/8"
+          ],
+          [
+            2,
+            5,
+            "15/16"
+          ],
+          [
+            2,
+            6,
+            "31/32"
+          ],
+          [
+            3,
+            1,
+            "0"
+          ],
+          [
+            3,
+            2,
+            "0"
+          ],
+          [
+            3,
+            3,
+            "2/9"
+          ],
+          [
+            3,
+            4,
+            "4/9"
+          ],
+          [
+            3,
+            5,
+            "50/81"
+          ],
+          [
+            3,
+            6,
+            "20/27"
+          ],
+          [
+            4,
+            1,
+            "0"
+          ],
+          [
+            4,
+            2,
+            "0"
+          ],
+          [
+            4,
+            3,
+            "0"
+          ],
+          [
+            4,
+            4,
+            "3/32"
+          ],
+          [
+            4,
+            5,
+            "15/64"
+          ],
+          [
+            4,
+            6,
+            "195/512"
+          ]
+        ],
+        "tie_levels": [
+          3,
+          3,
+          2,
+          1
+        ]
+      },
+      "scope": "Four-symbol finite enumeration; no growing-dictionary alignment guarantee.",
+      "source_theorem_verified": false
+    },
+    "2609.23820v1": {
+      "cases": 27,
+      "claim": "Class posterior normalisation reconstructs fair-replacement joint masses.",
+      "result": {
+        "first": [
+          "1/4",
+          "1/2",
+          "1/4",
+          "13/30",
+          "33/70"
+        ],
+        "nonneutral_examples": 18
+      },
+      "scope": "Finite rational parameters, not the printed theorem proof.",
+      "source_theorem_verified": false
+    },
+    "2609.23821v1": {
+      "cases": 2496,
+      "claim": "Window row visibility differs from same-time overlap; guarded phases are counted once.",
+      "result": {
+        "binary_cases": 256,
+        "different_visibility": 50,
+        "phase_cases": 2240
+      },
+      "scope": "Binary four-time windows and five finite lattice scales; no stationary process realization theorem.",
+      "source_theorem_verified": false
+    },
+    "2609.23822v1": {
+      "cases": 729,
+      "claim": "Negative Clifford anticommutator holds in a real quaternion model.",
+      "result": {
+        "vector_pairs": 729
+      },
+      "scope": "Three-dimensional finite algebra shadow; no holomorphic quadric or leaf-lift certificate.",
+      "source_theorem_verified": false
+    },
+    "2609.23831v1": {
+      "cases": 42,
+      "claim": "Finite snowflake partitions exhibit the variation threshold.",
+      "result": [
+        {
+          "p2": "2",
+          "p4": "1/2",
+          "partition": 8
+        },
+        {
+          "p2": "3",
+          "p4": "1/3",
+          "partition": 27
+        },
+        {
+          "p2": "4",
+          "p4": "1/4",
+          "partition": 64
+        },
+        {
+          "p2": "5",
+          "p4": "1/5",
+          "partition": 125
+        },
+        {
+          "p2": "6",
+          "p4": "1/6",
+          "partition": 216
+        },
+        {
+          "p2": "7",
+          "p4": "1/7",
+          "partition": 343
+        },
+        {
+          "p2": "8",
+          "p4": "1/8",
+          "partition": 512
+        }
+      ],
+      "scope": "Radial finite metric shadow only; no general groupoid sewing or Lipschitz contraction.",
+      "source_theorem_verified": false
+    },
+    "2609.23833v1": {
+      "cases": 35,
+      "claim": "Exact weighted derivative norms distinguish coefficient powers and derivative orders.",
+      "result": {
+        "maximum_degree": 12
+      },
+      "scope": "Unscaled Laguerre basis and twelve degrees; no truncation/recovery theorem or experiment replay.",
+      "source_theorem_verified": false
+    },
+    "2609.23834v1": {
+      "cases": 63,
+      "claim": "Finite radial-mass inversion and strict disk dilation contraction.",
+      "result": {
+        "radii": 9,
+        "scales": 7
+      },
+      "scope": "Rational radii/scales only; no Fatou or no-wandering proof.",
+      "source_theorem_verified": false
+    },
+    "2609.23835v1": {
+      "cases": 125,
+      "claim": "A bounded residual score becomes unbounded as design leverage grows.",
+      "result": {
+        "leverage_multiplier": 1000,
+        "residual_cases": 125
+      },
+      "scope": "A rational redescending score shadow, not the specific Gumbel objective or minimax theorem.",
+      "source_theorem_verified": false
+    },
+    "2609.23837v1": {
+      "cases": 49,
+      "claim": "A translated starting point changes the origin-anchored clipped-affine gap.",
+      "result": {
+        "examples": 49,
+        "first": [
+          1,
+          1,
+          "1",
+          "3"
+        ]
+      },
+      "scope": "Finite positive rational affine examples; does not refute a theorem with a separately proved reduction.",
+      "source_theorem_verified": false
+    },
+    "2609.23840v1": {
+      "cases": 110,
+      "claim": "Stationarity alone does not imply an argmin; Young bounds need both terms.",
+      "result": {
+        "stationary_quartics": 10,
+        "young_pairs": 100
+      },
+      "scope": "Exact quartic and scalar inequalities only; no denoiser/proximal algorithm replay.",
+      "source_theorem_verified": false
+    }
+  },
+  "results_sha256": "3afe590b2df079ec2ea613e8bba98433c38672f6b1c906df538768bc808c4dc3",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

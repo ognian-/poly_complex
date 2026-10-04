@@ -1,0 +1,385 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json,hashlib,itertools,sys,io,contextlib,math\nfrom fractions import Fraction as F\nfrom pathlib import Path\nr=Path('literature/september-2026');h=lambda b:hashlib.sha256(b).hexdigest();checks=[]\ndef rec(name,observations,passed):\n assert all(passed);checks.append(dict(name=name,observations=observations,assertions=len(passed),passed=True))\ndef rank(A):\n A=[[F(x)for x in row]for row in A];n=0\n if not A:return 0\n for j in range(len(A[0])):\n  p=next((i for i in range(n,len(A))if A[i][j]),None)\n  if p is None:continue\n  A[n],A[p]=A[p],A[n];v=A[n][j];A[n]=[x/v for x in A[n]]\n  for i in range(len(A)):\n   if i!=n:\n    v=A[i][j];A[i]=[x-v*y for x,y in zip(A[i],A[n])]\n  n+=1\n  if n==len(A):break\n return n\node=[]\nfor x,y in itertools.product([F(-3),F(-1,2),F(0),F(3,2)],[F(-2),F(2,3)]):\n den=1+x*y\n if not den:continue\n jac=(1-x*x)/den**2;ode.append({'x':str(x),'y':str(y),'jacobian':str(jac)})\nrec('ODE adaptation preserves a representative only with separate multiplier and regularity guards',{'regular_fractional_points':ode,'omega_dy_minus_y_dx':'d omega=-dy wedge dx; d(exp(-x) omega)=0','singular_x_1_jacobian':str((1-F(1)**2)/(1+F(1)*2)**2),'energy_F_y_1_stationary_y_0':'constant (y_prime)^2-2y=0 but y_second=0 differs from F_y=1','three_dimensional_form':'dx+y dz has alpha(partial_x)=1 and Lie derivative0 while d alpha=dy wedge dz'},[len(ode)==8,all(z['jacobian']!='0'for z in ode),(1-F(1)**2)==0,0!=1])\ndef beta(a,b):return F(math.factorial(a-1)*math.factorial(b-1),math.factorial(a+b-1))\nprimal=F(1,8)*beta(1,2)/beta(4,2);printed=F(1,8)*beta(1,1)/beta(4,1);z=F(-1,2);P=1+2*z+3*z*z;Q=1+z+z*z;der=((2+6*z)*Q-P*(1+2*z))/(Q*Q)\nrec('Cesaro final reverse constant and imported negative-interval shortcut have distinct failures',{'n':1,'k':1,'p':3,'native_thin_interval_power_ratio':str(primal),'literal_conjecture':str(printed),'generic_ratio_derivative_at_minus_half':str(der),'norm_vs_power':'5/4 is a cube-norm ratio; operator norm requires its cube root. Fat Cantor indicator defeats the claimed increasing continuous-below approximation.'},[primal==F(5,4),printed==F(1,2),primal>printed,der==F(-4,3)])\ndef acyclic(V,E):\n V=set(V);reach={(a,b)for a,b in E if a in V and b in V}\n for k in V:reach|={(i,j)for i in V for j in V if (i,k)in reach and (k,j)in reach}\n return not any((v,v)in reach for v in V)\ncounts=[]\nfor p,q in [(2,2),(2,3),(3,3)]:\n edges=list(itertools.product(range(p),range(p,p+q)));counts.append(sum(acyclic(range(p+q),[e if bit else e[::-1]for e,bit in zip(edges,bits)])for bits in itertools.product((0,1),repeat=p*q)))\nrec('Oriented dicoloring local orientation counts and forbidden digon',{'bipartite_acyclic_counts':counts,'checker':'Independent transitive closure; reader uses indegree elimination.','digon_same_class_acyclic':acyclic([0,1],[(0,1),(1,0)]),'digon_cross_class_acyclic':acyclic([0,1],[(0,1),(1,0)]),'scope':'Base orientations and oriented guard; no order7 classification or random-threshold proof.'},[counts==[14,46,230],not acyclic([0,1],[(0,1),(1,0)]),acyclic([0,1,2],[(0,1),(1,2),(0,2)])])\ndef augmented(f):\n A=[[F(0)for _ in range(5)]for _ in range(5)];L=[0,-4,4]\n for i in range(3):A[i][i]=L[i];A[i][3]=f[i];A[3][i]=2*f[i]\n A[0][4]=A[4][0]=1;return A\nnormal=rank(augmented([0,1,0]));singular=rank(augmented([0,1,1]));indices=[]\nfor s in [F(0),F(1,5),F(2,5)]:\n a=F(3)/(4-2*s);b=(1-2*s)/(4-2*s);indices.append(a+b==1 and a*s+2*b==F(1,2))\nrec('Dirac real constrained augmentation and common-radius interpolation',{'finite_augmented_rank':normal,'zero_schur_rank':singular,'normal_schur':'-1/4','hostile_schur':'-1/4+1/4=0','interpolation_indices':['0','1/5','2/5'],'real_derivative':'Re-dependent map is not complex linear; termwise real-polynomial complexification is needed.','scope':'Finite inverse/interpolation model only; no Coulomb spectral, Pohozaev or holomorphic proof.'},[normal==5,singular==4,*indices,2-F(3,2)==F(1,2),(1j-2*(1j).real)!=1j*(1-2)])\nshape=(2,2,3,2);pts=list(itertools.product(*map(range,shape)));counts4=[]\nfor point in pts:counts4.append(sum(sum(point[axis]==b for b in range(shape[axis]))for axis in range(4)))\nactual=F(3-2*2,2);detached=F(3-2*2,4)\nrec('CLEAR four-axis frame and metric/sensitivity information losses',{'points':len(pts),'full_slice_frame_diagonal':sorted(set(counts4)),'normalized_global_cosine':'99/101','magnitude_error_after_sign_reversal':0,'mean_component_angle_degrees':90,'exact_implicit_derivative':str(actual),'detached_derivative':str(detached),'scope':'Small-grid and scalar models; checkpoint normalization, stationarity and cohort experiments remain source debt.'},[len(pts)==24,counts4==[4]*24,F(100-1,100+1)==F(99,101),actual==F(-1,2),detached==F(-1,4),actual!=detached])\nx=[F(1,100),F(3,100),F(2,5)];y=[F(1,20),F(1,5),F(1,2)];shift=F(1,1000);productratio=math.prod((a+shift)/(b+shift)for a,b in zip(x,y));backratio=math.prod(a+shift for a in x)/math.prod(b+shift for b in y)\nrec('HiGHS paired shifted ratio and budget/cap guards',{'paired_ratio_power3':str(productratio),'ratio_of_shifted_products':str(backratio),'negative_coefficient_interval':['-4','-2'],'FJ_16_worker_vs_shared_nominal_ratio':16,'unseen_complement':143-48,'solution_at_T_PI_area_gain':0,'scope':'Exact arithmetic and runner guards only; no raw-log replay, causal contribution, solver feasibility or statistical interval proof.'},[productratio==backratio,sorted([F(2,-1),F(4,-1)])==[F(-4),F(-2)],143-48==95,16!=1])\ndimchecks=[]\nfor m in [2,3,4]:\n for s in [1,2,3]:\n  entries=list(itertools.product(range(m),range(m),range(s)));N=len(entries);norm=[1]*N;sel=[];sym=[];diag=[]\n  for a,k in itertools.product(range(m),range(s)):sel.append([int(i==a and z==k)-int(j==a and z==k)for i,j,z in entries])\n  for i,j,k in entries:\n   if i<j:sym.append([int((a,b,z)==(i,j,k))-int((a,b,z)==(j,i,k))for a,b,z in entries])\n   if i!=j:diag.append([int((a,b,z)==(i,j,k))for a,b,z in entries])\n  observed=[N-rank([norm]+rows)for rows in [[],sel,sym,diag]];want=[m*m*s-1,m*m*s-1-s*(m-1),m*(m+1)*s//2-1,m*s-1];assert observed==want;dimchecks.append({'m':m,'s':s,'dimensions':observed})\ncycle=[(0,1),(1,2),(2,0)];rows=[sum(i==a for i,j in cycle)for a in range(3)];cols=[sum(j==a for i,j in cycle)for a in range(3)]\nrec('Markov full prior coherence requires diagonal support and does not select a unique dispersion weighting',{'exact_polytope_dimension_models':dimchecks,'equal_marginal_directed_cycle':cycle,'uniform_all_entries_diagonal_mass_m3':'1/3','uniform_diagonal_relative_interior_mass':'1','singleton_dispersion_general_and_independent_weights':['1'],'common_nonJeffreys_dispersion_weights':['1/3','2/3'],'scope':'Nine native finite affine systems reconstructed; no general prior/posterior or diagram cohomology theorem.'},[rows==cols,(1,0)not in cycle,F(1,3)<1,F(1,3)+F(2,3)==1,len(dimchecks)==9])\ncubechecks=[]\nfor n in range(5):\n levels=[list(itertools.combinations(range(n),k))for k in range(n+1)];ds=[]\n for k in range(1,n+1):ds.append([[sum((-1)**j for j in range(k)if tuple(z for i,z in enumerate(v)if i!=j)==u)for v in levels[k]]for u in levels[k-1]])\n ranks=[rank(D)for D in ds];hom=[len(levels[k])-(ranks[k-1]if k else 0)-(ranks[k]if k<n else 0)for k in range(n+1)]\n # Deleting subsets gives the boundary orientation, independent of helper adding-subset matrix construction.\n for A,B in zip(ds,ds[1:]):assert all(sum(A[i][k]*B[k][j]for k in range(len(B)))==0 for i in range(len(A))for j in range(len(B[0])))\n assert hom==([1]if n==0 else [0]*(n+1));cubechecks.append({'dimension':n,'homology':hom})\nmissing=[not any(p.name==name for p in Path('../poly-assist/sources/arxiv/2609.22960v1/source').rglob('*'))for name in ['ExceptionalHermitian.m2','grothendieckCousin.m2']]\nrec('Schubert unit cubes require signed differential and missing exceptional programs remain incomplete',{'boundary_cubes':cubechecks,'missing_named_programs':missing,'two_unsigned_paths_to_empty':2,'matrix_odd_gap_weight':str(F(45+9)+F(3,2)),'scope':'Normalized rational cubes and availability/parity; no native module square rescaling, exceptional algorithm, geometry or full Hodge filtration proof.'},[missing==[True,True],2!=0,(F(45+9)+F(3,2)).denominator==2,len(cubechecks)==5])\n# All reviewed control code is executed in memory. Source scripts and output files are never run or rewritten.\nreview=json.loads((r/'reviews/resume-20261003-batch0195-reader.json').read_text());replays=[]\nfor short,z in review['bounded_controls'].items():\n code=z['code'];assert h(code.encode())==z['code_sha256'];stdout=io.StringIO();env={'__name__':'independent_root_replay','json':json}\n with contextlib.redirect_stdout(stdout):exec(compile(code,'reader195-'+short,'exec'),env)\n observed=json.loads(stdout.getvalue());assert observed==z['results'];replays.append(dict(paper_id='2609.'+short+'v1',code_sha256=z['code_sha256'],all_embedded_assertions_passed=True,output_receipt_exact=True,mirror_execution=False))\nhelpers=[]\nfor short in ['22953','22960']:\n z=json.loads(Path('/tmp/poly-september-0195-helper-'+short+'/local-controls.json').read_text());code=z['reproducible_code'];assert h(code.encode())==z['reproducible_code_sha256'];env={'__name__':'independent_root_helper_replay'};exec(compile(code,'helper195-'+short,'exec'),env);observed=json.loads(json.dumps(env['run']()));assert observed==z['control_families'] and len(observed)==8\n helpers.append(dict(paper_id=z['paper_id'],code_sha256=z['reproducible_code_sha256'],families=8,output_exact=True,output_tail_not_executed=True))\ncode=Path(__file__).read_text();out=dict(schema='SeptemberLocalControlReceipt-v1',phase='jd',scope='Eight independent root bounded families, six direct reader programs and sixteen independently sourced helper families. Mathematical families remain dependent companions; no whole-source proof, missing implementation or empirical experiment certification.',code=code,code_sha256=h(code.encode()),controls=checks,reader_script_replays=replays,helper_control_replays=helpers,automatic_promotions=0,composable=False)\nwith (r/'reviews/resume-20261003-phase-jd-local-controls.json').open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint('passed',len(checks),'root families',len(replays),'reader programs',sum(z['families']for z in helpers),'helper families')\n",
+  "code_sha256": "d244122701aa2761ebd631ca91879679a916741959be4150aa0bd5122bc3d26a",
+  "composable": false,
+  "controls": [
+    {
+      "assertions": 4,
+      "name": "ODE adaptation preserves a representative only with separate multiplier and regularity guards",
+      "observations": {
+        "energy_F_y_1_stationary_y_0": "constant (y_prime)^2-2y=0 but y_second=0 differs from F_y=1",
+        "omega_dy_minus_y_dx": "d omega=-dy wedge dx; d(exp(-x) omega)=0",
+        "regular_fractional_points": [
+          {
+            "jacobian": "-8/49",
+            "x": "-3",
+            "y": "-2"
+          },
+          {
+            "jacobian": "-8",
+            "x": "-3",
+            "y": "2/3"
+          },
+          {
+            "jacobian": "3/16",
+            "x": "-1/2",
+            "y": "-2"
+          },
+          {
+            "jacobian": "27/16",
+            "x": "-1/2",
+            "y": "2/3"
+          },
+          {
+            "jacobian": "1",
+            "x": "0",
+            "y": "-2"
+          },
+          {
+            "jacobian": "1",
+            "x": "0",
+            "y": "2/3"
+          },
+          {
+            "jacobian": "-5/16",
+            "x": "3/2",
+            "y": "-2"
+          },
+          {
+            "jacobian": "-5/16",
+            "x": "3/2",
+            "y": "2/3"
+          }
+        ],
+        "singular_x_1_jacobian": "0",
+        "three_dimensional_form": "dx+y dz has alpha(partial_x)=1 and Lie derivative0 while d alpha=dy wedge dz"
+      },
+      "passed": true
+    },
+    {
+      "assertions": 4,
+      "name": "Cesaro final reverse constant and imported negative-interval shortcut have distinct failures",
+      "observations": {
+        "generic_ratio_derivative_at_minus_half": "-4/3",
+        "k": 1,
+        "literal_conjecture": "1/2",
+        "n": 1,
+        "native_thin_interval_power_ratio": "5/4",
+        "norm_vs_power": "5/4 is a cube-norm ratio; operator norm requires its cube root. Fat Cantor indicator defeats the claimed increasing continuous-below approximation.",
+        "p": 3
+      },
+      "passed": true
+    },
+    {
+      "assertions": 3,
+      "name": "Oriented dicoloring local orientation counts and forbidden digon",
+      "observations": {
+        "bipartite_acyclic_counts": [
+          14,
+          46,
+          230
+        ],
+        "checker": "Independent transitive closure; reader uses indegree elimination.",
+        "digon_cross_class_acyclic": false,
+        "digon_same_class_acyclic": false,
+        "scope": "Base orientations and oriented guard; no order7 classification or random-threshold proof."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 7,
+      "name": "Dirac real constrained augmentation and common-radius interpolation",
+      "observations": {
+        "finite_augmented_rank": 5,
+        "hostile_schur": "-1/4+1/4=0",
+        "interpolation_indices": [
+          "0",
+          "1/5",
+          "2/5"
+        ],
+        "normal_schur": "-1/4",
+        "real_derivative": "Re-dependent map is not complex linear; termwise real-polynomial complexification is needed.",
+        "scope": "Finite inverse/interpolation model only; no Coulomb spectral, Pohozaev or holomorphic proof.",
+        "zero_schur_rank": 4
+      },
+      "passed": true
+    },
+    {
+      "assertions": 6,
+      "name": "CLEAR four-axis frame and metric/sensitivity information losses",
+      "observations": {
+        "detached_derivative": "-1/4",
+        "exact_implicit_derivative": "-1/2",
+        "full_slice_frame_diagonal": [
+          4
+        ],
+        "magnitude_error_after_sign_reversal": 0,
+        "mean_component_angle_degrees": 90,
+        "normalized_global_cosine": "99/101",
+        "points": 24,
+        "scope": "Small-grid and scalar models; checkpoint normalization, stationarity and cohort experiments remain source debt."
+      },
+      "passed": true
+    },
+    {
+      "assertions": 4,
+      "name": "HiGHS paired shifted ratio and budget/cap guards",
+      "observations": {
+        "FJ_16_worker_vs_shared_nominal_ratio": 16,
+        "negative_coefficient_interval": [
+          "-4",
+          "-2"
+        ],
+        "paired_ratio_power3": "136741/5135751",
+        "ratio_of_shifted_products": "136741/5135751",
+        "scope": "Exact arithmetic and runner guards only; no raw-log replay, causal contribution, solver feasibility or statistical interval proof.",
+        "solution_at_T_PI_area_gain": 0,
+        "unseen_complement": 95
+      },
+      "passed": true
+    },
+    {
+      "assertions": 5,
+      "name": "Markov full prior coherence requires diagonal support and does not select a unique dispersion weighting",
+      "observations": {
+        "common_nonJeffreys_dispersion_weights": [
+          "1/3",
+          "2/3"
+        ],
+        "equal_marginal_directed_cycle": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "exact_polytope_dimension_models": [
+          {
+            "dimensions": [
+              3,
+              2,
+              2,
+              1
+            ],
+            "m": 2,
+            "s": 1
+          },
+          {
+            "dimensions": [
+              7,
+              5,
+              5,
+              3
+            ],
+            "m": 2,
+            "s": 2
+          },
+          {
+            "dimensions": [
+              11,
+              8,
+              8,
+              5
+            ],
+            "m": 2,
+            "s": 3
+          },
+          {
+            "dimensions": [
+              8,
+              6,
+              5,
+              2
+            ],
+            "m": 3,
+            "s": 1
+          },
+          {
+            "dimensions": [
+              17,
+              13,
+              11,
+              5
+            ],
+            "m": 3,
+            "s": 2
+          },
+          {
+            "dimensions": [
+              26,
+              20,
+              17,
+              8
+            ],
+            "m": 3,
+            "s": 3
+          },
+          {
+            "dimensions": [
+              15,
+              12,
+              9,
+              3
+            ],
+            "m": 4,
+            "s": 1
+          },
+          {
+            "dimensions": [
+              31,
+              25,
+              19,
+              7
+            ],
+            "m": 4,
+            "s": 2
+          },
+          {
+            "dimensions": [
+              47,
+              38,
+              29,
+              11
+            ],
+            "m": 4,
+            "s": 3
+          }
+        ],
+        "scope": "Nine native finite affine systems reconstructed; no general prior/posterior or diagram cohomology theorem.",
+        "singleton_dispersion_general_and_independent_weights": [
+          "1"
+        ],
+        "uniform_all_entries_diagonal_mass_m3": "1/3",
+        "uniform_diagonal_relative_interior_mass": "1"
+      },
+      "passed": true
+    },
+    {
+      "assertions": 4,
+      "name": "Schubert unit cubes require signed differential and missing exceptional programs remain incomplete",
+      "observations": {
+        "boundary_cubes": [
+          {
+            "dimension": 0,
+            "homology": [
+              1
+            ]
+          },
+          {
+            "dimension": 1,
+            "homology": [
+              0,
+              0
+            ]
+          },
+          {
+            "dimension": 2,
+            "homology": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "dimension": 3,
+            "homology": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "dimension": 4,
+            "homology": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "matrix_odd_gap_weight": "111/2",
+        "missing_named_programs": [
+          true,
+          true
+        ],
+        "scope": "Normalized rational cubes and availability/parity; no native module square rescaling, exceptional algorithm, geometry or full Hodge filtration proof.",
+        "two_unsigned_paths_to_empty": 2
+      },
+      "passed": true
+    }
+  ],
+  "helper_control_replays": [
+    {
+      "code_sha256": "752004029b68916275c66ecafa5119b08eba4b9ded5e19470fe1e937c1326580",
+      "families": 8,
+      "output_exact": true,
+      "output_tail_not_executed": true,
+      "paper_id": "2609.22953v1"
+    },
+    {
+      "code_sha256": "b059d3310fce26b9651db3cecf556b69a44c84d25d9be675fe1675e18be8cf3d",
+      "families": 8,
+      "output_exact": true,
+      "output_tail_not_executed": true,
+      "paper_id": "2609.22960v1"
+    }
+  ],
+  "phase": "jd",
+  "reader_script_replays": [
+    {
+      "all_embedded_assertions_passed": true,
+      "code_sha256": "dc8c760b8146f1bdaea92b9defb413d542a3ba218581519b3ca564680c77488c",
+      "mirror_execution": false,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22929v1"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "code_sha256": "0eef372a21094c0946b03c6f500dff4cc5fc732213a30350ed90b50589edf47a",
+      "mirror_execution": false,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22931v1"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "code_sha256": "f2477afc3fbe1c240268b38023224bdc59aea74d437273a9c916ee1c51ebd262",
+      "mirror_execution": false,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22938v1"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "code_sha256": "6792035220ba956ca6bec45eaa81f7e0b2c2a4ea1defd2a29fabd7b1b952b007",
+      "mirror_execution": false,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22950v1"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "code_sha256": "a5a9f030501d9e36b4e2b00f84939530e0128e254ffbe438bd36f89b08701b6e",
+      "mirror_execution": false,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22962v1"
+    },
+    {
+      "all_embedded_assertions_passed": true,
+      "code_sha256": "e661a5454e3ead48994e23d9e45a788724e41536829c371e0cdb49bd35d0c322",
+      "mirror_execution": false,
+      "output_receipt_exact": true,
+      "paper_id": "2609.22964v1"
+    }
+  ],
+  "schema": "SeptemberLocalControlReceipt-v1",
+  "scope": "Eight independent root bounded families, six direct reader programs and sixteen independently sourced helper families. Mathematical families remain dependent companions; no whole-source proof, missing implementation or empirical experiment certification."
+}

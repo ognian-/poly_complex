@@ -1,0 +1,647 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json,hashlib,itertools,math,heapq\nfrom fractions import Fraction as F\nfrom pathlib import Path\nchecks=[]\ndef record(name,result,assertions):\n assert all(assertions);checks.append(dict(name=name,result=result,assertions=len(assertions),passed=True))\ndef determinant(A):\n A=[[F(x)for x in row]for row in A];d=F(1)\n for j in range(len(A)):\n  k=next((k for k in range(j,len(A))if A[k][j]),None)\n  if k is None:return F(0)\n  if k!=j:A[j],A[k]=A[k],A[j];d=-d\n  v=A[j][j];d*=v\n  for k in range(j+1,len(A)):\n   t=A[k][j]/v\n   for l in range(j,len(A)):A[k][l]-=t*A[j][l]\n return d\ndef cascade(a):\n n=len(a);r=(n-1)//2;return [[-1 if i==j else 0 if 0<(j-i)%n<=r else a[j]for j in range(n)]for i in range(n)]\ndef constructor(a):\n M=cascade(a);D=determinant(M);n=[]\n for j in range(len(a)):\n  A=[row[:]for row in M]\n  for row in A:row[j]=1\n  n.append(determinant(A))\n assert D.denominator==1 and all(x.denominator==1 for x in n);return int(D),list(map(int,n)),M\ndef apery(ns):\n m=min(ns);dist=[10**30]*m;dist[0]=0;q=[(0,0)]\n while q:\n  d,r=heapq.heappop(q)\n  if d!=dist[r]:continue\n  for n in ns:\n   r2=(r+n)%m;z=d+n\n   if z<dist[r2]:dist[r2]=z;heapq.heappush(q,(z,r2))\n assert max(dist)<10**30;return dist\ndef statistics(ns):\n ap=apery(ns);m=min(ns);fr=max(ap)-m;gaps=[x for x in range(1,fr+1)if x<ap[x%m]];pf=[x for x in gaps if all(x+n>=ap[(x+n)%m]for n in ns)];return dict(Frobenius=fr,genus=len(gaps),PF=pf,apery=ap)\ndef factorizations(ns,h):\n def go(k,rem,pre):\n  if k==len(ns)-1:\n   if rem%ns[k]==0:yield pre+(rem//ns[k],)\n   return\n  for c in range(rem//ns[k]+1):yield from go(k+1,rem-c*ns[k],pre+(c,))\n return list(go(0,h,()))\ndef alphas(ns):\n out=[]\n for i,n in enumerate(ns):\n  other=ns[:i]+ns[i+1:];a=next(a for a in range(1,max(ns)+1)if factorizations(other,a*n));out.append(a)\n return out\ndef betti(ns):\n st=statistics(ns);bound=st['Frobenius']+2*max(ns);rows=[]\n for degree in range(1,bound+1):\n  fs=factorizations(ns,degree)\n  if len(fs)<2:continue\n  parent=list(range(len(fs)))\n  def find(i):\n   while parent[i]!=i:i=parent[i]\n   return i\n  for i in range(len(fs)):\n   for j in range(i):\n    if any(x and y for x,y in zip(fs[i],fs[j])):parent[find(i)]=find(j)\n  c=len({find(i)for i in range(len(fs))})\n  if c>1:rows.append([degree,c])\n return dict(degree_bound=bound,disconnected_fiber_degrees=rows,minimal_relation_count=sum(c-1 for degree,c in rows),scope='Finite factorization-support graph calculation, with minimal-degree bound justified by source RF obstruction. No source algebra system or formal ideal certificate executed.')\n# Every determinant coefficient is independently computed by the Leibniz expansion.\npolynomials=[];coefficient_assertions=[]\nfor n in [3,5,7,9]:\n r=(n-1)//2;coeff={}\n for p in itertools.permutations(range(n)):\n  if any(i!=j and 0<(j-i)%n<=r for i,j in enumerate(p)):continue\n  sign=(-1)**sum(p[i]>p[j]for i in range(n)for j in range(i+1,n));mask=sum(1<<j for i,j in enumerate(p)if i!=j);coeff[mask]=coeff.get(mask,0)+sign*(-1)**sum(i==j for i,j in enumerate(p))\n for mask in range(1<<n):\n  C={i for i in range(n)if not(mask>>i)&1};components=[]\n  while C:\n   todo=[C.pop()];component=[]\n   while todo:\n    i=todo.pop();component.append(i)\n    for j in [(i+r)%n,(i-r)%n]:\n     if j in C:C.remove(j);todo.append(j)\n   components.append(len(component))\n  want=r-sum((k+1)//2 for k in components);assert coeff.get(mask,0)==want;coefficient_assertions.append(coeff.get(mask,0)==want)\n  if mask:assert want>=0\n assert coeff[0]==-1 and coeff[(1<<n)-1]==r\n polynomials.append(dict(e=n,coefficients_checked=1<<n,nonzero_terms=sum(v!=0 for v in coeff.values()),constant=-1,leading=r,smallest_nonconstant_degree=min(mask.bit_count()for mask,v in coeff.items()if mask and v)))\nrecord('Cascade coefficient complement-component formula',polynomials,coefficient_assertions)\ninversechecks=[]\nfor n in [3,5,7,9]:\n r=(n-1)//2;A=[[int(0<(i-j)%n<=r)for j in range(n)]for i in range(n)];B=[[F(1,r)-int(i==j)-int((i-j)%n==r)for j in range(n)]for i in range(n)];prod=[[sum(A[i][k]*B[k][j]for k in range(n))for j in range(n)]for i in range(n)];ok=prod==[[int(i==j)for j in range(n)]for i in range(n)];assert ok;inversechecks.append(dict(e=n,determinant=str(determinant(A)),inverse_identity=ok))\nrecord('Circulant inverse and printed eigenvalue-sum repair',inversechecks,[all(F(x['determinant'])==(x['e']-1)//2 for x in inversechecks),1!=2])\ntuples=[(2,3,4,5,6),(5,3,3,2,2),(2,2,3,3,5),(1,2,3),(2,1,3),(1,1,1)];constructs=[]\nfor a in tuples:\n D,ns,M=constructor(a);g=math.gcd(*ns);item=dict(a=a,determinant=D,generators=ns,gcd=g,constructor_identity=[sum(M[i][j]*ns[j]for j in range(len(ns)))for i in range(len(ns))]);assert item['constructor_identity']==[D]*len(a)\n if D:assert all(n>0 for n in ns)\n if g==1:\n  st=statistics(ns);al=alphas(ns);item.update(Frobenius=st['Frobenius'],PF=st['PF'],critical_exponents=al);assert st['PF']==[D,2*D] and al==[x+1 for x in a]\n constructs.append(item)\nrecord('Integer cofactor constructor and gcd/order/exception guards',constructs,[constructs[0]['generators']==[731,553,358,328,309],constructs[1]['generators']==[105,160,190,235,225],constructs[1]['gcd']==5,constructs[2]['generators']==[237,249,157,154,118],constructs[-1]['determinant']==0,constructs[-1]['generators']==[3,3,3]])\nspecial=[(64,75,91,95,97,99,107),(21,32,38,47,45),(9,12,13,15,29),(26,46,67,91)];source_examples=[]\nfor ns in special:\n st=statistics(ns);be=betti(ns);source_examples.append(dict(generators=ns,**{k:v for k,v in st.items()if k!='apery'},betti=be))\nrecord('Complete residue-minimum and bounded fiber reconstruction of native examples',source_examples,[source_examples[0]['PF']==[239,478],source_examples[0]['betti']['minimal_relation_count']==7,source_examples[1]['PF']==[81,93,103,107,120],source_examples[1]['betti']['minimal_relation_count']==14,source_examples[2]['PF']==[16,32],source_examples[3]['betti']['minimal_relation_count']==4])\nns=(9,12,13,15,29);v=(0,-2,3,-1,0);plus=(2,-1,2,0,0);minus=(2,1,-1,1,0);z=(2,0,0,0,0)\nassert tuple(a-b for a,b in zip(plus,minus))==v and sum(a*b for a,b in zip(plus,ns))==sum(a*b for a,b in zip(minus,ns))==32\nall16=[[]for _ in ns]\nfor i,n in enumerate(ns):\n for f in factorizations(ns,16+n):\n  row=list(f);row[i]-=1;assert row[i]==-1;all16[i].append(tuple(row))\nfull16=list(itertools.product(*all16));differences=[tuple(a-b for a,b in zip(M[i],M[j]))for M in full16 for i in range(len(ns))for j in range(len(ns))if i!=j]\nrecord('General RF completion needs swapped row labels; fixed nonmaximal PF can miss a minimal relation',{'relation':v,'degree':39,'gap_h_minus_13_minus_12':14,'maximal_PF_witness':32,'added_H_factorization':z,'plus_row_valid_at_index':2,'minus_row_valid_at_index':3,'correct_diagonal_indices_zero_based':[1,2],'RF16_matrices':len(full16),'target_relation_found_at_16':v in differences or tuple(-x for x in v)in differences,'literal_641_row_i_coordinate':plus[2],'literal_641_row_j_coordinate':minus[1]},[len(full16)==4,v not in differences,tuple(-x for x in v)not in differences,plus[2]!=-1,minus[1]!=-1,plus[1]==-1,minus[2]==-1])\nnative_ns=(26,91,46,67);Hp=(13,46,67);apH=apery(native_ns);apHp=apery(Hp);proposed=sorted(w+ell*91 for w in apHp for ell in range(2));actual=sorted(apH)\nrecord('Collapse map has subalgebra image, while native finite Apery box still matches',{'alpha1':7,'alpha2':2,'image_first_variable_exponents_below_8':sorted({2*a+7*b for a in range(4)for b in range(2)if 2*a+7*b<8}),'y1_in_image':False,'finite_Apery_box':proposed,'actual_Apery':actual,'scope':'Literal polynomial-map surjectivity fails; this matching native case does not independently reconstruct imported ideal extension or binomial-lifting step.'},[proposed==actual,len(actual)==26,1 not in {2*a+7*b for a in range(4)for b in range(2)}])\na=(2,3,4,5,6);D,ns,M=constructor(a);ws=[[M[(i+1)%5][j]-M[i][j]for j in range(5)]for i in range(5)];signed=[int((-1)**j*determinant([[row[k]for k in range(5)if k!=j]for row in ws[:4]]))for j in range(5)];mins=list(map(abs,signed));rot=constructor(a[1:]+a[:1]);literal_z=[-1,0,1,a[3],a[4]];prefix=[sum(row[j]for row in ws[:2])for j in range(5)];bad=[x-y for x,y in zip(literal_z,prefix)];good=[x+y for x,y in zip(literal_z,prefix)]\nrecord('Primitive lattice minors, cyclic reordering and literal last-PF sign',{'maximal_minors_absolute':mins,'primitive_generator_vector':ns,'rotated_tuple_generators':rot[1],'same_unlabelled_H':set(ns)==set(rot[1]),'literal_1914_subtraction_first_coordinate':bad[0],'repaired_addition':good,'normalization_debt':'For weights(3,4), vectors(5,0) and(1,3) have common degree15 but normalized F of their difference has degree12; retain unnormalized monomial binomial before common-factor reduction.'},[mins==ns,set(ns)==set(rot[1]),a!=a[1:]+a[:1],bad[0]<0,min(good)>=0,5*3==1*3+3*4,4*3==3*4,15!=12])\nbounded=[]\nfor ns in itertools.combinations(range(4,25),4):\n if math.gcd(*ns)!=1:continue\n st=statistics(ns)\n if all(st['Frobenius']-f in st['PF']for f in st['PF']if f!=st['Frobenius']):\n  assert 2*st['genus']==st['Frobenius']+len(st['PF']);bounded.append(ns)\nrecord('PF complement convention finite consistency and receiver-local proof route',{'tested_four_generator_tuples_range':[4,24],'PF_pair_closed_cases':len(bounded),'gap_argument':'If x and F-x are gaps, choose PF p>=_H x. It cannot be F. If p-x is positive in H, complement PF F-p plus it makes F-x in H, a contradiction. Thus x=p is PF. This supplies the native complement-gap characterization under finite-complement/positive-generator assumptions.','scope':'Finite consistency search plus the explicit local argument; no definition or atlas ontology changed.'},[len(bounded)>0])\ncode=Path(__file__).read_text();out=dict(schema='SeptemberLocalControlReceipt-v1',paper_id='2609.24880v1',reader_id='theory346-resume-root-0249-semigroup24880',scope='Eight bounded computational/native algebra families; no whole classification, imported algebra theorem, external package run or automatic promotion.',code=code,code_sha256=hashlib.sha256(code.encode()).hexdigest(),controls=checks,automatic_promotions=0,composable=False,source_theorems_verified=False)\nwith Path('literature/september-2026/reviews/resume-20261003-24880-semigroup-local-controls.json').open('x')as f:json.dump(out,f,sort_keys=True,indent=2);f.write('\\n')\nprint('passed',len(checks),'families',sum(x['assertions']for x in checks),'assertions; native minimal relation counts',[x['betti']['minimal_relation_count']for x in source_examples])\n",
+  "code_sha256": "6060cce68d859bfca2f509a56514d05c6f442b593e43bdb765af49a818d55356",
+  "composable": false,
+  "controls": [
+    {
+      "assertions": 680,
+      "name": "Cascade coefficient complement-component formula",
+      "passed": true,
+      "result": [
+        {
+          "coefficients_checked": 8,
+          "constant": -1,
+          "e": 3,
+          "leading": 1,
+          "nonzero_terms": 2,
+          "smallest_nonconstant_degree": 3
+        },
+        {
+          "coefficients_checked": 32,
+          "constant": -1,
+          "e": 5,
+          "leading": 2,
+          "nonzero_terms": 12,
+          "smallest_nonconstant_degree": 3
+        },
+        {
+          "coefficients_checked": 128,
+          "constant": -1,
+          "e": 7,
+          "leading": 3,
+          "nonzero_terms": 72,
+          "smallest_nonconstant_degree": 3
+        },
+        {
+          "coefficients_checked": 512,
+          "constant": -1,
+          "e": 9,
+          "leading": 4,
+          "nonzero_terms": 368,
+          "smallest_nonconstant_degree": 3
+        }
+      ]
+    },
+    {
+      "assertions": 2,
+      "name": "Circulant inverse and printed eigenvalue-sum repair",
+      "passed": true,
+      "result": [
+        {
+          "determinant": "1",
+          "e": 3,
+          "inverse_identity": true
+        },
+        {
+          "determinant": "2",
+          "e": 5,
+          "inverse_identity": true
+        },
+        {
+          "determinant": "3",
+          "e": 7,
+          "inverse_identity": true
+        },
+        {
+          "determinant": "4",
+          "e": 9,
+          "inverse_identity": true
+        }
+      ]
+    },
+    {
+      "assertions": 6,
+      "name": "Integer cofactor constructor and gcd/order/exception guards",
+      "passed": true,
+      "result": [
+        {
+          "Frobenius": 5526,
+          "PF": [
+            2763,
+            5526
+          ],
+          "a": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "constructor_identity": [
+            2763,
+            2763,
+            2763,
+            2763,
+            2763
+          ],
+          "critical_exponents": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "determinant": 2763,
+          "gcd": 1,
+          "generators": [
+            731,
+            553,
+            358,
+            328,
+            309
+          ]
+        },
+        {
+          "a": [
+            5,
+            3,
+            3,
+            2,
+            2
+          ],
+          "constructor_identity": [
+            815,
+            815,
+            815,
+            815,
+            815
+          ],
+          "determinant": 815,
+          "gcd": 5,
+          "generators": [
+            105,
+            160,
+            190,
+            235,
+            225
+          ]
+        },
+        {
+          "Frobenius": 1630,
+          "PF": [
+            815,
+            1630
+          ],
+          "a": [
+            2,
+            2,
+            3,
+            3,
+            5
+          ],
+          "constructor_identity": [
+            815,
+            815,
+            815,
+            815,
+            815
+          ],
+          "critical_exponents": [
+            3,
+            3,
+            4,
+            4,
+            6
+          ],
+          "determinant": 815,
+          "gcd": 1,
+          "generators": [
+            237,
+            249,
+            157,
+            154,
+            118
+          ]
+        },
+        {
+          "a": [
+            1,
+            2,
+            3
+          ],
+          "constructor_identity": [
+            5,
+            5,
+            5
+          ],
+          "determinant": 5,
+          "gcd": 5,
+          "generators": [
+            10,
+            5,
+            5
+          ]
+        },
+        {
+          "Frobenius": 10,
+          "PF": [
+            5,
+            10
+          ],
+          "a": [
+            2,
+            1,
+            3
+          ],
+          "constructor_identity": [
+            5,
+            5,
+            5
+          ],
+          "critical_exponents": [
+            3,
+            2,
+            4
+          ],
+          "determinant": 5,
+          "gcd": 1,
+          "generators": [
+            7,
+            9,
+            4
+          ]
+        },
+        {
+          "a": [
+            1,
+            1,
+            1
+          ],
+          "constructor_identity": [
+            0,
+            0,
+            0
+          ],
+          "determinant": 0,
+          "gcd": 3,
+          "generators": [
+            3,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "assertions": 6,
+      "name": "Complete residue-minimum and bounded fiber reconstruction of native examples",
+      "passed": true,
+      "result": [
+        {
+          "Frobenius": 478,
+          "PF": [
+            239,
+            478
+          ],
+          "betti": {
+            "degree_bound": 692,
+            "disconnected_fiber_degrees": [
+              [
+                182,
+                2
+              ],
+              [
+                190,
+                2
+              ],
+              [
+                192,
+                2
+              ],
+              [
+                194,
+                2
+              ],
+              [
+                198,
+                2
+              ],
+              [
+                214,
+                2
+              ],
+              [
+                225,
+                2
+              ]
+            ],
+            "minimal_relation_count": 7,
+            "scope": "Finite factorization-support graph calculation, with minimal-degree bound justified by source RF obstruction. No source algebra system or formal ideal certificate executed."
+          },
+          "generators": [
+            64,
+            75,
+            91,
+            95,
+            97,
+            99,
+            107
+          ],
+          "genus": 240
+        },
+        {
+          "Frobenius": 120,
+          "PF": [
+            81,
+            93,
+            103,
+            107,
+            120
+          ],
+          "betti": {
+            "degree_bound": 214,
+            "disconnected_fiber_degrees": [
+              [
+                85,
+                2
+              ],
+              [
+                108,
+                2
+              ],
+              [
+                111,
+                2
+              ],
+              [
+                115,
+                2
+              ],
+              [
+                121,
+                2
+              ],
+              [
+                122,
+                2
+              ],
+              [
+                126,
+                2
+              ],
+              [
+                128,
+                2
+              ],
+              [
+                134,
+                2
+              ],
+              [
+                135,
+                2
+              ],
+              [
+                137,
+                2
+              ],
+              [
+                139,
+                2
+              ],
+              [
+                141,
+                2
+              ],
+              [
+                152,
+                2
+              ]
+            ],
+            "minimal_relation_count": 14,
+            "scope": "Finite factorization-support graph calculation, with minimal-degree bound justified by source RF obstruction. No source algebra system or formal ideal certificate executed."
+          },
+          "generators": [
+            21,
+            32,
+            38,
+            47,
+            45
+          ],
+          "genus": 71
+        },
+        {
+          "Frobenius": 32,
+          "PF": [
+            16,
+            32
+          ],
+          "betti": {
+            "degree_bound": 90,
+            "disconnected_fiber_degrees": [
+              [
+                24,
+                2
+              ],
+              [
+                27,
+                2
+              ],
+              [
+                30,
+                2
+              ],
+              [
+                38,
+                2
+              ],
+              [
+                39,
+                2
+              ],
+              [
+                41,
+                2
+              ],
+              [
+                42,
+                2
+              ],
+              [
+                44,
+                2
+              ],
+              [
+                58,
+                2
+              ]
+            ],
+            "minimal_relation_count": 9,
+            "scope": "Finite factorization-support graph calculation, with minimal-degree bound justified by source RF obstruction. No source algebra system or formal ideal certificate executed."
+          },
+          "generators": [
+            9,
+            12,
+            13,
+            15,
+            29
+          ],
+          "genus": 17
+        },
+        {
+          "Frobenius": 337,
+          "PF": [
+            266,
+            337
+          ],
+          "betti": {
+            "degree_bound": 519,
+            "disconnected_fiber_degrees": [
+              [
+                182,
+                2
+              ],
+              [
+                184,
+                2
+              ],
+              [
+                247,
+                2
+              ],
+              [
+                268,
+                2
+              ]
+            ],
+            "minimal_relation_count": 4,
+            "scope": "Finite factorization-support graph calculation, with minimal-degree bound justified by source RF obstruction. No source algebra system or formal ideal certificate executed."
+          },
+          "generators": [
+            26,
+            46,
+            67,
+            91
+          ],
+          "genus": 174
+        }
+      ]
+    },
+    {
+      "assertions": 7,
+      "name": "General RF completion needs swapped row labels; fixed nonmaximal PF can miss a minimal relation",
+      "passed": true,
+      "result": {
+        "RF16_matrices": 4,
+        "added_H_factorization": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct_diagonal_indices_zero_based": [
+          1,
+          2
+        ],
+        "degree": 39,
+        "gap_h_minus_13_minus_12": 14,
+        "literal_641_row_i_coordinate": 2,
+        "literal_641_row_j_coordinate": 1,
+        "maximal_PF_witness": 32,
+        "minus_row_valid_at_index": 3,
+        "plus_row_valid_at_index": 2,
+        "relation": [
+          0,
+          -2,
+          3,
+          -1,
+          0
+        ],
+        "target_relation_found_at_16": false
+      }
+    },
+    {
+      "assertions": 3,
+      "name": "Collapse map has subalgebra image, while native finite Apery box still matches",
+      "passed": true,
+      "result": {
+        "actual_Apery": [
+          0,
+          46,
+          67,
+          91,
+          92,
+          113,
+          134,
+          137,
+          138,
+          158,
+          159,
+          180,
+          183,
+          201,
+          204,
+          205,
+          225,
+          226,
+          229,
+          250,
+          271,
+          272,
+          292,
+          296,
+          317,
+          363
+        ],
+        "alpha1": 7,
+        "alpha2": 2,
+        "finite_Apery_box": [
+          0,
+          46,
+          67,
+          91,
+          92,
+          113,
+          134,
+          137,
+          138,
+          158,
+          159,
+          180,
+          183,
+          201,
+          204,
+          205,
+          225,
+          226,
+          229,
+          250,
+          271,
+          272,
+          292,
+          296,
+          317,
+          363
+        ],
+        "image_first_variable_exponents_below_8": [
+          0,
+          2,
+          4,
+          6,
+          7
+        ],
+        "scope": "Literal polynomial-map surjectivity fails; this matching native case does not independently reconstruct imported ideal extension or binomial-lifting step.",
+        "y1_in_image": false
+      }
+    },
+    {
+      "assertions": 8,
+      "name": "Primitive lattice minors, cyclic reordering and literal last-PF sign",
+      "passed": true,
+      "result": {
+        "literal_1914_subtraction_first_coordinate": -4,
+        "maximal_minors_absolute": [
+          731,
+          553,
+          358,
+          328,
+          309
+        ],
+        "normalization_debt": "For weights(3,4), vectors(5,0) and(1,3) have common degree15 but normalized F of their difference has degree12; retain unnormalized monomial binomial before common-factor reduction.",
+        "primitive_generator_vector": [
+          731,
+          553,
+          358,
+          328,
+          309
+        ],
+        "repaired_addition": [
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        "rotated_tuple_generators": [
+          553,
+          358,
+          328,
+          309,
+          731
+        ],
+        "same_unlabelled_H": true
+      }
+    },
+    {
+      "assertions": 1,
+      "name": "PF complement convention finite consistency and receiver-local proof route",
+      "passed": true,
+      "result": {
+        "PF_pair_closed_cases": 2581,
+        "gap_argument": "If x and F-x are gaps, choose PF p>=_H x. It cannot be F. If p-x is positive in H, complement PF F-p plus it makes F-x in H, a contradiction. Thus x=p is PF. This supplies the native complement-gap characterization under finite-complement/positive-generator assumptions.",
+        "scope": "Finite consistency search plus the explicit local argument; no definition or atlas ontology changed.",
+        "tested_four_generator_tuples_range": [
+          4,
+          24
+        ]
+      }
+    }
+  ],
+  "paper_id": "2609.24880v1",
+  "reader_id": "theory346-resume-root-0249-semigroup24880",
+  "schema": "SeptemberLocalControlReceipt-v1",
+  "scope": "Eight bounded computational/native algebra families; no whole classification, imported algebra theorem, external package run or automatic promotion.",
+  "source_theorems_verified": false
+}

@@ -1,0 +1,52 @@
+{
+  "automatic_promotions": 0,
+  "code": "import json\nfrom fractions import Fraction as F\nfrom itertools import product\nfrom pathlib import Path\nfamilies=[]\n# Different finite cyclic group from the reader's C3 module. This checks only\n# explicitly typed source L-coordinates, with all boundaries zero and M trivial.\nleft=[];right=[];equivariant=0\nfor g,x,y in product(range(2),range(5),range(5)):\n    assert x*y%5==((-1)**g*x)*((-1)**g*y)%5;equivariant+=1\nfor g,a,b,c in product(range(2),range(5),range(5),range(5)):\n    native_left=(a+b)*c%5;required_left=(a+b)*((-1)**g*c)%5\n    native_right=a*(b+c)%5;required_right=a*((-1)**g*(b+c))%5\n    if native_left!=required_left:left.append([g,a,b,c,native_left,required_left])\n    if native_right!=required_right:right.append([g,a,b,c,native_right,required_right])\nassert len(left)==len(right)==80 and [1,1,1,1,2,3] in left and [1,1,1,1,2,3] in right\nfamilies.append(dict(paper_id='2609.24034v1',scope='C2 acts by sign on H=C5, trivially on L=C5; bilinear P; top-M trivial. Literal coordinate check only, not all axioms or categorical theorem certification.',cases_per_branch=250,equivariance_cases=equivariant,left_mismatches=80,right_mismatches=80,witness=[1,1,1,1,2,3],passed=True))\n# Exact weak-DD example: A inverse and inverse Hadamard product do not upgrade\n# a weak row inequality to a strict column inequality.\nA=((F(1),F(-1)),(F(0),F(1)));B=((F(1),F(1)),(F(0),F(1)))\nfor i,j in product(range(2),repeat=2):assert sum(A[i][k]*B[k][j] for k in range(2))==(i==j)\nassert abs(A[0][0])==abs(A[0][1]) and abs(B[1][1])==abs(B[0][1])\nfamilies.append(dict(paper_id='2609.24019v1',scope='Chosen nonsingular weak row-DD M-matrix; inverse second column attains equality. Strict imported inverse step requires an extra guard.',inverse_product_checked=True,strict_inverse_column_dominance=False,passed=True))\n# Native positive denominator is indispensable to the elementary min/max\n# bound for a weighted Peierls ratio. Negative weights provide a hostile shadow.\nvalues=(F(1),F(3));positive=(F(2),F(7));bad=(F(2),F(-1))\nratio=lambda weights:sum(v*w for v,w in zip(values,weights))/sum(weights)\nassert ratio(positive)==F(23,9) and 1<=ratio(positive)<=3 and ratio(bad)==-1\nfamilies.append(dict(paper_id='2609.24032v1',scope='Two-point rational weighting shadow only; no manifold/Mather existence theorem.',positive_ratio='23/9',negative_weight_ratio='-1',positive_weight_guard_required=True,passed=True))\nresult=dict(schema='SeptemberIndependentFiniteControls-v1',families=families,source_program_execution=False,source_theorems_verified=False,automatic_promotions=0)\nwith Path('/tmp/poly-september-0227-root-independent-controls-final.json').open('x') as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\\n')\nprint(json.dumps(result,sort_keys=True))\n",
+  "code_sha256": "b875f29e907965429b56035db0d2d6ed6925f1cab445af4df1923245ee6f3ed8",
+  "family_count": 3,
+  "phase": "kj",
+  "results": {
+    "automatic_promotions": 0,
+    "families": [
+      {
+        "cases_per_branch": 250,
+        "equivariance_cases": 50,
+        "left_mismatches": 80,
+        "paper_id": "2609.24034v1",
+        "passed": true,
+        "right_mismatches": 80,
+        "scope": "C2 acts by sign on H=C5, trivially on L=C5; bilinear P; top-M trivial. Literal coordinate check only, not all axioms or categorical theorem certification.",
+        "witness": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "inverse_product_checked": true,
+        "paper_id": "2609.24019v1",
+        "passed": true,
+        "scope": "Chosen nonsingular weak row-DD M-matrix; inverse second column attains equality. Strict imported inverse step requires an extra guard.",
+        "strict_inverse_column_dominance": false
+      },
+      {
+        "negative_weight_ratio": "-1",
+        "paper_id": "2609.24032v1",
+        "passed": true,
+        "positive_ratio": "23/9",
+        "positive_weight_guard_required": true,
+        "scope": "Two-point rational weighting shadow only; no manifold/Mather existence theorem."
+      }
+    ],
+    "schema": "SeptemberIndependentFiniteControls-v1",
+    "source_program_execution": false,
+    "source_theorems_verified": false
+  },
+  "results_sha256": "f04aa223da314ba994e704736a68b4a49806e8a352e92aa855e5619335260d1e",
+  "schema": "SeptemberRootBoundedControls-v1",
+  "scope": "Chosen C5 bilinear coordinates, exact weak-DD inverse and two-point weighted ratio. No general source theorem certification.",
+  "source_program_execution": false,
+  "source_theorems_verified": false
+}

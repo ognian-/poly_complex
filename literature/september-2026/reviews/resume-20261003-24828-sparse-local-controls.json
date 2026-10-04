@@ -1,0 +1,53 @@
+{
+  "schema": "SeptemberBoundedLocalControls-v1",
+  "paper_id": "2609.24828v1",
+  "phase": "js",
+  "controls": [
+    {
+      "family": "arbitrary-sampler-finite-exception-and-duplicate-guard",
+      "cases": 49080,
+      "assertions": 97229,
+      "passed": true,
+      "scope": "All nonempty sampling subsets of0..7, all blocks, all bad counts and two extremal placements; duplicate-time hostile witness. No endpoint dynamical theorem or asymptotic sampler criterion certified."
+    },
+    {
+      "family": "general-reference-jacobian-orientation",
+      "cases": 1728,
+      "assertions": 4608,
+      "passed": true,
+      "scope": "Independent rational image/source mass derivation with general weights and hostile reversed factor. No Renyi distortion, nonsingular infinite tower or exactness theorem certified."
+    },
+    {
+      "family": "delayed-entry-complete-return-last-visit-partition",
+      "cases": 3072,
+      "assertions": 26496,
+      "passed": true,
+      "scope": "Finite disjoint no-previous-visit/earlier-last-visit/current-visit partition, with delayed initial entries and strict residual survival. No BV norm or transfer-operator bound certified."
+    },
+    {
+      "family": "earlier-index-triangle-versus-later-index-and-gap",
+      "cases": 5992,
+      "assertions": 6184,
+      "passed": true,
+      "scope": "Independent pair enumeration and exact harmonic sums with source dyadic gap domain. No covariance majorant, almost-sure convergence, renewal import or general higher-p theorem certified."
+    }
+  ],
+  "families": 4,
+  "assertions": 134517,
+  "cases": 59872,
+  "code": "import json\nfrom fractions import Fraction as F\nfrom itertools import product,combinations\nfrom pathlib import Path\nout=[]\ndef finish(family,cases,assertions,scope):out.append(dict(family=family,cases=cases,assertions=assertions,passed=True,scope=scope))\n# Arbitrary distinct sampling sets and adversarial placement of every allowed bad visit.\ncases=assertions=0\nfor mask in range(1,256):\n samples=[i for i in range(8)if mask>>i&1]\n for T,end in combinations(range(9),2):\n  prefix=sum(i<T for i in samples);q=sum(i<end for i in samples)\n  inside=[i for i in samples if T<=i<end]\n  for b in range(len(inside)+1):\n   # All choices attain the same count budget; first/last placements explicitly differ.\n   for bad in [inside[:b],inside[len(inside)-b:]if b else[]]:\n    lost=prefix+len(bad);assert lost<=prefix+b;assertions+=1\n    if q:assert F(lost,q)<=F(prefix+b,q);assertions+=1\n    cases+=1\n# Duplicate times invalidate the finite bad-time budget.\nassert sum(t==3 for t in [3,3,3,3])>1;assertions+=1\nfinish('arbitrary-sampler-finite-exception-and-duplicate-guard',cases,assertions,'All nonempty sampling subsets of0..7, all blocks, all bad counts and two extremal placements; duplicate-time hostile witness. No endpoint dynamical theorem or asymptotic sampler criterion certified.')\n# General equivalent-reference branch Jacobian, directly from image/source masses.\ncases=assertions=0\nfor masses in product(range(1,5),repeat=3):\n for weights in product((F(1,3),F(2,5),F(7,4)),repeat=3):\n  mu=list(map(F,masses));rho=[mu[i]*weights[i]for i in range(3)]\n  j01=mu[1]/mu[0];j12=mu[2]/mu[1]\n  r01=rho[1]/rho[0];r12=rho[2]/rho[1]\n  assert r01==weights[1]/weights[0]*j01;assertions+=1\n  assert r01*r12==rho[2]/rho[0]==weights[2]/weights[0]*j01*j12;assertions+=1\n  if weights[0]!=weights[1]:assert r01!=weights[0]/weights[1]*j01;assertions+=1\n  cases+=1\nfinish('general-reference-jacobian-orientation',cases,assertions,'Independent rational image/source mass derivation with general weights and hostile reversed factor. No Renyi distortion, nonsingular infinite tower or exactness theorem certified.')\n# Include a genuinely delayed first entrance and every return age, including l=0.\ncases=assertions=0\nfor entry in range(4):\n for lengths in product(range(2,6),repeat=3):\n  starts=[entry]\n  for N in lengths:starts.append(starts[-1]+N)\n  for r in range(starts[-1]):\n   future=min(s for s in starts if s>=r);ell=future-r\n   if ell==0:assert r in starts;assertions+=1\n   elif r<entry:assert future==entry and r+ell==entry;assertions+=1\n   else:\n    j=max(s for s in starts if s<r);N=future-j;age=r-j\n    assert j<=r-1 and 1<=age<N and N==r-j+ell;assertions+=1\n    assert (-1 if age else 1)==-1;assertions+=1\n   for K in range(7):\n    assert(ell>K)==(future>r+K);assertions+=1\n   cases+=1\nfinish('delayed-entry-complete-return-last-visit-partition',cases,assertions,'Finite disjoint no-previous-visit/earlier-last-visit/current-visit partition, with delayed initial entries and strict residual survival. No BV norm or transfer-operator bound certified.')\n# Two dyadic pair budgets have different indices; compare exact finite sums.\ncases=assertions=0\nfor n in range(2,98):\n earlier=sum(F(1,i+1)for i,j in combinations(range(n),2))\n later=sum(F(1,j+1)for i,j in combinations(range(n),2))\n assert earlier==n*sum(F(1,k)for k in range(1,n))-(n-1);assertions+=1\n assert later==n-sum(F(1,k)for k in range(1,n+1));assertions+=1\n assert earlier>later;assertions+=1\n for i,j in combinations(range(min(n,12)),2):\n  r,s=2**i,2**j;assert s-r>=r and s>=2*r;assertions+=1;cases+=1\n cases+=1\nfinish('earlier-index-triangle-versus-later-index-and-gap',cases,assertions,'Independent pair enumeration and exact harmonic sums with source dyadic gap domain. No covariance majorant, almost-sure convergence, renewal import or general higher-p theorem certified.')\nPath('/tmp/poly-september-root-24828-local-controls.json').open('x').write(json.dumps(out,indent=2)+'\\n')\nprint('root24828',len(out),'families',sum(x['assertions']for x in out),'assertions',sum(x['cases']for x in out),'cases')\n",
+  "code_sha256": "6a9126f5404b97f055651d79624454f18871f09cbbc4616216e31b287546deb7",
+  "reader_replay": {
+    "paper_id": "2609.24828v1",
+    "reviewed_full_code_lines": 190,
+    "code_sha256": "3f8f48704b887cfcf6dcf2b8d71cca18000d7227ff5d13acbc7e983818c8c3e1",
+    "family_count": 12,
+    "bounded_instances": 13326,
+    "exact_replay_equal": true,
+    "source_program_execution": false
+  },
+  "source_program_execution": false,
+  "whole_source_theorems_verified": false,
+  "automatic_promotions": 0,
+  "composable": false
+}

@@ -1,0 +1,1343 @@
+{
+  "AST_assert_sites": 0,
+  "active_code_lines": 189,
+  "active_programs": 6,
+  "actual_native_executions": 6,
+  "aggregation_without_reexecution": true,
+  "automatic_promotions": 0,
+  "finite_source_families": 6,
+  "mathematical_check_calls": 47,
+  "metadata_check_calls": 7,
+  "named_check_calls": 54,
+  "new_root_control_executions": 0,
+  "original_failures_and_unexecuted_drafts": [
+    {
+      "detail": "Preexecution prose erroneously listed empty among cyclic flats; because loop4 exists, empty is not a flat. Executed owned enumeration correctly returned only {4} and {2,3,4}, with source boundary witness unaffected. Original preexecution receipt preserved unchanged.",
+      "paper_id": "2609.29927v1",
+      "status": "preexecution prose correction; original retained"
+    },
+    {
+      "attempt": {
+        "chunk_id": "e21462",
+        "exit_code": 1,
+        "original_token_count": 123,
+        "output": "Traceback (most recent call last):\n  File \"/tmp/poly-september-0275-chunk.py\", line 20, in <module>\n    if __name__=='__main__':chunk(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]))\n                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/poly-september-0275-chunk.py\", line 11, in chunk\n    if not 1<=start<=end<=len(lines):raise ValueError('invalid chunk')\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid chunk\n",
+        "wall_time_seconds": 2.8635e-05
+      },
+      "paper_id": "2609.29936v1",
+      "reason": "Requested1–18 based on overgeneralized metadata length; actual metadata17lines. Failed e21462 preserved; repaired exact1–17 delivery e30416",
+      "status": "failed support chunk range, zero read credit"
+    },
+    {
+      "detail": "Preexecution prose called odd fixture count12; actual comprehension2 primes×2k×2n=8, explicitly saved in runtime. Original prereview preserved; named assertions remain one aggregate for odd coefficients.",
+      "paper_id": "2609.29936v1",
+      "status": "preexecution prose fixture-count correction; original retained"
+    },
+    {
+      "full_code": "import json\nfrom fractions import Fraction as Q\nrecords=[]\ndef check(name,ok,detail):\n    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n    if not ok:raise RuntimeError(name)\ndef eye(n):return [[Q(i==j) for j in range(n)] for i in range(n)]\ndef mul(A,B):return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)] for row in A]\ndef trans(A):return [list(c) for c in zip(*A)]\ndef inv(A):\n    n=len(A);M=[list(map(Q,row))+unit for row,unit in zip(A,eye(n))]\n    for j in range(n):\n        r=next(r for r in range(j,n) if M[r][j]);M[j],M[r]=M[r],M[j]\n        d=M[j][j];M[j]=[x/d for x in M[j]]\n        for r in range(n):\n            if r!=j:\n                d=M[r][j];M[r]=[x-d*y for x,y in zip(M[r],M[j])]\n    return [row[n:] for row in M]\ndef cartan(n,edges):\n    E=[[Q(0) for j in range(n)] for i in range(n)]\n    for a,b in edges:E[b-1][a-1]=1\n    C=eye(n);P=E\n    for _ in range(1,n):C=[[x+y for x,y in zip(a,b)] for a,b in zip(C,P)];P=mul(P,E)\n    return C\ndef columns(A):return [tuple(c) for c in zip(*A)]\nfixtures=[(\"A5\",5,[(1,2),(2,3),(5,4),(4,3)],[(1,1,1,1,0),(0,1,0,0,0),(0,1,1,1,0),(0,0,0,1,0),(0,1,1,1,1)],[4,3,2,1,0]),(\"D4\",4,[(4,3),(3,1),(3,2)],[(1,0,1,0),(0,1,1,0),(0,0,1,0),(1,1,2,1)],[0,1,2,3])]\nfor name,n,edges,T,perm in fixtures:\n    C=cartan(n,edges);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))];R=inv(Phi)\n    check(name+\"_central_vectors\",set(columns(mul(R,C)))==set(T),{\"central\":columns(mul(R,C))})\n    check(name+\"_projective_to_injective_endpoints\",columns(mul(mul(R,R),C))==[columns(trans(C))[i] for i in perm],{\"endpoint_permutation_zero_based\":perm})\n    if name==\"A5\":check(\"A5_literal_middle_sign\",columns(Phi)[2]==(-1,)*5 and columns(Phi)[2]!=(1,)*5,{\"actual_Phi_e3\":columns(Phi)[2],\"printed_proof1134\":\"positive I3\"})\nC=cartan(5,[(1,2),(2,3),(3,4),(4,5)]);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))]\nbeyond=columns(mul(inv(Phi),C))[0]\ncheck(\"matrix_beyond_injective_guard\",beyond==(-1,0,0,0,0),{\"linear_A5_beyond_P1\":beyond,\"native_tau_inverse_injective\":\"zero, not negative dimension\"})\nallowed=[n for n in range(1,13) if (n*(n+1)//2-n)%2==0 and (n+1)%2==0]\ncheck(\"parity_plus_equal_orbits_filter\",allowed==[1,5,9],{\"bounded_n\":12,\"allowed\":allowed,\"classification_proof\":False})\ncheck(\"metadata_counts\",len(records)==7,{\"prior_records\":len(records),\"general_category_theorem_checks\":0,\"source_program_execution\":0})\nprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":7,\"metadata_calls\":1,\"automatic_promotions\":0},sort_keys=True,default=str))\n",
+      "paper_id": "2609.29942v1",
+      "reason": "Manual exact matrix derivation gives−e5 rather than initially expected−e1 for linearA5 inverse power on projective-injectiveP1.",
+      "status": "never-executed rejected draft preserved"
+    }
+  ],
+  "original_native_controls": [
+    {
+      "AST_assert_statements": 0,
+      "actual_check_calls": 10,
+      "arithmetic_metadata_calls": 2,
+      "authority": "independent-finite-arithmetic-only",
+      "code_bytes": 1829,
+      "code_lines": 27,
+      "code_path": "/tmp/poly-september-0275-29878-control.py",
+      "code_sha256": "b04fa5ce5a9ce562de1c03d917abda3c05957d3ea3c290d8111518959ac975e7",
+      "control_id": "owned-binary-seed-and-lattice-realization-0275-v1",
+      "execution_count": 1,
+      "finite_mathematical_check_calls": 8,
+      "finite_mathematical_families": 2,
+      "full_code": "import json\nfrom itertools import product\nout=[]\ndef check(name,p,detail,kind):\n    out.append({'name':name,'pass':bool(p),'detail':detail,'kind':kind})\n    if not p:raise ArithmeticError(name)\nomega=(1,2,4,8,14,13,11)\ndef xsum(mask):\n    x=0\n    for i,v in enumerate(omega):\n        if mask>>i&1:x^=v\n    return x\nzeros=[mask for mask in range(1,128) if xsum(mask)==0]\ncheck('seven-distinct-odd-vectors',len(set(omega))==7 and all(v.bit_count()%2 for v in omega),list(omega),'finite-seed')\ncheck('excluded-vector-is-total-sum',xsum(127)==7,xsum(127),'finite-seed')\ncheck('nonempty-zero-subsets-have-size-four',{x.bit_count() for x in zeros}=={4},[x.bit_count() for x in zeros],'finite-seed')\ncheck('seven-zero-subsets',len(zeros)==7,len(zeros),'finite-seed')\nseed=[(c,mask) for c,mask in product(range(4),range(128)) if xsum(mask)==0 and (c+2*mask.bit_count())%6==0]\ncheck('binary-cyclic-seed-only-empty',seed==[(0,0)],seed,'finite-seed')\ncheck('seed-length-ten',3+7==10,3+7,'arithmetic-metadata')\ncheck('rank-eight-m8-lower-bound',31+7*15==136 and 3*7+4*15+47==128,{'zero_free_length':136,'dstar_small':128,'D_lower':137},'arithmetic-metadata')\nlift2=[(a,b) for a,b in product(range(4),range(2)) if a%2==0 and b%2==0 and (a+b)%4==0]\ncheck('scaled-relation-lattice-m2-only-empty',lift2==[(0,0)],lift2,'finite-lattice-illustration')\ncheck('noncoprime-direct-sum-has-zero-subsequence',(2%2,2%2,0)==(0,0,0),{'selected_counts':[2,0],'bounds':[3,1],'group':'C2 + C2^2'},'hostile-changed-realization')\nlift3=[(a,b) for a,b in product(range(6),range(3)) if a%3==b%3==0 and (a+b)%2==0]\ncheck('coprime-direct-sum-m3-only-empty',lift3==[(0,0)],lift3,'finite-lattice-illustration')\nprint(json.dumps({'actual_check_calls':len(out),'results':out,'source_program_calls':0,'general_theorem_checks':0,'automatic_promotions':0},sort_keys=True))\n",
+      "paper_id": "2609.29878v1",
+      "preexecution": {
+        "actual_full_numbered_code_delivery": {
+          "chunk_id": "7be453",
+          "exit_code": 0,
+          "original_token_count": 505,
+          "output": "     1\timport json\n     2\tfrom itertools import product\n     3\tout=[]\n     4\tdef check(name,p,detail,kind):\n     5\t    out.append({'name':name,'pass':bool(p),'detail':detail,'kind':kind})\n     6\t    if not p:raise ArithmeticError(name)\n     7\tomega=(1,2,4,8,14,13,11)\n     8\tdef xsum(mask):\n     9\t    x=0\n    10\t    for i,v in enumerate(omega):\n    11\t        if mask>>i&1:x^=v\n    12\t    return x\n    13\tzeros=[mask for mask in range(1,128) if xsum(mask)==0]\n    14\tcheck('seven-distinct-odd-vectors',len(set(omega))==7 and all(v.bit_count()%2 for v in omega),list(omega),'finite-seed')\n    15\tcheck('excluded-vector-is-total-sum',xsum(127)==7,xsum(127),'finite-seed')\n    16\tcheck('nonempty-zero-subsets-have-size-four',{x.bit_count() for x in zeros}=={4},[x.bit_count() for x in zeros],'finite-seed')\n    17\tcheck('seven-zero-subsets',len(zeros)==7,len(zeros),'finite-seed')\n    18\tseed=[(c,mask) for c,mask in product(range(4),range(128)) if xsum(mask)==0 and (c+2*mask.bit_count())%6==0]\n    19\tcheck('binary-cyclic-seed-only-empty',seed==[(0,0)],seed,'finite-seed')\n    20\tcheck('seed-length-ten',3+7==10,3+7,'arithmetic-metadata')\n    21\tcheck('rank-eight-m8-lower-bound',31+7*15==136 and 3*7+4*15+47==128,{'zero_free_length':136,'dstar_small':128,'D_lower':137},'arithmetic-metadata')\n    22\tlift2=[(a,b) for a,b in product(range(4),range(2)) if a%2==0 and b%2==0 and (a+b)%4==0]\n    23\tcheck('scaled-relation-lattice-m2-only-empty',lift2==[(0,0)],lift2,'finite-lattice-illustration')\n    24\tcheck('noncoprime-direct-sum-has-zero-subsequence',(2%2,2%2,0)==(0,0,0),{'selected_counts':[2,0],'bounds':[3,1],'group':'C2 + C2^2'},'hostile-changed-realization')\n    25\tlift3=[(a,b) for a,b in product(range(6),range(3)) if a%3==b%3==0 and (a+b)%2==0]\n    26\tcheck('coprime-direct-sum-m3-only-empty',lift3==[(0,0)],lift3,'finite-lattice-illustration')\n    27\tprint(json.dumps({'actual_check_calls':len(out),'results':out,'source_program_calls':0,'general_theorem_checks':0,'automatic_promotions':0},sort_keys=True))\n",
+          "wall_time_seconds": 1.8648e-05
+        },
+        "execution_plan": "Once execution after this full reviewed code/math receipt has been saved; raw runtime saved before postexecution validation.",
+        "guards": [
+          "All calculations finite exact integer bit arithmetic and residue tests; no floats or source imports.",
+          "Two finite mathematical families: source binary/cyclic seed and conditional relation-lattice/direct-sum illustration; two arithmetic metadata calls separate.",
+          "10 actual check calls,0 AST asserts,10 static check call sites expected; no native source/benchmark/theorem or general classification checks.",
+          "Looped predicate evaluations/subsets are fixtures, not independent proofs/trainingexamples. Coprime and noncoprime group realizations explicitly differ."
+        ],
+        "mathematical_derivation": [
+          "Bit encodings1,2,4,8 give F2^4 coordinate XOR; Omega14,13,11 are the three source odd-weight sums, excluded vector7. Exhaustive127 nonempty subsets checks size4 only;512 reduced c′/mask combinations check the binary/cyclic seed, not all high-m original coefficient vectors.",
+          "For the illustrative A=C2 with two generators both e and exponents(t1,t2)=(1,0), relation lattice Lambda={(a,b):a+b even}. At m2, membership in2Lambda means both coordinates even and sum divisible4; allowed lifted bounds(3,1) give only empty. This is a concrete C2⊕C4 realization, not arbitrary Smith-normal-form theorem.",
+          "The changed direct-sum A⊕C2² has2(e,f1)=0 within bound3, so dropping coprimality causes a zero subsequence. At m3 coprime direct-sum conditions a,b divisible3 and a+b even with bounds5,2 admit onlyempty.",
+          "Arithmetic metadata verifies seedlength10 and m8 lengths136 versus dstar_small128; no exact Davenport constant is inferred."
+        ],
+        "reviewed_before_execution": true
+      },
+      "preexecution_saved_delivery_id": "0fb1cc",
+      "rejected_unexecuted_drafts": [],
+      "results": {
+        "actual_check_calls": 10,
+        "automatic_promotions": 0,
+        "general_theorem_checks": 0,
+        "results": [
+          {
+            "detail": [
+              1,
+              2,
+              4,
+              8,
+              14,
+              13,
+              11
+            ],
+            "kind": "finite-seed",
+            "name": "seven-distinct-odd-vectors",
+            "pass": true
+          },
+          {
+            "detail": 7,
+            "kind": "finite-seed",
+            "name": "excluded-vector-is-total-sum",
+            "pass": true
+          },
+          {
+            "detail": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "kind": "finite-seed",
+            "name": "nonempty-zero-subsets-have-size-four",
+            "pass": true
+          },
+          {
+            "detail": 7,
+            "kind": "finite-seed",
+            "name": "seven-zero-subsets",
+            "pass": true
+          },
+          {
+            "detail": [
+              [
+                0,
+                0
+              ]
+            ],
+            "kind": "finite-seed",
+            "name": "binary-cyclic-seed-only-empty",
+            "pass": true
+          },
+          {
+            "detail": 10,
+            "kind": "arithmetic-metadata",
+            "name": "seed-length-ten",
+            "pass": true
+          },
+          {
+            "detail": {
+              "D_lower": 137,
+              "dstar_small": 128,
+              "zero_free_length": 136
+            },
+            "kind": "arithmetic-metadata",
+            "name": "rank-eight-m8-lower-bound",
+            "pass": true
+          },
+          {
+            "detail": [
+              [
+                0,
+                0
+              ]
+            ],
+            "kind": "finite-lattice-illustration",
+            "name": "scaled-relation-lattice-m2-only-empty",
+            "pass": true
+          },
+          {
+            "detail": {
+              "bounds": [
+                3,
+                1
+              ],
+              "group": "C2 + C2^2",
+              "selected_counts": [
+                2,
+                0
+              ]
+            },
+            "kind": "hostile-changed-realization",
+            "name": "noncoprime-direct-sum-has-zero-subsequence",
+            "pass": true
+          },
+          {
+            "detail": [
+              [
+                0,
+                0
+              ]
+            ],
+            "kind": "finite-lattice-illustration",
+            "name": "coprime-direct-sum-m3-only-empty",
+            "pass": true
+          }
+        ],
+        "source_program_calls": 0
+      },
+      "runtime": {
+        "chunk_id": "8477bd",
+        "exit_code": 0,
+        "original_token_count": 327,
+        "output": "{\"actual_check_calls\": 10, \"automatic_promotions\": 0, \"general_theorem_checks\": 0, \"results\": [{\"detail\": [1, 2, 4, 8, 14, 13, 11], \"kind\": \"finite-seed\", \"name\": \"seven-distinct-odd-vectors\", \"pass\": true}, {\"detail\": 7, \"kind\": \"finite-seed\", \"name\": \"excluded-vector-is-total-sum\", \"pass\": true}, {\"detail\": [4, 4, 4, 4, 4, 4, 4], \"kind\": \"finite-seed\", \"name\": \"nonempty-zero-subsets-have-size-four\", \"pass\": true}, {\"detail\": 7, \"kind\": \"finite-seed\", \"name\": \"seven-zero-subsets\", \"pass\": true}, {\"detail\": [[0, 0]], \"kind\": \"finite-seed\", \"name\": \"binary-cyclic-seed-only-empty\", \"pass\": true}, {\"detail\": 10, \"kind\": \"arithmetic-metadata\", \"name\": \"seed-length-ten\", \"pass\": true}, {\"detail\": {\"D_lower\": 137, \"dstar_small\": 128, \"zero_free_length\": 136}, \"kind\": \"arithmetic-metadata\", \"name\": \"rank-eight-m8-lower-bound\", \"pass\": true}, {\"detail\": [[0, 0]], \"kind\": \"finite-lattice-illustration\", \"name\": \"scaled-relation-lattice-m2-only-empty\", \"pass\": true}, {\"detail\": {\"bounds\": [3, 1], \"group\": \"C2 + C2^2\", \"selected_counts\": [2, 0]}, \"kind\": \"hostile-changed-realization\", \"name\": \"noncoprime-direct-sum-has-zero-subsequence\", \"pass\": true}, {\"detail\": [[0, 0]], \"kind\": \"finite-lattice-illustration\", \"name\": \"coprime-direct-sum-m3-only-empty\", \"pass\": true}], \"source_program_calls\": 0}\n",
+        "wall_time_seconds": 1.8508e-05
+      },
+      "static_check_call_sites": 10,
+      "validation": {
+        "control_not_reexecuted": true,
+        "outcome_counts": {
+          "arithmetic-metadata": 2,
+          "finite-lattice-illustration": 2,
+          "finite-seed": 5,
+          "hostile-changed-realization": 1
+        },
+        "saved_runtime_before_validation": true
+      }
+    },
+    {
+      "code": "import json\nfrom itertools import combinations,product\nout=[]\ndef check(name,p,detail,kind):\n    out.append({'name':name,'pass':bool(p),'detail':detail,'kind':kind})\n    if not p:raise ArithmeticError(name)\nV=set(range(7));core=set(range(4));outer=V-core\nfull=set(combinations(core,3))|{tuple(sorted((u,x,y))) for u in core for x,y in combinations(outer,2)}\nF=full-{(0,4,5)}\nR1=full-{(0,4,5),(1,4,6),(2,5,6)}\nR2=full-{(0,4,5),(0,4,6),(2,5,6)}\ndef colorings(E):\n    return [c for c in product(range(2),repeat=7) if all(len({c[v] for v in e})>1 for e in E)]\nfor name,E in [('Fminus',F),('R1',R1),('R2',R2)]:\n    check(name+'-not-two-colorable',colorings(E)==[],{'edges':len(E)},'finite-coloring')\ntriples=set(combinations(range(7),3));independent=set(range(4))\nexception=triples-set(combinations(independent,3))\ndef copies(E):\n    return [(S,T) for S in combinations(range(7),4) for T in [V-set(S)] if set(combinations(S,3))<=E and sum(tuple(sorted((u,x,y))) in E for u in S for x,y in combinations(T,2))>=11]\ncheck('seven-exception-free',copies(exception)==[],{'edges':len(exception)},'finite-seven-guard')\ncheck('seven-exception-count-exceeds-bipartite',len(exception)==31 and 35-4-1==30,{'exception':31,'B7':30},'arithmetic-metadata')\ncheck('seven-exception-has-K5',any(set(combinations(S,3))<=exception for S in combinations(range(7),5)),{},'hostile-missing-K5free-guard')\nS=set(range(4));pairs=list(combinations(S,2))\ndef compatible(P,Q,D):\n    return all(len(D-{q})==(1 if q in Q else 0) for q in P) and all(len(D-{q})==(1 if q in P else 0) for q in Q)\ncases={(P,Q):[set(d) for k in range(5) for d in combinations(S,k) if compatible(set(P),set(Q),set(d))] for P,Q in product(pairs,repeat=2)}\ncheck('overlapping-missing-pairs-impossible',all(not ds for (P,Q),ds in cases.items() if P!=Q and set(P)&set(Q)),{},'finite-local-equality')\ncheck('complementary-missing-pairs-force-empty-D',all(ds==[set()] for (P,Q),ds in cases.items() if not set(P)&set(Q)),{},'finite-local-equality')\ncheck('same-type-retains-singleton-alternative',all({tuple(sorted(d)) for d in ds}=={P}|{(v,) for v in S-set(P)} for (P,Q),ds in cases.items() if P==Q),{},'hostile-local-versus-global-guard')\nW={(0,1):4,(2,3):4,(0,2):3,(0,3):3,(1,2):3,(1,3):3}\ncheck('gamma4-attained-triangle-weight-guard',sum(W.values())==20 and all(sum(W[e] for e in combinations(T,2))<=10 for T in combinations(range(4),3)),W.__len__(),'finite-weight-positive')\ncheck('weights-four-on-triangle-rejected',4+4+4>10,12,'hostile-local-weight')\nprint(json.dumps({'actual_check_calls':len(out),'results':out,'source_program_calls':0,'general_theorem_checks':0,'automatic_promotions':0},sort_keys=True))\n",
+      "code_bytes": 2650,
+      "code_lines": 33,
+      "code_sha256": "a03f1e5554e37f54f1aca3f4146c9bd6b8f2e3544d0b76a1ab1d8e53d83d9c11",
+      "once_runtime": {
+        "chunk_id": "ac0325",
+        "exit_code": 0,
+        "original_token_count": 336,
+        "output": "{\"actual_check_calls\": 11, \"automatic_promotions\": 0, \"general_theorem_checks\": 0, \"results\": [{\"detail\": {\"edges\": 15}, \"kind\": \"finite-coloring\", \"name\": \"Fminus-not-two-colorable\", \"pass\": true}, {\"detail\": {\"edges\": 13}, \"kind\": \"finite-coloring\", \"name\": \"R1-not-two-colorable\", \"pass\": true}, {\"detail\": {\"edges\": 13}, \"kind\": \"finite-coloring\", \"name\": \"R2-not-two-colorable\", \"pass\": true}, {\"detail\": {\"edges\": 31}, \"kind\": \"finite-seven-guard\", \"name\": \"seven-exception-free\", \"pass\": true}, {\"detail\": {\"B7\": 30, \"exception\": 31}, \"kind\": \"arithmetic-metadata\", \"name\": \"seven-exception-count-exceeds-bipartite\", \"pass\": true}, {\"detail\": {}, \"kind\": \"hostile-missing-K5free-guard\", \"name\": \"seven-exception-has-K5\", \"pass\": true}, {\"detail\": {}, \"kind\": \"finite-local-equality\", \"name\": \"overlapping-missing-pairs-impossible\", \"pass\": true}, {\"detail\": {}, \"kind\": \"finite-local-equality\", \"name\": \"complementary-missing-pairs-force-empty-D\", \"pass\": true}, {\"detail\": {}, \"kind\": \"hostile-local-versus-global-guard\", \"name\": \"same-type-retains-singleton-alternative\", \"pass\": true}, {\"detail\": 6, \"kind\": \"finite-weight-positive\", \"name\": \"gamma4-attained-triangle-weight-guard\", \"pass\": true}, {\"detail\": 12, \"kind\": \"hostile-local-weight\", \"name\": \"weights-four-on-triangle-rejected\", \"pass\": true}], \"source_program_calls\": 0}\n",
+        "wall_time_seconds": 2.179e-05
+      },
+      "paper_id": "2609.29903v1",
+      "preexecution": {
+        "automatic_promotions": 0,
+        "code": "import json\nfrom itertools import combinations,product\nout=[]\ndef check(name,p,detail,kind):\n    out.append({'name':name,'pass':bool(p),'detail':detail,'kind':kind})\n    if not p:raise ArithmeticError(name)\nV=set(range(7));core=set(range(4));outer=V-core\nfull=set(combinations(core,3))|{tuple(sorted((u,x,y))) for u in core for x,y in combinations(outer,2)}\nF=full-{(0,4,5)}\nR1=full-{(0,4,5),(1,4,6),(2,5,6)}\nR2=full-{(0,4,5),(0,4,6),(2,5,6)}\ndef colorings(E):\n    return [c for c in product(range(2),repeat=7) if all(len({c[v] for v in e})>1 for e in E)]\nfor name,E in [('Fminus',F),('R1',R1),('R2',R2)]:\n    check(name+'-not-two-colorable',colorings(E)==[],{'edges':len(E)},'finite-coloring')\ntriples=set(combinations(range(7),3));independent=set(range(4))\nexception=triples-set(combinations(independent,3))\ndef copies(E):\n    return [(S,T) for S in combinations(range(7),4) for T in [V-set(S)] if set(combinations(S,3))<=E and sum(tuple(sorted((u,x,y))) in E for u in S for x,y in combinations(T,2))>=11]\ncheck('seven-exception-free',copies(exception)==[],{'edges':len(exception)},'finite-seven-guard')\ncheck('seven-exception-count-exceeds-bipartite',len(exception)==31 and 35-4-1==30,{'exception':31,'B7':30},'arithmetic-metadata')\ncheck('seven-exception-has-K5',any(set(combinations(S,3))<=exception for S in combinations(range(7),5)),{},'hostile-missing-K5free-guard')\nS=set(range(4));pairs=list(combinations(S,2))\ndef compatible(P,Q,D):\n    return all(len(D-{q})==(1 if q in Q else 0) for q in P) and all(len(D-{q})==(1 if q in P else 0) for q in Q)\ncases={(P,Q):[set(d) for k in range(5) for d in combinations(S,k) if compatible(set(P),set(Q),set(d))] for P,Q in product(pairs,repeat=2)}\ncheck('overlapping-missing-pairs-impossible',all(not ds for (P,Q),ds in cases.items() if P!=Q and set(P)&set(Q)),{},'finite-local-equality')\ncheck('complementary-missing-pairs-force-empty-D',all(ds==[set()] for (P,Q),ds in cases.items() if not set(P)&set(Q)),{},'finite-local-equality')\ncheck('same-type-retains-singleton-alternative',all({tuple(sorted(d)) for d in ds}=={P}|{(v,) for v in S-set(P)} for (P,Q),ds in cases.items() if P==Q),{},'hostile-local-versus-global-guard')\nW={(0,1):4,(2,3):4,(0,2):3,(0,3):3,(1,2):3,(1,3):3}\ncheck('gamma4-attained-triangle-weight-guard',sum(W.values())==20 and all(sum(W[e] for e in combinations(T,2))<=10 for T in combinations(range(4),3)),W.__len__(),'finite-weight-positive')\ncheck('weights-four-on-triangle-rejected',4+4+4>10,12,'hostile-local-weight')\nprint(json.dumps({'actual_check_calls':len(out),'results':out,'source_program_calls':0,'general_theorem_checks':0,'automatic_promotions':0},sort_keys=True))\n",
+        "full_actual_code_preread": {
+          "chunk_id": "abe4d2",
+          "exit_code": 0,
+          "original_token_count": 721,
+          "output": "     1\timport json\n     2\tfrom itertools import combinations,product\n     3\tout=[]\n     4\tdef check(name,p,detail,kind):\n     5\t    out.append({'name':name,'pass':bool(p),'detail':detail,'kind':kind})\n     6\t    if not p:raise ArithmeticError(name)\n     7\tV=set(range(7));core=set(range(4));outer=V-core\n     8\tfull=set(combinations(core,3))|{tuple(sorted((u,x,y))) for u in core for x,y in combinations(outer,2)}\n     9\tF=full-{(0,4,5)}\n    10\tR1=full-{(0,4,5),(1,4,6),(2,5,6)}\n    11\tR2=full-{(0,4,5),(0,4,6),(2,5,6)}\n    12\tdef colorings(E):\n    13\t    return [c for c in product(range(2),repeat=7) if all(len({c[v] for v in e})>1 for e in E)]\n    14\tfor name,E in [('Fminus',F),('R1',R1),('R2',R2)]:\n    15\t    check(name+'-not-two-colorable',colorings(E)==[],{'edges':len(E)},'finite-coloring')\n    16\ttriples=set(combinations(range(7),3));independent=set(range(4))\n    17\texception=triples-set(combinations(independent,3))\n    18\tdef copies(E):\n    19\t    return [(S,T) for S in combinations(range(7),4) for T in [V-set(S)] if set(combinations(S,3))<=E and sum(tuple(sorted((u,x,y))) in E for u in S for x,y in combinations(T,2))>=11]\n    20\tcheck('seven-exception-free',copies(exception)==[],{'edges':len(exception)},'finite-seven-guard')\n    21\tcheck('seven-exception-count-exceeds-bipartite',len(exception)==31 and 35-4-1==30,{'exception':31,'B7':30},'arithmetic-metadata')\n    22\tcheck('seven-exception-has-K5',any(set(combinations(S,3))<=exception for S in combinations(range(7),5)),{},'hostile-missing-K5free-guard')\n    23\tS=set(range(4));pairs=list(combinations(S,2))\n    24\tdef compatible(P,Q,D):\n    25\t    return all(len(D-{q})==(1 if q in Q else 0) for q in P) and all(len(D-{q})==(1 if q in P else 0) for q in Q)\n    26\tcases={(P,Q):[set(d) for k in range(5) for d in combinations(S,k) if compatible(set(P),set(Q),set(d))] for P,Q in product(pairs,repeat=2)}\n    27\tcheck('overlapping-missing-pairs-impossible',all(not ds for (P,Q),ds in cases.items() if P!=Q and set(P)&set(Q)),{},'finite-local-equality')\n    28\tcheck('complementary-missing-pairs-force-empty-D',all(ds==[set()] for (P,Q),ds in cases.items() if not set(P)&set(Q)),{},'finite-local-equality')\n    29\tcheck('same-type-retains-singleton-alternative',all({tuple(sorted(d)) for d in ds}=={P}|{(v,) for v in S-set(P)} for (P,Q),ds in cases.items() if P==Q),{},'hostile-local-versus-global-guard')\n    30\tW={(0,1):4,(2,3):4,(0,2):3,(0,3):3,(1,2):3,(1,3):3}\n    31\tcheck('gamma4-attained-triangle-weight-guard',sum(W.values())==20 and all(sum(W[e] for e in combinations(T,2))<=10 for T in combinations(range(4),3)),W.__len__(),'finite-weight-positive')\n    32\tcheck('weights-four-on-triangle-rejected',4+4+4>10,12,'hostile-local-weight')\n    33\tprint(json.dumps({'actual_check_calls':len(out),'results':out,'source_program_calls':0,'general_theorem_checks':0,'automatic_promotions':0},sort_keys=True))\n",
+          "wall_time_seconds": 2.7587e-05
+        },
+        "general_theorem_checks": 0,
+        "guards": [
+          "Exact seven-vertex non-induced forbidden-subgraph test only; not enumeration of all hypergraphs.",
+          "Local equality equations alone do not remove singleton alternatives or prove a global bipartition.",
+          "Positive weighted fixture satisfies triangle constraint but does not certify an arbitrary link realization.",
+          "Pure stdlib owned program; bounded fixtures; no reads of mirror or external programs."
+        ],
+        "mathematical_preexecution_review": "Reviewed all 33 actual lines before execution. Labels 0–3 represent source core1–4 and 4–6 outer5–7; full16 triples, Fminus15 and R1/R2 thirteen. Exhaust all128 two-colour assignments separately; a forbidden copy means a complete4-core plus at least11 extensions, with remaining three vertices outer, so all35 spanning core choices suffice only for this seven-vertex fixture. Exception deletes four triples on one independent4-set. Local equality cases exhaust36 ordered missing-pair choices times16 D subsets; compatibility exactly source427–435 in both orientations, including same-type singleton alternatives that need global opposite-type information. Weighted4-vertex fixture has two disjoint weight4 pairs, others3, total20 and triangle sums10; all4 triangle constraints checked. No general Turan/classification theorem or native producer certification. 11 actual check calls expected, 10 mathematical plus one arithmetic metadata; nine static sites, zero AST asserts, four finite families.",
+        "paper_id": "2609.29903v1",
+        "planned_execution_count": 1,
+        "source_program_calls": 0
+      },
+      "results": {
+        "actual_check_calls": 11,
+        "automatic_promotions": 0,
+        "general_theorem_checks": 0,
+        "results": [
+          {
+            "detail": {
+              "edges": 15
+            },
+            "kind": "finite-coloring",
+            "name": "Fminus-not-two-colorable",
+            "pass": true
+          },
+          {
+            "detail": {
+              "edges": 13
+            },
+            "kind": "finite-coloring",
+            "name": "R1-not-two-colorable",
+            "pass": true
+          },
+          {
+            "detail": {
+              "edges": 13
+            },
+            "kind": "finite-coloring",
+            "name": "R2-not-two-colorable",
+            "pass": true
+          },
+          {
+            "detail": {
+              "edges": 31
+            },
+            "kind": "finite-seven-guard",
+            "name": "seven-exception-free",
+            "pass": true
+          },
+          {
+            "detail": {
+              "B7": 30,
+              "exception": 31
+            },
+            "kind": "arithmetic-metadata",
+            "name": "seven-exception-count-exceeds-bipartite",
+            "pass": true
+          },
+          {
+            "detail": {},
+            "kind": "hostile-missing-K5free-guard",
+            "name": "seven-exception-has-K5",
+            "pass": true
+          },
+          {
+            "detail": {},
+            "kind": "finite-local-equality",
+            "name": "overlapping-missing-pairs-impossible",
+            "pass": true
+          },
+          {
+            "detail": {},
+            "kind": "finite-local-equality",
+            "name": "complementary-missing-pairs-force-empty-D",
+            "pass": true
+          },
+          {
+            "detail": {},
+            "kind": "hostile-local-versus-global-guard",
+            "name": "same-type-retains-singleton-alternative",
+            "pass": true
+          },
+          {
+            "detail": 6,
+            "kind": "finite-weight-positive",
+            "name": "gamma4-attained-triangle-weight-guard",
+            "pass": true
+          },
+          {
+            "detail": 12,
+            "kind": "hostile-local-weight",
+            "name": "weights-four-on-triangle-rejected",
+            "pass": true
+          }
+        ],
+        "source_program_calls": 0
+      },
+      "validation": {
+        "AST_asserts": 0,
+        "actual_check_calls": 11,
+        "finite_families": 4,
+        "mathematical_calls": 10,
+        "metadata_calls": 1,
+        "passed": true,
+        "reexecution": false,
+        "runtime_saved_before_validation": true,
+        "static_check_sites": 9
+      }
+    },
+    {
+      "code": "import json\nfrom fractions import Fraction as F\nout=[]\ndef check(name,p,detail,kind):\n    out.append({'name':name,'pass':bool(p),'detail':detail,'kind':kind})\n    if not p:raise ArithmeticError(name)\na0,a1,a2,a3=map(F,(3,-2,5,7));x=F(2)\ndef P(n):return a3*n**3+a2*n**2+a1*n+a0\ndef s(n):\n    return 2*a3*n**3/(x+1)+(2*a2/(x+1)-6*a3/(x+1)**2)*n**2+(2*a1/(x+1)-4*a2/(x+1)**2-6*a3*(x-1)/(x+1)**3)*n+2*a0/(x+1)-2*a1/(x+1)**2-2*a2*(x-1)/(x+1)**3-2*a3*(x*x-4*x+1)/(x+1)**4\ncheck('cubic-shift-identity-four-values',all(s(n+1)+x*s(n)==2*P(n) for n in range(4)),{'points':4},'finite-shift')\np=3;x=F(2);c=F(1);u=[F(1)]*4;sm=F(4,3)\nh=lambda n:(F(1)/(c*x)**(n-1))*(1+c/x-sm)\nlhs=sum((c/x-c*x-4+x*sm*2)/(c*x)**n for n in range(p))\ncheck('r0-boundary-retained',lhs==h(p)-h(0),{'lhs':str(lhs),'hp':str(h(p)),'h0':str(h(0))},'finite-boundary')\ncheck('r0-dropping-boundary-fails',lhs!=h(p),{},'hostile-boundary')\np=7;mod=p**5;U=[1,4]\ndivision=[]\nfor n in range(1,p):\n    numerator=(12*n*(n+1)+4)*U[n]-32*n*n*U[n-1]\n    division.append(numerator%((n+1)**2)==0)\n    U.append(numerator//((n+1)**2))\ncheck('S-seed-integral-recursion',all(division),U,'finite-congruence')\nlhs=sum((18*n**3+75*n*n+78*n+25)*U[n]**2*pow(pow(16,n,mod),-1,mod) for n in range(p))%mod\nE4=5;epsilon=(-1)**((p-1)//2)\ntail=-4*epsilon*p*p*(9*p*p-3*p-1)*2**(p-1)+12*p**4*E4\nbody=(45*p**4+tail)%mod;intro=(5*p**4+tail)%mod\ncheck('literal-body-p7-passes',lhs==body,{'lhs':lhs,'body':body,'modulus':mod},'finite-congruence')\ncheck('literal-intro-p7-fails',lhs!=intro,{'lhs':lhs,'intro':intro,'difference':(lhs-intro)%mod},'hostile-literal-coefficient')\ncheck('coefficient-discrepancy-40p4', (body-intro)%mod==40*p**4%mod,{'difference':(body-intro)%mod},'arithmetic-metadata')\nprint(json.dumps({'actual_check_calls':len(out),'results':out,'general_theorem_checks':0,'source_program_calls':0,'automatic_promotions':0},sort_keys=True))\n",
+      "code_bytes": 1879,
+      "code_lines": 31,
+      "code_sha256": "b2fad33a7f4e7963dd1e8bc126b0c329d650b2b27e02eadb21e261001196ae47",
+      "once_runtime": {
+        "chunk_id": "14253b",
+        "exit_code": 0,
+        "original_token_count": 250,
+        "output": "{\"actual_check_calls\": 7, \"automatic_promotions\": 0, \"general_theorem_checks\": 0, \"results\": [{\"detail\": {\"points\": 4}, \"kind\": \"finite-shift\", \"name\": \"cubic-shift-identity-four-values\", \"pass\": true}, {\"detail\": {\"h0\": \"1/3\", \"hp\": \"1/24\", \"lhs\": \"-7/24\"}, \"kind\": \"finite-boundary\", \"name\": \"r0-boundary-retained\", \"pass\": true}, {\"detail\": {}, \"kind\": \"hostile-boundary\", \"name\": \"r0-dropping-boundary-fails\", \"pass\": true}, {\"detail\": [1, 4, 20, 112, 676, 4304, 28496, 194240], \"kind\": \"finite-congruence\", \"name\": \"S-seed-integral-recursion\", \"pass\": true}, {\"detail\": {\"body\": 12152, \"lhs\": 12152, \"modulus\": 16807}, \"kind\": \"finite-congruence\", \"name\": \"literal-body-p7-passes\", \"pass\": true}, {\"detail\": {\"difference\": 12005, \"intro\": 147, \"lhs\": 12152}, \"kind\": \"hostile-literal-coefficient\", \"name\": \"literal-intro-p7-fails\", \"pass\": true}, {\"detail\": {\"difference\": 12005}, \"kind\": \"arithmetic-metadata\", \"name\": \"coefficient-discrepancy-40p4\", \"pass\": true}], \"source_program_calls\": 0}\n",
+        "wall_time_seconds": 2.0603e-05
+      },
+      "paper_id": "2609.29910v1",
+      "preexecution": {
+        "automatic_promotions": 0,
+        "code": "import json\nfrom fractions import Fraction as F\nout=[]\ndef check(name,p,detail,kind):\n    out.append({'name':name,'pass':bool(p),'detail':detail,'kind':kind})\n    if not p:raise ArithmeticError(name)\na0,a1,a2,a3=map(F,(3,-2,5,7));x=F(2)\ndef P(n):return a3*n**3+a2*n**2+a1*n+a0\ndef s(n):\n    return 2*a3*n**3/(x+1)+(2*a2/(x+1)-6*a3/(x+1)**2)*n**2+(2*a1/(x+1)-4*a2/(x+1)**2-6*a3*(x-1)/(x+1)**3)*n+2*a0/(x+1)-2*a1/(x+1)**2-2*a2*(x-1)/(x+1)**3-2*a3*(x*x-4*x+1)/(x+1)**4\ncheck('cubic-shift-identity-four-values',all(s(n+1)+x*s(n)==2*P(n) for n in range(4)),{'points':4},'finite-shift')\np=3;x=F(2);c=F(1);u=[F(1)]*4;sm=F(4,3)\nh=lambda n:(F(1)/(c*x)**(n-1))*(1+c/x-sm)\nlhs=sum((c/x-c*x-4+x*sm*2)/(c*x)**n for n in range(p))\ncheck('r0-boundary-retained',lhs==h(p)-h(0),{'lhs':str(lhs),'hp':str(h(p)),'h0':str(h(0))},'finite-boundary')\ncheck('r0-dropping-boundary-fails',lhs!=h(p),{},'hostile-boundary')\np=7;mod=p**5;U=[1,4]\ndivision=[]\nfor n in range(1,p):\n    numerator=(12*n*(n+1)+4)*U[n]-32*n*n*U[n-1]\n    division.append(numerator%((n+1)**2)==0)\n    U.append(numerator//((n+1)**2))\ncheck('S-seed-integral-recursion',all(division),U,'finite-congruence')\nlhs=sum((18*n**3+75*n*n+78*n+25)*U[n]**2*pow(pow(16,n,mod),-1,mod) for n in range(p))%mod\nE4=5;epsilon=(-1)**((p-1)//2)\ntail=-4*epsilon*p*p*(9*p*p-3*p-1)*2**(p-1)+12*p**4*E4\nbody=(45*p**4+tail)%mod;intro=(5*p**4+tail)%mod\ncheck('literal-body-p7-passes',lhs==body,{'lhs':lhs,'body':body,'modulus':mod},'finite-congruence')\ncheck('literal-intro-p7-fails',lhs!=intro,{'lhs':lhs,'intro':intro,'difference':(lhs-intro)%mod},'hostile-literal-coefficient')\ncheck('coefficient-discrepancy-40p4', (body-intro)%mod==40*p**4%mod,{'difference':(body-intro)%mod},'arithmetic-metadata')\nprint(json.dumps({'actual_check_calls':len(out),'results':out,'general_theorem_checks':0,'source_program_calls':0,'automatic_promotions':0},sort_keys=True))\n",
+        "full_actual_code_preread": {
+          "chunk_id": "502c82",
+          "exit_code": 0,
+          "original_token_count": 524,
+          "output": "     1\timport json\n     2\tfrom fractions import Fraction as F\n     3\tout=[]\n     4\tdef check(name,p,detail,kind):\n     5\t    out.append({'name':name,'pass':bool(p),'detail':detail,'kind':kind})\n     6\t    if not p:raise ArithmeticError(name)\n     7\ta0,a1,a2,a3=map(F,(3,-2,5,7));x=F(2)\n     8\tdef P(n):return a3*n**3+a2*n**2+a1*n+a0\n     9\tdef s(n):\n    10\t    return 2*a3*n**3/(x+1)+(2*a2/(x+1)-6*a3/(x+1)**2)*n**2+(2*a1/(x+1)-4*a2/(x+1)**2-6*a3*(x-1)/(x+1)**3)*n+2*a0/(x+1)-2*a1/(x+1)**2-2*a2*(x-1)/(x+1)**3-2*a3*(x*x-4*x+1)/(x+1)**4\n    11\tcheck('cubic-shift-identity-four-values',all(s(n+1)+x*s(n)==2*P(n) for n in range(4)),{'points':4},'finite-shift')\n    12\tp=3;x=F(2);c=F(1);u=[F(1)]*4;sm=F(4,3)\n    13\th=lambda n:(F(1)/(c*x)**(n-1))*(1+c/x-sm)\n    14\tlhs=sum((c/x-c*x-4+x*sm*2)/(c*x)**n for n in range(p))\n    15\tcheck('r0-boundary-retained',lhs==h(p)-h(0),{'lhs':str(lhs),'hp':str(h(p)),'h0':str(h(0))},'finite-boundary')\n    16\tcheck('r0-dropping-boundary-fails',lhs!=h(p),{},'hostile-boundary')\n    17\tp=7;mod=p**5;U=[1,4]\n    18\tdivision=[]\n    19\tfor n in range(1,p):\n    20\t    numerator=(12*n*(n+1)+4)*U[n]-32*n*n*U[n-1]\n    21\t    division.append(numerator%((n+1)**2)==0)\n    22\t    U.append(numerator//((n+1)**2))\n    23\tcheck('S-seed-integral-recursion',all(division),U,'finite-congruence')\n    24\tlhs=sum((18*n**3+75*n*n+78*n+25)*U[n]**2*pow(pow(16,n,mod),-1,mod) for n in range(p))%mod\n    25\tE4=5;epsilon=(-1)**((p-1)//2)\n    26\ttail=-4*epsilon*p*p*(9*p*p-3*p-1)*2**(p-1)+12*p**4*E4\n    27\tbody=(45*p**4+tail)%mod;intro=(5*p**4+tail)%mod\n    28\tcheck('literal-body-p7-passes',lhs==body,{'lhs':lhs,'body':body,'modulus':mod},'finite-congruence')\n    29\tcheck('literal-intro-p7-fails',lhs!=intro,{'lhs':lhs,'intro':intro,'difference':(lhs-intro)%mod},'hostile-literal-coefficient')\n    30\tcheck('coefficient-discrepancy-40p4', (body-intro)%mod==40*p**4%mod,{'difference':(body-intro)%mod},'arithmetic-metadata')\n    31\tprint(json.dumps({'actual_check_calls':len(out),'results':out,'general_theorem_checks':0,'source_program_calls':0,'automatic_promotions':0},sort_keys=True))\n",
+          "wall_time_seconds": 1.6692e-05
+        },
+        "general_theorem_checks": 0,
+        "guards": [
+          "Source arithmetic only atp7; rational denominator unit guard essential.",
+          "Boundary n0 at r0 uses0^0=1 convention and explicitly supplied u_-1; not the r>0 zero-boundary case.",
+          "No general theorem proof from four shift values or one prime; no source program run.",
+          "Preserve literal5 vs45 coefficients and finite negative result without rewriting source."
+        ],
+        "mathematical_preexecution_review": "All31 lines actually read in502c82. Exact Fraction cubic shift uses literal coefficients167–186, c not needed there; x=2 avoids0/-1, four distinct n points only illustrate one coefficient instance (a0,a1,a2,a3)=(3,-2,5,7). Constant recurrence u_n=1, u_-1=1, P=2,c=1,r=0,x=2 has s=4/3, P0=-1/6, h0=1/3,h3=1/24, sum=-7/24; dropping h0 must fail. Source S recurrence (12,4,32), seed1/4, computes n1..6 exact quotients and checks each remainder; p7 denominators16 are units modulo7^5, E4=5 follows the displayed Euler recurrence E2=-1,E4=5. Literal intro153 has5p4 while body882/928 has45p4; discrepancy40p4=12005 mod16807, so the exact direct sum is expected to equal the body and falsify the intro at p7. No universal supercongruence or imported boundary lemma verified. Seven actual calls, six mathematical and one coefficient arithmetic metadata, seven static sites, zero AST asserts, three finite families. Variable u on line12 is documentary and unused; recurrence checked manually as stated.",
+        "paper_id": "2609.29910v1",
+        "planned_execution_count": 1,
+        "source_program_calls": 0
+      },
+      "results": {
+        "actual_check_calls": 7,
+        "automatic_promotions": 0,
+        "general_theorem_checks": 0,
+        "results": [
+          {
+            "detail": {
+              "points": 4
+            },
+            "kind": "finite-shift",
+            "name": "cubic-shift-identity-four-values",
+            "pass": true
+          },
+          {
+            "detail": {
+              "h0": "1/3",
+              "hp": "1/24",
+              "lhs": "-7/24"
+            },
+            "kind": "finite-boundary",
+            "name": "r0-boundary-retained",
+            "pass": true
+          },
+          {
+            "detail": {},
+            "kind": "hostile-boundary",
+            "name": "r0-dropping-boundary-fails",
+            "pass": true
+          },
+          {
+            "detail": [
+              1,
+              4,
+              20,
+              112,
+              676,
+              4304,
+              28496,
+              194240
+            ],
+            "kind": "finite-congruence",
+            "name": "S-seed-integral-recursion",
+            "pass": true
+          },
+          {
+            "detail": {
+              "body": 12152,
+              "lhs": 12152,
+              "modulus": 16807
+            },
+            "kind": "finite-congruence",
+            "name": "literal-body-p7-passes",
+            "pass": true
+          },
+          {
+            "detail": {
+              "difference": 12005,
+              "intro": 147,
+              "lhs": 12152
+            },
+            "kind": "hostile-literal-coefficient",
+            "name": "literal-intro-p7-fails",
+            "pass": true
+          },
+          {
+            "detail": {
+              "difference": 12005
+            },
+            "kind": "arithmetic-metadata",
+            "name": "coefficient-discrepancy-40p4",
+            "pass": true
+          }
+        ],
+        "source_program_calls": 0
+      },
+      "validation": {
+        "AST_asserts": 0,
+        "actual_check_calls": 7,
+        "finite_families": 3,
+        "mathematical_calls": 6,
+        "metadata_calls": 1,
+        "passed": true,
+        "reexecution": false,
+        "runtime_saved_before_validation": true,
+        "static_check_sites": 7
+      }
+    },
+    {
+      "AST_assert_statements": 0,
+      "bytes": 3329,
+      "code": "import itertools,json\nfrom fractions import Fraction as Q\nrecords=[]\ndef check(name,ok,detail):\n    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n    if not ok:raise RuntimeError(name)\ndef score(B,w):return sum(w[i-1] for i in B)\ndef generic(bases,w):\n    scores=[score(B,w) for B in bases]\n    return scores.count(max(scores))==1\ncheck(\"ascending_braid_positive_prefix_rejected\",not (1<=0),{\"generator\":[1,0],\"inequality\":\"x1<=x2\"})\ncheck(\"printed_permuta_facet_rejected\",5>6-3,{\"vertex\":[3,2,1],\"T\":[1,2],\"lhs\":5,\"printed_rhs\":3})\nU23=[frozenset(B) for B in itertools.combinations((1,2,3),2)]\nintersections={B&{1,2} for B in U23}\ncheck(\"literal_restriction_mixed_rank\",sorted({len(B) for B in intersections})==[1,2],{\"intersections\":[sorted(B) for B in sorted(intersections,key=lambda B:sorted(B))]})\ncheck(\"strict_polar_zero_obstruction\",all(not (0<0) for _ in range(3)),{\"zero_dot_any_y\":0,\"strict_requirement\":\"0<0\"})\nbases=[frozenset({i}) for i in (1,2,3)]\ncheck(\"ascending_split_vs_max_A_face\",not generic(bases,(1,2,2)) and generic([frozenset({1})],(1,)) and generic([frozenset()],(2,2)),{\"ascending_weights\":[1,2,2],\"max_A_face\":\"e1\",\"generic_full\":False,\"generic_factors\":True})\nground=frozenset((1,2,3,4))\nsets=[frozenset(C) for k in range(5) for C in itertools.combinations(ground,k)]\nB=[frozenset((1,2)),frozenset((1,3))]\nindependent=lambda S:any(S<=b for b in B)\nrank=lambda S:max(len(S&b) for b in B)\ncircuits=[S for S in sets if not independent(S) and all(independent(S-{e}) for e in S)]\nflats=[S for S in sets if all(rank(S|{e})>rank(S) for e in ground-S)]\ncyclic=[S for S in flats if frozenset().union(*(C for C in circuits if C<=S))==S]\ncheck(\"DC_terminal_weak_nullity_permits_coloop\",all(1 in b for b in B) and ground not in cyclic,{\"bases\":[sorted(b) for b in B],\"circuits\":[sorted(C) for C in circuits],\"cyclic_flats\":[sorted(S) for S in cyclic],\"nullities\":[1,2,2]})\ncheck(\"source_DC_constraints_hold\",rank({4})==0 and rank({2,3,4})==1 and rank(ground)==2 and 0<1<2<=2,{\"X\":[[4],[2,3,4],[1,2,3,4]],\"r\":[0,1,2]})\ntranslated=[b|{4} for b in B]\nweights=list(itertools.product((0,1,2),repeat=4))\ncheck(\"loop_to_coloop_genericity_translation\",all(generic(B,w)==generic(translated,w) for w in weights),{\"weight_samples\":len(weights),\"score_shift\":\"w4\"})\ncheck(\"labelled_word_genericity_not_iso_invariant\",not generic([frozenset({1}),frozenset({2})],(1,1,2)) and generic([frozenset({2}),frozenset({3})],(1,1,2)),{\"isomorphic_rank1_bases\":[[[1],[2]],[[2],[3]]],\"word_weights\":[1,1,2]})\npoint3=(0,0,1);interior=(Q(1,3),Q(1,3),Q(1,3))\nprefix_contains=lambda p,k:sum(p)==1 and min(p)>=0 and all(p[i]==0 for i in range(k,3))\nfixed_order_schubert_values=[tuple(int(prefix_contains(p,k)) for p in (point3,interior)) for k in (1,2,3)]\ncheck(\"fixed_order_indicator_span_requires_scope\",all(a==b for a,b in fixed_order_schubert_values) and (1!=0),{\"probe_points\":[point3,[str(x) for x in interior]],\"source_SM_columns\":[list(x) for x in fixed_order_schubert_values],\"target_point3\":[1,0]})\ncheck(\"metadata_counts\",len(records)==10,{\"prior_records\":len(records),\"source_program_execution\":0,\"general_theorem_checks\":0})\nprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":10,\"metadata_calls\":1,\"AST_assert_statements\":0,\"automatic_promotions\":0},sort_keys=True))\n",
+      "control_id": "0275-29927-literal-convention-and-boundary-v1",
+      "lines": 38,
+      "once_runtime": {
+        "chunk_id": "acd6fc",
+        "exit_code": 0,
+        "original_token_count": 433,
+        "output": "{\"AST_assert_statements\": 0, \"actual_check_calls\": 11, \"automatic_promotions\": 0, \"mathematical_check_calls\": 10, \"metadata_calls\": 1, \"records\": [{\"detail\": {\"generator\": [1, 0], \"inequality\": \"x1<=x2\"}, \"name\": \"ascending_braid_positive_prefix_rejected\", \"pass\": true}, {\"detail\": {\"T\": [1, 2], \"lhs\": 5, \"printed_rhs\": 3, \"vertex\": [3, 2, 1]}, \"name\": \"printed_permuta_facet_rejected\", \"pass\": true}, {\"detail\": {\"intersections\": [[1], [1, 2], [2]]}, \"name\": \"literal_restriction_mixed_rank\", \"pass\": true}, {\"detail\": {\"strict_requirement\": \"0<0\", \"zero_dot_any_y\": 0}, \"name\": \"strict_polar_zero_obstruction\", \"pass\": true}, {\"detail\": {\"ascending_weights\": [1, 2, 2], \"generic_factors\": true, \"generic_full\": false, \"max_A_face\": \"e1\"}, \"name\": \"ascending_split_vs_max_A_face\", \"pass\": true}, {\"detail\": {\"bases\": [[1, 2], [1, 3]], \"circuits\": [[4], [2, 3]], \"cyclic_flats\": [[4], [2, 3, 4]], \"nullities\": [1, 2, 2]}, \"name\": \"DC_terminal_weak_nullity_permits_coloop\", \"pass\": true}, {\"detail\": {\"X\": [[4], [2, 3, 4], [1, 2, 3, 4]], \"r\": [0, 1, 2]}, \"name\": \"source_DC_constraints_hold\", \"pass\": true}, {\"detail\": {\"score_shift\": \"w4\", \"weight_samples\": 81}, \"name\": \"loop_to_coloop_genericity_translation\", \"pass\": true}, {\"detail\": {\"isomorphic_rank1_bases\": [[[1], [2]], [[2], [3]]], \"word_weights\": [1, 1, 2]}, \"name\": \"labelled_word_genericity_not_iso_invariant\", \"pass\": true}, {\"detail\": {\"probe_points\": [[0, 0, 1], [\"1/3\", \"1/3\", \"1/3\"]], \"source_SM_columns\": [[0, 0], [0, 0], [1, 1]], \"target_point3\": [1, 0]}, \"name\": \"fixed_order_indicator_span_requires_scope\", \"pass\": true}, {\"detail\": {\"general_theorem_checks\": 0, \"prior_records\": 10, \"source_program_execution\": 0}, \"name\": \"metadata_counts\", \"pass\": true}]}\n",
+        "wall_time_seconds": 1.6832e-05
+      },
+      "paper_id": "2609.29927v1",
+      "preexecution": {
+        "actual_manual_mathematical_review_before_execution": true,
+        "automatic_promotions": 0,
+        "code_pin": {
+          "AST_assert_statements": 0,
+          "bytes": 3329,
+          "lines": 38,
+          "sha256": "abc3935392652c981440795746195bd0fcca0bdcd83a20571ae9356534a9b664",
+          "static_check_call_sites": 11
+        },
+        "expected_results": {
+          "AST_assert_statements": 0,
+          "mathematical_calls": 10,
+          "metadata_calls": 1,
+          "total_actual_check_calls": 11
+        },
+        "full_actual_preread": {
+          "chunk_id": "f46eba",
+          "exit_code": 0,
+          "original_token_count": 899,
+          "output": "     1\timport itertools,json\n     2\tfrom fractions import Fraction as Q\n     3\trecords=[]\n     4\tdef check(name,ok,detail):\n     5\t    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n     6\t    if not ok:raise RuntimeError(name)\n     7\tdef score(B,w):return sum(w[i-1] for i in B)\n     8\tdef generic(bases,w):\n     9\t    scores=[score(B,w) for B in bases]\n    10\t    return scores.count(max(scores))==1\n    11\tcheck(\"ascending_braid_positive_prefix_rejected\",not (1<=0),{\"generator\":[1,0],\"inequality\":\"x1<=x2\"})\n    12\tcheck(\"printed_permuta_facet_rejected\",5>6-3,{\"vertex\":[3,2,1],\"T\":[1,2],\"lhs\":5,\"printed_rhs\":3})\n    13\tU23=[frozenset(B) for B in itertools.combinations((1,2,3),2)]\n    14\tintersections={B&{1,2} for B in U23}\n    15\tcheck(\"literal_restriction_mixed_rank\",sorted({len(B) for B in intersections})==[1,2],{\"intersections\":[sorted(B) for B in sorted(intersections,key=lambda B:sorted(B))]})\n    16\tcheck(\"strict_polar_zero_obstruction\",all(not (0<0) for _ in range(3)),{\"zero_dot_any_y\":0,\"strict_requirement\":\"0<0\"})\n    17\tbases=[frozenset({i}) for i in (1,2,3)]\n    18\tcheck(\"ascending_split_vs_max_A_face\",not generic(bases,(1,2,2)) and generic([frozenset({1})],(1,)) and generic([frozenset()],(2,2)),{\"ascending_weights\":[1,2,2],\"max_A_face\":\"e1\",\"generic_full\":False,\"generic_factors\":True})\n    19\tground=frozenset((1,2,3,4))\n    20\tsets=[frozenset(C) for k in range(5) for C in itertools.combinations(ground,k)]\n    21\tB=[frozenset((1,2)),frozenset((1,3))]\n    22\tindependent=lambda S:any(S<=b for b in B)\n    23\trank=lambda S:max(len(S&b) for b in B)\n    24\tcircuits=[S for S in sets if not independent(S) and all(independent(S-{e}) for e in S)]\n    25\tflats=[S for S in sets if all(rank(S|{e})>rank(S) for e in ground-S)]\n    26\tcyclic=[S for S in flats if frozenset().union(*(C for C in circuits if C<=S))==S]\n    27\tcheck(\"DC_terminal_weak_nullity_permits_coloop\",all(1 in b for b in B) and ground not in cyclic,{\"bases\":[sorted(b) for b in B],\"circuits\":[sorted(C) for C in circuits],\"cyclic_flats\":[sorted(S) for S in cyclic],\"nullities\":[1,2,2]})\n    28\tcheck(\"source_DC_constraints_hold\",rank({4})==0 and rank({2,3,4})==1 and rank(ground)==2 and 0<1<2<=2,{\"X\":[[4],[2,3,4],[1,2,3,4]],\"r\":[0,1,2]})\n    29\ttranslated=[b|{4} for b in B]\n    30\tweights=list(itertools.product((0,1,2),repeat=4))\n    31\tcheck(\"loop_to_coloop_genericity_translation\",all(generic(B,w)==generic(translated,w) for w in weights),{\"weight_samples\":len(weights),\"score_shift\":\"w4\"})\n    32\tcheck(\"labelled_word_genericity_not_iso_invariant\",not generic([frozenset({1}),frozenset({2})],(1,1,2)) and generic([frozenset({2}),frozenset({3})],(1,1,2)),{\"isomorphic_rank1_bases\":[[[1],[2]],[[2],[3]]],\"word_weights\":[1,1,2]})\n    33\tpoint3=(0,0,1);interior=(Q(1,3),Q(1,3),Q(1,3))\n    34\tprefix_contains=lambda p,k:sum(p)==1 and min(p)>=0 and all(p[i]==0 for i in range(k,3))\n    35\tfixed_order_schubert_values=[tuple(int(prefix_contains(p,k)) for p in (point3,interior)) for k in (1,2,3)]\n    36\tcheck(\"fixed_order_indicator_span_requires_scope\",all(a==b for a,b in fixed_order_schubert_values) and (1!=0),{\"probe_points\":[point3,[str(x) for x in interior]],\"source_SM_columns\":[list(x) for x in fixed_order_schubert_values],\"target_point3\":[1,0]})\n    37\tcheck(\"metadata_counts\",len(records)==10,{\"prior_records\":len(records),\"source_program_execution\":0,\"general_theorem_checks\":0})\n    38\tprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":10,\"metadata_calls\":1,\"AST_assert_statements\":0,\"automatic_promotions\":0},sort_keys=True))\n",
+          "wall_time_seconds": 2.3746e-05
+        },
+        "full_code": "import itertools,json\nfrom fractions import Fraction as Q\nrecords=[]\ndef check(name,ok,detail):\n    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n    if not ok:raise RuntimeError(name)\ndef score(B,w):return sum(w[i-1] for i in B)\ndef generic(bases,w):\n    scores=[score(B,w) for B in bases]\n    return scores.count(max(scores))==1\ncheck(\"ascending_braid_positive_prefix_rejected\",not (1<=0),{\"generator\":[1,0],\"inequality\":\"x1<=x2\"})\ncheck(\"printed_permuta_facet_rejected\",5>6-3,{\"vertex\":[3,2,1],\"T\":[1,2],\"lhs\":5,\"printed_rhs\":3})\nU23=[frozenset(B) for B in itertools.combinations((1,2,3),2)]\nintersections={B&{1,2} for B in U23}\ncheck(\"literal_restriction_mixed_rank\",sorted({len(B) for B in intersections})==[1,2],{\"intersections\":[sorted(B) for B in sorted(intersections,key=lambda B:sorted(B))]})\ncheck(\"strict_polar_zero_obstruction\",all(not (0<0) for _ in range(3)),{\"zero_dot_any_y\":0,\"strict_requirement\":\"0<0\"})\nbases=[frozenset({i}) for i in (1,2,3)]\ncheck(\"ascending_split_vs_max_A_face\",not generic(bases,(1,2,2)) and generic([frozenset({1})],(1,)) and generic([frozenset()],(2,2)),{\"ascending_weights\":[1,2,2],\"max_A_face\":\"e1\",\"generic_full\":False,\"generic_factors\":True})\nground=frozenset((1,2,3,4))\nsets=[frozenset(C) for k in range(5) for C in itertools.combinations(ground,k)]\nB=[frozenset((1,2)),frozenset((1,3))]\nindependent=lambda S:any(S<=b for b in B)\nrank=lambda S:max(len(S&b) for b in B)\ncircuits=[S for S in sets if not independent(S) and all(independent(S-{e}) for e in S)]\nflats=[S for S in sets if all(rank(S|{e})>rank(S) for e in ground-S)]\ncyclic=[S for S in flats if frozenset().union(*(C for C in circuits if C<=S))==S]\ncheck(\"DC_terminal_weak_nullity_permits_coloop\",all(1 in b for b in B) and ground not in cyclic,{\"bases\":[sorted(b) for b in B],\"circuits\":[sorted(C) for C in circuits],\"cyclic_flats\":[sorted(S) for S in cyclic],\"nullities\":[1,2,2]})\ncheck(\"source_DC_constraints_hold\",rank({4})==0 and rank({2,3,4})==1 and rank(ground)==2 and 0<1<2<=2,{\"X\":[[4],[2,3,4],[1,2,3,4]],\"r\":[0,1,2]})\ntranslated=[b|{4} for b in B]\nweights=list(itertools.product((0,1,2),repeat=4))\ncheck(\"loop_to_coloop_genericity_translation\",all(generic(B,w)==generic(translated,w) for w in weights),{\"weight_samples\":len(weights),\"score_shift\":\"w4\"})\ncheck(\"labelled_word_genericity_not_iso_invariant\",not generic([frozenset({1}),frozenset({2})],(1,1,2)) and generic([frozenset({2}),frozenset({3})],(1,1,2)),{\"isomorphic_rank1_bases\":[[[1],[2]],[[2],[3]]],\"word_weights\":[1,1,2]})\npoint3=(0,0,1);interior=(Q(1,3),Q(1,3),Q(1,3))\nprefix_contains=lambda p,k:sum(p)==1 and min(p)>=0 and all(p[i]==0 for i in range(k,3))\nfixed_order_schubert_values=[tuple(int(prefix_contains(p,k)) for p in (point3,interior)) for k in (1,2,3)]\ncheck(\"fixed_order_indicator_span_requires_scope\",all(a==b for a,b in fixed_order_schubert_values) and (1!=0),{\"probe_points\":[point3,[str(x) for x in interior]],\"source_SM_columns\":[list(x) for x in fixed_order_schubert_values],\"target_point3\":[1,0]})\ncheck(\"metadata_counts\",len(records)==10,{\"prior_records\":len(records),\"source_program_execution\":0,\"general_theorem_checks\":0})\nprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":10,\"metadata_calls\":1,\"AST_assert_statements\":0,\"automatic_promotions\":0},sort_keys=True))\n",
+        "guards": [
+          "labelled ground sets and ascending maximum convention held exactly",
+          "strict polar literal definition tested, no silent origin deletion",
+          "finite matroid definitions owned, source classification imported/unproved",
+          "arithmetic exact over integers and Fraction, no numerical tolerance",
+          "81 samples constitute one bounded illustration, not independent theorem proof"
+        ],
+        "mathematical_review": [
+          "Lines1–10: own itertools/Fraction/json only, finite nonempty basis lists, maximum-basis genericity via exact integer score multiplicity; no source import or program execution.",
+          "Lines11–16: ascending braid generator (1,0) violates x1<=x2; permuta vertex (3,2,1), |T|2 sum5 exceeds printed6-3; U2^3 intersects F12 in sets12,1,2 of mixed sizes. Zero in every tangent cone makes strict inequality dot(0,y)<0 impossible for every y; the three repeated Boolean evaluations illustrate this algebraic obstruction, not three independent examples.",
+          "Line18: U1^3 weights(1,2,2) has tied maximum at2/3. Maximum-A face for A1 is point e1, splitting restriction point and contraction empty basis; both factors trivially generic, so printed ascending-split equivalence mismatches face orientation.",
+          "Lines19–28: enumerate all16 subsets of exact matroid bases12/13, independent iff subset of a basis, rank=max intersection; minimal dependent subsets circuits4 and23; flats and circuit unions give cyclic flats empty,4,234. Chains X4,234,1234 ranks0,1,2 satisfy nullities1<2<=2 but1 is a coloop and terminal ground set is not cyclic.",
+          "Lines29–32: adding loop4 to every basis shifts each score by w4, retaining genericity for81 exact ternary weight samples. Relabelled rank1 bases1/2 vs2/3 with weights1,1,2 exhibit labelled word genericity difference.",
+          "Lines33–36: rank1 fixed-order Schubert polytopes are point e1, segment e1e2, triangle e1e2e3. Exact membership of vertex e3 and rational barycenter gives equal columns(0,0),(0,0),(1,1), while singleton e3 target evaluates(1,0); no linear combination gives target at both points. This refutes unsymmetrized fixed-label indicator spanning under literal scope; does not refute symmetrized/imported variant.",
+          "Lines37–38: 10 finite mathematical check calls plus one metadata call, zero AST assert nodes; one loop internally81 samples is one named aggregate assertion; no generic source theorem checks or promotions. Bounded small fixture may pass all intended literal diagnostics without certifying valuation/Hopf/rank theorem."
+        ],
+        "paper_id": "2609.29927v1",
+        "rejected_unexecuted_drafts": [
+          {
+            "full_code": "import itertools,json\nfrom fractions import Fraction as Q\nrecords=[]\ndef check(name,ok,detail):\n    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n    if not ok:raise RuntimeError(name)\ndef score(B,w):return sum(w[i-1] for i in B)\ndef generic(bases,w):\n    scores=[score(B,w) for B in bases]\n    return scores.count(max(scores))==1\ncheck(\"ascending_braid_positive_prefix_rejected\",not (1<=0),{\"generator\":[1,0],\"inequality\":\"x1<=x2\"})\ncheck(\"printed_permuta_facet_rejected\",5>6-3,{\"vertex\":[3,2,1],\"T\":[1,2],\"lhs\":5,\"printed_rhs\":3})\nU23=[frozenset(B) for B in itertools.combinations((1,2,3),2)]\nintersections={B&{1,2} for B in U23}\ncheck(\"literal_restriction_mixed_rank\",sorted({len(B) for B in intersections})==[1,2],{\"intersections\":[sorted(B) for B in sorted(intersections,key=lambda B:sorted(B))]})\ncheck(\"strict_polar_zero_obstruction\",all(not (0<0) for _ in range(3)),{\"zero_dot_any_y\":0,\"strict_requirement\":\"0<0\"})\nbases=[frozenset({i}) for i in (1,2,3)]\ncheck(\"ascending_split_vs_max_A_face\",not generic(bases,(1,2,2)) and generic([frozenset({1})],(1,)) and generic([frozenset()],(2,2)),{\"ascending_weights\":[1,2,2],\"max_A_face\":\"e1\",\"generic_full\":False,\"generic_factors\":True})\nground=frozenset((1,2,3,4))\nsets=[frozenset(C) for k in range(5) for C in itertools.combinations(ground,k)]\nB=[frozenset((1,2)),frozenset((1,3))]\nindependent=lambda S:any(S<=b for b in B)\nrank=lambda S:max(len(S&b) for b in B)\ncircuits=[S for S in sets if not independent(S) and all(independent(S-{e}) for e in S)]\nflats=[S for S in sets if all(rank(S|{e})>rank(S) for e in ground-S)]\ncyclic=[S for S in flats if frozenset().union(*(C for C in circuits if C<=S))==S]\ncheck(\"DC_terminal_weak_nullity_permits_coloop\",all(1 in b for b in B) and ground not in cyclic,{\"bases\":[sorted(b) for b in B],\"circuits\":[sorted(C) for C in circuits],\"cyclic_flats\":[sorted(S) for S in cyclic],\"nullities\":[1,2,2]})\ncheck(\"source_DC_constraints_hold\",rank({4})==0 and rank({2,3,4})==1 and rank(ground)==2 and 0<1<2<=2,{\"X\":[[4],[2,3,4],[1,2,3,4]],\"r\":[0,1,2]})\ntranslated=[b|{4} for b in B]\nweights=list(itertools.product((0,1,2),repeat=4))\ncheck(\"loop_to_coloop_genericity_translation\",all(generic(B,w)==generic(translated,w) for w in weights),{\"weight_samples\":len(weights),\"score_shift\":\"w4\"})\ncheck(\"labelled_word_genericity_not_iso_invariant\",not generic([frozenset({1}),frozenset({2})],(1,1,2)) and generic([frozenset({2}),frozenset({3})],(1,1,2)),{\"isomorphic_rank1_bases\":[[[1],[2]],[[2],[3]]],\"word_weights\":[1,1,2]})\npoint3=(0,0,1);interior=(Q(1,3),Q(1,3),Q(1,3))\nfixed_order_schubert_values=[(0,0),(0,0),(1,1)]\ncheck(\"fixed_order_indicator_span_requires_scope\",all(a==b for a,b in fixed_order_schubert_values) and (1!=0),{\"probe_points\":[point3,[str(x) for x in interior]],\"source_SM_columns\":[list(x) for x in fixed_order_schubert_values],\"target_point3\":[1,0]})\ncheck(\"metadata_counts\",len(records)==10,{\"prior_records\":len(records),\"source_program_execution\":0,\"general_theorem_checks\":0})\nprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":10,\"metadata_calls\":1,\"AST_assert_statements\":0,\"automatic_promotions\":0},sort_keys=True))\n",
+            "reason": "rank1 indicator membership initially hard-coded; replaced by exact rational membership evaluation before execution",
+            "status": "never executed; revised before any run"
+          }
+        ],
+        "source_program_execution": 0
+      },
+      "results": {
+        "AST_assert_statements": 0,
+        "actual_check_calls": 11,
+        "automatic_promotions": 0,
+        "mathematical_check_calls": 10,
+        "metadata_calls": 1,
+        "records": [
+          {
+            "detail": {
+              "generator": [
+                1,
+                0
+              ],
+              "inequality": "x1<=x2"
+            },
+            "name": "ascending_braid_positive_prefix_rejected",
+            "pass": true
+          },
+          {
+            "detail": {
+              "T": [
+                1,
+                2
+              ],
+              "lhs": 5,
+              "printed_rhs": 3,
+              "vertex": [
+                3,
+                2,
+                1
+              ]
+            },
+            "name": "printed_permuta_facet_rejected",
+            "pass": true
+          },
+          {
+            "detail": {
+              "intersections": [
+                [
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            "name": "literal_restriction_mixed_rank",
+            "pass": true
+          },
+          {
+            "detail": {
+              "strict_requirement": "0<0",
+              "zero_dot_any_y": 0
+            },
+            "name": "strict_polar_zero_obstruction",
+            "pass": true
+          },
+          {
+            "detail": {
+              "ascending_weights": [
+                1,
+                2,
+                2
+              ],
+              "generic_factors": true,
+              "generic_full": false,
+              "max_A_face": "e1"
+            },
+            "name": "ascending_split_vs_max_A_face",
+            "pass": true
+          },
+          {
+            "detail": {
+              "bases": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "circuits": [
+                [
+                  4
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "cyclic_flats": [
+                [
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "nullities": [
+                1,
+                2,
+                2
+              ]
+            },
+            "name": "DC_terminal_weak_nullity_permits_coloop",
+            "pass": true
+          },
+          {
+            "detail": {
+              "X": [
+                [
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "r": [
+                0,
+                1,
+                2
+              ]
+            },
+            "name": "source_DC_constraints_hold",
+            "pass": true
+          },
+          {
+            "detail": {
+              "score_shift": "w4",
+              "weight_samples": 81
+            },
+            "name": "loop_to_coloop_genericity_translation",
+            "pass": true
+          },
+          {
+            "detail": {
+              "isomorphic_rank1_bases": [
+                [
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ]
+                ],
+                [
+                  [
+                    2
+                  ],
+                  [
+                    3
+                  ]
+                ]
+              ],
+              "word_weights": [
+                1,
+                1,
+                2
+              ]
+            },
+            "name": "labelled_word_genericity_not_iso_invariant",
+            "pass": true
+          },
+          {
+            "detail": {
+              "probe_points": [
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  "1/3",
+                  "1/3",
+                  "1/3"
+                ]
+              ],
+              "source_SM_columns": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "target_point3": [
+                1,
+                0
+              ]
+            },
+            "name": "fixed_order_indicator_span_requires_scope",
+            "pass": true
+          },
+          {
+            "detail": {
+              "general_theorem_checks": 0,
+              "prior_records": 10,
+              "source_program_execution": 0
+            },
+            "name": "metadata_counts",
+            "pass": true
+          }
+        ]
+      },
+      "sha256": "abc3935392652c981440795746195bd0fcca0bdcd83a20571ae9356534a9b664",
+      "static_check_call_sites": 11,
+      "validation": {
+        "AST_assert_statements": 0,
+        "actual_check_calls": 11,
+        "checked_saved_runtime_only": true,
+        "execution_count": 1,
+        "finite_mathematical_check_calls": 10,
+        "general_theorem_checks": 0,
+        "manual_prereview_qualification": "Preexecution prose erroneously listed empty among cyclic flats; because loop4 exists, empty is not a flat. Executed owned enumeration correctly returned only {4} and {2,3,4}, with source boundary witness unaffected. Original preexecution receipt preserved unchanged.",
+        "metadata_calls": 1,
+        "reexecution": false,
+        "source_program_execution": 0,
+        "static_check_call_sites": 11
+      }
+    },
+    {
+      "code": "import json\nfrom fractions import Fraction as Q\nrecords=[]\ndef check(name,ok,detail):\n    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n    if not ok:raise RuntimeError(name)\ndef vp(a,p):\n    n=0\n    while a%p==0:a//=p;n+=1\n    return n\nodd=[(p,k,n,vp(p*((1+p)**(n*p**(k-1))-1),p)) for p in (3,5) for k in (1,2) for n in (1,2)]\ncheck(\"odd_coefficient_collision_depth\",all(v==k+1 for p,k,n,v in odd),odd)\ndyad=[(k,n,vp(2*(5**(n*2**(k-1))-1),2)) for k in (1,2,3) for n in (1,3)]\ncheck(\"dyadic_coefficient_collision_depth\",all(v==k+2 for k,n,v in dyad),dyad)\nthresholds=[(p,k,Q(k+1)+Q(1,p-1)) for p in (2,3,5) for k in (1,2,3)]\ncheck(\"strict_Krasner_integer_threshold\",all(int(t)+1==(k+3 if p==2 else k+2) for p,k,t in thresholds),[(p,k,str(t),int(t)+1) for p,k,t in thresholds])\ncheck(\"tame_Hensel_strict_gap\",all(Q(2)-2*Q(e-1,e)==Q(2,e)>0 for e in (2,3,5,7)),{\"gap\":\"2/e\",\"e\":[2,3,5,7]})\ngaps=[(p,k,n,n*p**k-n*p**(k-1)) for p in (2,3,5) for k in (1,2) for n in (1,2) if n%p]\ncheck(\"different_tower_gap\",all(gap>0 for p,k,n,gap in gaps),gaps)\ncheck(\"dyadic_unit3_changed_guard\",vp(2*(3-1),2)==2 and vp(2*(5-1),2)==3,{\"unit3_depth\":2,\"unit5_depth\":3,\"e\":2})\ncheck(\"metadata_counts\",len(records)==6,{\"prior_records\":len(records),\"field_isomorphism_checks\":0,\"source_program_execution\":0})\nprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":6,\"metadata_calls\":1,\"automatic_promotions\":0},sort_keys=True))\n",
+      "code_bytes": 1462,
+      "code_lines": 22,
+      "code_sha256": "a15f7f70e007413ce6e05448fa579278b657d489149fe03ad4f56896eb2ccf8c",
+      "once_runtime": {
+        "chunk_id": "dec359",
+        "exit_code": 0,
+        "original_token_count": 304,
+        "output": "{\"actual_check_calls\": 7, \"automatic_promotions\": 0, \"mathematical_check_calls\": 6, \"metadata_calls\": 1, \"records\": [{\"detail\": [[3, 1, 1, 2], [3, 1, 2, 2], [3, 2, 1, 3], [3, 2, 2, 3], [5, 1, 1, 2], [5, 1, 2, 2], [5, 2, 1, 3], [5, 2, 2, 3]], \"name\": \"odd_coefficient_collision_depth\", \"pass\": true}, {\"detail\": [[1, 1, 3], [1, 3, 3], [2, 1, 4], [2, 3, 4], [3, 1, 5], [3, 3, 5]], \"name\": \"dyadic_coefficient_collision_depth\", \"pass\": true}, {\"detail\": [[2, 1, \"3\", 4], [2, 2, \"4\", 5], [2, 3, \"5\", 6], [3, 1, \"5/2\", 3], [3, 2, \"7/2\", 4], [3, 3, \"9/2\", 5], [5, 1, \"9/4\", 3], [5, 2, \"13/4\", 4], [5, 3, \"17/4\", 5]], \"name\": \"strict_Krasner_integer_threshold\", \"pass\": true}, {\"detail\": {\"e\": [2, 3, 5, 7], \"gap\": \"2/e\"}, \"name\": \"tame_Hensel_strict_gap\", \"pass\": true}, {\"detail\": [[2, 1, 1, 1], [2, 2, 1, 2], [3, 1, 1, 2], [3, 1, 2, 4], [3, 2, 1, 6], [3, 2, 2, 12], [5, 1, 1, 4], [5, 1, 2, 8], [5, 2, 1, 20], [5, 2, 2, 40]], \"name\": \"different_tower_gap\", \"pass\": true}, {\"detail\": {\"e\": 2, \"unit3_depth\": 2, \"unit5_depth\": 3}, \"name\": \"dyadic_unit3_changed_guard\", \"pass\": true}, {\"detail\": {\"field_isomorphism_checks\": 0, \"prior_records\": 6, \"source_program_execution\": 0}, \"name\": \"metadata_counts\", \"pass\": true}]}\n",
+        "wall_time_seconds": 1.5155e-05
+      },
+      "paper_id": "2609.29936v1",
+      "preexecution": {
+        "actual_full_code_preread": {
+          "chunk_id": "54e41b",
+          "exit_code": 0,
+          "original_token_count": 404,
+          "output": "     1\timport json\n     2\tfrom fractions import Fraction as Q\n     3\trecords=[]\n     4\tdef check(name,ok,detail):\n     5\t    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n     6\t    if not ok:raise RuntimeError(name)\n     7\tdef vp(a,p):\n     8\t    n=0\n     9\t    while a%p==0:a//=p;n+=1\n    10\t    return n\n    11\todd=[(p,k,n,vp(p*((1+p)**(n*p**(k-1))-1),p)) for p in (3,5) for k in (1,2) for n in (1,2)]\n    12\tcheck(\"odd_coefficient_collision_depth\",all(v==k+1 for p,k,n,v in odd),odd)\n    13\tdyad=[(k,n,vp(2*(5**(n*2**(k-1))-1),2)) for k in (1,2,3) for n in (1,3)]\n    14\tcheck(\"dyadic_coefficient_collision_depth\",all(v==k+2 for k,n,v in dyad),dyad)\n    15\tthresholds=[(p,k,Q(k+1)+Q(1,p-1)) for p in (2,3,5) for k in (1,2,3)]\n    16\tcheck(\"strict_Krasner_integer_threshold\",all(int(t)+1==(k+3 if p==2 else k+2) for p,k,t in thresholds),[(p,k,str(t),int(t)+1) for p,k,t in thresholds])\n    17\tcheck(\"tame_Hensel_strict_gap\",all(Q(2)-2*Q(e-1,e)==Q(2,e)>0 for e in (2,3,5,7)),{\"gap\":\"2/e\",\"e\":[2,3,5,7]})\n    18\tgaps=[(p,k,n,n*p**k-n*p**(k-1)) for p in (2,3,5) for k in (1,2) for n in (1,2) if n%p]\n    19\tcheck(\"different_tower_gap\",all(gap>0 for p,k,n,gap in gaps),gaps)\n    20\tcheck(\"dyadic_unit3_changed_guard\",vp(2*(3-1),2)==2 and vp(2*(5-1),2)==3,{\"unit3_depth\":2,\"unit5_depth\":3,\"e\":2})\n    21\tcheck(\"metadata_counts\",len(records)==6,{\"prior_records\":len(records),\"field_isomorphism_checks\":0,\"source_program_execution\":0})\n    22\tprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":6,\"metadata_calls\":1,\"automatic_promotions\":0},sort_keys=True))\n",
+          "wall_time_seconds": 2.8635e-05
+        },
+        "expected_results": {
+          "actual_check_calls": 7,
+          "mathematical_calls": 6,
+          "metadata_calls": 1
+        },
+        "full_code": "import json\nfrom fractions import Fraction as Q\nrecords=[]\ndef check(name,ok,detail):\n    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n    if not ok:raise RuntimeError(name)\ndef vp(a,p):\n    n=0\n    while a%p==0:a//=p;n+=1\n    return n\nodd=[(p,k,n,vp(p*((1+p)**(n*p**(k-1))-1),p)) for p in (3,5) for k in (1,2) for n in (1,2)]\ncheck(\"odd_coefficient_collision_depth\",all(v==k+1 for p,k,n,v in odd),odd)\ndyad=[(k,n,vp(2*(5**(n*2**(k-1))-1),2)) for k in (1,2,3) for n in (1,3)]\ncheck(\"dyadic_coefficient_collision_depth\",all(v==k+2 for k,n,v in dyad),dyad)\nthresholds=[(p,k,Q(k+1)+Q(1,p-1)) for p in (2,3,5) for k in (1,2,3)]\ncheck(\"strict_Krasner_integer_threshold\",all(int(t)+1==(k+3 if p==2 else k+2) for p,k,t in thresholds),[(p,k,str(t),int(t)+1) for p,k,t in thresholds])\ncheck(\"tame_Hensel_strict_gap\",all(Q(2)-2*Q(e-1,e)==Q(2,e)>0 for e in (2,3,5,7)),{\"gap\":\"2/e\",\"e\":[2,3,5,7]})\ngaps=[(p,k,n,n*p**k-n*p**(k-1)) for p in (2,3,5) for k in (1,2) for n in (1,2) if n%p]\ncheck(\"different_tower_gap\",all(gap>0 for p,k,n,gap in gaps),gaps)\ncheck(\"dyadic_unit3_changed_guard\",vp(2*(3-1),2)==2 and vp(2*(5-1),2)==3,{\"unit3_depth\":2,\"unit5_depth\":3,\"e\":2})\ncheck(\"metadata_counts\",len(records)==6,{\"prior_records\":len(records),\"field_isomorphism_checks\":0,\"source_program_execution\":0})\nprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":6,\"metadata_calls\":1,\"automatic_promotions\":0},sort_keys=True))\n",
+        "guards": [
+          "fixed p-power ideal, not maximal ideal; factor e required for ideal conversion",
+          "strict inequality retained",
+          "e>1 andwildk>=1; e1unramified excluded",
+          "base fields and imports not represented by integer control",
+          "source program execution0/promotions0"
+        ],
+        "mathematical_review": [
+          "Lines1–10 ownjson/Fraction only; vp divides a strictly positive nonzero integer, all fixture inputs positive, so finite termination; no source field/algebra program.",
+          "Lines11–14 exact constant differences of two Eisenstein defining polynomials;12 oddfixtures(p3/5,k1/2,n1/2) and6dyadic(k1/2/3,n1/3), each finite result depth expected k+1 or k+2. Coefficient equality modulo p^depth only, not field isomorphism/nonisomorphism proof.",
+          "Lines15–17 exact positive Fraction threshold k+1+1/(p−1); int is floor, strict N>threshold gives k+3 dyadic andk+2 odd. Hensel gap2−2(e−1)/e=2/e>0 for4 exact e.",
+          "Lines18–20 different exponent contradiction gap (ek−1)−(e/p−1+e(k−1))=e−e/p>0; all selected n coprime. Unit3 instead5 fordyadice2 givescollisiondepth2 ratherthan3, showing changed-unit guard.",
+          "Lines21–22 six mathematical check calls plus one metadata call;7static sites0ASTassert nodes. Fixture counts are internal samples, not named call counts. No Cohen compatibility/Krasner/classification runtime or native theorem."
+        ],
+        "mathematical_review_before_execution": true,
+        "paper_id": "2609.29936v1",
+        "pin": {
+          "AST_assert_statements": 0,
+          "bytes": 1462,
+          "lines": 22,
+          "sha256": "a15f7f70e007413ce6e05448fa579278b657d489149fe03ad4f56896eb2ccf8c",
+          "static_check_call_sites": 7
+        },
+        "rejected_unexecuted_drafts": []
+      },
+      "results": {
+        "actual_check_calls": 7,
+        "automatic_promotions": 0,
+        "mathematical_check_calls": 6,
+        "metadata_calls": 1,
+        "records": [
+          {
+            "detail": [
+              [
+                3,
+                1,
+                1,
+                2
+              ],
+              [
+                3,
+                1,
+                2,
+                2
+              ],
+              [
+                3,
+                2,
+                1,
+                3
+              ],
+              [
+                3,
+                2,
+                2,
+                3
+              ],
+              [
+                5,
+                1,
+                1,
+                2
+              ],
+              [
+                5,
+                1,
+                2,
+                2
+              ],
+              [
+                5,
+                2,
+                1,
+                3
+              ],
+              [
+                5,
+                2,
+                2,
+                3
+              ]
+            ],
+            "name": "odd_coefficient_collision_depth",
+            "pass": true
+          },
+          {
+            "detail": [
+              [
+                1,
+                1,
+                3
+              ],
+              [
+                1,
+                3,
+                3
+              ],
+              [
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                3,
+                4
+              ],
+              [
+                3,
+                1,
+                5
+              ],
+              [
+                3,
+                3,
+                5
+              ]
+            ],
+            "name": "dyadic_coefficient_collision_depth",
+            "pass": true
+          },
+          {
+            "detail": [
+              [
+                2,
+                1,
+                "3",
+                4
+              ],
+              [
+                2,
+                2,
+                "4",
+                5
+              ],
+              [
+                2,
+                3,
+                "5",
+                6
+              ],
+              [
+                3,
+                1,
+                "5/2",
+                3
+              ],
+              [
+                3,
+                2,
+                "7/2",
+                4
+              ],
+              [
+                3,
+                3,
+                "9/2",
+                5
+              ],
+              [
+                5,
+                1,
+                "9/4",
+                3
+              ],
+              [
+                5,
+                2,
+                "13/4",
+                4
+              ],
+              [
+                5,
+                3,
+                "17/4",
+                5
+              ]
+            ],
+            "name": "strict_Krasner_integer_threshold",
+            "pass": true
+          },
+          {
+            "detail": {
+              "e": [
+                2,
+                3,
+                5,
+                7
+              ],
+              "gap": "2/e"
+            },
+            "name": "tame_Hensel_strict_gap",
+            "pass": true
+          },
+          {
+            "detail": [
+              [
+                2,
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                2,
+                1,
+                2
+              ],
+              [
+                3,
+                1,
+                1,
+                2
+              ],
+              [
+                3,
+                1,
+                2,
+                4
+              ],
+              [
+                3,
+                2,
+                1,
+                6
+              ],
+              [
+                3,
+                2,
+                2,
+                12
+              ],
+              [
+                5,
+                1,
+                1,
+                4
+              ],
+              [
+                5,
+                1,
+                2,
+                8
+              ],
+              [
+                5,
+                2,
+                1,
+                20
+              ],
+              [
+                5,
+                2,
+                2,
+                40
+              ]
+            ],
+            "name": "different_tower_gap",
+            "pass": true
+          },
+          {
+            "detail": {
+              "e": 2,
+              "unit3_depth": 2,
+              "unit5_depth": 3
+            },
+            "name": "dyadic_unit3_changed_guard",
+            "pass": true
+          },
+          {
+            "detail": {
+              "field_isomorphism_checks": 0,
+              "prior_records": 6,
+              "source_program_execution": 0
+            },
+            "name": "metadata_counts",
+            "pass": true
+          }
+        ]
+      },
+      "validation": {
+        "AST_assert_statements": 0,
+        "actual_check_calls": 7,
+        "execution_count": 1,
+        "field_theorem_checks": 0,
+        "finite_mathematical_check_calls": 6,
+        "metadata_calls": 1,
+        "preexecution_sample_count_correction": "Preexecution prose called odd fixture count12; actual comprehension2 primes×2k×2n=8, explicitly saved in runtime. Original prereview preserved; named assertions remain one aggregate for odd coefficients.",
+        "reexecution": false,
+        "saved_runtime_only": true,
+        "source_program_execution": 0,
+        "static_check_call_sites": 7
+      }
+    },
+    {
+      "code": "import json\nfrom fractions import Fraction as Q\nrecords=[]\ndef check(name,ok,detail):\n    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n    if not ok:raise RuntimeError(name)\ndef eye(n):return [[Q(i==j) for j in range(n)] for i in range(n)]\ndef mul(A,B):return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)] for row in A]\ndef trans(A):return [list(c) for c in zip(*A)]\ndef inv(A):\n    n=len(A);M=[list(map(Q,row))+unit for row,unit in zip(A,eye(n))]\n    for j in range(n):\n        r=next(r for r in range(j,n) if M[r][j]);M[j],M[r]=M[r],M[j]\n        d=M[j][j];M[j]=[x/d for x in M[j]]\n        for r in range(n):\n            if r!=j:\n                d=M[r][j];M[r]=[x-d*y for x,y in zip(M[r],M[j])]\n    return [row[n:] for row in M]\ndef cartan(n,edges):\n    E=[[Q(0) for j in range(n)] for i in range(n)]\n    for a,b in edges:E[b-1][a-1]=1\n    C=eye(n);P=E\n    for _ in range(1,n):C=[[x+y for x,y in zip(a,b)] for a,b in zip(C,P)];P=mul(P,E)\n    return C\ndef columns(A):return [tuple(c) for c in zip(*A)]\nfixtures=[(\"A5\",5,[(1,2),(2,3),(5,4),(4,3)],[(1,1,1,1,0),(0,1,0,0,0),(0,1,1,1,0),(0,0,0,1,0),(0,1,1,1,1)],[4,3,2,1,0]),(\"D4\",4,[(4,3),(3,1),(3,2)],[(1,0,1,0),(0,1,1,0),(0,0,1,0),(1,1,2,1)],[0,1,2,3])]\nfor name,n,edges,T,perm in fixtures:\n    C=cartan(n,edges);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))];R=inv(Phi)\n    check(name+\"_central_vectors\",set(columns(mul(R,C)))==set(T),{\"central\":columns(mul(R,C))})\n    check(name+\"_projective_to_injective_endpoints\",columns(mul(mul(R,R),C))==[columns(trans(C))[i] for i in perm],{\"endpoint_permutation_zero_based\":perm})\n    if name==\"A5\":check(\"A5_literal_middle_sign\",columns(Phi)[2]==(-1,)*5 and columns(Phi)[2]!=(1,)*5,{\"actual_Phi_e3\":columns(Phi)[2],\"printed_proof1134\":\"positive I3\"})\nC=cartan(5,[(1,2),(2,3),(3,4),(4,5)]);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))]\nbeyond=columns(mul(inv(Phi),C))[0]\ncheck(\"matrix_beyond_injective_guard\",beyond==(0,0,0,0,-1),{\"linear_A5_beyond_P1\":beyond,\"native_tau_inverse_injective\":\"zero, not negative dimension\"})\nallowed=[n for n in range(1,13) if (n*(n+1)//2-n)%2==0 and (n+1)%2==0]\ncheck(\"parity_plus_equal_orbits_filter\",allowed==[1,5,9],{\"bounded_n\":12,\"allowed\":allowed,\"classification_proof\":False})\ncheck(\"metadata_counts\",len(records)==7,{\"prior_records\":len(records),\"general_category_theorem_checks\":0,\"source_program_execution\":0})\nprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":7,\"metadata_calls\":1,\"automatic_promotions\":0},sort_keys=True,default=str))\n",
+      "code_bytes": 2564,
+      "code_lines": 38,
+      "code_sha256": "dda0416eba97c6cc57433f6e3bbdba9b1cf53fc138fc5c5af40761413d0503ac",
+      "once_runtime": {
+        "chunk_id": "2cc64d",
+        "exit_code": 0,
+        "original_token_count": 338,
+        "output": "{\"actual_check_calls\": 8, \"automatic_promotions\": 0, \"mathematical_check_calls\": 7, \"metadata_calls\": 1, \"records\": [{\"detail\": {\"central\": [[\"0\", \"0\", \"0\", \"1\", \"0\"], [\"1\", \"1\", \"1\", \"1\", \"0\"], [\"0\", \"1\", \"1\", \"1\", \"0\"], [\"0\", \"1\", \"1\", \"1\", \"1\"], [\"0\", \"1\", \"0\", \"0\", \"0\"]]}, \"name\": \"A5_central_vectors\", \"pass\": true}, {\"detail\": {\"endpoint_permutation_zero_based\": [4, 3, 2, 1, 0]}, \"name\": \"A5_projective_to_injective_endpoints\", \"pass\": true}, {\"detail\": {\"actual_Phi_e3\": [\"-1\", \"-1\", \"-1\", \"-1\", \"-1\"], \"printed_proof1134\": \"positive I3\"}, \"name\": \"A5_literal_middle_sign\", \"pass\": true}, {\"detail\": {\"central\": [[\"0\", \"1\", \"1\", \"0\"], [\"1\", \"0\", \"1\", \"0\"], [\"1\", \"1\", \"2\", \"1\"], [\"0\", \"0\", \"1\", \"0\"]]}, \"name\": \"D4_central_vectors\", \"pass\": true}, {\"detail\": {\"endpoint_permutation_zero_based\": [0, 1, 2, 3]}, \"name\": \"D4_projective_to_injective_endpoints\", \"pass\": true}, {\"detail\": {\"linear_A5_beyond_P1\": [\"0\", \"0\", \"0\", \"0\", \"-1\"], \"native_tau_inverse_injective\": \"zero, not negative dimension\"}, \"name\": \"matrix_beyond_injective_guard\", \"pass\": true}, {\"detail\": {\"allowed\": [1, 5, 9], \"bounded_n\": 12, \"classification_proof\": false}, \"name\": \"parity_plus_equal_orbits_filter\", \"pass\": true}, {\"detail\": {\"general_category_theorem_checks\": 0, \"prior_records\": 7, \"source_program_execution\": 0}, \"name\": \"metadata_counts\", \"pass\": true}]}\n",
+        "wall_time_seconds": 1.313e-05
+      },
+      "paper_id": "2609.29942v1",
+      "preexecution": {
+        "actual_full_final_code_preread": {
+          "chunk_id": "c45311",
+          "exit_code": 0,
+          "original_token_count": 708,
+          "output": "     1\timport json\n     2\tfrom fractions import Fraction as Q\n     3\trecords=[]\n     4\tdef check(name,ok,detail):\n     5\t    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n     6\t    if not ok:raise RuntimeError(name)\n     7\tdef eye(n):return [[Q(i==j) for j in range(n)] for i in range(n)]\n     8\tdef mul(A,B):return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)] for row in A]\n     9\tdef trans(A):return [list(c) for c in zip(*A)]\n    10\tdef inv(A):\n    11\t    n=len(A);M=[list(map(Q,row))+unit for row,unit in zip(A,eye(n))]\n    12\t    for j in range(n):\n    13\t        r=next(r for r in range(j,n) if M[r][j]);M[j],M[r]=M[r],M[j]\n    14\t        d=M[j][j];M[j]=[x/d for x in M[j]]\n    15\t        for r in range(n):\n    16\t            if r!=j:\n    17\t                d=M[r][j];M[r]=[x-d*y for x,y in zip(M[r],M[j])]\n    18\t    return [row[n:] for row in M]\n    19\tdef cartan(n,edges):\n    20\t    E=[[Q(0) for j in range(n)] for i in range(n)]\n    21\t    for a,b in edges:E[b-1][a-1]=1\n    22\t    C=eye(n);P=E\n    23\t    for _ in range(1,n):C=[[x+y for x,y in zip(a,b)] for a,b in zip(C,P)];P=mul(P,E)\n    24\t    return C\n    25\tdef columns(A):return [tuple(c) for c in zip(*A)]\n    26\tfixtures=[(\"A5\",5,[(1,2),(2,3),(5,4),(4,3)],[(1,1,1,1,0),(0,1,0,0,0),(0,1,1,1,0),(0,0,0,1,0),(0,1,1,1,1)],[4,3,2,1,0]),(\"D4\",4,[(4,3),(3,1),(3,2)],[(1,0,1,0),(0,1,1,0),(0,0,1,0),(1,1,2,1)],[0,1,2,3])]\n    27\tfor name,n,edges,T,perm in fixtures:\n    28\t    C=cartan(n,edges);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))];R=inv(Phi)\n    29\t    check(name+\"_central_vectors\",set(columns(mul(R,C)))==set(T),{\"central\":columns(mul(R,C))})\n    30\t    check(name+\"_projective_to_injective_endpoints\",columns(mul(mul(R,R),C))==[columns(trans(C))[i] for i in perm],{\"endpoint_permutation_zero_based\":perm})\n    31\t    if name==\"A5\":check(\"A5_literal_middle_sign\",columns(Phi)[2]==(-1,)*5 and columns(Phi)[2]!=(1,)*5,{\"actual_Phi_e3\":columns(Phi)[2],\"printed_proof1134\":\"positive I3\"})\n    32\tC=cartan(5,[(1,2),(2,3),(3,4),(4,5)]);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))]\n    33\tbeyond=columns(mul(inv(Phi),C))[0]\n    34\tcheck(\"matrix_beyond_injective_guard\",beyond==(0,0,0,0,-1),{\"linear_A5_beyond_P1\":beyond,\"native_tau_inverse_injective\":\"zero, not negative dimension\"})\n    35\tallowed=[n for n in range(1,13) if (n*(n+1)//2-n)%2==0 and (n+1)%2==0]\n    36\tcheck(\"parity_plus_equal_orbits_filter\",allowed==[1,5,9],{\"bounded_n\":12,\"allowed\":allowed,\"classification_proof\":False})\n    37\tcheck(\"metadata_counts\",len(records)==7,{\"prior_records\":len(records),\"general_category_theorem_checks\":0,\"source_program_execution\":0})\n    38\tprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":7,\"metadata_calls\":1,\"automatic_promotions\":0},sort_keys=True,default=str))\n",
+          "wall_time_seconds": 3.6178e-05
+        },
+        "actual_mathematical_review_before_execution": true,
+        "automatic_promotions": 0,
+        "expected_results": {
+          "actual_check_calls": 8,
+          "mathematical_calls": 7,
+          "metadata_calls": 1
+        },
+        "full_code": "import json\nfrom fractions import Fraction as Q\nrecords=[]\ndef check(name,ok,detail):\n    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n    if not ok:raise RuntimeError(name)\ndef eye(n):return [[Q(i==j) for j in range(n)] for i in range(n)]\ndef mul(A,B):return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)] for row in A]\ndef trans(A):return [list(c) for c in zip(*A)]\ndef inv(A):\n    n=len(A);M=[list(map(Q,row))+unit for row,unit in zip(A,eye(n))]\n    for j in range(n):\n        r=next(r for r in range(j,n) if M[r][j]);M[j],M[r]=M[r],M[j]\n        d=M[j][j];M[j]=[x/d for x in M[j]]\n        for r in range(n):\n            if r!=j:\n                d=M[r][j];M[r]=[x-d*y for x,y in zip(M[r],M[j])]\n    return [row[n:] for row in M]\ndef cartan(n,edges):\n    E=[[Q(0) for j in range(n)] for i in range(n)]\n    for a,b in edges:E[b-1][a-1]=1\n    C=eye(n);P=E\n    for _ in range(1,n):C=[[x+y for x,y in zip(a,b)] for a,b in zip(C,P)];P=mul(P,E)\n    return C\ndef columns(A):return [tuple(c) for c in zip(*A)]\nfixtures=[(\"A5\",5,[(1,2),(2,3),(5,4),(4,3)],[(1,1,1,1,0),(0,1,0,0,0),(0,1,1,1,0),(0,0,0,1,0),(0,1,1,1,1)],[4,3,2,1,0]),(\"D4\",4,[(4,3),(3,1),(3,2)],[(1,0,1,0),(0,1,1,0),(0,0,1,0),(1,1,2,1)],[0,1,2,3])]\nfor name,n,edges,T,perm in fixtures:\n    C=cartan(n,edges);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))];R=inv(Phi)\n    check(name+\"_central_vectors\",set(columns(mul(R,C)))==set(T),{\"central\":columns(mul(R,C))})\n    check(name+\"_projective_to_injective_endpoints\",columns(mul(mul(R,R),C))==[columns(trans(C))[i] for i in perm],{\"endpoint_permutation_zero_based\":perm})\n    if name==\"A5\":check(\"A5_literal_middle_sign\",columns(Phi)[2]==(-1,)*5 and columns(Phi)[2]!=(1,)*5,{\"actual_Phi_e3\":columns(Phi)[2],\"printed_proof1134\":\"positive I3\"})\nC=cartan(5,[(1,2),(2,3),(3,4),(4,5)]);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))]\nbeyond=columns(mul(inv(Phi),C))[0]\ncheck(\"matrix_beyond_injective_guard\",beyond==(0,0,0,0,-1),{\"linear_A5_beyond_P1\":beyond,\"native_tau_inverse_injective\":\"zero, not negative dimension\"})\nallowed=[n for n in range(1,13) if (n*(n+1)//2-n)%2==0 and (n+1)%2==0]\ncheck(\"parity_plus_equal_orbits_filter\",allowed==[1,5,9],{\"bounded_n\":12,\"allowed\":allowed,\"classification_proof\":False})\ncheck(\"metadata_counts\",len(records)==7,{\"prior_records\":len(records),\"general_category_theorem_checks\":0,\"source_program_execution\":0})\nprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":7,\"metadata_calls\":1,\"automatic_promotions\":0},sort_keys=True,default=str))\n",
+        "guards": [
+          "fixed left modules/path composition, algebraically closed hereditary finite representation context imported",
+          "dimension equality implies module equality only with imported finite Dynkin classification and admitted nonzero translations",
+          "Coxeter matrix transport must respect Hom vanishings and stop at projective/injective endpoints",
+          "characteristic T and both same-n translations required for self-duality converse",
+          "D2m twist exceptions remain one-sided necessary conditions, not uniform shift theorem"
+        ],
+        "mathematical_review": [
+          "Lines1–18 own Fraction exact rational matrix algebra. Gaussian augmented rows produce inverse by nonzero pivot, all matrices guaranteed invertible: C sums directed DAG paths with determinant1 after topological ordering; Φ=−C^T C^-1. No source library/program imports.",
+          "Lines19–25 E has rows target/columns source, so C=I+E+...+E^(n−1) counts left-projective composition factors for finite acyclic path algebras. Trees have unique paths; n<=5, no hidden unbounded search.",
+          "Lines26–31 for A5 sink3 quiver1→2→3←4←5, C columns P; Φ^-1C central columns are e4,e1234,e234,e2345,e2. These agree as a set with explicitly source-described characteristic dimensions. Φ^-2C equals C^T columns reflected1↔5/2↔4. Φe3=−(1,1,1,1,1), contradicting positive middle proof case1134 but agreeing lemma1112. D4 quiver4→3→1/2 gives central vectors e23,e13,e1+e2+2e3+e4,e3, endpoints C^T unchanged. Exact dimensions only; no proof modules/Ext/filtration exist solely from calculation.",
+          "Lines32–34 linearly oriented A5 has C lower triangular ones, Φe_j=e_(j+1) forj<5, Φe5=−sum e_j. Thus Φ^-1(sum e_j)=−e5. Native τ^-1 of injective P1 is0, showing applying Coxeter matrix beyond its Hom-vanishing guard produces negative vector rather than module. Original draft mistakenly expected−e1; full manual prereview caught and revised before any execution, both drafts retained.",
+          "Lines35–38 parity equality Nind−n even plus equal orbit integer length(n+1)/2 gives n1mod4; finite n1..12 yields1,5,9 only, not classification/orientation existence. Seven actual mathematical check calls (four central/endpoints across two fixtures, one sign, one boundary, one parity) plus metadata, six static call sites/0AST assertions expected."
+        ],
+        "paper_id": "2609.29942v1",
+        "pin": {
+          "AST_assert_statements": 0,
+          "bytes": 2564,
+          "lines": 38,
+          "sha256": "dda0416eba97c6cc57433f6e3bbdba9b1cf53fc138fc5c5af40761413d0503ac",
+          "static_check_call_sites": 6
+        },
+        "rejected_unexecuted_drafts": [
+          {
+            "actual_initial_full_preread": {
+              "chunk_id": "2b1b79",
+              "exit_code": 0,
+              "original_token_count": 708,
+              "output": "     1\timport json\n     2\tfrom fractions import Fraction as Q\n     3\trecords=[]\n     4\tdef check(name,ok,detail):\n     5\t    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n     6\t    if not ok:raise RuntimeError(name)\n     7\tdef eye(n):return [[Q(i==j) for j in range(n)] for i in range(n)]\n     8\tdef mul(A,B):return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)] for row in A]\n     9\tdef trans(A):return [list(c) for c in zip(*A)]\n    10\tdef inv(A):\n    11\t    n=len(A);M=[list(map(Q,row))+unit for row,unit in zip(A,eye(n))]\n    12\t    for j in range(n):\n    13\t        r=next(r for r in range(j,n) if M[r][j]);M[j],M[r]=M[r],M[j]\n    14\t        d=M[j][j];M[j]=[x/d for x in M[j]]\n    15\t        for r in range(n):\n    16\t            if r!=j:\n    17\t                d=M[r][j];M[r]=[x-d*y for x,y in zip(M[r],M[j])]\n    18\t    return [row[n:] for row in M]\n    19\tdef cartan(n,edges):\n    20\t    E=[[Q(0) for j in range(n)] for i in range(n)]\n    21\t    for a,b in edges:E[b-1][a-1]=1\n    22\t    C=eye(n);P=E\n    23\t    for _ in range(1,n):C=[[x+y for x,y in zip(a,b)] for a,b in zip(C,P)];P=mul(P,E)\n    24\t    return C\n    25\tdef columns(A):return [tuple(c) for c in zip(*A)]\n    26\tfixtures=[(\"A5\",5,[(1,2),(2,3),(5,4),(4,3)],[(1,1,1,1,0),(0,1,0,0,0),(0,1,1,1,0),(0,0,0,1,0),(0,1,1,1,1)],[4,3,2,1,0]),(\"D4\",4,[(4,3),(3,1),(3,2)],[(1,0,1,0),(0,1,1,0),(0,0,1,0),(1,1,2,1)],[0,1,2,3])]\n    27\tfor name,n,edges,T,perm in fixtures:\n    28\t    C=cartan(n,edges);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))];R=inv(Phi)\n    29\t    check(name+\"_central_vectors\",set(columns(mul(R,C)))==set(T),{\"central\":columns(mul(R,C))})\n    30\t    check(name+\"_projective_to_injective_endpoints\",columns(mul(mul(R,R),C))==[columns(trans(C))[i] for i in perm],{\"endpoint_permutation_zero_based\":perm})\n    31\t    if name==\"A5\":check(\"A5_literal_middle_sign\",columns(Phi)[2]==(-1,)*5 and columns(Phi)[2]!=(1,)*5,{\"actual_Phi_e3\":columns(Phi)[2],\"printed_proof1134\":\"positive I3\"})\n    32\tC=cartan(5,[(1,2),(2,3),(3,4),(4,5)]);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))]\n    33\tbeyond=columns(mul(inv(Phi),C))[0]\n    34\tcheck(\"matrix_beyond_injective_guard\",beyond==(-1,0,0,0,0),{\"linear_A5_beyond_P1\":beyond,\"native_tau_inverse_injective\":\"zero, not negative dimension\"})\n    35\tallowed=[n for n in range(1,13) if (n*(n+1)//2-n)%2==0 and (n+1)%2==0]\n    36\tcheck(\"parity_plus_equal_orbits_filter\",allowed==[1,5,9],{\"bounded_n\":12,\"allowed\":allowed,\"classification_proof\":False})\n    37\tcheck(\"metadata_counts\",len(records)==7,{\"prior_records\":len(records),\"general_category_theorem_checks\":0,\"source_program_execution\":0})\n    38\tprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":7,\"metadata_calls\":1,\"automatic_promotions\":0},sort_keys=True,default=str))\n",
+              "wall_time_seconds": 1.2711e-05
+            },
+            "full_code": "import json\nfrom fractions import Fraction as Q\nrecords=[]\ndef check(name,ok,detail):\n    records.append({\"name\":name,\"pass\":bool(ok),\"detail\":detail})\n    if not ok:raise RuntimeError(name)\ndef eye(n):return [[Q(i==j) for j in range(n)] for i in range(n)]\ndef mul(A,B):return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)] for row in A]\ndef trans(A):return [list(c) for c in zip(*A)]\ndef inv(A):\n    n=len(A);M=[list(map(Q,row))+unit for row,unit in zip(A,eye(n))]\n    for j in range(n):\n        r=next(r for r in range(j,n) if M[r][j]);M[j],M[r]=M[r],M[j]\n        d=M[j][j];M[j]=[x/d for x in M[j]]\n        for r in range(n):\n            if r!=j:\n                d=M[r][j];M[r]=[x-d*y for x,y in zip(M[r],M[j])]\n    return [row[n:] for row in M]\ndef cartan(n,edges):\n    E=[[Q(0) for j in range(n)] for i in range(n)]\n    for a,b in edges:E[b-1][a-1]=1\n    C=eye(n);P=E\n    for _ in range(1,n):C=[[x+y for x,y in zip(a,b)] for a,b in zip(C,P)];P=mul(P,E)\n    return C\ndef columns(A):return [tuple(c) for c in zip(*A)]\nfixtures=[(\"A5\",5,[(1,2),(2,3),(5,4),(4,3)],[(1,1,1,1,0),(0,1,0,0,0),(0,1,1,1,0),(0,0,0,1,0),(0,1,1,1,1)],[4,3,2,1,0]),(\"D4\",4,[(4,3),(3,1),(3,2)],[(1,0,1,0),(0,1,1,0),(0,0,1,0),(1,1,2,1)],[0,1,2,3])]\nfor name,n,edges,T,perm in fixtures:\n    C=cartan(n,edges);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))];R=inv(Phi)\n    check(name+\"_central_vectors\",set(columns(mul(R,C)))==set(T),{\"central\":columns(mul(R,C))})\n    check(name+\"_projective_to_injective_endpoints\",columns(mul(mul(R,R),C))==[columns(trans(C))[i] for i in perm],{\"endpoint_permutation_zero_based\":perm})\n    if name==\"A5\":check(\"A5_literal_middle_sign\",columns(Phi)[2]==(-1,)*5 and columns(Phi)[2]!=(1,)*5,{\"actual_Phi_e3\":columns(Phi)[2],\"printed_proof1134\":\"positive I3\"})\nC=cartan(5,[(1,2),(2,3),(3,4),(4,5)]);Phi=[[-x for x in row] for row in mul(trans(C),inv(C))]\nbeyond=columns(mul(inv(Phi),C))[0]\ncheck(\"matrix_beyond_injective_guard\",beyond==(-1,0,0,0,0),{\"linear_A5_beyond_P1\":beyond,\"native_tau_inverse_injective\":\"zero, not negative dimension\"})\nallowed=[n for n in range(1,13) if (n*(n+1)//2-n)%2==0 and (n+1)%2==0]\ncheck(\"parity_plus_equal_orbits_filter\",allowed==[1,5,9],{\"bounded_n\":12,\"allowed\":allowed,\"classification_proof\":False})\ncheck(\"metadata_counts\",len(records)==7,{\"prior_records\":len(records),\"general_category_theorem_checks\":0,\"source_program_execution\":0})\nprint(json.dumps({\"records\":records,\"actual_check_calls\":len(records),\"mathematical_check_calls\":7,\"metadata_calls\":1,\"automatic_promotions\":0},sort_keys=True,default=str))\n",
+            "reason": "Manual exact matrix derivation gives−e5 rather than initially expected−e1 for linearA5 inverse power on projective-injectiveP1.",
+            "status": "never executed; expected negative endpoint revised before execution"
+          }
+        ],
+        "source_program_execution": 0
+      },
+      "results": {
+        "actual_check_calls": 8,
+        "automatic_promotions": 0,
+        "mathematical_check_calls": 7,
+        "metadata_calls": 1,
+        "records": [
+          {
+            "detail": {
+              "central": [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "1",
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              ]
+            },
+            "name": "A5_central_vectors",
+            "pass": true
+          },
+          {
+            "detail": {
+              "endpoint_permutation_zero_based": [
+                4,
+                3,
+                2,
+                1,
+                0
+              ]
+            },
+            "name": "A5_projective_to_injective_endpoints",
+            "pass": true
+          },
+          {
+            "detail": {
+              "actual_Phi_e3": [
+                "-1",
+                "-1",
+                "-1",
+                "-1",
+                "-1"
+              ],
+              "printed_proof1134": "positive I3"
+            },
+            "name": "A5_literal_middle_sign",
+            "pass": true
+          },
+          {
+            "detail": {
+              "central": [
+                [
+                  "0",
+                  "1",
+                  "1",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1",
+                  "2",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "name": "D4_central_vectors",
+            "pass": true
+          },
+          {
+            "detail": {
+              "endpoint_permutation_zero_based": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "name": "D4_projective_to_injective_endpoints",
+            "pass": true
+          },
+          {
+            "detail": {
+              "linear_A5_beyond_P1": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "-1"
+              ],
+              "native_tau_inverse_injective": "zero, not negative dimension"
+            },
+            "name": "matrix_beyond_injective_guard",
+            "pass": true
+          },
+          {
+            "detail": {
+              "allowed": [
+                1,
+                5,
+                9
+              ],
+              "bounded_n": 12,
+              "classification_proof": false
+            },
+            "name": "parity_plus_equal_orbits_filter",
+            "pass": true
+          },
+          {
+            "detail": {
+              "general_category_theorem_checks": 0,
+              "prior_records": 7,
+              "source_program_execution": 0
+            },
+            "name": "metadata_counts",
+            "pass": true
+          }
+        ]
+      },
+      "validation": {
+        "AST_assert_statements": 0,
+        "actual_check_calls": 8,
+        "execution_count": 1,
+        "finite_mathematical_check_calls": 7,
+        "general_category_theorem_checks": 0,
+        "metadata_calls": 1,
+        "original_unexecuted_draft_preserved": true,
+        "reexecution": false,
+        "saved_runtime_only": true,
+        "source_program_execution": 0,
+        "static_check_call_sites": 6
+      }
+    }
+  ],
+  "phase": "ma",
+  "schema": "SeptemberRootNativeControlReview-v1",
+  "scope": "Six owned programs189lines and all54savedcalls manually reviewed,47math+7metadata. 0ASTassert statements and50static check sites. Four other heads manual-only. Unexecuted control drafts preserved. Native once each; root zero math executions.",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false,
+  "static_check_sites": 50
+}

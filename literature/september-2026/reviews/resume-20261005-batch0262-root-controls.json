@@ -1,0 +1,54 @@
+{
+  "automatic_promotions": 0,
+  "check_body_assert_executions": 517,
+  "code_lines": 41,
+  "code_sha256": "8beddefeeb6726e02d585d259f82817c37a25ae2fab73fda619d4ff045353b68",
+  "counts_by_line": {
+    "9": 517
+  },
+  "dynamic_assert_executions": 517,
+  "failure": null,
+  "finite_families": 4,
+  "full_code": "from fractions import Fraction as F\nfrom itertools import product\nfrom math import comb\nOUT = {}\nCHECKS = 0\ndef check(ok):\n    global CHECKS\n    CHECKS += 1\n    assert ok\ndef det3(a):\n    return a[0][0]*(a[1][1]*a[2][2]-a[1][2]*a[2][1])-a[0][1]*(a[1][0]*a[2][2]-a[1][2]*a[2][0])+a[0][2]*(a[1][0]*a[2][1]-a[1][1]*a[2][0])\nfor A,B,C,D,E in product((-1,0,1),repeat=5):\n    matrix=((F(A),F(B,4),F(C,6)),(F(B,4),F(C,6),F(D,4)),(F(C,6),F(D,4),F(E)))\n    polynomial=72*A*C*E-27*A*D*D-27*B*B*E+9*B*C*D-2*C*C*C\n    check(432*det3(matrix)==polynomial)\ncheck(det3(((0,F(1,4),0),(F(1,4),0,0),(0,0,0)))==0)\nOUT['quartic_catalecticant']={'rational_coefficient_fixtures':243,'scale':432,'tangential_monomial_vanishing':True,'exact_rank_classification':'imported, not proved by determinant'}\nfor i,j in product(range(-4,9),repeat=2):\n    a,b=F(i,4),F(j,4)\n    loss15=2*((a-1)**2+(b-1)**2+1)+(a+b-3)**2\n    u,v=a-F(5,4),b-F(5,4)\n    check(loss15==F(5,2)+2*(u*u+v*v)+(u+v)**2)\ncheck(F(5,2)/15==F(1,6))\ncheck(F(3,15)>F(1,6))\nOUT['sphere_loss']={'rational_pairs':169,'completed_square':'15L=5/2+2(u^2+v^2)+(u+v)^2','u':'lambda1-5/4','v':'lambda2-5/4','Frobenius_projection_loss':'1/5','minimum':'1/6','moment_identity':'manual rotational-invariance reconstruction, not checked by finite grid'}\nfor x,y in product(range(-3,4),repeat=2):\n    b=max(y,0)\n    shifted=x+b\n    gamma_single=lambda t:abs(t)\n    hat_x=max(shifted,y,0)\n    hat_y=max(y,0)\n    gamma_ordinal=max(shifted,y,0)+(hat_x-shifted)+(hat_y-y)\n    check(gamma_ordinal==gamma_single(x)+gamma_single(y))\n    check(shifted-max(y,0)==x)\ncheck((max(1,0)+max(-1,0))!=max(1+(-1),0))\nOUT['singleton_shear']={'integer_pairs':49,'inverse':True,'nonadditive':True,'scope':'two singleton factors only; no generic preorder or algebra transport theorem'}\ncheck(F(33813353,10556001)-F(8806,3249)**2/2==F(-1653155,3518667))\ncheck(all((a**3-a**2+1)%3!=0 for a in range(3)))\ncheck(F(84320,1563)!=F(11873,229))\nOUT['radial_obstruction_arithmetic']={'second_log':'-1653155/3518667','cubic_mod3_roots':0,'other_specialized_roots_distinct':True,'scope':'final rational arithmetic only; no Wick/resultant/saddle reconstruction or infinite sum identity'}\nOUT['named_check_calls']=CHECKS\n",
+  "manual_preexecution_review": "1e7b0a",
+  "named_check_calls": 517,
+  "native_pre_roundtrip_result_sha256": "a68fcfbaabd9822bacba27b18d81669e09e8062840ae4ae9cffb63125fb6f4b3",
+  "paper_id": "root-selected-0262",
+  "phase": "ll",
+  "result": {
+    "named_check_calls": 517,
+    "quartic_catalecticant": {
+      "exact_rank_classification": "imported, not proved by determinant",
+      "rational_coefficient_fixtures": 243,
+      "scale": 432,
+      "tangential_monomial_vanishing": true
+    },
+    "radial_obstruction_arithmetic": {
+      "cubic_mod3_roots": 0,
+      "other_specialized_roots_distinct": true,
+      "scope": "final rational arithmetic only; no Wick/resultant/saddle reconstruction or infinite sum identity",
+      "second_log": "-1653155/3518667"
+    },
+    "singleton_shear": {
+      "integer_pairs": 49,
+      "inverse": true,
+      "nonadditive": true,
+      "scope": "two singleton factors only; no generic preorder or algebra transport theorem"
+    },
+    "sphere_loss": {
+      "Frobenius_projection_loss": "1/5",
+      "completed_square": "15L=5/2+2(u^2+v^2)+(u+v)^2",
+      "minimum": "1/6",
+      "moment_identity": "manual rotational-invariance reconstruction, not checked by finite grid",
+      "rational_pairs": 169,
+      "u": "lambda1-5/4",
+      "v": "lambda2-5/4"
+    }
+  },
+  "schema": "SeptemberRootIndependentControls-v1",
+  "separate_guard_assert_executions": 0,
+  "source_programs_executed": 0,
+  "source_theorems_verified": false,
+  "stderr": "",
+  "stdout": ""
+}

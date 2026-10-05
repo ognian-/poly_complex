@@ -1,0 +1,283 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as Q\nfrom itertools import product\nimport json\nOUTPUT={};counts={'LP':0,'consensus':0,'puncture':0}\ndef dot(x,y):return sum((a*b for a,b in zip(x,y)),Q(0))\nheart=[Q(40),Q(50),Q(60)];spinal=[Q(43),Q(40),Q(55)];target=[Q(50),Q(60),Q(55)];cost=[Q(168),Q(220),Q(255)];e3=[Q(0),Q(0),Q(1)]\nassert cost==[Q(137,29)*t-Q(46,29)*h+Q(2390,29)*e for t,h,e in zip(target,spinal,e3)];counts['LP']+=1\nassert target==[Q(58,55)*h+Q(2,11)*s-Q(201,11)*e for h,s,e in zip(heart,spinal,e3)];counts['LP']+=1\nrows=[[Q(15),Q(30),Q(40)],[Q(25),Q(40),Q(40)],heart,spinal,[Q(45),Q(60),Q(60)]];caps=list(map(Q,[20,30,44,44,60]));witnesses=[]\nfor i in range(21):\n L=Q(53)+Q(i,20);a=[(132-2*L)/29,(43*L-2200)/580,Q(0)]\n assert all(x>=0 for x in a) and all(0<=dot(r,a)<=b for r,b in zip(rows,caps));counts['LP']+=1\n assert dot(target,a)==L and L<=100 and dot(spinal,a)==44;counts['LP']+=1\n assert dot(cost,a)==(137*L-2024)/29;counts['LP']+=1\n witnesses.append({'L':str(L),'primal':[str(x) for x in a],'minimum_cost':str(dot(cost,a))})\na=[Q(4,5),Q(6,25),Q(0)]\nassert all(0<=dot(r,a)<=b for r,b in zip(rows,caps)) and 54<=dot(target,a)<=100;counts['LP']+=1\nassert dot(heart,a)==dot(spinal,a)==44 and dot(target,a)==Q(272,5);counts['LP']+=1\nassert Q(137,29)==Q(5374-5237,29);counts['LP']+=1\nOUTPUT['literal_radiotherapy_finite_LP']={'status':'pass','assertions':counts['LP'],'target_lower_grid':21,'grid':[53,54],'witnesses':witnesses,'cost_dual_identity':'c=(137/29)t-(46/29)h+(2390/29)e3','target_dual_identity':'t=(58/55)heart+(2/11)spinal-(201/11)e3','exact_cost_at54':'5374/29','exact_unit_sensitivity':'137/29','maximum_target':'272/5','guards':'literal mathematical LP only, native coefficients43 and50 confirmed by actual high-resolution PDF view; no physical treatment recommendation or certification; extracted4.12 is not native4.72'}\nvectors=[tuple(map(Q,x)) for x in product([-1,0,2],repeat=2)]\ntests=[(Q(0),Q(0)),(Q(1),Q(-1)),(Q(2),Q(3)),(Q(-2),Q(0))]\nfor w1,w2 in product([Q(1),Q(2),Q(3)],repeat=2):\n for y1,y2 in product(vectors,repeat=2):\n  mass=w1+w2;mu=tuple((w1*a+w2*b)/mass for a,b in zip(y1,y2))\n  def objective(t):return (w1*dot(tuple(a-b for a,b in zip(t,y1)),tuple(a-b for a,b in zip(t,y1)))+w2*dot(tuple(a-b for a,b in zip(t,y2)),tuple(a-b for a,b in zip(t,y2))))/2\n  for t in tests:\n   d=tuple(a-b for a,b in zip(t,mu))\n   assert objective(t)==objective(mu)+mass*dot(d,d)/2;counts['consensus']+=1\nOUTPUT['finite_weighted_consensus_identity']={'status':'pass','assertions':counts['consensus'],'sources':2,'dimension':2,'positive_weight_pairs':9,'ordered_vector_pairs':81,'test_vectors':4,'identity':'J(t)=J(mu)+(sum weights)/2*||t-mu||^2','guards':'finite rational squared-error consensus, positive total weight; no infinite-source interchange or multiplier summability claim'}\ndef U(t):return Q(1) if t==0 else Q(0)\nbeta=Q(1,3)\nfor j in [-8,-4,-2,-1,1,2,4,8]:\n t=Q(j,16);assert 0<abs(t)<1 and abs(U(t))<=beta*abs(t);counts['puncture']+=1\norbit=[Q(1)]\nfor _ in range(8):orbit.append(U(orbit[-1]))\nassert orbit==list(map(Q,[1,0,1,0,1,0,1,0,1]));counts['puncture']+=1\nassert U(Q(0))!=0;counts['puncture']+=1\nOUTPUT['punctured_IDR_center_guard']={'status':'pass','assertions':counts['puncture'],'target':0,'actual_data':0,'mu':1,'beta':'1/3','orbit':[str(x) for x in orbit],'guards':'literal discontinuous uncalibrated map; U(t)=0 for every nonzero t and U(0)=1. Exact definition satisfies the entire punctured inequality, finite grid is a shadow. No counterexample to a continuous calibrated invariant contraction.'}\nprint(json.dumps({'families':OUTPUT,'dynamic_assert_executions':sum(counts.values()),'source_programs_executed':0,'source_theorems_verified':False,'automatic_promotions':0},sort_keys=True))\n",
+  "code_sha256": "da0b86f8a0bb4a1ea3478ed2fc59aff3fb5604ffddbc4aa88b1546668a3c470a",
+  "conditional_LP_derivation": {
+    "authority": "complete finite literal LP identity/primal argument conditional on these printed constraints; not analytic or application certification",
+    "continuous_scope": "Each constraint is affine in L and holds at endpoints53/54, hence throughout their interval. Primal attains the dual lower bound because target=L,spinal=44,a3=0.",
+    "cost_identity": "c=(137/29)t-(46/29)spinal+(2390/29)e3",
+    "maximum_target": "272/5 at a=(4/5,6/25,0)",
+    "native_page": 362,
+    "optimal_cost": "(137L-2024)/29",
+    "primal_for_53_le_L_le_54": [
+      "(132-2L)/29",
+      "(43L-2200)/580",
+      "0"
+    ],
+    "source_native_coefficients": [
+      43,
+      50
+    ],
+    "source_text_additional_reread": "85e23c",
+    "target_identity": "t=(58/55)heart+(2/11)spinal-(201/11)e3"
+  },
+  "conditional_replicator_denominator_derivation": {
+    "authority": "independently reconstructed conditional local algebra; no global dynamics, source theorem or atlas promotion",
+    "automatic_promotions": 0,
+    "claim": "For stated B=theta*b+a>0,C=theta*d+c>0,e,f>0,r>C/(1+theta), the printed D=-(B+(1+theta)f)r+fC-eB satisfies D<-B(r+e)<0.",
+    "paper_id": "2609.24506v1",
+    "proof": "Rewrite D=-B(r+e)+f(C-(1+theta)r). The last term is strictly negative by the native interior guard."
+  },
+  "full_result_tool": "498006",
+  "manual_preexecution_scope": "Root composed and reviewed all code in apply_patch before25b102 execution.",
+  "phase": "kz",
+  "results": {
+    "automatic_promotions": 0,
+    "dynamic_assert_executions": 2994,
+    "families": {
+      "finite_weighted_consensus_identity": {
+        "assertions": 2916,
+        "dimension": 2,
+        "guards": "finite rational squared-error consensus, positive total weight; no infinite-source interchange or multiplier summability claim",
+        "identity": "J(t)=J(mu)+(sum weights)/2*||t-mu||^2",
+        "ordered_vector_pairs": 81,
+        "positive_weight_pairs": 9,
+        "sources": 2,
+        "status": "pass",
+        "test_vectors": 4
+      },
+      "literal_radiotherapy_finite_LP": {
+        "assertions": 68,
+        "cost_dual_identity": "c=(137/29)t-(46/29)h+(2390/29)e3",
+        "exact_cost_at54": "5374/29",
+        "exact_unit_sensitivity": "137/29",
+        "grid": [
+          53,
+          54
+        ],
+        "guards": "literal mathematical LP only, native coefficients43 and50 confirmed by actual high-resolution PDF view; no physical treatment recommendation or certification; extracted4.12 is not native4.72",
+        "maximum_target": "272/5",
+        "status": "pass",
+        "target_dual_identity": "t=(58/55)heart+(2/11)spinal-(201/11)e3",
+        "target_lower_grid": 21,
+        "witnesses": [
+          {
+            "L": "53",
+            "minimum_cost": "5237/29",
+            "primal": [
+              "26/29",
+              "79/580",
+              "0"
+            ]
+          },
+          {
+            "L": "1061/20",
+            "minimum_cost": "104877/580",
+            "primal": [
+              "259/290",
+              "1623/11600",
+              "0"
+            ]
+          },
+          {
+            "L": "531/10",
+            "minimum_cost": "52507/290",
+            "primal": [
+              "129/145",
+              "833/5800",
+              "0"
+            ]
+          },
+          {
+            "L": "1063/20",
+            "minimum_cost": "105151/580",
+            "primal": [
+              "257/290",
+              "1709/11600",
+              "0"
+            ]
+          },
+          {
+            "L": "266/5",
+            "minimum_cost": "26322/145",
+            "primal": [
+              "128/145",
+              "219/1450",
+              "0"
+            ]
+          },
+          {
+            "L": "213/4",
+            "minimum_cost": "21085/116",
+            "primal": [
+              "51/58",
+              "359/2320",
+              "0"
+            ]
+          },
+          {
+            "L": "533/10",
+            "minimum_cost": "52781/290",
+            "primal": [
+              "127/145",
+              "919/5800",
+              "0"
+            ]
+          },
+          {
+            "L": "1067/20",
+            "minimum_cost": "105699/580",
+            "primal": [
+              "253/290",
+              "1881/11600",
+              "0"
+            ]
+          },
+          {
+            "L": "267/5",
+            "minimum_cost": "26459/145",
+            "primal": [
+              "126/145",
+              "481/2900",
+              "0"
+            ]
+          },
+          {
+            "L": "1069/20",
+            "minimum_cost": "105973/580",
+            "primal": [
+              "251/290",
+              "1967/11600",
+              "0"
+            ]
+          },
+          {
+            "L": "107/2",
+            "minimum_cost": "10611/58",
+            "primal": [
+              "25/29",
+              "201/1160",
+              "0"
+            ]
+          },
+          {
+            "L": "1071/20",
+            "minimum_cost": "106247/580",
+            "primal": [
+              "249/290",
+              "2053/11600",
+              "0"
+            ]
+          },
+          {
+            "L": "268/5",
+            "minimum_cost": "26596/145",
+            "primal": [
+              "124/145",
+              "131/725",
+              "0"
+            ]
+          },
+          {
+            "L": "1073/20",
+            "minimum_cost": "106521/580",
+            "primal": [
+              "247/290",
+              "2139/11600",
+              "0"
+            ]
+          },
+          {
+            "L": "537/10",
+            "minimum_cost": "53329/290",
+            "primal": [
+              "123/145",
+              "1091/5800",
+              "0"
+            ]
+          },
+          {
+            "L": "215/4",
+            "minimum_cost": "21359/116",
+            "primal": [
+              "49/58",
+              "89/464",
+              "0"
+            ]
+          },
+          {
+            "L": "269/5",
+            "minimum_cost": "26733/145",
+            "primal": [
+              "122/145",
+              "567/2900",
+              "0"
+            ]
+          },
+          {
+            "L": "1077/20",
+            "minimum_cost": "107069/580",
+            "primal": [
+              "243/290",
+              "2311/11600",
+              "0"
+            ]
+          },
+          {
+            "L": "539/10",
+            "minimum_cost": "53603/290",
+            "primal": [
+              "121/145",
+              "1177/5800",
+              "0"
+            ]
+          },
+          {
+            "L": "1079/20",
+            "minimum_cost": "107343/580",
+            "primal": [
+              "241/290",
+              "2397/11600",
+              "0"
+            ]
+          },
+          {
+            "L": "54",
+            "minimum_cost": "5374/29",
+            "primal": [
+              "24/29",
+              "61/290",
+              "0"
+            ]
+          }
+        ]
+      },
+      "punctured_IDR_center_guard": {
+        "actual_data": 0,
+        "assertions": 10,
+        "beta": "1/3",
+        "guards": "literal discontinuous uncalibrated map; U(t)=0 for every nonzero t and U(0)=1. Exact definition satisfies the entire punctured inequality, finite grid is a shadow. No counterexample to a continuous calibrated invariant contraction.",
+        "mu": 1,
+        "orbit": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "status": "pass",
+        "target": 0
+      }
+    },
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "scope": "Three independently composed finite families and literal conditional LP/consensus/punctured-center arguments; no source theorem, physical treatment or atlas promotion.",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

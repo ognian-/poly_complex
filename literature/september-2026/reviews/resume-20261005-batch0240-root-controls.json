@@ -1,0 +1,73 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as Q\nfrom itertools import product\nimport json\nOUTPUT={};counts={'feedback':0,'wedge':0,'Fredholm':0}\nS=frozenset([0,1]);allsets=[frozenset(i for i in range(3) if mask>>i&1) for mask in range(8)]\ndef expect(A,t,h):\n return sum((t**len(B)*(1-t)**(len(A)-len(B))*h(B) for B in allsets if B<=A),Q(0))\ndef derivative(f,A,t,j):return expect(A-{j},t,lambda B:f(B|{j})-f(B))\nlaws=[{(0,j0):Q(1),(1,j1):Q(1)} for j0,j1 in product([0,2],[1,2])]\nlaws.append({(0,0):Q(1,2),(0,2):Q(1,2),(1,1):Q(1,2),(1,2):Q(1,2)})\nfor values in product([0,1],repeat=8):\n table=dict(zip(allsets,values));f=lambda A:Q(table[A])\n for t in [Q(0),Q(1,4),Q(1,2),Q(3,4),Q(1)]:\n  L=sum(derivative(f,S,t,i) for i in S)\n  for M in laws:\n   delta=sum(M[i,j]*derivative(f,S-{i},t,j) for i,j in M)-L\n   estimator=sum(M[i,j]*expect(S,t,lambda B:f(B-{i}|{j})-f(B)) for i,j in M)\n   assert estimator-delta==(1-t)*L;counts['feedback']+=1\nweights=[Q(1,4),Q(0),Q(3,4)];f=lambda A:sum((weights[i] for i in A),Q(0));t=Q(1,2);M={(0,2):Q(1),(1,1):Q(1)}\nL=sum(derivative(f,S,t,i) for i in S)\ndelta=sum(M[i,j]*derivative(f,S-{i},t,j) for i,j in M)-L\nestimator=sum(M[i,j]*expect(S,t,lambda B:f(B-{i}|{j})-f(B)) for i,j in M)\nassert delta==Q(1,2) and estimator==Q(5,8) and estimator-delta==Q(1,8);counts['feedback']+=1\nOUTPUT['eligible_exchange_feedback_identity']={'status':'pass','all_Boolean_three_element_functions':256,'laws':5,'tau_grid':['0','1/4','1/2','3/4','1'],'identity_checks':counts['feedback'],'normalized_modular_witness':{'Delta':str(delta),'E_estimator':str(estimator),'bias':str(estimator-delta)},'guards':'finite full-row law, self or outside insertion, independent Bernoulli subset; endpoints concern this algebra only, no zero-time Poisson generator or online regret proof'}\ndef mul(A,B):return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)] for row in A]\ndef scale(a,A):return [[a*x for x in row] for row in A]\ndef add(A,B):return [[a+b for a,b in zip(row,col)] for row,col in zip(A,B)]\ndef eye(n):return [[int(i==j) for j in range(n)] for i in range(n)]\ndef zero(n):return [[0]*n for _ in range(n)]\nE=[[[0,-1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]],[[0,0,-1,0],[0,0,0,1],[1,0,0,0],[0,-1,0,0]],[[0,0,0,-1],[0,0,-1,0],[0,1,0,0],[1,0,0,0]]]\nfor i in range(3):\n assert mul(E[i],E[i])==scale(-1,eye(4));counts['wedge']+=1\n for j in range(i):\n  assert add(mul(E[i],E[j]),mul(E[j],E[i]))==zero(4);counts['wedge']+=1\nassert mul(mul(E[0],E[1]),E[2])==scale(-1,eye(4));counts['wedge']+=1\ndef wedge(i,j):\n A=zero(3);A[i][j]=1;A[j][i]=-1;return A\ndef tensor(A,B):return [[A[i][j]*B[k][l] for j in range(len(A)) for l in range(len(B))] for i in range(len(A)) for k in range(len(B))]\nW=[wedge(1,2),wedge(2,0),wedge(0,1)];R=zero(12)\nfor e,w in zip(E,W):R=add(R,scale(4,tensor(e,w)))\nassert add(add(mul(R,R),scale(4,R)),scale(-32,eye(12)))==zero(12);counts['wedge']+=1\nliteral=add(add(mul(R,R),scale(-4,R)),scale(-48,eye(12)))\nassert literal!=zero(12);counts['wedge']+=1\nRminus=scale(-1,R)\nassert add(add(mul(Rminus,Rminus),scale(-4,Rminus)),scale(-32,eye(12)))==zero(12);counts['wedge']+=1\nOUTPUT['real_quaternion_wedge_reconstruction']={'status':'pass','dimension':12,'checks':counts['wedge'],'volume':'-I4','polynomial':'R^2+4R-32I=0','opposite_wedge':'Rminus^2-4Rminus-32I=0','printed48_constant_rejected':True,'literal_residual_diagonal':[literal[i][i] for i in range(12)],'guards':'independent real integer Clifford/wedge realization; local polynomial falsifier only, geometric convention and full spectral gap not certified'}\ndef rank(A):\n A=[[Q(x) for x in row] for row in A];r=0\n for j in range(len(A[0])):\n  pivot=next((i for i in range(r,len(A)) if A[i][j]),None)\n  if pivot is None:continue\n  A[r],A[pivot]=A[pivot],A[r];q=A[r][j];A[r]=[x/q for x in A[r]]\n  for i in range(len(A)):\n   if i!=r:\n    q=A[i][j];A[i]=[x-q*y for x,y in zip(A[i],A[r])]\n  r+=1\n return r\nkernel_counts={0:0,1:0,2:0}\nfor entries in product([0,1],repeat=6):\n A=[list(entries[2*i:2*i+2]) for i in range(3)];r=rank(A);kernel=2-r;cokernel=3-r\n assert kernel-cokernel==-1;counts['Fredholm']+=1\n kernel_counts[kernel]+=1\nassert kernel_counts[0]>0;counts['Fredholm']+=1\nOUTPUT['negative_index_original_domain_guard']={'status':'pass','Boolean_matrices_3x2':64,'checks':counts['Fredholm'],'kernel_counts':kernel_counts,'index':-1,'guards':'finite linear-map identity, not a geometric bulk boundary-domain counterexample; negative index admits zero primal kernel'}\nprint(json.dumps({'families':OUTPUT,'dynamic_assert_executions':sum(counts.values()),'source_programs_executed':0,'source_theorems_verified':False,'automatic_promotions':0},sort_keys=True))\n",
+  "code_sha256": "7e097ba4a448e0922ed54a81ef71a7bae5b7f5a3fd1a7f4e429762e99c444e5f",
+  "manual_preexecution_scope": "Root composed and reviewed complete pure stdlib program in apply_patch before a4232f execution. Full results actually read in40a886.",
+  "phase": "ky",
+  "results": {
+    "automatic_promotions": 0,
+    "dynamic_assert_executions": 6476,
+    "families": {
+      "eligible_exchange_feedback_identity": {
+        "all_Boolean_three_element_functions": 256,
+        "guards": "finite full-row law, self or outside insertion, independent Bernoulli subset; endpoints concern this algebra only, no zero-time Poisson generator or online regret proof",
+        "identity_checks": 6401,
+        "laws": 5,
+        "normalized_modular_witness": {
+          "Delta": "1/2",
+          "E_estimator": "5/8",
+          "bias": "1/8"
+        },
+        "status": "pass",
+        "tau_grid": [
+          "0",
+          "1/4",
+          "1/2",
+          "3/4",
+          "1"
+        ]
+      },
+      "negative_index_original_domain_guard": {
+        "Boolean_matrices_3x2": 64,
+        "checks": 65,
+        "guards": "finite linear-map identity, not a geometric bulk boundary-domain counterexample; negative index admits zero primal kernel",
+        "index": -1,
+        "kernel_counts": {
+          "0": 42,
+          "1": 21,
+          "2": 1
+        },
+        "status": "pass"
+      },
+      "real_quaternion_wedge_reconstruction": {
+        "checks": 10,
+        "dimension": 12,
+        "guards": "independent real integer Clifford/wedge realization; local polynomial falsifier only, geometric convention and full spectral gap not certified",
+        "literal_residual_diagonal": [
+          -16,
+          -16,
+          -16,
+          -16,
+          -16,
+          -16,
+          -16,
+          -16,
+          -16,
+          -16,
+          -16,
+          -16
+        ],
+        "opposite_wedge": "Rminus^2-4Rminus-32I=0",
+        "polynomial": "R^2+4R-32I=0",
+        "printed48_constant_rejected": true,
+        "status": "pass",
+        "volume": "-I4"
+      }
+    },
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

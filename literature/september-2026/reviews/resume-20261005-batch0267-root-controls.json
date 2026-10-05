@@ -1,0 +1,1024 @@
+{
+  "AST_assert_sites": 10,
+  "active_code_lines": 1056,
+  "active_programs": 10,
+  "aggregation_without_reexecution": true,
+  "automatic_promotions": 0,
+  "dynamic_assert_executions": 33763,
+  "failed_programs": 0,
+  "finite_families": 80,
+  "finite_mathematical_calls": 33763,
+  "full_executed_math_code_lines_reviewed": 1056,
+  "full_executed_math_code_versions_reviewed": 10,
+  "named_check_calls": 33763,
+  "new_root_control_executions": 0,
+  "original_native_controls": [
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction as F\nfrom itertools import product\nfrom math import comb, factorial, gcd\nRESULTS = {}\nCOUNTS = {}\ndef check(group, statement):\n    COUNTS[group] = COUNTS.get(group, 0) + 1\n    assert statement, group\ndef partitions(n, ceiling=None):\n    if n == 0:\n        yield ()\n        return\n    for j in range(min(n, ceiling or n), 0, -1):\n        for tail in partitions(n-j, j):\n            yield (j,) + tail\ndef compositions(n):\n    if n == 0:\n        yield ()\n        return\n    for j in range(1, n+1):\n        for tail in compositions(n-j):\n            yield (j,) + tail\nfor m in range(2, 10):\n    for multiplicities in partitions(m):\n        if multiplicities == (m,):\n            continue\n        orbit = factorial(m)\n        for a in multiplicities:\n            orbit //= factorial(a)\n        check(\"weyl_orbits\", orbit >= m and orbit != m+1)\n        check(\"weyl_orbits\", (orbit == m) == (multiplicities == (m-1, 1)))\n    standard = {tuple(int(i == j) for i in range(m-1)) for j in range(m)}\n    # Quotient lattice uses differences v_i-v_last, not representatives modulo a field.\n    standard = {tuple(int(i == j)-int(m-1 == j) for i in range(m-1)) for j in range(m)}\n    dual = {tuple(-x for x in a) for a in standard}\n    check(\"weyl_orbits\", (standard == dual) == (m == 2))\nRESULTS[\"weyl_orbits\"] = {\"m\": [2, 9], \"checks\": COUNTS[\"weyl_orbits\"]}\nfor p in (2, 3, 5, 7):\n    # Dual numbers F_p[epsilon]/epsilon^2: (a,b) represents a+b epsilon.\n    def mul(x, y):\n        return ((x[0]*y[0]) % p, (x[0]*y[1]+x[1]*y[0]) % p)\n    power = (1, 0)\n    for _ in range(p):\n        power = mul(power, (1, 1))\n    check(\"scheme_kernel\", power == (1, 0) and (1, 1) != (1, 0))\nRESULTS[\"scheme_kernel\"] = {\"primes\": [2,3,5,7], \"checks\": COUNTS[\"scheme_kernel\"],\n    \"scope\": \"Nontrivial infinitesimal mu_p; geometric points alone miss scheme kernels\"}\nfor m in range(2, 7):\n    for diagonal in product((-1, 0, 1), repeat=m):\n        image = diagonal + (-sum(diagonal),)\n        check(\"adjoint_trace\", sum(image) == 0)\n    check(\"adjoint_trace\", m*m + 2*m == (m+1)**2-1)\n    for p in (2,3,5):\n        r=m+1\n        check(\"adjoint_trace\", ((r % p)==0) == (sum([1]*r) % p == 0))\nRESULTS[\"adjoint_trace\"] = {\"m\": [2,6], \"checks\": COUNTS[\"adjoint_trace\"],\n    \"scope\": \"Trace-free block map all characteristics; identity radical when p divides rank\"}\nfor q in range(2, 8):\n    for r in range(2, 8):\n        for ell in range(q):\n            solutions = [a for a in range(q) if (r*a-ell) % q == 0]\n            check(\"inertia_compatibility\", bool(solutions) == (ell % gcd(q,r) == 0))\ncheck(\"inertia_compatibility\", not [a for a in range(2) if (4*a-1) % 2 == 0])\nfor n in range(2,8):\n    for d in range(-3,5):\n        for residue in range(n):\n            solvable = any((residue+s*d) % n == 0 for s in range(n))\n            check(\"inertia_compatibility\", solvable == (residue % gcd(n,d) == 0))\nRESULTS[\"inertia_compatibility\"] = {\"cyclic_orders\": [2,7], \"checks\": COUNTS[\"inertia_compatibility\"]}\nfor m in range(2,6):\n    r=m+1\n    for g in range(2,6):\n        for dp,dm in product(range(-3,2), repeat=2):\n            if dp+dm > 0:\n                continue\n            ap,am = m*(dp+1-g),m*(dm+1-g)\n            c = -m*r*r*(ap+am)\n            check(\"theta_weight\", r*ap*am-r*am*ap == 0 and c > 0)\n            check(\"theta_weight\", c == -m*r*r*(m*(dm+1-g)+m*(dp+1-g)))\nfor j in range(-5,6):\n    check(\"theta_weight\", (j+1)*(j+2)//2-j*(j+1)//2 == j+1)\nRESULTS[\"theta_weight\"] = {\"m\": [2,5], \"genus\": [2,5], \"checks\": COUNTS[\"theta_weight\"],\n    \"scope\": \"Integer virtual-rank cancellation; not cancellation by an invertible field element\"}\nfor e in range(2,6):\n    for r in range(1,5):\n        rows = [v for v in product(range(r+1), repeat=e) if sum(v)==r]\n        check(\"borne_degree\", len(rows)==comb(r+e-1,e-1))\n        for v in rows:\n            check(\"borne_degree\", sum(F(j,e)*v[j] for j in range(e))*e == sum(j*v[j] for j in range(e)))\nRESULTS[\"borne_degree\"] = {\"orders\": [2,5], \"ranks\": [1,4], \"checks\": COUNTS[\"borne_degree\"]}\nfor r in range(2,9):\n    for g in range(2,6):\n        dims = {i:(2*i-1)*(g-1) for i in range(2,r+1)}\n        check(\"hitchin_bounds\", max(dims)==r and dims[2]==3*(g-1))\n        for a in range(1,r):\n            codim=2*a*(r-a)*(g-1)-1\n            check(\"hitchin_bounds\", (codim>=3) or ((g,r)==(2,2)))\n    for ns in compositions(r):\n        if len(ns)>1:\n            check(\"hitchin_bounds\", sum(a*b for a,b in zip(ns,ns[1:])) >= r-1)\nRESULTS[\"hitchin_bounds\"] = {\"rank\": [2,8], \"genus\": [2,5], \"checks\": COUNTS[\"hitchin_bounds\"]}\nfor g in range(1,5):\n    c = tuple(F(i+1) for i in range(g))\n    t = F(2)\n    d = t*t\n    skew = [[F(i-j) for j in range(g)] for i in range(g)]\n    a = [[skew[i][j]-c[i]*c[j]/2 for j in range(g)] for i in range(g)]\n    b = tuple(-t*u for u in c)\n    for x in product((-1,0,1), repeat=g):\n        for w in (-1,0,1):\n            y = [sum(a[i][j]*x[j] for j in range(g))+b[i]*w for i in range(g)]\n            z = sum(c[i]*x[i] for i in range(g))+t*w\n            qval = 2*sum(x[i]*y[i] for i in range(g))+z*z-d*w*w\n            check(\"isotropic_chart\", qval == 0)\nRESULTS[\"isotropic_chart\"] = {\"g\": [1,4], \"checks\": COUNTS[\"isotropic_chart\"],\n    \"scope\": \"Exact Grassmannian local chart; no relative Stein-factor theorem\"}\nfor g in range(2,10):\n    rank=comb(g+1,2)\n    sym_exponent=g+1\n    check(\"fano_polarization\", sym_exponent-2*rank == -(g*g-1))\n    check(\"fano_polarization\", (-(g*g-1))*(-4) == 4*(g*g-1))\n    origin_degree = (g-1) if g % 2 else (2*g-1)-g\n    check(\"fano_polarization\", origin_degree == g-1)\n    check(\"fano_polarization\", 2*(1-g)+(2*g-1)==1 and (2*g+1)//2-2==g-2)\n    for a,d in product((0,1),repeat=2):\n        if g % 2 and a:\n            continue\n        b=(g-1)*(a+d) % 2\n        recovered=(b-(g-1)*d) % 2\n        check(\"fano_polarization\", recovered == a)\nRESULTS[\"fano_polarization\"] = {\"g\": [2,9], \"checks\": COUNTS[\"fano_polarization\"],\n    \"scope\": \"Formal 2-torsion correction and determinant exponents, not Galois cup-product verification\"}\npreimages = (1,3)  # Z/4 model: gamma=1, ambient a=2.\ncheck(\"newstead_guard\", all(2*x % 4==2 for x in preimages))\ncheck(\"newstead_guard\", all(2*x % 4!=0 for x in preimages))\ncheck(\"newstead_guard\", 2*(1-1) % 4==0 and 2*1 % 4==2)\ncheck(\"newstead_guard\", comb(7,2)-2==19 and 2*(-2)+6==2)\nRESULTS[\"newstead_guard\"] = {\"checks\": COUNTS[\"newstead_guard\"],\n    \"scope\": \"Formal order-four incidence class explains required constant subtraction\"}\nRESULTS[\"total\"] = {\"named_checks\": sum(COUNTS.values()), \"finite_families\": len(COUNTS),\n    \"source_programs_executed\": False, \"geometric_theorems_verified\": False}\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29011v1.py",
+      "code_sha256": "feeeee73b11f075479bcc39f73a33e9f05f65fdd04acde8948fdf64c8606880f",
+      "paper_id": "2609.29011v1",
+      "replay_passed": true,
+      "results": {
+        "adjoint_trace": {
+          "checks": 1109,
+          "m": [
+            2,
+            6
+          ],
+          "scope": "Trace-free block map all characteristics; identity radical when p divides rank"
+        },
+        "borne_degree": {
+          "checks": 258,
+          "orders": [
+            2,
+            5
+          ],
+          "ranks": [
+            1,
+            4
+          ]
+        },
+        "fano_polarization": {
+          "checks": 56,
+          "g": [
+            2,
+            9
+          ],
+          "scope": "Formal 2-torsion correction and determinant exponents, not Galois cup-product verification"
+        },
+        "hitchin_bounds": {
+          "checks": 387,
+          "genus": [
+            2,
+            5
+          ],
+          "rank": [
+            2,
+            8
+          ]
+        },
+        "inertia_compatibility": {
+          "checks": 379,
+          "cyclic_orders": [
+            2,
+            7
+          ]
+        },
+        "isotropic_chart": {
+          "checks": 360,
+          "g": [
+            1,
+            4
+          ],
+          "scope": "Exact Grassmannian local chart; no relative Stein-factor theorem"
+        },
+        "newstead_guard": {
+          "checks": 4,
+          "scope": "Formal order-four incidence class explains required constant subtraction"
+        },
+        "scheme_kernel": {
+          "checks": 4,
+          "primes": [
+            2,
+            3,
+            5,
+            7
+          ],
+          "scope": "Nontrivial infinitesimal mu_p; geometric points alone miss scheme kernels"
+        },
+        "theta_weight": {
+          "checks": 715,
+          "genus": [
+            2,
+            5
+          ],
+          "m": [
+            2,
+            5
+          ],
+          "scope": "Integer virtual-rank cancellation; not cancellation by an invertible field element"
+        },
+        "total": {
+          "finite_families": 10,
+          "geometric_theorems_verified": false,
+          "named_checks": 3454,
+          "source_programs_executed": false
+        },
+        "weyl_orbits": {
+          "checks": 182,
+          "m": [
+            2,
+            9
+          ]
+        }
+      },
+      "source_programs_executed": false
+    },
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction as Q\nfrom itertools import product\nRESULTS={};CALLS=0\ndef check(ok):\n    global CALLS\n    CALLS+=1\n    assert ok\nI=[[Q(1),Q(0)],[Q(0),Q(1)]]\ndef madd(A,B):return [[a+b for a,b in zip(x,y)] for x,y in zip(A,B)]\ndef scale(A,c):return [[c*a for a in row] for row in A]\ndef mm(A,B):return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]\ndef trace(A):return sum(A[i][i] for i in range(len(A)))\ndef det2(A):return A[0][0]*A[1][1]-A[0][1]*A[1][0]\ndef inv2(A):return scale([[A[1][1],-A[0][1]],[-A[1][0],A[0][0]]],1/det2(A))\nGs=[[[Q(t),Q(-1)],[Q(1),Q(0)]] for t in [2,7,14]]\nHs=[I,[[Q(1),Q(3)],[Q(0),Q(1)]],[[Q(2),Q(1)],[Q(1),Q(1)]]]\nfor g,mu in zip(Gs,[2,3,4]):\n    R=scale(madd(I,g),Q(1,mu))\n    check(det2(R)==1);check(mm(R,R)==g)\n    for h in Hs:check(mu*trace(mm(h,R))==trace(mm(h,g))+trace(h))\ncheck(det2(madd(I,scale(I,-1)))==0)\nRESULTS['root_and_twisted_trace']={'matrices':3,'trace_identity_pairs':9,'zero_mu_rejected':True}\nfor a,b,c,d in [(Q(1),Q(1),Q(1),Q(2)),(Q(2),Q(1),Q(1),Q(1))]:\n    check(a*d-b*c==1)\n    for n in range(1,9):\n        u=Q(1,4**n);U=[[a+u,b],[c*u,1+d*u]]\n        check(det2(U)==a+2*u+d*u*u)\n        if a==1:check(1<a+2*u+d*u*u<(1+2*u)**2)\nRESULTS['commensurator_sequence_numerator']={'models':2,'terms_each':8,'lower_left_nonzero':True,'only_finite_algebra_and_rational_root_brackets':True}\nfor g in Gs+Hs:\n    t=trace(g);p0=Q(2);p1=t;power=I\n    for m in range(1,9):\n        power=mm(power,g);check(trace(power)==p1)\n        p0,p1=p1,t*p1-p0\nRESULTS['monic_trace_recurrence']={'SL2_models':6,'powers_each':8,'p0':2,'p1':'X'}\ndef det(A):\n    A=[[Q(x) for x in row] for row in A];out=Q(1)\n    for i in range(len(A)):\n        j=next((j for j in range(i,len(A)) if A[j][i]),None)\n        if j is None:return Q(0)\n        if j!=i:A[i],A[j]=A[j],A[i];out=-out\n        t=A[i][i];out*=t\n        for j in range(i+1,len(A)):\n            q=A[j][i]/t;A[j]=[a-q*b for a,b in zip(A[j],A[i])]\n    return out\nU=[[Q(1),Q(2)],[Q(0),Q(1)]];L=[[Q(1),Q(0)],[Q(3),Q(1)]]\nbasis=[I,U,L,mm(U,L)];Gram=[[trace(mm(a,b)) for b in basis] for a in basis]\nm=det(Gram);check(m!=0 and m.denominator==1)\nfor g in Gs+Hs:\n    y=[trace(mm(g,b)) for b in basis]\n    for i in range(4):\n        M=[row[:] for row in Gram]\n        for j in range(4):M[j][i]=y[j]\n        x=det(M)/m;check((m*x).denominator==1)\nRESULTS['trace_pairing_Cramer_shadow']={'basis_size':4,'Gram_determinant':str(m),'models':6,'coordinates_denominator_divides_Gram_det':True,'not_full_order_construction':True}\nfor d in [3,4,5]:\n    diag=[Q(2)]*(d-1)+[Q(2)**(1-d)]\n    check(__import__('functools').reduce(lambda a,b:a*b,diag,Q(1))==1)\n    values=[2-x-1/x for x in diag]\n    check(len(set(values))>1)\ncheck(len({2-x-1/x for x in [Q(2),Q(1,2)]})==1)\ncheck(Q(3)**2/Q(2)!=Q(5,4)**2/Q(1,4))\nRESULTS['higher_rank_and_dimension_guards']={'outer_nonscalar_models':[3,4,5],'degree2_exception':True,'I_plus_g_scalar_square_root_fails_degree3':True}\ndef qa(x,y):return x[0]+y[0],x[1]+y[1]\ndef qm(x,y):return x[0]*y[0]+2*x[1]*y[1],x[0]*y[1]+x[1]*y[0]\ndef qs(x):\n    a,b=x\n    if b==0:return (a>0)-(a<0)\n    if a==0:return (b>0)-(b<0)\n    if a>0 and b>0:return 1\n    if a<0 and b<0:return -1\n    v=a*a-2*b*b\n    return (1 if v>0 else -1) if a>0 else (-1 if v>0 else 1)\ndef qabs(x):return x if qs(x)>=0 else (-x[0],-x[1])\nchecks=0\nfor a,b in product(range(-4,5),repeat=2):\n    if a==b==0:continue\n    v=(Q(a),Q(b));conj=(Q(a),Q(-b))\n    if qs(qa((Q(4),Q(0)),tuple(-x for x in qabs(conj))))>=0:\n        check(a*a-2*b*b!=0)\n        check(qs(qa(qabs(v),(Q(-1,4),Q(0))))>=0);checks+=1\nRESULTS['real_norm_gap_shadow']={'Qsqrt2_integer_fixtures':checks,'conjugate_bound':4,'distinguished_gap_bound':'1/4','not_admissible_lattice_realization':True}\nm,r=1,0;old=None;gaps=[]\nfor j in range(1,9):\n    m,r=3*m+4*r,2*m+3*r\n    check(m*m-2*r*r==1)\n    gap=(Q(-2*r),Q(m));check(qs(gap)>0)\n    check(qm(gap,(Q(m),Q(r)))==(Q(0),Q(1)))\n    if old is not None:check(qs(qa(old,tuple(-x for x in gap)))>0)\n    old=gap;gaps.append([m,r])\nRESULTS['Fricke_Pell_gaps']={'terms':8,'pell_pairs':gaps,'positive_strictly_decreasing_gaps':True,'no_infinite_limit_proof_by_enumeration':True}\nW0=[[Q(0),Q(-1)],[Q(2),Q(0)]]\ncheck(mm(W0,W0)==scale(I,-2))\nfor r in range(-4,5):\n    A=[[Q(1),Q(1)],[Q(2*r-2),Q(2*r-1)]]\n    check(det2(A)==1 and trace(A)==2*r)\n    conjugate=scale(mm(mm(W0,A),scale(W0,-1)),Q(1,2))\n    check(conjugate==[[A[1][1],-A[1][0]/2],[-2*A[0][1],A[0][0]]])\nRESULTS['Fricke_conjugacy_and_trace_set']={'Ar_models':9,'W_square_minus_I_after_sqrt2_normalization':True,'ordinary_vs_invariant_fields':'Qsqrt2 versus Q','bounded_clustering_not_positive_gap':True}\nRESULTS['named_check_calls']=CALLS\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29033v1.py",
+      "code_sha256": "657a6e25544ac4a2cef1bce1bd63fda2ea5625794c218d057dcdeb963cd83aba",
+      "paper_id": "2609.29033v1",
+      "replay_passed": true,
+      "results": {
+        "Fricke_Pell_gaps": {
+          "no_infinite_limit_proof_by_enumeration": true,
+          "pell_pairs": [
+            [
+              3,
+              2
+            ],
+            [
+              17,
+              12
+            ],
+            [
+              99,
+              70
+            ],
+            [
+              577,
+              408
+            ],
+            [
+              3363,
+              2378
+            ],
+            [
+              19601,
+              13860
+            ],
+            [
+              114243,
+              80782
+            ],
+            [
+              665857,
+              470832
+            ]
+          ],
+          "positive_strictly_decreasing_gaps": true,
+          "terms": 8
+        },
+        "Fricke_conjugacy_and_trace_set": {
+          "Ar_models": 9,
+          "W_square_minus_I_after_sqrt2_normalization": true,
+          "bounded_clustering_not_positive_gap": true,
+          "ordinary_vs_invariant_fields": "Qsqrt2 versus Q"
+        },
+        "commensurator_sequence_numerator": {
+          "lower_left_nonzero": true,
+          "models": 2,
+          "only_finite_algebra_and_rational_root_brackets": true,
+          "terms_each": 8
+        },
+        "higher_rank_and_dimension_guards": {
+          "I_plus_g_scalar_square_root_fails_degree3": true,
+          "degree2_exception": true,
+          "outer_nonscalar_models": [
+            3,
+            4,
+            5
+          ]
+        },
+        "monic_trace_recurrence": {
+          "SL2_models": 6,
+          "p0": 2,
+          "p1": "X",
+          "powers_each": 8
+        },
+        "named_check_calls": 269,
+        "real_norm_gap_shadow": {
+          "Qsqrt2_integer_fixtures": 48,
+          "conjugate_bound": 4,
+          "distinguished_gap_bound": "1/4",
+          "not_admissible_lattice_realization": true
+        },
+        "root_and_twisted_trace": {
+          "matrices": 3,
+          "trace_identity_pairs": 9,
+          "zero_mu_rejected": true
+        },
+        "trace_pairing_Cramer_shadow": {
+          "Gram_determinant": "-1296",
+          "basis_size": 4,
+          "coordinates_denominator_divides_Gram_det": true,
+          "models": 6,
+          "not_full_order_construction": true
+        }
+      },
+      "source_programs_executed": false
+    },
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from itertools import permutations,product\nfrom fractions import Fraction as Q\nfrom math import gcd\nRESULTS={};CALLS=0\ndef check(ok):\n    global CALLS\n    CALLS+=1\n    assert ok\ndef clean(p):return {k:v for k,v in p.items() if v}\ndef add(p,q):return clean({k:p.get(k,0)+q.get(k,0) for k in p.keys()|q.keys()})\ndef scale(p,c):return clean({k:c*v for k,v in p.items()})\ndef mul(p,q):\n    r={}\n    for a,x in p.items():\n        for b,y in q.items():r[a+b]=r.get(a+b,0)+x*y\n    return clean(r)\ndef shift(p,k):return {a+k:x for a,x in p.items()}\nzero={};one={0:1};t={1:1};ti={-1:1}\ndef eye(n):return [[one.copy() if i==j else {} for j in range(n)] for i in range(n)]\ndef mm(A,B):\n    n=len(A);out=[[{} for j in range(n)] for i in range(n)]\n    for i in range(n):\n        for j in range(n):\n            for k in range(n):out[i][j]=add(out[i][j],mul(A[i][k],B[k][j]))\n    return out\ndef madd(A,B):return [[add(x,y) for x,y in zip(a,b)] for a,b in zip(A,B)]\ndef mscale(A,c):return [[scale(x,c) for x in row] for row in A]\ndef gen(n,s):\n    j=abs(s)-1;check(0<=j<n-1);M=eye(n)\n    block=[[add(one,scale(t,-1)),t],[one,{}]] if s>0 else [[{},one],[ti,add(one,scale(ti,-1))]]\n    for a in range(2):\n        for b in range(2):M[j+a][j+b]=block[a][b]\n    return M\ndef word(n,w):\n    M=eye(n)\n    for s in w:M=mm(M,gen(n,s))\n    return M\ndef reduce(M):\n    n=len(M);return [[add(M[i][j],scale(M[n-1][j],-1)) for j in range(n-1)] for i in range(n-1)]\ndef det(A):\n    n=len(A);out={}\n    for p in permutations(range(n)):\n        inv=sum(p[i]>p[j] for i in range(n) for j in range(i+1,n));term={0:(-1)**inv}\n        for i in range(n):term=mul(term,A[i][p[i]])\n        out=add(out,term)\n    return out\ndef normunit(p):\n    if not p:return {}\n    q=shift(p,-min(p));return scale(q,1 if q[0]>0 else -1)\ndef divided(p,q):\n    p={k:Q(v) for k,v in p.items()};q={k:Q(v) for k,v in q.items()};out={}\n    while p and max(p)>=max(q):\n        k=max(p)-max(q);c=p[max(p)]/q[max(q)];out[k]=out.get(k,Q(0))+c;p=add(p,scale(shift(q,k),-c))\n    check(not p);return clean(out)\nfor n in [2,3,5]:\n    for j in range(1,n):\n        check(mm(gen(n,j),gen(n,-j))==eye(n))\n        for row in gen(n,j):check(sum(x.get(0,0) for x in row)==1 and sum(x.get(1,0) for x in row)==0)\n    for j in range(1,n-1):check(word(n,[j,j+1,j])==word(n,[j+1,j,j+1]))\n    for j in range(1,n):\n        for k in range(1,n):\n            if abs(j-k)>=2:check(word(n,[j,k])==word(n,[k,j]))\nRESULTS['Burau_conventions']={'n':[2,3,5],'positive_negative_inverse':True,'braid_relations':True,'quotient_by_invariant_ones_vector':True}\nB1=reduce(gen(3,1));B2=reduce(gen(3,2));U=mm(B1,mm(mm(B1,B2),B1))\nD=det(madd(eye(2),mscale(mm(B1,B2),-1)))\ncheck(D=={0:1,1:1,2:1})\ncheck(divided(D,{0:1,1:1,2:1})==one)\nDelta=reduce(word(3,[1,2,1]));check(mm(Delta,Delta)==[[shift(x,3) for x in row] for row in eye(2)])\ncheck(mm(B1,B2)==[[shift(x,-3) for x in row] for row in mm(U,U)])\ncheck(any(k%3 for k in D))\nRESULTS['printed_univariate_norm_obstruction']={'beta':'sigma1 in B3','lift_word':'sigma1 sigma2','determinant':D,'Alexander':'1','det_support_not_multiples_of3':True,'printed_f_t_to_n_over2_inference_fails':True,'matrix_entries_depend_on_t':True}\nfor tvalue in [Q(1,2),Q(2),Q(3)]:\n    for V in [[[Q(1),Q(2)],[Q(3),Q(4)]],[[Q(0),Q(1)],[Q(-1),Q(2)]]]:\n        def xm(A,B):return [[sum(A[i][k]*B[k][j] for k in range(2)) for j in range(2)] for i in range(2)]\n        def xd(A):return A[0][0]*A[1][1]-A[0][1]*A[1][0]\n        I=[[Q(1),Q(0)],[Q(0),Q(1)]];VV=xm(V,V)\n        left=[[I[i][j]-tvalue*tvalue*VV[i][j] for j in range(2)] for i in range(2)]\n        plus=[[I[i][j]+tvalue*V[i][j] for j in range(2)] for i in range(2)]\n        minus=[[I[i][j]-tvalue*V[i][j] for j in range(2)] for i in range(2)]\n        check(xd(left)==xd(plus)*xd(minus))\nRESULTS['matrix_norm_identity']={'rational_fixtures':6,'factorization_itself_valid':True,'coefficients_not_forced_constant_in_t':True}\ntau=[-4,2,-1,-2,3,-2,3,4,1,-3,2,-3]\nM=reduce(word(5,tau));P=det(madd(eye(4),mscale(M,-1)));P0=normunit(P)\nA=divided(P0,{j:1 for j in range(5)})\ncheck(A=={0:1,1:-6,2:11,3:-6,4:1})\nRESULTS['printed_tau_Alexander']={'word':tau,'normalized_determinant':P0,'Alexander':{k:str(v) for k,v in A.items()},'matches_printed':True,'diagram_to_word_not_certified':True}\nK0={0:1,1:-3,2:6,3:-8,4:8,5:-6,6:3,7:-1}\nfor n in range(2,9):\n    check(mul({j:1 for j in range(n)},A).get(1)==-5)\n    check(mul({j:1 for j in range(n)},K0).get(1)==-2)\ncheck({j:1 for j in range(4)}!={j:1 for j in range(5)})\nRESULTS['coefficient_contradiction_conditional']={'n':list(range(2,9)),'K1_coefficient':-5,'K0_coefficient':-2,'geometric_sum_ends_at_n_minus1_not_n':True,'depends_on_false_univariate_premise':True}\nfor k in range(1,5):\n    w=[k,-k];check(reduce(word(2*k,w))==eye(2*k-1))\nRESULTS['literal_word_missing_generator_guard']={'k':[1,2,3,4],'sigma_k_inverse_cancellation_contains_generator_but_identity':True,'subgroup_membership_distinct_from_given_word_syntax':True,'no_topological_converse_claim':True}\ncomponents=[]\nfor k in range(1,5):\n    for ds in product([0,1],repeat=k):\n        count=sum(gcd(d,2) for d in ds);check(count==2*k-sum(ds));components.append([list(ds),count])\nRESULTS['cover_component_count']={'fixtures':len(components),'formula':'2*k-number_of_class1_components','source_lift_label_omitted_in_statement':True}\nRESULTS['named_check_calls']=CALLS\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29058.py",
+      "code_sha256": "1916774f3ed00122017a67545c920fa965e11878e042077e1cfde68de669e396",
+      "paper_id": "2609.29058",
+      "replay_passed": true,
+      "results": {
+        "Burau_conventions": {
+          "braid_relations": true,
+          "n": [
+            2,
+            3,
+            5
+          ],
+          "positive_negative_inverse": true,
+          "quotient_by_invariant_ones_vector": true
+        },
+        "coefficient_contradiction_conditional": {
+          "K0_coefficient": -2,
+          "K1_coefficient": -5,
+          "depends_on_false_univariate_premise": true,
+          "geometric_sum_ends_at_n_minus1_not_n": true,
+          "n": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "cover_component_count": {
+          "fixtures": 30,
+          "formula": "2*k-number_of_class1_components",
+          "source_lift_label_omitted_in_statement": true
+        },
+        "literal_word_missing_generator_guard": {
+          "k": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "no_topological_converse_claim": true,
+          "sigma_k_inverse_cancellation_contains_generator_but_identity": true,
+          "subgroup_membership_distinct_from_given_word_syntax": true
+        },
+        "matrix_norm_identity": {
+          "coefficients_not_forced_constant_in_t": true,
+          "factorization_itself_valid": true,
+          "rational_fixtures": 6
+        },
+        "named_check_calls": 202,
+        "printed_tau_Alexander": {
+          "Alexander": {
+            "0": "1",
+            "1": "-6",
+            "2": "11",
+            "3": "-6",
+            "4": "1"
+          },
+          "diagram_to_word_not_certified": true,
+          "matches_printed": true,
+          "normalized_determinant": {
+            "0": 1,
+            "1": -5,
+            "2": 6,
+            "4": 1,
+            "6": 6,
+            "7": -5,
+            "8": 1
+          },
+          "word": [
+            -4,
+            2,
+            -1,
+            -2,
+            3,
+            -2,
+            3,
+            4,
+            1,
+            -3,
+            2,
+            -3
+          ]
+        },
+        "printed_univariate_norm_obstruction": {
+          "Alexander": "1",
+          "beta": "sigma1 in B3",
+          "det_support_not_multiples_of3": true,
+          "determinant": {
+            "0": 1,
+            "1": 1,
+            "2": 1
+          },
+          "lift_word": "sigma1 sigma2",
+          "matrix_entries_depend_on_t": true,
+          "printed_f_t_to_n_over2_inference_fails": true
+        }
+      },
+      "source_programs_executed": false
+    },
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from itertools import product\nRESULTS={};CALLS=0\ndef check(ok):\n    global CALLS\n    CALLS+=1\n    assert ok\ndef group(mod):return list(product(*(range(m) for m in mod)))\ndef add(a,b,mod):return tuple((x+y)%m for x,y,m in zip(a,b,mod))\ndef neg(a,mod):return tuple(-x%m for x,m in zip(a,mod))\ndef subgroup(S,mod):\n    seen={tuple(0 for _ in mod)};todo=list(seen)\n    while todo:\n        x=todo.pop()\n        for a in S:\n            y=add(x,a,mod)\n            if y not in seen:seen.add(y);todo.append(y)\n    return seen\ndef parse(strings):return [tuple(map(int,s)) for s in strings.split()]\nA0=parse('0000 0001 0100 0301 1000 1110 3001 3311')\nB0=parse('0000 0010 1200 1311 2110 2300 3101 3210')\nmod0=(4,4,2,2);G0=group(mod0)\ndef T0(g):\n    a,b,c,d=g\n    return (2*a%4,2*b%4,(c+d)%2,(c+d)%2)\nA1=[a+(z,) for a in A0 for z in range(2)]\nB1=parse('00000 00100 12000 13110 21100 23000 31011 32101')\nmod1=(4,4,2,2,2);G1=group(mod1)\ndef T1(g):\n    a,b,c,d,z=g\n    return (2*a%4,(2*b+2*z)%4,(c+d)%2,(c+d)%2,b%2)\nfor label,A,B,G,mod,T in [('64',A0,B0,G0,mod0,T0),('128',A1,B1,G1,mod1,T1)]:\n    zero=tuple(0 for _ in mod)\n    check(zero in A and zero in B)\n    check(subgroup(A,mod)==set(G));check(subgroup(B,mod)==set(G))\n    counts=[]\n    for mode in range(3):\n        sums=[add(a if mode!=2 else T(a),b if mode!=1 else T(b),mod) for a,b in product(A,B)]\n        check(len(sums)==len(set(sums))==len(G));counts.append(len(sums))\n    for g in G:\n        if label=='64':\n            check(T(T(g))==zero)\n            inverse=add(g,T(g),mod)\n        else:\n            check(T(T(g))==(0,2*g[1]%4,0,0,0));check(T(T(T(g)))==zero)\n            inverse=add(add(g,T(g),mod),T(T(g)),mod)\n        check(add(inverse,neg(T(inverse),mod),mod)==g)\n    RESULTS['explicit_'+label]={'A':len(A),'B':len(B),'three_bijections':counts,'full_rank':True,'nilpotency_degree':2 if label=='64' else 3}\ntable=parse('0000 0011 2000 2200 0211 0200 2211 2011 0001 0010 2001 2201 0210 0201 2210 2010 0100 0111 2100 2300 0311 0300 2311 2111 0301 0310 2301 2101 0110 0101 2110 2310 1000 1011 3000 3200 1211 1200 3211 3011 1110 1101 3110 3310 1301 1310 3301 3101 3001 3010 1001 1201 3210 3201 1210 1010 3311 3300 1311 1111 3100 3111 1100 1300')\ncheck(table==[add(a,T0(b),mod0) for a,b in product(A0,B0)])\nRESULTS['printed_table64']={'all_entries':64,'exact_order_equal':True}\ndef Phi(a,b):return add(a,b,mod0)+add(a,T0(b),mod0)\nC=[Phi(a,b) for a,b in product(A0,B0)]\nD=[Phi(b,a) for a,b in product(A0,B0)]\nfor S in [C,D]:\n    check(len(set(x[:4] for x in S))==64);check(len(set(x[4:] for x in S))==64)\ncheck(len({add(c,d,mod0+mod0) for c,d in product(C,D)})==4096)\nRESULTS['projection_factorization64']={'factor_sizes':[64,64],'all_sum_pairs':4096,'each_coordinate_projection_bijective':True}\nroots=[(1,0),(0,1),(-1,0),(0,-1)]\ndef csum(char,S,mods):\n    re=im=0\n    for x in S:\n        e=sum(c*y*(4//m) for c,y,m in zip(char,x,mods))%4\n        r,i=roots[e];re+=r;im+=i\n    return re,im\ndef cmul(a,b):return a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]\nfor char in group(mod0+mod0):\n    sc=csum(char,C,mod0+mod0);sd=csum(char,D,mod0+mod0)\n    check(cmul(sc,sd)==((4096,0) if not any(char) else (0,0)))\n    check((sc==(64,0))==(not any(char)));check((sd==(64,0))==(not any(char)))\nRESULTS['exact_fourth_root_character64']={'characters_H':4096,'tensor_Gram_product_tests':4096,'annihilator_tests':8192,'global_phase_fixed_by_zero':True,'all_states_distinct_via_difference_characters':True}\np=11;M={x*x%p for x in range(1,p)};found=None\nfor a,b,c in product(range(1,p),range(1,p),range(2,p)):\n    if a==b:continue\n    th=[(a*x if x in M else b*x)%p for x in range(p)]\n    if len(set(th))==p and len({(th[x]-x)%p for x in range(p)})==p and len({(th[x]-c*x)%p for x in range(p)})==p:\n        found=(a,b,c,th);break\ncheck(found is not None)\na,b,c,th=found\ncheck(th[0]==0);check(len(subgroup([(th[x],x) for x in range(p)],(p,p)))==p*p)\nRESULTS['near_linear11_fixture']={'a':a,'b':b,'c':c,'theta':th,'graph_generates':121,'one_fixture_not_imported_all_q_existence':True}\nfor k in [1,3,4,5,7,8,9,10]:check(k not in [2,6])\ncheck(128*3==64*6);check(128==64*2)\ncheck(len({(a-b)%9 for a,b in product([0,1,2],[0,3,6])})==9)\ncheck(len(subgroup([(0,3),(0,6)],(9,9)))<81)\nRESULTS['order_and_rank_guards']={'exception_multipliers':[2,6],'repairs':[128,384],'difference_bijection_fixture':'Z9 digit factorization','difference_alone_not_full_rank':True,'no_unitary_copy_constructed':True}\nRESULTS['named_check_calls']=CALLS\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29070v1.py",
+      "code_sha256": "b3973b52d4506618333e6d636534b37a14ce086d2f4aa4c410125bda9bbfa437",
+      "paper_id": "2609.29070v1",
+      "replay_passed": true,
+      "results": {
+        "exact_fourth_root_character64": {
+          "all_states_distinct_via_difference_characters": true,
+          "annihilator_tests": 8192,
+          "characters_H": 4096,
+          "global_phase_fixed_by_zero": true,
+          "tensor_Gram_product_tests": 4096
+        },
+        "explicit_128": {
+          "A": 16,
+          "B": 8,
+          "full_rank": true,
+          "nilpotency_degree": 3,
+          "three_bijections": [
+            128,
+            128,
+            128
+          ]
+        },
+        "explicit_64": {
+          "A": 8,
+          "B": 8,
+          "full_rank": true,
+          "nilpotency_degree": 2,
+          "three_bijections": [
+            64,
+            64,
+            64
+          ]
+        },
+        "named_check_calls": 12833,
+        "near_linear11_fixture": {
+          "a": 2,
+          "b": 6,
+          "c": 7,
+          "graph_generates": 121,
+          "one_fixture_not_imported_all_q_existence": true,
+          "theta": [
+            0,
+            2,
+            1,
+            6,
+            8,
+            10,
+            3,
+            9,
+            4,
+            7,
+            5
+          ]
+        },
+        "order_and_rank_guards": {
+          "difference_alone_not_full_rank": true,
+          "difference_bijection_fixture": "Z9 digit factorization",
+          "exception_multipliers": [
+            2,
+            6
+          ],
+          "no_unitary_copy_constructed": true,
+          "repairs": [
+            128,
+            384
+          ]
+        },
+        "printed_table64": {
+          "all_entries": 64,
+          "exact_order_equal": true
+        },
+        "projection_factorization64": {
+          "all_sum_pairs": 4096,
+          "each_coordinate_projection_bijective": true,
+          "factor_sizes": [
+            64,
+            64
+          ]
+        }
+      },
+      "source_programs_executed": false
+    },
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction as Q\nRESULTS={};CALLS=0\ndef check(ok):\n    global CALLS\n    CALLS+=1\n    assert ok\nz=(Q(0),Q(0));one=(Q(1),Q(0));ii=(Q(0),Q(1))\ndef ga(a,b):return a[0]+b[0],a[1]+b[1]\ndef gm(a,b):return a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]\ndef gs(a,c):return c*a[0],c*a[1]\ndef gc(a):return a[0],-a[1]\ndef norm(v):return sum(a*a+b*b for a,b in v)\ndef va(v,w):return [ga(a,b) for a,b in zip(v,w)]\ndef vs(v,c):return [gs(a,c) for a in v]\ndef basis(n,m):return [one if j==m else z for j in range(2**n)]\ndef C(n,j,v):\n    b=j%n;out=[z]*(2**n)\n    for mask,a in enumerate(v):\n        sign=(-1)**((mask&((1<<b)-1)).bit_count())\n        has=bool(mask&(1<<b));coef=(Q(-sign if has else sign),Q(0)) if j<n else (Q(0),Q(sign))\n        target=mask^(1<<b);out[target]=ga(out[target],gm(coef,a))\n    return out\ndef Lambda(n,v):\n    out=[z]*(2**n)\n    for b in range(n):out=va(out,C(n,b,C(n,b+n,v)))\n    return out\ndef volume(n,v):\n    for j in reversed(range(2*n)):v=C(n,j,v)\n    return v\ncliff=grades=0\nfor n in [1,2,3]:\n    for mask in range(2**n):\n        v=basis(n,mask)\n        for j in range(2*n):\n            for k in range(2*n):\n                got=va(C(n,j,C(n,k,v)),C(n,k,C(n,j,v)))\n                check(got==vs(v,-2 if j==k else 0));cliff+=1\n        degree=mask.bit_count()\n        check(Lambda(n,v)==[gm(ii,gs(x,2*degree-n)) for x in v]);grades+=1\nfor mask in [1,2]:check(Lambda(2,basis(2,mask))==[z]*4)\nRESULTS['Clifford_and_Lambda']={'anticommutator_basis_tests':cliff,'graded_basis_tests':grades,'n2_odd_Lambda_zero':True,'epsilon_iota_difference_has_real_pm1_not_pm_i':True}\nfor mask in range(4):\n    v=basis(2,mask);P=volume(2,v);F=[gm(ii,x) for x in P]\n    FF=[gm(ii,x) for x in volume(2,F)]\n    check(FF==vs(v,-1))\n    check(va(C(2,3,F),[gm(ii,x) for x in volume(2,C(2,3,v))])==[z]*4)\nRESULTS['printed_chirality_n2']={'source_scalar':'i^(n/2)=i','F_squared':'-I','not_selfadjoint_involution':True,'real_epsilon_F_not_selfadjoint_perturbation':True,'corrected_i_power_n_not_applied_to_source':True}\ntwistors=0\nfor n in [1,2,3]:\n    for shift in [0,1]:\n        grads=[vs(basis(n,(j+shift)%(2**n)),Q(j+1)) for j in range(2*n)]\n        D=[z]*(2**n)\n        for j,g in enumerate(grads):D=va(D,C(n,j,g))\n        P=[va(g,vs(C(n,j,D),Q(1,2*n))) for j,g in enumerate(grads)]\n        check(sum(norm(g) for g in grads)==sum(norm(v) for v in P)+norm(D)/Q(2*n));twistors+=1\n        check(-norm(D)+sum(norm(g) for g in grads)>=-Q(2*n-1,2*n)*norm(D))\nRESULTS['twistor_Reilly_algebra']={'fixtures':twistors,'n':[1,2,3],'exact_coefficient':'-(2n-1)/(2n)','not_integrated_geometric_formula':True}\nalpha=Q(2);S=[[Q(1),Q(2),Q(0)],[Q(2),Q(-1),Q(3)],[Q(0),Q(3),Q(4)]]\ndelta=[[0,0,1],[0,0,0],[-1,0,0]]\nh=[[S[j][k]+alpha*delta[j][k] for k in range(3)] for j in range(3)]\nH=sum(h[j][j] for j in range(3))\nfor mask in range(4):\n    v=basis(2,mask);lhs=[z]*4\n    for j in range(3):\n        for k in range(3):lhs=va(lhs,vs(C(2,j,C(2,k,v)),-h[k][j]/2))\n    rhs=va(vs(v,H/2),vs(C(2,0,C(2,2,v)),alpha))\n    check(lhs==rhs)\n    added=va(rhs,vs(C(2,1,C(2,3,v)),alpha))\n    check(added==va(vs(v,H/2),vs(Lambda(2,v),alpha)))\nRESULTS['shape_and_modified_boundary_algebra']={'spinor_basis_cases':4,'H':str(H),'alpha':str(alpha),'normal_index':4,'characteristic_index':2,'tangent_Lambda_plus_cSigma_en_equals_full_Lambda':True}\nnative={(1,3):2,(2,4):2};printed={(1,3):2,(3,4):2}\ncheck(native!=printed)\ncheck(2!=2*2-1)\ncheck(any(j+2>4 for j in range(1,4)))\nRESULTS['active_frame_and_index_debts']={'split_J_convention_pairs':[[1,3],[2,4]],'printed_dtheta_normal_pair':[3,4],'n_vs_2n_minus1_disagree_n2':True,'hyperW_i_prime_plus_n_can_exceed_horizontal_dimension':True}\nA=[Q(-1),Q(2)];psi=[Q(1),Q(0)]\nrayleigh=sum(a*x*x for a,x in zip(A,psi));positive=min(a for a in A if a>0)\ncheck(rayleigh<positive*sum(x*x for x in psi))\ncheck(A[0]<0 and A[1]>0)\nRESULTS['mass_positive_eigenspace_guard']={'first_positive':str(positive),'negative_trace_rayleigh':str(rayleigh),'source_corollary_needs_extra_trace_selection_or_argument':True,'not_a_CR_PDE_counterexample':True}\nfor k in [1,2,3,10]:\n    m=0;V_eigen=m;T_eigen=m+k\n    check(V_eigen==0 and T_eigen==k)\nRESULTS['Fourier_Reeb_formal_guard']={'model':'V=partial_y,T=partial_y+partial_x,e=partial_x,c=-1,a=1','m':0,'horizontal_frequencies':[1,2,3,10],'bounded_V_frequency_does_not_algebraically_bound_T_without_horizontal_derivative':True,'not_a_contact_CR_realization':True}\nnormal=[[Q(0),Q(1)],[Q(-1),Q(0)]];tangent=[Q(-1),Q(1)]\nv=[Q(1),Q(0)];dr=[Q(0),Q(1)]\njet=[dr[j]-tangent[j]*v[j] for j in range(2)]\nDv=[sum(normal[j][k]*jet[k] for k in range(2)) for j in range(2)]\ncheck(v[1]==0 and Dv[1]!=0)\ncheck(sum(tangent[j]*v[j]*v[j] for j in range(2))<0)\nRESULTS['APS_domain_not_D_invariant_shadow']={'negative_boundary_vector':[str(x) for x in v],'D_boundary_jet':[str(x) for x in Dv],'negative_energy_sign':True,'not_CR_analytic_counterexample':True}\nRESULTS['named_check_calls']=CALLS\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29077.py",
+      "code_sha256": "2dde2491ccc64c9c54882ab0fca64b75924a52582313718301da0edaed238024",
+      "paper_id": "2609.29077",
+      "replay_passed": true,
+      "results": {
+        "APS_domain_not_D_invariant_shadow": {
+          "D_boundary_jet": [
+            "1",
+            "-1"
+          ],
+          "negative_boundary_vector": [
+            "1",
+            "0"
+          ],
+          "negative_energy_sign": true,
+          "not_CR_analytic_counterexample": true
+        },
+        "Clifford_and_Lambda": {
+          "anticommutator_basis_tests": 360,
+          "epsilon_iota_difference_has_real_pm1_not_pm_i": true,
+          "graded_basis_tests": 14,
+          "n2_odd_Lambda_zero": true
+        },
+        "Fourier_Reeb_formal_guard": {
+          "bounded_V_frequency_does_not_algebraically_bound_T_without_horizontal_derivative": true,
+          "horizontal_frequencies": [
+            1,
+            2,
+            3,
+            10
+          ],
+          "m": 0,
+          "model": "V=partial_y,T=partial_y+partial_x,e=partial_x,c=-1,a=1",
+          "not_a_contact_CR_realization": true
+        },
+        "active_frame_and_index_debts": {
+          "hyperW_i_prime_plus_n_can_exceed_horizontal_dimension": true,
+          "n_vs_2n_minus1_disagree_n2": true,
+          "printed_dtheta_normal_pair": [
+            3,
+            4
+          ],
+          "split_J_convention_pairs": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "mass_positive_eigenspace_guard": {
+          "first_positive": "2",
+          "negative_trace_rayleigh": "-1",
+          "not_a_CR_PDE_counterexample": true,
+          "source_corollary_needs_extra_trace_selection_or_argument": true
+        },
+        "named_check_calls": 415,
+        "printed_chirality_n2": {
+          "F_squared": "-I",
+          "corrected_i_power_n_not_applied_to_source": true,
+          "not_selfadjoint_involution": true,
+          "real_epsilon_F_not_selfadjoint_perturbation": true,
+          "source_scalar": "i^(n/2)=i"
+        },
+        "shape_and_modified_boundary_algebra": {
+          "H": "4",
+          "alpha": "2",
+          "characteristic_index": 2,
+          "normal_index": 4,
+          "spinor_basis_cases": 4,
+          "tangent_Lambda_plus_cSigma_en_equals_full_Lambda": true
+        },
+        "twistor_Reilly_algebra": {
+          "exact_coefficient": "-(2n-1)/(2n)",
+          "fixtures": 6,
+          "n": [
+            1,
+            2,
+            3
+          ],
+          "not_integrated_geometric_formula": true
+        }
+      },
+      "source_programs_executed": false
+    },
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction as Q\nfrom itertools import product\nfrom math import gcd\nRESULTS={};CALLS=0\ndef check(b):\n    global CALLS\n    CALLS+=1\n    assert b\ndef add(A,B):\n    C=dict(A)\n    for e,a in B.items():C[e]=C.get(e,Q(0))+a\n    return {e:a for e,a in C.items() if a}\ndef mul(A,B):\n    C={}\n    for e,a in A.items():\n        for f,b in B.items():C[e+f]=C.get(e+f,Q(0))+a*b\n    return {e:a for e,a in C.items() if a}\ndef power(A,d):\n    C={0:Q(1)}\n    for _ in range(d):C=mul(C,A)\n    return C\ndef radius(P):return max(abs(e) for A in P for e in A)\ndef pnorm(x,p):\n    x=Q(x)\n    if not x:return Q(0)\n    a,b=x.numerator,x.denominator;e=0\n    while a%p==0:a//=p;e+=1\n    while b%p==0:b//=p;e-=1\n    return Q(p)**(-e)\narch=nonarch=0\nfor d in [2,3,4]:\n    for b in [-3,0,2]:\n        T=2*(1+abs(b))\n        for x in [-T-2,-T-1,T+1,T+2]:\n            check(abs(x**d+b*x**(d-1))>abs(x));arch+=1\n        for z in [1,2,3]:\n            x=Q(1,2**z)\n            check(pnorm(x**d+b*x**(d-1),2)>pnorm(x,2));nonarch+=1\nRESULTS['placewise_expansion_fixtures']={'arch':arch,'nonarch2':nonarch,'map':'x^d+b*x^(d-1)','not_all_place_Arakelov_theorem':True}\nvectors=[({-2:Q(1),1:Q(2)},{-1:Q(3),3:Q(1)}),({-1:Q(1),1:Q(-1)},{0:Q(1)}),({0:Q(2),2:Q(1)},{-3:Q(1),1:Q(-2)})]\ncases=0\nfor d in [2,3,4]:\n    for P in vectors:\n        F=[add(power(P[0],d),P[1]),add(power(P[1],d),P[0])]\n        check(radius(F)==d*radius(P));cases+=1\nP=({1:Q(1)},{-1:Q(1)})\nfor d in [2,3,4]:\n    F=[power(A,d) for A in P]\n    expected=[{e*d:a for e,a in A.items()} for A in P]\n    check(F==expected and radius(F)==d*radius(P));cases+=1\nRESULTS['Laurent_extreme_support']={'cases':cases,'regular_leading_map':'(x^d,y^d)','lower_terms':'(y,x)','cancellation_retained':True}\nmaps=[]\nfor A in product([0,-2,-1,1,2],repeat=2):\n    nz=[abs(x) for x in A if x]\n    if len(nz)==len(set(nz)):maps.append(A)\ndef compose(A,B):\n    return tuple(0 if not a else (1 if a>0 else -1)*B[abs(a)-1] for a in A)\ndef rank(A):return sum(bool(a) for a in A)\nfor A,B in product(maps,repeat=2):\n    C=compose(A,B);check(C in maps);check(rank(C)<=min(rank(A),rank(B)))\ncheck(len(maps)==17)\nRESULTS['finite_partial_coordinate_semigroup']={'maps':17,'ordered_pairs':289,'ranks':[0,1,2],'illustrative_subfamily_only':True}\nfor x in range(-5,6):\n    T=(Q(x+x,2),Q(x+x,2))\n    check(max(map(abs,T))==abs(x))\ncheck(max(abs(Q(1,2)),abs(Q(1,2)))!=1)\nRESULTS['partial_domain_guard']={'T':'rows (1,1)/2 repeated','isometric_on':'diagonal line','not_ambient_isometry':True,'cases':11}\nprimitive=[]\nfor e in product(range(-3,4),repeat=3):\n    g=gcd(gcd(abs(e[0]),abs(e[1])),abs(e[2]))\n    if g==1:primitive.append(e)\nseen={}\nfor e in primitive:\n    r=max(map(abs,e));s=tuple(Q(x,r) for x in e)\n    check(s not in seen or seen[s]==e);seen[s]=e\ncheck(gcd(2,4)==2)\nRESULTS['primitive_support_guard']={'primitive_vectors':len(primitive),'normalized_directions':len(seen),'nonprimitive_support':[2,4],'birational_gcd_required':True}\ne=[-2,3];u=[1,1];a=[Q(2),Q(5)];lam=Q(3,2)\ncheck(sum(x*y for x,y in zip(e,u))==1)\nbeta=a[0]*a[1];b=[a[j]*lam**e[j] for j in range(2)];B=b[0]*b[1]\ncheck(B==beta*lam)\nnorm=[a[j]*beta**(-e[j]) for j in range(2)]\ncheck(norm==[b[j]*B**(-e[j]) for j in range(2)])\ncheck(norm==[Q(200),Q(1,200)])\nRESULTS['Bezout_scaling_descent']={'support':e,'u':u,'beta':str(beta),'normalized':[str(x) for x in norm],'coefficients_back_in_Q':True}\nratios=[Q(1,2),Q(1),Q(3,2),Q(2)]\nfor x,y in product(ratios,repeat=2):check((x*x+y*y)/2>=x*y)\ncheck(Q(2,5)**2+Q(3,5)**2<=1)\nRESULTS['finite_Jensen_Parseval_shadow']={'equal_weight_pairs':16,'two_coefficient_square_sum':'13/25','positive_archimedean_measure_required':True,'not_measure_theoretic_proof':True}\nfor a,M,lam in [(Q(16),4,Q(1,2)),(Q(27),3,Q(1,3)),(Q(1,9),2,Q(3))]:check(a*lam**M==1)\nfor r in [1,2,3,4]:check([i%r for i in range(r*2)]==list(range(r))*2)\nRESULTS['root_scaling_and_finite_cycle_shadow']={'scalings':3,'cycle_lengths':[1,2,3,4],'not_curve_periodicity_theorem':True}\nRESULTS['named_check_calls']=CALLS\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29107v1.py",
+      "code_sha256": "715d7ebf4019e356282955e92a7668551b8819eaef405ff520ba24c45aa62703",
+      "paper_id": "2609.29107v1",
+      "replay_passed": true,
+      "results": {
+        "Bezout_scaling_descent": {
+          "beta": "10",
+          "coefficients_back_in_Q": true,
+          "normalized": [
+            "200",
+            "1/200"
+          ],
+          "support": [
+            -2,
+            3
+          ],
+          "u": [
+            1,
+            1
+          ]
+        },
+        "Laurent_extreme_support": {
+          "cancellation_retained": true,
+          "cases": 12,
+          "lower_terms": "(y,x)",
+          "regular_leading_map": "(x^d,y^d)"
+        },
+        "finite_Jensen_Parseval_shadow": {
+          "equal_weight_pairs": 16,
+          "not_measure_theoretic_proof": true,
+          "positive_archimedean_measure_required": true,
+          "two_coefficient_square_sum": "13/25"
+        },
+        "finite_partial_coordinate_semigroup": {
+          "illustrative_subfamily_only": true,
+          "maps": 17,
+          "ordered_pairs": 289,
+          "ranks": [
+            0,
+            1,
+            2
+          ]
+        },
+        "named_check_calls": 985,
+        "partial_domain_guard": {
+          "T": "rows (1,1)/2 repeated",
+          "cases": 11,
+          "isometric_on": "diagonal line",
+          "not_ambient_isometry": true
+        },
+        "placewise_expansion_fixtures": {
+          "arch": 36,
+          "map": "x^d+b*x^(d-1)",
+          "nonarch2": 27,
+          "not_all_place_Arakelov_theorem": true
+        },
+        "primitive_support_guard": {
+          "birational_gcd_required": true,
+          "nonprimitive_support": [
+            2,
+            4
+          ],
+          "normalized_directions": 290,
+          "primitive_vectors": 290
+        },
+        "root_scaling_and_finite_cycle_shadow": {
+          "cycle_lengths": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "not_curve_periodicity_theorem": true,
+          "scalings": 3
+        }
+      },
+      "source_programs_executed": false
+    },
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction as Q\nfrom math import gcd,isqrt,comb\nfrom itertools import product\nRESULTS={};CALLS=0\ndef check(ok):\n    global CALLS\n    CALLS+=1\n    assert ok\ndef add(A,B):\n    C=[0]*max(len(A),len(B))\n    for i,v in enumerate(A):C[i]+=v\n    for i,v in enumerate(B):C[i]+=v\n    while len(C)>1 and C[-1]==0:C.pop()\n    return C\ndef scale(A,c):return [c*x for x in A]\ndef mul(A,B):\n    C=[0]*(len(A)+len(B)-1)\n    for i,a in enumerate(A):\n        for j,b in enumerate(B):C[i+j]+=a*b\n    return C\ndef power(A,n):\n    C=[1]\n    for _ in range(n):C=mul(C,A)\n    return C\ndef monomial(n,c=1):return [0]*n+[c]\ndef evaluate(A,x):return sum(a*x**i for i,a in enumerate(A))\ndef det(A):\n    A=[[Q(x) for x in row] for row in A];out=Q(1)\n    for i in range(len(A)):\n        pivot=next((j for j in range(i,len(A)) if A[j][i]),None)\n        if pivot is None:return Q(0)\n        if pivot!=i:A[i],A[pivot]=A[pivot],A[i];out=-out\n        t=A[i][i];out*=t\n        for j in range(i+1,len(A)):\n            q=A[j][i]/t\n            A[j]=[a-q*b for a,b in zip(A[j],A[i])]\n    return out\ndef discriminant(F):\n    n=len(F)-1;D=[(i+1)*F[i+1] for i in range(n)]\n    A=[]\n    for i in range(n-1):A.append([0]*i+list(reversed(F))+[0]*(n-2-i))\n    for i in range(n):A.append([0]*i+list(reversed(D))+[0]*(n-1-i))\n    return (-1)**(n*(n-1)//2)*det(A)\ndef poly(k,m,n,a,c):return add(power(add(monomial(k),[c]),m),monomial(n,-a))\ndef formula(k,m,n,a,c):\n    t=gcd(k,n);k1=k//t;n1=n//t;d=k1*m-n1\n    C=(k*m)**(k1*m)*c**d\n    E=a**k1*n**n1*(k*m-n)**d\n    return (-1)**(k*m*(k*m-1)//2+(k*m+n+t)*(m-1))*a**(k*(m-1))*c**(m*(n-1))*(C-E)**t\nfixtures=[(2,1,1,1,2),(3,1,1,1,2),(2,2,1,3,-1),(2,2,2,3,1),(2,2,2,3,2),(3,1,2,2,1),(3,2,1,2,1),(3,2,4,1,-1)]\nvals=[]\nfor z in fixtures:\n    got=discriminant(poly(*z));check(got==formula(*z));vals.append([list(z),int(got)])\nRESULTS['discriminant_formula']={'fixtures':vals,'max_degree':6,'irreducibility_not_needed_for_algebraic_identity':True}\ncongruences=0\nfor k,m,n in [(2,2,1),(2,2,2),(3,1,1),(3,2,2),(3,2,4)]:\n    t=gcd(k,n);k1=k//t;n1=n//t\n    for p in [3,5,7]:\n        if (k*m*n*(k*m-n))%p==0:continue\n        for a,c in product(range(1,p),repeat=2):\n            C=(k*m)**(k1*m)*c**(k1*m-n1)\n            E=a**k1*n**n1*(k*m-n)**(k1*m-n1)\n            for i in [1,2]:\n                q=p**i\n                alpha1=n*c*pow(k*m-n,-1,q)%q\n                alpha2=pow(a,-1,q)*pow(k*m*c*pow(k*m-n,-1,q)%q,m,q)%q\n                check((C-E)%q==0 if pow(alpha1,n1,q)==pow(alpha2,k1,q) else (C-E)%q!=0)\n                congruences+=1\nRESULTS['unit_CE_congruence']={'tests':congruences,'precision':[1,2],'unit_denominators_enforced':True,'not_repeated_root_or_normality_theorem':True}\ndef remainder(A,B,p):\n    A=[x%p for x in A];B=[x%p for x in B]\n    while len(B)>1 and B[-1]==0:B.pop()\n    while len(A)>=len(B) and any(A):\n        q=A[-1]*pow(B[-1],-1,p)%p;shift=len(A)-len(B)\n        A=add(A,scale([0]*shift+B,-q));A=[x%p for x in A]\n        while len(A)>1 and A[-1]==0:A.pop()\n    return A\nexpansions=0\nfor p,j,m,s,sp,a,ap,c,cp in [(2,1,2,1,1,3,1,1,1),(3,1,2,1,1,2,2,-1,-1),(2,2,2,1,1,3,1,1,1),(3,1,1,1,2,4,1,2,2)]:\n    q=p**j;k=q*sp;n=q*s\n    check((ap**q-a)%p==0 and (cp**q-c)%p==0)\n    A=add(monomial(k),[c]);B=add(monomial(sp),[cp])\n    h=add(power(B,m),monomial(s,-ap))\n    numerator=add(power(B,q),scale(A,-1))\n    check(all(x%p==0 for x in numerator))\n    tx=[x//p for x in numerator]\n    residual=add(add(poly(k,m,n,a,c),scale(power(h,q),-1)),monomial(n,-(ap**q-a)))\n    residual=add(residual,scale(mul(tx,power(A,m-1)),p*m))\n    check(all(x%p==0 for x in residual))\n    check(not any(remainder([x//p for x in residual],h,p)));expansions+=1\nRESULTS['Frobenius_pi_expansion']={'instances':expansions,'tested_mod_pi_h_plus_pi_squared':True,'principal_pi_p_only':True}\nF=poly(2,2,1,3,-1)\ncheck(F==[1,-3,-2,0,1]);check(evaluate(F,1)==-3 and evaluate(F,-1)==3)\nY=[0,-1]\ncheck(evaluate(Y,1)%3!=0 and evaluate(Y,-1)%3!=0)\ncheck(discriminant(F)==-4491)\nRESULTS['quoted_unique_repeated_factor_debt']={'F':'x4-2x2-3x+1','mod3':'(x-1)^2(x+1)^2','Y':'-x','both_Y_evaluations_nonzero':True,'two_repeated_factors':True,'irreducibility_argument':'No rational root+monic quadratic constant product1 forces equal constants and zero x coefficient, contradicting -3.','conflict':'Unique repeated-factor GDC quote contradicts all-factor ideal test; normality not independently proved.'}\na=3;ap=1;p=2;a1=Q(a-ap**2,p)\nliteral=add(monomial(2,a1),scale(mul([0,1],[1,0,1]),-p*2))\nliteral=[Q(x,p) for x in literal]\ncheck(literal[2]==Q(1,2))\ncheck(discriminant(poly(2,2,2,3,1))==144)\nRESULTS['case_v_double_division']={'a1':str(a1),'literal_x2_coefficient':str(literal[2]),'not_in_Z2':True,'source_parameters':[2,2,2,3,1],'proof_numerator_uses_ap_power_minus_a':True}\nC=32;E=12;q=25;alpha1=2;alpha2=16*pow(3,-1,q)%q\ncheck((C-E)%5==0 and (C-E)%25!=0)\ncheck(alpha1!=alpha2);check(not any(x*x%5==2 for x in range(5)))\ncheck(discriminant(poly(2,2,2,3,2))==14400)\nG=poly(2,2,2,3,2)\ncheck(all(evaluate(G,x)!=0 for x in [-4,-2,-1,1,2,4]))\nfor b,d in [(1,4),(2,2),(4,1),(-1,-4),(-2,-2),(-4,-1)]:\n    if b!=d:check(b+d!=1)\n    else:\n        u2=b+d-1;check(u2<0 or isqrt(u2)**2!=u2)\nRESULTS['proposition_beta_existence_guard']={'p':5,'precision':2,'F':'x4+x2+4','CE':20,'alpha1':2,'alpha2_mod25':alpha2,'no_beta_in_base_residue_field':True,'conditional_iii_vacuous_without_root_existence':True,'i2_and_ii2_false':True}\ndef gf4mul(a,b):\n    out=0\n    while b:\n        if b&1:out^=a\n        a<<=1;b>>=1\n        if a&4:a^=7\n    return out\nz=2;z2=gf4mul(z,z);z4=gf4mul(z2,z2)\ncheck(z4==z and z2!=z)\nRESULTS['case_vi_perfect_residue_Frobenius_guard']={'perfect_residue':'GF4','ell':2,'a_bar':z,'a_prime_bar':z,'a_prime_bar_power4':z4,'a_prime_bar_power2':z2,'p_power_simplification_not_valid_for_arbitrary_perfect_residue':True,'not_a_full_irreducible_valued_field_counterexample':True}\nRESULTS['named_check_calls']=CALLS\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29111v1.py",
+      "code_sha256": "f25cc8568804dd495c4a36aed0e8426fc67f656b27536e881967484dcc27d3b6",
+      "paper_id": "2609.29111v1",
+      "replay_passed": true,
+      "results": {
+        "Frobenius_pi_expansion": {
+          "instances": 4,
+          "principal_pi_p_only": true,
+          "tested_mod_pi_h_plus_pi_squared": true
+        },
+        "case_v_double_division": {
+          "a1": "1",
+          "literal_x2_coefficient": "1/2",
+          "not_in_Z2": true,
+          "proof_numerator_uses_ap_power_minus_a": true,
+          "source_parameters": [
+            2,
+            2,
+            2,
+            3,
+            1
+          ]
+        },
+        "case_vi_perfect_residue_Frobenius_guard": {
+          "a_bar": 2,
+          "a_prime_bar": 2,
+          "a_prime_bar_power2": 3,
+          "a_prime_bar_power4": 2,
+          "ell": 2,
+          "not_a_full_irreducible_valued_field_counterexample": true,
+          "p_power_simplification_not_valid_for_arbitrary_perfect_residue": true,
+          "perfect_residue": "GF4"
+        },
+        "discriminant_formula": {
+          "fixtures": [
+            [
+              [
+                2,
+                1,
+                1,
+                1,
+                2
+              ],
+              -7
+            ],
+            [
+              [
+                3,
+                1,
+                1,
+                1,
+                2
+              ],
+              -104
+            ],
+            [
+              [
+                2,
+                2,
+                1,
+                3,
+                -1
+              ],
+              -4491
+            ],
+            [
+              [
+                2,
+                2,
+                2,
+                3,
+                1
+              ],
+              144
+            ],
+            [
+              [
+                2,
+                2,
+                2,
+                3,
+                2
+              ],
+              14400
+            ],
+            [
+              [
+                3,
+                1,
+                2,
+                2,
+                1
+              ],
+              5
+            ],
+            [
+              [
+                3,
+                2,
+                1,
+                2,
+                1
+              ],
+              -173248
+            ],
+            [
+              [
+                3,
+                2,
+                4,
+                1,
+                -1
+              ],
+              45632
+            ]
+          ],
+          "irreducibility_not_needed_for_algebraic_identity": true,
+          "max_degree": 6
+        },
+        "named_check_calls": 570,
+        "proposition_beta_existence_guard": {
+          "CE": 20,
+          "F": "x4+x2+4",
+          "alpha1": 2,
+          "alpha2_mod25": 22,
+          "conditional_iii_vacuous_without_root_existence": true,
+          "i2_and_ii2_false": true,
+          "no_beta_in_base_residue_field": true,
+          "p": 5,
+          "precision": 2
+        },
+        "quoted_unique_repeated_factor_debt": {
+          "F": "x4-2x2-3x+1",
+          "Y": "-x",
+          "both_Y_evaluations_nonzero": true,
+          "conflict": "Unique repeated-factor GDC quote contradicts all-factor ideal test; normality not independently proved.",
+          "irreducibility_argument": "No rational root+monic quadratic constant product1 forces equal constants and zero x coefficient, contradicting -3.",
+          "mod3": "(x-1)^2(x+1)^2",
+          "two_repeated_factors": true
+        },
+        "unit_CE_congruence": {
+          "not_repeated_root_or_normality_theorem": true,
+          "precision": [
+            1,
+            2
+          ],
+          "tests": 528,
+          "unit_denominators_enforced": true
+        }
+      },
+      "source_programs_executed": false
+    },
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction as Q\nfrom math import comb,factorial\nfrom itertools import permutations\nRESULTS={};CALLS=0\ndef check(ok):\n    global CALLS\n    CALLS+=1\n    assert ok\ndef mm(A,B):return [[sum(A[i][k]*B[k][j] for k in range(len(A))) for j in range(len(A))] for i in range(len(A))]\ndef det(A):\n    n=len(A);s=Q(0)\n    for p in permutations(range(n)):\n        v=Q((-1)**sum(p[i]>p[j] for i in range(n) for j in range(i+1,n)))\n        for i in range(n):v*=A[i][p[i]]\n        s+=v\n    return s\ndef symformula(A,n):\n    a,b=A[0];c,d=A[1]\n    return [[sum(Q(factorial(n-j)*factorial(j-1)*(-1)**(i+j),factorial(k)*factorial(n-j-k)*factorial(i-k-1)*factorial(j-i+k))*a**(i-k-1)*b**k*c**(j-i+k)*d**(n-j-k) for k in range(max(0,i-j),min(i-1,n-j)+1)) for j in range(1,n+1)] for i in range(1,n+1)]\ndef symexpand(A,n):\n    a,b=A[0];c,d=A[1];cols=[]\n    for j in range(1,n+1):\n        u=[Q(comb(n-j,k))*d**(n-j-k)*(-b)**k for k in range(n-j+1)]\n        v=[Q(comb(j-1,k))*(-c)**(j-1-k)*a**k for k in range(j)]\n        col=[Q(0)]*n\n        for k,x in enumerate(u):\n            for l,y in enumerate(v):col[k+l]+=x*y\n        cols.append(col)\n    return [list(x) for x in zip(*cols)]\nmats=[[[Q(1),Q(0)],[Q(1),Q(1)]],[[Q(1),Q(2)],[Q(0),Q(1)]],[[Q(2),Q(1)],[Q(1),Q(1)]],[[Q(1,2),Q(0)],[Q(0),Q(2)]]]\nentries=hom=0\nfor n in range(2,7):\n    for A in mats:\n        S=symformula(A,n);check(S==symexpand(A,n));check(det(S)==1);entries+=n*n\n    if n<=5:\n        for A,B in zip(mats,mats[1:]):check(symformula(mm(A,B),n)==mm(symformula(A,n),symformula(B,n)));hom+=1\ncheck(symformula(mats[0],3)==[[1,-1,1],[0,1,-2],[0,0,1]])\nRESULTS['symmetric_power_formula']={'n':[2,3,4,5,6],'entry_positions':entries,'rational_SL2_fixtures':4,'homomorphism_fixtures':hom,'printed_n3_example_matches':True}\nZ=(Q(0),Q(0),Q(0));O=(Q(1),Q(0),Q(0));X=(Q(0),Q(1),Q(0))\ndef fa(a,b):return tuple(x+y for x,y in zip(a,b))\ndef fs(a,c):return tuple(c*x for x in a)\ndef fm(a,b):\n    p=[Q(0)]*5\n    for i,x in enumerate(a):\n        for j,y in enumerate(b):p[i+j]+=x*y\n    for k in [4,3]:\n        p[k-3]+=p[k];p[k-2]+=p[k];p[k]=0\n    return tuple(p[:3])\ndef fp(a,n):\n    b=O\n    for _ in range(n):b=fm(b,a)\n    return b\ndef F(c):return (Q(c),Q(0),Q(0))\ndef fi(n):return [[O if i==j else Z for j in range(n)] for i in range(n)]\ndef fmm(A,B):\n    n=len(A);out=[[Z for j in range(n)] for i in range(n)]\n    for i in range(n):\n        for j in range(n):\n            for k in range(n):out[i][j]=fa(out[i][j],fm(A[i][k],B[k][j]))\n    return out\ndef fma(A,B):return [[fa(x,y) for x,y in zip(a,b)] for a,b in zip(A,B)]\ndef fms(A,c):return [[fs(x,c) for x in row] for row in A]\ndef fd(A):\n    n=len(A);out=Z\n    for p in permutations(range(n)):\n        v=F((-1)**sum(p[i]>p[j] for i in range(n) for j in range(i+1,n)))\n        for i in range(n):v=fm(v,A[i][p[i]])\n        out=fa(out,v)\n    return out\nxi=fa(fp(X,2),fs(O,-1));check(fm(X,xi)==O)\nu=fp(xi,2)\nraw=[]\nfor n in [2,3,4]:\n    A=[[F(comb(j-1,i-1)*(-1)**(i+j)) if i<=j else Z for j in range(1,n+1)] for i in range(1,n+1)]\n    Ai=[[F(comb(j-1,i-1)) if i<=j else Z for j in range(1,n+1)] for i in range(1,n+1)]\n    B=[[fs(fp(u,i-j),comb(n-j,i-j)) if i>=j else Z for j in range(1,n+1)] for i in range(1,n+1)]\n    Bi=[[fs(fp(u,i-j),comb(n-j,i-j)*(-1)**(i-j)) if i>=j else Z for j in range(1,n+1)] for i in range(1,n+1)]\n    I=fi(n);check(fmm(A,Ai)==I and fmm(B,Bi)==I)\n    C=fmm(fmm(fmm(A,B),Ai),Bi)\n    check(fmm(fmm(B,C),C)==fmm(C,A))\n    N=fma(fma(fma(fms(fmm(Bi,fma(C,I)),-1),fmm(fmm(Bi,C),B)),I),C)\n    N=fma(N,fms(fmm(fmm(fma(C,I),C),B),-1))\n    value=fd(N);check(value==Z);raw.append({'n':n,'raw_N_at1':[str(x) for x in value]})\nRESULTS['native_5_2_endpoint_guard']={'field':'Q[x]/(x^3-x-1)','inverse_x':'x^2-1','raw_numerator_determinants':raw,'literal_N_at1_quotient_zero_over_zero':True,'requires_regularized_leading_coefficients_or_rational_limit':True}\nfor n in range(4,21):\n    check((n-2)**2+(n+2)**2-2*n*n==8)\n    check((n-2)+(n+2)-2*n==0)\n    sign=(-1)**(n//2);r=lambda k:(-1)**(k//2)*k\n    check(r(n-2)+r(n+2)-2*r(n)==-4*sign*n)\nRESULTS['second_difference_scope']={'n':list(range(4,21)),'quadratic_second_difference':8,'linear_normalization_cancels':True,'o_n_squared_error_can_have_unbounded_second_difference':True,'formal_log_growth_shadow_not_knot_counterexample':True}\nfor n in [4,5,6,7]:\n    for base in [Q(2),Q(3)]:\n        vals={j:base**(j*j) for j in [n-2,n,n+2]};check(vals[n-2]*vals[n+2]/vals[n]**2==base**8)\nRESULTS['same_parity_normalization']={'fixtures':8,'quadratic_exponential_shadow':True,'nonzero_and_regularization_required':True,'log_branch_period_is_i_pi_squared':True}\neven=[-2,4,-98,9604,-3225800,3902251024,-17358727595552,281300810154928144]\nodd=[3,-28,1440,-260736,165110400,-383313934080,3257341296168960,-100636318520821923840]\nratios=[]\nfor seq in [even,odd]:\n    rs=[Q(seq[j-1]*seq[j+1],seq[j]*seq[j]) for j in range(1,7)]\n    for x in rs:check(x>0)\n    ratios.append([str(x) for x in rs])\nRESULTS['printed_figure8_ratio_signs']={'parities':2,'exact_positive_ratios':ratios,'no_transcendental_log_or_limit_certification':True}\nRESULTS['named_check_calls']=CALLS\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29124.py",
+      "code_sha256": "a222134edbdd93f68caa0a03fdf0b5badb51a57fc6908906b19e82488294c974",
+      "paper_id": "2609.29124",
+      "replay_passed": true,
+      "results": {
+        "named_check_calls": 134,
+        "native_5_2_endpoint_guard": {
+          "field": "Q[x]/(x^3-x-1)",
+          "inverse_x": "x^2-1",
+          "literal_N_at1_quotient_zero_over_zero": true,
+          "raw_numerator_determinants": [
+            {
+              "n": 2,
+              "raw_N_at1": [
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "n": 3,
+              "raw_N_at1": [
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "n": 4,
+              "raw_N_at1": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "requires_regularized_leading_coefficients_or_rational_limit": true
+        },
+        "printed_figure8_ratio_signs": {
+          "exact_positive_ratios": [
+            [
+              "49/4",
+              "4",
+              "403225/117649",
+              "585581544289/162590400625",
+              "91101011749225/24774122524321",
+              "1785887349149927680801/490234250925035335684"
+            ],
+            [
+              "270/49",
+              "4753/1350",
+              "131625/37636",
+              "922159018/251535375",
+              "7518721031640/2054071185419",
+              "400850360317423/110255296358844"
+            ]
+          ],
+          "no_transcendental_log_or_limit_certification": true,
+          "parities": 2
+        },
+        "same_parity_normalization": {
+          "fixtures": 8,
+          "log_branch_period_is_i_pi_squared": true,
+          "nonzero_and_regularization_required": true,
+          "quadratic_exponential_shadow": true
+        },
+        "second_difference_scope": {
+          "formal_log_growth_shadow_not_knot_counterexample": true,
+          "linear_normalization_cancels": true,
+          "n": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "o_n_squared_error_can_have_unbounded_second_difference": true,
+          "quadratic_second_difference": 8
+        },
+        "symmetric_power_formula": {
+          "entry_positions": 360,
+          "homomorphism_fixtures": 12,
+          "n": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "printed_n3_example_matches": true,
+          "rational_SL2_fixtures": 4
+        }
+      },
+      "source_programs_executed": false
+    },
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "import itertools, json, math\nRESULTS = {}\nCHECKS = 0\ndef check(condition):\n    global CHECKS\n    CHECKS += 1\n    assert condition\ndef det2(A):\n    return A[0][0]*A[1][1]-A[0][1]*A[1][0]\ndef det3(A):\n    return sum((-1)**j*A[0][j]*det2([[A[i][k] for k in range(3) if k != j] for i in (1,2)]) for j in range(3))\ndef rank(A, p):\n    B = [[x % p for x in row] for row in A]\n    r = 0\n    for c in range(len(B[0])):\n        pivot = next((i for i in range(r,len(B)) if B[i][c]), None)\n        if pivot is None:\n            continue\n        B[r], B[pivot] = B[pivot], B[r]\n        u = pow(B[r][c], -1, p)\n        B[r] = [x*u % p for x in B[r]]\n        for i in range(len(B)):\n            if i != r:\n                u = B[i][c]\n                B[i] = [(x-u*y) % p for x,y in zip(B[i],B[r])]\n        r += 1\n    return r\ndef A3(p):\n    a,b,c = p\n    return [[a*c-a-c,c],[a*b+a,b]]\ndef C4(p):\n    a,b,c,d = p\n    return [[a*(c+1),c,c],[-a,0,b],[a*(d-1)-d,d,0]]\ndef h4(p):\n    return sum(math.prod(p[j] for j in range(4) if j != i) for i in range(4))\ndef kernel2(A,n):\n    return [(x,y) for x,y in itertools.product(range(n),repeat=2) if all(sum(a*b for a,b in zip(row,(x,y))) % n == 0 for row in A)]\nfor n in range(2,7):\n    for s,t in itertools.product(range(n),repeat=2):\n        f = lambda x: (s*x+t) % n\n        check(all(f((2*y-x)%n) == (2*f(y)-f(x))%n for x,y in itertools.product(range(n),repeat=2)))\nRESULTS[\"affine_dihedral_maps\"] = {\"moduli\":[2,3,4,5,6],\"maps\":90}\nthree_cases = 0\nfor p in list(itertools.product(range(1,4),repeat=3))+[(1,1,-1),(1,2,-2),(2,3,-6),(1,2,6)]:\n    Q = math.gcd(*p)\n    P = p[0]*p[1]+p[0]*p[2]+p[1]*p[2]\n    A = A3(p)\n    check(det2(A) == -P)\n    check(math.gcd(*(v for row in A for v in row)) == Q)\n    for n in range(2,7):\n        check(n*len(kernel2(A,n)) == n*math.gcd(Q,n)*math.gcd(abs(P)//Q,n))\n        three_cases += 1\ncheck(8*len(kernel2(A3((2,4,6)),8)) == 32)\ncheck(4*len(kernel2(A3((2,4,6)),4)) == 16)\ncheck(32 != 96)\ncheck(math.gcd(1,2,6) == 1 and 1*2+1*6+2*6 == 20)\nRESULTS[\"three_box_smith_counts\"] = {\"bounded_cases\":three_cases,\"P246_n8\":32,\"P246_n4\":16,\"determinant_only_shortcut_hostile\":{\"P\":20,\"Q\":1}}\nfour_cases = 0\nfor n in (2,3,5):\n    for p in itertools.product(range(n),repeat=4):\n        C = C4(p); h = h4(p); q = p.count(0)\n        expected = n if h % n else n**(q if q >= 2 else 2)\n        check(det3(C) == -h)\n        check(n**(4-rank(C,n)) == expected)\n        four_cases += 1\nfor signs in itertools.product((-1,1),repeat=4):\n    p = tuple(s*x for s,x in zip(signs,(2,3,4,5)))\n    check(det3(C4(p)) == -h4(p))\np = (11,12,15,15)\ncheck(7**(4-rank(C4(p),7)) == 49)\nfor b,d in itertools.product(range(7),repeat=2):\n    a = c = (4*b+4*d)%7\n    x,y,z = (a-b)%7,(c-b)%7,(b-d)%7\n    check(all(sum(u*v for u,v in zip(row,(x,y,z)))%7 == 0 for row in C4(p)))\nRESULTS[\"four_box_rank_and_signed_determinants\"] = {\"prime_residue_cases\":four_cases,\"signed_fixtures\":16,\"example_count\":49}\nG = [[-1,1,0],[2,1,-1],[2,0,1]]\nC = C4((1,1,1,1))\ncheck(det3(G) == -5 and det3(C) == -4)\ncheck(5**(4-rank(G,5)) == 25 and 5**(4-rank(C,5)) == 5)\nRESULTS[\"literal_even_transform_failure\"] = {\"printed_general_count_F5\":25,\"four_box_count_F5\":5,\"last_z1_coefficients\":[2,1]}\nv,w = (0,1,2),(0,1,3)\ncheck((2*v[1]-v[0])%5 == v[2])\ncheck((2*w[1]-w[0])%5 != w[2])\ncheck(not any(tuple((s*x+t)%5 for x in v)==w for s,t in itertools.product(range(5),repeat=2)))\ncolors5 = list(itertools.product(range(5),repeat=3))\ncheck(len(colors5) == 125)\norbits5 = {frozenset(tuple((s*x+t)%5 for x in v) for s in range(1,5) for t in range(5)) for v in colors5 if len(set(v))>1}\ncheck(len(orbits5) == 6 and all(len(o)==20 for o in orbits5))\nRESULTS[\"prime_quiver_merged_block_failure\"] = {\"modulus\":5,\"colors\":125,\"nonconstant_orbits\":6,\"orbit_size\":20,\"no_edge\":[v,w],\"printed_G4_size\":60}\ncolors6 = [(b+x)%6 for b in () for x in ()]\ncolors6 = [((b+x)%6,b,(b+y)%6) for x,y in kernel2(A3((3,3,6)),6) for b in range(6)]\ncheck(len(colors6) == 54)\nconstant = {v for v in colors6 if len(set(v))==1}\norbits6 = {frozenset(tuple((s*x+t)%6 for x in v) for s in (1,5) for t in range(6)) for v in colors6 if v not in constant}\ncheck(len(constant)==6 and len(orbits6)==4 and all(len(o)==12 for o in orbits6))\norbit_of = {v:o for o in orbits6 for v in o}\nfor v in colors6:\n    weights = {}\n    for s,t in itertools.product(range(6),repeat=2):\n        w = tuple((s*x+t)%6 for x in v)\n        check(w in colors6)\n        weights[w] = weights.get(w,0)+1\n    for w in colors6:\n        expected = 6 if v in constant and w in constant else 0 if v in constant else 2 if w in constant or orbit_of.get(w)==orbit_of[v] else 0\n        check(weights.get(w,0)==expected)\nRESULTS[\"P336_R6_weighted_quiver\"] = {\"colors\":54,\"constants\":6,\"nonconstant_blocks\":4,\"block_size\":12,\"constant_weight\":6,\"other_nonzero_weight\":2}\ndef phi(n):\n    return sum(math.gcd(k,n)==1 for k in range(1,n+1))\ncounts = {}\nfor m in range(1,9):\n    words = list(itertools.product((0,1),repeat=m))\n    orbits = {frozenset(tuple((word[(j+r)%m]+flip)%2 for j in range(m)) for r in range(m) for flip in (0,1)) for word in words}\n    numerator = sum(phi(d)*2**(m//d) for d in range(1,m+1) if m%d==0)+sum(phi(d)*2**(m//d) for d in range(2,m+1,2) if m%d==0)\n    check(numerator % (2*m)==0 and len(orbits)==numerator//(2*m))\n    counts[m] = len(orbits)\nRESULTS[\"binary_sign_rotation_flip_orbits_only\"] = counts\nprint(json.dumps({\"RESULTS\":RESULTS,\"named_checks\":CHECKS},sort_keys=True))\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29127v1.py",
+      "code_sha256": "0a9739b7fe7765c684134901ee3409d3da91b05606ff68ccc5af72c3ff9fbede",
+      "paper_id": "2609.29127v1",
+      "replay_passed": true,
+      "results": {
+        "P336_R6_weighted_quiver": {
+          "block_size": 12,
+          "colors": 54,
+          "constant_weight": 6,
+          "constants": 6,
+          "nonconstant_blocks": 4,
+          "other_nonzero_weight": 2
+        },
+        "affine_dihedral_maps": {
+          "maps": 90,
+          "moduli": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "binary_sign_rotation_flip_orbits_only": {
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 4,
+          "5": 4,
+          "6": 8,
+          "7": 10,
+          "8": 20
+        },
+        "four_box_rank_and_signed_determinants": {
+          "example_count": 49,
+          "prime_residue_cases": 722,
+          "signed_fixtures": 16
+        },
+        "literal_even_transform_failure": {
+          "four_box_count_F5": 5,
+          "last_z1_coefficients": [
+            2,
+            1
+          ],
+          "printed_general_count_F5": 25
+        },
+        "prime_quiver_merged_block_failure": {
+          "colors": 125,
+          "modulus": 5,
+          "no_edge": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              3
+            ]
+          ],
+          "nonconstant_orbits": 6,
+          "orbit_size": 20,
+          "printed_G4_size": 60
+        },
+        "three_box_smith_counts": {
+          "P246_n4": 16,
+          "P246_n8": 32,
+          "bounded_cases": 155,
+          "determinant_only_shortcut_hostile": {
+            "P": 20,
+            "Q": 1
+          }
+        }
+      },
+      "source_programs_executed": false
+    },
+    {
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from itertools import product\nfrom fractions import Fraction as Q\nRESULTS={};CALLS=0\ndef check(ok):\n    global CALLS\n    CALLS+=1\n    assert ok\ndef mul(a,b,n,p):\n    out=0\n    while b:\n        if b&1:out^=a\n        b>>=1;a<<=1\n        if a>>n:a^=p\n    return out\ndef rank(cols):\n    basis={}\n    for v in cols:\n        while v:\n            top=v.bit_length()-1\n            if top in basis:v^=basis[top]\n            else:basis[top]=v;break\n    return len(basis)\npolys={1:3,2:7,3:11}\nmaps={}\nfor n,p in polys.items():\n    q=1<<n\n    check(all(mul(a,b,n,p)!=0 for a in range(1,q) for b in range(1,q)))\n    for k in range(1,n+1):\n        seen=set();tested=0\n        for coeff in product(range(q),repeat=k):\n            def f(x):\n                out=0;power=x\n                for a in coeff:\n                    out^=mul(a,power,n,p);power=mul(power,power,n,p)\n                return out\n            sig=tuple(f(x) for x in range(q));cols=[sig[1<<j] for j in range(n)]\n            check(sig not in seen);seen.add(sig)\n            for x in range(q):\n                linear=0\n                for j in range(n):\n                    if x>>j&1:linear^=cols[j]\n                check(sig[x]==linear)\n            nullity=n-rank(cols)\n            check(sig.count(0)==1<<nullity)\n            if any(coeff):\n                check(sig.count(0)<=1<<(k-1));check(rank(cols)>n-k)\n            tested+=1\n        check(len(seen)==1<<(n*k));maps[n,k]=seen\n        RESULTS['linearized_'+str(n)+'_'+str(k)]={'maps':tested,'dimension':n*k,'rank_strictly_gt':n-k,'extension_polynomial':p}\nprojections=0\nfor (n,k),seen in maps.items():\n    for m in range(k,n+1):\n        r=m-k;mask=(1<<m)-1\n        projected={tuple(y&mask for y in sig) for sig in seen}\n        check(len(projected)==len(seen))\n        for sig in projected:\n            if any(sig):\n                check(rank([sig[1<<j] for j in range(n)])>r)\n        check(n*k==n*(m-r));projections+=1\nRESULTS['rectangular_row_deletion']={'parameter_cases':projections,'n_max':3,'projection_kernel_zero':True,'rank_loss_at_most_deleted_rows':True}\nallspaces={frozenset({0})};todo=[frozenset({0})]\nfor W in todo:\n    for a in range(16):\n        if a in W:continue\n        U=frozenset(set(W)|{x^a for x in W})\n        if U not in allspaces:allspaces.add(U);todo.append(U)\ndef det2(x):return ((x&1)*((x>>3)&1)^((x>>1)&1)*((x>>2)&1))&1\nsing=[W for W in allspaces if all(det2(x)==0 for x in W)]\ntns=[W for W in allspaces if all(x==0 or det2(x)==1 for x in W)]\ncheck(len(allspaces)==67);check(max(len(W) for W in sing)==4);check(max(len(W) for W in tns)==4)\nfor S,T in product(sing,tns):\n    check(S&T=={0});check(len(S)*len(T)<=16)\nRESULTS['M2_F2_all_subspaces_duality']={'subspaces':67,'max_singular_dimension':2,'max_totally_nonsingular_dimension':2,'compatible_pairs':len(sing)*len(tns)}\nfor x,y in product(range(-2,3),repeat=2):\n    det=x*x+y*y\n    check(det>0 or x==y==0)\ncheck((1*1+1*1)%2==0)\nRESULTS['norm_field_guard']={'real_rational_integer_fixtures':25,'same_literal_matrix_is_singular_at_x_y_1_in_F2':True,'not_real_theorem_from_sampling':True}\nN=[[0,1,0],[0,0,1],[0,0,0]]\ndef mm(A,B):return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]\ncheck(mm(mm(N,N),N)==[[0]*3 for _ in range(3)])\ncheck(rank([0,1,2])==2)\ncheck(rank([0,1,2])>1)\nRESULTS['characteristic_rank_footnote_hostile']={'matrix':'3x3 nilpotent Jordan block','rank':2,'r':1,'characteristic_polynomial':'t^3 by upper-triangular determinant','two_lowest_coefficients_zero':True,'rank_at_most_r':False,'nilpotency_encoding_still_correct':True}\nroots=[x for x in range(8) if mul(x,x,3,11)^x==0]\ncheck(roots==[0,1]);check(len(roots)==2)\nRESULTS['cyclic_degree_strictness_hostile']={'F2_Galois_sigma':'x->x^2 on GF8','sigma_minus_identity_skew_degree':1,'kernel_dimension':1,'not_strictly_less_than_degree':True,'proper_bound_le_degree_or_less_than_number_of_terms':True}\ncheck(all((x*x-x)%2==0 for x in range(2)))\ncheck(mul(2,2,2,7)^2!=0)\nRESULTS['finite_scalar_extension_guard']={'x2_minus_x_vanishes_at_all_F2_points':True,'nonzero_at_generator_GF4':True,'infinite_field_guard_needed_for_polynomial_zero_test':True}\ndef nil2(a):\n    A=[[(a>>0)&1,(a>>1)&1],[(a>>2)&1,(a>>3)&1]]\n    return all(v%2==0 for row in mm(A,A) for v in row)\nnonnil=[W for W in allspaces if all(a==0 or not nil2(a) for a in W)]\ncheck(max(len(W) for W in nonnil)==8)\ncheck(nil2(15))\nRESULTS['nonnilpotent_complement_small_fixture']={'F2_n2_max_dimension':3,'symmetric_all_ones_matrix_is_nonzero_nilpotent_in_F2':True,'finite_fixture_not_general_conjecture':True}\nRESULTS['named_check_calls']=CALLS\n",
+      "code_path": "/tmp/poly-september-0267-reader/control29177v1.py",
+      "code_sha256": "44c4b85c48399b1147eecdff697101452c8a11408636f14d7364da937294a7b1",
+      "paper_id": "2609.29177v1",
+      "replay_passed": true,
+      "results": {
+        "M2_F2_all_subspaces_duality": {
+          "compatible_pairs": 144,
+          "max_singular_dimension": 2,
+          "max_totally_nonsingular_dimension": 2,
+          "subspaces": 67
+        },
+        "characteristic_rank_footnote_hostile": {
+          "characteristic_polynomial": "t^3 by upper-triangular determinant",
+          "matrix": "3x3 nilpotent Jordan block",
+          "nilpotency_encoding_still_correct": true,
+          "r": 1,
+          "rank": 2,
+          "rank_at_most_r": false,
+          "two_lowest_coefficients_zero": true
+        },
+        "cyclic_degree_strictness_hostile": {
+          "F2_Galois_sigma": "x->x^2 on GF8",
+          "kernel_dimension": 1,
+          "not_strictly_less_than_degree": true,
+          "proper_bound_le_degree_or_less_than_number_of_terms": true,
+          "sigma_minus_identity_skew_degree": 1
+        },
+        "finite_scalar_extension_guard": {
+          "infinite_field_guard_needed_for_polynomial_zero_test": true,
+          "nonzero_at_generator_GF4": true,
+          "x2_minus_x_vanishes_at_all_F2_points": true
+        },
+        "linearized_1_1": {
+          "dimension": 1,
+          "extension_polynomial": 3,
+          "maps": 2,
+          "rank_strictly_gt": 0
+        },
+        "linearized_2_1": {
+          "dimension": 2,
+          "extension_polynomial": 7,
+          "maps": 4,
+          "rank_strictly_gt": 1
+        },
+        "linearized_2_2": {
+          "dimension": 4,
+          "extension_polynomial": 7,
+          "maps": 16,
+          "rank_strictly_gt": 0
+        },
+        "linearized_3_1": {
+          "dimension": 3,
+          "extension_polynomial": 11,
+          "maps": 8,
+          "rank_strictly_gt": 2
+        },
+        "linearized_3_2": {
+          "dimension": 6,
+          "extension_polynomial": 11,
+          "maps": 64,
+          "rank_strictly_gt": 1
+        },
+        "linearized_3_3": {
+          "dimension": 9,
+          "extension_polynomial": 11,
+          "maps": 512,
+          "rank_strictly_gt": 0
+        },
+        "named_check_calls": 8203,
+        "nonnilpotent_complement_small_fixture": {
+          "F2_n2_max_dimension": 3,
+          "finite_fixture_not_general_conjecture": true,
+          "symmetric_all_ones_matrix_is_nonzero_nilpotent_in_F2": true
+        },
+        "norm_field_guard": {
+          "not_real_theorem_from_sampling": true,
+          "real_rational_integer_fixtures": 25,
+          "same_literal_matrix_is_singular_at_x_y_1_in_F2": true
+        },
+        "rectangular_row_deletion": {
+          "n_max": 3,
+          "parameter_cases": 10,
+          "projection_kernel_zero": true,
+          "rank_loss_at_most_deleted_rows": true
+        }
+      },
+      "source_programs_executed": false
+    }
+  ],
+  "phase": "lu",
+  "producer_precondition_calls": 0,
+  "schema": "SeptemberRootNativeControlReview-v1",
+  "scope": "Ten full independently written native programs and all saved bounded results reviewed, without root reexecution.33763 dynamic named/assert calls are correlated finite fixtures, not33763independent proofs/training examples. replay_passed is the native label for saved execution, not a root replay. Two neverexecuted versions are fully read and retained.",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false,
+  "unexecuted_draft_code_lines": 211,
+  "unexecuted_draft_code_versions": 2,
+  "unexecuted_prose_proposals": 0
+}

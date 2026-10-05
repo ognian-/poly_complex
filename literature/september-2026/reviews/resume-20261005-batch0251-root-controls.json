@@ -1,0 +1,71 @@
+{
+  "automatic_promotions": 0,
+  "code_lines": 35,
+  "code_sha256": "1d67c0ea09f142c959bdabfc7aa1582254f05ce769bbe49f3b6ef9172dac5b43",
+  "composable": false,
+  "full_code": "from fractions import Fraction as F\nfrom itertools import product\nOUTPUT={};counts={}\ndef check(key,condition):\n assert condition\n counts[key]=counts.get(key,0)+1\n# Four simple roots of (x^2-1,y^2-1) have signed inverse-Jacobian weights.\nroots=list(product([F(-1),F(1)],repeat=2));moments=[]\nfor power in range(7):\n moment=sum(y**power/(4*x*y) for x,y in roots)\n check('signed_moment_rank_hostile',moment==0);moments.append(moment)\nfor i,j in product(range(4),repeat=2):check('signed_moment_rank_hostile',moments[i+j]==0)\nfor x,y in roots:check('signed_moment_rank_hostile',4*x*y!=0)\ncheck('signed_moment_rank_hostile',len(roots)==4 and len({y for x,y in roots})==2)\nOUTPUT['signed_moment_rank_hostile']={'roots':4,'simple':True,'moment_powers':'0..6','Hankel_4_by_4':'zero','scope':'Exact hostile for rank from dimension alone; repeated projected coordinate also visible. Not contour/sheaf theorem certification.'}\n# Bounded initial unit fields need not converge strongly: exact finite orthogonal prefix.\nvectors=[tuple(F(i==j) for j in range(8)) for i in range(8)]\nfor a in vectors:check('strong_initial_state_guard',sum(x*x for x in a)==1)\nfor i,j in product(range(8),repeat=2):\n if i<j:check('strong_initial_state_guard',sum((x-y)**2 for x,y in zip(vectors[i],vectors[j]))==2)\nOUTPUT['strong_initial_state_guard']={'unit_states':8,'pairwise_distance_squared':2,'scope':'Finite prefix of the orthogonal sequence; t=0 blocks a bounded-data strengthening of C_t strong convergence. No PDE evolution.'}\n# A continuous measure model spike retains endpoint mass while lower norm tends to zero.\nfor m in [2,4,8,16]:\n measure=F(1,m**3);check('endpoint_density_gain_guard',m**3*measure==1);check('endpoint_density_gain_guard',m**2*measure==F(1,m))\nOUTPUT['endpoint_density_gain_guard']={'m':[2,4,8,16],'L3_cubed':1,'L2_squared':'1/m','scope':'Exact finite spike norms on a nonatomic unit measure space; bounded gain alone does not give endpoint norm convergence. No defect inequality proof.'}\n# Scalar rescaling of the same sketch changes singular values, never its subspace angle.\nfor scale in [F(1),F(1,2),F(1,10),F(2)]:\n sigma=scale*scale;check('sketch_scale_guard',1/sigma==1/(scale*scale));check('sketch_scale_guard',scale>0)\ncheck('sketch_scale_guard',1/F(1,10)**2==100)\nOUTPUT['sketch_scale_guard']={'positive_scales':['1','1/2','1/10','2'],'unchanged_scalar_subspace':True,'one_tenth_scale_condition_factor':100,'scope':'One-dimensional exact scaling shadow; singular-value condition numbers depend on sketch normalization. No matrix eigenvalue error certificate.'}\n# Source scalar normalization on C^2 identity system: normalized boundary integral1, extra2! doubles it.\ncheck('scalar_residue_factor_guard',F(-1)/F(-1)==1)\ncheck('scalar_residue_factor_guard',2*F(-1)/F(-1)==2)\nOUTPUT['scalar_residue_factor_guard']={'normalized_integral':1,'with_extra_2_factor':2,'scope':'Arithmetic endpoint of root analytical S3 parametrization derivation recorded separately; does not independently prove global residue/matrix construction.'}\nRESULT={'families':OUTPUT,'dynamic_check_calls':sum(counts.values()),'counts':counts,'scope':'Five finite root guard controls; source imports and theorem authority unchanged.'}\n",
+  "manual_review_before_execution": "aae074",
+  "paper_ids": [
+    "2609.24943v1",
+    "2609.24960v1",
+    "2609.24962v1"
+  ],
+  "phase": "lb",
+  "replays_not_independent_evidence": true,
+  "result": {
+    "counts": {
+      "endpoint_density_gain_guard": 8,
+      "scalar_residue_factor_guard": 2,
+      "signed_moment_rank_hostile": 28,
+      "sketch_scale_guard": 9,
+      "strong_initial_state_guard": 36
+    },
+    "dynamic_check_calls": 83,
+    "families": {
+      "endpoint_density_gain_guard": {
+        "L2_squared": "1/m",
+        "L3_cubed": 1,
+        "m": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "scope": "Exact finite spike norms on a nonatomic unit measure space; bounded gain alone does not give endpoint norm convergence. No defect inequality proof."
+      },
+      "scalar_residue_factor_guard": {
+        "normalized_integral": 1,
+        "scope": "Arithmetic endpoint of root analytical S3 parametrization derivation recorded separately; does not independently prove global residue/matrix construction.",
+        "with_extra_2_factor": 2
+      },
+      "signed_moment_rank_hostile": {
+        "Hankel_4_by_4": "zero",
+        "moment_powers": "0..6",
+        "roots": 4,
+        "scope": "Exact hostile for rank from dimension alone; repeated projected coordinate also visible. Not contour/sheaf theorem certification.",
+        "simple": true
+      },
+      "sketch_scale_guard": {
+        "one_tenth_scale_condition_factor": 100,
+        "positive_scales": [
+          "1",
+          "1/2",
+          "1/10",
+          "2"
+        ],
+        "scope": "One-dimensional exact scaling shadow; singular-value condition numbers depend on sketch normalization. No matrix eigenvalue error certificate.",
+        "unchanged_scalar_subspace": true
+      },
+      "strong_initial_state_guard": {
+        "pairwise_distance_squared": 2,
+        "scope": "Finite prefix of the orthogonal sequence; t=0 blocks a bounded-data strengthening of C_t strong convergence. No PDE evolution.",
+        "unit_states": 8
+      }
+    },
+    "scope": "Five finite root guard controls; source imports and theorem authority unchanged."
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false,
+  "two_sequential_result_equal": true
+}

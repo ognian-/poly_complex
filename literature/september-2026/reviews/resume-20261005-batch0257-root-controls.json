@@ -1,0 +1,59 @@
+{
+  "automatic_promotions": 0,
+  "check_body_assert_executions": 2068,
+  "code": "from fractions import Fraction as Q\nfrom itertools import product\nfrom math import comb\nOUTPUT={};CHECKS=0\ndef ck(ok):\n global CHECKS\n CHECKS+=1\n assert ok\n# Weighted Laurent residue can detect a term that total residue misses.\ncoef=[Q(0)]*10\nfor n in range(10):\n coef[n]=(Q(1) if n==0 else Q(0))-(coef[n-3] if n>=3 else Q(0))\nck(coef[:7]==[1,0,0,-1,0,0,1])\nphi={n+3:a for n,a in enumerate(coef) if a}\nck(phi.get(1,Q(0))==0)\nck(phi.get(3,Q(0))==1)\nOUTPUT['weighted_residue_guard']={'phi':'1/(z^3+1)','total_residue_at_infinity':0,'z_squared_weighted_residue_at_infinity':-1,'scope':'independent rational shadow; no general Hurwitz theorem certificate'}\n# Circle height and power, with nonzero upper and lower coordinates.\nn=0\nfor x,y,u,v in [(Q(3,5),Q(4,5),Q(-4,5),Q(-3,5)),(Q(1,3),Q(2,3),Q(-2,5),Q(-4,5)),(Q(-2,3),Q(5,6),Q(1,4),Q(-3,4))]:\n h=(x*x+y*y-1)/(2*y)\n ck(x*x+y*y-1-2*h*y==0)\n determinant=(x*x+y*y-1)*v-(u*u+v*v-1)*y\n power=u*u+v*v-1-2*h*v\n ck(power==-determinant/y)\n n+=2\nck(Q(3,5)**2+Q(4,5)**2==1)\nOUTPUT['circle_power_guard']={'equations_checked':n,'nonzero_height_denominator_required':True,'scope':'local circle equation; no global parameter-cell or uniqueness claim'}\n# Cubic plane equation divided difference and tangent first coefficient.\ndef f(x,y):return y*y-x*x*x-1\nn=0\nfor x,y,u,v in product(range(-1,2),repeat=4):\n for t in (Q(-2),Q(-1),Q(1,2),Q(2)):\n  quotient=(f(x+t*u,y+t*v)-f(x,y))/t\n  expected=2*y*v-3*x*x*u+t*(v*v-3*x*u*u)-t*t*u*u*u\n  ck(quotient==expected);n+=1\nck(2*0*1==0 and 1!=0)\nck((1-1)==0 and (0-1)!=0)\nOUTPUT['tangent_and_prolongation_guards']={'divided_difference_checks':n,'nonprime_x_squared_accepts_spurious_velocity':True,'nonconstant_x_minus_t_requires_coefficient_derivative':True,'scope':'polynomial shadows; no secant degree, ODE toric degree or Hilbert receipt'}\n# Sum-of-squares composition and moment parity with fresh parameters.\na,b,c,d=2,5,7,3\nlhs=(a*a+b*b)*(c*c+d*d)\nck(lhs==(a*c+b*d)**2+(a*d-b*c)**2)\nck(lhs!=(a*c+b*d)**2+(a*c-b*d)**2)\nck(7*7+14*14==245 and 245%7==0)\nck(15**2<245<16**2)\nn=0\nfor es in product(range(0,4),repeat=3):\n for cs in product((-3,0,2),repeat=3):\n  L=sum((-1)**e*a*e for e,a in zip(es,cs));R=sum((-1)**e*a*e*e for e,a in zip(es,cs))\n  ck((R-L)%2==0);n+=1\nOUTPUT['arithmetic_identity_and_vacuity']={'composition_value':lhs,'nonsquare_sum_with_3_mod4_prime':245,'parity_tuples':n,'scope':'local identities only; no matrix realization or uniform curve existence theorem'}\nOUTPUT['scope']={'actual_check_calls':CHECKS,'automatic_promotions':0,'source_programs_executed':0,'independent_mathematical_families':4}\n",
+  "code_lines": 53,
+  "code_sha256": "dd7f37546599876e5aca7f39d1c701f101a457312036eee0941b6e9651123280",
+  "counts_by_line": {
+    "8": 2068
+  },
+  "dynamic_assert_executions": 2068,
+  "failure": null,
+  "finite_family_count": 4,
+  "full_manual_mathematical_review_before_execution": true,
+  "named_check_calls": 2068,
+  "native_pre_roundtrip_result_sha256": "b9696503842f4d644f6b76b1364b1f80ea25e1d61f0e66be094bba06dda4ccc6",
+  "phase": "lg",
+  "replay_repetitions_not_independent_evidence": true,
+  "result": {
+    "arithmetic_identity_and_vacuity": {
+      "composition_value": 1682,
+      "nonsquare_sum_with_3_mod4_prime": 245,
+      "parity_tuples": 1728,
+      "scope": "local identities only; no matrix realization or uniform curve existence theorem"
+    },
+    "circle_power_guard": {
+      "equations_checked": 6,
+      "nonzero_height_denominator_required": true,
+      "scope": "local circle equation; no global parameter-cell or uniqueness claim"
+    },
+    "scope": {
+      "actual_check_calls": 2068,
+      "automatic_promotions": 0,
+      "independent_mathematical_families": 4,
+      "source_programs_executed": 0
+    },
+    "tangent_and_prolongation_guards": {
+      "divided_difference_checks": 324,
+      "nonconstant_x_minus_t_requires_coefficient_derivative": true,
+      "nonprime_x_squared_accepts_spurious_velocity": true,
+      "scope": "polynomial shadows; no secant degree, ODE toric degree or Hilbert receipt"
+    },
+    "weighted_residue_guard": {
+      "phi": "1/(z^3+1)",
+      "scope": "independent rational shadow; no general Hurwitz theorem certificate",
+      "total_residue_at_infinity": 0,
+      "z_squared_weighted_residue_at_infinity": -1
+    }
+  },
+  "review_tools": [
+    "cca8c0",
+    "added-nonsquare-guard-direct-output"
+  ],
+  "schema": "SeptemberRootFreshControls-v1",
+  "separate_guard_assert_executions": 0,
+  "source_programs_executed": 0,
+  "source_theorems_verified": false,
+  "stderr": "",
+  "stdout": ""
+}

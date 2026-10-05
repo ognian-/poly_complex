@@ -1,0 +1,24 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as F\nfrom itertools import combinations,product\nimport json\ncounts={}\ndef check(family,value):\n counts[family]=counts.get(family,0)+1\n assert value,family\n# Exact planar membership shadow with selected internal order changing.\nz=((F(0),F(0)),(F(1),F(0)),(F(0),F(21,20)),(F(4),F(0)))\nw=(z[0],(F(11,10),F(0)),(F(0),F(19,20)),z[3])\ndef dist2(a,b):return sum((x-y)**2 for x,y in zip(a,b))\ndef selected(q):return sorted(range(1,4),key=lambda j:(dist2(q[0],q[j]),j))[:2]\ncheck('selected_membership_not_order',selected(z)==[1,2] and selected(w)==[2,1])\ncheck('selected_membership_not_order',set(selected(z))==set(selected(w)))\n# Integer degree coefficients can vanish repeatedly after reduction modulo3.\nzeros=[n for n in range(1,14)if (n-1)%3==0]\ncheck('characteristic_zero_resonance_guard',zeros==[1,4,7,10,13])\ncheck('characteristic_zero_resonance_guard',all(F(n-1)!=0 for n in zeros[1:]))\n# Independently derive the weighted degree-two frame identity over Q.\ndirections=[(F(1),F(0),F(0)),(F(0),F(1),F(0)),(F(0),F(0),F(1)),(F(3,5),F(4,5),F(0))]\ndef dot(a,b):return sum(x*y for x,y in zip(a,b))\nfor ds in combinations(directions,2):\n for weights in product(range(1,4),repeat=2):\n  M=[[sum(c*n[i]*n[j]for c,n in zip(weights,ds))for j in range(3)]for i in range(3)]\n  s=sum(weights)\n  norm2=sum((M[i][j]-(F(s,3)if i==j else 0))**2 for i,j in product(range(3),repeat=2))\n  orbit=sum(c*d*(3*dot(n,m)**2-1)/2 for c,n in zip(weights,ds)for d,m in zip(weights,ds))\n  check('weighted_frame_degree_two_identity',F(5,64)*orbit==F(15,128)*norm2)\n# Each strict Sigma chamber contains a nonempty open spherical neighborhood.\nfor a,b,c in [(7,6,5),(9,8,7),(11,10,9)]:\n check('missing_Sigma_chamber_guard',a>b>c>0 and a<b+c)\nprint(json.dumps({'families':counts,'named_check_calls':sum(counts.values()),'scope':'Four selected finite root guard kernels only; no metric-application, infinite Euler, co-area or analytic/formal theorem certification.'},sort_keys=True))\n",
+  "code_lines": 32,
+  "code_sha256": "6528cf15c313f04a714896427507a544441bfc3e277d623069094e3bb03b44f4",
+  "composable": false,
+  "full_manual_preexecution_delivery": "87753e",
+  "phase": "le",
+  "result": {
+    "families": {
+      "characteristic_zero_resonance_guard": 2,
+      "missing_Sigma_chamber_guard": 3,
+      "selected_membership_not_order": 2,
+      "weighted_frame_degree_two_identity": 54
+    },
+    "named_check_calls": 61,
+    "scope": "Four selected finite root guard kernels only; no metric-application, infinite Euler, co-area or analytic/formal theorem certification."
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": false,
+  "source_theorems_verified": false,
+  "stderr": "",
+  "stdout": "{\"families\": {\"characteristic_zero_resonance_guard\": 2, \"missing_Sigma_chamber_guard\": 3, \"selected_membership_not_order\": 2, \"weighted_frame_degree_two_identity\": 54}, \"named_check_calls\": 61, \"scope\": \"Four selected finite root guard kernels only; no metric-application, infinite Euler, co-area or analytic/formal theorem certification.\"}\n"
+}

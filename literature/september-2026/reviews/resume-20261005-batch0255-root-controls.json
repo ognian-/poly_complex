@@ -1,0 +1,23 @@
+{
+  "automatic_promotions": 0,
+  "code_lines": 33,
+  "code_sha256": "6942bfb32d7465fcb92f3223ae5a284a8076cc5aef76c3af6338be86d83f6328",
+  "full_code": "import json\nfrom fractions import Fraction as Q\nfrom itertools import product\ncounts = {}\ndef check(family, condition):\n    counts[family] = counts.get(family, 0) + 1\n    assert condition, family\n# Source x_i.x_j=-delta_ij; each coefficient is kept in the stated basis.\ndef pairing(a, b): return a[0]*b[1]+a[1]*b[0]-sum(x*y for x,y in zip(a[2:],b[2:]))\nweights = [1,1,2,1,1,2]\nC = [2,3]+[-x for x in weights]\nfor sign in (-1,1):\n    L = [2,2]+[sign]*6\n    check('oriented_intersection', pairing(L,C) == 10+8*sign)\ncheck('oriented_intersection', pairing([2,2]+[1]*6,C) != 10-8)\nfor k in range(9):\n    inverse = [Q(1,2),Q(1-k,2),Q(1,2)]\n    forward = lambda t: [t[0],k*t[0]+t[1],t[2]]\n    check('basis_and_extension', forward(inverse) == [Q(1,2)]*3)\n    printed = [Q(1+k,2)%1,Q(1,2),Q(1,2)]\n    check('basis_and_extension', (forward(printed)[0]%1 == Q(1,2)) == (k%2==0))\n# Linear coactions represented by F2 coefficients, including cancellation.\ndelta = {0:{(0,0):1},1:{(0,1):1,(1,0):1}}\nfor m in (0,1):\n    left = {(a,b,m):c for (a,b),c in delta[0].items()}\n    right = {(a,0,b):c for (a,b),c in delta[m].items()}\n    check('tensor_unit_compatibility', (left==right) == (m==0))\nfor size in (3,7,17):\n    for removed in range(size):\n        actions = [[int(i==j and j>=removed) for j in range(size)] for i in range(size)]\n        check('nonuniform_tail', sum(any(row) for row in actions) == size-removed)\n        check('nonuniform_tail', all(sum(row)<=1 for row in actions))\nprint(json.dumps(dict(families=len(counts),named_checks=sum(counts.values()),family_counts=counts,scope='Selected exact orientation, basis, coaction and finite-tail controls. Infinite obstruction is a separate argument; copies and native replays remain one family. No global theorem certification.',source_programs_executed=0,automatic_promotions=0),sort_keys=True))\n",
+  "manual_preexecution_review": "3b47ae",
+  "phase": "lf",
+  "result": {
+    "automatic_promotions": 0,
+    "families": 4,
+    "family_counts": {
+      "basis_and_extension": 18,
+      "nonuniform_tail": 54,
+      "oriented_intersection": 3,
+      "tensor_unit_compatibility": 2
+    },
+    "named_checks": 77,
+    "scope": "Selected exact orientation, basis, coaction and finite-tail controls. Infinite obstruction is a separate argument; copies and native replays remain one family. No global theorem certification.",
+    "source_programs_executed": 0
+  },
+  "schema": "SeptemberRootFreshSelectedControls-v1",
+  "source_programs_executed": 0
+}

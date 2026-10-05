@@ -1,0 +1,26 @@
+{
+  "automatic_promotions": 0,
+  "code_lines": 31,
+  "code_sha256": "73e898e9166bbbb7cee50cc8fe6a7bdec54c65e6e021bb08790aef8d948d570f",
+  "first_execution": "97033f",
+  "full_code": "from fractions import Fraction as F\nfrom itertools import product\nimport json\ncounts={}\ndef check(family,condition):\n counts[family]=counts.get(family,0)+1\n assert condition,family\n# A=diag(1,q), D=diag(1,d) commute, so phi=id intertwines.\n# det(I-A^t D^k)=0 for all integer t. Individual exterior traces need not be constant.\n# p(x)=(x-q)/(1-q) is common across exterior degrees0,1,2, with p(1)=1.\nfor q,d,k in product([F(-2),F(-1,2),F(1,2),F(2),F(3),F(5)],[F(-3),F(-1),F(2),F(4)],range(1,7)):\n coeff0=-q/(1-q);coeff1=1/(1-q)\n check('common_degree_projector',coeff0+coeff1==1)\n # Exterior degree0:1; degree1:eigenvalues1,q; degree2:q.\n projectors=[[coeff0+coeff1],[coeff0+coeff1,coeff0+coeff1*q],[coeff0+coeff1*q]]\n check('common_degree_projector',projectors==[[1],[1,0],[0]])\n for t in range(-3,4):\n  traces=[F(1),1+q**t*d**k,q**t*d**k]\n  check('whole_sum_coset_constancy',traces[0]-traces[1]+traces[2]==0)\n  inserted=coeff0*(1-(1+q**t*d**k)+q**t*d**k)+coeff1*(1-(1+q**(t+1)*d**k)+q**(t+1)*d**k)\n  quotient_trace=1-1+0\n  check('whole_sum_coset_constancy',inserted==quotient_trace==0)\n check('individual_degree_hostile',(1+d**k)!=(1+q*d**k) and d**k!=q*d**k)\n# Spectrum alone is insufficient without simultaneous diagonalizability.\n# J has only eigenvalue1; the prescribed polynomial after removing x-1 is p=1.\n# W=im(I-J)=span(e1), while p(J)=I does not kill W.\nJ=[[F(1),F(1)],[F(0),F(1)]]\ne1=[F(1),F(0)]\nimage=[-J[0][1],1-J[1][1]]\ncheck('semisimple_projector_hostile',image==[-1,0] and e1!=[0,0])\nprint(json.dumps({'families':counts,'dynamic_check_calls':sum(counts.values()),'scope':'Exact rational diagonal exterior-trace/common-polynomial illustration and a nonsemisimple Jordan obstruction. Rational q examples do not assert integral group representation or general determinant-average theorem; zero determinant is deliberately the degenerate coset-constant branch.','source_programs_executed':0,'source_theorems_verified':False,'automatic_promotions':0},sort_keys=True))\n",
+  "full_manual_preexecution_review": true,
+  "manual_delivery": "a152ce",
+  "phase": "la",
+  "result": {
+    "automatic_promotions": 0,
+    "dynamic_check_calls": 2449,
+    "families": {
+      "common_degree_projector": 288,
+      "individual_degree_hostile": 144,
+      "semisimple_projector_hostile": 1,
+      "whole_sum_coset_constancy": 2016
+    },
+    "scope": "Exact rational diagonal exterior-trace/common-polynomial illustration and a nonsemisimple Jordan obstruction. Rational q examples do not assert integral group representation or general determinant-average theorem; zero determinant is deliberately the degenerate coset-constant branch.",
+    "source_programs_executed": 0,
+    "source_theorems_verified": false
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "sequential_replay_equal": true,
+  "source_programs_executed": 0
+}

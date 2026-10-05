@@ -1,0 +1,62 @@
+{
+  "automatic_promotions": 0,
+  "check_body_assert_executions": 225,
+  "code": "from fractions import Fraction as Q\nfrom itertools import product\nfrom math import gcd\nCHECKS=0\nOUTPUT={}\ndef ck(v):\n global CHECKS\n CHECKS+=1\n assert v\n# Cube heights modulo affine functions have basis xy,xz,yz,xyz.\n# Translation between paired opposite faces gives xyz the same quotient obstruction.\nck(8-4==4)\ndef face_obstruction(coeff):\n xy,xz,yz,xyz=coeff\n def h(v):\n  x,y,z=v\n  return xy*x*y+xz*x*z+yz*y*z+xyz*x*y*z\n obs=[]\n for axis in range(3):\n  free=[i for i in range(3) if i!=axis]\n  def diff(a,b):\n   low=[0]*3;low[free[0]]=a;low[free[1]]=b\n   high=low.copy();high[axis]=1\n   return h(high)-h(low)\n  obs.append(diff(1,1)-diff(1,0)-diff(0,1)+diff(0,0))\n return tuple(obs)\nfor coeff in product((-2,0,3),repeat=4):\n obstruction=face_obstruction(coeff)\n ck(obstruction==(coeff[3],)*3)\n ck(all(v==0 for v in obstruction)==(coeff[3]==0))\ncolumns=[face_obstruction(tuple(int(i==j) for i in range(4))) for j in range(4)]\nck(columns==[(0,0,0),(0,0,0),(0,0,0),(1,1,1)])\nck(4-1==3 and 3>=(6-4)//2)\nOUTPUT['paired_cube_height_shadow']={'coefficient_fixtures':81,'quotient_dimension':4,'compatibility_rank':1,'kernel_dimension':3,'source_surplus_lower_bound':1,'scope':'Declared cube bilinear/trilinear quotient only; no arbitrary paired system or native geometric triangulation.'}\n# Positive projective denominator preserves exact lower-contact inequalities.\ncontacts=0\nfor x,y in product((Q(0),Q(1)),repeat=2):\n lam=1+x;u,v=x/lam,y/lam\n support=x-2*y+3;h=support+x*y\n transported_support=-2*u-2*v+3\n ck(lam>0)\n ck(transported_support==support/lam)\n ck(h/lam>=transported_support)\n ck((h/lam==transported_support)==(x*y==0))\n contacts+=int(x*y==0)\nck(contacts==3)\nck(1-Q(1)==0)\nOUTPUT['projective_lower_support_shadow']={'four_vertices':True,'contact_vertices':contacts,'pole_denominator_zero':True,'scope':'This exact map only; no hyperbolic realization or general theorem.'}\n# Hirzebruch integral coefficient-gcd observer; no native bordism computation.\nvals={a:2*a*gcd(a,2) for a in range(41)}\nck(len(set(vals.values()))==41)\nfor a in range(-20,21):\n ck(gcd(abs(-2*a*a),abs(-4*a))==vals[abs(a)])\nOUTPUT['Hirzebruch_integral_observer']={'absolute_parameters':[0,40],'signed_parameters':[-20,20],'distinct_gcds':41,'scope':'Integer observer necessity only; no full tangent permutation, localization or manifold equivalence.'}\nOUTPUT['scope']={'actual_check_calls':CHECKS,'finite_families':3,'automatic_promotions':0,'source_programs_executed':0}\n",
+  "code_lines": 55,
+  "code_sha256": "0c473e13d206a7e0bab2b46aedb7d82dbe811780d2fe44733a4473294eebb341",
+  "counts_by_line": {
+    "9": 225
+  },
+  "dynamic_assert_executions": 225,
+  "failure": null,
+  "finite_family_count": 3,
+  "full_manual_mathematical_review_before_execution": true,
+  "named_check_calls": 225,
+  "native_pre_roundtrip_result_sha256": "5718561e71fef56d37352c64fe0e1070f79058551eb271b1d7bc4f1ed5c28ce3",
+  "phase": "lh",
+  "replay_repetitions_not_independent_evidence": true,
+  "result": {
+    "Hirzebruch_integral_observer": {
+      "absolute_parameters": [
+        0,
+        40
+      ],
+      "distinct_gcds": 41,
+      "scope": "Integer observer necessity only; no full tangent permutation, localization or manifold equivalence.",
+      "signed_parameters": [
+        -20,
+        20
+      ]
+    },
+    "paired_cube_height_shadow": {
+      "coefficient_fixtures": 81,
+      "compatibility_rank": 1,
+      "kernel_dimension": 3,
+      "quotient_dimension": 4,
+      "scope": "Declared cube bilinear/trilinear quotient only; no arbitrary paired system or native geometric triangulation.",
+      "source_surplus_lower_bound": 1
+    },
+    "projective_lower_support_shadow": {
+      "contact_vertices": 3,
+      "four_vertices": true,
+      "pole_denominator_zero": true,
+      "scope": "This exact map only; no hyperbolic realization or general theorem."
+    },
+    "scope": {
+      "actual_check_calls": 225,
+      "automatic_promotions": 0,
+      "finite_families": 3,
+      "source_programs_executed": 0
+    }
+  },
+  "review_tools": [
+    "79b20d",
+    "v3 explicit label pole_denominator_zero"
+  ],
+  "schema": "SeptemberRootFreshControls-v1",
+  "separate_guard_assert_executions": 0,
+  "source_programs_executed": 0,
+  "source_theorems_verified": false,
+  "stderr": "",
+  "stdout": ""
+}

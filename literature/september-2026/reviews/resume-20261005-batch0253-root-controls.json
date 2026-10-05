@@ -1,0 +1,22 @@
+{
+  "automatic_promotions": 0,
+  "code": "from fractions import Fraction as F\nfrom itertools import product\nimport json\ncounts={}\ndef check(family,value):\n counts[family]=counts.get(family,0)+1\n assert value,family\n# Derive the actual sixth-power factor directly from R/B=m^-6, theta=1/6.\nfor B,C,m in product(range(1,4),range(4),range(1,9)):\n radius_ratio=F(1,m**6)\n literal=F(1,B**12)/(1+C*radius_ratio**6)\n surrogate=F(1,B**12)/(1+F(C,m))\n uniform=F(1,B**12*(1+C))\n check('literal_annulus_vs_surrogate',literal>=surrogate>=uniform>0)\n check('literal_annulus_vs_surrogate',literal==F(1,B**12*(1+F(C,m**36))))\n# Independently count natural transformations from each F2 2x2 arrow to I1=(k id k).\n# Any beta on target determines alpha=beta f, so there are exactly four maps.\nfor bits in product(range(2),repeat=4):\n f=[bits[:2],bits[2:]]\n hom=[]\n for alpha,beta in product(list(product(range(2),repeat=2)),repeat=2):\n  if all(alpha[j]==sum(beta[i]*f[i][j]for i in range(2))%2 for j in range(2)):\n   hom.append((alpha,beta))\n check('arrow_injective_Hom_kernel',len(hom)==4)\n if bits==(1,0,0,1):\n  kernel=[v for v in product(range(2),repeat=2)if all(sum(f[i][j]*v[j]for j in range(2))%2==0 for i in range(2))]\n  check('arrow_join_not_radical_sum',kernel==[(0,0)])\n  check('arrow_join_not_radical_sum',len(kernel)*4==4 and 4*4==16)\n# One-constant-vector relation is rank1, whereas two coordinate relations are independent.\nr0=(2,0,-2,0);r1=(0,2,0,-2)\nfor a,b in product(range(-3,4),repeat=2):\n combination=tuple(a*x+b*y for x,y in zip(r0,r1))\n check('coordinatewise_relation_rank',all(x==0 for x in combination)==(a==b==0))\nprint(json.dumps({'named_check_calls':sum(counts.values()),'families':counts,'scope':'Four selected finite root kernels. No infinite category, annulus existence, quotient topology or theorem certification.'},sort_keys=True))\n",
+  "code_lines": 34,
+  "code_sha256": "e1c107c6176917011b7d27f7ba1d1cbe27044e2939d77fae8babd8862971097d",
+  "composable": false,
+  "full_manual_preexecution_delivery": "591830",
+  "phase": "lc",
+  "result": {
+    "families": {
+      "arrow_injective_Hom_kernel": 16,
+      "arrow_join_not_radical_sum": 2,
+      "coordinatewise_relation_rank": 49,
+      "literal_annulus_vs_surrogate": 192
+    },
+    "named_check_calls": 259,
+    "scope": "Four selected finite root kernels. No infinite category, annulus existence, quotient topology or theorem certification."
+  },
+  "schema": "SeptemberRootBoundedControls-v1",
+  "source_programs_executed": false,
+  "source_theorems_verified": false
+}

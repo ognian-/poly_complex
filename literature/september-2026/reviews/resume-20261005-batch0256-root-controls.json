@@ -1,0 +1,32 @@
+{
+  "automatic_promotions": 0,
+  "code_lines": 35,
+  "code_sha256": "03ffb66755f00f827dc6b128149b07f4173f402a93b4a6c0ebb8cc70468dd7bc",
+  "full_code": "import json\nfrom fractions import Fraction as Q\nfrom math import factorial\ncounts = {}\ndef check(family, condition):\n    counts[family] = counts.get(family, 0) + 1\n    assert condition, family\npairings = {}\nfor n in range(2,9):\n    m = n+1\n    gram = [[Q(int(i==j))-Q(1,m) for j in range(m)] for i in range(m)]\n    cubic = sum(x**3 for row in gram for x in row)\n    check('exterior_normalization', cubic == Q(n*(n-1),m))\n    combinatorial = (factorial(n-1)*factorial(n-2)+2*factorial(n-2)**2)*cubic\n    top = (-1)**n*m*m*combinatorial\n    check('exterior_normalization', top == (-1)**n*m*m*factorial(n)*factorial(n-2))\n    pairings[str(n)] = int(top)\ncheck('exterior_normalization', pairings['3'] == -96 and pairings['3'] != -128)\n# Compute H1 of each Hom(O(e_j),O(e_i)) instead of using a printed cost sum.\ne = [-2,-2,-1,0,1]\nh1 = lambda degree: max(0,-degree-1)\ncost = sum(h1(e[i]-e[j]) for i in range(len(e)) for j in range(len(e)))\nraw = sum(e[j]-e[i]-1 for i in range(len(e)) for j in range(i+1,len(e)))\ncheck('splitting_positive_part', cost == 7 and raw == 6)\ncheck('splitting_positive_part', 8-cost == 1 and 8-raw == 2)\nalpha,beta = Q(1),Q(2)\ncheck('coordinate_guard', alpha/Q(2) != 2 and alpha*2-beta == 0)\ncheck('coordinate_guard', beta/alpha == 2)\ng,d,k,r,s,ell = 19,18,7,3,1,1\nrho = g-(r+1)*(g-d+r)\nleft = g-(r+1)-(r-s-1)*ell\ncheck('genus_bracket', rho == 3 and left == 14)\ncheck('genus_bracket', (g-rho)-(r+1)+(rho-(r-s-1)*ell) == left)\ncheck('genus_bracket', (g-rho)-(r+1)-(rho-(r-s-1)*ell) == 10)\nprint(json.dumps(dict(families=len(counts),named_checks=sum(counts.values()),family_counts=counts,pairings=pairings,scope='Independent selected finite normalization, Hom-cohomology cost, coordinate and genus arithmetic. This does not verify the global geometric claims or imported kernels; repetitions are one family.',source_programs_executed=0,automatic_promotions=0),sort_keys=True))\n",
+  "manual_preexecution_review": "3b47ae",
+  "phase": "li",
+  "result": {
+    "automatic_promotions": 0,
+    "families": 4,
+    "family_counts": {
+      "coordinate_guard": 2,
+      "exterior_normalization": 15,
+      "genus_bracket": 3,
+      "splitting_positive_part": 2
+    },
+    "named_checks": 22,
+    "pairings": {
+      "2": 18,
+      "3": -96,
+      "4": 1200,
+      "5": -25920,
+      "6": 846720,
+      "7": -38707200,
+      "8": 2351462400
+    },
+    "scope": "Independent selected finite normalization, Hom-cohomology cost, coordinate and genus arithmetic. This does not verify the global geometric claims or imported kernels; repetitions are one family.",
+    "source_programs_executed": 0
+  },
+  "schema": "SeptemberRootFreshSelectedControls-v1",
+  "source_programs_executed": 0
+}

@@ -1,0 +1,247 @@
+{
+  "AST_assert_sites": 0,
+  "active_code_lines": 69,
+  "active_programs": 3,
+  "actual_native_executions": 3,
+  "administrative_failed_attempts": 1,
+  "aggregation_without_reexecution": true,
+  "automatic_promotions": 0,
+  "dynamic_assert_executions": 0,
+  "failed_programs": 0,
+  "finite_families": 3,
+  "finite_mathematical_calls": 17,
+  "full_executed_math_code_lines_reviewed": 69,
+  "full_executed_math_code_versions_reviewed": 3,
+  "named_check_calls": 17,
+  "new_root_control_executions": 0,
+  "original_native_controls": [
+    {
+      "AST_assert_statements": 0,
+      "actual_check_calls": 8,
+      "automatic_promotions": 0,
+      "code": "from fractions import Fraction as F\nimport json\nout=[]\ndef mm(a,b):\n    return [[sum(a[i][k]*b[k][j] for k in range(2)) for j in range(2)] for i in range(2)]\ndef tr(a): return [list(x) for x in zip(*a)]\ndef det(a): return a[0][0]*a[1][1]-a[0][1]*a[1][0]\ndef norm(v): return -v[0]*v[0]+v[1]*v[1]\ndef check(name,p): \n    out.append({\"name\":name,\"pass\":bool(p)})\n    if not p: raise ArithmeticError(name)\nJ=[[-1,0],[0,1]]\nh=[[F(5,4),F(3,4)],[F(3,4),F(5,4)]]\ns=[[1,-1],[0,1]]\ng=mm(s,h)\nhinv=[[F(5,4),F(-3,4)],[F(-3,4),F(5,4)]]\nsinv=[[1,1],[0,1]]\nginv=mm(hinv,sinv)\ncheck(\"rational_boost_preserves_Lorentz\",mm(mm(tr(h),J),h)==J and det(h)==1)\ncheck(\"boost_future_timelike_column\",h[0][0]>0 and norm([h[0][0],h[1][0]])==-1)\ncheck(\"printed_U0_not_left_stabilizer_closed\",norm([g[0][0],g[1][0]])==F(5,16))\ncheck(\"inverse_column_guard_restored\",mm(g,ginv)==[[1,0],[0,1]] and norm([ginv[0][0],ginv[1][0]])==-1)\ncheck(\"printed_gnomonic_numerator_not_orthogonal\",norm([2,0])==-4 and -2!=0)\nreflection=[[-1,0],[0,1]]\ncheck(\"reflection_unsigned_interval_length\",det(reflection)==-1 and abs((-1)-0)==1)\nscale=F(2); second_derivative=2*scale**2\ncheck(\"leading_jet_inverse_scale_normalization\",second_derivative/scale**2==2 and second_derivative*scale**2==32)\ncheck(\"positive_versus_absolute_character\",abs(det(reflection))==1 and det(reflection)!=abs(det(reflection)))\nprint(json.dumps({\"actual_check_calls\":len(out),\"results\":out,\"native_theorem_checks\":0,\"automatic_promotions\":0},sort_keys=True))\n",
+      "code_bytes": 1484,
+      "code_lines": 29,
+      "code_path": "/tmp/poly-september-0274-hyperbolic-control.py",
+      "code_sha256": "3acdb0137755ddaedf2013966cb9ee9f0e73b155f0b5bdd653fe6b5aa8d41df5",
+      "control_id": "hyperbolic-local-domain-hostiles",
+      "family_count": 1,
+      "native_theorem_checks": 0,
+      "paper_id": "2609.29716",
+      "preexecution_code_delivery_id": "5d3637",
+      "preexecution_guard_review": {
+        "automatic_promotions": 0,
+        "coefficient": "Q embedded in R",
+        "domain": "2x2 Lorentz/stabilizer matrices; interval reflection; degree2 polynomial",
+        "native_producer": false,
+        "native_theorem_checks": 0
+      },
+      "preexecution_mathematical_review": [
+        "All arithmetic is rational, embedded in the characteristic-zero real Lorentz plane; 2x2 products and signature(-,+) are reviewed directly, with the same obstruction embeddable in higher dimensions.",
+        "h has determinant1 and h^T J h=J. Stabilizer s fixes e0, while sh sends e0 to(1/2,3/4), of positive norm5/16; inverse(sh)e0 is timelike. This falsifies the printed forward-column U0 left-invariance, not the classification theorem.",
+        "At u=e0, the printed minus-sign gnomonic numerator u-<u,u>u=2u has inner product-2 with u. The control uses its norm-4 together with that explicitly reviewed scalar pairing.",
+        "Reflection sends [0,1] to[-1,0], retaining unsigned length1 while determinant=-1. This illustrates the absolute-determinant density guard, not the full distribution theorem.",
+        "For F(t)=(s t)^2, F''(0)=2s^2; at s2, inverse-scale normalization gives2 and printed positive-scale expression gives32. These are exact local formula checks.",
+        "No source program is imported or executed; no geometric valuation is constructed. Compact-K quotient mollification and the general classification remain manual source debts."
+      ],
+      "result_validation_receipt": "runtime save 8f0154 before this validation",
+      "results": {
+        "actual_check_calls": 8,
+        "automatic_promotions": 0,
+        "native_theorem_checks": 0,
+        "results": [
+          {
+            "name": "rational_boost_preserves_Lorentz",
+            "pass": true
+          },
+          {
+            "name": "boost_future_timelike_column",
+            "pass": true
+          },
+          {
+            "name": "printed_U0_not_left_stabilizer_closed",
+            "pass": true
+          },
+          {
+            "name": "inverse_column_guard_restored",
+            "pass": true
+          },
+          {
+            "name": "printed_gnomonic_numerator_not_orthogonal",
+            "pass": true
+          },
+          {
+            "name": "reflection_unsigned_interval_length",
+            "pass": true
+          },
+          {
+            "name": "leading_jet_inverse_scale_normalization",
+            "pass": true
+          },
+          {
+            "name": "positive_versus_absolute_character",
+            "pass": true
+          }
+        ]
+      },
+      "runtime": {
+        "chunk_id": "6c34cf",
+        "exit_code": 0,
+        "original_token_count": 149,
+        "output": "{\"actual_check_calls\": 8, \"automatic_promotions\": 0, \"native_theorem_checks\": 0, \"results\": [{\"name\": \"rational_boost_preserves_Lorentz\", \"pass\": true}, {\"name\": \"boost_future_timelike_column\", \"pass\": true}, {\"name\": \"printed_U0_not_left_stabilizer_closed\", \"pass\": true}, {\"name\": \"inverse_column_guard_restored\", \"pass\": true}, {\"name\": \"printed_gnomonic_numerator_not_orthogonal\", \"pass\": true}, {\"name\": \"reflection_unsigned_interval_length\", \"pass\": true}, {\"name\": \"leading_jet_inverse_scale_normalization\", \"pass\": true}, {\"name\": \"positive_versus_absolute_character\", \"pass\": true}]}\n",
+        "wall_time_seconds": 1.2222e-05
+      },
+      "static_check_call_sites": 8,
+      "status": "once-executed exact finite local hostile diagnostics passed; no source theorem proof"
+    },
+    {
+      "AST_assert_statements": 0,
+      "actual_check_calls": 4,
+      "code": "import json\nout=[]\ndef check(name,p):\n    out.append({\"name\":name,\"pass\":bool(p)})\n    if not p: raise ArithmeticError(name)\nX={0}; Y={0,1}\ndef distortion(C):\n    return max(abs(abs(x-x2)-abs(y-y2)) for x,y in C for x2,y2 in C)\nsingleton={(0,0)}\nfull={(0,0),(0,1)}\ncheck(\"singleton_subset_distortion_zero\",distortion(singleton)==0)\ncheck(\"singleton_not_a_surjective_correspondence\",{y for x,y in singleton}!=Y)\ncheck(\"genuine_correspondence_distortion_one\",distortion(full)==1 and {x for x,y in full}==X and {y for x,y in full}==Y)\nepsilon_num=1; epsilon_den=4\ncheck(\"two_shift_stays_before_component_merge\",2*epsilon_num<epsilon_den)\nprint(json.dumps({\"actual_check_calls\":len(out),\"results\":out,\"native_theorem_checks\":0,\"automatic_promotions\":0},sort_keys=True))\n",
+      "code_bytes": 766,
+      "code_lines": 16,
+      "code_path": "/tmp/poly-september-0274-correspondence-control.py",
+      "code_sha256": "90c01ce14ebc5da61b66e3721beee34090529ee74cebdf3fc404dbca56e649fc",
+      "control_id": "literal-correspondence-surjectivity",
+      "family_count": 1,
+      "paper_id": "2609.29759v1",
+      "preexecution_code_delivery_id": "190ca4",
+      "preexecution_guard_review": {
+        "automatic_promotions": 0,
+        "coefficient": "integer metric arithmetic; manual H0 over Q",
+        "domain": "nonempty finite subsets; trivial group",
+        "native_theorem_checks": 0
+      },
+      "preexecution_mathematical_review": [
+        "Trivial group and Euclidean subspace finite metrics X={0},Y={0,1}. Distortion is the finite maximum of |dX−dY| over ordered pairs in a nonempty subset.",
+        "The singleton C={(0,0)} has distortion0, but its Y projection misses1. The only genuine surjective correspondence is X×Y and has distortion1, so the corrected distance is1/2.",
+        "The last check is integer arithmetic2*(1/4)<1 only. Manual H0 argument: for scales before1 the two-point Rips complex has rank2 H0, and a composite through the one-point rank1 H0 cannot be its identity while2epsilon<1. No homotopy-interleaving algorithm or native theorem is executed.",
+        "All loops have at most4 pair combinations. No mirrored source code is imported. The test falsifies the literal all-invariant-subsets definition241, not a definition repaired to surjective correspondences."
+      ],
+      "result_validation_receipt": "runtime saved afca0a before validation",
+      "results": {
+        "actual_check_calls": 4,
+        "automatic_promotions": 0,
+        "native_theorem_checks": 0,
+        "results": [
+          {
+            "name": "singleton_subset_distortion_zero",
+            "pass": true
+          },
+          {
+            "name": "singleton_not_a_surjective_correspondence",
+            "pass": true
+          },
+          {
+            "name": "genuine_correspondence_distortion_one",
+            "pass": true
+          },
+          {
+            "name": "two_shift_stays_before_component_merge",
+            "pass": true
+          }
+        ]
+      },
+      "runtime": {
+        "chunk_id": "8fc932",
+        "exit_code": 0,
+        "original_token_count": 89,
+        "output": "{\"actual_check_calls\": 4, \"automatic_promotions\": 0, \"native_theorem_checks\": 0, \"results\": [{\"name\": \"singleton_subset_distortion_zero\", \"pass\": true}, {\"name\": \"singleton_not_a_surjective_correspondence\", \"pass\": true}, {\"name\": \"genuine_correspondence_distortion_one\", \"pass\": true}, {\"name\": \"two_shift_stays_before_component_merge\", \"pass\": true}]}\n",
+        "wall_time_seconds": 1.753e-05
+      },
+      "static_check_call_sites": 4,
+      "status": "once-executed finite metric/type diagnostics passed; manual H0 argument separate"
+    },
+    {
+      "AST_assert_statements": 0,
+      "actual_check_calls": 5,
+      "administrative_history_index": 0,
+      "automatic_promotions": 0,
+      "code": "import json\nfrom fractions import Fraction as F\nout=[]\ndef check(name,p):\n    out.append({\"name\":name,\"pass\":bool(p)})\n    if not p: raise ArithmeticError(name)\ndef mul(m,n):\n    return tuple(sum(m[2*i+k]*n[2*k+j] for k in range(2)) for i in range(2) for j in range(2))\ndef inverse(m):\n    a,b,c,d=m; det=a*d-b*c\n    return (d/det,-b/det,-c/det,a/det)\ndef point(m,p):\n    a,b,c,d=m; x,y=p\n    u,v=a*x+b*y,c*x+d*y\n    return \"infinity\" if not v else u/v\nA=(F(1),F(-1),F(0),F(1)); B=(F(1),F(0),F(1),F(1))\nAi=inverse(A); W2=mul(Ai,Ai); Whalf=mul(B,Ai)\ncheck(\"literal_integer_word_fixes_infinity\",point(W2,(1,0))==\"infinity\")\ncheck(\"integer_word_at_zero_gives_two\",point(W2,(0,1))==2)\ncheck(\"literal_half_word_at_infinity_gives_one\",point(Whalf,(1,0))==1)\ncheck(\"half_word_at_zero_gives_half\",point(Whalf,(0,1))==F(1,2))\nq=F(-2); Aq=(-1/q,1/q,F(0),F(1)); Aqi=inverse(Aq)\ncheck(\"group_parameter_uses_negative_formal_q\",point(mul(Aqi,Aqi),(0,1))==1-q and 1+q!=1-q)\nprint(json.dumps({\"actual_check_calls\":len(out),\"results\":out,\"native_theorem_checks\":0,\"automatic_promotions\":0},sort_keys=True))\n",
+      "code_bytes": 1090,
+      "code_lines": 24,
+      "code_path": "/tmp/poly-september-0274-word-control.py",
+      "code_sha256": "2b2c0d717e888f1f5e326a006113bfd1b266bd67841162011a0054a7aaa29e58",
+      "control_id": "rational-word-basepoint-and-sign-hostiles",
+      "execution_count": 1,
+      "family_count": 1,
+      "native_theorem_checks": 0,
+      "paper_id": "2609.29831v1",
+      "preexecution_code_delivery_id": "539567",
+      "preexecution_guard_review": {
+        "automatic_promotions": 0,
+        "coefficient": "exactQ Fraction",
+        "guards": [
+          "Only two continued-fraction words and one parameter evaluated",
+          "No Q membership, faithfulness, discreteness, analytic motion, convexity or limit-set theorem check",
+          "Starting at zero repairs these examples only; full dictionary requires receiver proof"
+        ],
+        "native_theorem_checks": 0
+      },
+      "preexecution_mathematical_review": {
+        "code_full_prereview_before_execution": true,
+        "derivation": [
+          "At q−1, Ainv=[[1,1],[0,1]], Ainv²=[[1,2],[0,1]], so infinity→infinity and zero→2.",
+          "B Ainv=[[1,1],[1,2]], hence infinity→1 and zero→1/2. This falsifies the printed W(infinity)=slope for two literal words only.",
+          "At group q−2, Aq=[[1/2,−1/2],[0,1]], inverse=[[2,1],[0,1]], square sends0→3=1−q; formal [2]_q=1+q=−1. Source472 already notes q→−q relative to cited normalization but467's introduction agreement remains literal inconsistent."
+        ],
+        "guards": [
+          "Only two continued-fraction words and one parameter evaluated",
+          "No Q membership, faithfulness, discreteness, analytic motion, convexity or limit-set theorem check",
+          "Starting at zero repairs these examples only; full dictionary requires receiver proof"
+        ],
+        "planned_AST_asserts": 0,
+        "planned_actual_check_calls": 5,
+        "planned_static_check_call_sites": 5,
+        "receipt": "This exact full24line owned purestdlib code is displayed and manually reviewed before execution. Matrix multiplication/inverse and projective point formulas over Fraction are finite, no source programs imported."
+      },
+      "preexecution_saved_receipt": "ee72f3",
+      "result_validation_receipt": "789778",
+      "results": {
+        "actual_check_calls": 5,
+        "automatic_promotions": 0,
+        "native_theorem_checks": 0,
+        "results": [
+          {
+            "name": "literal_integer_word_fixes_infinity",
+            "pass": true
+          },
+          {
+            "name": "integer_word_at_zero_gives_two",
+            "pass": true
+          },
+          {
+            "name": "literal_half_word_at_infinity_gives_one",
+            "pass": true
+          },
+          {
+            "name": "half_word_at_zero_gives_half",
+            "pass": true
+          },
+          {
+            "name": "group_parameter_uses_negative_formal_q",
+            "pass": true
+          }
+        ]
+      },
+      "runtime": {
+        "chunk_id": "c070c0",
+        "exit_code": 0,
+        "original_token_count": 101,
+        "output": "{\"actual_check_calls\": 5, \"automatic_promotions\": 0, \"native_theorem_checks\": 0, \"results\": [{\"name\": \"literal_integer_word_fixes_infinity\", \"pass\": true}, {\"name\": \"integer_word_at_zero_gives_two\", \"pass\": true}, {\"name\": \"literal_half_word_at_infinity_gives_one\", \"pass\": true}, {\"name\": \"half_word_at_zero_gives_half\", \"pass\": true}, {\"name\": \"group_parameter_uses_negative_formal_q\", \"pass\": true}]}\n",
+        "wall_time_seconds": 1.3479e-05
+      },
+      "static_check_call_sites": 5,
+      "status": "passed-once-finite-source-dictionary-hostile-only"
+    }
+  ],
+  "phase": "lx",
+  "producer_precondition_calls": 0,
+  "schema": "SeptemberRootNativeControlReview-v1",
+  "scope": "29/16/24-line programs and saved8/4/5calls fully read;17check-functioncalls/0AST/3families, once each. Failed schema append36adf6 ran no mathematics;9unexecuted prose proposals not code. Third control administrative metadata repair retained original entry, no replay.",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false,
+  "unexecuted_draft_code_lines": 0,
+  "unexecuted_draft_code_versions": 0,
+  "unexecuted_prose_proposals": 9
+}

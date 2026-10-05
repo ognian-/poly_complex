@@ -1,0 +1,214 @@
+{
+  "automatic_promotions": 0,
+  "check_body_assert_executions": 155,
+  "code_lines": 60,
+  "code_sha256": "4d339a35a9e4b7c82a30c6c6ce7ea37d6e484bbb6e290a40cb2af9aa2a071821",
+  "counts_by_line": {
+    "9": 155
+  },
+  "dynamic_assert_executions": 155,
+  "failure": null,
+  "finite_families": 5,
+  "full_code": "from fractions import Fraction as F\nfrom itertools import product\nfrom math import comb\nOUT = {}\nCHECKS = 0\ndef check(ok):\n    global CHECKS\n    CHECKS += 1\n    assert ok\nquotients = []\nfor u, us, k, ks in product((F(1),F(2),F(3)),(F(-1),F(0),F(1)),(F(1),F(2)),(F(-1),F(0),F(1))):\n    uss, kss, torsion = F(2), F(3), F(1,2)\n    ut = uss+k*k*u\n    kt = kss+k**3-k*torsion**2\n    wt = kt/u-k*ut/u**2\n    ws = ks/u-k*us/u**2\n    wss = kss/u-2*ks*us/u**2-k*uss/u**2+2*k*us**2/u**3\n    check(wt == wss+2*us/u*ws-k/u*torsion**2)\n    quotients.append([str(u),str(us),str(k),str(ks)])\nu,us,k,ks,uss,kss,torsion = F(2),F(1),F(1),F(0),F(0),F(0),F(0)\nwt=(kss+k**3-k*torsion**2)/u-k*(uss+k*k*u)/u**2\nws=ks/u-k*us/u**2\nwss=kss/u-2*ks*us/u**2-k*uss/u**2+2*k*us**2/u**3\ncheck(wt==0 and wss+4*us/u*ws-k/u*torsion**2==F(-1,4))\nOUT['curvature_quotient_drift']={'fixtures':len(quotients),'correct_coefficient':2,'printed_coefficient':4,'hostile_printed_value':'-1/4','guard':'Formal fixed-coordinate jets satisfying stated R3 curvature/tangent evolution; no noncompact maximum principle or geometric flow certification.'}\nonsets = []\nfor n in range(3,16):\n    q=F(1,n);u=q*q\n    lower=(1-2*u)*q**3\n    upper=q**4\n    check(lower>upper and 1-2*u>0)\n    onsets.append(n)\nOUT['positive_causal_onset']={'q_reciprocal_range':[3,15],'leading_power_in_q':3,'C1_upper_power_in_q':4,'tail_factor':'1-2q²','guard':'Chosen exact scalar first-return/tail witnesses only; positive amplitude, n3, nonsingular return and actual C1 trace remainder remain geometric inputs.'}\ntwists = []\nfor m in range(0,6):\n    N=m+1\n    check((2*m)-(N+m)==m-N==-1)\n    check((2*m)-(-N+m)==m+N)\n    twists.append([m,N])\nOUT['bundle_dependent_twist']={'split_E':'O(N) plus O(-N)','twisted_E':'O(N+m) plus O(-N+m)','F':'O(2m)','fixtures':twists,'guard':'Degree arithmetic only; P1 split-bundle classification and negative-line global-generation facts retained as algebraic imports.'}\nnarayana = []\nfor p,q in product(range(1,6),repeat=2):\n    m=p+q-1\n    N=F(comb(m,p)*comb(m,p-1),m)\n    signed=2*comb(m,p-1)*comb(m,p)-m*comb(m-1,p-1)**2\n    check(signed==N*(2-(p-2)*(q-2)))\n    narayana.append([p,q,signed])\ncheck(next(a[2]for a in narayana if a[:2]==[3,5])==-105)\ncheck(next(a[2]for a in narayana if a[:2]==[4,4])==-350)\nOUT['signed_Hall_arithmetic']={'p_q_range':[1,5],'fixtures':narayana,'guard':'Closed count identity; not subset enumeration or Demazure/atom coefficient transfer. Degree, residual prefix and window guards remain required.'}\nnormalized = []\nfor theta,weight,area,scale in product((F(1),F(2)),(F(1,2),F(3)),(F(1),F(5)),(F(1,2),F(3))):\n    mass=theta*weight\n    J=area*theta/mass\n    check(J*weight==area)\n    check(area*(theta/scale)/(mass/scale)==J)\n    check((mass/scale)*scale==mass)\n    normalized.append([str(theta),str(weight),str(area),str(scale)])\nOUT['positive_fiber_normalization']={'fixtures':len(normalized),'guard':'Single positive discrete fiber and parameter-density rescaling; no receiver incidence, coarea, nodal theorem or metric construction.'}\nOUT['named_checks']=CHECKS\n",
+  "manual_preexecution_review": "751acb",
+  "named_check_calls": 155,
+  "native_pre_roundtrip_result_sha256": "84abb8f23a09e06f7b1d0baca745fa13a362e0808e21105237f14e09ae65e533",
+  "paper_id": "root-selected-0260",
+  "phase": "lj",
+  "result": {
+    "bundle_dependent_twist": {
+      "F": "O(2m)",
+      "fixtures": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "guard": "Degree arithmetic only; P1 split-bundle classification and negative-line global-generation facts retained as algebraic imports.",
+      "split_E": "O(N) plus O(-N)",
+      "twisted_E": "O(N+m) plus O(-N+m)"
+    },
+    "curvature_quotient_drift": {
+      "correct_coefficient": 2,
+      "fixtures": 54,
+      "guard": "Formal fixed-coordinate jets satisfying stated R3 curvature/tangent evolution; no noncompact maximum principle or geometric flow certification.",
+      "hostile_printed_value": "-1/4",
+      "printed_coefficient": 4
+    },
+    "named_checks": 155,
+    "positive_causal_onset": {
+      "C1_upper_power_in_q": 4,
+      "guard": "Chosen exact scalar first-return/tail witnesses only; positive amplitude, n3, nonsingular return and actual C1 trace remainder remain geometric inputs.",
+      "leading_power_in_q": 3,
+      "q_reciprocal_range": [
+        3,
+        15
+      ],
+      "tail_factor": "1-2q²"
+    },
+    "positive_fiber_normalization": {
+      "fixtures": 16,
+      "guard": "Single positive discrete fiber and parameter-density rescaling; no receiver incidence, coarea, nodal theorem or metric construction."
+    },
+    "signed_Hall_arithmetic": {
+      "fixtures": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          5,
+          5
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          2,
+          3,
+          12
+        ],
+        [
+          2,
+          4,
+          20
+        ],
+        [
+          2,
+          5,
+          30
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          3,
+          2,
+          12
+        ],
+        [
+          3,
+          3,
+          20
+        ],
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          3,
+          5,
+          -105
+        ],
+        [
+          4,
+          1,
+          4
+        ],
+        [
+          4,
+          2,
+          20
+        ],
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          4,
+          4,
+          -350
+        ],
+        [
+          4,
+          5,
+          -1960
+        ],
+        [
+          5,
+          1,
+          5
+        ],
+        [
+          5,
+          2,
+          30
+        ],
+        [
+          5,
+          3,
+          -105
+        ],
+        [
+          5,
+          4,
+          -1960
+        ],
+        [
+          5,
+          5,
+          -12348
+        ]
+      ],
+      "guard": "Closed count identity; not subset enumeration or Demazure/atom coefficient transfer. Degree, residual prefix and window guards remain required.",
+      "p_q_range": [
+        1,
+        5
+      ]
+    }
+  },
+  "schema": "SeptemberRootIndependentControls-v1",
+  "separate_guard_assert_executions": 0,
+  "source_programs_executed": 0,
+  "source_theorems_verified": false,
+  "stderr": "",
+  "stdout": ""
+}

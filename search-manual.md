@@ -1,5 +1,72 @@
 # Search operator manual
 
+Current native extension: **Theory354**. Entrypoint `apoly/theory354_search.py`;
+versioned configuration `theory354-search-current.json`, active pointer `search-current.json`.
+Inventory:378rules,390interfaces,
+45582declarations and1365coordinates.
+
+| Interface | Input sort | Output sort |
+|---|---|---|
+| fixed-quadric-filtered-cycle-period | Theory354FixedQuadricFilteredCyclePeriodInput | Theory354FixedQuadricFilteredCyclePeriodConstruction |
+| gamma-clock-finite-carrier | Theory354GammaClockFiniteCarrierInput | Theory354GammaClockFiniteCarrierConstruction |
+
+The reviewed scope and full derivations are in [theory354-main-integration.md](theory354-main-integration.md).
+Execution requires supplied literal operands and retains these receiver guards:
+
+- original retained C4=0,84primitive/85enteredtopperiods and universalnorm[10/81,55/162] unchanged
+- Gamma clock is actual complex-Hilbert cochainmap/homotopy with ordinary unit cell metric; no integral observer-map cast
+- g_u(0)=0 isolated finite-spectrum convention; positive-u scalar g has no continuous-at-zero extension
+- actual353 normalized determinant increment Psi0=0, negative Laplace sign, matched principal Gamma/Log and positive annular probability law
+- canonical clock u in[0,64], stringlength64,numden<=10^6; symbolicGamma/exponential coefficients; no sampler/numerical evaluation
+- M81 normalizedtau=Tr81/81; whole fixed81, diagonalfixed1, singleu0identity6561; no primitive entropy/RDIC cast
+- radial quotient only isotropic actual Hamming law with pi=(1,8,24,32,16)/81; no uniform5trace/anisotropic or higher-topology cast
+- current geometry_v2 corrects independently detected degree-one unit-fiber locality; original frozen advisory v1 retained
+- fixed named Segre quadric overQembeddedC; actual algebraic graphs, cycles and scheme operators; positive complex orientation
+- integral numeratorcycle versus rational dividedcycle distinct; PD/Gysin/flatpull/properpush variance and complex filtration/Tate factors retained
+- geometry suppliedpositivepowers<=8, suppliedcoefficientbits64; derived exact mapproducts uncapped; schemeoperatorallocation64 checked before allocation
+- weighted U/W are smooth primitives, not integral singular fillers; ramificationmetric remainsdegenerate
+- local fixed-Q component does not close generic standing Hodge or universal geometric/cochain/Floer adapters
+- generalruling5/ambient7, nonuniformWork2 radius, unboundeddiffusedomain, heatFoxH and normalizedRDIC remain
+- all15standing gatesopen, automatic_promotions=0; no learnedtraining/holdout or formal kernel claim
+
+Actual tested example triples:
+
+`search-examples/t354-geometry_v2-integral-filtered-comparison-{inputs,request,goal}.json`
+`search-examples/t354-geometry_v2-rational-cycle-construction-{inputs,request,goal}.json`
+`search-examples/t354-geometry_v2-actual-scheme-fibers-{inputs,request,goal}.json`
+`search-examples/t354-clock-cochain-clock-{inputs,request,goal}.json`
+`search-examples/t354-clock-vertex-law-{inputs,request,goal}.json`
+`search-examples/t354-clock-quantum-channel-{inputs,request,goal}.json`
+`search-examples/t354-clock-radial-quotient-{inputs,request,goal}.json`
+`search-examples/t354-clock-completion-hostile-{inputs,request,goal}.json`
+
+Use the read-only installed Python/SymPy loader for this backend:
+
+```bash
+search354_repo=/home/ogi-agent/github/poly_complex
+search354_loader=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+search354_libs=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu:/home/ogi-agent/.local/sage-10.9/lib
+search354_python=/home/ogi-agent/.local/sage-10.9/bin/python
+search354() {
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$search354_repo/apoly:$search354_repo/tests" \
+    "$search354_loader" --library-path "$search354_libs" "$search354_python" \
+    "$search354_repo/apoly/theory354_search.py" "$@"
+}
+search354 info
+search354 query "Native Gamma-clock homotopy and filtered geometric cycle realization" --limit 2
+search354 grammar --output-sort Theory354GammaClockFiniteCarrierConstruction --limit 2
+search354 coordinates --id coord-t354-retained-betti --limit 2
+search354 --config "$search354_repo/theory354-search-current.json" info
+```
+
+The exact native/discovery/planning command arguments and outputs are frozen in
+`theory354-search-recipes.json`; each native example uses explicit `--request`,
+`--given`, `--execute`, `--goal`, reviewer/evidence and checker-budget1.
+Caches are disposable derived data under `/tmp/poly-complex-theory354/atlas-v2`.
+Historical versions and their original scopes follow with their frozen recipes.
+
+# Search operator manual
+
 Current native extension: **Theory353**. Entrypoint `apoly/theory353_search.py`;
 versioned configuration `theory353-search-current.json`, active pointer `search-current.json`.
 Inventory:376rules,388interfaces,

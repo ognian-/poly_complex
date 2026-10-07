@@ -1,0 +1,31 @@
+# Batch0300 — 2609.35849v1 — Root alternate-proof feedback (resume37)
+
+Append-only conditioned feedback after the source-first38 cases and comparison Cases39–40 were frozen. This adds Case41, so the current Root total for this paper is41. The earlier40-case135-member recovery remains unchanged.
+
+Independent role /root/september_0300_35849_alternate_proof_skeptic_res37 read only the whole permitted Root Case19 andCase40 excerpts, not primary/native/old/fresh source mathematics. Frozen D=/tmp/poly-september-0300-35849-alternate-proof-skeptic-resume37:
+report.md14480B, SHA256f8b7db64e7470165e777c9bed493fa6eeeaacb8a27657f1eb6ff1a73d1e7c48b;
+receipt.json3999B, SHA256e6f5d004f0a9933ef151c2aefcf70b93a3879f3e932051f97737a2229035eab9; mode0444.
+Root wholly consumed both main artifacts via captured bounded literal parts. The role's mathematical input was1521chars/1555B fromCase19 and1347chars/1373B fromCase40, total2868chars, framed2884, plus4 separate locator lines. The first locator failed before mathematics and was preserved; exact changed boundaries were then preread. Its generated report/receipt WHOLE reread=false; complete functions.exec display aggregate was not independently reconstructed after sealing, and this exposure-audit qualification survives acceptance. No source fidelity, formal or computational verification follows.
+
+## Case41 — Retain the explicit alternative proofs and exact factorization threshold
+
+The independent all-module argument refines RootCase19 as follows. For LEFT R=K<x,y>/(x,y)^3 modules, lift a basis of N/JN to a map F=directsum R→N. Its top map is an isomorphism; cokernelC=JC impliesC=J³C=0 without a finite-generation assumption. KernelQ⊂JF, andJF is superfluous: U+JF=F impliesF/U=J(F/U)=J³(F/U)=0. Thus this is an actual cover, even for arbitraryN.
+
+IfN is projective its cover splits F=N'⊕Q. Projecting Q⊂JF ontoQ givesQ⊂JQ, henceQ=JQ=0; therefore every projective is free. This split projection is the missing explanation behind the shorthandQ=JQ. In a positive finite minimal free resolution, the last nonzero syzygy is a nonzero free module embedded inJF. Multiplying a basis vector by nonzerox² produces a nonzero vector killed by this injection becausex²J=0, contradiction. Alternate route: every first syzygy inJF is killed byJ², whereas no nonzero free module is killed byJ²; apply this to the final projective syzygy. Therefore all finite-pd LEFT R-modules are projective. The same calculation holds forR_c=K[x,y]/(x,y)^3 withx²!=0,J_c³=0. This reconstructs cover existence/freeness for these actual rings rather than merely importing a general all-module Artin theorem. Ordinary choice/vector bases, projective splitting and the finite-pd syzygy criterion remain foundational facts.
+
+For Lambda=[[K,M],[0,R]], let e_K=diag(1,0), e_R=diag(0,1). LEFT modules are(X,Y,phi:M tensor_R Y→X). Restriction toY is exact and preserves projectives; finite-pdLambda modules have projectiveY by the preceding proof. Every(V,0) is projective, and(M tensor_R Y,Y,id)=Lambda e_R tensor_R Y is projective for projectiveY. The report's matrix-block labels e1/e2 are distinct from the source's vertex labels: e_R is sourcevertex1 ande_K is sourcevertex2. Retain this translation instead of silently swapping handedness or source labels.
+
+An actual single projective resolution of the triple is
+0→(M tensor_R Y,0)→(X,0)⊕(M tensor_R Y,Y,id)→(X,Y,phi)→0.
+The first top map isz↦(-phi(z),z); the last is(x,z)↦x+phi(z), with bottom mapidentity_Y. Compatibility with the bimodule structure is explicit, and the kernel is exactly that graph. This proves pd<=1 without an imported extension estimate or flatness ofM. For(0,R,0), a section of(M,R,id)→(0,R,0) would have bottomidentity andtop0, forcingid_M=0, impossible. Thus its pd is1. This independently confirms the source-specific opposite bigFindim1 forLambda andLambda_c, not other invariants or opposite orientations.
+
+Actual nilpotence hostile control: over K[x]_(x), the nonzero moduleK(x) satisfiesxK(x)=K(x), so its top quotient is0 and the lift-basis recipe produces the zero map onto a nonzero module. The nilpotent-radical guard cannot be removed when working with arbitrary modules.
+
+For the graded mapf:I(s,h)→I(s-h+1,h), z↦y t^(h-1), H=K[t]/t^ell withell>=h, every map fromI(s,h) into a shifted freeH module lands inann(t^h)=t^(ell-h)H. Every subsequent map to the target has image int^(ell-h)Y. A factorization through any graded projective can be enlarged to one through an ambient direct sum of shifted frees; the cyclic source has finite-support image. Thus the argument covers arbitrary graded projectives as well as finite ones. Sincey t^(h-1) lies int^(ell-h)Y exactly whenell-h<=h-1, this specific nonzero degree-zero map factors through a projective IFF h<=ell<=2h-1. RootCase40's free generator ofdegrees-(ell-h) gives the explicit sufficiency. For everyell>=2h the map is stably nonzero in this cyclic receiver. No Frobenius or triangulated import is needed for this isolated factorization test.
+
+Endpoint controls: ell=h makes the source free; ell=2h-1 has factor exponentsh-1 and0; h1,ell1 gives a freeK identity withzero stable class; h1,ell2 gives the dual-number simple identity withnonzero stableclass. Ifell<h, the asserted length-h H module and nonzero t^(h-1) premise fail. These are actual graded cyclic modules, not coefficient-only witnesses. The extended stable calculation does not supply a modified B_r algebra, fullCm containment or a new numericaldelooping theorem for changedell.
+
+All added paths are preserved, including the original source-scoped FGR route, Root's restricted triangular proof, the explicit graph resolution, the final-injection/socle alternative and the exact graded-factorization threshold. They are one source family and earn ESS0. Root accepts this as qualified independent hand corroboration of its two bounded additions; no source-author proof, formal kernel, native execution, old replay or automatic promotion was supplied.
+
+Atlas/grammar/coordinates/defaults/benchmarks remain unchanged, all15 clients open. Policy readinessclosed; training/export/RL0; nativebindingfalse; portable/noncomposable. This feedback and the complete packet must enter a later lossless companion recovery; future phase publication gate remainsNULL. Git writes0.
+

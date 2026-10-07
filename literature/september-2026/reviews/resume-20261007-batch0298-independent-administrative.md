@@ -1,0 +1,26 @@
+# Independent administrative metadata audit: batch-0298
+
+PASS is limited to administrative matching. It supplies no mathematical comprehension, theorem verification, native construction, promotion, or new atlas authority. The root remains the sole publisher, indexer, and Git actor.
+
+The fresh owned utility was wholly model-read through its saved original preread 4685b8, then executed once as ad7dba. Its full actual returned envelope was saved immediately, and its complete compact administrative stdout was model-read before this advisory. The saved result contains 4,954 guards, all passed. No guard failed, and no passed prefix was replayed.
+
+All four sealed owned producers were passively model-read, with whole original preread outputs and original administrative runtime stdout: prepare 340cba/06b6dd (203 checks), assembly c37f01/738627 (1,169 checks), terminal 70fb1a/d5010c (15 checks), and postreturn 204fc3/882fdb (355 checks). No old producer or schema/checker was executed. The large source delivery, strict return, and native object bodies were machine-matched as metadata; their mathematics was not model-read or independently reconstructed in this audit.
+
+The original flat source packet has 349 files: 344 core and 5 detached, all 0444. The noncircular core manifest, detached terminal seal, exact Python postreturn receipt, whole retained once strict return, and current three native projections have the exact supplied byte/digest/integer/mode pins. Python stdlib JSON parses original raw bytes and output strings, retaining nanosecond integers without a JavaScript numeric projection. Raw file digests, canonical logical object digests, source splitline counts, CRLF/LF counts, and final-LF flags remain distinct.
+
+The exact projection is 10 physical and active readings, 72 physical and active cards, 0 successors, 10 incomplete heads, 7 literal null versions, 2 literal integer-v1 versions, 1 literal integer-v2 version, and 0 aliases. Private final records, retained strict typed projections, and current native rows agree. All 72 cards retain advisory-source-scoped/source-asserted authority, literal integer automatic_promotions=0, composable=false, and proposal-status atlas hypotheses. This audit checked 212 anchor metadata objects, 170 with proof purpose: assigned path/member membership, source digest, literal line bounds, and purpose only. It did not interpret TeX or verify that a proof span proves a claim.
+
+The 117 saved successful full original primary outputs equal their exact chunks and contiguous raw unions for 11 declared primary members and 19,277 lines. Those byte unions equal the current assigned mirrored members. The 99 distinct assigned source-tree pins remain exact. Three ancillary bibliographic identities match whole saved unions; the repaired 35442 bibliography is 815 lines across three changed bounded returns. Seven saved existing bitmap payloads match their actual returned digest/MIME and declared source-equality flags; no renderer was invoked, and this audit adds no actual-view or illustration-as-proof credit.
+
+Qualifications remain frozen:
+
+- The 35241 extra nonexistent chunk 7e0ae7 failed with exit 1 and has zero source coverage.
+- The 35340 wrong guessed path e067c5 failed with exit 2 and has zero source coverage; the correct assigned path was separately delivered.
+- The 35442 original bibliography 855f8e was truncated and has zero whole-read credit. Three successful changed bounded returns recover the 815-line exact union.
+- Whole underlying four-client declarations were saved and match the current declarations. The original aggregate model display was truncated; bounded categorical/discrete current-field returns repair only that limited reading. Historical version-pin lists remain opaque and receive no semantic credit.
+- Three written draft repairs remain preserved: 35313 proof-anchor head correction, 35325 removal of an unsupported bitmap numeric-axis inference, and 35442 compactness-proof-anchor head correction. The 35363 integer source_claim draft was unwritten; no synthetic serialized original is claimed. Its final actual card field is a string.
+- Supporting administrative echoes f747e3 and 0c9b3e lack saved full original envelopes. They are not originals, source coverage, theorem reads, or strict-return loss. No replacements were reconstructed.
+
+All four standing clients retain no-change receipts, 15 open obligations, 0 hard discharges, and no supplied typed changed native input. The portable declaration remains 21 contracts: 6 bounded native and 15 written schema, with default_record_binding=false. The 345 policy remains closed with literal null ESS and learned gain, training=false, and RL=false. No trajectories, model weights, or mathematical authorities were produced.
+
+The audit wrote only its private /tmp packet. It made no repository/index/Git/atlas/grammar/mirror mutation, downloaded or extracted nothing, executed no source/mathematical/formal/native-checker/schema/render/TeX/control program, and opened no future batch. Reopening requires a changed pin, altered projection, concretely failed metadata guard, or an explicitly assigned new mathematical review; this PASS does not close essential imported proof debt.

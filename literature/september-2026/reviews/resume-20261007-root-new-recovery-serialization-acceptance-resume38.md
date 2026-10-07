@@ -1,0 +1,9 @@
+# Root acceptance of the new resume37 serialization audit
+
+Root consumed the complete receipt, output pins, final check and terminal-selfseal from /tmp/poly-september-root-new-recovery-serialization-audit-resume37. The224240-byte detailed metadata report and5936-byte audit code remain model-unread here; their frozen byte pins and entire packet are preserved in the companion recovery. No claim of whole model consumption of those files is made.
+
+The fresh once-per-new-scope audit passed278 member snapshots:115 for second-paper recovery,28 for cone/serialization feedback,135 for third-paper recovery. It found zero declared byte/SHA/Unicode-character/default-json-string-H mismatches and zero cross-record duplicate paths. The third Root pre/post targets appeared exactly once each with the supplied byte pins and captured mode292. Captured member modes127x292 and151x420 are lifecycle data; they need not all equal later0444. Declared whole flags42true/236false assign no mathematical authority.
+
+The auditor kept embedded content strings opaque, parsed no contained JSON, reopened no original member path or old audit, and executed no mathematical checker or source program. Ten actual nested tool returns were preserved; its terminal self-acknowledgement has an explicit finite recursion exemption. Future Root gates in the original packet remain null and originals are unchanged.
+
+Root accepts this as metadata-only preservation evidence, not proof verification. Automatic promotions0, ESS0, composablefalse, native/atlas/grammar/Git writes0. The Root guessed terminal-self-seal.json lookup failure and successful exact terminal-selfseal.json locator/read are preserved alongside the complete audit packet. Companion recovery will additionally preserve the third-paper Case41 note and alternate-proof peer packet. Generated note WHOLE reread=false.

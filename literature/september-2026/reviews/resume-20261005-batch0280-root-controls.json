@@ -1,0 +1,199 @@
+{
+  "automatic_promotions": 0,
+  "blind_control_review": "Fresh source-blind finite code/result fully reviewed before allocation; original packet preserved.",
+  "conditioned_controls": [
+    {
+      "AST_assert_sites": 6,
+      "code": {
+        "bytes": 2475,
+        "path": "/tmp/poly-september-0280-reader-source-hostile.py",
+        "sha256": "0158b68b350acead64951be34895097feedece880156b2c956d26a8a62a6c44f"
+      },
+      "code_lines": 45,
+      "executions": 1,
+      "full_code": "\"\"\"Owned exact hostile checks prompted by newly read source formulas.\nNo imported source program, manifold solver, or native producer is executed.\n\"\"\"\nfrom fractions import Fraction as Q\nimport json\n\ndef polynomial_integral(coefficients):\n return sum((a/Q(i+1) for i,a in enumerate(coefficients)),Q(0))\n\n# theta(s,t)=t+s*t*(1-t) has fixed endpoints and positive derivative\n# for |s|<1, so its interval length is identically 1. Source full-V\n# formula at phi=t, V=t*(1-t)*T instead integrates f'^2-2ff'+f^2-f'^2.\nf_squared=[Q(0),Q(0),Q(1),Q(-2),Q(1)]\nff_prime=[Q(0),Q(1),Q(-3),Q(2)]\nclaimed_full_V=polynomial_integral([f_squared[i]-(2*ff_prime[i] if i<len(ff_prime) else 0) for i in range(len(f_squared))])\nassert claimed_full_V==Q(1,30)\nactual_length_second_variation=Q(0)\nassert claimed_full_V!=actual_length_second_variation\n\n# T(2,5) has Maslov-one connectors (1,2),(2,1). For s=1/2,\n# both must be included to connect endpoints (0,2),(2,0).\ns=Q(1,2)\ndef f_t(i,j):\n return (1-s/2)*i+(s/2)*j\nconnector_threshold=max(f_t(1,2),f_t(2,1))\nsource_threshold=1+s/2\nassert connector_threshold==Q(7,4)\nassert source_threshold==Q(5,4)\nassert connector_threshold!=source_threshold\n\n# A positive weight w(r)=r^(3/4), evaluated on r=n^4, is sublinear;\n# w(r)^2/r=n^2 diverges. Squaring cannot preserve the asserted guard.\ngrowth_records=[]\nfor n in (1,2,4,8):\n r=n**4\n w=n**3\n growth_records.append({'n':n,'r':r,'weight':w,'weight_over_r':str(Q(w,r)),'weight_squared_over_r':str(Q(w*w,r))})\nassert [Q(n**6,n**4) for n in (1,2,4,8)]==[Q(1),Q(4),Q(16),Q(64)]\n\nprint(json.dumps({'checks':[\n {'name':'full_variation_formula_tangential_hostile','actual_second_variation':str(actual_length_second_variation),'source_full_V_expression':str(claimed_full_V),'normal_component_expression':'0','status':'discrepancy'},\n {'name':'secondary_upsilon_T25_half_parameter','parameter':str(s),'both_connectors_threshold':str(connector_threshold),'source_one_connector_threshold':str(source_threshold),'status':'discrepancy'},\n {'name':'sublinear_weight_square_guard','exponent':'3/4','sequence':growth_records,'analytic_residual':'This sequence refutes the unconditional inference w sublinear implies w squared sublinear; it is not a counterexample to the complete weighted-curvature theorem.','status':'guard_failure'}\n ],'source_program_executions':0,'native_producer':False,'automatic_promotions':0,'authority':'owned finite rational hostile checks; no geometric theorem promotion'},sort_keys=True))\n\n",
+      "new_root_executions": 0,
+      "original_full_code_read_tool_object": {
+        "bytes": 2888,
+        "path": "/tmp/poly-september-0280-reader-source-hostile.code-read.runtime.json",
+        "sha256": "419118d1b0880dc08da76c7718416a50cdd479a99268a5db09ffb49eab3f0102"
+      },
+      "original_full_execution_tool_object": {
+        "bytes": 1669,
+        "path": "/tmp/poly-september-0280-reader-source-hostile.execution.runtime.json",
+        "sha256": "e370e4bde94da4478b3b34ab002ab24d5cd17215a5b510595ea5fe35b3610667"
+      },
+      "results": {
+        "authority": "owned finite rational hostile checks; no geometric theorem promotion",
+        "automatic_promotions": 0,
+        "checks": [
+          {
+            "actual_second_variation": "0",
+            "name": "full_variation_formula_tangential_hostile",
+            "normal_component_expression": "0",
+            "source_full_V_expression": "1/30",
+            "status": "discrepancy"
+          },
+          {
+            "both_connectors_threshold": "7/4",
+            "name": "secondary_upsilon_T25_half_parameter",
+            "parameter": "1/2",
+            "source_one_connector_threshold": "5/4",
+            "status": "discrepancy"
+          },
+          {
+            "analytic_residual": "This sequence refutes the unconditional inference w sublinear implies w squared sublinear; it is not a counterexample to the complete weighted-curvature theorem.",
+            "exponent": "3/4",
+            "name": "sublinear_weight_square_guard",
+            "sequence": [
+              {
+                "n": 1,
+                "r": 1,
+                "weight": 1,
+                "weight_over_r": "1",
+                "weight_squared_over_r": "1"
+              },
+              {
+                "n": 2,
+                "r": 16,
+                "weight": 8,
+                "weight_over_r": "1/2",
+                "weight_squared_over_r": "4"
+              },
+              {
+                "n": 4,
+                "r": 256,
+                "weight": 64,
+                "weight_over_r": "1/4",
+                "weight_squared_over_r": "16"
+              },
+              {
+                "n": 8,
+                "r": 4096,
+                "weight": 512,
+                "weight_over_r": "1/8",
+                "weight_squared_over_r": "64"
+              }
+            ],
+            "status": "guard_failure"
+          }
+        ],
+        "native_producer": false,
+        "source_program_executions": 0
+      },
+      "root_full_manual_read_tools": [
+        "136950",
+        "761fd7"
+      ]
+    },
+    {
+      "AST_assert_sites": 8,
+      "code": {
+        "bytes": 3077,
+        "path": "/tmp/poly-september-0280-reader-lattice-hostile.py",
+        "sha256": "34731ed9ccd441e6c34e356f52e8fbdade0a8b3691db7b73700e9dcc69cf527b"
+      },
+      "code_lines": 48,
+      "executions": 1,
+      "full_code": "from fractions import Fraction as F\nfrom itertools import permutations\nimport json\n\ndef det_columns(vectors):\n n=len(vectors)\n return sum((-1)**sum(p[i]>p[j] for i in range(n) for j in range(i+1,n))*__import__('functools').reduce(lambda a,i:a*vectors[i][p[i]],range(n),1) for p in permutations(range(n)))\ndef root_coordinates(v):\n assert sum(v)==0\n return tuple(sum(v[:i+1]) for i in range(len(v)-1))\n# A3 root-polytope normal cone at e1-e2 in the coweight lattice.\nsubsets=[(0,),(0,2),(0,3),(0,2,3)]\nrays=[tuple(F(int(i in s))-F(len(s),4) for i in range(4)) for s in subsets]\nroots=[tuple(int(k==i)-int(k==j) for k in range(4)) for i in range(4) for j in range(4) if i!=j]\na=(1,-1,0,0)\nfor u in rays:\n assert sum(u)==0\n assert all(sum(F(a[k]-v[k])*u[k] for k in range(4))>=0 for v in roots)\nassert tuple(rays[0][k]+rays[3][k] for k in range(4))==tuple(rays[1][k]+rays[2][k] for k in range(4))\n# In coordinates (u1-u4,u2-u4,u3-u4), these are primitive lattice rays.\nweightcoords=[tuple(u[i]-u[3] for i in range(3)) for u in rays]\nassert abs(det_columns(weightcoords[:3]))==1\n# Four distinct rays are extreme: one cannot be a nonnegative combination of\n# the other three, as the unique relation has two positive and two negative sides.\n# Normal fan maximal cones correspond to the twelve root-polytope vertices;\n# the A3 Weyl chamber fan has twenty-four strict coordinate orderings.\n# A4 literal representative rays and the three source star-subdivision points.\ng1=[(0,1,-1,0,0),(0,2,-1,-1,0),(0,3,-1,-1,-1),(3,3,-2,-2,-2)]\ng2=[(0,1,-1,0,0),(1,1,-2,0,0),(1,1,-1,-1,0),(3,3,-2,-2,-2)]\ng3=[(0,1,-1,0,0),(0,2,-1,-1,0),(1,1,-1,-1,0),(3,3,-2,-2,-2)]\nvs=[(1,2,-1,-1,-1),(2,2,-2,-1,-1),(2,3,-2,-2,-1)]\nreplace_indices=[(2,3),(1,3),(1,2,3)]\nrecords=[]\nfor idx,(g,v,indices) in enumerate(zip((g1,g2,g3),vs,replace_indices),1):\n before=abs(det_columns([root_coordinates(x) for x in g]))\n after=[]\n for j in indices:\n  h=g.copy();h[j]=v\n  after.append(abs(det_columns([root_coordinates(x) for x in h])))\n assert before==(3,2,2)[idx-1]\n assert all(d==1 for d in after)\n records.append({'path':'C'+str(idx),'original_multiplicity':before,'replacement_indices_zero_based':indices,'replacement_multiplicities':after})\n# Faithful S3 action on three points has a nontrivial point stabilizer.\ns3=list(permutations(range(3)))\nstab=[p for p in s3 if p[0]==0]\nassert len(s3)==6 and len(stab)==2\nout={'A3_root_vertices':len(roots),'A3_Weyl_chambers':len(s3)*4,'A3_normal_cone_weight_lattice_rays':[[str(x) for x in u] for u in weightcoords],'A3_normal_cone_rank':3,'A3_normal_cone_extreme_ray_count':4,'A3_unique_relation':'r0+r3=r1+r2','A4_local_star_determinants':records,'S3_faithful_three_point_action_stabilizer_size':len(stab),'bounded_conclusion':'Literal root-normal-fan=Weyl-fan identification and faithful=free equivalence fail in these finite controls; A4 listed local replacement cones have unimodular determinants. No global fan, descent, native producer or full geometric theorem certified.','source_program_executions':0,'automatic_promotions':0}\nprint(json.dumps(out,sort_keys=True))\n",
+      "new_root_executions": 0,
+      "original_full_code_read_tool_object": {
+        "bytes": 3488,
+        "path": "/tmp/poly-september-0280-reader-lattice-hostile.code-read.runtime.json",
+        "sha256": "393741bb2955b4849380f86a4581bd1fe53ccc7fbc58400e9166c23964f94586"
+      },
+      "original_full_execution_tool_object": {
+        "bytes": 1506,
+        "path": "/tmp/poly-september-0280-reader-lattice-hostile.execution.runtime.json",
+        "sha256": "6ead4aa008d0c9957fcb6dd27100cf745bcd07051636a818e209508ac78af1ef"
+      },
+      "results": {
+        "A3_Weyl_chambers": 24,
+        "A3_normal_cone_extreme_ray_count": 4,
+        "A3_normal_cone_rank": 3,
+        "A3_normal_cone_weight_lattice_rays": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "-1",
+            "-1"
+          ],
+          [
+            "0",
+            "-1",
+            "0"
+          ]
+        ],
+        "A3_root_vertices": 12,
+        "A3_unique_relation": "r0+r3=r1+r2",
+        "A4_local_star_determinants": [
+          {
+            "original_multiplicity": 3,
+            "path": "C1",
+            "replacement_indices_zero_based": [
+              2,
+              3
+            ],
+            "replacement_multiplicities": [
+              1,
+              1
+            ]
+          },
+          {
+            "original_multiplicity": 2,
+            "path": "C2",
+            "replacement_indices_zero_based": [
+              1,
+              3
+            ],
+            "replacement_multiplicities": [
+              1,
+              1
+            ]
+          },
+          {
+            "original_multiplicity": 2,
+            "path": "C3",
+            "replacement_indices_zero_based": [
+              1,
+              2,
+              3
+            ],
+            "replacement_multiplicities": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "S3_faithful_three_point_action_stabilizer_size": 2,
+        "automatic_promotions": 0,
+        "bounded_conclusion": "Literal root-normal-fan=Weyl-fan identification and faithful=free equivalence fail in these finite controls; A4 listed local replacement cones have unimodular determinants. No global fan, descent, native producer or full geometric theorem certified.",
+        "source_program_executions": 0
+      },
+      "root_full_manual_read_tools": [
+        "0c4949",
+        "2702e4"
+      ]
+    }
+  ],
+  "full_code_lines": 93,
+  "native_construction_executions": 0,
+  "owned_conditioned_programs": 2,
+  "phase": "me",
+  "reader_original_saved_executions_per_program": 1,
+  "reader_runtime_qualification": "Five native PNGs plus two PDF renders give7 actual view attestations. Original reader image tool returns and direct-PDF rejected-view runtime were not saved; original row/notes preserve the failure. No missing original envelope invented.",
+  "root_new_math_executions": 0,
+  "schema": "SeptemberRootNativeControlReview-v1",
+  "scope": "Bounded rational/lattice/permutation cases only; no global geometric or analytic theorem certification.",
+  "source_program_executions": 0
+}

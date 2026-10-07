@@ -1,0 +1,922 @@
+{
+  "AST_assert_visits": 29310,
+  "active_code_lines": 1146,
+  "active_programs": 10,
+  "aggregation_without_reexecution": true,
+  "automatic_promotions": 0,
+  "failed_code_lines": 204,
+  "failed_programs": 2,
+  "historical_runtime_qualifications": {
+    "actual_execution_ids_retained": {
+      "2609.30014v1": "cf956f",
+      "2609.30018v1": "a75dfa",
+      "2609.30022v1": "f46a4e",
+      "2609.30033v1": "d72d1f",
+      "2609.30035v1": "9f470f",
+      "2609.30068v1": "260ca7"
+    },
+    "failed_execution_ids_retained": [
+      "c9f7a2",
+      "f716ed"
+    ],
+    "failure_tracebacks_retained": true,
+    "full_code_and_saved_mathematical_results_retained": true,
+    "full_original_tool_runtime_objects_available": false,
+    "future_executions": "Capture the literal returned runtime object sequentially immediately after each execution.",
+    "reason": "Original execution tool result objects were displayed but not retained in the native review or temporary files; full original wall time/stdout/exit-code objects cannot honestly be reconstructed from saved IDs and mathematical results. No unchanged control is reexecuted.",
+    "scope": "first six completed heads and two executed failed 30035 versions"
+  },
+  "named_check_calls": 29310,
+  "new_root_control_executions": 0,
+  "original_controls": {
+    "2609.30014v1": {
+      "actual_AST_assert_line_visits": 613,
+      "actual_execution_tool_chunk_id": "cf956f",
+      "actual_named_categories": 13,
+      "actual_named_check_calls": 613,
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction as F\nfrom math import comb, isqrt\nfrom itertools import product\nCHECK_CALLS=0\nCATEGORIES={}\ndef check(category,condition):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    CATEGORIES[category]=CATEGORIES.get(category,0)+1\n    assert condition,category\ndef mul(x,y):\n    a,b,c,d=x\n    e,f,g,h=y\n    return (a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h)\ndef radius(x):\n    return max(map(abs,x))\ndef canonical(x):\n    a,b,c,d=x\n    return x if c>0 or (c==0 and d==1) else tuple(-v for v in x)\ndef inv(x):\n    a,b,c,d=x\n    return canonical((d,-b,-c,a))\nmatrices=sorted({canonical(x) for x in product(range(-3,4),repeat=4) if x[0]*x[3]-x[1]*x[2]==1})\nfor a,b,c,d in matrices:\n    Q=4*(a+d)**2+(4*c-b)**2\n    check('Q-radius-shell',Q>=16 and Q>=radius((a,b,c,d))**2)\n    check('symmetric-exhaustion',radius(inv((a,b,c,d)))==radius((a,b,c,d)))\n    phase=F(b,12) if c==0 else F(a+d,12*c)-sum((F(r,c)-F(1,2))*(F((d*r)%c,c)-F(1,2)) for r in range(1,c))-F(1,4)\n    check('twelfth-root-phase',(12*phase).denominator==1)\nfor r in range(1,8):\n    check('integer-shell',(2*r+1)**4-(2*r-1)**4==64*r**3+16*r<=80*r**3)\nsmall=[x for x in matrices if radius(x)<=1]\nfor x,y in product(small,repeat=2):\n    check('product-radius',radius(mul(x,y))<=2*radius(x)*radius(y))\nI=(1,0,0,1)\nS=(0,-1,1,0)\nT=(1,1,0,1)\nfor path in product((I,S,T,inv(T)),repeat=3):\n    x=I\n    for k,step in enumerate(path,1):\n        x=canonical(mul(x,step))\n        check('path-localization',radius(x)<=2**k)\nfor n in range(7):\n    for s in (F(1,4),F(1,2),F(3,4),F(1)):\n        u=s*sum(F(comb(2*j,j),4**j)*(1-s*s)**j for j in range(n+1))\n        check('binomial-certificate',0<=u<=1 and (1-u)**2<=1-u*u)\nfor x,y in product((F(-1),F(-1,2),F(0),F(1,2),F(1)),repeat=2):\n    for j in range(1,5):\n        check('power-max-bound',abs(x**j-y**j)<=j*max(abs(x),abs(y))**(j-1)*abs(x-y))\ncheck('dropped-max-hostile',abs(F(0)**2-F(1,2)**2)>2*abs(F(0))**1*abs(F(0)-F(1,2)))\nL=4**12*100\ncheck('rational-normalization',isqrt(L)==40960 and isqrt(L)**2==L)\ncheck('norm-square-shadow',isqrt(L)<2*isqrt(L)<L)\ncutoffs=[]\nfor N in range(1,6):\n    M=1\n    while F(L,M**8)>F(1,2**N*(N+1)**2):\n        M+=1\n    d=F(1,2**N*(N+1)**2)\n    check('cutoff-perturbation',F(L,M**8)<=d and (1+d/L)**N<2 and 2*d*sum(range(N+1))<=F(1,2**N))\n    cutoffs.append((N,M,(2*M)**N))\nfor nu in (F(0),F(1,4),F(1,2),F(1)):\n    eps=F(1,8)\n    lower=max(F(0),nu-eps)\n    check('certificate-radicand',0<=lower<=1 and 1-lower*lower>=0)\nRESULTS={'categories':CATEGORIES,'actual_named_check_calls':CHECK_CALLS,'small_radius_counts':{r:sum(radius(x)<=r for x in matrices) for r in (1,2,3)},'cutoffs':cutoffs,'scope':'Independent finite algebra shadows only; no infinite Gram positivity, polar convergence or global computability certification; shadow norm and dropped-max hostiles are not native operator counterexamples.'}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30014v1.py",
+      "code_sha256": "720bc5bfdbe2a012567a3a6f9740cdf2255cabd7d1dc728bf10d7904082a7c6f",
+      "execution_delivery_pending": false,
+      "original_tool_runtime_retention": {
+        "available": false,
+        "debt": "Original full runtime object not persisted; actual delivery ID and saved mathematical results retained. No ritual replay."
+      },
+      "paper_id": "2609.30014v1",
+      "preexecution_registration_tool_chunk_id": "2e9318",
+      "replay_passed": true,
+      "results": {
+        "actual_named_check_calls": 613,
+        "categories": {
+          "Q-radius-shell": 58,
+          "binomial-certificate": 28,
+          "certificate-radicand": 4,
+          "cutoff-perturbation": 5,
+          "dropped-max-hostile": 1,
+          "integer-shell": 7,
+          "norm-square-shadow": 1,
+          "path-localization": 192,
+          "power-max-bound": 100,
+          "product-radius": 100,
+          "rational-normalization": 1,
+          "symmetric-exhaustion": 58,
+          "twelfth-root-phase": 58
+        },
+        "cutoffs": [
+          [
+            1,
+            19,
+            38
+          ],
+          [
+            2,
+            23,
+            2116
+          ],
+          [
+            3,
+            27,
+            157464
+          ],
+          [
+            4,
+            31,
+            14776336
+          ],
+          [
+            5,
+            35,
+            1680700000
+          ]
+        ],
+        "scope": "Independent finite algebra shadows only; no infinite Gram positivity, polar convergence or global computability certification; shadow norm and dropped-max hostiles are not native operator counterexamples.",
+        "small_radius_counts": {
+          "1": 10,
+          "2": 26,
+          "3": 58
+        }
+      },
+      "source_programs_executed": false,
+      "static_AST_assert_nodes": 1
+    },
+    "2609.30018v1": {
+      "actual_AST_assert_line_visits": 739,
+      "actual_execution_tool_chunk_id": "a75dfa",
+      "actual_named_check_calls": 739,
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction\nfrom itertools import product\nCHECK_CALLS=0\nCATEGORIES={}\ndef check(condition,category):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    CATEGORIES[category]=CATEGORIES.get(category,0)+1\n    assert condition,category\ndef multiply(a,b):\n    if a & b:\n        return None,0\n    inversions=sum(1 for i in range(4) for j in range(4)\n                   if a & (1<<i) and b & (1<<j) and i>j)\n    return a|b,(-1)**inversions\ndef add(*polys):\n    out={}\n    for poly in polys:\n        for mask,c in poly.items():\n            out[mask]=out.get(mask,0)+c\n    return {mask:c for mask,c in out.items() if c}\ndef wedge(left,right):\n    out={}\n    for a,ca in left.items():\n        for b,cb in right.items():\n            mask,sign=multiply(a,b)\n            if sign:\n                out[mask]=out.get(mask,0)+ca*cb*sign\n    return {mask:c for mask,c in out.items() if c}\nfor dimension in (1,2,3):\n    for coefficients in product((-1,0,1),repeat=dimension):\n        gradient={1<<i:c for i,c in enumerate(coefficients) if c}\n        for mask in range(1<<dimension):\n            value={mask:1}\n            check(wedge(wedge(value,gradient),gradient)=={},\n                  \"potential_square_zero_exterior\")\n            left=wedge(gradient,value)\n            right=wedge(value,gradient)\n            check(left=={m:((-1)**mask.bit_count())*c for m,c in right.items()},\n                  \"left_right_wedge_sign\")\ngradient={1:2,2:3}\ncheck(wedge({0:1},gradient)==gradient and gradient!={},\n      \"potential_operator_not_algebra_derivation\")\ncheck(wedge(wedge({0:1},gradient),gradient)=={},\n      \"potential_operator_not_algebra_derivation\")\n# Unital algebra maps fix 1. Differentiation sends 1 to zero.\ndef derivative(coefficients):\n    return tuple(i*coefficients[i] for i in range(1,len(coefficients)))\ncheck(derivative((1,))==(), \"literal_affine_structure_map_hostile\")\ncheck(derivative((0,0,1))==(0,2), \"literal_affine_structure_map_hostile\")\n# Printed n=0 map has an extra df. At f=x^2 the image of 1 is\n# 2*x*dx, zero in the Jacobian quotient (x), rather than the unit.\ncheck(derivative((0,0,1))[0]==0,\n      \"extra_df_is_not_degree_zero_HKR\")\ncheck(derivative((1,))==() and Fraction(1,1)!=0,\n      \"extra_df_is_not_degree_zero_HKR\")\nfor u,v in product(range(-3,4),repeat=2):\n    plus=u+v;minus=u-v\n    check((Fraction(plus+minus,2),Fraction(plus-minus,2))==(u,v),\n          \"thom_sebastiani_coordinate_inverse\")\nfor beta in range(-3,4):\n    check((beta+beta,beta-beta)==(2*beta,0),\n          \"periodicity_rescaling_two\")\ncheck((1*1-1*(-1))%2==0, \"characteristic_two_hostile\")\n# A surjection C6 -> C3 induces pullback of functions/characters\n# from C3 to C6, not a covariant map on mapping objects.\nsurjection=lambda x:x%3\nfor image in range(3):\n    character=lambda x:(image*x)%3\n    pulled=[character(surjection(x)) for x in range(6)]\n    for x,y in product(range(6),repeat=2):\n        check(pulled[(x+y)%6]==(pulled[x]+pulled[y])%3,\n              \"inertia_precomposition_variance\")\ncheck(len([surjection(x) for x in range(6)])==6,\n      \"inertia_precomposition_variance\")\ncheck(0-1<0, \"printed_bar_level_zero_negative_exponent\")\n# Signed graded rank and determinant exponent invert under shift.\nfor ranks in product(range(3),repeat=3):\n    rank=sum(((-1)**degree)*r for degree,r in enumerate(ranks))\n    shifted=sum(((-1)**(degree+1))*r for degree,r in enumerate(ranks))\n    check(rank+shifted==0, \"graded_determinant_cancellation\")\nfor dimension in range(4):\n    dualizing_degree=-dimension\n    printed_extra_shift=dualizing_degree-dimension\n    check(printed_extra_shift==-2*dimension,\n          \"dualizing_complex_vs_line_shift_guard\")\n    check((printed_extra_shift-dualizing_degree)%2==dimension%2,\n          \"dualizing_complex_vs_line_shift_guard\")\n# A nilpotent beta action on a finite Jordan block is killed by\n# localization; this is a module shadow, not categorical devissage.\nfor size in range(1,6):\n    def beta(v):\n        return v[1:]+(0,)\n    for coordinate in range(size):\n        value=tuple(int(i==coordinate) for i in range(size))\n        for step in range(size):\n            value=beta(value)\n        check(value==(0,)*size, \"beta_torsion_localization_shadow\")\nRESULTS={\"categories\":CATEGORIES,\"actual_named_check_calls\":CHECK_CALLS,\n         \"bounds\":\"exterior dimensions1..3, coefficients -1..1; integer coordinate pairs -3..3; C6/C3; three graded ranks0..2; nilpotent blocks1..5\",\n         \"literal_qualifications\":\"The extra df and a->da cannot be unital degree-zero algebra HKR maps; potential multiplication is a module differential, not a derivation. Grading and bar/inertia typing require separate source-local repairs.\",\n         \"nonclaims\":\"No infinity-category equivalence, geometric HKR theorem, completion interchange, derived-stack duality or source program was verified/executed.\"}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30018v1.py",
+      "code_sha256": "2377586e6eadeec420c3087f4b05ea51d1a35269cfcb2467c9876ca2568b3c20",
+      "execution_delivery_pending": false,
+      "original_tool_runtime_retention": {
+        "available": false,
+        "debt": "Original full runtime object not persisted; actual delivery ID and saved mathematical results retained. No ritual replay."
+      },
+      "paper_id": "2609.30018v1",
+      "replay_passed": true,
+      "results": {
+        "actual_named_check_calls": 739,
+        "bounds": "exterior dimensions1..3, coefficients -1..1; integer coordinate pairs -3..3; C6/C3; three graded ranks0..2; nilpotent blocks1..5",
+        "categories": {
+          "beta_torsion_localization_shadow": 15,
+          "characteristic_two_hostile": 1,
+          "dualizing_complex_vs_line_shift_guard": 8,
+          "extra_df_is_not_degree_zero_HKR": 2,
+          "graded_determinant_cancellation": 27,
+          "inertia_precomposition_variance": 109,
+          "left_right_wedge_sign": 258,
+          "literal_affine_structure_map_hostile": 2,
+          "periodicity_rescaling_two": 7,
+          "potential_operator_not_algebra_derivation": 2,
+          "potential_square_zero_exterior": 258,
+          "printed_bar_level_zero_negative_exponent": 1,
+          "thom_sebastiani_coordinate_inverse": 49
+        },
+        "literal_qualifications": "The extra df and a->da cannot be unital degree-zero algebra HKR maps; potential multiplication is a module differential, not a derivation. Grading and bar/inertia typing require separate source-local repairs.",
+        "nonclaims": "No infinity-category equivalence, geometric HKR theorem, completion interchange, derived-stack duality or source program was verified/executed."
+      },
+      "source_programs_executed": false,
+      "static_AST_assert_nodes": 1
+    },
+    "2609.30022v1": {
+      "actual_AST_assert_line_visits": 201,
+      "actual_execution_tool_chunk_id": "f46a4e",
+      "actual_named_check_calls": 201,
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction\nfrom itertools import product\nfrom math import gcd\nCHECK_CALLS = 0\nCATEGORIES = {}\ndef check(condition, category):\n    global CHECK_CALLS\n    CHECK_CALLS += 1\n    CATEGORIES[category] = CATEGORIES.get(category, 0) + 1\n    assert condition, category\nDEG = {\"A\":2,\"U\":1,\"B\":2,\"V\":1,\"Z\":6,\"VY\":5,\"G\":4}\nDIFF = {\"U\":{(\"A\",):2},\"V\":{(\"B\",):2},\"VY\":{(\"Z\",):2}}\ndef add(*polys):\n    out = {}\n    for poly in polys:\n        for word, coefficient in poly.items():\n            out[word] = out.get(word, 0) + coefficient\n    return {word:c for word,c in out.items() if c}\ndef scale(poly, scalar):\n    return {word:c*scalar for word,c in poly.items() if c*scalar}\ndef mul(left, right):\n    out = {}\n    for a,ca in left.items():\n        for b,cb in right.items():\n            out[a+b] = out.get(a+b, 0) + ca*cb\n    return {word:c for word,c in out.items() if c}\ndef diff(poly):\n    out = {}\n    for word,c in poly.items():\n        preceding_degree = 0\n        for i,letter in enumerate(word):\n            for replacement,dc in DIFF.get(letter, {}).items():\n                new = word[:i] + replacement + word[i+1:]\n                out[new] = out.get(new,0) + c*((-1)**preceding_degree)*dc\n            preceding_degree += DEG[letter]\n    return {word:c for word,c in out.items() if c}\nA,U,B,V,Z,VY,G = ({(s,):1} for s in [\"A\",\"U\",\"B\",\"V\",\"Z\",\"VY\",\"G\"])\nW = add(mul(A,VY), scale(mul(U,Z),-1))\nW0 = add(mul(A,V), scale(mul(U,B),-1))\ncheck(diff(W)=={}, \"associative_defining_system\")\ncheck(diff(mul(U,VY))==scale(W,2), \"associative_defining_system\")\ncheck(diff(W0)=={}, \"associative_defining_system\")\ncommutator = add(mul(A,U),scale(mul(U,A),-1))\ncheck(commutator != {} and diff(commutator)=={}, \"perturbation_commutator\")\ncheck(mul(A,U) != mul(U,A), \"perturbation_commutator\")\n# H and P are closed external-factor variables. H squared is killed only\n# in cohomology; this free-word calculation never sets cochain H squared to zero.\ncheck(sum(DEG[x] for x in (\"A\",\"U\"))+2*2+2==9, \"perturbation_commutator\")\nfor m1 in range(6):\n    check((-1)**m1 + (-1)**(m1+1)==0, \"triple_sign\")\nfor m1,m2,m3 in product(range(1,4), repeat=3):\n    target=m1+m2+m3-1\n    check(m1+(m2+m3-1)==target, \"full_indeterminacy_degree\")\n    check((m1+m2-1)+m3==target, \"full_indeterminacy_degree\")\ndef dual(n,q,m):\n    return n-q,2*n-m\ndef triple_lawson(n,inputs):\n    return sum(p for p,k in inputs)-2*n, sum(k for p,k in inputs)-4*n+1\nfor n in range(8,13):\n    inputs=[dual(n,1,2),dual(n,1,2),dual(n,3,6)]\n    check(triple_lawson(n,inputs)==dual(n,5,9), \"duality_and_transfer_degrees\")\n    check(dual(n,5,9)==(n-5,2*n-9), \"duality_and_transfer_degrees\")\ncheck(dual(7,3,7)==(4,7), \"duality_and_transfer_degrees\")\nfor r in range(3,6):\n    n=9\n    qs=[1]*r; ms=[2]*r\n    ps=[n-q for q in qs]; ks=[2*n-m for m in ms]\n    expected=(n-sum(qs),2*n-(sum(ms)-(r-2)))\n    check((sum(ps)-(r-1)*n,sum(ks)-2*(r-1)*n+(r-2))==expected,\n          \"higher_degree_only_not_existence\")\nfor a,b,c,d in product(range(-2,3), repeat=4):\n    if (a,b)!=(0,0) and (c,d)!=(0,0) and b*d==0 and a*d+b*c==0:\n        check(b==0 and d==0, \"divisor_pair_obstruction\")\n# Toy cochain Z --ell--> Z has H0=0, H1=Z/ell. Derived reduction\n# makes the differential zero, hence has an extra H0 Tor class.\nfor ell in (2,3,5):\n    reduced_kernel=[x for x in range(ell) if ell*x % ell==0]\n    check(len(reduced_kernel)==ell and len(reduced_kernel)>1,\n          \"derived_coefficient_Tor_shadow\")\n# Independently chosen F2 shadow: indeterminacy occupies coordinate zero;\n# the detector deletes it and the remaining coordinate vectors survive.\nfor size in range(1,6):\n    detector=lambda v:v>>1\n    check(detector(1)==0, \"global_indeterminacy_detector_shadow\")\n    images=[detector(1<<(j+1)) for j in range(size)]\n    for coefficients in product((0,1),repeat=size):\n        total=0\n        for bit,image in zip(coefficients,images):\n            if bit: total ^= image\n        check((total==0)==(not any(coefficients)),\n              \"global_indeterminacy_detector_shadow\")\nfor order in range(2,7):\n    for degree in range(1,8):\n        if gcd(order,degree)==1:\n            check((degree % order)!=0, \"coprime_transfer_shadow\")\nfor degree in (1,3,5,7):\n    check(degree%2==1, \"order_two_odd_transfer\")\ncheck(2%2==0, \"order_two_even_transfer_hostile\")\nfor rank in range(1,6):\n    # Multiplication by zeta^rank and projective integration cancel.\n    check((rank-rank,2*rank-2*rank)==(0,0), \"projective_bundle_degree\")\ncheck(3-1==2, \"cyclic_triple_cover_canonical_exponent\")\ncheck(Fraction(2,1)!=0 and 2%2==0, \"mod_two_middle_input_guard\")\ncheck(Fraction(1,2)*2==1, \"rational_torsion_abstention\")\nRESULTS={\"categories\":CATEGORIES,\"actual_named_check_calls\":CHECK_CALLS,\n         \"bounds\":\"m1 0..5; divisor coefficients -2..2; dimensions 8..12; F2 sizes 1..5; orders 2..6/degrees 1..7\",\n         \"nonclaims\":\"Free-word and finite linear shadows do not realize the imported geometric detectors or prove any Lawson, Chow, covering, or formality theorem.\"}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30022v1.py",
+      "code_sha256": "21e3468f684c5c77ebb39a2f54e876751cd06c0c0f3289384918e4cd537ab8f7",
+      "execution_delivery_pending": false,
+      "original_tool_runtime_retention": {
+        "available": false,
+        "debt": "Original full runtime object not persisted; actual delivery ID and saved mathematical results retained. No ritual replay."
+      },
+      "paper_id": "2609.30022v1",
+      "replay_passed": true,
+      "results": {
+        "actual_named_check_calls": 201,
+        "bounds": "m1 0..5; divisor coefficients -2..2; dimensions 8..12; F2 sizes 1..5; orders 2..6/degrees 1..7",
+        "categories": {
+          "associative_defining_system": 3,
+          "coprime_transfer_shadow": 22,
+          "cyclic_triple_cover_canonical_exponent": 1,
+          "derived_coefficient_Tor_shadow": 3,
+          "divisor_pair_obstruction": 16,
+          "duality_and_transfer_degrees": 11,
+          "full_indeterminacy_degree": 54,
+          "global_indeterminacy_detector_shadow": 67,
+          "higher_degree_only_not_existence": 3,
+          "mod_two_middle_input_guard": 1,
+          "order_two_even_transfer_hostile": 1,
+          "order_two_odd_transfer": 4,
+          "perturbation_commutator": 3,
+          "projective_bundle_degree": 5,
+          "rational_torsion_abstention": 1,
+          "triple_sign": 6
+        },
+        "nonclaims": "Free-word and finite linear shadows do not realize the imported geometric detectors or prove any Lawson, Chow, covering, or formality theorem."
+      },
+      "source_programs_executed": false,
+      "static_AST_assert_nodes": 1
+    },
+    "2609.30033v1": {
+      "actual_AST_assert_line_visits": 537,
+      "actual_execution_tool_chunk_id": "d72d1f",
+      "actual_named_check_calls": 537,
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction as Q\nfrom itertools import product\nfrom math import factorial\nCHECK_CALLS=0\nCATEGORIES={}\ndef check(condition,category):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    CATEGORIES[category]=CATEGORIES.get(category,0)+1\n    assert condition,category\ndef matmul(A,B):\n    return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(2))\n                       for j in range(2)) for i in range(2))\ndef inv(A):\n    a,b=A[0];c,d=A[1]\n    return ((d,-b),(-c,a))\ndef transpose(A):\n    return ((A[0][0],A[1][0]),(A[0][1],A[1][1]))\nidentity=((1,0),(0,1))\nfor a,b,c,d in product(range(-2,3),repeat=4):\n    if a*d-b*c!=1:\n        continue\n    A=((a,b),(c,d))\n    check(matmul(A,inv(A))==identity,\"contragredient_matrix\")\n    for z in (Q(1,3),Q(2,3),Q(3,2)):\n        denominator=c*z+d\n        if denominator==0:\n            continue\n        image=(a*z+b)/denominator\n        dual=transpose(inv(A))\n        left=(dual[0][0]-dual[0][1]*z,\n              dual[1][0]-dual[1][1]*z)\n        check(left==(denominator,-denominator*image),\n              \"Hodge_automorphy_factor\")\nfor y in (Q(1,2),Q(1),Q(3,2)):\n    for amplitude in (Q(1),Q(2),Q(3,2)):\n        check(2*y*amplitude*amplitude>0,\"polarization_positive_shadow\")\nfor scale in (Q(1,2),Q(2),Q(3)):\n    for height in (Q(1,3),Q(1),Q(4)):\n        depth=Q(5)\n        new_height=scale*scale*height\n        new_depth=depth/(scale*scale)\n        check((height>1/depth)==(new_height>1/new_depth),\n              \"cusp_normalization_scale\")\nfor q in range(5,41):\n    # acosh(q/2-1)>=asinh(sqrt(q)/2): compare positive coshes.\n    check((Q(q,2)-1)**2-(1+Q(q,4))==Q(q*(q-5),4),\n          \"injectivity_threshold_five\")\n    check(Q(q*(q-5),4)>=0,\"injectivity_threshold_five\")\n    # 4s=sqrt(q+4)-2 >= sqrt(q/5) is equivalent to\n    # sqrt(q+4)<=q/5+2 after positive-sided squaring.\n    check((Q(q,5)+2)**2-(q+4)==Q(q*(q-5),25),\n          \"sparsity_constant_sqrt_five\")\n    check(Q(q*(q-5),25)>=0,\"sparsity_constant_sqrt_five\")\ncheck(Q(4*(4-5),4)<0,\"below_five_hostile\")\nfor n in range(1,5):\n    for volume in (Q(1),Q(3,2),Q(2),Q(5)):\n        q=16*n*volume*(1+n*volume)\n        check(1+q/4==(1+2*n*volume)**2,\n              \"canonical_volume_threshold\")\n        for dimension in range(1,n+1):\n            check(volume**dimension>=volume,\n                  \"canonical_volume_all_dimensions\")\n        # Rational pi surrogates only: integer rounding arithmetic, not\n        # computation of an exact pi-dependent threshold.\n        for p in (Q(22,7),Q(355,113)):\n            first=(4*p)**(2*n)\n            second=(16*n*volume*(1+n*volume))**n\n            ceil=lambda x:-(-x.numerator//x.denominator)\n            floor=lambda x:x.numerator//x.denominator\n            M=max(1+floor(first),ceil(second))\n            cap=ceil((4*p*n*volume)**(2*n))\n            check(M<=cap,\"factorial_cutoff_rounding_shadow\")\n            check(1+floor(first)>5**n,\"threshold_implies_five_shadow\")\nfor size in range(2,9):\n    universal=factorial(size-1)\n    for order in range(1,size):\n        check(universal%order==0,\"factorial_annihilator_shadow\")\n# A=K+D, B=K-(2n-1)D: averaging gives K-(n-1)D.\nfor n in range(1,8):\n    check((Q(1,2)+Q(1,2),Q(1,2)-Q(2*n-1,2))==(1,1-n),\n          \"boundary_twist_convex_combination\")\n# Fixed-height normalization cancels qb, not the height exponent alone.\nfor rho in (Q(1,3),Q(5,4),Q(7,2)):\n    epsilon=Q(1,4)\n    chosen=None\n    for multiplier in range(1,80):\n        d=-(- (multiplier*rho).numerator//(multiplier*rho).denominator)-1\n        if d>=1 and (1+epsilon/2)*multiplier/d<=(1+epsilon)/rho:\n            chosen=(multiplier,d)\n            break\n    check(chosen is not None,\"Veronese_integer_degree\")\n    qb,d=chosen\n    check(Q(qb,2*d)*(1+epsilon/2)<=(1+epsilon)/(2*rho),\n          \"Veronese_height_exponent\")\nfor prime in (3,5,7,11,13):\n    discriminant=4*prime\n    check(discriminant%prime==0 and discriminant%(prime*prime)!=0,\n          \"varying_quadratic_torsor_ramification_shadow\")\nRESULTS={\"categories\":CATEGORIES,\"actual_named_check_calls\":CHECK_CALLS,\n         \"bounds\":\"SL2 integer entries -2..2; rational finite automorphy/cusp fixtures; q5..40; n1..4,V1,3/2,2,5; factorial cutoffs2..8; three rho fixtures\",\n         \"nonclaims\":\"No geometric volume, semisimplicity, cusp lattice, Hwang-To/Arakelov theorem, rational-point count or exact pi-dependent threshold was independently verified. Rational pi surrogates test rounding logic only.\"}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30033v1.py",
+      "code_sha256": "b7acd67adca99b5a6316452e6ceeebb1ba588b3270a557fb6eee219882d84474",
+      "execution_delivery_pending": false,
+      "original_tool_runtime_retention": {
+        "available": false,
+        "debt": "Original full runtime object not persisted; actual delivery ID and saved mathematical results retained. No ritual replay."
+      },
+      "paper_id": "2609.30033v1",
+      "replay_passed": true,
+      "results": {
+        "actual_named_check_calls": 537,
+        "bounds": "SL2 integer entries -2..2; rational finite automorphy/cusp fixtures; q5..40; n1..4,V1,3/2,2,5; factorial cutoffs2..8; three rho fixtures",
+        "categories": {
+          "Hodge_automorphy_factor": 156,
+          "Veronese_height_exponent": 3,
+          "Veronese_integer_degree": 3,
+          "below_five_hostile": 1,
+          "boundary_twist_convex_combination": 7,
+          "canonical_volume_all_dimensions": 40,
+          "canonical_volume_threshold": 16,
+          "contragredient_matrix": 52,
+          "cusp_normalization_scale": 9,
+          "factorial_annihilator_shadow": 28,
+          "factorial_cutoff_rounding_shadow": 32,
+          "injectivity_threshold_five": 72,
+          "polarization_positive_shadow": 9,
+          "sparsity_constant_sqrt_five": 72,
+          "threshold_implies_five_shadow": 32,
+          "varying_quadratic_torsor_ramification_shadow": 5
+        },
+        "nonclaims": "No geometric volume, semisimplicity, cusp lattice, Hwang-To/Arakelov theorem, rational-point count or exact pi-dependent threshold was independently verified. Rational pi surrogates test rounding logic only."
+      },
+      "source_programs_executed": false,
+      "static_AST_assert_nodes": 1
+    },
+    "2609.30035v1": {
+      "actual_AST_assert_line_visits": 533,
+      "actual_execution_tool_chunk_id": "9f470f",
+      "actual_named_categories": 9,
+      "actual_named_check_calls": 533,
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from itertools import combinations,permutations,product\nfrom collections import deque\nCHECK_CALLS=0\nCOUNTS={}\ndef check(category,condition):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    COUNTS[category]=COUNTS.get(category,0)+1\n    assert condition,category\ndef graph(vertices,edges):\n    return {v:{w for a,b in edges for w in ([b] if a==v else [a] if b==v else [])} for v in vertices}\ndef distances(G):\n    D={}\n    for s in G:\n        d={s:0};q=deque([s])\n        while q:\n            v=q.popleft()\n            for w in G[v]:\n                if w not in d:d[w]=d[v]+1;q.append(w)\n        D[s]=d\n    return D\ndef connected(G):\n    return len(distances(G)[next(iter(G))])==len(G)\ndef interval(D,u,v):\n    return {x for x in D if D[u][x]+D[x][v]==D[u][v]}\ndef hull(D,S):\n    S=set(S)\n    while True:\n        T=S.union(*(interval(D,u,v) for u,v in combinations(S,2)))\n        if T==S:return S\n        S=T\ndef convex(D,S):\n    return all(interval(D,u,v)<=S for u,v in combinations(S,2))\ndef properties(G):\n    D=distances(G)\n    H={(u,v):hull(D,{u,v}) for u,v in product(G,repeat=2)}\n    smooth=all(convex(D,{x for x in G if v in interval(D,u,x)}) for u,v in product(G,repeat=2))\n    strong=all(convex(D,{x for x in G if v in H[u,x]}) for u,v in product(G,repeat=2))\n    return smooth,strong,all(convex(D,interval(D,u,v)) for u,v in product(G,repeat=2))\ndef wm(G):\n    D=distances(G)\n    for s in G:\n        for u,v in combinations(G,2):\n            if v in G[u] and D[s][u]==D[s][v]:\n                if not any(D[s][x]==D[s][u]-1 for x in G[u]&G[v]):return False\n            if D[u][v]==2:\n                for w in G[u]&G[v]:\n                    if D[s][u]==D[s][v]==D[s][w]-1:\n                        if not any(D[s][x]==D[s][u]-1 for x in G[u]&G[v]):return False\n    return True\ndef isometric_copy(G,H):\n    D=distances(G);E=distances(H);hv=list(H)\n    for p in permutations(G,len(H)):\n        f=dict(zip(hv,p))\n        if all(D[f[u]][f[v]]==E[u][v] for u,v in combinations(H,2)):return True\n    return False\nK=graph('uvwyx',[('u','v'),('v','y'),('y','w'),('w','x'),('x','v'),('u','w')])\nP=graph('uvwyx',[(u,v) for u in K for v in K[u]]+[('v','w')])\nW=graph('uvxyw',[('u','x'),('x','w'),('w','y'),('y','u'),('u','v'),('v','x'),('v','y')])\nrbase=[('u','v'),('v','x'),('x','a'),('a','y'),('y','w'),('w','b'),('b','u'),('b','a'),('a','w'),('w','x'),('x','b'),('v','a')]\nR2=graph('uvxabwy',rbase)\nR1=graph('uvxabwy',rbase+[('v','b')])\nfor name,G in [('K23',K),('propeller',P),('R1',R1),('R2',R2)]:\n    check('native-forbidden-witness',not properties(G)[0])\ncheck('native-W4-separation',wm(W) and properties(W)==(True,False,False))\ncheck('R2-contains-W4',isometric_copy(R2,W))\nbase=[('1','2'),('2','3'),('3','4'),('4','1'),('1','b'),('4','t'),('t','b'),('b','s'),('s','2'),('s','3'),('t','3')]\nDs={}\nfor name,extra in [('D1',[('1','s'),('1','t'),('s','t')]),('D2',[('1','s'),('1','t')]),('D3',[('s','t')]),('D4',[('1','s')]),('D5',[])]:\n    G=graph('1234bst',base+extra);Ds[name]=G\n    D=distances(G)\n    check('configuration-extensions',D['b']['3']==2 and max(max(d.values()) for d in D.values())==2 and not properties(G)[0])\nC=graph('1234b',[('1','2'),('2','3'),('3','4'),('4','1'),('1','b')])\ncheck('ambient-distance-required',distances(C)['b']['3']==3)\nbad_optional=[]\nfor bits in product((0,1),repeat=3):\n    extra=[e for e,b in zip([('1','s'),('1','t'),('s','t')],bits) if b]\n    G=graph('1234bst',base+extra)\n    excluded=isometric_copy(G,K) or isometric_copy(G,P)\n    if excluded:bad_optional.append(bits)\npattern_report=[]\nfor bits in product((0,1),repeat=3):\n    G=graph('1234bst',base+[e for e,b in zip([('1','s'),('1','t'),('s','t')],bits) if b])\n    matches=[name for name,H in Ds.items() if isometric_copy(G,H)]\n    record={'bits':bits,'weakly_modular':wm(G),'D_isomorphism_matches':matches,'K23_or_propeller':isometric_copy(G,K) or isometric_copy(G,P)}\n    record['source_equivalence_shadow_fails']=record['weakly_modular'] and not matches and not record['K23_or_propeller']\n    pattern_report.append(record)\ncheck('extension-profile-completeness',len(pattern_report)==8 and len({r['bits'] for r in pattern_report})==8)\nsummary={}\nfor n in range(1,5):\n    pairs=list(combinations(range(n),2));nconn=nwm=0\n    for bits in product((0,1),repeat=len(pairs)):\n        G=graph(range(n),[e for e,b in zip(pairs,bits) if b])\n        if not connected(G):continue\n        nconn+=1\n        if not wm(G):continue\n        nwm+=1;D=distances(G)\n        smooth,strong,ci=properties(G)\n        check('bounded-theorem-shadow',smooth and strong and ci)\n        for mask in range(1,1<<n):\n            S={v for v in G if mask>>v&1}\n            induced={v:G[v]&S for v in S}\n            if not connected(induced):continue\n            E=distances(induced)\n            local=all(interval(D,u,v)<=S for u,v in combinations(S,2) if E[u][v]==2)\n            check('bounded-local-global',local==convex(D,S))\n    summary[n]={'connected':nconn,'weakly_modular':nwm}\ncheck('literal-six-seven-debt',len({'u','x','yprime','z','t','v'})==6 and len(R1)==7)\nRESULTS={'categories':COUNTS,'calls':CHECK_CALLS,'small_graph_census':summary,'patterns_with_isometric_K23_or_propeller':bad_optional,'all_optional_pattern_profiles':pattern_report,'native_named_properties':{name:properties(G) for name,G in [('W4minus',W),('K23',K),('propeller',P),('R1',R1),('R2',R2),*Ds.items()]},'scope':'Finite source-edge reconstructions and all connected labelled graphs n<=4 only; no general infinite theorem or clique-topology proof.'}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30035v1.py",
+      "code_sha256": "98c5faf0ee8da64cce2836f7c16c02eec9dfd560854eb9a4ae440e53098c391b",
+      "execution_delivery_pending": false,
+      "original_tool_runtime_retention": {
+        "available": false,
+        "debt": "Original full runtime object not persisted; actual delivery ID and saved mathematical results retained. No ritual replay."
+      },
+      "paper_id": "2609.30035v1",
+      "preexecution_registration_tool_chunk_id": "5cebb3",
+      "replay_passed": true,
+      "results": {
+        "all_optional_pattern_profiles": [
+          {
+            "D_isomorphism_matches": [
+              "D5"
+            ],
+            "K23_or_propeller": false,
+            "bits": [
+              0,
+              0,
+              0
+            ],
+            "source_equivalence_shadow_fails": false,
+            "weakly_modular": false
+          },
+          {
+            "D_isomorphism_matches": [
+              "D3"
+            ],
+            "K23_or_propeller": false,
+            "bits": [
+              0,
+              0,
+              1
+            ],
+            "source_equivalence_shadow_fails": false,
+            "weakly_modular": false
+          },
+          {
+            "D_isomorphism_matches": [
+              "D4"
+            ],
+            "K23_or_propeller": false,
+            "bits": [
+              0,
+              1,
+              0
+            ],
+            "source_equivalence_shadow_fails": false,
+            "weakly_modular": false
+          },
+          {
+            "D_isomorphism_matches": [],
+            "K23_or_propeller": false,
+            "bits": [
+              0,
+              1,
+              1
+            ],
+            "source_equivalence_shadow_fails": true,
+            "weakly_modular": true
+          },
+          {
+            "D_isomorphism_matches": [
+              "D4"
+            ],
+            "K23_or_propeller": false,
+            "bits": [
+              1,
+              0,
+              0
+            ],
+            "source_equivalence_shadow_fails": false,
+            "weakly_modular": false
+          },
+          {
+            "D_isomorphism_matches": [],
+            "K23_or_propeller": false,
+            "bits": [
+              1,
+              0,
+              1
+            ],
+            "source_equivalence_shadow_fails": true,
+            "weakly_modular": true
+          },
+          {
+            "D_isomorphism_matches": [
+              "D2"
+            ],
+            "K23_or_propeller": false,
+            "bits": [
+              1,
+              1,
+              0
+            ],
+            "source_equivalence_shadow_fails": false,
+            "weakly_modular": true
+          },
+          {
+            "D_isomorphism_matches": [
+              "D1"
+            ],
+            "K23_or_propeller": false,
+            "bits": [
+              1,
+              1,
+              1
+            ],
+            "source_equivalence_shadow_fails": false,
+            "weakly_modular": true
+          }
+        ],
+        "calls": 533,
+        "categories": {
+          "R2-contains-W4": 1,
+          "ambient-distance-required": 1,
+          "bounded-local-global": 475,
+          "bounded-theorem-shadow": 44,
+          "configuration-extensions": 5,
+          "extension-profile-completeness": 1,
+          "literal-six-seven-debt": 1,
+          "native-W4-separation": 1,
+          "native-forbidden-witness": 4
+        },
+        "native_named_properties": {
+          "D1": [
+            false,
+            false,
+            false
+          ],
+          "D2": [
+            false,
+            false,
+            false
+          ],
+          "D3": [
+            false,
+            false,
+            true
+          ],
+          "D4": [
+            false,
+            false,
+            false
+          ],
+          "D5": [
+            false,
+            false,
+            true
+          ],
+          "K23": [
+            false,
+            false,
+            false
+          ],
+          "R1": [
+            false,
+            false,
+            false
+          ],
+          "R2": [
+            false,
+            false,
+            false
+          ],
+          "W4minus": [
+            true,
+            false,
+            false
+          ],
+          "propeller": [
+            false,
+            false,
+            true
+          ]
+        },
+        "patterns_with_isometric_K23_or_propeller": [],
+        "scope": "Finite source-edge reconstructions and all connected labelled graphs n<=4 only; no general infinite theorem or clique-topology proof.",
+        "small_graph_census": {
+          "1": {
+            "connected": 1,
+            "weakly_modular": 1
+          },
+          "2": {
+            "connected": 1,
+            "weakly_modular": 1
+          },
+          "3": {
+            "connected": 4,
+            "weakly_modular": 4
+          },
+          "4": {
+            "connected": 38,
+            "weakly_modular": 38
+          }
+        }
+      },
+      "source_programs_executed": false,
+      "static_AST_assert_nodes": 1
+    },
+    "2609.30064v1": {
+      "actual_AST_assert_line_visits": 6554,
+      "actual_execution_delivery": "ae0708",
+      "actual_execution_runtime_object": {
+        "chunk_id": "ae0708",
+        "exit_code": 0,
+        "original_token_count": 1065,
+        "output": "{\n  \"actual_AST_assert_line_visits\": 6554,\n  \"actual_named_categories\": 26,\n  \"actual_named_check_calls\": 6554,\n  \"category_counts\": {\n    \"Machin-pi-guard\": 1,\n    \"P1-cube-backtracking\": 768,\n    \"P2-correction-supported-on-edges\": 1024,\n    \"clique-Boolean-moments\": 256,\n    \"clique-moment-exact-PSD\": 1984,\n    \"clique-nonedge-moments\": 384,\n    \"closed-block-walk-Catalan\": 6,\n    \"dual-slack-exact-PSD\": 960,\n    \"finite-normalization-root-bracket\": 6,\n    \"finite-variance-interval\": 6,\n    \"geometric-deficit-guard\": 30,\n    \"hostile-clique-orientation\": 1,\n    \"hostile-insufficient-dual-lambda\": 1,\n    \"hostile-multiset-parity\": 1,\n    \"hostile-open-walk\": 1,\n    \"hostile-printed-probability-ratio\": 1,\n    \"hostile-printed-slack-boundary\": 1,\n    \"initial-variance-monotonicity\": 12,\n    \"injective-P1-square\": 1024,\n    \"quantitative-probability-guards\": 1,\n    \"quantitative-size-guard\": 1,\n    \"truncated-coefficient-mass\": 3,\n    \"uniform-objective\": 64,\n    \"variance-contraction-guard\": 1,\n    \"variance-partial-fraction\": 16,\n    \"weaker-probability-small-ratio\": 1\n  },\n  \"code_sha256\": \"cf14572da6d40432286c366898a18dec0fb2244e8dbcfb1fbd7407264f9735bf\",\n  \"full_theorem_certification\": false,\n  \"results\": {\n    \"finite_graphs\": {\n      \"all_sign_assignments\": 64,\n      \"degree2\": \"lambda=n, all principal minors exact, clique on G / independent set on complement\",\n      \"n\": 4,\n      \"normalization\": \"P1 squared has A^2/n; P2 is P2_raw/n; finite diagonal is (1-1/n)I\",\n      \"proper_P1_P2_P3\": true\n    },\n    \"hostiles\": {\n      \"cheby_shape_line26\": \"incoming shared vertex falsely triggers printed earlier-intersection exclusion; intended incoming-boundary exclusion does not\",\n      \"complete_n2_clique_moment_12\": \"1/2 violates same-graph independent-set edge constraint\",\n      \"lambda1_MJ2\": \"negative slack determinant -1\",\n      \"repeated_Rademacher_edge\": \"multiplicity2 cancels; set deduplication would not\"\n    },\n    \"quantitative_guard\": {\n      \"DV\": 4,\n      \"n\": \"2^115200\",\n      \"printed_epsilon_log2\": -68719361536,\n      \"printed_log2(n/epsilon)/r\": \"1\",\n      \"r\": \"n^(1/(200DV^2))=2^36\",\n      \"scope\": \"exact symbolic exponent fixture exposes missing quantitative implication; not a theorem counterexample\",\n      \"weaker_epsilon_log2\": -146944,\n      \"weaker_ratio\": \"1/262144\"\n    },\n    \"scope\": {\n      \"automatic_promotions\": 0,\n      \"category_counts\": {\n        \"Machin-pi-guard\": 1,\n        \"P1-cube-backtracking\": 768,\n        \"P2-correction-supported-on-edges\": 1024,\n        \"clique-Boolean-moments\": 256,\n        \"clique-moment-exact-PSD\": 1984,\n        \"clique-nonedge-moments\": 384,\n        \"closed-block-walk-Catalan\": 6,\n        \"dual-slack-exact-PSD\": 960,\n        \"finite-normalization-root-bracket\": 6,\n        \"finite-variance-interval\": 6,\n        \"geometric-deficit-guard\": 30,\n        \"hostile-clique-orientation\": 1,\n        \"hostile-insufficient-dual-lambda\": 1,\n        \"hostile-multiset-parity\": 1,\n        \"hostile-open-walk\": 1,\n        \"hostile-printed-probability-ratio\": 1,\n        \"hostile-printed-slack-boundary\": 1,\n        \"initial-variance-monotonicity\": 12,\n        \"injective-P1-square\": 1024,\n        \"quantitative-probability-guards\": 1,\n        \"quantitative-size-guard\": 1,\n        \"truncated-coefficient-mass\": 3,\n        \"uniform-objective\": 64,\n        \"variance-contraction-guard\": 1,\n        \"variance-partial-fraction\": 16,\n        \"weaker-probability-small-ratio\": 1\n      },\n      \"full_theorem_certification\": false,\n      \"named_categories\": 26,\n      \"named_check_calls\": 6554,\n      \"source_program_executions\": 0\n    },\n    \"variance\": {\n      \"D\": [\n        2,\n        4,\n        6\n      ],\n      \"method\": \"Machin identity plus alternating Taylor remainder\",\n      \"p_is\": \"1/pi^2 enclosed, no pi float substituted\",\n      \"pi_enclosure\": [\n        \"3367720447004809249690544948/1071978712185331878662109375\",\n        \"5011401025815631177877816/1595178490148162841796875\"\n      ],\n      \"scope\": \"finite source-coefficient interval, algebraic root bracket, deficit and monotonicity fixtures; no infinite construction certified\",\n      \"t\": [\n        1,\n        2\n      ]\n    }\n  },\n  \"source_program_executions\": 0,\n  \"static_AST_assert_nodes\": 1\n}\n",
+        "wall_time_seconds": 0.431330002
+      },
+      "actual_named_categories": 26,
+      "actual_named_check_calls": 6554,
+      "authority": "independently reconstructed bounded controls only",
+      "category_counts": {
+        "Machin-pi-guard": 1,
+        "P1-cube-backtracking": 768,
+        "P2-correction-supported-on-edges": 1024,
+        "clique-Boolean-moments": 256,
+        "clique-moment-exact-PSD": 1984,
+        "clique-nonedge-moments": 384,
+        "closed-block-walk-Catalan": 6,
+        "dual-slack-exact-PSD": 960,
+        "finite-normalization-root-bracket": 6,
+        "finite-variance-interval": 6,
+        "geometric-deficit-guard": 30,
+        "hostile-clique-orientation": 1,
+        "hostile-insufficient-dual-lambda": 1,
+        "hostile-multiset-parity": 1,
+        "hostile-open-walk": 1,
+        "hostile-printed-probability-ratio": 1,
+        "hostile-printed-slack-boundary": 1,
+        "initial-variance-monotonicity": 12,
+        "injective-P1-square": 1024,
+        "quantitative-probability-guards": 1,
+        "quantitative-size-guard": 1,
+        "truncated-coefficient-mass": 3,
+        "uniform-objective": 64,
+        "variance-contraction-guard": 1,
+        "variance-partial-fraction": 16,
+        "weaker-probability-small-ratio": 1
+      },
+      "code": "from fractions import Fraction as F\nfrom itertools import product, combinations\nfrom math import comb\nCHECK_CALLS=0\nCOUNTS={}\nRESULTS={}\ndef check(category, condition):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    COUNTS[category]=COUNTS.get(category,0)+1\n    assert condition, category\ndef matmul(A,B):\n    return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]\ndef determinant(A):\n    A=[[F(x) for x in row] for row in A]\n    out=F(1)\n    for j in range(len(A)):\n        pivot=next((i for i in range(j,len(A)) if A[i][j]),None)\n        if pivot is None:return F(0)\n        if pivot!=j:A[j],A[pivot]=A[pivot],A[j];out=-out\n        q=A[j][j];out*=q\n        for i in range(j+1,len(A)):\n            f=A[i][j]/q\n            for k in range(j+1,len(A)):A[i][k]-=f*A[j][k]\n    return out\ndef principal_minors(A):\n    for size in range(1,len(A)+1):\n        for S in combinations(range(len(A)),size):\n            yield determinant([[A[i][j] for j in S] for i in S])\nn=4\nedges=list(combinations(range(n),2))\nfor signs in product((-1,1),repeat=len(edges)):\n    A=[[0]*n for _ in range(n)]\n    for (i,j),s in zip(edges,signs):A[i][j]=A[j][i]=s\n    A2=matmul(A,A);A3=matmul(A2,A)\n    P2=[[sum(A[i][k]*A[k][j] for k in range(n) if len({i,k,j})==3) for j in range(n)] for i in range(n)]\n    P3=[[sum(A[i][k]*A[k][l]*A[l][j] for k in range(n) for l in range(n) if len({i,k,l,j})==4) for j in range(n)] for i in range(n)]\n    C=[[F((1+A[i][j])*P2[i][j],n) for j in range(n)] for i in range(n)]\n    for i,j in product(range(n),repeat=2):\n        check('injective-P1-square',A2[i][j]==P2[i][j]+(n-1)*(i==j))\n        check('P2-correction-supported-on-edges',C[i][j]==0 if i==j or A[i][j]==-1 else True)\n        if i!=j:check('P1-cube-backtracking',A3[i][j]==P3[i][j]+(2*n-3)*A[i][j])\n    M=[[1 if i==j else -A[i][j] for j in range(n)] for i in range(n)]\n    lam=n\n    Q=[[F(i==j)-F(M[i][j],lam) for j in range(n)] for i in range(n)]\n    z=F(1,lam)\n    H=[[F(1)]+[z]*n]+[[z]+[z*z+z*Q[i][j] for j in range(n)] for i in range(n)]\n    for minor in principal_minors(Q):check('dual-slack-exact-PSD',minor>=0)\n    for minor in principal_minors(H):check('clique-moment-exact-PSD',minor>=0)\n    for i in range(n):\n        check('clique-Boolean-moments',H[i+1][i+1]==H[0][i+1]==z)\n        for j in range(n):\n            if i!=j and A[i][j]==-1:check('clique-nonedge-moments',H[i+1][j+1]==0)\n    check('uniform-objective',sum(H[0][1:])==F(n,lam))\nRESULTS['finite_graphs']={'n':n,'all_sign_assignments':2**len(edges),'proper_P1_P2_P3':True,'normalization':'P1 squared has A^2/n; P2 is P2_raw/n; finite diagonal is (1-1/n)I','degree2':'lambda=n, all principal minors exact, clique on G / independent set on complement'}\ncheck('hostile-clique-orientation',F(2,2**2)!=0)\ncheck('hostile-insufficient-dual-lambda',determinant([[0,-1],[-1,0]])<0)\ncheck('hostile-multiset-parity',(-1)**2==1 and (-1)!=1)\nincoming,outgoing=1,2\nearlier={1};vertices={1,2}\ncheck('hostile-printed-slack-boundary',bool(earlier&(vertices-{outgoing})) and not bool(earlier&(vertices-{incoming})))\nRESULTS['hostiles']={'complete_n2_clique_moment_12':'1/2 violates same-graph independent-set edge constraint','lambda1_MJ2':'negative slack determinant -1','repeated_Rademacher_edge':'multiplicity2 cancels; set deduplication would not','cheby_shape_line26':'incoming shared vertex falsely triggers printed earlier-intersection exclusion; intended incoming-boundary exclusion does not'}\ndef atan_interval(x,N):\n    s=sum(((-1)**k*x**(2*k+1)/F(2*k+1) for k in range(N)),F(0))\n    next_term=(-1)**N*x**(2*N+1)/F(2*N+1)\n    return min(s,s+next_term),max(s,s+next_term)\na,b=atan_interval(F(1,5),8)\nc,d=atan_interval(F(1,239),2)\npi_lo,pi_hi=16*a-4*d,16*b-4*c\ncheck('Machin-pi-guard',F(31415,10000)<pi_lo<pi_hi<F(31416,10000))\np_lo,p_hi=1/pi_hi**2,1/pi_lo**2\nbeta_lo,beta_hi=16*p_lo-1,16*p_hi-1\ncheck('variance-contraction-guard',0<beta_lo<beta_hi<1)\nfor j in range(2,34,2):\n    check('variance-partial-fraction',F(j,(j-1)**2*(j+3)**2)==F(1,32)*(F(1,j-1)-F(1,j+3))+F(1,16*(j-1)**2)-F(3,16*(j+3)**2))\ndef coefficients(D,p):\n    return {j:F(64)*p/F((j-1)**2*(j+3)**2) for j in range(2,D+1,2)}\ndef iterate(a,coeff,t):\n    s=a\n    for _ in range(t):s=a+sum((b*s**j for j,b in coeff.items()),F(0))\n    return s\nfor D in (2,4,6):\n    coeff_lo,coeff_hi=coefficients(D,p_lo),coefficients(D,p_hi)\n    a_lo,a_hi=F(64,9)*p_lo,F(64,9)*p_hi\n    check('truncated-coefficient-mass',a_hi+sum(coeff_hi.values())<1)\n    for t in (1,2):\n        low=iterate(a_lo,coeff_lo,t)\n        high=iterate(a_hi,coeff_hi,t)\n        check('finite-variance-interval',0<low<=high<1)\n        upper_a=a_hi+1-low\n        check('finite-normalization-root-bracket',iterate(a_lo,coeff_hi,t)<1<=iterate(upper_a,coeff_lo,t))\n    for x in (F(0),F(1,4),F(1,2),F(3,4),F(1)):\n        for j in coeff_hi:\n            check('geometric-deficit-guard',1-x<=1-x**j<=j*(1-x))\n    for aa,bb in ((F(1,2),F(3,5)),(F(7,10),F(4,5))):\n        for t in (1,2):check('initial-variance-monotonicity',iterate(bb,coeff_lo,t)-iterate(aa,coeff_lo,t)>=bb-aa)\nRESULTS['variance']={'pi_enclosure':[str(pi_lo),str(pi_hi)],'method':'Machin identity plus alternating Taylor remainder','p_is':'1/pi^2 enclosed, no pi float substituted','D':[2,4,6],'t':[1,2],'scope':'finite source-coefficient interval, algebraic root bracket, deficit and monotonicity fixtures; no infinite construction certified'}\nfor m in range(0,6):\n    dyck=sum(1 for word in product((1,-1),repeat=2*m) if sum(word)==0 and all(sum(word[:k])>=0 for k in range(1,2*m+1)))\n    check('closed-block-walk-Catalan',dyck==comb(2*m,m)//(m+1))\ncheck('hostile-open-walk',sum((1,1,-1))!=0)\nDV,k=4,36\nlog2_n=200*DV**2*k\nr=2**k\nroot_r=2**(k//2)\ncheck('quantitative-size-guard',log2_n>=400*DV**2*4)\ncheck('quantitative-probability-guards',log2_n-r<0 and log2_n-root_r<0)\ncheck('hostile-printed-probability-ratio',F(r,r)==1 and F(r,r)>F(1,root_r))\ncheck('weaker-probability-small-ratio',F(root_r,r)==F(1,root_r)<F(1,1000))\nRESULTS['quantitative_guard']={'DV':DV,'n':'2^'+str(log2_n),'r':'n^(1/(200DV^2))=2^36','printed_epsilon_log2':log2_n-r,'printed_log2(n/epsilon)/r':'1','weaker_epsilon_log2':log2_n-root_r,'weaker_ratio':str(F(1,root_r)),'scope':'exact symbolic exponent fixture exposes missing quantitative implication; not a theorem counterexample'}\nRESULTS['scope']={'source_program_executions':0,'automatic_promotions':0,'full_theorem_certification':False,'named_check_calls':CHECK_CALLS,'named_categories':len(COUNTS),'category_counts':COUNTS}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30064v1-resume0192.py",
+      "code_sha256": "cf14572da6d40432286c366898a18dec0fb2244e8dbcfb1fbd7407264f9735bf",
+      "execution_delivery_pending": false,
+      "original_tool_runtime_retention": "full literal returned object saved immediately; no reconstructed runtime fields",
+      "paper_id": "2609.30064v1",
+      "replay_passed": true,
+      "results": {
+        "finite_graphs": {
+          "all_sign_assignments": 64,
+          "degree2": "lambda=n, all principal minors exact, clique on G / independent set on complement",
+          "n": 4,
+          "normalization": "P1 squared has A^2/n; P2 is P2_raw/n; finite diagonal is (1-1/n)I",
+          "proper_P1_P2_P3": true
+        },
+        "hostiles": {
+          "cheby_shape_line26": "incoming shared vertex falsely triggers printed earlier-intersection exclusion; intended incoming-boundary exclusion does not",
+          "complete_n2_clique_moment_12": "1/2 violates same-graph independent-set edge constraint",
+          "lambda1_MJ2": "negative slack determinant -1",
+          "repeated_Rademacher_edge": "multiplicity2 cancels; set deduplication would not"
+        },
+        "quantitative_guard": {
+          "DV": 4,
+          "n": "2^115200",
+          "printed_epsilon_log2": -68719361536,
+          "printed_log2(n/epsilon)/r": "1",
+          "r": "n^(1/(200DV^2))=2^36",
+          "scope": "exact symbolic exponent fixture exposes missing quantitative implication; not a theorem counterexample",
+          "weaker_epsilon_log2": -146944,
+          "weaker_ratio": "1/262144"
+        },
+        "scope": {
+          "automatic_promotions": 0,
+          "category_counts": {
+            "Machin-pi-guard": 1,
+            "P1-cube-backtracking": 768,
+            "P2-correction-supported-on-edges": 1024,
+            "clique-Boolean-moments": 256,
+            "clique-moment-exact-PSD": 1984,
+            "clique-nonedge-moments": 384,
+            "closed-block-walk-Catalan": 6,
+            "dual-slack-exact-PSD": 960,
+            "finite-normalization-root-bracket": 6,
+            "finite-variance-interval": 6,
+            "geometric-deficit-guard": 30,
+            "hostile-clique-orientation": 1,
+            "hostile-insufficient-dual-lambda": 1,
+            "hostile-multiset-parity": 1,
+            "hostile-open-walk": 1,
+            "hostile-printed-probability-ratio": 1,
+            "hostile-printed-slack-boundary": 1,
+            "initial-variance-monotonicity": 12,
+            "injective-P1-square": 1024,
+            "quantitative-probability-guards": 1,
+            "quantitative-size-guard": 1,
+            "truncated-coefficient-mass": 3,
+            "uniform-objective": 64,
+            "variance-contraction-guard": 1,
+            "variance-partial-fraction": 16,
+            "weaker-probability-small-ratio": 1
+          },
+          "full_theorem_certification": false,
+          "named_categories": 26,
+          "named_check_calls": 6554,
+          "source_program_executions": 0
+        },
+        "variance": {
+          "D": [
+            2,
+            4,
+            6
+          ],
+          "method": "Machin identity plus alternating Taylor remainder",
+          "p_is": "1/pi^2 enclosed, no pi float substituted",
+          "pi_enclosure": [
+            "3367720447004809249690544948/1071978712185331878662109375",
+            "5011401025815631177877816/1595178490148162841796875"
+          ],
+          "scope": "finite source-coefficient interval, algebraic root bracket, deficit and monotonicity fixtures; no infinite construction certified",
+          "t": [
+            1,
+            2
+          ]
+        }
+      },
+      "source_programs_executed": 0,
+      "static_AST_assert_nodes": 1
+    },
+    "2609.30068v1": {
+      "actual_AST_assert_line_visits": 3214,
+      "actual_execution_tool_chunk_id": "260ca7",
+      "actual_named_check_calls": 3214,
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from itertools import permutations, product\nfrom math import comb\nfrom fractions import Fraction as F\nfrom collections import Counter\nCHECK_CALLS=0\nCATEGORIES=Counter()\ndef check(ok,kind):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    CATEGORIES[kind]+=1\n    assert ok,kind\ndef mul(a,b):\n    c=[0]*(len(a)+len(b)-1)\n    for i,x in enumerate(a):\n        for j,y in enumerate(b):c[i+j]+=x*y\n    while len(c)>1 and not c[-1]:c.pop()\n    return tuple(c)\ndef factor(m,eta):\n    c=[comb(m,j) if j%2==eta else 0 for j in range(m+1)]\n    while len(c)>1 and not c[-1]:c.pop()\n    return tuple(c)\ndef graph(p):\n    a=(0,)+tuple(p)+(len(p)+1,)\n    arcs=[tuple(sorted((a[i],a[i+1]))) for i in range(len(p)+1)]\n    edges=[(i,j) for i in range(len(arcs)) for j in range(i) if\n           (arcs[i][0]<arcs[j][0]<arcs[i][1]<arcs[j][1] or\n            arcs[j][0]<arcs[i][0]<arcs[j][1]<arcs[i][1])]\n    adj=[[] for _ in arcs]\n    for i,j in edges:adj[i].append(j);adj[j].append(i)\n    comp=[-1]*len(arcs);q=0\n    for i in range(len(arcs)):\n        if comp[i]>=0:continue\n        comp[i]=q;todo=[i]\n        while todo:\n            u=todo.pop()\n            for w in adj[u]:\n                if comp[w]<0:comp[w]=q;todo.append(w)\n        q+=1\n    spine=list(zip(comp,comp[1:]))\n    cols=[c for c in product((0,1),repeat=len(arcs)) if c[0]==1\n          and all(c[i]!=c[j] for i,j in edges)]\n    return q,spine,cols\ndef cycles(q,edges):\n    adj=[[] for _ in range(q)]\n    for i,(u,v) in enumerate(edges):adj[u].append((v,i));adj[v].append((u,i))\n    found=set()\n    def dfs(start,u,seen,used):\n        for v,e in adj[u]:\n            if e in used:continue\n            if v==start:found.add(frozenset(used+(e,)))\n            elif v not in seen:dfs(start,v,seen|{v},used+(e,))\n    for v in range(q):dfs(v,v,{v},())\n    return found\ndef tangency(p):\n    q,es,cols=graph(p)\n    cy=cycles(q,es)\n    check(all(sum(e in c for c in cy)<=1 for e in range(len(es))),'cactus_n_le5_and_fixtures')\n    if not cols:return (0,)\n    check(len(cols)==2**(q-1),'normalized_coloring_count')\n    vectors={tuple(1^c[i]^c[i+1] for i in range(len(p))) for c in cols}\n    cuts={tuple(x[u]^x[v] for u,v in es) for x in product((0,1),repeat=q)}\n    base=tuple(1^cols[0][i]^cols[0][i+1] for i in range(len(p)))\n    check(vectors=={tuple(a^b for a,b in zip(base,z)) for z in cuts},'affine_cut_coset')\n    count=Counter(sum(z) for z in vectors)\n    poly=tuple(count[i] for i in range(max(count)+1))\n    used=set().union(*cy) if cy else set()\n    f=(1,)\n    for e in set(range(len(es)))-used:f=mul(f,(1,1))\n    for c in cy:f=mul(f,factor(len(c),sum(base[e] for e in c)%2))\n    check(poly==f,'signed_block_factorization')\n    mn,mx=min(count),max(count);mean=sum(F(k*v,len(cols)) for k,v in count.items())\n    var=sum(F(v,len(cols))*(k-mean)**2 for k,v in count.items())\n    check(F(mx-mn,4)<=var<=F(mx-mn,2),'variance_range_bounds')\n    lp=sum(u==v and base[e]==0 for e,(u,v) in enumerate(es))\n    lm=sum(u==v and base[e]==1 for e,(u,v) in enumerate(es))\n    check(mean==F(len(p)+lm-lp,2),'mean_loop_correction')\n    check(mn+q-1<=len(p),'minimum_plus_rank')\n    return poly\nsmall=[]\nfor n in range(1,6):\n    polys=[tangency(p) for p in permutations(range(1,n+1))]\n    ss=sum(p!=(0,) for p in polys);mm=sum(p[0]==1 for p in polys)\n    gg=sum(graph(p)[2]!=[] and all(set(p[:k])!=set(range(1,k+1)) for k in range(1,n))\n           for p in permutations(range(1,n+1)))\n    check((ss,mm,gg)==[(1,1,1),(2,1,1),(6,2,3),(21,3,10),(84,8,41)][n-1],'enumeration_n_le5')\n    small.append((n,ss,mm,gg))\nfixtures=[((2,4,1,3,5,6),(0,)),((1,2,3,4,5,6),tuple(comb(6,j) for j in range(7))),\n          ((3,6,4,2,5,1),(0,0,0,0,0,1)),((3,2,1,6,5,4),(1,0,6,0,9)),\n          ((4,5,6,2,3,1),(0,2,0,6)),((6,3,4,5,1,2),(0,2,0,6)),\n          ((1,4,3,2),(1,1,3,3)),\n          ((3,2,1,6,5,4,9,8,7,11,12,10),(0,0,2,0,18,0,54,0,54))]\nfor p,f in fixtures:check(tangency(p)==f,'printed_polynomial_fixtures')\nfor p in permutations(range(1,5)):\n    inv=tuple(p.index(i)+1 for i in range(1,5));rev=tuple(5-x for x in p[::-1])\n    check(tangency(p)==tangency(inv)==tangency(rev),'inverse_reverse_complement_n4')\nfor n in range(1,4):\n    for m in range(1,4):\n        for p in permutations(range(1,n+1)):\n            for t in permutations(range(1,m+1)):\n                check(tangency(p+tuple(n+x for x in t))==mul(tangency(p),tangency(t)),'direct_sum_n_m_le3')\nfor m in range(1,10):\n    check(factor(2*m,(2*m-1)%2)==tuple(2*x for x in mul(factor(m,(m-1)%2),factor(m,m%2))),'doubling_factor_identity')\nfor length in range(2,11):\n    for eta in (0,1):\n        a=factor(length,eta);mass=sum(a);mean=sum(F(j*x,mass) for j,x in enumerate(a))\n        var=sum(F(x,mass)*(j-mean)**2 for j,x in enumerate(a))\n        if length>=3:check(var==F(length,4),'conditioned_binomial_variance')\ncheck(1**2<1*3,'nonEulerian_not_logconcavity_hostile')\ng=[0,1,1,3,10,41,181,861,4295,22264,118947,651465,3642759,20730797,119779547,\n   701259531,4153476304,24854788513,150105419419,914044681124,5607630602158,\n   34636704299035,215269557208478,1345531555533771,8454227740602060]\nprinted_s=[1,1,2,6,21,84,365,1696,8287,42146,221383,1194310,6588823,37048242,\n           211762404,1227800670,7208589543,42794919790,256585250332,1552128503360,\n           9464640534050,58135013155354,359458448025994,2236108374178094,13988018295583591]\ns=[1]\nfor n in range(1,25):\n    s.append(sum(g[k]*s[n-k] for k in range(1,n+1)))\n    check(s[-1]==printed_s[n],'printed_table_recurrence_only')\nz=F(1000000,5048565)\nG=sum(g[n]*z**n for n in range(1,25))+2*g[24]*z**25/(1-2*z)\ncheck(0<z<F(1,2) and G>1,'conditional_rational_growth_lower_bound')\nfor k in range(1,8):\n    catalan=lambda j:comb(2*j,j)//(j+1)\n    check(sum(comb(2*k,2*j)*catalan(j)*catalan(k-j) for j in range(k+1))\n          ==catalan(k)*catalan(k+1),'Catalan_colored_matching_identity')\nRESULTS={'categories':dict(CATEGORIES),'named_check_calls':CHECK_CALLS,'small_counts':small,\n         'conditional_growth_G_minus1_positive':G>1,\n         'limits':'Only bounded discrete controls; g_6..g_24 assumed from printed table, not independently enumerated; no topology, CLT, cyclotomic completeness or asymptotic theorem certified.'}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30068v1.py",
+      "code_sha256": "61abb4a0ef57f52163a5e602e0c5ccb032d49823fcec5d5b5b12a3890028f60c",
+      "execution_delivery_pending": false,
+      "original_tool_runtime_retention": {
+        "available": false,
+        "debt": "Original full runtime object not persisted; actual delivery ID and saved mathematical results retained. No ritual replay."
+      },
+      "paper_id": "2609.30068v1",
+      "replay_passed": true,
+      "results": {
+        "categories": {
+          "Catalan_colored_matching_identity": 7,
+          "affine_cut_coset": 427,
+          "cactus_n_le5_and_fixtures": 476,
+          "conditional_rational_growth_lower_bound": 1,
+          "conditioned_binomial_variance": 16,
+          "direct_sum_n_m_le3": 81,
+          "doubling_factor_identity": 9,
+          "enumeration_n_le5": 5,
+          "inverse_reverse_complement_n4": 24,
+          "mean_loop_correction": 427,
+          "minimum_plus_rank": 427,
+          "nonEulerian_not_logconcavity_hostile": 1,
+          "normalized_coloring_count": 427,
+          "printed_polynomial_fixtures": 8,
+          "printed_table_recurrence_only": 24,
+          "signed_block_factorization": 427,
+          "variance_range_bounds": 427
+        },
+        "conditional_growth_G_minus1_positive": true,
+        "limits": "Only bounded discrete controls; g_6..g_24 assumed from printed table, not independently enumerated; no topology, CLT, cyclotomic completeness or asymptotic theorem certified.",
+        "named_check_calls": 3214,
+        "small_counts": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            6,
+            2,
+            3
+          ],
+          [
+            4,
+            21,
+            3,
+            10
+          ],
+          [
+            5,
+            84,
+            8,
+            41
+          ]
+        ]
+      },
+      "source_programs_executed": false,
+      "static_AST_assert_nodes": 1
+    },
+    "2609.30086v1": {
+      "actual_AST_assert_line_visits": 4829,
+      "actual_execution_runtime_object": {
+        "chunk_id": "ff7654",
+        "exit_code": 0,
+        "original_token_count": 36,
+        "output": "{\"all_passed\": true, \"families\": 5, \"family_keys\": [\"L_degree_two_fixtures\", \"categories\", \"check_calls\", \"connected_2_by_3_shapes\", \"scope\"]}\n",
+        "wall_time_seconds": 0.158718442
+      },
+      "actual_execution_tool_chunk_id": "ff7654",
+      "actual_named_categories": 12,
+      "actual_named_check_calls": 4829,
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from collections import Counter, deque\nfrom itertools import combinations\nCHECK_CALLS=0\nCATEGORIES=Counter()\ndef ck(condition, category):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    CATEGORIES[category]+=1\n    assert condition, category\ndef cells_dilate(P,m,n):\n    return {(m*x+i,n*y+j) for x,y in P for i in range(m) for j in range(n)}\ndef vertices(P):\n    return {(x+i,y+j) for x,y in P for i,j in ((0,0),(1,0),(0,1),(1,1))}\ndef connected(P,king=False):\n    if not P:return False\n    steps=[(1,0),(-1,0),(0,1),(0,-1)]\n    if king:steps += [(1,1),(1,-1),(-1,1),(-1,-1)]\n    seen={next(iter(P))};todo=list(seen)\n    while todo:\n        x,y=todo.pop()\n        for a,b in steps:\n            w=(x+a,y+b)\n            if w in P and w not in seen:seen.add(w);todo.append(w)\n    return seen==P\ndef hole_components(P):\n    if not P:return []\n    xs=[x for x,y in P];ys=[y for x,y in P]\n    a,b,c,d=min(xs)-1,max(xs)+1,min(ys)-1,max(ys)+1\n    unseen={(x,y) for x in range(a,b+1) for y in range(c,d+1)}-P\n    holes=[]\n    while unseen:\n        seed=min(unseen);seen={seed};todo=[seed];unseen.remove(seed)\n        while todo:\n            x,y=todo.pop()\n            for w in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):\n                if w in unseen:unseen.remove(w);seen.add(w);todo.append(w)\n        if all(a<x<b and c<y<d for x,y in seen):holes.append(seen)\n    return sorted(holes,key=lambda H:(len(H),sorted(H)))\ndef tensor(P,Q):\n    width=max(x for x,y in Q)+1;height=max(y for x,y in Q)+1\n    return {(width*x+a,height*y+b) for x,y in P for a,b in Q}\ngrid=[(x,y) for x in range(3) for y in range(2)]\nconnected_count=0\nfor mask in range(1,1<<len(grid)):\n    P={grid[i] for i in range(len(grid)) if mask>>i&1}\n    if not connected(P):continue\n    connected_count+=1\n    for m in range(1,4):\n        for n in range(1,4):\n            Q=cells_dilate(P,m,n)\n            ck(len(Q)==m*n*len(P),'rank_and_connectivity')\n            ck(connected(Q),'rank_and_connectivity')\n            ck({(m*x,n*y) for x,y in vertices(P)}<=vertices(Q),'scaled_vertices')\n            for A in P:\n                singleton={A};rest=P-singleton\n                ck(Q==cells_dilate(singleton,m,n)|cells_dilate(rest,m,n),'cell_partition')\n                ck(not cells_dilate(singleton,m,n)&cells_dilate(rest,m,n),'cell_partition')\n            coarse_holes=hole_components(P);fine_holes=hole_components(Q)\n            ck([len(H) for H in fine_holes]==[m*n*len(H) for H in coarse_holes],'finite_hole_projection')\nring={(x,y) for x in range(3) for y in range(3)}-{(1,1)}\nfor m in range(1,4):\n    for n in range(1,4):\n        Q=cells_dilate(ring,m,n)\n        ck(len(hole_components(Q))==1 and len(hole_components(Q)[0])==m*n,'ring_hole')\nP={(1,1),(2,1),(0,0),(1,0)}\nQ={(0,2),(0,1),(1,1),(0,0)}\nPQ=tensor(P,Q);QP=tensor(Q,P)\nck(len(PQ)==len(QP)==16 and PQ!=QP,'tensor_noncommutativity')\nck(connected(PQ) and not connected(QP) and connected(QP,True),'tensor_edge_vs_king')\na=(2,3);b=(2,5)\nactual_edges=[((2,y),(2,y+1)) for y in range(a[1],b[1])]\nprinted_edges=[((2,a[1]+i),(2,a[1]+i+1)) for i in range(b[1])]\nck(len(actual_edges)==2 and len(printed_edges)==5,'translated_interval_index')\nck(printed_edges[-1][1] not in {(2,y) for y in range(3,6)},'translated_interval_index')\nck(len({1,2})==len({3,4}) and not {1,2}<={3,4},'rank_not_inclusion')\ndef edge_labels(P):\n    V=vertices(P);horizontal=set();vertical=set()\n    for x,y in P:\n        horizontal.update({((x,y),(x+1,y)),((x,y+1),(x+1,y+1))})\n        vertical.update({((x,y),(x,y+1)),((x+1,y),(x+1,y+1))})\n    labels=[]\n    for edges in (horizontal,vertical):\n        remaining=set(V);lab={};index=0\n        adj={v:set() for v in V}\n        for u,v in edges:adj[u].add(v);adj[v].add(u)\n        while remaining:\n            seed=min(remaining);seen={seed};todo=[seed];remaining.remove(seed)\n            while todo:\n                u=todo.pop()\n                for v in adj[u]:\n                    if v in remaining:remaining.remove(v);seen.add(v);todo.append(v)\n            for v in seen:lab[v]=index\n            index+=1\n        labels.append((lab,index))\n    return labels\nquadratic_fibers=[]\nfor m,n in ((1,1),(2,1),(1,2),(2,2)):\n    R=cells_dilate(ring,m,n);V=sorted(vertices(R));(h,nh),(v,nv)=edge_labels(R)\n    marked=vertices(cells_dilate({(0,0)},m,n))\n    def image(z):\n        e=[0]*(nh+nv+1);e[h[z]]=1;e[nh+v[z]]=1;e[-1]=int(z in marked);return tuple(e)\n    images={z:image(z) for z in V};fibers={}\n    for i,x in enumerate(V):\n        for y in V[i:]:\n            key=tuple(a+b for a,b in zip(images[x],images[y]))\n            fibers.setdefault(key,[]).append((x,y))\n    collisions=0\n    for pairs in fibers.values():\n        for first,second in combinations(pairs,2):\n            corners=set(first+second)\n            ck(len(corners)==4,'L_degree_two_kernel')\n            xs=sorted({x for x,y in corners});ys=sorted({y for x,y in corners})\n            ck(len(xs)==len(ys)==2,'L_degree_two_kernel')\n            box={(x,y) for x in range(xs[0],xs[1]) for y in range(ys[0],ys[1])}\n            ck(box<=R,'L_degree_two_kernel');collisions+=1\n    quadratic_fibers.append([m,n,len(V),collisions])\ndef mono(*names):return tuple(sorted(names))\ndef plus(A,B):\n    C=Counter(A);C.update(B);return Counter({k:v for k,v in C.items() if v})\nF=Counter({mono('p','v1','v2'):1,mono('q','u1','u2'):-1})\nreplacement=Counter({mono('p','g','h'):1,mono('q','u1','u2'):-1})\ncorrection=Counter({mono('p','v1','v2'):1,mono('p','g','h'):-1})\nck(plus(replacement,correction)==F,'quadratic_replacement_identity')\nck(mono('p','v1','v2')!=mono('p','g','h'),'quadratic_replacement_identity')\nck((3*2+1)==7 and (3*2)==6,'closed_edge_endpoint_count')\nRESULTS={'categories':dict(sorted(CATEGORIES.items())),'check_calls':CHECK_CALLS,'connected_2_by_3_shapes':connected_count,'L_degree_two_fixtures':quadratic_fibers,'scope':'Independent finite cell/toric shadows; no primality or ZZW theorem certification.'}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30086v1.py",
+      "code_sha256": "0958abd9cb17fa5f8adf771c5656cc644e31c6ae5ea1d7497f85da1c76f7d7f9",
+      "execution_delivery_pending": false,
+      "paper_id": "2609.30086v1",
+      "replay_passed": true,
+      "results": {
+        "L_degree_two_fixtures": [
+          [
+            1,
+            1,
+            16,
+            20
+          ],
+          [
+            2,
+            1,
+            28,
+            66
+          ],
+          [
+            1,
+            2,
+            28,
+            66
+          ],
+          [
+            2,
+            2,
+            48,
+            216
+          ]
+        ],
+        "categories": {
+          "L_degree_two_kernel": 1104,
+          "cell_partition": 2268,
+          "closed_edge_endpoint_count": 1,
+          "finite_hole_projection": 360,
+          "quadratic_replacement_identity": 2,
+          "rank_and_connectivity": 720,
+          "rank_not_inclusion": 1,
+          "ring_hole": 9,
+          "scaled_vertices": 360,
+          "tensor_edge_vs_king": 1,
+          "tensor_noncommutativity": 1,
+          "translated_interval_index": 2
+        },
+        "check_calls": 4829,
+        "connected_2_by_3_shapes": 40,
+        "scope": "Independent finite cell/toric shadows; no primality or ZZW theorem certification."
+      },
+      "source_programs_executed": false,
+      "static_AST_assert_nodes": 1
+    },
+    "2609.30097v1": {
+      "actual_AST_assert_line_visits": 11507,
+      "actual_execution_runtime_object": {
+        "chunk_id": "914568",
+        "exit_code": 0,
+        "original_token_count": 26,
+        "output": "{\"all_passed\": true, \"families\": 4, \"family_keys\": [\"area_five\", \"categories\", \"check_calls\", \"scope\"]}\n",
+        "wall_time_seconds": 0.238828282
+      },
+      "actual_execution_tool_chunk_id": "914568",
+      "actual_named_categories": 21,
+      "actual_named_check_calls": 11507,
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from collections import Counter\nfrom fractions import Fraction\nfrom itertools import product\nfrom math import comb,factorial\nCHECK_CALLS=0\nCATEGORIES=Counter()\ndef ck(condition,category):\n    global CHECK_CALLS\n    CHECK_CALLS+=1;CATEGORIES[category]+=1\n    assert condition,category\ndef choose(n,k):\n    if n==k==-1:return 1\n    return comb(n,k) if 0<=k<=n else 0\ndef cat(n):return comb(2*n,n)//(n+1)\ndef phi(a):\n    if not a:return None\n    rho=min(a);k=max(i for i,x in enumerate(a) if x==rho)\n    return (rho,phi(tuple(x-rho for x in a[:k])),phi(tuple(x-rho-1 for x in a[k+1:])))\ndef inverse(T):\n    if T is None:return ()\n    rho,L,R=T\n    return tuple(x+rho for x in inverse(L))+(rho,)+tuple(x+rho+1 for x in inverse(R))\ndef path(T):\n    if T is None:return ''\n    return 'U'+path(T[1])+'D'+path(T[2])\ndef labels(T):\n    return () if T is None else (T[0],)+labels(T[1])+labels(T[2])\ndef lv(T):\n    if T is None:return 0\n    L,R=T[1:]\n    return lv(L)+lv(R)+int(L is not None and L[2] is None and L[0]==0)\ndef potential(T):\n    if T is None:return 0\n    L,R=T[1:]\n    return potential(L)+potential(R)+int(L is not None and L[2] is None)\ndef seqstats(a):\n    excess=a[0]+sum(max(y-x-1,0) for x,y in zip(a,a[1:]))\n    asc=sum(x<y for x,y in zip(a,a[1:]));level=sum(x==y for x,y in zip(a,a[1:]))\n    minima=sum(all(x<y for y in a[i+1:]) for i,x in enumerate(a))\n    return excess,asc,minima,level\ndef pathstats(w):\n    h=0;returns=0\n    for c in w:\n        h+=1 if c=='U' else -1\n        ck(h>=0,'path_nonnegativity')\n        returns+=int(h==0)\n    ck(h==0,'path_nonnegativity')\n    return sum(w[i:i+2]=='UD' for i in range(len(w)-1)),returns\ndef shapes(n):\n    if n==0:return [None]\n    return [(0,L,R) for k in range(n) for L in shapes(k) for R in shapes(n-1-k)]\ndef Rformula(l,k,j,e=None):\n    if not (1<=j<=k<=l):return 0\n    if e is None:\n        return 1 if k==j==l else Fraction(j,l)*choose(l,k)*choose(l-j-1,k-j)\n    return Fraction(j,l)*choose(l,k)*choose(l-k,e)*choose(k-j-1,l-k-e-1)\ndef Sformula(l,r,d,j,t):\n    if min(r,d,j,t)<0:return 0\n    return sum(Rformula(l,d+1,j,e)*choose(e,t)*choose(r+l-e-1,l-t-1) for e in range(t,l))\nsequence_tables={}\nfor l in range(1,5):\n    counts=Counter()\n    for a in product(range(l+3),repeat=l):\n        r,d,j,t=seqstats(a)\n        if r>3:continue\n        T=phi(a);w=path(T);k,b=pathstats(w)\n        ck(inverse(T)==a,'sequence_bijection')\n        ck(sum(labels(T))==r and labels(T)[0]==min(a),'labels_excess_minimum')\n        ck((k-1,b,lv(T))==(d,j,t),'three_statistics')\n        counts[(r,d,j,t)]+=1\n    for r in range(4):\n        ck(sum(v for key,v in counts.items() if key[0]==r)==cat(l)*choose(r+l-1,l-1),'sequence_total')\n        for d,j,t in product(range(l),range(1,l+1),range(l)):\n            ck(counts[(r,d,j,t)]==Sformula(l,r,d,j,t),'three_statistic_distribution')\n    sequence_tables[l]=counts\nmotzkin=[1,1]\nfor n in range(2,7):motzkin.append(motzkin[-1]+sum(motzkin[k]*motzkin[n-2-k] for k in range(n-1)))\nfor l in range(1,7):\n    joint=Counter()\n    for T in shapes(l):\n        k,j=pathstats(path(T));joint[(k,j,potential(T))]+=1\n    ck(sum(joint.values())==cat(l),'Catalan_shapes')\n    for k,j,e in product(range(1,l+1),range(1,l+1),range(l)):\n        ck(joint[(k,j,e)]==Rformula(l,k,j,e),'joint_peaks_returns_potential')\n    for k in range(1,l+1):\n        ck(sum(v for (a,b,e),v in joint.items() if a==k)==Fraction(choose(l,k)*choose(l,k-1),l),'Narayana')\n        ck(sum(v for (a,b,e),v in joint.items() if b==k)==Fraction(k*choose(2*l-k,l),2*l-k),'return_marginal')\n    for e in range(l):\n        ck(sum(v for (a,b,c),v in joint.items() if c==e)==choose(l-1,e)*motzkin[l-e-1],'Motzkin_potential')\nexample=(4,2,3,1,3,1,3,3);T=phi(example)\nck(path(T)=='UUUUDDUDDUDDUUDD' and labels(T)==(1,0,1,2,0,1,1,0),'printed_example')\nck(seqstats(example)==(6,3,2,1),'printed_example')\ndef yper(h):return len(h)-1+h[-1]+sum(max(a-b-1,0) for a,b in zip(h,h[1:]))\ndef geometric_perimeter(h):\n    cells={(i,y) for i,a in enumerate(h) for y in range(i,i+a)}\n    horizontal=vertical=0\n    for x,y in cells:\n        horizontal+=int((x,y-1) not in cells)+int((x,y+1) not in cells)\n        vertical+=int((x-1,y) not in cells)+int((x+1,y) not in cells)\n    return horizontal//2,vertical//2\ndef poly_stats(h):\n    return sum(a>b for a,b in zip(h,h[1:])),sum(all(a<b for b in h[:i]) for i,a in enumerate(h)),sum(a==b for a,b in zip(h,h[1:]))\nperimeter_counts=Counter();joint_poly=Counter()\nfor m in range(1,5):\n    for h in product(*([range(2,8)]*(m-1)+[range(1,8)])):\n        n=yper(h)\n        if n>7:continue\n        ck(geometric_perimeter(h)==(m,n),'geometric_semiperimeter')\n        perimeter_counts[(m,n)]+=1\n        joint_poly[(m,n,*poly_stats(h))]+=1\n    for n in range(1,8):\n        expected=int(m==n==1) if n==1 else cat(m)*choose(n-2,m-1)+cat(m-1)*choose(n-2,m-2)\n        ck(perimeter_counts[(m,n)]==expected,'perimeter_Catalan_formula')\n        if m>=2 and n>=2:\n            for d,j,t in product(range(m),range(1,m+1),range(m)):\n                ck(joint_poly[(m,n,d,j,t)]==Sformula(m,n-m-1,d,j,t)+Sformula(m-1,n-m,d-1,j-1,t),'poly_three_statistics')\nfor n in range(2,5):\n    for t in range(n-1):\n        ck(sum(v for (m,y,d,j,e),v in joint_poly.items() if m==y==n and e==t)==choose(n-2,t)*motzkin[n-2-t],'diagonal_levels')\nfib=[0,1]\nfor n in range(2,12):fib.append(fib[-1]+fib[-2])\ndef height_compositions(total,m):\n    if m==1:return [(total,)] if total>=1 else []\n    return [(h,)+rest for h in range(2,total) for rest in height_compositions(total-h,m-1)]\narea5=Counter()\nfor n in range(1,11):\n    population=[]\n    for m in range(1,(n+1)//2+1):\n        H=height_compositions(n,m);population+=H\n        ck(len(H)==choose(n-m,m-1),'area_columns_binomial')\n    ck(len(population)==fib[n],'area_Fibonacci')\n    ck(sum(len(h)+yper(h) for h in population)==Fraction(2*(n+6)*fib[n]+n*fib[n+1],5)-1,'total_semiperimeter')\n    if n==5:area5.update((len(h),yper(h)) for h in population)\nck(area5==Counter({(1,5):1,(2,3):1,(3,3):1,(2,4):2}),'printed_area_five')\nck(choose(-1,-1)==1 and choose(-1,0)==0,'negative_binomial_boundary')\nRESULTS={'categories':dict(sorted(CATEGORIES.items())),'check_calls':CHECK_CALLS,'area_five':[[list(k),v] for k,v in sorted(area5.items())],'scope':'Finite exact enumeration, not a general bijection or analytic asymptotics proof.'}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30097v1.py",
+      "code_sha256": "0f3705c9565a45f99b1d318874b45543fb3d8cf09d795a93e4e03fc8affa5e9d",
+      "execution_delivery_pending": false,
+      "paper_id": "2609.30097v1",
+      "replay_passed": true,
+      "results": {
+        "area_five": [
+          [
+            [
+              1,
+              5
+            ],
+            1
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            1
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            2
+          ],
+          [
+            [
+              3,
+              3
+            ],
+            1
+          ]
+        ],
+        "categories": {
+          "Catalan_shapes": 6,
+          "Motzkin_potential": 21,
+          "Narayana": 21,
+          "area_Fibonacci": 10,
+          "area_columns_binomial": 30,
+          "diagonal_levels": 6,
+          "geometric_semiperimeter": 483,
+          "joint_peaks_returns_potential": 441,
+          "labels_excess_minimum": 614,
+          "negative_binomial_boundary": 1,
+          "path_nonnegativity": 7574,
+          "perimeter_Catalan_formula": 28,
+          "poly_three_statistics": 594,
+          "printed_area_five": 1,
+          "printed_example": 2,
+          "return_marginal": 21,
+          "sequence_bijection": 614,
+          "sequence_total": 16,
+          "three_statistic_distribution": 400,
+          "three_statistics": 614,
+          "total_semiperimeter": 10
+        },
+        "check_calls": 11507,
+        "scope": "Finite exact enumeration, not a general bijection or analytic asymptotics proof."
+      },
+      "source_programs_executed": false,
+      "static_AST_assert_nodes": 1
+    },
+    "2609.30098v1": {
+      "actual_AST_assert_line_visits": 583,
+      "actual_execution_delivery": "9c20f6",
+      "actual_execution_runtime_object": {
+        "chunk_id": "9c20f6",
+        "exit_code": 0,
+        "original_token_count": 94,
+        "output": "{\"all_passed\": true, \"families\": 10, \"family_keys\": [\"CRP_embedding_expectation\", \"Chernoff_product_elementary_guard\", \"Q_endpoint_and_near_full_entropy\", \"UH_levels_successors_YCP\", \"dyadic_paired_attachments\", \"exact_MGF_means_stationary_polynomials\", \"fixed_numerical_rate_and_F_certificates\", \"hostile_diagonal_and_label_reset\", \"scope\", \"sorted_component_min_matching\"]}\n",
+        "wall_time_seconds": 0.448633391
+      },
+      "actual_named_check_calls": 583,
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from fractions import Fraction as F\nfrom itertools import product, permutations\nfrom math import factorial, comb\nCHECK_CALLS=0\nRESULTS={}\ndef check(ok):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    assert ok\ndef comps(n):\n    if n==0:\n        return [()]\n    return [(a,)+b for a in range(1,n+1) for b in comps(n-a)]\ndef pred(a,b):\n    return bool(a) and len(a)<=len(b) and a[:-1]==b[:len(a)-1] and a[-1]<=b[len(a)-1]\ndef ycp(a,b):\n    common=[x for n in range(1,min(sum(a),sum(b))+1) for x in comps(n) if pred(x,a) and pred(x,b)]\n    return max(common,key=sum,default=())\nfor n in range(1,9):\n    check(len(comps(n))==2**(n-1))\n    for a in comps(n):\n        for k in range(1,9-n):\n            check(sum(pred(a,b) for b in comps(n+k))==2**k)\nfor a in comps(4):\n    for b in comps(4):\n        c=ycp(a,b)\n        check(pred(c,a) and pred(c,b) and all(sum(x)<=sum(c) for n in range(1,5) for x in comps(n) if pred(x,a) and pred(x,b)))\nRESULTS[\"UH_levels_successors_YCP\"]={\"levels\":\"1..8\",\"pair_level\":4,\"nonroot_successor_formula\":True}\nfor n in range(2,33):\n    p=F(1)\n    for j in range(n,2*n):\n        p*=F(j-1,j)\n    check(p==F(n-1,2*n-1) and p<F(1,2) and (1-p)**2>F(1,4))\nRESULTS[\"dyadic_paired_attachments\"]={\"n\":\"2..32\",\"no_attachment\":\"(n-1)/(2n-1)\"}\ndef log_interval(x,terms=60):\n    check(x>0)\n    # Scale by powers of two so the series ratio is at most one third.\n    shift=0\n    while x>2:\n        x/=2\n        shift+=1\n    while x<1:\n        x*=2\n        shift-=1\n    def series(y):\n        u=(y-1)/(y+1)\n        s=sum((2*u**(2*k+1)/F(2*k+1) for k in range(terms)),F(0))\n        err=2*abs(u)**(2*terms+1)/((2*terms+1)*(1-u*u))\n        return s-err,s+err\n    lo,hi=series(x)\n    a,b=series(F(2))\n    return (lo+shift*(a if shift>=0 else b),hi+shift*(b if shift>=0 else a))\ndef mgf(kind,x):\n    if kind==\"min\":\n        return (4-x)/(2-x)**2\n    return (4-3*x)/((1-x)**2*(2-x)**2)\ndef slope(kind,x):\n    if kind==\"min\":\n        return -1/(4-x)+2/(2-x)\n    return -3/(4-3*x)+2/(1-x)+2/(2-x)\nfor x in [F(-3),F(-1),F(-1,2),F(0)]:\n    check(mgf(\"min\",x)==2/(2-x)**2+1/(2-x))\n    check(mgf(\"max\",x)==1/(1-x)+1/(1-x)**2-1/(2-x)-2/(2-x)**2)\ncheck(slope(\"min\",F(0))==F(3,4) and slope(\"max\",F(0))==F(9,4))\nfor x in [F(-3),F(-1),F(-1,2),F(0)]:\n    a=slope(\"min\",x)\n    check(a*(x*x-6*x+8)+x-6==0)\n    a=slope(\"max\",x)\n    check(3*a*x**3+(9-13*a)*x*x+(18*a-25)*x+18-8*a==0)\nRESULTS[\"exact_MGF_means_stationary_polynomials\"]={\"means\":[\"3/4\",\"9/4\"],\"tilts\":[\"-3\",\"-1\",\"-1/2\",\"0\"]}\ndef rate_interval(kind,a):\n    mean=F(3,4) if kind==\"min\" else F(9,4)\n    if a>=mean:\n        return F(0),F(0)\n    lo,hi=F(-8),F(0)\n    check(slope(kind,lo)<a<slope(kind,hi))\n    for _ in range(42):\n        m=(lo+hi)/2\n        if slope(kind,m)<a:\n            lo=m\n        else:\n            hi=m\n    # The true maximizer is bracketed. Both tilt and log-MGF increase.\n    la,lb=log_interval(mgf(kind,lo))\n    ha,hb=log_interval(mgf(kind,hi))\n    return lo*a-hb,hi*a-la\ndef exp_rate(a):\n    l,h=log_interval(a)\n    return a-1-h,a-1-l\ndef entropy_term(z,t):\n    # (z+t) H(t/(z+t)) without a floating entropy routine.\n    l1,h1=log_interval((z+t)/t)\n    l2,h2=log_interval((z+t)/z)\n    return t*l1+z*l2,t*h1+z*h2\ndef F_interval(z,t):\n    lo,hi=entropy_term(z,t)\n    ml,mh=rate_interval(\"min\",F(16,25)/(3*z))\n    xl,xh=rate_interval(\"max\",F(37,20)/(6*t))\n    return lo-2*z*mh-2*t*xh,hi-2*z*ml-2*t*xl\nfc=F_interval(F(1,3),F(1,6))\nfz=F_interval(F(1,3)+F(1,100000),F(1,6))\nft=F_interval(F(1,3),F(1,6)+F(1,100000))\ncheck(fz[0]>fc[1] and ft[0]>fc[1])\ner=exp_rate(F(18,25));mr=rate_interval(\"min\",F(16,25));xr=rate_interval(\"max\",F(37,20))\nphi=(er[0]/3+mr[0]/3+xr[0]/6,er[1]/3+mr[1]/3+xr[1]/6)\ncheck(phi[1]<F(292,10000))\nln2=log_interval(F(2))\nz=F(600,457)\ncheck(z*(ln2[0]-2*phi[1])>F(83336,100000))\nRESULTS[\"fixed_numerical_rate_and_F_certificates\"]={\"phi_upper_less_than\":\"0.0292\",\"exponent_lower_greater_than\":\"0.83336\",\"outward_z_increment_positive\":True,\"outward_t_increment_positive\":True,\"bisections\":42,\"log_series_terms\":60,\"scope\":\"three fixed points; not continuum probability theorem\"}\nqp=log_interval(F(625,648))\ncheck(qp[1]<-F(3,100))\neps=F(1,400)\n# The union-bound entropy exponent is 2((1+eps)log(1+eps)-eps log eps)+(1+eps)log(.96)+eps log4.\nla=log_interval(1+eps);lb=log_interval(eps);lc=log_interval(F(24,25));ld=log_interval(F(4))\nupper=2*((1+eps)*la[1]-eps*lb[0])+(1+eps)*lc[1]+eps*ld[1]\ncheck(upper<0)\nRESULTS[\"Q_endpoint_and_near_full_entropy\"]={\"Qprime0_less_than\":\"-0.03\",\"epsilon\":\"1/400\",\"union_exponent_negative\":True}\ndef composition_probability(v):\n    remain=sum(v)\n    p=F(1)\n    for a in v:\n        p/=remain\n        remain-=a\n    return p\ntotal=0\nfor n in range(1,9):\n    seq=comps(n)\n    check(sum(map(composition_probability,seq),F(0))==1)\n    profiles={}\n    for v in seq:\n        profiles.setdefault(tuple(sorted(v)),[]).append(v)\n    for profile,versions in profiles.items():\n        weight=1\n        for a in set(profile)-{1}:\n            weight*=factorial(profile.count(a))\n        expectation=weight*sum(map(composition_probability,versions),F(0))\n        if n>=2:\n            check(expectation<=F(9,10)**len(profile))\n        total+=1\nRESULTS[\"CRP_embedding_expectation\"]={\"customers\":\"1..8; tree size customers+1\",\"profiles\":total,\"bound\":\"(.9)^K for total>=2\"}\nfor a in product(range(1,4),repeat=2):\n    for b in product(range(1,4),repeat=2):\n        optimum=max(sum(min(a[i],v[i]) for i in range(2)) for v in permutations(b))\n        bound=sum(min(x,y) for x,y in zip(sorted(a,reverse=True),sorted(b,reverse=True)))\n        check(optimum==bound)\nRESULTS[\"sorted_component_min_matching\"]={\"components\":2,\"sizes\":\"1..3\",\"bound\":\"1+sum sorted minima\"}\nsigma=(1,1,2,2)\ncheck(sum(sigma)==6 and len(sigma)==4 and sum(x%2 for x in sigma[:-1])==2)\ncheck(ycp(sigma,sigma)==sigma and len(sigma)>F(6,2))\ncheck(sum(pred(sigma,b) for b in comps(6))==1)\ncheck((1+1)!=(2+1))\nRESULTS[\"hostile_diagonal_and_label_reset\"]={\"N6_self_YCP_depth\":4,\"printed_D_depth_upper\":3,\"outside_D_successor_count\":1,\"local_child1_global_offsets\":[2,3],\"scope\":\"proof-accounting and coupling obligations, not a probability theorem counterexample\"}\nfor d in range(1,9):\n    x=F(1,d+2)\n    a,b=log_interval(1/(1-x))\n    check(b<=2*x)\nRESULTS[\"Chernoff_product_elementary_guard\"]={\"x\":\"1/3..1/10\",\"log(1/(1-x))<=2x\":True,\"requires\":\"0<=x<=1/2\"}\nRESULTS[\"scope\"]={\"source_program_executions\":0,\"full_theorem_certification\":False,\"named_check_calls\":CHECK_CALLS}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30098v1.py",
+      "code_sha256": "4eb04c429c2fa88de1afe81bd6526216869e4ff38a78393d60e11d064d6bc363",
+      "execution_delivery_pending": false,
+      "original_tool_runtime_retention": {
+        "available": true,
+        "exit_code_included": true,
+        "literal_returned_object_saved": true,
+        "stdout_included": true,
+        "wall_time_included": true
+      },
+      "paper_id": "2609.30098v1",
+      "replay_passed": true,
+      "results": {
+        "CRP_embedding_expectation": {
+          "bound": "(.9)^K for total>=2",
+          "customers": "1..8; tree size customers+1",
+          "profiles": 66
+        },
+        "Chernoff_product_elementary_guard": {
+          "log(1/(1-x))<=2x": true,
+          "requires": "0<=x<=1/2",
+          "x": "1/3..1/10"
+        },
+        "Q_endpoint_and_near_full_entropy": {
+          "Qprime0_less_than": "-0.03",
+          "epsilon": "1/400",
+          "union_exponent_negative": true
+        },
+        "UH_levels_successors_YCP": {
+          "levels": "1..8",
+          "nonroot_successor_formula": true,
+          "pair_level": 4
+        },
+        "dyadic_paired_attachments": {
+          "n": "2..32",
+          "no_attachment": "(n-1)/(2n-1)"
+        },
+        "exact_MGF_means_stationary_polynomials": {
+          "means": [
+            "3/4",
+            "9/4"
+          ],
+          "tilts": [
+            "-3",
+            "-1",
+            "-1/2",
+            "0"
+          ]
+        },
+        "fixed_numerical_rate_and_F_certificates": {
+          "bisections": 42,
+          "exponent_lower_greater_than": "0.83336",
+          "log_series_terms": 60,
+          "outward_t_increment_positive": true,
+          "outward_z_increment_positive": true,
+          "phi_upper_less_than": "0.0292",
+          "scope": "three fixed points; not continuum probability theorem"
+        },
+        "hostile_diagonal_and_label_reset": {
+          "N6_self_YCP_depth": 4,
+          "local_child1_global_offsets": [
+            2,
+            3
+          ],
+          "outside_D_successor_count": 1,
+          "printed_D_depth_upper": 3,
+          "scope": "proof-accounting and coupling obligations, not a probability theorem counterexample"
+        },
+        "scope": {
+          "full_theorem_certification": false,
+          "named_check_calls": 583,
+          "source_program_executions": 0
+        },
+        "sorted_component_min_matching": {
+          "bound": "1+sum sorted minima",
+          "components": 2,
+          "sizes": "1..3"
+        }
+      },
+      "source_programs_executed": false,
+      "static_AST_assert_nodes": 1
+    }
+  },
+  "original_failed_controls": [
+    {
+      "actual_execution_tool_chunk_id": "c9f7a2",
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from itertools import combinations,permutations,product\nfrom collections import deque\nCHECK_CALLS=0\nCOUNTS={}\ndef check(category,condition):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    COUNTS[category]=COUNTS.get(category,0)+1\n    assert condition,category\ndef graph(vertices,edges):\n    return {v:{w for a,b in edges for w in ([b] if a==v else [a] if b==v else [])} for v in vertices}\ndef distances(G):\n    D={}\n    for s in G:\n        d={s:0};q=deque([s])\n        while q:\n            v=q.popleft()\n            for w in G[v]:\n                if w not in d:d[w]=d[v]+1;q.append(w)\n        D[s]=d\n    return D\ndef connected(G):\n    return len(distances(G)[next(iter(G))])==len(G)\ndef interval(D,u,v):\n    return {x for x in D if D[u][x]+D[x][v]==D[u][v]}\ndef hull(D,S):\n    S=set(S)\n    while True:\n        T=S.union(*(interval(D,u,v) for u,v in combinations(S,2)))\n        if T==S:return S\n        S=T\ndef convex(D,S):\n    return all(interval(D,u,v)<=S for u,v in combinations(S,2))\ndef properties(G):\n    D=distances(G)\n    H={(u,v):hull(D,{u,v}) for u,v in product(G,repeat=2)}\n    smooth=all(convex(D,{x for x in G if v in interval(D,u,x)}) for u,v in product(G,repeat=2))\n    strong=all(convex(D,{x for x in G if v in H[u,x]}) for u,v in product(G,repeat=2))\n    return smooth,strong,all(convex(D,interval(D,u,v)) for u,v in product(G,repeat=2))\ndef wm(G):\n    D=distances(G)\n    for s in G:\n        for u,v in combinations(G,2):\n            if v in G[u] and D[s][u]==D[s][v]:\n                if not any(D[s][x]==D[s][u]-1 for x in G[u]&G[v]):return False\n            if D[u][v]==2:\n                for w in G[u]&G[v]:\n                    if D[s][u]==D[s][v]==D[s][w]-1:\n                        if not any(D[s][x]==D[s][u]-1 for x in G[u]&G[v]):return False\n    return True\ndef isometric_copy(G,H):\n    D=distances(G);E=distances(H);hv=list(H)\n    for p in permutations(G,len(H)):\n        f=dict(zip(hv,p))\n        if all(D[f[u]][f[v]]==E[u][v] for u,v in combinations(H,2)):return True\n    return False\nK=graph('uvwyx',[('u','v'),('v','y'),('y','w'),('w','x'),('x','v'),('u','w')])\nP=graph('uvwyx',[(u,v) for u in K for v in K[u]]+[('v','w')])\nW=graph('uvxyw',[('u','x'),('x','w'),('w','y'),('y','u'),('u','v'),('v','x'),('v','y')])\nrbase=[('u','v'),('v','x'),('x','a'),('a','y'),('y','w'),('w','b'),('b','u'),('b','a'),('a','w'),('w','x'),('x','b'),('v','a')]\nR2=graph('uvxabwy',rbase)\nR1=graph('uvxabwy',rbase+[('v','b')])\nfor name,G in [('K23',K),('propeller',P),('R1',R1),('R2',R2)]:\n    check('native-forbidden-witness',not properties(G)[0])\ncheck('native-W4-separation',wm(W) and properties(W)==(True,False,False))\ncheck('R2-contains-W4',isometric_copy(R2,W))\nbase=[('1','2'),('2','3'),('3','4'),('4','1'),('1','b'),('4','t'),('t','b'),('b','s'),('s','2'),('s','3'),('t','3')]\nDs={}\nfor name,extra in [('D1',[('1','s'),('1','t'),('s','t')]),('D2',[('1','s'),('1','t')]),('D3',[('s','t')]),('D4',[('1','s')]),('D5',[])]:\n    G=graph('1234bst',base+extra);Ds[name]=G\n    D=distances(G)\n    check('configuration-extensions',D['b']['3']==2 and max(max(d.values()) for d in D.values())==2 and not properties(G)[0])\nC=graph('1234b',[('1','2'),('2','3'),('3','4'),('4','1'),('1','b')])\ncheck('ambient-distance-required',distances(C)['b']['3']==3)\nbad_optional=[]\nfor bits in product((0,1),repeat=3):\n    extra=[e for e,b in zip([('1','s'),('1','t'),('s','t')],bits) if b]\n    G=graph('1234bst',base+extra)\n    excluded=isometric_copy(G,K) or isometric_copy(G,P)\n    if excluded:bad_optional.append(bits)\ncheck('optional-edge-branch-cover',set(bad_optional)=={(1,0,1),(0,1,1)})\nsummary={}\nfor n in range(1,5):\n    pairs=list(combinations(range(n),2));nconn=nwm=0\n    for bits in product((0,1),repeat=len(pairs)):\n        G=graph(range(n),[e for e,b in zip(pairs,bits) if b])\n        if not connected(G):continue\n        nconn+=1\n        if not wm(G):continue\n        nwm+=1;D=distances(G)\n        smooth,strong,ci=properties(G)\n        check('bounded-theorem-shadow',smooth and strong and ci)\n        for mask in range(1,1<<n):\n            S={v for v in G if mask>>v&1}\n            induced={v:G[v]&S for v in S}\n            if not connected(induced):continue\n            E=distances(induced)\n            local=all(interval(D,u,v)<=S for u,v in combinations(S,2) if E[u][v]==2)\n            check('bounded-local-global',local==convex(D,S))\n    summary[n]={'connected':nconn,'weakly_modular':nwm}\ncheck('literal-six-seven-debt',len({'u','x','yprime','z','t','v'})==6 and len(R1)==7)\nRESULTS={'categories':COUNTS,'calls':CHECK_CALLS,'small_graph_census':summary,'excluded_optional_patterns':bad_optional,'native_named_properties':{name:properties(G) for name,G in [('W4minus',W),('K23',K),('propeller',P),('R1',R1),('R2',R2),*Ds.items()]},'scope':'Finite source-edge reconstructions and all connected labelled graphs n<=4 only; no general infinite theorem or clique-topology proof.'}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30035v1.py",
+      "code_sha256": "5ebab70a64a83aa76b34e6d7c1fa5fa847370335e5aac99a635a8553d608f2c1",
+      "failure_interpretation": "Incorrect reader assumption that two optional patterns contain K23/propeller. Source explicitly classifies up to graph isomorphism; corrected checker tests whole-graph isomorphism to five D representatives instead. No source defect established by this failure.",
+      "failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 21, in <module>\n    try:exec(compile(code,str(target),'exec'),ns)\n        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/poly-september-0277-reader/control30035v1.py\", line 81, in <module>\n    check('optional-edge-branch-cover',set(bad_optional)=={(1,0,1),(0,1,1)})\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/poly-september-0277-reader/control30035v1.py\", line 9, in check\n    assert condition,category\n           ^^^^^^^^^\nAssertionError: optional-edge-branch-cover\n",
+      "original_file_path": "/tmp/poly-september-0277-reader/control30035v1-original-failed.py",
+      "original_tool_runtime_retention": {
+        "available": false,
+        "debt": "Original full runtime object not persisted; actual execution ID, full failed code and original failure traceback retained. No replay."
+      },
+      "paper_id": "2609.30035v1",
+      "partial_results_at_failure": {},
+      "replay_passed": false,
+      "source_programs_executed": false,
+      "status": "executed-failed-reader-assumption"
+    },
+    {
+      "actual_execution_tool_chunk_id": "f716ed",
+      "authority": "independently reconstructed bounded controls only",
+      "code": "from itertools import combinations,permutations,product\nfrom collections import deque\nCHECK_CALLS=0\nCOUNTS={}\ndef check(category,condition):\n    global CHECK_CALLS\n    CHECK_CALLS+=1\n    COUNTS[category]=COUNTS.get(category,0)+1\n    assert condition,category\ndef graph(vertices,edges):\n    return {v:{w for a,b in edges for w in ([b] if a==v else [a] if b==v else [])} for v in vertices}\ndef distances(G):\n    D={}\n    for s in G:\n        d={s:0};q=deque([s])\n        while q:\n            v=q.popleft()\n            for w in G[v]:\n                if w not in d:d[w]=d[v]+1;q.append(w)\n        D[s]=d\n    return D\ndef connected(G):\n    return len(distances(G)[next(iter(G))])==len(G)\ndef interval(D,u,v):\n    return {x for x in D if D[u][x]+D[x][v]==D[u][v]}\ndef hull(D,S):\n    S=set(S)\n    while True:\n        T=S.union(*(interval(D,u,v) for u,v in combinations(S,2)))\n        if T==S:return S\n        S=T\ndef convex(D,S):\n    return all(interval(D,u,v)<=S for u,v in combinations(S,2))\ndef properties(G):\n    D=distances(G)\n    H={(u,v):hull(D,{u,v}) for u,v in product(G,repeat=2)}\n    smooth=all(convex(D,{x for x in G if v in interval(D,u,x)}) for u,v in product(G,repeat=2))\n    strong=all(convex(D,{x for x in G if v in H[u,x]}) for u,v in product(G,repeat=2))\n    return smooth,strong,all(convex(D,interval(D,u,v)) for u,v in product(G,repeat=2))\ndef wm(G):\n    D=distances(G)\n    for s in G:\n        for u,v in combinations(G,2):\n            if v in G[u] and D[s][u]==D[s][v]:\n                if not any(D[s][x]==D[s][u]-1 for x in G[u]&G[v]):return False\n            if D[u][v]==2:\n                for w in G[u]&G[v]:\n                    if D[s][u]==D[s][v]==D[s][w]-1:\n                        if not any(D[s][x]==D[s][u]-1 for x in G[u]&G[v]):return False\n    return True\ndef isometric_copy(G,H):\n    D=distances(G);E=distances(H);hv=list(H)\n    for p in permutations(G,len(H)):\n        f=dict(zip(hv,p))\n        if all(D[f[u]][f[v]]==E[u][v] for u,v in combinations(H,2)):return True\n    return False\nK=graph('uvwyx',[('u','v'),('v','y'),('y','w'),('w','x'),('x','v'),('u','w')])\nP=graph('uvwyx',[(u,v) for u in K for v in K[u]]+[('v','w')])\nW=graph('uvxyw',[('u','x'),('x','w'),('w','y'),('y','u'),('u','v'),('v','x'),('v','y')])\nrbase=[('u','v'),('v','x'),('x','a'),('a','y'),('y','w'),('w','b'),('b','u'),('b','a'),('a','w'),('w','x'),('x','b'),('v','a')]\nR2=graph('uvxabwy',rbase)\nR1=graph('uvxabwy',rbase+[('v','b')])\nfor name,G in [('K23',K),('propeller',P),('R1',R1),('R2',R2)]:\n    check('native-forbidden-witness',not properties(G)[0])\ncheck('native-W4-separation',wm(W) and properties(W)==(True,False,False))\ncheck('R2-contains-W4',isometric_copy(R2,W))\nbase=[('1','2'),('2','3'),('3','4'),('4','1'),('1','b'),('4','t'),('t','b'),('b','s'),('s','2'),('s','3'),('t','3')]\nDs={}\nfor name,extra in [('D1',[('1','s'),('1','t'),('s','t')]),('D2',[('1','s'),('1','t')]),('D3',[('s','t')]),('D4',[('1','s')]),('D5',[])]:\n    G=graph('1234bst',base+extra);Ds[name]=G\n    D=distances(G)\n    check('configuration-extensions',D['b']['3']==2 and max(max(d.values()) for d in D.values())==2 and not properties(G)[0])\nC=graph('1234b',[('1','2'),('2','3'),('3','4'),('4','1'),('1','b')])\ncheck('ambient-distance-required',distances(C)['b']['3']==3)\nbad_optional=[]\nfor bits in product((0,1),repeat=3):\n    extra=[e for e,b in zip([('1','s'),('1','t'),('s','t')],bits) if b]\n    G=graph('1234bst',base+extra)\n    excluded=isometric_copy(G,K) or isometric_copy(G,P)\n    if excluded:bad_optional.append(bits)\ncheck('optional-edge-branch-cover',not bad_optional and all(any(isometric_copy(graph('1234bst',base+[e for e,b in zip([('1','s'),('1','t'),('s','t')],bits) if b]),H) for H in Ds.values()) for bits in product((0,1),repeat=3)))\nsummary={}\nfor n in range(1,5):\n    pairs=list(combinations(range(n),2));nconn=nwm=0\n    for bits in product((0,1),repeat=len(pairs)):\n        G=graph(range(n),[e for e,b in zip(pairs,bits) if b])\n        if not connected(G):continue\n        nconn+=1\n        if not wm(G):continue\n        nwm+=1;D=distances(G)\n        smooth,strong,ci=properties(G)\n        check('bounded-theorem-shadow',smooth and strong and ci)\n        for mask in range(1,1<<n):\n            S={v for v in G if mask>>v&1}\n            induced={v:G[v]&S for v in S}\n            if not connected(induced):continue\n            E=distances(induced)\n            local=all(interval(D,u,v)<=S for u,v in combinations(S,2) if E[u][v]==2)\n            check('bounded-local-global',local==convex(D,S))\n    summary[n]={'connected':nconn,'weakly_modular':nwm}\ncheck('literal-six-seven-debt',len({'u','x','yprime','z','t','v'})==6 and len(R1)==7)\nRESULTS={'categories':COUNTS,'calls':CHECK_CALLS,'small_graph_census':summary,'patterns_with_isometric_K23_or_propeller':bad_optional,'native_named_properties':{name:properties(G) for name,G in [('W4minus',W),('K23',K),('propeller',P),('R1',R1),('R2',R2),*Ds.items()]},'scope':'Finite source-edge reconstructions and all connected labelled graphs n<=4 only; no general infinite theorem or clique-topology proof.'}\n",
+      "code_path": "/tmp/poly-september-0277-reader/control30035v1.py",
+      "code_sha256": "0348f5307d290709db880101ae0649a8cb67a4d23b553d10a2343eced722f737",
+      "failure_interpretation": "Second own expectation that all eight optional patterns are D-isomorphic failed. Fresh diagnostic will record WM and all graph matches rather than silently forcing expected conclusions.",
+      "failure_output": "Traceback (most recent call last):\n  File \"<string>\", line 21, in <module>\n    try:exec(compile(code,str(target),'exec'),ns)\n        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/poly-september-0277-reader/control30035v1.py\", line 81, in <module>\n    check('optional-edge-branch-cover',not bad_optional and all(any(isometric_copy(graph('1234bst',base+[e for e,b in zip([('1','s'),('1','t'),('s','t')],bits) if b]),H) for H in Ds.values()) for bits in product((0,1),repeat=3)))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/poly-september-0277-reader/control30035v1.py\", line 9, in check\n    assert condition,category\n           ^^^^^^^^^\nAssertionError: optional-edge-branch-cover\n",
+      "original_file_path": "/tmp/poly-september-0277-reader/control30035v1-second-failed.py",
+      "original_tool_runtime_retention": {
+        "available": false,
+        "debt": "Original full runtime object not persisted; actual execution ID, full failed code and original failure traceback retained. No replay."
+      },
+      "paper_id": "2609.30035v1",
+      "partial_results_at_failure": {},
+      "replay_passed": false,
+      "source_programs_executed": false,
+      "status": "executed-failed-isomorphism-expectation"
+    }
+  ],
+  "phase": "md",
+  "schema": "SeptemberRootNativeControlReview-v1",
+  "scope": "All active/failed fullcode and savedresults read. Successful finite controls nativeonce, root0; firstsix/twofailed literalruntime objects absent. Root failure reviews documentary, do not falsify source. New30064once6554calls/26cats bounded. Neverexecuted drafts retain originalscope.",
+  "source_programs_executed": 0,
+  "source_theorems_verified": false
+}

@@ -1,0 +1,11 @@
+# Root fifth-recovery metadata audit acceptance — resume39
+
+Root accepts the new once-only metadata audit as a preservation receipt, not a mathematical authority receipt. Targets:
+- fifth recovery1882138B SHAbbfd003eb0d787b7f98d298d5981ce56b404b18fb07a8f23fa5960a0026a1be7,0444,226members;
+- fourth-audit feedback recovery280706B SHAcebb440e5f2653b7934f5cfb3fc41b91e97e12ae010cb81943846db9d64471a0,0444,17members.
+
+Fresh auditor checked243 snapshots/243unique paths, zero within/cross duplicate pairs, zero failures: exact target pins/schema and supplied metadata declarations; native int/bool types; UTF8 roundtrip/bytes/SHA; Unicode characters; text_H via defaultPython json.dumps(s,sort_keys=True).encode(). No original member path or primary source was reopened, no nested snapshot mathematics parsed, and no old proof replayed. Modes recorded first52×0444/174×0644,second1×0444/1×0600/15×0644; aggregate53×0444/189×0644/1×0600. WHOLE field counts true53/false190 are preserved metadata, not independent source-reading authority. The0600 empty audit lock is a lifecycle fact; blanket0444 rejection would be false.
+
+Root actually consumed the complete1452B audit-receipt.json SHAa5b7927e07b9e300ad7655de4b12acec86e1ae5a60141c0f4e48e57de24fd254 mode0644, after saving the full actual return before forwarding. Full report178650B SHAf14b2cca309b873fe48265a838509fbdb4802c496fc2359a51d36bf20a3e902d and helper14065B SHA83b33313f6ff2ffbbceab6b9d98c37f62a62962785b072c9bd6c267b8ebd90e4 remain Root-WHOLE=false; literal inputs1691B SHA973a844e9ed42f17dae00b6d8f06d5a39b0b95fb40cb10b7f5b5fd9b3206ca6e likewise false. Auditor's full-preread/once-only/capture-before-forwarding qualifications and finite capture-save recursion sink are preserved without replacing them with Root consumption claims. Artifact and capture pin bodies remain unread at this acceptance, although their literal file pins were consumed.
+
+Future batch publication gates remain null, automaticpromotions0/composablefalse/ESS0/defaultbindingfalse/trajectoryclosed, no nativeatlasgrammarschema backend/model/Git/mirror mutation or mathematical program. Actualcommits0 because .git remains read-only. Append this full audit packet, full Root actual read return and generated acceptance note to the next new recovery; do not replay this audit as a trust ritual. Generated note whole-file reread=false.

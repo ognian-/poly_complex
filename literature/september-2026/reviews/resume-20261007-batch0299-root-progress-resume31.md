@@ -1,0 +1,20 @@
+# Batch 0299 Root progress, resume31
+
+The September intake goal remains active. Batch 0299 is not yet accepted or published. Its native records retain six `selected-deep-read` and four `structural-read` labels, zero `incomplete`; these are producer labels, separate from Root's bounded reviews. The previous compressed ten-incomplete statement is corrected append-only. No native field or old evidence was rewritten.
+
+Two Root reviews are preserved in immutable recovery pairs:
+
+- Literal2609.35467:30 hand cases,475 unique full-body source lines/eight deliveries,33 extra heading-only line IDs,zero assets. Exact R1/all C1-4 and all three advisory documents wholly consumed after source-first freeze. Root reviewed selected passages; the native producer label is selected-deep-read. Recovery JSON151258B SHA256f93377e429a8c85e5696487c3bc0f1c9a19fa2087aca1b4679d60be31211847f; casebook31444B SHA256056987bd49d578e0de7e64a32b881b291bf0873131a375eb16318e3ea0c7ca76.
+- Literal2609.35543v1:39 hand cases (32 source-first,seven post-native),1280 unique full-body lines/22 deliveries,30 extra locator-only IDs,zero assets. Exact R2/all C5-7 and operative advisoryv2/posttext wholly consumed after freeze. Older advisoryv1 is preserved opaque. Recovery JSON217241B SHA25641d71c7bcfdc5b8bd1369c59ba5ff2321fcd8651ff67c4373543dbb64a1fbf9f; casebook37548B SHA2568de506eb3714054c0b7ceca5bd6e25fbe0be243779e2fd8f28351d5392bb35a3.
+
+Both recovery basenames are `resume-20261007-batch0299-root-first-paper-recovery` and `resume-20261007-batch0299-root-second-paper-recovery`, with `.json` and `.md` companions in this directory. Generated whole-archive/casebook model consumption is false. Raw originals are preserved losslessly with source/native/advisory pins. Hand reconstructions do not verify imported global analytic/classification proofs.
+
+Root's completed local checks support the qualified mechanisms. Unread geometric realizations, source convention ambiguity, modular-normalization and tensor-inclusion qualifications, native/advisory conditioning, finite support, effectivity and coefficient guards remain explicit. Automatic promotions=0; composable=false; extra effective sample size=0; no formal proof or source/native mathematical program ran.
+
+Capture history remains visible. The first checkpoint's initial mode assumption failed before repository writes; the narrow continuation retained actual0644 advisory modes and passed. Resume31 also forwarded a C-tail and metadata locator together,9737 output characters, exceeding the8500 aggregate limit; both complete actuals were saved before forwarding, neither was clipped, and the second recovery JSON retains them losslessly. No mathematical/backend replay concealed either event.
+
+The accepted parent remains phaseMW, manifest655,2982/3140 heads,16381 cards,158 pending, indexSHA256339159ab0e5b837b57ffad7692e9cb6c60a52e61282fe17d63da793f19019b3f. No ledger/snapshot/index change, schema validation, retrieval replay, atlas/grammar promotion or trajectory training occurred at these intermediate checkpoints. The qualified inherited blind packet and completed advisory lane remain the current batch inputs; no additional benchmark/trajectory lane was run here.
+
+Next:Root source-first/native/advisory reviews for35589,35600,35605,35625,35640,35678,35683,35724; then administrative final integration and one changed-batch publication/retrieval phase. Future303 blind/allocation metadata packets are prepared but Root's necessary document review/source authorization remains pending. Their preparation grants no source/math credit or publication authority.
+
+Git is read-only under the current filesystem policy and no approval escalation is available. No Git index/staging/commit mutation or alternate-index workaround occurred; coherent phase commit lists remain saved for when the environment permits commits. RepositoryHEAD baselineee58df7bd6ad57849d2c1762f94c595f5a09e0ea is inherited, not a new recovery commit. This is a progress record, not campaign closure.

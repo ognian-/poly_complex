@@ -9186,3 +9186,20 @@ poly and standing filtered-Chow-period adapters remain inherited obligations.
 The next campaign follows the explicit higher integral composition filler
 and simultaneous four-flux coupled lifts. Later scopes are selected from each
 new closure's discoveries. The five-campaign goal remains active.
+
+
+## Theory351 — simultaneous retained fluxes and actual four-fillers
+
+The second consecutive campaign proves the exact all-four-flux uniform-attachment
+family and emits integralJ+delta2h while retaining C4=0,85entered rows of rank84
+and unchanged universal bounds[10/81,55/162]. Actual quadric power comparisons
+now have explicit integral four-fillers; triple residuals are generally nonzero
+closed four-chains with named P1 factorization. Ambient H4=Z gives a genuine
+filler-choice torsor witnessed by the actual96simplex product fundamental cycle.
+Ruling restrictions do not determine full-carrier degrees. Current literal
+ports preserve these distinctions; no native critical polygraph or fifth filler
+is supplied. All15standing gates remain open; no automatic promotion or training.
+Fresh bounded source readings and exact guards identify full-carrier transport,
+higher realization and the positive-a principal-branch diffuse Gamma determinant
+as successor questions. See theory351-main-integration.md, theory351-closure.md
+and next-campaign-after-theory351.md.

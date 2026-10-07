@@ -20,7 +20,7 @@ def bind(n):
  assert p['deterministic_replay']['all_exact_result_hashes_equal']
  assert p['readiness_gate']['learned_model'] is None and p['readiness_gate']['supervised_training_run'] is False
  assert p['effective_sample_size']['conservative_independent_campaigns']==1
- assert str(review['status']).startswith('PASS')
+ assert str(review.get('status', review.get('verdict', review.get('decision', '')))).startswith('PASS')
  for r in v['executions']: assert r['checker_budget']==1 and r['envelope']['translation']['status']=='bound' and r['result']['status'] in ('constructed','obstructed')
  d=dict(schema=f'Theory{n}RecurrentLanesRootBinding-v1',automatic_promotions=0,automatic_hard_discharges=0,standing_clients=4,standing_open_gates=15,actual_current_backend_modes=len(v['executions']),training_enabled=False,learned_model=None,
  binding='root confirms frozen advisory guard/trajectory outputs agree with reviewed activated literal ports; old packets remain immutable',

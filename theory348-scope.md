@@ -1,0 +1,15 @@
+# Theory348 — full integral transfer, choices and metric response
+
+Baseline4a6c622c89bf83ec4c8e1172121af56cefdd0141 with current347 data. The user explicitly requested planning and execution; an unlimited goal was created before execution. Prior source suggestions and expected rank counts are already visible, so reproducing them is not first-origin discovery.
+
+Primary success requires constructive integral top coordinates and duals on the retained marked three-skeleton, actual signed81 four-cell attachment with comparison/fold/transfer maps, correction and full choice-fibre transport, and polynomial-weighted closed/nonclosed pairing tests. Apply the346 metric theorem to these actual differentials with a noncommuting SPD family, exact harmonic/projector/gap data and honest finite heat. Seek new norm bounds, residuals and transport laws; retain alternate derivations and hostile controls. Repeated known counts alone do not close the scope.
+
+A tightly bounded secondary branch uses M2(L-infinity((0,infinity),exp(-x)dx)), tau=one-half integral matrix trace and Delta_a=x²diag(1,2)+a/2[[1,1],[1,1]], a>=0. Establish its common maximal domain, baseline Gamma/Mellin formula and strip, determinant response at positive a and the right-endpoint/logarithmic-tail behavior. Secondary expansion waits for delivery of the primary integral construction. The proposal is not yet an admitted analytic theorem or a full RDIC/Fox-H realization.
+
+Fresh suggestion-blind four-client sentinels precede source-conditioned roles. Corpus readers then use both existing indexed libraries and selected pinned primary spans read-only, with one historical Gamma/Fox reopening. Bounded source role packets carry hypotheses, guards, falsifiers and residuals. Root alone adjudicates. Cheap trajectory exports preserve grouped companions, prospective question/proposal/probe chronology and authority; no model or training gate is justified initially.
+
+Controls: deleted/incorrect four-cell orientation; nonprimitive period lattice; scalar-rank substitution for integral fold data; nonclosed polynomial pairing; incompatible parallel sections; SPD degeneration/noncommuting moving frames; illicit affine concavity; scalar-average versus center-valued trace; wrong Mellin strip/branch; weak heat convergence without logarithmic tails; diffuse spectra mislabelled compact-resolvent.
+
+Explicit limits: no unrestricted rewrite connectivity, arbitrary face-polynomial homology invariance, canonical complement selector, cell-to-deRham identification, automatic Ricci convergence, global benchmark discharge, general Fox-H formula or first-order RDIC producer. Coefficient, chain/geometric dimension, variable count, trace, grading and variance remain separate.
+
+Publish compact append-only work/evidence/atlas/grammar/coordinate/halo/roadmap deltas for actual discoveries, with tested operational search changes. Preserve347 and earlier proofs/snapshots. Commit baseline and blind evidence, then validated mathematical phases, publication and synthesis. All files below100MB; no downloads, mirror writes, pushes or weights.

@@ -9222,3 +9222,28 @@ comparison, full-form/higher realization and normalized Stieltjes/Thorin/Lévy
 successors. All recurrent lanes ran, all15standing v31 gates stayopen, and
 automatic promotions/training remain zero. See theory352-main-integration.md,
 theory352-closure.md and next-campaign-after-theory352.md.
+
+## Theory353 — fourth successive discovery campaign
+
+Receiver-local adjudication constructs global reciprocal Phi/U, product W and
+contravariant T on the actual Segre quadric, with normalized integral periods
+and strict smooth-form higher coherence. Actual F associativity has an explicit
+seven-chain reduction; f=(2,2),g=(1,2),h=(2,1) admits the literal nonzero filler
+−2B2×A22. General ruling triple five-fillers and general seven-fillers remain
+missing. Ramification prevents a global positive-metric/Ricci cast.
+
+The actual diffuse determinant increment admits half-mass Thorin and Gamma-half
+Levy representations, a positive normalized annular convolution law, and bounded
+resolvent complete-Bernstein order/concavity on the fixed von Neumann carrier.
+Infinite activity and infinite mean remain. Markov realization, unbounded-domain
+calculus, positive heat Fox-H and normalized RDIC remain distinct obligations.
+All15standing gates stay open, with root-only promotion and no learned training.
+The searchable append-only delta, exact receipts and current manual/config
+snapshots are bound by theory353-validation.json and theory353-checkpoint.json.
+
+The final requested successor constructs actual Gamma-clock action on retained
+poly Hodge/finite von Neumann carriers and fixed-quadric filtered cycle/period
+comparison. Completing the torus before functional calculus must be tested as
+an explicit hostile, preserving original C4=0 and rank84. Rational clearing,
+ramification scheme lengths, PD/Gysin variance and local/global benchmark scope
+are separate guards. The five-campaign goal remains active.

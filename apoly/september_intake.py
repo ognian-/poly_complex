@@ -39,7 +39,7 @@ FORBIDDEN_FIELDS = {"executor", "semantic_executable", "native_payload",
 COMPLETE_DEPTHS = {"structural-read", "selected-deep-read"}
 ALL_DEPTHS = COMPLETE_DEPTHS | {"incomplete", "unavailable"}
 SOURCE_PROVENANCE_FIELDS = {"collection", "family_id", "git_commit", "manuscript_date",
-    "source_overlap", "additional_variants", "claimed_verification"}
+    "source_overlap", "additional_variants", "claimed_verification", "source_exceptions"}
 
 
 def canonical_bytes(value):

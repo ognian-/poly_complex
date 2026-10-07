@@ -520,6 +520,8 @@ class SeptemberIntakeTests(unittest.TestCase):
             "manuscript_date": "2026-09-30",
             "source_overlap": [{"paper_id": self.source["paper_id"], "status": "same-source-bytes"}],
             "additional_variants": [{"paper_id": "openai-math:032:alternate", "status": "unread"}],
+            "source_exceptions": [{"type": "SourceException", "code": "pdf-mislabeled-as-tex",
+                "guard": "filename does not determine format or version"}],
             "claimed_verification": {"status": "claimed-formalization", "documentation": "lean/docs/032.md"}}
         source.update(provenance)
         source.update(paper_id="openai-math:032:bounded-transfer", base_id="openai-math:032:bounded-transfer",

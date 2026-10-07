@@ -1,5 +1,68 @@
 # Search operator manual
 
+Current native extension: **Theory353**. Entrypoint `apoly/theory353_search.py`;
+versioned configuration `theory353-search-current.json`, active pointer `search-current.json`.
+Inventory:376rules,388interfaces,
+45580declarations and1359coordinates.
+
+| Interface | Input sort | Output sort |
+|---|---|---|
+| quadric-global-form-comparison | Theory353QuadricGlobalFormComparisonInput | Theory353QuadricGlobalFormComparisonConstruction |
+| diffuse-thorin-levy-law | Theory353DiffuseLevyInput | Theory353DiffuseLevyConstruction |
+
+The reviewed scope and full derivations are in [theory353-main-integration.md](theory353-main-integration.md).
+Execution requires supplied literal operands and retains these receiver guards:
+
+- original Work2 C4=0 rank84 and universalnorm[10/81,55/162] unchanged
+- fixed named Segre quadric, positive complex product orientation; smooth forms and Z singular chains retain distinct grading/variance
+- ddc convention fixed; both projective charts and positive real potential arguments retained
+- formpowers<=8 plus conservative12000-bit arithmetic guard; higherpowers<=2 and expanded-six budget180000; derived positive products uncapped
+- actual compact seven-filler only where ruling triple residuals vanish literally; general ruling five-filler and general seven debt retained
+- ramified pullback semipositive with zeros, not a global positive metric/Ricci adapter
+- actual diffuse normalized half trace and maximal domain; Thorinmass1/2 and probabilitymass1 distinct; negative Laplace sign
+- positive annular law has infinite activity and infinite mean at u>0; no sampler/numerical Gamma evaluator
+- bounded B=(I+A)^-1 functional calculus only; source mu=pi sigma requires source1/pi prefactor
+- no unbounded-domain/Markov/heatFoxH/normalizedRDIC or universal cochain/Floer bridge
+- all15standing gates remain open; automatic_promotions=0
+
+Actual tested example triples:
+
+`search-examples/t353-geometry-global-potential-one-primitive-{inputs,request,goal}.json`
+`search-examples/t353-geometry-product-three-primitive-{inputs,request,goal}.json`
+`search-examples/t353-geometry-composition-two-primitive-{inputs,request,goal}.json`
+`search-examples/t353-geometry-ambient-F-associativity-six-cycle-{inputs,request,goal}.json`
+`search-examples/t353-levy-stieltjes-{inputs,request,goal}.json`
+`search-examples/t353-levy-levy-{inputs,request,goal}.json`
+`search-examples/t353-levy-normalized-law-{inputs,request,goal}.json`
+`search-examples/t353-levy-bounded-resolvent-{inputs,request,goal}.json`
+
+Use the read-only installed Python/SymPy loader for this backend:
+
+```bash
+search353_repo=/home/ogi-agent/github/poly_complex
+search353_loader=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+search353_libs=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu:/home/ogi-agent/.local/sage-10.9/lib
+search353_python=/home/ogi-agent/.local/sage-10.9/bin/python
+search353() {
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$search353_repo/apoly:$search353_repo/tests" \
+    "$search353_loader" --library-path "$search353_libs" "$search353_python" \
+    "$search353_repo/apoly/theory353_search.py" "$@"
+}
+search353 info
+search353 query "Global geometric form comparison and actual Gamma probability law" --limit 2
+search353 grammar --output-sort Theory353DiffuseLevyConstruction --limit 2
+search353 coordinates --id coord-t353-global-periods --limit 2
+search353 --config "$search353_repo/theory353-search-current.json" info
+```
+
+The exact native/discovery/planning command arguments and outputs are frozen in
+`theory353-search-recipes.json`; each native example uses explicit `--request`,
+`--given`, `--execute`, `--goal`, reviewer/evidence and checker-budget1.
+Caches are disposable derived data under `/tmp/poly-complex-theory353/atlas-v2`.
+Historical versions and their original scopes follow with their frozen recipes.
+
+# Search operator manual
+
 Current native extension: **Theory352**. Entrypoint `apoly/theory352_search.py`;
 versioned configuration `theory352-search-current.json`, active pointer `search-current.json`.
 Inventory:374rules,386interfaces,

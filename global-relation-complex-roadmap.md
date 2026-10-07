@@ -1,6 +1,31 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory345 integral three-cell arithmetic and retained choices
+## Current frontier — Theory346 actual evolving metrics and spectral limits
+
+The fixed-differential/moving-metric kernel now has explicit adjoints,
+harmonic projections, quotient min–max gaps and quantitative noncommuting
+Hilbert transport. A compact-Lie SU(2)×SU(2) invariant complex supplies a
+full9D exact flux inverse, genuine coupled local generalized-Ricci jet and
+ordinary finite heat spectrum. E6 supplies actual oriented hyper-ideal
+face geometry and a native length-to-cell metric with a certified local
+trajectory. Global flow convergence remains source-scoped.
+
+A flat4torus quotient supplies zero-capacity/Friedrichs domains, full invariant
+Fourier spectra and an executed scalar Dirichlet-hole limit with no mass loss.
+Resolution adds16 harmonic2form states (6→22), so scalar convergence does not
+identify full Hodge kernels. A smooth entropy-controlled closed-resolution
+family is still a producer obligation. General metric response also lacks
+positive affine RDIC concavity; an exact coupled hostile has S″(0)>0.
+
+All15 standing gates and the actual4-cell/dual and infinite-dimensional
+analytic clients remain open. Next apply the new metric kernel to the actual
+signed3-skeleton and a supplied4-cell completion, then construct a same-receiver
+common-form heat response with explicit Hilbert/domain transport. Geometric
+cell-to-deRham and invariant-to-manifold comparisons require their own maps.
+[Adjudication](theory346-main-integration.md) and
+[independent review](theory346-independent-review.md) preserve exact scope.
+
+## Previous frontier — Theory345 integral three-cell arithmetic and retained choices
 
 The constructive Work2 receiver now attaches324 real addressed3-cells,
 giving primitive integral H2=Z6, actual cycle fillers and signed seam cups.

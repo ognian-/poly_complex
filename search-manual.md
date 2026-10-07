@@ -1,6 +1,57 @@
 # Search operator manual
 
-Current extension: **Theory345**. Entrypoint `python apoly/theory345_search.py`
+Current native extension: **Theory346**. Entrypoint `apoly/theory346_search.py`;
+versioned configuration `theory346-current-config.json`, active pointer
+`search-current.json`. The bounded campaign constructs actual moving-metric
+receivers; source summaries remain an opt-in advisory library. The older
+September intake's Theory346 label and scope are preserved separately.
+
+Four supplied-literal ports are callable:
+
+| Interface | Input sort | Output sort |
+|---|---|---|
+| finite-cochain-metric-transport | Theory346FiniteMetricInput-v1 | NativeFiniteMetricTransport |
+| compact-lie-metric-flux | Theory346CompactLieMetricFluxInput-v1 | NativeCompactLieMetricFluxEvolution |
+| oriented-hyperideal-cell-metric | Theory346E6CoshLengthInput-v1 | NativeOrientedHyperIdealCellMetric |
+| singular-capacity-spectral-comparison | Theory346SingularInput-v1 | NativeFlatKummerCapacitySpectralComparison |
+
+The finite metric port computes actual rational adjoints, projectors and gaps
+for bounded square-zero complexes and checked SPD boxes. The compact-Lie port
+computes the invariant CE spectrum, exact9D inverse and native local Ricci
+jet; it does not evaluate a positive-time solution or the manifold spectrum.
+The E6 port reconstructs genuine geometry and the collapsed ideal cell Hodge
+operator; its global Ricci convergence requires the source theorem. The
+singular port supplies invariant Fourier spectra, certified infinite heat
+remainder, capacity and scalar Dirichlet trial bounds. A smooth closed
+entropy-controlled resolution and full-form defect comparison remain missing.
+For removal use Delta_geo=div grad; the spectral operator is L_real=-Delta_geo.
+
+General metric paths do not inherit positive affine RDIC concavity. Ordinary
+multiplicity, geometric dimension, chain degree and normalized trace remain
+distinct. All15 standing benchmark gates stay open. Root-reviewed dependency
+pins guard execution; source metadata never becomes an inhabited input.
+The inherited344 forcing/chart correction and declaration cautions stay active.
+Expected native inventory:356 rules,368 interfaces,45560 declarations and
+1308 coordinates. See [integration](theory346-main-integration.md),
+[review](theory346-independent-review.md) and [validation](theory346-validation.json).
+
+Use the existing resource-aware Sage launcher below, with absolute paths.
+Host Python lacks SymPy; the compact-Lie service uses the installed SymPy1.14.
+The versioned examples are `search-examples/t346-{metric,lie,combinatorial,singular}-{inputs,request,goal}.json`.
+These recipes exercise actual data routing and separately requested execution:
+
+```text
+info
+query "Actual evolving metrics, range inverses and guarded spectral limits" --limit 2
+grammar --output-sort NativeCompactLieMetricFluxEvolution --limit 2
+coordinates --id coord-t346-singular-harmonic --limit 2
+native --request search-examples/t346-lie-request.json --given search-examples/t346-lie-inputs.json --execute --goal search-examples/t346-lie-goal.json --reviewer "Theory346 root" --evidence "reviewed native receiver and scoped mathematical proof" --checker-budget 1
+```
+
+Read-only metadata is still the broad default. Training is off; canonical
+trajectory receipts are grouped into families and confer no proof authority.
+
+Previous native extension: **Theory345**. Entrypoint `python apoly/theory345_search.py`
 with the working launcher below; frozen configuration `theory345-current-config.json`.
 
 The **October high-value source library** contains the pinned waves 44/45 and
@@ -65,7 +116,7 @@ Historical full-denominator progress exports remain available through
 statuses, never generated reading receipts or negative mathematical labels.
 Ordinary publication and index rebuild do not require another full snapshot.
 
-Six new supplied-literal services are registered:
+Six inherited Theory345 supplied-literal services are registered:
 
 - `integral-three-skeleton`: Theory345IntegralThreeSkeletonInput-v1 ->
   Theory345IntegralThreeSkeleton. Use the module's exact addressed-3cells

@@ -3,6 +3,28 @@
 Current extension: **Theory345**. Entrypoint `python apoly/theory345_search.py`
 with the working launcher below; frozen configuration `theory345-current-config.json`.
 
+The **October high-value source library** contains the pinned waves 44/45 and
+OpenAI mathematics release: 1,833 catalogue targets, including 722 separately
+identified OpenAI manuscripts in 372 supplied families. Intake is in progress;
+pending catalogue entries remain searchable alongside published bounded
+extracts. See the [source scope and provenance](literature/october-2026-high-value/README.md).
+
+```bash
+python apoly/september_intake.py --root literature/october-2026-high-value index rebuild
+python apoly/september_intake.py --root literature/october-2026-high-value papers "CM abelian varieties" --limit 5
+python apoly/september_intake.py --root literature/october-2026-high-value paper 2609.26765
+python apoly/september_intake.py --root literature/october-2026-high-value query "finite bar cup nilpotence" --limit 4
+python apoly/september_intake.py --root literature/october-2026-high-value coverage
+```
+
+OpenAI identities are `openai-math:FAMILY:MANUSCRIPT-DIRECTORY`; the release
+commit and supplied verification scope are provenance, not proof authority.
+Companions are grouped by supplied family, with separate source hypotheses;
+multiple hits are not independent verification. The apparent wave download
+alias `2609.26202v2` does not upgrade the prior PDF's unresolved identity.
+The two new unversioned variants retain their previously selected explicit
+versions. The CM source claim leaves the general Hodge client open.
+
 The **Theory346 September source library** is available through
 `python apoly/september_intake.py`. It searches frozen catalogue entries and
 published source summaries, with separate retrieval of typed mechanism cards.
@@ -30,8 +52,8 @@ The ignored `search.sqlite` is rebuildable from frozen assignments and
 byte-pinned published JSONL. Only validated reading/mechanism shards supplement
 the catalogue; validation checks sources, fields and coverage attestations,
 not theorem correctness. Results retain proof/reading limits and missing
-target inputs, are family-deduplicated and non-composable, and recheck their
-issued source pins. Ranking is lexical FTS5 BM25. New shards or backend changes
+target inputs, cap mechanisms at one per canonical paper, are non-composable,
+and recheck their issued source pins. Ranking is lexical FTS5 BM25. New shards or backend changes
 invalidate the old index until explicit rebuild. In-progress/unpublished
 readings are excluded; empty results are bounded by the current index.
 `automatic_promotions = 0`.

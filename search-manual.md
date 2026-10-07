@@ -1,8 +1,121 @@
 # Search operator manual
 
-Current native extension: **Theory348**. Entrypoint `apoly/theory348_search.py`;
-versioned configuration `theory348-current-config.json`, active pointer
-`search-current.json`. The actual retained Work2 carrier and its separately
+Current native extension: **Theory349**. Entrypoint `apoly/theory349_search.py`;
+versioned configuration `theory349-search-current.json`, active pointer
+`search-current.json`. Four reviewed ports add thirteen modes. The retained
+Work2 complex, smooth complex quadric, characteristic-two Hermitian surface
+and collapsing Ricci product remain separately typed receivers.
+
+| Interface | Input sort | Output sort | Modes |
+|---|---|---|---|
+| retained-top-period-norm-lift | Theory349IntegralReceiverInput | Theory349IntegralReceiverConstruction | retained-top-period-lift; sharp-radial-period-class |
+| actual-quadric-geometric-chain | Theory349ActualQuadricInput | Theory349ActualQuadricConstruction | fixed-quadric-chain; branched-quadric-family; definable-incidence |
+| hermitian-generator-and-principal-relation | Theory349HermitianGeneratorInput-v1 | NativeF4HermitianCycleLattice | line-lattice; plane-divisor-relation; primitive-lattice; line-relation-compiler |
+| collapsing-product-period-and-heat | Theory349ActualProductRicciInput-v1 | Theory349ActualProductRicciReceipt-v1 | integral-period-scale; product-hodge-mode; finite-mode-response; remaining-time-hostile |
+
+The integral port accepts distinct `[address, rational-string]` rows on the
+actual retained three-cells, plus an entered root. Exact rational ingress
+keeps the inherited 256-bit bound; derived arithmetic is not capped by that
+ingress bound. It constructs an integral cochain and an actual retained
+coboundary witness, checking all 85 periods and all 324 cells. The proved bound
+is `10/81 <= L_ret3 <= 55/162`, with a sharp radial class of distance 10/81
+and a simpler alternate upper bound 19/54. The unrestricted optimum remains
+open. The retained receiver still has no four-cells; choices remain explicit.
+
+The quadric port uses `x0*x1+x2^2-x3^2=0` over Q embedded in C. Its supplied
+complete two-coordinate target produces signed ruling divisor ideals, and
+its fixed mode emits an actual three-tetrahedron chain with
+`boundary(W)=C-L1-L2`, including the constant caps required in unnormalized
+singular chains. The family mode retains the actual section blowup, branched
+rulings and central double-line multiplicity. A total-family path does not
+supply a smooth-fibre filling. Definable incidence checks an already supplied
+projective graph; it does not produce equations for arbitrary analytic sets
+or turn an arbitrary period witness into a cycle.
+
+The Hermitian port constructs the 27 lines on `sum x_i^3=0` over F4, the full
+rank-seven numerical divisor lattice and rational etale H2 comparison
+(`ell != 2`, with the geometric imports recorded in the proof). It computes
+the primitive E6 lattice and index-three splitting guard. Every integer
+relation among the 27 line classes is compiled to an actual rational function
+using 45 tangent-plane factorizations, or rejected by its seven coordinates.
+The resulting rank-seven Chow subgroup is the line-generated subgroup;
+whole Picard/Chow, integral etale torsion and a complex Fermat comparison are
+separate obligations.
+
+The Ricci port uses the actual product flow on P1 times the unit square
+elliptic curve. Integral-period scale tests distinguish `r^2 << tau` from
+`r^2=tau`; the latter has a nonexact P1 times C limit. Full Hodge modes retain
+Betti ranks `(1,2,2,2,1)` and both sphere-harmonic sectors at collapse. The
+positive-time limiting heat family tends to the harmonic projection as heat
+time decreases to zero, while the pointwise collapse limit at time zero is
+identity. Root’s written analytic proof bounds positive-time operator error by
+`exp(-2*s/tau)`; the finite receipt does not evaluate an infinite heat trace. Finite positive-mode log determinants are concave in inverse
+remaining time and convex in remaining time. These are ordinary geometric
+multiplicities and finite responses; no normalized von Neumann trace or
+infinite zeta-determinant adapter is supplied.
+
+The current inventory is 368 rules, 380 interfaces, 45572 declarations and
+1339 coordinates. All 15 standing hard gates remain open.
+`automatic_promotions=0`; training is off. Reviewed dependency pins, inherited
+Theory344 chart rejection and declaration cautions remain active. Source cards,
+including 2610.00335, 2610.01731 and 2610.01643, stay source-scoped: this campaign
+adjudicates selected mechanisms on actual receivers, without relabeling their
+bounded intake readings as complete paper reviews. Both literature indexes
+remain opt-in. A retrieved card never becomes a supplied native input.
+
+The thirteen example triples are
+`search-examples/t349-{family}-{mode}-{inputs,request,goal}.json`, with
+`family` one of `integral`, `geometry`, `hermitian`, `ricci`. The pure arithmetic
+modules run with standard-library Python, but the inherited live search
+backend imports SymPy. On the current host the tested entrypoint is the
+installed Python through its read-only dynamic loader. For the current Theory349
+configuration, the CLI routes its managed disposable atlas index to
+`/tmp/poly-complex-theory349/atlas-v2`; bounded size, retention and lease
+checks remain active. The earlier home-cache route was rejected by this
+sandbox, as preserved in the recipe feedback. Canonical atlas data is unchanged.
+
+```bash
+search349_repo=/home/ogi-agent/github/poly_complex
+search349_loader=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+search349_libs=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu:/home/ogi-agent/.local/sage-10.9/lib
+search349_python=/home/ogi-agent/.local/sage-10.9/bin/python
+search349() {
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$search349_repo/apoly:$search349_repo/tests" \
+    "$search349_loader" --library-path "$search349_libs" "$search349_python" \
+    "$search349_repo/apoly/theory349_search.py" "$@"
+}
+search349 info
+search349 query "Retained period geometry and actual geometric relation compilers" --limit 2
+search349 grammar --output-sort Theory349ActualQuadricConstruction --limit 2
+search349 interfaces --output-sort Theory349ActualQuadricConstruction \
+  --given "$search349_repo/search-examples/t349-geometry-fixed-quadric-chain-inputs.json" --limit 2
+search349 coordinates --id coord-t349-retained-period-bounds --limit 2
+search349 native \
+  --request "$search349_repo/search-examples/t349-geometry-fixed-quadric-chain-request.json" \
+  --given "$search349_repo/search-examples/t349-geometry-fixed-quadric-chain-inputs.json" \
+  --execute --goal "$search349_repo/search-examples/t349-geometry-fixed-quadric-chain-goal.json" \
+  --reviewer "Theory349 root" \
+  --evidence "reviewed actual receiver, written proof and independent reconstruction" \
+  --checker-budget 1
+search349 --config "$search349_repo/theory349-search-current.json" info
+```
+
+Omit `--execute` for planning only. Interface discovery matches supplied raw
+sorts; packet guards are checked during execution. Execution requires the
+independently reviewed goal, reviewer, evidence and positive checker budget. The current
+sandbox rejects the older `glibc-local-run` wrapper's mount operation; the
+loader recipe above needs no mount or changes outside the repository.
+Historical launcher recipes below remain part of their earlier snapshots.
+See the tested commands, exits and compact results in
+[the recipe receipt](theory349-search-recipes.json),
+[root adjudication](theory349-main-integration.md),
+[independent review](theory349-independent-review.md) and
+[conditioned halo](theory349-conditioned-halo.md). The byte-equal Theory349 manual
+and configuration snapshots preserve this operational version.
+
+Previous native extension: **Theory348**. Entrypoint `apoly/theory348_search.py`;
+historical configuration `theory348-current-config.json`. Its frozen
+manual/configuration preserve the prior active pointer. The actual retained Work2 carrier and its separately
 entered four-cell completion remain distinct. Literature retrieval in both
 indexed libraries remains opt-in and advisory.
 
@@ -1615,10 +1728,11 @@ returned the same selected pairs. A relaxation ceiling with no supplied
 adapters or semantic axes does not authorize mathematical transport.
 All15 broad benchmark gates remain open; earlier services remain callable.
 
-### Resource-aware launcher
+### Historical wrapper launcher
 
-Check `SETUP.md` first. On this audited host the working arithmetic backend is
-the local Sage10.9 Python through the glibc wrapper. Use a fresh disk-backed
+The current tested loader recipe appears in the Theory349 section above.
+This preserved recipe used the local Sage10.9 Python through the glibc wrapper
+in its earlier environment. Use a fresh disk-backed
 temporary directory if shared `/tmp` lacks space; never erase unrelated caches.
 
 ```bash
@@ -1642,8 +1756,8 @@ Theory317 native initialization is now subsecond on this host. Reuse a client fo
 batch and close it afterward. Do not treat cold-start time as a failed theorem
 or benchmark it against a warm client without disclosure. System Python lacks
 the arithmetic libraries here. The historical launcher below is preserved;
-this host-specific addition is the tested current environment, not a universal
-installation requirement. Campaign-local manual/configuration snapshots retain
+this historical host-specific recipe records its original environment, not a
+universal installation requirement or the current sandbox launcher. Campaign-local manual/configuration snapshots retain
 the recipes actually used.
 
 Previous extension: Theory315. Ten primitives and two composed interfaces:
@@ -2987,8 +3101,9 @@ fallback to an earlier backend or atlas. Missing dependencies fail closed.
 The short `python` commands in this manual assume an activated compatible
 environment, as described in `SETUP.md`. This checkout's system Python lacks
 SymPy, which the live backend imports. The installed audited interpreter is
-`/home/ogi-agent/.local/sage-10.9/bin/python`, run through
-`/home/ogi-agent/.local/bin/glibc-local-run`. That wrapper changes the working
+`/home/ogi-agent/.local/sage-10.9/bin/python`. The current loader invocation is
+documented in the Theory349 section above. The historical example below ran
+that interpreter through `/home/ogi-agent/.local/bin/glibc-local-run`. That wrapper changes the working
 directory to `/`: use absolute paths for the CLI and **every** request, given,
 goal, configuration, overlay or adapter file. For example, after the current
 configuration has been published:

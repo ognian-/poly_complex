@@ -9093,3 +9093,66 @@ follow-ups are definable algebraization, actual finite-field generator/Gram
 comparison with integral lattice debt, and integral-period quantization in a
 collapsing Kähler surface. This is a prospective handoff; no new campaign,
 search service, atlas promotion or benchmark closure is asserted.
+
+## Theory349 — retained period geometry and actual relation compilers
+
+This appended campaign supersedes the prospective handoff above for current
+routing. Theory349 adds four guarded supplied-packet ports and thirteen modes;
+both literature libraries remain opt-in and source-scoped. See
+[root adjudication](theory349-main-integration.md),
+[mathematical synthesis](theory349-closure.md), and
+[current execution validation](theory349-validation.json).
+
+The retained84-period quotient now has bounds10/81 and55/162. An explicit
+radial class attains the lower obstruction; a finite circle-sumset construction
+gives an integral correction and actual retained primitive. The55/162 bound is
+sharp for the restricted104-dimensional circulation family, while general
+240-dimensional curl corrections and the exact unrestricted value remain open.
+Actual polynomial periods and literal attachment defects survive the transport;
+all prior noncanonical and parallel-choice guards remain.
+
+The geometric compiler constructs full ruling-class coordinates, signed ideal
+cycles and a literal three-tetrahedron fixed-quadric chain. The actual flat
+quadric family has Rees blowup charts, branch monodromy and a double central
+hyperplane line; total-family paths remain distinct from smooth-fibre boundaries.
+The proper projective incidence example supplies explicit equations, while the
+corrected general BBT statement stays source-scoped.
+
+On the F4 Hermitian cubic, seven actual lines give the full unimodular numerical
+divisor lattice. Forty-five reduced plane factorizations produce principal
+recipes for the entire20-dimensional line-relation kernel. The primitive E6
+index-three splitting guard remains. This is a line-generated Chow comparison,
+not an identification of every Picard or integral etale class.
+
+An actual P1 times elliptic Ricci flow supplies integral periods, geometric
+Hodge modes and full collapse heat formulas. Both vertical and horizontal
+harmonic classes survive. Positive-time heat and positive resolvent convergence
+have exact operator-norm bounds; local/global cycles, zero-time limit order,
+ordinary trace and parameter-dependent finite logdet signs remain guarded.
+These constructions do not supply a general normalized diffuse RDIC adapter.
+
+Fresh blind and conditioned four-client halo, exact-source/adapter and
+orthogonal/historical corpus roles, independent reconstruction and deterministic
+trajectory-policy evaluation ran. All15 global gates remain open. No learned
+training or formal authority is claimed. The three October papers now have
+selected paper-specific native constructions; their older incomplete reading
+depth is preserved. An initial unactivated serialization is archived with exact
+bytes and a path map after final guard corrections, before current activation.
+
+Prioritize coupled curl/cut certificates for the full period zonotope and
+composition of actual geometric cycle/relation compilers. Require native
+filtered-Chow-period maps before a standing Hodge bridge, and preserve
+carrier/domain/trace/parameter before Ricci-to-RDIC transport. Higher-dimensional
+Hermitian elementary divisors and the inherited positive-a Gamma/Fox-H bridge
+are conditional secondary questions. Git checkpoints remain an execution debt
+while this environment keeps .git read-only; final validation records the status.
+
+
+### Theory349 checkpoint resolution — 2026-10-07
+
+The harness fix restored Git write access. The mathematical phase is committed
+at81c96d767 and the atlas/runtime phase at8a209cd68. The closure checkpoint
+contains the synchronized search records and
+[checkpoint resolution](theory349-checkpoint-resolution.json). Earlier
+read-only/pending receipts remain historical evidence; the resolution record
+and actual three-commit lineage determine checkpoint completion.

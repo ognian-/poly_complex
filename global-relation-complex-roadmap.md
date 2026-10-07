@@ -9040,3 +9040,43 @@ discharge benchmarks. This campaign remains ongoing until the entire frozen
 set is reconciled. Its broad source reservoir is intended to feed later
 constructive Work2/object-per-dimension/fold/compiler advances, including
 distant and historical openings rather than only today's benchmark vocabulary.
+
+## Theory348 — primitive Work2 transfer and actual attachment response
+
+This appended continuation supersedes the intake's historical ongoing status
+above for current routing. The September and October high-value libraries
+are searchable source-scoped reservoirs; both remain opt-in. The current
+native backend is Theory348 with tested manual/configuration snapshots and
+four exact supplied-packet ports. See [root adjudication](theory348-main-integration.md),
+[synthesis](theory348-closure.md) and [validation](theory348-validation.json).
+
+The original retained three-skeleton now has a primitive integral rank84
+top-period basis and dual. A separate actual81-four-cell completion kills
+its80 ambient-boundary classes and preserves four coordinate tori. The full
+transfer filler fibre has exact minimum norms54/1; root79 improves the fixed
+omitted-root family's dual/projection bounds to7/28. Completed degree-three
+correction has sharp cohomological lift1/54 and bound163/54; the exact retained
+top homological lift remains in[1/16,1/2]. Choices are retained, never canonical.
+
+Marked polynomial cochains give both a closed period1 witness and an actual
+attachment defect. The whole-diagram cellwise coefficient family has four
+natural choices, whereas its incompatible parallel constraints have none.
+The quotient algebra identified with a cyclic local-cohomology slice has an
+actual seam multiplication adapter in F2, rejected over Q/F3. A module
+identification does not supply native local-cohomology multiplication.
+
+Actual noncommuting metrics on those signed differentials yield a rank80
+orthogonal attachment detector, exact heat/pseudodeterminant laws and a
+counterexample to projection-transport commutation on nonclosed classes.
+Ordinary finite trace is separate from the bounded noncentral diffuse Gamma
+pilot, whose common domain, sharp Mellin strips, nonuniform heat tail and
+square-root/a loga determinant endpoint are proved. General Fox-H/RDIC and
+geometric/chain-to-law comparisons remain missing producers.
+
+Prioritize the exact retained84-period norm geometry and polynomial
+extension/choice-compatible constructions, using the new metric attachment
+residual to test actual maps. Reopen the analytic secondary frontier through
+a justified endpoint contour or a native trace/domain-preserving RDIC
+producer. Fresh blind halo, conditioned read-only sources, historical
+reopening, independent review and conservative non-training policy export
+ran. All15 standing global gates and their v31 bytes remain unchanged.

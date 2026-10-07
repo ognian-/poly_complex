@@ -522,6 +522,7 @@ class SeptemberIntakeTests(unittest.TestCase):
             "additional_variants": [{"paper_id": "openai-math:032:alternate", "status": "unread"}],
             "source_exceptions": [{"type": "SourceException", "code": "pdf-mislabeled-as-tex",
                 "guard": "filename does not determine format or version"}],
+            "source_claimed_dependencies": [{"family_id": "001", "relation": "catalogue_explicit_result_reference"}],
             "claimed_verification": {"status": "claimed-formalization", "documentation": "lean/docs/032.md"}}
         source.update(provenance)
         source.update(paper_id="openai-math:032:bounded-transfer", base_id="openai-math:032:bounded-transfer",

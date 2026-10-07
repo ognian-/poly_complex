@@ -128,3 +128,30 @@ global cycle span and filtered-period comparison. The contacts retain actual
 missing receiver inputs, not bindings or theorem promotions. Existing native
 atlas, grammar and benchmark authority remain unchanged; deep review,
 formalization and trajectory training remain deferred as already scoped.
+
+
+## Midpoint retrieval checkpoint
+
+Completed the 55-source wave cohort in 0036–0045, the 71-source cohort in
+0046–0055, and 80 release manuscripts in 0122–0129. Fresh disjoint readers
+continue 0056–0063 and 0064–0071; all 80 release manuscripts in 0130–0137
+are now published. The next release reader starts 0138–0145.
+
+This checkpoint has **929 canonical readings of 1,833 targets** and
+**1,473 advisory mechanism cards**. Of the readings, 785 are incomplete;
+the 144 structural/deep attestations are inherited reuse, not new full
+proof reviews. The remaining 904 targets retain searchable catalogue leads.
+
+Actual-backend paper lookup finds the new semi-abelian source `2610.01671`,
+and mechanism search for semi-abelian action/point transport returns its
+selected equivalence-of-actions proof move. The guard keeps the ambient
+category semi-abelian and the specified split sequence; no receiver adapter
+or atlas binding is claimed. Title search also finds the pending one-tape
+space manuscript, with its source pins and pending status. Issued query pins
+and advisory/noncomposable authority pass the current backend checks.
+
+The PDF exceptions remain explicit, including `2610.00119`, whose equation
+glyphs are garbled despite a zero replacement-character count. Its reading
+supplies a bounded search lead and leaves the unresolved formula for ordinary
+work. No source repair, author program execution, proof replay, native atlas
+promotion, benchmark discharge or policy training occurred.

@@ -235,3 +235,65 @@ reads remain searchable and source-asserted; issued source pins pass.
 Native atlas, grammar, benchmark obligations and policy authority remain
 unchanged. Source repairs, proof checks, builds and training stay deferred
 to ordinary mathematical work. Final coverage and closure remain pending.
+
+
+## Full source intake closure
+
+All 184 frozen assignments are covered. The last fresh cohorts completed
+78 new wave readings in 0104–0111, 80 release reads in 0162–0169 and 80
+in 0170–0177. The complete library contains **1,833 canonical readings**:
+1,111 wave bases and 722 OpenAI manuscripts in 372 supplied families.
+There are **no pending targets**. Of the readings, 1,554 are new bounded
+extracts and 279 are adopted without proof replay. The corrected allocation
+is 832 new waves, 277 identical-source reuses and two preserved explicit
+versions with separately unresolved additional assets; the initial apparent
+2609.26202v2 is the identical previous PDF, not a new TeX version.
+
+There are **1,479 advisory mechanism cards**, comprising 1,347 adopted
+cards and **132 new candidates from 126 sources**, with **28 new proposed
+atlas contacts**. The **1,428 zero-card sources** have searchable readings.
+All new reads remain incomplete. The final depth distribution is 1,689
+incomplete, 120 structural-read and 24 selected-deep-read; the latter two
+classes are inherited attestations, not new full reviews.
+
+Final checks passed against the actual rebuilt backend: complete coverage,
+unique frozen membership and family identities, hash-linked reading heads,
+advisory/noncomposable cards and proposal-only contacts. All **9,214 selected
+source files** were rehashed successfully. The three acquisition ledgers,
+OpenAI clone commit and unchanged Theory345 atlas, grammar and coordinate
+pins also match their frozen baselines. The generic backend remains at
+SHA-256 ea796aad6473f3f40e721f0c068cfb7f82addc378d400e725cf5437c9e097a6c;
+its 35 targeted tests passed when it last changed. No unchanged mathematical
+result or unchanged backend test suite was replayed as a trust ritual.
+
+Actual exact-ID queries resolve the CM manuscript, the conditional
+Kuga–Satake companion, the final symplectic packing manuscript, preserved
+wave versions, the PDF identity and the append-only decoding disclosure.
+Invented versions and the underspecified OpenAI family ID are rejected.
+Paper searches retrieve CM abelian varieties and the cyclic integral Floer
+bound; mechanism searches retrieve finite-bar cup nilpotence, semi-abelian
+point transport and Kuga–Satake cycle span. Issued source pins and authority
+checks pass. Search documentation and current routing now mark this separate
+source library complete; its index remains disposable and ignored.
+
+The corpus-observatory reader lane ran through fresh disjoint bounded
+cohorts. The benchmark halo and verifier-constrained trajectory-policy lanes
+were no-ops for this retrieval-only delta under the user's straightforward
+intake scope. General Hodge, Categorical Kähler, Discrete-Lie and
+Condensed-perfectoid clients retain their existing results and obligations.
+Deep hostile attacks, receiver proofs, source corrections, formalization,
+author program execution and policy training are intentionally deferred to
+ordinary work campaigns. No model weights or large source binaries were
+added. Both supplied source trees remain untouched.
+
+Mathematics is source-asserted throughout: automatic_promotions=0,
+composable=false, and native atlas/grammar constructions are unchanged.
+The CM assertion is rational Betti Hodge for complex CM abelian varieties,
+including products and powers; conditional producers and full Clifford
+multiplicity guards remain attached to their companions. General Hodge
+remains open. Missing includes, unresolved asset ordering, decoding faults,
+imported results and unselected proofs remain explicit debt. The strongest
+successor is an ordinary receiver-local campaign supplying actual rational
+cycles/correspondences for the CM cycle-class and full-target Kuga–Satake
+contacts, with exact guards and independent adjudication. Intake itself
+makes no new mathematical proof or obstruction claim.

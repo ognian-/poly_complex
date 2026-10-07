@@ -5,9 +5,10 @@ with the working launcher below; frozen configuration `theory345-current-config.
 
 The **October high-value source library** contains the pinned waves 44/45 and
 OpenAI mathematics release: 1,833 catalogue targets, including 722 separately
-identified OpenAI manuscripts in 372 supplied families. Intake is in progress;
-pending catalogue entries remain searchable alongside published bounded
-extracts. See the [source scope and provenance](literature/october-2026-high-value/README.md).
+identified OpenAI manuscripts in 372 supplied families. All 1,833 targets have
+published source-scoped reading records, including bounded extracts, exact-byte
+reuse and sources without mechanism cards. See the
+[source scope and provenance](literature/october-2026-high-value/README.md).
 
 ```bash
 python apoly/september_intake.py --root literature/october-2026-high-value index rebuild

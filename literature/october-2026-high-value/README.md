@@ -15,6 +15,15 @@ ledgers are `wave44-manifest.jsonl`, `wave45-manifest.jsonl` and
 Companions remain distinct manuscripts without becoming independent evidence
 for the same mathematical family.
 
+Intake is complete: all **1,833 targets have published searchable readings**,
+including **1,554 new bounded readings** and **279 reused readings**. There
+are **1,479 advisory mechanism cards**, of which **132 are new**, with 28
+new proposed atlas contacts. The 1,428 sources without cards remain searchable.
+All new readings retain incomplete depth and explicit unread proof debt; the
+144 structural/deep depth attestations are inherited reuse. Coverage,
+deduplication, all 9,214 selected-source file pins, authority boundaries and
+representative current-backend retrieval checks passed at closure.
+
 Of the wave targets, 832 are new sources, 277 reuse identical selected source
 bytes, and two retain the previous explicit version with an additional,
 unversioned asset whose ordering is unresolved. `reuse-provenance.jsonl` pins

@@ -1,6 +1,77 @@
 # Search operator manual
 
-Current native extension: **Theory349**. Entrypoint `apoly/theory349_search.py`;
+Current native extension: **Theory350**. Entrypoint `apoly/theory350_search.py`;
+versioned configuration `theory350-search-current.json`, active pointer
+`search-current.json`. Two reviewed ports add five modes. Inventory:370rules,
+382interfaces,45574declarations and1344coordinates. Subsequent sections describe
+previous operational versions; use their frozen configuration for those data.
+
+| Interface | Input sort | Output sort | Modes |
+|---|---|---|---|
+| coupled-latin-period-lift | Theory350CoupledPeriodInput | Theory350CoupledPeriodConstruction | coupled-latin-period-lift |
+| quadric-power-cycle-composition | Theory350ComposableQuadricInput | Theory350ComposableQuadricConstruction | finite-power-map; integral-class-transport; literal-image-relation; composition-coherence |
+
+The period port requires the original retained C4=0 receiver, one-third or
+two-thirds attachment phases, three zero signed torus phases and an entered
+fourth phase. Its unrestricted family distance is1/12+dist(t,Z)/108; the
+previous restricted hostile improves to55/648. It checks all85 periods and
+an actual integral J plus324cell delta2 primitive. Global bounds remain
+[10/81,55/162]. Inputs use distinct legal address/rational-string rows and
+an explicit axis/root. The inherited256bit bound applies only at ingress;
+derived exact arithmetic is not recapped. Root/phase/coloring choices remain.
+
+The quadric port supplies actual finite flat power maps on the fixed Segre
+quadric, full integral pushforward diag(m,n) and divisor pullback diag(n,m),
+normalization and gcd image multiplicities. Native positive powers and after-
+powers are bounded by eight; derived composition powers remain exact. Explicit
+prisms and subdivision cones emit integral singular image relations, and R/R^g
+supply separate principal-divisor witnesses. Complete nonlinear simplex maps
+and constant caps remain. Composition mode emits an actual closed3chain;
+it does not emit the still-missing4filler or a standing filtered-period square.
+
+Five example triples are `search-examples/t350-{family}-{mode}-{inputs,request,goal}.json`.
+The arithmetic modules use host standard-library Python. The inherited live
+backend uses the installed SymPy environment through its read-only loader.
+Current CLI caches only disposable derived atlas data under
+`/tmp/poly-complex-theory350/atlas-v2`, with inherited ownership/lease/size guards.
+
+```bash
+search350_repo=/home/ogi-agent/github/poly_complex
+search350_loader=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+search350_libs=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu:/home/ogi-agent/.local/sage-10.9/lib
+search350_python=/home/ogi-agent/.local/sage-10.9/bin/python
+search350() {
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$search350_repo/apoly:$search350_repo/tests" \
+    "$search350_loader" --library-path "$search350_libs" "$search350_python" \
+    "$search350_repo/apoly/theory350_search.py" "$@"
+}
+search350 info
+search350 query "Coupled retained period lifts and actual geometric composition" --limit 2
+search350 grammar --output-sort Theory350ComposableQuadricConstruction --limit 2
+search350 interfaces --output-sort Theory350ComposableQuadricConstruction \
+  --given "$search350_repo/search-examples/t350-geometry-finite-power-map-inputs.json" --limit 2
+search350 coordinates --id coord-t350-coupled-family-formula --limit 2
+search350 native \
+  --request "$search350_repo/search-examples/t350-geometry-finite-power-map-request.json" \
+  --given "$search350_repo/search-examples/t350-geometry-finite-power-map-inputs.json" \
+  --execute --goal "$search350_repo/search-examples/t350-geometry-finite-power-map-goal.json" \
+  --reviewer "Theory350 root" --evidence "actual receiver, written proof and independent reconstruction" \
+  --checker-budget 1
+search350 --config "$search350_repo/theory350-search-current.json" info
+```
+
+Omit `--execute` for planning only. Execution requires actual supplied inputs,
+goal, reviewer, evidence and positive checker budget. Both literature indexes
+remain opt-in and source-scoped. Six selected proof readings sharpen guards;
+no full-paper absorption or source-card-to-input cast is asserted. All15
+standing hard gates remain open. Automatic promotions are zero; training is
+off. Reviewed dependency activation, forcing-chart rejection and declaration
+cautions remain. The [recipe receipt](theory350-search-recipes.json),
+[native probes](theory350-native-probes.json), [root adjudication](theory350-main-integration.md)
+and [independent review](theory350-independent-review.md) preserve the checks.
+Byte-equal local manual/configuration snapshots freeze this operational version.
+
+Previous native extension: **Theory349**. Entrypoint `apoly/theory349_search.py`;
 versioned configuration `theory349-search-current.json`, active pointer
 `search-current.json`. Four reviewed ports add thirteen modes. The retained
 Work2 complex, smooth complex quadric, characteristic-two Hermitian surface
@@ -54,7 +125,7 @@ remaining time and convex in remaining time. These are ordinary geometric
 multiplicities and finite responses; no normalized von Neumann trace or
 infinite zeta-determinant adapter is supplied.
 
-The current inventory is 368 rules, 380 interfaces, 45572 declarations and
+That snapshot's inventory is 368 rules, 380 interfaces, 45572 declarations and
 1339 coordinates. All 15 standing hard gates remain open.
 `automatic_promotions=0`; training is off. Reviewed dependency pins, inherited
 Theory344 chart rejection and declaration cautions remain active. Source cards,

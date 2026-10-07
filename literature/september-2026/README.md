@@ -24,14 +24,23 @@ Run from the repository root:
 ```bash
 python apoly/september_intake.py --root literature/september-2026 coverage
 python apoly/september_intake.py --root literature/september-2026 index rebuild
+python apoly/september_intake.py --root literature/september-2026 papers "finite orbit configuration free action" --limit 8
+python apoly/september_intake.py --root literature/september-2026 paper 2609.01624v2
 python apoly/september_intake.py --root literature/september-2026 query "finite orbit configuration free action" --limit 8
 ```
 
+`papers` searches frozen titles, categories and published source summaries,
+including papers with zero mechanism cards. `paper` resolves an exact pinned
+paper or base ID and returns its reading status, source summaries and cards;
+unresolved versions are retained. `query` searches typed mechanism cards with
+their inputs, operations, outputs and guards.
+
 The SQLite index is disposable and ignored by Git; its committed source is
-the published JSONL and manifests. Lexical results expose source mechanisms,
-not executable atlas paths. No automatic theorem, adapter, grammar or
-benchmark promotion occurs. Source-reading validation checks pinned bytes,
-anchors and attested coverage; mathematical source claims remain source-scoped.
+the frozen assignments, published JSONL and manifests. Rebuild after new
+publication or backend changes. Results are source-scoped leads; automatic
+theorem, adapter, grammar and benchmark promotions remain zero.
+Source-reading validation checks pinned bytes, anchors and attested coverage;
+mathematical source claims remain source-scoped.
 
 Current coverage is computed from published records, not this prose. Intake
 is complete when every frozen target has an honest source record or an

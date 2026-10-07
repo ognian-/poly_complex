@@ -3,33 +3,44 @@
 Current extension: **Theory345**. Entrypoint `python apoly/theory345_search.py`
 with the working launcher below; frozen configuration `theory345-current-config.json`.
 
-Separate ongoing **Theory346 September literature intake** is available through
-`python apoly/september_intake.py`. It searches published source-reading
-mechanism cards, not atlas paths or executable constructions. Its full inventory
-contains 3,140 targets; inventory coverage is not reading completion. See the
+The **Theory346 September source library** is available through
+`python apoly/september_intake.py`. It searches frozen catalogue entries and
+published source summaries, with separate retrieval of typed mechanism cards.
+Its inventory contains 3,140 targets. Bounded extractions retain `incomplete`
+reading depth; searchability does not imply full paper review. See the
 [intake instructions](literature/september-2026/reader-instructions.md) and
 [scope](theory346-scope.md). This opt-in library does not change the Theory345
 atlas backend or the broad metadata default.
 
 ```bash
 python apoly/september_intake.py --root literature/september-2026 index rebuild
+python apoly/september_intake.py --root literature/september-2026 papers "integral divisor chip firing effective representative" --limit 4
+python apoly/september_intake.py --root literature/september-2026 paper 2609.01624v2
 python apoly/september_intake.py --root literature/september-2026 query "integral divisor chip firing effective representative" --limit 4
 python apoly/september_intake.py --root literature/september-2026 coverage
 ```
 
-The ignored `search.sqlite` is rebuildable from byte-pinned published JSONL.
-Only validated shards enter the index; validation checks sources, fields and
-coverage attestations, not theorem correctness. Results retain proof/reading
-limits and missing target inputs, are family-deduplicated and non-composable,
-and recheck their issued source pins. Ranking is lexical FTS5 BM25, not a
-semantic proof search. A new shard invalidates the old index until explicit
-rebuild. In-progress/unpublished readings are excluded; empty results are
-bounded by the currently published slice. `automatic_promotions = 0`.
+`paper ID` resolves an exact canonical/base ID or frozen alias without the
+SQLite index. `papers QUERY` searches titles, categories and source summaries,
+including papers with zero mechanism cards; it labels pending/unavailable
+sources explicitly. `query QUERY` retrieves source-asserted mechanism cards
+with inputs, operations, outputs, guards and proposed atlas uses.
 
-Immutable full-denominator progress exports use
+The ignored `search.sqlite` is rebuildable from frozen assignments and
+byte-pinned published JSONL. Only validated reading/mechanism shards supplement
+the catalogue; validation checks sources, fields and coverage attestations,
+not theorem correctness. Results retain proof/reading limits and missing
+target inputs, are family-deduplicated and non-composable, and recheck their
+issued source pins. Ranking is lexical FTS5 BM25. New shards or backend changes
+invalidate the old index until explicit rebuild. In-progress/unpublished
+readings are excluded; empty results are bounded by the current index.
+`automatic_promotions = 0`.
+
+Historical full-denominator progress exports remain available through
 `python apoly/september_intake.py --root literature/september-2026 snapshot
 --label NEW-LABEL` as one command. Snapshot `pending` entries are logistical
 statuses, never generated reading receipts or negative mathematical labels.
+Ordinary publication and index rebuild do not require another full snapshot.
 
 Six new supplied-literal services are registered:
 

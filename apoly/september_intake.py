@@ -630,11 +630,71 @@ def searchable_text(card):
         *[p["possible_use"] + " " + p["missing_input"] for p in card["atlas_hypotheses"]]])
 
 
-def verify_issued_source_pins(cards, assignments):
+def paper_lead(source, reading=None):
+    """A catalogue/reading lead, including sources with no mechanism cards."""
+    aliases = sorted({source["paper_id"], source["base_id"],
+                      *[alias["paper_id"] for alias in source.get("aliases", [])]})
+    return {"schema": "SeptemberPaperLead-v1", "paper_id": source["paper_id"],
+        "base_id": source["base_id"], "version": source.get("version"),
+        "version_resolution": source.get("version_resolution"), "id_aliases": aliases,
+        "title": source.get("title"), "categories": source.get("categories", []),
+        "source_dir": source["source_dir"],
+        "source_availability": {"asset_status": source.get("asset_status"),
+            "source_completeness": source.get("source_completeness"),
+            "exceptional_states": source.get("exceptional_states", []),
+            "source_files": source["source_files"]},
+        "reading_status": reading["reading_depth"] if reading else "pending",
+        "reading": reading,
+        "mechanism_ids": reading["mechanism_ids"] if reading else [],
+        "authority": AUTHORITY, "automatic_promotions": 0, "composable": False,
+        "proof_status": "source-asserted" if reading and reading["reading_depth"] != "unavailable" else "not-read",
+        "input_objects_supplied": False, "record_to_port_binding": False,
+        "lead_kind": "catalogue-and-source-reading; not an executable mechanism"}
+
+
+def paper_searchable_text(lead):
+    reading = lead["reading"] or {}
+    return "\n".join([lead["title"] or "", *lead["id_aliases"], *lead["categories"],
+        *[part["section"] + " " + part["summary"] for part in reading.get("section_map", [])],
+        *[result["statement"] + " " + " ".join(result["hypotheses"])
+          for result in reading.get("main_results", [])],
+        *[proof["mechanism"] + " " + " ".join(proof["steps"])
+          for proof in reading.get("proof_map", [])]])
+
+
+def _verify_reference_pins(references, checked):
+    for ref in references:
+        expected = ref.get("raw_sha256", ref["sha256"])
+        path = ROOT / ref["path"]
+        require(not path.is_symlink(), "issued source reference is a symlink")
+        if str(path) not in checked:
+            checked[str(path)] = file_hash(path)
+        require(checked[str(path)] == expected,
+                "issued source bytes changed; append source/version correction")
+
+
+def _require_advisory_card(card):
+    require(card["authority"] == AUTHORITY and card["composable"] is False and
+            type(card["automatic_promotions"]) is int and card["automatic_promotions"] == 0,
+            "unclamped card cannot enter provisional retrieval")
+    reject_capabilities(card)
+
+
+def verify_issued_paper_pins(papers, assignments, *, checked=None):
+    sources = {source["paper_id"]: source for assignment in assignments.values()
+               for source in assignment["sources"]}
+    checked = {} if checked is None else checked
+    for paper in papers:
+        require(paper["paper_id"] in sources, "paper lead outside frozen assignment census")
+        _verify_reference_pins(sources[paper["paper_id"]]["source_files"], checked)
+    return len(checked)
+
+
+def verify_issued_source_pins(cards, assignments, *, checked=None):
     """Rehash issued source files/archives only; do not replay source mathematics."""
     sources = {source["paper_id"]: source for assignment in assignments.values()
                for source in assignment["sources"]}
-    checked = {}
+    checked = {} if checked is None else checked
     for card in cards:
         require(card["paper_id"] in sources, "indexed card outside frozen assignment census")
         refs = {source_key(ref): ref for ref in sources[card["paper_id"]]["source_files"]}
@@ -643,13 +703,48 @@ def verify_issued_source_pins(cards, assignments):
             require(key in refs and anchor["sha256"] == refs[key]["sha256"],
                     "indexed source anchor differs from frozen inventory")
             ref = refs[key]
-            expected = ref.get("raw_sha256", ref["sha256"])
-            path = ROOT / ref["path"]
-            require(not path.is_symlink(), "issued source reference is a symlink")
-            if str(path) not in checked:
-                checked[str(path)] = file_hash(path)
-            require(checked[str(path)] == expected, "issued source bytes changed; append source/version correction")
+            _verify_reference_pins([ref], checked)
     return len(checked)
+
+
+def lookup_paper(identifier, root=DEFAULT_ROOT):
+    """Resolve an exact frozen identity; never send an ID through lexical search."""
+    text(identifier, "paper ID")
+    require(re.fullmatch(r"2609\.\d{5}(?:v[1-9]\d*)?", identifier) is not None,
+            "paper ID must be an exact September base or version ID")
+    root = Path(root).resolve()
+    census, assignments = load_assignments(root)
+    manifests = load_shard_manifests(root)
+    readings, cards = load_recorded_rows(root, manifests)
+    heads = resolve_revisions(readings, "paper_id", "source reading")
+    active_cards = resolve_revisions(cards, "mechanism_id", "mechanism")
+    leads = [paper_lead(source, heads.get(source["paper_id"]))
+             for assignment in assignments.values() for source in assignment["sources"]]
+    exact = [lead for lead in leads if lead["paper_id"] == identifier]
+    matches = exact or [lead for lead in leads if identifier in lead["id_aliases"]]
+    require(bool(matches), "paper ID not in frozen canonical catalogue; versions are not inferred")
+    require(len(matches) == 1, "paper ID is ambiguous; use an exact canonical version ID")
+    lead = matches[0]
+    mechanisms = []
+    for key, card in sorted(active_cards.items()):
+        if card["paper_id"] != lead["paper_id"]:
+            continue
+        _require_advisory_card(card)
+        mechanisms.append(dict(card, authority=AUTHORITY, automatic_promotions=0,
+            composable=False, proof_status="source-asserted",
+            reading_depth=lead["reading_status"], input_objects_supplied=False,
+            record_to_port_binding=False))
+    checked = {}
+    verify_issued_source_pins(mechanisms, assignments, checked=checked)
+    issued_count = verify_issued_paper_pins([lead], assignments, checked=checked)
+    return {"schema": "SeptemberPaperLookup-v1", "requested_id": identifier,
+        "canonical_id": lead["paper_id"], "paper": lead, "mechanisms": mechanisms,
+        "inventory_sha256": census["inventory"]["sha256"],
+        "validated_shard_manifest_digest": digest(manifests),
+        "authority": AUTHORITY, "automatic_promotions": 0, "composable": False,
+        "native_checker_calls": 0, "issued_source_pins_rechecked": True,
+        "issued_source_file_count": issued_count, "full_mathematics_revalidated": False,
+        "bounded_conclusion": "exact frozen paper lead; source claims are not verified or executable"}
 
 
 def rebuild_index(root=DEFAULT_ROOT, database=None):
@@ -661,12 +756,12 @@ def rebuild_index(root=DEFAULT_ROOT, database=None):
     readings, cards = load_recorded_rows(root, manifests)
     heads = resolve_revisions(readings, "paper_id", "source reading")
     candidates = resolve_revisions(cards, "mechanism_id", "mechanism")
+    _, assignments = load_assignments(root)
+    papers = {source["paper_id"]: paper_lead(source, heads.get(source["paper_id"]))
+              for assignment in assignments.values() for source in assignment["sources"]}
     # Recheck the authority envelope, not full unchanged source mathematics.
     for card in candidates.values():
-        require(card["authority"] == AUTHORITY and card["composable"] is False and
-                type(card["automatic_promotions"]) is int and card["automatic_promotions"] == 0,
-                "unclamped card cannot enter provisional index")
-        reject_capabilities(card)
+        _require_advisory_card(card)
     database.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(database)
     try:
@@ -674,18 +769,26 @@ def rebuild_index(root=DEFAULT_ROOT, database=None):
             connection.execute("CREATE TABLE IF NOT EXISTS index_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
             connection.execute("CREATE TABLE IF NOT EXISTS cards (mechanism_id TEXT PRIMARY KEY, paper_id TEXT NOT NULL, payload TEXT NOT NULL)")
             connection.execute("CREATE VIRTUAL TABLE IF NOT EXISTS cards_fts USING fts5(mechanism_id UNINDEXED, paper_id UNINDEXED, body, tokenize='unicode61')")
+            connection.execute("CREATE TABLE IF NOT EXISTS papers (paper_id TEXT PRIMARY KEY, payload TEXT NOT NULL)")
+            connection.execute("CREATE VIRTUAL TABLE IF NOT EXISTS papers_fts USING fts5(paper_id UNINDEXED, body, tokenize='unicode61')")
             connection.execute("DELETE FROM cards")
             connection.execute("DELETE FROM cards_fts")
+            connection.execute("DELETE FROM papers")
+            connection.execute("DELETE FROM papers_fts")
             connection.execute("DELETE FROM index_meta")
             for identifier, card in sorted(candidates.items()):
                 payload = dict(card, proof_status="source-asserted", reading_depth=heads[card["paper_id"]]["reading_depth"])
                 connection.execute("INSERT INTO cards VALUES (?,?,?)", (identifier, card["paper_id"], canonical_bytes(payload).decode()))
                 connection.execute("INSERT INTO cards_fts VALUES (?,?,?)", (identifier, card["paper_id"], searchable_text(card)))
+            for identifier, lead in sorted(papers.items()):
+                connection.execute("INSERT INTO papers VALUES (?,?)", (identifier, canonical_bytes(lead).decode()))
+                connection.execute("INSERT INTO papers_fts VALUES (?,?)", (identifier, paper_searchable_text(lead)))
             metadata = {"schema": "SeptemberProvisionalIndex-v1", "inventory_sha256": census["inventory_sha256"],
                 "effective_inventory_sha256": census["effective_inventory_sha256"],
                 "assignments_manifest_sha256": file_hash(root / "assignments-manifest.json"),
                 "shard_manifest_digest": digest(manifests), "indexed_cards": len(candidates),
                 "indexed_paper_families": len({card["paper_id"] for card in candidates.values()}),
+                "indexed_catalogue_papers": len(papers), "indexed_recorded_papers": len(heads),
                 "code_sha256": file_hash(Path(__file__)), "authority": AUTHORITY,
                 "proof_status": "source-asserted", "automatic_promotions": 0, "composable": False,
                 "tokenizer": "unicode61", "ranking": "FTS5 bm25, mechanism_id tie-break, one result per paper",
@@ -695,6 +798,22 @@ def rebuild_index(root=DEFAULT_ROOT, database=None):
     finally:
         connection.close()
     return {**metadata, "database": str(database), "database_sha256": file_hash(database)}
+
+
+def _check_index_metadata(metadata, manifests, census, root):
+    require(metadata["shard_manifest_digest"] == digest(manifests),
+            "provisional index stale; explicitly rebuild it")
+    require(metadata["inventory_sha256"] == census["inventory"]["sha256"] and
+            metadata["effective_inventory_sha256"] == census["effective_inventory_sha256"] and
+            metadata["assignments_manifest_sha256"] == file_hash(root / "assignments-manifest.json"),
+            "provisional index inventory/assignment pins stale")
+    require(metadata["code_sha256"] == file_hash(Path(__file__)),
+            "provisional index code stale; explicitly rebuild it")
+
+
+def _fts_expression(question):
+    tokens = sorted(set(re.findall(r"[^\W_]+", question.lower(), flags=re.UNICODE)))
+    return " OR ".join('"' + token.replace('"', '""') + '"' for token in tokens)
 
 
 def query_index(question, root=DEFAULT_ROOT, database=None, limit=8):
@@ -710,13 +829,8 @@ def query_index(question, root=DEFAULT_ROOT, database=None, limit=8):
     connection = sqlite3.connect(uri, uri=True)
     try:
         metadata = {key: json.loads(value) for key, value in connection.execute("SELECT key,value FROM index_meta")}
-        require(metadata["shard_manifest_digest"] == digest(manifests), "provisional index stale; explicitly rebuild it")
-        require(metadata["inventory_sha256"] == census_manifest["inventory"]["sha256"] and
-                metadata["effective_inventory_sha256"] == census_manifest["effective_inventory_sha256"] and
-                metadata["assignments_manifest_sha256"] == file_hash(root / "assignments-manifest.json"),
-                "provisional index inventory/assignment pins stale")
-        tokens = sorted(set(re.findall(r"[^\W_]+", question.lower(), flags=re.UNICODE)))
-        expression = " OR ".join('"' + token.replace('"', '""') + '"' for token in tokens)
+        _check_index_metadata(metadata, manifests, census_manifest, root)
+        expression = _fts_expression(question)
         matches = []
         scanned = 0
         seen = set()
@@ -747,6 +861,44 @@ def query_index(question, root=DEFAULT_ROOT, database=None, limit=8):
         "bounded_conclusion": "advisory retrieval only; empty/capped results are not mathematical no-path"}
 
 
+def query_papers(question, root=DEFAULT_ROOT, database=None, limit=8):
+    """Search catalogue and reading summaries without inventing mechanism cards."""
+    text(question, "question")
+    literal_int(limit, "query limit", 1, 100)
+    root = Path(root).resolve()
+    database = Path(database or root / "search.sqlite").resolve()
+    require(database.is_relative_to(root), "provisional index must stay in campaign directory")
+    require(database.exists(), "provisional index unavailable; explicitly rebuild it")
+    manifests = load_shard_manifests(root)
+    census, assignments = load_assignments(root)
+    connection = sqlite3.connect(database.as_uri() + "?mode=ro&immutable=1", uri=True)
+    try:
+        metadata = {key: json.loads(value) for key, value in connection.execute("SELECT key,value FROM index_meta")}
+        _check_index_metadata(metadata, manifests, census, root)
+        require("indexed_catalogue_papers" in metadata,
+                "provisional paper index unavailable; explicitly rebuild it")
+        matches = []
+        expression = _fts_expression(question)
+        if expression:
+            rows = connection.execute("SELECT p.payload,bm25(papers_fts) AS score FROM papers_fts JOIN papers p ON p.paper_id=papers_fts.paper_id WHERE papers_fts MATCH ? ORDER BY score,p.paper_id LIMIT ?",
+                                      (expression, limit))
+            for payload, score in rows:
+                lead = json.loads(payload)
+                lead.update(authority=AUTHORITY, automatic_promotions=0, composable=False,
+                            input_objects_supplied=False, record_to_port_binding=False,
+                            retrieval_score=score)
+                matches.append(lead)
+    finally:
+        connection.close()
+    issued_count = verify_issued_paper_pins(matches, assignments)
+    return {"schema": "SeptemberPaperQuery-v1", "question": question, "limit": limit,
+        "index": metadata, "matches": matches, "authority": AUTHORITY,
+        "automatic_promotions": 0, "composable": False, "native_checker_calls": 0,
+        "issued_source_pins_rechecked": True, "issued_source_file_count": issued_count,
+        "full_mathematics_revalidated": False,
+        "bounded_conclusion": "catalogue/source-reading leads; empty results are not mathematical no-path"}
+
+
 def parser():
     argument_parser = argparse.ArgumentParser(description=__doc__)
     argument_parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
@@ -772,6 +924,12 @@ def parser():
     query.add_argument("question")
     query.add_argument("--limit", type=int, default=8)
     query.add_argument("--database", type=Path)
+    paper = commands.add_parser("paper", help="exact canonical/base ID lookup, independent of the disposable index")
+    paper.add_argument("paper_id")
+    papers = commands.add_parser("papers", help="catalogue/reading search, including sources with no mechanism cards")
+    papers.add_argument("question")
+    papers.add_argument("--limit", type=int, default=8)
+    papers.add_argument("--database", type=Path)
     return argument_parser
 
 
@@ -791,6 +949,10 @@ def main(argv=None):
             result = publish_snapshot(args.root, args.label)
         elif args.command == "index":
             result = rebuild_index(args.root, args.database)
+        elif args.command == "paper":
+            result = lookup_paper(args.paper_id, args.root)
+        elif args.command == "papers":
+            result = query_papers(args.question, args.root, args.database, args.limit)
         else:
             result = query_index(args.question, args.root, args.database, args.limit)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))

@@ -427,6 +427,171 @@ class SeptemberIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "frozen inventory changed"):
             intake.query_index("integral", self.root)
 
+    def test_exact_paper_lookup_resolves_base_id_without_lexical_search_or_index(self):
+        pending = intake.lookup_paper(self.source["base_id"], self.root)
+        self.assertEqual(pending["canonical_id"], self.source["paper_id"])
+        self.assertEqual(pending["paper"]["reading_status"], "pending")
+        self.assertEqual(pending["mechanisms"], [])
+        self.assertFalse((self.root / "search.sqlite").exists())
+        self.publish()
+        exact = intake.lookup_paper(self.source["paper_id"], self.root)
+        base = intake.lookup_paper(self.source["base_id"], self.root)
+        self.assertEqual(exact["paper"], base["paper"])
+        self.assertEqual(exact["paper"]["reading"]["main_results"], self.reading["main_results"])
+        self.assertEqual(exact["mechanisms"][0]["mechanism_id"], self.card["mechanism_id"])
+        self.assertEqual(exact["authority"], intake.AUTHORITY)
+        self.assertFalse(exact["mechanisms"][0]["record_to_port_binding"])
+        for identifier in ("2609.99999", "2609.00001v2", "integral transfer"):
+            with self.subTest(identifier=identifier), self.assertRaises(ValueError):
+                intake.lookup_paper(identifier, self.root)
+        with patch("sys.stdout", io.StringIO()) as output:
+            self.assertEqual(intake.main(["--root", str(self.root), "paper", self.source["base_id"]]), 0)
+        self.assertEqual(json.loads(output.getvalue())["canonical_id"], self.source["paper_id"])
+
+    def test_exact_lookup_preserves_unresolved_versions_and_frozen_aliases(self):
+        known = deepcopy(self.source)
+        known.update(paper_id="2609.00002v2", base_id="2609.00002", version=2,
+                     aliases=[{"paper_id": "2609.00002"}])
+        unresolved = deepcopy(self.source)
+        unresolved.update(paper_id="2609.00003", base_id="2609.00003", version=None,
+                          version_resolution={"method": "unresolved"})
+        root = self.base / "versions"
+        path = self.base / "versions.jsonl"
+        self.write_jsonl(path, [known, unresolved])
+        intake.create_assignments(path, root)
+        self.assertEqual(intake.lookup_paper("2609.00002", root)["canonical_id"], "2609.00002v2")
+        lead = intake.lookup_paper("2609.00003", root)["paper"]
+        self.assertIsNone(lead["version"])
+        self.assertEqual(lead["version_resolution"]["method"], "unresolved")
+        self.assertEqual(lead["reading_status"], "pending")
+        for identifier in ("2609.00002v1", "2609.00003v1"):
+            with self.assertRaisesRegex(ValueError, "versions are not inferred"):
+                intake.lookup_paper(identifier, root)
+
+    def zero_card_catalogue(self):
+        root = self.base / "zero-card-catalogue"
+        available = deepcopy(self.source)
+        available["title"] = "Spectral descent fixture"
+        unavailable = deepcopy(self.source)
+        unavailable.update(paper_id="2609.00002v1", base_id="2609.00002",
+            title="Unavailable commutative algebra fixture", categories=["math.AC"],
+            asset_status="source_missing", source_files=[])
+        pending = deepcopy(self.source)
+        pending.update(paper_id="2609.00003", base_id="2609.00003", version=None,
+            title="Tensor catalogue entry", source_files=[], asset_status="metadata_only")
+        path = self.base / "zero-card-inventory.jsonl"
+        self.write_jsonl(path, [available, unavailable, pending])
+        intake.create_assignments(path, root)
+        reading = deepcopy(self.reading)
+        reading["mechanism_ids"] = []
+        exception = deepcopy(self.reading)
+        exception.update(paper_id=unavailable["paper_id"], reading_depth="unavailable",
+            source_anchors=[], section_map=[], main_results=[], proof_map=[], mechanism_ids=[],
+            unread_parts=["Source missing"], disposition="source-unavailable")
+        reads = root / "readings/batch-0001.jsonl"
+        cards = root / "mechanisms/batch-0001.jsonl"
+        self.write_jsonl(reads, [reading, exception])
+        self.write_jsonl(cards, [])
+        intake.validate_shards(root, root / "assignments/batch-0001.json", reads, cards, partial=True)
+        return root
+
+    def test_paper_search_covers_zero_card_unavailable_and_pending_sources(self):
+        root = self.zero_card_catalogue()
+        metadata = intake.rebuild_index(root)
+        self.assertEqual(metadata["indexed_catalogue_papers"], 3)
+        self.assertEqual(metadata["indexed_recorded_papers"], 2)
+        self.assertEqual(metadata["indexed_cards"], 0)
+        self.assertEqual(intake.query_index("integral transfer", root)["matches"], [])
+        for question in ("Spectral descent", "integral retraction", "kernel"):
+            result = intake.query_papers(question, root)
+            self.assertEqual([row["paper_id"] for row in result["matches"]], [self.source["paper_id"]])
+            lead = result["matches"][0]
+            self.assertEqual(lead["reading_status"], "structural-read")
+            self.assertEqual(lead["mechanism_ids"], [])
+            self.assertEqual(lead["authority"], intake.AUTHORITY)
+            self.assertEqual(lead["automatic_promotions"], 0)
+            self.assertFalse(lead["composable"])
+            self.assertFalse(lead["input_objects_supplied"])
+            self.assertEqual(result["native_checker_calls"], 0)
+        missing = intake.query_papers("commutative algebra", root)["matches"][0]
+        self.assertEqual(missing["reading_status"], "unavailable")
+        self.assertEqual(missing["proof_status"], "not-read")
+        self.assertEqual(missing["source_availability"]["asset_status"], "source_missing")
+        self.assertEqual(missing["reading"]["unread_parts"], ["Source missing"])
+        self.assertEqual(intake.lookup_paper("2609.00002", root)["mechanisms"], [])
+        pending = intake.query_papers("Tensor", root)["matches"][0]
+        self.assertEqual(pending["reading_status"], "pending")
+        self.assertIsNone(pending["reading"])
+        self.assertEqual(pending["proof_status"], "not-read")
+        self.assertEqual(intake.query_papers("nonexistentneedle", root)["matches"], [])
+        self.assertEqual(intake.query_papers('Spectral OR " malformed * ()', root)["matches"][0]["paper_id"], self.source["paper_id"])
+        with self.assertRaises(ValueError):
+            intake.query_papers("fixture", root, limit=True)
+        with patch("sys.stdout", io.StringIO()) as output:
+            self.assertEqual(intake.main(["--root", str(root), "papers", "fixture", "--limit", "1"]), 0)
+        self.assertEqual(len(json.loads(output.getvalue())["matches"]), 1)
+
+    def test_paper_retrieval_checks_source_shard_inventory_and_code_pins(self):
+        self.publish()
+        intake.rebuild_index(self.root)
+        database = self.root / "search.sqlite"
+        with sqlite3.connect(database) as connection:
+            connection.execute("UPDATE index_meta SET value=? WHERE key='code_sha256'", (json.dumps("0" * 64),))
+        for query in (intake.query_index, intake.query_papers):
+            with self.assertRaisesRegex(ValueError, "code stale"):
+                query("integral", self.root)
+        intake.rebuild_index(self.root)
+        revised = deepcopy(self.reading)
+        revised.update(supersedes_sha256=intake.digest(self.reading), correction_reason="Clarify source debt")
+        revised["limitations"].append("Target remains unsupplied")
+        self.publish([revised], [], suffix="-paper-correction")
+        with self.assertRaisesRegex(ValueError, "index stale"):
+            intake.query_papers("integral", self.root)
+        self.assertIn("Target remains unsupplied", intake.lookup_paper(self.source["base_id"], self.root)["paper"]["reading"]["limitations"])
+        intake.rebuild_index(self.root)
+        self.path.write_text(SOURCE + "Changed after paper index build\n")
+        with self.assertRaisesRegex(ValueError, "issued source bytes changed"):
+            intake.query_papers("transfer", self.root)
+        with self.assertRaisesRegex(ValueError, "issued source bytes changed"):
+            intake.lookup_paper(self.source["base_id"], self.root)
+        self.path.write_text(SOURCE)
+        self.write_jsonl(self.inventory_path, [dict(self.source, title="Changed census")])
+        with self.assertRaisesRegex(ValueError, "frozen inventory changed"):
+            intake.query_papers("transfer", self.root)
+        with self.assertRaisesRegex(ValueError, "frozen inventory changed"):
+            intake.lookup_paper(self.source["base_id"], self.root)
+
+    def test_zero_card_paper_lookup_still_rejects_changed_source_bytes(self):
+        root = self.zero_card_catalogue()
+        intake.rebuild_index(root)
+        self.path.write_text(SOURCE + "Changed zero-card source\n")
+        for lookup in (lambda: intake.lookup_paper(self.source["base_id"], root),
+                       lambda: intake.query_papers("Spectral", root)):
+            with self.assertRaisesRegex(ValueError, "issued source bytes changed"):
+                lookup()
+
+    def test_paper_search_and_lookup_preserve_incomplete_reading_scope(self):
+        partial = deepcopy(self.reading)
+        partial.update(reading_depth="incomplete", mechanism_ids=[], proof_map=[],
+            source_anchors=[self.anchor(1, 9, "structural-traversal")],
+            unread_parts=["Proof lines 10-12 not read"])
+        self.publish([partial], [])
+        intake.rebuild_index(self.root)
+        exact = intake.lookup_paper(self.source["base_id"], self.root)
+        searched = intake.query_papers("transfer", self.root)["matches"][0]
+        for lead in (exact["paper"], searched):
+            self.assertEqual(lead["reading_status"], "incomplete")
+            self.assertEqual(lead["reading"]["unread_parts"], ["Proof lines 10-12 not read"])
+            self.assertEqual(lead["mechanism_ids"], [])
+            self.assertFalse(lead["composable"])
+        self.assertEqual(exact["mechanisms"], [])
+
+    def test_paper_lookup_does_not_hide_forged_card_authority(self):
+        forged = dict(self.card, authority="proved")
+        with patch.object(intake, "load_recorded_rows", return_value=([self.reading], [forged])):
+            with self.assertRaisesRegex(ValueError, "unclamped card"):
+                intake.lookup_paper(self.source["base_id"], self.root)
+
     def test_tar_member_and_gzip_readers_validate_exact_raw_and_text_pins(self):
         archive_path = self.source_dir / "source.tar"
         data = SOURCE.encode()

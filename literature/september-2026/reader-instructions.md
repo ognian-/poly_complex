@@ -1,9 +1,16 @@
 # September source readers: operational instructions
 
-This is manual source reading, not automated abstract extraction. Start only
-after the main campaign confirms its blind benchmark packet is frozen. Treat
-the `../poly-assist` mirror as read-only: no downloads, rewrites, extraction
-into the mirror, TeX execution or corpus management.
+The current intake target is searchable, source-scoped mathematical records.
+Read enough pinned source to identify its principal objects, claims,
+hypotheses and one or a few useful proof moves. Deep proof review, error
+correction and receiver integration belong to ordinary work campaigns and
+do not gate intake. Reuse existing records; do not repeat source review or
+build separate benchmark, audit or capture machinery for indexing.
+
+Treat the `../poly-assist` mirror as read-only: no downloads, rewrites,
+extraction into the mirror, TeX execution or corpus management. Research
+campaigns that later promote a source claim follow the repository campaign
+protocol; these searchable intake records confer no such authority.
 
 Read only your frozen `assignments/batch-####.json` sources. Each assignment
 pins inventory bytes, paper/version IDs and source file hashes. Write one
@@ -21,16 +28,20 @@ Assignments pin both the original inventory and any append-only corrections;
 with visible early TeX still requires `incomplete` depth. An embedded NUL stays
 in exact source bytes and must be disclosed, not stripped or silently repaired.
 
-Read all substantive source members, includes and appendices needed to map
-the structure. Chunk long files and continue reading until coverage is honest.
-Capture an anchor spanning each substantive source member's actual read
-coverage, with purpose `structural-traversal`; a complete structural receipt
-requires full source-line coverage. A declared full span is an attestation,
-not mathematical proof that reading occurred. Deliver specific section,
-result/hypothesis and proof-roadmap summaries so review can challenge it.
-The validator checks pins, ranges and completeness fields; it does not certify
-comprehension or the paper's theorem. Unread/truncated sources remain
-`incomplete`; unavailable sources remain `unavailable`, never silently read.
+For bounded extraction, use `incomplete` depth, actual selected source spans,
+specific section and result/hypothesis summaries, and an explicit description
+of material not read. Summarize selected proof moves as source claims; do not
+reconstruct or verify the proof. A `cheap_test` is a future check, not an
+intake execution requirement. A paper may have zero mechanism cards; its
+reading and catalogue metadata still provide a search lead.
+
+Only readers claiming complete structural depth must read all substantive
+source members, includes and appendices and provide full source-line coverage
+with `structural-traversal` anchors. A declared full span is an attestation,
+not mathematical proof that reading occurred. The validator checks pins,
+ranges and completeness fields; it does not certify comprehension or the
+paper's theorem. Preserve historical depth declarations. Unread/truncated
+sources remain `incomplete`; unavailable sources remain `unavailable`.
 
 For every anchor use the inventory's exact `path`, `sha256`, and, when present,
 `archive_member`; one-based inclusive `start_line`/`end_line`; and an honest

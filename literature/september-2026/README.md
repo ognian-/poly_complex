@@ -1,15 +1,16 @@
 # September source-reading ledger and mechanism backlog
 
-Theory346 is an ongoing, full-denominator intake of the 3,140 canonical
-September-ID papers already present in the assistant mirror. It does not claim
-that all September submissions were acquired or all mirrored papers already
-read. The mirror is read-only.
+Theory346 indexes the 3,140 canonical September-ID papers already present in
+the assistant mirror as searchable, source-scoped mathematical records. It
+does not claim that all September submissions were acquired or that every
+paper has been reviewed in full. The mirror is read-only.
 
 - [Inventory review](inventory-review.md) explains exact paths, versions,
   aliases and source exceptions. The original inventory and corrections are
   distinct, immutable evidence.
-- [Reader instructions](reader-instructions.md) define source traversal,
-  hypotheses, proof roadmaps, local mechanisms and separate atlas proposals.
+- [Reader instructions](reader-instructions.md) define bounded source
+  extraction, hypotheses, local mechanisms and separate atlas proposals.
+  Proof review and error correction are deferred to ordinary work campaigns.
 - `assignments/` contains disjoint pinned reading targets. `readings/` and
   `mechanisms/` are reader shards; only byte-pinned `validated/` shards count
   in published coverage or search.
@@ -32,7 +33,8 @@ not executable atlas paths. No automatic theorem, adapter, grammar or
 benchmark promotion occurs. Source-reading validation checks pinned bytes,
 anchors and attested coverage; mathematical source claims remain source-scoped.
 
-Current full coverage is computed from the ledger, not this prose. New readers
-may publish completed subsets while long papers remain pending. The campaign
-closes only after every frozen target has an honest reading or an explicit
-unusable/partial-source exception and the searchable backlog is reviewed.
+Current coverage is computed from published records, not this prose. Intake
+is complete when every frozen target has an honest source record or an
+explicit unavailable-source exception and those records can be found through
+the current search backend. Bounded extractions remain `incomplete` readings;
+their publication completes intake coverage without claiming full review.

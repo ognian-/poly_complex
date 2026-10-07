@@ -184,3 +184,29 @@ Coverage and these retrieval checks pass on the rebuilt current backend.
 Native atlas/grammar authority and all standing benchmark obligations remain
 unchanged. No new proof verification, error repair, formalization or training
 lane was introduced, and full-goal closure awaits the remaining targets.
+
+
+## Final broad wave cohorts underway
+
+Completed 77 new wave readings in 0072–0079 with one card, 79 in
+0080–0087 with zero cards, and 80 release reads in 0146–0153 with zero
+cards. The integrator's selected-statement tail now covers 43 manuscripts
+in 0180–0184. Fresh readers advance 0088–0095, 0096–0103 and 0154–0161.
+
+This checkpoint publishes **1,346 of 1,833 canonical readings**, with
+**1,479 advisory mechanism cards**; **487 readings remain pending**.
+All new readings remain incomplete and all assertions source-scoped.
+
+Current paper search for holomorphic Liouville retrieves both family 359
+manuscripts. Exact lookup preserves the distinction between the complex
+threefold with finite two-sided negative pinching and no global bounded
+coordinate triple, and the sufficiently high-dimensional one-sided
+Liouville example with curvature unbounded below. Both have zero cards,
+distinct stable IDs, explicit guards and unread proofs; issued source pins
+and family/advisory authority pass retrieval checks.
+
+Other tail reads retain exact-Hausdorff and unreduced RCD conventions,
+all-geodesic versus almost-everywhere scope, fixed versus varying metrics,
+and distinct Boltzmann admissibility/local-conservation classes. These
+searchable assertions supply future work inputs without confirming their
+proofs or changing native atlas, grammar, benchmarks or trajectory policy.

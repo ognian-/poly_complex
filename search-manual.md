@@ -158,6 +158,41 @@ including papers with zero mechanism cards; it labels pending/unavailable
 sources explicitly. `query QUERY` retrieves source-asserted mechanism cards
 with inputs, operations, outputs, guards and proposed atlas uses.
 
+Both source libraries are selected explicitly with `--root`; the current
+atlas `query` command does not automatically search their literature indexes.
+Run `papers` for catalogue/reading leads, then `query` for typed mechanism cards,
+and use `paper ID` to inspect an exact source identity. Search both roots when
+reopening a work line; their inventories overlap and are not independent samples.
+
+Literature search tokenizes the query and joins its words with **OR**. It is
+an any-word lexical search, not phrase, conjunction or semantic matching;
+quotation marks and words such as AND do not change that behavior. Prefer
+several short, distinctive searches and inspect the returned guards and source
+anchors. A long receiver description can rank papers sharing only one word.
+Internal names such as Work2, RDIC or object-per-dimension should be translated
+into the mathematical operation being sought, for example:
+
+| In-house target | Useful separate literature queries |
+|---|---|
+| Polynomial relations and higher complexes | Schreyer; Koszul; syzygy; elimination |
+| Object-per-dimension and retained choices | normalization; projectors; hereditary; Dold |
+| Work2 integral geometry | cohomological filling; cellular; regulator; Chow |
+| RDIC on von Neumann receivers | commutator; Fuglede Kadison; tracial entropy |
+| Gamma and Fox-H | polygamma; Mellin; Barnes; stable |
+
+For example, the same operational recipe applies to either root:
+
+```bash
+python apoly/september_intake.py --root literature/september-2026 papers "Mellin" --limit 5
+python apoly/september_intake.py --root literature/october-2026-high-value query "Schreyer" --limit 4
+```
+
+These queries return advisory candidates. They do not establish a native
+coefficient, trace, domain, branch or contour adapter. An empty result does
+not establish that no usable paper exists. The two indexed routes and current347
+CLI were checked again after Theory347 closure without rebuilding either
+literature index.
+
 The ignored `search.sqlite` is rebuildable from frozen assignments and
 byte-pinned published JSONL. Only validated reading/mechanism shards supplement
 the catalogue; validation checks sources, fields and coverage attestations,
@@ -1536,7 +1571,7 @@ PYTHONDONTWRITEBYTECODE=1 \
 PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly \
 /home/ogi-agent/.local/bin/glibc-local-run \
 /home/ogi-agent/.local/sage-10.9/bin/python \
-/home/ogi-agent/github/poly_complex/apoly/theory324_search.py \
+/home/ogi-agent/github/poly_complex/apoly/theory347_search.py \
 --config /home/ogi-agent/github/poly_complex/search-current.json info
 ```
 
@@ -2857,9 +2892,13 @@ interpreting overlay gains; no default ranking or learned policy was changed.
 Use the maintained entry point from the repository root:
 
 ```
-python apoly/theory323_search.py info
-python apoly/theory323_search.py query 'Which support is lost under proper contraction?'
+python apoly/theory347_search.py info
+python apoly/theory347_search.py query 'Which support is lost under proper contraction?'
 ```
+
+Current commands use the Theory347 wrapper so inherited declaration cautions
+are attached to query and grammar results. Earlier versioned sections above
+remain historical; select their frozen configurations when reproducing them.
 
 The default configuration is the repository's `search-current.json`, containing
 `backend` and `data` with explicit atlas, grammar, coordinate and source-registry
@@ -2876,7 +2915,7 @@ Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
 ```
-python apoly/theory323_search.py --config theory268-search-config.json info
+python apoly/theory347_search.py --config theory268-search-config.json info
 ```
 
 Place the global `--config` option before the command. There is no silent
@@ -2887,7 +2926,7 @@ fallback to an earlier backend or atlas. Missing dependencies fail closed.
 The short `python` commands in this manual assume an activated compatible
 environment, as described in `SETUP.md`. This checkout's system Python lacks
 SymPy, which the live backend imports. The installed audited interpreter is
-`/home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python`, run through
+`/home/ogi-agent/.local/sage-10.9/bin/python`, run through
 `/home/ogi-agent/.local/bin/glibc-local-run`. That wrapper changes the working
 directory to `/`: use absolute paths for the CLI and **every** request, given,
 goal, configuration, overlay or adapter file. For example, after the current
@@ -2896,8 +2935,8 @@ configuration has been published:
 ```bash
 SEARCH_REPO=/home/ogi-agent/github/poly_complex
 SEARCH_RUNNER=/home/ogi-agent/.local/bin/glibc-local-run
-SEARCH_PYTHON=/home/ogi-agent/.local/share/mamba/envs/apoly-audit4/bin/python
-"$SEARCH_RUNNER" "$SEARCH_PYTHON" "$SEARCH_REPO/apoly/atlas_search.py" native \
+SEARCH_PYTHON=/home/ogi-agent/.local/sage-10.9/bin/python
+"$SEARCH_RUNNER" "$SEARCH_PYTHON" "$SEARCH_REPO/apoly/theory347_search.py" native \
   --request "$SEARCH_REPO/search-examples/manual-chain-request.json" \
   --given "$SEARCH_REPO/search-examples/manual-chain-inputs.json" \
   --execute --goal "$SEARCH_REPO/search-examples/manual-chain-goal.json" \
@@ -2963,7 +3002,7 @@ This is an initialization change, not a new mathematical retrieval ranker.
 ### Advisory retrieval
 
 ```
-python apoly/theory323_search.py query 'finite-free solid tensor product comparison' --limit 4
+python apoly/theory347_search.py query 'finite-free solid tensor product comparison' --limit 4
 ```
 
 `--limit` is1–16 per inherited retrieval arm, not one shared total across all
@@ -2991,7 +3030,7 @@ refreshes those statuses through the Theory272 frontier. It is not a
 whole-atlas type classifier:
 
 ```
-python apoly/theory323_search.py query 'ordinary solid tensor product depth and inverse limit' \
+python apoly/theory347_search.py query 'ordinary solid tensor product depth and inverse limit' \
   --receiver-scope solid-module-comparison --polarity condition --limit 8
 ```
 
@@ -3054,7 +3093,7 @@ coefficient-mismatch hostile is rejected. See `theory273-probe-feedback.json`.
 ### From an output sort to a supplied-input request
 
 ```
-python apoly/theory323_search.py interfaces --output-sort EndpointChartCertificate \
+python apoly/theory347_search.py interfaces --output-sort EndpointChartCertificate \
   --given search-examples/t269-endpoint-inputs.json
 ```
 
@@ -3110,7 +3149,7 @@ The checked-in manual example supplies the rational one-dimensional complex
 in degree zero:
 
 ```
-python apoly/theory323_search.py native \
+python apoly/theory347_search.py native \
   --request search-examples/manual-chain-request.json \
   --given search-examples/manual-chain-inputs.json
 ```
@@ -3129,7 +3168,7 @@ computed plan's own goal as independent authorization. To authorize the named
 example explicitly:
 
 ```
-python apoly/theory323_search.py native \
+python apoly/theory347_search.py native \
   --request search-examples/manual-chain-request.json \
   --given search-examples/manual-chain-inputs.json \
   --execute --goal search-examples/manual-chain-goal.json \
@@ -3157,7 +3196,7 @@ does not discharge a larger benchmark automatically.
 ### Common V3 chart proposals
 
 ```
-python apoly/theory323_search.py chart --request search-examples/manual-chart.json
+python apoly/theory347_search.py chart --request search-examples/manual-chart.json
 ```
 
 This calls `CoherentAdaptiveAtlasSearchDriver` from
@@ -3285,7 +3324,7 @@ before interpreting `strict` as mathematical applicability.
 One actual new native interface is callable on **supplied** objects:
 
 ```
-python apoly/theory323_search.py native \
+python apoly/theory347_search.py native \
   --given search-examples/t277-root-inputs.json \
   --request search-examples/t277-root-request.json \
   --execute --goal search-examples/t277-root-goal.json \
@@ -3321,7 +3360,7 @@ Ordinary `query`/`chart` defaults are unchanged.
 The separate native receiver is callable with a literal bounded input:
 
 ```
-python apoly/theory323_search.py native \
+python apoly/theory347_search.py native \
   --given search-examples/t278-fold-inputs.json \
   --request search-examples/t278-fold-request.json \
   --execute --goal search-examples/t278-fold-goal.json \
@@ -3350,7 +3389,7 @@ entries -32..32 and nonzero determinant), and `coefficient` equal to `Z`.
 Booleans, fractional weights, singular matrices and extra fields are rejected.
 
 ```
-python apoly/theory323_search.py native \
+python apoly/theory347_search.py native \
   --given search-examples/t279-kernel-inputs.json \
   --request search-examples/t279-kernel-request.json \
   --execute --goal search-examples/t279-kernel-goal.json \
@@ -3386,8 +3425,8 @@ policy or generic atlas-record binding is promoted.
 ### Exact grammar declarations
 
 ```
-python apoly/theory323_search.py grammar --output-sort GuardedResearchQuestion --limit 4
-python apoly/theory323_search.py grammar --id P44311
+python apoly/theory347_search.py grammar --output-sort GuardedResearchQuestion --limit 4
+python apoly/theory347_search.py grammar --id P44311
 ```
 
 Selectors `--id`, `--name`, `--input-sort`, `--output-sort` match exact strings
@@ -3399,8 +3438,8 @@ Use a reviewed `native` interface with actual operands for execution.
 ### Typed coordinates and interpretation guards
 
 ```
-python apoly/theory323_search.py coordinates --id coord-t267-octic-strata
-python apoly/theory323_search.py coordinates \
+python apoly/theory347_search.py coordinates --id coord-t267-octic-strata
+python apoly/theory347_search.py coordinates \
   --coordinate-type NamedIntersectionAndBoundaryProfile --coefficient Z
 ```
 

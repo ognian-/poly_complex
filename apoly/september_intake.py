@@ -38,6 +38,8 @@ FORBIDDEN_FIELDS = {"executor", "semantic_executable", "native_payload",
     "native", "execution_binding", "construction_ast"}
 COMPLETE_DEPTHS = {"structural-read", "selected-deep-read"}
 ALL_DEPTHS = COMPLETE_DEPTHS | {"incomplete", "unavailable"}
+SOURCE_PROVENANCE_FIELDS = {"collection", "family_id", "git_commit", "manuscript_date",
+    "source_overlap", "additional_variants", "claimed_verification"}
 
 
 def canonical_bytes(value):
@@ -634,7 +636,7 @@ def paper_lead(source, reading=None):
     """A catalogue/reading lead, including sources with no mechanism cards."""
     aliases = sorted({source["paper_id"], source["base_id"],
                       *[alias["paper_id"] for alias in source.get("aliases", [])]})
-    return {"schema": "SeptemberPaperLead-v1", "paper_id": source["paper_id"],
+    lead = {"schema": "SeptemberPaperLead-v1", "paper_id": source["paper_id"],
         "base_id": source["base_id"], "version": source.get("version"),
         "version_resolution": source.get("version_resolution"), "id_aliases": aliases,
         "title": source.get("title"), "categories": source.get("categories", []),
@@ -650,6 +652,11 @@ def paper_lead(source, reading=None):
         "proof_status": "source-asserted" if reading and reading["reading_depth"] != "unavailable" else "not-read",
         "input_objects_supplied": False, "record_to_port_binding": False,
         "lead_kind": "catalogue-and-source-reading; not an executable mechanism"}
+    provenance = {key: source[key] for key in sorted(SOURCE_PROVENANCE_FIELDS) if key in source}
+    if provenance:
+        # Collection metadata and reported verification never set authority or proof status.
+        lead["source_provenance"] = provenance
+    return lead
 
 
 def paper_searchable_text(lead):
@@ -710,8 +717,6 @@ def verify_issued_source_pins(cards, assignments, *, checked=None):
 def lookup_paper(identifier, root=DEFAULT_ROOT):
     """Resolve an exact frozen identity; never send an ID through lexical search."""
     text(identifier, "paper ID")
-    require(re.fullmatch(r"2609\.\d{5}(?:v[1-9]\d*)?", identifier) is not None,
-            "paper ID must be an exact September base or version ID")
     root = Path(root).resolve()
     census, assignments = load_assignments(root)
     manifests = load_shard_manifests(root)

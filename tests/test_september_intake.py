@@ -468,6 +468,94 @@ class SeptemberIntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "versions are not inferred"):
                 intake.lookup_paper(identifier, root)
 
+    def test_exact_lookup_supports_mixed_ids_without_family_or_lexical_inference(self):
+        october = deepcopy(self.source)
+        october.update(paper_id="2610.00001v2", base_id="2610.00001", version=2)
+        cm = deepcopy(self.source)
+        cm.update(paper_id="openai-math:032:cm-abelian", base_id="openai-math:032:cm-abelian",
+            version=None, family_id="032", version_resolution={"method": "git-commit", "commit": "a" * 40},
+            aliases=[{"paper_id": "openai-math:cm-abelian-manuscript"}])
+        k3 = deepcopy(cm)
+        k3.update(paper_id="openai-math:032:products-k3", base_id="openai-math:032:products-k3",
+            aliases=[])
+        unresolved = deepcopy(october)
+        unresolved.update(paper_id="2610.00002", base_id="2610.00002", version=None,
+            version_resolution={"method": "unresolved"})
+        root = self.base / "mixed-identities"
+        path = root / "inventory.jsonl"
+        self.write_jsonl(path, [self.source, october, cm, k3, unresolved])
+        intake.create_assignments(path, root)
+        with patch.object(intake, "query_papers", side_effect=AssertionError("lexical fallback")), \
+                patch.object(intake, "query_index", side_effect=AssertionError("lexical fallback")):
+            for identifier, canonical in (
+                    (self.source["base_id"], self.source["paper_id"]),
+                    (october["paper_id"], october["paper_id"]),
+                    (october["base_id"], october["paper_id"]),
+                    (cm["paper_id"], cm["paper_id"]),
+                    ("openai-math:cm-abelian-manuscript", cm["paper_id"]),
+                    (k3["paper_id"], k3["paper_id"]),
+                    (unresolved["paper_id"], unresolved["paper_id"])):
+                with self.subTest(identifier=identifier):
+                    result = intake.lookup_paper(identifier, root)
+                    self.assertEqual(result["canonical_id"], canonical)
+                    self.assertEqual(result["paper"]["reading_status"], "pending")
+                    self.assertEqual(result["mechanisms"], [])
+            for identifier in ("2610.00001v1", "2610.00002v1", "openai-math:032",
+                    "openai-math:032:", "openai-math:032:cm-abelianv1", "openai:032:cm-abelian",
+                    "Synthetic transfer fixture", " " + cm["paper_id"], "unknown:manuscript"):
+                with self.subTest(identifier=identifier), self.assertRaisesRegex(ValueError, "not in frozen"):
+                    intake.lookup_paper(identifier, root)
+            for identifier in ("", "   ", None, 32):
+                with self.subTest(identifier=identifier), self.assertRaisesRegex(ValueError, "nonempty string"):
+                    intake.lookup_paper(identifier, root)
+        self.assertFalse((root / "search.sqlite").exists())
+        cm_lead = intake.lookup_paper(cm["paper_id"], root)["paper"]
+        self.assertIsNone(cm_lead["version"])
+        self.assertEqual(cm_lead["version_resolution"], cm["version_resolution"])
+        self.assertNotEqual(cm_lead["paper_id"], intake.lookup_paper(k3["paper_id"], root)["canonical_id"])
+
+    def test_source_provenance_preserves_claims_without_promoting_bounded_reading(self):
+        source = deepcopy(self.source)
+        provenance = {"collection": "openai-math", "family_id": "032", "git_commit": "b" * 40,
+            "manuscript_date": "2026-09-30",
+            "source_overlap": [{"paper_id": self.source["paper_id"], "status": "same-source-bytes"}],
+            "additional_variants": [{"paper_id": "openai-math:032:alternate", "status": "unread"}],
+            "claimed_verification": {"status": "claimed-formalization", "documentation": "lean/docs/032.md"}}
+        source.update(provenance)
+        source.update(paper_id="openai-math:032:bounded-transfer", base_id="openai-math:032:bounded-transfer",
+            version=None, authority="formally-verified", proof_status="verified", composable=True)
+        root = self.base / "source-provenance"
+        path = root / "inventory.jsonl"
+        self.write_jsonl(path, [source])
+        intake.create_assignments(path, root)
+        pending = intake.lookup_paper(source["paper_id"], root)["paper"]
+        self.assertEqual(pending["source_provenance"], provenance)
+        self.assertEqual(pending["proof_status"], "not-read")
+        reading = deepcopy(self.reading)
+        reading.update(paper_id=source["paper_id"], reading_depth="incomplete", mechanism_ids=[],
+            source_anchors=[self.anchor(7, 9, "statement"), self.anchor(10, 12, "proof")],
+            unread_parts=["Unselected sections and supporting material"], disposition="bounded-source-extraction")
+        readings_path = root / "readings/batch-0001.jsonl"
+        cards_path = root / "mechanisms/batch-0001.jsonl"
+        self.write_jsonl(readings_path, [reading])
+        self.write_jsonl(cards_path, [])
+        intake.validate_shards(root, root / "assignments/batch-0001.json", readings_path, cards_path)
+        exact = intake.lookup_paper(source["paper_id"], root)
+        intake.rebuild_index(root)
+        retrieved = intake.query_papers("Synthetic transfer fixture", root)["matches"]
+        self.assertEqual(len(retrieved), 1)
+        for lead in (exact["paper"], retrieved[0]):
+            self.assertEqual(lead["source_provenance"], provenance)
+            self.assertEqual(lead["reading_status"], "incomplete")
+            self.assertEqual(lead["reading"]["unread_parts"], reading["unread_parts"])
+            self.assertEqual(lead["authority"], intake.AUTHORITY)
+            self.assertEqual(lead["proof_status"], "source-asserted")
+            self.assertEqual(lead["automatic_promotions"], 0)
+            self.assertFalse(lead["composable"])
+            self.assertFalse(lead["record_to_port_binding"])
+        self.assertEqual(exact["mechanisms"], [])
+        self.assertNotIn("source_provenance", intake.paper_lead(self.source))
+
     def zero_card_catalogue(self):
         root = self.base / "zero-card-catalogue"
         available = deepcopy(self.source)

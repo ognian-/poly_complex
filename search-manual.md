@@ -1,5 +1,64 @@
 # Search operator manual
 
+Current native extension: **Theory352**. Entrypoint `apoly/theory352_search.py`;
+versioned configuration `theory352-search-current.json`, active pointer `search-current.json`.
+Inventory:374rules,386interfaces,
+45578declarations and1354coordinates.
+
+| Interface | Input sort | Output sort |
+|---|---|---|
+| whole-quadric-integral-transport | Theory352WholeQuadricIntegralTransportInput | Theory352WholeQuadricIntegralTransportConstruction |
+| diffuse-principal-gamma-determinant | Theory352PrincipalGammaInput | Theory352PrincipalGammaConstruction |
+
+The reviewed scope and full derivations are in [theory352-main-integration.md](theory352-main-integration.md).
+Execution requires supplied literal operands and retains these receiver guards:
+
+- original Work2 C4=0 rank84 and universalnorm[10/81,55/162] unchanged
+- actual named Segre ambient extension, positive complex orientations and integral unnormalized singular maps/caps
+- supplied native positive powers<=8; allpositive written proof; derived products uncapped
+- sixchain finite factor-shuffle descriptor has actual retained deterministic expansion
+- pushforward,pullback,Gysin and PD divisor coordinates distinct
+- actual normalized diffuse operator/domain; principal matched Log/upperGamma; positive a orc
+- Gamma native output is analytic-expression construction; no numerical or formal analytic evaluator
+- no original ruling triple5filler, generic polygraphic realization, heatFoxH or normalizedRDIC closure
+- all15standing gates remain open; automatic_promotions=0
+
+Actual tested example triples:
+
+`search-examples/t352-geometry-whole-carrier-five-correction-{inputs,request,goal}.json`
+`search-examples/t352-geometry-ambient-composition-six-filler-{inputs,request,goal}.json`
+`search-examples/t352-geometry-ambient-choice-transport-{inputs,request,goal}.json`
+`search-examples/t352-gamma-principal-determinant-{inputs,request,goal}.json`
+`search-examples/t352-gamma-positive-response-{inputs,request,goal}.json`
+`search-examples/t352-gamma-branch-control-{inputs,request,goal}.json`
+
+Use the read-only installed Python/SymPy loader for this backend:
+
+```bash
+search352_repo=/home/ogi-agent/github/poly_complex
+search352_loader=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+search352_libs=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu:/home/ogi-agent/.local/sage-10.9/lib
+search352_python=/home/ogi-agent/.local/sage-10.9/bin/python
+search352() {
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$search352_repo/apoly:$search352_repo/tests" \
+    "$search352_loader" --library-path "$search352_libs" "$search352_python" \
+    "$search352_repo/apoly/theory352_search.py" "$@"
+}
+search352 info
+search352 query "Whole-carrier integral transport and actual principal Gamma determinant" --limit 2
+search352 grammar --output-sort Theory352PrincipalGammaConstruction --limit 2
+search352 coordinates --id coord-t352-full-graded-push --limit 2
+search352 --config "$search352_repo/theory352-search-current.json" info
+```
+
+The exact native/discovery/planning command arguments and outputs are frozen in
+`theory352-search-recipes.json`; each native example uses explicit `--request`,
+`--given`, `--execute`, `--goal`, reviewer/evidence and checker-budget1.
+Caches are disposable derived data under `/tmp/poly-complex-theory352/atlas-v2`.
+Historical versions and their original scopes follow with their frozen recipes.
+
+# Search operator manual
+
 Current native extension: **Theory351**. Entrypoint `apoly/theory351_search.py`;
 versioned configuration `theory351-search-current.json`, active pointer `search-current.json`.
 Inventory:372rules,384interfaces,

@@ -1,6 +1,67 @@
 # Search operator manual
 
-Current native extension: **Theory347**. Entrypoint `apoly/theory347_search.py`;
+Current native extension: **Theory348**. Entrypoint `apoly/theory348_search.py`;
+versioned configuration `theory348-current-config.json`, active pointer
+`search-current.json`. The actual retained Work2 carrier and its separately
+entered four-cell completion remain distinct. Literature retrieval in both
+indexed libraries remains opt-in and advisory.
+
+| Interface | Input sort | Output sort |
+|---|---|---|
+| primitive-integral-top-transfer | Theory348IntegralReceiverInput | Theory348IntegralReceiverConstruction |
+| actual-cell-metric-attachment | Theory348ActualCellMetricInput-v1 | Theory348ActualCellMetricResponse |
+| polynomial-and-whole-diagram-choices | Theory348PolynomialAndChoiceInput-v1 | NativePolynomialPairingAndChoiceTransport |
+| noncentral-diffuse-Gamma-response | Theory348NoncentralDiffuseGammaInput-v1 | NativeNoncentralDiffuseGammaPilotReceipt-v1 |
+
+The integral port exposes retained-top-lattice, completed-four-cells and
+completed-degree3-correction. It retains primitive84 source periods, actual
+81 attachments, integral folds/transfers and complete filler fibres. Completed
+correction requires an entered integral coboundary witness. The fixed-family
+root79 norm improvement is not a canonical choice or global basis optimum.
+The exact retained homological lifting norm remains open.
+
+The metric port uses the actual retained/completed differentials and its
+noncommuting SPD Gram family on |t|<=1/4. It computes exact projectors,
+attachment residuals and finite heat/pseudodeterminant laws. Trace is ordinary
+finite-dimensional; no Ricci trajectory or geometric/diffuse realization is
+inferred. The semantics port offers polynomial-pairing, coefficient-choice
+and Lefschetz-field-adapter. Its cellwise section family is explicitly
+restricted; the parallel obstruction is stronger. The quotient algebra
+identified with the cyclic local-cohomology module has an actual seam adapter
+only in F2, with Q/F3 rejected. No native local-cohomology multiplication is
+supplied.
+
+The diffuse port offers operator-domain, heat-mellin, determinant-response
+and second-response. It checks exact rational fibres of a single affiliated
+noncentral operator and returns parameter receipts for a pinned written
+analytic proof. It performs no continuum quadrature. Its normalized trace,
+common domain, sharp strips and endpoint differentiation guards stay explicit;
+positive-a Gamma/Fox-H and RDIC comparison producers remain absent.
+
+The current inventory is364 rules,376 interfaces,45568 declarations and
+1329 coordinates. All15 standing hard gates remain open. Reviewed dependency
+pins, exact literal guards, inherited344 chart rejection and declaration
+cautions remain active. Training is off. The12 supplied mode examples are
+`search-examples/t348-{family}-{mode}-{inputs,request,goal}.json`.
+Use the absolute-path Sage launcher documented below. Actual current recipes:
+
+```text
+info
+query "Primitive Work2 transfer, actual metric attachment and noncentral Gamma response" --limit 2
+grammar --output-sort Theory348IntegralReceiverConstruction --limit 2
+coordinates --id coord-t348-transfer-filler-minima --limit 2
+native --request search-examples/t348-integral-completed-degree3-correction-request.json --given search-examples/t348-integral-completed-degree3-correction-inputs.json --execute --goal search-examples/t348-integral-completed-degree3-correction-goal.json --reviewer "Theory348 root" --evidence "reviewed actual receiver and independent reconstruction" --checker-budget 1
+```
+
+[Adjudication](theory348-main-integration.md),
+[independent review](theory348-independent-review.md),
+[halo](theory348-conditioned-halo.md) and
+[validation](theory348-validation.json) preserve proof/receipt boundaries.
+The frozen348 manual/configuration snapshots preserve this version. The
+inherited planner baseline in Theory261ObjectBoundPlan-v1 is implementation
+provenance; the348 campaign baseline and current execution pins are separate.
+
+Previous native extension: **Theory347**. Entrypoint `apoly/theory347_search.py`;
 versioned configuration `theory347-current-config.json`, active pointer
 `search-current.json`. This completes the six omitted source-to-receiver tests
 following Theory346. Source-library retrieval remains opt-in and advisory.
@@ -189,7 +250,7 @@ python apoly/september_intake.py --root literature/october-2026-high-value query
 
 These queries return advisory candidates. They do not establish a native
 coefficient, trace, domain, branch or contour adapter. An empty result does
-not establish that no usable paper exists. The two indexed routes and current347
+not establish that no usable paper exists. The two indexed routes and current348
 CLI were checked again after Theory347 closure without rebuilding either
 literature index.
 
@@ -1571,7 +1632,7 @@ PYTHONDONTWRITEBYTECODE=1 \
 PYTHONPATH=/home/ogi-agent/github/poly_complex/apoly \
 /home/ogi-agent/.local/bin/glibc-local-run \
 /home/ogi-agent/.local/sage-10.9/bin/python \
-/home/ogi-agent/github/poly_complex/apoly/theory347_search.py \
+/home/ogi-agent/github/poly_complex/apoly/theory348_search.py \
 --config /home/ogi-agent/github/poly_complex/search-current.json info
 ```
 
@@ -2892,11 +2953,11 @@ interpreting overlay gains; no default ranking or learned policy was changed.
 Use the maintained entry point from the repository root:
 
 ```
-python apoly/theory347_search.py info
-python apoly/theory347_search.py query 'Which support is lost under proper contraction?'
+python apoly/theory348_search.py info
+python apoly/theory348_search.py query 'Which support is lost under proper contraction?'
 ```
 
-Current commands use the Theory347 wrapper so inherited declaration cautions
+Current commands use the Theory348 wrapper so inherited declaration cautions
 are attached to query and grammar results. Earlier versioned sections above
 remain historical; select their frozen configurations when reproducing them.
 
@@ -2915,7 +2976,7 @@ Future campaigns should make new snapshots and pin them, not require this
 manual to remain forever unchanged. To select an existing frozen configuration:
 
 ```
-python apoly/theory347_search.py --config theory268-search-config.json info
+python apoly/theory348_search.py --config theory268-search-config.json info
 ```
 
 Place the global `--config` option before the command. There is no silent
@@ -2936,7 +2997,7 @@ configuration has been published:
 SEARCH_REPO=/home/ogi-agent/github/poly_complex
 SEARCH_RUNNER=/home/ogi-agent/.local/bin/glibc-local-run
 SEARCH_PYTHON=/home/ogi-agent/.local/sage-10.9/bin/python
-"$SEARCH_RUNNER" "$SEARCH_PYTHON" "$SEARCH_REPO/apoly/theory347_search.py" native \
+"$SEARCH_RUNNER" "$SEARCH_PYTHON" "$SEARCH_REPO/apoly/theory348_search.py" native \
   --request "$SEARCH_REPO/search-examples/manual-chain-request.json" \
   --given "$SEARCH_REPO/search-examples/manual-chain-inputs.json" \
   --execute --goal "$SEARCH_REPO/search-examples/manual-chain-goal.json" \
@@ -3002,7 +3063,7 @@ This is an initialization change, not a new mathematical retrieval ranker.
 ### Advisory retrieval
 
 ```
-python apoly/theory347_search.py query 'finite-free solid tensor product comparison' --limit 4
+python apoly/theory348_search.py query 'finite-free solid tensor product comparison' --limit 4
 ```
 
 `--limit` is1–16 per inherited retrieval arm, not one shared total across all
@@ -3030,7 +3091,7 @@ refreshes those statuses through the Theory272 frontier. It is not a
 whole-atlas type classifier:
 
 ```
-python apoly/theory347_search.py query 'ordinary solid tensor product depth and inverse limit' \
+python apoly/theory348_search.py query 'ordinary solid tensor product depth and inverse limit' \
   --receiver-scope solid-module-comparison --polarity condition --limit 8
 ```
 
@@ -3093,7 +3154,7 @@ coefficient-mismatch hostile is rejected. See `theory273-probe-feedback.json`.
 ### From an output sort to a supplied-input request
 
 ```
-python apoly/theory347_search.py interfaces --output-sort EndpointChartCertificate \
+python apoly/theory348_search.py interfaces --output-sort EndpointChartCertificate \
   --given search-examples/t269-endpoint-inputs.json
 ```
 
@@ -3149,7 +3210,7 @@ The checked-in manual example supplies the rational one-dimensional complex
 in degree zero:
 
 ```
-python apoly/theory347_search.py native \
+python apoly/theory348_search.py native \
   --request search-examples/manual-chain-request.json \
   --given search-examples/manual-chain-inputs.json
 ```
@@ -3168,7 +3229,7 @@ computed plan's own goal as independent authorization. To authorize the named
 example explicitly:
 
 ```
-python apoly/theory347_search.py native \
+python apoly/theory348_search.py native \
   --request search-examples/manual-chain-request.json \
   --given search-examples/manual-chain-inputs.json \
   --execute --goal search-examples/manual-chain-goal.json \
@@ -3196,7 +3257,7 @@ does not discharge a larger benchmark automatically.
 ### Common V3 chart proposals
 
 ```
-python apoly/theory347_search.py chart --request search-examples/manual-chart.json
+python apoly/theory348_search.py chart --request search-examples/manual-chart.json
 ```
 
 This calls `CoherentAdaptiveAtlasSearchDriver` from
@@ -3324,7 +3385,7 @@ before interpreting `strict` as mathematical applicability.
 One actual new native interface is callable on **supplied** objects:
 
 ```
-python apoly/theory347_search.py native \
+python apoly/theory348_search.py native \
   --given search-examples/t277-root-inputs.json \
   --request search-examples/t277-root-request.json \
   --execute --goal search-examples/t277-root-goal.json \
@@ -3360,7 +3421,7 @@ Ordinary `query`/`chart` defaults are unchanged.
 The separate native receiver is callable with a literal bounded input:
 
 ```
-python apoly/theory347_search.py native \
+python apoly/theory348_search.py native \
   --given search-examples/t278-fold-inputs.json \
   --request search-examples/t278-fold-request.json \
   --execute --goal search-examples/t278-fold-goal.json \
@@ -3389,7 +3450,7 @@ entries -32..32 and nonzero determinant), and `coefficient` equal to `Z`.
 Booleans, fractional weights, singular matrices and extra fields are rejected.
 
 ```
-python apoly/theory347_search.py native \
+python apoly/theory348_search.py native \
   --given search-examples/t279-kernel-inputs.json \
   --request search-examples/t279-kernel-request.json \
   --execute --goal search-examples/t279-kernel-goal.json \
@@ -3425,8 +3486,8 @@ policy or generic atlas-record binding is promoted.
 ### Exact grammar declarations
 
 ```
-python apoly/theory347_search.py grammar --output-sort GuardedResearchQuestion --limit 4
-python apoly/theory347_search.py grammar --id P44311
+python apoly/theory348_search.py grammar --output-sort GuardedResearchQuestion --limit 4
+python apoly/theory348_search.py grammar --id P44311
 ```
 
 Selectors `--id`, `--name`, `--input-sort`, `--output-sort` match exact strings
@@ -3438,8 +3499,8 @@ Use a reviewed `native` interface with actual operands for execution.
 ### Typed coordinates and interpretation guards
 
 ```
-python apoly/theory347_search.py coordinates --id coord-t267-octic-strata
-python apoly/theory347_search.py coordinates \
+python apoly/theory348_search.py coordinates --id coord-t267-octic-strata
+python apoly/theory348_search.py coordinates \
   --coordinate-type NamedIntersectionAndBoundaryProfile --coefficient Z
 ```
 

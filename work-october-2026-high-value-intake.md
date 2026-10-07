@@ -210,3 +210,28 @@ all-geodesic versus almost-everywhere scope, fixed versus varying metrics,
 and distinct Boltzmann admissibility/local-conservation classes. These
 searchable assertions supply future work inputs without confirming their
 proofs or changing native atlas, grammar, benchmarks or trajectory policy.
+
+
+## Final cohort handoff checkpoint
+
+Completed all 80 wave sources in 0088–0095 and all 80 release
+manuscripts in 0154–0161. The 0096–0103 reader has handed off all 79
+new sources; 69 are published at this boundary. The integrator completed
+the remaining ten geometric tail manuscripts in 0178. Fresh disjoint
+readers advance the last wave cohort and two release cohorts.
+
+This checkpoint has **1,585 canonical readings of 1,833 targets**,
+**1,479 advisory cards**, and **248 pending readings**. New readings remain
+incomplete; the 144 deeper depth attestations are inherited reuse.
+
+Actual exact-ID lookup and title/source search retrieve the cyclic integral
+Floer manuscript, retaining complex dimension 1666, real dimension 3332,
+parity versus degreewise integral torsion, and geometric stable Morse
+conventions. Exact lookup also retains the four-dimensional L2 Einstein
+gap's unverified classification premise and its diffeomorphism conclusion,
+and the metric Blaschke source's two missing TikZ includes. These zero-card
+reads remain searchable and source-asserted; issued source pins pass.
+
+Native atlas, grammar, benchmark obligations and policy authority remain
+unchanged. Source repairs, proof checks, builds and training stay deferred
+to ordinary mathematical work. Final coverage and closure remain pending.

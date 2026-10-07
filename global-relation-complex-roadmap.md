@@ -9203,3 +9203,22 @@ Fresh bounded source readings and exact guards identify full-carrier transport,
 higher realization and the positive-a principal-branch diffuse Gamma determinant
 as successor questions. See theory351-main-integration.md, theory351-closure.md
 and next-campaign-after-theory351.md.
+
+
+## Theory352 — actual whole-carrier chains and principal diffuse Gamma
+
+The third consecutive campaign gives explicit integral E five-chains for the
+whole Segre fundamental cycle and genuine ambient F composition six-fillers,
+with full maps, oriented shuffles and caps. Full integral graded homology,
+cohomology, Gysin and choice-coordinate transport retain variance and actual
+ambient extension. Ruling triple five-filler and further seven-filler remain
+separate debts; H6 vanishing does not construct them. Original C4=0/rank84 and
+universal norm bounds remain. The actual noncommuting diffuse determinant now
+has a proved matched-principal-Gamma formula and native analytic-expression
+construction, with exact normalized derivatives, branch hostile and singular
+endpoint. Numerical Gamma evaluation, heatFoxH and normalizedRDIC remain open.
+Fresh relevant sources and independent reconstruction sharpen the product-order
+comparison, full-form/higher realization and normalized Stieltjes/Thorin/Lévy
+successors. All recurrent lanes ran, all15standing v31 gates stayopen, and
+automatic promotions/training remain zero. See theory352-main-integration.md,
+theory352-closure.md and next-campaign-after-theory352.md.

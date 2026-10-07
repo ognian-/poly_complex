@@ -9080,3 +9080,16 @@ a justified endpoint contour or a native trace/domain-preserving RDIC
 producer. Fresh blind halo, conditioned read-only sources, historical
 reopening, independent review and conservative non-training policy export
 ran. All15 standing global gates and their v31 bytes remain unchanged.
+
+## Prospective scope after Theory348 — geometric construction and source reopenings
+
+The user requested retaining the newly identified compiler leads in the next
+scope. [The prospective scope note](next-campaign-after-theory348.md) adds
+the explicit quadric family, OpenAI Gale graph, guarded multi-Rees route and
+genus-two Jacobian gluing, alongside the retained Theory348 frontier. Its
+2026-10-07 audit confirms that 2610.00335, 2610.01731 and 2610.01643 are searchable
+but incompletely read and have no paper-specific native adapter. Targeted
+follow-ups are definable algebraization, actual finite-field generator/Gram
+comparison with integral lattice debt, and integral-period quantization in a
+collapsing Kähler surface. This is a prospective handoff; no new campaign,
+search service, atlas promotion or benchmark closure is asserted.

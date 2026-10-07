@@ -155,3 +155,32 @@ glyphs are garbled despite a zero replacement-character count. Its reading
 supplies a bounded search lead and leaves the unresolved formula for ordinary
 work. No source repair, author program execution, proof replay, native atlas
 promotion, benchmark discharge or policy training occurred.
+
+
+## Further completed reader cohorts
+
+The 79-source cohort in 0056–0063 and the 76-source cohort in 0064–0071
+are complete, with seven and twelve selected proof cards respectively.
+All 80 release manuscripts in 0138–0145 are now published as selected
+statement/hypothesis reads with no new portable cards. Fresh readers advance
+0072–0079, 0080–0087 and 0146–0153. The integrator also read the thirteen
+tail manuscripts in 0183–0184 using the same bounded statement policy.
+
+This checkpoint reaches **1,129 canonical readings** and **1,479 cards**;
+704 readings remain pending. All new reads retain incomplete depth. One
+append-only limitation correction for `2610.00937` discloses 1,157 UTF-8
+replacement characters; the old validated reading remains unchanged.
+
+Actual title search retrieves the newly read infinity-harmonic interior
+estimate with its nonexplicit dimension-dependent exponent and interior-only
+scope. Exact IDs retrieve the two distinct family 376 stationary-force and
+velocity-field detector manuscripts, each with zero cards and source pins
+rechecked. Companion force periodicity, rapid derivative decay, algebraic
+decay, support and comparison classes remain distinct source assertions;
+none is a general Navier–Stokes regularity result. Exact lookup exposes the
+hash-linked decoding disclosure in the corrected wave reading.
+
+Coverage and these retrieval checks pass on the rebuilt current backend.
+Native atlas/grammar authority and all standing benchmark obligations remain
+unchanged. No new proof verification, error repair, formalization or training
+lane was introduced, and full-goal closure awaits the remaining targets.

@@ -1,0 +1,17 @@
+# Theory347 — the six omitted work-line tests
+
+This bounded continuation restores the scope omitted by the completed Ricci/RDIC campaign. Baseline03b41f7af7ad094b7f20c257a9759e152f1850d6; Theory346 and all previous evidence remain intact. The new mathematics lives in seven proof components and four executable families.
+
+The primary marked dual now has sharp lifting volumes1/6 and1/18 and explicit integral corrections bounded by7/6 and37/18. A separate exterior left-module segment has exact ranks3,5,7 with augmented square/sign controls. Orthogonal reconstruction also proves its fixed integral segment exact, while the generic source algorithm and executable field guards stay separate. Native normalization diagrams admit complementary ring projectors for every retained choice; their incompatible parallel section fibre remains empty.
+
+The Hodge first test supplies a real algebraic CM elliptic product surface, rational maps, period-4, explicit divisor kernels and rational codimension-two cycle representatives. It is a Q(i) permutation switch, leaving higher-CM arithmetic production open. The Hamiltonian sphere correspondence has checked signed geometry, groupoid, spin/pi1 data and actual mixed action jets, while its categorical/Floer adapter remains missing. The SL3Z lattice model supplies explicit index7 subgroups, scalar cocycle ratio and a normal elementary bimodule of both factor dimensions7; endpoint twists are coboundaries, and exhaustion/boundary/building claims remain open.
+
+Finite specialization retains branch thickness(2,2;4) and reveals extra intersection torsion: the combined example has vertical degree lengths5,1 against horizontal sums4,0. The receiver is a local polynomial ring; no prismatic or infinite perfectoid realization follows.
+
+The targeted constructor suite has31 passing tests. Independent review and orthogonal top-degree/collision/gauge controls are recorded separately. Current native routing, activated scope guards, the inherited344 forcing-chart rejection and actual documented CLI recipes are checked in the validation receipt. Exact native proofs, computational companions and source-global claims retain distinct authority; no formal verification is claimed.
+
+The recurrent lanes ran: a fresh suggestion-blind four-client sentinel with disclosed historical locator spill; conditioned read-only exact-source/adapter constructors; fresh skeptical reconstruction and a disclosed reused post-constructor conditioned halo role. All15 standing hard gates remain open, with v31 client bytes unchanged and the earlier Theory271 scoped tensor-limit success retained. The trajectory lane exports bounded symbolic families, audits companion dependence and keeps training off; no trained-model, holdout or ranking gain is claimed. No source downloads, mirror writes, weights, large binary artifacts or push.
+
+Strongest successor: actual rank84 top integral-period/dual splitting and transport of coefficient correction with the full chosen-complement fibre. Benchmark successors require a non-permutation CM rational surface producer, a native categorical/Floer moment adapter, boundary/building maps for the explicit lattice, and a filtered prismatic producer with the named perfectoid comparison.
+
+See [root adjudication](theory347-main-integration.md), [independent review](theory347-independent-review.md), [conditioned halo](theory347-conditioned-halo.md), [publication](theory347-publication.json) and [validation](theory347-validation.json).

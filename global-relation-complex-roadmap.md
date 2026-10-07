@@ -1,6 +1,37 @@
 # Global Relation Complex Roadmap
 
-## Current frontier — Theory346 actual evolving metrics and spectral limits
+## Current frontier — Theory347 integral dual correction and six native source tests
+
+The corrected scope now covers all six omitted work lines. Actual marked
+dual cochains have sharp lifting volumes1/6,1/18 and integral corrections
+bounded by7/6,37/18, using real supplied integral witnesses and noC4. The
+finite exterior segment has a separate integral coefficient proof and
+primitive Smith images; the generic source algorithm/runtime remains field
+guarded. Complementary projectors work over unital rings while preserving
+all normalization choices and the incompatible parallel section fibre.
+
+An actual CM elliptic product surface produces a correctly labelled period-4,
+divisor kernels and rational codimension2 cycle representatives. This is a
+Q(i) permutation switch, not a higher-CM arithmetic producer. A Hamiltonian
+sphere supplies signed moment/groupoid geometry and mixed response jets,
+while a genuine SL3Z elementary correspondence retains index7 subgroups,
+scalar cocycle ratios and both normal factor dimensions7. Categorical/Floer
+and boundary/building comparisons remain separate native inputs.
+
+Finite thickened specialization gives branch/special lengths(2,2;4) and
+reveals excess vertical collision torsion(5,1) against branch sums(4,0).
+The local polynomial ring is not identified with A_inf or a perfectoid site.
+All15 standing hard gates remain open; the earlier scoped Theory271 exchange
+and Theory346 spectral constructions remain intact. Next construct the full
+rank84 top integral-period/dual splitting and transport the correction plus
+retained complement fibre along actual higher maps. Each benchmark successor
+requires its own named rational/geometric/arithmetic/prismatic producer.
+See [adjudication](theory347-main-integration.md),
+[integral exterior supplement](theory347-integral-exterior.md),
+[independent review](theory347-independent-review.md) and
+[closure](theory347-closure.md).
+
+## Previous frontier — Theory346 actual evolving metrics and spectral limits
 
 The fixed-differential/moving-metric kernel now has explicit adjoints,
 harmonic projections, quotient min–max gaps and quantitative noncommuting

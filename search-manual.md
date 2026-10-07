@@ -1,6 +1,64 @@
 # Search operator manual
 
-Current native extension: **Theory346**. Entrypoint `apoly/theory346_search.py`;
+Current native extension: **Theory347**. Entrypoint `apoly/theory347_search.py`;
+versioned configuration `theory347-current-config.json`, active pointer
+`search-current.json`. This completes the six omitted source-to-receiver tests
+following Theory346. Source-library retrieval remains opt-in and advisory.
+
+| Interface | Input sort | Output sort |
+|---|---|---|
+| integral-exterior-chosen-projectors | Theory347PrimaryReceiverInput | Theory347PrimaryReceiverConstruction |
+| rational-cm-surface-switch | Theory347NativeCMSurfaceSwitchInput-v1 | Theory347NativeCMSurfaceSwitchReceipt-v1 |
+| moment-and-twisted-lattice-correspondence | Theory347ActionCorrespondenceInput-v1 | NativeHamiltonianAndLatticeCorrespondenceTests |
+| finite-thickened-divisor-specialization | Theory347FiniteSpecializationInput-v1 | NativeFiniteThickenedDivisorSpecialization |
+
+The primary port has modes integral-correction, exterior-syzygy and
+chosen-projectors. Integral correction accepts actual marked degree1/2
+cochains and an integral filling witness; it preserves the exact coboundary
+with bounds7/6 or37/18. Exterior execution remains field-guarded with the
+left coefficient and square relations retained. The independently proved
+fixed integral segment is a written theorem, not a generic algorithm cast.
+Chosen projectors retain all four native dual-number choices and the empty
+simultaneous parallel fibre.
+
+The Hodge port reconstructs one Q(i) permutation surface switch with actual
+rational maps/divisor cycles and period-4; its rational real/imaginary cycles
+do not supply a higher-CM arithmetic producer or Chow equality. The actions
+port has moment/lattice modes: actual signed S1/S2 moment geometry and jets,
+and a phase-retaining SL3Z elementary correspondence with subgroup indices7.
+Its scalar twists are coboundaries; categorical/Floer and building/boundary
+adapters remain missing. The specialization port has point/intersection
+modes over a local polynomial ring, finite divisor thickness and individual
+DVR lengths; it does not identify that ring with A_inf or a perfectoid tower.
+
+The current inventory is360 rules,372 interfaces,45564 declarations and
+1317 coordinates. All15 standing gates remain open. Root-reviewed dependency
+pins, supplied exact literal guards, inherited344 chart rejection and
+declaration authority cautions remain active. Metadata never becomes a
+native input merely by being searchable.
+
+Use the resource-aware Sage launcher below with absolute paths. Host Python
+lacks SymPy; the finite specialization checker uses installed SymPy. All
+eight supplied mode examples live under
+`search-examples/t347-{family}-{mode}-{inputs,request,goal}.json`.
+These recipes check actual current routing and separately requested execution:
+
+```text
+info
+query "Quantitative integral dual correction, retained choices and six guarded native source tests" --limit 2
+grammar --output-sort Theory347NativeCMSurfaceSwitchReceipt-v1 --limit 2
+coordinates --id coord-t347-dual-lifting-volume --limit 2
+native --request search-examples/t347-primary-integral-correction-request.json --given search-examples/t347-primary-integral-correction-inputs.json --execute --goal search-examples/t347-primary-integral-correction-goal.json --reviewer "Theory347 root" --evidence "reviewed native receiver, exact guard and independent mathematical reconstruction" --checker-budget 1
+```
+
+[Adjudication](theory347-main-integration.md),
+[independent review](theory347-independent-review.md),
+[conditioned halo](theory347-conditioned-halo.md) and
+[validation](theory347-validation.json) retain proof and execution boundaries.
+Training stays off; generated companion receipts remain grouped by mathematical
+family. The frozen Theory347 manual/configuration preserve these recipes.
+
+Previous native extension: **Theory346**. Entrypoint `apoly/theory346_search.py`;
 versioned configuration `theory346-current-config.json`, active pointer
 `search-current.json`. The bounded campaign constructs actual moving-metric
 receivers; source summaries remain an opt-in advisory library. The older

@@ -95,3 +95,36 @@ training are intentionally deferred under the user's scope. General Hodge,
 Categorical Kähler, Discrete-Lie and Condensed-perfectoid obligations and
 native atlas/grammar authority remain unchanged. Full goal closure is pending
 the remaining bounded intake and final coverage/search checks.
+
+## Further wave and release coverage
+
+Completed three more disjoint cohorts: 33 wave sources in 0016–0025 with
+four cards, 52 wave sources in 0026–0035 with one card, and 42 release
+manuscripts in 0117–0121 with two cards. Their 127 readings all retain
+incomplete depth and source-specific unread debt. Fresh readers advance
+the next 55 wave sources, 71 wave sources and 80 release manuscripts.
+
+The frozen checkpoint reaches **647 published readings** and **1,447
+mechanism cards**, including the 279 prior readings and 1,347 prior cards.
+All 1,833 catalogue entries are indexed; 1,186 readings remain pending.
+Every current mechanism remains advisory, source-asserted and noncomposable,
+with zero automatic promotions. New records distinguish source theorem
+claims from approximate closures, descriptive numerical methods and imported
+producers, preserving decoding faults and missing definitions as reading debt.
+
+An actual-source title mismatch at `2609.33756` is retained in its reading:
+the pinned catalogue says NMR global data Version2, while the selected source
+is a lamplighter-like groups thesis. Search on the source-native title finds
+this paper without rewriting its frozen inventory. Exact lookup also finds
+the newly read PDF-only `2609.38215`, retains its format exception, and
+does not invent a proof mechanism for its approximate Gaussian closure.
+The newly published release matrix-change card resolves by its exact paper
+ID. These data-boundary checks pass on the rebuilt current index; no extra
+full-denominator export or unchanged proof replay is needed.
+
+Priority Hodge proposal names were checked against existing obligations in
+the baseline Theory345 atlas manifest and halo record: cycle-class passage,
+global cycle span and filtered-period comparison. The contacts retain actual
+missing receiver inputs, not bindings or theorem promotions. Existing native
+atlas, grammar and benchmark authority remain unchanged; deep review,
+formalization and trajectory training remain deferred as already scoped.

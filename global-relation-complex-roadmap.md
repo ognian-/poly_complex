@@ -9156,3 +9156,33 @@ contains the synchronized search records and
 [checkpoint resolution](theory349-checkpoint-resolution.json). Earlier
 read-only/pending receipts remain historical evidence; the resolution record
 and actual three-commit lineage determine checkpoint completion.
+
+
+## Theory350: coupled retained periods and actual compiler composition
+
+Campaign one of the five-campaign continuation after Theory349 proves the
+unrestricted scalar-flux family distance1/12+dist(t,Z)/108, reducing the same
+restricted hostile from55/162 to55/648 with all85 periods and literal J+δh.
+Global retained bounds[10/81,55/162], rank84 and C4=0 remain. The geometric
+compiler now supplies actual finite Segre power maps with full integral
+push/pull variance, reduced normalization/gcd multiplicity, explicit integral
+cover-degree/image relation chains and separate principal-divisor R/R^g.
+Strict actual-map postcomposition exposes a closed3chain defect of chosen
+corrections; no explicit4filler is yet supplied.
+
+[Root adjudication](theory350-main-integration.md),
+[closure](theory350-closure.md) and [successor](next-campaign-after-theory350.md)
+preserve proofs and guards. Current data is the append-only Theory350 atlas,
+grammar and coordinate delta; two native ports add five modes. Search manual
+and configuration have frozen local snapshots and actual backend probes.
+Recovery works41522–41528 are addresses, not independent theorem counts.
+Six fresh pinned sources sharpen covering/marking/flux/transition guards.
+All four v31 clients and15 gates stay open. Fresh blind, corpus, skeptical,
+conditioned and trajectory lanes ran;28 proposals/19 hostiles, two equal-budget
+symbolic baselines, conservative ESS1, no learned/training claim. Full producer
+code is retained. Ricci/spectral/RDIC, diffuse Gamma/Fox-H, general geometry-to-
+poly and standing filtered-Chow-period adapters remain inherited obligations.
+
+The next campaign follows the explicit higher integral composition filler
+and simultaneous four-flux coupled lifts. Later scopes are selected from each
+new closure's discoveries. The five-campaign goal remains active.

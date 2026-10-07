@@ -1,5 +1,65 @@
 # Search operator manual
 
+Current native extension: **Theory351**. Entrypoint `apoly/theory351_search.py`;
+versioned configuration `theory351-search-current.json`, active pointer `search-current.json`.
+Inventory:372rules,384interfaces,
+45576declarations and1349coordinates.
+
+| Interface | Input sort | Output sort |
+|---|---|---|
+| four-flux-latin-period-lift | Theory351FourFluxPeriodInput | Theory351FourFluxPeriodConstruction |
+| higher-quadric-composition-filler | Theory351IntegralHigherCompositionInput | Theory351IntegralHigherCompositionConstruction |
+
+The reviewed scope and full derivations are in [theory351-main-integration.md](theory351-main-integration.md).
+Execution requires supplied literal operands and retains these receiver guards:
+
+- automatic_promotions=0
+- retainedC4=0 all85redundant_entered_periods primitive_rank84 and integralJ+delta2h
+- uniformattachment family sharpness not universalrank84norm
+- full nonlinear simplexmaps positiveexponents pole/angle identities and constantcaps
+- nativeinputpowerbound8; derivedproducts exact
+- nonzerochain keycompleteness onlyonemitted0/1u-vertexfamily
+- rulingP1factorization distinctfromwholequadricH4Z
+- actual4filler not automatic5filler orcriticalpolygraphcell
+- namedambientextension, variance and multiplicity retained
+- rawinputbudgets and finite derivedoutput authority separate
+- principalGamma/sourceproposal remainsguarded with no genericFoxH/RDICcast
+
+Actual tested example triples:
+
+`search-examples/t351-period-four-flux-latin-period-lift-{inputs,request,goal}.json`
+`search-examples/t351-geometry-integral-four-filler-{inputs,request,goal}.json`
+`search-examples/t351-geometry-triple-coherence-residual-{inputs,request,goal}.json`
+`search-examples/t351-geometry-literal-filler-postcomposition-{inputs,request,goal}.json`
+`search-examples/t351-geometry-ambient-filler-ambiguity-{inputs,request,goal}.json`
+
+Use the read-only installed Python/SymPy loader for this backend:
+
+```bash
+search351_repo=/home/ogi-agent/github/poly_complex
+search351_loader=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+search351_libs=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu:/home/ogi-agent/.local/sage-10.9/lib
+search351_python=/home/ogi-agent/.local/sage-10.9/bin/python
+search351() {
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$search351_repo/apoly:$search351_repo/tests" \
+    "$search351_loader" --library-path "$search351_libs" "$search351_python" \
+    "$search351_repo/apoly/theory351_search.py" "$@"
+}
+search351 info
+search351 query "Simultaneous retained fluxes and literal higher quadric composition" --limit 2
+search351 grammar --output-sort Theory351IntegralHigherCompositionConstruction --limit 2
+search351 coordinates --id coord-t351-four-flux-distance --limit 2
+search351 --config "$search351_repo/theory351-search-current.json" info
+```
+
+The exact native/discovery/planning command arguments and outputs are frozen in
+`theory351-search-recipes.json`; each native example uses explicit `--request`,
+`--given`, `--execute`, `--goal`, reviewer/evidence and checker-budget1.
+Caches are disposable derived data under `/tmp/poly-complex-theory351/atlas-v2`.
+Historical versions and their original scopes follow with their frozen recipes.
+
+# Search operator manual
+
 Current native extension: **Theory350**. Entrypoint `apoly/theory350_search.py`;
 versioned configuration `theory350-search-current.json`, active pointer
 `search-current.json`. Two reviewed ports add five modes. Inventory:370rules,

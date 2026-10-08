@@ -41,6 +41,16 @@ search as the final shape of the theory.
    levels, unchanged clients, remaining debt, and the strongest successor
    frontier.
 
+Every accepted discussion lead and unfinished research facet is a persistent
+commitment under [`research-continuity-protocol.md`](research-continuity-protocol.md).
+Carry the complete commitment view into the successor scope; execution batches
+sequence work without dropping questions. Give every carried commitment a
+substantive pass, keep partial or blocked questions pending, and revisit them
+when another lineage supplies a watched producer or changes a guard. A local
+example cannot close its broader parent. Run the commitment coverage/closure
+checker before campaign closure. The searchable typed atlas remains the main
+deliverable; benchmark clients stress and connect its research lines.
+
 ## Fresh recurring subagent lanes
 
 Every substantial campaign uses fresh, bounded subagent work for both the
@@ -133,6 +143,9 @@ typed construction actions; it never proves, promotes, or mutates the atlas.
 
 ## Detailed authorities
 
+- [`research-continuity-protocol.md`](research-continuity-protocol.md): persistent
+  discussion commitments, facet conservation, substantive attempts and complete
+  successor coverage.
 - [`benchmark-halo-protocol.md`](benchmark-halo-protocol.md): standing clients,
   blind/conditioned passes, role packets, authority rules, and cadence.
 - [`corpus-observatory.md`](corpus-observatory.md): read-only 2026-corpus intake,

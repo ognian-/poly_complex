@@ -9379,3 +9379,28 @@ Seven separately guarded376component ports preserve arbitrary tails/history, str
 The backlog now accounts for3131library receipts/2861IDs/22135original result-proof slots, including waves44/45 and722released manuscripts. Every original relation stays searchable with source/depth/unread limits and existing cards. Record coverage closes; semantic mapping and unread producers stay separate. Four fresh source-local mechanisms retain filtration/coefficient, affine variance, prime-to-p observer and cube-volume prior guards. No intake becomes deep full-paper review.
 
 Append-only atlas/grammar/coordinate/work/halo and versioned frontier/search deltas make the bounded components executable from literal supplied inputs. The selected frontier grows with discoveries and closes local questions while preserving larger residuals. Fresh blind/corpus/surprise/skeptical/conditioned/trajectory/runtime lanes run; all15standing gates and automatic_promotions0 remain. No learned-training readiness or held-out gain follows from four correlated families. See next-campaign-after-theory356.md and literature/intake-backlog/theory356/README.md.
+
+## Carry-forward correction after Theory356
+
+The user's 2026-10-08 correction makes the searchable typed atlas the primary
+deliverable and unfinished discussion leads persistent commitments. The four
+benchmarks stress and connect in-house lines; a benchmark slice does not replace
+original-poly, object-law, EML, Fold, Fox-H/Gamma/RDIC, Work2 or compiler facets.
+See research-continuity-protocol.md and next-campaign-after-theory356-v2.md.
+Every unfinished commitment enters the complete successor scope and receives
+a substantive pass; partial or blocked work persists with producer obligations
+and cross-lineage return triggers. New findings join the same handoff. A smaller
+local example cannot close the broader question, and scheduling counts do not
+establish atlas enrichment.
+
+The records audit restores Gale correspondence, multi-Rees degeneration,
+genus-two Jacobian gluing, metric attachment response, raw EML derivatives,
+flat cutoffs, distinct general five/seven-fillers and affine metric/full-period/
+compactification comparisons. It adds all discussed source mechanisms and the
+object Jacobian/metric-to-Gamma/RDIC and actual Work2 group questions. The
+generic source-to-proposal adapter remains unfinished despite Theory356's
+custom-contract local receipt. Historical evidence is preserved; this is a
+policy and scope repair, with no new theorem, atlas entry, native search routing,
+benchmark gate or training claim. Fresh record/facet/source-interface reviewers
+ran. Mathematical halo, source reconstruction and trajectory execution belong
+to the complete successor campaign, rather than being fabricated for maintenance.

@@ -54,3 +54,31 @@ pointing to the earlier question; its old evidence remains intact. An open
 question is consumed only by a supported scoped outcome, not by relabelling.
 Residuals can themselves be integrated on subsequent passes; historical
 parent-to-residual links do not require them to remain pending forever.
+
+## Current carry-forward commitments
+
+The user's 2026-10-08 correction adds
+[commitments-v1.jsonl](commitments-v1.jsonl) and
+[research-continuity-protocol.md](../research-continuity-protocol.md).
+The historical selected frontier remains frozen; its pending questions,
+discussed source leads and neglected facets now enter a complete mandatory
+successor scope. A root-adjudicated answer closes only its full registered
+question. Scheduling, local examples and blocked probes do not remove broader
+scope. The generic source-to-proposal adapter is explicitly retained despite
+its overbroad Theory356 local receipt.
+
+```sh
+python apoly/research_commitments.py list
+python apoly/research_commitments.py list --line object-per-dimension
+python apoly/research_commitments.py validate
+python apoly/research_commitments.py closure --scope planning/after-theory356/scope-v2.json
+```
+
+`validate` checks the complete planned scope and historical evidence pins;
+it does not claim execution. `closure` requires substantive attempt evidence,
+actual search/literature/atlas dispositions and full successor carry-forward.
+The original-slot query remains a separate advisory source service. The old
+Theory356 validation command is historical after policy maintenance: it assumes
+mutable AGENTS.md still has its baseline bytes. The current commitment validator
+resolves those historical policy pins from the baseline git commit instead of
+rewriting old scripts or evidence. No old mathematics is replayed.

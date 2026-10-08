@@ -46,11 +46,27 @@ python apoly/theory356_intake_backlog.py query 'filtration' --paper-id 2609.3800
 python apoly/theory356_intake_backlog.py query 'Ricci flow' --limit 5
 python apoly/theory356_intake_backlog.py validate
 python apoly/theory356_intake_backlog.py validate --source-bytes
-python campaign-code/theory356/frontier.py list --line poly
-python campaign-code/theory356/frontier.py validate
+python apoly/research_commitments.py list --line poly
+python apoly/research_commitments.py validate
 ```
 
 `resolve SLOT_ID` validates the frozen physical row and original slot. Hashing source bytes does not add reading depth; archive-member pins distinguish member text from raw archive hashes. Later intake publications require a new joined view; they do not retrospectively rewrite this one. Empty lexical results are bounded retrieval outcomes, with no mathematical no-path assertion. Both mirrors remain read-only. The old intake services remain callable with their explicit library roots and frozen authority boundaries.
+
+The current research planning pointer is `research-frontier-current.json`.
+The commitment view carries unfinished discussion leads and all retained
+facets into [the complete successor scope](next-campaign-after-theory356-v2.md).
+Its checker enforces coverage, not mathematical authority or execution.
+`python apoly/research_commitments.py closure --scope planning/after-theory356/scope-v2.json`
+must fail until substantive attempt and successor-handoff evidence exists.
+Default atlas query still uses the old reviewed-role library; literature
+federation and actual proposal-contract integration are explicit pending
+commitments. This maintenance adds no source-to-native cast.
+
+The historical selected view remains
+`python campaign-code/theory356/frontier.py list`. Its old `validate` recipe
+assumes AGENTS.md still has its frozen baseline bytes. After policy maintenance
+use the current commitment validator, which checks those historical policy
+pins through their baseline git objects without altering old evidence.
 
 Historical instructions follow. Run historical recipes with their matching versioned configuration; their old descriptions of current defaults refer to their own snapshots. Theory355 manual/configuration bytes remain in `theory356-baseline-search-manual.md` / `theory356-baseline-search-current.json` and their original versioned files. The v1 frontier’s search/manual pins are checked against its historical baseline; the current version2 view is `discovery-frontier/manifest-v2.json` / `research-frontier-current.json`.
 

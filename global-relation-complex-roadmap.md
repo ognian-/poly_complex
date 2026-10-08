@@ -9324,3 +9324,48 @@ cycle/thimble/correspondence representatives, preserving deck and coefficient
 guards; pair it with optimal relative/complete entropy tests and a literal
 ancillary/tensorization interface. Diffuse domains and categorical/Floer descent
 remain separate obligations. See next-campaign-after-theory355.md.
+
+
+## Extended successor scope and relation consumption after Theory355
+
+The maintained planning scope is next-campaign-after-theory355-v2.md, addressed
+by research-frontier-current.json. The original successor document remains
+byte-frozen in Theory355's closure/runtime evidence. Primary discovery now
+explicitly tests actual producer-span growth and independently certified Hodge
+targets on the literal Theory329 cubic fourfold. The marked original-poly
+81-fold affine cube-cover candidate and an actual variety-to-law adapter are
+separate geometric questions, retaining C4=0 and the primitive rank84 lattice.
+Global relative quadric representatives, optimal finite-relative entropy and
+native ancillas remain inherited frontier questions; campaign opening selects
+a bounded coherent subset, rather than requiring every queued debt at once.
+
+The failed intake thread did preserve a source relation backlog: its last
+phase-IK checkpoint had1,842 readings,5,186 cards and1,049 proposed contactrows.
+The completed intakes expose16,771 distinct mechanism IDs and1,687 proposed
+contactrows after reuse, not16,771 proved relations. Import validated current
+shards: the last September full snapshot omits the final148 readings/233cards.
+See planning/after-theory355/intake-backlog-audit.md for chronology and depth.
+
+Discovery-frontier adds only the missing join to receiver-local dispositions:
+38 selected questions initially have11 existing local integrations and27
+pending residual/new questions. Keep all inherited cards available by reference.
+Each campaign appends useful discoveries and consumes selected questions by
+scoped proof or bounded obstruction; reading/ranking does not consume them.
+Residuals remain visible and can themselves close on later passes. This is
+not an exhaustive retrospective adjudication or an extra per-paper work queue.
+
+Problem376's mapped solution sources implement universal finite-machine
+computation in externally forced incompressible Navier-Stokes flows. The
+read-only source audit distinguishes five theorem families/six comparator
+names and does not claim a fresh Lean build. Retained-history fold, an affine
+EML branch and a possible swept-prism chain witness are bounded first probes.
+RDIC trace/domains, original-poly realization and object data need their own
+receivers; smooth transport is not an algebraic Hodge producer. See
+planning/after-theory355/problem376.md and its pinned source-audit packet.
+
+This update is planning and records maintenance. No new mathematical campaign,
+atlas/grammar promotion, benchmark-gate closure, source-mirror mutation or
+trajectory training ran. Fresh historical-backlog, exact-source and line-adapter
+review roles ran; benchmark/trajectory execution is deferred to the selected
+successor campaign. Existing search defaults and authority boundaries remain
+unchanged, with automatic_promotions=0.

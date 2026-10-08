@@ -1,5 +1,73 @@
 # Search operator manual
 
+Current native extension: **Theory355**. Entrypoint `apoly/theory355_search.py`;
+versioned configuration `theory355-search-current.json`, active pointer `search-current.json`.
+Inventory:380rules,392interfaces,
+45584declarations and1372coordinates.
+
+| Interface | Input sort | Output sort |
+|---|---|---|
+| relative-quadric-cycle-family | Theory355RelativeQuadricMonodromyInput | Theory355RelativeQuadricMonodromyConstruction |
+| fixed-algebra-relative-entropy | Theory355FixedAlgebraEntropyInput | Theory355FixedAlgebraEntropyConstruction |
+
+The reviewed scope and full derivations are in [theory355-main-integration.md](theory355-main-integration.md).
+Execution requires supplied literal operands and retains these receiver guards:
+
+- namedflatquadric X_s overQandC, puncturedsplitcover t²=s; no globalsquareroot/centralSegreisomorphism/nonisotrivialmoduliclaim
+- actualorientation/gradedvariance and complexperiods; eachinvariant/anti latticeprimitive but theirsum index2, rationalhalfprojectors notZendomorphisms
+- namedflatclosureslength1, centralhyperplaneArtinlength2; Weil/Cartier/Chow/Betti and singularspecialization receiversdistinct
+- Clconeglobalusesverifiedstandardpremises+actuallocalparity; Picimage2Z notinferredfromlocalclassalone
+- actualvanishingsphereLagrangian for specifiedomega_t on t!=0; no ambientFSmetric/positivecentralextension/thimble/Floer cast
+- kernelresolutionactualLOCALnodecharts; chosenresolutionno selfdecklift, strictcentralcyclesF,E+F,E+2F; no globalP3/semistable claim
+- geometrysuppliedrationals64bits,windingabs<=16,chartabs<=16,derivedexactcoefficientsuncapped; onlynativeArtin1/2allocated
+- actualM81,tauTr81/81, Etranslationaveragefixed81; restrictiontocornerdoesnotrenormalizetrace
+- nativeGramPSDfactorcolumns1..81, <=256nonzeros, canonicalrationalstrings64length,numden<=10^6, actualclocku[0,64]
+- relativeentropyreferenceErho, singularu0finiteDbutmayinfiniteEP; positivetimelogonlyonactualreferencesupport
+- q0jumpintegraldivergent, offidentityshellorderproven; c*=81q4 andrationalbound, notoptimalentropyconstant; EP>=cD vs2alphaD convention
+- sharp capacitylog81anduniformWRITTENfiniteamplification withTr/(81n); nativeancillaAPI andinfiniteamplificationabsent
+- symbolicmatrixlogs/Gamma/exponentials, no numericalevaluation/sampler, no scalarprimitiveentropycast
+- originalC4=0/rank84/85enteredperiods/universalnorm[10/81,55/162]unchanged; nonuniformWork2/general5/7/objects/Floer/diffuseRDIC/heatFoxHremain
+- all15standingnativegatesopen; rootsoleadjudication, automatic_promotions0, no learnedtraining/holdout or kernelproof
+
+Actual tested example triples:
+
+`search-examples/t355-geometry-relative-ruling-monodromy-{inputs,request,goal}.json`
+`search-examples/t355-geometry-cone-specialization-{inputs,request,goal}.json`
+`search-examples/t355-geometry-vanishing-sphere-integral-lattice-{inputs,request,goal}.json`
+`search-examples/t355-geometry-local-kernel-resolution-{inputs,request,goal}.json`
+`search-examples/t355-entropy-conditional-expectation-{inputs,request,goal}.json`
+`search-examples/t355-entropy-relative-entropy-{inputs,request,goal}.json`
+`search-examples/t355-entropy-entropy-dissipation-{inputs,request,goal}.json`
+`search-examples/t355-entropy-entropy-decay-{inputs,request,goal}.json`
+`search-examples/t355-entropy-nonprimitive-hostile-{inputs,request,goal}.json`
+
+Use the read-only installed Python/SymPy loader for this backend:
+
+```bash
+search355_repo=/home/ogi-agent/github/poly_complex
+search355_loader=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+search355_libs=/home/ogi-agent/.local/glibc-runtime/usr/lib/x86_64-linux-gnu:/home/ogi-agent/.local/sage-10.9/lib
+search355_python=/home/ogi-agent/.local/sage-10.9/bin/python
+search355() {
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$search355_repo/apoly:$search355_repo/tests" \
+    "$search355_loader" --library-path "$search355_libs" "$search355_python" \
+    "$search355_repo/apoly/theory355_search.py" "$@"
+}
+search355 info
+search355 query "Relative quadric specialization and complete finite fixed-algebra entropy" --limit 2
+search355 grammar --output-sort Theory355FixedAlgebraEntropyConstruction --limit 2
+search355 coordinates --id coord-t355-monodromy --limit 2
+search355 --config "$search355_repo/theory355-search-current.json" info
+```
+
+The exact native/discovery/planning command arguments and outputs are frozen in
+`theory355-search-recipes.json`; each native example uses explicit `--request`,
+`--given`, `--execute`, `--goal`, reviewer/evidence and checker-budget1.
+Caches are disposable derived data under `/tmp/poly-complex-theory355/atlas-v2`.
+Historical versions and their original scopes follow with their frozen recipes.
+
+# Search operator manual
+
 Current native extension: **Theory354**. Entrypoint `apoly/theory354_search.py`;
 versioned configuration `theory354-search-current.json`, active pointer `search-current.json`.
 Inventory:378rules,390interfaces,

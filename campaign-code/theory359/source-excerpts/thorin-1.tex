@@ -1,0 +1,101 @@
+
+\smallskip
+
+\begin{proof}
+
+We follow the strategy of \citet{ArrasAzmoodehPolySwan2017} adapted to
+the multivariate setting. Let $f \in \Sclass(\R^{d}, \R^{d})$ and write
+$f = (f_{1},\dots,f_{d})^{\top}$. The Fourier transforms on
+$\Sclass(\R^{d})$ is given by
+\[
+  \widetilde{f_{\ell}}(u) \;=\; (2\pi)^{-d/2}\!\int_{\R^{d}}\! f_{\ell}(x)\, e^{\im\,\ip{u}{x}}\,\mathrm{d}x,
+  \qquad u \in \R^{d},
+\]
+Also, we have 
+$\widetilde{A(D) f_{k}}(u) = A(\im\, u)\,\widetilde{f_{k}}(u)$, summing over
+$k = 1,\dots,d$ gives
+\[
+  \E\bigl[\ip{X}{A(D) f(X)}\bigr]
+  \;=\; \frac{\im}{(2\pi)^{d/2}}\!\int_{\R^{d}}\! A(\im\, u)\,\ip{\widetilde{f}(u)}{\nabla_{u}\charf_{X}(-u)}\,\mathrm{d}u.
+\]
+ 
+\smallskip\noindent Similarly, for $B$,
+\[
+  \E\bigl[\ip{B(D)}{f(X)}\bigr]
+  \;=\; (2\pi)^{-d/2}\!\int_{\R^{d}}\!\ip{B(\im\, u)}{\widetilde{f}(u)}\,\charf_{X}(-u)\,\mathrm{d}u.
+\]
+ 
+\smallskip\noindent The PDE~\eqref{eq:cf-pde} evaluated at $-u$ writes
+$A(-u)\,\nabla_{u}\charf_{X}(-u) = -\im\, B(-u)\,\charf_{X}(-u)$, or
+equivalently, after substituting $u \to \im\, u$ in the polynomial
+coefficients,
+$A(\im\, u)\,\nabla_{u}\charf_{X}(-u) = -\im\, B(\im\, u)\,\charf_{X}(-u)$.
+Plugging this in the integrand,
+\[
+  A(\im\, u)\,\ip{\widetilde{f}(u)}{\nabla_{u}\charf_{X}(-u)}
+  \;=\; -\im\,\ip{\widetilde{f}(u)}{B(\im\, u)\,\charf_{X}(-u)}
+  \;=\; -\im\,\ip{B(\im\, u)}{\widetilde{f}(u)}\,\charf_{X}(-u).
+\]
+Multiplying by $\im / (2\pi)^{d/2}$ and using $\im\cdot(-\im) = 1$,
+\[
+  \E\bigl[\ip{X}{A(D) f(X)}\bigr]
+  \;=\; \E\bigl[\ip{B(D)}{f(X)}\bigr],
+\]
+which is exactly $\E[(\mathcal{T}_{\mathbb{P}} f)(X)] = 0$ by definition of $\mathcal{T}_{\mathbb{P}}$
+in~\eqref{eq:stein-arras-multi}. And thus $\mathcal{T}_\mathbb{P}$ is a Stein operator.
+\end{proof}
+% ---------------------------------------------------------------------
+\subsection{ A Stein operator for a generalized gamma convolution}
+\label{sec:stein-ggc-integral}
+% ---------------------------------------------------------------------
+ 
+We now construct a second Stein operator, tailored
+for the structure of $\mathcal{G}_{d}(\nu)$. The starting
+point is again the partial differential equation satisfied by
+$\charf_{X}$, but instead of seeking polynomial coefficients $A$ and
+$B$ as in Proposition~\ref{lem:arras-multi}, we exploit directly the
+integral representation of $\log\charf_{X}$ in
+Definition~\ref{def:Gd-classes}. The result is a clean integral form
+of the Stein operator whose coefficients depend only on the Thorin
+measure $\nu$, and which is valid on a (typically larger) class of test
+functions.
+ 
+\begin{theorem}[Stein operator for $\mathcal{G}_{d}(\nu)$]
+\label{lem:stein-ggc}
+Let $\nu$ be a Thorin measure on $\Rp^{d}$ in the sense of
+Definition~\ref{def:thorin-measure}, satisfying the additional
+integrability condition
+\begin{equation}
+  \int_{\Rp^{d}} \|s\|\,\nu(\mathrm{d}s) \;<\; \infty,
+  \label{eq:nu-integrability}
+\end{equation}
+and let $X \sim \mathcal{G}_{d}(\nu)$. Let $\mathcal{F}_{\nu}$ denote a
+class of test functions $f \colon \R^{d} \to \R^{d}$ for which the Stein identity below is well-defined. Then the operator
+\begin{equation}
+  (\mathcal{T}_{\nu} f)(x)
+  \;=\; \ip{x}{f(x)}
+       \,-\, \int_{\Rp^{d}}\!\int_{0}^{\infty}\! e^{-z}\,\ip{s}{f(x + z s)}
+              \,\mathrm{d}z\,\nu(\mathrm{d}s),
+  \qquad x \in \R^{d},
+  \label{eq:stein-ggc-integral}
+\end{equation}
+\begin{equation}
+  \;=\; \ip{x}{f(x)} \,-\, \int_{\Rp^{d}}\!\E\bigl[\,\ip{s}{f(x + s\, E)}\,\bigr]\,\nu(\mathrm{d}s),\qquad E\sim \mathrm{exp(1)}
+  \label{eq:stein-ggc-subordinator}
+\end{equation}
+is a Stein operator for $X$ on $\mathcal{F}_{X}$. Equivalently, for
+every $f \in \mathcal{F}_{X}$,
+\[
+  \E\bigl[\,\ip{X}{f(X)}\,\bigr]
+  \;=\; \int_{\Rp^{d}}\!\int_{0}^{\infty}\! e^{-z}\,
+        \E\bigl[\,\ip{s}{f(X + z s)}\,\bigr]\,\mathrm{d}z\,\nu(\mathrm{d}s).
+\]
+
+\end{theorem}
+
+\smallskip
+ 
+\begin{proof}
+ 
+\smallskip\noindent
+By Definition~\ref{def:Gd-classes} and the chain rule applied to

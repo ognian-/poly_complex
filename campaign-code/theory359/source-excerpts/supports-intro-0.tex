@@ -1,0 +1,85 @@
+
+\section{Introduction}
+\label{sec:introduction}
+Let $M$ be a closed symplectic manifold. The goal of this paper is to assign to each compact subset $K$ of $M$ an $A_\infty$ category $$K\mapsto \Fuk_K$$ called the Fukaya category with supports, and to establish some of its fundamental properties: the existence of restriction functors and a generalization of the descent property \cite{Varolgunes2021} (see Section~\ref{sec:def-fuk-with-support} and Theorem~\ref{thm-descent}). This structure has an immense amount of quantitative information even for the case $M=T^2$. The paper provides a complete proof in the cases where classical transversality methods apply.
+
+The object set of $\Fuk_K$ is independent of $K$ and consists, to a first approximation,  of % tautologically unobstructed 
+embedded Lagrangians $L\to M$ that do not bound pseudo-holomorphic discs. This is a first approximation because we in fact allow the possibility that they bound discs whose Maslov index is $2$ or more, and equip the Lagrangians with brane data (see Section~\ref{sec:lagrangian-branes}). In addition to the main innovation of considering a support condition, the paper has the following features:
+\begin{enumerate}
+\item We do not impose any transversality condition between Lagrangians, so that the Fukaya category that we associate to the torus consists, for example, of \emph{all} essential curves.
+\item We perform all constructions over the Novikov ring, i.e. without inverting the Novikov parameter.
+\end{enumerate}
+
+
+These features are not completely new, as it is plausible that they could be achieved by the methods of \cite{Fukaya2021GH}, but our methods, while similar in spirit (take a limit over perturbations) are quite different in practice. In particular, our construction results in morphism spaces between two Lagrangians $(L_\ell,L_r)$ that take into account all other Lagrangians;  these are truly gigantic chain complexes, which are constructed, as in \cite{Abouzaid2023}, by the use of methods of homotopical algebra, with operads being replaced by multicategories, and the $2$-sided bar construction serving as an explicit model for (weighted) homotopy colimits. We verify that our construction has the expected properties by showing that our morphism spaces are homotopy equivalent to those introduced in the last author's thesis, as a (completed) direct limit of Floer cohomology groups over sequences of Hamiltonians that converge to an indicator function of $K$.
+
+
+In the remainder of this introduction, we provide a more explicit description of the Fukaya category (continuing to omit technical details), then we provide a precise statement of our main results.
+
+\subsection{A description of the construction}
+
+In our quest to simplify the discussion, let us presume that we are in a situation where, for some choices of almost complex structures which we will suppress in this introduction, Floer theory assigns to a pair of Lagrangians $(L_\ell,L_r)$, and a Hamiltonian $H$ whose time-$1$ flow maps $L_\ell$ to a Lagrangian which is transverse to $L_r$, a chain complex $CF^*(L_\ell,L_r; H)$ over the Novikov ring (i.e. formal series $\sum_{0 \leq \lambda} a_\lambda T^\lambda $ with the property that the set of exponents $\lambda$ with non-vanishing coefficient $a_\lambda$ is discrete); this is a relatively standard outcome of Floer theory, once we have dealt with the possibility that $L_\ell$ and $L_r$ bound holomorphic discs, chosen regular almost complex structures, and fixed some auxiliary data such as local systems on the Lagrangians, or bulk structures on the ambient symplectic manifold. We may presume as well that, given a homotopy $H_s$ of Hamiltonians parametrized by $s \in \bR$, which is monotone in the sense that $\partial_s H_s$ is nowhere negative, and limits to Hamiltonians $H_-$ and $H_+$,  the same Floer-theoretic methods yield a \emph{continuation map}
+\begin{equation} \label{eq:continuation_maps}
+  CF^*(L_\ell,L_r; H_-) \to CF^*(L_\ell,L_r; H_+).
+\end{equation}
+
+
+
+In this setting, \cite{Varolgunes2021} defines the Floer cohomology $HF_K(L_\ell,L_r)$ with support on $K$ (initially called the local Floer cohomology) as the cohomology of the completion of the direct limit in Equation \eqref{eq:continuation_maps}, taken over a sequence of Hamiltonians which converge to the indicator function which vanishes on $K$ and is $+\infty$ on its complement. It is important at this point to realize that this formulation only makes sense over the Novikov ring (i.e. before inverting the Novikov parameter), although there are alternative approaches over the Novikov field, by requiring that the maps do not decrease the valuations. In either case, the construction makes sense exactly because of our assumption that the homotopy is monotone, which ensures that Equation \eqref{eq:continuation_maps} is defined prior to inverting this parameter.
+
+There are three issues that arise:
+\begin{enumerate}
+\item Ensuring that we can define this complex without assuming that the Lagrangians are transverse.
+\item Defining the restriction maps associated to inclusions of compact subsets $K \subset K'$.
+\item Constructing $A_\infty$ operations on these chain complexes (in a way compatible with these restriction maps).
+\end{enumerate}
+It turns out that the first issue is completely straightforward to resolve: the natural transversality condition is not on the pair $L_\ell$ and $L_r$, but on the triple $(L_\ell, L_r, H)$, and for any pair of Lagrangians we can find sufficiently many time-dependent functions $H$ to ensure that the image of $L_\ell$ under the Hamiltonian flow of $H$ is transverse to $L_r$. In this way, the (ordinary) Floer cohomology of a pair of Lagrangians which are not transverse can be defined as the direct limit of the Floer cohomology groups of all strictly negative Hamiltonians (cf.\ Fukaya \cite{Fukaya2010}).
+
+
+If the subsets $K$ and $K'$ are fixed in advance, we may arrange for an appropriate interleaving of the sequences of smooth functions approximating the indicator functions of $K$ and $K'$. Analyzing what happens for a triple of Lagrangians becomes more complicated, so it is tempting to consider the partially ordered set of all Hamiltonians which are non-positive on a given subset of $M$. The set associated to $K'$  is a strict subset of the one associated to $K$, so one can reasonably hope that a chain level map realizing the restriction $ HF_{K'}(L_\ell,L_r) \to HF_K(L_\ell,L_r)$ can be defined essentially without any choices. There is only one wrinkle in this part of the story: at the chain level, the continuation map in Equation \eqref{eq:continuation_maps} depends on the choice of the interpolation of Hamiltonians.  The approach we take, which seems inevitable once  essentially all Hamiltonians are admitted, is to record the data of all Hamiltonians, as well as all continuation maps between them, and all homotopies between such continuation maps, which, unsurprisingly, leads to considering families of continuation maps of arbitrary dimension. We choose to encode this data in the language of cubically enriched categories, as we did in \cite{Abouzaid2023} for Hamiltonian Floer theory, though alternative approaches are also possible.
+
+This brings us to the third issue which requires a generalization, not so extensive in the grand scheme of things, of the constructions of \cite{Abouzaid2023}, to account for the presence of multiple Lagrangians, but replacing operads by multicategories. Heuristically, the goal now is to define a product operation arising from the pair of pants product
+\begin{equation} \label{eq:pair_of_pants_product} CF^*(L_\ell,L_1; H_{\ell 1})  \otimes CF^*(L_1,L_r; H_{1r}) \to CF^*(L_\ell,L_r; H_{\ell r}), \end{equation}
+for appropriate choices of Hamiltonians $H_{\ell 1}$, $H_{1r}$, and $H_{\ell r}$, but the fundamental issue is again that we have to record all such choices, all the ways that they can be composed, and all the possible (higher) homotopies between them. This is what the multicategory records. % the geometry it records is drawn in Figure \ref{fig:pair-of-pants}.
+
+% \begin{figure}
+%   \centering
+%   \begin{tikzpicture}[
+%     scale=1,
+%     every node/.style={transform shape},
+%     puncture/.style={circle, draw, thick, fill=white, inner sep=1.6pt},
+%     edge label/.style={font=\large}
+%   ]
+%     % --- The disc ---
+%     \draw[thick] (0,0) circle (2);
+
+%     % --- Strip-like ends at the three punctures ---
+%     \draw[thick] (120:2) -- ++(120:1.3);
+%     \draw[thick] (60:2)  -- ++(60:1.3);
+%     \draw[thick] (270:2) -- ++(270:1.3);
+
+%     % --- Punctures ---
+%     \node[puncture] at (120:2) {};
+%     \node[puncture] at (60:2)  {};
+%     \node[puncture] at (270:2) {};
+
+%     % --- Hamiltonian labels at the punctures ---
+%     \node[edge label, above left]  at (120:3.3) {$H_{\ell 1}$};
+%     \node[edge label, above right] at (60:3.3)  {$H_{1r}$};
+%     \node[edge label, right]       at (270:3.3) {$H_{\ell r}$};
+
+%     % --- Lagrangian labels on the boundary arcs ---
+%     \node[edge label] at (90:2.55)  {$L_1$};
+%     \node[edge label] at (175:2.6)  {$L_{\ell}$};
+%     \node[edge label] at (5:2.5)    {$L_{r}$};
+%   \end{tikzpicture}
+%   \caption{The pair of pants underlying the product \eqref{eq:pair_of_pants_product}: a disc with two incoming and one outgoing puncture, boundary arcs labelled by the Lagrangians, and each puncture carrying, in strip-like coordinates, the Floer equation for the corresponding Hamiltonian.}
+%   \label{fig:pair-of-pants}
+% \end{figure}
+
+
+
+Concretely, the chain complex of morphisms from $L_\ell$ to $L_r$ in $\Fuk_M(K)$ is defined by a procedure involving discrete choices over the edges (and leaves) of a tree, and continuous choices over its vertices: for the discrete parts, recall that a levelled planar tree is the datum of a finite sequence of composable order-preserving surjective maps between totally ordered sets, consisting of at least one such map, so that the target of the last map is a singleton. In other words, we have a positive integer $k$ (the length of the sequence), a collection of positive integers $n_1,\ldots,n_k$ and order-preserving surjective maps $$[n_k] \twoheadrightarrow \ldots \twoheadrightarrow [n_1]\twoheadrightarrow [1],$$ where $[n]$ is the set $\{1,\ldots, n\}$. Such  data can be encoded by a tree, properly embedded in the plane,  with $n_k$ semi-infinite incoming edges and $1$ semi-infinite outgoing edge. We visualize the tree as going from top to bottom. 
+
+
+\begin{figure}

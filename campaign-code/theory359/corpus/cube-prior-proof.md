@@ -1,0 +1,9 @@
+# Theory359 direct cube-chart prior guard
+
+Advisory, automatic promotions=0. Fresh original source140 exact bytes and lines1–65 are in `selected-source-pins.json`, id `original-cube`. Source input is Q=[−1/(2√n),1/(2√n))^n and φ(z)=(z,√(1−|z|²)), with normalized cube density n^(n/2). It is not radial projection of a three-dimensional box.
+
+The graph metric is G=I+zzᵀ/(1−|z|²). The rank-one determinant formula gives detG=1/(1−|z|²), G⁻¹=I−zzᵀ and the spherical-area element dA=(1−|z|²)^−1/2 dz. Therefore the actual pushforward prior has density n^(n/2)√(1−|z|²) relative to spherical area on φ(Q), and zero outside that patch. In particular it is not the normalized restriction of uniform spherical area. Because |z|≤1/2, the graph derivative norm is at most2/√3, uniformly on the source patch; each half-open dyadic cell at levelJ has normalized probability2^−nJ.
+
+For n=2 the central patch prior density relative to area is 2√(1−x²−y²), varying between√2 and2 on the square |x|,|y|<1/(2√2). A chosen dyadic cell has uniform conditional density with respect to dz if conditioning is solely the event z lies in that fixed cell. Conditioning on the Gaussian observation and message history is a different operation: the source specifies everywhere-defined Borel probability kernels on labelled (X,y), with messages and prior revelations. Conditional weights cannot be replaced by cube or area mass unless that kernel is actually supplied and checked. The fixed-v cap-volume bound does not itself apply to an adaptively chosen centre after arbitrary conditioning.
+
+The changed-receiver radial-cube slope density is a useful independent hostile control but does not instantiate this source. Likewise intrinsic Thorin law and finite-transform charts remain separate observers. The original `t356-source-cube-prior` measure/conditioning adapter remains pending after this exact prior distinction.

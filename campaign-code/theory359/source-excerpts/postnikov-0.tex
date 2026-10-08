@@ -1,0 +1,44 @@
+    Denote by $H^n_\tau$ the $n$-th cohomology functor with respect to $\tau$. 
+    Then any object $E$ in $\mathcal{T}$ is finitely built by $\oplus_{n\in \mathbb{Z}} H^n_\tau (E)$. 
+\end{lemma}
+
+\begin{proof}
+    Fix $E\in \mathcal{T}$. 
+    We prove the claim by induction using the truncation triangles
+    \begin{displaymath}
+        \tau^{\leq k-1} E \to \tau^{\leq k} E \to H^k_\tau (E) [-k] \to (\tau^{\leq k-1} E)[1].
+    \end{displaymath}
+    By \Cref{lem:bounded_t_structure_is_nondegenerate}, $\tau$ is nondegenerate. 
+    This implies that the zero objects coincide with those satisfying $s$-th cohomology vanishes for all $s\in \mathbb{Z}$. 
+    Hence, $\langle \{ H^n_\tau (E) \}_{n\in \mathbb{Z}} \rangle_0$ consists of only zero objects. 
+    Thus, we can impose $E\not\cong 0$. Set $k_1 = \min \{n\in \mathbb{Z} : H^n_\tau (E)\not\cong 0\}$. Then $\tau^{\leq k_1 -1} E\cong 0$, 
+    %%NOTE: This exists. Indeed, nondegenerate means $H^n_\tau (E)=0$ for all $n$ implies $E\cong 0$. See e.g.\ Def 1.4 of \url{https://www.sciencedirect.com/science/article/pii/S0021869316301843}
+    and so, 
+    %%NOTE: From truncation triangles above, we get 
+    % \begin{displaymath}
+    %     \tau^{\leq -k_1 -1} E \to \tau^{\leq -k_1} E \to H^{-k_1}_\tau (E) [k_1] \to (\tau^{\leq -k_1-1} E)[1],
+    % \end{displaymath}
+    $\tau^{\leq k_1} E \cong H^{k_1}_\tau (E) [-k_1]$. 
+    Assume by induction that there exists an $N\geq0$ such that for all $0\leq s \leq N$ we have $\tau^{\leq k_1 +s} E \in \langle \{ H^n_\tau (E) \}_{n\in \mathbb{Z}} \rangle_{s+1}$. 
+    Consider the truncation triangle
+    \begin{displaymath}
+        \begin{aligned}
+            \tau^{\leq k_1 + (N+1) -1} E & \to \tau^{\leq k_1 + (N+1) } E 
+            \\& \to H^{k_1 + (N+1)}_\tau (E) [- (k_1 + N+1)] \to (\tau^{\leq k_1 + (N+1) -1} E)[1].
+        \end{aligned}
+    \end{displaymath}
+    By the inductive hypothesis,
+    \begin{displaymath}
+        \tau^{\leq k_1 + (N+1) -1} E\in \langle \{ H^n_\tau (E) \}_{n\in \mathbb{Z}} \rangle_{N+1},
+    \end{displaymath}
+    which implies that $\tau^{\leq k_1 + (N+1) } E\in \langle \{ H^n_\tau (E) \}_{n\in \mathbb{Z}} \rangle_{N+2}$. 
+    Since $\tau$ is a bounded $t$-structure, $H^n_\tau (E)\cong 0$ for $|n| \gg 0$, and hence $E \cong \tau^{\leq k_1 + L} E$ for $L\gg 0$. 
+    This completes the proof.
+\end{proof}
+
+\begin{lemma}
+    \label[lemma]{lem:ALS_implies_finite_flat_dim}
+    Let $f\colon Y \to X$ be a morphism of quasi-compact quasi-separated algebraic spaces. 
+    For any $E\in D^b_{\operatorname{qc}}(Y)$, the following are equivalent:
+    \begin{enumerate}
+        \item \label{lem:ALS_implies_finite_flat_dim1} $E\otimes^{\mathbf{L}} \mathbf{L}f^\ast  D^b_{\operatorname{qc}}(X) \subseteq D^b_{\operatorname{qc}}(Y)$

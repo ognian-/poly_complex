@@ -1,0 +1,65 @@
+\section{Dyadic localization and its information cost}\label{l:dyadic}
+
+We first prove the repeated-localization estimate that motivates the paper. The prior is the image of a uniform cube under a spherical coordinate map, not uniform surface measure on the patch.
+
+Put
+\[
+ n=d-1,\qquad k=\lfloor n/16\rfloor,\qquad
+ m=\lfloor n/8\rfloor,
+\]
+and assume $d$ is sufficiently large. Let $\mu_0$ be normalized Lebesgue
+measure on the half-open cube
+\[
+ Q_0=[-1/(2\sqrt n),1/(2\sqrt n))^n,
+ \qquad \phi(z)=(z,\sqrt{1-\|z\|^2}).
+\]
+Thus $\phi(Q_0)\subset S^{d-1}$. Half-open cells give each point a
+unique cell at every level.
+
+\begin{lemma}[Geometry of the cube chart]\label{ld:cube-geometry}
+The map \(\phi\) is \(2\)-Lipschitz, and a level-\(J\) dyadic cell
+has side \(2^{-J}/\sqrt n\) and \(\mu_0\)-mass \(2^{-nJ}\).
+For every fixed \(v\in S^{d-1}\) and \(\epsilon>0\),
+\[
+ \mu_0\{z:\arccos\langle\phi(z),v\rangle\le\epsilon\}
+ \le \bigl(\sqrt{2\pi e}\,\epsilon\bigr)^n
+ \le(5\epsilon)^n.
+\]
+\end{lemma}
+\begin{proof}
+On \(Q_0\), \(\|z\|\le1/2\), so the gradient of
+\(\sqrt{1-\|z\|^2}\) has norm at most \(1/\sqrt3\).
+This proves the Lipschitz bound; the cell formulas follow from the
+side length and normalized cube volume. Angular error at most
+\(\epsilon\) implies chordal error at most \(\epsilon\), so the first
+\(n\) coordinates lie in the radius-\(\epsilon\) ball about the
+projection of \(v\). Its normalized cube volume is at most
+\(n^{n/2}v_n\epsilon^n\). The Gaussian integral on the radius-\(\sqrt n\)
+ball gives \(v_n\le(2\pi e/n)^{n/2}\), proving the claim.
+\end{proof}
+
+Draw $Z\sim\mu_0$. In block $i$, independently draw a standard Gaussian
+$k\times d$ matrix $X_i$ and observe $(X_i,X_i\phi(Z))$. A message
+$W_i$ takes at most $N$ values. Its conditional law may be any measurable
+function of that exact block and the preceding messages; independent
+randomization is allowed. More precisely, for each fixed preceding
+message history the rule is an everywhere-defined Borel probability
+kernel on $\R^{k\times d}\times\R^k$: its coordinates are nonnegative
+and sum to one at every $(X,y)$. Euclidean spaces and the sphere carry
+their Borel sigma fields. Neither the matrices nor their labels are
+automatically retained in the message history.
+
+Information and relative entropy use the conventions of Section~\ref{l:model}.
+
+\begin{theorem}[Repeated localization]\label{ld:thm:main}
+There is an absolute constant $c>0$ with the following property.
+For any fixed $C_0>0$, consider the experiment above with $t\ge0$
+blocks and $N\ge1$ possible message values, and suppose
+\begin{equation}\label{ld:eq:alphabet}
+ \bigl(2/m+e^{-ck}\bigr)\log N\le C_0d.
+\end{equation}
+One can reveal nested dyadic cells
+$Q_0\supset Q_1\supset\cdots\supset Q_t$ containing $Z$, where $Q_i$
+is a finite-valued measurable function of $Z$, the preceding revelations,
+and $W_1,\ldots,W_i$, so that the augmented transcript
+\[

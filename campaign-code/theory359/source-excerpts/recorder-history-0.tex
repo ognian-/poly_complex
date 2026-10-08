@@ -1,0 +1,190 @@
+\section{Persistent marks and guarded history routes}
+\label{ba:marked-routes}
+
+The preceding recorders clear the work-head mark at each checkpoint.
+We now retain that mark, or replace the moving history pointer by a
+guarded boundary between occupied and unused cells.  These changes give
+different partial maps on arbitrary tapes, even though their initialized
+executions simulate the same machine.  We prove each inverse on its
+declared domain before using it to separate the geometric branch images.
+The use of retained history follows the reversible-computation idea of
+Bennett~\cite{Bennett1973}; the local guards and geometric interfaces
+are established here.
+
+In this section an input word occupies cells $0,1,\ldots$, the other
+work cells are blank, and the initial head is at zero.  All constructions
+include initial halting.  When one halt state $h$ is used, identify the
+original halting states with $h$ and redirect incoming instructions;
+there are no outgoing halting instructions to preserve.  If necessary
+adjoin an unreachable halt state.
+We write $X(t;a)=\Phi_t(a)$ for the trajectory from $a$.
+
+\subsection{A persistent mark and input-dependent placement}
+\label{ba:persistent-periodic}
+
+A force can be periodic from time zero if no separate loading interval
+is needed.  We achieve this by translating the initial control's coding
+square so that the prescribed particle already represents the input.
+The translation depends effectively on the finite input.  First we give
+the recorder that this periodic processor implements.
+
+\begin{lemma}[A recorder with a persistent work-head mark]
+\label{ba:persistent-compiler}
+Let a machine have work alphabet $\Gamma$, halt state $h$, and
+instructions
+$\gamma=(q,a)\mapsto(q^+_\gamma,a^+_\gamma,d_\gamma)$,
+where $q\ne h$ and $d_\gamma\in\{-1,0,1\}$.
+There is an effective finite partial one-head table with these properties.
+At the checkpoint after $n$ work steps, it has the correct work tape,
+state and head, a unique mark at that head, and a history pointer at
+$p_n=n+2$.  Each target control determines the incoming displacement;
+the target control and written full cell symbol determine the source
+control and read full symbol on the entire partial domain.  If the next
+work-head position is $w'=w_n+d_\gamma$, the next checkpoint is reached
+after exactly $2(p_n-w')+4$ local steps.
+\end{lemma}
+
+\begin{proof}\label{ba:persistent-compiler-proof}
+A full symbol is $(a,e,s)\in\Gamma\times\{0,1\}\times\mathcal H$,
+where $\mathcal H=\{E,P\}\sqcup\{r_\gamma\}$ records empty history,
+a pointer, or an instruction.  All displayed control families are
+disjoint.  The following is the complete table; free cell indices range
+over their finite alphabets:
+\[
+\begin{array}{c|c|c|c|r}
+\text{control}&\text{read and guard}&\text{target}&\text{write}&d\\\hline
+A_q&(a,1,s),\ s\ne P&B_\gamma&(a^+_\gamma,0,s)&d_\gamma\\
+B_\gamma&(c,0,s),\ s\ne P&R_\gamma&(c,1,s)&1\\
+R_\gamma&(c,0,s),\ s\ne P&R_\gamma&(c,0,s)&1\\
+R_\gamma&(c,0,P)&C_{q^+_\gamma}&(c,0,r_\gamma)&1\\
+C_q&(c,0,E)&L_q&(c,0,P)&-1\\
+L_q&(c,0,s),\ s\ne P&L_q&(c,0,s)&-1\\
+L_q&(c,1,s),\ s\ne P&A_q&(c,1,s)&0
+\end{array}
+\]
+The first row has $q\ne h$ and $\gamma=(q,a)$; there is no rule from
+$A_h$.  Initially the actual head and the unique mark are at zero,
+the work tape is the input, and history is $E$ except for $P$ at cell 2.
+
+At checkpoint $n$, $|w_n|\le n$, so after the first row the head is at
+$w'\le n+1<p_n$.  That row clears the old mark, and the second installs
+the new one at $w'$.  The right scan reaches the pointer without meeting
+another mark, writes $r_\gamma$, and visits the empty cell $p_n+1$.
+The next row installs the new pointer there.  The left scan returns
+through the newly written record to the unique mark and enters
+$A_{q^+_\gamma}$ without clearing it.  Hence every invoked rule is
+defined, the work instruction is correct, and the checkpoint invariant
+is restored.  The two continuing scans take $p_n-w'-1$ and $p_n-w'$
+steps; the other five steps give the stated total.  This also handles
+$d_\gamma=0$.  Induction gives a defined execution until and including
+the first halting checkpoint, and indefinitely in the nonhalting case.
+
+We check the inverse independently of this initialization.  Targets
+$B_\gamma,R_\gamma,C_q,L_q,A_q$ have incoming displacements
+$d_\gamma,1,1,-1,0$, respectively.  Undo that displacement to locate
+the written cell.  At $B_\gamma$, the index $\gamma$ recovers the old
+control and overwritten work symbol, and the old mark was one.  At
+$R_\gamma$, the written mark is one for entry and zero for the scan,
+so it identifies the source and the old mark.  At $C_q$, the written
+record identifies $\gamma$ and its former value $P$.  At $L_q$, a
+written pointer identifies entry, whereas every loop has history
+different from $P$.  At $A_q$, the unique source control is $L_q$ and
+the full symbol is unchanged.  All unspecified tracks are retained.
+Thus every possible output has at most one preimage on the full domain.
+\end{proof}
+
+\begin{theorem}[An input-dependent entry chart]
+\label{ba:periodic-entry}
+For each machine and finite input, and each fixed positive computable
+viscosity $\nu$, there is an effective smooth force on $\mathbb R^3$
+with one compact spatial support, bounded mixed derivatives, and period
+one from time zero, whose zero-data solution satisfies
+\[
+ \exists t\ge0:\ X_1(t;(2,0,0))<0
+ \quad\Longleftrightarrow\quad\text{the machine halts}.
+\]
+The solution is smooth with pressure zero and is unique among smooth
+solutions for which, on every finite interval,
+$u\in C_tH^2\cap C_t^1L^2$, $u$ and $\nabla u$ are bounded, and
+$p\in C_tH^1$.
+As a separate force choice, the same event is realized with every
+mixed derivative of velocity and force in space-time $L^2$ and bounded
+by a derivative-dependent multiple of $(1+t)^{-1}$.
+\end{theorem}
+
+\begin{proof}\label{ba:periodic-entry-proof}
+Prepend a nonhalting state $q_{\rm in}$ which, on every work symbol,
+preserves it, stays put, and enters the original initial state.  This
+includes original initial halting while keeping the new initial state
+nonhalting.  Apply Lemma~\ref{ba:persistent-compiler}.  For its full
+alphabet of size $m$ use odd digits $e(\sigma)\in\{1,3,\ldots,2m-1\}$
+in base $B=2m+2$, and write
+\[
+ c(\omega)=\sum_{j\ge0}e(\omega_j)B^{-j-1},\qquad
+ (\xi,\eta)=
+ \big(c(\sigma_{-1}\sigma_{-2}\cdots),
+       c(\sigma_0\sigma_1\cdots)\big).
+\]
+The initial values $\xi_0,\eta_0$ are rational, because the initialized
+streams have finite prefixes and known constant tails.  Set
+\[
+ O(A_{q_{\rm in}})=(2-\xi_0,-\eta_0),\qquad
+ O(A_h)=(-2,0),\qquad O(P)=(4+2j,0)
+\]
+for the remaining controls in a finite ordering.  All squares
+$O(P)+[0,1]^2$ are separated.  Every nonhalting square lies strictly
+to the right of $x_1=1$, and the halting square is
+$[-2,-1]\times[0,1]$.  The initial code at height zero is exactly
+$(2,0,0)$.
+
+Apply Lemma~\ref{lem:bb-onecell} with digits $d(\sigma)=e(\sigma)$,
+base $B=2m+2$, and the state translations just specified.  Its incoming
+hypotheses are exactly those of Lemma~\ref{ba:persistent-compiler}.
+With $I_\sigma=(e(\sigma)+[0,1])/B$, use the minimal left-split
+branches of \eqref{eq:bb-one-cell-branches}, including every left
+letter for a left move.  The state translations conjugate these maps
+without changing their reciprocal diagonal linear parts.  The shared
+lemma therefore gives the exact updates and separate source and target
+separation on full closed rectangles.  If an absolute head position is wanted at a checkpoint,
+the number of contiguous records gives $n$, and the pointer's relative
+position locates the head relative to its known absolute position $n+2$.
+The gapped digits permit each finite prefix needed for this recovery
+to be read with increasing precision.
+
+Apply the exponential interpolation of
+Lemma~\ref{ba:two-interpolations}, with heights $10i$ and the following
+separated phase intervals: lifting on $[1/8,2/8]$, horizontal motion
+on $[3/8,5/8]$, and descent on $[6/8,7/8]$.  On each interval use a
+rescaled flat step $\sigma$ from \eqref{eq:p2-step}.
+Let $\delta$ be one quarter of the minimum of 1
+and the positive planar source and target gaps.  Use plateau padding
+$\delta/3$ and support padding $2\delta/3$.  The same gap and height
+estimates in the lemma make these collars disjoint.  Here the local
+potential can be written
+\[
+ \tfrac12 C_i'\times(x-C_i)
+ +(0,0,\eta'\log\lambda_i\,(x_1-C_{i1})(x_2-C_{i2})).
+\]
+Its curl is the required translation plus
+$\eta'\log\lambda_i\,(x_1-C_{i1},-(x_2-C_{i2}),0)$.
+It realizes the whole cuboid and a neighborhood by the plateau argument.
+
+Repeat this unit-time field as $U$, and put
+$f=U_t+(U\cdot\nabla)U-\nu\Delta U$ at the prescribed physical
+viscosity.  The zero collars give $U(0)=0$ and smooth period-one gluing.
+Lemma~\ref{ba:realization} gives the solution, uniqueness, support and
+effective mixed-derivative bounds.  Its hypotheses hold because this is
+a finite curl formula on a compact spatial set and one compact time
+period.  The formula includes every branch and never requires the run
+on the selected input.
+
+At integer times, induction gives the exact local configuration through
+the first halt, or at every integer time for a nonhalting run.  A halt
+therefore reaches the negative square.  During a nonhalting run, both
+endpoint squares of every used branch are nonhalting.  Every moving
+center has first coordinate greater than one and every first half-width
+is at most $1/2$, because the endpoint widths are at most one and the
+exponential scale is monotone between them.  The actual particle stays
+positive during all phases.  This proves the equivalence for all real
+times, including the added entry step.
+

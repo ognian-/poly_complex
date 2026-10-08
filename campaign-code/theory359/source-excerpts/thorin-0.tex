@@ -1,0 +1,92 @@
+\begin{definition}[Thorin measure]
+\label{def:thorin-measure}
+A \emph{Thorin measure} on $\Rp^{d}$ is a positive Radon measure
+$\nu \in \Mplus(\Rp^{d})$ satisfying the integrability conditions
+\begin{equation*}
+  \int_{\{\|s\| \leq 1\}} \bigl|\log\|s\|\bigr|\,\nu(\mathrm{d}s) < \infty
+  \qquad\text{and}\qquad
+  \int_{\{\|s\| > 1\}} \frac{1}{\|s\|}\,\nu(\mathrm{d}s) < \infty.
+\end{equation*}
+\end{definition}
+
+\begin{definition}[Multivariate GGC: classes $\mathcal{G}_{d,n}$ and $\mathcal{G}_{d}$]
+\label{def:Gd-classes}
+Let $X$ be a $d$-variate random vector with values in $\Rp^{d}$.
+
+Let $\nu$ be a Thorin measure on $\Rp^{d}$ in the sense of
+Definition~\ref{def:thorin-measure}. We say that $X$ is a
+\emph{multivariate generalized gamma convolution} with Thorin
+measure $\nu$, written $X \sim \mathcal{G}_{d}(\nu)$, if its
+log-characteristic function writes
+\begin{equation}
+\log \charf_{X}(t) \;=\; -\!\int_{\Rp^{d}}\! \log\bigl(1 - \im\,\ip{s}{t}\bigr)\,\nu(\mathrm{d}s),
+\qquad t \in \R^{d}.
+\label{eq:cf-Gd}
+\end{equation}
+We denote by $\mathcal{G}_{d}$ the class of such distributions, also
+called the \emph{multivariate Thorin class}.
+\end{definition}
+\begin{example}[Multivariate gamma convolutions and the $X = SZ$ representation]
+\label{ex:gamma}
+Let $X$ be a multivariate GGC whose Thorin measure is the atomic measure
+\[
+\nu = \sum_{i=1}^{n} \alpha_{i},\delta_{S_{\cdot,i}},
+\]
+where $\alpha = (\alpha_{1},\dots,\alpha_{n}) \in \mathbb{R}_{+}^{n}$ and
+$S  \in \mathbb{R}_{+}^{d\times n}$. Then
+\(
+X \sim \mathcal{G}_{d,n}
+\)
+admits the representation
+\(X = SZ\)
+where $Z=(Z_{1},\dots,Z_{n})$ is a vector of mutually independent Gamma random variables satisfying
+\(
+Z_i \sim \Gamma(\alpha_i,1)
+.
+\)
+\end{example}
+
+
+\begin{example}[Pareto and lognormal distributions]
+\label{ex:pareto-lognormal}
+Pareto and lognormal distributions both belong to $\mathcal{G}_{1}$
+\citep{Thorin1977Pareto,Thorin1977Lognormal}; they correspond to  non-trivial Thorin
+measures absolutely continuous wrt Lebesgue measure.
+\end{example}
+% ---------------------------------------------------------------------
+\subsection{Identifiability}
+\label{sec:ggc-identifiability}
+% ---------------------------------------------------------------------
+
+The parametric models introduced in
+Definition \ref{def:Gd-classes} serve as
+targets for the Stein operator and the Kernel Stein Discrepancy
+constructed below. The asymptotic guarantees of any
+minimum-discrepancy estimator built on those models, however, only
+translate into consistency of the parameter when the parametrisation
+itself is injective. We therefore close the present background section
+by recording the identifiability properties of the classes
+$\mathcal{G}_{d}$ and $ \mathcal{G}_{d,n}$
+and by exhibiting an explicit constrained parameter space on which
+$\mathcal{G}_{d,n}$ becomes identifiable.
+
+
+\begin{proposition}[Identifiability of $\mathcal{G}_{d}$]
+\label{prop:gd-identifiable}
+The map $\nu \mapsto \mathbb{P}_{\nu}$ is injective on the set of Thorin
+measures of Definition~\ref{def:thorin-measure}: for any two Thorin
+measures $\nu_{1}, \nu_{2}$ on $\Rp^{d}$,
+\[
+  \mathbb{P}_{\nu_{1}} \;=\; \mathbb{P}_{\nu_{2}}
+  \;\Longrightarrow\;
+  \nu_{1} \;=\; \nu_{2}.
+\]
+\end{proposition}
+
+\begin{proof}
+The characteristic function $\charf_{X}$ uniquely determines the law of
+$X$ on $\Rp^{d}$, so it suffices to show that
+$\charf_{\nu_{1}} = \charf_{\nu_{2}}$ implies $\nu_{1} = \nu_{2}$.
+The right-hand side of~\eqref{eq:cf-Gd} is a L\'evy--Khintchine exponent
+whose L\'evy measure is in one-to-one correspondence with $\nu$ through
+the change of variable $u = \ip{s}{t}$;

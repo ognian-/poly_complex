@@ -1,0 +1,100 @@
+\section{Affine motion on neighborhoods of boxes}\label{ba:geometry}
+
+Rectangle separation controls the beginning and end of a transfer; distinct
+heights separate its middle. We now specify the paths and cutoff margins
+used by the applications. Interpolating one planar scale and its reciprocal
+preserves thickness and, for a linear first scale, gives a convex formula
+for each first coordinate. Interpolating both planar scales independently
+gives that formula in both coordinates, at the cost of a compensating
+normal strain during the motion.
+
+\subsection{Reciprocal paths and their localization}
+\label{sec:ba-localization}
+
+Use the flat step $\sigma$ of \eqref{eq:p2-step} and put
+\[
+ \theta(s)=\sigma(2s-1/2),\qquad
+ w_j(s)=\theta(3s-j+1)\quad(j=1,2,3).
+\]
+The switches $w_1,w_2,w_3$ perform the lift, horizontal transfer and
+descent in separate thirds of the unit interval. All are constant near
+their phase endpoints. The following version of
+Lemma~\ref{lem:bb-lift-parking}(i) records a common vertical half-width
+of one and explicit neighborhoods; the same formulas allow other heights
+and thicknesses as described immediately afterward.
+
+\begin{lemma}[Two explicit interpolations of separated boxes]
+\label{ba:two-interpolations}
+Let $S_i,T_i\subset\mathbb R^2$, $1\le i\le N$, be closed rational
+rectangles of positive side lengths.  Suppose each list is pairwise
+disjoint and
+\[
+ F_i(y)=c_i^T+\operatorname{diag}(\lambda_i,\lambda_i^{-1})(y-c_i^S),
+ \qquad\lambda_i\in\mathbb Q_{>0},
+\]
+maps $S_i$ onto $T_i$, with $c_i^S,c_i^T$ their centers.  There is a
+smooth nondecreasing switch $\eta:[0,1]\to[0,1]$, zero near 0 and one
+near 1, for which either scale
+path $r_i=\lambda_i^\eta$ or $r_i=1-\eta+\eta\lambda_i$ yields an
+effective smooth compactly supported solenoidal unit-time field, zero
+on time collars, realizing $(y,z)\mapsto(F_i(y),z)$ on the whole box
+$S_i\times[-1,1]$ and a neighborhood of it.  The paths are affine;
+each horizontal half-width remains between its endpoint values, and the
+horizontal sweep of each original box lies in the coordinate bounding
+rectangle of $S_i$ and $T_i$. With the linear choice, a particle's first
+coordinate is the convex
+interpolation of its endpoint first coordinates.
+\end{lemma}
+
+\begin{proof}\label{ba:two-interpolations-proof}
+For $N=0$ take the zero field.  For $N\ge1$ apply
+Lemma~\ref{lem:bb-lift-parking}(i) with vertical half-width one.
+Use the shared phase switches with $\eta=w_2$ and set
+\[
+ C_i(s)=\big((1-\eta)c_i^S+\eta c_i^T,\,6i(w_1-w_3)\big),
+ \qquad D_i(s)=\operatorname{diag}(r_i,r_i^{-1},1).
+\]
+The affine path is
+$G_i(s,y)=C_i(s)+D_i(s)(y-(c_i^S,0))$.
+Choose $\epsilon$ to be one quarter of the minimum of 1 and all
+pairwise max-norm distances in the two planar lists, omitting empty
+pair lists.  The $\epsilon$-padded moving boxes are disjoint: source
+and target gaps are at least $4\epsilon$ during the vertical phases,
+and the middle-phase height spacing is $6>2(1+\epsilon)$.
+
+For later loading formulas, record the centered cutoff explicitly:
+\[
+ \chi(C,L,\epsilon;x)=
+ \prod_{j=1}^3\sigma\!\left(\frac{L_j+\epsilon+x_j-C_j}{\epsilon/2}\right)
+ \sigma\!\left(\frac{L_j+\epsilon-x_j+C_j}{\epsilon/2}\right).
+\]
+Here $L$ is the vector of half-widths; the plateau has padding
+$\epsilon/2$ and the support has padding $\epsilon$.
+If $L_i(s)$ are the moving half-widths, $Y=x-C_i(s)$ and
+$A_i=D_i'D_i^{-1}$, the field supplied by
+\eqref{eq:bb-potential} is
+\begin{equation}\label{ba:affine-box-field}
+ V(s,x)=\sum_i\nabla\times\left\{
+ \chi(C_i,L_i,\epsilon;x)
+ \left[\tfrac12 C_i'\times Y+\tfrac13(A_iY)\times Y\right]
+ \right\}.
+\end{equation}
+Indeed $\det D_i=1$, and the preceding separation verifies
+Lemma~\ref{lem:bb-curl} with localization parameter $\epsilon/2$.
+Its neighborhood conclusion applies with
+$L_* =\max_i\max(1,\lambda_i,\lambda_i^{-1})$ because
+$\|D_i(s)\|_\infty\le L_*$ and $D_i(0)=I$.
+It therefore gives the stated affine motion on the full boxes and
+on their initial max-norm neighborhoods of radius $\epsilon/(4L_*)$.
+The paths are stationary for $s\le1/12$ and $s\ge11/12$.
+Their finite center ranges and endpoint width bounds give common
+compact support.  The effective positive lower bound
+$r_i\ge\min(1,\lambda_i)$ verifies the scale requirement.
+For the linear scale, the first-coordinate identity is
+\[
+ (G_i(s,y))_1=(1-\eta)y_1+\eta(F_i(y_1,y_2))_1.
+\]
+The second coordinate need not interpolate its own endpoint values.
+Instead, if $b_{i2}$ is the source's second half-width, convexity of the
+reciprocal function gives
+\begin{equation}\label{eq:ba-reciprocal-envelope}

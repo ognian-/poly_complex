@@ -1,0 +1,140 @@
+\section{Coskeletal cutoffs and contractible trees}
+\label{sec:cutoffs-trees}
+
+We first establish two facts without using any elementary-expansion
+assertion: higher cell attachments preserve lower cells, and free models
+on globular sums are contractible.  We then fix a finite cutoff and set
+up a descending induction.  Within one step of that induction, the
+already established higher-dimensional expansions will suffice to
+contract the tree diagrams needed for partial cylinders.
+
+\subsection{The cutoff reflector}
+
+Coskeletal globular models and their relation to truncated models are
+studied in \cite[Section~2]{HenryLanari2023}.  We construct the reflector
+needed here directly, keeping the chosen free order of the coherator.
+
+For an integer $q\geq0$, call a model \emph{$q$-coskeletal} if every
+globular boundary of dimension $j>q$ has exactly one filler.  Thus the
+restriction map
+\[
+ \Hom(D_j,Y)\longrightarrow\Hom(\partial D_j,Y)
+\]
+is bijective for every $j>q$.  Let $\mathcal A_q$ be the full subcategory
+of such models.  The uniqueness begins in dimension $q+1$; distinct
+parallel $q$-cells are retained.
+To recover a homotopy-class test in dimension $k$, we will choose
+$q\geq k+1$, retaining both the tested cells and their joining homotopies.
+
+\begin{lemma}[Cutoff reflector]\label{lem:cutoff}
+The inclusion $\mathcal A_q\subseteq\mathcal A$ has a left adjoint
+$R_q$.  Its unit $X\longrightarrow R_qX$ is bijective on the sets of
+cells in every dimension at most $q$.  For $0\leq k<q$, the same
+construction gives the reflector $\mathcal A_q\to\mathcal A_k$,
+and $R_kR_q$ is naturally isomorphic to $R_k$.
+\end{lemma}
+
+\begin{proof}
+On underlying globular sets, retain the cells and face maps of $X$
+through dimension $q$.  In successive dimensions $j>q$, put one
+$j$-cell over each parallel pair of $(j-1)$-cells.  Denote the resulting
+globular set by $Z$.  There is a canonical globular map $\eta:X\to Z$,
+equal to the identity through $q$.
+
+To interpret the theory on $Z$, follow the \emph{given free cellular
+presentation of $\mathcal C$ in its original order}.  Maintain that
+$\eta$ respects the part of the theory already interpreted.  Suppose
+a newly adjoined generating operation has output dimension $j$ and
+arity $S$.  Its two prescribed faces are operations of the earlier
+theory.
+
+If $j\leq q$, the generating arity bound
+$\dim(S)\leq j$ in Definition~\ref{def:coherator} makes the tuple sets
+on $S$ in $X$ and $Z$ identical.  Use the original interpretation in
+$X$.  Its prescribed face equations hold in $Z$: the tuple comes
+from $X$, and $\eta$ already respects both earlier face operations.
+It also respects the new operation, since it is the identity in
+dimension $j$.
+
+If $j>q$, the earlier interpretation gives a parallel boundary in
+$Z$, and the new operation is its unique filler.  The image under
+$\eta$ of the operation in $X$ has that boundary, so uniqueness again
+shows compatibility with $\eta$.  At a limit stage take the union of
+the preceding interpretations.  Freeness of the presentation now
+gives a model structure on $Z$.  This argument places no bound on
+the arities of \emph{composite} face operations and does not reorder
+generators by dimension.
+
+For a $q$-coskeletal model $Y$, a model map $f:X\to Y$ has a unique
+globular factorization through $\eta$: use $f$ through dimension $q$
+and unique fillers thereafter.  This factorization is a model map.
+For a generator of output at most $q$, every tuple comes from $X$;
+for a higher generator, preservation follows from uniqueness in
+$Y$.  This proves the adjunction.  Starting with $X\in\mathcal A_q$
+and performing the construction at $k<q$ proves the remaining
+statements by the same universal property.
+\end{proof}
+
+Write $F_q=R_qF$ for the free $q$-coskeletal model functor.  Since
+$R_q$ is a left adjoint, it preserves actual algebraic pushouts and
+cellular presentations.  In $\mathcal A_q$ the images of $I_j$ and
+$J_j$ are isomorphisms for $j>q$.  The image of $J_q$ freely adjoins
+a parallel $q$-cell; its joining $(q+1)$-cell is forced by uniqueness.
+This description includes all operations of the fixed theory on the
+new cell.
+
+Filtered colimits of $q$-coskeletal models, computed in
+$\mathcal A$, remain $q$-coskeletal: both disks and their finite
+boundaries commute with such colimits, so the required restriction
+maps remain bijective.  Consequently filtered colimits in
+$\mathcal A_q$ are computed on cells as well.  The adjunction for
+$F_q$ now shows that $F_q(K)$ is finitely presentable whenever $K$
+is a finite globular set.  The category $\mathcal A_q$ is
+cocomplete by reflection, and the same ordinary small-object
+construction is therefore available for its disk and boundary
+maps.  No model structure is being used.
+
+\begin{lemma}[Higher attachments preserve lower cells]
+\label{lem:high-cells}
+Fix $k\geq0$.  In $\mathcal A$, any relative cellular extension using
+only $I_j$ with $j>k$ is bijective on all cells through dimension $k$.
+The same holds in $\mathcal A_q$ whenever $k<q$.  Consequently these
+conclusions also hold for relative extensions using only $J_j$
+with $j>k$.
+\end{lemma}
+
+\begin{proof}
+The reflection of $I_j$ into $\mathcal A_k$ is an isomorphism when
+$j>k$: every $k$-coskeletal model has a unique filler of every
+$j$-boundary.  Reflect a pushout, a coproduct of attachments, or a
+transfinite composite of such maps.  Colimit preservation makes its
+reflection an isomorphism.  Since both reflection units preserve
+the cells through $k$, the original map is bijective on those cells.
+Within $\mathcal A_q$, use the further reflection to $\mathcal A_k$.
+Finally, $J_j$ is the composite of an $I_j$ attachment, adjoining its
+new target $j$-cell, and an $I_{j+1}$ attachment, adjoining the
+comparison cell.
+\end{proof}
+
+\subsection{Spines of globular sums}
+
+We use an explicit recursive description of finite globular-sum
+shapes.  For nonempty shapes $S_1,\ldots,S_p$, write
+$[S_1,\ldots,S_p]$ for the shape with vertices
+$v_0,\ldots,v_p$ whose cells over each consecutive pair
+$(v_{i-1},v_i)$ form the suspension of $S_i$.  Suspension raises
+dimensions by one and gives the suspended shape these two vertices
+as poles.  Every shape is either a vertex or has this form.  To see
+this from a table of dimensions, split its ordered amalgamation at
+all gluings in dimension zero and lower every dimension in each
+remaining block by one.  Repeating gives the stated recursion.
+
+For a shape $S$, let $v(S)$ denote its first vertex.  Define a
+subshape $T_m(S)$, for $m\geq0$, recursively.  A vertex is fixed, and
+for $S=[S_1,\ldots,S_p]$ put
+\begin{equation}\label{eq:spine-recursion}
+\begin{split}
+ T_0(S)&=[v(S_1),\ldots,v(S_p)],\\
+ T_m(S)&=[T_{m-1}(S_1),\ldots,T_{m-1}(S_p)]\qquad(m\geq1).
+\end{split}
+\end{equation}

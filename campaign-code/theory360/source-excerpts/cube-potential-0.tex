@@ -1,0 +1,130 @@
+\section{A convex potential from inverse-distance kernels}\label{lk:section}
+
+Explicit revelations are one way to pay for a concentrated posterior.
+This section uses a different accounting method. From the relative
+entropy of a posterior we subtract the logarithm of an inverse-distance
+average. The resulting functional is convex, so after a block we may
+forget the entering state without increasing it. A mixed projection
+estimate then charges only the rows that the learner actually saw.
+
+Throughout this section, \(\sigma\) is uniform probability on
+\(S^{d-1}\), \(n=d-1\), \(k=\lfloor d/16\rfloor\), and \(p=2k\).
+We work in sufficiently large dimension that \(k\ge1\) and \(2p<n\).
+For a probability measure \(\nu\le H\sigma\), \(H<\infty\), put
+\begin{equation}\label{lk:definition}
+ J_\nu(s)=\int\|u-s\|^{-p}\,d\nu(u),\qquad
+ B(\nu)=\int\log J_\nu(s)\,d\nu(s),\qquad
+ \Phi(\nu)=D(\nu\|\sigma)-B(\nu).
+\end{equation}
+The sphere has diameter two, so \(J_\nu\ge2^{-p}\). The centered
+ball bound of Lemma~\ref{l:caps-endpoint}, summed on dyadic annuli,
+bounds \(J_\nu\) above uniformly in \(s\) because \(p<n\).
+Thus every term in \eqref{lk:definition} is finite.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Convexity and coercivity]\label{lk:coercive}
+The functional \(\Phi\) is convex under finite mixtures of
+bounded-density probability measures and
+\[
+ \Phi(\nu)\ge\tfrac12D(\nu\|\sigma)-Cd,\qquad
+ \Phi(\sigma)\le p\log2
+\]
+for an absolute \(C\).
+\end{lemma}
+\begin{proof}
+Writing \(f=d\nu/d\sigma\), we have
+\(\Phi(\nu)=\int f\log(f/J_\nu)\,d\sigma\), with value zero where
+\(f=0\). Both \(f\) and \(J_\nu\) are linear in \(\nu\).
+For \(x>0,y>0\), the Hessian of \(x\log(x/y)\) has quadratic form
+\((a-bx/y)^2/x\); continuity at \(x=0\) gives joint convexity on
+\(x\ge0,y>0\). Integration proves the mixture assertion.
+
+By Jensen and rotational invariance,
+\[
+ \int J_\nu(s)^2\,d\sigma(s)
+ \le\int\!\int\|u-s\|^{-2p}\,d\sigma(s)d\nu(u)
+ \le e^{Cd}.
+\]
+For the last bound, distances greater than one contribute at most
+one. On \(2^{-i-1}<\|u-s\|\le2^{-i}\), the contribution is at most
+\(2^{2p}2^{-i(n-2p)}\); its sum converges since \(n-2p>0\).
+Apply the entropy inequality \eqref{l:tilt}, equivalently
+\(\E_\nu F\le D(\nu\|\sigma)+\log\E_\sigma e^F\), to
+\(F=2\log J_\nu\). This logarithm is bounded for fixed \(\nu\).
+It gives \(2B(\nu)\le D(\nu\|\sigma)+Cd\). Finally,
+\(D(\sigma\|\sigma)=0\) and \(J_\sigma\ge2^{-p}\).
+\end{proof}
+
+\subsection{Exact projection densities and the kernel entropy}
+
+We will use differential entropy of exact labels. The following
+elementary density statement fixes both its version and its
+integrability before the information identity is used.
+
+\begin{lemma}[Projection versions and logarithms]\label{lk:density}
+Let \(1\le\ell<d-1\), let \(G\) have \(\ell\) independent standard
+Gaussian rows, and let \(\nu\le H\sigma\) be a probability measure.
+For each full-row-rank \(g\), the image \(g_\#\nu\) has a Lebesgue
+density. The limit, where finite and existent, of
+\[
+ p_{\nu,a}(g,y)=(2a)^{-\ell}
+     \nu\{u:\|gu-y\|_\infty\le a\},
+ \qquad a=1,1/2,1/3,\ldots,
+\]
+and zero elsewhere is a jointly Borel density version \(p_\nu(g,y)\).
+Under the independent law of \(G\) and \(S\sim\nu\),
+\(\log p_\nu(G,GS)\) is integrable.
+
+If instead \(G\) and \(S\sim\sigma\) are marginally independent and
+\(W\) is finite with any joint law with them, the actual conditional
+law of \(GS\) given \((G,W)\) has a Lebesgue density. Its logarithm
+and \(\log p_{\nu_W}(G,GS)\), where
+\(\nu_w=P_{S\mid W=w}\), are integrable under the actual law.
+The same assertion holds after first conditioning on a finite entering
+variable \(V\), provided the fresh \(G\) is jointly independent of
+\((S,V)\). Equivalently, conditional on each positive-probability value
+of \(V\), the joint law of \((G,S)\) must be the product of the original
+Gaussian row law and the conditional law of \(S\).
+\end{lemma}
+\begin{proof}
+Writing \(H_g=(gg^{\mathsf T})^{1/2}\), an orthogonal change of
+coordinates and a nonsingular change of label coordinates give
+\[
+ p_\sigma(g,y)=
+ \frac{c_{d,\ell}}{\det(gg^{\mathsf T})^{1/2}}
+ \left(1-\|H_g^{-1}y\|^2\right)^{(d-\ell-2)/2}
+ \ind_{\{\|H_g^{-1}y\|<1\}}.
+\]
+The spherical coordinate formula follows by splitting a normalized
+standard Gaussian into its \(\ell\) row-space coordinates and the
+remaining coordinates: the squared projected length is
+\(\operatorname{Beta}(\ell/2,(d-\ell)/2)\). Domination proves absolute
+continuity for \(\nu\). Lebesgue differentiation proves the claim
+about cube limits, and their defining integrals are jointly Borel.
+
+Under \(G\otimes\sigma\), the logarithm in the displayed formula is
+integrable. The beta density has integrable logarithms at its two
+endpoints. Gram--Schmidt expresses \(\det(GG^{\mathsf T})\) as a
+product of chi-square variables of positive degrees, each with
+integrable logarithm. Domination by \(H\) preserves this baseline
+integrability for \(S\sim\nu\). The projected likelihood ratio
+\(p_\nu/p_\sigma\) has relative entropy at most
+\(D(\nu\|\sigma)\le\log H\) by data processing. Its negative
+logarithmic part has expectation at most \(1/e\), since
+\(t\log^-(t)\le1/e\) under the probability reference. Its positive
+part is then finite as well. This proves the first integrability
+assertion.
+
+For a positive-probability \(w\), the actual law of \((G,S)\) given
+\(w\) is dominated by \(P(W=w)^{-1}\) times \(G\otimes\sigma\).
+Its image therefore has a density, and the baseline logarithm is
+integrable; averaging over \(w\) restores its original finite
+expectation. The log ratio of the actual image density to
+\(p_\sigma\) has relative entropy \(I(W;GS\mid G)\le H(W)\) and
+negative part at most \(1/e\). Thus the actual log density is
+integrable. Moreover,
+\[
+ \E D(P_{S\mid G,W}\|\nu_W)=I(S;G\mid W)\le H(W),
+\]
+where the last inequality uses \(I(S;G)=0\) and the chain rule.
+Data processing under \(s\mapsto Gs\) gives integrability of the

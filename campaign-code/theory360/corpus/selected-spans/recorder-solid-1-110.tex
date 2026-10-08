@@ -1,0 +1,110 @@
+\section{Evacuation, columns and obstacle detours}\label{sec:solid-routing}
+The following refinements choose the occupied regions and the storage order
+explicitly. Ordered low extraction controls a height observer; simultaneous
+lifting controls a first-coordinate observer; expanded centers permit
+three-dimensional detours. Fixed columns and recorded pointers give further
+ways to keep a whole transition outside a detector. Each proof specifies
+which parts of the geometry act on solid neighborhoods and which bounds
+are needed only for the coded central plane.
+
+Unless an individual theorem specifies another class, whole-space
+comparison means smooth $u\in CH^2\cap C^1L^2$, bounded $u,\nabla u$
+on finite intervals, and a pressure representative in $CH^1$, as in
+Section~\ref{bc:analytic-section}. The torus comparison class is the
+classical class of Lemma~\ref{lem:b-comparison}. The distinct pressure
+conditions stated below remain part of their respective results.
+
+\subsection{Ordered extraction below the computation}\label{bc:ordered-section}
+\begin{proposition}[Ordered full-box transport]\label{bc:ordered}
+Let $D_i,S_i$ be finite families of closed rational axis-aligned boxes in $\R^3$
+with positive side lengths, pairwise disjoint within each family.
+Suppose the assigned center-to-center affine map $F_i$ satisfies
+$F_i(D_i)=S_i$ and has positive diagonal linear part $A_i$ of
+determinant one. There is an effective compactly supported solenoidal
+unit-time field, zero near the time endpoints, whose time-one map has
+this action on every full $D_i$. If both centers of a pair have negative
+third coordinate, every point of $D_i$ whose third coordinate equals that
+of its center follows a path with negative third coordinate.
+\end{proposition}
+\begin{proof}\label{bc:ordered-proof}
+Choose an integer $L>1$ larger than the absolute values of all endpoint
+coordinates. The storage columns have first coordinates $U_i=4(i+1)L$
+and common height $Z=-4L$. Write $[\ell_i,r_i]$ for the first-coordinate
+interval of $D_i$. Extract sources in decreasing order of $r_i$.
+Translate each horizontally right to its column and then vertically to
+$Z$, retaining its second coordinate. If an unextracted box meets the
+active box in both the second and third projections, disjointness forces
+their first intervals to be separated. That box cannot lie to the right:
+its right endpoint would then exceed $r_i$, contrary to the extraction
+order. It lies strictly to the left of $\ell_i$ and misses the entire
+rightward sweep. Stored boxes lie below the original boxes; vertical
+moves occur in distinct columns outside them.
+
+At storage height, adjust the second center coordinate to its target
+value and apply $A_i^{\theta}$. Each intermediate half-width lies between
+its two endpoint values, hence is less than $L$. The columns remain
+disjoint throughout these operations. Deliver boxes in increasing order
+of the right endpoint of their target first interval: raise a box to its
+target height and translate it left into its target. The raising column
+is empty. As above, a previously delivered box whose last two intervals
+meet the active ones must be separated in the first coordinate. Its
+smaller right endpoint puts it wholly to the left of the active target
+interval, so the leftward sweep stops before reaching it.
+Undelivered boxes remain at storage height. These observations give
+positive rational clearances for all swept bounding boxes. Choose cutoff
+padding below each clearance and use Lemma~\ref{lem:bb-curl} in successive
+flat slots. Induction over the slots proves the full-box assertion.
+A point initially in the central third-coordinate plane retains zero
+third-coordinate offset during each diagonal deformation. Its height is
+interpolated only between the two endpoint heights and $Z$. If those
+endpoint heights are negative, every intermediate height is negative.
+\end{proof}
+
+The onto hypothesis in the preceding proposition is a useful exact-box
+specialization. Its target-container version, including the effective
+input conditions, is given in Section~\ref{bc:contained-targets}.
+
+\begin{theorem}[A positive-height observation]\label{bc:positive-height}
+On $\R^3$, the fixed label $0$ and observation $\{x_3>0\}$ realize
+halting effectively by a compactly supported general force with zero
+initial velocity and pressure, bounded mixed derivatives, and period one
+after time one. The force has a separate alternative in
+$L^2(0,\infty;H^j)$ for every $j$, tending to zero in every spatial
+supremum norm at rate $O((1+t)^{-1})$.
+\end{theorem}
+\begin{proof}\label{bc:positive-height-proof}
+Use Lemma~\ref{lem:bb-movefirst} and odd digits in base $2m+2$. Give every
+simulator state a distinct positive integer index $i_s$ and put its
+third-coordinate center at $z_s=i_s$ for ready halting states and
+$z_s=-i_s$ otherwise. Thicken the full rectangles of
+Lemma~\ref{lem:bb-onecell} by $[z_s-1/4,z_s+1/4]$. The assigned third
+scale is one, so the maps satisfy Proposition~\ref{bc:ordered}.
+The rational initial code $Y_0$ is loaded from the origin along the
+straight segment, by a localized translation during $[0,1]$. Repeat the
+unit-time mechanism after time one. At time $1+k$ the particle is exactly
+the code after $k$ defined simulator transitions. If the initial machine
+halts, the loading endpoint already has positive height. If it never
+halts, loading has nonpositive height and all later transitions have
+negative endpoint centers; the proposition excludes a positive height
+at every intervening time. Conversely, a halting checkpoint has positive
+height. Lemma~\ref{bc:analytic} gives the force and uniqueness, and
+Lemma~\ref{ba:log-clock} gives the separate temporal alternative.
+\end{proof}
+
+\subsection{Simultaneous lifting with a convex-coordinate guard}
+\label{bc:simultaneous-section}
+\begin{proposition}[Simultaneous full-box transport]\label{bc:simultaneous}
+Suppose finite planar source and target rectangle families $S_i,T_i$
+have positive side lengths and endpoints on the grid $B^{-2}\Z^2$,
+with integer $B\ge2$, and are separately
+disjoint. Require their assigned center-to-center maps to satisfy
+$F_i(S_i)=T_i$ and to have linear part $\diag(\lambda_i,\lambda_i^{-1})$ with
+$\lambda_i\in\{B^{-1},1,B\}$. There is an effective solenoidal motion
+of the full boxes obtained by taking the product with $[-1,1]$.
+For every transported point its first coordinate is a convex combination
+of its initial and final first coordinates at every time.
+\end{proposition}
+\begin{proof}\label{bc:simultaneous-proof}
+Let $p_i^-,p_i^+$ be the centers in the plane $z=0$, set $h_i=5i$, and
+choose a smooth $\Theta$ equal to zero on $(-\infty,1/4]$ and one on
+$[3/4,\infty)$. For $0\le t\le1$, put

@@ -1,0 +1,70 @@
+ \section{The definition of Fukaya category with support}\label{sec:def-fuk-with-support}
+
+\subsection{A review of the operadic left Kan extension}\label{sec-review-left-Kan}
+
+We fix a commutative ring $R$ and the following data: \begin{itemize} \item a differential graded multicategory $\cM$
+\item a differential graded multicategory $\cO$
+\item a differential graded multi-functor $\pi: \cM\to \cO$
+\item an $\cM$-algebra $A: \cM\to \Ch_R $
+\end{itemize} 
+We call this the \emph{abstract setup} in this section. 
+
+Given a multicategory $\cM$,  the \emph{colors of $\cM$}, denoted $\Color(\cM)$, is the multicategory with the same objects as $\cM$, where the only multimorphisms are the endomorphism spaces which are all assumed to be the unit object of $\Ch_R$ (which is the ground ring considered as a complex concentrated in degree $0$). 
+
+We have a forgetful functor ($U$ stands for underlying) \begin{equation}U: Alg_{\cM}\to Alg_{\Color \cM},\end{equation}which admits a left adjoint: \emph{the free algebra functor} $\mathbb{F}_{\cM}: Alg_{\Color \cM}\to Alg_{\cM},$ which we now construct.
+
+Let $C=\{C_x\}_{x\in Ob(\cM)}$ be an object of $Alg_{\Color \cM}.$ For every $y\in Ob(\cM)$, we define
+\begin{equation} \label{eq:formula_free_functor}
+  \mathbb{F}_{\cM}(C)(y):= \bigoplus_{n=1}^\infty \bigoplus_{\vec{x}\in Ob(\cM)^n} C_{x_1}\otimes\ldots \otimes C_{x_n} \otimes \cM(\vec{x}; y).
+\end{equation}
+
+Using the multicompositions in $\cM$ one can define chain maps \begin{equation}\cM(\vec{x};y)\to Hom_{\Ch_R}(\mathbb{F}_{\cM}(C)(x_1)\otimes \ldots \otimes \mathbb{F}_{\cM}(C)(x_n), \mathbb{F}_{\cM}(C)(y)),\end{equation} which are compatible with multicompositions. There is a natural isomorphism \begin{equation}Alg_\cM(\bF_\cM(C),A)\simeq \prod_{x\in Ob(\cM)} Hom_{\Ch_R}(C_x, UA_x)\end{equation}certifying that indeed the free algebra functor is left adjoint to the forgetful functor.
+
+Let us denote the category of simplicial objects in $Alg_\cM$ by $Alg_\cM^\Delta$.  Note that an $\cM$-algebra $A$ can be thought of as a simplicial $\cM$-algebra whose $n$-simplices are given by $A$ for all simplicial degrees $n\geq 0$ and all face and degeneracy maps being the identity. For the next statement, we also recall that the geometric realization $C_*:\Ch_R^\Delta\to \Ch_R$
+ maps every simplicial chain complex to the direct sum of the (shifted) underlying complexes, equipped with the alternating sum of the face maps. 
+
+\begin{lem}
+  The Eilenberg-Zilber shuffle map determines a lift
+  \begin{equation}
+       C_*' : Alg_\cM^\Delta\to Alg_\cM 
+     \end{equation}
+     of the geometric realization functor to the category of algebras over $\cM$.
+
+\end{lem}
+
+Finally, we construct the functor $\mathbb{L}\pi_*: Alg_\cM\to Alg_\cO$ in the abstract setup. Let us first define a functor on algebras over multicategories of colors  $\Color(\pi)_*: Alg_{\Color \cM} \to Alg_{\Color \cO}$ which maps an algebra $x\mapsto C_x$ to the algebra 
+\begin{equation} y\mapsto \bigoplus_{x\in \pi^{-1}(y)}C_x.\end{equation}
+
+
+We define a simplicial object $(\Delta\pi)_*A_\bullet$ in $Alg_\cO$ by the formula
+\begin{equation} \label{eq:left_Kan_extension_Formula}
+  (\Delta\pi)_*A_n= (\bF_\cO\circ \Color(\pi)_*\circ U)\circ (\bF_{\cM}U)^{n}(A).\end{equation}
+It is clear how all degeneracy maps and all but one of the face maps (for each $n\geq 1$) are defined by the functoriality of $\bF_\cO\circ \Color(\pi)_*$ using the unit and the counit of the free-forgetful adjunction. For those last maps we construct an algebra map \begin{equation} \bF_\cO\circ \Color(\pi)_*\circ U\circ \bF_{\cM}(D)\to  \bF_\cO\circ \Color(\pi)_*(D),\end{equation}where $D$ is an $Ob(\cM)$-indexed collection, using $\pi$ to turn multimorphisms in $\cM$ to multimorphisms in $\cO$ and then using multicompositions in $\cO$.
+
+\begin{defin}
+  The extension of $A$ along $\pi$ is the geometric realization
+  \begin{equation}
+        \mathbb{L}\pi_*A : = C_*'  (\Delta\pi)_*A_\bullet.
+  \end{equation}
+\end{defin}
+
+\subsection{The complete definition}
+
+For any superpotential value $\rho\in \Lambda_0$, we have constructed the diagram
+
+\begin{equation} 
+  \begin{tikzcd}
+    C_*(\mathrm{Floer}_\rho^{\mathrm{reg}}) \ar[r,"\mathrm{CF}"] \ar[d,"\pi"] & \Ch_{\Lambda_{0}} \\
+    C_*(\mathrm{Lag}_\rho) . & 
+  \end{tikzcd}
+\end{equation} Here $\mathrm{Lag}_\rho$ denotes the full subcategory of $\mathrm{Lag}$ with objects consisting of pairs of Lagrangian branes which both have superpotential value $\rho$. As before, $C_*$ refers to symmetric normalized cubical chains.
+
+Given $K\subset M$ compact, we consider the full subcategory $ \mathrm{Floer}_{K,\rho}^{\mathrm{reg}}$ of $ \mathrm{Floer}_{\rho}^{\mathrm{reg}}$ consisting of objects  $\bfH = (\bfL_0, (J_{01},H_{01}), \bfL_1)$ such that $H_{01}<0$ on $K.$ By simply restricting the Floer functor, we obtain the diagram 
+
+\begin{equation}\label{diagram-left-Kan}
+  \begin{tikzcd}
+    C_*(\mathrm{Floer}_{K,\rho}^{\mathrm{reg}}) \ar[r,"\mathrm{CF}_K"] \ar[d,"\pi"] & \Ch_{\Lambda_{0}} \\
+    C_*(\mathrm{Lag}_\rho) . & 
+  \end{tikzcd}
+\end{equation}
+

@@ -1,0 +1,90 @@
+\section{History conventions and branch subdivision}\label{ba:codes}
+
+The general box motions now let us choose a recorder and an observer
+separately.  We begin with the two frontier recorders in
+Section~\ref{sec:bb-frontiers}, which retain history in the
+sense of Bennett~\cite{Bennett1973}.  Later we retain the distinct
+neighboring-cell guards and persistent-mark tables needed by other
+realizations.  A full-domain inverse, not merely agreement along an
+initialized run, is the criterion for sharing a compiler.
+
+For these applications let $A$ be the work alphabet with distinguished
+blank, $Q$ the states, $q_0$ the initial state, and $H\subseteq Q$
+the halting states.  Write $h_n$ for the work head after $n$ steps and
+\[
+ \delta(q,a)=(q^+(r),b(r),d(r)),\qquad
+ r=(q,a)\in\mathcal R=(Q\setminus H)\times A,
+ \quad d(r)\in\{-1,0,1\}.
+\]
+The initial head is zero and the tape has finitely specified nonblank
+cells.  Replace missing instructions by unchanged-letter stay moves to
+a halt.  If one halt square is needed, merge halting states and redirect
+their incoming instructions; no outgoing rule is changed.  This preserves
+initial halting as well.  An unreachable halt state can be added when
+needed.  These are the same normalizations as in
+Section~\ref{sec:bb-frontiers}.
+
+\subsection{Frontier recorders and their notation}
+
+We use the move-first recorder of Lemma~\ref{lem:bb-movefirst}
+with its original notation and complete partial domain.
+The delayed-head recorder of Lemma~\ref{lem:bb-direction} records the
+work displacement until its final return step.  Its table can also be
+initialized with the frontier one cell farther to the right.
+
+\begin{lemma}[Six-rule history recorder]\label{ba:six-compiler}
+For $r_0=1$ or $r_0=2$, there is a partial table with the two incoming
+properties of Lemma~\ref{lem:bb-onecell}, frontier $r_0+n$ at checkpoint
+$n$, and checkpoint control recording both the work state and the
+preceding work displacement.  Its next checkpoint takes
+$2(r_0+n-h_n)+3$ instructions.  The work head moves only on the last
+instruction.
+\end{lemma}
+\begin{proof}\label{ba:six-proof}
+Specialize Lemma~\ref{lem:bb-direction} to a singleton passive track
+$O$ and delete that coordinate.  Rename its controls
+$(M(q,e),G(\tau),A(q,d),B(q,d))$ as
+$(M_{q,e},R_\tau,F_{q,d},L_{q,d})$, and its frontier $F$ as $P$.
+The full alphabet is
+$A\times(\{\bot,P\}\sqcup\mathcal T)\times\{0,1\}$,
+where $\mathcal T=(Q\setminus H)\times\{-1,0,1\}\times A$.
+Every row and guard is the same under this bijection, so both incoming
+properties hold on the entire partial domain, including unused controls.
+Only $M_{q,e}$ with $q\in H$ are halting controls.
+
+Initialize $M_{q_0,0}$ with all marks zero, frontier at $r_0$, and
+empty history elsewhere.  The case $r_0=1$ is the initialization already
+proved in the shared lemma.  For either allowed $r_0$, checkpoint $n$
+has frontier $g=r_0+n>h_n$.  Mark the old head, scan right to $g$,
+write the record and install the new frontier at $g+1$, then return to
+the mark.  All intervening history is nonfrontier, the new frontier
+cell is empty, and there is only one mark.  Hence the same rows apply
+when $r_0=2$.  There are $g-h_n-1$ continuing right moves,
+$g-h_n$ continuing left moves, and four other instructions, giving
+$2(g-h_n)+3$.  The last row clears the mark and makes the work
+movement; the invariant is restored with frontier $g+1$.  This proves
+finite completion, indefinite legality for a nonhalting run, and the
+stated halt equivalence, including initial halting.
+\end{proof}
+
+\subsection{From symbolic cylinders to closed rectangles}
+
+Radix encodings turn a push or pop of a tape letter into an affine map;
+this is the generalized-shift viewpoint of
+Moore~\cite{Moore1990,Moore1991}.  The following calculation adds the
+separation of full closed rectangles needed for smooth localization.
+
+\begin{lemma}[Separated rectangle codes]\label{ba:rectangles}
+Let a deterministic partial tape table on an alphabet $\Gamma$ of size
+$m$ have the two incoming properties of Lemma~\ref{lem:bb-onecell}.
+Assign distinct odd digits $e(a)\in\{1,3,\ldots,2m-1\}$ and choose
+an integer $B\ge2m+1$.  Its local rules admit effective positive diagonal
+affine maps of determinant one between finite families of closed planar
+rectangles.  Sources are pairwise separated, as are targets.  Both the
+minimal subdivision and the subdivision by both adjacent letters given
+below realize every tape in their full symbolic cylinders.
+\end{lemma}
+\begin{proof}\label{ba:rectangles-proof}
+Use Lemma~\ref{lem:bb-onecell} with digits $d(a)=e(a)$.  Its digit
+hypotheses hold for every $B\ge2m+1$.  In the notation
+\[

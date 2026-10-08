@@ -1,0 +1,93 @@
+The requirement for a distinguished constant at the inputs of EML and its variants is troublesome for the implementation of the master formula \eqref{master} and its use for machine learning or symbolic regression. However, the use of this form of the ''switch'' seems unavoidable 
+\cite{Hamkins2011UnifyOperations,Goldstern} (see also Subsect.~\ref{prior}). A workaround is to use a ternary operator instead. So far, two \cite{EML} were found:
+\begin{subequations}
+\label{ternary_T}
+\begin{equation}
+T_1(x,y,z) = \frac{e^x}{e^y} \times \frac{\ln{x}}{\ln{z}},
+\end{equation} 
+\begin{equation}
+T_2(x,y,z) = \frac{e^x}{e^y} \times \frac{\ln{z}}{\ln{x}}.
+\end{equation} 
+\end{subequations}
+
+Noteworthy, $T_i(x,x,x)=1$, and no distinguished constant is required to generate all expressions. Unlike the interpolating ternary of \cite{Stachowiak}, \eqref{ternary_T} involve no case distinction.
+
+
+
+
+
+\section{Möbius layer neural networks \label{mobius}}
+
+
+
+
+
+All classic neural networks use a single univariate real activation function. The essential question is whether we can find a similar function, which not only approximates data, but is able to generate elementary expressions in exact form as well. Such a construction could connect trainable networks with symbolic regression. Therefore, the answer to the above question is very important for progress in machine learning.
+
+
+The EML operator \eqref{eml} might be viewed as some variant of 2-input complex-valued activation function, in analogy to sigmoid or ReLU in other variants of computational networks. For EML, the network graph is a parameterized binary tree. As demonstrated in \cite{EML} training such a tree is difficult, and so far has been demonstrated in a limited capacity. Its unique property, however, is the ability to express all elementary functions, which have proved useful in STEM and science over the last centuries. On the opposite side we have machine learning, in the form of deep neural networks. While networks with sigmoid or ReLU activations cannot express functions like $\sin{x}$ exactly in the full real domain, they have proven (both in theory and practice) the ability to approximate any of them. But the decisive property favoring the latter in applications is a working optimization procedure (e.g. Adam, stochastic gradient method) which can be extended to industrial-scale networks with trillions of parameters as of 2026, with no ''wall'' in sight preventing further increase. 
+
+
+Therefore the natural follow-up question, urgent after the discovery of the EML, is whether some of its variants will exhibit the scaling properties of modern deep neural networks, keeping ''symbolic'' capabilities of the EML-trees. Due to the aforementioned theorem by Hardy (see Subsect.~\ref{real_vs_complex}), a neural network with a real exp-log activation is unable to compute e.g. $\sin{x}$. What is the minimal modification then, which would enable exact elementary functions in deep learning, keeping a convenient optimization landscape?  Below we provide some hints as to which direction the search should proceed.
+
+
+A typical neural network rewritten in EML-style language is a ''calculator'' with basic arithmetic operators ($+,-,\times$) (''matrix multiplication'') plus a single univariate non-linear activation function, e.g. the logistic sigmoid
+\begin{equation}
+\label{sigmoid}
+S(x) = \frac{1}{1+e^{-x}},
+\end{equation}
+known in physics as the Fermi-Dirac distribution. Noteworthy, the set of allowed operations \emph{does not} include division. We now attempt to modify the standard neural network, shown in Fig.~\ref{arch}, top panel, to enable exact elementary functions. 
+
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{archNN}\par\medskip
+\includegraphics[width=\textwidth]{archEML}
+\caption{\label{arch} Comparison of the standard neural architecture (top) and the proposed generalized ''Möbius'' network (bottom). Both include constant inputs supplying the biases. In the proposed network, the affine input and output maps become ratios of affine forms, and $S$ is replaced by $F$. Each panel shows one layer with four activation units.} 
+\end{figure} 
+
+
+To achieve this goal, we employ three modifications: (i) replace the activation function, (ii) use complex numbers internally, (iii) add division to the allowed arithmetic operations. The new (complex valued) activation function is
+\begin{equation}
+\label{holly_molly}
+F(z) = e^z + \ln{z} \equiv \eml\left( z,z^{-1} \right).
+\end{equation}
+
+The crucial identity
+\begin{equation}
+\label{identity}
+e^z =  \frac{F(3z) - F(z) -\ln{3}}{F(2z) - F(z) - \ln{2}} -1
+\end{equation}
+allows us to recover the exponential function by standard algebraic simplification. The logarithm is then simply $\ln{z} = F(z) - e^z$. Once we have both $\exp$ and $\ln$, together with subtraction, we have \eqref{eml}, and from \cite{EML} we know that this is enough to evaluate all elementary functions. The constants used in \eqref{identity}, namely $1,2,3,\ln{2},\ln{3}$ are needed as written but are likely redundant. The complexity of \eqref{identity} in RPN form is K=23, far beyond direct enumeration reach, and it is not known whether it is the simplest possible construction of this kind. Nevertheless, compositions of rational operations and $F$ can in principle generate exact analytical formulas; Fig.~\ref{arch}, bottom panel, shows the basic layer. The matrix multiplication layer, including the output map, must be replaced by a rational function layer to allow the division required by \eqref{identity}, and complex numbers are required to use the EML-style reduction. The activation function is now \eqref{holly_molly}. The question whether such a network can indeed be optimized efficiently is beyond scope of this note. 
+
+
+\section{Conclusions}
+
+
+The article discusses common misconceptions, previous knowledge, follow-up studies and emerging directions which came after the discovery of the EML operator \cite{EML}. What was missed by readers is that the EML itself, given by formula \eqref{eml} is probably only the first known member of a large family of operators and functions, which could open new ways of evaluating elementary functions, enhancing the abilities of machine learning. So far, no systematic theory has been created or exhaustive search done to reveal all its variants. One of the undiscovered variants could possibly enable exact analytical functions in an architecture nearly identical to existing neural network, keeping standard optimization procedures. In the optimistic variant, the only modification would be complex weights in place of real ones, and a new non-linear activation possibly resembling \eqref{holly_molly} in an algebraic way. If we are lucky,  the new activation will work in the full real domain, keeping the asymptotics of the ramp function (ReLU), i.e. zero for $x \to -\infty$ and $x$ for $x \to +\infty$. All EML-type nonlinearity would remain near zero and in imaginary direction. A natural candidate with the above properties is some combination of elementary hyperbolic functions. The use of complex numbers might not be necessary, as they can be traded for their matrix representation 
+$
+i \to \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)
+$
+used in e.g. recent articles on quantum mechanics \cite{QM_no_i} without complex numbers \cite{QM_real}. However, if rational functions are indeed required to achieve the stated goal, it would be of no surprise to practitioners, as e.g. Pade approximation has been known to be a superior method for a long time.  
+
+
+\section*{Acknowledgments}
+
+
+I would like to thank Henrik Klagges for the invitation to the TNG Big Techday conference in Munich, and the Faculty of Mathematics and Computer Science of the Jagiellonian University for support in the form of a Maple license. Computational resources were partially provided by Google Cloud Research Credits and the Polish National Science Centre MAESTRO Grant No.~2017/26/A/ST2/00530.
+
+\bibliographystyle{plain}
+\bibliography{EML-diversity}
+
+\appendix
+
+\section{Wolfram Mathematica implementation of a Goldstern-type single operator}
+
+Let $\beta\colon\mathbb{Z}\to\mathbb{N}$ where $\mathbb{N} = \{0,1,2,\ldots\}$, be the standard pairing between integers and naturals
+\begin{subequations}
+\label{noconst}
+\begin{equation}
+\beta(m) =
+\begin{cases}
+2m & m \geq 0,\\
+-2m-1 & m < 0,

@@ -1,0 +1,105 @@
+\section{History records and complete symbolic domains}
+\label{sec:bb-frontiers}
+
+The balanced-stack theorem is complete.  The remaining realizations
+use alternative recorders with tape data in two coordinates.
+A motion of boxes is invertible.  To use it for an ordinary machine,
+we must retain whatever information an instruction erases.  We use
+finite history records in the sense of reversible computation, but
+prove the local inverses below: reversibility of the initialized
+execution would not by itself separate the full boxes.
+
+A work instruction is $r=(q,a)\mapsto(p_r,b_r,d_r)$, with
+$d_r\in\{-1,0,1\}$.  The work tape is indexed by $\Z$, starts with
+head zero, and has only finitely many prescribed nonblank cells.
+Halting states have no outgoing work instruction.  Missing instructions
+can be replaced by write-preserving stationary steps to a fresh halt
+state.  Unless a construction explicitly adds a dummy initial step,
+an initially halting state is already a halt checkpoint. When a construction
+uses a single halting state $h$, merge the original halting states and
+redirect their incoming transitions; this preserves initial halting. In
+the recorder tables $Q$ is the work-state set and $\Gamma$ the work
+alphabet. Radix bases are chosen from the full cell alphabet, including
+all history and mark tracks.
+
+\subsection{A one-cell code and its exact inverse test}
+
+A partial one-cell table sends a control and a scanned letter to a
+new control, a written letter, and a displacement.  Its two incoming
+conditions are: the new control determines the displacement, and the
+new control together with the written letter determines the entire
+old control and read letter.
+
+\begin{lemma}[From one-cell tables to closed rectangles]
+\label{lem:bb-onecell}\label{lem:bb-mid-prefix}
+Give an alphabet of size $m$ digits separated by at least two, between
+$0$ and $B-2$.  Put
+\[
+E(A)=\sum_{j\ge1}d(A_j)B^{-j},\qquad
+I(v)=\sum_{j=1}^{|v|}d(v_j)B^{-j}+[0,B^{-|v|}].
+\]
+For a head-relative tape $(a_j)_{j\in\Z}$ use the coordinates
+\[
+ (x,y)=\big(E(a_{-1}a_{-2}\cdots),E(a_0a_1\cdots)\big).
+\]
+After writing at cell zero, a displacement $e$ makes the old cell $e$
+the new cell zero.
+A deterministic partial one-cell table satisfying the incoming
+conditions acts, after separate state translations, by a finite list
+of reciprocal affine maps on full closed rectangles.  Each source
+family and each target family is separately disjoint.  For a rule
+reading $a$, writing $b$, and moving by $e$, the branches are
+\begin{equation}\label{eq:bb-one-cell-branches}
+\begin{array}{c|c|c|c}
+e&\text{source}&\text{target}&(x',y')\\\hline
+1 &[0,1]\times I(a)&I(b)\times[0,1]
+ &((d(b)+x)/B,By-d(a))\\
+0 &[0,1]\times I(a)&[0,1]\times I(b)
+ &(x,y+(d(b)-d(a))/B)\\
+-1&I(c)\times I(a)&[0,1]\times(d(c)+I(b))/B
+ &(Bx-d(c),[d(c)+(d(b)+By-d(a))/B]/B).
+\end{array}
+\end{equation}
+The last row is split over every letter $c$.  Each linear part is
+$\operatorname{diag}(B^{-e},B^e)$.  With odd digits
+$1,3,\ldots,2m-1$ and $B\in\{2m+1,2m+2\}$, every code lies in
+the interior of its applicable rectangle, and unscaled within-family
+gaps are at least $B^{-2}$.
+\end{lemma}
+\begin{proof}
+The identity $E(aA)=(d(a)+E(A))/B$ gives all three formulas and their
+action on the independent tails.  At the first differing digit,
+incompatible prefix intervals have a positive gap: the digit difference
+is at least two while the child interval has length one in that scale.
+Thus the source state, read letter, and any left split separate sources.
+At one target state the displacement is fixed.  For a right or stationary
+move the written letter separates the relevant target coordinate;
+for a left move the pair $(c,b)$ separates the two-letter prefix.
+The incoming inverse condition rules out duplicates.  These arguments
+concern the complete intervals, including their endpoints.
+For odd digits the infinite tail lies between $1/(B-1)$ and
+$(2m-1)/(B-1)<1$, proving interiority.  The longest target prefix has
+length two, giving the asserted gap.  Uniformly scaling state squares
+by $s$ scales gaps by $s$ and leaves the linear parts unchanged.
+\end{proof}
+
+\subsection{Moving the work head before recording}
+
+We first place a frontier to the right of every possible work head.
+A temporary mark lets the history excursion return to the correct
+cell even though its length grows with the computation.
+
+\begin{lemma}[Move-first recorder]
+\label{lem:bb-movefirst}\label{lem:bb-mid-right-compiler}
+There is an effective one-cell table satisfying the incoming conditions
+whose checkpoint configurations simulate the work machine.  After
+$n$ work steps its frontier is at $n+2$, its records occupy
+$2,\ldots,n+1$, and its temporary marks are all zero.  Each nonhalting
+checkpoint has a finite positive continuation to the next one, with
+no intervening checkpoint.
+\end{lemma}
+\begin{proof}
+Use letters $(c,\ell,j)$ with work letter $c$, history
+$\ell\in\{e,F\}\sqcup\{r\}$ and mark $j\in\{0,1\}$.
+The controls are $C_q,J_r,S_r,P_p,T_p$.  The complete partial table is
+\[

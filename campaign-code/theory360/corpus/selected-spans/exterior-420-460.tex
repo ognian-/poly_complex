@@ -1,0 +1,41 @@
+        \State $S := S \; \backslash \; \{ s\}$
+    \EndIf
+    \EndFor
+    \If{ $t \neq 0$}
+        \State $S : = S \bigcup \{ t\}$
+    \EndIf
+\EndFor 
+\State \textbf{return} $S$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Lifting the Lead Syzygy Module}\label{subsection:lift}
+
+The tails of the S-vectors are computed using the algorithm \texttt{LiftSyz}, which calls the subroutines \texttt{LiftTree} and \texttt{LiftSubtree}. The details of the commutative versions of the algorithms are \cite[Alg. 3, 6, 6a]{erocal2016refined}. In this paper, we focus on the adaptation of this algorithm over $\mathcal N$ and also its parallelisability. 
+\texttt{LiftTree} is applied independently to each generator $s  \in  L(\operatorname{Syz}(\mathcal G))$. 
+
+
+Er\"ocal, Motsak, Schreyer and Steenpass have refined this algorithm by getting rid of terms that are not divisible by any $ f_i \; \in \; \mathcal G$. These terms can therefore be left out as they produce no coefficient in the lifted syzygy. Such terms are defined as follows \cite[Def. 4.2, 4.3]{erocal2016refined}.
+\begin{definition}
+    Let $S \subset M$ be a set of vectors. We say that a term $t \in M$ is a \textit{lower order term with respect to} $S$ if 
+    $$\operatorname{LM}(f) \nmid \operatorname{LM}(t) \; \; \text{for all } f \; \in \; S \backslash \{0\}.$$ 
+\end{definition}
+We denote the sum of the terms in a polynomial $g$ that are of lower order with respect to $S$ as $\operatorname{LOT}(g|S)$. 
+The refined Schreyer Algorithm performs the term-by-term reduction only to the terms of $$g \; := \; \phi(s) - \operatorname{LOT}(\phi(s)|\mathcal G).$$
+
+\begin{definition}
+    For an arbitrary term $q \in \mathcal N^p$, its \textit{subtree lifting} with respect to $\mathcal G$ and $>_m$ is a vector $\bar q \in \mathcal N^p$ such that $\operatorname{LT}_{\succ_{\mathcal G}}(\bar q) = q$ and $\phi(\bar q) - \operatorname{LT}(\phi(\bar q))$ is a sum of lower order terms with respect to $\mathcal G$ and $>_m$.
+\end{definition}
+
+In the following algorithm, $m \operatorname{LT}(f_i) = t$ means equality of terms including sign coefficient, after the monomials are written in standard form, hence accounting for the anti-commutative products.
+
+\begin{algorithm}
+\caption{LiftTree}\label{alg:lifttree}
+\textbf{Input:} An ordered Gr\"obner basis $\mathcal G = (f_1, \dots f_r )$ of $M$ and a term $s \in \;  \operatorname{L}(\operatorname{Syz}(\mathcal G))$. \\
+\textbf{Output:} A lifting $\Bar{s} \in \operatorname{Syz}(\mathcal G)$ with respect to $\mathcal G$ and the Schreyer ordering $\succ_\mathcal G$.
+\begin{algorithmic}[1]
+\State $g := \phi(s)$
+\State $T := \text{set of terms in }(g - \operatorname{LOT}(g | \mathcal G))$
+\State $\Bar{s} := s$
+\For{ all $t \in T$}
+    \State choose a term $-m e_i$ such that $m \operatorname{LT}(f_i) = t$ and $s \succ_\mathcal G me_i$

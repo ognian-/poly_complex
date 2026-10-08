@@ -1,0 +1,91 @@
+\label{sec:ksd-def}
+% ---------------------------------------------------------------------
+
+We now combine the Stein operator $\mathcal{T}_{\mathbb{P}}$ of
+Section~\ref{sec:stein-operator-def} with the RKHS framework of
+Section~\ref{sec:background-rkhs-kme}. In fact, Stein operators allow to construct kernels adapted to $\mathbb{P}$.
+
+\begin{definition}[Kernel Stein Discrepancy \cite{LiuLeeJordan2016}]
+\label{def:ksd}
+Let $X\sim\mathbb{P}$ be a r.v on $\mathcal{X} \subseteq \R^{d}$
+admitting a Stein pair $(\mathcal{T}_{\mathbb{P}}, \mathcal{F})$, and let
+$\mathcal{H}_{K}$ be a vector-valued RKHS of functions
+$f \colon \mathcal{X} \to \R^{d}$ with matrix-valued reproducing kernel
+$K$, such that $\mathcal{H}_{K} \cap \mathcal{F}$ is dense in
+$\mathcal{F}$. The \emph{Kernel Stein Discrepancy} from a r.v $Y\sim\mathbb{Q}$ on $\mathcal{X}$ is
+\begin{equation}
+  \mathrm{KSD}(\mathbb{P}, \mathbb{Q})
+  \;\coloneqq\;
+  \sup_{f \in \mathcal{H}_{K},\,\|f\|_{\mathcal{H}_{K}} \leq 1}
+       \E\!\left[\,(\mathcal{T}_{\mathbb{P}} f)(Y)\,\right].
+  \label{eq:ksd-sup}
+\end{equation}
+\end{definition}
+
+\begin{definition}[Stein kernel]
+\label{def:stein-kernel}
+Let $K$ be a (matrix-valued) reproducing kernel on $\mathcal{X}$ and
+$\mathcal{T}_{\mathbb{P}}$ a Stein operator for $X$. The \emph{Stein
+kernel} associated to $X$ and $K$ is
+\begin{equation*}
+  K_{\mathbb{P}}(x,y)
+  \;\coloneqq\;
+  \mathcal{T}_{\mathbb{P}}^{(x)}\, \mathcal{T}_{\mathbb{P}}^{(y)}\, K(x,y),
+  \qquad x, y \in \mathcal{X},
+\end{equation*}
+where $\mathcal{T}_{\mathbb{P}}^{(x)}$ (resp.\ $\mathcal{T}_{\mathbb{P}}^{(y)}$) denotes the
+action of $\mathcal{T}_{X}$ on the function
+$x \mapsto K(x,y)$ (resp.\ $y \mapsto K(x,y)$).
+\end{definition}
+
+\noindent \eqref{eq:stein-identity} leads to very simple form for the KSD for Stein's kernels.
+
+\begin{proposition}[]
+\label{prop:ksd-norm}
+Under the assumptions of Definitions~\ref{def:ksd}
+and~\ref{def:stein-kernel}, the Stein kernel $K_{\mathbb{P}}$ is positive
+semi-definite and the kernel mean embedding of $X$ in
+$\mathcal{H}_{K_{\mathbb{P}}}$ is:
+\begin{equation}
+  \mu_{\mathbb{P}}^{K_{\mathbb{P}}}
+  \;\coloneqq\; \E \bigl[K_{\mathbb{P}}(\cdot, X)\bigr]
+  \;=\; 0.
+  \label{eq:kme-zero}
+\end{equation}
+Consequently, KSD verifing:
+\begin{equation}
+  \mathrm{KSD}^{2}(\mathbb{P}, \mathbb{Q})
+  \;=\; \bigl\| \mu_{\mathbb{Q}}^{K_\mathbb{P}} \bigr\|_{\mathcal{H}_{K_{\mathbb{P}}}}^{2}
+  \;=\; \mathrm{MMD}_{K_{\mathbb{P}}}^{2}(\mathbb{P}, \mathbb{Q})
+  \;=\; \E\bigl[K_{\mathbb{P}}(Y, Y')\bigr],
+  \label{eq:ksd-norm}
+\end{equation}
+where $Y, Y' \overset{\textnormal{i.i.d.}}{\sim} \mathbb{Q}$ and
+$\mu_{\mathbb{Q}}^{K_{\mathbb{P}}} = \E[K_{X}(\cdot, Y)]$
+is the KME of $Y$ in $\mathcal{H}_{K_{\mathbb{P}}}$.
+\end{proposition}
+
+\begin{proof}
+Identity~\eqref{eq:kme-zero} follows from the Stein
+identity~\eqref{eq:stein-identity} applied to the function
+$x \mapsto \mathcal{T}_{\mathbb{P}}^{(y)} K(x,y) \in \mathcal{H}_{K}$, which lies in
+$\mathcal{F}$ for each fixed $y$. Indeed,
+\[
+  \mu_{\mathbb{P}}^{K_{\mathbb{P}}}(y)
+  \;=\; \E\bigl[\mathcal{T}_{\mathbb{P}}^{(x)}\, \mathcal{T}_{\mathbb{P}}^{(y)}\, K(X,y)\bigr]
+  \;=\; \mathcal{T}_{\mathbb{P}}^{(y)}\,\E\bigl[\mathcal{T}_{\mathbb{P}}^{(x)}\, K(X,y)\bigr]
+  \;=\; \mathcal{T}_{\mathbb{P}}^{(y)}\, 0 \;=\; 0.
+\]
+By the variational characterisation of the RKHS norm and the
+reproducing property of $\mathcal{H}_{K_{\mathbb{P}}}$, the
+supremum~\eqref{eq:ksd-sup} equals
+$\| \mu_{\mathbb{Q}}^{K_{\mathbb{P}}} \|_{\mathcal{H}_{K_{\mathbb{P}}}}$,
+which gives the first equality in~\eqref{eq:ksd-norm}. Plugging
+$\mu_{\mathbb{P}}^{K_{\mathbb{P}}} = 0$ into
+Proposition~\ref{prop:mmd-sample} gives the result. For more details about this result, see \cite{ChwialkowskiStrathmannGretton2016}, Section 2.1.
+\end{proof}
+
+\subsubsection*{Sample-form: $U$-statistics}
+
+Given an i.i.d.\ sample $Y_{1}, \dots, Y_{n} \sim \mathbb{Q}$, the
+expectation~\eqref{eq:ksd-norm} can be approximated by either of the 

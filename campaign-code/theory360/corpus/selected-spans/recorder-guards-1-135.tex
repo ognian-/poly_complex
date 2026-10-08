@@ -1,0 +1,135 @@
+\section{Wider guards and alternative comparison classes}
+\label{sec:bb-guarded}
+
+The transport lemmas also accept tables which differ on tapes never
+visited by the initialized computation.  Those differences matter:
+they change the complete source and image cylinders on which the
+smooth extension is prescribed.  We give the remaining tables with
+their actual guards and then isolate the extra pressure arguments.
+
+\subsection{A shuttle aligned at the origin}
+\label{sec:bb-shuttle-periodic}
+
+\begin{theorem}\label{thm:bb-shuttle-periodic}
+On the unit torus there is an effective smooth mean-zero force,
+periodic from time zero with period one and with bounded mixed
+derivatives, whose unique zero-data classical solution has
+\[
+ \exists t\ge0:\quad X_1(t;0)\pmod1\in(1/16,1/4)
+ \quad\Longleftrightarrow\quad\text{halting}.
+\]
+The constructed pressure is zero.  Alternatively the force may be
+projected to a solenoidal force with the same velocity and event,
+and with the correspondingly changed mean-zero pressure.
+\end{theorem}
+\begin{proof}\label{proof:bb-shuttle-periodic}
+Add a fresh nonhalting initial state $*$, without incoming transitions,
+which writes back the scanned symbol and stays while entering the
+original initial state.  This handles an originally halted input.
+Use work, flag and history tracks
+$\Sigma=\Gamma\times\{0,1\}\times(\{\perp,E\}\sqcup\mathcal R)$,
+and controls $R_q,A_r,B_r,C_q,D_q$.  Its complete table is
+\begin{equation}\label{eq:bb-shuttle-table}
+\begin{array}{lll}
+ R_q:(a,0,g)&\mapsto A_r:(b_r,0,g),d_r,\\
+ A_r:(a,0,g)&\mapsto B_r:(a,1,g),1,\\
+ B_r:(a,0,g)&\mapsto B_r:(a,0,g),1&g\ne E,\\
+ B_r:(a,0,E)&\mapsto C_{p_r}:(a,0,r),1,\\
+ C_q:(a,0,\perp)&\mapsto D_q:(a,0,E),-1,\\
+ D_q:(a,0,g)&\mapsto D_q:(a,0,g),-1&g\ne E,\\
+ D_q:(a,1,g)&\mapsto R_q:(a,0,g),0&g\ne E.
+\end{array}
+\end{equation}
+In particular its first two rows do not exclude the frontier symbol;
+this is a wider domain than the move-first table.  Into $A_r$ the
+record identifies the work instruction; into $B_r$ the output flag
+distinguishes entry and loop; into $C_q$ the record determines the
+incoming scan; into $D_q$ a written $E$ distinguishes entry and loop;
+into $R_q$ only clearing a flag is possible.  The destination fixes
+the incoming displacement.  These checks include every copied track
+and every permitted frontier case.
+
+Initialize at $R_*$, with all flags zero and only $E$ at cell two.
+At ready step $n$ the frontier is $e_n=n+2$, the records are at
+$2,\ldots,n+1$, and the head is $h_n$, $|h_n|\le n$.
+The work move reaches $h'=h_{n+1}<e_n$; the scan marks that cell,
+records at $e_n$, creates the next frontier, returns to the mark and
+clears it.  Its count is $2(e_n-h')+4$ and all its tests hold.
+Thus it has exactly the required initialized behavior despite its
+wider full domain.
+
+Use even digits in base $b=2|\Sigma|$ and initial fractions
+$\ell_*,r_*$.  Let $S$ be the control set and $m$ count the branches in
+Lemma~\ref{lem:bb-onecell}, and put $L=100(1+|S|+m)$.
+Give $R_*$ offset $-\ell_*$, other nonhalt states offsets $-4i$,
+and ready halt states offsets $L+4i$.  The code is
+$(o_s+\ell,r-r_*,0)$, so the initial point is zero.
+The incoming conditions give separately disjoint full rectangle
+families.  Thicken each by $[-1,1]$, lift to height $10i$, and use
+the linear reciprocal middle scale.  Choose padding at most $1/10$
+small enough for both family gaps.  Vertical phases can use fixed
+column potentials $(0,\dot Z x\chi,0)$, with columns covering
+$[-3,10i+3]$; middle phases use horizontal Hamiltonians in disjoint
+height bands.  All paths and supports are contained in
+$(-2L,2L)^3$: their coordinate bounds are
+$[-4|S|-3,L+4|S|+4]$, $[-4,4]$, and $[-3,10m+3]$.
+This verifies the hypotheses of the lift schedule on neighborhoods
+of the whole boxes.
+
+Scale by $\gamma=(8L)^{-1}$ into the torus patch
+$(-1/2,1/2)^3$: $U(t,x)=\gamma W(t,x/\gamma)$.
+The support lies inside $(-1/4,1/4)^3$, the potentials scale by
+$\gamma^2$, and the residual is recomputed at viscosity $\nu$ by
+Lemma~\ref{lem:p2-chart}.  Periodicity starts at zero
+because the input is already encoded there and the pulse has idle
+endpoint collars.  At integer times the particle is the correct code.
+Halt first coordinates before scaling lie between $L+4$ and $2L$.
+For a nonhalt branch its endpoint first coordinates are at most one;
+the linear-scale identity keeps them at most one, and the weaker
+bound $3/2$ also follows from center and width estimates.  After
+scaling every nonhalt path lies in $(-1/4,1/16)$, disjoint modulo
+one from the event.  The initialized dummy step makes the implication
+valid even for an originally halted machine.
+
+For the optional projection solve $\Delta q=\operatorname{div}g$,
+$\int q=0$, where $g=\mathcal F_\nu[U]$.
+Proposition~\ref{prop:projection-l2} gives the effective force
+$f=g-\nabla q$ and pressure $p=-q$, with all mixed derivative bounds
+and periodicity retained.  The pressure change is part of this
+alternative; the direct residual had pressure zero.
+\end{proof}
+
+\subsection{A persistent marker and cursor shifts of two cells}
+\label{sec:bb-marked-window}
+
+\begin{theorem}\label{thm:bb-marked-window}
+There is a unit-torus realization, periodic for $t\ge1$, with fixed
+label $a_*=(1/4,1/4,1/4)$.  Its event
+\[ \exists t\ge0:\quad X_1(t;a_*)\pmod1\in(2/3,5/6) \]
+occurs exactly when the machine halts.
+It uses an injective marked-head table whose cursor shifts may equal
+two.  Its force is effective, smooth and mean zero, with bounded
+mixed derivatives and the zero-data uniqueness class of
+Proposition~\ref{prop:bb-realization}.
+\end{theorem}
+\begin{proof}\label{proof:bb-marked-window}
+Normalize to one halt state and use work, permanent work-head marker,
+and history tracks $(a,m,g)\in\mathcal A:=\Gamma\times\{0,1\}\times
+(\{\bot,\#\}\sqcup\mathcal R)$.
+Let $S$ be the set of controls $M_q,L_q,R_r$.  With the cursor at zero, make
+exactly the following tests and writes, then reindex by
+$T'_i=\bar T_{i+e}$ for the displayed shift $e$.
+\begin{enumerate}
+\item In $M_q$, $q$ nonhalting, require $m_0=1$ and, if $d_r\ne0$,
+$m_{d_r}=0$.  Write $b_r$ at zero, move the marker to $d_r$ if
+necessary, and enter $R_r$ with shift $e=d_r+1$.
+\item In $R_r$, a cell with $m_0=0,g_0\ne\#$ gives shift $1$
+in the same control.  If $m_0=0,g_0=\#,g_1=\bot$, write
+$g_0=r,g_1=\#$ and enter $L_{p_r}$ with shift zero.
+\item In $L_q$, if $m_0=0,g_0\ne\#$, shift $-1$ in that control.
+If $m_0=1$, enter $M_q$ with shift zero.
+\end{enumerate}
+All unmentioned entries are retained.  Into $R_r$, a main entry has
+output $m_{-1}=1$, whereas a scan has $m_{-1}=0$.
+The record recovers the overwritten work letter, displacement and
+marker changes.  Into $L_q$, a log write has output $g_1=\#$

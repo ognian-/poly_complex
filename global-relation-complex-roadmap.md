@@ -9369,3 +9369,13 @@ trajectory training ran. Fresh historical-backlog, exact-source and line-adapter
 review roles ran; benchmark/trajectory execution is deferred to the selected
 successor campaign. Existing search defaults and authority boundaries remain
 unchanged, with automatic_promotions=0.
+
+## Theory356: actual producers and complete discovered-relation recovery
+
+A second actual cubic scroll on the pinned329fourfold has Chow class2h^2-S and pairings(3,-1), square7. The complete residual scheme has coefficient-one scrolls; effective producers grow while rank stays2. The actual affine torus cubic gives a degree81 finite-etale connected cube cover with positive meridian subgroup3Z^4, homology(1,4,6,84) and a non-split integral deck-module top extension. Native retained chain, metric/general-period comparison remains the primary geometric successor.
+
+Seven separately guarded376component ports preserve arbitrary tails/history, strict EML kernels, normalized smooth-core transport, oriented box maps and degree4 prism seams. The side-period hostile is1/25; the generic base5 fixture is not the tagged universal recorder. Lean4.33.0 checks the local EML/prefix kernels; raw E-node jets were interrupted and full4.34.1source was not rebuilt. A finite Gamma density at epsilon1/2 bounds c_opt above byPsi3log2/(3log9/8)<2Psi3, retaining complete lower81q4 and no optimality/diffuse/Fox-H claim.
+
+The backlog now accounts for3131library receipts/2861IDs/22135original result-proof slots, including waves44/45 and722released manuscripts. Every original relation stays searchable with source/depth/unread limits and existing cards. Record coverage closes; semantic mapping and unread producers stay separate. Four fresh source-local mechanisms retain filtration/coefficient, affine variance, prime-to-p observer and cube-volume prior guards. No intake becomes deep full-paper review.
+
+Append-only atlas/grammar/coordinate/work/halo and versioned frontier/search deltas make the bounded components executable from literal supplied inputs. The selected frontier grows with discoveries and closes local questions while preserving larger residuals. Fresh blind/corpus/surprise/skeptical/conditioned/trajectory/runtime lanes run; all15standing gates and automatic_promotions0 remain. No learned-training readiness or held-out gain follows from four correlated families. See next-campaign-after-theory356.md and literature/intake-backlog/theory356/README.md.

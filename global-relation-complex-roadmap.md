@@ -9404,3 +9404,59 @@ policy and scope repair, with no new theorem, atlas entry, native search routing
 benchmark gate or training claim. Fresh record/facet/source-interface reviewers
 ran. Mathematical halo, source reconstruction and trajectory execution belong
 to the complete successor campaign, rather than being fabricated for maintenance.
+
+## Theory357: actual constructors and complete discovery handoff
+
+The successor executes the full64-question carry-forward and twelve discoveries,
+with exact root dispositions and a complete residual scope. The current atlas
+adds58nodes,45grammar declarations and16coordinates. Four typed native
+interfaces and27concrete input/request/goal bindings supplement the inherited
+operational registry. Default source search now federates both intake libraries,
+retains multiple mechanisms per paper and includes cardless/original-slot leads.
+The actual common-state service has49reviewed contracts. Source cards remain
+advisory and cannot supply operands; the historical policy occurrence bridge
+preserves old mathematical pins and checks current policy separately.
+
+The new primary frontier has concrete cross-lineage inputs. Actual affine
+geometry supplies logarithmic scale9, primitive meridian periods and rational
+SNC weights10,30,20,24; the pure logarithmic subobject sharpens the comparison
+target to4+20+60. The native full cell metric and attachment response transport,
+while determinant-only comparison fails. A named abelian surface supplies
+actual algebraic object laws and a full-metric Gamma/RDIC spectral-domain map.
+Work2's ordered packets formF14; the source powered edge presentation has
+abelianizationZ40, so it cannot equal the native graph group with abelianization
+Z14. Native integral correction transport is feasible; the nonuniform optimum
+and general integral Schreyer/higher extension remain questions.
+
+The actual234-node EML raw jet debt is resolved, including corrected declared
+tensor axes. A literal tagged finite recorder now routes125branches through
+625smooth Hamiltonian slots; another supplied table has302branches and1510slots.
+Full independent tails, exact neighborhoods and effective flat derivatives
+remain explicit. Dispatch is a retained analytic-cell conjugacy and generator
+law agreement has an actual nongenerating counterexample. The flat profile
+produces a Gamma Mellin operator on the actual positive-gap diffuse commutator
+receiver, with the zero sector retained. Actual-law fractional moments give
+coercive tightness. Weighted multiplier heat, full forcing/observer adapters,
+non-Hilbert regularity, optimal entropy and positive-heat Fox-H remain distinct
+obligations.
+
+The compiler has literal total-family integral thimbles, global retained
+resolutions, full Gale graph/action/cycle comparison and actual CM switches.
+The primitive quartic Jacobian case retains a divisor-product alternate proof;
+it is not an exotic or universal Hodge result. Higher-target maps, independent
+cubic producers, general five/seven attachments, Kuga–Satake and the categorical
+Floer/solid-limit bridges remain active. The twenty coordinate planes and all
+directrix-containing planes are excluded on the actual cubic, which bounds
+those families and leaves the geometric producer frontier open.
+
+See theory357-main-integration.md and theory357-commitment-adjudication.json
+for discoveries, full derivations, imports, authority and original-question
+dispositions. research-frontier-current.json points to the complete successor
+in next-campaign-after-theory357.md and planning/after-theory357/scope-v1.json.
+Consume these new producers through the remaining native adapters; every
+unfinished question and new facet is mandatory in that scope. The four-client
+blind/conditioned halo retains all15hard gates. The trajectory lane compares
+36deterministic equal-budget checker calls with no learned training or holdout
+claim. Lean357 checks only the reusable retraction boundary guard. These
+bounded evidence/authority conclusions remain reopening inputs, not fixed
+ontology or a final failed-search classification.

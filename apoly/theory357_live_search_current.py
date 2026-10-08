@@ -1,6 +1,7 @@
 """Current atlas plus explicitly guarded federated literature candidates."""
 from theory356_live_search_current import AtlasObjectBoundSearch as Parent
 from theory357_literature import federate
+from theory357_adjudication import query as manual_bindings
 from copy import deepcopy
 import json
 from types import MappingProxyType
@@ -11,10 +12,10 @@ from theory269_live_search import catalogue
 from theory357_policy import engine
 from theory257_adjudication import ROOT, file_sha
 
-# Phase-one data remains the committed mathematical baseline until publication.
-CURRENT = {'atlas': 'atlas-deltas/theory356/atlas/manifest.json',
-           'grammar': 'atlas-deltas/theory356/grammar-manifest.json',
-           'coordinates': 'theory356-coordinate-delta.json',
+# Root-published current deltas; phase-one historical configs remain explicit.
+CURRENT = {'atlas': 'atlas-deltas/theory357/atlas/manifest.json',
+           'grammar': 'atlas-deltas/theory357/grammar-manifest.json',
+           'coordinates': 'theory357-coordinate-delta.json',
            'registry': 'adjudication/theory267/operational-records-v1.jsonl.gz'}
 
 
@@ -28,6 +29,7 @@ class FederatedSource:
     def query(self, question, *, limit=4):
         result = self.parent.query(question, limit=limit)
         result['literature_candidates'] = federate(question, limit=limit)
+        result['current_manual_receiver_bindings'] = manual_bindings(question, limit=limit)
         result['reviewed_proposal_service'] = {
             'module': 'theory357_mechanisms', 'class': 'ReviewedMechanismService',
             'input': 'explicit frozen typed investigation state',
@@ -41,7 +43,10 @@ class AtlasObjectBoundSearch(Parent):
         self.config = deepcopy(config or CURRENT)
         self._eager = None
         self._closed = False
-        self.native = engine((catalogue() if use_catalogue else []) + deepcopy(list(given)))
+        native_engine = engine
+        if self.config['atlas'] == 'atlas-deltas/theory357/atlas/manifest.json':
+            from theory357_interfaces import engine as native_engine
+        self.native = native_engine((catalogue() if use_catalogue else []) + deepcopy(list(given)))
         self.reading = ReceiverPortfolio()
         pins = {**reviewed_method_pins(), **self.native._pins,
                 **QuestionLowerer().pins, **self.reading.pins}
@@ -63,6 +68,15 @@ class AtlasObjectBoundSearch(Parent):
         for n in range(274, 358):
             path = f'apoly/theory{n}_live_search_current.py'
             pins[path] = file_sha(ROOT / path)
+        for path in ('apoly/theory357_literature.py', 'apoly/theory357_adjudication.py',
+                     'apoly/theory357_mechanisms.py', 'campaign-code/theory357/mechanisms/reviewed-contracts.json'):
+            pins[path] = file_sha(ROOT / path)
+        registry = ROOT / 'adjudication/theory357/manifest.json'
+        if registry.exists():
+            pins['adjudication/theory357/manifest.json'] = file_sha(registry)
+            packet = json.loads(registry.read_text())
+            for ref in [packet['records']] + packet['pins']:
+                pins[ref['path']] = ref['sha256']
         path = 'apoly/theory271_live_search_current.py'
         self._wrapper_pin = {path: file_sha(ROOT / path)}
         self._pins = MappingProxyType({**pins, **self._wrapper_pin})

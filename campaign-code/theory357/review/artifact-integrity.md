@@ -1,0 +1,13 @@
+Final bounded artifact integrity pass: PASS.
+
+The new atlas reconstructs by appending 58 nodes, 81 edges, 41 proof routes and 41 residuals, with no new higher cells. Every inherited collection is an exact prefix, all collection/target digests match, and all new edge endpoints resolve. Grammar appends 45 declarations to 45,589; coordinates append 16 records to 1,382 with exact values, axis labels and semantic hashes. The 42 consecutive work/evidence addresses 41578–41619 retain their pinned source and root-review references.
+
+All 2,243 physical runtime pins match. The activated service has exactly one dependency literal, its digest matches the frozen manifest, and replacing only that literal by PENDING reproduces the reviewed draft digest. The active verification guard passes. No mathematical constructor, old theorem test or source program was executed.
+
+All 27 manual binding records have linked literal input/request/goal triples with consistent profile, interface and sorts. Their authority, source-card and benchmark guards remain explicit. Registry pin checks pass; no input was inferred from prose.
+
+Eight source/portfolio freeze manifests pass their direct, committed-baseline or explicit physical-snapshot checks. The historical producer hash58214… resolves to producer-before-coordinate-correction.py. The historical test hash3b612ba… resolves through the append-only test-coordinate-correction-supplement.json to tests-before-coordinate-correction.py. Neither occurrence is reported as a live-file match. Corrected live producer/test hashes remain separate; original manifests and runtime dependencies are unchanged. All declared pinned source-file references inspected in the bounded source-reading receipts match.
+
+The ledger contains 154 events and 76 questions, all attempted, with 14 closed and 62 pending. The complete successor carries all62 into both the required view and execution batches, preserving original questions, completion tests, dependencies, line facets and guards. The4+20+60 filtered target is retained under poly-snc-integral-weight-comparison; the Z40/Z14 source/native group separator is retained under group-tree-path-presentation. Closure evidence, current frontier pointers and successor pins match.
+
+No unresolved integrity warning remains. One declared authority boundary is preserved: geometry's bbt_primary receipt is URL/selected-text only with no physical source digest. This audit does not convert that source-premised theorem into a physically frozen full-source review, nor does artifact integrity upgrade mathematical authority. automatic_promotions=0.

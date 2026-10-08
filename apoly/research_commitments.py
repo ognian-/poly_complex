@@ -215,13 +215,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("list", "validate", "closure"))
     parser.add_argument("--line")
-    parser.add_argument("--scope", default=SCOPE)
+    parser.add_argument("--scope", help="Explicit historical scope; defaults to the maintained frontier pointer")
     parser.add_argument("--changed-line", action="append", default=[])
     args = parser.parse_args()
     raw = (ROOT / EVENTS).read_bytes()
     events = read_events(ROOT / EVENTS)
     items = project(events, ROOT)
-    scope = json.loads((ROOT / args.scope).read_text())
+    pointer_path = ROOT / "research-frontier-current.json"
+    maintained = json.loads(pointer_path.read_text()) if pointer_path.exists() else {}
+    scope_path = args.scope or maintained.get("commitment_scope", {}).get("path", SCOPE)
+    scope = json.loads((ROOT / scope_path).read_text())
     if args.command == "list":
         result = {"automatic_promotions": 0, "commitments": [
             {key: item[key] for key in ("commitment_id", "status", "question", "next_action",

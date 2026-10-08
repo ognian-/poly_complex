@@ -1,6 +1,6 @@
 # Search operator manual — current Theory358
 
-Default entrypoint: `apoly/theory358_search.py`; pointer `search-current.json`; frozen configuration `theory358-search-current.json`. The primary publication and append-only discovery addendum together add53nodes,40grammar declarations and21coordinates. The current backend uses the addendum manifests, preserving the first publication. The manual registry has46bindings:27 inherited literal records and19 new examples through ten new native interfaces. There are56 reviewed portable mechanism contracts. Source federation still uses the inherited guarded literature module.
+Default entrypoint: `apoly/theory358_search.py`; pointer `search-current.json`; frozen configuration `theory358-search-current.json`; corrected manual snapshot `theory358-search-manual-v3.md`. The primary publication and append-only discovery addendum together add53nodes,40grammar declarations and21coordinates. The current backend uses the addendum manifests, preserving the first publication. The manual registry has46bindings:27 inherited literal records and19 new examples through ten new native interfaces. There are56 reviewed portable mechanism contracts. Source federation still uses the inherited guarded literature module.
 
 Actual receivers include marked affine phases, sharp full-period correction, seven geometric modes, finite-table smooth forcing, certified Thorin quadrature, compressed all-finite Gamma ancillas, guarded cosine/odd syntax, Chebyshev heat and actual SNC triple tori. Literal inputs, output sorts, resource bounds and retained guards are in `adjudication/theory358/records.jsonl`. Each result remains scoped to its declared carrier. Character-localized period existence, local moment geometry and transport/Gamma ordering are written schemas; they do not execute missing integral/Floer/ordered-response producers. All15 standing benchmark gates remain open.
 
@@ -14,7 +14,7 @@ From the repository root, use the installed Sage/SymPy runtime:
 ./campaign-code/theory358/run-python.sh apoly/theory358_search.py coordinates --id coord-t358a-period-weight-debt --limit 2
 ./campaign-code/theory358/run-python.sh apoly/theory358_search.py interfaces --output-sort ActualSNCTripleTorusConstruction358 --given search-examples/t358-snc-triple-torus-inputs.json --limit 2
 ./campaign-code/theory358/run-python.sh apoly/theory358_search.py native --request search-examples/t358-snc-triple-torus-request.json --given search-examples/t358-snc-triple-torus-inputs.json --execute --goal search-examples/t358-snc-triple-torus-goal.json --reviewer 'Theory358 root' --evidence 'actual supplied SNC chart, branch, cycle and period' --checker-budget 1
-./campaign-code/theory358/run-python.sh apoly/theory358_search.py mechanisms --state campaign-code/theory358/search/cli-state.json --round-id T358.documented-recipe --limit 2
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py mechanisms --state campaign-code/theory358/search/cli-state-pinned-v2.json --round-id T358.documented-recipe --limit 2
 ./campaign-code/theory358/run-python.sh apoly/theory358_search.py --config theory358-search-current.json info
 ```
 
@@ -22,7 +22,13 @@ Without `--execute`, native requests only plan. Queries attach advisory Septembe
 
 The dependency boundary pins reviewed physical sources and the PENDING service draft; root changes only its activation literal. Historical policy uses its retained physical snapshots. Training remains disabled: deterministic equal-budget actions were evaluated with family/leakage limits; no temporal or whole-lineage holdout advantage is claimed. `automatic_promotions=0` throughout.
 
-The persistent frontier pointer is `research-frontier-current.json`. `python3 apoly/research_commitments.py list` shows every unfinished full question. `validate --scope planning/after-theory358/scope-v1.json` validates the complete successor; `closure --scope campaign-code/theory358/execution-scope.json` checks substantive attempts, post-change coverage, publication and the full residual handoff. These are coverage checks. The campaign manual/configuration snapshots freeze these instructions; the maintained files can evolve. The earlier sections below retain historical recipes whose defaults apply to their own configurations.
+The persistent frontier pointer is `research-frontier-current.json`. `python3 apoly/research_commitments.py list` shows every unfinished full question. `validate --scope planning/after-theory358/scope-v3.json` validates the complete successor; `closure --scope campaign-code/theory358/execution-scope.json` checks substantive attempts, post-change coverage, publication and the full residual handoff. These are coverage checks. The campaign manual/configuration snapshots freeze these instructions; the maintained files can evolve. The earlier sections below retain historical recipes whose defaults apply to their own configurations.
+
+The original Theory358 manual snapshot preserves a failed unpinned-state example. The corrected state above was produced with `ReviewedMechanismService.pin_question`, and the command was executed successfully. For a new state, first run `apoly/theory358_mechanisms.py pin --state FILE` and save the emitted pinned state before invoking the common proposal service. A missing pin rejects before proposals. This correction changes the example preparation; the native service, contracts and mathematical authority are unchanged.
+
+For terse research questions, add a concise declared receiver or sort name to reveal relevant partial bindings. Preserve the original full question separately. Original-slot queries accept at most32 shlex tokens; use a short context query rather than appending an entire metadata packet. Context improves lexical visibility and does not provide a literal input, semantic ranking proof or broad completion. The complete successor retains receiver-context and ranking repair as required search facets.
+
+The active frontier handoff is scope-v3, also selected by `research-frontier-current.json`. Earlier v1/v2 plans remain immutable; the final version explicitly conserves all boundary elliptic/CM, moment-period and whole-choice associations. Native entrypoints, recipes, configuration and dependency activation are unchanged.
 
 # Search operator manual — current Theory357
 

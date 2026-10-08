@@ -9460,3 +9460,61 @@ blind/conditioned halo retains all15hard gates. The trajectory lane compares
 claim. Lean357 checks only the reusable retraction boundary guard. These
 bounded evidence/authority conclusions remain reopening inputs, not fixed
 ontology or a final failed-search classification.
+
+## Theory358: actual receivers and complete frontier conservation
+
+Theory358 consumes the inherited62 questions and two new questions. The original
+marked affine cube-cover question is now answered by the source-premised angular
+homotopy equivalence, explicit radial retraction, cover lift and literal integral
+singular triangulation. The comparison keeps all84 classes and deck/meridian
+marking. Its one-way logarithmic length bound does not supply an inverse full
+metric, energy operator, normalized trace or integral weight splitting.
+
+Thirty actual SNC boundary tori now give a primitive rank24 native lattice and
+an exact rank24 period matrix. Full norm/difference splitting has index59049.
+Character-localized purity supplies16 cyclotomic absolute classes but no literal
+integral regularization. Six infinity-resonant generic classes overlap weight4:
+distinct remaining ranks are10+30+20=60; the alternate task split16+24+20 retains
+that overlap. The same actual tori give a local logarithmic moment-Lagrangian
+carrier with explicit metric/action choices. Floer operations, global descent
+and response comparison remain required.
+
+Work2 has a sharp full85-period one-edge family with global optimum|t|/8 on all324
+edge orbits, independently reconstructed and bounded against every integer
+branch. The actual graph admits a chosen surjectionF14→Z4 and a distinct source
+extension by16 relation disks; its infinite-rank kernel and chord choices are
+retained. Arbitrary84-class optimization and all-degree/canonical maps remain.
+
+Actual finite-table forcing now has146 branches and730 smooth pulses on the
+normalized side-six carrier, with exact forcing and energy equations for two
+clocks. Its actual transport/local-heat commutator is17520log18. Spectral
+injectivity implies a whole-family Gamma ordering obstruction; common domains,
+ordered composition, original chain and universal observer are separate probes.
+Finite sparse Gamma amplifications cover every finite positive ancillary size;
+actual entangled entropy, certified Thorin enclosures and finite allp norm
+comparisons retain complex/support-log, optimal-constant, actual-law mass and
+infinite-domain obligations. Nine reviewed EML/Fold states now have guarded
+proposal/probe/feedback paths. Principal-cosine and odd-syntax obstructions and
+the elliptic derivative/sheet operand are useful alternative routes, not a
+complete generator classification.
+
+Geometric producer growth includes an actual degree192 K3-product→quadric
+fourfold map with a full rational middle cycle basis, a complete Q2-plane
+obstruction on the pinned cubic329, nonconstant biRees geometry, ramified
+semistable choices, integral5/7 total-family thimbles and a saturated Hermitian
+cubic numerical lattice. The standing Hodge target and other15 hard benchmark
+gates remain open; an actual producer on a different receiver does not discharge
+them. Primitive CM/KS, Jacobian, definable, building, prismatic, inseparable,
+coefficient and filtration facets remain mandatory full-scope work.
+
+The maintained search exposes46 literal bindings, ten new native interfaces and
+56 portable contracts. Its append-only publication adds53 nodes,72 edges,
+30 proof routes,30 residual signatures,40 grammar declarations and21 coordinates.
+The complete successor is [next-campaign-after-theory358.md](next-campaign-after-theory358.md)
+and [planning/after-theory358/scope-v1.json](planning/after-theory358/scope-v1.json).
+Fresh blind/conditioned four-client halo, source/adapter/surprise readers,
+independent exact reconstruction, deterministic trajectory evaluation and
+selective Lean kernels ran. All inherited and discovered facets survive;
+priority sequences execution without removing questions. automatic_promotions=0.
+
+The final conserved Theory358 successor is [next-campaign-after-theory358-v3.md](next-campaign-after-theory358-v3.md) / [scope-v3](planning/after-theory358/scope-v3.json). It explicitly links boundary Fermat elliptic1-cycles with normal circles to weight5/Gamma periods and characteristic-zero CM/KS inputs, and carries the norm/difference whole-choice obstruction into splitting and Work2 as well as period questions. Earlier v1/v2 handoffs remain frozen.

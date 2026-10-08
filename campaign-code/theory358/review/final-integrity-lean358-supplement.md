@@ -1,0 +1,5 @@
+The new selective Theory358 kernel, phase test receipt and integral-phase freeze exactly match phase commit `c63b0bb60053841efb0bce1ff62abfc695dbf475`. The kernel and receipt also match their existing freeze pins. No failures were found, and Lean was not rerun. The initial final-integrity packet remains unchanged.
+
+The retained receipt records `./lean-env.sh lake env lean EnvLean/Theory358.lean` as passing, with axioms `propext`, `Classical.choice` and `Quot.sound`. The three reusable theorems are `retained_cycle_bound`, `sharp_radius_from_retained_cycle` and `centered_integer_distance`. They formalize the finite weighted norm bound, its radius consequence, and the centered modulo-integer inequality. Actual native chains, periods, transport and the angular/geometric comparison remain separate mathematical premises. The inherited Theory357 kernel also remains unchanged as recorded in the initial audit.
+
+The mathematical kernel and receipt are pinned by the integral-phase freeze; they are not direct entries in the executable runtime dependency manifest. This is an append-only integrity supplement retaining the original authority boundaries.

@@ -1,3 +1,29 @@
+# Search operator manual — current Theory358
+
+Default entrypoint: `apoly/theory358_search.py`; pointer `search-current.json`; frozen configuration `theory358-search-current.json`. The primary publication and append-only discovery addendum together add53nodes,40grammar declarations and21coordinates. The current backend uses the addendum manifests, preserving the first publication. The manual registry has46bindings:27 inherited literal records and19 new examples through ten new native interfaces. There are56 reviewed portable mechanism contracts. Source federation still uses the inherited guarded literature module.
+
+Actual receivers include marked affine phases, sharp full-period correction, seven geometric modes, finite-table smooth forcing, certified Thorin quadrature, compressed all-finite Gamma ancillas, guarded cosine/odd syntax, Chebyshev heat and actual SNC triple tori. Literal inputs, output sorts, resource bounds and retained guards are in `adjudication/theory358/records.jsonl`. Each result remains scoped to its declared carrier. Character-localized period existence, local moment geometry and transport/Gamma ordering are written schemas; they do not execute missing integral/Floer/ordered-response producers. All15 standing benchmark gates remain open.
+
+From the repository root, use the installed Sage/SymPy runtime:
+
+```bash
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py info
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py query 'actual SNC moment period torus' --limit 4
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py query '2610.00335' --limit 4
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py grammar --output-sort ActualSNCTripleTorusConstruction358 --limit 2
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py coordinates --id coord-t358a-period-weight-debt --limit 2
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py interfaces --output-sort ActualSNCTripleTorusConstruction358 --given search-examples/t358-snc-triple-torus-inputs.json --limit 2
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py native --request search-examples/t358-snc-triple-torus-request.json --given search-examples/t358-snc-triple-torus-inputs.json --execute --goal search-examples/t358-snc-triple-torus-goal.json --reviewer 'Theory358 root' --evidence 'actual supplied SNC chart, branch, cycle and period' --checker-budget 1
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py mechanisms --state campaign-code/theory358/search/cli-state.json --round-id T358.documented-recipe --limit 2
+./campaign-code/theory358/run-python.sh apoly/theory358_search.py --config theory358-search-current.json info
+```
+
+Without `--execute`, native requests only plan. Queries attach advisory September/October candidates, original-slot questions and reviewed bindings; lexical matches neither infer literal inputs nor run checkers. Source cards, wrong output targets and invalid coefficient/domain/trace/branch/authority fields reject. Zero checker budget stops execution. Reviewed mechanisms require a supplied typed state, expose proposal/probe/feedback and missing operands, and never promote claims. Independent tests execute the19 new example profiles and all64 full-question queries; inherited27 bindings are preserved without redundant constructor replay. Both corpus mirrors are read-only. Whole-corpus semantic adjudication and discovery-rate evidence remain incomplete.
+
+The dependency boundary pins reviewed physical sources and the PENDING service draft; root changes only its activation literal. Historical policy uses its retained physical snapshots. Training remains disabled: deterministic equal-budget actions were evaluated with family/leakage limits; no temporal or whole-lineage holdout advantage is claimed. `automatic_promotions=0` throughout.
+
+The persistent frontier pointer is `research-frontier-current.json`. `python3 apoly/research_commitments.py list` shows every unfinished full question. `validate --scope planning/after-theory358/scope-v1.json` validates the complete successor; `closure --scope campaign-code/theory358/execution-scope.json` checks substantive attempts, post-change coverage, publication and the full residual handoff. These are coverage checks. The campaign manual/configuration snapshots freeze these instructions; the maintained files can evolve. The earlier sections below retain historical recipes whose defaults apply to their own configurations.
+
 # Search operator manual — current Theory357
 
 Default entrypoint: `apoly/theory357_search.py`; pointer `search-current.json`; frozen configuration `theory357-search-current.json`. The append-only delta adds58nodes,45grammar declarations and16coordinates. The inherited267 operational registry is supplemented by27 root-adjudicated named literal bindings in `adjudication/theory357/manifest.json`. Four new native interfaces preserve all historical ports and strict authority guards.

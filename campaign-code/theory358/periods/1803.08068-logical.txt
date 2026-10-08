@@ -1,0 +1,796 @@
+Computing periods of hypersurfaces
+Report GitHub Issue
+× Title:
+Content selection saved. Describe the issue below:
+Description: Submit without GitHub Submit in GitHub arXiv is now an independent nonprofit! Learn more × Back to arXiv Why HTML? Report Issue Back to Abstract Download PDF
+Abstract.
+1 Introduction
+1.1 Periods as rational integrals
+1.2 Computing periods directly from the definitions
+1.3 Computing periods by homotopy
+1.4 Finding the differential equations
+1.5 Computing the initial values
+1.6 Numerical integration
+2 Foundational material
+2.1 Primitive (co)homology
+2.2 Griffiths residues
+2.3 Kernel of the residue map
+2.4 Griffiths–Dwork reduction
+2.5 Picard–Fuchs equations
+2.6 Computing the initial conditions
+3 The algorithm
+3.1 Constructing a good sequence
+3.2 Period homotopy
+3.3 Classical periods
+4 Periods of the Fermat hypersurface
+4.1 Pham cycles
+4.2 Making the residue map explicit
+4.3 Residues over Pham cycles
+4.4 Changing the type of the Fermat curve
+4.5 From primitive to entire homology
+5 Examples
+5.1 Comparing period matrices of curves
+5.2 Elliptic curves
+5.3 Plane quartic curves
+5.4 Higher genus curves
+5.5 Periods of surfaces
+5.6 A cubic threefold
+References
+License: arXiv.org perpetual non-exclusive license arXiv:1803.08068v2 [math.AG] 23 Apr 2019
+Computing periods of hypersurfaces
+Emre Can Sertöz Address: Emre Can Sertöz Max Planck Institute for Mathematics in the Sciences, Inselstr. 22 04103 Leipzig, Germany Email address: emresertoz@gmail.com Date: August 24, 2026
+Abstract.
+We give an algorithm to compute the periods of smooth projective hypersurfaces of any dimension. This is an improvement over existing algorithms which could only compute the periods of plane curves. Our algorithm reduces the evaluation of period integrals to an initial value problem for ordinary differential equations of Picard–Fuchs type. In this way, the periods can be computed to extreme-precision in order to study their arithmetic properties. The initial conditions are obtained by an exact determination of the cohomology pairing on Fermat hypersurfaces with respect to a natural basis.
+Key words and phrases:
+Picard–Fuchs equations, Hodge theory, Griffiths–Dwork reduction, periods, algorithms
+2010 Mathematics Subject Classification
+32G20, 14C30, 68W30, 14D07, 14K20
+1. Introduction
+Let $X$ be a smooth complex projective hypersurface defined as the zero locus of a homogeneous polynomial with complex coefficients (see Remark 1.15 for more on the nature of these coefficients). The periods of $X$ can be concretely defined as integrals of rational functions on the ambient projective space as in Section 1.1 . From a geometric point of view, the interest in periods arises because they determine the Hodge structure on the cohomology of $X$ and, when taken together with the intersection product on cohomology, periods often determine $X$ up to isomorphism.
+Indeed, there are properties which are much easier to discern from the periods of $X$ than from the defining equation of $X$ . The computation of periods has been forbidding and there appears to have been no general purpose algorithm to compute periods when the dimension of $X$ is greater than one. In this paper, we give an algorithm which computes the periods of smooth hypersurfaces of any degree and dimension 1 1 1 An implementation of the algorithm is available here https://github.com/emresertoz/PeriodSuite . .
+One striking area of application for the computation of periods is the determination of Picard rank of a surface in $\mathbbm{P}^{3}$ . This is a difficult problem which has received a great deal of attention [ Shi81 , Lui07 , Cha14 , Sch15 ] . Nevertheless, there is no known algorithm for surfaces of degree greater than four and no implementations of the algorithm in [ Cha14 ] for surfaces of degree four. On the other hand, if the periods and the intersection product of a surface are known, then its Picard rank is easily computed: see [ EJ , Fact 3.11] for a demonstration on K3 surfaces. We should note, however, that a reliable computation of the Picard rank from the periods requires that the periods be computable to several hundreds of digits of precision. We give a detailed study of this application in another paper [ LS ] .
+In higher dimensional algebraic geometry, periods appear in more subtle ways. Let us describe an instance where our algorithm performs especially well (see Section 5.6 ): degree three hypersurfaces in $\mathbbm{P}^{4}$ , that is, cubic threefolds. A celebrated result of Clemens and Griffiths [ CG72 ] implies that no smooth cubic threefold is rational. Their proof builds upon the study of what they dubbed the intermediate Jacobian, which, in this case, is the quotient of $\mathbbm{C}^{5}$ by the period vectors of the threefold. They also prove that the cubic threefold is determined up to isomorphism by its intermediate Jacobian. In light of this result, we expect the explicit computation of the periods of a cubic threefold, and hence its intermediate Jacobian, would be a fruitful source of experimentation.
+Although it is not the emphasis of our algorithm, periods of curves deserve special mention—not least because of the role they played in the development of the modern understanding of periods. The Abel–Jacobi map, assigning to each curve its periods, continues to play an important role in algebraic geometry and its applications.
+For instance Guardia [ Gua01 ] computed the periods of a particular family of genus three curves and studied their geometry, that is, the positions of the bitangents and the automorphism groups of these curves, using the periods. Extending Guardia’s methods, Grushevsky and Möller [ GM18 ] explicitly computed the periods of families of genus four curves in order to exhibit infinitely many Shimura varieties in the Jacobi locus.
+There is also a remarkable connection between the periods of curves and integrable soliton equations [ Shi86 , GH03 ] . In light of these connections, numerical and symbolic algorithms have been developed to study curves [ TT84 , FK17 ] . A crucial step involved in solving the soliton equations is the computation of periods of curves, for which various algorithms exist.
+The first implementation of a general purpose algorithm to compute the periods of a curve was given by Seppälä [ Sep94 ] which was initially restricted to real curves. Later, this restriction was lifted in [ Gia+98 ] . In both of these algorithms, a curve is to be given as the quotient of a fundamental domain with respect to a Fuchsian group. This representation introduces a significant hurdle in determining the holomorphic forms of a curve.
+One can avoid this hurdle by starting with a plane model, as was done by the Maple package algcurves [ BM+05 , DH01 ] . In the last few years, two more implementations of variations of this algorithm appeared in SageMath [ Dev17 ] with stronger features. The first one is abelfunctions [ SD16 ] and it can quickly evaluate theta functions associated to periods. The more recent implementation RiemannSurface [ BSZ18 ] is now a built-in function of SageMath. The latter package comes with certified path tracking for the construction of homology on the curve and was motivated by number theoretic considerations, such as the computation of the endomorphism rings of Jacobians.
+Availability of these algorithms allowed for the study of curves and their geometry in the spirit of numerical algebraic geometry [ HS17 ] . For example, [ SD16 ] computes the bitangents of a plane quartic from the periods using Riemann’s formula [ Rie76 ] . In a similar vein, one can recover curves in genus three and four from their periods using the formulas given in [ Gua11 ] and [ Kem86 ] respectively. This has been successfully implemented in genus four in [ CKS ] , providing a numerical solution to the Schottky problem [ Gru12 ] .
+The present work has been initiated by a problem posed by Bernd Sturmfels. He lists 20 problems in his Einstein Visiting Fellow proposal, the 20th of which asks for the development and implementation of a numerical method whose input is the equation of a quartic $Q$ in $\mathbbm{P}^{3}$ , and whose output is the corresponding point in the period domain $\mathbbm{P}^{21}$ .
+We solve this problem, and we offer a generalization where the input can be the equation of a smooth projective hypersurface of any degree and dimension, with the period domain suitably expanded to capture all cohomological data. The expansion of the period domain is particularly useful in the study of hypersurfaces with no global holomorphic forms, such as the cubic threefold.
+In the case of curves, we outperform other software when very high precision is requested. This is because we numerically solve ordinary differential equations whereas the others numerically compute Riemann integrals, and it is much easier to attain high precision in the former case. We give an example of performance against precision in Figure 1 and in Figure 4 . In addition, we can compute the periods of higher genus curves if the defining equations of the curves have a particular shape. For instance, we present a computation of the periods of a curve of genus $1711$ at the end of Section 5.4 .
+1.1. Periods as rational integrals
+Let $X\subset\mathbbm{P}^{n+1}$ be an $n$ -dimensional smooth hypersurface given as the zero locus of an irreducible homogenous polynomial $f_{X}$ . The periods of $X$ are the values of certain integrals and so they are formed by two ingredients: the form to be integrated and the domain of integration. Let us introduce each of these in turn.
+The forms to be integrated are based on the holomorphic volume form on projective space, which extends the volume form on its affine charts. On an affine space $\mathbbm{C}^{n+1}$ with coordinates $z_{1},\dots,z_{n+1}$ the standard holomorphic volume form is $\mathrm{d}z_{1}\dots\mathrm{d}z_{n+1}$ . On the projective space $\mathbbm{P}^{n+1}$ with homogeneous coordinates $x_{0},\dots,x_{n+1}$ one defines the standard volume form to be
+(1.1.1) $\Omega:=\sum_{i=0}^{n+1}(-1)^{i}x_{i}\,\mathrm{d}x_{0}\dots\widehat{\mathrm{d}x_{i}}\dots\mathrm{d}x_{n+1},$
+where hat denotes the omission of that factor. Restricting to the standard affine charts, we see that the form $\Omega$ is locally the standard volume form (up to sign):
+$\Omega|_{x_{i}=1}=(-1)^{i}\mathrm{d}x_{0}\dots\widehat{\mathrm{d}x_{i}}\dots\mathrm{d}x_{n+1}.$
+Notation 1.1 .
+For any real $n$ -dimensional cycle $\gamma\subset X$ we may construct a thin tube $\tau(\gamma)$ around $\gamma$ lying entirely in the complement of $X$ (see [ Gri69 , §3] ).
+Definition 1.2 .
+For any integer $\ell\geq 1$ and any polynomial $p(x)\in\mathbbm{C}[x_{0},\dots,x_{n+1}]$ of degree $d\ell-n-2$ the following integral is called a period of $X$ :
+$\frac{1}{2\pi\sqrt{-1}}\int_{\tau(\gamma)}\frac{p(x)}{f_{X}^{\ell}}\Omega,$
+where $\gamma\subset X$ is a real $n$ -cycle.
+Notice that the integrand $\frac{p(x)}{f_{X}^{\ell}}\Omega$ is homogeneous of degree 0 with poles over $X$ . Since the tube $\tau(\gamma)$ lies in the complement of $X$ , the integrals are well defined and independent of the exact construction of the tube $\tau(\gamma)$ .
+Remark 1.3 .
+Informally, we can view $\rho:\tau(\gamma)\to\gamma$ as a circle bundle and then see this integral as computing the residue of the form at each point $p\in\gamma$ by taking a contour integral around the circle $\rho^{-1}(p)$ . See Section 4.2 where this method is employed.
+Taken in isolation, a single period does not reveal much of the structure of $X$ . Instead, we need the integrals over all $n$ -cycles. As the homology groups of a smooth hypersurface are freely generated, we now choose $n$ -cycles $\gamma_{1},\dots,\gamma_{m}\subset X$ whose classes generate the middle homology $\mathrm{H}_{n}(X,\mathbbm{Z})$ of $X$ .
+Remark 1.4 .
+If $X$ is a curve then $m$ here is simply twice the genus of $X$ . If $X$ is a degree four surface then $m=22$ and if $X$ is a cubic threefold then $m=10$ . We recall the general formula in Remark 4.5 .
+Definition 1.5 .
+For any integer $\ell\geq 1$ and any homogeneous polynomial $p(x)\in\mathbbm{C}[x_{0},\dots,x_{n+1}]$ of degree $d\ell-n-2$ , the following complex valued vector is called a period vector of $X$ :
+$\frac{1}{2\pi\sqrt{-1}}\left(\int_{\tau(\gamma_{1})}\frac{p(x)}{f_{X}^{\ell}}\Omega,\dots,\int_{\tau(\gamma_{m})}\frac{p(x)}{f_{X}^{\ell}}\Omega\right)\in\mathbbm{C}^{m},$
+where $H_{n}(X,\mathbbm{Z})$ is freely generated by the $n$ -cycles $\{\gamma_{i}\}_{i=1}^{m}$ .
+Most of these integrals are redundant, since any two forms that differ by an exact form will give the same period vector. In fact, one can construct a finite set of forms:
+(1.1.2) $\omega_{i}:=\frac{p_{i}(x)}{f_{X}^{\ell_{i}}}\Omega,\quad i=1,\dots,N,$
+such that every other form $\frac{p(x)}{f_{X}^{\ell}}\Omega$ is a linear combination of $\omega_{i}$ modulo exact forms. In symbols, there are $a_{1},\dots,a_{N}\in\mathbbm{C}$ for which there is an equivalence modulo exact forms
+$\frac{p(x)}{f_{X}^{\ell}}\Omega\equiv a_{1}\frac{p_{1}(x)}{f_{X}^{\ell_{1}}}\Omega+\dots+a_{N}\frac{p_{N}(x)}{f_{X}^{\ell_{N}}}\Omega.$
+The procedure by which one such basis $\{\omega_{i}\}_{i=1}^{N}$ can be obtained, and the coefficients $a_{i}$ determined, is called the Griffiths–Dwork reduction [ Gri69 , Dwo62 , Lai16 ] .
+Remark 1.6 .
+In fact, $N=m$ when $n=\dim_{\mathbbm{C}}X$ is odd and $N=m-1$ when $n$ is even. This is because we are, in fact, computing a basis for the primitive cohomology which coincides with cohomology when $n$ is odd or has one fewer generator when $n$ is even (see Section 2.1 ).
+Definition 1.7 .
+Let $\{\gamma_{i}\}_{i=1}^{m}$ be a basis for the middle homology $\mathrm{H}_{n}(X,\mathbbm{Z})$ and $\{\omega_{i}\}_{i=1}^{N}$ a basis for the rational forms with poles along $X$ , modulo exact forms, as in ( 1.1.2 ). Then the following $m\times N$ matrix is called a period matrix of $X$ :
+$\frac{1}{2\pi\sqrt{-1}}\left(\int_{\tau(\gamma_{j})}\frac{p_{i}(x)}{f_{X}^{\ell_{i}}}\Omega\right)_{\begin{subarray}{c}i=1,\dots,N\\
+j=1,\dots,m\end{subarray}}.$
+Remark 1.8 .
+A remarkable observation of Griffiths [ Gri69 ] is that the pole order $\ell$ and Hodge filtration on cohomology are closely related (see Theorem 2.11 for a precise statement). This is what makes the period matrix of interest.
+Let us point out that the period matrix is of significantly greater value if the intersection matrix $(\gamma_{i}\cdot\gamma_{j})_{i,j=1}^{m}$ is also known. We are now ready to state the precise nature of the problem that we solve.
+Goal 1.9 .
+Given the defining polynomial $f_{X}$ of a smooth hypersurface $X\subset\mathbbm{P}^{n+1}$ , compute a period matrix as defined in Definition 1.7 and the intersection matrix $(\gamma_{i}\cdot\gamma_{j})_{i,j=1}^{m}$ .
+1.2. Computing periods directly from the definitions
+The existing algorithms which compute the periods of plane curves attack this problem directly by constructing cycles generating the homology on a given curve and taking the relevant integrals numerically [ DH01 , BSZ18 ] . The 1-cycles generating the homology of a plane curve $X\subset\mathbbm{P}^{2}$ are obtained by projecting $X$ to a coordinate axes $\mathbbm{P}^{1}$ , which realizes $X$ as a finite cover of $\mathbbm{P}^{1}$ , so that standard tools from topological covering theory may be used to compute the fundamental group $\pi_{1}(X)$ and therefore the middle homology $\mathrm{H}_{1}(X,\mathbbm{Z})$ [ TT84 ] .
+A similar technique could in principle be attempted in higher dimensions. For instance in [ EJ ] , a special case of surfaces is considered: K3 surfaces of rank 16 equipped with a double cover of the plane. There, explicit 2-cycles from the plane are lifted to the K3 surface. The intersection product is then determined numerically by repeated sampling.
+Replicating this approach in higher dimensions by giving explicit representations of $n$ -cycles generating the homology will likely be very difficult. We solve the problem by giving the cycles implicitly , carrying them over from simpler hypersurfaces in theory, and computing the values of the period integrals by solving ordinary differential equations of Picard–Fuchs type.
+1.3. Computing periods by homotopy
+Let us suppose that we can compute all the periods of another smooth hypersurface $Y=Z(f_{Y})\subset\mathbbm{P}^{n+1}$ of degree $d$ with respect to a basis $\gamma_{1}^{Y},\dots,\gamma_{m}^{Y}$ for the middle homology $\mathrm{H}_{n}(Y,\mathbbm{Z})$ of $Y$ . We will compute the periods of $X=Z(f_{X})$ from those of $Y$ by what one might call a period homotopy . That is, we will compute the periods of $X$ from those of $Y$ by deforming $Y$ into $X$ and tracing the value of the periods by ordinary differential equations. We will outline this construction in the remainder of the introduction and delegate some of the details to Section 3.2 .
+Construct a family of hypersurfaces $\mathcal{X}_{t}=Z(f_{t})\subset\mathbbm{P}^{n+1}$ varying algebraically with respect to a single complex parameter $t\in\mathbbm{C}$ such that $\mathcal{X}_{0}=Y$ and $\mathcal{X}_{1}=X$ . For instance, one could take $f_{t}=(1-t)f_{Y}+tf_{X}$ to be the defining equation of $\mathcal{X}_{t}$ . Except for finitely many values of $t$ in $\mathbbm{C}$ , the hypersurface $\mathcal{X}_{t}$ is smooth.
+Using Ehresmann’s fibration theorem we may identify the topological spaces underlying the hypersurfaces $\mathcal{X}_{t}$ along a path in the complex plane. We will choose this path so that it starts from $t=0$ and ends at $t=1$ while avoiding singular values of $t$ . In particular, such an identification gives an isomorphism between the homology groups $\mathrm{H}_{n}(Y,\mathbbm{Z})$ and $\mathrm{H}_{n}(\mathcal{X}_{t},\mathbbm{Z})$ for each $t$ along this path. This isomorphism is locally canonical, not depending on the choice of the path or of the identification of the topological spaces.
+Notation 1.10 .
+By slight abuse of notation, let us omit mention of the path and denote by $\gamma_{i}(t)\in\mathrm{H}_{n}(\mathcal{X}_{t},\mathbbm{Z})$ the homology class corresponding to $\gamma_{i}^{Y}$ via this isomorphism. In particular, the cycle classes $\gamma_{i}^{X}:=\gamma_{i}(1)$ for $i=1,\dots,m$ form a basis for the homology of $X$ .
+Remark 1.11 .
+The intersection product $(\gamma_{i}(t)\cdot\gamma_{j}(t))_{i,j}$ stays constant during deformation, so that we only need compute this intersection product on $Y$ .
+Remark 1.12 .
+The approach here of constructing $\gamma_{i}(t)$ is conceptually similar to the tracking of zeros of polynomial systems commonly employed in numerical algebraic geometry. An important distinction is that we do not actually carry out this tracking procedure and use only the existence of such $\gamma_{i}(t)$ . Nevertheless, if effective representations for the cycles $\gamma_{i}^{Y}$ are given, as we do in Section 4.1 , one could sample points on these cycles and carry these points via homotopy continuation methods (e.g. using Bertini [ Bat+13 ] or HomotopyContinuation.jl [ BT ] ) in order to get a point cloud representation of $\gamma_{i}(t)$ .
+Remark 1.13 .
+The basis $\gamma_{i}^{X}$ depends on the path chosen, however, only up to the discrete action of the monodromy group on homology. In particular, for the rest of the discussion, the choice of the path can be ignored as we will deal with the infinitesimal variation of periods.
+Let $p(x)\in\mathbbm{C}[x_{0},\dots,x_{n+1}]$ be of degree $d\ell-n-2$ for $\ell\geq 1$ . We will now describe how to compute the period vector:
+$\frac{1}{2\pi\sqrt{-1}}\left(\int_{\tau(\gamma^{X}_{1})}\frac{p(x)}{f_{X}^{\ell}}\Omega,\dots,\int_{\tau(\gamma^{X}_{m})}\frac{p(x)}{f_{X}^{\ell}}\Omega\right).$
+Define the following rational form varying with $t$ and having poles along $\mathcal{X}_{t}$ :
+(1.3.3) $\omega(t):=\frac{p(x)}{f_{t}^{\ell}}\Omega.$
+We can now define the following period function :
+(1.3.4) $\sigma(t):=\frac{1}{2\pi\sqrt{-1}}\left(\int_{\tau(\gamma_{1}(t))}\frac{p(x)}{f_{t}^{\ell}}\Omega,\dots,\int_{\tau(\gamma_{m}(t))}\frac{p(x)}{f_{t}^{\ell}}\Omega\right).$
+We will compute the value of interest, $\sigma(1)$ , by finding an ODE satisfied by $\sigma(t)$ and then determining the initial conditions $\sigma(0),\sigma^{(1)}(0),\sigma^{(2)}(0),\dots$ . From these, $\sigma(1)$ is found by numerical integration.
+Remark 1.14 .
+The strategy outlined here is remarkably similar to the deformation method used in the computation of zeta functions of hypersurfaces defined over finite fields [ PT15 ] , where one computes the matrix of the Frobenius endomorphism by deforming it from the Fermat hypersurface using $p$ -adic analysis.
+1.4. Finding the differential equations
+Classically, a differential equation satisfied by a period function is called a Picard–Fuchs equation . In more recent incarnations, it is also referred to as a Gauss–Manin connection . The Picard–Fuchs equations are central to geometry as well as mathematical physics [ CK99 ] . For a perspective from the side of arithmetic geometry, let us refer the interested reader to the landmark paper [ Kat70 ] . From a computational viewpoint, finding differential equations satisfied by integrals of functions is a heavily studied subject [ Chy00 , Kou10 ] . In particular, Lairez [ Lai16 ] has dedicated software which can compute the Picard–Fuchs equations of rational integrals.
+We will now sketch how the Picard–Fuchs equation for $\sigma(t)$ is found. Denote the differentiation by $t$ operator with $\partial_{t}$ . The standard observation here is that we can differentiate under the integral sign:
+$\partial_{t}^{k}\int_{\tau(\gamma_{i}(t))}\frac{p(x)}{f_{t}^{\ell}}\Omega=\int_{\tau(\gamma_{i}(t))}\partial_{t}^{k}\frac{p(x)}{f_{t}^{\ell}}\Omega.$
+Indeed, if $t^{\prime}$ is very close to $t$ then $\gamma_{i}(t)$ and $\gamma_{i}(t^{\prime})$ can be represented by cycles that are very close to one another. Then the tube $\tau(\gamma_{i}(t))$ encloses $\gamma_{i}(t^{\prime})$ and is homotopic to the tube $\tau(\gamma_{i}(t^{\prime}))$ . Therefore, the domain of integration can be fixed while differentiating $\sigma(t)$ .
+In particular, suppose $\mathcal{D}\in\mathbbm{C}(t)[\partial_{t}]$ is a differential operator such that
+(1.4.5) $\mathcal{D}\omega(t)\equiv 0,$
+where $\omega(t)$ is defined as in Equation ( 1.3.3 ) and equivalence is taken modulo exact forms. Then, the operator $\mathcal{D}$ annihilates the period function $\sigma(t)$ .
+The construction of an operator $\mathcal{D}$ satisfying ( 1.4.5 ) is equivalent to finding a $\mathbbm{C}(t)$ -linear relation between the Griffiths–Dwork reductions of the derivatives $\omega^{(k)}(t)$ , where the reduction is performed over the field $\mathbbm{C}(t)$ . Since these reduced forms must lie in a finite dimensional vector space, after finitely many differentiations and reductions we will find a $\mathbbm{C}(t)$ -linearly dependent set. The coefficients of the linear relation give $\mathcal{D}$ . We present additional details on the construction of the Picard–Fuchs equations in Section 2.5 .
+Remark 1.15 .
+In truth, these operations are algorithmic if, instead of $\mathbbm{C}$ , we work over an effective subfield of $\mathbbm{C}$ , where the equality of two elements can be checked in finite time. However, this is to be understood and will not be explicitly mentioned again. Our implementation works over the rational numbers but there are no significant hurdles to extending it to number fields.
+1.5. Computing the initial values
+It remains to find one smooth hypersurface $Y$ for each $n,d\geq 1$ for which we can compute the periods. Fixing $n$ and $d$ , let us denote by $Y$ the Fermat hypersurface cut out by the equation $f_{Y}:=x_{0}^{d}+\dots+x_{n}^{d}-x_{n+1}^{d}$ .
+The Fermat hypersurface has symmetries which we will exploit. In particular, the following automorphisms will be needed.
+Definition 1.16 .
+Let $\xi:=e^{\frac{2\pi\sqrt{-1}}{d}}$ be a $d$ -th root of unity. For each $\beta=(\beta_{0},\dots,\beta_{n+1})\in\mathbbm{Z}^{n+2}$ we define a translation $t^{\beta}:Y\to Y$ on $Y$ defined by scaling each of the coordinates by powers of $\xi$ as follows:
+$t^{\beta}:[x_{0},\dots,x_{n+1}]\mapsto[\xi^{\beta_{0}}x_{0},\dots,\xi^{\beta_{n+1}}x_{n+1}].$
+Notation 1.17 .
+In $Y$ there is an $n$ -cycle $S\subset Y$ , homeomorphic to a sphere, called the Pham cycle whose translates generate the relevant part of the homology (see Section 4.1 ).
+When $n$ is odd, the set of translates $\{t^{\beta}S\mid\beta\in\mathbbm{Z}^{n+2}\}$ of $S$ generates the homology $\mathrm{H}_{n}(Y,\mathbbm{Z})$ . In fact, we can find a finite subset $B\subset\mathbbm{Z}^{n+2}$ such that the set $\{t^{\beta}S\mid\beta\in B\}$ freely generates the homology. The determination of this subset $B$ relies on Corollary 4.8 .
+When $n$ is even, the Pham cycle and its translates do not generate the homology and we need one other cycle. Let $L$ be the image of the following linear map:
+(1.5.6) $\displaystyle\mathbbm{P}^{\frac{n}{2}}$ $\displaystyle\to\mathbbm{P}^{n+1}$ $\displaystyle[u_{0},\dots,u_{\frac{n}{2}}]$ $\displaystyle\mapsto[u_{0},\eta u_{0},u_{1},\eta u_{1},\dots,u_{\frac{n}{2}},\eta u_{\frac{n}{2}}],$
+where $\eta:=e^{\frac{\pi\sqrt{-1}}{d}}$ is a $d$ -th root of $-1$ . The translates of $S$ together with $L$ generate the middle homology of $Y$ , see Lemma 2.4 . Once again, using Corollary 4.8 , a finite subset $B\subset\mathbbm{Z}^{n+2}$ can be found algorithmically so that $\{t^{\beta}S\mid\beta\in B\}\cup\{L\}$ freely generates $\mathrm{H}_{n}(Y,\mathbbm{Z})$ .
+However, for period computations, this extra class $L$ is redundant. The periods over $t^{\beta}S$ will determine the periods over $L$ by simple linear algebra as we explain in Section 4.5 . In light of these statements, the following theorem allows for the computation of all periods on Fermat hypersurfaces.
+Notation 1.18 .
+Let $\Gamma(x)=\int_{0}^{\infty}e^{-t}t^{x-1}\mathrm{d}t$ denote the Euler gamma function.
+Theorem (Theorem 4.19 ) .
+Let $Y\subset\mathbbm{P}^{n+1}$ be the degree $d$ Fermat hypersurface given by the equation $f_{Y}=x_{0}^{d}+\dots+x_{n}^{d}-x_{n+1}^{d}$ . Let $\alpha\in\mathbbm{Z}_{>0}^{n+2}$ where $|\alpha|=\ell d$ for some $\ell\in\mathbbm{Z}_{>0}$ and let $\beta\in\mathbbm{Z}^{n+2}$ . Then we have:
+$\frac{1}{2\pi\sqrt{-1}}\int_{\tau(t^{\beta}S)}x_{0}^{a_{0}-1}\cdots x_{n+1}^{a_{n+1}-1}\frac{\Omega}{f_{Y}^{\ell}}=-\prod_{j=1}^{\ell-1}\left(1-\frac{a_{n+1}}{jd}\right)\prod_{i=0}^{n}\left(\frac{1-\xi^{-\alpha_{i}}}{d}\right)\frac{\prod_{i=0}^{n}\Gamma(\frac{\alpha_{i}}{d})}{\Gamma(\sum_{i=0}^{n}\frac{\alpha_{i}}{d})}\xi^{\alpha\cdot\beta},$
+where $\alpha\cdot\beta$ denotes the dot product $\sum_{i=0}^{n+1}\alpha_{i}\beta_{i}$ .
+Remark 1.19 .
+The left hand side appears symmetric with respect to the exponents $a_{i}$ , whereas the last exponent $a_{n+1}$ plays a very distinctive role on the right hand side. This is because the Pham cycle $S$ breaks the symmetry as its construction is performed on the affine chart $x_{n+1}=1$ .
+Remark 1.20 .
+In the case of curves, $n=1$ , this result was first obtained by Rohrlich in the appendix to Gross’ paper [ Gro78 ] . Later, Tretkoff [ Tre81 ] computed these values for surfaces, $n=2$ . It appears that the periods of the Fermat hypersurface for any dimension have been first computed by Deligne [ Del+82 , §I.7] , with a thorough treatise to appear in [ Mov , §15.2] . Combining these results with the residue computations in [ CG80 ] would then recover the equation above. Nevertheless, the formula relies on elementary analysis and we compute it in Section 4 .
+Remark 1.21 .
+The intersection products of the Pham cycles $t^{\beta}S$ are well known and attributed to Pham [ Pha65 ] . For a modern treatment see any one of [ AGZV88 , Mov , Loo10 ] .
+Now that we have explicit formulas for the periods of the degree $d$ Fermat hypersurface $Y\subset\mathbbm{P}^{n+1}$ , the periods of any other degree $d$ hypersurface $X\subset\mathbbm{P}^{n+1}$ can be expressed as initial value problems using the strategy outlined in Sections 1.3 and 1.4 . It remains to solve these initial value problems by numerical integration.
+1.6. Numerical integration
+The ODEs we obtain from the procedure outlined in Section 1.4 are typically huge. They require dedicated software to be integrated efficiently. We use Marc Mezzarobba’s analytic extension of the ore_algebra package in SageMath which has the added benefit of providing rigorous error bounds for the result [ Mez ] . As far as we are aware, no other software can handle ODEs that would take many pages to write down.
+Currently, the determination of the ODEs and of the initial conditions is fully automated via our implementation in Magma [ BCP97 ] . A simple script allows for the output to be integrated by Mezzarobba’s solver.
+Acknowledgments
+Bernd Sturmfels suggested this problem and provided guidance, support and motivation. Pierre Lairez generously made many expository and technical contributions to this project, in particular, he introduced me to LLL and to Mezzarobba’s work. I’ve also benefited from conversations with numerous other mathematicians. In particular, I would like to thank: Alex Degtyarev for introducing me to Pham cycles and answering related questions. Marc Mezzarobba for helpful comments on how to use his code. Mateusz Michałek for helping with Gröbner bases and combinatorics. Kristin Shaw for finding the paper which got this project off the ground. Lynn Chua for carefully reading through the first draft. In addition, I would like to thank Javier Fresan, Hossein Movasati and Jan Tuitman for valuable comments on the first version of this paper. Finally, heartfelt thanks to the referee for a careful reading of the manuscript and numerous suggestions for improvement.
+2. Foundational material
+In this section we will review the standard results that we rely on for a more detailed description of the period homotopy algorithm given in Section 3.2 . Let $X\subset\mathbbm{P}^{n+1}$ be a smooth degree $d$ hypersurface, defined as the zero locus of an irreducible polynomial $f_{X}\in\mathbbm{C}[x_{0},\dots,x_{n+1}]$ .
+2.1. Primitive (co)homology
+Understanding the homology and cohomology of $X$ is greatly simplified by passing to its complement $\mathbbm{P}^{n+1}\setminus X$ . However, by this passage we lose a small amount of information and describe the primitive (co)homology instead.
+Notation 2.1 .
+If $n=\dim_{\mathbbm{C}}X$ is even, let $h\in\mathrm{H}_{n}(X,\mathbbm{Z})$ be the class of the intersection $X\cap\Lambda$ where $\Lambda\subset\mathbbm{P}^{n+1}$ is a linear space of codimension $\frac{n}{2}$ . If $n$ is odd set $h=0$ .
+Recall that we have a non-degenerate intersection pairing:
+$\displaystyle\mathrm{H}_{n}(X,\mathbbm{Z})\times\mathrm{H}_{n}(X,\mathbbm{Z})$ $\displaystyle\to\mathbbm{Z}$ $\displaystyle(\gamma_{1},\gamma_{2})$ $\displaystyle\mapsto\gamma_{1}\cdot\gamma_{2},$
+which is alternating if $n$ is odd and symmetric if $n$ is even. On cohomology we have the dual cup product.
+Definition 2.2 .
+The subgroup of homology formed by cycle classes orthogonal to $h$ is called the primitive homology of $X$ and denoted:
+$\mathrm{PH}_{n}(X,\mathbbm{Z}):=\{\gamma\in\mathrm{H}_{n}(X,\mathbbm{Z})\mid\gamma\cdot h=0\}.$
+Similarly, the elements in cohomology $\mathrm{H}^{n}(X,\mathbbm{Z})$ which annihilate $h$ form the primitive cohomology of $X$ , denoted $\mathrm{PH}^{n}(X,\mathbbm{Z})$ . Define $\mathrm{PH}_{n}(X,\mathbbm{K})$ and $\mathrm{PH}^{n}(X,\mathbbm{K})$ in a similar fashion for $\mathbbm{K}$ a field.
+When $n$ is odd, primitive (co)homology coincides with (co)homology. When $n$ is even, $h\cdot h=d$ and thus $h\notin\mathrm{PH}_{n}(X,\mathbbm{Z})$ . However, we need to add more than just $h$ into the primitive homology in order to recover homology.
+Lemma 2.3 .
+When $n$ is even, there is a class $v\in\mathrm{PH}_{n}(X,\mathbbm{Z})$ such that $h\cdot v=1$ .
+Proof.
+By Ehresmann’s fibration theorem, any two hypersurfaces of degree $d$ and dimension $n$ are equivalent from a homological point of view. Therefore, we may assume that $X$ is the Fermat hypersurface. Then we may take $v$ to be the class of any linear space contained in $X$ , such as the one given in Equation ( 1.5.6 ). Clearly, $v\cdot h=1$ .
+∎
+Lemma 2.4 .
+When $n$ is even, the subgroup $\mathrm{PH}_{n}(X,\mathbbm{Z})\oplus\mathbbm{Z}\langle h\rangle$ has index $d$ in $\mathrm{H}_{n}(X,\mathbbm{Z})$ . For $v\cdot h=1$ we have $\mathrm{PH}_{n}(X,\mathbbm{Z})\oplus\mathbbm{Z}\langle v\rangle=\mathrm{H}_{n}(X,\mathbbm{Z})$ .
+Proof.
+Since $v\cdot h=1$ but $h\cdot h=d$ it is clear that $v\notin\mathrm{PH}_{n}(X,\mathbbm{Z})\oplus\mathbbm{Z}\langle h\rangle$ . On the other hand, given any class $u\in\mathrm{H}_{n}(X,\mathbbm{Z})$ we can define $u^{\prime}:=u-(u\cdot v)h\in\mathrm{PH}_{n}(X,\mathbbm{Z})$ and write $u=u^{\prime}+(u\cdot v)h\in\mathrm{PH}_{n}(X,\mathbbm{Z})\oplus\mathbbm{Z}\langle v\rangle$ . This implies that the inclusion $\mathrm{PH}_{n}(X,\mathbbm{Z})\oplus\mathbbm{Z}\langle v\rangle\hookrightarrow\mathrm{H}_{n}(X,\mathbbm{Z})$ is an isomorphism. In particular, $\mathrm{PH}_{n}(X,\mathbbm{Z})\oplus\mathbbm{Z}\langle h\rangle$ has index $d=\deg X$ in $\mathrm{H}_{n}(X,\mathbbm{Z})$ .
+∎
+Remark 2.5 .
+In homology with rational coefficients, $\mathrm{H}_{n}(X,\mathbbm{Q})$ , we have $h\cdot(v-\frac{1}{d}h)=0$ . Therefore, we can express $v$ as a sum $\frac{1}{d}h+\gamma$ where $\gamma\in\mathrm{PH}_{n}(X,\mathbbm{Q})$ .
+Let $U:=\mathbbm{P}^{n+1}\setminus X$ be the complement of $X$ . Recall that for any $n$ -cycle $\gamma\subset X$ we defined by $\tau(\gamma)\subset U$ the $(n+1)$ -cycle obtained by forming a thin tube, i.e., $S^{1}$ -bundle, over $\gamma$ . This induces the following map between homology groups:
+(2.1.7) $\displaystyle\mathrm{H}_{n}(X,\mathbbm{Z})$ $\displaystyle\to\mathrm{H}_{n+1}(U,\mathbbm{Z})$ $\displaystyle[\gamma]$ $\displaystyle\mapsto[\tau(\gamma)].$
+In cohomology, the corresponding map is:
+(2.1.8) $\displaystyle\mathrm{H}_{\dR}^{n+1}(U,\mathbbm{C})$ $\displaystyle\to\mathrm{H}^{n}(X,\mathbbm{C})$ $\displaystyle\omega$ $\displaystyle\mapsto(\gamma\mapsto\frac{1}{2\pi\sqrt{-1}}\int_{\tau(\gamma)}\omega).$
+Proposition 2.6 .
+The natural map $\mathrm{H}^{n+1}(U,\mathbbm{C})\to\mathrm{H}^{n}(X,\mathbbm{C})$ defined above establishes an isomorphism:
+$\mathrm{H}^{n+1}(U,\mathbbm{C})\overset{\sim}{\to}\mathrm{PH}^{n}(X,\mathbbm{C}).$
+Proof.
+This follows from the excision sequence in topology. See page 159 of [ Voi07 ] .
+∎
+2.2. Griffiths residues
+Let $V$ be the space of all holomorphic top forms on $U=\mathbbm{P}^{n+1}\setminus X$ , i.e., $V=\mathrm{H}^{0}(U,\Omega^{n+1}_{U/\mathbbm{C}})$ . Let us denote by $V_{\ell}\subset V$ the subspace of forms which extend to $\mathbbm{P}^{n+1}$ with a pole order at most $\ell$ on $X$ . In symbols, $V_{\ell}=\mathrm{H}^{0}(\mathbbm{P}^{n+1},\mathcal{O}_{\mathbbm{P}^{n+1}}(\ell[X]))$ . Then we have $V=\bigoplus_{\ell\geq 1}V_{\ell}$ .
+Remark 2.7 .
+Let us point out that any element in $V_{\ell}$ can be written as a quotient:
+$\frac{p}{f_{X}^{\ell}}\Omega,$
+where $p\in\mathbbm{C}[x_{0},\dots,x_{n+1}]$ is of degree $d\ell-n-2$ , $\Omega$ is the volume form on $\mathbbm{P}^{n+1}$ defined in Equation ( 1.1.1 ) and $f_{X}$ is the equation defining $X$ .
+Proposition 2.8 .
+The natural map $V\to\mathrm{H}^{n+1}(U,\mathbbm{C})$ is surjective. The kernel of this map is generated by exact forms in $V$ .
+Proof.
+This is a particular case of Theorem 6.4 [ Voi07 ] .
+∎
+Definition 2.9 .
+The composition of the maps $V\twoheadrightarrow\mathrm{H}^{n+1}(U,\mathbbm{C})\overset{\sim}{\to}\mathrm{PH}^{n}(X,\mathbbm{C})$ is called the residue map , and will be denoted by $\res:V\twoheadrightarrow\mathrm{PH}^{n}(X,\mathbbm{C})$ . The restriction of the residue map to $V_{\ell}$ will be denoted by $\res_{\ell}$ . Equations ( 2.1.7 ) and ( 2.1.8 ) imply the following identity:
+(2.2.9) $\int_{\gamma}\res\omega=\frac{1}{2\pi\sqrt{-1}}\int_{\tau(\gamma)}\omega,$
+for any $\gamma\in\mathrm{H}_{n}(X,\mathbbm{Z})$ and $\omega\in V$ .
+Definition 2.10 .
+A set of forms $\omega_{1},\dots,\omega_{N}\in V$ will be said to form a residue basis for $X$ if their residues $\res\omega_{1},\dots,\res\omega_{N}$ form a basis in $\mathrm{PH}^{n}(X,\mathbbm{C})$ .
+The cohomology of $X$ admits the Hodge decomposition $\mathrm{H}^{n}(X,\mathbbm{C})=\bigoplus_{k=0}^{n}\mathrm{H}^{n-k,k}(X,\mathbbm{C})$ . The corresponding Hodge filtration is denoted by:
+$F^{\ell}(\mathrm{H}^{n}(X,\mathbbm{C})):=\bigoplus_{k=0}^{\ell}\mathrm{H}^{n-k,k}(X,\mathbbm{C}).$
+This filtration on cohomology induces a filtration on the primitive cohomology by restriction:
+$F^{\ell}(\mathrm{PH}^{n}(X,\mathbbm{C})):=\mathrm{PH}^{n}(X,\mathbbm{C})\cap F^{\ell}(\mathrm{H}^{n}(X,\mathbbm{C})).$
+Theorem 2.11 .
+The residue map $\res_{\ell}:V_{\ell}\to\mathrm{PH}^{n}(X,\mathbbm{C})$ surjects onto $F^{\ell-1}(\mathrm{PH}^{n}(X,\mathbbm{C}))$ .
+Proof.
+This is Theorem 8.1 of [ Gri69 ] .
+∎
+Remark 2.12 .
+Notice that there are no exact forms in $V_{1}$ as the derivative of a rational form can not produce pole order one. Combined with the theorem above we get an isomorphism :
+$\res:V_{1}\overset{\sim}{\to}\mathrm{H}^{n,0}(\mathcal{X}_{t},\mathbbm{C})\hookrightarrow\mathrm{PH}^{n}(\mathcal{X}_{t},\mathbbm{C}).$
+2.3. Kernel of the residue map
+There is a finite procedure to maximally reduce an element in $V$ modulo the kernel of the residue map. This reduction procedure is based on the following two theorems. The first theorem states that we do not need infinitely many pole orders to describe the primitive cohomology of $X$ .
+Theorem 2.13 (Theorem 4.2 [ Gri69 ] ) .
+The restricted residue map $\res_{n+1}:V_{n+1}\to\mathrm{PH}^{n}(X,\mathbbm{C})$ is surjective where $n=\dim_{\mathbbm{C}}X$ .
+The second theorem makes the kernel of the residue map more explicit and is a strengthening of Proposition 2.8 above. Let $W_{\ell}=\mathrm{H}^{0}(\mathbbm{P}^{n+1},\Omega^{n}_{\mathbbm{P}^{n}/\mathbbm{C}}(\ell[X]))$ be the space of $n$ -forms on $\mathbbm{P}^{n+1}$ with pole order at most $\ell$ on $X$ . Once again, these can be viewed as holomorphic $n$ -forms on $U$ . We have the algebraic derivation map $\mathrm{d}:W\to V:\eta\mapsto\mathrm{d}\eta$ which allows us to write:
+$\mathrm{H}^{n+1}(U,\mathbbm{C})\simeq V/\mathrm{d}(W).$
+Theorem 2.14 (Theorem 4.3 [ Gri69 ] ) .
+For each $\ell\geq 1$ , the kernel of the restricted residue map $\res_{\ell}:V_{\ell}\to\mathrm{PH}^{n}(X,\mathbbm{C})$ is exactly the image of the derivation map $\mathrm{d}:W_{\ell-1}\to V_{\ell}$ .
+Remark 2.15 .
+It is clear that $\mathrm{d}(W_{\ell-1})$ must belong to the kernel of $\res_{\ell}$ . What is non-trivial here is that, if for some $k\geq\ell$ a form $\eta\in W_{k}$ has derivative $\mathrm{d}\eta$ in $V_{\ell}$ , then we can find $\tilde{\eta}\in V_{\ell-1}$ such that $\mathrm{d}\eta=\mathrm{d}\tilde{\eta}$ .
+2.4. Griffiths–Dwork reduction
+Given a form $\omega\in V$ we will describe the Griffiths–Dwork reduction on $\omega$ which modifies $\omega$ modulo the kernel of the residue map and puts it into a reduced form . The primary motivation for this reduction is Lemma 2.18 .
+Recall the nature of the elements in $V$ from Remark 2.7 . We will now describe the elements in $W$ , the holomorphic $n$ -forms on $\mathbbm{P}^{n+1}\setminus X$ . Let us use $\mathrm{d}x^{i,j}$ to refer to the $n$ -form $\mathrm{d}x_{0}\dots\widehat{\mathrm{d}x_{i}}\dots\widehat{\mathrm{d}x_{j}}\dots\mathrm{d}x_{n+1}$ , where hat denotes omission. A form in $\varphi\in W_{\ell}$ can be written as:
+(2.4.10) $\displaystyle\varphi$ $\displaystyle=\sum_{i<j}(-1)^{i+j}(x_{i}s_{j}(x)-x_{j}s_{i}(x))\frac{\mathrm{d}x^{i,j}}{f_{X}^{\ell}},$
+where $s_{i}\in\mathbbm{C}[x_{0},\dots,x_{n+1}]$ is homogeneous of degree $(\ell d-n-1)$ (see [ Gri69 ] for a derivation of this fact).
+Let us say that a form $\omega\in V$ has pole order $\ell$ if $\omega\in V_{\ell}$ but $\omega\notin V_{\ell-1}$ . Pole order induces a natural grading on $V$ . If $\omega\in V$ we will write $\omega=\sum_{i=1}^{r}\omega_{j}$ where $\omega_{j}$ is zero or has pole order $j$ , and the highest term $\omega_{r}$ is non-zero. Let us refer to $r$ as the pole order of $\omega$ . Similarly, we can grade $W$ by pole order.
+Notation 2.16 .
+Let $J(f_{X})=(\frac{\partial f_{X}}{\partial x_{0}},\dots,\frac{\partial f_{X}}{\partial x_{n+1}})$ in $\mathbbm{C}[x_{0},\dots,x_{n+1}]$ be the Jacobian ideal of $f_{X}$ . We will assume a Gröbner basis for $J(f_{X})$ is fixed once and for all, so that all remainder computations modulo $J(f_{X})$ are well defined.
+Given $\omega=\sum_{i=1}^{r}\omega_{i}\in V$ , for each $i=1,\dots,r$ write $\omega_{i}=p_{i}(x)\frac{\Omega}{f_{X}^{i}}$ where $p_{i}$ is a polynomial of degree $id-n-2$ not divisible by $f_{X}$ . Let $q_{r}$ be the remainder of $p_{r}$ modulo $J(f_{X})$ and find polynomials $s_{0},\dots,s_{n+1}$ satisfying:
+$p_{r}-q_{r}=\sum_{j=0}^{n+1}s_{j}\frac{\partial f_{X}}{\partial x_{j}}.$
+Define the polynomial $q_{r-1}=\frac{1}{r-1}\sum_{j=0}^{n+1}\frac{\partial s_{j}}{\partial x_{j}}$ . Then by Equation 2.4.10 we may conclude that $\omega$ is equivalent modulo exact forms to
+$\tilde{\omega}:=\frac{q_{r}\Omega}{f_{X}^{r}}+\frac{(p_{r-1}+q_{r-1})\Omega}{f_{X}^{r-1}}+\sum_{i=1}^{r-2}\omega_{i}.$
+The choice of the “coordinates” $s_{i}$ for the difference $p_{r}-q_{r}$ is not canonical and therefore the partially reduced form $\tilde{\omega}$ is not canonical. However, an application of Theorem 2.14 implies that any other choice of coordinates would yield a reduction that is equivalent to $\tilde{\omega}$ modulo exact forms of pole order $r-1$ . This difference will vanish in the next step of the reduction.
+Writing $\tilde{\omega}=\sum_{i=1}^{r}\tilde{\omega}_{i}$ , and $\tilde{\omega}_{i}=\frac{\tilde{p}_{i}\Omega}{f_{X}^{i}}$ , we can apply the same reduction method to the form $\tilde{\omega}_{r-1}$ . After repeated application, all terms in the pole decomposition have been put into a normal form with regards to $J(f_{X})$ .
+Definition 2.17 .
+The resulting form is denoted by $[\omega]_{\GD}$ and will be called a reduced form .
+Lemma 2.18 .
+Suppose $\vphantom{\omega}{}^{1}\omega,\dots,\vphantom{\omega}^{s}\omega$ are reduced forms in $V$ . Then the $\vphantom{\omega}{}^{i}\omega$ are linearly independent over $\mathbbm{C}$ if and only if the cohomology classes $\res\vphantom{\omega}^{i}\omega$ are linearly independent over $\mathbbm{C}$ .
+Proof.
+The “if” direction is trivial. We prove the other implication by proving its contrapositive. In fact, we will prove that any linear relation amongst the residues lifts to a linear relation on the reduced forms. Suppose $\sum_{i=1}^{s}a_{i}\res\vphantom{\omega}^{i}\omega=0$ for some $a_{i}\in\mathbbm{C}$ and define $\eta=\sum_{i=1}^{s}a_{i}\vphantom{\omega}^{i}\omega=\sum_{j=1}^{r}\eta_{j}$ where $r$ is the maximal pole order amongst all $\vphantom{\omega}{}^{i}\omega$ . We will show by descending induction on pole order that $\eta_{j}=0$ for all $j$ . Since $\res\eta=0$ , we can reduce the pole order of $\eta$ modulo the kernel of the residue map. This means that the highest order term $\eta_{r}=\frac{p_{r}\Omega}{f^{r}}$ must satisfy $p_{r}\in J(f_{X})$ . On the other hand, the highest order terms of $\vphantom{\omega}{}^{i}\omega$ are all in normal form with respect to $J(f_{X})$ and thus a linear combination belongs to $J(f_{X})$ if and only if the linear combination is 0, implying $p_{r}=0$ . We may now proceed to pole order $r-1$ , and since $\eta_{r}=0$ , $\res\eta=0$ implies $\eta_{r-1}\in J(f_{X})$ . We may thus repeat the argument for all terms $\eta_{j}$ .
+∎
+Let $R$ be the polynomial ring $\mathbbm{C}[x_{0},\dots,x_{n+1}]$ . We will denote by $R_{s}\subset R$ the subspace of homogeneous degree $s$ polynomials in $R$ . For a homogeneous ideal $I\subset R$ , we denote by $I_{s}$ the intersection $I\cap R_{s}$ . Define the following vector space:
+$S=\bigoplus_{\ell\geq 1}R_{d\ell-n-2}/J(f_{X})_{d\ell-n-2}.$
+Observe that $S\subset R/J(f_{X})$ is finite dimensional since $Z(f_{X})$ is smooth.
+Let $p_{1},\dots,p_{N}\in\mathbbm{C}[x_{0},\dots,x_{n+1}]$ be homogeneous polynomials which descend to a basis on $S$ . For each $i$ , let $\ell_{i}$ be the positive integer satisfying $\deg p_{i}=d\ell_{i}-n-2$ . Define the forms
+$\omega_{i}:=\frac{p_{i}}{f^{\ell_{i}}}\Omega,\quad i=1,\dots,N.$
+Proposition 2.19 .
+The forms $\omega_{1},\dots,\omega_{N}$ form a residue basis for $X$ , see Definition 2.10 .
+Proof.
+This follows from Lemma 2.18 above and the observation that none of the $\omega_{i}$ can be reduced any further. See also Proposition 6.2 in [ Voi07 ] .
+∎
+Remark 2.20 .
+For convenience, we explained the Griffiths–Dwork reduction over $\mathbbm{C}$ . However, the reduction algorithm works over any field of characteristic 0. We need the restriction on the characteristic because of the division required during the reduction process.
+2.5. Picard–Fuchs equations
+Fix an integer $n>0$ and let $f\in\mathbbm{C}[s][x_{0},\dots,x_{n+1}]$ be a homogeneous polynomial of degree $d$ with coefficients which are polynomial in the variable $s$ , further assume that the coefficients of $f$ are relatively prime. For $t\in\mathbbm{C}$ we will write $f_{t}:=f|_{s=t}$ , $\mathcal{X}_{t}:=Z(f_{t})\subset\mathbbm{P}^{n+1}$ and $U_{t}:=\mathbbm{P}^{n+1}\setminus\mathcal{X}_{t}$ . Let us assume that $\mathcal{X}_{t}$ is smooth for generic $t$ .
+Fix a non-zero polynomial $p\in\mathbbm{C}[x_{0},\dots,x_{n+1}]$ of degree $d\ell-n-2$ where $\ell\geq 1$ is an integer. Define the following holomorphic form on $U_{t}$ :
+$\omega(t):=\frac{p(x)}{f_{t}^{\ell}}\Omega.$
+We will now describe how to find the Picard–Fuchs equation corresponding to $\omega(t)$ .
+Recall that we denote by $\partial_{t}$ the differentiation by $t$ operator. Let $\omega^{(k)}(t):=\partial^{k}_{t}\omega(t)$ be the $k$ -th derivative of $\omega(t)$ with respect to $t$ . For any $k=0,1,\dots$ the Griffiths–Dwork reduction $[\omega^{(k)}(t)]_{\GD}$ of the $k$ -th derivative has pole order bounded by $n+1$ due to Theorem 2.13 . In particular, the reductions of these infinitely many derivatives live in a finite dimensional $\mathbbm{C}(t)$ -vector space.
+Let $\delta\geq 1$ be the smallest integer for which there is a linear linear relation:
+(2.5.11) $[\omega(t)^{(\delta)}]_{\GD}+a_{\delta-1}(t)[\omega(t)^{(\delta-1)}]_{\GD}+\dots+a_{0}(t)[\omega(t)]_{\GD}=0,$
+where $a_{i}(t)\in\mathbbm{C}(t)$ are rational functions in $t$ .
+Notation 2.21 .
+Let $\mathcal{D}=\partial_{t}^{\delta}+\sum_{i=0}^{\delta-1}a_{i}(t)\partial_{t}^{i}\in\mathbbm{C}(t)[\partial_{t}]$ be the corresponding differential operator.
+Lemma 2.22 .
+Modulo exact forms, we have the following equivalence:
+$\mathcal{D}\omega(t)\equiv 0.$
+Proof.
+Indeed, in Equation ( 2.5.11 ) we may simply substitute $[\omega^{(k)}(t)]_{\GD}\equiv\omega^{(k)}(t)$ for each $k=0,\dots,\delta$ .
+∎
+Definition 2.23 .
+The ODE constructed above, $\mathcal{D}=0$ , is called the Picard–Fuchs equation corresponding to the form $\omega$ .
+From now on assume that $\mathcal{X}_{0}$ is a smooth hypersurface. Furthermore, we will assume that a basis for the primitive homology is fixed around $t=0$ , which we will denote by $\{\gamma_{i}(t)\}_{i=1}^{m}\subset\mathrm{PH}_{n}(\mathcal{X}_{t},\mathbbm{Z})$ . As in the introduction ( 1.3.4 ), define the period function associated to $\omega(t)$ :
+(2.5.12) $\sigma(t):=\left(\int_{\gamma_{1}}\res\omega(t),\dots,\int_{\gamma_{m}}\res\omega(t)\right),$
+and the individual periods $\sigma_{i}(t)=\int_{\gamma_{i}}\res\omega(t)$ .
+Lemma 2.24 .
+The operator $\mathcal{D}$ defined above is the minimal annihilating differential operator for the period function $\sigma(t)$ .
+Proof.
+Suppose $\mathcal{D}^{\prime}\in\mathbbm{C}(t)[\partial_{t}]$ is another monic operator annihilating $\sigma(t)$ with order no greater than the order of $\mathcal{D}$ . Then the form $\res(\mathcal{D}^{\prime}\omega)$ integrates to 0 over all $\gamma_{i}(t)$ . But $\gamma_{i}(t)$ span the primitive homology, which is dual to the primitive cohomology to which $\res\omega$ belongs. This forces $\res(\mathcal{D}^{\prime}\omega)=0$ and thus $[\mathcal{D}^{\prime}(\partial_{t})\omega]_{\GD}=0$ . By definition of $\mathcal{D}$ we must have $\mathcal{D}=\mathcal{D}^{\prime}$ .
+∎
+The coefficients of $\mathcal{D}$ may have poles at $t=0$ . However, the poles at $t=0$ are always mild, which for us means that the space of solutions of $\mathcal{D}=0$ is generated by holomorphic functions around $t=0$ . Before we start this proof, define the following space of functions generated by periods associated to $\omega$ :
+$\mathcal{L}=\mathbbm{C}\langle\sigma_{i}(t)\mid i=1,\dots,m\rangle.$
+Proposition 2.25 .
+The solution space of $\mathcal{D}=0$ near $t=0$ is $\mathcal{L}$ . In particular, all solutions of this ODE are holomorphic at $t=0$ .
+Proof.
+By construction, $\mathcal{D}$ annihilates the vector $\sigma(t)=(\sigma_{1}(t),\dots,\sigma_{m}(t))$ . Therefore, $\mathcal{L}$ is contained in the solution space of $\mathcal{D}=0$ . This implies $\dim_{\mathbbm{C}}\mathcal{L}\leq\delta$ .
+On the other hand, minimality of $\mathcal{D}$ implies that the derivatives $\sigma(t),\sigma(t)^{(1)},\dots,\sigma(t)^{(\delta-1)}$ are not linearly dependent over $\mathbbm{C}(t)$ . Any linear relation satisfied by the entries of $\sigma(t)$ would continue to be satisfied by the entries of the derivatives of $\sigma(t)$ . In particular, all the derivatives $\sigma^{(k)}(t)$ must lie in a fixed sub-space of $\mathbbm{C}^{m}$ having dimension $\dim\mathcal{L}$ . This forces $\dim_{\mathbbm{C}}\mathcal{L}\geq\delta$ completing the proof.
+∎
+Remark 2.26 .
+Numerous properties of Picard–Fuchs equations are explored in depth in the book [ AGZV88 ] . The previous proof is adapted from that of Theorem 12.2.1 in loc. cit.
+2.6. Computing the initial conditions
+Since the Picard–Fuchs equation $\mathcal{D}=0$ of degree $\delta$ defined in Notation 2.21 may have a singularity at $t=0$ , the first $\delta$ derivatives of $\sigma(t)$ at $t=0$ may not be sufficient to start integration. Nevertheless, Proposition 2.25 implies that we can find a basis for the solution space whose power series expansions near $t=0$ will have the following leading terms:
+$t^{u_{1}},t^{u_{2}},\dots,t^{u_{\delta}},$
+where $u_{i}$ ’s are non-negative integers satisfying $0\leq u_{1}<u_{2}<\dots<u_{\delta}$ . These integers are readily computed, as we will now show.
+Evaluating a differential operator $\mathcal{D}^{\prime}\in\mathbbm{C}(t)[\partial_{t}]$ on $t^{a}$ for some indeterminate $a$ and expanding the result in power series around $t=0$ gives an expression of the form
+$\mathcal{D}(t^{a})=\iota_{\mathcal{D}}(a)t^{k}+\text{higher order terms.}$
+Definition 2.27 .
+The coefficient of the lowest order term appearing in $\mathcal{D}^{\prime}(t^{a})$ is a polynomial $\iota_{\mathcal{D}}(a)$ which is called the indicial polynomial of $\mathcal{D}^{\prime}$ at $t=0$ .
+Lemma 2.28 .
+The integers $u_{1},\dots,u_{\delta}$ are precisely the roots of the indicial equation of $\mathcal{D}$ .
+Proof.
+It is clear that each $u_{i}$ must be a root of the indicial equation. There can be no other root since the indicial equation of $p$ has the same degree as $\mathcal{D}$ .
+∎
+To start integrating our Picard–Fuchs equation $\mathcal{D}=0$ , we need only compute the following integrals:
+$\sigma_{i}^{(k)}(0)=\int_{\gamma_{i}}\res\omega^{(k)}(0),\,\quad k\in\{u_{1},\dots,u_{\delta}\},\,i=1,\dots,m.$
+3. The algorithm
+Let $X=Z(f_{X})\subset\mathbbm{P}^{n+1}$ be a smooth hypersurface of degree $d$ . We want to compute a period matrix for $X$ . The algorithm outlined in the introduction gives this period matrix in theory by deforming $X$ to the Fermat hypersurface $Z(\sum_{i=0}^{n+1}x_{i}^{d})$ . However, we can get better performance by making full use of the inductive nature of the algorithm. In this section, we will give a more effective strategy and clarify some of the steps that were only sketched in the introduction.
+Roughly, what works well is to approach $X$ by a sequence of hypersurfaces $Z(g_{0}),\dots,Z(g_{n+1})$ where $g_{r+1}:=f_{X}$ , each of the hypersurfaces $Z(g_{i})$ are smooth, each consecutive pair of hypersurfaces $(Z(g_{i}),Z(g_{i+1}))$ are “close to each other” and we start with $Z(g_{0})$ of Fermat type .
+Definition 3.1 .
+A hypersurface is called of Fermat type if its defining equation is a sum of powers with arbitrary coefficients,
+$c_{0}x_{0}^{d}+\dots+c_{n+1}x_{n+1}^{d},$
+where $c_{i}\in\mathbbm{C}\setminus 0$ for all $i$ .
+The notion of being “close together” is measured by the size of the support of $g_{i+1}-g_{i}$ in the following sense.
+Definition 3.2 .
+The support of a polynomial $p$ is the set of monomials which appear with non-zero coefficient in $p$ .
+Once the hypersurfaces $Z(g_{i})$ are constructed, the periods of $Z(g_{1})$ can be deduced from the periods of the Fermat type hypersurface $Z(g_{0})$ , and the periods of $Z(g_{2})$ deduced from the periods of $Z(g_{1})$ , etc. We will give heuristics on how to construct a sequence $(g_{0},\dots,g_{r+1})$ which improves performance in Section 3.1 .
+We mean by period homotopy the process of determining a period matrix for one hypersurface from the period matrix of another hypersurface. We give details on how to perform period homotopy in Section 3.2 .
+3.1. Constructing a good sequence
+In theory, one may apply period homotopy to any sequence of smooth hypersurfaces. However, in practice, some sequences give vastly superior performance over others. We describe our method of constructing a sequence which tends to perform well.
+We start with $g_{0}=\sum_{i=0}^{n+1}c_{i}x_{i}^{d}$ whose coefficients $c_{i}\in\mathbbm{C}\setminus\{0\}$ are designed to match the coefficients of $f_{X}$ as closely as possible: If the monomial $x_{i}^{d}$ appears with non-zero coefficient in $f_{X}$ then we will take $c_{i}$ to be this coefficient. Otherwise, we will randomly generate $c_{i}$ such that its order of magnitude matches the size of the coefficients of $f_{X}$ . The rest of the sequence is constructed inductively, by following the set of heuristics below.
+Heuristics 3.3 .
+Guiding heuristics while constructing the polynomial $g_{i}$ from $g_{i-1}$ :
+(1)
+The support of $f_{X}-g_{i}$ must be strictly contained in the support of $f_{X}-g_{i-1}$ .
+(2)
+The support of $g_{i}-g_{i-1}$ should be small.
+(3)
+The support of $g_{i}$ should be small.
+Note that the first heuristic guarantees that the process terminates. The second heuristic makes sure that the derivatives of forms defined over the family $(1-t)g_{i-1}+tg_{i}$ do not get unnecessarily complicated. The third heuristic is intended to make the partial derivatives of $g_{i}$ simple, which plays a role in the Griffiths–Dwork reduction.
+These heuristics are crude. There may be different paths from $g_{0}$ to $f_{X}$ with the size of the relevant supports equal at each step, but giving very different results in terms of the complexity of the Picard–Fuchs equations (see Definition 5.3 ). As a compromise, we facilitate discovery by randomizing the construction process.
+We implemented a randomized greedy algorithm, whose details will not be given here, but the code is available in the source where the function is called BreakingPath 2 2 2 https://github.com/emresertoz/PeriodSuite/suite.mag .
+Remark 3.4 .
+A theoretical investigation of what makes a good sequence should be interesting in its own right and, in particular, would be of immense value for this algorithm. See Section 5 for examples demonstrating the impact of making a good choice for a path of deformation.
+3.2. Period homotopy
+Let $X=Z(f_{X})$ and $Y=Z(f_{Y})$ be smooth hypersurfaces in $\mathbbm{P}^{n+1}$ of degree $d$ , with $f_{X}$ and $f_{Y}$ reduced. Suppose that $\mathcal{P}_{Y}$ is a period matrix of $Y$ computed using an ordered residue basis $\omega_{Y}:=(\tilde{\omega}_{1},\dots,\tilde{\omega}_{N})$ , see Definition 2.10 for this notion. The particular homology basis used in the computation of $\mathcal{P}_{Y}$ is irrelevant.
+We will now give an algorithm which takes as input the tuple $(f_{X},f_{Y},\mathcal{P}_{Y},\omega_{Y})$ and gives as output a tuple $(\mathcal{P}_{X},\omega_{X})$ where $\mathcal{P}_{X}$ is a period matrix of $X$ computed using an ordered residue basis $\omega_{X}$ .
+It will be convenient to use the following notation throughout, so as to avoid computing pole orders explicitly within the text.
+Notation 3.5 .
+Let $p,f\in\mathbbm{C}[x_{0},\dots,x_{n+1}]$ be homogeneous polynomials such that $\deg p=d\ell f-n-2$ where $\ell$ is a positive integer. Then we will define the following form:
+$\varphi(p,f):=\frac{p}{f^{\ell}}\Omega.$
+We linearly extend this map to allow for non-homogeneous $p$ .
+Step 1: Finding a simultaneous residue basis
+Let us recall some notation from Section 2 . We define $R$ to be the polynomial ring $\mathbbm{C}[x_{0},\dots,x_{n+1}]$ , $R_{s}\subset R$ the subspace of homogeneous degree $s$ polynomials in $R$ . For a homogeneous ideal $I$ in $R$ , $I_{s}$ is the intersection $I\cap R_{s}$ . As in Notation 2.16 we will use $J(f)$ to denote the Jacobian ideal of a polynomial $f$ .
+Definition 3.6 .
+Let $p_{1},\dots,p_{N}\in R$ be polynomials such that the sets of forms $\{\varphi(p_{i},f_{X})\mid i=1,\dots,N\}$ and $\{\varphi(p_{i},f_{Y})\mid i=1,\dots,N\}$ are residue bases for $X$ and $Y$ respectively. Then we will call $\{p_{1},\dots,p_{N}\}$ a simultaneous residue basis for $X$ and $Y$ .
+Using Proposition 2.19 we can find a simultaneous residue basis for $X$ and $Y$ . This requires that we find, for each $\ell=1,\dots,n+1$ , a set of polynomials in $R_{d\ell-n-2}$ which descend to bases in both of the following vector spaces:
+•
+$R_{d\ell-n-2}/J(f_{X})_{d\ell-n-2}$ ,
+•
+$R_{d\ell-n-2}/J(f_{Y})_{d\ell-n-2}$ .
+This is a problem in linear algebra and is readily solved.
+Remark 3.7 .
+Heuristically, a basis consisting of polynomials supported on as few monomials as possible tend to give faster performance during the computation of the differential equations. In general, there is no simultaneous residue basis for $X$ and $Y$ consisting only of monomials. However, a basis consisting of a mixture of monomial and binomial terms can always be found and this is what the function CompatibleCohomologyBasis in PeriodSuite finds.
+Step 2: Computing the Picard–Fuchs equations
+Consider the family of hypersurfaces $\mathcal{X}_{t}\subset\mathbbm{P}^{n+1}$ defined by $f_{t}=(1-t)f_{Y}+tf_{X}$ with parameter $t\in\mathbbm{C}$ . For each $i=1,\dots,N$ let $\omega_{i}(t)=\varphi(p_{i},f_{t})$ , where $p_{1},\dots,p_{N}$ form a simultaneous residue basis for $X$ and $Y$ .
+For each $i=1,\dots,N$ , use the construction in Section 2.5 to obtain the Picard–Fuchs equation $\mathcal{D}_{i}\in\mathbbm{C}(t)[\partial_{t}]$ of $\omega_{i}(t)$ .
+Step 3: Initial conditions
+With $\mathcal{D}_{i}\in\mathbbm{C}(t)[\delta_{t}]$ the Picard–Fuchs equation of $\omega_{i}(t)$ , we will now compute the initial conditions for the associated period function ${}^{i}\sigma(t)$ , defined as in Equation ( 2.5.12 ).
+Let $u_{1},\dots,u_{k}$ be the roots of the indicial equation of $\mathcal{D}_{i}$ . As explained in Section 2.6 the initial conditions we need are ${}^{i}\sigma^{(u_{j})}(0)$ for $j=1,\dots,k$ . These are the period vectors associated to $\omega_{i}^{(u_{j})}(0)$ on $Y$ .
+Since we are given a residue basis $\tilde{\omega}_{1},\dots,\tilde{\omega}_{N}$ as input, we may express $\omega_{i}^{(u_{j})}(0)$ in terms of these basis elements by working with reduced forms. Fixing $i$ and $j$ , suppose now that $a_{1},\dots,a_{N}\in\mathbbm{C}$ are computed such that:
+$\omega_{i}^{(u_{j})}(0)\equiv a_{1}\tilde{\omega}_{1}+\dots+a_{N}\tilde{\omega}_{N},$
+with equivalence being modulo exact forms.
+We know the associated period vector for each of the forms in the residue basis; they are the rows of $\mathcal{P}_{Y}$ . Therefore, the linear expression of $\omega_{i}^{(u_{j})}(0)$ computed above allows us to compute the corresponding period vector:
+${}^{i}\sigma^{(u_{j})}(0)=\mathcal{P}_{Y}\begin{bmatrix}a_{1}\\
+\vdots\\
+a_{N}\end{bmatrix}.$
+Performing this operation for all $j$ gives us all of the initial conditions required to integrate $\mathcal{D}_{i}$ .
+Remark 3.8 .
+Of course, when $Y$ is a Fermat type hypersurface, we do not need the period matrix for $Y$ . It is faster to use the formula given in Theorem 4.19 .
+Step 4: Numerical integration
+Construct a path $h:[0,1]\to\mathbbm{C}$ such that $h(0)=0$ and $h(1)=1$ , with the additional constraint that the $\mathcal{X}_{h(u)}$ is smooth for every $u\in[0,1]$ .
+Remark 3.9 .
+To satisfy the last requirement, we need to determine the values of $t$ for which $\mathcal{X}_{t}$ is singular (or, determine a non-disconnecting set containing these singular values). A direct attack would be to compute the singular values of $f_{t}$ by elimination theory. This methods is potentially expensive, but works well in practice. The second method would be to compute the poles of the coefficients of $\mathcal{D}_{i}$ for each $i$ . This second method is simpler to execute, but gives many more points than just the singular fibers of the family $\mathcal{X}_{t}$ , making it harder to construct $h$ . A Voronoi cell decomposition can be used to find a path that stays as far away from the singularities as possible, improving the time of integration. 3 3 3 We implemented both path finding schemes in PeriodSuite .
+We now need to integrate each $\mathcal{D}_{i}$ over the path $h$ using the initial conditions computed in Step 3. The result of this integration will form the $i$ -th row of the matrix $\mathcal{P}_{X}$ .
+Remark 3.10 .
+The integration of $\mathcal{D}_{i}$ for each $i$ should be performed using the same path $h$ . Otherwise, one risks computing each row of $\mathcal{P}_{X}$ using a different homology basis!
+Output
+Return $\mathcal{P}_{X}$ and the residue basis $\{\varphi(p_{i},f_{X})\mid i=1,\dots,N\}$ .
+3.3. Classical periods
+We need the period matrix for the intermediate hypersurfaces used to approach $X$ in order to perform period homotopy. However, since we are primarily interested in the Hodge structure on a variety, we do not need all of the period matrix on the target hypersurface $X$ .
+Definition 3.11 .
+The period of a rational form with pole order $\ell\leq\lceil\frac{n}{2}\rceil$ over $X$ will be called a classical period of $X$ . The portion of the period matrix formed by elements of the residue basis whose reductions have pole order $\ell\leq\lceil\frac{n}{2}\rceil$ will be called a classical period matrix of $X$ .
+The notation is justified by allusion to curves and surfaces. In the case of curves, classically, the periods that were studied are only those corresponding to pole order $\ell=1$ , which is sufficient for geometric applications. In the case of surfaces, again, one only considers pole order $\ell=1$ : for instance one studies the period vector of a K3 surface rather than its $22\times 21$ period matrix.
+When we are computing the periods of a sequence of hypersurfaces with target $X$ , it can be much faster to compute only the classical periods of $X$ . The modification to the period homotopy need only be made in the following sense: the period matrices of intermediate hypersurfaces have to be computed as usual, but at the step when the periods of $X$ are computed, we determine and integrate only the Picard–Fuchs equations of residue basis elements with pole order $\ell\leq\lceil\frac{n}{2}\rceil$ .
+4. Periods of the Fermat hypersurface
+Let $f_{Y}=x_{0}^{d}+\dots+x_{n}^{d}-x_{n+1}^{d}$ and $Y:=Z(f_{Y})\in\mathbbm{P}^{n+1}$ be the corresponding Fermat hypersurface . The hypersurface $Y$ is simple enough to be studied in depth and, therefore, serves as our base point for period homotopy. We can scale each $x_{i}^{d}$ by a non-zero constant and the results of this section will carry through, see Section 4.4 .
+4.1. Pham cycles
+Fix the following root of unity $\xi=e^{\frac{2\pi\sqrt{-1}}{d}}$ . Let $G\subset\aut(Y)$ be the sub-group of automorphisms of $Y$ generated by scaling the coordinates by $\xi$ . To be more explicit, let $R=\mathbbm{Z}[G]$ be the corresponding group ring and $\mathbbm{Z}[t_{0},\dots,t_{n+1}]$ a polynomial ring. We will associate to $t_{i}$ the following action:
+$[x_{0},\dots,x_{i},\dots,x_{n+1}]\mapsto[x_{0},\dots,\xi x_{i},\dots,x_{n+1}].$
+This defines a map
+$\mathbbm{Z}[t_{0},\dots,t_{n+1}]\to R,$
+where the kernel is given by the ideal $K$ generated by the following $n+3$ elements:
+$t_{0}\cdots t_{n+1}-1,\quad t_{i}^{d}-1,\,i=0,\dots,n+1.$
+We will thus make the following identification without further mention:
+$\mathbbm{Z}[t_{0},\dots,t_{n+1}]/K\simeq R.$
+Note that we can write $t_{n+1}$ as $(t_{0}\cdots t_{n})^{-1}=t_{0}^{d-1}\cdots t_{n}^{d-1}$ so we can eliminate $t_{n+1}$ when necessary; for instance, when we pass to the affine chart $x_{n+1}\neq 0$ of $\mathbbm{P}^{n+1}$ .
+Let $U\subset\mathbbm{P}^{n+1}$ be the affine chart $x_{n+1}=1$ and $Y^{o}:=Y\cap U\subset Y$ be the corresponding locus, i.e., $Y^{o}=\{(x_{0},\dots,x_{n})\mid x_{0}^{d}+\dots+x_{n}^{d}=1\}$ .
+Definition 4.1 .
+Let $D:=\{(s_{0},\dots,s_{n})\mid s_{i}\in[0,1]\subset\mathbbm{R},\,s_{0}^{d}+\dots+s_{n}^{d}=1\}\subset Y^{o}$ .
+Remark 4.2 .
+The space $D$ is homeomorphic to the $n$ -simplex $s_{0}+\dots+s_{n}=1$ .
+Let $S:=(1-t_{0}^{-1})\cdots(1-t_{n}^{-1})D$ , which is to be viewed as an $n$ -chain in $Y^{o}$ . By a straightforward computation, one can check that the boundary $\partial S$ is zero, thus $[S]\in\mathrm{H}_{n}(Y^{o},\mathbbm{Z})$ . Since $G$ acts on $Y$ as well as $Y^{o}$ , we may view $\mathrm{H}_{n}(Y^{o},\mathbbm{Z})$ and $\mathrm{H}_{n}(Y,\mathbbm{Z})$ as $R=\mathbbm{Z}[G]$ modules via the induced covariant action on homology.
+Notation 4.3 .
+Define the $R$ -module homomorphism $\varphi:R\to\mathrm{H}_{n}(Y^{o},\mathbbm{Z})$ given by $1\mapsto[S]$ .
+Theorem 4.4 (Theorem 1 [ Pha65 ] ) .
+The morphism $\varphi$ is surjective, with kernel given by:
+$\ker\varphi=(1+t_{i}+\dots+t_{i}^{d-1}\mid i=0,\dots,n).$
+Remark 4.5 .
+By standard arguments, one can show that the middle homology $\mathrm{H}_{n}(Y,\mathbbm{Z})$ of a degree $d$ hypersurface in $\mathbbm{P}^{n+1}$ is torsion-free and of rank
+$\sum_{i=0}^{n}(-1)^{i}{n+2\choose i}d^{n+1-i}+(-1)^{n+1}2\left\lceil\frac{n}{2}\right\rceil.$
+Any cycle in $\gamma\in\mathrm{H}_{n}(Y^{o},\mathbbm{Z})$ can be viewed as a cycle in $\mathrm{H}_{n}(Y,\mathbbm{Z})$ , but more is true: $\gamma$ will not intersect the hyperplane class. Therefore, the natural inclusion map $Y^{o}\to Y$ defines a map $\mathfrak{j}:\mathrm{H}_{n}(Y^{o},\mathbbm{Z})\to\mathrm{PH}_{n}(Y,\mathbbm{Z})$ . Furthermore, $\mathfrak{j}$ is surjective since any primitive cycle in $Y$ can be arranged so as not to intersect the hyperplane section $x_{0}=0$ .
+We will need the following explicit description of the primitive cohomology. We learned this statement from an earlier draft of [ DS16 ] but the final version no longer contains it. We take the liberty to repeat it here and give a different proof.
+Notation 4.6 .
+Let $J$ be the ideal of $R$ generated by $(1+t_{i}+\dots+t_{i}^{d-1}\mid i=0,\dots,n+1)$ . Notice that $J$ has one more generator than the kernel of $\varphi$ given in Theorem 4.4 .
+Definition 4.7 .
+Let $M$ be a $\mathbbm{Z}$ -module. A submodule $N$ in a module $M$ is called primitive if $M/N$ is torsion-free. The primitive closure (or saturation ) of $N$ , denoted $\pcl(N)$ , is the smallest primitive submodule containing $N$ .
+Corollary 4.8 .
+Composing the map $\varphi$ with the surjection $\mathfrak{j}:\mathrm{H}_{n}(Y^{o},\mathbbm{Z})\twoheadrightarrow\mathrm{PH}_{n}(Y,\mathbbm{Z})$ defines a surjective map $R\to\mathrm{PH}_{n}(Y,\mathbbm{Z}):1\mapsto[S]$ . The kernel of this map is
+$\ker(\mathfrak{j}\circ\varphi)=\pcl(J),$
+where $\pcl$ denotes the primitive closure of the ideal in $R$ viewed as a $\mathbbm{Z}$ -submodule.
+Proof.
+The morphism $R\to\mathrm{PH}_{n}(Y,\mathbbm{Z})$ is $G$ -equivariant by design. Therefore its kernel must be a $G$ -invariant ideal. Combining this observation with Theorem 4.4 we conclude that the kernel contains $J$ . On the other hand, $\mathrm{PH}_{n}(Y,\mathbbm{Z})$ is torsion-free which means that the kernel must contain the primitive closure of $J$ .
+To show that the kernel cannot contain anything else we simply compute the dimension of $\mathrm{PH}_{n}(Y,\mathbbm{Q})$ using the formula given in Remark 4.5 and see that it equals the dimension of $(R/\pcl(J))\otimes_{\mathbbm{Z}}\mathbbm{Q}$ .
+∎
+4.2. Making the residue map explicit
+Pick $\alpha:=(a_{0},\dots,a_{n+1})\in\mathbbm{Z}_{>0}^{n+2}$ such that $|\alpha|=\ell d$ for an integer $\ell$ . Recall $f_{Y}=x_{0}^{d}+\dots+x_{n}^{d}-x_{n+1}^{d}$ and $Y=Z(f_{Y})\subset\mathbbm{P}^{n+1}$ . We define:
+(4.2.13) $\omega_{\alpha}:=x_{0}^{a_{0}-1}\dots x_{n+1}^{a_{n+1}-1}\frac{\Omega}{f_{Y}^{\ell}}.$
+Recall Griffiths’ residue map from Section 2.2 :
+$\res:\bigoplus_{\ell\geq 1}\mathrm{H}^{0}(\omega_{\mathbbm{P}^{n+1}}(\ell[Y]))\to\mathrm{PH}^{n}(Y,\mathbbm{C}).$
+In this section we will make this residue map explicit, by associating to $\omega_{\alpha}$ a meromorphic form $\eta_{\alpha}$ on $Y$ . The poles of $\eta_{\alpha}$ will be positioned along a hyperplane section of $Y$ , so that $\eta_{\alpha}$ represents a primitive cohomology class on $Y$ .
+Remark 4.9 .
+A general treatment of the residue map appears in [ CG80 ] from which explicit formulas like the ones below may be derived algebraically.
+Lemma 4.10 .
+Let $\lambda\in\mathbbm{C}\setminus\{0\}$ be a non-zero number, $a\in\mathbbm{Z}_{>0}$ and $0<\varepsilon\ll 1$ . Then, we have the following residue formula:
+$\frac{1}{2\pi i}\int_{|z-\lambda|=\varepsilon}\frac{z^{a-1}\mathrm{d}z}{(\lambda^{d}-z^{d})^{\ell}}=\frac{(-1)^{\ell}}{d^{\ell}(\ell-1)!}\prod_{j=1}^{\ell-1}(a-jd)\lambda^{a-\ell d}.$
+Proof.
+Since $\lambda$ is non-zero and $\varepsilon$ is small, we can choose a branch of the $d$ -th root function such that the substitution $z=\lambda u^{1/d}$ is well defined, where $u$ is restricted to a neighbourhood of 1. After performing this substitution, the integrand obtains a form suitable for applying Cauchy’s differentiation formula and the result follows 4 4 4 We thank the mathoverflow user GH from MO for spotting this simple proof. .
+∎
+Notation 4.11 .
+Let $c_{d,\ell,a}$ be the value of the integral given in Lemma 4.10 with $\lambda=1$ .
+Definition 4.12 .
+A tuple $\alpha=(a_{0},\dots,a_{n+1})\in\mathbbm{Z}^{n+2}_{>0}$ satisfying $\sum_{i=0}^{n+1}a_{i}\equiv 0\allowbreak\mkern 10.0mu({\operator@font mod}\,\,d)$ will be called an admissible index . For an admissible index $\alpha$ we define the form:
+$\eta_{\alpha}:=\left.\left(x_{0}^{a_{0}-1}\cdots x_{n-1}^{a_{n-1}-1}x_{n}^{a_{n}-d}\mathrm{d}x_{0}\cdots\mathrm{d}x_{n-1}\right)\right|_{Y}.$
+Proposition 4.13 .
+For an admissible index $\alpha$ , we have an equivalence modulo exact forms:
+$\res\omega_{\alpha}\equiv c_{d,\ell,a_{n+1}}\eta_{\alpha}.$
+Proof.
+In order to end up with poles that are favorably positioned, we will begin working in the affine chart $U_{n}:=\{x_{n}\neq 0\}\subset\mathbbm{P}^{n+1}$ and later pass to the affine chart $U_{n+1}:=\{x_{n+1}\neq 0\}\subset\mathbbm{P}^{n+1}$ . Let $u_{i}=\frac{x_{i}}{x_{n}}$ denote the coordinate functions on $U_{n}$ . We then have:
+$\omega_{\alpha}|_{U_{n}}=\frac{u_{0}^{a_{0}-1}\cdots u_{n-1}^{a_{n-1}-1}u_{n+1}^{a_{n+1}-1}}{(u_{0}^{d}+\dots+u_{n-1}^{d}+1-u_{n+1}^{d})^{\ell}}\mathrm{d}u_{0}\dots\mathrm{d}u_{n-1}\mathrm{d}u_{n+1}.$
+On the open locus where $u_{n+1}\neq 0$ , the tangent vector $\frac{\partial}{\partial u_{n+1}}$ does not belong to the tangent space of $Y$ . Therefore we can construct a tubular neighbourhood around $\tilde{Y}:=Y\cap\{x_{n}x_{n+1}\neq 0\}$ by using an $S^{1}$ -fibration $\pi:\tau(\tilde{Y})\to\tilde{Y}$ where $\tau(\tilde{Y})\subset\mathbbm{P}^{n+1}\setminus Y$ and each fiber of $\pi$ is a (small) circle in the direction of $\frac{\partial}{\partial u_{n+1}}$ .
+Integrating $\omega_{\alpha}$ along this $S^{1}$ -fibration, we can push it down to a form on $\tilde{Y}$ which we will denote by $\pi_{!}\omega_{\alpha}$ . Fix a point $p=[u_{0},\dots,u_{n-1},1,u_{n+1}]\in Y$ and notice that $u_{n+1}^{d}=u_{0}^{d}+\dots+u_{n-1}^{d}+1$ . The integral over the fiber of $\pi:\tau(\tilde{Y})\to\tilde{Y}$ over $p$ will give:
+$\pi_{!}\omega_{\alpha}|_{p}=u_{0}^{a_{0}-1}\cdots u_{n-1}^{a_{n-1}-1}\left(\int_{|z-u_{n+1}|<\varepsilon}\frac{z^{a_{n+1}-1}\mathrm{d}z}{(u_{n+1}^{d}-z^{d})^{\ell}}\right)\mathrm{d}u_{0}\dots\mathrm{d}u_{n-1},$
+for small $\varepsilon>0$ . Now we use Lemma 4.10 to conclude:
+$\pi_{!}\omega_{\alpha}|_{p}=c_{d,\ell,a_{n+1}}u_{0}^{a_{0}-1}\cdots u_{n-1}^{a_{n-1}-1}u_{n+1}^{a_{n+1}-\ell d}\mathrm{d}u_{0}\dots\mathrm{d}u_{n-1}.$
+Due to the severity of the poles at $u_{n+1}=0$ we change coordinates to the affine chart $U_{n+1}:=\{x_{n+1}\neq 0\}\subset\mathbbm{P}^{n+1}$ . Let us denote by $v_{i}=\frac{x_{i}}{x_{n+1}}$ the coordinate functions on $U_{n+1}$ . Naturally, $v_{n+1}=1$ and $v_{n}u_{i}=v_{i}$ for $i=0,\dots,n+1$ . By mere substitution, and using the identity $a_{0}+\dots+a_{n+1}=\ell d$ , we have:
+$u_{0}^{a_{0}-1}\cdots u_{n-1}^{a_{n-1}-1}u_{n+1}^{a_{n+1}-\ell d}=v_{0}^{a_{0}-1}\cdots v_{n-1}^{a_{n-1}-1}v_{n}^{a_{n}+n}.$
+On the other hand, a straightforward computation reveals that the volume form changes in the following way:
+$\mathrm{d}u_{0}\dots\mathrm{d}u_{n+1}=v_{n}^{-n-d}\mathrm{d}v_{0}\cdots\mathrm{d}v_{n-1},$
+where we used both of the following identities on the hypersurface $Y$ : $v_{0}^{d}+\dots+v_{n}^{d}=1$ and $\mathrm{d}v_{n}=\frac{v_{0}^{d-1}}{v_{n}^{d-1}}\mathrm{d}v_{0}+\dots+\frac{v_{n-1}^{d-1}}{v_{n}^{d-1}}\mathrm{d}v_{n-1}$ .
+Putting these two together gives us the desired result. Note that the tubular neighbourhood gets infinitely thin as we approach the locus $v_{n}=0$ . Nevertheless, we can extend our representation of $\pi_{!}\omega_{\alpha}$ to the locus $v_{n}=0$ simply because it has no poles there, as can be verified by substituting $\mathrm{d}v_{i}=\frac{v_{n}^{d-1}}{v_{i}^{d-1}}\mathrm{d}v_{n}+\dots$ for any one of the $v_{i}$ appearing in the volume form.
+∎
+Combining Section 2.2 with Proposition 4.13 we conclude that a generating set for the primitive cohomology $\mathrm{PH}^{n}(Y,\mathbbm{C})$ is given by the set of forms $\eta_{\alpha}$ as $\alpha$ ranges through admissible indices.
+4.3. Residues over Pham cycles
+Recall from Section 4.1 that $D=\{(s_{0},\dots,s_{n})\mid s_{i}\in[0,1],s_{0}^{d}+\dots+s_{n}^{d}=1\}\subset Y^{o}$ and $S=(1-t_{0}^{-1})\cdots(1-t_{n}^{-1})D$ is the Pham cycle generating the primitive integral homology $\mathrm{PH}_{n}(Y,\mathbbm{Z})$ under the action of the group ring $R=\mathbbm{Z}[t_{0},\dots,t_{n+1}]$ .
+Notation 4.14 .
+For a given integer sequence $\beta=(\beta_{0},\dots,\beta_{n+1})\in\mathbbm{Z}^{n+2}$ denote by $t^{\beta}$ the element $t_{0}^{\beta_{0}}\cdots t_{n+1}^{\beta_{n+1}}$ of $R$ .
+Then for any $\beta$ and any admissible $\alpha$ we wish to compute the integral:
+$\sigma_{\alpha,\beta}:=\int_{t^{\beta}S}\eta_{\alpha},$
+where $\eta_{\alpha}$ is given in Definition 4.12 .
+Let $\Gamma(x)=\int_{0}^{\infty}e^{-t}t^{x-1}\mathrm{d}t$ denote the Euler gamma function. Recall the identity ( [ Art64 , pg. 19] ):
+(4.3.14) $\displaystyle\int_{0}^{1}t^{a-1}(1-t)^{b-1}\mathrm{d}t$ $\displaystyle=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)},\quad a,b\in\mathbbm{R}_{+}.$
+Lemma 4.15 .
+The integral of $\eta_{\alpha}$ over $D$ has the following value:
+$\int_{D}\eta_{\alpha}=\frac{\prod_{i=0}^{n}\Gamma(\frac{\alpha_{i}}{d})}{d^{n}\Gamma(\sum_{i=0}^{n}\frac{\alpha_{i}}{d})}.$
+Proof.
+For $s\in[0,1]\subset\mathbbm{R}$ the positive $d$ -th root of $s$ is well defined and will be denoted by $s^{\frac{1}{d}}$ . We will make use of this fact without further mention in the following substitutions.
+With the understanding that empty product equals 1, and for real coordinates $(s_{0},\dots,s_{n})\in D$ we introduce the following variables inductively:
+$u_{i}:=\frac{s_{i}^{d}}{\prod_{j=0}^{i-1}(1-u_{j})},\quad i=0,\dots,n-1.$
+We now have:
+$\displaystyle s_{i}$ $\displaystyle=u_{i}^{\frac{1}{d}}\prod_{j=0}^{i-1}(1-u_{i})^{\frac{1}{d}},\quad i=0,\dots,n-1.$
+By induction on $n$ one can see that:
+$s_{n}^{d}=1-s_{0}^{d}-\dots-s_{n-1}^{d}=\prod_{i=0}^{n-1}(1-u_{i}).$
+The differentials $\mathrm{d}s_{i}$ can be expressed in terms of the differentials $\mathrm{d}u_{j}$ for $j\leq i$ in the following manner:
+$\mathrm{d}s_{i}=\frac{1}{d}u_{i}^{\frac{1}{d}-1}\prod_{j=0}^{i-1}(1-u_{j})^{\frac{1}{d}}\mathrm{d}u_{i}+\dots,$
+where we omitted the terms involving $\mathrm{d}u_{j}$ ’s for $j<i$ since they will be killed when taking the volume form. Indeed, the volume form can now be written as:
+$\mathrm{d}s_{0}\cdots\mathrm{d}s_{n-1}=\frac{1}{d^{n}}\left(\prod_{i=0}^{n-1}u_{i}^{\frac{1}{d}-1}(1-u_{i})^{\frac{n-i-1}{d}}\right)\mathrm{d}u_{0}\cdots\mathrm{d}u_{n-1}.$
+Putting everything together, we get:
+$\eta_{\alpha}|_{D}=\frac{1}{d^{n}}\prod_{i=0}^{n-1}\left(u_{i}^{\frac{\alpha_{i}}{d}-1}(1-u_{i})^{\frac{\sum_{j=i+1}^{n}\alpha_{j}}{d}-1}\right)\mathrm{d}u_{0}\cdots\mathrm{d}u_{n-1}.$
+We have successfully separated the variables in the integrand, therefore we have the following equality:
+$\int_{D}\eta_{\alpha}=\frac{1}{d^{n}}\prod_{i=0}^{n-1}\left(\int_{0}^{1}u_{i}^{\frac{\alpha_{i}}{d}-1}(1-u_{i})^{\frac{\sum_{j=i+1}^{n}\alpha_{j}}{d}-1}\mathrm{d}u_{i}\right).$
+Substituting the identity in Equation 4.3.14 we get a telescoping product, giving us the claimed result.
+∎
+For integer sequences $\alpha=(\alpha_{0},\dots,\alpha_{n+1})$ , $\beta=(\beta_{0},\dots,\beta_{n+1})$ let $\alpha\cdot\beta=\sum_{i=0}^{n+1}\alpha_{i}\beta_{i}$ .
+Lemma 4.16 .
+For admissible $\alpha$ and any $\beta$ we have:
+$\int_{t^{\beta}D}\eta_{\alpha}=\xi^{\alpha\cdot\beta}\int_{D}\eta_{\alpha}.$
+Proof.
+This follows at once by the change of variables $(t^{\beta})^{*}\eta_{\alpha}$ .
+∎
+Proposition 4.17 .
+For any admissible $\alpha$ and any $\beta$ we have:
+$\int_{t^{\beta}S}\eta_{\alpha}=\xi^{\alpha\cdot\beta}\left(\frac{\prod_{i=0}^{n}\left((1-\xi^{-\alpha_{i}})\Gamma(\frac{\alpha_{i}}{d})\right)}{d^{n}\Gamma(\sum_{i=0}^{n}\frac{\alpha_{i}}{d})}\right).$
+Proof.
+Recalling $S=(1-t_{0}^{-1})\cdots(1-t_{n}^{-1})D$ , this follows from Lemmas 4.15 and 4.16 .
+∎
+Remark 4.18 .
+This formula also appears in [ Del+82 , §I.7] and [ Mov , §15.2] .
+We recall here that for an integer sequence $\alpha=(a_{0},\dots,a_{n+1})\in\mathbbm{Z}^{n+2}_{>0}$ such that $|\alpha|=\ell d$ we defined the meromorphic form
+(4.3.15) $\omega_{\alpha}=\frac{x_{0}^{a_{0}-1}\cdots x_{n+1}^{a_{n+1}-1}}{(x_{0}^{d}+\dots x_{n}^{d}-x_{n+1}^{d})^{\ell}}\Omega,$
+where $\Omega$ is the volume form on $\mathbbm{P}^{n+1}$ defined in Equation ( 1.1.1 ). Combining Proposition 4.17 with Proposition 4.13 we now obtain the following result.
+Theorem 4.19 .
+Let $\alpha,\beta\in\mathbbm{Z}_{>0}^{n+2}$ where $|\alpha|=\ell d$ for some $\ell\in\mathbbm{Z}_{>0}$ . Then we have:
+$\int_{t^{\beta}S}\res\omega_{\alpha}=-\prod_{j=1}^{\ell-1}\left(1-\frac{a_{n+1}}{jd}\right)\prod_{i=0}^{n}\left(\frac{1-\xi^{-\alpha_{i}}}{d}\right)\frac{\prod_{i=0}^{n}\Gamma(\frac{\alpha_{i}}{d})}{\Gamma(\sum_{i=0}^{n}\frac{\alpha_{i}}{d})}\xi^{\alpha\cdot\beta}.$
+4.4. Changing the type of the Fermat curve
+For a sequence of non-zero complex numbers $\mathfrak{c}:=(c_{0},\dots,c_{n+1})$ we may want to take our initial Fermat hypersurface to be cut out by:
+$f_{\mathfrak{c}}:=c_{0}x_{0}^{d}+\dots+c_{n+1}x_{n+1}^{d}.$
+Then the integrals given in Theorem 4.19 change slightly, which we record here for convenience.
+Our standard choice of Fermat hypersurface is $f_{(1,\dots,1,-1)}$ which we will continue to denote by $f_{Y}$ . For $i=0,\dots,n$ let $\mu_{i}\in\mathbbm{C}$ be a $d$ -th root of $c_{i}$ and let $\mu_{n+1}\in\mathbbm{C}$ be a $d$ -th root of $-c_{n+1}$ . Defining $\varphi:\mathbbm{P}^{n+1}\to\mathbbm{P}^{n+1}:[x_{0},\dots,x_{n+1}]\mapsto[\mu_{0}^{-1}x_{0},\dots,\mu_{n+1}^{-1}x_{n+1}]$ , we get an isomorphism:
+$\varphi|_{Z(f_{Y})}:Z(f_{Y})\overset{\sim}{\to}Z(f_{\mathfrak{c}}).$
+We will use the basis of $\mathrm{PH}_{n}(Z(f_{\mathfrak{c}}),\mathbbm{Z})$ obtained as the image of the basis we just constructed for $\mathrm{PH}_{n}(Y,\mathbbm{Z})$ using Pham cycles.
+Let us write $\omega_{\alpha,\mathfrak{c}}$ for the rational form defined as in ( 4.3.15 ) but with the denominator $f_{\mathfrak{c}}^{\ell}$ instead of $f_{Y}^{\ell}$ . Then the result of Theorem 4.19 need only be modified by scaling the integration via $\prod_{i=0}^{n+1}\mu_{i}^{-a_{i}}$ :
+(4.4.16) $\int_{\varphi(\gamma)}\res\omega_{\alpha,\mathfrak{c}}=\int_{\gamma}\res\varphi^{*}\omega_{\alpha,\mathfrak{c}}=\left(\prod_{i=0}^{n+1}\mu_{i}^{-a_{i}}\right)\int_{\gamma}\res\omega_{\alpha}.$
+4.5. From primitive to entire homology
+When $n$ is odd, homology agrees with primitive homology. However, when $n$ is even we need to add an extra class to primitive homology to generate homology. For this section assume $n$ is even.
+As demonstrated in Lemma 2.4 we may add the class of a linear space contained in $Y$ . We picked $L$ introduced as the image of the map in Equation ( 1.5.6 ) for our implementation. However, the rest of this section is independent of which linear space is chosen.
+Let us denote by $[L]$ the homology class of $L$ . Furthermore, let us denote by $\gamma_{\beta}$ the homology class of $t^{\beta}S$ in $\mathrm{PH}_{n}(Y,\mathbbm{Z})$ . Using Corollary 4.8 , pick a subset $B\subset\mathbbm{Z}^{n+2}$ such that $\{\gamma_{\beta}\mid\beta\in B\}$ freely generates $\mathrm{PH}_{n}(Y,\mathbbm{Z})$ .
+As mentioned in Remark 2.5 , with $h$ defined as in Notation 2.1 , we may write $[L]=\frac{1}{d}h+\gamma_{L}$ where $\gamma_{L}\in\mathrm{PH}_{n}(Y,\mathbbm{Q})$ . Since the residues $\res\omega_{\alpha}$ are in the primitive cohomology, they annihilate the class $h$ . Therefore, we have the equality:
+$\int_{[L]}\res\omega_{\alpha}=\int_{\gamma_{L}}\res\omega_{\alpha}.$
+In particular, the period of $L$ can be computed without taking any new integrals. We need only determine the expression of $\gamma_{L}$ in terms of $\gamma_{\beta}$ for $\beta\in B$ .
+Write $\gamma_{L}=\sum_{\beta\in B}a_{\beta}\gamma_{\beta}$ for $a_{\beta}\in\mathbbm{Q}$ and let $a=[a_{\beta}]_{\beta\in B}$ be the row vector formed by these coefficients. Let $b=[\gamma_{L}\cdot\gamma_{\beta}]_{\beta\in B}$ be the row vector formed by intersecting $L$ with the basis elements, note that $\gamma_{L}\cdot\gamma_{\beta}=[L]\cdot\gamma_{\beta}$ for all $\beta\in B$ . Finally, let $M=[\gamma_{\beta}\cdot\gamma_{\beta^{\prime}}]_{\beta,\beta^{\prime}\in B}$ be the intersection matrix on primitive cohomology. Then, evidently, we have:
+(4.5.17) $a=b\cdot M^{-1}.$
+It remains to compute the various intersection products. For the intersection product on Pham cycles, see any one of [ AGZV88 , Mov , Loo10 ] . The intersection product of Pham cycles with linear spaces are computed in [ DS16 ] .
+Remark 4.20 .
+If we deform the Fermat hypersurface $Y$ to another hypersurface $X$ and carry the basis of homology $\{\gamma_{\beta}\mid\beta\in B\}\cup\{[L]\}$ during this deformation, then the linear relation computed in Equation ( 4.5.17 ) remains constant. Therefore, the periods of deformations of $L$ can be computed simply from the periods of deformations of $\gamma_{\beta}$ ’s.
+5. Examples
+In this section we will demonstrate the performance of our algorithm and compare it with other algorithms in the cases of curves. We will also take this opportunity to show how complexity of the problem changes when the path of deformation is broken down into small, preferably monomial, steps (see also Section 3 ).
+The implementation of our algorithm is called PeriodSuite and is available here 5 5 5 https://github.com/emresertoz/PeriodSuite . All running times refer to the CPU time on a laptop (MacBook Pro 2016, 2.6 GHz Intel Core i7).
+Remark 5.1 .
+We recall here that for our target hypersurfaces we will only compute as many periods as necessary to determine the Hodge structure. We called these classical periods and explained the distinction in Section 3.3 .
+5.1. Comparing period matrices of curves
+We will compare the period matrices we get from PeriodSuite against the ones we get from the periodmatrix function in the package algcurves [ DP11 ] of Maple.
+Both algcurves and PeriodSuite use the same basis of differential forms, at least up to permutation. But we do not have control over the homology bases used to compute the period matrices. Thus, when we run either algorithm we find two approximate period matrices $M$ and $N$ which appear very different but for which we expect to have an invertible $2g\times 2g$ integer matrix $B$ such that $MB=N$ . A standard application of LLL allows us to find small integer matrices that approximately solve this system.
+If the entries in the matrix $B$ are very small compared to the precision available in $M,N$ ; and if the matrix $MB$ is very close to $N$ , we may be quite sure that the period matrices approximated by both programs are the same after a change of basis in homology by the matrix $B$ .
+The function ChangeHomologyBasis in PeriodSuite implements the procedure outlined above. We use this implementation in the examples below where the computation of the change of homology basis $B$ is practically instant.
+Remark 5.2 .
+We compare our algorithm against algcurves [ DP11 ] because, at the time of writing, we were not aware of RiemannSurfaces [ BSZ18 ] and abelfunctions [ SD16 ] did not work in SageMath 8.1. Unfortunately, as numerical integration is slow in Maple, algcurves is the slowest of the three giving us an unfair advantage. Nevertheless, we feel the comparison serves well to illustrate the weaknesses and strengths of our algorithm.
+5.2. Elliptic curves
+We will begin with smooth plane cubics so that we may display the Picard–Fuchs equations we get. For higher genera, they will be too big to print. The distinction between a straight deformation path and a deformation path broken into monomial steps is well illustrated by the display size of the corresponding ODEs.
+Random sparse cubic
+Let $f_{1}=-5x^{3}-2xz^{2}+y^{3}+7yz^{2}$ , which defines an elliptic curve with $j$ -invariant
+$-\frac{10536960}{323761}.$
+We deform periods from the Fermat curve $f_{0}=-5x^{3}+y^{3}+z^{3}$ . If we deform $f_{0}$ to $f_{1}$ directly, we need to integrate the following Picard–Fuchs equation:
+$D^{2}+\frac{3t^{8}-\frac{5154331}{323761}t^{7}+\frac{74810025}{5180176}t^{6}+\frac{721635}{647522}t^{5}-\frac{4510245}{5180176}t^{4}+\frac{75510}{323761}t^{3}-\frac{2025}{5180176}t^{2}+\frac{2025}{647522}t-\frac{6075}{5180176}}{t^{9}-\frac{2564243}{647522}t^{8}+\frac{14301993}{5180176}t^{7}+\frac{308115}{647522}t^{6}-\frac{2016975}{5180176}t^{5}+\frac{33705}{323761}t^{4}+\frac{70875}{5180176}t^{3}-\frac{2025}{323761}t^{2}+\frac{6075}{5180176}t}D+\\
+\frac{\frac{3}{4}t^{7}-\frac{12924595}{2590088}t^{6}+\frac{26678799}{5180176}t^{5}+\frac{1034475}{5180176}t^{4}-\frac{90795}{647522}t^{3}+\frac{80685}{2590088}t^{2}-\frac{6075}{5180176}t+\frac{2025}{5180176}}{t^{9}-\frac{2564243}{647522}t^{8}+\frac{14301993}{5180176}t^{7}+\frac{308115}{647522}t^{6}-\frac{2016975}{5180176}t^{5}+\frac{33705}{323761}t^{4}+\frac{70875}{5180176}t^{3}-\frac{2025}{323761}t^{2}+\frac{6075}{5180176}t},$
+which takes 0.01 seconds to find using our PeriodSuite and 0.4 seconds to integrate with oa--analytic to 20 digits. The resulting period vector $M_{1}$ is given below, truncated to 10 digits:
+$M_{1}\sim[0.2547540432-0.4890903559\sqrt{-1},0.2547540432+0.4890903559\sqrt{-1}].$
+The $j$ -invariant of this period vector agrees to $16$ digits with the exact $j$ -invariant of the curve.
+Alternatively, we can define the following sequence of curves:
+$\displaystyle g_{0}$ $\displaystyle=-5x^{3}+y^{3}+z^{3}$ $\displaystyle g_{1}$ $\displaystyle=-5x^{3}-2xz^{2}+y^{3}+z^{3}$ $\displaystyle g_{2}$ $\displaystyle=-5x^{3}-2xz^{2}+y^{3}$ $\displaystyle g_{3}$ $\displaystyle=-5x^{3}-2xz^{2}+y^{3}+7yz^{2}.$
+which changes only one monomial at a time. Let us write $G_{i}=(1-t)g_{i-1}+tg_{i}$ for $i=1,2,3$ . In general, breaking the path like this results in a significant improvement in speed. In this case, there is not much room for improvement but the ODEs are noticeably simpler. Let us recall from Section 3.3 that we need to compute the entire period matrix for each of the intermediate curves, but not for the last curve. Therefore, there are two ODEs to integrate for each of $G_{1}$ and $G_{2}$ but we need only integrate one for $G_{3}$ :
+$G_{1}:$ $D+\frac{16t^{2}}{32t^{3}+135}$ $D^{2}+\frac{112t^{3}-270}{32t^{4}+135t}D$ $G_{2}:$ $D+\frac{45t-45}{135t^{2}-270t+167}$ $D^{2}+\frac{360t^{2}-720t+328}{135t^{3}-405t^{2}+437t-167}D$ $G_{3}:$ $D^{2}+\frac{5145t^{2}}{1715t^{3}-8}D+\frac{5145t}{6860t^{3}-32}$
+.
+It takes a second in total to compute these five ODEs and to integrate them. This is slower than the first approach by half a second, due to general overhead, but it is clear from the nature of the ODEs that the second approach will be favorable for more complicated examples. The result of the integration gives a 20 digit period vector $M_{2}$ , which is given below truncated to 10 digits:
+$M_{2}\sim[0.2547540432+0.4890903559\sqrt{-1},-0.2547540432+0.4890903559\sqrt{-1}].$
+Note that $M_{2}$ is slightly different from $M_{1}$ due to monodromy. Finally, algcurves takes a little over 3 seconds to compute $M_{3}$ to 20 digits, which is given below truncated to 10 digits:
+$M_{3}\sim[-0.5095080865,-0.2547540432-0.4890903559\sqrt{-1}].$
+Using ChangeHomologyBasis we find matrices $B_{12}$ and $B_{13}$ such that $M_{1}\sim M_{2}B_{12}$ and $M_{1}\sim M_{3}B_{13}$ with error less than $10^{-18}$ , where:
+$B_{12}=\begin{bmatrix}0&1\\
+-1&-1\end{bmatrix}\qquad B_{13}=\begin{bmatrix}-1&0\\
+1&-1\end{bmatrix}.$
+Random cubic curve
+We state the computation times for a randomly generated cubic:
+$f_{1}:=4x^{3}+5x^{2}y+4x^{2}z-7xy^{2}+4xyz+7xz^{2}-8y^{3}-4yz^{2}+3z^{3}.$
+We take $f_{0}=4x^{3}-8y^{3}+3z^{3}$ as the initial point of our deformation and compute the periods to 20 digits of precision.
+The straight path from $f_{0}$ to $f_{1}$ took 0.15 seconds for the computation of the ODEs and 2.45 seconds for the integration. Deforming one monomial at a time took 0.70 seconds for the ODEs and 5 seconds for the integration. It takes algcurves 6 seconds to compute the periods. In all cases, we get period vectors that are equivalent by inspection and the $j$ -invariants agree with the $j$ -invariant of the curve.
+5.3. Plane quartic curves
+The ODEs we get from quartic curves are far more difficult then the ones we get from cubic curves and, in particular, they cannot be displayed here. One can, however, roughly measure the complexity of an ODE using two integers: its order and degree.
+Definition 5.3 .
+Let $\mathcal{D}\in\mathbbm{Q}[t][\partial_{t}]$ be an ODE with relatively prime coefficients. The order of $\mathcal{D}$ is the highest power of the differentiation operator $\partial_{t}$ appearing in $\mathcal{D}$ . The degree of $\mathcal{D}$ is the highest degree of all the polynomials appearing as coefficients of $\mathcal{D}$ . For $\mathcal{D}\in\mathbbm{Q}(t)[\partial_{t}]$ , an ODE with rational function coefficients, define its order and degree by reducing to the previous case through the clearing of denominators and common factors.
+In practice, the complexity of the Picard–Fuchs equations we encounter, that is, the time it takes to construct as well as to integrate them appear to be reflected well by their order and degree.
+Favorable quartic
+Consider the following randomly generated sparse quartic:
+$f_{1}=4x^{4}+5xz^{3}+5y^{4}-y^{3}z-6z^{4}.$
+We pick the Fermat curve $f_{0}=4x^{4}+5y^{4}-6z^{4}$ as our initial curve. We begin with the straight path from $f_{0}$ to $f_{1}$ . The three ODEs for this deformation are computed in 1.58 seconds. The three order and degree pairs are displayed below:
+$\begin{array}[]{ccc}(6,85)&(6,79)&(6,84).\end{array}$
+The system is integrated in 50 seconds with end result having 30 digits of precision.
+Let us now demonstrate how deforming one monomial at a time fares in comparison. We take the following two step deformation:
+$\displaystyle g_{0}$ $\displaystyle=4x^{4}+5y^{4}-6z^{4}$ $\displaystyle g_{1}$ $\displaystyle=4x^{4}+5xz^{3}+5y^{4}-6z^{4}$ $\displaystyle g_{2}$ $\displaystyle=4x^{4}+5xz^{3}+5y^{4}-y^{3}z-6z^{4}.$
+As explained in Section 3.3 , we have to solve for 6 ODEs for the first family and 3 for the second one. It takes 0.40 seconds to compute these 9 ODEs, as each one of them is simpler than the three ODEs we got previously. With $G_{i}=(1-t)g_{i-1}+tg_{i}$ denoting the $i$ -th family, we list the order-degree pairs of the corresponding sets of ODEs:
+$\begin{array}[]{lcccccc}G_{1}:&(2,5)&(2,4)&(2,5)&(3,5)&(2,5)&(3,6)\\
+G_{2}:&(6,40)&(6,39)&(6,39)&&&\phantom{(3,6)}.\end{array}$
+We can integrate the entire system in 2.46 seconds with 30 digits of precision. For the sake of space, we will round the result to 4 decimal places:
+$\mbox{\scriptsize$\left[\begin{smallmatrix}0.1388-0.1336\sqrt{-1}&0.1343+0.1384\sqrt{-1}&-0.1433+0.1384\sqrt{-1}&-0.1388+0.1336\sqrt{-1}&-0.1388-0.1432\sqrt{-1}&0.1388-0.1432\sqrt{-1}\\
+0.1285-0.1467\sqrt{-1}&-0.1168+0.1379\sqrt{-1}&0.1345+0.1379\sqrt{-1}&0.1256-0.1263\sqrt{-1}&-0.1285-0.1291\sqrt{-1}&-0.1256+0.1430\sqrt{-1}\\
+0.0285-0.2047\sqrt{-1}&0.2052+0.0282\sqrt{-1}&0.1481+0.0282\sqrt{-1}&-0.0286+0.2048\sqrt{-1}&-0.0285+0.1482\sqrt{-1}&0.0286+0.1481\sqrt{-1}\end{smallmatrix}\right]$
+}.$
+The algcurves package cannot handle this curve by default and crashes after an hour of computation. However, if asked to project on to the $y$ -axis, instead of the default $x$ -axis, it can compute the period matrix in 30 seconds with 30 digits of precision. After permuting the rows so that their choice of holomorphic forms matches ours, and after rounding to 4 decimal places, we get:
+$\mbox{\scriptsize$\left[\begin{smallmatrix}-0.1343+0.1384\sqrt{-1}&-0.0090&0.2686&-0.6806+0.1384\sqrt{-1}&-0.1388-0.1432\sqrt{-1}&0\\
+0.1168+0.1379\sqrt{-1}&0.0177&-0.2336&0.0934+0.1379\sqrt{-1}&0.1256+0.1439\sqrt{-1}&-0.2541-0.2729\sqrt{-1}\\
+-0.2052+0.0283\sqrt{-1}&0.3533&0.4104&-0.6726+0.0283\sqrt{-1}&-0.0286+0.1481\sqrt{-1}&0\end{smallmatrix}\right]$
+}.$
+Applying ChangeHomologyBasis we find that the change of basis matrix for homology is:
+$B=\begin{bmatrix}-2&1&1&3&0&0\\
+0&0&1&1&0&-1\\
+-1&1&0&-1&0&1\\
+0&0&0&-1&0&0\\
+-1&0&0&1&1&1\\
+-1&0&0&2&1&0\end{bmatrix}.$
+After applying this matrix, the greatest discrepancy between the period matrices is less than $10^{-18}$ .
+Remark 5.4 .
+To summarize, PeriodSuite takes 3 seconds with a monomial path (it takes 52 seconds with a direct path). On the other hand, algcurves takes 30 seconds. All computations are done to get 30 digits of final precision. The existence of a small homology change of basis matrix provides overwhelming evidence that the two period matrices agree.
+Time versus precision
+Let us now compare the time it takes for PeriodSuite against algcurves when we demand higher and higher precision. Figure 1 plots the time it takes to compute the periods of the “Favorable quartic” against requested precision. The blue small dots represent algcurves and the red big dots represent PeriodSuite . As briefly explained in the introduction, we numerically integrate ODEs which is an operation where time requirement increases linearly with number of digits of precision. On the other hand, algcurves numerically computes Riemann integrals, for which cost of computation increases at least quadratically with number of digits of precision [ BB11 ] .
+Figure 1. Time vs. precision plot for Favorable quartic
+Unfavorable quartic
+For our algorithm, the time it takes to compute the periods of a curve varies wildly depending on the curve. As a rough measure, the number of monomials that need to be changed from a curve of Fermat type indicates the difficulty of computation. We now look at a random quartic that is much less favorable from this point of view:
+$f_{1}=-7x^{3}y+5xy^{3}+7xyz^{2}-4yz^{3}+z^{4}.$
+A straight path from $f_{0}=x^{4}+y^{4}+z^{4}$ is a bad idea. It takes 107 seconds to compute the three Picard–Fuchs equations alone and the resulting equations are of order six and have coefficients of degree 126. We record the three order-degree pairs below for later comparison:
+$\begin{array}[]{ccc}(6,126)&(6,126)&(6,120).\end{array}$
+Collectively, these differential equations have 360 singularities and the ones near zero are pictured in Figure 2 . Note that a generically smooth pencil of quadrics can have at most 27 singular fibers. This means, in light of Proposition 2.25 , that the rest of the 303 singularities are apparent singularities, that is, solutions converge near these points and they do not inhibit computations. Nevertheless, numerical integration took 27 minutes with 100 digits of precision. High precision was required here for successful integration of this complex system.
+Figure 2. Unfavorable quartic: singularities of the ODEs for the straight path
+Let us now break the path of deformation and take the following six steps:
+$\displaystyle g_{0}$ $\displaystyle=x^{4}+y^{4}+z^{4},$ $\displaystyle g_{4}$ $\displaystyle=x^{4}-7x^{3}y+5xy^{3}-4yz^{3}+z^{4},$ $\displaystyle g_{1}$ $\displaystyle=x^{4}+5xy^{3}+y^{4}+z^{4},$ $\displaystyle g_{5}$ $\displaystyle=-7x^{3}y+5xy^{3}-4yz^{3}+z^{4},$ $\displaystyle g_{2}$ $\displaystyle=x^{4}+5xy^{3}+z^{4},$ $\displaystyle g_{6}$ $\displaystyle=-7x^{3}y+5xy^{3}+7xyz^{2}-4yz^{3}+z^{4}.$ $\displaystyle g_{3}$ $\displaystyle=x^{4}+5xy^{3}-4yz^{3}+z^{4},$
+As before, each deformation is given by $G_{i}=(1-t)g_{i-1}+tg_{i}$ where $i=1,\dots,6$ . Recall that the first five families require the computation of six ODEs each and the last one requires only three. These 33 ODEs are determined in 42 seconds, already beating the straight path. Furthermore, these ODEs behave far better than the previous three. We list the order-degree pairs for these ODEs below:
+$\begin{array}[]{ lcccccc }G_{1}:&(2,5)&(2,4)&(2,5)&(3,6)&(2,5)&(3,5)\\
+G_{2}:&(2,3)&(2,4)&(2,3)&(3,5)&(3,4)&(2,4)\\
+G_{3}:&(6,17)&(6,17)&(6,16)&(7,18)&(7,17)&(7,18)\\
+G_{4}:&(6,36)&(6,39)&(6,35)&(7,41)&(7,47)&(7,43)\\
+G_{5}:&(6,20)&(6,22)&(6,19)&(7,22)&(7,24)&(7,21)\\
+G_{6}:&(6,29)&(6,28)&(6,26)&&&\end{array}$
+The singularities of these six systems of ODEs are displayed in Figure 3 . Most of the singularities are once again apparent.
+The integration of the entire system takes less than 3 minutes with 30 digits of precision.
+On the other hand, algcurves does not find this curve any more difficult than the previous one. It can compute the periods to 30 digits in 29 seconds. It may be that our methods are not optimal for curves, especially if low precision period matrices are sufficient.
+Figure 3. Unfavorable quartic: singularities of the ODEs for a monomial path
+5.4. Higher genus curves
+A curve of genus 6
+We generated a random sparse degree 5 curve with small coefficients, getting
+$-10x^{5}+3xy^{3}z-2xz^{4}-2y^{4}z.$
+A straight deformation from a Fermat curves appears hopeless. After some experimentation we found that the following path of deformation works well:
+$\displaystyle g_{0}$ $\displaystyle=10x^{5}+y^{5}+z^{5},$ $\displaystyle g_{3}$ $\displaystyle=10x^{5}-2xz^{4}-2y^{4}z+z^{5},$ $\displaystyle g_{1}$ $\displaystyle=10x^{5}+y^{5}-2y^{4}z+z^{5},$ $\displaystyle g_{4}$ $\displaystyle=10x^{5}-2xz^{4}-2y^{4}z,$ $\displaystyle g_{2}$ $\displaystyle=10x^{5}-2y^{4}z+z^{5},$ $\displaystyle g_{5}$ $\displaystyle=10x^{5}+3xy^{3}z-2xz^{4}-2y^{4}z.$
+The Picard–Fuchs equations take 14 seconds to find and 73 seconds to integrate to 30 digits of accuracy. Here algcurves takes 64 seconds to compute the period matrix for 30 digits of accuracy.
+A curve of genus 105
+As the periods of Fermat curves are readily available, the periods of any curve obtained from a “small” deformation of a Fermat type curve will be relatively easy to compute. Here, a small deformation means that the defining equation should differ only by a monomial or two from being a sum of powers, $ax^{d}+by^{d}+cz^{d}$ . To illustrate this principle, let us compute the periods of the following genus 105 curve:
+$f_{1}=x^{16}+y^{16}+z^{16}+x^{5}y^{5}z^{6}.$
+Choosing $f_{0}=x^{16}+y^{16}+z^{16}$ we compute the Picard–Fuchs equations of the family $(1-t)f_{0}+tf_{1}$ in 528 seconds. The orders of the 105 ODEs are either 12 or 14, while their degrees are less than 30. It takes another 317 seconds to integrate these equations with a final precision $10^{-25}$ . In this case, algcurves and abelfunctions crash after a couple of minutes. With the newest patches, RiemannSurface computes these integrals in just under 2 hours.
+Needless to say, the $105\times 210$ period matrix is too big to display in print. However, since the total computation time is only 15 minutes, the interested reader can easily reproduce the results.
+A curve of genus 1711
+Now consider the genus 1711 curve $f_{1}:=x^{60}+y^{60}+z^{60}+x^{20}y^{20}z^{20}$ with $f_{0}=x^{60}+y^{60}+z^{60}$ . Performed in isolation, it takes 8.5 seconds to compute all of 1711 Picard–Fuchs equations and 50 seconds to integrate them to 30 digits of precision. However, the period matrix has about six million entries which makes the storage and manipulation of this matrix a bottle neck. With our current implementation it takes over 2 hours for the computation to end.
+5.5. Periods of surfaces
+We will now compute the classical periods for a few surfaces. In a future paper we will compute the period vectors for many more surfaces and determine their Picard rank and classify their transcendental lattices.
+Here, we will simply discuss issues regarding performance.
+A simple quartic K3
+We take a random sparse quartic $f_{1}=-3x^{4}+9xw^{3}-8y^{3}z-4z^{4}+w^{4}$ which is simple for us as it close to the Fermat quartic $f_{0}=-3x^{4}+y^{4}-4z^{4}+w^{4}$ . Indeed, even the straight path from $f_{0}$ to $f_{1}$ gives a Picard–Fuchs equation of order 4 and degree 36, which takes 0.160 seconds to find and takes 5.985 seconds to integrate. The final result is precise to 20 decimal places. After truncating to 4 decimal places and denoting $\sqrt{-1}$ by $i$ we have:
+$\big[-0.0128+0.4610i,-0.4056+0.2194i,-0.4056+0.2194i,-0.4056-0.2194i,0.0128-0.4610i,0.0128-0.4610i,\\
+-0.0128-0.4610i,0.0128-0.4610i,-0.0128-0.4610i,0.0128-0.4610i,0.4056-0.2194i,0.4056+0.2194i,\\
+0.4056-0.2194i,0.4056+0.2194i,0.4056-0.2194i,0.4056+0.2194i,0.4056-0.2194i,-0.0128+0.4610i,\\
+0.0128+0.4610i,-0.0128+0.4610i,0.0128+0.4610i\big].$
+A fortunate monomial path
+This example illustrates how drastic it can be to find a good monomial path. Take the quartic:
+$f_{1}=-x^{4}+2xy^{3}+2xw^{3}+10z^{3}w+3w^{4},$
+and let $f_{0}=-x^{4}+y^{4}+z^{4}+3w^{4}$ . Then the computation of the Picard–Fuchs equation for the straight path from $f_{0}$ to $f_{1}$ could not be found after 53 hours of computation.
+On the other hand, consider the following monomial path:
+$\displaystyle g_{0}$ $\displaystyle=-x^{4}+y^{4}+z^{4}+3w^{4},$ $\displaystyle g_{3}$ $\displaystyle=-x^{4}+2xy^{3}+z^{4}+10z^{3}w+3w^{4},$ $\displaystyle g_{1}$ $\displaystyle=-x^{4}+2xy^{3}+y^{4}+z^{4}+3w^{4},$ $\displaystyle g_{4}$ $\displaystyle=-x^{4}+2xy^{3}+10z^{3}w+3w^{4},$ $\displaystyle g_{2}$ $\displaystyle=-x^{4}+2xy^{3}+z^{4}+3w^{4},$ $\displaystyle g_{5}$ $\displaystyle=-x^{4}+2xy^{3}+2xw^{3}+10z^{3}w+3w^{4}.$
+It takes 0.670 seconds to determine all of the $1+4\times 21=85$ ODEs we need. It takes 17 seconds to integrate these ODEs with precision $10^{-20}$ , or 59 seconds with precision $10^{-100}$ . The order-degree pairs of this system are as follows:
+$\begin{array}[]{lccccccccccccccccccccc}G_{1}\colon&(2,5)&(3,6)&(2,5)&(2,5)&(3,6)&(3,6)&(3,6)&(3,5)&(3,5)&(3,5)&(3,5)&(3,5)&(2,5)&(2,5)&(3,4)&(3,4)&(3,4)&(2,4)&(2,4)&(2,5)&(3,6)\\
+G_{2}\colon&(2,3)&(3,5)&(3,4)&(3,4)&(2,4)&(2,4)&(3,3)&(3,3)&(3,3)&(3,3)&(3,3)&(3,3)&(2,3)&(2,3)&(3,3)&(3,3)&(3,3)&(2,4)&(2,4)&(2,3)&(3,5)\\
+G_{3}\colon&(2,5)&(3,6)&(3,5)&(3,6)&(2,4)&(2,5)&(3,4)&(3,5)&(3,6)&(3,4)&(3,5)&(3,6)&(3,5)&(2,5)&(3,4)&(3,5)&(3,6)&(3,5)&(2,5)&(3,6)&(3,6)\\
+G_{4}\colon&(2,3)&(3,4)&(3,5)&(3,4)&(2,4)&(2,3)&(3,3)&(3,3)&(3,3)&(3,3)&(3,3)&(3,3)&(3,4)&(2,4)&(3,3)&(3,3)&(3,3)&(3,4)&(2,4)&(3,5)&(3,5)\\
+G_{5}\colon&(4,4)&&&&&&&&&&&&&&&&&&&&\end{array}$
+A harder quartic
+The quartic surface defined by $f_{1}=9x^{3}z+4y^{3}w+3z^{4}+8z^{2}w^{2}+2w^{4}$ appears to be harder: it takes 3.4 seconds for the Picard–Fuchs equations to be computed and 101 seconds to integrate them to 33 digits of accuracy.
+A quintic surface
+We took a randomly generated quintic surface $f_{1}=6x^{4}z+3y^{4}w-9y^{3}z^{2}+3z^{5}-w^{5}$ . It took 74 seconds to determine the Picard–Fuchs equations and 7.5 minutes to integrate these equations to determine the period matrix to 24 digits of accuracy.
+5.6. A cubic threefold
+Degree three hypersurfaces are typically favorable for our algorithm, since the Griffiths–Dwork reductions are easy to perform. Indeed, the periods of a sparse cubic are almost always quickly computed even if the defining polynomial of the cubic is very different from a Fermat type polynomial.
+However, for our demonstration we choose a relatively simple cubic threefold so that the computation of its Picard–Fuchs equations are fast and we can concentrate on the time cost of increasing precision. Even though the Picard–Fuchs equations are found quickly, they are not particularly easy to integrate because the singular fibers are not favorably positioned.
+Letting $f_{1}=-8x^{2}w-8y^{3}+z^{3}-9zs^{2}+w^{3}$ we find the following sequence of hypersurfaces where only one monomial is changed at each step:
+$\displaystyle g_{0}$ $\displaystyle=x^{3}-8y^{3}+z^{3}+w^{3}+s^{3},$ $\displaystyle g_{3}$ $\displaystyle=x^{3}-8x^{2}w-8y^{3}+z^{3}-9zs^{2}+w^{3},$ $\displaystyle g_{1}$ $\displaystyle=x^{3}-8y^{3}+z^{3}-9zs^{2}+w^{3}+s^{3},$ $\displaystyle g_{4}$ $\displaystyle=-8x^{2}w-8y^{3}+z^{3}-9zs^{2}+w^{3}.$ $\displaystyle g_{2}$ $\displaystyle=x^{3}-8y^{3}+z^{3}-9zs^{2}+w^{3},$
+The Picard–Fuchs equations are computed in 0.230 seconds and it takes 6 seconds to integrate the system with 20 digits of precision, or 620 seconds with 1000 digits of precision. The time versus precision graph is plotted in Figure 4 . Of course, the integrator oa-analytic [ Mez ] does all the heavy lifting here.
+Figure 4. Time vs. precision plot for a cubic threefold
+References
+[AGZV88] V.. Arnold, S.. Gusein-Zade and A.. Varchenko “Singularities of differentiable maps. Volume 2”, Monographs in mathematics; vol. 82 Birkhäuser, 1988, pp. viii+492
+[Art64] Emil Artin “The gamma function”, Translated by Michael Butler. Athena Series: Selected Topics
+in Mathematics Holt, RinehartWinston, New York-Toronto-London, 1964, pp. vii+39
+[Bat+13] Daniel. Bates, Jonathan. Hauenstein, Andrew. Sommese and Charles. Wampler “Numerically solving polynomial systems with Bertini” 25 , Software, Environments, and Tools Society for IndustrialApplied Mathematics (SIAM), Philadelphia, PA, 2013, pp. xx+352
+[BB11] D.. Bailey and J.. Borwein “High-precision numerical integration: progress and
+challenges” In J. Symbolic Comput. 46.7 , 2011, pp. 741–754
+[BCP97] Wieb Bosma, John Cannon and Catherine Playoust “The Magma algebra system. I. The user language” Computational algebra and number theory (London, 1993) In J. Symbolic Comput. 24.3-4 , 1997, pp. 235–265
+[BM+05] Michael B. et al. “Maple 10 Programming Guide” Waterloo ON, Canada: Maplesoft, 2005
+[BSZ18] Nils Bruin, Jeroen Sijsling and Alexandre Zotine “Numerical computation of endomorphism rings of Jacobians” In ANTS 2018 , 2018
+[BT] Paul Breiding and Sascha Timme “HomotopyContinuation.jl - a package for solving systems of
+polynomial equations in Julia” arXiv: 1711.10911 [cs.MS]
+[CG72] C. Clemens and Phillip. Griffiths “The intermediate Jacobian of the cubic threefold” In Ann. of Math. (2) 95 , 1972, pp. 281–356
+[CG80] James. Carlson and Phillip. Griffiths “Infinitesimal variations of Hodge structure and the global
+Torelli problem” In Journées de Géometrie Algébrique d’Angers,
+Juillet 1979/Algebraic Geometry, Angers, 1979 Sijthoff & Noordhoff, Alphen aan den Rijn—Germantown, Md., 1980, pp. 51–76
+[Cha14] Francois Charles “On the Picard number of K3 surfaces over number fields” In Algebra Number Theory 8.1 , 2014, pp. 1–17
+[Chy00] Fr\’ed\’eric Chyzak “An extension of Zeilberger’s fast algorithm to general
+holonomic functions” Formal power series and algebraic combinatorics (Vienna,
+1997) In Discrete Math. 217.1-3 , 2000, pp. 115–134
+[CK99] David. Cox and Sheldon Katz “Mirror symmetry and algebraic geometry” 68 , Mathematical Surveys and Monographs American Mathematical Society, Providence, RI, 1999, pp. xxii+469
+[CKS] Lynn Chua, Mario Kummer and Bernd Sturmfels “Schottky Algorithms: Classical meets Tropical” arXiv: 1707.08520 [math.AG]
+[Del+82] Pierre Deligne, James. Milne, Arthur Ogus and Kuang-yen Shih “Hodge cycles, motives, and Shimura varieties” 900 , Lecture Notes in Mathematics Springer-Verlag, Berlin-New York, 1982, pp. ii+414
+[Dev17] The Developers “SageMath, the Sage Mathematics Software System
+(Version 8.1)” http://www.sagemath.org , 2017
+[DH01] Bernard Deconinck and Mark van Hoeij “Computing Riemann matrices of algebraic curves” Advances in nonlinear mathematics and science In Phys. D 152/153 , 2001, pp. 28–46
+[DP11] Bernard Deconinck and Matthew. Patterson “Computing with Plane Algebraic Curves and Riemann Surfaces:
+The Algorithms of the Maple Package “Algcurves”” In Computational Approach to Riemann Surfaces Berlin, Heidelberg: Springer Berlin Heidelberg, 2011, pp. 67–123
+[DS16] Alex Degtyarev and Ichiro Shimada “On the topology of projective subspaces in complex Fermat
+varieties” In J. Math. Soc. Japan 68.3 , 2016, pp. 975–996
+[Dwo62] Bernard Dwork “On the zeta function of a hypersurface” In Inst. Hautes Études Sci. Publ. Math. , 1962, pp. 5–68
+[EJ] Andreas-Stephan Elsenhans and Jörg Jahnel “Real and complex multiplication on K3 surfaces via period
+integration” arXiv: 1802.10210v1 [math.AG]
+[FK17] J\"org Frauendiener and Christian Klein “Computational approach to compact Riemann surfaces” In Nonlinearity 30.1 , 2017, pp. 138–172
+[GH03] Fritz Gesztesy and Helge Holden “Soliton equations and their algebro-geometric solutions.
+Vol. I” $(1+1)$ -dimensional continuous models 79 , Cambridge Studies in Advanced Mathematics Cambridge University Press, Cambridge, 2003, pp. xii+505
+[Gia+98] P. Gianni, M. Sepp\"al\"a, R. Silhol and B. Trager “Riemann Surfaces, Plane Algebraic Curves and Their Period
+Matrices” In Journal of Symbolic Computation 26.6 , 1998, pp. 789 –803
+[GM18] Samuel Grushevsky and Martin M\"oller “Explicit formulas for infinitely many Shimura curves in
+genus 4” In Asian J. Math. 22.2 , 2018, pp. 381–390
+[Gri69] Phillip. Griffiths “On the periods of certain rational integrals. I, II” In Ann. of Math. (2) 90 (1969), 460-495; ibid. (2) 90 , 1969, pp. 496–541
+[Gro78] Benedict. Gross “On the periods of abelian integrals and a formula of Chowla
+and Selberg” With an appendix by David E. Rohrlich In Invent. Math. 45.2 , 1978, pp. 193–211
+[Gru12] Samuel Grushevsky “The Schottky problem” In Current developments in algebraic geometry 59 , Math. Sci. Res. Inst. Publ. Cambridge Univ. Press, Cambridge, 2012, pp. 129–164
+[Gua01] J. Guardia “Explicit geometry on a family of curves of genus 3” In J. London Math. Soc. (2) 64.2 , 2001, pp. 299–310
+[Gua11] Jordi Guardia “On the Torelli problem and Jacobian Nullwerte in genus
+three” In Michigan Math. J. 60.1 , 2011, pp. 51–65
+[HS17] Jonathan. Hauenstein and Andrew. Sommese “What is numerical algebraic geometry? [Foreword]” In J. Symbolic Comput. 79.part 3 , 2017, pp. 499–507
+[Kat70] Nicholas. Katz “Nilpotent connections and the monodromy theorem:
+Applications of a result of Turrittin” In Inst. Hautes Études Sci. Publ. Math. , 1970, pp. 175–232
+[Kem86] George. Kempf “The equations defining a curve of genus $4$ ” In Proc. Amer. Math. Soc. 97.2 , 1986, pp. 219–225
+[Kou10] Christoph Koutschan “A fast approach to creative telescoping” In Math. Comput. Sci. 4.2-3 , 2010, pp. 259–266
+[Lai16] Pierre Lairez “Computing periods of rational integrals” In Math. Comp. 85.300 , 2016, pp. 1719–1752
+[Loo10] Eduard Looijenga “Fermat varieties and the periods of some hypersurfaces” In Algebraic and arithmetic structures of moduli spaces
+(Sapporo 2007) 58 , Adv. Stud. Pure Math. Math. Soc. Japan, Tokyo, 2010, pp. 47–67
+[LS] Pierre Lairez and Emre Sert\"oz “A numerical transcendental method in algebraic geometry” arXiv: 1811.10634 [math.AG]
+[Lui07] Ronald van Luijk “K3 surfaces with Picard number one and infinitely many
+rational points” In Algebra Number Theory 1.1 , 2007, pp. 1–15
+[Mez] Marc Mezzarobba “Rigorous Multiple-Precision Evaluation of D-Finite Functions
+in SageMath” arXiv: 1607.01967v1 [cs.SC]
+[Mov] Hossein Movasati “A course in Hodge theory, with emphasis in multiple
+integrals” Springer-Verlag, Berlin, to appear URL: w3.impa.br/~hossein/myarticles/hodgetheory.pdf
+[Pha65] Fr\’ed\’eric Pham “Formules de Picard-Lefschetz généralisées et
+ramification des intégrales” In Bull. Soc. Math. France 93 , 1965, pp. 333–367
+[PT15] Sebastian Pancratz and Jan Tuitman “Improvements to the deformation method for counting points on
+smooth projective hypersurfaces” In Found. Comput. Math. 15.6 , 2015, pp. 1413–1464
+[Rie76] Bernhard Riemann “Zur theorie der Abelschen funktionen für den fall p = 3” In Gesam- melte Mathematishce Werke und wissenschaftlicher
+Nachlass Teubner V., Leipzig, 1876
+[Sch15] Matthias Sch\"utt “Picard numbers of quintic surfaces” In Proc. Lond. Math. Soc. (3) 110.2 , 2015, pp. 428–476
+[SD16] Christopher Swierczewski and Bernard Deconinck “Computing Riemann theta functions in Sage with
+applications” In Math. Comput. Simulation 127 , 2016, pp. 263–272
+[Sep94] Mika Sepp\"al\"a “Computation of period matrices of real algebraic curves” In Discrete Comput. Geom. 11.1 , 1994, pp. 65–81
+[Shi81] Tetsuji Shioda “On the Picard number of a complex projective variety” In Ann. Sci. École Norm. Sup. (4) 14.3 , 1981, pp. 303–321
+[Shi86] Takahiro Shiota “Characterization of Jacobian varieties in terms of soliton
+equations” In Invent. Math. 83.2 , 1986, pp. 333–382
+[Tre81] Marvin. Tretkoff “The Fermat surface and its periods” In Recent developments in several complex variables (Proc.
+Conf., Princeton Univ., Princeton, N. J., 1979) 100 , Ann. of Math. Stud. Princeton Univ. Press, Princeton, N.J., 1981, pp. 413–428
+[TT84] C.. Tretkoff and M.. Tretkoff “Combinatorial group theory, Riemann surfaces and
+differential equations” In Contributions to group theory 33 , Contemp. Math. Amer. Math. Soc., Providence, RI, 1984, pp. 467–519
+[Voi07] Claire Voisin “Hodge theory and complex algebraic geometry. II” Translated from the French by Leila Schneps 77 , Cambridge Studies in Advanced Mathematics Cambridge University Press, Cambridge, 2007, pp. x+351
+Experimental support, please view the build logs for errors. Generated by L A T E xml .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" ( ) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions .
+We gratefully acknowledge support from
+our major funders , member institutions , ,
+and all contributors. About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab) Major funding support from

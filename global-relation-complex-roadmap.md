@@ -9292,3 +9292,35 @@ clock. Nonuniform original Work2 phase feasibility, general ruling five- and
 ambient seven-fillers, positive heat Fox-H and normalized diffuse RDIC retain
 separate obligations. See theory354-main-integration.md, theory354-closure.md
 and next-campaign-after-theory354.md.
+
+
+## Theory355: relative cycles, retained resolutions and complete finite entropy
+
+The named family x0x1+x2^2-s*x3^2 has actual split Segre maps, flat ruling
+closures, integral monodromy and sphere periods. The invariant/anti-invariant
+sum has index2 although both rank-one sublattices are primitive. On the cone,
+CH1=Cl=Z ell and image(Pic)=2Z ell; the central hyperplane has multiplicity2.
+The shrinking sphere is Lagrangian for the specified descended smooth-fiber
+Kahler form. A local kernel-line small resolution has central O_P1(-2), cycles
+F,E+F,E+2F; deck does not lift to that retained choice, by two actual paths.
+Neither a global semistable model nor an integral singular-chain thimble follows.
+
+For the actual M81 Gamma clock the literal translation expectation gives
+D(rho||E rho), support-correct production and c*=81q4 with certified rational
+lower bound45619/1179648. D(T_u rho||E rho)<=exp(-c*u)D(rho||E rho), EP>=c*D,
+and the sharp capacity is log81. The written proof extends to every finite
+M81 tensor M_n with the same constants, including an exact entangled n2 witness;
+native allocation remains M81. Uniform Doeblin subtraction is maximal in that
+class, without an optimal entropy-constant or infinite/diffuse claim.
+
+Fresh blind4client15gate sentinels, exact selected source/standard-premise
+reading, independent math/runtime reconstruction, conditioned halo and typed
+trajectory evaluation ran. All15standing hard gates remain open; no automatic
+promotion, training, formal kernel proof or held-out advantage is claimed.
+Current searchable entries, recipes and snapshots are in the Theory355 closure.
+
+The strongest successor is a global choice-resolved relative model with actual
+cycle/thimble/correspondence representatives, preserving deck and coefficient
+guards; pair it with optimal relative/complete entropy tests and a literal
+ancillary/tensorization interface. Diffuse domains and categorical/Floer descent
+remain separate obligations. See next-campaign-after-theory355.md.

@@ -9518,3 +9518,65 @@ selective Lean kernels ran. All inherited and discovered facets survive;
 priority sequences execution without removing questions. automatic_promotions=0.
 
 The final conserved Theory358 successor is [next-campaign-after-theory358-v3.md](next-campaign-after-theory358-v3.md) / [scope-v3](planning/after-theory358/scope-v3.json). It explicitly links boundary Fermat elliptic1-cycles with normal circles to weight5/Gamma periods and characteristic-zero CM/KS inputs, and carries the norm/difference whole-choice obstruction into splitting and Work2 as well as period questions. Earlier v1/v2 handoffs remain frozen.
+
+## Theory359: actual elliptic producers, full local metric and integral descent
+
+Ninety actual elliptic tubes join the thirty previous meridian tori to give a
+primitive rank44 native lattice and the full44-by120 normalized period matrix.
+Twenty distinct missing producer directions are integrated; forty remain,
+split16 generic plus24 surface with the six resonant overlaps preserved.
+Actual Beta/Gamma integrals retain finite meridian residues, sheets, orientation
+and projective linking degree. A compact characteristic-zero CM curve is an
+actual input; full-tube residuals and missing rational surface/KS maps prevent
+promotion to the standing Hodge receiver. A source correction reopens only the
+dependent raw norm-quotient claims, preserving independent historical evidence.
+
+The original local poly carrier now has its full Gram/inverse, volume state,
+closed energy domain and quantitative spectral comparison. The original Gamma
+clock has sharp Hilbert trace threshold u>3, Schatten threshold up>3 and
+negative-moment range0<s<u/2. The local logarithmic symplectic carrier separately
+has an exact moment/action graph and integral Morse data. These provide inputs
+for actual law, tensor, global metric/cell and Floer/response maps; those maps,
+optimal entropy, positive Fox-H inversion and infinite-domain claims remain debt.
+
+Work2 has a coupled aligned-star optimum S/8 under its retained sum bound,
+actual integral relation-module and higher comparisons for the chosen F14-to-Z4
+map, and finite all-degree coefficient-correct Koszul correction. Mixed-sign
+and two-star optimization, the actual source H-series/A-filtration, integral
+Schreyer transfer and general nonabelian maps are the next group frontier.
+
+Actual Hermitian plane geometry now gives a rank23 lattice and integral
+coefficient-Galois action. Its rank12 invariant lattice has literal signed F2
+cycle representatives, while the norm index2 and half-projector pairing
+obstruction retain the choice debt. Proper markings compute their own defects.
+Finite Gram thickness, a nonzero degree-two inseparable Milnor witness and the
+actual direct-prior chart are separately admitted. Numerical saturation, full
+Chow descent, characteristic-zero transfer and solid/infinite-limit maps remain.
+
+The searchable publication adds105 nodes,317 edges,89 proof routes,89 residuals,
+38 grammar declarations and14 coordinates. Thirteen supplied profiles execute
+through ten new native ports; all63 original questions have actual post-change
+source/context/adjudication checks. The manual registry has59 literal bindings,
+with improved typed family visibility and39 pinned source identities over177
+parent associations. Current operational backend is
+`theory359_live_search_current_v2`; documentation revision3 records the projected
+scope caveat and append-only goal/metadata repairs without changing native
+mathematics. The proposal service remains56 contracts; five additional written
+portable contracts retain their separate guarded probe boundary.
+
+All recurrent lanes ran: fresh blind and conditioned four-client sentinels,
+source/adapter/historical-surprise readers, independent reconstruction, actual
+equal-budget trajectory evaluation and three selective Lean kernels. The
+15 standing gates and all client guards/residuals remain unchanged. Training
+and holdout scoring were no-ops with explicit closed readiness and zero
+independent training sample size. automatic_promotions=0.
+
+See [the synthesis](theory359-synthesis.md), [root final dispositions](theory359-commitment-adjudication-v2.json)
+and [complete next frontier](planning/after-theory359/scope-v1.json).
+The successor retains every one of the63 full pending questions, original
+registration actions, inherited and newly discovered facets, source identities,
+guards, dependencies and expanded watches. Completed local constructions become
+inputs to new receiver maps; the concrete next actions advance beyond them.
+Coverage and executed-campaign closure pass. The earlier15 closed commitments
+stay closed. Future campaigns must consume this complete backlog and extend it
+with discoveries while integrating genuine local debt.

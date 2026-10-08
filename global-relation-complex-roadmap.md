@@ -9580,3 +9580,67 @@ inputs to new receiver maps; the concrete next actions advance beyond them.
 Coverage and executed-campaign closure pass. The earlier15 closed commitments
 stay closed. Future campaigns must consume this complete backlog and extend it
 with discoveries while integrating genuine local debt.
+
+## Theory360: full rational periods and actual cross-line receivers
+
+Actual triple-Pochhammer cycles now supply all40 previously missing rational
+directions on the original affine carrier. The full marked cycle/form matrix
+has rank84; all84 integral deck actions and resonant meridian limits are retained.
+The constructed cycle lattice has Smith1^79,3^4,9 and index729. Under explicit
+rational SNC/Griffiths weight-sector premises, pure-weight intersections sum to
+an index3^73 sublattice, obstructing integral deck-equivariant splitting while
+ordinary integral complements remain possible. These are separate defects.
+Primitive actual cycles and integral compactification/comparison maps are the
+next period frontier; the40 rational directions are integrated inputs. Actual
+standing Hodge, rational surface/divisor, primitive CM and KS target maps remain
+open. Cubic-line annular alternatives stay inside the729producer lattice.
+
+Work2 now has a balanced13parameter adjacent-two-star Hall cone with sharpT/7,
+an actual integralD8 H-series/augmentation comparison, and a basedF14-to-D8 cover
+with105 free kernel generators and noncommuting integral deck matrices. A chain-
+zero commutator with nontrivialr^2 endpoint prevents transporting the oldZ4disk.
+The separate D8 presentation completion has integral pi2 rank15. Unbalanced,
+mixed-sign, arbitrary84/polynomial, general filtered/nonabelian/exterior and
+higher geometric comparisons remain mandatory.
+
+The original Gamma clock has sharp complex momentstrip -u/2<Re(z)<1/2 foru>0,
+scalar Mellin inversion and positive-gap Bochner inversion with certified1/T
+tails. A genuinecomplex Schmidt2 finite-ancilla family has finite relative
+entropy and infiniteinitial rightentropyproduction;80 supportnullmodes become
+positive, while ambientkernel modes remainzero. Actual-law cells, Stein/Fox-H
+evaluation, globalbest completeentropy, samealgebra/state/domain and diffuse/
+infinite-domain maps stay open. Fresh source-native work supplies crystallinepoint
+Nygaard/cofiber/derivednegativecohomology, a cube conditionalcurve law, an
+intrinsic local symplecticgroupoid with Lagrangianunit, and the complementary-
+filtered-projector guard. The EML exp-pluslog macro and positiveimplicitinverse
+are actual guarded inputs, not a generator classification. Repeated-eigenspace
+rotations preserve spectralfunctions and fixed-state weightedspectral heat/
+logdet; the Ricci bridge now requires an actual carrier/domain or additional
+observer/state map rather than repeating that falsified rotation lead.
+
+The append-only publication adds93nodes,308relations,82proofroutes,82residuals,
+25grammar declarations,10coordinates and20workrecords. Six native ports expose
+ten literal profiles; the69binding registry preserves the exact59recordprefix.
+Current search retains81sourceidentities on62physicalpaths, all predecessor
+identities and guarded physical passage provenance. A zero-row current overlay
+updates pointers without changing mathematics. The maintained manual/config and
+immutable V2 snapshots route `theory360_live_search_current_v2`; allnine documented
+recipes and all63 actual postchange original-question probes pass.
+
+Fresh blind/conditioned four-client halo, source/adapter/surprise and independent
+skeptical reconstruction lanes ran. All15 hardgates/fourglobaltargets and client
+guards/residuals remain unchanged. Deterministic69row equal-budget ranking runs
+189companion episodes; ten literal executions are separate, with exact hostile
+guard rejection. Five mathematicalfamily upperbound is not independent training
+data: effectiveindependent samplezero, unscoredholdouts and closedreadiness are
+explicit. Four selective Lean kernels compile without deeper analytic/geometric
+formalclaims. automatic_promotions=0.
+
+See [the synthesis](theory360-synthesis.md),
+[current root dispositions](theory360-commitment-adjudication-v3.json) and
+[complete successor](planning/after-theory360/scope-v1.json).
+All63 fullquestions and17 newfacets with137 parentattachments retain their
+originalactions, historical acceptedfacets, sources, guards, dependencies and
+watches. Integrated local constructions shrink local debt. Actual maps, complete
+histories, general phases, target cycles and all Rees/Jacobian/definable/building/
+prismatic/field/general-filler obligations remain compulsory full-scope work.

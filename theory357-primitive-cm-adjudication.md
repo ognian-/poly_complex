@@ -1,0 +1,7 @@
+# Theory357 primitive-CM root reconstruction
+
+Root independently reconstructs the proof in campaign-code/theory357/primitive-cm/proof.md. For B=Jac(y²=x⁵-1), phi has eigenindices1,2,4,3, and irreducible Phi5 makes rational H1 rankone over Q(zeta5). The CM type is primitive. The four retained K actions phi^(1,4,3,2) give complete (++),(--),(+-),(-+) types; source labels(1,1,c,c) select physical indices(1,4,3,2).
+
+Fourier projector coefficients are combinations of actual phi powers applied to the old Poincare leg. They are K-linear combinations of genuine divisors, not fictitious K-endomorphisms. For rational cyclic Betti volume nu, k=nu sqrt5/25 is nonzero. Principal theta normalization gives -abk=1. The diagonal surface has codimension6 and four divisor kernels followed by projection give codimension2 with class k^-1 t_e. Graph kernels would incorrectly give codimension6. The direct product of projected Poincare divisors has the same entire cohomology class -ab t_e=k^-1 t_e; no Chow-equivalence assertion is needed. Multiplication by k and rational coefficient extraction give four actual rational-coefficient cycle components.
+
+The literal field/exterior companion is exact; actual theta and numeric Betti marking remain written geometric inputs. This supplies a primitive-field compiler instance and an alternate divisor-product proof. It is not an exotic class, all-primitive-field theorem, universal Hodge solution or Kuga–Satake realization. The general field/type obligation stays pending. Automatic promotions remain zero.

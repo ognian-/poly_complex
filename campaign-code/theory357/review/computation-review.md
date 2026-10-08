@@ -1,0 +1,67 @@
+# Theory357 independent computation review
+
+Advisory review of the frozen ten-commitment EML/Fold portfolio, not an atlas promotion. Producer SHA256 `58214b78beb21e681096b20b046fe01c3b463f4c8cda710042d35658d0d4bd1f`; advisory SHA256 `138133e9b6e5bd7420f642f26e93b7f6b5c39ad05dee339eef441a6886f432ea`. All 24 producer-manifest files match their declared hashes. Baseline `02a2c5802c5fcb364d11f53bdde9641db1547860`. `automatic_promotions = 0`.
+
+The bounded constructions withstand independent mathematical reconstruction and fresh checks, subject to two precise corrections. The tape-resolution sentence in advisory line44 is false for independent tails; its corrected theorem is below. The frozen general raw-jet ingress also omits its derivative-axis order: JSON key reordering changes the returned tensors without an output label. The fixed published fixture remains valid. Root must resolve the latter interface ambiguity before activation as a coordinate-independent general raw-jet service. Neither issue invalidates the supplied finite routing, strict-point jets or retained recorder inverse.
+
+## Actual raw DAG and derivative semantics
+
+For real E(u,v)=exp(u)-log(v), v>0, independent differentiation gives
+
+`E_i = exp(u) u_i - v_i/v`,
+
+`E_ij = exp(u)(u_ij+u_i u_j)-v_ij/v+v_i v_j/v^2`.
+
+These are the implemented recurrences, including shared occurrences and the positive last term. A finite collection of strict positive logarithm inputs at the declared point has an open real neighborhood on which these local derivatives are legitimate. The positive-log exponential-lattice simplifier does not use forced complex logarithm identities: exponent addition and rational lattice replacement are exact, and positivity assumptions occur only on actual real exponential bases. SymPy computation remains distinct from a kernel proof.
+
+The independent checker imports no producer and executes the **actual frozen234-node DAG**, retaining dual fields through second order, with2048-bit outward-rounded Arb arithmetic. All230 real logarithm arguments are strictly positive. Each of the39 output value, gradient and Hessian entries encloses the expected target with absolute error below2^-128. Values are(1/2,1/2,3/10), Jacobian in(X,Y,t) order is diag(5,1,1/5), and all Hessian entries enclose zero. This is an independent rigorous numerical companion, not a proof of global affine function identities. At1024 bits the first Hessian enclosure was about±2.17e-31, insufficient for2^-128; increasing precision supplies the declared bound. This precision failure is not a mathematical counterexample.
+
+The general raw-jet ingress has a separate coordinate issue. `primitive_dag_jets` uses `names=tuple(point)` and returns these names internally, but `receive_packet` does not publish them. Input order(t,Y,X) produces gradients(0,0,5),(0,1,0),(1/5,0,0), rather than the fixture arrays. Both tensors are correct in their own basis, but JSON point objects have no mathematical axis order. Canonicalize the declared ingress to(X,Y,t), or return the variable order explicitly. The exact hostile execution and original producer pin are recorded in `computation-coordinate-hostile.json`.
+
+The source376 full recorder uses radix18 in the supplied case; the234-node base5 affine DAG is an older, separately typed receiver. The portfolio correctly keeps these apart. The sixteen supplied tests passed independently in13.943 seconds under the installed Sage/SymPy runtime.
+
+## Seven-row inverse, all tails and corrected resolution
+
+The actual source376 manuscript at310–421 and475–574 has the stated seven rows. For each admitted forward transition, destination state determines head displacement d, so an inverse first reads the full written symbol at h'-d. The pair(destination state,written full symbol) selects a unique incoming rule. Restoring that rule's old read symbol and old state recovers every other tape cell unchanged. This proves injectivity on all admitted configurations; initialization is unnecessary. The independently checked41 incoming signatures and destination-displacement assignments agree.
+
+The full-rectangle maps follow directly by prefixing/removing the written/read symbols on two independent stacks. For a left move, the additional old-left symbol e is necessary: `(Bx-c(e), c(e)/B+(c(b)+By-c(a))/B^2)`. Each branch has positive reciprocal diagonal and determinant1. The independent exact checker reconstructed all125 physical affine endpoints and confirmed that every whole source rectangle maps to its declared target. Finite controls are witnesses of the formulas; the formulas prove the independent-tail statement.
+
+Let two infinite codes first differ at index n. The leading digit difference is at least2, while arbitrary later tails can cancel at most
+
+`(2K-2) sum_(k>n) B^-k = (2K-2)/(B-1) B^-n`.
+
+Therefore the correct lower bound is
+
+`|C(a)-C(b)| >= [2-(2K-2)/(B-1)] B^-n > 0`.
+
+For K=8 and B=18 this coefficient is20/17. The explicit histories with first digits1 and3, followed respectively by constant maximal digit15 and constant minimal digit1, have codes16/153 and26/153. Their gap10/153 is less than the claimed2/18=1/9. This attains the corrected bound at n=1. Multiplication by physical chart scale lambda preserves the formula. The value2/B^n is exact only for digit difference2 with **identical later tails**. Native producer code contains no invalid resolution assertion; only the frozen advisory needs a corrective canonical adjudication. There is still no uniform unbounded resolution or parallel-choice discharge.
+
+## Whole-box routing and smooth Hamiltonian realization
+
+The independent rational replay checks all625 slots, all124 stationary rectangles per slot, the chart boundary and every displayed sweep. The exact minimum clearance is1/4503600. Every cutoff margin is c/3 and plateau margin c/6; all slots end at the125 target boxes. Partial affine norm bound18 gives common radius `(min c/6)/(4*18)=1/1945555200`, exactly as reported. A reciprocal scaling about its center stays within the endpoint bounding rectangle because each coordinate scale mu^theta varies monotonically between its endpoint values. Translations also stay in their swept rectangle. These facts justify using the swept boxes throughout the pulse, rather than testing endpoints alone.
+
+With chi equal to1 on a neighborhood of the sweep, `V=theta' (partial_Y(chi G),-partial_X(chi G))` has divergence0 by commutation of mixed derivatives. Compact support makes each component's integral0. On the plateau, G=u1 Y-u2 X gives translation theta*u, and G=log(mu)(X-pi1)(Y-pi2) gives reciprocal scaling(mu^theta,mu^-theta). Outside the plateau all derivatives of chi must remain; the producer retains them in the ambient recipe. At inactive boxes the support is separated by clearance. A tracked perturbation grows by at most M, hence the declared m/(4M) radius stays inside the active plateau and away from inactive supports. The restricted nonlinear path is a valid continuous homotopy; it is not an ambient ODE evaluator, original-poly chain constructor, PDE forcing or detector adapter.
+
+For rho(t)=exp(-1/t) when t>0, z=1/t yields `rho^(j)=P_j(z)exp(-z)`, with `P_(j+1)=z^2(P_j-P'_j)`. For every k>=0, `z^(m+k)exp(-z)<=(m+k)!` gives `|rho^(j)(t)|<=sum|c_m|(m+k)! t^k`. Thus each zero-extended derivative is continuous and flat at0; induction proves C-infinity. Globally `E_j=sum|c_m|m!` bounds it. Since one of t and1-t is at least1/2, the beta denominator is at least exp(-2)>1/8. Differentiation of D R=1 gives the stated reciprocal majorants, then the product rule gives beta and interval-cutoff bounds. The rational estimate for e is valid. These are uniform all-order bounds, not sampled derivative maxima. Finite strict real exp/log expressions remain analytic on their open domain; an exact nontrivial compact cutoff crossing its boundary needs the separate smooth type supplied here.
+
+## Mellin strips, operator gap and activation branches
+
+For each monomial z^m exp(-z), y=1/t gives the Mellin integral Gamma(m-s) on Re(s)<m. At0 the profile is exponentially small; at infinity its smallest exponent controls the exact absolute strip. Thus j=0 has Re(s)<0. For j>=1, the lowest nonzero exponent is j+1, giving Re(s)<j+1. The recurrence for Gamma sums is `M_(j+1)(s)=(1-s)M_j(s-1)`; induction gives `M_j(s)=product_(k=1)^(j-1)(k-s) Gamma(j+1-s)`. This proves the claimed polynomial-times-Gamma expression directly, including signs and convergence, without a Fox-H cast. The derivative profile can be signed; it is not automatically a probability law.
+
+For a>0, substitution a/t gives `M rho_a(s)=a^s Gamma(-s)` on Re(s)<0 using the real logarithm of a. A bounded positive operator with spectrum in[kappa,M], kappa>0, permits norm-integrable functional calculus and uniform flat derivative bounds. A zero spectral atom makes exp(-A/t) approach its nonzero kernel projection, incompatible with a zero extension. Spectrum accumulating at0 prevents uniform operator-norm flatness. These are exact guard changes; unbounded or weighted RDIC imports remain absent.
+
+On z>0, F(z)=exp(z)+log(z)=E(z,1/z). Put t=exp(z)>1. The source quotient denominator is t(t-1)>0, numerator t(t^2-1), hence numerator/denominator-1=t; F-t=log(z). The413-node/411-gate finite activation receipt remains a rigorous execution companion to this algebra. Negative principal-branch z changes `log(1/z)=-log(z)` by a sheet term; nonzero2*pi*i*n makes t=1 and the displayed quotient denominator0. These cases require their own extension producer. The positive-real branch proof does not license a complex global identity.
+
+## Generator laws, dispatch and polynomial fibre
+
+For any bijection phi:X->R, transported subtraction `M(x,y)=phi^-1(phi(x)-phi(y))`, e=phi^-1(0), satisfies all three laws by applying phi. Taking phi=id, f=id, f^-1=id, c=0 yields an admissible pair whose every term is an integer-linear form: induction handles variables,0 and subtraction. On **any nonempty open subset of R^2**, its mixed derivative is0, whereas that of xy is1. Therefore it cannot generate multiplication locally. This repairs the advisory's three-point explanation, which by itself proves global failure but needs a polynomial-identity argument to address an arbitrary open domain. The separator is valid; generating-pair classification and cos/arccos reciprocals remain pending.
+
+The floor/payload map is a genuine set bijection, with its literal priority cases retained. Encoding x at level0 followed by i diagonal climbs creates the left arithmetic level i; the right level0 then reaches the intended operation without an earlier priority collision. Division needs a nonzero payload, as the native arithmetic wrapper enforces. On0<x<1, rho(x,0)=x and rho(x,i)=x-2^(i-1) for i>=1. The retained recorder-state conjugacy is locally affine, and preserves the full-tail transition and determinant. Floor boundaries prevent a global smooth/analytic interpretation; erasing the level loses the control state.
+
+The positive polynomial/EXP algebra correctly retains polynomial sums, products, positive integer powers and the exceptional unit1^x=1. Its homomorphism is a supplied positive one-variable receiver, distinct from complex EML and original Fold. In the constant-free signature, induction shows each term at a p-multiple grid is divisible by p; every strict-power summand is divisible by p^p. For degree d and coefficient sum<=n, polynomial values on `S={p,2p,...,(d+1)p}` are at most `n(d+1)^d p^d<p^p` when `p>max(d,n(d+1)^d)`. Equality of complete term functions makes polynomial parts congruent modulo p^p, hence equal on S^k. Repeated root counting makes them identical polynomials. This independently reconstructs the source's constant-free argument with the correct grid/bound. The unital function-equivalence quotient still requires the pinned source uniqueness import; the native algebra alone does not prove that deeper quotient theorem.
+
+## Per-commitment advisory disposition
+
+All ten records retain their broad parent obligations. `376-eml-affine-jet` and `eml-raw-jet-execution`: accept the exact fixed-point computations and derivative formulas; repair the general port's axis declaration. `376-fold-full-tail-history` and `t356-true-recorder`: accept the retained inverse and all-tail branch formulas, with the corrected separation bound. `recorder-simultaneous-routing`: accept the supplied finite whole-box schedule and scoped smooth proof, retaining chain/forcing/detector holes. `eml-flat-cutoff-compilation`: accept the separately typed flat producer and guarded Mellin connection. `eml-generator-activation`: accept the strict-positive reconstruction, with complex sheet and singularity exclusions. `eml-generator-laws`: accept the nongenerating admissible pair, using the mixed-derivative proof on arbitrary open domains. `eml-generator-dispatch`: accept the set-level arithmetic and local retained-state conjugacy. `hsi-polynomial-fibre-fold`: accept the supplied algebra and constant-free uniqueness argument; retain the unital import and missing original Fold adapter.
+
+No universal machine reachability theorem, complete source Lean build, automatic promotion, new global analytic cutoff, source-card-to-object cast, broad benchmark discharge or all-term generating classification follows. Root may activate the correctly scoped finite services after resolving the raw-jet axis ambiguity; canonical publication must retain both corrections and the original frozen evidence.

@@ -9644,3 +9644,18 @@ originalactions, historical acceptedfacets, sources, guards, dependencies and
 watches. Integrated local constructions shrink local debt. Actual maps, complete
 histories, general phases, target cycles and all Rees/Jacobian/definable/building/
 prismatic/field/general-filler obligations remain compulsory full-scope work.
+
+## Theory361: resolved compact geometry and actual cross-line domains
+
+The admitted frontier has an actual resolved degree9 CM elliptic-cube map and30elliptic-cone correspondences, a full graph-family index729 obstruction with retained ordinary/equivariant choices, changed sharp Work2 parameter cones, an all-degree integral Heisenberg receiver, an actual diffuse crossed algebra with a geometric-domain obstruction, a certified original-clock cell and an operation-stable guarded algebraic EML class. Primitive compact/affine markings, full mixed fillings, faithful analytic domains, complete histories and all standing-target/categorical maps remain explicit obligations.
+
+The current typed search/manual V3 has8newports/11actualsuppliedprofiles/80literalbindings. The append-only admitted delta is110nodes,362relations,100routes/residuals,45grammar,12coordinates and38works. All63original questions and33newfacets/146attachments have actual substantive/postchange passes. The rational-projector/X-E-product Hodge candidate preserves CP1–CP9, five actions and all three queries across7primary/2guard-only parents. A fresh historical Prym/conic reopening preserves five questions/P1–P9 across11parents, including a conditional powers-of-two/free-Betti3-local route; its external source/packet are queued rather than falsely reported as indexed. All four benchmark clients remain guarded and unchanged; the fresh corpus/halo/skeptic/trajectory/selectiveLean lanes ran with no learned training, no automatic promotion and no deep formal claim.
+
+See [the synthesis](theory361-synthesis.md), [actual final validation](theory361-final-validation.json), and [complete successor](planning/after-theory361/scope-v1.json). This is a validated uncommitted recovery state: read-only.git prevents required phase/synthesis commits and the clean362baseline. Theory362–364 are not opened; the four-campaign goal is incomplete. Future scope consumes all preserved questions/facets and integrates local results as inputs rather than forgetting or replaying them as debt.
+
+
+## Theory361 committed checkpoint after Git recovery
+
+Actual repository Git write access is restored. Theory361 mathematical phase 221697e5eeaa560c36abba38c1befc5cae576cee and guarded-search phase 9bef8fe5823491824b8de33ef89c3f42d21eedd5 preserve the validated evidence; the enclosing synthesis commit closes the campaign after a clean-tree check. The earlier read-only recovery reports remain historical evidence.
+
+The complete63-question successor, all33facets/146incidences, and all six projector/Prym candidate extensions remain compulsory. New external Prym source/index integration, actual powers-of-two incidence audit, marked compact and affine comparisons, global Work2, faithful RDIC/clock domains, full Fold histories and every other retained facet enter362. No standing benchmark or broader parent is closed by the local constructions. Three adaptive campaigns remain in the active four-campaign goal.

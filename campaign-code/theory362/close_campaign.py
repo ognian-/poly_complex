@@ -1,0 +1,51 @@
+"""Root closure after all actual checks and a complete successor. No goal closure."""
+from pathlib import Path
+from hashlib import sha256
+import json,subprocess
+R=Path(__file__).resolve().parents[2]
+def read(p):return json.loads((R/p).read_text())
+def pin(p):
+ b=(R/p).read_bytes();return dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
+def write(p,d):
+ q=R/p;q.parent.mkdir(parents=True,exist_ok=True);assert not q.exists(),p;q.write_text(json.dumps(d,indent=2,sort_keys=True)+'\n')
+post=read('campaign-code/theory362/postchange/receipt.json');assert post['status']=='PASS' and post['request_count']==144
+coverage=read('theory362-frontier-coverage-v1.json');assert coverage['actual_after_change_attempts']==63
+runtime=read('campaign-code/theory362/review/runtime/actual-receipt-v1.json');assert runtime['status']=='PASS'
+integrity=read('campaign-code/theory362/review/closure-integrity/final-v1.json');assert integrity['status']=='PASS'
+for suffix in ('coverage','closure'):
+ receipt=read('campaign-code/theory362/'+suffix+'-checker-v1.json');assert receipt['status']=='PASS' and receipt['exit_code']==0
+policy=read('theory362-policy-lane.json');assert policy['independent_training_effective_sample_size']==0 and not policy['training_performed']
+assert (R/'search-current.json').read_bytes()==(R/'theory362-search-current-v1.json').read_bytes()
+assert (R/'search-manual.md').read_bytes()==(R/'theory362-search-manual-v1.md').read_bytes()
+files=subprocess.check_output(['git','ls-files','--others','--exclude-standard','-z'],cwd=R).split(b'\0')
+sizes=sorted([(f.decode(),(R/f.decode()).stat().st_size)for f in files if f and (R/f.decode()).is_file()],key=lambda x:x[1],reverse=True);assert all(n<100000000 for _,n in sizes)
+refs=['theory362-publication.json','theory362-halo-adjudication-v1.json','theory362-trajectory-adjudication-v1.json','theory362-frontier-coverage-v1.json','campaign-code/theory362/postchange/receipt.json','campaign-code/theory362/review/runtime/actual-receipt-v1.json','campaign-code/theory362/review/closure-integrity/final-v1.json','planning/after-theory362/scope-v1.json']
+write('theory362-validation.json',dict(schema='Theory362FinalValidation-v1',status='PASS',root_adjudicated=True,receipts=[pin(p)for p in refs],requested_campaigns=4,mathematical_search_scope_complete=True,full_parents=63,full_parent_closures=0,new_local_facets=8,native_rules_added=0,new_publication=read('theory362-publication.json')['new_counts'],actual_watched_queries=144,all_files_under_github_limit=True,largest_new_files=sizes[:5],selective_lean=dict(new_kernels=0,reason='New analytic, geometric and source-classification kernels retain written authority and require unresolved native/marked inputs; finite checks and independent proofs are proportionate. No unchanged formal rerun.'),recurrent_lanes=dict(blind_four_clients='ran fresh before sources/results',conditioned_halo='ran all four; no typed deep triggers; targetguards retained',corpus='fresh exact source, cross-paper surprise and receiver readers; mirrors read-only',independent_math_and_runtime_skeptics='ran',trajectory='184 canonical records and two32 finite-checker arms;9 families/5 shared dependencies, independent training ESS0',training='intentional no-op; readinessclosed',temporal_whole_lineage='diagnostics only; no learned scoring/model',selective_lean='no-op with explicit scoped authority'),campaign_phase_commits_pending=True,goal_complete=False,automatic_promotions=0))
+text='''# Theory362: actual incidence generation and guarded cross-line maps
+
+The actual Fermat conic incidence generates free compact Betti cohomology after inverting2. Its anti-source image has index64 and its full normalized-loop image has index16; these are separate physical source lattices. A comparison with the old marked index243 lattice, five affine boundary tori and integral Chow coefficients remains missing.
+
+Actual genus-four quotients give rational curve h1 Chow correspondences. The extra elliptic factor has conductor3 and an explicit rational degree9 isogeny to E. The resulting conic middle motive transports to a compatible CK choice, while comparison with our existing hyperplane middle idempotent remains an exact Chow obligation. The independently reconstructed degree9 graph projector and elliptic divisor/blowup argument prove rational Hodge algebraicity on the specified finite X^r times E^s products over C, with cycles allowed over K. This supplies no correspondence to a standing Hodge target.
+
+The fullmetric smooth chiral family has sharp relative entropy and Fisher decay rate2Psi(ell+3q). A smooth branch-only density gives a strictly lower global upper bound. Actual geometric and deck expectations commute, giving sharp complete relative factorization AT1 at every finite ancilla and average-channel contraction1/2. Continuous original-clock component constants, mixed-mode densities and infinite domains remain explicit debt.
+
+Fresh sources yield a nonlinear nested Poisson five-tensor refuting the printed first-order generator completeness, a faithful filtered Heisenberg action which kills a nonzero PBW square, and the corrected incomplete-beta Gamma multiplier. Minimal exact counterexamples retain the printed eta/entire/series/domain errors without discarding valid source constructions. These new operations and obstructions enter the object, EML, Work2, Gamma/Fox-H and compiler frontier under their actual domain guards.
+
+The typed atlas adds80nodes,144relations,76routes/residuals,11written grammar schemas and3coordinates. The63 guarded question contexts are searchable; these counts are not independent new theorems or native ports. Search now routes actual362data with reviewed external Nagel SourceCards and exact root contexts. All144 watched requests run after activation, including63 original questions, every33current facet, six inherited candidates, CP1-CP9/P1-P9/allfiveactions, eight new facets and operand/version controls. Earlier125requests and10followups include134successes and one preserved intent rejection; rootfive additional queries bring139successes among140discovery events.
+
+All four fresh blind and conditioned clients retain their15hard gates/four globaltargets. Fresh primary/cross-paper/surprise and mathematical/software skeptics ran. The trajectory lane compares two32-check finite-shadow arms over9families/5shareddependencies with17accepts/15hostiles each; no training or learned gain is claimed, ESS0. Selective Lean is a justified no-op for these scoped written inputs. Automatic promotions remain zero.
+
+[Complete successor](planning/after-theory362/scope-v1.json) retains every63 literal original question/test/action, all historical/current facet variants, six candidate extensions and eight new facets, every source identity, guard, dependency and watch. All broader parents remain partial. Theory363 must consume these actual local results through the missing marked, affine, CK, mixed-mode, filtered/higher and full-history maps. Mathematical/search validation is complete; phase and closure commits make the clean baseline before363opens.
+'''
+p=R/'theory362-synthesis.md';assert not p.exists();p.write_text(text)
+road=R/'global-relation-complex-roadmap.md';old=road.read_bytes();assert b'## Theory362:'not in old
+road.write_bytes(old+b'\n## Theory362: incidence, smooth entropy and higher source operations\n\nActual conic free-Betti odd-prime generation, rational curve Chow/CM-order maps, scoped X/E Hodge algebraicity, smooth chiral entropy/Fisher with a global hostile, commuting-expectation AT1, nonlinear Poisson and PBW/source-Gamma controls are new guarded atlas inputs. Marked integral/affine/CK, standing-target, continuous/infinite, general-filling and full-history maps remain pending. All63questions and every historical/newfacet/candidate survive. See [synthesis](theory362-synthesis.md), [validation](theory362-validation.json) and [complete successor](planning/after-theory362/scope-v1.json).\n')
+write('theory362-roadmap-append-v1.json',dict(historical_prefix_bytes=len(old),historical_prefix_sha256=sha256(old).hexdigest(),current=pin('global-relation-complex-roadmap.md'),automatic_promotions=0))
+phase_commits=[subprocess.check_output(['git','rev-parse',x],cwd=R,text=True).strip() for x in ('6f8dd4348','a358a5d02')]
+write('theory362-closure-v1.json',dict(schema='Theory362CommittedCampaignClosure-v1',campaign=362,baseline=pin('theory362-baseline.json'),opening_commit='f13f249ba0c52ca22d0de318fd3fc270a1743479',semantic_phase_commits=phase_commits,validation=pin('theory362-validation.json'),synthesis=pin('theory362-synthesis.md'),successor=pin('planning/after-theory362/scope-v1.json'),original_questions_attempted=63,full_parent_closures=0,historical_facet_ids_conserved=75,current_successor_facet_ids=41,combined_facet_ids=83,combined_parent_facet_incidences=508,combined_full_facet_variants=127,campaign_closed_by_enclosing_synthesis_commit=True,enclosing_commit_and_clean_tree_require_post_commit_verification=True,fully_closed_after_enclosing_commit=2,requested_campaigns=4,goal_complete=False,automatic_promotions=0))
+from copy import deepcopy
+chain=deepcopy(read('planning/four-campaigns-theory361-364/manifest-v3.json'));chain.update(schema='FourConsecutiveDiscoveryCampaigns-v4',previous=pin('planning/four-campaigns-theory361-364/manifest-v3.json'),fully_closed_campaigns=2,goal_status='active and incomplete',continuation='Verify enclosing362synthesis commit andclean tree; then fresh363 from complete successor and fresh364 from363 inturn.')
+chain['campaigns'][0]['actual_synthesis_closure_commit']='4183f1fd4142a42048b8e6ebdd7cc9f0d4f93913'
+chain['campaigns'][1].update(fully_closed=True,status='validatedcomplete mathematical/search/frontier scope; closedby enclosing synthesis commit, actualcleanpostcommitverificationrequiredbefore363',observed_opening_commit='f13f249ba0c52ca22d0de318fd3fc270a1743479',phase_commits=phase_commits,closure=pin('theory362-closure-v1.json'),validation=pin('theory362-validation.json'),synthesis=pin('theory362-synthesis.md'),complete_successor=pin('planning/after-theory362/scope-v1.json'))
+write('planning/four-campaigns-theory361-364/manifest-v4.json',chain)
+print('PASS362 finalvalidation/synthesis; commits and actualcleanbaseline required;goalactive')

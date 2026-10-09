@@ -9675,3 +9675,7 @@ Explicit named-Fermat graph Hodge cycles, retained H9 Hermite repair and all-S j
 ## Theory365: actual producer transport and complete frontier
 
 Primitive CM7 graph/divisor and full81-deck same-open SNC producers, distinct embedded integral lattices and an explicit singular Rees family advance the geometric compiler. Actual clock TV/cb/compactscore/pole obstruction with3finite arithmetic ports, original integral cup/twist, full three-star corrections, faithful ordered history/global routing/prism/constraint/energy, differential-inverse and closedmoment/gradedfield receivers supply new cross-line inputs. Literal standingtarget, integral/native/MHS, effective/global, faithful operation and categorical/prismatic/building maps remain compulsory. See [synthesis](theory365-synthesis.md), [validation](theory365-validation.json), [complete successor](planning/after-theory365/scope-v2.json).
+
+## Theory366: actual producer connections and complete frontier
+
+Nodal CM7/motivic nearby and integral choice projectors, actual clock/C1/Mellin/normal-entropy and branch-gap receivers, whole unequal18 Work2, integral resolutions/Tor81, initialized checkpoints/smooth operation observers, actual Fermat selected priors, F3 cover/graded field and positive-dimensional first-cut Nygaard supply new guarded cross-line inputs. Standing target/native/filtered/building/Floer/tower and global optimizer maps remain explicit. See [synthesis](theory366-synthesis.md), [validation](theory366-validation.json), [complete frontier](planning/after-theory366/scope-v1.json).

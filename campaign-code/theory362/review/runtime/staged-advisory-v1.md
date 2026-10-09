@@ -1,0 +1,15 @@
+# Theory362 frozen runtime closure review
+
+Static activation review passes for staged manifest SHA-256 `e829b7769483c84a154044812f5125eafd982445c29917768338d5085b545c51`. The [receipt](staged-receipt-v1.json) freezes the publication/config/manual/backend/freezer inputs independently of activation. The actual backend still has its PENDING digest at review time.
+
+All 51 fresh pins match their physical bytes and are disjoint from the 7069 inherited strict pins. The union covers all 56 independently enumerated schema-selected live read paths, including inherited data headers and the selected current source/proof references. The reviewed backend digest equals its complete unactivated source. Publication `current`, staged `current`, backend `CURRENT` and the proposed configuration `data` agree exactly.
+
+Compared with the first preactivation receipt, only one backend output field was added: the advisory `current_source_context_manifest` pointer. Removing that exact field reproduces the earlier backend hash. The extension helper and CLI code are byte-identical to the first review. The freezer change consists only of the new source-context header pin and explicit parent/five-source digest-reference traversal; removing those additions reproduces the earlier reviewed freezer hash. No inherited verifier or native constructor changed.
+
+The append-only source context retains 86 identities on 67 physical paths and adds five new identities on five disjoint primary paths, giving 91 identities on 72 paths. All new selected primary/archive/anchor references are exact pinned inputs. Approved external cards retain their previous source text and guards; their sole per-card edit clarifies the rational Chow coefficient guard. Root approval metadata and `activation_review_pending=false` do not supply native operands. Exact 63-question scope coverage and zero full-parent closures remain intact.
+
+Root may install this exact staged manifest and replace the sole PENDING backend digest. No other reviewed source/dependency byte should change after that activation. The follow-up must initialize the actual configured362 eager source, compare its pins against the installed backend map, retrieve current typed data and the separate external cards, and exercise the new CLI selectors and unsupplied/source-sort hostiles. Positive inherited mathematical profiles do not require replay.
+
+Before publishing the default configuration, update or explicitly qualify its `recurrent_lanes` metadata: the reviewed proposed snapshot currently references the Theory361 blind, halo and trajectory records. The manual assumes the eventual installed default; the same recipes should first run against explicit `theory362-search-current-v1.json`. These publication details do not prevent activation of the reviewed backend/data extension.
+
+This review changes no authoritative data, current configuration or source mirror. It makes no mathematical admission, executes no receiver or checker, and preserves `automatic_promotions=0`.

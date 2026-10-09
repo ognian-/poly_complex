@@ -1,0 +1,54 @@
+\begin{lemma}[An occupied-prefix history recorder]
+\label{ba:occupied-compiler}
+Let a machine have state set $Q$, halting set $H$, alphabet $\Gamma$,
+and instructions
+$\tau=(q,a)\mapsto(q^+_\tau,w_\tau,d_\tau)$.
+There is an effective partial injective map on head-relative tapes
+whose domain depends only on the control and full cells at offsets
+$-1,0,1$.  With the initialization below, occupied history at checkpoint
+$n$ consists exactly of the absolute indices less than $F_n=n+2$.
+A work step ending at head position $j$ takes exactly
+$2(F_n-j)+2$ local steps.  Halting at a checkpoint, including the initial
+one, is equivalent to halting of the original machine.
+\end{lemma}
+
+\begin{proof}\label{ba:occupied-compiler-proof}
+Full symbols are $(a,h,m)$, with work letter $a$, mark $m\in\{0,1\}$,
+and history $h\in\{\#,E\}\sqcup\mathcal R$, where
+$\mathcal R=(Q\setminus H)\times\Gamma$.  History is called occupied
+when $h\ne E$.  A move $d$ reindexes the post-write relative tape as
+$\xi^{\rm new}_k=\widetilde\xi_{k+d}$.  The complete table is
+\[
+\begin{array}{c|l|l|c|r}
+\text{control}&\text{guard}&\text{write at }0&\text{target}&d\\\hline
+\mathsf{Run}_q&m_0=0,\ h_0\ne E&a_0\leftarrow w_\tau&
+ \mathsf{Mark}_\tau&d_\tau\\
+\mathsf{Mark}_\tau&m_0=0,\ h_0\ne E&m_0\leftarrow1&
+ \mathsf{Seek}_\tau&1\\
+\mathsf{Seek}_\tau&m_0=0,\ h_0\ne E&\text{unchanged}&
+ \mathsf{Seek}_\tau&1\\
+\mathsf{Seek}_\tau&m_0=0,\ h_0=h_1=E&h_0\leftarrow\tau&
+ \mathsf{Back}_{q^+_\tau}&-1\\
+\mathsf{Back}_q&m_0=0,\ h_0\ne E,\ h_1\ne E&\text{unchanged}&
+ \mathsf{Back}_q&-1\\
+\mathsf{Back}_q&m_0=1,\ h_0\ne E&m_0\leftarrow0&
+ \mathsf{Run}_q&0.
+\end{array}
+\]
+The first row requires $q\notin H$ and $\tau=(q,a_0)$; all unmentioned
+tracks are unchanged.  Initialize the original work tape with head zero,
+all marks zero, history $\#$ at every index below 2, and $E$ elsewhere.
+
+At checkpoint $n$ the original head has $|j_n|\le n$.  The work step
+ends at $j\le n+1<F_n$, on occupied history.  Mark that cell and scan
+right across occupied unmarked cells to $F_n$.  Both $F_n$ and $F_n+1$
+are unused, so the recording row applies and moves left.  Every unmarked
+return-loop cell has occupied history at itself and its right neighbor,
+including the new record at $F_n$.  The return reaches $j$, clears the
+mark, and enters the new work state.  The continuing scans each take
+$F_n-1-j$ steps, with four other steps.  This proves finite completion,
+the duration, and the new occupied boundary $F_n+1$.  Induction gives
+the stated computation and halt equivalence.
+
+For the full-domain inverse, target controls determine displacement.
+The moves are $d_\tau$ into $\mathsf{Mark}_\tau$, one into

@@ -1,0 +1,55 @@
+\begin{proof}[Proof of Lemma~\ref{lem-fill-2cube}]
+For each edge, the pair of corner Hamiltonians satisfies the hypotheses of Proposition~\ref{prop-reg-monotone-cont}: the two Hamiltonians agree on $W$ and there (since $g_1=g_2=\min(g_1,g_2)=\max(g_1,g_2)$ on $W$) they agree to second order, as both are the restriction of the same smooth function. This yields the second-order vanishing condition of Proposition~\ref{prop-reg-monotone-cont}, which guarantees that chords in $W$ are automatically regular as in Lemma~\ref{lem-const-reg}. The proposition then produces a regular monotone continuation datum on each edge.
+
+For the square homotopy, apply Proposition~\ref{prop-reg-monotone-htpy} to the four corner Hamiltonians; the second-order agreement condition is satisfied for every pair that agrees somewhere by the same argument.
+\end{proof}
+
+\subsection{Acyclicity and conclusion}\label{subsec-conclusion}
+
+We now assemble the ingredients established in the previous sections to prove the main descent theorem.
+
+\begin{proof}[Proof of Theorem \ref{thm-descent}] 
+As mentioned in Section \ref{sec-statement-descent}, it suffices to prove Theorem \ref{thm-descent-linear}. By Lemma \ref{lem-descent-2-to-N}, it suffices to prove the case $N=2$. That is, we need to show that for $K_1, K_2$ weakly Poisson commuting subsets of $M$, the canonical map
+ \[
+  \begin{tikzcd}
+\Fuk^*_{M}(K_1\cup K_2)(\mathbb{L}_0,\mathbb{L}_1)  \arrow{rr}{} && \Cech(\Fuk_{M}; K_1,K_2)(\mathbb{L}_0,\mathbb{L}_1)
+\end{tikzcd}
+\]
+is a quasi-isomorphism.
+
+By Proposition \ref{prop-tel-compare} it suffices to prove  that the map
+\[
+\widehat{\operatorname{tel}}(\mathcal{C}_{K_1\cup K_2}) \to \operatorname{cocone}\left(\widehat{\operatorname{tel}}(\mathcal{C}_{K_1})\oplus\widehat{\operatorname{tel}}(\mathcal{C}_{K_2})\to \widehat{\operatorname{tel}}(\mathcal{C}_{K_1\cap K_2})\right) 
+\]
+is a quasi-isomorphism. We now prove this statement.
+
+Let $K_1,K_2$ be weakly Poisson commuting compact subsets with defining sequences $f_{m,i}:M\to\mathbb{R}$ as in Definition~\ref{def-weak-inv}. 
+
+\textbf{Step 1: Construction of the adjusted functions $g_{m,i}$.}
+Postcomposing the defining functions with appropriate functions $\bR\to\bR$, we may assume the functions $f_{m,i}$ form acceleration data for $K_m$ in the sense that the sequence $f_{m,i}$ converges to $0$ on $K_m$ and to $\infty$ on $M\setminus K_m$. 
+
+For each $i$, we apply Lemma~\ref{lem-main-separated-admissible} to the pair $(f_{1,i},f_{2,i})$ with bounds $\epsilon_i>0$ inductively chosen to be small enough so that the resulting functions satisfy $g_{m,i}<g_{m,i+1}$ and the acceleration datum remains cofinal. Denote the output of Lemma~\ref{lem-main-separated-admissible} by $g_{1,i},g_{2,i}:[0,1]\times M\to\mathbb{R}$. 
+
+By the conclusions of Lemma~\ref{lem-main-separated-admissible}, these Hamiltonians satisfy Approximation from below, Disjointness, Smooth Matching, Separation, and Admissibility.
+
+\textbf{Step 2:  Construction of a cubic diagram.}
+For each index $i$, we define Hamiltonians corresponding to the four compact subsets $K_1\cup K_2$, $K_1$, $K_2$, and $K_1\cap K_2$ as follows:
+\begin{align*}
+H_i^{K_1\cup K_2} &:= \min(g_{1,i},g_{2,i}), \\
+H_i^{K_1} &:= g_{1,i}, \\
+H_i^{K_2} &:= g_{2,i}, \\
+H_i^{K_1\cap K_2} &:= \max(g_{1,i},g_{2,i}).
+\end{align*}
+
+These Hamiltonians are admissible and non-degenerate by Lemma~\ref{lem-main-separated-admissible}, and they form the vertices of a square diagram for each fixed $i$. We then construct the cubic diagram of Figure~\ref{fig-cubic-diagram}, with the index $i$ running over the acceleration datum.
+
+%where solid arrows correspond to continuation maps for the Hamiltonians associated to $K_1$ and $K_1\cap K_2$, and dotted arrows correspond to continuation maps for the Hamiltonians associated to $K_2$ and $K_1\cup K_2$.
+
+For each of the four subsets $K\in\{K_1\cup K_2, K_1, K_2, K_1\cap K_2\}$, the horizontal arrows $CF(H_i^{K})\to CF(H_{i+1}^{K})$ are the continuation maps arising from the inequalities $H_i^{K}\leq H_{i+1}^{K}$ (which follow from $g_{m,i}<g_{m,i+1}$ and the monotonicity of $\min$ and $\max$). These form the four horizontal rays of the diagram.
+The vertical slices are constructed in Lemma~\ref{lem-fill-2cube}.
+
+\textbf{Step 3: Extension to three dimensions.}
+The next step is to produce a map from $CF(H_i^{K_1 \cup K_2})$ to $CF(H^{K_1 \cap K_2}_{i+1})$ corresponding to the inner diagonal in Figure \ref{fig-cubic-diagram}. We shall not elaborate on the details of the construction, but the basic idea is as follows: there are 6 ways of moving along the edges of a cube from $(0,0,0)$ to $(1,1,1)$, which correspond to six different chain maps from $CF(H_i^{K_1 \cup K_2})$ to $CF(H^{K_1 \cap K_2}_{i+1})$ obtained as a composition of continuation maps.  These six paths form the vertices of a hexagon whose edges correspond to a choice of a face. Since any face contains either $(0,0,0)$ or $(1,1,1)$, and there is a unique path from the face to whichever one of these two vertices does not lie on it, we obtain a chain homotopy associated to each such edge. The sum of these chain homotopies is in fact a chain map (of degree $-1$), as all its boundaries cancel. The goal is to construct a null-homotopy for it.
+
+The procedure is completely similar to the one we followed for the square: each vertex of the hexagon arises from a broken continuation (with three components) which is acceptable and regular. Each edge is given by a family of broken curves given by concatenating a regular and acceptable datum with a regular $1$-parametric family of acceptable data. By gluing, we obtain a family of regular and acceptable data, parametrized by a neighbourhood of the boundary, which we can the extend to the remainder of the hexagon by relative extension argument following Definition \ref{def-acceptable-cont}. Finally, perturb the almost-complex structures generically, relative
+to the boundary collar, to make the two-parameter family regular.

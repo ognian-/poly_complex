@@ -1,0 +1,98 @@
+\begin{theorem}\label{thm:poissoncmlsi}
+Suppose that $\{\Phi_t\}_{t\geq 0}$ is a primitive KMS-symmetric quantum Markov semigroup whose generator is given by \eqref{eq:poissongenerator}.
+We have that 
+\begin{align*}
+    \alpha_{CMLSI} \geq \frac{ s_-^2}{4n \gamma s_+}\lambda_{\KMS}^2\geq \frac{h_\rho(\cL)^4 s_-^6}{16 n \gamma s_+^5\|\cL\|_{\KMS,\rho}^2}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+For arbitrary $m\geq 1$ , let $0<D \in M_n\otimes M_m$
+be a density matrix and set
+$D_R:=(\operatorname{Tr}_{M_n}\otimes\Id_m)(D)$.
+Arguing as in the proof of Theorem~\ref{thm:poissonmlsi}, we have
+\begin{equation}\label{eq: Fisher information expansion}
+\frac{1}{\gamma}\mathcal{I}_{\cL \otimes \Id_m}(D) \geq  H\!\left(
+(\Psi^*\otimes\mathrm{Id}_m)(D)
+\,\middle\|\,D
+\right).
+\end{equation}
+
+Note that
+$D\leq nI_n\otimes
+    (\Tr_{M_n}\otimes\mathrm{Id}_m)(D)$.
+Since $\Psi^*$ is trace-preserving, $D$ and
+$(\Psi^*\otimes\mathrm{Id}_m)(D)$ have the same marginal $D_R$,
+so both satisfy the preceding bound, i.e.
+$D\leq nI_n\otimes D_R,\;
+ (\Psi^*\otimes\mathrm{Id}_m)(D)\leq nI_n\otimes D_R$.
+Then the integral representation of relative entropy \eqref{eq:relative-entropy-integral} and the relation \eqref{eq: K monotone} yield
+\begin{equation}\label{eq: integral rep of realtive entropy}
+\begin{aligned}
+ &H\!\left((\Psi^*\otimes\mathrm{Id}_m)(D)\,\middle\|\,D\right)\\
+ =&\int_0^1(1-t)\,
+ \left<(\Psi^*\otimes\mathrm{Id}_m)(D)-D, \mathbf{K}_{(1-t)D+t(\Psi^*\otimes\mathrm{Id}_m)(D)}^{-1} \left((\Psi^*\otimes\mathrm{Id}_m)(D)-D \right)\right>\,dt\\
+ \geq&\frac1{2n}\,
+ \left<(\Psi^*\otimes\mathrm{Id}_m)(D)-D, \mathbf{K}_{I_n \otimes D_R}^{-1}\left((\Psi^*\otimes\mathrm{Id}_m)(D)-D \right) \right>\\
+ =&\frac{1}{2n \gamma^2} \left<(\cL^* \otimes \Id_m)(D-D_\rho \otimes D_R),\mathbf{K}_{I_n \otimes D_R}^{-1}(\cL^* \otimes \Id_m)(D-D_\rho \otimes D_R) \right>.
+\end{aligned}
+\end{equation}
+
+
+Note that for any $X \in M_n(\bC)$ with $\Tr(X)=0$, 
+\begin{equation}\label{eq:L dual HS}
+\begin{aligned}
+    \|\cL^*(X) \|_{\mathrm{HS}}^2&=\|D_\rho^{1/2} \cL(D_\rho^{-1/2} X D_\rho^{-1/2}) D_\rho^{1/2}\|_{\mathrm{HS}}^2 \\
+    &\geq s_- \|\cL(D_\rho^{-1/2} X D_\rho^{-1/2})\|_{\KMS,\rho}^2
+    \\
+    &\geq s_- \lambda_\KMS^2 \| D_\rho^{-1/2} X D_\rho^{-1/2}\|^2_{\KMS, \rho} \\
+    &\ge \frac{s_-}{s_+} \lambda_\KMS^2\|X\|_{\mathrm{HS}}^2.
+\end{aligned}
+\end{equation}
+Now choose eigenvectors of $D_R$ and write
+$ D_R=\operatorname{diag}(r_1,\ldots,r_m),
+ \;
+\displaystyle X=\sum_{j,k}X_{jk}\otimes E_{jk}$,
+then
+\begin{equation}\label{eq: Q for DR}
+\left<X,\mathbf{K}_{I_n \otimes D_R}^{-1}X \right>
+ =\sum_{j,k}\int_0^\infty
+ \frac{dt}{(r_j+t)(r_k+t)}\|X_{jk}\|_{\mathrm{HS}}^2.
+\end{equation}
+Write $D-D_\rho \otimes D_R=\sum\limits_{j,k} D_{jk} \otimes E_{jk}$; then $\Tr(D_{jk})=0$. 
+Applying \eqref{eq:L dual HS}, \eqref{eq: Q for DR} and relation \eqref{eq: K monotone}, we obtain
+\begin{equation*}
+\begin{aligned}
+&\left<(\mathcal L^*\otimes\mathrm{Id}_m)
+ (D-D_\rho\otimes D_R), \mathbf{K}_{I_n\otimes D_R}^{-1}(\mathcal L^*\otimes\mathrm{Id}_m)
+ (D-D_\rho\otimes D_R) \right>\\
+ =&\sum_{j,k}\int_0^\infty
+ \frac{dt}{(r_j+t)(r_k+t)} \| \cL^*(D_{jk}) \|^2_{\mathrm{HS}}\\
+ \geq& 
+ \frac{s_-}{s_+} \lambda_\KMS^2\sum_{j,k}\int_0^\infty
+ \frac{dt}{(r_j+t)(r_k+t)}  \|D_{jk}\|^2_{\mathrm{HS}}\\
+ =
+ &\frac{s_-}{s_+}\lambda_\KMS^2
+ \left<
+ D-D_\rho\otimes D_R, \mathbf{K}_{I_n\otimes D_R}^{-1}
+ (D-D_\rho\otimes D_R) \right>\\
+ \geq& \frac{s_-^2}{s_+}\lambda_\KMS^2\int_0^1(1-t)\, \left<(D-D_\rho\otimes D_R),\mathbf{K}^{-1}_{(1-t)D_\rho\otimes D_R+tD}
+ (D-D_\rho\otimes D_R) \right>\,dt \\
+ =&\frac{s_-^2}{s_+}\lambda_\KMS^2 H(D\|D_\rho \otimes D_R).
+ \end{aligned}
+\end{equation*}
+Thus
+\begin{equation}\label{eq: QD bigger than relative entropy}
+\begin{aligned}
+    &\left<(\mathcal L^*\otimes\mathrm{Id}_m)
+ (D-D_\rho\otimes D_R), \mathbf{K}_{I_n\otimes D_R}^{-1}(\mathcal L^*\otimes\mathrm{Id}_m)
+ (D-D_\rho\otimes D_R) \right> \\
+ \geq &\frac{s_-^2}{s_+}\lambda_\KMS^2 H(D\|D_\rho \otimes D_R).
+\end{aligned}
+\end{equation}
+
+Finally, combining inequalities \eqref{eq: Fisher information expansion}, \eqref{eq: integral rep of realtive entropy}, \eqref{eq: QD bigger than relative entropy}, we obtain 
+\begin{equation*}
+    \mathcal{I}_{\cL\otimes \Id_m}(D) \geq 2 \frac{ s_-^2}{4n \gamma s_+}\lambda_{\KMS}^2\;H (D\| D_\rho \otimes D_R).
+\end{equation*}
+The theorem then follows from the quantum Cheeger inequality (Theorem \ref{thm:cheeger}).
+\end{proof}

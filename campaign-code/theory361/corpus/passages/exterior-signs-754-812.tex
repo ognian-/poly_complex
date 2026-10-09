@@ -1,0 +1,59 @@
+\subsection{Avoiding Evaluations of the Schreyer Ordering}
+
+In order to use the Schreyer ordering without an explicit monomial ordering on the syzygy modules, we use Algorithm~\ref{alg:schrey-order} that checks if $v_1 \succ_{\mathcal G} v_2$, where $v_1, v_2$ are terms in a module in the Schreyer resolution of $M$. This is done using a list $L$ that keeps track of the terms of the generators in the Schreyer frame that is thus far computed. Let $M$ be the module whose free resolution we are computing. Let $F^i$ denote the $i^{th}$ module in the resolution. Then, in order to compare elements in $F^{i+1}$, we use the list of morphisms $\xi_i ,\dots, \xi_1 $ of the Schreyer frame as in Definition~\ref{def:schreyer-frame} and the ordering $>_m$.
+
+\begin{algorithm}[ht]
+\caption{SchreyerOrderCheck}\label{alg:schrey-order}
+\textbf{Input:} Terms $v_1$ and $v_2$, an ordered list of ordered lists, $(\xi_i, \dots, \xi_1)$, that contains the lead terms of the generators of each module in the resolution that is computed so far. The first entry of the list is the first module in the resolution. $>_m$, the module ordering on $M$.\\
+\textbf{Output:} Boolean value \texttt{true} if $v_1 > v_2$, \texttt{false} if $v_1 < v_2$.
+\begin{algorithmic}[1]
+%\State $  := \text{length}(L)$
+\State Write $\operatorname{LT}(v_1) := m_ke_k$, $\operatorname{LT}(v_2) := m_je_j$
+\State $w_1 = m_k \cdot \xi_i(e_k)$
+\State $w_2 = m_j\cdot \xi_i(e_j)$
+\If {$i == 1$}
+    \State \textbf{return} $w_1 >_m w_2$
+\Else
+    % \State $L = L \; - $ the last entry of $L$.
+    \State \textbf{return} \texttt{SchreyerOrderCheck}($w_1, w_2, (\xi_{i-1}, \dots, \xi_1 ))$
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+Note that Hilbert's syzygy theorem does not necessarily hold over the exterior algebra. This means that a free resolution of some $E$ module may be infinite, as opposed to modules over the polynomial ring, whose free resolutions always have a finite length. Hence, when computing free resolutions over the exterior algebra, one must specify the homological degree until which the desired resolution should be computed.
+
+\section{Sheaf Cohomology via BGG Correspondence}
+\label{bgg}
+This paper is motivated by an important application of free resolutions over the exterior algebra, namely, computing sheaf cohomology numbers of coherent sheaves over projective space. This is done using an example of a Koszul duality between the derived category of bounded complexes of coherent sheaves over projective space and the stable category of finitely generated modules over the exterior algebra - called the \textit{Bernstein-Gel'fand-Gel'fand correspondence} \cite{bgg78}. An explicit duality was constructed by Eisenbud, Fløystad and Schreyer in \cite{eisenbud2003sheaf}, showing that taking the homology of a complex of sheaves corresponds to the linear part of its Koszul dual - a resolution over the exterior algebra, called the `Tate Resolution', gives an isomorphism, allowing us to obtain the cohomology numbers. 
+
+
+Let $V$ be an $n-$dimensional vector space over an algebraically closed field $K$ and $W$ be its dual. We mean by $\{e_1, \dots, e_n\}$ a basis of $V$, and by $\{ x_1, \dots , x_n \}$ the dual basis of $W$. We give each $e_i$ degree $-1$,  and each $\{x_i\}$ degree $1$. We denote by $S$ the symmetric algebra over the vector space $W$ and by $E$ the exterior algebra $\oplus_{i=0}^n\bigwedge^i V$. 
+
+Finitely generated modules over the symmetric algebra sheafify to coherent sheaves over the projective space $\textbf{P}(W)$. Let $M$ be a graded $S$-module. Then we write $M$ as $$M = \oplus M_d,$$where each $M_d$ is a finite dimensional $K$-vector space, such that there exist multiplication maps $$\mu_d: W \otimes M_d \rightarrow M_{d+1}.$$ 
+From $\mu_d$ we get a linear matrix that defines a map from $E \otimes M_d \rightarrow E(-1) \otimes M_{d+1}$.
+We construct a functor $\textbf{R}$ that associates to every graded $S-$module a linear free complex of $E-$modules.
+
+\begin{definition}\label{definition:R}
+    Denoting $\sigma$ as the map given by $\sum_i e_i \otimes x_i$, given an $S$-module $M$, \textbf{R}$(M)$ is defined as
+$$\textbf{R}(M): \dots \xrightarrow[]{\sigma} E \otimes_K M_d \xrightarrow[]{\sigma} E(-1) \otimes_K M_{d+1} \xrightarrow[]{\sigma} \dots.$$
+\end{definition}
+
+One can check that $\textbf{R}(M)$ is a complex of modules over $E$. Note that since $\operatorname{Hom}(E,K) \cong E(-n)$, we may rewrite the same functor as 
+\begin{align}\label{equation:R}
+    \begin{split}
+        \textbf{R}(M): \dots \xrightarrow[]{\sigma} \operatorname{Hom}_K(E,M_d )  \xrightarrow[]{\sigma} \operatorname{Hom}_K(E,M_{d+1}) \xrightarrow[]{\sigma} \dots,
+    \end{split}
+\end{align}
+where $\sigma(\alpha) = [e\mapsto \sum_i x_i \alpha(e_i e)]$.
+This map is often referred to as the BGG map, and is implemented as \texttt{bgg} in \textsc{Macaulay2} and as \texttt{sym\text{Ext}} in \textsc{Singular}. \textbf{R} gives an equivalence between graded $S$-modules and linear free $E-$complexes \cite[Prop. 2.1]{eisenbud2003sheaf}. \textbf{R} is eventually exact, as shown in \cite[Thm. 3.1]{eisenbud2003sheaf}. The `tail' $\textbf{R}(M_{\geq d})$ for any $d>\operatorname{reg}(M)$ is exact at all positions $i>d$. 
+
+We construct a doubly infinite exact sequence called the Tate resolution by adjoining the minimal free resolution of $\operatorname{ker}(\sigma_d) =\operatorname{ker}[\operatorname{Hom}_K(E,M_d)\rightarrow \operatorname{Hom}_K(E,M_{d+1})]$ to the tail \textbf{R}$(M_{\geq d})$:
+\begin{equation}\label{tate-resolution}
+    \begin{tikzcd}[row sep=0.7em, column sep=0.25em]
+    \textbf{T}: & \dots \arrow[r] & T^{d-2}(M) \arrow[rr] && T^{d-1}(M) \arrow[rr] \arrow[dr] && \text{Hom}_K(E,M_d) \arrow[rr] && \text{Hom}_K(E,M_{d+1}) \arrow[rr] && \dots \\
+    &&&&& \operatorname{ker}(\sigma_d) \arrow[ur] \arrow[dr]\\
+    &&&& 0 \arrow[ur] && 0
+    \end{tikzcd}
+\end{equation}
+The first row of \eqref{tate-resolution} is the Tate resolution, which does not depend on $d$, only on ensuring that a module $\operatorname{Hom}_K(E, M_d)$ from the exact tail of $\textbf{R}$ is chosen. Moreover, given two modules $M$ and $N$ such that $M_{\geq r} \cong N_{\geq r}$ for some integer $r$ implies that the coherent sheaves $\Tilde{M} \cong \Tilde{N}$ (by Serre's Theorem \cite{serre1955faisceaux}). By \cite[Section 4]{eisenbud2003sheaf}, the Tate resolution does not depend on the module $M$, only on the sheaf $\mathcal F$ which it represents. We may interchange $M$ and $\mathcal F$ when talking of the Tate resolution. The following result, \cite[Thm. 4.1]{eisenbud2003sheaf}, gives us the isomorphism between the modules of the Tate resolution and the cohomology modules of $\tilde M$.
+

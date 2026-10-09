@@ -1,0 +1,44 @@
+\begin{lemma}[Deepest heavy cell]\label{ld:lem:heavy}
+The selection $U$ is measurable and finite-valued. Put
+$p_R=\Prob(U=R\mid H=h)$ for each selected cell of positive
+probability, and define
+\[
+ B_R=\max\{1,2^{-\alpha n j(R)}/p_R\}.
+\]
+The conditional law $\mathcal L(Z\mid H=h,U=R)$ satisfies
+\eqref{ld:eq:spread} with parent $R$ and constant $B_R$. Moreover,
+\begin{align}
+ H(U)&\le H(j(U))+\alpha n\log2\,\E j(U),\label{ld:eq:cell-entropy}\\
+ H(j(U))&\le\log2\,(\E j(U)+1),\label{ld:eq:scale-entropy}\\
+ \E\log B_U&\le H(j(U))+1.\label{ld:eq:excess-entropy}
+\end{align}
+Here every probability, entropy, and expectation is conditional on
+$H=h$.
+\end{lemma}
+
+\begin{proof}
+For every measurable set $A$, the posterior satisfies
+$\lambda(A)\le\mu_0(A)/p$. A heavy cell at relative depth $j$
+therefore satisfies
+\[
+ 2^{-\alpha nj}\le p^{-1}2^{-n(J+j)}.
+\]
+Since $1-\alpha>0$, this bounds $j$. The parent cell is heavy, so
+each path has a deepest heavy cell. There are only finitely many cells
+at the relevant levels, and all selection events are measurable.
+
+Fix a selected cell $R$ at relative depth $j$, and let $R'$ be a
+strict descendant at further depth $l$. If $R'$ is heavy, the event
+$\{U=R\}\cap R'$ is empty: any point of $R'$ has a deeper heavy
+ancestor. If $R'$ is not heavy, then
+$\lambda(R')<2^{-\alpha n(j+l)}$. In either case,
+\[
+ \Prob(Z\in R'\mid H=h,U=R)
+ \le\frac{2^{-\alpha nj}}{p_R}2^{-\alpha nl}
+ \le B_R2^{-\alpha nl}.
+\]
+At depth zero the bound follows from $B_R\ge1$. Notice that this
+uses the probability $p_R$ of \emph{selection}; replacing $p_R$ by
+$\lambda(R)$ would condition on a different event.
+
+At depth $j$, there are at most $K_j=2^{\alpha nj}$ heavy cells,

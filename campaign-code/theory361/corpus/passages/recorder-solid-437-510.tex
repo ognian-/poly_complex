@@ -1,0 +1,74 @@
+\subsection{Recorded pointers and seven-slot storage}\label{bc:recorded-pointer-section}
+\begin{theorem}[A fixed box test with recorded pointers]
+\label{bc:recorded-pointer-event}
+On $\R^3$, the fixed label $(2,0,0)$ and open box
+$(0,1)^2\times(-1/2,1/2)$ realize halting by an effective general force
+with compact spatial support, zero initial velocity and pressure, bounded
+mixed derivatives, and period one after time one. The construction moves
+whole solid boxes. Uniqueness holds among smooth competitors with
+\[
+ u\in C^1([0,T];L^2),\quad \nabla u,\Delta u\in C([0,T];L^2),
+ \quad p,\nabla p\in C([0,T];L^2),\quad
+ \sup_{[0,T]\times\R^3}(|u|+|\nabla u|)<\infty
+\]
+for every finite $T$.
+\end{theorem}
+\begin{proof}\label{bc:recorded-pointer-event-proof}
+Normalize to one halt $h$. For $c=(q,b)\in\mathcal D=(Q\setminus\{h\})\times\Gamma$
+write the instruction as $(q^+(c),b^+(c),m(c))$.
+Use histories
+\[
+ \Lambda_0=\{\varnothing\}\sqcup\{H_e:e\in\mathcal D\sqcup\{\star\}\},
+ \qquad \Lambda=\Lambda_0\sqcup\{P_e:e\in\mathcal D\sqcup\{\star\}\}.
+\]
+The full alphabet is $\mathcal A=\Gamma\times\Lambda\times\{0,1\}$,
+whose tracks are data, history and return mark. Controls are
+$S_q,L_q,M_c,R_c,F_c$, and the complete table is
+\[
+\begin{array}{c|c|c|l}
+\text{input}&\text{output}&\text{move}&\text{restriction}\\\hline
+S_q(b,l,0)&M_c(b^+(c),l,0)&m(c)&c=(q,b),\ l\in\Lambda_0\\
+M_c(b,l,0)&R_c(b,l,1)&1&l\in\Lambda_0\\
+R_c(b,l,0)&R_c(b,l,0)&1&l\in\Lambda_0\\
+R_c(b,P_e,0)&F_c(b,H_e,0)&1&e\in\mathcal D\sqcup\{\star\}\\
+F_c(b,\varnothing,0)&L_{q^+(c)}(b,P_c,0)&-1&\\
+L_q(b,l,0)&L_q(b,l,0)&-1&l\in\Lambda_0\\
+L_q(b,l,1)&S_q(b,l,0)&0&l\in\Lambda_0.
+\end{array}
+\]
+Initially put $P_\star$ at absolute cell three, empty history elsewhere,
+marks zero, and control $S_{q_0}$. At ready checkpoint $k$, the pointer
+is at $r=3+k$, all cells to its right are empty, and the work configuration
+is the original one. After the first row the work head satisfies
+$j'\le k+1\le r-2$. The scan marks it, reaches the pointer, changes
+$P_e$ into $H_e$, writes $P_c$ in the next empty cell, and returns to
+erase the mark. Both scans are finite and positive. This proves the
+initialized simulation. The initial pointer tag is retained as $H_\star$
+after the first cycle, so the absolute cell-three reference is permanent.
+
+The inverse works on all allowed tapes. Into $M_c$ the tag fixes the old
+instruction and move; into $R_c$ mark one distinguishes entry from a loop;
+into $F_c$ the written $H_e$ identifies the old pointer $P_e$; into $L_q$
+a pointer output identifies entry, including the old $F_c$, whereas a loop
+writes a nonpointer; into $S_q$ only mark erasure applies. Incoming shifts
+are fixed in every target control. The remaining written components retain
+all unchanged symbols, proving the two properties of
+Lemma~\ref{lem:bb-onecell}.
+
+Let $m_Q$ be the number of controls, and number them bijectively by
+$\iota(s)\in\{0,\ldots,m_Q-1\}$ with $\iota(S_h)=0$.
+Use odd digits in base $B=2|\mathcal A|+1$ and state offsets
+$o_s=3\iota(s)$. The physical
+code is $(o_s+L,R,0)$. Terminal codes lie strictly in $(0,1)^2\times\{0\}$;
+nonterminal first coordinates are at least three. Form the full branch
+boxes by taking the product with $[-1,1]$. Their planar sides have length
+at most one. Choose $H_x=3m_Q+1$ and
+parking centers $\pi_i=(H_x+10+4i,0)$, all at height zero.
+
+Here is a storage construction distinct from ordered low extraction.
+Evacuate each source in three successive operations: lift its center to
+height ten, translate horizontally there to $\pi_i$, and lower it to
+zero. Once every box is parked, process each in four operations: deform
+its planar shape at the parking center, lift it to height ten, translate
+it there to its target center, and lower it into the target. This uses
+$7N$ slots for $N$ branches. During deformation use the positive scale

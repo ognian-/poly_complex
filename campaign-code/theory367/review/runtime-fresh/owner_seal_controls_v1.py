@@ -77,8 +77,12 @@ def main():
     if args.case:
         print(json.dumps(child(args.case,args.config),sort_keys=True));return
     out=HERE/args.output_child
-    if out.parent!=HERE or not args.output_child or out.exists():raise ValueError('fresh output child required')
-    out.mkdir()
+    if out.parent!=HERE or not args.output_child:raise ValueError('fresh bounded output child required')
+    if out.exists():
+        expected={case+suffix for case in CASES for suffix in ('.stdout.json','.stderr.txt')}|{'freeze.json','receipt.json'}
+        if {p.name for p in out.iterdir()}!=expected or any(p.stat().st_size for p in out.iterdir()):
+            raise ValueError('precreated empty output files only; never overwrite evidence')
+    else:out.mkdir()
     for case in CASES:
         (out/(case+'.stdout.json')).touch();(out/(case+'.stderr.txt')).touch()
     (out/'receipt.json').touch()

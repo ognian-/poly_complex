@@ -1,132 +1,45 @@
-# Search operator manual — current Theory364
+# Search operator manual — current Theory365
 
-Use `apoly/theory364_search.py` with `search-current.json`. Immutable snapshots
-are `theory364-search-current-v1.json` and `theory364-search-manual-v1.md`.
-The configured atlas, grammar and coordinates are Theory364. All420 native
-rules and432 interfaces remain inherited. Nineteen new written schemas have
-no native executor; current source retrieval exposes the full root proofs,
-guarded questions and separately callable symbolic constructions.
+Use `apoly/theory365_search.py` with `search-current.json`. Immutable snapshots are `theory365-search-current-v3.json` and `theory365-search-manual-v3.md`. Configured atlas/grammar/coordinates are Theory365. The native engine retains all420 inherited rules/432 interfaces and adds three finite arithmetic rules/interfaces, for423/435. Thirty written schemas have no native executor; only three additional explicit rational arithmetic schemas execute.
 
-Run these current recipes from the repository root:
+Run from the repository root:
 
 ```bash
-./campaign-code/theory361/run-python.sh apoly/theory364_search.py info
-./campaign-code/theory361/run-python.sh apoly/theory364_search.py query 'actual Fermat graph Hodge tensor compiler balanced CM pair cycles' --limit 4
-./campaign-code/theory361/run-python.sh apoly/theory364_search.py query 'Bakry-Qian2000' --limit 4
-./campaign-code/theory361/run-python.sh apoly/theory364_search.py query 'actual original clock Gamma Dirichlet density normal ancillary Araki entropy' --limit 4
-./campaign-code/theory361/run-python.sh apoly/theory364_search.py grammar --output-sort LiteralRationalGraphHyperplaneCycleFormula --limit 4
-./campaign-code/theory361/run-python.sh apoly/theory364_search.py coordinates --id coord-t364-native-graph-cellular-ranks --limit 2
-./campaign-code/theory361/run-python.sh apoly/theory364_search.py interfaces --output-sort ActualRootCurveGraphCycleConstruction361 --given search-examples/t361-graph-inputs.json --limit 2
-./campaign-code/theory361/run-python.sh apoly/theory364_search.py native --request search-examples/t361-graph-request.json --given search-examples/t361-graph-inputs.json --execute --goal search-examples/t361-graph-goal.json --reviewer 'Theory364 changed backend compatibility' --evidence 'current-data source wrapper retains exact supplied graph receiver' --checker-budget 1
-./campaign-code/theory361/run-python.sh apoly/theory364_search.py mechanisms --state campaign-code/theory358/search/cli-state-pinned-v2.json --round-id T364.documented-recipe --limit 2
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py info
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py query 'primitive CM7 graph surface divisor switch' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py query '1210.3921' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py query '2502.10483' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py coordinates --id coord-t365-native-twist-cohomology --limit 2
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py grammar --output-sort OriginalClockVariationalArguments365 --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py interfaces --output-sort MarkedGEMMapMetricArithmetic365 --given campaign-code/theory365/runtime-prep/examples/t365-sampling-inputs.json --limit 2
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py native --request campaign-code/theory365/runtime-prep/examples/t365-sampling-request.json --given campaign-code/theory365/runtime-prep/examples/t365-sampling-inputs.json --execute --goal campaign-code/theory365/root/cli/operator-goals-v2/t365-sampling-live-goal.json --reviewer 'root finite arithmetic validation' --evidence 'independent literal rational input and full expected arithmetic result' --checker-budget 1
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py native --request campaign-code/theory365/runtime-prep/examples/t365-metric-request.json --given campaign-code/theory365/runtime-prep/examples/t365-metric-inputs.json --execute --goal campaign-code/theory365/root/cli/operator-goals-v2/t365-metric-live-goal.json --reviewer 'root finite arithmetic validation' --evidence 'rational phases and retained angular addresses' --checker-budget 1
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py native --request campaign-code/theory365/runtime-prep/examples/t365-variational-request.json --given campaign-code/theory365/runtime-prep/examples/t365-variational-inputs.json --execute --goal campaign-code/theory365/root/cli/operator-goals-v2/t365-variational-live-goal.json --reviewer 'root finite arithmetic validation' --evidence 'literal affine deck marking and independent rational result' --checker-budget 1
+./campaign-code/theory361/run-python.sh apoly/theory365_search.py mechanisms --state campaign-code/theory358/search/cli-state-pinned-v2.json --round-id T365.documented-recipe --limit 2
 ```
 
-`query` retrieves typed metadata and source-scoped proposals with zero native
-checker calls. It creates no missing producer. `native` plans until an
-explicit execution request supplies the literal independent expected goal,
-reviewer, evidence and budget. SourceCard is not a native raw input. Historical
-native ports retain their own domain and manuals; visibility is not authority.
+`query` retrieves typed metadata, literal original question contexts, reviewed SourceCards and corpus mechanisms with zero native checker calls. It never manufactures a missing producer. Eleven reviewed external SourceCards include density-Stein1210.3921 and finite-FoxH2502.10483 primary spans. The September/October/OpenAI source inventories remain read-only and retain their version/guard boundaries. Use shorter conventional mechanism terms when a long prose request broadens lexical matching; OR fallback is not a no-path theorem. Historical first-origin freezes remain independent of later current watches.
 
-The current graph compiler is for the literal Fermat cubic `sum Zi^3=0`.
-Fifty primitive rational graph cycles and hyperplanes span its power Hodge
-classes. Generally K-defined cycles, Q-coefficients, rational span, integral
-saturation and basefield descent are distinct. Graded slot signs and supplied
-target coefficients are mandatory. Only the root-qualified symbolic wrapper
-`campaign-code/theory364/root/graph_pair_guard.py` has the corrected pair-arity,
-exact-integer-slot and exact-rational guards. It is callable research code,
-not a search-native port. Cubic329/octic/Kuga–Satake still require actual maps.
-Order-nine equivariant Hermite repair retains its rational choices. Joint
-SNC singular collars now lift every actual S cylinder, including psi-nonzero
-classes; T-cone vertices, native84 and MHS remain separate obligations.
+`native` plans unless explicit execution supplies literal independent goal, reviewer, evidence and checker budget. Each new port envelope is exactly `{input_sort, packet, expected_goal}`. The full arithmetic expected result is supplied independently of execution. Sources or question text do not infer envelopes. SourceCard is not a native raw input.
 
-The actual original clock remains unchanged and infinite-mean. Its positive
-Gamma–GEM density, literal maximal original/selected Mellin strips, finite
-sampling/Jacobian maps and exponential-test measure characterization are in
-`theory364-main-integration.md`. Selected characterization requires finite
-inverse selection weight. Thin-time positive cut mixtures extend by
-convolution; an elementary FoxH mixture is not a single finite-parameter
-FoxH function. The full graph metric gives an explicit positive nonoptimal
-decay constant for normal states with arbitrary spatial von Neumann ancillas.
-Infinite initial entropy is a trivial extended bound; trace production stays
-on its inherited smooth domain. Optimal constants and native spectral/entropy
-ports remain open.
+The three ports are:
 
-The entire unequal14-amplitude Work2 cone has radius
-`max(A/8,B/8,(A-D)/14,(B+D)/14)` under four centered phases in `[0,1/2]`.
-The supplied complete native operands are required by the standalone
-`campaign-code/theory364/work2-fold/unbalanced_exact.py` constructor. The
-untruncated Heisenberg free resolution has a genuine third cell. Its marked
-41/54 graph extension is a changed carrier, not the original cubical complex.
-Derived finite PBW coefficients have nonzero H3 at every depth. Actual
-histories can collide in the untruncated group observer. The selected
-recorder prism retains endpoint floor, metric, finite-horizon precision and
-freely chosen-force guards; no simultaneous global routing follows.
+- `marked-gem-map-metric-arithmetic`: Q,1..64 sticks, positive Gamma/Exp states and0<sticks<1, actual retained map/Jacobian/fullmetric. It supplies no random primitive, distribution identity or infinite sampler.
+- `original-graph-local-metric-arithmetic`: Q,0<3epsilon^3<1, exact unit-circle phases and declared Arg/cover/coordinate lifts. It computes the local full metric/inverse/volume square, with no global volume integral or originalpoly chart realization.
+- `original-clock-variational-arguments-arithmetic`: Q,positive q and actual affine four-generator deck marking. It computes C²,D and the two variational arguments, with no Psi evaluation, eigenpair, Rayleigh quadrature or entropy theorem.
 
-Broader actual EML primitives have raw three-jet coefficient diagnostics.
-Analytic-germ equality uses all Taylor coefficients and division by a unit
-with nonzero basepoint value; inverse branches need nonzero derivative.
-Finite jets are not derivative congruences. Full unital HSI source premises
-remain separate from the richer real function signature. Global16 density
-tensors retain orientation-local-system data and the two explicit failed
-noncommutative candidate adapters.
+Written mathematics is searchable with its full proofs and residuals. The primitive CM7 graph/divisor compiler and full81-deck same-affine SNC resolution are new geometric inputs. Standing cubic329/octic/Kuga–Satake and integral/native/MHS maps remain missing. The two embedded index243 lattices differ and their sum has index3; an abstract vector is not a new cycle. CM7 tripleRees is flat and its irreducible central cusp loses H1, so smooth Hodge transport needs a real adapter. Characteristic2 Hermitian saturation still needs the all-cycle parity premise.
 
-Exact original question text attaches one of the63 lossless contexts in
-`theory364-question-context-v1.json`; rewording does not infer that context.
-All variants, sources, guards, six candidate packets, CP1–9/P1–9 and five
-projector actions persist. Completed local work becomes input; broader
-parents remain partial. The current root disposition is
-`theory364-commitment-adjudication-v1.json`, with full proofs and residuals.
-Each new current watch branch is independently checkpointed. Historical
-uncaptured Theory363 branches are not filled in retrospectively.
+The unchanged original clock is infinite-mean. TV truncation and normal ancillary cb convergence are written results; norm convergence gives no entropy continuity. Compact selected score tests remove the inverse-weight premise for that distinct receiver. Prior weighted exponential tests retain their own valid guard. Pole order n at every positive integer excludes a finite Gamma quotient/finite ordinary FoxH sum under stated Mellin-strip assumptions; positive mixtures/convolutions remain valid leads. Actual fullmetric variational ceilings are nonoptimal; projective and affine generator markings differ.
 
-Original slots accept at most32 distinct case-folded shlex terms and4096
-characters with balanced quoting. They match all literal substrings including
-punctuation and stopwords. Retain the full question beside a short operative
-request. Invisible or conflicting literal native intent is a bounded guard
-rejection, not a no-path theorem. Full question context remains separately
-available when a source arm abstains.
+The original addressed cube now has an integral Serre cup comparison, global singular prism and xi0 coefficient twist. The twist has integral cohomology(0,0,0,Z81); its wrap2 is nonunit, so it is not an integral flat local system. Auxiliary degree4 cochains are not new original cells. Genuine Heis central basechange has derived homology(Z,Z,0,0). The whole three-star uniform cone has a sharp seven-cut formula; arbitrary18unequal masses/global Work2 remain open. All14592 actual boxes have simultaneous smooth chosen-force routing and fullfield bounds, without a checkpoint encoder/decoder or prescribed-force theorem. Complete positive-word/window history is faithful while actual flat smooth ramps defeat Taylor-only observers.
 
-September3140 and October1833 targets retain the same advisory federation,
-standalone intake and shard/assignment/issued-source verifiers. Nine separate
-reviewed external cards include Nagel–Saito, André, Del Padrone–Mazza, normal
-Araki data processing and Bakry–Qian. Every card has actual index text; they
-change no mirror/catalogue count and provide no native input. The current
-source context pins19 selected rows over17 physical primary files, including
-necessary reused foundations and multiple spans, not19 new independent papers.
+Actual R(x,logx,x^x) is a faithful differential field with an inverse obstruction. The closed periodic moment correspondence is geometric; branes/common potential/Novikov/continuation/Floer response remain missing. Actual F2(s,t) mod3 Milnor symbols retain degree-sensitive shared Frobenius scalars. These written inputs execute no deeper native theorem.
 
-Current source construction fully SHA-verifies Parent362, the complete
-retained3 plus current4 extension and every eager source pin before sealing.
-Later metadata reuse is conditional on the explicit local Linux/trusted
-process profile in `campaign-code/theory364/search-prep/filesystem-guard.md`.
-Relevant mutations must change monitored metadata; adversarial concurrent
-writers, restored/spoofed metadata and arbitrary in-memory tampering are
-outside that premise. Changed signatures require stable expected SHA256;
-failure poisons the instance. `verification_mode='full-sha'` preserves full
-byte checks. Selected-source expansion explicitly enters permanent full-SHA
-mode and retains contained new-reference guards. Native checks still run
-their inherited full verifier. No mathematical checker is accelerated.
+Metadata verification is conditional on trusted non-restorable Linux change metadata, process/kernel and no adversarial concurrent writer. Complete expected SHA closure is checked before initial sealing; changed signatures are hashed stably, mismatch poisons the instance, and there is no autoheal or reseal. Full-SHA mode remains callable. Old native services and manuals retain their own guards.
 
-The frozen dependency manifest selects current reader fields and proof/source
-dependencies. Mutable live manual/config/frontier/roadmap are outside its
-immutable pins. The same80 manual bindings and native interfaces remain
-inherited. Current caches are selected by typed data digests. Portable
-mechanisms remain callable with explicit typed state; new written recipes
-create no automatic contracts or producers.
+Current recipe evidence is recorded in `campaign-code/theory365/runtime-prep/native-controls-v1.json`, root CLI receipts, and `campaign-code/theory365/postchange/receipt.json` after actual execution. This manual/configuration is immutable for the campaign; future maintenance must preserve these snapshots. Defaults, callable services, written research recipes and historical pilots remain distinct. Historical operator detail: [Theory364 frozen manual](theory364-search-manual-v1.md), [Theory361 native mechanisms](theory361-mechanism-contracts.json). Automatic promotions remain zero.
 
-Fresh blind then conditioned four-client halo, read-only corpus source and
-orthogonal readers, independent math/runtime review and verifier-constrained
-trajectory evaluation recur. Whole mathematical families, equal budgets,
-abstention, holdouts and leakage are recorded. Eligible training samples and
-learned readiness remain zero/closed. Four global benchmark conclusions remain
-open; current written producer growth does not bypass their missing maps.
+Configuration qualification: frozenv1 incorrectly retained runtime_revision.new_native_rules=0 while its actual backend, explicit ports and dependency manifest already had3. Version2 corrects that descriptive count. All backend/data/service/dependency/native contract bytes are unchanged; actual205 current branches remain frozen underv1. No proof or native result is revised, and this metadata correction introduces no new mathematical producer requiring a replay. Actual default CLI receipts usev2.
 
-Historical snapshots remain callable with their own configurations:
-
-```bash
-./campaign-code/theory361/run-python.sh apoly/theory363_search_v2.py --config theory363-search-current-v2.json info
-./campaign-code/theory361/run-python.sh apoly/theory362_search.py --config theory362-search-current-v1.json info
-```
-
-Those historical views preserve their original evidence and qualifications.
-Current Theory364 admission and the complete successor govern current work.
-Automatic promotions remain zero.
+Live-goal qualification: the direct native-engine goals in the frozen preparation packet request only constructed. The inherited live request translator declares constructed and obstructed and requires exact goal equality. The separate CLI goals above match that declaration; positive execution still requires constructed, one checker call and the complete independently supplied arithmetic result. The original CLI rejection and direct examples are preserved in theory365-operator-examples-qualification-v1.json. Backend, source, services, arithmetic inputs, expected arithmetic and all mathematical proofs are unchanged. Successful CLI prefix recipes and the full source watch are reused without replay.

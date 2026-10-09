@@ -1,0 +1,52 @@
+"""Frozen full watched queries; checkpoint every returned or guarded branch."""
+from pathlib import Path
+from hashlib import sha256
+from datetime import datetime,timezone
+import importlib,json,gzip,sys
+R=Path(__file__).resolve().parents[3];sys.path.insert(0,str(R/'apoly'))
+OUT=R/'campaign-code/theory365/postchange'
+def read(p):return json.loads((R/p).read_text())
+def pin(p):
+ b=(R/p).read_bytes();return dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
+def write(p,x):
+ q=OUT/p;q.parent.mkdir(parents=True,exist_ok=True);assert not q.exists(),str(q);q.write_text(json.dumps(x,sort_keys=True,indent=2)+'\n')
+from continuation_search_extension import question_context
+assert (R/'search-current.json').read_bytes()==(R/'theory365-search-current-v1.json').read_bytes()
+assert (R/'search-manual.md').read_bytes()==(R/'theory365-search-manual-v1.md').read_bytes()
+config=read('theory365-search-current-v1.json');scope=read('campaign-code/theory365/execution-scope-v1.json');portfolio=read('campaign-code/theory365/discovery-prep/prospective-portfolio-v1.json');book=read('theory365-discovery-candidates-v2.json');parents={q['commitment_id']:q for q in scope['questions']};qs=[]
+for old in portfolio['requests']:
+ q=dict(id=old['request_id'],kind=old['kind'],parents=old['target_parent_ids'],query=old['query'],full_context=old['full_context'],origin='Changed published inputs; no first-origin discovery claim')
+ if old['kind']=='parent':q.update(query=parents[old['identity']]['question'],exact_original_question=True)
+ qs.append(q)
+for f in book['facets']:
+ qs.append(dict(id='new-facet.'+f['facet_id'],kind='new-facet',parents=f['parents'],query=f['watch_query'],full_context=pin('theory365-discovery-candidates-v2.json'),origin='Actual newly admitted guarded local input watch'))
+cards=read('theory365-external-sourcecards-v1.json');pids=sorted({c['paper_id']for c in cards['cards']})
+for pid in pids:
+ qs.append(dict(id='external.'+pid,kind='external-source',parents=[],query=pid,expected_external_cards=sum(c['paper_id']==pid for c in cards['cards']),full_context=pin('theory365-external-sourcecards-v1.json'),origin='Explicit version address; no native receiver inference'))
+(OUT/'queries').mkdir(parents=True,exist_ok=True)
+write('freeze.json',dict(schema='Theory365WatchedPostchangeFreeze-v1',created_utc=datetime.now(timezone.utc).isoformat(),configuration=pin('theory365-search-current-v1.json'),manual=pin('theory365-search-manual-v1.md'),publication=pin('theory365-publication.json'),adjudication=pin('theory365-commitment-adjudication-v1.json'),scope=pin('campaign-code/theory365/execution-scope-v1.json'),runner=pin('campaign-code/theory365/root/watch_current.py'),requests=qs,native_checker_budget=0,automatic_promotions=0,first_origin_claimed=False,per_query_checkpoints=True))
+live=importlib.import_module(config['backend']).AtlasObjectBoundSearch(given=(),use_catalogue=False,config=config['data']);rows=[]
+try:
+ live.verify()
+ for i,q in enumerate(qs):
+  direct=question_context('theory365-question-context-v1.json',q['query'])
+  if q.get('exact_original_question'):assert len(direct['rows'])==1 and direct['rows'][0]['commitment_id']==q['id'][7:]
+  result=None;error=None
+  try:result=live.source.query(q['query'],limit=4)
+  except ValueError as e:
+   # Only the inherited literal intent gate is a bounded mathematical watch.
+   if str(e) not in ('declared-intent-not-visible','conflicting-declared-intent'):raise
+   error=dict(type=type(e).__name__,reason=str(e),authority='Bounded current literal intent rejection; direct full original context retained, no no-path theorem')
+  if result is not None:
+   assert result['automatic_promotions']==0 and result['current_root_adjudication']=='theory365-commitment-adjudication-v1.json'
+   assert result['literature_candidates']['native_checker_calls']==0
+   if q.get('exact_original_question'):assert len(result['retained_question_context']['rows'])==1
+   if q['kind']=='external-source':assert len(result['reviewed_external_source_candidates']['portfolio'])==q['expected_external_cards']
+  live.verify()
+  name=f'queries/{i:03d}.json.gz';raw=json.dumps(dict(request=q,result=result,error=error,exact_context=direct if q.get('exact_original_question')else None,execution_origin='fresh-root-current-query',source_query_branch_captured=True),sort_keys=True,separators=(',',':')).encode();(OUT/name).write_bytes(gzip.compress(raw,mtime=0))
+  row=dict(**q,raw=pin(str((OUT/name).relative_to(R))),native_checker_calls=0,automatic_promotions=0,status='returned-full-portfolio'if result is not None else'bounded-literal-intent-rejection',matched_exact_context=len(result['retained_question_context']['rows'])if result else None,exact_context_verified=len(direct['rows']),source_query_branch_captured=True)
+  write(f'queries/{i:03d}.receipt.json',row);rows.append(row);print('CHECKPOINT current '+q['id']+' '+row['status'],flush=True)
+ live.verify();statistics=dict(live._snapshot.statistics)if live._snapshot else dict(mode='full-sha')
+finally:live.close()
+write('receipt.json',dict(schema='Theory365ActualWatchedPostchangeReceipt-v1',status='PASS',freeze=pin('campaign-code/theory365/postchange/freeze.json'),requests=rows,request_count=len(rows),fresh_root_query_calls=len(rows),consumed_actual_independent_queries=0,full_source_portfolios=sum(r['status']=='returned-full-portfolio'for r in rows),bounded_literal_rejections=sum(r['status']=='bounded-literal-intent-rejection'for r in rows),uncaptured_branches=0,exact_original_parent_count=63,new_local_facet_count=len(book['facets']),actual_backend=config['backend'],native_checker_calls=0,automatic_promotions=0,new_mathematical_discoveries_claimed=False,postchange_pass=True,verification_statistics=statistics))
+print('PASS actual full current watch with every branch saved',len(rows),flush=True)

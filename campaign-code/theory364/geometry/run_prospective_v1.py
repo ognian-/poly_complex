@@ -1,0 +1,23 @@
+from pathlib import Path
+from hashlib import sha256
+from datetime import datetime,timezone
+import sys,json,importlib
+R=Path(__file__).resolve().parents[3];sys.path.insert(0,str(R/'apoly'));O=R/'campaign-code/theory364/geometry'
+def pin(p):
+ b=(R/p).read_bytes();return dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
+def write(p,x):
+ t=O/p;assert not t.exists();t.write_text(json.dumps(x,sort_keys=True,indent=2)+'\n')
+queries=[
+ dict(id='deck-chow',query='Fermat cubic diagonal deck character middle projector CM eigenspaces Chow',question='Can the exact actual hyperplane middle motive now support full diagonal deck projectors, coefficient-field descent and tensor cycles without inventing native integral marks?',proposals=['Exact weighted graph correspondences and rational orbit sums on the actual Fermat carrier','Transport through accepted conic hyperplane maps, inspect elliptic endomorphism guards'],parents=['compiler-cm-primitive-field-extension','compiler-global-retained-choice','hodge-kuga-satake-tensor','poly-snc-integral-weight-comparison']),
+ dict(id='equivariant-choice',query='equivariant nilpotent idempotent retained choices finite group averaging complementary projector',question='Does rational finite-group averaging preserve the whole retained comparison fibre, or give an actual equivariant finite Chow correction on existing carriers?',proposals=['Average a near-identity intertwiner only when both projectors and actual group actions supplied','Find exact coefficient hostiles for group-order inversion and noncanonical choices'],parents=['retained-splitting-parallel-transfer','compiler-global-retained-choice']),
+ dict(id='joint-collar',query='conic collar joint residues normal crossings torus weight spectral sequence',question='Can the newly explicit five section charges be cancelled jointly across actual SNC intersections, rather than by individual collar fillings?',proposals=['Inspect normal crossing chain transfer and dual incidence on actual Fermat coordinate divisor','Preserve local kerpsi obstruction without declaring global impossibility'],parents=['affine-pochhammer-full-period-producer','poly-affine-period-compactification','poly-snc-integral-weight-comparison']),
+ dict(id='cm-tensor',query='CM abelian cycle switch tensor cubic Fermat middle Chow Hodge',question='Can actual algebraic middle Chow maps transport an explicit nontrivial rational Hodge tensor on Fermat powers, with standing cubic329 and KS adapters kept separate?',proposals=['Build conjugate CM projector pairing cycles from actual graph correspondences','Check whether higher balanced tensors reduce to divisorial pairings on actual E5 carrier'],parents=['compiler-gale-higher-target-cycle-producer','hodge-cubic329-producer-growth','hodge-kuga-satake-tensor'])]
+config=json.loads((R/'theory363-search-current-v2.json').read_text());scope=json.loads((R/'campaign-code/theory364/execution-scope-v1.json').read_text());parents={q['commitment_id']:q for q in scope['questions']}
+write('question-proposal-freeze-v1.json',dict(schema='Theory364GeometryProspectiveFreeze-v1',created_utc=datetime.now(timezone.utc).isoformat(),blind=pin('campaign-code/theory364/blind/freeze-manifest.json'),baseline='61e9c32630bb22fe3bc4571939b30b38543f1c41',configuration=pin('theory363-search-current-v2.json'),manual=pin('theory363-search-manual-v2.md'),full_scope=pin('campaign-code/theory364/execution-scope-v1.json'),operative_questions=queries,literal_parent_questions={p:parents[p]['question'] for q in queries for p in q['parents']},completed_inputs=['Theory363 physical compact3/2coprime generation','Theory363 kerpsi fivecollar construction','Theory363 exact rational hyperplane Chow comparison'],native_checker_budget=0,automatic_promotions=0,constructor_selected=False))
+live=importlib.import_module(config['backend']).AtlasObjectBoundSearch(given=(),use_catalogue=False,config=config['data']);rows=[]
+try:
+ for i,q in enumerate(queries):
+  result=live.source.query(q['query'],limit=4);assert result['automatic_promotions']==0;write(f'queries/query-{i+1}.json',dict(request=q,result=result,actual_backend=config['backend'],native_checker_calls=0));rows.append(dict(id=q['id'],raw=pin(f'campaign-code/theory364/geometry/queries/query-{i+1}.json'),status='PASS',native_checker_calls=0));print('PASS '+q['id'],flush=True)
+ live.verify()
+finally:live.close()
+write('prospective-receipt-v1.json',dict(schema='Theory364GeometryActualProspectiveReceipt-v1',status='PASS',queries=rows,configuration=pin('theory363-search-current-v2.json'),manual=pin('theory363-search-manual-v2.md'),source_closed=True,native_checker_calls=0,automatic_promotions=0,constructor_selected=False))

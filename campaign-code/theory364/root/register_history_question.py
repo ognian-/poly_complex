@@ -1,0 +1,13 @@
+"""Persist a new positive-word history comparison before its adjudication."""
+from pathlib import Path
+from hashlib import sha256
+import json
+R=Path(__file__).resolve().parents[3]
+def pin(p):
+ b=(R/p).read_bytes();return dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
+f=dict(facet_id='t364-recorder-heisenberg-history-collision',parents=['376-fold-full-tail-history','376-object-retained-transition','group-tree-path-presentation','compiler-general-higher-fillers','dispatch-recorder-native-compiler-adapter'],question='Do actual admitted named-recorder full-tail history inputs realize distinct positive words with the same Heisenberg normal form, blocking a history-faithful cast even through the untruncated PBW/three-cell receiver?',tests=['Find actual twoinstruction codes and full-tail states with commonhead/guard and prove both admitted.','Compare distinct positive histories and literal Heisenberg normal forms/actions, preserving receiver variance.','If admission is unavailable, record exact missing source-state input; preserve free/full-history and native floor/compiler producer obligations.'],guards=['Actual named source-recorder admission is required, not an assumed free instruction language','Ordered history distinct from Heisenberg counts/central area','A failed cast does not obstruct richer free-group/higher observer constructions'],status='pending root receiver-local adjudication',authority='Accepted new cross-line receiver question; collision hypothesis not admitted',watch_inputs=['theory364-publication.json','theory364-source-context-manifest-v1.json'],watch_query='actual recorder positive history words Heisenberg compression full tail guards',automatic_promotions=0)
+p='campaign-code/theory364/root/history-persistent-question-v1.json';assert not(R/p).exists();(R/p).write_text(json.dumps(dict(schema='Theory364PersistentHistoryQuestion-v1',facets=[f],automatic_promotions=0),sort_keys=True,indent=2)+'\n')
+ledger=R/'discovery-frontier/commitments-v1.jsonl';n=len(ledger.read_bytes().splitlines());assert n==564
+x=dict(schema='ResearchCommitmentEvent-v1',sequence=n+1,event='change',scope_id='theory364-full-execution-v1',reason='Immediately preserve the fresh actual-recorder versus positive Heisenberg-history comparison; actual source-state admission remains a required test.',persistent_candidate_extensions=[f],changes=dict(commitment_ids=f['parents'],inputs=[f['facet_id']],lines=['fold','recorder','group','compiler','object-per-dimension']),evidence=[pin(p)],automatic_promotions=0)
+with ledger.open('a')as h:h.write(json.dumps(x,sort_keys=True)+'\n')
+print('Registered positive history comparison',n+1)

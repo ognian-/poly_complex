@@ -9663,3 +9663,7 @@ The complete63-question successor, all33facets/146incidences, and all six projec
 ## Theory362: incidence, smooth entropy and higher source operations
 
 Actual conic free-Betti odd-prime generation, rational curve Chow/CM-order maps, scoped X/E Hodge algebraicity, smooth chiral entropy/Fisher with a global hostile, commuting-expectation AT1, nonlinear Poisson and PBW/source-Gamma controls are new guarded atlas inputs. Marked integral/affine/CK, standing-target, continuous/infinite, general-filling and full-history maps remain pending. All63questions and every historical/newfacet/candidate survive. See [synthesis](theory362-synthesis.md), [validation](theory362-validation.json) and [complete successor](planning/after-theory362/scope-v1.json).
+
+## Theory363: integral compact generation and exact receiver transport
+
+Physical same-H coprime generation, chosen five-collar lifts and exact rational Chow conjugacy strengthen the geometric compiler. Complete original-clock entropy, restricted noncommuting BKM, full balanced-mismatch Work2, regular PBW/Fox, whole-tail recorder and Nambu/selected-law/EML mechanisms advance their actual guarded receivers. Native markings/affine/MHS, quantitative/infinite domains, unbalanced/higher and standing-target maps remain compulsory. See [synthesis](theory363-synthesis.md), [validation](theory363-validation.json), and [complete successor](planning/after-theory363/scope-v1.json).

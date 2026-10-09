@@ -1,0 +1,140 @@
+{
+  "actual_repository_queries_executed": 0,
+  "authoritative_repository_artifacts_mutated": false,
+  "automatic_promotions": 0,
+  "backend_activated": false,
+  "checks": [
+    {
+      "initial_authorization_calls": 2,
+      "name": "initial full authorization twice and full SHA mandatory; later unchanged calls metadata-only",
+      "statistics": {
+        "changed_signature_sha_reads": 0,
+        "initial_sha_reads": 1,
+        "metadata_batches": 10,
+        "unchanged_checks": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "same-size same-mtime changed bytes detected through ctime and SHA",
+      "rejection": "changed expected source bytes: /tmp/theory363-snapshot-controls-ymn8na5z/same-size-same-mtime/source.bin",
+      "status": "PASS"
+    },
+    {
+      "name": "new inode with identical bytes receives full stable SHA before snapshot refresh",
+      "statistics": {
+        "changed_signature_sha_reads": 1,
+        "initial_sha_reads": 1,
+        "metadata_batches": 4,
+        "unchanged_checks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "new inode with different bytes rejected",
+      "rejection": "changed expected source bytes: /tmp/theory363-snapshot-controls-ymn8na5z/different-inode-replacement/source.bin",
+      "status": "PASS"
+    },
+    {
+      "name": "mode change with identical bytes receives full stable SHA",
+      "statistics": {
+        "changed_signature_sha_reads": 1,
+        "initial_sha_reads": 1,
+        "metadata_batches": 4,
+        "unchanged_checks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "deleted pin rejected and snapshot poisoned",
+      "rejection": "missing or inaccessible pin/route: [Errno 2] No such file or directory: '/tmp/theory363-snapshot-controls-ymn8na5z/deletion/source.bin'",
+      "status": "PASS"
+    },
+    {
+      "name": "symlink target change rejected even for identical bytes",
+      "rejection": "symlink physical target changed: /tmp/theory363-snapshot-controls-ymn8na5z/symlink-retarget/source-link",
+      "status": "PASS"
+    },
+    {
+      "name": "nested symlink target change is included in route guard",
+      "rejection": "symlink physical target changed: /tmp/theory363-snapshot-controls-ymn8na5z/nested-symlink-retarget/outer",
+      "status": "PASS"
+    },
+    {
+      "name": "same-size same-mtime write during open-descriptor SHA rejected",
+      "rejection": "file or route changed during stable SHA: /tmp/theory363-snapshot-controls-ymn8na5z/byte-read-race/source.bin",
+      "status": "PASS"
+    },
+    {
+      "name": "path inode swap during open-descriptor SHA rejected",
+      "rejection": "file or route changed during stable SHA: /tmp/theory363-snapshot-controls-ymn8na5z/inode-read-race/source.bin",
+      "status": "PASS"
+    },
+    {
+      "name": "pin set cannot silently expand or rewrite expected digest",
+      "rejection": "pin set changed; full reviewed reseal required",
+      "status": "PASS"
+    },
+    {
+      "full_initial_pin_sha_reads": 3,
+      "initial_authorization_calls": 2,
+      "name": "full initial manifest SHA, normalized activation and exact zero authority checks retained",
+      "status": "PASS"
+    },
+    {
+      "name": "altered normalized backend bytes rejected by bound content pin",
+      "rejection": "changed expected source bytes: /tmp/theory363-snapshot-controls-ymn8na5z/activation-boundary/backend.py",
+      "status": "PASS"
+    },
+    {
+      "name": "altered activation manifest rejected by bound content pin",
+      "rejection": "changed expected source bytes: /tmp/theory363-snapshot-controls-ymn8na5z/activation-boundary/manifest.json",
+      "status": "PASS"
+    },
+    {
+      "name": "unsupported filesystem guard cannot be enabled by omission",
+      "rejection": "explicit reliable-filesystem threat guard required",
+      "status": "PASS"
+    },
+    {
+      "name": "non-file runtime invariant rejection poisons snapshot",
+      "rejection": "runtime invariant rejected: closed live instance",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit false initial authorization rejected",
+      "rejection": "authorization/runtime guard explicitly rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "mutation between metadata batches rejected before cache reuse",
+      "rejection": "route changed during metadata check",
+      "status": "PASS"
+    }
+  ],
+  "code": {
+    "path": "apoly/verified_pin_snapshot.py",
+    "sha256": "46997b872a35b1d52aeb662f5022d6eefda68656d57329a59642ef08cfaa41cc"
+  },
+  "filesystem_guard": {
+    "every_relevant_mutation_changes_signature": true,
+    "identity": "isolated ordinary local Linux fixture filesystem",
+    "no_adversarial_concurrent_writer_during_operation": true,
+    "trusted_process_and_kernel": true,
+    "trustworthy_local_metadata": true
+  },
+  "fixtures_only": true,
+  "limitations": [
+    "Conditional reliable-metadata and trusted-writer/kernel guard, not arbitrary-filesystem cryptographic equivalence.",
+    "Race controls cover mutation during metadata/SHA observation; arbitrary concurrent consumer path swaps require immutable mount/read leases or verified descriptor reads.",
+    "No actual repository query, native engine, receiver or activated backend is exercised by these isolated controls."
+  ],
+  "mathematical_receivers_executed": false,
+  "paths_owned_by_tmp": true,
+  "predecessor": {
+    "path": "/tmp/theory363-verifier-prep/isolated-fixture-receipt-v2.json",
+    "sha256": "737ea50f8a262a19e278abd6e472bcd42a593142eed7725c4a4a264ca8dcd471"
+  },
+  "schema": "Theory363VerifiedPinSnapshotIsolatedFixtures-v1",
+  "status": "PASS"
+}

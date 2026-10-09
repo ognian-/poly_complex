@@ -1,0 +1,119 @@
+\section{CR Scheme for the Integral Knapsack Polytope} \label{sec:knapsack}
+
+In this section, we prove \Cref{thm:knapsack}. Let $d_1, \ldots, d_n \in \NN$ and $B \in \ZZ_+$. Let $w \in \RR_+^n$. Recall that
+\begin{gather*}
+    \mathcal K := \left\{ S \subseteq [n] : d(S) \leq B \right\}, \qquad P_{\mathcal K}^{\mathsf{int}} := \Conv\left\{ \chi^S : S \in \mathcal K \right\}.
+\end{gather*}
+Let $x \in P_{\mathcal K}^{\mathsf{int}}$. Let $q \in [0, 1]$. Let $R := R(qx) \subseteq [n]$ be the random set produced by the sampling process, and let $r(R, B)$ denote the weight of a maximum weight feasible knapsack subset of $R$, i.e.,
+$$ r(R, B) := \max \{ w(T) : T \subseteq R, d(T) \leq B \}. $$
+The goal is to prove that
+$$ \EE[r(R, B)] \geq \frac{q}{1 + q} \cdot w^{\T} x. $$
+
+We begin with the intuition of the proof. Since $x \in P_{\mathcal K}^{\mathsf{int}}$, it can be interpreted as the marginals of a distribution over feasible subsets $S \subseteq [n]$. Our goal is then to compare the weight of a feasible subset $S$ from this distribution with $r(R, B)$. To this end, we insert the elements of $S$ into $R$ one at a time. After all insertions, the resulting set contains the feasible subset $S$, so its optimal knapsack value is at least $w(S)$. Hence, the total increase in the optimal knapsack value in this process is at least the gap between $w(S)$ and $r(R, B)$. We measure the increase from each element by its \emph{deletion sensitivity}, and prove two properties of this quantity:
+\begin{itemize}[itemsep=0pt]
+    \item {\bf \em Monotonicity:} deletion sensitivities do not decrease when other items are removed.
+    \item {\bf \em Bounded total sensitivity:} the total deletion sensitivity over a set is at most the optimal knapsack value of that set.
+\end{itemize}
+These two properties allow us to bound the total increase of inserting $S$ into $R$. Finally, averaging over $S$ and $R$ yields the desired bound.
+
+Formally, we introduce the following definitions. For $S \subseteq [n]$ and $k \in \ZZ_+$, we define
+$$ r(S, k) := \max \{ w(T) : T \subseteq S, d(T) \leq k \}. $$
+For $S \subseteq [n]$, $e \in [n]$, and $\ell \in \ZZ_+$, we define the \emph{deletion sensitivity} of $e$ with respect to $S$ and capacity $\ell$ to be
+$$ \Delta_e(S, \ell) := \max_{k \in \{ 0, \ldots, \ell \}} (r(S, k) - r(S \setminus \{ e \}, k)). $$
+In other words, $\Delta_e(S, \ell)$ measures the maximum decrease in the optimal knapsack value, over all capacities up to $\ell$, caused by deleting $e$ from $S$. Taking this maximum ensures the deletion monotonicity property proved below, while the deletion loss at a fixed capacity can decrease when other items are removed. Some properties of $\Delta_e(S, \ell)$ are immediate: $\Delta_e(S, \ell)$ is nonnegative and nodecreasing in $\ell$, and $\Delta_e(S, \ell) = 0$ for all $e \in [n] \setminus S$ and $\ell \in \ZZ_+$.
+
+Now, we state and prove the two properties mentioned above.
+
+\begin{lemma}[Deletion monotonicity] \label{lem:mono}
+    Let $S \subseteq [n]$. Let $e, f \in S$ be distinct. Let $\ell \in \ZZ_+$. Then
+    $$ \Delta_e(S, \ell) \leq \Delta_e(S \setminus \{ f \}, \ell). $$
+\end{lemma}
+
+\begin{proof}
+    Let $T_1 := S \setminus \{ f \}$ and $T_2 := S \setminus \{ e, f \}$. By definition, for all $k \in \{ 0, \ldots, \ell \}$,
+    \begin{equation} \label{eq:Delta}
+        r(T_1, k) \leq r(T_2, k) + \Delta_e(T_1, \ell).
+    \end{equation}
+    For all $k \in \{ 0, \ldots, \ell \}$,
+    $$ r(S, k) = \max\{ r(T_1, k), r(T_1, k - d_f) + w_f \}, $$
+    and
+    $$ r(S \setminus \{ e \}, k) = \max\{ r(T_2, k), r(T_2, k - d_f) + w_f \}, $$
+    where the second term in each maximum is omitted if $k < d_f$. By \eqref{eq:Delta}, for all $k \in \{ 0, \ldots, \ell \}$,
+    $$ r(S, k) \leq r(S \setminus \{ e \}, k) + \Delta_e(T_1, \ell). $$
+    Taking the maximum over $k \in \{ 0, \ldots, \ell \}$ completes the proof.
+\end{proof}
+
+\begin{corollary} \label{cor:mono}
+    Let $S, T \subseteq [n]$ be such that $T \subseteq S$. Let $e \in T$. Let $\ell \in \ZZ_+$. Then
+    $$ \Delta_e(S, \ell) \leq \Delta_e(T, \ell). $$
+\end{corollary}
+
+\begin{lemma}[Bounded total deletion sensitivity] \label{lem:del}
+    Let $S \subseteq [n]$. Let $\ell \in \ZZ_+$. Then
+    $$ \sum_{e \in S} \Delta_e(S, \ell) \leq r(S, \ell). $$
+\end{lemma}
+
+\begin{proof}
+    We proceed by induction on $|S|$. The base case $S = \emptyset$ is trivial. For the induction step, suppose that $S \neq \emptyset$ and that $\sum_{e \in T} \Delta_e(T, k) \leq r(T, k)$ for all $T \subseteq [n]$ with $|T| < |S|$ and for all $k \in \ZZ_+$. For $e \in S$, let $k_e \in \{ 0, \ldots, \ell \}$ be such that $\Delta_e(S, \ell) = r(S, k_e) - r(S \setminus \{ e \}, k_e)$. Let $f \in S$ be such that $k_f = k := \max_{e \in S} k_e$. Then $\Delta_e(S, \ell) = \Delta_e(S, k)$ for all $e \in S$, and $\Delta_f(S, k) = r(S, k) - r(S \setminus \{ f \}, k)$. Hence,
+    \begin{align*}
+        \sum_{e \in S} \Delta_e(S, \ell) &= \Delta_f(S, k) + \sum_{e \in S \setminus \{ f \}} \Delta_e(S, k) \\
+        &\leq r(S, k) - r(S \setminus \{ f \}, k) + \sum_{e \in S \setminus \{ f \}} \Delta_e(S \setminus \{ f \}, k) \\
+        &\leq r(S, k) - r(S \setminus \{ f \}, k) + r(S \setminus \{ f \}, k) \\
+        &= r(S, k) \\
+        &\leq r(S, \ell),
+    \end{align*}
+    where the first inequality follows from \Cref{lem:mono}, and where the second inequality follows from the inductive hypothesis. This completes the proof.
+\end{proof}
+
+Next, we formalize the insertion argument above in the following lemma, which follows from deletion monotonicity. For each $T \subseteq [n]$ and $e \in [n]$, we define
+\begin{equation} \label{eq:insert}
+    T \vee e := T \cup \{ e \}.
+\end{equation}
+
+\begin{lemma}[Insertion lemma] \label{lem:insertion}
+    Let $S, T \subseteq [n]$ be such that $d(S) \leq B$. Then
+    $$ w(S) \leq r(T, B) + \sum_{e \in S} \Delta_e(T \vee e, B). $$
+\end{lemma}
+
+\begin{proof}
+    Suppose that $S = \{ e_1, \ldots, e_m \}$. For each $j \in \{ 0, \ldots, m \}$, let $S_j := T \cup \{ e_1, \ldots, e_j \}$. For each $j \in [m]$,
+    $$ r(S_j, B) - r(S_{j - 1}, B) \leq \Delta_{e_j}(S_j, B) \leq \Delta_{e_j}(T \vee e_j, B), $$
+    where the second inequality follows from \Cref{cor:mono} and from the fact that $T \vee e_j \subseteq S_j$. Since $S \subseteq T \cup S$ and since $d(S) \leq B$,
+    \begin{align*}
+        w(S) &\leq r(T \cup S, B) \\
+        &= r(S_0, B) + r(S_m, B) - r(S_0, B) \\
+        &= r(T, B) + \sum_{j = 1}^m \left(r(S_j, B) - r(S_{j - 1}, B)\right) \\
+        &\leq r(T, B) + \sum_{j = 1}^m \Delta_{e_j}(T \vee e_j, B) \\
+        &= r(T, B) + \sum_{e \in S} \Delta_e(T \vee e, B).
+    \end{align*}
+    This completes the proof.
+\end{proof}
+
+Now, we are ready to prove \Cref{thm:knapsack} using \Cref{lem:del,lem:insertion}.
+
+\begin{proof}[Proof of \Cref{thm:knapsack}]
+    Since $x \in P_{\mathcal K}^{\mathsf{int}}$, there exists a distribution $\mathcal D$ over subsets $S \subseteq [n]$ with $d(S) \leq B$ such that
+    $$ \Pr_{S \sim \mathcal D}[e \in S] = x_e. $$
+    For each $S$ in the support of $\mathcal D$, \Cref{lem:insertion} implies that, after taking expectation over $R$,
+    \begin{equation} \label{eq:insertion}
+        w(S) \leq \EE_R[r(R, B)] + \sum_{e \in S} \EE_R\left[\Delta_e(R \vee e, B)\right].
+    \end{equation}
+    Averaging \eqref{eq:insertion} over $S \sim \mathcal D$ yields that
+    \begin{align*}
+        w^{\T} x &= \EE_{S \sim \mathcal D}[w(S)] \\
+        &\leq \EE_R[r(R, B)] + \EE_{S \sim \mathcal D}\left[\sum_{e \in S} \EE_R\left[\Delta_e(R \vee e, B)\right]\right] \\
+        &= \EE_R[r(R, B)] + \sum_{e \in [n]} \Pr_{S \sim \mathcal D}[e \in S] \cdot \EE_R\left[\Delta_e(R \vee e, B)\right] \\
+        &= \EE_R[r(R, B)] + \sum_{e \in [n]} x_e \EE_R\left[\Delta_e(R \vee e, B)\right].
+    \end{align*}
+    For each $e \in [n]$, we observe that $\Delta_e(R \vee e, B)$ is independent of whether $e \in R$. Moreover, we have $R \vee e = R$ for each $e \in R$. Hence, for each $e \in [n]$,
+    $$ qx_e \EE_R\left[\Delta_e(R \vee e, B)\right] = \Prob_R[e \in R] \cdot \EE_R\left[\Delta_e(R \vee e, B)\right] = \EE_R\left[\mathds 1[e \in R] \cdot \Delta_e(R, B)\right]. $$
+    Therefore,
+    \begin{align*}
+        qw^{\T} x &\leq q\EE_R[r(R, B)] + \sum_{e \in [n]} qx_e \EE_R\left[\Delta_e(R \vee e, B)\right] \\
+        &= q\EE_R[r(R, B)] + \sum_{e \in [n]} \EE_R\left[\mathds 1[e \in R] \cdot \Delta_e(R, B)\right] \\
+        &= q\EE_R[r(R, B)] + \EE_R\left[\sum_{e \in R} \Delta_e(R, B)\right] \\
+        &\leq q\EE_R[r(R, B)] + \EE_R[r(R, B)] \\
+        &= (1 + q) \EE_R[r(R, B)],
+    \end{align*}
+    where the second inequality follows from \Cref{lem:del}. Rearranging completes the proof.
+\end{proof}

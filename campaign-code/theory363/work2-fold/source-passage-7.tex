@@ -1,0 +1,76 @@
+
+\section{The large exponential algebra}\label{sec:LEA}
+The $\{+,\cdot,1\}$-terms are precisely the polynomials.  
+By a \emph{strict exponential term} we mean a term of the form $u^v$ where $u$ is not $1$ and $v$ is not constant.
+An \emph{exponential term} will mean a product of terms, at least one of which is a strict exponential.
+Every term may be reduced modulo $\HSI$ to a sum of a polynomial with a sum of exponential terms, simply by applying the distributivity laws left to right, then gathering polynomial summands together.  
+For such a term $t$, we let $t_{\rm poly}$ denote the polynomial summand and $t_{\rm exp}$ the sum of exponential terms, so that $t\approx t_{\rm poly}+t_{\rm exp}$ is a valid identity of ${\bf N}$.
+We mention that terms that define identical functions on~$\mathbb{N}$ may reduce in different ways, but the following lemma shows that any difference can only occur within the exponential summands, not the polynomial part.
+\begin{lem}\label{lem:polysum}
+If $s$ and $t$ are terms such that ${\bf N}\models s\approx t$, then ${\bf N}\models s_{\rm poly}\approx t_{\rm poly}$ (or both polynomials are empty) and ${\bf N}\models s_{\rm exp}\approx t_{\rm exp}$ (or both sums of exponentials are empty).
+\end{lem}
+\begin{proof}
+This follows from Wilkie's normal form argument: in the reduction to polynomial in the expanded signature, the representation of $s_{\rm poly}$ is essentially left unchanged (so depends on no $x$-variables, only $y$-variables), while the reduction of $s_{\rm exp}$ depends always on at least some $x$-variables (in which $\tau$-exponentials are placed).  
+The same is true of $t_{\rm poly}$ and $t_{\rm exp}$ and then ${\bf N}\models s\approx t$ and then Theorem~\ref{thm:samerep} shows that $s_{\rm poly}$ and $t_{\rm poly}$ are identical polynomials.  Cancellativity then implies that ${\bf N}\models s_{\rm exp}\approx t_{\rm exp}$ also.
+\end{proof}
+In this paper we only use Lemma~\ref{lem:polysum} when $s$ and $t$ are constant-free, and in this scenario there is a much simpler argument than Wilkie's~\cite{wil00} for Theorem~\ref{thm:samerep}, using only familiar properties of polynomials and prime numbers.  We give it, in case the methodology has other applications in small HSI algebras, and to make the work more self contained.  
+The proof will make use of the fact that a nonzero polynomial $p(\vec{x})$ of total degree $d$ and in $k$ variables $\vec{x}=x_1,\dots,x_k$ cannot vanish on all of any subset $S^k$ of $\mathbb{Z}^k$ when $|S|>d$.  
+This fact is a direct consequence of either the DeMillo-Lipton-Schwartz-Zippel (DMLSZ) Lemma or the Combinatorial Nullstellensatz, both of which have accessible proofs.
+\begin{proof}[Alternative proof of Lemma~\ref{lem:polysum} in the constant-free case]
+Let $k$ denote the number of variables.
+The result is trivial if $s_{\rm exp}$ (or $t_{\rm exp}$) is empty, as a polynomial cannot be equal to an exponential, and if both are polynomial then there is nothing to prove.  
+So we assume that $s_{\rm exp}$ and $t_{\rm exp}$ are not empty.  
+If $s_{\rm poly}$ and $t_{\rm poly}$ are empty we are done, so assume that $s_{\rm poly}$ is not empty, and has been expanded to a sum of monomials.  
+ Let $d_s$ denote the total degree of  $s_{\rm poly}$, and $n_s$ denote the sum of the coefficients.  
+We may similarly choose $d_t$ and $n_t$ for the corresponding values in $t_{\rm poly}$, if it is nonempty (otherwise we take $t_{\rm poly}(x)$ to be $0$); let $d:=\max\{d_s,d_t\}$ and $n=\max\{n_s,n_t\}$.
+Now select any prime $p$ greater than $\max\{n(d+1)^d,d\}$ and consider the set $S:=\{ip\mid i=1,\dots,d+1\}$.  
+We show that $s_{\rm poly}$ and $t_{\rm poly}$ agree on $S^k$, which shows that they coincide (by either the DMLSZ Lemma or the Combinatorial Nullstellensatz).
+For any $(m_1,\dots,m_k) \in S^k$, let $\vec{p}$ abbreviate $m_1p,\dots,m_kp$.
+Observe that the choice of $p$ ensures that $s_{\rm poly}(\vec{p})$ and $t_{\rm poly}(\vec{p})$ (if it exists) are at most $n(d+1)p^d<p^p$.  
+However $s_{\rm exp}(\vec{p})$  and $t_{\rm exp}(\vec{p})$ are multiples of $p^p$.  
+It follows that $s(\vec{p})$ is not a multiple of $p^p$, and as $s(\vec{p})=t(\vec{p})$, it then follows that $t_{\rm poly}(\vec{p})$ is equal to $s_{\rm poly}(\vec{p})$, as required.
+Hence $s_{\rm poly}$ is identically equal to $t_{\rm poly}$ everywhere.
+Thus ${\bf N}^-\models s_{\rm poly}+s_{\rm exp}\approx t_{\rm poly}+t_{\rm exp}$ implies that ${\bf N}^-\models s_{\rm exp}\approx t_{\rm exp}$ as well.
+\end{proof}
+For two elements $s=s_{\rm poly}+s_{\rm exp}$ and $t=t_{\rm poly}+t_{\rm exp}$ we have (using only distributivity of $\cdot$ over $+$):
+\begin{itemize}
+	\item $(s+t)_{\rm poly} = s_{\rm poly}+t_{\rm poly}$ and $(s+t)_{\rm exp}=s_{\rm exp}+t_{\rm exp}$
+	\item $(s\cdot t)_{\rm poly} = s_{\rm poly}\cdot t_{\rm poly}$ and $(s\cdot t)_{\rm exp}=s_{\rm poly}t_{\rm exp}+s_{\rm exp}t_{\rm poly}+s_{\rm exp}t_{\rm exp}$
+	\item $(s^t)_{\rm poly}$ is empty but $(s^t)_{\rm exp}=s^t$.
+\end{itemize}
+
+Let ${\bf N}_{\rm poly}[X]$ denote the polynomial semiring over $\mathbb{N}$ in variables $X$: it is just the free $\overline{\HSI}$-algebra, freely generated by $X$.
+Now let us consider a further symbol~$\infty$ and consider all formal expressions of the form $s$ and $s+\infty$ where $s\in {\bf N}_{\rm poly}[X]$, where $\infty$ alone corresponds to a degenerate case with empty polynomial part. 
+These formal sums become an HSI algebra in a simple way using the rules $x\cdot \infty=\infty$ (from which we deduce that $\infty+\infty=2\infty=\infty$) and define exponentiation by letting $x^\infty=\infty$ for all $x$ not equal to $1$, $\infty^x=\infty$ for all $x$, and $s^t=\infty$ if $s$ is not $1$ and $t$ is not constant.
+We call this the \emph{large exponential algebra} and denote it by ${\bf E}(X)$.
+\begin{pro}
+The large exponential algebra lies in the variety of ${\bf N}$.
+\end{pro}
+\begin{proof}
+Let $F(X)$ be the free algebra for the variety of ${\bf N}$ with free generators the variables in the set $X$.
+Every element may be represented as a $\mathscr{L}$-term which we may choose to be of the form $s_{\rm poly}+s_{\rm exp}$.
+Lemma \ref{lem:polysum} shows that we may identify all exponential terms in a single block, $\infty$, and the corresponding equivalence relation is a congruence; the quotient is ${\bf E}(X)$.
+\end{proof}
+
+The large exponential algebra ${\bf E}(X)$ has many small quotients that are often easy to identify. The algebra $M_{35}$ in the proof of Proposition~\ref{pro:3element} can be seen as a quotient for example.
+Any congruence $\theta$ of ${\bf N}_{\rm poly}[X]$ in which $\{1\}$ is a congruence class extends to a congruence on ${\bf E}(X)$ that agrees with $\theta$ in the polynomial part: $s+\infty$ is congruent to $t+\infty$ if $s\mathrel{\theta}t$.  
+Because ${\bf N}_{\rm poly}[X]$ is just the free semiring, almost any commutative semiring extends to an HSI algebra by setting $s^t=\infty$ whenever $t$ is not a sum of $1$s and $s$ is not $1$.
+We use ${\bf E}_-(X)$ to denote the constant free variant of ${\bf E}(X)$.
+
+
+%\section{Small Gurevi\v{c} algebras}
+
+
+%\section{A conservative extension of the equational theory of $\langle \mathbb{N};+,\cdot,\uparrow,1\rangle$}
+%Gurevi\v{c} proved that the equational theory $\Th_{\rm eq}(\langle \mathbb{N};+,\cdot,\uparrow,1\rangle)$ has no finite basis, even in the one-variable case.  We now prove that if the operation of monus is added to the signature, then there is a finite set of equations for which the $\{+,\cdot,\uparrow,1\}$ consequences is precisely $\Th_{\rm eq}(\langle \mathbb{N};+,\cdot,\uparrow,1\rangle)$.
+%The idea of monus in the context of $\langle \mathbb{N};+,\cdot,\uparrow,1\rangle$ was already briefly employed in \cite{burlee92} to establish the validity of Wilkie's law.
+%
+%A commutative monoid $\langle M;+,0\rangle$ is naturally ordered if the relation defined by $x\leq y\Leftrightarrow \exists z\ x+z=y$ is antisymmetric (it is trivially reflexive and transitive).  
+%Monus, if it exists, is defined by $x\mon y:=\min\{z\mid y+z\geq x\}$.  
+%In the case of $\langle\mathbb{N}_0,+,0\rangle$ monus is exactly the truncated subtraction operation: 
+%\[
+%n\mon m=\begin{cases}
+%n-m&\text{ if $n\geq m$}\\
+%0&\text{ otherwise.}
+%\end{cases}
+%\]

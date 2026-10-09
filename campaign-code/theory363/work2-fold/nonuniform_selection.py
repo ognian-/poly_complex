@@ -1,0 +1,7 @@
+import json,hashlib
+from pathlib import Path
+from datetime import datetime,timezone
+out=Path(__file__).resolve().parent
+q=out/'query-nonuniform-v1.json';r=json.loads(q.read_text())
+assert r['automatic_promotions']==0 and r['atlas_mutated'] is False
+(out/'nonuniform-source-feedback-selection-v1.json').write_text(json.dumps(dict(schema='Theory363SourceFeedbackConstructorSelection-v1',created_utc=datetime.now(timezone.utc).isoformat(),question='nonuniform',actual_current_query_pin=dict(path=str(q),sha256=hashlib.sha256(q.read_bytes()).hexdigest()),limit=4,native_checker_calls=0,automatic_promotions=0,feedback='Actual Source retrieves existing supplied mixed port, flow and matching literature. Matching knapsack decomposition is a proposal mechanism only: source approximation/integrality gaps cannot decide native l-infinity optimum. Receiver exact primal/dual checks required.',fresh_selected_mechanism='2609.17932v1 knapsack/simple: convex hull and contention resolution; select finite polytope cut-vertex decomposition, reject approximation guarantee cast.',constructor_selected='Full nonuniform balanced opposite-sign marginal polytope, slice |a0-b8|<=3T/4, plus two high-mismatch caps; test every new cut vertex exact full85 and cubical primitive.',hypothesis='max(T/8,(T+|a0-b8|)/14)',global_guard='T+|a0-b8|<=1/2',fallback='Any counterexample remains exact bounded obstruction and triggers additional integral cut discovery'),indent=2)+'\n')

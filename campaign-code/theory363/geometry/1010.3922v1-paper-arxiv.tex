@@ -1,0 +1,886 @@
+\documentclass[a4paper]{article}
+
+\usepackage{amssymb} \usepackage{amsmath}
+
+%\usepackage[english]{babel}
+
+%ENVIRONMENTS THEOREMS...
+%English
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+%\newtheorem{cor}[theorem]{Corollary}
+
+%\theoremstyle{definiton}
+\newtheorem{defn}[thm]{Definition\rm}
+\newtheorem{rem}{\it Remark\/}
+\newtheorem{exmp}[thm]{Example}
+%\newtheorem{exam}{\it Example\/}
+\newtheorem{conj}{\it Conjecture\/}
+%\newtheorem{ex}{\it Exercise\/}
+\newtheorem{ex}[thm]{Exercise}
+%\newtheorem{proof}{\it Proof\/}
+\newtheorem{proof}{Proof}
+
+%French
+% \newtheorem{theoreme}{Th\'eor\`eme}[section]
+% \newtheorem{lemme}[theoreme]{Lemme}
+% \newtheorem{proposition}[theoreme]{Proposition}
+% \newtheorem{corollaire}[theoreme]{Corollaire}
+% \newtheorem{deftion}[theoreme]{D\'efinition\rm}
+% \newtheorem{remarque}{\it Remarque}
+% \newtheorem{exemple}{\it Exemple\/}
+\renewcommand{\theequation}{\arabic{equation}}
+\setcounter{equation}{0}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% GUILLEMETS (FRENCH QUOTES) %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\def\og{\leavevmode\raise.3ex\hbox{$\scriptscriptstyle\langle\!\langle$~}}
+%\def\fg{\leavevmode\raise.3ex\hbox{~$\!\scriptscriptstyle\,\rangle\!\rangle$}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% MACROS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\newcommand{\cal}[1]{\mathcal{\1}}
+
+\DeclareMathAlphabet{\mathbbb}{U}{bbold}{m}{n}
+\DeclareMathAlphabet{\mathmanual}{U}{manfnt}{m}{n}
+\newcommand{\Kf}{\mathbf{Kim}}\newcommand{\Sf}{\mathbf{Sch}}
+\newcommand{\calA}{\mathcal{A}} \newcommand{\calK}{\mathcal{K}}
+\newcommand{\calS}{\mathcal{S}} \newcommand{\TT}{\mathbb{T}}
+\newcommand{\T}{\mathbb{T}} \newcommand{\I}{\mathbbb{1}}
+\newcommand{\Lef}{\mathbb{L}} \newcommand{\Z}{\mathbb{Z}} \newcommand{\N}{\mathbb{N}}
+\newcommand{\calM}{\mathcal{M}} \newcommand{\calR}{\mathcal{R}}
+\newcommand{\calT}{\mathcal{T}} \newcommand{\G}{\mathbb{G}}
+\newcommand{\calB}{\mathcal{B}} \newcommand{\bfD}{\mathbf{D}}
+\newcommand{\bfK}{\mathbf{K}}
+\newcommand{\barI}{\bar{\mathbbb{1}}} \newcommand{\bfC}{\mathbf{C}}
+\newcommand{\qtc}{$\Q$-linear tensor category}
+\newcommand{\qtcs}{$\Q$-linear tensor categories}
+\newcommand{\qtf}{$\Q$-linear tensor functor}
+\newcommand{\Sim}{\Sigma}
+\newcommand{\reg}{\mathcal{O}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\dleqn}{d_{\leq n}}
+\newcommand{\calD}{\mathcal{D}}
+
+\newcommand{\Spec}{\mathop{\mathrm{Spec}}}
+\newcommand{\colim}{\mathop{\mathrm{colim}}}
+\newcommand{\cone}{\mathop{\mathrm{cone}}}
+\newcommand{\iHom}{\mathop{\underline{\mathrm{Hom}}}}
+\newcommand{\Hom}{\mathop{\mathrm{Hom}}}
+\newcommand{\End}{\mathop{\mathrm{End}}}
+\newcommand{\IndA}{\mathrm{Ind}(\mathcal{A})}
+\newcommand{\Ker}{\mathop{\mathrm{Ker}}}
+\newcommand{\Coker}{\mathop{\mathrm{Coker}}}
+\newcommand{\Img}{\mathop{\mathrm{Im}}}
+\newcommand{\hocolim}{\mathop{\mathrm{hocolim}}}
+
+\newcommand{\DM}{\mathbf{DM}} \newcommand{\Ztr}{\mathbb{Z}_{tr}}
+
+\newcommand{\A}{\mathbb{A}} \newcommand{\Proj}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}} \renewcommand{\H}{\mathbb{H}}
+\newcommand{\C}{\mathbb{C}} \newcommand{\R}{\mathbb{R}}
+
+\newcommand{\cdim}{\mathop{sign}}
+\newcommand{\sdim}{\mathop{sdim}}
+
+\newcommand{\Ch}{\mathbf{Ch}} \newcommand{\D}{\mathbf{D}}
+
+\newcommand{\Gm}{\Spec k[t,t^{-1}]}
+\newcommand{\ZG}[1]{h_{#1}}
+
+\newcommand{\tens}{\otimes} \newcommand{\isom}{\cong}
+
+\newcommand{\uHom}{\underline{\mathrm{Hom}}}
+\newcommand{\rk}{\mathrm{rank}} \newcommand{\tr}{\mathrm{trace}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% END MACROS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% ALESSIO MACROS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%CATEGORIE%%%%%
+\def\c#1{\mathop{ {\mathcal #1}  }\nolimits}
+\def\cdual#1{\mathop{{\mathcal #1}^{{\rm op}}}\nolimits}
+\def\cob#1{\mathop{{\rm Ob}(\c{#1})}\limits}
+\def\cmor#1#2#3{\mathop{ \c{#1}(#2,#3) }\nolimits}
+\def\cnat#1#2{\mathop{{\mathcal Nat}(#1,#2) }\nolimits}
+\def\csub#1#2{\mathop{{\rm Sub}_{#1}(#2) }\nolimits}
+\def\ccat{\mathop{\mathcal Cat}\nolimits}
+%\def\ccat{\mathop{\mathcal CAT}\nolimits}
+\def\calg#1{\mathop{#1-{\mathcal Alg}}\nolimits}
+\def\ccalg#1{\mathop{#1-{\mathcal CAlg}}\nolimits}
+\def\cgrp{\mathop{\mathcal Grp}\nolimits}
+\def\cgrpd{\mathop{\mathcal Grpd}\nolimits}
+\def\cgraph{\mathop{\mathcal Graph}\nolimits}
+\def\cab{\mathop{\mathcal Ab}\nolimits}
+\def\clmod#1{\mathop{#1-{\mathcal Mod}}\nolimits}
+\def\crmod#1{\mathop{{\mathcal Mod}-#1}\nolimits}
+\def\crng{\mathop{\mathcal Rng}\nolimits}
+\def\ccrng{\mathop{\mathcal CRng}\nolimits}
+\def\cset{\mathop{\mathcal Set}\nolimits}
+\def\ccs{\mathop{\mathcal Sc}\nolimits}
+\def\ctop{\mathop{\mathcal Top}\nolimits}
+
+\def\zo{\mathop{\mathbf 0}\nolimits}
+\def\t{\mathop{\mathbf 1}\nolimits}
+
+\def\ch{\mathop{\mathcal Ch}\nolimits}
+\def\cch{\mathop{\mathcal CCh}\nolimits}
+\def\chb{\mathop{{\mathcal Ch}_b}\nolimits}
+\def\cchb{\mathop{{\mathcal CCh}_b}\nolimits}
+\def\ch-{\mathop{{\mathcal Ch}_-}\nolimits}
+\def\cch-{\mathop{{\mathcal CCh}_-}\nolimits}
+\def\ch+{\mathop{{\mathcal Ch}_+}\nolimits}
+\def\cch+{\mathop{{\mathcal CCh}_+}\nolimits}
+\def\chnn{\mathop{{\mathcal Ch}_{\geq 0}}\nolimits}
+\def\cchnn{\mathop{{\mathcal CCh}_{\geq 0}}\nolimits}
+
+\def\cid#1{\mathop{{\rm Id}_{#1}}\nolimits}
+\def\cen{\mathop{\mathrm {\sem c}}\nolimits}
+\def\det{\mathop{\rm det}\nolimits}
+
+\def\orb#1{\mathop{{\rm Orb}(#1)}\nolimits}
+\def\ou#1{\mathop{{\mathcal O}(#1)}\nolimits}
+\def\iso#1#2{\mathop{{\rm Iso}_{#1}(#2)}\nolimits}
+\def\symm#1{\mathop{{\rm Symm}(#1)}\nolimits}
+\def\aut#1#2{\mathop{{\rm Aut}_{#1}(#2)}\nolimits}
+\def\supp#1{\mathop{{\rm Supp}(#1)}\nolimits}
+\def\ann#1#2{\mathop{{\rm Ann}_{#1}(#2)}\nolimits}
+\def\syz#1{\mathop{{\rm Syz}(#1)}\nolimits}
+\def\ker#1{\mathop{{\rm Ker}(#1)}\nolimits}
+\def\im#1{\mathop{{\rm Im}(#1)}\nolimits}
+\def\coker#1{\mathop{{\rm CoKer}(#1)}\nolimits}
+\def\mat#1#2{\mathop{{\rm Mat}_{#1}(#2)}\nolimits}
+\def\gl#1{\mathop{{\rm GL}(#1)}\nolimits}
+\def\o#1{\mathop{{\rm O}(#1)}\nolimits}
+\def\sl#1{\mathop{{\rm SL}(#1)}\nolimits}
+\def\so#1{\mathop{{\rm So}(#1)}\nolimits}
+\def\homo#1#2#3{\mathop{ {\rm Hom}_{#1}(#2,#3) }\nolimits}
+\def\endo#1#2{\mathop{{\rm End}_{#1}(#2)}\nolimits}
+\def\ext#1#2#3#4{\mathop{{{\rm Ext}^{#1}}_{#2}(#3,#4)}\nolimits}
+\def\tor#1#2#3#4{\mathop{{{\rm Tor}^{#1}}_{#2}(#3,#4)}\nolimits}
+%\def\u#1{\mathop{{\rm U}(#1)}\nolimits}
+
+\def\tfrac#1#2{{\textstyle\frac{#1}{#2}}}
+\def\tsum{\mathop{\textstyle\sum}\limits}
+\def\dsum{\mathop{\textstyle\bigoplus}\nolimits}
+\def\Dsum{\mathop{\textstyle\bigoplus}\limits}
+\def\tprod{\mathop{\textstyle\prod}\limits}
+\def\dual{{\displaystyle\check{\;}}}
+\def\Homog{\mathop{\rm Homog}\nolimits}
+\def\Dehom{\mathop{\rm Dehom}\nolimits}
+\def\hom{{}^{\rm hom}}
+\def\deh{{}^{\rm deh}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% ABBREVIATIONS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\NN{{\mathbb N}}
+\def\ZZ{{\mathbb Z}}
+\def\QQ{{\mathbb Q}}
+\def\RR{{\mathbb R}}
+\def\CC{{\mathbb C}}
+\def\FF{{\mathbb F}}
+\def\KK{{\mathbb K}}
+\def\one{{\mathbf 1}}
+\def\vect#1#2#3{{#1}_{#2},\dots,{#1}_{#3}}
+\def\eg{e.g.}
+\def\ie{i.e.}
+\def\fraz#1 #2 {\frac{#1}{#2}}
+\let\implies\Rightarrow
+\newcommand{\zero}{{\boldsymbol{0}}}
+
+\def\h#1{{\kern .07em}^h\kern-.04em{#1}}
+\def\a#1{{\kern .07em}{#1}_a}
+
+\def\pt#1{{\textsf #1}}
+
+\newcommand{\aac}{{\`a}}
+\newcommand{\est}{\`e}
+\def\poike{{poich\'e}}
+\def\perke{{perch\'e}}
+\def\affinke{{affinch\'e}}
+\def\cioe{{cio\'e}}
+
+\def\pero{{per\`o}}
+\def\cio{{ci\`o}}
+\def\puo{pu\`o}
+
+\def\piu{pi\`u}
+
+\def\cosi{{cos\`{\i}}}
+
+\def\Lu{{Luned\`{\i}}}
+\def\Ma{{Marted\`{\i}}}
+\def\Me{{Mercoled\`{\i}}}
+\def\Gi{{Gioved\`{\i}}}
+\def\Ve{{Venerd\`{\i}}}
+
+
+\let\sem=\bf
+\let\st=\mid
+\let\notdiv=\nmid
+%\def\bin(#1,#2){{{#1}\choose{#2}}}
+%\def\trbin(#1,#2){\left [{#1\ato #2}\right ]}
+
+\def\affine{\bbb A}
+\def\projective{\bbb P}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ARROWS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\def\To{\longrightarrow}
+\def\TTo#1{\mathop{\longrightarrow}\limits^{#1}}
+\def\TToo#1{\mathop{\longleftrightarrow}
+\limits^{#1}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% END ALESSIO MACROS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\title{Schur finiteness and nilpotency}
+
+\author{Alessio Del Padrone\\delpadro@dima.unige.it\\Carlo Mazza\\carlo@math.ias.edu}
+
+\date{July 5th, 2005}
+
+\maketitle
+
+\begin{abstract}
+% Text of abstract in English
+  Let $\mathcal{A}$ be a $\Q$-linear pseudo-abelian rigid tensor
+  category. A notion of finiteness due to Kimura and (independently)
+  O'Sullivan guarantees that the ideal of numerically trivial
+  endomorphism of an object is nilpotent. We generalize this result
+  to special Schur-finite objects.
+%(see \cite{maz})
+In particular, in the category of Chow motives,
+if $X$ is a smooth projective variety
+which satisfies the homological sign conjecture, then
+Kimura-finiteness, a special Schur-finiteness,
+and the nilpotency
+of $CH^{ni}(X^i\times X^i)_{num}$ for all $i$ (where $n=\dim X$)
+are all equivalent.
+\end{abstract}
+
+%We start by recalling some definitions of finiteness
+%and state some known results. The first section will deal with the proof of Theorem \ref{mainthm}. Its 
+%applications to classical motives will be pursued in the final section.\\
+
+%
+% In \cite[Cor. 7.7]{kimura}, Kimura proved
+% Bloch's conjecture on the triviality of the Albanese
+% kernel of a projective smooth surface $X$ with $p_g=0$ provided the
+% Chow motive of $X$ is Kimura-finite,
+% e.g. any quotient of a product of curves.
+% %Then Guletskii and Pedrini, in
+% %\cite[Thm. 7]{gp2} proved that the Chow motive of a surface
+% %$X$ is Kimura finite if and only if Bloch's conjecture holds for $X$.
+% The result is both surprising and interesting because it links
+% an apparently purely combinatorial property of the motive
+% of a surface with some deep geometrical information about
+% its cycles. Although the paper was published in 2005, 
+% the preprint was in circulation much before then
+% and it inspired other publications 
+% (see \cite{gp}, \cite{gp2}, \cite{yveskahn} et al.).
+% Building on this work and also on \cite{delschur},
+% the second author introduced in \cite{maz} a more general finiteness condition
+% and studied its relations with the one introduced by Kimura.
+% The latest developments deal with the generalizations of the theorem
+% above in the setting of \cite{maz}.
+%
+%\section{Finitness conditions in tensor categories}
+
+%In what follows $\c{A}$ will be
+Let $\mathcal{A}$ be a {\sem pseudo-abelian tensor category},
+%by which we mean
+i.e., a ``$\tens$-cat\'egorie rigide sur $F$''
+as in \cite[2.2.2]{andremotifs}
+%\cite[II.1.7, II.1.15]{dm}
+in which idempotents split.
+%So
+%By rigidity
+%, if $R:=\End(\I)$,
+We have
+%$
+%\iota_{AB}\colon \c{A}(\I, A\dual\otimes B)\To \c{A}(A, B)
+%$
+$F$-linear {\sem trace} maps ${\rm tr}\colon \End_{\c{A}}(A)\To \End_{\c{A}}(\I)$
+compatible with
+%$
+%{\rm tr}(f\circ g)={\rm tr}(g\circ f)$,
+%$
+%{\rm tr}(f\otimes g)={\rm tr}(f){\rm tr}(g)
+%$
+%We will write $\mathrm{tr}(f)$ for the trace of an endomorphism $f$.
+%and natural $R$-linear {\sem trace maps} ${\rm tr}_X\colon \c{A}(X)\To R$,
+%if $f\in \c{A}(A, B)$ and $g\in\c{A}(B, A)$,
+%see \cite[II.6,7]{yveskahn}.
+%If $F\colon \c{A}\To \c{B}$ is a
+$\otimes$-functors,
+%between two
+%tensor categories
+and
+%for $A_1,A_2$ in $\c{A}$ we have
+$F$-submodules of {\sem numerically trivial morphisms}
+$
+\c{N}(A_1,A_2):=\{f\in\Hom_{\c{A}}(A_1,A_2)\mid {\rm tr}(f\circ g)=0,\;\; {\rm for\;\;all}\;\;
+g\in\Hom_{\c{A}}(A_2,A_1)\}.$
+We assume that $F=\End_{\c{A}}(\I)$ and it
+contains $\QQ$. If $F$ is a field, $\c{N}$ is the
+biggest non trivial $\otimes$-ideal of $\c{A}$,
+and so it contains any morphism annihilated
+by some $\otimes$-functor.\\
+
+\begin{exmp}\label{examplemotives}\cite[Ch. 4]{andremotifs}
+Assume $F$ is a field. 
+For any admissible equivalence $\sim$ on algebraic cycles, motives of
+smooth projective varieties over a field $k$
+with coefficients in $F$
+form such a category $\c{A}:=\c{M}_{\sim}(k)_F$.
+If $X$ is a variety, we write
+$\mathfrak{h}(X)$ for its motive.
+%Categories of {\sem motives} with respect to adequate equivalence relations
+%give other examples of pseudoabelian
+%rigid $\QQ$-linear tensor categories \cite{jannsenbanff}.
+%In what follows we denote $\mathcal{M}_\sim$ the category of motives
+%of smooth projective varieties with respect to the adequate equivalence
+%relation $\sim$.
+%In particular $\sim=r,h,n$ stands for rational, homological, and
+%numerical equivalence \cite{scholl}.\\
+For any $f\in\mathrm{End}_{\mathcal{A}}(\mathfrak{h}(X))$, 
+$
+{\rm tr}(f)={\rm deg}(\Gamma_f\cdot \Delta_X)
+$
+and therefore
+$
+\c{N}(\mathfrak{h}(X))=\c{Z}^{{\rm dim}(X)}_\sim(X\times X)_{F,\rm num}
+$
+(numerically trivial
+correspondences of degree zero).
+If $\sim$ is finer than homological equivalence
+then any Weil cohomology $H$ factors through a $\tens$-functor on 
+$\mathcal{A}$, and
+$
+{\rm tr}(f)=
+\sum_{j} (-1)^j{\rm Tr}(f|H^j(X))
+$
+by the Lefschetz
+formula.\\
+\end{exmp}
+
+%To introduce the concept of ``finite'' objects in $\c{A}$ we need
+%some combinatorics, see
+Recall that the partitions $\lambda$ of an integer $n$
+%We will not distinguish between $\lambda$ and its associated Young diagram.
+%% is a sequence $(\lambda_1,\ldots,\lambda_r)$
+%%such that $\lambda_i\geq \lambda_{i+1}$ and $\sum_i \lambda_i=n$.
+%$We write $|\lambda|=n$, and $w(\lambda)$
+%(respectively, $h(\lambda)$) for the number of columns
+%(respectively, rows)
+%of the associated Young diagram.
+%, $h(\lambda)$ is the number of rows
+%of the associated Young diagram.
+give a complete set of mutually orthogonal central idempotents
+$ d_\lambda:=\frac{\dim V_\lambda}{n!}\sum_{\sigma\in \Sigma_n}
+\chi_\lambda(\sigma)\sigma$
+%which is called its \textbf{Young symmetrizer} (see \cite{FH}).
+%If $\Sim_n$ acts
+%on an object $A$ of $\calA$ there is an algebra map $\Q\Sim_n\to
+%\End( A)$, since $c_\lambda$ is an idempotent $c_\lambda(A)$
+%is a direct summand of $A$. For each object $X$ of $\c{A}$ the symmetric group $\Sim_n$
+%acts naturally on $X^{\tens n}$, hence
+in the group algebra $\Q\Sim_n$ (see \cite{FH}).
+We define an endofunctor on $\c{A}$ by setting $S_\lambda(A)=d_\lambda(A^{\tens n})$. This is a multiple of the classical Schur functor corresponding to $\lambda$. In particular, we define $\mathrm{Sym}^n(A)=S_{(n)}(A)$
+and $\Lambda^n(A)=S_{(1^n)}(A)$. 
+% (this is consistent with the usual definitions for vector spaces). 
+%The \textbf{Schur-functor} of $\lambda$ on $\c{A}$ is defined as
+%We define 
+%$S_\lambda(A)=c_\lambda(A^{\tens n})$.
+%This assignment makes
+%$S_\lambda(-)$ into a functor, which we call the \textbf{Schur
+%  functor} of $\lambda$.
+%In particular, we write
+%$\mathrm{Sym}^n(A)=S_{(n)}(A)$ and $\wedge^n A=S_{(1^n)}(A)$, as for vetor spaces
+%they are the usual symmetric and exterior powers.
+The following definitions are directly inspired by
+\cite{delschur} and \cite{kimura} (see \cite{yveskahn},
+\cite{gp2}, and \cite{maz} for further reference).\\
+
+\begin{defn}
+An object $A$ of $\calA$ is \textbf{Schur-finite} if there
+is a partition $\lambda$ such that
+%$X$
+%is annihilated by the Schur functor of $\lambda$, i.e.,
+$S_\lambda(A)=0$.
+If $S_\lambda(A)=0$ with 
+$\lambda$ of the form $(n)$ (respectively, $\lambda=(1^n)$) then $A$ is called
+\textbf{odd} (respectively, \textbf{even}).
+We say that $A$ is \textbf{Kimura-finite}
+if $A=A_+\oplus A_-$ with $A_+$ even and $A_-$ odd.\\
+%
+%We will say that the category $\calA$ is Schur-finite (respectively, Kimura-finite)
+%if all objects of $\calA$ are Schur-finite (respectively, Kimura-finite).
+\end{defn}
+
+Every Kimura-finite object is Schur-finite, but the converse %is not true 
+%in all tensor categories (see \cite[1.12, 3.2, and 3.3]{maz}).
+fails, for example, in the category of super-representations of $GL(p|q)$.
+%There are relations between these conditions on $A$ and the
+%structure of the ideal $\mathcal{N}(A):=\mathcal{N}(A,A)$.
+In \cite[7.5]{kimura} and \cite[9.1.14]{yveskahn}
+it was proven that if $A$ is a Kimura-finite object then
+the ideal $\mathcal{N}(A)$ is nilpotent.
+
+In the case of example \ref{examplemotives}, an interesting
+consequence of the nilpotence of $\mathcal{N}(M)$ is
+that a summand $N$ of $M$ is zero if and only if its
+cohomology is zero (the idempotent defining $N$ must then be nilpotent).
+%From a more geometrical perspective, 
+The nilpotency was used in \cite[Theorem 7]{gp2} to
+show the equivalence of Bloch's conjecture for a smooth projective suface $X$ with $p_g=0$
+and the Kimura-finiteness of the motive of $X$, improving \cite[7.7]{kimura}.
+
+Albeit in general Schur-finiteness
+is not sufficient to get the nilpotency of $\mathcal{N}(A)$
+(see \cite[10.1.1]{yveskahn}),
+we will identify additional conditions which imply the nilpotency.
+%we show that some special Schur-finiteness implies the nilpotency.
+%the goal of this paper is to study
+%these relations and, in particular,
+%to generalize the result quoted.
+In the category of motives we will show that for a motive
+which is Kimura-finite modulo homological equivalence, the Kimura-finiteness
+modulo rational equivalence is equivalent to the Schur-finiteness
+for a particular rectangle.
+
+\section{A technical result}
+
+\begin{thm}\label{mainthm}
+Suppose that $S_\lambda(A)=0$ for a partition
+$\lambda$ of $n\geq 2$ with $a_\lambda$ rows and $b_\lambda$ columns. Let
+$s:=a_\lambda+b_\lambda-1$ be the length of its biggest hook $\nu$, and $r:=n-s$.
+Assume that either $\lambda$ is a hook or
+that there is a $g\in\End_{\c{A}}(A)$ with trace
+$t:=\mathrm{tr}(g)=\dots=\mathrm{tr}(g^{\circ r})$, and
+$t\not\in  \{-(b_\lambda-2),\dots,a_\lambda-2\}$. Then
+$f^{\circ (s-1)}=0$ for each $f\in\mathcal{N}(A)$, and so 
+$\mathcal{N}(A)$ is nilpotent.
+%  If
+%  $\lambda$ is a hook, then $\mathcal{N}(A)$ is nilpotent.  If
+%  $\lambda$ is not a hook and there is an endomorphism $g$ of $A$ such
+%  that ${\rm tr}(g)=\mathrm{tr}(g^{\circ j})$ for $j=1,\ldots, n-h(\lambda)-w(\lambda)-1$, and $\mathrm{tr}(g)  \not\in
+%  \{-(w(\lambda)-2),\dots,h(\lambda)-2\}$, then $\c{N}(A)$ is
+% nilpotent.
+\end{thm}
+\begin{proof}
+%It is enough to show that every $f\in \mathcal{N}(A)$
+%is nilpotent (see \cite[7.2.8]{yveskahn}).
+The last statement follows from
+\cite[7.2.8]{yveskahn}:
+% a result of Nagata and Higgman:
+$\mathcal{N}(A)^{2^{s-1}-1}=0$.
+%(see \cite[7.2.8]{yveskahn}).
+
+%Let $\sigma\in \Sigma_n$, we require that if
+%$\sigma=\gamma_1\circ\cdots\circ\gamma_q\in\Sigma_n$ is its decomposition
+%into disjoint cycles then the support of $\gamma_1$ contains $1$
+%(or $\gamma_1=(1)=\cid{\Sigma_n}$ if $\sigma(1)=1$); moreover
+%for any $\sigma$ as above, we define $l_i=l_i(\sigma)$ to be the order
+%of the cycle $\gamma_i$, and $L=L(\sigma):={\rm max}_i\{l_i \}$ to be the
+%maximum of the lengths of the cycles of $\sigma$.  
+
+For $\sigma\in \Sigma_n$, we index
+the corresponding decomposition
+of $\{1,\ldots,n\}$ 
+into disjoint cycles $\gamma_1,\ldots,\gamma_n$ so that
+the support of $\gamma_1$ contains $1$; moreover
+we define $l_i$ to be the order
+of the cycle $\gamma_i$, and $L=L(\sigma):={\rm max}_i\{l_i \}$ to be the
+maximum length of the cycles of $\sigma$.  
+
+As $S_\lambda(A)=0$ we have
+%$0=\frac{n!}{\dim V_\lambda} d_\lambda\circ f_1\tens \cdots \tens f_n=
+$\sum_\sigma  \chi_\lambda(\sigma)\cdot
+\sigma \circ f_1\tens \cdots \tens f_n=0
+$
+for any
+$f_1,\dots,f_n\in \End_{\c{A}}(A)$.
+%
+By the Murnaghan-Nakayama rule (see \cite[Problem 4.45]{FH})
+$\chi_\lambda(\sigma)=0$ if $L(\sigma)>s$.
+Hence \cite[7.2.6]{yveskahn}
+with $A_1=\cdots=A_n=A$, gives that in $\End_{\c{A}}(A)$
+\[
+\sum_{\sigma\in \Sigma_n:\;L(\sigma)\leq s} \chi_\lambda(\sigma)\cdot
+ t_\sigma\cdot f_{\gamma_1} = 0,
+\]
+where 
+$f_{\gamma_1}:=
+f_{\gamma_1^{l_1-1}(1)}\circ \cdots \circ f_{\gamma_1(1)}\circ f_1$,
+$t_\sigma:=\prod_{j=2}^q t_{\sigma,j}$,
+and 
+$
+t_{\sigma,j}:= {\rm tr}(f_{{\gamma_j}^{l_j-1}(k_j)}\circ \cdots \circ
+f_{\gamma_j(k_j)}\circ f_{k_j})
+$
+with $k_j$ any element in the support of $\gamma_j$
+(if $l_1=n$, i.e. $q=1$, then $t_\sigma=1$).
+
+Set 
+$f_1:=\cid{A}$ and $f_2=\dots=f_s:=f$
+(still no restrictions on $f_{s+1},\ldots, f_n$).
+%
+%If $\End_{\c{A}}$ is the category of pure (Chow) motives over a field $k$, then
+%there exist endomorphisms $f_{s+1},\dots,f_{n}\in\endo{\c{A}}{A}$ such that
+%$x(\lambda;f_{s+1},\dots,f_{n})$ is not zero. Therefore,
+%numerically trivial endomorphisms of Schur-finite motives are nilpotent.
+If ${\rm Supp}(\gamma_1)\subsetneq \{1,\dots, s\}$, not all
+of the $f$'s are in the composition
+$f_{\gamma_1}$, hence at least one of them must appear in a trace
+ ${\rm tr}(f_{{\gamma_j}^{l_j-1}(k_j)}\circ \cdots \circ
+f_{\gamma_j(k_j)}\circ f_{k_j})$. But $f$ is numerically trivial, so
+$t_\sigma=0$
+for any such $\sigma$, and
+$$
+0=\sum_{\sigma\in \Sigma_n:\;{\rm Supp}(\gamma_1)=\{1,\dots, s\}}
+\chi_\lambda(\sigma)\cdot
+t_\sigma \cdot f_{\gamma_1}
+%
+=
+%
+\left(\sum_{\sigma\in \Sigma_n:\;{\rm Supp}(\gamma_1)=\{1,\dots, s\}}
+\chi_\lambda(\sigma)\cdot
+t_\sigma\right)f^{\circ(s-1)}=x\cdot f^{\circ(s-1)},
+$$
+where
+$
+x:=\sum_{\sigma\in \Sigma_n:\;{\rm Supp}(\gamma_1)=\{1,\dots, s\}}
+\chi_\lambda(\sigma)\cdot
+%\prod_{j=2}^q {\rm tr}(f_{{\gamma_j}^{l_j-1}(k_j)}\circ \ldots \circ
+%f_{\gamma_j(k_j)}\circ f_{k_j})$.
+t_\sigma\in F$.
+It is enough to show $x\not=0$ for some choice
+of the $f_i$'s.
+
+If
+$r=0$ then $\lambda=\nu=(n-j,1^j)$ is itself a hook,
+%(e.g., if $\lambda=(n)$ then $S_\lambda={\rm Sym}^n$, or if $\lambda=(1^n)$
+%then $S_\lambda=\Lambda^n$) then
+$t_\sigma=1$ for any
+$\sigma$ with $l_1=n$ and by
+\cite[Exercise 4.16]{FH} $x$ is just $(n-1)!(-1)^j\not=0$,
+hence $\c{N}(A)$ is nilpotent.
+
+If $\lambda$ is not a hook let $\delta:=\lambda\setminus\nu$.
+The element $x\in F$
+is a sum over
+%permutations
+$\sigma=\gamma_1\circ\sigma^\prime$
+such that $\gamma_1$ is an $s$-cycle of $\{1,\dots,s\}$ and
+$\sigma^\prime$ is a permutation of $\{s+1,\dots,n\}$, so
+by Murnaghan-Nakayama
+$
+\chi_{\lambda}(\sigma)=%\sum_{\delta} (-1)^{r(\delta)}
+%\chi_{\delta}(\sigma^\prime) =(-1)^{h(\lambda\setminus \nu) -1}
+\chi_{\lambda\setminus \nu}(\sigma^\prime),
+$
+%where the sum is over all partitions $\delta=\lambda\setminus\kappa$
+%of $n-s$, where $\kappa$ is a skew-hook of length
+%$s$ in $\lambda$ (see \cite[Problem 4.45]{FH}). 
+%But in our case there is only one such skew-hook,
+%namely the one corresponding to $\nu$.
+%(i.e., the union of the last box of every row).
+%Moreover, $t_\sigma$ depends only on $\sigma^\prime$. So, we write
+and $
+x=(-1)^{a_\delta-1}\;
+|\{s-{\rm cycles\;\, of\;\,} \Sigma_n\}|
+\sum_{\sigma^\prime\in \Sigma_r}
+\chi_{\delta}(\sigma^\prime)\cdot t_\sigma$.
+Thus we are reduced to study elements of the form
+\[
+y(\delta;g_1,\dots,g_{r}):=\sum_{\sigma\in \Sigma_{r}}
+\chi_{\delta}(\sigma)\cdot
+%\prod_{j=1}^q {\rm tr}(g_{{\gamma_j}^{l_j-1}(k_j)}\circ \ldots \circ
+%g_{\gamma_j(k_j)}\circ g_{k_j}),
+\prod_{j=1}^q t_{\sigma,j},
+\]
+where we can choose freely $g_1,\dots,g_{r}\in\End_{\c{A}}(A)$.
+
+Take $g\in\End_{\c{A}}(A)$ as in the hypothesis, then
+$y(\delta;g,\dots,g)=
+%$ is
+%$
+%\begin{equation}\label{eq: yg}
+%y(\delta;g)
+%=\sum_{\sigma\in \Sigma_{r}}
+%\chi_{\delta}(\sigma)\cdot
+%\prod_{j=1}^q {\rm tr}(g^{\circ l_j})
+\sum_{\sigma\in \Sigma_{r}}
+\chi_{\delta}(\sigma)\cdot t^{|{\rm cycles\;\; of \;\,} \sigma|}
+%\\
+%=
+%\sum_{v=1}^r (\sum_\mu  |C(\mu)|\chi_{\mu}(\sigma))t^v
+%\end{equation}
+$
+%where the coefficient of $t^v$ is a sum
+%over all the partitions $\mu$ of $r$ with $v$
+%rows, and $C(\mu)$ is the conjugacy class of
+%permutations with cyclic structure $\mu$.
+%So $y(\delta;g)$ is the polynomial in $t$.
+is the polynomial in $t={\rm tr}(g)$ called the 
+{\sem content polynomial}
+of $\delta$. It decomposes as $y(\delta;g)=
+%\begin{equation}\label{eq: comb}
+%\sum_{\sigma\in \Sigma_{r}}
+%\chi_{\delta}(\sigma)\cdot t^{|{\rm dis.\;\; cycles\;\; of \;\,} \sigma|}
+%=
+\chi_{\delta}(\cid{\Sigma_{r}})\cdot\prod_{(i,j)\in \delta}(t+j-i)$,
+then $y(\delta;g)=0$
+if and only if
+${\rm tr}(g)\in \{-(b_\delta-1),\dots,a_\delta-1\}
+\subseteq
+\{-(b_\lambda-2),\dots,a_\lambda-2\}
+$.
+%and
+%By the arguments above, it will suffice 
+%to show that there is a $g$
+%of trace $\geq h(\lambda-\nu)\geq h(\lambda)-1$ or $\leq -(w(\lambda-\nu))
+%\leq -(w(\lambda)-1)$, which is the statement of the theorem.
+%q=-(b-1)=1-b$
+%to have that $y(\delta; g)\not=0$.
+By hypothesis, there is a $g$ such that $y(\delta;g)\not=0$, which
+implies that $x\not =0$, which in turn implies that $f$ is nilpotent.
+Hence the theorem is proven.
+\end{proof}
+
+\begin{rem}[B. Kahn]
+The existence of a 
+$g\in\End_{\c{A}}(A)$ with ${\rm tr}(g)\neq 0$ is not enough
+to ensure the nilpotency of $\c{N}(A)$ with $A$ Schur-finite. 
+In \cite[10.1.1]{yveskahn} it is exhibited a
+non-zero Schur-finite object $A^\prime$ with $\c{N}(A^\prime)=\End_{\c{A}}(A^\prime)$:
+it suffices to look at $A:=A^\prime\oplus\I^n$.\\
+\end{rem}
+%
+%\begin{exmp}
+%Recall example \cite[10.1.1]{yveskahn}.
+%We know $S_\lambda(D')=0$, and $\lambda$ is not a hook (because if it were,
+%we could apply \ref{mainthm} and prove that $\mathcal{N}(D')$
+%is nilpotent). So $\lambda\supset 2^2$
+%but all endomorphisms of $D'$ have trace zero, so
+%it is not possible to find morphisms of trace high enough
+%to apply \ref{mainthm}.
+%Now let $D_n=D'\oplus \I^n$.
+%If $S_\lambda(D')=0$, then $\lambda\supset 2^{n+2}$,
+%but, even though we have morphisms of trace non zero,
+%theorem \ref{mainthm} does not apply because we only have morphism
+%of trace at most $n$.\\
+%
+%However, it is easy to find an example
+%of an object $B$ which has endomorphisms of trace non zero, yet
+%$\mathcal{N}(B)$ is not nilpotent.
+%
+%In fact, consider the object $B=\I\oplus D'$.  Then $B$ has morphisms
+%of trace non-zero (actually, of trace $1$), but $0\oplus id_A$ is a
+%numerically trivial morphism which is not nilpotent. We know that
+%there is a $\lambda$ such that $S_\lambda(D')=0$ but $\lambda$ cannot
+%be a hook (otherwise $\mathcal{N}(D')$ would be nilpotent), therefore
+%$\lambda\supset (2^2)$. Therefore the smallest partition (in terms of
+%minimal number of rows or columns) which kills $B$ is $\lambda$
+%contains $(2^3)$, so \ref{mainthm} does not apply because we would
+%need a morphism of trace $2$.
+%\end{exmp}
+%
+\begin{conj}\label{con}
+From numerical evidence (\cite{GAP4}) we conjecture a stronger version of
+Theorem \ref{mainthm}. Let
+$A$ be an object with two
+endomorphisms $\pi_1$ and $\pi_2$ 
+such that $a:=\mathrm{tr}(\pi_1)=\mathrm{tr}(\pi_1^{\circ i})$
+for all $i$,
+$b:=\mathrm{tr}(\pi_2)=\mathrm{tr}(\pi_2^{\circ j})$ for all $j$,
+and $\mathrm{tr}(\pi_1^{\circ i}\circ \pi_2^{\circ j})=0$ for all $i$ and $j$.
+%of trace $a$ and $-b$. 
+If $S_\lambda(A)=0$ where $\lambda\not\supset (b+2)^{a+2}$, then
+$y(\lambda\setminus\nu;\alpha_1\pi_1+\alpha_2\pi_2)\not =0$ (as a polynomial
+in $\alpha_1$ and $\alpha_2$) and hence $\mathcal{N}(A)$ is nilpotent.
+\end{conj}
+
+%\begin{lem}\label{prodlemma}
+%Let $\lambda=(b+1)^{a+1}$ e $\nu=(s+1)^{r+1}$ 
+%and $\mu=(br+as+1)^{ar+bs+1}$.
+%Assume that $S_\lambda(V)=S_\nu(W)=0$. Then 
+%$S_\mu(V\tens W)=0$.
+%\end{lem}
+
+
+
+\section{Motives and nilpotency}
+
+%We now return to example \ref{examplemotives}.
+Let now $\c{A}$ be the category of Chow motives $\c{M}_{rat}(k)_\QQ$  (example \ref{examplemotives}),
+%of $\Q$-linear motives
+%%with $\sim$ at least the homological equivalence.
+%modulo rational equivalence and
+let $H$ be any Weil cohomology, and
+let $X$ be a smooth
+projective variety.
+%, and $M=\mathfrak{h}(X)$ its motive
+The cohomology $H(X)$
+is a super vector space
+of dimension $(d_{ev},d_{odd})$, and
+we set $\lambda_{H(X)}:=((d_{odd}+1)^{d_{ev}+1})$
+(the rectangle with $d_{odd}+1$ columns and  $d_{ev}+1$ rows).
+By \cite[1.9]{delschur}, $S_\lambda(H(X))\not=0$ if and only if
+$\lambda\not\supset\lambda_{H(X)}$.
+Hence, $S_\lambda(\mathfrak{h}(X))\not=0$ if $\lambda\not\supset
+\lambda_{H(X)}$. So $S_\lambda(\mathfrak{h}(X))=0$ implies that $\lambda\supset
+\lambda_{H(X)}$.
+%Let  $d_{ev}(X) :=\sum_t \dim(H^{2t}(X))$,
+%$d_{odd}(X):=\sum_t \dim(H^{2t+1}(X))$, and
+%$\lambda_H:=((d_{odd}(X)+1)^{d_{ev}(X)+1})$.
+%(the rectangle with
+%$d_{ev}(X)+1$ rows and $d_{odd}(X)+1$ columns).
+%Since $H^*(X)$ is a super vector space
+%of dimension $(d_{ev},d_{odd})$, 
+
+%\begin{prop}
+%Using the notations above, $S_\lambda(M)\not=0$ if $\lambda\not\supset 
+%\lambda_H$.
+%\end{prop}
+
+%\begin{proof}
+
+%\end{proof}
+Recall the ``homological sign conjecture''
+(due to Jannsen, see \cite[5.1.3]{andremotifs}): we say that
+$X$ satisfies the conjecture $C^+(X)$ if
+the projections on the even
+and the odd part of the cohomology are algebraic.
+This conjecture is stable under products, and it holds true,
+with respect to classical cohomologies,
+for abelian varieties and
+smooth projective varieties of dimension at most two.
+It can be shown that $C^+(X)$ is equivalent to the Kimura-finiteness 
+of the motive of $X$ modulo
+homological equivalence.\\
+
+\begin{prop}\label{mainprop}
+Let $X$ be a smooth projective variety,
+and let $\lambda$ be a partition with at most
+$d_{ev}+1$ rows or $d_{odd}+1$ columns.
+If $S_{\lambda}(\mathfrak{h}(X))=0$
+(and hence $\lambda\supset\lambda_{H(X)}$)
+and $C^+(X)$ holds,
+%Suppose that $X$ satisfies
+%the homological sign conjecture, and that
+then $\c{N}(\mathfrak{h}(X))$ is nilpotent.
+Moreover, if $X$ is a surface with $p_g=0$, Bloch's conjecture holds for $X$.
+\end{prop}
+
+\begin{proof}
+By $C^+(X)$ there are two cycles $\pi_+$ and $\pi_-$ inducing
+the projections on the even and odd cohomology. Then
+$d_{ev}=\mathrm{tr}(\pi_+)=\mathrm{tr}(\pi_+^{\circ i})$ for all $i$,
+and $-d_{odd}=\mathrm{tr}(\pi_-)=\mathrm{tr}(\pi_-^{\circ j})$ for all $j$.
+Then either $\pi_+$ or $\pi_-$ satisfies the condition of 
+Theorem \ref{mainthm}, and therefore $\c{N}(\mathfrak{h}(X))$ is nilpotent.
+Bloch's conjecture is now a formal consequence of \cite[7.6 and 7.7]{kimura}.
+\end{proof}
+
+\begin{thm}
+Let $X$ be a smooth projective variety.
+%and let $\lambda\supset\lambda_{H(X)}$ be any partition with at most
+%$d_{ev}+1$ rows or $d_{odd}+1$ columns.
+%which satisfies the homological
+%sign conjecture.
+Under $C^+(X)$ the following are equivalent:
+\[ 1)\ \text{$\mathfrak{h}(X)$ is Kimura-finite;}\qquad
+2)\ \text{$S_{\lambda_{H(X)}}(\mathfrak{h}(X))=0$;}\qquad
+%3)\ \text{$S_{\lambda}(\mathfrak{h}(X))=0$;}\quad
+3)\ \text{$\mathcal{N}(\mathfrak{h}(X^n))$ is nilpotent for all $n\geq 1$.}
+\]
+%\begin{enumerate}
+%\item $M(X)$ is Kimura-finite;
+%\item $S_{\lambda_H}(M(X))=0$;
+%\item $\mathcal{N}(M(X^n))$ is nilpotent for every $n\geq 1$.
+%\end{enumerate}
+\end{thm}
+
+\begin{proof}
+It is easy to show that $1\Rightarrow 2$. 
+%The implication $2\Rightarrow 3$
+%comes from \cite[1.7]{delschur} and
+For $3\Rightarrow 1$ we proceed as follows. As $C^+(X)$ holds and $\mathcal{N}(\mathfrak{h}(X))$ is nilpotent,
+then there exist two motives
+$X_+$ and $X_-$ whose cohomologies are exactly the even and the odd
+part of $H(X)$. It is now easy to prove
+that $\mathfrak{h}(X)=M_+\oplus M_-$ with $M_+$ even and
+$M_-$ odd
+%$\mathfrak{h}(X)$ is Kimura-finite
+because it will be enough to check it in cohomology.
+We need to verify $2\Rightarrow 3$.
+Assume that $S_{\lambda_{H(X)}} (\mathfrak{h}(X))=0$. 
+%Then the case $n=1$ of $3$ is given by theorem \ref{mainthm}.
+%We may assume that $\lambda$ is a rectangle.
+From the proof of
+\cite[Cor. 1.13]{delschur}, we find that $S_{\lambda_{H(X^n)}}(\mathfrak{h}(X^n))=
+S_{\lambda_{H(X^n)}}(\mathfrak{h}(X)^{\tens n})=0$.
+Since $C^+(X^n)$ holds true,
+Proposition \ref{mainprop} gives that $\mathcal{N}(\mathfrak{h}(X^n))$ is nilpotent.
+\end{proof}
+
+%\begin{conj}
+%\begin{rem}
+%Let $X$ be a surface  with $p_g=0$.
+If Conjecture \ref{con} is true, then Bloch's conjecture holds
+for any smooth projective surface $X$ with $p_g=0$
+such that $S_\lambda(\mathfrak{h}(X))=0$ for $\lambda\not\supset
+(d_{odd}(X)+2)^{d_{ev}(X)+2}$.
+%\end{rem}
+%by \cite[7.6 and 7.7]{kimura}.
+%\end{conj}
+
+% main text
+%\section{Introduction}
+%\label{}
+% etc, etc
+
+% The Appendices part is started with the command \appendix;
+% appendix sections are then done as normal sections
+% \appendix
+
+% \section{}
+% \label{}
+
+% The Acknowledgements are also a un-numbered section
+
+\section*{Acknowledgments}
+
+This article was inspired by the preprint \cite{Gul2} by V. Guletski{\u\i}.
+Both authors would like to thank the Institut de Math\'ematiques de Jussieu
+for hospitality while part of this manuscript was written.
+For financial support, 
+the first author would like to thank the Fondazione Carige 
+and the second author would like to thank  
+Sergio Serapioni (Honorary President of the Societ\`a 
+Trentina Lieviti, Trento, Italy).
+
+\bibliographystyle{amsalpha}
+\bibliography{paper}
+\end{document}
+
+

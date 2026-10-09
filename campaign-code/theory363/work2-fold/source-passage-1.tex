@@ -1,0 +1,135 @@
+\section{Rounding Algorithms for Simple Graphs} \label{sec:simple}
+
+In this section, we prove \Cref{thm:main} for simple graphs. We first consider general simple graphs, where we create a source-sink structure by independently labeling each vertex as a source with probability $q$ and as a sink otherwise. This yields a $(3/2 + \sqrt{2} + \varepsilon)$-approximation, for every $\varepsilon > 0$, by optimizing over $q$. We then consider bipartite simple graphs, where the given bipartition provides a natural, deterministic source-sink structure that eliminates the loss from random labeling, yielding a $(2 + \varepsilon)$-approximation for every $\varepsilon > 0$.
+
+We formulate the rounding algorithms below with a feasible solution $x$ of \eqref{eq:knapsack-lp} given as input. For the integrality gap analysis, we take $x$ to be an optimal solution of \eqref{eq:knapsack-lp}. For clarity, we first present and analyze ``idealized'' versions of these rounding algorithms, which use exact convex decompositions and knapsack optimizations. These idealized versions establish upper bounds of $3/2 + \sqrt{2}$ and $2$ on the integrality gap of \eqref{eq:knapsack-lp} for general and bipartite simple graphs, respectively. In \cref{subsec:polytime}, we obtain fully polynomial-time implementations by first computing a near-optimal feasible solution of \eqref{eq:knapsack-lp} and then implementing the rounding steps approximately, with an arbitrarily small additional loss in the approximation guarantees.
+
+\subsection{General Simple Graphs}
+
+Informally, given a feasible solution $x$ of \eqref{eq:knapsack-lp} and a parameter $q \in [0, 1]$ to be determined later, our algorithm independently labels each vertex $v \in V$ as a \emph{source} with probability $q$ and as a \emph{sink} otherwise. For each source $u$, since $x \in K(u)$, the algorithm samples a subset $S_u \subseteq \delta(u)$ such that $d(S_u) \leq b(u)$ and $\Pr[e \in S_u] = x_e$ for all $e \in \delta(u)$. For each sink $v$, let
+$$ R_v := \left\{ e = uv \in \delta(v) : u \text{ is a source}, e \in S_u \right\} $$
+be the set of incident edges sampled by neighboring sources. Since the graph is simple, distinct edges in $\delta(v)$ are associated with distinct neighboring sources. Since the sets $S_u$ are sampled independently across sources, conditioned on $v$ being a sink, each edge $e \in \delta(v)$ is included in $R_v$ independently with probability $qx_e$. The algorithm then takes a maximum weight subset $T_v \subseteq R_v$ such that $d(T_v) \leq b(v)$. Finally, the algorithm returns the union of the sets $T_v$ over all sinks $v$. We formally state the algorithm in \Cref{alg:simple}.
+
+\begin{algorithm}[ht]
+    \caption{A rounding algorithm for \textsc{Demand Matching} on simple graphs.}
+    \label{alg:simple}
+    \KwIn{a simple graph $G = (V, E)$, $b : V \to \ZZ_+$, $d : E \to \NN$, $w : E \to \ZZ_+$, $q \in [0, 1]$, and a feasible solution $x$ of \eqref{eq:knapsack-lp}.}
+    \KwOut{a subset $M \subseteq E$.}
+    \ForEach{$v \in V$ independently}{
+        Let $\mathcal D_v$ be a distribution of $S \subseteq \delta(v)$ with $d(S) \leq b(v)$ and $\Pr[e \in S] = x_e$ for $e \in \delta(v)$. \\
+        Label $v$ as a \emph{source} with probability $q$ and as a \emph{sink} otherwise.
+    }
+    \ForEach{source $u \in V$ independently}{
+        Sample $S_u \sim \mathcal D_u$ independent of the vertex labels.
+    }
+    \ForEach{sink $v \in V$}{
+        Let $R_v := \{ e = uv \in \delta(v) : u \text{ is a source}, e \in S_u \}$. \\
+        Find a maximum weight $T_v \subseteq R_v$ such that $d(T_v) \leq b(v)$.
+    }
+    \Return{$M := \bigcup \{ T_v : v \in V \text{ sink} \}$}
+\end{algorithm}
+
+We analyze \Cref{alg:simple} on an input $(G = (V, E), b, d, w, x)$ where $G$ is simple.
+
+\begin{lemma} \label{lem:simple-feasible}
+    Let $M \subseteq E$ be the output of \Cref{alg:simple}. Then $d(M \cap \delta(v)) \leq b(v)$ for all $v \in V$.
+\end{lemma}
+
+\begin{proof}
+    For each source $u \in V$, since $M \cap \delta(u) \subseteq S_u$, we have $d(M \cap \delta(u)) \leq d(S_u) \leq b(u)$. For each sink $v \in V$, we have $M \cap \delta(v) = T_v$, which is guaranteed to satisfy $d(T_v) \leq b(v)$ by the algorithm. This completes the proof.
+\end{proof}
+
+\begin{lemma} \label{lem:simple-weight}
+    Let $M \subseteq E$ be the output of \Cref{alg:simple}. Then
+    $$ \EE[w(M)] \geq w^{\T} x \cdot \frac{2q(1-q)}{1+q}. $$
+    Choosing $q = \sqrt{2} - 1$ gives that $\EE[w(M)] \geq (6 - 4\sqrt{2}) \cdot w^{\T} x$.
+\end{lemma}
+
+\begin{proof}
+    Assume without loss of generality that $0 < q < 1$. Let $v \in V$. Since $x$ is a feasible solution of \eqref{eq:knapsack-lp}, we have $x \in K(v)$. Each neighbor $u$ is independently a source with probability $q$. Conditioned on $v$ being a sink and $u$ being a source, each edge $e = uv \in \delta(v)$ belongs to $S_u$ with probability $x_e$. Since $G$ is simple, distinct edges incident to $v$ correspond to distinct neighbors. Since the corresponding sets $S_u$ are sampled independently across sources, conditioned on $v$ being a sink, each edge $e \in \delta(v)$ is independently included in $R_v$ with probability $qx_e$. In other words, conditioned on $v$ being a sink, the random set $R_v$ is distributed as $R(qx|_{\delta(v)})$. Since $T_v$ is a maximum weight subset of $R_v$ with $d(T_v) \leq b(v)$, \Cref{thm:knapsack} and the contention-resolution characterization in \cref{sec:intro} imply that
+    $$ \EE[w(T_v) \mid v \text{ is a sink}] \geq \frac{q}{1 + q} \sum_{e \in \delta(v)} w(e) x_e. $$
+    
+    Therefore,
+    \begin{align*}
+        \EE[w(M)] &= \EE\left[\sum_{v \in V \text{ sink}} w(T_v)\right] \\
+        &= \sum_{v \in V} \Pr[v \text{ is a sink}] \cdot \EE[w(T_v) \mid v \text{ is a sink}] \\
+        &\geq \sum_{v \in V} (1 - q) \cdot \frac{q}{1 + q} \sum_{e \in \delta(v)} w(e) x_e \\
+        &= \frac{2q(1 - q)}{1 + q} \sum_{e \in E} w(e) x_e.
+    \end{align*}
+    This completes the proof.
+\end{proof}
+
+\Cref{lem:simple-feasible,lem:simple-weight} imply that the integrality gap of \eqref{eq:knapsack-lp} on simple graphs is at most $1/(6 - 4\sqrt{2}) = 3/2 + \sqrt{2} \approx 2.914$.
+
+\subsection{Bipartite Simple Graphs}
+
+Next, we consider the case where $G = (U \sqcup W, E)$ is simple and bipartite. Here, the bipartition provides a natural source-sink structure, where we \emph{deterministically} label each vertex in $U$ as a \emph{source} and each vertex in $W$ as a \emph{sink}, thereby avoiding the loss from random labeling. The remainder of the rounding algorithm is identical to \Cref{alg:simple}. We formally state the algorithm in \Cref{alg:bip-simple}.
+
+\begin{algorithm}[ht]
+    \caption{A rounding algorithm for \textsc{Demand Matching} on bipartite simple graphs.}
+    \label{alg:bip-simple}
+    \KwIn{a bipartite simple graph $G = (U \sqcup W, E)$, $b : U \sqcup W \to \ZZ_+$, $d : E \to \NN$, $w : E \to \ZZ_+$, and a feasible solution $x$ of \eqref{eq:knapsack-lp}.}
+    \KwOut{a subset $M \subseteq E$.}
+    \ForEach{$u \in U$ independently}{
+        Let $\mathcal D_u$ be a distribution of $S \subseteq \delta(u)$ with $d(S) \leq b(u)$ and $\Pr[e \in S] = x_e$ for $e \in \delta(u)$. \\
+        Sample $S_u \sim \mathcal D_u$.
+    }
+    \ForEach{$v \in W$}{
+        Let $R_v := \{ e = uv \in \delta(v) : e \in S_u \}$. \\
+        Find a maximum weight $T_v \subseteq R_v$ such that $d(T_v) \leq b(v)$.
+    }
+    \Return{$M := \bigcup_{v \in W} T_v$}
+\end{algorithm}
+
+We analyze \Cref{alg:bip-simple} on an input $(G = (U \sqcup W, E), b, d, w, x)$ where $G$ is simple and bipartite. The feasibility of the output follows from the same argument as in the proof of \Cref{lem:simple-feasible}.
+
+\begin{lemma} \label{lem:bip-simple-feasible}
+    Let $M \subseteq E$ be the output of \Cref{alg:bip-simple}. Then $d(M \cap \delta(v)) \leq b(v)$ for all $v \in U \sqcup W$.
+\end{lemma}
+
+We now analyze the weight of the output.
+
+\begin{lemma} \label{lem:bip-simple-weight}
+    Let $M \subseteq E$ be the output of \Cref{alg:bip-simple}. Then
+    $$ \EE[w(M)] \geq \frac{1}{2} \cdot w^{\T} x. $$
+\end{lemma}
+
+\begin{proof}
+    Let $v \in W$. Since $x$ is a feasible solution of \eqref{eq:knapsack-lp}, we have $x \in K(v)$. Each edge $e = uv \in \delta(v)$ belongs to $S_u$ with probability $x_e$. Since $G$ is simple, distinct edges incident to $v$ correspond to distinct neighbors. Since the corresponding sets $S_u$ are sampled independently across sources, each edge $e \in \delta(v)$ is independently included in $R_v$ with probability $x_e$. In other words, the random set $R_v$ is distributed as $R(x|_{\delta(v)})$. Since $T_v$ is a maximum weight subset of $R_v$ with $d(T_v) \leq b(v)$, \Cref{thm:knapsack} (with $q = 1$) and the contention-resolution characterization in \cref{sec:intro} imply that
+    $$ \EE[w(T_v)] \geq \frac{1}{2} \sum_{e \in \delta(v)} w(e) x_e. $$
+
+    Therefore,
+    $$ \EE[w(M)] = \EE\left[\sum_{v \in W} w(T_v)\right] = \sum_{v \in W} \EE[w(T_v)] \geq \sum_{v \in W} \frac{1}{2} \sum_{e \in \delta(v)} w(e) x_e = \frac{1}{2} \sum_{e \in E} w(e) x_e. $$
+    This completes the proof.
+\end{proof}
+
+\Cref{lem:bip-simple-feasible,lem:bip-simple-weight} imply that the integrality gap of \eqref{eq:knapsack-lp} on bipartite simple graphs is at most $2$.
+
+\subsection{Polynomial-Time Implementation} \label{subsec:polytime}
+
+We now show how to obtain polynomial-time approximation algorithms from \Cref{alg:simple,alg:bip-simple}. Three steps in the overall implementation cannot be performed exactly in polynomial time:
+\begin{enumerate}[label=(\alph*), itemsep=0pt]
+    \item computing an optimal solution of \eqref{eq:knapsack-lp}; \label{item:opt}
+    \item decomposing $x|_{\delta(u)}$ into feasible knapsack solutions at each source $u$; \label{item:decompose}
+    \item computing a maximum weight feasible subset of $R_v$ at each sink $v$. \label{item:knapsack-fptas}
+\end{enumerate}
+
+For \ref{item:opt}, we use the FPTAS in \Cref{lem:fptas} for a multiple-choice generalization of \eqref{eq:knapsack-lp}, whose formulation coincides with \eqref{eq:knapsack-lp} on simple graphs. For every $\gamma > 0$, we can compute, in time polynomial in $1/\gamma$ and the input length, a feasible solution $x$ of \eqref{eq:knapsack-lp} whose objective value is at least $(1 - \gamma)$ times the LP optimum. A PTAS for solving \eqref{eq:knapsack-lp} was previous obtained by \citet{jozefiak2023knapsack}.
+
+For \ref{item:decompose}, for each source $u$, we apply the decomposition technique of \citet{lavi2011truthful} (which strengthens the decomposition technique of \citet{carr2002randomized}), together with an FPTAS for the \textsc{$0$-$1$ Knapsack} problem \citep[e.g.,][]{ibarra1975fast,lawler1979fast,magazine1981fully}, to obtain, in time polynomial in $1/\eta$ and the input length, a polynomial-size distribution $\mathcal D_u$ supported on subsets $S_u^1, \ldots, S_u^{m_u} \subseteq \delta(u)$ such that
+\begin{align*}
+    d(S_u^i) \leq b(u) && \forall i \in [m_u],
+\end{align*}
+and
+\begin{align*}
+    \Pr_{S_u \sim \mathcal D_u}[e \in S_u] = x_e(1 - \eta) && \forall e \in \delta(u),
+\end{align*}
+for some $\eta > 0$ to be determined later.
+
+For \ref{item:knapsack-fptas}, for each sink $v$, we apply an FPTAS for the \textsc{$0$-$1$ Knapsack} problem to find a subset $T_v \subseteq R_v$ such that $d(T_v) \leq b(v)$ and
+$$ w(T_v) \geq (1 - \zeta) \cdot \max\{ w(T) : T \subseteq R_v, d(T) \leq b(v) \}, $$
+for some $\zeta > 0$ to be determined later.
+
+Incorporating the modifications of \ref{item:opt}, \ref{item:decompose} and \ref{item:knapsack-fptas} into \Cref{alg:simple}, and applying the analysis of \Cref{lem:simple-weight} to $(1 - \eta) x$, we obtain
+$$ \EE[w(M)] \geq w^{\T} x \cdot \frac{2q(1-q)}{1+q} \cdot (1 - \eta) \cdot (1 - \zeta) \geq \LPOPT \cdot \frac{2q(1-q)}{1+q} \cdot (1 - \eta) \cdot (1 - \zeta) \cdot (1 - \gamma), $$
+where $M \subseteq E$ is the output of the modified algorithm, and $\LPOPT$ denotes the optimum of \eqref{eq:knapsack-lp}. Setting $q = \sqrt{2} - 1$ and choosing $\gamma, \eta, \zeta$ to be sufficiently small constant multiples of $\varepsilon$ gives a fully polynomial-time $(3/2 + \sqrt{2} + \varepsilon)$-approximation algorithm for simple graphs.\footnote{In the finite precision implementation, we use a sufficiently accurate rational approximation to $q = \sqrt{2} - 1$ and absorb the resulting loss into the $\varepsilon$ term. The integrality gap analysis uses the exact value of $q$.} Similarly, the same modifications applied to \Cref{alg:bip-simple} yield a fully polynomial-time $(2 + \varepsilon)$-approximation algorithm for bipartite simple graphs.

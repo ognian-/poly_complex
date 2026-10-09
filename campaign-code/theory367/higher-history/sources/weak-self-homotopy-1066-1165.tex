@@ -1,0 +1,100 @@
+\section{Comparison morphisms}\label{sec: Comparison morphisms}
+ In this section, we compute the comparison morphism $\Phi_*:B_*^{\calM} \to B_*$ using  the weak self-homotopy approach introduced in \cite{IIVZ15}. We then compute the comparison morphisms $\Psi_*:B_* \to B_*^{\calM}$ by applying \cite[Theorem 3.3]{CLZ24}.
+
+Cibils\cite{Cib90} gave a weak self-homotopy \(\{t_n\}_{n\ge -1}\) of the reduced bar resolution \(B_*\), that is, for $n\geq0$,
+\[t_n:B_n\to B_{n+1}\]
+is defined by
+\[
+t_n((a_0\otimes 1)(a_1, \cdots, a_n)) =
+\begin{cases}
+    (a_0, a_1, \cdots , a_n), & \text{if } a_0 \in A_+, \\
+    0, & \text{if } a_0 \in E,
+\end{cases}
+\]
+and \(t_{-1}: A \to B_0\) is defined by $t_{-1}(a_0) =(1\otimes a_0)1$. Now we explicitly compute the comparison morphism \(\Phi_*:B_*^{\calM} \to B_*\) using the weak self-homotopy \(\{t_n\}_{n\ge -1}\).
+
+Let $\Phi_{-1}=\id_A:A\rightarrow{A}$. $\Phi_0:B_0^{\calM}\to B_0$ is given by
+\[\Phi_0(e_1)=t_{-1}\circ\Phi_{-1}\circ d_0^\calM(e_1)=(1 \otimes e_1)1, \Phi_0(e_2)=t_{-1}\circ\Phi_{-1}\circ d_0^\calM(e_2)=(1 \otimes e_2)1.\]
+We compute \(\Phi_1:B_1^{\calM}\to B_1\) as follows:
+\begin{equation*}
+    \begin{aligned}
+        \Phi_1(s_0^1) &= t_0\circ \Phi_0\circ d_1^{\calM}(s_0^1) = t_0\circ\Phi_0((a\otimes1-1\otimes a)e_1) = t_0((a\otimes e_1-1\otimes a)1) = s_0^1, \\
+        \Phi_1(s_1^1) &= t_0\circ\Phi_0\circ d_1^{\calM}(s_1^1) = t_0\circ\Phi_0((b\otimes1-1\otimes b)e_1) = t_0((b\otimes e_1-1\otimes b)1)=s_1^1, \\
+        \Phi_1(s_2^1) &= t_0\circ\Phi_0\circ d_1^{\calM}(s_2^1) = t_0\circ\Phi_0((c\otimes1)e_2-(1\otimes c)e_1) = t_0((c\otimes e_2-1\otimes c)1)= s_2^1.
+    \end{aligned}
+\end{equation*}
+Suppose that for $1\le m\le n-1$, 
+\begin{equation*}
+    \begin{aligned}
+        \Phi_m(s_0^m) &=s_0^m, \\
+        \Phi_m(s_{m+1}^m) &=s_{m+1}^m,
+    \end{aligned}
+\end{equation*}
+and for $1\le r\le m$,
+\begin{equation*}
+    \begin{aligned}
+        \Phi_m(s_r^m) &=\sum_{i_0+\cdots+i_r = m-r} (-1)^{i_1+2i_2+\cdots+ri_r}(\underbrace{a,\cdots,a}_{i_0},b,\underbrace{a,\cdots,a}_{i_1},b,\cdots,b,\underbrace{a,\cdots,a}_{i_r}).
+    \end{aligned}
+\end{equation*}
+In particular, when $r=m$, the sum reduces to the single term $i_0=\cdots=i_m=0$, hence $\Phi_m(s_m^m) = s_m^m$.
+
+Consider $\Phi_n:B_n^{\calM}\rightarrow{}B_n$, 
+\[\begin{aligned}
+    \Phi_n(s_0^n) &= t_{n-1}\circ\Phi_{n-1}\circ d_n^{\calM}(s_0^n) = t_{n-1}\circ\Phi_{n-1}((a\otimes1+(-1)^n1\otimes a) s_0^{n-1})\\
+                  &=t_{n-1}((a\otimes1+(-1)^n1\otimes a)s_0^{n-1}) = s_0^n,\\
+    \Phi_n(s_n^n) &= t_{n-1}\circ\Phi_{n-1}\circ d_n^{\calM}(s_n^n)  = t_{n-1}((b\otimes1+(-1)^n1\otimes b)s_{n-1}^{n-1})= s_n^n,\\
+    \Phi_n(s_{n+1}^n) &= t_{n-1}\circ \Phi_{n-1}\circ d_n^{\calM}(s_{n+1}^n) = t_{n-1}((a\otimes1)s_n^{n-1} +(-1)^n(1\otimes c)s_0^{n-1})= s_{n+1}^n,
+\end{aligned}\]
+\iffalse
+\begin{flalign*}
+    & \Phi_n(s_0^n) = t_{n-1}\circ\Phi_{n-1}\circ d_n^{\calM}(s_0^n) &\\
+    & \hphantom{\Phi_n(s_0^n)} = t_{n-1}\Phi_{n-1}((a\otimes1+(-1)^n1\otimes a) s_0^{n-1}) &\\
+    & \hphantom{\Phi_n(s_0^n)} = t_{n-1}((a\otimes1+(-1)^n1\otimes a) (\underbrace{a,\cdots,a}_{n-1})) &\\
+    & \hphantom{\Phi_n(s_0^n)} = (\underbrace{a,\cdots,a}_{n}), &
+\end{flalign*}
+\begin{flalign*}
+    & \Phi_n(s_n^n) = t_{n-1}\Phi_{n-1}d_n^{\calM}(s_n^n) &\\
+    & \hphantom{\Phi_n(s_n^n)} = t_{n-1}((b\otimes1+(-1)^n1\otimes b) (\underbrace{b,\cdots,b}_{n-1})) &\\
+    & \hphantom{\Phi_n(s_n^n)} = (\underbrace{b,\cdots,b}_{n}), &
+\end{flalign*}
+\begin{flalign*}
+    & \Phi_n(s_{n+1}^n) = t_{n-1}\Phi_{n-1}d_n^{\calM}(s_{n+1}^n) &\\
+    & \hphantom{\Phi_n(s_{n+1}^n)} = t_{n-1}((a\otimes1) (\underbrace{a,\cdots,a}_{n-2},c)+(-1)^n(1\otimes c) (\underbrace{a,\cdots,a}_{n-1})) &\\
+    & \hphantom{\Phi_n(s_{n+1}^n)} = (\underbrace{a,\cdots,a}_{n-1},c), &
+\end{flalign*}
+\fi
+and for $1\le r\le n-1$,
+\[\begin{aligned}
+    \Phi_n(s_r^n) &= t_{n-1}\circ\Phi_{n-1}\circ d_n^{\calM}(s_r^n) \\
+    &= t_{n-1}\circ\Phi_{n-1}((a \otimes 1 + (-1)^{n+r}1\otimes a) s_r^{n-1}+((-1)^n 1\otimes b+(-1)^{n-r}b \otimes 1)s_{r-1}^{n-1}),\\
+\end{aligned}\]
+ we need to consider two cases $r=1$ and $2\le r \le n-1$ separately. The general argument below works for \(2\le r \le n-1\), and the case \(r=1\) can be verified in a similar way.
+ \[\begin{aligned}
+    \Phi_n(s_r^n) &= \sum_{i_0+\cdots+i_r = n-r-1}(-1)^{i_1+2i_2+\cdots+ri_r}(a,\underbrace{a,\cdots,a}_{i_0},b,\underbrace{a,\cdots,a}_{i_1},b,\cdots,b,\underbrace{a,\cdots,a}_{i_r})\\
+       &\quad + (-1)^{n-r}\sum_{i_0+\cdots+i_{r-1} = n-r}(-1)^{i_1+2i_2+\cdots+(r-1)i_{r-1}}(b,\underbrace{a,\cdots,a}_{i_0},b,\cdots,b,\underbrace{a,\cdots,a}_{i_{r-1}})\\
+       & = \sum_{\substack{i_0\ge 1 \\ i_0+\cdots+i_r = n-r}}(-1)^{i_1+2i_2+\cdots+ri_r}(\underbrace{a,\cdots,a}_{i_0},b,\underbrace{a,\cdots,a}_{i_1},b,\cdots,b,\underbrace{a,\cdots,a}_{i_r})\\
+       & \quad + \sum_{\substack{i_0=0 \\ i_0+\cdots+i_r = n-r}}(-1)^{i_1+2i_2+\cdots+ri_r}(b,\underbrace{a,\cdots,a}_{i_1},b,\cdots,b,\underbrace{a,\cdots,a}_{i_r}) \\
+       &= \sum_{i_0+\cdots+i_r = n-r}(-1)^{i_1+2i_2+\cdots+ri_r}(\underbrace{a,\cdots,a}_{i_0},b,\underbrace{a,\cdots,a}_{i_1},b,\cdots,b,\underbrace{a,\cdots,a}_{i_r}). 
+\end{aligned}\]
+\iffalse
+\begin{flalign*}
+     & \Phi_n(s_r^n) = t_{n-1}\Phi_{n-1}d_n^{\calM}(s_r^n) &\\
+    & \hphantom{\Phi_n(s_{r+1}^n)} = \sum_{i_0+\cdots+i_r = n-r-1}(-1)^{i_1+\cdots+ri_r}(a,\underbrace{a,\cdots,a}_{i_0},b,\underbrace{a,\cdots,a}_{i_1},b,\cdots,b,\underbrace{a,\cdots,a}_{i_r}) &\\
+    & \hphantom{\Phi_n(s_{r+1}^n)} \quad + (-1)^{n-r}\sum_{i_0+\cdots+i_{r-1} = n-r}(-1)^{i_1+\cdots+(r-1)i_{r-1}}(b,\underbrace{a,\cdots,a}_{i_0},b,\cdots,b,\underbrace{a,\cdots,a}_{i_{r-1}}) &\\
+    & \hphantom{\Phi_n(s_{r+1}^n)} = \sum_{\substack{i_0\ge 1 \\ i_0+\cdots+i_r = n-r}}(-1)^{i_1+\cdots+ri_r}(\underbrace{a,\cdots,a}_{i_0},b,\underbrace{a,\cdots,a}_{i_1},b,\cdots,b,\underbrace{a,\cdots,a}_{i_r})&\\
+    & \hphantom{\Phi_n(s_{r+1}^n)} \quad + \sum_{\substack{i_0=0 \\ i_0+\cdots+i_r = n-r}}(-1)^{i_1+\cdots+ri_r}(b,\underbrace{a,\cdots,a}_{i_1},b,\cdots,b,\underbrace{a,\cdots,a}_{i_r}) &\\
+    & \hphantom{\Phi_n(s_{r+1}^n)} = \sum_{i_0+\cdots+i_r = n-r}(-1)^{i_1+\cdots+ri_r}(\underbrace{a,\cdots,a}_{i_0},b,\underbrace{a,\cdots,a}_{i_1},b,\cdots,b,\underbrace{a,\cdots,a}_{i_r}). &
+\end{flalign*}
+\fi
+
+In \cite[Theorem 3.3]{CLZ24}, Jun Chen, Yuming Liu, and Guodong Zhou constructed the comparison morphisms between $B_*$ and $B_*^{\calM}$. The comparison morphism $\Psi_*:B_*\to B_*^{\calM}$ is given by
+\[
+\begin{aligned}
+& \Psi_n : B_n \to B_n^{\calM} \\
+& x \in \mathcal{V}_n\mapsto \Psi_n(x) := 
+\begin{cases} 
+\displaystyle \sum_{w \in \mathcal{V}_n^{\calM}} \sum_{p \in \calP_1^{\calM}(x,w)} \varphi_p^{\calM}(x), & x \in \calD_n, \\
+x, & x \in \mathcal{V}_n^\calM=\calW^{(n-1)}, \\
+0, & x \in \calU_n. 
+\end{cases}
+\end{aligned}

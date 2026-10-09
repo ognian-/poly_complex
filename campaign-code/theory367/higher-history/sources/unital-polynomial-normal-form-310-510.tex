@@ -1,0 +1,201 @@
+Of course, $\mathbb{N}$ is not itself closed under subtraction, so care must be taken to formalise the approach.  
+Once this is performed however, the argument provides a routine reduction procedure to a kind of normal form: the difficulty in Wilkie's argument is showing that certain exponential expressions are algebraically independent.
+We now give an overview of Wilkie's approach, as needed for application in the main result. 
+
+A \emph{polynomial} will be assumed to have coefficients from $\mathbb{Z}$ and indeed can be thought of as elements of the polynomial ring $\mathbb{Z}[y_1,y_2,\dots,x_1,x_2,\dots]$, though sometimes they will be considered as elements of $\mathbb{R}[y_1,y_2,\dots,x_1,x_2,\dots]$ (with coefficients from $\mathbb{Z}$), sometimes as real-valued functions, and sometimes as elements of the polynomial semiring $\mathbb{N}[y_1,y_2,\dots,x_1,x_2,\dots]$, if all of the coefficients happen to be nonnegative.  
+A  polynomial $\rho$ is \emph{positive} if $\rho(r_1, r_2, \dots , r_n)\in \mathbb{R}^+$ when $r_1, r_2, \dots , r_n\in  \mathbb{R^+}$ and is \emph{strictly positive} if all of its nonzero coefficients are from $\mathbb{N}$, that is, if it can be considered as a member of $\mathbb{N}[y_1,\dots,x_1,\dots]$.  
+The set of positive polynomials in $k$-variables will be denoted by~$\mathcal{P}_k$, though the notation $\mathcal{P}_{m+n}$, where $m+n=k$ is often used to mean that there are $m$ variables of type $y$ and $n$ of type $x$: this is a bookkeeping device used by Wilkie, because later the $x$ variables will be substituted by other terms, whereas the $y$ variables will always remain as individual variables.
+The members of~$\mathcal{P}_k$ that are irreducible over $\mathbb{Z}$ and are neither $1$, nor a single variable, will be denoted by $\Irr_k$.  
+The two variable kinds are treated differently, but the $y$-variables will eventually be treated the same as for members of~$\Irr_{k}$.  
+The exclusion of the single variable case from $\Irr_{k}$ is again because of the role of the two different kinds of variables.
+We use $\mathcal{P}_k^+$ and $\Irr_k^+$ to denote  the strictly positive members of $\mathcal{P}_k$ and $\Irr_k$, respectively.  
+The members of~$\mathcal{P}_k$ that are monomial with coefficient~$1$ (but not $1$ itself), will be denoted by $\mathcal{M}_k$: in other words the elements of $\mathcal{M}_k$ are simply the $\{\cdot\}$-terms with variables from $y_1,y_2,\dots, y_m,x_1,\dots,x_n$ (with $m+n=k$).
+We use the same notations $\mathcal{P},\Irr,\mathcal{M}$ without subscript when the precise number of variables is free.
+
+\begin{notation} The convention of listing $y$-variables before  $x$-variables in tuples follows Wilkie's paper~\cite{wil00}, and this notation has been kept in order to not create confusion when consulting that work.   
+We have deviated slightly from Wilkie's notation in the notation $\mathcal{P},\mathcal{P}^+, \Irr,\Irr^+,\mathcal{M}$ to aid readability, as Wilkie moves between the $\mathcal{P}$ and $\Irr$ families by varying the font for $P$ only.
+\end{notation}
+
+For each positive polynomial $\rho(y_1,\dots,y_m,x_1,\dots,x_n)$ of~$\mathcal{P}_{m+n}$, introduce a new $(m+n)$-ary operation symbol $t_\rho$, defined on $\mathbb{R}^+$ (or $\mathbb{N}$) by $t_\rho(b_1,\dots,b_m,a_1,\dots,a_n):=\rho(b_1,\dots,b_m,a_1,\dots,a_n)$.  
+We let $\mathscr{L}$ denote the usual signature $\{+,\cdot,\uparrow,1\}$ and let the infinite signature $\{+,\cdot,\uparrow,1\}\cup\{t_\rho\mid \rho\in \mathcal{P}\}$ be denoted by $\mathscr{L}^*$.  
+Next, let $\HSI^*$ denote the expansion of the equational laws $\HSI$ to include all laws of the form $t_{\rho_1}\dots t_{\rho_n}\approx t_\rho$, where~$\rho$ is strictly positive and decomposes as a product $\rho_1\cdot\dots \cdot \rho_n$ of irreducible positive polynomials, as well as those laws that translate strictly positive polynomial operations to their $\{+,\cdot,1\}$ counterpart: $t_\rho\approx \rho$, whenever $\rho\in\mathcal{P}^+$ (recalling that polynomials in $\mathcal{P}^+$ are also $\{+,\cdot,1\}$ terms). 
+We note that Wilkie considers the larger set of equations consisting of all laws
+$s\approx t$, where $s$ and $t$ are $\mathscr{L}^*$-terms not involving exponentiation and such that $\mathbb{N}\models s\approx t$.  
+Only laws from $\HSI^*$, however, are used in the proof, as can be checked in our exposition below (proof of Lemma~\ref{lem:WilkieNormalForm}).
+
+Despite the flagship negative resolution of Tarski's HSI problem, the following result is arguably the principal result of Wilkie's paper.
+\begin{WilkiesTheorem}\label{thm:WilkiesTheorem}
+The expanded set of laws $\HSI^*$ is complete for the equational theory of $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle$.
+\end{WilkiesTheorem}
+The proof of Wilkie's HSI Theorem~\ref{thm:WilkiesTheorem} has two parts: the reduction to a kind of normal form using $\HSI^*$; then the proof that certain terms used in these normal forms are algebraically independent.
+The second fact implies that the normal forms are unique, so that $\HSI^*$ proves all valid laws in the signature $\mathscr{L}$.
+  
+We give details of the first part, verifying that $\HSI^*$ (rather than the larger set used by Wilkie) is sufficient.  The following fact is an easy consequence of Wilkie's HSI Theorem~\ref{thm:WilkiesTheorem}, but otherwise not obviously true.  Here $\uparrow_i$ denotes exponentiation with $0^0:=i$.
+\begin{remark}\label{eg:N0}
+Each of the algebras $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle$, $\langle \mathbb{N}_0,+,\cdot,\uparrow_0,1\rangle$ and $\langle \mathbb{N}_0,+,\cdot,\uparrow_1,1\rangle$ satisfy the same equations.
+\end{remark}
+\begin{proof}
+As $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle$ is a subalgebra of the other two algebras,  no extra laws are satisfied by the model $\langle \mathbb{N}_0,+,\cdot,\uparrow_0,1\rangle$ and $\langle \mathbb{N},+,\cdot,\uparrow_1,1\rangle$ in comparison to $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle$.  To show that the larger models satisfy each equation of $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle$, first observe that both
+ satisfy $\HSI$: it is required only to check those cases where~$0^0$ arises in evaluating the terms, and these are trivially verified.  Second, all polynomial equations (between positive polynomials) true on $\mathbb{R}^+$ hold true on all of~$\mathbb{R}$, so on $\mathbb{R}_0^+$ in particular.  So $\langle \mathbb{N}_0,+,\cdot,\uparrow_0,1\rangle$ and $\langle \mathbb{N},+,\cdot,\uparrow_1,1\rangle$ can be made into  $\HSI^*$-algebras.
+ From Wilkie's Theorem~\ref{thm:WilkiesTheorem}, they satisfy all true laws of $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle$.
+\end{proof}
+This result fails if $0$ is included in the signature because $\langle \mathbb{N}_0,+,\cdot,\uparrow_0,1\rangle\models 0^x\approx 0$, but not $x^0\approx 1$, while the reverse true for $\langle \mathbb{N}_0,+,\cdot,\uparrow_1,1\rangle$.
+
+A second easy consequence is the following.
+\begin{remark}\label{rem:HSIproof}
+If $s\approx t$ is a valid law of $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle$, and there is a  proof of $s\approx t$ from the expanded laws $\HSI^*$ involving only operations from $\{+,\cdot,\uparrow,1\}\cup\{t_\rho\mid \rho\in \mathcal{P}^+\}$, then $\HSI\vdash s\approx t$.
+\end{remark}
+\begin{proof}
+At each step of the proof from $\HSI^*$, use $\rho$ in place of $t_\rho$, noting that $\rho\in \mathcal{P}^+$ is an $\mathscr{L}$-term.
+\end{proof}
+
+
+
+%Each positive polynomial in $\mathcal{P}_n$ (except $1$) can be factorised uniquely as a product of an element of $\mathcal{M}_n$ with some elements of $\Irr_{n}$.  
+%The variable set $(y_1, y_2, \dots , y_n, x_1, x_2, \dots , x_k, \dots )$ for $n , k \in \mathbb{N}$.
+The normal form is defined relative to some infinite sequence of pairs of polynomials $(p_1,q_1),(p_2,q_2), \dots (p_k,q_k), \dots, (k\in \mathbb{N})$ in  $\mathscr{L}^*$, satisfying the following conditions (W1.1), (W1.2), (W2.1), (W2.2).
+For each $k=0,1,\dots$, we require:
+\begin{itemize}
+\item[(W1.1)] $p_{k+1}= t_{\rho}( y_1, y_2, \dots , y_n, x_1, x_2, \dots , x_{k'})$ for some $\rho\in \Irr_{n+k'}$ and $k'\leq k$, or $p_{k+1}=y_i$ for some $i\in \mathbb{N}$ and $i\leq n$.
+\item[(W1.2)] $q_{k+1}= t_{\mu}( y_1, y_2, \dots , y_n, x_1, x_2, \dots , x_{k''})$ 
+for some $\mu \in \mathcal{M}_{n+k''}$ and $k''\leq k$.
+\item[(W1.3)] For distinct $j,k$, the identities $p_j\approx p_k$ and $q_j\approx q_k$ do not both hold on $\mathbb{N}$.
+\end{itemize}
+We also require the following:
+\begin{itemize}
+\item[(W2.1)] For each $k,k'\in \mathbb{Z^+}$ and for each $\rho\in \Irr_{n+k}$ and $\mu \in \mathcal{M}_{n+k'}$ there is some $\ell\in \mathbb{N}$ such that 
+\[
+\HSI^* \vdash p_\ell\approx  t_{\rho( y_1, y_2, \dots , y_n, x_1, x_2, \dots , x_k)}
+\] 
+and 
+\[
+\HSI^* \vdash q_\ell\approx t_{\mu}( y_1, y_2, \dots , y_n, x_1, x_2, \dots , x_{k'}).
+\]
+\item[(W2.2)] For each $k\in \mathbb{N}$ and $i\leq n$, and $\mu\in \mathcal{M}_{n+k}$ there is some $\ell\in \mathbb{N}$ such that: $\HSI^* \vdash p_\ell\approx y_i$ and $\HSI^*\vdash q_\ell \approx t_\mu$.
+\end{itemize}
+While these seem somewhat technical, it is apparent that there is enormous freedom in the construction of the sequence.  The second phase of the proof of Wilkie's HSI Theorem~\ref{thm:WilkiesTheorem} needs such a sequence fixed, but the first phase of the proof (reduction to normal form) does not make significant use, only requiring that polynomials encountered during an application of the reduction process can be placed within a larger list conforming to (W1.1), (W1.2), (W2.1), (W2.2).  It is clear that any sequence of distinct irreducible polynomials and monomials can be extended, in principle, to such a list, so that the second phase of Wilkie's proof will ensure that the reduction process is guaranteed to lead to the same normal form when initiated on two terms $s,t$ where $s\approx t$ is a valid law.
+We summarise this and some further algorithmic observations in the following lemma.
+\begin{lem}\label{lem:listextend}
+For any finite set $\mathcal{F}\subseteq\mathcal{P}^+$ of strictly positive polynomials, there is an algorithm that produces all factors of members of $\mathcal{F}$ in $\Irr$, all monomials appearing as terms within polynomials in $\mathcal{F}$ and creates a list $(p_1,q_1),\dots,(p_n,q_n)$ for some $n$, that can be in-principle extended to a full enumeration satisfying \up(W1.1\up)--\up(W2.2\up).
+\end{lem}
+\begin{proof}
+In the polynomial ring $\mathbb{Z}[X]$, the factorisation into  factors that are irreducible over~$\mathbb{Z}$ is effectively computable.  Moreover for fixed $X$ it is ostensibly polynomial time via Kaltofen's algorithm~\cite{kal} and the Lenstra-Lenstra-Lovasz algorithm~\cite{LLL} in the case of primitive polynomials, however we need full factorisation including any constant coefficients, and factorisation of integers has no known polynomial time solution currently.  
+All factors of all polynomials and subpolynomials from $\mathcal{F}$ can be factorised using this algorithm and added to $\mathcal{F}$.  
+These polynomials, plus all relevant variables from $y_1,\dots$ that appear in polynomials from $\mathcal{F}$ can be placed into the initial segment of the sequence $(p_1,q_1),(p_2,q_2),\dots$, possibly using some extra polynomials $x_1,x_1x_2,x_1x_2x_3,\dots$ to fill the initial terms, in order that the technical conditions $k'\leq k$ and $k''\leq k$ are not violated in (W1.1) and (W1.2).  
+The resulting  finite sequence $(p_1,q_1)$, $(p_2,q_2)$, \dots, $(p_n,q_n)$ can always be extended to a full list satisfying (W1.1)--(W2.2):  the requirements are only to avoid repeats (up to equivalent polynomials) and to ensure all combinations of the required format of the $p$ terms and the $q$ are listed.  
+\end{proof}
+We note that in order to obtain the proof $\HSI^*\vdash s\approx t$,  we will not be required to replicate all of the steps in the proof just given.  The lemma is just to guarantee that the second phase of the proof of Wilkie's Theorem will hold (for some infinite listing of pairs), thereby implying that the normal reduction will be unique.
+
+Next Wilkie defines a sequence of exponential terms $\tau_1,\tau_2,\dots$, by way of some intermediate terms $u_1,u_2,\dots,$ and $s_1,s_2,\dots$
+\begin{itemize}
+\item[(W3.1)] $u_1:=p_1$, $s_1=q_1$, $\tau_1=u_1^{s_1}$
+\item[(W3.2)]  $u_{i+1}:=p_{i+1}(y_1,\dots,y_n,\tau_1,\dots,\tau_i)$ and $s_{i+1}:=q_{i+1}(y_1,\dots,y_n,\tau_1,\dots,\tau_i)$, and then $\tau_{i+1}:=u_{i+1}^{s_{i+1}}$.
+\end{itemize}
+Note that in (W3.2), the variables in $p_{i+1}$ are $y_1,\dots,y_n,x_1,\dots,x_{k}$ for some $k\leq  i$, and the notation $p_{i+1}(y_1,\dots,y_n,\tau_1,\dots,\tau_i)$ means that $\tau_1,\dots,\tau_k$ have been substituted for $x_1,\dots,x_k$ (while $x_{k+1},\dots,x_i$ do not appear in $p_{i+1}$, meaning that $\tau_{k+1},\dots,\tau_i$ are listed only to make for a canonical exposition of the term).
+
+
+The polynomial $\rho_f\in \mathcal{P}_{n+m}^+$ in the following lemma will be said to \emph{represent} the term $f$ and provides a normal form for $\mathscr{L}$-terms, relative to the ordering  $(p_1,q_1)$, $(p_2,q_2)$,\dots\ and $\tau_1$, $\tau_2$, \dots.
+\begin{lem}\label{lem:WilkieNormalForm}
+If $f$ is an $\mathscr{L}$-term in variables $y_1,y_2, \dots ,y_n$, then there is a recursive process that produces a strictly positive polynomial $\rho_f \in \mathcal{P}_{n+m}^+$ for some $m \in \mathbb{Z^+}$  such that
+\[
+\HSI^* \vdash  f\approx t_{\rho_f}   (y_1, \dots , y_n,\tau_1, \tau_2, \dots, \tau_m).
+\]
+\end{lem}
+\begin{proof}
+We repeat the proof of Theorem~2.8 of~\cite{wil00} but expanded in detail to demonstrate that each stage can be made automatic and that only laws from $\HSI^*$ are used. 
+The proof is by induction on $f$, and we will also build into this reduction the property that representing polynomials are given as a sum of monomials.
+The base case when $f=1$ or a single variable $y_i$ is trivially satisfied: the strictly positive polynomial $\rho_f \in \mathcal{P}_n$ can be chosen as $1$ or $y_i$, respectively.  Now consider a term $f\mathbin{\Box} g$, where $\Box\in\{+,\cdot,\uparrow\}$.  By the induction hypothesis, there are $\rho_f , \rho_g$ representing $f $ and $g $, respectively.  
+
+Case 1.  Representing $(f+g)$ and $(f\cdot g)$.\\
+In this case the polynomials $\rho_{f+g}:=\rho_f+ \rho_g$ and $\rho_{f\cdot g}:=\rho_f \cdot \rho_g$ are strictly positive and represent  $(f+g)$ and $(f\cdot g)$, respectively.  
+Note that the case of $\rho_{f\cdot g}$ will require expansion of the product $\rho_f \cdot \rho_g$ in order to obtain a sum of monomials
+
+Case 2.  Representing $f^g$.\\
+If $f$ is  $1$, then $f^g$ can be represented by the strictly positive polynomial $1$, using the $\HSI$ law $1^x\approx 1$.  Now assume that $f$ is not $1$.  The positive polynomial $\rho_g$ representing $g$ is a sum of monomials:
+\[
+\rho_g = c_0+\sum_{i=1}^\ell c_i\mu_i,
+\] 
+where $\ell\geq 0$, the $c_i$ are positive integer constants, except for $c_0$ which is a non-negative integer constant, and the $\mu_i$ are monomials with coefficient $1$.  By the induction hypothesis, the term $f^g$ is equivalent under $\HSI^*$ to the replacement in~$t_{\rho_f}^{t_{\rho_g}}$ of the variables $x_1,x_2,\dots$ by the expressions $\tau_1,\tau_2,\dots$.  Using left to right applications of $x^{y+z}\approx x^yx^z$, 
+we have 
+\begin{equation}
+t_{\rho_f}^{t_{\rho_g}} \approx {}\stackrel{c_0}{\overbrace{t_{\rho_f}^1\cdot t_{\rho_f}^1\cdot\cdots\cdot t_{\rho_f}^1}}\cdot\prod_{i=1}^{\ell}(\stackrel{c_i}{\overbrace{t_{\rho_f}\cdot t_{\rho_f}\cdot\cdots \cdot t_{\rho_f}}})^{\mu_i}.\label{eqn:wilkie1}
+\end{equation}
+Then using $x^1\approx x$ and left to right applications of $(xy)^z\approx x^zy^z$ we find that $t_{\rho_f}^{t_{\rho_g}}$ is equal to 
+\begin{equation}
+\stackrel{c_0}{\overbrace{t_{\rho_f}\cdot t_{\rho_f}\cdot\cdots\cdot t_{\rho_f}}}\cdot \prod_{i=1}^{\ell}(\stackrel{c_i}{\overbrace{t_{\rho_f}^{\mu_i}\cdot t_{\rho_f}^{\mu_i}\cdot\cdots\cdot t_{\rho_f}^{\mu_i}}}).\label{eqn:wilkie2}
+\end{equation}
+Note that each $\mu_i$ is in $\mathcal{M}_{n+k'}$ for some $k'$ possibly depending on $i$.
+Next, the polynomial $\rho_f$ can be factorised as a product of irreducible (over $\mathbb{Z}$) factors as 
+\[
+\rho_f=\rho_1\cdot\rho_2\cdot \cdots\cdot \rho_s,
+\]
+where for each $i$ there is $m_{k'}$ such that $\rho_i\in \Irr_{n+m_{k'}}$, with $k'$ possibly depending on~$i$.  
+As noted earlier, the factorisation of rational polynomials into irreducible factors can be performed in polynomial time, using the LLL algorithm of Lenstra, Lenstra and Lovasz~\cite{LLL} (this is up to a constant factor: factorisation of integers is of course not known to be solvable in polynomial time, though it can be solved recursively).  
+This achieves a factorisation into integer coefficient polynomials, because rational factors of integer polynomials have integer coefficients (up to a rational factor), by Gauss' Irreducibility Lemma (see \cite[Theorem III.15]{birmac} or any standard algebra text).
+
+Now each of the terms $t_{\rho_f}^{\mu_i}$ in the product \eqref{eqn:wilkie2} can be written using left to right applications of $(xy)^z\approx x^zy^z$ as $t_{\rho_1}^{\mu_i}\cdot t_{\rho_2}^{\mu_i}\cdot \cdots\cdot t_{\rho_s}^{\mu_i}$.  
+Next we consider each $\rho_j^{\mu_i}$ individually, finding a representing polynomial $\alpha$ in each case; then the inductive steps in Case 1, or further application of Case 2 in subterms can be used to combine them.  
+
+Subcase 2.1: $\rho_j=1$.\\
+This can only happen if $f=1$, in which case the representing polynomial for $f^g$ is~$1$ (using $1^x\approx 1$) as was considered already.  
+
+Subcase 2.2.  $\rho_j\in \Irr_{n+k'}$ or is a single variable $y_{i'}$.\\
+In this case, conditions (W2.1), (W2.2), guarantee that there is an $i''$ such that $\rho_j=p_{i''}$ and $\mu_i=q_{i''}$ and $t_{\rho_i}(y_1,\dots,y_n,\tau_1,\dots)^{t_{\mu_i}(y_1,\dots,y_n,\tau_1,\dots)}$ is equal to $\tau_{i''}$ for some $i''$.  The representing polynomial can be chosen as $x_{i''}$.  
+
+Subcase 2.3.  $\rho_j$ is a single variable $x_{i'}$.\\
+In this case we have that $\rho_j(y_1,\dots,y_n,\tau_1,\dots,\tau_{i'},\dots)^{\mu_j(y_1,\dots,y_n,\tau_1,\dots,\tau_{i'},\dots)}$ 
+is simply $\tau_{i'}^{\mu_j(y_1,\dots,y_n,\tau_1,\dots,\tau_{i'},\dots)}$.  
+But $\tau_{i'}$ is of the form $\rho(y_1,\dots,y_n,\tau_1,\dots)^{\mu(y_1,\dots,y_n,\tau_1,\dots)}$, so that we can use a left to right application of $(x^y)^z\approx x^{yz}$ to obtain 
+\[
+\rho(y_1,\dots,y_n,\tau_1,\dots)^{\mu(y_1,\dots,y_n,\tau_1,\dots)\cdot \mu_j(y_1,\dots,y_n,\tau_1,\dots)}.
+\]  
+Because $\mu$ and $\mu_j$ are monomials, then so also is $\mu\mu_j$ a monomial $\mu'\in \mathcal{M}_{n+k''}$ for some $k''$ and we have arrived in the situation considered in Subcase 2.2.
+%This is a product of terms of the form 
+%Then $f^g$ is can be reduced via 
+%In fact, every positive polynomial
+%(other than $1$) can be written uniquely (apart from order) as the sum of monomials, it suffices to show that if $\rho \in \mathcal{P}_{n+m_0}$ for some $m_0\in \mathbb{N}$ is irreducible and
+%$\mu \in \mathcal{P}_{n+m_1} $ for some $m_1\in \mathbb{N}$ is a non-constant monomial, then for some strictly positive polynomial there is $\alpha\in\mathcal{P}_{n+m_2}$ for some $m_2\in \mathbb{N}$ then;
+%\begin{equation} \label{equ:rhomuEXP}
+%\HSI^* \vdash t_\alpha (y_1, \dots , y_n, \tau_1 \dots \tau_{m_2})= {t_\rho(y_1, \dots , y_n, \tau_1,  \dots \tau_{m_0}) }^{t_\mu(y_1, \dots , y_n, \tau_1, \dots \tau_{m_1})}  
+%\end{equation}
+%
+%
+%
+%From $\HSI$ laws, $t_{\rho_f}^{t_{\rho_g}}$ is provably in $\HSI^*$ which equal to a product of terms of the same form as those appearing on the right here together with a (constant) power of $t_{\rho_f}$ 
+%and by the inductive hypothesis, we have $\HSI^*\vdash f^g=t_{\rho_f}(\dots)^{t_{\rho_g(\dots)}}$.
+%The proof of (\ref{equ:rhomuEXP}) splits into cases. If either $\rho \in \Irr_{n+m_0}$ or is a single variable $y_{i'}$, then 
+% $\rho(y_1,\dots,y_n, x_1, \dots, x_{m_0})$ is identically equal to $y_i$, for $i\in \mathbb{N}$, $i\leq n$,
+%  then by the above numeration, there is $\ell\in\mathbb{N}$ such that: $\HSI^*\vdash p_\ell=t_p(y_1,\dots,y_n, x_1, \dots, x_{m_0}))$
+%and $\HSI^*\models q_\ell=t_\mu(y_1,\dots,y_n, x_1, \dots, x_{m_1}))$. Hence, we may take $\alpha\in \rho_{n+1}$ where $\alpha (y_1,\dots,y_n, x_1, \dots, x_\ell))$ 
+%is identically equal to $x_\ell$. By above numerations as well (\ref{equ:rhomuEXP}) holds if $\ell=1$. If $\rho$ is identically $1$, then we may take $\alpha$ identically $1$, so (\ref{equ:rhomuEXP}) holds as well.
+%If $\rho(y_1,\dots,y_n, x_1, \dots, x_{m_0}))$ is identically equal to $x_j$ for some $j\in \mathbb{N}, j\leq m_0$, then $\HSI^*\vdash t_\rho(y_1,\dots,y_n, \tau_1, \dots, \tau_{m_0}))= \tau_j$. Also, $\HSI^*\vdash \tau_j=t_{\rho'}(y_1,\dots,y_n, \tau_1, \dots, \tau_{k'}))^{t_{\mu'}(y_1,\dots,y_n, \tau_1, \dots, \tau_{k'}))}$
+%for some $k',k''\in \mathbb{Z^+}, k', k''\leq j-1$ and $\rho'\in P_{n+k'}, , \mu'\in M_{n+k''}$  by above numeration.
+%Hence, this case reduced to the first case (replacing $\rho$ by $\rho'$ and $\mu$ by $\mu\mu'$).
+\end{proof}
+
+The fundamental role of representing polynomials is provided in~\cite[Theorem 4.4]{wil00}: the functions $y_1,\dots,y_n,\tau_1,\tau_2,\dots$ are algebraically independent over $\mathbb{R}^+$.  
+Then, as explained in the proof of Theorem 1.9 of \cite{wil00} it follows that if $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle\models f\approx g$, then Lemma~\ref{lem:WilkieNormalForm} shows that $\HSI^*\vdash f\approx t_{\rho_f}(y_1,\dots,y_n,\tau_1,\dots)$ and $\HSI^*\vdash g\approx t_{\rho_g}(y_1,\dots,y_n,\tau_1,\dots)$.  
+So 
+\[
+\langle \mathbb{N},+,\cdot,\uparrow,1,\{t_{\rho}\mid \rho\in \mathcal{P}\}\rangle\models t_{\rho_f}(y_1,\dots,y_n,\tau_1,\dots)\approx t_{\rho_g}(y_1,\dots,y_n,\tau_1,\dots).
+\]  
+Then algebraic independence ensures that $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle\models \rho_f\approx \rho_g$.  
+That is, $f$ and $g$ have the same representing polynomial (up to application of $\overline{\HSI}$).
+We summarise this, in the following theorem.
+\begin{thm}\label{thm:samerep}
+$\langle \mathbb{N},+,\cdot,\uparrow,1\rangle\models f\approx g$ if and only if $f$ and $g$ have the same representing polynomials.  
+\end{thm} 
+The algorithmic version of Wilkie's Theorem~\ref{thm:WilkiesTheorem} is an immediate corollary of Theorem~\ref{thm:samerep} and Lemma~\ref{lem:WilkieNormalForm}.
+\begin{cor}
+The equational theory of $\langle \mathbb{N},+,\cdot,\uparrow,1\rangle$ is decidable by way of the recursive process identified in Lemma \ref{lem:WilkieNormalForm}.
+\end{cor}
+
+\begin{remark}\label{rem:normalform}
+Subject to the ordering of the sequence $(p_1,q_1),(p_2,q_2),\dots$, the representing polynomials provide a normal form representation of $\mathscr{L}$-terms in the expanded positive polynomial signature $\mathscr{L}^*=\{+,\cdot,\uparrow,1\}\cup \{t_{\rho}\mid \rho\in \mathcal{P}\}$, with two terms being equivalent if they reduce to the same normal form.  We refer to this as the \emph{Wilkie Normal Form} of an expression, noting that it does depend on some fixed enumeration of the special pairs $(p_1,q_1),(p_2,q_2),\dots$.  Aside from factorisation of polynomials and the $\overline{\HSI}$-equivalence of polynomials (Case 1), the reduction to normal form involves only the following steps.
+\begin{itemize}
+\item In Case 2, preparations for subcases: left to right applications of $x^{y+z}\mapsto x^yx^z$ (for Equation~\eqref{eqn:wilkie1}); left to right applications of $x^1\mapsto x$ and $x^{y+z}\mapsto x^yx^z$ (for Equation~\eqref{eqn:wilkie2}); after factorisation into irreducible factors, left to right applications of $(xy)^z\mapsto x^zy^z$.
+\item Subcase~2.1: left to right applications of $1^x\mapsto 1$.
+\item Subcase~2.3: left to right applications of $(x^y)^z\mapsto x^{yz}$.
+\end{itemize}
+Subcase~2.2  involves no actual step of deduction, only the observation that there exists a $\tau$ expression matching the current subcase. 
+\end{remark}

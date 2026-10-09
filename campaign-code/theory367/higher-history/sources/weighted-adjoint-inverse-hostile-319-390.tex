@@ -1,0 +1,72 @@
+Let $g_{\infty}$ be the Riemannian metric induced on $L$ by the Calabi--Yau structure at $\varepsilon=0$, when thinking of it as the immersion $f_{\infty}:L\rightarrow M$. Consider $\mu>1$, and $\alpha\in (0,\frac{1}{2})$. Given a time dependent tensor over $L$, consider the following norm and seminorms
+
+\begin{align}
+    \Norm{T}_{\mu}:=\sup_{(x,t)\in L\times [0,\infty)} t^{\mu}\norm{T}_{g_{\infty}},
+\end{align}
+
+\begin{align}
+    [T]_{\mu,\alpha}:=\sup_{t\in [0,\infty)}\sup_{\substack{x_1,x_2\in L\\ d_{g_{\infty}}(x_1,x_2)<\min\{inj(g_{\infty}),1\}}}t^{\mu}\frac{\norm{T(x_1,t)-T(x_2,t)}_{g_{\infty}}}{d_{g_{\infty}}(x_1,x_2)^{2\alpha}},
+\end{align}
+
+\begin{align}
+    \langle T\rangle_{\mu,\alpha}=\sup_{x\in L}\sup_{t>0}\sup_{\substack{t_1,t_2\in[t,2t]\\ 0<\norm{t_1-t_2}<1}} t^{\mu}\frac{\norm{T(x,t_1)-T(x,t_2)}_{g_{\infty}}}{\norm{t_1-t_2}^{\alpha}}, 
+\end{align}
+
+Here the difference $T(x_1,t)-T(x_2,t)$ is understood using the parallel transport along the unique shortest geodesic between $x_1$ and $x_2$ to compare the values. Notice that it is possible to consider this geodesic because $d_{g_{\infty}}(x_1,x_2)<inj(g_{\infty})$.  
+
+Define a weighted parabolic H\"older norm for a tensor $T$ on $L$ by 
+\begin{align}
+    \Norm{T}_{P^{0,0,\alpha}_{\mu}}:=\Norm{T}_{\mu}+[T]_{\mu,\alpha}+\langle T\rangle_{\mu,\alpha}.
+\end{align}
+We then define the parabolic H\"older spaces $P^{l,k,\alpha}_{\mu}$ to be the space of functions $u: L\times [0,\infty)\rightarrow \mathbb{R}$ such that the norm
+\begin{align}
+    \Norm{u}_{P^{l,k,\alpha}_{\mu}}:=\sum_{\substack{0<i\leq k,0<j\leq l\\ 2i+j\leq l}}\Norm{\partial_t^i\nabla^j u}_{P^{0,0,\alpha}_{\mu}}
+\end{align}
+is finite. We denote the ball of radius $\delta>0$ centered at $0$ in $P^{l,k,\alpha}_{\mu}$ by $B_{\mu,\delta}^{l,k,\alpha}$.
+
+Similarly we can define norms $\wholdernorm{\cdot}{l}{k}{}{}$, and  H\"older spaces $\wholdersp{l}{k}{}{}$ for differential forms. 
+
+\begin{comment}
+We  denote the corresponding norm of a function $u$ in intervals of the form $[t_1,t_2)$ by,
+\begin{align*}
+    \wholdernorm{u}{k}{l}{,t_1}{,t_2},
+\end{align*}
+and on intervals of the form $[T,\infty)$ by
+\begin{align*}
+    \wholdernorm{u}{k}{l}{,T}{}.
+\end{align*}
+\end{comment}
+
+
+
+As mentioned earlier, to be able to set up the fixed point method, we will need good compactness properties for the H\"older spaces i.e. 
+\begin{prop}[See Lemma 7.7 in \cite{su2024infinite}]\label{Schaudercompactness}
+    Let $1<\mu' <\mu$, $0<\alpha'< \alpha<\frac{1}{2}$. The inclusion 
+    \begin{align}
+        P^{l,k,\alpha}_{\mu}\hookrightarrow P^{l,k,\alpha'}_{\mu'}
+    \end{align}
+    is compact. 
+\end{prop}
+
+The necessary linear theory can be summarized in the following theorem,
+
+\begin{theorem}[Infinite-time existence theory for parabolic problems]\label{exttheory}
+    Let $g_t$, $t\geq 0$, be a smooth family of Riemannian metrics in a closed manifold $L$ that converges to $g_{\infty}$. Let $f\in P^{0,0,\alpha}_{\mu}\cap\orthcomp{1}$, and suppose $V_{t}$ is a family of smooth vector fields over $L$, that is uniformly bounded. Consider also a vector field $\hat{V}(du)$ such that $\wholdernorm{\hat{V}(du)}{0}{0}{}{}\leq C\wholdernorm{\nabla u}{0}{0}{}{}$, for some $C>0$ that is independent of $u$. Then the problem 
+    \begin{align}\label{linprob}
+        \begin{cases}
+            \Der[u]{t}-\Delta_{g_t}u-\langle V_t, \hat{V}(du)\rangle_{g_t}=f,\\
+            u(\cdot,0)=0,
+        \end{cases}
+    \end{align}
+    has a unique solution, and there is a constant $C>0$, such that $\Vert u\Vert_{P^{1,2,\alpha}_{\mu}}\leq C \Vert f\Vert_{P^{0,0,\alpha}_{\mu}}$.
+\end{theorem}
+\begin{proof}
+    The result follows from standard techniques in linear parabolic theory. The most complicated part is obtaining an a priori estimate, $\wholdernorm{u}{1}{2}{}{}\leq C\wholdernorm{f}{0}{0}{}{}$, for solutions of (\ref{linprob}). Once this has been done, the existence of solutions can be proven using the continuity method (see section 8.3 of \cite{wu2006elliptic}).
+
+    To prove the a priori estimate, one can proceed in three steps: 
+    \begin{enumerate}
+        \item Using separation of variables, an analogous estimate can be proven for solutions of the heat equation, where the Laplacian is taken with respect to any fixed metric in the family.
+        \item Given that the family of metrics $g_t$ converges to $g_{\infty}$, the previous step allows one to obtain an a priori estimate for solutions of the heat equation, when the Laplacian is taken with respect to a time-dependent family of metrics. 
+        \item Finally, we can use interpolation inequalities satisfied by our H\"older spaces to obtain the desired a priori estimate from the ones obtained in the previous step. 
+    \end{enumerate}
+\end{proof}

@@ -1,0 +1,95 @@
+%First, we present well-known preliminaries, including slightly modified brief  proofs.
+
+%Hence  $X^{-\alpha}_{\alpha,\sigma} = M_\alpha/M_\sigma$ is the ratio of Mittag-Leffler variables.
+
+\section{Preliminaries}
+\label{sec:prelim}
+
+\begin{definition}[Stable Distribution]
+\label{def:stable}
+The distribution of the positive stable   variable $S_{\alpha;z}$ for  $(0<\alpha<1)$ and scale factor $z>0$,
+ is indirectly defined by  the Laplace  transform 
+%$($or the ordinary Laplace transform of  $f_\alpha(t\vert  z))$ %over $u$
+\begin{align}
+ \mathbb{E}\left[e^{-x S_{\alpha;z}}\right]  &\equiv  \int_0^\infty e^{-x t}  f_\alpha(t\vert z)\, dt = e^{-z x^\alpha} \quad (x\ge0)
+ \label{eq:stableLT}
+\end{align}
+where $\Pr(S_{\alpha;z}\equiv t) = f_\alpha(t\vert  z)$ $(t>0)$ is the stable density.  
+\begin{remark}
+\label{rem:stableProperty}
+%It is easy to see that   
+From $(\ref{eq:stableLT})$,   $f_\alpha(t\vert z) \equiv f_\alpha(t z^{-1/\alpha}\vert 1) z^{-1/\alpha}
+\implies tf_\alpha(t\vert z) \equiv f_\alpha(1\vert z t^{-\alpha})$.
+\end{remark}
+ \end{definition}
+
+\begin{proposition}
+\label{prop:stablePower}
+ %The following  holds for 
+ Let $S^{-\beta}_{\alpha;z}$  be a stable variable power for $\beta>0$ and  $M_{\alpha;z}\equiv S^{-\alpha}_{\alpha;z}$. 
+ Then
+\begin{align}
+  \mathbb{E}\left[S^{-\beta}_{\alpha;z} \right]  &=  z^{-\beta/\alpha} \frac{\Gamma(\beta/\alpha+1)}{\Gamma(\beta+1)}
+ \label{eq:stablePowerMoment}  \\
+ \mathbb{E}\left[M^k_{\alpha;z} \right]  %&\equiv  \int_0^\infty t^{-\alpha k} f_\alpha(t \vert z) dt 
+   &=  z^{-k} \frac{k!}{\Gamma(\alpha k+1)} \quad  (k\ge0)  %(k=0,1,2\ldots)
+ \label{eq:MLMoment}  \\
+ \mathbb{E}\left[e^{-x M_{\alpha;z}}\right]  
+    &=    \sum_{k=0}^\infty \frac{(-x/z)^k}{\Gamma(\alpha k+1)} = E_\alpha(-x/z) \quad (x\ge0)
+ \label{eq:MLLT}
+ % \mathbb{E}\left[e^{-x T}\right]  &\equiv  \sum^\infty_{k=0} \frac{\Gamma(\beta k/\alpha+1)}{k! \, \Gamma(\beta k+1)}  
+ %      (-z^{-\beta/\alpha}x)^k  \qquad (x\ge0)
+% \label{eq:stablePowerExp}  
+\end{align}
+$E_\alpha()$ is the Mittag-Leffler function and
+%Correspondingly, 
+$M_{\alpha;z} \equiv S^{-\alpha}_{\alpha;z}$   is the Mittag-Leffler variable. %whose distribution is often denoted by ${\rm ML}(\alpha)$.
+\end{proposition}
+\begin{proof}[Proof of Proposition~$\ref{prop:stablePower}$] 
+\label{proof:stablePower}
+Janson \cite[Example~3.10]{JansonProbSurv} proved $(\ref{eq:stablePowerMoment})$ $(z=1)$ 
+(also see Shanbhag and Sreehari \cite[Theorem~1]{Shanbhag}), restated here for $z>0$.
+%Pending a representation for $f_\alpha(t \vert z)$,
+%Without knowing  $f_\alpha(t \vert z)$,
+With  $f_\alpha(t \vert z)$ unspecified, we cannot  evaluate
+$\mathbb{E}\bigl[S^{-\beta}_{\alpha;z} \bigr]  \equiv  \int_0^\infty t^{-\beta} f_\alpha(t \vert z) dt$.
+%\begin{align*}
+%  \mathbb{E}\left[S^{-\beta}_{\alpha;z} \right]  &\equiv  \int_0^\infty t^{-\beta} f_\alpha(t \vert z) dt 
+%\qquad  \textrm{since  $f_\alpha(t \vert z)$ is unspecified.}
+%\end{align*}
+%cannot be evaluated directly.
+But $\Gamma(\beta) t^{-\beta} = \int_0^\infty e^{-tu} u^{\beta-1}du$, hence 
+\begin{align*}
+%  \Gamma(\beta)\, t^{-\beta} &= \int_0^\infty  e^{-tu} u^{\beta-1} \, du \\
+\Gamma(\beta)\, \mathbb{E}\left[S^{-\beta}_{\alpha;z} \right]  
+%   &= \int_0^\infty   \left[ \int_0^\infty  e^{-tu} u^{\beta-1} \, du \right]  f_\alpha(t \vert z) dt \\
+   &= \int_0^\infty u^{\beta-1}  \int_0^\infty  e^{-tu} \, f_\alpha(t \vert z) \, dt \, du \\
+   &= \int_0^\infty u^{\beta-1} e^{-zu^\alpha} \,  du = \frac{1}{\alpha} \int_0^\infty u^{\beta/\alpha-1} e^{-zu} \,  du \\
+   &= z^{-\beta/\alpha} \frac{1}{\alpha} \, \Gamma(\beta/\alpha) 
+        = z^{-\beta/\alpha} \frac{1}{\beta} \, \Gamma(\beta/\alpha+1) 
+%\implies     \mathbb{E}\left[S^{-\beta}_{\alpha;z} \right] 
+%   &=     z^{-\beta/\alpha} \frac{\Gamma(\beta/\alpha+1)}{\Gamma(\beta+1)} \\
+% \mathbb{E}\left[M^k_{\alpha;z} \right]  &\equiv  \int_0^\infty t^{-\alpha k} f_\alpha(t \vert z) dt 
+%   =  z^{-k} \frac{k!}{\Gamma(\alpha k+1)} \quad  (k\ge0) \\
+%    \mathbb{E}\left[e^{-x M_{\alpha;z}}\right] 
+% &= \sum_{k=0}^\infty \frac{(-x)^k}{k!}  \mathbb{E}\left[M^k_{\alpha;z} \right]  = \sum_{k=0}^\infty \frac{(-x/z)^k}{\Gamma(\alpha k+1)}  = E_\alpha(-x/z) 
+\end{align*}
+%by Taylor expansion of $\exp(-x M_{\alpha;z})$.
+%As noted in \cite{Shanbhag}, the final  result is  valid for  $\beta>-\alpha$ rather than just $\beta>0$.
+%$M_\alpha \equiv M_{\alpha;z=1}$ is the usual Mittag-Leffler variable, with $\mathbb{E}\left[e^{-x M_{\alpha}}\right] = E_\alpha(-x)$.
+%Remark~\ref{rem:stableProperty} states the equivalence of the two latter  expressions.
+which gives (\ref{eq:stablePowerMoment}). 
+Moments~(\ref{eq:MLMoment})  and  Laplace transform~(\ref{eq:MLLT})  follow readily.
+\end{proof}
+\begin{remark}
+\label{rem:janson}
+%Following Janson~\cite{JansonProbSurv}, the proof %~\ref{proof:stablePower} 
+Proof of Proposition~$\ref{prop:stablePower}$ replaces the intractable integral 
+$\mathbb{E}\left[S^{-\beta}_{\alpha;z} \right]$ by a  double integral and  swaps the  integration order (by Fubini-Tonelli) 
+to obtain $\mathbb{E}\left[S^{-\beta}_{\alpha;z} \right]$ based  on  %the Laplace transform 
+$\mathbb{E}\left[e^{-x S_{\alpha;z}}\right] = \exp(-z x^\alpha)$. % of $S_{\alpha;z}$.
+$\beta=\alpha$ gives the moments $\mathbb{E}\left[M^k_{\alpha;z} \right]$, 
+leading to the Laplace transform $\mathbb{E}\left[e^{-x M_{\alpha;z}}\right]$ without reference to the  density of  $M_{\alpha;z}$.
+\end{remark}
+%\begin{remark}
+%\label{rem:janson1}

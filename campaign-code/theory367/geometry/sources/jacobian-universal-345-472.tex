@@ -1,0 +1,128 @@
+
+Melo and Viviani construct $\Pic(\ov J_g)$ and $\Pic(\ov \J_g)$ for every $g\geq 2$ in \cite[Theorem~A, Theorem~B, Subsection~1.5]{MeloVivianiPicard}, and show that the first Chern class morphisms are injective. In particular, we have that $\rk\Pic(\ov J_2)=3$ and $\rk\Pic(\ov \J_2)=4$. Thus, Theorem~\ref{T:CohJ2} implies the following:
+\begin{corollary}
+	The first Chern class map $c_1:\Pic(\ov J_2)\otimes \QQ \to H^2(\ov J_2,\QQ)$ (resp. $c_1:\Pic(\ov \J_2)\otimes \QQ \to H^2(\ov \J_2,\QQ)$) is an isomorphism.
+\end{corollary}
+
+\end{comment}
+
+\subsectionnotoc{Acknowledgments.} The author wishes to thank Nicola Pagani for introducing him to the problem and dedicating time to answering his questions. He is also grateful to Terry Song and Siddarth Kannan for helpful discussions and comments on a previous version which led to some improvements. The author is supported by the EPSRC Fellowship EP/X02752X/1.
+
+\subsectionnotoc{AI disclosure.} Artificial intelligence (GPT-5.6 Sol, made available by the University of Warwick) was used by the author exclusively for reviewing and polishing purposes.
+
+\section{Preliminaries}\label{S:Preliminaries}
+
+In this section we fix the notation used in the computations below. We recall the two stratifications that will be used simultaneously: the boundary stratification of $\ov\M_{g,n}$ by dual graphs and the toroidal stratification of the fibres of a fine compactified universal Jacobian induced by a PT-assignment, or equivalently by a $V$-function.  Finally, we recall the equivariant Hodge--Euler characteristic, which is the additive invariant computed in the proof of Theorem~\ref{T:CohJ2}.
+
+\subsection{Stable graphs and boundary strata}\label{SS:BoundaryStrata}
+
+Let $\Ggn$ be a set of representatives for the isomorphism classes of stable $n$-pointed graphs of genus $g$.  If $\Gamma\in\Ggn$, we write $V(\Gamma)$ and $E(\Gamma)$ for its vertices and edges, $g(v)$ for the genus of the vertex $v$, and $n(v)$ for the number of legs and half-edges incident to $v$.  The corresponding locally closed stratum of $\ov\M_{g,n}$ is denoted by $\M_\Gamma$; explicitly,
+\begin{equation*}
+	\M_\Gamma=
+	\left(\prod_{v\in V(\Gamma)}\M_{g(v),n(v)}\right)\big/\Aut(\Gamma).
+\end{equation*}
+The clutching morphism
+\begin{equation*}
+	\xi_\Gamma:\wt\M_\Gamma:=\prod_{v\in V(\Gamma)}\M_{g(v),n(v)}\longrightarrow \M_\Gamma\subset \ov\M_{g,n}
+\end{equation*}
+is the finite quotient by $\Aut(\Gamma)$.
+
+The stratification
+\begin{equation}\label{E:TopStratification}
+	\ov\M_{g,n}=\bigsqcup_{\Gamma\in\Ggn}\M_\Gamma
+\end{equation}
+is compatible with specialisation: if a point of $\M_{\Gamma'}$ lies in the closure of $\M_\Gamma$, then $\Gamma$ is obtained from $\Gamma'$ by contracting a set of edges.  This is the stratification over which all the relative compactified Jacobians appearing below will be computed.
+
+\subsection{Compactified Jacobians}
+By \cite[Theorem~A]{fava2024} and, more generally \cite[Theorem~A]{FPV3}, fine compactified universal Jacobians are classified by \emph{universal V-stability conditions}, or, equivalently, by \emph{V-functions} (\cite[Proposition~3.11]{FPV3}). Let $X$ be a stable curve with markings such that $[X]\in\ov\M_{g,n}$, and let $\sigma$ be a V-function of type $(g,n)$ and characteristic $\chi$. Then, by \cite[Theorem~1.26]{viviani2023new} and, more generally \cite[Theorem~3.32, Proposition~4.19]{FPV2}, $\sigma$ induces a \emph{PT-assignment} $\P_{\sigma,\Gamma_X}$ of degree $d=\chi+g-1$ on the dual graph $\Gamma_X$ of $X$ (\cite[Definition~3.9]{FPV2}). Note that in the case of a general V-stability condition, the notion of a PT-assignment coincides with that of a stability assignment of \cite[Definition~4.4]{PT24}.
+
+We recall that a general PT-assignment of a fixed degree $d$ on $\Gamma_X$ is an upper subset of 
+\begin{equation*}
+	\OO_\emptyset^d(\Gamma_X)=\{(G,\underline{d}):G\leq\Gamma_X\textup{ connected and spanning, }\underline{d}\in\Div^{d-|E(G)^c|}(G)\},
+\end{equation*}
+satisfying the properties of \cite[Definition~3.9(1)]{FPV2}.
+In particular, the fine compactified Jacobian associated to $\P_{\sigma,\Gamma_X}$ is stratified in locally closed subschemes as follows:
+\begin{equation}\label{E:ToroidalStratification}
+	\ov J(\P_{\sigma,\Gamma_X})=\bigsqcup_{(G,\underline{d})\in\P_{\sigma,\Gamma_X}}J_{X(E(G))}^{\underline{d}},
+\end{equation}
+where $J_{X(E(G))}^{\underline{d}}$ denotes the multidegree $\underline{d}$ generalised Jacobian of the partial normalisation $X(E(G))$ of $X$ at the nodes corresponding to $E(\Gamma_X)\setminus E(G)$. 
+From the normalisation exact sequence of $X(E(G))$, we have that 
+\begin{equation*}
+	J^{\un d}_{X(E(G))}\xrightarrow{\nu^*} J^{\un d}_{\wt{X}}
+\end{equation*}
+is a principal $(\CC^*)^{b_1(G)}=H^1(G,\CC^*)\cong \operatorname{Hom}(H_1(G,\ZZ),\CC^*)$-bundle.
+
+We observe that the strata of $\ov J(\P_{\sigma,\Gamma_X})$ are grouped by their codimension, which equals $b_1(\Gamma_X)-b_1(G)$. In particular, the codimension-zero strata, and hence the irreducible components, correspond to the multidegrees in $\P_{\sigma,\Gamma_X}(\Gamma_X)$, and the maximal codimension strata are indexed by the spanning trees, since $\P_{\sigma,\Gamma_X}(G)$ is a singleton whenever $b_1(G)=0$ when $\sigma$ is general, by \cite[Lemma~3.33]{FPV2}. 
+Finally, for a general PT-assignment, for every connected spanning subgraph $G\leq\Gamma_X$, the natural projection $\Div(G)\twoheadrightarrow\Pic(G)$ induces a bijection
+$$
+\P_{\sigma,\Gamma_X}(G):=\{\underline{d}:(G,\underline{d})\in\P_{\sigma,\Gamma_X}\}\leftrightarrow\Pic^{d-|E(G)^c|}(G),
+$$
+and, thus, the cardinality of the strata of $\ov J(\P_{\sigma,\Gamma_X})$ indexed by $G$ equals the complexity (i.e. the number of spanning trees) of $G$.
+
+For a fixed topological stratum $\M_\Gamma$, we denote by
+\begin{equation*}
+	\ov J_\Gamma:=\ov J_{g,n}\times_{\ov\M_{g,n}}\M_\Gamma
+\end{equation*}
+the corresponding stratum of the universal compactified Jacobian, and, similarly, we denote by 
+$$
+\wt J_\Gamma:=\ov J_\Gamma\times_{\M_\Gamma}\wt\M_\Gamma,
+$$
+the pullback. 
+For every connected spanning subgraph $G\leq \Gamma$, and every $\un d\in\P_{\sigma,\Gamma}(G)$, let 
+$$J_{\Gamma,E(G)}^{\un d}\subseteq \wt J_\Gamma$$
+denote the relative toroidal stratum whose fibre over a curve $X$ of type $\Gamma$ is $J^{\un d}_{X(E(G))}$. The multidegree superscript will be omitted when $|\P_{\sigma,\Gamma}(G)|=1$. Combining \eqref{E:TopStratification} and \eqref{E:ToroidalStratification}, for any V-function $\sigma$, we have the decomposition
+\begin{equation*}
+	\ov J_{g,n}(\sigma)
+	=
+	\bigsqcup_{\Gamma\in\Ggn}\left(
+	\bigsqcup_{(G,\un d)\in\P_{\sigma,\Gamma}}
+	J^{\un d}_{\Gamma,E(G)}\right)/\Aut(\Gamma).
+\end{equation*}
+
+\subsection{Equivariant Hodge--Euler characteristics}\label{SS:HE}
+
+Let $H$ be a finite group acting on a complex algebraic variety or Deligne--Mumford stack $Y$. Then, the cohomology groups $H^i_c(Y,\QQ)$ naturally carry the structure of an $H$-representation, and we define its $H$-equivariant Hodge--Euler characteristic by
+\begin{equation}\label{E:EquivariantHE}
+	\e_{HE}^{H}(Y):=
+	\sum_i(-1)^i\,[H^i_c(Y,\QQ)]
+	\in K_0(\mathrm{MHS}_{\QQ})\otimes R(H),
+\end{equation}
+where $R(H)$ is the representation ring of $H$. The product in $K_0(\mathrm{MHS}_{\QQ})\otimes R(H)$ is induced by the diagonal action of $H$. We denote by $\e_{HE}(Y)$ the image of $\e_{HE}^{H}(Y)$ in $K_0(\mathrm{MHS}_{\QQ})$ and by $\e_{HE}^{H}(Y)^H$ the coefficient of the trivial representation.
+
+The invariant \eqref{E:EquivariantHE} is additive for locally closed decompositions and multiplicative for products.  Thus, if $Y=\bigsqcup_\alpha Y_\alpha$ is a stratification by $H$-invariant strata, then
+\begin{equation*}
+	\e_{HE}^{H}(Y)=\sum_\alpha \e_{HE}^{H}(Y_\alpha).
+\end{equation*}
+
+We are interested in computing the equivariant Hodge--Euler characteristic of the $\Aut(\Gamma)$-invariant toroidal strata
+\[
+	\bigsqcup_{(\un d,G)}J^{\un d}_{\Gamma,E(G)}\xrightarrow{\pi} \wt\M_\Gamma,
+\]
+via their Leray spectral sequences, which, by results of \cite{Arapura_2004}, are functorial and compatible with mixed Hodge structures. Therefore, the Hodge--Euler characteristic of the total space of a stratum is computed as the alternating sum of the compactly supported cohomology groups of the base with coefficients in the local systems $R^q\pi_{!}\QQ$.
+
+%In all cases considered here the associated Leray spectral sequences degenerate for weight or degree reasons.  Therefore the Hodge--Euler characteristic of the stratum is computed as the alternating sum of the corresponding compactly supported cohomology groups of the base with coefficients in the cohomology of the fibre. We use the fact that the Leray spectral sequence is functorial and compatible with mixed Hodge structures (see ).  
+
+
+
+Summing first over the toroidal strata and then over the boundary strata gives
+\begin{equation*}
+	\e_{HE}(\ov J_{g,n})
+	=\sum_{\Gamma\in \Ggn}\e_{HE}(\ov J_\Gamma)=
+	\sum_{\Gamma\in\Ggn}
+	(\e_{HE}^{\Aut(\Gamma)}(\wt J_\Gamma))^{\Aut(\Gamma)}.
+\end{equation*}
+
+For $n>0$ we keep track of the natural $\SSS_n$-action by writing the equivariant Hodge--Euler characteristic in
+\[
+	K_0(\mathrm{MHS}_{\QQ})\otimes \Lambda_n,
+\]
+where $\Lambda_n$ is the ring of degree $n$ symmetric functions and is identified with the representation ring of $\SSS_n$ via Schur polynomials (see \cite[Theorem~4.8]{Getzler96}).
+
+\section{Proof of the Theorem}\label{S:Proof}
+Since the cohomology of a fine compactified universal Jacobian $\ov J(\sigma)$ is independent of the V-function, in this section we fix the general V-function of characteristic $\chi=-1$
+$$
+\sigma\equiv 0\colon\DD_{g,n}\to\ZZ,
+$$
+well defined for each pair $(g,n)$, and we set $\ov J_{g,n}:=\ov J(\sigma)$.
+
+We prove Theorem~\ref{T:CohJ2} by computing the Hodge--Euler characteristics of $\ov J_2$ and $\ov J_{2,1}$ in Proposition~\ref{P:eJ2} and Proposition~\ref{P:eJ21}, and addressing the isomorphism with the Chow groups in Lemma~\ref{L:chow}. The following Lemma will be useful.

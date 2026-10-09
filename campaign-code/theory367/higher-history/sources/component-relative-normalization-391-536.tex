@@ -1,0 +1,146 @@
+
+\subsection{Gluings}\label{sec:gluing-short}
+A second way of identifying points of a flag complex is to glue equal-dimensional simplices along face-compatible affine maps. When the maps preserve the vertex orders this is a congruence of semisimplicial sets and the same cell records as for collapses represent it, with parallel facet occurrences and incidence numbers of absolute value greater than one now allowed (the torus, the Klein bottle and the M\"obius band are worked out in \cref{app:gluing}). Order-reversing gluings need the full vertex bijection per facet and are not semisimplicial quotients with the same cell inventory. The lens spaces $L(p,q)$ show that a sign per facet cannot replace the bijection. We keep the gluing regime in \cref{app:gluing} because the library implements only point gluing, and because, unlike collapses, gluings are determined by no finite skeleton (\cref{prop:glue-noskel}).
+
+\section{The decoration, its realization, and its chains}\label{sec:decoration}
+
+This section makes precise what a QF-tree stores and why this suffices. The construction is standard semisimplicial bookkeeping. Its only unusual feature is that the collapsed components are represented by explicit absorbing objects instead of by discarding degeneracies (\cref{rem:why-not-sset}).
+
+\subsection{Semisimplicial sets with component points}\label{sec:machinery}
+Let $\Delta_{inj}$ have the finite nonempty ordered sets $[n]$ as objects and increasing injections as maps. A semisimplicial set is a functor $X:\Delta_{inj}^{op}\to\Sets$, equivalently a graded set with face operators satisfying
+\[
+ \partial_i\partial_j=\partial_{j-1}\partial_i\qquad(i<j).
+\]
+The category $\ssSet$ is a presheaf category with levelwise colimits~\citep{maclane,rourke1971delta}, and realization $|X|=\int^{[n]}X_n\times\Delta_n^{top}$ preserves colimits; its CW cells are indexed by all semisimplicial simplices~\citep{rourke1971delta,ebert2019semisimplicial}. An ordered simplicial complex gives $K^\Delta$ by using its increasing vertex lists.
+
+\begin{rem}[why the basepoint is represented explicitly]\label{rem:why-not-sset}
+One could form the quotient in simplicial sets and discard degeneracies, but nondegenerate simplices of a simplicial set are not closed under faces, so this does not immediately give a semisimplicial object. We instead adjoin an explicit absorbing subobject for each component, as a matter of presentation.
+\end{rem}
+
+\begin{defin}[basepoint chains]\label{def:star}
+Let $\star$ be the terminal semisimplicial set, with one simplex in every degree, and for a finite set $D$ put $\star_D=\coprod_{\alpha\in D}\star$. The representable $\Delta^0$ has no positive-dimensional simplices, so a positive-dimensional semisimplicial object cannot in general map to it; a map to $\star_D$ records which component absorbs each face.
+\end{defin}
+
+The realization $|\star|$ is not a point, but it is contractible. Its $1$-skeleton is one vertex with one loop $a$, and its unique $2$-cell is attached along $aaa^{-1}$, so that the $2$-skeleton is the dunce hat and the fundamental group is $\langle a\mid a\rangle=1$. Cells of higher dimension do not change the fundamental group. In positive degrees the cellular differential is multiplication by $\sum_{i=0}^{n}(-1)^i$, which is zero in odd degrees and the identity in even ones, so the reduced integral homology vanishes and the homological Whitehead theorem shows that $|\star|$ is contractible~\citep{hatcher2002algebraic}. The data structure stores only symbols for these chains, never their cells.
+
+\begin{defin}[pointed face presentations]\label{def:fface}
+For fixed finite $D$, let $\mathbf{QF}_D$ be the subcategory of $\star_D\downarrow\ssSet$ consisting of levelwise injective structure maps $\star_D\hookrightarrow\widetilde S$ with finitely many simplices outside the image. Write $S_n=\widetilde S_n\setminus(\star_D)_n$ for the \emph{genuine} cells. Let $\FFace$ be the total category with objects $(D,\widetilde S)$ and morphisms $(\rho,f)$, where $\rho:D\to D'$ and the semisimplicial map $f$ commute with the structure maps. Such an $f$ may send a genuine cell to a basepoint chain. The wide subcategory $\FFaceng$ consists of the morphisms sending every genuine cell to a genuine cell.
+\end{defin}
+
+\begin{lem}[unravelling the presentation]\label{lem:fface-unravel}
+An object is equivalently a finite genuine graded set $S_n$, a finite set $D$, and face maps
+\[
+ \partial_i:S_n\longrightarrow S_{n-1}\sqcup D
+\]
+satisfying the semisimplicial identities after extending every $\bbot_\alpha\in D$ absorbingly in all degrees. A morphism is a degree-preserving map into the extended graded sets, with a map of component labels, that commutes with faces.
+\end{lem}
+\begin{proof}
+The distinguished chains give $(\star_D)_n=D$ for every $n$, and all their face maps preserve the component label. Adjoining these formal chains to the displayed finite data, or deleting them from the structure-map image, gives the mutually inverse descriptions.
+\end{proof}
+
+This is the form in which the data structure stores an object: $d+1$ slots per $d$-cell, each holding either a genuine $(d-1)$-cell or a component label.
+
+\begin{defin}[pointed realization]\label{def:real-pointed}
+Set $|\widetilde S|_\bullet=|\widetilde S|\amalg_{|\star_D|}D$: every basepoint chain is collapsed to its own point. The target category $\Topcat$ has objects $(Y,D\to Y)$ with finite discrete $D$ and morphisms commuting with the maps of point sets.
+\end{defin}
+
+\begin{lem}[cells of the pointed realization]\label{lem:cells}
+The space $|\widetilde S|_\bullet$ is a finite CW complex with $D\sqcup S_0$ as zero-cells and one $n$-cell for each $\sigma\in S_n$, $n>0$. The restriction of its characteristic map to local facet $i$ is the characteristic map of $\partial_i\sigma$ if genuine, and the constant map at $\bbot_\alpha$ otherwise.
+\end{lem}
+\begin{proof}
+The distinguished chains realize to a CW subcomplex. Quotienting its components to distinct points leaves exactly the stated cells, and the skeletal adjunctions are the source semisimplicial adjunctions followed by this quotient.
+\end{proof}
+
+\begin{defin}[component-resolved shallowness]\label{def:shallow}
+On $D\sqcup\coprod_n S_n$, let $\preceq$ be the reflexive transitive closure of all genuine facet relations and $\bbot_\alpha\prec\sigma$ when a facet equals $\bbot_\alpha$. Give every basepoint rank zero and each genuine cell its dimension. Put $B_\alpha(S)=\{\sigma:\bbot_\alpha\preceq\sigma\}$. The object is \emph{shallow} if each $\sigma\in B_\alpha(S)$ of dimension at least two has a genuine facet in $B_\alpha(S)$, for every $\alpha$. Write $\FFacesh$ for the shallow objects with genuine-preserving morphisms.
+\end{defin}
+
+\begin{lem}[where a cover can skip rank]\label{lem:skips}
+Covers between genuine cells raise dimension by one. A basepoint $\bbot_\alpha$ covers $\sigma$ precisely when $\sigma\in B_\alpha(S)$ and no genuine facet of $\sigma$ lies in $B_\alpha(S)$. Therefore all covers raise rank by one exactly when $S$ is shallow.
+\end{lem}
+\begin{proof}
+An iterated genuine face chain passes through each intermediate dimension; once it enters a basepoint it never leaves that label. If a genuine proper face of $\sigma$ lies above $\bbot_\alpha$, a genuine facet containing that face does too. Conversely such a facet is an intermediate object, excluding a cover from the basepoint.
+\end{proof}
+
+\subsection{Decoration, realization, and normalized chains}\label{sec:model}
+\begin{defin}[categories of pairs]\label{def:flagcat}
+Let $\Flag$ consist of finite ordered flag pairs $(K,A)$, with $A$ flag on its own vertex set. A morphism is a simplicial map $f:K\to K'$ that is increasing and injective on every simplex and satisfies $f(A)\subseteq A'$. Its wide subcategory $\Flagref$ requires additionally $f(\sigma)\in A'\iff\sigma\in A$. The construction below applies verbatim to nonflag pairs.
+\end{defin}
+
+\begin{con}[decoration]\label{con:D}
+For $D=\pi_0(A)$, the component map defines $c:A^\Delta\to\star_D$. Set
+\[
+ \Dd(K,A)=K^\Delta\amalg_{A^\Delta}\star_D.
+\]
+Because $A^\Delta\hookrightarrow K^\Delta$ is levelwise injective, the distinguished chains remain distinct. The genuine cells are $K\setminus A$, and
+\[
+ \partial_i\sigma=
+ \begin{cases}
+  \genface{i}{K}\sigma,&\genface{i}{K}\sigma\notin A,\\
+  \bbot_\alpha,&\genface{i}{K}\sigma\in A_\alpha.
+ \end{cases}
+\]
+A pair map induces a map of the pushouts; genuine cells absorbed into $A'$ map into the corresponding basepoint chain. Thus $\Dd$ is functorial on $\Flag$, and genuine-preserving on $\Flagref$. For an order-preserving gluing datum (\cref{app:gluing}), $\Dd(K,\sim)$ is instead the levelwise coequalizer of the relation, with $D=\varnothing$.
+\end{con}
+
+\begin{thm}[realization]\label{thm:realization}
+For every finite simplicial pair $A\subseteq K$, with $D=\pi_0(A)$,
+\[
+ |\Dd(K,A)|_\bullet\cong |K|/_{SC}|A|,
+\]
+naturally under the nondegenerate pair maps above. For order-preserving gluing data, $|\Dd(K,\sim)|\cong|K|/{\sim}$. Neither assertion requires flagness.
+\end{thm}
+\begin{proof}
+Realization of the defining pushout is $|K|\amalg_{|A|}|\star_D|$; pasting with the pushout to $D$ gives $|K|\amalg_{|A|}D$, precisely the componentwise quotient. Realization preserves the defining coequalizer for an order-preserving congruence. Naturality follows from the universal properties and the induced map on components.
+\end{proof}
+
+\begin{rem}[skeletal attachments]\label{rem:skeletal-filtration}
+Concretely: start at $D\sqcup S_0$ and attach one copy of $\Delta^n$ for every genuine $n$-cell, using on its $i$-th boundary facet the characteristic map of $\partial_i\sigma$ or the constant map at the recorded component point. The semisimplicial identities give agreement on codimension-two overlaps and hence on all iterated overlaps. Nothing here needs shallowness: a local facet may be mapped directly to a zero-cell.
+\end{rem}
+
+\begin{cor}[codimension-one constructibility]\label{cor:skeletal}
+For a simplicial collapse or an order-preserving congruence, the ordered codimension-one targets, including component flags, determine the quotient's characteristic maps.
+\end{cor}
+\begin{proof}
+Apply \cref{lem:cells} and induct on cell dimension.
+\end{proof}
+
+\begin{con}[normalized relative chains]\label{con:normalization}
+Define $\mathcal N:\FFace\to\Ch$ by $\mathcal N_n(S)=\mathbb Z[S_n]$ and
+\[
+ \partial\sigma=\sum_{\substack{0\le i\le n\\\partial_i\sigma\text{ genuine}}} (-1)^i\partial_i\sigma
+\]
+for $n\ge1$, with $\partial=0$ in degree zero. On morphisms, a genuine generator maps to its image if genuine and to zero if absorbed. This is the quotient of the ordinary semisimplicial chain complex of $\widetilde S$ by the chain subcomplex of $\star_D$, so it is a functor and $\partial^2=0$.
+\end{con}
+
+\begin{thm}[relative and absolute cellular chains]\label{thm:chain}
+There are natural identifications
+\[
+ \mathcal N\Dd(K,A)\cong C_*(K,A;\mathbb Z),\qquad H_*(\mathcal N\Dd(K,A))\cong H_*(Q,D;\mathbb Z), \quad Q=|K|/_{SC}|A|,
+\]
+and for every finite presentation a natural short exact sequence
+\[
+ 0\longrightarrow\mathbb Z[D][0] \longrightarrow C_*^{CW}(|S|_\bullet) \longrightarrow\mathcal N(S)\longrightarrow0.
+\]
+In particular $H_n(Q)\cong H_n(K,A)$ for $n\ge2$, and if $D$ is a single point then $H_*(Q,D)\cong\widetilde H_*(Q)$.
+\end{thm}
+\begin{proof}
+The genuine generators are the simplices outside $A$, and their differential is the source simplicial differential modulo $C_*(A)$. In the quotient CW structure the only discarded actual cells are $D$ in degree zero; positive-dimensional formal basepoint-chain cells do not remain. This proves the short exact sequence and identifies normalization with relative cellular chains of $(Q,D)$; the long exact sequence of that pair gives the degree range.
+\end{proof}
+
+\begin{ex}[the low-degree correction]\label{ex:relative-interval}
+Let $K$ be the subdivided interval $1-2-3$ and $A=\{1\}\sqcup\{3\}$. The componentwise quotient is still an interval, so $H_1(Q)=0$, but $H_1(K,A)=\mathbb Z$, accounted for by the kernel of $H_0(D)\to H_0(Q)$. Keeping distinct component points therefore changes the topology: crushing all of $A$ to one point would give a circle here.
+\end{ex}
+
+\begin{prop}[quotient towers]\label{prop:quotient-tower}
+For nested finite pairs $K_t\subseteq K_u$, $A_t\subseteq A_u$, there are canonical maps $K_t/_{SC}A_t\to K_u/_{SC}A_u$, composing in the parameter order. Their normalized relative chain maps send a surviving source simplex to itself if it still survives and to zero if it has entered $A_u$.
+\end{prop}
+\begin{proof}
+Each component of $A_t$ lies in one component of $A_u$, so the composite $|K_t|\to |K_u|\to |K_u|/_{SC}|A_u|$ is constant on every class of the source quotient and factors uniquely; uniqueness proves the composition law. \Cref{con:normalization} gives the chain statement.
+\end{proof}
+
+These maps need not be genuine-preserving. This is the reason we did not build the theory on the face poset with signed covers: the signed cover quiver forgets which local facet an occurrence came from, and two order-preserving gluings of the same source with isomorphic signed quivers and identical chain complexes can have different fundamental groups (\cref{prop:signed-quiver-counterexample}). The nerve of the free cover category does not model the quotient even for a disc (\cref{prop:nerve}). \Cref{app:covers} records these facts and the restricted morphism class on which the cover functor does give a chain functor. The data structure stores the ordered facet lists, which is strictly more.
+
+With all preparation done, we can move to addressing the questions we raised in the introductory \cref{sec:intro}. 
+
+\section{Strict gradedness}\label{sec:graded}

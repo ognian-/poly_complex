@@ -1,0 +1,99 @@
+{
+  "schema": "Theory367ClockFinitePortSuggestions-v1",
+  "created_utc": "2026-10-09T17:05:06.633761+00:00",
+  "automatic_promotions": 0,
+  "registered_native_ports": 0,
+  "binding_owner": "root",
+  "analytic_theorems_are_not_executed_by_arithmetic": true,
+  "ports": [
+    {
+      "suggested_id": "original-clock-certified-cut-compact",
+      "code": {
+        "path": "campaign-code/theory367/clock-object/certified_cut_v1.py",
+        "bytes": 9387,
+        "sha256": "1e3b7a867a33fb57e9dc6a469b1e27dede67c6e331b54956252c13ec1bb69525"
+      },
+      "callable": "clock(u,x,bmin,bmax,tolerance,eval_limit)",
+      "input_sort": "positive rational u,x; ordered positive rational b cutoffs; bmax>=1; rational tolerance>0; finite positive integer evaluation budget",
+      "output_sort": "outward rational endpoints for unchanged original density, derivative, survival/CDF and positive-lower-bound score; explicit tail bounds/callback counts/branch and signed-mixture metadata",
+      "resources": "160-bit Sage/FLINT CBF; per-geometric-segment eval_limit and depth_limit30; segment count fixed by cutoffs, total nominal cap segments*eval_limit per integral; no sampler",
+      "rejections": [
+        "invalid domains",
+        "full complex callback ball not in Re b>0",
+        "nonfinite/nonreal output",
+        "score division without certified positive density lower bound"
+      ],
+      "width_guard": "Finite wide/cancellation-sensitive interval is not a requested-accuracy pass; caller must compare width and refine or return no certificate",
+      "trust_boundary": "Sage/FLINT outward ball arithmetic plus separate analytic cut/tail proof",
+      "actual_receipt": {
+        "path": "campaign-code/theory367/clock-object/operational-receipt-v1.json",
+        "bytes": 21564,
+        "sha256": "3f6f6c0980391448b778f03e7bdbd17272a884df9a5368bda1e82e03548a2da0"
+      }
+    },
+    {
+      "suggested_id": "original-clock-certified-Psi-positive-real",
+      "code": {
+        "path": "campaign-code/theory367/clock-object/certified_cut_v1.py",
+        "bytes": 9387,
+        "sha256": "1e3b7a867a33fb57e9dc6a469b1e27dede67c6e331b54956252c13ec1bb69525"
+      },
+      "callable": "psi(s,R,tolerance,eval_limit)",
+      "input_sort": "rational s>=0,R>0,tolerance>0,finite positive evaluation budget",
+      "output_sort": "exact zero at s0 or outward original Psi with exact sandwich tail; this does not produce an entropy optimum",
+      "trust_boundary": "Sage/FLINT holomorphic compact integration and receiver-local exact tail proof"
+    },
+    {
+      "suggested_id": "original-clock-first-left-Mellin-real-slice",
+      "code": {
+        "path": "campaign-code/theory367/clock-object/certified_cut_v1.py",
+        "bytes": 9387,
+        "sha256": "1e3b7a867a33fb57e9dc6a469b1e27dede67c6e331b54956252c13ec1bb69525"
+      },
+      "callable": "continued_mellin(u,w,rmin,rmax,tolerance,eval_limit)",
+      "input_sort": "rational0<u<2,-u/2-1<w<1/2,w not -u/2 or -1,0<rmin<16/3<rmax; positive tolerance/budget",
+      "output_sort": "finite outward meromorphic continuation interval, literal-moment flag, cut/remainder and positive-real branch metadata",
+      "resource_guard": "finite wide interval remains wide; requested precision, right logarithmic remainder and higher strips are not silently satisfied",
+      "trust_boundary": "Sage/FLINT plus separate analytic subtraction and remainder proof"
+    },
+    {
+      "suggested_id": "original-weighted-angular-exact-separation-order-trial",
+      "code": {
+        "path": "campaign-code/theory367/clock-object/exact_ports_v1.py",
+        "bytes": 5186,
+        "sha256": "444d7556da6f70fb8c3d655bac28975a61061e76f1facca9223d668da89cdf3f"
+      },
+      "callables": [
+        "normal_order_bound",
+        "invariant_ceiling",
+        "cosine_nonlumpability"
+      ],
+      "input_sort": "exact rational0<r<1/3; declared anchored or uniform branch producer; any supplied selected weight bounds satisfy0<weightmin<=weightmax",
+      "output_sort": "exact rational M, invariant Rayleigh lower/upper and strictness test, two same-cosine original-metric generator values and positive difference",
+      "trust_boundary": "Python Fraction integer arithmetic; formulas and interpretation from separate state/metric proof; no heat/native-poly map inferred",
+      "extra_trial_domain": "invariant_ceiling additionally requires C_squared^2/4<1; rejection affects the trial certificate only, not the separate normal-order or cosine calls",
+      "actual_receipt": {
+        "path": "campaign-code/theory367/clock-object/exact-port-receipt-v1.json",
+        "bytes": 8210,
+        "sha256": "2f0f9e4d024cd6a6c31370344a19e1aa26537ffefaf2dff48d16135cbd1059e4"
+      }
+    },
+    {
+      "suggested_id": "original-clock-quantile-CDF-bracket",
+      "code": {
+        "path": "campaign-code/theory367/clock-object/quantile_checks_v1.py",
+        "bytes": 2942,
+        "sha256": "1009a08551221e0733fc454bfd09e6cfb878c0938e33ea4fc0ba67709cfc815a"
+      },
+      "callable": "quantile_bracket",
+      "input_sort": "positive rational u and rational0<q<1 with finite bisection/certified-cut resources",
+      "output_sort": "rational lower/upper with actual certified F(lower)<q<F(upper), complete finite history and honest overlap/resource failure",
+      "trust_boundary": "Sage/FLINT cut certificate plus actual-law positivity and quantile proof",
+      "actual_receipt": {
+        "path": "campaign-code/theory367/clock-object/quantile-receipt-v1.json",
+        "bytes": 22573,
+        "sha256": "d4f40bdcb4e9fa9b507ddbfc20cae4465ed0e57f4d003d424d98e417aff643ec"
+      }
+    }
+  ]
+}

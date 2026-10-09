@@ -1,0 +1,70 @@
+\begin{definition}[Dual graph]\label{def:dual_graph}
+Let $\Gamma$ be a simplicial graph, and let $T$ be a tree clique-spanner of $\Gamma$.
+The \textit{dual graph} of $T$ is 
+the graph $\dualtree T$ whose vertices are the edges of $T$, and two vertices are adjacent if and only if the corresponding edges of $T$ are contained in the same clique of $\Gamma$.
+\end{definition}
+
+Note that $\dualtree T$ is not defined as a subgraph of $\Gamma$.
+We will prove in Corollary~\ref{cor:combinatorial applications} that any two tree clique-spanners in $\Gamma$ have isomorphic dual graphs.
+
+
+We now show prove Theorem~\ref{mainthm:raag recognition}, by showing that a tree clique-spanner $T$ of $\Gamma$ can be used to simplify  the Dicks--Leary presentation \eqref{eq:dicksleary} of $\bbg \Gamma$  to the RAAG presentation of the RAAG on $\dualtree T$; see  \eqref{eq:bbg tcs raag} below.
+
+
+
+
+
+\begin{proof}[Proof of Theorem~\ref{mainthm:raag recognition}]
+    By Lemma~\ref{lem: simply connected}, the flag complex $\flag\Gamma$ is simply connected, so $\bbg \Gamma$ is finitely presented by \cite{BB1997}. Fix an orientation of the edges of $\Gamma$,  and consider the finite presentation \eqref{eq:dicksleary} from \cite{DicksLeary99}.
+    
+    Let $T$ be a tree clique-spanner of $\Gamma$.
+    We partition the set of unoriented edges $\ee \Gamma$ into $\ee T$ and its complement $\ee\Gamma \setminus \ee T$, and we partition the generating set $\ee \Gamma ^\pm$ accordingly into 
+    $$\ee T^\pm=\{t,\bar t\in \ee\Gamma^\pm \mid t\in \ee T\} \textrm{\quad and \quad} \ee\Gamma^\pm \setminus \ee T^\pm.$$
+
+    
+    Our strategy is to use $T$ to reduce the generating set from $\ee \Gamma ^\pm$ to $\ee T ^\pm$ by expressing the edges not in $T$ as paths in $T$.
+    Consider the following (infinite) collections of words in $\ee \Gamma^\pm$:
+    \begin{enumerate}
+        \item $C_T$ consists of commutators of the form $[t_i,t_j]$, where $t_i$ and $t_j$ are edges in $T$ that are contained in the same clique of $\Gamma$.
+        \item $L_T$ consists of \textit{long} relators of the form $e=t_{1}^{\epsilon_1}\cdots t_{{d}}^{\epsilon_{d}}$, where $e \not \in \ee T^\pm$, $d\in \nn$, $t_{i}\in \ee T^\pm$ for $i=1,\dots,d$,  $(\bar e,t_{1},\dots,t_{{d}})$ is an oriented cycle in $\Gamma$, and $\epsilon_i = \pm 1$  is chosen according to the fixed orientation of $\Gamma$. 
+    \end{enumerate}
+    Since the BBG defined by a clique is abelian, two edges commute if they appear in the same clique.
+    Moreover, $L_T\subsetneq R_\Gamma$. 
+    Thus, all the  words in $C_T$ and $L_T$ represent the trivial element in $\bbg \Gamma$. Therefore, they can be added as redundant relators to the Dicks--Leary presentation \eqref{eq:dicksleary}, giving the following alternative presentation:
+    \begin{equation}\label{eq:dicksleary2}
+    \bbg \Gamma =  \langle \ee\Gamma^\pm \mid I_\Gamma,  R^\Delta_\Gamma,C_T,L_T  \rangle.
+    \end{equation}
+    
+
+    Let $\tau = (v_1,v_2,v_3)$ be an oriented triangle with vertices $v_i$, and denote its edges by $f_1=(v_2,v_3)$, $f_2=(v_3,v_1)$, and $f_3=(v_1,v_2)$.
+    Let $\suppcliqueclique T\tau$ be the supporting clique of $\tau$ from Definition~\ref{def:supp_clique}.    
+    The triangle $\tau$ gives rise to two relators $f_1f_2f_3$ and $f_3f_2f_1$ in $R^\Delta_\Gamma$.
+    We claim that both relators follow from the relators in $C_T$ and $L_T$. Note that for an oriented edge $f_k=(v_i,v_j)$, we have the following equality in $\bbg\Gamma$: 
+    $$f_k= t_1^{\epsilon_1}\cdots t_p^{\epsilon_p},
+    $$ 
+    where $p\in \nn$, $t_1,\dots,t_p$ are the edges along $[v_i,v_j]_T$, and $\epsilon_i=\pm 1$ is chosen according to the orientation of $\Gamma$.
+    This is clear if $f_k\in \ee T ^\pm$ (just take $p=1$), while for $f_k\in \ee\Gamma^\pm \setminus \ee T^\pm$, we use the long relators from $L_T$.
+    
+    It follows that $f_1f_2f_3$ can be written as a product of elements of $\ee T ^\pm$ corresponding to the edges of $T$ along the edge-loop $\gamma=[v_2,v_3]_T [v_3,v_1]_T[v_1,v_2]_T$.
+    Note that $\gamma $ is contained in $[v_1,v_2,v_3]_T$ and, therefore, in the supporting clique $\suppcliqueclique T\tau$. In particular, all the edges that appear in $\gamma$ commute.
+    Moreover, since $[v_1,v_2,v_3]_T$ is a subdivision of a (possibly degenerate) tripod, all the edges along $\gamma$ appear in pairs with opposite orientations.
+    Thus, everything cancels out in the expression of $f_1f_2f_3$ as a product of elements of $\ee T ^\pm$.
+    The same argument applies to the other relator $f_3f_2f_1$ associated with $\tau$. This proves the claim.
+  
+    This shows that we can remove $R^\Delta_\Gamma$ from the presentation \eqref{eq:dicksleary2}. Thus, we obtain the following presentation:
+\begin{equation}\label{eq:dicksleary3}
+    \bbg \Gamma =  \langle \ee\Gamma^\pm \mid I_\Gamma,C_T,L_T  \rangle.
+    \end{equation}
+    
+    Finally, 
+    since every generator from $\ee\Gamma^\pm \setminus \ee T^\pm$ appears as a single letter in a relator from $L_T$,
+    we can simultaneously drop $\ee\Gamma^\pm \setminus \ee T^\pm$ and $L_T$.
+    We also drop all relators $I_\Gamma$ and all the generators of the form $\bar e \in \ee T^-$.
+    What is left is the presentation
+    \begin{equation}\label{eq:bbg tcs raag}
+    \bbg \Gamma =\langle \ee T \mid C_T\rangle,
+    \end{equation}
+    which is a RAAG presentation. 
+    Moreover, it follows directly from the definitions of $\dualtree T$ and $C_T$ that this is a presentation of the RAAG $\raag{\dualtree T}$, where $\dualtree T$ is the dual graph of $T$.
+\end{proof} 
+

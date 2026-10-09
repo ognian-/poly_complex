@@ -1,0 +1,54 @@
+\qquad
+\beta^{-1}(p) =
+\begin{cases}
+p/2 & p \;\text{even},\\
+-(p+1)/2 & p \;\text{odd}.
+\end{cases}
+\end{equation}
+Every positive integer factors uniquely as $2^l(2a+1)$. Applying this to
+$\beta(\lfloor x \rfloor)+1$ assigns to every real $x$ a ``floor number''
+$l(x) \in \mathbb{N}$ and a ``payload'' $u(x) \in \mathbb{R}$:
+\begin{equation}
+\beta(\lfloor x \rfloor)+1 = 2^{l(x)}(2a+1),
+\qquad
+u(x) = \beta^{-1}(a) + x - \lfloor x \rfloor .
+\end{equation}
+The map $x \mapsto \bigl(u(x),l(x)\bigr)$ is an explicit bijection
+$\mathbb{R}\to\mathbb{R}\times\mathbb{N}$, with inverse
+\begin{equation}
+\rho(v,l) = \beta^{-1}\!\left[\, 2^l \bigl(2\beta(\lfloor v \rfloor)+1\bigr)-1 \,\right]
++ v - \lfloor v \rfloor,
+\end{equation}
+and $S(x) = \rho\bigl(u(x), l(x)+1\bigr)$ moves $x$ one floor up, keeping the payload.
+The operator is
+\begin{equation}
+\label{diamondop}
+x \diamond y =
+\begin{cases}
+S(x)            & \text{for} \;\; y = x,\\
+\rho(x,0)       & \text{for} \;\; y = S(x),\\
+u(x) + u(y)     & \text{for} \;\; l(x)=1,\; l(y)=0,\\
+u(x) - u(y)     & \text{for} \;\; l(x)=2,\; l(y)=0,\\
+u(x) \times u(y)& \text{for} \;\; l(x)=3,\; l(y)=0,\\
+u(x) / u(y)     & \text{for} \;\; l(x)=4,\; l(y)=0,\; u(y)\neq 0,\\
+x               & \text{otherwise.}
+\end{cases}
+\end{equation}
+\end{subequations}
+Writing $\sigma(t) = t \diamond t$ (one floor up) and
+$\varepsilon(x) = x \diamond (x \diamond x)$ (encoding at floor zero) we obtain
+\begin{eqnarray*}
+x + y       &=& \sigma\bigl(\varepsilon(x)\bigr) \diamond \varepsilon(y), \\
+x - y       &=& \sigma^{2}\bigl(\varepsilon(x)\bigr) \diamond \varepsilon(y), \\
+x \times y  &=& \sigma^{3}\bigl(\varepsilon(x)\bigr) \diamond \varepsilon(y), \\
+\frac{x}{y} &=& \sigma^{4}\bigl(\varepsilon(x)\bigr) \diamond \varepsilon(y),
+\end{eqnarray*}
+valid for all real $x,y$ (with $y \neq 0$ in the last line). No constant appears anywhere;
+fully expanded, e.g.,
+$$
+%x+y == op[op[op[x, op[x, x]], op[x, op[x, x]]], op[y, op[y, y]]]
+x + y = \Bigl\{ \bigl[\, x \diamond (x \diamond x) \,\bigr] \diamond
+                \bigl[\, x \diamond (x \diamond x) \,\bigr] \Bigr\}
+        \diamond \bigl[\, y \diamond (y \diamond y) \,\bigr].
+$$
+

@@ -1,0 +1,97 @@
+\begin{definition}[Tree clique-spanner]\label{def:TCS}
+A spanning tree $T$ of $\Gamma$ is called a \textit{tree clique-spanner} if for every edge $\{u,v\}\in \ee \Gamma$, there exists a clique $K$ of $\Gamma$ such that $[u,v]_T\subseteq K$.
+There is a unique minimal such clique, which we denote by $\suppclique Tuv$  and call the \textit{supporting clique} of $\{u,v\}$ with respect to $T$.
+\end{definition}
+
+
+It is known that $\Gamma$ admits a tree clique-spanner if and only if it is \textit{dually chordal}~\cite[Theorem 2.1]{SB94}; see the definition in the Introduction and the discussion in \S\ref{sec:dually chordal} below.
+We now give some examples that are more meaningful for our main application in Theorem~\ref{mainthm:raag recognition}.
+
+
+\begin{example}[Trees, cliques, and cones]\label{ex:TCS of tree & clique}
+    A tree is a tree clique-spanner of itself. Any spanning tree of a clique is a tree clique-spanner of that clique. A cone graph admits a tree clique-spanner given by the spoke at a cone vertex. 
+\end{example}
+
+
+
+
+
+\begin{example}[Graphs without tree clique-spanners]\label{ex:no tcs}
+A cycle $C_n$  admits a tree clique-spanner if and only if $n=3$. 
+The trefoil graph in Figure~\ref{fig:trefoil with T3S} does not admit tree clique-spanners.
+\end{example}
+
+\begin{example}[Tree $k$-spanners]\label{ex:kspanners}
+A spanning tree $T$ of $\Gamma$ is called a \textit{tree $k$-spanner} if every pair of vertices $u,v\in \vv \Gamma$ satisfies $ \dist Tuv \leq k \dist \Gamma uv.$
+It follows from~\cite[Lemma 3.1]{CR26} that a tree $2$-spanner is a tree clique-spanner.
+Conversely, any tree clique-spanner is a tree $k$-spanner, where $k+1$ is the number of vertices in the largest clique in $\Gamma$.
+On the other hand, see the picture on the right in Figure~\ref{fig:TCS} for a tree clique-spanner that is not a tree $2$-spanner, and see Figure~\ref{fig:trefoil with T3S} for a tree $3$-spanner that is not a tree clique-spanner.
+\end{example}
+
+\begin{figure}[h]
+    \centering
+    \input{figures/trefoil}
+    \caption{The trefoil graph with a tree $3$-spanner colored in red.}
+    \label{fig:trefoil with T3S}
+\end{figure}
+
+
+Our main motivation for defining tree clique-spanners is that they generalize tree 2-spanners, which we studied in \cite{CR26} in relation to the RAAG recognition problem for BBGs.
+We now proceed to generalize the results in \cite[\S 3.1]{CR26} from the context of tree $2$-spanners to that of tree clique-spanners.
+
+Let $v_1,\dots, v_n \in \vv\Gamma$. We denote by $[v_1,\dots,v_n]_T$ the \textit{convex hull} of $v_1,\dots, v_n $ in $T$, that is, the union of the paths in $T$ between every pair of these vertices.
+In particular, the convex hull $[v_i,v_j]_T$ is the unique path in $T$ between $v_i$ and $v_j$.  
+
+
+
+
+\begin{lemma}\label{lem:0simplexinclique}
+    Let $\Gamma$ be a  simplicial graph.
+    Let $T$ be a tree clique-spanner of $\Gamma$, and
+    let $K$ be a clique of $\Gamma$ with vertices $\{v_1,\dots,v_n\}$.
+    Then the subgraph induced by the convex hull  $[v_1,\dots,v_n]_T$ is a clique.
+    In particular, this clique contains $K$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ and $q$ be two vertices of $[v_1,\dots,v_n]_T$.
+Since $[v_1,\dots,v_n]_T$ is convex in $T$, the  geodesic $[p,q]_T$ is contained in $[v_1,\dots,v_n]_T$.
+Moreover, since $[v_1,\dots,v_n]_T$ is the convex hull of the vertices of $K$ in $T$, every leaf of  $[v_1,\dots,v_n]_T$ is a vertex of $K$.
+Thus, the geodesic $[p,q]_T$ is contained in $[v_i,v_j]_T$ for some $1\leq i,j\leq n$.
+Since $v_i$ and $v_j$ are adjacent in $\Gamma$ and $T$ is a tree clique-spanner of $\Gamma$, the path $[v_i,v_j]_T$ is contained in a clique of $\Gamma$. Therefore, the vertices $p$ and $q$ are adjacent in $\Gamma$.
+\end{proof}
+
+\begin{definition}[Supporting clique]\label{def:supp_clique}
+Given a clique $K$ with vertices $\{v_1,\dots,v_n\}$ and a tree clique-spanner $T$ of $\Gamma$, we denote by $\suppcliqueclique TK$ the clique in $\Gamma$ spanned by $[v_1,\dots,v_n]_T$; see Lemma~\ref{lem:0simplexinclique}.
+We call it the \textit{supporting clique} of $K$, extending the terminology from Definition~\ref{def:TCS}.
+Note that this is the unique minimal clique of $\Gamma$ containing $[v_1,\dots,v_n]_T$.
+\end{definition}
+
+For example, let $\Lambda$ be the trefoil graph in Figure~\ref{fig:trefoil with T3S}, and let $\Gamma=\{v\} \ast \Lambda$ be the cone over the trefoil graph. If $K$ is the central triangle of $\Lambda$ and $T$ is the spoke at $v$, then $\suppcliqueclique TK=\{v\} \ast K$.
+
+While it is known that  the graphs that admit tree clique-spanners are exactly the dually chordal graphs, we would like conditions that are more elementary to check than being dually chordal.
+The following result generalizes \cite[Lemma 3.4]{CR26} and provides a necessary topological condition, rather than a combinatorial one, for a graph to admit a tree clique-spanner.
+
+\begin{lemma}\label{lem: simply connected}
+Let $\Gamma$ be a  simplicial graph.
+If $\Gamma$ admits a tree clique-spanner, then the flag complex $\flag\Gamma$ is simply connected.
+\end{lemma}
+\begin{proof}
+Let $C=(e_1,\dots,e_n)$ be a cycle of $\Gamma$, where $e_i=\{v_i,v_{i+1}\}$ with indices taken mod $n$ are the edges of $C$, and
+let $T$ be a tree clique-spanner of $\Gamma$.
+For each edge $e_i=\{v_i,v_{i+1}\}$, let $K_i = \suppclique{T}{v_i}{v_{i+1}}$ and $\gamma_i=[v_i,v_{i+1}]_T$.
+By definition, we have $\gamma_i\subseteq K_i$.
+Let $L$ be the closed edge-path obtained by concatenating the paths $\gamma_1,\dots,\gamma_n$.
+Since $K_i$ is a clique, we have that $\pi_1(\flag{K_i})=1$. Thus, the edge $e_i$ and the path $\gamma_i$ are homotopic in $\flag{K_i}$ relative to their endpoints.
+Therefore, the closed edge-path $L$ is homotopic to $C$ in $\flag \Gamma$.
+Since $L$ is contained in the tree clique-spanner $T$ by construction, it is null-homotopic. Thus,  $C$ is also null-homotopic. Hence, the flag complex $\flag\Gamma$ is simply connected.
+\end{proof}
+
+\begin{remark}\label{rmk:contractible}
+    The proof of Lemma~\ref{lem: simply connected} also proves that if $\Gamma$ has a spanning tree $T$ such that, for every edge $\{u,v\}\in \ee \Gamma$, the  path $[u,v]_T$ is contained in a simply connected full subcomplex of $\flag \Gamma$, then $\flag \Gamma$ is simply connected. 
+    When $T$ is a tree clique-spanner of $\Gamma$, we actually obtain, via group-theoretic techniques, that $\flag \Gamma$ must be contractible; see   Corollary~\ref{cor:contractible}.
+\end{remark}
+
+
+
+

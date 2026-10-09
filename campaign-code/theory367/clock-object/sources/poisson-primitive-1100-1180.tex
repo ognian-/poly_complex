@@ -1,0 +1,81 @@
+	\begin{corollary}
+		Suppose that $\cJ$ is a primitive KMS-symmetric generator.
+		For every $s>0$ and $\gamma>0$, the operator $\cL=\gamma(\Id-e^{-s\cJ})$ is a primitive KMS-symmetric generator.
+	\end{corollary}
+	\begin{proof}
+		It follows from Lemma \ref{lem:kmspoisson}.
+	\end{proof}
+	
+	
+	\begin{lemma}\label{lem:entropybd}
+		For every faithful density matrix $D$, we have 
+		\begin{align*}
+			H(D \| D_\rho) \leq \log(1+\|D_\rho^{-1/2} D D_\rho^{-1/2}-I\|_{\KMS, \rho}^2) \leq \|D_\rho^{-1/2} D D_\rho^{-1/2}-I\|_{\KMS, \rho}^2.
+		\end{align*}
+	\end{lemma}
+	\begin{proof}
+		For any $\alpha \in (0,1) \bigcup (1,\infty)$,  the order-$\alpha$
+		R\'enyi divergence of positive densities $D_2>0$ and $D_1>0$ is defined by
+		\begin{equation*}
+			\widetilde{H}_\alpha(D_2 \|D_1)=\displaystyle
+			\frac{1}{\alpha-1}
+			\log\!\left(
+			\frac{
+				\operatorname{Tr}\!\left[
+				\left(
+				D_1^{\frac{1-\alpha}{2\alpha}}
+				D_2
+				D_1^{\frac{1-\alpha}{2\alpha}}
+				\right)^\alpha
+				\right]}
+			{\operatorname{Tr}(D_2)}
+			\right).
+		\end{equation*}
+		By Theorem~7 in \cite{MFOSM2013}, for fixed $D_1,D_2>0$, the map
+		$\alpha\mapsto\widetilde{H}_\alpha(D_1\Vert D_2)$ is monotonically increasing. And Theorem~5 in \cite{MFOSM2013} yields $H(D_2 \|D_1 )=\lim\limits_{\alpha \rightarrow 1^+} \widetilde{H}_\alpha(D_2 \|D_1 )$.
+		Therefore,  we obtain
+		\begin{align*}
+			H(D\|D_\rho)
+			&\leq \widetilde{H}_2(D\|D_\rho) = \log \operatorname{Tr}\!\left[
+			\left(D_\rho^{-1/4} D D_\rho^{-1/4}\right)^2
+			\right] \\
+			&= \log\!\left(
+			1+\left\|D_\rho^{-1/2} D D_\rho^{-1/2}-I
+			\right\|_{\mathrm{KMS},\rho}^{2}
+			\right) \\
+			&\leq \left\|D_\rho^{-1/2} D D_\rho^{-1/2}-I
+			\right\|_{\mathrm{KMS},\rho}^{2}.
+		\end{align*}
+This completes the proof of the lemma.
+	\end{proof}
+	
+	
+	\begin{theorem}\label{thm:poissonmlsi}
+		Suppose that $\{\Phi_t\}_{t\geq 0}$ is a primitive KMS-symmetric quantum Markov semigroup whose generator is given by \eqref{eq:poissongenerator}.
+		We have that 
+		\begin{align*}
+			\alpha_{MLSI} \geq \frac{ s_-^2}{4\gamma s_+}\lambda_{\KMS}^2\geq \frac{h_\rho(\cL)^4 s_-^6}{16 \gamma s_+^5\|\cL\|_{\KMS,\rho}^2}.
+		\end{align*}
+	\end{theorem}
+	\begin{proof}
+		We have that 
+		\begin{align*}
+			\frac{1}{\gamma} \cI_{\cL}(D)
+			=& \Tr((D-\Psi^*(D))(\log D-\log D_\rho)) \\
+			=& H(D\| D_\rho)-H(\Psi^*(D)\|D_\rho)+H(\Psi^*(D)\| D) \\
+			\geq & H(\Psi^*(D)\| D) \quad \text{ Data Processing Inequality}\\
+			\geq & \frac{1}{2} \|\Psi^*(D)- D\|_1^2 \quad \text{Pinsker Inequality} \\
+			\geq & \frac{1}{2} \|\Psi^*(D)- D\|_{HS}^2=\frac{1}{2\gamma^2}\|\cL^*(D)\|_{HS}^2. 
+		\end{align*}
+		Note that 
+		\begin{align*}
+			\|\cL^*(D)\|_{HS}^2
+			=& \|D_\rho^{1/2}\cL(D_\rho^{-1/2} D D_\rho^{-1/2}) D_\rho^{1/2}\|_{HS}^2 \\
+			\geq & s_-^2  \| \cL(D_\rho^{-1/2} D D_\rho^{-1/2}) \|_{HS}^2  \\
+			\geq & \frac{s_-^2}{s_+}\| \cL(D_\rho^{-1/2} D D_\rho^{-1/2}) \|_{\KMS, \rho}^2\\
+			\geq & \frac{s_-^2}{s_+} \lambda_{\KMS} \langle D_\rho^{-1/2} D D_\rho^{-1/2}, \cL(D_\rho^{-1/2} D D_\rho^{-1/2})\rangle_{\KMS, \rho}\\
+			= & \frac{s_-^2}{s_+} \lambda_{\KMS} \langle D_\rho^{-1/2} D D_\rho^{-1/2}-I, \cL(D_\rho^{-1/2} D D_\rho^{-1/2}-I)\rangle_{\KMS, \rho}\\
+			\geq & \frac{s_-^2}{s_+} \lambda_{\KMS}^2 \|D_\rho^{-1/2} D D_\rho^{-1/2}-I\|_{\KMS, \rho}^2 \\
+			\geq & \frac{s_-^2}{s_+}\lambda_{\KMS}^2 H(D\|D_\rho) \quad \text{Lemma \ref{lem:entropybd}},
+		\end{align*}
+		where the fifth line follows from the fact that $\cL(I)=0$ and $\cL$ is symmetric with respect to the inner product $\langle \cdot, \cdot\rangle_{\KMS, \rho}$.

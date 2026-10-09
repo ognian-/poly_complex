@@ -1,6 +1,6 @@
 # Search operator manual — current Theory366
 
-Use `apoly/theory366_search.py` with `search-current.json`. Immutable snapshots are `theory366-search-current-v1.json` and `theory366-search-manual-v1.md`. Current atlas is the qualified Theory366 manifest-v2; grammar and coordinates are Theory366. Native423 rules/435 interfaces and the three Theory365 finite rational arithmetic ports are unchanged; this campaign adds zero native ports and31 written schemas with executor=None.
+Use `apoly/theory366_search.py` with `search-current.json`. Current immutable snapshots are `theory366-search-current-v2.json` and `theory366-search-manual-v2.md`. The completed mathematical watch and eleven tested recipes remain frozen under v1, with identical backend, data, capabilities and command text. Current atlas is the qualified Theory366 manifest-v2; grammar and coordinates are Theory366. Native423 rules/435 interfaces and the three Theory365 finite rational arithmetic ports are unchanged; this campaign adds zero native ports and31 written schemas with executor=None.
 
 Run from the repository root:
 
@@ -31,3 +31,30 @@ The actual closed moment carrier is globally a product and has relative Maslov4/
 `native` plans unless execution supplies an independent literal goal, reviewer, evidence and checker budget. The three inherited envelopes remain exactly `{input_sort, packet, expected_goal}`. They compute finite rational sampling/metric/variational arithmetic only; no analytical, stochastic or geometric proof executes. The listed live goals retain both constructed/obstructed statuses declared by the inherited request translator; direct native-engine examples retain their distinct narrower goal shape. SourceCard is not a native input. See the unchanged [Theory365 port/goal qualification](theory365-operator-examples-qualification-v1.json).
 
 Metadata verification requires trusted non-restorable Linux change metadata/process/kernel and no adversarial writer. Complete SHA authorization precedes the first current seal; changed signatures are hashed stably, mismatch poisons, and there is no autoheal/reseal. Full-SHA remains callable. Current primary range and overlay qualification is [frozen separately](theory366-current-metadata-qualification-v1.json); old records are retained unchanged. Actual current watch/CLI evidence is saved under campaign-code/theory366/postchange and review/runtime. Defaults, callable native services, written research recipes and historical pilots remain distinct. Automatic promotions=0.
+
+
+## Outputs during a live metadata-verified search
+
+Pre-create an unpinned child directory for results before constructing the live
+search instance. While it is open, write results only inside such a child that
+contains no pinned evidence. The route guard checks ancestor-directory metadata:
+creating or removing a sibling filename beside pinned evidence can reject the
+instance even when every pinned file's bytes are unchanged. Editing pinned
+inputs, committing or changing Git metadata also requires closing the instance
+first. Complete all output-directory preparation before a fresh instance's full
+SHA authorization; a failed instance stays failed and cannot be resealed.
+
+Theory366 preserved the actual directory-route rejection, its fourteen completed
+queries and the closed instance. A quiet fresh instance reauthorized the complete
+expected pin map, continued those unchanged results without replay. A subsequent 33-term new-result
+watch exceeded the inherited source-slot query limit of 32 distinct shlex terms.
+That closed failure and all 207 completed receipts were retained; the final fresh
+instance used a 22-term semantic watch for the same full mathematical question
+and completed the remaining 33 calls without replay. Full question/context and
+guard records remain intact. Use at most 32 distinct shlex terms for federated
+queries; a rejected lexical watch is not a mathematical no-path result. See [the failure](campaign-code/theory366/postchange/failed-instance-v1.json)
+[the lexical failure](campaign-code/theory366/postchange/failed-instance-v2.json),
+and [the complete continuation](campaign-code/theory366/postchange/current-v3/receipt.json).
+This is an operational qualification of the existing guard, with no changed
+mathematical data, registry, backend or authority boundary. The eleven command
+recipes above are byte-for-byte identical to the tested frozen v1 recipes.

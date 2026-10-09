@@ -8,12 +8,14 @@ from __future__ import annotations
 import argparse
 from hashlib import sha256
 import json
+from os.path import abspath
 from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENTS = "discovery-frontier/commitments-v1.jsonl"
 SCOPE = "planning/after-theory356/scope-v2.json"
+EVIDENCE_ADDRESS_QUALIFICATIONS = "discovery-frontier/evidence-address-qualifications-v1.json"
 
 
 def require(condition, message):
@@ -26,8 +28,46 @@ def read_events(path):
 
 
 def check_ref(root, ref):
-    path = (root / ref["path"]).resolve()
-    require(path.is_relative_to(root.resolve()), "evidence outside repository")
+    root_path = root.resolve()
+    literal_path = Path(abspath(root_path / ref["path"]))
+    path = (root_path / ref["path"]).resolve()
+    if not (literal_path.is_relative_to(root_path) and path.is_relative_to(root_path)):
+        # A historical source name may be qualified to identical frozen bytes
+        # inside this repository. Never read the external path or fall back to
+        # it. The literal original pin and contained witness are both required.
+        qualification_literal = Path(abspath(root_path / EVIDENCE_ADDRESS_QUALIFICATIONS))
+        qualifications = (root_path / EVIDENCE_ADDRESS_QUALIFICATIONS).resolve()
+        require(qualification_literal.is_relative_to(root_path) and
+                qualifications.is_relative_to(root_path) and qualifications.is_file(),
+                "evidence outside repository")
+        registry = json.loads(qualifications.read_text())
+        require(registry.get("schema") == "ResearchEvidenceAddressQualifications-v1" and
+                registry.get("adjudicated_by") == "root" and
+                type(registry.get("automatic_promotions")) is int and
+                registry["automatic_promotions"] == 0,
+                "unreviewed evidence address qualification")
+        entries = registry.get("entries")
+        require(type(entries) is list and all(type(row) is dict for row in entries),
+                "malformed evidence address qualification")
+        matches = [row for row in entries
+                   if row.get("original_evidence_ref") == ref]
+        require(len(matches) == 1 and not ref.get("commit") and
+                type(ref.get("bytes")) is int and ref["bytes"] >= 0,
+                "unqualified evidence outside repository")
+        witness = matches[0]["repository_witness"]
+        require(type(witness) is dict, "malformed qualified witness")
+        witness_literal = Path(abspath(root_path / witness["path"]))
+        witness_path = (root_path / witness["path"]).resolve()
+        require(witness_literal.is_relative_to(root_path) and
+                witness_path.is_relative_to(root_path) and witness_path.is_file() and
+                not witness.get("commit"), "qualified witness outside repository or missing")
+        require(witness.get("sha256") == ref["sha256"] and
+                type(witness.get("bytes")) is int and witness["bytes"] >= 0 and
+                witness_path.stat().st_size == witness["bytes"] and
+                ref["bytes"] == witness["bytes"],
+                "qualified witness differs from original pin")
+        check_ref(root, witness)
+        return
     if ref.get("commit"):
         raw = subprocess.check_output(["git", "show", ref["commit"] + ":" + ref["path"]], cwd=root)
     else:

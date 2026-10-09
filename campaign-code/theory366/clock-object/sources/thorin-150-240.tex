@@ -1,0 +1,91 @@
+multivariate and higher-dimensional settings.
+% =====================================================================
+\section{Background on MGGC}
+\label{sec:background-ggc}
+% =====================================================================
+The Generalized Gamma Convolutions were introduced by \citet{Thorin1977Lognormal} to establish the infinite divisibility of the lognormal and Pareto distributions, and were later developed in depth by \citet{Bondesson1992}; their multivariate counterpart (MGGC) extends this construction to $\mathbb{R}_+^d$, preserving infinite divisibility and an interpretable parametrization through Thorin measures. Despite the interest of the MGGC class, the statistical literature on the estimation of the MGGC class is sparse.
+\citet{FurmanHackmannKuznetsov2017}, \citet{Miles2023Thesis} and \citet{MilesFurmanKuznetsov2021}
+proposed projection procedures from a known density onto the class of finite
+gamma convolutions. \citet{LavernyEtAl2021} bridged the
+multivariate gap by exploiting tensorised Laguerre expansions and provided
+the first consistent estimation procedure in dimension $d \geq 1$;
+\citet{Laverny2022Projections} subsequently scaled the methodology up to
+high-dimensional regimes through random projections of the dataset. These two papers give consistent approximations of MGGC densities but require a very careful implementation with arbitrary precision. More
+recent contributions concerning the analytic behaviour of the class
+include the work of \citet{Sayit2024}, who proves that, within the MGGC class,
+weak convergence already implies convergence of the mean -- a robustness
+property of independent interest in financial applications for example.
+
+We propose a novel approach to  estimate Mulivariate Generalized Gammas Convolutions using RKHS and Stein operator. It leads to the estimation of the parameters and a better understanding of the MGGC structure.
+
+% ---------------------------------------------------------------------
+\subsection{Multivariate generalized Gamma convolutions}
+\label{sec:ggc-definition}
+% ---------------------------------------------------------------------
+
+Throughout the paper, $d \in \N^{*}$ is fixed and
+$X = (X_{1},\dots,X_{d})$ denotes a random vector (r.v) with values in
+$\Rp^{d}$. As is customary in the multivariate setting, we abbreviate
+$X = X_{1}$ when $d = 1$. The characteristic function of a random variable $Z$ is denoted $\varphi_Z(t), \ t\in \mathbb{R}^d$. Recall that
+$Z \sim \Gamma(\alpha,s)$ with shape parameter $\alpha > 0$ and scale
+parameter $s > 0$, admits the characteristic function
+\begin{equation*}
+  \charf_{X}(t) \;=\; \bigl(1 - \im\, s\, t\bigr)^{-\alpha},
+  \qquad t \in \R.
+\end{equation*}
+Generalized gamma convolutions are obtained as weak limits of finite
+convolutions of independent Gamma variables, possibly with different shapes
+and scales \citep{Thorin1977Pareto,Thorin1977Lognormal,Bondesson1992}. The
+multivariate counterpart, originally proposed by~\citet{Bondesson2009} and
+formalised in~\citep{LavernyEtAl2021,Laverny2022Projections}, is built in the
+same way using \emph{vector-valued} scales.
+
+The framework relies on a positive measure $\nu$ defined on the positive
+orthant, called the \emph{Thorin measure}.
+
+\begin{definition}[Thorin measure]
+\label{def:thorin-measure}
+A \emph{Thorin measure} on $\Rp^{d}$ is a positive Radon measure
+$\nu \in \Mplus(\Rp^{d})$ satisfying the integrability conditions
+\begin{equation*}
+  \int_{\{\|s\| \leq 1\}} \bigl|\log\|s\|\bigr|\,\nu(\mathrm{d}s) < \infty
+  \qquad\text{and}\qquad
+  \int_{\{\|s\| > 1\}} \frac{1}{\|s\|}\,\nu(\mathrm{d}s) < \infty.
+\end{equation*}
+\end{definition}
+
+\begin{definition}[Multivariate GGC: classes $\mathcal{G}_{d,n}$ and $\mathcal{G}_{d}$]
+\label{def:Gd-classes}
+Let $X$ be a $d$-variate random vector with values in $\Rp^{d}$.
+
+Let $\nu$ be a Thorin measure on $\Rp^{d}$ in the sense of
+Definition~\ref{def:thorin-measure}. We say that $X$ is a
+\emph{multivariate generalized gamma convolution} with Thorin
+measure $\nu$, written $X \sim \mathcal{G}_{d}(\nu)$, if its
+log-characteristic function writes
+\begin{equation}
+\log \charf_{X}(t) \;=\; -\!\int_{\Rp^{d}}\! \log\bigl(1 - \im\,\ip{s}{t}\bigr)\,\nu(\mathrm{d}s),
+\qquad t \in \R^{d}.
+\label{eq:cf-Gd}
+\end{equation}
+We denote by $\mathcal{G}_{d}$ the class of such distributions, also
+called the \emph{multivariate Thorin class}.
+\end{definition}
+\begin{example}[Multivariate gamma convolutions and the $X = SZ$ representation]
+\label{ex:gamma}
+Let $X$ be a multivariate GGC whose Thorin measure is the atomic measure
+\[
+\nu = \sum_{i=1}^{n} \alpha_{i},\delta_{S_{\cdot,i}},
+\]
+where $\alpha = (\alpha_{1},\dots,\alpha_{n}) \in \mathbb{R}_{+}^{n}$ and
+$S  \in \mathbb{R}_{+}^{d\times n}$. Then
+\(
+X \sim \mathcal{G}_{d,n}
+\)
+admits the representation
+\(X = SZ\)
+where $Z=(Z_{1},\dots,Z_{n})$ is a vector of mutually independent Gamma random variables satisfying
+\(
+Z_i \sim \Gamma(\alpha_i,1)
+.
+\)

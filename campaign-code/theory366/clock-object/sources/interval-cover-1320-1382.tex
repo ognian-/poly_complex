@@ -1,0 +1,63 @@
+contributions are never mixed.
+
+The checker performs the following tasks.
+
+\begin{enumerate}
+\item It verifies that the root contains the normalized ranges for every
+coefficient and that each binary split has two children meeting at the same
+exact dyadic point.  The endpoint used for $B_3$ in the machine-readable root is a binary64
+number, $554940230307281/2^{47}$, whose shortest decimal representation is
+$3.943087494258755$; the verifier checks that it exceeds the analytic bound
+$B_3=3.94308749425867\ldots$ of~\eqref{eq:universal-bound}.
+The endpoints of adjacent leaves are included in both children, so no
+boundary case is omitted.
+\item It checks the premises of every quadratic contraction and recomputes
+the residual bound~\eqref{eq:dual} of every LP cap on the node box.  A cap is
+stored as the two dual vectors, one source whose cut pool they refer to, and
+the two claimed endpoints; an endpoint is accepted only if it lies outside
+the certified interval, and a cap or an empty contracted box without a proof
+is rejected.
+\item It verifies each source digest, reconstructs all moment, tangent, and
+point cuts in arbitrary-precision interval arithmetic, and evaluates every
+dual residual using~\eqref{eq:dual} on the leaf box, with the universal range
+of~\eqref{eq:universal-bound} for every retained coordinate
+outside~\eqref{eq:seven}.  This discharges~(H1) of
+Proposition~\ref{prop:conditional}.
+\item It verifies exact angular coverage at every stored radius, evaluates
+the curvature duals of Section~\ref{sub:curv} where present, and applies
+the Taylor allowance~\eqref{eq:arc} with the smaller of the termwise and the
+certified second-derivative bound, the latter replaced by zero if it is
+negative.  This discharges~(H2).
+\item It covers every radial gap using~\eqref{eq:radial} on the window of
+each image bin and, for full-circle sources, also~\eqref{eq:harmonic},
+includes the explicit tail~\eqref{eq:tail}, and computes every
+image-direction profile together with the origin radius.  On identical
+radial grids it forms the certified
+annulus-wise maxima~\eqref{eq:annulus-mixing}, retaining all original
+profiles as fallbacks, and then computes every shifted distance from
+$\beta$ and the bins, discharging~(H3) and~(H4).
+\item It compares every leaf with its local target and compares the minimum
+of all leaves with the global target only after the whole tree is closed.
+\end{enumerate}
+
+The verification was run at $80$ digits in twelve independent shards, each
+writing the enclosure of every leaf it checked; the twelve shards took a
+little over two hours of wall time on an Apple M4~Pro, and a single leaf
+takes a few minutes on a laptop.  A separate aggregation step then accepts
+the shard logs only if every leaf of the manifest appears in exactly one of
+them and exceeds the target, so the split cannot omit a leaf or count one
+twice; the whole manifest can equally be checked in a single process.  The
+archived shard logs are bound to the manifest and to the checker by a
+provenance record listing the SHA-256 digests of all three.  The minimum
+over the $1179$ leaves is the enclosure stated in
+Theorem~\ref{thm:main}, and the checked margin over the target $0.51$ is
+approximately $3.05\cdot10^{-5}$, vastly larger than the width of that
+enclosure.
+
+Adversarial tests reject inexact and endpoint splits, unjustified
+contractions and caps, malformed or negative curvature duals, missing
+sources, changed source hashes, hidden high-coefficient restrictions, open
+branches, inconsistent annular grids, and excessive local targets.
+
+Every binary64 number in a source is interpreted as the exact rational it
+represents.  Transcendental quantities such as logarithms, exponentials,

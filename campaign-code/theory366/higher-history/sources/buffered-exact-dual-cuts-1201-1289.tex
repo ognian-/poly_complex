@@ -1,0 +1,89 @@
+\begin{proof}\linkofproof{prop:numerical-implementation}
+\newtarget{def:objective-tolerance}{}
+Put $h(u)=A\norm{u-c}_s^2/2$ and $\mu=A(s-1)$. For each tangent
+model $m_j$, compute a feasible $\widetilde x_j$ and lower bound $l_j$
+with $m_j(\widetilde x_j)+h(\widetilde x_j)\le l_j+\zeta$.
+Write $\ell_j=\min_\Q(m_j+h)$, so $l_j\le\ell_j$, retain
+$V_j=\min_{i\le j}(f+h)(\widetilde x_i)$, and stop when
+$V_j-l_j\le\tau$. Otherwise add the tangent at $\widetilde x_j$.
+For the exact model minimizer $x_j$, strong convexity gives
+\begin{equation*}
+  \norm{\widetilde x_j-x_j}_s^2\le2\zeta/\mu,
+  \qquad
+  \norm{\widetilde x_{j+1}-\widetilde x_j}_s^2
+  \le4(\ell_{j+1}-\ell_j+2\zeta)/\mu.
+\end{equation*}
+The second bound compares both points to $x_j$. Set
+$E_j=V_j-\ell_j$, $\omega=\tau/8$, and $a=2H_\omega/\mu$.
+The inexact gradient trick at the last tangent and $V_{j+1}\le V_j$ give
+\begin{equation*}
+  E_{j+1}\le a(\ell_{j+1}-\ell_j)+(2a+1)\zeta+\omega
+  \le a(E_j-E_{j+1})+(2a+1)\zeta+\omega.
+\end{equation*}
+For $\zeta\le\tau/[16(1+a)]$, this contracts to at most $\tau/4$.
+Since $E_0\le2H_\omega R^2+\omega+\zeta$ and
+$V_j-l_j\le E_j+\zeta$, it takes
+$O_s(\log(2+AR^2/\tau))$ calls to certify
+\cref{eq:bundle-envelope-gap} relative to the exact model minimum;
+the point computed is $\widetilde x$, while the exact minimizer $x$
+is used only in the analysis below.
+
+At termination, let $x$ be the exact model minimizer and compute
+$g=AJ_s(c-\widetilde x)$ in the stated real-arithmetic model.
+The duality map satisfies
+$\norm{J_s(w)-J_s(w')}_{s^\ast}
+\le C_sR^{2-s}\norm{w-w'}_s^{s-1}$ on $2RB_s^d$;
+this follows from its coordinate formula and the $(s-1)$-H\"older
+continuity of $t\mapsto |t|^{s-2}t$.
+For $g^\circ=AJ_s(c-x)$, choose
+\begin{equation*}
+  \zeta\le\min\left\{
+    \frac{\tau}{16(1+a)},\ \nu,\quad
+    \frac\mu2\left(\frac{\nu}{4C_sAR^{3-s}}\right)^{2/(s-1)}
+  \right\},
+  \qquad E_g=\frac{\nu}{4R}.
+\end{equation*}
+Then $\norm{g-g^\circ}_{s^\ast}\le E_g$. The exact cut
+$a^\circ(v)=m(x)+\ip{g^\circ}{v-x}$ is valid, while the model gap
+and convexity of $h$ give
+$0\le m(\widetilde x)-m(x)-\ip{g^\circ}{\widetilde x-x}\le\zeta$.
+Thus the computable cut
+$\widehat a(v)=m(\widetilde x)+\ip{g}{v-\widetilde x}-\zeta-2RE_g$
+satisfies
+\begin{equation}\label{eq:numerical-cut-comparison}
+  a^\circ(v)-\zeta-4RE_g\le\widehat a(v)\le a^\circ(v)\le f(v)
+  \qquad(v\in\Q).
+\end{equation}
+
+By \cref{eq:envelope-epsilon-subgradient}, $g$ is a
+$(\tau+2RE_g)$-subgradient of $\Menv$ on $\Q$. The proof of
+\cref{lem:envelope-line-search} therefore applies with that error,
+giving $\Menv(c)\le\Menv(y^{\mathrm{old}})+\eta+\tau+2RE_g$ and
+$\ip{g}{z-c}\ge0$ in $O(\log(2+AR^2/\eta))$ trials.
+Consequently $\ip{g^\circ}{z-c}\ge-2RE_g$. Apply the proof of
+\cref{lem:feasible-coupling} to $g^\circ$, then use
+\cref{eq:numerical-cut-comparison} and
+$\norm{g^\circ}_{s^\ast}^2\ge G^2/2-E_g^2$.
+Since $E_g^2/A\le\nu/16$, this gives the stated descent and cut
+bounds. Retain the witness corresponding to $U^+=\min\{U,f(y)\}$.
+
+For the outer test, let $V_m=m(v_m)$ with $v_m\in\Q$.
+If $L_m\ge U-5\Gamma/4$, the new gap is at most $5\Gamma/4$,
+which is $5/8$ of the starting gap. Otherwise
+$m(v_m)<U-19\Gamma/16$, leaving slack $3\Gamma/16$ in every
+model cut of $K=\{m\le U-\Gamma\}$. Upper progress still contracts
+the gap by $7/8$.
+To apply the companion's implementation, normalize $R=L=1$ and
+let $B$ be the largest norm of the stored cut normals. Here
+$B\le2\max A$. With $\theta=\min\{1/2,\Gamma/[32(1+B)]\}$,
+\begin{equation*}
+  (1-\theta)v_m+\frac{\theta}{2\sqrt d}B_2^d\subseteq K.
+\end{equation*}
+This follows from the cut slack and $\norm{v_m}_p\le1$.
+The phase parameters give inverse-polynomial radii and objective
+tolerances for fixed $\kappa,s$.
+The transfer to the companion's sample problems is
+proved in \cref{prop:selector-implementation}.
+Inner tangent slopes are bounded by
+$\norm{\nabla f(0)}_{s^\ast}+1$ in normalized units, giving the
+logarithmic dependence stated in \cref{sec:implementation}.

@@ -1,0 +1,101 @@
+this level.  Their identities hold because they already agree on the
+boundary.  These choices complete the construction of \(P_\bullet\).
+
+We record the cellularity needed in its analysis.  Inductively,
+\(P(\partial d_j)\) is cellular: apply the globular skeletal
+filtration and use the cellular maps
+\(P(\partial d_k)\to P_k\) at earlier levels.  For \(j<n\),
+the latter map is \(I_j\).  At \(j=n\), it attaches two
+\(n\)-cells to \(\partial D_n\), obtaining
+\(\partial D_{n+1}\), and then attaches the joining
+\((n+1)\)-cell.  For \(j>n\), it attaches the two endpoint
+\(j\)-cells, followed by the completion in
+Equation~\eqref{eq:cylinder-upper-completion}.  This proves cellularity
+of all the boundary objects, the two domains in
+Equations~\eqref{eq:cylinder-one-sided}--\eqref{eq:cylinder-two-sided},
+and the \(P_j\).  Moreover, for \(j>n\),
+\begin{equation}\label{eq:cylinder-upper-one-sided}
+                     A_j^\epsilon\longrightarrow P_j
+\end{equation}
+is upper cellular: it first attaches the missing endpoint \(j\)-cell
+and then makes the chosen upper attachments.  The two-sided maps
+\(A_j^{01}\to P_j\) are cellular in the range \(n\le j\le q\)
+used below.
+
+\subsection{The exact skeletal gluing}
+
+We next deduce contractibility of the prescribed-data objects from the
+whiskered shapes of the preceding section.  The following formula
+specifies which cylinder objects are used at each stage and keeps track
+of all shared faces.
+
+\begin{lemma}\label{lem:cylinder-skeletal-gluing}
+Fix \(\epsilon\in\{0,1\}\).  For a finite globular set \(S\),
+define, whenever the required cylinder objects have been constructed,
+\begin{equation}\label{eq:cylinder-skeletal-stage}
+ C_\ell(S)=F(S)\amalg_{F(\sk_\ell S),e_\epsilon}
+                                 P(\sk_\ell S).
+\end{equation}
+For \(\ell>n\), there is a pushout square
+\begin{equation}\label{eq:cylinder-skeletal-pushout}
+\begin{tikzpicture}[baseline=(current bounding box.center),
+                   node distance=1.35cm and 2.5cm,>=Stealth]
+\node (a) {\(\displaystyle\coprod_{s\in S_\ell} A_\ell^\epsilon\)};
+\node (b) [right=of a] {\(C_{\ell-1}(S)\)};
+\node (c) [below=of a] {\(\displaystyle\coprod_{s\in S_\ell} P_\ell\)};
+\node (d) at (b |- c) {\(C_\ell(S)\).};
+\draw[->] (a) -- (b);
+\draw[->] (a) -- (c);
+\draw[->] (b) -- (d);
+\draw[->] (c) -- (d);
+\end{tikzpicture}
+\end{equation}
+Here \(S_\ell\) is the set of actual \(\ell\)-cells of the
+globular set \(S\).  If \(S\) is a pasting scheme, then
+\begin{equation}\label{eq:cylinder-skeletal-ends}
+ C_n(S)=H_\epsilon(S),\qquad
+ C_{j-1}(d_j)=A_j^\epsilon\quad(j>n),\qquad
+ C_{\dim(S)}(S)=P(S).
+\end{equation}
+The first identity uses the whisker orientation for which the retained
+copy of \(S\) is endpoint \(\epsilon\).
+\end{lemma}
+
+\begin{proof}
+The ordinary skeleton \(\sk_\ell S\) is obtained from
+\(\sk_{\ell-1}S\) by attaching one globe along its boundary for
+each \(s\in S_\ell\).  Both \(F\) and the construction
+\(P(-)\) in Equation~\eqref{eq:cylinder-realization} preserve these
+colimits.  More explicitly, a map \(C_\ell(S)\to T\) consists of
+a map \(F(S)\to T\) and maps from its cylinder objects through
+level \(\ell\), compatible on faces and on endpoint
+\(\epsilon\).  After specifying the same data through level
+\(\ell-1\), extending them at a particular cell \(s\) amounts
+to choosing a map \(P_\ell\to T\) with its values already
+prescribed on \(P(\partial d_\ell)\) and on the retained
+endpoint \(D_\ell\).  Those prescribed values form precisely a
+map \(A_\ell^\epsilon\to T\).  This is the universal property
+of Equation~\eqref{eq:cylinder-skeletal-pushout}.
+
+In particular, faces shared by two cells use the same map from the
+previous skeleton.  No additional copy of a shared face is introduced.
+The argument concerns colimits of the specified cylinder objects, so it
+also applies when an earlier upper completion has attached cells of
+dimension less than its cylinder index.
+
+Through dimension \(n-1\), all the cylinders are stationary.  At
+dimension \(n\), each cell acquires one duplicate and one joining
+cell; the original higher cells retain their original boundaries.
+This proves \(C_n(S)=H_\epsilon(S)\), including the case
+\(\dim(S)<n\), in which there are no whiskers.  The other two
+identities follow from \(\sk_{j-1}d_j=\partial d_j\) and
+\(\sk_{\dim(S)}S=S\), respectively.
+\end{proof}
+
+\begin{proposition}\label{prop:cylinder-contractibility}
+Every \(P_j\) is contractible.  For \(n<j\le q\), both
+one-sided domains \(A_j^\epsilon\) are contractible, and
+\(A_j^\epsilon\to P_j\) is an upper cellular weak equivalence.
+For every pasting scheme \(S\) of height at most \(q\), the model
+\(P(S)\) is cellular and contractible.
+\end{proposition}

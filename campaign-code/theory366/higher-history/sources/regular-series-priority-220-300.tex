@@ -1,0 +1,81 @@
+Put $r=\beta(G)\ge2$ and delete all bridges. It suffices to treat one connected component $K$ containing a cycle, of cycle rank $r_K\le r$. Suppress every degree-two vertex to which \cref{lem:series} applies, obtaining a multigraph $H$. By that lemma, $\bn(K)=\bn(H)$ and $\beta(H)=r_K$. If $|V(H)|=1$, then $H$ consists only of loops and $\bn(H)\le1$. Otherwise $H$ has minimum degree at least three. Writing $n_H=|V(H)|$ and $m_H=|E(H)|$, we have $r_K=m_H-n_H+1$ and $3n_H\le2m_H$, and hence $n_H\le2r_K-2\le2r-2$. By \cref{thm:main-n}, $\bn(K)=O(\log n_H)=O(\log r)$. Taking the maximum over the connected components containing cycles proves the theorem.
+\end{proof}
+
+For a closed surface $\Sigma$, let $\chi(\Sigma)$ denote its Euler characteristic and put $\eg(\Sigma):=2-\chi(\Sigma)$. Thus $\eg(\Sigma)=2h$ for an orientable surface of genus $h$ and $\eg(\Sigma)=h$ for a non-orientable surface of genus $h$. The Euler genus $\eg(G)$ of a graph is the minimum $\eg(\Sigma)$ over surfaces in which $G$ embeds. An embedding is \emph{$2$-cell}, or \emph{cellular}, if every connected component of $\Sigma\setminus G$ is homeomorphic to an open disc.
+
+By~\cite[Propositions~3.4.1 and 3.4.2]{MoharThomassen2001}, every connected graph has a cellular embedding in a surface of minimum Euler genus.
+
+The following topological reduction is due to Lehner and Miraftab~\cite[Lemma~7]{LehnerMiraftab2026}. It follows from their Lemma~5, which they derive from the main result of Richter and Shank~\cite{RichterShank1984}.
+
+\begin{lemma}[Lehner--Miraftab, after Richter--Shank]\label{lem:LM}
+Let $G$ be a connected graph with a $2$-cell embedding in a surface $\Sigma$. Then $G$ contains a subgraph $H$ satisfying
+$\beta(H)=2-\chi(\Sigma)$ and $\bn(G)\le\bn(H)+2$.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{thm:main-genus}]
+Assume first that $G$ is connected and put $g=\eg(G)\ge2$. Choose a cellular embedding in a surface $\Sigma$ of Euler genus $g$. Then $2-\chi(\Sigma)=g$, and \cref{lem:LM} gives a subgraph $H$ with $\beta(H)=g$ and $\bn(G)\le\bn(H)+2$. Now \cref{thm:main-beta} gives $\bn(G)=O(\log g)$.
+
+For disconnected graphs, take cycle bases componentwise. Components of Euler genus at most one have basis number at most three by \cref{lem:LM}, since the corresponding subgraph has cycle rank at most one, while every other component has Euler genus at most $g$; hence the same bound follows. If $h$ is the orientable genus, then $\eg(G)\le2h$; if $h$ is the non-orientable genus, then $\eg(G)\le h$. Hence the same logarithmic asymptotic bound holds for either convention.
+\end{proof}
+
+\begin{remark}\label{rem:no-recursion}
+Lehner and Miraftab use \cref{lem:LM} recursively: after obtaining $H$ of prescribed cycle rank, they bound the genus of $H$ using the theorem of Milgram and Ungar~\cite{MilgramUngar1977} and iterate, leading to $O(\log^2 g)$.
+\end{remark}
+
+\section{Regular matroids}\label{sec:regular}
+
+We now prove \cref{thm:main-regular-set,thm:main-regular,thm:main-regular-rank}. We shall occasionally use arbitrary nonzero cycles as basis elements. As observed above for graphs, the same replacement argument works verbatim for binary matroids: every basis of $\Z(M)$ can be replaced by a circuit basis without increasing the charge of any element.
+
+We first derive a priority form of \cref{thm:main-beta}, whose only interesting part is the graphic case. The statement is immediate for cographic matroids and for $R_{10}$.
+
+\begin{lemma}\label{lem:priority}
+There is an absolute constant $C_p$ with the following property. Let $B$ be graphic, cographic, or isomorphic to $R_{10}$, and order its elements as $x_1,x_2,\ldots,x_m$. Then $\Z(B)$ has a basis $\Bas$ such that
+$\ch_{\Bas}(x_j)\le C_p(1+\log j)$ for $1\le j\le m$.
+\end{lemma}
+
+\begin{proof}
+First suppose that $B$ is the cycle matroid of a multigraph $G$. For $s\ge0$ put $N_s=2^{2^s}$ and set $N_{-1}=0$. Let $P_s:=\{x_j:N_{s-1}<j\le N_s\}\subseteq E$, truncating the last nonempty block. Put $G_{-1}=G$ and, for $s\ge0$, let $G_s$ be obtained from $G$ by deleting $P_0\cup\cdots\cup P_s$. Choose a spanning forest $F_s$ of $G_s$ and put $H_s=F_s\cup P_s$. Then
+\begin{equation}\label{eq:priority-direct-sum}
+\Z(G_{s-1})=\Z(G_s)\oplus\Z(H_s).
+\end{equation}
+Indeed, the intersection is trivial because it is supported on the forest $F_s$. 
+
+To obtain that it is spanning, 
+take \(C\in\mathcal Z(G_{s-1})\). For each edge \(e\) of \(C\) lying in \(G_s\setminus F_s\), its fundamental cycle \(C_e\) consists of \(e\) together with the unique path in \(F_s\) joining its endpoints.
+Replacing \(C\) by \(C\oplus C_e\) cancels \(e\). Every other affected edge belongs to \(F_s\), so this introduces no other edge of \(G_s\setminus F_s\).
+After repeating this, the remaining cycle vector \(C'\) is supported on \(F_s\cup P_s=H_s\). Thus the original vector decomposes as $$ C=C'\oplus D, \qquad C'\in\mathcal Z(H_s),\quad D\in\mathcal Z(G_s),$$
+where \(D\) is the sum of the fundamental cycles used. 
+
+Since adding \(|P_s|\) edges to a forest creates at most \(|P_s|\) independent cycles, we have $\dim(\Z(H_s))\le|P_s|\le N_s$. If this dimension is at most one, $H_s$ has a cycle basis of congestion at most one; otherwise \cref{thm:main-beta} gives congestion $O(\log N_s)=O(2^s)$. Thus the same asymptotic bound holds in both cases. Iterating \eqref{eq:priority-direct-sum} shows that the union of these bases is a basis of $\Z(G)$. If $x_j\in P_t$, then $x_j$ occurs only in $H_0,\ldots,H_t$, and hence has charge
+\[
+O\!\left(\sum_{s=0}^t2^s\right)=O(2^t)=O(1+\log j).
+\]
+If $B=M^*(G)$ is cographic, the vertex cuts $\delta(v)$, with one vertex omitted from each connected component of $G$, form a basis of $\Z(B)$ in which every element has charge at most two. Finally, $R_{10}$ is fixed and is taken care of by increasing $C_p$.
+\end{proof}
+
+Let $M_1,M_2$ be binary matroids on ground sets $E_1,E_2$, and put $S=E_1\cap E_2$. Their sum is the binary matroid $M$ on $(E_1\cup E_2)\setminus S$ whose cycles are precisely the sets $C_1\oplus C_2$ with $C_i\in\Z(M_i)$ for $i=1,2$ and $C_1\cap S=C_2\cap S$. Here $\oplus$ denotes symmetric difference, so the common elements cancel. Following~\cite[Definitions~3.12--3.13]{GurjarVishnoi2021}, this is called
+\begin{enumerate}[label=(\roman*),nosep]
+\item a \emph{$1$-sum} if $S=\varnothing$;
+\item a \emph{$2$-sum} if $S=\{e\}$, the element $e$ is neither a loop nor a coloop in either summand, and $|E_1|,|E_2|\ge3$;
+\item a \emph{$3$-sum} if $S$ is a three-element circuit of both summands, no cocircuit of either summand is contained in $S$, and $|E_1|,|E_2|\ge7$.
+\end{enumerate}
+In these cases we write $M=M_1\oplus_k M_2$, where $k\in\{1,2,3\}$.
+
+
+\begin{lemma}\label{lem:star}
+Let $B,M_1,\ldots,M_t$ be binary matroids and $M$ obtained by $1$-, $2$-, or $3$-sums of the $M_1,\ldots,M_t$ to $B$ along pairwise disjoint sets $S_i=E(B)\cap E(M_i)$, where $|S_i|\in\{0,1,3\}$. Assume that $E(M_i)\cap E(M_j)=\varnothing$ for $i\ne j$. 
+Let $\Bas$ be a basis of $\Z(B)$ and, for every $i$, let $\Bas_i$ be a basis of $\Z(M_i\setminus S_i)$. Put $q_i:=\max_{s\in S_i}\ch_{\Bas}(s)$ when $S_i\ne\varnothing$, and $q_i=0$ otherwise. Then $\Z(M)$ has a basis in which every element of $E(B)\setminus\bigcup_iS_i$ has charge at most its charge in $\Bas$, while every element of $E(M_i)\setminus S_i$ has charge at most
+$\cng(\Bas_i)+3q_i$.
+\end{lemma}
+
+\begin{proof}
+For each $i$, the map $\Z(M_i)\to\F_2^{S_i}$, sending a cycle to its intersection with $S_i$, is onto. This is clear for $S_i=\varnothing$. If $|S_i|=1$, the common element is not a coloop, so it belongs to a circuit. If $|S_i|=3$ and the image were proper, a nonzero vector orthogonal to the image would give a cocycle supported on $S_i$, and hence a cocircuit contained in $S_i$, contrary to the definition of a $3$-sum.
+
+For every $A\in\Bas$ and every $i$, choose a cycle $D_i(A)\in\Z(M_i)$ with  $D_i(A)\cap S_i=A\cap S_i$, taking $D_i(A)=\varnothing$ when this intersection is empty. Then, $\widehat A:=A\oplus D_1(A)\oplus\cdots\oplus D_t(A)$ is a cycle of $M$.
+
+The family consisting of all $\widehat A$, together with the bases $\Bas_i$, spans $\Z(M)$. Indeed, any $C\in\Z(M)$ can be written $C=C_B\oplus C_1\oplus\cdots\oplus C_t$, where $C_B\in\Z(B)$, $C_i\in\Z(M_i)$, and $C_i\cap S_i=C_B\cap S_i$. Since $\Bas$ is a basis, there is a subfamily $\mathcal A\subseteq\Bas$ with $C_B=\bigoplus_{A\in\mathcal A}A$. For each $i$, put $R_i:=C_i\oplus\bigoplus_{A\in\mathcal A}D_i(A)$. This is a cycle of $M_i$. Moreover, the sum of the $D_i(A)$ has the same intersection with $S_i$ as $C_B$, and hence as $C_i$. These elements therefore cancel, so $R_i\cap S_i=\varnothing$. Thus $R_i\in\Z(M_i\setminus S_i)$ and can be expressed using the basis $\Bas_i$. Finally,
+\[
+C=\bigoplus_{A\in\mathcal A}\widehat A\oplus R_1\oplus\cdots\oplus R_t,
+\]
+which proves the spanning assertion. Choose a basis $\Bas'\subseteq\{\widehat A:A\in\Bas\}\cup\bigcup_{i=1}^t\Bas_i$.
+

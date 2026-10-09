@@ -1,0 +1,40 @@
+This gives rise to the obvious question as to whether there is a small counterexample to some valid law.
+Following our earlier paper~\cite{alsjac2} we say that an algebra is a \emph{Gurevi\u{c} algebra} if it satisfies $\HSI$ but fails some valid law.  (In Burris and Lee~\cite{burlee92} the same name was reserved for counterexamples to Wilkie's law specifically; Gurevi\u{c} himself considered counterexamples to multiple laws, including in his proof of the nonfinite basis property, and the relatively arbitrary nature of Wilkie's original example makes the more general notion we use here seem more sensible.)
+The \emph{exponential algebra problem}~\cite{alsjac2} asks of a given finite HSI algebra whether it is a Gurevi\u{c} algebra.  
+This problem seems difficult to resolve even for a typical small algebra, and the decidability is currently open.
+Burris and Lee~\cite{burlee92} enumerated the 2- and 3-element HSI algebras, noting that there are just three 2-element examples that are not quotients of ${\bf N}$.  
+The question as to whether any of these three is a Gurevi\u{c} algebra is already quite nontrivial and was left as an open problem.  This was solved by Asatryan~\cite{asa} and the second author (unpublished, though presented in several talks).
+Given the challenges of the 2-element case, the authors initially felt that it would be unrealistic to expect a complete solution for the $3$-element case, where 42 of the 44 HSI algebras on 3 elements are nontrivial (there are two quotients of ${\bf N}$, so these are not Gurevi\u{c} algebras).  
+In the present paper however, we present the following general result that covers all but one of the 42 nontrivial cases, and dispatch the 42nd case by ad hoc means.
+\begin{thm}\label{thm:main}
+$\HSI\cup\{x^2\approx x\}$ is sufficient to derive all true laws of ${\bf N}$.
+\end{thm}
+We also consider the constant-free signature explored by Martin.  Here there are 18 distinct 2-element examples, and we are able to piggyback on  Theorem~\ref{thm:main} to show that all of these also lie in the variety of ${\bf N}$, though there is a 6-element counterexample to the simplest of Martin's nonderivable laws.
+
+In terms of an upper bound for the smallest Gurevi\u{c} algebra, after an initial 56-element example was found by Gurevi\u{c}~\cite{gur85}, a number of authors provided gradually smaller examples~\cite{burlee92,gur90,jac96} until a $12$-element example of Burris and Yeats~\cite{buryea} halted progress for over 20 years.  
+A computational search by Zhang~\cite{zha} had shown that at least 11-elements is necessary, and more recent efforts by the authors using the counterexample finder Mace4 and utilising approaches explained by Burris and Lee~\cite{burlee92} and other techniques (which were also used by Zhang) seemed to suggest that there was little prospect of further progress (a range of similar laws were explored).
+Two recent SAT-solver approaches seem to have reached a new level of capability in such searches.  Independently, Hajdari and Niederhauser~\cite{hajnie} and Subercaseaux and Przybocki~\cite{subprz} have computationally verified that there are no smaller counterexamples to Wilkie's identity than the one found by Burris and Yeats, as well as finding many further 12-element examples. 
+Remarkably, the authors of~\cite{subprz} were able to achieve a simple parameterisation of all possible 12-element counterexamples to Wilkie's law, of which there are 8,957,952.  
+The authors of~\cite{subprz} also considered some other variants of  Wilkie's law (including some suggested by the authors of the present paper---the skew variants mentioned above for example), but the smallest counterexample found for any other law so far has 13-elements.
+
+
+\subsection{Structure of paper}
+We begin in Section~\ref{sec:Wilkie} by presenting the details for Wilkie's positive contribution to Tarski's $\HSI$ problem: the proof that polynomial factorisation is the only hindrance to completeness of $\HSI$.  
+Thus a very careful high school student can in principle deduce all valid exponential laws using only high school methods, given enough time.  
+The main purpose is to explain the key required elements for use in subsequent sections, though we take care to demonstrate that the process is effective, and requires nothing beyond factorisation into irreducible polynomials over $\mathbb{Z}$.  
+This includes factorisations of numbers, so the process is not polynomial time as far as we can see, even though it is conceptually simple.
+We mention that Macintyre~\cite{mac} (after Richardson~\cite{ric}) already showed the decidability of the equational theory of ${\bf N}$ in 1981, with a further algorithm given by Gurevi\u{c}~\cite{gur85}; these algorithms are fundamentally different in character to the one we give here, essentially showing that the number of points of agreement of two exponential terms can be algorithmically bounded.
+
+In Section~\ref{sec:idempotent} we use Wilkie's result to prove Theorem~\ref{thm:main}: idempotent HSI algebras are not Gurevi\u{c} algebras. 
+The $3$-element case is then completed: there are no 3-element Gurevi\u{c} algebras.
+The use of Wilkie's result in this context was previously invoked by both Asatryan~\cite{asa,asa2} and the second author in the proof of the $2$-element case as well.
+We provide a further application of Wilkie's result in Section~\ref{sec:LEA}, in order to create a basic infinite HSI algebra in the variety of ${\bf N}$ that has many useful small quotients.
+
+In Section~\ref{sec:Martin} we consider the constant-free signature, using the results of both Section~\ref{sec:idempotent} and Section~\ref{sec:LEA} to show that all $2$-element models of $\RSI$ are not Gurevi\u{c} algebras (in the constant free sense).  We also provide a $6$-element counterexample, relative to $\RSI$, for several small laws.
+
+
+
+\section{Wilkie's Normal Form}\label{sec:Wilkie}
+The original (negative) resolution of Tarski's High School Algebra problem is to be found in Alex Wilkie~\cite{wil00}, which in hand-written form was distributed as early as 1980.  
+The bulk of that paper is devoted to showing a positive result, which could be summarised as saying that familiar High School style algebra is in fact sufficient to derive all true laws of ${\bf N}$, once enough information on polynomial factorisation is allowed: we need to be able to factorise polynomials in the semiring $\mathbb{N}$.  
+(This is somewhat reminiscent of the temporary emergence of imaginary parts in the usual algorithm for solving the cubic and quartic, even in the case when the solutions are ultimately real numbers.)

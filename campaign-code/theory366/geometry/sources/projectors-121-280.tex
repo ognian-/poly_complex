@@ -1,0 +1,160 @@
+Under the assumptions that the columns of $A$ together with those of $E$ span $\mathbb C^n$, and that the rows of $A$ together with those of $F$ span $\mathbb C^n$ (cf.~Remark~\ref{rem:Complex}), they obtain an explicit inverse of $A+EDF$. 
+Their 
+proof
+uses finite-dimensional Hilbert space tools, in particular adjoints, orthogonal complements, and singular value decomposition.
+They also give an expression for the inverse that does not require singular value decomposition.
+
+The assumptions in their complex setting have natural module-theoretic interpretations, suggesting that rank,  
+orthogonality, and singular value decomposition are not essential to the underlying inversion mechanism.
+The appropriate hypotheses concern kernels, images, direct sum decompositions, and module isomorphisms.
+In this article, we develop this point of view over an arbitrary unital ring.
+
+Throughout this article, unless stated otherwise, let $R$ be a nonzero unital and associative, but not necessarily commutative, ring.
+For $n,k>0$, regard $R^n$ and $R^k$ as free right $R$-modules. Matrices act on column vectors by left multiplication, and we identify a matrix with the corresponding homomorphism of right $R$-modules. Thus it is meaningful to speak of the kernel, image, injectivity, and surjectivity of a matrix. We write $M_{n\times k}(R)$ for the set of $n\times k$ matrices with entries from $R$, $M_n(R):=M_{n\times n}(R)$, $I_n$ for the identity matrix in $M_n(R)$, and $\GL_n(R)$ for the group of multiplication invertible matrices in $M_n(R)$.
+
+Our first main result 
+gives both an invertibility criterion and an explicit inversion formula for $A+EDF$ over an arbitrary unital ring.
+
+\begin{mainthm}\label{thm:Main}
+Let $n\geq k \geq 1$ be integers, and let
+$A\in M_n(R)$,
+$E\in M_{n\times k}(R)$,
+$D\in M_k(R)$,
+and $F\in M_{k\times n}(R).$
+%
+Suppose that the following three conditions hold:
+\begin{enumerate}
+\item[{\rm (P1)}] The restriction
+$F|_{\ker(A)}:\ker(A) \to R^k$ 
+is an isomorphism of right $R$-modules.
+
+\item[{\rm (P2)}] $R^n=\im(A) \oplus \im(E).$
+
+\item[{\rm (P3)}] $E$ is injective.
+\end{enumerate}
+
+\noindent 
+Then $A+EDF \in \GL_n(R)$ if and only if $D \in \GL_k(R)$.
+Moreover, if $D\in \GL_k(R)$, then $(A+EDF)^{-1}=G+XD^{-1}Y,$
+where $G,X,Y$ are the matrices constructed in Lemma~\ref{lem:existenceGXY}.
+\end{mainthm}
+
+The proof is entirely algebraic. No determinant, adjoint, inner product, or singular value decomposition is used.
+
+For arbitrary rings, the injectivity assumption on $E$ is essential: one-sided invertibility need not imply two-sided invertibility, and surjective endomorphisms of finitely generated free modules need not be injective. A natural setting in which the relevant one-sided obstruction disappears is that of stably finite rings. Recall that $R$ is \emph{stably finite} if $M_m(R)$ is directly finite for every $m\geq 1$, i.e. for all $m\geq 1$ and $X,Y \in M_m(R)$, $XY=I_m$ implies $YX=I_m$. 
+In that setting, the hypotheses and conclusion admit a sharper formulation,
+leading to our second main result.
+
+\begin{mainthm}\label{thm:SecondMain}
+Let $R$ be a stably finite ring,
+let $n\geq k \geq 1$ be integers, and let
+$A\in M_n(R)$,
+$E\in M_{n\times k}(R)$,
+$D\in M_k(R)$,
+and $F\in M_{k\times n}(R).$
+Suppose that the following condition holds:
+\begin{enumerate}
+
+\item[{\rm (S1)}] The restriction
+$F|_{\ker(A)}:\ker(A) \to R^k$ 
+is a surjective right $R$-module homomorphism.
+
+\end{enumerate}
+
+\noindent Then $A+EDF \in \GL_n(R)$
+if and only if the following two assertions hold:
+\begin{enumerate}[{\rm (i)}]
+	\item $D \in \GL_k(R)$.
+	\item $R^n=\im(A) + \im(E)$.
+\end{enumerate}
+Moreover, when it exists, the inverse of
+$A+EDF$ is given by 
+$(A+EDF)^{-1}=G+XD^{-1}Y,$
+where $G,X,Y$ are the matrices constructed in Lemma~\ref{lem:existenceGXY}.
+\end{mainthm}
+
+Stable finiteness of $R$ is in fact necessary for the equivalence in Theorem~\ref{thm:SecondMain}
+to hold for all matrix sizes and all matrices satisfying condition (S1) (see Remark~\ref{rem:SF}).
+
+This article is organized as follows.
+In Section~\ref{Sec:ProofA}, we construct the matrices $G$, $X$, and $Y$ and prove Theorem~\ref{thm:Main}.
+Along the way, we record short proofs of the rectangular forms of Jacobson's lemma and Sylvester's determinant identity (see Lemma~\ref{lem:JacobsonRectangular}).
+We also establish another determinant identity 
+(see Proposition~\ref{prop:determinant}).
+Section~\ref{Sec:Examples} provides examples showing that each of the hypotheses in Theorem~\ref{thm:Main} is needed over arbitrary rings.
+In Section~\ref{Sec:ProofB}, we prove the stable finiteness result, Theorem~\ref{thm:SecondMain}.
+Finally, in Section~\ref{Sec:Field} we specialize the theory to 
+matrices with entries in a field
+and 
+prove Corollary~\ref{cor:Field} (see also Remark~\ref{rem:Complex}).
+Thereby we simultaneously generalize, recover and sharpen 
+the main result of Eriksson and Nordqvist \cite[Thm.~2.1]{ErikssonNordqvist2024}.
+
+
+
+\section{Proof of Theorem~\ref{thm:Main}}\label{Sec:ProofA}
+
+In this section, we establish our first main result, Theorem~\ref{thm:Main}.
+We begin by deriving the existence of matrices $G,X,Y$ with certain prescribed properties.
+The following lemma gives a module-theoretic construction of the relations appearing over $\C$ in \cite[Cor.~1]{ErikssonNordqvist2024}.
+
+\begin{lem}\label{lem:existenceGXY}
+Let
+$A\in M_n(R)$,
+$E\in M_{n\times k}(R)$,
+and 
+$F\in M_{k\times n}(R)$.	
+Suppose that the following three conditions hold:
+\begin{enumerate}
+\item[{\rm (P1)}] The restriction
+$F|_{\ker(A)}:\ker(A) \to R^k$ 
+is an isomorphism of right $R$-modules.
+
+\item[{\rm (P2)}] $R^n=\im(A) \oplus \im(E).$
+
+\item[{\rm (P3)}] $E$ is injective.
+\end{enumerate}
+%
+Then there exist matrices
+$G\in M_n(R)$,
+$X\in M_{n\times k}(R)$, and
+$Y\in M_{k\times n}(R)$
+such that
+\begin{displaymath}
+	\begin{array}{lllllll}
+		AX=0, & \quad & GE=0, & \quad & YE=I_k, & \quad & AG+EY=I_n,\\
+		&&&&&& \\
+YA=0, & \quad & FG=0, & \quad & FX=I_k, & \quad & GA+XF=I_n.
+	\end{array}
+\end{displaymath}
+\end{lem}
+
+\begin{proof}
+Using (P1), let $X:R^k\to\ker(A)\subseteq R^n$ be the inverse of $F|_{\ker(A)}$.
+Then $AX=0$ and $FX=I_k$.
+
+We claim that $R^n = \ker(F) \oplus \ker(A)$.
+Clearly, each $v\in R^n$ can be written as $v = (v-XFv)+XFv$.
+Note that $XFv \in \im(X)=\ker(A)$, and $v-XFv \in \ker(F)$ because $F(v-XFv)=Fv-FXFv=Fv-I_k Fv=0$.
+Hence, $R^n = \ker(F) + \ker(A)$.
+Take $w\in \ker(F) \cap \ker(A)$.
+Then $XFw=w$ because $w\in \ker(A)$, and $Fw=0$ because $w\in \ker(F)$. Thus, $w=0$.
+This proves the claim.
+
+Using the above direct sum decomposition, it is easy to see that
+the restriction
+$A_0:=A|_{\ker(F)}:\ker(F)\to \im(A)$
+is both injective and surjective, and hence an isomorphism.
+
+By (P2) and (P3), 
+every $v\in R^n$ can be written as
+$v=a+Ec$ for unique elements $a\in \im(A)$ and $c\in R^k$.
+Define $G : R^n \to R^n$ by
+$G(a+Ec):=A_0^{-1}a.$
+Then $FG=0$ and $GE=0$.
+Also, define $Y : R^n \to R^k$ by $Y(a+Ec):=c$. Then $YA=0$ and $YE=I_k$.
+
+The maps $AG$ and $EY$ are the complementary projections onto $\im(A)$ and $\im(E)$.
+Indeed, for $v=a+Ec$ as above, we have $AGv=a$ and $EYv=Ec$.
+%
+Similarly, writing $v\in R^n$ as $v=u+w$ with $u\in\ker(F)$ and $w\in\ker(A)$, we obtain

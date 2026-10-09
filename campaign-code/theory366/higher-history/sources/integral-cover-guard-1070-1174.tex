@@ -1,0 +1,105 @@
+\end{defi}
+
+\begin{cor}[integral cohomological fillings via expansion constants]\label{cor:exp}
+  Let $\F$ be a subfield of~$\R$, let $k \in \N$, and let $C_*$ be a
+  marked free $\Z$-chain complex. Then:
+  \[ \Xi_k^\Z(C_*)
+  \leq \Xi_k^\F(C_*) + \frac12 \cdot \|\partial_k\| + L_k^\F(C_*).
+  \]
+\end{cor}
+\begin{proof}
+  We only need to unfold the definition of the expansion constant and apply
+  the integral cohomological filling estimate
+  (Proposition~\ref{prop:intcohfill}): 
+
+  Without loss of generality, we may assume that $\Xi_k^\F(C_*)$
+  is finite. 
+  Let $c \in \R$ with~$c > \Xi_k^\F(C_*)$. Let $g \in \Hom_\Z(C_k,\Z)$
+  be in the image of the coboundary operator~$\delta_\Z$ on~$\Hom_\Z(C_*,\Z)$,
+  without out loss of generality let~$g \neq 0$.
+  Then, there exists a cochain~$f \in \Hom_\Z(C_*,\F)$ with
+  \[ \delta_\F f = g
+  \qand
+  |f|_\infty \leq c \cdot |g|_\infty.
+  \]
+  Given~$\varepsilon \in \R_{>0}$, by the integral cohomological filling
+  estimate (Proposition~\ref{prop:intcohfill}), there is an integral
+  cochain~$\widetilde f \in \Hom_\Z(C_*,\Z)$ with
+  $\delta_\Z \widetilde f = \delta_\F f = g$ 
+  and
+  \begin{align*}
+    |\widetilde f |_\infty
+    & \leq
+    |f|_\infty + \frac12 \cdot \|\partial_k\| + L_k^\F(C_*) + \varepsilon
+    \\
+    & \leq c \cdot |g|_\infty
+    + \frac12 \cdot \|\partial_k\| + L_k^\F(C_*) + \varepsilon
+    \\
+    & \leq \Bigl( c + \frac12 \cdot \|\partial_k\| + L_k^\F(C_*) + \varepsilon \Bigr)
+    \cdot |g|_\infty;
+  \end{align*}
+  for the last step, we used integrality of~$g$: If $g \neq 0$,
+  then $|g|_\infty \geq 1$. 
+  Taking $\varepsilon \to 0$ and the infimum over all~$c > \Xi_k^\F(C_*)$
+  proves the claim.
+\end{proof}
+
+We denote the cellular chain complex functor by~$\ccell*$ (marked by
+the bases of open cells) and implicitly use that cellular homology and
+singular homology are naturally isomorphic.
+
+\begin{cor}\label{cor:fincov}
+  Let $X$ be a finite CW-complex, let $p \colon \overline X \to X$ be a
+  finite sheeted covering map, and let $\overline X$ be equipped with
+  the CW-structure induced by~$p$. Let $k \in \N$, let $\F$
+  be a subfield of~$\R$  
+  and assume that $\dim_\F H_k(\overline X;\F) = \dim_\F H_k(X;\F)$.
+  \begin{enumerate}
+  \item
+    Then:
+    \[ L_k^\F\bigl( \ccell*(\overline X) \bigr)
+    \leq L_k^\F\bigl( \ccell*(X) \bigr)
+    \]
+  \item
+    In particular, denoting the cellular boundary operator
+    of the universal covering~$\widetilde X$
+    of~$X$ by~$\widetilde \partial_*$,
+    we obtain:
+    \[ \Xi_k^\Z\bigl(\ccell*(\overline X) \bigr)
+    \leq \Xi_k^\F\bigl(\ccell*(\overline X)\bigr)
+    + \frac12 \cdot \|\widetilde \partial_k\| + L_k^\F\bigl(\ccell* (X)\bigr)
+    \]
+  \end{enumerate}
+\end{cor}
+\begin{proof}
+  % # sheets non-zero
+  \emph{Ad~1.}
+  This is an instance of monotonicity of the lifting volume: 
+  Transfer shows that the induced map~$H_k(p ;\F) \colon H_k(\overline X;\F)
+  \longrightarrow H_k(X;\F)$ is surjective. As both $\F$-vector spaces
+  are finite-dimensional (both CW-complexes are finite) and of the
+  same dimension (by assumption), $H_k(p;\F)$ is an $\F$-isomorphism.
+  The integrality
+  condition is satisfied because $H_k(p ;\F)$ is induced by a continuous map. 
+  Therefore, monotonicity (Proposition~\ref{prop:liftmono})
+  implies that $L_k^\F(\ccell*(\overline X))
+  \leq \| \ccell k(p)\| \cdot L_k^\F(\ccell*(X)) \leq 1 \cdot L_k^\F(\ccell*(X))$. 
+
+  \emph{Ad~2.}
+  We combine the estimate of the first part with
+  Corollary~\ref{cor:exp} and the straightforward
+  estimate~$\|\partial_k^{\cell,\overline X}\| \leq \|\widetilde \partial_k\|$.
+\end{proof}
+
+\begin{rem}[uniformity]\label{rem:expansionindep}
+  The point of the second part of Corollary~\ref{cor:fincov}
+  is that $\frac12 \cdot \|\widetilde \partial_k\| + L_k^\F(\ccell* (X))$ 
+  does not depend on the finite covering~$\overline X$, but only on
+  the base complex~$X$ (and its universal covering). Also, because $X$
+  is a finite CW-complex, both $\|\widetilde \partial_k\|$ and
+  $L_k^\F(\ccell*(X))$ are finite.
+\end{rem}
+
+\begin{example}\label{exa:kazhdan}
+  Let $X$ be a finite connected CW-complex whose fundamental
+  group~$\Gamma$ is Kazhdan. Then, there exists a constant~$c \in \R_{>0}$

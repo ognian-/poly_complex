@@ -1,0 +1,74 @@
+$$T_{k-1}(A+B)\geq T_{k-1}(A)+T_{k-1}(B)\,.$$
+\end{lemma}
+Note that for $k=2$, the Newton tensor $T_1$ is linear. For $k=1$, $T_0=\mathbbm 1$, so superadditivity does not hold.
+\begin{proof}
+    The proof is based on polarization of $k$-th elementary symmetric polynomials as can be found in \cite[p.~964f.]{Garding1959} or \cite[p.~88]{CaseWang2018}, for instance. If $A_i$, $i\in \{1,\dots,k\}$, are symmetric matrices, then $$\sigma_k(A_1,\dots,A_k)\coloneqq \frac 1{k!} \frac{\partial^k}{\partial t_1\dots \partial t_k}\sigma_k(t_1A_1+\dots+t_k A_k)|_{t_1=\dots=t_k=0}\,.$$ In particular, $\sigma_k(A,\dots,A)=\sigma_k(A)$. Since $$D\sigma_k(C)[H]=k\sigma_k(C,\dots,C,H)=\tr(T_{k-1}(C)H)\,,$$ we can evaluate the Newton tensor at a specific state $\rho\in \R^n$ by setting $H=\rho\otimes \rho$. Then we obtain by multilinearity that $$\langle \rho, T_{k-1}(A+B)\rho\rangle =k\sigma_k(A+B,\dots,A+B, \rho\otimes\rho)=k\sum_{j=0}^{k-1}\binom{k-1}j \sigma_k(A^{(j)},B^{(k-1-j)},\rho\otimes\rho)\,,$$ where $C^{(m)}$ denotes the vector of length $m$ with entries $C$. Note that $$\sigma_k(A^{(j)},B^{(k-1-j)},(\rho\otimes\rho)+\varepsilon \mathbbm 1)>0$$ for every $\varepsilon>0$ by \cite[Theorem 5]{Garding1959} as all entries are in $\Gamma_k^+$. Taking the limit $\varepsilon\to 0$ still gives nonnegativity. Hence, we conclude \begin{align*}
+        \langle \rho, T_{k-1}(A+B)\rho\rangle&\geq k\left(\sigma_k(A,\dots, A,\rho\otimes\rho)+\sigma_k(B,\dots,B,\rho\otimes\rho)\right)\\&= \langle \rho, T_{k-1}(A)\rho\rangle+\langle \rho, T_{k-1}(B)\rho\rangle\,,
+    \end{align*}which finishes the proof as $\rho$ was arbitrary.
+\end{proof}
+
+
+With this property, we can now state and prove our main coercivity bound. To this end, we denote
+\begin{equation*}
+E_{k,g}[V]\coloneqq \int_M V^{-n}\sigma_k(B_g(V))\,\mathrm d \vol_g\,.\end{equation*}
+
+\begin{proposition}[Global second order bound]
+\label{prop:glob_W12k}
+    Let $2\leq k<n/2$ and $(M^n,[g])$ be a smooth, closed, and locally conformally flat Riemannian manifold with $k$-admissible metric $g$. If $u\in \mathcal C_k([g])$ and $V=u^{-q/n}$, then there are  $c_{n,k}, C_{g}>0$ such that
+    \begin{equation}\label{eq:global_bound}
+    E_{k,g}[V]- E_{k,g}[1]-D_1E_{k,g}[V-1]\geq  c_{n,k} \left(\int_M|\nabla u|^{2k}\,\mathrm d \vol_g+C_{g}\int_M|\nabla u|^{2}\,\mathrm d \vol_g\right).
+    \end{equation}
+   \end{proposition}
+For fixed $n,k$, $C_g$ depends only on the minimal eigenvalue of $T_{k-1}(g^{-1}A_g)$. If $g$ ranges over a compact smooth family contained in $\Gamma_k^+$, $C_{g}$ can be chosen uniformly in $g$.
+
+\begin{proof}
+In this proof, we use the parametrization $V=u^{-2k/(n-2k)}$. In the formulation \eqref{eq:Schouten_V}, the total $\sigma_k$-curvature is given by $$\int_M  \sigma_k(g_u^{-1}A_{g_u})\,\mathrm d\vol_{g_u}=\int_M V^{-n} \sigma_k(B_g(V))\,\mathrm d\vol_g\,.$$ 
+ We consider the affine interpolation between $g$ and $V^{-2}g$ given by
+\begin{equation*}
+    g_t\coloneqq V_t^{-2}g\qquad \text{with} \quad V_t\coloneqq 1+t(V-1)>0 \,,\quad 0\leq t\leq1\,.
+\end{equation*}
+The whole path $g_t$ is $k$-admissible. Indeed, the Schouten tensor for $V_t$ is \begin{equation*}
+    B_g(V_t)=V_t(1-t) g^{-1}A_g+\frac{tV_t}{V} B_g(V)+\frac{t(1-t)}{2V} |\nabla V|^2\mathbbm 1\,,
+\end{equation*} which is a linear combination of $g^{-1}A_g,B_g(V), \mathbbm 1$ in the convex cone $\Gamma_k^+$ with nonnegative coefficients.
+Since $V_t$ is of the form $1+t\phi$ as in \eqref{eq:Vt} with $\phi=V-1$, we can use the computations from Subsection \ref{subsec:conf_Hess} in terms of $$\mathcal E(t)=\int_M\sigma_k(g_t)\,\mathrm d\vol_{g_t}\qquad \text{and}\qquad  \psi_t=\frac{V-1}{V_t}\,.$$ Hence, the second variation formula 
+\eqref{eq:E''} gives $$
+\mathcal E''(t)\geq (n-2k)
+\int_M T_{k-1} (B_g(V_t))(\nabla_{g_t} \psi_t,\nabla_{g_t} \psi_t)_{g_t} \, \mathrm d\vol_{g_t}\,.$$ where we used the nonnegativity of $\sigma_k(g_t)$. Integrating $\mathcal E''(t)$ then yields
+\begin{align}\notag
+    \mathcal E(1)-\mathcal E(0)-\mathcal E'(0)&=\int_0^1 (1-t)\mathcal E''(t)\,\mathrm dt\\&\geq (n-2k)
+\int_0^1(1-t)\int_M T_{k-1} (B_g(V_t))(\nabla_{g_t} \psi_t,\nabla_{g_t} \psi_t)_{g_t} \, \mathrm d\vol_{g_t}\,\mathrm d t\,.\label{eq:E1E0}
+\end{align} 
+
+To extract the top and second order gradient contribution from the Newton tensor, we write $B_g(V_t)=X+Y+s\mathbbm 1$ with $X\coloneqq V_t(1-t) g^{-1}A_g$, $Y\coloneqq tV_t B_g(V)/V$, and $s\coloneqq t(1-t)|\nabla V|^2/2V$ and apply superadditivity of the Newton tensor; see Lemma \ref{lem:superadd}. Since $T_{k-1}(Y)\geq 0$, $T_{k-1}$ is $(k-1)$-homogeneous, and $T_{k-1}(\mathbbm 1)=\binom{n-1}{k-1}\mathbbm 1$, superadditivity yields
+\begin{equation}\label{eq:T_bdd}
+    T_{k-1}(X+Y+s\mathbbm 1)\geq T_{k-1}(X)+\binom{n-1}{k-1}s^{k-1}\mathbbm 1\,.
+\end{equation} 
+If we use $$\nabla_g \psi_t=V_t^{-2}\nabla_g V\,,\qquad  \mathrm d\vol_{g_t}=V_t^{-n}\mathrm d\vol_{g}\,,\qquad \text{and}\qquad|\nabla_{g_t} \psi_t|^2_{g_t}=V_t^{-2}|\nabla_g V|_g^2$$ and denote by $\mu_g>0$ a lower bound on the bottom of the spectrum of $T_{k-1}(g^{-1}A_g)$ that is  uniform in the basepoint in $M$, then \eqref{eq:E1E0} and \eqref{eq:T_bdd} imply
+\begin{align}
+\notag \mathcal E(1)-\mathcal E(0)-\mathcal E'(0)\geq \ & (n-2k)\mu_g\int_M |\nabla V|_g^{2} \int_0^1(1-t)^k V_t^{k-n-3}\,\mathrm d t\, \mathrm d\vol_{g}
+\\ & +\frac{n-2k}{2^{k-1}}\binom{n-1}{k-1} \int_M |\nabla V|_g^{2k} V^{-(k-1)}\int_0^1t^{k-1}(1-t)^k V_t^{-n-2}\,\mathrm d t\, \mathrm d\vol_{g}\,.\label{eq:E1E0V}
+\end{align} 
+
+Since $\mathcal E(1)-\mathcal E(0)-\mathcal E'(0)$ is the left side of \eqref{eq:global_bound}, it remains to prove that the right side of \eqref{eq:E1E0V} is bounded from below by the right side of \eqref{eq:global_bound}. For this purpose, it suffices to prove that there is a $c_{n,k}>0$ such that the following elementary bounds for the one-dimensional inner integrals in \eqref{eq:E1E0V} given by
+\begin{align}\label{eq:one_int1}
+\int_0^1 (1-t)^k (1-t(1-s))^{k-n-3}\,\mathrm dt&\geq c_{n,k}s^{-\frac nk}\,,\\\label{eq:one_int2}
+\int_0^1 t^{k-1}(1-t)^k (1-t(1-s))^{-n-2}\,\mathrm dt&\geq c_{n,k}s^{k-n-1}
+\end{align} hold, where $s=V(x)$ is evaluated pointwise at $x\in M$. 
+
+We prove both estimates by distinguishing three different cases of $s$. 
+
+If $0<s\leq 1/4$, then we bound the integral from below by its restriction to $1-2s\leq t\leq 1-s$. Then $t\geq 1/2$, $1-t\geq s$, and $1-t(1-s)\leq 3s$, so \begin{align*}
+    \int_{1-2s}^{1-s} (1-t)^k (1-t(1-s))^{k-n-3}\,\mathrm dt&\geq 
+    3^{k-n-3}s^{2k-n-2}\geq 3^{k-n-3}s^{-\frac nk}\,,\\\int_{1-2s}^{1-s} t^{k-1}(1-t)^k (1-t(1-s))^{-n-2}\,\mathrm dt&\geq 2^{-(k-1)} 3^{-n-2}s^{k-n-1}\,.
+\end{align*} Note that $k-n-3<0$ and $2k-n-2=-n/k-(k-1)(n-2k)/k\leq -n/k$. 
+
+If $s\geq 4$, then we bound the integral from below by its restriction to $0\leq t\leq s^{-1}$. Then $1-t\geq 3/4$ and $1-t(1-s)\leq 2$, so \begin{align*}
+\int_{0}^{s^{-1}} (1-t)^k (1-t(1-s))^{k-n-3}\,\mathrm dt&\geq  \left(\frac34\right)^k 2^{k-n-3}s^{-1}\geq \left(\frac34\right)^k 2^{k-n-3}s^{-\frac nk} \,,\\
+    \int_{0}^{s^{-1}} t^{k-1}(1-t)^k (1-t(1-s))^{-n-2}\,\mathrm dt&\geq  \left(\frac34\right)^k 2^{-n-2}\int_0^{s^{-1}}t^{k-1}\,\mathrm dt\geq \left(\frac34\right)^k 2^{-n-2}\frac 1ks^{k-n-1} \,.
+\end{align*} Note that we used $n\geq 2k$ here. 
+
+Finally, if $1/4\leq s\leq 4$, then the quotients of both sides of the respective inequality are each a continuous positive function in $s$ on a compact interval, so they are bounded from below by some constant. This concludes \eqref{eq:one_int1} and \eqref{eq:one_int2}, and therefore \eqref{eq:global_bound} after reparametrization of the conformal factor $V^{-2}=u^{4k/(n-2k)}$.
+\end{proof}
+
+
+

@@ -1,0 +1,66 @@
+\State $x := v$, $\Bar v := 0$
+\For {$i = 1, \dots , r$}
+    \State $q_i := 0$
+\EndFor
+\While {$x \neq 0$}
+    \If {$\operatorname{LM}(x)\; \in \; \operatorname{L}(H)$}
+        \State Choose $g\; \in \; \mathcal H$ such that $\operatorname{LM}(g) | \operatorname{LM}(x)$
+        \State $x := x - \operatorname{lquot}(\operatorname{LT}(x),\operatorname{LT}(g))g$
+    \ElsIf {$\operatorname{LM}(x) \; \in \; \langle\{ \operatorname{LM}(f_1) , \dots , \operatorname{LM}(f_r) \}]$}
+        \State Choose $f_i$ such that $\operatorname{LM}(f_i) |  \operatorname{LM}(x)$
+        \State $q_i := q_i + \operatorname{lquot}(\operatorname{LT}(x),\operatorname{LT}(f_i))$
+        \State $x := x - \operatorname{lquot}(\operatorname{LT}(x),\operatorname{LT}(f_i))f_i$
+    \Else 
+        \State $\Bar v : = \Bar v + \operatorname{LT}(x)$
+        \State $x : = x - \operatorname{LT}(x)$
+    \EndIf
+\EndWhile
+\State \textbf{return} $\bar v$
+\end{algorithmic}
+\end{algorithm}
+
+We can now tackle the issue of the correct Gr\"obner basis of $M$, given a Gr\"obner basis $\Bar B \subset \Bar M$, using \cite[Def. 3.7]{hashemi2021relative}.
+
+\begin{definition}\label{def:relative_gb}
+    Let $I$ be a two-sided ideal of $\mathcal N$ and let $M \subset \mathcal N^m$ be a finitely generated left $\mathcal N$-submodule of a free module containing $I^m$, and let $\mathcal I$ be a Gr\"obner basis of $I^m$. 
+    \begin{itemize}
+        \item A finite set $B \subset M$ such that $B \cap I^m = \emptyset$ is called a \textit{Gr\"obner basis of M relative to $I$} if 
+        \begin{gather*}
+            \langle \{\operatorname{LM}( f_i ) \mid f_i \in B\}]  + \operatorname{L}(\mathcal I) =  \operatorname{L}(M).
+        \end{gather*}
+        \item A finite set of coordinate-wise projections $\{ [f_1], \dots , [f_r]\} \subset \Bar M$ is a Gr\"obner basis of the $\nicefrac{\mathcal N}{I}$-module $\Bar M$ with respect to $>_{\Bar M}$ if the set of canonical lifts $\{ f_1, \dots f_r \}$ is a Gr\"obner basis of the $\mathcal N$-module $M$ relative to $ I$ with respect to $>_M$. 
+    \end{itemize}
+\end{definition}
+
+The following theorem, see \cite[Prop. 3.4,3.6]{hashemi2021relative}, gives us the Gr\"obner basis of $M$ that will be the input of the adapted version of the Schreyer algorithm.
+
+\begin{theorem}\cite{hashemi2021relative}\label{theorem:relative-gb}
+    Let $I$ be a two-sided ideal of $\mathcal N$ and let $M \subset \mathcal N^m$ be a left $\mathcal N$-submodule of a free module, containing $I^m$ and let $\{ h_1, \dots , h_k\}$ be a Gr\"obner basis of $I$. Let  $\{e_1, \dots e_m\}$ be the standard basis of $\mathcal N^m$ and let $B$ be a finite set contained in $M$ such that $B \cap I^m = \emptyset$. Then the following are equivalent:
+    \begin{enumerate}
+        \item $B$ is a Gr\"obner basis of $M$ relative to $I$.
+        \item $B \cup \{ h_i e_j \; | \; 1 \leq i \leq k, 1 \leq j \leq m \}$ is a Gr\"obner basis of $M$.
+    \end{enumerate}
+\end{theorem}
+
+Note that for our ideal $I$ under consideration as defined in \eqref{eq:I}, $\{x_i^2 e_j \; | \; 1\leq i \leq n, 1\leq j\leq m\}$ is a Gr\"obner basis of $I^m$. From the above result, we have that if $\{f_1, \dots, f_r \} \cap I^m = \emptyset$, $\{ \pi_m(f_1), \dots , \pi_m(f_r) \}$ is a left Gr\"obner basis of the $E$-module $\Bar M$ if and only if $$\{f_1,\dots f_r\} \cup \{x_i^2 e_j \; | \; 1\leq i \leq n, 1\leq j\leq m\}$$ is a left Gr\"obner basis of the $\mathcal N$-module $M$.
+
+\subsection{From $\mathcal N$-syzygy to $E$-syzygy}\label{quotient}
+
+We order the lifted Gr\"obner basis of $M$ as $$\mathcal G_M = (f_1, \dots, f_r, b_1, \dots, b_{nm}),$$
+where $b_1, \dots, b_{nm}$ are the ordered generators of $I^m$, see \eqref{eq:gs}.
+By Theorem~\ref{schreyers-theorem}, the result of the syzygy computation is the Gr\"obner basis of 
+$\operatorname{Syz}_{\mathcal N}(\mathcal G_M)\subset \mathcal N^p$ where $p = r + nm$. 
+The following theorem, applied to the PBW case, is the required result to obtain the Gr\"obner basis of $\operatorname{Syz}_E(\mathcal G_E)$, where $\mathcal G_E = \{\pi_m(f_1), \dots \pi_m(f_r) \}$.
+
+\begin{theorem}\cite{hashemi2021relative}\label{thm:nsyztoesyz}
+    The non-zero images of the Schreyer syzygies $\operatorname{Syz}_{\mathcal N}(\mathcal G_M)$ under the map 
+    \begin{equation}\label{eqn:quotient}
+\begin{aligned}
+    %\begin{split}
+    \rho:  \mathcal N^p \rightarrow E^r\\
+    (v_1, \dots , v_r, v_{r+1}, \dots , v_p) \mapsto & ([v_1], \dots, [v_r]).
+    %\end{split}
+\end{aligned}
+\end{equation}
+form a Gr\"obner basis of the module $\operatorname{Syz}_E(\mathcal G_E)$ with respect to the Schreyer ordering $\succ_{\mathcal G_E}$.
+\end{theorem}

@@ -1,0 +1,97 @@
+    For any Schreyer frame $\Xi$ of an $\mathcal N$-module $M$, there exists a Schreyer resolution $\Phi$ of $M$ such that $\Xi = \operatorname{in}(\Phi)$, where $\operatorname{in}(\Phi)$ denotes the sequence of module morphisms 
+    \begin{align*}
+    \xi_i :& F_i \rightarrow F_{i-1}\\
+        &e_j \mapsto \operatorname{LM}(\phi_i(e_j)).
+    \end{align*}
+\end{propn}
+
+The refined Schreyer algorithm relies on Schreyer frame. Given a Gr\"obner basis $\mathcal G$ of $M$, it starts by computing a minimal set of generators of the lead module $\operatorname{L}(\operatorname{Syz}(\mathcal G))$ of $\operatorname{Syz}(\mathcal G) \subset \mathcal N^r$ with respect to the induced Schreyer ordering $\succ_\mathcal G$ on $\mathcal N^r$, see Algorithm~\ref{alg:leadsyz}. We then `lift' each generator of $\operatorname{L}(\operatorname{Syz}(\mathcal G))$ obtained from Algorithm \ref{alg:leadsyz} to get the generators of $\operatorname{Syz}(\mathcal G)$. This is done by computing the tail of each generator term-by-term using  \cite[Def. 4.1]{erocal2016refined}. We denote by $\phi$ the presentation map $\phi: \mathcal N^r \rightarrow \mathcal N^m$ sending the canonical bases $e_i$ to $f_i$.
+\begin{definition}\label{def:lift}
+    The \textit{lift} of a term $s \in$ $\operatorname{L}(\operatorname{Syz}(\mathcal G)) \subset \mathcal N^r$ with respect to $\mathcal G$ and $\succ_\mathcal G$ is a vector $\Bar s \in \mathcal N^r$ such that  $\operatorname{LT}_{\succ_\mathcal G}(\Bar s) = s$ and $\Bar s \; \in \; \operatorname{Syz}(\mathcal G).$
+\end{definition}
+
+\begin{algorithm}
+\caption{LeadSyz}\label{alg:leadsyz}
+\textbf{Input:} An ordered Gr\"obner basis $\mathcal G = ( f_1, \dots f_r )$ of $M$ with respect to a module monomial ordering $>_m$\\
+\textbf{Output:} A minimal monomial generating set of $\operatorname{L}(\operatorname{Syz}(\mathcal G)) \subset F_1 := \mathcal N^r$ with respect to the Schreyer ordering $\succ_{\mathcal G}$.
+\begin{algorithmic}[1]
+\State $S := \emptyset$
+\For {$1 \leq i < j \leq r$}
+    \State $t:= \operatorname{LM}(m_{ji})e_i \in F_1$
+    \For {$s \in S$}
+    \If{ s $|$ t}
+        \State $t := 0$
+        \State \textbf{break}
+    \ElsIf {t $|$ s}
+        \State $S := S \; \backslash \; \{ s\}$
+    \EndIf
+    \EndFor
+    \If{ $t \neq 0$}
+        \State $S : = S \bigcup \{ t\}$
+    \EndIf
+\EndFor 
+\State \textbf{return} $S$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Lifting the Lead Syzygy Module}\label{subsection:lift}
+
+The tails of the S-vectors are computed using the algorithm \texttt{LiftSyz}, which calls the subroutines \texttt{LiftTree} and \texttt{LiftSubtree}. The details of the commutative versions of the algorithms are \cite[Alg. 3, 6, 6a]{erocal2016refined}. In this paper, we focus on the adaptation of this algorithm over $\mathcal N$ and also its parallelisability. 
+\texttt{LiftTree} is applied independently to each generator $s  \in  L(\operatorname{Syz}(\mathcal G))$. 
+
+
+Er\"ocal, Motsak, Schreyer and Steenpass have refined this algorithm by getting rid of terms that are not divisible by any $ f_i \; \in \; \mathcal G$. These terms can therefore be left out as they produce no coefficient in the lifted syzygy. Such terms are defined as follows \cite[Def. 4.2, 4.3]{erocal2016refined}.
+\begin{definition}
+    Let $S \subset M$ be a set of vectors. We say that a term $t \in M$ is a \textit{lower order term with respect to} $S$ if 
+    $$\operatorname{LM}(f) \nmid \operatorname{LM}(t) \; \; \text{for all } f \; \in \; S \backslash \{0\}.$$ 
+\end{definition}
+We denote the sum of the terms in a polynomial $g$ that are of lower order with respect to $S$ as $\operatorname{LOT}(g|S)$. 
+The refined Schreyer Algorithm performs the term-by-term reduction only to the terms of $$g \; := \; \phi(s) - \operatorname{LOT}(\phi(s)|\mathcal G).$$
+
+\begin{definition}
+    For an arbitrary term $q \in \mathcal N^p$, its \textit{subtree lifting} with respect to $\mathcal G$ and $>_m$ is a vector $\bar q \in \mathcal N^p$ such that $\operatorname{LT}_{\succ_{\mathcal G}}(\bar q) = q$ and $\phi(\bar q) - \operatorname{LT}(\phi(\bar q))$ is a sum of lower order terms with respect to $\mathcal G$ and $>_m$.
+\end{definition}
+
+In the following algorithm, $m \operatorname{LT}(f_i) = t$ means equality of terms including sign coefficient, after the monomials are written in standard form, hence accounting for the anti-commutative products.
+
+\begin{algorithm}
+\caption{LiftTree}\label{alg:lifttree}
+\textbf{Input:} An ordered Gr\"obner basis $\mathcal G = (f_1, \dots f_r )$ of $M$ and a term $s \in \;  \operatorname{L}(\operatorname{Syz}(\mathcal G))$. \\
+\textbf{Output:} A lifting $\Bar{s} \in \operatorname{Syz}(\mathcal G)$ with respect to $\mathcal G$ and the Schreyer ordering $\succ_\mathcal G$.
+\begin{algorithmic}[1]
+\State $g := \phi(s)$
+\State $T := \text{set of terms in }(g - \operatorname{LOT}(g | \mathcal G))$
+\State $\Bar{s} := s$
+\For{ all $t \in T$}
+    \State choose a term $-m e_i$ such that $m \operatorname{LT}(f_i) = t$ and $s \succ_\mathcal G me_i$
+    \State $\Bar{s} := \Bar{s} + \texttt{LiftSubtree}(-m e_i)$
+\EndFor
+\State \textbf{return} $\Bar s$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{LiftSubtree}\label{alg:liftsubtree}
+\textbf{Input:} An ordered Gr\"obner basis $\mathcal G = (f_1, \dots f_r )$ of $M$ and a term $s \in \; \mathcal N^r$. \\
+\textbf{Output:} A subtree lifting $\Bar{s}$ of $s$ with respect to $\succ_\mathcal G$.
+\begin{algorithmic}[1]
+\State $g := \phi(s) - \operatorname{LT}(\phi(s))$
+\State $T := \text{set of terms in }(g - \operatorname{LOT}(g | \mathcal G))$
+\State $\Bar{s} := s$
+\For{ all $t \in T$}
+    \State choose a term $-m e_i$ such that $m \operatorname{LT}(f_i) = t$
+    \State $\Bar{s} := \Bar{s} + \texttt{LiftSubtree}(-m e_i)$
+\EndFor
+\State \textbf{return }$\Bar s$
+\end{algorithmic}
+\end{algorithm}
+
+Algorithms \ref{alg:lifttree} and \ref{alg:liftsubtree} give rise to a workflow graph that is a tree, see Figure \ref{treegraph}. The root of the tree is the term $s \; \in \; L(\operatorname{Syz}(\mathcal G))$ that is being lifted. Each term $t = m e_i$, where $f_i \; \in \; \mathcal G$, such that $\operatorname{LM}(m f_i)  $ is a term in $ \phi(s) - \operatorname{LOT}(\phi(s)|\mathcal G)$ is then subtree lifted. This gives us only tail terms of lower order with respect to $\mathcal G$ and $>_m$.
+
+\begin{propn}\label{prop:proof-of-correctness}
+    Algorithms \ref{alg:lifttree} and \ref{alg:liftsubtree} terminate and produce liftings and subtree liftings of terms, respectively. Consequently, Algorithm \ref{alg:liftsyz} returns a Gr\"obner basis of $\operatorname{Syz}(\mathcal{G})$.
+\end{propn}
+\begin{proof}
+
+The proof of correctness follows from the commutative proof in \cite{erocal2016refined} as well as the fact that when written in standard form, the terms $m\operatorname{LT}(f_i)$ and $t$ are equal, including the sign coefficient from the anti-commutative product. This ensures that the lead term is canceled at every vertex in the tree. 
+\end{proof}

@@ -1,0 +1,121 @@
+\section{Globular clocks and execution paths}
+\label{sec:globular}
+
+\subsection{Cellular realizations are saturated clocks}
+
+A \emph{cellular space} here is obtained from a discrete space by transfinite attachments of finite-dimensional closed disks along their boundaries, with the final topology at limit stages.
+
+\begin{lemma}
+\label{lem:cellular-submetrizable}
+Every cellular space admits a continuous injective map into a Hilbert space.  Consequently every retract of a cellular space is submetrizable.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal H$ be the Hilbert direct sum of one copy of $\mathbb R$ for every initial point and one copy of $\mathbb R^{m+1}$ for every attached $m$-disk. The summands are mutually orthogonal. Map the initial points to their distinct unit basis vectors. We construct a continuous injective map at each stage, using only the coordinates assigned to that stage or to earlier stages.
+
+Suppose that a disk $\mathsf{D}^m$ with $m\geq1$ is attached by $a:\mathsf{S}^{m-1}\to Z$ and that $F:Z\to\mathcal H$ has already been constructed.  Write $b=F a$.  Its radial extension to the previously used coordinates is
+\[
+ B(z)=
+ \begin{cases}
+ \|z\|\,b(z/\|z\|),&z\ne0,\\
+ 0,&z=0.
+ \end{cases}
+\]
+Since the domain of $b$ is compact, $C=\sup_{u\in\mathsf S^{m-1}}\|b(u)\|$ is finite. For $z\ne0$,
+\[
+\|B(z)-B(0)\|=\|z\|\,\|b(z/\|z\|)\|\leq C\|z\|\longrightarrow0
+\quad\text{as }z\to0.
+\]
+Thus $B$ is continuous at the origin. In the summand assigned to this disk, add
+\[
+ v(z)=(1-\|z\|)(1,z)\in\mathbb R^{m+1}.
+\]
+Thus the new characteristic map into $\mathcal H$ is $B+v$.  Its boundary value is $b$, because $v$ vanishes on $\mathsf{S}^{m-1}$.  In the interior, its component in this summand is nonzero and determines $z$: its first coordinate determines $1-\|z\|$, and division of the remaining coordinates by this positive number gives $z$.  Therefore distinct interior points remain distinct, and no interior point is identified with an earlier point.  The pushout topology proves continuity.  For a $0$-disk, simply use a new unit coordinate.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ \mathsf S^{m-1}\arrow[r,"a"]\arrow[d,hook]&Z\arrow[d,hook]\arrow[ddr,bend left=20,"F"]&\\
+ \mathsf D^m\arrow[r]\arrow[drr,bend right=15,"B+v"']&Z\sqcup_a\mathsf D^m\arrow[ul,phantom,"\ulcorner",very near start]\arrow[dr,dashed]&\\
+ &&\mathcal H
+\end{tikzcd}
+\]
+
+At a limit ordinal, take the union of the maps already constructed.  It remains injective, and it is continuous by the final topology.  The resulting map into $\mathcal H$ is the required continuous injective map.  If $A$ is a retract of $Z$, its section $A\to Z$ is a continuous injective map; composing with $F$ proves the final assertion.
+\end{proof}
+
+\begin{remark}
+The map in Lemma~\ref{lem:cellular-submetrizable} need not be an embedding. Submetrizability does not require the given topology to be metrizable.
+
+For CW-complexes, submetrizability follows from classical results: every CW-complex is stratifiable \cite[Section~1.3, Exercise~2, p.~33]{MR1074175}, and every stratifiable space is paracompact with a $G_\delta$-diagonal and hence submetrizable \cite[Introduction, (A) and (C), and Lemma~8.2]{BorgesStratifiable}. The radial extension and the additional coordinates which are zero on the boundary of each cell also occur in \cite[proof of Theorem~1.5.15, pp.~46--48]{MR1074175} for locally finite countable finite-dimensional CW-complexes. The proof above applies to arbitrary transfinite cell attachments, with no restriction on the order of the dimensions.
+\end{remark}
+
+Let $\mathcal M$ be the reparametrization category whose objects are the positive real numbers and whose maps $\mathcal M(\ell,\ell')$ are the continuous nondecreasing surjections $[0,\ell]\to[0,\ell']$. Let $\mathcal G\subset\mathcal M$ have the same objects and only the increasing homeomorphisms as maps. Composition is composition of continuous maps, and each space of maps has the $\Delta$-kelleyfication of its relative compact-open topology. In particular, $\mathcal M(1,1)=\Rep$.
+
+For $\mathcal P\in\{\mathcal G,\mathcal M\}$, a \emph{$\mathcal P$-multipointed $d$-space} $A$ is a triple $(|A|,A^0,\mathbb P^{\mathrm{top}}A)$ consisting of an underlying space $|A|\in\Top$, a set of states $A^0\subset|A|$, and a set $\mathbb P^{\mathrm{top}}A$ of continuous maps $\I\to|A|$, called \emph{execution paths}, satisfying the following axioms:
+\begin{enumerate}
+\item Every execution path $x$ satisfies $x(0),x(1)\in A^0$.
+\item If $x$ is an execution path and $\phi\in\mathcal P(1,1)$, then $x\phi$ is an execution path.
+\item If $x,y$ are execution paths with $x(1)=y(0)$, then their normalized composition $x*_Ny$ is an execution path.
+\end{enumerate}
+Constant paths are not required to be execution paths. A morphism $f:A\to B$ is a continuous map $|f|:|A|\to|B|$ such that $|f|(A^0)\subset B^0$ and $|f|\circ x\in\mathbb P^{\mathrm{top}}B$ for every $x\in\mathbb P^{\mathrm{top}}A$. The resulting category is denoted by $\mathcal P\mathsf{dTop}$; see \cite[Section~3]{Moore3}. We use the q-model structures of that paper. In particular, a q-cofibrant object is a retract of a cellular object.
+
+For $\alpha,\beta\in A^0$, the execution-path space $\mathbb P^{\mathrm{top}}_{\alpha,\beta}A$ consists of the execution paths from $\alpha$ to $\beta$, with the $\Delta$-kelleyfication of the relative compact-open topology.
+
+For a space $Z$, the topological globe $\Glob_{\mathcal P}(Z)$ has underlying space
+\[
+\bigl(\{0,1\}\sqcup(Z\times\I)\bigr)/\bigl((z,0)\sim0,\ (z,1)\sim1\bigr),
+\]
+states $0,1$, and execution paths $t\mapsto(z,\phi(t))$ for $z\in Z$ and $\phi\in\mathcal P(1,1)$. For fixed $z$, the path $t\mapsto[z,t]$ is called a \emph{meridian} of the globe. Cellular objects start from a discrete set of states and attach such globes along $\Glob_{\mathcal P}(\mathsf{S}^{n-1})\to\Glob_{\mathcal P}(\mathsf{D}^n)$.
+
+The generating q-cofibrations also include the maps $\varnothing\to\{0\}$ and $\{0,1\}\to\{0\}$ between discrete state spaces. Nevertheless, every cellular object admits the presentation just described; see \cite[Section~4]{GlobularNaturalSystem}. To verify this for either reparametrization category, let $S$ be the final set of states of a cellular decomposition and replace every stage $A_\nu$ by
+\[
+\widehat A_\nu=A_\nu\sqcup_{A_\nu^0}S,
+\]
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ A_\nu^0\arrow[r]\arrow[d]&A_\nu\arrow[d]\\
+ S\arrow[r]&\widehat A_\nu\arrow[ul,phantom,"\ulcorner",very near start],
+\end{tikzcd}
+\]
+where $A_\nu^0$ and $S$ carry the discrete multipointed $d$-space structure. Since pushouts commute, additions and identifications of states become identity maps, whereas globular attachments remain globular attachments. The resulting presentation starts with $S$ and has the same colimit: if the original colimit is $A$, then $A^0=S$ and $A\sqcup_{A^0}S=A$. Thus every q-cofibrant object is a retract of an object with such a globular presentation.
+
+The functor
+\[
+ \Sp:\mathcal M\mathsf{dTop}\longrightarrow\dTop
+\]
+is the left adjoint to the full and faithful functor $\Om$ of \cite[Theorems~3.8--3.9]{GlobularNaturalSystem}.  It preserves the underlying space and generates a directed structure from the execution paths by adding constant paths, taking nondecreasing restrictions and changes of parameter, and concatenating.  A cellular multipointed $d$-space is constructed by globular attachments
+\[
+\begin{tikzcd}
+ \Glob_{\mathcal M}(\mathsf{S}^{n-1})
+ \arrow[r]\arrow[d,hook]
+ & A_\nu\arrow[d]\\
+ \Glob_{\mathcal M}(\mathsf{D}^n)
+ \arrow[r]&A_{\nu+1}\arrow[ul,phantom,"\ulcorner",very near start].
+\end{tikzcd}
+\]
+On underlying spaces, these are disk attachments of dimension $n+1$. These pushouts and colimits, calculated in the category of topological spaces, are $\Delta$-generated. Lemma~\ref{lem:cellular-submetrizable} gives a continuous injective map from each of these spaces to a Hilbert space. They are therefore Hausdorff and belong to either choice of $\Top$. Thus these colimits are also colimits in $\Top$, and Lemma~\ref{lem:cellular-submetrizable} applies to $|A|$.
+
+\begin{lemma}
+\label{lem:change-reparametrizations}
+For a $\mathcal G$-multipointed $d$-space $A$, let $A^{\mathcal M}$ have the same underlying space and states and execution paths
+\[
+ \{x\phi\mid x\in\mathbb P^{\mathrm{top}}A,\ \phi\in\Rep\}.
+\]
+This construction is left adjoint to the forgetful functor from $\mathcal M$-multipointed $d$-spaces to $\mathcal G$-multipointed $d$-spaces. It preserves cellular and q-cofibrant objects.
+\end{lemma}
+\begin{proof}
+The displayed family is closed under $\mathcal M$-reparametrization. It is closed under normalized composition because
+\[
+ (x\phi)*_N(y\psi)=(x*_Ny)\theta,
+ \qquad
+ \theta(t)=
+ \begin{cases}
+ \frac12\phi(2t),&0\leq t\leq\frac12,\\
+ \frac12+\frac12\psi(2t-1),&\frac12\leq t\leq1.
+ \end{cases}
+\]
+The map $\theta$ is continuous and nondecreasing, with endpoints $0,1$. Substitution gives
+\[
+((x*_Ny)\theta)(t)=
+\begin{cases}
+x(2\theta(t))=x(\phi(2t)),&0\leq t\leq\frac12,\\
+y(2\theta(t)-1)=y(\psi(2t-1)),&\frac12\leq t\leq1,

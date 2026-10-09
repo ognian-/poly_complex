@@ -1,0 +1,43 @@
+\begin{lemma}[Simultaneous rounding]\label{lem:rounding}
+There is an absolute constant $c>0$ with the following property. Let $M$ be a finite matroid on $S$, let $x\in P_M$, and let $A_1,\ldots,A_q\subseteq S$, where $q\ge2$. If $x(A_i):=\sum_{s\in A_i}x_s\le L$ for every $i$, then $M$ has a base $B$ such that $|B\cap A_i|\le c(L+\ln q)$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Apply swap rounding and put $X_i:=|B\cap A_i|$ and $\mu_i:=\mathbb E[X_i]=x(A_i)\le L$. If $\mu_i=0$, then $X_i=0$ almost surely; otherwise the Chernoff bound gives $\Pr[X_i\ge t]\le(e\mu_i/t)^t$ for $t\ge\mu_i$~\cite[Corollary~1.2]{ChekuriVondrakZenklusen2010}. Taking $t=6(L+\ln q)$ yields $\Pr[X_i\ge t]\le(e/6)^t\le q^{-2}$. The union bound proves the claim with $c=6$.
+\end{proof}
+
+\section{From weighted average charge to low congestion}\label{sec:marginals}
+
+We first treat connected simple graphs. For such a graph $G$, let $\mathfrak B(G)$ be the finite set of all simple-cycle bases of $G$.
+
+\begin{lemma}[Linear-programming duality]\label{lem:minimax}
+Let $G$ be a connected simple graph on $n\ge2$ vertices. There is a probability distribution $p=(p_{\Bas})_{\Bas\in\mathfrak B(G)}$ such that $\sum_{\Bas\in\mathfrak B(G)}p_{\Bas}\ch_{\Bas}(e)\le a\log n$ for every $e\in E(G)$, where $a$ is the constant from \cref{thm:rizzi}.
+\end{lemma}
+
+\begin{proof}
+For an edge $e$ and a basis $\Bas$, set $a_{e,\Bas}:=\ch_{\Bas}(e)$. Linear programming duality gives
+\begin{equation}\label{eq:minimax}
+\max_w\min_{\Bas\in\mathfrak B(G)}\sum_e w_ea_{e,\Bas}
+=\min_p\max_e\sum_{\Bas\in\mathfrak B(G)}p_{\Bas}a_{e,\Bas},
+\end{equation}
+where $w$ ranges over probability distributions on $E(G)$ and $p$ over probability distributions on $\mathfrak B(G)$. For every $w$, \cref{thm:rizzi} gives a basis with $\sum_e w_ea_{e,\Bas}=\sum_{C\in\Bas}w(C)\le a\log n$. Hence the left-hand side of \eqref{eq:minimax} is at most $a\log n$, and the right-hand side yields the required distribution.
+\end{proof}
+
+\begin{remark}\label{rem:fh-shortcut}
+After the first arXiv version~\cite{Knauer2026v1} appeared, a shorter route to \cref{lem:minimax} was brought to our attention. The construction of Freedman and Hastings~\cite[proof of Lemma~A.0.2]{FreedmanHastings2021} already gives a distribution with expected charge $O(\log n)$ at every edge. Indeed, fix $e\in E(G)$ and put $f=e$. Until $f$ is deleted, replace it by the new edge whenever a degree-two vertex incident with $f$ is suppressed. Each Case~3 cycle containing $f$ deletes $f$ with conditional probability $\Omega(1/\log n)$, while Case~2A contributes at most one occurrence, since it also deletes $f$. This estimate needs no upper degree bound. Their distribution can therefore be used directly in \cref{prop:simple-connected}, bypassing the weighted theorem and linear programming duality. We retain the original proof because it has already led to the algorithmic application described in the introduction.
+\end{remark}
+
+We now use the matroid structure of cycle bases. Let $\mathcal S(G)$ be the set of simple cycles of $G$, represented by their incidence vectors in $\Z(G)$. Linear independence over $\F_2$ defines a vector matroid $M_G$ on ground set $\mathcal S(G)$, whose bases are precisely the simple-cycle bases of $G$; see~\cite[Theorem~3.10]{KavithaEtAl2009}.
+
+\begin{proposition}\label{prop:simple-connected}
+There is an absolute constant $C_0$ such that every connected simple graph $G$ on $n\ge2$ vertices satisfies
+$\bn(G)\le C_0\log n$.
+\end{proposition}
+
+\begin{proof}
+If $G$ is a tree there is nothing to prove, so assume that $G$ contains a cycle. Let $\Bas$ be a random cycle basis sampled from the distribution in \cref{lem:minimax}, and for every $C\in\mathcal S(G)$ put $x_C:=\Pr(C\in\Bas)$. Since $\Bas$ is always a base of $M_G$, $x=\mathbb E[\mathbf 1_{\Bas}]\in P_{M_G}$. For each graph edge $e$, let $A_e:=\{C\in\mathcal S(G):e\in C\}$. Then
+\[
+x(A_e)=\sum_{C\ni e}x_C=\mathbb{E}[\ch_{\Bas}(e)]\le a\log n.
+\]
+Write $m=|E(G)|$. Apply \cref{lem:rounding} to $M_G$ and the sets $(A_e)_{e\in E(G)}$. We obtain a base $\Bas'$ of $M_G$, hence a simple-cycle basis of $G$, with $\ch_{\Bas'}(e)=O(\log n+\ln m)$ for every $e\in E(G)$. Since $G$ is simple, $m\le\binom n2$, and therefore $\ln m=O(\log n)$.
+\end{proof}

@@ -1,0 +1,201 @@
+become $(1+d,2-d)$, target cylinders are complete, and both rectangle
+families have gaps at least $D^{-3}$.  Thicken by $[-1/4,1/4]$,
+lift to height $4i$, use linear middle scale
+$\mu_i=1+(D^{-d_i}-1)\theta$, and descend.  Padding smaller than
+$D^{-3}/4$ separates all phases.  Repeating the pulse, zero on
+$[0,1/12]$ and $[11/12,1]$, gives periodicity from zero without
+loading.  At a nonhalting branch's lift and descent the first
+coordinate is greater than one; during the middle transfer the
+particle's third coordinate is exactly $4i$, outside $(-1,1)$.
+Thus even a horizontal route passing over the observation box cannot
+cause a false visit.  The integer samples and the compiler invariant
+prove halting equivalence.  The record count and pointer site $n+3$
+recover absolute indexing at checkpoints.
+
+For uniqueness apply Lemma~\ref{lem:b-comparison}(iii).
+The explicit compactly supported smooth field lies in $CH^4\cap C^1H^2$
+on every finite interval and has pressure zero.  The competing class
+in the theorem is precisely case (iii), including its distributional
+$CL^2$ gradient.  Lemma~\ref{lem:b-gradient} cancels that gradient
+against the solenoidal velocity difference without introducing a pressure
+$L^2$ norm.  Thus the velocity and pressure gradient are unique, while
+pressure itself remains free up to a time-dependent spatial constant.
+Proposition~\ref{prop:bb-late-logclock} gives the stated
+decaying alternative.
+\end{proof}
+
+\subsection{A flagged head and two-pass parking}
+\label{sec:bb-two-pass-parking}
+
+\begin{theorem}\label{thm:bb-two-pass-parking}
+For any machine and finitely specified initial tape, an effective
+smooth force on $\R^3$, periodic from time zero, with one compact
+spatial support and bounded mixed derivatives, realizes the event
+\[
+ \exists t\ge0:\quad X(t;0)\in(-6,-4)\times(-1,1)\times(-1,1)
+ \quad\Longleftrightarrow\quad\text{halting}.
+\]
+The zero-data velocity is unique among classical smooth solutions
+with bounded $u,\nabla u$, $u\in C H^2\cap C^1L^2$ and $p\in C L^2$
+on every finite interval.  The prescribed solution has uniformly
+bounded kinetic energy.
+\end{theorem}
+\begin{proof}\label{proof:bb-two-pass-parking}
+Merge terminal states into $q_\dagger$, send missing instructions
+there by a stay step, and add a fresh initial state $q_*$, with no
+incoming instruction, which writes back and stays while entering
+the old initial state.  For each normalized nonterminal rule
+$r=(q,a)\mapsto(p_r,b_r,d_r)$ use cell letters
+\[
+ (w,h,j)\in\Gamma:=\mathcal A\times
+ (\{\circ,\star\}\sqcup\{[r]:r\in\mathcal R\})\times\{0,1\},
+\]
+where $\mathcal A$ is the work alphabet and $\mathcal R$ is the
+finite set of normalized instruction labels. Thus $\Gamma$ includes
+all three tracks.
+The complete table, with $h\ne\star$ wherever $h$ occurs, is
+\[
+\begin{array}{lll}
+ M_q:(a,h,1)&\mapsto A_r:(b_r,h,0),d_r,\\
+ A_r:(w,h,0)&\mapsto R_r:(w,h,1),1,\\
+ R_r:(w,h,0)&\mapsto R_r:(w,h,0),1,\\
+ R_r:(w,\star,0)&\mapsto B_{p_r}:(w,[r],0),1,\\
+ B_q:(w,\circ,0)&\mapsto L_q:(w,\star,0),-1,\\
+ L_q:(w,h,0)&\mapsto L_q:(w,h,0),-1,\\
+ L_q:(w,h,1)&\mapsto M_q:(w,h,1),0.
+\end{array}
+\]
+The destination fixes the incoming displacement.  The record index
+recovers the first row's old work pair; a flag distinguishes the
+entries into $R_r$; a record distinguishes the entries into $B_q$;
+a written frontier distinguishes entry and loop into $L_q$;
+and entry into $M_q$ is the unique cell-preserving last row.
+This proves the full one-cell inverse conditions.
+
+Initialize the sole flag at zero and the sole frontier at three,
+with empty history elsewhere.  At ready step $k$, only the work
+head $i$ is flagged, records occupy $3,\ldots,k+2$, and the frontier
+is $e_k=k+3$.  The work rule clears the flag and moves to
+$j=i+d_r\le e_k-2$, which is unflagged even for $d_r=0$.
+It is flagged anew; the scan logs at $e_k$, advances the pointer,
+returns, and preserves the ready flag.  The two loop lengths are
+$e_k-j-1$ and $e_k-j$, with five other rules, for a total
+$2(e_k-j)+4$.  Thus all scans terminate and ready halting is exact.
+
+Use odd digits in base $K=2|\Gamma|+2$, initial fractions $x_*,y_*$,
+and state offsets $a_{M_{q_*}}=0$, $a_{M_{q_\dagger}}=-5$, and
+$4,8,12,\ldots$ for the others.  The code
+$(a_s-x_*+x,y-y_*,0)$ starts at zero.  Lemma~\ref{lem:bb-onecell}
+gives $N$ full rectangle maps with scales $\lambda_i\in\{K^{-1},1,K\}$;
+thicken by $[-1/4,1/4]$.  The entire terminal block is inside the
+observation box because $0<x_*,y_*<1$.  Every nonterminal block is
+in $x_1>-1$.  Eventually constant tails are rational even for an
+arbitrary finitely specified initial tape, and the pointer and record
+count recover its absolute head position at ready checkpoints.
+
+For the required two-pass geometry, let $g$ be the minimum of one
+and all positive separating coordinate gaps in either planar family,
+and set $\epsilon=g/20$.  Choose
+\[
+ C=20+\max(\{0\}\cup\{\text{right endpoints of source and target boxes}\}),
+ \qquad S_i=(C+4i,0,0).
+\]
+In a first pass give each source four consecutive slots: lift by ten,
+translate above $S_i$, descend, and reshape there by the linear
+reciprocal scale.  In a second pass give each parked box three slots:
+lift by ten, translate above its target, and descend.  The total is
+$7N$ slots, and every source is gone before a target is filled.
+Widths remain at most one.  Source gaps protect the first lift,
+parking spacing protects strain and parking moves, target gaps protect
+delivery, and travel height separates every horizontal transfer from
+resting boxes.  These inequalities remain strict under $2\epsilon$
+padding.  Applying Lemma~\ref{lem:bb-curl} in chronological order
+fixes every stationary box and gives the exact full-box map to the
+moving one.  Thus overlapping source and target families cause no
+interference.
+
+Repeat the flat-ended template from zero and take its residual.
+The integer sampling induction gives the table execution.  In a
+nonhalting run every endpoint box lies in $x_1>-1$; translations
+interpolate corresponding endpoint points, strain occurs far to the
+right, and waiting leaves the point fixed.  The entire two-pass path
+therefore remains in $x_1>-1$.  A terminal sample lies inside the
+observer.  This proves the event for all times.
+
+For the exact pressure class use Lemma~\ref{lem:b-comparison}(iv).
+The prescribed compactly supported smooth velocity satisfies the
+reference $CH^2\cap C^1L^2$ and bounded-gradient conditions.  The
+competing velocity has precisely these bounds and a $CL^2$ pressure
+representative, as that case requires.  Its cutoff argument uses the
+pressure itself, with error $CR^{-1}\|p\|_2\|u-U\|_2$, and assumes
+no extra integrability of its derivative.  The lemma gives velocity
+uniqueness; the $L^2$ pressure representative is then zero.
+Compact support and
+bounded derivatives of the prescribed velocity give its uniform
+energy bound and its global material flow.
+\end{proof}
+
+
+\subsection{A two-cell append and its guarded inverse}\label{bc:two-cell-section}
+Use Lemma~\ref{lem:bb-window-compiler} with initial frontier $r_0=1$,
+renaming Ready, Go and Back as $M,R,L$ and $(E,P)$ as
+$(\perp,\star)$. The track order is work, mark, history.
+The Ready history coordinate and the marked Back row remain unrestricted;
+the unmarked Back row tests precisely the right-neighbor history.
+Thus the full table, not only its initialized execution, is identical.
+At checkpoint $n$, its frontier is $p_n=1+n>h_n$, where $h_n$ is
+the work-head position, and the exact cycle length is $2(1+n-h_n)+1$.
+Lemma~\ref{lem:bb-window-rectangles} applies with
+$(a,b)=(1,2)$: the complete allowed triple fixes both history writes,
+and its full image has prefix lengths $(1+e,2-e)$.
+
+\begin{theorem}[Guarded cylinders in a torus chart]\label{bc:guarded-torus}
+On the unit torus, the fixed label $(1/8,0,0)$ and the strip
+$\{x:x_1\pmod1\in(-1/4,0)\}$ realize halting by a general mean-zero
+force with zero initial velocity and pressure. It is periodic after time
+one and all its mixed derivatives are bounded. The torus comparison
+class gives uniqueness.
+\end{theorem}
+\begin{proof}\label{bc:guarded-torus-proof}
+Let $a$ be the augmented alphabet size and $k$ the control count in
+Lemma~\ref{lem:bb-window-compiler}. Use zero-blank base $B=2a$, and enumerate
+nonterminal and terminal states with positive integer indices $j\ge1$
+and first-coordinate offsets respectively
+$L_0+3j$ and $-L_0-3j$, where $L_0=4k+ka^3+10$.
+Refinement by triples gives at most $N=ka^3$ branches. Their source
+prefix lengths are $(1,2)$ and image lengths $(1+e,2-e)$, so the
+smallest possible grid gap is $B^{-3}$. If $P_i,Q_i$ are lower corners,
+the branch map is
+$Q_i+\diag(B^{-e_i},B^{e_i})(y-P_i)$.
+
+Choose three flat ramps $\alpha,\beta,\gamma$, active respectively in
+$(1/8,1/4)$, $(3/8,5/8)$ and $(3/4,7/8)$. Set
+\[
+ c_i(t)=((1-\beta)P_i+\beta Q_i,\ i(\alpha-\gamma)),
+ \quad l_i=1-\beta+\beta B^{-e_i}.
+\]
+The moving rectangle has side lengths $l_i B^{-1}$ and
+$l_i^{-1}B^{-2}$. Use a physical padding
+$\varepsilon=B^{-3}/4$ around each moving rectangle in three dimensions.
+During ascent and descent the planar endpoint gaps separate these
+neighborhoods; during the affine phase the unit height gaps separate them.
+Use Lemma~\ref{lem:bb-curl} for the paths
+$c_i+\diag(l_i,l_i^{-1},1)(y-(P_i,0))$ and sum the disjoint fields.
+The first coordinate is an endpoint convex combination even though the
+paths are based at lower corners rather than centers. All supports lie
+in $[-2L_0,2L_0]^3$, by the definitions of $L_0$ and $N$.
+
+Scale by $\rho=1/(32L_0)$, so the repeated mechanism is supported in
+$[-1/16,1/16]^3$. Load the fixed label $(1/8,0,0)$ to the scaled
+rational input code by a moving translation with cutoff radius $1/32$;
+its support stays in $(-1/4,1/4)^3$. For a nonterminal initial code,
+the entire first coordinate during loading is positive, and subsequent
+nonterminal branches have first coordinate greater than $1/32$.
+Terminal codes have first coordinate less than $-1/32$. Hence the stated
+strip detects exactly terminal entry, including initial halting, without
+any wraparound artifact. Periodize the compact curl fields and recompute
+the force at physical $\nu$. Mean zero, bounded derivatives and comparison
+follow from Lemma~\ref{bc:analytic}.
+\end{proof}
+
+\subsection{A filled half-line and mean-corrected vertical motion}

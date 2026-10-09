@@ -1,0 +1,176 @@
+--- a/apoly/theory367_ports.py
++++ b/apoly/theory367_ports.py
+@@ -108,10 +108,9 @@
+         for name, values in identities.items() for key,fn in values.items() if callable(fn)}
+ 
+ 
+-def _verify_author():
+-    if _AUTHORS is None: _initialize()
+-    if not exact_equal(_contract(), _CONTRACT):
+-        raise ValueError('author contract identity changed')
++def _author_memory_check():
++    if _AUTHOR_FAILED: raise ValueError('failed authored runtime; fresh initialization required')
++    if _AUTHORS is None: raise ValueError('authored runtime has not completed initialization')
+     for name, module in _MODULES.items():
+         if sys.modules.get(name) is not module:
+             raise ValueError('actual author module identity changed: ' + name)
+@@ -128,6 +127,23 @@
+                   if not key.startswith('__') and (frozen := _constant(value)) is not None}
+         if actual != _CONSTANTS[name]:
+             raise ValueError('actual mathematical constants changed: ' + name)
++
++
++def author_invariants():
++    """Cheap memory seal; the owner's authorized pin snapshot handles file checks."""
++    global _AUTHOR_FAILED
++    try:
++        _author_memory_check()
++    except BaseException:
++        _AUTHOR_FAILED = True
++        raise
++
++
++def _verify_author():
++    if _AUTHORS is None: _initialize()
++    if not exact_equal(_contract(), _CONTRACT):
++        raise ValueError('author contract identity changed')
++    author_invariants()
+ 
+ 
+ def verify_author():
+--- a/apoly/theory367_services.py
++++ b/apoly/theory367_services.py
+@@ -10,20 +10,50 @@
+ from theory365_services import verify as verify_parent, pins as parent_pins
+ import theory367_ports as ports
+ 
+-DEPENDENCY_PATH='theory367-runtime-dependencies.json'
+-DEPENDENCY_SHA='f8bdbae85335398f8b534c8b169b3d56cb3dabe90ea2bf585d16d5e9af0f9d02'
++DEPENDENCY_PATH='theory367-runtime-dependencies-v2.json'
++DEPENDENCY_SHA='PENDING'
+ SERVICE_PATH='apoly/theory367_services.py'
+ RECEIVERS=MappingProxyType({name: (getattr(ports, name), *sorts) for name, sorts in ports.PORTS.items()})
+ _PORT_CALLABLES=MappingProxyType({name:getattr(ports,name) for name in
+-    ('verify_author','_verify_author','_contract','_initialize','canonical','exact_equal','_constant',
++    ('verify_author','_verify_author','author_invariants','_author_memory_check','_contract','_initialize','canonical','exact_equal','_constant',
+      'integer','rational','_keys','_compute','receive','moment_poly','nygaard','clock','reachability')})
+ _PORT_CODES=MappingProxyType({name:fn.__code__ for name,fn in _PORT_CALLABLES.items()})
++_SERVICE_FAILED=False
++_SEALED_ACTIVATION=(DEPENDENCY_PATH,DEPENDENCY_SHA,SERVICE_PATH,ports.AUTHOR_CONTRACT_PATH,
++                    ports.AUTHOR_CONTRACT_SHA,dict(ports.PORTS))
+ 
+ 
+-def verify():
++def _memory_check():
++    if _SERVICE_FAILED: raise ValueError('failed finite service runtime; fresh initialization required')
++    if (DEPENDENCY_PATH,DEPENDENCY_SHA,SERVICE_PATH,ports.AUTHOR_CONTRACT_PATH,
++            ports.AUTHOR_CONTRACT_SHA,dict(ports.PORTS)) != _SEALED_ACTIVATION:
++        raise ValueError('finite service activation or sort identity changed')
++    if any(getattr(ports,name) is not fn for name,fn in _PORT_CALLABLES.items()):
++        raise ValueError('finite parser/guard/adapter callable identity changed')
++    if any(getattr(ports,name).__code__ is not code for name,code in _PORT_CODES.items()):
++        raise ValueError('finite parser/guard/adapter callable code changed')
++    if any(getattr(ports,name) is not row[0] for name,row in RECEIVERS.items()):
++        raise ValueError('finite adapter callable identity changed')
++    for name,(fn,code) in _SERVICE_FUNCTIONS.items():
++        if globals().get(name) is not fn or fn.__code__ is not code:
++            raise ValueError('finite service callable identity or code changed: '+name)
++    ports.author_invariants()
++
++
++def runtime_invariants():
++    global _SERVICE_FAILED
++    try:_memory_check()
++    except BaseException:
++        _SERVICE_FAILED=True
++        raise
++
++
++def _verify():
++    if _SERVICE_FAILED: raise ValueError('failed finite service runtime; fresh initialization required')
+     verify_manifest(DEPENDENCY_PATH, DEPENDENCY_SHA)
+     verify_parent()
+     ports.verify_author()
++    runtime_invariants()
+     manifest=json.loads((ROOT/DEPENDENCY_PATH).read_text())
+     for key, expected in (('automatic_promotions',0), ('new_native_rules',4),
+                           ('new_native_interfaces',4), ('native_rules',427), ('native_interfaces',439)):
+@@ -41,12 +71,15 @@
+         raise ValueError('sole declared service activation required')
+     if sha256(source.replace(active, "DEPENDENCY_SHA='PENDING'", 1).encode()).hexdigest() != reviewed['sha256']:
+         raise ValueError('service changed beyond reviewed digest activation')
+-    if any(getattr(ports, name) is not row[0] for name, row in RECEIVERS.items()):
+-        raise ValueError('finite adapter callable identity changed')
+-    if any(getattr(ports,name) is not fn for name,fn in _PORT_CALLABLES.items()):
+-        raise ValueError('finite parser/guard/adapter callable identity changed')
+-    if any(getattr(ports,name).__code__ is not code for name,code in _PORT_CODES.items()):
+-        raise ValueError('finite parser/guard/adapter callable code changed')
++    runtime_invariants()
++
++
++def verify():
++    global _SERVICE_FAILED
++    try:_verify()
++    except BaseException:
++        _SERVICE_FAILED=True
++        raise
+ 
+ 
+ def pins():
+@@ -88,3 +121,7 @@
+ def nygaard(packet): return _call('nygaard', packet)
+ def clock(packet): return _call('clock', packet)
+ def reachability(packet): return _call('reachability', packet)
++
++
++_SERVICE_FUNCTIONS=MappingProxyType({name:(globals()[name],globals()[name].__code__) for name in
++    ('verify','_verify','runtime_invariants','_memory_check','pins','_call','moment_poly','nygaard','clock','reachability')})
+--- a/apoly/theory367_search_extension.py
++++ b/apoly/theory367_search_extension.py
+@@ -26,7 +26,7 @@
+         if file_sha(ROOT/ref['path']) != ref['sha256']:
+             raise ValueError('changed inherited dependency manifest: '+ref['path'])
+     runtime=manifest['runtime_dependency']
+-    if runtime['path'] != 'theory367-runtime-dependencies.json' or file_sha(ROOT/runtime['path']) != runtime['sha256']:
++    if runtime['path'] != 'theory367-runtime-dependencies-v2.json' or file_sha(ROOT/runtime['path']) != runtime['sha256']:
+         raise ValueError('changed finite service dependency boundary')
+     source=(ROOT/backend_path).read_text()
+     active="EXTENSION_SHA='"+expected+"'"
+--- a/apoly/theory367_live_search_current.py
++++ b/apoly/theory367_live_search_current.py
+@@ -35,7 +35,7 @@
+ from continuation_search_extension import extension_pins as previous_extension_pins
+ from theory367_interfaces import engine as native_engine, SPECS as NEW_NATIVE_SPECS
+ from theory365_interfaces import SPECS as INHERITED_NATIVE_SPECS
+-from theory367_services import verify as verify_services, pins as service_pins
++from theory367_services import verify as verify_services, pins as service_pins, runtime_invariants as service_invariants
+ from theory269_live_search import catalogue
+ from verified_pin_snapshot import (
+     FilesystemThreatGuard, SnapshotRejected, VerifiedPinSnapshot)
+@@ -156,7 +156,7 @@
+                     automatic_receiver_adapter=False, proposal_service_extension=False,
+                     full_contract_inventory=deepcopy(self.mechanism_inventory),
+                     advisory_mechanism_candidates=self.mechanisms.search(question,limit),semantic_execution=False)
+-                result['reviewed_literal_finite_ports']=dict(contract='theory367-operational-contract-v1.json',
++                result['reviewed_literal_finite_ports']=dict(contract='campaign-code/theory367/runtime-prep/operational-contract-v1.json',
+                     ports=[dict(name=row[0],input_sort=row[1],output_sort=row[2]) for row in NEW_NATIVE_SPECS],
+                     input_inferred_from_question=False,SourceCard_cast=False,automatic_promotions=0)
+                 result['continuation_authority_boundary']=dict(main_integration='theory367-main-integration.md',
+@@ -270,12 +270,17 @@
+         self._sealed_source_parent = self._current365_source.parent
+         self._sealed_source_parent_query = self._current365_source.parent.query
+         self._sealed_family_portfolio = self._current365_source.family_portfolio
++        self._sealed_service_invariants = (service_invariants,service_invariants.__code__)
+         self._sealed_activation = (EXTENSION_PATH, EXTENSION_SHA, BACKEND_PATH,
+                                    CONTEXT_PATH, EXTERNAL_PATH, MECHANISM_PATH, deepcopy(CURRENT))
+ 
+     def _runtime_invariants(self):
+         if self._closed or self._failed:
+             raise SnapshotRejected('closed or failed live instance')
++        if (service_invariants is not self._sealed_service_invariants[0]
++                or service_invariants.__code__ is not self._sealed_service_invariants[1]):
++            raise SnapshotRejected('finite service invariant callable changed')
++        service_invariants()
+         if self.config != self._sealed_config:
+             raise SnapshotRejected('configured data identity changed')
+         if (EXTENSION_PATH, EXTENSION_SHA, BACKEND_PATH, CONTEXT_PATH,

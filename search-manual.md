@@ -1,60 +1,97 @@
-# Search operator manual — current Theory366
+# Search operator manual — current Theory367
 
-Use `apoly/theory366_search.py` with `search-current.json`. Current immutable snapshots are `theory366-search-current-v2.json` and `theory366-search-manual-v2.md`. The completed mathematical watch and eleven tested recipes remain frozen under v1, with identical backend, data, capabilities and command text. Current atlas is the qualified Theory366 manifest-v2; grammar and coordinates are Theory366. Native423 rules/435 interfaces and the three Theory365 finite rational arithmetic ports are unchanged; this campaign adds zero native ports and31 written schemas with executor=None.
+Use `apoly/theory367_search.py` with `search-current.json`. Immutable snapshots
+are `theory367-search-current-v2.json` and this manual. The actual current atlas,
+grammar and coordinate delta are Theory367, extending the qualified Theory366
+data. Native totals are427 rules/439 interfaces: the inherited three Theory365
+finite ports plus four new supplied-input interfaces. There are32 new written
+mechanism contracts and32 written grammar schemas, separately from the four
+native declarations. Automatic promotions remain zero.
 
-Run from the repository root:
+Run from the repository root. Each line below is a complete operational recipe;
+actual receipts are required under `campaign-code/theory367/` before closure.
 
 ```bash
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py info
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py query 'primitive CM7 graph surface divisor switch' --limit 4
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py query '1210.3921' --limit 4
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py query '2502.10483' --limit 4
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py coordinates --id coord-t366-cover-truncated-cohomology --limit 2
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py grammar --output-sort OriginalClockVariationalArguments365 --limit 4
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py interfaces --output-sort MarkedGEMMapMetricArithmetic365 --given campaign-code/theory365/runtime-prep/examples/t365-sampling-inputs.json --limit 2
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py native --request campaign-code/theory365/runtime-prep/examples/t365-sampling-request.json --given campaign-code/theory365/runtime-prep/examples/t365-sampling-inputs.json --execute --goal campaign-code/theory365/root/cli/operator-goals-v2/t365-sampling-live-goal.json --reviewer 'root finite arithmetic validation' --evidence 'independent literal rational input and full expected arithmetic result' --checker-budget 1
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py native --request campaign-code/theory365/runtime-prep/examples/t365-metric-request.json --given campaign-code/theory365/runtime-prep/examples/t365-metric-inputs.json --execute --goal campaign-code/theory365/root/cli/operator-goals-v2/t365-metric-live-goal.json --reviewer 'root finite arithmetic validation' --evidence 'rational phases and retained angular addresses' --checker-budget 1
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py native --request campaign-code/theory365/runtime-prep/examples/t365-variational-request.json --given campaign-code/theory365/runtime-prep/examples/t365-variational-inputs.json --execute --goal campaign-code/theory365/root/cli/operator-goals-v2/t365-variational-live-goal.json --reviewer 'root finite arithmetic validation' --evidence 'literal affine deck marking and independent rational result' --checker-budget 1
-./campaign-code/theory361/run-python.sh apoly/theory366_search.py mechanisms --state campaign-code/theory358/search/cli-state-pinned-v2.json --round-id T366.documented-recipe --limit 2
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py info
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py query 'integral marked Milnor valuation flags truncated cohomology' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py query '2604.03062v1' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py coordinates --id coord-t366-cover-truncated-cohomology --limit 2
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py grammar --output-sort FiniteProjectiveNygaardCones367 --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py interfaces --output-sort FiniteProjectiveNygaardCones367 --given campaign-code/theory367/runtime-prep/examples/t367-nygaard-inputs.json --limit 2
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py native --request campaign-code/theory367/runtime-prep/examples/t367-nygaard-request.json --given campaign-code/theory367/runtime-prep/examples/t367-nygaard-inputs.json --execute --goal campaign-code/theory367/runtime-prep/examples/t367-nygaard-live-goal.json --reviewer 'Theory367 independent finite operator reconstruction' --evidence 'separately reconstructed literal operands, complete expected result, fixed independent live AST' --checker-budget 1
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py native --request campaign-code/theory367/runtime-prep/examples/t367-moment-request.json --given campaign-code/theory367/runtime-prep/examples/t367-moment-inputs.json --execute --goal campaign-code/theory367/runtime-prep/examples/t367-moment-live-goal.json --reviewer 'Theory367 independent finite operator reconstruction' --evidence 'separately reconstructed literal operands, complete expected result, fixed independent live AST' --checker-budget 1
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py native --request campaign-code/theory367/runtime-prep/examples/t367-clock-cosine_nonlumpability-request.json --given campaign-code/theory367/runtime-prep/examples/t367-clock-cosine_nonlumpability-inputs.json --execute --goal campaign-code/theory367/runtime-prep/examples/t367-clock-cosine_nonlumpability-live-goal.json --reviewer 'Theory367 independent finite operator reconstruction' --evidence 'separately reconstructed literal operands, complete expected result, fixed independent live AST' --checker-budget 1
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py native --request campaign-code/theory367/runtime-prep/examples/t367-reachability-request.json --given campaign-code/theory367/runtime-prep/examples/t367-reachability-inputs.json --execute --goal campaign-code/theory367/runtime-prep/examples/t367-reachability-live-goal.json --reviewer 'Theory367 independent finite operator reconstruction' --evidence 'separately reconstructed literal operands, complete expected result, fixed independent live AST' --checker-budget 1
+./campaign-code/theory361/run-python.sh apoly/theory367_search.py mechanisms --state campaign-code/theory358/search/cli-state-pinned-v2.json --round-id T367.documented-recipe --limit 2
 ```
 
-`query` preserves every inherited Source arm, full original question context, source-card branch and literal-intent guard. It also returns `reviewed_receiver_mechanisms`:27 root-reviewed written techniques with actual receiver operands, guards, full proof pins and remaining tests. This branch retrieves research recipes with zero native checker calls; it does not infer inputs or execute a mathematical construction. Thirteen external cards retain explicit version addresses; new official diagonal/Maslov and Floer foundations are separately scoped. All mirrored corpus bytes remain read-only. Broad lexical matches and bounded query rejection are not mathematical no-path claims.
+`query` is discovery retrieval with zero native checker calls. Its
+`raw_source_result` preserves the inherited source arms. The new
+`reviewed_metadata_families` arm exposes every eligible scored metadata row before
+the cap. Only exact reviewed copies of the same registered question share a
+display family. Selection retains top1 and the first occurrence of each family;
+every sibling, score, guard, proof pin and selection reason remains available.
+Unreviewed records remain individual occurrence groups. This improves visibility
+without declaring mathematical equivalence. The export covers the complete
+eligible metadata arm; other source branches retain their original export scopes.
 
-The actual CM7 nodal model retains marked H1 and regular Hodge frames; its cusp map still loses H1. Full nearby normalization is[C7], while raw central is[C7]+L. The integral Fermat point/line middle projector retains choices and is not automatically deck-invariant. Actual329 graph planes are vertical characteristic2 only in the tested family. Hermitian descent excludes two gluing cosets; the last parity premise remains. Universal genus2 cycle independence stays candidate-only. Standing329/octic/KS and physical native/integral/MHS maps remain missing.
+Exact original questions retrieve `retained_question_context`, with all63 parent
+bodies/tests and full history/receiver references. Source operands remain literal
+and uninterpreted. All704 receiver-specific passes and32 science admissions are
+addressed by `theory367-commitment-adjudication-v1.json`. Later actual watches are
+closure evidence; they are not retroactive first-origin discovery evidence.
 
-The original infinite-mean clock now has certified Psi quadrature and terminating compact C1 density/score and actual-strip complex-moment algorithms. Practical high-dimensional cubature and certified random semantics remain debt. Normal ancillary entropy approximation requires the actual order omega<=MomegaE; unrestricted-state entropy continuity is rejected. The branch-controlled spectral gap is an exact scoped result, separate from optimal entropy and Ricci-flow. The actual Fermat cube metric supplies bounded common-selection likelihood and entropy; an actual sigma-preserving originalpoly/Gamma/RDIC channel remains required.
+`reviewed_portable_native_contracts` retrieves the32 written recipes in
+`theory367-mechanism-contracts-v1.json`. It does not execute them. This new source
+inventory is separate from the callable inherited `mechanisms` proposal service
+with56 reviewed portable contracts. The15 selected external cards preserve the
+13 inherited cards and add the pinned projective Raynaud foundation and actual
+Milnor-symbol definition. Mirrored September/October/OpenAI sources remain
+read-only. Source-card retrieval never supplies a native input.
 
-Work2 has the sharp formula for the whole nonnegative centered eighteen-leaf three-star family. All84 initial rays have exact local certificates; global phases/mixed signs/general multistar remain open. Every finite-depth integral exterior resolution has a kernel construction; the actual native Tor81 obstruction prevents a nonflat transfer. Full initialized rational checkpoints decode absolute head/history, while prescribed-force/native maps remain absent. Smooth dense germ observers preserve flat functions/inverses without deciding full EML or germ equality. The general five lift retains264 seam faces/144 target residuals.
+The original complex now has a written injective integral graded-ring map
+retaining all95 classes into an explicitly degree-truncated actual Milnor ring.
+Its valuation flags and untruncated hostile remain marked. Ordinary moment target
+maps still lose80 classes, and their91-parameter module choices are not ring
+splittings. Higher finite projective Nygaard geometry, corrected weighted CM7
+resolutions, Hermitian numerical saturation, initialized complete history, general
+five/seven fillers and practical original-clock analysis are scoped written or
+computational results. Full Hodge/Floer/building/solid-limit clients and native
+cochain/metric/state adapters remain pending. Written results are not labelled
+native merely because their recipes are searchable.
 
-The actual closed moment carrier is globally a product and has relative Maslov4/common potential0 under declared Floer foundations. Product HF rank4/Kunneth/quilt/continuation and response maps remain targets. Literal index-two F3 cover and degree4 inseparable graded-Milnor comparison preserve their coefficient guards. Positive-dimensional formalP1 first-cut Nygaard and derived/Rees controls do not supply higher cuts, infinite towers or solid/native bridges.
+The four new native interfaces require exact envelopes
+`{input_sort, packet, expected_goal}` and a complete type-sensitive independent
+expected result. Their meanings and guards are in
+`theory367-operational-contract-v2.json`:
 
-`native` plans unless execution supplies an independent literal goal, reviewer, evidence and checker budget. The three inherited envelopes remain exactly `{input_sort, packet, expected_goal}`. They compute finite rational sampling/metric/variational arithmetic only; no analytical, stochastic or geometric proof executes. The listed live goals retain both constructed/obstructed statuses declared by the inherited request translator; direct native-engine examples retain their distinct narrower goal shape. SourceCard is not a native input. See the unchanged [Theory365 port/goal qualification](theory365-operator-examples-qualification-v1.json).
+| Interface | Exact bounded output | Material guard |
+|---|---|---|
+| `marked-moment-poly-cellular-construction` | Marked matrices, lost cycles, cups and retained91 choices | Literal permutation/orientation/root and all complement parameters |
+| `finite-projective-nygaard-cones` | Finite free/torsion scalar cones and maps | Actual prime/domain;512-bit output guard before exponentiation; arithmetic specialization distinguished from geometry |
+| `original-weighted-angular-exact-arithmetic` | Order bound, trial ceiling or cosine generator comparison | Declared branch producer/global positive weight bounds; variance guard applies to trial only; event mass is not a floor |
+| `initialized-ready-history-reachability` | Full initialized history and microstep/endpoint certification | Mandatory separately supplied initialization; bounded exact raw rational strings and positive capped resources |
 
-Metadata verification requires trusted non-restorable Linux change metadata/process/kernel and no adversarial writer. Complete SHA authorization precedes the first current seal; changed signatures are hashed stably, mismatch poisons, and there is no autoheal/reseal. Full-SHA remains callable. Current primary range and overlay qualification is [frozen separately](theory366-current-metadata-qualification-v1.json); old records are retained unchanged. Actual current watch/CLI evidence is saved under campaign-code/theory366/postchange and review/runtime. Defaults, callable native services, written research recipes and historical pilots remain distinct. Automatic promotions=0.
+`native` plans by default. Execution requires an independently supplied live AST
+goal, reviewer, evidence and checker budget. The live goal includes the declared
+constructed/obstructed statuses; it differs from a direct native-engine goal.
+The examples freeze goals separately, not by extracting them from the issued
+envelope. A local resource stop is unknown, not mathematical unreachability or a
+geometric obstruction. Analytical inversion, probability sampling, Floer counts,
+Milnor equality and Hodge realization do not execute through these finite ports.
 
+Metadata verification retains the trusted local Linux process/kernel and
+non-restorable change-metadata assumptions. Every initial expected pin is fully
+hashed. Changed signatures receive a stable SHA check; a mismatch or changed
+callable/code/policy poisons the instance permanently. Restoring old bytes or
+helpers never heals it. Strict full-SHA remains callable. This is not arbitrary
+filesystem equivalence or protection from an adversary who controls the trusted
+process and its stored seals.
 
-## Outputs during a live metadata-verified search
-
-Pre-create an unpinned child directory for results before constructing the live
-search instance. While it is open, write results only inside such a child that
-contains no pinned evidence. The route guard checks ancestor-directory metadata:
-creating or removing a sibling filename beside pinned evidence can reject the
-instance even when every pinned file's bytes are unchanged. Editing pinned
-inputs, committing or changing Git metadata also requires closing the instance
-first. Complete all output-directory preparation before a fresh instance's full
-SHA authorization; a failed instance stays failed and cannot be resealed.
-
-Theory366 preserved the actual directory-route rejection, its fourteen completed
-queries and the closed instance. A quiet fresh instance reauthorized the complete
-expected pin map, continued those unchanged results without replay. A subsequent 33-term new-result
-watch exceeded the inherited source-slot query limit of 32 distinct shlex terms.
-That closed failure and all 207 completed receipts were retained; the final fresh
-instance used a 22-term semantic watch for the same full mathematical question
-and completed the remaining 33 calls without replay. Full question/context and
-guard records remain intact. Use at most 32 distinct shlex terms for federated
-queries; a rejected lexical watch is not a mathematical no-path result. See [the failure](campaign-code/theory366/postchange/failed-instance-v1.json)
-[the lexical failure](campaign-code/theory366/postchange/failed-instance-v2.json),
-and [the complete continuation](campaign-code/theory366/postchange/current-v3/receipt.json).
-This is an operational qualification of the existing guard, with no changed
-mathematical data, registry, backend or authority boundary. The eleven command
-recipes above are byte-for-byte identical to the tested frozen v1 recipes.
+Pre-create an unpinned output child and all necessary paths before initializing a
+live search. While it is open, write only there; creating sibling names beside
+pinned evidence, changing inputs, committing or modifying Git metadata can reject
+the instance. Close it before such changes. Federated queries have a32-distinct-
+shlex-term bound. Lexical rejection and bounded no-path results do not imply a
+mathematical impossibility. Prior qualified manuals, failed instances and source
+guards remain immutable historical evidence; this manual records current defaults.

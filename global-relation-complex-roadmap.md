@@ -9728,3 +9728,8 @@ CM11 all-power rational divisor generation and the full CM15 Jacobian's exceptio
 Theory371 publishes49 reviewed records, bringing the current reviewed arm to174. Full CM15 exceptional targets now have a saturated basis and actual factor/polarization invariants; normal S-range clock entropy, whole inverse-Mellin parameters, complete zero-star Work2 radii and an actual global EML Hamiltonian whole-box flow are completed local inputs. Free-window trace/recovery, torus descent, flat heat and source coefficient guards are preserved as bounded obstructions. These feed actual cycle/state/chain/force/response comparisons in the COMPLETE402-facet/1609-binding successor, retaining all63 original questions and46 source actions. All15 hard gates remain open; Source427/439 and training ESS0 stay unchanged. The fourth campaign closes by the enclosing synthesis commit; actual clean closure and the four-campaign chain synthesis are recorded separately.
 
 See [Theory371 synthesis](theory371-synthesis-v1.md), [validation](theory371-validation-v1.json) and [complete successor](planning/after-theory371/scope-v1.json).
+
+
+## Completed four-campaign chain Theory368–371
+
+All four campaigns have actual synthesis commits and clean checkpoints, with each successor consuming its predecessor's validated frontier. The final complete scope retains402 facets/1609 bindings,63 original questions and46 source actions. [Chain synthesis](theory368-371-synthesis-v1.md) and [actual validation](theory368-371-chain-validation-v1.json) connect the compiler, original poly/object/EML, Work2, normal RDIC/Gamma/Fox-H and guarded history advances without closing missing benchmark/native maps. The current reviewed arm has174 records. A fifth campaign is not opened by this record.

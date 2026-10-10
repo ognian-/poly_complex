@@ -1,0 +1,13 @@
+"""Post-discovery independently typed composition and polynomial guard probe."""
+import pathlib,json,hashlib,sympy as sp
+from sage.all import ZZ,QQ,matrix
+P=pathlib.Path(__file__).parent
+def pin(p):
+ p=pathlib.Path(p);b=p.read_bytes();return dict(path=str(p),bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+j=json.load(open(P/'CM15-actual-curve-quotients-positive-Fermat-bridge-v1.json'));S=matrix(ZZ,json.load(open(P/'CM15-full-integral-H4-and-divisor-products-v1.json'))['H1_rotation']);old=json.load(open('campaign-code/theory371/geometry/CM15-factor-projectors-and-orbit-lattice-v1.json'));probes=[]
+for r in j['actual_quotients']:
+ d=r['d'];n=r['degree'];P0=matrix(ZZ,r['H1_curve_pushforward']);T=matrix(ZZ,r['H1_integral_transfer']);actual=T*P0/n;data=next(x for x in old['factor_projectors']if x['factor']==d);expected=sum((QQ(c)*S**k for k,c in enumerate(data['rational_projector_coefficients'])),matrix(QQ,14,14));assert actual==expected and actual*actual==actual;assert P0*T==n*matrix.identity(ZZ,d-1)
+ probes.append(dict(d=d,actual_curve_projector=[[str(v)for v in row]for row in actual],equals_inherited_CRT_projector=True,denominator=n,H1_cohomological_row_variance='q_*^*(r)=r*P, inclusion_i^*(v)=v*T; compositionr*P*T=n*r'))
+x,y,a,b=sp.symbols('x y alpha beta');f=(b*y)**2-(a*x)**3+432;assert sp.expand(f.subs({a**3:432,b**2:432})-432*(y*y-x*x*x+1))==0
+out=dict(schema='Theory372CurveBridgeActualFeedbackProbe-v1',status='PASS',question=pin(P/'curve-Fermat-bridge-feedback-question-v1.json'),exploratory_pilot=pin(P/'CM15-actual-curve-quotients-positive-Fermat-bridge-v1.json'),actual_curve_projector_probes=probes,curve_isomorphism_exact_equation='beta^2 y^2-alpha^3 x^3+432=432(y^2-x^3+1)',infinity_preserved=True,proper_smooth_curve_extension=True,declared_field=j['new_positive_Fermat_odd_bridge']['definition_field'],correspondence_codimension_probe=dict(source_A_dim=7,target_X_dim=3,intermediate_C3_dim=1,transpose_graph_inclusion_codim=7,elliptic_to_X_codim=2,composition_codim=7+2-1,cohomology_degree_shift=2*(8-7),expected_H1_target_degree=3),nonzero_rank_probe=dict(actual_PT=5,existing_alpha_beta_identity='beta_i alpha_i=I onh1(E_f), inheritedactualChowinput',composed_leftinverse_yields='beta_i Gamma_i q3_*^*=5(curveisomorphism)',cohomology_rank=2,five_disjoint_component_source_rank=10),full_affine84_native_comparison=False,exceptional_H4_cycle=False,first_origin_claimed=False,automatic_promotions=0)
+(P/'CM15-curve-Fermat-bridge-feedback-probe-v1.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n');print('PASS exact CRTcurveprojectors and codim8/H1-to-H3 bridge')

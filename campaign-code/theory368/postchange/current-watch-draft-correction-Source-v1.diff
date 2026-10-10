@@ -1,0 +1,15 @@
+--- runtime-supplement-source-draft-v2.py
++++ runtime-supplement-source-draft-v3.py
+@@ -215,10 +215,11 @@
+                     questions=deepcopy([
+                         q for q in supplemental_questions
+                         if q['question'] == question
++                        or q['id'] == question
+                         or any(b['original_question'] == question
+                                for b in q['parent_bindings'])]),
+                     supplement=SUPPLEMENT_PATH,
+-                    matching='exact supplemental or exact original bound parent question')
++                    matching='exact supplemental question body, exact supplemental question ID, or exact original bound parent question')
+                 result['current_root_adjudication'] = ADJUDICATION_PATH
+                 result['current_source_context_manifest'] = SOURCE_CONTEXT_PATH
+                 result['reviewed_external_source_candidates'] = self.external.query(question, limit)

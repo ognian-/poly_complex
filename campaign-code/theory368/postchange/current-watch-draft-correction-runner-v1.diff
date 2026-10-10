@@ -1,0 +1,133 @@
+--- current-watch-draft-run-v3.py
++++ current-watch-draft-run-v4.py
+@@ -49,7 +49,7 @@
+             deck['root_scientific_adjudication'] == plan['root_scientific_adjudication'] and
+             len(requests) == deck['original_request_count'] + deck['root_scientific_request_count'] + deck['additional_request_count'],
+             'Complete original293/scientific44 requests changed')
+-    preparer = runpy.run_path(str(OWN / 'current-watch-draft-prepare-v4.py'))
++    preparer = runpy.run_path(str(OWN / 'current-watch-draft-prepare-v5.py'))
+     additional = deck.get('additional_metadata_portfolio')
+     rebuilt = preparer['inventory'](additional['path'] if additional else None)
+     require(rebuilt == deck and additional == inputs.get('additional_metadata_portfolio'),
+@@ -69,11 +69,63 @@
+     return ready, plan, inputs, cfg, warm, spec, deck
+ 
+ 
++def context_pin_snapshot(ready_path, ready, plan, inputs, deck):
++    """Capture exact referenced repository evidence before metadata activation.
++
++    Follow the request containers and the explicitly consumed portfolios/reviews.
++    Every repository pin embedded in those documents is rechecked at the end.
++    Corpus/external cache witnesses are separate inherited/external checks; this
++    function does not import modules or open arbitrary pinned source PDFs.
++    """
++    refs, containers = {}, {}
++
++    def collect(value):
++        if isinstance(value, dict):
++            if {'path', 'bytes', 'sha256'} <= set(value):
++                p = Path(value['path'])
++                if not p.is_absolute() and '..' not in p.parts:
++                    ref = {k: deepcopy(value[k]) for k in ('path', 'bytes', 'sha256')}
++                    require(p.as_posix() == ref['path'], 'Nonliteral repository context pin')
++                    require(ref['path'] not in refs or refs[ref['path']] == ref,
++                            'Conflicting referenced context pins: ' + ref['path'])
++                    refs[ref['path']] = ref
++            for key, item in value.items():
++                if key != 'existing_closed_warm_cache':
++                    collect(item)
++        elif isinstance(value, (list, tuple)):
++            for item in value:
++                collect(item)
++
++    def container(ref):
++        collect(ref)
++        if ref['path'] not in containers:
++            value = pinned(ref)
++            containers[ref['path']] = value
++            collect(value)
++        return containers[ref['path']]
++
++    collect(pin(ready_path))
++    for value in (ready, plan, inputs, deck):
++        collect(value)
++    container(deck['original_portfolio'])
++    container(plan['root_scientific_adjudication'])
++    extra = deck.get('additional_metadata_portfolio')
++    if extra:
++        portfolio = container(extra)
++        container(portfolio['descriptor'])
++        container(portfolio['root_supplement_adjudication'])
++    for request in deck['requests']:
++        container(request['full_context']['manifest'])
++    #Scope aliases resolve through pinned registries in the complete request
++    #containers; their referenced bytes are checked, without replaying old work.
++    for ref in refs.values():
++        verify(ref)
++    return [deepcopy(ref) for ref in refs.values()]
++
++
+ def run(ready_path):
+     ready, plan, inputs, cfg, warm, spec, deck = validate_ready(ready_path)
+-    required = plan['canonical_data_pins'] + plan['code_pins'] + [plan['actual_inputs'],
+-        plan['inventory'], plan['public_definition_spec'], plan['family_map'], plan['configuration'],
+-        plan['publication'], plan['installed_search'], plan['closed_current_operator'], plan['old_complete_Source293']]
++    required = context_pin_snapshot(ready_path, ready, plan, inputs, deck)
+     freeze = C['output_write']('freeze.json', dict(schema='Theory368PostpublicationMetadataFreeze-v1',
+         automatic_promotions=0, started_utc=C['now'](), plan=pin(ready['plan']['path']), ready=pin(ready_path),
+         configuration=plan['configuration'], actual_backend=cfg['backend'], publication=plan['publication'],
+@@ -85,6 +137,7 @@
+     lease, connection = None, None
+     initial, final, failure = None, None, None
+     results = []
++    hash_checks, query_attempts, query_returns, end_pin_checks = 0, 0, 0, 0
+     started = time.perf_counter()
+     try:
+         #The actual current owner is already closed. Take the existing read-only
+@@ -121,10 +174,13 @@
+                 if identity in index.rows:
+                     lookup[identity] = deepcopy(family)
+         initial = public['seal'](index)
++        hash_checks += 1
+         require(initial == plan['expected_complete_metadata_index_digest'],
+                 'Current standalone metadata index differs from actual closed operator')
+         for number, request in enumerate(deck['requests'], 1):
++            query_attempts += 1
+             actual = public['metadata_query'](index, lookup, request['query'], 4)
++            query_returns += 1
+             raw = C['output_write']('queries/' + request['kind'] + '/' + request['identity'] + '.json.gz',
+                 dict(schema='Theory368ActualPostpublicationMetadataRaw-v1', status='PASS',
+                     automatic_promotions=0, actual_backend=cfg['backend'], configuration=plan['configuration'],
+@@ -142,9 +198,11 @@
+             if number % 25 == 0 or number == len(deck['requests']):
+                 print('CHECKPOINT current368 metadata ' + str(number) + '/' + str(len(deck['requests'])), flush=True)
+         final = public['seal'](index)
++        hash_checks += 1
+         require(initial == final, 'Complete rows/features/postings/concepts changed during metadata run')
+         for ref in required:
+             verify(ref)
++            end_pin_checks += 1
+         for key in ('database', 'entry_owner', 'cache_owner', 'lease'):
+             C['verify_external'](warm[key])
+     except BaseException as exc:
+@@ -168,11 +226,17 @@
+         completed_requests=len(results), request_count=len(results), requests=results,
+         pending_request_ids=[r['request_id'] for r in deck['requests'] if r['request_id'] not in {x['request_id'] for x in results}],
+         unexpected_error_branches=[] if failure is None else [failure], uncaptured_branches=0 if success else len(deck['requests'])-len(results),
+-        initial_complete_index_digest=initial, final_complete_index_digest=final, complete_index_hashes_run=2,
++        initial_complete_index_digest=initial, final_complete_index_digest=final, complete_index_hashes_run=hash_checks,
++        referenced_context_pins=required, referenced_context_pin_count=len(required),
++        referenced_context_pin_checks_at_start=len(required), referenced_context_pin_checks_at_end=end_pin_checks,
++        all_referenced_context_pins_reverified=success and end_pin_checks == len(required),
+         full_Source_calls=0, full_Source_instances=0, Source_or_owner_module_imports=0,
+-        standalone_public_metadata_query_calls=len(results), native_checker_calls=0, native_constructor_calls=0,
++        standalone_public_metadata_query_calls=query_attempts, standalone_public_metadata_query_returns=query_returns,
++        captured_metadata_query_results=len(results), native_checker_calls=0, native_constructor_calls=0,
+         model_calls=0, cache_mirror_or_canonical_writes=0, metadata_owner_instantiations=0,
+-        all_raw_eligible_pools_preserved=success, top1_preservation_checked=True, exact_display_family_groups_preserved=True,
++        all_raw_eligible_pools_preserved=success, top1_preservation_checked=success, exact_display_family_groups_preserved=success,
++        captured_top1_check_count=len(results), captured_display_family_check_count=len(results),
++        failed_batch_checkpoint_permanent=failure is not None,
+         logical_metadata_query_bindings=deck['logical_metadata_query_bindings'],
+         additional_metadata_query_bindings=deck['additional_metadata_query_bindings'],
+         first_origin_claimed=False, source_verification_or_mathematical_construction_claimed=False,

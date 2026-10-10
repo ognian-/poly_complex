@@ -1,0 +1,110 @@
+--- publication-late-backlog-extension-v2.py
++++ publication-late-backlog-extension-v3.py
+@@ -28,6 +28,35 @@
+  't368-later-completed-Heisenberg-class3-augmentation-section-obstruction']
+ OLD_COUNTS = dict(nodes=136, edges=276, higher_cells=0, proof_routes=115, residual_signatures=115)
+ LATE_COUNTS = dict(nodes=3, edges=16, higher_cells=0, proof_routes=3, residual_signatures=3)
++
++#Exact already frozen prepublication Source inputs; no success is inferred.
++SOURCE293_INPUT_PINS = {
++    "freeze": {
++        "bytes": 1736,
++        "path": "campaign-code/theory368/scope-design/runs/full-source-v1/freeze.json",
++        "sha256": "a7b4767cc2e95e33c4d1d2b531c8849f8fe0e8dc1c64d169b586e67e4b60c628"
++    },
++    "portfolio": {
++        "bytes": 951507,
++        "path": "campaign-code/theory368/scope-design/prospective-portfolio-v2.json",
++        "sha256": "2c3dac7cebbe319ddfc064aa2e3c0d9683cfd36083744b034686cb04a30cc96d"
++    },
++    "ready": {
++        "bytes": 4200,
++        "path": "campaign-code/theory368/scope-design/source-ready-v2.json",
++        "sha256": "cffb9768372eb198d8c525c03be0e936efb77f194ffe413fabbfd6a2ba3e9e09"
++    },
++    "runtime_configuration": {
++        "bytes": 12241,
++        "path": "theory368-prepublication-search-configuration-v1.json",
++        "sha256": "57ac7ce8499b4df341d846a9855d6ff9c4a67689e015223269127f0b672ea5fd"
++    },
++    "runtime_review": {
++        "bytes": 5051,
++        "path": "campaign-code/theory368/root/runtime-review-v1.json",
++        "sha256": "d11a4f739be30c8f1730b8edf186c6d6c7c204766fc8da022ad9423044c4b3a5"
++    }
++}
+ 
+ def require(value, message):
+     if not value: raise ValueError(message)
+@@ -141,15 +170,50 @@
+             seal.get('closed_owners_receipt') == closed_pin and seal.get('full_source293') == closed.get('full_source293'),
+             'Actual exact root late execution seal required')
+     full=json.loads(verified(closed['full_source293'],read_bytes))
+-    require(full.get('status') == 'PASS' and full.get('request_count') == full.get('expected_request_count') == 293 and
++    require(full.get('schema') == 'Theory368CompactProspectivePortfolio-v1:ExecutionReceipt' and
++            full.get('status') == 'PASS' and full.get('request_count') == full.get('expected_request_count') == 293 and
+             full.get('all_actual_owners_closed') is True and
+             full.get('all_frozen_requests_executed_with_complete_branch_capture') is True and
+-            full.get('automatic_promotions') == 0 and full.get('native_constructor_calls') == 0 and
++            full.get('automatic_promotions') == 0 and
++            full.get('native_checker_calls') == full.get('native_constructor_calls') == 0 and
++            full.get('uncaptured_branches') == 0 and
+             full.get('actual_backend') == 'theory368_batch_planned_live_search' and
+             not full.get('pending_request_ids') and not full.get('unexpected_error_branches') and
+             len(full.get('requests',[])) == 293 and len({r['request_id'] for r in full['requests']}) == 293,
+             'Actual complete qualified full293 receipt required')
+-    verified(full['portfolio'],read_bytes); verified(full['freeze'],read_bytes)
++    require(full.get('portfolio') == SOURCE293_INPUT_PINS['portfolio'] and
++            full.get('freeze') == SOURCE293_INPUT_PINS['freeze'] and
++            full.get('runtime_configuration') == SOURCE293_INPUT_PINS['runtime_configuration'] and
++            full.get('runtime_review') == SOURCE293_INPUT_PINS['runtime_review'],
++            'Full293 does not bind the exact frozen actual v2 runtime inputs')
++    frozen = {key:json.loads(verified(ref,read_bytes)) for key,ref in SOURCE293_INPUT_PINS.items()}
++    portfolio, freeze = frozen['portfolio'], frozen['freeze']
++    expected_ids = [r['request_id'] for r in portfolio['requests']]
++    require(portfolio.get('request_count') == len(expected_ids) == len(set(expected_ids)) == 293 and
++            [r['request_id'] for r in full['requests']] == expected_ids,
++            'Full293 must retain the exact ordered original v2 request inventory')
++    require(freeze.get('schema') == 'Theory368CompactProspectivePortfolio-v1:ExecutionFreeze' and
++            freeze.get('automatic_promotions') == 0 and
++            all(freeze.get(key) == SOURCE293_INPUT_PINS[key] for key in
++                ('portfolio','ready','runtime_configuration','runtime_review')) and
++            freeze.get('scope') == portfolio['authoritative_scope'] and
++            freeze.get('complete_contexts') == portfolio['complete_retained_contexts'],
++            'Full293 freeze does not bind the qualified complete original contexts')
++    ready, cfg, review = frozen['ready'], frozen['runtime_configuration'], frozen['runtime_review']
++    require(ready.get('authorized_by') == '/root' and ready.get('portfolio') == SOURCE293_INPUT_PINS['portfolio']['path'] and
++            all(ready.get(key) is True for key in ('root_ready','blind_ready','source_runner_authorized',
++                'immutable_inputs_and_code_reviewed','optimized_runtime_reviewed')) and
++            ready.get('runtime_configuration') == SOURCE293_INPUT_PINS['runtime_configuration'] and
++            ready.get('runtime_review') == SOURCE293_INPUT_PINS['runtime_review'] and
++            cfg.get('backend') == full['actual_backend'] and
++            cfg.get('current_context_publication') == 'theory367-publication.json' and
++            cfg.get('default_search_changed') is False and
++            review.get('adjudicated_by') == 'root' and review.get('status') == 'PASS' and
++            review.get('runtime_configuration') == SOURCE293_INPUT_PINS['runtime_configuration'] and
++            review.get('default_search_changed') is False and
++            review.get('native_rules') == 427 and review.get('native_interfaces') == 439 and
++            all(doc.get('automatic_promotions') == 0 for doc in (ready,cfg,review)),
++            'Frozen Source293 readiness/runtime qualification changed')
+ 
+ def extend_unpublished_late_plan(combined_out, combined_report, current, combined_target,
+                                 descriptor, descriptor_pin, admission, admission_pin, closed_owners,
+@@ -184,6 +248,7 @@
+         for address, ref in physical_refs(obj):
+             if ref['path'] in old_pins:
+                 require(ref.get('sha256')==old_pins[ref['path']]['sha256'], 'Unexpected stale canonical SHA')
++                require(ref.get('bytes')==old_pins[ref['path']]['bytes'], 'Wrong replaced canonical byte-count')
+                 require(path==PUBLICATION and address in {'/final_atlas','/question_context'},
+                         'Incoming immutable SHA to replaced canonical artifact: '+path+address)
+                 incoming.append(dict(artifact=path,json_pointer=address,old_pin=copy.deepcopy(ref)))
+@@ -194,7 +259,8 @@
+     #Named root-reviewed whitelist; no recursive rewriting of arbitrary evidence.
+     for field,oldpath,newpath in [('final_atlas',FINAL,HISTORY),('question_context',CONTEXT,HISTORY_CONTEXT)]:
+         if isinstance(historical.get(field),dict) and historical[field].get('path')==oldpath:
+-            require(historical[field].get('sha256')==old_pins[oldpath]['sha256'], 'Historical pin differs')
++            require(historical[field].get('sha256')==old_pins[oldpath]['sha256'] and
++                    historical[field].get('bytes')==old_pins[oldpath]['bytes'], 'Historical physical pin differs')
+             before=copy.deepcopy(historical[field]); historical[field]['path']=newpath
+             rewrites.append(dict(json_pointer='/'+field,before=before,after=copy.deepcopy(historical[field])))
+     stripped=lambda obj:{k:v for k,v in obj.items() if k not in {'final_atlas','question_context'}}

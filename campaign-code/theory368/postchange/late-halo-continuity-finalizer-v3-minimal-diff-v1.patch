@@ -1,0 +1,44 @@
+--- continuity-draft-finalize-helper-v2.py
++++ late-halo-continuity-finalize-helper-v3.py
+@@ -99,6 +99,28 @@
+         if key not in seen:
+             seen.add(key)
+             out.append(row)
++    return out
++
++
++def typed_guard_union(original, additional):
++    """Retain typed inherited guards, appending only new canonical guard values.
++
++    A nonempty dictionary is one complete typed guard record, never its keys.
++    Keep an unchanged dictionary when there are no additions. Otherwise retain
++    it as the first atomic list member. Existing lists remain an exact prefix,
++    including intentional duplicate entries; additions are deduplicated only.
++    """
++    require(isinstance(original, (dict, list)) and isinstance(additional, list),
++            'Receiver guards must retain their original dictionary/list type')
++    if not additional:
++        return deepcopy(original)
++    out = deepcopy(original) if isinstance(original, list) else [deepcopy(original)]
++    seen = {digest(row) for row in out}
++    for row in additional:
++        key = digest(row)
++        if key not in seen:
++            seen.add(key)
++            out.append(deepcopy(row))
+     return out
+ 
+ 
+@@ -583,10 +605,10 @@
+             interp['changed_input_scientific_adjudications'] = inc['expected_scientific_component_refs']
+             stronger = [g for r in inc['expected_scientific_component_refs']
+                         for g in verify_record(r)['guards']]
+-            interp['current_receiver_guards'] = unique(interp['current_receiver_guards'] + stronger)
++            interp['current_receiver_guards'] = typed_guard_union(interp['current_receiver_guards'], stronger)
+             if interp['facet_id'] in new_facets:
+                 f = new_facets[interp['facet_id']]
+-                interp['current_receiver_guards'] = unique(interp['current_receiver_guards'] + f['guards'])
++                interp['current_receiver_guards'] = typed_guard_union(interp['current_receiver_guards'], f['guards'])
+                 interp['root_receiver_application_pending'] = False
+                 interp['current_authority'] = f['mathematical_authority']
+                 interp['full_adjudicated_new_facet'] = deepcopy(f)

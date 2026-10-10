@@ -1,0 +1,52 @@
+--- campaign-code/theory368/postchange/runtime-review-fixed-source-v1.py
++++ campaign-code/theory368/postchange/runtime-supplement-source-draft-v2.py
+@@ -19,6 +19,7 @@
+ SOURCE_CONTEXT_PATH='theory368-source-context-manifest-v1.json'
+ MAIN_PATH='theory368-main-integration.md'
+ PUBLICATION_PATH='theory368-publication.json'
++SUPPLEMENT_PATH='theory368-source-reopening-supplement-v2.json'
+ 
+ 
+ def code_identity(function):
+@@ -28,7 +29,7 @@
+ 
+ def activation():
+     return (CONTEXT_PATH, EXTERNAL_PATH, MECHANISM_PATH, ADJUDICATION_PATH,
+-            SOURCE_CONTEXT_PATH, MAIN_PATH, PUBLICATION_PATH)
++            SOURCE_CONTEXT_PATH, MAIN_PATH, PUBLICATION_PATH, SUPPLEMENT_PATH)
+ 
+ 
+ 
+@@ -192,6 +193,32 @@
+                 result['raw_source_result'] = raw
+                 result['reviewed_metadata_families'] = self.family_portfolio.query(question, limit)
+                 result['retained_question_context'] = question_context(CONTEXT_PATH, question)
++                # Separate exact-only pending context; the existing63-row field is unchanged.
++                supplement = json.loads((ROOT / SUPPLEMENT_PATH).read_text())
++                if (supplement.get('schema') != 'Theory368RootSourceReopeningSupplement-v2'
++                        or supplement.get('adjudicated_by') != 'root'
++                        or supplement.get('automatic_promotions') != 0):
++                    raise ValueError('literal root-reviewed zero-promotion supplement required')
++                supplemental_questions = supplement['questions']
++                if (type(supplemental_questions) is not list
++                        or len(supplemental_questions) != 4
++                        or any(q.get('authority_class') != 'pending-research-question'
++                               or q.get('automatic_promotions') != 0
++                               or q.get('semantic_executable') is not False
++                               or q.get('full_parent_closed') is not False
++                               or q.get('new_native_ports') != 0
++                               for q in supplemental_questions)):
++                    raise ValueError('exact four pending nonnative supplemental questions required')
++                result['retained_supplemental_question_context'] = dict(
++                    authority='root-reviewed pending source/receiver reopening context; no inferred native input',
++                    automatic_promotions=0, semantic_executable=False,
++                    questions=deepcopy([
++                        q for q in supplemental_questions
++                        if q['question'] == question
++                        or any(b['original_question'] == question
++                               for b in q['parent_bindings'])]),
++                    supplement=SUPPLEMENT_PATH,
++                    matching='exact supplemental or exact original bound parent question')
+                 result['current_root_adjudication'] = ADJUDICATION_PATH
+                 result['current_source_context_manifest'] = SOURCE_CONTEXT_PATH
+                 result['reviewed_external_source_candidates'] = self.external.query(question, limit)

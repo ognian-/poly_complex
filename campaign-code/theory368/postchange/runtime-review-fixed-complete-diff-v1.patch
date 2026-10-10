@@ -1,0 +1,392 @@
+--- runtime-draft-backend-v3.py
++++ runtime-review-fixed-backend-v2.py
+@@ -15,6 +15,7 @@
+ import theory367_live_search_current as legacy
+ import theory368_verified_pin_snapshot as planned_helper
+ import theory368_current_source as current_source
++import verified_pin_snapshot as snapshot_parent
+ from continuation_search_extension import (
+     extension_pins as continuation_extension_pins,
+     verify_extension as continuation_verify_extension,
+@@ -39,6 +40,11 @@
+             _code_identity(current_source.Source.query),
+             _code_identity(current_source.Source.verify_extra),
+             _code_identity(current_source.Source._extra_data),
++            _code_identity(current_source.Source._verify_extra),
++            _code_identity(current_source.Source.__getattr__),
++            _code_identity(current_source._binding_identity),
++            _code_identity(current_source.operation_contract),
++            _code_identity(current_source.federation_contract),
+             _code_identity(current_source.activation),
+             _code_identity(current_source.code_identity))
+ 
+@@ -59,6 +65,43 @@
+ def _code_identity(function):
+     function = getattr(function, '__func__', function)
+     return function, getattr(function, '__code__', None)
++
++
++def _callback_contract(function):
++    return current_source.operation_contract(function)
++
++
++def _legacy_dependency_contract():
++    method_names = ('__init__', '_full_verify', '_capture_runtime_contract',
++                    '_runtime_invariants', 'verify', 'source', 'source_proposals',
++                    'close', 'interfaces', 'propose', 'run')
++    classes = tuple(dict.fromkeys(
++        legacy.AtlasObjectBoundSearch.__mro__ + legacy.Parent.__mro__
++        + legacy.SourceAncestor.__mro__))
++    methods = []
++    for cls in classes:
++        for name in method_names:
++            operation = vars(cls).get(name)
++            if isinstance(operation, property):
++                operation = operation.fget
++            if operation is not None:
++                methods.append((cls, name, _callback_contract(operation)))
++    functions = tuple((name, _callback_contract(getattr(legacy, name))) for name in (
++        '_physical_pins', 'verify_revision', 'verify_previous_revision',
++        'verify365_revision', 'verify366_revision', 'verify_services',
++        'service_invariants', 'previous_extension_pins', 'continuation_extension_pins',
++        'extension_pins', 'service_pins', 'native_engine', 'catalogue',
++        '_validate_mechanism_inventory'))
++    return (legacy, legacy.AtlasObjectBoundSearch, legacy.Parent,
++            legacy.SourceAncestor, legacy.InheritedSource366,
++            legacy.DirectQuestionSearch, legacy.ExternalSourceCards,
++            legacy.DeterministicTextIndex, classes, tuple(methods), functions,
++            _callback_contract(continuation_verify_extension),
++            _callback_contract(continuation_extension_pins))
++
++
++def _dependency_contract():
++    return (_legacy_dependency_contract(), _helper_contract())
+ 
+ 
+ def _helper_contract():
+@@ -78,6 +121,20 @@
+         planned_helper.VerifiedPinSnapshot,
+         _code_identity(planned_helper.traced_binding),
+         _code_identity(planned_helper.signature),
++        snapshot_parent, snapshot_parent.VerifiedPinSnapshot,
++        snapshot_parent.FilesystemThreatGuard,
++        tuple((name, _callback_contract(getattr(snapshot_parent.VerifiedPinSnapshot, name)))
++              for name in ('__init__', 'check', '_stable_hash', '_guard_call',
++                           '_after_chunk', '_batch')),
++        _callback_contract(snapshot_parent.FilesystemThreatGuard.require),
++        _callback_contract(snapshot_parent.signature),
++        _callback_contract(snapshot_parent.traced_binding),
++        tuple((module, module.os, module.stat, module.Path,
++               tuple((name, getattr(module.os, name)) for name in
++                     ('lstat', 'readlink', 'open', 'fstat', 'read', 'close')),
++               tuple((name, getattr(module.stat, name)) for name in
++                     ('S_ISREG', 'S_ISDIR', 'S_ISLNK')))
++              for module in (planned_helper, snapshot_parent)),
+     )
+ 
+ 
+@@ -99,6 +156,9 @@
+         self._strict_source_extension = verification_mode == 'full-sha'
+         self._current365_source = None
+         self._planned_snapshot_sealed = False
++        self._construction_source_contract = _current_source_contract()
++        self._construction_dependencies = _dependency_contract()
++        self._construction_owner_functions = self._owner_functions()
+         verify_revision()
+         try:
+             # Begin at precisely the same historical Parent362 boundary as367.
+@@ -166,24 +226,65 @@
+             raise
+ 
+     def _full_verify(self):
++        self._runtime_dependency_invariants()
+         legacy.AtlasObjectBoundSearch._full_verify(self)
+         verify_revision()
+ 
+     def _capture_runtime_contract(self):
++        self._runtime_dependency_invariants()
+         legacy.AtlasObjectBoundSearch._capture_runtime_contract(self)
+         self._sealed_planned_activation = (
+             EXTENSION_PATH, EXTENSION_SHA, BACKEND_PATH, HELPER_PATH,
+             deepcopy(CURRENT), CONFIG_PATH, MANUAL_PATH)
+         self._sealed_current_source_helper = _current_source_contract()
+         self._sealed_planned_helper = _helper_contract()
++        self._sealed_current_native_operations = tuple(_callback_contract(getattr(self.native, name))
++                                                       for name in legacy.NATIVE_METHODS)
++        self._sealed_current_native_rules = tuple((name, _callback_contract(rule.fn))
++                                                   for name, rule in self.native._rules.items())
+         self._sealed_planned_owner_class = type(self)
+-        self._sealed_planned_owner_functions = tuple(_code_identity(fn) for fn in (
++        self._sealed_planned_owner_functions = self._owner_functions()
++
++    def _owner_functions(self):
++        return tuple(_code_identity(fn) for fn in (
+             type(self).__init__, type(self)._full_verify,
+             type(self)._capture_runtime_contract, type(self)._runtime_invariants,
++            type(self).verify, type(self).source.fget, type(self)._runtime_dependency_invariants,
++            type(self)._owner_functions,
+             verify_revision, _helper_contract, _code_identity, _current_source_contract,
++            _callback_contract, _legacy_dependency_contract, _dependency_contract,
+         ))
+ 
++    def _runtime_dependency_invariants(self):
++        # These checks run before dispatch to any inherited guard or verifier.
++        if self._owner_functions() != self._construction_owner_functions:
++            raise SnapshotRejected('current owner guard or dependency checker changed')
++        if _current_source_contract() != self._construction_source_contract:
++            raise SnapshotRejected('current Source/helper class binding or code changed')
++        if _dependency_contract() != self._construction_dependencies:
++            raise SnapshotRejected('inherited guard/helper binding, code or consumed global changed')
++
++    def verify(self):
++        with self._verification_lock:
++            if self._failed:
++                raise SnapshotRejected('failed current owner; complete initialization required')
++            try:
++                self._runtime_dependency_invariants()
++                return legacy.AtlasObjectBoundSearch.verify(self)
++            except BaseException:
++                self._failed = True
++                snapshot = getattr(self, '_snapshot', None)
++                if snapshot is not None:
++                    snapshot._poisoned = True
++                raise
++
++    @property
++    def source(self):
++        self.verify()
++        return self._current365_source
++
+     def _runtime_invariants(self):
++        self._runtime_dependency_invariants()
+         # Retains complete native427/439, current config, eager/source identity,
+         # POLICY/rows/postings/family verification and inherited code guards.
+         legacy.AtlasObjectBoundSearch._runtime_invariants(self)
+@@ -196,11 +297,7 @@
+         if _helper_contract() != self._sealed_planned_helper:
+             raise SnapshotRejected('planned batch helper binding or code changed')
+         if (type(self) is not self._sealed_planned_owner_class
+-                or tuple(_code_identity(fn) for fn in (
+-                    type(self).__init__, type(self)._full_verify,
+-                    type(self)._capture_runtime_contract, type(self)._runtime_invariants,
+-                    verify_revision, _helper_contract, _code_identity, _current_source_contract,
+-                )) != self._sealed_planned_owner_functions):
++                or self._owner_functions() != self._sealed_planned_owner_functions):
+             raise SnapshotRejected('planned batch owner callable or code changed')
+         if not self._initializing and not self._planned_snapshot_sealed:
+             raise SnapshotRejected('planned snapshot identity seal missing')
+@@ -210,3 +307,9 @@
+                          and self._snapshot._lexical_plan
+                              is not self._sealed_planned_snapshot_plan))):
+             raise SnapshotRejected('planned snapshot instance replaced')
++
++        if (tuple(_callback_contract(getattr(self.native, name)) for name in legacy.NATIVE_METHODS)
++                != self._sealed_current_native_operations
++                or tuple((name, _callback_contract(rule.fn)) for name, rule in self.native._rules.items())
++                != self._sealed_current_native_rules):
++            raise SnapshotRejected('native operation or receiver code/global contract changed')
+--- runtime-draft-source-v1.py
++++ runtime-review-fixed-source-v1.py
+@@ -5,6 +5,7 @@
+ """
+ from copy import deepcopy
+ import json
++from types import MappingProxyType
+ 
+ import theory367_live_search_current as legacy
+ from theory368_source import FamilyPortfolio, digest, _index_identity
+@@ -28,6 +29,80 @@
+ def activation():
+     return (CONTEXT_PATH, EXTERNAL_PATH, MECHANISM_PATH, ADJUDICATION_PATH,
+             SOURCE_CONTEXT_PATH, MAIN_PATH, PUBLICATION_PATH)
++
++
++
++def _binding_identity(value):
++    """Finite value/code snapshot; module objects are explicitly bounded below.
++
++    This seals consumed direct globals and closure/default values. It is not
++    an arbitrary Python heap or external-service integrity claim.
++    """
++    if value is None or type(value) in (str, int, bool, float):
++        return ('literal', type(value), value)
++    if type(value) in (tuple, list):
++        return (type(value), tuple(_binding_identity(v) for v in value))
++    if type(value) in (set, frozenset):
++        return (type(value), frozenset(_binding_identity(v) for v in value))
++    if type(value) is dict or isinstance(value, MappingProxyType):
++        return (type(value), tuple((_binding_identity(k), _binding_identity(v))
++                                  for k, v in value.items()))
++    function = getattr(value, '__func__', value)
++    if hasattr(function, '__code__'):
++        return ('callable', function, function.__code__)
++    return ('object', value)
++
++
++def operation_contract(function):
++    function = getattr(function, '__func__', function)
++    code = getattr(function, '__code__', None)
++    namespace = getattr(function, '__globals__', {})
++    consumed = () if code is None else tuple(
++        (name, _binding_identity(namespace[name]))
++        for name in sorted(set(code.co_names)) if name in namespace)
++    closure = tuple(_binding_identity(cell.cell_contents)
++                    for cell in (getattr(function, '__closure__', None) or ()))
++    return (code_identity(function), consumed, closure,
++            _binding_identity(getattr(function, '__defaults__', None)),
++            _binding_identity(getattr(function, '__kwdefaults__', None)))
++
++
++def federation_contract(parent):
++    """Seal actual parent links and selected inventories in the finite chain.
++
++    Each query/delegation operation and its consumed direct globals is sealed.
++    This covers the selected366 source/mechanism inventories and their indexes.
++    Live SQLite transactions, external literature services, and the entire
++    Python heap are not claimed to be cryptographically sealed by this tuple.
++    Canonical corpus file pins and inherited service guards remain separate.
++    """
++    rows = []
++    seen = set()
++    node = parent
++    while node is not None:
++        if id(node) in seen or len(rows) >= 64:
++            raise ValueError('cyclic or unbounded inherited Source chain')
++        seen.add(id(node))
++        fields = vars(node)
++        operations = tuple((name, operation_contract(getattr(node, name)))
++                           for name in ('query', '__getattr__')
++                           if hasattr(type(node), name) or name in fields)
++        external = fields.get('external')
++        selected = None if external is None else (
++            external, external.path, external.inventory, external.index,
++            digest(external.inventory), _index_identity(external.index),
++            operation_contract(external.query),
++            operation_contract(external.index.search))
++        inventory = fields.get('mechanism_inventory')
++        index = fields.get('mechanisms')
++        mechanisms = None if inventory is None else (
++            inventory, index, digest(inventory), _index_identity(index),
++            operation_contract(index.search))
++        next_parent = fields.get('parent')
++        rows.append((node, type(node), next_parent, fields.get('owner'),
++                     operations, selected, mechanisms))
++        node = next_parent
++    return tuple(rows)
+ 
+ 
+ class Source:
+@@ -46,11 +121,19 @@
+                                self.family_portfolio)
+         self._sealed_helpers = tuple(code_identity(fn) for fn in
+                                     (digest, _index_identity, question_context, activation,
+-                                     code_identity, legacy._validate_mechanism_inventory))
++                                      code_identity, _binding_identity, operation_contract,
++                                      federation_contract, legacy._validate_mechanism_inventory))
+         self._sealed_operations = tuple(code_identity(fn) for fn in
+-                                       (self.query, self.verify_extra, self._extra_data,
+-                                        self.external.query, self.external.index.search,
++                                       (self.query, self.verify_extra, self._verify_extra, self._extra_data,
++                                         self.external.query, self.external.index.search,
+                                         self.mechanisms.search))
++        self._sealed_external_path = self.external.path
++        if type(self._sealed_external_path) is not str or self._sealed_external_path != EXTERNAL_PATH:
++            raise ValueError('literal current selected-source inventory path required')
++        self._sealed_owner_operations = tuple(operation_contract(fn) for fn in
++                                             (owner.verify, owner._full_verify,
++                                              owner._runtime_invariants))
++        self._sealed_federation = federation_contract(self.parent)
+         self._sealed_extra_data = self._extra_data()
+ 
+     def __getattr__(self, name):
+@@ -63,6 +146,18 @@
+                         legacy.INHERITED_NATIVE_SPECS + legacy.NEW_NATIVE_SPECS]))
+ 
+     def verify_extra(self):
++        try:
++            if getattr(self.owner, '_failed', False):
++                raise ValueError('failed current Source owner; complete initialization required')
++            self._verify_extra()
++        except BaseException:
++            self.owner._failed = True
++            snapshot = getattr(self.owner, '_snapshot', None)
++            if snapshot is not None:
++                snapshot._poisoned = True
++            raise
++
++    def _verify_extra(self):
+         objects = (self.parent, self.owner, self.external, self.external.inventory,
+                    self.external.index, self.mechanism_inventory, self.mechanisms,
+                    self.family_portfolio)
+@@ -70,17 +165,26 @@
+             raise ValueError('current368 source activation or inventory object changed')
+         if tuple(code_identity(fn) for fn in
+                  (digest, _index_identity, question_context, activation,
+-                  code_identity, legacy._validate_mechanism_inventory)) != self._sealed_helpers:
++                   code_identity, _binding_identity, operation_contract,
++                   federation_contract, legacy._validate_mechanism_inventory)) != self._sealed_helpers:
+             raise ValueError('current368 source helper or code changed')
+         if tuple(code_identity(fn) for fn in
+-                 (self.query, self.verify_extra, self._extra_data, self.external.query,
++                 (self.query, self.verify_extra, self._verify_extra, self._extra_data, self.external.query,
+                   self.external.index.search, self.mechanisms.search)) != self._sealed_operations:
+             raise ValueError('current368 source operation or code changed')
++        if self.external.path != self._sealed_external_path:
++            raise ValueError('current selected-source inventory address changed')
++        if tuple(operation_contract(fn) for fn in (self.owner.verify, self.owner._full_verify,
++                                                    self.owner._runtime_invariants)) != self._sealed_owner_operations:
++            raise ValueError('current owner guard operation or consumed binding changed')
++        if federation_contract(self.parent) != self._sealed_federation:
++            raise ValueError('inherited Source delegation or selected inventory changed')
+         if self._extra_data() != self._sealed_extra_data:
+             raise ValueError('current368 source inventory, index or literal port metadata changed')
+ 
+     def query(self, question, *, limit=4, **intent):
+         with self.owner._verification_lock:
++            self.verify_extra()
+             self.owner.verify()
+             try:
+                 raw = deepcopy(self.parent.query(question, limit=limit, **intent))
+@@ -113,7 +217,9 @@
+                     explicit_literal_native_ports=[row[0] for row in
+                         legacy.INHERITED_NATIVE_SPECS + legacy.NEW_NATIVE_SPECS],
+                     native_input_inferred=False, analytic_proofs_executed=False,
+-                    written_recipes_are_native_ports=False, automatic_promotions=0)
++                    written_recipes_are_native_ports=False, automatic_promotions=0,
++                    in_memory_guard_scope='current inventories, immediate/delegated selected inventories and query/delegation callables; canonical corpus files retain inherited pin guards',
++                    arbitrary_heap_or_external_service_integrity_claimed=False)
+             finally:
+                 self.owner.verify()
+             return result
+--- runtime-draft-cli-v1.py
++++ runtime-review-fixed-cli-v1.py
+@@ -13,6 +13,21 @@
+ 
+ ROOT=Path(__file__).resolve().parents[1]
+ DATA_KEYS={'atlas','grammar','coordinates','registry'}
++CURRENT368_BACKEND='theory368_live_search_current'
++CURRENT368_DATA=dict(atlas='atlas-deltas/theory368/atlas/manifest.json',
++                    grammar='atlas-deltas/theory368/grammar-manifest.json',
++                    coordinates='theory368-coordinate-delta.json',
++                    registry='adjudication/theory267/operational-records-v1.jsonl.gz')
++
++
++def validate_backend_data_pairing(backend, data):
++    if (backend == CURRENT368_BACKEND
++            and (type(data) is not dict or set(data) != DATA_KEYS
++                 or any(type(data[key]) is not str or data[key] != CURRENT368_DATA[key]
++                        for key in CURRENT368_DATA))):
++        raise ValueError('current368 backend requires exact literal current368 data on every CLI route')
++    # Explicit versioned historical configurations retain their own operators.
++    # This does not assert every historical module declares one unique view.
+ 
+ 
+ def sha(path):
+@@ -43,6 +58,7 @@
+         raise ValueError('backend must name a local versioned live-search module')
+     if not (ROOT/'apoly'/f'{backend}.py').is_file():raise ValueError('backend implementation unavailable: '+backend)
+     if type(data) is not dict or set(data)!=DATA_KEYS:raise ValueError('data requires atlas/grammar/coordinates/registry only')
++    validate_backend_data_pairing(backend, data)
+     for value in data.values():repository_path(value)
+     return config,{'path':str(Path(path).resolve()),'sha256':sha(path)}
+ 

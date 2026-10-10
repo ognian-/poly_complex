@@ -1,0 +1,9 @@
+# Pending refinement of the existing even-fibre/spin receiver test
+
+For the actual target N′=circle(L^2) over the marked elliptic E, use the lattice presentation G′=<a,b,z | z central,[a,b]=z^2>, with inverse signs allowed only after explicit orientation transport. The map N to N′ restricts the algebraic fibre square and sends the source primitive centre to z^2. Its image is the index2 kernel of chi(a)=chi(b)=1, chi(z)=-1. This is an actual deck-sign local system, not the earlier abstract sign substitution on a different group.
+
+Expected local test: decomposition of L2(N) into deck-even and deck-odd functions identifies the even sector with ordinary functions on N′ and the odd sector with sections of this flat line bundle, under the pulled-back local-isometry metric. Target ordinary modes are original even central indices; target twisted modes are original odd indices. Because the arithmetic even/odd central counts have the same leading density, both sectors should have half the published full leading trace-clock residue (the base modes belong only to the even sector). Retain actual Haar/trace normalization and no inference to original81 or a global Kähler pullback.
+
+Expected integral guard: the central cyclic subgroup with z acting by -1 has H0=Z/2 and H1=0. In the actual extension by Z^2 the base acts trivially on this quotient. The one-row Lyndon-Hochschild-Serre homology sequence should give H_i(N′;Z_chi)=(Z/2,(Z/2)^2,Z/2,0) for i=0,1,2,3. Integral dual cohomology should be (0,Z/2,(Z/2)^2,Z/2); rational twisted groups vanish. This explains why a rationally absent sign sector can still retain integral2-primary debt. It is not a new constructor or an assertion of integral saturation in the original receiver.
+
+Root candidate only; independent reconstruction is requested. These questions refine an already registered even-fibre test, preserving broad completion criteria. automatic_promotions=0; no new native port; no broad parent closure.

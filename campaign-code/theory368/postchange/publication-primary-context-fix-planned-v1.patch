@@ -1,0 +1,64 @@
+--- publication-draft-publisher-serialize-v1.py
++++ publication-draft-publisher-serialize-v2.py
+@@ -194,6 +194,17 @@
+         if 'activation_review_pending' in payload: payload['activation_review_pending']=False
+         if 'requires_root_publication_adoption' in payload: payload['requires_root_publication_adoption']=False
+         out[destination]=json_data(payload)
++    # Freeze original question evidence before the supplement replaces the
++    # canonical current context. This alias is part of the unpublished plan.
++    context_path='theory368-question-context-v1.json'
++    primary_context='theory368-question-context-v1-primary.json'
++    assert primary_context not in out
++    out[primary_context]=out[context_path]
++    question_components=[c for c in final_spec['components'] if c['slug'].startswith('question-')]
++    assert len(question_components)==63
++    for c in question_components:
++        assert c['proof']==context_path
++        c['proof']=primary_context
+     def evidence(p):
+         if p in out: return {'path':p,'sha256':hashlib.sha256(out[p]).hexdigest()}
+         return {'path':p,'sha256':sha_file(p)}
+@@ -255,7 +266,7 @@
+     assert all(e['source'] in ids and e['target'] in ids for e in new['edges'])
+     for col in COLS: assert len({r['id'] for r in old[col]+new[col]})==len(old[col])+len(new[col]),col
+     overlay=copy.deepcopy(read(parent['atlas'])['top_level_overlay'])
+-    overlay.update(identifier='Coh_poly/Theory368-native-frontier/v1',parent=parent['atlas'],work=works[-1]['work'],grammar=current['grammar'],halo='halo-deltas/theory368/manifest.json',main_mathematics=evidence(review),active_search=spec['active_search'],coordinate_registry={'metadata':current['coordinates'],'delta':cp,'count':cm['target_count']},phase_grouped_work_records={'first':spec['first_work'],'last':works[-1]['work'],'count':len(works),'records':works,'not_additional_theorems':True},global_frontiers=list(old.get('global_frontiers',[]))+[r['id'] for r in new['residual_signatures']],new_counts={c:len(new[c]) for c in COLS},global_counts={c:len(old[c])+len(new[c]) for c in COLS},final_validation={'path':'theory368-validation.json','pin_deferred_to_closure':True},source_context_manifest='theory368-source-context-manifest-v1.json',question_context='theory368-question-context-v1.json',mechanism_contracts='theory368-mechanism-contracts-v1.json')
++    overlay.update(identifier='Coh_poly/Theory368-native-frontier/v1',parent=parent['atlas'],work=works[-1]['work'],grammar=current['grammar'],halo='halo-deltas/theory368/manifest.json',main_mathematics=evidence(review),active_search=spec['active_search'],coordinate_registry={'metadata':current['coordinates'],'delta':cp,'count':cm['target_count']},phase_grouped_work_records={'first':spec['first_work'],'last':works[-1]['work'],'count':len(works),'records':works,'not_additional_theorems':True},global_frontiers=list(old.get('global_frontiers',[]))+[r['id'] for r in new['residual_signatures']],new_counts={c:len(new[c]) for c in COLS},global_counts={c:len(old[c])+len(new[c]) for c in COLS},final_validation={'path':'theory368-validation.json','pin_deferred_to_closure':True},source_context_manifest='theory368-source-context-manifest-v1.json',question_context=primary_context,mechanism_contracts='theory368-mechanism-contracts-v1.json')
+     assert overlay['new_counts']==report['planned_new_counts']
+     target={**overlay,**{c:old[c]+new[c] for c in COLS}}
+     ds={}; collections={}
+--- publication-supplement-extension-v3.py
++++ publication-supplement-extension-v4.py
+@@ -202,7 +202,9 @@
+     require(not path_exists(FINAL), 'Literal final manifest already installed; do not rewrite it')
+     require(base_report.get('authoritative_publication') is False and base_report.get('global_writes') == 0, 'Base must be an unpublished data-only plan')
+     require(base_report.get('science') == 44 and base_report.get('questions') == 63 and base_report.get('written_contracts') == 76, 'Wrong base science/question/contract inventory')
+-    require(len(base_out) == 64, 'Unexpected base artifact inventory; root must review a serializer migration')
++    require(len(base_out) == 65, 'Unexpected base artifact inventory; root must review a serializer migration')
++    require(base_out.get('theory368-question-context-v1-primary.json') == base_out['theory368-question-context-v1.json'],
++            'Missing or unequal prebuilt immutable primary question context')
+     context = json.loads(base_out['theory368-question-context-v1.json'])
+     inherited_cards = json.loads(base_out['theory368-external-sourcecards-v1.json'])['cards']
+     counts = validate_descriptor(descriptor, descriptor_pin, root_review, root_review_pin,
+@@ -218,8 +220,11 @@
+     def stage(p):
+         stem, suffix = p.rsplit('.', 1)
+         primary = stem + '-primary.' + suffix
+-        require(primary not in out, 'Duplicate staged path')
+-        out[primary] = out[p]
++        if primary in out:
++            require(p == 'theory368-question-context-v1.json' and out[primary] == out[p],
++                    'Duplicate or unequal staged primary path')
++        else:
++            out[primary] = out[p]
+         return pin_output(primary)
+     primary_question = stage('theory368-question-context-v1.json')
+     primary_source = stage('theory368-source-context-manifest-v1.json')
+@@ -361,6 +366,7 @@
+     phase['records'].append({'work': 41896, **pin_output(wp), 'evidence': pin_output(ep)})
+     primary_new = copy.deepcopy(overlay['new_counts'])
+     overlay.update(parent=PRIMARY, work=41896, phase_grouped_work_records=phase,
++        question_context='theory368-question-context-v1.json',
+         primary_new_counts=primary_new, source_reopening_supplement=supplement_pin,
+         source_reopening_counts={c: len(new[c]) for c in COLS},
+         new_counts={c: primary_new[c] + len(new[c]) for c in COLS},

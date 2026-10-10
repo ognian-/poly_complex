@@ -20,7 +20,7 @@ for lane in ['analytic','geometry','integral-history']:
  p=f'campaign-code/theory371/{lane}/receiver-passes-v1.json';rows=read(p)['rows'];ref=pin(p)
  for i,r in enumerate(rows):
   assert all(k in r for k in ['commitment_id','facet_id','receiver_local_result','next_probe','missing_operand','guards','prior_receiver'])
-  passes.append(dict(**r,advisory_origin=dict(**ref,json_pointer=f'/rows/{i}'),root_adjudicated=True,original_target_execution_inferred=False,automatic_promotions=0))
+  passes.append(dict(r,advisory_origin=dict(**ref,json_pointer=f'/rows/{i}'),root_adjudicated=True,original_target_execution_inferred=False,automatic_promotions=0))
  sourcepasses+=read(f'campaign-code/theory371/{lane}/source-action-passes-v1.json')['rows']
 expected={(r['commitment_id'],r['facet_id']) for r in inv['incidences']};actual={(r['commitment_id'],r['facet_id']) for r in passes}
 assert expected==actual and len(passes)==1421 and len(sourcepasses)==46

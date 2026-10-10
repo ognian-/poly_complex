@@ -1,10 +1,10 @@
 # Search operator manual — Theory369 mathematical extension
 
 The maintained entry point is `apoly/current_atlas_search.py`. Its default configuration
-is `search-current.json`, frozen as `theory369-search-current-v3.json`. Ordinary
+is `search-current.json`, frozen as `theory369-search-current-v6.json`. Ordinary
 queries combine the validated Theory368 Source result with a separate,
-root-reviewed mathematical arm containing 45 Theory369 records: 33 scoped
-results and 12 accepted pending research questions. Both arms keep their full
+root-reviewed mathematical arm containing 62 Theory369 records: 44 scoped
+results and 18 accepted pending research questions. Both arms keep their full
 guards and authority. A written construction is searchable without becoming a
 native executable adapter.
 
@@ -73,3 +73,20 @@ data, mathematical admission and native capabilities are unchanged. Actual
 new-address info and reviewed-only recipes are checked separately.
 
 The reviewed service returns detached descriptions for both `info` and `query`. Runtime controls for this revision append to the historical controls; source mathematics and native bindings are unchanged.
+
+The cumulative supplement adds the signed rank-seven scalar twirl with the literal Gamma clock, bounded-density entropy control allowing zeros, qualitative normal-density Fejer entropy convergence, and real derivative-DAG graph dimension and metric. Their precise receiver/foundation/presentation guards are returned. The finite-Gamma SUM Mellin formula uses a Dirichlet factor; product Mellin belongs to products of variables. Canonical group trace is normalized; spatial Hilbert operator trace is a separate quantity. All seven cubic seeds and every new accepted repair/correspondence question are retained.
+
+Additional tested recipes for this revision:
+
+```bash
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t369-signed-SL3-rank7-scalar-twirl-literal-Gamma-entropy --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t369-all-normal-tracial-Fejer-relative-entropy-convergence --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t369-real-algebraic-derivative-DAG-graph-dimension-and-metric --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t369-finite-positive-Gamma-sum-Mellin-Dirichlet-factorization --reviewed-only --limit 1
+```
+
+The appended record `t369-horizontal-divisor-versus-vertical-specialization-qualification` distinguishes horizontal prime lengths at `(x),(y)` from generic vertical support at `(3)` and the separate specialization `x=y=3`. The frozen v5 manual contains a mistaken runner-path replacement; this maintained revision restores the existing `theory361/run-python.sh`. Earlier evidence is preserved.
+
+```bash
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t369-horizontal-divisor-versus-vertical-specialization-qualification --reviewed-only --limit 1
+```

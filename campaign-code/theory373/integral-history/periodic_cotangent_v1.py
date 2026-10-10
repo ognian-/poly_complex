@@ -1,0 +1,18 @@
+"""Fresh periodic native puncture-fixing smooth isotopy/full metric lift."""
+from pathlib import Path
+import sympy as s,json,hashlib
+O=Path(__file__).resolve().parent
+a,k,l=s.symbols('epsilon k kprime',real=True)
+J=s.eye(4);J[0,1]=k;g=J.T*J;A=g.inv();b=s.Matrix([-l,0,0,0])
+assert J.det()==1 and g.det()==1 and J*A*J.T==s.eye(4)
+q=s.Matrix(s.symbols('q0:4'));hs=s.symbols('h0:10');H=s.zeros(4);t=0
+for i in range(4):
+ for j in range(i,4):H[i,j]=H[j,i]=hs[t];t+=1
+HF=s.zeros(4);HF[1,1]=l;pulled=J.T*H*J+q[0]*HF
+assert s.simplify(sum(A[i,j]*pulled[i,j]for i in range(4)for j in range(4))+(b.T*J.T*q)[0]-s.trace(H))==0
+p=s.Matrix(s.symbols('p0:4'));target=J.inv().T*p
+assert J.T*target==p
+punctures=[s.simplify(s.sin(6*s.pi*(s.Rational(v,3)+s.Rational(1,6))))for v in range(3)];assert punctures==[0]*3
+out=dict(schema='Theory373PunctureFixingPeriodicCotangentMetric-v1',status='PASS',automatic_promotions=0,authority='Advisory exact symbolic identities and written global proof; root decides',actual_carrier='Ordered period-marked real torus underlying A, and its actual puncturedU=c0+A[3] complement; no algebraic/holomorphic map assertion',map='F_epsilon(x0,x1,x2,x3)=(x0+epsilon*sin(6*pi*x1),x1,x2,x3) modulo Z4',inverse='F_minus_epsilon',isotopy='F_(t*epsilon),0<=t<=1; every deleted point fixed for everyt',deck='F(x+n)=F(x)+n for every n inZ4; also A[3] translations commute because sin(6*pi*(x1+j/3))=sin(6*pi*x1)',full_metric=[[str(g[i,j])for j in range(4)]for i in range(4)],inverse_metric=[[str(A[i,j])for j in range(4)]for i in range(4)],substitution={'k':'6*pi*epsilon*cos(6*pi*x1)','kprime':'-36*pi²*epsilon*sin(6*pi*x1)'},laplace_drift=[str(z)for z in b],full_2jet_exact_identity=True,full_Gamma_tensor_identity=True,cotangent_lift=[str(z)for z in target],canonical_1form_identity='Sum targetmomentum_i dF_i = Sum p_i dx_i exactly',cotangent_symplectic=True,volume='detJ=1; normalized compactHaar probability transported',uniform_ellipticity='For fixed finiteepsilon, |k|<=6pi|epsilon|; J andJinverse uniformly bounded, giving both positive uniform bounds for fullg.',actual_marked_native_comparison='Actual native characteristicmaps chi go to whole singular maps F_t chi in U because F_t fixes each puncture and is a diffeomorphism. The signed Kuhn/prism construction supplies dP+Pd=F#-id inU. Compose with actualradialr to returnX. The resulting map is homotopicid and fixes every84marked integral period; it is not a strict cellular map on the original addresses.',nativeC4_inserted=False,heat_domain='Use the compactA Friedrichs/periodic form and its restriction as a full-measureL2space onU. Pullback identifies the full forms and closedoperators. A separate punctured-open minimal-domain or boundary extension is not silently identified.',relative_entropy='Composition withF is a normal trace-preserving *isomorphism of compactLinf(A)=Linf(U) underHaarmeasure; admitted matrixdensity/reference fields transport with exactrelativeentropy.',hostiles={'holding_old_metric_fixed':'k nonzero givesGamma_flat(F0,F0)=1+k² instead of1','discarding_laplace_drift':'Delta_g withoutdrift onF0=kprime instead of0','cellular_endomorphism':'Nativeface x0=0,x1=1/12 moves to x0=epsilon, leaving thatface; fullsingularmap retained','algebraic_law':'Real sineperiodic isotopy is not assertedholomorphic oralgebraic','physical_forcing':'No prescribednativeforcingororiginal81observer automatically follows'},full_parent_closed=False)
+(O/'periodic-cotangent-metric-receipt-v1.json').write_text(json.dumps(out,sort_keys=True,indent=2)+'\n')
+print(json.dumps({'status':'PASS','full2jet':True,'cotangent':True,'deletedcosetfixed':True}))

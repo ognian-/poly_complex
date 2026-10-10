@@ -9746,3 +9746,10 @@ remain open. The connected plan is [Theory372–375](theory372-375-program-v1.md
 Each actual successor consumes the previous campaign's new producers and
 residuals, while every unfinished commitment and accepted discovery survives.
 This opening records authorization and coverage, not completed new mathematics.
+
+
+## Theory372 completed local tests and connected frontier
+
+The reviewed arm now has242 records:31 newscoped results and37 newpending questions. FullCM15 rank33 integral gluing has a cross-piece Z/5 defect; actual divisor recipes,CM11 ambient saturation and proper q3/q5/Fermat maps are supplied. Literal coefficient/state/clock receivers retain free fixed products and normal log7. Certified whole-clock evaluation exposes the inaccurate64atom law. Full84 native integer sections/dense certificates, arbitrary-ring formal inverse, native degree-two correction, full changed-metric heat, curved prisms and history corners become usable inputs. Ten exact local binding tests are consumed rather than re-requested.
+
+The complete435-facet/1734-binding successor retains all63 original parents,46 sourceactions and4665 literal contexts. It advances actual cycles/maps, original native state/deck/force/Floer interfaces, generic Work2 and guarded Fold/group/prismatic questions, including the newly accepted punctured-abelian-surface realization lead. All15 hard gates remain open, Source427/439 unchanged and training ESS0. See [Theory372 synthesis](theory372-synthesis-v1.md), [validation](theory372-validation-v1.json) and [complete successor](planning/after-theory372/scope-v2.json).

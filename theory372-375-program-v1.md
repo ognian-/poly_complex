@@ -1,0 +1,13 @@
+# Four consecutive discovery-driven campaigns: Theory372–375
+
+The authorized goal begins at clean commit `35203797723872664fd590d346b47c27f1f7eef3`. Its complete inherited authority is [the Theory371 successor](planning/after-theory371/scope-v1.json), with 63 original broad questions, 402 distinct operative facets, 1,609 receiver bindings, 4,525 full per-parent interpretation occurrences and 46 literal source actions. The searchable typed atlas remains the main deliverable.
+
+Theory372 consumes the actual CM15 lattice/factor geometry, completed native zero-star Work2 theorem, normal entropy and Mellin parameters, global EML volume flow and guarded history observers. The mathematical work targets their remaining cycle, integral, state, law, chain, transition, force and response comparisons. Full original poly/object-per-dimension, EML/Fold, Gamma/Fox-H/RDIC, Work2/group/integral and geometric/categorical/prismatic facets remain in scope. Source-first investigations and receiver-local probes choose constructors; no completed local result is rebuilt merely to count activity.
+
+Theory373 opens only after Theory372's actual validated synthesis commit and clean checkpoint. Its scope includes every unfinished question, every accepted new discovery, changed producer watches and preserved alternatives. The same rule connects Theory374 to Theory373 and Theory375 to Theory374. These are four consecutive extensions of one connected frontier; priorities sequence the complete scope.
+
+Each campaign runs a fresh blind four-client sentinel before literature or expected conclusions, followed by exact-source, adapter, orthogonal/historical-surprise, constructor and independent skeptical roles. September/October and OpenAI mathematics mirrors remain read-only. Search and source evidence precede constructor choice and follow meaningful feedback. Root alone adjudicates mathematics; source, written recipe, bounded execution and native realization stay distinct. Automatic promotions remain zero.
+
+Closure requires proportionate exact/hostile/source/formal validation, append-only work/evidence/atlas/grammar/coordinate/client/roadmap publication, tested current search recipes, verifier-constrained trajectory evaluation, complete commitment coverage and a complete conserved successor. Training remains deferred unless an explicit readiness gate actually passes. Each campaign makes semantic phase commits and a synthesis commit. The four-campaign goal closes only after all four and a final chain synthesis with an observed clean Git tree.
+
+This is the opening plan, not a claim that any campaign has finished. All 15 standing hard benchmark gates are inherited open.

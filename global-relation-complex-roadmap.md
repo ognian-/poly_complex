@@ -9733,3 +9733,16 @@ See [Theory371 synthesis](theory371-synthesis-v1.md), [validation](theory371-val
 ## Completed four-campaign chain Theory368–371
 
 All four campaigns have actual synthesis commits and clean checkpoints, with each successor consuming its predecessor's validated frontier. The final complete scope retains402 facets/1609 bindings,63 original questions and46 source actions. [Chain synthesis](theory368-371-synthesis-v1.md) and [actual validation](theory368-371-chain-validation-v1.json) connect the compiler, original poly/object/EML, Work2, normal RDIC/Gamma/Fox-H and guarded history advances without closing missing benchmark/native maps. The current reviewed arm has174 records. A fifth campaign is not opened by this record.
+
+
+## Authorized successor chain Theory372–375
+
+A new user-authorized four-campaign goal begins at actual clean chain commit
+`35203797723872664fd590d346b47c27f1f7eef3`. The complete Theory371 successor
+carries63 broad questions,402 operative facets,1609 receiver bindings,4525 full
+interpretation occurrences and46 source actions. The fresh Theory372 blind
+four-client sentinel is frozen before corpus conditioning; all15 hard gates
+remain open. The connected plan is [Theory372–375](theory372-375-program-v1.md).
+Each actual successor consumes the previous campaign's new producers and
+residuals, while every unfinished commitment and accepted discovery survives.
+This opening records authorization and coverage, not completed new mathematics.

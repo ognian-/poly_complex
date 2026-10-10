@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#d9d8d1">
+
+<title>Section 42.32 (02TS): Affine bundles&mdash;The Stacks project</title>
+
+<meta name="description" content="an open source textbook and reference work on algebraic geometry">
+
+<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+<link rel="stylesheet" type="text/css" href="/static/css/style.css">
+<link rel="stylesheet" type="text/css" href="/static/css/print.css">
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ['tex2jax.js'],
+    jax: ['input/TeX','output/HTML-CSS'],
+    TeX: {
+      extensions: ['AMSmath.js', 'AMSsymbols.js', '/static/XyJax/extensions/TeX/xypic.js'],
+      Macros: {
+        linebreak: ["", 1, ""],
+        },
+      TagSide: 'left'
+    },
+    tex2jax: {
+      inlineMath: [['$','$']],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+    },
+    'HTML-CSS': {
+    	scale: 100,
+	availableFonts: [],
+    }
+  });
+</script>
+
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js" integrity="sha384-crwIf/BuaWM9rM65iM+dWFldgQ1Un8jWZMuh3puxb8TOY9+linwLoI7ZHZT+aekW" crossorigin="anonymous"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+<link rel="stylesheet" type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" integrity="sha384-yBEPaZw444dClEfen526Q6x4nwuzGO6PreKpbRVSLFCci3oYGE5DnD1pNsubCxYW" crossorigin="anonymous">
+<script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js" integrity="sha384-cd07Jx5KAMCf7qM+DveFKIzHXeCSYUrai+VWCPIXbYL7JraHMFL/IXaCKbLtsxyB" crossorigin="anonymous"></script>
+
+<link rel="icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+<link rel="shortcut icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+
+
+  <script type="text/javascript" src="/static/js/toggle.js"></script>
+  <script type="text/javascript" src="/static/js/comments.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/easymde@2.0.1/dist/easymde.min.css" integrity="sha384-IRbzB9px0sfIx90vkN+geaX3F4LVcg/M+k5vmVkfjs5TnRX3MIhGS8Ma06ALKVYp" crossorigin="anonymous">
+  <script src="https://unpkg.com/easymde@2.0.1/dist/easymde.min.js" integrity="sha384-v06sb0t0ToY1YRtVlfD/GCGpIZ/QHYyeH2Gzjvr0ZJI62/50DIzT8XRgQ6JvptVu" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.css" integrity="sha384-8xTxM5sJRAUB0ckdBghB5am+aw+0kC5FfSUzMI+KI+UD8uBCNeSkdi8I1J4+Wjwu" crossorigin="anonymous">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.js" integrity="sha384-gE5xOW4MVOjJL1A2SbxwvQw/qet6h8Vdv06j3JQGhBW4d1H5hXYB12WsrUBgU439" crossorigin="anonymous"></script>
+
+
+</head>
+
+<body>
+<div class="container-fluid bounded">
+  <div id="first-bar" class="row topbar inner-top top">
+    <header class="col">
+      <h1><a href="/">The Stacks project</a></h1>
+    </header>
+
+    <nav id="header">
+      <ul id="quicklinks">
+        <li><a href="/bibliography">bibliography</a>
+        <li><a href="https://www.math.columbia.edu/~dejong/wordpress/">blog</a>
+      </ul>
+
+      <form id="quicksearch" action="/search">
+        <span id="search-icon"><img src="/static/images/search.svg"></span>
+        <input type="search" name="query" size="16" placeholder="keywords or a tag" value="">
+      </form>
+    </nav>
+  </div>
+
+  <nav id="second-bar" class="row topbar sticky-top">
+    
+      <ul class="col-11 col-sm-11 col-md-11 col-lg-12 col-xl-12" id="crumbs">
+        <li><a href="/browse">Table of contents</a></li>
+        
+  
+  
+    <li>Part <a href="/tag/0ELV" data-tag="0ELV">3</a>: Topics in Scheme Theory
+    
+  
+    <li>Chapter <a href="/tag/02P3" data-tag="02P3">42</a>: Chow Homology and Chern Classes
+    
+  
+    <li class="active">Section <a href="/tag/02TS" data-tag="02TS">42.32</a>: Affine bundles
+    <span id="citation">(<a href="/tag/02TS/cite">cite</a>)</span>
+  
+
+
+      </ul>
+    
+
+    
+      <div class="col-1 col-sm-1 col-md-1" id="burger">
+        <input type="checkbox" id="burger-input"></input>
+
+        <label id="burger-icon" for="burger-input">
+          <span id="top-bun"></span>
+          <span id="meat"></span>
+          <span id="bottom-bun"></span>
+        </label>
+
+        <div id="burger-content">
+          
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/02TP">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/0B75">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  
+
+
+        </div>
+      </div>
+    
+
+    
+  </nav>
+
+  <div class="row" id="content">
+    <section id="main" class="col-xs-12 col-sm-12 col-md-12 col-lg-8 col-xl-8">
+      
+<div class="html" id="tag">
+  
+
+  
+
+  
+
+  <h2 id="chow-section-affine-vector" class="tex-section"><span data-tag="02TS">42.32</span> Affine bundles</h2>
+
+<p>
+For an affine bundle the pullback map is surjective on Chow groups. 
+</p>
+<p>
+<article class="env-lemma" id="02TT">
+  <p><a class="environment-identifier" href="/tag/02TT">Lemma <span data-tag="02TT">42.32.1</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$, $Y$ be locally of finite type over $S$. Let $f : X \to Y$ be a flat morphism of relative dimension $r$. Assume that for every $y \in Y$, there exists an open neighbourhood $U \subset Y$ such that $f|_{f^{-1}(U)} : f^{-1}(U) \to U$ is identified with the morphism $U \times \mathbf{A}^ r \to U$. Then $f^* : \mathop{\mathrm{CH}}\nolimits _ k(Y) \to \mathop{\mathrm{CH}}\nolimits _{k + r}(X)$ is surjective for all $k \in \mathbf{Z}$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Let $\alpha \in \mathop{\mathrm{CH}}\nolimits _{k + r}(X)$. Write $\alpha = \sum m_ j[W_ j]$ with $m_ j \not= 0$ and $W_ j$ pairwise distinct integral closed subschemes of $\delta $-dimension $k + r$. Then the family $\{ W_ j\} $ is locally finite in $X$. For any quasi-compact open $V \subset Y$ we see that $f^{-1}(V) \cap W_ j$ is nonempty only for finitely many $j$. Hence the collection $Z_ j = \overline{f(W_ j)}$ of closures of images is a locally finite collection of integral closed subschemes of $Y$. 
+    <p>
+      Consider the fibre product diagrams 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ f^{-1}(Z_ j) \ar[r] \ar[d]_{f_ j} &  X \ar[d]^ f \\  Z_ j \ar[r] &  Y }  \]
+</div>
+    <p>
+       Suppose that $[W_ j] \in Z_{k + r}(f^{-1}(Z_ j))$ is rationally equivalent to $f_ j^*\beta _ j$ for some $k$-cycle $\beta _ j \in \mathop{\mathrm{CH}}\nolimits _ k(Z_ j)$. Then $\beta = \sum m_ j \beta _ j$ will be a $k$-cycle on $Y$ and $f^*\beta = \sum m_ j f_ j^*\beta _ j$ will be rationally equivalent to $\alpha $ (see Remark <a href="/tag/02RZ" data-tag="02RZ">42.19.6</a>). This reduces us to the case $Y$ integral, and $\alpha = [W]$ for some integral closed subscheme of $X$ dominating $Y$. In particular we may assume that $d = \dim _\delta (Y) < \infty $. 
+    <p>
+      Hence we can use induction on $d = \dim _\delta (Y)$. If $d < k$, then $\mathop{\mathrm{CH}}\nolimits _{k + r}(X) = 0$ and the lemma holds. By assumption there exists a dense open $V \subset Y$ such that $f^{-1}(V) \cong V \times \mathbf{A}^ r$ as schemes over $V$. Suppose that we can show that $\alpha |_{f^{-1}(V)} = f^*\beta $ for some $\beta \in Z_ k(V)$. By Lemma <a href="/tag/02RC" data-tag="02RC">42.14.2</a> we see that $\beta = \beta '|_ V$ for some $\beta ' \in Z_ k(Y)$. By the exact sequence $\mathop{\mathrm{CH}}\nolimits _ k(f^{-1}(Y \setminus V)) \to \mathop{\mathrm{CH}}\nolimits _ k(X) \to \mathop{\mathrm{CH}}\nolimits _ k(f^{-1}(V))$ of Lemma <a href="/tag/02RX" data-tag="02RX">42.19.3</a> we see that $\alpha - f^*\beta '$ comes from a cycle $\alpha ' \in \mathop{\mathrm{CH}}\nolimits _{k + r}(f^{-1}(Y \setminus V))$. Since $\dim _\delta (Y \setminus V) < d$ we win by induction on $d$. 
+    <p>
+      Thus we may assume that $X = Y \times \mathbf{A}^ r$. In this case we can factor $f$ as 
+    <p>
+      <div class="equation">
+  \[  X = Y \times \mathbf{A}^ r \to Y \times \mathbf{A}^{r - 1} \to \ldots \to Y \times \mathbf{A}^1 \to Y.  \]
+</div>
+    <p>
+       Hence it suffices to do the case $r = 1$. By the argument in the second paragraph of the proof we are reduced to the case $\alpha = [W]$, $Y$ integral, and $W \to Y$ dominant. Again we can do induction on $d = \dim _\delta (Y)$. If $W = Y \times \mathbf{A}^1$, then $[W] = f^*[Y]$. Lastly, $W \subset Y \times \mathbf{A}^1$ is a proper inclusion, then $W \to Y$ induces a finite field extension $R(W)/R(Y)$. Let $P(T) \in R(Y)[T]$ be the monic irreducible polynomial such that the generic fibre of $W \to Y$ is cut out by $P$ in $\mathbf{A}^1_{R(Y)}$. Let $V \subset Y$ be a nonempty open such that $P \in \Gamma (V, \mathcal{O}_ Y)[T]$, and such that $W \cap f^{-1}(V)$ is still cut out by $P$. Then we see that $\alpha |_{f^{-1}(V)} \sim _{rat} 0$ and hence $\alpha \sim _{rat} \alpha '$ for some cycle $\alpha '$ on $(Y \setminus V) \times \mathbf{A}^1$. By induction on the dimension we win. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0B74">
+  <p><a class="environment-identifier" href="/tag/0B74">Lemma <span data-tag="0B74">42.32.2</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{L}$ be an invertible $\mathcal{O}_ X$-module. Let </p>
+  <div class="equation">
+  \[  p : L = \underline{\mathop{\mathrm{Spec}}}(\text{Sym}^*(\mathcal{L})) \longrightarrow X  \]
+</div>
+  <p> be the associated vector bundle over $X$. Then $p^* : \mathop{\mathrm{CH}}\nolimits _ k(X) \to \mathop{\mathrm{CH}}\nolimits _{k + 1}(L)$ is an isomorphism for all $k$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      For surjectivity see Lemma <a href="/tag/02TT" data-tag="02TT">42.32.1</a>. Let $o : X \to L$ be the zero section of $L \to X$, i.e., the morphism corresponding to the surjection $\text{Sym}^*(\mathcal{L}) \to \mathcal{O}_ X$ which maps $\mathcal{L}^{\otimes n}$ to zero for all $n > 0$. Then $p \circ o = \text{id}_ X$ and $o(X)$ is an effective Cartier divisor on $L$. Hence by Lemma <a href="/tag/02TR" data-tag="02TR">42.31.1</a> we see that $o^* \circ p^* = \text{id}$ and we conclude that $p^*$ is injective too. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-remark" id="02TU">
+  <p><a class="environment-identifier" href="/tag/02TU">Remark <span data-tag="02TU">42.32.3</span>.</a> We will see later (Lemma <a href="/tag/02TY" data-tag="02TY">42.36.3</a>) that if $X$ is a vector bundle of rank $r$ over $Y$ then the pullback map $\mathop{\mathrm{CH}}\nolimits _ k(Y) \to \mathop{\mathrm{CH}}\nolimits _{k + r}(X)$ is an isomorphism. This is true whenever $X \to Y$ satisfies the assumptions of Lemma <a href="/tag/02TT" data-tag="02TT">42.32.1</a>, see <span class="cite">[<span class="postnote">Lemma 2.2</span>, <a href="/bibliography/Totaro-group">Totaro-group</a>]</span>. We will sketch a proof in Remark <a href="/tag/0GUB" data-tag="0GUB">42.32.8</a> using higher chow groups. </p>
+</article> 
+</p>
+<p>
+<article class="env-lemma" id="0F96">
+  <p><a class="environment-identifier" href="/tag/0F96">Lemma <span data-tag="0F96">42.32.4</span>.</a> In the situation of Lemma <a href="/tag/0B74" data-tag="0B74">42.32.2</a> denote $o : X \to L$ the zero section (see proof of the lemma). Then we have </p>
+  <p><ol>
+  <li><p>
+$o(X)$ is the zero scheme of a regular global section of $p^*\mathcal{L}^{\otimes -1}$, 
+</p>
+</li><li><p>
+$o_* : \mathop{\mathrm{CH}}\nolimits _ k(X) \to \mathop{\mathrm{CH}}\nolimits _ k(L)$ as $o$ is a closed immersion, 
+</p>
+</li><li><p>
+$o^* : \mathop{\mathrm{CH}}\nolimits _{k + 1}(L) \to \mathop{\mathrm{CH}}\nolimits _ k(X)$ as $o(X)$ is an effective Cartier divisor, 
+</p>
+</li><li><p>
+$o^* p^* : \mathop{\mathrm{CH}}\nolimits _ k(X) \to \mathop{\mathrm{CH}}\nolimits _ k(X)$ is the identity map, 
+</p>
+</li><li><p>
+$o_*\alpha = - p^*(c_1(\mathcal{L}) \cap \alpha )$ for any $\alpha \in \mathop{\mathrm{CH}}\nolimits _ k(X)$, and 
+</p>
+</li><li><p>
+$o^* o_* : \mathop{\mathrm{CH}}\nolimits _ k(X) \to \mathop{\mathrm{CH}}\nolimits _{k - 1}(X)$ is equal to the map $\alpha \mapsto - c_1(\mathcal{L}) \cap \alpha $. 
+</p>
+</li>
+</ol></p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Since $p_*\mathcal{O}_ L = \text{Sym}^*(\mathcal{L})$ we have $p_*(p^*\mathcal{L}^{\otimes -1}) = \text{Sym}^*(\mathcal{L}) \otimes _{\mathcal{O}_ X} \mathcal{L}^{\otimes -1}$ by the projection formula (Cohomology, Lemma <a href="/tag/01E8" data-tag="01E8">20.54.2</a>) and the section mentioned in (1) is the canonical trivialization $\mathcal{O}_ X \to \mathcal{L} \otimes _{\mathcal{O}_ X} \mathcal{L}^{\otimes -1}$. We omit the proof that the vanishing locus of this section is precisely $o(X)$. This proves (1). 
+    <p>
+      Parts (2), (3), and (4) we've seen in the course of the proof of Lemma <a href="/tag/0B74" data-tag="0B74">42.32.2</a>. Of course (4) is the first formula in Lemma <a href="/tag/02TR" data-tag="02TR">42.31.1</a>. 
+    <p>
+      Part (5) follows from the second formula in Lemma <a href="/tag/02TR" data-tag="02TR">42.31.1</a>, additivity of capping with $c_1$ (Lemma <a href="/tag/02SP" data-tag="02SP">42.25.2</a>), and the fact that capping with $c_1$ commutes with flat pullback (Lemma <a href="/tag/02SS" data-tag="02SS">42.26.2</a>). 
+    <p>
+      Part (6) follows from Lemma <a href="/tag/0F95" data-tag="0F95">42.30.3</a> and the fact that $o^*p^*\mathcal{L} = \mathcal{L}$. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0F97">
+  <p><a class="environment-identifier" href="/tag/0F97">Lemma <span data-tag="0F97">42.32.5</span>.</a> Let $Y$ be a scheme. Let $\mathcal{L}_ i$, $i = 1, 2$ be invertible $\mathcal{O}_ Y$-modules. Let $s$ be a global section of $\mathcal{L}_1 \otimes _{\mathcal{O}_ Y} \mathcal{L}_2$. Denote $i : D \to Y$ the zero scheme of $s$. Then there exists a commutative diagram </p>
+  <div class="equation">
+  \[  \xymatrix{ D_1 \ar[r]_{i_1} \ar[d]_{p_1} &  L \ar[d]^ p &  D_2 \ar[l]^{i_2} \ar[d]^{p_2} \\  D \ar[r]^ i &  Y &  D \ar[l]_ i }  \]
+</div>
+  <p> and sections $s_ i$ of $p^*\mathcal{L}_ i$ such that the following hold: </p>
+  <p><ol>
+  <li><p>
+$p^*s = s_1 \otimes s_2$, 
+</p>
+</li><li><p>
+$p$ is of finite type and flat of relative dimension $1$, 
+</p>
+</li><li><p>
+$D_ i$ is the zero scheme of $s_ i$, 
+</p>
+</li><li><p>
+$D_ i \cong \underline{\mathop{\mathrm{Spec}}}(\text{Sym}^*(\mathcal{L}_{3 - i}^{\otimes -1})|_ D))$ over $D$ for $i = 1, 2$, 
+</p>
+</li><li><p>
+$p^{-1}D = D_1 \cup D_2$ (scheme theoretic union), 
+</p>
+</li><li><p>
+$D_1 \cap D_2$ (scheme theoretic intersection) maps isomorphically to $D$, and 
+</p>
+</li><li><p>
+$D_1 \cap D_2 \to D_ i$ is the zero section of the line bundle $D_ i \to D$ for $i = 1, 2$. 
+</p>
+</li>
+</ol></p>
+  <p> Moreover, the formation of this diagram and the sections $s_ i$ commutes with arbitrary base change. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Let $p : X \to Y$ be the relative spectrum of the quasi-coherent sheaf of $\mathcal{O}_ Y$-algebras 
+    <p>
+      <div class="equation">
+  \[  \mathcal{A} = \left(\bigoplus \nolimits _{a_1, a_2 \geq 0} \mathcal{L}_1^{\otimes -a_1} \otimes _{\mathcal{O}_ Y} \mathcal{L}_2^{\otimes -a_2}\right)/\mathcal{J}  \]
+</div>
+    <p>
+       where $\mathcal{J}$ is the ideal generated by local sections of the form $st - t$ for $t$ a local section of any summand $\mathcal{L}_1^{\otimes -a_1} \otimes \mathcal{L}_2^{\otimes -a_2}$ with $a_1, a_2 > 0$. The sections $s_ i$ viewed as maps $p^*\mathcal{L}_ i^{\otimes -1} \to \mathcal{O}_ X$ are defined as the adjoints of the maps $\mathcal{L}_ i^{\otimes -1} \to \mathcal{A} = p_*\mathcal{O}_ X$. For any $y \in Y$ we can choose an affine open $V \subset Y$, say $V = \mathop{\mathrm{Spec}}(A)$, containing $y$ and trivializations $z_ i : \mathcal{O}_ V \to \mathcal{L}_ i^{\otimes -1}|_ V$. Observe that $f = s(z_1z_2) \in A$ cuts out the closed subscheme $D$. Then clearly 
+    <p>
+      <div class="equation">
+  \[  p^{-1}(V) = \mathop{\mathrm{Spec}}(B[z_1, z_2]/(z_1 z_2 - f))  \]
+</div>
+    <p>
+       Since $D_ i$ is cut out by $z_ i$ everything is clear. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0F98">
+  <p><a class="environment-identifier" href="/tag/0F98">Lemma <span data-tag="0F98">42.32.6</span>.</a> In the situation of Lemma <a href="/tag/0F97" data-tag="0F97">42.32.5</a> assume $Y$ is locally of finite type over $(S, \delta )$ as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Then we have $i_1^*p^*\alpha = p_1^*i^*\alpha $ in $\mathop{\mathrm{CH}}\nolimits _ k(D_1)$ for all $\alpha \in \mathop{\mathrm{CH}}\nolimits _ k(Y)$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Let $W \subset Y$ be an integral closed subscheme of $\delta $-dimension $k$. We distinguish two cases. 
+    <p>
+      Assume $W \subset D$. Then $i^*[W] = c_1(\mathcal{L}_1) \cap [W] + c_1(\mathcal{L}_2) \cap [W]$ in $\mathop{\mathrm{CH}}\nolimits _{k - 1}(D)$ by our definition of Gysin homomorphisms and the additivity of Lemma <a href="/tag/02SP" data-tag="02SP">42.25.2</a>. Hence $p_1^*i^*[W] = p_1^*(c_1(\mathcal{L}_1) \cap [W]) + p_1^*(c_1(\mathcal{L}_2) \cap [W])$. On the other hand, we have $p^*[W] = [p^{-1}(W)]_{k + 1}$ by construction of flat pullback. And $p^{-1}(W) = W_1 \cup W_2$ (scheme theoretically) where $W_ i = p_ i^{-1}(W)$ is a line bundle over $W$ by the lemma (since formation of the diagram commutes with base change). Then $[p^{-1}(W)]_{k + 1} = [W_1] + [W_2]$ as $W_ i$ are integral closed subschemes of $L$ of $\delta $-dimension $k + 1$. Hence 
+    <p>
+      <div class="equation">
+  \begin{align*}  i_1^*p^*[W] &  = i_1^*[p^{-1}(W)]_{k + 1} \\ &  = i_1^*([W_1] + [W_2]) \\ &  = c_1(p_1^*\mathcal{L}_1) \cap [W_1] + [W_1 \cap W_2]_ k \\ &  = c_1(p_1^*\mathcal{L}_1) \cap p_1^*[W] + [W_1 \cap W_2]_ k \\ &  = p_1^*(c_1(\mathcal{L}_1) \cap [W]) + [W_1 \cap W_2]_ k \end{align*}
+</div>
+    <p>
+       by construction of Gysin homomorphisms, the definition of flat pullback (for the second equality), and compatibility of $c_1 \cap -$ with flat pullback (Lemma <a href="/tag/02SS" data-tag="02SS">42.26.2</a>). Since $W_1 \cap W_2$ is the zero section of the line bundle $W_1 \to W$ we see from Lemma <a href="/tag/0F96" data-tag="0F96">42.32.4</a> that $[W_1 \cap W_2]_ k = p_1^*(c_1(\mathcal{L}_2) \cap [W])$. Note that here we use the fact that $D_1$ is the line bundle which is the relative spectrum of the inverse of $\mathcal{L}_2$. Thus we get the same thing as before. 
+    <p>
+      Assume $W \not\subset D$. In this case, both $i_1^*p^*[W]$ and $p_1^*i^*[W]$ are represented by the $k - 1$ cycle associated to the scheme theoretic inverse image of $W$ in $D_1$. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0F99">
+  <p><a class="environment-identifier" href="/tag/0F99">Lemma <span data-tag="0F99">42.32.7</span>.</a> In Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a> let $X$ be a scheme locally of finite type over $S$. Let $(\mathcal{L}, s, i : D \to X)$ be a triple as in Definition <a href="/tag/02T8" data-tag="02T8">42.29.1</a>. There exists a commutative diagram </p>
+  <div class="equation">
+  \[  \xymatrix{ D' \ar[r]_{i'} \ar[d]_ p &  X' \ar[d]^ g \\  D \ar[r]^ i &  X }  \]
+</div>
+  <p> such that </p>
+  <p><ol>
+  <li><p>
+$p$ and $g$ are of finite type and flat of relative dimension $1$, 
+</p>
+</li><li><p>
+$p^* : \mathop{\mathrm{CH}}\nolimits _ k(D) \to \mathop{\mathrm{CH}}\nolimits _{k + 1}(D')$ is injective for all $k$, 
+</p>
+</li><li><p>
+$D' \subset X'$ is the zero scheme of a global section $s' \in \Gamma (X', \mathcal{O}_{X'})$, 
+</p>
+</li><li><p>
+$p^*i^* = (i')^*g^*$ as maps $\mathop{\mathrm{CH}}\nolimits _ k(X) \to \mathop{\mathrm{CH}}\nolimits _ k(D')$. 
+</p>
+</li>
+</ol></p>
+  <p> Moreover, these properties remain true after arbitrary base change by morphisms $Y \to X$ which are locally of finite type. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Observe that $(i')^*$ is defined because we have the triple $(\mathcal{O}_{X'}, s', i' : D' \to X')$ as in Definition <a href="/tag/02T8" data-tag="02T8">42.29.1</a>. Thus the statement makes sense. 
+    <p>
+      Set $\mathcal{L}_1 = \mathcal{O}_ X$, $\mathcal{L}_2 = \mathcal{L}$ and apply Lemma <a href="/tag/0F97" data-tag="0F97">42.32.5</a> with the section $s$ of $\mathcal{L} = \mathcal{L}_1 \otimes _{\mathcal{O}_ X} \mathcal{L}_2$. Take $D' = D_1$. The results now follow from the lemma, from Lemma <a href="/tag/0F98" data-tag="0F98">42.32.6</a> and injectivity by Lemma <a href="/tag/0B74" data-tag="0B74">42.32.2</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-remark" id="0GUB">
+  <p><a class="environment-identifier" href="/tag/0GUB">Remark <span data-tag="0GUB">42.32.8</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $Y$ be locally of finite type over $S$. Let $r \geq 0$. Let $f : X \to Y$ be a morphism of schemes. Assume every $y \in Y$ is contained in an open $V \subset Y$ such that $f^{-1}(V) \cong V \times \mathbf{A}^ r$ as schemes over $V$. In this remark we sketch a proof of the fact that $f^* : \mathop{\mathrm{CH}}\nolimits _ k(Y) \to \mathop{\mathrm{CH}}\nolimits _{k + r}(X)$ is an isomorphism. First, by Lemma <a href="/tag/02TT" data-tag="02TT">42.32.1</a> the map is surjective. Let $\alpha \in \mathop{\mathrm{CH}}\nolimits _ k(Y)$ with $f^*\alpha = 0$. We will prove that $\alpha = 0$. </p>
+  <p>Step 1. We may assume that $\dim _\delta (Y) < \infty $. (This is immediate in all cases in practice so we suggest the reader skip this step.) Namely, any rational equivalence witnessing that $f^*\alpha = 0$ on $X$, will use a locally finite collection of integral closed subschemes of dimension $k + r + 1$. Taking the union of the closures of the images of these in $Y$ we get a closed subscheme $Y' \subset Y$ of $\dim _\delta (Y') \leq k + r + 1$ such that $\alpha $ is the image of some $\alpha ' \in \mathop{\mathrm{CH}}\nolimits _ k(Y')$ and such that $(f')^*\alpha = 0$ where $f'$ is the base change of $f$ to $Y'$. </p>
+  <p>Step 2. Assume $d = \dim _\delta (Y) < \infty $. Then we can use induction on $d$. If $d < k$, then $\alpha = 0$ and we are done; this is the base case of the induction. In general, our assumption on $f$ shows we can choose a dense open $V \subset Y$ such that $U = f^{-1}(V) = \mathbf{A}^ r_ V$. Denote $Y' \subset Y$ the complement of $V$ as a reduced closed subscheme and set $X' = f^{-1}(Y')$. Consider </p>
+  <div class="equation">
+  \[  \xymatrix{ \mathop{\mathrm{CH}}\nolimits ^ M_{k + r}(U, 1) \ar[r] &  \mathop{\mathrm{CH}}\nolimits _{k + r}(X') \ar[r] &  \mathop{\mathrm{CH}}\nolimits _{k + r}(X) \ar[r] &  \mathop{\mathrm{CH}}\nolimits _{k + r}(U) \ar[r] &  0 \\  \mathop{\mathrm{CH}}\nolimits ^ M_ k(V, 1) \ar[r] \ar[u] &  \mathop{\mathrm{CH}}\nolimits _ k(Y') \ar[r] \ar[u] &  \mathop{\mathrm{CH}}\nolimits _ k(Y) \ar[r] \ar[u] &  \mathop{\mathrm{CH}}\nolimits _ k(V) \ar[r] \ar[u] &  0 }  \]
+</div>
+  <p> Here we use the first higher Chow groups of $V$ and $U$ and the six term exact sequences constructed in Remark <a href="/tag/0GUA" data-tag="0GUA">42.27.3</a>, as well as flat pullback for these higher chow groups and compatibility of flat pullback with these six term exact sequences. Since $U = \mathbf{A}^ r_ V$ the vertical map on the right is an isomorphism. The map $\mathop{\mathrm{CH}}\nolimits _ k(Y') \to \mathop{\mathrm{CH}}\nolimits _{k + r}(X')$ is bijective by induction on $d$. Hence to finish the argument is suffices to show that </p>
+  <div class="equation">
+  \[  \mathop{\mathrm{CH}}\nolimits ^ M_ k(V, 1) \longrightarrow \mathop{\mathrm{CH}}\nolimits ^ M_{k + r}(U, 1)  \]
+</div>
+  <p> is surjective. Arguing as in the proof of Lemma <a href="/tag/02TT" data-tag="02TT">42.32.1</a> this reduces to Step 3 below. </p>
+  <p>Step 3. Let $F$ be a field. Then $\mathop{\mathrm{CH}}\nolimits ^ M_0(\mathbf{A}^1_ F, 1) = 0$. (In the proof of the lemma cited above we proved analogously that $\mathop{\mathrm{CH}}\nolimits _0(\mathbf{A}^1_ F) = 0$.) We have </p>
+  <div class="equation">
+  \[  \mathop{\mathrm{CH}}\nolimits ^ M_0(\mathbf{A}^1_ F, 1) = \mathop{\mathrm{Coker}}\left( \partial : K^ M_2(F(T)) \longrightarrow \bigoplus \nolimits _{\mathfrak p \subset F[T]\text{ maximal}} \kappa (\mathfrak p)^*\right)  \]
+</div>
+  <p> The classical argument for the vanishing of the cokernel is to show by induction on the degree of $\kappa (\mathfrak p)/F$ that the summand corresponding to $\mathfrak p$ is in the image. If $\mathfrak p$ is generated by the irreducible monic polynomial $P(T) \in F[T]$ and if $u \in \kappa (x)^*$ is the residue class of some $Q(T) \in F[T]$ with $\deg (Q) < \deg (P)$ then one shows that $\partial (Q, P)$ produces the element $u$ at $\mathfrak p$ and perhaps some other units at primes dividing $Q$ which have lower degree. This finishes the sketch of the proof. </p>
+</article> 
+</p>
+
+
+  <script type="text/javascript">
+$(document).ready(function() {
+  // move extras from parent element to after environment name and number
+  $("article a[data-toggle]").each(function(index, element) {
+    $(element).insertAfter(($(element).parent().find("a.environment-identifier")));
+  });
+
+  $('article a[data-toggle="popover"]').popover()
+
+  // render mathematics in popovers
+  $("[data-toggle=popover]").on('shown.bs.popover', function () {
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, $("div.popover-body").html()]);
+  });
+});
+  </script>
+
+  
+
+  
+</div>
+
+
+<hr>
+
+<section id="comments">
+  <h2>Comments (0)</h2>
+
+  
+
+  
+</section>
+
+<hr>
+
+<section id="post-comment">
+  <h2>Post a comment</h2>
+  <p>Your email address will not be published. Required fields are marked.
+  <p>In your comment you can use <a href="/markdown">Markdown</a> and LaTeX style mathematics (enclose it like <code>$\pi$</code>). A preview option is available if you wish to see how it works out (just click on the eye in the toolbar).
+  <noscript><p>Unfortunately JavaScript is disabled in your browser, so the comment preview function will not work.</p></noscript>
+
+  <p>All contributions are licensed under the <a href="https://github.com/stacks/stacks-project/blob/master/COPYING">GNU Free Documentation License</a>.
+
+  <form name="comment" id="comment-form" action="/post-comment" method="post">
+    <label for="name">Name<sup>*</sup>:</label>
+    <input type="text" name="name" id="name" required><br>
+
+    <label for="mail">E-mail<sup>*</sup>:</label>
+    <input type="email" name="mail" id="mail" required><br>
+
+    <label for="site">Site:</label>
+    <input type="url" name="site" id="site"><br>
+
+    <label>Comment:</label>
+    <textarea name="comment" id="comment-textarea" cols="80" rows="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+    <script type="text/javascript">
+var easymde = new EasyMDE({
+  autosave: {
+    enabled: true,
+    delay: 1000,
+    uniqueId: "comment-02TS",
+  },
+  element: $("#comment")[0],
+  forceSync: true,
+  insertTexts: { link: ["\\ref{", "}"], table: ["$", "$"], image: ["\\begin{equation}\n", "\n\\end{equation}\n"] }, // we hack into these insertion methods, I couldn't figure out how to write your own...
+  placeholder: "You can type your comment here, use the preview option to see what it will look like. If your comment is on a lemma, please leave your comment on the page of the lemma. Same with remarks, propositions, theorems, etc.",
+  previewRender: function(plaintext, preview) {
+    // deal with references
+    plaintext = plaintext.replace(/\\ref\{([0-9A-Z]{4})\}/g, "<span class=\"tag\">[$1](/tag/$1)</span>");
+    // deal with \[\] getting replaced to []
+    plaintext = plaintext.replace(/\\\[/g, "\\begin{equation}");
+    plaintext = plaintext.replace(/\\\]/g, "\\end{equation}");
+
+    output = this.parent.markdown(plaintext);
+
+    setTimeout(function() {
+      preview.innerHTML = output;
+      MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+    }, 0);
+
+    return "";
+  },
+  spellChecker: false,
+  status: false,
+  toolbar: [
+    "link", {name: "inline", action: EasyMDE.drawTable, className: "fa fa-usd"}, {name: "block", action: EasyMDE.drawImage, className: "fa fa-square"}, "|",
+    "bold", "italic", "|",
+    "ordered-list", "unordered-list", "|",
+    "preview"
+  ],
+});
+
+// make sure to show tags, not numbers
+var tagToggleHappened = false; // only do this once to not annoy the user too much
+easymde.codemirror.on("change", function() {
+  // if data-tag elements do not have tag attribute we need to make tags visible
+  if (!$("*[data-tag]").hasClass("tag") && !tagToggleHappened)
+    $("section#meta input.toggle").bootstrapToggle("toggle");
+  tagToggleHappened = true;
+});
+
+// prevent form submit when the captcha isn't correct
+// it's a bit silly to use HTML5 validation for this, as bots can figure that out
+// also save the author information to localStorage
+easymde.element.form.addEventListener("submit", function(event) {
+  if ($("#check").val() != $("#hidden-tag").val()) {
+    // explain captcha
+    $("#captcha-message").toggle();
+
+    // stop submit
+    event.preventDefault();
+    return false;
+  }
+
+  // save author information
+  localStorage.setItem("name", $("input#name").val());
+  localStorage.setItem("mail", $("input#mail").val());
+  localStorage.setItem("site", $("input#site").val());
+});
+    </script>
+
+    <p>In order to prevent bots from posting comments, we would like you to prove that you are human. You can do this by <em>filling in the name of the current tag</em> in the following input field. As a reminder, this is tag <span class="tag">02TS</span>. Beware of the difference between the letter&nbsp;'<span class="tag">O</span>' and the digit&nbsp;'<span class="tag">0</span>'.</p>
+    <!--<p>This <abbr title="Completely Automated Public Turing test to tell Computers and Humans Apart">captcha</abbr> seems more appropriate than the usual illegible gibberish, right?<br>-->
+    <label for="check">Tag:</label>
+    <input type="text" name="check" id="check" required autocomplete="off">
+    <button type="submit" class="btn btn-primary">Post comment</button>
+    <input type="hidden" name="tag" id="hidden-tag" value="02TS"><br>
+
+    <p id="captcha-message" style="display: none" class="alert alert-warning" role="alert">The tag you filled in for the captcha is wrong. You need to write <span class="tag">02TS</span>, in case you are confused.</p>
+
+    <script type="text/javascript">
+// enter in captcha fields causes \ref to appear (?!)
+$("input#check").on("keypress", function(e) {
+  if (e.which == 13) {
+    // always stop the event
+    e.preventDefault();
+
+    // perform clientside check as for actual submit
+    if ($("#check").val() != $("#hidden-tag").val()) {
+      // explain captcha
+      $("#captcha-message").toggle();
+    }
+    else {
+      $("form#comment-form").submit();
+    }
+  }
+});
+    </script>
+  </form>
+</section>
+
+
+
+
+    </section>
+	  <div class="col-lg-4 col-xl-4">
+	    <section id="meta" class="row topbar sticky-top">
+        
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/02TP">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/0B75">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  <hr>
+  
+    <a href="https://stacks.math.columbia.edu/download/chow.pdf#nameddest=02TS">View Section <span data-tag="02TS">42.32</span> as pdf</a>
+  
+
+  
+
+
+      </section>
+    </div>
+  </div>
+  <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.bundle.min.js" integrity="sha384-3ziFidFTgxJXHMDttyPJKDuTlmxJlwbSkojudK/CkRqKDOmeSbN6KLrGdrBQnT2n" crossorigin="anonymous"></script>
+</div>
+</body>
+</html>

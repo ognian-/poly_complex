@@ -1,0 +1,97 @@
+Let $\gamma:[0,1]\to\R^d$ be continuous and of bounded variation. For every sub-interval $[s,t]\subset[0,1]$, $s\leq t$, and every word $w=i_1\cdots i_n$, we define the signature component associated to $w$ as
+\[
+  S^w_{s,t}(\gamma)
+  :=
+  \int_{s<u_1<\cdots<u_n<t}
+  d\gamma^{i_1}_{u_1}\cdots d\gamma^{i_n}_{u_n} \, .
+\]
+For the empty word \(\emptyset\), we set \(S^{\emptyset}_{s,t}(\gamma)=1\). The time-indexed signature over \([s,t]\) is then
+\[
+  \Sig_{s,t}(\gamma)
+  :=
+  \sum_w S^w_{s,t}(\gamma)e_w
+  =
+  \id +
+  \sum_{n\geq 1}\sum_{i_1,\ldots,i_n=1}^d
+  S^{i_1\cdots i_n}_{s,t}(\gamma)e_{i_1}\cdots e_{i_n}
+  \in T((\R^d)) \, ,
+\]
+for $s \leq t$, as an element of the extended tensor algebra $T((\mathbb{R}^d))$. We write
+\[
+  \Sig^{\leq N}_{s,t}(\gamma):=\proj{N}\Sig_{s,t}(\gamma)
+\]
+for the truncated (at level $N$) signature and call
+\[
+t \mapsto  \Gamma_t:=\Sig_{0,t}(\gamma) \in T((\mathbb{R}^d))
+\]
+the \emph{signature curve} of $\gamma$ on the interval $[0,1]$. It is a continuous $T((\R^d))$-valued curve, which connects $\id$ and $\Sig_{0,1}(\gamma)$. As an example, the first level satisfies
+\[
+  S^i_{s,t}(\gamma)=\gamma^i_t-\gamma^i_s \, .
+\]
+In the special case $d=2$ and $\gamma(0)=\gamma(1)$, the anti-symmetric part of the second level is the signed area swept out by $ t \mapsto \gamma_t $
+\begin{equation}\label{eq:LevyArea}
+      A(\gamma)
+  :=
+  \frac12\left(\int_0^1 \gamma^1_u\,d\gamma^2_u
+  -\int_0^1 \gamma^2_u\,d\gamma^1_u\right) \, ,
+\end{equation}
+otherwise called \emph{Lévy area}.
+
+We call $ \Sig_{0,1}(\gamma)$ the (total) signature of the curve $\gamma$. In particular, it holds that $\Gamma$ connects $\id$ and the total signature in $T((\R^d))$, i.e., $\Gamma_1=\Sig_{0,1}(\gamma)$. The natural question arises concerning which properties of $\gamma$ are characterized by its total signature. A complete answer has been given in \cite{HL2010}.
+
+We shall use several basic properties of signatures of continuous bounded variation curves starting at $0$:
+
+\begin{proposition}[Chen's identity \cite{C1954}]\label{prop:chen}
+For $ 0\leq r, s, t \leq 1$,
+\[
+  \Sig_{r,t}(\gamma)=\Sig_{r,s}(\gamma)\Sig_{s,t}(\gamma).
+\]
+In particular, every $\Sig_{s,t}(\gamma)$ is invertible in $T((\mathbb{R}^d))$. For $ s,t \in [0,1]$, we have
+\[
+  \Sig_{s,t}(\gamma):=\Sig_{t,s}(\gamma)^{-1} \, .
+\]
+Chen's identity also holds for truncated signatures of all orders.
+\end{proposition}
+
+\begin{remark}
+Chen's identity follows from the fact that $\Sig_{s,t}(\gamma)$ for $ s, t \in [0,1]$ is the unique evolution associated to the solution of the ordinary differential equation
+$$
+d x_u = \sum_{i=1}^d x_u e_i d\gamma^i_u, \; \;   x_s = \id  \;,
+$$
+on $T((\mathbb{R}^d))$, and  therefore satisfies a semigroup property, which is precisely Chen's identity. The same argument applies to truncated signatures.
+\end{remark}
+
+Furthermore, the signature is obviously reparametrization-invariant:
+
+\begin{proposition}[reparametrization invariance]\label{prop:reparam}
+Fix $ s < t $ in $[0,1]$. Let $\phi:[0,1]\to[s,t]$ be continuous, increasing and onto. Then
+\[
+  \Sig_{0,1}(\gamma\circ\phi)=\Sig_{s,t}(\gamma) \, .
+\]
+\end{proposition}
+
+\begin{proposition}\label{prop:SW}
+Consider the continuous functions $C(\Gamma([0,1]))$ on the range 
+\begin{equation}\label{eq:SigRange}
+    \Gamma([0,1]) = \{\Gamma_t, \ t \in [0,1]\}, 
+\end{equation}
+which is a compact subset of the locally convex space $T((\R^d))$. Then the restrictions of linear functionals, i.e., the restrictions of elements of $T(\mathbb{R}^d)$ on $\Gamma([0,1])$,  form a point separating sub-algebra and are therefore dense in $C(\Gamma([0,1]))$ with respect to the uniform topology. 
+\end{proposition}
+
+
+\begin{proof}
+Since products of signature components are linear combinations of signature components by the Leibniz rule, the restriction of linear functionals on $\Gamma([0,1])$ forms an algebra. This sub-algebra of the algebra of continuous functions is furthermore point separating since the dual space $T(\R^d)$ is point separating as well. Therefore, we can conclude by the Stone--Weierstrass theorem. 
+\end{proof}
+
+\begin{lemma}[Linear one-form lemma]\label{lem:polynomial-one-form}
+Let $ \ell_1, \ell_2 \in T(\mathbb{R}^d) $ be two linear functionals on $T((\mathbb{R}^d))$. Then
+\[
+  \int_0^1 \ell_1(\Gamma_t)\,d \ell_2(\Gamma_t)
+\]
+is a finite linear combination of total signature components of $ \gamma $, i.e., there exists $ \ell \in T(\mathbb{R}^d)$ such that the above integral equals $\ell(\Gamma_1)$. Clearly the signature component of the empty word does not appear in this linear combination.
+\end{lemma}
+
+\begin{proof}
+Each $w$-coordinate of $\Gamma_t$, i.e., $\Gamma_t^w = S^w_{0,t}(\gamma) \in \R$, $w = i_1\cdots i_n$,
+%\footnote{\val{[or as Walter suggested:  "i.e., $\pi_N \Gamma_t \in T^{(N)}(\R^d)$," though these would be the layers in the signature tree, not a single integral]}}  
+is an iterated integral of $ \gamma $ over $[0,t] $. Since products of iterated integrals are linear combinations of iterated integrals by the Leibniz rule, the integration of an iterated integral against an iterated integral gives again a finite linear combination of iterated integrals of $ \gamma $ over $ [0,1] $. Hence the value of the integral is a finite linear combination of total signature components.

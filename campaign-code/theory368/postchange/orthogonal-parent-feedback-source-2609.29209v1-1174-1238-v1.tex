@@ -1,0 +1,65 @@
+\subsection{Cut and paste.}\label{subsec:cutandpaste}
+Let $w$ be a word representing a surface $S$ and 
+$C\hookrightarrow S$ the associated graph embedding. Let $a,b$ be
+two edges in $w$ such that we can write $w=a\alpha b\beta \bar a\gamma \bar b\delta$.
+By cutting along $a$ and pasting along $b$ we mean
+representing $S$ by the new word 
+$w'=ad\bar a\gamma\beta \bar d\alpha\delta$ where
+$d=\alpha b \beta$ in the underlying groupoid of $S$. In 
+practice, this operation can be viewed
+ as cutting the polygon attached to
+$w$ following an arc joining $a(1)$ and $\bar a(0)$ and 
+gluing the $2$ obtained polygons along $(b,\bar b)$, 
+see Figure \ref{fig:cutandpaste}, then we always have 
+$w=w'$ as paths in the fundamental groupoid of $S$. Denote by 
+$C'\hookrightarrow S$ 
+the graph embedding attached to $w'$. This 
+operation translates into a groupoid isomorphism 
+$F_{a,b}\colon \pi_1(S,V(C'))\to \pi_1(S,V(C))$ defined by 
+$F_{a,b}(c)=\bar \beta \bar \gamma a$, $F_{a,b}(d)=\alpha b\beta$.
+and $F_{a,b}(e)=e$ for $e$ not in $\{c,d,\bar c, \bar d\}$.
+\begin{figure}
+	\centering
+	\includegraphics[width=0.6\textwidth]{crop_cutandpaste}
+	\caption{Cutting $a\alpha b\beta \bar a\gamma \bar b\delta$ along $a$ and pasting along $b$.}
+	\label{fig:cutandpaste}
+\end{figure}
+\subsection{Extracting a handle.}\label{subsec:onehandle}
+    Let $w$ be a word representing $S$ 
+    such that there exists edges $a$ and $b$ with
+    $w=a\alpha b\beta\bar a\gamma \bar b\delta$.
+    First cutting along $c=\alpha b\beta$ and
+    pasting along $b$ yields the word 
+    $w'=ac\bar a\gamma\beta \bar c\alpha\delta$,
+    then cutting along $\bar d=\bar a\gamma\beta$ and
+    pasting along $\bar a$ yields the word
+    $w''=\gamma\beta d c \bar d\bar c\alpha\delta$
+	where the pattern $[d,c]=dc\bar d\bar c$ is called a handle.
+
+When $w$ has a single vertex, such $a$ and $b$ always exist. 
+We now suppose $w$ has a single vertex.
+Noting that any handle already present in 
+$\alpha\beta\gamma\delta$ remains a handle after extraction,
+by successive extraction of handles we obtain a canonical 
+word $w_g=\prod_{i=1}^g [a_i, b_i]$. But this process
+is not suitable for algorithmic purposes. The following
+algorithmic procedure was proposed by M. Imbert in \cite{Imbert1}.
+\subsection{Extracting multiple handles.}\label{subsec:mhandles}
+	We show how to build an $m$-handle word for $S$ for
+	any $m=0,\ldots, g$ where $g$ is the genus of $S$.
+	Assume recursively that we have built a word
+	$w=\zeta c.\alpha.d.\beta \bar c\gamma \bar d.\beta$ with
+	$\zeta=\prod_{i=1}^{m-1} [a_i,b_i]$ for $1\leq m$. 
+	Cutting along $c$ and pasting along $d$ gives
+	$\zeta c.e.\bar c\gamma\beta \bar e\alpha\delta$,
+	cutting along $\bar c$ and pasting along $\bar e$ gives
+	$c\alpha\delta\zeta f\gamma\beta \bar c\bar f$. Now
+	cutting along $f$ and pasting along $\bar c$ gives
+	$\zeta f\bar g\bar fg\gamma\beta\alpha\delta$ and letting
+	$h=\bar g$ concludes the recursion. 
+
+	Gathering the cut 
+	and pastes we can explicitly
+	write 
+	$f=\overline{\gamma\beta\overline{(\alpha.d.\beta)}\alpha\delta\zeta}$
+	and  $h=\overline{\gamma\beta \bar c}$.

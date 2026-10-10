@@ -1,0 +1,45 @@
+As a key ingredient in the proof, we constructed a new symplectic groupoid structure on $T^*G^- \times Y^- \times Y$ over $G\times Y$ for which $L_\mu$ is simultaneously the unit and the fixed locus of the inversion,  which might be of independent interest. 
+\end{abstract}
+
+\section{Introduction}
+Symplectic manifolds are the fundamental geometric objects underlying Hamiltonian mechanics, whose origin can be traced back to the classical works of Lagrange. Through the important works of Kostant, Kirillov and Souriau in the 1960s, it became clear that the natural geometric framework for Hamiltonian mechanics with symmetry group $G$ \footnote{Throughout the paper, $G$ is a compact, connected Lie group.} is provided by Hamiltonian $G$-spaces $(Y, \omega, \mu)$, where $(Y,\omega)$ is a symplectic manifold  with a Hamiltonian $G$-action in the sense that it admits a $G$-equivariant moment map $\mu$ satisfying the Hamilton's equation\footnote{See \ref{hamilton} for the precise formula.}.
+
+Meanwhile, in \cite{Weinsteinsympgeom}, Weinstein proposed his famous symplectic creed, namely ``Everything is a Lagrangian submanifold", which led to his formulation of the symplectic ``category" $\mathrm{Symp}$. 
+Roughly speaking, its objects are symplectic manifolds, its morphisms are Lagrangian correspondences between them, and the composition of morphisms is given by geometric composition of correspondences. In this framework, Hamiltonian $G$-spaces $(Y, \omega, \mu)$ can be incorporated naturally through their moment Lagrangians
+$$L_\mu \coloneqq \{(g, \mu(y), y, g\cdot y) | g\in G; y \in Y\} \subseteq (T^*G)^- \times Y^- \times Y \footnote{In the introduction, we write $T^*G$ for simplicity and easier comparison with existing literature; in later sections, we will replace $T^*G$ by $G \times \mathfrak{g}^*$ 
+to avoid confusions, since its symplectic form $\Omega$ will be chosen to be correspond to $-\omega_{can}$; see Definition \ref{def:momentlag} for details.}$$
+as a Lagrangian correspondence from $T^*G$ to  $Y^- \times Y$, providing a realization of the action as a morphism in $\mathrm{Symp}$. This perspective has led to profound applications in quantization and semi-classical analysis; see, for instance, \cite{GSsemiclassical} and the references therein.
+
+On the other hand, in his ICM address \cite{Teleman}, Teleman proposed using $L_\mu$ to construct a 
+topological $G$-action on the Fukaya category $\mathrm{Fuk}(Y)$ of $Y$. A key intermediate step is to use $L_\mu$ 
+to induce a functor from the wrapped Fukaya category of $T^*G$ to the Fukaya category of $Y^-\times Y$, 
+which the latter acts on $\mathrm{Fuk}(Y)$ via geometric transformations. Teleman's proposal has since inspired substantial interests in the Lagrangian Floer theory of $L_\mu$ and its applications, resulting in important developments in the monotone setting, including \cite{EL, BCL, Chowmomentcorr} to name a few.
+
+Meanwhile, to the best of the author's knowledge, the Floer theory of $L_\mu$ for more general symplectic manifolds, in terms of foundational results of Fukaya, Oh, Ohta and Ono in their series of works on Lagrangian Floer theory (e.g. \cite{FOOO,foookuranishi}), seems to remain largely unexplored. In particular, a fundamental question is to determine whether or not $L_\mu$ is (Floer-theoretically) unobstructed, in the sense that its (Lagrangian) Floer complex $CF(L_\mu)$ is an unobstructed $A_\infty$ algebra (in particular a chain complex) after some bulk or boundary deformations\footnote{See Remark \ref{bdydeform} for the notion of boundary deformation by bounding cochains.} so that its Floer cohomology $HF(L_\mu)$ is well-defined after such deformations. Establishing unobstructedness is therefore a necessary first step towards any applications of the Floer theory of $L_\mu$.
+
+In this work, we prove the tautogical unobstructedness of $L_\mu$ under some mild assumptions as follows:
+
+\begin{theorem}\label{momentlagrangianunobstructed}
+Given a closed, connected, spin Hamiltonian $G$-space $(Y, \omega, \mu)$, its moment Lagrangian $L_\mu$ is tautologically unobstructed. 
+\end{theorem}
+
+\subsection*{Notations and Conventions}
+Throughout the whole paper, we will generally follow the conventions in \cite{CFM}. Some of the relevant ones are as follows:
+\begin{enumerate}
+\item For any smooth manifold $M$, its cotangent bundle $T^*M$ has a canonical symplectic form $\omega_{can} = -d\lambda_{can}$, i.e. locally of the form $\sum_{i} dq_i \wedge dp_i$ with respect to local coordinates $(q_i)$ of $M$ and cotangent fiber coordinates $(p_i)$.
+
+%\item Given a (real) Lie group $G$, denote (the dual space of) its Lie algebra by $\mathfrak{g}$ (resp. $\mathfrak{g}$*). We will always identify its cotangent bundle $T^*G$ with $G \times \mathfrak{g}^*$ via left translation, i.e. 
+%$$G \times \mathfrak{g}^* \xrightarrow{l} T^*G$$
+%$$(g, \xi) \mapsto \mathcal{L}^*_g(\xi)\in T^*_gG$$
+%where $\mathcal{L}^*_g: \mathfrak{g}^* \rightarrow T^*_gG$ is the dual map of the left translation $\mathcal{L}^{-1}_{g}: T_gG\rightarrow \mathfrak{g}$.
+
+\item Given a Hamiltonian $G$-space $(Y, \omega, \mu)$, the moment map $\mu$ is a $G$-equivariant map $\mu: Y \rightarrow \mathfrak{g}^*$, where $\mathfrak{g}^*$ is the dual of the Lie algebra of $G$ endowed with coadjoint $G$-action, satisfying the following Hamilton's equation:
+\begin{equation}\label{hamilton}
+  \iota_{v^\#}\omega = \langle d\mu(-), v \rangle, \forall v\in \mathfrak{g}.
+\end{equation}
+
+where $v^\#$ is the infinitesimal generator of the $G$-action on $Y$ associated to $v\in \mathfrak{g}$ defined as $v^\#(y) = \frac{d}{dt}|_{t=0} \exp(-tv)\cdot y$ for any $y\in Y$, which gives rise to a Lie algebra homomorphism from $\mathfrak{g}$ to the Lie algebra of vector fields on $Y$.
+
+Under this convention, the $G$-equivariance of $\mu$ is equivalent to that the comoment map $\mu^*: \mathfrak{g} \rightarrow C^\infty(Y)$, given by $\mu^*(v) \coloneqq \langle \mu(-), v\rangle$, is a Lie algebra homomorphism.
+
+

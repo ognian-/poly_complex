@@ -1,0 +1,145 @@
+# Search operator manual — Theory368 publication draft
+
+This is an inactive publication draft. The live default remains Theory367 until
+the readiness and actual operator receipts are accepted. An immutable installation
+snapshot records these recipes before the actual owner tests. Root freezes a
+separate closing manual with the actual receipt references after all owners close;
+it must not rewrite the installation snapshot already pinned by that owner.
+
+The planned current entry point is `apoly/theory368_search.py`, with immutable
+`theory368-search-current-v1.json` and current Theory368 atlas, grammar and
+coordinates. The inherited registry remains Theory267. Native declarations stay
+at 427 rules and 439 interfaces; Theory368 introduces no native executor.
+The 44 new scoped written contracts coexist with all 32 inherited Theory367
+written contracts. Four further local mathematical capsules are atlas records;
+they add neither written contracts nor native executors. A searchable written recipe is not an executable adapter.
+
+Run these complete recipes from the repository root after installation:
+
+```bash
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json info
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json query 'continuous integral pinch full95 singular cochains' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json query 'contact Heisenberg Ricci Gamma exact spectral gap' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json query '2609.22898v1' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json query 't368-surprise-original-Gamma-Campanato-geometric-regularity-separator' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json query 'Can an actual codimension-two producer enlarge V=Qh^2+Q[S]?' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json query 't368-later-Nielsen-marked-connection-fullmetric-Gamma-intertwiner' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json query 't368-later-actual-ruled-surface-nonlinear-third-jet-quotient' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json query 't368-later-completed-Heisenberg-class3-augmentation-section-obstruction' --limit 4
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json coordinates --id coord-t368-q-full95-primitive-producer-dimensions --limit 1
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json grammar --name 'Theory368[Theory368WrittenContinuousQFull95SingularProducer]' --limit 1
+./campaign-code/theory361/run-python.sh apoly/theory368_search.py --config theory368-search-current-v1.json mechanisms --state campaign-code/theory358/search/cli-state-pinned-v2.json --round-id T368.documented-recipe --limit 2
+```
+
+The independent15-case operator covers the displayed Source queries, one actual
+new coordinate, the written-schema address, and the exact original parent. The
+CLI functions are tested in one process without a claimed subprocess. The
+inherited mechanism-service recipe requires its separate actual route check.
+Explicit Theory367 finite-interface operations remain historical matched routes,
+without a new constructor replay merely for this documentation change. Supplied native operands and independent
+goals retain their own authority and guards. No historical constructor replay
+is required merely because a default changes; an actual changed dependency or
+required new proof input determines execution.
+
+`query` calls the public Source retrieval method with zero native checker calls.
+Its full `raw_source_result` preserves inherited source branches. The reviewed
+metadata view exposes the complete eligible scored pool before display caps.
+Family grouping preserves the first raw occurrence and every sibling, score,
+proof, guard and selection reason. It groups literal reviewed copies of a
+question; it establishes no mathematical equivalence. Other source branches
+retain their own export scopes.
+
+Exact original questions route to `retained_question_context`, with all 63
+original question bodies and completion tests, their complete historical
+variants, and the receiver-specific interpretations. The primary Theory368 publication adds 42 facets with 183 parent bindings to
+the inherited 804 current incidences. Its supplement adds four more directions
+with 32 bindings. Three later pending directions add 16 more bindings:
+1,035 operative incidences in the complete successor inventory. Their exact IDs
+are searchable atlas metadata addresses; they are not added to the four-direction
+supplemental Source attachment. The installed verifier tests all three IDs in
+the full scored pool independently of cap4. The original373 current metadata
+batch is preserved, with a separate19-query late annex on the same frozen index.
+The four supplementary directions are separately exposed in
+`retained_supplemental_question_context`; an exact bound parent question can
+retain several supplementary directions. An exact supplementary record ID is also a literal address. Partial IDs, changed
+case, or extra whitespace do not select a supplementary context. The Gamma
+question body exceeds the inherited original-slot arm limit of 32 distinct
+shlex terms; its exact ID is the supported address for retrieving that unchanged
+record. The actual installed15-case ID and bounded-body controls remain to be run.
+No longer question body is silently shortened or changed. The original
+questions remain pending. Three dense84 certificates complete local debts;
+the broader arbitrary-family and algorithm questions stay open. Later full
+Source and current-data watches are feedback evidence, not retroactive
+first-origin discovery evidence.
+
+The `reviewed_portable_native_contracts` field is the written inventory, despite
+its inherited field name. It retrieves 76 non-executable contracts after the
+union is validated. This differs from the inherited callable `mechanisms`
+proposal service. The selected external-source inventory preserves all 15
+historical Theory367 cards and adds only explicitly pinned, source-scoped
+admissions. The current planned union has 38 source cards: 15 inherited cards,
+20 selected new corpus records and three foundation records. Source-scoped
+theorems retain their hypotheses. September, October and OpenAI mirrors remain
+read-only. Source
+proximity never supplies an input or promotes a claim.
+
+Theory368 supplies an actual continuous singular-cochain full95 producer,
+integral affine-arrangement periods, mixed CM cycle components, exact dense
+filling certificates, signed power variance, and an actual compact
+Ricci/Gamma spectral trajectory. Their full receiver-local guards remain
+attached. Affine positive-degree Chow groups vanish; those periods do not
+produce the standing Hodge cycles. A mixed six-slot CM construction does not
+close the pure CM or standing cubic/KS target. The contact nilmanifold carries
+a scalar Haar fixed expectation, while the original angular receiver retains
+its distinct nonscalar expectation. Missing maps remain typed questions. The supplement also contains an actual
+compact algebraic Hamiltonian carrier/global moment graph, the complete
+contact Gamma spectrum with Hilbert trace class exactly for clock time u>3,
+an all-positive character-indexed integral power-composition argument and a
+full-group versus truncated-Q local-coefficient separation. The Gamma clock
+time is distinct from intrinsic Ricci time. All-order clock-domain regularity
+does not imply spatial Holder regularity. The compact graph needs coherent
+relative-spin/category/response data; it supplies no automatic Floer identity.
+Selective Lean verifies only the reusable carry/indexing arithmetic, while
+the full geometric signed-chain construction retains written authority.
+
+Metadata verification assumes a trusted local process/kernel, reliable Linux
+change metadata, and no adversarial concurrent writer. Every initial expected
+physical pin is fully hashed. Each batch takes fresh paired metadata samples
+on its complete physical binding routes; only immutable lexical route shapes
+are reused. Changed metadata receives a stable SHA check. Changed content,
+callable/code/policy or sealed inventory rejects and permanently poisons the
+instance; restoration cannot heal a rejected instance. An unchanged-content
+rewrite can pass after its complete stable hash, as in the inherited behavior.
+Strict full-SHA checking remains callable.
+
+Claims about in-memory guards must cite the actual initialized-owner hostile
+receipts, including their tested dependency set. Static or isolated fixtures
+are separate evidence. The prepublication Theory367-data owner and its earlier
+reviews remain immutable; the later inherited-guard qualification narrows its
+test coverage. Current-data guard corrections do not retrofit that owner.
+
+Create the output child and every required child route before initializing an
+owner. While it is open, write only inside the existing unpinned output child.
+Creating sibling paths, changing pinned inputs or ancestors, or changing Git
+metadata can reject the instance. Close every owner before publication,
+default changes or commits. Queries have the inherited 32 distinct shlex-term
+bound. Literal intent, resource stops, no-path results and heuristic ranking
+retain their bounded meanings and reopening conditions.
+
+Backend/data pairing must be checked on every route, including `info`, `chart`
+and `grammar`, which do not instantiate an owner. Explicit historical
+configurations remain separate matched snapshots. The immutable configuration
+contains a revision-manifest path, avoiding a digest cycle with the manifest
+that pins it. Readiness exposes the actual activated extension digest.
+
+The primary atlas question records cite an immutable primary-context copy.
+The combined current context adds the supplement at its own current address;
+exact primary proof hashes are retained. Final installed manifests and
+operator/hostile/current-watch and late-annex receipts are required in the separate
+closing manual before the public manual becomes current. All three late questions
+and all original parent tests remain pending. The actual original and pulled
+complex structures, primitive central degree1 versus fibre-square degree2,
+nontrivial two-torsion line difference, nonlinear third derivatives, and class3
+section obstruction keep their receiver-local guards. Ordinary interval-cylinder
+labels retain the two constant endpoints; label closure alone constructs no
+resolving objects or matching-map lifts.

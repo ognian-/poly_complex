@@ -1,0 +1,39 @@
+\begin{algo}[Building a straight line program computing $(g_i)_{i=1,\ldots, f}$.]\label{algo:gis}
+	$~$
+	\begin{itemize}
+		\item Input: $T,~F_T$ and $(\sigma_1,\sigma_2^*)$.
+		\item Output: a straight line program $s$ 
+			with pointers $\rho$ such that $s_{\rho_i-n}$ computes $g_i$.
+	\end{itemize}
+	\begin{enumerate}
+		\item Let $s$ be a vector of size $2n$. Let $\rho$ be 
+	a vector of pointers of size $f$. As $g_1=\emptyset$ let 
+	$s_1=(1)$ and $\rho_1=1$.
+	\item Let $k=2$.
+	\item For $l=2$ to $f$:
+		\begin{itemize}
+			\item Let $e=\sigma_1(e^l)$
+and $i=\rho(\phi(e^l))$, that is $i$ points to the path $g_i$
+joining $v_0$ to the face of index $l-1$ in $o$.
+			\item If $e(1)=e^{l+1}(0)$ put $s_k=(\id_o, n+i)$,
+				$\rho(l)=k$, $k=k+1$.
+			\item Otherwise, until $e=e^{l+1}$:
+				\begin{itemize}
+					\item If $\varphi(e)=\beta_j$,
+				put $s_k=(\textrm{mul}_o, n+i, j)$,
+				$\rho(l)=n+k$, $e=\sigma_2^*(e)$ and 
+				$k=k+1$.
+				\end{itemize}
+			\item Put $\rho(l)=k-1$.
+		\end{itemize}
+		\item Return $(s, \rho)$.
+	\end{enumerate}
+\end{algo}
+\noindent We now fix $E(F_T)=\{d_1,\ldots, d_{n'}\}$ an arbitrary ordering.
+\begin{algo}[Building the word $\gamma$ from T]\label{algo:gamma}
+	$~$
+	\begin{itemize}
+		\item Input: $T,~F_T$ and $(\sigma_1,\sigma_2^*)$.
+		\item Output: the word $\gamma$ representing $\Gamma\backslash \partial P_T\hookrightarrow S$.
+	\end{itemize}
+If $S$ has genus $0$ return the empty word.

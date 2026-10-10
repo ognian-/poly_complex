@@ -1,0 +1,97 @@
+functions.
+ 
+\begin{theorem}[Stein operator for $\mathcal{G}_{d}(\nu)$]
+\label{lem:stein-ggc}
+Let $\nu$ be a Thorin measure on $\Rp^{d}$ in the sense of
+Definition~\ref{def:thorin-measure}, satisfying the additional
+integrability condition
+\begin{equation}
+  \int_{\Rp^{d}} \|s\|\,\nu(\mathrm{d}s) \;<\; \infty,
+  \label{eq:nu-integrability}
+\end{equation}
+and let $X \sim \mathcal{G}_{d}(\nu)$. Let $\mathcal{F}_{\nu}$ denote a
+class of test functions $f \colon \R^{d} \to \R^{d}$ for which the Stein identity below is well-defined. Then the operator
+\begin{equation}
+  (\mathcal{T}_{\nu} f)(x)
+  \;=\; \ip{x}{f(x)}
+       \,-\, \int_{\Rp^{d}}\!\int_{0}^{\infty}\! e^{-z}\,\ip{s}{f(x + z s)}
+              \,\mathrm{d}z\,\nu(\mathrm{d}s),
+  \qquad x \in \R^{d},
+  \label{eq:stein-ggc-integral}
+\end{equation}
+\begin{equation}
+  \;=\; \ip{x}{f(x)} \,-\, \int_{\Rp^{d}}\!\E\bigl[\,\ip{s}{f(x + s\, E)}\,\bigr]\,\nu(\mathrm{d}s),\qquad E\sim \mathrm{exp(1)}
+  \label{eq:stein-ggc-subordinator}
+\end{equation}
+is a Stein operator for $X$ on $\mathcal{F}_{X}$. Equivalently, for
+every $f \in \mathcal{F}_{X}$,
+\[
+  \E\bigl[\,\ip{X}{f(X)}\,\bigr]
+  \;=\; \int_{\Rp^{d}}\!\int_{0}^{\infty}\! e^{-z}\,
+        \E\bigl[\,\ip{s}{f(X + z s)}\,\bigr]\,\mathrm{d}z\,\nu(\mathrm{d}s).
+\]
+
+\end{theorem}
+
+\smallskip
+ 
+\begin{proof}
+ 
+\smallskip\noindent
+By Definition~\ref{def:Gd-classes} and the chain rule applied to
+$\log\charf_{X}$,
+\[
+  \nabla_{t}\log\charf_{X}(t)
+  \;=\; \im\!\int_{\Rp^{d}}\!\frac{s}{1 - \im\,\ip{s}{t}}\,\nu(\mathrm{d}s),
+\]
+hence
+\[
+  \nabla_{t}\charf_{X}(t)
+  \;=\; \im\,\charf_{X}(t)\!\int_{\Rp^{d}}\!\frac{s}{1 - \im\,\ip{s}{t}}\,\nu(\mathrm{d}s).
+\]
+Using the integral representation
+$\displaystyle \frac{1}{1 - \im\,\ip{s}{t}} = \int_{0}^{\infty}\! e^{-z(1 - \im\,\ip{s}{t})}\,\mathrm{d}z$
+(valid since $\Re(1 - \im\,\ip{s}{t}) = 1 > 0$),
+\begin{equation}
+  \tfrac{1}{\im}\,\nabla_{t}\charf_{X}(t)
+  \;=\; \int_{\Rp^{d}}\!\int_{0}^{\infty}\! s\, e^{-z(1 - \im\,\ip{s}{t})}\,\charf_{X}(t)\,\mathrm{d}z\,\nu(\mathrm{d}s).
+  \label{eq:proof-cf-derivative}
+\end{equation}
+ 
+\smallskip\noindent Since
+$\charf_{X}(t)\, e^{\im\, z\,\ip{s}{t}} = \E\!\bigl[e^{\im\,\ip{X + z s}{t}}\bigr]$
+and 
+$\tfrac{1}{\im}\,\nabla_{t}\charf_{X}(t) = \E\!\bigl[X\, e^{\im\,\ip{X}{t}}\bigr]$,
+\eqref{eq:proof-cf-derivative} writes
+\begin{equation}
+  \E\!\bigl[X\, e^{\im\,\ip{X}{t}}\bigr]
+  \;=\; \int_{\Rp^{d}}\!\int_{0}^{\infty}\! s\, e^{-z}\,\E\!\bigl[e^{\im\,\ip{X + z s}{t}}\bigr]\,\mathrm{d}z\,\nu(\mathrm{d}s).
+  \label{eq:proof-cf-prob}
+\end{equation}
+ 
+\smallskip\noindent Write for the left-hand side of \eqref{eq:proof-cf-prob}:
+\[
+  (2\pi)^{d/2}\!\int_{\R^{d}}\!\bigl\langle\E\!\bigl[X\, e^{\im\,\ip{X}{t}}\bigr],\widetilde{f}(t)\bigr\rangle\,\mathrm{d}t
+  \;=\; \E\!\left[\,\Bigl\langle X,\,(2\pi)^{d/2}\!\int_{\R^{d}}\!\widetilde{f}(t)\, e^{\im\,\ip{X}{t}}\,\mathrm{d}t\,\Bigr\rangle\,\right]
+  \;=\; \E\!\bigl[\ip{X}{f(X)}\bigr],
+\]
+For the right-hand side of \eqref{eq:proof-cf-prob}:
+\[
+  \int_{\Rp^{d}}\!\int_{0}^{\infty}\! e^{-z}\,
+  \E\!\left[\,\Bigl\langle s,\,(2\pi)^{d/2}\!\int_{\R^{d}}\!\widetilde{f}(t)\, e^{\im\,\ip{X + z s}{t}}\,\mathrm{d}t\,\Bigr\rangle\,\right]
+  \mathrm{d}z\,\nu(\mathrm{d}s)
+  \;=\; \int_{\Rp^{d}}\!\int_{0}^{\infty}\! e^{-z}\,\E\!\bigl[\ip{s}{f(X + z s)}\bigr]\,\mathrm{d}z\,\nu(\mathrm{d}s),
+\]
+
+\smallskip\noindent Combining the two sides yields the announced Stein identity
+\[
+  \E\!\bigl[\ip{X}{f(X)}\bigr]
+  \;=\; \int_{\Rp^{d}}\!\int_{0}^{\infty}\! e^{-z}\,\E\!\bigl[\ip{s}{f(X + z s)}\bigr]\,\mathrm{d}z\,\nu(\mathrm{d}s),
+\]
+i.e.\ $\E[(\mathcal{T}_{\nu} f)(X)] = 0$ for every $f \in \mathcal{F}_{\nu}$ and thus, $\mathcal{T}_\nu$ is a Stein operator.
+\end{proof}
+
+Finally remark that~\eqref{eq:stein-ggc-integral} has a probabilistic interpretation that highlights the role of Gamma
+subordinators in the construction. Since $z \mapsto e^{-z}$ is the
+density of an exponential random variable $E \sim \mathrm{Exp}(1)$,
+\[

@@ -9684,3 +9684,31 @@ Nodal CM7/motivic nearby and integral choice projectors, actual clock/C1/Mellin/
 ## Theory367: full95 receivers, geometric corrections and supplied execution
 
 The original marked complex has an actual full95 integral truncated-Milnor ring injection, while actual moment comparisons retain the complete lost-lattice/splitting fibre. Weighted CM7 resolutions, all-characteristic cubic parity/Hermitian numerical saturation, actual genus-two cycles and a larger bounded cubic329 chart obstruction advance the compiler. Original-clock cut/Mellin/quantile/normal-state, signed higher fillers, derived Heisenberg, mixed Work2 and initialized full-tail/inverse-EML inputs strengthen the cross-line atlas. Four supplied finite interfaces and literal family-aware search are actually checked. All63 parent questions,704 inherited operative incidences, six candidates,39 auxiliary obligations and42 new facets survive. Differential/Cartier, punctured-skeleton, ring-return/normalization and verifier-performance discoveries are mandatory pending questions. All15 standing client hard residuals are unchanged; automatic_promotions=0. See [synthesis](theory367-synthesis.md), [validation](theory367-validation.json), and [complete successor](planning/after-theory367/scope-v1.json).
+
+
+## Theory368: connected producers and full handoff, commit gate pending
+
+The working-tree atlas contains48 scoped mathematical records, with four later
+written refinements searchable through a verified existing-question evidence
+service. Actual singular full95, integral affine periods, character-changing
+powers, mixed CM cycles, complete dense84 fixtures, full-box prisms and compact
+contact/Hamiltonian geometry supply changed cross-line inputs. Same-N normal
+matrix Gamma contraction, critical trace residue and actual degree-two spin/
+full-Picard maps retain their exact receiver guards. Original marked/native/
+filtered/Floer/building/solid and standing target adapters remain pending.
+All63 broad parents and1035 operative incidences survive;46 source follow-ups
+are persistent existing-parent actions. Actual coverage and installed search
+checks pass; all15 benchmark gates remain open and automatic_promotions=0.
+The trajectory lane has762 references, ESS0 and no learned-training readiness.
+Theory368 is not closed: read-only .git blocks its required commits and clean
+checkpoint. Theory369–371 remain unopened. See [synthesis](theory368-synthesis.md),
+[validation](theory368-validation-v1.json), [closure gate](theory368-closure-v1.json)
+and [complete successor](planning/after-theory368/scope-v1.json).
+
+
+Theory368 Git closeout: the external read-only restriction was removed. Two
+actual scientific-evidence and atlas/search phase commits are recorded in
+`theory368-closure-v2.json`; its enclosing synthesis commit and actual clean
+status gate the complete Theory369 opening. Historical blocked records remain
+unchanged. All63 parents,1035 operative incidences and46 source actions remain
+in the complete successor, and all15 standing hard gates remain pending.

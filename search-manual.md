@@ -1,12 +1,13 @@
 # Search operator manual — current Theory368
 
-The current working-tree default is the root-validated Theory368 backend.
-Theory368 still awaits phase/synthesis commits and a clean checkpoint before
-Theory369 opens. The installation manual/configuration v1 remain immutable
-evidence. This closing operational snapshot records the completed tests.
+The current default is the root-validated Theory368 backend. Two actual phase
+commits now exist; the enclosing synthesis commit and clean-tree verification
+close Theory368 before Theory369 opens. Earlier v1/v2 snapshots remain immutable
+evidence. This snapshot changes closing status only; backend and data agree
+with the validated installation.
 
 The current entry point is `apoly/theory368_search.py`, with maintained
-`search-current.json` and documentation snapshot `theory368-search-current-v2.json`;
+`search-current.json` and documentation snapshot `theory368-search-current-v3.json`;
 the backend retains its immutable internal `theory368-search-current-v1.json` and current Theory368 atlas, grammar and
 coordinates. The inherited registry remains Theory267. Native declarations stay
 at 427 rules and 439 interfaces; Theory368 introduces no native executor.

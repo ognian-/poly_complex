@@ -9721,3 +9721,10 @@ The full free-group/torus Gamma channel and signed rank7 finite twirl now give d
 ## Theory370 receiver-local mathematics and mixed targets
 
 CM11 all-power rational divisor generation and the full CM15 Jacobian's exceptional mixed-factor Hodge target now distinguish cycle supply from target coverage. Normal CP comparison pairs preserve state/expectation diagrams while exposing fixed-algebra and core obstructions. Native seam-aware topology, fourteen sharp Work2 rays, initialized Fold histories and guarded EML/clock DAGs supply actual producers with retained limits. The complete successor carries353 facets/1421 bindings, all63 original parents and46 source actions. All15 hard benchmark gates remain open. See [Theory370 synthesis](theory370-synthesis-v1.md) and [complete qualified successor](planning/after-theory370/scope-v2.json).
+
+
+## Theory371 complete local producers and connected continuation
+
+Theory371 publishes49 reviewed records, bringing the current reviewed arm to174. Full CM15 exceptional targets now have a saturated basis and actual factor/polarization invariants; normal S-range clock entropy, whole inverse-Mellin parameters, complete zero-star Work2 radii and an actual global EML Hamiltonian whole-box flow are completed local inputs. Free-window trace/recovery, torus descent, flat heat and source coefficient guards are preserved as bounded obstructions. These feed actual cycle/state/chain/force/response comparisons in the COMPLETE402-facet/1609-binding successor, retaining all63 original questions and46 source actions. All15 hard gates remain open; Source427/439 and training ESS0 stay unchanged. The fourth campaign closes by the enclosing synthesis commit; actual clean closure and the four-campaign chain synthesis are recorded separately.
+
+See [Theory371 synthesis](theory371-synthesis-v1.md), [validation](theory371-validation-v1.json) and [complete successor](planning/after-theory371/scope-v1.json).

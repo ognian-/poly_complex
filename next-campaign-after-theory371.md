@@ -1,0 +1,13 @@
+# Complete successor after Theory371
+
+The authority is [planning/after-theory371/scope-v1.json](planning/after-theory371/scope-v1.json): all63 original questions/tests/actions,402 operative facets,1609 receiver bindings, historical variants and46 source actions. This note sequences that complete scope; it omits no commitment. The requested four-campaign chain is complete only after actual Theory371 closure and chain synthesis. A future campaign must start from that verified clean checkpoint and create a new goal when explicitly requested.
+
+Consume the completed cubic DAG, saturated12-direction CM15 basis, degree2025 factor geometry, zero-star Work2 formula, actual normal entropy checkpoint and whole-Mellin selector as inputs. Their remaining receiver maps and completed-subproblem boundaries are explicit. Do not rebuild them as activity counts.
+
+1. Produce actual mixed CM15 surfaces/cycles/common-surface maps; compare all12 targets, full integral rank33 gluing and polarization/isogeny push-pull. Keep native cubic/KS targets separate.
+2. Build an actual combined central/free state or bimodule observer and original81 state/E/core maps. Test strict-reset unitary choices at degree7 and source-check normal domination/log7. Implement a useful outward whole-clock/Gamma evaluator with actual cost/error.
+3. Advance genuine nonzero-star and full84-phase Work2 optimization, using prior rays and mixed cones; retain optimizing half-tie choices. Supply actual polynomial/period/work adapters.
+4. Bind global EML value/full jets/volume flow to original object transitions and native chains/prisms, enriched Fold congruence, prescribed forcing/detector and categorical response. Formal coefficient recursion in positive characteristic is separate from real EML. Keep flat heat failure, graph multiplicity and priors.
+5. Continue all surviving cubic329 branches and quartic unit classes with declared bounds, retaining general Eisenstein/residue families. Develop actual integral resolutions/quantitative preimages and filtered prismatic coefficient transitions before infinite-tower claims. Reopen source polarization-contraction and normal-coordinate metric leads under their literal guards.
+
+Every inherited facet and source action receives a substantive pass. Fresh blind four-client sentinels precede expected conclusions/literature; source, adapter, orthogonal and skeptical readers use read-only mirrors. Freeze question→proposal→probe→feedback, manually adjudicate receiver-local mathematics, test current search recipes and run full coverage/closure. Trajectory readiness remains false until actual eligible independent episodes justify a new local gate. Automatic promotions remain zero; all15 hard gates remain open.

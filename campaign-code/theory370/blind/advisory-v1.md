@@ -1,0 +1,16 @@
+Theory370's four-client sentinel is blind to Theory369 mathematical discoveries and Theory370 expected scope, conditioned packets, and literature intake. Historical-context visibility caveats are explicit in the JSON packet: an operational search surfaced older scope fragments, and an adjacent Theory331 code excerpt printed two historical source pointers. Neither source was opened or used. Do not describe this packet as having zero literature-pointer exposure.
+
+All 15 original v1 hard obligations are exactly equal to their v31 versions. Their complete literal `missing-native-output` ASTs, receiver guards, hostile controls, operand debt, and raw byte pins are preserved in `advisory-v1.json`. No original gate is weakened or discharged. No current campaign output is visible, so no mathematical deep trigger fires.
+
+| Standing client | Bounded supplied-native check | Original hard gates |
+| --- | --- | --- |
+| Classical Hodge | Exact fixture fields and rational/native receiver match statically. The unbridged direct Theory315 service stops on its historical AGENTS.md pin before receiver mathematics. | 3 unchanged-open |
+| Categorical Kahler | The named S1/S2 moment fixture is accepted; three missing declarations and a standalone standing target label are rejected. Its native moment-groupoid variant is outside all four standing output types. | 4 unchanged-open |
+| Discrete-Lie | The named SL3(Z), diag(2,1,1) correspondence is accepted; three missing declarations and a standalone standing target label are rejected. The bounded native twisted-lattice correspondence supplies no measurable boundary or global building map. | 4 unchanged-open |
+| Condensed-perfectoid | The named ordinary rank-one continuous-adic section fixture is accepted; three missing declarations and a standalone standing target label are rejected. Its output explicitly excludes solid/perfectoid identification. | 4 unchanged-open |
+
+The Hodge failure is a direct historical-dispatch observation. The installed native inheritance statically routes through the reviewed Theory357 `DetachedServices` bridge, and its policy-resolution receipt explicitly covers Theory315, with both current policy and immutable historical snapshot bytes verified. The direct-call rejection therefore establishes no current427/439 frontend regression. The root may audit the actual sealed callback after freeze; this sentinel changes or bypasses no verifier.
+
+An orthogonal type observation is supported by the two executed Theory347 fixtures: the same outer registered output sort wraps distinct moment and lattice native variants. Equality of that wrapper sort cannot supply a same-carrier comparison or a common cross-client adapter. A later explicit map retaining both receiver types and action/coefficient data can reopen that question.
+
+Authority remains advisory: three accepted supplied fixtures, twelve receiver-local malformed operand/type-label rejections, one historical direct fail-stop, exact original-gate equality, and static dispatch evidence. There is no full backend initialization, atlas route enumeration, literature/source read, mathematical proof promotion, atlas/grammar mutation, Git mutation, or exhaustive no-path claim. `automatic_promotions = 0`.

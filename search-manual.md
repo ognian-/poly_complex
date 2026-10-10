@@ -1,14 +1,14 @@
 # Search operator manual — Theory370 reviewed frontier
 
 The maintained entry is `apoly/current_atlas_search.py`, defaulting to
-`search-current.json`, frozen as `theory370-search-current-v1.json`.
-The cumulative reviewed arm has 124 records: 85 scoped results and
+`search-current.json`, frozen as `theory370-search-current-v2.json`.
+The cumulative reviewed arm has 125 records: 86 scoped results and
 39 accepted pending questions. The actual Source backend remains the
 frozen Theory368 installation with427 native rules/439 interfaces. Written
 contracts are searchable guarded descriptions; they supply no new native port.
 
-Current data: `atlas-deltas/theory370/atlas/manifest.json`,
-`atlas-deltas/theory370/grammar-manifest.json`, `theory370-coordinate-delta.json`.
+Current data: `atlas-deltas/theory370/qualification/atlas/manifest.json`,
+`atlas-deltas/theory370/qualification/grammar-manifest.json`, `theory370-coordinate-delta-v2.json`.
 These append to historical mathematical evidence; the old Source index is
 not represented as rebuilt. Full guard and authority metadata remain returned.
 All63 original broad parents and15hard benchmark gates stay pending.
@@ -39,7 +39,7 @@ The executed midpoint16atom DAG has compact bounds; whole inverse-Mellin
 requires its own shape floor, both tails and Gamma normalization. CM15tau
 is a primitive integral Hodge target, not an exceptional CH2cycle. Product
 surface comparison needs a declared dual identification/diagonal pullback.
-The full CM11 all-power divisor theorem is rational cohomology, not Chow-ring
+The CM15 carrier is full A15=Jac(C15), genus7/H1rank14. Primitive means the integral gcd-one vector, not the dimension-four factor; its mixed factor legs and polarization diagonal remain explicit. The full CM11 all-power divisor theorem is rational cohomology, not Chow-ring
 or standing-target generation. Exact finite lifting failures retain their
 precise ramification/residue bounds. The Lean label applies only to the
 stable real arithmetic value/positivity kernel.

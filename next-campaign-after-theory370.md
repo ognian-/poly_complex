@@ -1,0 +1,9 @@
+# Complete successor after Theory370
+
+Execute [planning/after-theory370/scope-v2.json](planning/after-theory370/scope-v2.json): all63 original parents,353 operative facets,1421 bindings and46 source actions. Every carried facet receives a substantive construction, source investigation or explicitly prospective receiver probe. Historical alternatives and exact original completion tests remain live; local results close none of the broader parents.
+
+The connected primary frontier is the full CM15 Jacobian's mixed exceptional target: compute weighted rational descent for all exceptional orbits and the joint integral target lattice, distinguishing primitive X15 from its correlations with J3/J5. Actual same-surface rational maps, divisor kernels, ordered period witnesses and cycle comparisons remain obligations. Continue surviving singular Hensel branches with changed ramification unit classes and exact bounded controls.
+
+In parallel, use the signed Schur channel's actual diagonal fixed algebra for complete normal entropy contraction; retain whole-group/original81 state and core obstructions. Develop global Work2 phase windows on the original native complex, explicit free-loop versus torus obstructions, the guarded real cubic-inverse EML producer and its retained graph/metric/measure comparisons. Gamma/Fox-H, contact/Ricci, higher relations, fold, compiler and all other inherited facets remain in the complete execution scope.
+
+Fresh blind four-client packet precedes literature/expected conclusions. Pinned read-only corpus search precedes constructor choice and recurs after feedback. Root receiver-local adjudication, independent checks, selective Lean, typed append-only publication, current manual recipes, trajectory readiness evaluation and complete commitment coverage precede closure. All15 hard gates stay open unless actual native outputs discharge their original tests.

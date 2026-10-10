@@ -4,7 +4,7 @@ from check_search_v1 import ROOT, pin, load, check, visit, freeze, CHECKS, ERROR
 
 paths=['campaign-code/theory370/review/publication/carrier-qualification-integrity-v1.json',
        'campaign-code/theory370/review/publication/qualified-physical-integrity-v1.json',
-       'campaign-code/theory370/review/publication/qualified-final-continuity-integrity-v1.json']
+       'campaign-code/theory370/review/publication/qualified-final-continuity-integrity-v2.json']
 packets=[load(path) for path in paths]
 for path,packet in zip(paths,packets):
     check(packet['status']=='BOUNDED-PASS','latest checked phase '+path)
@@ -58,4 +58,15 @@ report=dict(schema='Theory370FreshFinalPublicationSkepticAdvisory-v1',status='BO
                'Canonical physical reconstruction reads necessary append-chain dependencies; old mathematical producers and Source indexing were not replayed.',
                'A local written or formal kernel remains within its receiver, coefficient, domain and explicit guards.'])
 ref=freeze('final-advisory-v1.json',report)
-print(json.dumps(dict(status=report['status'],errors=ERRORS,receipt=ref),indent=2))
+manifest=dict(schema='Theory370FinalPublicationAdvisoryManifest-v1',status=report['status'],
+    advisory_only=True,automatic_promotions=0,advisory=ref,
+    latest_checked_receipts=[pin(path) for path in paths],
+    current_configuration=pin('theory370-search-current-v2.json'),
+    current_manual=pin('theory370-search-manual-v2.md'),
+    current_successor=packets[2]['current_successor'],
+    executed_scope=packets[2]['executed_scope'],official_observations=packets[2]['official_observations'],
+    original_tests_pending=True,all15hard_gates_open=True,native_checker_calls=0,Source_instances=0,
+    raw_search_command_stdout_and_query_results_retained=True,
+    historical_failures_and_qualification_receipts_retained=True)
+manifestref=freeze('final-advisory-manifest-v1.json',manifest)
+print(json.dumps(dict(status=report['status'],errors=ERRORS,receipt=ref,manifest=manifestref),indent=2))

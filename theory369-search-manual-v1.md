@@ -1,0 +1,67 @@
+# Search operator manual — Theory369 mathematical extension
+
+The maintained entry point is `apoly/atlas_search.py`. Its default configuration
+is `search-current.json`, frozen as `theory369-search-current-v1.json`. Ordinary
+queries combine the validated Theory368 Source result with a separate,
+root-reviewed mathematical arm containing 45 Theory369 records: 33 scoped
+results and 12 accepted pending research questions. Both arms keep their full
+guards and authority. A written construction is searchable without becoming a
+native executable adapter.
+
+The Source backend and its data remain the frozen Theory368 installation:
+427 native rules, 439 interfaces, zero new native ports. The append-only
+mathematical atlas and written grammar now have Theory369 manifests. The
+wrapper does not claim that its older Source index was rebuilt with those
+records. The reviewed arm verifies the exact manifest, root admission,
+records, proofs and operator dependencies before returning a result.
+
+Run these recipes from the repository root:
+
+```bash
+./campaign-code/theory361/run-python.sh apoly/atlas_search.py info
+./campaign-code/theory361/run-python.sh apoly/atlas_search.py query '369-geometry-pure-primitive-CM11-four-kernel-cycle' --reviewed-only --limit 4
+./campaign-code/theory361/run-python.sh apoly/atlas_search.py query '369-geometry-literal-cubic329-modular-plane-seeds' --reviewed-only --limit 4
+./campaign-code/theory361/run-python.sh apoly/atlas_search.py query 't369-actual-full-group-von-Neumann-relative-Gamma' --reviewed-only --limit 4
+./campaign-code/theory361/run-python.sh apoly/atlas_search.py query 't369-actual-spin-fibre-square-full-jet-ramification-defect' --reviewed-only --limit 4
+./campaign-code/theory361/run-python.sh apoly/atlas_search.py query 't369-algebraic-real-operation-DAG-equality-fragment' --reviewed-only --limit 4
+./campaign-code/theory361/run-python.sh apoly/atlas_search.py query 't369-actual-full-group-von-Neumann-relative-Gamma' --limit 4
+```
+
+`--reviewed-only` creates no Source owner and runs no native checker. It uses
+exact record/parent addresses followed by literal token overlap with stable
+ID ties. It returns the full eligible ID order before display caps. An empty
+answer is bounded by this written library and literal query. It says nothing
+about mathematical impossibility. Receiver-scope and polarity selectors apply
+to the Source arm only; the reviewed arm explicitly states that it has no
+such binding. Reviewed-only mode rejects those selectors.
+
+Normal `interfaces`, `native`, `chart`, `grammar`, `coordinates` and `mechanisms`
+commands retain the frozen CLI's validation, supplied operands, independent
+goals, checker budgets and owner-close policy. The exact historical recipes
+and underlying authority boundaries are in
+[the frozen Theory368 manual](theory368-search-manual-v3.md). Its native
+grammar/coordinate commands address that frozen operational data; the new
+written declarations are in the Theory369 publication and do not authorize
+execution. Literature federation still uses the September/October/OpenAI
+intakes under their source-scoped guards. Their mirrors remain read-only.
+
+The current records include the corrected full Grassmann chart results:
+three outside-directrix F2 seeds lift mod4 and all four outside-directrix F3
+seeds lift mod9. Fixed Schubert-cell failures retain that narrower bound.
+The CM11 surface/divisor construction lands on its actual abelian target,
+with 190 opposite-pair tensor supports; it supplies no standing cubic or
+Kuga–Satake target map. Spin repair retains full-jet ramification and lower
+terms. The group Gamma receiver retains its noncommuting fixed algebra and
+differs from original81. Those distinctions are part of the returned records.
+
+The reviewed owner takes full content hashes on its small pinned library and
+checks them around each operation. Changed content, record policy, callable
+code identity, defaults or authority pins permanently reject that owner, even
+after restoration. Returned rows are detached copies. A trusted local Python
+process/kernel and no adversarial concurrent writer remain assumptions. Direct
+API callers must retain an independent verification boundary before publishing
+an output; arbitrary replacement of the verifier itself is outside this model.
+
+Theory369 is still executing its complete facet coverage. This installation is
+a scoped mathematical publication, not a campaign closure or a claim that any
+broader parent or hard benchmark has been discharged.

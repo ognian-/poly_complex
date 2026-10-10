@@ -1,12 +1,12 @@
 # Search operator manual — Theory373 reviewed frontier
 
 Use `apoly/current_atlas_search.py` with `search-current.json`, frozen as
-`theory373-search-current-v1.json`. The cumulative reviewed library contains
-296 records: 171 scoped results and 125 accepted pending questions.
+`theory373-search-current-v2.json`. The cumulative reviewed library contains
+298 records: 172 scoped results and 126 accepted pending questions.
 The actual current written atlas, grammar and coordinates are
-`atlas-deltas/theory373/atlas/manifest.json`,
-`atlas-deltas/theory373/grammar-manifest.json` and
-`theory373-coordinate-delta.json`. Source remains the frozen Theory368
+`atlas-deltas/theory373/late/atlas/manifest.json`,
+`atlas-deltas/theory373/late/grammar-manifest.json` and
+`theory373-coordinate-delta-v2.json`. Source remains the frozen Theory368
 installation with427 native rules and439 interfaces.
 
 ```bash
@@ -71,3 +71,5 @@ ESS1 and readiness false; no learned inference, training, RL or equal-budget
 performance gain is claimed. All15 hard benchmark gates remain open. Prior
 results/recipes are retained in [Theory372](theory372-search-manual-v1.md).
 September/October and OpenAI math mirrors remain read-only.
+
+The append-only source qualification rejects finite-measure-to-C1 and undeclared asymmetric Fourier inversion. The Cauchy sinc cusp is searchable as `t373-sinc-finite-measure-C1-and-asymmetry-counterexamples`. Whole-Gamma cusp-aware Euler/Stein/Fox-H/EML comparisons remain pending under `t373-frontier-cusp-aware-Euler-Gamma-finite-atom-adapter`. Theory372 already proved the necessary whole-Gamma initial slope; this is a changed source-hypothesis application. The original54-record mathematical phase and immutable v1 snapshots are retained.

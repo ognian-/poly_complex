@@ -1,0 +1,111 @@
+{
+  "schema": "Theory378CheckedServicePortfolioDraft-v1",
+  "status": "PROPOSED-FOR-INDEPENDENT-REVIEW",
+  "automatic_promotions": 0,
+  "services": [
+    {
+      "id": "finite-integral-cochain-correction",
+      "name": "Integral cochain correction with an explicit coefficient bound",
+      "implementation": "integral-history/finite_cochain_v1.py",
+      "arguments": ["correct", "--input", "{input}"],
+      "environment": "python",
+      "input_schema": "FiniteCochainCorrectionInput-v1",
+      "output_schema": "FiniteCochainCorrectionResult-v1",
+      "sources": ["2610.02987"],
+      "guards": ["Supplied finite integer cochain matrices and explicit rational lifting witnesses", "No uniform lifting-volume theorem, canonical choice, or native Source port"],
+      "positive": "integral-history/native-correction-input-v1.json",
+      "changed": "integral-history/native-correction-changed-input-v1.json"
+    },
+    {
+      "id": "finite-rational-exterior-kernel",
+      "name": "Full rational kernel of a finite exterior-module presentation",
+      "implementation": "integral-history/finite_cochain_v1.py",
+      "arguments": ["exterior", "--input", "{input}"],
+      "environment": "python",
+      "input_schema": "FiniteExteriorKernelInput-v1",
+      "output_schema": "FiniteExteriorKernelResult-v1",
+      "sources": ["2609.37610"],
+      "guards": ["Finite exterior algebra over Q; canonical signs and squares zero", "No Schreyer traversal, minimal resolution or integral saturation"],
+      "positive": "integral-history/exterior-input-v1.json",
+      "changed": "integral-history/exterior-changed-input-v1.json"
+    },
+    {
+      "id": "finite-horizontal-specialization",
+      "name": "Horizontal minor valuations and finite specialization profiles",
+      "implementation": "integral-history/finite-specialization/checker_v1.py",
+      "arguments": ["{input}"],
+      "environment": "python",
+      "input_schema": "FiniteHorizontalSpecializationInput-v1",
+      "output_schema": "FiniteHorizontalSpecializationReceipt-v1",
+      "sources": ["2610.05892"],
+      "guards": ["Finite square polynomial matrix with signed monomial determinant and stated prime specialization", "No geometric Nygaard structure, Frobenius, infinite tower or solid tensor-limit comparison"],
+      "positive": "integral-history/finite-specialization/coupled-p3-s2.json",
+      "changed": "integral-history/finite-specialization/coupled-p5-s3.json"
+    },
+    {
+      "id": "marked-rational-Hodge-fourcup",
+      "name": "Supplied rational Hodge maps and an ordered four-cup tensor",
+      "implementation": "geometry/hodge_cup_checker_v1.py",
+      "arguments": ["{input}"],
+      "environment": "sage",
+      "input_schema": "MarkedCyclotomicHodgeFourCupInput-v1",
+      "output_schema": "MarkedCyclotomicHodgeFourCupResult-v1",
+      "sources": ["OpenAI Abelian covers, Gale correspondences and CM Hodge construction"],
+      "guards": ["Exact supplied cyclotomic projectors, rational maps and selected nonzero vectors", "Sparse cup tensors are supplied arithmetic data; positivity, projectivity, geometric realization and cycles are separate"],
+      "positive": "geometry/hodge-valid-Ei-square-v1.json",
+      "changed": "geometry/hodge-changed-valid-v1.json"
+    },
+    {
+      "id": "supplied-cycle-Gram",
+      "name": "Exact rational coordinates from supplied cycle Gram pairings",
+      "implementation": "geometry/cycle_gram_checker_v1.py",
+      "arguments": ["{input}"],
+      "environment": "python",
+      "input_schema": "SuppliedCycleGramInput-v1",
+      "output_schema": "SuppliedCycleGramResult-v1",
+      "sources": ["2610.01731"],
+      "guards": ["Symmetric nonsingular rational Gram matrix; target membership in its span is an independent premise", "No Chow equality, full integral saturation or inferred algebraic-cycle existence"],
+      "positive": "geometry/gram-E-square-index3-v1.json",
+      "changed": "geometry/gram-full-CM-fourth-observer-v1.json"
+    },
+    {
+      "id": "retained-Gamma-and-finite-entropy",
+      "name": "Conditional Gamma reference refinement and finite entropy defect checks",
+      "implementation": "analytic/analytic_receivers_v1.py",
+      "arguments": ["--input", "{input}"],
+      "environment": "python",
+      "input_schema": "Theory378AnalyticReceiverInput-v1",
+      "output_schema": "Theory378AnalyticReceiverOutput-v1",
+      "sources": ["2609.30135", "2609.15902"],
+      "guards": ["Literal mode selects conditional-refine, entropy-defect or matrix-entropy-defect", "Finite Gamma implementation has integer shape and explicit rounding/overflow bounds; probability contract assumes fair bits", "Finite entropy comparison is not the original optimal RDIC constant or full angular Gamma heat"],
+      "positive": "analytic/bridge-input-v1.json",
+      "changed": "analytic/bridge-changed-input-v1.json"
+    },
+    {
+      "id": "changed-cusp-clipped-CDF",
+      "name": "Outward CDF enclosures for the declared changed cusp law",
+      "implementation": "analytic/cusp_cdf_v1.py",
+      "arguments": ["--input", "{input}"],
+      "environment": "sage",
+      "input_schema": "Theory378CuspCDFInput-v1",
+      "output_schema": "Theory378CuspCDFOutput-v1",
+      "sources": ["Theory375/376 pinned positive cusp receiver and Gamma-Poisson decomposition"],
+      "guards": ["Shape one; declared low continuum plus 512-atom changed law", "Clipping tail remains explicit; no useful full-range sampler, continuous TV approximation or original-law identity", "Tolerance failure returns valid enclosures as a partial result"],
+      "positive": "analytic/cdf-input-v1.json",
+      "changed": "analytic/cdf-changed-input-v1.json"
+    },
+    {
+      "id": "positive-rational-Gamma-Beta-enclosure",
+      "name": "Gamma and Beta enclosures with shared normalization",
+      "implementation": "analytic/gamma_beta_enclosure_v1.py",
+      "arguments": ["--input", "{input}"],
+      "environment": "python",
+      "input_schema": "Theory378GammaBetaInput-v1",
+      "output_schema": "Theory378GammaBetaOutput-v1",
+      "sources": ["Inherited certified Euler Gamma normalization mechanism"],
+      "guards": ["Positive rational arguments and explicit finite Euler/error budget", "Shared n powers cancel algebraically; numerical enclosures do not prove algebraic period relations or cycles"],
+      "positive": "analytic/gamma-beta-input-v1.json",
+      "changed": "analytic/gamma-beta-changed-input-v1.json"
+    }
+  ]
+}

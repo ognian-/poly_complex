@@ -1,136 +1,120 @@
-# Search operator manual — Theory378 reviewed frontier
+# Search operator manual — Theory379 reviewed frontier
 
 The maintained entry point is `apoly/current_atlas_search.py` with
-`search-current.json`, frozen as `theory378-search-current-v3.json`.
-The reviewed library contains 556 records: 311 scoped mathematical
-records and 245 accepted pending questions. Theory378 adds30 scoped
-records,30 written contracts and8 separately callable checked services.
-The written atlas, grammar and coordinates are
-`atlas-deltas/theory378/atlas/manifest.json`,
-`atlas-deltas/theory378/grammar-manifest.json` and
-`theory378-coordinate-delta.json`. Native Source remains the frozen
-Theory368 installation with427 rules and439 interfaces.
+`search-current.json`, frozen as `theory379-search-current-v1.json`.
+The reviewed library contains 579 records: 334 scoped mathematical
+records and 245 accepted pending questions. The written atlas, grammar
+and coordinates are `atlas-deltas/theory379/atlas/manifest.json`,
+`atlas-deltas/theory379/grammar-manifest.json` and
+`theory379-coordinate-delta.json`. Native Source remains the frozen Theory368
+installation with 427 rules and 439 interfaces. Written results, separately
+callable checked instances and native composition have different authority.
 
 ```bash
 ./campaign-code/theory361/run-python.sh apoly/reviewed_frontier_search.py info
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t378-CM15-actual-H1-maps-and-completeintersection-fourcup-separator --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t378-original-Work2-overlap-two-parameter-chamber --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t378-analytic-conditional-Gamma-reference-CRP-bridge --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t378-coupled-specialization-derived-ghost --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t379-CM11-full-Frobenius-all-power-field-and-fat-primes --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t379-original-Work2-larger-phase-polygon --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t379-finite-free-derived-comparison-and-squarezero-ghost-ideal --reviewed-only --limit 1
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query object-jacobian-metric-gamma-rdic --reviewed-only --limit 4
 ```
 
 Reviewed retrieval checks pinned evidence and prioritizes exact record/parent
 addresses, then literal overlap with stable ID ties. It preserves the full
-eligible ranking. The public query limit is4096 characters; legal term-cover
-queries for longer questions produce a union, not one public ranking.
-Metadata, reviewed written retrieval and native execution are distinct arms.
-The default query does not execute the new checkers or synthesize their inputs.
+eligible ranking. Public queries have a 4096-character limit; term-cover queries
+for longer questions return a union, not one public ranking. The default query
+does not execute checkers or synthesize their inputs.
 
-Discover separately callable services and use a literal, schema-valid input:
+The checked-service registry retains the eight Theory378 services and adds
+seven Theory379 services. Discover their literal schemas and bounded examples:
 
 ```bash
 python3 apoly/checked_source_service.py list
 python3 apoly/checked_source_service.py list --query Gamma
-python3 apoly/checked_source_service.py execute finite-integral-cochain-correction --input campaign-code/theory378/integral-history/native-correction-input-v1.json
-python3 apoly/checked_source_service.py execute finite-rational-exterior-kernel --input campaign-code/theory378/integral-history/exterior-changed-input-v1.json
-python3 apoly/checked_source_service.py execute finite-horizontal-specialization --input campaign-code/theory378/integral-history/finite-specialization/coupled-p3-s2.json
-python3 apoly/checked_source_service.py execute marked-rational-Hodge-fourcup --input campaign-code/theory378/geometry/hodge-valid-Ei-square-v1.json
-python3 apoly/checked_source_service.py execute supplied-cycle-Gram --input campaign-code/theory378/geometry/gram-full-CM-fourth-observer-v1.json
-python3 apoly/checked_source_service.py execute retained-Gamma-and-finite-entropy --input campaign-code/theory378/analytic/bridge-input-v1.json
-python3 apoly/checked_source_service.py execute changed-cusp-clipped-CDF --input campaign-code/theory378/analytic/cdf-input-v1.json
-python3 apoly/checked_source_service.py execute positive-rational-Gamma-Beta-enclosure --input campaign-code/theory378/analytic/gamma-beta-input-v1.json
+python3 apoly/checked_source_service.py execute nodal-unit-gluing --input campaign-code/theory379/geometry/gluing-positive-input-v1.json
+python3 apoly/checked_source_service.py execute compact-toric-moment-level --input campaign-code/theory379/geometry/moment-changed-input-v1.json
+python3 apoly/checked_source_service.py execute finite-rational-exterior-resolution --input campaign-code/theory379/integral-history/exterior-changed-input-v1.json
+python3 apoly/checked_source_service.py execute initialized-reversible-tag --input campaign-code/theory379/integral-history/tag-changed-input-v1.json
+python3 apoly/checked_source_service.py execute fixed-partition-Gamma-simplex --input campaign-code/theory379/analytic/simplex-changed-input-v1.json
+python3 apoly/checked_source_service.py execute rational-Gamma-marginal --input campaign-code/theory379/review-analytic/cusp-marginal-input-v2.json
+python3 apoly/checked_source_service.py execute finite-free-derived-homotopy --input campaign-code/theory379/root/finite-derived/changed-ghost-p5-input-v1.json
 ```
 
-The registry pins the reviewed implementation, dependencies, schemas, byte/time
-bounds and positive/changed examples. Hodge and CDF use the declared Sage
-launcher. Outcomes distinguish checked, checked-partial, guard-rejected,
-execution-failed and budget-stop. A valid partial enclosure or declared-count
-overflow is not a finished sampler. These are trusted reviewed programs with
-bounded input/time, not a security sandbox for arbitrary code. Dependency pins
-cover repository code; the environment receipt identifies external versions.
+The registry pins implementations, repository dependencies, evidence, input and
+output schemas, byte/time bounds and examples. External arithmetic libraries
+have their own environment receipt. These are reviewed bounded programs, not a
+security sandbox. Outcomes distinguish checked, checked-partial, guard-rejected,
+execution-failed and budget-stop. A negative mathematical answer with an exact
+certificate can be a successful checked instance.
 
-Correction requires supplied integral lifting data. The exterior service is a
-finite Q-linear kernel, not an integral Schreyer resolution. Specialization is
-finite polynomial/DVR arithmetic, not an A_inf or solid bridge. Hodge checks
-supplied rational marked maps; it does not construct a projective surface.
-Gram reconstruction needs an independently supplied span premise. The Gamma
-service implements its retained conditional bridge and finite entropy modes;
-it does not construct the full original angular channel. The displayed CDF
-clips about98.7% of the mass, so its bounded law is of limited practical use.
-The positive-rational Gamma/Beta enclosure proves no algebraic period relation.
+Nodal gluing retains unit scalars, graph cycles, labels and orientations; it does
+not compactify by setting a gluing unit to zero. Moment-level execution computes
+actual stabilizer strata, freeness and signs on a declared product of spheres;
+it does not compute Floer differentials or an original response adapter.
+Exterior resolution produces a finite exact segment and minimal new free covers
+over a bounded rational exterior algebra; it does not provide integral saturation
+or a full infinite resolution. The initialized tag interpreter retains a marker
+and deleted-prefix history with an exact inverse, under the source domain guards;
+it supplies no continuous recorder, physical Fold inverse or termination theorem.
 
-The existing integral degree-two arithmetic service is inherited unchanged:
+Gamma/simplex execution retains the full partition and positive masses and
+calculates both Euclidean and separately declared inverse-mass tensors. Its
+probability factorization needs a common rate. The angular generator carries a
+radial factor 1/s, so factorized stationary laws do not give product heat.
+The marginal program handles positive rational shapes with interval arithmetic
+and no physical radius cutoff. Its seeded PRNG runs are reproducible computations;
+the coupling interpretation assumes independent fair-bit streams. The real
+512-component changed-cusp example carries a separate low-continuum and parameter
+rounding bound. Fractional-observer error is not entropy or first-moment error.
+The proposal-count exhaustion probability is bounded; bit-refinement exhaustion
+still lacks a probability bound. Successful finite runs must not be described as
+an unconditional exact sampler. Budget stops and this residual stay explicit.
+
+Finite-derived comparison requires supplied finite free cochain complexes and a
+cochain map over Z/p^n. It verifies d²=0 and df=fd, then returns either every
+homotopy equation or a modular dual obstruction. Derived-category interpretation
+uses bounded-above projectivity. No geometric Frobenius map, solid exchange or
+infinite tower is inferred. The full two-term square-zero ghost ideal is a
+separate proved scoped result, not a theorem about all complexes.
+
+The eight older services and their exact examples remain documented in
+[Theory378](theory378-search-manual-v3.md). The older clipped CDF still has its
+original range limitation; the new marginal construction does not rewrite its
+receipt. The independent integral degree-two arithmetic service also remains
+available through `apoly/integral_degree_two.py` with its pinned Theory377 schema.
+
+The historical native backend checks its original AGENTS policy digest. Direct
+live-root initialization therefore rejects after the paper-execution policy
+change. When native execution is needed, use the reviewed explicit policy view:
 
 ```bash
-python3 apoly/integral_degree_two.py analyze --input campaign-code/theory377/root/polarized-product-input-v1.json
-python3 apoly/integral_degree_two.py analyze --input campaign-code/theory377/root/mod3-hostile-input-v1.json
+python3 apoly/policy_bound_search.py prepare --directory ../.poly-complex-theory379-search-view --config theory379-search-current-v1.json
+python3 apoly/policy_bound_search.py run --directory ../.poly-complex-theory379-search-view -- interfaces --output-sort FiniteProjectiveNygaardCones367 --given campaign-code/theory367/runtime-prep/examples/t367-nygaard-inputs.json --limit 4
 ```
 
-Its schema is `MarkedIntegralDegreeTwoInput-v1`: positive integerN, six integer
-periods ordered12,13,14,23,24,34, and at most16 optional four-coordinate subgroup
-generators. Integers are at most256 magnitude bits; Boolean/float/unknown
-fields and inputs above1000000 bytes reject. It constructs no cochain,
-geometric quotient or native port. The positive has maximum order27 and
-minimum orbit3; the hostile passes mod3 but fails the mod9 pairing test.
+Pass only the search subcommand and its arguments after `--`; the helper supplies
+the launcher, entrypoint and frozen configuration. Preparation hardlinks immutable
+repository files, copies the verified historical policy and separately pins the
+current policy. Do not edit or remove view files while an owner is running.
+Native modes and sorts remain in [Theory368](theory368-search-manual-v3.md).
+Bounded no-path outputs do not exclude mathematical constructions.
 
-The historical native backend checks its original AGENTS policy digest. The
-new paper-execution policy changes that digest, so direct live-root native
-initialization rejects. Use the reviewed explicit policy-view route when native
-execution is needed; it preserves all historical mathematical verifier pins:
+New written entries have `semantic_executable=false`, `native_ports=0`,
+`receiver_scope_binding=false` and `automatic_promotions=0`. Callable links do
+not automatically compose native Source rules. CM11 rational fatness advances an
+arithmetic premise; CM15 still lacks the required nonzero ordered surface cup.
+Cubic tautological incidence producers have an exact span obstruction, and the
+new CM19 family has a bounded factor exclusion. Work2 has a larger proved phase
+polygon. Original higher attachment, character, group and EML results retain
+coefficient and realization guards. Neither full resolution nor a standing
+benchmark breakthrough is claimed.
 
-```bash
-python3 apoly/policy_bound_search.py prepare --directory ../.poly-complex-theory378-final-search-view --config theory378-search-current-v3.json
-python3 apoly/policy_bound_search.py run --directory ../.poly-complex-theory378-final-search-view -- interfaces --output-sort FiniteProjectiveNygaardCones367 --given campaign-code/theory367/runtime-prep/examples/t367-nygaard-inputs.json --limit 4
-```
-
-Preparation creates a declared sibling view with regular hardlinks to immutable
-repository files, copies the verified historical AGENTS snapshot into that view,
-and separately pins current policy, configuration, implementation and launcher.
-Only this explicit command route uses it; the current repository policy and
-old failure remain intact. Do not edit the view or delete/link files while an
-owner is running. Native modes, sorts and budgets remain documented in
-[Theory368](theory368-search-manual-v3.md). Missing ports or empty-given bounded
-no-path results do not exclude a mathematical construction.
-
-All new written entries have `semantic_executable=false`, `native_ports=0`,
-`receiver_scope_binding=false` and `automatic_promotions=0`. Their callable
-service links expose checked arithmetic instances, not automatic composition.
-Full statements, source imports, proofs and authority classes remain in the
-reviewed records. The additive correction identities alone have a Lean proof;
-this does not formalize the surrounding geometry or analysis.
-
-The CM15 result supplies actual projective H1-map families and proves that this
-ample complete-intersection class has zero exceptional four-cup. General
-irregular surfaces and nondivisor Albanese classes remain live. Cubic329 now has
-actual nonplane liaison surfaces, all within the prior span. The Work2 law is
-R=(a+b)/14 on [1/4,1/3]^2 with all original constraints. Rank2/rank3 Laurent
-maps retain higher attachments. The recursive-tree partition mechanism leads
-to a conditional Gamma bridge; its stochasticity prevents treating it as a
-deterministic Fold inverse. Local object metrics, derived maps, truncated Lie
-fillers and integral character cones retain distinctions invisible to simpler
-summaries. These are concrete new inputs to the existing pending questions.
-
-The complete successor conserves63 parents,557 operative facets,2298 bindings,
-46 source actions,5307 historical contexts and86 completed local inputs.
-Thirty new scoped clauses are completed inputs, not thirty full parent closures.
-The lifecycle and residual handoff retain original completion tests and source
-guards. The old TARGETED-REPAIRS-PENDING advisory is historical; root's complete
-receiver coverage includes the subsequent literal repairs and fresh audit.
-
-All15 benchmark gates remain open. All four fresh blind written sentinels and
-15 frozen empty-given native selectors ran, the latter after the explicit
-policy repair with zero checker calls. The trajectory lane evaluated13 cases
-from4 mathematical families under two equal symbolic budgets: no learned
-model, no scored temporal/whole-lineage gain, training ESS0 and readiness false.
-Corpus mirrors remained read-only. Earlier operation is frozen in
-[Theory377](theory377-search-manual-v1.md).
-
-Revision2 corrects the native recipe to the actual `interfaces` subcommand and
-its exact output sort/input file. Revision1 remains frozen as initial publication
-evidence; no mathematical record, native rule or verifier changed.
-
-Revision3 tests the policy-view forwarding boundary: pass only the search
-subcommand and its arguments after `--`; the helper supplies the launcher,
-entrypoint and frozen configuration. The rejected revision2 invocation is
-retained in the manual-validation evidence. No implementation changed.
+The complete successor retains 63 parents, 557 operative facets, 2298 bindings,
+46 literal source actions and 5307 historical contexts. The 86 completed whole
+bindings and earlier local clauses remain inputs. New scoped clauses close only
+their stated tests; literal broader residuals stay in the persistent backlog.
+All four fresh blind benchmark sentinels ran. The native digest was unchanged,
+so the old fifteen empty-given selectors were not replayed without a new trigger.
+All fifteen benchmark gates remain open. Fresh corpus, skeptical and trajectory
+receipts are linked by the current configuration; corpus mirrors stay read-only.
+Trajectory evaluation is bounded and reports holdout and readiness limitations;
+no learned policy proves or promotes mathematics.

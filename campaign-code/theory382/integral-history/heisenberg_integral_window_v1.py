@@ -1,0 +1,4 @@
+from pathlib import Path
+from sage.all import matrix,ZZ
+import json
+D=Path(__file__).resolve().parent;r=json.loads((D/'heisenberg-weight9-v1.json').read_text());cs=r['new_filler_cycles'][:8];mono=sorted({tuple(t['word'])for z in cs for t in z});ix={w:i for i,w in enumerate(mono)};M=matrix(ZZ,len(mono),len(cs),{(ix[tuple(t['word'])],j):ZZ(t['coefficient'])for j,z in enumerate(cs)for t in z});S=M.smith_form()[0];d=[int(S[i,i])for i in range(min(S.dimensions()))if S[i,i]];out=dict(schema='Theory382Weight9IntegralWindow-v1',filler_indices=list(range(8)),associative_word_rows=len(mono),matrix_columns=8,smith_nonzero=d,all40_new_fillers_integral_coefficients=all('/'not in t['coefficient']for z in r['new_filler_cycles']for t in z),integral_window_saturated=all(x==1 for x in d),full_integral_Lie_kernel_saturation=False,automatic_promotions=0);(D/'heisenberg-weight9-integral-window-v1.json').write_text(json.dumps(out,indent=2));print(out)

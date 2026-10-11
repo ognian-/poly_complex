@@ -9889,3 +9889,32 @@ training readiness is false and automatic promotions remain zero. See the
 [publication](theory380-scoped-math-publication-v1.json),
 [validation](theory380-validation-v1.json) and
 [tested manual](theory380-search-manual-v1.md).
+
+## Theory381: actual cochains and cross-line retained constructions
+
+[Theory381](theory381-synthesis-v1.md) adds27 scoped clauses and eight checked
+services, bringing reviewed search to631 records and the callable registry to32.
+Actual CM11 divisors saturate its local integral fixed lattice, while the
+geometric étale bar model supplies a Frobenius comparison homotopy that feeds
+the simultaneous retained-lattice solver. A projective Nygaard iteration-limit
+proof gives finite-perfect solid tensor exchange and an unrestricted-coefficient
+counterexample. Original Work2 gains an exact mixed-sign rectangle; integral
+ternary coherence, degree2 correction, principal exterior syzygies and rational
+weight8 fillers extend its higher structure.
+
+The original full EML signature constructs the transported cubic jet expressions;
+unscaled overlap and register operations remain explicit. Rational conditional
+Gamma execution, original damped Gram/Mellin bounds, two-sided relative CP
+comparison and the retained radial clock advance analytic connections. Actual
+SL3 index7 cocycles now meet an equivariant rational flag map. CM19 gains a
+proper Jacobian factor producer, whereas CM15's genuinely new H1 still has the
+zero exceptional cup imposed by its divisor-generated Albanese class. Original
+circle branes/disks and proper supported geometry sharpen the compiler's next
+targets without closing a Hodge or other standing gate.
+
+The [complete successor](next-campaign-after-theory381.md) retains all63 parents,
+557 facets,2298 bindings,46 source actions and5307 contexts. Its25 tests consume
+the27 new clauses and advance all22 inherited tests. Source execution receives
+9/26 of estimated substantive effort. Native Source stays427/439, all15 gates
+remain open and automatic promotions remain zero. This is the first of the
+active381–385 campaigns; later scopes derive from each actual reviewed closure.

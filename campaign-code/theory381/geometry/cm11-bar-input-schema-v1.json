@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CM11BarCochainInput-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prime",
+    "modulus",
+    "group_domain",
+    "i",
+    "j",
+    "g",
+    "h"
+  ],
+  "properties": {
+    "prime": {
+      "enum": [
+        23,
+        67
+      ]
+    },
+    "modulus": {
+      "enum": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256
+      ]
+    },
+    "group_domain": {
+      "const": "Z_2^10"
+    },
+    "i": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "j": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9
+    },
+    "g": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": -1048576,
+        "maximum": 1048576
+      }
+    },
+    "h": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": -1048576,
+        "maximum": 1048576
+      }
+    }
+  },
+  "description": "Additional exact receiver guard: i<j. JSON booleans are rejected by implementation."
+}

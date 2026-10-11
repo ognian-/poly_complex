@@ -1,0 +1,8 @@
+import json,pathlib,subprocess,hashlib,datetime
+P=pathlib.Path(__file__).parent
+queries={'cm11-divisor':'CM11 integral Neron Severi Rosati real cyclotomic divisor lattice etale cochains Frobenius', 'cm15-nonample':'CM15 nonample cover irregularity Albanese ordered four cup new H1 surface', 'cm19-mixed':'CM19 proper mixed CH2 seed Fermat domination Jacobi sum correspondences', 'cubic-marked':'cubic329 Fano Picard divisor outside scroll Plucker lattice discriminant 12', 'diagonal-response':'diagonal S1 product spheres symplectic reduction Lagrangian response coisotropic correspondence Floer', 'poincare-closure':'separating genus two universal compactified Jacobian closure clutching Poincare equivariant cycles', 'log-exceptional':'ruled log boundary residue Atiyah extension genus two exceptional cohomology Gysin semistable', 'propertyT-correspondence':'property T finite index subgroup induction cocycle Hecke transfer boundary building'}
+(P/'before-search-v1.json').write_text(json.dumps(dict(created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),questions=queries,constructor_chosen=False,automatic_promotions=0),indent=2))
+rows=[]
+for k,q in queries.items():
+ p=subprocess.run(['./campaign-code/theory361/run-python.sh','apoly/current_atlas_search.py','query',q,'--reviewed-only','--limit','5'],text=True,capture_output=True); out=P/f'search-{k}-v1.json';out.write_text(p.stdout);rows.append(dict(key=k,query=q,returncode=p.returncode,output=str(out),sha256=hashlib.sha256(out.read_bytes()).hexdigest(),stderr=p.stderr))
+(P/'search-receipt-v1.json').write_text(json.dumps(rows,indent=2));print('frozen',len(rows),'queries')

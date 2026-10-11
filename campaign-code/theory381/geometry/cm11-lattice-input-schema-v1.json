@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CM11DivisorLatticeInput-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prime",
+    "coefficient_prime",
+    "marking"
+  ],
+  "properties": {
+    "prime": {
+      "enum": [
+        23,
+        67
+      ]
+    },
+    "coefficient_prime": {
+      "enum": [
+        2,
+        23
+      ]
+    },
+    "marking": {
+      "const": "retained-polarization-trace-generator"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "prime": {
+            "const": 23
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coefficient_prime": {
+            "const": 2
+          }
+        }
+      }
+    }
+  ]
+}

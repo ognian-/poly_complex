@@ -1,0 +1,24477 @@
+
+
+
+
+
+
+Floer cohomology and disc instantonsof Lagrangian torus fibers inFano toric manifolds
+
+
+
+
+
+
+
+
+ 
+
+
+
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+    // Pre-apply spinout-banner dismissal here, before the banner paints, so it
+    // never flashes in only to be hidden later by the deferred arxiv-header.js.
+    // Key matches arxiv-header.js: "arxiv-banner-dismissed:" + data-banner-name.
+    if (localStorage.getItem('arxiv-banner-dismissed:spinout-nonprofit')) {
+      document.documentElement.setAttribute("data-banner-dismissed", "");
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Banner pre-dismissal (set above before paint -> no flash-then-hide) and
+     reading-mode chrome hiding. */
+  html[data-banner-dismissed] .ds-announcement { display: none; }
+  html[data-reading-mode="enabled"] .ds-announcement,
+  html[data-reading-mode="enabled"] .ds-site-footer { display: none; }
+  /* Keep the announcement text dark on the Open-Blue band in both colour themes
+     (otherwise it inherits the paper's warm-wash text in dark mode and washes out). */
+  .ds-announcement-text { color: var(--arxiv-ink, #1c1a17); }
+
+
+
+
+
+
+
+
+
+
+  
+
+    
+
+      
+Report GitHub Issue
+
+      
+×
+
+    
+
+
+    
+
+      
+Title:
+
+      
+
+
+      
+Content selection saved. Describe the issue below:
+
+
+      
+Description:
+
+      
+
+    
+
+
+    
+
+      
+Submit without GitHub
+
+      
+Submit in GitHub
+
+    
+
+  
+
+
+
+    
+
+    
+arXiv is now an independent nonprofit!
+
+    
+Learn more
+
+    
+×
+
+  
+
+
+
+
+  
+
+    
+
+      
+Back to arXiv
+
+    
+
+  
+
+  
+
+  
+
+    
+Why HTML?
+
+    
+
+      
+
+        
+
+      
+
+      
+Report Issue
+
+    
+
+    
+
+      
+
+        
+
+        
+
+      
+
+      
+Back to Abstract
+
+    
+
+    
+
+    
+
+      
+
+        
+
+      
+
+      
+Download PDF
+
+    
+
+    
+
+      
+
+        
+
+        
+
+      
+
+    
+
+    
+
+    
+
+      
+
+        
+
+      
+
+    
+
+    
+
+    
+
+      
+
+        
+
+          
+
+          
+
+        
+
+      
+
+      
+
+        
+
+          
+
+          
+
+        
+
+      
+
+      
+
+        
+
+          
+
+          
+
+        
+
+      
+
+    
+
+  
+
+
+
+
+
+
+
+
+Abstract.
+
+
+1 
+Introduction
+
+
+2 
+Compact toric manifolds
+
+
+3 
+Symplectic forms of toric manifolds
+
+
+4 
+Adapted Floer cohomology of the torus fibers
+
+
+5 
+Index formula and the classification of holomorphic discs
+
+
+6 
+Fredholm regularity of discs
+
+
+7 
+Holomorphic discs of Maslov index two
+
+
+8 
+The areas of holomorphic discs
+
+
+9 
+Standard spin structure
+
+
+10 
+Computation of the Bott-Morse Floer cohomology
+
+
+11 
+Description of the balanced torus fibers
+
+
+12 
+Hori-Vafa’s B-Model Calculation
+
+
+13 
+Equivalence when 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+
+
+14 
+Examples
+
+
+
+
+14.1 
+The complex projective space 
+ℙ
+2
+\mathbb{P}^{2}
+
+
+14.2 
+Hirzebruch surfaces 
+F
+c
+F_{c}
+
+
+
+
+15 
+Obstruction classes, open Gromov-Witten invariants and
+superpotentials
+
+
+16 
+Discussion: non-Fano cases
+
+
+References
+
+
+
+
+
+
+
+
+
+  
+
+    License: Assumed arXiv.org perpetual non-exclusive license
+  
+
+  
+
+arXiv:math/0308225v1 [math.SG] 25 Aug 2003
+
+
+
+
+
+
+Floer cohomology and disc instantons
+
+of Lagrangian torus fibers in
+
+Fano toric manifolds
+Thanks: 
+The second named author is partially supported
+by the NSF grant #DMS 0203593, a grant of the 2000 Korean Young
+Scientist Prize, and the Vilas Research Award of University of
+Wisconsin
+
+
+
+
+
+
+Cheol-Hyun Cho
+ and Yong-Geun Oh
+
+
+
+Address: 
+Department of Mathematics, Northwestern University,
+Evanston, IL 60208, cho@math.wisc.edu
+
+Department of Mathematics, University of Wisconsin, Madison, WI
+53706 & Korea Institute for Advanced Study, 207-43
+Cheongryangri-dong Dongdaemun-gu, Seoul 130-012, KOREA,
+oh@math.wisc.edu
+
+
+
+
+Abstract.
+
+    
+
+In this paper, we first provide an explicit description of 
+all
+ holomorphic discs (“disc instantons”) attached to
+Lagrangian torus fibers of arbitrary compact toric manifolds, and
+prove their Fredholm regularity. Using this, we compute
+Fukaya-Oh-Ohta-Ono’s (FOOO’s) obstruction (co)chains and the Floer
+cohomology of Lagrangian torus fibers of Fano toric manifolds. In
+particular specializing to the formal parameter 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+, our computation verifies the folklore that FOOO’s
+obstruction (co)chains correspond to the Landau-Ginzburg
+superpotentials under the mirror symmetry correspondence, and also
+proves the prediction made by K. Hori about the Floer cohomology
+of Lagrangian torus fibers of Fano toric manifolds. The latter
+states that the Floer cohomology (for the parameter value
+
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+) of all the fibers vanish except at a finite
+number, the Euler characteristic of the toric manifold, of base
+points in the momentum polytope that are critical points of the
+superpotential of the Landau-Ginzburg mirror to the toric
+manifold. In the latter cases, we also prove that the Floer
+cohomology of the corresponding fiber is isomorphic to its
+singular cohomology.
+
+    
+
+We also introduce a restricted version of the Floer cohomology of
+Lagrangian submanifolds, which is a priori more flexible to define
+in general, and which we call the 
+adapted Floer cohomology
+.
+We then prove that the adapted Floer cohomology of any
+non-singular torus fiber of Fano toric manifolds is well-defined,
+invariant under the Hamiltonian isotopy and isomorphic to the
+Bott-Morse Floer cohomology of the fiber.
+
+  
+
+
+
+
+
+1. 
+Introduction
+
+
+
+
+
+Floer cohomology of Lagrangian intersections was introduced by
+Floer 
+[
+Fl
+]
+ in symplectic geometry. Since then, its
+construction has been further generalized 
+[
+O1
+]
+ and an
+obstruction theory to its definition has been developed by
+Fukaya-Oh-Ohta-Ono 
+[
+FOOO
+]
+. It has been proven to be a
+powerful tool in studying various problems in symplectic geometry
+(see 
+[
+Fl
+]
+, 
+[
+O4
+]
+, 
+[
+Che
+]
+, 
+[
+P
+]
+, 
+[
+Se
+]
+,
+
+[
+FOOO
+]
+, 
+[
+BC
+]
+, and 
+[
+TY
+]
+, for example). The theory
+itself was greatly enhanced by the advent of the Fukaya category
+
+[
+Fuk1
+]
+ and the homological mirror symmetry proposal by
+Kontsevich 
+[
+Ko
+]
+, and also by the open string theory of
+
+D
+D
+-branes in many physics literature, among which
+
+[
+HV
+]
+, 
+[
+H
+]
+ will be the most relevant to
+the content of the present paper.
+
+
+
+
+
+
+Even in the midst of these theoretical enhancement and successful
+applications of the Floer theory, actual computation of Floer
+cohomology itself for specific examples remains to be a
+non-trivial task, especially with 
+ℤ
+\mathbb{Z}
+-coefficients (not just
+with 
+ℤ
+2
+\mathbb{Z}_{2}
+-coefficients), except for the cases where there is no
+quantum contribution 
+[
+Fl
+]
+ or for the case of 
+real
+manifolds
+ i.e., the fixed point sets of anti-holomorphic
+involutions 
+[
+O2
+]
+, 
+[
+FOOO
+]
+. Indeed, computation of the
+Floer cohomology in the presence of nontrivial holomorphic discs
+requires detailed understanding of the quantum contribution of the
+holomorphic discs (or the effect of “open string instantons” in
+the physics terminology) to the cohomology of the Lagrangian
+submanifolds. In this respect, the recent computation
+
+[
+Cho
+]
+ by the first named author of the Floer cohomology
+of the Clifford torus in 
+ℙ
+n
+\mathbb{P}^{n}
+ sheds some light on a general
+procedure of computing the Floer cohomology “by direct
+calculation of disc instanton effects” in the context of
+
+A
+A
+-model without relying on the 
+B
+B
+-model calculations and the
+mirror symmetry correspondence, which is still conjectural.
+
+
+
+
+
+
+In this paper, we extend this computation and compute the (
+adapted
+) Floer cohomology of 
+all
+ the non-singular torus
+fibers of smooth Fano toric varieties equipped with symplectic
+(Kähler) form. As in 
+[
+Cho
+]
+, we will carry out this by
+computing the Bott-Morse version 
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+ of the Floer
+cohomology of Lagrangian submanifold 
+L
+L
+ that was introduced in
+
+[
+FOOO
+]
+. Our computation, when the Floer cohomology is twisted
+with the flat line bundles and the formal parameter 
+T
+T
+ is set
+
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+, verifies the prediction made by Hori-Vafa
+
+[
+HV
+]
+ for the Lagrangian torus fibers of Fano toric
+manifolds based on the mirror symmetry correspondence via the
+linear sigma models 
+[
+Wi
+]
+, 
+[
+HV
+]
+.
+
+
+
+
+
+
+In the point of view of the obstruction theory developed in
+
+[
+O1
+]
+, 
+[
+FOOO
+]
+, a priori, the torus fibers of general
+toric manifolds are neither 
+monotone
+ nor 
+unobstructed
+,
+and may carry holomorphic discs of non-positive Maslov indices.
+Recall that the Clifford torus is also obstructed 
+as an
+object
+ in the 
+A
+∞
+A_{\infty}
+-category 
+[
+O1
+]
+, 
+[
+FOOO
+]
+, but
+the fact that it is monotone enables one to define the Floer
+cohomology 
+[
+O1
+]
+,
+[
+O4
+]
+ which the first named author
+computed in 
+[
+Cho
+]
+. Combination of these facts prevent
+us from directly applying the general construction of the Floer
+cohomology from 
+[
+FOOO
+]
+ and forces us to manually construct a
+restricted version of the Floer cohomology and to prove the
+invariance property. For this purpose, some specific geometry of
+the moduli of holomorphic discs associated to the pair 
+(
+L
+,
+J
+0
+)
+(L,J_{0})
+
+of the torus fiber 
+L
+L
+ and the canonical complex structure 
+J
+0
+J_{0}
+
+on the toric variety will play an essential role both for the
+definition and computation of the Floer cohomology. We will prove
+that there exists no non-constant holomorphic discs of
+non-positive Maslov indices for the torus fibers, although its
+Hamiltonian deformations of them may allow such
+(pseudo-)holomorphic discs. Our definition of the adapted Floer
+cohomology exploits this specific feature of the pair 
+(
+L
+,
+J
+0
+)
+(L,J_{0})
+.
+We call this version of the Floer cohomology the 
+adapted
+Floer cohomology
+. It appears that in general this adapted Floer
+cohomology is more flexible to define and exploits best specific
+features of the moduli of holomorphic discs of the given pair
+
+(
+L
+,
+J
+0
+)
+(L,J_{0})
+. (However the arguments from 
+[
+FOOO
+]
+ involving the
+homotopy inverse of the 
+A
+∞
+A_{\infty}
+-algebra strongly suggests that
+whenever the adapted Floer cohomology is defined, the deformed
+Floer cohomology in the sense of 
+[
+FOOO
+]
+ will be also
+well-defined and isomorphic to the adapted Floer cohomology. This
+question will be studied in the final version of 
+[
+FOOO
+]
+.)
+
+
+
+
+
+
+Once the well-definedness of the adapted Floer cohomology is
+established, its computation largely follows the scheme used by
+the first named author 
+[
+Cho
+]
+: Firstly, we derive
+general Maslov index formula of holomorphic discs in terms of the
+intersection number of natural divisors associated to the toric
+manifolds. Secondly we explicitly classify all the holomorphic
+discs and prove the Fredholm regularity of the discs. Then using
+this information, we compute the Bott-Morse version
+
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+ of the Floer cohomology of 
+L
+L
+ with respect to
+the complex structure 
+J
+0
+J_{0}
+. Because the torus fibers do not have
+non-constant holomorphic discs of non-positive Maslov indices (see
+Theorem 
+5.3
+), the argument from 
+[
+O4
+]
+ proves
+
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+ isomorphic to the adapted Floer cohomology
+
+H
+​
+F
+a
+​
+d
+​
+(
+L
+,
+J
+0
+)
+HF^{ad}(L;J_{0})
+ in the Fano case, and expected to be the same in
+general.
+
+
+
+
+
+
+In the course of our computation, we also derive an area formula
+Theorem 
+8.1
+ for the holomorphic discs of the Maslov index 2
+(and so of 
+all
+ holomorphic discs) in terms of the location
+of the base point of the Lagrangian fiber and the relative
+homology class of the disc (or the divisor of the toric manifold
+that the disc intersect). This formula is crucial for our proof of
+the prediction that the base points in the momentum polytope at
+which the corresponding fiber has non-trivial Floer cohomology are
+indeed those corresponding to the critical points of the
+superpotential of the Landau-Ginzburg mirror.
+
+
+
+
+
+
+We would like to emphasize that the mirror symmetry prediction
+made both in the Kontsevich proposal or by physicists does not
+really concern the standard Floer cohomology in symplectic
+geometry which uses the Novikov ring as its coefficients, but its
+convergent power series version. One byproduct of our
+classification of disc instantons is that this latter version of
+the Floer cohomology is defined and so substitution of the formal
+parameter 
+T
+2
+​
+π
+T^{2\pi}
+ by the number 
+e
+−
+1
+e^{-1}
+ is allowed in the Fano
+toric case. However the latter version of the Floer cohomology is
+
+not
+ known to be invariant in general under the Hamiltonian
+isotopy of the Lagrangian torus fiber and so the mirror symmetry
+prediction concerns the 
+Kähler geometry
+ of the Lagrangian
+torus fibers (with respect to the natural complex structure 
+J
+0
+J_{0}
+
+and the Kähler form 
+ω
+\omega
+), rather than the 
+symplectic
+geometry
+ of its Hamiltonian isotopy class. For example, it is
+possible that a fiber has trivial Floer cohomology with Novikov
+ring as its coefficients but non-trivial one with the parameter
+value 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+ (see section 13 for an explicit example
+of Hirzebruch surfaces).
+
+
+
+
+
+
+Our work also provides some concrete mathematical evidence in the
+toric case for the conjectural relation between the superpotential
+and the “open Gromov-Witten invariants” which has been advocated
+by physicists (see 
+[
+KKLM
+]
+ for example). More precisely, we
+verifies that under the mirror symmetry correspondence of a torus
+fiber, the 
+one-point
+ open Gromov-Witten invariant, which is
+essentially FOOO’s obstruction chain [FOOO], maps to the
+superpotential 
+W
+W
+ of the Landau-Ginzburg mirror, and 
+two-point
+ invariants, which is essentially the Floer differential
+
+δ
+2
+​
+⟨
+p
+​
+t
+⟩
+\delta_{2}\langle pt\rangle
+ in the Bott-Morse setting, maps to
+the derivative 
+∂
+W
+∂
+Θ
+\frac{\partial W}{\partial\Theta}
+. We refer to
+section 
+15
+ for more discussion on this point.
+
+
+
+
+
+
+One general distinction between the Fano and the non-Fano cases
+lies in the transversality property of the singular strata of
+various compactified moduli spaces. More precisely, non-Fano
+manifolds carry spheres of 
+negative
+ Chern numbers and so the
+compactified moduli space may contain singular strata that contain
+sphere bubbles (especially their multiple covers) of negative
+Chern numbers. As the study in 
+[
+FOOO
+]
+ demonstrated, such
+problems in the moduli space of holomorphic discs in relation to
+the Floer theory (or to open Gromov-Witten invariants) are much
+more troublesome than the case of spheres. We refer to section
+
+16
+ for more detailed discussion on this.
+
+
+
+
+
+
+We like to thank K. Hori for explaining us the mirror symmetry
+correspondence via the Landau-Ginzburg models and his 
+B
+B
+-model
+calculation that leads to his conjectural description of the Floer
+cohomology of the fibers of Fano toric manifolds. The first named
+author would like to thank L. Borisov and S. Hu for helpful
+discussions. The second named author thanks K. Fukaya, H. Ohta and
+K. Ono for their interest in the results of this paper and some
+interesting discussion on the homotopy inverse defined in
+
+[
+FOOO
+]
+ during his visit of Kyoto University in August, 2003.
+
+
+
+
+
+
+
+
+2. 
+Compact toric manifolds
+
+
+
+
+
+We consider smooth and compact toric varieties. Here we closely
+follow the Batyrev 
+[
+B1
+]
+ with minor notational
+changes (See M. Audin 
+[
+A
+]
+ for more details)
+
+
+
+
+
+
+In order to obtain an n-dimensional compact toric manifold 
+V
+V
+, we
+need a combinatorial object 
+Σ
+\Sigma
+, a 
+complete fan of
+regular cones
+, in a 
+n
+n
+-dimensional vector space over 
+ℝ
+\mathbb{R}
+.
+
+
+
+
+
+
+Let 
+N
+N
+ be the lattice 
+ℤ
+n
+\mathbb{Z}^{n}
+, and let 
+M
+=
+H
+​
+o
+​
+m
+ℤ
+​
+(
+N
+,
+ℤ
+)
+M=Hom_{\mathbb{Z}}(N,\mathbb{Z})
+ be the
+dual lattices of rank 
+N
+N
+. Let 
+N
+ℝ
+=
+N
+⊗
+ℝ
+N_{\mathbb{R}}=N\otimes\mathbb{R}
+ and
+
+M
+ℝ
+=
+M
+⊗
+ℝ
+M_{\mathbb{R}}=M\otimes\mathbb{R}
+.
+
+
+
+
+
+
+Definition 2.1
+.
+
+
+
+
+A convex subset 
+σ
+⊂
+N
+ℝ
+\sigma\subset N_{\mathbb{R}}
+ is called a regular
+
+k
+k
+-dimensional cone 
+(
+k
+≥
+1
+)
+(k\geq 1)
+ if there exists 
+k
+k
+ linearly
+independent elements 
+v
+1
+,
+⋯
+,
+v
+k
+∈
+N
+v_{1},\cdots,v_{k}\in N
+ such that
+
+
+
+
+
+
+
+
+
+σ
+=
+{
+a
+1
+v
+1
++
+⋯
++
+a
+k
+v
+k
+∣
+a
+i
+∈
+ℝ
+,
+a
+i
+≥
+0
+}
+,
+\sigma=\{a_{1}v_{1}+\cdots+a_{k}v_{k}\mid a_{i}\in\mathbb{R},a_{i}\geq 0\},
+
+
+
+
+
+
+and the set 
+{
+v
+1
+,
+⋯
+,
+v
+k
+}
+\{v_{1},\cdots,v_{k}\}
+ is a subset of some
+
+ℤ
+\mathbb{Z}
+-basis of 
+N
+N
+. In this case, we call 
+v
+1
+,
+⋯
+,
+v
+k
+∈
+N
+v_{1},\cdots,v_{k}\in N
+
+the integral generators of 
+σ
+\sigma
+.
+
+
+
+
+
+
+
+
+Definition 2.2
+.
+
+
+
+
+A regular cone 
+σ
+′
+\sigma^{\prime}
+ is called a 
+face
+ of a regular cone
+
+σ
+\sigma
+ (we write 
+σ
+′
+≺
+σ
+\sigma^{\prime}\prec\sigma
+) if the set of integral
+generators of 
+σ
+′
+\sigma^{\prime}
+ is a subset of the set of integral
+generators of 
+σ
+\sigma
+.
+
+
+
+
+
+
+
+
+Definition 2.3
+.
+
+
+
+
+A finite system 
+Σ
+=
+σ
+1
+,
+⋯
+,
+σ
+s
+\Sigma={\sigma_{1},\cdots,\sigma_{s}}
+ of regular
+cones in 
+N
+ℝ
+N_{\mathbb{R}}
+ is called a 
+complete 
+n
+n
+-dimensional fan
+
+of regular cones, if the following conditions are satisfied.
+
+
+
+
+(1)
+ 
+
+
+
+if 
+σ
+∈
+Σ
+\sigma\in\Sigma
+ and 
+σ
+′
+≺
+σ
+\sigma^{\prime}\prec\sigma
+, then 
+σ
+′
+∈
+Σ
+\sigma^{\prime}\in\Sigma
+;
+
+
+
+
+(2)
+ 
+
+
+
+if 
+σ
+,
+σ
+′
+\sigma,\sigma^{\prime}
+ are in 
+Σ
+\Sigma
+, then 
+σ
+′
+∩
+σ
+≺
+σ
+\sigma^{\prime}\cap\sigma\prec\sigma
+ and 
+σ
+′
+∩
+σ
+≺
+σ
+′
+\sigma^{\prime}\cap\sigma\prec\sigma^{\prime}
+;
+
+
+
+
+(3)
+ 
+
+
+
+N
+ℝ
+=
+σ
+1
+∪
+⋯
+∪
+σ
+s
+N_{\mathbb{R}}=\sigma_{1}\cup\cdots\cup\sigma_{s}
+.
+
+
+
+
+
+
+
+
+
+
+
+
+The set of all 
+k
+k
+-dimensional cones in 
+Σ
+\Sigma
+ will be denoted
+by 
+Σ
+(
+k
+)
+.
+\Sigma^{(k)}.
+
+
+
+
+
+
+Example 2.4
+.
+
+
+
+
+Consider basis vectors 
+e
+1
+,
+⋯
+,
+e
+n
+e_{1},\cdots,e_{n}
+ in a 
+n
+n
+-dimensional real
+vector space. Let 
+v
+i
+=
+e
+i
+v_{i}=e_{i}
+ for 
+i
+=
+1
+,
+⋯
+,
+n
+i=1,\cdots,n
+ and let 
+v
+n
++
+1
+=
+−
+e
+1
+−
+e
+2
+−
+⋯
+−
+e
+n
+v_{n+1}=-e_{1}-e_{2}-\cdots-e_{n}
+. Any 
+k
+k
+-element subset 
+I
+⊂
+{
+v
+1
+,
+⋯
+,
+v
+n
++
+1
+}
+I\subset\{v_{1},\cdots,v_{n+1}\}
+ for 
+(
+k
+≤
+n
+)
+(k\leq n)
+ generates a
+
+k
+k
+-dimensional regular cone 
+σ
+⁡
+(
+I
+)
+\sigma(I)
+. The set 
+Σ
+⁡
+(
+n
+)
+\Sigma(n)
+
+consisting of 
+2
+n
++
+1
+−
+1
+2^{n+1}-1
+ cones 
+σ
+⁡
+(
+I
+)
+\sigma(I)
+ generated by 
+I
+I
+ is a
+complete 
+n
+n
+-dimensional fan of regular cones, with which later we
+will associate a projective space 
+ℙ
+n
+\mathbb{P}^{n}
+.
+
+
+
+
+
+
+
+
+Definition 2.5
+.
+
+
+
+
+Let 
+Σ
+\Sigma
+ be a complete 
+n
+n
+-dimensional fan of regular cones.
+Denote by 
+G
+⁡
+(
+Σ
+)
+=
+{
+v
+1
+,
+⋯
+,
+v
+N
+}
+G(\Sigma)=\{v_{1},\cdots,v_{N}\}
+ the set of all
+generators of 1-dimensional cones in 
+Σ
+\Sigma
+ ( 
+N
+=
+N=
+ Card
+
+Σ
+(
+1
+)
+\Sigma^{(1)}
+). We call a subset 
+𝒫
+=
+{
+v
+i
+1
+,
+⋯
+,
+v
+i
+p
+}
+⊂
+G
+⁡
+(
+Σ
+)
+\mathcal{P}=\{v_{i_{1}},\cdots,v_{i_{p}}\}\subset G(\Sigma)
+ a 
+primitive
+collection
+ if 
+{
+v
+i
+1
+,
+⋯
+,
+v
+i
+p
+}
+\{v_{i_{1}},\cdots,v_{i_{p}}\}
+ does not generate
+
+p
+p
+-dimensional cone in 
+Σ
+\Sigma
+, while for all 
+k
+⁡
+(
+0
+≤
+k
+<
+p
+)
+k\,(0\leq k<p)
+ each 
+k
+k
+-element subset of 
+𝒫
+\mathcal{P}
+ generates a 
+k
+k
+-dimensional
+cone in 
+Σ
+\Sigma
+.
+
+
+
+
+
+
+
+
+Example 2.6
+.
+
+
+
+
+Let 
+Σ
+\Sigma
+ be a fan from Example 
+2.4
+. Then there exists
+the unique primitive collection 
+𝒫
+\mathcal{P}
+ which is the set of all
+generators 
+{
+v
+1
+,
+⋯
+,
+v
+n
++
+1
+}
+\{v_{1},\cdots,v_{n+1}\}
+.
+
+
+
+
+
+
+
+
+Definition 2.7
+.
+
+
+
+
+Let 
+ℂ
+N
+\mathbb{C}^{N}
+ be 
+N
+N
+-dimensional affine space over 
+ℂ
+\mathbb{C}
+ with the
+set of coordinates 
+z
+1
+,
+⋯
+,
+z
+N
+z_{1},\cdots,z_{N}
+ which are in the one-to-one
+correspondence 
+z
+i
+↔
+v
+i
+z_{i}\leftrightarrow v_{i}
+ with elements of
+
+G
+⁡
+(
+Σ
+)
+G(\Sigma)
+. Let 
+𝒫
+=
+{
+v
+i
+1
+,
+⋯
+,
+v
+i
+p
+}
+\mathcal{P}=\{v_{i_{1}},\cdots,v_{i_{p}}\}
+ be a primitive
+collection in 
+G
+⁡
+(
+Σ
+)
+G(\Sigma)
+. Denote by 
+𝔸
+⁡
+(
+𝒫
+)
+\mathbb{A}(\mathcal{P})
+ the
+
+(
+N
+−
+p
+)
+(N-p)
+-dimensional affine subspace in 
+ℂ
+n
+\mathbb{C}^{n}
+ defined by the
+equations
+
+
+
+
+
+
+
+
+
+z
+i
+1
+=
+⋯
+=
+z
+i
+p
+=
+0
+.
+z_{i_{1}}=\cdots=z_{i_{p}}=0.
+
+
+
+
+
+
+
+
+
+
+
+
+Remark 2.8
+.
+
+
+
+
+Since every primitive collection 
+𝒫
+\mathcal{P}
+ has at least two elements,
+the codimension of 
+𝔸
+⁡
+(
+𝒫
+)
+\mathbb{A}(\mathcal{P})
+ is at least 2.
+
+
+
+
+
+
+
+
+Definition 2.9
+.
+
+
+
+
+Define the closed algebraic subset 
+Z
+⁡
+(
+Σ
+)
+Z(\Sigma)
+ in 
+ℂ
+N
+\mathbb{C}^{N}
+ as follows
+
+
+
+
+
+
+
+
+
+Z
+(
+Σ
+)
+=
+∪
+𝒫
+𝔸
+(
+𝒫
+)
+,
+Z(\Sigma)=\cup_{\mathcal{P}}\mathbb{A}(\mathcal{P}),
+
+
+
+
+
+
+where 
+𝒫
+\mathcal{P}
+ runs over all primitive collections in 
+G
+⁡
+(
+Σ
+)
+G(\Sigma)
+.
+Put
+
+
+
+
+
+
+
+
+
+U
+⁡
+(
+Σ
+)
+=
+ℂ
+N
+∖
+Z
+⁡
+(
+Σ
+)
+.
+U(\Sigma)=\mathbb{C}^{N}\setminus Z(\Sigma).
+
+
+
+
+
+
+
+
+
+
+
+
+Definition 2.10
+.
+
+
+
+
+Let 
+𝕂
+\mathbb{K}
+ be the subgroup in 
+ℤ
+N
+\mathbb{Z}^{N}
+ consisting of all lattice vectors
+
+λ
+=
+(
+λ
+1
+,
+⋯
+,
+λ
+N
+)
+\lambda=(\lambda_{1},\cdots,\lambda_{N})
+ such that
+
+
+
+
+
+
+
+
+
+λ
+1
+​
+v
+1
++
+⋯
++
+λ
+N
+​
+v
+N
+=
+0
+.
+\lambda_{1}v_{1}+\cdots+\lambda_{N}v_{N}=0.
+
+
+
+
+
+
+
+
+
+
+
+
+Obviously 
+𝕂
+\mathbb{K}
+ is isomorphic to 
+ℤ
+N
+−
+n
+\mathbb{Z}^{N-n}
+ and we have the exact
+sequence:
+
+
+
+
+
+
+
+
+
+0
+→
+𝕂
+→
+ℤ
+N
+→
+π
+ℤ
+n
+→
+0
+,
+0\to\mathbb{K}\to\mathbb{Z}^{N}\stackrel{{\scriptstyle\pi}}{{\to}}\mathbb{Z}^{n}\to 0,
+
+
+
+
+(2.1)
+
+
+
+
+where
+the map 
+π
+\pi
+ sends the basis vectors 
+e
+i
+e_{i}
+ to 
+v
+i
+v_{i}
+ for
+
+i
+=
+1
+,
+⋯
+,
+N
+i=1,\cdots,N
+.
+
+
+
+
+
+
+Definition 2.11
+.
+
+
+
+
+Let 
+Σ
+\Sigma
+ be a complete 
+n
+n
+-dimensional fan of regular cones.
+Define 
+D
+⁡
+(
+Σ
+)
+D(\Sigma)
+ to be the connected commutative subgroup in
+
+(
+ℂ
+∗
+)
+N
+(\mathbb{C}^{*})^{N}
+ generated by all one-parameter subgroups
+
+
+
+
+
+
+
+
+
+a
+λ
+:
+ℂ
+∗
+→
+(
+ℂ
+∗
+)
+N
+,
+a_{\lambda}:\mathbb{C}^{*}\to(\mathbb{C}^{*})^{N},
+
+
+
+
+
+
+
+
+
+
+
+
+
+t
+↦
+(
+t
+λ
+1
+,
+⋯
+,
+t
+λ
+N
+)
+t\mapsto(t^{\lambda_{1}},\cdots,t^{\lambda_{N}})
+
+
+
+
+
+
+where 
+λ
+=
+(
+λ
+1
+,
+⋯
+,
+λ
+N
+)
+∈
+𝕂
+\lambda=(\lambda_{1},\cdots,\lambda_{N})\in\mathbb{K}
+.
+
+
+
+
+
+
+
+
+It is easy to see from the definition that 
+D
+⁡
+(
+Σ
+)
+D(\Sigma)
+ acts freely
+on 
+U
+⁡
+(
+Σ
+)
+U(\Sigma)
+. Now we are ready to give a definition of the
+compact toric manifold 
+X
+σ
+X_{\sigma}
+ associated with a complete
+n-dimensional fan of regular cones 
+Σ
+\Sigma
+.
+
+
+
+
+
+
+Definition 2.12
+.
+
+
+
+
+Let 
+Σ
+\Sigma
+ be a complete 
+n
+n
+-dimensional fan of regular cones.
+Then the quotient
+
+
+
+
+
+
+
+
+
+X
+Σ
+=
+U
+⁡
+(
+Σ
+)
+/
+D
+⁡
+(
+Σ
+)
+X_{\Sigma}=U(\Sigma)/D(\Sigma)
+
+
+
+
+
+
+is called the 
+compact toric manifold associated with 
+Σ
+\Sigma
+.
+
+
+
+
+
+
+
+
+Example 2.13
+.
+
+
+
+
+Let 
+Σ
+\Sigma
+ be a fan 
+Σ
+⁡
+(
+n
+)
+\Sigma(n)
+ from Example 
+2.4
+.
+By 
+2.6
+, 
+U
+⁡
+(
+Σ
+⁡
+(
+n
+)
+)
+=
+ℂ
+n
++
+1
+∖
+{
+0
+}
+U(\Sigma(n))=\mathbb{C}^{n+1}\setminus\{0\}
+.
+By the definition of 
+Σ
+⁡
+(
+n
+)
+\Sigma(n)
+, the subgroup 
+𝕂
+\mathbb{K}
+ is generated by
+
+(
+1
+,
+⋯
+,
+1
+)
+∈
+ℤ
+n
++
+1
+(1,\cdots,1)\in\mathbb{Z}^{n+1}
+. Thus
+
+D
+⁡
+(
+Σ
+)
+⊂
+(
+ℂ
+∗
+)
+N
+D(\Sigma)\subset(\mathbb{C}^{*})^{N}
+ consists of the elements
+
+(
+t
+,
+⋯
+,
+t
+)
+(t,\cdots,t)
+, where 
+t
+∈
+ℂ
+∗
+t\in\mathbb{C}^{*}
+. So the toric manifold
+associated with 
+Σ
+⁡
+(
+n
+)
+\Sigma(n)
+ is the ordinary 
+n
+n
+-dimensional
+projective space.
+
+
+
+
+
+
+
+
+There exists a simple open coverings of 
+U
+⁡
+(
+Σ
+)
+U(\Sigma)
+ by affine
+algebraic varieties.
+
+
+
+
+
+
+Proposition 2.1
+.
+
+
+
+
+Let 
+σ
+\sigma
+ be a 
+k
+k
+-dimensional cone in 
+Σ
+\Sigma
+ generated by
+
+{
+v
+i
+1
+,
+⋯
+,
+v
+i
+k
+}
+.
+\{v_{i_{1}},\cdots,v_{i_{k}}\}.
+ Define the open subset 
+U
+⁡
+(
+σ
+)
+⊂
+ℂ
+N
+U(\sigma)\subset\mathbb{C}^{N}
+ as
+
+
+
+
+
+
+
+
+
+U
+⁡
+(
+σ
+)
+=
+{
+(
+z
+1
+,
+⋯
+,
+z
+N
+)
+∈
+ℂ
+N
+∣
+z
+j
+≠
+0
+​
+for all
+​
+j
+∉
+{
+i
+1
+,
+⋯
+,
+i
+k
+}
+}
+.
+U(\sigma)=\{(z_{1},\cdots,z_{N})\in\mathbb{C}^{N}\mid z_{j}\neq 0\;\;\textrm{for all}\;j\notin\{i_{1},\cdots,i_{k}\}\}.
+
+
+
+
+
+
+Then the open sets 
+U
+⁡
+(
+σ
+)
+U(\sigma)
+ have the following properties:
+
+
+
+
+(1)
+ 
+
+
+
+
+
+
+
+
+
+
+U
+(
+Σ
+)
+=
+∪
+σ
+∈
+Σ
+U
+(
+σ
+)
+;
+U(\Sigma)=\cup_{\sigma\in\Sigma}U(\sigma);
+
+
+
+
+
+
+
+
+(2)
+ 
+
+
+
+if 
+σ
+≺
+σ
+′
+\sigma\prec\sigma^{\prime}
+, then 
+U
+⁡
+(
+σ
+)
+⊂
+U
+⁡
+(
+σ
+′
+)
+U(\sigma)\subset U(\sigma^{\prime})
+;
+
+
+
+
+(3)
+ 
+
+
+
+for any two cone 
+σ
+1
+,
+σ
+2
+∈
+Σ
+\sigma_{1},\sigma_{2}\in\Sigma
+,
+one has 
+U
+⁡
+(
+σ
+1
+)
+∩
+U
+⁡
+(
+σ
+2
+)
+=
+U
+⁡
+(
+σ
+1
+∩
+σ
+2
+)
+U(\sigma_{1})\cap U(\sigma_{2})=U(\sigma_{1}\cap\sigma_{2})
+;
+in particular,
+
+
+
+
+
+
+
+
+
+U
+⁡
+(
+Σ
+)
+=
+∑
+σ
+∈
+Σ
+(
+n
+)
+U
+⁡
+(
+σ
+)
+.
+U(\Sigma)=\sum_{\sigma\in\Sigma^{(n)}}U(\sigma).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Proposition 2.2
+.
+
+
+
+
+Let 
+σ
+\sigma
+ be an 
+n
+n
+-dimensional cone in 
+Σ
+(
+n
+)
+\Sigma^{(n)}
+
+generated by 
+{
+v
+i
+1
+,
+⋯
+,
+v
+i
+n
+}
+\{v_{i_{1}},\cdots,v_{i_{n}}\}
+, which spans the lattice
+
+N
+N
+. We denote the dual 
+ℤ
+\mathbb{Z}
+-basis of the lattice 
+M
+M
+ by
+
+{
+u
+i
+1
+,
+⋯
+,
+u
+i
+n
+}
+\{u_{i_{1}},\cdots,u_{i_{n}}\}
+. i.e.
+
+
+
+
+
+
+
+
+
+⟨
+v
+i
+k
+,
+u
+i
+l
+⟩
+=
+δ
+k
+,
+l
+\langle v_{i_{k}},u_{i_{l}}\rangle=\delta_{k,l}
+
+
+
+
+(2.2)
+
+
+
+
+where 
+⟨
+⋅
+,
+⋅
+⟩
+\langle\cdot,\cdot\rangle
+ is the canonical pairing
+between lattices 
+N
+N
+ and 
+M
+M
+.
+
+
+
+
+
+
+Then the affine open subset 
+U
+⁡
+(
+σ
+)
+U(\sigma)
+ is isomorphic to
+
+ℂ
+n
+×
+(
+ℂ
+∗
+)
+N
+−
+n
+\mathbb{C}^{n}\times(\mathbb{C}^{*})^{N-n}
+, the action of
+
+D
+⁡
+(
+Σ
+)
+D(\Sigma)
+ on 
+U
+⁡
+(
+σ
+)
+U(\sigma)
+ is free, and the space of
+
+D
+⁡
+(
+Σ
+)
+D(\Sigma)
+-orbits is isomorphic to the affine
+space 
+U
+σ
+=
+ℂ
+n
+U_{\sigma}=\mathbb{C}^{n}
+ whose coordinate functions
+
+x
+1
+σ
+,
+⋯
+,
+x
+n
+σ
+x_{1}^{\sigma},\cdots,x_{n}^{\sigma}
+ are 
+n
+n
+ Laurent monomials
+in 
+z
+1
+,
+⋯
+,
+z
+N
+z_{1},\cdots,z_{N}
+:
+
+
+
+
+
+
+
+
+
+{
+x
+1
+σ
+=
+z
+1
+⟨
+v
+1
+,
+u
+i
+1
+⟩
+⋯
+z
+N
+⟨
+v
+N
+,
+u
+i
+1
+⟩
+⋮
+x
+n
+σ
+=
+z
+1
+⟨
+v
+1
+,
+u
+i
+n
+⟩
+⋯
+z
+N
+⟨
+v
+N
+,
+u
+i
+n
+⟩
+\begin{cases}x_{1}^{\sigma}=z_{1}^{\langle v_{1},u_{i_{1}}\rangle}\cdots z_{N}^{\langle v_{N},u_{i_{1}}\rangle}\\
+\qquad\vdots\\
+x_{n}^{\sigma}=z_{1}^{\langle v_{1},u_{i_{n}}\rangle}\cdots z_{N}^{\langle v_{N},u_{i_{n}}\rangle}\end{cases}
+
+
+
+
+(2.3)
+
+
+
+
+
+
+
+
+
+
+The last statement yields a general formula for the local affine
+coordinates 
+x
+1
+σ
+,
+⋯
+,
+x
+n
+σ
+x_{1}^{\sigma},\cdots,x_{n}^{\sigma}
+ of a point
+
+p
+∈
+U
+σ
+p\in U_{\sigma}
+ as functions of its
+“homogeneous coordinates” 
+z
+1
+,
+⋯
+,
+z
+N
+z_{1},\cdots,z_{N}
+.
+
+
+
+
+
+
+
+
+3. 
+Symplectic forms of toric manifolds
+
+
+
+
+
+In the last section, we associated a compact manifold 
+X
+Σ
+X_{\Sigma}
+
+to a fan 
+Σ
+\Sigma
+. In this section, we review the construction of
+symplectic (Kähler) manifold associated to a convex polytope
+
+P
+P
+.
+
+
+
+
+
+
+Let 
+M
+M
+ be a dual lattice, we consider a convex polytope 
+P
+P
+ in 
+M
+ℝ
+M_{\mathbb{R}}
+
+defined by
+
+
+
+
+
+
+
+
+
+{
+x
+∈
+M
+ℝ
+∣
+⟨
+x
+,
+v
+j
+⟩
+≥
+λ
+j
+for
+j
+=
+1
+,
+⋯
+,
+N
+}
+\{x\in M_{\mathbb{R}}\mid\langle x,v_{j}\rangle\geq\lambda_{j}\;\textrm{for}\;j=1,\cdots,N\}
+
+
+
+
+(3.1)
+
+
+
+
+where 
+⟨
+⋅
+,
+⋅
+⟩
+\langle\cdot,\cdot\rangle
+ is a dot product of 
+M
+ℝ
+≅
+ℝ
+n
+M_{\mathbb{R}}\cong\mathbb{R}^{n}
+. Namely, 
+v
+j
+v_{j}
+’s are inward normal vectors to the
+codimension 1 faces of the polytope 
+P
+P
+. We associate to it a fan
+in the lattice 
+N
+N
+ as follows: With any face 
+Γ
+\Gamma
+ of 
+P
+P
+, fix
+a point 
+m
+m
+ in the (relative) interior of 
+Γ
+\Gamma
+ and define
+
+
+
+
+
+
+
+
+
+σ
+Γ
+=
+∪
+r
+≥
+0
+r
+⋅
+(
+P
+−
+m
+)
+.
+\sigma_{\Gamma}=\cup_{r\geq 0}r\cdot(P-m).
+
+
+
+
+
+
+The associated fan is the family 
+Σ
+⁡
+(
+P
+)
+\Sigma(P)
+ of dual convex cones
+
+
+
+
+
+
+
+
+
+σ
+ˇ
+Γ
+\displaystyle\check{\sigma}_{\Gamma}
+
+
+=
+\displaystyle=
+
+
+{
+x
+∈
+N
+ℝ
+∣
+⟨
+y
+,
+x
+⟩
+≥
+0
+​
+∀
+y
+∈
+σ
+Γ
+}
+\displaystyle\{x\in N_{\mathbb{R}}\mid\langle y,x\rangle\geq 0\;\;\forall y\in\sigma_{\Gamma}\}
+
+
+
+
+(3.2)
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+{
+x
+∈
+N
+ℝ
+∣
+⟨
+m
+,
+x
+⟩
+≤
+⟨
+p
+,
+x
+⟩
+∀
+p
+∈
+P
+,
+m
+∈
+Γ
+}
+\displaystyle\{x\in N_{\mathbb{R}}\mid\langle m,x\rangle\leq\langle p,x\rangle\;\;\forall p\in P,m\in\Gamma\}
+
+
+
+
+(3.3)
+
+
+
+
+where 
+⟨
+⋅
+,
+⋅
+⟩
+\langle\cdot,\cdot\rangle
+ is dual pairing 
+M
+ℝ
+M_{\mathbb{R}}
+ and
+
+N
+ℝ
+N_{\mathbb{R}}
+. Hence we obtain a compact toric manifold 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+
+associated to a fan 
+Σ
+⁡
+(
+P
+)
+\Sigma(P)
+.
+
+
+
+
+
+
+Now we define a symplectic (Kähler) form on 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+ as
+follows. Recall the exact sequence :
+
+
+
+
+
+
+
+
+
+0
+→
+𝕂
+→
+i
+ℤ
+N
+→
+π
+ℤ
+n
+→
+0
+.
+0\to\mathbb{K}\stackrel{{\scriptstyle i}}{{\to}}\mathbb{Z}^{N}\stackrel{{\scriptstyle\pi}}{{\to}}\mathbb{Z}^{n}\to 0.
+
+
+
+
+
+
+It induces another exact sequence :
+
+
+
+
+
+
+
+
+
+0
+→
+K
+→
+ℝ
+N
+/
+ℤ
+N
+→
+ℝ
+n
+/
+ℤ
+n
+→
+0
+.
+0\to K\to\mathbb{R}^{N}/\mathbb{Z}^{N}\to\mathbb{R}^{n}/\mathbb{Z}^{n}\to 0.
+
+
+
+
+
+
+Denote by 
+k
+k
+ the Lie algebra of the real torus 
+K
+K
+. Then we have
+the exact sequence of Lie algebras:
+
+
+
+
+
+
+
+
+
+0
+→
+k
+→
+ℝ
+N
+→
+π
+ℝ
+n
+→
+0
+.
+0\to k\to\mathbb{R}^{N}\stackrel{{\scriptstyle\pi}}{{\to}}\mathbb{R}^{n}\to 0.
+
+
+
+
+
+
+And we have the dual of above exact sequence:
+
+
+
+
+
+
+
+
+
+0
+→
+(
+ℝ
+n
+)
+∗
+→
+(
+ℝ
+N
+)
+∗
+→
+i
+∗
+k
+∗
+→
+0
+.
+0\to(\mathbb{R}^{n})^{*}\to(\mathbb{R}^{N})^{*}\stackrel{{\scriptstyle i^{*}}}{{\to}}k^{*}\to 0.
+
+
+
+
+
+
+
+
+
+
+Now, consider 
+ℂ
+N
+\mathbb{C}^{N}
+ with symplectic form 
+i
+2
+​
+∑
+d
+​
+z
+k
+∧
+d
+​
+z
+¯
+k
+\frac{i}{2}\sum dz_{k}\wedge d\overline{z}_{k}
+.
+The standard action 
+T
+n
+T^{n}
+ on 
+ℂ
+n
+\mathbb{C}^{n}
+ is hamiltonian with moment map
+
+
+
+
+
+
+
+
+
+μ
+⁡
+(
+z
+1
+,
+⋯
+,
+z
+N
+)
+=
+1
+2
+​
+(
+|
+z
+1
+|
+2
+,
+⋯
+,
+|
+z
+N
+|
+2
+)
+.
+\mu(z_{1},\cdots,z_{N})=\frac{1}{2}(|z_{1}|^{2},\cdots,|z_{N}|^{2}).
+
+
+
+
+(3.4)
+
+
+
+
+
+
+
+
+For the moment map 
+μ
+K
+\mu_{K}
+ of the 
+K
+K
+ action is then given by
+
+
+
+
+
+
+
+
+
+μ
+K
+=
+i
+∗
+∘
+μ
+:
+ℂ
+N
+→
+k
+∗
+.
+\mu_{K}=i^{*}\circ\mu:\mathbb{C}^{N}\to k^{*}.
+
+
+
+
+
+
+If we choose a 
+ℤ
+\mathbb{Z}
+-basis
+of 
+𝕂
+⊂
+ℤ
+N
+\mathbb{K}\subset\mathbb{Z}^{N}
+ as
+
+
+
+
+
+
+
+
+
+Q
+1
+=
+(
+Q
+11
+,
+⋯
+,
+Q
+N
+​
+1
+)
+,
+⋯
+,
+Q
+k
+=
+(
+Q
+1
+​
+k
+,
+⋯
+,
+Q
+N
+​
+k
+)
+Q_{1}=(Q_{11},\cdots,Q_{N1}),\cdots,Q_{k}=(Q_{1k},\cdots,Q_{Nk})
+
+
+
+
+
+
+and 
+{
+q
+1
+,
+⋯
+,
+q
+k
+}
+\{q^{1},\cdots,q^{k}\}
+ be its dual basis of 
+𝕂
+∗
+\mathbb{K}^{*}
+. Then the
+map 
+i
+∗
+i^{*}
+ is given by the matrix 
+Q
+t
+Q^{t}
+ and so we have
+
+
+
+
+
+
+
+
+
+μ
+K
+​
+(
+z
+1
+,
+⋯
+,
+z
+N
+)
+=
+1
+2
+​
+(
+∑
+j
+=
+1
+N
+Q
+j
+​
+1
+​
+|
+z
+j
+|
+2
+,
+⋯
+,
+∑
+j
+=
+1
+N
+Q
+j
+​
+k
+​
+|
+z
+j
+|
+2
+)
+∈
+ℝ
+k
+≅
+k
+∗
+\mu_{K}(z_{1},\cdots,z_{N})=\frac{1}{2}(\sum_{j=1}^{N}Q_{j1}|z_{j}|^{2},\cdots,\sum_{j=1}^{N}Q_{jk}|z_{j}|^{2})\in\mathbb{R}^{k}\cong k^{*}
+
+
+
+
+(3.5)
+
+
+
+
+in the coordinates associated to the basis 
+{
+q
+1
+,
+⋯
+,
+q
+k
+}
+\{q^{1},\cdots,q^{k}\}
+.
+We denote again by 
+μ
+K
+\mu_{K}
+ the restriction of 
+μ
+K
+\mu_{K}
+ on
+
+U
+⁡
+(
+Σ
+)
+⊂
+ℂ
+N
+U(\Sigma)\subset\mathbb{C}^{N}
+.
+
+
+
+
+
+
+Proposition 3.1
+ 
+(Audin 
+[
+A
+]
+, Proposition 6.3.1.)
+.
+
+
+
+
+Then for any 
+r
+=
+(
+r
+1
+,
+⋯
+,
+r
+N
+−
+n
+)
+∈
+μ
+K
+​
+(
+U
+⁡
+(
+Σ
+)
+)
+⊂
+k
+∗
+r=(r_{1},\cdots,r_{N-n})\in\mu_{K}(U(\Sigma))\subset k^{*}
+, we have a diffeomorphism
+
+
+
+
+
+
+
+
+
+μ
+K
+−
+1
+​
+(
+r
+)
+/
+K
+≅
+U
+⁡
+(
+Σ
+)
+/
+D
+⁡
+(
+Σ
+)
+=
+X
+Σ
+\mu_{K}^{-1}(r)/K\cong U(\Sigma)/D(\Sigma)=X_{\Sigma}
+
+
+
+
+(3.6)
+
+
+
+
+And for each (regular) value of 
+r
+∈
+k
+∗
+r\in k^{*}
+, we can associate a
+symplectic form 
+ω
+P
+\omega_{P}
+ on the manifold 
+X
+Σ
+X_{\Sigma}
+ by
+symplectic reduction 
+[
+MW
+]
+.
+
+
+
+
+
+
+
+
+To obtain the original polytope 
+P
+P
+ that we started with, we need
+to choose 
+r
+r
+ as follows: Consider 
+λ
+j
+\lambda_{j}
+ for 
+j
+=
+1
+,
+⋯
+,
+N
+j=1,\cdots,N
+
+which we used to define our polytope 
+P
+P
+ by the set of
+inequalities 
+⟨
+x
+,
+v
+j
+⟩
+≥
+λ
+j
+\langle x,v_{j}\rangle\geq\lambda_{j}
+. Then, for
+each 
+a
+=
+1
+,
+⋯
+,
+N
+−
+n
+a=1,\cdots,N-n
+, let
+
+
+
+
+
+
+
+
+
+r
+a
+=
+−
+∑
+j
+=
+1
+N
+Q
+j
+​
+a
+λ
+j
+.
+r_{a}=-\sum_{j=1}^{N}Q_{ja}\lambda_{j}.
+
+
+
+
+
+
+Then we have
+
+
+
+
+
+
+
+
+
+μ
+K
+−
+1
+​
+(
+r
+1
+,
+⋯
+,
+r
+N
+−
+n
+)
+/
+K
+≅
+X
+Σ
+⁡
+(
+P
+)
+\mu_{K}^{-1}(r_{1},\cdots,r_{N-n})/K\cong X_{\Sigma(P)}
+
+
+
+
+
+
+and for the residual 
+T
+n
+≅
+T
+N
+/
+K
+T^{n}\cong T^{N}/K
+ action on
+
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+, and for its moment map 
+μ
+T
+\mu_{T}
+, we have
+
+
+
+
+
+
+
+
+
+μ
+T
+​
+(
+X
+Σ
+⁡
+(
+P
+)
+)
+=
+P
+.
+\mu_{T}(X_{\Sigma(P)})=P.
+
+
+
+
+
+
+In fact, Guillemin 
+[
+Gu
+]
+ proved the following explicit closed
+formula for the Kḧaler form
+
+
+
+
+
+
+Theorem 3.2
+ 
+(
+Guillemin).
+
+
+
+
+Let 
+P
+P
+, 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+, 
+ω
+P
+\omega_{P}
+ and
+
+
+
+
+
+
+
+
+
+μ
+T
+:
+X
+Σ
+⁡
+(
+P
+)
+→
+(
+ℝ
+N
+/
+k
+)
+∗
+≅
+(
+ℝ
+n
+)
+∗
+\mu_{T}:X_{\Sigma(P)}\to(\mathbb{R}^{N}/k)^{*}\cong(\mathbb{R}^{n})^{*}
+
+
+
+
+
+
+be the moment map defined as above. Define the functions on
+
+(
+ℝ
+n
+)
+∗
+(\mathbb{R}^{n})^{*}
+
+
+
+
+
+
+
+
+
+ℓ
+i
+​
+(
+x
+)
+\displaystyle\ell_{i}(x)
+
+
+=
+\displaystyle=
+
+
+⟨
+x
+,
+v
+i
+⟩
+−
+λ
+i
+​
+ for 
+​
+i
+=
+1
+,
+⋯
+,
+N
+\displaystyle\langle x,v_{i}\rangle-\lambda_{i}\,\mbox{ for }\,i=1,\cdots,N
+
+
+
+
+(3.7)
+
+
+
+
+
+
+ℓ
+∞
+​
+(
+x
+)
+\displaystyle\ell_{\infty}(x)
+
+
+=
+\displaystyle=
+
+
+∑
+i
+=
+1
+N
+⟨
+x
+,
+v
+i
+⟩
+=
+⟨
+x
+,
+∑
+i
+=
+1
+N
+v
+i
+⟩
+.
+\displaystyle\sum_{i=1}^{N}\langle x,v_{i}\rangle=\langle x,\sum_{i=1}^{N}v_{i}\rangle.
+
+
+
+
+(3.8)
+
+
+
+
+Then we have
+
+
+
+
+
+
+
+
+
+ω
+P
+=
+−
+1
+​
+∂
+∂
+¯
+​
+μ
+T
+∗
+​
+(
+∑
+i
+=
+1
+N
+λ
+i
+​
+(
+log
+⁡
+ℓ
+i
+)
++
+ℓ
+∞
+)
+\omega_{P}=\sqrt{-1}\partial\overline{\partial}\mu_{T}^{*}\Big(\sum_{i=1}^{N}\lambda_{i}(\log\ell_{i})+\ell_{\infty}\Big)
+
+
+
+
+(3.9)
+
+
+
+
+on 
+int
+​
+(
+P
+)
+\mbox{int}(P)
+.
+
+
+
+
+
+
+
+
+
+
+4. 
+Adapted Floer cohomology of the torus fibers
+
+
+
+
+
+Let 
+(
+X
+Σ
+⁡
+(
+P
+)
+,
+ω
+P
+)
+(X_{\Sigma(P)},\omega_{P})
+ be a 
+2
+​
+n
+2n
+-dimensional symplectic
+toric manifold with 
+T
+n
+T^{n}
+-action constructed from the polytope 
+P
+⊂
+M
+ℝ
+P\subset M_{\mathbb{R}}
+. Each 
+T
+n
+T^{n}
+ orbit associated to an interior point
+in 
+P
+P
+ is a Lagrangian submanifold of 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+. Such an
+orbit can be obtained as 
+μ
+T
+−
+1
+​
+(
+A
+)
+\mu_{T}^{-1}(A)
+ for 
+A
+∈
+int
+​
+(
+μ
+T
+​
+(
+X
+Σ
+⁡
+(
+P
+)
+)
+)
+A\in\mbox{int}(\mu_{T}(X_{\Sigma(P)}))
+ for the moment map 
+μ
+T
+\mu_{T}
+.
+
+
+
+
+
+
+We fix one such orbit (non-singular) and denote it by 
+L
+L
+. In this
+paper, we will study the Floer cohomology of these Lagrangian tori
+and compute this by computing its Bott-Morse theory version
+
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+ as in 
+[
+Cho
+]
+. One important difference
+between the Clifford torus and the general torus fibers is that
+the former is 
+monotone
+ 
+[
+O1
+]
+, 
+[
+O4
+]
+ while the
+latters are not. 
+Since the obstruction classes defined in
+
+[
+FOOO
+]
+ do not vanish for the Lagrangian submanifold 
+L
+L
+, it
+is not clear whether the standard Floer cohomology 
+H
+​
+F
+​
+(
+L
+,
+ϕ
+⁡
+(
+L
+)
+)
+HF(L,\phi(L))
+
+is defined and invariant under the change of Hamiltonian isotopy,
+or whether it is isomorphic to the Bott-Morse version
+
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+ when 
+L
+L
+ is not monotone.
+
+
+
+
+
+
+In this section, we will define a restricted version of the Floer
+cohomology which exploits some special geometry of Lagrangian
+torus fibers in the toric manifolds. We will call this 
+adapted Floer cohomology
+ and denote it by 
+H
+​
+F
+a
+​
+d
+​
+(
+L
+,
+J
+0
+)
+HF^{ad}(L;J_{0})
+.
+Important ingredients for the construction of the adapted Floer
+cohomology 
+H
+​
+F
+a
+​
+d
+​
+(
+L
+,
+J
+0
+)
+HF^{ad}(L;J_{0})
+ are the following three theorems whose
+proof will be postponed to the next two sections.
+
+
+
+
+
+
+[Maslov index formula]
+ 
+For a symplectic
+toric manifold 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+, let 
+L
+L
+ be a Lagrangian 
+T
+n
+T^{n}
+
+orbit. Then the Maslov index of
+any holomorphic disc with boundary lying on 
+L
+L
+ is twice the
+sum of intersection multiplicities of the image of the disc with
+the codimension 1 submanifolds 
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+ for 
+v
+j
+∈
+Σ
+(
+1
+)
+v_{j}\in\Sigma^{(1)}
+
+for all 
+j
+=
+1
+,
+⋯
+,
+N
+j=1,\cdots,N
+.
+
+
+
+
+
+
+[Classification theorem]
+ 
+Any holomorphic map
+
+w
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+X
+Σ
+⁡
+(
+P
+)
+,
+L
+)
+w:(D^{2},\partial D^{2})\to(X_{\Sigma(P)},L)
+ can be lifted to a
+holomorphic map
+
+
+
+
+
+
+
+
+
+w
+~
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+ℂ
+N
+∖
+Z
+⁡
+(
+Σ
+)
+,
+π
+−
+1
+​
+(
+L
+)
+)
+\widetilde{w}:(D^{2},\partial D^{2})\to(\mathbb{C}^{N}\setminus Z(\Sigma),\pi^{-1}(L))
+
+
+
+
+
+
+so that each homogeneous coordinates functions
+
+z
+1
+​
+(
+w
+~
+)
+,
+⋯
+,
+z
+N
+​
+(
+w
+~
+)
+z_{1}(\widetilde{w}),\cdots,z_{N}(\widetilde{w})
+ are given by
+Blaschke products with constant factors.
+
+
+
+
+
+
+
+
+
+i
+.
+e
+.
+z
+j
+​
+(
+w
+~
+)
+=
+c
+j
+⋅
+∏
+k
+=
+1
+μ
+j
+z
+−
+α
+j
+,
+k
+1
+−
+α
+¯
+j
+,
+k
+​
+z
+i.e.\;\;z_{j}(\widetilde{w})=c_{j}\cdot\prod_{k=1}^{\mu_{j}}\frac{z-\alpha_{j,k}}{1-\overline{\alpha}_{j,k}z}
+
+
+
+
+
+
+for 
+c
+j
+∈
+ℂ
+∗
+c_{j}\in\mathbb{C}^{*}
+ and non-negative integers 
+μ
+j
+\mu_{j}
+ for each
+
+j
+=
+1
+,
+⋯
+,
+N
+j=1,\cdots,N
+. In particular, there is no non-constant
+holomorphic discs of non-positive Maslov indices.
+
+
+
+
+
+
+[Regularity theorem]
+ 
+The discs in the
+classification theorem are Fredholm regular, i.e., its
+linearization map is surjective.
+
+
+
+
+
+
+Assuming these theorems for the moment, we proceed construction of
+
+H
+​
+F
+a
+​
+d
+​
+(
+L
+,
+J
+0
+)
+HF^{ad}(L;J_{0})
+ of 
+(
+L
+;
+J
+0
+)
+(L;J_{0})
+. We denote the standard integrable
+complex structure on 
+X
+X
+ by 
+J
+0
+J_{0}
+. Let 
+ϕ
+\phi
+ be a Hamiltonian
+diffeomorphism such that 
+ϕ
+⁡
+(
+L
+)
+\phi(L)
+ intersects 
+L
+L
+ transversely. We
+consider the set of paths 
+J
+′
+:
+[
+0
+,
+1
+]
+→
+𝒥
+ω
+​
+(
+X
+)
+J^{\prime}:[0,1]\to\mathcal{J}_{\omega}(X)
+ with
+
+
+
+
+
+
+
+
+
+J
+′
+​
+(
+0
+)
+=
+J
+0
+,
+J
+′
+​
+(
+1
+)
+=
+ϕ
+∗
+​
+J
+0
+J^{\prime}(0)=J_{0},\quad J^{\prime}(1)=\phi_{*}J_{0}
+
+
+
+
+
+
+denote it by 
+j
+(
+ϕ
+,
+J
+0
+)
+j_{(\phi,J_{0})}
+. Similar theorems obviously hold for
+the pair 
+(
+ϕ
+⁡
+(
+L
+)
+,
+ϕ
+∗
+​
+J
+0
+)
+(\phi(L),\phi_{*}J_{0})
+ as for 
+(
+L
+;
+J
+0
+)
+(L;J_{0})
+. In particular,
+there is no non-constant holomorphic discs of non-positive Maslov
+indices for the pair 
+(
+ϕ
+⁡
+(
+L
+)
+,
+ϕ
+∗
+​
+J
+0
+)
+(\phi(L),\phi_{*}J_{0})
+ either.
+
+
+
+
+
+
+Remark 4.1
+.
+
+
+
+
+The set 
+j
+(
+ϕ
+,
+J
+0
+)
+j_{(\phi,J_{0})}
+ was considered and played
+an important role in 
+[
+O5
+]
+ in relation to the formulation of
+Floer homology of Hamiltonian diffeomorphisms over the mapping
+torus of 
+ϕ
+\phi
+. It appears that considering this set of paths
+depending on the triple 
+(
+L
+,
+J
+0
+,
+ϕ
+)
+(L,J_{0};\phi)
+ enable us to define the
+Floer homology of Lagrangian submanifolds in a more flexible way
+when the given pair 
+(
+L
+;
+J
+0
+)
+(L;J_{0})
+ has some special structure of the
+moduli of 
+J
+0
+J_{0}
+-holomorphic discs attached to 
+L
+L
+ as in our case.
+
+
+
+
+
+
+
+
+Now we restrict to the paths 
+J
+′
+∈
+j
+(
+ϕ
+,
+J
+0
+)
+J^{\prime}\in j_{(\phi,J_{0})}
+ for the
+study of Floer’s equations
+
+
+
+
+
+
+
+
+
+{
+∂
+u
+∂
+τ
++
+J
+t
+′
+​
+∂
+u
+∂
+t
+=
+0
+u
+⁡
+(
+τ
+,
+0
+)
+∈
+L
+,
+u
+⁡
+(
+τ
+,
+1
+)
+∈
+ϕ
+⁡
+(
+L
+)
+\begin{cases}\frac{\partial u}{\partial\tau}+J^{\prime}_{t}\frac{\partial u}{\partial t}=0\\
+u(\tau,0)\in L,\,u(\tau,1)\in\phi(L)\end{cases}
+
+
+
+
+(4.1)
+
+
+
+
+in the definition of the Floer boundary operator. Now for given
+pair 
+x
+,
+y
+∈
+L
+∩
+ϕ
+⁡
+(
+L
+)
+x,y\in L\cap\phi(L)
+, we study the moduli space
+
+
+
+
+
+
+
+
+
+ℳ
+⁡
+(
+x
+,
+y
+,
+J
+′
+)
+\mathcal{M}(x,y;J^{\prime})
+
+
+
+
+
+
+for the Fredholm index 
+μ
+⁡
+(
+x
+,
+y
+)
+=
+0
+,
+ 1
+\mu(x,y)=0,\,1
+ or 
+2
+2
+. The following
+proposition is the reason why we restrict 
+J
+′
+J^{\prime}
+ to the ones
+coming from 
+j
+(
+ϕ
+,
+J
+0
+)
+j_{(\phi,J_{0})}
+.
+
+
+
+
+
+
+Proposition 4.1
+.
+
+
+
+
+Assume 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+ is Fano.
+Let 
+ϕ
+\phi
+ be a Hamiltonian diffeomorphism such that 
+ϕ
+⁡
+(
+L
+)
+\phi(L)
+
+intersects 
+L
+L
+ transversely and let 
+J
+′
+∈
+j
+(
+ϕ
+,
+J
+0
+)
+J^{\prime}\in j_{(\phi,J_{0})}
+.
+Assume that 
+x
+,
+y
+∈
+L
+∩
+ϕ
+⁡
+(
+L
+)
+x,\,y\in L\cap\phi(L)
+ with 
+μ
+⁡
+(
+x
+,
+y
+)
+=
+0
+,
+ 1
+\mu(x,y)=0,\,1
+
+or 
+2
+2
+. Then the following holds:
+
+
+
+
+(1)
+ 
+
+
+
+When 
+μ
+⁡
+(
+x
+,
+y
+)
+=
+0
+\mu(x,y)=0
+, 
+ℳ
+⁡
+(
+x
+,
+y
+,
+J
+′
+)
+/
+ℝ
+\mathcal{M}(x,y;J^{\prime})/\mathbb{R}
+ is empty.
+
+
+
+
+(2)
+ 
+
+
+
+When 
+μ
+⁡
+(
+x
+,
+y
+)
+=
+1
+\mu(x,y)=1
+, 
+ℳ
+⁡
+(
+x
+,
+y
+,
+J
+′
+)
+/
+ℝ
+\mathcal{M}(x,y;J^{\prime})/\mathbb{R}
+ is a compact
+manifold of dimension zero
+
+
+
+
+(3)
+ 
+
+
+
+When 
+μ
+⁡
+(
+x
+,
+z
+)
+=
+2
+\mu(x,z)=2
+,
+
+
+
+
+(a)
+ 
+
+
+
+if 
+x
+≠
+z
+x\neq z
+, 
+ℳ
+⁡
+(
+x
+,
+z
+,
+J
+′
+)
+/
+ℝ
+\mathcal{M}(x,z;J^{\prime})/\mathbb{R}
+ can be compactified into
+a compact manifold with boundary of dimension one, whose boundary
+consists of the form
+
+
+
+
+
+
+
+
+
+v
+1
+​
+♯
+​
+v
+2
+v_{1}\sharp v_{2}
+
+
+
+
+(4.2)
+
+
+
+
+where 
+v
+1
+∈
+ℳ
+⁡
+(
+x
+,
+y
+,
+J
+′
+)
+v_{1}\in\mathcal{M}(x,y;J^{\prime})
+ and 
+v
+2
+∈
+ℳ
+⁡
+(
+y
+,
+z
+,
+J
+′
+)
+v_{2}\in\mathcal{M}(y,z;J^{\prime})
+.
+
+
+
+
+(b)
+ 
+
+
+
+if 
+x
+=
+z
+x=z
+, 
+ℳ
+⁡
+(
+x
+,
+x
+,
+J
+′
+)
+\mathcal{M}(x,x;J^{\prime})
+ can be compactified into a
+compact manifold with boundary of dimension one, whose boundary
+consists of the types
+
+
+
+
+
+
+
+
+
+v
+1
+​
+♯
+​
+v
+2
+v_{1}\sharp v_{2}
+
+
+
+
+
+
+where 
+v
+i
+v_{i}
+’s are types either of (
+4.2
+) or that for
+which one of 
+v
+i
+v_{i}
+’s is constant and the other is a
+
+J
+0
+J_{0}
+-holomorphic disc with boundary lying on 
+L
+L
+ or a
+
+ϕ
+∗
+​
+(
+J
+0
+)
+\phi_{*}(J_{0})
+-holomorphic disc with boundary lying on 
+ϕ
+⁡
+(
+L
+)
+\phi(L)
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+First note that non-constant holomorphic discs with boundary on
+one of the Lagrangian submanifold, 
+L
+L
+ or 
+ϕ
+⁡
+(
+L
+)
+\phi(L)
+, have positive
+Maslov indices (and so greater than or equal to 2). Once this is
+in our disposition, the proof of this fact follows by the
+dimension counting arguments from 
+[
+O1
+]
+, 
+[
+O4
+]
+. We omit
+the details of the argument referring to 
+[
+O1
+]
+.
+∎
+
+
+
+
+
+
+
+
+Remark 4.2
+.
+
+
+
+
+Unlike the case 
+[
+O1
+]
+ or 
+[
+O4
+]
+ where we allow to vary
+the almost complex structures, since we prefer to keep the usage
+of integrable complex structure 
+J
+0
+J_{0}
+, we also need to prove that
+the above singular curves are also regular (or more precisely the
+relevant evaluation maps are transverse in forming the fiber
+products). This follows from the fact that 
+L
+L
+ is a torus orbit of
+the torus action on 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+.
+
+
+
+
+
+
+
+
+Corollary 4.2
+.
+
+
+
+
+Under the hypothesis as in Proposition 
+4.1
+,
+the Floer cohomology 
+H
+​
+F
+​
+(
+L
+,
+ϕ
+⁡
+(
+L
+)
+,
+J
+′
+)
+HF(L,\phi(L);J^{\prime})
+ is well-defined.
+
+
+
+
+
+
+
+
+We can now compare two Floer cohomology 
+H
+​
+F
+​
+(
+L
+,
+ϕ
+⁡
+(
+L
+)
+,
+J
+′
+)
+HF(L,\phi(L);J^{\prime})
+
+with 
+J
+′
+∈
+j
+(
+ϕ
+,
+J
+0
+)
+J^{\prime}\in j_{(\phi,J_{0})}
+ and
+
+OPEN
+H
+​
+F
+∗
+​
+(
+L
+,
+ψ
+⁡
+(
+L
+)
+)
+;
+J
+′′
+)
+HF^{*}(L,\psi(L));J^{\prime\prime})
+ with 
+J
+′′
+∈
+j
+(
+ψ
+,
+J
+0
+)
+J^{\prime\prime}\in j_{(\psi,J_{0})}
+ by considering paths
+
+
+
+
+
+
+
+
+
+Φ
+\displaystyle\Phi
+
+
+=
+\displaystyle=
+
+
+{
+ϕ
+s
+}
+0
+≤
+s
+≤
+1
+;
+ϕ
+0
+=
+ϕ
+,
+ϕ
+1
+=
+ψ
+\displaystyle\{\phi^{s}\}_{0\leq s\leq 1};\,\phi^{0}=\phi,\,\phi^{1}=\psi
+
+
+
+
+
+
+
+
+J
+¯
+\displaystyle\overline{J}
+
+
+=
+\displaystyle=
+
+
+{
+J
+s
+}
+0
+≤
+s
+≤
+1
+;
+J
+0
+=
+J
+′
+,
+J
+1
+=
+J
+′′
+,
+J
+s
+∈
+j
+(
+ϕ
+s
+,
+J
+0
+)
+\displaystyle\{J^{s}\}_{0\leq s\leq 1};\,J^{0}=J^{\prime},\,J^{1}=J^{\prime\prime},\,J^{s}\in j_{(\phi^{s},J_{0})}
+
+
+
+
+
+
+and the continuity equation
+
+
+
+
+
+
+
+
+
+{
+∂
+u
+∂
+τ
++
+J
+t
+ρ
+⁡
+(
+τ
+)
+​
+∂
+u
+∂
+t
+=
+0
+u
+⁡
+(
+τ
+,
+0
+)
+∈
+L
+,
+u
+⁡
+(
+τ
+,
+1
+)
+∈
+ϕ
+ρ
+⁡
+(
+τ
+)
+​
+(
+L
+)
+\begin{cases}\frac{\partial u}{\partial\tau}+J^{\rho(\tau)}_{t}\frac{\partial u}{\partial t}=0\\
+u(\tau,0)\in L,\,u(\tau,1)\in\phi^{\rho(\tau)}(L)\end{cases}
+
+
+
+
+
+
+where 
+ρ
+:
+ℝ
+→
+[
+0
+,
+1
+]
+\rho:\mathbb{R}\to[0,1]
+ is a monotonically increasing function
+
+
+
+
+
+
+
+
+
+ρ
+=
+{
+0
+for 
+​
+τ
+≤
+−
+R
+1
+for 
+​
+τ
+≥
+R
+\rho=\begin{cases}0\quad\mbox{for }\,\tau\leq-R\\
+1\quad\mbox{for }\,\tau\geq R\end{cases}
+
+
+
+
+
+
+for some sufficiently large 
+R
+>
+0
+R>0
+. Again by the same reasoning
+using the choice 
+J
+s
+∈
+j
+(
+ϕ
+s
+,
+J
+0
+)
+J^{s}\in j_{(\phi^{s},J_{0})}
+, we can prove that the
+continuity equation defines a chain map
+
+
+
+
+
+
+
+
+
+h
+(
+Φ
+,
+J
+¯
+)
+:
+C
+​
+F
+​
+(
+L
+,
+ϕ
+⁡
+(
+L
+)
+,
+δ
+J
+′
+)
+→
+C
+​
+F
+​
+(
+L
+,
+ψ
+⁡
+(
+L
+)
+,
+δ
+J
+′′
+)
+h_{(\Phi,\overline{J})}:CF(L,\phi(L);\delta_{J^{\prime}})\to CF(L,\psi(L);\delta_{J^{\prime\prime}})
+
+
+
+
+
+
+which is an isomorphism. We refer to 
+[
+O1
+]
+, 
+[
+O4
+]
+ for
+the proof in the monotone case, which obviously generalizes in the
+current Fano toric case 
+if we use the set-up of the adapted
+Floer cohomology
+. More specifically we use the special property
+of the pair 
+(
+L
+,
+J
+0
+)
+(L,J_{0})
+ mentioned in the three theorems in the
+beginning of this section. This proves the well-definedness and
+the invariance property of 
+H
+​
+F
+​
+(
+L
+,
+ϕ
+⁡
+(
+L
+)
+,
+J
+′
+)
+HF(L,\phi(L);J^{\prime})
+. We denote the
+canonical isomorphism class of 
+H
+​
+F
+​
+(
+L
+,
+ϕ
+⁡
+(
+L
+)
+,
+J
+′
+)
+HF(L,\phi(L);J^{\prime})
+ over
+
+ϕ
+\phi
+ and 
+J
+′
+∈
+j
+(
+ϕ
+,
+J
+0
+)
+J^{\prime}\in j_{(\phi,J_{0})}
+ by 
+H
+​
+F
+a
+​
+d
+​
+(
+L
+,
+J
+0
+)
+HF^{ad}(L;J_{0})
+.
+
+
+
+
+
+
+We will compute this group by computing the Bott-Morse version of
+the Floer cohomology, which we denote by 
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+. Because
+the above structure theorems, this latter Floer cohomology group
+is well-defined. The following theorem permits us to do this for
+the computation of 
+H
+​
+F
+​
+(
+L
+,
+ϕ
+⁡
+(
+L
+)
+,
+J
+′
+)
+HF(L,\phi(L);J^{\prime})
+.
+
+
+
+
+
+
+Theorem 4.3
+.
+
+
+
+
+Assume 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+ is Fano and let 
+L
+L
+ and 
+ϕ
+\phi
+, 
+J
+′
+J^{\prime}
+
+as above. Then 
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+ is well-defined and isomorphic to
+
+H
+​
+F
+a
+​
+d
+​
+(
+L
+,
+J
+0
+)
+HF^{ad}(L;J_{0})
+. More specifically, 
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+ is
+isomorphic to 
+H
+​
+F
+​
+(
+L
+,
+ϕ
+⁡
+(
+L
+)
+,
+J
+′
+)
+HF(L,\phi(L);J^{\prime})
+ for any Hamiltonian
+diffeomorphism 
+ϕ
+\phi
+ with 
+L
+L
+ intersection 
+ϕ
+⁡
+(
+L
+)
+\phi(L)
+ transversely
+and a path 
+J
+′
+∈
+j
+(
+ϕ
+,
+J
+0
+)
+J^{\prime}\in j_{(\phi,J_{0})}
+.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+The well-definedness of 
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+ follows from
+the classification theorem which in particular implies that all
+holomorphic discs have positive Maslov indices and are regular, by
+examining the details of the construction from [section 7, FOOO].
+
+
+
+
+
+
+For the second statement, it is enough to consider the case when
+
+ϕ
+\phi
+ is 
+C
+2
+C^{2}
+-close to the identity. We refer to 
+[
+O4
+]
+ for
+the proof in the monotone case which obviously generalizes to the
+semi-positive case, in particular the Fano case 
+(
+X
+,
+ω
+)
+(X,\omega)
+.
+∎
+
+
+
+
+
+
+
+
+Remark 4.3
+.
+
+
+
+
+We would like to emphasize that in our case where the obstructions
+do not vanish, the Bott-Morse version of the Floer cohomology
+constructed in [FOOO], a priori, may not be defined and may depend
+on the choice of the almost complex structure 
+J
+J
+, even if it is
+defined. Because of this, we make the dependence on 
+J
+0
+J_{0}
+ explicit
+in the notation 
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+.
+
+
+
+
+
+
+
+
+Having Theorem 
+4.3
+ in mind, we will compute the
+Bott-Morse Floer cohomology group 
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+ in the rest of
+the paper.
+
+
+
+
+
+
+
+
+5. 
+Index formula and the classification of holomorphic discs
+
+
+
+
+
+In this section, we will prove the Maslov index formula and the
+classification theorem mentioned in section 
+4
+.
+
+
+
+
+
+
+Before we state the theorem, we recall that for each generator
+
+v
+j
+∈
+Σ
+(
+1
+)
+v_{j}\in\Sigma^{(1)}
+, there is associated a codimension 1
+subvariety 
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+. For the principle bundle 
+(
+U
+⁡
+(
+Σ
+)
+→
+π
+X
+Σ
+⁡
+(
+P
+)
+)
+(U(\Sigma)\stackrel{{\scriptstyle\pi}}{{\to}}X_{\Sigma(P)})
+, 
+π
+−
+1
+​
+(
+V
+⁡
+(
+v
+j
+)
+)
+\pi^{-1}(V(v_{j}))
+ is defined
+by the equation 
+z
+j
+=
+0
+z_{j}=0
+ in 
+U
+⁡
+(
+Σ
+)
+U(\Sigma)
+.
+
+
+
+
+
+
+Theorem 5.1
+ 
+(The Maslov index formula)
+.
+
+
+
+
+For a symplectic toric manifold 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+, let
+
+L
+L
+ be a Lagrangian 
+T
+n
+T^{n}
+ orbit. Then the Maslov index of
+any holomorphic disc with boundary lying on 
+L
+L
+ is twice the
+sum of intersection multiplicities of the image of the disc with
+the codimension 1 submanifolds 
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+ for 
+v
+j
+∈
+Σ
+(
+1
+)
+v_{j}\in\Sigma^{(1)}
+
+for all 
+j
+=
+1
+,
+⋯
+,
+N
+j=1,\cdots,N
+.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+As in 
+[
+Cho
+]
+, we deform a holomorphic disc
+
+w
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+X
+,
+L
+)
+w:(D^{2},\partial D^{2})\to(X,L)
+ near the intersections with
+
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+’s. It is easy to see that the intersections are discrete
+and there are only finitely many of them because of holomorphicity
+of the map 
+w
+w
+. Denote by 
+p
+1
+∈
+D
+2
+p_{1}\in D^{2}
+ a point in the preimage of
+the intersection. i.e. 
+p
+1
+∈
+w
+−
+1
+​
+(
+image
+​
+(
+w
+)
+∩
+V
+⁡
+(
+v
+j
+)
+)
+p_{1}\in w^{-1}(\mbox{image}(w)\cap V(v_{j}))
+
+for some 
+j
+j
+. We describe how to deform 
+w
+w
+ as a smooth map near
+the point 
+p
+1
+p_{1}
+ and such deformation will be carried out near every
+preimages of intersections.
+
+
+
+
+
+
+Note that 
+w
+⁡
+(
+p
+1
+)
+w(p_{1})
+ may lie in the intersection of several
+
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+’s: Denote them by 
+V
+⁡
+(
+v
+i
+1
+)
+,
+⋯
+,
+V
+⁡
+(
+v
+i
+k
+)
+V(v_{i_{1}}),\cdots,V(v_{i_{k}})
+. Then,
+We have
+
+
+
+
+
+
+
+
+
+w
+⁡
+(
+p
+)
+∈
+V
+⁡
+(
+v
+i
+1
+)
+∩
+⋯
+∩
+V
+⁡
+(
+v
+i
+k
+)
+w(p)\in V(v_{i_{1}})\cap\cdots\cap V(v_{i_{k}})
+
+
+
+
+(5.1)
+
+
+
+
+
+
+
+
+The fact that 
+V
+⁡
+(
+v
+i
+1
+)
+∩
+⋯
+∩
+V
+⁡
+(
+v
+i
+k
+)
+≠
+0
+V(v_{i_{1}})\cap\cdots\cap V(v_{i_{k}})\neq 0
+
+implies that 
+{
+v
+i
+1
+,
+⋯
+,
+v
+i
+k
+}
+\{v_{i_{1}},\cdots,v_{i_{k}}\}
+ is not a primitive
+collection (See Definition 
+2.5
+). Since the fan 
+Σ
+\Sigma
+ is
+complete, we may choose 
+(
+n
+−
+k
+)
+(n-k)
+ generators
+
+v
+i
+k
++
+1
+,
+⋯
+,
+v
+i
+n
+v_{i_{k+1}},\cdots,v_{i_{n}}
+ so that 
+⟨
+v
+i
+1
+,
+⋯
+,
+v
+i
+n
+⟩
+\langle v_{i_{1}},\cdots,v_{i_{n}}\rangle
+ defines a 
+n
+n
+-dimensional cone
+
+σ
+\sigma
+ in 
+Σ
+\Sigma
+.
+
+
+
+
+
+
+We may consider the map 
+w
+w
+ near 
+p
+1
+p_{1}
+ as a map into
+the affine open set 
+ℂ
+n
+=
+S
+​
+p
+​
+e
+​
+c
+​
+(
+σ
+ˇ
+∩
+M
+)
+\mathbb{C}^{n}=Spec(\check{\sigma}\cap M)
+
+as in 
+[
+Ful
+]
+.
+More precisely, the coordinate functions of this affine open set
+
+ℂ
+n
+\mathbb{C}^{n}
+ is given as in Proposition 
+2.2
+. Denote by
+
+d
+1
+,
+⋯
+,
+d
+k
+d_{1},\cdots,d_{k}
+ the intersection multiplicities of the map 
+w
+w
+
+with 
+V
+⁡
+(
+v
+i
+1
+)
+,
+⋯
+,
+V
+⁡
+(
+v
+i
+k
+)
+V(v_{i_{1}}),\cdots,V(v_{i_{k}})
+. In other words, if we
+represent the map 
+w
+w
+ in terms of homogeneous coordinates, then
+the homogeneous coordinate functions 
+z
+i
+1
+,
+⋯
+,
+z
+i
+k
+z_{i_{1}},\cdots,z_{i_{k}}
+ will
+have order of zero 
+d
+1
+,
+⋯
+,
+d
+k
+d_{1},\cdots,d_{k}
+ at 
+p
+1
+p_{1}
+ and other homogeneous
+coordinate functions are non-vanishing near 
+p
+1
+p_{1}
+.
+
+
+
+
+
+
+As in Proposition 
+2.2
+, let 
+{
+u
+i
+1
+,
+⋯
+,
+u
+i
+n
+}
+\{u_{i_{1}},\cdots,u_{i_{n}}\}
+
+be the basis of 
+M
+M
+ dual to 
+{
+v
+i
+1
+,
+⋯
+,
+v
+i
+n
+}
+\{v_{i_{1}},\cdots,v_{i_{n}}\}
+.
+
+
+
+
+
+
+
+
+
+⟨
+u
+i
+j
+,
+v
+i
+k
+⟩
+=
+δ
+j
+,
+k
+\langle u_{i_{j}},v_{i_{k}}\rangle=\delta_{j,k}
+
+
+
+
+
+
+Then, the affine coordinate function 
+x
+1
+σ
+x^{\sigma}_{1}
+ is
+
+
+
+
+
+
+
+
+
+x
+1
+σ
+\displaystyle x^{\sigma}_{1}
+
+
+=
+\displaystyle=
+
+
+z
+1
+⟨
+v
+1
+,
+u
+i
+1
+⟩
+⋯
+z
+N
+⟨
+v
+N
+,
+u
+i
+1
+⟩
+\displaystyle z_{1}^{\langle v_{1},u_{i_{1}}\rangle}\cdots z_{N}^{\langle v_{N},u_{i_{1}}\rangle}
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+C
+⁡
+(
+z
+)
+⋅
+z
+i
+1
+⟨
+v
+i
+1
+,
+u
+i
+1
+⟩
+\displaystyle C(z)\cdot z_{i_{1}}^{\langle v_{i_{1}},u_{i_{1}}\rangle}
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+C
+⁡
+(
+z
+)
+⋅
+z
+i
+1
+\displaystyle C(z)\cdot z_{i_{1}}
+
+
+
+
+
+
+where 
+C
+⁡
+(
+z
+)
+C(z)
+ is a function
+nonvanishing near 
+p
+1
+p_{1}
+. Therefore, the affine coordinate function
+
+x
+1
+σ
+x^{\sigma}_{1}
+ has order of zero 
+d
+1
+d_{1}
+ at 
+p
+1
+p_{1}
+. Similarly,
+
+x
+2
+σ
+,
+⋯
+,
+x
+k
+σ
+x^{\sigma}_{2},\cdots,x^{\sigma}_{k}
+ have order of zero 
+d
+2
+,
+⋯
+,
+d
+k
+d_{2},\cdots,d_{k}
+
+at 
+p
+1
+p_{1}
+. For 
+j
+>
+k
+j>k
+, 
+x
+j
+σ
+x^{\sigma}_{j}
+ is non-vanishing near zero.
+We may further assume that 
+p
+1
+=
+0
+∈
+D
+2
+p_{1}=0\in D^{2}
+.
+Then, the map 
+w
+w
+ near 
+p
+1
+p_{1}
+ can be written in affine coordinates as
+
+(
+a
+1
+​
+z
+d
+1
++
+𝒪
+⁡
+(
+z
+d
+1
++
+1
+)
+,
+⋯
+,
+a
+k
+​
+z
+d
+k
++
+𝒪
+⁡
+(
+z
+d
+k
++
+1
+)
+,
+a
+k
++
+1
++
+𝒪
+⁡
+(
+z
+)
+,
+⋯
+,
+a
+n
++
+𝒪
+⁡
+(
+z
+)
+)
+.
+(a_{1}z^{d_{1}}+\mathcal{O}(z^{d_{1}+1}),\cdots,a_{k}z^{d_{k}}+\mathcal{O}(z^{d_{k}+1}),a_{k+1}+\mathcal{O}(z),\cdots,a_{n}+\mathcal{O}(z)).
+
+
+
+
+
+
+Now we are in the same situation as in 
+[
+Cho
+]
+ Theorem
+4.1. From now on, we will only sketch the arguments and refer
+readers to 
+[
+Cho
+]
+ for details.
+
+
+
+
+
+
+We label by 
+p
+2
+,
+⋯
+,
+p
+m
+∈
+D
+2
+p_{2},\cdots,p_{m}\in D^{2}
+ all the other points whose
+image intersect with 
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+ for some 
+j
+j
+. We find disjoint open
+balls 
+B
+ϵ
+​
+(
+p
+1
+)
+⊂
+D
+2
+B_{\epsilon}(p_{1})\subset D^{2}
+ centered at 
+p
+i
+p_{i}
+ with fixed
+radius 
+ϵ
+\epsilon
+ for sufficiently small 
+ϵ
+\epsilon
+ for all
+
+i
+=
+1
+,
+2
+,
+⋯
+,
+m
+i=1,2,\cdots,m
+.
+
+
+
+
+
+
+Now we smoothly deform the map 
+w
+w
+ inside the ball
+
+B
+ϵ
+​
+(
+p
+1
+)
+B_{\epsilon}(p_{1})
+, so that the deformed map 
+w
+~
+\widetilde{w}
+
+satisfies
+
+
+
+
+
+
+
+
+
+w
+~
+|
+∂
+B
+ϵ
+/
+2
+​
+(
+p
+1
+)
+⊂
+L
+\widetilde{w}|_{\partial B_{\epsilon/2}(p_{1})}\subset L
+
+
+
+
+(5.2)
+
+
+
+
+and as a map into the affine open set 
+ℂ
+n
+\mathbb{C}^{n}
+ near 
+p
+1
+p_{1}
+,
+the map 
+w
+~
+\widetilde{w}
+ on 
+B
+ϵ
+/
+2
+​
+(
+p
+1
+)
+B_{\epsilon/2}(p_{1})
+ is given by
+
+
+
+
+
+
+
+
+
+(
+a
+1
+​
+z
+d
+0
+|
+a
+0
+|
+​
+(
+ϵ
+2
+)
+d
+1
+,
+⋯
+,
+a
+k
+​
+z
+d
+k
+|
+a
+k
+|
+​
+(
+ϵ
+2
+)
+d
+k
+,
+a
+k
++
+1
+|
+a
+k
++
+1
+|
+,
+⋯
+,
+a
+n
+|
+a
+n
+|
+)
+.
+\Big(\frac{a_{1}z^{d_{0}}}{|a_{0}|(\frac{\epsilon}{2})^{d_{1}}},\cdots,\frac{a_{k}z^{d_{k}}}{|a_{k}|(\frac{\epsilon}{2})^{d_{k}}},\frac{a_{k+1}}{|a_{k+1}|},\cdots,\frac{a_{n}}{|a_{n}|}\Big).
+
+
+
+
+(5.3)
+
+
+
+
+
+
+
+
+We perform the same kind of deformations for 
+p
+2
+,
+p
+3
+,
+⋯
+,
+p
+m
+p_{2},p_{3},\cdots,p_{m}
+
+inside the ball 
+B
+ϵ
+​
+(
+p
+2
+)
+,
+⋯
+,
+B
+ϵ
+​
+(
+p
+m
+)
+B_{\epsilon}(p_{2}),\cdots,B_{\epsilon}(p_{m})
+ and write
+the resulting map as 
+w
+~
+\widetilde{w}
+. Over the punctured disc
+
+
+
+
+
+
+
+
+
+Σ
+=
+D
+2
+∖
+(
+B
+ϵ
+(
+p
+1
+)
+∪
+⋯
+B
+ϵ
+(
+p
+m
+)
+)
+,
+\Sigma=D^{2}\setminus(B_{\epsilon}(p_{1})\cup\cdots B_{\epsilon}(p_{m})),
+
+
+
+
+
+
+the deformed map 
+w
+~
+\widetilde{w}
+ does not
+intersect with the hyperplanes, and it intersects with the
+Lagrangian torus 
+L
+L
+ along the boundaries of the punctured disc.
+
+
+
+
+
+
+Since the Maslov index is a homotopy invariant, we have 
+μ
+⁡
+(
+w
+)
+=
+μ
+⁡
+(
+w
+~
+)
+\mu(w)=\mu(\widetilde{w})
+. Hence, we may compute the Maslov index of the
+map 
+w
+~
+\widetilde{w}
+. Note that the boundary 
+∂
+Σ
+\partial\Sigma
+ is
+
+∂
+D
+2
+∪
+(
+∪
+∂
+i
+⁡
+B
+ϵ
+/
+2
+​
+(
+p
+i
+)
+)
+\partial D^{2}\cup(\cup_{i}\partial B_{\epsilon/2}(p_{i}))
+.
+
+
+
+
+
+
+Since the image of the map 
+w
+~
+\widetilde{w}
+ on the boundaries of
+the balls 
+B
+ϵ
+/
+2
+​
+(
+p
+i
+)
+′
+​
+s
+B_{\epsilon/2}(p_{i})^{\prime}s
+ lies on the Lagrangian
+submanifold 
+L
+L
+, the map 
+w
+~
+:
+(
+Σ
+,
+∂
+Σ
+)
+→
+(
+X
+,
+L
+)
+\widetilde{w}:(\Sigma,\partial\Sigma)\to(X,L)
+ satisfies the Lagrangian boundary condition.
+Furthermore, since every intersection with the hyperplane occurs
+inside the balls 
+B
+ϵ
+/
+2
+B_{\epsilon/2}
+, 
+w
+~
+|
+Σ
+\widetilde{w}|_{\Sigma}
+ does
+not meet the hyperplanes. Hence, it can be considered as a map
+into the cotangent bundle of 
+L
+L
+, (If we take out all such
+codimension 1 submanifolds 
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+’s from 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+, there
+remains 
+(
+ℂ
+∗
+)
+n
+(\mathbb{C}^{*})^{n}
+ which can be considered as the cotangent
+bundle of the torus orbit 
+L
+L
+). Therefore we have
+
+
+
+
+
+
+
+
+
+μ
+⁡
+(
+w
+~
+|
+Σ
+)
+=
+0
+.
+\mu(\widetilde{w}|_{\Sigma})=0.
+
+
+
+
+(5.4)
+
+
+
+
+On the other hand,
+the Maslov index of the map 
+w
+~
+|
+Σ
+\widetilde{w}|_{\Sigma}
+ is given by the sum
+of the
+Maslov indices along 
+∂
+Σ
+\partial\Sigma
+ after fixing the trivialization.
+
+
+
+
+
+
+Now consider the map 
+w
+~
+:
+D
+2
+→
+X
+\widetilde{w}:D^{2}\to X
+ and we fix a
+trivialization 
+Φ
+\Phi
+ of the pull-back bundle 
+w
+~
+∗
+​
+T
+​
+X
+\widetilde{w}^{*}TX
+.
+It gives a trivialization 
+Φ
+Σ
+\Phi_{\Sigma}
+ of the pull-back bundle
+
+(
+w
+~
+|
+Σ
+)
+∗
+​
+T
+​
+X
+(\widetilde{w}|_{\Sigma})^{*}TX
+ restricted over 
+Σ
+\Sigma
+. In this
+trivialization, it is easy to see that
+
+
+
+
+
+
+
+
+
+μ
+⁡
+(
+Φ
+Σ
+,
+∂
+D
+2
+)
+=
+μ
+⁡
+(
+Φ
+,
+∂
+D
+2
+)
+=
+μ
+⁡
+(
+w
+~
+)
+=
+μ
+⁡
+(
+w
+)
+.
+\mu(\Phi_{\Sigma},\partial D^{2})=\mu(\Phi,\partial D^{2})=\mu(\widetilde{w})=\mu(w).
+
+
+
+
+
+
+Since the boundary of the balls 
+B
+ϵ
+/
+2
+B_{\epsilon/2}
+ are
+oriented in the opposite way, and from the explicit description
+(
+5.3
+) of the deformed map on the ball 
+B
+ϵ
+/
+2
+​
+(
+p
+i
+)
+B_{\epsilon/2}(p_{i})
+,
+we have
+
+
+
+
+
+
+
+
+
+μ
+⁡
+(
+Φ
+Σ
+,
+∂
+B
+ϵ
+/
+2
+​
+(
+p
+i
+)
+)
+=
+−
+2
+​
+(
+sum of intersection multiplicities in 
+B
+ϵ
+/
+2
+​
+(
+p
+i
+)
+)
+.
+\mu(\Phi_{\Sigma},\partial B_{\epsilon/2}(p_{i}))=-2(\textrm{sum of intersection multiplicities in $B_{\epsilon/2}(p_{i})$}).
+
+
+
+
+
+
+From the equation (
+5.4
+), we have
+
+
+
+
+
+
+
+
+
+μ
+⁡
+(
+w
+)
+−
+2
+​
+(
+sum of intersection multiplicities 
+)
+=
+0
+.
+\mu(w)-2(\textrm{sum of intersection multiplicities })=0.
+
+
+
+
+
+
+∎
+
+
+
+
+
+
+
+
+Now, we use this index formula to classify all holomorphic discs
+with boundary lying on 
+L
+L
+. It is much easier if we describe them
+in terms of “homogeneous coordinates” of toric varieties. Namely
+we claim that homogeneous coordinate functions of any holomorphic
+discs with boundary on 
+L
+L
+ can be written as just Blaschke
+products with constant coefficients.
+
+
+
+
+
+
+Before we prove the claim, we first need the following Lemma,
+
+
+
+
+
+
+Lemma 5.2
+.
+
+
+
+
+Any holomorphic map 
+w
+:
+D
+2
+→
+X
+Σ
+⁡
+(
+P
+)
+w:D^{2}\to X_{\Sigma(P)}
+ can be lifted to a
+holomorphic map
+
+
+
+
+
+
+
+
+
+w
+~
+:
+D
+2
+→
+(
+ℂ
+N
+∖
+Z
+⁡
+(
+Σ
+)
+)
+,
+\widetilde{w}:D^{2}\to(\mathbb{C}^{N}\setminus Z(\Sigma)),
+
+
+
+
+
+
+so that
+
+
+
+
+
+
+
+
+
+π
+∘
+w
+~
+=
+w
+\pi\circ\widetilde{w}=w
+
+
+
+
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+The fibration 
+(
+ℂ
+N
+∖
+Z
+⁡
+(
+Σ
+)
+)
+→
+X
+Σ
+⁡
+(
+P
+)
+(\mathbb{C}^{N}\setminus Z(\Sigma))\to X_{\Sigma(P)}
+
+is a principal 
+D
+⁡
+(
+Σ
+)
+D(\Sigma)
+ bundle.
+We pull back this bundle over 
+D
+2
+D^{2}
+, and fix a holomorphic trivialization
+and take a constant section.
+∎
+
+
+
+
+
+
+
+
+Theorem 5.3
+ 
+(Classification theorem)
+.
+
+
+
+
+Any holomorphic map 
+w
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+X
+Σ
+⁡
+(
+P
+)
+,
+L
+)
+w:(D^{2},\partial D^{2})\to(X_{\Sigma(P)},L)
+ can be
+lifted to a holomorphic map
+
+
+
+
+
+
+
+
+
+w
+~
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+ℂ
+N
+∖
+Z
+⁡
+(
+Σ
+)
+,
+π
+−
+1
+​
+(
+L
+)
+)
+\widetilde{w}:(D^{2},\partial D^{2})\to(\mathbb{C}^{N}\setminus Z(\Sigma),\pi^{-1}(L))
+
+
+
+
+
+
+so that each homogeneous coordinates functions
+
+z
+1
+​
+(
+w
+~
+)
+,
+⋯
+,
+z
+N
+​
+(
+w
+~
+)
+z_{1}(\widetilde{w}),\cdots,z_{N}(\widetilde{w})
+ are given by the
+Blaschke products with constant factors.
+
+
+
+
+
+
+
+
+
+i
+.
+e
+.
+z
+j
+​
+(
+w
+~
+)
+=
+c
+j
+⋅
+∏
+k
+=
+1
+μ
+j
+z
+−
+α
+j
+,
+k
+1
+−
+α
+¯
+j
+,
+k
+​
+z
+i.e.\;\;z_{j}(\widetilde{w})=c_{j}\cdot\prod_{k=1}^{\mu_{j}}\frac{z-\alpha_{j,k}}{1-\overline{\alpha}_{j,k}z}
+
+
+
+
+
+
+for 
+c
+j
+∈
+ℂ
+∗
+c_{j}\in\mathbb{C}^{*}
+ and non-negative integers 
+μ
+j
+\mu_{j}
+ for each
+
+j
+=
+1
+,
+⋯
+,
+N
+j=1,\cdots,N
+.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+By the previous lemma, we have a lift 
+w
+~
+:
+D
+2
+→
+(
+ℂ
+N
+∖
+Z
+⁡
+(
+Σ
+)
+)
+\widetilde{w}:D^{2}\to(\mathbb{C}^{N}\setminus Z(\Sigma))
+. Suppose the map 
+w
+w
+ meets the
+submanifold 
+V
+⁡
+(
+v
+1
+)
+V(v_{1})
+ at 
+w
+⁡
+(
+α
+)
+w(\alpha)
+ for 
+α
+∈
+int
+​
+(
+D
+2
+)
+\alpha\in\mbox{int}(D^{2})
+. We multiply factor
+
+1
+−
+α
+¯
+​
+z
+z
+−
+α
+\frac{1-\overline{\alpha}z}{z-\alpha}
+ to 
+z
+1
+​
+(
+w
+~
+)
+z_{1}(\widetilde{w})
+
+and denote the modified map by 
+w
+1
+w_{1}
+. Note that the map 
+w
+1
+w_{1}
+
+still satisfies the boundary condition because
+
+|
+1
+−
+α
+¯
+​
+z
+z
+−
+α
+|
+=
+1
+|\frac{1-\overline{\alpha}z}{z-\alpha}|=1
+ for 
+z
+∈
+∂
+D
+2
+z\in\partial D^{2}
+. And the intersection multiplicity of 
+w
+1
+w_{1}
+ with 
+V
+⁡
+(
+v
+1
+)
+V(v_{1})
+ is
+one less than that of 
+w
+w
+.
+
+
+
+
+
+
+By repeating the process, we may assume that we obtain a map 
+w
+d
+w_{d}
+
+which does not meet 
+V
+⁡
+(
+v
+1
+)
+V(v_{1})
+. Repeat the process for each 
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+
+for 
+j
+=
+1
+,
+⋯
+,
+N
+j=1,\cdots,N
+. Hence we obtain a holomorphic map
+
+w
+~
+:
+D
+2
+→
+(
+ℂ
+N
+∖
+Z
+⁡
+(
+Σ
+)
+)
+\widetilde{w}:D^{2}\to(\mathbb{C}^{N}\setminus Z(\Sigma))
+ which does not
+meet any codimension 1 submanifolds 
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+’s. This map has
+Maslov index 0 and is contained in any affine open sets 
+ℂ
+n
+\mathbb{C}^{n}
+ of
+toric variety. It is easy to see that this map is indeed constant.
+
+
+
+
+
+
+Hence, we may deduce that homogeneous coordinates of any
+holomorphic disc can be written as Blaschke products.
+∎
+
+
+
+
+
+
+
+
+Remark 5.1
+.
+
+
+
+
+
+
+(1)
+ 
+
+
+
+In the case of 
+ℙ
+N
+\mathbb{P}^{N}
+, a similar formula was proved in 
+[
+Cho
+]
+.
+
+
+
+
+(2)
+ 
+
+
+
+The Maslov index of 
+w
+w
+ is 
+∑
+j
+=
+1
+N
+μ
+j
+\sum_{j=1}^{N}\mu_{j}
+ by Theorem 
+5.1
+.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+6. 
+Fredholm regularity of discs
+
+
+
+
+
+Theorem 6.1
+ 
+(Regularity theorem)
+.
+
+
+
+
+The discs in Theorem 
+5.3
+ are Fredholm regular, i.e.,
+its linearization map is surjective.
+
+
+
+
+
+
+
+
+We first recall the exact sequence
+
+
+
+
+
+
+
+
+
+0
+→
+𝕂
+→
+ℤ
+N
+→
+π
+ℤ
+n
+→
+0
+.
+0\to\mathbb{K}\to\mathbb{Z}^{N}\stackrel{{\scriptstyle\pi}}{{\to}}\mathbb{Z}^{n}\to 0.
+
+
+
+
+
+
+This induces the exact sequence of the complex vector space
+
+
+
+
+
+
+
+
+
+0
+→
+ℂ
+𝕂
+→
+ℂ
+N
+→
+π
+ℂ
+n
+→
+0
+0\to\mathbb{C}^{\mathbb{K}}\to\mathbb{C}^{N}\stackrel{{\scriptstyle\pi}}{{\to}}\mathbb{C}^{n}\to 0
+
+
+
+
+
+
+via tensoring with 
+ℂ
+\mathbb{C}
+ where 
+ℂ
+𝕂
+\mathbb{C}^{\mathbb{K}}
+ is the 
+N
+−
+n
+N-n
+ dimensional
+subspace of 
+ℂ
+N
+\mathbb{C}^{N}
+ spanned by 
+𝕂
+⊂
+ℤ
+N
+\mathbb{K}\subset\mathbb{Z}^{N}
+. Note that this
+exact sequence is equivariant under the natural actions by the
+associated complex tori.
+
+
+
+
+
+
+Now we explain implication of the existence of the above
+equivariant exact sequence on the study of Fredholm property of
+holomorphic map
+
+
+
+
+
+
+
+
+
+w
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+X
+,
+L
+)
+w:(D^{2},\partial D^{2})\to(X,L)
+
+
+
+
+
+
+where 
+L
+⊂
+X
+L\subset X
+ is a torus fiber 
+L
+=
+μ
+−
+1
+​
+(
+η
+)
+,
+η
+∈
+P
+⊂
+M
+ℝ
+L=\mu^{-1}(\eta),\,\eta\in P\subset M_{\mathbb{R}}
+.
+
+
+
+
+
+
+We first need some general discussion on the sheaf of holomorphic
+sections of bundle pairs 
+(
+E
+,
+F
+)
+(E,F)
+ where 
+E
+E
+ is a complex vector
+bundle over 
+D
+2
+D^{2}
+ and 
+F
+F
+ a real vector bundle over 
+∂
+D
+2
+\partial D^{2}
+
+such that 
+F
+⊗
+ℂ
+F\otimes\mathbb{C}
+ an identification with 
+E
+|
+∂
+D
+2
+E|_{\partial D^{2}}
+. We denote by 
+(
+ℰ
+,
+ℱ
+)
+(\mathcal{E},\mathcal{F})
+ the sheaf of
+holomorphic sections of 
+E
+E
+ with boundary values lying in 
+F
+F
+. We
+will be interested in the sheaf cohomology of 
+(
+ℰ
+,
+ℱ
+)
+(\mathcal{E},\mathcal{F})
+ which we
+denote by
+
+
+
+
+
+
+
+
+
+H
+q
+​
+(
+D
+2
+,
+∂
+D
+2
+,
+E
+,
+F
+)
+=
+H
+q
+​
+(
+E
+,
+F
+)
+.
+H^{q}(D^{2},\partial D^{2};E,F)=H^{q}(E,F).
+
+
+
+
+
+
+Here the sheaf cohomology functors are the right derived functors
+of the global section functor from the category of sheaves of
+
+(
+𝒪
+,
+𝒪
+ℝ
+)
+(\mathcal{O},\mathcal{O}_{\mathbb{R}})
+-modules on 
+D
+2
+D^{2}
+ to the category of 
+ℝ
+\mathbb{R}
+
+modules, where 
+(
+𝒪
+,
+𝒪
+ℝ
+)
+(\mathcal{O},\mathcal{O}_{\mathbb{R}})
+ is the sheaf of holomorphic
+functions on 
+D
+2
+D^{2}
+ with real boundary values. Denote by
+
+𝒜
+0
+​
+(
+E
+,
+F
+)
+\mathcal{A}^{0}(E,F)
+ the sheaf of 
+C
+∞
+C^{\infty}
+ sections of 
+E
+E
+ with boundary
+values in 
+F
+F
+, and denote by 
+𝒜
+(
+0
+,
+1
+)
+​
+(
+E
+)
+\mathcal{A}^{(0,1)}(E)
+ the sheaf of
+
+C
+∞
+C^{\infty}
+ 
+E
+E
+-valued 
+(
+0
+,
+1
+)
+(0,1)
+-forms. The following is easy to
+check (see section 3.4 of 
+[
+KL
+]
+).
+
+
+
+
+
+
+Lemma 6.2
+.
+
+
+
+
+The sequence
+
+
+
+
+
+
+
+
+
+0
+→
+(
+ℰ
+,
+ℱ
+)
+→
+𝒜
+0
+​
+(
+E
+,
+F
+)
+→
+∂
+¯
+𝒜
+0
+,
+1
+​
+(
+E
+)
+→
+0
+0\to(\mathcal{E},\mathcal{F})\to\mathcal{A}^{0}(E,F)\stackrel{{\scriptstyle\overline{\partial}}}{{\to}}\mathcal{A}^{0,1}(E)\to 0
+
+
+
+
+
+
+defines a fine resolution of 
+(
+ℰ
+,
+ℱ
+)
+(\mathcal{E},\mathcal{F})
+.
+
+
+
+
+
+
+
+
+From this, it follows that
+
+
+
+
+
+
+
+
+
+H
+0
+​
+(
+E
+,
+F
+)
+\displaystyle H^{0}(E,F)
+
+
+≅
+\displaystyle\cong
+
+
+ker
+⁡
+∂
+¯
+\displaystyle\ker\overline{\partial}
+
+
+
+
+
+
+
+
+H
+1
+​
+(
+E
+,
+F
+)
+\displaystyle H^{1}(E,F)
+
+
+≅
+\displaystyle\cong
+
+
+coker 
+​
+∂
+¯
+.
+\displaystyle\mbox{coker }\overline{\partial}.
+
+
+
+
+
+
+Next let 
+(
+X
+,
+L
+)
+(X,L)
+ be a pair of Kähler manifold 
+X
+X
+ and a
+Lagrangian submanifold 
+L
+⊂
+X
+L\subset X
+. Consider a holomorphic disc
+
+w
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+X
+,
+L
+)
+w:(D^{2},\partial D^{2})\to(X,L)
+ and denote
+
+
+
+
+
+
+
+
+
+E
+=
+w
+∗
+​
+T
+​
+X
+,
+F
+=
+(
+∂
+w
+)
+∗
+​
+T
+​
+L
+.
+E=w^{*}TX,\quad F=(\partial w)^{*}TL.
+
+
+
+
+
+
+In terms of the sheaf cohomology group 
+H
+q
+​
+(
+D
+2
+,
+∂
+D
+2
+,
+E
+,
+F
+)
+H^{q}(D^{2},\partial D^{2};E,F)
+, the surjectivity of the linearization of the disc 
+w
+w
+
+is equivalent to the vanishing result
+
+
+
+
+
+
+
+
+
+H
+1
+​
+(
+D
+2
+,
+∂
+D
+2
+,
+E
+,
+F
+)
+=
+{
+0
+}
+.
+H^{1}(D^{2},\partial D^{2};E,F)=\{0\}.
+
+
+
+
+(6.1)
+
+
+
+
+
+
+
+
+Now we restrict to the case of our main interest as in Theorem
+
+6.1
+. Let 
+w
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+X
+,
+L
+)
+w:(D^{2},\partial D^{2})\to(X,L)
+ be a
+holomorphic disc obtained in section 
+5
+ and
+
+w
+~
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+ℂ
+N
+,
+π
+−
+1
+​
+(
+L
+)
+)
+\widetilde{w}:(D^{2},\partial D^{2})\to(\mathbb{C}^{N},\pi^{-1}(L))
+ be the
+lifting obtained in Theorem 
+5.3
+. From the expression of
+
+w
+~
+\widetilde{w}
+ in Theorem 
+5.3
+, it follows that
+
+w
+~
+​
+(
+∂
+D
+2
+)
+\widetilde{w}(\partial D^{2})
+ is contained in a torus orbit of
+
+(
+S
+1
+)
+N
+(S^{1})^{N}
+
+
+
+
+
+
+
+
+
+L
+~
+=
+(
+S
+1
+)
+N
+⋅
+(
+c
+1
+,
+⋯
+,
+c
+N
+)
+⊂
+π
+−
+1
+​
+(
+L
+)
+⊂
+ℂ
+N
+.
+\widetilde{L}=(S^{1})^{N}\cdot(c_{1},\cdots,c_{N})\subset\pi^{-1}(L)\subset\mathbb{C}^{N}.
+
+
+
+
+
+
+We denote by
+
+
+
+
+
+
+
+
+
+(
+E
+,
+F
+)
+\displaystyle(E,F)
+
+
+=
+\displaystyle=
+
+
+(
+w
+∗
+​
+T
+​
+X
+,
+(
+∂
+w
+)
+∗
+​
+T
+​
+L
+)
+\displaystyle(w^{*}TX,(\partial w)^{*}TL)
+
+
+
+
+
+
+
+
+(
+E
+~
+,
+F
+~
+)
+\displaystyle(\widetilde{E},\widetilde{F})
+
+
+=
+\displaystyle=
+
+
+OPEN
+(
+D
+2
+×
+ℂ
+N
+,
+(
+∂
+w
+~
+)
+∗
+​
+(
+T
+​
+L
+~
+)
+)
+)
+\displaystyle(D^{2}\times\mathbb{C}^{N},(\partial\widetilde{w})^{*}(T\widetilde{L})))
+
+
+
+
+
+
+
+
+(
+E
+𝕂
+,
+F
+𝕂
+)
+\displaystyle(E_{\mathbb{K}},F_{\mathbb{K}})
+
+
+=
+\displaystyle=
+
+
+(
+(
+w
+~
+)
+∗
+​
+(
+T
+​
+O
+​
+r
+​
+b
+(
+ℂ
+∗
+)
+𝕂
+)
+,
+(
+∂
+w
+~
+)
+∗
+​
+(
+T
+​
+O
+​
+r
+​
+b
+K
+)
+)
+\displaystyle((\widetilde{w})^{*}(TOrb_{(\mathbb{C}_{*})^{\mathbb{K}}}),(\partial\widetilde{w})^{*}(TOrb_{K}))
+
+
+
+
+
+
+and by
+
+
+
+
+
+
+
+
+
+(
+ℰ
+,
+ℱ
+)
+,
+(
+ℰ
+~
+,
+ℱ
+~
+)
+,
+(
+ℰ
+𝕂
+,
+ℱ
+𝕂
+)
+(\mathcal{E},\mathcal{F}),\quad(\widetilde{\mathcal{E}},\widetilde{\mathcal{F}}),\quad(\mathcal{E}_{\mathbb{K}},\mathcal{F}_{\mathbb{K}})
+
+
+
+
+
+
+the corresponding sheaves of holomorphic sections
+
+
+
+
+
+
+Lemma 6.3
+.
+
+
+
+
+The natural complex of sheaves
+
+
+
+
+
+
+
+
+
+0
+→
+(
+ℰ
+𝕂
+,
+ℱ
+𝕂
+)
+→
+(
+ℰ
+~
+,
+ℱ
+~
+)
+→
+(
+ℰ
+,
+ℱ
+)
+→
+0
+0\to(\mathcal{E}_{\mathbb{K}},\mathcal{F}_{\mathbb{K}})\to(\widetilde{\mathcal{E}},\widetilde{\mathcal{F}})\to(\mathcal{E},\mathcal{F})\to 0
+
+
+
+
+(6.2)
+
+
+
+
+is exact.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+We need to prove the sequence of stalks
+
+
+
+
+
+
+
+
+
+0
+→
+(
+ℰ
+𝕂
+,
+ℱ
+𝕂
+)
+z
+→
+(
+ℰ
+~
+,
+ℱ
+~
+)
+z
+→
+(
+ℰ
+,
+ℱ
+)
+z
+→
+0
+0\to(\mathcal{E}_{\mathbb{K}},\mathcal{F}_{\mathbb{K}})_{z}\to(\widetilde{\mathcal{E}},\widetilde{\mathcal{F}})_{z}\to(\mathcal{E},\mathcal{F})_{z}\to 0
+
+
+
+
+
+
+is exact at each 
+z
+∈
+D
+2
+z\in D^{2}
+. When 
+z
+∈
+Int
+⁡
+D
+2
+z\in\operatorname{Int}D^{2}
+,
+this immediately follows from the 
+∂
+¯
+\overline{\partial}
+-Poincaré
+lemma. It remains to prove exactness when 
+z
+∈
+∂
+D
+2
+z\in\partial D^{2}
+. We will give details of the proof of
+surjectivity of the last map
+
+
+
+
+
+
+
+
+
+(
+ℰ
+~
+,
+ℱ
+~
+)
+z
+→
+(
+ℰ
+,
+ℱ
+)
+z
+(\widetilde{\mathcal{E}},\widetilde{\mathcal{F}})_{z}\to(\mathcal{E},\mathcal{F})_{z}
+
+
+
+
+(6.3)
+
+
+
+
+and leave the rest to the readers.
+
+
+
+
+
+
+Let 
+z
+0
+∈
+∂
+D
+2
+z_{0}\in\partial D^{2}
+. By choosing a sufficiently small
+neighborhood 
+U
+U
+ of 
+z
+0
+z_{0}
+, we can holomorphically identify
+
+(
+E
+𝕂
+,
+F
+𝕂
+)
+|
+U
+(E_{\mathbb{K}},F_{\mathbb{K}})|_{U}
+ with the trivial bundle 
+(
+ℂ
+N
+−
+n
+,
+ℝ
+N
+−
+n
+)
+→
+(
+U
+,
+U
+∩
+∂
+D
+2
+)
+(\mathbb{C}^{N-n},\mathbb{R}^{N-n})\to(U,U\cap\partial D^{2})
+. By shrinking 
+U
+U
+ if necessary, we may choose
+a holomorphic frame
+
+
+
+
+
+
+
+
+
+{
+f
+1
+,
+⋯
+,
+f
+N
+−
+n
+,
+f
+N
+−
+n
++
+1
+,
+⋯
+,
+f
+N
+}
+\{f_{1},\cdots,f_{N-n},f_{N-n+1},\cdots,f_{N}\}
+
+
+
+
+
+
+of 
+(
+E
+~
+,
+F
+~
+)
+(\widetilde{E},\widetilde{F})
+ so that 
+f
+j
+=
+e
+j
+,
+ 1
+≤
+j
+≤
+N
+−
+n
+f_{j}=e_{j},\,1\leq j\leq N-n
+ the standard real 
+constant
+ basis of 
+ℝ
+N
+−
+n
+⊂
+ℂ
+N
+−
+n
+\mathbb{R}^{N-n}\subset\mathbb{C}^{N-n}
+ and the projections of 
+{
+[
+f
+N
+−
+n
++
+1
+]
+,
+⋯
+,
+[
+f
+N
+]
+}
+\{[f_{N-n+1}],\cdots,[f_{N}]\}
+ defines a holomorphic frame of 
+E
+E
+.
+
+
+
+
+
+
+Now let 
+η
+\eta
+ be a given holomorphic section of 
+E
+E
+ defined in a
+neighborhood 
+z
+∈
+V
+⊂
+V
+¯
+⊂
+U
+z\in V\subset\overline{V}\subset U
+ such that
+
+
+
+
+
+
+
+
+
+η
+|
+V
+∩
+∂
+D
+2
+∈
+F
+.
+\eta|_{V\cap\partial D^{2}}\in F.
+
+
+
+
+
+
+We can write
+
+
+
+
+
+
+
+
+
+η
+=
+b
+N
+−
+n
++
+1
+​
+[
+f
+N
+−
+n
++
+1
+]
++
+⋯
++
+b
+N
+​
+[
+f
+N
+]
+\eta=b_{N-n+1}[f_{N-n+1}]+\cdots+b_{N}[f_{N}]
+
+
+
+
+
+
+where 
+b
+j
+b_{j}
+’s are holomorphic functions on 
+V
+V
+. Then it is obvious
+that
+
+
+
+
+
+
+
+
+
+ξ
+η
+:=
+b
+N
+−
+n
++
+1
+​
+f
+N
+−
+n
++
+1
++
+⋯
++
+b
+N
+​
+f
+N
+\xi_{\eta}:=b_{N-n+1}f_{N-n+1}+\cdots+b_{N}f_{N}
+
+
+
+
+
+
+defines a holomorphic section of 
+E
+~
+\widetilde{E}
+ which projects to
+
+η
+\eta
+. However 
+ξ
+η
+\xi_{\eta}
+ may not satisfy the boundary condition
+
+
+
+
+
+
+
+
+
+(
+ξ
+η
+)
+|
+V
+∩
+∂
+D
+2
+⊂
+F
+~
+(\xi_{\eta})|_{V\cap\partial D^{2}}\subset\widetilde{F}
+
+
+
+
+
+
+and so we need to correct it by adding a suitable holomorphic
+section of 
+(
+E
+𝕂
+,
+F
+𝕂
+)
+≅
+(
+ℂ
+N
+−
+n
+,
+ℝ
+N
+−
+n
+)
+(E_{\mathbb{K}},F_{\mathbb{K}})\cong(\mathbb{C}^{N-n},\mathbb{R}^{N-n})
+. Since
+
+(
+ξ
+η
+)
+|
+∂
+D
+2
+⊂
+F
+(\xi_{\eta})|_{\partial D^{2}}\subset F
+, there exists a map 
+g
+:
+V
+∩
+∂
+D
+2
+→
+F
+=
+ℝ
+N
+−
+n
+g:V\cap\partial D^{2}\to F=\mathbb{R}^{N-n}
+, 
+g
+=
+(
+g
+1
+,
+⋯
+,
+g
+N
+−
+n
+)
+g=(g_{1},\cdots,g_{N-n})
+
+such that
+
+
+
+
+
+
+
+
+
+ξ
+η
+|
+V
+∩
+∂
+D
+2
+​
+(
+z
+)
+−
+∑
+i
+=
+1
+N
+−
+n
+g
+i
+​
+(
+z
+)
+​
+e
+i
+∈
+F
+~
+\xi_{\eta}|_{V\cap\partial D^{2}}(z)-\sum_{i=1}^{N-n}g_{i}(z)e_{i}\in\widetilde{F}
+
+
+
+
+(6.4)
+
+
+
+
+for all 
+z
+∈
+V
+∩
+∂
+D
+2
+z\in V\cap\partial D^{2}
+.
+
+
+
+
+
+
+Now we solve the following Riemann-Hilbert problem for the map 
+G
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+ℂ
+N
+−
+n
+,
+ℝ
+N
+−
+n
+)
+G:(D^{2},\partial D^{2})\to(\mathbb{C}^{N-n},\mathbb{R}^{N-n})
+, 
+G
+=
+(
+G
+1
+,
+⋯
+,
+G
+N
+−
+n
+)
+G=(G_{1},\cdots,G_{N-n})
+
+
+
+
+
+
+
+
+
+{
+∂
+G
+∂
+z
+¯
+=
+0
+G
+⁡
+(
+z
+)
+=
+g
+⁡
+(
+z
+)
+z
+∈
+V
+∩
+∂
+D
+2
+\begin{cases}\frac{\partial G}{\partial\overline{z}}=0\\
+G(z)=g(z)\,\quad z\in V\cap\partial D^{2}\end{cases}
+
+
+
+
+(6.5)
+
+
+
+
+It is well-known that this equation can be solved (see 
+[
+O3
+]
+
+for example) on a neighborhood 
+V
+′
+⊂
+V
+¯
+′
+⊂
+V
+V^{\prime}\subset\overline{V}^{\prime}\subset V
+ by multiplying a cut-off function 
+ρ
+\rho
+ such
+that
+
+
+
+
+
+
+
+
+
+ρ
+⁡
+(
+z
+)
+=
+{
+1
+for 
+​
+z
+∈
+V
+¯
+′
+0
+for 
+​
+z
+in a neighborhood of 
+​
+∂
+V
+¯
+.
+\displaystyle\rho(z)=\begin{cases}1\quad\mbox{for }z\in\overline{V}^{\prime}\\
+0\quad\mbox{for }z\quad\mbox{in a neighborhood of }\partial{\overline{V}}.\end{cases}
+
+
+
+
+
+
+Now it follows that if we define 
+ξ
+\xi
+
+
+
+
+
+
+
+
+
+ξ
+⁡
+(
+z
+)
+=
+ξ
+η
+​
+(
+z
+)
+−
+∑
+i
+=
+1
+N
+−
+n
+G
+i
+​
+(
+z
+)
+​
+e
+i
+,
+\xi(z)=\xi_{\eta}(z)-\sum_{i=1}^{N-n}G_{i}(z)e_{i},
+
+
+
+
+
+
+it satisfies
+
+
+
+
+
+
+
+
+
+[
+ξ
+]
+=
+[
+ξ
+η
+]
+and 
+​
+ξ
+​
+(
+z
+)
+∈
+F
+~
+z
+,
+z
+∈
+V
+∩
+∂
+D
+2
+.
+[\xi]=[\xi_{\eta}]\quad\mbox{and }\xi(z)\in\widetilde{F}_{z},\,z\in V\cap\partial D^{2}.
+
+
+
+
+
+
+This finishes the proof of surjectivity of (
+6.3
+).
+∎
+
+
+
+
+
+
+
+
+The exact sequence (
+6.2
+) of the sheaves induces the
+long exact sequence of cohomology
+
+
+
+
+
+
+
+
+
+0
+\displaystyle 0
+
+
+→
+\displaystyle\to
+
+
+H
+0
+​
+(
+E
+𝕂
+,
+F
+𝕂
+)
+→
+H
+0
+​
+(
+E
+~
+,
+F
+~
+)
+→
+H
+0
+​
+(
+E
+,
+F
+)
+⟶
+\displaystyle H^{0}(E_{\mathbb{K}},F_{\mathbb{K}})\to H^{0}(\widetilde{E},\widetilde{F})\to H^{0}(E,F)\longrightarrow
+
+
+
+
+(6.6)
+
+
+
+
+
+
+
+
+→
+\displaystyle\to
+
+
+H
+1
+​
+(
+E
+𝕂
+,
+F
+𝕂
+)
+→
+H
+1
+​
+(
+E
+~
+,
+F
+~
+)
+→
+H
+1
+​
+(
+E
+,
+F
+)
+→
+0
+.
+\displaystyle H^{1}(E_{\mathbb{K}},F_{\mathbb{K}})\to H^{1}(\widetilde{E},\widetilde{F})\to H^{1}(E,F)\to 0.
+
+
+
+
+
+
+Therefore to prove 
+H
+1
+​
+(
+D
+2
+,
+∂
+D
+2
+,
+E
+,
+F
+)
+=
+{
+0
+}
+H^{1}(D^{2},\partial D^{2};E,F)=\{0\}
+, it is
+enough to prove the following lemma
+
+
+
+
+
+
+Lemma 6.4
+.
+
+
+
+
+H
+1
+​
+(
+E
+~
+,
+F
+~
+)
+=
+{
+0
+}
+H^{1}(\widetilde{E},\widetilde{F})=\{0\}
+.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+From the definition of the bundle pair 
+(
+E
+~
+,
+F
+~
+)
+→
+(
+D
+2
+,
+∂
+D
+2
+)
+(\widetilde{E},\widetilde{F})\to(D^{2},\partial D^{2})
+, we have
+
+
+
+
+
+
+
+
+
+E
+~
+=
+D
+2
+×
+ℂ
+N
+,
+F
+~
+=
+ℓ
+1
+⊕
+⋯
+⊕
+ℓ
+N
+.
+\widetilde{E}=D^{2}\times\mathbb{C}^{N},\quad\widetilde{F}=\ell_{1}\oplus\cdots\oplus\ell_{N}.
+
+
+
+
+
+
+Here for each 
+j
+=
+1
+,
+⋯
+,
+N
+j=1,\cdots,N
+, 
+ℓ
+j
+\ell_{j}
+ is the line bundle
+which is the tangent space of the circle
+
+
+
+
+
+
+
+
+
+θ
+↦
+e
+2
+​
+π
+​
+μ
+j
+​
+θ
+⋅
+c
+j
+⊂
+ℂ
+\theta\mapsto e^{2\pi\mu_{j}\theta}\cdot c_{j}\subset\mathbb{C}
+
+
+
+
+
+
+with 
+μ
+j
+≥
+0
+\mu_{j}\geq 0
+ is an integer given in Theorem 
+5.3
+.
+Now the lemma immediately follows from the study of the
+one-dimensional Riemann-Hilbert problem with this Lagrangian loop
+(see e.g., 
+[
+O3
+]
+ for this kind of analysis).
+∎
+
+
+
+
+
+
+
+
+This finishes the proof of the vanishing result
+
+
+
+
+
+
+
+
+
+H
+1
+​
+(
+E
+,
+F
+)
+=
+{
+0
+}
+H^{1}(E,F)=\{0\}
+
+
+
+
+
+
+and so the discs 
+w
+w
+ obtained in Theorem 
+5.3
+ and so all
+the discs in 
+X
+X
+ with boundary lying on 
+L
+L
+ are Fredholm-regular.
+
+
+
+
+
+
+
+
+7. 
+Holomorphic discs of Maslov index two
+
+
+
+
+
+We first recall the definition of the Bott-Morse Floer coboundary
+operator from 
+[
+FOOO
+]
+: For 
+[
+P
+,
+f
+]
+∈
+C
+∗
+​
+(
+L
+,
+ℚ
+)
+[P,f]\in C^{*}(L,\mathbb{Q})
+ and non-zero
+
+β
+∈
+π
+2
+​
+(
+M
+,
+L
+)
+\beta\in\pi_{2}(M,L)
+,
+
+
+
+
+
+
+
+
+
+{
+δ
+β
+​
+(
+[
+P
+,
+f
+]
+)
+=
+(
+ℳ
+2
+​
+(
+β
+)
+e
+​
+v
+1
+×
+f
+P
+,
+e
+​
+v
+0
+)
+δ
+0
+​
+(
+[
+P
+,
+f
+]
+)
+=
+(
+−
+1
+)
+n
+​
+[
+∂
+P
+,
+f
+]
+\begin{cases}\delta_{\beta}([P,f])=(\mathcal{M}_{2}(\beta)\,_{ev_{1}}\times_{f}P,ev_{0})\\
+\delta_{0}([P,f])=(-1)^{n}[\partial P,f]\end{cases}
+
+
+
+
+(7.1)
+
+
+
+
+And the boundary operator is defined as
+
+
+
+
+
+
+
+
+
+δ
+⁡
+(
+[
+P
+,
+f
+]
+)
+=
+∑
+β
+∈
+π
+2
+​
+(
+M
+,
+L
+)
+δ
+β
+​
+(
+[
+P
+,
+f
+]
+)
+⊗
+T
+ω
+⁡
+(
+β
+)
+​
+q
+μ
+⁡
+(
+β
+)
+2
+\delta([P,f])=\sum_{\beta\in\pi_{2}(M,L)}\delta_{\beta}([P,f])\otimes T^{\omega(\beta)}q^{\frac{\mu(\beta)}{2}}
+
+
+
+
+(7.2)
+
+
+
+
+And we extend it linearly over the universal Novikov ring
+
+Λ
+n
+​
+o
+​
+v
+\Lambda_{nov}
+. The following boundary property follows from the
+proof of [Theorem 6.24, FOOO] in which is considered the case
+where all the obstructions vanish, after combined with some
+additional cancellation arguments used in [addenda, O1], [Theorem
+2.28, Cho] to deal with the case where the obstruction does not
+vanish but is a multiple of the fundamental cycle. We omit the
+proof referring to that of [Theorem 2.28, Cho].
+
+
+
+
+
+
+Theorem 7.1
+.
+
+
+
+
+Assume that 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+ is Fano and 
+L
+L
+ is as before.
+Then
+
+
+
+
+
+
+
+
+
+δ
+∘
+δ
+=
+0
+.
+\delta\circ\delta=0.
+
+
+
+
+
+
+
+
+
+
+
+
+Since the standard complex structure 
+J
+0
+J_{0}
+ in these toric
+manifolds are regular as proved in the last section, we may
+proceed to compute the actual Floer boundary map with respect to
+
+J
+0
+J_{0}
+. The relevant calculations in our cases will be reduced to
+the study of discs of Maslov index two as in 
+[
+Cho
+]
+
+because of the following proposition.
+
+
+
+
+
+
+Proposition 7.2
+.
+
+
+
+
+Let 
+δ
+k
+\delta_{k}
+ to be the formal sum of
+
+δ
+β
+\delta_{\beta}
+ with 
+μ
+⁡
+(
+β
+)
+=
+k
+\mu(\beta)=k
+. Then we have 
+δ
+k
+≡
+0
+\delta_{k}\equiv 0
+ for 
+k
+≥
+4
+k\geq 4
+.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+We can proceed as in the case of Clifford torus. Consider
+the homotopy class 
+β
+∈
+π
+2
+​
+(
+X
+,
+L
+)
+\beta\in\pi_{2}(X,L)
+ with the Maslov index
+
+μ
+⁡
+(
+β
+)
+=
+4
+\mu(\beta)=4
+. The fiber product in the Floer coboundary
+operator
+
+ℳ
+​
+(
+β
+)
+e
+​
+v
+1
+×
+f
+P
+\mathcal{M}(\beta)_{ev_{1}}\times_{f}P
+ has expected dimension
+
+d
+​
+i
+​
+m
+​
+(
+P
+)
++
+3
+dim(P)+3
+. If its dimension is less than expected dimension,
+the boundary operator is considered as zero since we consider them
+in terms of currents (See 
+[
+FOOO
+]
+ for details).
+But it is not hard to see that the dimension of
+
+ℳ
+​
+(
+β
+)
+e
+​
+v
+1
+×
+f
+P
+\mathcal{M}(\beta)_{ev_{1}}\times_{f}P
+ is less or equal to 
+d
+​
+i
+​
+m
+​
+(
+P
+)
++
+2
+dim(P)+2
+ :
+Consider the case that 
+P
+P
+ is a point cycle 
+⟨
+p
+​
+t
+⟩
+\langle pt\rangle
+
+in 
+X
+X
+. The fiber product 
+ℳ
+​
+(
+β
+)
+e
+​
+v
+1
+×
+f
+P
+\mathcal{M}(\beta)_{ev_{1}}\times_{f}P
+ is
+nothing but the image of the trajectories of the boundary of
+holomorphic discs in 
+ℳ
+⁡
+(
+β
+)
+\mathcal{M}(\beta)
+ which meets the point 
+⟨
+p
+​
+t
+⟩
+\langle pt\rangle
+. Consider the lifts of these holomorphic discs in
+
+U
+⁡
+(
+Σ
+)
+U(\Sigma)
+. Then from the expression of lifted discs in Theorem
+
+5.3
+, the image of the boundary of the lifted discs has
+dimension always less or equal to two which is the dimension of
+
+S
+1
+×
+S
+1
+S^{1}\times S^{1}
+. Hence after taking a quotient by 
+D
+⁡
+(
+Σ
+)
+D(\Sigma)
+,
+dimension of its image is still less than two. This proves the
+proposition for the case 
+P
+P
+ is a point cycle 
+⟨
+p
+​
+t
+⟩
+\langle pt\rangle
+, and other cases can be done similarly.
+∎
+
+
+
+
+
+
+
+
+Therefore, we will be mainly interested in the holomorphic discs
+of Maslov index two for the computation of 
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+. From
+the classification theorem, it is easy to see that there exists
+
+N
+N
+ number of holomorphic discs of Maslov index 2 (up to an
+automorphism of a disc) meeting a point in 
+L
+L
+. We denote the
+homotopy class of such discs by 
+β
+j
+∈
+π
+2
+​
+(
+X
+,
+L
+)
+\beta_{j}\in\pi_{2}(X,L)
+ for
+
+j
+=
+1
+,
+⋯
+,
+N
+j=1,\cdots,N
+:
+
+
+
+
+
+
+Definition 7.1
+.
+
+
+
+
+For the homogeneous coordinates 
+z
+1
+,
+⋯
+,
+z
+N
+z_{1},\cdots,z_{N}
+, we denote by
+
+D
+⁡
+(
+v
+j
+)
+D(v_{j})
+ the holomorphic disc of class 
+β
+j
+∈
+π
+2
+​
+(
+X
+,
+L
+)
+\beta_{j}\in\pi_{2}(X,L)
+
+associated to the lifted disc
+
+
+
+
+
+
+
+
+
+{
+z
+k
+=
+c
+k
+​
+for
+​
+k
+≠
+j
+z
+j
+=
+c
+j
+⋅
+z
+\begin{cases}z_{k}=c_{k}\;\;\textrm{for}\;\;k\neq j\\
+z_{j}=c_{j}\cdot z\end{cases}
+
+
+
+
+(7.3)
+
+
+
+
+for 
+z
+∈
+D
+2
+z\in D^{2}
+, where 
+(
+c
+1
+,
+⋯
+,
+c
+N
+)
+∈
+(
+ℂ
+∗
+)
+N
+(c_{1},\cdots,c_{N})\in(\mathbb{C}^{*})^{N}
+ are chosen
+to satisfy the boundary condition.
+
+
+
+
+
+
+
+
+Now we want to express each such disc in terms of the coordinates
+of the torus 
+(
+ℂ
+∗
+)
+n
+⊂
+X
+Σ
+⁡
+(
+P
+)
+(\mathbb{C}^{*})^{n}\subset X_{\Sigma(P)}
+ to compute the
+boundary operator.
+Recall that in toric varieties, the torus 
+(
+ℂ
+∗
+)
+n
+(\mathbb{C}^{*})^{n}
+ corresponds
+to 
+0
+0
+-cone in 
+N
+N
+ or the dual cone 
+M
+ℝ
+M_{\mathbb{R}}
+.
+
+
+
+
+
+
+
+
+
+(
+ℂ
+∗
+)
+n
+≅
+S
+​
+p
+​
+e
+​
+c
+​
+ℂ
+​
+[
+x
+1
+,
+x
+1
+−
+1
+,
+x
+2
+,
+x
+2
+−
+1
+,
+⋯
+,
+x
+n
+,
+x
+n
+−
+1
+]
+.
+(\mathbb{C}^{*})^{n}\cong Spec\;\mathbb{C}[x_{1},x_{1}^{-1},x_{2},x_{2}^{-1},\cdots,x_{n},x_{n}^{-1}].
+
+
+
+
+
+
+Its coordinate can also be obtained by applying Proposition
+
+2.2
+ for the cone 
+σ
+\sigma
+ which is generated by the
+standard basis vectors 
+⟨
+e
+1
+,
+⋯
+,
+e
+n
+⟩
+\langle e_{1},\cdots,e_{n}\rangle
+ (Such
+cone may not exist in the fan 
+Σ
+\Sigma
+, but the coordinate
+expression of 
+(
+ℂ
+∗
+)
+n
+(\mathbb{C}^{*})^{n}
+ obtained this way is still true).
+
+
+
+
+
+
+Hence we use Proposition 
+2.2
+ to find the relation with
+the 
+(
+ℂ
+∗
+)
+n
+(\mathbb{C}^{*})^{n}
+ coordinates and the homogeneous coordinates. If we
+choose the generators of the cone 
+(
+v
+i
+j
+)
+(v_{i_{j}})
+ in Proposition
+
+2.2
+ to be 
+⟨
+e
+1
+,
+⋯
+,
+e
+n
+⟩
+\langle e_{1},\cdots,e_{n}\rangle
+, its dual
+basis becomes
+
+
+
+
+
+
+
+
+
+u
+i
+j
+=
+e
+j
+∗
+.
+u_{i_{j}}=e_{j}^{*}.
+
+
+
+
+
+
+From the equation (
+2.3
+), we have
+
+
+
+
+
+
+
+
+
+{
+x
+1
+σ
+=
+z
+1
+⟨
+v
+1
+,
+e
+1
+∗
+⟩
+⋯
+z
+N
+⟨
+v
+N
+,
+e
+1
+∗
+⟩
+⋮
+x
+n
+σ
+=
+z
+1
+⟨
+v
+1
+,
+e
+n
+∗
+⟩
+⋯
+z
+N
+⟨
+v
+N
+,
+e
+n
+∗
+⟩
+\begin{cases}x_{1}^{\sigma}=z_{1}^{\langle v_{1},e_{1}^{*}\rangle}\cdots z_{N}^{\langle v_{N},e_{1}^{*}\rangle}\\
+\qquad\vdots\\
+x_{n}^{\sigma}=z_{1}^{\langle v_{1},e_{n}^{*}\rangle}\cdots z_{N}^{\langle v_{N},e_{n}^{*}\rangle}\end{cases}
+
+
+
+
+(7.4)
+
+
+
+
+Hence for the holomorphic disc 
+D
+⁡
+(
+v
+j
+)
+D(v_{j})
+, by substituting
+(
+7.3
+) into the above equations, we get the following :
+
+
+
+
+
+
+
+
+
+{
+x
+1
+σ
+=
+c
+1
+′
+⋅
+z
+⟨
+v
+j
+,
+e
+1
+∗
+⟩
+=
+c
+1
+′
+⋅
+z
+v
+j
+1
+⋮
+x
+n
+σ
+=
+c
+n
+′
+⋅
+z
+⟨
+v
+j
+,
+e
+n
+∗
+⟩
+=
+c
+n
+′
+⋅
+z
+v
+j
+n
+\begin{cases}x_{1}^{\sigma}=c_{1}^{\prime}\cdot z^{\langle v_{j},e_{1}^{*}\rangle}=c_{1}^{\prime}\cdot z^{v_{j}^{1}}\\
+\qquad\vdots\\
+x_{n}^{\sigma}=c_{n}^{\prime}\cdot z^{\langle v_{j},e_{n}^{*}\rangle}=c_{n}^{\prime}\cdot z^{v_{j}^{n}}\end{cases}
+
+
+
+
+(7.5)
+
+
+
+
+where 
+v
+j
+=
+(
+v
+j
+1
+,
+⋯
+,
+v
+j
+n
+)
+v_{j}=(v_{j}^{1},\cdots,v_{j}^{n})
+.
+
+
+
+
+
+
+Proposition 7.3
+.
+
+
+
+
+For 
+i
+=
+1
+,
+⋯
+,
+N
+i=1,\cdots,N
+, the holomorphic disc 
+D
+⁡
+(
+v
+j
+)
+D(v_{j})
+ given by
+(
+7.3
+) can be written in terms of coordinates of the torus
+
+(
+ℂ
+∗
+)
+n
+(\mathbb{C}^{*})^{n}
+ as
+
+
+
+
+
+
+
+
+
+(
+C
+1
+​
+z
+v
+j
+1
+,
+C
+2
+​
+z
+v
+j
+2
+,
+⋯
+,
+C
+n
+​
+z
+v
+j
+n
+)
+(C_{1}z^{v_{j}^{1}},C_{2}z^{v_{j}^{2}},\cdots,C_{n}z^{v_{j}^{n}})
+
+
+
+
+(7.6)
+
+
+
+
+where
+constants 
+C
+i
+∈
+ℂ
+C_{i}\in\mathbb{C}
+ are chosen to satisfy the given Lagrangian
+boundary condition.
+
+
+
+
+
+
+
+
+Example 7.2
+.
+
+
+
+
+For the Clifford torus case, the holomorphic discs of index two
+are
+
+
+
+
+
+
+
+
+
+[
+z
+:
+c
+1
+:
+⋯
+:
+c
+n
+]
+,
+⋯
+,
+[
+1
+:
+c
+1
+:
+⋯
+:
+c
+n
+z
+]
+,
+[z:c_{1}:\cdots:c_{n}],\cdots,[1:c_{1}:\cdots:c_{n}z],
+
+
+
+
+
+
+which in the standard open set 
+U
+0
+U_{0}
+ are
+
+
+
+
+
+
+
+
+
+(
+c
+1
+​
+1
+z
+,
+⋯
+,
+c
+n
+​
+1
+z
+)
+,
+(
+c
+1
+​
+z
+,
+⋯
+,
+c
+n
+)
+,
+⋯
+,
+(
+c
+1
+,
+⋯
+,
+c
+n
+​
+z
+)
+(c_{1}\frac{1}{z},\cdots,c_{n}\frac{1}{z}),(c_{1}z,\cdots,c_{n}),\cdots,(c_{1},\cdots,c_{n}z)
+
+
+
+
+
+
+Now, the image of the moment map of
+
+ℙ
+n
+\mathbb{P}^{n}
+ is the standard 
+n
+n
+ simplex, which can be written as
+follows:
+
+
+
+
+
+
+For 
+v
+1
+=
+e
+1
+,
+v
+n
+=
+e
+n
+,
+v
+n
++
+1
+=
+(
+−
+1
+,
+−
+1
+,
+⋯
+,
+−
+1
+)
+∈
+ℝ
+n
+v_{1}=e_{1},v_{n}=e_{n},v_{n+1}=(-1,-1,\cdots,-1)\in\mathbb{R}^{n}
+,
+
+
+
+
+
+
+
+
+
+{
+⟨
+x
+,
+v
+i
+⟩
+≥
+ 0
+​
+f
+​
+o
+​
+r
+​
+i
+≤
+n
+⟨
+x
+,
+v
+n
++
+1
+⟩
+≥
+−
+1
+\begin{cases}\langle x,v_{i}\rangle\;\geq\;0\;\;for\;\;i\leq n\\
+\langle x,v_{n+1}\rangle\;\geq\;-1\end{cases}
+
+
+
+
+(7.7)
+
+
+
+
+
+
+
+
+Now one can see the theorem is true in this case.
+
+
+
+
+
+
+
+
+
+{
+v
+n
++
+1
+⟹
+(
+c
+1
+​
+1
+z
+,
+⋯
+,
+c
+n
+​
+1
+z
+)
+v
+j
+⟹
+(
+c
+1
+,
+⋯
+,
+c
+j
+​
+z
+,
+⋯
+,
+c
+n
+)
+\begin{cases}v_{n+1}\Longrightarrow(c_{1}\frac{1}{z},\cdots,c_{n}\frac{1}{z})\\
+v_{j}\Longrightarrow(c_{1},\cdots,c_{j}z,\cdots,c_{n})\end{cases}
+
+
+
+
+(7.8)
+
+
+
+
+
+
+
+
+
+
+We have the classification theorem, Theorem 
+5.3
+ in
+terms of the homogeneous coordinates, but it is also convenient to
+look at them in the open sets 
+ℂ
+n
+\mathbb{C}^{n}
+ corresponding to
+
+n
+n
+-dimensional cones in 
+Σ
+\Sigma
+. But one should note that not
+all discs are contained in these affine open sets. More precisely,
+if the holomorphic disc intersects with
+
+V
+⁡
+(
+v
+i
+1
+)
+,
+⋯
+,
+V
+⁡
+(
+v
+i
+j
+)
+V(v_{i_{1}}),\cdots,V(v_{i_{j}})
+ (possibly at different points), and
+if 
+{
+v
+i
+1
+,
+⋯
+,
+v
+i
+j
+}
+\{v_{i_{1}},\cdots,v_{i_{j}}\}
+ is a 
+primitive collection
+,
+then such disc can not be contained in the affine open sets. But
+as the primitive collections have two or more elements, the discs
+of Maslov index two which intersect only one of the submanifolds
+
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+’s are always contained in the affine open sets.
+
+
+
+
+
+
+Proposition 7.4
+.
+
+
+
+
+For the affine open set 
+ℂ
+n
+\mathbb{C}^{n}
+ corresponding to 
+n
+n
+-dimensional
+cone 
+σ
+=
+⟨
+v
+i
+1
+,
+⋯
+,
+v
+i
+n
+⟩
+\sigma=\langle v_{i_{1}},\cdots,v_{i_{n}}\rangle
+ in
+
+Σ
+\Sigma
+, the holomorphic discs with Maslov index 2 contained in
+this open set 
+ℂ
+n
+⊂
+X
+\mathbb{C}^{n}\subset X
+ are just
+
+D
+⁡
+(
+v
+i
+1
+)
+,
+⋯
+,
+D
+⁡
+(
+v
+i
+n
+)
+D(v_{i_{1}}),\cdots,D(v_{i_{n}})
+ up to an automorphism of a disc.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+For such an open set 
+ℂ
+n
+⊂
+X
+\mathbb{C}^{n}\subset X
+, the Lagrangian torus fiber
+
+L
+L
+ is defined by 
+|
+z
+i
+|
+=
+c
+i
+|z_{i}|=c_{i}
+ for 
+i
+=
+1
+,
+⋯
+,
+n
+i=1,\cdots,n
+ for some 
+c
+i
+∈
+ℝ
+c_{i}\in\mathbb{R}
+. And the holomorphic discs which are mapped into this
+open set 
+ℂ
+n
+\mathbb{C}^{n}
+ are indeed easy to classify. More precisely, the
+
+i
+i
+-th coordinate of such maps are just given by the Blaschke
+products times the constant 
+c
+i
+c_{i}
+. Hence, holomorphic discs of
+Maslov index 2 are (up to automorphism of disc) can be written in
+terms of coordinates of 
+ℂ
+n
+\mathbb{C}^{n}
+ as
+
+
+
+
+
+
+
+
+
+(
+c
+1
+​
+z
+,
+c
+2
+,
+⋯
+,
+c
+n
+)
+\displaystyle(c_{1}z,c_{2},\cdots,c_{n})
+
+
+
+
+
+
+
+
+(
+c
+1
+,
+c
+2
+​
+z
+,
+⋯
+,
+c
+n
+)
+\displaystyle(c_{1},c_{2}z,\cdots,c_{n})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(
+c
+1
+,
+c
+2
+,
+⋯
+,
+c
+n
+​
+z
+)
+\displaystyle(c_{1},c_{2},\cdots,c_{n}z)
+
+
+
+
+
+
+
+
+
+
+As the coordinate of 
+ℂ
+n
+\mathbb{C}^{n}
+ is determined by the dual cone
+
+σ
+ˇ
+\check{\sigma}
+ of the cone 
+σ
+=
+⟨
+v
+i
+1
+,
+⋯
+,
+v
+i
+n
+⟩
+\sigma=\langle v_{i_{1}},\cdots,v_{i_{n}}\rangle
+. The primitive generators of
+
+σ
+ˇ
+\check{\sigma}
+ are given by the dual 
+ℤ
+\mathbb{Z}
+-basis 
+⟨
+u
+1
+,
+⋯
+,
+u
+n
+⟩
+\langle u_{1},\cdots,u_{n}\rangle
+ in 
+M
+M
+ since 
+X
+X
+ is smooth.
+
+
+
+
+
+
+Let 
+z
+1
+,
+⋯
+,
+z
+n
+z_{1},\cdots,z_{n}
+ be the coordinates of the torus 
+(
+ℂ
+∗
+)
+n
+⊂
+X
+(\mathbb{C}^{*})^{n}\subset X
+ given by 
+M
+ℝ
+M_{\mathbb{R}}
+. From 
+[
+Ful
+]
+, the affine
+coordinates 
+x
+1
+σ
+,
+⋯
+,
+x
+n
+σ
+x^{\sigma}_{1},\cdots,x^{\sigma}_{n}
+ are given by the
+primitive generators as follows: For 
+u
+i
+:=
+(
+u
+i
+​
+1
+,
+⋯
+,
+u
+i
+​
+n
+)
+∈
+M
+u_{i}:=(u_{i1},\cdots,u_{in})\in M
+,
+
+
+
+
+
+
+
+
+
+{
+x
+1
+σ
+=
+z
+1
+u
+11
+z
+2
+u
+12
+⋯
+z
+n
+u
+1
+​
+n
+x
+n
+σ
+=
+z
+1
+u
+n
+​
+1
+z
+2
+u
+n
+​
+2
+⋯
+z
+n
+u
+n
+​
+n
+\begin{cases}x^{\sigma}_{1}&=z_{1}^{u_{11}}z_{2}^{u_{12}}\cdots z_{n}^{u_{1n}}\\
+&\vdots\\
+x^{\sigma}_{n}&=z_{1}^{u_{n1}}z_{2}^{u_{n2}}\cdots z_{n}^{u_{nn}}\end{cases}
+
+
+
+
+(7.9)
+
+
+
+
+
+
+
+
+Then, the torus coordinates 
+z
+k
+z_{k}
+ can be recovered from the affine
+coordinates 
+x
+1
+σ
+,
+⋯
+,
+x
+n
+σ
+x^{\sigma}_{1},\cdots,x^{\sigma}_{n}
+: Take
+
+
+
+
+
+
+
+
+
+(
+x
+1
+σ
+)
+v
+i
+1
+k
+⋅
+(
+x
+2
+σ
+)
+v
+i
+2
+k
+⋯
+(
+x
+n
+σ
+)
+v
+i
+n
+k
+\displaystyle(x^{\sigma}_{1})^{v_{i_{1}}^{k}}\cdot(x^{\sigma}_{2})^{v_{i_{2}}^{k}}\cdots(x^{\sigma}_{n})^{v_{i_{n}}^{k}}
+
+
+=
+\displaystyle=
+
+
+z
+1
+(
+u
+11
+​
+v
+i
+1
+k
++
+⋯
++
+u
+n
+​
+1
+​
+v
+i
+n
+k
+)
+⋯
+z
+n
+(
+u
+1
+​
+n
+​
+v
+i
+1
+k
++
+⋯
++
+u
+n
+​
+n
+​
+v
+i
+n
+k
+)
+\displaystyle z_{1}^{(u_{11}v_{i_{1}}^{k}+\cdots+u_{n1}v_{i_{n}}^{k})}\cdots z_{n}^{(u_{1n}v_{i_{1}}^{k}+\cdots+u_{nn}v_{i_{n}}^{k})}
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+z
+1
+(
+V
+t
+⋅
+U
+)
+1
+​
+k
+⋯
+z
+n
+(
+V
+t
+⋅
+U
+)
+n
+​
+k
+=
+z
+k
+\displaystyle z_{1}^{(V^{t}\cdot U)_{1k}}\cdots z_{n}^{(V^{t}\cdot U)_{nk}}=z_{k}
+
+
+
+
+
+
+where 
+U
+U
+, 
+V
+V
+ are 
+(
+n
+×
+n
+)
+(n\times n)
+ matrices whose 
+j
+j
+-th rows are
+given by the vectors 
+v
+i
+j
+v_{i_{j}}
+, 
+u
+j
+u_{j}
+ respectively. The last
+equality follows from the duality between 
+v
+i
+j
+v_{i_{j}}
+ and 
+u
+j
+u_{j}
+.
+
+
+
+
+
+
+Hence the holomorphic disc in 
+ℂ
+N
+\mathbb{C}^{N}
+ given by
+
+
+
+
+
+
+
+
+
+(
+c
+1
+,
+⋯
+,
+c
+j
+​
+z
+,
+⋯
+,
+c
+N
+)
+(c_{1},\cdots,c_{j}z,\cdots,c_{N})
+
+
+
+
+
+
+can be rewritten in the coordinates of the torus 
+(
+ℂ
+∗
+)
+n
+(\mathbb{C}^{*})^{n}
+ as
+
+
+
+
+
+
+
+
+
+{
+z
+1
+=
+(
+x
+1
+σ
+)
+v
+i
+1
+1
+⋯
+(
+x
+n
+σ
+)
+v
+i
+n
+1
+=
+C
+1
+⋅
+z
+v
+i
+j
+1
+z
+n
+=
+(
+x
+1
+σ
+)
+v
+i
+1
+n
+⋯
+(
+x
+n
+σ
+)
+v
+i
+n
+n
+=
+C
+n
+⋅
+z
+v
+i
+j
+n
+\begin{cases}z_{1}&=(x_{1}^{\sigma})^{v_{i_{1}}^{1}}\cdots(x_{n}^{\sigma})^{v_{i_{n}}^{1}}=C_{1}\cdot z^{v_{i_{j}}^{1}}\\
+&\vdots\\
+z_{n}&=(x_{1}^{\sigma})^{v_{i_{1}}^{n}}\cdots(x_{n}^{\sigma})^{v_{i_{n}}^{n}}=C_{n}\cdot z^{v_{i_{j}}^{n}}\\
+\end{cases}
+
+
+
+
+(7.10)
+
+
+
+
+for 
+(
+C
+1
+,
+⋯
+,
+C
+n
+)
+∈
+(
+ℂ
+∗
+)
+n
+(C_{1},\cdots,C_{n})\in(\mathbb{C}^{*})^{n}
+. This is nothing but the
+expression of the disc 
+D
+⁡
+(
+v
+i
+j
+)
+D(v_{i_{j}})
+ in Proposition 
+7.3
+.
+This proves the proposition.
+∎
+
+
+
+
+
+
+
+
+
+
+8. 
+The areas of holomorphic discs
+
+
+
+
+
+In this section we compute the symplectic areas of the holomorphic
+discs. For each such holomorphic disc 
+D
+⁡
+(
+v
+j
+)
+D(v_{j})
+, there exists
+
+S
+1
+S^{1}
+-action on its image from the torus action on the toric
+variety. From the coordinate expression of holomorphic discs in
+Theorem 
+7.3
+, this 
+S
+1
+S^{1}
+ can be easily seen as a
+subgroup of 
+T
+=
+(
+S
+1
+)
+n
+T=(S^{1})^{n}
+ via the 
+monomorphism
+
+
+
+
+
+
+
+
+
+S
+1
+→
+T
+:
+e
+i
+​
+θ
+↦
+(
+e
+i
+​
+v
+j
+1
+​
+θ
+,
+⋯
+,
+e
+i
+​
+v
+j
+n
+​
+θ
+)
+S^{1}\to T:e^{i\theta}\mapsto(e^{iv_{j}^{1}\theta},\cdots,e^{iv_{j}^{n}\theta})
+
+
+
+
+(8.1)
+
+
+
+
+for each given 
+j
+=
+1
+,
+⋯
+,
+N
+j=1,\cdots,N
+. We will fix one such 
+j
+j
+ in the
+rest of this section.
+
+
+
+
+
+
+In the level of Lie
+algebra, the 
+S
+1
+⊂
+T
+S^{1}\subset T
+ is generated by the element
+
+
+
+
+
+
+
+
+
+ξ
+=
+v
+j
+1
+​
+e
+1
++
+v
+j
+2
+​
+e
+2
++
+⋯
++
+v
+j
+n
+​
+e
+n
+∈
+L
+​
+i
+​
+e
+​
+(
+T
+n
+)
+≅
+ℝ
+n
+\xi=v_{j}^{1}e_{1}+v_{j}^{2}e_{2}+\cdots+v_{j}^{n}e_{n}\in Lie(T^{n})\cong\mathbb{R}^{n}
+
+
+
+
+(8.2)
+
+
+
+
+
+
+
+
+From now on, we denote by 
+μ
+T
+\mu_{T}
+ for the moment map of the whole
+torus 
+(
+T
+≅
+(
+S
+1
+)
+n
+)
+(T\cong(S^{1})^{n})
+ action. The image 
+μ
+T
+​
+(
+D
+​
+(
+v
+j
+)
+)
+\mu_{T}(D(v_{j}))
+ of
+holomorphic discs 
+D
+⁡
+(
+v
+j
+)
+D(v_{j})
+ under the moment map 
+μ
+T
+\mu_{T}
+ can be
+easily seen to be 1-dimensional because it is invariant under the
+
+S
+1
+S^{1}
+ action generated by 
+ξ
+\xi
+, and it meets with the boundary of
+the moment polytope because when the disc meets the submanifold 
+V
+⁡
+(
+v
+j
+)
+V(v_{j})
+.
+The intersection point is a fixed point of
+the 
+S
+1
+S^{1}
+ action we described above. Indeed, 
+μ
+T
+​
+(
+D
+j
+)
+\mu_{T}(D_{j})
+ meets
+the hyperplane defined by
+
+
+
+
+
+
+
+
+
+⟨
+x
+,
+v
+j
+⟩
+=
+λ
+j
+,
+\langle x,v_{j}\rangle\;=\;\lambda_{j},
+
+
+
+
+
+
+since the preimage
+under the moment map 
+μ
+T
+\mu_{T}
+ of this hyperplane has the stabilizer
+
+v
+j
+v_{j}
+. Also recall that the image of the Lagrangian torus fiber
+under 
+μ
+T
+\mu_{T}
+ is a point, which we denote by
+
+
+
+
+
+
+
+
+
+A
+=
+(
+a
+1
+,
+a
+2
+,
+⋯
+,
+a
+n
+)
+∈
+(
+ℝ
+n
+)
+∗
+.
+A=(a_{1},a_{2},\cdots,a_{n})\in(\mathbb{R}^{n})^{*}.
+
+
+
+
+
+
+
+
+
+
+Let 
+(
+r
+,
+θ
+)
+(r,\theta)
+ be the standard polar coordinate of
+
+D
+2
+​
+(
+1
+)
+⊂
+ℂ
+D^{2}(1)\subset\mathbb{C}
+ and consider the map
+
+
+
+
+
+
+
+
+
+(
+r
+,
+θ
+)
+↦
+μ
+T
+​
+(
+w
+⁡
+(
+r
+,
+θ
+)
+)
+(r,\theta)\mapsto\mu_{T}(w(r,\theta))
+
+
+
+
+
+
+where
+
+
+
+
+
+
+
+
+
+w
+=
+D
+⁡
+(
+v
+j
+)
+:
+(
+D
+2
+,
+∂
+D
+2
+)
+→
+(
+X
+,
+L
+)
+w=D(v_{j}):(D^{2},\partial D^{2})\to(X,L)
+
+
+
+
+
+
+provided in
+Proposition 
+7.3
+. Since the disc is invariant under the
+
+S
+1
+S^{1}
+-action (
+8.1
+), the map is independent of 
+θ
+\theta
+.
+We write the corresponding curve by
+
+
+
+
+
+
+
+
+
+α
+:
+[
+0
+,
+1
+]
+→
+(
+ℝ
+n
+)
+∗
+=
+(
+L
+​
+i
+​
+e
+​
+(
+T
+n
+)
+)
+∗
+;
+α
+⁡
+(
+r
+)
+:=
+μ
+T
+​
+(
+w
+⁡
+(
+r
+,
+⋅
+)
+)
+\alpha:[0,1]\to(\mathbb{R}^{n})^{*}=(Lie(T^{n}))^{*};\quad\alpha(r):=\mu_{T}(w(r,\cdot))
+
+
+
+
+
+
+We are now ready to prove the following area formula of the disc
+
+D
+⁡
+(
+v
+j
+)
+D(v_{j})
+, which will play a crucial role later when we relate our
+computation of the Floer cohomology to Hori-Vafa’s Landau-Ginzburg
+
+B
+B
+-model calculation.
+
+
+
+
+
+
+Theorem 8.1
+.
+
+
+
+
+The area of the holomorphic disc 
+D
+⁡
+(
+v
+j
+)
+D(v_{j})
+ in Proposition
+
+7.3
+ is
+
+
+
+
+
+
+
+
+
+2
+​
+π
+​
+(
+⟨
+A
+,
+v
+j
+⟩
+−
+λ
+j
+)
+.
+2\pi(\langle A,v_{j}\rangle-\lambda_{j}).
+
+
+
+
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+Let 
+η
+∈
+L
+​
+i
+​
+e
+​
+(
+T
+n
+)
+\eta\in Lie(T^{n})
+ be any element and 
+η
+X
+\eta_{X}
+ be the
+vector field on 
+X
+X
+ generated by 
+η
+\eta
+. By definition of the
+moment map 
+μ
+T
+\mu_{T}
+, we have the following defining formula of the
+moment map
+
+
+
+
+
+
+
+
+
+d
+⟨
+μ
+T
+,
+η
+⟩
+=
+η
+X
+⌋
+ω
+P
+d\langle\mu_{T},\eta\rangle=\eta_{X}\rfloor\omega_{P}
+
+
+
+
+
+
+in general 
+[
+MW
+]
+. We apply this identity to 
+η
+=
+ξ
+\eta=\xi
+
+defined in (
+8.2
+) to have
+
+
+
+
+
+
+
+
+
+d
+⟨
+μ
+T
+,
+ξ
+⟩
+=
+ξ
+X
+⌋
+ω
+P
+.
+d\langle\mu_{T},\xi\rangle=\xi_{X}\rfloor\omega_{P}.
+
+
+
+
+(8.3)
+
+
+
+
+Therefore we derive
+
+
+
+
+
+
+
+
+
+d
+d
+​
+r
+​
+⟨
+α
+⁡
+(
+r
+)
+,
+ξ
+⟩
+\displaystyle\frac{d}{dr}\langle\alpha(r),\xi\rangle
+
+
+=
+\displaystyle=
+
+
+⟨
+d
+​
+μ
+T
+​
+(
+∂
+w
+∂
+r
+)
+,
+ξ
+⟩
+\displaystyle\langle d\mu_{T}\Big(\frac{\partial w}{\partial r}\Big),\xi\rangle
+
+
+
+
+(8.4)
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+d
+​
+⟨
+μ
+T
+,
+ξ
+⟩
+​
+(
+∂
+w
+∂
+r
+)
+\displaystyle d\langle\mu_{T},\xi\rangle\Big(\frac{\partial w}{\partial r}\Big)
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+ξ
+X
+⌋
+ω
+P
+(
+∂
+w
+∂
+r
+)
+\displaystyle\xi_{X}\rfloor\omega_{P}\Big(\frac{\partial w}{\partial r}\Big)
+
+
+
+
+
+
+where we regard 
+μ
+T
+\mu_{T}
+ both as the map from 
+X
+X
+ to 
+(
+L
+​
+i
+​
+e
+​
+(
+T
+n
+)
+)
+∗
+(Lie(T^{n}))^{*}
+
+and as a 
+(
+L
+​
+i
+​
+e
+​
+(
+T
+n
+)
+)
+∗
+(Lie(T^{n}))^{*}
+-valued function.
+
+
+
+
+
+
+And it follows from the coordinate formula (
+7.6
+) that
+
+
+
+
+
+
+
+
+
+ξ
+X
+​
+(
+w
+⁡
+(
+r
+,
+θ
+)
+)
+=
+∂
+w
+∂
+θ
+​
+(
+r
+,
+θ
+)
+.
+\xi_{X}(w(r,\theta))=\frac{\partial w}{\partial\theta}(r,\theta).
+
+
+
+
+
+
+By substituting this into (
+8.4
+), we have derived
+
+
+
+
+
+
+
+
+
+d
+d
+​
+r
+​
+⟨
+α
+⁡
+(
+r
+)
+,
+ξ
+⟩
+=
+ω
+P
+​
+(
+∂
+w
+∂
+θ
+,
+∂
+w
+∂
+r
+)
+.
+\frac{d}{dr}\langle\alpha(r),\xi\rangle=\omega_{P}\Big(\frac{\partial w}{\partial\theta},\frac{\partial w}{\partial r}\Big).
+
+
+
+
+(8.5)
+
+
+
+
+From this, we derive
+
+
+
+
+
+
+
+
+
+A
+​
+r
+​
+e
+​
+a
+​
+(
+D
+⁡
+(
+v
+j
+)
+)
+\displaystyle Area(D(v_{j}))
+
+
+=
+\displaystyle=
+
+
+∫
+D
+2
+w
+∗
+​
+ω
+P
+=
+∫
+0
+1
+∫
+0
+2
+​
+π
+ω
+P
+​
+(
+∂
+w
+∂
+r
+,
+∂
+w
+∂
+θ
+)
+​
+𝑑
+θ
+​
+𝑑
+r
+\displaystyle\int_{D^{2}}w^{*}\omega_{P}=\int_{0}^{1}\int_{0}^{2\pi}\omega_{P}\Big(\frac{\partial w}{\partial r},\frac{\partial w}{\partial\theta}\Big)d\theta\,dr
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+−
+2
+π
+∫
+0
+1
+d
+d
+​
+r
+⟨
+α
+(
+r
+)
+,
+ξ
+⟩
+d
+r
+\displaystyle-2\pi\int_{0}^{1}\frac{d}{dr}\langle\alpha(r),\xi\rangle\,dr
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+2
+​
+π
+​
+(
+⟨
+α
+⁡
+(
+0
+)
+,
+ξ
+⟩
+−
+⟨
+α
+⁡
+(
+1
+)
+,
+ξ
+⟩
+)
+.
+\displaystyle 2\pi(\langle\alpha(0),\xi\rangle-\langle\alpha(1),\xi\rangle).
+
+
+
+
+
+
+The value of 
+α
+⁡
+(
+1
+)
+≡
+μ
+T
+​
+(
+w
+⁡
+(
+1
+,
+θ
+)
+)
+\alpha(1)\equiv\mu_{T}(w(1,\theta))
+ is the base of
+the Lagrangian torus fiber 
+L
+L
+ which is nothing but 
+⟨
+A
+,
+ξ
+⟩
+\langle A,\xi\rangle
+ and 
+α
+⁡
+(
+1
+)
+\alpha(1)
+ is in the hyperplane determined by
+
+
+
+
+
+
+
+
+
+⟨
+x
+,
+ξ
+⟩
+=
+λ
+j
+.
+\langle x,\xi\rangle=\lambda_{j}.
+
+
+
+
+
+
+Therefore we have proved that the area of the disc is
+
+2
+​
+π
+​
+(
+⟨
+A
+,
+ξ
+⟩
+−
+λ
+j
+)
+2\pi(\langle A,\xi\rangle-\lambda_{j})
+. Finally noting that
+
+ξ
+=
+v
+j
+\xi=v_{j}
+ in (
+8.2
+), we have finished the proof.
+∎
+
+
+
+
+
+
+
+
+
+
+9. 
+Standard spin structure
+
+
+
+
+
+We recall the notion of the 
+standard spin structure
+
+introduced in 
+[
+Cho
+]
+ for the case of the Clifford torus
+in 
+ℙ
+n
+\mathbb{P}^{n}
+. A spin structure of 
+L
+L
+ is equivalent to the homotopy
+class of a trivialization of the tangent bundle of 
+L
+L
+ over the
+two skeleton of 
+L
+L
+. We also recall that a 
+framing
+ of the
+manifold 
+L
+L
+ is defined to be the homotopy class of a
+trivialization of the tangent bundle 
+T
+​
+L
+TL
+. Therefore each framing
+canonically fixes a spin structure of 
+L
+L
+.
+
+
+
+
+
+
+Proposition 9.1
+.
+
+
+
+
+The framings of 
+L
+L
+ induced by the embeddings 
+L
+↪
+U
+σ
+≅
+ℂ
+n
+L\hookrightarrow U_{\sigma}\cong\mathbb{C}^{n}
+ are all the same over the choice of cones
+
+σ
+\sigma
+. We call the corresponding spin structure of 
+L
+L
+ the standard spin structure of 
+L
+⊂
+X
+L\subset X
+.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+Let 
+S
+1
+:=
+e
+i
+​
+θ
+S^{1}:=e^{i\theta}
+ be the unit circle embedded in 
+ℂ
+\mathbb{C}
+. The
+tangent bundle of 
+S
+1
+S^{1}
+ has a natural trivialization given by 
+S
+1
+×
+ℝ
+⋅
+∂
+∂
+θ
+S^{1}\times\mathbb{R}\cdot\frac{\partial}{\partial{\theta}}
+. Similarly there is a natural
+trivialization of the tangent bundle of 
+(
+S
+1
+)
+n
+⊂
+ℂ
+n
+(S^{1})^{n}\subset\mathbb{C}^{n}
+.
+The torus fiber 
+L
+L
+ sits inside the intersection of the affine
+open sets. So, each affine open set induces a trivialization of
+tangent bundle of 
+L
+L
+. One can check that the trivializations of
+
+T
+​
+L
+TL
+ obtained for each affine open set have the same homotopy
+class because the transition matrices are constant matrices:
+Recall that the transition functions between these affine open
+sets are given by monomial relations. For two 
+n
+n
+-dimensional
+cones 
+σ
+,
+τ
+\sigma,\tau
+, Let
+
+
+
+
+
+
+
+
+
+z
+i
+σ
+=
+(
+z
+1
+τ
+)
+a
+i
+​
+1
+⋯
+(
+z
+n
+τ
+)
+a
+i
+​
+n
+.
+z_{i}^{\sigma}=(z_{1}^{\tau})^{a_{i1}}\cdots(z_{n}^{\tau})^{a_{in}}.
+
+
+
+
+
+
+Then,
+
+
+
+
+
+
+
+
+
+∂
+∂
+θ
+z
+j
+τ
+=
+a
+1
+​
+j
+​
+∂
+∂
+θ
+z
+1
+σ
++
+⋯
++
+a
+n
+​
+j
+​
+∂
+∂
+θ
+z
+n
+σ
+.
+\frac{\partial}{\partial\theta_{z_{j}^{\tau}}}=a_{1j}\frac{\partial}{\partial\theta_{z_{1}^{\sigma}}}+\cdots+a_{nj}\frac{\partial}{\partial\theta_{z_{n}^{\sigma}}}.
+
+
+
+
+
+
+Hence, the transition matrices for the induced trivializations of
+the 
+T
+​
+L
+TL
+ are constant matrices. By permuting the affine
+coordinates to make 
+det
+(
+a
+i
+​
+j
+)
+>
+0
+\det(a_{ij})>0
+, if necessary, this implies
+that the trivializations induced by each affine sets are in the
+same homotopy class. This is what we mean by the standard spin
+structure of 
+T
+n
+T^{n}
+.
+∎
+
+
+
+
+
+
+
+
+Recall from [FOOO] that to fix an orientation of the moduli spaces
+of holomorphic discs we need to fix a spin structure of 
+L
+L
+ and an
+identification of the tangent space at a point of 
+L
+L
+ with
+
+ℝ
+n
+\mathbb{R}^{n}
+. Different trivializations in the same homotopy class can
+only reverse signs of the moduli spaces of the holomorphic discs
+simultaneously and hence give the same Floer cohomology group.
+
+
+
+
+
+
+Also note that there exists 
+2
+n
+=
+|
+H
+1
+​
+(
+L
+,
+ℤ
+/
+2
+)
+|
+2^{n}=|H^{1}(L;\mathbb{Z}/2)|
+ different spin
+structures for the torus 
+L
+L
+. Other spin structures besides the
+standard one can be naturally considered in the setting of the
+Floer cohomology twisted by the flat line bundles on 
+L
+L
+:
+Calculations of the Floer cohomology with different spin
+structures can be substituted by the Floer cohomology twisted by
+the flat line bundles on 
+L
+L
+ with holonomy 
+e
+π
+​
+i
+e^{\pi i}
+ along
+appropriate generators of 
+π
+1
+​
+(
+L
+)
+\pi_{1}(L)
+.
+
+
+
+
+
+
+Our computations in the rest of the paper will be based on the
+standard spin structure. We refer readers to 
+[
+Cho
+]
+ for
+more detailed discussions on the orientation and computations for
+different spin structures.
+
+
+
+
+
+
+
+
+10. 
+Computation of the Bott-Morse Floer cohomology
+
+
+
+
+
+Now, we are ready to compute the Bott-Morse Floer cohomology of
+any Lagrangian torus fiber 
+L
+L
+ in symplectic toric manifold
+
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+. We will assume in this section that
+
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+ is Fano.
+
+
+
+
+
+
+The Bott-Morse Floer cohomology defined in section
+
+7
+ satisfies
+
+
+
+
+
+
+
+
+
+δ
+∘
+δ
+=
+0
+\delta\circ\delta=0
+
+
+
+
+
+
+for our torus fiber. Note that we do not need to deform the
+boundary operator of the Floer complex by introducing obstruction
+cycles since all non-constant holomorphic discs have positive
+Maslov indices in our case.
+
+
+
+
+
+
+We fix the standard spin structure of 
+L
+L
+, which fixes the
+orientation of the moduli space of holomorphic discs. The
+orientation of the boundary (
+7.1
+) not only depends on the
+orientation of the moduli space 
+ℳ
+2
+​
+(
+β
+)
+\mathcal{M}_{2}(\beta)
+, but also the fiber
+product orientation. It was studied in great detail in
+
+[
+Cho
+]
+, 
+[
+FOOO
+]
+, and so we restrict our discussion
+about orientation to a minimum.
+
+
+
+
+
+
+Recall that the Floer cochain complex in 
+[
+FOOO
+]
+ is
+constructed using currents. From now on, the cycles we write
+actually represents their Poincaré duals, and we will not
+distinguish homology 
+H
+∗
+​
+(
+L
+,
+ℚ
+)
+H_{*}(L,\mathbb{Q})
+ and cohomology 
+H
+∗
+​
+(
+L
+,
+ℚ
+)
+H^{*}(L,\mathbb{Q})
+ in
+our presentation.
+
+
+
+
+
+
+The filtration on the boundary operator 
+δ
+\delta
+ with energy
+induces a spectral sequence 
+E
+r
+∗
+,
+∗
+E^{*,*}_{r}
+ which converges to the
+Floer cohomology 
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+HF^{BM}(L;J_{0})
+. Recall from 
+[
+FOOO
+]
+ that
+
+
+
+
+
+
+
+
+
+E
+2
+p
+,
+q
+≅
+(
+H
+∗
+​
+(
+L
+,
+ℚ
+)
+⊗
+e
+q
+)
+p
+E_{2}^{p,q}\cong(H^{*}(L,\mathbb{Q})\otimes e^{q})^{p}
+
+
+
+
+
+
+where 
+(
+)
+p
+(\;)^{p}
+ means the total degree
+
+p
+p
+. To compute the Floer cohomology, we work with this spectral
+sequence and the main step is to compute the boundary 
+δ
+2
+\delta_{2}
+
+of the cohomology generators. Here 
+δ
+2
+\delta_{2}
+ is the boundary
+operator given by considering only Maslov index 2 discs.
+
+
+
+
+
+
+We first compute the boundary for a point class 
+⟨
+p
+​
+t
+⟩
+\langle pt\rangle
+.
+We denote the generators of 
+H
+∗
+​
+(
+L
+,
+ℚ
+)
+H_{*}(L,\mathbb{Q})
+ by 
+L
+1
+,
+⋯
+,
+L
+n
+L_{1},\cdots,L_{n}
+. More
+precisely, by 
+L
+j
+L_{j}
+ we denote a cycle given by the image of the
+map
+
+
+
+
+
+
+
+
+
+S
+1
+→
+(
+ℂ
+∗
+)
+n
+:
+e
+i
+​
+θ
+↦
+(
+c
+1
+,
+⋯
+,
+c
+j
+​
+e
+i
+​
+θ
+,
+⋯
+,
+c
+n
+)
+.
+S^{1}\to(\mathbb{C}^{*})^{n}:e^{i\theta}\mapsto(c_{1},\cdots,c_{j}e^{i\theta},\cdots,c_{n}).
+
+
+
+
+
+
+
+
+
+
+In view of Proposition 
+7.3
+ and considering an
+orientation as in 
+[
+Cho
+]
+, we have
+
+
+
+
+
+
+
+
+
+δ
+β
+j
+​
+⟨
+p
+​
+t
+⟩
+=
+(
+−
+1
+)
+n
+​
+(
+v
+j
+1
+​
+L
+1
++
+⋯
++
+v
+j
+n
+​
+L
+n
+)
+\delta_{\beta_{j}}\langle pt\rangle=(-1)^{n}(v_{j}^{1}L_{1}+\cdots+v_{j}^{n}L_{n})
+
+
+
+
+(10.1)
+
+
+
+
+where 
+β
+j
+=
+[
+D
+⁡
+(
+v
+j
+)
+]
+∈
+π
+2
+​
+(
+X
+,
+L
+)
+\beta_{j}=[D(v_{j})]\in\pi_{2}(X,L)
+. Hence,
+
+
+
+
+
+
+
+
+
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+\displaystyle\delta_{2}(\langle pt\rangle)
+
+
+=
+\displaystyle=
+
+
+∑
+j
+=
+1
+N
+(
+−
+1
+)
+n
+​
+T
+A
+​
+r
+​
+e
+​
+a
+​
+(
+β
+j
+)
+⋅
+q
+⋅
+(
+v
+j
+1
+​
+L
+1
++
+⋯
++
+v
+j
+n
+​
+L
+n
+)
+\displaystyle\sum_{j=1}^{N}(-1)^{n}T^{Area(\beta_{j})}\cdot q\cdot(v_{j}^{1}L_{1}+\cdots+v_{j}^{n}L_{n})
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+∑
+j
+=
+1
+N
+(
+−
+1
+)
+n
+​
+T
+2
+​
+π
+​
+(
+⟨
+v
+j
+,
+A
+⟩
+−
+λ
+j
+)
+⋅
+q
+⋅
+(
+v
+j
+1
+​
+L
+1
++
+⋯
++
+v
+j
+n
+​
+L
+n
+)
+\displaystyle\sum_{j=1}^{N}(-1)^{n}T^{2\pi(\langle v_{j},A\rangle-\lambda_{j})}\cdot q\cdot(v_{j}^{1}L_{1}+\cdots+v_{j}^{n}L_{n})
+
+
+
+
+
+
+We can also compute the Floer cohomology with flat line bundle
+
+ℒ
+\mathcal{L}
+ on it, which we denote by
+
+
+
+
+
+
+
+
+
+H
+​
+F
+B
+​
+M
+​
+(
+(
+L
+,
+ℒ
+)
+,
+J
+0
+)
+.
+HF^{BM}((L,\mathcal{L});J_{0}).
+
+
+
+
+
+
+If we denote by
+
+
+
+
+
+
+
+
+
+h
+α
+=
+e
+i
+​
+ν
+α
+h_{\alpha}=e^{i\nu_{\alpha}}
+
+
+
+
+
+
+the holonomy of the line bundle 
+ℒ
+\mathcal{L}
+ along the cycle 
+L
+α
+L_{\alpha}
+
+for 
+α
+=
+1
+,
+⋯
+,
+n
+\alpha=1,\cdots,n
+, Proposition 
+5.3
+ implies
+that the holonomy along the boundary of the disc 
+D
+⁡
+(
+v
+j
+)
+D(v_{j})
+, becomes
+
+
+
+
+
+
+
+
+
+h
+1
+v
+j
+1
+⋯
+h
+n
+v
+j
+n
+=
+e
+i
+​
+⟨
+ν
+,
+v
+j
+⟩
+:=
+h
+v
+j
+h_{1}^{v_{j}^{1}}\cdots h_{n}^{v_{j}^{n}}=e^{i\langle\nu,v_{j}\rangle}:=h^{v_{j}}
+
+
+
+
+(10.2)
+
+
+
+
+where the vector 
+ν
+=
+ν
+ℒ
+\nu=\nu_{\mathcal{L}}
+ is defined by
+
+
+
+
+
+
+
+
+
+ν
+=
+(
+ν
+1
+,
+⋯
+,
+ν
+n
+)
+\nu=(\nu_{1},\cdots,\nu_{n})
+
+
+
+
+(10.3)
+
+
+
+
+which we call the 
+holonomy vector
+ of 
+ℒ
+\mathcal{L}
+.
+
+
+
+
+
+
+In this case, the boundary operator of the Floer cochain complex
+is defined as follows 
+[
+Fuk2
+]
+:
+
+
+
+
+
+
+
+
+
+{
+δ
+β
+​
+(
+[
+P
+,
+f
+]
+)
+=
+(
+ℳ
+2
+​
+(
+β
+)
+e
+​
+v
+1
+×
+f
+P
+,
+e
+​
+v
+0
+)
+⋅
+(
+h
+​
+o
+​
+l
+∂
+β
+​
+ℒ
+)
+⊗
+q
+​
+for 
+​
+β
+≠
+0
+δ
+0
+​
+(
+[
+P
+,
+f
+]
+)
+=
+(
+−
+1
+)
+n
+​
+[
+∂
+P
+,
+f
+]
+\begin{cases}\delta_{\beta}([P,f])=(\mathcal{M}_{2}(\beta)\,_{ev_{1}}\times_{f}P,ev_{0})\cdot(hol_{\partial\beta}\mathcal{L})\otimes q\,\,\,\,\textrm{for }\,\beta\neq 0\\
+\delta_{0}([P,f])=(-1)^{n}[\partial P,f]\end{cases}
+
+
+
+
+(10.4)
+
+
+
+
+Therefore, we have
+
+
+
+
+
+
+
+
+
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+=
+∑
+j
+(
+−
+1
+)
+n
+​
+h
+v
+j
+​
+T
+2
+​
+π
+​
+(
+⟨
+v
+j
+,
+A
+⟩
+−
+λ
+j
+)
+⋅
+q
+⋅
+(
+v
+j
+1
+​
+L
+1
++
+⋯
++
+v
+j
+n
+​
+L
+n
+)
+\delta_{2}(\langle pt\rangle)=\sum_{j}(-1)^{n}h^{v_{j}}T^{2\pi(\langle v_{j},A\rangle-\lambda_{j})}\cdot q\cdot(v_{j}^{1}L_{1}+\cdots+v_{j}^{n}L_{n})
+
+
+
+
+(10.5)
+
+
+
+
+By identifying 
+H
+1
+​
+(
+L
+:
+ℚ
+)
+H_{1}(L:\mathbb{Q})
+ with 
+ℚ
+n
+\mathbb{Q}^{n}
+ via 
+L
+i
+↦
+e
+i
+L_{i}\mapsto e_{i}
+, we
+may write the condition to have 
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+=
+0
+\delta_{2}(\langle pt\rangle)=0
+
+as
+
+
+
+
+
+
+
+
+
+∑
+j
+(
+−
+1
+)
+n
+​
+h
+v
+j
+​
+T
+2
+​
+π
+​
+(
+⟨
+v
+j
+,
+A
+⟩
+−
+λ
+j
+)
+⋅
+v
+j
+=
+0
+\sum_{j}(-1)^{n}h^{v_{j}}T^{2\pi(\langle v_{j},A\rangle-\lambda_{j})}\cdot v_{j}=0
+
+
+
+
+(10.6)
+
+
+
+
+It is not hard to see that if 
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+=
+0
+\delta_{2}(\langle pt\rangle)=0
+,
+we would have 
+δ
+2
+​
+(
+P
+)
+=
+0
+\delta_{2}(P)=0
+ in 
+H
+∗
+​
+(
+L
+,
+ℚ
+)
+H^{*}(L,\mathbb{Q})
+ for any cycle 
+P
+∈
+H
+∗
+​
+(
+L
+,
+ℚ
+)
+P\in H_{*}(L,\mathbb{Q})
+ (see [Cho] for the relevant computations).
+Therefore, in this case, the Floer cohomology
+
+H
+​
+F
+B
+​
+M
+​
+(
+(
+L
+,
+ℒ
+)
+,
+J
+0
+)
+HF^{BM}((L,\mathcal{L});J_{0})
+ is isomorphic to the singular cohomology of
+
+L
+L
+. In particular, it is non-vanishing. The following proposition
+implies that, one only needs to consider 
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+\delta_{2}(\langle pt\rangle)
+ for the computation of Floer cohomology.
+
+
+
+
+
+
+Theorem 10.1
+.
+
+
+
+
+If 
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+=
+0
+\delta_{2}(\langle pt\rangle)=0
+, then Bott-Morse Floer
+cohomology is isomorphic to the singular cohomology of 
+L
+L
+ as a
+
+Λ
+n
+​
+o
+​
+v
+\Lambda_{nov}
+-module, i.e.,
+
+
+
+
+
+
+
+
+
+H
+​
+F
+B
+​
+M
+​
+(
+(
+L
+,
+ℒ
+)
+,
+J
+0
+)
+≅
+H
+∗
+​
+(
+L
+,
+Λ
+n
+​
+o
+​
+v
+ℂ
+)
+HF^{BM}((L,\mathcal{L});J_{0})\cong H^{*}(L;\Lambda_{nov}^{\mathbb{C}})
+
+
+
+
+
+
+where 
+Λ
+n
+​
+o
+​
+v
+ℂ
+\Lambda_{nov}^{\mathbb{C}}
+ is the Novikov ring twisted by the line
+bundle 
+ℒ
+\mathcal{L}
+ in an obvious way.
+
+
+
+
+
+
+If 
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+≠
+0
+\delta_{2}(\langle pt\rangle)\neq 0
+, then the Floer
+cohomology 
+H
+​
+F
+B
+​
+M
+​
+(
+(
+L
+,
+ℒ
+)
+,
+J
+0
+)
+HF^{BM}((L,\mathcal{L});J_{0})
+ vanishes.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+It remains to prove the second statement. Suppose 
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+≠
+0
+\delta_{2}(\langle pt\rangle)\neq 0
+, and consider the lowest energy terms of
+
+δ
+2
+​
+⟨
+p
+​
+t
+⟩
+\delta_{2}\langle pt\rangle
+ which gives rise to a non-zero term:
+Suppose the terms with this energy are given by
+
+δ
+β
+i
+1
+,
+⋯
+,
+δ
+β
+i
+ℓ
+\delta_{\beta_{i_{1}}},\cdots,\delta_{\beta_{i_{\ell}}}
+. Denote by
+
+δ
+~
+2
+\widetilde{\delta}_{2}
+ the sum
+
+
+
+
+
+
+
+
+
+δ
+~
+2
+:=
+δ
+β
+i
+1
++
+⋯
++
+δ
+β
+i
+ℓ
+\widetilde{\delta}_{2}:=\delta_{\beta_{i_{1}}}+\cdots+\delta_{\beta_{i_{\ell}}}
+
+
+
+
+
+
+By the assumption 
+δ
+2
+​
+⟨
+p
+​
+t
+⟩
+≠
+0
+\delta_{2}\langle pt\rangle\neq 0
+, we have
+
+δ
+~
+2
+≠
+0
+\widetilde{\delta}_{2}\neq 0
+. It follows from the construction of
+the spectral sequence in 
+[
+FOOO
+]
+ that this becomes the
+boundary operator of the spectral sequence of a certain step, say
+
+r
+r
+. From our choice of 
+β
+i
+∗
+\beta_{i_{*}}
+, lower energy terms give
+rise to zero boundary maps in the spectral sequence. Therefore we
+have,
+
+
+
+
+
+
+
+
+
+E
+r
+p
+,
+q
+≅
+E
+2
+p
+,
+q
+≅
+(
+H
+∗
+​
+(
+L
+,
+ℚ
+)
+⊗
+e
+q
+)
+p
+E_{r}^{p,q}\cong E_{2}^{p,q}\cong(H^{*}(L,\mathbb{Q})\otimes e^{q})^{p}
+
+
+
+
+
+
+We will show that
+
+
+
+
+
+
+
+
+
+E
+r
++
+1
+≅
+0
+.
+E_{r+1}\cong 0.
+
+
+
+
+
+
+For this we will compute
+
+δ
+~
+2
+\widetilde{\delta}_{2}
+ for the cohomology generators of
+
+H
+∗
+​
+(
+L
+,
+ℚ
+)
+H^{*}(L,\mathbb{Q})
+.
+
+
+
+
+
+
+In 
+H
+∗
+​
+(
+L
+,
+ℚ
+)
+H^{*}(L,\mathbb{Q})
+, we may write, omitting the common factor of
+formal parameter 
+T
+A
+​
+r
+​
+e
+​
+a
+​
+q
+T^{Area}q
+,
+
+
+
+
+
+
+
+
+
+δ
+~
+2
+​
+⟨
+p
+​
+t
+⟩
+=
+c
+1
+​
+[
+L
+1
+]
++
+c
+2
+​
+[
+L
+2
+]
++
+⋯
++
+c
+n
+​
+[
+L
+n
+]
+.
+\widetilde{\delta}_{2}\langle pt\rangle=c_{1}[L_{1}]+c_{2}[L_{2}]+\cdots+c_{n}[L_{n}].
+
+
+
+
+(10.7)
+
+
+
+
+At least one of 
+c
+i
+c_{i}
+ is non-zero from our assumption. It is not
+hard to see that
+
+
+
+
+
+
+
+
+
+δ
+~
+2
+​
+⟨
+L
+i
+⟩
+=
+∑
+j
+=
+1
+n
+c
+j
+​
+⟨
+L
+j
+×
+L
+i
+⟩
+\widetilde{\delta}_{2}\langle L_{i}\rangle=\sum_{j=1}^{n}c_{j}\langle L_{j}\times L_{i}\rangle
+
+
+
+
+
+
+where 
+L
+i
+×
+L
+i
+L_{i}\times L_{i}
+ is 0-cycle. Or more generally,
+
+
+
+
+
+
+
+
+
+δ
+~
+2
+(
+L
+i
+i
+×
+L
+i
+2
+×
+⋯
+×
+L
+i
+k
+)
+=
+∑
+j
+=
+1
+n
+c
+j
+⟨
+L
+j
+×
+(
+L
+i
+i
+×
+L
+i
+2
+×
+⋯
+×
+L
+i
+k
+)
+⟩
+\widetilde{\delta}_{2}(L_{i_{i}}\times L_{i_{2}}\times\cdots\times L_{i_{k}})=\sum_{j=1}^{n}c_{j}\langle L_{j}\times(L_{i_{i}}\times L_{i_{2}}\times\cdots\times L_{i_{k}})\rangle
+
+
+
+
+
+
+where the latter is a
+0-cycle if 
+j
+∈
+{
+i
+1
+,
+i
+2
+,
+⋯
+,
+i
+k
+}
+j\in\{i_{1},i_{2},\cdots,i_{k}\}
+ (See 
+[
+Cho
+]
+
+for the case of Clifford torus in 
+ℙ
+n
+\mathbb{P}^{n}
+).
+
+
+
+
+
+
+From now on, for index sets, say 
+J
+J
+ with 
+j
+=
+|
+J
+|
+j=|J|
+ elements,
+we denote its elements as
+
+J
+=
+{
+j
+1
+,
+⋯
+,
+j
+j
+}
+J=\{j_{1},\cdots,j_{j}\}
+ with 
+j
+1
+<
+j
+2
+<
+⋯
+<
+j
+j
+j_{1}<j_{2}<\cdots<j_{j}
+.
+And we denote 
+J
+s
+^
+=
+J
+∖
+{
+j
+s
+}
+J_{\widehat{s}}=J\setminus\{j_{s}\}
+.
+
+
+
+
+
+
+Now we denote an arbitrary element of 
+k
+k
+ dimensional cycles as
+
+
+
+
+
+
+
+
+
+∑
+I
+,
+|
+I
+|
+=
+k
+A
+I
+​
+L
+I
+\sum_{I,|I|=k}A_{I}L_{I}
+
+
+
+
+
+
+for 
+I
+⊂
+{
+1
+,
+2
+,
+⋯
+,
+n
+}
+I\subset\{1,2,\cdots,n\}
+ and 
+A
+I
+∈
+ℚ
+A_{I}\in\mathbb{Q}
+. The boundary
+of this element is
+
+
+
+
+
+
+
+
+
+δ
+~
+2
+​
+(
+∑
+I
+,
+|
+I
+|
+=
+k
+A
+I
+​
+L
+I
+)
+\displaystyle\widetilde{\delta}_{2}(\sum_{I,|I|=k}A_{I}L_{I})
+
+
+=
+\displaystyle=
+
+
+∑
+I
+A
+I
+​
+(
+δ
+~
+2
+​
+L
+I
+)
+\displaystyle\sum_{I}A_{I}(\widetilde{\delta}_{2}L_{I})
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+∑
+I
+A
+I
+​
+(
+c
+1
+​
+L
+1
++
+⋯
++
+c
+n
+​
+L
+n
+)
+×
+L
+I
+\displaystyle\sum_{I}A_{I}(c_{1}L_{1}+\cdots+c_{n}L_{n})\times L_{I}
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+∑
+J
+,
+|
+J
+|
+=
+k
++
+1
+∑
+s
+=
+1
+k
++
+1
+A
+J
+s
+^
+​
+(
+−
+1
+)
+s
+−
+1
+​
+c
+j
+s
+​
+L
+J
+\displaystyle\sum_{J,|J|=k+1}\sum_{s=1}^{k+1}A_{J_{\widehat{s}}}(-1)^{s-1}c_{j_{s}}L_{J}
+
+
+
+
+
+
+
+
+
+
+Hence, the element 
+∑
+I
+,
+|
+I
+|
+=
+k
+A
+I
+​
+L
+I
+\sum_{I,|I|=k}A_{I}L_{I}
+
+is in the kernel of 
+δ
+~
+2
+\widetilde{\delta}_{2}
+ if for any set
+
+J
+⊂
+{
+1
+,
+2
+,
+⋯
+,
+n
+}
+J\subset\{1,2,\cdots,n\}
+ with
+
+|
+J
+|
+=
+k
++
+1
+|J|=k+1
+, the following equation holds:
+
+
+
+
+
+
+
+
+
+∑
+s
+=
+1
+k
++
+1
+A
+J
+s
+^
+​
+(
+−
+1
+)
+s
+−
+1
+​
+c
+j
+s
+=
+0
+.
+\sum_{s=1}^{k+1}A_{J_{\widehat{s}}}(-1)^{s-1}c_{j_{s}}=0.
+
+
+
+
+(10.8)
+
+
+
+
+
+
+
+
+Set
+
+
+
+
+
+
+
+
+
+{
+S
+:=
+{
+i
+∈
+{
+1
+,
+2
+,
+⋯
+,
+n
+}
+∣
+c
+i
+=
+0
+}
+S
+c
+:=
+{
+1
+,
+2
+,
+⋯
+,
+n
+}
+∖
+S
+.
+\begin{cases}S:=\{i\in\{1,2,\cdots,n\}\mid c_{i}=0\}\\
+S^{c}:=\{1,2,\cdots,n\}\setminus S.\end{cases}
+
+
+
+
+(10.9)
+
+
+
+
+Then, the equation (
+10.8
+) is exactly the same equation
+as we had in Theorem 4.20 in
+
+[
+Cho
+]
+ with 
+(
+h
+i
+s
+−
+h
+0
+)
+(h_{i_{s}}-h_{0})
+ replaced by 
+c
+i
+s
+c_{i_{s}}
+.
+
+
+
+
+
+
+Hence, by applying the same method, one can show that such
+elements in the kernel of 
+δ
+~
+2
+\widetilde{\delta}_{2}
+ lies in the image of
+
+δ
+~
+2
+\widetilde{\delta}_{2}
+. This finishes the proof.
+∎
+
+
+
+
+
+
+
+
+Since for a fiber to have a non-trivial Floer cohomology is a very
+special geometric property, it seems to deserves a name to them.
+
+
+
+
+
+
+Definition 10.1
+.
+
+
+
+
+We call 
+balanced
+ a Lagrangian fiber that
+have a non-vanishing Floer cohomology.
+
+
+
+
+
+
+
+
+In the next section, we will provide a geometric description of
+balanced torus fibers.
+
+
+
+
+
+
+
+
+11. 
+Description of the balanced torus fibers
+
+
+
+
+
+In this section, we now examine the equation (
+10.6
+)
+in terms of toric geometry. In particular, in the case of no line
+bundle twisted, we provide a concrete toric description of the
+conditions for a fiber to satisfy the equation.
+
+
+
+
+
+
+For given 
+A
+∈
+i
+​
+n
+​
+t
+​
+P
+A\in intP
+, we partition 
+G
+=
+G
+⁡
+(
+Σ
+)
+=
+{
+v
+j
+}
+1
+≤
+j
+≤
+N
+G=G(\Sigma)=\{v_{j}\}_{1\leq j\leq N}
+ into the disjoint union
+
+
+
+
+
+
+
+
+
+G
+=
+∐
+μ
+G
+(
+A
+;
+μ
+)
+G=\coprod_{\mu}G_{(A;\mu)}
+
+
+
+
+
+
+where 
+G
+(
+A
+;
+μ
+)
+G_{(A;\mu)}
+ is the set of 
+v
+j
+∈
+G
+v_{j}\in G
+ with the symplectic
+area of the associated homotopy class 
+β
+j
+=
+[
+D
+⁡
+(
+v
+j
+)
+]
+∈
+π
+2
+​
+(
+X
+,
+L
+)
+\beta_{j}=[D(v_{j})]\in\pi_{2}(X,L)
+
+
+
+
+
+
+
+
+
+ω
+P
+​
+(
+β
+j
+)
+=
+μ
+\omega_{P}(\beta_{j})=\mu
+
+
+
+
+
+
+for each given positive number 
+μ
+\mu
+. Obviously 
+G
+(
+A
+;
+μ
+)
+=
+∅
+G_{(A;\mu)}=\emptyset
+ except for a finite number of values of 
+μ
+\mu
+’s
+
+
+
+
+
+
+
+
+
+0
+<
+μ
+1
+<
+μ
+2
+<
+⋯
+<
+μ
+L
+A
+0<\mu_{1}<\mu_{2}<\cdots<\mu_{L_{A}}
+
+
+
+
+
+
+and 
+1
+≤
+L
+A
+≤
+N
+1\leq L_{A}\leq N
+. Then (
+10.6
+) becomes
+
+
+
+
+
+
+
+
+
+∑
+v
+j
+∈
+G
+(
+A
+;
+μ
+ℓ
+)
+h
+v
+j
+​
+v
+j
+=
+∑
+v
+j
+∈
+G
+(
+A
+;
+μ
+ℓ
+)
+e
+i
+​
+⟨
+ν
+,
+v
+j
+⟩
+​
+v
+j
+=
+0
+\sum_{v_{j}\in G_{(A;\mu_{\ell})}}h^{v_{j}}v_{j}=\sum_{v_{j}\in G_{(A;\mu_{\ell})}}e^{i\langle\nu,v_{j}\rangle}v_{j}=0
+
+
+
+
+(11.1)
+
+
+
+
+for all 
+1
+≤
+ℓ
+≤
+L
+A
+1\leq\ell\leq L_{A}
+.
+
+
+
+
+
+
+Proposition 11.1
+.
+
+
+
+
+Assume 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+ is Fano and
+let 
+L
+=
+μ
+−
+1
+​
+(
+A
+)
+⊂
+(
+X
+Σ
+⁡
+(
+P
+)
+,
+ω
+P
+)
+L=\mu^{-1}(A)\subset(X_{\Sigma(P)},\omega_{P})
+ be a fiber
+for 
+A
+∈
+int 
+​
+P
+A\in\mbox{int }P
+ and 
+ℒ
+\mathcal{L}
+ be a flat line bundle with the
+holonomy vector 
+ν
+=
+(
+ν
+1
+,
+⋯
+,
+ν
+n
+)
+\nu=(\nu_{1},\cdots,\nu_{n})
+ such that 
+A
+A
+ and
+
+ν
+\nu
+ satisfy (
+11.1
+). Then we have the isomorphism
+
+
+
+
+
+
+
+
+
+H
+​
+F
+B
+​
+M
+​
+(
+(
+L
+,
+ℒ
+)
+,
+J
+0
+)
+≅
+H
+∗
+​
+(
+L
+,
+Λ
+n
+​
+o
+​
+v
+ℂ
+)
+.
+HF^{BM}((L,\mathcal{L});J_{0})\cong H^{*}(L;\Lambda_{nov}^{\mathbb{C}}).
+
+
+
+
+
+
+For all other cases, 
+H
+​
+F
+B
+​
+M
+​
+(
+(
+L
+,
+ℒ
+)
+,
+J
+0
+)
+HF^{BM}((L,\mathcal{L});J_{0})
+ is trivial.
+
+
+
+
+
+
+
+
+Now we specialize to the case without 
+ℒ
+\mathcal{L}
+, i.e., all
+
+h
+v
+j
+≡
+1
+h^{v_{j}}\equiv 1
+. In the remaining section, we will provide a
+more concrete description of the balanced fibers by analyzing
+(
+11.1
+) in terms of toric data.
+
+
+
+
+
+
+Note that in this case (
+11.1
+) just becomes
+
+
+
+
+
+
+
+
+
+∑
+v
+j
+∈
+G
+(
+A
+;
+μ
+ℓ
+)
+v
+j
+=
+0
+.
+\sum_{v_{j}\in G_{(A;\mu_{\ell})}}v_{j}=0.
+
+
+
+
+(11.2)
+
+
+
+
+We denote by
+
+
+
+
+
+
+
+
+
+{
+1
+,
+⋯
+,
+N
+}
+=
+∐
+ℓ
+=
+1
+L
+A
+I
+ℓ
+\{1,\cdots,N\}=\coprod_{\ell=1}^{L_{A}}I_{\ell}
+
+
+
+
+
+
+the partition of 
+{
+1
+,
+⋯
+,
+N
+}
+\{1,\cdots,N\}
+ corresponding to the partition
+of 
+G
+=
+∐
+ℓ
+=
+1
+L
+A
+G
+(
+A
+;
+μ
+ℓ
+)
+G=\coprod_{\ell=1}^{L_{A}}G_{(A;\mu_{\ell})}
+. We also denote
+
+
+
+
+
+
+
+
+
+e
+I
+ℓ
+=
+∑
+j
+∈
+I
+ℓ
+e
+j
+.
+e_{I_{\ell}}=\sum_{j\in I_{\ell}}e_{j}.
+
+
+
+
+(11.3)
+
+
+
+
+By the exact sequence
+
+
+
+
+
+
+
+
+
+0
+→
+𝕂
+→
+i
+ℤ
+N
+→
+π
+ℤ
+n
+→
+0
+0\to\mathbb{K}\stackrel{{\scriptstyle i}}{{\to}}\mathbb{Z}^{N}\stackrel{{\scriptstyle\pi}}{{\to}}\mathbb{Z}^{n}\to 0
+
+
+
+
+
+
+(
+11.2
+) implies that there exists 
+δ
+ℓ
+∈
+𝕂
+\delta_{\ell}\in\mathbb{K}
+
+such that
+
+
+
+
+
+
+
+
+
+i
+⁡
+(
+δ
+ℓ
+)
+=
+e
+I
+ℓ
+∈
+ℤ
+I
+ℓ
+i(\delta_{\ell})=e_{I_{\ell}}\in\mathbb{Z}^{I_{\ell}}
+
+
+
+
+
+
+for each 
+1
+≤
+ℓ
+≤
+L
+A
+1\leq\ell\leq L_{A}
+, where 
+ℤ
+I
+ℓ
+\mathbb{Z}^{I_{\ell}}
+ is the
+obvious product space. We denote by
+
+
+
+
+
+
+
+
+
+Δ
+ℓ
+⊂
+(
+S
+1
+)
+I
+ℓ
+\Delta_{\ell}\subset(S^{1})^{I_{\ell}}
+
+
+
+
+
+
+the obvious diagonal circle group generated by the vector
+
+e
+I
+ℓ
+∈
+ℤ
+I
+ℓ
+e_{I_{\ell}}\in\mathbb{Z}^{I_{\ell}}
+ and by 
+Δ
+\Delta
+ their products as a
+subgroup of 
+(
+S
+1
+)
+N
+(S^{1})^{N}
+. By construction, we have
+
+
+
+
+
+
+
+
+
+Δ
+⊂
+K
+\Delta\subset K
+
+
+
+
+
+
+with 
+dim
+Δ
+=
+L
+A
+≤
+dim
+K
+=
+N
+−
+n
+\dim\Delta=L_{A}\leq\dim K=N-n
+.
+
+
+
+
+
+
+We will now carry out the “reduction by stages” to describe our
+toric manifolds 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+ and the Lagrangian torus fiber 
+L
+L
+
+in a two-step process. We denote 
+δ
+=
+L
+​
+i
+​
+e
+​
+(
+Δ
+)
+\delta=Lie(\Delta)
+ and by
+
+
+
+
+
+
+
+
+
+μ
+Δ
+:
+ℂ
+N
+→
+δ
+∗
+\mu_{\Delta}:\mathbb{C}^{N}\to\delta^{*}
+
+
+
+
+
+
+the moment map of the action of 
+Δ
+\Delta
+ on 
+ℂ
+N
+\mathbb{C}^{N}
+. We denote
+
+
+
+
+
+
+
+
+
+j
+:
+Δ
+↪
+K
+(
+⊂
+(
+S
+1
+)
+N
+)
+or 
+​
+j
+:
+δ
+↪
+k
+(
+⊂
+ℝ
+N
+)
+j:\Delta\hookrightarrow K(\subset(S^{1})^{N})\quad\mbox{or }\,j:\delta\hookrightarrow k(\subset\mathbb{R}^{N})
+
+
+
+
+
+
+the inclusion homomorphism and 
+T
+Δ
+:=
+(
+S
+1
+)
+N
+/
+Δ
+T^{\Delta}:=(S^{1})^{N}/\Delta
+.
+
+
+
+
+
+
+We note that 
+(
+S
+1
+)
+N
+(S^{1})^{N}
+ acts on 
+ℂ
+N
+\mathbb{C}^{N}
+ as the direct product of
+the actions of 
+d
+ℓ
+d_{\ell}
+-dimensional torus 
+(
+S
+1
+)
+I
+ℓ
+(S^{1})^{I_{\ell}}
+ on
+
+ℂ
+I
+ℓ
+\mathbb{C}^{I_{\ell}}
+. By carrying out the 
+first
+ reduction by the
+action of 
+Δ
+\Delta
+, we have obtained the reduced space
+
+
+
+
+
+
+
+
+
+Y
+Δ
+\displaystyle Y_{\Delta}
+
+
+=
+\displaystyle=
+
+
+μ
+Δ
+−
+1
+(
+j
+∗
+(
+r
+)
+)
+/
+Δ
+≅
+ℙ
+(
+d
+1
+−
+1
+)
+×
+⋯
+×
+ℙ
+(
+d
+L
+A
+−
+1
+)
+\displaystyle\mu_{\Delta}^{-1}(j^{*}(r))/\Delta\cong\mathbb{P}^{(d_{1}-1)}\times\cdots\times\mathbb{P}^{(d_{L_{A}}-1)}
+
+
+
+
+
+
+
+
+ω
+Δ
+\displaystyle\omega_{\Delta}
+
+
+=
+\displaystyle=
+
+
+ω
+1
+⊕
+⋯
+⊕
+ω
+L
+A
+\displaystyle\omega_{1}\oplus\cdots\oplus\omega_{L_{A}}
+
+
+
+
+
+
+where we have
+
+
+
+
+
+
+
+
+
+j
+∗
+​
+(
+r
+)
+=
+∑
+ℓ
+=
+1
+L
+A
+(
+−
+λ
+I
+ℓ
+)
+​
+e
+I
+ℓ
+∗
+∈
+δ
+∗
+,
+λ
+I
+ℓ
+=
+∑
+i
+∈
+I
+ℓ
+(
+λ
+i
+)
+j^{*}(r)=\sum_{\ell=1}^{L_{A}}(-\lambda_{I_{\ell}})e_{I_{\ell}}^{*}\in\delta^{*},\quad\lambda_{I_{\ell}}=\sum_{i\in I_{\ell}}(\lambda_{i})
+
+
+
+
+
+
+with respect to the basis 
+{
+e
+I
+1
+∗
+,
+⋯
+,
+e
+I
+ℓ
+∗
+}
+\{e_{I_{1}}^{*},\cdots,e_{I_{\ell}}^{*}\}
+
+dual to the basis 
+{
+e
+I
+1
+,
+⋯
+,
+e
+I
+ℓ
+}
+\{e_{I_{1}},\cdots,e_{I_{\ell}}\}
+ of 
+δ
+\delta
+,
+and 
+ω
+ℓ
+\omega_{\ell}
+ is the Fubini-Study form on 
+ℙ
+(
+d
+ℓ
+−
+1
+)
+\mathbb{P}^{(d_{\ell}-1)}
+
+associated to the value 
+λ
+I
+ℓ
+\lambda_{I_{\ell}}
+ of the momentum
+function 
+μ
+Δ
+ℓ
+:
+ℂ
+d
+ℓ
+→
+δ
+ℓ
+∗
+≅
+ℝ
+\mu_{\Delta_{\ell}}:\mathbb{C}^{d_{\ell}}\to\delta_{\ell}^{*}\cong\mathbb{R}
+, which becomes nothing but the standard momentum function of
+the 
+S
+1
+S^{1}
+ action on 
+ℂ
+d
+ℓ
+\mathbb{C}^{d_{\ell}}
+ i.e.,
+
+
+
+
+
+
+
+
+
+z
+∈
+ℂ
+d
+ℓ
+↦
+1
+2
+​
+|
+z
+|
+2
+∈
+ℝ
+.
+z\in\mathbb{C}^{d_{\ell}}\mapsto\frac{1}{2}|z|^{2}\in\mathbb{R}.
+
+
+
+
+
+
+
+
+
+
+Furthermore the residual torus 
+T
+Δ
+=
+(
+S
+1
+)
+N
+/
+Δ
+T^{\Delta}=(S^{1})^{N}/\Delta
+ is the
+direct product
+
+
+
+
+
+
+
+
+
+T
+Δ
+=
+∏
+ℓ
+T
+Δ
+ℓ
+T^{\Delta}=\prod_{\ell}T^{\Delta_{\ell}}
+
+
+
+
+
+
+with 
+T
+Δ
+ℓ
+:=
+(
+S
+1
+)
+I
+ℓ
+/
+Δ
+ℓ
+T^{\Delta_{\ell}}:=(S^{1})^{I_{\ell}}/\Delta_{\ell}
+, and
+canonically acts on the reduced space 
+Y
+Δ
+Y_{\Delta}
+ as the direct
+product action of the standard torus action of 
+T
+Δ
+ℓ
+≅
+(
+S
+1
+)
+d
+ℓ
+/
+Δ
+ℓ
+T^{\Delta_{\ell}}\cong(S^{1})^{d_{\ell}}/\Delta_{\ell}
+ on 
+ℙ
+(
+d
+ℓ
+−
+1
+)
+\mathbb{P}^{(d_{\ell}-1)}
+. We
+denote
+
+
+
+
+
+
+
+
+
+t
+Δ
+ℓ
+=
+L
+​
+i
+​
+e
+​
+(
+(
+S
+1
+)
+I
+ℓ
+/
+Δ
+ℓ
+)
+≅
+ℝ
+(
+d
+ℓ
+−
+1
+)
+.
+t^{\Delta_{\ell}}=Lie((S^{1})^{I_{\ell}}/\Delta_{\ell})\cong\mathbb{R}^{(d_{\ell}-1)}.
+
+
+
+
+
+
+This action of the torus 
+T
+Δ
+ℓ
+T^{\Delta_{\ell}}
+ on 
+ℙ
+(
+d
+ℓ
+−
+1
+)
+\mathbb{P}^{(d_{\ell}-1)}
+
+naturally extends to the action of the product
+
+
+
+
+
+
+
+
+
+U
+Δ
+:=
+∏
+ℓ
+U
+⁡
+(
+d
+ℓ
+)
+U^{\Delta}:=\prod_{\ell}U(d_{\ell})
+
+
+
+
+
+
+as the Kähler isometry with respect to the canonical complex and
+symplectic structures induced from the ones on 
+Y
+Δ
+=
+μ
+Δ
+−
+1
+​
+(
+j
+∗
+​
+(
+r
+)
+)
+/
+Δ
+Y_{\Delta}=\mu_{\Delta}^{-1}(j^{*}(r))/\Delta
+.
+
+
+
+
+
+
+Now the quotient group 
+K
+/
+Δ
+:=
+K
+Δ
+K/\Delta:=K_{\Delta}
+ acts on 
+Y
+Δ
+Y_{\Delta}
+.
+We denote its moment map by
+
+
+
+
+
+
+
+
+
+μ
+K
+Δ
+:
+Y
+Δ
+→
+k
+Δ
+∗
+\mu_{K_{\Delta}}:Y_{\Delta}\to k_{\Delta}^{*}
+
+
+
+
+
+
+and the natural projection 
+K
+→
+K
+Δ
+K\to K_{\Delta}
+ by 
+π
+Δ
+\pi_{\Delta}
+. Then
+we have the identity
+
+
+
+
+
+
+
+
+
+π
+Δ
+∗
+∘
+μ
+K
+Δ
+=
+μ
+K
+.
+\pi_{\Delta}^{*}\circ\mu_{K_{\Delta}}=\mu_{K}.
+
+
+
+
+
+
+and the 
+second
+ reduction provides the description of
+
+(
+X
+Σ
+⁡
+(
+P
+)
+,
+ω
+P
+)
+(X_{\Sigma(P)},\omega_{P})
+ as the reduced space
+
+
+
+
+
+
+
+
+
+X
+Σ
+⁡
+(
+P
+)
+≅
+μ
+K
+Δ
+−
+1
+​
+(
+s
+)
+/
+K
+Δ
+X_{\Sigma(P)}\cong\mu_{K_{\Delta}}^{-1}(s)/K_{\Delta}
+
+
+
+
+
+
+where 
+s
+∈
+k
+Δ
+∗
+s\in k_{\Delta}^{*}
+ such that 
+π
+Δ
+∗
+​
+(
+s
+)
+=
+r
+\pi_{\Delta}^{*}(s)=r
+.
+
+
+
+
+
+
+In terms of this identification, the Lagrangian torus 
+L
+=
+μ
+−
+1
+​
+(
+A
+)
+,
+A
+=
+(
+a
+1
+,
+⋯
+,
+a
+n
+)
+L=\mu^{-1}(A),\,A=(a_{1},\cdots,a_{n})
+ can be written as
+
+
+
+
+
+
+
+
+
+μ
+T
+Δ
+−
+1
+(
+A
+1
+,
+⋯
+,
+A
+L
+A
+)
+/
+K
+Δ
+≅
+(
+μ
+T
+Δ
+1
+−
+1
+(
+A
+1
+)
+×
+⋯
+×
+μ
+T
+Δ
+L
+A
+−
+1
+(
+A
+L
+A
+)
+)
+/
+K
+Δ
+\mu_{T^{\Delta}}^{-1}(A^{1},\cdots,A^{L_{A}})/K_{\Delta}\cong\Big(\mu_{T^{\Delta_{1}}}^{-1}(A^{1})\times\cdots\times\mu_{T^{\Delta_{L_{A}}}}^{-1}(A^{L_{A}})\Big)/K_{\Delta}
+
+
+
+
+
+
+where 
+A
+ℓ
+∈
+(
+t
+Δ
+ℓ
+)
+∗
+A^{\ell}\in(t^{\Delta_{\ell}})^{*}
+ and 
+(
+A
+1
+,
+⋯
+,
+A
+L
+A
+)
+∈
+⊕
+ℓ
+(
+t
+Δ
+ℓ
+)
+∗
+(A^{1},\cdots,A^{L_{A}})\in\oplus_{\ell}(t^{\Delta_{\ell}})^{*}
+ and
+
+
+
+
+
+
+
+
+
+μ
+T
+Δ
+ℓ
+:
+ℙ
+(
+d
+ℓ
+−
+1
+)
+→
+(
+t
+Δ
+ℓ
+)
+∗
+≅
+ℝ
+(
+d
+ℓ
+−
+1
+)
+\mu_{T^{\Delta_{\ell}}}:\mathbb{P}^{(d_{\ell}-1)}\to(t^{\Delta_{\ell}})^{*}\cong\mathbb{R}^{(d_{\ell}-1)}
+
+
+
+
+
+
+is the standard moment map on 
+ℙ
+(
+d
+ℓ
+−
+1
+)
+\mathbb{P}^{(d_{\ell}-1)}
+ of the action by
+the torus 
+T
+Δ
+ℓ
+T^{\Delta_{\ell}}
+. Here 
+(
+A
+1
+,
+⋯
+,
+A
+L
+A
+)
+=
+π
+∗
+​
+(
+A
+)
+(A^{1},\cdots,A^{L_{A}})=\pi^{*}(A)
+ where
+
+
+
+
+
+
+
+
+
+π
+:
+T
+Δ
+=
+(
+S
+1
+)
+N
+/
+Δ
+→
+(
+S
+1
+)
+N
+/
+Δ
+K
+/
+Δ
+≅
+(
+S
+1
+)
+N
+/
+K
+=
+T
+n
+.
+\pi:T^{\Delta}=(S^{1})^{N}/\Delta\to\frac{(S^{1})^{N}/\Delta}{K/\Delta}\cong(S^{1})^{N}/K=T^{n}.
+
+
+
+
+
+
+By the symmetry consideration, it follows that
+
+μ
+T
+Δ
+ℓ
+−
+1
+​
+(
+A
+ℓ
+)
+\mu_{T^{\Delta_{\ell}}}^{-1}(A^{\ell})
+ is the Clifford torus of
+
+ℙ
+(
+d
+ℓ
+−
+1
+)
+\mathbb{P}^{(d_{\ell}-1)}
+.
+
+
+
+
+
+
+We summarize the above discussion into the following theorem
+
+
+
+
+
+
+Theorem 11.2
+.
+
+
+
+
+Let 
+X
+Σ
+⁡
+(
+P
+)
+=
+μ
+−
+1
+​
+(
+r
+)
+/
+K
+X_{\Sigma(P)}=\mu^{-1}(r)/K
+ be a Fano
+toric manifold with the canonical symplectic form 
+ω
+P
+\omega_{P}
+. Then
+each balanced Lagrangian torus fiber in 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+ has the
+form
+
+
+
+
+
+
+
+
+
+L
+≅
+(
+L
+1
+×
+⋯
+×
+L
+L
+A
+)
+/
+K
+Δ
+⊂
+μ
+K
+Δ
+−
+1
+(
+s
+)
+/
+K
+Δ
+≅
+X
+Σ
+⁡
+(
+P
+)
+L\cong(L_{1}\times\cdots\times L_{L_{A}})/K_{\Delta}\subset\mu_{K_{\Delta}}^{-1}(s)/K_{\Delta}\cong X_{\Sigma(P)}
+
+
+
+
+
+
+where 
+K
+Δ
+=
+K
+/
+Δ
+K_{\Delta}=K/\Delta
+ and 
+L
+ℓ
+L_{\ell}
+ is the Clifford torus of
+
+(
+ℙ
+(
+d
+ℓ
+−
+1
+)
+,
+ω
+ℓ
+)
+(\mathbb{P}^{(d_{\ell}-1)},\omega_{\ell})
+ with 
+ω
+ℓ
+\omega_{\ell}
+ the
+Fubini-Study form associated to the normalization
+
+
+
+
+
+
+
+
+
+ℙ
+d
+ℓ
+−
+1
+=
+μ
+Δ
+ℓ
+−
+1
+​
+(
+−
+λ
+I
+ℓ
+)
+/
+S
+1
+,
+λ
+I
+ℓ
+=
+∑
+i
+∈
+I
+ℓ
+λ
+i
+.
+\mathbb{P}^{d_{\ell}-1}=\mu_{\Delta_{\ell}}^{-1}(-\lambda_{I_{\ell}})/S^{1},\quad\lambda_{I_{\ell}}=\sum_{i\in I_{\ell}}\lambda_{i}.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+12. 
+Hori-Vafa’s B-Model Calculation
+
+
+
+
+
+In this section and the next, we will relate the equation
+(
+10.6
+) with the critical point equation of the
+superpotential of the Landau-Ginzburg mirror to the toric manifold
+
+(
+X
+Σ
+⁡
+(
+P
+)
+,
+ω
+P
+)
+(X_{\Sigma(P)},\omega_{P})
+, after substituting 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+. We will closely follow the notations from [HV] with few
+minor exceptions, and exclusively use convention that the letter
+
+i
+i
+ runs over 
+1
+,
+⋯
+,
+N
+1,\cdots,N
+, 
+a
+a
+ over 
+1
+,
+⋯
+,
+k
+(
+=
+N
+−
+n
+)
+1,\cdots,k(=N-n)
+ and
+
+α
+\alpha
+ over 
+1
+,
+⋯
+,
+n
+1,\cdots,n
+.
+
+
+
+
+
+
+In this section, we first describe the prediction of Floer
+cohomology by Hori via the mirror symmetry correspondence from
+Hori and Vafa 
+[
+HV
+]
+ or Hori 
+[
+H
+]
+.
+
+
+
+
+
+
+Suppose the 
+k
+k
+-dimensional torus 
+K
+=
+(
+S
+1
+)
+k
+K=(S^{1})^{k}
+ acts on 
+ℂ
+N
+\mathbb{C}^{N}
+ as
+follows.
+
+
+
+
+
+
+
+
+
+(
+e
+i
+​
+θ
+1
+,
+⋯
+,
+e
+i
+​
+θ
+k
+)
+⋅
+(
+z
+1
+,
+⋯
+,
+z
+N
+)
+=
+(
+∑
+a
+=
+1
+k
+e
+i
+​
+Q
+1
+​
+a
+​
+θ
+a
+​
+z
+1
+,
+⋯
+,
+∑
+a
+=
+1
+k
+e
+i
+​
+Q
+N
+​
+a
+​
+θ
+a
+​
+z
+N
+)
+(e^{i\theta_{1}},\cdots,e^{i\theta_{k}})\cdot(z_{1},\cdots,z_{N})=(\sum_{a=1}^{k}e^{iQ_{1a}\theta_{a}}z_{1},\cdots,\sum_{a=1}^{k}e^{iQ_{Na}\theta_{a}}z_{N})
+
+
+
+
+
+
+The moment map of this action is given by
+
+
+
+
+
+
+
+
+
+μ
+:
+ℂ
+N
+→
+(
+ℝ
+k
+)
+∗
+\mu:\mathbb{C}^{N}\to(\mathbb{R}^{k})^{*}
+
+
+
+
+
+
+
+
+
+
+
+
+
+(
+z
+1
+,
+⋯
+,
+z
+N
+)
+↦
+1
+2
+​
+(
+∑
+i
+Q
+i
+​
+1
+​
+|
+z
+i
+|
+2
+,
+⋯
+,
+∑
+i
+Q
+i
+​
+k
+​
+|
+z
+i
+|
+2
+)
+(z_{1},\cdots,z_{N})\mapsto\frac{1}{2}(\sum_{i}Q_{i1}|z_{i}|^{2},\cdots,\sum_{i}Q_{ik}|z_{i}|^{2})
+
+
+
+
+
+
+(See section 
+3
+ for more detailed discussion on
+this). Now we consider the quotient 
+μ
+−
+1
+​
+(
+r
+)
+/
+K
+\mu^{-1}(r)/K
+ as toric
+manifolds where 
+r
+=
+(
+r
+1
+,
+⋯
+,
+r
+k
+)
+r=(r_{1},\cdots,r_{k})
+ lies in 
+(
+ℝ
+k
+)
+∗
+(\mathbb{R}^{k})^{*}
+.
+
+
+
+
+
+
+With some physical arguments, Hori and Vafa [HV] introduce the
+dual geometry by introducing periodic variables 
+Y
+i
+,
+i
+=
+1
+,
+⋯
+,
+N
+Y_{i},i=1,\cdots,N
+ with 
+Y
+i
+≡
+Y
+i
++
+2
+​
+π
+​
+i
+Y_{i}\equiv Y_{i}+2\pi i
+ such that for
+
+a
+=
+1
+,
+⋯
+,
+k
+a=1,\cdots,k
+,
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+​
+Y
+i
+=
+t
+a
+\sum_{i=1}^{N}Q_{ia}Y_{i}=t_{a}
+
+
+
+
+(12.1)
+
+
+
+
+where 
+t
+a
+=
+r
+a
+−
+i
+​
+θ
+a
+t_{a}=r_{a}-i\theta_{a}
+.
+
+
+
+
+
+
+Remark 12.1
+.
+
+
+
+
+Here we consider the case where the B-field is zero
+
+
+
+
+
+
+
+
+The real part of 
+Y
+i
+Y_{i}
+ represents the position of the Lagrangian
+torus fiber and imaginary part represents the holonomy of the line
+bundle on this torus fiber. And one considers the superpotential
+
+
+
+
+
+
+
+
+
+W
+:=
+∑
+i
+=
+1
+N
+e
+−
+Y
+i
+.
+W:=\sum_{i=1}^{N}e^{-Y_{i}}.
+
+
+
+
+(12.2)
+
+
+
+
+The critical points of the superpotential correspond to specific
+fibers and holonomies whose Floer cohomology are non-vanishing.
+
+
+
+
+
+
+
+For a given 
+Q
+Q
+, we consider the equation
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+v
+i
+​
+Q
+i
+​
+a
+=
+0
+,
+v
+i
+∈
+ℤ
+.
+\sum_{i=1}^{N}v_{i}Q_{ia}=0,\quad v_{i}\in\mathbb{Z}.
+
+
+
+
+(12.3)
+
+
+
+
+The space of solutions of (
+12.3
+) form an integral lattice
+of rank 
+n
+=
+N
+−
+k
+n=N-k
+ in 
+ℝ
+N
+\mathbb{R}^{N}
+. We denote a 
+ℤ
+\mathbb{Z}
+-basis of this
+lattice by 
+{
+v
+α
+}
+1
+≤
+α
+≤
+n
+⊂
+ℝ
+N
+\{v^{\alpha}\}_{1\leq\alpha\leq n}\subset\mathbb{R}^{N}
+
+with
+
+
+
+
+
+
+
+
+
+v
+α
+=
+(
+v
+1
+α
+,
+⋯
+,
+v
+N
+α
+)
+v^{\alpha}=(v^{\alpha}_{1},\cdots,v^{\alpha}_{N})
+
+
+
+
+
+
+each of them satisfying
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+v
+i
+α
+​
+Q
+i
+​
+a
+=
+0
+.
+\sum_{i=1}^{N}v_{i}^{\alpha}Q_{ia}=0.
+
+
+
+
+(12.4)
+
+
+
+
+Therefore the general solutions for the constraint equation
+
+∑
+i
+Q
+i
+​
+a
+​
+Y
+i
+=
+t
+a
+\sum_{i}Q_{ia}Y_{i}=t_{a}
+ have the form
+
+
+
+
+
+
+
+
+
+Y
+i
+=
+∑
+α
+=
+1
+n
+v
+i
+α
+​
+Θ
+α
++
+y
+i
+Y_{i}=\sum_{\alpha=1}^{n}v_{i}^{\alpha}\Theta_{\alpha}+y_{i}
+
+
+
+
+(12.5)
+
+
+
+
+with 
+n
+=
+N
+−
+k
+n=N-k
+ periodic variables 
+Θ
+α
+\Theta_{\alpha}
+ (
+mod
+2
+​
+π
+​
+i
+\mod 2\pi i
+)
+where 
+y
+=
+(
+y
+1
+,
+⋯
+,
+y
+N
+)
+y=(y_{1},\cdots,y_{N})
+ is a special solution of
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+​
+Y
+i
+=
+t
+a
+.
+\sum_{i=1}^{N}Q_{ia}Y_{i}=t_{a}.
+
+
+
+
+
+
+(In [HV], the letters 
+t
+i
+t_{i}
+’s are used for 
+y
+i
+y_{i}
+’s which is
+somewhat confusing with the other usage of 
+t
+a
+t_{a}
+’s.)
+
+
+
+
+
+
+Now the superpotential (
+12.2
+) of the mirror theory
+can be expressed as
+
+
+
+
+
+
+
+
+
+W
+=
+∑
+i
+=
+1
+N
+exp
+⁡
+(
+−
+y
+i
+−
+⟨
+Θ
+,
+v
+i
+⟩
+)
+,
+W=\sum_{i=1}^{N}\exp(-y_{i}-\langle\Theta,v_{i}\rangle),
+
+
+
+
+(12.6)
+
+
+
+
+where
+
+
+
+
+
+
+
+
+
+v
+i
+:=
+(
+v
+i
+1
+,
+v
+i
+2
+,
+⋯
+,
+v
+i
+n
+)
+∈
+ℝ
+n
+≅
+N
+ℝ
+v_{i}:=(v_{i}^{1},v_{i}^{2},\cdots,v_{i}^{n})\in\mathbb{R}^{n}\cong N_{\mathbb{R}}
+
+
+
+
+
+
+and 
+⟨
+Θ
+,
+v
+i
+⟩
+\langle\Theta,v_{i}\rangle
+ is the short hand notation for
+
+∑
+α
+=
+1
+n
+v
+i
+α
+​
+Θ
+α
+\sum_{\alpha=1}^{n}v_{i}^{\alpha}\Theta_{\alpha}
+. Note that the
+condition 
+∂
+W
+∂
+Θ
+α
+=
+0
+\frac{\partial W}{\partial\Theta_{\alpha}}=0
+ is the
+same as
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+e
+−
+Y
+i
+⋅
+v
+i
+α
+=
+∑
+i
+=
+1
+N
+exp
+⁡
+(
+−
+y
+i
+−
+⟨
+Θ
+,
+v
+i
+⟩
+)
+⋅
+v
+i
+α
+=
+0
+\sum_{i=1}^{N}e^{-Y_{i}}\cdot v_{i}^{\alpha}=\sum_{i=1}^{N}\exp(-y_{i}-\langle\Theta,v_{i}\rangle)\cdot v_{i}^{\alpha}=0
+
+
+
+
+(12.7)
+
+
+
+
+for 
+α
+=
+1
+,
+⋯
+,
+n
+\alpha=1,\cdots,n
+. One can already see the similarity
+between equation (
+10.6
+) and the equation
+(
+12.7
+). In the next section, we show that two
+equations indeed coincide, if we substitute
+
+
+
+
+
+
+
+
+
+T
+2
+​
+π
+=
+e
+−
+1
+,
+and then
+y
+i
+=
+−
+λ
+i
+.
+T^{2\pi}=e^{-1},\quad\mbox{and then}\quad y_{i}=-\lambda_{i}.
+
+
+
+
+
+
+
+
+
+
+
+
+13. 
+Equivalence when 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+
+
+
+
+
+In this section, we show that our calculation of
+the (Bott-Morse) Floer cohomology indeed verifies the mirror
+symmetry prediction made by Hori-Vafa’s 
+B
+B
+-model calculation.
+More precisely, the condition 
+(
+10.6
+)
+(\ref{holboundary})
+ to have
+non-vanishing Floer cohomology with 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+ exactly
+corresponds to the critical points of the superpotential, with a
+canonical definition of the variables 
+Y
+i
+Y_{i}
+’s.
+
+
+
+
+
+
+To see the correspondence for the compact toric manifold
+
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+, we define 
+Y
+i
+Y_{i}
+ as follows:
+
+
+
+
+
+
+Definition 13.1
+.
+
+
+
+
+For 
+i
+=
+1
+,
+⋯
+,
+N
+i=1,\cdots,N
+, define 
+Y
+i
+∈
+ℝ
+×
+i
+⁡
+(
+ℝ
+/
+2
+​
+π
+​
+ℤ
+)
+Y_{i}\in\mathbb{R}\times i(\mathbb{R}/2\pi\mathbb{Z})
+
+as
+
+
+
+
+
+
+
+
+
+{
+R
+​
+e
+​
+(
+Y
+i
+)
+=
+A
+​
+r
+​
+e
+​
+a
+​
+(
+β
+i
+)
+/
+2
+​
+π
+I
+​
+m
+​
+(
+Y
+i
+)
+=
+i
+​
+log
+⁡
+(
+h
+v
+i
+)
+=
+−
+⟨
+ν
+,
+v
+i
+⟩
+​
+mod
+​
+ 2
+​
+π
+\begin{cases}Re(Y_{i})=Area(\beta_{i})/2\pi\\
+Im(Y_{i})=i\log(h^{v_{i}})=-\langle\nu,v_{i}\rangle\;\;\textrm{mod}\;2\pi\end{cases}
+
+
+
+
+(13.1)
+
+
+
+
+where 
+v
+i
+v_{i}
+’s are the generators of the one dimensional cones of
+the fan 
+Σ
+\Sigma
+ associated the toric manifold 
+X
+Σ
+⁡
+(
+P
+)
+X_{\Sigma(P)}
+
+as in section 
+2
+ and
+
+β
+i
+∈
+π
+2
+​
+(
+X
+,
+L
+)
+\beta_{i}\in\pi_{2}(X,L)
+ is its associated homology class,
+and 
+ν
+\nu
+ is the holonomy vector of the
+flat line bundle 
+ℒ
+\mathcal{L}
+ defined in (
+10.3
+).
+
+
+
+
+
+
+
+
+Then it follows from Theorem 
+8.1
+ that
+
+
+
+
+
+
+
+
+
+Y
+i
+=
+(
+⟨
+A
+,
+v
+i
+⟩
+−
+λ
+i
+)
+−
+i
+⁡
+⟨
+ν
+,
+v
+i
+⟩
+=
+⟨
+A
+−
+i
+​
+ν
+,
+v
+i
+⟩
+−
+λ
+i
+Y_{i}=(\langle A,v_{i}\rangle-\lambda_{i})-i\langle\nu,v_{i}\rangle=\langle A-i\nu,v_{i}\rangle-\lambda_{i}
+
+
+
+
+(13.2)
+
+
+
+
+and hence
+
+
+
+
+
+
+
+
+
+e
+−
+Y
+i
+\displaystyle e^{-Y_{i}}
+
+
+=
+\displaystyle=
+
+
+e
+−
+(
+⟨
+A
+−
+i
+​
+ν
+,
+v
+i
+⟩
+−
+λ
+i
+)
+or
+\displaystyle e^{-(\langle A-i\nu,v_{i}\rangle-\lambda_{i})}\quad\mbox{or}
+
+
+
+
+(13.3)
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+h
+v
+i
+​
+e
+−
+(
+⟨
+A
+,
+v
+i
+⟩
+−
+λ
+i
+)
+.
+\displaystyle h^{v_{i}}e^{-(\langle A,v_{i}\rangle-\lambda_{i})}.
+
+
+
+
+(13.4)
+
+
+
+
+
+
+
+
+Consider the choice of 
+t
+a
+t_{a}
+’s given by the real numbers
+
+
+
+
+
+
+
+
+
+t
+a
+=
+−
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+λ
+i
+t_{a}=-\sum_{i=1}^{N}Q_{ia}\lambda_{i}
+
+
+
+
+
+
+for 
+a
+=
+1
+,
+⋯
+,
+N
+−
+n
+a=1,\cdots,N-n
+. Then by the choice of 
+t
+a
+t_{a}
+’s,
+
+
+
+
+
+
+
+
+
+y
+i
+=
+−
+λ
+i
+,
+i
+=
+1
+,
+⋯
+,
+N
+y_{i}=-\lambda_{i},\quad i=1,\cdots,N
+
+
+
+
+
+
+is a special solution of (
+12.1
+).
+
+
+
+
+
+
+Proposition 13.1
+.
+
+
+
+
+For any vectors 
+A
+A
+ and 
+ν
+\nu
+ above,
+
+Y
+i
+Y_{i}
+’s defined by (
+13.2
+) satisfy the constraint equation
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+​
+Y
+i
+=
+t
+a
+​
+for each
+​
+a
+=
+1
+,
+⋯
+,
+N
+−
+n
+.
+\sum_{i=1}^{N}Q_{ia}Y_{i}=t_{a}\;\;\mbox{for each}\;a=1,\cdots,N-n.
+
+
+
+
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+First note that we have the following equality from the exact
+sequence (
+2.1
+) or equation (
+12.4
+)
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+​
+v
+i
+α
+=
+0
+ for all 
+​
+α
+,
+\sum_{i=1}^{N}Q_{ia}v_{i}^{\alpha}=0\quad\mbox{ for all }\,\,\alpha,
+
+
+
+
+
+
+and so we have
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+​
+v
+i
+=
+0
+.
+\sum_{i=1}^{N}Q_{ia}v_{i}=0.
+
+
+
+
+(13.5)
+
+
+
+
+From this, we derive
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+​
+Y
+i
+\displaystyle\sum_{i=1}^{N}Q_{ia}Y_{i}
+
+
+=
+\displaystyle=
+
+
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+​
+(
+⟨
+A
+−
+i
+​
+ν
+,
+v
+i
+⟩
+−
+λ
+i
+)
+\displaystyle\sum_{i=1}^{N}Q_{ia}(\langle A-i\nu,v_{i}\rangle-\lambda_{i})
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+⟨
+A
+−
+i
+​
+ν
+,
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+​
+v
+i
+⟩
+−
+∑
+i
+=
+1
+N
+Q
+i
+​
+a
+​
+λ
+i
+\displaystyle\langle A-i\nu,\sum_{i=1}^{N}Q_{ia}v_{i}\rangle-\sum_{i=1}^{N}Q_{ia}\lambda_{i}
+
+
+
+
+
+
+
+
+
+
+=
+\displaystyle=
+
+
+0
++
+t
+a
+=
+t
+a
+\displaystyle 0+t_{a}=t_{a}
+
+
+
+
+
+
+which finishes the proof.
+∎
+
+
+
+
+
+
+
+
+Now identifying the variable 
+Θ
+\Theta
+
+
+
+
+
+
+
+
+
+Θ
+=
+A
+−
+i
+​
+ν
+,
+\Theta=A-i\nu,
+
+
+
+
+
+
+Y
+i
+Y_{i}
+’s defined in (
+13.2
+) coincide with (
+12.5
+).
+
+
+
+
+
+
+Now, it remains to show that the condition (
+10.6
+) to
+have non-vanishing Floer cohomology corresponds to the critical
+points of the superpotential 
+W
+=
+∑
+i
+=
+1
+N
+e
+−
+Y
+i
+W=\sum_{i=1}^{N}e^{-Y_{i}}
+, if we
+substitute 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+.
+
+
+
+
+
+
+Proposition 13.2
+.
+
+
+
+
+The 
+Θ
+=
+A
+−
+i
+​
+ν
+\Theta=A-i\nu
+ is a critical point of the superpotential
+
+W
+W
+ if and only if 
+A
+A
+ and 
+ν
+\nu
+ (or 
+h
+v
+i
+h^{v_{i}}
+’s) satisfy
+(
+10.6
+), i.e., 
+δ
+2
+​
+⟨
+p
+​
+t
+⟩
+=
+0
+\delta_{2}\langle pt\rangle=0
+.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+The condition (
+10.6
+)
+
+
+
+
+
+
+
+
+
+∑
+i
+h
+v
+i
+​
+T
+2
+​
+π
+​
+(
+⟨
+A
+,
+v
+i
+⟩
+−
+λ
+i
+)
+⋅
+v
+i
+=
+0
+\sum_{i}h^{v_{i}}T^{2\pi(\langle A,v_{i}\rangle-\lambda_{i})}\cdot v_{i}=0
+
+
+
+
+
+
+becomes the following equation, after we substitute 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+:
+
+
+
+
+
+
+
+
+
+∑
+i
+h
+v
+i
+​
+e
+−
+(
+⟨
+A
+,
+v
+i
+⟩
+−
+λ
+i
+)
+⋅
+v
+i
+=
+0
+.
+\sum_{i}h^{v_{i}}e^{-(\langle A,v_{i}\rangle-\lambda_{i})}\cdot v_{i}=0.
+
+
+
+
+(13.6)
+
+
+
+
+Then from (
+13.4
+) and from the choice 
+y
+j
+=
+−
+λ
+j
+y_{j}=-\lambda_{j}
+,
+the above equation is same as
+
+
+
+
+
+
+
+
+
+∑
+i
+e
+−
+Y
+i
+​
+v
+i
+α
+=
+0
+​
+∀
+α
+,
+\sum_{i}e^{-Y_{i}}v_{i}^{\alpha}=0\;\;\forall\;\alpha,
+
+
+
+
+(13.7)
+
+
+
+
+which is precisely the condition for 
+Y
+i
+Y_{i}
+ to be the critical
+points of the superpotential 
+W
+W
+ as in the equation
+(
+12.7
+).
+∎
+
+
+
+
+
+
+
+
+
+
+14. 
+Examples
+
+
+
+
+
+14.1. 
+The complex projective space 
+ℙ
+2
+\mathbb{P}^{2}
+
+
+
+
+
+This example is taken from [Cho]. We consider 
+ℙ
+2
+\mathbb{P}^{2}
+ associated
+with the moment polytope 
+P
+P
+ defined by
+
+
+
+
+
+
+
+
+
+{
+⟨
+x
+,
+(
+1
+,
+0
+)
+⟩
+≥
+0
+⟨
+x
+,
+(
+0
+,
+1
+)
+⟩
+≥
+0
+⟨
+x
+,
+(
+−
+1
+,
+−
+1
+)
+⟩
+≥
+r
+\begin{cases}\langle x,(1,0)\rangle\geq 0\\
+\langle x,(0,1)\rangle\geq 0\\
+\langle x,(-1,-1)\rangle\geq r\end{cases}
+
+
+
+
+(14.1)
+
+
+
+
+Let 
+(
+a
+1
+,
+a
+2
+)
+∈
+int
+​
+(
+P
+)
+(a_{1},a_{2})\in\mbox{int}(P)
+. For the Lagrangian submanifold
+
+L
+:=
+μ
+T
+−
+1
+​
+(
+a
+1
+,
+a
+2
+)
+L:=\mu_{T}^{-1}(a_{1},a_{2})
+, there exist three Maslov index 2 discs
+(up to 
+A
+​
+u
+​
+t
+​
+(
+D
+2
+)
+Aut(D^{2})
+) with boundary in 
+L
+L
+.
+It is not hard to check that
+its moment map 
+μ
+T
+\mu_{T}
+ trajectories are in fact straight lines. To
+find the torus fiber whose Floer cohomology is non-vanishing, we
+check the condition (
+10.6
+).
+
+
+
+
+
+
+
+
+
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+=
+h
+1
+​
+T
+2
+​
+π
+​
+a
+1
+​
+(
+1
+,
+0
+)
++
+h
+2
+​
+T
+2
+​
+π
+​
+a
+2
+​
+(
+0
+,
+1
+)
++
+h
+1
+−
+1
+​
+h
+2
+−
+1
+​
+T
+2
+​
+π
+​
+(
+−
+a
+1
+−
+a
+2
++
+r
+)
+​
+(
+−
+1
+,
+−
+1
+)
+=
+0
+\delta_{2}(\langle pt\rangle)=h_{1}T^{2\pi a_{1}}(1,0)+h_{2}T^{2\pi a_{2}}(0,1)+h_{1}^{-1}h_{2}^{-1}T^{2\pi(-a_{1}-a_{2}+r)}(-1,-1)=0
+
+
+
+
+(14.2)
+
+
+
+
+Since 
+h
+i
+∈
+U
+⁡
+(
+1
+)
+h_{i}\in U(1)
+, we have
+
+
+
+
+
+
+
+
+
+{
+h
+1
+=
+h
+1
+−
+1
+​
+h
+2
+−
+2
+a
+1
+=
+−
+a
+1
+−
+a
+2
++
+r
+\begin{cases}h_{1}=h_{1}^{-1}h_{2}^{-2}\\
+a_{1}=-a_{1}-a_{2}+r\end{cases}
+
+
+
+
+(14.3)
+
+
+
+
+
+
+
+
+
+
+
+{
+h
+2
+=
+h
+1
+−
+1
+​
+h
+2
+−
+2
+a
+2
+=
+−
+a
+1
+−
+a
+2
++
+r
+\begin{cases}h_{2}=h_{1}^{-1}h_{2}^{-2}\\
+a_{2}=-a_{1}-a_{2}+r\end{cases}
+
+
+
+
+(14.4)
+
+
+
+
+Hence, we have
+
+
+
+
+
+
+
+
+
+a
+1
+=
+a
+2
+=
+r
+/
+3
+,
+a_{1}=a_{2}=r/3,
+
+
+
+
+
+
+
+
+
+
+
+
+
+h
+1
+=
+h
+2
+​
+and
+​
+h
+1
+3
+=
+1
+h_{1}=h_{2}\;\;\textrm{and}\;\;h_{1}^{3}=1
+
+
+
+
+
+
+The Lagrangian fiber 
+μ
+T
+−
+1
+​
+(
+r
+/
+3
+,
+r
+/
+3
+)
+\mu_{T}^{-1}(r/3,r/3)
+ is called the
+the 
+Clifford torus
+ and
+the holonomies 
+(
+h
+1
+,
+h
+2
+)
+(h_{1},h_{2})
+ of the line bundle 
+ℒ
+\mathcal{L}
+ for the
+non-vanishing Floer cohomologies on the Clifford torus are
+
+
+
+
+
+
+
+
+
+(
+1
+,
+1
+)
+,
+(
+e
+2
+​
+π
+​
+i
+/
+3
+,
+e
+2
+​
+π
+​
+i
+/
+3
+)
+,
+(
+e
+4
+​
+π
+​
+i
+/
+3
+,
+e
+4
+​
+π
+​
+i
+/
+3
+)
+(1,1),(e^{2\pi i/3},e^{2\pi i/3}),(e^{4\pi i/3},e^{4\pi i/3})
+
+
+
+
+
+
+
+
+
+
+
+
+14.2. 
+Hirzebruch surfaces 
+F
+c
+F_{c}
+
+
+
+
+
+This example illustrates well the difference between the actual
+Floer cohomology with 
+Λ
+n
+​
+o
+​
+v
+\Lambda_{nov}
+-coefficient and the Floer
+cohomology with the parameter value 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+. The latter
+was predicted by Hori-Vafa 
+[
+HV
+]
+ by the B-model
+calculation. However the latter version of the Floer cohomology is
+
+not
+ invariant under the Hamiltonian isotopy of the
+Lagrangian torus fiber while the former version is so. The latter
+Floer cohomology has Euler number of fibers whose Floer cohomology
+is non-vanishing for toric Fano manifolds (
+[
+HV
+]
+),
+especially there exists four such fibers for Hirzebruch surfaces
+
+F
+1
+F_{1}
+ and 
+F
+2
+F_{2}
+. But we will show that the former version has 
+no
+ fiber whose Floer cohomology is non-vanishing.
+
+
+
+
+
+
+We start with the example 
+F
+1
+F_{1}
+.
+We consider 
+F
+1
+F_{1}
+ associated with the moment polytope 
+P
+1
+P_{1}
+
+defined by
+
+
+
+
+
+
+
+
+
+{
+⟨
+x
+,
+(
+1
+,
+0
+)
+⟩
+≥
+−
+1
+⟨
+x
+,
+(
+0
+,
+1
+)
+⟩
+≥
+−
+1
+⟨
+x
+,
+(
+0
+,
+−
+1
+)
+⟩
+≥
+−
+1
+⟨
+x
+,
+(
+−
+1
+,
+1
+)
+⟩
+≥
+−
+1
+\begin{cases}\langle x,(1,0)\rangle\geq-1\\
+\langle x,(0,1)\rangle\geq-1\\
+\langle x,(0,-1)\rangle\geq-1\\
+\langle x,(-1,1)\rangle\geq-1\\
+\end{cases}
+
+
+
+
+(14.5)
+
+
+
+
+This polytope is 
+reflexive
+ 
+[
+B2
+]
+, thus
+
+F
+1
+F_{1}
+ is Fano.
+Let
+
+(
+a
+1
+,
+a
+2
+)
+∈
+int
+​
+(
+P
+1
+)
+(a_{1},a_{2})\in\mbox{int}(P_{1})
+. For the Lagrangian submanifold
+
+L
+:=
+μ
+T
+−
+1
+​
+(
+a
+1
+,
+a
+2
+)
+L:=\mu_{T}^{-1}(a_{1},a_{2})
+, there exist four Maslov index 2 discs
+(up to 
+A
+​
+u
+​
+t
+​
+(
+D
+2
+)
+Aut(D^{2})
+) with boundary in 
+L
+L
+. In the torus coordinates,
+these are given as
+
+
+
+
+
+
+
+
+
+(
+c
+1
+,
+c
+2
+​
+z
+)
+,
+(
+c
+1
+​
+z
+,
+c
+2
+)
+,
+(
+c
+1
+,
+c
+2
+z
+)
+,
+(
+c
+1
+z
+,
+c
+2
+​
+z
+)
+(c_{1},c_{2}z),(c_{1}z,c_{2}),(c_{1},\frac{c_{2}}{z}),(\frac{c_{1}}{z},c_{2}z)
+
+
+
+
+
+
+To find the torus fiber whose Floer cohomology is non-vanishing,
+we check the condition (
+10.6
+).
+
+
+
+
+
+
+
+
+
+0
+=
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+=
+h
+1
+​
+T
+2
+​
+π
+​
+(
+a
+1
++
+1
+)
+​
+(
+1
+,
+0
+)
++
+h
+2
+​
+T
+2
+​
+π
+​
+(
+a
+2
++
+1
+)
+​
+(
+0
+,
+1
+)
++
+\displaystyle 0=\delta_{2}(\langle pt\rangle)=h_{1}T^{2\pi(a_{1}+1)}(1,0)+h_{2}T^{2\pi(a_{2}+1)}(0,1)+
+
+
+
+
+
+
+
+
+h
+2
+−
+1
+​
+T
+2
+​
+π
+​
+(
+−
+a
+2
++
+1
+)
+​
+(
+0
+,
+−
+1
+)
++
+h
+1
+−
+1
+​
+h
+2
+​
+T
+2
+​
+π
+​
+(
+−
+a
+1
++
+a
+2
++
+1
+)
+​
+(
+−
+1
+,
+1
+)
+\displaystyle h_{2}^{-1}T^{2\pi(-a_{2}+1)}(0,-1)+h_{1}^{-1}h_{2}T^{2\pi(-a_{1}+a_{2}+1)}(-1,1)
+
+
+
+
+
+
+From the first coordinate, we obtain,
+
+
+
+
+
+
+
+
+
+{
+h
+1
+=
+h
+1
+−
+1
+​
+h
+2
+T
+2
+​
+π
+​
+(
+a
+1
++
+1
+)
+=
+T
+2
+​
+π
+​
+(
+−
+a
+1
++
+a
+2
++
+1
+)
+\begin{cases}h_{1}=h_{1}^{-1}h_{2}\\
+T^{2\pi(a_{1}+1)}=T^{2\pi(-a_{1}+a_{2}+1)}\end{cases}
+
+
+
+
+(14.6)
+
+
+
+
+Therefore we have
+
+
+
+
+
+
+
+
+
+h
+2
+=
+h
+1
+2
+,
+a
+2
+=
+2
+​
+a
+1
+.
+h_{2}=h_{1}^{2},a_{2}=2a_{1}.
+
+
+
+
+
+
+From the second
+coordinate, we have
+
+
+
+
+
+
+
+
+
+h
+1
+2
+​
+T
+2
+​
+π
+​
+(
+2
+​
+a
+1
++
+1
+)
+−
+h
+1
+−
+2
+​
+T
+2
+​
+π
+​
+(
+−
+2
+​
+a
+1
++
+1
+)
++
+h
+1
+​
+T
+2
+​
+π
+​
+(
+a
+1
++
+1
+)
+=
+0
+.
+h_{1}^{2}T^{2\pi(2a_{1}+1)}-h_{1}^{-2}T^{2\pi(-2a_{1}+1)}+h_{1}T^{2\pi(a_{1}+1)}=0.
+
+
+
+
+
+
+Or, equivalently
+
+
+
+
+
+
+
+
+
+(
+h
+1
+​
+T
+2
+​
+π
+​
+a
+1
+)
+4
+−
+1
++
+(
+h
+1
+​
+T
+2
+​
+π
+​
+a
+1
+)
+3
+=
+0
+.
+(h_{1}T^{2\pi a_{1}})^{4}-1+(h_{1}T^{2\pi a_{1}})^{3}=0.
+
+
+
+
+(14.7)
+
+
+
+
+Now, we substitute 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+. Then, the equation
+(
+14.7
+) becomes
+
+
+
+
+
+
+
+
+
+(
+h
+1
+​
+e
+−
+a
+1
+)
+4
+−
+1
++
+(
+h
+1
+​
+e
+−
+a
+1
+)
+3
+=
+0
+.
+(h_{1}e^{-a_{1}})^{4}-1+(h_{1}e^{-a_{1}})^{3}=0.
+
+
+
+
+(14.8)
+
+
+
+
+By setting 
+X
+:=
+h
+1
+​
+e
+−
+a
+1
+X:=h_{1}e^{-a_{1}}
+, we have
+
+
+
+
+
+
+
+
+
+X
+4
++
+X
+3
+−
+1
+=
+0
+.
+X^{4}+X^{3}-1=0.
+
+
+
+
+(14.9)
+
+
+
+
+It is not hard to check the four solutions of this equation indeed
+gives the location of the four fibers inside the polytope 
+P
+1
+P_{1}
+,
+whose Floer cohomology with the value 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+ is
+non-vanishing. This agrees with the B-model calculation from
+
+[
+HV
+]
+.
+
+
+
+
+
+
+For the Floer cohomology with 
+Λ
+n
+​
+o
+​
+v
+\Lambda_{nov}
+-coefficient, note that
+we regard 
+T
+T
+ as a formal parameter.
+Hence to have a solution of the equation (
+14.7
+),
+we should have
+
+
+
+
+
+
+
+
+
+a
+1
+=
+0
+.
+a_{1}=0.
+
+
+
+
+(14.10)
+
+
+
+
+In this cases, the equation becomes,
+
+
+
+
+
+
+
+
+
+h
+1
+4
++
+h
+1
+3
+−
+1
+=
+0
+.
+h_{1}^{4}+h_{1}^{3}-1=0.
+
+
+
+
+(14.11)
+
+
+
+
+It is easy to check that this equation does not have a solution
+for 
+h
+1
+∈
+U
+⁡
+(
+1
+)
+h_{1}\in U(1)
+. Hence, there exists no torus fiber in
+
+F
+1
+F_{1}
+(from the polytope 
+P
+1
+P_{1}
+) whose Floer cohomology with
+
+Λ
+n
+​
+o
+​
+v
+\Lambda_{nov}
+-coefficient is non-vanishing.
+
+
+
+
+
+
+Theorem 14.1
+.
+
+
+
+
+Let 
+c
+c
+ be any positive integer and consider the Hirzebruch
+surface 
+F
+c
+F_{c}
+ with the canonical symplectic (Kähler)-form as a
+toric manifold. Then all the non-singular torus fiber has trivial
+Floer cohomology with 
+Λ
+n
+​
+o
+​
+v
+\Lambda_{nov}
+-coefficients.
+
+
+
+
+
+
+
+
+Remark 14.1
+.
+
+
+
+
+For 
+F
+0
+≅
+ℙ
+1
+×
+ℙ
+1
+F_{0}\cong\mathbb{P}^{1}\times\mathbb{P}^{1}
+ with both factors having the
+same area, we find one fiber with four possible holonomies whose
+Floer cohomology with 
+Λ
+n
+​
+o
+​
+v
+\Lambda_{nov}
+-coefficient is
+non-vanishing.
+
+
+
+
+
+
+
+
+Proof.
+
+
+
+
+We may consider a polytope 
+P
+c
+P_{c}
+ (trapezoid with lengths 
+B
+,
+A
+,
+B
++
+c
+​
+A
+B,A,B+cA
+) given as
+follows:
+
+
+
+
+
+
+
+
+
+{
+⟨
+x
+,
+(
+1
+,
+0
+)
+⟩
+≥
+0
+⟨
+x
+,
+(
+0
+,
+1
+)
+⟩
+≥
+0
+⟨
+x
+,
+(
+0
+,
+−
+1
+)
+⟩
+≥
+−
+A
+⟨
+x
+,
+(
+−
+1
+,
+−
+c
+)
+⟩
+≥
+−
+B
+−
+c
+​
+A
+\begin{cases}\langle x,(1,0)\rangle\geq 0\\
+\langle x,(0,1)\rangle\geq 0\\
+\langle x,(0,-1)\rangle\geq-A\\
+\langle x,(-1,-c)\rangle\geq-B-cA\\
+\end{cases}
+
+
+
+
+(14.12)
+
+
+
+
+Let 
+(
+a
+1
+,
+a
+2
+)
+∈
+int
+​
+(
+P
+c
+)
+(a_{1},a_{2})\in\mbox{int}(P_{c})
+. Consider the Lagrangian
+submanifold 
+L
+:=
+μ
+T
+−
+1
+​
+(
+a
+1
+,
+a
+2
+)
+L:=\mu_{T}^{-1}(a_{1},a_{2})
+. We check the condition
+(
+10.6
+) as before.
+
+
+
+
+
+
+
+
+
+0
+=
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+=
+h
+1
+​
+T
+2
+​
+π
+​
+(
+a
+1
+)
+​
+(
+1
+,
+0
+)
++
+h
+2
+​
+T
+2
+​
+π
+​
+(
+a
+2
+)
+​
+(
+0
+,
+1
+)
++
+\displaystyle 0=\delta_{2}(\langle pt\rangle)=h_{1}T^{2\pi(a_{1})}(1,0)+h_{2}T^{2\pi(a_{2})}(0,1)+
+
+
+
+
+
+
+
+
+h
+2
+−
+1
+​
+T
+2
+​
+π
+​
+(
+−
+a
+2
++
+A
+)
+​
+(
+0
+,
+−
+1
+)
++
+h
+1
+−
+1
+​
+h
+2
+−
+c
+​
+T
+2
+​
+π
+​
+(
+−
+a
+1
+−
+c
+​
+a
+2
++
+B
++
+c
+​
+A
+)
+​
+(
+−
+1
+,
+−
+c
+)
+\displaystyle h_{2}^{-1}T^{2\pi(-a_{2}+A)}(0,-1)+h_{1}^{-1}h_{2}^{-c}T^{2\pi(-a_{1}-ca_{2}+B+cA)}(-1,-c)
+
+
+
+
+
+
+From the first coordinate, we have
+
+
+
+
+
+
+
+
+
+{
+h
+1
+=
+h
+1
+−
+1
+​
+h
+2
+−
+c
+a
+1
+=
+−
+a
+1
+−
+c
+​
+a
+2
++
+B
++
+c
+​
+A
+\begin{cases}h_{1}=h_{1}^{-1}h_{2}^{-c}\\
+a_{1}=-a_{1}-ca_{2}+B+cA\end{cases}
+
+
+
+
+(14.13)
+
+
+
+
+And for 
+T
+T
+ as a formal parameter, from the second coordinate of
+the above equation 
+δ
+2
+​
+⟨
+p
+​
+t
+⟩
+=
+0
+\delta_{2}\langle pt\rangle=0
+, we have
+
+
+
+
+
+
+
+
+
+a
+2
+=
+−
+a
+2
++
+A
+=
+−
+a
+1
+−
+c
+​
+a
+2
++
+B
++
+c
+​
+A
+.
+a_{2}=-a_{2}+A=-a_{1}-ca_{2}+B+cA.
+
+
+
+
+(14.14)
+
+
+
+
+Combining these equations, we have
+
+
+
+
+
+
+
+
+
+a
+1
+=
+a
+2
+=
+A
+/
+2
+,
+B
+=
+(
+2
+−
+c
+2
+)
+​
+A
+.
+a_{1}=a_{2}=A/2,\;\;B=(\frac{2-c}{2})A.
+
+
+
+
+(14.15)
+
+
+
+
+Hence, for 
+c
+≥
+2
+c\geq 2
+, the length 
+B
+B
+ becomes non-positive which is not possible.
+For the case 
+c
+=
+1
+c=1
+, we should have
+
+
+
+
+
+
+
+
+
+h
+1
+4
++
+h
+1
+3
+−
+1
+=
+0
+,
+h_{1}^{4}+h_{1}^{3}-1=0,
+
+
+
+
+
+
+which does not admit any solution in 
+U
+⁡
+(
+1
+)
+U(1)
+, in particular 
+h
+1
+=
+1
+h_{1}=1
+ is not a solution. Hence, 
+δ
+2
+​
+(
+⟨
+p
+​
+t
+⟩
+)
+≠
+0
+\delta_{2}(\langle pt\rangle)\neq 0
+ and this finishes the proof.
+
+
+
+
+
+
+∎
+
+
+
+
+
+
+
+
+Remark 14.2
+.
+
+
+
+
+The non-unitary solutions of (
+14.11
+)
+for the 
+Λ
+n
+​
+o
+​
+v
+\Lambda_{nov}
+-coefficients can be interpreted as the
+solutions when a 
+B
+B
+-field is turned on: consider the complex
+symplectic form
+
+
+
+
+
+
+
+
+
+ω
++
+−
+1
+​
+B
+=
+:
+Ω
+\omega+\sqrt{-1}B=:\Omega
+
+
+
+
+
+
+and the one-parameter family 
+(
+X
+,
+z
+​
+Ω
+)
+(X,z\Omega)
+ with 
+z
+∈
+ℂ
+∗
+z\in\mathbb{C}^{*}
+.
+However the solutions for 
+B
+≠
+0
+B\neq 0
+ do not seem to carry any
+natural symplectic geometrical meaning.
+
+
+
+
+
+
+
+
+
+
+
+
+15. 
+Obstruction classes, open Gromov-Witten invariants and
+superpotentials
+
+
+
+
+
+Fukaya-Oh-Ohta-Ono 
+[
+FOOO
+]
+ have defined the obstruction cycles
+of the filtered 
+A
+∞
+A_{\infty}
+-algebra associated to each Lagrangian
+submanifold and developed a deformation theory thereof, which
+tells whether one can kill the 
+𝔪
+0
+\mathfrak{m}_{0}
+-term by a suitable
+gauge equivalence. The 
+𝔪
+0
+\mathfrak{m}_{0}
+ is defined by a collection of
+currents induced by the (co)chains
+
+
+
+
+
+
+
+
+
+[
+ℳ
+1
+​
+(
+β
+)
+,
+e
+​
+v
+0
+]
+[\mathcal{M}_{1}(\beta),ev_{0}]
+
+
+
+
+
+
+for all 
+β
+∈
+π
+2
+​
+(
+M
+,
+L
+)
+\beta\in\pi_{2}(M,L)
+. More precisely, we have
+
+
+
+
+
+
+
+
+
+𝔪
+0
+​
+(
+1
+)
+=
+∑
+β
+∈
+π
+2
+​
+(
+M
+,
+L
+)
+[
+ℳ
+1
+​
+(
+β
+)
+,
+e
+​
+v
+0
+]
+⋅
+T
+A
+​
+r
+​
+e
+​
+a
+​
+(
+β
+)
+​
+q
+μ
+⁡
+(
+β
+)
+/
+2
+∈
+C
+∗
+​
+(
+L
+)
+⊗
+Λ
+n
+​
+o
+​
+v
+,
+0
+.
+\mathfrak{m}_{0}(1)=\sum_{\beta\in\pi_{2}(M,L)}[\mathcal{M}_{1}(\beta),ev_{0}]\cdot T^{Area(\beta)}q^{\mu(\beta)/2}\in C^{*}(L)\otimes\Lambda_{nov,0}.
+
+
+
+
+(15.1)
+
+
+
+
+The sequence 
+{
+o
+k
+​
+(
+L
+)
+}
+1
+≤
+k
+<
+∞
+\{o_{k}(L)\}_{1\leq k<\infty}
+ of the obstruction
+classes introduced in [FOOO] is the iterative obstructions to
+deforming the filtered 
+A
+∞
+A_{\infty}
+-structure so that
+
+
+
+
+
+
+
+
+
+𝔪
+0
+≡
+0
+mod
+T
+λ
+k
++
+1
+as 
+​
+k
+→
+∞
+.
+\mathfrak{m}_{0}\equiv 0\quad\mod T^{\lambda_{k+1}}\quad\mbox{as }\,k\to\infty.
+
+
+
+
+
+
+Here we order those 
+λ
+\lambda
+’s that appear as the area of
+
+β
+\beta
+, i.e., as 
+ω
+⁡
+(
+β
+)
+\omega(\beta)
+.
+
+
+
+
+
+
+Since the paper [FOOO] appeared, it became a folklore among some
+mathematicians and physicists alike that under the mirror symmetry
+correspondence FOOO’s obstruction (co)chain in the 
+A
+A
+-model
+should correspond to the superpotential in the 
+B
+B
+-model.
+
+
+
+
+
+
+In fact, our computation confirms this test in the toric case. We
+now explain this correspondence precisely. We first recall from
+Theorem 
+5.3
+ and the orientability of the torus that
+there is no holomorphic discs of Maslov index less than 
+2
+2
+.
+According to [section 7, FOOO], all obstruction classes
+
+o
+⁡
+(
+β
+)
+o(\beta)
+ are well-defined and the only non-trivial obstruction
+classes (as currents) are the ones given by
+
+
+
+
+
+
+
+
+
+o
+(
+β
+)
+:=
+[
+ℳ
+1
+(
+β
+)
+,
+e
+v
+0
+]
+for 
+β
+ with 
+μ
+⁡
+(
+β
+)
+=
+2
+o(\beta):=[\mathcal{M}_{1}(\beta),ev_{0}]\quad\mbox{for $\beta$ with
+$\mu(\beta)=2$}
+
+
+
+
+(15.2)
+
+
+
+
+for the torus fibers in this paper (see [section 7, FOOO] for more
+explanation), which also coincides with 
+𝔪
+0
+​
+(
+1
+)
+\mathfrak{m}_{0}(1)
+ in this
+case. In view of Proposition 
+7.3
+ and consideration of
+the sign from [Cho], we also have
+
+
+
+
+
+
+
+
+
+o
+⁡
+(
+β
+)
+=
+[
+L
+]
+(
+=
+1
+)
+o(\beta)=[L]\,(=1)
+
+
+
+
+
+
+the fundamental class of 
+L
+L
+ for any 
+β
+\beta
+ with 
+μ
+⁡
+(
+β
+)
+=
+2
+\mu(\beta)=2
+.
+Therefore we have obtained the formula for the obstruction class
+of 
+L
+L
+
+
+
+
+
+
+
+
+
+o
+⁡
+(
+L
+)
+=
+∑
+i
+=
+1
+N
+h
+v
+j
+​
+T
+A
+​
+r
+​
+e
+​
+a
+​
+(
+β
+j
+)
+⋅
+q
+o(L)=\sum_{i=1}^{N}h^{v_{j}}T^{Area(\beta_{j})}\cdot q
+
+
+
+
+(15.3)
+
+
+
+
+from the definition of obstruction classes [Definition 4.6 & 4.8,
+FOOO]. However it follows, by the same substitution 
+T
+2
+​
+π
+T^{2\pi}
+ by
+
+e
+−
+1
+e^{-1}
+ as before, that the right hand side of (
+15.3
+)
+precisely becomes
+
+
+
+
+
+
+
+
+
+∑
+i
+=
+1
+N
+exp
+⁡
+(
+−
+y
+i
+−
+⟨
+Θ
+,
+v
+i
+⟩
+)
+=
+W
+⁡
+(
+Θ
+)
+\sum_{i=1}^{N}\exp(-y_{i}-\langle\Theta,v_{i}\rangle)=W(\Theta)
+
+
+
+
+
+
+if we ignore the harmless grading parameter 
+q
+q
+. Therefore we have
+confirmed the exact correspondence
+
+
+
+
+
+
+
+
+
+o
+⁡
+(
+L
+)
+⟷
+W
+o(L)\longleftrightarrow W
+
+
+
+
+
+
+for the case of Lagrangian torus fibers in toric manifolds.
+
+
+
+
+
+
+In addition, comparing (
+10.6
+) with the derivative
+
+
+
+
+
+
+
+
+
+∂
+W
+∂
+Θ
+=
+(
+∂
+W
+∂
+Θ
+1
+,
+⋯
+,
+∂
+W
+∂
+Θ
+n
+)
+\frac{\partial W}{\partial\Theta}=\Big(\frac{\partial W}{\partial\Theta_{1}},\cdots,\frac{\partial W}{\partial\Theta_{n}}\Big)
+
+
+
+
+
+
+after substitution of 
+T
+2
+​
+π
+=
+e
+−
+1
+T^{2\pi}=e^{-1}
+, we have also verified
+the correspondence
+
+
+
+
+
+
+
+
+
+δ
+2
+​
+⟨
+p
+​
+t
+⟩
+⟷
+∂
+W
+∂
+Θ
+.
+\delta_{2}\langle pt\rangle\longleftrightarrow\frac{\partial W}{\partial\Theta}.
+
+
+
+
+
+
+Recall from [addenda, O1] that the second named author observed
+that the obstruction class is determined by the (genus zero) 
+one-point
+ open Gromov-Witten invariants in the monotone case,
+which obviously generalizes to the toric Fano case (because the
+fiber does not have holomorphic discs of non-positive Maslov
+indices). Similarly in general, 
+δ
+2
+​
+⟨
+p
+​
+t
+⟩
+\delta_{2}\langle pt\rangle
+ is
+determined by the 
+two-point
+ open Gromov-Witten invariants
+from the definitions (
+7.1
+) and (
+7.2
+) 
+[
+FOOO
+]
+.
+Here we would like to emphasize that in this case of torus fibers
+in the Fano toric manifolds, the (genus zero) open Gromov-Witten
+invariants considered here are rigorously well-defined (with
+respect to the canonical complex structure). This correspondence
+between adding one marked point and taking the derivative is
+consistent with the well-known principle in the calculus of
+correlation functions in physics.
+
+
+
+
+
+
+Combination of these facts suggests an intriguing relation between
+the derivatives of 
+W
+W
+ of the superpotential (or of the
+obstruction 
+o
+⁡
+(
+L
+)
+o(L)
+) and the “open Gromov-Witten invariants” of
+
+L
+L
+ in general. (Here we put the quotation mark because the open
+Gromov-Witten invariants in general has not been rigorously
+defined.) In fact, there has been conjectured by physicists that
+the superpotential is related by the mirror symmetry
+correspondence to the “open Gromov-Witten potential” (see
+
+[
+KKLM
+]
+ for example), and our work provides a concrete
+mathematical evidence via an 
+A
+A
+-model calculation. As far as we
+understand, most calculations, if not all, in the physics
+literature in this respect have been done in the 
+B
+B
+-model side.
+We hope to further investigate this relation in the future.
+
+
+
+
+
+
+
+
+16. 
+Discussion: non-Fano cases
+
+
+
+
+
+We believe that our calculation of the Floer cohomology in this
+paper remain to be true for the non-Fano toric manifolds. In this
+section, we explain what remains to be proved for the non-Fano
+cases.
+
+
+
+
+
+
+The structure and regularity theorem of 
+smooth
+ holomorphic
+discs still hold for the non-Fano case. However for 
+singular
+
+curves, distinction occurs in the trasversality problem because of
+the presence of multiple covered spheres of 
+negative
+ Chern
+numbers. Therefore it is essential to use the abstract
+perturbation in the framework of Kuranishi structure 
+[
+FOn
+]
+,
+even if all disc components are already regular. With this
+transversality problem taken care of, all the theorems, especially
+those in sections 
+4
+ and 
+10
+ remain
+to be true, possibly except the statement
+
+
+
+
+
+
+
+
+
+H
+​
+F
+​
+(
+L
+,
+ϕ
+⁡
+(
+L
+)
+,
+J
+′
+)
+≅
+H
+​
+F
+B
+​
+M
+​
+(
+L
+,
+J
+0
+)
+.
+HF(L,\phi(L);J^{\prime})\cong HF^{BM}(L,J_{0}).
+
+
+
+
+
+
+The proof of this isomorphism is expected to use a singular
+degeneration argument as those used in 
+[
+FOh1
+]
+ 
+in the
+presence of non-trivial instantons
+ which may not be transversal.
+Unlike the Fano case, there is no soft argument as those used in
+[Oh4] to go from the limit configurations to the case of small
+parameters because of non-transversality of sphere components. One
+really has to construct a Kuranishi structure in the limit
+configurations and to prove other non-trivial convergence
+statements. This singular degeneration problem is currently being
+studied by the second named author with K. Fukaya 
+[
+FOh2
+]
+.
+
+
+
+
+
+
+In the end, we expect that the above isomorphism still holds but
+details of the proof remain to be worked out. Because of this, we
+restrict ourselves to the Fano case for sections 
+4
+,
+
+10
+ and the beginning of section
+
+7
+ in this paper.
+
+
+
+
+
+
+
+
+References
+
+
+
+
+      
+
+[A]
+
+
+ M. Audin,
+The Topology of Torus Actions on Symplectic Manifolds,
+Birkhäuser Verlag, Basel, Progress in Mathematics 93, 1991.
+
+
+
+      
+
+[B1]
+
+
+ V. Batyrev,
+
+Quamtum cohomology rings of toric manifolds, 
+ Journees de
+geometrie Algebrique d’Orsay, 1992, Asterisque 218, 9-34.
+
+
+
+      
+
+[B2]
+
+
+V. Batyrev,
+
+Dual polyhedra and mirror symmetry for Calabi-Yau
+hypersurfaces in toric varieties, 
+ J. Algebraic. Geom. 3 (1994),
+no. 3, 493–535
+
+
+
+      
+
+[BC]
+
+
+ P. Biran and K. Cielebak, 
+Symplectic
+topology on subcritical manifolds,
+ Comment. Math. Helv. 76
+(2001), no. 4, 712-753.
+
+
+
+      
+
+[Che]
+
+
+ Y. Chekanov, 
+Lagrangian intersections,
+symplectic energy and areas of holomorphic curves
+, Duke Math. J.
+95 (1998), 213-226.
+
+
+
+      
+
+[Cho]
+
+
+ C.-H. Cho,
+
+Holomorphic discs, spin structures and the Floer cohomology
+of the Clifford torus,
+ Thesis, Univ. of Wisconsin-Madison, 2003.
+
+
+
+      
+
+[Fl]
+
+
+ A. Floer, 
+Morse theory for Lagrangian
+intersections,
+ J. Differ. Geom. 28 (1988), 513-547.
+
+
+
+      
+
+[Fuk1]
+
+
+ K. Fukaya, 
+Morse homotopy,
+
+A
+∞
+A_{\infty}
+-category and Floer homologies,
+ in Proceedings of GARC
+Workshop on Geometry and Topology, ed by H. J. Kim, Seoul National
+University, Korea 1933.
+
+
+
+      
+
+[Fuk2]
+
+
+ K. Fukaya, 
+Floer homology and mirror symmetry,
+ Winter School on Mirror
+Symmetry, Vector Bundles and Lagrangian Submanifolds, Cambridge,
+MA, 1999, 15-43, AMS/IP Stud. Adv. Math., 23, Amer. Math. Soc.,
+Providence, RI, 2001.
+
+
+
+      
+
+[FOh1]
+
+
+ K. Fukaya and Y.-G. Oh, 
+Zero-loop open
+strings in the cotangent bundle and Morse homotopy,
+ Asian J.
+Math. 1 (1997), 99 - 180.
+
+
+
+      
+
+[FOh2]
+
+
+ K. Fukaya and Y.-G. Oh, in preparation.
+
+
+
+      
+
+[FOOO]
+
+
+ K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono,
+
+Lagrangian intersection Floer theory-anomaly and
+obstruction,
+ Kyoto University preprint, 2000.
+
+
+
+      
+
+[FOn]
+
+
+ K. Fukaya and K. Ono, 
+Arnold conjecture
+and Gromov-Witten invariants,
+ Topology 38 (1999), 933-1048.
+
+
+
+      
+
+[Ful]
+
+
+ W. Fulton,
+Introduction to Toric Varieties, Annals of Mathematics Studies,
+131, Princeton University Press, Princeton, 1993.
+
+
+
+      
+
+[Gu]
+
+
+ V. Guillemin, 
+Kähler structures on toric
+varieties
+, J. Differ. Geom. 43 (1994), 285-309.
+
+
+
+      
+
+[H]
+
+
+ K. Hori,
+
+Linear models in supersymmetric D-branes, 
+ Proceedings of
+the KIAS conference-Mirror Symmetry and Symplectic Geometry-
+(Seoul, 2000), eds by K. Fukaya, Y.-G. Oh, K. Ono and G. Tian,
+World Sci. Publishing, River Edge, New Jersey, 2001.
+
+
+
+      
+
+[HV]
+
+
+
+K. Hori and C. Vafa, 
+Mirror symmetry, 
+ preprint, 2000,
+hep-th/0002222.
+
+
+
+      
+
+[KKLM]
+
+
+ S. Kachru, S. Katz, A. Lawrence and J.
+McGreevy, 
+Open string instantons and superpotentials,
+ Phys.
+Rev. D62, 026001 (2000).
+
+
+
+      
+
+[KL]
+
+
+ S. Katz and C.C. Liu,
+
+Enumerative geometry of stable maps with Lagrangian boundary
+conditions and multiple covers of the disc,
+ Adv. Theor. Math.
+Phys. 5 (2001), 1-49.
+
+
+
+      
+
+[Ko]
+
+
+ M. Kontsevich, 
+Homological algebra of mirror
+symmetry,
+ ICM-1994 Proceedings, Zürich, Birkhäuser, 1995.
+
+
+
+      
+
+[LM]
+
+
+ H. B. Lawson, Jr and M. L. Michelsohn,
+Spin Geometry, Princeton Mathematical Series, 38, 1986.
+
+
+
+      
+
+[MW]
+
+
+ J. Marsden and A. Weinstein, 
+Reduction of
+symplectic manifolds with symmetry,
+ Reports on Math. Phys. 5
+(1974), 121-130.
+
+
+
+      
+
+[O1]
+
+
+ Y.-G. Oh,
+
+Floer cohomology of Lagrangian intersections and
+pseudo-holomorphic discs I,
+ Comm. Pure and Appl. Math. 46 (1993),
+949-994 addenda, ibid, 48 (1995), 1299-1302.
+
+
+
+      
+
+[O2]
+
+
+ Y.-G. Oh,
+
+Floer cohomology of Lagrangian intersections and
+pseudo-holomorphic discs II & III,
+ Comm. Pure Appl. Math.
+46 (1993), 995-1012 & The Floer Memorial Volume (ed. by H. Hofer
+et al.), Birkhäuser, Basel, pp 555-573, 1995.
+
+
+
+      
+
+[O3]
+
+
+ Y.-G. Oh,
+
+Riemann Hilbert problem and application to the perturbation
+theory of analytic discs,
+ Kyungbook Math. J. 35 (1995), no. 1,
+39-75.
+
+
+
+      
+
+[O4]
+
+
+ Y.-G. Oh,
+
+Floer cohomology, spectral sequence, and the Maslov class of
+Lagrangian embeddings,
+ IMRN (1996), no. 7, 305-346.
+
+
+
+      
+
+[O5]
+
+
+ Y.-G. Oh,
+
+Mini-max theory, spectral invariants and geometry of
+Hamiltonian diffeomorphism group
+, preprint 2002, math.SG/0207214.
+
+
+
+      
+
+[P]
+
+
+ L. Polterovich, 
+Hofer’s diameter and Lagrangian intersections
+, Internat. Math.
+Res. Notices (1998), no. 4, 217–223.
+
+
+
+      
+
+[Se]
+
+
+ P. Seidel, 
+Lagrangian two-spheres can be symplectically
+knotted
+, J. Differ. Geom. 52 (1999), no. 1, 145–171.
+
+
+
+      
+
+[TY]
+
+
+ R. Thomas and S.T. Yau, 
+Special Lagrangians,
+stable bundles and mean curvature flow,
+ Comm. Anal. Geom. 10
+(2002), no. 5, 1075 - 1113.
+
+
+
+      
+
+[Wi]
+
+
+ E. Witten, 
+Phases of 
+N
+=
+2
+N=2
+ theories in two
+dimensions,
+ Nucl. Phys. B403 (1993), 159 - 222.
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+    Experimental support, please
+    
+view the build logs
+
+    for errors. Generated by
+    
+
+      
+
+        L
+        
+A
+
+        T
+        
+E
+
+      
+
+      
+xml
+
+      
+
+    
+.
+  
+
+  
+
+    
+Instructions for reporting errors
+
+    
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+
+    
+
+      
+Click the "Report Issue" 
+(
+
+            
+
+          
+)
+ button, located in the page header.
+
+    
+
+    
+Tip:
+ You can select the relevant text first, to include it in your report.
+
+    
+Our team has already identified 
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+
+    
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a 
+list of packages that need conversion
+, and welcome 
+developer contributions
+.
+
+  
+
+
+
+  
+
+    
+
+      
+
+        We gratefully acknowledge support from
+        our 
+major funders
+,
+        
+member institutions
+, 
+,
+        and all contributors.
+      
+
+      
+
+        
+About
+
+        
+·
+
+        
+Help
+
+        
+·
+
+        
+Contact
+
+        
+·
+
+        
+Subscribe
+
+        
+·
+
+        
+Copyright
+
+        
+·
+
+        
+Privacy
+
+        
+·
+
+        
+Accessibility
+
+        
+·
+
+        
+Operational Status
+ (opens in new tab)
+
+      
+
+    
+
+
+    
+
+      
+Major funding support from
+
+      
+
+        
+
+          
+
+        
+
+        
+
+          
+
+        
+
+        
+
+          
+
+        
+
+      
+
+    
+
+  
+
+
+
+  
+
+    
+
+      
+
+    
+
+  
+
+
+
+
+

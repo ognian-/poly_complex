@@ -9858,3 +9858,34 @@ outside its current span and CM19 a mixed cycle seed outside excluded families.
 All fifteen benchmark gates stay open, native Source remains 427/439 and
 automatic promotions remain zero. See [validation](theory379-validation-v1.json)
 and the [tested search manual](theory379-search-manual-v1.md).
+
+## Theory380: original phases and retained compatible constructions
+
+[Theory380](theory380-synthesis-v1.md) adds 25 reviewed clauses and nine callable
+checkers, bringing the searchable library to 604 records and services to 24.
+Work2 has an exact positive-half-square phase law. Integral product homotopies,
+saturated augmentation resolutions and all weight-seven rational Lie fillers
+advance higher structure. EML supplies a reversible real polynomial transition
+and local jet shear; contact parity separates integral group maps from geometric
+transport. Finite-bit Gamma execution now controls mathematical failure, while
+the actual original branch gives a nonlinear RDIC ceiling below its tangent
+ratio. Weighted-state CP maps and radial projection expose precise domain and
+memory obstructions.
+
+CM11 rational Tate classes on every power are divisor-generated at the two
+actual primes, yet mod-2 fixed classes exhibit genuine lifting obstructions.
+Exact retained homotopy and integer-presented p-adic services connect those
+geometric matrices to compatible ordinary towers. Actual toric Floer branes,
+a rational Betti inverse Fano cylinder, supported jets and relative Poincare
+families enrich the geometric compiler. CM15 surface cups, cubic span growth,
+CM19 proper seeds and the original benchmark maps remain unresolved.
+
+The [full successor](next-campaign-after-theory380.md) retains all 63 parents,
+557 facets, 2,298 bindings, 46 source actions and 5,307 contexts. Its 22-test
+portfolio consumes every new clause and preserves auxiliary geometric leads.
+No broad parent, whole active binding or standing gate closes. Source execution
+exceeds the protected one-quarter effort floor; native Source remains 427/439,
+training readiness is false and automatic promotions remain zero. See the
+[publication](theory380-scoped-math-publication-v1.json),
+[validation](theory380-validation-v1.json) and
+[tested manual](theory380-search-manual-v1.md).

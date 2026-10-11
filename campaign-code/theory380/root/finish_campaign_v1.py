@@ -125,8 +125,8 @@ def validate():
         successor_facets=557, successor_bindings=2298, successor_contexts=5307,
         source_actions=46, historical_completed_local_bindings=86,
         broad_parent_closures=0, new_whole_binding_closures=0,
-        new_scoped_completed_clauses=23, paper_execution_fraction="8/23",
-        public_runtime_invocations=read("campaign-code/theory380/review-runtime/public-installation/receipt-v1.json")["actual_new_service_invocations"], literal_manual_commands=manual["literal_fenced_commands"],
+        new_scoped_completed_clauses=25, paper_execution_fraction="8/23",
+        public_runtime_invocations=read("campaign-code/theory380/review-runtime/review-v1.json")["actual_public_invocations"], literal_manual_commands=manual["literal_fenced_commands"], total_new_service_public_calls=89,
         native_manual_retry="Literal current native interface recipe validated through the explicit policy view; interface discovery is not payload execution.",
         mathematical_authority="Root-scoped written/source/computational claims with independent reconstruction; no new Lean proof and no automatic promotion.",
         recurring_lanes=dict(

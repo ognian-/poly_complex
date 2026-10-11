@@ -1,91 +1,90 @@
-# Search operator manual — Theory374 reviewed frontier
+# Search operator manual — Theory375 reviewed frontier
 
 Use `apoly/current_atlas_search.py` with `search-current.json`, frozen as
-`theory374-search-current-v1.json`. The cumulative reviewed library contains
-383 records: 205 scoped records and 178 accepted pending questions.
-The current written atlas, grammar and coordinates are
-`atlas-deltas/theory374/atlas/manifest.json`,
-`atlas-deltas/theory374/grammar-manifest.json` and
-`theory374-coordinate-delta.json`. The native Source installation remains the
+`theory375-search-current-v1.json`. The cumulative reviewed library contains
+458 records: 237 scoped records and 221 accepted pending questions.
+Current written atlas, grammar and coordinates are
+`atlas-deltas/theory375/atlas/manifest.json`,
+`atlas-deltas/theory375/grammar-manifest.json` and
+`theory375-coordinate-delta.json`. The native Source installation remains the
 frozen Theory368 owner with427 rules and439 interfaces.
 
 ```bash
 ./campaign-code/theory361/run-python.sh apoly/reviewed_frontier_search.py info
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t374-native-signed-Laurent-four-extension --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t374-integral-period-selector-and-retained-orbit --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t374-normal-fullB-finite-orbit-state-and-seam-obstruction --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t374-analytic-intrinsic-radial-form-logdomain --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t374-analytic-anytime-whole-T4-reset --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t374-analytic-changed-freeword-whole-reset --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t374-analytic-actual-orbit-step-logdomain --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t375-native-positive-scalar-signed-semilinear-power --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t375-minimum-invariant-unit-period-choice-entropy --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t375-analytic-sharp-all-positive-base-word-CP-floor --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t375-analytic-selected-matched-H1-orbit --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t375-analytic-positive-cusp-continuum-producer --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t375-CM19-six-exceptional-cross-CH2-receiver --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query t375-native-integer-affine-carrier-classification --reviewed-only --limit 1
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query object-jacobian-metric-gamma-rdic --reviewed-only --limit 4
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search.py query compiler-cm-primitive-field-extension --reviewed-only --limit 4
 ```
 
 Reviewed retrieval verifies pinned evidence and returns exact record/parent
 addresses before literal overlap ranking, stable ID ties and display caps.
-The complete eligible order is retained. This mode searches mathematical
-evidence and pending construction questions. Standalone exact constructors
-and certificate checkers named in that evidence remain separately callable;
-retrieval does not install them as native atlas actions. Current written
-records retain `semantic_executable=false`, `native_ports=0`,
-`receiver_scope_binding=false` and `automatic_promotions=0`. Source/native
-modes, actual input and budget guards remain documented in
-[Theory368](theory368-search-manual-v3.md).
+It retains the complete eligible order. Standalone mathematical constructors
+and certificate checkers remain separately callable. Reviewed records have
+`semantic_executable=false`, `native_ports=0`, `receiver_scope_binding=false`
+and `automatic_promotions=0`. Native modes and actual input/budget guards remain
+documented in [Theory368](theory368-search-manual-v3.md).
 
-The primitive native Laurent four-extension has the all81ones representative.
-The direct pi1-identity map obstruction has both a signed comparison proof
-and an independent cup-product proof. Neither blocks the existing punctured
-abelian variety's retract to X3: the obstructed source is the unpunctured T4.
-Ordinary84 periods retain less information than the full higher module.
+Positive scalar maps now have full signed native Laurent chain formulas,
+semilinear split higher injections and twisted four-extension comparisons.
+The ordinary n3 rank and downstairs periods do not measure the higher map.
+The unpunctured torus obstruction has independent Ext and cup proofs.
+The actual fine radial square uses every inverse-image puncture and supplied
+physical C5 period marking. Centered even powers and the coarse radial square
+fail their own guards. Integer affine preservation is exhaustively classified;
+only the monomial alternative is automatically cellular. Negative signed
+implementations and object/Fold/EML/history/forcing bridges remain pending.
 
-The integral selector has27 distinct exact-period atoms and invariant mean.
-There is no deterministic invariant integer exact-period selector at its
-specified input; arbitrary bounded-residual selectors are not excluded.
-The normalized faithful face-state lift uses108 times the integral cochain,
-and rescaled periods. Its seam jump excludes H1 and H^(1/2), while its actual
-radial polyhedral densities lie in every finite logarithmic Gamma L2 domain.
-Tensor L2 claims require an L2 coefficient density; normal L1 maps allow more.
-The dense changed Work2 run is globally certified, while mixed/cutoff runs
-retain feasible partial certificates with no global optimum assertion.
+The exact one-ray invariant integer selector entropy is
+log(27/gcd(27,k)), including equality and all integer k. Scalar cochain
+pullback has a27-label fibre when3 divides n, despite injective opposite-variance
+higher pushforward. An invariant law on one fixed nonzero integer puncture
+profile is impossible. Full four-compact-period minima and covariantly variable
+profiles remain different questions. Positive period-preserving finite Markov
+maps on all cochains are rigid. Selected matched H1 bump synthesis preserves
+the concrete orbit's periods and lower bound, with energy6561000/343; it is
+a familywise producer. Normal coefficient L1 and tensor form L2 domains differ.
 
-The intrinsic matched-seam radial energy has a full tensor and conservative
-heat. Ambient compressed heat and Gamma fail composition. Their defect is
-positive as a Hilbert quadratic form and fails positivity as a function map.
-The actual sine-shear family has explicit full metric coefficients and a
-transported ambient floor. These are distinct generators and carriers.
+The free radial density has exact bounded/critical/non-reduced-state regimes.
+The maximal BASE multiplier trace-reset coefficient is
+(1-r²)/(1+sqrt(1139)r)² for every0<r<1, including above the bounded-density
+threshold. The whole Gamma multiplier is normal UCP while its reduced coefficient
+state does not exist at finite time. Whole joint reset and complete LSI remain
+open. Bounded H1 jump entropy has a strict square-root bound for nonconstant
+data, rather than the source diffusion equality. The positive low-Thorin
+continuum plus512 Gamma atoms retains the cusp with separate value/derivative
+bounds; physical density/score/TV/Mellin and native syntax/cost remain debt.
 
-Whole toral Gamma has a nonoptimal same-reference reset at every positive
-time. A changed freeword-plus-torus generator mixes the full coefficient
-algebra and has complete scalar-reference contraction; its Hilbert trace
-is infinite. Ordered ancillary word observers distinguish words even when
-their scalar entropies coincide. Normality of a multiplier does not imply
-normality of its coefficient state, complete LSI, or initialized history.
+Full contact a3/a4 and the fixed-time central-conditioned signed/copy law are
+now computed. Conditional source curvature contractions retain source
+conventions. The older toral moving law remains historical input. A common
+four-coordinate Dirac/Toeplitz UCP pair has the same Lipschitz error bound on
+its image, without multiplicativity or full-coefficient scalar compactness.
+Flat powers distinguish n² metric energy, n³ periods, n4 Jacobian and the
+whole Gamma clock. Jet symbols do not determine the full nonlinear jet.
 
-The common CM15 arithmetic lattice and finite Schwartz recipes retain full
-symplectic coordinates, Fourier/chirp operations and metaplectic phases.
-Arithmetic lattice stabilization does not compute the numerical Weil level.
-Actual rational surface maps, ordered nonzero periods, exceptional cycles,
-the index5 gluer and distinct cubic/KS maps remain pending. The primitive CM19
-receiver adds six higher exceptional Hodge supports and a rational descent
-route, with algebraic realization imports and physical markings explicit.
-The new GF4 empty levels exclude their exact fields, rings, charts and depths;
-other residue, ramification and cycle producers remain live questions.
+The primitive CM19 determinant Tate twist has an induced elliptic realization
+with explicit rational coordinates. Nine actual divisors on the smaller
+elliptic cube do not transfer to B without proper CH2(C×B) correspondences.
+Six exceptional mixed H4 classes, three L-linear maps and actual same-surface
+rational H1 maps/ordered periods are now exact producer targets. CM15 matrix
+depth is separate from its actual unitary Weil splitting phase and conductor.
+The full QQ cubic329 chart attempt is bounded and uncertified, with all other
+charts and producers retained. Classical realization imports and rational
+versus integral markings remain explicit.
 
-Corrected source roles and individually authored receiver tests control the
-coverage. Rejected generic routing is retained as rejected evidence. Source45
-is a Dirac spectral-truncation/common-Lipschitz approximation lead, with its
-actual guards; it supplies no heat-intertwiner theorem. Face probability
-mass1/324 is distinct from period-coordinate density1/12. The Euler primitive
-repairs cusp inversion; finite positive atoms do not approximate its derivative
-through zero. The moving contact limit conditions on the toral sector and
-changes the observer to n/m; full contact normalization remains pending.
-
-All63 original parents,46 literal source actions and inherited interpretation
-contexts remain conserved. Each new scoped result retains its literal remaining
-operand in the successor. Completed local tests are inputs, not broad closures.
-All15 hard benchmark gates remain open. Trajectory exports are evaluation-only:
-training ESS0, prototype-family ESS1 and readiness false. No learned inference,
-training, RL or equal-budget gain is claimed. September/October and OpenAI math
-mirrors remain read-only. Prior recipes and results are retained in
-[Theory373](theory373-search-manual-v2.md).
+All63 original parents,46 literal source actions and full historical contexts
+remain conserved. Five precise local questions become completed inputs across
+26 new bindings; broader parent tests remain pending. Null convenience guard
+projections are noncontrolling: follow the full pinned contexts and original
+parent tests. Every scoped result has a separately recorded remaining operand.
+All15 hard benchmark gates remain open. Trajectory training ESS0, prototype
+ESS1, holdouts unscored and readiness false: no learned gain or training.
+September/October and OpenAI math mirrors remain read-only. Source exposures
+and metadata ranks do not promote claims. Prior recipes remain in
+[Theory374](theory374-search-manual-v1.md).

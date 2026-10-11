@@ -1,0 +1,13 @@
+"""Append the actual changed fine-grid radial square without erasing coarse failure."""
+import json,pathlib,hashlib,itertools
+from fractions import Fraction as F
+P=pathlib.Path(__file__).resolve().parent
+def pin(p):p=pathlib.Path(p);b=p.read_bytes();return dict(path=str(p),bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+def radial(u,r):m=max(abs(x)for x in u);assert m;return tuple(r*x/m for x in u)
+checks=[]
+for n in [1,2,3,4,5,7]:
+ for nums in itertools.product([-2,-1,1,2],repeat=4):
+  u=tuple(F(k,30*n)for k in nums);left=tuple(n*x for x in radial(u,F(1,6*n)));right=radial(tuple(n*x for x in u),F(1,6));assert left==right
+ checks.append(dict(n=n,full4coordinate_radial_checks=256,exact=True))
+out=dict(schema='Theory375UncenteredFineGridExactRadialPowerSquare-v1',prior_coarse_origin_separator=pin(P/'native-power-puncture-origin-and-radial-v1.json'),new_source_carrier='Un,c0=A\\((1/(6n),...)+A[3n]); origin0 period coordinates',target='Uc0=A\\((1/6,...)+A[3])',source_retract='X_(3n), full three-skeleton of fine3n cubical torus',target_retract='X3, coarse3-grid three-skeleton',actual_fine_radial='In each fine cube with center q and supnorm radius1/(6n), r_n(q+u)=q+u/(6n*||u||infinity); fixes its cubical boundary.',exact_square='[n] composed r_n = r_1 composed[n] on Un,c0, with source and target each using their correct puncture/fine-cell marking.',proof='Scaling n takes each fine cube to one coarse cube with the same complex orientation. n*r_n(q+u)=nq+u/(6||u||infinity)=r_1(nq+n*u). The local expressions agree on faces since both radial maps fix boundaries.',original_native_comparison='X3 subset X_(3n), inclusion fixes original grid faces, and [n]:X_(3n)->X3 maps fine faces to coarse faces; their composition is actual uncentered [n]|X3 for every positive integer n.',old_coarse_failure_retained='The same-coarse-r_c source square in the prior record still fails around added punctures; replacing source retraction with actual fine r_n constructs a different square.',centered_even_guard='Centered map c0+[n](x-c0) has different preimage punctures and does not preserve the fixed grid for even n; no origin switch.',marking_guard='The actual chosen C5 integral periods and torsion point c0 must identify real cubical coordinates with A. The resulting radial maps are continuous semialgebraic in those real coordinates, not holomorphic/algebraic maps; the ambient [n] map is algebraic.',exact_rational_controls=checks,all_n_formula_proved=True,original_Fermat_MHS_period_forcing_maps_not_supplied=True,automatic_promotions=0,nativeports=0)
+(P/'native-power-fine-radial-square-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS fine radial all-n formula and1536 exact four-coordinate controls')

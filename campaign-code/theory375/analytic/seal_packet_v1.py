@@ -1,0 +1,42 @@
+"""Validate current frozen inputs and seal this advisory-only analytic lane."""
+from pathlib import Path
+import gzip,json,hashlib,datetime
+R=Path.cwd();O=R/'campaign-code/theory375/analytic'
+def pin(p):
+ b=p.read_bytes();return dict(path=str(p.relative_to(R)),bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+def save(n,x):(O/n).write_text(json.dumps(x,sort_keys=True,ensure_ascii=False,indent=2)+'\n')
+V=json.load(open(O/'inventory-read-v1.json'));X=json.load(gzip.open(O/'receiver-passes-current-freeze-v1.json.gz','rt'));F=json.load(open(O/'facet-role-passes-v1.json'));P=json.load(open(O/'parent-passes-current-freeze-v1.json'));S=json.load(open(O/'source-passes-current-freeze-v1.json'));Q=json.load(gzip.open(O/'afterfeedback-search-v2.json.gz','rt'));C=json.load(open(O/'scoped-records-v1.json'));N=json.load(open(O/'pending-records-v1.json'))
+assert len(X['receivers'])==853 and len(F['facets'])==228 and len(P['parents'])==17 and len(S['source_passes'])==12
+for i,(r,v) in enumerate(zip(X['receivers'],V['incidences'])):
+ assert r['binding']['lane_ordinal']==i and r['binding']['commitment_id']==v['commitment_id'] and r['binding']['facet_id']==v['facet_id']
+ assert r['literal_original_operative_row']==v['original_operative_row'] and r['all_context_refs']==v['all_context_refs'] and r['original_operative_reconstruction_chain']==v['original_operative_reconstruction_chain']
+ assert r['literal_parent_completion_test']==next(p['completion_test'] for p in V['questions'] if p['commitment_id']==v['commitment_id'])
+ assert r['NEW_own_proposal'] and r['NEW_own_test'] and r['NEW_own_source_pertinence'] and r['NEW_own_falsifier'] and r['NEW_own_residual']
+ assert not r['broader_parent_closed'] and r['automatic_promotions']==0 and r['native_ports']==0
+assert [s['global_source_inventory_index'] for s in S['source_passes']]==[3,4,5,6,7,14,28,29,38,39,40,45]
+for a,s in zip(V['source_actions'],S['source_passes']):assert s['full_literal_original_action']==a
+assert Q['counts']['total_queries']==1026 and len(Q['queries'])==1026
+assert all(q['reviewed_atlas']['library_records']==383 and q['reviewed_atlas']['Source_instances']==0 and q['reviewed_atlas']['native_checker_calls']==0 and q['reviewed_atlas']['automatic_promotions']==0 for q in Q['queries'])
+for p in Q['feedback_inputs']:assert pin(R/p['path'])==p
+assert len(C['records'])==14 and len(N['records'])==21
+for r in C['records']:
+ assert r['automatic_promotions']==0 and r['native_ports']==0 and not r['broader_parent_closed']
+ for p in r['evidence']:assert pin(R/p['path'])==p
+proofs=['free-resolvent-proof-v1.md','free-end-oriented-CP-floor-proof-v1.md','seam-regularization-proof-v1.md','contact-complete-coefficients-proof-v1.md','cusp-positive-producer-proof-v1.md','dirac-power-comparisons-proof-v1.md','jump-entropy-stein-proof-v1.md','source-local-jet-guards-v1.md']
+controls=['exact-frontier-checks-v1.json','outward-cusp-reset-checks-v1.json','literal-controls-v1.json','seam-approximation-checks-v1.json','end-oriented-floor-checks-v1.json','finite-tree-floor-check-v1.json']
+for n in controls[3:]:assert json.load(open(O/n))['status']=='PASS'
+exact=json.load(open(O/controls[0]));assert all(v for v in exact.values() if isinstance(v,bool))
+outward=json.load(open(O/controls[1]));assert outward['precision_bits']==160 and outward['analytic_proof_required']
+from decimal import Decimal
+assert Decimal(outward['value_exponent_error_X1']['upper'])<Decimal('0.017')
+assert Decimal(outward['one_sided_derivative_exponent_error_global']['upper'])<Decimal('0.046')
+assert Decimal(outward['transform_one_sided_derivative_error_u4_X1']['upper'])<Decimal('0.55')
+literal=json.load(open(O/controls[2]));assert literal['q2_transition_verified_exact'] and literal['q2_full_weight10_quadratic_shear_original_F2_squared']=='0' and literal['q2_full_weight10_quadratic_shear_transformed_F2_squared']=='144'
+verify=dict(schema='Theory375AnalyticFinalReceiverValidation-v1',status='PASS',parents=17,facets=228,bindings=853,full_context_ref_occurrences=1807,literal_actions=[3,4,5,6,7,14,28,29,38,39,40,45],current_afterfeedback_queries=1026,initial_actual_source_queries=245,historical_afterfeedback_queries=889,changed_floor_binding_applications=118,changed_native_power_binding_applications=19,current_query_library_records=383,Source_instances=0,native_checker_calls=0,all_original_guards_contexts_remaining_operands_completion_tests_preserved=True,current_feedback_input_pins_match=True,proof_control_evidence_pins_match=True,broader_parent_closures=0,automatic_promotions=0,native_ports=0,independent_root_reconstruction_pending=True)
+save('final-validation-v1.json',verify)
+advisory=dict(schema='Theory375AnalyticAdvisory-v1',campaign='theory375',role='analytic spectral RDIC Gamma FoxH exact-source-reader atlas-adapter',sealed_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),baseline='5044732774600585aaaea9be2897519a2c2a2c2e',opening='bd444815123b637287435fa603fb4edbbb7f0236',scope='Complete assigned17parents/228ownedfacets/853bindings/12literal source actions; mathematical local producers and prospective receiver passes, no parent closure.',blind_boundary=pin(R/'campaign-code/theory375/blind/seal-v1.json'),execution_scope=pin(R/'campaign-code/theory375/execution-scope-v1.json'),root_current_metadata=pin(R/'campaign-code/theory375/root/metadata/receipt.json'),validation=pin(O/'final-validation-v1.json'),proofs=[pin(O/n) for n in proofs],controls=[pin(O/n) for n in controls],scoped_records=pin(O/'scoped-records-v1.json'),persistent_pending_records=pin(O/'pending-records-v1.json'),full_inventory=pin(O/'inventory-read-v1.json'),parent_passes=pin(O/'parent-passes-current-freeze-v1.json'),facet_passes=pin(O/'facet-role-passes-v1.json'),receiver_passes=pin(O/'receiver-passes-current-freeze-v1.json.gz'),literal_source_passes=pin(O/'source-passes-current-freeze-v1.json'),initial_actual_source_queries=pin(O/'actual-source-exposure-v1.json.gz'),final_afterfeedback_current_and_source_queries=pin(O/'afterfeedback-search-v2.json.gz'),historical_afterfeedback_queries=pin(O/'afterfeedback-search-v1.json.gz'),historical_pin_qualification=pin(O/'afterfeedback-v1-timing-qualification.json'),source_phase_honesty=pin(O/'phase-and-source-authority-v1.json'),postfeedback_primary_exposure=pin(O/'postfeedback-primary-exposure-v1.json'),late_scalar_free_LSI_and_OAI_exposure=pin(O/'late-primary-source-freeze-v1.json'),actual_changed_floor_applications=pin(O/'all-positive-floor-receiver-feedback-v1.json'),actual_cross_line_native_power_applications=pin(O/'cross-line-native-power-feedback-v1.json'),recurrent_lanes=pin(O/'recurrent-lanes-v1.json'),trajectory_contribution=pin(O/'trajectory-contribution-v1.json'),discoveries=[r['id'] for r in C['records']],authority='Advisory written receiver-local proofs plus exact rational/outward/algebraic computational controls and guarded prospective source/binding passes. Root independently reconstructs and solely admits.',source_unread_occurrences='Persistent primary/dependency debt; issued pin verification is not full-proof exposure and no retrieved card promotes mathematics.',unchanged_clients='All four standing clients retain original15open hard gates; analytic internal lineages are not standing clients. Root fresh conditioned halo remains required.',strongest_successor='Optimal actual wholejointclock reset/entropy and marked native state/history/RDIC interfaces, together with source/core endpoint convergence, full curvature conventions, physical cusp density/Mellin/TV and retained27-choice native power fibre.',automatic_promotions=0,native_ports=0,semantic_executable=False,atlas_grammar_ledger_manual_pointer_mutations=0,commits=0,root_sole_admission=True)
+advisory['postfeedback_primary_receiver_feedback']=pin(O/'postfeedback-primary-receiver-feedback-v1.json')
+save('advisory-v1.json',advisory)
+pins=[pin(p) for p in sorted(O.rglob('*')) if p.is_file() and p.name!='seal-v1.json']
+save('seal-v1.json',dict(schema='Theory375AnalyticSeal-v1',sealed_utc=advisory['sealed_utc'],advisory=pin(O/'advisory-v1.json'),artifact_pins=pins,validation=verify,authority='Child advisory only; no native or atlas admission.',automatic_promotions=0,native_ports=0,root_reconstruction_and_adjudication_required=True,append_only='Freeze this v1 seal and evidence. Any later skeptical correction is a new version/addendum, never a rewrite of this sealed packet.'))
+print(json.dumps(dict(status='SEALED',artifacts=len(pins),validation=verify,advisory=pin(O/'advisory-v1.json'),seal=pin(O/'seal-v1.json'))))

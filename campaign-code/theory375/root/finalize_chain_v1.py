@@ -14,19 +14,26 @@ rows=[];new_scoped=new_pending=0
 for n in range(372,376):
     c=next(c for c in progress['campaigns'] if c['theory']==n)
     assert c['closed'] and c['clean_tree'] and c['complete_successor'] and c['coverage_pass'] and c['search_validation']
-    clean=read(f'campaign-code/theory{n}/actual-clean-closure-v1.json');assert clean['clean_tree'] and clean['status_porcelain']==''
+    clean=read(f'campaign-code/theory{n}/actual-clean-closure-v1.json')
+    status_fields=[clean[k] for k in ['status_porcelain','observed_git_status'] if k in clean]
+    assert status_fields and all(s=='' for s in status_fields)
+    if 'clean_tree' in clean:assert clean['clean_tree'] is True
     assert clean['synthesis_commit']==c['synthesis_commit']
-    phases=read(f'campaign-code/theory{n}/root/phase-commits-v1.json')['commits']
+    val=read(f'theory{n}-validation-v1.json'); phases=val['semantic_phase_commits']
     for h in phases+[clean['synthesis_commit']]:subprocess.run(['git','merge-base','--is-ancestor',h,'HEAD'],cwd=R,check=True)
-    bp=f'theory{n}-baseline.json';baseline=read(bp);pubpath=f'theory{n}-scoped-math-publication-v1.json';pub=read(pubpath)
-    new_scoped+=pub['scoped_mathematical_records'];new_pending+=pub['pending_new_questions']
+    bp=f'theory{n}-baseline.json';baseline=read(bp)
+    publications=val['publication'] if isinstance(val['publication'],list) else [val['publication']]
+    pubs=[read(p['path']) for p in publications];pub=pubs[-1]
+    ns=sum(p['scoped_mathematical_records'] for p in pubs);np=sum(p['pending_new_questions'] for p in pubs)
+    assert ns==val['scoped_records'] and np==val['pending_new']
+    new_scoped+=ns;new_pending+=np
     documentary=subprocess.check_output(['git','log','-1','--format=%H','--',f'campaign-code/theory{n}/actual-clean-closure-v1.json'],cwd=R).decode().strip()
     subprocess.run(['git','merge-base','--is-ancestor',clean['synthesis_commit'],documentary],cwd=R,check=True)
     if n<375:
         nxt=read(f'theory{n+1}-baseline.json');assert nxt['repository_commit']==documentary
-    paths=[bp,f'theory{n}-synthesis-v1.md',f'theory{n}-validation-v1.json',f'theory{n}-closure-v1.json',f'campaign-code/theory{n}/actual-clean-closure-v1.json',f'campaign-code/theory{n}/root/phase-commits-v1.json',pubpath,f'theory{n}-source-context-manifest-v1.json',f'halo-deltas/theory{n}/manifest.json',f'campaign-code/theory{n}/trajectory/manifest-v1.json',f'campaign-code/theory{n}/review-publication/manual-runtime-receipt-v1.json']
+    paths=[bp,f'theory{n}-synthesis-v1.md',f'theory{n}-validation-v1.json',f'theory{n}-closure-v1.json',f'campaign-code/theory{n}/actual-clean-closure-v1.json',f'theory{n}-source-context-manifest-v1.json',f'halo-deltas/theory{n}/manifest.json',f'campaign-code/theory{n}/trajectory/manifest-v1.json']+[p['path'] for p in publications]+[val['publication_review']['path'],val['search']['path'],val['manual']['path']]
     successor=read(f'theory{n}-closure-v1.json')['full_successor'];assert pin(successor['path'])==successor
-    rows.append(dict(campaign=n,repository_baseline=baseline['repository_commit'],semantic_phase_commits=phases,synthesis_commit=clean['synthesis_commit'],actual_clean_documentary_checkpoint=documentary,artifacts=[pin(p) for p in paths],complete_successor=successor,scoped=pub['scoped_mathematical_records'],pending=pub['pending_new_questions'],cumulative_records=pub['cumulative_reviewed_records'],all_original_broad_parents_pending=True))
+    rows.append(dict(campaign=n,repository_baseline=baseline['repository_commit'],semantic_phase_commits=phases,synthesis_commit=clean['synthesis_commit'],actual_clean_documentary_checkpoint=documentary,artifacts=[pin(p) for p in paths],complete_successor=successor,scoped=ns,pending=np,cumulative_records=pub['cumulative_reviewed_records'],all_original_broad_parents_pending=True))
 assert new_scoped==123 and new_pending==161
 finalpub=read('theory375-scoped-math-publication-v1.json');assert finalpub['cumulative_reviewed_records']==458
 counts=read('campaign-code/theory375/root/continuity-conservation-v1.json')

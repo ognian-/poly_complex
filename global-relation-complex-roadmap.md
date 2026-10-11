@@ -9918,3 +9918,33 @@ the27 new clauses and advance all22 inherited tests. Source execution receives
 9/26 of estimated substantive effort. Native Source stays427/439, all15 gates
 remain open and automatic promotions remain zero. This is the first of the
 active381–385 campaigns; later scopes derive from each actual reviewed closure.
+
+## Theory382: actual maps and inverse-language boundaries
+
+[Theory382](theory382-synthesis-v1.md) adds 27 scoped results and nine callable
+checkers, bringing reviewed search to 658 entries and the service registry to 41.
+CM11 square divisor products saturate the full marked integral codimension-two
+Tate lattice. A proper six-line smoothing supplies an actual K3 carrier, while
+product-dominated surfaces have zero selected CM15/CM19 four-cups and the
+cubic329 tangent residual is irreducible inside the known span. These sharpen
+the need for different actual cycle producers; no Hodge gate closes.
+
+Original Work2 gains further signed chambers and a new integer sector. The
+strict X3 exterior coalgebra map, fourth coherence and nonprincipal integral
+syzygy extend its higher structure. The full original inverse EML signature
+cannot express unscaled multiplication or reciprocal on a real open domain;
+the residue-syntax kernel is checked in Lean, with its common-field bridge
+remaining a written proof. A new graph/contact quotient preserves a loop
+period but kills its closed H1 class. The [rank erratum](theory382-documentary-corrections-v1.json)
+corrects historical diagnostic metadata without changing the published X3 map.
+
+Actual angular RDIC descent, unequal-Gamma enclosure arithmetic, relative CP
+fibres, all-shape radial correlations and original-law Mellin tails/Stein
+observers advance the analytic lines under explicit domain and randomness
+guards. An actual supersingular elliptic Nygaard receiver supplies finite
+flags and specialized Witt contraction; integral prismatic source data remain
+missing. The [28-test successor](next-campaign-after-theory382.md) consumes every
+new clause, preserves all 63 parents and 2298 bindings, and advances all 25
+inherited tests. Paper implementation receives 22/71 of estimated substantive
+effort. Native Source remains 427/439, all 15 gates remain open, and automatic
+promotions remain zero. This is campaign two of the active five-campaign goal.

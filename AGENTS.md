@@ -29,7 +29,10 @@ search as the final shape of the theory.
 3. Advance the primary discovery frontier. Benchmarks and literature must
    stress and enrich that frontier, not replace it.
 4. Run the recurrent benchmark halo, corpus-observatory, and verifier-
-   constrained trajectory-policy lanes described below.
+   constrained trajectory-policy lanes described below. Reserve at least 25%
+   of substantive campaign research and implementation effort for paper-to-
+   execution under the research-continuity protocol; distinguish native
+   composition, separately callable checkers, and written results.
 5. Adjudicate candidates with receiver-local mathematics. Search, agreement
    among agents, and source proximity never promote a claim automatically.
 6. Validate in proportion to the claim: exact checks, hostile examples,

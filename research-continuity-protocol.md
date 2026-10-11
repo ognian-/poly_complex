@@ -13,6 +13,10 @@ and work evidence instead of copying papers or writing one report per item.
 Raw catalogue entries are candidates, not automatically promised research.
 Every concrete lead recommended to the user is an accepted follow-up unless
 the user rejects or redirects it. Record hypotheses as questions, not claims.
+At opening, merge any pending discussion supplements named by
+`research-frontier-current.json` into the complete scope before freezing it.
+Keep the earlier scope immutable; a supplement is an additional obligation,
+not a replacement for its unfinished questions.
 
 Every unfinished commitment enters the complete successor scope. Execution
 batches sequence the work; they do not narrow or replace it. Before closing
@@ -37,6 +41,37 @@ producer, source, guard or search service changes. Preserve Jacobian/metric,
 integral/group, analytic/probabilistic and geometric/categorical facets
 separately when their missing inputs differ. Do not replay old tests merely
 to demonstrate activity; use changed inputs and new proof needs.
+
+## Protected paper-to-execution effort
+
+Every substantial campaign reserves at least 25% of its substantive research
+and implementation effort for turning source mechanisms into reusable typed
+constructors or guarded checkers on live receivers. Name the source-mechanism
+and receiver portfolio, effort unit, and allocation in the existing scope;
+reconcile actual effort and outcomes in the existing closure. Use agent effort
+or predeclared bounded work units, label estimates, and count concurrent agents
+separately. Work may also advance the primary frontier or corpus lane, but
+count each unit once. No separate reporting system is required.
+
+Spend this allocation on actual implementation attempts. Reading, catalogue
+growth, written contracts, administrative artifacts, and unchanged-example
+replay alone do not satisfy it. Prefer unconverted mechanisms and useful
+cross-line adapters; do not repeatedly select an already working checker to
+fill the budget. If an attempt is blocked, pursue its precise missing producer
+or another suitable mechanism while retaining the original blocker under its
+existing commitment. A newly identified blocker does not spend the remaining
+allocation by itself.
+
+A successful executable claim requires source/version provenance, a typed
+receiver binding, a documented public invocation, an actual changed valid
+input, a hostile guard test, and receiver-local adjudication. Report native
+composable constructors, separately callable checked instances, and written
+research recipes separately, using the authority distinctions in
+`mechanism-discovery-protocol.md`. Retrieval or a standalone example does not
+establish native composition. The effort requirement creates no promotion
+quota: unsuccessful construction attempts count as effort, retain exact bounds
+and reopening conditions, and leave unfinished work in the successor scope.
+`automatic_promotions = 0` remains invariant.
 
 Record meaningful producer/source/guard changes as sequenced `change` events,
 or in an attempt's `changes` declaration. Name changed lineages, watched inputs

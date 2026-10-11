@@ -1,0 +1,3 @@
+# Properness and length-one hostiles
+
+The two essential hostile controls are explicit. The nonproper scheme Spec Z[1/7] has empty special fibre and nonempty generic fibre, so one affine chart cannot replace the projective parameter scheme. The proper finite scheme Spec Z[t]/(t²-7) has a single special point and no Z/49-section (a square divisible by7 is0 modulo49), yet has a nonempty ramified generic fibre. Its special fibre has length2 and is nonreduced, precisely the guard our nine-linear-generator chart ideals exclude. Thus the new theorem does not recycle the old invalid inference from a single failed unramified lift.

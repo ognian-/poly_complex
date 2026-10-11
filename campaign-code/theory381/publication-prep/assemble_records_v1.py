@@ -1,6 +1,6 @@
 """Root-only publication after mathematical admission; never run on advisory drafts.
 
-Input: root/record-assembly-input-v1.json. The root supplies work groups,
+Input: root/record-assembly-input-v2.json. The root supplies work groups,
 mathematical family assignments and source/halo conclusions; this script only
 preserves and publishes those decisions. See README.md beside this file.
 """
@@ -14,7 +14,7 @@ require_runner()
 from preflight_v1 import validate as publication_preflight
 publication_preflight('assemble')
 a=read(D+'root/reviewed-mathematics-freeze-v1.json');assert a['root_adjudicated']
-s=read(D+'root/record-assembly-input-v1.json');assert s['root_adjudicated'] and s['automatic_promotions']==0
+s=read(D+'root/record-assembly-input-v2.json');assert s['root_adjudicated'] and s['automatic_promotions']==0
 records=read('atlas-deltas/theory381/reviewed-records-v1.json')['records'];byid={r['id']:r for r in records}
 contract=read(D+'root/publication-contract-v1.json')
 assert contract['root_adjudicated'] is True and contract['automatic_promotions']==0

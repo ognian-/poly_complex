@@ -9,7 +9,7 @@ ROOT_INPUTS = ('publication-contract-v1.json', 'selected-records-input-v1.json',
     'reviewed-mathematics-freeze-v1.json', 'root-residual-decisions-v1.json',
     'complete-receiver-coverage-v1.json', 'local-debt-lifecycle-v1.json',
     'residual-handoff-v1.json', 'coordinate-specs-v1.json',
-    'record-assembly-input-v1.json', 'checked-service-admission-v1.json',
+    'record-assembly-input-v2.json', 'checked-service-admission-v1.json',
     'successor-test-portfolio-v1.json')
 REQUIRED = [D+'root/'+name for name in ROOT_INPUTS] + [
     'theory381-baseline.json', 'atlas-deltas/theory381/checked-source-services-v1.json',

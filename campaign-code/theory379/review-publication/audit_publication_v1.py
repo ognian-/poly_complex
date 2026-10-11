@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Bounded, read-only Theory379 publication audit; writes only its own receipt.
+
+Checks the new delta against pinned Theory378 manifests and closure counts.
+Does not reconstruct every historical atlas segment, execute mathematical
+checkers, or replace the root's official commitment coverage/closure check.
+"""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = Path(__file__).resolve().parent
+D = "campaign-code/theory379/"
+COLLECTIONS = ("nodes", "edges", "higher_cells", "proof_routes", "residual_signatures")
+EXPECTED_SERVICES = {
+    "nodal-unit-gluing", "compact-toric-moment-level",
+    "finite-rational-exterior-resolution", "initialized-reversible-tag",
+    "fixed-partition-Gamma-simplex", "rational-Gamma-marginal",
+    "finite-free-derived-homotopy",
+}
+
+
+def read(path):
+    return json.loads((ROOT / path).read_bytes())
+
+
+def pin(path):
+    f = (ROOT / path).resolve()
+    if not (f.is_relative_to(ROOT) or f.is_relative_to(ROOT.parent / "poly-assist")):
+        raise ValueError("Evidence must be in the repository or read-only corpus mirror: " + path)
+    h = sha256()
+    size = 0
+    with f.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            h.update(block)
+            size += len(block)
+    return dict(path=path, bytes=size, sha256=h.hexdigest())
+
+
+def compact_digest(value, ascii=False):
+    return sha256(json.dumps(value, sort_keys=True, ensure_ascii=ascii,
+                             separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+class Audit:
+    def __init__(self):
+        self.checks = {}
+        self.errors = []
+        self.seen = set()
+
+    def check(self, name, value):
+        self.checks[name] = bool(value)
+
+    def section(self, name, function):
+        try:
+            function()
+        except (OSError, ValueError, KeyError, TypeError, AssertionError) as error:
+            self.errors.append(dict(section=name, error=str(error), type=type(error).__name__))
+
+    def pins(self, value, location):
+        if isinstance(value, dict):
+            if {"path", "bytes", "sha256"} <= value.keys():
+                expected = {k: value[k] for k in ("path", "bytes", "sha256")}
+                key = (expected["path"], expected["bytes"], expected["sha256"])
+                if key not in self.seen:
+                    try:
+                        if pin(expected["path"]) != expected:
+                            self.errors.append(dict(location=location, error="pin mismatch", pin=expected))
+                    except (OSError, ValueError) as error:
+                        self.errors.append(dict(location=location, error=str(error), pin=expected))
+                    self.seen.add(key)
+            for key, item in value.items():
+                self.pins(item, location + "/" + key)
+        elif isinstance(value, list):
+            for index, item in enumerate(value):
+                self.pins(item, location + "/" + str(index))
+
+
+def publication_checks(a):
+    p = read("theory379-scoped-math-publication-v1.json")
+    oldp = read("theory378-scoped-math-publication-v1.json")
+    cfg = read("theory379-search-current-v1.json")
+    oldcfg = read("theory378-search-current-v3.json")
+    baseline = read("theory379-baseline.json")
+    records = read("atlas-deltas/theory379/reviewed-records-v1.json")["records"]
+    ids = {r["id"] for r in records}
+    a.check("current_config_exact_alias", (ROOT / "search-current.json").read_bytes() == (ROOT / "theory379-search-current-v1.json").read_bytes())
+    a.check("current_manual_exact_alias", (ROOT / "search-manual.md").read_bytes() == (ROOT / "theory379-search-manual-v1.md").read_bytes())
+    a.check("exact_selected_records", records == read(D + "root/selected-records-input-v1.json")["records"])
+    a.check("twenty_three_unique_scoped_records", len(records) == len(ids) == 23 and p["scoped_mathematical_records"] == 23 and p["pending_new_questions"] == 0)
+    a.check("record_authority_boundaries", all(
+        r["record_kind"] == "scoped-result" and r["root_adjudicated"] is True
+        and r["authority_class"] != "root-review-pending" and not r["root_adjudication_required"]
+        and r["semantic_executable"] is False and r["native_ports"] == 0
+        and r["full_parent_closed"] is False and r["automatic_promotions"] == 0
+        and r["receiver_scope_binding"] is False and r["original_completion_tests_pending"] is True
+        for r in records))
+    adm = read(D + "root/scoped-math-admission-v1.json")
+    a.check("record_admission_exact_digests", len(adm["decisions"]) == 23 and
+            {r["id"]: r["record_sha256"] for r in adm["decisions"]} ==
+            {r["id"]: compact_digest(r) for r in records})
+    a.check("admission_is_root_guarded", adm["adjudicated_by"] == "root" and adm["status"] == "ADMITTED-SCOPED-WITH-GUARDS" and adm["automatic_promotions"] == 0)
+    for key in ("written_atlas", "written_grammar", "checked_services", "current_search", "current_manual", "coordinates", "complete_predecessor_scope"):
+        a.pins(baseline[key], "baseline/" + key)
+    a.check("native_runtime_427_439_unchanged", cfg["runtime_revision"] == oldcfg["runtime_revision"] and
+            cfg["runtime_revision"]["native_rules"] == 427 and cfg["runtime_revision"]["native_interfaces"] == 439 and
+            p["new_native_rules"] == p["new_native_interfaces"] == 0)
+    a.check("old_native_data_and_degree_two_retained", all(cfg[k] == oldcfg[k] for k in
+            ("backend", "entrypoint", "data", "data_dependency", "integral_degree_two_service")))
+    a.check("documentation_direct_parent_is_378v3", cfg["previous_documentation_configuration"] == pin("theory378-search-current-v3.json") and
+            cfg["current_documentation_ancestry"]["configuration"] == pin("theory378-search-current-v3.json"))
+    a.check("old_documentation_metadata_preserved", cfg["historical_theory378_documentation"] ==
+            {k: oldcfg[k] for k in ("documentation_revision", "documentation_change", "previous_documentation_configuration", "immutable_configuration", "immutable_manual", "manual")})
+    a.check("new_documentation_metadata_current", cfg["documentation_revision"] == "theory379-v1" and cfg["documentation_change"] != oldcfg["documentation_change"])
+    a.check("policy_bound_native_guard_retained", cfg["policy_bound_native_search"]["isolated_explicit_view"] and cfg["policy_bound_native_search"]["live_root_native_policy_rejection_preserved"])
+    a.check("cumulative_counts_append_23", p["cumulative_reviewed_records"] == oldp["cumulative_reviewed_records"] + 23 == 579 and
+            p["cumulative_scoped"] == oldp["cumulative_scoped"] + 23 == 334 and
+            p["cumulative_pending"] == oldp["cumulative_pending"] == 245)
+    lib = read("atlas-deltas/theory379/reviewed-frontier-manifest-v1.json")
+    oldlib = read("atlas-deltas/theory378/reviewed-frontier-manifest-v1.json")
+    a.check("reviewed_library_exact_old_prefix", lib["libraries"][:-1] == oldlib["libraries"] and len(lib["libraries"]) == len(oldlib["libraries"]) + 1)
+    a.check("reviewed_library_direct_ancestry", lib["previous_manifest"] == pin("atlas-deltas/theory378/reviewed-frontier-manifest-v1.json"))
+    a.check("reviewed_library_new_entry", lib["libraries"][-1] == dict(campaign="Theory379", admission=pin(D + "root/scoped-math-admission-v1.json"), records=pin("atlas-deltas/theory379/reviewed-records-v1.json")))
+    a.check("immutable_manual_placeholders_resolved", all(x not in (ROOT / "theory379-search-manual-v1.md").read_text() for x in ("{total}", "{scoped}", "{pending}")))
+    # Check new roots and their embedded pins, not every historical pinned file's contents.
+    for path in ["theory379-scoped-math-publication-v1.json", "atlas-deltas/theory379/reviewed-records-v1.json",
+                 D + "root/reviewed-mathematics-freeze-v1.json", D + "root/scoped-math-admission-v1.json",
+                 "theory379-work-evidence-manifest-v1.json", "theory379-source-context-manifest-v1.json",
+                 "halo-deltas/theory379/manifest.json", D + "trajectory/manifest-v1.json", D + "trajectory/model-card-v1.json"]:
+        a.pins(read(path), path)
+    for key in ("current_written_atlas", "current_written_grammar", "current_written_coordinates", "checked_source_services", "policy_bound_native_search", "local_debt_lifecycle", "current_documentation_ancestry"):
+        a.pins(cfg[key], "current_configuration/" + key)
+
+
+def delta_checks(a):
+    p = read("theory379-scoped-math-publication-v1.json")
+    records = read("atlas-deltas/theory379/reviewed-records-v1.json")["records"]
+    ids = {r["id"] for r in records}
+    m = read("atlas-deltas/theory379/atlas/manifest.json")
+    old = read("atlas-deltas/theory378/atlas/manifest.json")
+    a.check("atlas_direct_parent_pin", m["parent_manifest"] == "atlas-deltas/theory378/atlas/manifest.json" and m["parent_manifest_sha256"] == pin(m["parent_manifest"])["sha256"] and m["parent_semantic_digest"] == old["target_semantic_digest"])
+    deltas = {}
+    for col in COLLECTIONS:
+        ref = m["deltas"][col]
+        raw = (ROOT / ref["path"]).read_bytes()
+        rows = [json.loads(line) for line in raw.splitlines()]
+        meta = m["collections"][col]
+        n = old["collections"][col]["target_length"]
+        a.check("atlas_" + col + "_append_integrity", sha256(raw).hexdigest() == ref["file_sha256"] and
+                len(rows) == ref["record_count"] == meta["delta_length"] == p["new_counts"][col] and
+                meta["parent_length"] == n and meta["target_length"] == n + len(rows) == p["global_counts"][col] and
+                all(row["collection"] == col and row["ordinal"] == n + i for i, row in enumerate(rows)))
+        deltas[col] = [r["payload"] for r in rows]
+        a.check("atlas_" + col + "_new_ids_unique", len({r["id"] for r in deltas[col]}) == len(rows))
+    a.check("atlas_new_nodes_exact_selected", {r["id"] for r in deltas["nodes"]} == ids and all(
+        {k: node[k] for k in record} == record and node["executor"] is None and node["lineage"] == "theory379"
+        for node, record in zip(deltas["nodes"], records)))
+    a.check("atlas_new_routes_and_residuals_23_each", len(deltas["proof_routes"]) == len(deltas["residual_signatures"]) == 23 and not deltas["higher_cells"])
+    a.check("atlas_new_edges_nonexecuting", all(r["semantic_executable"] is False and r["full_parent_closed"] is False and r["automatic_promotions"] == 0 for r in deltas["edges"]))
+    gm = read("atlas-deltas/theory379/grammar-manifest.json")
+    og = read("atlas-deltas/theory378/grammar-manifest.json")
+    raw = (ROOT / gm["delta_path"]).read_bytes()
+    rows = [json.loads(line) for line in raw.splitlines()]
+    a.check("grammar_direct_parent_and_append", gm["parent_manifest"] == "atlas-deltas/theory378/grammar-manifest.json" and gm["parent_manifest_sha256"] == pin(gm["parent_manifest"])["sha256"] and gm["parent_target_digest"] == og["target_digest"] and gm["parent_length"] == og["target_length"] and gm["delta_length"] == len(rows) == 23 and gm["target_length"] == gm["parent_length"] + 23 and sha256(raw).hexdigest() == gm["delta_sha256"] and all(r["ordinal"] == gm["parent_length"] + i for i, r in enumerate(rows)))
+    a.check("grammar_only_selected_written_contracts", {r["payload"]["receiver_record_id"] for r in rows} == ids and all(r["payload"]["semantic_executable"] is False and r["payload"]["native_binding"] is None and r["payload"]["automatic_promotions"] == 0 for r in rows))
+    coords = read("theory379-coordinate-delta.json")
+    oldcoords = read("theory378-coordinate-delta.json")
+    rows = [json.loads(line) for line in (ROOT / coords["jsonl"]).read_bytes().splitlines()]
+    expected = read(D + "root/coordinate-specs-v1.json")["coordinates"]
+    a.check("coordinates_direct_parent_and_append", coords["parent_manifest"] == pin("theory378-coordinate-delta.json") and coords["parent_count"] == oldcoords["target_count"] and coords["new_count"] == len(rows) == len(expected) and coords["target_count"] == coords["parent_count"] + len(rows) and coords["jsonl_sha256"] == pin(coords["jsonl"])["sha256"] and coords["records"] == rows and coords["digest"] == compact_digest(rows, ascii=True))
+    a.check("coordinates_selected_and_unique", len({r["id"] for r in rows}) == len(rows) and all(r["carrier"] in ids for r in rows))
+
+
+def service_checks(a):
+    sys.path.insert(0, str(ROOT / "apoly"))
+    from checked_source_service import load
+    services, _, _ = load(ROOT / "theory379-search-current-v1.json")
+    old = read("atlas-deltas/theory378/checked-source-services-v1.json")["services"]
+    a.check("services_exact_old_eight_prefix", len(old) == 8 and services[:8] == old)
+    new = {r["id"] for r in services[8:]}
+    a.check("seven_expected_new_services_fifteen_total", new == EXPECTED_SERVICES and len(services) == 15)
+    records = read("atlas-deltas/theory379/reviewed-records-v1.json")["records"]
+    linked = set()
+    for r in records:
+        for s in r.get("callable_services", []):
+            linked.add(s if isinstance(s, str) else s.get("id", s.get("service_id")))
+    a.check("selected_callable_links_cover_new_services", new <= linked <= {r["id"] for r in services})
+    for r in services:
+        a.pins(r, "service/" + r["id"])
+    p = read("theory379-scoped-math-publication-v1.json")
+    cfg = read("theory379-search-current-v1.json")
+    a.check("reported_service_counts", p["new_checked_services"] == 7 and p["total_checked_services"] == cfg["checked_source_services"]["services"] == 15)
+    review = read(D + "review-runtime/review-v1.json")
+    a.check("runtime_review_zero_promotions", review["automatic_promotions"] == 0)
+    evaluation = read(D + "review-runtime/trajectory/evaluation-v1.json")
+    a.check("trajectory_pass_no_learning", evaluation["status"] == "PASS" and evaluation["automatic_promotions"] == 0 and evaluation["training_performed"] is False and evaluation["learned_model_used"] is False)
+    model = read(D + "trajectory/model-card-v1.json")
+    a.check("trajectory_model_retains_authority_limits", model["training"] is False and model["learned_inference"] is False and model["ranking_gain_claimed"] is False and model["readiness_gate"] is False and model["admissible_training_ESS"] == evaluation["training_effective_sample_size"])
+
+
+def continuity_checks(a):
+    opening = read(D + "execution-scope-v1.json")
+    successor_path = "planning/after-theory379/scope-v1.json"
+    successor = read(successor_path)
+    oldq = {q["commitment_id"]: q for q in opening["questions"]}
+    newq = {q["commitment_id"]: q for q in successor["questions"]}
+    a.check("successor_under_100MB", (ROOT / successor_path).stat().st_size < 100_000_000)
+    a.check("all_63_original_parents_conserved", len(oldq) == len(newq) == 63 and set(oldq) == set(newq))
+    a.check("all_original_question_fields_preserved", all(all(k in newq[cid] and newq[cid][k] == v for k, v in q.items()) for cid, q in oldq.items()))
+    contexts = sum(len(q["current_facet_receiver_interpretations"]) for q in oldq.values())
+    a.check("all_5307_original_context_occurrences_preserved", contexts == 5307 == sum(len(q["current_facet_receiver_interpretations"]) for q in newq.values()))
+    oldview = read(opening["operative_binding_view"]["path"])
+    view = read(successor["operative_binding_view"]["path"])
+    oldoperative = {tuple(p) for p in oldview["operative_pairs"]}
+    historical = {(cid, f["facet_id"]) for cid, q in oldq.items() for f in q["current_facet_receiver_interpretations"]}
+    lifecycle = read(D + "root/local-debt-lifecycle-v1.json")
+    previous = read("campaign-code/theory378/root/local-debt-lifecycle-v1.json")
+    done = {(r["commitment_id"], r["facet_id"]) for r in lifecycle["completed_bindings"]}
+    olddone = {(r["commitment_id"], r["facet_id"]) for r in previous["completed_bindings"]}
+    a.check("completed_bindings_exact_old_prefix", lifecycle["completed_bindings"][:len(previous["completed_bindings"])] == previous["completed_bindings"])
+    a.check("old_2298_operative_bindings_conserved", len(oldoperative) == 2298 and historical - olddone == oldoperative and olddone <= done <= historical)
+    a.check("successor_operative_partition_exact", {tuple(p) for p in view["all_historical_pairs"]} == historical and {tuple(p) for p in view["completed_local_pairs"]} == done and {tuple(p) for p in view["operative_pairs"]} == historical - done)
+    coverage = read(D + "root/complete-receiver-coverage-v1.json")
+    a.check("complete_binding_coverage_46_source_actions", coverage["root_adjudicated"] is True and coverage["bindings"] == len(coverage["rows"]) == 2298 and {(r["commitment_id"], r["facet_id"]) for r in coverage["rows"]} == oldoperative and coverage["source_actions"] == 46)
+    ledger = ROOT / "discovery-frontier/commitments-v1.jsonl"
+    prefix = opening["opening_prefix"]
+    h = sha256()
+    n = 0
+    tail = []
+    with ledger.open("rb") as stream:
+        remaining = prefix["bytes"]
+        while remaining:
+            block = stream.read(min(1 << 20, remaining))
+            if not block:
+                raise ValueError("Ledger shorter than frozen opening prefix")
+            h.update(block)
+            n += block.count(b"\n")
+            remaining -= len(block)
+        for line in stream:
+            tail.append(json.loads(line))
+    a.check("ledger_exact_1604_event_prefix", h.hexdigest() == prefix["sha256"] and n == opening["opening_event_count"] == 1604)
+    a.check("ledger_64_root_events_only", len(tail) == 64 and tail[0]["event"] == "change" and all(r["event"] == "attempt" and r["outcome"] == "partial" and r["full_parent_closed"] is False for r in tail[1:]) and {r["commitment_id"] for r in tail[1:]} == set(oldq) and all(r["sequence"] == 1605 + i for i, r in enumerate(tail)))
+    actual = pin("discovery-frontier/commitments-v1.jsonl")
+    a.check("successor_pins_actual_closed_ledger", successor["opening_event_count"] == 1668 and successor["opening_prefix"] == {k: actual[k] for k in ("bytes", "sha256")})
+    for path in [D + "root/continuity-conservation-v1.json", D + "root/residual-handoff-v1.json", D + "root/root-residual-decisions-v1.json"]:
+        a.pins(read(path), path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", choices=("publication", "complete"), default="complete")
+    parser.add_argument("--output", default="published-audit-v1.json")
+    args = parser.parse_args()
+    output = (OUT / args.output).resolve()
+    if not output.is_relative_to(OUT):
+        parser.error("Receipt output must remain inside review-publication")
+    required = ["theory379-scoped-math-publication-v1.json", "theory379-search-current-v1.json",
+                "theory379-work-evidence-manifest-v1.json", "theory379-source-context-manifest-v1.json",
+                D + "trajectory/model-card-v1.json", D + "review-runtime/review-v1.json",
+                D + "review-runtime/trajectory/evaluation-v1.json"]
+    if args.stage == "complete":
+        required += ["planning/after-theory379/scope-v1.json", D + "root/continuity-conservation-v1.json"]
+    missing = [p for p in required if not (ROOT / p).is_file()]
+    a = Audit()
+    if not missing:
+        for name, function in (("publication", publication_checks), ("deltas", delta_checks), ("services", service_checks)):
+            a.section(name, lambda f=function: f(a))
+        if args.stage == "complete":
+            a.section("continuity", lambda: continuity_checks(a))
+    status = "NOT-READY" if missing else ("PASS" if all(a.checks.values()) and not a.errors else "FAIL")
+    report = dict(schema="Theory379BoundedPublicationAudit-v1", status=status, stage=args.stage,
+                  checks=a.checks, errors=a.errors, missing_inputs=missing, verified_unique_pins=len(a.seen),
+                  automatic_promotions=0, authoritative_files_mutated=False,
+                  boundary="Direct delta, prior pinned manifests, counts, current aliases, checked-service registration and literal lineage conservation. No historical mathematics replay, no goal closure, no substitute for the official continuity checker.")
+    output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(dict(status=status, checks=len(a.checks), failed_checks=[k for k, v in a.checks.items() if not v], errors=a.errors, missing_inputs=missing, receipt=str(output.relative_to(ROOT))), indent=2))
+    return 0 if status == "PASS" else 2 if missing else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

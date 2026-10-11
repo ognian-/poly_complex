@@ -1,0 +1,114 @@
+"""Read-only root-input checks; historical ledger references pin exact prefixes."""
+from hashlib import sha256
+import argparse
+import json
+from publication_io_v1 import ROOT, LEDGER, read, pin, raw_bytes, exists, require
+
+from campaign_context_v1 import load_capture, validate_baseline
+from input_versions_v1 import validate_input_versions
+
+D = 'campaign-code/theory382/'
+ROOT_INPUTS = ('input-versions-v1.json', 'publication-contract-v1.json', 'selected-records-input-v2.json',
+    'reviewed-mathematics-freeze-v2.json', 'root-residual-decisions-v2.json',
+    'complete-receiver-coverage-v1.json', 'local-debt-lifecycle-v2.json',
+    'residual-handoff-v2.json', 'coordinate-specs-v1.json',
+    'record-assembly-input-v3.json', 'checked-service-admission-v1.json',
+    'successor-test-portfolio-v2.json')
+REQUIRED = [D+'root/'+name for name in ROOT_INPUTS] + [
+    'theory382-baseline.json', 'atlas-deltas/theory382/checked-source-services-v1.json',
+    D+'execution-scope-v1.json', D+'root/mathematical-adjudication-v1.md',
+    D+'root/manual-input-v1.md', D+'review-runtime/review-v1.json',
+    D+'review-runtime/trajectory/evaluation-v1.json', D+'blind/advisory-v1.json',
+    D+'blind/root-adjudication-v1.json', D+'root/continuity-change-reason-v1.txt',
+    D+'root/successor-primary-frontier-v1.txt']
+
+
+def check_refs(value, seen=None):
+    seen = set() if seen is None else seen
+    if isinstance(value, dict):
+        if {'path','bytes','sha256'} <= value.keys():
+            key = value['path'], value['bytes'], value['sha256']
+            if key not in seen:
+                expected = {k:value[k] for k in ('path','bytes','sha256')}
+                require(pin(value['path'], value['bytes'] if value['path']==LEDGER else None) == expected,
+                        'Pinned evidence changed: '+value['path'])
+                seen.add(key)
+        for child in value.values():
+            check_refs(child, seen)
+    elif isinstance(value, list):
+        for child in value:
+            check_refs(child, seen)
+    return seen
+
+
+def validate(stage='publish'):
+    require(__debug__, 'Use ordinary Python; optimized execution disables inherited serializer guards')
+    require(stage in ('publish','assemble','continuity','activate'), 'Unknown stage')
+    missing = [path for path in REQUIRED if not exists(path)]
+    require(not missing, 'Root inputs not ready: '+json.dumps(missing))
+    seen = set()
+    for path in REQUIRED:
+        if path.endswith('.json') and not path.endswith('execution-scope-v1.json'):
+            check_refs(read(path), seen)
+    validate_input_versions(ROOT)
+    contract = read(D+'root/publication-contract-v1.json')
+    require(contract['root_adjudicated'] is True and contract['automatic_promotions']==0, 'Contract lacks root authority')
+    for key in ('record_count','coordinate_count','work_count','new_checked_services'):
+        require(type(contract[key]) is int and contract[key]>=0, 'Invalid contract count: '+key)
+    require(contract['record_count']>0 and contract['work_count']>0, 'Empty campaigns need a separately reviewed serializer')
+    require(contract['new_native_rules']==contract['new_native_interfaces']==0, 'Native changes require separate review')
+    capture = load_capture()
+    require(contract.get('first_work_number',capture['first_work_number'])==capture['first_work_number'], 'Work range must begin at the captured next work number')
+    selected = read(D+'root/selected-records-input-v2.json')
+    require(selected.get('root_adjudicated') is True and selected.get('automatic_promotions')==0, 'Selected records lack root authority')
+    records=selected['records']
+    require(len(records)==len({r['id'] for r in records})==contract['record_count'], 'Selected count/unique IDs differ')
+    previous=read('atlas-deltas/theory381/checked-source-services-v1.json')['services']
+    current=read('atlas-deltas/theory382/checked-source-services-v1.json')['services']
+    require(len(previous)==capture['previous_checked_service_count'] and current[:len(previous)]==previous, 'Inherited captured service prefix changed')
+    require(len(current)==len({r['id'] for r in current})==len(previous)+contract['new_checked_services'], 'Service count/unique IDs differ')
+    baseline=read('theory382-baseline.json')
+    validate_baseline(baseline,capture)
+    expected={key:capture['counts'][key] for key in ('parents','facets','bindings','source_actions','contexts')}
+    scope=read(D+'execution-scope-v1.json')
+    prior_scope=read(baseline['complete_predecessor_scope']['path'])
+    require(len(scope['questions'])==len(prior_scope['questions'])==expected['parents'], 'Complete inherited parent count differs')
+    for old,current in zip(prior_scope['questions'],scope['questions']):
+        require(all(key in current and current[key]==value for key,value in old.items()),
+                'Historical opening question content changed: '+old['commitment_id'])
+    operative=read(scope['operative_binding_view']['path'])['operative_pairs']
+    require(len(operative)==len({tuple(pair) for pair in operative})==expected['bindings'], 'Opening operative bindings differ')
+    require(len({facet for _,facet in operative})==expected['facets'], 'Opening facet count differs')
+    require(sum(len(q['current_facet_receiver_interpretations']) for q in scope['questions'])==expected['contexts'], 'Historical context count differs')
+    require(scope['opening_event_count']==baseline['ledger_events'], 'Opening event count differs from baseline')
+    require(scope['opening_prefix']=={key:baseline['ledger_prefix'][key] for key in ('bytes','sha256')}, 'Opening ledger prefix differs from baseline')
+    check_refs(scope['operative_binding_view'],seen)
+    del scope,prior_scope
+    for key, path in [('written_atlas','atlas-deltas/theory381/atlas/manifest.json'),
+                      ('written_grammar','atlas-deltas/theory381/grammar-manifest.json'),
+                      ('checked_services','atlas-deltas/theory381/checked-source-services-v1.json'),
+                      ('current_search','theory381-search-current-v1.json'),
+                      ('current_manual','theory381-search-manual-v1.md'),
+                      ('coordinates','theory381-coordinate-delta.json')]:
+        require(baseline[key]==pin(path), 'Baseline path/version differs: '+key)
+    runtime=read(D+'review-runtime/review-v1.json')
+    require(runtime['status']=='PASS' and runtime.get('automatic_promotions')==0, 'Independent runtime review did not pass')
+    if stage=='publish':
+        for alias,parent in [('search-current.json','theory381-search-current-v1.json'),('search-manual.md','theory381-search-manual-v1.md')]:
+            require(raw_bytes(alias)==raw_bytes(parent), 'Current alias no longer equals opening parent: '+alias)
+    if stage in ('assemble','continuity','activate'):
+        for path in ['theory382-scoped-math-publication-v1.json','atlas-deltas/theory382/reviewed-records-v1.json']:
+            check_refs(read(path),seen)
+    return dict(status='INPUT-PREFLIGHT-PASS',stage=stage,pinned_references=len(seen),automatic_promotions=0)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--stage',choices=['publish','assemble','continuity','activate'],default='publish')
+    parser.add_argument('--missing',action='store_true',help='List missing root inputs without treating them as admission')
+    args=parser.parse_args()
+    if args.missing:
+        missing=[path for path in REQUIRED if not exists(path)]
+        print(json.dumps(dict(status='INPUTS-MISSING' if missing else 'ALL-PATHS-PRESENT-NOT-VALIDATED',missing=missing),indent=2))
+    else:
+        print(json.dumps(validate(args.stage)))

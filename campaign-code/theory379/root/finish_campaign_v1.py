@@ -37,6 +37,27 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=R, text=True).strip()
 
 
+def verified_validation():
+    """Recheck frozen inputs, without replaying mathematical computations."""
+    data = read("theory379-validation-v1.json")
+    assert data["status"] == "PASS-WITH-EXPLICIT-GUARDS"
+
+    def visit(value):
+        if isinstance(value, dict):
+            if {"path", "bytes", "sha256"} <= value.keys():
+                assert pin(value["path"]) == {
+                    key: value[key] for key in ("path", "bytes", "sha256")
+                }, ("validation input changed", value["path"])
+            for child in value.values():
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
+    visit(data)
+    return data
+
+
 def validate():
     receipts = [
         ROOT + "official-closure-check-v1.json",
@@ -127,7 +148,7 @@ def validate():
 
 
 def prepare_closure():
-    assert read("theory379-validation-v1.json")["status"] == "PASS-WITH-EXPLICIT-GUARDS"
+    verified_validation()
     commits = git("rev-list", "--reverse", BASE + "..HEAD").splitlines()
     assert len(commits) >= 3, "Opening, mathematical evidence and publication commits required"
     closure = put("theory379-closure-v1.json", dict(
@@ -189,7 +210,7 @@ def prepare_closure():
 def observe_clean():
     status = git("status", "--porcelain")
     assert not status, status
-    assert read("theory379-validation-v1.json")["status"] == "PASS-WITH-EXPLICIT-GUARDS"
+    verified_validation()
     head = git("rev-parse", "HEAD")
     path = "campaign-code/theory379/actual-clean-closure-v1.json"
     assert not (R / path).exists()

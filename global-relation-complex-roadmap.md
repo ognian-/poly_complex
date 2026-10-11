@@ -9837,3 +9837,24 @@ structure later adapters must retain. All63 broad commitments remain pending;
 [the full successor](next-campaign-after-theory378.md) integrates these completed
 clauses into the conserved frontier. The searchable atlas remains the primary
 deliverable; all15 benchmark hard gates and absent native adapters remain open.
+
+## Theory379: executable maps with retained structure
+
+[Theory379](theory379-synthesis-v1.md) adds 23 reviewed scoped results and seven
+checked services, bringing the searchable library to 579 records and the service
+registry to fifteen. The original Work2 law extends over a five-vertex polygon;
+full-rank Laurent powers, integral character cones and a rational higher Lie
+filler supply new map-level inputs. CM11 integral endomorphism specialization
+is proved at 23 and 67. Gamma/simplex and compact moment maps retain full metric
+tensors and expose a random angular clock; a finite-free derived checker returns
+homotopies or exact modular obstructions.
+
+The [complete successor](next-campaign-after-theory379.md) preserves all 63 broad
+commitments, 557 operative facets, 2,298 bindings, 46 source actions and 5,307
+historical contexts. Its new completed clauses are inputs to actual higher,
+metric/state, continuous history, nondivisor Hodge and geometric derived
+constructions. CM15 still needs a nonzero ordered four-cup, cubic329 a producer
+outside its current span and CM19 a mixed cycle seed outside excluded families.
+All fifteen benchmark gates stay open, native Source remains 427/439 and
+automatic promotions remain zero. See [validation](theory379-validation-v1.json)
+and the [tested search manual](theory379-search-manual-v1.md).

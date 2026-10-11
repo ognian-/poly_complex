@@ -9766,3 +9766,25 @@ The complete464-facet/1838-binding successor retains all63 original parents,46 l
 The third Theory372–375 campaign adds33 scoped records and52 pending questions to the reviewed search (383 total). The primitive Laurent four-extension and its independent cup-product map obstruction,27-choice integral selector/state lift, logarithmic Gamma domains despite Sobolev failure, full radial metrics/intrinsic heat, all-time whole-clock resets and rational CM19 six-support descent extend the primary atlas. CM15 Schwartz inputs still require numerical Weil/same-surface H1/ordered periods; all15 standing hard gates remain open. Source427/439 and automatic_promotions0 are unchanged.
 
 The complete successor conserves all63 original parents and46 source actions, with516 operative facets/2144 bindings/5077 historical contexts. See [Theory374 synthesis](theory374-synthesis-v1.md) and [complete successor](next-campaign-after-theory374.md). Semilinear native powers, all-input positive period rigidity, minimum integral-choice entropy, seam regularization, earlier free resolvent reset and CM19 norm tensors are compulsory successor leads alongside every original line.
+
+
+## Theory375: native power/choice kernels and the elliptic cross-cycle frontier
+
+Theory375 closes the four-campaign Theory372–375 execution chain. The searchable
+reviewed atlas has458 records (237 scoped,221 pending). Signed semilinear native
+powers, precise positive period rigidity, one-ray invariant selector entropy,
+matched H1 states and sharp all-positive BASE free CP floors resolve five exact
+local questions across26 bindings. All63 original broad commitments remain
+pending. The complete successor preserves all historical contexts and literal
+actions, with554 operative facets/2259 bindings/5218 contexts and36 completed
+local inputs.
+
+The compiler's next actual producer is proper CH2(C×B) realization of six
+exceptional CM19 mixed classes and three L-linear determinant maps. CM15 actual
+local phases/surface periods, original object/Fold/EML/recorder adapters, general
+four-period laws, whole optimal Gamma reset, physical cusp evaluators, full
+Work2/group/metric/curvature and infinite filtered/solid questions remain active.
+Follow [the complete successor](next-campaign-after-theory375.md); sequence all
+facets rather than replacing them with this primary frontier. Current native
+ports remain unchanged, automatic promotions0, all15 hard gates open and
+trajectory training readinessfalse.

@@ -19,6 +19,21 @@ except ImportError:
 ROOT = core.ROOT
 
 
+def strict_input(data):
+    """Preserve direct checker rejection of duplicate keys and non-JSON numbers."""
+    def object_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('Duplicate input key: ' + key)
+            result[key] = value
+        return result
+    def invalid_constant(value):
+        raise ValueError('Non-JSON numeric constant: ' + value)
+    return json.loads(data, object_pairs_hook=object_pairs,
+                      parse_constant=invalid_constant)
+
+
 def load(config):
     raw = Path(config).read_bytes()
     configuration = json.loads(raw)
@@ -134,7 +149,7 @@ def main():
         data = Path(args.input).read_bytes()
         if len(data) > matches[0]['max_input_bytes']:
             raise ValueError('Input byte budget')
-        result, code = core.execute(matches[0], json.loads(data))
+        result, code = core.execute(matches[0], strict_input(data))
         result = qualify_result(result, quals.get(args.service))
         if load(args.config) != (rows, config, spec, quals):
             raise ValueError('Service policy changed during execution')
@@ -144,7 +159,8 @@ def main():
         print(json.dumps(dict(status='budget-stop', reason=str(error),
                               mathematical_obstruction_claimed=False, automatic_promotions=0)), file=sys.stderr)
         return 3
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, KeyError, TypeError, RecursionError,
+            subprocess.SubprocessError) as error:
         print(json.dumps(dict(status='rejected', reason=str(error), automatic_promotions=0)), file=sys.stderr)
         return 2
 

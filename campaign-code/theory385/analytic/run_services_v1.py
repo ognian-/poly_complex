@@ -1,0 +1,30 @@
+from pathlib import Path
+import json,subprocess,random,time
+P=Path(__file__).resolve().parent;ROOT=P.parents[2];runner=str(ROOT/'campaign-code/theory361/run-python.sh')
+def dump(n,d):(P/n).write_text(json.dumps(d,indent=2)+'\n')
+def call(name,script,d):
+ f=P/(name+'-input-v1.json');dump(f.name,d);t=time.time();p=subprocess.run([runner,str(P/script),'--input',str(f)],capture_output=True,text=True,timeout=180);(P/(name+'-output-v1.json')).write_text(p.stdout);(P/(name+'-stderr-v1.txt')).write_text(p.stderr);receipts.append(dict(name=name,script=script,exitcode=p.returncode,seconds=time.time()-t,input_bytes=f.stat().st_size,output_bytes=len(p.stdout.encode())));print(name,p.returncode,round(time.time()-t,2),flush=True)
+receipts=[];rng=random.Random(385);K=6;J=56;bits=128;M=2**bits
+g=dict(schema='Theory385RationalGamma-v1',shapes=['1/3','2/3'],rates=['1','101/100'],total='1',bits=bits,cut_bits=32,min_sum='1/4294967296',inner_attempts=J,attempts=K,prefixes=[[rng.randrange(M) for _ in range(4*J+1)] for _ in range(K)],source_semantics='disjoint-coordinate-product-fair-bits-external-premise')
+call('gamma-positive','rational_gamma_v1.py',g);call('gamma-changed','rational_gamma_v1.py',dict(g,shapes=['1/4','3/4'],rates=['1','1']));call('gamma-hostile','rational_gamma_v1.py',dict(g,shapes=['1/3',True]));call('gamma-stop','rational_gamma_v1.py',dict(g,prefixes=[[0]*(4*J+1) for _ in range(K)]))
+for name,q in [('positive','6'),('changed','5'),('near','11/2')]:call('angular-'+name,'angular_sharp_v1.py',dict(schema='Theory385SharpAngular-v1',q=q,amplitude='1/1000',ancilla_weight='1/2'))
+call('angular-hostile','angular_sharp_v1.py',dict(schema='Theory385SharpAngular-v1',q='6',amplitude='1/1000',ancilla_weight='1'))
+for n in [2,4,8]:call('dirac-'+str(n),'dirac_refinement_v1.py',dict(schema='Theory385DiracRefinement-v1',mesh=n,matrix_amplification=2,heat_displacement_bound='1/'+str(n*n),metric='original-epsilon-quarter-full-g'))
+call('dirac-hostile','dirac_refinement_v1.py',dict(schema='Theory385DiracRefinement-v1',mesh=True,matrix_amplification=2,heat_displacement_bound='1/16',metric='original-epsilon-quarter-full-g'))
+for label,m,eps in [('positive',1,'1/4'),('changed',2,'1/16')]:call('cir-'+label,'cir_clock_v1.py',dict(schema='Theory385CIRClock-v1',A='1/2',b='1',height='1',epsilon=eps,degree=m,localtime_convention='n(T_h<zeta)=1/scale(h)'))
+call('cir-hostile','cir_clock_v1.py',dict(schema='Theory385CIRClock-v1',A='1/2',b='1',height='1',epsilon='0',degree=1,localtime_convention='n(T_h<zeta)=1/scale(h)'))
+for label,h,delta in [('positive','100000000','1/10000'),('changed','400000000','1/20000')]:call('contact-'+label,'contact_mass_v1.py',dict(schema='Theory385ContactMass-v1',h=h,delta=delta,label_threshold='1',energy_threshold='2'))
+call('contact-hostile','contact_mass_v1.py',dict(schema='Theory385ContactMass-v1',h='100',delta='0',label_threshold='1',energy_threshold='2'))
+for label,n in [('positive',16),('changed',1024)]:call('entropy-'+label,'entropy_boundary_v1.py',dict(schema='Theory385EntropyBoundary-v1',q='6',n=n,time='1/10',energy_convention='original-logarithmic-jump-production'))
+call('entropy-hostile','entropy_boundary_v1.py',dict(schema='Theory385EntropyBoundary-v1',q='6',n=16,time='1/10',energy_convention='four-local-square-root-energy'))
+for label,ti in [('positive','1/4'),('changed','1/3')]:call('sector-'+label,'weakstar_sector_v1.py',dict(schema='Theory385WeakStarSector-v1',q='6',time_real='1',time_imag=ti,resolvent_real='-1',resolvent_imag='1',receiver='original-constant-deck-M3'))
+call('sector-hostile','weakstar_sector_v1.py',dict(schema='Theory385WeakStarSector-v1',q='6',time_real='1',time_imag='1/4',resolvent_real='-1',resolvent_imag='1',receiver='original-full-algebra-sector-from-scalar-positivity'))
+for label,eta,step in [('positive','1/4',8),('changed','1/2',12)]:call('history-'+label,'history_initialized_v1.py',dict(schema='Theory385InitializedHistory-v1',eta=eta,u='1/16',prefix_step=step,randomness_premise='actual-initialized-law-tensor-independent-uniform-external-premise'))
+call('history-hostile','history_initialized_v1.py',dict(schema='Theory385InitializedHistory-v1',eta='1/4',u='1/16',prefix_step=8,randomness_premise='rectangle-Lebesgue-is-source-Cantor-law'))
+for label,x in [('positive','1'),('changed','2')]:call('thorin-'+label,'thorin_above_one_v1.py',dict(schema='Theory385ThorinAboveOne-v1',u='4',density_x=x,subdivisions=32,convolution_cells=32,cutoff_bits=16))
+call('thorin-hostile','thorin_above_one_v1.py',dict(schema='Theory385ThorinAboveOne-v1',u='3',density_x='1',subdivisions=32,convolution_cells=32,cutoff_bits=16))
+p=json.load(open(ROOT/'campaign-code/theory384/analytic/stein-positive-input-v1.json'))['producer'];p['observers']=['1']
+source=dict(schema='Theory385DeclaredThorinSource-v1',product_source_id='external-product-Omega385',left_family='left',right_family='right',physical_source_claim='external-product-measure-premise-no-certification',producer=p,feature_count=4)
+for label,m in [('positive',4),('changed',8)]:call('stein-'+label,'stein_native_draft_v1.py',dict(schema='Theory385DraftComposition-v1',source=dict(source,feature_count=m)))
+call('stein-hostile','stein_native_draft_v1.py',dict(schema='Theory385DraftComposition-v1',source=dict(source,right_family='left')))
+dump('implementation-checks-v1.json',dict(actual_calls=receipts,automatic_promotions=0))

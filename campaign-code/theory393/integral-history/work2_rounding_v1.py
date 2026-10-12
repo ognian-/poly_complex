@@ -1,0 +1,11 @@
+from pathlib import Path
+from fractions import Fraction as Q
+import json,gzip
+from sage.all import matrix,vector,QQ,floor,lcm
+D=Path(__file__).parent;s=Path('campaign-code/theory386/integral-history/work2_metric_v1.py').read_text();ns={'__file__':__file__};exec(s[:s.index('out=[]')],ns);A,C,cochain=[ns[k]for k in['A','C','cochain']];r=json.load(gzip.open(D/'work2-pivot-samples-v1.json.gz','rt'));out=[]
+for p in r['points']:
+ t=p['t'];a=Q(113,250)+Q(t,100000);b=(83-48*a)/131;f=vector(QQ,[cochain(a,b).get(i,0)for i in range(324)]);z=p['sector_metrics'][p['best_indices'][0]];u=vector(QQ,z['scaled_minimizer']);out.append((f,u,z['integer_periods']))
+assert out[0][2]==out[1][2];w=matrix.diagonal(QQ,[QQ(1)+QQ(i%3)/5 for i in range(324)]);change=out[1][0]-out[0][0]-w*(out[1][1]-out[0][1]);assert A*change==0
+d=matrix(QQ,324,486,{(i,j):a for j in range(486)for i,a in C.delta(2,{j:1}).items()});h=d.solve_right(change);roundh=vector(QQ,[floor(v+QQ(1)/2)for v in h]);small=roundh-h;assert max(abs(v)for v in small)<=QQ(1)/2;integral=change+d*small;assert integral==d*roundh and all(v.denominator()==1 for v in integral)and max(abs(v)for v in d*small)<=3 and A*integral==0;den=lcm(v.denominator()for v in h)
+o=dict(schema='Theory393Work2HalfUnitFilling-v1',source_actions=[19],tests=[1,55],parameter_pair=[1156,1157],same_actual_integer_period_sector=True,rational_filler=list(map(str,h)),half_unit_filler=list(map(str,small)),integer_rounded_filler=list(map(int,roundh)),actual_integral_correction=list(map(int,integral)),exact_difference=list(map(str,change)),common_denominator=str(den),rounding_norm=str(max(abs(v)for v in d*small)),bound='3',all85_zero_periods=True,actual_original486to324_differential=True,formula='f-g=delta h; choose htilde=round(h)-h with eachcoordinatein[-1/2,1/2]. Then f-g+deltahtilde=delta round(h) isintegral, hasthesamecoboundary andall85periodszero; each3cellhas6faces so correctionnorm<=3.',hostile='Thispass requiresanactualh, notmerely integral-valuedcoboundary. A sign-twistedcomplex with2-torsioncanhaveintegralcoboundarywithoutthedeclaredintegralfilling; rejectwithouttheexact486coordinateequation.',automatic_promotions=0)
+(D/'work2-half-unit-filling-v1.json').write_text(json.dumps(o,indent=2,sort_keys=True)+'\n');print('round bound',o['rounding_norm'])

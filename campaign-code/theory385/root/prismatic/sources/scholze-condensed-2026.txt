@@ -1,0 +1,2963 @@
+PAGE 1
+Lectures on Condensed Mathematics
+Peter Scholze
+PAGE 2
+
+PAGE 3
+Contents
+Lectures on Condensed Mathematics 5
+Preface 5
+1. Lecture I: Condensed Sets 6
+2. Lecture II: Condensed Abelian Groups 11
+Appendix to Lecture II 15
+3. Lecture III: Cohomology 20
+4. Lecture IV: Locally compact abelian groups 24
+Appendix to Lecture IV: Resolutions of abelian groups 29
+5. Lecture V: Solid abelian groups 33
+6. Lecture VI: Solid abelian groups, II 39
+7. Lecture VII: Analytic rings 45
+Appendix to Lecture VII: Constructing maps of analytic rings 51
+8. Lecture VIII: Solid modules 53
+Appendix to Lecture VIII: General case 59
+9. Lecture IX: Globalization 62
+10. Lecture X: Globalization, II 66
+11. Lecture XI: Coherent duality 71
+Bibliography 77
+3
+PAGE 4
+
+PAGE 5
+Lectures on Condensed Mathematics
+Preface
+This is an updated version of the lectures notes for a course on condensed mathematics taught
+in the summer term 2019 at the University of Bonn. The material presented is joint work with
+Dustin Clausen.
+This is intended as a stable citable version of the original lectures, with mostly cosmetic changes
+to the original document, together with some small corrections. The content of these lectures
+has been expanded on at various places, including [ ´Asg21], [ Bri25], [ D´ eg20], [ lS25], [ Mai21],
+[Man22], and the reader is strongly encouraged to consider these sources as well.
+May 2026, Peter Scholze
+5
+PAGE 6
+6 LECTURES ON CONDENSED MATHEMATICS
+1. Lecture I: Condensed Sets
+The basic question to be addressed in this course is the following.
+Question 1.1. How to do algebra when rings/modules/groups carry a topology?
+This question comes up rather universally, and many solutions have been found so that in any
+particular situation it is usually clear what to do. Here are some sample situations of interest:
+(i) Representations of topological groups like GL n(R), GL n(Qp), possibly on Banach spaces
+or other types of topological vector spaces, or more generally topological abelian groups.
+(ii) Continuous group cohomology: If G is a topological group acting on a topological abelian
+group M , there are continuous group cohomology groups H icont(G, M) defined via an
+explicit cochain complex of continuous cochains.
+(iii) Algebraic (or rather analytic) geometry over topological fields K such as R or Qp.
+However, various foundational problems remain, for example:
+Problems.
+(i) Topological abelian groups do not form an abelian category. For example, consider the
+map
+(R, discrete topology) → (R, natural topology) .
+In an abelian category, the failure of this map to be an isomorphism has to be explained by
+a nontrivial kernel or cokernel. Note that this example is not pathological: We certainly
+want to include all abstract discrete abelian groups, as well as R, and we certainly want
+this map to be a map of topological abelian groups. So if we want to change the setup to
+obtain an abelian category, we need to include also some kernel or cokernel to the displayed
+map.
+(ii) For a topological group G, a short exact sequence of continuous G-modules does not in
+general give long exact sequences of continuous group cohomology groups. More abstractly,
+the theory of derived categories does not mix well with topological structures.
+(iii) In the context of analytic geometry over some topological fieldK, a theory of quasicoherent
+sheaves presents problems: For example, if A → B is a map of topological K-algebras and
+M is a topological A-module, one would like to form a base change M b⊗AB, but it is
+usually not clear how to complete.
+The goal of this course is to give a unified approach to the problem of doing algebra when
+rings/modules/groups/... carry a topology, and resolve those and other foundational problems.
+The ideas started in this course have been further developed in our joint work with Clausen, see
+[Sch20], [CS22] and [ CS26].
+The solution comes from a somewhat unexpected (to the author) direction. In [ BS15], the
+pro-´ etale siteXpro´ etof any scheme X was defined, whose objects are roughly projective limits of
+´ etale maps toX. For this course, only the simplest case where X is a (geometric) point is relevant.
+Indeed, unlike in classical topologies such as the Zariski or ´ etale topology, sheaves on the pro-´ etale
+site of a point are not merely sets. What seemed like a bug of the pro-´ etale site is actually a feature
+for us here, as Clausen explained to the author.
+PAGE 7
+1. LECTURE I: CONDENSED SETS 7
+Definition 1.2. The pro-´ etale site∗pro´ etof a point is the category of profinite sets S, with
+finite families of jointly surjective maps as covers. A condensed set is a sheaf of sets on ∗pro´ et.
+Similarly, a condensed ring/group/... is a sheaf of rings/groups/... on ∗pro´ et.
+Generally, if C is any category, the category
+Cond(C)
+of condensed objects of C is the category of C-valued sheaves on ∗pro´ et.
+In other words, a condensed set/ring/group/... is a functor
+T : {profinite sets}op → {sets/rings/groups/...}
+S 7→ T (S)
+satisfying T (∅) = ∗ and the following two conditions (which are equivalent to the sheaf condition):
+(i) For any profinite sets S1, S2, the natural map
+T (S1 ⊔ S2) → T (S1) × T (S2)
+is a bijection.
+(ii) For any surjection S′ → S of profinite sets with the fibre product S′ ×S S′ and its two
+projections p1, p2 to S′, the map
+T (S) → {x ∈ T (S′) | p∗1(x) = p∗2(x) ∈ T (S′ ×S S′)}
+is a bijection.
+Given a condensed set T , we sometimes refer to T (∗) as its underlying set. The following
+example presents the key translation from topological structures to condensed structures:
+Example 1.3. Let T be any topological space. There is an associated condensed set T , defined
+via sending any profinite set S to the set of continuous maps from S to T . This clearly satisfies
+(i) above, while (ii) follows from the fact that any surjection S′ → S of compact Hausdorff spaces
+is a quotient map, so any map S → T for which the composite S′ → S → T is continuous is itself
+continuous.
+If T is a topological ring/group/..., then T is a condensed ring/group/... .
+Remark 1.4. Definition 1.2 presents set-theoretic problems: The category of profinite sets is
+large, so it is not a good idea to consider functors defined on all of it. We will resolve this issue
+over this and the next lecture, and in doing so we will actually pass to a minor modification of the
+category above, cf. also Warning 2.14 in relation to the previous example.
+In a first step, we will choose a cardinal bound on the profinite sets, i.e. fix a suitable uncountable
+cardinal κ and use only profinite sets S of cardinality less than κ to define a site ∗κ-pro´ et. In these
+lectures, we will always assume that κ is an uncountable strong limit cardinal, i.e. κ is uncountable
+and for all λ < κ, also 2 λ < κ.1 It is easy to construct such κ: For example, define ℶα inductively
+for all ordinals α via ℶ0 = ℵ0, ℶα+ = 2ℶα for a successor ordinal and for a limit ordinal as the union
+of all smaller ℶα’s. Then for any limit ordinal α, the cardinal κ = ℶα is an uncountable strong
+limit cardinal.
+For any uncountable strong limit cardinal κ, the category of κ-condensed sets is the category
+of sheaves on ∗κ-pro´ et.
+1However, the case of regular κ is also interesting and useful; in particular, the choice κ = ℵ1 leads to the notion
+of “light condensed sets” which are used in the theory of analytic stacks [ CS26].
+PAGE 8
+8 LECTURES ON CONDENSED MATHEMATICS
+Remark 1.5. If κ′ > κ are uncountable strong limit cardinals, there is an obvious forgetful
+functor from κ′-condensed sets to κ-condensed sets. This functor admits a natural left adjoint,
+which is a functor from κ-condensed sets to κ′-condensed sets. This functor is fully faithful and
+commutes with all colimits and many limits (in particular, all finite limits), as we will prove in
+Proposition 2.9 below. We will then define the category of condensed sets as the (large) colimit of
+the category of κ-condensed sets along the filtered poset of all uncountable strong limit cardinals
+κ.2
+Recall that a topological space X is compactly generated if a map f : X → Y to another
+topological space Y is continuous as soon as the composite S → X → Y is continuous for all
+compact Hausdorff spaces S mapping to X. The inclusion of compactly generated spaces into
+all topological spaces admits a right adjoint X 7→ X cg that sends a topological space X to its
+underlying set equipped with the quotient topology for the map ⊔S→X S → X, where the disjoint
+union runs over all compact Hausdorff spaces S mapping to X.
+Note that any compact Hausdorff space S admits a surjection from a profinite set (which is
+then automatically a quotient map), for example by taking the Stone– ˇCech compactification of S
+considered as a discrete set. This means that in the preceding paragraph, one can replace compact
+Hausdorff spaces by profinite sets without altering the definition of compactly generated spaces and
+the functor X 7→ X cg.
+We will need the following set-theoretic variant: 3 choose an uncountable strong limit cardinal
+κ as above, and say that a topological space X is κ-compactly generated if it is equipped with the
+quotient topology from ⊔S→X S → X where now S runs only over compact Hausdorff spaces with
+|S| < κ. Any compact Hausdorff space S with |S| < κadmits a surjection from the profinite set S′
+which is the Stone–ˇCech compactification of S considered as a discrete set, and then |S′| ≤22|S| < κ
+as κ is a strong limit cardinal and S′ is the set of ultrafilters on the set S, i.e. a subset of the
+powerset of the powerset of S. We write X 7→ X κ-cg for the right adjoint of the inclusion of κ-
+compactly generated topological spaces into all topological spaces; here X κ-cg has the underlying
+set of X equipped with the quotient topology of ⊔S→X S → X where S runs over κ-small compact
+Hausdorff S.
+Remark 1.6. Any first-countable topological space X (in particular, any metrizable topological
+space) is compactly generated; in factκ-compactly generated for any uncountableκ. Indeed, assume
+that V ⊂ X is a subset such that for all κ-small compact Hausdorff spaces S mapping to X, the
+preimage of V in S is closed. We need to see that V is closed. Take any point x ∈ X in the closure
+of V , and choose a sequence U1 ⊃ U2 ⊃ . . .of cofinal open neighborhoods of x (using that X is
+first-countable). Then V ∩ Un is nonempty for all n, so choosing a point xn ∈ V ∩ Un we get a map
+N ∪ {∞} →X sending n to xn and ∞ to x; this map is continuous for the usual profinite topology
+on N ∪ {∞}. But then the preimage of V in N ∪ {∞}is closed and contains N, and thus also {∞},
+so that indeed x ∈ V , i.e. V is closed.
+2In [BH19], Barwick–Haine set up closely related foundations, but using different set-theoretic conventions. In
+particular, they assume the existence of universes, fixing in particular a “tiny” and a “small” universe, and look
+at sheaves on tiny profinite sets with values in small sets; they term these pyknotic sets. In our language, placing
+ourselves in the small universe, this would be κ-condensed sets for the first strongly inaccessible cardinal κ they
+consider (the one giving rise to the tiny universe).
+3Removing the cardinal bounds from Proposition 1.7 below results in some surprising twist, cf. Warning 2.14, so
+we are careful with the cardinal bounds here.
+PAGE 9
+1. LECTURE I: CONDENSED SETS 9
+Proposition 1.7. The functor X 7→ X from the category of topological spaces/rings/groups/...
+to the category of κ-condensed sets/rings/groups/... is faithful, and fully faithful when restricted to
+the full subcategory of all T that are κ-compactly generated as a topological space.
+The functor X 7→ X from topological spaces to κ-condensed sets admits a left adjoint T 7→
+T (∗)top sending any condensed set T to its underlying set T (∗) equipped with the quotient topology
+of ⊔S→T S → T (∗) where the disjoint union runs over all κ-small profinite sets S with a map to
+T , i.e. an element of T (S). The counit X(∗)top → X of the adjunction agrees with the counit
+X κ-cg → X of the adjunction between κ-compactly generated spaces and all topological spaces; in
+particular, X(∗)top ∼= X κ-cg.
+Remark 1.8. If X is a condensed group (or ring/...), it is not necessarily the case thatX(∗)top is
+a topological group (or ring/...). The problem is that the functor X 7→ X(∗)top does not necessarily
+commute with products.
+Proof. Faithfulness is clear as a map of topological spaces is determined by the underlying
+map of sets. It suffices to check fully faithfulness for the functor from κ-compactly generated
+topological spaces to κ-condensed sets, as the other cases (of rings and groups) are just certain
+diagram categories. Here, the claim reduces formally to the claim about the adjoint functor and
+its counit.
+Thus, let X be a topological space and T a κ-condensed set. We claim that there is a functorial
+bijection
+Hom(T, X) = Hom(T (∗)top, X) .
+Note that as for all profinite S, the map X(S) → Qs∈S X({s}) = Qs∈S X is injective (it identifies
+with the inclusion from the set of continuous maps from S to X into all maps from S to X), giving
+a map T → X is equivalent to giving a map of sets T (∗) → X such that for all κ-small profinite
+S with a map S → T , the induced map S → T (∗) → X is continuous. But these are precisely the
+continuous maps T (∗)top → X by definition of the topology on T (∗)top.
+It is clear from the definitions that for a topological space X, there is natural identification
+X(∗)top ∼= X κ-cg. □
+Example 1.9. Let Rdisc denote the real numbers with the discrete topology, and R the real
+numbers with their natural topology. Then the map
+Rdisc → R
+is injective, and its cokernel Q is a condensed abelian group with “underlying” abelian group
+Q(∗) = 0. However, for a general profinite set S, one has
+Q(S) = {continuous maps S → R}/{locally constant maps S → R} ̸= 0 .
+We note that a priori Q is the sheafification of this functor, but it turns out that sheafification is
+unnecessary, by the vanishing H 1cond(S, Rdisc) = 0 proved in Theorem 3.2.
+In fact, condensed abelian groups form an abelian category of the nicest possible sort. In
+particular, out of Grothendieck’s axioms, it satisfies the same as the category of abelian groups.
+Theorem 1.10. The category of condensed abelian groups is an abelian category which satis-
+fies Grothendieck’s axioms (AB3), (AB4), (AB5), (AB6), (AB3*) and (AB4*), to wit: all limits
+PAGE 10
+10 LECTURES ON CONDENSED MATHEMATICS
+(AB3*) and colimits (AB3) exist, arbitrary products (AB4*), arbitrary direct sums (AB4) and fil-
+tered colimits (AB5) are exact, and (AB6) for any index set J and filtered categories Ij, j ∈ J,
+with functors i 7→ Mi from Ij to condensed abelian groups, the natural map
+lim− →
+(ij ∈Ij )j
+Y
+j∈J
+Mij →
+Y
+j∈J
+lim− →ij ∈Ij Mij
+is an isomorphism.
+Moreover, the category of condensed abelian groups is generated by compact projective objects.
+Recall that an object M of an abelian category C is compact if Hom( M, −) commutes with
+filtered colimits.
+Remark 1.11. Sheaves of abelian groups on any site form an abelian category satisfying (AB3),
+(AB4), (AB5) and (AB3*). However, in almost all cases, they fail (AB4*) and (AB6). These axioms
+are however a simple consequence of the existence of compact projective generators. In our case,
+the compact projective generators will come from extremally disconnected sets, as explained in the
+next lecture.
+PAGE 11
+2. LECTURE II: CONDENSED ABELIAN GROUPS 11
+2. Lecture II: Condensed Abelian Groups
+For a choice of uncountable strong limit cardinal κ, we made the following definition.
+Definition 2.1. The site ∗κ-pro´ etis the site of κ-small profinite sets S with covers given
+by finite families of jointly surjective maps. A κ-condensed set/group/ring/... is a sheaf of
+sets/groups/rings/... on ∗κ-pro´ et.
+Today, we prove the following proposition.
+Theorem 2.2. The category of κ-condensed abelian groups is an abelian category which satis-
+fies Grothendieck’s axioms (AB3), (AB4), (AB5), (AB6), (AB3*) and (AB4*), to wit: all limits
+(AB3*) and colimits (AB3) exist, arbitrary products (AB4*), arbitrary direct sums (AB4) and fil-
+tered colimits (AB5) are exact, and (AB6) for any index set J and filtered categories Ij, j ∈ J,
+with functors i 7→ Mi from Ij to κ-condensed abelian groups, the natural map
+lim− →
+(ij ∈Ij )j
+Y
+j∈J
+Mij →
+Y
+j∈J
+lim− →ij ∈Ij Mij
+is an isomorphism.
+Moreover, the category of κ-condensed abelian groups is generated by compact projective objects.
+What makes condensed sets a priori hard to control is the sheaf condition: Forming a col-
+imit requires sheafification, and it is not clear that this can be controlled. In fact, a priori the
+sheafification involved might range over larger and larger diagrams depending on the choice of κ.
+Fortunately, this turns out not to be the case. To prove this, we study two different sites whose
+categories of sheaves are equivalent to condensed sets.
+Proposition 2.3. Consider the site of all κ-small compact Hausdorff spaces, with covers given
+by finite families of jointly surjective maps. Its category of sheaves is equivalent to κ-condensed
+sets via restriction to profinite sets.
+Proof. For any compact Hausdorff space S, one can find a profinite S′ with a surjection
+S′ → S. For example, one can take for S′ the Stone– ˇCech compactification of S considered as
+a discrete set. For any sheaf T , this determines the value T (S) in terms of the values T (S′),
+T (S′ ×S S′) on the profinite sets S′, S′ ×S S′ ⊂ S′ × S′. The desired equivalence follows easily
+(noting that |S′| ≤22|S| < κto verify that the cardinal bounds check out). □
+The Stone– ˇCech compactifications of discrete sets appearing in the previous proof are actually
+a very special type of profinite set:
+Definition 2.4 (Gleason, [ Gle58]). A compact Hausdorff space S is extremally disconnected
+if any surjection S′ → S from a compact Hausdorff space splits.
+Example 2.5. Assume that S = βS0 is the Stone– ˇCech compactification of a discrete set S0.
+Then S is extremally disconnected. Indeed, for any surjection S′ → S, we may first lift the discrete
+set S0 ⊂ S arbitrarily to S′; this extends to a unique section S = βS0 → S′ by the universal
+property of the Stone– ˇCech compactification.
+In particular, any compact Hausdorff space S admits a surjection from an extremally discon-
+nected space S′ = βS , with |S′| ≤22|S|.
+PAGE 12
+12 LECTURES ON CONDENSED MATHEMATICS
+W arning2.6. Being extremally disconnected is a much stronger condition than being totally
+disconnected, and it is in fact hard to come up with examples that are not Stone– ˇCech compact-
+ifications or very related. (Indeed, any extremally disconnected set is a retract of a Stone– ˇCech
+compactification.) In particular, it is known that for two infinite extremally disconnected sets S,
+S′, their product S × S′ is never extremally disconnected. Also, if S is extremally disconnected and
+x0, x1, . . .is a sequence of points in S that converges, then it is eventually constant, cf. [ Gle58].
+Remark 2.7. Extremally disconnected compact Hausdorff spaces play an important role in set
+theory, or more particularly the theory of forcing, to find interesting models of ZFC. Namely, any
+extremally disconnected compact Hausdorff space can be used to construct a forcing extension of
+the ground model, and conversely any forcing extension arises this way. In the language ETCSR of
+the elementary theory of the category of sets with replacement — which is essentially an equivalent
+presentation of ZFC, characterizing it in terms of its category of sets, cf. e.g. [ Shu19] — the
+category of sets of the forcing extension is given as follows, cf. [ MLM94]. Let S be an extremally
+disconnected compact Hausdorff space, and pick a point s ∈ S. Consider the site of open and closed
+subsets of S, where a family {Ui ⊂ U }i is a cover if Si Ui ⊂ U is dense, and let Shv ∧(S) be the
+resulting category of sheaves. The same construction can be applied to any open and closed subset
+U ⊂ S. One can form the category
+colimU ∋sShv∧(U ),
+where the filtered colimit along the pullback functors is taken in the 2-category of categories. This
+category turns out to be a model of ETCSR (which can then be reinterpreted as a model of ZFC).
+If S is a Stone– ˇCech compactification, this is simply an ultraproduct of the category Set, and hence
+passing from Set to this extension does not change the truth of any ZFC-formula. However, for
+general extremally disconnected profinite sets, this extension is very different.
+This presentation shows that there is a tight relation between some of the structures of con-
+densed mathematics, and set theory/forcing — both can be seen to be concerned with (different
+kinds of) sheaves on extremally disconnected spaces. See [ BLH25], [ BB26] for very interesting
+work relating set theory and condensed mathematics.
+Proposition 2.8. Consider the site of κ-small extremally disconnected sets, with covers given
+by finite families of jointly surjective maps. Its category of sheaves is equivalent to κ-condensed
+sets via restriction from profinite sets.
+Proof. For any profinite set S, we can find an extremally disconnected set eS surjecting onto
+S and another extremally disconnected set eeS surjecting onto eS ×S eS. Then the value T (S) is
+determined as the equalizer of the two maps T ( eS) → T (eeS). This easily implies the proposition. □
+Using the proposition, we see that the category of κ-condensed sets/rings/groups/... is equiva-
+lent to the category of functors
+T : {κ-small extremally disconnected sets }op → {sets/rings/groups/...}
+such that T (∅) = ∗ and for all κ-small extremally disconnected sets S1, S2, the natural map
+T (S1 ⊔ S2) → T (S1) × T (S2)
+is a bijection. Indeed, as any cover of extremally disconnected sets splits, the analogue of condition
+(ii) above is automatic.
+PAGE 13
+2. LECTURE II: CONDENSED ABELIAN GROUPS 13
+Proof of Theorem 2.2.We identify the category of κ-condensed abelian groups with the
+category of functors
+M : {κ-small extremally disconnected sets }op → {abelian groups}
+sending finite disjoint unions to finite products. As the formation of all limits and colimits in
+the category of abelian groups commutes with finite products (=finite coproducts), one sees that
+this category is stable under formation of pointwise limits and colimits. In other words, for any
+category I and any functor i 7→ Mi to κ-condensed abelian groups, the limit (resp. colimit) of
+i 7→ Mi is given by sending any κ-small extremally disconnected set S to the limit (resp. colimit)
+of i 7→ Mi(S). With this information, all but the last sentence of the theorem follow at once from
+the same assertions in the category of abelian groups.
+To prove the existence of compact projective generators, we use that by the adjoint functor
+theorem, the forgetful functor fromκ-condensed abelian groups toκ-condensed sets has a left adjoint
+T 7→ Z[T ].4 In particular, for any κ-small extremally disconnected set S, there is a κ-condensed
+abelian group Z[S] such that for anyκ-condensed abelian group M , we have Hom(Z[S], M) = M (S).
+As M 7→ M (S) commutes with all limits and colimits, it follows thatZ[S] is compact and projective;
+and they generate, as M = 0 if and only if M (S) = 0 for all κ-small extremally disconnected sets
+S, which implies that any M admits a surjection from a direct sum of Z[S]’s, via
+M
+S,α∈M (S)
+Z[S] → M.
+□
+In the appendix to this lecture, we study how the previous notions change when one changes
+κ. In particular, a notion of condensed abelian groups is defined that is both independent of κ and
+which poses no set-theoretic problems. Theorem 2.2 continues to hold. We will use this formalism
+in the following.
+Let us mention some further properties of the category Cond(Ab) of condensed abelian groups.
+(i) It has a symmetric monoidal tensor product − ⊗ −, where M ⊗ N is the sheafification of
+S 7→ M (S) ⊗ N (S). Thus, M ⊗ N represents bilinear maps M × N → −, and one sees
+that the functor T 7→ Z[T ] from condensed sets to condensed abelian groups is symmetric
+monoidal with respect to the product and the tensor product, i.e.Z[T1]⊗Z[T2] = Z[T1×T2].
+For any condensed set T , the condensed abelian group Z[T ] is flat. To check this,
+it suffices to check that tensoring with the presheaf S 7→ Z[T (S)] (of which Z[T ] is the
+sheafification) on the presheaf level is exact, which follows from allZ[T (S)] being flat (even
+free) abelian groups.
+(ii) For any condensed abelian groups M , N , the group of homomorphisms Hom( M, N) has a
+natural enrichment to a condensed abelian group, defining an internal Hom-functor object
+Hom(M, N). Abstractly, this can be defined via the adjunction
+Hom(P, Hom(M, N)) ∼= Hom(P ⊗ M, N) ;
+concretely, applying this to the free objects P = Z[S], one has
+Hom(M, N)(S) = Hom(Z[S] ⊗ M, N)
+4Concretely, Z[T ] is the sheafification of the functor that sends an extremally disconnected set S to the free
+abelian group Z[T (S)] on the set T (S).
+PAGE 14
+14 LECTURES ON CONDENSED MATHEMATICS
+for any extremally disconnected set S.
+(iii) As Cond(Ab) has enough projectives, one can form the derived category D(Cond(Ab)).
+If P ∈ Cond(Ab) is compact and projective, then P [0] ∈ D(Cond(Ab)) is a compact
+object of the derived category, i.e. Hom( P, −) commutes with arbitrary direct sums. In
+particular, D(Cond(Ab)) is compactly generated. Using projective resolutions, one also
+defines a symmetric monoidal tensor product − ⊗L − on D(Cond(Ab)) and a derived
+internal Hom RHom(−, −) on D(Cond(Ab)), still satisfying the adjunction
+Hom(P, RHom(M, N)) ∼= Hom(P ⊗L M, N) .
+PAGE 15
+APPENDIX TO LECTURE II 15
+Appendix to Lecture II
+We make some somments on how to build a theory of condensed sets that does not suffer from
+set-theoretic issues while also not depending on the choice of an auxiliary cardinal κ. For this, we
+first prove the following result on (in)dependence of κ.
+Proposition 2.9. Let κ′ > κ be uncountable strong limit cardinals. There is a natural func-
+tor from κ-condensed sets to κ′-condensed sets, given by sending a κ-condensed set T to the κ′-
+condensed set Tκ′ given by the sheafification of
+eS 7→ lim− →
+eS→S
+T (S)
+where the filtered colimit is taken over all κ-small profinite sets S with a map eS → S.5
+The functor T 7→ Tκ′ is fully faithful and commutes with all colimits and all λ-small limits
+where λ is the cofinality of κ.
+Remark 2.10. Except for the commutation with λ-small limits, this proposition applies verba-
+tim to condensed objects in any category that admits all filtered colimits. For commutation with
+λ-small limits, one has to be careful in general; it is however certainly true if there is a conservative
+forgetful functor to sets that commutes with limits and filtered colimits (such as for rings, groups,
+modules, etc.).
+Proof. We identify κ-condensed sets with functors
+{κ-small extremally disconnected sets }op → {sets}
+sending finite disjoint unions to finite products, and similarly for κ′. Under this equivalence, the
+functor T 7→ Tκ′ corresponds to left Kan extension along the full inclusion of κ-small extremally
+disconnected sets into κ′-small extremally disconnected sets. In particular, the functor is left adjoint
+to the forgetful functor from κ′-condensed sets to κ-condensed sets and the unit of the adjunction
+is an isomorphism. This implies that the functor T 7→ Tκ′ is fully faithful and commutes with all
+colimits.
+To see that it commutes with λ-small limits, where λ is the cofinality of κ, it is enough to
+see that for all κ′-small extremally disconnected sets eS, the category of all κ-small extremally
+disconnected sets S with a map eS → S is λ-filtered. (Here, we use the general fact that λ-filtered
+colimits commute with λ-small limits in sets; this is true for any regular cardinal λ, but cofinalities
+are always regular.) This comes down to showing that if Si, i ∈ I for some λ-small index category I,
+is a diagram of κ-small extremally disconnected sets with compatible maps eS → Si, then there is a
+κ-small extremally disconnected set S with a map eS → S over which all eS → Si factor compatibly.
+Note that the limit lim← −i Si is κ-small: It suffices to prove this for Qi Si, and then the supremum µ of
+all |Si| is less than κ as the cofinality of κ is λ and |I| < λ, so | Qi∈I Si| ≤µλ ≤ 2µ×λ < κas µ×λ < κ
+and κ is a strong limit cardinal. We can now take for S any κ-small extremally disconnected set
+with a surjection S → lim← −i Si; as eS is extremally disconnected, the map eS → lim← −i Si can be lifted
+to a map eS → S. □
+We are now justified in making the following definition, which is the official definition of con-
+densed sets.
+5In other words, Tκ′ is the pullback of T along the map of sites ∗κ′-pro´ et→ ∗κ-pro´ et.
+PAGE 16
+16 LECTURES ON CONDENSED MATHEMATICS
+Definition 2.11. The category of condensed sets is given by the filtered colimit of the category
+of κ-condensed sets along the filtered poset of all uncountable strong limit cardinals κ.
+Equivalently, this is the category of functors
+T : {extremally disconnected sets }op → {sets}
+S 7→ T (S)
+sending finite disjoint unions to finite products, and such that for some uncountable strong limit
+cardinal κ, it is the left Kan extension of its restriction to κ-small extremally disconnected sets. 6
+Remark 2.12. The category of condensed sets is a (large) category like the category of all sets;
+the essential difference is that it does not admit a set of generators (but merely a class of generators).
+In particular, the resulting category is not the category of sheaves on any site, although it shares
+most of the features. This has been studied in detail by Brink, [ Bri25], under the term big topos
+(and big presentable categories).
+Remark 2.13. In forming the colimit over all κ, one can restrict attention to κ of cofinality at
+least λ for any fixed λ (as these are cofinal), and thus ensure that formation of λ-small limits is
+universal for any given λ. Slightly better, one can by transfinite induction define a sequence κα of
+uncountable strong limit cardinals, enumerated by ordinals α, such that the cofinality of κα is at
+least the supremum of κα′ over all α′ < α.
+With this definition, the category of condensed sets has all small colimits and all small limits.
+Here limits can be calculated pointwise; to see that the limit is still the left Kan extension from
+its restriction to κ-small objects for some κ, choose κ so that the cofinality of κ is at least the
+cardinality of the index category, and all terms in the limit are left Kan extended from κ-small
+objects. Colimits commute with the left Kan extensions, so it is clear that they preserve left Kan
+extensions. Filtered colimits can be computed pointwise.
+The same discussion applies to condensed objects in any category C that admits all filtered
+colimits. In other words,
+Cond(C) = lim− →κ Condκ(C)
+with (hopefully) obvious notation; this also agrees with the category of functors
+{extremally disconnected sets }op → C
+sending finite disjoint unions to finite products, and which are their left Kan extensions from the
+restriction to κ-small objects for some uncountable strong limit cardinal κ.
+This category is large (even if C is small), but is locally small, i.e. Hom sets are actually sets.
+Indeed, as all transition maps are fully faithful, any Hom can be calculated in some Cond κ(C).
+W arning2.14. The natural functor from topological spaces to sheaves on the full pro-´ etale
+site ∗pro´ etof a point does not land in condensed sets. The problem are nonseparated spaces like
+the Sierpinski space X = {s, η} where {η} is open but {s} is not. Indeed, then X sends any
+extremally disconnected set S to the set of all closed subsets of S, and this functor is not the left
+Kan extension of its restriction to κ-small extremally disconnected sets for any κ (otherwise any
+6Yet another equivalent characterization is that a sheaf T defined on all of ∗pro´ etis a condensed set when the
+corresponding functor from the opposite category of profinite sets to sets, i.e. from the ind-category of (finite sets) op
+to sets, is accessible (noting that both sets and ind-(finite sets) op are presentable categories).
+PAGE 17
+APPENDIX TO LECTURE II 17
+closed subset Z ⊂ S of an extremally disconnected set S would be an intersection of κ clopen
+subsets of S for some cardinal κ independent of S and Z).
+Despite the warning, we note that for any condensed set T , the underlying set T (∗) can be
+regarded as a topological space T (∗)top by endowing it with the quotient topology from ⊔S→T S →
+T (∗) where S runs over κ-small extremally disconnected sets for any κ such that T is determined
+by its values on κ-small S. Then one has formally that for any topological space X, Hom(T, X) =
+Hom(T (∗)top, X). However, by the warning, this does not define an adjunction anymore. Putting
+some separation hypothesis helps:
+Proposition 2.15. If X is a topological space all of whose points are closed (i.e. X is T 1),
+then X is a condensed set for which all maps from points are quasicompact. Conversely, if T
+is a condensed set such that all maps from points are quasicompact, then T (∗)top is a compactly
+generated space all of whose points are closed.
+In particular, one gets an adjunction betweenT 1 topological spaces and condensed sets for which
+all maps from points are quasicompact. Note that if X is not T 1, then X is never a condensed set:
+Indeed, if X is not T 1 there is a pair of points s, η∈ X whose subspace topology is not discrete,
+and then the warning shows that already the subset {s, η} ⊂X does not define a condensed set.
+Proof. To see that X is a condensed set, we need to see that for some uncountable strong limit
+cardinal κ, any map eS → X from any extremally disconnected set eS factors over a map S → X
+for some κ-small extremally disconnected S. We claim that we can take any κ of infinite cofinality
+λ >|X|. Then the category I of all factorizations eS → S → X with S being κ-small is λ-filtered.
+We need to see that there is some S such that the two maps eS ×S eS → eS → X agree. For this, we
+need to arrange that eS ×S eS does not meet the preimage of ( x, y) ∈ X × X for any pair of distinct
+points x, y∈ X. If we can arrange this for any individual ( x, y), we can also arrange it for all of
+them as I is λ-filtered for λ >|X × X|. But note that ( x, y) ∈ X × X is closed (as X is T 1), so
+the preimage of (x, y) is a closed subset Tx,y,S ⊂ eS ×S eS. The inverse limit of all Tx,y,S is empty, so
+as all Tx,y,S are profinite, it follows that one of them is empty.
+If x ∈ X = X(∗) is any point and S is any profinite set with a map to X, then S ×X {x} =
+S ×X {x} and S ×X {x} ⊂S is a closed subset, which implies that {x} →X is quasicompact.
+Conversely, if T is a condensed set such that for all x ∈ T (∗), the map {x} →T is quasicompact,
+then {x} →T (∗) is closed: By the definition of the topology on T (∗), we have to see that for all
+profinite sets S with a map S → T , the subspace S ×T {x} ⊂S is closed. But by assumption it is
+a quasicompact sub-condensed set S′ ⊂ S. Thus, there is some surjection eS′ → S′ ⊂ S from some
+profinite set eS′, and then S′ agrees with the image of eS′ → S, which is a closed subset of S. Thus,
+S′ ⊂ S is a closed subset, as desired. □
+One can translate some properties under this adjunction.
+Theorem 2.16.
+(i) The functor X 7→ X induces an equivalence between compact Hausdorff spaces X and qcqs
+condensed sets T .
+(ii) A compactly generated space X is weak Hausdorff if and only if X is quasiseparated. For
+any quasiseparated condensed set T , the topological space T (∗)top is compactly generated
+weak Hausdorff.
+PAGE 18
+18 LECTURES ON CONDENSED MATHEMATICS
+Recall that X is weak Hausdorff if for any compact Hausdorff space S mapping to X, the
+image is compact Hausdorff (in the subspace topology). Part (ii) implies that compactly generated
+weak Hausdorff spaces embed fully faithfully in quasiseparated condensed sets (and the inclusion
+admits a left adjoint). Quasiseparated condensed sets are arguably better behaved: In fact, they
+are equivalent to the category of ind-compact Hausdorff spaces lim− →i Xi where all transition mapsare closed immersions. Any compactly generated weak Hausdorff space is also of this form, but it
+may happen that taking this filtered colimit in topological spaces produces a compact Hausdorff
+space again, so the functor T 7→ T (∗)top from quasiseparated condensed sets to compactly generated
+weak Hausdorff spaces may “accidentally” identify some objects. For example, there are compact
+Hausdorff spaces S with a filtered set of proper closed subsets Si such that the map
+lim− →i Si → S
+of topological spaces is a homeomorphism. 7 This can however only happen for rather complicated
+colimits; in particular, it cannot happen for countable colimits (by the Baire category theorem,
+effectively). We regard this as a defect of topological spaces: The open subsets are not enough
+information to remember that full filtered direct system. Passing to (quasiseparated) condensed
+sets resolves this issue. 8
+Proof. For part (i), note that any compact Hausdorff space X can be written as a quotient
+S/R of a profinite set S under a closed equivalence relation R ⊂ S × S. Then X = S/R is qcqs.
+Conversely, assume that T is a qcqs condensed set. Let S → T be a surjection from a profinite set;
+then R = S ×T S ⊂ S × S is a quasicompact sub-condensed set, and thus a closed subset by the
+argument in the proof of the previous proposition. Thus, R defines a closed equivalence relation
+on S, and the quotient X = S/R is a compact Hausdorff space, such that the map X = S/R → T
+is an isomorphism.
+For part (ii), note that if X is weak Hausdorff, then in particular all points are closed, so X
+is a condensed set. To see that it is quasiseparated, take any two profinite sets S1, S2 with maps
+S1, S2 → X. Then S1 ×X S2 = S1 ×X S2, so it is enough to see that the fibre product S1 ×X S2
+is compact Hausdorff. But for this we may replace X by the image of S1 ⊔ S2, which is compact
+Hausdorff, and fibre products of compact Hausdorff spaces are again compact Hausdorff.
+For the converse, using X ∼= X(∗)top, it is enough to see that for any quasiseparated condensed
+set T , the topological space T (∗)top is weak Hausdorff. Note that we can write T as a filtered
+increasing union of quasicompact sub-condensed sets Ti ⊂ T , i ∈ I. Each Ti is of the form Xi for
+a compact Hausdorff space Xi, so we have to see that the topological space X = lim− →i Xi is weakHausdorff.
+Thus, let S be any compact Hausdorff space with a map S → X = lim− →i Xi. As remarked above,this does not in general factor over any Xi. In any case, for any i the preimage of Xi ⊂ X is a
+closed subset Si ⊂ S, and S is the filtered colimit of the Si. For any i, let Si ⊂ Xi be the image of
+Si → Xi, which is a closed subset of Xi and thus compact Hausdorff. The image of S → X is given
+by S = lim− →i Si, equipped with the direct limit topology. We have to see that this is a compact
+7For an explicit example, use Remark 1.6 to see that for any first-countable compact Hausdorff space S, one can
+take for the Si’s the images of maps from finite disjoint unions of N ∪ {∞}to S, i.e. finite collections of convergent
+sequences in S.
+8In fact, quasiseparated condensed sets are equivalent to Waelbroeck’s compactological spaces, cf. e.g. [BBW25]
+for a detailed discussion.
+PAGE 19
+APPENDIX TO LECTURE II 19
+Hausdorff space. Note that S = lim− →i Si → S = lim− →i Si is a quotient map (as a filtered colimit ofquotient maps). Moreover, the induced equivalence relation R ⊂ S × S is closed, as it is the filtered
+colimit of the closed equivalence relations Ri = Si ×Si Si ⊂ Si × Si. But S is compact Hausdorff,
+so that S = S/R is then also compact Hausdorff, as desired. □
+PAGE 20
+20 LECTURES ON CONDENSED MATHEMATICS
+3. Lecture III: Cohomology
+We have seen that the passage from (nice in a weak sense) topological spaces to condensed sets
+is lossless on the level of categories. As a next step, we need to see that certain important invariants
+of topological spaces can be detected on the associated condensed set. One such important invariant
+are the cohomology groups of a compact Hausdorff space S.
+There are several ways to define the cohomology of a compact Hausdorff space S:
+(i) The singular cohomology groups H ising(S, Z). For this, one defines the cochain complex
+C∗(S) with Ci(S) = Hom( Ci(S), Z) where Ci(S) is the free abelian group on the set of
+maps from the simplex ∆ i to S, where ∆ i = {(x0, . . . , xi) ∈ [0, 1] | Pij=0 xj = 1}.
+(ii) The ˇCech cohomology groups H iCech(S, Z), defined as the filtered colimit of the cohomology
+groups of the ˇCech complexes C(S, {Ui}) ranging over finite open covers {Ui} of S.
+(iii) The sheaf cohomology groups H isheaf (S, Z), defined using the category of sheaves on the
+topological space S.
+There is a natural map H iCech(S, Z) → H isheaf (S, Z) that is an isomorphism (this holds more
+generally for paracompact Hausdorff spaces), cf. [God73, Th´ eor` eme 5.10.1]. IfS is a CW complex,
+they also agree with H ising(S, Z), but not in general: If S is a profinite set, then all cohomology
+groups vanish for i >0, and H 0sheaf (S, Z) are the continuous maps S → Z, while H 0sing(S, Z) are all
+maps S → Z. In particular, singular cohomology treats S like a disjoint union of points, so one
+sees that arguably ˇCech or sheaf cohomology is better-behaved.
+As an example, let T = R/Z be the circle. We will need the following result in the next lecture.
+Proposition 3.1. For any set I, one has
+H iCech(Y
+I
+T, Z) = ∧i(M
+I
+Z) .
+More precisely, in degree 1 the map
+M
+I
+Z → H 1Cech(Y
+I
+T, Z)
+induced by pullback from all factors is an isomorphism, and the cup product induces isomorphisms
+∧iH 1Cech(Y
+I
+T, Z) ∼= H iCech(Y
+I
+T, Z) .
+Proof. If I is finite, this is the classical computation of the singular cohomology of tori. The
+case of infinite I follows from the following general fact: If Sj, j ∈ J, is a cofiltered system of
+compact Hausdorff spaces with limit S = lim← −j Sj, then the natural map
+lim− →j H iCech(Sj, Z) → H iCech(S, Z)
+is an isomorphism for all i ≥ 0, cf. [ ES52, Chapter X, Theorem 3.1]. □
+On the other hand, we can regard S as a condensed set, and can take its cohomology internally
+to the topos of condensed sets. Equivalently, S is an object of the site of compact Hausdorff
+spaces equipped with the topology of finite families of jointly surjective maps, and one can take
+the cohomology groups
+H icond(S, Z)(∼= ExtiCond(Ab)(Z[S], Z))
+PAGE 21
+3. LECTURE III: COHOMOLOGY 21
+on that site. Concretely, these are computed by taking a simplicial hypercoverS• → S by extremally
+disconnected sets Si, and forming the cohomology groups of the complex
+0 → Γ(S0, Z) → Γ(S1, Z) → . . . .
+Theorem 3.2 ([ Dyc76, Theorem 3.11]) . There are natural functorial isomorphisms
+H isheaf (S, Z) ∼= H icond(S, Z) .
+After the proof of the theorem, we will simply write H i(S, Z) to denote any of H iCech(S, Z),
+H isheaf (S, Z) and H icond(S, Z).
+Proof. We check the result first in the case that S is a profinite set. Write S = lim← −j Sj as
+a cofiltered limit of finite sets Sj. Then H isheaf (S, Z) = 0 for i > 0 and the H 0 is given by the
+continuous maps from S to Z, i.e. by lim− →j Γ(Sj, Z); this also agrees with H 0cond(S, Z) by definition.
+To check that H icond(S, Z) = 0 for i > 0, it suffices to check that for any surjection S′ → S of
+profinite sets, the ˇCech complex
+0 → Γ(S, Z) → Γ(S′, Z) → Γ(S′ ×S S′, Z) → . . .
+is exact. To verify this, write S′ → S as a cofiltered limit of surjections S′j → Sj of finite sets, and
+pass to the filtered colimit of the exact sequences
+0 → Γ(Sj, Z) → Γ(S′j, Z) → Γ(S′j ×Sj S′j, Z) → . . .
+(each of which is exact as S′j → Sj is split).
+To prove the theorem in general, note that one can define a natural map from the left side to
+the right side by noting that there is a natural map α of topoi from sheaves on compact Hausdorff
+spaces over S to sheaves on the topological space S. We need to see that Rα∗Z = Z in the derived
+category of abelian sheaves on S. We can check this on stalks, so fixs ∈ S. The open neighborhoods
+U of s are cofinal with the closed neighborhoods V of s. This implies
+(Rα∗Z)s = lim− →U ∋s RΓ(U, Rα∗Z) = lim− →U ∋s RΓcond(U, Z) = lim− →V ∋s RΓcond(V, Z) .
+Pick a simplicial hypercover S• → S by profinite sets Si. Then RΓcond(S, Z) is computed by the
+complex
+0 → Γ(S0, Z) → Γ(S1, Z) → . . .
+by the vanishing of H icond(Sj, Z) for i > 0. Similarly, for any closed V ⊂ S, one can compute
+RΓ(V, Z) by
+0 → Γ(S0 ×S V, Z) → Γ(S1 ×S V, Z) → . . . .
+Passing to the filtered colimit over all closed neighborhoods V of s, one gets the complex
+0 → Γ(S0 ×S {s}, Z) → Γ(S1 ×S {s}, Z) → . . .
+which computes RΓ({s}, Z) = Z. In other words,
+(Rα∗Z)s = lim− →V ∋s RΓcond(V, Z) = Z ,
+as desired. □
+We need another computation, namely the cohomology of the condensed abelian group R on
+compact Hausdorff S.
+PAGE 22
+22 LECTURES ON CONDENSED MATHEMATICS
+Theorem 3.3. For any compact Hausdorff space S, one has
+H icond(S, R) = 0
+for i >0, while H 0(S, R) = C(S, R) is the space of continuous real-valued functions on S.
+More precisely, if S• → S is any simplicial hypercover of S by profinite sets Si, the complex of
+Banach spaces
+0 → C(S, R) → C(S0, R) → C(S1, R) → . . .
+satisfies the following quantitative version of exactness: if f ∈ C(Si, R) satisfies d f= 0 and ϵ >0,
+then there exists g ∈ C(Si−1, R) with dg = f and such that ||g|| ≤(1 + ϵ)||f || (where we endow all
+C(−, R) with the supremum norm).
+Proof. Assume first that S and all Si are finite. Then the hypercover splits, which explicitly
+means that the contravariant functor from linearly ordered finite sets to sets (sending the empty set
+to S and {0, . . . , i} to Si) extends to a contravariant functor from pointed (at the minimal element)
+linearly ordered finite sets to sets (where we map linearly ordered finite sets to pointed linearly
+ordered finite sets via adjoining an extra minimal element). By the Dold-Kan correspondence, this
+induces a contracting chain homotopy of
+0 → C(S, R) → C(S0, R) → C(S1, R) → . . .
+where the contracting homotopy is induced by pullback along certain mapsSi−1 → Si; in particular,
+the contracting homotopy has norm ≤ 1. Thus, if f ∈ C(Si, R) satisfies d f= 0, then f = d(hi(f ))
+for the map hi : C(Si, R) → C(Si−1, R) induced by the contracting homotopy h. As ||hi(f )|| ≤ ||f ||,
+this gives the desired result.
+Now if S and all Si are profinite, one can write the hypercover S• → S as a cofiltered limit of
+hypercovers S•,j → Sj of finite sets Sj by finite sets Si,j, along the cofiltered index category J ∋ j.
+Passing to the filtered colimit over j, we get an exact sequence of normed R-vector spaces
+0 → lim− →j C(Sj, R) → lim− →j C(S0,j, R) → lim− →j C(S1,j, R) → . . .
+with the property that if f ∈ lim− →j C(Si,j, R) satisfies d f= 0 then there is g ∈ lim− →j C(Si−1,j, R) with
+dg = f and ||g|| ≤ ||f ||.
+We can now pass to the completion. More precisely, note that lim − →j C(Si,j, R) → C(Si, R) is
+injective, dense, and isometric, and the target is the completion of the source. 9 Take f ∈ C(Si, R)
+with d f= 0, f ̸= 0. We can find some j and fj ∈ C(Si,j, R) such that ||f − fj|| ≤ϵ||f ||. In
+particular, this implies that d(fj) = −d(f − fj) has norm ≤ (i + 2)ϵ||f || (as d = di is an alternating
+sum of i + 2 restriction maps along the face maps Si+1 → Si), so by the above we can replace fj by
+another function to ensure d fj = 0 while retaining ||f − fj|| ≤(i + 3)ϵ||f ||; up to replacing ϵ, we can
+thus ensure ||f − fj|| ≤ϵ||f || and d fj = 0. On the other hand, we can now find gj ∈ C(Si−1,j, R)
+with dgj = fj and
+||gj|| ≤ ||fj|| ≤(1 + ϵ)||f || .
+The condition dgj = fj implies
+||f − dgj|| ≤ϵ||f || .
+9The individual maps C(Si,j, R) → C(Si, R) may not be isometric embeddings, but they are in the pro-sense,
+as the system ( Si,j)j is pro-isomorphic to a system with surjective transition maps. We will pretend the individual
+maps are isometric embeddings; this can be corrected by increasing j when necessary.
+PAGE 23
+3. LECTURE III: COHOMOLOGY 23
+Setting g(0) = gj and f (1) = f − dg(0) and repeating the process then yields a convergent sequence
+f = d(g(0) + g(1) + . . .) = dg
+with ||g(m)|| ≤(1 + ϵ)||f (m)|| ≤ϵm(1 + ϵ)||f || and so
+||g|| ≤(1 + ϵ)1 − ϵ ||f || ;
+up to redefining ϵ, this is the claim.
+Now assume that S is any compact Hausdorff space with a hypercover S• → S by profinite
+sets Si. Let f ∈ C(Si, R) satisfy d f= 0 and assume f ̸= 0. For each s ∈ S, the restriction
+fs = f |Si×S {s} ∈ C(Si ×S {s}, R) is the boundary fs = dgs of some gs ∈ C(Si−1 ×S {s}, R) with
+||gs|| ≤(1+ϵ)||fs||, by the profinite case already handled. We may find an extensionegs ∈ C(Si−1, R)
+of gs with ||egs|| ≤ ||gs|| by Tietze’s extension theorem. Moreover, we can find an open neighborhood
+Us ⊂ S of s such that
+||(degs − f )|Si×S U || ≤ϵ||f || .
+By compactness, finitely many of the Us cover S; so choose U1, . . . , Un covering S and g1, . . . , gn ∈
+C(Si−1, R) with ||gj|| ≤(1 + ϵ)||f || for j = 1, . . . , nsuch that
+||(dgj − f )|Si×S Uj || ≤ϵ||f || .
+Choose a partition of unity 1 = Pnj=1 ρj for functions ρj ∈ C(S, R) with nonnegative values and
+support in Uj, and set g(0) = Pnj=1 ρjgj. Then
+||g(0)|| ≤(1 + ϵ)||f ||
+and
+||dg(0) − f || = ||
+nX
+j=1
+ρj(dgj − f )|| ≤ϵ||f || .
+Setting f (1) = f − dg(0) we have achieved that ||f (1)|| ≤ϵ||f || while ||g(0)|| ≤(1 +ϵ)||f ||. Repeating
+the process, we can write
+f = d(g(0) + g(1) + . . .) = dg
+where ||g(m)|| ≤(1 + ϵ)||f (m)|| ≤ϵm(1 + ϵ)||f ||; in particular
+||g|| ≤1 + ϵ1 − ϵ ||f || .
+Up to redefining ϵ, this is exactly the claim. □
+PAGE 24
+24 LECTURES ON CONDENSED MATHEMATICS
+4. Lecture IV: Locally compact abelian groups
+A particularly nice class of topological abelian groups are the locally compact abelian groups
+A. Recall that a topological space X is locally compact if any point x ∈ X has a basis of compact
+Hausdorff neighborhoods (that are not necessarily open); a topological abelian group A is then
+locally compact if it is locally compact as a topological space. In particular, local fields such as R
+and Qp are locally compact.
+We recall the following structure result on locally compact abelian groups. 10
+Theorem 4.1.
+(i) Let A be a locally compact abelian group. Then there is an integer n and an isomorphism
+A ∼= Rn × A′ where A′ admits a compact open subgroup. In particular, A′ is an extension
+of a discrete abelian group by a compact abelian group.
+(ii) The Pontrjagin duality functor A 7→ D(A) = Hom( A, T), where T = R/Z is the circle
+group, takes values in locally compact abelian groups, and induces a contravariant autod-
+uality of the category of locally compact abelian groups. The biduality map A → D(D(A))
+is an isomorphism.
+(iii) The Pontrjagin duality functor A 7→ D(A) restricts to a contravariant duality between
+compact abelian groups and discrete abelian groups.
+Here, one endows Hom( A, B) with the compact-open topology. This matches the passage to
+condensed abelian groups:
+Proposition 4.2. Let A and B be Hausdorff topological abelian groups and assume that A is
+compactly generated. Then there is a natural isomorphism of condensed abelian groups
+Hom(A, B) ∼= Hom(A, B) .
+Proof. First, we construct a map
+Hom(A, B) → Hom(A, B) .
+For any profinite set S, the S-valued points of the left are Hom( A ⊗ Z[S], B). Such a map induces
+a map S → Hom(A, B) by evaluating at points. We claim that this map is continuous for the
+compact open topology on Hom( A, B). But Z[A × S] = Z[A] ⊗ Z[S] surjects onto A ⊗ Z[S], so any
+map A ⊗ Z[S] → B determines and is determined by a map of condensed sets A × S = A × S → B,
+i.e. continuous maps A×S → B. The latter are precisely continuous maps from S to the topological
+space of continuous maps from A to B equipped with the compact-open topology, as desired.
+The preceding paragraph also shows that the map
+Hom(A, B) → Hom(A, B)
+is injective. For surjectivity, we use the partial resolution
+Z[A × A] → Z[A] → A → 0 ,
+where the first map sends a generator [( a1, a2)] to [ a1 + a2] − [a1] − [a2]. Given a profinite set
+S and a map S → Hom(A, B) that is continuous for the compact-open topology, we get a map
+10We refer to [ HS07] and the references therein for basic results on locally compact abelian groups, and their
+derived category.
+PAGE 25
+4. LECTURE IV: LOCALLY COMPACT ABELIAN GROUPS 25
+Z[A] ⊗ Z[S] → B by reversing the steps above. We need to that this factors over A ⊗ Z[S].
+Equivalently, we need to see that the induced map
+Z[A × A] ⊗ Z[S] → Z[A] ⊗ Z[S] → B
+vanishes. This is equivalent to a map Z[A × A × S] → B, i.e. a map of condensed sets A × A × S =
+A × A × S → B, i.e. a continuous map A × A × S → B. This map is trivial as for all s ∈ S, the
+map A → B parametrized by s is a group homomorphism. □
+One can compute all RHom’s between the condensed abelian groups associated to locally com-
+pact abelian groups. The key computation is the following.
+Theorem 4.3. Let A = QI T be the compact condensed abelian group, where I is any (possibly
+infinite) set.
+(i) For any discrete abelian group M ,
+RHom(A, M) =
+M
+I
+M [−1] ,
+where the map LI M [−1] → RHom(A, M) is induced by the maps
+M [−1] = RHom(Z[1], M) → RHom(R/Z, M)
+p∗i
+− →RHom(
+Y
+I
+R/Z, M) = RHom(A, M) ,
+using pullback under the projection pi : QI R/Z → R/Z to the i-th factor, i ∈ I.
+(ii)
+RHom(A, R) = 0 .
+Remark 4.4. A sample consequence of the theorem is that
+RHom(R, R) = R ,
+(where homomorphisms are over Z!), as the difference between RHom(R, R) and RHom(Z, R) = R
+is given by RHom(R/Z, R) = 0.
+For the proof, we need the following general resolution, extending the partial resolution used
+in the proof of the proposition.
+Theorem 4.5 (Eilenberg–MacLane, Breen, Deligne) . There is a functorial resolution of an
+abelian group A of the form
+. . .→
+niM
+j=1
+Z[Ari,j ] → . . .→ Z[A3] ⊕ Z[A2] → Z[A2] → Z[A] → A → 0
+where all ni and ri,j are nonnegative integers.
+Remark 4.6. The theorem does not seem to have a published proof in the literature. Eilenberg–
+MacLane, [ EM51, Theorem 6.2], prove that there is such a resolution but allowing possibly infi-
+nite direct sums. That argument is rather formal and does not use much of their work. Breen,
+[Bre78], relying on their other work on Eilenberg–MacLane spaces, establishes a similar resolution
+up to bounded torsion in each degree, and a variant involving Z[Ar1 × Zr2] instead. In [ BBM82],
+Berthelot–Breen–Messing mention that Deligne has an unpublished proof of the result.
+PAGE 26
+26 LECTURES ON CONDENSED MATHEMATICS
+In the appendix to this lecture, we give a proof of this theorem, which (as Breen’s previous
+work on the subject) makes use of some (stable) homotopy theory, in the form of the homology of
+Eilenberg–MacLane spaces.
+Remark 4.7. The functoriality of the construction ensures that it works automatically for
+abelian group objects in any topos: Apply the resolution to the values A(U ) of the abelian sheaf
+A on all opens U of a defining site, and sheafify. This way, we see that we can also apply it to
+condensed abelian groups.
+Corollary 4.8. For condensed abelian groups A, M and an extremally disconnected set S,
+there is a spectral sequence
+Ei1i21 =
+ni1Y
+j=1
+H i2(Ari1,j × S, M) ⇒ Exti1+i2(A, M)(S)
+that is functorial in A, M and S.
+Proof. Use the resolution
+. . .→
+niM
+j=1
+Z[Ari,j × S] → . . .→ Z[A3 × S] ⊕ Z[A2 × S] → Z[A2 × S] → Z[A × S] → A ⊗ Z[S] → 0
+and apply R Hom(−, M), noting that
+RHom(A, M)(S) = R Hom(A ⊗ Z[S], M) . □
+One might think that the Breen–Deligne resolution is not suitable for explicit computations
+as it is not an explicit resolution. The following proof shows that it does not matter that the
+Breen–Deligne resolution is inexplicit.
+Proof of Theorem 4.3.We start with part (i). Assume first that I is finite; decomposing
+into a finite direct sum, we can then assume that I has one element, so we need to compute
+RHom(R/Z, M). The claim is that the map
+M [−1] = RHom(Z[1], M) → RHom(R/Z, M)
+is an isomorphism; equivalently, we need to see that
+RHom(R, M) = 0
+for any discrete abelian group M . For this, it is enough to prove that the map 0 → R induces
+an isomorphism upon applying RHom(−, M); and for this, we use the spectral sequence from
+Corollary 4.8, and observe that it suffices to see that the map
+H i(Rr × S, M) → H i(S, M) ,
+induced via pullback along 0 × id : S → Rr × S, is an isomorphism for all profinite sets S and
+integers r ≥ 0. The left-hand side RΓ(Rr × S, M) is the derived limit of RΓ([−n, n]r × S, M) over
+all n ≥ 1, so it is enough to prove that H i([−n, n]r × S, M) → H i(S, M) is an isomorphism. Now
+both sides identify with ˇCech/sheaf cohomology by Theorem 3.2, and it is known that the latter is
+homotopy-invariant.
+PAGE 27
+4. LECTURE IV: LOCALLY COMPACT ABELIAN GROUPS 27
+For general I, it is now enough to show that the map
+lim− →J⊂I RHom(
+Y
+J
+T, M) → RHom(
+Y
+I
+T, M)
+is an isomorphism, where J runs over finite subsets of I. Again, Corollary 4.8 reduces this to
+lim− →J⊂I H i(YJ Tr × S, M) → H i(YI Tr × S, M)
+being an isomorphism, which follows from the comparison with ˇCech/sheaf cohomology, and the
+known result there.
+It remains to prove part (ii). For this, we use again the resolution F (A)• of A all of whose terms
+are of the form F (A)i = Lnij=1 Z[Ari,j ]. By Theorem 3.3, we see that RHom(A, R)(S) is computed
+by the complex
+0 →
+n0M
+j=1
+C(Ar0,j × S, R) →
+n1M
+j=1
+C(Ar1,j × S, R) → . . . ,
+which is a complex of Banach spaces.
+Our idea is now that multiplication by 2 on A is bounded, while it is unbounded in R: This
+implies for example that any map A → R must be zero, as the image is both bounded and stable
+under multiplication by 2. Extending this to higher cohomology, we use that the maps 2 : F (A) →
+F (A) of multiplication by 2 and [2] : F (A) → F (A) induced by multiplication by 2 of A (using
+that the construction of F (A) is functorial in A) are homotopic, via some homotopy h• : F (A)• →
+F (A)•+1, cf. Proposition 4.17.
+Assume that f ∈ Lnij=1 C(Ari,j × S, R) satisfies d f= 0. Then 2 f = [2] ∗(f ) + d(h∗i−1(f )), or
+equivalently
+f = 12 [2]∗(f ) + d( 12 h∗i−1(f )) .
+Continuing, we find
+f = 12n [2n]∗(f ) + d( 12 h∗i−1(f ) + 14 h∗i−1([2]∗(f )) + . . .+ 12n h∗i−1([2n−1]∗(f ))) .
+Note that [2 n]∗(f ) ∈ Lnij=1 C(Ari,j × S, R) stays bounded (in fact ||[2n]∗(f )|| ≤ ||f ||) and
+h∗i−1 :
+niM
+j=1
+C(Ari,j × S, R) →
+ni−1M
+j=1
+C(Ari−1,j × S, R)
+is a map of Banach spaces and thus has bounded norm. It follows that we can take the limit n → ∞
+to get
+f = d( 12 h∗i−1(f ) + 14 h∗i−1([2]∗(f )) + . . .) ,
+as desired. □
+In [ HS07], Hoffmann–Spitzweck define a bounded derived category Db(LCA) of the quasia-
+belian (but not abelian!) category LCA of locally compact abelian groups. This can be defined by
+starting with the category Chb(LCA) of bounded complexes of locally compact abelian groups, and
+inverting maps whose cones are strictly exact. One gets a functor
+Db(LCA) → D(Cond(Ab))
+as the functor Ch b(LCA) → Ch(Cond(Ab)) sends strictly exact complexes of locally compact
+abelian groups to acyclic complexes. To see the latter, the key point is that a strict surjection
+PAGE 28
+28 LECTURES ON CONDENSED MATHEMATICS
+A → B of locally compact abelian groups induces a surjection A → B, which follows from such
+surjections being open, so the image of any compact neighborhood of the identity in A is a compact
+neighborhood of the identity in B.
+Comparing our formalism and computations with the ones from [ HS07], we get the following
+corollary.
+Corollary 4.9. The functor Db(LCA) → D(Cond(Ab)) is fully faithful.
+Proof. Let A and B be locally compact abelian groups. We need to see that the map
+R HomLCA(A, B) → R HomCond(Ab)(A, B)
+is an isomorphism. By the structure result, we can reduce to the case that A is either R, discrete,
+or compact. In fact, the discrete case reduces to A = Z (by filtered colimits and resolutions), which
+is clear, and the case of R reduces to T = R/Z, so we can assume that A is compact. Dually
+to a 2-term free resolution of an abelian group, we can then assume that A = QI T for some
+set I. Similarly, applying the structure result for B, we can assume that B is either R, discrete,
+or compact. The compact case again reduces to B = QJ T, and then to B = T by pulling out
+the product, which follows from the case of discrete B and B = R. Finally, we have reduced to
+A = QI T and B being either discrete or R. In these cases, Theorem 4.3 computes the right-hand
+side, while [HS07, Example 4.11] gives the same answer for the left-hand side in the discrete case,
+and [HS07, Proposition 4.15] also gives the same answer when B = R. □
+We remark that more important than this equivalence with the (rather abstract) Db(LCA) is
+the fact that all RHomD(Cond(Ab))(−, −) between locally compact abelian groups can be computed
+(and give the expected answer). In particular, the proof shows that
+ExtiCond(Ab)(A, B) = 0
+for all i ≥ 2 for all locally compact abelian groups A, B.
+We remark that we used critically (AB4*) in Cond(Ab) when mapping into an infinite product
+of copies of T. This is one situation where the existence of compact projective generators, and thus
+of extremally disconnected sets, is critical.
+PAGE 29
+APPENDIX TO LECTURE IV: RESOLUTIONS OF ABELIAN GROUPS 29
+Appendix to Lecture IV: Resolutions of abelian groups
+The goal of this appendix is to provide a proof of the following unpublished theorem due to
+Deligne.
+Theorem 4.10. There is a functorial resolution of an abelian group A of the form
+. . .→
+niM
+j=1
+Z[Ari,j ] → . . .→ Z[A3] ⊕ Z[A2] → Z[A2] → Z[A] → A → 0
+where all ni and ri,j are nonnegative integers.
+We start by providing appropriate categorical framework to address this question. Let Latt
+be the category of finite free Z-modules, and consider the category Fun(Latt , Ab) of (arbitrary)
+functors Latt → Ab. This is an abelian category where all limits and colimits are formed termwise.
+As a functor category, it again has all limits and colimits and satisfies (AB3-6) and (AB3*-4*).
+Moreover, it has compact projective generators. A set of such compact projective generators is
+given by the functors taking P ∈ Latt to Z[P n] for some n ≥ 0. Indeed, P n = HomLatt(Zn, P), so
+for any F ∈ Fun(Latt, Ab), one has
+HomFun(Latt,Ab)(Z[HomLatt(Zn, −)], F) = HomFun(Latt,Sets)(HomLatt(Zn, −), F) = F (Zn) ,
+which commutes with all limits and colimits, and as F is determined by the values F (Zn), one also
+sees that they form a generating family.
+Consider for the moment any abelian category A with all colimits admitting compact projective
+generators, and fix a set A0 ⊂ Aof such compact projective generators. (This implies in particular
+that filtered colimits are exact.) In particular, we may form the derived category D(A). Recall the
+following definition.
+Definition 4.11. An object X ∈ Ais n-pseudocoherent for some integer n ≥ 1 if the functors
+ExtiA(X, −) : A →Ab commute with all filtered colimits for all i = 0, . . . , n− 1. The object X is
+pseudocoherent if it is n-pseudocoherent for all n ≥ 0.
+Proposition 4.12. An object X ∈ Ais n-pseudocoherent if and only if there is a partial
+resolution
+knM
+j=1
+Pn,j → . . .→
+kiM
+j=1
+Pi,j → . . .→
+k0M
+j=0
+P0,j → X → 0
+where all Pi,j ∈ A0 are in the fixed set of compact projective generators, and the ki are nonnegative
+integers. More precisely, given any shorter partial resolution of X of this form, it can be prolonged
+to a partial resolution of length n.
+In particular, X ∈ Ais pseudocoherent if and only if there is a resolution
+. . .→
+kiM
+j=1
+Pi,j → . . .→
+k0M
+j=0
+P0,j → X → 0
+where all Pi,j ∈ A0 are in the fixed set of compact projective generators, and the ki are nonnegative
+integers.
+PAGE 30
+30 LECTURES ON CONDENSED MATHEMATICS
+Remark 4.13. Extending the above definition to n = 0, we say that an object X is 0-
+pseudocoherent if it is finitely generated; this way, the characterization of the proposition in terms
+of resolutions extends to n = 0.
+Proof. It is clear that if X admits such a resolution, then it is n-pseudocoherent. For the
+converse, we argue by induction on n: Assume first that n = 1. In that case, X is 1-pseudocoherent
+if and only if HomA(X, −) commutes with all filtered colimits, i.e. X is compact in A. Choose some
+presentation of X of the form
+M
+j∈J1
+P1,j →
+M
+j∈J0
+P0,j → X → 0 .
+Exhausting J0 and J1 by finite subsets writes X as a filtered colimit of finitely presented Xi. As
+X is compact, the isomorphism X → lim− →i Xi factors over some Xi, so that X is a retract of someXi, and thus X itself is finitely presented.
+Now assume that X is n-pseudocoherent and a resolution
+kn−2M
+j=1
+Pn−2,j → . . .→
+k0M
+j=0
+P0,j → X → 0
+has been constructed. Let Xn−1 be the kernel of the first map. It follows from a direct diagram
+chase that Xn−1 is 1-pseudocoherent (argue by descending induction that the image of the i-th map
+is i-pseudocoherent). By the case n = 1, we can find a two-step resolution of Xn, as desired. □
+We can now reformulate Theorem 4.10.
+Theorem 4.14. The functor Latt → Ab : P 7→ P is pseudocoherent in Fun(Latt, Ab).
+Let us first explain how this proves Theorem 4.10.
+Theorem 4.14⇒ Theorem 4.10. Applying Proposition 4.12 to A = Fun(Latt, Ab), the func-
+tor Latt → Ab : P 7→ P , and the class of compact projective generators P 7→ Z[P r], we get a
+functorial resolution
+. . .→
+kiM
+j=1
+Z[P ri,j ] → . . .→
+k0M
+j=1
+Z[P r0,j ] → P → 0
+in P ∈ Latt. In fact, one can construct by hand a partial resolution
+Z[P 3] ⊕ Z[P 2] → Z[P 2] → Z[P ] → P → 0 ,
+cf. [BBM82], and Proposition 4.12 ensures that the above resolution can be chosen to prolong this
+one.
+It remains to extend this from finite free Z-modules P to all abelian groups A. For this, we
+observe that the differentials in the above resolution are given by universal formulas. Indeed, maps
+(P 7→ Z[P r1]) → (P 7→ Z[P r2])
+in Fun(Latt, Ab) are given by Z[(Zr1)r2], i.e. finite sums of matrices M ∈ Mr1×r2(Z). The map
+corresponding to a matrix M is given by sending generators [( p1, . . . , pr1)], pi ∈ P , of Z[P r1] to
+[M (p1, . . . , pr1)], where M (p1, . . . , pr1) ∈ P r2 is a generator of Z[P r2] obtained by applying the
+matrix M .
+PAGE 31
+APPENDIX TO LECTURE IV: RESOLUTIONS OF ABELIAN GROUPS 31
+In particular, these universal formulas extend to all abelian groups, leading to a functorial
+sequence
+. . .→
+kiM
+j=1
+Z[Ari,j ] → . . .→
+k0M
+j=1
+Z[Ar0,j ] → A → 0
+in the abelian group A. We claim that this is indeed a complex, and exact: if A is free, this follows
+via passage to filtered colimits from the case of finite free A. In general, A admits a surjection
+from a free abelian group, which is enough to ensure that it is indeed a complex. To see that it
+is a resolution, take a simplicial resolution A• of A by free abelian groups Ak, and write down the
+corresponding double complex. The resulting double complex is equivalent to the complex for A,
+as A and Z[Ar] for all r ≥ 0 are resolved by A• and Z[Ar•]. On the other hand, for all k ≥ 0, the
+row of the corresponding double complex is exact by the free case already established, giving the
+result in general. □
+Before embarking on the proof of Theorem 4.14, we establish the following general lemma that
+allows us to use approximate resolutions in an inductive proof of pseudocoherence.
+Lemma 4.15. Let A be an abelian category as above. Let X ∈ Aand assume given a complex
+C : . . .→ Pi → . . .→ P0 → X → 0
+in A such that all Pi ∈ Aare compact projective and P0 → X is surjective. If Hi(C) is n − i − 1-
+pseudocoherent for all i = 0, . . . , n− 1, then X is n-pseudocoherent.
+Proof. This follows from a direct diagram chase, noting that one can replace C by its stupid
+truncation in degrees ≤ n. □
+Proof of Theorem 4.14.We argue by induction on n that the functor P 7→ P is n-pseudo-
+coherent. The partial resolution Z[P 2] → Z[P ] → P → 0 shows that it is 1-pseudocoherent.
+Recall the bar construction BP , which is the simplicial set with i-simplices ( BP )i = P i and
+where the simplicial structure maps encode the group structure on P . As P is abelian, this is
+in fact a simplicial abelian group, so one can inductively form the n-fold simplicial abelian group
+BnP . It is clear from the construction that each term ( BnP )i1,...,in is a finite power P ri1,...,in,n of
+P , and ri1,...,in,n = 0 if one of the ij = 0. In particular, forming the associated chain complex
+Z[BnP ]
+whose degree i term is Li1+...+in=i Z[(BnP )i1,...,in], it is concentrated in homological degrees ≥n. Now we need the following result from algebraic topology about the homology of Eilenberg–
+MacLane spaces.
+Theorem 4.16 ([ EM50]). For a finite free abelian group P , the homology groups
+Hi(Z[BnP ]) = Hi(K(P, n), Z)
+vanish for i < nand are given by Mi−n ⊗Z P for n ≤ i <2n, where Mj, j ≥ 0, is a certain sequence
+of finitely generated abelian groups, with M0 = Z.11
+11In fact, Mj = πj(HZ ⊗S HZ) form the integral dual Steenrod algebra, and are finite for j >0.
+PAGE 32
+32 LECTURES ON CONDENSED MATHEMATICS
+In particular, Hn(Z[BnP ]) = P , and we get a complex
+Z[BnP ][−n] → P → 0
+of the form in Lemma 4.15. The homology groups considered in Lemma 4.15 are all of the form
+P 7→ Mi ⊗Z P for some i = 0 , . . . , n− 1. As all Mi are finitely generated and P 7→ P is n − 1-
+pseudocoherent by induction, all P 7→ Mi ⊗Z P are n − 1-pseudocoherent. Thus Lemma 4.15 shows
+that P 7→ P is n-pseudocoherent, as desired. □
+We also used the following result in the lecture that is an easy consequence of the categorical
+setup established here.
+Proposition 4.17. Consider a functorial resolution F (A)• of abelian groups A where all
+F (A)i ∼= Lnij=1 Z[Ari,j ]. For any integer n, the maps n : F (A) → F (A) of multiplication by n
+and [n] : F (A) → F (A) induced by multiplication by n on A are homotopic via a functorial homo-
+topy h• : F (A)• → F (A)•+1.
+Proof. The data of such a functorial resolution is equivalent to the datum of a certain
+projective resolution of P 7→ P in Fun(Latt , Ab). Both maps n and [ n] lift the same map
+(P 7→ P ) → (P 7→ P ) (multiplication by n) to the resolution, so general nonsense about pro-
+jective resolutions in abelian categories gives the result (a priori for finite free A, but again this
+extends to general A as everything is given in terms of universal formulas). □
+PAGE 33
+5. LECTURE V: SOLID ABELIAN GROUPS 33
+5. Lecture V: Solid abelian groups
+We have seen that condensed abelian groups have excellent categorical properties, and that
+one can compute Hom and Ext-groups, getting good answers. However, this is not the case when
+forming a tensor product: Even when A and B are nice topological (or condensed) abelian groups,
+their tensor product A ⊗ B is usually pathological. For example, take A = Zp and B = R or Zℓ:
+The tensor products Zp ⊗ R or Zp ⊗ Zℓ are pathological (note that the underlying abelian group
+is the usual algebraic tensor product, in both the topological and the condensed setting). The
+standard response to this is to complete the tensor product. This is usually where the theory gets
+tricky, as there are usually many sensible ways of forming a completed tensor product.
+Somewhat surprisingly, there is a very general theory of completion for condensed abelian groups
+with extremely favourable properties.12 However, as the current notion does not exactly match the
+classical notion of completeness, and will come in various flavours once we enter the relative theory,
+we have chosen to use the different term “solid”.
+Definition 5.1.
+(i) For a profinite set S = lim← −i Si, define the condensed abelian group
+Z[S]□ := lim← −i Z[Si] .
+There is a natural map S = lim← −i Si → Z[S]□ = lim← −i Z[Si], inducing a map Z[S] → Z[S]□.(ii) A solid abelian group is a condensed abelian group A such that for all profinite sets S and
+all maps f : S → A, there is a unique map ef : Z[S]□ → A extending f .
+(iii) A complex C ∈ D(Cond(Ab)) of condensed abelian groups is solid if for all profinite sets
+S the natural map
+R Hom(Z[S]□, C) → RΓ(S, C) = R Hom(Z[S], C)
+is an isomorphism.
+Remark 5.2. It follows formally that if A is condensed abelian group such that A[0] ∈
+D(Cond(Ab)) is solid, then A is solid. However, it is not clear that conversely, if A is a solid
+abelian group, then A[0] ∈ D(Cond(Ab)) is solid, nor that if C ∈ D(Cond(Ab)) is solid then a
+cohomology group H i(C) is solid. However, Theorem 5.8 will show that these implications are both
+true.
+Remark 5.3. One might ask in condition (iii) that the internal RHom’s agree, which is a priori
+stronger. By Corollary 6.1 (iv), this is actually automatic.
+We would like to call Z[S]□ the free solid abelian group on S. This terminology is in fact
+justified by the definition of solid abelian groups once we have proved that Z[S]□ is indeed a solid
+abelian group. Let us analyze its structure. We have
+Z[S]□ = lim← −i Z[Si] = lim← −i Hom(C(Si, Z), Z) = Hom(C(S, Z), Z) ,
+12The only caveat is that, for the notion of completion we are about to develop, the completion of R is 0: The
+current notion of completion is very much a “nonarchimedean” notion. In [ Sch20], [ CS26] we develop variants in
+more general situations, notably over R.
+PAGE 34
+34 LECTURES ON CONDENSED MATHEMATICS
+where the abelian group C(S, Z) of continuous maps S → Z is a discrete abelian group. In partic-
+ular, the underlying abelian group of Z[S]□ is the group
+M(S, Z) = Hom(C(S, Z), Z)
+of Z-valued measures on S. This means that if A is a solid abelian group, f : S → A is a map from
+a profinite set, and µ ∈ M(S, Z) is a measure on S, then one can defineZ
+f µ∈ A
+via evaluating the extension ef : Z[S]□ → A on µ.
+To go on, we need the following surprising structure result on C(S, Z), due to N¨ obeling,
+[N¨ ob68], generalizing previous work of Specker, [ Spe50].
+Theorem 5.4. For any profinite set S, the abelian group C(S, Z) of continuous maps from S
+to Z is a free abelian group.
+Proof. For the convenience of the reader, we give a translation of the argument (attributed
+to Bergman) in [ F uc73, Theorem 97.2] to our setup. Pick an injection S ,→ QI {0, 1} for some set
+I, and choose a well-ordering on I, so I is some ordinal λ, and elements of I identify with ordinals
+µ < λ. For each µ < λ, we get the idempotent eµ ∈ C(S, Z) given by the corresponding projection
+S → {0, 1} ⊂Z. Order the products eµ1 · · ·eµr with µ1 > . . . > µr (including the empty product
+corresponding to r = 0) lexicographically, and let E be the set of such products that cannot be
+written as a linear combination of smaller such products. We claim that E is a basis of C(S, Z).
+We argue by induction on λ, the case λ = 0 being trivial. For any µ < λ, let Sµ be the image
+of S in Qµ′<µ{0, 1}. If λ is a limit ordinal, then the result for S follows formally from the result
+for all Sµ with µ < λby passage to the filtered colimit, noting that the basis for E is the union
+of the bases Eµ for all Sµ. Thus assume that λ = ρ + 1 is a successor ordinal and write S = Sρ.
+We have a closed immersion S ,→ S × {0, 1}. Let Si = S ∩ (S × {i}) for i = 0, 1; these are closed
+subsets of S that project to closed subsets of S that cover S. Let S
+′
+be the intersection of S0 and
+S1 in S. Then we have a short exact sequence
+0 → C(S, Z) → C(S, Z) → C(S
+′
+, Z) → 0 ,
+where the second map sends f ∈ C(S, Z) to the difference of its two restrictions to S
+′
+× {0} and
+S
+′
+× {1}.
+By induction, the part of the basis vectors of E that do not start with eρ form a basis of
+C(S, Z). On the other hand, the basis vectors of E that start with eρ project to a basis of C(S
+′
+, Z)
+(by applying the induction hypothesis to S
+′
+with its closed immersion into Qµ<ρ{0, 1}). Thus, E
+defines a basis of C(S, Z), as desired. □
+Corollary 5.5. For any profinite set S, there is some set I, |I| ≤2|S|, and an isomorphism
+of condensed abelian groups
+Z[S]□ ∼= Y
+I
+Z .
+Proof. Take an isomorphism C(S, Z) ∼= LI Z, and use
+Z[S]□ = Hom(C(S, Z), Z) ∼= Hom(M
+I
+Z, Z) ∼= Y
+I
+Z . □
+PAGE 35
+5. LECTURE V: SOLID ABELIAN GROUPS 35
+As another application, we note that in Definition 5.1 we could replace profinite sets with
+extremally disconnected sets without changing the notions. This follows formally from the following
+proposition.
+Proposition 5.6. Let S• → S be a hypercover of a profinite set S by profinite sets Sj. Then
+the corresponding complex
+. . .→ Z[S1]□ → Z[S0]□ → Z[S]□ → 0
+of condensed abelian groups is exact.
+Proof. We know that
+0 → C(S, Z) → C(S0, Z) → C(S1, Z) → . . .
+is exact (as H i(S, Z) = 0 for i >0). Taking RHom(−, Z) and using Theorem 5.4 gives the result. □
+Now we can prove that indeed, all Z[S]□ are solid; in fact Z[S]□[0] ∈ D(Cond(Ab)) are solid.
+Proposition 5.7. For any profinite set S, Z[S]□ is solid both as a module and as a complex.
+Proof. We need to prove that for all profinite sets T , we have
+R Hom(Z[T ], Z[S]□) = R Hom(Z[T ]□, Z[S]□) .
+By Corollary 5.5, it suffices to handle the caseZ[S]□ = Z. In that case Exti(Z[T ], Z) = H i(T, Z) = 0
+for i >0, and is given by C(T, Z) ∼= LJ Z for i = 0, applying Theorem 5.4 again. We have to see
+that the derived biduality map M
+J
+Z → R Hom(
+Y
+J
+Z, Z)
+for LJ Z is an isomorphism, noting that Z[T ]□ ∼= QJ Z = RHom(LJ Z, Z). We use the short exact
+sequence
+0 →
+Y
+J
+Z →
+Y
+J
+R →
+Y
+J
+R/Z → 0 .
+Here QJ R is a module over the condensed ring R, and thus
+R Hom(
+Y
+J
+R, Z) = R HomR(
+Y
+J
+R, RHom(R, Z)) = 0
+by Theorem 4.3. On the other hand,
+R Hom(
+Y
+J
+R/Z, Z) =
+M
+J
+Z[−1]
+by the same result. Together, we see that
+R Hom(
+Y
+J
+Z, Z) =
+M
+J
+Z ,
+as desired. □
+The goal of the next lecture is to prove the following theorem.
+Theorem 5.8.
+PAGE 36
+36 LECTURES ON CONDENSED MATHEMATICS
+(i) The category Solid ⊂ Cond(Ab) of solid abelian groups is an abelian subcategory stable
+under all limits, colimits and extensions. The objects QI Z ∈ Solid, where I is any set,
+form a family of compact projective generators. The inclusion Solid ⊂ Cond(Ab) admits
+a left adjoint
+M 7→ M □ : Cond(Ab) → Solid
+that is the unique colimit-preserving extension of Z[S] 7→ Z[S]□.
+(ii) The functor D(Solid) → D(Cond(Ab)) is fully faithful and its essential image are precisely
+the solid objects of D(Cond(Ab)). An object C ∈ D(Cond(Ab)) is solid if and only if all
+H i(C) ∈ Cond(Ab) are solid. The inclusion D(Solid) → D(Cond(Ab)) admits a left
+adjoint
+C 7→ CL□ : D(Cond(Ab)) → D(Solid)
+which is the left derived functor of M 7→ M □.
+The following lemma summarizes the abstract setup, and isolates the key property that we need
+to prove in our situation.
+Lemma 5.9. Let A be an abelian category with all colimits that admits a subcategory A0 ⊂ A
+of compact projective objects generating A. Assume that F : A0 → Ais a functor equipped with a
+natural transformation X → F (X), with the following property:
+For any X ∈ A0 and any Y, Z∈ Athat can be written as (possibly infinite) direct sums of
+objects in the image of F , and any map f : Y → Z with kernel K ∈ A, the map
+R Hom(F (X), K) → R Hom(X, K)
+is an isomorphism.
+Let AF ⊂ Abe the full subcategory of all Y ∈ Asuch that for all X ∈ A0, the map
+Hom(F (X), Y) → Hom(X, Y)
+is an isomorphism, and let DF (A) ⊂ D(A) be the full subcategory of all C ∈ D(A) such that for
+all X ∈ A0, the map
+R Hom(F (X), C) → R Hom(X, C)
+is an isomorphism. Then the following properties hold true.
+(i) The category AF ⊂ Ais an abelian subcategory stable under all limits, colimits and exten-
+sions, and the objects F (X) for X ∈ A0 are compact projective generators. The inclusion
+AF ⊂ Aadmits a left adjoint L : A → AF that is the unique colimit-preserving extension
+of F : A0 → AF .
+(ii) The functor D(AF ) → D(A) is fully faithful and identifies D(AF ) with DF (A). A complex
+C ∈ D(A) lies in DF (A) if and only if all H i(C) ∈ Alie in AF . The inclusion D(AF ) =
+DF (A) → D(A) admits a left adjoint which is the left derived functor of L.
+Proof. It is clear that AF ⊂ Ais stable under passage to kernels and all limits. Let f : Y → Z
+be any map in AF ; we want to see that the cokernel of f , taken in A, still lies in AF . We may
+find a surjection Li∈I Pi → Z where all Pi ∈ A0, which extends to a surjection Li F (Pi) → Z.
+Replacing Y → Z by the pullback, we may assume that Z = Li F (Pi). Picking a similar surjection
+PAGE 37
+5. LECTURE V: SOLID ABELIAN GROUPS 37
+for Y , we may assume that both Y and Z are sums of objects in the image of F . We get an exact
+sequence
+0 → K → Y → Z → Q → 0
+in A. Applying the hypothesis, we see that
+R Hom(F (X), K) = R Hom(X, K)
+and also R Hom(F (X), Y) = R Hom(X, Y), R Hom(F (X), Z) = R Hom(X, Z) (by applying the
+hypothesis also to Y → 0 and Z → 0). This implies that also R Hom(F (X), Q) = R Hom(X, Q),
+so in particular Q ∈ AF .
+The preceding argument actually shows thatQ[0] ∈ DF (A). Moreover, one sees that the objects
+of AF are precisely the cokernels of maps f : Y → Z between objects Y, Z∈ Athat are direct sums
+of objects in the image of F . This description shows that AF is stable under all direct sums and
+under extensions. Together with stability under passage to cokernels, this implies stability under
+all colimits. It is also clear that the F (X) ∈ AF for X ∈ A0 are compact projective generators, and
+that the left adjoint L exists and agrees with F on A0 (and is automatically colimit-preserving).
+To see that D(AF ) → D(A) is fully faithful, it suffices to see that for any X ∈ A0 with
+associated compact projective generator F (X) ∈ AF , and any C ∈ D(AF ), the map
+R HomD(AF )(F (X), C) → R HomD(A)(F (X), C) = R HomD(A)(X, C)
+is an isomorphism. We may replace C by τ ≤iC as this does not change either side in any given
+degree if i is large enough; and by passing to a Postnikov limit, we can also assume that C is
+bounded, and then that C is concentrated in one degree, so C = Y [0] for some Y ∈ AF . It remains
+to see that
+ExtiAF (F (X), Y) → ExtiA(X, Y)
+is an isomorphism for all i ≥ 0. But both sides vanish for i >0 as X ∈ Aand F (X) ∈ AF are
+projective; and for i = 0 they agree as Y ∈ AF .
+Consider the full subcategory D′F (A) ⊂ D(A) of all C ∈ D(A) such that all H i(C) ∈ AF .
+By the results on AF already established, this is a triangulated subcategory stable under arbitrary
+direct sums and arbitrary products. Moreover, D′F (A) ⊂ DF (A). Indeed, if C ∈ D′F (A) is bounded,
+this reduces in finitely many steps to the case that C = X[0] for X ∈ AF , where we have already
+established X[0] ∈ DF (A). If C is unbounded to the left, it follows via passage to a Postnikov
+limit. In the general case, any Ext i(F (X), C) resp. Ext i(X, C) only depends on a truncation of C
+on the right.
+On the other hand, DF (A) is generated by F (X)[0] for X ∈ A0, by definition. As all F (X)[0] ∈
+D′F (A), it follows that D′F (A) = DF (A).
+The functor D(AF ) → D(A) clearly factors over D(AF ) → D′F (A) = DF (A) and induces an
+equivalence on hearts. As it is fully faithful and commutes with all products and direct sums, it
+is easy to see that it is an equivalence. It is also formal that the inclusion DF (A) ⊂ D(A) admits
+a left adjoint, which necessarily commutes with arbitrary direct sums and by definition of DF (A)
+takes X ∈ A0 to F (X) ∈ A0, so is the left derived functor of L : A → AF . □
+In some situations, the property isolated in the lemma can be proved directly. In our case, we
+will use the following criterion.
+Lemma 5.10. Let A be an abelian category with all colimits that admits a subcategory A0 ⊂ A
+of compact projective objects generating A. Assume that F : A0 → Ais a functor equipped with a
+PAGE 38
+38 LECTURES ON CONDENSED MATHEMATICS
+natural transformation X → F (X), satisfying the following property:
+For all X ∈ A0 and any complex
+C : . . .→ Ci → . . .→ C1 → C0 → 0 ,
+where all Ci are direct sums of objects in the image of F , the map
+R Hom(F (X), C) → R Hom(X, C)
+is an isomorphism.
+Then for any Y and Z that are direct sums of objects in the image of F and any map f : Y → Z
+with kernel K, the map
+R Hom(F (X), K) → R Hom(X, K)
+is an isomorphism, and so Lemma 5.9 applies.
+Remark 5.11. Both in Lemma 5.9 and in Lemma 5.10, the hypothesis imposed is clearly a
+consequence of the conclusion of Lemma 5.9, and so both are equivalent to it. We note that in
+Lemma 5.9, one could also impose the similar condition on the cokernel of f , which would again
+be equivalent.
+Proof. Take any f : Y → Z as in the statement, and choose a resolution
+. . .→ B1 → B0 → K → 0
+of K in A, where all Bi = Lj∈Ji Xi,j are direct sums of elements Xi,j ∈ A0. Let B be the complex
+. . .→ B1 → B0 → 0. Let Ci = Lj∈Ji F (Xi,j); these form a complex C, and there is a natural map
+B → C. Note that as
+R Hom(Xi,j, Y) = R Hom(F (Xi,j), Y)
+for all i, j(by applying the hypothesis to the complex Y [0]), one has R Hom(B, Y) = R Hom(C, Y),
+and similarly R Hom(B, Z) = R Hom(C, Z). It follows that the map B → K ⊂ Y extends uniquely
+to a map C → Y whose composite to Z vanishes, i.e. the map B → K extends to a map C → K.
+But the map B → K is a quasi-isomorphism, so B is a retract of C in D(A).
+In particular, the condition
+R Hom(F (X), C) ∼= R Hom(X, C)
+passes to B, which is a resolution of K, i.e.
+R Hom(F (X), K) ∼= R Hom(X, K) ,
+as desired. □
+PAGE 39
+6. LECTURE VI: SOLID ABELIAN GROUPS, II 39
+6. Lecture VI: Solid abelian groups, II
+The goal of this lecture is to finish the proof of Theorem 5.8.
+Proof of Theorem 5.8.We want to apply Lemma 5.9 to A = Cond(Ab), the compact
+projective generators A0 = Z[S] for S extremally disconnected, and the functor F : A0 → Ataking
+Z[S] to Z[S]□. Note that
+Z[S]□ = Hom(C(S, Z), Z) = Hom(Hom(Z[S], Z), Z)
+is indeed functorial in Z[S]. To verify the hypothesis of Lemma 5.9, we will use Lemma 5.10. In
+other words, we need to see that for any complex
+C : . . .→ Ci → . . .→ C1 → C0 → 0
+such that each Ci is a direct sum of condensed abelian groups of the form Z[T ]□ for varying
+extremally disconnected sets T , then
+R Hom(Z[S]□, C) = R Hom(Z[S], C) ,
+for all profinite sets S, or, rewriting the right-hand side,
+R Hom(Z[S]□, C) = RΓ(S, C) .
+Note that Z[T ]□ ∼= QI Z for some set I; we will then in fact more generally allow complexes C
+such that each Ci is a direct sum of condensed abelian groups of the form QI Z for varying sets I.
+To prepare for the proof, we recall that for any profinite set S the condensed abelian group
+Z[S]□ = Hom(C(S, Z), Z) = M(S, Z)
+is the space of integer-valued measures on S. We will also consider
+M(S, R) = Hom(C(S, Z), R)
+and
+M(S, R/Z) = Hom(C(S, Z), R/Z) ,
+the spaces of R and R/Z-valued measures. Note that by Theorem 5.4, one has M(S, R) ∼= QI R
+and M(S, R/Z) ∼= QI R/Z, and the sequence
+0 → M(S, Z) → M(S, R) → M(S, R/Z) → 0
+is exact.
+We will prove the following claim.
+Claim. Let
+C : . . .→ Ci → . . .→ C1 → C0 → 0
+be any complex such that each Ci is a direct sum of condensed abelian groups of the form QI Z
+for varying sets I. Then
+RHom(M(S, R/Z), C)(S′) = RΓ(S × S′, C)[−1]
+for all profinite sets S, S′.
+Let us first explain how this implies the desired result
+R Hom(Z[S]□, C) = RΓ(S, C) ;
+PAGE 40
+40 LECTURES ON CONDENSED MATHEMATICS
+in fact, the slightly finer result that for all profinite sets S′, one has
+(6.1) RHom(Z[S]□, C)(S′) = RΓ(S × S′, C) .
+First, applying the claim for S = {∗} being a point, we find that
+RHom(R/Z, C)(S′) = RΓ(S′, C)[−1] = RHom(Z[1], C)(S′)
+for all S′, so that
+(6.2) RHom(R, C) = 0 .
+In particular, as M(S, R) is a module over the condensed ring R, this implies
+RHom(M(S, R), C) = RHomR(M(S, R), RHom(R, C)) = 0 .
+In other words,
+RHom(M(S, Z), C) = RHom(M(S, R/Z), C)[1] ,
+so the claim gives the desired
+RHom(Z[S]□, C)(S′) = RΓ(S × S′, C) .
+We prove the claim first when C is concentrated in degree 0, so C = M [0] where M =L
+i∈I
+Q
+j∈Ji Z for certain sets I, Ji, i ∈ I. For this, we use Theorem 4.5 (and the pseudoco-
+herence of Z[X] for X compact Hausdorff, via simplicially resolving X by extremally disconnected
+sets) to see that the condensed abelian group M(S, R/Z) ∼= Q R/Z is pseudocoherent, as then is
+M(S, R/Z) ⊗ Z[S′]. This implies that
+RHom(M(S, R/Z),
+M
+i∈I
+Y
+j∈Ji
+Z)(S′) = M
+i∈I
+RHom(M(S, R/Z),
+Y
+j∈Ji
+Z)(S′)
+=
+M
+i∈I
+Y
+j∈Ji
+RHom(M(S, R/Z), Z)(S′)
+=
+M
+i∈I
+Y
+j∈Ji
+C(S × S′, Z)[−1] ,
+using Theorem 4.3 in the last equation. But we also have for any profinite set S
+RΓ(S,
+M
+i∈I
+Y
+j∈Ji
+Z) =
+M
+i∈I
+RΓ(S,
+Y
+j∈Ji
+Z) =
+M
+i∈I
+Y
+j∈Ji
+C(S, Z)[0] ,
+so we get the desired
+RHom(M(S, R/Z), M)(S′) ∼= RΓ(S × S′, M)[−1] .
+The case where C is bounded follows formally. In general, we see that it suffices to prove that
+for any such complex C,
+RHom(M(S, R/Z), C) , RΓ(S, C)
+are concentrated in cohomological degrees ≤ 1 for all profinite sets S. Indeed, if C≤i is the stupid
+truncation of C, we know the result for C≤i, and for the cone C≥i+1 of C≤i → C both sides will
+be concentrated in homological degrees ≥ i; so in any given degree, we get the desired result by
+taking i large enough.13
+13We may assume that S′ is extremally disconnected in proving the claim, in which case the bound on
+RHom(M(S, R/Z), C) implies the same bound on S′-valued points.
+PAGE 41
+6. LECTURE VI: SOLID ABELIAN GROUPS, II 41
+Let Ci = Lj∈Ji Qk∈Ki,j Z for certain sets Ji, Ki,j. Define a new complex CR whose degree i
+term is
+CR,i =
+M
+j∈Ji
+Y
+k∈Ki,j
+R .
+We claim that the differentialdi : Ci+1 → Ci ⊂ Ci,R extends uniquely to a map dR,i : CR,i+1 → CR,i,
+i.e.
+Hom(Ci+1, CR,i) = Hom(CR,i+1, CR,i) .
+To prove this claim, we may assume Ci+1 = QKi+1 Z for some set Ki+1 (as the case of infinite
+direct sums follows formally), and then it is enough to see that
+R Hom(
+Y
+Ki+1
+R/Z, CR,i) = 0 .
+As QKi+1 R/Z is pseudocoherent, we can now assume that CR,i = QKi R, in which case it follows
+from Theorem 4.3 (ii).
+We also define the complex CR/Z with terms
+CR/Z,i = CR,i/Ci =
+M
+j∈Ji
+Y
+k∈Ki,j
+R/Z ,
+so there is a short exact sequence
+0 → C → CR → CR/Z → 0
+of complexes. Thus, it is enough to prove that
+RHom(M(S, R/Z), CR) , RΓ(S, CR) , RHom(M(S, R/Z), CR/Z) , RΓ(S, CR/Z)
+are concentrated in cohomological degrees ≤ 0.
+By writing CR and CR/Z as the limits of their canonical truncationsτ≤iCR, τ≤iCR/Z, it suffices to
+prove the same result for these canonical truncations. These are finite complexes, and so it suffices
+to prove the result for all of their terms. The hardest part is the kernel of the i-th differential,
+where it suffices to see that
+RHom(M(S, R/Z), ker dR,i) , RΓ(S, ker dR,i) , RHom(M(S, R/Z), ker dR/Z,i) , RΓ(S, ker dR/Z,i)
+are all concentrated in cohomological degrees ≤ 1. By passing to filtered colimits over finite
+subsets of Ji+1 and using pseudocoherence, we can for this assume that Ji+1 is finite, in which case
+Ci+1 = QKi+1 Z is a product of copies of Z. Then the map
+di : Ci+1 =
+Y
+Ki+1
+Z → Ci =
+M
+j∈Ji
+Y
+k∈Ki,j
+Z
+factors over a finite direct sum, so we can also assume that Ji is finite, so that Ci = QKi Z is aproduct of copies of Z. Then
+dR/Z,i :
+Y
+Ki+1
+R/Z →
+Y
+Ki
+R/Z
+is a map of compact abelian groups, and so A = ker dR/Z,i is a compact abelian group. Using
+Theorem 4.3, this implies that RHom(M(S, R/Z), A) is concentrated in degrees ≤ 1, and also
+RΓ(S, A) is concentrated in degrees ≤ 1, by using a two-step resolution of A in terms of products
+of R/Z’s.
+PAGE 42
+42 LECTURES ON CONDENSED MATHEMATICS
+In order to understand ker dR,i, we use that di : QKi+1 Z → QKi Z is dual to a map f :L
+Ki Z → LKi+1 Z. The corresponding map fR : LKi R → LKi+1 R is a map of R-vector spaces,
+and as such one can factor it as a split surjection followed by a split injection, and the cokernel
+Q of fR is also of the form LL R for some set L. Passing to the duals again, one sees that
+ker dR,i = HomR(Q, R) ∼= QL R. This implies that
+RHom(M(S, R/Z), ker dR,i) = 0
+by Theorem 4.3 (ii), while RΓ(S, ker dR,i) is concentrated in degree 0 by Theorem 3.3, finally
+finishing the proof. □
+Let us collect some of the information obtained.
+Corollary 6.1.
+(i) The compact projective objects of Solid are exactly the condensed abelian groups QI Z for
+varying sets I.
+(ii) The derived category D(Solid) is compactly generated, and the full subcategory
+D(Solid)ω
+of compact objects consists of the bounded complexes all of whose terms are of the formQ
+I Z. The category D(Solid)ω is contravariantly equivalent to the category Db(Z) via the
+functor
+Db(Z)op → D(Solid) : C 7→ RHom(C, Z) .
+(iii) The derived solidification RL□ of R is equal to 0.
+(iv) Let C ∈ D(Solid). Then for all profinite sets S, the map
+RHom(Z[S]□, C) → RHom(Z[S], C)
+is an isomorphism.
+Proof. For (i), note that by Lemma 5.9 compact projective generators of Solid are given by
+Z[S]□ for extremally disconnected S. By Corollary 5.5, these are isomorphic to products of copies
+of Z (and the cardinality of the index set can be arbitrarily large). It follows that any product of
+copies of Z is compact projective, by writing it as a retract of a larger product of the form Z[S]□.
+If P ∈ Solid is any compact projective object, one can write it as retract of QI Z for some set I;
+but any such retract is itself a product of copies of Z (as dually any retract of a free abelian group
+is a free abelian group).
+For (ii), the first sentence follows formally from (i). The functor Db(Z)op → D(Solid) lands in
+the compact objects as one can represent any bounded complex of abelian groups by a bounded
+complex of free abelian groups. Similarly, one has a functor D(Solid)ω → Db(Z)op defined by
+C 7→ R Hom(C, Z), and one immediately verifies that these functors are quasi-inverse.
+For (iii), we need to see that R Hom(R, C) = 0 whenever C is solid. We may assume that C is
+bounded to the right, and then by shifting that C sits in homological degrees ≥ 0. In that case,
+picking a projective resolution, we may represent C by a complex all of whose terms are direct
+sums of products of copies of Z. But then Equation (6.2) gives the claim.
+For (iv), we may similarly assume that C is a complex all of whose terms are direct sums of
+products of copies of Z. We need to see that for all profinite sets S′, we have
+RHom(Z[S]□, C)(S′) = RΓ(S × S′, C) ,
+PAGE 43
+6. LECTURE VI: SOLID ABELIAN GROUPS, II 43
+which is Equation (6.1) from the previous proof. □
+The corollary implies that the completed tensor product behaves well. More precisely, we have
+the following theorem.
+Theorem 6.2.
+(i) There is a unique way to endow Solid with a symmetric monoidal tensor product ⊗□ such
+that the solidification functor
+M 7→ M □ : Cond(Ab) → Solid
+is symmetric monoidal.
+(ii) There is a unique way to endow D(Solid) with a symmetric monoidal tensor product ⊗L□
+such that the solidification functor
+C 7→ CL□ : D(Cond(Ab)) → D(Solid)
+is symmetric monoidal. The functor ⊗L□ is the left derived functor of ⊗□.
+Concretely, one can in both cases defineM ⊗□M ′ resp. C ⊗L□C′ as (M ⊗M ′)□ resp. (C ⊗LC′)L□.
+In fact, this is a formal consequence of the assertion that completion is symmetric monoidal, and
+proves the uniqueness assertion.
+Proof. As observed, uniqueness is clear. For existence in (i), we define a symmetric monoidal
+tensor product on Solid via M ⊗□ N = (M ⊗ N )□. We need to see that the functor M 7→ M □ is
+symmetric monoidal, i.e. the map
+(M ⊗ N )□ → (M □ ⊗ N □)□
+is an isomorphism. This can be written as the composite
+(M ⊗ N )□ → (M □ ⊗ N )□ → (M □ ⊗ N □)□
+and it is enough to prove that the first map is an isomorphism (as then applying the same for
+M replaced by N and N replaced by M □ shows that the second map is an isomorphism). As all
+functors in question commute with all colimits, we can assume that M = Z[S], N = Z[T ] are free
+condensed abelian groups on profinite sets S, T . We need to see that
+Z[S × T ]□ → (Z[S]□ ⊗ Z[T ])□
+is an isomorphism. This amounts to showing that for all solid A, the map
+Hom(Z[S]□ ⊗ Z[T ], A) = Hom(Z[S]□, A)(T ) → Hom(Z[S], A)(T ) = A(S × T )
+is an isomorphism, which follows from Corollary 6.1 (iv).
+The existence proof in (ii) proceeds in exactly the same way. To see that ⊗L□ is the left derived
+functor of ⊗□, it remains to see that for compact projective M, N∈ Solid, one has
+M ⊗L□ N = M ⊗□ N ,
+i.e. M ⊗L□ N is concentrated in degree 0. But we can assume M = Z[S]□, N = Z[T ]□, with S and
+T extremally disconnected, in which case M ⊗L□ N = Z[S × T ]□ (as all functors are symmetric
+monoidal), which is still concentrated in degree 0. □
+The completed tensor product behaves nicely:
+PAGE 44
+44 LECTURES ON CONDENSED MATHEMATICS
+Proposition 6.3. Let M = QI Z and N = QJ Z be products of copies of Z. Then
+M ⊗L□ N = Y
+I×J
+Z .
+Proof. We need to see that for any free abelian groups M ′, N ′, the natural map
+Hom(M ′, Z) ⊗L□ Hom(N ′, Z) → Hom(M ′ ⊗ N ′, Z)
+is an isomorphism. To prove this, write M ′ as a retract of C(S, Z) for some profinite set S, and
+similarly N ′ as a retract of C(T, Z) for some profinite set T ; we can then reduce to M ′ = C(S, Z)
+and N ′ = C(T, Z). Then M ′ ⊗ N ′ = C(S × T, Z), and the claim is equivalent to
+Z[S]□ ⊗L□ Z[T ]□ → Z[S × T ]□
+being an isomorphism, which is a consequence of all functors being symmetric monoidal. □
+Example 6.4. Let p and ℓ be distinct primes. One has the following identities:
+Zp ⊗L□ R = 0 ,
+Zp ⊗L□ Zℓ = 0 ,
+Zp ⊗L□ Zp = Zp ,
+Zp ⊗L□ Z[[T ]] = Zp[[T ]] ,
+Z[[U ]] ⊗L□ Z[[T ]] = Z[[U, T]] .
+We see that in these situations the completed tensor product seems to ask both factors for what
+I-adic topology they have, and then combines the adic topologies of both factors.
+To verify the examples, the first one follows from ⊗L□ being symmetric monoidal and RL□ = 0.
+Now we continue with the last one, which follows from Proposition 6.3. This implies the second-
+to-last by taking the quotient by multiplication with U − p. This in turn implies the second and
+third examples by passing to the quotient by multiplication with T − ℓ resp. T − p.
+Example 6.5. Let X be a CW complex, and let H•(X) denote the singular homology complex.
+Then there is a canonical isomorphism
+Z[X]L□ ∼= H•(X) .
+In particular, this shows that the derived solidification of a condensed abelian group can sit in all
+nonnegative homological degrees.
+To prove this, it suffices to handle the case that X is a finite CW complex, as both sides
+commute with filtered colimits. Then X is compact Hausdorff, and thus Z[X] is pseudocoherent.
+In particular, Z[X]L□ is a pseudocoherent complex of solid abelian groups. On such, the functor
+RHom(−, Z) takes discrete values in D≥0(Z), and the resulting functor is fully faithful. Note that
+as X is a finite CW complex, H•(X) is also pseudocoherent. In other words, it is enough to show
+that there is a canonical isomorphism
+R Hom(Z[X]L□, Z) ∼= R Hom(H•(X), Z) ∈ D(Z) .
+But the left-hand side is given by R Hom(Z[X], Z) = RΓ(X, Z), as is the right-hand side, as desired.
+PAGE 45
+7. LECTURE VII: ANALYTIC RINGS 45
+7. Lecture VII: Analytic rings
+As our next topic, we want to extend the results obtained for abelian groups to A-modules for
+any discrete ring A. Although our main interest is certainly in commutative rings, we allow general
+unital associative rings A in the following.
+From now on, we will repeatedly run into a setup of a condensed ring A together with a
+specification of “free complete” A-modules A[S]∧, such as Z and Z[S]□. It will be convenient to
+have a general language for this situation, which we will establish in this lecture. The theory
+developed in this lecture is a first approximation to the theory of analytic rings later developed in
+[Sch20], [CS26] — in [Sch20], it is generalized to the animated setting where general constructions
+have a better behaviour, while in [CS26] its analogue in the setting of light condensed mathematics
+is studied.
+In the following, for any condensed ring A, we denote by A-Mod the category of A-modules in
+condensed abelian groups. If A is discrete, this is ambiguous; however, we will for the moment not
+need to consider the category of abstract A-modules.
+Definition 7.1. A theory of measures on a condensed ring A is given by a functor
+M : {extremally disconnected sets } →A-Mod : S 7→ M[S]
+to the category A-Mod of A-modules in condensed abelian groups, taking finite disjoint unions to
+products, and a natural transformation S → M[S] of “Dirac measures”.
+Remark 7.2. If the underlying condensed ring A is discrete, the functor S 7→ M[S] factors
+uniquely over an additive functor A[S] 7→ M[S] from the full subcategory of A-modules of the form
+A[S] for S extremally disconnected. To see this, we need to see that for any extremally disconnected
+sets S, T , we can get functoriality in Hom( A[S], A[T ]) = A[T ](S), which is the sheafification of
+S 7→ A[T (S)]. We certainly have functoriality in A[T (S)] as the functor takes values in A-modules,
+and we can pass to the sheafification by the condition that the functor takes finite disjoint unions
+to products.
+The functor A[S] 7→ M[S] is then moreover equipped with a natural transformation A[S] →
+M[S]. We will see that if ( A, M) is analytic, then these properties hold also when A is general.
+Let us give some examples. We include here already a number of examples where the condensed
+ring A is non-discrete. However, in these lectures we will primarily consider the case where A is
+discrete.
+Examples 7.3.
+(i) The theory Z□-measures is given by the discrete condensed ringZ together with the functor
+S 7→ Z□[S] := Z[S]□ = M(S, Z) .
+(ii) Let p be a prime. The theory of Zp,□-measures is given by the condensed ring Zp of p-adic
+integers, together with the functor
+S 7→ Zp,□[S] := Zp[S]□ = lim← −i Zp[Si] .
+This is the space M(S, Zp) of Zp-valued measures on S.
+(iii) For a discrete ring A, the theory of ( A, Z)□-measures is given by the discrete condensed
+ring A together with the functor
+S 7→ Z□[S] ⊗Z A .
+PAGE 46
+46 LECTURES ON CONDENSED MATHEMATICS
+(iv) For any finitely generated Z-algebra A, the theory of A□-measures is given by the discrete
+condensed ring A together with the functor taking an extremally disconnected S = lim← −i Si
+to the condensed A-module
+A□[S] := lim← −i A[Si] .
+The underlying abelian group is the space M(S, A) of A-valued measures on S.14
+For any theory of measures (A, M), one can mimic Definition 5.1. We would like this to behave
+well. This amounts to the following definition.
+Definition 7.4. An analytic ring is a condensed ring A equipped with a theory of measures
+M such that for any complex
+C : . . .→ Ci → . . .→ C1 → C0 → 0
+of A-modules in condensed abelian groups, such that all Ci are direct sums of objects of the form
+M[T ] for varying extremally disconnected T , the map
+RHomA(M[S], C) → RHomA(A[S], C)
+in the derived category of condensed abelian groups is an isomorphism for all extremally discon-
+nected sets S.
+Note that for any (associative) condensed ring A and any two A-modules M , N in condensed
+abelian groups, one can define a complex of condensed abelian groups RHomA(M, N) whose S-
+valued points are R HomA(M ⊗Z Z[S], N).
+Then Lemma 5.10 implies the following result.
+Proposition 7.5. Let (A, M) be an analytic ring.
+(i) The full subcategory
+(A, M)-Mod ⊂ A-Mod
+of all A-modules M in condensed abelian groups such that for all extremally disconnected
+sets S, the map
+HomA(M[S], M) → M (S)
+is an isomorphism, is an abelian category stable under all limits, colimits, and extensions.
+The objects M[S] for S extremally disconnected form a family of compact projective gen-
+erators. It admits a left adjoint
+A-Mod → (A, M)-Mod : M 7→ M ⊗A (A, M)
+that is the unique colimit-preserving extension of A[S] 7→ M[S]. If A is commutative,
+there is a unique symmetric monoidal tensor product ⊗(A,M) on (A, M)-Mod making the
+functor
+A-Mod → (A, M)-Mod : M 7→ M ⊗A (A, M)
+symmetric monoidal.
+14Obviously, this definition extends immediately to the case of a general discrete ring A. We restrict it to the
+case of finitely generated Z-algebras as only then A□ fits into a general framework (e.g., taking a general Huber pair
+(A, A+) to a pre-analytic ring ( A, A+)□). In fact, for general discrete A, the theory of measures A□ does not define
+an analytic ring.
+PAGE 47
+7. LECTURE VII: ANALYTIC RINGS 47
+(ii) The functor
+D((A, M)-Mod) → D(A-Mod)
+is fully faithful, and its essential image is stable under all limits and colimits and given by
+those C ∈ D(A-Mod) such that for all extremally disconnected S, the map
+R HomA(M[S], C) → R HomA(A[S], C)
+is an isomorphism; in that case, also the internal RHom’s agree. An object C ∈ D(A-Mod)
+lies in D((A, M)-Mod) if and only if all H i(C) are in (A, M)-Mod. The inclusion
+D((A, M)-Mod) ⊂ D(A-Mod) admits a left adjoint
+D(A-Mod) → D((A, M)-Mod) : C 7→ C ⊗LA (A, M)
+that is the left derived functor of M 7→ M ⊗A (A, M). If A is commutative, there is a
+unique symmetric monoidal tensor product ⊗L(A,M) on D((A, M)-Mod) making the functor
+D(A-Mod) → D((A, M)-Mod) : C 7→ C ⊗LA (A, M)
+symmetric monoidal.
+In the following, for an analytic ring ( A, M), we abbreviate
+D(A, M) = D((A, M)-Mod)
+and refer to it as the derived category of ( A, M)-modules.
+W arning7.6. In the most general case, it could happen that ⊗L(A,M) is not the left derived
+functor of ⊗(A,M). In every instance known to us, this holds true, however. It is equivalent to
+the question whether for all extremally disconnected sets S, T , the A-module in condensed abelian
+groups M[S × T ] (computed by simplicially resolving S × T through extremally disconnected sets)
+is concentrated in degree 0. In practice, this holds true for any profinite set in place of S × T .
+Proof. Most of this follows directly from Lemma 5.10. What remains is to prove that if
+C ∈ D((A, M)-Mod), then for all extremally disconnected sets S, the map
+RHomA(M[S], C) → RHomA(A[S], C)
+is an isomorphism, and the existence of the symmetric monoidal tensor product ifA is commutative.
+For the question about RHom, we may assume that C is connective, in which case it is exactly
+the condition that ( A, M) is analytic. If A is commutative, this implies that for any extremally
+disconnected set T and any C ∈ D((A, M)-Mod), the map
+R HomA(M[S] ⊗A A[T ], C) → R HomA(A[S × T ], C)
+is an isomorphism. This means that the kernel of the Bousfield localization
+D(A-Mod) → D((A, M)-Mod)
+is a ⊗-ideal, which is exactly what we need to prove. □
+In particular, Theorem 5.8 says that Z□ is an analytic ring. With this notation, we have in
+particular
+Solid = Z□-Mod
+and the solidification functor
+Cond(Ab) → Solid : M 7→ M □
+PAGE 48
+48 LECTURES ON CONDENSED MATHEMATICS
+has been renamed to
+Z-Mod → Z□-Mod : M 7→ M ⊗Z Z□
+and the symmetric monoidal tensor product ⊗□ to ⊗Z□. On the derived level, the functor
+D(Cond(Ab)) → D(Solid) : C 7→ CL□
+is now denoted
+D(Z-Mod) → D(Z□) : C 7→ C ⊗LZ Z□ .15
+The symmetric monoidal tensor product ⊗L□ on D(Z□) is now denoted ⊗LZ□.There is an obvious notion of a map between condensed rings equipped with theories of mea-
+sures: A map ( A, M) → (B, N ) is a map A → B of condensed rings together with A-linear maps
+M[S] → N[S]
+natural in the extremally disconnected set S and commuting with the map from S.
+We will actually define maps of analytic rings slightly differently, as follows. A map of analytic
+rings f : (A, M) → (B, N ) is a map of underlying condensed rings f : A → B with the property
+that for all extremally disconnected S, the A-module N [S] lies in ( A, M)-Mod. Note that this
+implies that the map S → B[S] extends uniquely to a map M[S] → N[S], functorial in S, so
+this recovers a map of pre-analytic rings in the sense above. In the appendix, we will check that
+conversely, a map of pre-analytic rings between analytic rings actually defines a map of analytic
+rings under a very mild assumption.
+The next proposition ensures that the formation of ( A, M)-Mod is functorial in the analytic
+ring (A, M).
+Proposition 7.7. Let f : (A, M) → (B, N ) be a map of analytic rings.
+(i) The composite functor
+A-Mod
+−⊗AB− − − − →B-Mod −⊗B(B,N )− − − − − − − →(B, N )-Mod
+factors over (A, M)-Mod, via a functor denoted
+(A, M)-Mod → (B, N )-Mod : M 7→ M ⊗(A,M) (B, N ) .
+(ii) The composite functor
+D(A-Mod)
+−⊗LAB− − − − →D(B-Mod) −⊗LB(B,N )− − − − − − − →D(B, N )
+factors over D(A, M), via the left derived functor
+D(A, M) → D(B, N ) : C 7→ C ⊗L(A,M) (B, N )
+of M 7→ M ⊗(A,M) (B, N ).
+Proof. For (i), it is equivalent to show the factorization for right adjoints, i.e. that the forgetful
+functor
+(B, N )-Mod → A-Mod
+has image in ( A, M)-Mod. By our definition of maps of analytic rings, this is automatic for all
+N [S], and thus all objects of ( B, N )-Mod, as these generate.
+15We might even go as far as denoting the source by D(Z).
+PAGE 49
+7. LECTURE VII: ANALYTIC RINGS 49
+For part (ii), we similarly have to see that if C ∈ D(B, N ), then C regarded as an object of
+D(A-Mod) lies in D(A, M). As this can be tested on cohomology groups, this reduces to part (i).
+The induced functor must be the left derived functor as it commutes with all colimits and takes
+the compact projective generators M[S] to N [S]. □
+Moreover, we have the following examples of analytic rings.
+Proposition 7.8. The following are analytic rings.
+(i) The theory of p-adic solid measures Zp,□.
+(ii) For any discrete ring A, the theory of (A, Z)□-measures.
+Proof. We can prove both parts simultaenously; let A denote Zp resp. A. Let
+C : . . .→ Ci → . . .→ C1 → C0 → 0
+be a complex of A-modules in condensed abelian groups as in Definition 7.4. We need to see that
+for all extremally disconnected sets S, the map
+RHomA(A[S]L□, C) → RHomA(A[S], C) = RHom(Z[S], C)
+is an isomorphism.
+We note that C is in particular in D(Z□). Moreover, in D(Z□), we have in both cases
+A[S] = Z□[S] ⊗LZ□ A .
+But as C is a module over A in D(Z□), we have formally that
+RHom(Z□[S], C) = RHomA(Z□[S] ⊗LZ□ A, C) .
+The left-hand side is RHom(Z[S], C) as C is solid, while the right-hand side is RHomA(A[S], C),
+giving the desired result. □
+Remark 7.9. In fact, for any Huber pair ( A, A+), one can define an analytic ring ( A, A+)□.
+The underlying condensed ring is the condensed ring A associated with the topological ring A, and
+the subring A+ ⊂ A is needed for the specification of the spaces ( A, A+)□[S], cf. [ And21, Section
+3.3]. Some notable specializations are ( A, Z)□ as defined above, and A□ = ( A, A)□ for finitely
+generated Z-algebras A.
+In particular, in the case of Qp, the free modules
+(Qp, Zp)□[S] := Mb(S, Qp) = M(S, Zp)[ 1p ]
+are the spaces of bounded Qp-valued measures on S. It is a natural question whether a similar
+prescription might work over the real numbers.
+Example 7.10. One can define a theory of measures over R by using the classical theory of
+signed Radon measures. In other words,
+M1[S] := Mb(S, R)
+is the space of bounded R-valued measures on S, with the topology dual to the Banach space
+C(S, R); this makes Mb(S, R) a Smith space. Analogously to the formula
+Qp,□[S] =
+[
+n
+(lim← −i p−nZp[Si])
+PAGE 50
+50 LECTURES ON CONDENSED MATHEMATICS
+when S = lim← −i Si, one can write
+M1[S] =
+[
+r>0
+lim← −i R[Si]ℓ1≤r ,
+where R[Si]ℓ1≤r ⊂ R[Si] is the subspace of ℓ1-norm at most r. Note that the latter formula also
+gives a description of M1[S] as a condensed set, where all the lim← −i R[Si]ℓ1≤r are compact Hausdorff.
+Unfortunately, (R, M1) is not an analytic ring. The resulting theory would be closely related
+to complete locally convex topological vector spaces. The basic issue is the existence of non-
+locally convex extensions of complete locally convex topological vector spaces, as found by Ribe,
+[Rib79]; we refer to [ Sch20] for details of the construction. Still Kalton, [ Kal81], showed that
+such extensions are always p-convex for all p <1.
+To remedy this, we note that for any real number 0< p≤ 1, one can define a theory of measures
+Mp over R, where for any extremally disconnected set S we set
+Mp[S] :=
+[
+r>0
+lim← −i R[Si]ℓp≤r
+where the ℓp-norm is given by ||(xi)||ℓp = (Pi |xi|p)1/p. (One needs to assume p ≤ 1 in order for
+the transition maps in the projective system to respect the condition ℓp ≤ r). The Ribe extension
+persists for any given p; thus, (R, Mp) is not an analytic ring either. However, in [Sch20], we prove
+the following theorem:
+Theorem 7.11. For any p ≤ 1, the theory of measures
+M<p[S] := lim− →q<p Mq[S]
+defines an analytic ring (R, M<p).
+PAGE 51
+APPENDIX TO LECTURE VII: CONSTRUCTING MAPS OF ANALYTIC RINGS 51
+Appendix to Lecture VII: Constructing maps of analytic rings
+To define a map of analytic rings f : ( A, M) → (B, N ), one has to ensure that N [S] lies in
+(A, M)-Mod for all extremally disconnected S. This might a priori seem subtle. In practice, one
+can however often directly define a map of theories of measures in the sense of a map f : A → B of
+condensed rings together with a natural transformation M[S] → N[S] linear over f : A → B and
+commuting with the structure map from S.
+Proposition 7.12. The map f is a map of analytic rings if and only if the following square
+commutes for all extremally disconnected S and any map g : S → A.
+The map g yields a map S → M[S] : s 7→ g(s)[s], which induces a unique map M[S] → M[S]
+in (A, M)-Mod. Similarly the composite S
+g
+− →A → B gives rise to a map N [S] → N[S] in
+(B, N )-Mod. Then the diagram
+M[S] //
+
+M[S]
+
+N [S] // N [S]
+commutes.
+Remark 7.13. This condition is automatic in the following cases: If A is discrete (as then any
+map S → A is locally constant); or if the underlying condensed set of N [S] is quasiseparated and
+A[S] → M[S] has dense image in the sense that there are no maps from the quotient to a nontrivial
+quasiseparated condensed set (as the diagram commutes after restriction to A[S]). This handles
+all practical cases.
+Proof. We prove that any N ∈ (B, N )-Mod lies in ( A, M)-Mod ⊂ A-Mod. To check this, we
+use that for any theory of measures ( A, M), we get a functor X 7→ M[X] from condensed sets to
+A-modules, the unique colimit-preserving extension of S 7→ M[S]. If ( A, M) is analytic, then this
+is the left adjoint to the forgetful functor from ( A, M)-Mod to condensed sets, and in particular,
+this functor has a natural monad structure. In that case, for any ( A, M)-module M , the diagram
+M[M[M ]] ⇒ M[M ] → M
+is a coequalizer diagram. (To check this, note that this property is stable under colimits in M , so
+one can assume that M = M[S] for some extremally disconnected set S. In that case, the diagram
+is split.)
+Coming back to the general N ∈ (B, N )-Mod, we know that N is the coequalizer of the diagram
+A[A[N ]] ⇒ A[N ]
+and of the diagram
+N [N [N ]] ⇒ N [N ] .
+This implies, once we have checked that some diagrams commute, that N is a direct summand (in
+A-Mod) of the coequalizer of the diagram
+M[A[N ]] ⇒ M[N ].
+PAGE 52
+52 LECTURES ON CONDENSED MATHEMATICS
+Here, note that the natural transformationM[S] → N[S] induces a natural transformationM[X] →
+N [X] which we can apply to X = N and X = A[N ] to get a map from the last displayed dia-
+gram to the second-to-last displayed diagram. This will show that N is a retract of an object of
+(A, M)-Mod, and thus itself in ( A, M)-Mod.
+The nontrivial part is to see that
+M[A[N ]] //
+
+M[N ]
+
+N [A[N ]] // N [N ]
+commutes, where the the horizontal maps are the unique maps in ( A, M)-Mod resp. ( B, N )-Mod
+induced by the map of condensed sets A[N ] → M[N ] resp. A[N ] → N[N ]. It is enough to see that
+for any map T → A[N ] from an extremally disconnected T , the associated diagram
+M[T ] //
+
+M[N ]
+
+N [T ] // N [N ]
+commutes. Now locally on T , any such map T → A[N ] lies in A(T )[Hom(T, N)], so can be written
+as a finite sum of terms of the form g[h] where g ∈ A(T ) and h ∈ Hom(T, N); we can thus assume
+that it is of this form g[h]. Functoriality in h : T → N is clear, and functoriality in g is precisely
+the condition. □
+PAGE 53
+8. LECTURE VIII: SOLID MODULES 53
+8. Lecture VIII: Solid modules
+The goal of this lecture is to prove the following theorem.
+Theorem 8.1. For any finitely generated Z-algebra A, the theory of measures A□ on A defines
+an analytic ring. The forgetful functor
+j∗ : D(A□) ,→ D((A, Z)□)
+admits the left adjoint j∗ = − ⊗L(A,Z)□ A□, which in turn admits a left adjoint
+j! : D(A□) ,→ D((A, Z)□) .
+The left adjoint j! satisfies the projection formula
+j!j∗M = M ⊗L(A,Z)□ j!A .
+A consequence of the theorem is that one can define “coherent cohomology with compact
+support” (for now in the affine case):
+Theorem 8.2. Let A be a finitely generated Z-algebra and let f : Spec A → Spec Z denote the
+projection. Consider the functor
+f! : D(A□) → D(Z□)
+defined as the composite
+D(A□)
+j!
+− →D((A, Z)□) → D(Z□) .
+Then f! commutes with all direct sums, preserves compact objects, and satisfies the projection
+formula
+f!((M ⊗LZ□ A□) ⊗LA□ N ) ∼= M ⊗LZ□ f!N
+for M ∈ D(Z□) and N ∈ D(A□). The functor f! admits a right adjoint
+f ! : D(Z□) → D(A□)
+that commutes with all direct sums, and is given by
+f !M = (M ⊗LZ□ A□) ⊗LA□ f !Z .
+The object f !Z ∈ D(A□) is a bounded complex of finitely generated discrete A-modules. If f is a
+complete intersection, then f !Z ∈ D(A) is an invertible object, i.e. locally a line bundle concentrated
+in some degree.
+In fact, f !Z ∈ D(A) ⊂ D(A□) is exactly the dualizing complex, as defined in coherent du-
+ality! Proving this identification with the dualizing complex will be the goal of the forthcoming
+lectures.16 Note that the functor f ! preserves discrete objects, inducing a functor D(Z) → D(A)
+of usual derived categories; however, our definition of this functor makes critical use of condensed
+mathematics! Indeed, f! does not preserve discrete objects, and does not exist (naively) in classical
+approaches to coherent duality.
+16As explained in the appendix to this lecture, the formalism extends in the same way to the relative case,
+except that some assertions require the hypothesis that f is of finite Tor-dimension; notably, that f! preserves
+compact objects, or equivalently that f ! commutes with all direct sums.
+PAGE 54
+54 LECTURES ON CONDENSED MATHEMATICS
+Remark 8.3 (Local finiteness of coherent cohomology). The assertion that f! preserves compact
+objects can be seen as a local version of finiteness of coherent cohomology. Note that f! manifestly
+does not preserve discrete objects (unless f is finite); but if it would, then it would send compact
+discrete objects to compact discrete objects. Now it is easy to see that the compact discrete objects
+are exactly the usual perfect complexes of A-modules, i.e. complexes that can be represented by
+finite complexes of finite projective A-modules. Thus, this would give preservation of perfect
+complexes. This argument does indeed apply once we globalize and prove that for proper f , the
+functors f! and Rf∗ agree, using that Rf∗ always preserves discrete objects, thus giving a new proof
+of finiteness of coherent cohomology for proper maps.
+Remark 8.4 (Local Serre duality) . The definition of f ! as a right adjoint implies formally that
+for any M ∈ D(A□), one has
+RHomZ(f!M, Z) = RHomA(M, f!Z) .
+If f is a complete intersection, ωA := f !Z is invertible. In this case, if P is a finite projective
+A-module or more generally a perfect complex of A-modules, one can set M = R HomA(P, ωA) =
+P ∨ ⊗A ωA and the equation becomes
+RHomZ(f!(P ∨ ⊗A ωA), Z) = P .
+In other words, the coherent cohomology of P , which in this affine case is just P itself, considered
+as a Z-module, is written as the dual of the compactly supported cohomology of the usual twist
+P ∨ ⊗A ωA.
+In fact, by biduality in D(Z□) for compact objects and the compactness of f!(P ∨ ⊗A ωA), we
+can also rewrite this as
+f!(P ∨ ⊗A ωA) = RHomZ(P, A)
+or as a perfect pairing
+f!(P ∨ ⊗A ωA) ⊗Z P → Z .
+Remark 8.5 (A new formula for the dualizing complex) . The adjointness of f ! implies that
+f !Z = RHomZ(f!A, Z) .
+By Theorem 8.1, f!A is compact as an object of D(Z□) so that its dual is discrete, and still carries an
+A-module structure. As we will see below, f!A can be computed in practice in terms of “functions
+near the boundary of Spec A”; this yields a new formula for the dualizing complex. For example,
+if A = Z[X, Y]/XY , then the functions near the boundary are A∞ = Z((X −1)) × Z((Y −1)), and
+one has
+f!A[1] = A∞/A = (Z((X −1)) × Z((Y −1)))/(Z[X, Y]/XY ))
+and so the dualizing complex is given by
+f !Z = RHomZ((Z((X −1)) × Z((Y −1)))/(Z[X, Y]/XY ), Z)[1] .
+In the rest of this lecture, we will prove Theorem 8.1 in the special case A = Z[T ]. In the
+appendix of this lecture, we will explain the modifications required to handle the general case.
+Thus, we fix A = Z[T ]. Let A∞ = Z((T −1)) with its natural condensed structure. Then A∞ is
+naturally a condensed A-algebra, and its underlying condensed abelian group is solid. In particular,
+it defines an object A∞ ∈ D((A, Z)□). We like to think of Z((T −1)) as “functions near the boundary
+of Spec Z[T ]”.
+PAGE 55
+8. LECTURE VIII: SOLID MODULES 55
+Observation8.6. The object A∞ ∈ D((A, Z)□) is compact (in the general sense of triangulated
+categories: Hom( A∞, −) commutes with all direct sums). Indeed, we have the short exact sequence
+0 → Z[[U ]] ⊗Z A U T−1− − − − →Z[[U ]] ⊗Z A → A∞ → 0
+where the first two terms are compact projective in ( A, Z)□-Mod.
+Observation8.7. The ring A∞ ∈ D((A, Z)□) is idempotent in the sense that the multiplication
+map
+A∞ ⊗L(A,Z)□ A∞ → A∞
+is an isomorphism. Indeed, this is a simple computation from the presentation ofA∞ in the previous
+observation.
+In particular, the A∞-modules form a full subcategory of D((A, Z)□): Any M ∈ D((A, Z)□)
+admits at most one A∞-module structure, and such a module structure exists precisely when the
+map
+M → M ⊗L(A,Z)□ A∞
+is an isomorphism.
+Observation 8.8. Let C ∈ D(A-Mod) be any complex of condensed A-modules all of whose
+terms are direct sums of products of copies of A. Then
+RHomA(A∞, C) = 0 .17
+To see this, we first observe that C ∈ D((A, Z)□) as (A, Z)□ is an analytic ring and so D((A, Z)□) ⊂
+D(A-Mod) is stable under all limits and colimits. We may assume that C is connective by writing
+it as the limit of its stupid truncations. Now A∞ ∈ D((A, Z)□) is compact by Observation 8.6, so it
+is enough to consider the case that C = QI A for some set I. This reduces to C = A, so it remains
+to prove that
+RHomA(A∞, A) = 0 .
+For this, we use the resolution from Observation 8.6 to see that RHomA(A∞, A) can be computed
+by the two term complex
+RHomZ(Z[[U ]], A) U T−1− − − − →RHomZ(Z[[U ]], A)
+which is given by
+A[U −1]/A U T−1− − − − →A[U −1]/A
+which is acyclic.
+Observation 8.9. For any set I, the cokernel of the injective map
+Y
+I
+Z ⊗Z A →
+Y
+I
+A
+is an A∞-module. Indeed, this cokernel can also be written as the cokernel of the mapY
+I
+Z[[T −1]] ⊗Z[[T −1]] Z((T −1)) → Y
+I
+Z((T −1))
+17This is an analogue of the assertion RHomZ(R, C) = 0 when C is a complex of solid abelian groups.
+PAGE 56
+56 LECTURES ON CONDENSED MATHEMATICS
+as there is a natural map from the first sequence to the second sequence, and on cokernels one gets
+the identity map Y
+I
+T −1Z[[T −1]] → Y
+I
+T −1Z[[T −1]] .
+But the second sequence is naturally a map of A∞ = Z((T −1))-modules.
+Now we can prove thatZ[T ]□ is an analytic ring. Let C be any connective complex of condensed
+A-modules all of whose terms are sums of products of copies of A. We need to see that for any
+profinite set S, we have
+RHomA(A[S], C) ∼= RHomA(A□[S], C) .
+As C ∈ D((A, Z)□), we already know that
+RHomA(A[S], C) ∼= RHomA((A, Z)□[S], C) .
+Now Z□[S] ∼= QI Z for some set I, and then (A, Z)□[S] = QI Z ⊗Z A and A□[S] = QI A. It remains
+to see that
+RHomA(
+Y
+I
+Z ⊗Z A, C) = RHomA(
+Y
+I
+A, C) .
+This follows from Observations 8.9 and 8.8.
+In particular, we get the full inclusion
+j∗ : D(A□) ,→ D((A, Z)□)
+as both are full subcategories of D(A-Mod). This admits a left adjoint j∗ which is M 7→ M ⊗L(A,Z)□
+A□, by Proposition 7.7.
+Observation 8.10. The kernel of the localization functor
+j∗ : D((A, Z)□) → D(A□)
+is precisely the full subcategory of all M ∈ D((A, Z)□) that are A∞-modules. Indeed, if M is an
+A∞-module, then j∗M is a module over A∞ ⊗L(A,Z)□ A□ = 0 by Observation 8.8. Conversely, the
+kernel is generated by the objects considered in Observation 8.9, which we have seen there to be
+A∞-modules. By Observation 8.7, we see that all objects in the kernel are A∞-modules.
+Observation 8.11. Consider the endofunctor
+j! : D((A, Z)□) → D((A, Z)□) : M 7→ M ⊗A⊗LZ Z□ (A∞/A)[−1] .
+This functor factors uniquely over a fully faithful functor
+j! : D(A□) → D((A, Z)□)
+that is a left adjoint of j∗. To prove this, note first that fully faithfulness of j! follows from the
+other assertions, as j∗j! will be the left adjoint of j∗j∗ which is the identity, and so j∗j! is itself the
+identity, giving full faithfulness of j!.
+Now it suffices to see that for any M, N∈ D((A, Z)□), we have
+RHomA(j!M, N)
+∼=→ RHomA(j!M, N⊗L(A,Z)□ A□) ∼=← RHomA(M, N⊗L(A,Z)□ A□) .
+Indeed, this implies that R HomA(j!M, −) depends only on the image of M in D(A□), giving the
+desired factorization; and then the displayed equation proves the desired adjointness. Note that
+PAGE 57
+8. LECTURE VIII: SOLID MODULES 57
+the second equation follows from Observation 8.8 and the observation that the cone of j!M → M
+is by definition of j!M an A∞-module.
+For the left map, we use that the cone of N → N ⊗L(A,Z)□ A□ is an A∞-module by Observa-
+tion 8.10, so that it is enough to see that
+j!M ⊗L(A,Z)□ A∞ = 0 .
+But this follows from the definition of j!M and Observation 8.7.
+At this point, we have proved all of Theorem 8.1. We observe that the arguments are roughly
+similar to the arguments for Z□, with Z((T −1)) taking the role of R. The case of Z□ was somewhat
+more subtle as we did not have yet have a nice analytic base ring to base our arguments on, and
+so the arguments involving R had to be done in a very ad-hoc fashion.
+In order to prepare for the proof of Theorem 8.2, in particular the preservation of compactness
+under f!, we make another observation.
+Observation 8.12. For any set I, the natural map
+j!
+Y
+I
+A →
+Y
+I
+(A∞/A)[−1]
+is an isomorphism (and the right-hand side is compact as an object of D(Z□)). This follows from
+the following computation:
+j!
+Y
+I
+A = j!j∗(Y
+I
+Z ⊗Z A) = (
+Y
+I
+Z ⊗Z A) ⊗L(A,Z)□ (A∞/A)[−1]
+=
+Y
+I
+Z ⊗LZ□ (A∞/A)[−1] = Y
+I
+(A∞/A)[−1] .
+Here we use the definition of j!j∗ in the second equation, and Proposition 6.3 in the last equation.
+Finally, we give a proof of Theorem 8.2 when A = Z[T ]. By definition f! commutes with all
+direct sums (as j! does as a left adjoint, and the forgetful functor does). This implies formally that
+f! admits a right adjoint f !. Moreover, in the case of compactly generated triangulated categories,
+it is known that f ! commutes with all direct sums exactly when f! preserves compact objects. The
+compact objects of D(A□) are generated by QI A’s, and for these the claim is Observation 8.12.
+For the projection formula, it is enough to prove the finer assertion
+j!((M ⊗LZ□ A□) ⊗LA□ N ) ∼= (M ⊗LZ A) ⊗L(A,Z)□ j!N
+in D((A, Z)□). This holds true as it holds true after applying j∗, and as both sides vanish after
+tensoring with A∞.
+Note that the adjunction
+R HomZ(f!M, Z) = R HomA(M, f!Z)
+implies, by taking M = A, that
+f !Z = R HomZ(f!A, Z)
+which, as f!A is compact, implies that f !Z is discrete. In fact, we can compute
+f !Z = R HomZ(Z((T −1))/Z[T ], Z)[1] ∼= Z[T ][1] ,
+which is an invertible A-module.
+PAGE 58
+58 LECTURES ON CONDENSED MATHEMATICS
+By formal nonsense, we have a natural map
+(M ⊗LZ□ A□) ⊗LA□ f !Z → f !M :
+indeed, defining this map is equivalent to defining an adjoint map
+f!((M ⊗LZ□ A□) ⊗LA□ f !Z) → M
+in D(A□). This comes from the projection formula
+f!((M ⊗LZ□ A□) ⊗LA□ f !Z) ∼= M ⊗LZ□ f!f !Z
+and the counit f!f !Z → Z.
+To prove that the map
+(M ⊗LZ□ A□) ⊗LA□ f !Z → f !M
+is an isomorphism, we note that both sides commute with all direct sums, so we can reduce to
+M = QI Z. As f ! commutes with products, we need to see the same for the left-hand side. ButQ
+I Z ⊗LZ□ A□ = QI A and f !Z ∼= A[1] is just a shift.
+PAGE 59
+APPENDIX TO LECTURE VIII: GENERAL CASE 59
+Appendix to Lecture VIII: General case
+In this appendix, we prove the general version of Theorem 8.1, and in fact formulate a relative
+version. Fix a map of finitely generated Z-algebras R → A. We define a theory of measures (A, R)□
+on A, by
+(A, R)□[S] := R□[S] ⊗R A .
+Note that R□[S] ⊗LR A = R□[S] ⊗R A: More generally, for any R-module M and any set I, one has
+Y
+I
+R ⊗LR M = Y
+I
+R ⊗R M .
+As both sides commute with filtered colimits in M , it suffices to check this when M is finitely
+generated. But then in fact Y
+I
+R ⊗LR M = Y
+I
+M
+(which is concentrated in degree 0), as one sees by resolving M by finite free R-modules.
+With this definition, we have the following generalization of Theorems 8.1 and 8.2.
+Theorem 8.13.
+(i) For any map of finitely generated Z-algebras R → A, the theory of measures (A, R)□
+defines an analytic ring.
+(ii) For any maps R → S → A of finitely generated Z-algebras, the forgetful functor
+j∗ : D((A, S)□) ,→ D((A, R)□)
+admits the left adjoint j∗ = − ⊗L(A,R)□ (A, S)□, which in turn admits a left adjoint
+j! : D((A, S)□) ,→ D((A, R)□) .
+The left adjoint j! satisfies the projection formula
+j!j∗M = M ⊗L(A,R)□ j!A .
+(iii) For a map f : Spec A → Spec R of affine finite type Z-schemes, consider the functor
+f! : D(A□) → D(R□)
+defined as the composite
+D(A□)
+j!
+− →D((A, R)□) → D(R□) .
+Then f! commutes with all direct sums and satisfies the projection formula
+f!((M ⊗LR□ A□) ⊗LA□ N ) ∼= M ⊗LR□ f!N
+for M ∈ D(R□) and N ∈ D(A□). If f is of finite Tor-dimension, then f! preserves compact
+objects. The formation of f! is compatible with composition, i.e. if g : Spec R → Spec R′
+is another map of affine finite type Z-schemes, then (g ◦ f )! ∼= g! ◦ f!.
+(iv) In the situation of (iii), the functor f! admits a right adjoint
+f ! : D(R□) → D(A□) .
+PAGE 60
+60 LECTURES ON CONDENSED MATHEMATICS
+The object f !R ∈ D(A□) is discrete and a bounded to the left complex of finitely generated
+A-modules. If f is of finite Tor-dimension, then f !R is bounded, f ! commutes with all
+direct sums, and is given by
+f !M = (M ⊗LR□ A□) ⊗LA□ f !R .
+If f is a complete intersection, then f !R ∈ D(A) is an invertible object, i.e. locally a line
+bundle concentrated in some degree. The formation of f ! is compatible with composition,
+i.e. if g : Spec R → Spec R′ is another map of affine finite type Z-schemes, then (g ◦ f )! ∼=
+f ! ◦ g!.
+Proof. For part (i), we note that by the proof of Proposition 7.8 (ii) and the observed identity
+R□[S] ⊗LR A = R□[S] ⊗R A, the case of ( A, R)□ reduces to the case of R□. Thus, it is enough to
+prove that for any finitely generated Z-algebra A, A□ is an analytic ring. But now we can choose
+a surjection R = Z[X1, . . . , Xn] → A, in which case A□ = (A, R)□ as then A is a finitely generated
+R-module and so Y
+I
+A ∼= Y
+I
+R ⊗R A .
+Thus, the case of A□ is equivalent to the case of (A, R)□, which reduces to R□. In other words, it is
+enough to handle the case of A□ when A = Z[X1, . . . , Xn] is a polynomial algebra. We handle this
+case by induction on n. Let R = Z[X1, . . . , Xn−1] → A. Then R□ and hence ( A, R)□ are analytic
+rings by induction. Now we can repeat all arguments from the lecture with the base ring Z replaced
+by R, in particular using the ring A∞ = R((X −1n )), to get the result for A.
+For part (ii), the existence and description of j∗ is now a consequence of Proposition 7.7. For
+the properties of j!, we note that the question reduces formally to the case A = S, as afterwards one
+simply carries around an A-module structure on top. In particular, we can assume that S → A is
+surjective. We can then actually assume thatS = R[X1, . . . , Xn] (changing nowS while fixing A and
+R), noting that ( A, S)□ = A□ is independent of S when S → A is surjective. Now using again the
+reduction from R → S → A to R → S = S, we are reduced to the case that A = S = R[X1, . . . , Xn]
+is a polynomial algebra over R. In that case, we use the factorization
+(A, R)□ → (A, R[X1, . . . , Xn−1])□ → (A, A)□
+using which we can by induction reduce to the case n = 1. Hence finally again A = R[X] over some
+general base ring R, where we can repeat the arguments from the lecture.
+In part (iii), one first checks compatibility with composition, i.e. ( g ◦ f )! ∼= g! ◦ f!. This comes
+down to the commutativity of the following diagram:
+D((A, R)□)
+j! //
+
+D((A, R′)□)
+
+D(R□)
+j! // D((R, R′)□)
+As in the proof of (ii), this is formal as the functor on top is simply carrying around an additional
+A-module structure.
+For the other assertions in (iii), we can now reduce to the case that either A = R[X1, . . . , Xn]
+is a polynomial algebra over R or R → A is surjective; and the case of the polynomial algebra
+can further by induction be reduced to A = R[X]. This case was handled in the lecture (modulo
+PAGE 61
+APPENDIX TO LECTURE VIII: GENERAL CASE 61
+replacing Z by R everywhere). If R → A is surjective, then A□ = (A, R)□ and thus j! is the identity
+and f! is simply the forgetful functor. The projection formula is then easily verified, while if f is
+of finite Tor-dimension, then the compact projective generators QI A of D(A□) are also compact
+as objects of D(R□), by taking a finite resolution of A by finite projective R-modules.
+In part (iv), the existence of f ! is formal, and the commutation with colimits is automatic when
+f is of finite Tor-dimension as then f! preserves compact objects. It is also clear that the formation
+of f ! is compatible with composition. For the other assertions about f ! we can now again reduce
+to the case A = R[X] or R → A is surjective. The case A = R[X] was analyzed in the lecture
+(modulo replacing Z by R). In particular, note that
+f !R = RHomR(R((X −1))/R[X], R)[1] ∼= R[X][1]
+is invertible over A = R[X]. If R → A is surjective, then
+f !R = RHomR(A, R)
+which is a bounded to the left complex of finitely generated A-modules. If f is of finite Tor-
+dimension, it is in fact bounded (as seen by resolving A by a finite complex of finite projective
+R-modules). In that case, one can also see that
+f !M = (M ⊗LR□ A□) ⊗LA□ f !R
+by constructing the map as in the lecture, and then reducing (as both sides commute with colimits)
+to the compact projective generators M = QI R, for which one observes that both sides commute
+with this product, as f !R is pseudocoherent.
+Finally, if f is a complete intersection, the usual Koszul computation shows that f !R =
+RHomR(A, R) is invertible in D(A). □
+PAGE 62
+62 LECTURES ON CONDENSED MATHEMATICS
+9. Lecture IX: Globalization
+In this lecture, we want to globalize the previous constructions. Recall that to any map R → A
+of finitely generated Z-algebras, we have associated the derived category
+D((A, R)□) .
+In fact, if A+ ⊂ A is the integral closure of the image of R in A, then ( A, R)□ = (A, A+)□ asY
+I
+R ⊗R A =
+Y
+I
+A+ ⊗A+ A ,
+noting that as A+ is finite over R, one has
+Y
+I
+R ⊗R A+ = Y
+I
+A+ .
+In particular, we really have a functor that takes pairs ( A, A+) consisting of a finitely generated
+Z-algebra A and an integrally closed finitely generated subalgebra A+ ⊂ A to
+D((A, A+)□) .
+This indicates that the globalization is naturally done in the language of adic spaces. We refer
+to [Hub93], [Hub94] for some basic assertions in the following.
+Definition 9.1. A discrete Huber pair is a pair (A, A+) consisting of a discrete ring A together
+with an integrally closed subring A+ ⊂ A.
+There is a functor from discrete Huber pairs to analytic rings, given by
+(A, A+) 7→ (A, A+)□ := lim − →
+(B,B +)→(A,A+)
+(B, B+)□ ,
+where ( B, B+) runs over discrete Huber pairs mapping to ( A, A+) with both B and B+ finitely
+generated Z-algebras.
+To any discrete Huber pair ( A, A+), one can associate the space
+Spa(A, A+) = {| · |: A → Γ ∪ {0} | |A+| ≤1}/ ∼=
+of equivalence classes of valuations on A that are ≤ 1 on A+. Here Γ is a totally ordered abelian
+group, written multiplicatively, depending on the valuation | · |, and the conditions of being a
+valuation are
+|0| = 0, |1| = 1, |xy| = |x||y|, |x + y| ≤max(|x|, |y|)
+(with the convention that 0 < γand 0γ = 0 for all γ ∈ Γ). We will generally abuse notation and
+write x ∈ Spa(A, A+) for a point of Spa( A, A+) and f 7→ |f (x)| for the associated valuation. The
+space Spa(A, A+) is given a topology where a basis of quasicompact open subsets is given by the
+rational subsets
+U ( g1, . . . , gn
+f ) := {x | ∀i = 1, . . . , n: |gi(x)| ≤ |f (x)| ̸= 0}
+for varying f, g1, . . . , gn ∈ A. With this topology Spa( A, A+) is a spectral space.
+The following proposition clarifies the role of A+ ⊂ A. We let
+Spv(A) = Spa(A, eZ) = {| · |: A → Γ ∪ {0}}/ ∼=
+be the space of all equivalence classes of valuations on A, where eZ ⊂ A denotes the integral closure
+of Z in A.
+PAGE 63
+9. LECTURE IX: GLOBALIZATION 63
+Proposition 9.2. There is a bijection between integrally closed subrings A+ ⊂ A and subsets
+U ⊂ Spv(A) that are intersections of subsets of the form U1,f , given by
+A+ 7→ U = Spa(A, A+) = {x ∈ Spv(A) | ∀f ∈ A+, |f (x)| ≤1} = \
+f ∈A+
+U1,f ,
+U 7→ A+ = {f ∈ A | ∀x ∈ U, |f (x)| ≤1} .
+In particular,
+A+ = {f ∈ A | ∀x ∈ Spa(A, A+), |f (x)| ≤1} .
+Proof. It is clear that for all U , the subset A+ = {f ∈ A | ∀x ∈ U, |f (x)| ≤1} ⊂A is an
+integrally closed subring. We note to see that the maps are inverse. The association A+ 7→ U =
+Spa(A, A+) is by definition surjective: If U = Tf ∈I U1,f for some set I, then we can take A+ to be
+the integral closure of the subring of A generated by all f for f ∈ I. Thus, it remains to see that
+starting with A+, one has
+A+ = {f ∈ A | ∀x ∈ Spa(A, A+), |f (x)| ≤1} .
+Assume that f ̸∈ A+. Then f is also not in A+[ 1f ] ⊂ A[ 1f ] as otherwise f would be integral over A+.
+In particular, we can find a prime ideal p of A+[ 1f ] that contains 1f . Let q be a minimal prime ideal
+of A+[ 1f ] contained in p. We may then find a valuation ring V with a map Spec V → Spec A+[ 1f ]
+taking the generic point to q and the special point to p. As the image of Spec A[ 1f ] → Spec A+[ 1f ]
+contains the minimal prime q, we can lift the valuation corresponding to Spec V → Spec A+[ 1f ] to
+A[ 1f ]. The resulting valuation of A takes values ≤ 1 on all elements of A+ by construction, and
+value > 1 on f as 1f ∈ p. This gives the desired contradiction. □
+Proposition 9.3. Let (A, A+) → (B, B+) be a map of pairs as above such that the induced
+map
+Spa(B, B+) → Spa(A, A+)
+factors over the rational subset U = U ( g1,...,gnf ) ⊂ Spa(A, A+). Then the map (A, A+) → (B, B+)
+factors uniquely over the pair (A[ 1f ], ^A+[ g1f , . . . ,gnf ]) where ^A+[ g1f , . . . ,gnf ] ⊂ A[ 1f ] is the integral
+closure of A+[ g1f , . . . ,gnf ] in A[ 1f ]. Moreover, the map
+Spa(A[ 1f ], ^A+[ g1f , . . . ,gnf ]) → Spa(A, A+)
+is a homeomorphism onto U .
+Proof. As Spa(B, B+) → Spa(A, A+) factors over the locus where |f (x)| ̸= 0, it follows that
+there are no y ∈ Spa(B, B+) with |f (y)| = 0. But there is a natural map Spec( B) ,→ Spa(B, B+)
+sending any prime ideal p to the valuation B → Frac(B/p) → {0, 1}; if y is not invertible on B,
+then any point of Spec(B/f B) would define a point y ∈ Spa(B, B+) with |f (y)| = 0, contradiction.
+Thus, y is invertible in B, and we get the desired unique map A[ 1f ] → B. Moreover, we know that
+hi := gif ∈ B is an element such that |hi(y)| ≤1 for all y ∈ Spa(B, B+). This implies that hi ∈ B+
+by Proposition 9.2. In particular, we get the desired map A+[ g1f , . . . ,gnf ] → B+, which moreover
+extends to the integral closure.
+The final statement follows easily by unraveling definitions. □
+PAGE 64
+64 LECTURES ON CONDENSED MATHEMATICS
+It follows that the pair ( A[ 1f ], gA[ gf ]) depends only on U = U ( g1,...,gnf ), and we can define
+presheaves OX , O+X on the basis of rational opens of X = Spa( A, A+) via OX (U ) = A[ 1f ],
+O+X (U ) = gA[ gf ].
+Proposition 9.4. The presheaves OX and O+X are sheaves. For all x ∈ Spa(A, A+), the
+valuation f 7→ |f (x)| extends uniquely to OX,x. Moreover,
+O+X (U ) = {f ∈ OX (U ) | ∀x ∈ U, |f (x)| ≤1} .
+Proof. We have already seen that the valuations extend uniquely to OX (U ) whenever x ∈
+U , so by passing to the colimit they extend uniquely to the stalks. Moreover, O+X (U ) = {f ∈
+OX (U ) | ∀x∈U, |f (x)| ≤}holds for the U = U ( g1,...,gnf ) by Proposition 9.2 applied to the pair
+(OX (U ), O+X (U )). This implies that O+X is a sheaf as soon as OX is.
+Now note that there is a map ψ : Spec A → Spa(A, A+) taking any prime ideal p to the
+composite A → Frac(A/p) → {0, 1}. The pullback of U ( g1,...,gnf ) under this map is D(f ). We see
+that OSpa(A,A+) is the pushforward of OSpec A under ψ, on the level of presheaves. As pushforward
+preserves sheaves, this shows that OSpa(A,A+) is a sheaf. □
+Definition 9.5. A discrete adic space is a triple (X, OX , (|· (x)|)x∈X ) consisting of a topological
+space X equipped with a sheaf of rings OX and with an equivalence class of valuations | ·(x)| on
+OX,x for all x ∈ X, such that (X, OX , (|· (x)|)x∈X ) is locally of the form (Spa(A, A+), OSpa(A,A+), (|·
+(x)|)x∈Spa(A,A+)) for a discrete Huber pair ( A, A+).
+There are two fully faithful functors X 7→ X ad from schemes X to discrete adic spaces. The first
+is given by X = Spec A 7→ X ad = Spa(A, A), while the second is given by X = Spec A 7→ X ad/Z =
+Spa(A, eZ). It is easy to see that both functors glue, and that there is in general a comparison
+map X ad → X ad/Z. In fact, more generally, for any ring R, one can define a fully faithful functor
+X 7→ X ad/R from schemes over Spec R to discrete adic spaces over Spa( R, R), given by sending
+X = Spec A to X ad/R = Spa(A, eR).
+One can specify the points of X ad and X ad/R in terms of scheme-theoretic data. Indeed, points
+of X ad are equivalent to maps Spec V → X from spectra of valuation rings, up to equivalence
+(where equivalence is generated by declaring Spec V → X and Spec W → Spec V → X equivalent
+when V → W is a faithfully flat map of valuation rings). Similarly, points of X ad/R are equivalent
+to valuation rings V with fraction field K and a diagram
+Spec K
+
+// X
+
+Spec V // Spec R ,
+again up to the same notion of equivalence.
+Proposition 9.6. If X is separated and of finite type over Spec R then X ad → X ad/R is an
+open immersion. If X is proper over Spec R, then X ad → X ad/R is an isomorphism.
+Proof. As long as X is of finite type over Spec R, the map X ad → X ad/R is locally on the
+source an open immersion: Indeed, this can be checked when X is affine, in which case the map is
+indeed an open immersion. It follows that the assertions reduce to injectivity resp. bijectivity of
+PAGE 65
+9. LECTURE IX: GLOBALIZATION 65
+the underlying point sets, where it is precisely the valuative criterion of seperatedness/properness
+using the description of points. □
+Remark 9.7. Later, when we recover finiteness of coherent cohomology and Serre duality for
+proper maps, the properness of the map will be used via the previous proposition, as ensuring that
+X ad and X ad/R agree. In fact, the category of modules on X ad will be glued from D(A□)’s whereas
+the category of modules on X ad/R will be glued from D((A, R)□)’s; their agreement globally means
+that the functor j! appearing in the previous lecture will simply be the identity for proper maps.
+Finally, we can state the theorem on gluing. We would like to glue ( A, A+)□-modules. Unfor-
+tunately, this cannot be done on the abelian level. Indeed, if U ⊂ Spa(A, A+) is a rational subset,
+the base change functor
+− ⊗(A,A+)□ (OX (U ), O+X (U ))□
+is not exact. For example, if ( A, A+) = ( Fp[T ], Fp) and U = {|T | ≤1}, then ( OX (U ), O+X (U )) =
+(Fp[T ], Fp[T ]), and the injection
+Fp[T ] ,→ Fp((T −1))
+of (Fp[T ], Fp)□-modules becomes the map
+Fp[T ] → 0
+of (Fp[T ], Fp[T ])□-modules after base change.
+We see that we should work with derived tensor products throughout, and thus glue on the level
+of derived categories. Unfortunately, gluing in derived categories is not possible because one has
+to keep track of homotopies between homotopies (between homotopies...). Thus, we need to pass
+to the ∞-categorical enhancements. Recall that for any abelian category A, the derived category
+D(A) has a natural ∞-categorical enhancement D(A). With this change, everything works:
+Theorem 9.8. Let X be a discrete adic space. The association taking any open affinoid U =
+Spa(A, A+) ⊂ X to the ∞-category
+D((A, A+)□) ⊂ D(A-Mod)
+defines a sheaf of ∞-categories on X. More precisely, the given association defines in an obvious
+way a covariant functor from the category of affinoid open U ⊂ X (where maps induce the forgetful
+functors) towards the ∞-category of ∞-categories such that all functors admit left adjoints; passing
+to the corresponding diagram of left adjoint functors gives the implied functor U = Spa(A, A+) 7→
+D((A, A+)□).
+In particular, we can define the ∞-category D((OX , O+X )□) by taking global sections; passing
+to the homotopy category, we also get a triangulated category D((OX , O+X )□).
+We will give the proof in the next lecture.
+PAGE 66
+66 LECTURES ON CONDENSED MATHEMATICS
+10. Lecture X: Globalization, II
+In this lecture, we prove Theorem 9.8. Although the statement is ∞-categorical, most results
+needed for the proof can actually be stated more concretely. The main idea of the proof is as for
+Zariski descent for schemes: If X = Spec A is covered by Ui = Spec A[ 1fi ] for some f1, . . . , fn that
+generate the unit ideal, then for any A-module M the sequence
+0 → M →
+nY
+i=1
+M [ 1fi ] → Y
+1≤i<j≤n
+M [ 1fifj ] → . . .→ M [ 1f1···fn ] → 0
+is exact. To check this, it suffices to check after inverting each fi; but then the cover is split, so the
+sequence is automatically exact.
+The two key points needed for this is that localizations commute, and that a module is zero
+once it is locally zero. We will establish these results on the level of derived categories, and then
+observe that this gives the desired gluing once we formulate it in terms of ∞-categories.
+First, we observe that all localizations can be regarded as full subcategories:
+Proposition 10.1. Let (A, A+) be a discrete Huber pair, and let U ⊂ X = Spa(A, A+) be a
+rational subset. Then the forgetful functor
+D((OX (U ), O+X (U ))□) → D((A, A+)□)
+is fully faithful, and admits the left adjoint − ⊗L(A,A+)□ (OX (U ), O+X (U ))□.
+Proof. We only need to prove that the functor is fully faithful. But we have compatible
+forgetful functors to D(OX (U )-Mod) resp. D(A-Mod), and OX (U ) = A[ 1f ] for some f ∈ A. As
+D(A[ 1f ]-Mod) → D(A-Mod) is fully faithful, we get the result. □
+Moreover, we need the following commutation of localization with base change.
+Proposition 10.2. Let (A, A+) → (B, B+) be a map of discrete Huber pairs, and let U ⊂ X =
+Spa(A, A+) be a rational subset with preimage V ⊂ Y = Spa(B, B+). Then the diagram of forgetful
+functors
+D((OY (V ), O+Y (V ))□)  //
+
+D((B, B+)□)
+
+D((OX (U ), O+X (U ))□)  // D((A, A+)□)
+is cartesian, i.e. an object M ∈ D((B, B+)□) lies in the essential image of D((OY (V ), O+Y (V ))□)
+if and only if the image of M in D((A, A+)□) lies in the essential image of D((OX (U ), O+X (U ))□).
+Moreover, the diagram
+D((B, B+)□)
+−⊗L(B,B+)□ (OY (V ),O+Y (V ))□ //
+
+D((OY (V ), O+Y (V ))□)
+
+D((A, A+)□)
+−⊗L(A,A+)□ (OX (U ),O+X (U ))□ // D((OX (U ), O+X (U ))□)
+commutes naturally.
+PAGE 67
+10. LECTURE X: GLOBALIZATION, II 67
+More precisely, in the final commutative diagram, there is a natural base change transformation,
+and we claim that this is an equivalence.
+Proof. Let U = U ( g1,...,gnf ) ⊂ X. This can be written as the intersection of the loci {| gif (x) ≤
+1} inside {f ̸= 0}. By induction, we may reduce to the case that either U = U ( ff ) = {f ̸= 0} ⊂X
+or U = U ( g1 ) = {|g| ≤1}. In the first case, OX (U ) = A[ 1f ] and O+X (U ) is the integral closure of A+
+in A[ 1f ]. This implies that
+(OX (U ), O+X (U ))□ = (A[ 1f ], A+)□ = (A, A+)□ ⊗A A[ 1f ]
+which implies that
+D((OX (U ), O+X (U ))□) ⊂ D((A, A+)□)
+is precisely the full subcategory of all M ∈ D((A, A+)□) on which multiplication by f is invertible.
+This also means that the left adjoint M 7→ M ⊗L(A,A+)□ (OX (U ), O+X (U ))□ is given by M 7→ M [ 1f ].
+It is clear that this description is compatible with base change.
+In the other case U = U ( g1 ) = {|g| ≤1}, we can assume that ( A, A+) = ( Z[T ], Z) and g = T .
+Then (OX (U ), O+X (U )) = (A, A) and − ⊗L(A,A+)□ (A, A)□ is given by
+RHomA(A∞/A, −)[1]
+as proved in Lecture VIII; here we denote again A∞ = Z((T −1)). To prove the assertions, it suffices
+to see that for any M ∈ D((B, B+)□), the base change
+M ⊗L(A,A+)□ (A, A)□ ∈ D(Cond(B))
+lies in D((B, ^B+[T ])□) ⊂ D(Cond(B)). To check this, we may assume that (B, B+) is of finite type
+over Z, and that B = B+[T ] is a polynomial algebra over B+. In that case, we verify directly that
+M ⊗L(A,A+)□ (A, A)□ = M ⊗L(B,B +)□ (B, B)□ .
+Indeed − ⊗(B,B +)□ (B, B)□ is given by
+RHomB(B∞/B, −)[1]
+by the appendix to Lecture VIII, andB∞/B = A∞/A⊗Z□ B+□ , which formally implies the result. □
+To prove Theorem 9.8, it is formal that we may assume that X = Spa( A, A+) is affine, and
+work with the basis of rational open subsets U = U ( g1,...,gnf ) ⊂ X. For any such U , the forgetful
+functor
+D((OX (U ), O+X (U ))□) → D((A, A+)□)
+is fully faithful, and admits a left adjoint. Thus, to X = Spa(A, A+) we have associated the trian-
+gulated category C := D((A, A+)□), and to any rational open subset U ⊂ X, we have associated
+a full subcategory CU = D((OX (U ), O+X (U ))□) ⊂ C such that the inclusion admits a left adjoint
+LU : C → CU .
+First, we reformulate geometric properties in terms of these categories.
+Lemma 10.3.
+(i) Let U, V⊂ X be rational subsets. Then CU ∩V = CU ∩CV and LU ∩V = LU ◦LV = LV ◦LU .
+(ii) Assume that X = U1 ∪ U2 ∪ . . .∪ Un where all Ui ⊂ X are rational subsets. If M ∈ C and
+LUi(M ) = 0 for all i = 1, . . . , n, then M = 0.
+PAGE 68
+68 LECTURES ON CONDENSED MATHEMATICS
+Proof. For part (i), first observe that if U ⊂ V , then CU ⊂ CV ⊂ C as there are natural maps
+(A, A+)□ → (OX (V ), O+X (V ))□ → (OX (U ), O+X (U ))□ (inducing fully faithful forgetful functors).
+This shows that in general that CU ∩V ⊂ CU ∩ CV . For the converse inclusion, it is enough to show
+that for all M ∈ C = D((A, A+)□) that LU ∩V (M ) = LU (LV (M )); indeed, for M ∈ CU ∩ CV , we
+then have M = LU (LV (M )) = LU ∩V (M ) ∈ CU ∩V . But the equation LU ∩V = LU ◦ LV follows by
+the compatibility of localization with base change.
+For part (ii), assume first thatn = 2 and that there is somef ∈ A such that U1 = U ( 1f ) = {|f | ≥
+1} and U2 = U ( f1 ) = {|f | ≤1}; these rational open subsets always form a cover. In that case, we
+can assume that A = Z[T ] and f = T (as the localizations commute with base change). Note that
+LU1(M ) = 0 if and only if M is a Z[[T ]]-module; and LU2(M ) = 0 if and only if M is a Z((T −1))-
+module. Thus, the assumption means that M is a module over Z[[T ]] ⊗L(Z[T ],Z)□ Z((T −1)) = 0, and
+thus M = 0 as desired.
+In general, we use Lemma 10.4 below to reduce to the case that Ui = U ( f1,...,fnfi ) for some
+f1, . . . , fn ∈ A generating the unit ideal. As it is enough to show that M [ 1fi ] = 0 for all i = 1, . . . , n,
+we can also assume that one of the fi, say fn, is equal to 1. Now we argue by induction on n, the
+case n = 2 being handled already. By that induction base, it is enough to show that the localizations
+of M to U ( 1f1 ) and U ( f11 ) vanish, so we may also assume that either f1 ∈ A+ or f −11 ∈ A+. In the
+first case, the
+Ui = U
+ f1, . . . , fn−1, 1
+fi
+
+= U
+ f2, . . . , fn−1, 1
+fi
+
+for i = 2, . . . , nalready form a cover, so we are done by induction. In the second case, the
+Ui = U
+ f1, . . . , fn−1, 1
+fi
+
+= U
+ 1, f2f −11 , . . . , fn−1f −11
+fif −11
+
+for i = 1, . . . , n− 1 already form a cover, so again we are done by induction. □
+In the proof, we used that all covers of X = Spa(A, A+) by rational subsets can be refined by
+standard rational covers:
+Lemma 10.4 ([Hub94, Lemma 2.6]). Let (A, A+) be a discrete Huber pair and X = Spa(A, A+).
+Assume that U1, . . . , Un ⊂ X are rational subsets of X that cover X. Then there exist s1, . . . , sN ∈ A
+generating the unit ideal so that each U ( s1,...,sNsj ) is contained in some Ui; in particular, the rational
+covering of X by the U ( s1,...,sNsj ) refines the given cover.
+Proof. Let Ui = U ( g1i,...,gmi,fifi ) for various gji, fi ∈ A. Assume first that for all i, the ideal
+generated by g1i, . . . , gni, fi is all of A. In that case, let T be the set of all products h1 · · ·hn where
+each hi ∈ {g1i, . . . , gmi, fi} and let S ⊂ T be the subset of those elements for which at least one
+hi = fi. We claim that S = {s1, . . . , sN } has the required property. Take any j. First, note that
+U
+ s1, . . . , sN
+sj
+
+= U
+ T
+sj
+
+as any x ∈ X is contained in some Ui, and so replacing any t ∈ T by a corresponding s ∈ S
+changing only the factor at i to fi, we have |t(x)| ≤ |s(x)|, giving the displayed equality. But now
+PAGE 69
+10. LECTURE X: GLOBALIZATION, II 69
+sj contains some factor fi, and then
+U
+ T
+sj
+
+⊂ U
+ g1i, . . . , gmi
+fi
+
+= Ui ,
+so we get the desired refinement.
+In general, it now suffices to show that any closed point of X has a basis of open neighborhoods
+of the form U ( g1,...,gnf ) = U ( g1,...,gn,ff ) where g1, . . . , gn, fgenerate A. Let Γ = Γ x be the value
+group at x, and let Γ ′ ⊂ Γ be the subgroup generated by all |f (x)|, f ∈ A, that are > 1. We
+get an induced valuation x′ with values in Γ ′, where |f (x′)| = |f (x)| if |f (x)| ∈Γ′ and otherwise
+|f (x′)| = 0. Then x′ is a specialization of x, so we actually see that x′ = x by our assumption that
+x is a closed point. Now assume that x ∈ U ( g1,...,gnf ). Then |f (x)| ̸= 0, so as Γ = Γ ′, we can find
+some h ∈ A such that |h(x)| > 1 and |f h(x)| ≥1. Then
+x ∈ U
+ g1h, . . . , gnh, 1
+f h
+
+⊂ U
+ g1, . . . , gn
+f
+
+gives a rational neighborhood of the desired form. □
+Finally, Theorem 9.8 follows from the following general categorical statement.
+Proposition 10.5. Let X be some spectral space equipped with a basis B of quasicompact open
+subsets of X, stable under intersections. Let C some stable ∞-category. Let U 7→ CU ⊂ Cbe a
+(covariant) functor from B to full subcategories of C, with the property that the inclusion CU ,→ C
+admits a left adjoint LU . Moreover, assume that
+(i) If U, V∈ B, then CU ∩V = CU ∩ CV and LU ∩V = LU ◦ LV = LV ◦ LU .
+(ii) If U ∈ B is covered by U1, . . . , Un ∈ B and M ∈ CU with LUi(M ) = 0 for all i = 1, . . . , n,
+then M = 0.
+Then the contravariant functor U 7→ CU , with the left adjoints LU as functors, defines a sheaf of
+∞-categories.
+Proof. Let U ∈ B with a cover by U1, . . . , Un ∈ B. For each nonempty finite subset I ⊂
+{1, . . . , n} we get the category CI = CTi∈I Ui ⊂ CU , and the inclusion CI ,→ CU has a left adjoint
+LI : CU → CI . We need to see that the natural functor
+F = (LI )I : CU → lim← −I CI
+is an equivalence. Formally, we may replace X by U to assume U = X and so CU = C.
+It is formal that F has a right adjoint, which is given by taking a collection of objects MI ∈ CI ,
+compatible under localization, to their limit lim← −I MI ∈ C. First, we need to see that the naturalunit map
+M → lim← −I LI (M )
+is an equivalence. The limit is a finite limit and thus commutes with localization. By assumption
+(ii), it suffices to prove the result after applying Li for any i = 1 , . . . , n. By assumption (i), the
+corresponding limit will look the same, except that we are now in a situation where some Ui = X.
+In that case, the cover is split and so F is automatically an equivalence.
+PAGE 70
+70 LECTURES ON CONDENSED MATHEMATICS
+It follows thatF is fully faithful. Now assume that (MI )I ∈ lim← −I CI and define M = lim← −I MI ∈ C.We need to see that the counit maps LI (M ) → MI are equivalences. Again, LI commutes with
+the finite limit, and we are again formally reduced to the case that the cover is split. □
+In particular, we can define D((OX , O+X )□) by gluing. Let us end by giving an explicit descrip-
+tion of it independently of ∞-categories. Assume that X is separated, and let X = Sni=1 Ui be an
+affine cover of X, Ui = Spa(Ai, A+i ). For any finite nonempty subset I ⊂ {1, . . . , n}, we have the in-
+tersection UI = Ti∈I Ui = Spa(AI , A+I ). Then we can consider the abelian category Cond {UI }(OX )
+of presheaves of condensed OX -modules which are defined only on the {UI }; concretely, functors
+from I to condensed AI -modules MI together with maps MI ⊗AI AJ → MJ for I ⊂ J. This is an
+abelian category with compact projective generators (here it is important to work with presheaves,
+not sheaves). Then
+D((OX , O+X )□) → D(Cond{UI }(OX ))
+is fully faithful, and the essential image consists of all those M ∈ D(Cond{UI }(OX )) such that all
+MI ∈ D(Cond(AI )) lie in D((AI , A+I )□), and the base change maps
+MI ⊗L(AI ,A+I )□ (AJ , A+J )□ → MJ
+are equivalences. Theorem 9.8 asserts that this category does not depend on the chosen cover of
+X.
+PAGE 71
+11. LECTURE XI: COHERENT DUALITY 71
+11. Lecture XI: Coherent duality
+Finally, we can give a proof of coherent duality. Let us first recall the classical statements.
+Serre duality says that for a d-dimensional proper smooth variety X over a field k, taking
+ωX := ωX/k := Vd Ω1X/k, there is a canonical trace map
+tr : H d(X, ωX ) → k
+such that for any coherent sheaf E on X, the pairing
+H i(X, E) ⊗k Extd−iOX (E, ωX ) → H d(X, ωX/k) → k
+is perfect.
+In the projective case, this can be proved by choosing an embedding into projective space and
+proving it by hand for the projective space. In this approach, it is not clear that the trace map is
+canonical. With more effort, one can give a proof in the proper case.
+Grothendieck duality is a generalization to a general base. Let f : X → Spec R be a proper
+smooth map of dimension d. Let ωX/R = Vd Ω1X/R, a line bundle on X. Then there is a canonical
+trace map
+tr : H d(X, ωX/R) → R
+such that for any quasicoherent sheaf M on X, the natural map
+R HomOX (M, ωX/R)[d] → R HomR(RΓ(X, M), R)
+is an isomorphism in the derived category D(R) (where the map is again induced by the trace
+map and a Yoneda pairing, noting that the trace map can equivalently be regarded as a map
+RΓ(X, ωX/R)[d] → R).
+Generalizations of this result to the nonsmooth situations have been widely studied. In this
+lecture, we will prove a generalization to the non-proper case (but retaining for simplicity the
+smoothness assumption, although our techniques will apply in general).
+To state the generalization, we need to work with solid modules, and consider the functor taking
+a scheme X to
+D(OX,□) := D((OX ad, O+X ad)□) .
+If X = Spec A, then by Theorem 9.8 and the definition of X ad = Spa(A, A), we have D(OX,□) =
+D(A□); in general, it is defined by gluing.
+Theorem 11.1. Let f : X → Spec R be a separated smooth map of finite type, of dimension d.
+Let ωX/R = Vd Ω1X/R. There is a canonical functor
+f! : D(OX,□) → D(R□)
+that agrees with RΓ(X, −) in case f is proper. It preserves compact objects. There is a natural
+trace map
+f!ωX/R[d] → R
+such that for all C ∈ D(OX,□), the natural map
+R HomOX (C, ωX/R)[d] → R HomR(f!C, R)
+is an isomorphism.
+PAGE 72
+72 LECTURES ON CONDENSED MATHEMATICS
+In fact, we can build a whole 6-functor formalism. Recall that a 6-functor formalism consists
+essentially of the following data:
+• A functor taking any scheme X (or other type of geometric object currently under consid-
+eration) to a triangulated (or stable ∞-) category D(X), which should in fact be a closed
+symmetric monoidal category, i.e. be equipped with a symmetric monoidal tensor product
+− ⊗X − that admits a partial right adjoint Hom X (−, −), i.e.
+HomD(X)(A ⊗X B, C) ∼= HomD(X)(A, HomX (B, C)) .
+• For each map f : X → Y , a symmetric monoidal pullback functor f ∗ : D(Y ) → D(X)
+that admits a right adjoint f∗ : D(X) → D(Y ).
+• For each map f : X → Y (possibly under extra conditions, for example separated of finite
+type), a “pushforward with compact support” functor f! : D(X) → D(Y ) that admits a
+right adjoint f ! : D(Y ) → D(X).
+This gives in total the 6 functors ( ⊗, Hom, f∗, f∗, f!, f!). Usually, the first four of these are easy
+to construct, and the essential difficulty is to construct f!.
+The standard example of a 6-functor formalism is the derived category of ℓ-adic sheaves
+D´ et(X, Zℓ).
+Some properties that a 6-functor formalism should satisfy are the following:
+• If f is proper, then f! = f∗.
+• If f is ´ etale, thenf ! = f ∗. In particular, f! is in this case a left adjoint of f ∗.
+Note that these properties, together with the obvious requirement that the functors should
+behave well with respect to composition, already determine f! in general. Indeed, let f : Y → X
+be a separated map of finite type between (qcqs) schemes. Then by the Nagata compactification
+theorem, there is a factorization
+Y
+j //
+f 
+Y
+f
+
+X
+where j is an open immersion and f is proper. We necessarily have
+f! = f !j! = f ∗j!
+where j! is a left adjoint of j∗; so f! is determined by the first four functors. It is then a nontrivial
+exercise to verify that this definition of f! is independent of the choices made.
+Let us note some other properties a 6-functor formalism should satisfy:
+• (Verdier duality) Let f : X → Y be a map and A ∈ D(X), B ∈ D(Y ). There is a natural
+functorial isomorphism
+f∗ HomX (A, f!B) ∼= HomY (f!A, B) .
+• (Projection formula) Let f : X → Y be a map and A ∈ D(X), B ∈ D(Y ). There is a
+natural functorial isomorphism
+f!(A ⊗X f ∗B) ∼= f!A ⊗Y B .
+PAGE 73
+11. LECTURE XI: COHERENT DUALITY 73
+• (Proper base change) Let
+X ′ g′ //
+f ′
+
+X
+f
+
+Y ′ g // Y
+be a cartesian diagram. 18 Then there is a natural equivalence
+g∗f! ∼= f ′! g′∗ : D(X) → D(Y ′) .
+• (Poincar´ e duality) Assume thatf : X → Y is smooth. Then for all B ∈ D(Y ) the natural
+map
+f !1Y ⊗X f ∗B → f !B
+(coming via adjointness from the projection formula) is an isomorphism, and f !1Y ∈
+D(X) is an invertible object (ideally explicitly described). Here 1 Y ∈ D(Y ) denotes the
+symmetric monoidal unit.
+Much has happened in the general theory of six-functor formalisms in the last few years, starting
+from the foundational work of Liu–Zheng [ LZ12], Gaitsgory–Rozenblyum [GR17], to the work of
+Heyer–Mann [HM24], cf. also [ Sch25]. In particular, there are general construction mechanisms
+for six-functor formalisms at the ∞-categorical level. In this lecture, we will content ourselves with
+a sketch; a full construction is given in [ Sch25, Lecture IX].
+Let us now describe the 6-functor formalism in coherent duality, based on solid modules. We
+take any scheme X to the closed symmetric monoidal triangulated category D(OX,□), and any
+morphism f : X → Y to the usual pullback f ∗ and pushforward f∗ functors. This could have been
+(and has been) done in the same way without any condensed mathematics.
+It remains to define f! (then f ! will be its right adjoint). If f = j : Spec A[ 1f ] → Spec A is an
+open immersion, we want j! to be a left adjoint of j∗. This requires j∗ to commute with all limits,
+in particular we need that for any set I, we have
+Y
+I
+A ⊗A□ A[ 1f ]□ ∼= Y
+I
+A[ 1f ] .
+This is what fails entirely in abstract A-modules, but holds true in solid A-modules!
+In fact, we can give the following general direct definition of f!. Let f : X → Y be a separated
+map of finite type. We get a commutative diagram of adic spaces
+X ad j //
+f ad
+##
+X ad/Y
+f ad/Y
+
+Y ad .
+The map j is an open immersion, and an isomorphism if f is proper.
+Proposition 11.2. The functor
+j∗ : D((OX ad/Y , O+X ad/Y )□) → D((OX ad, O+X ad)□)
+18In the coherent case, we will have to work with derived schemes here, in case the fibre product is not Tor-
+independent.
+PAGE 74
+74 LECTURES ON CONDENSED MATHEMATICS
+admits a left adjoint
+j! : D((OX ad, O+X ad)□) → D((OX ad/Y , O+X ad/Y )□) .
+In the affine (and finite type over Z) case, this follows from the results of the appendix to
+Lecture VIII; in general, one can deduce it from that case.
+Definition 11.3. The functor
+f! : D(OX,□) → D(OY,□)
+is defined as the composite f! = f ad/Y∗ ◦ j!.
+It is formal that f! commutes with all direct sums (as j! does as a left adjoint, and f ad/S∗ does
+as, after passing to an affine open subset of S, it can be written as a finite limit of forgetful functors
+by taking an affine open cover of X), and thus admits a right adjoint f ! : D(OS,□) → D(OX,□).
+This finishes the definition of the 6 functors.
+With this definition, all of the properties of a 6-functor formalism stated above hold true. Much
+of this has been proved in the affine case in the appendix to Lecture 8, and in general the assertions
+can be reduced to that case.
+In order to show that the present approach leads to a simplification in the foundations, we show
+that for smooth f , we can indeed identify f !OY as ωX/Y [d], which gives Theorem 11.1.
+First, we note that f ! is a twist of f ∗ and commutes with flat base change if f is of finite
+Tor-dimension. This can be checked in the affine case as everything localizes well (as for open
+immersions j! = j∗).
+Proposition 11.4. Let f : R → A be a map of rings that is the base change of a finitely
+generated map of finite Tor-dimension between noetherian rings. Then the natural map
+f !R ⊗LA□ f ∗ → f !
+of functors D(R□) → D(A□) is an equivalence. Moreover, if g : R → S is a flat map of rings and
+f ′ : S → B = A ⊗R S is the base change of f along g, so we also have g′ : A → B, then there is a
+natural equivalence g′∗f ! ≃ f ′!g∗ of functors
+D(R□) → D(B□) .
+Here the map g′∗f ! → f ′!g∗ is adjoint to
+f ! → f !g∗g∗ ≃ g′∗f ′!g∗
+using the equivalence f !g∗ ≃ g′∗f ′! adjoint to the proper base change isomorphism.
+Proof. As usual, we can reduce to the case that either A = R[T ] is a polynomial algebra, or
+f is surjective. If f is surjective, then f! = f∗ (and f ′! = f ′∗) are the forgetful functors. The right
+adjoint f ! is given by R HomR(A, −) = R HomR(A, R) ⊗LA□ f ∗− (as A is perfect as R-module by
+the assumption of finite Tor-dimension), and this description commutes with base change.
+On the other hand, if A = R[T ], then f! is given by
+f!M = M ⊗L(A,R)□ R((T −1))/R[T ][−1] ,
+we have computed f ! to be a twist of f ∗ in Lecture VIII, and the statement amounts to the base
+change
+R HomR(R((T −1))/R[T ], R) ⊗LA□ B□ ∼= R HomS(S((T −1))/S[T ], S) .
+PAGE 75
+11. LECTURE XI: COHERENT DUALITY 75
+But f !R = R HomR(R((T −1))/R[T ], R)[1] ∼= R[T ][1] = A[1] and similarly for f ′, giving the result.
+□
+In the case of regular closed immersions one can compute the dualizing complex.
+Proposition 11.5. Let f : R → A be a regular closed immersion, i.e. f is surjective and the
+kernel I of f is locally on Spec R generated by a regular sequence. Assume that Spec A ⊂ Spec R
+is everywhere of pure codimension c. Then there is a natural isomorphism
+f !R = R HomR(A, R) ∼= detA(I/I 2)∗[−c] .
+Proof. This is a standard result. Locally one has A = R/(f1, . . . , fc) where f1, . . . , fc is a
+regular sequence. Then a Koszul complex calculation shows that
+R HomR(A, R) ∼= A[−c] .
+We also have an isomorphism det A(I/I 2) ∼= A where f1 ∧ . . .∧ fc serves as a basis element of
+det(I/I 2). Now one checks that the composite isomorphism
+R HomR(A, R) ∼= detA(I/I 2)∗[−c]
+is independent of the choice of f1, . . . , fc. □
+By using the diagonal, we can now also compute the dualizing complex for smooth morphisms.
+Theorem 11.6. Let f : R → A be a smooth map of dimension d. Then there is a natural
+isomorphism
+f !R ∼= detA(Ω1A/R)[d] .
+As the isomorphism is natural, and everything is defined locally, the result immediately glob-
+alizes.
+Proof. Any embedding of Spec A into an affine space is a regular closed immersion. By the
+computations for affine space and the case of regular closed immersions, we see that f !R is a line
+bundle concentrated in degree d. It remains to find a canonical isomorphism to det A(Ω1A/R)[d].
+Let g : A ⊗R A → A be the multiplication map, geometrically corresponding to the diagonal
+∆f : Spec A ,→ Spec A ×Spec R Spec A. Then ∆ f is a regular closed immersion of codimension c.
+Let p1, p2 : Spec A ×Spec R Spec A → Spec A be the projection to one factor. We find that
+f !R = g!p!1f !R = g!(p∗1f !R ⊗L(A⊗RA)□ p!1A)
+= g!(p∗1f !R ⊗L(A⊗RA)□ p∗2f !R)
+= g∗(p∗1f !R ⊗L(A⊗RA)□ p∗2f !R) ⊗LA□ g!(A ⊗R A)
+= f !R ⊗LA□ f !R ⊗LA□ g!(A ⊗R A) .
+Here, the first equality is clear, the second uses the formula for p!1 as the twist of p∗1 by p!1A from
+Proposition 11.4, the third uses the base change part of Proposition 11.4, the fourth uses the
+formula for g! as the twist of g∗ by g!(A ⊗R A), and the last is simplifying all terms.
+As f !R is invertible, this amounts to an isomorphism
+f !R ∼= (g!(A ⊗R A))∗ .
+But by the previous proposition, g!(A ⊗R A) ∼= detA(I/I 2)∗[−d] where I/I 2 ∼= Ω1A/R; this gives the
+desired result. □
+PAGE 76
+76 LECTURES ON CONDENSED MATHEMATICS
+Remark 11.7. Theorem 11.1 also states that f! preserves compact objects. This can be proved
+locally, where it can be proved by embedding into affine space and eventually reducing to the affine
+line, where it follows from the computations in Lecture VIII. Note that for proper f and applied
+to discrete modules, this gives a new proof of finiteness of coherent cohomology!
+Thus, modulo establishing the formalism and checking various abstract results, this gives a proof
+of the finiteness of coherent cohomology and Grothendieck duality where the only computation one
+has to do is for A1.
+PAGE 77
+Bibliography
+[And21] G. Andreychev, Pseudocoherent and Perfect Complexes and Vector Bundles on Analytic Adic Spaces , 2021,
+https://arxiv.org/abs/2105.12591.
+[ ´Asg21] D. ´Asgeirsson, The Foundations of Condensed Mathematics , 2021, Master Thesis, Paris, https://dagur.
+sites.ku.dk/files/2022/01/condensed-foundations.pdf.
+[BB26] N. Bannister and D. Basak, Condensed Sets and the Solovay Model , 2026, https://arxiv.org/abs/2602.
+09283.
+[BBM82] Pierre Berthelot, Lawrence Breen, and William Messing, Th´ eorie de Dieudonn´ e cristalline. II, Lecture
+Notes in Mathematics, vol. 930, Springer-Verlag, Berlin, 1982.
+[BBW25] F. B¨ ohnlein, B. Bruske, and S. Wegner, Condensed mathematics through compactological spaces , 2025,
+https://arxiv.org/abs/2512.14612.
+[BH19] C. Barwick and P. Haine, Pyknotic objects, i. basic notions , 2019, https://arxiv.org/abs/1904.09966.
+[BLH25] J. Bergfalk and C. Lambie-Hanson, Infinitary combinatorics in condensed mathematics and strong homol-
+ogy, Selecta Math. (N.S.) 31 (2025), no. 5, Paper No. 107, 53.
+[Bre78] Lawrence Breen, Extensions du groupe additif, Inst. Hautes ´Etudes Sci. Publ. Math. (1978), no. 48, 39–125.
+[Bri25] E. Brink, Condensed Group Cohomology, 2025, https://arxiv.org/abs/2512.03648.
+[BS15] B. Bhatt and P. Scholze, The pro-´ etale topology for schemes, Ast´ erisque (2015), no. 369, 99–201.
+[CS22] D. Clausen and P. Scholze, Condensed Mathematics and Complex Geometry , https://people.mpim-bonn.
+mpg.de/scholze/Complex.pdf, 2022.
+[CS26] , Analytic stacks, 2026, book in preparation.
+[D´ eg20] F. D´ eglise,Condensed and locally compact abelian groups , 2020, https://deglise.perso.math.cnrs.fr/
+docs/2020/condensed.pdf.
+[Dyc76] Roy Dyckhoff, Categorical methods in dimension theory , Categorical topology (Proc. Conf., Mannheim,
+1975), Springer, Berlin, 1976, pp. 220–242. Lecture Notes in Math., Vol. 540.
+[EM50] Samuel Eilenberg and Saunders MacLane, Cohomology theory of Abelian groups and homotopy theory. I ,
+Proc. Nat. Acad. Sci. U. S. A. 36 (1950), 443–447.
+[EM51] , Homology theories for multiplicative systems , Trans. Amer. Math. Soc. 71 (1951), 294–330.
+[ES52] Samuel Eilenberg and Norman Steenrod, Foundations of algebraic topology , Princeton University Press,
+Princeton, New Jersey, 1952.
+[Fuc73] L´ aszl´ o Fuchs,Infinite abelian groups. Vol. II , Academic Press, New York-London, 1973, Pure and Applied
+Mathematics. Vol. 36-II.
+[Gle58] Andrew M. Gleason, Projective topological spaces, Illinois J. Math. 2 (1958), 482–489.
+[God73] Roger Godement, Topologie alg´ ebrique et th´ eorie des faisceaux, Hermann, Paris, 1973, Troisi` eme ´ edition
+revue et corrig´ ee, Publications de l’Institut de Math´ ematique de l’Universit´ e de Strasbourg, XIII, Actualit´ es
+Scientifiques et Industrielles, No. 1252.
+[GR17] D. Gaitsgory and N. Rozenblyum, A study in derived algebraic geometry. Vol. I. Correspondences and
+duality, Mathematical Surveys and Monographs, vol. 221, American Mathematical Society, Providence,
+RI, 2017.
+[HM24] C. Heyer and L. Mann, 6 -Functor Formalisms and Smooth Representations , 2024, https://arxiv.org/
+abs/2410.13038.
+[HS07] Norbert Hoffmann and Markus Spitzweck, Homological algebra with locally compact abelian groups , Adv.
+Math. 212 (2007), no. 2, 504–524. MR 2329311
+[Hub93] R. Huber, Continuous valuations , Math. Z. 212 (1993), no. 3, 455–477.
+77
+PAGE 78
+78 BIBLIOGRAPHY
+[Hub94] , A generalization of formal schemes and rigid analytic varieties , Math. Z. 217 (1994), no. 4, 513–
+551.
+[Kal81] N. J. Kalton, Convexity, type and the three space problem , Studia Math. 69 (1980/81), no. 3, 247–287.
+[lS25] B. le Stum, An introduction to condensed mathematics , 2025, https://www.bernardlestum.com/_files/
+ugd/6e3af6_672f5b3efef64fd7b44bba48aae3b77f.pdf.
+[LZ12] Y. Liu and W. Zheng, Enhanced six operations and base change theorems for artin stacks , 2012, https:
+//arxiv.org/abs/1211.5948.
+[Mai21] C. Mair, Animated Condensed Sets and Their Homotopy Groups , 2021, https://arxiv.org/abs/2105.
+07888.
+[Man22] L. Mann, A p-Adic 6-Functor Formalism in Rigid-Analytic Geometry , 2022, https://arxiv.org/abs/
+2206.02022.
+[MLM94] S. Mac Lane and I. Moerdijk, Sheaves in geometry and logic , Universitext, Springer-Verlag, New York,
+1994, A first introduction to topos theory, Corrected reprint of the 1992 edition.
+[N¨ ob68] G. N¨ obeling, Verallgemeinerung eines Satzes von Herrn E. Specker , Invent. Math. 6 (1968), 41–55.
+MR 0231907
+[Rib79] M. Ribe, Examples for the nonlocally convex three space problem , Proc. Amer. Math. Soc. 73 (1979), no. 3,
+351–355. MR 518518
+[Sch20] P. Scholze, Lectures on Analytic Geometry, 2020, https://people.mpim-bonn.mpg.de/scholze/Analytic.
+pdf.
+[Sch25] , Six-Functor Formalisms , people.mpim-bonn.mpg.de/scholze/SixFunctors.pdf, 2025.
+[Shu19] M. Shulman, Comparing material and structural set theories , Ann. Pure Appl. Logic 170 (2019), no. 4,
+465–504.
+[Spe50] Ernst Specker, Additive Gruppen von Folgen ganzer Zahlen , Portugaliae Math. 9 (1950), 131–140.

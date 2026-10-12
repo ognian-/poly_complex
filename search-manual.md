@@ -1,138 +1,156 @@
-# Search operator manual — Theory392 reviewed frontier
+# Search operator manual — Theory393 reviewed frontier
 
 Use `apoly/current_atlas_search_389.py` with `search-current.json`, frozen as
-`theory392-search-current-v1.json`. The reviewed library has 1212 records:
-967 scoped results and 245 historical questions. Theory392 adds
-71 scoped records and 4 separately callable services;
-the checked registry now contains 186 services. All63 broad parents and
-15 benchmark gates remain open, with94 completed whole inputs and2290 operative
-bindings retained.
+`theory393-search-current-v1.json`. The reviewed library has 1284 records:
+1039 scoped results and 245 historical questions. Theory393 adds
+72 scoped records and 2 separately callable services;
+the registry contains 188 services. All 63 broad parents and 15 benchmark
+gates remain open. The complete view retains 94 completed whole inputs and
+2290 operative bindings.
 
 Written results, separately callable checks and native constructions have
-different authority. The retained Source backend has427 rules/439 interfaces;
-the inherited Euler dispatch adds3/1, giving430/440 at the current entrypoint.
-Its supporting engine has25/33, a different count. Theory392 adds no native
+different authority. The Source backend has 427 rules and 439 interfaces;
+Euler dispatch adds 3 and 1, giving 430/440 at the current entrypoint. Its
+supporting engine has 25/33, a different count. This campaign adds no native
 rules or interfaces. Automatic promotions remain zero.
 
 ```bash
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py info
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t392-coprime-product-chow-idempotent-nonproduct-transport --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t392-relative-gauge-prefix-conditional-expectation --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query "CM11" --reviewed-only --limit 4
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t393-coprime-product-chow-idempotent-nonproduct-transport --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t393-relative-gauge-prefix-conditional-expectation --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query "Work2 metric phase" --reviewed-only --limit 4
 python3 apoly/corpus_card_search.py "Cantor wavelet conditional expectation" --limit 4
-python3 apoly/corpus_card_search.py "Q-process quasi-stationary" --library literature/october-2026-high-value --limit 2
-python3 apoly/checked_source_service_qualified.py list --query t392
-python3 apoly/checked_source_service_qualified.py execute t392-periodic-cube-scale-gluing --input campaign-code/theory392/root/experiments/service-periodic-changed-input-v1.json
-python3 apoly/checked_source_service_qualified.py execute t392-retained-cylinder-jones-tower --input campaign-code/theory392/root/experiments/service-tower-changed-input-v1.json
+python3 apoly/corpus_card_search.py "conditional determinantal projection" --library literature/october-2026-high-value --limit 2
+python3 apoly/checked_source_service_qualified.py list --query t393
+python3 apoly/checked_source_service_qualified.py execute t393-conditional-dpp-chain-checker --input campaign-code/theory393/root/experiments/dpp-changed-input-v1.json
+python3 apoly/checked_source_service_qualified.py execute t393-conditional-path-laplacian --input campaign-code/theory393/integral-history/laplacian-changed-input-v1.json
 python3 apoly/checked_source_service_qualified.py execute t392-quadratic-canonical-pb-checker --input campaign-code/theory392/analytic/pb-endpoint-input-v1.json
-python3 apoly/checked_source_service_qualified.py execute theory392-four-colour-conduche-section --input campaign-code/theory392/integral-history/four-colour-changed-input-v1.json
+python3 campaign-code/theory393/review-runtime/statement_proposal_v1.py "integral cycle divisor pairing projector" --config search-current.json --limit 4
 ```
 
-Reviewed retrieval checks evidence and mandatory current qualifications, prefers
-literal record/parent addresses, and ranks lexical overlap with stable ID ties.
-Questions are bounded at4096 characters. Corpus queries are nonempty and at most
-1000 characters, with limits1..16. Exact arXiv matching applies to mechanism
-cards; paper leads remain lexical. A bounded list is not an absence theorem.
-Retrieval does not construct checker inputs or missing mathematical adapters.
+Reviewed retrieval validates evidence and mandatory current qualifications. Exact
+record or parent addresses receive priority; default lexical overlap uses the full
+qualified record, with stable ID ties. Queries have a 4096-character bound.
+Corpus queries are nonempty, at most 1000 characters, with limits 1..16. Exact
+arXiv matching applies to mechanism cards; paper leads remain lexical. A bounded
+list is not an absence theorem, and retrieval does not construct missing inputs.
 
-Read the outer dispatcher status and its nested mathematical result. Successful
-execution may return a scoped obstruction or partial construction. Duplicate
-keys, nonfinite JSON, changed dependencies and excess budgets reject. Rational
-strings differ from floats and booleans. All182 inherited service contracts keep
-their original scopes and current qualifications.
+The optional statement proposal helper ranks statement and receiver fields with
+fixed token filtering and inverse document frequency. It returns full qualified
+records and guards, executes no linked service, and changes no default. Pass the
+current configuration explicitly: its own default is the frozen Theory392 research
+snapshot. The nine-question experiment found more useful written or named partial
+hits, and one eligible finite checker, under its frozen criteria. This small,
+context-informed comparison establishes no general ranking advantage. A fresh
+successor comparison will test the corrected Theory393 receiver metadata and
+additional untouched questions. Current `actual_receiver` describes the reviewed
+construction; `inherited_receiver_description` preserves the older description.
 
-The new PB service takes exact coefficient pairs in Q(sqrt(1609)), with its
-positive embedding, the declared transition matrix, and either the bulk or
-endpoint initial state. It checks finite canonical form matrices and eigenbases
-at depth2..4; the infinite zeta-state and closed-form arguments have separate
-written proofs. State swaps, rounding, the uniform16^k spectrum and a physical
-event cast reject. The older rational PB service retains its rational-only scope.
-Shared Gamma streams remain dependent.
+Read the outer dispatcher status and the nested mathematical output. A successful
+call can report an obstruction or partial construction. Duplicate keys, nonfinite
+JSON, changed dependencies and excess budgets reject. Rational strings differ
+from floats and booleans. All 186 inherited contracts retain their scopes and
+mandatory qualifications.
 
-The four-colour constructor accepts four integer branchings2..4 and cycle
-length3. It builds actual addressed componentwise paths and the chosen
-branch-zero cubical section. The original globular attachment and global
-irreducibility remain missing. Its forced phase edges do not impose a strict
-metric contraction.
+The new DPP checker accepts sorted distinct literal cell indices of the actual
+six-cell gasket. A singular selected principal matrix rejects. Accepted inputs
+return the conditional projection, exact positive volume law and boundary
+commutator. A checked probability law can have `chain_compatible=false`; it then
+supplies no chain map. The changed example demonstrates this distinction.
 
-The inherited native Euler route takes raw EulerRequest388. Its factors, Beta
-enclosure and final reciprocal need three checker calls; two calls retain a
-useful partial. Tiny shapes can fail the finite grid. The current native route
-is exercised by:
+The new conditional Laplacian checker accepts four integer branchings 2..4,
+period three and at most 96 leaves, with the exact retained-start return-prefix
+conditioning and source-cylinder operator. It checks the entire finite matrix
+and Haar eigenbasis. Forced phase edges are telescoped; actual start labels are
+retained. A global physical conditioning, original generator or Dixmier-state
+identification is not supplied by that local conditional calculation.
+
+The inherited quadratic PB service remains a depth-2..4 exact checker over
+Q(sqrt(1609)) for its specified bulk or endpoint law. The new survival-seven
+form and its explicit tail continuation have separate computational and written
+evidence. Their states cannot be substituted merely because the binary tree is
+the same. Hilbert heat trace and normalized algebra trace remain distinct.
+
+The inherited native Euler route takes raw `EulerRequest388`. Its factors,
+Beta enclosure and reciprocal require three checker calls; two retain a useful
+partial. Tiny shapes can fail the finite grid. Shared primitive streams retain
+their dependencies.
 
 ```bash
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py interfaces --given campaign-code/theory389/root/native-probes/positive-given-v1.json --output-sort DirichletInterval388
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py native --given campaign-code/theory389/root/native-probes/positive-given-v1.json --request campaign-code/theory389/root/native-probes/positive-request-v1.json --goal campaign-code/theory389/root/native-probes/positive-goal-v1.json --execute --reviewer Theory392-root --evidence campaign-code/theory389/root/native-composition-admission-v1.json --checker-budget 3 --max-steps 3
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py native --given campaign-code/theory389/root/native-probes/positive-given-v1.json --request campaign-code/theory389/root/native-probes/positive-request-v1.json --goal campaign-code/theory389/root/native-probes/positive-goal-v1.json --execute --reviewer Theory393-root --evidence campaign-code/theory389/root/native-composition-admission-v1.json --checker-budget 3 --max-steps 3
 ```
 
 Retained Source execution uses `apoly/policy_bound_search.py` and an explicit
 policy view. Live-root historical-policy rejection remains operative. A no-path
-output is bounded by the frozen atlas, grammar, visible slice, model and budget.
+result is bounded by the pinned atlas, grammar, visible slice, model and budget.
 
-Work2 now has exact original-sector samples on both sides of the bound163 hit,
-a continued active-face vector with all85 periods, marked Gram/Cayley–Menger
-data, and an integral coboundary after denominator clearing. Sample results do
-not prove global sector optimality on the entire longer fixed-face interval.
-The full85/95 geometric attachment remains open.
+Work2 has a global weighted primary-radius formula on [355,1157] with transition
+3200/9, certified by every eligible integer competitor and endpoint primals.
+The weight is w_j=1+(j mod 3)/5. The former coordinate-271 result concerns a
+fixed secondary face. Complete interior sector classification and subsequent
+secondary walls remain open. The full 85 chain periods and marked Gram data
+do not supply the original 95 geometric attachments.
 
-Closing the actual periodic cube direction retains integral H1. Tangential and
-full normal Haar averages have different homology indices; a primitive repair
-retains a basepoint. Quotient metrics alone leave positive-section composition
-defects, whereas compatible metrics constructed from retained chain splittings
-remove them. A simultaneous metric projection preserves the flat adjoint on two
-actual adjacent degrees. These choices do not establish canonical metrics on all
-arrows, the full Laplacian, or compatibility with the original sheared adjoint.
+The positive gasket section objective includes its target weight pG^-1p^t.
+Its unweighted minimizer generally differs. Compatible retained choices remain
+choices. Full graded metric projection now satisfies d, the flat adjoint and
+translation, but retains nonzero prism defects. Two periodic directions have
+primitive integral homology and signed cups; their Haar averaging lattice has
+nonunit indices. The connected recorder product has a first cup homotopy,
+while full A-infinity coherence and primitive concurrent instructions remain open.
 
-Cylinder conditional expectations and the iterated basic-construction tower are
-distinct. Unequal states give a central first Watatani index and a nontracial
-dual matrix state. The new relative-gauge expectation acts on307 actual phase
-prefixes in35 endpoint fibres and has central finite index5I. Compatible infinite
-prefix inclusions, graph relations, cups and the original recorder adapter remain
-open. Hilbert heat trace and normalized algebra trace are different traces.
+The actual tagged PF path AF system has unital balanced inclusions, nine simple
+central summands and a finite quasi-basis of index 5I. The actual graph-Cstar
+relative-gauge expectation has no finite quasi-basis. They are different
+receivers, and their natural prefix assignment already fails multiplication.
+Fifteen-step AF tails contain a state-preserving M81, but the grade expectation
+fixes it pointwise. Its original nontrivial generator/expectation map is missing.
+The earlier binary-tower obstruction remains scoped to that different tower.
 
-The declared binary matrix hierarchy cannot contain an exactly invariant unital
-M81 image: every finite-dimensional invariant image lies in a finite power-of-two
-matrix stage. This leaves other generators and changed fixed-algebra receivers
-open. On the actual smooth geometric metric, primary complex-heat and Bernstein
-subordination theorems yield a qualitative complete sector bound. Its numerical
-constant and original E81/state/core transport remain separate obligations.
-Delayed cusp small-jump control does not settle the vanishing-time boundary layer.
+The original scalar geometric Psi semigroup has explicit conservative complete
+sector bound 10^15 and resolvent bound 3*10^15. The monotone critical-cusp family
+has an integrated initial-layer entropy identity on the no-deck scalar kernel
+tensored with a fixed finite matrix identity. Additional positive summands need
+the same controlled energy. General initial states and original quantum/deck
+forms remain separate. A global meromorphic trace formula has a rigorous omitted
+tail, while finite complex quadrature is not yet outward certified.
 
-The literal Thorin/Gamma work retains exact moment strips, shifted pole residues,
-certified finite remainders and a finite descent step. A single Gamma candidate
-matching the first singularity fails the second. No general finite Fox-H no-go
-or whole-law identity follows. The original CIR clock and physical time retain
-different endpoint atoms and must be related through their pathwise clock.
+The named beta-prime whole law fails its second Mellin residue and a regular
+moment. The ordered positive two-atom source objective has no interior stationary
+point; compactification boundaries remain to be compared. A genuine NPT witness
+does not improve the retained bound. None of these is a global Fox-H no-go or
+complete entropy optimum. Original physical access requires positive-volume
+preimages; the radix49 endpoint image itself is null for the specified volume.
 
-The geometric compiler has actual rational Chow projectors on the retained CM11
-receiver, including an orthogonal denominator11 construction. Their H1 action
-is zero; they do not supply the missing CM15 H1 maps. Two actual translated
-CM11 Abel curves have difference of exact order67 in integral Chow and equal
-rational Chow classes. The characteristic-zero diagonal C7xC11 quotient has even
-every integral divisor/curve pairing, excluding a degree-one Lefschetz pair on
-that receiver. The special characteristic3 divisor jump and higher-rank
-projectors remain separate questions. C13 now has its full rational marking;
-integral saturation at3/13 is still open.
+The geometric compiler has an actual signed degree-one pair and integral Chow
+idempotent on the specified characteristic-three quotient over F729. Integral
+Tate realization proves morphism existence; explicit equations, descent and
+original CM15 H1 maps remain open. This does not overturn the characteristic-zero
+parity obstruction. C13 now has full integral NS18. Its product with J11 has
+all 43 divisor functionals yet detects exact67 Chow torsion; the complete
+67-translation orbit has a proved two-generator presentation. Broader Chow
+kernels and original target comparisons remain pending.
 
-The Kummer lattice has a saturated marking, still to be identified with the named
-original K3 target. The proposed standard hyperelliptic CM19 donor has the wrong
-primitive CM type and is rejected. Categorical wall, nearby-cycle and deformation
-arguments retain their gluing, Floer-count and full-object obligations. The Roos
-companion uses separate row, fixed-phase and scalar coordinates; coupling the
-phase to a shifted scalar coordinate invalidates its commutation argument.
-Original Ainf products do not acquire topological decay from specialization.
+The natural saturated Kummer action has a fixed-rank mismatch with the specified
+K3 target. All cyclic19 three-branch donors fail the required type; a four-branch
+candidate passes only its signature test. Nonexternal interpolation includes a
+formal zero node and retains its tau/Ext obstruction. Categorical nodal frames,
+both wall components and nearby Hodge data still require gluing, counts and
+same-open comparisons. The relative two-level Witt presentation has an independent
+written initiality proof, distinct from its finite axiom checks; longer lengths,
+source Nygaard identification and original Galois/compact-section topology remain.
 
-The complete successor retains46 literal source actions, all10 inherited
-supplements, new Chambers/complex-heat/subordination followups, and5307 historical
-contexts. Every operative binding receives a bounded receiver/producer pass;
-this is not execution of every original completion predicate. Current local
-results have explicit successor consumers, while resolved bounded blockers stop
-being current missing inputs.
+The complete successor retains all 46 literal source actions, 13 inherited
+supplements, four new exact-source followups and 5307 historical contexts. Each
+operative binding receives a bounded receiver/producer pass; this is not execution
+of every original completion predicate. Every current result has a successor
+consumer. The harmonic-line/complete-singular-pair observation is retained for
+the next actual DPP/chain test, including its metric and cup constraints.
 
-Fresh blind and conditioned benchmark, source, skeptical and trajectory packets
-are separately pinned. The Stein question has two genuinely distinct checked
-actions with equal budgets; its generated companions are one family. Current
-trajectory evaluation retains temporal/lineage holdouts, hostile abstention,
-partial constructions and leakage accounting. No model confidence promotes
-mathematics, and no learned improvement or reinforcement readiness is inferred
-from the existence of competing actions.
+Fresh blind, conditioned benchmark, source, skeptical and trajectory evidence is
+separately pinned. The typed action experiment has 34 traces from 17 cases and
+56 exact calls; its two symbolic policies tie at 28 used of 32 allocated calls
+each. It retains temporal and whole-lineage holdouts, useful partials, hostile
+abstention and two missing-producer cases. Companions are not independent samples.
+Training ESS is zero; no learned improvement or reinforcement readiness is claimed.

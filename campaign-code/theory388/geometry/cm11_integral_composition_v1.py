@@ -1,4 +1,7 @@
-"""Native local algebra service: verified cycle lattice to fixed metric data."""
+"""Declared matrix-algebra checker; this internal function does not authenticate
+geometric provenance. The public cm11_guarded_service_v1.py pins the actual CM11
+producer. Only the frozen actual input run has the stated geometric meaning.
+"""
 from sage.all import *
 from pathlib import Path
 import json

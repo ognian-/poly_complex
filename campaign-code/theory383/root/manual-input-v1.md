@@ -49,7 +49,13 @@ python3 apoly/checked_source_service.py execute CM-Nygaard-inverse-Frobenius-div
 Registry pins cover implementations, repository dependencies, evidence and
 examples. Environment receipts identify external arithmetic libraries. Results
 distinguish checked, checked-partial, guard-rejected, execution-failed and
-budget-stop. A checked result may establish an obstruction. These wrappers
+budget-stop. Read both the outer status and the nested mathematical result:
+the unchanged dispatcher can return outer `checked` with child
+`attempt-budget-stop`, `partial-no-certified-descent` or `partial-tail-unresolved`.
+The independent two-leg wrapper can also report a checked producer while its
+individual histories stopped; their placeholder samples are not completed draws.
+A checked result may establish an obstruction or only a useful partial construction.
+These wrappers
 install no native composition ports and infer no source-law randomness from
 an array of user-supplied words.
 
@@ -84,8 +90,10 @@ realization remain separate. The projective EML checker interprets pairs
 externally as fractions and uses the original expression M6=6xy; it adds no
 scalar division term. The selective Lean kernel checks only these algebraic
 semantics. The source376 branch checker verifies declared stack updates and
-their inverse on typed prefixes, with the complete alphabet and instruction
-guard. No full Turing-machine differential-equation realization follows.
+their inverse and jets on typed prefixes. It assumes membership in the source's
+seven-rule instruction table; it does not validate that table from a complete
+control state. Three literal decoded examples are separate written evidence.
+No full Turing-machine differential-equation realization follows.
 
 The Erlang checker implements the bounded integer-shape conditional Gamma
 producer and Fisher observer. Its unconditional error includes every stop;

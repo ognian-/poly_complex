@@ -9988,3 +9988,44 @@ including the completed 70-binding history recheck, and retains the complete
 63-parent/2298-binding frontier. Protected implementation receives 22/83 of
 estimated substantive effort. Native Source remains 427/439 and all 15 gates
 remain open. This is campaign three of the active five-campaign goal.
+
+## Theory384: integral maps, retained laws and derived specialization
+
+[Theory384](theory384-synthesis-v1.md) adds32 qualified clauses in28 conservative
+mathematical families and15 finite checked services. Reviewed search has718
+entries and70 services; native427/439 and all15 standing gates remain unchanged.
+The two previously unfinished CM11 blocks now have unit Smith ranks170 and130.
+Actual X3 power homotopies through weight3 retain all80 punctures, while their
+strict derivation enhancement fails. Original Work2 gains off-diagonal regions
+and a changed weighted wall69/151. The weight10 index8 belongs to the declared
+attachment subgroup; its full boundary-image and weight11 questions remain.
+Seven-rule source376 validation, retained-length inversion and nonlinear EML
+jets supply new operands, with initialized laws and physical control still open.
+
+Proper Rees resolution retains the elliptic response on a reducible fibre.
+Nodal genus2 Chow localization makes the old fibre tests dependent, and linked
+brane spin changes force a curved residual. New effective cubic incidence5g
+stays in the old span. CM15 local phases and the CM19 Fano H1 obstruction retain
+missing actual common-surface cups. K3 small-prime indices remain conditional
+on geometric marking. The newly reopened all-K3 source has a different producer:
+a controlled perfect complex on a Picard19 K3 times E^512, its exact Clifford/
+Mukai component and Ext² deformation, with specialization to the retained K3
+still required. These are three dedicated successor tests, not an imported theorem.
+
+Half-integer Gamma, original positive Thorin inversion, coordinate CIR excursion
+marks and an actual finite Dirac/CP pair advance the analytic receivers. Finite
+Stein features admit a distinct positive atomic competitor. All165 additional
+weak-star-sector and entropy/energy qualifications are retained by exact binding;
+the local Dirac hostile is not a theorem for a different jump energy. The actual
+CM Nygaard source has completed ordinary-derived Witt groups W² and B, with
+B descending to W and both row defects nonzero over C3. Actual CM-field arithmetic
+descent is constructed; solid realization and the other G_Q3 coset remain open.
+Disjoint CM11/elliptic H1 slopes redirect the next attempt to higher tensors.
+
+The [38-test successor](next-campaign-after-theory384.md) consumes every new
+clause and inherited test within the complete63-parent/2298-binding frontier.
+Protected source implementation is47/143 of estimated substantive effort. All25
+published manual commands passed. New advisory corpus-card retrieval is pinned
+and distinguished from reviewed retrieval, finite checkers and native execution.
+This is campaign four of the five-campaign goal; Theory385 and the complete
+Theory386 handoff/chain audit remain required. Automatic promotions remain zero.

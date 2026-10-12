@@ -10106,3 +10106,42 @@ paper implementation is239/822 of estimated substantive effort. All34 current
 manual recipes passed. No successor campaign is opened and no automatic
 promotion occurs. Actual clean closure and live remote verification are
 recorded separately.
+
+
+## Theory387: actual metric carriers, chain repair and full CM11 functionals
+
+[Theory387](theory387-synthesis-v1.md) adds63 scoped clauses and25 callable
+contracts, giving866 reviewed records and134 services. Native execution remains
+427 rules/439 interfaces. Actual Work2 Cayley profiles have affine rank19 and
+marked period rank4, with15 rational-coboundary directions and explicit primitives.
+The complete wall segment has cochain ranks19/37/30 and period ranks4/5/4. An
+addressed cube carries the actual period tensor; signed unit cancellations give
+Schur metrics but can destroy metric-section chain compatibility. The new
+metric-adjoint criterion and rational repair quantify the exact energy penalty.
+The actual Gamma/chart Jacobian is available, while a nonzero cross-carré defect
+rejects the proposed independent-source geometric generator map.
+
+CM11 now has25 actual divisor recipes with positive Rosati pairing and actual
+curves detecting all25 rational directions and all5 fixed directions. Generated
+invariant degree remains5Z; integral saturation, outside-family producers, Chow
+descent and lifting remain open. CM15 local odd-gradient nonvanishing is certified,
+leaving common-cover/Weil-phase and rationalH1 maps. Full weight12(8,4), integral
+Heisenberg correction, actual clique attaching obstructions, corrected valued
+frame cocycles, genuine Witt transitions and a specified solid pro-completion
+advance other receivers. Actual K3 objects, brane resonance, theta conductor and
+Rees classification retain their unconstructed geometric maps. RDIC gains an
+original-metric Doeblin minorant, a tighter angular bracket and a precise
+finite-entropy integrated-production target; fixed-Q finite Stein weights have
+strict convexity without unrestricted law identifiability.
+
+The [57-test successor](next-campaign-after-theory387-v2.md) consumes all63 clauses
+and all54 inherited test lineages while conserving63 parents,556 operative facets,
+2290 live bindings,46 source actions,5307 contexts and94 completed whole inputs.
+Forty-nine searchable source associations retain distinct receivers and exact
+remaining operands. No whole binding or standing benchmark gate closes. Paper
+implementation receives1213/3300 of estimated substantive task units. Fresh blind,
+conditioned corpus/surprise, independent reconstruction and trajectory lanes ran;
+learned training remains gated with effective sample size0. The current v2 search
+configuration repairs a literal service-admission schema tag; its failed initial
+deployment is retained separately. The mathematical contracts and native runtime
+are unchanged by that repair. Theory388 remains unopened.

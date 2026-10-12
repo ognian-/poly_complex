@@ -1,0 +1,121 @@
+{
+  "schema": "Theory385PublicationPreparationAudit-v1",
+  "status": "PASS-WITH-HANDOFF-FINDINGS",
+  "inputs": [
+    {
+      "path": "campaign-code/theory385/root/selected-records-draft-v1.json",
+      "bytes": 1274953,
+      "sha256": "f352982490a6930ed5da2af11314c85c4b32fe76d1eb0b28b16623147f0a6651"
+    },
+    {
+      "path": "campaign-code/theory385/review-runtime/prospective-scope-v1.json",
+      "bytes": 1523,
+      "sha256": "0f9324a6b6591613998ea2f382f0f2cccc998384a3310a89f8736e4028d847cf"
+    },
+    {
+      "path": "campaign-code/theory385/root/engineering-adoption-v1.json",
+      "bytes": 1889,
+      "sha256": "bab6d8bb97365a7102562b730189870c092f5d8c045ad5266a7990d329cc9965"
+    }
+  ],
+  "preparation": [
+    {
+      "path": "campaign-code/theory385/publication-prep-v2/publish_scoped_math_v1.py",
+      "bytes": 20086,
+      "sha256": "4567c6a30396c93663a143da9d41bc970b39f698dea28620cc8261da7bfe9015"
+    },
+    {
+      "path": "campaign-code/theory385/publication-prep-v2/assemble_records_v1.py",
+      "bytes": 7999,
+      "sha256": "461efdb8c95b6c0990fc97873edc9f5b1609eac35bef4086d7d4a797a6e62db5"
+    },
+    {
+      "path": "campaign-code/theory385/publication-prep-v2/finalize_continuity_v1.py",
+      "bytes": 14279,
+      "sha256": "812edc1f5a447fa888fd911bd7e52dd3877a098b5a9c57d43d74b2bad1fc30b8"
+    },
+    {
+      "path": "campaign-code/theory385/publication-prep-v2/preflight_v1.py",
+      "bytes": 7732,
+      "sha256": "f32027499690e4278198d961d7911323beddea18e52089287ee3c4175ee26bda"
+    },
+    {
+      "path": "campaign-code/theory385/publication-prep-v2/input_versions_v1.py",
+      "bytes": 4316,
+      "sha256": "67df43897d1e710ce305ef01a9561ab984953fe6bb2276da956d97527898abbf"
+    },
+    {
+      "path": "campaign-code/theory385/publication-prep-v2/campaign_context_v1.py",
+      "bytes": 6143,
+      "sha256": "8f30fc4dd83b83065c0aab87742665d36f72e6dfb328174c8653e72065245790"
+    },
+    {
+      "path": "campaign-code/theory385/publication-prep-v2/publication_io_v1.py",
+      "bytes": 6108,
+      "sha256": "7262f500d8262b856491054e33431ed254c3a0074aa765d643f5d8ec13c01ccc"
+    },
+    {
+      "path": "campaign-code/theory385/publication-prep-v2/run_publication_v1.py",
+      "bytes": 3777,
+      "sha256": "3dbf1d59952f0327d761d7921be6ca8403b499104fe167ad79c2b029860b4833"
+    }
+  ],
+  "closure": {
+    "path": "campaign-code/theory385/closure-prep/finish_campaign_v1.py",
+    "bytes": 21314,
+    "sha256": "fffadf9b72c1546963b754a61d4f58bb60b87165aeac3f4c0c43bdd08f775735"
+  },
+  "context_and_version_helpers_identical": {
+    "campaign_context_v1.py": true,
+    "input_versions_v1.py": true
+  },
+  "findings": [
+    {
+      "id": "README-v1-path",
+      "severity": "operational-documentation",
+      "path": "campaign-code/theory385/publication-prep-v2/README.md",
+      "finding": "All fenced commands still point to publication-prep, not root-adopted publication-prep-v2.",
+      "recommendation": "Use the adopted v2 runner for dry run/apply/activation and update the v2 README command paths before relying on it."
+    },
+    {
+      "id": "closure-import-prep-v1",
+      "severity": "version-provenance",
+      "path": "campaign-code/theory385/closure-prep/finish_campaign_v1.py",
+      "finding": "Closure imports context/version helpers from publication-prep. The two relevant modules are currently byte-identical to adopted v2, so present behavior matches.",
+      "recommendation": "Prefer adopted v2 import path in a deliberate root-reviewed closure preparation update."
+    },
+    {
+      "id": "manual-receipt-destination",
+      "severity": "handoff",
+      "path": "campaign-code/theory385/closure-prep/finish_campaign_v1.py",
+      "finding": "Closure consumes review-runtime/manual-validation/review-v1.json; fresh manual execution assigned to review-publication.",
+      "recommendation": "Root should point closure to the review-publication receipt, or create an exact documented copy at the expected location. Avoid independent duplicate replay."
+    },
+    {
+      "id": "dynamic-counts",
+      "severity": "pass",
+      "finding": "Publication and closure derive selected record and checked-service counts from the explicit root contract, receipts and actual predecessor prefix; no hardcoded historical32record or15service execution count found.",
+      "expected": {
+        "scoped_records": 37,
+        "new_services": 18,
+        "inherited_services": 70,
+        "total_services": 88
+      }
+    },
+    {
+      "id": "no-math-replay",
+      "severity": "boundary",
+      "finding": "This audit parses preparation and will execute literal current manual commands after publication. It does not replay inherited mathematical services or assert source theorems."
+    }
+  ],
+  "counts": {
+    "records": 37,
+    "new_services": 18,
+    "inherited_services": 70,
+    "total_services": 88,
+    "native_rules": 427,
+    "native_interfaces": 439
+  },
+  "root_mutations": false,
+  "automatic_promotions": 0
+}

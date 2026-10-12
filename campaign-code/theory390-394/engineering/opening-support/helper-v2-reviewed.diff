@@ -1,0 +1,45 @@
+--- prepare_opening_v1.py
++++ prepare_opening_v2.py
+@@ -1,4 +1,4 @@
+-"""Render advisory assignments/request after transition_v6 captured a predecessor.
++"""Render advisory assignments/request after transition_v7 captured a predecessor.
+ 
+ No capture, campaign activation, mathematical substitution, or authority write.
+ Root must supply reviewed routing and all opening evidence. Binding pairs, not
+@@ -119,8 +119,8 @@
+ 
+ def preview(args):
+     repository = Path(args.repository).resolve()
+-    engine_path = repository / 'campaign-code/theory390-394/engineering/transition_v6.py'
+-    spec = importlib.util.spec_from_file_location('opening_transition_v6', engine_path)
++    engine_path = repository / 'campaign-code/theory390-394/engineering/transition_v7.py'
++    spec = importlib.util.spec_from_file_location('opening_transition_v7', engine_path)
+     engine = importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(engine)
+     need(engine.ROOT == repository, 'Transition repository differs')
+@@ -128,7 +128,7 @@
+     transition_pin = engine.pin(engine_path)
+     n = args.campaign
+     need(n in (392, 393, 394), 'Only Theory392–394')
+-    manifest_path = f'campaign-code/theory390-394/engineering/captures-v6/theory{n}/capture-manifest-v1.json'
++    manifest_path = f'campaign-code/theory390-394/engineering/captures-v7/theory{n}/capture-manifest-v1.json'
+     manifest_pin = engine.pin(manifest_path)
+     manifest = engine.read(manifest_pin)
+     need(manifest['campaign'] == n, 'Wrong capture campaign')
+@@ -184,14 +184,14 @@
+     put(f'campaign-code/theory{n}/root/opening-request-v1.json', request)
+     staged = {}
+     for destination, raw in outputs.items():
+-        ref = engine.store(f'opening-support/previews/theory{n}/' + destination, raw)
++        ref = engine.store(f'opening-support/previews-v2/theory{n}/' + destination, raw)
+         staged[destination] = dict(preview=ref, destination_pin=dict(ref, path=destination))
+     report = dict(schema='SequentialOpeningSupportPreview-v1', campaign=n, capture_manifest=manifest_pin,
+         reviewed_routing=routing_pin, evidence=evidence, implementation=implementation_pin,
+         transition_implementation=transition_pin,
+         outputs=staged, counts=counts, authority_writes_performed=False, root_review_and_install_required=True,
+         automatic_promotions=0)
+-    ref = engine.store(f'opening-support/previews/theory{n}/preview-manifest-v1.json', engine.encode(report))
++    ref = engine.store(f'opening-support/previews-v2/theory{n}/preview-manifest-v1.json', engine.encode(report))
+     return dict(status='ADVISORY-ASSIGNMENT-AND-REQUEST-PREVIEW-ONLY', manifest=ref, counts=counts)
+ 
+ 

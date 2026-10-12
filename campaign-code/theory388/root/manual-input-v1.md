@@ -125,13 +125,16 @@ is retained. A stopped native search is inconclusive, and every no-path result
 is bounded by the frozen atlas, grammar, visible slice, policy and budget.
 
 Written records have `semantic_executable=false`, `native_ports=0` and
-`receiver_scope_binding=false`. Source associations carry their reviewed
-application and original receiver guards; an adjacent source result is not
-a missing map. Full derivations and corrected historical evidence remain
-linked. The complete successor preserves every original question and current
-residual, including the literal questions recovered from erroneous facet-ID
-placeholders. Applicability triage and retrieval hits receive no independent
-experiment or whole-binding completion credit.
+`receiver_scope_binding=false`. Source associations distinguish31 local mechanism
+executions,30 source-guard investigations,18 independently derived adjacent
+results and37 contextual links. Those counts are links, not independent
+experiments or paper-effort units. An adjacent source result supplies no missing
+map. Full derivations and corrected historical evidence remain linked. The
+complete successor preserves original question/guard references and current
+residuals. It repairs bare facet-ID displays and explicitly labels74 registered
+completion fallbacks where original wording was not reconstructed;54 completion
+displays likewise use their exact registered operands. Applicability triage and
+retrieval hits receive no independent experiment or whole-binding completion credit.
 
 Fresh blind and conditioned four-client passes, corpus readers, independent
 reconstruction and verifier-constrained trajectory evaluation are recorded

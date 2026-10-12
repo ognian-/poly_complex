@@ -1,0 +1,217 @@
+"""Root-only Theory388 closure gates; preparation and import perform no mutation.
+
+The helper validates evidence and writes documentary closure receipts only when
+explicitly invoked by root. It never pushes, commits, opens Theory389 or calls
+the goal tool. Prospective binding investigations are not independent proofs.
+"""
+from pathlib import Path
+from hashlib import sha256
+from fractions import Fraction
+from datetime import datetime,timezone
+import argparse,json,os,re,subprocess,sys,tempfile
+R=Path(__file__).resolve().parents[3]
+C=388;NEXT=389;D='campaign-code/theory388/root/'
+BASELINE='theory388-baseline.json';VALIDATION='theory388-validation-v1.json'
+SUCCESSOR='planning/after-theory388/scope-v1.json'
+PUBLIC=D+'public-validation/review-v1.json'
+LOCAL_REVIEW='campaign-code/theory388/review-publication/local-binding-closure-review-v1.json'
+CAP=100_000_000
+sys.path.insert(0,str(R/'campaign-code/theory388/publication-prep'))
+from campaign_context_v1 import load_capture,validate_baseline,read_pinned
+from input_versions_v1 import validate_input_versions,input_path
+
+def need(ok,why):
+ if not ok:raise ValueError(why)
+def read(p):return json.loads((R/p).read_bytes())
+def pin(p):
+ b=(R/p).read_bytes();return dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
+def put(p,x,mutable=False):
+ raw=(json.dumps(x,sort_keys=True,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode();need(len(raw)<CAP,'Closure artifact100MB bound')
+ target=(R/p).resolve();need(target.is_relative_to(R)and not(R/p).is_symlink(),'Contained nonsymlink output required')
+ if target.exists()and not mutable:
+  need(target.read_bytes()==raw,'Immutable output differs: '+p);return pin(p)
+ target.parent.mkdir(parents=True,exist_ok=True)
+ fd,tmp=tempfile.mkstemp(prefix='.'+target.name+'.',dir=target.parent)
+ try:
+  with os.fdopen(fd,'wb')as f:f.write(raw);f.flush();os.fsync(f.fileno())
+  if mutable:os.replace(tmp,target)
+  else:
+   try:os.link(tmp,target)
+   except FileExistsError:need(target.read_bytes()==raw,'Concurrent immutable output differs: '+p)
+ finally:
+  if os.path.exists(tmp):os.unlink(tmp)
+ return pin(p)
+def git(*args):return subprocess.check_output(['git',*args],cwd=R,text=True).strip()
+def unique_pairs(rows,label,records=False):
+ need(type(rows)is list,label+' must be a list');pairs=[]
+ for row in rows:
+  p=(row['commitment_id'],row['facet_id'])if records else row
+  need(type(p)in(list,tuple)and len(p)==2 and all(type(s)is str and s for s in p),label+' invalid pair');pairs.append(tuple(p))
+ need(len(set(pairs))==len(pairs),label+' duplicate');return set(pairs)
+def effort_path():return read(input_path('record_assembly'))['source_context']['paper_execution_effort_receipt']
+def zero(x,label):need(type(x.get('automatic_promotions'))is int and x['automatic_promotions']==0,label+' promotion boundary')
+def exact_partition(old_lifecycle,lifecycle,opening,successor,local,review,residual):
+ """Conserve exact whole bindings, including evidence-bearing completed prefix."""
+ for label,x in [('old lifecycle',old_lifecycle),('lifecycle',lifecycle),('opening',opening),('successor',successor),('local',local),('review',review),('residual',residual)]:zero(x,label)
+ old=old_lifecycle['completed_bindings'];now=lifecycle['completed_bindings']
+ need(now[:len(old)]==old,'Completed evidence prefix changed')
+ previous=unique_pairs(old,'old completed',True);completed=unique_pairs(now,'completed',True)
+ need(previous==completed,'Theory388 has no reviewed new whole-binding closure')
+ need(lifecycle['adjudicated_by']=='root'and lifecycle['all_broad_original_parents_pending']is True,'Lifecycle authority/parents')
+ need(lifecycle['preserve_all_historical_contexts']is True and lifecycle['operative_exclusions_are_exact_completed_bindings']is True,'Lifecycle conservation')
+ need(local['root_adjudicated']is True and local['adjudicated_by']=='root','Root local decision required')
+ need(local['completed_bindings']==[]and local['record_ids']==[]and local['new_whole_binding_closures']==0,'Unreviewed binding closure')
+ need(local['full_parent_closed']is False and local['remaining_broader_questions_retained']is True,'Broad question dropped')
+ need(review['recommendation']=='PRESERVE-EXACT-COMPLETED-PREFIX'and review['bindings']==[]and review['record_ids']==[]and review['new_producers']==[],'Independent closure review differs')
+ need(review['completed_prefix_exactly_preserved']is True and review['new_whole_binding_closures']==review['broad_parent_closures']==0,'Independent closure authority')
+ need(review['do_not_rewrite_historical_record_or_contexts']is True and review['preserve_completed_binding_as_input_and_reopen_after_dependency_change']is True,'Independent history boundary')
+ historical=unique_pairs(opening['all_historical_pairs'],'historical');operative=unique_pairs(opening['operative_pairs'],'operative')
+ need(successor['all_historical_pairs']==opening['all_historical_pairs'],'Historical pair order/content changed')
+ need(unique_pairs(opening['completed_local_pairs'],'opening completed')==previous,'Opening completed partition differs')
+ need(unique_pairs(successor['completed_local_pairs'],'successor completed')==completed,'Successor completed partition differs')
+ need(unique_pairs(successor['operative_pairs'],'successor operative')==operative==historical-completed,'Exact operative partition differs')
+ for v in [opening,successor]:need(v['historical_contexts_preserved']is True and v['scoped_results_are_inputs']is True,'View authority boundary')
+ need(not successor['pending_record_ids'],'Companion pending facets need a reviewed new policy')
+ targets=residual['residual_targets'];need(residual['root_adjudicated']is True and targets,'Root residual decisions required')
+ touched=set()
+ for rid,t in targets.items():
+  need(not t.get('full_parent_closed')and not t.get('new_pending_records'),'Residual closes parent/adds companion')
+  for k in ['existing_bindings','cross_line_guard_bindings']:touched|=unique_pairs(t.get(k,[]),rid+k,True)
+ need(touched<=operative and not touched&completed,'Residual points outside pending partition')
+ need(local['old_completed_inputs']==local['new_completed_inputs']==review['old_completed_inputs']==review['total_completed_inputs']==len(completed),'Completed count differs')
+ need(local['prospective_binding_investigations']==len(operative),'Prospective binding count differs')
+ return dict(parents=len({p for p,_ in historical}),facets=len({f for _,f in operative}),bindings=len(operative),completed_inputs=len(completed),new_whole_binding_closures=0)
+def final_state_assertions(s):
+ """Pure actual-clean/documentary-push predicate, exercised by hostile fixtures."""
+ need(s['campaign']==C and s['successor_campaign']==NEXT,'Wrong campaign')
+ for k in ['clean_tree','actual_clean_receipt_verified','complete_successor_verified','documentary_receipt_committed','baseline_is_ancestor','synthesis_is_ancestor']:
+  need(s[k]is True,'Missing final condition: '+k)
+ need(type(s['head'])is str and re.fullmatch('[0-9a-f]{40}',s['head'])is not None,'Malformed HEAD')
+ need(s['head']==s['upstream_head']==s['remote_head'],'HEAD/upstream/actual remote differ')
+ zero(s,'final state')
+ return dict(campaign_scope_achieved=True,goal_scope_achieved=True,eligible_for_tool_goal_completion=True,goal_complete=False,automatic_promotions=0)
+def artifact_sizes(base):
+ """Current changed/untracked artifacts plus every newly committed blob."""
+ changed=subprocess.check_output(['git','diff','--no-renames','--name-only','-z',base],cwd=R)+subprocess.check_output(['git','ls-files','-o','--exclude-standard','-z'],cwd=R)
+ files=[]
+ for b in set(changed.split(b'\0')):
+  if not b:continue
+  name=b.decode();p=R/name
+  if p.is_file():files.append(dict(path=name,bytes=p.stat().st_size))
+ obj=subprocess.check_output(['git','rev-list','--objects',base+'..HEAD'],cwd=R).splitlines();names={line.split(b' ',1)[0].decode():line.split(b' ',1)[1].decode(errors='replace')if b' 'in line else ''for line in obj}
+ blobs=[]
+ if names:
+  proc=subprocess.run(['git','cat-file','--batch-check=%(objectname) %(objecttype) %(objectsize)'],cwd=R,input='\n'.join(names)+'\n',text=True,capture_output=True,check=True)
+  for line in proc.stdout.splitlines():
+   oid,kind,size=line.split()
+   if kind=='blob':blobs.append(dict(oid=oid,path=names[oid],bytes=int(size)))
+ need(all(x['bytes']<CAP for x in files+blobs),'Artifact or committed blob exceeds decimal100MB')
+ return dict(status='PASS',decimal_byte_cap=CAP,current_changed_and_untracked_files=len(files),committed_new_blobs=len(blobs),largest_current=sorted(files,key=lambda r:r['bytes'],reverse=True)[:12],largest_committed=sorted(blobs,key=lambda r:r['bytes'],reverse=True)[:12],scope='All current changes and untracked files plus every newly reachable committed blob since baseline, including subsequently deleted blobs.')
+def public_review_counts(public,new_ids,publication):
+ zero(public,'public review');need(public['status']=='PASS','Actual public validation did not pass')
+ need(public['aliases_equal_published_snapshots']is True and public['published_manual_and_config_unchanged']is True,'Published manual/config changed')
+ need(type(public['literal_fenced_commands'])is int and public['literal_fenced_commands']>0,'No literal manual command checked')
+ calls=public['checked_invocations'];need(calls and all(r['passed']is True for r in calls),'Public invocation failure')
+ for r in calls:
+  need(type(r['returncode'])is int and type(r.get('command'))in(str,list),'Public invocation command/exit required')
+  need(all(type(r.get(k))is dict and {'path','bytes','sha256'}<=r[k].keys()for k in ['input','output']),'Public invocation input/output pins required')
+ successes={r['service_id']for r in calls if r['returncode']==0}
+ need(new_ids<=successes,'Some new service has no successful actual public invocation')
+ manual=public['manual_commands'];need(len(manual)>=public['literal_fenced_commands']and all(r['passed']is True and r['returncode']==r['expected_returncode']for r in manual),'Literal manual command failure')
+ expected=dict(total=publication['cumulative_reviewed_records'],scoped_results=publication['cumulative_scoped'],pending_questions=publication['cumulative_pending'])
+ need(public['reviewed_library']==expected,'Actual public written-library counts differ')
+ return dict(public_runtime_invocations=len(calls),literal_manual_commands=public['literal_fenced_commands'])
+def checked_pin_tree(x):
+ if type(x)is dict:
+  if {'path','bytes','sha256'}<=x.keys():need(pin(x['path'])=={k:x[k]for k in ['path','bytes','sha256']},'Changed final pinned input: '+x['path'])
+  for v in x.values():checked_pin_tree(v)
+ elif type(x)is list:
+  for v in x:checked_pin_tree(v)
+def verified_validation():
+ x=read(VALIDATION);need(x['status']=='PASS-WITH-EXPLICIT-GUARDS'and x['goal_complete']is False,'Invalid campaign validation');checked_pin_tree(x);return x
+
+def validate():
+ need(__debug__,'Use ordinary Python');validate_input_versions(R)
+ b=read(BASELINE);capture=load_capture();validate_baseline(b,capture)
+ need(b['repository_commit']=='fb440e5f4f9f35795e34fca50454017b72c73062','Wrong Theory388 baseline')
+ selected=read(input_path('selected_records'));contract=read(D+'publication-contract-v1.json');pub=read('theory388-scoped-math-publication-v1.json')
+ lifecycle=read(input_path('local_debt_lifecycle'));con=read(D+'continuity-conservation-v1.json')
+ closure=read(D+'official-closure-check-v1.json');successcheck=read(D+'official-successor-check-v1.json')
+ local=read(D+'local-binding-completion-v1.json');review=read(LOCAL_REVIEW)
+ need(any(p.get('path')==LOCAL_REVIEW and p==pin(LOCAL_REVIEW)for p in local['evidence']),'Root completion must pin exact independent review')
+ partition=exact_partition(read_pinned(R,b['local_debt_lifecycle']),lifecycle,read_pinned(R,b['operative_binding_view']),read_pinned(R,con['operative_view']),local,review,read(input_path('residual_decisions')))
+ need(partition==dict(parents=63,facets=556,bindings=2290,completed_inputs=94,new_whole_binding_closures=0),'Campaign binding scope changed')
+ for key in ['parents','facets','bindings','completed_inputs']:need(partition[key]==b['counts'][key],'Baseline count mismatch: '+key)
+ for x,name in [(selected,'selected'),(contract,'contract'),(pub,'publication'),(con,'conservation'),(closure,'official closure'),(successcheck,'official successor')]:zero(x,name)
+ need(closure['status']==successcheck['status']==con['status']=='PASS','Official coverage/successor/conservation check failed')
+ pending=closure['pending'];need(len(pending)==len(set(pending))==63 and set(pending)=={r['commitment_id']for r in read(SUCCESSOR)['questions']},'Pending parent exact set differs')
+ need(successcheck['pending']==63 and successcheck['all_pending_in_scope']is True,'Successor omits pending parents')
+ need(closure['attempted']==con['partial_attempts']==63,'Official attempted count differs')
+ need(con['opening_events']==b['ledger_events']==2181 and con['closing_events']==con['opening_events']+con['partial_attempts']+con['change_events'],'Ledger event accounting differs')
+ need(con['inherited_contexts']==con['successor_contexts']==b['counts']['contexts']==5307,'Context conservation differs')
+ need(con['literal_actions_preserved']==b['counts']['source_actions']==46 and con['ledger_prefix_preserved']is True and con['all_context_prefixes_preserved']is True,'Source/context conservation differs')
+ need(con['successor_bindings']==2290 and con['successor_facets']==556 and con['completed_local_bindings']==94,'Successor partition count differs')
+ ids=[r['id']for r in selected['records']];need(len(ids)==len(set(ids))==contract['record_count']==pub['scoped_mathematical_records']==lifecycle['new_completed_scoped_clauses']==62,'Scoped record counts differ')
+ need(selected['root_adjudicated']is True and contract['root_adjudicated']is True,'Root publication admission missing')
+ need((pub['cumulative_reviewed_records'],pub['cumulative_scoped'],pub['cumulative_pending'])==(928,683,245),'Written atlas totals differ')
+ registry=read('atlas-deltas/theory388/checked-source-services-v1.json');old=read_pinned(R,b['checked_services']);rows=registry['services'];oldrows=old['services']
+ need(rows[:len(oldrows)]==oldrows and len(oldrows)==134,'Inherited service prefix changed')
+ need(len(rows)==len({r['id']for r in rows})==pub['total_checked_services']==155,'Service totals differ')
+ need(len(rows)-len(oldrows)==pub['new_checked_services']==contract['new_checked_services']==21,'New service total differs')
+ need(registry['receiver_qualifications']==old['receiver_qualifications']and registry['required_qualification_service_ids']==old['required_qualification_service_ids'],'Inherited service qualifications changed')
+ public=read(PUBLIC);pc=public_review_counts(public,{r['id']for r in rows[len(oldrows):]},pub);need(public['checked_services_discovered']==len(rows),'Public service discovery count differs');checked_pin_tree(public)
+ cfg=read('theory388-search-current-v1.json');need((R/'search-current.json').read_bytes()==(R/'theory388-search-current-v1.json').read_bytes()and(R/'search-manual.md').read_bytes()==(R/'theory388-search-manual-v1.md').read_bytes(),'Live aliases differ')
+ sys.path.insert(0,str(R/'apoly'));from checked_source_service_qualified import load as load_checked
+ admitted,_,_,_=load_checked(str(R/'search-current.json'));need(admitted==rows,'Actual public qualified loader differs from current registry')
+ need(cfg['runtime_revision']['native_rules']==427 and cfg['runtime_revision']['native_interfaces']==439,'Native installation changed')
+ need(pub['new_native_rules']==pub['new_native_interfaces']==contract['new_native_rules']==contract['new_native_interfaces']==0,'Unreviewed new native installation')
+ runtime=read('campaign-code/theory388/review-runtime/review-v1.json');need(runtime['status']=='PASS'and runtime['new_services']==21 and runtime['total_services']==155,'Fresh runtime review differs')
+ effort=read(effort_path());zero(effort,'effort');need(effort['status']=='PASS','Effort reconciliation failed')
+ frac=Fraction(effort['protected_fraction']);need(frac==Fraction(str(effort['protected_implementation_units']))/Fraction(str(effort['total_substantive_units']))and frac>=Fraction(effort['minimum_fraction'])>=Fraction(1,4),'Paper-to-execution allocation differs/below25%')
+ halo=read('halo-deltas/theory388/manifest.json');need(set(halo['clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}and halo['hard_gates_closed']==0,'Halo clients or gate authority changed')
+ trajectory=read('campaign-code/theory388/review-runtime/trajectory/evaluation-v1.json');need(trajectory['status']=='PASS'and not trajectory['training_performed']and not trajectory['learned_model_used']and trajectory['training_effective_sample_size']==0 and trajectory['reinforcement_readiness']is False,'Trajectory readiness boundary changed')
+ need(len(trajectory['policy_results'])>=2 and len({json.dumps(p['checker_budget_per_question'])for p in trajectory['policy_results'].values()})==1,'Unequal trajectory checker budgets')
+ need(trajectory['interval_budget_boundary']['unbudgeted_comparison_helper_executed']is False,'Unbudgeted helper counted as interval trajectory')
+ portfolio=read(input_path('successor_portfolio'));need(len(portfolio['tests'])==59 and len({t['id']for t in portfolio['tests']})==59,'Successor test identity count differs')
+ oldtests=read_pinned(R,b['successor_test_portfolio'])['tests'];oldids={t['id']for t in oldtests};carried={i for t in portfolio['tests']for i in t['predecessor_test_ids']};need(len(oldids)==57 and oldids<=carried,'Inherited successor test identities dropped');need({i for t in portfolio['tests']for i in t['inherited_original_ordinals']}==set(range(1,58)),'Original successor ordinal coverage differs')
+ successor=read(SUCCESSOR);need(successor['successor_campaign']==389 and successor['successor_opened']is False and successor['goal_complete']is False,'Successor opened or goal prematurely complete')
+ coverage=read(D+'complete-receiver-coverage-v1.json');need(coverage['root_adjudicated']is True and len(coverage['rows'])==2290,'Root binding investigation coverage missing')
+ need(unique_pairs(coverage['rows'],'prospective binding coverage',True)==unique_pairs(read_pinned(R,b['operative_binding_view'])['operative_pairs'],'opening pairs'),'Binding investigation exact set differs')
+ ledger=(R/'discovery-frontier/commitments-v1.jsonl').read_bytes();prefix=b['ledger_prefix'];need(sha256(ledger[:prefix['bytes']]).hexdigest()==prefix['sha256']and len(ledger.splitlines())==con['closing_events'],'Ledger prefix/event count differs')
+ opening=read('discovery-frontier/manifest-v'+str(capture['next_manifest_version'])+'.json');need(opening['event_prefix']==b['ledger_prefix'],'Opening frontier prefix differs')
+ need(subprocess.run(['git','merge-base','--is-ancestor',b['repository_commit'],'HEAD'],cwd=R).returncode==0,'Baseline is not ancestor')
+ sizes=put(D+'final-artifact-size-check-v1.json',artifact_sizes(b['repository_commit']))
+ paths=dict(baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=input_path('reviewed_mathematics'),root_adjudication=D+'mathematical-adjudication-v1.md',publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json',local_debt=input_path('local_debt_lifecycle'),residual_handoff=input_path('residual_handoff'),protected_effort=effort_path(),publication='theory388-scoped-math-publication-v1.json',search='theory388-search-current-v1.json',manual='theory388-search-manual-v1.md',checked_services='atlas-deltas/theory388/checked-source-services-v1.json',source_context='theory388-source-context-manifest-v1.json',works='theory388-work-evidence-manifest-v1.json',halo='halo-deltas/theory388/manifest.json',trajectory='campaign-code/theory388/trajectory/manifest-v1.json',trajectory_evaluation='campaign-code/theory388/review-runtime/trajectory/evaluation-v1.json',successor=SUCCESSOR,successor_test_portfolio=input_path('successor_portfolio'),campaign_goal='theory388-goal-v1.json',local_completion=D+'local-binding-completion-v1.json',local_completion_review=LOCAL_REVIEW,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)))
+ out=dict(schema='Theory388CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',automatic_promotions=0,baseline_commit=b['repository_commit'],ledger_events=con['closing_events'],current_library=928,current_scoped=683,current_pending=245,scoped_records=62,checked_services_total=155,inherited_checked_services=134,new_checked_services=21,native_rules=427,native_interfaces=439,hard_gates_open=halo['hard_gates'],source_actions=46,successor_tests=59,successor_contexts=5307,**partition,paper_execution_fraction=str(frac),**pc,canonical_checker_receipts=trajectory['canonical_execution_count'],symbolic_trajectory_traces=trajectory['raw_trace_count'],training_ESS=0,readiness_gate=False,all_individual_artifacts_under100MB=True,final_size_check=sizes,coverage_authority='2290 receiver-specific bounded prospective investigations and retained residuals; not2290 independent mathematical executions or parent closures.',recurring_lanes=dict(blind='Fresh all-four-client blind packet before corpus',conditioned='Receiver-local stress, all15hard gates open',corpus='Fresh source/adaptor/surprise roles, read-only mirrors; protected effort reconciled',trajectory='Fresh equal-budget symbolic environment evaluation; no training or predictive holdout gain',unchanged='134 inherited services and427/439native installation retained',deferred='Original geometric/analytic/native producer and whole-binding debt stays in complete59test successor'),goal_complete=False,enclosing_goal_still_active=True,requested_campaign_count=1,successor_campaign=NEXT,**{k:pin(p)for k,p in paths.items()})
+ print(json.dumps(dict(status=out['status'],validation=put(VALIDATION,out))))
+
+def prepare_closure():
+ v=verified_validation();capture=load_capture();commits=git('rev-list','--reverse',read(BASELINE)['repository_commit']+'..HEAD').splitlines();need(len(commits)>=3,'Coherent phase commits required')
+ closure=put('theory388-closure-v1.json',dict(schema='Theory388CampaignClosureGate-v1',status='Validated campaign scope; enclosing synthesis commit, actual clean observation and documentary push still required.',adjudicated_by='root',validation=pin(VALIDATION),full_successor=pin(SUCCESSOR),successor_instructions=pin('next-campaign-after-theory388-v1.md'),synthesis=pin('theory388-synthesis-v1.md'),semantic_phase_commits=commits,all_broad_original_parents_pending=True,complete_by_enclosing_synthesis_commit=True,actual_commit_and_clean_check_pending=True,automatic_promotions=0,goal_complete=False,enclosing_goal_still_active=True))
+ op='discovery-frontier/manifest-v'+str(capture['next_manifest_version'])+'.json';cp='discovery-frontier/manifest-v'+str(capture['next_manifest_version']+1)+'.json';manifest=read(op)
+ manifest.update(schema='ResearchFrontierManifest-v'+str(capture['next_manifest_version']+1),parent_manifest=pin(op),status='Validated Theory388 closure; actual clean documentary push pending; goal remains active.',event_count=v['ledger_events'],event_prefix=pin('discovery-frontier/commitments-v1.jsonl'),executed_scope=pin('campaign-code/theory388/executed-scope-v1.json'),successor=pin(SUCCESSOR),new_completed_scoped_clauses=v['scoped_records'],closure=closure,complete_campaign_claimed=False,closure_validation=pin(VALIDATION),goal_complete=False)
+ mp=put(cp,manifest);pointer=read('research-frontier-current.json')
+ refs={'root_input_versions':D+'input-versions-v1.json','active_execution_scope':'campaign-code/theory388/executed-scope-v1.json','active_publication':'theory388-scoped-math-publication-v1.json','checked_source_services':'atlas-deltas/theory388/checked-source-services-v1.json','commitment_scope':SUCCESSOR,'complete_new_discovery_frontier':'theory388-discovery-backlog-v1.json','current_blind_adjudication':'campaign-code/theory388/blind/root-adjudication-v1.json','current_local_debt_lifecycle':input_path('local_debt_lifecycle'),'current_manual':'theory388-search-manual-v1.md','current_receiver_coverage':D+'complete-receiver-coverage-v1.json','current_residual_handoff':input_path('residual_handoff'),'current_trajectory':'campaign-code/theory388/trajectory/manifest-v1.json','final_root_adjudication':'theory388-commitment-adjudication-v1.json','operational_search':'theory388-search-current-v1.json','protected_effort':effort_path(),'scope':'next-campaign-after-theory388-v1.md','current_synthesis':'theory388-synthesis-v1.md','current_validation':VALIDATION,'current_manual_validation':PUBLIC}
+ for key in ['current_scope_qualification','current_search_deployment_repair']:
+  if key in pointer:pointer['inherited_theory387_'+key]=pointer.pop(key)
+ pointer.update({k:pin(p)for k,p in refs.items()});pointer.update(frontier_manifest=mp,campaign_closure=closure,campaign_goal=pin('theory388-goal-v1.json'),requested_campaign_count=1,active_campaign_status='validated-awaiting-clean-closure',status='Theory388 validated; complete Theory389 scope conserved. Clean synthesis observation and documentary push remain.',next_campaign_opened=False,campaign_scope_achieved=False,goal_scope_achieved=False,goal_complete=False,enclosing_goal_still_active=True,validate='python3 apoly/research_commitments.py validate --scope '+SUCCESSOR)
+ put('research-frontier-current.json',pointer,mutable=True);print(json.dumps(dict(status='CLOSURE-READY',closure=closure,goal_complete=False)))
+def observe_clean():
+ status=git('status','--porcelain');need(not status,'Working tree is not clean');verified_validation();head=git('rev-parse','HEAD');path='campaign-code/theory388/actual-clean-closure-v1.json';need(not(R/path).exists(),'Actual clean receipt already exists; inspect rather than rewrite')
+ receipt=put(path,dict(schema='ActualCleanCampaignClosure-v1',campaign=C,clean_tree=True,status_porcelain=status,synthesis_commit=head,observed_utc=datetime.now(timezone.utc).isoformat(),validation=pin(VALIDATION),closure=pin('theory388-closure-v1.json'),complete_successor=pin(SUCCESSOR),next_campaign_unopened=True,automatic_promotions=0,goal_complete=False,enclosing_goal_still_active=True,documentary_commit_and_regular_push_still_required=True))
+ pointer=read('research-frontier-current.json');pointer.update(active_campaign_status='actual-clean-closed',status='Actual clean Theory388 synthesis observed; documentary commit, ordinary push and actual remote equality still required. Theory389 unopened.',actual_clean_closure=receipt,actual_Theory388_clean_closure=receipt,next_campaign_opened=False,campaign_scope_achieved=True,goal_scope_achieved=False,goal_complete=False,enclosing_goal_still_active=True);put('research-frontier-current.json',pointer,mutable=True)
+ print(json.dumps(dict(status='ACTUAL-CLEAN-CLOSURE-OBSERVED',receipt=receipt,synthesis_commit=head,goal_complete=False)))
+def verify_final():
+ need(not git('status','--porcelain'),'Working tree is not clean');v=verified_validation();path='campaign-code/theory388/actual-clean-closure-v1.json';a=read(path)
+ need(a['campaign']==C and a['clean_tree']is True and a['validation']==pin(VALIDATION)and a['closure']==pin('theory388-closure-v1.json')and a['complete_successor']==pin(SUCCESSOR),'Actual clean receipt differs')
+ need(read(D+'official-closure-check-v1.json')['status']==read(D+'official-successor-check-v1.json')['status']=='PASS'and v['successor']==pin(SUCCESSOR),'Official successor/closure differs')
+ head=git('rev-parse','HEAD');upstream=git('rev-parse','@{upstream}');branch=git('symbolic-ref','--quiet','--short','HEAD');remote=git('config','--get','branch.'+branch+'.remote');merge=git('config','--get','branch.'+branch+'.merge')
+ need(remote and remote!='.'and merge.startswith('refs/heads/'),'Real tracked remote required');ls=git('ls-remote','--exit-code',remote,merge).splitlines();need(len(ls)==1,'Ambiguous remote branch');remote_head,remote_ref=ls[0].split();need(remote_ref==merge,'Remote ref differs')
+ committed=subprocess.check_output(['git','show','HEAD:'+path],cwd=R)==(R/path).read_bytes()
+ ancestor=lambda c:subprocess.run(['git','merge-base','--is-ancestor',c,head],cwd=R).returncode==0
+ s=dict(campaign=C,successor_campaign=NEXT,clean_tree=not git('status','--porcelain'),actual_clean_receipt_verified=True,complete_successor_verified=True,documentary_receipt_committed=committed,baseline_is_ancestor=ancestor(read(BASELINE)['repository_commit']),synthesis_is_ancestor=ancestor(a['synthesis_commit']),head=head,upstream_head=upstream,remote_head=remote_head,automatic_promotions=0)
+ result=final_state_assertions(s);artifact_sizes(read(BASELINE)['repository_commit'])
+ print(json.dumps(dict(schema='Theory388ActualFinalReadiness-v1',status='PASS',**s,**result,actual_clean_receipt=pin(path),validation=pin(VALIDATION),complete_successor=pin(SUCCESSOR),campaign_goal=pin('theory388-goal-v1.json'),remote=remote,remote_branch=merge,observed_utc=datetime.now(timezone.utc).isoformat(),tool_goal_mutations=0,repository_writes=0),sort_keys=True,indent=2))
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('stage',choices=['validate','prepare-closure','observe-clean','verify-final']);a=p.parse_args()
+ {'validate':validate,'prepare-closure':prepare_closure,'observe-clean':observe_clean,'verify-final':verify_final}[a.stage]()

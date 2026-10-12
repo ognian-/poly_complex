@@ -6,6 +6,7 @@ import json,sys
 R=Path(__file__).resolve().parents[3];D='campaign-code/theory388/';B=D+'root/'
 sys.path.insert(0,str(R/D/'publication-prep'))
 from input_versions_v1 import ROLE_STEMS
+from campaign_context_v1 import load_capture
 def read(p):return json.loads((R/p).read_bytes())
 def pin(p):
  b=(R/p).read_bytes();return dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
@@ -20,10 +21,11 @@ records=read(selection)['records'];groups=read(B+'work-groups-families-v1.json')
 coverage=read(B+'complete-receiver-coverage-v1.json')
 assert coverage['root_adjudicated'] and coverage['bindings']==2290
 portfolio=read(B+'successor-test-portfolio-v1.json');assert portfolio['root_adjudicated']
-assert read(D+'review-publication/local-binding-closure-review-v1.json')['status']=='PASS'
+binding_review=read(D+'review-publication/local-binding-closure-review-v1.json')
+assert binding_review['recommendation']=='PRESERVE-EXACT-COMPLETED-PREFIX' and binding_review['new_whole_binding_closures']==0
 registry=read('atlas-deltas/theory388/checked-source-services-v1.json')
 assert len(registry['services'])==155 and registry['root_adjudicated']
-capture=read(D+'continuity-prep/predecessor-capture-v1.json')
+capture=load_capture()
 rows=[
  ('integral primary',24,8,D+'integral-history/effort-accounting-v1.json','Root caps10 claimed paper units at8, excluding context-only higher-weight/polygraph attribution'),
  ('analytic primary','45/2','25/2',D+'analytic/effort-v1.json','Declared changed law, source and receiver implementation'),
@@ -34,7 +36,8 @@ rows=[
  ('root mathematics',18,4,B+'root-effort-v1.json','Only constrained positive Schur and signature-aware Nomizu/Ricci adaptations receive source credit'),
  ('fresh blind benchmark and surprise',3,0,D+'blind/seal-v1.json','Bounded sentinels and rounding obstruction; no literature credit'),
  ('runtime and trajectory',6,0,D+'review-runtime/effort-v1.json','Changed contracts and actual typed evaluation; no literature credit'),
- ('literal missing-producer investigations',6,0,D+'continuity-review/summary-v1.json','Prospective availability investigations; no construction or paper credit'),
+ ('independent integration audit',3,0,D+'review-publication/effort-v1.json','Source-to-record distinctions and literal receiver authority checks; no paper implementation credit'),
+ ('literal missing-producer investigations',6,0,D+'continuity-review/summary-v3.json','Prospective availability investigations; no construction or paper credit'),
  ('complete successor research planning',3,0,D+'successor-review/summary-v1.json','Concrete changed mathematical tests; no paper credit')]
 put(B+'root-effort-v1.json',dict(schema='Theory388RootSubstantiveEffort-v1',estimated_total=18,estimated_paper_implementation=4,
  unit='Retrospective substantive task unit, not wall-clock measurement or evidence/sample count',
@@ -61,7 +64,7 @@ halo=dict(clients=['classical-hodge','categorical-kahler','discrete-lie','conden
  'Categorical Kahler: explicit resonant doublecovers and lowerMC slots; actual reducible nonseparating theta stabilitywall and proper supportedRees specialization. Complete diskcounts, orientations, quiltresponse and marked/unmarked targetcomparison remain.',
  'Discrete Lie: integral Heisenbergbar3cycle, actualvaryingmetric, Ricciflow and changed-scale finitecover heatidentity. Original Work2commutator map fails; full buildingboundary/arithmeticity and original generatortransport remain.',
  'Condensed perfectoid: perfect-scalar tensor/Roos exchange on specified solidpro-system hascontractible exchangecone, distinctfromoriginalnonzerocomparisoncone. ActualAinfbasechange and analyticcompletion remainmissing.'])
-put(B+'record-assembly-input-v1.json',dict(root_adjudicated=True,automatic_promotions=0,**groups,source_context=source,halo=halo))
+put(B+'record-assembly-input-v1.json',dict(**groups,source_context=source,halo=halo))
 put(B+'publication-contract-v1.json',dict(record_count=len(records),coordinate_count=len(read(B+'coordinate-specs-v1.json')['coordinates']),work_count=len(groups['work_groups']),
  first_work_number=42033,new_checked_services=21,new_native_rules=0,new_native_interfaces=0,new_exact_local_discharges=0,current_historical_pending_records=245,current_locally_completed_historical_questions=1,
  root_adjudicated=True,automatic_promotions=0,coverage_field_precedence=pin(B+'coverage-field-precedence-v1.json')))

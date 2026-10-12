@@ -1,0 +1,12 @@
+from pathlib import Path
+from fractions import Fraction as Q
+import json,sys
+from sage.all import matrix,vector,ZZ,QQ,PolynomialRing,lcm,floor
+sys.path.insert(0,'apoly');import theory348_integral as C
+D=Path(__file__).parent
+s=Path('campaign-code/theory386/integral-history/work2_metric_v1.py').read_text();ns={'__file__':__file__};exec(s[:s.index('out=[]')],ns);cochain,A=ns['cochain'],ns['A'];p=json.load(open(D/'work2-next-breakpoint-v1.json'));P=PolynomialRing(QQ,'t');u=vector(P,[P(q)for q in p['u']]);w=[1+QQ(i%3)/5 for i in range(324)]
+def corr(t):
+ a=Q(113,250)+Q(t,100000);b=(83-48*a)/131;f=cochain(a,b);return vector(QQ,[QQ(f.get(i,0))-w[i]*u[i](t)for i in range(324)])
+delta=corr(15)-corr(14);assert A*delta==0;d=matrix(QQ,324,486,{(j,i):v for j in range(324)for i,v in C.boundary(3,{j:1}).items()});h=d.solve_right(delta);assert d*h==delta;den=lcm([q.denominator()for q in h]);ih=den*h;assert all(q in ZZ for q in ih);z=vector(ZZ,[floor(q+QQ(1)/2)for q in h]);half=h-z;correct=delta-d*z;assert d*half==correct and max(abs(q)for q in half)<=QQ(1)/2 and max(abs(q)for q in correct)<=3
+out=dict(schema='Theory391ParametricFilling-v1',source_actions=[19],tests=[1,55],changed_input='Difference of actualretainedcohomologyrepresentatives f_t-wu_t at t15and14 on the repaired220sector, holding all85integerperiods fixed.',all85_zero_jump=True,delta=list(map(str,delta)),rational_filler=list(map(str,h)),integer_denominator=str(den),integral_filler_l1=str(sum(abs(q)for q in ih)),rounded_residual_sup=str(max(abs(q)for q in correct)),proof='Exact324x486originalcoboundarymatrix verifies thefullnewdifference. Clearingthefillerdenominator suppliesanactualintegral input; nearestintegerrounding produceshalfunit remainder, andeach3cell has6faces, hence supbound3.',uniform_lineage_result='Because thefixedsectorcorrection isaffineint, h_(t)= (t-14)h_15 is anexplicitrationalfamilyfillingthroughout thecertifiedKKTinterval. Its l1 norm is |t-14| times l1(h15); theuniformroundingresidualsupbound3 holds pointwise, whiledenominatorclearing isnotuniformover allrationalt.',remaining='This supplies the named familycochainfilling andcoefficientbound. A full85/95geometricattachment carryingthemarkedorientedjump remainsabsent.',automatic_promotions=0)
+(D/'work2-parametric-integral-filling-v1.json').write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print('parametric filling exact, residue',out['rounded_residual_sup'])

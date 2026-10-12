@@ -1,0 +1,58 @@
+\vspace{2mm}
+
+\subsection{Lagrange multiplier method}
+
+For each fixed $i$, we find the minimum of $Q_i$ under the constraint $\sum_j t_j = s$ and $\sum_j S_j t_j = 0$.
+
+
+\begin{prop}[Exact constrained minimization]
+\label{prop:schur}
+Fix $\kappa\in\mathcal{P}_p$ and $i \in \{1, \ldots, n\}$. For $I \in \mathcal{I}_p$, let $\mathbf{1}_I \in \mathbb{R}^n$ be its indicator vector. Let $\mathcal{B} \in \mathbb{R}^{N \times n}$ be the $p$-subset incidence matrix, whose row indexed by $I$ is $\mathbf{1}_I^T$, and set
+\begin{gather*}
+M_i = \mathcal{B}^T \mbox{diag}\Big( \lambda_I^{-2} \Big) \mathcal{B}
++ 2 \mbox{diag}(d_1, \ldots, d_n), \\
+d_i = 0, \qquad
+d_j = \sum_{\substack{K \subset \{1, \ldots, n\} \setminus \{i,j\} \\ |K| = p - 1}}
+\frac{1}{\lambda_{K \cup \{i\}} \lambda_{K \cup \{j\}}}   \qquad  j \neq i.
+\end{gather*}
+Then $M_i \in \mbox{Sym}(n)$ is positive definite and $Q_i = t^T M_i t$. If the components of $\kappa$ are not all equal, put
+\[
+\mathsf U = \left(
+              \begin{array}{ccc}
+                1 & \cdots & 1 \\
+                S_1 & \cdots & S_n \\
+              \end{array}
+            \right)^T, \quad
+            c = \binom{1}{0}, \quad
+\mathsf G_i = \mathsf U^T M_i^{-1} \mathsf U.
+\]
+The matrix $\mathsf G_i$ is positive definite, and
+\begin{equation}
+\mathcal{Q}_i := \min_{\substack{\sum_j t_j = 1, \\ \sum_j S_j t_j = 0}} Q_i
+= c^T \mathsf G_i^{-1} c, \qquad
+t_*(s) =  s M_i^{-1} \mathsf U \mathsf G_i^{-1} c.
+\label{eq:schur}
+\end{equation}
+For every $t$ satisfying $\sum_j t_j = s$ and $\sum_j S_j t_j = 0$,
+\begin{equation}
+Q_i = \mathcal{Q}_i s^2 + \big( t - t_*(s) \big)^T M_i \big( t - t_*(s) \big).
+\label{eq:schur-remainder}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Applying Lagrange multiplier method, we obtain the constrained minimum and the quadratic remainder; compare \cite[Theorem~4.22]{Sui2026}.
+
+
+If $\mathcal{B} t = 0$, comparison of two $p$-sets differing only by the replacement of $i$ with $j$ gives $t_i = t_j$. Such pairs of sets exist because $p \leq n-1$. Hence all components of $t$ are equal. Since their sum over any $p$-set is zero, every component vanishes. Thus $\mathcal{B}$ has full column rank and $M_i > 0$.
+
+By \eqref{eq:a-difference}, all $S_i$ coincide if and only if all $\kappa_i$ coincide. Consequently the columns of $\mathsf U$ are independent when $\kappa\notin\mathbb{R} \mathbf{1}$, and $\mathsf G_i > 0$. The displayed minimizer satisfies $\mathsf U^T t_*(s) = s c$ and $M_i t_*(s) \in \mbox{range} \mathsf U$. Therefore the cross term vanishes when $t - t_*(s)$ lies in $\ker \mathsf U^T$, proving \eqref{eq:schur-remainder} and \eqref{eq:schur}.
+\end{proof}
+
+When $\kappa \in \mathbb{R} \mathbf{1}$, $\mathsf G_i^{-1}$ and $\mathcal{Q}_i$ are undefined. The coercivity estimates below are stated directly for $Q_i$ on the constraint space and remain valid at such vectors.
+
+Proposition \ref{prop:schur} proves that the minimum is attained, a fact used to establish strictness in Proposition \ref{prop:universal}. Sections~\ref{sec:universal} and~\ref{sec:directional} prove the quantitative bounds needed for uniform global curvature estimate directly, without evaluating the inverse matrices in \eqref{eq:schur}.
+
+
+
+\vspace{4mm}

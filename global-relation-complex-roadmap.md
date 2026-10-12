@@ -10235,3 +10235,29 @@ every parent, facet, binding and source action, adds the executed Q-process
 paper connection, and consumes every new result. All recurrent lanes ran;
 resource-stopped blind native calls are recorded as such. No broad parent or
 standing benchmark gate closes. The five-campaign goal remains active.
+
+## Theory392 — compatible metrics and actual phase/cycle comparisons
+
+[Theory392](theory392-synthesis-v1.md), third of five authorized campaigns,
+adds 71 scoped records, 33 coordinates and four callable services. The reviewed
+library reaches 1,212 records and 186 services; native dispatch stays 430/440.
+Retained split-compatible metrics repair finite section composition, and a
+joint full-matrix repair preserves the declared flat adjoint. Periodic Haar
+gluing exposes nonprimitive scale lattices while a chosen integral section
+preserves H1. Actual recorder connectors and phase/PF paths now support a
+state-preserving relative-gauge expectation with central index 5I.
+
+The geometric compiler distinguishes exact67 integral Chow torsion from equal
+rational cycles and gains actual denominator11/33 rational retractions and a
+coprime C13×CM11 integral projector. Characteristic-zero quotient parity,
+saturated Kummer marking and the wrong-type CM19 donor obstruction sharpen
+the next original-target tests. H1 maps, full fixed-lattice action, geometric
+membership and integral special-fibre saturation remain explicit obligations.
+
+Actual spherical prisms and normalized higher fillers replace earlier shadows;
+the chosen degree-seven comparison is nullhomotopic. Exact quadratic PB forms
+and complete complex subordination advance analytic execution, with original
+state/core and initial entropy limits retained. The [complete71-test successor](next-campaign-after-theory392-v1.md)
+consumes these findings, all46 literal sources and13 supplements, and every
+historical commitment. All recurrent lanes ran; no broad parent or benchmark
+gate closes. The five-campaign goal remains active.

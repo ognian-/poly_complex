@@ -269,16 +269,20 @@ def main():
     assert not any('{'+key+'}' in manual for key in ['total','scoped','pending','new_records','new_services','services'])
     assert 'current_atlas_search_qualified.py' in manual and 'checked_source_service_qualified.py' in manual
     baseline = read('theory386-baseline.json')
-    changed = subprocess.check_output(['git', 'diff', '--name-only', '-z', baseline['repository_commit']], cwd=ROOT)
-    changed += subprocess.check_output(['git', 'ls-files', '-o', '--exclude-standard', '-z'], cwd=ROOT)
-    files = sorted({path.decode() for path in changed.split(b'\0') if path})
-    deletions = subprocess.check_output(['git','diff','--diff-filter=D','--name-only',baseline['repository_commit']],cwd=ROOT)
-    assert not deletions, 'Historical tracked files were deleted'
+    # Name/status is sufficient here. Disable rename similarity, which can
+    # otherwise diff enormous immutable JSON lines solely to classify paths.
+    changes = subprocess.check_output(['git','diff','--no-renames','--name-status','-z',baseline['repository_commit']],cwd=ROOT)
+    fields = [value for value in changes.split(b'\0') if value]
+    assert len(fields) % 2 == 0
+    statuses = list(zip(fields[0::2],fields[1::2]))
+    assert all(status not in {b'D',b'U'} for status,_ in statuses), 'Tracked deletion or unresolved path'
+    untracked = subprocess.check_output(['git','ls-files','-o','--exclude-standard','-z'],cwd=ROOT)
+    files = sorted({path.decode() for _,path in statuses} | {p.decode() for p in untracked.split(b'\0') if p})
     for path in files:
         historical = re.match(r'(?:campaign-code|atlas-deltas|halo-deltas)/theory([0-9]+)(?:/|-)',path)
         assert not historical or int(historical[1]) >= 386, ('Historical campaign bytes changed',path)
     protected_operators = ['apoly/checked_source_service.py','apoly/reviewed_frontier.py','apoly/current_atlas_search.py']
-    assert not subprocess.check_output(['git','diff','--name-only',baseline['repository_commit'],'--',*protected_operators],cwd=ROOT)
+    assert not (set(files) & set(protected_operators))
     sizes = [(path, (ROOT/path).stat().st_size) for path in files if (ROOT/path).is_file()]
     assert all(size < 100_000_000 for _, size in sizes)
     assert all(not path.endswith(('.pyc', '.pyo')) and '__pycache__' not in Path(path).parts for path, _ in sizes)

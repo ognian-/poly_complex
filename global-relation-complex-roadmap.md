@@ -10068,3 +10068,41 @@ identify them. Protected implementation is 81/223 of estimated substantive
 effort. This completes the mathematical execution of the fifth requested
 campaign; actual clean closure and the chain audit are separately recorded.
 No sixth campaign is opened. Automatic promotions remain zero.
+
+
+## Theory386: actual producer maps, original domains and retained descent
+
+[Theory386](theory386-synthesis-v1.md) adds48 scoped results and21 callable
+services, giving803 reviewed records and109 services. Native rules/interfaces
+remain427/439. The full weight11 integral Moore image equals its rank942 kernel;
+Work2 gains the48a+131b=83 metric wall, complete retained fibres and an order18
+loss1 example. Nonzero signed sevenary, relative powers and derived-map witnesses
+strengthen the integral and retained-choice lines.
+
+CM11 gains a third saturated block, actual special Z3 divisors and signed
+integral TateH2 retractions. The generated C5 functional lattice has invariant
+degree image5Z, redirecting producer growth outside that lattice. CM15's historical
+even input vanishes; odd-input nonvanishing and common-cover rationalH1 are now
+explicit tasks. CM19 ample covers retain zero mixed periods. Abstract K3 graph
+indices and algebraic components still require actual marked objects/maps.
+Categorical brane kernels, theta walls and a flat Rees repair; building modules
+and history-coupled nilmanifolds; and finite solid Witt/Galois comparisons advance
+the other clients without closing any of their15 gates.
+
+OriginalPsi now has full-algebra weak-star sector/domain results. Diffuse
+logarithmic production is controlled for an explicit unbounded all-finite-Lp
+family, leaving arbitrary finite entropy open. Actual angular/coupled pinching,
+Clifford obstruction, CIR, Thorin and local Stein results retain exact receivers.
+Initialized history, actual ruled jets and retained log/power inverses provide
+new object/fold/EML inputs. The repaired outward-rounded Gamma DAG completes
+eight literal local tests; native primitive lowering and law maps stay separate.
+
+The [54-test successor](next-campaign-after-theory386.md) consumes all48 current
+clauses and50 inherited lineages across63 broad parents,556 operative facets,
+2290 live bindings,46 source actions and5307 contexts, retaining94 completed
+inputs. Cross-line metric/Gamma/RDIC, fold/poly/history, derived retraction and
+outside-lattice descent tests are explicit persistent obligations. Protected
+paper implementation is239/822 of estimated substantive effort. All34 current
+manual recipes passed. No successor campaign is opened and no automatic
+promotion occurs. Actual clean closure and live remote verification are
+recorded separately.

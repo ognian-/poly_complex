@@ -10145,3 +10145,37 @@ learned training remains gated with effective sample size0. The current v2 searc
 configuration repairs a literal service-admission schema tag; its failed initial
 deployment is retained separately. The mathematical contracts and native runtime
 are unchanged by that repair. Theory388 remains unopened.
+
+## Theory388: global optimal sections and actual integral obstructions
+
+[Theory388](theory388-synthesis-v1.md) adds 62 scoped clauses and 21 separately
+callable services. The reviewed library reaches 928 records and the service
+registry reaches 155; global native execution remains 427 rules and 439
+interfaces. Automatic promotions remain zero.
+
+The actual three-cancellation cube shows that composing local minimum-energy
+chain sections can be strictly worse than the global constrained optimum,
+despite remaining feasible. Work2 now has the exact two-parameter wall
+neighbourhood and marked metric profiles. The full declared CM11 order still
+has invariant theta-degree image 5Z, with an order-five retained-choice cocycle
+and fixed-to-coinvariant Smith obstruction. New curve producers must escape
+that completed family. Neither metric positivity nor rational averaging
+supplies integral equivariance, Chow descent or rational H1 marking.
+
+A primitive integral Heisenberg bar 3-cycle and the actual marked quotient
+metric/Ricci flow create concrete orientation and finite-cover heat-transfer
+tests. The covering has degree n^4. The correlated Gamma/period-chart source
+matches symbol and drift, while its locally symmetrizing density still needs
+a conservative domain realization. The critical-log Psi result controls the
+integrated high-spectrum tail; the remaining analytic guards stay open.
+K3 source-premise and Ext-inequality corrections are additive and explicit.
+
+The [complete 59-test successor](next-campaign-after-theory388-v1.md) consumes
+all new results, preserves every inherited test and all 63 parents, 556 facets,
+2290 live bindings, 46 source actions, 5307 contexts and 94 completed whole
+inputs. No broader binding closes. Source associations now distinguish
+mechanism execution, guard investigation, adjacent derivation and context;
+estimated protected implementation effort is 89/310. Prospective binding
+coverage is not a claim of 2290 independent constructions. All four benchmark
+clients, corpus roles and the symbolic trajectory evaluation ran; all 15
+benchmark gates remain open. Theory389 is planned and unopened.

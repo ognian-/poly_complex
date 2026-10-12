@@ -1,0 +1,59 @@
+{
+  "schema": "Theory385GeometryReviewedCheckedServices-v1",
+  "services": [
+    {
+      "id": "t385-geometry-k3-clifford-component-v1",
+      "name": "Exact K3 source Clifford component",
+      "implementation": {
+        "path": "campaign-code/theory385/root/k3_clifford_public_adapter_v1.py",
+        "bytes": 3277,
+        "sha256": "0e75983538d64e1d5c69a3f7c15d58c0c540dd72e0fe966591eab65728488275"
+      },
+      "environment": "sage",
+      "arguments": [
+        "--input",
+        "{input}"
+      ],
+      "input_schema": "Theory385K3CliffordPublicInput-v1",
+      "output_schema": "Theory385K3CliffordPublicOutput-v1",
+      "max_input_bytes": 16384,
+      "timeout_seconds": 300,
+      "positive_example": {
+        "path": "campaign-code/theory385/root/k3-clifford-positive-input-v2.json",
+        "bytes": 228,
+        "sha256": "4f330a2edcaa02577e14a0c447ec2bece41de674d5f71065b7062be71ca90525"
+      },
+      "changed_example": {
+        "path": "campaign-code/theory385/root/k3-clifford-changed-input-v2.json",
+        "bytes": 230,
+        "sha256": "ef0b1026c11dd860e2fa662267c374112326bda469bb735c84e847c870490c10"
+      },
+      "dependencies": [
+        {
+          "path": "campaign-code/theory385/geometry/k3_clifford_v1.py",
+          "bytes": 6556,
+          "sha256": "6f92d51e23c7b9d2752fb9235c8474368b5161f4117b24602428a2d0129d165d"
+        }
+      ],
+      "guards": [
+        "The parameter d constructs rational matrices; it does not construct an ample class of that square on a fixed K3.",
+        "Exact displayed identities and a 19-dimensional subspace are checked; full-kernel equality requires the separate source commutant argument.",
+        "Matrix archives are temporary. The returned digest is compared with the frozen primary archive for the positive and changed fixtures.",
+        "No controlled perfect complex, K3 specialization, global Hodge theorem or native source port is inferred."
+      ],
+      "evidence": [
+        {
+          "path": "campaign-code/theory385/geometry/primary-proofs-v1.md",
+          "bytes": 31629,
+          "sha256": "f34b0bce806fa177fbf5e8ad150e620e8bbf0407809f944893776d91f11ab41b"
+        }
+      ],
+      "automatic_promotions": 0,
+      "capability": "checked-instance",
+      "native_source_port": false
+    }
+  ],
+  "review_decision": "accept-proposed-checked-instance-with-timeout-normalization",
+  "root_admission_required": true,
+  "automatic_promotions": 0
+}

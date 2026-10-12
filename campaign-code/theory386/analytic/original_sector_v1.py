@@ -1,0 +1,9 @@
+"""Original-clock bounded remainder and explicit conditional sector constants."""
+from common_v1 import *
+def run(d):
+ if not isinstance(d,dict) or set(d)!={'schema','time_real','time_imag','doeblin_eta','doeblin_time','receiver'} or d['schema']!='Theory386OriginalSector-v1':raise ValueError('schema')
+ x,y,eta,tau=[rational(d[k]) for k in ['time_real','time_imag','doeblin_eta','doeblin_time']]
+ if not (0<x<=Q(1,2) and 0<abs(y)<=x and 0<eta<=Q(1,2) and 0<tau<=64) or d['receiver']!='original-Psi-full-algebra-complete-heat-deck':raise ValueError('actual original sector parameters')
+ Bnorm=2*(1+2/R(1).exp());K=R(2).sqrt()*(R.pi()**2/48+Bnorm).exp();M=8*K/(1-ri(eta))*(R(QQ(1)/2)+ri(tau)/(-(1-ri(eta)).log()));theta=(1/(2*R(1).exp()*M)).arcsin();z=C(B(ri(x)),B(ri(y)));ratio=R(B(ri(x/2)).gamma())/R(abs((z/2).gamma()));local=(abs(z)*B(Bnorm)).exp()*B(ratio)
+ return dict(status='checked-original-clock-sector-constants',clock_decomposition='Psi(lambda)=1/2 log(1+3lambda/4)+b(lambda)',bounded_remainder_operator_norm=enc(Bnorm),local_complex_time_operator_bound=enc(local),uniform_short_time_sector_pi_units='1/4, |z|<=1',short_time_bound=enc(K),global_derivative_bound=enc(M),global_complete_sector_angle_radians=enc(theta),global_semigroup_bound=2,resolvent_outside_angle_radians=enc(R.pi()/2-theta/2),global_resolvent_bound=enc(2/(theta/2).sin()),Doeblin_constants_are_supplied_quantitative_premises=True,actual_original_existence_proof='compact strictly positive geometric heat and deck heat relative to the exact fixed C[G] algebra, subordinated at positive times, give some eta,tau; the public supplied numeric pair is not certified by this algebraic constant calculation',actual_predual_domain='D(A1)=D(1/2 log(I+3L1/4)); A1=1/2 log(I+3L1/4)+bounded b(L1), and A=A1* on its dual domain',changed_clock=False,automatic_promotions=0)
+if __name__=='__main__':cli(run)

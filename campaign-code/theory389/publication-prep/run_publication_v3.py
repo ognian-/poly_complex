@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Plan first; --apply installs immutable artifacts. Activation is explicit."""
+import argparse
+import json
+import runpy
+from pathlib import Path
+import publication_io_v1 as io
+from preflight_v1 import validate, check_refs
+
+HERE=Path(__file__).resolve().parent
+SCRIPTS={'publish':'publish_scoped_math_v3.py','assemble':'assemble_records_v3.py',
+         'continuity':'finalize_continuity_v1.py'}
+
+
+def activate_aliases(aliases, apply=False):
+    """Precheck every expected alias; interrupted activation is repeatable."""
+    for alias,current,parent in aliases:
+        io.require(io.raw_bytes(alias) in (io.raw_bytes(parent),io.raw_bytes(current)),
+                   'Alias changed by another owner: '+alias)
+    if apply:
+        for alias,current,parent in aliases:
+            io.atomic_write(alias,io.raw_bytes(current))
+
+
+def activation(apply):
+    validate('activate')
+    required=['theory389-work-evidence-manifest-v1.json','theory389-source-context-manifest-v1.json',
+              'halo-deltas/theory389/manifest.json','campaign-code/theory389/trajectory/manifest-v1.json',
+              'campaign-code/theory389/root/continuity-conservation-v1.json',
+              'planning/after-theory389/scope-v1.json','campaign-code/theory389/executed-scope-v1.json']
+    for path in required:
+        io.require(io.exists(path),'Activation missing complete artifact: '+path)
+        # The complete scopes are checked by continuity, including exact old
+        # question preservation; traversing nested history again adds no claim.
+        if not path.endswith('scope-v1.json'):
+            check_refs(io.read(path))
+    conservation=io.read(required[4])
+    io.require(conservation['status']=='PASS','Continuity conservation did not pass')
+    successor=io.read(required[5])
+    io.require(not successor['goal_complete'] and not successor['goal_scope_achieved'], 'Publication activation cannot complete the standalone campaign goal')
+    ledger=io.raw_bytes(io.LEDGER)
+    io.require(len(ledger.splitlines())==conservation['closing_events'], 'Ledger does not match finalized event count')
+    io.require(successor['opening_prefix']==dict(bytes=len(ledger),sha256=io.sha256(ledger).hexdigest()), 'Finalized ledger prefix differs')
+    aliases=[('search-current.json','theory389-search-current-v1.json','theory388-search-current-v1.json'),
+             ('search-manual.md','theory389-search-manual-v1.md','theory388-search-manual-v1.md')]
+    # Both destinations prechecked; each rename atomic. An interruption between
+    # aliases is repaired by rerunning activate, never by rerunning continuity.
+    activate_aliases(aliases,apply)
+    return dict(status='ACTIVATED' if apply else 'ACTIVATION-DRY-RUN-PASS',aliases=[a for a,_,_ in aliases],goal_complete=False,automatic_promotions=0)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage',choices=[*SCRIPTS,'all','activate'])
+    parser.add_argument('--apply',action='store_true',help='Root-authorized installation after a successful full in-memory plan')
+    args=parser.parse_args()
+    io.require(__debug__,'Use ordinary Python; -O is unsupported')
+    io.ACTIVE=True
+    with io.publication_lock():
+        if args.stage=='activate':
+            result=activation(args.apply)
+        else:
+            stages=list(SCRIPTS) if args.stage=='all' else [args.stage]
+            for stage in stages:
+                runpy.run_path(str(HERE/SCRIPTS[stage]),run_name='__publication_stage__')
+            result=io.plan_summary()
+            if args.apply:
+                io.commit_plan()
+            result.update(status='INSTALLED-ALIASES-NOT-ACTIVATED' if args.apply else 'DRY-RUN-PASS',stages=stages)
+        print(json.dumps(result,indent=2))
+
+
+if __name__=='__main__':
+    main()

@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#d9d8d1">
+
+<title>Section 15.89 (0CQC): Rlim of modules&mdash;The Stacks project</title>
+
+<meta name="description" content="an open source textbook and reference work on algebraic geometry">
+
+<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+<link rel="stylesheet" type="text/css" href="/static/css/style.css">
+<link rel="stylesheet" type="text/css" href="/static/css/print.css">
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ['tex2jax.js'],
+    jax: ['input/TeX','output/HTML-CSS'],
+    TeX: {
+      extensions: ['AMSmath.js', 'AMSsymbols.js', '/static/XyJax/extensions/TeX/xypic.js'],
+      Macros: {
+        linebreak: ["", 1, ""],
+        },
+      TagSide: 'left'
+    },
+    tex2jax: {
+      inlineMath: [['$','$']],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+    },
+    'HTML-CSS': {
+    	scale: 100,
+	availableFonts: [],
+    }
+  });
+</script>
+
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js" integrity="sha384-crwIf/BuaWM9rM65iM+dWFldgQ1Un8jWZMuh3puxb8TOY9+linwLoI7ZHZT+aekW" crossorigin="anonymous"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+<link rel="stylesheet" type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" integrity="sha384-yBEPaZw444dClEfen526Q6x4nwuzGO6PreKpbRVSLFCci3oYGE5DnD1pNsubCxYW" crossorigin="anonymous">
+<script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js" integrity="sha384-cd07Jx5KAMCf7qM+DveFKIzHXeCSYUrai+VWCPIXbYL7JraHMFL/IXaCKbLtsxyB" crossorigin="anonymous"></script>
+
+<link rel="icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+<link rel="shortcut icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+
+
+  <script type="text/javascript" src="/static/js/toggle.js"></script>
+  <script type="text/javascript" src="/static/js/comments.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/easymde@2.0.1/dist/easymde.min.css" integrity="sha384-IRbzB9px0sfIx90vkN+geaX3F4LVcg/M+k5vmVkfjs5TnRX3MIhGS8Ma06ALKVYp" crossorigin="anonymous">
+  <script src="https://unpkg.com/easymde@2.0.1/dist/easymde.min.js" integrity="sha384-v06sb0t0ToY1YRtVlfD/GCGpIZ/QHYyeH2Gzjvr0ZJI62/50DIzT8XRgQ6JvptVu" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.css" integrity="sha384-8xTxM5sJRAUB0ckdBghB5am+aw+0kC5FfSUzMI+KI+UD8uBCNeSkdi8I1J4+Wjwu" crossorigin="anonymous">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.js" integrity="sha384-gE5xOW4MVOjJL1A2SbxwvQw/qet6h8Vdv06j3JQGhBW4d1H5hXYB12WsrUBgU439" crossorigin="anonymous"></script>
+
+
+</head>
+
+<body>
+<div class="container-fluid bounded">
+  <div id="first-bar" class="row topbar inner-top top">
+    <header class="col">
+      <h1><a href="/">The Stacks project</a></h1>
+    </header>
+
+    <nav id="header">
+      <ul id="quicklinks">
+        <li><a href="/bibliography">bibliography</a>
+        <li><a href="https://www.math.columbia.edu/~dejong/wordpress/">blog</a>
+      </ul>
+
+      <form id="quicksearch" action="/search">
+        <span id="search-icon"><img src="/static/images/search.svg"></span>
+        <input type="search" name="query" size="16" placeholder="keywords or a tag" value="">
+      </form>
+    </nav>
+  </div>
+
+  <nav id="second-bar" class="row topbar sticky-top">
+    
+      <ul class="col-11 col-sm-11 col-md-11 col-lg-12 col-xl-12" id="crumbs">
+        <li><a href="/browse">Table of contents</a></li>
+        
+  
+  
+    <li>Part <a href="/tag/0ELQ" data-tag="0ELQ">1</a>: Preliminaries
+    
+  
+    <li>Chapter <a href="/tag/05E3" data-tag="05E3">15</a>: More on Algebra
+    
+  
+    <li class="active">Section <a href="/tag/0CQC" data-tag="0CQC">15.89</a>: Rlim of modules
+    <span id="citation">(<a href="/tag/0CQC/cite">cite</a>)</span>
+  
+
+
+      </ul>
+    
+
+    
+      <div class="col-1 col-sm-1 col-md-1" id="burger">
+        <input type="checkbox" id="burger-input"></input>
+
+        <label id="burger-icon" for="burger-input">
+          <span id="top-bun"></span>
+          <span id="meat"></span>
+          <span id="bottom-bun"></span>
+        </label>
+
+        <div id="burger-content">
+          
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/07KV">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/0ALX">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  
+
+
+        </div>
+      </div>
+    
+
+    
+  </nav>
+
+  <div class="row" id="content">
+    <section id="main" class="col-xs-12 col-sm-12 col-md-12 col-lg-8 col-xl-8">
+      
+<div class="html" id="tag">
+  
+
+  
+
+  
+
+  <h2 id="more-algebra-section-Rlim-modules" class="tex-section"><span data-tag="0CQC">15.89</span> Rlim of modules</h2>
+
+<p>
+We briefly discuss $R\mathop{\mathrm{lim}}\nolimits $ on modules. Many of the arguments in this section duplicate the arguments used to construct the cohomological machinery for modules on ringed sites. 
+</p>
+<p>
+Let $(A_ n)$ be an inverse system of rings. We will denote $\textit{Mod}(\mathbf{N}, (A_ n))$ the category of inverse systems $(M_ n)$ of abelian groups such that each $M_ n$ is given the structure of a $A_ n$-module and the transition maps $M_{n + 1} \to M_ n$ are $A_{n + 1}$-module maps. This is an abelian category. Set $A = \mathop{\mathrm{lim}}\nolimits A_ n$. Given an object $(M_ n)$ of $\textit{Mod}(\mathbf{N}, (A_ n))$ the limit $\mathop{\mathrm{lim}}\nolimits M_ n$ is an $A$-module. 
+</p>
+<p>
+<article class="env-lemma" id="091D">
+  <p><a class="environment-identifier" href="/tag/091D">Lemma <span data-tag="091D">15.89.1</span>.</a> In the situation above. The functor $\mathop{\mathrm{lim}}\nolimits : \textit{Mod}(\mathbf{N}, (A_ n)) \to \text{Mod}_ A$ has a right derived functor </p>
+  <div class="equation">
+  \[  R\mathop{\mathrm{lim}}\nolimits : D(\textit{Mod}(\mathbf{N}, (A_ n))) \longrightarrow D(A)  \]
+</div>
+  <p> As usual we set $R^ p\mathop{\mathrm{lim}}\nolimits (K) = H^ p(R\mathop{\mathrm{lim}}\nolimits (K))$. Moreover, we have </p>
+  <p><ol>
+  <li><p>
+for any $(M_ n)$ in $\textit{Mod}(\mathbf{N}, (A_ n))$ we have $R^ p\mathop{\mathrm{lim}}\nolimits M_ n = 0$ for $p > 1$, 
+</p>
+</li><li><p>
+the object $R\mathop{\mathrm{lim}}\nolimits M_ n$ of $D(\text{Mod}_ A)$ is represented by the complex 
+</p>
+<div class="equation">
+  \[  \prod M_ n \to \prod M_ n,\quad (x_ n) \mapsto (x_ n - f_{n + 1}(x_{n + 1}))  \]
+</div>
+<p>
+ sitting in degrees $0$ and $1$, 
+</p>
+</li><li><p>
+if $(M_ n)$ is ML, then $R^1\mathop{\mathrm{lim}}\nolimits M_ n = 0$, i.e., $(M_ n)$ is right acyclic for $\mathop{\mathrm{lim}}\nolimits $, 
+</p>
+</li><li><p>
+every $K^\bullet \in D(\textit{Mod}(\mathbf{N}, (A_ n)))$ is quasi-isomorphic to a complex whose terms are right acyclic for $\mathop{\mathrm{lim}}\nolimits $, and 
+</p>
+</li><li><p>
+if each $K^ p = (K^ p_ n)$ is right acyclic for $\mathop{\mathrm{lim}}\nolimits $, i.e., of $R^1\mathop{\mathrm{lim}}\nolimits _ n K^ p_ n = 0$, then $R\mathop{\mathrm{lim}}\nolimits K$ is represented by the complex whose term in degree $p$ is $\mathop{\mathrm{lim}}\nolimits _ n K_ n^ p$. 
+</p>
+</li>
+</ol></p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      The proof of this is word for word the same as the proof of Lemma <a href="/tag/07KW" data-tag="07KW">15.88.1</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-remark" id="091E">
+  <p><a class="environment-identifier" href="/tag/091E">Remark <span data-tag="091E">15.89.2</span>.</a> This remark is a continuation of Remark <a href="/tag/091A" data-tag="091A">15.88.8</a>. A sheaf of rings on $\mathbf{N}$ is just an inverse system of rings $(A_ n)$. A sheaf of modules over $(A_ n)$ is exactly the same thing as an object of the category $\textit{Mod}(\mathbf{N}, (A_ n))$ defined above. The derived functor $R\mathop{\mathrm{lim}}\nolimits $ of Lemma <a href="/tag/091D" data-tag="091D">15.89.1</a> is simply $R\Gamma (\mathbf{N}, -)$ from the derived category of modules to the derived category of modules over the global sections of the structure sheaf. It is true in general that cohomology of groups and modules agree, see Cohomology on Sites, Lemma <a href="/tag/03FD" data-tag="03FD">21.12.4</a>. </p>
+</article> 
+</p>
+<p>
+The products in the following lemma can be seen as termwise products of complexes or as products in the derived category $D(A)$, see Derived Categories, Lemma <a href="/tag/07KC" data-tag="07KC">13.34.2</a>. 
+</p>
+<p>
+<article class="env-lemma" id="0CQD">
+  <p><a class="environment-identifier" href="/tag/0CQD">Lemma <span data-tag="0CQD">15.89.3</span>.</a> Let $K = (K_ n^\bullet )$ be an object of $D(\textit{Mod}(\mathbf{N}, (A_ n)))$. There exists a canonical distinguished triangle </p>
+  <div class="equation">
+  \[  R\mathop{\mathrm{lim}}\nolimits K \to \prod \nolimits _ n K_ n^\bullet \to \prod \nolimits _ n K_ n^\bullet \to R\mathop{\mathrm{lim}}\nolimits K[1]  \]
+</div>
+  <p> in $D(A)$. In other words, $R\mathop{\mathrm{lim}}\nolimits K$ is a derived limit of the inverse system $(K_ n^\bullet )$ of $D(A)$, see Derived Categories, Definition <a href="/tag/08TC" data-tag="08TC">13.34.1</a>. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      The proof is exactly the same as the proof of Lemma <a href="/tag/07KX" data-tag="07KX">15.88.9</a> using Lemma <a href="/tag/091D" data-tag="091D">15.89.1</a> in stead of Lemma <a href="/tag/07KW" data-tag="07KW">15.88.1</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0CQE">
+  <p><a class="environment-identifier" href="/tag/0CQE">Lemma <span data-tag="0CQE">15.89.4</span>.</a> With notation as in Lemma <a href="/tag/0CQD" data-tag="0CQD">15.89.3</a> the long exact cohomology sequence associated to the distinguished triangle breaks up into short exact sequences </p>
+  <div class="equation">
+  \[  0 \to R^1\mathop{\mathrm{lim}}\nolimits _ n H^{p - 1}(K_ n^\bullet ) \to H^ p(R\mathop{\mathrm{lim}}\nolimits K) \to \mathop{\mathrm{lim}}\nolimits _ n H^ p(K_ n^\bullet ) \to 0  \]
+</div>
+  <p> of $A$-modules. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      The proof is exactly the same as the proof of Lemma <a href="/tag/07KY" data-tag="07KY">15.88.10</a> using Lemma <a href="/tag/091D" data-tag="091D">15.89.1</a> in stead of Lemma <a href="/tag/07KW" data-tag="07KW">15.88.1</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<strong>Warning.</strong> As in the case of abelian groups an object $M = (M_ n^\bullet )$ of $D(\textit{Mod}(\mathbf{N}, (A_ n)))$ is an inverse system of complexes of modules, which is <strong>not</strong> the same thing as an inverse system of objects in the derived categories. In the following lemma we show how an inverse system of objects in derived categories always lifts to an object of $D(\textit{Mod}(\mathbf{N}, (A_ n)))$. 
+</p>
+<p>
+<article class="env-lemma" id="091I">
+  <p><a class="environment-identifier" href="/tag/091I">Lemma <span data-tag="091I">15.89.5</span>.</a> Let $(A_ n)$ be an inverse system of rings. Suppose that we are given </p>
+  <p><ol>
+  <li><p>
+for every $n$ an object $K_ n$ of $D(A_ n)$, and 
+</p>
+</li><li><p>
+for every $n$ a map $\varphi _ n : K_{n + 1} \to K_ n$ of $D(A_{n + 1})$ where we think of $K_ n$ as an object of $D(A_{n + 1})$ by restriction via $A_{n + 1} \to A_ n$. 
+</p>
+</li>
+</ol></p>
+  <p> There exists an object $M = (M_ n^\bullet ) \in D(\textit{Mod}(\mathbf{N}, (A_ n)))$ and isomorphisms $\psi _ n : M_ n^\bullet \to K_ n$ in $D(A_ n)$ such that the diagrams </p>
+  <div class="equation">
+  \[  \xymatrix{ M_{n + 1}^\bullet \ar[d]_{\psi _{n + 1}} \ar[r] &  M_ n^\bullet \ar[d]^{\psi _ n} \\  K_{n + 1} \ar[r]^{\varphi _ n} &  K_ n }  \]
+</div>
+  <p> commute in $D(A_{n + 1})$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      We write out the proof in detail. For an $A_ n$-module $T$ we write $T_{A_{n + 1}}$ for the same module viewd as an $A_{n + 1}$-module. Suppose that $K_ n^\bullet $ is a complex of $A_ n$-modules representing $K_ n$. Then $K_{n, A_{n + 1}}^\bullet $ is the same complex, but viewed as a complex of $A_{n + 1}$-modules. By the construction of the derived category, the map $\psi _ n$ can be given as 
+    <p>
+      <div class="equation">
+  \[  \psi _ n = \tau _ n \circ \sigma _ n^{-1}  \]
+</div>
+    <p>
+       where $\sigma _ n : L_{n + 1}^\bullet \to K_{n + 1}^\bullet $ is a quasi-isomorphism of complexes of $A_{n + 1}$-modules and $\tau _ n : L_{n + 1}^\bullet \to K_{n, A_{n + 1}}^\bullet $ is a map of complexes of $A_{n + 1}$-modules. 
+    <p>
+      Now we construct the complexes $M_ n^\bullet $ by induction. As base case we let $M_1^\bullet = K_1^\bullet $. Suppose we have already constructed $M_ e^\bullet \to M_{e - 1}^\bullet \to \ldots \to M_1^\bullet $ and maps of complexes $\psi _ i : M_ i^\bullet \to K_ i^\bullet $ such that the diagrams 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ M_{n + 1}^\bullet \ar[d]_{\psi _{n + 1}} \ar[rr] &  &  M_{n, A_{n + 1}}^\bullet \ar[d]^{\psi _{n, A_{n + 1}}} \\  K_{n + 1}^\bullet &  L_{n + 1}^\bullet \ar[l]_{\sigma _ n} \ar[r]^{\tau _ n} &  K_{n, A_{n + 1}}^\bullet }  \]
+</div>
+    <p>
+       above commute in $D(A_{n + 1})$ for all $n < e$. Then we consider the diagram 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ &  &  M_{e, A_{e + 1}}^\bullet \ar[d]^{\psi _{e, A_{e + 1}}} \\  K_{e + 1}^\bullet &  L_{e + 1}^\bullet \ar[r]^{\tau _ e} \ar[l]_{\sigma _ e} &  K_{e, A_{e + 1}}^\bullet }  \]
+</div>
+    <p>
+       in $D(A_{e + 1})$. Because $\psi _ e$ is a quasi-isomorphism, we see that $\psi _{e, A_{e + 1}}$ is a quasi-isomorphism too. By the definition of morphisms in $D(A_{e + 1})$ we can find a quasi-isomorphism $\psi _{e + 1} : M_{e + 1}^\bullet \to K_{e + 1}^\bullet $ of complexes of $A_{e + 1}$-modules such that there exists a morphism of complexes $M_{e + 1}^\bullet \to M_{e, A_{e + 1}}^\bullet $ of $A_{e + 1}$-modules representing the composition $\psi _{e, A_{e + 1}}^{-1} \circ \tau _ e \circ \sigma _ e^{-1}$ in $D(A_{e + 1})$. Thus the lemma holds by induction. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-remark" id="07KZ">
+  <p><a class="environment-identifier" href="/tag/07KZ">Remark <span data-tag="07KZ">15.89.6</span>.</a> With assumptions as in Lemma <a href="/tag/091I" data-tag="091I">15.89.5</a>. A priori there are many isomorphism classes of objects $M$ of $D(\textit{Mod}(\mathbf{N}, (A_ n)))$ which give rise to the system $(K_ n, \varphi _ n)$ of the lemma. For each such $M$ we can consider the complex $R\mathop{\mathrm{lim}}\nolimits M \in D(A)$ where $A = \mathop{\mathrm{lim}}\nolimits A_ n$. By Lemma <a href="/tag/0CQD" data-tag="0CQD">15.89.3</a> we see that $R\mathop{\mathrm{lim}}\nolimits M$ is a derived limit of the inverse system $(K_ n)$ of $D(A)$. Hence we see that the isomorphism class of $R\mathop{\mathrm{lim}}\nolimits M$ in $D(A)$ is independent of the choices made in constructing $M$. In particular, we may apply results on $R\mathop{\mathrm{lim}}\nolimits $ proved in this section to derived limits of inverse systems in $D(A)$. For example, for every $p \in \mathbf{Z}$ there is a canonical short exact sequence </p>
+  <div class="equation">
+  \[  0 \to R^1\mathop{\mathrm{lim}}\nolimits H^{p - 1}(K_ n) \to H^ p(R\mathop{\mathrm{lim}}\nolimits K_ n) \to \mathop{\mathrm{lim}}\nolimits H^ p(K_ n) \to 0  \]
+</div>
+  <p> because we may apply Lemma <a href="/tag/0CQD" data-tag="0CQD">15.89.3</a> to $M$. This can also been seen directly, without invoking the existence of $M$, by applying the argument of the proof of Lemma <a href="/tag/0CQD" data-tag="0CQD">15.89.3</a> to the (defining) distinguished triangle $R\mathop{\mathrm{lim}}\nolimits K_ n \to \prod K_ n \to \prod K_ n \to (R\mathop{\mathrm{lim}}\nolimits K_ n)[1]$ of the derived limit. </p>
+</article> 
+</p>
+<p>
+<article class="env-lemma" id="091F">
+  <p><a class="environment-identifier" href="/tag/091F">Lemma <span data-tag="091F">15.89.7</span>.</a> Let $(A_ n)$ be an inverse system of rings. Every $K \in D(\textit{Mod}(\mathbf{N}, (A_ n)))$ can be represented by a system of complexes $(M_ n^\bullet )$ such that all the transition maps $M_{n + 1}^\bullet \to M_ n^\bullet $ are surjective. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Let $K$ be represented by the system $(K_ n^\bullet )$. Set $M_1^\bullet = K_1^\bullet $. Suppose we have constructed surjective maps of complexes $M_ n^\bullet \to M_{n - 1}^\bullet \to \ldots \to M_1^\bullet $ and homotopy equivalences $\psi _ e : K_ e^\bullet \to M_ e^\bullet $ such that the diagrams 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ K_{e + 1}^\bullet \ar[d] \ar[r] &  K_ e^\bullet \ar[d] \\  M_{e + 1}^\bullet \ar[r] &  M_ e^\bullet }  \]
+</div>
+    <p>
+       commute for all $e < n$. Then we consider the diagram 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ K_{n + 1}^\bullet \ar[r] &  K_ n^\bullet \ar[d] \\  &  M_ n^\bullet }  \]
+</div>
+    <p>
+       By Derived Categories, Lemma <a href="/tag/0642" data-tag="0642">13.9.8</a> we can factor the composition $K_{n + 1}^\bullet \to M_ n^\bullet $ as $K_{n + 1}^\bullet \to M_{n + 1}^\bullet \to M_ n^\bullet $ such that the first arrow is a homotopy equivalence and the second a termwise split surjection. The lemma follows from this and induction. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="091G">
+  <p><a class="environment-identifier" href="/tag/091G">Lemma <span data-tag="091G">15.89.8</span>.</a> Let $(A_ n)$ be an inverse system of rings. Every $K \in D(\textit{Mod}(\mathbf{N}, (A_ n)))$ can be represented by a system of complexes $(K_ n^\bullet )$ such that each $K_ n^\bullet $ is K-flat. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      First use Lemma <a href="/tag/091F" data-tag="091F">15.89.7</a> to represent $K$ by a system of complexes $(M_ n^\bullet )$ such that all the transition maps $M_{n + 1}^\bullet \to M_ n^\bullet $ are surjective. Next, let $K_1^\bullet \to M_1^\bullet $ be a quasi-isomorphism with $K_1^\bullet $ a K-flat complex of $A_1$-modules (Lemma <a href="/tag/06Y4" data-tag="06Y4">15.60.10</a>). Suppose we have constructed $K_ n^\bullet \to K_{n - 1}^\bullet \to \ldots \to K_1^\bullet $ and maps of complexes $\psi _ e : K_ e^\bullet \to M_ e^\bullet $ such that 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ K_{e + 1}^\bullet \ar[d] \ar[r] &  K_ e^\bullet \ar[d] \\  M_{e + 1}^\bullet \ar[r] &  M_ e^\bullet }  \]
+</div>
+    <p>
+       commutes for all $e < n$. Then we consider the diagram 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ C^\bullet \ar@{..>}[d] \ar@{..>}[r] &  K_ n^\bullet \ar[d]^{\psi _ n} \\  M_{n + 1}^\bullet \ar[r]^{\varphi _ n} &  M_ n^\bullet }  \]
+</div>
+    <p>
+       in $D(A_{n + 1})$. As $M_{n + 1}^\bullet \to M_ n^\bullet $ is termwise surjective, the complex $C^\bullet $ fitting into the left upper corner with terms 
+    <p>
+      <div class="equation">
+  \[  C^ p = M_{n + 1}^ p \times _{M_ n^ p} K_ n^ p  \]
+</div>
+    <p>
+       is quasi-isomorphic to $M_{n + 1}^\bullet $ (details omitted). Choose a quasi-isomorphism $K_{n + 1}^\bullet \to C^\bullet $ with $K_{n +1}^\bullet $ K-flat. Thus the lemma holds by induction. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="091H">
+  <p><a class="environment-identifier" href="/tag/091H">Lemma <span data-tag="091H">15.89.9</span>.</a> Let $(A_ n)$ be an inverse system of rings. Given $K, L \in D(\textit{Mod}(\mathbf{N}, (A_ n)))$ there is a canonical derived tensor product $K \otimes ^\mathbf {L} L$ in $D(\mathbf{N}, (A_ n))$ compatible with the maps to $D(A_ n)$. The construction is symmetric in $K$ and $L$ and an exact functor of triangulated categories in each variable. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Choose a representative $(K_ n^\bullet )$ for $K$ such that each $K_ n^\bullet $ is a K-flat complex (Lemma <a href="/tag/091G" data-tag="091G">15.89.8</a>). Then you can define $K \otimes ^\mathbf {L} L$ as the object represented by the system of complexes 
+    <p>
+      <div class="equation">
+  \[  (\text{Tot}(K_ n^\bullet \otimes _{A_ n} L_ n^\bullet ))  \]
+</div>
+    <p>
+       for any choice of representative $(L_ n^\bullet )$ for $L$. This is well defined in both variables by Lemmas <a href="/tag/06Y0" data-tag="06Y0">15.60.2</a> and <a href="/tag/064L" data-tag="064L">15.60.12</a>. Compatibility with the map to $D(A_ n)$ is clear. Exactness follows exactly as in Lemma <a href="/tag/064J" data-tag="064J">15.59.4</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-remark" id="091J">
+  <p><a class="environment-identifier" href="/tag/091J">Remark <span data-tag="091J">15.89.10</span>.</a> Let $A$ be a ring. Let $(E_ n)$ be an inverse system of objects of $D(A)$. We've seen above that a derived limit $R\mathop{\mathrm{lim}}\nolimits E_ n$ exists. Thus for every object $K$ of $D(A)$ also the derived limit $R\mathop{\mathrm{lim}}\nolimits ( K \otimes _ A^\mathbf {L} E_ n )$ exists. It turns out that we can construct these derived limits functorially in $K$ and obtain an exact functor </p>
+  <div class="equation">
+  \[  R\mathop{\mathrm{lim}}\nolimits (- \otimes _ A^\mathbf {L} E_ n) : D(A) \longrightarrow D(A)  \]
+</div>
+  <p> of triangulated categories. Namely, we first lift $(E_ n)$ to an object $E$ of $D(\mathbf{N}, A)$, see Lemma <a href="/tag/091I" data-tag="091I">15.89.5</a>. (The functor will depend on the choice of this lift.) Next, observe that there is a “diagonal” or “constant” functor </p>
+  <div class="equation">
+  \[  \Delta : D(A) \longrightarrow D(\mathbf{N}, A)  \]
+</div>
+  <p> mapping the complex $K^\bullet $ to the constant inverse system of complexes with value $K^\bullet $. Then we simply define </p>
+  <div class="equation">
+  \[  R\mathop{\mathrm{lim}}\nolimits (K \otimes _ A^\mathbf {L} E_ n) = R\mathop{\mathrm{lim}}\nolimits (\Delta (K)\otimes ^\mathbf {L} E)  \]
+</div>
+  <p> where on the right hand side we use the functor $R\mathop{\mathrm{lim}}\nolimits $ of Lemma <a href="/tag/091D" data-tag="091D">15.89.1</a> and the functor $- \otimes ^\mathbf {L} -$ of Lemma <a href="/tag/091H" data-tag="091H">15.89.9</a>. </p>
+</article> 
+</p>
+<p>
+<article class="env-lemma" id="091K">
+  <p><a class="environment-identifier" href="/tag/091K">Lemma <span data-tag="091K">15.89.11</span>.</a> Let $A$ be a ring. Let $E \to D \to F \to E[1]$ be a distinguished triangle of $D(\mathbf{N}, A)$. Let $(E_ n)$, resp. $(D_ n)$, resp. $(F_ n)$ be the system of objects of $D(A)$ associated to $E$, resp. $D$, resp. $F$. Then for every $K \in D(A)$ there is a canonical distinguished triangle </p>
+  <div class="equation">
+  \[  R\mathop{\mathrm{lim}}\nolimits (K \otimes ^\mathbf {L}_ A E_ n) \to R\mathop{\mathrm{lim}}\nolimits (K \otimes ^\mathbf {L}_ A D_ n) \to R\mathop{\mathrm{lim}}\nolimits (K \otimes ^\mathbf {L}_ A F_ n) \to R\mathop{\mathrm{lim}}\nolimits (K \otimes ^\mathbf {L}_ A E_ n)[1]  \]
+</div>
+  <p> in $D(A)$ with notation as in Remark <a href="/tag/091J" data-tag="091J">15.89.10</a>. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      This is clear from the construction in Remark <a href="/tag/091J" data-tag="091J">15.89.10</a> and the fact that $\Delta : D(A) \to D(\mathbf{N}, A)$, $- \otimes ^\mathbf {L} -$, and $R\mathop{\mathrm{lim}}\nolimits $ are exact functors of triangulated categories. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="091L">
+  <p><a class="environment-identifier" href="/tag/091L">Lemma <span data-tag="091L">15.89.12</span>.</a> Let $A$ be a ring. Let $E \to D$ be a morphism of $D(\mathbf{N}, A)$. Let $(E_ n)$, resp. $(D_ n)$ be the system of objects of $D(A)$ associated to $E$, resp. $D$. If $(E_ n) \to (D_ n)$ is an isomorphism of pro-objects, then for every $K \in D(A)$ the corresponding map </p>
+  <div class="equation">
+  \[  R\mathop{\mathrm{lim}}\nolimits (K \otimes ^\mathbf {L}_ A E_ n) \longrightarrow R\mathop{\mathrm{lim}}\nolimits (K \otimes ^\mathbf {L}_ A D_ n)  \]
+</div>
+  <p> in $D(A)$ is an isomorphism (notation as in Remark <a href="/tag/091J" data-tag="091J">15.89.10</a>). </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Follows from the definitions and Lemma <a href="/tag/091B" data-tag="091B">15.88.13</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+
+
+  <script type="text/javascript">
+$(document).ready(function() {
+  // move extras from parent element to after environment name and number
+  $("article a[data-toggle]").each(function(index, element) {
+    $(element).insertAfter(($(element).parent().find("a.environment-identifier")));
+  });
+
+  $('article a[data-toggle="popover"]').popover()
+
+  // render mathematics in popovers
+  $("[data-toggle=popover]").on('shown.bs.popover', function () {
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, $("div.popover-body").html()]);
+  });
+});
+  </script>
+
+  
+
+  
+</div>
+
+
+<hr>
+
+<section id="comments">
+  <h2>Comments (3)</h2>
+
+  
+    <a id="comment-9957" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/0CQC#comment-9957">Comment #9957</a>
+        by
+        <cite><a href="https://eliasguisado.wordpress.com/" rel="author">Elías Guisado</a></cite>
+        
+        on <time datetime="2025-01-29 08:46:24.202217">January 29, 2025 at 08:46 </time>
+      </header>
+
+      <blockquote><p><em>Mutatis mutandis</em>, same comments for the Warning before Lemma <a href="/tag/091I" data-tag="091I">15.89.5</a> as in <a href="https://stacks.math.columbia.edu/tag/07KV#comment-9936">#9936</a>.</p></blockquote>
+    </article>
+  
+    <a id="comment-9984" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/0CQC#comment-9984">Comment #9984</a>
+        by
+        <cite><a href="https://eliasguisado.wordpress.com/" rel="author">Elías Guisado</a></cite>
+        
+        on <time datetime="2025-02-11 06:23:00.189596">February 11, 2025 at 06:23 </time>
+      </header>
+
+      <blockquote><p>One could add the following result to this section.</p>
+<p>Let <script type="math/tex">(A_n)</script> be an inverse system of rings and let <script type="math/tex">\mathbf{M}\subset\mathbf{N}</script> be a subset. Define
+<script type="math/tex">\textit{Mod}(\mathbf{M}, (A_n))</script> to be the category of inverse systems
+<script type="math/tex">(M_n)_{n\in\mathbf{M}}</script> of abelian groups such that each <script type="math/tex">M_n</script> is given the
+structure of a <script type="math/tex">A_n</script>-module and the transition maps
+<script type="math/tex">M_{n'} \to M_{n}</script> is <script type="math/tex">A_{n'}</script>-linear for each <script type="math/tex">n',n\in\mathbf{M}</script> with <script type="math/tex">n'\geq n</script>.
+This is an abelian category. We have a restriction functor <script type="math/tex">\textit{Mod}(\mathbf{N}, (A_n))\to\textit{Mod}(\mathbf{M}, (A_n))</script>, which is exact.</p>
+<p><strong>Lemma.</strong> Let <script type="math/tex">\mathbf{M}\subset\mathbf{N}</script> be an infinite subset. The <a href="https://darknmt.github.io/res/xypic-editor/#eyJub2RlcyI6W3sicG9zaXRpb24iOlswLDBdLCJ2YWx1ZSI6Ik1vZChcXG1hdGhiZntOfSwoQV9uKSkifSx7InBvc2l0aW9uIjpbMCwyXSwidmFsdWUiOiJNb2QoXFxtYXRoYmZ7TX0sKEFfbikpIn0seyJwb3NpdGlvbiI6WzEsMV0sInZhbHVlIjoiTW9kKEEpIn1dLCJlZGdlcyI6W3siZnJvbSI6MCwidG8iOjIsInZhbHVlIjoiXFxsaW0ifSx7ImZyb20iOjAsInRvIjoxfSx7ImZyb20iOjEsInRvIjoyLCJ2YWx1ZSI6IlxcbGltIiwibGFiZWxQb3NpdGlvbiI6InJpZ2h0In1dfQ==">commutative diagram of functors</a></p>
+<p>\xymatrix{
+Mod(\mathbf{N},(A_n)) \ar@{-&gt;}[rd]^{\lim} \ar@{-&gt;}[dd] &amp;  \
+ &amp; Mod(A) \
+Mod(\mathbf{M},(A_n)) \ar@{-&gt;}[ru]_{\lim} &amp; 
+}</p>
+<p>promotes to a <a href="https://darknmt.github.io/res/xypic-editor/#eyJub2RlcyI6W3sicG9zaXRpb24iOlswLDBdLCJ2YWx1ZSI6IkQoTW9kKFxcbWF0aGJme059LChBX24pKSkifSx7InBvc2l0aW9uIjpbMCwyXSwidmFsdWUiOiJEKE1vZChcXG1hdGhiZntNfSwoQV9uKSkpIn0seyJwb3NpdGlvbiI6WzEsMV0sInZhbHVlIjoiRChNb2QoQSkpIn1dLCJlZGdlcyI6W3siZnJvbSI6MCwidG8iOjIsInZhbHVlIjoiUlxcbGltIn0seyJmcm9tIjowLCJ0byI6MX0seyJmcm9tIjoxLCJ0byI6MiwidmFsdWUiOiJSXFxsaW0iLCJsYWJlbFBvc2l0aW9uIjoicmlnaHQifV19">commutative diagram of right derived functors</a></p>
+<p>\xymatrix{
+D(Mod(\mathbf{N},(A_n))) \ar@{-&gt;}[rd]^{R\lim} \ar@{-&gt;}[dd] &amp;  \
+ &amp; D(Mod(A)) \
+D(Mod(\mathbf{M},(A_n))) \ar@{-&gt;}[ru]_{R\lim} &amp; 
+}</p>
+<p><em>Proof.</em> Very similar to <a href="https://stacks.math.columbia.edu/tag/07KV#comment-9983">#9983</a>. <script type="math/tex">\square</script>
+</p></blockquote>
+    </article>
+  
+    <a id="comment-10486" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/0CQC#comment-10486">Comment #10486</a>
+        by
+        <cite><a href="https://stacks.math.columbia.edu/" rel="author">Stacks Project</a></cite>
+        
+        on <time datetime="2025-07-15 09:44:00.362196">July 15, 2025 at 09:44 </time>
+      </header>
+
+      <blockquote><p>Going to leave as is.</p></blockquote>
+    </article>
+  
+
+  
+</section>
+
+<hr>
+
+<section id="post-comment">
+  <h2>Post a comment</h2>
+  <p>Your email address will not be published. Required fields are marked.
+  <p>In your comment you can use <a href="/markdown">Markdown</a> and LaTeX style mathematics (enclose it like <code>$\pi$</code>). A preview option is available if you wish to see how it works out (just click on the eye in the toolbar).
+  <noscript><p>Unfortunately JavaScript is disabled in your browser, so the comment preview function will not work.</p></noscript>
+
+  <p>All contributions are licensed under the <a href="https://github.com/stacks/stacks-project/blob/master/COPYING">GNU Free Documentation License</a>.
+
+  <form name="comment" id="comment-form" action="/post-comment" method="post">
+    <label for="name">Name<sup>*</sup>:</label>
+    <input type="text" name="name" id="name" required><br>
+
+    <label for="mail">E-mail<sup>*</sup>:</label>
+    <input type="email" name="mail" id="mail" required><br>
+
+    <label for="site">Site:</label>
+    <input type="url" name="site" id="site"><br>
+
+    <label>Comment:</label>
+    <textarea name="comment" id="comment-textarea" cols="80" rows="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+    <script type="text/javascript">
+var easymde = new EasyMDE({
+  autosave: {
+    enabled: true,
+    delay: 1000,
+    uniqueId: "comment-0CQC",
+  },
+  element: $("#comment")[0],
+  forceSync: true,
+  insertTexts: { link: ["\\ref{", "}"], table: ["$", "$"], image: ["\\begin{equation}\n", "\n\\end{equation}\n"] }, // we hack into these insertion methods, I couldn't figure out how to write your own...
+  placeholder: "You can type your comment here, use the preview option to see what it will look like. If your comment is on a lemma, please leave your comment on the page of the lemma. Same with remarks, propositions, theorems, etc.",
+  previewRender: function(plaintext, preview) {
+    // deal with references
+    plaintext = plaintext.replace(/\\ref\{([0-9A-Z]{4})\}/g, "<span class=\"tag\">[$1](/tag/$1)</span>");
+    // deal with \[\] getting replaced to []
+    plaintext = plaintext.replace(/\\\[/g, "\\begin{equation}");
+    plaintext = plaintext.replace(/\\\]/g, "\\end{equation}");
+
+    output = this.parent.markdown(plaintext);
+
+    setTimeout(function() {
+      preview.innerHTML = output;
+      MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+    }, 0);
+
+    return "";
+  },
+  spellChecker: false,
+  status: false,
+  toolbar: [
+    "link", {name: "inline", action: EasyMDE.drawTable, className: "fa fa-usd"}, {name: "block", action: EasyMDE.drawImage, className: "fa fa-square"}, "|",
+    "bold", "italic", "|",
+    "ordered-list", "unordered-list", "|",
+    "preview"
+  ],
+});
+
+// make sure to show tags, not numbers
+var tagToggleHappened = false; // only do this once to not annoy the user too much
+easymde.codemirror.on("change", function() {
+  // if data-tag elements do not have tag attribute we need to make tags visible
+  if (!$("*[data-tag]").hasClass("tag") && !tagToggleHappened)
+    $("section#meta input.toggle").bootstrapToggle("toggle");
+  tagToggleHappened = true;
+});
+
+// prevent form submit when the captcha isn't correct
+// it's a bit silly to use HTML5 validation for this, as bots can figure that out
+// also save the author information to localStorage
+easymde.element.form.addEventListener("submit", function(event) {
+  if ($("#check").val() != $("#hidden-tag").val()) {
+    // explain captcha
+    $("#captcha-message").toggle();
+
+    // stop submit
+    event.preventDefault();
+    return false;
+  }
+
+  // save author information
+  localStorage.setItem("name", $("input#name").val());
+  localStorage.setItem("mail", $("input#mail").val());
+  localStorage.setItem("site", $("input#site").val());
+});
+    </script>
+
+    <p>In order to prevent bots from posting comments, we would like you to prove that you are human. You can do this by <em>filling in the name of the current tag</em> in the following input field. As a reminder, this is tag <span class="tag">0CQC</span>. Beware of the difference between the letter&nbsp;'<span class="tag">O</span>' and the digit&nbsp;'<span class="tag">0</span>'.</p>
+    <!--<p>This <abbr title="Completely Automated Public Turing test to tell Computers and Humans Apart">captcha</abbr> seems more appropriate than the usual illegible gibberish, right?<br>-->
+    <label for="check">Tag:</label>
+    <input type="text" name="check" id="check" required autocomplete="off">
+    <button type="submit" class="btn btn-primary">Post comment</button>
+    <input type="hidden" name="tag" id="hidden-tag" value="0CQC"><br>
+
+    <p id="captcha-message" style="display: none" class="alert alert-warning" role="alert">The tag you filled in for the captcha is wrong. You need to write <span class="tag">0CQC</span>, in case you are confused.</p>
+
+    <script type="text/javascript">
+// enter in captcha fields causes \ref to appear (?!)
+$("input#check").on("keypress", function(e) {
+  if (e.which == 13) {
+    // always stop the event
+    e.preventDefault();
+
+    // perform clientside check as for actual submit
+    if ($("#check").val() != $("#hidden-tag").val()) {
+      // explain captcha
+      $("#captcha-message").toggle();
+    }
+    else {
+      $("form#comment-form").submit();
+    }
+  }
+});
+    </script>
+  </form>
+</section>
+
+
+
+
+    </section>
+	  <div class="col-lg-4 col-xl-4">
+	    <section id="meta" class="row topbar sticky-top">
+        
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/07KV">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/0ALX">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  <hr>
+  
+    <a href="https://stacks.math.columbia.edu/download/more-algebra.pdf#nameddest=0CQC">View Section <span data-tag="0CQC">15.89</span> as pdf</a>
+  
+
+  
+
+
+      </section>
+    </div>
+  </div>
+  <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.bundle.min.js" integrity="sha384-3ziFidFTgxJXHMDttyPJKDuTlmxJlwbSkojudK/CkRqKDOmeSbN6KLrGdrBQnT2n" crossorigin="anonymous"></script>
+</div>
+</body>
+</html>

@@ -8,7 +8,7 @@ import publication_io_v1 as io
 from preflight_v1 import validate, check_refs
 
 HERE=Path(__file__).resolve().parent
-SCRIPTS={'publish':'publish_scoped_math_v2.py','assemble':'assemble_records_v1.py',
+SCRIPTS={'publish':'publish_scoped_math_v2.py','assemble':'assemble_records_v2.py',
          'continuity':'finalize_continuity_v1.py'}
 
 

@@ -131,7 +131,7 @@ cfg['historical_theory385_recurrent_lanes']=cfg['recurrent_lanes'];cfg['recurren
 cfg['reviewed_frontier']['manifest']=library_ref
 cfg['entrypoint']='apoly/current_atlas_search_qualified.py'
 cfg['reviewed_frontier']['entrypoint']='apoly/reviewed_frontier_qualified.py'
-record_qualifications='campaign-code/theory386/root/reviewed-record-receiver-qualifications-v1.json'
+record_qualifications='campaign-code/theory386/root/reviewed-record-receiver-qualifications-v2.json'
 rq=read(record_qualifications)
 assert rq['root_adjudicated'] is True and rq['adjudicated_by']=='root' and rq['automatic_promotions']==0
 cfg['reviewed_frontier']['current_receiver_qualifications']=pin(record_qualifications)

@@ -115,6 +115,19 @@ class QualifiedReviewedFrontier:
                         or type(qualification.get('automatic_promotions')) is not int
                         or qualification['automatic_promotions'] != 0):
                     raise ValueError('Invalid or stale current record qualification: ' + ident)
+                if ('retained_residual' in qualification and
+                        (type(qualification['retained_residual']) is not str
+                         or not qualification['retained_residual'].strip())):
+                    raise ValueError('Invalid current residual qualification: ' + ident)
+                if 'current_local_status' in qualification:
+                    completed = qualification.get('completed_local_bindings')
+                    if (qualification['current_local_status'] != 'completed-local-test'
+                            or type(completed) is not list or not completed
+                            or any(type(b) is not dict or set(b) != {'commitment_id', 'facet_id'}
+                                   or any(type(v) is not str or not v.strip() for v in b.values())
+                                   or b['facet_id'] != ident for b in completed)
+                            or len({(b['commitment_id'], b['facet_id']) for b in completed}) != len(completed)):
+                        raise ValueError('Invalid exact local completion: ' + ident)
                 for evidence in qualification['evidence']:
                     checked_read(self.root, evidence)
                     self._pins.append(evidence)
@@ -170,6 +183,19 @@ class QualifiedReviewedFrontier:
             result['historical_guards'] = result['guards']
             result['statement'] = qualification['current_statement']
             result['guards'] = list(qualification['current_guards'])
+            if 'retained_residual' in qualification:
+                result['historical_remaining_operand'] = result.get('remaining_operand')
+                result['remaining_operand'] = qualification['retained_residual']
+            if 'current_local_status' in qualification:
+                result['current_local_status'] = qualification['current_local_status']
+                result['completed_local_bindings'] = json.loads(canonical(qualification['completed_local_bindings']))
+                result['historical_record_kind'] = result['record_kind']
+                result['historical_status'] = result.get('status')
+                result['historical_original_completion_tests_pending'] = result.get('original_completion_tests_pending')
+                result['status'] = 'completed-local-test'
+                result['original_completion_tests_pending'] = False
+                result['broader_original_parents_pending'] = True
+                result['historical_pending_status_requires_current_qualification'] = True
             result['current_receiver_qualification'] = json.loads(canonical(qualification))
             result['record_representation'] = 'current-qualified-view; original bytes bound by historical_record_sha256'
         return result
@@ -180,6 +206,9 @@ class QualifiedReviewedFrontier:
                       ids=[r['id'] for r in self._records],
                       manifest=json.loads(canonical(self._manifest_ref)),
                       current_qualified_record_ids=sorted(self._qualifications),
+                      locally_completed_historical_question_ids=sorted(
+                          ident for ident, q in self._qualifications.items()
+                          if q.get('current_local_status') == 'completed-local-test'),
                       native_execution=False, automatic_promotions=0,
                       authority='Exact root-reviewed records; every written/source/candidate guard is retained.')
         self.verify()

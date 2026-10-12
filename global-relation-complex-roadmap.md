@@ -10029,3 +10029,42 @@ published manual commands passed. New advisory corpus-card retrieval is pinned
 and distinguished from reviewed retrieval, finite checkers and native execution.
 This is campaign four of the five-campaign goal; Theory385 and the complete
 Theory386 handoff/chain audit remain required. Automatic promotions remain zero.
+
+
+## Theory385: complete integral images and actual source comparisons
+
+[Theory385](theory385-synthesis-v1.md) adds 37 scoped records in 30 conservative
+mathematical families and 18 checked services. Reviewed search reaches 755
+entries and 88 services; global native Source remains 427/439. All 15 standing
+gates remain open. The full weight-ten admissible boundary image kills the
+three old two-classes, while the index-eight subgroup result remains valid
+for its historical subgroup. Work2 gains the complete weighted-wall fibre
+and a neighboring chamber. Ordinary X3 bilinear power correction and actual
+signed-coefficient maps now provide distinct inputs for the next descent.
+
+CM11 product blocks of ranks 240 and 1205 are integrally saturated. The CM19
+nonproduct surface has the required H1 factor, but its fundamental class misses
+all six target coordinates. Cubic incidence effectivity is established within
+the old span. Actual source-curve markings and Clifford matrices advance the
+K3 route; a controlled nonsplit complex and its marked deformation remain
+missing. Split-object and pure-algebraic cap obstructions retain their precise
+hypotheses. CM15 global common-cover cups remain explicit. Smooth character,
+Rees, nodal and brane results preserve the missing categorical maps.
+
+Initialized laws, full projective jets, legal group moves and a distinct literal
+log/power tag DAG enrich EML, fold, object and history lines. Rational Gamma,
+positive Thorin convolution, a guarded two-rule Stein pilot, refining Dirac/CP
+and joint CIR clocks become callable operands. Original-clock and diffuse
+entropy obligations remain pending on all 165 exact bindings. Full G_Q3 descent
+and an actual reduced-solid specialization defect advance the CM/prismatic
+receiver; the full Witt lift and original H1 maps remain absent. CM11 special
+divisor dimensions 4/20 redirect work toward explicit cycles and integral descent.
+
+The [50-test successor](next-campaign-after-theory385.md) consumes all current
+clauses and inherited tests while preserving the full 63-parent, 557-facet,
+2,298-binding view, 46 literal source actions and 5,307 contexts. Source-action
+adjuncts keep their own receivers and proofs; a shared search record does not
+identify them. Protected implementation is 81/223 of estimated substantive
+effort. This completes the mathematical execution of the fifth requested
+campaign; actual clean closure and the chain audit are separately recorded.
+No sixth campaign is opened. Automatic promotions remain zero.

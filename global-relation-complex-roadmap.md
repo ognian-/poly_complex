@@ -9948,3 +9948,43 @@ new clause, preserves all 63 parents and 2298 bindings, and advances all 25
 inherited tests. Paper implementation receives 22/71 of estimated substantive
 effort. Native Source remains 427/439, all 15 gates remain open, and automatic
 promotions remain zero. This is campaign two of the active five-campaign goal.
+
+## Theory383: integral receivers, positive laws and the original prismatic source
+
+[Theory383](theory383-synthesis-v1.md) adds 28 scoped clauses and 14 callable
+checkers, bringing reviewed search to 686 records and the service registry to 55.
+CM11 gains two further saturated integral product blocks and a replayable
+sparse elimination method for the two larger unfinished blocks. The actual
+binomial-to-X3 DGA map has a strict power defect; an actual power homotopy is
+the next comparison. A resolved degree-six product-curve map gives a nonzero
+abelian H2 correspondence for the six-line K3, with integral 2/3 and prescribed
+special-locus KS targets still open. CM15/CM19 four-H1 producers and cubic329
+span growth retain their exact missing geometric operands.
+
+Original Work2 has a global negative-diagonal wall, full integral X3 DGA
+formality, five-input coherence, complete weight-nine saturation and a genuine
+cellular optimal-selector obstruction. An extra initialized length register,
+projective EML arithmetic and literal source376 branch jets supply new changed
+receivers; the complete machine and retained law remain distinct. The new
+contact map surjects H2 while killing the central H1 and all H3. Signed
+seven-coset building transfers advance discrete-Lie without identifying a
+complex framing or CP channel.
+
+Conditional Gamma has an integer-shape finite-prefix producer and Fisher
+observer, original RDIC a certified finite angular improvement, and CIR
+fractions a full two-time kernel and stopping-zero restart. Positive original
+Thorin inversion supplies certified Mellin/density and independent Stein
+producers. The finite CP seminorm remains a Dirac quotient; the fixed-lattice
+critical Ricci window has a joint scale and a changed contact generator.
+Categorical Kähler gains compact disk evaluation components, two-node torsion
+multiplicities and a supported Rees model with its positive boundary retained.
+
+The actual finite CM Nygaard adapter is now justified by a reviewed finite
+perfect-cone/base-change argument. Its ordinary Ainf source limit is nonzero,
+and ordinary Witt specialization does not commute with that limit. The next
+question is the derived/solid comparison and explicit descent. The
+[33-test successor](next-campaign-after-theory383.md) consumes all new clauses,
+including the completed 70-binding history recheck, and retains the complete
+63-parent/2298-binding frontier. Protected implementation receives 22/83 of
+estimated substantive effort. Native Source remains 427/439 and all 15 gates
+remain open. This is campaign three of the active five-campaign goal.

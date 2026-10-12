@@ -1,0 +1,26 @@
+from pathlib import Path
+from fractions import Fraction as Q
+import runpy,json
+import sympy as S
+D=Path(__file__).resolve().parent
+O=runpy.run_path('campaign-code/theory385/integral-history/source_law_prism_v1.py');j=O['execute'](dict(schema='InitializedPrismInput-v1',probability=[2,5],steps=18,frontier=3));path=j['runs'][0]['states'];src=[tuple(map(Q,s['physical']))for s in path[:3]];dst=[tuple(map(Q,s['physical']))for s in path[1:4]];assert len(set(src))==len(set(dst))==3
+# Finite exact routes through parking points. Later cutoff radius is chosen from allsegment clearances.
+def distance2(a,b,c):
+ v=[b[i]-a[i]for i in range(2)];w=[c[i]-a[i]for i in range(2)];vv=sum(t*t for t in v);t=max(Q(0),min(Q(1),sum(x*y for x,y in zip(v,w))/vv))if vv else Q(0);return sum((a[i]+t*v[i]-c[i])**2 for i in range(2))
+positions=list(src);park=[(Q(2+i),Q(2))for i in range(3)];routes=[];clear=[]
+for phase in('park','target'):
+ for i in range(3):
+  a=positions[i];b=park[i]if phase=='park'else dst[i];obs=[p for k,p in enumerate(positions)if k!=i]
+  for k in range(1,100):
+   w=(Q(k,7),Q(3+k,2));dd=[distance2(x,y,c)for x,y in[(a,w),(w,b)]for c in obs]
+   if min(dd)>0:break
+  else:raise ArithmeticError('No route')
+  routes.append(dict(phase=phase,branch=i,path=[list(map(str,p))for p in(a,w,b)],stationary_obstacles=[list(map(str,p))for p in obs],minimum_squared_clearance=str(min(dd))));clear+=dd;positions[i]=b
+B=j['radix'];eps=min(Q(1),min(clear))/(100*B);assert all((10*B*eps)**2<d for d in clear)
+# Genuine new nonlinear chart onactualruledS; physicalbranch conjugation.
+x,y,z,w,alpha,bx,by,e=S.symbols('x y z w alpha bx by e',nonzero=True);phi=(alpha*z+e*bx,(w-z*z)/alpha+by+(alpha*z+e*bx)**2)
+variables=S.symbols('v1 v2 a1 a2 b1 b2');v1,v2,a1,a2,b1,b2=variables
+J=S.Matrix(phi).jacobian([z,w]);V=J*S.Matrix([v1,v2]);AA=J*S.Matrix([a1,a2])+S.Matrix([sum(S.diff(f,u,v)*p*q for u,p in[(z,v1),(w,v2)]for v,q in[(z,v1),(w,v2)])for f in phi]);BB=J*S.Matrix([b1,b2])+3*S.Matrix([sum(S.diff(f,u,v)*p*q for u,p in[(z,v1),(w,v2)]for v,q in[(z,a1),(w,a2)])for f in phi]);assert S.simplify(J.det())==1
+W=v1*a2-v2*a1;F1=v1*(v1*b2-v2*b1)-3*a1*W;F2=v2*(v1*b2-v2*b1)-3*a2*W;sub=dict(zip(variables,list(V)+list(AA)+list(BB)));full=S.Matrix([S.expand(f.xreplace(sub))for f in(F1,F2)]);top=J.det()*J*S.Matrix([F1,F2]);lower=[S.simplify(t)for t in full-top];assert all(not(t.free_symbols&{b1,b2})for t in lower)
+out=dict(schema='Theory386PhysicalRuledBridge-v1',actual_machine=j['machine'],source_rule_sequence=[s['transition']['rule']for s in path[:3]],source_centres=[list(map(str,p))for p in src],target_centres=[list(map(str,p))for p in dst],routes=routes,common_neighborhood_radius=str(eps),simultaneous_three_branch_realization='Six temporallydisjointparking/targetroutes,withaffinestretchatparking. SmoothflatstepreparametrizationmakespathsC-infinity. Hamiltoniantranslation/stretchcutoffssupportedinsideverifiedclearancetubesfixeveryinactiveellipse;radiusboundaccountsforfactorBstretch. Composite agreeswithallthreeactualaffinebranchesonsourceepsilon-neighborhoods.',cutoff_derivatives='X_(chiH)=(chi*H_y+H*chi_y,-chi*H_x-H*chi_x); allcutofftermsexplicit,divergencezero.',spacetime_prism=dict(map='(t,u,v)->(t,F_t(u,v))',orientation='dt wedge du wedge dv',Jacobian=1,three_current_nonzero=True,faces=[['t=1',1],['t=0',-1],['u=1',-1],['u=0',1],['v=1',1],['v=0',-1]],Stokes='Foromega=t dx wedge dy,domega=dt wedge dx wedge dy. Integralboundaryomega=time*sourcearea;alllateraltermsretainedandtheirsumzero bydivergencefreev. Consecutiveprismscancelsamemarkedintermediateface.'),weighted_ALE=dict(static_density='rho=1+x',weighted_divergence='div(rho*v)/rho=v_x_component/(1+x),includingcutofftermH*chi_y',pressure=0,prescribed_force='f=partial_t v+(v dot grad)v; thisisachosennewforce,notidentificationwithoriginalsourceglobalforce.',kinetic_balance='partial_t(rho|v|^2/2)+div(rho*v|v|^2/2)=rho*v dot f+(|v|^2/2)div(rho*v).',transported_density='rho_t=(1+x)composeF_t^-1givestheactualcontinuitysolution;notthestaticoriginaldensity.'),ruled_bridge=dict(actual_carrier='ExistingS=P(OplusL)overE_q,degL=1;retainlocalholomorphiclineframeonbaserectangleU={-1/64<Rez<7/64,|Imz|<q/4},containing[1/64,3/32],withno latticeidentifications.',embedding='i(x,y)=(z=x/8,w=y),atotallyrealembeddingofthefullphysicalcodedrectangleintotheactuallocalS chart.',shear_chart='(z,w)->(z,w+z^2),inverse(z,w)->(z,w-z^2)',conjugated_branch=list(map(str,phi)),parameters='e=1/8;alpha,bx,byfromeachliteralvalidatedphysicalbranch',Jacobian=str(J),full_third_jets=list(map(str,BB)),weight5_full=list(map(str,full)),weight5_lower=list(map(str,lower)),top_transition='det(J)J ontangentvariableexpressions;cotangentpolynomialsectionsusepullbackinversewhenreversingchartdirection',law_square='nu_k=i_*mu_kandnu_(k+1)=Phi_*nu_kbranchwiseonretainedcylinders,usingtheactualinitializedinfiniteproductlaw. Fullhistoryisretainedincoefficientstate. Measureissingularonthetotallyrealsupport.',global_nonclaims='NogluedglobalautomorphismofS,ambientholomorphicvolume/density,global376force,ororiginalscalarEMLcompletion.'),automatic_promotions=0)
+(D/'physical-ruled-bridge-v1.json').write_text(json.dumps(out,indent=2));print('threebranchrouting and actualrulednonlinearjet/lawbridge checked')

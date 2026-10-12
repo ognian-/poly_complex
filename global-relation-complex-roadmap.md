@@ -10212,3 +10212,26 @@ all discoveries and conserves every historical parent, facet, binding and
 source action. New results are inputs; bounded no-path and unchanged receiver
 obstructions retain explicit reopening conditions. Every recurring lane ran;
 all15 benchmark gates remain open. The enclosing five-campaign goal continues.
+
+## Theory391 — gluing scales and transporting geometric projectors
+
+[Theory391](theory391-synthesis-v1.md), second of five authorized campaigns,
+adds 70 scoped records, 28 coordinates and five callable services. The reviewed
+library reaches 1,141 records and 182 services; native dispatch stays 430/440.
+Actual adjacent-cube gluing separates compatible tangential scales from full
+local averages. Positive-section energy defects, conditional-expectation towers
+and exact Markov PB geometry supply concrete connections among object, Work2,
+Cantor–Haar, fold and RDIC while retaining their integral and state guards.
+
+The geometric compiler has an actual relative integral Lefschetz projector over
+Z[1/154] and a primitive half-projector obstruction on its diagonal quotient.
+CM11 full numerical separation and a geometric regular coefficient summand,
+C13 two-orbit signed degree three, and actual K3/CM19 constructions advance
+producer questions. They do not supply the original CM15 H1 maps or full target
+objects. Signed chain coherence likewise still needs its spherical realization.
+
+The [complete 70-test successor](next-campaign-after-theory391-v1.md) preserves
+every parent, facet, binding and source action, adds the executed Q-process
+paper connection, and consumes every new result. All recurrent lanes ran;
+resource-stopped blind native calls are recorded as such. No broad parent or
+standing benchmark gate closes. The five-campaign goal remains active.

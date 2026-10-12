@@ -6,6 +6,9 @@ import json,subprocess,sys
 D=Path(__file__).resolve().parent;R=D.parents[3]
 
 def read(p):
+ if isinstance(p,dict):
+  assert pin(p['path'])=={k:p[k]for k in ('path','bytes','sha256')}
+  p=p['path']
  p=Path(p);p=p if p.is_absolute()else R/p
  return json.loads(p.read_bytes())
 def pin(p):
@@ -67,6 +70,11 @@ def main():
  for ref in exe['files']:assert pin(ref['path'])==ref
  summary=dict(prepare_command=prepare_index,interface_command=native_index,view=str(view),matched_interfaces=found['matched_interfaces'],bound_requests=len(found['requests']),checker_calls=0,payload_guards_checked=False,native_execution_claimed=False,live_root_policy_preserved=True)
  completed=len(info['locally_completed_historical_question_ids'])
- out=dict(schema='Theory387PublishedManualValidation-v1',status='PASS',command_execution=pin(D/'commands-v1.json'),interpreter=pin(Path(__file__)),literal_fenced_commands=exe['commands'],actual_maintained_configuration=config,published_manual_and_config_unchanged=True,aliases_equal_published_snapshots=True,reviewed_library=dict(total=len(records),scoped_results=count['scoped-result'],pending_questions=count['pending-question'],locally_completed_historical_questions=completed,remaining_historical_pending_questions=count['pending-question']-completed,new_Theory387_records=pub['scoped_mathematical_records']),reviewed_queries=queries,current_qualified_views_seen=sorted(set(current)),corpus_queries=corpus,checked_services_discovered=len(reg['services']),new_campaign_service_matches=filtered,checked_invocations=services,native_recipe=summary,expected_inherited_service_count=len(old['services']),inherited_services_replayed=0,additional_public_discovery=pin(D/'public-full-service-discovery-stdout.json'),mathematical_interpretation='Literal actual current recipes executed; nested mathematical statuses and retained residuals remain operative. Corpus retrieval and native interface discovery are not construction or promotion.',automatic_promotions=0)
+ public=read(D/'public-services-review-v1.json');boundary=read(D/'qualification-boundary-review-v1.json')
+ assert public['status']==boundary['status']=='PASS'
+ assert public['new_services_tested']==len(reg['services'])-len(old['services'])
+ literal_services=list(services);services.extend(public['rows'])
+ actual_calls=exe['commands']+1+public['actual_public_invocations']+boundary['actual_public_invocations']
+ out=dict(schema='Theory387PublishedManualValidation-v1',status='PASS',command_execution=pin(D/'commands-v1.json'),interpreter=pin(Path(__file__)),literal_fenced_commands=exe['commands'],actual_maintained_configuration=config,published_manual_and_config_unchanged=True,aliases_equal_published_snapshots=True,reviewed_library=dict(total=len(records),scoped_results=count['scoped-result'],pending_questions=count['pending-question'],locally_completed_historical_questions=completed,remaining_historical_pending_questions=count['pending-question']-completed,new_Theory387_records=pub['scoped_mathematical_records']),reviewed_queries=queries,current_qualified_views_seen=sorted(set(current)),corpus_queries=corpus,checked_services_discovered=len(reg['services']),new_campaign_service_matches=filtered,checked_invocations=services,native_recipe=summary,expected_inherited_service_count=len(old['services']),inherited_services_replayed=boundary['inherited_service_replays'],actual_public_invocations=actual_calls,literal_checked_invocations=literal_services,additional_public_services=pin(D/'public-services-review-v1.json'),additional_qualification_boundary=pin(D/'qualification-boundary-review-v1.json'),additional_public_discovery=pin(D/'public-full-service-discovery-stdout.json'),mathematical_interpretation='Literal actual current recipes executed; nested mathematical statuses and retained residuals remain operative. Corpus retrieval and native interface discovery are not construction or promotion.',automatic_promotions=0)
  put('review-v1.json',out);print(json.dumps(dict(status='PASS',literal_commands=exe['commands'],checked_invocations=len(services),library_records=len(records),services=len(reg['services']))))
 if __name__=='__main__':main()

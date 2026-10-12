@@ -1,0 +1,1005 @@
+--- campaign-code/theory385/publication-prep-v2/assemble_records_v1.py
++++ campaign-code/theory386/publication-prep/assemble_records_v1.py
+@@ -1,6 +1,6 @@
+ """Root-only publication after mathematical admission; never run on advisory drafts.
+ 
+-Input: root's exact-pinned record_assembly role (initially v2). Root supplies work groups,
++Input: root's exact-pinned record_assembly role (any exact root-selected positive integer version). Root supplies work groups,
+ mathematical family assignments and source/halo conclusions; this script only
+ preserves and publishes those decisions. See README.md beside this file.
+ """
+@@ -8,7 +8,7 @@
+ from hashlib import sha256
+ import gzip,json
+ R=Path(__file__).resolve().parents[3]
+-D='campaign-code/theory385/'
++D='campaign-code/theory386/'
+ from campaign_context_v1 import load_capture
+ capture=load_capture()
+ from publication_io_v1 import read, pin, freeze, data, compact, canon, raw_bytes, exists, require_runner, stage_ledger
+@@ -18,7 +18,7 @@
+ publication_preflight('assemble')
+ a=read(input_path('reviewed_mathematics'));assert a['root_adjudicated']
+ s=read(input_path('record_assembly'));assert s['root_adjudicated'] and s['automatic_promotions']==0
+-records=read('atlas-deltas/theory385/reviewed-records-v1.json')['records'];byid={r['id']:r for r in records}
++records=read('atlas-deltas/theory386/reviewed-records-v1.json')['records'];byid={r['id']:r for r in records}
+ contract=read(D+'root/publication-contract-v1.json')
+ assert contract['root_adjudicated'] is True and contract['automatic_promotions']==0
+ assert len(records)==len(byid)==contract['record_count']
+@@ -36,7 +36,7 @@
+ from fractions import Fraction
+ assert Fraction(effort['protected_fraction'])==Fraction(str(effort['protected_implementation_units']))/Fraction(str(effort['total_substantive_units']))>=Fraction(1,4)
+ source=dict(source,paper_execution_effort_evidence=pin(effort_path))
+-assert source['literal_source_actions']==read('theory385-baseline.json')['counts']['source_actions']
++assert source['literal_source_actions']==read('theory386-baseline.json')['counts']['source_actions']
+ assert set(halo['clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}
+ assert halo['hard_gates']==capture['hard_gates']
+ assert halo['hard_gates_closed']==0,'A new standing gate needs a separate explicit admission workflow'
+@@ -50,28 +50,28 @@
+ assert required_trajectory_keys<=trajectory.keys(),('Missing trajectory inputs',required_trajectory_keys-trajectory.keys())
+ assert trajectory['training_effective_sample_size']==0,'This assembly is evaluation-only'
+ assert isinstance(a['lane_advisories'],list) and all(isinstance(g['title'],str) and g['title'] for g in s['work_groups'])
+-freeze('theory385-source-context-manifest-v1.json',dict(schema='Theory385SourceContext-v1',**source,
++freeze('theory386-source-context-manifest-v1.json',dict(schema='Theory386SourceContext-v1',**source,
+  phase_separated_lane_advisories=a['lane_advisories'],fresh_reviews=reviews,
+  mathematical_adjudication=pin(D+'root/mathematical-adjudication-v1.md'),mirrors_read_only=True,
+  authority='Source evidence, scoped proofs, checked instances and native composition remain distinct.',automatic_promotions=0))
+-freeze('halo-deltas/theory385/manifest.json',dict(schema='Theory385RootBenchmarkHalo-v1',**halo,
++freeze('halo-deltas/theory386/manifest.json',dict(schema='Theory386RootBenchmarkHalo-v1',**halo,
+  adjudicated_by='root',blind=pin(D+'blind/advisory-v1.json'),blind_adjudication=pin(D+'blind/root-adjudication-v1.json'),reviews=reviews,automatic_promotions=0))
+ works=[]
+ for g in s['work_groups']:
+  n=g['number'];title=g['title'];rs=[byid[i] for i in g['record_ids']]
+- ep=freeze(f'evidence/Theory385-work-{n}-v1.json',dict(schema='Theory385WorkEvidence-v1',work=n,title=title,
++ ep=freeze(f'evidence/Theory386-work-{n}-v1.json',dict(schema='Theory386WorkEvidence-v1',work=n,title=title,
+   records=[r['id'] for r in rs],statements=[r['statement'] for r in rs],remaining_operands=[r['remaining_operand'] for r in rs],
+   admission=pin(D+'root/scoped-math-admission-v1.json'),reviews=reviews,evidence=[p for r in rs for p in r['evidence']],
+   all_broad_original_parents_pending=True,automatic_promotions=0))
+- text=f'# Work {n}: {title}\n\nTheory385 root-adjudicated mathematical phase.\n\n'
++ text=f'# Work {n}: {title}\n\nTheory386 root-adjudicated mathematical phase.\n\n'
+  text+='\n\n'.join(r['statement'] for r in rs if r['record_kind']=='scoped-result')
+  text+=f'\n\nThe [evidence record]({ep["path"]}) preserves full proofs, checks, qualifications, source imports and remaining operands. These local results leave broader original questions pending.\n'
+  works.append(freeze(f'work-{n}.md',text.encode(),raw=True))
+-freeze('theory385-work-evidence-manifest-v1.json',dict(schema='AppendOnlyWorkEvidenceManifest-v1',parent=pin('theory384-work-evidence-manifest-v1.json'),works=works,publication=pin('theory385-scoped-math-publication-v1.json'),automatic_promotions=0))
++freeze('theory386-work-evidence-manifest-v1.json',dict(schema='AppendOnlyWorkEvidenceManifest-v1',parent=pin('theory385-work-evidence-manifest-v1.json'),works=works,publication=pin('theory386-scoped-math-publication-v1.json'),automatic_promotions=0))
+ rows=[dict(record_id=r['id'],mathematical_family=families[r['id']],authority=r['authority_class'],
+- input=pin('atlas-deltas/theory385/reviewed-records-v1.json'),evidence=r['evidence'],evaluation_only=True,
++ input=pin('atlas-deltas/theory386/reviewed-records-v1.json'),evidence=r['evidence'],evaluation_only=True,
+  independent_training_episode=False,native_transition_inferred=False) for r in records]
+-payload=dict(schema='CanonicalTrajectoryReferences-v1',parent=pin('campaign-code/theory384/trajectory/manifest-v1.json'),rows=rows,automatic_promotions=0)
++payload=dict(schema='CanonicalTrajectoryReferences-v1',parent=pin('campaign-code/theory385/trajectory/manifest-v1.json'),rows=rows,automatic_promotions=0)
+ ref=freeze(D+'trajectory/canonical-references-v1.json.gz',gzip.compress(json.dumps(payload,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode(),mtime=0),raw=True)
+ model=freeze(D+'trajectory/model-card-v1.json',dict(schema='AtlasTrajectorySynthesisEvaluation-v1',
+  current_evaluation=pin(D+'review-runtime/trajectory/evaluation-v1.json'),reference_only_rows=len(rows),
+@@ -81,7 +81,7 @@
+  equal_checker_budget=trajectory['policy_results'],leakage_audit=trajectory['leakage_audit'],
+  useful_partials=trajectory['useful_partial_constructions'],bounded_no_path=trajectory['bounded_no_path'],
+  comparison_limit=trajectory['comparison_limit'],ranking_gain_claimed=False,automatic_promotions=0))
+-freeze(D+'trajectory/manifest-v1.json',dict(schema='Theory385TrajectoryEvaluationManifest-v1',parent=pin('campaign-code/theory384/trajectory/manifest-v1.json'),
++freeze(D+'trajectory/manifest-v1.json',dict(schema='Theory386TrajectoryEvaluationManifest-v1',parent=pin('campaign-code/theory385/trajectory/manifest-v1.json'),
+  dataset=ref,model_card=model,actual_evaluation=pin(D+'review-runtime/trajectory/evaluation-v1.json'),
+  ESS=trajectory['training_effective_sample_size'],readiness_gate=False,automatic_promotions=0,status='REFERENCE-AND-ACTUAL-TYPED-ENVIRONMENT-EVALUATION; NO-TRAINING'))
+ print(json.dumps(dict(status='ASSEMBLED',works=len(works),references=len(rows),families=len(set(families.values())),training_ESS=0)))
+--- campaign-code/theory385/publication-prep-v2/campaign_context_v1.py
++++ campaign-code/theory386/publication-prep/campaign_context_v1.py
+@@ -10,9 +10,9 @@
+ import re
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+-CAMPAIGN = 385
++CAMPAIGN = 386
+ PREVIOUS = CAMPAIGN - 1
+-DESCRIPTOR = f'campaign-code/theory{CAMPAIGN}/continuity-prep/adapter-input-v1.json'
++DESCRIPTOR = f'campaign-code/theory{CAMPAIGN}/continuity-prep/adapter-input-v2.json'
+ 
+ 
+ def require(condition, message):
+@@ -35,10 +35,12 @@
+             'Wrong consecutive campaign capture')
+     require(capture['automatic_promotions'] == 0 and capture['goal_complete'] is False,
+             'Capture may not promote mathematics or complete the enclosing goal')
+-    require(capture['five_campaign_ordinal'] == CAMPAIGN - 380,
+-            'Wrong ordinal in the five-campaign goal')
+-    require(capture['enclosing_goal']['path'] == 'theory381-385-goal-v1.json',
+-            'Different enclosing goal')
++    require(capture.get('successor_campaign') == CAMPAIGN + 1,
++            'Wrong standalone successor campaign')
++    require('five_campaign_ordinal' not in capture and 'enclosing_goal' not in capture,
++            'Legacy multi-campaign scope is not the current goal')
++    require(capture['campaign_goal']['path'] == f'theory{CAMPAIGN}-goal-v1.json',
++            'Different standalone campaign goal')
+     require(re.fullmatch(r'[0-9a-f]{40}', capture['repository_commit']) is not None,
+             'Capture lacks an exact commit')
+     require(len(registry['services']) == capture['previous_checked_service_count'],
+@@ -75,6 +77,8 @@
+     require(descriptor['campaign'] == CAMPAIGN and descriptor['previous_campaign'] == PREVIOUS
+             and descriptor['automatic_promotions'] == 0, 'Wrong inventory adapter')
+     capture = read_pinned(root, descriptor['capture'])
++    goal = read_pinned(root, capture['campaign_goal'])
++    require(goal.get('goal', {}).get('status') == 'active' and isinstance(goal['goal'].get('objective'), str) and goal['goal']['objective'], 'Captured standalone tool goal was not active')
+     registry = read_pinned(root, capture['checked_service_prefix'])
+     works = read_pinned(root, capture['previous_work_manifest'])
+     frontier = read_pinned(root, capture['previous_frontier_manifest'])
+--- campaign-code/theory385/publication-prep-v2/finalize_continuity_v1.py
++++ campaign-code/theory386/publication-prep/finalize_continuity_v1.py
+@@ -9,7 +9,7 @@
+ from campaign_context_v1 import predecessor_input_path
+ from preflight_v1 import validate as publication_preflight
+ publication_preflight('continuity')
+-scope=read('campaign-code/theory385/execution-scope-v1.json')
++scope=read('campaign-code/theory386/execution-scope-v1.json')
+ parent_count=len(scope['questions'])
+ context_count=sum(len(q['current_facet_receiver_interpretations']) for q in scope['questions'])
+ assert len({q['commitment_id'] for q in scope['questions']})==parent_count
+@@ -27,7 +27,7 @@
+ assert residual_targets
+ assert residual_bindings<=opening_operative
+ assert all(not t.get('new_pending_records') and not t.get('full_parent_closed') for t in residual_targets.values())
+-catalog_paths=['atlas-deltas/theory385/reviewed-records-v1.json']
++catalog_paths=['atlas-deltas/theory386/reviewed-records-v1.json']
+ records=[]; record_refs={}
+ for path in catalog_paths:
+  for i,r in enumerate(read(path)['records']):
+@@ -35,13 +35,13 @@
+ assert records and all(r['record_kind']=='scoped-result' for r in records),'New pending facets require an explicit root schema path; no automatic companion facets'
+ record_count=len(records)
+ assert set(residual_targets)=={r['id'] for r in records}
+-coverage='campaign-code/theory385/root/complete-receiver-coverage-v1.json'; cp=pin(coverage); cv=read(coverage)
++coverage='campaign-code/theory386/root/complete-receiver-coverage-v1.json'; cp=pin(coverage); cv=read(coverage)
+ assert cv['root_adjudicated'] and cv['bindings']==opening_binding_count
+-for path in ['campaign-code/theory385/root/continuity-change-reason-v1.txt','campaign-code/theory385/root/successor-primary-frontier-v1.txt','theory385-source-context-manifest-v1.json','theory385-search-manual-v1.md','theory385-search-current-v1.json','theory385-discovery-backlog-v1.json','theory385-scoped-math-publication-v1.json',input_path('local_debt_lifecycle'),input_path('residual_handoff')]:
++for path in ['campaign-code/theory386/root/continuity-change-reason-v1.txt','campaign-code/theory386/root/successor-primary-frontier-v1.txt','theory386-source-context-manifest-v1.json','theory386-search-manual-v1.md','theory386-search-current-v1.json','theory386-discovery-backlog-v1.json','theory386-scoped-math-publication-v1.json',input_path('local_debt_lifecycle'),input_path('residual_handoff')]:
+     assert exists(path),path
+-assert (R/'campaign-code/theory385/root/continuity-change-reason-v1.txt').read_text().strip()
+-assert (R/'campaign-code/theory385/root/successor-primary-frontier-v1.txt').read_text().strip()
+-baseline=read('theory385-baseline.json')
++assert (R/'campaign-code/theory386/root/continuity-change-reason-v1.txt').read_text().strip()
++assert (R/'campaign-code/theory386/root/successor-primary-frontier-v1.txt').read_text().strip()
++baseline=read('theory386-baseline.json')
+ assert cv['source_actions']==baseline['counts']['source_actions']
+ assert cv['source_action_reviews'],'Root source-action reviews must be pinned'
+ for ref in cv['source_action_reviews']:
+@@ -55,8 +55,8 @@
+ for i,r in enumerate(passes):byparent[r['commitment_id']].append(i)
+ assert len(byparent)==parent_count
+ events=[dict(schema='ResearchCommitmentEvent-v1',sequence=opening+1,event='change',scope_id=scope['scope_id'],
+-    reason=(R/'campaign-code/theory385/root/continuity-change-reason-v1.txt').read_text().strip(),
+-    evidence=[cp,pin('theory385-scoped-math-publication-v1.json')],changes=dict(lines=sorted({l for q in scope['questions'] for l in q['lines']}),inputs=['Theory385-root-reviewed-receiver-mathematics'],commitment_ids=sorted(byparent)),automatic_promotions=0)]
++    reason=(R/'campaign-code/theory386/root/continuity-change-reason-v1.txt').read_text().strip(),
++    evidence=[cp,pin('theory386-scoped-math-publication-v1.json')],changes=dict(lines=sorted({l for q in scope['questions'] for l in q['lines']}),inputs=['Theory386-root-reviewed-receiver-mathematics'],commitment_ids=sorted(byparent)),automatic_promotions=0)]
+ ars=[]
+ for q in scope['questions']:
+     cid=q['commitment_id'];rs=[r for r in records if cid in r['parents']];ev=[dict(**cp,json_pointer='/rows/'+str(i)) for i in byparent[cid]]
+@@ -65,33 +65,41 @@
+     events.append(dict(schema='ResearchCommitmentEvent-v1',sequence=opening+1+len(events),event='attempt',commitment_id=cid,scope_id=scope['scope_id'],question_addressed=q['question'],outcome='partial',result=result,evidence=ev,next_action=nxt,atlas_disposition=dict(status='published' if rs else 'candidate',records=[r['id'] for r in rs],full_receiver_coverage=cp),changes=dict(lines=[],inputs=[],commitment_ids=[]),adjudicated_by='root',revisit_triggers=dict(watch_lines=q['watch_lines'],watch_inputs=q['watch_inputs'],additional='Actual changed producer, corrected source-role premises and binding-local residuals.'),original_completion_test=q['completion_test'],full_parent_closed=False,automatic_promotions=0))
+     ars.append(dict(commitment_id=cid,question=q['question'],completion_test=q['completion_test'],result=result,next_action=nxt,evidence=ev,status='pending',full_original_parent_closed=False))
+ assert len(events)==parent_count+1
+-freeze('campaign-code/theory385/root/ledger-append-proposal-v1.json',dict(original_prefix=pin('discovery-frontier/commitments-v1.jsonl'),events=events))
++freeze('campaign-code/theory386/root/ledger-append-proposal-v1.json',dict(original_prefix=pin('discovery-frontier/commitments-v1.jsonl'),events=events))
+ newraw=raw+b''.join(canon(e) for e in events);closing=opening+len(events)
+-adjudication_ref=freeze('theory385-commitment-adjudication-v1.json',dict(schema='Theory385CommitmentAdjudication-v1',adjudicated_by='root',rows=ars,coverage=cp,all_original_parents_pending=True,inherited_parent_count=parent_count,automatic_promotions=0))
+-draft=copy.deepcopy(scope);draft.update(goal_complete=False,goal_scope_achieved=False,multi_campaign_goal_status='active-through-Theory385',scope_id='after-theory385-complete-scope-v1',opening_event_count=closing,opening_prefix=dict(bytes=len(newraw),sha256=sha256(newraw).hexdigest()),current_manual=pin('theory385-search-manual-v1.md'),current_search_configuration=pin('theory385-search-current-v1.json'),current_accepted_discovery_backlog=pin('theory385-discovery-backlog-v1.json'),root_finalization_pending=False,complete_successor_freeze_pending=False,successor_opened=False,execution_status='Complete Theory386 successor frozen; actual clean Theory385 closure and final five-campaign audit still required; Theory386 is not opened')
+-draft['theory385_root_input_versions']=pin('campaign-code/theory385/root/input-versions-v1.json')
+-draft['local_debt_lifecycle']=pin(input_path('local_debt_lifecycle'));draft['complete_theory385_record_catalog']=[pin(p) for p in catalog_paths];draft['actual_theory385_complete_receiver_review']=cp
+-draft['primary_frontier']=(R/'campaign-code/theory385/root/successor-primary-frontier-v1.txt').read_text().strip()
++adjudication_ref=freeze('theory386-commitment-adjudication-v1.json',dict(schema='Theory386CommitmentAdjudication-v1',adjudicated_by='root',rows=ars,coverage=cp,all_original_parents_pending=True,inherited_parent_count=parent_count,automatic_promotions=0))
++draft=copy.deepcopy(scope);draft.update(goal_complete=False,goal_scope_achieved=False,campaign_goal_status='awaiting-actual-clean-closure-and-push',scope_id='after-theory386-complete-scope-v1',opening_event_count=closing,opening_prefix=dict(bytes=len(newraw),sha256=sha256(newraw).hexdigest()),current_manual=pin('theory386-search-manual-v1.md'),current_search_configuration=pin('theory386-search-current-v1.json'),current_accepted_discovery_backlog=pin('theory386-discovery-backlog-v1.json'),root_finalization_pending=False,complete_successor_freeze_pending=False,successor_opened=False,execution_status='Complete Theory387 successor frozen; actual clean Theory386 closure and final documentary push still required; Theory387 is not opened')
++if 'multi_campaign_goal_status' in draft:
++    draft['historical_multi_campaign_goal_status'] = draft.pop('multi_campaign_goal_status')
++draft['campaign_goal'] = pin('theory386-goal-v1.json')
++if draft.get('active_goal') != draft['campaign_goal']:
++    draft['historical_active_goal'] = draft.get('active_goal')
++draft['active_goal'] = draft['campaign_goal']
++draft['requested_campaign_count'] = 1
++draft['successor_campaign'] = 387
++draft['theory386_root_input_versions']=pin('campaign-code/theory386/root/input-versions-v1.json')
++draft['local_debt_lifecycle']=pin(input_path('local_debt_lifecycle'));draft['complete_theory386_record_catalog']=[pin(p) for p in catalog_paths];draft['actual_theory386_complete_receiver_review']=cp
++draft['primary_frontier']=(R/'campaign-code/theory386/root/successor-primary-frontier-v1.txt').read_text().strip()
+ assert draft['primary_frontier']
+ portfolio_path=input_path('successor_portfolio')
+ portfolio=read(portfolio_path);assert portfolio['root_adjudicated'] is True and portfolio['automatic_promotions']==0
+-draft['root_theory385_successor_test_portfolio']=pin(portfolio_path)
+-draft['theory385_precise_existing_binding_residual_handoff']=pin(residual_decisions_path)
+-draft['theory385_residual_reuse_policy']=dict(scoped_results=record_count,new_pending_records=0,
++draft['root_theory386_successor_test_portfolio']=pin(portfolio_path)
++draft['theory386_precise_existing_binding_residual_handoff']=pin(residual_decisions_path)
++draft['theory386_residual_reuse_policy']=dict(scoped_results=record_count,new_pending_records=0,
+     existing_residual_bindings=len(residual_bindings),parent_question_guards=sum(len(t.get('parent_question_guards',[])) for t in residual_targets.values()),
+     automatic_pending_companions=False,historical_operative_rows_not_rewritten=True,
+     authority='Root mathematical decision; source/advisory proximity is not promotion')
+ for qi,q in enumerate(draft['questions']):
+     ar=ars[qi];assert ar['commitment_id']==q['commitment_id']
+-    q['root_theory385_result']=dict(**adjudication_ref,json_pointer='/rows/'+str(qi)+'/result')
+-    q['root_theory385_next_action']=dict(**adjudication_ref,json_pointer='/rows/'+str(qi)+'/next_action')
+-    q['actual_theory385_receiver_passes']=dict(**adjudication_ref,json_pointer='/rows/'+str(qi)+'/evidence')
++    q['root_theory386_result']=dict(**adjudication_ref,json_pointer='/rows/'+str(qi)+'/result')
++    q['root_theory386_next_action']=dict(**adjudication_ref,json_pointer='/rows/'+str(qi)+'/next_action')
++    q['actual_theory386_receiver_passes']=dict(**adjudication_ref,json_pointer='/rows/'+str(qi)+'/evidence')
+     # Newly refined next tests live in the pinned root decision, never in a
+     # rewritten historical context or an automatically generated companion facet.
+     relevant=[rid for rid,t in residual_targets.items() if
+         any(b['commitment_id']==q['commitment_id'] for key in ('existing_bindings','cross_line_guard_bindings') for b in t.get(key,[]))
+         or any(g['commitment_id']==q['commitment_id'] for g in t.get('parent_question_guards',[]))]
+-    q['root_theory385_precise_residual_record_ids']=sorted(relevant)
++    q['root_theory386_precise_residual_record_ids']=sorted(relevant)
+ old={q['commitment_id']:q for q in scope['questions']}
+ for q in draft['questions']:
+     b=old[q['commitment_id']]
+@@ -111,17 +119,17 @@
+ assert historical-previous_completed==opening_operative
+ assert completed-previous_completed<={(r['commitment_id'],r['facet_id']) for r in passes}
+ operative=historical-completed;assert {(r['commitment_id'],r['facet_id']) for r in passes}<=historical
+-view=freeze('campaign-code/theory385/root/operative-successor-view-v1.json',dict(schema='OperativeBindingView-v1',all_historical_pairs=[list(p) for p in sorted(historical)],completed_local_pairs=[list(p) for p in sorted(completed)],operative_pairs=[list(p) for p in sorted(operative)],historical_contexts_preserved=True,scoped_results_are_inputs=True,pending_record_ids=[r['id'] for r in records if r['record_kind']=='pending-question'],residual_handoff=pin(input_path('residual_handoff')),local_lifecycle=draft['local_debt_lifecycle'],automatic_promotions=0))
++view=freeze('campaign-code/theory386/root/operative-successor-view-v1.json',dict(schema='OperativeBindingView-v1',all_historical_pairs=[list(p) for p in sorted(historical)],completed_local_pairs=[list(p) for p in sorted(completed)],operative_pairs=[list(p) for p in sorted(operative)],historical_contexts_preserved=True,scoped_results_are_inputs=True,pending_record_ids=[r['id'] for r in records if r['record_kind']=='pending-question'],residual_handoff=pin(input_path('residual_handoff')),local_lifecycle=draft['local_debt_lifecycle'],automatic_promotions=0))
+ contexts=sum(len(q['current_facet_receiver_interpretations']) for q in draft['questions'])
+ assert contexts==context_count
+ assert len(operative)==opening_binding_count-len(completed-previous_completed)
+-draft['operative_binding_view']=view;draft['operative_view']=view;draft['actual_theory385_successor_freeze']=dict(root_adjudicated=True,operative_facets=len({f for c,f in operative}),operative_bindings=len(operative),historical_bindings=len(historical),completed_local_bindings=len(completed),full_context_occurrences=contexts,source_actions=cv['source_actions'],all_original_parents_pending=True,inherited_parent_count=parent_count,all_old_context_prefixes_preserved=True)
++draft['operative_binding_view']=view;draft['operative_view']=view;draft['actual_theory386_successor_freeze']=dict(root_adjudicated=True,operative_facets=len({f for c,f in operative}),operative_bindings=len(operative),historical_bindings=len(historical),completed_local_bindings=len(completed),full_context_occurrences=contexts,source_actions=cv['source_actions'],all_original_parents_pending=True,inherited_parent_count=parent_count,all_old_context_prefixes_preserved=True)
+ # The inherited compact scope is already about97MB. Retain references instead
+ # of embedding coverage rows, decisions, full records or old scopes here.
+ assert len(canon(draft))<100_000_000,'Successor exceeds the repository scope cap'
+-sr=freeze('planning/after-theory385/scope-v1.json',draft)
+-executed=copy.deepcopy(scope);executed['closure_evidence']=dict(prospective_search=read('theory385-source-context-manifest-v1.json')['phase_evidence'],source_mechanisms=[pin('theory385-source-context-manifest-v1.json')],atlas_publication=[pin('theory385-scoped-math-publication-v1.json'),cp],successor_scope=[sr]);freeze('campaign-code/theory385/executed-scope-v1.json',executed)
+-freeze('campaign-code/theory385/root/continuity-conservation-v1.json',dict(status='PASS',ledger_prefix_preserved=True,opening_events=opening,closing_events=closing,change_events=1,partial_attempts=parent_count,inherited_parents=parent_count,inherited_facets=opening_facet_count,inherited_bindings=opening_binding_count,inherited_contexts=context_count,successor=sr,operative_view=view,successor_facets=len({f for c,f in operative}),successor_bindings=len(operative),successor_contexts=contexts,completed_local_bindings=len(completed),literal_actions_preserved=cv['source_actions'],new_pending_records=sum(r['record_kind']=='pending-question' for r in records),all_context_prefixes_preserved=True,automatic_promotions=0))
++sr=freeze('planning/after-theory386/scope-v1.json',draft)
++executed=copy.deepcopy(scope);executed['closure_evidence']=dict(prospective_search=read('theory386-source-context-manifest-v1.json')['phase_evidence'],source_mechanisms=[pin('theory386-source-context-manifest-v1.json')],atlas_publication=[pin('theory386-scoped-math-publication-v1.json'),cp],successor_scope=[sr]);freeze('campaign-code/theory386/executed-scope-v1.json',executed)
++freeze('campaign-code/theory386/root/continuity-conservation-v1.json',dict(status='PASS',ledger_prefix_preserved=True,opening_events=opening,closing_events=closing,change_events=1,partial_attempts=parent_count,inherited_parents=parent_count,inherited_facets=opening_facet_count,inherited_bindings=opening_binding_count,inherited_contexts=context_count,successor=sr,operative_view=view,successor_facets=len({f for c,f in operative}),successor_bindings=len(operative),successor_contexts=contexts,completed_local_bindings=len(completed),literal_actions_preserved=cv['source_actions'],new_pending_records=sum(r['record_kind']=='pending-question' for r in records),all_context_prefixes_preserved=True,automatic_promotions=0))
+ # The runner commits immutable artifacts before its guarded atomic ledger replacement.
+ stage_ledger(raw,newraw)
+ print(json.dumps(dict(status='CONTINUITY-STAGED',ledger_events=closing,successor=sr,facets=len({f for c,f in operative}),bindings=len(operative),contexts=contexts)))
+--- campaign-code/theory385/publication-prep-v2/input_versions_v1.py
++++ campaign-code/theory386/publication-prep/input_versions_v1.py
+@@ -9,7 +9,7 @@
+ import re
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+-CAMPAIGN = 385
++CAMPAIGN = 386
+ MAP = f'campaign-code/theory{CAMPAIGN}/root/input-versions-v1.json'
+ ROLE_STEMS = {
+     'selected_records': 'selected-records-input',
+@@ -20,7 +20,7 @@
+     'record_assembly': 'record-assembly-input',
+     'successor_portfolio': 'successor-test-portfolio',
+ }
+-MINIMUM_VERSIONS = {role: 2 if role == 'record_assembly' else 1 for role in ROLE_STEMS}
++MINIMUM_VERSIONS = {role: 1 for role in ROLE_STEMS}
+ 
+ 
+ def conventional_paths():
+--- campaign-code/theory385/publication-prep-v2/preflight_v1.py
++++ campaign-code/theory386/publication-prep/preflight_v1.py
+@@ -7,12 +7,12 @@
+ from campaign_context_v1 import load_capture, validate_baseline
+ from input_versions_v1 import MAP, conventional_paths, validate_input_versions, input_path
+ 
+-D = 'campaign-code/theory385/'
++D = 'campaign-code/theory386/'
+ ROOT_INPUTS = ('input-versions-v1.json', 'publication-contract-v1.json',
+     'complete-receiver-coverage-v1.json', 'coordinate-specs-v1.json',
+     'checked-service-admission-v1.json')
+ REQUIRED = [D+'root/'+name for name in ROOT_INPUTS] + [
+-    'theory385-baseline.json', 'atlas-deltas/theory385/checked-source-services-v1.json',
++    'theory386-baseline.json', 'atlas-deltas/theory386/checked-source-services-v1.json',
+     D+'execution-scope-v1.json', D+'root/mathematical-adjudication-v1.md',
+     D+'root/manual-input-v1.md', D+'review-runtime/review-v1.json',
+     D+'review-runtime/trajectory/evaluation-v1.json', D+'blind/advisory-v1.json',
+@@ -69,11 +69,11 @@
+     require(selected.get('root_adjudicated') is True and selected.get('automatic_promotions')==0, 'Selected records lack root authority')
+     records=selected['records']
+     require(len(records)==len({r['id'] for r in records})==contract['record_count'], 'Selected count/unique IDs differ')
+-    previous=read('atlas-deltas/theory384/checked-source-services-v1.json')['services']
+-    current=read('atlas-deltas/theory385/checked-source-services-v1.json')['services']
++    previous=read('atlas-deltas/theory385/checked-source-services-v1.json')['services']
++    current=read('atlas-deltas/theory386/checked-source-services-v1.json')['services']
+     require(len(previous)==capture['previous_checked_service_count'] and current[:len(previous)]==previous, 'Inherited captured service prefix changed')
+     require(len(current)==len({r['id'] for r in current})==len(previous)+contract['new_checked_services'], 'Service count/unique IDs differ')
+-    baseline=read('theory385-baseline.json')
++    baseline=read('theory386-baseline.json')
+     validate_baseline(baseline,capture)
+     expected={key:capture['counts'][key] for key in ('parents','facets','bindings','source_actions','contexts')}
+     scope=read(D+'execution-scope-v1.json')
+@@ -90,20 +90,20 @@
+     require(scope['opening_prefix']=={key:baseline['ledger_prefix'][key] for key in ('bytes','sha256')}, 'Opening ledger prefix differs from baseline')
+     check_refs(scope['operative_binding_view'],seen)
+     del scope,prior_scope
+-    for key, path in [('written_atlas','atlas-deltas/theory384/atlas/manifest.json'),
+-                      ('written_grammar','atlas-deltas/theory384/grammar-manifest.json'),
+-                      ('checked_services','atlas-deltas/theory384/checked-source-services-v1.json'),
+-                      ('current_search','theory384-search-current-v1.json'),
+-                      ('current_manual','theory384-search-manual-v1.md'),
+-                      ('coordinates','theory384-coordinate-delta.json')]:
++    for key, path in [('written_atlas','atlas-deltas/theory385/atlas/manifest.json'),
++                      ('written_grammar','atlas-deltas/theory385/grammar-manifest.json'),
++                      ('checked_services','atlas-deltas/theory385/checked-source-services-v1.json'),
++                      ('current_search','theory385-search-current-v1.json'),
++                      ('current_manual','theory385-search-manual-v1.md'),
++                      ('coordinates','theory385-coordinate-delta.json')]:
+         require(baseline[key]==pin(path), 'Baseline path/version differs: '+key)
+     runtime=read(D+'review-runtime/review-v1.json')
+     require(runtime['status']=='PASS' and runtime.get('automatic_promotions')==0, 'Independent runtime review did not pass')
+     if stage=='publish':
+-        for alias,parent in [('search-current.json','theory384-search-current-v1.json'),('search-manual.md','theory384-search-manual-v1.md')]:
++        for alias,parent in [('search-current.json','theory385-search-current-v1.json'),('search-manual.md','theory385-search-manual-v1.md')]:
+             require(raw_bytes(alias)==raw_bytes(parent), 'Current alias no longer equals opening parent: '+alias)
+     if stage in ('assemble','continuity','activate'):
+-        for path in ['theory385-scoped-math-publication-v1.json','atlas-deltas/theory385/reviewed-records-v1.json']:
++        for path in ['theory386-scoped-math-publication-v1.json','atlas-deltas/theory386/reviewed-records-v1.json']:
+             check_refs(read(path),seen)
+     return dict(status='INPUT-PREFLIGHT-PASS',stage=stage,pinned_references=len(seen),automatic_promotions=0)
+ 
+--- campaign-code/theory385/publication-prep-v2/publication_io_v1.py
++++ campaign-code/theory386/publication-prep/publication_io_v1.py
+@@ -107,7 +107,7 @@
+     if git.is_file():
+         git = (ROOT / git.read_text().split(':', 1)[1].strip()).resolve()
+     require(git.is_dir(), 'Cannot locate repository Git directory')
+-    with (git / 'theory385-publication.lock').open('a+b') as stream:
++    with (git / 'theory386-publication.lock').open('a+b') as stream:
+         fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+         yield
+ 
+--- campaign-code/theory385/publication-prep-v2/publish_scoped_math_v1.py
++++ campaign-code/theory386/publication-prep/publish_scoped_math_v1.py
+@@ -13,18 +13,18 @@
+ from input_versions_v1 import input_path
+ from preflight_v1 import validate as publication_preflight
+ publication_preflight('publish')
+-NOTE='campaign-code/theory385/root/mathematical-adjudication-v1.md'
+-RECORDS='atlas-deltas/theory385/reviewed-records-v1.json';ADMISSION='campaign-code/theory385/root/scoped-math-publication-admission-v1.json'
++NOTE='campaign-code/theory386/root/mathematical-adjudication-v1.md'
++RECORDS='atlas-deltas/theory386/reviewed-records-v1.json';ADMISSION='campaign-code/theory386/root/scoped-math-publication-admission-v1.json'
+ review_freeze=read(input_path('reviewed_mathematics'))
+ assert review_freeze['root_adjudicated'] is True
+ assert review_freeze['reviews'] and review_freeze['lane_advisories']
+ for ref in [*review_freeze['reviews'],*review_freeze['lane_advisories']]:
+  assert pin(ref['path'])=={k:ref[k] for k in ('path','bytes','sha256')},ref
+ records=read(input_path('selected_records'))['records']
+-parents={q['commitment_id'] for q in read('campaign-code/theory385/execution-scope-v1.json')['questions']}
+-scope=read('campaign-code/theory385/execution-scope-v1.json')
++parents={q['commitment_id'] for q in read('campaign-code/theory386/execution-scope-v1.json')['questions']}
++scope=read('campaign-code/theory386/execution-scope-v1.json')
+ operative={tuple(x) for x in read(scope['operative_binding_view']['path'])['operative_pairs']}
+-contract=read('campaign-code/theory385/root/publication-contract-v1.json')
++contract=read('campaign-code/theory386/root/publication-contract-v1.json')
+ assert contract['root_adjudicated'] is True and contract['automatic_promotions']==0
+ assert contract['new_native_rules']==contract['new_native_interfaces']==0
+ assert type(contract['record_count']) is int and contract['record_count']>0
+@@ -37,10 +37,10 @@
+ for r in records:
+  for ref in r['evidence']:
+   assert pin(ref['path'])=={k:ref[k] for k in ('path','bytes','sha256')}, ref
+-service_registry='atlas-deltas/theory385/checked-source-services-v1.json'
+-service_admission='campaign-code/theory385/root/checked-service-admission-v1.json'
++service_registry='atlas-deltas/theory386/checked-source-services-v1.json'
++service_admission='campaign-code/theory386/root/checked-service-admission-v1.json'
+ services=read(service_registry)['services'];service_ids={x['id'] for x in services}
+-previous_services=read('atlas-deltas/theory384/checked-source-services-v1.json')['services']
++previous_services=read('atlas-deltas/theory385/checked-source-services-v1.json')['services']
+ assert len(previous_services)==capture['previous_checked_service_count']
+ assert type(contract['new_checked_services']) is int and contract['new_checked_services']>=0
+ assert len(services)==len(service_ids)==len(previous_services)+contract['new_checked_services']
+@@ -59,22 +59,22 @@
+   sid=service if isinstance(service,str) else service.get('id',service.get('service_id'))
+   assert sid in service_ids,('Unknown callable service link',sid)
+ assert read(input_path('residual_decisions'))['root_adjudicated']
+-assert read('campaign-code/theory385/root/complete-receiver-coverage-v1.json')['root_adjudicated']
++assert read('campaign-code/theory386/root/complete-receiver-coverage-v1.json')['root_adjudicated']
+ # Preflight all publication inputs before creating immutable output.
+-for p in [NOTE,'campaign-code/theory385/root/coordinate-specs-v1.json','campaign-code/theory385/root/manual-input-v1.md',input_path('local_debt_lifecycle'),input_path('residual_handoff'),'campaign-code/theory385/review-runtime/review-v1.json']:
++for p in [NOTE,'campaign-code/theory386/root/coordinate-specs-v1.json','campaign-code/theory386/root/manual-input-v1.md',input_path('local_debt_lifecycle'),input_path('residual_handoff'),'campaign-code/theory386/review-runtime/review-v1.json']:
+  assert exists(p),p
+-coord_specs=read('campaign-code/theory385/root/coordinate-specs-v1.json')['coordinates']
++coord_specs=read('campaign-code/theory386/root/coordinate-specs-v1.json')['coordinates']
+ assert len({row[0] for row in coord_specs})==len(coord_specs)==contract['coordinate_count'],'Coordinate count or duplicate label'
+ assert all(len(row)==3 and row[1] in {r['id'] for r in records} and isinstance(row[2],dict) for row in coord_specs)
+-baseline=read('theory385-baseline.json')
++baseline=read('theory386-baseline.json')
+ for key in ('written_atlas','written_grammar','checked_services','current_search','current_manual','coordinates'):
+  ref=baseline[key];assert pin(ref['path'])==ref,('Changed campaign baseline',key)
+ record_ref=freeze(RECORDS,dict(schema='ReviewedFrontierRecords-v1',records=records,mathematical_results=sum(r['record_kind']=='scoped-result' for r in records),pending_questions=sum(r['record_kind']=='pending-question' for r in records),automatic_promotions=0))
+-admission_ref=freeze(ADMISSION,dict(schema='ReviewedFrontierAdmission-v1',root_decision=pin('campaign-code/theory385/root/scoped-math-admission-v1.json'),adjudicated_by='root',status='ADMITTED-SCOPED-WITH-GUARDS',automatic_promotions=0,root_mathematics=pin(NOTE),scope_execution_complete=False,decisions=[dict(id=r['id'],record_sha256=sha256(compact(r)).hexdigest(),authority_class=r['authority_class'],original_parent_closed=False) for r in records]))
+-lib=copy.deepcopy(read('atlas-deltas/theory384/reviewed-frontier-manifest-v1.json'));lib['previous_manifest']=pin('atlas-deltas/theory384/reviewed-frontier-manifest-v1.json');lib['libraries'].append(dict(campaign='Theory385',admission=admission_ref,records=record_ref))
+-library_ref=freeze('atlas-deltas/theory385/reviewed-frontier-manifest-v1.json',lib)
+-freeze('theory385-discovery-backlog-v1.json',dict(schema='Theory385PersistentDiscoveryBacklog-v1',original_complete_scope=pin('campaign-code/theory385/execution-scope-v1.json'),inherited_parents=len(parents),inherited_operative_pairs=len(operative),inherited_facets=len({f for c,f in operative}),inherited_full_context_occurrences=sum(len(q['current_facet_receiver_interpretations']) for q in scope['questions']),inherited_source_actions=read('campaign-code/theory385/root/complete-receiver-coverage-v1.json')['source_actions'],new_facets=[dict(facet_id=r['id'],parents=r['parents'],question=r['remaining_operand'],completion_test=r['remaining_operand'],evidence=r['evidence'],guards=r['guards'],status='pending',scope_of_completed_local_result=r['statement'],broad_parent_closed=False,automatic_promotions=0) for r in records if r['record_kind']=='pending-question'],residual_handoff=pin(input_path('residual_handoff')),authoritative_records=record_ref,root_admission=admission_ref,complete_successor_freeze_pending=True,automatic_promotions=0))
+-parentatlas='atlas-deltas/theory384/atlas/manifest.json';chain,base=manifest_chain(ROOT,parentatlas);target=json.loads(base.read_bytes());cols=('nodes','edges','higher_cells','proof_routes','residual_signatures')
++admission_ref=freeze(ADMISSION,dict(schema='ReviewedFrontierAdmission-v1',root_decision=pin('campaign-code/theory386/root/scoped-math-admission-v1.json'),adjudicated_by='root',status='ADMITTED-SCOPED-WITH-GUARDS',automatic_promotions=0,root_mathematics=pin(NOTE),scope_execution_complete=False,decisions=[dict(id=r['id'],record_sha256=sha256(compact(r)).hexdigest(),authority_class=r['authority_class'],original_parent_closed=False) for r in records]))
++lib=copy.deepcopy(read('atlas-deltas/theory385/reviewed-frontier-manifest-v1.json'));lib['previous_manifest']=pin('atlas-deltas/theory385/reviewed-frontier-manifest-v1.json');lib['libraries'].append(dict(campaign='Theory386',admission=admission_ref,records=record_ref))
++library_ref=freeze('atlas-deltas/theory386/reviewed-frontier-manifest-v1.json',lib)
++freeze('theory386-discovery-backlog-v1.json',dict(schema='Theory386PersistentDiscoveryBacklog-v1',original_complete_scope=pin('campaign-code/theory386/execution-scope-v1.json'),inherited_parents=len(parents),inherited_operative_pairs=len(operative),inherited_facets=len({f for c,f in operative}),inherited_full_context_occurrences=sum(len(q['current_facet_receiver_interpretations']) for q in scope['questions']),inherited_source_actions=read('campaign-code/theory386/root/complete-receiver-coverage-v1.json')['source_actions'],new_facets=[dict(facet_id=r['id'],parents=r['parents'],question=r['remaining_operand'],completion_test=r['remaining_operand'],evidence=r['evidence'],guards=r['guards'],status='pending',scope_of_completed_local_result=r['statement'],broad_parent_closed=False,automatic_promotions=0) for r in records if r['record_kind']=='pending-question'],residual_handoff=pin(input_path('residual_handoff')),authoritative_records=record_ref,root_admission=admission_ref,complete_successor_freeze_pending=True,automatic_promotions=0))
++parentatlas='atlas-deltas/theory385/atlas/manifest.json';chain,base=manifest_chain(ROOT,parentatlas);target=json.loads(base.read_bytes());cols=('nodes','edges','higher_cells','proof_routes','residual_signatures')
+ for entry in chain:
+  m=entry['data']
+  for col in cols:
+@@ -90,55 +90,55 @@
+  matches=[r['id'] for r in target['nodes'] if 'question' in r['id'] and r['id'].endswith('-'+cid)];assert matches,cid;parent_ids[cid]=sorted(matches)[0]
+ add={c:[] for c in cols}
+ for r in records:
+- add['nodes'].append(dict(r,name=r['statement'],lineage='theory385',carrier=RECORDS,root_admission=admission_ref,executor=None))
++ add['nodes'].append(dict(r,name=r['statement'],lineage='theory386',carrier=RECORDS,root_admission=admission_ref,executor=None))
+  for cid in sorted(set(r['parents'])):
+-  add['edges'].append(dict(id='t385-rel-'+r['id']+'-'+cid,source=r['id'],target=parent_ids[cid],kind='enriches-pending-receiver',strength='scoped-written' if r['record_kind']=='scoped-result' else 'question',guards=r['guards'],parent_commitment_id=cid,semantic_executable=False,automatic_promotions=0,evidence=record_ref,full_parent_closed=False,open_frontier=True))
+- add['proof_routes'].append(dict(id='t385-route-'+r['id'],name=r['statement'],carrier=RECORDS,authority_class=r['authority_class'],evidence=r['evidence'],root_admission=admission_ref,semantic_executable=False,automatic_promotions=0,full_parent_closed=False,construction_defined=r['record_kind']=='scoped-result',callable_services=r.get('callable_services',[])))
+- add['residual_signatures'].append(dict(id='t385-residual-'+r['id'],parent_ids=r['parents'],question=r['remaining_operand'],guards=r['guards'],status='pending',automatic_promotions=0,evidence=record_ref,semantic_executable=False))
+-for i,r in enumerate(read('campaign-code/theory385/root/local-discharge-relations-v1.json')['rows'] if (ROOT/'campaign-code/theory385/root/local-discharge-relations-v1.json').exists() else []):
+- add['edges'].append(dict(id='t385-local-answer-'+str(i),source=r['source'],target=parent_ids[r['commitment_id']],kind='answers-binding-local-test',closed_facet_id=r['target'],parent_commitment_id=r['commitment_id'],evidence=r['evidence'],full_parent_closed=False,semantic_executable=False,automatic_promotions=0))
++  add['edges'].append(dict(id='t386-rel-'+r['id']+'-'+cid,source=r['id'],target=parent_ids[cid],kind='enriches-pending-receiver',strength='scoped-written' if r['record_kind']=='scoped-result' else 'question',guards=r['guards'],parent_commitment_id=cid,semantic_executable=False,automatic_promotions=0,evidence=record_ref,full_parent_closed=False,open_frontier=True))
++ add['proof_routes'].append(dict(id='t386-route-'+r['id'],name=r['statement'],carrier=RECORDS,authority_class=r['authority_class'],evidence=r['evidence'],root_admission=admission_ref,semantic_executable=False,automatic_promotions=0,full_parent_closed=False,construction_defined=r['record_kind']=='scoped-result',callable_services=r.get('callable_services',[])))
++ add['residual_signatures'].append(dict(id='t386-residual-'+r['id'],parent_ids=r['parents'],question=r['remaining_operand'],guards=r['guards'],status='pending',automatic_promotions=0,evidence=record_ref,semantic_executable=False))
++for i,r in enumerate(read('campaign-code/theory386/root/local-discharge-relations-v1.json')['rows'] if (ROOT/'campaign-code/theory386/root/local-discharge-relations-v1.json').exists() else []):
++ add['edges'].append(dict(id='t386-local-answer-'+str(i),source=r['source'],target=parent_ids[r['commitment_id']],kind='answers-binding-local-test',closed_facet_id=r['target'],parent_commitment_id=r['commitment_id'],evidence=r['evidence'],full_parent_closed=False,semantic_executable=False,automatic_promotions=0))
+ meta={};deltas={}
+ for col in cols:
+  n=len(target[col]);target[col].extend(add[col]);assert len({r['id'] for r in target[col]})==len(target[col]),col
+- path='atlas-deltas/theory385/atlas/'+col+'.jsonl';raw=b''.join((atlas_canonical(dict(collection=col,ordinal=n+i,payload=r))+'\n').encode('ascii') for i,r in enumerate(add[col]));p=freeze(path,raw,raw=True)
++ path='atlas-deltas/theory386/atlas/'+col+'.jsonl';raw=b''.join((atlas_canonical(dict(collection=col,ordinal=n+i,payload=r))+'\n').encode('ascii') for i,r in enumerate(add[col]));p=freeze(path,raw,raw=True)
+  meta[col]=dict(parent_length=n,delta_length=len(add[col]),target_length=len(target[col]),target_collection_digest=digest(target[col]));deltas[col]=dict(path=path,file_sha256=p['sha256'],record_count=len(add[col]))
+-target['active_search']='theory385-search-current-v1.json';target['reviewed_mathematical_extension']=dict(manifest=library_ref,authority_boundary='Reviewed written/source/computational/formal-kernel results and separately callable checked instances; no new native Source rule or parent closure.');target['new_counts']={c:len(add[c]) for c in cols};target['global_counts']={c:len(target[c]) for c in cols}
+-atlas_ref=freeze('atlas-deltas/theory385/atlas/manifest.json',dict(format_version=2,parent_manifest=parentatlas,parent_manifest_sha256=pin(parentatlas)['sha256'],parent_semantic_digest=old['target_semantic_digest'],target_semantic_digest=digest(target),collections=meta,deltas=deltas,top_level_overlay={k:v for k,v in target.items() if k not in cols}))
+-parentgrammar='atlas-deltas/theory384/grammar-manifest.json';og,_=grammar_chain(ROOT,parentgrammar);gm=read(parentgrammar)
+-written=[dict(id='t385-written-'+r['id'],name='Theory385['+r['id']+']',arity=1,input_sorts=['WrittenReceiverSpecification385'],output_sort='ScopedWrittenResult385',receiver_record_id=r['id'],guards=r['guards'],authority_class=r['authority_class'],semantic_executable=False,native_binding=None,evidence=record_ref,callable_services=r.get('callable_services',[]),automatic_promotions=0) for r in records if r['record_kind']=='scoped-result']
+-gpath='atlas-deltas/theory385/grammar.jsonl';raw=b''.join((atlas_canonical(dict(ordinal=len(og)+i,payload=r))+'\n').encode('ascii') for i,r in enumerate(written));gp=freeze(gpath,raw,raw=True)
+-grammar_ref=freeze('atlas-deltas/theory385/grammar-manifest.json',dict(format_version=2,kind='grammar-delta',parent_manifest=parentgrammar,parent_manifest_sha256=pin(parentgrammar)['sha256'],parent_length=len(og),parent_target_digest=gm['target_digest'],delta_length=len(written),delta_path=gpath,delta_sha256=gp['sha256'],target_length=len(og)+len(written),target_digest=digest(og+written)))
+-freeze('theory385-mechanism-contracts-v1.json',dict(schema='ReviewedWrittenMechanismDelta-v1',parent_inventory=pin('theory384-mechanism-contracts-v1.json'),contracts=written,root_admission=admission_ref,new_native_rules=0,new_native_interfaces=0,new_written_contracts=len(written),automatic_promotions=0,semantic_executable=False))
++target['active_search']='theory386-search-current-v1.json';target['reviewed_mathematical_extension']=dict(manifest=library_ref,authority_boundary='Reviewed written/source/computational/formal-kernel results and separately callable checked instances; no new native Source rule or parent closure.');target['new_counts']={c:len(add[c]) for c in cols};target['global_counts']={c:len(target[c]) for c in cols}
++atlas_ref=freeze('atlas-deltas/theory386/atlas/manifest.json',dict(format_version=2,parent_manifest=parentatlas,parent_manifest_sha256=pin(parentatlas)['sha256'],parent_semantic_digest=old['target_semantic_digest'],target_semantic_digest=digest(target),collections=meta,deltas=deltas,top_level_overlay={k:v for k,v in target.items() if k not in cols}))
++parentgrammar='atlas-deltas/theory385/grammar-manifest.json';og,_=grammar_chain(ROOT,parentgrammar);gm=read(parentgrammar)
++written=[dict(id='t386-written-'+r['id'],name='Theory386['+r['id']+']',arity=1,input_sorts=['WrittenReceiverSpecification386'],output_sort='ScopedWrittenResult386',receiver_record_id=r['id'],guards=r['guards'],authority_class=r['authority_class'],semantic_executable=False,native_binding=None,evidence=record_ref,callable_services=r.get('callable_services',[]),automatic_promotions=0) for r in records if r['record_kind']=='scoped-result']
++gpath='atlas-deltas/theory386/grammar.jsonl';raw=b''.join((atlas_canonical(dict(ordinal=len(og)+i,payload=r))+'\n').encode('ascii') for i,r in enumerate(written));gp=freeze(gpath,raw,raw=True)
++grammar_ref=freeze('atlas-deltas/theory386/grammar-manifest.json',dict(format_version=2,kind='grammar-delta',parent_manifest=parentgrammar,parent_manifest_sha256=pin(parentgrammar)['sha256'],parent_length=len(og),parent_target_digest=gm['target_digest'],delta_length=len(written),delta_path=gpath,delta_sha256=gp['sha256'],target_length=len(og)+len(written),target_digest=digest(og+written)))
++freeze('theory386-mechanism-contracts-v1.json',dict(schema='ReviewedWrittenMechanismDelta-v1',parent_inventory=pin('theory385-mechanism-contracts-v1.json'),contracts=written,root_admission=admission_ref,new_native_rules=0,new_native_interfaces=0,new_written_contracts=len(written),automatic_promotions=0,semantic_executable=False))
+ # Explicit coordinate names preserve the exact receiver and values in evidence.
+-coord_specs=read('campaign-code/theory385/root/coordinate-specs-v1.json')['coordinates']
++coord_specs=read('campaign-code/theory386/root/coordinate-specs-v1.json')['coordinates']
+ byid={r['id']:r for r in records}
+ coords=[]
+ for label,ident,values in coord_specs:
+- r=byid[ident];coords.append(dict(id='t385-coordinate-'+label,name=label,coordinate_type='Scoped exact mathematical invariants and guarded parameters',carrier=ident,coefficient='See exact receiver/source/domain/orientation guards',axes=[dict(name='named_invariant',labels=list(values))],values=values,exact=True,evidence=r['evidence'],guards=r['guards'],authority=r['authority_class'],semantic_executable=False,automatic_promotions=0))
+-cp='theory385-coordinate-delta.jsonl';cr=freeze(cp,b''.join((atlas_canonical(r)+'\n').encode('ascii') for r in coords),raw=True);pc=read('theory384-coordinate-delta.json')
+-coord=freeze('theory385-coordinate-delta.json',dict(schema='CoordinateRegistryAppendDelta-v1',parent_manifest=pin('theory384-coordinate-delta.json'),parent_delta=pc['jsonl'],parent_delta_sha256=pc['jsonl_sha256'],parent_count=pc['target_count'],new_count=len(coords),target_count=pc['target_count']+len(coords),jsonl=cp,jsonl_sha256=cr['sha256'],digest=digest(coords),records=coords,main_adjudicated=True,automatic_promotions=0))
+-cfg=copy.deepcopy(read('theory384-search-current-v1.json'));cfg.update(schema='Theory385CurrentSearch-v1',documentation_revision='theory385-v1',immutable_configuration='theory385-search-current-v1.json',immutable_manual='theory385-search-manual-v1.md',manual='theory385-search-manual-v1.md',status='Theory385 reviewed mathematical extension installed; full scope closure recorded separately.',closing_campaign_gate=pin('theory384-closure-v1.json'),current_written_atlas=atlas_ref,current_written_grammar=grammar_ref,current_written_coordinates=coord)
+-previous_cfg=read('theory384-search-current-v1.json')
+-cfg['historical_theory384_documentation']={key:copy.deepcopy(previous_cfg[key]) for key in ('documentation_revision','documentation_change','previous_documentation_configuration','immutable_configuration','immutable_manual','manual')}
+-cfg['previous_documentation_configuration']=pin('theory384-search-current-v1.json')
+-cfg['documentation_change']=f"Theory385 publishes {len(records)} root-adjudicated scoped records and {len(services)-len(previous_services)} new separately callable services, retaining all {len(previous_services)} inherited services and native {capture['native_rules']}/{capture['native_interfaces']} installation."
+-cfg['current_documentation_ancestry']=dict(configuration=pin('theory384-search-current-v1.json'),manual=pin('theory384-search-manual-v1.md'),publication_report='theory385-scoped-math-publication-v1.json',scope_closure_recorded_separately=True)
+-cfg['historical_theory384_recurrent_lanes']=cfg['recurrent_lanes'];cfg['recurrent_lanes']=dict(automatic_promotions=0,blind='campaign-code/theory385/blind/advisory-v1.json',conditioned='halo-deltas/theory385/manifest.json',corpus=[ref['path'] for ref in review_freeze['lane_advisories']],trajectory='campaign-code/theory385/trajectory/manifest-v1.json',closure_required=True)
++ r=byid[ident];coords.append(dict(id='t386-coordinate-'+label,name=label,coordinate_type='Scoped exact mathematical invariants and guarded parameters',carrier=ident,coefficient='See exact receiver/source/domain/orientation guards',axes=[dict(name='named_invariant',labels=list(values))],values=values,exact=True,evidence=r['evidence'],guards=r['guards'],authority=r['authority_class'],semantic_executable=False,automatic_promotions=0))
++cp='theory386-coordinate-delta.jsonl';cr=freeze(cp,b''.join((atlas_canonical(r)+'\n').encode('ascii') for r in coords),raw=True);pc=read('theory385-coordinate-delta.json')
++coord=freeze('theory386-coordinate-delta.json',dict(schema='CoordinateRegistryAppendDelta-v1',parent_manifest=pin('theory385-coordinate-delta.json'),parent_delta=pc['jsonl'],parent_delta_sha256=pc['jsonl_sha256'],parent_count=pc['target_count'],new_count=len(coords),target_count=pc['target_count']+len(coords),jsonl=cp,jsonl_sha256=cr['sha256'],digest=digest(coords),records=coords,main_adjudicated=True,automatic_promotions=0))
++cfg=copy.deepcopy(read('theory385-search-current-v1.json'));cfg.update(schema='Theory386CurrentSearch-v1',documentation_revision='theory386-v1',immutable_configuration='theory386-search-current-v1.json',immutable_manual='theory386-search-manual-v1.md',manual='theory386-search-manual-v1.md',status='Theory386 reviewed mathematical extension installed; full scope closure recorded separately.',closing_campaign_gate=pin('theory385-closure-v1.json'),current_written_atlas=atlas_ref,current_written_grammar=grammar_ref,current_written_coordinates=coord)
++previous_cfg=read('theory385-search-current-v1.json')
++cfg['historical_theory385_documentation']={key:copy.deepcopy(previous_cfg[key]) for key in ('documentation_revision','documentation_change','previous_documentation_configuration','immutable_configuration','immutable_manual','manual')}
++cfg['previous_documentation_configuration']=pin('theory385-search-current-v1.json')
++cfg['documentation_change']=f"Theory386 publishes {len(records)} root-adjudicated scoped records and {len(services)-len(previous_services)} new separately callable services, retaining all {len(previous_services)} inherited services and native {capture['native_rules']}/{capture['native_interfaces']} installation."
++cfg['current_documentation_ancestry']=dict(configuration=pin('theory385-search-current-v1.json'),manual=pin('theory385-search-manual-v1.md'),publication_report='theory386-scoped-math-publication-v1.json',scope_closure_recorded_separately=True)
++cfg['historical_theory385_recurrent_lanes']=cfg['recurrent_lanes'];cfg['recurrent_lanes']=dict(automatic_promotions=0,blind='campaign-code/theory386/blind/advisory-v1.json',conditioned='halo-deltas/theory386/manifest.json',corpus=[ref['path'] for ref in review_freeze['lane_advisories']],trajectory='campaign-code/theory386/trajectory/manifest-v1.json',closure_required=True)
+ cfg['reviewed_frontier']['manifest']=library_ref
+ cfg['closing_campaign_gate_is_historical']=True
+-cfg['root_input_versions']=pin('campaign-code/theory385/root/input-versions-v1.json')
++cfg['root_input_versions']=pin('campaign-code/theory386/root/input-versions-v1.json')
+ cfg['local_debt_lifecycle']=pin(input_path('local_debt_lifecycle'))
+ cfg['local_debt_lifecycle_authority']='Documentary receiver-local lifecycle; historical record bytes retained, not an executable search filter or a broad-parent closure.'
+ cfg['checked_source_services']=dict(manifest=pin(service_registry),admission=pin(service_admission),entrypoint='apoly/checked_source_service.py',dispatcher=pin('apoly/checked_source_service.py'),services=len(services),native_ports=0,automatic_promotions=0,status='Separately callable checked instances; requires supplied literal receiver; no native Source composition')
+-cfg['policy_bound_native_search']=dict(entrypoint='apoly/policy_bound_search.py',implementation=pin('apoly/policy_bound_search.py'),review=pin('campaign-code/theory385/review-runtime/review-v1.json'),historical_policy=pin('discovery-frontier/policy-history/before-paper-execution-v1/AGENTS.md'),current_policy=pin('AGENTS.md'),prepare='python apoly/policy_bound_search.py prepare --directory SIBLING_DIRECTORY --config theory385-search-current-v1.json',run='python apoly/policy_bound_search.py run --directory SIBLING_DIRECTORY -- COMMAND',isolated_explicit_view=True,live_root_native_policy_rejection_preserved=True,native_rules=capture['native_rules'],native_interfaces=capture['native_interfaces'],automatic_promotions=0)
++cfg['policy_bound_native_search']=dict(entrypoint='apoly/policy_bound_search.py',implementation=pin('apoly/policy_bound_search.py'),review=pin('campaign-code/theory386/review-runtime/review-v1.json'),historical_policy=pin('discovery-frontier/policy-history/before-paper-execution-v1/AGENTS.md'),current_policy=pin('AGENTS.md'),prepare='python apoly/policy_bound_search.py prepare --directory SIBLING_DIRECTORY --config theory386-search-current-v1.json',run='python apoly/policy_bound_search.py run --directory SIBLING_DIRECTORY -- COMMAND',isolated_explicit_view=True,live_root_native_policy_rejection_preserved=True,native_rules=capture['native_rules'],native_interfaces=capture['native_interfaces'],automatic_promotions=0)
+ assert cfg['runtime_revision']['native_rules']==capture['native_rules'] and cfg['runtime_revision']['native_interfaces']==capture['native_interfaces']
+ assert cfg['data']==previous_cfg['data'] and cfg['data_dependency']==previous_cfg['data_dependency'],'Native data changed without separate reviewed workflow'
+ assert cfg['runtime_revision']==previous_cfg['runtime_revision'],'Native runtime revision changed'
+-assert (ROOT/'search-current.json').read_bytes()==(ROOT/'theory384-search-current-v1.json').read_bytes(),'Current configuration no longer equals the pinned parent'
+-assert (ROOT/'search-manual.md').read_bytes()==(ROOT/'theory384-search-manual-v1.md').read_bytes(),'Current manual no longer equals the pinned parent'
+-freeze('theory385-search-current-v1.json',cfg)
++assert (ROOT/'search-current.json').read_bytes()==(ROOT/'theory385-search-current-v1.json').read_bytes(),'Current configuration no longer equals the pinned parent'
++assert (ROOT/'search-manual.md').read_bytes()==(ROOT/'theory385-search-manual-v1.md').read_bytes(),'Current manual no longer equals the pinned parent'
++freeze('theory386-search-current-v1.json',cfg)
+ total=sum(len(read(e['records']['path'])['records']) for e in lib['libraries']);scoped=sum(read(e['records']['path'])['mathematical_results'] for e in lib['libraries']);pending=total-scoped
+-manual=(ROOT/'campaign-code/theory385/root/manual-input-v1.md').read_text().replace('{total}',str(total)).replace('{scoped}',str(scoped)).replace('{pending}',str(pending)).replace('{new_records}',str(len(records))).replace('{new_services}',str(len(services)-len(previous_services))).replace('{services}',str(len(services)))
+-freeze('theory385-search-manual-v1.md',manual.encode(),raw=True)
+-report=freeze('theory385-scoped-math-publication-v1.json',dict(schema='Theory385ScopedMathematicsPublication-v1',root_input_versions=pin('campaign-code/theory385/root/input-versions-v1.json'),root_admission=admission_ref,records=record_ref,search_library=library_ref,atlas=atlas_ref,grammar=grammar_ref,coordinates=coord,global_counts={c:len(target[c]) for c in cols},new_counts={c:len(add[c]) for c in cols},scoped_mathematical_records=len(written),pending_new_questions=len(records)-len(written),cumulative_reviewed_records=total,cumulative_scoped=scoped,cumulative_pending=pending,new_native_rules=0,new_native_interfaces=0,new_checked_services=len(services)-len(read('atlas-deltas/theory384/checked-source-services-v1.json')['services']),total_checked_services=len(services),checked_service_registry=pin(service_registry),automatic_promotions=0))
++manual=(ROOT/'campaign-code/theory386/root/manual-input-v1.md').read_text().replace('{total}',str(total)).replace('{scoped}',str(scoped)).replace('{pending}',str(pending)).replace('{new_records}',str(len(records))).replace('{new_services}',str(len(services)-len(previous_services))).replace('{services}',str(len(services)))
++freeze('theory386-search-manual-v1.md',manual.encode(),raw=True)
++report=freeze('theory386-scoped-math-publication-v1.json',dict(schema='Theory386ScopedMathematicsPublication-v1',root_input_versions=pin('campaign-code/theory386/root/input-versions-v1.json'),root_admission=admission_ref,records=record_ref,search_library=library_ref,atlas=atlas_ref,grammar=grammar_ref,coordinates=coord,global_counts={c:len(target[c]) for c in cols},new_counts={c:len(add[c]) for c in cols},scoped_mathematical_records=len(written),pending_new_questions=len(records)-len(written),cumulative_reviewed_records=total,cumulative_scoped=scoped,cumulative_pending=pending,new_native_rules=0,new_native_interfaces=0,new_checked_services=len(services)-len(read('atlas-deltas/theory385/checked-source-services-v1.json')['services']),total_checked_services=len(services),checked_service_registry=pin(service_registry),automatic_promotions=0))
+ print(json.dumps(dict(status='PUBLISHED-SCOPED-MATH',records=len(records),publication=report,cumulative=total,automatic_promotions=0),indent=2))
+--- campaign-code/theory385/publication-prep-v2/run_publication_v1.py
++++ campaign-code/theory386/publication-prep/run_publication_v1.py
+@@ -24,10 +24,10 @@
+ 
+ def activation(apply):
+     validate('activate')
+-    required=['theory385-work-evidence-manifest-v1.json','theory385-source-context-manifest-v1.json',
+-              'halo-deltas/theory385/manifest.json','campaign-code/theory385/trajectory/manifest-v1.json',
+-              'campaign-code/theory385/root/continuity-conservation-v1.json',
+-              'planning/after-theory385/scope-v1.json','campaign-code/theory385/executed-scope-v1.json']
++    required=['theory386-work-evidence-manifest-v1.json','theory386-source-context-manifest-v1.json',
++              'halo-deltas/theory386/manifest.json','campaign-code/theory386/trajectory/manifest-v1.json',
++              'campaign-code/theory386/root/continuity-conservation-v1.json',
++              'planning/after-theory386/scope-v1.json','campaign-code/theory386/executed-scope-v1.json']
+     for path in required:
+         io.require(io.exists(path),'Activation missing complete artifact: '+path)
+         # The complete scopes are checked by continuity, including exact old
+@@ -37,12 +37,12 @@
+     conservation=io.read(required[4])
+     io.require(conservation['status']=='PASS','Continuity conservation did not pass')
+     successor=io.read(required[5])
+-    io.require(not successor['goal_complete'] and not successor['goal_scope_achieved'], 'Five-campaign goal cannot close at385')
++    io.require(not successor['goal_complete'] and not successor['goal_scope_achieved'], 'Publication activation cannot complete the standalone campaign goal')
+     ledger=io.raw_bytes(io.LEDGER)
+     io.require(len(ledger.splitlines())==conservation['closing_events'], 'Ledger does not match finalized event count')
+     io.require(successor['opening_prefix']==dict(bytes=len(ledger),sha256=io.sha256(ledger).hexdigest()), 'Finalized ledger prefix differs')
+-    aliases=[('search-current.json','theory385-search-current-v1.json','theory384-search-current-v1.json'),
+-             ('search-manual.md','theory385-search-manual-v1.md','theory384-search-manual-v1.md')]
++    aliases=[('search-current.json','theory386-search-current-v1.json','theory385-search-current-v1.json'),
++             ('search-manual.md','theory386-search-manual-v1.md','theory385-search-manual-v1.md')]
+     # Both destinations prechecked; each rename atomic. An interruption between
+     # aliases is repaired by rerunning activate, never by rerunning continuity.
+     activate_aliases(aliases,apply)
+--- campaign-code/theory385/publication-prep-v2/selfcheck_context_v1.py
++++ campaign-code/theory386/publication-prep/selfcheck_context_v1.py
+@@ -58,11 +58,14 @@
+         else:
+             raise AssertionError(name + ' accepted')
+ 
+-    reject('stale campaign rejected', lambda x:x[0].update(campaign=384))
++    reject('stale campaign rejected', lambda x:x[0].update(campaign=385))
+     reject('nonconsecutive predecessor rejected', lambda x:x[0].update(previous_campaign=380))
+     reject('goal completion rejected', lambda x:x[0].update(goal_complete=True))
+     reject('automatic promotion rejected', lambda x:x[0].update(automatic_promotions=1))
+-    reject('wrong chain ordinal rejected', lambda x:x[0].update(five_campaign_ordinal=1))
++    reject('legacy chain ordinal rejected', lambda x:x[0].update(five_campaign_ordinal=1))
++    reject('legacy enclosing goal rejected', lambda x:x[0].update(enclosing_goal={}))
++    reject('wrong standalone successor rejected', lambda x:x[0].update(successor_campaign=388))
++    reject('wrong standalone goal rejected', lambda x:x[0]['campaign_goal'].update(path='theory381-385-goal-v1.json'))
+     reject('short commit rejected', lambda x:x[0].update(repository_commit='b1ce8f3'))
+     reject('old service count rejected', lambda x:x[0].update(previous_checked_service_count=24))
+     reject('old work number rejected', lambda x:x[0].update(first_work_number=41968))
+@@ -94,7 +97,7 @@
+                             capture_output=True,text=True)
+     ok('optimized publication refuses before planning',
+        result.returncode != 0 and 'unsupported' in result.stderr)
+-    return dict(schema='Theory385PublicationContextEngineeringChecks-v1',status='PASS',
++    return dict(schema='Theory386PublicationContextEngineeringChecks-v1',status='PASS',
+         checks=checks,root_adjudicated=False,authoritative_writes=0,
+         actual_campaign_publication_executions=0,automatic_promotions=0,
+         actual_capture=descriptor['capture'])
+--- campaign-code/theory385/publication-prep-v2/selfcheck_v1.py
++++ campaign-code/theory386/publication-prep/selfcheck_v1.py
+@@ -21,7 +21,7 @@
+     for path in Path(__file__).resolve().parent.glob('*.py'):
+         ast.parse(path.read_text())
+     checks['all_python_sources_parse']=True
+-    with tempfile.TemporaryDirectory(prefix='theory385-publication-selfcheck-') as directory:
++    with tempfile.TemporaryDirectory(prefix='theory386-publication-selfcheck-') as directory:
+         io.ROOT=Path(directory)
+         (io.ROOT/'.git').mkdir()
+         (io.ROOT/'discovery-frontier').mkdir()
+@@ -48,6 +48,15 @@
+             checks['successful_append_cannot_reapply']=rejected(io.commit_plan) and ledger.read_bytes()==closing
+             checks['historical_prefix_pin_survives_append']=io.pin(io.LEDGER,len(opening))['sha256']==io.sha256(opening).hexdigest()
+             checks['path_escape_rejected']=rejected(lambda:io.freeze('../outside.json',{}))
++            checks['assistant_mirror_read_allowed']=io.path_for('../poly-assist/paper.pdf')==io.ROOT.parent/'poly-assist/paper.pdf'
++            checks['openai_math_read_allowed']=io.path_for('../openai/math/lean/docs/376.md')==io.ROOT.parent/'openai/math/lean/docs/376.md'
++            checks['assistant_mirror_write_rejected']=rejected(lambda:io.path_for('../poly-assist/paper.pdf',write=True))
++            checks['openai_math_write_rejected']=rejected(lambda:io.path_for('../openai/math/lean/docs/376.md',write=True))
++            checks['lookalike_mirror_prefix_rejected']=rejected(lambda:io.path_for('../poly-assist-extra/paper.pdf'))
++            checks['other_openai_path_rejected']=rejected(lambda:io.path_for('../openai/other/file.json'))
++            escape=io.ROOT/'external-alias'
++            escape.symlink_to(io.ROOT.parent/'openai/math')
++            checks['external_symlink_write_rejected']=rejected(lambda:io.path_for('external-alias/new.json',write=True))
+             io.PLAN={}
+             io.LEDGER_CHANGE=None
+             small_cap=io.CAP
+@@ -83,7 +92,7 @@
+     io.LEDGER_CHANGE=None
+     assert all(checks.values()),checks
+     return dict(status='PASS',checks=checks,
+-                scope='Serialization and hostile file/ledger transitions only; live385 root inputs and mathematics not yet reviewed.',
++                scope='Serialization and hostile file/ledger transitions only; live386 root inputs and mathematics not yet reviewed.',
+                 authoritative_writes=0,automatic_promotions=0)
+ 
+ 
+--- campaign-code/theory385/publication-prep-v2/selfcheck_versions_v1.py
++++ campaign-code/theory386/publication-prep/selfcheck_versions_v1.py
+@@ -15,15 +15,15 @@
+         assert condition, name
+         checks.append(dict(name=name, status='PASS'))
+ 
+-    with tempfile.TemporaryDirectory(prefix='theory385-input-versions-') as tmp:
++    with tempfile.TemporaryDirectory(prefix='theory386-input-versions-') as tmp:
+         root = Path(tmp)
+-        directory = root / 'campaign-code/theory385/root'
++        directory = root / 'campaign-code/theory386/root'
+         directory.mkdir(parents=True)
+-        data = dict(schema='Theory385RootInputVersions-v1', root_adjudicated=True,
++        data = dict(schema='Theory386RootInputVersions-v1', root_adjudicated=True,
+                     automatic_promotions=0, inputs={})
+ 
+         def install(role, version, extra=None):
+-            path = f'campaign-code/theory385/root/{versions.ROLE_STEMS[role]}-v{version}.json'
++            path = f'campaign-code/theory386/root/{versions.ROLE_STEMS[role]}-v{version}.json'
+             item = dict(root_adjudicated=True, adjudicated_by='root', automatic_promotions=0)
+             item.update(extra or {})
+             raw = json.dumps(item, sort_keys=True).encode()
+@@ -58,18 +58,18 @@
+         reject('map root authority required', lambda x: x.update(root_adjudicated=False))
+         reject('map truthy authority rejected', lambda x: x.update(root_adjudicated=1))
+         reject('map automatic promotion rejected', lambda x: x.update(automatic_promotions=1))
+-        reject('wrong campaign schema rejected', lambda x: x.update(schema='Theory384RootInputVersions-v1'))
+-        for path in ['campaign-code/theory384/root/selected-records-input-v2.json',
+-                     'campaign-code/theory385/root/../selected-records-input-v4.json',
++        reject('wrong campaign schema rejected', lambda x: x.update(schema='Theory385RootInputVersions-v1'))
++        for path in ['campaign-code/theory385/root/selected-records-input-v2.json',
++                     'campaign-code/theory386/root/../selected-records-input-v4.json',
+                      '/tmp/selected-records-input-v4.json',
+-                     'campaign-code/theory385/root/residual-handoff-v4.json',
+-                     'campaign-code/theory385/root/selected-records-input-v0.json',
+-                     'campaign-code/theory385/root/selected-records-input-v04.json',
+-                     'campaign-code/theory385/root/selected-records-input-v4.1.json']:
++                     'campaign-code/theory386/root/residual-handoff-v4.json',
++                     'campaign-code/theory386/root/selected-records-input-v0.json',
++                     'campaign-code/theory386/root/selected-records-input-v04.json',
++                     'campaign-code/theory386/root/selected-records-input-v4.1.json']:
+             reject('wrong namespace role or integer version: ' + path,
+                    lambda x, path=path: x['inputs']['selected_records'].update(path=path))
+-        reject('assembly v1 below current conventional minimum rejected',
+-               lambda x: x['inputs']['record_assembly'].update(path='campaign-code/theory385/root/record-assembly-input-v1.json'))
++        reject('assembly v0 below positive integer minimum rejected',
++               lambda x: x['inputs']['record_assembly'].update(path='campaign-code/theory386/root/record-assembly-input-v0.json'))
+         reject('changed bytes rejected', lambda x: x['inputs']['selected_records'].update(bytes=1))
+         reject('changed digest rejected', lambda x: x['inputs']['selected_records'].update(sha256='0'*64))
+         reject('byte cap enforced', lambda x: x['inputs']['selected_records'].update(bytes=100_000_000))
+@@ -117,7 +117,7 @@
+     earlier_services = context.read_pinned(context.ROOT,prior_publication['checked_service_registry'])['services']
+     ok('entire earlier checked service objects retained in captured prefix',
+        previous_services[:len(earlier_services)] == earlier_services)
+-    return dict(schema='Theory385VersionRoutingEngineeringChecks-v1',status='PASS',checks=checks,
++    return dict(schema='Theory386VersionRoutingEngineeringChecks-v1',status='PASS',checks=checks,
+                 predecessor_map=publication['root_input_versions'],
+                 observed_service_prefix_lengths=[len(earlier_services),len(previous_services)],
+                 authoritative_writes=0,automatic_promotions=0,root_adjudicated=False)
+--- campaign-code/theory385/closure-prep/finish_campaign_v1.py
++++ campaign-code/theory386/closure-prep/finish_campaign_v1.py
+@@ -1,4 +1,4 @@
+-"""Root-only validated closure for Theory385, one step of the five-campaign goal.
++"""Root-only validated closure for Theory386, one independently requested campaign.
+ 
+ Preparation of this script executes no campaign mutation. The explicit stages
+ write closure receipts only after all authoritative prerequisites exist.
+@@ -16,13 +16,14 @@
+     raise RuntimeError('Run this closure gate without Python optimization')
+ 
+ R = Path(__file__).resolve().parents[3]
+-CAMPAIGN = 385
+-CHAIN_END = 385
+-BASELINE = 'theory385-baseline.json'
+-ROOT = 'campaign-code/theory385/root/'
+-SUCCESSOR = 'planning/after-theory385/scope-v1.json'
+-MANUAL_REVIEW = 'campaign-code/theory385/review-runtime/manual-validation/review-v1.json'
+-sys.path.insert(0,str(R/'campaign-code/theory385/publication-prep'))
++CAMPAIGN = 386
++SUCCESSOR_CAMPAIGN = 387
++GOAL = 'theory386-goal-v1.json'
++BASELINE = 'theory386-baseline.json'
++ROOT = 'campaign-code/theory386/root/'
++SUCCESSOR = 'planning/after-theory386/scope-v1.json'
++MANUAL_REVIEW = 'campaign-code/theory386/review-runtime/manual-validation/review-v1.json'
++sys.path.insert(0,str(R/'campaign-code/theory386/publication-prep'))
+ from campaign_context_v1 import load_capture, validate_baseline
+ from input_versions_v1 import validate_input_versions, input_path
+ 
+@@ -31,7 +32,7 @@
+     opening=capture['next_manifest_version']
+     return (f'discovery-frontier/manifest-v{opening}.json',
+             f'discovery-frontier/manifest-v{opening+1}.json',opening+1)
+-VALIDATION = 'theory385-validation-v1.json'
++VALIDATION = 'theory386-validation-v1.json'
+ 
+ 
+ def read(path):
+@@ -59,15 +60,31 @@
+ 
+ 
+ def goal_fields(campaign=CAMPAIGN):
+-    """Campaign completion cannot complete the enclosing five-campaign goal."""
+-    assert 381 <= campaign <= CHAIN_END
++    """A clean synthesis still needs its documentary commit and actual push."""
++    assert campaign == CAMPAIGN, 'This helper serves exactly one campaign'
+     return dict(campaign_scope_achieved=True, goal_scope_achieved=False,
+                 goal_complete=False, enclosing_goal_still_active=True,
+                 tool_goal_completion_boundary=(
+-                    'Only after all Theory381-385 actual clean closures, the complete '
+-                    'Theory386 successor, final chain audit, documentary commit, '
+-                    'ordinary git push and final clean/upstream check. This helper '
+-                    'never completes the tool goal, including at Theory385.'))
++                    'Only after this Theory386 actual clean closure, the complete '
++                    'Theory387 successor, documentary commit, ordinary git push '
++                    'and verify-final clean/upstream/remote check may root complete '
++                    'the tool goal. This helper never completes the tool goal.'))
++
++
++def final_state_assertions(state):
++    """Pure one-campaign readiness checks, shared by live and hostile tests."""
++    assert state['campaign'] == CAMPAIGN and state['successor_campaign'] == SUCCESSOR_CAMPAIGN
++    assert state['clean_tree'] is True and state['actual_clean_receipt_verified'] is True
++    assert state['complete_successor_verified'] is True
++    assert state['documentary_receipt_committed'] is True
++    assert state['baseline_is_ancestor'] is True and state['synthesis_is_ancestor'] is True
++    head = state['head']
++    assert isinstance(head, str) and len(head) == 40 and all(c in '0123456789abcdef' for c in head)
++    assert head == state['upstream_head'] == state['remote_head']
++    assert state['automatic_promotions'] == 0
++    return dict(campaign_scope_achieved=True, goal_scope_achieved=True,
++                eligible_for_tool_goal_completion=True, goal_complete=False,
++                automatic_promotions=0)
+ 
+ 
+ def derive_counts(baseline, publication, contract, conservation, lifecycle,
+@@ -174,24 +191,24 @@
+     capture=load_capture()
+     validate_baseline(baseline,capture)
+     receipts = [ROOT+'official-closure-check-v1.json', ROOT+'official-successor-check-v1.json',
+-        ROOT+'continuity-conservation-v1.json', 'campaign-code/theory385/review-publication/published-audit-v1.json',
+-        'campaign-code/theory385/review-runtime/review-v1.json', MANUAL_REVIEW]
++        ROOT+'continuity-conservation-v1.json', 'campaign-code/theory386/review-publication/published-audit-v1.json',
++        'campaign-code/theory386/review-runtime/review-v1.json', MANUAL_REVIEW]
+     for path in receipts: assert read(path)['status'] == 'PASS', path
+-    publication = read('theory385-scoped-math-publication-v1.json')
++    publication = read('theory386-scoped-math-publication-v1.json')
+     contract = read(ROOT+'publication-contract-v1.json')
+     conservation, lifecycle = read(receipts[2]), read(input_path('local_debt_lifecycle'))
+     runtime, manual = read(receipts[4]), read(MANUAL_REVIEW)
+-    registry = read('atlas-deltas/theory385/checked-source-services-v1.json')
++    registry = read('atlas-deltas/theory386/checked-source-services-v1.json')
+     old_registry = read(baseline['checked_services']['path'])
+-    halo = read('halo-deltas/theory385/manifest.json')
+-    trajectory = read('campaign-code/theory385/review-runtime/trajectory/evaluation-v1.json')
++    halo = read('halo-deltas/theory386/manifest.json')
++    trajectory = read('campaign-code/theory386/review-runtime/trajectory/evaluation-v1.json')
+     effort = read(ROOT+'paper-execution-effort-reconciliation-v1.json')
+     selected = read(input_path('selected_records'))
+     assert read(input_path('reviewed_mathematics'))['root_adjudicated']
+     facts = derive_counts(baseline, publication, contract, conservation, lifecycle,
+         read(receipts[0]), read(receipts[1]), registry, old_registry, runtime, manual, halo, trajectory, effort, selected)
+-    assert (R/'search-current.json').read_bytes() == (R/'theory385-search-current-v1.json').read_bytes()
+-    assert (R/'search-manual.md').read_bytes() == (R/'theory385-search-manual-v1.md').read_bytes()
++    assert (R/'search-current.json').read_bytes() == (R/'theory386-search-current-v1.json').read_bytes()
++    assert (R/'search-manual.md').read_bytes() == (R/'theory386-search-manual-v1.md').read_bytes()
+     with (R/'discovery-frontier/commitments-v1.jsonl').open('rb') as f:
+         assert sum(1 for line in f if line.strip()) == facts['ledger_events']
+     open_manifest, _, _ = manifest_paths()
+@@ -202,20 +219,20 @@
+     assert all(size < 100_000_000 for size,_ in sizes)
+     size_receipt = put(ROOT+'final-artifact-size-check-v1.json',dict(status='PASS',decimal_byte_cap=100_000_000,
+         changed_files_checked=len(sizes),largest=[dict(path=n,bytes=s)for s,n in reversed(sizes[-12:])],
+-        scope='All files changed since the pinned Theory385 baseline, including already committed changes and current untracked files; later closure receipts are individually capped small JSON.'))
++        scope='All files changed since the pinned Theory386 baseline, including already committed changes and current untracked files; later closure receipts are individually capped small JSON.'))
+     pins = {
+         'baseline':BASELINE, 'root_input_versions':ROOT+'input-versions-v1.json', 'root_mathematics':input_path('reviewed_mathematics'),
+         'root_adjudication':ROOT+'mathematical-adjudication-v1.md', 'publication_contract':ROOT+'publication-contract-v1.json',
+         'full_coverage':ROOT+'complete-receiver-coverage-v1.json', 'local_debt':input_path('local_debt_lifecycle'),
+         'residual_handoff':input_path('residual_handoff'), 'protected_effort':ROOT+'paper-execution-effort-reconciliation-v1.json',
+-        'publication':'theory385-scoped-math-publication-v1.json', 'search':'theory385-search-current-v1.json',
+-        'manual':'theory385-search-manual-v1.md', 'checked_services':'atlas-deltas/theory385/checked-source-services-v1.json',
+-        'source_context':'theory385-source-context-manifest-v1.json', 'works':'theory385-work-evidence-manifest-v1.json',
+-        'halo':'halo-deltas/theory385/manifest.json', 'trajectory':'campaign-code/theory385/trajectory/manifest-v1.json',
+-        'trajectory_evaluation':'campaign-code/theory385/review-runtime/trajectory/evaluation-v1.json',
++        'publication':'theory386-scoped-math-publication-v1.json', 'search':'theory386-search-current-v1.json',
++        'manual':'theory386-search-manual-v1.md', 'checked_services':'atlas-deltas/theory386/checked-source-services-v1.json',
++        'source_context':'theory386-source-context-manifest-v1.json', 'works':'theory386-work-evidence-manifest-v1.json',
++        'halo':'halo-deltas/theory386/manifest.json', 'trajectory':'campaign-code/theory386/trajectory/manifest-v1.json',
++        'trajectory_evaluation':'campaign-code/theory386/review-runtime/trajectory/evaluation-v1.json',
+         'successor':SUCCESSOR, 'successor_test_portfolio':input_path('successor_portfolio'),
+-        'enclosing_goal':'theory381-385-goal-v1.json'}
+-    result = dict(schema='Theory385CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',baseline_commit=base,
++        'campaign_goal':GOAL}
++    result = dict(schema='Theory386CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',baseline_commit=base,
+         automatic_promotions=0,actual_checks=[pin(p)for p in receipts],all_individual_artifacts_under100MB=True,
+         final_size_check=size_receipt,**facts,
+         native_manual_retry='Literal current native interface recipe is validated through the explicit policy view; discovery is not payload execution.',
+@@ -229,7 +246,7 @@
+             intentional_noops=f'No unchanged empty-given native-selector replay; {facts["inherited_checked_services"]} inherited services preserved without unrelated replay.',
+             deferred=contract.get('closure_deferred_work','Learned/RL training remains disabled by the evaluated readiness gate; mathematical and implementation debt remains in the complete successor and root residual handoff.')),
+         actual_clean_tree_required=True,goal_complete=False,enclosing_goal_still_active=True,
+-        campaign_ordinal_in_requested_chain=CAMPAIGN-380,requested_campaign_count=5,
++        requested_campaign_count=1,successor_campaign=SUCCESSOR_CAMPAIGN,
+         **{key:pin(path)for key,path in pins.items()})
+     ref=put(VALIDATION,result)
+     print(json.dumps(dict(status=result['status'],validation=ref)))
+@@ -240,39 +257,39 @@
+     base=read(BASELINE)['repository_commit']
+     commits=git('rev-list','--reverse',base+'..HEAD').splitlines()
+     assert len(commits)>=3,'Opening, mathematical evidence and publication commits required'
+-    closure=put('theory385-closure-v1.json',dict(schema='Theory385CampaignClosureGate-v1',
+-        status='Validated campaign scope complete by enclosing synthesis commit; actual clean observation still required; five-campaign goal remains active.',
++    closure=put('theory386-closure-v1.json',dict(schema='Theory386CampaignClosureGate-v1',
++        status='Validated campaign scope complete by enclosing synthesis commit; actual clean observation and documentary push still required; the standalone campaign goal remains active.',
+         adjudicated_by='root',validation=pin(VALIDATION),full_successor=pin(SUCCESSOR),
+-        successor_instructions=pin('next-campaign-after-theory385.md'),synthesis=pin('theory385-synthesis-v1.md'),
++        successor_instructions=pin('next-campaign-after-theory386.md'),synthesis=pin('theory386-synthesis-v1.md'),
+         semantic_phase_commits=commits,all_broad_original_parents_pending=True,complete_by_enclosing_synthesis_commit=True,
+         actual_commit_and_clean_check_pending=True,automatic_promotions=0,goal_complete=False,enclosing_goal_still_active=True))
+     open_manifest, close_manifest, close_version=manifest_paths()
+     manifest=read(open_manifest)
+     manifest.update(schema=f'ResearchFrontierManifest-v{close_version}',parent_manifest=pin(open_manifest),
+-        status='Validated Theory385 closure; actual synthesis commit and clean observation pending; Theory381-385 goal active.',
++        status='Validated Theory386 closure; actual synthesis commit and clean observation pending; standalone Theory386 goal active.',
+         event_count=validation['ledger_events'],event_prefix=pin('discovery-frontier/commitments-v1.jsonl'),
+-        executed_scope=pin('campaign-code/theory385/executed-scope-v1.json'),successor=pin(SUCCESSOR),
++        executed_scope=pin('campaign-code/theory386/executed-scope-v1.json'),successor=pin(SUCCESSOR),
+         new_completed_scoped_clauses=validation['new_scoped_completed_clauses'],closure=closure,
+         complete_campaign_claimed=False,closure_validation=pin(VALIDATION),goal_complete=False)
+     manifest_pin=put(close_manifest,manifest)
+     pointer=read('research-frontier-current.json')
+     current={
+         'root_input_versions':ROOT+'input-versions-v1.json',
+-        'active_execution_scope':'campaign-code/theory385/executed-scope-v1.json',
+-        'active_publication':'theory385-scoped-math-publication-v1.json',
+-        'checked_source_services':'atlas-deltas/theory385/checked-source-services-v1.json',
+-        'commitment_scope':SUCCESSOR,'complete_new_discovery_frontier':'theory385-discovery-backlog-v1.json',
+-        'current_blind_adjudication':'campaign-code/theory385/blind/root-adjudication-v1.json',
+-        'current_local_debt_lifecycle':input_path('local_debt_lifecycle'),'current_manual':'theory385-search-manual-v1.md',
++        'active_execution_scope':'campaign-code/theory386/executed-scope-v1.json',
++        'active_publication':'theory386-scoped-math-publication-v1.json',
++        'checked_source_services':'atlas-deltas/theory386/checked-source-services-v1.json',
++        'commitment_scope':SUCCESSOR,'complete_new_discovery_frontier':'theory386-discovery-backlog-v1.json',
++        'current_blind_adjudication':'campaign-code/theory386/blind/root-adjudication-v1.json',
++        'current_local_debt_lifecycle':input_path('local_debt_lifecycle'),'current_manual':'theory386-search-manual-v1.md',
+         'current_receiver_coverage':ROOT+'complete-receiver-coverage-v1.json','current_residual_handoff':input_path('residual_handoff'),
+-        'current_trajectory':'campaign-code/theory385/trajectory/manifest-v1.json',
+-        'final_root_adjudication':'theory385-commitment-adjudication-v1.json','operational_search':'theory385-search-current-v1.json',
+-        'protected_effort':ROOT+'paper-execution-effort-reconciliation-v1.json','scope':'next-campaign-after-theory385.md',
+-        'current_synthesis':'theory385-synthesis-v1.md','current_validation':VALIDATION,'current_manual_validation':MANUAL_REVIEW}
++        'current_trajectory':'campaign-code/theory386/trajectory/manifest-v1.json',
++        'final_root_adjudication':'theory386-commitment-adjudication-v1.json','operational_search':'theory386-search-current-v1.json',
++        'protected_effort':ROOT+'paper-execution-effort-reconciliation-v1.json','scope':'next-campaign-after-theory386.md',
++        'current_synthesis':'theory386-synthesis-v1.md','current_validation':VALIDATION,'current_manual_validation':MANUAL_REVIEW}
+     pointer.update({key:pin(path)for key,path in current.items()})
+-    pointer.update(frontier_manifest=manifest_pin,campaign_closure=closure,
++    pointer.update(frontier_manifest=manifest_pin,campaign_closure=closure,campaign_goal=pin(GOAL),requested_campaign_count=1,
+         active_campaign_status='validated-awaiting-clean-closure',
+-        status='Theory385 validated and complete Theory386 scope conserved; synthesis commit and actual clean observation remain. The requested five-campaign goal stays active.',
++        status='Theory386 validated and complete Theory387 scope conserved; synthesis commit and actual clean observation remain. The standalone Theory386 goal stays active until actual clean closure and documentary push verification.',
+         next_campaign_opened=False,campaign_scope_achieved=False,goal_scope_achieved=False,goal_complete=False,
+         enclosing_goal_still_active=True,validate='python3 apoly/research_commitments.py validate --scope '+SUCCESSOR)
+     put('research-frontier-current.json',pointer,mutable=True)
+@@ -284,24 +301,67 @@
+     assert not status,status
+     verified_validation()
+     head=git('rev-parse','HEAD')
+-    path='campaign-code/theory385/actual-clean-closure-v1.json'
++    path='campaign-code/theory386/actual-clean-closure-v1.json'
+     assert not (R/path).exists(),'Actual clean observation is append-only; inspect the existing receipt instead of replacing it.'
+     receipt=put(path,dict(schema='ActualCleanCampaignClosure-v1',campaign=CAMPAIGN,clean_tree=True,
+         status_porcelain=status,synthesis_commit=head,observed_utc=datetime.now(timezone.utc).isoformat(),
+-        validation=pin(VALIDATION),closure=pin('theory385-closure-v1.json'),complete_successor=pin(SUCCESSOR),
++        validation=pin(VALIDATION),closure=pin('theory386-closure-v1.json'),complete_successor=pin(SUCCESSOR),
+         next_campaign_unopened=True,automatic_promotions=0,goal_complete=False,enclosing_goal_still_active=True,
+         documentary_commit_and_regular_push_still_required=True))
+     pointer=read('research-frontier-current.json')
+     pointer.update(active_campaign_status='actual-clean-closed',
+-        status='Theory385 actual clean synthesis observed. Commit and push the documentary receipt and verify clean/upstream state. The complete Theory386 successor and final five-campaign audit remain required before root may complete the enclosing goal. No Theory386 campaign is opened.',
+-        actual_clean_closure=receipt,actual_Theory385_clean_closure=receipt,next_campaign_opened=False,
++        status='Theory386 actual clean synthesis observed. Commit and push the documentary receipt and verify clean/upstream state. The complete Theory387 successor and final clean/upstream/remote verification remain required before root may complete the standalone goal. No Theory387 campaign is opened.',
++        actual_clean_closure=receipt,actual_Theory386_clean_closure=receipt,next_campaign_opened=False,
+         **goal_fields())
+     put('research-frontier-current.json',pointer,mutable=True)
+     print(json.dumps(dict(status='ACTUAL-CLEAN-CLOSURE-OBSERVED',synthesis_commit=head,receipt=receipt,goal_complete=False)))
+ 
+ 
++def verify_final():
++    """Read-only actual post-push check; stdout must not dirty this repository."""
++    assert not git('status', '--porcelain'), 'Working tree is not clean'
++    validation = verified_validation()
++    actual_path = 'campaign-code/theory386/actual-clean-closure-v1.json'
++    actual = read(actual_path)
++    assert actual['campaign'] == CAMPAIGN and actual['clean_tree'] is True
++    assert actual['validation'] == pin(VALIDATION)
++    assert actual['closure'] == pin('theory386-closure-v1.json')
++    assert actual['complete_successor'] == pin(SUCCESSOR)
++    assert read(ROOT+'official-successor-check-v1.json')['status'] == 'PASS'
++    assert read(ROOT+'official-closure-check-v1.json')['status'] == 'PASS'
++    assert validation['successor'] == pin(SUCCESSOR)
++    head = git('rev-parse', 'HEAD')
++    upstream = git('rev-parse', '@{upstream}')
++    branch = git('symbolic-ref', '--quiet', '--short', 'HEAD')
++    remote = git('config', '--get', f'branch.{branch}.remote')
++    merge = git('config', '--get', f'branch.{branch}.merge')
++    assert remote and remote != '.' and merge.startswith('refs/heads/'), 'A real tracked remote branch is required'
++    remote_output = git('ls-remote', '--exit-code', remote, merge).splitlines()
++    assert len(remote_output) == 1, 'Remote branch identity is ambiguous'
++    remote_hash, remote_ref = remote_output[0].split()
++    assert remote_ref == merge
++    committed_receipt = subprocess.check_output(['git', 'show', 'HEAD:'+actual_path], cwd=R)
++    receipt_committed = committed_receipt == (R/actual_path).read_bytes()
++    def ancestor(commit):
++        return subprocess.run(['git', 'merge-base', '--is-ancestor', commit, head], cwd=R).returncode == 0
++    state = dict(campaign=CAMPAIGN, successor_campaign=SUCCESSOR_CAMPAIGN,
++        clean_tree=not git('status', '--porcelain'), actual_clean_receipt_verified=True,
++        complete_successor_verified=True, documentary_receipt_committed=receipt_committed,
++        baseline_is_ancestor=ancestor(read(BASELINE)['repository_commit']),
++        synthesis_is_ancestor=ancestor(actual['synthesis_commit']), head=head,
++        upstream_head=upstream, remote_head=remote_hash, automatic_promotions=0)
++    result = final_state_assertions(state)
++    print(json.dumps(dict(schema='Theory386ActualFinalReadiness-v1', status='PASS',
++        **result, **{k:v for k,v in state.items() if k not in result},
++        actual_clean_receipt=pin(actual_path), validation=pin(VALIDATION),
++        complete_successor=pin(SUCCESSOR), campaign_goal=pin(GOAL),
++        remote=remote, remote_branch=merge,
++        observed_utc=datetime.now(timezone.utc).isoformat(),
++        tool_goal_mutations=0, repository_writes=0), sort_keys=True, indent=2))
++
++
+ if __name__=='__main__':
+     parser=argparse.ArgumentParser()
+-    parser.add_argument('stage',choices=['validate','prepare-closure','observe-clean'])
++    parser.add_argument('stage',choices=['validate','prepare-closure','observe-clean','verify-final'])
+     stage=parser.parse_args().stage
+-    {'validate':validate,'prepare-closure':prepare_closure,'observe-clean':observe_clean}[stage]()
++    {'validate':validate,'prepare-closure':prepare_closure,'observe-clean':observe_clean,'verify-final':verify_final}[stage]()
+--- campaign-code/theory385/closure-prep/selfcheck_v1.py
++++ campaign-code/theory386/closure-prep/selfcheck_v1.py
+@@ -17,14 +17,14 @@
+ def read(p):return json.loads((R/p).read_bytes())
+ def pin(p):
+  b=p.read_bytes();return dict(path=str(p.relative_to(R)),bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+-base=read('theory384-baseline.json')
+-args=[base,read('theory384-scoped-math-publication-v1.json'),read('campaign-code/theory384/root/publication-contract-v1.json'),
+- read('campaign-code/theory384/root/continuity-conservation-v1.json'),read(predecessor_input_path('local_debt_lifecycle')),
+- read('campaign-code/theory384/root/official-closure-check-v1.json'),read('campaign-code/theory384/root/official-successor-check-v1.json'),
+- read('atlas-deltas/theory384/checked-source-services-v1.json'),read(base['checked_services']['path']),
+- read('campaign-code/theory384/review-runtime/review-v1.json'),read('campaign-code/theory384/review-runtime/manual-validation/review-v1.json'),
+- read('halo-deltas/theory384/manifest.json'),read('campaign-code/theory384/review-runtime/trajectory/evaluation-v1.json'),
+- read('campaign-code/theory384/root/paper-execution-effort-reconciliation-v1.json'),read(predecessor_input_path('selected_records'))]
++base=read('theory385-baseline.json')
++args=[base,read('theory385-scoped-math-publication-v1.json'),read('campaign-code/theory385/root/publication-contract-v1.json'),
++ read('campaign-code/theory385/root/continuity-conservation-v1.json'),read(predecessor_input_path('local_debt_lifecycle')),
++ read('campaign-code/theory385/root/official-closure-check-v1.json'),read('campaign-code/theory385/root/official-successor-check-v1.json'),
++ read('atlas-deltas/theory385/checked-source-services-v1.json'),read(base['checked_services']['path']),
++ read('campaign-code/theory385/review-runtime/review-v1.json'),read('campaign-code/theory385/review-runtime/manual-validation/review-v1.json'),
++ read('halo-deltas/theory385/manifest.json'),read('campaign-code/theory385/review-runtime/trajectory/evaluation-v1.json'),
++ read('campaign-code/theory385/root/paper-execution-effort-reconciliation-v1.json'),read(predecessor_input_path('selected_records'))]
+ checks=[]
+ def ok(name,condition):
+  assert condition,name
+@@ -75,9 +75,26 @@
+ reject('automatic promotion rejected',lambda x:x[14].update(automatic_promotions=1))
+ reject('training silently enabled rejected',lambda x:x[12].update(training_performed=True))
+ reject('manual alias mismatch rejected',lambda x:x[10].update(aliases_equal_published_snapshots=False))
+-for campaign in range(381,386):
+- g=module['goal_fields'](campaign)
+- ok(f'campaign{campaign} cannot complete five-campaign goal',g['goal_complete'] is False and g['goal_scope_achieved'] is False and g['enclosing_goal_still_active'] is True)
++g=module['goal_fields']()
++ok('clean synthesis alone cannot complete standalone goal',g['goal_complete'] is False and g['goal_scope_achieved'] is False and g['enclosing_goal_still_active'] is True)
++try:module['goal_fields'](385)
++except AssertionError:checks.append(dict(name='wrong campaign closure rejected',status='PASS'))
++else:raise AssertionError('Wrong campaign accepted')
++state=dict(campaign=386,successor_campaign=387,clean_tree=True,actual_clean_receipt_verified=True,
++ complete_successor_verified=True,documentary_receipt_committed=True,baseline_is_ancestor=True,
++ synthesis_is_ancestor=True,head='a'*40,upstream_head='a'*40,remote_head='a'*40,automatic_promotions=0)
++ready=module['final_state_assertions'](state)
++ok('actual clean pushed standalone campaign may complete tool goal',ready['eligible_for_tool_goal_completion'] is True and ready['goal_scope_achieved'] is True and ready['goal_complete'] is False)
++for key in ('clean_tree','actual_clean_receipt_verified','complete_successor_verified','documentary_receipt_committed','baseline_is_ancestor','synthesis_is_ancestor'):
++ bad=deepcopy(state);bad[key]=False
++ try:module['final_state_assertions'](bad)
++ except AssertionError:checks.append(dict(name='premature final readiness rejected: '+key,status='PASS'))
++ else:raise AssertionError('Missing completion premise accepted: '+key)
++for key,value in [('upstream_head','b'*40),('remote_head','b'*40),('head','bad'),('successor_campaign',388),('automatic_promotions',1)]:
++ bad=deepcopy(state);bad[key]=value
++ try:module['final_state_assertions'](bad)
++ except AssertionError:checks.append(dict(name='invalid final readiness rejected: '+key,status='PASS'))
++ else:raise AssertionError('Invalid completion premise accepted: '+key)
+ source=(D/'finish_campaign_v1.py').read_text();tree=ast.parse(source)
+ observe=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='observe_clean')
+ first_assert=next(i for i,n in enumerate(observe.body)if isinstance(n,ast.Assert))
+@@ -87,9 +104,9 @@
+ # the script. Optimized --help is a safe explicit rejection before any stage.
+ p=subprocess.run(['python3','-O',str(D/'finish_campaign_v1.py'),'--help'],capture_output=True,text=True)
+ ok('optimized execution rejected before mutation',p.returncode!=0 and 'without Python optimization' in p.stderr)
+-receipt=dict(schema='Theory385ClosureHelperEngineeringChecks-v1',status='PASS',checks=checks,
++receipt=dict(schema='Theory386ClosureHelperEngineeringChecks-v1',status='PASS',checks=checks,
+  fixture_scope='Frozen predecessor schemas plus deliberately changed counts and hostile mutations; no mathematical replay, no authoritative closure stage executed.',
+  implementation=pin(D/'finish_campaign_v1.py'),selfcheck=pin(D/'selfcheck_v1.py'),automatic_promotions=0,
+- root_adjudicated=False,actual_Theory385_closure_claimed=False)
++ root_adjudicated=False,actual_Theory386_closure_claimed=False)
+ (D/'engineering-checks-v1.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+ print(json.dumps(dict(status='PASS',checks=len(checks),closure_stage_executions=0)))

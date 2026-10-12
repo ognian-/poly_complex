@@ -18,3 +18,8 @@ rational2-torsion classes [(1,0)−infinity] on both factors to form a diagonal
 order-two quotient, then determine which polarization descends, the transported
 curve degrees and whether normalization requires division by2. These are
 prospective constructions, not executed results or original CM15 maps.
+Test69 should also check the correspondence grading explicitly: factor the
+projector through the appropriate integral Lefschetz motive, compute its
+transpose and composition with the rational-origin degree0/top projectors,
+and retain a dimension/variance hostile control. A rank-one NS calculation
+alone is not a proof of this stronger motivic statement.

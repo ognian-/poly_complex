@@ -1,143 +1,146 @@
-# Search operator manual — Theory388 reviewed frontier
+# Search operator manual — Theory389 reviewed frontier
 
-The entry point is `apoly/current_atlas_search_qualified.py`, using
-`search-current.json`, frozen as `theory388-search-current-v1.json`.
-The reviewed library contains 928 records: 683 scoped results and
-245 historical questions. One historical question has its exact local
-test completed. Historical bytes remain unchanged; current qualifications
-and residuals control use. No broad original parent or benchmark gate closes.
+The current entry point is `apoly/current_atlas_search_389.py`, using
+`search-current.json`, frozen as `theory389-search-current-v1.json`.
+The reviewed library contains 1002 records: 757 scoped results and
+245 historical questions. Theory389 adds 74 scoped clauses
+and 10 separately callable services, bringing the registry to
+165. Historical bytes and the94 completed whole inputs are retained.
+All63 broad parents and15 benchmark hard gates remain open.
 
-Theory388 adds 62 reviewed scoped results and 21
-separately callable services, for 155 services including all134
-inherited contracts. Global native Source retains427 rules and439 interfaces.
-Local typed programs, checked services and written results have distinct
-authority. `automatic_promotions=0`.
+Authority is explicit. Written results, separately callable checkers and native
+constructions are different interfaces. The retained Theory368 Source backend
+has427 rules and439 interfaces. A separately admitted partial Euler component
+adds3 rules and1 interface through current-entrypoint dispatch: the union is
+430/440. Ordinary `grammar` still queries the retained Source grammar. Inspect
+the Euler interface with `interfaces --output-sort DirichletInterval388` and
+its declarations in the current written grammar manifest. There are no implicit
+casts between these components and `automatic_promotions=0`.
 
 ```bash
-./campaign-code/theory361/run-python.sh apoly/reviewed_frontier_qualified.py info
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_qualified.py query t388-optimal-graded-chain-section --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_qualified.py query t388-heisenberg-varying-metric-ricci-flow --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_qualified.py query t388-cm11-choice-cocycle-order-five --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_qualified.py query object-jacobian-metric-gamma-rdic --reviewed-only --limit 4
-python3 apoly/corpus_card_search.py "Heisenberg Ricci Nomizu" --limit 4
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py info
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t389-cantor-retained-graded-chain --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t389-homogeneous-tangent-composition-correction --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t389-orbit-norm-integral-pairing-mechanism --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query object-jacobian-metric-gamma-rdic --reviewed-only --limit 4
+python3 apoly/corpus_card_search.py "Cantor wavelet conditional expectation" --limit 4
 ./campaign-code/theory361/run-python.sh apoly/corpus_card_search.py "Kuga Satake Clifford Mukai" --library literature/october-2026-high-value --limit 2
 ```
 
-Reviewed retrieval verifies evidence and mandatory current qualification pins,
+Reviewed retrieval checks evidence and mandatory current qualification pins,
 prefers exact record/parent addresses and ranks literal overlap with stable ID
 ties. Questions are bounded at4096 characters. Corpus queries must be nonempty,
-at most1000 characters, with limit1..16; source-byte pins are verified. Exact
-arXiv matching applies to mechanism cards; paper leads remain lexical.
-Retrieval proposes records. It does not execute a service or supply its inputs,
-and a bounded result list is not an absence theorem.
+at most1000 characters, with limit1..16. Source-byte pins are checked. Exact
+arXiv matching applies to mechanism cards; paper leads remain lexical. Retrieval
+proposes records; it does not execute a checker or construct its inputs. A
+bounded result list is not an absence theorem.
 
-Inspect contracts for literal schemas, coefficient/domain bounds, pinned
-examples, implementation dependencies and retained mathematical guards.
+Inspect contracts for literal schemas, coefficient/domain bounds, examples,
+implementation dependencies and retained mathematical guards.
 
 ```bash
-python3 apoly/checked_source_service_qualified.py list --query t388
-python3 apoly/checked_source_service_qualified.py execute t388-optimal-graded-chain-section --input campaign-code/theory388/root/chain-examples/stage3-global-input-v1.json
-python3 apoly/checked_source_service_qualified.py execute t388-heisenberg-metric-ricci --input campaign-code/theory388/root/nilmanifold-examples/changed-input-v1.json
+python3 apoly/checked_source_service_qualified.py list --query t389
+python3 apoly/checked_source_service_qualified.py execute t389-retained-cantor-chain --input campaign-code/theory389/root/cantor-examples/depth3-input-v1.json
+python3 apoly/checked_source_service_qualified.py execute t389-chain-composition-correction --input campaign-code/theory389/root/chain-examples/cube-stage3-input-v1.json
+python3 apoly/checked_source_service_qualified.py execute t389-heisenberg-affine-cycle --input campaign-code/theory389/integral-history/cycle-service-positive-input-v1.json
+python3 apoly/checked_source_service_qualified.py execute t389-analytic-thorin --input campaign-code/theory389/analytic/thorin-input-v1.json
 ```
 
-Read the outer dispatch status and the nested mathematical result. A checked
-invocation can return an obstruction or an unresolved interval. A partial
-construction remains partial. The dispatcher rejects duplicate keys, nonfinite
-values, changed dependency bytes and inputs beyond declared budgets. Exact
-rational strings and integers are not interchangeable with floats or booleans.
-Use pinned example bytes; reformatting can exceed a large input's byte budget.
-A resource stop is inconclusive.
+Read both outer dispatch status and the nested mathematical result. A valid
+invocation can report an obstruction, unresolved interval or exhaustion.
+Duplicate keys, nonfinite values, changed dependencies and out-of-budget inputs
+are rejected. Exact rational strings and integers are distinct from floats and
+booleans. Use pinned example bytes; formatting can exceed a large input's byte
+budget. Resource stops are inconclusive. All155 inherited contracts remain
+callable with their historical receiver bounds and current qualifications.
 
-The optimal-section service checks every graded chain constraint and computes
-the unique minimum of `Tr(Q^-1 T^t G T)`. This is a declared scalar objective.
-On the actual cube the third composed local optimum fails to be globally
-optimal. The adapted integral metric uses a retained splitting and changes the
-metric; it does not preserve an unspecified physical geometry. The actual
-five-step history-to-cube map is nonfaithful and has no higher two-cell source.
+The Euler native route is partial and accepts only raw EulerRequest388 values.
+Intermediate factors, Beta intervals and final intervals must be produced by
+its actual rules. A three-call budget reaches the reciprocal; two calls retain
+a useful Beta partial. Tiny positive shapes can fail the finite dyadic grid;
+this is an honest guard rejection, not an enclosure. No extra unbudgeted final
+calculation is attached to native execution.
 
-Work2 results cover eight rational triangles around `48a+131b=83`, with all105
-wall sectors. The105 labels are the disjoint union of24 and81; none is exclusive
-to the wall. Full85-row period jumps survive the marked calculation but vanish
-under the displayed compact attachment. Squared distances lose orientation.
+```bash
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py interfaces --given campaign-code/theory389/root/native-probes/positive-given-v1.json --output-sort DirichletInterval388
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py native --given campaign-code/theory389/root/native-probes/positive-given-v1.json --request campaign-code/theory389/root/native-probes/positive-request-v1.json --goal campaign-code/theory389/root/native-probes/positive-goal-v1.json --execute --reviewer Theory389-root --evidence campaign-code/theory389/root/native-composition-admission-v1.json --checker-budget 3 --max-steps 3
+```
 
-The Heisenberg service checks the explicit varying metric, descended Laplacian,
-Ricci tensor and forward Ricci-flow formula on the marked compact quotient.
-The written finite-cover identity is
-`delta_n* g_r(s)=n^2 g_(nr)(s/n^2)`, for integer n>=1, real r>0 and s>=0.
-Its heat correspondence changes metric scale and time. Neither it nor the
-service constructs an original Work2/Psi map or a Gamma source law.
+Retained Source native execution continues to require the explicit policy view
+through `apoly/policy_bound_search.py`, as documented in Theory368. Its live-root
+historical-policy rejection is preserved. Every no-path result is bounded by
+the frozen atlas, grammar, visible slice, policy and budget.
 
-The CM11 service requires both actual producer artifacts, constructs the
-integral norm-divisor/curve pairing and returns a positive Rosati form on
-independent rows. Dependent rows produce a singular semidefinite Gram with
-reported rank. The whole order enlarges the old divisor recipe by243;
-historical Z3 fixed generation survives. The fixed-degree image is5Z and the
-retained choice cocycle has order5. This concerns the generated lattice, not
-the entire integral NS or Chow groups. Full saturation, actual outside-family
-cycles, descent, lifting and rational H1 maps remain separate targets.
+Cantor services retain the entire interval-cylinder chain complex, including
+all detail H0. Conditional expectation commutes with the boundary there;
+B*B=2I is distinct from the16^k hierarchy. Haar and Walsh have different integral
+lattices. A child-anchored unimodular splitting retains a choice. The torus
+metric has cochain variance; nonproduct coupling is measured explicitly. The
+gasket retraction construction is checked at coarselevels0–2 only. The chain
+composition correction computes a constrained scalar minimum and can have
+negative entries; it is not automatically a Markov or integral map.
 
-The K3 cotangent object's Ext² is176897 at g512 and satisfies523779. The missing
-source premise is the prescribed algebraic Clifford Mukai component p, whose
-eighteen directions are algebraic. Its zero transcendental action supplies no
-Kuga–Satake factorization. CM15's finite29 Weil audit is local; a common cover
-and same-surface rational H1 kernel remain missing.
+The heat trace has a log-periodic leading profile. Its Mellin identity uses the
+Hilbert trace with Re(s)>1/4. Full matrix-tower multiplicities differ from the
+classical Cantor multiplicities. Applying Psi changes trace-class thresholds
+to t>1/2 and t>1 respectively. Finite M81 embedding obstructions do not exclude
+arbitrary CP maps or diffuse infinite realizations. Nonlinear conditional KL
+retains coarse-mass dependence even when the Dirichlet operator is diagonal.
 
-Analytic services expose the full correlated Ito source on the actual local
-metric chart. Its normalized density is locally symmetrizing. It is not an
-invariant probability for a killed/stopped process; a conservative reflecting
-domain is additional data. The external history event20/81 is used once as a
-product premise. Original force, global marking, state and nonlocal generator
-maps remain open.
+The iid4/9 law supplies variable-length fair-bit extraction at expected81/20
+input bits per output, with explicit exhaustion and disjoint stream guards.
+Physical itinerary access, geometric tilted-state independence and original
+force/core maps remain missing. Integer addition retains carry entropy; XOR
+alone loses it. Ordered finite Riesz adjoints do not establish a Baby-Fock Lp
+adapter. Group-resolution acyclicity does not apply to the absolute interval
+receiver without its missing resolution hypothesis.
 
-The local interval primitive supports a shared Euler/Beta/final-reciprocal
-program. Its engine checker budget is separate from direct/reference arithmetic
-and arithmetic-node bounds. Budget1 engine output cannot be promoted using the
-unbudgeted direct comparison. The small-shape Gamma law has explicit log(1/a)
-cost dependence; its mathematical range and finite implementation resource
-bounds differ. Independent product bits remain a source premise.
+Work2 extends all105 inherited sector profiles to their first active-constraint
+failure at coordinate220. New primary sectors remain to be enumerated. The
+full486 stabilizer family and integral higher overlaps are exact local inputs.
+The Heisenberg affine cycle integrates to+1 in its stated orientation, while
+unchanged Z4 maps have zero degree3 image. Finite-cover normalized heat changes
+metric and time; central Hermite labels and original RDIC/Psi maps remain open.
 
-Moving-support identification holds for the specified constrained finite
-family with Q fixed and three distinct positive dampings. The reviewed adaptive
-collision constructor replaces the failed fixed-shift version. Exhaustion
-after512 attempts preserves an exact rank partial, not a collision. The fitted
-Fox-H list is excluded by an interior transform; no universal list exclusion
-follows. The Gamma-half/Stein program is local typed composition.
+CM11 now has an independently reconstructed full endomorphism/divisor producer.
+The elementary actual divisor norm proves that every F3-invariant integral
+curve functional has theta degree in5Z, beyond the earlier generated-family
+bound. Unchanged integral degree1 searches should stop. Rational C/5 and an
+F243 signed degree1 functional do not produce a prescribed full cycle or Chow
+descent. The characteristic-zero A3 relation remains a separate receiver.
+The orbit-norm mechanism requires an actual polarized primitive factor and
+arithmetic marking; CM15/CM19 instantiations are successor questions.
 
-The angular crossing lies in(4.954,4.956);4.955 remains unresolved. The exact
-KMS fiber source is nonprimitive. Integrated high-eigenvalue production tails
-vanish for the stated critical-log noncommuting family; low-spectrum/small-jump
-control and the full limiting chain rule remain open. All165 inherited
-clock/entropy receiver qualifications persist. Contact fixed-set mass zero is
-a limit, and Robin zero only removes one obstruction. The CIR exact kernel is
-at its stated special parameters; other inputs provide comparison bounds.
+CM15 has its actual common chart/cover; unitary scalar and H1 realization remain.
+CM19's new nonproduct family has six zero mixed cups by a written proof. The
+K3 scalar finite difference has513 nonzero coefficients including j0; the full
+Clifford/Ext implication is source-scoped written mathematics. The actual mixed
+object and a source-compatible low-Ext object remain a joint construction task.
+Disk-source retraction obstructions do not by themselves refute pi1-injectivity.
+New Rees geometry remains distinct from the original84/95 receiver.
 
-The strict Schreyer wrapper is a bounded degree-three field construction.
-Integral Smith/Tor computations remain separate. The corrected small Borel
-example is C6 with a split unipotent C3. Perfect-scalar tensor/Roos exchange on
-the specified solid pro-system does not supply an analytic Ainf specialization.
-Resonant disk counts, global quilt data and original benchmark maps remain
-explicit missing producers.
+The original angular q=4.955 sign is now certified positive; global optimization
+remains open. Finite Fourier invariant-core repair of the literal cosine is
+excluded by its nonmonomial denominator. Infinite/spectral cores remain open.
+Positive Thorin atomic brackets certify compact Laplace errors, not an exact
+finite Fox-H whole-law representation. CIR and Robin comparisons retain their
+specific stopped/domain/shift/state guards. Literal initialized M1 has a nonhalting rightward zero sweep, taking1 or3
+instructions per fresh cell; its actual transition square fails the required
+nontrivial tag append. Another specified machine is needed for that route.
+BMS residue specialization and the nonperfect Witt exchange defect do not
+supply the original solid Ainf tensor/limit bridge.
 
-Global native execution still requires an explicit policy view through
-`apoly/policy_bound_search.py`; its unchanged427/439 installation and literal
-sorts are documented in Theory368. The live-root historical-policy rejection
-is retained. A stopped native search is inconclusive, and every no-path result
-is bounded by the frozen atlas, grammar, visible slice, policy and budget.
+Current source roles distinguish executed mechanisms, guard investigations,
+adjacent mathematics and written implications. Link counts are not effort or
+independent experiment counts. The complete successor preserves all2290 live
+bindings,46 literal source actions,5307 historical contexts and94 completed
+whole inputs. It explicitly labels74 question-display and54 completion-operand
+fallbacks; it does not pretend to recover lost original wording. Every binding
+has a bounded prospective missing-producer investigation. That is not execution
+of every original predicate or permission to close it.
 
-Written records have `semantic_executable=false`, `native_ports=0` and
-`receiver_scope_binding=false`. Source associations distinguish31 local mechanism
-executions,30 source-guard investigations,18 independently derived adjacent
-results and37 contextual links. Those counts are links, not independent
-experiments or paper-effort units. An adjacent source result supplies no missing
-map. Full derivations and corrected historical evidence remain linked. The
-complete successor preserves original question/guard references and current
-residuals. It repairs bare facet-ID displays and explicitly labels74 registered
-completion fallbacks where original wording was not reconstructed;54 completion
-displays likewise use their exact registered operands. Applicability triage and
-retrieval hits receive no independent experiment or whole-binding completion credit.
-
-Fresh blind and conditioned four-client passes, corpus readers, independent
-reconstruction and verifier-constrained trajectory evaluation are recorded
-separately. Equal-checker-budget symbolic comparisons make no learned ranking
-claim. Training effective sample size is0; training and reinforcement learning
-remain disabled.
+Fresh blind and conditioned four-client passes, source readers, skeptical
+reconstruction and trajectory evaluation are recorded separately. Two symbolic
+policies use equal15-call budgets, each making12 actual calls on the frozen
+suite. Partial constructions and hostile rejections are retained. Training ESS
+is0; no training, reinforcement learning or learned ranking gain is claimed.

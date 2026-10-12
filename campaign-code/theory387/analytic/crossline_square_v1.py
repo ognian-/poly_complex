@@ -1,0 +1,17 @@
+"""Literal Gamma-orthant to actual marked object-cube map; exact failed heat square."""
+from common_v1 import *
+from sage.all import matrix
+import sympy as S,gzip,runpy
+
+def run(d):
+ strict(d,'schema eta phase receiver','Theory387CrosslineSquare-v1');eta=rational(d['eta'])
+ if eta!=Q(12,49) or d['phase']!=[0,1,2] or d['receiver']!='literal-root-marked012-cube-and-original-period-torus':raise ValueError('same event and marked actual root cube')
+ root=json.load(open(ROOT/'campaign-code/theory387/root/native-cell-metric-v1.json'));hist=json.load(gzip.open(ROOT/'campaign-code/theory387/integral-history/fourth-route-law-jets-v1.json.gz','rt'))
+ if hist['event_mass'] not in ['12/49',[12,49]]:raise ValueError('event mass producer mismatch')
+ s,p1,p2=S.symbols('s p1 p2',positive=True);m=S.Matrix([s*p1,s*p2,s*(1-p1-p2)]);J=m.jacobian([s,p1,p2]);assert S.simplify(J.det())==s*s
+ H=matrix(QQ,[[QQ(z)for z in row]for row in root['normalized_period_tensor']]);A=H.inverse();assert A[0,2]==QQ(1)/4099
+ dag_request=dict(schema='Theory386NormalizationDAG-v1',a='1',b='2',n=256,bits=96,relative_tolerance='1/20',operation_budget=20000,common_event_eta=str(eta),source_law='declared-disjoint-product-bits-and-one-common-event')
+ dag=runpy.run_path(str(ROOT/'campaign-code/theory386/review-analytic/normalization_dag_v2.py'))['run'](dag_request)
+ lo,hi=map(Q,dag['Dirichlet_normalization']);assert lo<=2<=hi
+ return dict(current_numeric_DAG_request=dag_request,current_numeric_DAG_output=dag,Dirichlet111_normalizer_from_Gamma3_over_Gamma1cubed_exact=2,status='checked-literal-crossline-mismatch',event_mass=str(eta),event_used_once=True,Gamma_mass_map=[str(z)for z in m],mass_Jacobian=str(J.det()),total_law='Gamma(3,1)',simplex_law='Dirichlet(1,1,1)',simplex_density=2,total_simplex_joint_density='s² exp(-s), including Gamma3 factor1/2 and Dirichlet factor2',actual_map='t_i=exp(-Y_i); theta_i=phase_i/12+t_i/3; z_i=(1/4)exp(2pi i theta_i); z4=eta_cube*(1+sum z_i³)^(1/3)',common_event_uniform_coordinates='U_i=eta exp(-Y_i), conditional density eta^-3 on the cube, unconditional event density eta^-2; conditioning uses event mass once',Jacobian_to_theta='-s² exp(-s)/27',source_pushforward_density_theta=27,source_density_reference='Lebesgue dtheta on the literal 1/3-side chart',source_density_relative_to_unnormalized_physical_volume='27/[(2pi)^3 sqrt(det H(theta))]',geometric_carre_convention='physical g_theta=(2pi)^2 H; g_t=(2pi/3)^2 H',actual_metric_density_theta='mu(theta)/integral_cube mu, nonconstant; scalar Gamma normalizer cannot supply mu',full_pulled_metric='(2pi/3)^2 diag(exp(-Y_i)) H(theta) diag(exp(-Y_i))',source_t_diffusion_symbol='diag(Y_i exp(-2Y_i))',source_t_drift='(2Y_i-1)exp(-Y_i)',at_interior_t=['1/2']*3,actual_H_at_interior_same_as_supplied_point=True,H_determinant=str(H.det()),source_cross_carre_t1_t3=0,actual_geometric_cross_carre_t1_t3=enc(9/(4*R.pi()**2)*R(A[0,2])),heat_intertwining_rejected=True,Dirichlet_simplex_clock='1/s retained; forgetting s changes generator',Work2_attachment_map=root['physical_map'],physical_compact_period_column=root['physical_compact_log_period_column'],full85_95period_comparison_supplied=False,numerical_normalizer_role='current qualified386 outward Gamma/Beta/Dirichlet DAG; scalar enclosures do not repair nonzero cross symbol',original_Psi='joint spectral subordinate nonlocal generator; not identified with local CIR by metric similarity',automatic_promotions=0)
+if __name__=='__main__':cli(run)

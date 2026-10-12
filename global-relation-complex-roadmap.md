@@ -10189,3 +10189,26 @@ Exact Haar chains retain detail homology and integral lattice choices; actual to
 The actual CM11 elementary divisor norm upgrades the invariant integral theta-degree obstruction to all numerical curve functionals on the unchanged receiver. Its portable orbit-norm mechanism links arithmetic divisibility and retained integral choices; actual primitive polarization/arithmetic maps are still required on other CM receivers. Work2 first-active-constraint, geometric Heisenberg orientation/cover transport, actual CM15/K3/nearby inputs and source-guided analytic/perfectoid probes advance the other frontiers. No standing benchmark gate or broad parent closes.
 
 The [complete Theory390 plan](next-campaign-after-theory389-v1.md) consumes all74 results, preserves all67 tests and adds an actual orbit-norm receiver test. All2290 live bindings,46 literal source actions,5307 contexts and94 completed whole inputs are retained. Proven unchanged obstructions redirect execution; they do not erase broader questions. The complete backlog, watched producer guards and source followups remain mandatory. Theory390 is planned only.
+
+## Theory390 — positive scale sections and geometric integral projectors
+
+[Theory390](theory390-synthesis-v1.md), first of the five authorized campaigns,
+adds69 scoped records,25 coordinates and12 callable checkers. The reviewed
+library reaches1071 records and177 services; native dispatch stays430/440.
+Exact Work2 active-set repair, positive gasket sections, actual integral
+higher attachments and nonproduct Cantor/Psi operators advance the primary
+compatibility frontier. Original metric/state/physical maps remain guarded.
+
+The actual CM7×CM11 product has an integral Chow projector from the signed
+curve2C7−C11 of theta degree1, despite individual degree ideals3Z and5Z.
+Effective degrees form<3,5>; distinct Bézout choices give distinct projectors
+with the same image. This supplies geometric retained choices on a changed
+receiver, while original CM15 H1 and characteristic-zero Hodge targets remain.
+Full K3 Ext/evaluation, CM11 Chow norms and specialization enrich those targets
+without identifying operators or numerical functionals with missing objects.
+
+The [complete69-test successor](next-campaign-after-theory390-v1.md) consumes
+all discoveries and conserves every historical parent, facet, binding and
+source action. New results are inputs; bounded no-path and unchanged receiver
+obstructions retain explicit reopening conditions. Every recurring lane ran;
+all15 benchmark gates remain open. The enclosing five-campaign goal continues.

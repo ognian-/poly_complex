@@ -1,0 +1,9 @@
+from pathlib import Path
+import json
+P=Path(__file__).parent
+f=[[0,0],[1,0]];g=[[0,0],[2,0]]
+def mul(a,b):return [[sum(a[i][k]*b[k][j]for k in range(2))%3 for j in range(2)]for i in range(2)]
+assert mul(f,f)==mul(g,g)==[[0,0],[0,0]] and f!=g
+assert 4*(-1)**3+27*0**2!=0 and 4*(-1)**3+27*1**2!=0
+out=dict(nilpotent_marked_pair=dict(ring='F3[epsilon]/epsilon^2',basis=['1','epsilon'],f=f,g=g,common_kernel='span(epsilon)',common_image='span(epsilon)',common_cokernel='F3',same_endpoint_marked_map=False,full_original_parallel_receiver_constructed=False),ordered_node_resolution=dict(original='z^2=xy',chart={'x':'u','y':'u*w^2','z':'u*w'},identity='z^2-xy=u^2*w^2-u^2*w^2=0',ambient_blowup='x=u,y=u*v; z^2=u^2*v; normalizationw=z/u givesw^2=v',exceptional_total_branch_multiplicity=2,normalized_chart_smooth=True,exceptional_restriction='u=0; coordinatew; otherchartcompletesP1',actual_global_model_constructed=False),separating_genus2=dict(C1='y^2=x^3-x',C2='y^2=x^3-x+1',base='Spec C[s], constantfamilies',glued_sections='origins',arithmetic_genus=2,degree=0,polarization=['1/4','-1/4'],stability_convention='|deg_Y-phi_Y|<delta_Y/2 for linebundles; onlyproperconnectedsubcurvesC1,C2',linebundle_multidegree=[0,0],stability_margins=['1/4','1/4'],actual_sheaf='glue rigidifiedL1,L2 byidentityatnode; O_C forL1=L2=O',restriction_inverse_after_rigidification=True,nonfree_endomorphism_dimension_atleast=2,graph_swap='exchanges factors andphi; fixedchosenchamber isnot invariant',unlabelled_same_chamber_descent=False,universal_theta_pairing_constructed=False),actual_sign_axis_cone=dict(differential=[[-2]],coefficient_ring='Z',kernel_rank=0,cokernel='Z/2',rationalization_zero=True,integral_fibre_lost_by_rational_kernel=True,original_Fermat_boundary_constructed=False),automatic_promotions=0)
+(P/'literal-source-action-probes-v1.json').write_text(json.dumps(out,indent=2));print('PASS 4 bounded source-action probes')

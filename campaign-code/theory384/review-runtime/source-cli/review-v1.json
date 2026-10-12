@@ -1,0 +1,296 @@
+{
+  "actual_cli_calls": [
+    {
+      "case": "positive",
+      "command": [
+        "/usr/lib/python-exec/python3.14/python3",
+        "apoly/corpus_card_search.py",
+        "Nygaard",
+        "--limit",
+        "2"
+      ],
+      "elapsed_seconds": 2.5759409149177372,
+      "exit_code": 0,
+      "pass_": true,
+      "stderr": "",
+      "stdout": {
+        "bytes": 76655,
+        "path": "campaign-code/theory384/review-runtime/source-cli/positive-stdout-v1.json",
+        "sha256": "d0a01cee6e4422698012eba859032381e634f4586d7616a9d71b2efc38ce9b6c"
+      }
+    },
+    {
+      "case": "changed",
+      "command": [
+        "/usr/lib/python-exec/python3.14/python3",
+        "apoly/corpus_card_search.py",
+        "2610.00335",
+        "--limit",
+        "3",
+        "--library",
+        "literature/october-2026-high-value"
+      ],
+      "elapsed_seconds": 1.3259943581651896,
+      "exit_code": 0,
+      "pass_": true,
+      "stderr": "",
+      "stdout": {
+        "bytes": 19257,
+        "path": "campaign-code/theory384/review-runtime/source-cli/changed-stdout-v1.json",
+        "sha256": "d9d4811260959289b72b28407da4f77af6a4a18bb89d11285c6273bf8813aa55"
+      }
+    },
+    {
+      "case": "empty-result",
+      "command": [
+        "/usr/lib/python-exec/python3.14/python3",
+        "apoly/corpus_card_search.py",
+        "xqzunknownliteral981733",
+        "--limit",
+        "1"
+      ],
+      "elapsed_seconds": 2.604525346076116,
+      "exit_code": 0,
+      "pass_": true,
+      "stderr": "",
+      "stdout": {
+        "bytes": 7104,
+        "path": "campaign-code/theory384/review-runtime/source-cli/empty-result-stdout-v1.json",
+        "sha256": "47534b44c59729508506e1d2d1ab3864bc6c4f0ba4fcebca71a335bef1ab4415"
+      }
+    },
+    {
+      "case": "empty-question",
+      "command": [
+        "/usr/lib/python-exec/python3.14/python3",
+        "apoly/corpus_card_search.py",
+        " ",
+        "--limit",
+        "2"
+      ],
+      "elapsed_seconds": 0.06801738101057708,
+      "exit_code": 2,
+      "pass_": true,
+      "stderr": "{\"status\": \"rejected\", \"reason\": \"Supply a nonempty question of at most 1000 characters\", \"automatic_promotions\": 0}\n",
+      "stdout": null
+    },
+    {
+      "case": "limit-overflow",
+      "command": [
+        "/usr/lib/python-exec/python3.14/python3",
+        "apoly/corpus_card_search.py",
+        "Nygaard",
+        "--limit",
+        "17"
+      ],
+      "elapsed_seconds": 0.06840576813556254,
+      "exit_code": 2,
+      "pass_": true,
+      "stderr": "{\"status\": \"rejected\", \"reason\": \"Literal integer limit from1 through16 required\", \"automatic_promotions\": 0}\n",
+      "stdout": null
+    },
+    {
+      "case": "unknown-library",
+      "command": [
+        "/usr/lib/python-exec/python3.14/python3",
+        "apoly/corpus_card_search.py",
+        "Nygaard",
+        "--library",
+        "elsewhere"
+      ],
+      "elapsed_seconds": 0.06979854288510978,
+      "exit_code": 2,
+      "pass_": true,
+      "stderr": "usage: corpus_card_search.py [-h] [--limit LIMIT]\n                             [--library {literature/september-2026,literature/october-2026-high-value}]\n                             question\ncorpus_card_search.py: error: argument --library: invalid choice: 'elsewhere' (choose from 'literature/september-2026', 'literature/october-2026-high-value')\n",
+      "stdout": null
+    }
+  ],
+  "automatic_promotions": 0,
+  "case_freeze": {
+    "bytes": 1150,
+    "path": "campaign-code/theory384/review-runtime/source-cli/case-freeze-v1.json",
+    "sha256": "bf03bc4bc9fd862ea2acb74ba282a6416eb0bedb0f891d28f25a88c6ce0f9b77"
+  },
+  "full_owner_replayed": false,
+  "implementation": [
+    {
+      "bytes": 2836,
+      "path": "apoly/corpus_card_search.py",
+      "sha256": "23f86573cab2f98b6a2cba7925348f5008db918ec08772020e095f5d0e5a8c92"
+    },
+    {
+      "bytes": 4605,
+      "path": "apoly/theory357_literature.py",
+      "sha256": "b89906bf5c6621f3ead2c40ecb009a53ffce7d15ae61702162351fbb31e5785e"
+    },
+    {
+      "bytes": 54184,
+      "path": "apoly/september_intake.py",
+      "sha256": "ea796aad6473f3f40e721f0c068cfb7f82addc378d400e725cf5437c9e097a6c"
+    }
+  ],
+  "isolated_controls": [
+    {
+      "case": "direct limit True",
+      "exception": "ValueError",
+      "reason": "Literal integer limit from1 through16 required",
+      "rejected": true
+    },
+    {
+      "case": "direct limit 1.5",
+      "exception": "ValueError",
+      "reason": "Literal integer limit from1 through16 required",
+      "rejected": true
+    },
+    {
+      "case": "direct limit '2'",
+      "exception": "ValueError",
+      "reason": "Literal integer limit from1 through16 required",
+      "rejected": true
+    },
+    {
+      "case": "direct limit None",
+      "exception": "ValueError",
+      "reason": "Literal integer limit from1 through16 required",
+      "rejected": true
+    },
+    {
+      "case": "direct limit 0",
+      "exception": "ValueError",
+      "reason": "Literal integer limit from1 through16 required",
+      "rejected": true
+    },
+    {
+      "case": "direct limit 17",
+      "exception": "ValueError",
+      "reason": "Literal integer limit from1 through16 required",
+      "rejected": true
+    },
+    {
+      "case": "direct question ''",
+      "exception": "ValueError",
+      "reason": "Supply a nonempty question of at most 1000 characters",
+      "rejected": true
+    },
+    {
+      "case": "direct question '   '",
+      "exception": "ValueError",
+      "reason": "Supply a nonempty question of at most 1000 characters",
+      "rejected": true
+    },
+    {
+      "case": "direct question 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "exception": "ValueError",
+      "reason": "Supply a nonempty question of at most 1000 characters",
+      "rejected": true
+    },
+    {
+      "case": "direct question None",
+      "exception": "ValueError",
+      "reason": "Supply a nonempty question of at most 1000 characters",
+      "rejected": true
+    },
+    {
+      "case": "direct question True",
+      "exception": "ValueError",
+      "reason": "Supply a nonempty question of at most 1000 characters",
+      "rejected": true
+    },
+    {
+      "case": "direct library ()",
+      "exception": "ValueError",
+      "reason": "Only the two configured repository corpus libraries are supported",
+      "rejected": true
+    },
+    {
+      "case": "direct library ('elsewhere',)",
+      "exception": "ValueError",
+      "reason": "Only the two configured repository corpus libraries are supported",
+      "rejected": true
+    },
+    {
+      "case": "direct library ('literature/september-2026', 'elsewhere')",
+      "exception": "ValueError",
+      "reason": "Only the two configured repository corpus libraries are supported",
+      "rejected": true
+    },
+    {
+      "case": "metadata shard_manifest_digest",
+      "exception": "ValueError",
+      "reason": "provisional index stale; explicitly rebuild it",
+      "rejected": true
+    },
+    {
+      "case": "metadata inventory_sha256",
+      "exception": "ValueError",
+      "reason": "provisional index inventory/assignment pins stale",
+      "rejected": true
+    },
+    {
+      "case": "metadata effective_inventory_sha256",
+      "exception": "ValueError",
+      "reason": "provisional index inventory/assignment pins stale",
+      "rejected": true
+    },
+    {
+      "case": "metadata assignments_manifest_sha256",
+      "exception": "ValueError",
+      "reason": "provisional index inventory/assignment pins stale",
+      "rejected": true
+    },
+    {
+      "case": "metadata code_sha256",
+      "exception": "ValueError",
+      "reason": "provisional index code stale; explicitly rebuild it",
+      "rejected": true
+    },
+    {
+      "case": "actual isolated source-byte mutation",
+      "exception": "ValueError",
+      "reason": "issued source bytes changed; append source/version correction",
+      "rejected": true
+    },
+    {
+      "case": "isolated source symlink",
+      "exception": "ValueError",
+      "reason": "issued source reference is a symlink",
+      "rejected": true
+    },
+    {
+      "case": "indexed card anchor differs",
+      "exception": "ValueError",
+      "reason": "indexed source anchor differs from frozen inventory",
+      "rejected": true
+    },
+    {
+      "case": "paper outside census",
+      "exception": "ValueError",
+      "reason": "paper lead outside frozen assignment census",
+      "rejected": true
+    },
+    {
+      "case": "wrapper propagation _check_index_metadata",
+      "exception": "ValueError",
+      "reason": "isolated _check_index_metadata failure",
+      "rejected": true
+    },
+    {
+      "case": "wrapper propagation verify_issued_source_pins",
+      "exception": "ValueError",
+      "reason": "isolated verify_issued_source_pins failure",
+      "rejected": true
+    }
+  ],
+  "limitations": [
+    "CLI argparse failures are conventional stderr usage text, not the wrapper JSON rejection envelope.",
+    "Returned source cards are source assertions even after file-byte verification.",
+    "No filesystem syscall monitor or full corpus integrity audit claimed.",
+    "Temporary mutation tests exercise actual inherited guard functions and mocked propagation separately; real source corpus and indexes remain read-only."
+  ],
+  "mathematical_credit": 0,
+  "operational_boundary": "Current direct two-corpus card and paper lexical retrieval; source-file and metadata hashes checked. No native owner, original-slot or reviewed-atlas arm, no theorem proof, no construction, no promotion. The card arm treats an arXiv ID exactly; paper-lead arm remains lexical. Empty results make no mathematical no-path claim.",
+  "protected_effort_credit": 0,
+  "schema": "Theory384IndependentCorpusCardReview-v1",
+  "source_and_index_mutations": false,
+  "status": "PASS-WITH-SCOPED-RETRIEVAL-AUTHORITY"
+}

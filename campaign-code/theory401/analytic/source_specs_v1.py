@@ -1,0 +1,50 @@
+SM={3:[52,10],4:[9,45],5:[45,62,35],6:[34,35],7:[12,59,52],14:[30,52],28:[13,14,49,65],29:[41],38:[12,59],39:[35],40:[12,62,64,70],45:[10,34]}
+source_special={
+3:'The actual rank-eight quotient now has determinant and Gaussian normalization under nonlinear Jacobians. Polynomial substitution and cotangent coefficient conventions are contragredient; this must be resolved before using the source global jet exact sequence. Full global holomorphic gluing and lower-jet terms remain.',
+4:'Off-diagonal spatial phases change the unchanged entropy reference at first order, so unitary conjugation is not a free gauge. Three simultaneous nine-variable steps remain positive and NPT while improving the actual source quotient; neither source BKM calculus nor these steps proves full stationarity.',
+5:'The nonprimitive pinching algebra and reset corners remain fixed during the coupled NPT improvement. On the original nested AF generator, the E0 component instead forces fixed positive-time support. These distinct fixed algebras cannot be merged through a generic semigroup label.',
+6:'The actual rapidly decaying PB continuation now has equal transported maximal domains by a bounded kernel remainder. Its selfadjoint L2 semigroup fits that receiver; original norm-C0 versus weak-star algebra hypotheses and the H/E81 map remain unsupplied.',
+7:'The full D3 crossing projector now has an explicit 16-dimensional complement, so the source simple-eigenvalue Robin argument cannot apply to the whole crossing. The connected-star radial trace uses a codimension-one minmax argument with separate singular hub domain, not the source smooth Robin theorem.',
+14:'The exact Thorin perpetuity, safe-cell bounds and integer tapes preserve the original law and retained event algebra but do not solve the source prescribed-force stationary PDE. Root initialized cable resolvent includes its actual interior forcing; replacing force or time would still change the physical receiver.',
+28:'The exact original Thorin positive perpetuity implements both independent damped Stein legs with explicit truncation and rounding errors. Its infinite first moment still violates the source undamped theorem, and the source reciprocal scale is fixed as G=4E^2/3.',
+29:'The factorial Laplace obstruction rules out every finite same-exponent beta-prime exact-law family, rather than only the current source chart. Their local residual objectives remain meaningful approximation questions; the exact infinite producer does not prove KSD/Fisher equality or global branch minimization.',
+38:'The actual D3 theta pullback gives rational projector blocks vv*/3 and a 16-dimensional charged complement in the full crossing. The source contact scale factors remain 9 and 81, so unchanged physical-time forcing cannot be supplied by the projector alone.',
+39:'For the unchanged nested AF generator, supp(T_t rho)=supp(E0 rho) for every t>0. This new support theorem isolates the original source entropy-production question on a fixed corner; finite entropy still does not automatically imply the needed uniform production integrability.',
+40:'The full connected-star radial/coincident spectrum and trace are now known, and the full heat Mellin natural boundary persists. Smooth heat/curvature estimates still require their actual geometry, while root rules out nonzero compact heat commuting with the original RN boundary representation.',
+45:'The PB changed maximal-domain equality uses its explicit jump kernel and rapid oscillation bounds, not source Riesz positivity alone. The contragredient jet metric and original Neumann derivative hostile leave source ordered-adjoint, modular and original H/Fock realization guards explicit.'}
+SUP={
+'pearson-bellissard-0802.1336v2':([70,62],'The binary source kernel specializes to K_mu=mu(v)^-3/(mu(v0)mu(v1)). Changing the canonical mass metric gives A_nu=M_(r^-4)A_mu+R; the explicit Schur bound and cylinder core prove transported maximal-domain equality for a<1/256. This is not an original physical state map.'),
+'carry-2609.19299v1':([8,49,65],'All N^3 two-addition triples at N=3,9 retain both carries; the exact original-law evaluator records 2,600 integer operations and disjoint U/V/W/event labels. Source carry arithmetic does not supply native range/loop control or prove independence from string names.'),
+'riesz-2609.24458v1':([10,34,62],'The actual PB kernel now proves its own common maximal domain under rapid decay. This does not transport source Riesz/Fock adjoints to the original angular H; the supplied-core pairing and modular hypotheses remain literal.'),
+'pseudo-riemannian-2609.17183v1':([12,59],'The explicit theta projector belongs to the positive elliptic compact Heisenberg operator, with horizontal 9 and central 81 scaling. The source timelike central sign cannot supply this positive heat domain, even though the full crossing is now resolved.'),
+'qprocess-2609.22499v1':([70,62,65],'The actual nonstationary continuation has a bounded kernel remainder and equal transported maximal domains under rapid tail. The source stationary QED, finite endpoint law and original physical event/clock remain distinct; a different continuation needs fresh bounds.'),
+'complex-heat-math0609429':([34,35,64],'A direct codimension-one argument proves full radial heat-trace finiteness and holomorphy for the singular star. Source Davies-Gaffney and volume-doubling hypotheses are not thereby supplied; the old low-weight-leg doubling hostile persists.'),
+'holomorphic-subordination-1408.1417':([34,35,70],'The actual changed PB selfadjoint L2 generators now have equal transported maximal domains. Source holomorphic subordination applies only after specifying that L2 semigroup; no original Cstar norm-C0 completion, physical clock or angular identification follows.'),
+'insertion-tower-2609.36089v1':([26,27],'The actual singular coefficient ideal (e^4) supplies a nonzero F/V-invariant torsion memory sector, unlike the earlier perfect torsion-free no-go. The source split insertion still does not commute with the actual semilinear transition or compute both original completed kernel and cokernel; form Frobenius surjectivity is separately supplied.')}
+NEWGROUPS=[
+('exact-original-Thorin-perpetuity',[8,11,13,14,30,41,49,65]),
+('all-finite-beta-prime-family-obstruction',[13,14,41,49]),
+('retained-integer-log-and-safe-cell-coupling',[8,11,14,30,49,65]),
+('transported-PB-maximal-domain-equality',[10,34,62,70]),
+('full-connected-star-natural-boundary',[34,52,62,64,70]),
+('simultaneous-nine-variable-NPT-improvement',[9,45]),
+('off-diagonal-spatial-reference-defect',[9,45]),
+('original-nested-AF-fixed-positive-time-support',[35,34,62]),
+('actual-singular-torsion-memory-and-form-lifts',[26,27]),
+('full-theta-crossing-projector-complement',[12,59,52,64]),
+('jet-metric-Gaussian-contragredient-square',[52,10,13,64])]
+EFF=[
+('Original-law all-finite-family obstruction from exact Thorin coefficients',6,False),
+('James–Roynette–Yor original reciprocal-scale perpetuity and certified tail service',8,True),
+('Carry-source integer-pair log tape, fifth-root comparisons and independent event algebra',6,True),
+('Damped Stein independent-leg safe-cell and stochastic error implementation',4,True),
+('Pearson–Bellissard changed canonical metric and transported maximal-domain theorem',8,True),
+('Connected-star full radial and coincident spectrum, compact trace and natural boundary',7,False),
+('Source pinching entropy quotient simultaneous positive NPT improvements',4,True),
+('Source reference-relative entropy off-diagonal spatial derivatives',2,True),
+('Original source nested-expectation support and entropy receiver investigation',4,True),
+('Singular insertion-memory sector and actual semilinear transition hostile',4,True),
+('Actual jet quotient determinant, Gaussian factor and cotangent variance',3,True),
+('Full Heisenberg theta crossing projector and complementary modes',4,False),
+('Complete receiver-local parent, facet, source and discovery comparisons',10,False),
+('Changed peer-producer consumer mathematics with original guards',5,False)]

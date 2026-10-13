@@ -1,0 +1,10 @@
+from sage.all import *
+import json,pathlib
+P=pathlib.Path(__file__).parent
+R=PolynomialRing(QQ,names=('a','b','c','d','e','f','g'),order='lex');a,b,c,d,e,f,g=R.gens();L=[R(s)for s in json.load(open(P/'section-lex-v2.json'))['basis']];S=PolynomialRing(R,'t');t=S.gen();AA=a*t*t+b*t+c;BB=d*t**3+e*t*t+f*t+g;pol=BB*BB-AA**3-t*(t*t-1)*(t*t-4);G=[R(s)for s in json.load(open(P/'section-groebner-v1.json'))['basis']];assert all(x.reduce(G)==0 for x in pol)
+# Reducedness alreadyfollows triangularform+squarefreeh; retain derivativecriterion.
+U=PolynomialRing(QQ,'w');w=U.gen();h=U(L[-1](0,0,0,0,0,0,w));assert gcd(h,h.derivative())==1 and h(0)!=0
+# Exact abstractheightkernel; basis is not yet identified withordered240 roots.
+G=CartanMatrix(['E',8]);assert G.det()==1;Q=-2*G;Z=-72*G
+out={'schema':'Theory401EffectiveK3MapScheme-v1','curve':'C:z6=t(t²−1)(t²−4)','elliptic_target':'E0:y²=x³+1; tooldE:y²=1−x³ usex↦−x','section_equations':json.load(open(P/'section-groebner-v1.json'))['generators'],'exact_geometric_solutions':240,'reducedness':'Lex c³=g²,h80(g)=0; h80 squarefree andh80(0)!=0; allothercoefficients eliminated linearly','map':'(t,z)↦((at²+bt+c)/z²,(dt³+et²+ft+g)/z³)','every_map_degree':6,'pole_count':{'finite_branch_points':5,'infinity':1,'x_pole_order_each':2},'field_degree_bounds':[48,48,144],'height_lattice':'E8 byactualrationalellipticsurfacewithsixirreducibletypeIIfibres; 240rootsgenerate','E8_Cartan':list(map(list,G.rows())),'rational_anti_divisor_Gram_in_retained_section_basis':list(map(list,Q.rows())),'rational_Gram_determinant':int(Q.det()),'undivided_integral_push_Gram':list(map(list,Z.rows())),'section_basis_selected':False,'ordered_Pham_comparison':False,'integral_division_by_six_proved':False,'primitive_saturation_proved':False,'authority':'Exactfinitecoordinatealgebra plus source-supportedheightandwrittenquotientintersectionargument; no nativeconstructor','automatic_promotions':0}
+(P/'k3-effective-map-scheme-v1.json').write_text(json.dumps(out,indent=2,default=int)+'\n');print('PASS 240reducedactualmaps, degree6, rationalGramdet',Q.det())

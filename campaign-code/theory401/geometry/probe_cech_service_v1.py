@@ -1,0 +1,6 @@
+import pathlib,json,subprocess
+P=pathlib.Path(__file__).parent;rows=[]
+base={'schema':'Theory401OriginalCechFrobeniusRequest-v1','receiver':'C11-Z3-original-Theory396-Cech','precision':8}
+for label,edit,expected in [('positive',{},'checked'),('changed20',{'precision':20},'checked'),('changed64',{'precision':64},'checked'),('bool',{'precision':True},'guard-rejected'),('oversize',{'precision':65},'guard-rejected'),('prime',{ 'receiver':'C11-Z5-original-Theory396-Cech'},'guard-rejected'),('differentbasis',{'receiver':'C11-Z3-unmarked-eigenbasis'},'guard-rejected'),('unknown',{'extra':1},'guard-rejected')]:
+ req=dict(base,**edit);ip=P/f'cech-{label}-input-v1.json';ip.write_text(json.dumps(req)+'\n');p=subprocess.run(['python3',str(P/'cech_frobenius_service_v1.py'),str(ip)],capture_output=True,text=True,timeout=30);assert p.returncode==0;d=json.loads(p.stdout);assert d['status']==expected;op=P/f'cech-{label}-output-v1.json';op.write_text(p.stdout);rows.append({'case':label,'status':d['status'],'input':str(ip),'output':str(op)})
+(P/'cech-service-validation-v1.json').write_text(json.dumps({'schema':'Theory401CechServiceValidation-v1','status':'PASS','rows':rows,'automatic_promotions':0},indent=2)+'\n');print('PASS',len(rows),'precision/serviceguards')

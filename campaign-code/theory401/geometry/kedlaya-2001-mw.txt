@@ -1,0 +1,405 @@
+PAGE 1
+arXiv:math/0105031v2  [math.AG]  20 Nov 2001
+Counting Points on Hyperelliptic Curves using
+Monsky-Washnitzer Cohomology
+Kiran S. Kedlaya
+November 20, 2001
+Abstract
+We describe an algorithm for counting points on an arbitrary hyperelliptic curve
+over a ﬁnite ﬁeld Fpn of odd characteristic, using Monsky-Washnitzer cohomolog y to
+compute a p-adic approximation to the characteristic polynomial of Fr obenius. For
+ﬁxed p, the asymptotic running time for a curve of genus g over Fpn with a rational
+Weierstrass point is O(g4+ǫn3+ǫ).
+1 Introduction
+An important problem in computational algebraic geometry is the enu meration of points on
+algebraic varieties over ﬁnite ﬁelds, or more precisely the determina tion of their zeta func-
+tions. Much work so far on this problem has focused on curves of ge nus 1. Initial approaches,
+like the Shanks-Mestre method [2, Section 7.4.3], yield algorithms with e xponential running
+time in the length of the input data (which is roughly the logarithm of th e ﬁeld size). Schoof
+[13] gave an algorithm for counting points on a genus 1 curve over Fq which is polynomial
+in log( q); this algorithm was improved by Atkin and Elkies. For ﬁelds of ﬁxed (o r at least
+small) characteristic, an algorithm given by Satoh [12] has smaller asy mptotic running time
+than Schoof’s algorithm; an implementation is described in detail in [3].
+Extending the aforementioned methods to curves of higher genus has to date yielded
+unsatisfactory results. The Shanks-Mestre method is exponent ial both in the ﬁeld size and
+in the genus. Schoof’s algorithm, which is roughly to compute the cha racteristic polynomial
+of Frobenius modulo many small primes, can be generalized in principle t o higher genus,
+as noted by Pila [11]. However, using the method in practice requires p roducing explicit
+equations for the Jacobian of the curve, which is already nontrivial in genus 2 and probably
+hopeless in general. Satoh’s method, which is to compute the Serre- Tate canonical lift, runs
+into a similar obstruction: the Serre-Tate lift of a Jacobian need not itself be a Jacobian, so
+computing with it is diﬃcult. Satoh has proposed working instead with t he formal group of
+the Jacobian. This is possible in principle, as the formal group can be e xpressed in terms of
+data on the curve, but the result again seems to be exponential in t he genus.
+1
+PAGE 2
+In this paper, we develop an algorithm for counting points on hypere lliptic curves over
+ﬁnite ﬁelds of odd characteristic, which is polynomial in the genus of t he curve. Our approach
+is to compute in the Monsky-Washnitzer (dagger) cohomology of an aﬃne curve, which is
+essentially the de Rham cohomology of a lift of the curve to characte ristic zero, endowed with
+an action of Frobenius. The action of Frobenius can be p-adically approximated eﬃciently
+using certain power series.
+As the approach is p-adic, the method shares with Satoh’s algorithm the nature of its
+dependence on the input parameters. Namely, both algorithms are polynomial in the degree
+of the ﬁnite ﬁeld over the prime ﬁeld (with the same exponent), but a re polynomial in
+the order of the prime ﬁeld rather than in its logarithm. Additionally, o ur algorithm is
+polynomial in the genus of the hyperelliptic curve. To be speciﬁc, the running time of the
+algorithm is on the order of g4+ǫn3+ǫ, where n is the ﬁeld degree and g the genus, assuming
+that the curve has a rational Weierstrass point. (One should be ab le to achieve the same
+running time even without a rational Weierstrass point, but we have not checked this.)
+The strategy of counting points on a variety by computing in de Rham cohomology on a
+lift seems to be quite broadly applicable. In particular, there is no rea son why it could not be
+applied to more general curves, or even to higher dimensional varie ties (e.g., hypersurfaces
+in toric varieties). In fact, a related method has been introduced b y Lauder and Wan [5],
+who use Dwork’s trace formula to give a p-adic algorithm for computing the zeta function
+of an arbitrary variety over a ﬁnite ﬁeld. It is unclear how practical it will be to implement
+that algorithm; Lauder and Wan themselves suggest reinterpretin g it in terms of a p-adic
+cohomology theory to make it easier to implement.
+2 Overview of p-adic cohomology
+We brieﬂy recall the formalism of Monsky-Washnitzer cohomology, a s introduced by Monsky
+and Washnitzer [7], [8], [9] and reﬁned by van der Put [14]; details omitte d here can be found
+therein. We ﬁrst set some notations. Let k be a perfect ﬁeld of characteristic p > 0 (which
+for us will always be a ﬁnite ﬁeld), R a complete mixed characteristic discrete valuation ring
+with residue ﬁeld k (e.g., the ring of Witt vectors W (k)), and m the maximal ideal of R. Let
+K be the fraction ﬁeld of R.
+Let X be a smooth aﬃne variety over k, A the coordinate ring of X, and A a smooth
+R-algebra with A ⊗R k ∼= A. Ordinarily, A will not admit a lift of the absolute Frobenius
+morphism on A, but its m-adic completion A∞ will. Working with A∞ is not satisfactory,
+however, because the de Rham cohomology of A∞ is larger than that of A. The trouble is
+that the limit of exact diﬀerentials need not be exact: for example, if A = R[x], then the
+sum ∑∞n=0 pnxpn−1 dx deﬁnes a diﬀerential over A which is the limit of exact diﬀerentials but
+is not itself exact.
+To remedy the situation, Monsky and Washnitzer work with a subring of A∞, consist-
+ing of series which converge fast enough that their integrals also co nverge. Namely, ﬁx
+x1, . . . , xm ∈ A∞ whose images generate A over k. Monsky and Washnitzer deﬁne the weak
+completion A† of A as the subring of A∞ consisting of elements z representable, for some
+2
+PAGE 3
+real number c, as ∑∞n=0 anPn(x1, . . . , xn), with an ∈ mn and Pn an n-variate polynomial
+of total degree at most c(n + 1). One can show that the weak completion depends, up to
+noncanonical isomorphism, only on A.
+Monsky and Washnitzer then deﬁne the dagger cohomology groups H i(A; K) as the
+cohomology groups of the de Rham complex over A† ⊗R K. Namely, let Ω denote the A†-
+module of diﬀerential forms over K, generated by symbols dx for x ∈ A† ⊗R K and subject
+to the relations d(xy) = x dy + y dx for all x and y, and dx = 0 for x ∈ K. Then the map
+d : ∧iΩ → ∧ i+1Ω given by
+x dy1 ∧ · · · ∧ dyi = dx ∧ dy1 ∧ · · ·
+satisﬁes d ◦ d = 0, and thus makes the Ω i into a complex, whose cohomology at Ω i we call
+H i(A; K); this group is in fact a K-vector space. This construction is clearly functorial with
+respect to maps on dagger rings; in particular, if φ is an endomorphism of A†, it induces an
+endomorphism φ∗ on the cohomology groups.
+The point of this construction is that these cohomology groups sat isfy the following
+Lefschetz ﬁxed point formula. See van der Put [14, 4.1] for a proof .
+Theorem 1 (Lefschetz ﬁxed point formula). Let A be smooth and integral of dimen-
+sion n over Fq. Suppose the weak completion A† of a lift of A admits an endomorphism F
+lifting the q-power Frobenius on A. Then the number of homomorphisms A → Fq equals
+n∑
+i=0
+(−1)iTr(qnF −1∗ |H i(A; K)).
+In the original work of Monsky-Washnitzer, it was unknown whethe r the cohomology
+groups were necessarily ﬁnite dimensional as vector spaces over K; thus in the ﬁxed point
+formula, the fact that the operator F −1∗ has a trace is a nontrivial part of the result. It was
+later shown by Berthelot [1] that the vector spaces are indeed ﬁnit e dimensional. Thus we
+can compute the traces in the ﬁxed point formula by working in ﬁnite d imensional vector
+spaces.
+Summing up, we have the following general strategy for computing t he zeta function of a
+smooth projective variety X over a ﬁnite ﬁeld Fq; we ﬂesh out this strategy in the particular
+case at hand in the rest of the paper. Choose an aﬃne subvariety U of X, then compute
+the zeta function of X − U, which is a closed subvariety of X of lower dimension. Then
+compute the action of a lift of Frobenius on the cohomology groups o f U; since one cannot
+exactly represent all elements of W (Fq), the action can only be computed to a certain p-adic
+precision. The net result is a p-adic approximation of the zeta function; by using enough
+precision, one can get a good enough approximation that the Rieman n hypothesis component
+of the Weil conjectures uniquely determines the zeta function fro m this approximation.
+3 Cohomology of hyperelliptic curves
+In this section, let p be an odd prime. We describe the Monsky-Washnitzer cohomology of a
+hyperelliptic curve over a ﬁeld of characteristic p in a concrete manner, suitable for explicit
+3
+PAGE 4
+computation of its zeta function; we will explicitly describe the compu tation in the next
+section.
+We begin by setting notation for this section and the next. Let Q(x) be a polynomial
+of degree 2 g + 1 over Fq without repeated roots, so that the closure in the projective plan e
+of the aﬃne curve y2 = Q(x) is a smooth hyperelliptic curve C of genus g with a rational
+Weierstrass point. (One can handle the case where there is no ratio nal Weierstrass point
+by similar methods, but we omit the details here.) Let C ′ be the aﬃne curve obtained
+from C by deleting the support of the divisor of y (that is, the point at inﬁnity and the
+Weierstrass points); then the coordinate ring A of C ′ is Fq[x, y, y−1]/(y2 − Q(x)). Let A =
+W (Fq)[x, y, y−1]/(y2 − Q(x)) and let A† be the weak completion of A.
+Before proceeding further, we give an explicit description of A†. Namely, let vp denote
+the p-adic valuation on W (Fq), and extend this norm to polynomials as follows: if P (x) =∑ aixi, deﬁne vp(P ) = min i{vp(ai)}. Then the elements of A† can be viewed as series∑∞
+n=−∞(Sn(x) + Tn(x)y)y2n, where Sn and Tn are polynomials of degree at most 2 g, such
+that
+lim inf
+n→∞
+vp(Sn)
+n , lim infn→∞
+vp(Tn)
+n , lim infn→∞
+vp(S−n)
+n , lim infn→∞
+vp(T−n)
+n
+are all positive.
+We can lift the p-power Frobenius to an endomorphism σ of A† by deﬁning it as the
+canonical Witt vector Frobenius on W (Fq), then extending to W (Fq)[x] by mapping x to xp,
+and ﬁnally setting
+yσ = yp
+(
+1 + Q(x)σ − Q(x)p
+Q(x)p
+)1/2
+= yp
+∞∑
+i=0
+(1/2
+i
+) (Q(x)σ − Q(x)p)i
+Q(x)pi
+= yp
+∞∑
+i=0
+(1/2)(1/2 − 1) · · ·(1/2 − i + 1)
+i!
+(Q(x)σ − Q(x)p)i
+Q(x)pi
+and ( y−1)σ = ( yσ)−1. Let F = σlogp q; then F is a lift of the q-power Frobenius, so we may
+apply the Lefschetz ﬁxed point formula to it and use the result to co mpute the zeta function
+of C. We now describe how this is done.
+The de Rham cohomology of A splits into eigenspaces under the hyperelliptic involu-
+tion: a positive eigenspace generated by xi dx/y2 for i = 0 , . . . ,2g − 1, and a negative
+eigenspace generated by xi dx/y for i = 0 , . . . ,2g − 1. Indeed, any form can be written as∑∞
+n=−∞
+∑2g−1
+i=0 ai,nxi dx/yn, and the relation
+B′(x) dx
+ys ≡ sB(x) dyys+1 = sB(x)Q′(x) dx2ys+2
+(which follows from the equality 2 y dy = Q′(x) dx) can be used to consolidate everything into
+the n = 1 and n = 2 terms. Speciﬁcally, when s > 1, we can write an arbitrary polynomial
+4
+PAGE 5
+B(x) as R(x)Q(x) + S(x)Q′(x) for some polynomials R, S (since Q has no repeated roots),
+and then write
+B(x) dx
+ys ≡ R(x) dxys−2 + 2S′(x) dx(s − 2)ys−2 .
+On the other side, a diﬀerential B(x) dx/y with B a polynomial of degree greater than 2 g
+can be reduced using the identity [ S(x)Q′(x) + 2S′(x)Q(x)]dx/y ≡ 0. For S(x) = xm−2g, the
+expression in brackets has degree m and leading term (2 g + 1) + 2(m−2g) = 2 m−2g + 1 ⁄= 0,
+so a suitable multiple can be subtracted from B to reduce its degree.
+To carry out provably correct computations, we need explicit estim ates on the denom-
+inators introduced by the aforementioned reduction process. We now prove a lemma that
+provides the needed estimate. (The approach is similar to that of th e proof of [8, Lemma 4.1].)
+Lemma 2. Let A(x) be a polynomial over W (Fq) of degree at most 2g. Then for m ≥ 0,
+the reduction of ω = A(x) dx/y2m+1 becomes integral upon multiplication by p⌊logp(2m+1)⌋.
+Proof. Let B(x) dx/y be the reduction of A(x) dx/y2m+1, and f the function such that d f=
+A(x) dx/y2m+1 − B(x) dx/y. Write f = ∑mj=0 Fj(x)/y2j+1 where each Fj has degree at most
+2g. Let r0, . . . , r2g be the roots of Q(x) over W (Fq) and T0, . . . , T2g the corresponding points
+on the curve y2 = Q(x). Then f has poles at T0, . . . , T2g and possibly at inﬁnity.
+Let Ri be the completion of the local ring of W (Fq)[x, y]/(y2 − Q(x)) at Ti, and let Ki
+the fraction ﬁeld of Ri; then the maximal ideal of Ri is generated by y, and within Ri, x
+can be written as a power series in y with integral coeﬃcients. Then the image of d f in
+the module Ω Ki/W (Fq) of diﬀerentials can be written as ∑∞k=−m aiky2k−2 dy, and the aik are
+integral for k < 0 (since they coincide with the corresponding coeﬃcients in the expa nsion
+of ω).
+The map d commutes with the passage to the completed local ring, so the image of f
+in Ki is equal to ∑∞k=−m aiky2k−1/(2k − 1). Now note that f − ∑−j−1k=−m F−k(x)y2k−1 has a
+pole of order at most 2 j + 1 at each Ti, and its image in Ki has leading term Fj(ri)y−2j−1.
+Consequently, if n is an integer such that naik/(2k − 1) is integral for i = 0 , . . . ,2g and
+k = −1, . . . ,−m, then nf is integral. Speciﬁcally, we have that nF−m(ri) is integral for
+i = 1 , . . . ,2g + 1; since the ri are distinct modulo p, that implies that nF−m(x) is integral.
+Applying the same argument to nf − nF−m(x), we deduce that nF−m+1(x) is integral, and
+so forth.
+In particular, we may take n = p⌊logp(2m+1)⌋. Then nf is integral, as is the reduction of
+nω, which yields the desired conclusion.
+One can make the following analogous assertion for the reduction pr ocess in the other direc-
+tion, using the local ring at inﬁnity instead of at the Ti. We omit the proof.
+Lemma 3. Let A(x) be a polynomial over W (Fq) of degree at most 2g. Then for m ≥ 0,
+the reduction of ω = A(x)y2m+1 dx becomes integral upon multiplication by p⌊logp(2m+1)⌋.
+5
+PAGE 6
+In particular, the basis we have chosen of the de Rham cohomology o f A is also a basis
+of H 1(A; K).
+Let F = σlogp q denote the q-power Frobenius. By the Lefschetz ﬁxed point formula
+(Theorem 1) applied to C ′ and its image P1 under quotienting by the hyperelliptic involution,
+we have
+#C(Fqi) − 2g = #C ′(Fqi)
+= Tr(qiF −i, H0(A; K)) − Tr(qiF −i, H1(A; K))
+= qi − Tr(qiF −i, H1(A; K)+) − Tr(qiF −i, H1(A; K)−)
+= Tr(qiF −i, H0(A; K)+) − Tr(qiF −i, H1(A; K)+) − Tr(qiF −i, H1(A; K)−)
+= #P1(Fqi) − Tr(qiF −i, H1(A; K)−)
+= (qi + 1 − 2g) − Tr(qiF −i, H1(A; K)−).
+Thus q + 1 − #C(Fqi) equals the trace of qiF −i on the negative eigenspace of H 1(A; K).
+By the Weil conjectures (see [4, Appendix C] for details), there ex ists a polynomial
+x2g +a1x2g−1 +· · ·+a2g whose roots α1, . . . , α2g satisfy αjαg+j = q for j = 1, . . . , g, |αj| = √q
+for j = 1, . . . ,2g, and
+q + 1 − #C(Fqi) =
+2g∑
+j=1
+αij
+for all i > 0. Thus the eigenvalues of qF −1 on H 1(A; K)− are precisely the αi, as are the
+eigenvalues of F itself. Since ai = a2g−i, it suﬃces to determine a1, . . . , ag. Moreover, ai is
+the sum of
+(2g
+i
+)
+i-fold products of eigenvalues of Frobenius, so for i = 1, . . . , g,
+|ai| ≤
+(2g
+i
+)
+qi/2 ≤ 22gqg/2.
+Thus to determine the zeta function, it suﬃces to compute the act ion of F on a suitable
+basis of H 1(A; K)− modulo pN1 for N1 ≥ (g/2)n + (2g + 1) logp 2. Thanks to Lemma 2, we
+can determine explicitly how much computation is needed to determine this action.
+The action of the p-power Frobenius σ on diﬀerentials is given by
+(A(x) dx
+y2k+1
+)σ
+= pA(x)σxp−1 dxyp(2k+1) (1 + pE(x)y2p )−(2k+1)/2 ,
+where we set pE(x) = Q(x)σ − Q(x)p. We can rewrite this expression as a power series∑
+i Ai(x)y−2i−1 dx, where each polynomial Ai(x) has degree at most 2 g.
+Notice that if i > p (2k + 1)/2 + pm, then Ai(x) is divisible by pm, and by Lemma 2, the
+reduction of Ai(x)y−2i−1 dx will be divisible by pm−⌊logp(2m+1)⌋. Therefore the reduction of
+(A(x)y−2k−1 dx)σ is determined by the Ai with i ≤ N1 + logp(2N1).
+6
+PAGE 7
+4 An algorithm for computing Frobenius
+Using the results of the previous section, we now describe an algorit hm for computing the
+characteristic polynomial of Frobenius on a hyperelliptic curve C of genus g over Fq with
+q = pn. We maintain the notation of the previous section.
+Step 1: Compute Frobenius on y
+Compute a sequence of polynomials A0(x), A1(x), ApN −1(x) over W (Fq)/(pN1), each of degree
+at most 2 g, such that
+1
+yσ = y−p
+(
+1 + Q(x)σ − Q(x)p
+y2p
+)−1/2
+≡ y−p
+pN −1∑
+i=0
+Ai(x)
+y2i
+as a power series in y−2 over W (Fq)/(pN1) modulo y−2pN using a Newton iteration. Speciﬁ-
+cally, recall that for s ∈ 1 + tK[[t]], to compute s−1/2 we may set x0 = 1 and
+xi+1 ≡ 32 xi − 12 sx3i (mod t2i+1);
+then xi ≡ s−1/2 (mod t2i). The dominant operation in this iteration is the cubing, which
+can be done in asymptotically optimal time by, for instance, packing xi into an integer and
+applying the Sch¨ onhage-Strassen algorithm for fast integer mult iplication.
+Step 2: Compute Frobenius on diﬀerentials
+For i = 0, . . . ,2g − 1, compute the reduction of ( xi dx/y)σ as follows. Using the computation
+of 1 /yσ carried out in the ﬁrst step, write
+(xi dx
+y
+)σ
+= pxpi+(p−1) dxyσ = G(x) dxy + pN∑j=1 Fi(x) dxy2j+1 + O(y−2pN −3),
+where deg Fi ≤ 2g − 1; for notational convenience, set F0(x) = 0. Then compute Sk(x)
+for k = 2 pN, 2pN − 1, . . . ,1 as follows. Let S2pN (x) = F2pN (x). Given Sk+1(x), ﬁnd
+polynomials Ak+1(x) and Bk+1(x) such that Ak+1Q + Bk+1Q′ = Sk+1. Then set Sk(x) =
+Fk +Ak+1 +2Bk+1/(2k −1). By the reduction argument from the previous section, ( xi dx/y)σ
+is cohomologous to ( S0(x) + G(x)) dx/y.
+Note that the above computation cannot be performed in W (Fq)/(pN ) as written, be-
+cause of the division by 2 k − 1. To remedy this, interpret 2 Bk+1/(2k − 1) to mean any
+polynomial over W (Fq)/(pN ) which, when multiplied by 2 k − 1, equals 2 Bk+1. Lemma 2
+7
+PAGE 8
+implies both that any discrepancy introduced in Sk in case 2 k − 1 is divisible by p has no
+eﬀect on S1 modulo pN1, and that Bk+1/(2k − 1) always has integral coeﬃcients.
+By construction, S0 has degree at most 2 g, but G can have degree up to 2 pg − 1, so we
+must reduce G(x) dx/y in cohomology as well. For j = deg G − 2g + 1, set Gj(x) = G(x);
+for k = j, j − 1, . . . ,1, let Gk−1 be the remainder of Gk(x) modulo xk−1Q′(x) + 2( k −
+1)xk−2Q(x). (When the latter has leading coeﬃcient divisible by p, we may again ﬁll the high
+p-adic digits arbitrarily without aﬀecting the ﬁnal result of the compu tation, by Lemma 3.)
+Then G(x) dx/y is cohomologous to G0(x) dx/y, and so ( xi dx/y)σ is cohomologous to ( S1 +
+G0) dx/y.
+Step 3: Compute characteristic polynomial
+From the previous step, we may extract the matrix M through which the p-power Frobenius
+acts on a basis of cohomology over W (Fq)/(pN ). Compute M ′ = M MσM σ2 · · ·M σn−1 ,
+determine the characteristic polynomial of M ′, and recover the characteristic polynomial of
+Frobenius from the ﬁrst g coeﬃcients modulo pN .
+In case one wants only the Newton polygon of Frobenius and not its f ull characteristic
+polynomial, some savings may be possible in this step. On one hand, alth ough the Newton
+polygon can be computed directly from the p-Frobenius, it is not given by the characteristic
+polynomial of the matrix M in general. On the other hand, this does work in case M = DA
+with D diagonal and A congruent to the identity matrix modulo p, and in some cases it may
+be easy to select a basis for which this holds.
+5 Resource analysis
+We now analyze the space and time requirements of the algorithm for a curve of genus g over
+Fpn (keeping p ﬁxed). Before proceeding through the individual steps, we make s ome general
+observations about the implementation of low-level operations tha t permeate the discussion.
+All ring operations in the algorithm take place in the degree n unramiﬁed extension of
+Zp/(pN ), and each element of this ring requires O(gn2) storage space. Using fast integer
+multiplication as noted above, individual multiplications and divisions in th e ring can be
+accomplished in time O(g1+ǫn2+ǫ).
+Applying any power τ = σk of the ring automorphism σ can be accomplished in time
+O(g1+ǫn3+ǫ) as follows. Suppose the base ring is represented as Zp/(pN )[α] where P (α) = 0.
+Compute an element of the residue ﬁeld congruent to αpk mod p by repeated squarings.
+Then use Newton’s iteration to compute ατ from this. Now to compute G(α)τ , for G a
+polynomial over Zp/(pN ), evaluate G at ατ using Horner’s method, or (better in practice)
+the Paterson-Stockmeyer algorithm [10], using O(n) multiplications in Zp(pN ).
+In Step 1, we compute O(gn) terms of 1 /yσ; each term consists of a polynomial in x of
+degree at most 2 g − 1, which requires O(g2n2) space to store. Thus the entire expression
+requires space O(g3n3) and time O(g3+ǫn3+ǫ) to compute.
+8
+PAGE 9
+In Step 2, the dominant step in each reduction is writing a polynomial T of degree at
+most 2 g − 1 as AQ + BQ′. This can be done by precomputing polynomials R and S of
+degrees 2 g − 1 and 2 g, respectively, such that RQ + SQ′ = 1, then computing A as the
+reduction of T Q modulo Q′ and B as the reduction of SQ′ modulo Q. Since the polynomials
+in question require space O(g2+ǫn2+ǫ) each, this extended GCD operation can be performed
+in time O(g2+ǫn2+ǫ); see [6]. The reduction step is performed O(gn) times for each of 2 g
+forms, for a total of O(g4+ǫn3+ǫ) time.
+In Step 3, we begin with a 2 g × 2g matrix M each of whose entries has size O(gn2), and
+must compute M ′ = M Mσ · · · M σn−1 by repeated squaring. Speciﬁcally, we can compute
+M1 = M Mσ, M2 = M1M σ21 , M3 = M2M σ42 and so on, then combine these as in the usual
+repeated squaring method for exponentation to compute M ′. This process requires O(log n)
+multiplications of 2 g ×2g matrices and O(g2 log n) applications of powers of σ (speciﬁcally, of
+powers of the form σm for m a power of 2). The former requires O(g3 log n) ring operations,
+at a cost of O(g4+ǫn2+ǫ) time; the latter requires O(g3+ǫn3+ǫ) time.
+We then must compute the characteristic polynomial of M ′. This can be accomplished
+in O(g3) ring operations, e.g., by computing v, M v, M2v, . . . until these fail to be linearly
+independent, then inverting a matrix to obtain a factor of the char acteristic polynomial, and
+repeating as needed. This translates into a time cost of O(g4+ǫn2+ǫ).
+Overall, the dominant factors are g4+ǫ and n3+ǫ. Note, however, that one factor of g
+can be saved in a parallel computation in Step 2, by computing the Fro benius on each basis
+vector simultaneously. On the other hand, the factor g4+ǫ remains as a bottleneck in Step 3
+and does not appear to be readily molliﬁable by parallelism. Likewise, a pa rallel approach
+does not appear to mollify the factor of n3+ǫ appearing throughout the analysis.
+Acknowledgments
+Thanks to Dan Bernstein for suggesting Moenck’s extended GCD alg orithm, to Takakazu
+Satoh for suggesting the Paterson-Stockmeyer method, and to Johan de Jong, Joe Wetherell
+and Hui June Zhu for helpful discussions. The author was support ed by an NSF Postdoctoral
+Fellowship.
+References
+[1] P. Berthelot, Finitude et puret´ e cohomologique en cohomologie r igide (with an appendix
+in English by Aise Johan de Jong), Invent. Math. 128 (1997), 329–377.
+[2] H. Cohen, A course in computational algebraic number theory , Graduate Texts in Math-
+ematics 138, Springer-Verlag, 1993.
+[3] M. Fouquet, P. Gaudry, and R. Harley, An extension of Satoh’s a lgorithm and its imple-
+mentation, J. Ramanujan Math. Soc. 15 (2000), 281–318.
+9
+PAGE 10
+[4] R. Hartshorne, Algebraic Geometry, Graduate Texts in Mathematics 52, Springer-Verlag
+(New York), 1977.
+[5] A.G.B. Lauder and D. Wan, Counting points on varieties over ﬁnite ﬁ elds of small char-
+acteristic, preprint (available at www.math.uci.edu/~dwan).
+[6] R.T. Moenck, Fast computation of GCDs, in Fifth Annual ACM Symposium on Theory of
+Computing (Austin, Tex., 1973) , Assoc. Comput. Mach. (New York), 1973, pp. 142–151.
+[7] P. Monsky and G. Washnitzer, Formal cohomology. I, Ann. of Math. (2) 88 (1968),
+181–217.
+[8] P. Monsky, Formal cohomology. II. The cohomology sequence o f a pair, Ann. of Math.
+(2) 88 (1968), 218–238.
+[9] P. Monsky, Formal cohomology. III. Fixed point theorems, Ann. of Math. (2) 93 (1971),
+315–343.
+[10] M.S. Paterson and L.J. Stockmeyer, On the number of nonscala r multiplications neces-
+sary to evaluate polynomials, SIAM J. Comput. 2 (1973), 60–66.
+[11] J. Pila, Frobenius maps of abelian varieties and ﬁnding roots of un ity in ﬁnite ﬁelds,
+Math. Comp. 55 (1990), 745–763.
+[12] T. Satoh, The canonical lift of an ordinary elliptic curve over a ﬁn ite ﬁeld and its point
+counting, J. Ramanujan Math. Soc. 15 (2000), 247–270.
+[13] R. Schoof, Elliptic curves over ﬁnite ﬁelds and the computation o f square roots mod p,
+Math. Comp. 44 (1985), 483–494.
+[14] M. van der Put, The cohomology of Monsky and Washnitzer, in In troductions aux
+cohomologies p-adiques (Luminy, 1984), M´ em. Soc. Math. France23 (1986), 33–60.
+10

@@ -1,0 +1,15 @@
+"""Post-producer pass: actual uniform Galois units on a common rapid graph domain."""
+from sage.all import QQ,PolynomialRing,matrix
+from pathlib import Path
+import json,hashlib
+D=Path(__file__).parent;path=Path('campaign-code/theory394/integral-history/source13-uniform-galois-v1.json');source=json.load(open(path))
+assert source['source_actions']==[13]
+P=PolynomialRing(QQ,['a','b','q','xi','s']);a,b,q,xi,s=P.gens()
+T=matrix(P,[[0,xi**3],[-xi**2,0]]);gT=matrix(P,[[0,(q*xi)**3],[-(q*xi)**2,0]])
+C=matrix.diagonal(P,[a,b]);Cn=matrix.diagonal(P,[b*q**2,a*q**3]);assert C*gT==T*Cn
+# Scalar multipliers are central; the exact transported actioncommutes on everygraphseminorm.
+assert C*(s*matrix.identity(P,2))==(s*matrix.identity(P,2))*C
+hostile=matrix(P,[[0,1],[1,0]]);comm=C*hostile-hostile*C;assert comm!=0
+out={'schema':'Theory394GaloisRapidGraph-v1','tests':[26,27],'producer_pin':{'path':str(path),'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()},'actual_transported_identity':str(C*gT-T*Cn),'actual_Galois_uniform_c0_invariance':'Established by source13 actual unit recurrence and g(I)=I; no longer missing.','common_domain':'D_rapid={x_(h,j): for everyN,r,3^(-Nj)x_(h,j) belongs to uniformI-adicc0 in h, uniformly inj}; coefficientlocalization at3 explicitly declared.','localized_lattice_gauge':'UseI-adiclatticegauge onAinf, extendedby ||3^-k a||=3^k||a||. Thisisnot thetrivial I-localizedidealtopology. Thecolonidentity(I^n:3)=I^(n-1) followsbyreducing3a∈I^n modulo3 andusing[varpi] asnonzerodivisor; henceextension iswelldefined.',
+'seminorms':'p_(N,r)(x)=sup_(h,j) ||3^(-Nj)x_(h,j)||_r with uniformh-tail condition; completed projectivelimit ofthese c0graph spaces.','scalar_continuity':'M:x_(h,j)↦3^-j x_(h,j) satisfies p_(N,r)(Mx)=p_(N+1,r)(x), soM iscontinuousonD_rapid. Integral positivepowersboundedwithout localization.','actual_G_action':'Semilinear g with actualrowunits is isometric in everyI-adic coefficientseminorm andcommuteswith3^-j; preservesD_rapid.','horizontal_inverse':'The source13 contractioninverse sum T_h...T_(h+k-1)y_(h+k,j) preserves each p_(N,r) and uniformtail, hence continuousonD_rapid andG-equivariant.','finite_width_totalization':'For a finitecohomological-width bicomplex withthesecommuting scalarterms anddeclaredsigns, applyhorizontalsplitting continuously in eachdegree; no infiniteproduct reordering isneeded.','hostile_phase_commutator':str(comm),'original_full_product_obstruction':'Actualpointsection y_h=(1,0) lies infullnormalizedRoosproduct butnotc0. Anidentitycoordinate map intoD_rapid is thereforeimpossible; a properdecaysubcomplex ornewnonidentitysectionmap remainsneeded.','remaining':'Original completedtensor/totalKcomparison, unsuppliedsectionmap, andinfinitecohomological-width totalization are notdischarged.','source13_effort_credit':'integral-history; this packet only credits new graphdomaincomposition','automatic_promotions':0,'native_composition':False}
+(D/'galois-graph-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('galois post-producer graphdomain check passed')

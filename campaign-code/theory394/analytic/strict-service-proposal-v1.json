@@ -1,0 +1,81 @@
+{
+  "schema": "Theory394StrictTraceProposal-v1",
+  "operation_id": "analytic.literal-psi-triangular-trace.enclose.v1",
+  "capability": "checked-instance",
+  "status": "advisory-root-review-required",
+  "input_schema": {
+    "schema": "Theory394TraceRequest-v1",
+    "receiver": [
+      "classical",
+      "matrix"
+    ],
+    "t": {
+      "real": "exact rational string",
+      "imag": "exact rational string"
+    },
+    "absolute_bits": "integer20..200"
+  },
+  "guards": [
+    "Exact top-level and t keys; reject additional keys.",
+    "Only rational strings and exact receiver labels.",
+    "|Re(t)|+|Im(t)|<=10 is an execution-budget guard, not global analytic obstruction.",
+    "Reject any unresolved denominator1-q_n containing0.",
+    "Check exact final rectangle width below2^-absolute_bits; no requested precision claim from nominal working bits."
+  ],
+  "receiver_roles": {
+    "classical": {
+      "b": 2,
+      "d": 1,
+      "critical_real_time": "1/2"
+    },
+    "matrix": {
+      "b": 4,
+      "d": 3,
+      "critical_real_time": "1"
+    }
+  },
+  "preserved": [
+    "literalPsi",
+    "receiver multiplicities",
+    "complex time",
+    "actual pole denominators",
+    "outward rational interval endpoints"
+  ],
+  "not_supplied": [
+    "probability law",
+    "original geometric trace map",
+    "state equivalence",
+    "native random primitive",
+    "all-complex-plane execution budget"
+  ],
+  "implementation": {
+    "path": "campaign-code/theory394/analytic/trace_service_v1.py",
+    "sha256": "57abdb399fa70a52eec42044556fe7a8ed2ae8e03cdcd00db999c1500482276d",
+    "bytes": 5332
+  },
+  "positive": {
+    "path": "campaign-code/theory394/analytic/trace-strict-output-v1.json",
+    "sha256": "43ce8a39eed414737459d14c330ae1a8647708980da1d91eefaa3fc8d390d36c",
+    "bytes": 6806
+  },
+  "hostile": {
+    "path": "campaign-code/theory394/analytic/trace-strict-validation-v1.json",
+    "sha256": "6889577cea2d78f96eb4fa1c03cc268a901022086a2280ff0d20d68ebbb156dc",
+    "bytes": 9553
+  },
+  "input_example": {
+    "path": "campaign-code/theory394/analytic/trace-strict-input-v1.json",
+    "sha256": "dc8c71e8cd8a794cbe96dfd2363d5fb9285fc6696cc005f193ccc1b4b9f7a438",
+    "bytes": 108
+  },
+  "proof": {
+    "path": "campaign-code/theory394/analytic/primary-proofs-v1.md",
+    "sha256": "639ad8072c58054e301e32c1978ca85dd581dda217e6533f264b775640114d6a",
+    "bytes": 26900
+  },
+  "invocation": "OPENBLAS_NUM_THREADS=1 ./campaign-code/theory361/run-python.sh campaign-code/theory394/analytic/trace_service_v1.py --input campaign-code/theory394/analytic/trace-strict-input-v1.json --output /tmp/theory394-trace-result.json",
+  "source_mechanism": "Receiver-local triangular meromorphic subtraction developed in393, PB hierarchy multiplicities retained; rigorousfiniteArb integral is anew computational mechanism.",
+  "automatic_promotions": 0,
+  "native_composition": false,
+  "root_adoption_required": true
+}

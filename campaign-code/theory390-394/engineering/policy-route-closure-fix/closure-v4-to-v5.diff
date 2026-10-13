@@ -1,0 +1,89 @@
+--- campaign-code/theory393/closure-prep/finish_campaign_v4.py
++++ campaign-code/theory393/closure-prep/finish_campaign_v5.py
+@@ -1,4 +1,8 @@
+-"""Root-only Theory393 closure gates; preparation and import perform no mutation.
++"""Root-only Theory393 closure gates with separately admitted runtime snapshots.
++
++Version5 preserves every v4 mathematical/continuity gate and immutable v1
++publication. Only current runtime/documentation snapshots use exact root admission.
++Preparation and import perform no mutation.
+ 
+ The helper validates evidence and writes documentary closure receipts only when
+ explicitly invoked by root. It never pushes, commits, opens Theory394 or calls
+@@ -20,6 +24,7 @@
+ from campaign_context_v1 import load_capture,validate_baseline,read_pinned
+ from input_versions_v1 import validate_input_versions,input_path
+ from compact_questions_v1 import resolve_questions,preserve_successor_history
++from current_snapshots_v1 import validate_current_snapshots
+ 
+ def need(ok,why):
+  if not ok:raise ValueError(why)
+@@ -172,7 +177,11 @@
+  elif type(x)is list:
+   for v in x:checked_pin_tree(v)
+ def verified_validation():
+- x=read(VALIDATION);need(x['status']=='PASS-WITH-EXPLICIT-GUARDS'and x['goal_complete']is False,'Invalid campaign validation');checked_pin_tree(x);return x
++ x=read(VALIDATION);need(x['status']=='PASS-WITH-EXPLICIT-GUARDS'and x['goal_complete']is False,'Invalid campaign validation');checked_pin_tree(x)
++ snapshots=validate_current_snapshots(R,C)
++ need(x['search']==pin(snapshots['configuration'])and x['manual']==pin(snapshots['manual'])and x['current_snapshot_admission']==pin(snapshots['admission']),'Current snapshot admission differs from closure validation')
++ need((R/'search-current.json').read_bytes()==(R/snapshots['configuration']).read_bytes()and(R/'search-manual.md').read_bytes()==(R/snapshots['manual']).read_bytes(),'Current aliases changed after snapshot validation')
++ return x
+ 
+ def current_documentary_inputs(contract,root=R):
+  """Resolve final note/specification by exact admitted contract pins, never v1 guesses."""
+@@ -248,6 +257,7 @@
+ 
+ def validate():
+  need(__debug__,'Use ordinary Python')
++ snapshots=validate_current_snapshots(R,C)
+  roles=validate_input_versions(R);role=lambda k:roles['inputs'][k]['path']
+  b=read(BASELINE);capture=load_capture();validate_baseline(b,capture);opening_scope=read_pinned(R,b['execution_scope']);opening_questions=resolve_questions(opening_scope)
+  selected=read(role('selected_records'));contract=read(D+'publication-contract-v1.json');pub=read('theory393-scoped-math-publication-v1.json');current_inputs=current_documentary_inputs(contract)
+@@ -271,13 +281,14 @@
+  need(rows[:len(oldrows)]==oldrows and len(rows)==len({r['id']for r in rows}),'Inherited service prefix changed or duplicates')
+  need(registry['receiver_qualifications']==old['receiver_qualifications']and registry['required_qualification_service_ids']==old['required_qualification_service_ids'],'Inherited service qualifications changed')
+  public=read(PUBLIC);pc=public_review_counts(public,{r['id']for r in rows[len(oldrows):]},pub);need(public['checked_services_discovered']==len(rows),'Public service count differs');checked_pin_tree(public)
+- cfg=read('theory393-search-current-v1.json');need((R/'search-current.json').read_bytes()==(R/'theory393-search-current-v1.json').read_bytes()and(R/'search-manual.md').read_bytes()==(R/'theory393-search-manual-v1.md').read_bytes(),'Live aliases differ from immutable snapshots')
++ cfg=read(snapshots['configuration']);need((R/'search-current.json').read_bytes()==(R/snapshots['configuration']).read_bytes()and(R/'search-manual.md').read_bytes()==(R/snapshots['manual']).read_bytes(),'Live aliases differ from root-admitted immutable current snapshots')
+  sys.path.insert(0,str(R/'apoly'));from checked_source_service_qualified import load as load_checked
+  admitted,_,_,_=load_checked(str(R/'search-current.json'));need(admitted==rows,'Actual public qualified service loader differs')
+  from native_admission_v1 import validate_native
+  native=validate_native(contract);need(native is None,'This closure supports zero new native additions')
+  runtime=read('campaign-code/theory393/review-runtime/review-v1.json');need(runtime['status']=='PASS','Fresh runtime review failed');checked_pin_tree(runtime)
+- need(public.get('current_configuration')==pin('theory393-search-current-v1.json')and public.get('current_manual')==pin('theory393-search-manual-v1.md'),'Actual final public review must pin current config/manual')
++ need(public.get('current_configuration')==pin(snapshots['configuration'])and public.get('current_manual')==pin(snapshots['manual']),'Actual final public review must pin admitted current config/manual')
++ need(public.get('current_snapshot_admission')==pin(snapshots['admission'])and public.get('published_configuration')==pin(snapshots['published_configuration'])and public.get('published_manual')==pin(snapshots['published_manual']),'Public review must distinguish unchanged mathematical-publication snapshots and admitted runtime snapshots')
+  need(public.get('native_entrypoint')==cfg['entrypoint']and public.get('current_entrypoint_rule_union')==capture['current_entrypoint_rule_union']and public.get('current_entrypoint_interface_union')==capture['current_entrypoint_interface_union'],'Postactivation public native route observations missing')
+  nativecalls=public.get('native_invocations',[]);need(nativecalls and all(x['passed']is True for x in nativecalls),'Actual postactivation native invocations missing/failed')
+  need({'positive','changed','partial','hostile'}<={x['case_class']for x in nativecalls},'Postactivation native valid/changed/partial/hostile coverage missing')
+@@ -305,7 +316,7 @@
+  frontier=read('discovery-frontier/manifest-v'+str(capture['next_manifest_version'])+'.json');need(frontier['event_prefix']==b['ledger_prefix'],'Opening manifest prefix differs')
+  need(subprocess.run(['git','merge-base','--is-ancestor',b['repository_commit'],'HEAD'],cwd=R).returncode==0,'Baseline not ancestor')
+  sizes=put(D+'final-artifact-size-check-v1.json',artifact_sizes(b['repository_commit']))
+- paths=dict(baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json',local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory393-scoped-math-publication-v1.json',search='theory393-search-current-v1.json',manual='theory393-search-manual-v1.md',checked_services='atlas-deltas/theory393/checked-source-services-v1.json',source_context='theory393-source-context-manifest-v1.json',works='theory393-work-evidence-manifest-v1.json',halo='halo-deltas/theory393/manifest.json',trajectory='campaign-code/theory393/trajectory/manifest-v1.json',trajectory_evaluation='campaign-code/theory393/review-runtime/trajectory/evaluation-v1.json',successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=LOCAL_REVIEW,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)))
++ paths=dict(baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json',local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory393-scoped-math-publication-v1.json',search=snapshots['configuration'],manual=snapshots['manual'],current_snapshot_admission=snapshots['admission'],published_configuration=snapshots['published_configuration'],published_manual=snapshots['published_manual'],current_snapshot_adapter=str(Path(__file__).with_name('current_snapshots_v1.py').resolve().relative_to(R)),checked_services='atlas-deltas/theory393/checked-source-services-v1.json',source_context='theory393-source-context-manifest-v1.json',works='theory393-work-evidence-manifest-v1.json',halo='halo-deltas/theory393/manifest.json',trajectory='campaign-code/theory393/trajectory/manifest-v1.json',trajectory_evaluation='campaign-code/theory393/review-runtime/trajectory/evaluation-v1.json',successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=LOCAL_REVIEW,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)))
+  out=dict(schema='Theory393CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',automatic_promotions=0,baseline_commit=b['repository_commit'],ledger_events=con['closing_events'],current_library=pub['cumulative_reviewed_records'],current_scoped=pub['cumulative_scoped'],current_pending=pub['cumulative_pending'],source_actions=b['counts']['source_actions'],successor_tests=len(tests),successor_contexts=b['counts']['contexts'],paper_execution_fraction=str(frac),all_individual_artifacts_under100MB=True,final_size_check=sizes,coverage_authority='Receiver-specific prospective investigations and literal residuals; not independent proofs or broad closures.',goal_complete=False,enclosing_goal_still_active=True,requested_campaign_count=opening_scope['opening_evidence']['requested_campaign_count'],successor_campaign=NEXT)
+  for part in (partition,counts,pc,tc,{k:pin(p)for k,p in paths.items()}):
+   need(not(out.keys()&part.keys()),'Duplicate closure report keys');out.update(part)
+@@ -317,10 +328,10 @@
+  op='discovery-frontier/manifest-v'+str(capture['next_manifest_version'])+'.json';cp='discovery-frontier/manifest-v'+str(capture['next_manifest_version']+1)+'.json';manifest=read(op)
+  manifest.update(schema='ResearchFrontierManifest-v'+str(capture['next_manifest_version']+1),parent_manifest=pin(op),status='Validated Theory393 closure; actual clean documentary push pending; goal remains active.',event_count=v['ledger_events'],event_prefix=pin('discovery-frontier/commitments-v1.jsonl'),executed_scope=pin('campaign-code/theory393/executed-scope-v1.json'),successor=pin(SUCCESSOR),new_completed_scoped_clauses=v['scoped_records'],closure=closure,complete_campaign_claimed=False,closure_validation=pin(VALIDATION),goal_complete=False)
+  mp=put(cp,manifest);pointer=read('research-frontier-current.json')
+- refs={'root_input_versions':D+'input-versions-v1.json','active_execution_scope':'campaign-code/theory393/executed-scope-v1.json','active_publication':'theory393-scoped-math-publication-v1.json','checked_source_services':'atlas-deltas/theory393/checked-source-services-v1.json','commitment_scope':SUCCESSOR,'complete_new_discovery_frontier':'theory393-discovery-backlog-v1.json','current_blind_adjudication':'campaign-code/theory393/root/blind-adjudication-v1.json','current_local_debt_lifecycle':input_path('local_debt_lifecycle'),'current_manual':'theory393-search-manual-v1.md','current_receiver_coverage':D+'complete-receiver-coverage-v1.json','current_residual_handoff':input_path('residual_handoff'),'current_trajectory':'campaign-code/theory393/trajectory/manifest-v1.json','final_root_adjudication':'theory393-commitment-adjudication-v1.json','operational_search':'theory393-search-current-v1.json','protected_effort':effort_path(),'scope':'next-campaign-after-theory393-v1.md','current_synthesis':'theory393-synthesis-v1.md','current_validation':VALIDATION,'current_manual_validation':PUBLIC}
++ refs={'root_input_versions':D+'input-versions-v1.json','active_execution_scope':'campaign-code/theory393/executed-scope-v1.json','active_publication':'theory393-scoped-math-publication-v1.json','checked_source_services':'atlas-deltas/theory393/checked-source-services-v1.json','commitment_scope':SUCCESSOR,'complete_new_discovery_frontier':'theory393-discovery-backlog-v1.json','current_blind_adjudication':'campaign-code/theory393/root/blind-adjudication-v1.json','current_local_debt_lifecycle':input_path('local_debt_lifecycle'),'current_manual':v['manual']['path'],'current_receiver_coverage':D+'complete-receiver-coverage-v1.json','current_residual_handoff':input_path('residual_handoff'),'current_trajectory':'campaign-code/theory393/trajectory/manifest-v1.json','final_root_adjudication':'theory393-commitment-adjudication-v1.json','operational_search':v['search']['path'],'protected_effort':effort_path(),'scope':'next-campaign-after-theory393-v1.md','current_synthesis':'theory393-synthesis-v1.md','current_validation':VALIDATION,'current_manual_validation':PUBLIC}
+  for key in ['current_scope_qualification','current_search_deployment_repair']:
+   if key in pointer:pointer['inherited_theory392_'+key]=pointer.pop(key)
+- pointer.update({k:pin(p)for k,p in refs.items()});pointer.update(frontier_manifest=mp,campaign_closure=closure,campaign_goal=read(BASELINE)['goal'],requested_campaign_count=read_pinned(R,read(BASELINE)['execution_scope'])['opening_evidence']['requested_campaign_count'],active_campaign_status='validated-awaiting-clean-closure',status='Theory393 validated; complete Theory394 scope conserved. Clean synthesis observation and documentary push remain.',next_campaign_opened=False,campaign_scope_achieved=False,goal_scope_achieved=False,goal_complete=False,enclosing_goal_still_active=True,validate='python3 apoly/research_commitments.py validate --scope '+SUCCESSOR)
++ pointer.update({k:pin(p)for k,p in refs.items()});pointer['current_search_snapshot_admission']=v['current_snapshot_admission'];pointer.update(frontier_manifest=mp,campaign_closure=closure,campaign_goal=read(BASELINE)['goal'],requested_campaign_count=read_pinned(R,read(BASELINE)['execution_scope'])['opening_evidence']['requested_campaign_count'],active_campaign_status='validated-awaiting-clean-closure',status='Theory393 validated; complete Theory394 scope conserved. Clean synthesis observation and documentary push remain.',next_campaign_opened=False,campaign_scope_achieved=False,goal_scope_achieved=False,goal_complete=False,enclosing_goal_still_active=True,validate='python3 apoly/research_commitments.py validate --scope '+SUCCESSOR)
+  put('research-frontier-current.json',pointer,mutable=True);print(json.dumps(dict(status='CLOSURE-READY',closure=closure,goal_complete=False)))
+ def observe_clean():
+  status=git('status','--porcelain');need(not status,'Working tree is not clean');verified_validation();head=git('rev-parse','HEAD');path='campaign-code/theory393/actual-clean-closure-v1.json';need(not(R/path).exists(),'Actual clean receipt already exists; inspect rather than rewrite')
+@@ -347,7 +358,7 @@
+ 
+ def missing():
+  from input_versions_v1 import MAP,conventional_paths
+- paths=[BASELINE,MAP,D+'publication-contract-v1.json',D+'continuity-conservation-v1.json',D+'official-closure-check-v1.json',D+'official-successor-check-v1.json',D+'local-binding-completion-v1.json',LOCAL_REVIEW,PUBLIC,SUCCESSOR,'theory393-scoped-math-publication-v1.json','theory393-search-current-v1.json','theory393-search-manual-v1.md']
++ paths=[BASELINE,MAP,D+'publication-contract-v1.json',D+'continuity-conservation-v1.json',D+'official-closure-check-v1.json',D+'official-successor-check-v1.json',D+'local-binding-completion-v1.json',LOCAL_REVIEW,PUBLIC,SUCCESSOR,'theory393-scoped-math-publication-v1.json',D+'current-search-snapshots-v1.json','theory393-search-current-v2.json','theory393-search-manual-v2.md']
+  if(R/MAP).exists():paths += [r['path']for r in read(MAP)['inputs'].values()]
+  else:paths += list(conventional_paths().values())
+  return dict(schema='Theory393ClosureMissingInputs-v1',status='GUIDANCE-NOT-VALIDATION',missing=[p for p in paths if not(R/p).exists()],required_public_schema='campaign-code/theory393/closure-prep/public-review-contract-v1.json',automatic_promotions=0,repository_writes=0)

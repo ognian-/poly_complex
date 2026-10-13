@@ -1,0 +1,30 @@
+from pathlib import Path
+import json, hashlib, datetime, shutil, subprocess
+ROOT=Path(__file__).resolve().parents[3]
+OUT=Path(__file__).resolve().parent
+
+def pin(p):
+ p=ROOT/p; b=p.read_bytes(); return {'path':str(p.relative_to(ROOT)),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+def write(n,v): (OUT/n).write_text(json.dumps(v,indent=2,sort_keys=True)+'\n')
+manifest=json.loads((ROOT/'benchmark-clients/manifest.json').read_text())
+items=[
+ ('classical-hodge','Can the currently visible reviewed atlas produce a coefficient-correct cycle-class passage on one smooth projective carrier, preserving rationality and the filtered comparison square?','cycle class rational Chow filtered period comparison','CycleClassMap'),
+ ('categorical-kahler','Can the currently visible reviewed atlas supply an off-diagonal response together with its native geometric arrow on the same categorical carrier, without replacing the nonlinear target by a finite jet?','off diagonal response native geometric same object nonlinear moment','OffDiagonalResponse'),
+ ('discrete-lie','Can the currently visible reviewed atlas turn action-compatible apartment data into an equivariant global building or boundary morphism while retaining stabilizers and overlap coherences?','equivariant chain apartment building boundary globalization stabilizer','EquivariantChainMap'),
+ ('condensed-perfectoid','Can the currently visible reviewed atlas supply a finite-free condensed comparison whose completed tensor and limit exchange retain named topology and completeness guards?','finite free condensed comparison solid base change tensor limit exchange','FiniteFreeCondensedComparison')]
+questions=[]
+for cid,q,query,outsort in items:
+ c=next(x for x in manifest['clients'] if x['client_id']==cid); spec=json.loads((ROOT/c['path']).read_text())
+ questions.append(dict(question_id='T397-BLIND-'+cid,client_id=cid,question=q,reviewed_query=query,native_output_sort=outsort,client_spec=pin(c['path']),hard_obligations=spec['hard_obligations'],typed_input_roles=spec['initial_interfaces'],target_interface=spec['target_interface'],type_guards=spec['type_guards'],hostile_controls=spec['hostile_controls'],forbidden_relaxations=spec['forbidden_relaxations'],residual_before=spec['normalized_residuals'],given_policy='Interface discovery uses explicit empty given list. If an interface matches, a separately frozen literal receiver is required before native construction; no input sort is inferred from source cards.',falsifier='A returned result omits a listed guard, changes carrier, or supplies only written/observer evidence while asserting native realization.',reopening=spec['reopening_policy']))
+config=json.loads((ROOT/'search-current.json').read_text())
+paths=['AGENTS.md','benchmark-halo-protocol.md','mechanism-discovery-protocol.md','search-current.json','search-manual.md','benchmark-clients/manifest.json','apoly/current_atlas_search_389.py','apoly/theory368_search.py','apoly/theory368_live_search_current.py','apoly/reviewed_frontier_qualified.py','apoly/reviewed_frontier_search.py','apoly/policy_bound_search_393.py','campaign-code/theory361/run-python.sh','campaign-code/theory358/run-python.sh',config['source_context_manifest'],config['runtime_revision']['path'],config['data_dependency']['path'],config['reviewed_frontier']['manifest']['path'],config['reviewed_frontier']['current_receiver_qualifications']['path']]
+paths+=list(config['data'].values())
+paths+=[config[k]['path'] for k in ['current_written_atlas','current_written_grammar','current_written_coordinates']]
+paths+=[c['path'] for c in manifest['clients']]
+for name in ['search-current.json','search-manual.md']:
+ shutil.copyfile(ROOT/name,OUT/('baseline-'+name))
+write('questions-v1.json',dict(schema='Theory397BlindQuestionFreeze-v1',created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),repository_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),automatic_promotions=0,search_not_yet_started=True,questions=questions,bounds=dict(reviewed_limit_per_client=4,native_interface_limit_per_client=4,wall_seconds_per_command=65,cpu_seconds_per_command=45,native_max_steps_if_typed_input_available=2,native_checker_budget=0,thread_count_per_command=1,deep_attacks=0),source_visibility=dict(reviewed_only=True,corpus_reader=False,read_only_mirror=True,configuration=config['backend'],source_context_manifest=config['source_context_manifest'],native_policy_view='explicit separately prepared historical-policy verification view; live campaign policy remains controlling'),exposure_disclosure=dict(campaign_proposals_read=False,theory396_synthesis_read=False,next_campaign_after_theory396_read=False,conditioned_packets_read=False,search_manual=['Header/grep command lines plus lines28-42 and57-90 were inspected for operating instructions. This incidentally exposed pre-existing Theory396 example service/record names, operating cautions, and prior startup-bound note, not full derivations.'],config='Entire current search-current.json inspected: backend, source and authority metadata, historical record identifiers and publication counts were visible. Questions derive from current benchmark definitions, not exposed record addresses.',protocol='Mandatory halo protocol historical examples visible; no expected Theory397 conclusion supplied.')))
+write('baseline-pins-v1.json',dict(schema='Theory397BlindBaselinePins-v1',automatic_promotions=0,pins=[pin(p) for p in dict.fromkeys(paths)],client_registry_internal_digest=manifest['digest'],backend=config['backend'],native_data=config['data'],entrypoint=config['entrypoint']))
+write('empty-given-v1.json',[])
+write('questions-seal-v1.json',dict(schema='Theory397BlindQuestionSeal-v1',automatic_promotions=0,pins=[pin(str((OUT/n).relative_to(ROOT))) for n in ['questions-v1.json','baseline-pins-v1.json','baseline-search-current.json','baseline-search-manual.md','empty-given-v1.json']]))
+print(json.dumps({'questions':len(questions),'hard_obligations':sum(len(q['hard_obligations']) for q in questions),'question_seal':pin(str((OUT/'questions-seal-v1.json').relative_to(ROOT)))}))

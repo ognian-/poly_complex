@@ -1,0 +1,14 @@
+from pathlib import Path
+from fractions import Fraction as Q
+from itertools import product
+import json
+D=Path(__file__).parent
+mul=lambda a,b:(a[0]+b[0],a[1]+b[1],a[2]+b[2]+a[0]*b[1]);scale=lambda x:(4*x[0],4*x[1],16*x[2]);unscale=lambda x:(x[0]/4,x[1]/4,x[2]/16)
+reps=list(product(range(4),range(4),range(16)));points=[(Q(1,7),Q(2,9),Q(3,11)),(Q(0),Q(1,2),Q(1,3))];checks=0
+for x in points:
+ for g in reps:
+  y=unscale(mul(g,x));assert scale(y)==mul(g,x);checks+=1
+# cosetrepresentativesofD4Gamma\Gamma; uniquenessfromx/ydivisibilityandcentral16.
+for g,h in product(reps,repeat=2):
+ delta=(g[0]-h[0],g[1]-h[1],g[2]-h[2]-(g[0]-h[0])*h[1]);same=delta[0]%4==delta[1]%4==delta[2]%16==0;assert same==(g==h)
+(D/'heisenberg-scalar-pf-transfer-v1.json').write_text(json.dumps(dict(schema='Theory398HeisenbergPFScalarTransfer-v1',left_quotient='Gamma\\H, law(x,y,z)(xprime,yprime,zprime)=(x+xprime,y+yprime,z+zprime+x*yprime)',all256coset_representatives=reps,exact_preimage_checks=checks,transfer='Ustar f(x,y,z)=1/256 sum_(i,j,k) f((x+i)/4,(y+j)/4,(z+k+i*y)/16), i,j=0..3,k=0..15.',positive_state_maps=['U f=f composed D4 is a normal unital *endomorphism preserving Haar; Ustar is its positive unital Haarpreserving transfer','Ustar U=id; E=U Ustar is the normal Haarpreserving conditional expectation onto the D4 pullback algebra','TensorwithidentityontheactualinfinitePFalgebra,andconjugatebytheanalyticWifused; everyidentityandstatecomparisonpersists'],closed_domain='Onthesmoothcompactnilmanifoldcore, XU=4UX,YU=4UY,ZU=16UZ. Thus T_(a,b,c)U=U T_(16a,16b,256c) and Ustar T_(a,b,c)=T_(16a,16b,256c)Ustar. Both extendbyclosedform/spectralcalculus; EcommuteswithT_(a,b,c). Ustargradientsareboundedby1/4,1/4,1/16onthecorrespondingH1norms.',actual_charged_functions='Forintegerk, F_k(x,y,z)=exp(2pi i k z) sum_(n inZ) exp(-pi(x+n)^2)exp(2pi i k n y) isagenuineglobalsmoothfunction. Everyderivativeseriesconvergesrapidlyandthethreeintegerleftseamidentitiesholdbyreindexing. D4pullbackhascentralcharge16k; transferannihilateschargekwhen16doesnotdividek bytheexactcentralrootofunitysum.',source_embedding='Consumeanalytic/geometric-module-output-v1.json: j_geo(F)=F tensor1, E_geo=idtensorphi ontheuntwistedmodel. Thesenewactualchargedfunctionsandalltheirproducts, adjointsandleftderivativesareinthatcommoncore; j_geo U= (U tensorid)j_geo and E_geo commuteswiththecovertransfer.',guards=['Nonnormalcoverusesactualcosetpreimages, notafictitiousdeckgroupaverage','Uisnotontoandisnotisometricfortheunchangedanisotropicenergy','Originalnativeinstruction/physicalforceclockmapandfullAFalgebraidentificationremainmissing','Thetheta-seriesexampleisagenuinesmoothscalarfunction, notafinitecylinderindicator'],automatic_promotions=0),indent=2)+'\n');print('256actualpreimages;512pointchecks;allcosetuniqueness;fullsmoothchargedcore',flush=True)

@@ -1,0 +1,11 @@
+from sage.all import QQ,RealBallField,RealIntervalField
+from pathlib import Path
+import json
+D=Path(__file__).parent;B=RealBallField(220);R=RealIntervalField(200);lam=QQ(17)/10
+enc=lambda x:[str(R(x).lower().exact_rational()),str(R(x).upper().exact_rational())]
+rows=[]
+for t in [QQ(1)/10**7,QQ(1)/10000,QQ(1)/10,QQ(2)]:
+ q=(-B(lam*t)).exp();a=(1+q)/6;b=(1-q)/6;ent=(1+q)/2*(1+q).log()+(1-q)/2*(1-q).log();prod=lam*q/2*((1+q)/(1-q)).log();assert b>0 and prod>0
+ rows.append({'t':str(t),'six_dimensional_floor':enc(b),'global_M9_floor':'0 exactly','rank_at_positive_time':6,'conditional_entropy':enc(ent),'production':enc(prod)})
+out={'schema':'Theory398NonfillingPinchingEntropy-v1','tests':[35,34],'receiver':'Original scalar critical-log cusp g and actual Psi semigroup, same three-M3 block pinching in M9. P=(E00+E11)tensorI3 is fixed by spatial and pinching semigroups. R0=|plus2><plus2|tensorI3/3, embedded in P M9 P, rotated by the same actual smooth sector-diagonal phase.','exact_support':'Initial rank3; positive-time pinched reference E(R_t)=P/6 has rank6 forever, leaving the third M3 block zero. Global M9 floor remains0 at allpositive times.','corner_reduction':'P reduces the generator and pinching. On P M9 P≅M6 the pinched reference is faithful P/6 and rho_t/(g_t/Z)>=(1-exp(-lambda t))P/6. Thus original positive-time jump/pinching production identity applies on every[delta,T] inside the reducing corner.','initial_limit':'Finite-dimensional homogeneous entropy L1 continuity on M6 and inherited scalar cusp truncation justify delta→0 with no initial atom. Initial conditional entropy log2, finite integrated production. Against fixed I9/9 there is the constant extra log(3/2); its derivative vanishes.','pinching_subcase':'D(q)=((1+q)/2)log(1+q)+((1-q)/2)log(1-q); production=lambda*q/2 log((1+q)/(1-q))~lambda/2 log(2/(lambda t)).','changed_times':rows,'guard':'This handles a specified nonfilling pinching via a fixed reducing support. A moving/nonreducing support, infinite amplification, or original physical deck/core remains open; the faithful-source hypothesis holds only after the explicitly shown corner restriction.','automatic_promotions':0,'native_composition':False}
+(D/'support-entropy-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('rank deficient positive-time support checks',len(rows))

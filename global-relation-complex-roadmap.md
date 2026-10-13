@@ -10281,3 +10281,38 @@ The AF receiver has nine hyperfinite II1 GNS summands with a nontracial PF densi
 The geometric compiler improves the integral degree-one special-fibre Chow projector from F729 to F9 and realizes the earlier rank14 NS map as a genuine rational Chow idempotent. Its H1 action is zero; explicit isogeny equations, F3 descent, characteristic-zero comparison and original CM15 H1 maps remain. New branchpoint Chow torsion, full product NS fields and CM15 depth bounds sharpen the actual cycle frontier. All four benchmark clients retain their15 open gates.
 
 The [complete unopened73-test successor](next-campaign-after-theory394-v1.md) consumes every new finding, all46 literal sources and18 supplements, and the full63-parent/556-facet/2290-binding commitment view. All recurring lanes ran, paper-to-execution effort is353/821, and no broad parent or whole binding closes. Actual clean closure and final five-campaign readiness are separate documentary gates; Theory395 is planned, not executed.
+
+## Theory395 — labelled conditioning, integral transfer and cup-compatible targets
+
+[Theory395](theory395-synthesis-v1.md), first of four newly authorized campaigns,
+adds74 reviewed scoped results,74 coordinates and two checked services. The
+written library reaches1431 records and192 services; native dispatch remains
+430 rules/440 interfaces. Work2 gains an all-sector secondary certificate and
+the next phase law through1171. Integral higher transfer on the actual recorder
+square exposes a winding-dependent cup square, and all-finite-arity bar transfer
+supplies coherent recorder comparisons. Original95 graded geometry and global
+physical realization remain open.
+
+The actual labelled PF AF tower admits an interleaved binary/ternary filtration,
+an explicit normal generator, shifted heat spectrum and sharp fractional-domain
+comparison. The retained ordering strongly commutes with the old scale operator;
+a changed ordering has a nonzero exact commutator. This connects Cantor–Haar,
+RDIC, Gamma and retained choices without replacing the nontracial state or
+mixed finite centers. Full-mark DPP and simultaneous prism metric obstructions
+identify precise guard changes for further constructions.
+
+The geometric compiler now has an actual rational special-fibre Chow projector
+retaining H1 identity, together with the full-NS cup obstruction that prevents
+its direct use as the desired switch. Primitive K3 marking, isolated CM19 donor
+tests, F9 translation cycles and integral Rees extension calculations sharpen
+the next actual geometric targets. Original CM15 H1 producers and all15
+standing benchmark gates remain open. W3 relations, integral Roos maps and
+Heisenberg seam/Massey calculations advance the other benchmark interfaces.
+
+The [complete74-test successor](next-campaign-after-theory395-v1.md) consumes
+every result,46 literal source actions and20 supplements, preserving the full
+63-parent/556-facet/2290-binding view and94 completed whole inputs. All recurring
+lanes ran; changed paper execution accounts for142/352 substantive units. The
+actual current manual/search, both new services and four native control classes
+passed independent execution. Clean closure is recorded separately; the active
+four-campaign goal continues through398 and a complete unopened399 handoff.

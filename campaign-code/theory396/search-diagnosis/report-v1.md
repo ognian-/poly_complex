@@ -1,0 +1,11 @@
+# Theory396 bounded query diagnosis
+
+The current scorer matches tokens across the full serialized qualified record. Historical bindings, evidence paths, generic policy text and stopwords can therefore dominate the current mathematical statement. The four observed queries each made all1431 records eligible and returned the same top two records. Their target sorts remained single CamelCase tokens.
+
+Seventeen questions were frozen before implementation: four observed queries, eight independently phrased receiver holdouts, three abstention controls and two exact-address controls. The small deterministic prototype splits CamelCase, removes a fixed stopword set, weights selected current mathematical fields by corpus IDF, and imposes a primary-field coverage threshold. It returns complete qualified records with all history and guards intact; it changes no native routing or mathematical authority.
+
+The results are mixed. Stopword-only input now abstains (all three controls abstain, versus two for baseline). The interleaved AF generator moves from rank2 to rank1, and Rees remains specific. But the quadratic-phase holdout regresses to an unrelated pinching/entropy record, and the Kähler receiver holdout abstains despite related records in the library. Distinct output portfolios alone do not establish improved relevance. Do not replace the default scorer from this evidence.
+
+All17 actual public CLI queries completed, with fresh-process wall time 4.177–4.477s, median 4.326s, under12s wall/10s CPU/2GiB bounds. Three ran concurrently and the OS cache was not flushed. The prototype owner initialized in 3.024s, verified/viewed records in 1.362s and indexed in 0.147s. Median ranking alone was 0.0083s; pre/post evidence verification added median 1.156s. Those amortized and cold boundaries do not establish a speedup. The planned120s whole-prototype process cap was not enforced by the tool runner; the process completed normally.
+
+Exact record priority, exact parent priority and canonical equality of every returned qualified record passed. All six frozen input pins and all133 sealed blind artifacts remain unchanged. No learned gain, mathematical progress, production integration or benchmark discharge is claimed. A successor should address compound receiver identity and sparse mathematical vocabulary before testing an additive opt-in ranker.

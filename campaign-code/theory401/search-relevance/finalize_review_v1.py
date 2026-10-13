@@ -1,0 +1,19 @@
+from pathlib import Path
+from hashlib import sha256
+import copy,json,subprocess,sys
+D=Path(__file__).resolve().parent;R=D.parents[2]
+def pin(p):
+ p=R/p if isinstance(p,str)else p;b=p.read_bytes();return dict(path=str(p.relative_to(R)),bytes=len(b),sha256=sha256(b).hexdigest())
+def save(n,x):
+ p=D/n;raw=(json.dumps(x,sort_keys=True,indent=2)+'\n').encode();assert not p.exists()or p.read_bytes()==raw;p.write_bytes(raw);return pin(p)
+ev=json.loads((D/'evaluation-v1.json').read_bytes());actual=json.loads((D/'actual-cli-bm25-v1.json').read_bytes());expected=json.loads((D/'evaluation/query-07-bm25-v1.json').read_bytes());assert actual==expected;assert (D/'actual-cli-bm25-stderr-v1.txt').read_bytes()==b''
+controls=[]
+for label in ['altered-manifest-hash','invalid-native-authority']:
+ cfg=json.loads((R/'theory400-search-current-v1.json').read_bytes())
+ if label=='altered-manifest-hash':cfg['reviewed_frontier']['manifest']['sha256']='0'*64
+ else:cfg['reviewed_frontier']['native_execution']=True
+ ref=save(label+'-v1.json',cfg);cmd=[sys.executable,'-B',str(D/'current_field_ranker_v1.py'),'--config',ref['path'],'--question','Gamma','--limit','4'];p=subprocess.run(cmd,cwd=R,capture_output=True,text=True,timeout=60);assert p.returncode==2 and p.stdout=='';controls.append(dict(case=label,input=ref,command=cmd,exit_code=p.returncode,result=json.loads(p.stderr)))
+save('actual-cli-and-guard-review-v1.json',dict(schema='Theory401AdditiveRankerCLIReview-v1',status='PASS',implementation=pin(D/'current_field_ranker_v1.py'),actual_positive=pin(D/'actual-cli-bm25-v1.json'),matches_frozen_evaluation_exactly=True,controls=controls,automatic_promotions=0,native_checker_calls=0,public_backend_changed=False))
+save('configuration-fragment-proposal-v1.json',dict(schema='Theory401RankingHelperConfigurationProposal-v1',root_admission_pending=True,proposed_key='reviewed_frontier_ranking_helper',fragment=dict(entrypoint=pin(D/'current_field_ranker_v1.py'),authority='Optional deterministic retrieval over admitted current-qualified written rows; no execution or promotion.',modes=['full-overlap','current-weighted','bm25'],default_helper_mode='bm25',public_default_backend_unchanged=True,automatic_promotions=0,native_execution=False),tested_configuration=pin('theory400-search-current-v1.json'),deployment_qualification='The frozen Theory400 configuration was tested. If the root publishes this helper with Theory401, run its documented command against that exact newly frozen configuration before claiming current routing.'))
+save('new-discoveries-v1.json',dict(schema='Theory401SearchRelevanceDiscoveries-v1',automatic_promotions=0,discoveries=[dict(id='t401-qualified-retrieval-current-field-ranking',consumer_test_ordinals=[1,8,24,31,53,66,72,73,74,75],statement='On 10 prospectively frozen descriptive questions, full-record overlap retrieves the one known relevant current row in the first four twice; fixed current-field BM25 does so four times. On five held-out questions this improves zero to two. Complete qualified rows and exact ID/parent precedence remain intact. The improvement is uneven: Hodge rank510→222, Gamma247→50, Picard5→32. One-known-row labels are incomplete relevance evidence.',next_exact_test='Freeze new temporal and whole-lineage queries before improving current semantic labels, mathematical aliases or source-to-receiver routing; independently adjudicate additional relevant rows. Preserve full guards and original evidence, exact address access, and the distinction between missing lexical matches, missing producers and failed exact checks. Compare against all three frozen deterministic baselines and retain regressions.',evidence=[pin(D/'evaluation-v1.json'),pin(D/'actual-cli-and-guard-review-v1.json')],whole_parent_closed=False,automatic_promotions=0)]))
+print('Actual CLI and guard review PASS')

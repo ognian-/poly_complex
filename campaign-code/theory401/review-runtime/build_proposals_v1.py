@@ -1,0 +1,17 @@
+from pathlib import Path
+from hashlib import sha256
+import json
+R=Path(__file__).resolve().parents[3];D=Path(__file__).resolve().parent
+
+def pin(p):
+ p=R/p if isinstance(p,str)else p;b=p.read_bytes();return dict(path=str(p.relative_to(R)),bytes=len(b),sha256=sha256(b).hexdigest())
+def save(n,x):
+ p=D/n;raw=(json.dumps(x,sort_keys=True,indent=2)+'\n').encode();assert not p.exists()or p.read_bytes()==raw;p.write_bytes(raw);return pin(p)
+rows=[]
+for name,sid,schema,out,env,deps,evidence,guards,examples,source in [
+ ('perpetuity','t401-original-thorin-perpetuity-tail','Theory401OriginalThorinTailRequest-v1','Theory401OriginalThorinTailResponse-v1','sage',['campaign-code/theory401/root/strict_perpetuity_cli_v1.py','campaign-code/theory401/analytic/perpetuity_v1.py'],['campaign-code/theory401/analytic/primary-proofs-v1.md','campaign-code/theory401/analytic/perpetuity-output-v1.json'],['Original time-five Thorin law; terms integer 1..4096, positive threshold and Laplace cap at most 1000000, literal integer or rational strings at most 100 characters; no exponent syntax.','Certified p=1/4 moment, tail probability and compact Laplace error bounds for a finite truncation of the written infinite perpetuity. No sample evaluation, finite exact law, finite first moment, physical clock or native composition.'],[dict(terms=32,threshold='1',laplace_cap='1'),dict(terms=512,threshold='1/1000000',laplace_cap='100'),dict(terms=32,threshold='0',laplace_cap='1')],'original-thorin-positive-perpetuity'),
+ ('cech','t401-original-cech-frobenius','Theory401OriginalCechFrobeniusRequest-v1','Theory401OriginalCechFrobeniusResponse-v1','python',['campaign-code/theory401/geometry/cech_frobenius_service_v1.py'],['campaign-code/theory401/geometry/geometry-derivations-v1.md'],['Fixed original C11/Z3 Theory396 marked Cech receiver only; precision integer 4..64. Exact rational reduction and proved tail bound produce finite F,V residues, cup and FV=3 checks.','Written all-precision construction and certified finite residues do not supply the physical state, formal-Lie or full derived-fibre comparison; no native composition.'],[dict(receiver='C11-Z3-original-Theory396-Cech',precision=20),dict(receiver='C11-Z3-original-Theory396-Cech',precision=64),dict(receiver='changed-curve',precision=20)],'original-marked-cech-frobenius')]:
+ refs={k+'_example':save('service-inputs/'+name+'-'+k+'-v1.json',dict(schema=schema,**v))for k,v in zip(('positive','changed','hostile'),examples)}
+ rows.append(dict(id=sid,name=name,arguments=['--service',name,'--input','{input}'],authority='Candidate separately callable checked instance; strict runtime review and root admission pending.',automatic_promotions=0,capability='checked-instance',command='python3 -B apoly/checked_source_service_qualified.py execute '+sid+' --input PATH.json',dependencies=[pin(p)for p in deps],environment=env,evidence=[pin(p)for p in evidence],guards=guards,implementation=pin(D/'typed_service_cli_v1.py'),input_schema=schema,max_input_bytes=2048,native_composable=False,native_source_port=False,output_schema=out,source_mechanisms=[source],timeout_seconds=120,**refs))
+save('candidate-service-contract-proposals-v1.json',dict(schema='Theory401CandidateServiceContractProposals-v1',automatic_promotions=0,root_admission_pending=True,root_adjudicated=False,services=rows,scope='Exact typed exit/schema adapter over frozen original calculators; no mathematical change and no public admission.'))
+print('Wrote two candidate proposals')

@@ -10261,3 +10261,11 @@ state/core and initial entropy limits retained. The [complete71-test successor](
 consumes these findings, all46 literal sources and13 supplements, and every
 historical commitment. All recurrent lanes ran; no broad parent or benchmark
 gate closes. The five-campaign goal remains active.
+
+## Theory393 — receiver compatibility and primitive special-fibre cycles
+
+[Theory393](theory393-synthesis-v1.md), fourth of five authorized campaigns, adds72 scoped records,42 coordinates and two callable services. The reviewed library reaches1284 records and188 services; native dispatch remains430/440. A global Work2 weighted wall, full periodic cups and metrics, actual recorder cup homotopy and conditional-DPP chain obstructions connect the retained-scale lines. The AF expectation has index5 and nine central summands, while the actual graph expectation has no finite quasi-basis; their natural multiplication map fails.
+
+The geometric compiler now produces an actual integral degree-one Chow projector on the special F729 diagonal quotient using integral Tate Hom. Explicit equations, descent/specialization and original CM15 H1 maps remain. Full C13 integral marking,67-translate Chow relations and a denominator10 full-NS projector sharpen the next realization tests. Relative length-two Witt initiality has a written reviewed proof; longer length and the named Nygaard comparison remain.
+
+Current receiver metadata is corrected without rewriting original questions. A frozen ordinary-language search experiment finds useful written partials and one actual linked checker, with no learned/default gain claim. The [complete72-test successor](next-campaign-after-theory393-v1.md) consumes every result, all46 literal sources and17 supplements, and every historical commitment. All recurring lanes ran; no broad parent or standing benchmark gate closes. The goal remains active through394 and its complete unopened395 handoff.

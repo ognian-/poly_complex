@@ -18,6 +18,7 @@ added. Automatic promotions remain zero.
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py info
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t397-finite-perturbation-retained-chain --reviewed-only --limit 1
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t397-k3-entrywise-graph-pullback-and-poincare-normalization --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t397-cm11-special-orbit-divisors-and-ambient-integral-lattice --reviewed-only --limit 1
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query "Work2 next multiplier wall" --reviewed-only --limit 4
 python3 apoly/corpus_card_search.py "Cantor wavelet conditional expectation" --limit 4
 python3 apoly/corpus_card_search.py "Pham cycles" --library literature/october-2026-high-value --limit 2

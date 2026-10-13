@@ -1,7 +1,7 @@
-# Search operator manual — Theory393 reviewed frontier
+# Search operator manual — Theory393 reviewed frontier, route repair v2
 
 Use `apoly/current_atlas_search_389.py` with `search-current.json`, frozen as
-`theory393-search-current-v1.json`. The reviewed library has 1284 records:
+`theory393-search-current-v2.json`. The reviewed library has 1284 records:
 1039 scoped results and 245 historical questions. Theory393 adds
 72 scoped records and 2 separately callable services;
 the registry contains 188 services. All 63 broad parents and 15 benchmark
@@ -81,9 +81,20 @@ their dependencies.
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py native --given campaign-code/theory389/root/native-probes/positive-given-v1.json --request campaign-code/theory389/root/native-probes/positive-request-v1.json --goal campaign-code/theory389/root/native-probes/positive-goal-v1.json --execute --reviewer Theory393-root --evidence campaign-code/theory389/root/native-composition-admission-v1.json --checker-budget 3 --max-steps 3
 ```
 
-Retained Source execution uses `apoly/policy_bound_search.py` and an explicit
-policy view. Live-root historical-policy rejection remains operative. A no-path
-result is bounded by the pinned atlas, grammar, visible slice, model and budget.
+Retained Source execution uses `apoly/policy_bound_search_393.py` and an explicit
+policy view. Create a new nonsymlink sibling directory with
+`python3 apoly/policy_bound_search_393.py prepare --directory SIBLING_DIRECTORY --config theory393-search-current-v2.json`,
+then invoke `python3 apoly/policy_bound_search_393.py run --directory SIBLING_DIRECTORY -- COMMAND`.
+Here `SIBLING_DIRECTORY` and `COMMAND` are placeholders for the chosen new view
+and a supported search command, such as `info`. Existing views are never overwritten.
+The wrapper pins the actual qualified frontend and checks the policy,
+configuration, frontend and wrapper before and after execution. Live-root
+historical-policy rejection remains operative. The old wrapper's rejection of
+the current qualified configuration is preserved as failure evidence; it is
+not the current route. The v1 mathematical publication and snapshots remain
+immutable, and the [root maintenance admission](campaign-code/theory393/root/current-search-snapshots-v1.json)
+limits this repair to routing and documentation. A no-path result is bounded
+by the pinned atlas, grammar, visible slice, model and budget.
 
 Work2 has a global weighted primary-radius formula on [355,1157] with transition
 3200/9, certified by every eligible integer competitor and endpoint primals.

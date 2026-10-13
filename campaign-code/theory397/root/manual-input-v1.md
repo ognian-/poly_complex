@@ -5,8 +5,9 @@ The current entry point is `apoly/current_atlas_search_389.py` with
 1579 reviewed records:1334 scoped results and245 historical questions. This
 campaign adds74 scoped records and three separately callable checkers, bringing
 the registry to198 services. All63 broad parents and15 benchmark hard gates
-remain open. The complete commitment view preserves94 completed inputs,
-2290 operative bindings and5307 historical contexts.
+remain open. The complete commitment view preserves96 completed inputs,
+2288 operative bindings on555 facets and5307 historical contexts. Two bindings
+of the literal CM11 good-prime/stabilizer facet closed after historical reopening.
 
 Written results, callable checks and native constructors have distinct authority.
 The Source backend remains427 rules/439 interfaces; the current Euler dispatcher
@@ -158,6 +159,12 @@ Current mathematical entry points include:
   on J13; an additional F243 divisor detects the J11 two-primary part. The full
   F3 translation family and a new exact order53 cycle are supplied. No
   characteristic-zero CM15 or original coefficient/state bridge is inferred.
+* On actual CM11 reductions at23 and67, normalized Frobenius fills the reduced
+  Lefschetz torus and its exact even relation kernel is zero. The principal theta
+  supplies the stabilizer certificate; complementary divisor-generated Tate
+  spaces prove numerical=homological on every power, with common faithful
+  realization prime3. Record31 separately retains the characteristic3 crystalline
+  normal-form candidate, whose geometric eigenbasis and unit cocycle are pending.
 * Integral local nearby-node attachments, bridge plumbing and conductor signs
   advance categorical receivers while global branch and Floer maps remain open.
   Common-denominator insertion retains ker delta or all E depending on weight
@@ -168,6 +175,7 @@ Current mathematical entry points include:
 The successor retains74 local tests,46 literal source actions and25 supplements,
 as well as every inherited discovery-consumer obligation and all new accepted
 questions. Each of2290 bindings has a bounded producer/receiver investigation,
-not2290 independent executions of original completion predicates. Historical
+not2290 independent executions of original completion predicates. Exactly two
+whole bindings are now completed inputs, leaving2288 pending. Historical
 receivers, alternate proofs, failed bounded paths and watched reopenings remain
 available alongside current qualifications.

@@ -10487,3 +10487,38 @@ mappings. Protected changed paper implementation is 149/417 estimated units.
 All recurrent lanes ran; trajectory training ESS and automatic promotions
 remain zero. This is the first campaign of the authorized399–402 sequence;
 Theory400 opens only after the actual clean pushed399 closure.
+
+## Theory400: actual Chow maps, integral actions and retained memory
+
+The [Theory400 synthesis](theory400-synthesis-v1.md) adds 75 scoped records,
+75 coordinates and five guarded callable checks through works 42189–42202.
+The library reaches 1,804 records and 210 services. No new native constructor,
+complete original binding or standing benchmark hard gate is claimed.
+
+The actual K3 now has a rational Chow projector and eight algebraic
+anti-involution divisor directions, completing rational Neron–Severi rank 18.
+Effective divisor equations, ordered integral marking and 2/3 gluing remain.
+The actual reduced simple kernel fails its semiregularity dimension test, so
+the compiler must seek other full compatible perfect objects. All 120 original
+outer words, their relation disks, fine character complexes and characteristic
+maps now provide concrete inputs for global integral chain/cup coherence.
+An actual twelve-factor Picard construction realizes the arithmetic adjoint
+module; its six-factor signed successor remains a candidate.
+
+Initialized nested Schur memory composes with explicit lattice costs. The four
+tested positive DPP metric repairs require the identity on 81 vertices;
+signed, nonorthogonal and retained-memory alternatives remain open. Original
+Work2 reaches a certified interval before its first new integer box, and the
+cable comparison requires interior memory. The original Thorin quantile,
+summable Doob, observer-DAG, puncture one-motive and nested-memory checks are
+separately callable. Their state, domain, coefficient and clock guards remain.
+The actual AF zeta natural boundary and the boundary RN entropy calculation
+sharpen the Cantor–Haar/RDIC/Gamma tradeoff without identifying distinct traces.
+
+The [complete Theory401 scope](next-campaign-after-theory400-v1.md) retains
+all 63 parents, 555 facets, 2,288 pending bindings, 96 completed inputs and
+5,307 historical contexts. Its 75 tests carry 200 discovery groups, 968 consumer
+pairs, 46 literal plus 29 supplemental sources and 211 source mappings.
+Changed paper implementation is 170/449 estimated substantive units. All
+recurrent lanes ran; training ESS and automatic promotions remain zero.
+Theory401 opens only after actual clean, pushed Theory400 closure.

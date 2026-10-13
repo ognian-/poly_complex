@@ -89,6 +89,8 @@ notes={};titles={}
 for line in NOTES.splitlines():
  n,t,s=line.split('|',2);titles[int(n)]=t;notes[int(n)]=s
 assert set(notes)==set(range(1,75))
+bridge=' The actual216-coordinate prime-five PF permutation lattice has a marked F5 quotient onto arithmetic H1 and its cup/Bockstein image via H-to2a,E-to-c,F-to-b. Its213-dimensional kernel restricts to23J5+J2+96J1; no equivariant section exists. This modular quotient is not a positive complex PF channel.'
+for n in [4,73,74]:notes[n]+=bridge
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--root-adjudicated',action='store_true');args=ap.parse_args();assert args.root_adjudicated
  paths={'analytic':'analytic/per-test-results-v1.json','geometry':'geometry/per-test-results-v1.json','integral-history':'integral-history/proposed-records-v1.json','root':'root/per-test-results-v1.json'}
@@ -97,6 +99,11 @@ def main():
  for p in reviews.values():pin(p)
  aq={q['ordinal']:q for q in read(D+'review-analytic/advisory-packet-v1.json')['tests']}
  gq={q['ordinal']:q for q in read(D+'review-geometry/per-test-review-v1.json')['records']}
+ iq={q['ordinal']:q for q in read(D+'review-integral-root/advisory-packet-v1.json')['tests']}
+ corrections=read(D+'admission-review/draft-corrections-v1.json')['changes']
+ qualifications=read(D+'review-integral-root/qualification-register-v1.json')['qualifications']
+ correction_map={}
+ for change in corrections:correction_map.setdefault(change['ordinal'],[]).append(change)
  primary={};assignment={};refs={}
  for lane,p in paths.items():
   for t in read(H+'assignment-'+('root-cantor'if lane=='root'else lane)+'-v1.json')['tests']:assignment[t['ordinal']]=t
@@ -107,7 +114,11 @@ def main():
  freeze(H+'mathematical-adjudication-v1.md',text)
  rows=[];decisions=[]
  for n in range(1,75):
-  lane,c=primary[n];t=assignment[n];receiver=c.get('actual_changed_receiver',c.get('actual_receiver'));remaining=c['remaining_operand'];nxt=c['next_exact_test'];statement=c['statement']
+  lane,original=primary[n];c=copy.deepcopy(original);t=assignment[n]
+  for change in correction_map.get(n,[]):
+   field=change['field'];assert c[field]==change['old_primary_value'],(n,field)
+   c[field]=copy.deepcopy(change['proposed_current_value'])
+  receiver=c.get('actual_changed_receiver',c.get('actual_receiver'));remaining=c['remaining_operand'];nxt=c['next_exact_test'];statement=c['statement']
   # Current guards come from current primary scope, never copied inherited controls.
   guards=copy.deepcopy(c.get('guards',[]));extra=[];depth='Independent written review and selective exact reconstruction at the depths stated in the pinned review; no full formal proof.'
   if n in aq:
@@ -115,6 +126,11 @@ def main():
   if n in gq:
    q=gq[n];guards.append(q['remaining_guards']);depth=q['status']+': '+q['reviewed_conclusion'];extra += ['campaign-code/theory397/review-geometry/required-correction-v1.json','campaign-code/theory397/review-geometry/mathematical-review-v1.md']
   if lane in ['integral-history','root']:extra += [D+'review-integral-root/qualification-register-v1.json']
+  if n in correction_map:extra += [D+'admission-review/draft-corrections-v1.json']
+  if n in iq:
+   depth=iq[n]['review_depth']+': '+iq[n]['reviewed_conclusion'];extra += [q['path']for q in iq[n]['evidence']]
+  for q in qualifications:
+   if n in q['affected_tests']:guards.append(q['correction']);extra.append(q['evidence']['path'])
   if n==9:
    statement=notes[n];remaining+=' The fixed-real-profile complex-constant family has one exact gauge and needs the extra second variation.'
    nxt+=' Separately compute the formerly gauge curvature with epsilon g and epsilon eta held real and fixed.'
@@ -133,6 +149,13 @@ def main():
    statement=notes[n];guards=[notes[n],'Original arithmetic and physical recorder receivers remain distinct. Mod3 and integral torsion guards are retained.']
    nxt='Extend the completed quotient action on H1 and its cup/Bockstein image to the full22/31 cellular model and the nine free H2 directions, with integral3-primary and original building/recorder adapters separate.';remaining=nxt
   if n==66:extra += [D+'review-geometry/finitefield-chow-inverse-v1.json',D+'root/chow-comparison-upgrade-v1.md']
+  if n in [4,73,74]:
+   if bridge not in statement:statement+=bridge
+   receiver+=' The F5 reduction of the literal216-coordinate prime-five PF diagonal permutation lattice is compared by the explicit trace pairing to arithmetic H1 and its cup/Bockstein image.'
+   extra += [D+'root/sl2-pf-marked-adjudication-v1.md',D+'continuity-review/sl2-pf-modular-quotient-proof-v1.md',D+'continuity-review/sl2-pf-modular-quotient-v1.json',D+'review-integral-root/review-addendum-v2.json',D+'admission-review/independent-pf-quotient-v1.json']
+   guards.append('The completed marked modular quotient kills the unit and is not a positive/CP channel of the complex PF algebra; no equivariant section exists on this exact F5 receiver.')
+   debt=' Compute the full SL2(F5) extension class of the213-dimensional kernel beyond its completed C5 Jordan type, retaining the full cellular, other nine H2, integral, state and filtration guards.'
+   remaining+=debt;nxt+=debt
   if n==14:guards=[g.replace('and equal-budget public policy evaluation belongs to root','and the completed candidate-policy evaluation is a runtime result')for g in guards]
   evidence=list(c.get('evidence',[]))+[pin(D+p)for p in proofs[lane]]+[pin(reviews[lane]),pin(H+'mathematical-adjudication-v1.md')]+[pin(p)for p in extra]
   if lane=='analytic':evidence.append(pin(D+'review-analytic/required-qualifications-v1.md'))
@@ -142,7 +165,7 @@ def main():
    if z not in unique:unique.append(z)
   parents=c.get('parents')or t['missing_registered_producer']['registered_commitment_ids'];tr=copy.deepcopy(t.get('full_inherited_question_and_guards_ref',t.get('full_test_ref')))
   assert tr
-  r=dict(schema='ReviewedTypedMathematics-v1',record_kind='scoped-result',campaign='Theory397',id=c['id'],ordinal=n,title=titles[n],lane=lane,integration_lane=lane,actual_receiver=receiver,statement=statement,remaining_operand=remaining,next_exact_test=nxt,guards=list(dict.fromkeys(guards+[notes[n],remaining])),candidate_guards_preserved=copy.deepcopy(c.get('guards',[])),candidate_guards_are_historical=True,consumes_record_ids=list(dict.fromkeys(c.get('consumes_record_ids',[])+t['consumes_record_ids'])),parents=parents,test_ordinals=[n],source_action_ordinals=t['source_action_ordinals'],full_original_record_refs=[refs[n]],original_candidate=refs[n],full_inherited_test_ref=tr,current_receiver_ref=t.get('current_scoped_input_ref'),inherited_receiver_description=t['actual_receiver'],inherited_receiver_reference=tr,historical_inherited_hostile_controls=t.get('inherited_hostile_controls',[]),historical_controls_not_reasserted_as_current=True,root_adjudicated=True,adjudicated_by='root',root_adjudication_required=False,independent_review_required=False,authority_class='reviewed-scoped-written-result-with-selective-exact-reconstruction',reviewed_verdict=notes[n],independent_review_depth=depth,semantic_executable=False,native_composable=False,native_ports=0,native_input_inferred=False,full_parent_closed=False,automatic_promotions=0,status='admitted-scoped-with-receiver-guards',original_completion_tests_pending=True,callable_services={14:['t397-thorin-damping-threshold'],63:['t397-native-itinerary-signed-bar'],71:['t397-two-producer-af-zeta']}.get(n,[]),callable_service_admission='Separate reviewed runtime/root contract required',no_global_formal_proof_inferred=True,written_proof=pin(D+proofs[lane][0]),current_guard_adjudication=pin(H+'mathematical-adjudication-v1.md'),evidence=unique)
+  r=dict(schema='ReviewedTypedMathematics-v1',record_kind='scoped-result',campaign='Theory397',id=c['id'],ordinal=n,title=titles[n],lane=lane,integration_lane=lane,actual_receiver=receiver,statement=statement,remaining_operand=remaining,next_exact_test=nxt,guards=list(dict.fromkeys(guards+[notes[n],remaining])),candidate_guards_preserved=copy.deepcopy(original.get('guards',[])),candidate_guards_are_historical=True,consumes_record_ids=list(dict.fromkeys(c.get('consumes_record_ids',[])+t['consumes_record_ids'])),parents=parents,test_ordinals=[n],source_action_ordinals=t['source_action_ordinals'],full_original_record_refs=[refs[n]],original_candidate=refs[n],full_inherited_test_ref=tr,current_receiver_ref=t.get('current_scoped_input_ref'),inherited_receiver_description=t['actual_receiver'],inherited_receiver_reference=tr,historical_inherited_hostile_controls=t.get('inherited_hostile_controls',[]),historical_controls_not_reasserted_as_current=True,root_adjudicated=True,adjudicated_by='root',root_adjudication_required=False,independent_review_required=False,authority_class='reviewed-scoped-written-result-with-selective-exact-reconstruction',reviewed_verdict=notes[n],independent_review_depth=depth,semantic_executable=False,native_composable=False,native_ports=0,native_input_inferred=False,full_parent_closed=False,automatic_promotions=0,status='admitted-scoped-with-receiver-guards',original_completion_tests_pending=True,callable_services={14:['t397-thorin-damping-threshold'],63:['t397-native-itinerary-signed-bar'],71:['t397-two-producer-af-zeta']}.get(n,[]),callable_service_admission='Separate reviewed runtime/root contract required',no_global_formal_proof_inferred=True,written_proof=pin(D+proofs[lane][0]),current_guard_adjudication=pin(H+'mathematical-adjudication-v1.md'),evidence=unique)
   assert receiver and parents and remaining;rows.append(r)
   decisions.append(dict(ordinal=n,decision='admit-scoped-with-guards',root_reason=notes[n],independent_review=pin(reviews[lane]),actual_receiver=receiver,statement=statement,remaining_operand=remaining,next_exact_test=nxt,guards=r['guards']))
  freeze(H+'selected-clause-decisions-v1.json',dict(schema='Theory397RootClauseDecisions-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,rows=decisions,mathematical_adjudication=pin(H+'mathematical-adjudication-v1.md')))

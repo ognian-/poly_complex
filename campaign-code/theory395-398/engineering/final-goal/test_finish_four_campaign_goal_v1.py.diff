@@ -1,0 +1,103 @@
+--- campaign-code/theory390-394/engineering/final-goal/test_finish_five_campaign_goal_v1.py
++++ campaign-code/theory395-398/engineering/final-goal/test_finish_four_campaign_goal_v1.py
+@@ -8,7 +8,7 @@
+ from unittest.mock import patch
+ 
+ HERE = Path(__file__).resolve().parent
+-spec = importlib.util.spec_from_file_location("final_gate", HERE / "finish_five_campaign_goal_v1.py")
++spec = importlib.util.spec_from_file_location("final_gate", HERE / "finish_four_campaign_goal_v1.py")
+ gate = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(gate)
+ 
+@@ -23,13 +23,13 @@
+                          documentary_receipt_committed=True, complete_successor_verified=True,
+                          paper_execution_fraction="1/4", automatic_promotions=0))
+         previous = head
+-    return dict(authorized_campaigns=gate.CAMPAIGNS, requested_campaign_count=5,
+-                goal_status="active", goal_complete=False, active_campaign=394,
+-                active_campaign_status="actual-clean-closed", successor_campaign=395,
++    return dict(authorized_campaigns=gate.CAMPAIGNS, requested_campaign_count=4,
++                goal_status="active", goal_complete=False, active_campaign=398,
++                active_campaign_status="actual-clean-closed", successor_campaign=399,
+                 successor_opened=False, successor_complete=True, pending_discussion_supplements=[],
+                 next_scope_refresh_required=False, campaigns=rows, clean_tree=True,
+-                all_artifacts_committed=True, current_394_verifier_passed=True,
+-                alias_bytes_match=True, no_395_execution_artifacts=True,
++                all_artifacts_committed=True, current_398_verifier_passed=True,
++                alias_bytes_match=True, no_399_execution_artifacts=True,
+                 head=previous, upstream_head=previous, remote_head=previous,
+                 remote="origin", remote_branch="refs/heads/audit-4-continuation",
+                 goal_ready_receipt_committed=True, goal_ready_pointer_verified=True,
+@@ -77,11 +77,11 @@
+     def test_non_branch_remote(self):
+         self.reject(lambda s: s.update(remote_branch="refs/tags/finish"))
+ 
+-    def test_theory395_opened(self):
++    def test_theory399_opened(self):
+         self.reject(lambda s: s.update(successor_opened=True))
+ 
+-    def test_physical_theory395_opening(self):
+-        self.reject(lambda s: s.update(no_395_execution_artifacts=False))
++    def test_physical_theory399_opening(self):
++        self.reject(lambda s: s.update(no_399_execution_artifacts=False))
+ 
+     def test_successor_incomplete(self):
+         self.reject(lambda s: s.update(successor_complete=False))
+@@ -94,17 +94,17 @@
+             with self.subTest(status=status):
+                 self.reject(lambda s: s.update(goal_status=status))
+ 
+-    def test_only_four_campaigns_done(self):
+-        self.reject(lambda s: s.update(active_campaign=393))
++    def test_only_three_campaigns_done(self):
++        self.reject(lambda s: s.update(active_campaign=397))
+ 
+     def test_unclosed_current(self):
+         self.reject(lambda s: s.update(active_campaign_status="validated-awaiting-clean-closure"))
+ 
+     def test_wrong_campaign_authorization(self):
+-        self.reject(lambda s: s.update(authorized_campaigns=[390, 391, 392, 393, 395]))
++        self.reject(lambda s: s.update(authorized_campaigns=[395, 395, 396, 397, 399]))
+ 
+     def test_wrong_count(self):
+-        self.reject(lambda s: s.update(requested_campaign_count=4))
++        self.reject(lambda s: s.update(requested_campaign_count=5))
+ 
+     def test_wrong_successor(self):
+         self.reject(lambda s: s.update(successor_campaign=396))
+@@ -131,7 +131,7 @@
+         self.reject(lambda s: s["campaigns"][1].update(paper_execution_fraction="24/100"))
+ 
+     def test_final_actual_predicates(self):
+-        for key in ("clean_tree", "all_artifacts_committed", "current_394_verifier_passed",
++        for key in ("clean_tree", "all_artifacts_committed", "current_398_verifier_passed",
+                     "alias_bytes_match"):
+             with self.subTest(key=key):
+                 self.reject(lambda s: s.update({key: False}))
+@@ -174,7 +174,7 @@
+     def test_prepare_preview_never_writes(self):
+         with tempfile.TemporaryDirectory() as tmp:
+             repo = gate.Repository(tmp)
+-            before = {"active_campaign": 394, "goal_complete": False, "historic": {"untouched": True}}
++            before = {"active_campaign": 398, "goal_complete": False, "historic": {"untouched": True}}
+             pointer = Path(tmp) / gate.POINTER
+             pointer.write_bytes(gate.encode(before))
+             with patch.object(gate, "collect", return_value=(fixture(), {"synthetic": True})):
+@@ -187,7 +187,7 @@
+     def test_apply_only_three_documentary_files(self):
+         with tempfile.TemporaryDirectory() as tmp:
+             repo = gate.Repository(tmp)
+-            before = {"active_campaign": 394, "goal_complete": False, "historical": ["unaltered"]}
++            before = {"active_campaign": 398, "goal_complete": False, "historical": ["unaltered"]}
+             pointer = Path(tmp) / gate.POINTER
+             pointer.write_bytes(gate.encode(before))
+             with patch.object(gate, "collect", return_value=(fixture(), {"synthetic": True})), \
+@@ -201,7 +201,7 @@
+             self.assertFalse(receipt["eligible_for_tool_goal_completion"])
+             after = repo.read(gate.POINTER)
+             self.assertEqual(after["historical"], before["historical"])
+-            self.assertEqual(after["active_campaign"], 394)
++            self.assertEqual(after["active_campaign"], 398)
+             self.assertFalse(after["goal_complete"])
+             self.assertTrue(after["enclosing_goal_still_active"])
+             self.assertEqual({str(p.relative_to(tmp)) for p in Path(tmp).rglob("*") if p.is_file()},

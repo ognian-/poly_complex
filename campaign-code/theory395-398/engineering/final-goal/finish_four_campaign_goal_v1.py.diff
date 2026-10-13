@@ -1,0 +1,208 @@
+--- campaign-code/theory390-394/engineering/final-goal/finish_five_campaign_goal_v1.py
++++ campaign-code/theory395-398/engineering/final-goal/finish_four_campaign_goal_v1.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Root-only documentary gate for Theory390--394. No goal, commit, or push API.
++"""Root-only documentary gate for Theory395--398. No goal, commit, or push API.
+ 
+ Default commands are read-only. Only ``prepare --apply --root-adjudicated``
+ may add a goal-ready receipt and update research-frontier-current.json. Even
+@@ -21,15 +21,15 @@
+ import tempfile
+ 
+ ROOT = Path(__file__).resolve().parents[4]
+-CAMPAIGNS = [390, 391, 392, 393, 394]
+-BASELINE = "5dc4d17b275a5bd3177c2b86f37c056fd8bcc695"
++CAMPAIGNS = [395, 396, 397, 398]
++BASELINE = "85c642d686c19d411b3c3d464a3ed0ca7cc70ce0"
+ THREAD = "01a1022b-a798-7760-9a53-4533ca67ae01"
+-GOAL = "theory390-394-goal-v1.json"
++GOAL = "theory395-398-goal-v1.json"
+ POINTER = "research-frontier-current.json"
+-HERE = "campaign-code/theory390-394/engineering/final-goal/"
++HERE = "campaign-code/theory395-398/engineering/final-goal/"
+ READY = HERE + "goal-ready-v1.json"
+ POINTER_BEFORE = HERE + "pre-goal-ready-pointer-v1.json"
+-SUCCESSOR = "planning/after-theory394/scope-v1.json"
++SUCCESSOR = "planning/after-theory398/scope-v1.json"
+ CAP = 100_000_000
+ 
+ 
+@@ -59,15 +59,15 @@
+     """Pure gate used by collection and hostile fixtures; no authority by itself."""
+     zero(state, "final state")
+     need(state["authorized_campaigns"] == CAMPAIGNS and
+-         state["requested_campaign_count"] == 5, "Wrong five-campaign scope")
++         state["requested_campaign_count"] == 4, "Wrong four-campaign scope")
+     need(state["goal_status"] == "active" and state["goal_complete"] is False,
+          "Premature goal completion or non-active goal")
+-    need(state["active_campaign"] == 394 and
++    need(state["active_campaign"] == 398 and
+          state["active_campaign_status"] == "actual-clean-closed",
+-         "Theory394 is not the current actually closed campaign")
+-    need(state["successor_campaign"] == 395 and
+-         state["successor_opened"] is False, "Theory395 has been opened")
+-    need(state["successor_complete"] is True, "Incomplete Theory395 successor")
++         "Theory398 is not the current actually closed campaign")
++    need(state["successor_campaign"] == 399 and
++         state["successor_opened"] is False, "Theory399 has been opened")
++    need(state["successor_complete"] is True, "Incomplete Theory399 successor")
+     need(state["pending_discussion_supplements"] == [], "Unabsorbed discussion leads")
+     need(state["next_scope_refresh_required"] is False, "Successor requires refresh")
+     rows = state["campaigns"]
+@@ -91,8 +91,8 @@
+              Fraction(row["paper_execution_fraction"]) >= Fraction(1, 4),
+              f"Theory{c}: paper-to-execution fraction below one quarter")
+         previous_head = row["documentary_commit"]
+-    for key in ("clean_tree", "all_artifacts_committed", "current_394_verifier_passed",
+-                "alias_bytes_match", "no_395_execution_artifacts"):
++    for key in ("clean_tree", "all_artifacts_committed", "current_398_verifier_passed",
++                "alias_bytes_match", "no_399_execution_artifacts"):
+         need(state[key] is True, "Missing final condition: " + key)
+     need(re.fullmatch(r"[0-9a-f]{40}", state["head"]) is not None, "Malformed HEAD")
+     need(state["head"] == state["upstream_head"] == state["remote_head"],
+@@ -245,7 +245,7 @@
+     repo.pin_tree(successor["complete_current_inputs"])
+     need(successor["complete_current_inputs"]["portfolio"] == v["successor_test_portfolio"],
+          "Current successor portfolio differs from validated portfolio")
+-    if c < 394:
++    if c < 398:
+         next_baseline = repo.read(f"theory{c+1}-baseline.json")
+         capture_ref = repo.pin(f"campaign-code/theory{c+1}/prep/predecessor-capture-v1.json")
+         capture = repo.read(capture_ref["path"])
+@@ -292,39 +292,39 @@
+          definition["goal_status_at_opening"] == "active", "Enclosing goal definition changed")
+     zero(definition, "goal definition")
+     pointer = repo.read(POINTER)
+-    need(pointer["active_campaign"] == 394 and pointer["active_campaign_status"] == "actual-clean-closed",
+-         "Five campaigns are not closed; Theory394 must remain current")
++    need(pointer["active_campaign"] == 398 and pointer["active_campaign_status"] == "actual-clean-closed",
++         "Four campaigns are not closed; Theory398 must remain current")
+     need(pointer["goal_complete"] is False and pointer["enclosing_goal_still_active"] is True,
+          "Premature pointer goal completion")
+-    goal_ref = repo.read("theory394-baseline.json")["goal"]
++    goal_ref = repo.read("theory398-baseline.json")["goal"]
+     active_goal(repo.pinned(goal_ref), definition["objective"])
+     rows = [campaign_receipt(repo, c, definition["objective"], original_head) for c in CAMPAIGNS]
+-    validation = repo.read("theory394-validation-v1.json")
++    validation = repo.read("theory398-validation-v1.json")
+     successor = repo.read(SUCCESSOR)
+     need(pointer["commitment_scope"] == repo.pin(SUCCESSOR) and
+-         pointer["active_execution_scope"] == repo.pin("campaign-code/theory394/executed-scope-v1.json") and
+-         pointer["current_validation"] == repo.pin("theory394-validation-v1.json") and
+-         pointer["actual_clean_closure"] == repo.pin("campaign-code/theory394/actual-clean-closure-v1.json"),
++         pointer["active_execution_scope"] == repo.pin("campaign-code/theory398/executed-scope-v1.json") and
++         pointer["current_validation"] == repo.pin("theory398-validation-v1.json") and
++         pointer["actual_clean_closure"] == repo.pin("campaign-code/theory398/actual-clean-closure-v1.json"),
+          "Current pointer does not identify final execution/closure/successor")
+     need(pointer["campaign_scope_achieved"] is True and pointer["next_campaign_opened"] is False,
+          "Current campaign is not closed or successor opened")
+-    forbidden = ["theory395-baseline.json", "theory395-scoped-math-publication-v1.json",
+-                 "theory395-closure-v1.json", "campaign-code/theory395/execution-scope-v1.json",
+-                 "campaign-code/theory395/executed-scope-v1.json",
+-                 "campaign-code/theory395/actual-clean-closure-v1.json"]
++    forbidden = ["theory399-baseline.json", "theory399-scoped-math-publication-v1.json",
++                 "theory399-closure-v1.json", "campaign-code/theory399/execution-scope-v1.json",
++                 "campaign-code/theory399/executed-scope-v1.json",
++                 "campaign-code/theory399/actual-clean-closure-v1.json"]
+     unopened = not any(repo.path(p).exists() for p in forbidden)
+     # Use the actual current closure verifier. Historical campaigns are checked
+     # through their committed receipts/captures, rather than rerunning old work.
+     verifier = validation["closure_implementation"]
+     repo.checked_pin(verifier)
+-    need(verifier["path"].startswith("campaign-code/theory394/closure-prep/finish_campaign_") and
++    need(verifier["path"].startswith("campaign-code/theory398/closure-prep/finish_campaign_") and
+          verifier["path"].endswith(".py"), "Unexpected current closure implementation")
+     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+     run = subprocess.run([sys.executable, str(repo.path(verifier["path"])), "verify-final"],
+                          cwd=repo.root, env=env, capture_output=True, text=True, timeout=60)
+-    need(run.returncode == 0, "Current Theory394 verify-final failed: " + run.stderr[-2000:])
++    need(run.returncode == 0, "Current Theory398 verify-final failed: " + run.stderr[-2000:])
+     current = json.loads(run.stdout)
+-    need(current["status"] == "PASS" and current["campaign"] == 394 and
++    need(current["status"] == "PASS" and current["campaign"] == 398 and
+          current["campaign_scope_achieved"] is True and current["goal_complete"] is False and
+          current["eligible_for_tool_goal_completion"] is False,
+          "Per-campaign final verifier changed its authority boundary")
+@@ -333,9 +333,9 @@
+          current["remote_head"] == remote["remote_head"], "Repository/remote moved during checks")
+     need(repo.clean(), "Working tree changed during final-goal verification")
+     aliases = (repo.path("search-current.json").read_bytes() ==
+-               repo.path("theory394-search-current-v1.json").read_bytes() and
++               repo.path("theory398-search-current-v1.json").read_bytes() and
+                repo.path("search-manual.md").read_bytes() ==
+-               repo.path("theory394-search-manual-v1.md").read_bytes())
++               repo.path("theory398-search-manual-v1.md").read_bytes())
+     state = dict(authorized_campaigns=pointer["authorized_campaigns"],
+                  requested_campaign_count=pointer["requested_campaign_count"],
+                  active_campaign=pointer["active_campaign"], active_campaign_status=pointer["active_campaign_status"],
+@@ -343,8 +343,8 @@
+                  successor_complete=True, pending_discussion_supplements=pointer["pending_discussion_supplements"],
+                  next_scope_refresh_required=pointer["next_scope_refresh_required"],
+                  campaigns=rows, goal_status="active", goal_complete=False,
+-                 clean_tree=True, all_artifacts_committed=True, current_394_verifier_passed=True,
+-                 alias_bytes_match=aliases, no_395_execution_artifacts=unopened,
++                 clean_tree=True, all_artifacts_committed=True, current_398_verifier_passed=True,
++                 alias_bytes_match=aliases, no_399_execution_artifacts=unopened,
+                  automatic_promotions=0, **remote)
+     assert_state(state)
+     evidence = dict(goal_definition=repo.pin(GOAL), goal_status_receipt=goal_ref,
+@@ -355,7 +355,7 @@
+         ready = repo.read(READY)
+         repo.pin(READY)
+         before = repo.pinned(ready["pre_goal_ready_pointer"])
+-        need(ready["schema"] == "FiveCampaignGoalReady-v1" and ready["root_adjudicated"] is True and
++        need(ready["schema"] == "FourCampaignGoalReady-v1" and ready["root_adjudicated"] is True and
+              ready["goal_complete"] is False and ready["eligible_for_tool_goal_completion"] is False,
+              "Invalid goal-ready receipt or premature completion")
+         need(ready["evidence"]["goal_definition"] == evidence["goal_definition"] and
+@@ -365,7 +365,7 @@
+         old_state = ready["state"]
+         assert_state(old_state)
+         for old, now in zip(old_state["campaigns"], rows):
+-            if old["campaign"] < 394:
++            if old["campaign"] < 398:
+                 need(old["documentary_commit"] == now["documentary_commit"],
+                      "Historical documentary closure changed after preparation")
+             need({k: v for k, v in old.items() if k != "documentary_commit"} ==
+@@ -384,11 +384,11 @@
+ 
+ def ready_pointer(before, ref):
+     out = dict(before)
+-    out.update(five_campaign_goal_ready=ref, completed_campaigns=CAMPAIGNS,
++    out.update(four_campaign_goal_ready=ref, completed_campaigns=CAMPAIGNS,
+                goal_scope_achieved=True, goal_complete=False, enclosing_goal_still_active=True,
+                eligible_for_tool_goal_completion=False,
+                goal_completion_stage="goal-ready-documentary-push-required",
+-               status="All five campaigns closed; complete Theory395 remains unopened. "
++               status="All four campaigns closed; complete Theory399 remains unopened. "
+                       "Final goal-ready documentary push and fresh final verification are required "
+                       "before the separate root goal-completion call.")
+     return out
+@@ -427,7 +427,7 @@
+     state, evidence = collect(repo)
+     before_raw = repo.path(POINTER).read_bytes()
+     before = json.loads(before_raw)
+-    receipt = dict(schema="FiveCampaignGoalReady-v1", status="READY-FOR-DOCUMENTARY-COMMIT-AND-PUSH",
++    receipt = dict(schema="FourCampaignGoalReady-v1", status="READY-FOR-DOCUMENTARY-COMMIT-AND-PUSH",
+                    root_adjudicated=root_adjudicated, adjudicated_by="root" if root_adjudicated else None,
+                    observed_utc=datetime.now(timezone.utc).isoformat(), state=state, evidence=evidence,
+                    pre_goal_ready_pointer=file_pin(POINTER_BEFORE, before_raw),
+@@ -456,7 +456,7 @@
+         paths += [f"theory{c}-baseline.json", f"theory{c}-validation-v1.json",
+                   f"theory{c}-closure-v1.json", f"campaign-code/theory{c}/executed-scope-v1.json",
+                   f"campaign-code/theory{c}/actual-clean-closure-v1.json"]
+-    return dict(schema="FiveCampaignGoalMissingInputs-v1", status="GUIDANCE-NOT-VALIDATION",
++    return dict(schema="FourCampaignGoalMissingInputs-v1", status="GUIDANCE-NOT-VALIDATION",
+                 missing=[p for p in paths if not repo.path(p).is_file()],
+                 goal_complete=False, eligible_for_tool_goal_completion=False,
+                 automatic_promotions=0, repository_writes=0, tool_goal_mutations=0)
+@@ -477,7 +477,7 @@
+             result = prepare(repo, apply=args.apply, root_adjudicated=args.root_adjudicated)
+         else:
+             state, evidence = collect(repo, final=True)
+-            result = dict(schema="FiveCampaignActualFinalReadiness-v1", status="PASS",
++            result = dict(schema="FourCampaignActualFinalReadiness-v1", status="PASS",
+                           observed_utc=datetime.now(timezone.utc).isoformat(), state=state,
+                           evidence=evidence, repository_writes=0,
+                           root_must_check_live_goal_before_completion=True,

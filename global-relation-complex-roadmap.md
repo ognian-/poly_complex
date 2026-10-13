@@ -10397,3 +10397,48 @@ scope. Completed literal inputs shrink debt while broader questions and watched
 reopenings survive. The final campaign must publish its complete399 successor
 without opening it, then close the active four-campaign goal after the clean
 pushed state is verified.
+
+## Theory398: actual cycle producer and retained-detail frontier
+
+The [Theory398 synthesis](theory398-synthesis-v1.md) records75 additional scoped
+results and two separately callable checkers. The atlas now has1654 reviewed
+records and200 checked services, with unchanged native grammar. Root adjudication
+keeps written mathematics, independently reconstructed computations, checked
+instances and native composition separate.
+
+The geometric compiler now has an actual compatible elliptic-product donor and
+nonzero perfect kernel on the literal K3. Its Picard rank is exactly18 and its
+local rational Hodge-map span has dimension2, represented by cycles. Primitive
+NS rank17 rules out the unchanged eighteen-independent-row target on this
+surface. The next work must choose an explicit17-row reformulation or a genuine
+Picard19 carrier, while completing ordered integral divisors, periods, Ext,
+support and mixed Atiyah data. CM15 complete H1 with zero exceptional cup shows
+why additional donor capacity alone is insufficient.
+
+Work2 now has a complete central count120497512448,13422918400 orbits, and the
+next dual wall1783.3143519350467. The integral175 linking SDR preserves all85
+marks and the distinct old rational choice. Exact sparse capacitance and
+nonnegative all-mark rigidity sharpen the original geometric metric question;
+network limits and explicitly changed domains remain eligible. The full
+arithmetic augmented action, projective10-cover, seven-dimensional syzygy and
+coherent Smith transfer supply concrete group/homotopy operands. Actual F9 Chow
+axis classes on J11 cubed realize the additive adjoint action, with original
+single-target state, cup and characteristic-zero maps still required.
+
+Fresh current search reopened the Gamma radial projection obstruction through
+three exact Work2 coarsenings. The common defect EL(I-E)LE gives a retained
+rank-one memory state and rejects autonomous coarse evolution. This creates a
+specific joint frontier for Cantor–Haar, fold, object metrics and geometric
+compilation: minimal multiscale memory with an actual lattice/chain/core/clock
+adapter. Off-diagonal PF noise, changed block domains and heat, five-scale
+Mellin families and the full-cohomology tail cone supply further current inputs.
+Their positivity, topology, trace, receiver and physical-time guards persist.
+
+The [complete Theory399 successor](next-campaign-after-theory398-v1.md) retains
+all2288 pending bindings,555 facets,63 parents,96 completed inputs and5307
+historical contexts, with75 tests,46+27 source obligations,102 discovery groups
+and548 declared consumers. No new whole binding or standing hard gate closes
+in398. The source share is151/434 estimated substantive units; training ESS and
+automatic promotions remain zero. Theory399 stays unopened while the separately
+verified four-campaign goal closes. New connections enlarge the complete scope;
+only proved complete predicates can remove obligations.

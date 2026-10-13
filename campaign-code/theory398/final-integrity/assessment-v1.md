@@ -1,0 +1,25 @@
+# Theory398 independent final integrity assessment
+
+The frozen current evidence and continuity packets pass the bounded integration audit. The audit reads original bytes, caches each file and decoded JSON once per invocation, compares every supplied reference in its declared roots, resolves current selection JSON pointers, then rehashes each unique file at the end. It does not recursively reinterpret the historical corpus, rerun primary mathematical experiments, or approve future public activation.
+
+The 75 root-selected records retain their actual current receiver, statement, evidence, guards, residual and next test. They are conservatively grouped into 37 mathematical families for publication. The 2,288 inherited binding investigations and 548 discovery-consumer links are obligations and mappings, not independent experiments. The 96 completed binding inputs are exactly preserved; no new whole binding or broad parent closes. All 555 active facets, 63 original parents and 5,307 historical contexts remain represented. Theory399 has 75 tests and is explicitly unopened.
+
+The current receiver descriptions and operative successor donor views were checked together. In particular:
+
+- K3 records use the actual E+ times Eomega donor, written Hodge simplicity argument, rank-four transcendental lattice and Picard rank18. Its primitive NS rank17 cannot meet the old eighteen-independent-row target. The ordered integral, Ext, polarization and original Picard19 tasks survive.
+- The five-scale family matches a requested rational regular-value pair. The enclosure contains the exact original pair without identifying an arbitrary request with it. The seventh-residue exclusion remains branch-scoped, and only the additive corrected service is eligible.
+- The scalar PF embedding uses the conjugated state Phi_W and transported domain; it is not a surjection onto the full noncommutative AF algebra. The tail-cone comparison uses uniform-in-tail product-I-adic seminorms and retains kernel and cokernel.
+- Same-force polynomial shear changes initialization and boundary traction. The separately prescribed periodic shear has a different force/carrier and identity full-period map. Stopped native words and external diffuse randomness do not identify instruction time with physical time.
+- The integral linking retract retains its changed complement and old rational choice. Relative cell completion changes the source. Neither supplies the original fine cup, strict singular-cochain comparison or original recorder attachment.
+- The 120 augmented arithmetic actions become a coherent nonstrict action after Smith transfer, with actual composition defects. The actual three-dimensional Chow span is on J11 cubed and uses additive correspondences, not the original single-J11 ring/state/H1 receiver.
+- The Work2 scalar capacitance obstruction requires the full trace domain, locally Euclidean metric and radial scalar density. Positivity means entrywise nonnegative in the literal cell basis. Other domains, metrics and markings remain live questions.
+- The 5/4 survival buffer establishes strong resolvent convergence only. AF block coarsening changes form domain and heat envelope. The proper amenable c0(F2) receiver changes unitality, simplicity and the invariant-state situation.
+- The new projection-memory result is finite dimensional and uses the exact coarse Gram and retained initial detail. It does not supply an original RDIC generator, physical clock or integral chain/cup map.
+
+The runtime packet preserves all 198 inherited service rows and proposes two separately callable instances, for 200 in total. It supplies no native rule or interface. Its 21 canonical states and 42 companion traces execute 24 checker calls across two actual executable families. Both deterministic policies receive equal checker budgets. Temporal and whole-lineage holdouts are qualified availability controls; training effective sample size is zero, no learned model is trained, and no ranking advantage is claimed. All four conditioned benchmark clients are present and all 15 hard obligations remain open.
+
+The declared protected paper-to-execution effort is 151/434, approximately34.8%, above the25% floor. These are retrospective normalized effort estimates, not clock measurements. Independent reviews, repeated consumers and administrative work receive zero protected credit. The literal46 sources and supplemental25 prefix are unchanged; the two actual memory-paper applications are appended and tied to record75.
+
+No frozen evidence or current qualification failure was found. One development assertion in this independent auditor initially used the evidence-file newline convention for a runtime state digest; inspecting the runtime schema showed that state digests omit the newline. The auditor was corrected before any validation receipt or seal was produced. No repository evidence was changed in response.
+
+The actual serialized root partition, publication output, mutable alias activation, commitment closure checker and final clean push are separate remaining gates. Root remains the sole authority for adoption.

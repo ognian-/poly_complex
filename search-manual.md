@@ -1,182 +1,161 @@
-# Search operator manual — Theory397 reviewed frontier
+# Search operator manual — Theory398 reviewed frontier
 
 The current entry point is `apoly/current_atlas_search_389.py` with
-`search-current.json`, frozen as `theory397-search-current-v1.json`. There are
-1579 reviewed records:1334 scoped results and245 historical questions. This
-campaign adds74 scoped records and three separately callable checkers, bringing
-the registry to198 services. All63 broad parents and15 benchmark hard gates
-remain open. The complete commitment view preserves96 completed inputs,
-2288 operative bindings on555 facets and5307 historical contexts. Two bindings
-of the literal CM11 good-prime/stabilizer facet closed after historical reopening.
+`search-current.json`, frozen as `theory398-search-current-v1.json`. The library
+has 1654 reviewed records: 1409 scoped results and 245 historical
+questions. This campaign adds 75 scoped records and 2
+separately callable checkers, bringing the registry to 200 services.
+All63 broader parents and15 benchmark hard gates remain open. The complete
+commitment view retains96 completed inputs,2288 pending bindings on555 facets,
+and5307 historical contexts. Current scoped results do not close any additional
+whole original binding.
 
-Written results, callable checks and native constructors have distinct authority.
+Written results, callable checks and native composition have distinct authority.
 The Source backend remains427 rules/439 interfaces; the current Euler dispatcher
 union is430/440 and its supporting engine25/33. No native rule or interface is
 added. Automatic promotions remain zero.
 
 ```bash
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py info
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t397-finite-perturbation-retained-chain --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t397-k3-entrywise-graph-pullback-and-poincare-normalization --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t397-cm11-special-orbit-divisors-and-ambient-integral-lattice --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query "Work2 next multiplier wall" --reviewed-only --limit 4
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t398-k3-entrywise-graph-pullback-and-poincare-normalization --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t398-finite-perturbation-retained-chain --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t398-work2-puncture-projection-memory --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query "Work2 exact central count" --reviewed-only --limit 4
 python3 apoly/corpus_card_search.py "Cantor wavelet conditional expectation" --limit 4
 python3 apoly/corpus_card_search.py "Pham cycles" --library literature/october-2026-high-value --limit 2
-python3 apoly/checked_source_service_qualified.py list --query t397
-python3 apoly/checked_source_service_qualified.py execute t397-two-producer-af-zeta --input campaign-code/theory397/root/service-inputs/zeta-spectrum-changed-v1.json
-python3 apoly/checked_source_service_qualified.py execute t397-native-itinerary-signed-bar --input campaign-code/theory397/root/service-inputs/nativebar-changed-v1.json
-python3 apoly/checked_source_service_qualified.py execute t397-thorin-damping-threshold --input campaign-code/theory397/root/service-inputs/damping-changed-v1.json
+python3 apoly/checked_source_service_qualified.py list --query t398
+python3 apoly/checked_source_service_qualified.py execute t398-integral-linking-cycle --input campaign-code/theory398/root/service-inputs/linking-positive-2-v1.json
+python3 apoly/checked_source_service_qualified.py execute t398-five-scale-thorin-certificate --input campaign-code/theory398/root/service-inputs/five-scale-changed-v1.json
 python3 campaign-code/theory393/review-runtime/statement_proposal_v1.py "integral cycle divisor pairing projector" --config search-current.json --limit 4
 ```
 
-Reviewed retrieval validates evidence and mandatory qualifications. Exact record
-and parent addresses have priority. Default lexical overlap uses the full
-qualified record and stable ID ties; generic terms can rank boilerplate highly.
-Current titles describe mathematical results. Query bounds are4096 characters;
-corpus queries are nonempty, at most1000 characters, with limits1..16. Exact arXiv
-matching applies to mechanism cards; paper leads remain lexical. A bounded list
-never establishes absence. `actual_receiver` is current; inherited descriptions
-are historical. The optional statement helper changes no default and executes
-no service; pass the current config because its own default is Theory392.
-The Theory396 field-ranker and Unicode experiments remain historical prototypes,
-with their regressions and receiver-coverage questions pending. No learned ranking
-improvement is claimed.
+Reviewed retrieval validates pinned evidence and mandatory qualifications. Exact
+record and parent addresses have priority. Default lexical overlap uses the full
+qualified record and stable ID ties; generic terms can rank repeated guards
+highly. Use an exact current address when investigating a specific receiver.
+A bounded list never establishes absence. `actual_receiver` describes the
+current construction; explicitly inherited descriptions remain historical.
+Queries are bounded to4096 characters. Corpus queries are nonempty, at most1000
+characters, with limits1..16. Exact arXiv matching applies to mechanism cards;
+paper leads remain lexical. Corpus cards are discovery inputs, not automatically
+admitted constructions. The optional statement helper changes no default and
+executes no service; pass the current config because its default is Theory392.
+Historical field-ranker and Unicode pilots retain their open regressions and
+coverage questions. No learned ranking improvement is claimed.
 
-The three new services use a strict65536-byte JSON adapter, duplicate-key,
-nonfinite and excessive-nesting rejection, and bounded requests. Read both the
-outer dispatch status and nested mathematical result. All195 inherited contracts
-retain their exact original guards and input limits.
+Both new services use strict2048-byte JSON inputs, exact schema/field checks,
+duplicate-key and nonfinite rejection, and pinned dependencies. Read the outer
+dispatch status and nested result. All198 inherited service rows remain exactly
+preserved, with their own guards, input limits and authority.
 
-* `t397-two-producer-af-zeta` produces one checked zeta-value sort by either
-  expansion or direct spectrum. Expansion retains the compact rectangle
-  Re(s) in[-1,4], |Im(s)|<=8 and also supplies exact removable real integers
-  -8 through0 in zeta mode. Direct spectrum requires Re(s) in[5/2,4],
-  |Im(s)|<=8. Requested precision24..80 uses384 working bits and rigorously
-  bounded tails. Both algorithms agree on tested changed shared-domain inputs.
-  Real poles1,2 and nonpositive Gamma products remain rejected. The ordinary
-  heat-Mellin integral holds only for Re(s)>2; continued values do not extend
-  that integral. This is the actual Hilbert multiplicity trace minus its kernel,
-  distinct from normalized PF state, algebra trace and physical Gamma law.
-* `t397-native-itinerary-signed-bar` restricts the literal788-by500 concurrent
-  itinerary to its first2-by1 rectangle and evaluates suspended signed bar
-  maps in arities2..4, including positive-degree outputs. It uses the declared
-  initialized-selector sampling law, whose first path coordinate is uniform.
-  That law is not stationary itinerary occupation. Full finite-arity induction
-  remains a written result; analytic completion, primitive single-recorder
-  physical2-cells and Floer realization remain separate.
-* `t397-thorin-damping-threshold` checks rational shape, damping and derivative
-  guards on the declared law/dependency chart. The sharp same-copy trace
-  condition is p>1+3a/2; p>1+2a is a sufficient uniform derivative-envelope
-  condition. Different dependency labels are necessary bookkeeping for a
-  proposed product law, not evidence that its random inputs are independent.
+* `t398-integral-linking-cycle` evaluates an actual degree-three cycle in1024
+  coordinates from a four-letter word in0..3 containing an extra3. The changed
+  integral398 splitting requires coefficient ring Z. The retained rational397
+  splitting requires Q and can add coarse cycles. The exact old-coordinate
+  bridge has denominator8. The checker supplies a cellular cycle; the geometric
+  linking identification uses separately written retained CW tethers. Neither
+  the original fine Serre cup nor physical/filtered maps are supplied by the API.
+* `t398-five-scale-thorin-certificate` instantiates a frozen interval-contraction
+  theorem for the requested canonical rational p1,p2 in its compact rectangle.
+  Five positive BetaPrime(5/2,1/2) scales, ordered inverse nodes and fixed fifth
+  inverse25 match normalization and the first six right Mellin residues. The
+  output gives interval boxes and existence, not an exact point root or a fresh
+  nonlinear solve. The family contains a fibre at the exact original regular
+  pair, but an arbitrary rational request is not identified with that fibre.
+  The corrected output schema is `Theory398FiveScaleWitness-v2`. The seventh
+  residue excludes this certified branch from whole-law equality. Other richer
+  branches, all logarithmic poles and native whole-law realization remain open.
 
-Inherited beta, integral-square, triangular-trace, gasket, DPP, finite PB and
-AF expectation services remain callable under their own contracts. New written
-operators or domains do not silently extend old services. The old16-scale trace
-service does not compute the shifted6-scale AF spectrum, and the old zeta API
-continues to reject its unimplemented removable points.
+The earlier AF zeta, signed native bar, damping, beta, integral-square,
+triangular-trace, gasket, DPP and conditional-expectation services remain
+callable under their original contracts. New written operators do not silently
+extend them. In particular, the changed block-end AF generator has a different
+form domain and heat envelope; the existing shifted-spectrum zeta API computes
+its original operator. Hilbert trace, normalized PF state and physical Gamma
+law are separate receivers.
 
 The native Euler route uses raw `EulerRequest388`: three checker calls construct
 factors, a Beta enclosure and reciprocal; two calls yield a useful partial.
-Tiny shapes may exhaust the finite grid. Shared streams retain dependencies.
+Tiny shapes can exhaust the bounded grid. Shared streams retain dependencies.
 
 ```bash
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py interfaces --given campaign-code/theory389/root/native-probes/positive-given-v1.json --output-sort DirichletInterval388
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py native --given campaign-code/theory389/root/native-probes/positive-given-v1.json --request campaign-code/theory389/root/native-probes/positive-request-v1.json --goal campaign-code/theory389/root/native-probes/positive-goal-v1.json --execute --reviewer Theory397-root --evidence campaign-code/theory389/root/native-composition-admission-v1.json --checker-budget 3 --max-steps 3
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py native --given campaign-code/theory389/root/native-probes/positive-given-v1.json --request campaign-code/theory389/root/native-probes/positive-request-v1.json --goal campaign-code/theory389/root/native-probes/positive-goal-v1.json --execute --reviewer Theory398-root --evidence campaign-code/theory389/root/native-composition-admission-v1.json --checker-budget 3 --max-steps 3
 ```
 
-Retained Source execution requires an explicit policy view. Create a new nonsymlink
-sibling directory with `python3 apoly/policy_bound_search_393.py prepare --directory
-SIBLING_DIRECTORY --config theory397-search-current-v1.json`, then execute supported
-commands with `python3 apoly/policy_bound_search_393.py run --directory
-SIBLING_DIRECTORY -- COMMAND`. Existing views are never overwritten. The wrapper
-pins frontend, policy, config, manual and launcher. Direct historical live-root
-policy rejection remains operative. A no-path statement is bounded by atlas,
-grammar, visible slice, model and budget. Four fresh blind native attempts ended
-at CPU resource bounds with zero checker calls; those are not no-path results.
+Retained Source execution requires an explicit policy view. Create a new
+nonsymlink sibling directory with `python3 apoly/policy_bound_search_393.py
+prepare --directory SIBLING_DIRECTORY --config theory398-search-current-v1.json`,
+then execute supported commands with `python3 apoly/policy_bound_search_393.py run
+--directory SIBLING_DIRECTORY -- COMMAND`. Existing views are never overwritten.
+The wrapper pins frontend, policy, config, manual and launcher. Historical
+live-root policy rejection remains operative. No-path statements are bounded by
+atlas, grammar, visible slice, model and budget. A CPU/resource-bound attempt
+with no checker call is not a no-path theorem.
 
-The trajectory comparison has23 canonical typed states and46 traces from two
-symbolic policies. Each allocates22 checker calls and actually uses19: ten
-validated outcomes, two useful partials, seven invalid outcomes and four bounded
-states. Three mathematical families execute. On three shared-domain states the
-policies choose different certified zeta algorithms with overlapping enclosures;
-removable points require expansion, while forced direct evaluation rejects.
-Temporal and whole-lineage holdouts, hostile abstention and leakage boundaries
-are explicit. Training ESS is0; no learned model, ranking gain, return-conditioned
-or reinforcement readiness is claimed. Policies cannot mutate or promote the atlas.
-The original M7/Work2 primitive-budget and immutable-cache profiling predicates
-remain distinct from this current zeta comparison.
+The current trajectory evaluation has21 typed states,42 policy traces and24
+actual checker calls. Two symbolic policies each produce six validated outcomes,
+three useful partials, three hostile-invalid outcomes and nine bounded
+availability/budget outcomes. Six mathematical families are represented, two
+execute; companion receipts are grouped. Distinct service schemas leave only
+one eligible action on executed states, so this comparison establishes no
+ranking gain. Temporal and whole-lineage holdouts are action-availability
+controls, not unseen-lineage generalization. Training ESS is0; no model training,
+return conditioning or reinforcement readiness is claimed. The learned component
+cannot prove, mutate or promote the atlas.
 
 Current mathematical entry points include:
 
-* Work2's released167 branch reaches the exact next multiplier wall near
-  1679.849151291603 with all243-sector guards, and a changed84-phase point has
-  a complete certificate. The actual cochain metric and dual chain metric yield
-  a weighted84-period Gram and equality-minimum section. Translation stabilizer27
-  differs from the older local shear metric's trivial stabilizer. Smooth metric
-  realization and arbitrary constrained phase optimization remain open.
-* The original punctured abelian carrier has80 Green residue and four torus
-  representatives. Maximal weighted L2 eligibility requires alpha>2; the minimal
-  Hodge form core requires alpha>=4. The rational binary quotient retains85 marks
-  and175 additional top classes. A declared new square-zero cup and changed metric
-  produce a retract; the old Serre cup still fails descent. The actual256-puncture
-  carrier has the corresponding relative topology, with strict integral and
-  filtered metric comparison still pending.
-* Prescribed conditional DPP updates admit no chain partner on the tested graph
-  and gasket. A different positive two-axis average is coherent but loses marks,
-  integral lattice and cup. The seven-edge concurrent graph has Gram determinant15,
-  Cayley-Menger determinant-60 and critical group Z/15; its rational Hodge section
-  leaves positive energy excess for both retained integral forests.
-* The literal22-generator31-relator arithmetic complex has integral H1 equal to
-  Z/5 plus Z/5 plus Z/15 and rational H2 rank9. Its mod5 cup/Bockstein image is the
-  dual sl2 bracket. All120 quotient elements act equivariantly. The actual216-entry
-  prime-five PF permutation block has an explicitly marked modular quotient onto
-  that H1 and cup image, with213-dimensional kernel and no equivariant section.
-  This is an F5 linear map, not a positive channel of the complex PF algebra.
-* Growing initialized native selectors supply two independent4/9 bits, shared
-  numerator covariance1675/19683 and retained inverses. Full shuffle histories
-  remain distinct. External diffuse residual coding gives a measurable lower
-  post-anchor Brownian/Lamperti law; original prescribed force, physical time,
-  pre-anchor history and native infinite tail remain separate obligations.
-* A four-scale positive mixture matches five Mellin residues, normalization and
-  p1 on2400 certified cells. The sixth residue and corrected original p2 both
-  reject that branch. The changed four-observer objective has a unique compactified
-  boundary optimum. Full-entry phase variation has two exact gauges and a local
-  minimum; the fixed-real-profile alternative has one gauge and unresolved extra
-  curvature. Finite coupled NPT improvements do not prove a global optimum.
-* The infinite PF matrix module, positive spatial returns and actual adapted-noise
-  subspace are supplied with separate state/domain guards. Corrected heat bounds
-  support a nonconstant log-periodic Hilbert trace. The faithful all-prime tail
-  action preserves state and modular bands but fails interior filtration
-  commutation; invariant state/trace obstruct the source amenability hypothesis.
-* Literal K3 symmetry gives twelve new rational algebraic directions, rho>=18,
-  an explicit degree-two K3 quotient and branch-sensitive Euler period expressions.
-  Ordered integral gluing and KS normalization remain open. Every homogeneous
-  cap-trace vanishes on the fixed non-CM elliptic donor. Original Gaussian H1 maps
-  to all original J15 factors vanish; a changed J5 donor reaches only the lower5
-  factor. These are guarded compiler advances, not a Hodge benchmark solution.
-* Finite-field CH0/Albanese proves the original unmultiplied order2 cycle and a
-  Chow inverse of[2] over Z[1/2] or Z5. Correct theta multipliers are4 on J11 and5
-  on J13; an additional F243 divisor detects the J11 two-primary part. The full
-  F3 translation family and a new exact order53 cycle are supplied. No
-  characteristic-zero CM15 or original coefficient/state bridge is inferred.
-* On actual CM11 reductions at23 and67, normalized Frobenius fills the reduced
-  Lefschetz torus and its exact even relation kernel is zero. The principal theta
-  supplies the stabilizer certificate; complementary divisor-generated Tate
-  spaces prove numerical=homological on every power, with common faithful
-  realization prime3. Record31 separately retains the characteristic3 crystalline
-  normal-form candidate, whose geometric eigenbasis and unit cocycle are pending.
-* Integral local nearby-node attachments, bridge plumbing and conductor signs
-  advance categorical receivers while global branch and Floer maps remain open.
-  Common-denominator insertion retains ker delta or all E depending on weight
-  placement. All90 necessary Witt projection pairs and zero derived e-Frobenius
-  retain negative cotangent cohomology; full Witt initiality and the solid bridge
-  are still pending.
+* The actual K3 has an explicit elliptic-product cycle, nonzero perfect kernel,
+  Picard rank18 and a complete local two-dimensional rational Hodge-map span.
+  The new compatible donor differs from the previously excluded fixed donor.
+  Primitive NS rank17 excludes the unchanged eighteen-independent-row target on
+  this surface. Ordered integral divisors, gluing, periods, Ext/full-p and mixed
+  Atiyah lifts remain. A17-row reformulation and a genuine Picard19 source are
+  separate live routes; no full Hodge benchmark is solved.
+* Work2's released162 branch at1680 reaches the next dual wall near
+  1783.3143519350467 with complete243-sector controls. The exact central count is
+  120497512448 with13422918400 orbits. Adjacent phase transitions remain open.
+  The actual marked metric has sparse puncture capacitance, excluding its exact
+  realization by the specified connected radial smooth scalar trace problem.
+  Network limits and changed metric/domain realizations remain eligible.
+* The changed integral175-generator linking SDR preserves all85 original marks
+  and its distinct old rational complement. Relative168-two-cell/166-three-cell
+  completion preserves84 top marks. Original character transport, recorder words,
+  common diagonal and strict or higher fine-cup comparison remain separate.
+* The full22/31 augmented arithmetic action, seven-dimensional modular syzygy
+  and integral Smith transfer are explicit. All120 quotient actions transfer
+  with pair homotopies and nonzero composition defects. Actual F9 order-five
+  Chow classes on three J11 axes carry the additive adjoint correspondence.
+  This is not the original single-J11 state, H1 or cup-ring identification.
+* Three literal Work2 pair coarsenings have exact rank-one exponential memory.
+  The defect EL(I-E)LE also reopens the earlier Gamma radial projection question.
+  Coarse quadratic-form positivity requires its Gram; initial detail is retained.
+  Static Schur elimination changes the dynamics. Multiscale lattice/chain and
+  original clock adapters are the next tests.
+* Off-diagonal PF martingale noise has distinct row/column covariance and
+  modular bands. The scalar inclusion uses the conjugated Phi_W state and closed
+  domain. Block-end coarsening changes that domain and has t-squared heat liminf0.
+  A proper amenable c0(F2) tensor A carrier is nonunital and has no invariant
+  state; it does not meet the original unital/simple source receiver.
+* Stopped ternary native blocks have exact conditional independence and retained
+  inverses. External diffuse law legs, original initialization, physical force
+  and clock remain distinct. A same-force time-dependent shear changes boundary
+  and initial data. A separate reset process adds actual transitions.
+* The full-cohomology tail cone retract retains both kernel and cokernel with
+  uniform-in-tail I-adic seminorms and common denominators. Coordinate-product
+  topology fails the summation map. Exact Witt coordinate operators and the
+  same-row Frobenius obstruction do not supply a completed solid comparison.
+* An actual Hamiltonian P1 times A5 carrier, weighted Fourier Gram, conductor push
+  and global genus-two cup advance categorical inputs. Original Floer/response,
+  compactification and mixed-weight comparison remain open. Finite-field Lang
+  and CM-isogeny curves enlarge the producer span; characteristic-zero CM15
+  exceptional cup and the original crystalline gauge remain separate.
 
-The successor retains74 local tests,46 literal source actions and25 supplements,
-as well as every inherited discovery-consumer obligation and all new accepted
-questions. Each of2290 bindings has a bounded producer/receiver investigation,
-not2290 independent executions of original completion predicates. Exactly two
-whole bindings are now completed inputs, leaving2288 pending. Historical
-receivers, alternate proofs, failed bounded paths and watched reopenings remain
-available alongside current qualifications.
+The complete successor has75 tests,46 literal source actions,27 supplemental
+followups,102 discovery groups and548 declared consumer pairs. Every pending
+binding retains its literal predicate and a current receiver-local investigation;
+these are not2288 independent proofs. Completed inputs, failed bounded paths,
+retained choices and watched reopening conditions remain available. Theory399
+is frozen but unopened; the enclosing four-campaign goal has its separate
+actual clean pushed closure gate.

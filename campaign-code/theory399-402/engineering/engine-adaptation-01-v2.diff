@@ -1,0 +1,30 @@
+--- campaign-code/theory398/publication-prep/publication_io_v1.py
++++ campaign-code/theory399/publication-prep/publication_io_v1.py
+@@ -7,7 +7,7 @@
+ from hashlib import sha256
+ from pathlib import Path
+ import fcntl
+-import json
++import json,gzip
+ import os
+ import tempfile
+ 
+@@ -50,7 +50,8 @@
+ 
+ 
+ def read(path):
+-    return json.loads(raw_bytes(path))
++    raw=raw_bytes(path)
++    return json.loads(gzip.decompress(raw) if path.endswith('.gz') else raw)
+ 
+ 
+ def pin(path, prefix_bytes=None):
+@@ -107,7 +108,7 @@
+     if git.is_file():
+         git = (ROOT / git.read_text().split(':', 1)[1].strip()).resolve()
+     require(git.is_dir(), 'Cannot locate repository Git directory')
+-    with (git / 'theory398-publication.lock').open('a+b') as stream:
++    with (git / 'theory399-publication.lock').open('a+b') as stream:
+         fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+         yield
+ 

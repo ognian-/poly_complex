@@ -1,0 +1,20 @@
+--- campaign-code/theory398/publication-prep/root_contract_v1.py
++++ campaign-code/theory399/publication-prep/root_contract_v1.py
+@@ -3,7 +3,7 @@
+ import publication_io_v1 as io
+ from publication_io_v1 import read, pin, require
+ 
+-CONTRACT='campaign-code/theory398/root/publication-contract-v1.json'
++CONTRACT='campaign-code/theory399/root/publication-contract-v1.json'
+ STEMS={'scoped_math_admission':'scoped-math-admission',
+        'reviewed_record_qualifications':'reviewed-record-receiver-qualifications',
+        'native_composition_admission':'native-composition-admission',
+@@ -14,7 +14,7 @@
+     contract=read(CONTRACT) if contract is None else contract
+     ref=contract[role]
+     require(isinstance(ref,dict) and set(ref)=={'path','bytes','sha256'},'Contract input needs an exact pin: '+role)
+-    prefix='campaign-code/theory398/root/'+STEMS[role]
++    prefix='campaign-code/theory399/root/'+STEMS[role]
+     require(re.fullmatch(re.escape(prefix)+r'-v[1-9][0-9]*\.'+('md' if role=='mathematical_adjudication' else 'json'),ref['path']) is not None,'Wrong contract input role: '+role)
+     literal=io.ROOT/ref['path']
+     require(not literal.is_symlink() and literal.resolve()==literal,'Contract input path must be literal and confined: '+role)

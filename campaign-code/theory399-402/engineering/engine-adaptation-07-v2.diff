@@ -1,0 +1,68 @@
+--- campaign-code/theory398/publication-prep/preflight_v6.py
++++ campaign-code/theory399/publication-prep/preflight_v6.py
+@@ -4,7 +4,7 @@
+ import argparse
+ import json,gzip
+ import sys
+-sys.path.insert(0,str(Path(__file__).resolve().parents[3]/"campaign-code/theory398/closure-extension"))
++sys.path.insert(0,str(Path(__file__).resolve().parents[3]/"campaign-code/theory399/closure-extension"))
+ from whole_binding_closure_v1 import validate_admission, validate_lifecycle, pairs
+ from publication_io_v1 import ROOT, LEDGER, read, pin, raw_bytes, exists, require
+ 
+@@ -14,12 +14,12 @@
+ from native_admission_v1 import validate_native
+ from compact_questions_v1 import resolve_questions
+ 
+-D = 'campaign-code/theory398/'
++D = 'campaign-code/theory399/'
+ ROOT_INPUTS = ('input-versions-v1.json', 'publication-contract-v1.json',
+-    'complete-receiver-coverage-v1.json',
++    'complete-receiver-coverage-v1.json.gz',
+     'checked-service-admission-v1.json')
+ REQUIRED = [D+'root/'+name for name in ROOT_INPUTS] + [
+-    'theory398-baseline.json', 'atlas-deltas/theory398/checked-source-services-v1.json',
++    'theory399-baseline.json', 'atlas-deltas/theory399/checked-source-services-v1.json',
+     D+'execution-scope-v1.json',
+     D+'root/manual-input-v1.md', D+'review-runtime/review-v1.json',
+     D+'review-runtime/trajectory/evaluation-v1.json', D+'blind/advisory-packet-v1.json',
+@@ -151,11 +151,11 @@
+     require(selected.get('root_adjudicated') is True and selected.get('automatic_promotions')==0, 'Selected records lack root authority')
+     records=selected['records']
+     require(len(records)==len({r['id'] for r in records})==contract['record_count'], 'Selected count/unique IDs differ')
+-    previous=read('atlas-deltas/theory397/checked-source-services-v1.json')['services']
+-    current=read('atlas-deltas/theory398/checked-source-services-v1.json')['services']
++    previous=read('atlas-deltas/theory398/checked-source-services-v1.json')['services']
++    current=read('atlas-deltas/theory399/checked-source-services-v1.json')['services']
+     require(len(previous)==capture['previous_checked_service_count'] and current[:len(previous)]==previous, 'Inherited captured service prefix changed')
+     require(len(current)==len({r['id'] for r in current})==len(previous)+contract['new_checked_services'], 'Service count/unique IDs differ')
+-    baseline=read('theory398-baseline.json')
++    baseline=read('theory399-baseline.json')
+     validate_baseline(baseline,capture)
+     expected={key:capture['counts'][key] for key in ('parents','facets','bindings','source_actions','contexts')}
+     scope=read(D+'execution-scope-v1.json')
+@@ -181,12 +181,12 @@
+     expected=[]if admission is None else [dict(source=r['record_ids'][0],target=r['facet_id'],commitment_id=r['commitment_id'],evidence=r['proof_evidence'],literal_reference=r['literal_reference'],full_parent_closed=False,automatic_promotions=0)for r in admission['completed_bindings']]
+     require(discharge['root_adjudicated'] is True and discharge['automatic_promotions']==0 and discharge['rows']==expected and discharge['binding_completion_admission']==decisions.get('binding_completion_admission'), 'Unauthorized atlas local discharge relation')
+     del scope,questions
+-    for key, path in [('written_atlas','atlas-deltas/theory397/atlas/manifest.json'),
+-                      ('written_grammar','atlas-deltas/theory397/grammar-manifest.json'),
+-                      ('checked_services','atlas-deltas/theory397/checked-source-services-v1.json'),
++    for key, path in [('written_atlas','atlas-deltas/theory398/atlas/manifest.json'),
++                      ('written_grammar','atlas-deltas/theory398/grammar-manifest.json'),
++                      ('checked_services','atlas-deltas/theory398/checked-source-services-v1.json'),
+                       ('current_search',capture['current_search']['path']),
+                       ('current_manual',capture['current_manual']['path']),
+-                      ('coordinates','theory397-coordinate-delta.json')]:
++                      ('coordinates','theory398-coordinate-delta.json')]:
+         require(baseline[key]==pin(path), 'Baseline path/version differs: '+key)
+     runtime=read(D+'review-runtime/review-v1.json')
+     require(runtime['status']=='PASS' and runtime.get('automatic_promotions')==0, 'Independent runtime review did not pass')
+@@ -194,7 +194,7 @@
+         for alias,parent in [('search-current.json',capture['current_search']['path']),('search-manual.md',capture['current_manual']['path'])]:
+             require(raw_bytes(alias)==raw_bytes(parent), 'Current alias no longer equals opening parent: '+alias)
+     if stage in ('assemble','continuity','activate'):
+-        for path in ['theory398-scoped-math-publication-v1.json','atlas-deltas/theory398/reviewed-records-v1.json']:
++        for path in ['theory399-scoped-math-publication-v1.json','atlas-deltas/theory399/reviewed-records-v1.json']:
+             check_refs(read(path),seen)
+     return dict(status='INPUT-PREFLIGHT-PASS',stage=stage,pinned_references=len(seen),automatic_promotions=0)
+ 

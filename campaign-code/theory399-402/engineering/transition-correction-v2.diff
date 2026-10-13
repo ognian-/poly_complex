@@ -1,0 +1,116 @@
+--- transition_v1.py
++++ transition_v2.py
+@@ -1,4 +1,7 @@
+-"""Bounded, preview-only Theory399–402 successor adapter.
++"""Additive corrected v2, preview-only Theory399–402 successor adapter.
++
++Corrected predecessor mapping is397/current398/successor399. The historical
++v1 wrong-predecessor engine remains withdrawn evidence and is never installed.
+ 
+ Reuses the hash-pinned transition's compact conservation and opening renderer.
+ Initial399 consumes the root's genuine pre-write clean observation; subsequent
+@@ -37,12 +40,12 @@
+ def translate(source,n,source_campaign=398):
+     """Only Python campaign tokens change. Historical runtime and sort IDs stay."""
+     campaign(n);need(source_campaign==398,'Only actual reviewed398 engine supported')
+-    mapping={393:n-1,398:n,399:n+1};result=[]
++    mapping={397:n-1,398:n,399:n+1};result=[]
+     for token in tokenize.generate_tokens(io.StringIO(source).readline):
+         text=token.string
+         if token.type==tokenize.NUMBER and text in map(str,mapping):text=str(mapping[int(text)])
+         elif token.type in(tokenize.STRING,tokenize.COMMENT,tokenize.NAME,getattr(tokenize,'FSTRING_MIDDLE',-1)):
+-            text=re.sub(r'(?i)(theory)(393|398|399)(?![0-9])',lambda m:m[1]+str(mapping[int(m[2])]),text)
++            text=re.sub(r'(?i)(theory)(397|398|399)(?![0-9])',lambda m:m[1]+str(mapping[int(m[2])]),text)
+             text=re.sub(r'\bt398(?=[-_])','t'+str(n),text)
+             text=text.replace('five-campaign','four-campaign')
+         result.append(token._replace(string=text))
+@@ -129,7 +132,7 @@
+         source=replace_once(source,'import json,re','import json,re,gzip')
+         source=replace_once(source,'return json.loads(raw)',"return json.loads(gzip.decompress(raw) if ref['path'].endswith('.gz') else raw)")
+     elif role=='publication-engineering/assemble_authorized_inputs_v1.py':
+-        source=replace_once(source,"CAPTURE_MANIFEST='campaign-code/theory395-398/engineering/captures-v1/", "CAPTURE_MANIFEST='campaign-code/theory399-402/engineering/captures-v1/")
++        source=replace_once(source,"CAPTURE_MANIFEST='campaign-code/theory395-398/engineering/captures-v1/", "CAPTURE_MANIFEST='campaign-code/theory399-402/engineering/captures-v2/")
+         source=replace_once(source,"bounded_json(v,compact=p==H+'complete-receiver-coverage-v1.json.gz')", "bounded_json(v,compact=p==H+'complete-receiver-coverage-v1.json.gz',compress=p.endswith('.gz'))")
+         old="""def bounded_json(value,compact=False,cap=CAP):
+  raw=(canonical(value)+b'\\n')if compact else encode(value)
+@@ -190,7 +193,7 @@
+     raw=gzip.compress(decoded,compresslevel=9,mtime=0)
+     need(len(raw)<100_000_000 and gzip.decompress(raw)==decoded,'Projection storage cap or exact codec failure')
+     need(json.loads(decoded)==projection,'Projection JSON roundtrip differs')
+-    path=f'captures-v1/theory{n}/operative-receiver-coverage-v1.json.gz'
++    path=f'captures-v2/theory{n}/operative-receiver-coverage-v1.json.gz'
+     target=OUT/path
+     need(target.resolve()==target and target.resolve().is_relative_to(OUT)and not target.is_symlink(),'Contained literal projection required')
+     if target.exists():need(target.is_file()and target.read_bytes()==raw,'Immutable projection differs')
+@@ -205,20 +208,39 @@
+         finally:os.unlink(tmp)
+     ref=pin(target);need(ref==dict(path=str(target.relative_to(ROOT)),bytes=len(raw),sha256=sha256(raw).hexdigest()),'Stored projection changed')
+     codec=dict(schema='ExactGzipJsonStorage-v1',stored=ref,codec='gzip',mtime=0,decoded_bytes=len(decoded),decoded_sha256=sha256(decoded).hexdigest(),parsed_value_equality=True,exact_decoded_bytes_preserved=True,automatic_promotions=0)
+-    base.store(f'captures-v1/theory{n}/operative-coverage-codec-v1.json',base.encode(codec))
++    base.store(f'captures-v2/theory{n}/operative-coverage-codec-v1.json',base.encode(codec))
+     return ref
+ 
+ def project_capture_source(source):
+     source=replace_once(source,'counts=dynamic_counts(scope,view,coverage,portfolio,sources,life,records)','projection=operative_coverage(n,scope,view,coverage,life)\n    counts=dynamic_counts(scope,view,projection,portfolio,sources,life,records)')
+-    source=replace_once(source,"pointer_ref=store(f'captures-v1/theory{n}/predecessor-pointer-v1.json',encode(pointer))","projection['opening_investigation_coverage']=pointer['current_receiver_coverage']\n    projection['exact_completed_lifecycle']=inputs['local_debt_lifecycle']\n    projection_ref=store_projection(n,projection)\n    pointer_ref=store(f'captures-v1/theory{n}/predecessor-pointer-v1.json',encode(pointer))")
+-    source=replace_once(source,"outputs[f'campaign-code/theory{n}/prep/predecessor-capture-v1.json']=encode(captured)","captured['opening_investigation_coverage']=pointer['current_receiver_coverage']\n    captured['successor_coverage_projection']=projection_ref\n    captured['coverage_codec']=pin(OUT/f'captures-v1/theory{n}/operative-coverage-codec-v1.json')\n    captured['inputs']['current_coverage']=projection_ref\n    outputs[f'campaign-code/theory{n}/prep/predecessor-capture-v1.json']=encode(captured)")
++    source=replace_once(source,"pointer_ref=store(f'captures-v2/theory{n}/predecessor-pointer-v1.json',encode(pointer))","projection['opening_investigation_coverage']=pointer['current_receiver_coverage']\n    projection['exact_completed_lifecycle']=inputs['local_debt_lifecycle']\n    projection_ref=store_projection(n,projection)\n    pointer_ref=store(f'captures-v2/theory{n}/predecessor-pointer-v1.json',encode(pointer))")
++    source=replace_once(source,"outputs[f'campaign-code/theory{n}/prep/predecessor-capture-v1.json']=encode(captured)","captured['opening_investigation_coverage']=pointer['current_receiver_coverage']\n    captured['successor_coverage_projection']=projection_ref\n    captured['coverage_codec']=pin(OUT/f'captures-v2/theory{n}/operative-coverage-codec-v1.json')\n    captured['inputs']['current_coverage']=projection_ref\n    outputs[f'campaign-code/theory{n}/prep/predecessor-capture-v1.json']=encode(captured)")
+     return source
+ 
+ def configure_capture():
+     base.operative_coverage=operative_coverage;base.store_projection=store_projection
+-    source=inspect.getsource(imported_original_capture()).replace('captures-v10/','captures-v1/')
++    source=inspect.getsource(imported_original_capture()).replace('captures-v10/','captures-v2/')
+     source=project_capture_source(source)
+     exec(compile(source,str(Path(__file__).resolve())+':exact-gzip-capture','exec'),base.__dict__)
++
++def current_budget(n,request):
++    """Explicit current root allocation; predecessor portfolio stays historical."""
++    campaign(n)
++    ref=request['prospective_effort_budget'];budget=read(ref)
++    need(budget.get('root_adjudicated')is True and type(budget.get('automatic_promotions'))is int and budget['automatic_promotions']==0,'Current budget root authority absent')
++    need(budget.get('campaign')==n and type(budget.get('campaign'))is int,'Current budget names another campaign')
++    total=budget['total_substantive_units'];protected=budget['protected_implementation_units']
++    need(type(total)is int and type(protected)is int and total>0 and 0<=protected<=total and 4*protected>=total,'Current paper implementation allocation is below one quarter or malformed')
++    need(type(budget.get('unit'))is str and budget['unit'].strip(),'Current budget effort unit absent')
++    need(budget.get('minimum',budget.get('minimum_fraction'))=='1/4','Current budget minimum differs')
++    if 'minimum'in budget and 'minimum_fraction'in budget:need(budget['minimum']==budget['minimum_fraction'],'Current budget minimum aliases differ')
++    rows=budget.get('rows',[])
++    need(type(rows)is list and rows and len({r['role']for r in rows})==len(rows),'Budget must name distinct substantive roles')
++    need(all(type(r.get('total'))is int and type(r.get('protected'))is int and 0<=r['protected']<=r['total']for r in rows),'Malformed role budget')
++    need(sum(r['total']for r in rows)==total and sum(r['protected']for r in rows)==protected,'Budget row totals differ')
++    if 'planned_total_units'in budget:need(budget['planned_total_units']==total,'Total budget aliases differ')
++    if 'planned_source_implementation_units'in budget:need(budget['planned_source_implementation_units']==protected,'Protected budget aliases differ')
++    return dict(budget,root_budget_evidence=ref,planned_total_units=total,planned_source_implementation_units=protected,minimum_fraction=0.25,effort_unit=budget['unit'],promotion_quota=0)
+ 
+ def load_base():
+     inventory=read('campaign-code/theory399-402/engineering/engine-sources-v1.json')
+@@ -227,14 +249,17 @@
+     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+     # Path-only names for this owned staging area; no predecessor bytes change.
+     for name in ('capture','preview','stage'):
+-        source=inspect.getsource(getattr(module,name)).replace('captures-v10/','captures-v1/').replace('staging-v10/','staging-v1/')
++        source=inspect.getsource(getattr(module,name)).replace('captures-v10/','captures-v2/').replace('staging-v10/','staging-v2/')
+         if name=='preview':
+             source=replace_once(source,"need(goal['status']=='active' and all(goal[k]==oldgoal[k] for k in ('threadId','objective')),'Actual same active enclosing goal required')","goal_gate(n,goal,oldgoal,request,old)")
+             source=replace_once(source,'enclosing_five_campaign_goal=request[\'goal\']','enclosing_four_campaign_goal=request[\'goal\']')
++            budget_anchor="scope.update(actual_clean_baseline_commit=c['repository_commit'],counts=c['counts'],paper_to_execution_allocation=portfolio['protected_paper_implementation_budget'],required_lanes=portfolio['mandatory_recurrent_lanes'])"
++            source=replace_once(source,budget_anchor,budget_anchor+"\n    scope['historical_predecessor_paper_allocation']=scope['paper_to_execution_allocation']\n    scope['paper_to_execution_allocation']=current_budget(n,request)")
+         exec(compile(source,str(Path(__file__).resolve())+':reviewed-'+name,'exec'),module.__dict__)
+     module.ROOT=ROOT;module.OUT=OUT;module.AUTHORIZED=AUTHORIZED
+     module.campaign=campaign;module.translate=translate;module.engine=engine;module.goal_gate=goal_gate
+     module.read=read
++    module.current_budget=current_budget
+     module.predecessor_verifier=predecessor_verifier
+     old_compact=module.compact_successor
+     def compact(previous,n,request,current_inputs,predecessor_scope):
+@@ -259,7 +284,7 @@
+     """Same reviewed capture renderer after the distinct initial observation gate."""
+     # Keep every original count, source, lifecycle, work and alias predicate.
+     source=inspect.getsource(imported_original_capture())
+-    source=source.replace('captures-v10/','captures-v1/')
++    source=source.replace('captures-v10/','captures-v2/')
+     source=project_capture_source(source)
+     source=replace_once(source,'def capture(n):','def capture_initial_render(n,observation_path):')
+     source=replace_once(source,"campaign(n);need(not git('status','--porcelain'),'Capture requires actual clean predecessor; commit/push authorized work first')","campaign(n);observation,final,pointer=initial_observed_state(observation_path,n)")

@@ -1,0 +1,28 @@
+--- campaign-code/theory398/publication-prep/run_publication_v16.py
++++ campaign-code/theory399/publication-prep/run_publication_v16.py
+@@ -25,10 +25,10 @@
+ 
+ def activation(apply):
+     validate('activate')
+-    required=['theory398-work-evidence-manifest-v1.json','theory398-source-context-manifest-v1.json',
+-              'halo-deltas/theory398/manifest.json','campaign-code/theory398/trajectory/manifest-v1.json',
+-              'campaign-code/theory398/root/continuity-conservation-v1.json',
+-              'planning/after-theory398/scope-v1.json','campaign-code/theory398/executed-scope-v1.json']
++    required=['theory399-work-evidence-manifest-v1.json','theory399-source-context-manifest-v1.json',
++              'halo-deltas/theory399/manifest.json','campaign-code/theory399/trajectory/manifest-v1.json',
++              'campaign-code/theory399/root/continuity-conservation-v1.json',
++              'planning/after-theory399/scope-v1.json','campaign-code/theory399/executed-scope-v1.json']
+     for path in required:
+         io.require(io.exists(path),'Activation missing complete artifact: '+path)
+         # The complete scopes are checked by continuity, including exact old
+@@ -43,8 +43,8 @@
+     io.require(len(ledger.splitlines())==conservation['closing_events'], 'Ledger does not match finalized event count')
+     io.require(successor['opening_prefix']==dict(bytes=len(ledger),sha256=io.sha256(ledger).hexdigest()), 'Finalized ledger prefix differs')
+     capture=load_capture()
+-    aliases=[('search-current.json','theory398-search-current-v1.json',capture['current_search']['path']),
+-             ('search-manual.md','theory398-search-manual-v1.md',capture['current_manual']['path'])]
++    aliases=[('search-current.json','theory399-search-current-v1.json',capture['current_search']['path']),
++             ('search-manual.md','theory399-search-manual-v1.md',capture['current_manual']['path'])]
+     # Both destinations prechecked; each rename atomic. An interruption between
+     # aliases is repaired by rerunning activate, never by rerunning continuity.
+     activate_aliases(aliases,apply)

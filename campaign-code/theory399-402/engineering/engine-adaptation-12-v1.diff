@@ -1,0 +1,174 @@
+--- campaign-code/theory398/publication-engineering/finish_campaign_v7.py
++++ campaign-code/theory399/publication-engineering/finish_campaign_v7.py
+@@ -1,7 +1,7 @@
+-"""Root-only Theory398 closure gates; preparation and import perform no mutation.
++"""Root-only Theory399 closure gates; preparation and import perform no mutation.
+ 
+ The helper validates evidence and writes documentary closure receipts only when
+-explicitly invoked by root. It never pushes, commits, opens Theory399 or calls
++explicitly invoked by root. It never pushes, commits, opens Theory400 or calls
+ the goal tool. Prospective binding investigations are not independent proofs.
+ """
+ from pathlib import Path
+@@ -10,18 +10,18 @@
+ from datetime import datetime,timezone
+ import argparse,json,os,re,subprocess,sys,tempfile,gzip
+ R=Path(__file__).resolve().parents[3]
+-C=398;NEXT=399;APPLY=False;PLANNED={};D='campaign-code/theory398/root/'
+-BASELINE='theory398-baseline.json';VALIDATION='theory398-validation-v1.json'
+-SUCCESSOR='planning/after-theory398/scope-v1.json'
++C=399;NEXT=400;APPLY=False;PLANNED={};D='campaign-code/theory399/root/'
++BASELINE='theory399-baseline.json';VALIDATION='theory399-validation-v1.json'
++SUCCESSOR='planning/after-theory399/scope-v1.json'
+ PUBLIC=D+'public-validation/review-v1.json'
+-LOCAL_REVIEW='campaign-code/theory398/review-publication/local-binding-review-v1.json'
++LOCAL_REVIEW='campaign-code/theory399/review-publication/local-binding-review-v1.json'
+ CAP=100_000_000
+-sys.path.insert(0,str(R/'campaign-code/theory398/publication-prep'))
++sys.path.insert(0,str(R/'campaign-code/theory399/publication-prep'))
+ from campaign_context_v1 import load_capture,validate_baseline,read_pinned
+ from input_versions_v1 import validate_input_versions,input_path
+ from compact_questions_v1 import resolve_questions,preserve_successor_history
+-sys.path.insert(0,str(R/'campaign-code/theory398/publication-engineering'))
+-sys.path.insert(0,str(R/'campaign-code/theory398/closure-extension'))
++sys.path.insert(0,str(R/'campaign-code/theory399/publication-engineering'))
++sys.path.insert(0,str(R/'campaign-code/theory399/closure-extension'))
+ from closure_receipt_views_v1 import current_trajectory_check,changed_paths
+ from whole_binding_closure_v1 import exact_partition,validate_admission,validate_lifecycle
+ 
+@@ -88,7 +88,7 @@
+  return rows
+ 
+ def validate_source_growth(old_sources,new_sources,old_ref,new_ref,record_ids,tests):
+- path='campaign-code/theory398/root/source-growth-admission-v1.json'
++ path='campaign-code/theory399/root/source-growth-admission-v1.json'
+  grew=len(new_sources['additional_source_followups'])>len(old_sources['additional_source_followups'])
+  admission=read(path)if grew else None
+  rows=source_growth_contract(old_sources,new_sources,admission,old_ref,new_ref,record_ids,tests)
+@@ -219,7 +219,7 @@
+  need(__debug__,'Use ordinary Python')
+  roles=validate_input_versions(R);role=lambda k:roles['inputs'][k]['path']
+  b=read(BASELINE);capture=load_capture();validate_baseline(b,capture);opening_scope=read_pinned(R,b['execution_scope']);opening_questions=resolve_questions(opening_scope)
+- selected=read(role('selected_records'));contract=read(D+'publication-contract-v1.json');pub=read('theory398-scoped-math-publication-v1.json');current_inputs=current_documentary_inputs(contract)
++ selected=read(role('selected_records'));contract=read(D+'publication-contract-v1.json');pub=read('theory399-scoped-math-publication-v1.json');current_inputs=current_documentary_inputs(contract)
+  lifecycle=read(role('local_debt_lifecycle'));con=read(D+'continuity-conservation-v1.json');closure=read(D+'official-closure-check-v1.json');successcheck=read(D+'official-successor-check-v1.json');local=read(D+'local-binding-completion-v1.json');review_path=LOCAL_REVIEW if not local.get('independent_review')else local['independent_review']['path'];review=read(review_path)
+  # Root decision and later independent review are separate mandatory inputs, pinned below.
+  partition=exact_partition(read_pinned(R,opening_scope['local_debt_lifecycle']),lifecycle,read_pinned(R,opening_scope['operative_binding_view']),read_pinned(R,con['operative_view']),local,review,read(role('residual_decisions')))
+@@ -246,65 +246,65 @@
+  need(con['successor_bindings']==partition['bindings']and con['successor_facets']==partition['facets']and con['completed_local_bindings']==partition['completed_inputs'],'Successor partition differs')
+  need(successor['successor_campaign']==NEXT and successor['successor_opened']is False and successor['goal_complete']is False,'Successor opened or goal prematurely complete')
+  ids=[r['id']for r in selected['records']];need(len(ids)==len(set(ids))==lifecycle['new_completed_scoped_clauses'],'Scoped record identities differ')
+- registry=read('atlas-deltas/theory398/checked-source-services-v1.json');old=read_pinned(R,b['checked_services']);rows=registry['services'];oldrows=old['services']
++ registry=read('atlas-deltas/theory399/checked-source-services-v1.json');old=read_pinned(R,b['checked_services']);rows=registry['services'];oldrows=old['services']
+  need(rows[:len(oldrows)]==oldrows and len(rows)==len({r['id']for r in rows}),'Inherited service prefix changed or duplicates')
+  need(registry['receiver_qualifications']==old['receiver_qualifications']and registry['required_qualification_service_ids']==old['required_qualification_service_ids'],'Inherited service qualifications changed')
+  public=read(PUBLIC);pc=public_review_counts(public,{r['id']for r in rows[len(oldrows):]},pub);need(public['checked_services_discovered']==len(rows),'Public service count differs');checked_pin_tree(public)
+- cfg=read('theory398-search-current-v1.json');need((R/'search-current.json').read_bytes()==(R/'theory398-search-current-v1.json').read_bytes()and(R/'search-manual.md').read_bytes()==(R/'theory398-search-manual-v1.md').read_bytes(),'Live aliases differ from immutable snapshots')
++ cfg=read('theory399-search-current-v1.json');need((R/'search-current.json').read_bytes()==(R/'theory399-search-current-v1.json').read_bytes()and(R/'search-manual.md').read_bytes()==(R/'theory399-search-manual-v1.md').read_bytes(),'Live aliases differ from immutable snapshots')
+  sys.path.insert(0,str(R/'apoly'));from checked_source_service_qualified import load as load_checked
+  admitted,_,_,_=load_checked(str(R/'search-current.json'));need(admitted==rows,'Actual public qualified service loader differs')
+  from native_admission_v1 import validate_native
+  native=validate_native(contract);need(native is None,'This closure supports zero new native additions')
+- runtime=read('campaign-code/theory398/review-runtime/review-v1.json');need(runtime['status']=='PASS','Fresh runtime review failed');checked_pin_tree(runtime)
+- need(public.get('current_configuration')==pin('theory398-search-current-v1.json')and public.get('current_manual')==pin('theory398-search-manual-v1.md'),'Actual final public review must pin current config/manual')
++ runtime=read('campaign-code/theory399/review-runtime/review-v1.json');need(runtime['status']=='PASS','Fresh runtime review failed');checked_pin_tree(runtime)
++ need(public.get('current_configuration')==pin('theory399-search-current-v1.json')and public.get('current_manual')==pin('theory399-search-manual-v1.md'),'Actual final public review must pin current config/manual')
+  need(public.get('native_entrypoint')==cfg['entrypoint']and public.get('current_entrypoint_rule_union')==capture['current_entrypoint_rule_union']and public.get('current_entrypoint_interface_union')==capture['current_entrypoint_interface_union'],'Postactivation public native route observations missing')
+  nativecalls=public.get('native_invocations',[]);need(nativecalls and all(x['passed']is True for x in nativecalls),'Actual postactivation native invocations missing/failed')
+  need({'positive','changed','partial','hostile'}<={x['case_class']for x in nativecalls},'Postactivation native valid/changed/partial/hostile coverage missing')
+  for x in nativecalls:need(type(x['returncode'])is int and 'command'in x and {'path','bytes','sha256'}<=x['output'].keys(),'Native invocation must retain actual exit, command and output pin')
+- assembly=read(role('record_assembly'));groups=assembly['work_groups'];worknums=[g['number']for g in groups];coords=read('theory398-coordinate-delta.json');need(coords['new_count']==len(coords['records']),'Coordinate serializer differs');coordinate_specification_check(read(current_inputs['coordinate_specification']),coords)
++ assembly=read(role('record_assembly'));groups=assembly['work_groups'];worknums=[g['number']for g in groups];coords=read('theory399-coordinate-delta.json');need(coords['new_count']==len(coords['records']),'Coordinate serializer differs');coordinate_specification_check(read(current_inputs['coordinate_specification']),coords)
+  counts=count_routing(contract,pub,capture,cfg,runtime,native,len(ids),len(rows),worknums,coords['new_count'])
+  oldpub=read_pinned(R,capture['previous_publication']);need(pub['cumulative_reviewed_records']==oldpub['cumulative_reviewed_records']+len(ids)and pub['cumulative_scoped']==oldpub['cumulative_scoped']+len(ids)and pub['cumulative_pending']==oldpub['cumulative_pending'],'Written-library append counts differ')
+- work_manifest=read('theory398-work-evidence-manifest-v1.json');work_manifest_check(work_manifest,capture['previous_work_manifest'],worknums);checked_pin_tree(work_manifest['parent'])
++ work_manifest=read('theory399-work-evidence-manifest-v1.json');work_manifest_check(work_manifest,capture['previous_work_manifest'],worknums);checked_pin_tree(work_manifest['parent'])
+  effort=read(effort_path());zero(effort,'effort');need(effort['status']=='PASS','Effort failed');frac=Fraction(effort['protected_fraction']);need(frac==Fraction(str(effort['protected_implementation_units']))/Fraction(str(effort['total_substantive_units']))and frac>=Fraction(1,4),'Protected implementation below25% or arithmetic differs')
+- halo=read('halo-deltas/theory398/manifest.json');need(set(halo['clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}and halo['hard_gates_closed']==0,'Halo/gate authority changed')
+- trajectory=read('campaign-code/theory398/review-runtime/trajectory/evaluation-v1.json');tc=trajectory_check(trajectory)
++ halo=read('halo-deltas/theory399/manifest.json');need(set(halo['clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}and halo['hard_gates_closed']==0,'Halo/gate authority changed')
++ trajectory=read('campaign-code/theory399/review-runtime/trajectory/evaluation-v1.json');tc=trajectory_check(trajectory)
+  portfolio=read(role('successor_portfolio'));tests=portfolio['tests'];opening=read_pinned(R,opening_scope['complete_inputs']['portfolio']);oldtests=opening['tests'];oldids={t['id']for t in oldtests};carried={i for t in tests for i in t['predecessor_test_ids']}
+  need(len(tests)==len({t['id']for t in tests})==portfolio['counts']['total_tests'],'Successor test identity count differs')
+  need(len(oldids)==b['counts']['mandatory_tests']and oldids<=carried,'Inherited test identity dropped')
+  need({i for t in tests for i in t['inherited_original_ordinals']}==set(range(1,b['counts']['mandatory_tests']+1)),'Inherited ordinals dropped')
+  need({rid for t in tests for rid in t['consumes_record_ids']}==set(ids),'Successor does not consume exactly all current result IDs')
+- need(successor['root_theory398_successor_test_portfolio']==roles['inputs']['successor_portfolio'] and successor['theory398_root_input_versions']==pin(D+'input-versions-v1.json'),'Complete successor role/portfolio pins differ')
++ need(successor['root_theory399_successor_test_portfolio']==roles['inputs']['successor_portfolio'] and successor['theory399_root_input_versions']==pin(D+'input-versions-v1.json'),'Complete successor role/portfolio pins differ')
+  old_sources=read_pinned(R,opening['source_followups']);new_sources=read_pinned(R,portfolio['source_followups'])
+  need(len(old_sources['source_actions'])==b['counts']['source_actions'] and len(old_sources['additional_source_followups'])==b['counts']['additional_source_followups'],'Opening source counts differ')
+  validate_source_growth(old_sources,new_sources,opening['source_followups'],portfolio['source_followups'],ids,tests)
+  need(successor['requested_campaign_count']==opening_scope['opening_evidence']['requested_campaign_count'] and successor['authorized_campaigns']==opening_scope['opening_evidence']['authorized_campaigns'] and successor['enclosing_goal_still_active'] is True,'Enclosing campaign goal changed')
+- coverage=read(D+'complete-receiver-coverage-v1.json');need(coverage['root_adjudicated']is True and len(coverage['rows'])==b['counts']['bindings'],'Root binding coverage absent')
++ coverage=read(D+'complete-receiver-coverage-v1.json.gz');need(coverage['root_adjudicated']is True and len(coverage['rows'])==b['counts']['bindings'],'Root binding coverage absent')
+  need(unique_pairs(coverage['rows'],'current coverage',True)==unique_pairs(read_pinned(R,opening_scope['operative_binding_view'])['operative_pairs'],'opening pairs'),'Exact binding set differs')
+  ledger=(R/'discovery-frontier/commitments-v1.jsonl').read_bytes();prefix=b['ledger_prefix'];need(sha256(ledger[:prefix['bytes']]).hexdigest()==prefix['sha256']and len(ledger.splitlines())==con['closing_events'],'Ledger prefix/event count differs')
+  frontier=read('discovery-frontier/manifest-v'+str(capture['next_manifest_version'])+'.json');need(frontier['event_prefix']==b['ledger_prefix'],'Opening manifest prefix differs')
+  need(subprocess.run(['git','merge-base','--is-ancestor',b['repository_commit'],'HEAD'],cwd=R).returncode==0,'Baseline not ancestor')
+  sizes=put(D+'final-artifact-size-check-v1.json',artifact_sizes(b['repository_commit']))
+- paths=dict(baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json',local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory398-scoped-math-publication-v1.json',search='theory398-search-current-v1.json',manual='theory398-search-manual-v1.md',checked_services='atlas-deltas/theory398/checked-source-services-v1.json',source_context='theory398-source-context-manifest-v1.json',works='theory398-work-evidence-manifest-v1.json',halo='halo-deltas/theory398/manifest.json',trajectory='campaign-code/theory398/trajectory/manifest-v1.json',trajectory_evaluation='campaign-code/theory398/review-runtime/trajectory/evaluation-v1.json',successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=review_path,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)),closure_receipt_helper='campaign-code/theory398/publication-engineering/closure_receipt_views_v1.py',exact_binding_closure_helper='campaign-code/theory398/closure-extension/whole_binding_closure_v1.py')
+- out=dict(schema='Theory398CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',automatic_promotions=0,baseline_commit=b['repository_commit'],ledger_events=con['closing_events'],current_library=pub['cumulative_reviewed_records'],current_scoped=pub['cumulative_scoped'],current_pending=pub['cumulative_pending'],source_actions=b['counts']['source_actions'],successor_tests=len(tests),successor_contexts=b['counts']['contexts'],successor_active_contexts=con['successor_active_contexts'],opening_binding_investigations=b['counts']['bindings'],paper_execution_fraction=str(frac),all_individual_artifacts_under100MB=True,final_size_check=sizes,coverage_authority='Receiver-specific prospective investigations and literal residuals; not independent proofs or broad closures.',goal_complete=False,enclosing_goal_still_active=True,requested_campaign_count=opening_scope['opening_evidence']['requested_campaign_count'],successor_campaign=NEXT)
++ paths=dict(baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json.gz',local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory399-scoped-math-publication-v1.json',search='theory399-search-current-v1.json',manual='theory399-search-manual-v1.md',checked_services='atlas-deltas/theory399/checked-source-services-v1.json',source_context='theory399-source-context-manifest-v1.json',works='theory399-work-evidence-manifest-v1.json',halo='halo-deltas/theory399/manifest.json',trajectory='campaign-code/theory399/trajectory/manifest-v1.json',trajectory_evaluation='campaign-code/theory399/review-runtime/trajectory/evaluation-v1.json',successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=review_path,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)),closure_receipt_helper='campaign-code/theory399/publication-engineering/closure_receipt_views_v1.py',exact_binding_closure_helper='campaign-code/theory399/closure-extension/whole_binding_closure_v1.py')
++ out=dict(schema='Theory399CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',automatic_promotions=0,baseline_commit=b['repository_commit'],ledger_events=con['closing_events'],current_library=pub['cumulative_reviewed_records'],current_scoped=pub['cumulative_scoped'],current_pending=pub['cumulative_pending'],source_actions=b['counts']['source_actions'],successor_tests=len(tests),successor_contexts=b['counts']['contexts'],successor_active_contexts=con['successor_active_contexts'],opening_binding_investigations=b['counts']['bindings'],paper_execution_fraction=str(frac),all_individual_artifacts_under100MB=True,final_size_check=sizes,coverage_authority='Receiver-specific prospective investigations and literal residuals; not independent proofs or broad closures.',goal_complete=False,enclosing_goal_still_active=True,requested_campaign_count=opening_scope['opening_evidence']['requested_campaign_count'],successor_campaign=NEXT)
+  for part in (partition,counts,pc,tc,{k:pin(p)for k,p in paths.items()}):
+   need(not(out.keys()&part.keys()),'Duplicate closure report keys');out.update(part)
+  print(json.dumps(dict(status=out['status'],validation=put(VALIDATION,out),applied=APPLY)))
+ 
+ def prepare_closure():
+  v=verified_validation();capture=load_capture();commits=git('rev-list','--reverse',read(BASELINE)['repository_commit']+'..HEAD').splitlines();need(len(commits)>=3,'Coherent phase commits required')
+- closure=put('theory398-closure-v1.json',dict(schema='Theory398CampaignClosureGate-v1',status='Validated campaign scope; enclosing synthesis commit, actual clean observation and documentary push still required.',adjudicated_by='root',validation=pin(VALIDATION),full_successor=pin(SUCCESSOR),successor_instructions=pin('next-campaign-after-theory398-v1.md'),synthesis=pin('theory398-synthesis-v1.md'),semantic_phase_commits=commits,all_broad_original_parents_pending=True,complete_by_enclosing_synthesis_commit=True,actual_commit_and_clean_check_pending=True,automatic_promotions=0,goal_complete=False,enclosing_goal_still_active=True))
++ closure=put('theory399-closure-v1.json',dict(schema='Theory399CampaignClosureGate-v1',status='Validated campaign scope; enclosing synthesis commit, actual clean observation and documentary push still required.',adjudicated_by='root',validation=pin(VALIDATION),full_successor=pin(SUCCESSOR),successor_instructions=pin('next-campaign-after-theory399-v1.md'),synthesis=pin('theory399-synthesis-v1.md'),semantic_phase_commits=commits,all_broad_original_parents_pending=True,complete_by_enclosing_synthesis_commit=True,actual_commit_and_clean_check_pending=True,automatic_promotions=0,goal_complete=False,enclosing_goal_still_active=True))
+  op='discovery-frontier/manifest-v'+str(capture['next_manifest_version'])+'.json';cp='discovery-frontier/manifest-v'+str(capture['next_manifest_version']+1)+'.json';manifest=read(op)
+- manifest.update(schema='ResearchFrontierManifest-v'+str(capture['next_manifest_version']+1),parent_manifest=pin(op),status='Validated Theory398 closure; actual clean documentary push pending; goal remains active.',event_count=v['ledger_events'],event_prefix=pin('discovery-frontier/commitments-v1.jsonl'),executed_scope=pin('campaign-code/theory398/executed-scope-v1.json'),successor=pin(SUCCESSOR),new_completed_scoped_clauses=v['scoped_records'],closure=closure,complete_campaign_claimed=False,closure_validation=pin(VALIDATION),goal_complete=False)
++ manifest.update(schema='ResearchFrontierManifest-v'+str(capture['next_manifest_version']+1),parent_manifest=pin(op),status='Validated Theory399 closure; actual clean documentary push pending; goal remains active.',event_count=v['ledger_events'],event_prefix=pin('discovery-frontier/commitments-v1.jsonl'),executed_scope=pin('campaign-code/theory399/executed-scope-v1.json'),successor=pin(SUCCESSOR),new_completed_scoped_clauses=v['scoped_records'],closure=closure,complete_campaign_claimed=False,closure_validation=pin(VALIDATION),goal_complete=False)
+  mp=put(cp,manifest);pointer=read('research-frontier-current.json')
+- refs={'root_input_versions':D+'input-versions-v1.json','active_execution_scope':'campaign-code/theory398/executed-scope-v1.json','active_publication':'theory398-scoped-math-publication-v1.json','checked_source_services':'atlas-deltas/theory398/checked-source-services-v1.json','commitment_scope':SUCCESSOR,'complete_new_discovery_frontier':'theory398-discovery-backlog-v1.json','current_blind_adjudication':'campaign-code/theory398/root/blind-adjudication-v1.json','current_local_debt_lifecycle':input_path('local_debt_lifecycle'),'current_manual':'theory398-search-manual-v1.md','current_receiver_coverage':D+'complete-receiver-coverage-v1.json','current_residual_handoff':input_path('residual_handoff'),'current_trajectory':'campaign-code/theory398/trajectory/manifest-v1.json','final_root_adjudication':'theory398-commitment-adjudication-v1.json','operational_search':'theory398-search-current-v1.json','protected_effort':effort_path(),'scope':'next-campaign-after-theory398-v1.md','current_synthesis':'theory398-synthesis-v1.md','current_validation':VALIDATION,'current_manual_validation':PUBLIC}
++ refs={'root_input_versions':D+'input-versions-v1.json','active_execution_scope':'campaign-code/theory399/executed-scope-v1.json','active_publication':'theory399-scoped-math-publication-v1.json','checked_source_services':'atlas-deltas/theory399/checked-source-services-v1.json','commitment_scope':SUCCESSOR,'complete_new_discovery_frontier':'theory399-discovery-backlog-v1.json','current_blind_adjudication':'campaign-code/theory399/root/blind-adjudication-v1.json','current_local_debt_lifecycle':input_path('local_debt_lifecycle'),'current_manual':'theory399-search-manual-v1.md','current_receiver_coverage':D+'complete-receiver-coverage-v1.json.gz','current_residual_handoff':input_path('residual_handoff'),'current_trajectory':'campaign-code/theory399/trajectory/manifest-v1.json','final_root_adjudication':'theory399-commitment-adjudication-v1.json','operational_search':'theory399-search-current-v1.json','protected_effort':effort_path(),'scope':'next-campaign-after-theory399-v1.md','current_synthesis':'theory399-synthesis-v1.md','current_validation':VALIDATION,'current_manual_validation':PUBLIC}
+  for key in ['current_scope_qualification','current_search_deployment_repair']:
+   if key in pointer:pointer['inherited_theory397_'+key]=pointer.pop(key)
+- pointer.update({k:pin(p)for k,p in refs.items()});pointer.update(frontier_manifest=mp,campaign_closure=closure,campaign_goal=read(BASELINE)['goal'],requested_campaign_count=read_pinned(R,read(BASELINE)['execution_scope'])['opening_evidence']['requested_campaign_count'],active_campaign_status='validated-awaiting-clean-closure',status='Theory398 validated; complete Theory399 scope conserved. Clean synthesis observation and documentary push remain.',next_campaign_opened=False,campaign_scope_achieved=False,goal_scope_achieved=False,goal_complete=False,enclosing_goal_still_active=True,validate='python3 apoly/research_commitments.py validate --scope '+SUCCESSOR)
++ pointer.update({k:pin(p)for k,p in refs.items()});pointer.update(frontier_manifest=mp,campaign_closure=closure,campaign_goal=read(BASELINE)['goal'],requested_campaign_count=read_pinned(R,read(BASELINE)['execution_scope'])['opening_evidence']['requested_campaign_count'],active_campaign_status='validated-awaiting-clean-closure',status='Theory399 validated; complete Theory400 scope conserved. Clean synthesis observation and documentary push remain.',next_campaign_opened=False,campaign_scope_achieved=False,goal_scope_achieved=False,goal_complete=False,enclosing_goal_still_active=True,validate='python3 apoly/research_commitments.py validate --scope '+SUCCESSOR)
+  put('research-frontier-current.json',pointer,mutable=True);print(json.dumps(dict(status='CLOSURE-READY',closure=closure,goal_complete=False)))
+ def observe_clean():
+- status=git('status','--porcelain');need(not status,'Working tree is not clean');verified_validation();head=git('rev-parse','HEAD');path='campaign-code/theory398/actual-clean-closure-v1.json';need(not(R/path).exists(),'Actual clean receipt already exists; inspect rather than rewrite')
+- receipt=put(path,dict(schema='ActualCleanCampaignClosure-v1',campaign=C,clean_tree=True,status_porcelain=status,synthesis_commit=head,observed_utc=datetime.now(timezone.utc).isoformat(),validation=pin(VALIDATION),closure=pin('theory398-closure-v1.json'),complete_successor=pin(SUCCESSOR),next_campaign_unopened=True,automatic_promotions=0,goal_complete=False,enclosing_goal_still_active=True,documentary_commit_and_regular_push_still_required=True))
+- pointer=read('research-frontier-current.json');pointer.update(active_campaign_status='actual-clean-closed',status='Actual clean Theory398 synthesis observed; documentary commit, ordinary push and actual remote equality still required. Theory399 unopened.',actual_clean_closure=receipt,actual_Theory398_clean_closure=receipt,next_campaign_opened=False,campaign_scope_achieved=True,goal_scope_achieved=False,goal_complete=False,enclosing_goal_still_active=True);put('research-frontier-current.json',pointer,mutable=True)
++ status=git('status','--porcelain');need(not status,'Working tree is not clean');verified_validation();head=git('rev-parse','HEAD');path='campaign-code/theory399/actual-clean-closure-v1.json';need(not(R/path).exists(),'Actual clean receipt already exists; inspect rather than rewrite')
++ receipt=put(path,dict(schema='ActualCleanCampaignClosure-v1',campaign=C,clean_tree=True,status_porcelain=status,synthesis_commit=head,observed_utc=datetime.now(timezone.utc).isoformat(),validation=pin(VALIDATION),closure=pin('theory399-closure-v1.json'),complete_successor=pin(SUCCESSOR),next_campaign_unopened=True,automatic_promotions=0,goal_complete=False,enclosing_goal_still_active=True,documentary_commit_and_regular_push_still_required=True))
++ pointer=read('research-frontier-current.json');pointer.update(active_campaign_status='actual-clean-closed',status='Actual clean Theory399 synthesis observed; documentary commit, ordinary push and actual remote equality still required. Theory400 unopened.',actual_clean_closure=receipt,actual_Theory399_clean_closure=receipt,next_campaign_opened=False,campaign_scope_achieved=True,goal_scope_achieved=False,goal_complete=False,enclosing_goal_still_active=True);put('research-frontier-current.json',pointer,mutable=True)
+  print(json.dumps(dict(status='ACTUAL-CLEAN-CLOSURE-OBSERVED',receipt=receipt,synthesis_commit=head,goal_complete=False)))
+ def merge_final_report(s,result,**metadata):
+  """Merge equal shared predicates; reject any conflicting report field."""
+@@ -313,8 +313,8 @@
+  need(not(merged.keys()&metadata.keys()),'Metadata shadows final-state field')
+  return {**metadata,**merged}
+ def verify_final():
+- need(not git('status','--porcelain'),'Working tree is not clean');v=verified_validation();path='campaign-code/theory398/actual-clean-closure-v1.json';a=read(path)
+- need(a['campaign']==C and a['clean_tree']is True and a['validation']==pin(VALIDATION)and a['closure']==pin('theory398-closure-v1.json')and a['complete_successor']==pin(SUCCESSOR),'Actual clean receipt differs')
++ need(not git('status','--porcelain'),'Working tree is not clean');v=verified_validation();path='campaign-code/theory399/actual-clean-closure-v1.json';a=read(path)
++ need(a['campaign']==C and a['clean_tree']is True and a['validation']==pin(VALIDATION)and a['closure']==pin('theory399-closure-v1.json')and a['complete_successor']==pin(SUCCESSOR),'Actual clean receipt differs')
+  need(read(D+'official-closure-check-v1.json')['status']==read(D+'official-successor-check-v1.json')['status']=='PASS'and v['successor']==pin(SUCCESSOR),'Official successor/closure differs')
+  head=git('rev-parse','HEAD');upstream=git('rev-parse','@{upstream}');branch=git('symbolic-ref','--quiet','--short','HEAD');remote=git('config','--get','branch.'+branch+'.remote');merge=git('config','--get','branch.'+branch+'.merge')
+  need(remote and remote!='.'and merge.startswith('refs/heads/'),'Real tracked remote required');ls=git('ls-remote','--exit-code',remote,merge).splitlines();need(len(ls)==1,'Ambiguous remote branch');remote_head,remote_ref=ls[0].split();need(remote_ref==merge,'Remote ref differs')
+@@ -322,17 +322,17 @@
+  ancestor=lambda c:subprocess.run(['git','merge-base','--is-ancestor',c,head],cwd=R).returncode==0
+  s=dict(campaign=C,successor_campaign=NEXT,clean_tree=not git('status','--porcelain'),actual_clean_receipt_verified=True,complete_successor_verified=True,documentary_receipt_committed=committed,baseline_is_ancestor=ancestor(read(BASELINE)['repository_commit']),synthesis_is_ancestor=ancestor(a['synthesis_commit']),head=head,upstream_head=upstream,remote_head=remote_head,automatic_promotions=0)
+  result=final_state_assertions(s);artifact_sizes(read(BASELINE)['repository_commit'],clean=True)
+- print(json.dumps(merge_final_report(s,result,schema='Theory398ActualFinalReadiness-v2',status='PASS',final_check_implementation=pin(str(Path(__file__).resolve().relative_to(R))),actual_clean_receipt=pin(path),validation=pin(VALIDATION),complete_successor=pin(SUCCESSOR),campaign_goal=read(BASELINE)['goal'],remote=remote,remote_branch=merge,observed_utc=datetime.now(timezone.utc).isoformat(),tool_goal_mutations=0,repository_writes=0),sort_keys=True,indent=2))
++ print(json.dumps(merge_final_report(s,result,schema='Theory399ActualFinalReadiness-v2',status='PASS',final_check_implementation=pin(str(Path(__file__).resolve().relative_to(R))),actual_clean_receipt=pin(path),validation=pin(VALIDATION),complete_successor=pin(SUCCESSOR),campaign_goal=read(BASELINE)['goal'],remote=remote,remote_branch=merge,observed_utc=datetime.now(timezone.utc).isoformat(),tool_goal_mutations=0,repository_writes=0),sort_keys=True,indent=2))
+ 
+ def missing():
+  from input_versions_v1 import MAP,conventional_paths
+- paths=[BASELINE,MAP,D+'publication-contract-v1.json',D+'continuity-conservation-v1.json',D+'official-closure-check-v1.json',D+'official-successor-check-v1.json',D+'local-binding-completion-v1.json',LOCAL_REVIEW,PUBLIC,SUCCESSOR,'theory398-scoped-math-publication-v1.json','theory398-search-current-v1.json','theory398-search-manual-v1.md']
++ paths=[BASELINE,MAP,D+'publication-contract-v1.json',D+'continuity-conservation-v1.json',D+'official-closure-check-v1.json',D+'official-successor-check-v1.json',D+'local-binding-completion-v1.json',LOCAL_REVIEW,PUBLIC,SUCCESSOR,'theory399-scoped-math-publication-v1.json','theory399-search-current-v1.json','theory399-search-manual-v1.md']
+  if(R/MAP).exists():paths += [r['path']for r in read(MAP)['inputs'].values()]
+  else:paths += list(conventional_paths().values())
+- return dict(schema='Theory398ClosureMissingInputs-v1',status='GUIDANCE-NOT-VALIDATION',missing=[p for p in paths if not(R/p).exists()],required_public_schema='campaign-code/theory398/publication-engineering/public-review-contract-v1.json',automatic_promotions=0,repository_writes=0)
++ return dict(schema='Theory399ClosureMissingInputs-v1',status='GUIDANCE-NOT-VALIDATION',missing=[p for p in paths if not(R/p).exists()],required_public_schema='campaign-code/theory399/publication-engineering/public-review-contract-v1.json',automatic_promotions=0,repository_writes=0)
+ 
+ if __name__=='__main__':
+- p=argparse.ArgumentParser(description='Read-only by default; --apply permits root documentary serialization only. Never commits, pushes, changes goals or opens Theory399.')
++ p=argparse.ArgumentParser(description='Read-only by default; --apply permits root documentary serialization only. Never commits, pushes, changes goals or opens Theory400.')
+  p.add_argument('stage',choices=['missing','validate','prepare-closure','observe-clean','verify-final']);p.add_argument('--apply',action='store_true');a=p.parse_args()
+  need(not a.apply or a.stage in {'validate','prepare-closure','observe-clean'},'--apply not supported for read-only stage')
+  APPLY=a.apply

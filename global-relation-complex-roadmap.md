@@ -10352,3 +10352,48 @@ surprise, skeptical, continuity and trajectory lanes; training ESS remains0.
 The next primary target is a common original metric/state and cup-coherent
 retained observation, alongside literal K3 marking and an infinite AF/core
 comparison. The enclosing goal continues through397 and398.
+
+
+## Theory397 — exact metric, arithmetic and PF bridges
+
+[Theory397](theory397-synthesis-v1.md), third of the four authorized campaigns,
+adds74 scoped records,74 coordinates and three callable services through13
+works42148–42160. The reviewed library reaches1579 records and198 services;
+no native constructor or broad benchmark gate closes.
+
+The actual marked Work2 metric now has an84-period Gram and minimum-energy
+section, while the next exact dual wall is near1679.849151291603. The two-face
+forest metric has determinant15 and critical group Z/15. The marked graded
+retract preserves its175-class defect and failed fine-cup descent. These results
+continue Cayley–Menger and object-per-dimension through explicit chain metrics,
+without claiming an unprovided original geometric polarization.
+
+The original arithmetic mod5 H1 and three-dimensional Lie cup/Bockstein image
+now carry all120 quotient actions. The actual216-coordinate PF block surjects
+onto them via the trace pairing, with213-dimensional kernel and a proved
+C5-equivariant nonsplitting. This makes the Work2/group/PF connection an actual
+modular quotient with a precise missing extension and state/domain interface.
+The infinite geometric PF module, adapted diagonal AF noise, two certified zeta
+algorithms and log-periodic heat expansion continue the Cantor–Haar/RDIC/Gamma
+frontier. Hilbert trace, normalized PF trace and physical time remain distinct.
+
+The literal K3 supplies twelve new rational algebraic directions, a degree-two
+quotient and Euler/Beta periods. A full homogeneous cap-trace obstruction rejects
+the fixed non-CM donor and motivates an actual compatible KS donor. Historical
+reopening proves the CM11 ordinary p23/67 good-prime/stabilizer certificate:
+zero exact even relation kernel, actual theta and faithful common realization
+prime3. This closes exactly two original bindings. The separate crystalline
+candidate, original CM15 H1 maps and prescribed cubic/KS targets remain pending.
+Finite-field Chow reciprocity supplies the corrected torsion detectors and the
+Chow inverse of[2] over Z[1/2] or Z5, with no characteristic-zero inference.
+
+The [complete Theory398 scope](next-campaign-after-theory397-v1.md) preserves63
+parents,555 pending facets,2288 pending bindings,96 completed inputs and5307
+historical contexts. All2290 opening investigations remain evidence. The new
+discovery audit corrects the earlier aggregate:30 inherited groups contain189
+distinct consumer pairs; with21 additions,51 groups and287 pairs persist. Future
+counts use the identity union. All74 tests and46+25 source actions remain in
+scope. Completed literal inputs shrink debt while broader questions and watched
+reopenings survive. The final campaign must publish its complete399 successor
+without opening it, then close the active four-campaign goal after the clean
+pushed state is verified.

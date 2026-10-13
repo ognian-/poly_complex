@@ -1,0 +1,16 @@
+# Theory401 blind benchmark sentinel
+
+Baseline: `b390ddedb4248a5260cd06f0736235ec9a4ff24b`. Fresh questions and opening manual/configuration bytes were sealed before probes.
+
+All 22 commands exited successfully: four fresh reviewed queries, one separately frozen exact-address follow-up, fifteen exact target-sort probes, current information and one Euler interface binding. The current reviewed library contains 1804 records. Eight conditional or open declarations occur across six of the fifteen target sorts. No native checker or separately callable checker ran.
+
+All fifteen standing hard gates remain open in this advisory packet. No exhaustive path search or mathematical absence claim was made. The original normalized residuals, discharge tests, coefficients and receivers are preserved.
+
+- **classical-hodge**: The bounded query returns a signed integral polarization retraction over retained fields, a rational Betti cylinder with conditional Chow-cycle recipes, and an actual tangent-scroll residual surface remaining in its known span. The signed retraction does not imply effectivity or descent to F3. The cylinder identity is rational Betti equality, not rational equivalence. The residual surface does not enlarge the known target span.
+- **categorical-kahler**: The query returns a fixed-algebra state-fibre metric with an amplified Dirac separator, an explicitly marked untwisted HKR trace/deformation calculation, and two resonant disk energy classes. Approximate inverse state maps do not imply multiplicativity or higher coherence. The untwisted HKR row cannot silently adopt Todd or Picard markings. Two disk energy classes do not give all disk counts, an MC solution or a determinant/quilt map.
+- **discrete-lie**: The query returns integer Heisenberg lifts with a contact parity criterion, a finite Q2 edge-star result, and noncommuting Q2 frame and lattice-index calculations. Nonzero determinant is required for the Heisenberg lift; negative determinant reverses contact coorientation. Finite frame/index algebra does not supply the next full chamber complex, a measurable boundary map or global building and arithmeticity data.
+- **condensed-perfectoid**: The initial generic query ranks finite entropy and analytic pending questions. A prospectively frozen exact-address follow-up retrieves the current bilateral perfect-Ainf F/V construction with its rank-one boundary memory defect under restriction. The perfect bilateral carrier does not supply the singular one-sided Witt tower, geometric section, Galois action or completed solid comparison. Inverse Frobenius on perfect Ainf cannot be copied to F3[e]/e10. The generic query gives no coverage evidence.
+
+The integral/effectivity Hodge query is an additional hostile stress; the standing specification remains rational. The broad condensed query exposed a lexical relevance limitation; its original output is retained alongside the exact-address follow-up.
+
+The permitted operational manual included pre-existing Theory400 result summaries. Prior blind scripts were read only after question sealing for engineering/schema reference. No Theory401 scope, successor plan, Theory400 synthesis or mirrored source paper was read. The manifest pins commands, outputs, configuration, client specifications and all packet artifacts. Root adjudication remains the only promotion boundary.

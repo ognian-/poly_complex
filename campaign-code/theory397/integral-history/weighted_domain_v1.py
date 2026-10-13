@@ -1,0 +1,16 @@
+from pathlib import Path
+from fractions import Fraction as Q
+import json
+D=Path(__file__).parent
+# Exact normalized radial integrals. For a unit-period angular3form, factor1/(2pi²) is common.
+rows=[]
+for alpha in[Q(5,2),Q(3),Q(7,2),Q(4),Q(5),Q(6)]:
+ for eps in[Q(1,8),Q(1,64)]:
+  R=Q(1,4)
+  # Capacity denominator integral_eps^R r^(3-alpha)dr; preserve exact logarithm atalpha4.
+  if alpha==4:den='log('+str(R/eps)+')';cap='1/('+den+')'
+  elif alpha.denominator==1:den=(R**(4-int(alpha))-eps**(4-int(alpha)))/(4-int(alpha));cap=str(1/den);den=str(den)
+  else:den='('+str(R)+'^('+str(4-alpha)+')-'+str(eps)+'^('+str(4-alpha)+'))/('+str(4-alpha)+')';cap='1/('+den+')'
+  rows.append(dict(alpha=str(alpha),epsilon=str(eps),capacity_denominator=den,optimal_radial_cutoff_energy=cap))
+out=dict(schema='Theory397OriginalWeightedResidueCoreThreshold-v1',tests=[7,39,55],actual_receiver='U=(R/3Z)^4 minus81centers, Euclideanmetricnearcenters, positive smoothweight rho=r^alpha ineachdisjointpunctured ball, smoothlyextendedpositive elsewhere',weighted_L2_threshold='alpha>2 forunitlinkingperiod3classes',minimal_Hodge_core_threshold='alpha>=4 for thedisplayed Greenfunctionresidue representatives; alpha=4 uses a logarithmic cutoff',radial_capacity_checks=rows,capacity_proof='Forunitangularbeta, weightedL2radialmeasure isconst*r^(alpha-3)dr. Thed(cutoff*beta)energy isconst*integral r^(alpha-3)(cutoff_prime)^2dr. Cauchy-Schwarz gives minimaltransitionenergy=(integral_eps^R r^(3-alpha)dr)^-1. This tends0 exactlywhenalpha>=4. Atalpha4 use cutoff log(r/eps)/log(R/eps); letR->0slowlywhileeps/R->0. For2<alpha<4, a residue periodtrace at thepuncture iscontinuousinthemaximalgraphnorm; compactlysupportedformshavezerotrace, so a nonzeroresidueclass cannotbelongtotheminimalclosure.',global_construction='OnflatT4 choosezero-meanGreenfunctionsG_vwithDeltaG_v=delta_v-1/Vol. Then beta_v=*d(G_v-G_root) isclosedonU, hasresidues+1atv,-1atroot and0elsewhere. Itsleadingtermistheunitangular3form plusasmoothterm. Subtract thefourconstant3formsusingtheiroriginaltorusperiods toobtainthe80normalizedoriginalresidueclasses; thefourconstantforms supplytheother4classes.',maximal_domain='Foralpha>2 these84representatives lieinL2rho andthemaximalclosedformdomainDom(d_max) intersectDom(delta_rho,max). Theangularsingularityiscoclosedand radialweightcontractionannihilatesit; thesmoothremainder givesdelta_rho=O(1/r), whichisL2foralpha>-2.',minimal_domain='Foralpha>=4 theexplicitcutoffs convergeintheweightedHodgegraphnorm, includingtheir smoothremainders, so all84displayedclasseslieintheFriedrichs formcoreclosure. Theproofdoesnotclaimall84areharmonicforthechosenweight, norcomputeHodgekernel oroperatorcompactresolvent.',hostile='alpha3 passesL2andmaximaldomain butfailsminimalcore; alpha2 failsL2; alpha4 passesminimalcoreonlywithlogarithmicratherthanafixedlinearannularcutoff. TheWork2diagonalcochainweights are notidentifiedwiththiscontinuousmetricmassmatrix.',next='Compute the actualperiod Gram/mass form onthese84normalizedGreenrepresentatives and compare toWork2 weights; specify maximal versusFriedrichs boundarycondition beforeoperatorintertwining.',automatic_promotions=0)
+(D/'weighted-residue-core-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('sharpweightedresiduethresholds L2>2 minimalcore>=4',flush=True)

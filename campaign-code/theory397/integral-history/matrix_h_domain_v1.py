@@ -1,0 +1,15 @@
+from pathlib import Path
+from fractions import Fraction as Q
+import sys,json
+D=Path(__file__).parent;sys.path.insert(0,str(Path('campaign-code/theory396/root').resolve()));from actual_af_expectation_service_v1 import execute
+rows=[]
+for N in[9,27]:
+ means=[]
+ for j in range(N):
+  f=1+Q(2*j+1,2*N);g=1+Q(3*j*j+3*j+1,3*N*N);means.append((f,g))
+ assert sum(f for f,g in means)/N==Q(3,2)and sum(g for f,g in means)/N==Q(4,3)
+ for j in[0,N//2,N-1]:
+  f,g=means[j];req=dict(schema='Theory396ActualAFExpectationRequest-v1',receiver='actual-labelled-interleaved-PF-AF',component=3,base_unit=[2,3],copy_order=[0,2,4,1,3,5],matrix=[dict(row=0,col=4,value=str(f)),dict(row=2,col=5,value=str(g))],state='retained-PF-density-times-uniform-six-copy',base_correction=4);res=execute(req);rows.append(dict(N=N,source_H_bin=[str(Q(j,N)),str(Q(j+1,N))],actual_coefficient_cell_average=[str(f),str(g)],request=req,path_witness=res))
+ e1=Q(1,12*N*N);e2=Q(1,5)-sum((g-1)**2 for f,g in means)/N;assert e2==Q(1,9*N*N)-Q(1,45*N**4)
+out=dict(schema='Theory397ActualMatrixSourceHDomainAdapter-v1',test=67,actual_changed_path_probes=rows,section='X(H)=Ebase_(2,3) tensor[(1+H)Ecopy_(0,4)+(1+H²)Ecopy_(2,5)] in theactualcomponent3pathblock, withthedeclarednoncommutingcopyorder',source='OriginalconditionalH=(h+1)/2 uniformon[0,1], tensoredwiththeactualpath-labelledAF/PFmodule. Theoffdiagonalcoefficientsare matrixvaluedancillaobservables, notscalarfunctions.',state_norm='||X||²=phi_base(E33)/6 * (integral(1+H)²+integral(1+H²)²). Thisretains theactualPFbaseweight; itisnotreplacedby1/base_dimension. Crossproducts vanishbytheactualdistinctcopycolumns4,5.',spatial_energy='ForordinaryHderivative, q_H(X)=phi_base(E33)/6*(1+4/3). Thepolynomialsection liesintheNeumannH1formdomain, butneednot satisfytheoperatorNeumannboundarycondition.',conditional_error='ForNuniformsourcecells, ||X-E_NX||²=phi_base(E33)/6*(1/(12N²)+1/(9N²)-1/(45N⁴)). Bothcellaveragecoefficientsarecomputedexactlyabove.',commutation='SpatialE_N andactualinternalPFexpectationscommute because theyactondifferenttensorfactorsandbothareboundedlinearstatepreservingmaps. Thetwointernalcopyexpectationscanstillfailtocommute, asactualcomponent3witnessesretain.',form_guard='Cellaverages havejumpsandareexcludedfromtheordinaryH1formdomain. TheybelongtotheFarsi/nonlocalcylinderformdomain. TheactualsmoothpolynomialsectionliesinH1; ordinaryandcylinderenergiesarenotidentified.',infinite_consumer='The analyticlaneactualinfinite geometricAFmodule embeds these finitepathsections usingthesamebaseunit inallcopiedsummands. ItsunitaryAdW domaintransport canthenbeapplied, retainingPFstate andoperator/formcoredistinction.',next='Constructtheoriginalgeometricmetric/forceobserverfromthismatrixvaluedHmodule, or retainthisexplicitchangedancillareceiver; completegraphCstar/kgraphindexingrequiresanactualproducer.',automatic_promotions=0,native_composable=False)
+(D/'matrix-source-h-domain-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('actualmatrixHconditionalprobes',len(rows),flush=True)

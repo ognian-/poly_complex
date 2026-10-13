@@ -1,0 +1,21 @@
+{
+  "schema": "Theory397ChangedPeriodicForceDensityCompatibility-v1",
+  "test": 36,
+  "changed_receiver": "Flat2torus(x,y)modZ\u00b2, rho(x)=2+cos(2pi x), prescribedforcef(x)=sin(2pi x) in the ydirection",
+  "stress": "sigma(x)=(cos(2pi x)+2-sqrt(3))/(2pi)",
+  "velocity_derivative": "Vprime(x)=(1-sqrt(3)/(2+cos(2pi x)))/(2pi)",
+  "velocity": "V(x)=integral_0^x Vprime(s)ds, chooseV(0)=0; extendperiodically",
+  "exact_checks": [
+    "-sigma_prime=sin(2pi x) exactly",
+    "rho*Vprime=sigma exactly",
+    "integral_0^1 dx/(2+cos(2pi x))=1/sqrt(3)",
+    "integral_0^1Vprime=0, henceV isperiodic andallendpointjetsmatch",
+    "rho>0 andperiodic; forceandstressbothperiodic",
+    "Foru=(0,V(x)), div(rho*u)=0 andtheadvectivetermu dotgrad u=0"
+  ],
+  "constant_derivation": "Write sigma=cos(2pi x)/(2pi)+C. Periodicvelocityrequires integral sigma/rho=0. Thedisplayedintegrals give C=(2-sqrt(3))/(2pi), uniquely. Thus bothzero netforceandvelocityholonomyarechecked; netforcealonewouldnotfixC.",
+  "original_hostile": "Replacingonlytheoldforcetoameanzeroone whilekeepingrho=1+x onaperiodicxchart leavesrho(0)!=rho(1); theoriginalcoefficientdoesnotdescend. The originalopenstripsremainvalidwiththeirincoming/outgoingtraction, but thisnewclosedreceiverexplicitlychangesbothrhoandforce.",
+  "clock_guard": "This isanautonomousdensity-preserving shear; x isinvariant and eachcircle motionisrotation. ItdoesnotproducepositiveentropyBernoullifactororidentifya native macrocount withphysicaltime.",
+  "next": "Test the analyticlane nonautonomouskick onthisdeclaredclosedreceiver withitsactualforce residual andretainedinitialization; anymixingclaimmust usechanged dynamics explicitly.",
+  "automatic_promotions": 0
+}

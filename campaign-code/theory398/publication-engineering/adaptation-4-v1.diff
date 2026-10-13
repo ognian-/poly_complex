@@ -1,0 +1,83 @@
+--- campaign-code/theory395-398/engineering/final-goal/finish_four_campaign_goal_v1.py
++++ campaign-code/theory398/publication-engineering/finish_four_campaign_goal_v2.py
+@@ -20,15 +20,15 @@
+ import sys
+ import tempfile
+ 
+-ROOT = Path(__file__).resolve().parents[4]
++ROOT = Path(__file__).resolve().parents[3]
+ CAMPAIGNS = [395, 396, 397, 398]
+ BASELINE = "85c642d686c19d411b3c3d464a3ed0ca7cc70ce0"
+ THREAD = "01a1022b-a798-7760-9a53-4533ca67ae01"
+ GOAL = "theory395-398-goal-v1.json"
+ POINTER = "research-frontier-current.json"
+-HERE = "campaign-code/theory395-398/engineering/final-goal/"
+-READY = HERE + "goal-ready-v1.json"
+-POINTER_BEFORE = HERE + "pre-goal-ready-pointer-v1.json"
++HERE = "campaign-code/theory398/publication-engineering/"
++READY = HERE + "goal-ready-v2.json"
++POINTER_BEFORE = HERE + "pre-goal-ready-pointer-v2.json"
+ SUCCESSOR = "planning/after-theory398/scope-v1.json"
+ CAP = 100_000_000
+ 
+@@ -284,6 +284,14 @@
+                 automatic_promotions=0, evidence=refs)
+ 
+ 
++def current_verifier_path(path):
++    """Only the exact root-reviewed current implementation may be executed."""
++    need(type(path) is str and path ==
++         "campaign-code/theory398/publication-engineering/finish_campaign_v7.py",
++         "Unexpected current closure implementation")
++    return path
++
++
+ def collect(repo, *, final=False):
+     need(repo.clean(), "Working tree must be clean before final-goal verification")
+     original_head = repo.git("rev-parse", "HEAD")
+@@ -317,8 +325,7 @@
+     # through their committed receipts/captures, rather than rerunning old work.
+     verifier = validation["closure_implementation"]
+     repo.checked_pin(verifier)
+-    need(verifier["path"].startswith("campaign-code/theory398/closure-prep/finish_campaign_") and
+-         verifier["path"].endswith(".py"), "Unexpected current closure implementation")
++    current_verifier_path(verifier["path"])
+     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+     run = subprocess.run([sys.executable, str(repo.path(verifier["path"])), "verify-final"],
+                          cwd=repo.root, env=env, capture_output=True, text=True, timeout=60)
+@@ -355,7 +362,7 @@
+         ready = repo.read(READY)
+         repo.pin(READY)
+         before = repo.pinned(ready["pre_goal_ready_pointer"])
+-        need(ready["schema"] == "FourCampaignGoalReady-v1" and ready["root_adjudicated"] is True and
++        need(ready["schema"] == "FourCampaignGoalReady-v2" and ready["root_adjudicated"] is True and
+              ready["goal_complete"] is False and ready["eligible_for_tool_goal_completion"] is False,
+              "Invalid goal-ready receipt or premature completion")
+         need(ready["evidence"]["goal_definition"] == evidence["goal_definition"] and
+@@ -427,7 +434,7 @@
+     state, evidence = collect(repo)
+     before_raw = repo.path(POINTER).read_bytes()
+     before = json.loads(before_raw)
+-    receipt = dict(schema="FourCampaignGoalReady-v1", status="READY-FOR-DOCUMENTARY-COMMIT-AND-PUSH",
++    receipt = dict(schema="FourCampaignGoalReady-v2", status="READY-FOR-DOCUMENTARY-COMMIT-AND-PUSH",
+                    root_adjudicated=root_adjudicated, adjudicated_by="root" if root_adjudicated else None,
+                    observed_utc=datetime.now(timezone.utc).isoformat(), state=state, evidence=evidence,
+                    pre_goal_ready_pointer=file_pin(POINTER_BEFORE, before_raw),
+@@ -456,7 +463,7 @@
+         paths += [f"theory{c}-baseline.json", f"theory{c}-validation-v1.json",
+                   f"theory{c}-closure-v1.json", f"campaign-code/theory{c}/executed-scope-v1.json",
+                   f"campaign-code/theory{c}/actual-clean-closure-v1.json"]
+-    return dict(schema="FourCampaignGoalMissingInputs-v1", status="GUIDANCE-NOT-VALIDATION",
++    return dict(schema="FourCampaignGoalMissingInputs-v2", status="GUIDANCE-NOT-VALIDATION",
+                 missing=[p for p in paths if not repo.path(p).is_file()],
+                 goal_complete=False, eligible_for_tool_goal_completion=False,
+                 automatic_promotions=0, repository_writes=0, tool_goal_mutations=0)
+@@ -477,7 +484,7 @@
+             result = prepare(repo, apply=args.apply, root_adjudicated=args.root_adjudicated)
+         else:
+             state, evidence = collect(repo, final=True)
+-            result = dict(schema="FourCampaignActualFinalReadiness-v1", status="PASS",
++            result = dict(schema="FourCampaignActualFinalReadiness-v2", status="PASS",
+                           observed_utc=datetime.now(timezone.utc).isoformat(), state=state,
+                           evidence=evidence, repository_writes=0,
+                           root_must_check_live_goal_before_completion=True,

@@ -1,0 +1,61 @@
+--- campaign-code/theory395/publication-prep/preflight_v3.py
++++ campaign-code/theory395/publication-prep/preflight_v4.py
+@@ -78,6 +78,46 @@
+     return seen
+ 
+ 
++
++BLIND_NAMESPACE=D+'publication-prep/blind-reference-namespace-v1.json'
++
++def reference_inventory(value, pointer=''):
++    """Literal occurrences, not guessed resolution or recursive source imports."""
++    rows=[]
++    if isinstance(value,dict):
++        if {'path','bytes','sha256'} <= value.keys():
++            rows.append(dict(json_pointer=pointer,reference={k:value[k] for k in ('path','bytes','sha256')}))
++        for key,child in sorted(value.items()):
++            rows.extend(reference_inventory(child,pointer+'/'+key.replace('~','~0').replace('/','~1')))
++    elif isinstance(value,list):
++        for i,child in enumerate(value):
++            rows.extend(reference_inventory(child,pointer+'/'+str(i)))
++    return rows
++
++def check_declared_packet_refs(path, seen=None, declaration=None):
++    """A frozen packet declares one namespace; there is no existence fallback."""
++    require(path==D+'blind/advisory-v1.json','Namespace declaration is scoped to the actual blind packet')
++    declaration=read(BLIND_NAMESPACE) if declaration is None else declaration
++    require(declaration.get('schema')=='ReferenceNamespaceDeclaration-v1','Unknown reference namespace schema')
++    require(type(declaration.get('automatic_promotions')) is int and declaration['automatic_promotions']==0,'Namespace promotion boundary')
++    require(declaration.get('namespace_inferred_at_runtime') is False,'Inferred namespaces are not accepted')
++    require(declaration.get('packet')==pin(path),'Namespace declaration names stale or different packet bytes')
++    value=read(path);occurrences=reference_inventory(value)
++    require(type(declaration.get('pin_occurrence_count'))is int and declaration['pin_occurrence_count']==len(occurrences),'Reference occurrence count differs')
++    require(declaration.get('pin_occurrences')==occurrences,'Literal reference inventory differs')
++    namespace=declaration.get('namespace')
++    require(namespace in ('repository-relative','basename-local'),'Unknown reference namespace')
++    base=None if namespace=='repository-relative' else D+'blind'
++    require(declaration.get('reference_base')==base,'Namespace and explicit base disagree')
++    for row in occurrences:
++        ref=row['reference'];source=Path(ref['path'])
++        require(type(ref['path'])is str and not source.is_absolute() and '..'not in source.parts,'Namespace contains unsafe path')
++        require(type(ref['bytes'])is int and ref['bytes']>=0,'Invalid reference byte count')
++        if namespace=='repository-relative':
++            target=ROOT/source
++            require(target.resolve().is_relative_to(ROOT) and not target.is_symlink(),'Repository reference escapes root or is symlinked')
++    return check_refs(value,seen,reference_base=base)
++
+ def validate(stage='publish'):
+     require(__debug__, 'Use ordinary Python; optimized execution disables inherited serializer guards')
+     require(stage in ('publish','assemble','continuity','activate'), 'Unknown stage')
+@@ -87,7 +127,10 @@
+     seen = set()
+     for path in required:
+         if path.endswith('.json') and not path.endswith('execution-scope-v1.json'):
+-            check_refs(read(path), seen, reference_base=D+'blind' if path==D+'blind/advisory-v1.json' else None)
++            if path==D+'blind/advisory-v1.json':
++                check_declared_packet_refs(path,seen)
++            else:
++                check_refs(read(path),seen)
+     validate_input_versions(ROOT)
+     contract = read(D+'root/publication-contract-v1.json')
+     require(contract['root_adjudicated'] is True and type(contract['automatic_promotions'])is int and contract['automatic_promotions']==0, 'Contract lacks root authority')

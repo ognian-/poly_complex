@@ -1,0 +1,195 @@
+"""Read-only root-input checks; historical ledger references pin exact prefixes."""
+from hashlib import sha256
+from pathlib import Path
+import argparse
+import json
+from publication_io_v1 import ROOT, LEDGER, read, pin, raw_bytes, exists, require
+
+from campaign_context_v1 import load_capture, validate_baseline
+from input_versions_v1 import MAP, conventional_paths, validate_input_versions, input_path
+from root_contract_v1 import CONTRACT, STEMS, contract_input_path
+from native_admission_v1 import validate_native
+from compact_questions_v1 import resolve_questions
+
+D = 'campaign-code/theory395/'
+ROOT_INPUTS = ('input-versions-v1.json', 'publication-contract-v1.json',
+    'complete-receiver-coverage-v1.json',
+    'checked-service-admission-v1.json')
+REQUIRED = [D+'root/'+name for name in ROOT_INPUTS] + [
+    'theory395-baseline.json', 'atlas-deltas/theory395/checked-source-services-v1.json',
+    D+'execution-scope-v1.json',
+    D+'root/manual-input-v1.md', D+'review-runtime/review-v1.json',
+    D+'review-runtime/trajectory/evaluation-v1.json', D+'blind/advisory-v1.json',
+    D+'root/blind-adjudication-v1.json', D+'root/continuity-change-reason-v1.txt',
+    D+'root/successor-primary-frontier-v1.txt']
+
+
+def required_paths(guidance=False):
+    if exists(MAP):
+        mapped = [ref['path'] for ref in (read(MAP) if guidance else validate_input_versions(ROOT))['inputs'].values()]
+    else:
+        mapped = list(conventional_paths().values())
+    decisions=[]
+    if exists(CONTRACT):
+        contract=read(CONTRACT)
+        for role in ('scoped_math_admission','reviewed_record_qualifications','mathematical_adjudication','coordinate_specification'):
+            decisions.append(contract[role]['path'] if guidance else contract_input_path(role,contract))
+        if contract.get('new_native_rules') or contract.get('new_native_interfaces'):
+            decisions.append(contract['native_composition_admission']['path'] if guidance else contract_input_path('native_composition_admission',contract))
+    else:
+        decisions=[D+'root/'+STEMS[role]+'-v1.'+('md' if role=='mathematical_adjudication' else 'json') for role in ('scoped_math_admission','reviewed_record_qualifications','mathematical_adjudication','coordinate_specification')]
+    return REQUIRED + mapped + decisions
+
+
+def reference_path(path, reference_base=None):
+    """Explicit basename-local pins only; never infer a directory or fallback."""
+    if reference_base is None:
+        return path
+    require(type(path)is str and type(reference_base)is str, 'Literal reference path/base required')
+    source=Path(path);relative_base=Path(reference_base)
+    require(not source.is_absolute() and '..' not in source.parts, 'Unsafe explicitly based reference path')
+    require(not relative_base.is_absolute() and '..' not in relative_base.parts and relative_base.parts, 'Unsafe explicit reference base')
+    base=(ROOT/relative_base).resolve()
+    require(base.is_relative_to(ROOT) and base!=ROOT and not (ROOT/relative_base).is_symlink(), 'Explicit reference base must be contained')
+    if len(source.parts)!=1:
+        return path
+    require(not (ROOT/source).exists() and not (ROOT/source).is_symlink(), 'Ambiguous basename exists at repository root')
+    target=base/source
+    require(target.resolve().parent==base and not target.is_symlink(), 'Local reference escapes base or is a symlink')
+    return str(target.relative_to(ROOT))
+
+
+def check_refs(value, seen=None, reference_base=None):
+    seen = set() if seen is None else seen
+    if isinstance(value, dict):
+        if {'path','bytes','sha256'} <= value.keys():
+            qualified=reference_path(value['path'],reference_base)
+            key = qualified, value['bytes'], value['sha256']
+            if key not in seen:
+                expected = dict(path=qualified,bytes=value['bytes'],sha256=value['sha256'])
+                require(pin(qualified, value['bytes'] if qualified==LEDGER else None) == expected,
+                        'Pinned evidence changed: '+qualified)
+                seen.add(key)
+        for child in value.values():
+            check_refs(child, seen, reference_base)
+    elif isinstance(value, list):
+        for child in value:
+            check_refs(child, seen, reference_base)
+    return seen
+
+
+
+BLIND_NAMESPACE=D+'publication-prep/blind-reference-namespace-v1.json'
+
+def reference_inventory(value, pointer=''):
+    """Literal occurrences, not guessed resolution or recursive source imports."""
+    rows=[]
+    if isinstance(value,dict):
+        if {'path','bytes','sha256'} <= value.keys():
+            rows.append(dict(json_pointer=pointer,reference={k:value[k] for k in ('path','bytes','sha256')}))
+        for key,child in sorted(value.items()):
+            rows.extend(reference_inventory(child,pointer+'/'+key.replace('~','~0').replace('/','~1')))
+    elif isinstance(value,list):
+        for i,child in enumerate(value):
+            rows.extend(reference_inventory(child,pointer+'/'+str(i)))
+    return rows
+
+def check_declared_packet_refs(path, seen=None, declaration=None):
+    """A frozen packet declares one namespace; there is no existence fallback."""
+    require(path==D+'blind/advisory-v1.json','Namespace declaration is scoped to the actual blind packet')
+    declaration=read(BLIND_NAMESPACE) if declaration is None else declaration
+    require(declaration.get('schema')=='ReferenceNamespaceDeclaration-v1','Unknown reference namespace schema')
+    require(type(declaration.get('automatic_promotions')) is int and declaration['automatic_promotions']==0,'Namespace promotion boundary')
+    require(declaration.get('namespace_inferred_at_runtime') is False,'Inferred namespaces are not accepted')
+    require(declaration.get('packet')==pin(path),'Namespace declaration names stale or different packet bytes')
+    value=read(path);occurrences=reference_inventory(value)
+    require(type(declaration.get('pin_occurrence_count'))is int and declaration['pin_occurrence_count']==len(occurrences),'Reference occurrence count differs')
+    require(declaration.get('pin_occurrences')==occurrences,'Literal reference inventory differs')
+    namespace=declaration.get('namespace')
+    require(namespace in ('repository-relative','basename-local'),'Unknown reference namespace')
+    base=None if namespace=='repository-relative' else D+'blind'
+    require(declaration.get('reference_base')==base,'Namespace and explicit base disagree')
+    for row in occurrences:
+        ref=row['reference'];source=Path(ref['path'])
+        require(type(ref['path'])is str and not source.is_absolute() and '..'not in source.parts,'Namespace contains unsafe path')
+        require(type(ref['bytes'])is int and ref['bytes']>=0,'Invalid reference byte count')
+        if namespace=='repository-relative':
+            target=ROOT/source
+            require(target.resolve().is_relative_to(ROOT) and not target.is_symlink(),'Repository reference escapes root or is symlinked')
+    return check_refs(value,seen,reference_base=base)
+
+def validate(stage='publish'):
+    require(__debug__, 'Use ordinary Python; optimized execution disables inherited serializer guards')
+    require(stage in ('publish','assemble','continuity','activate'), 'Unknown stage')
+    required = required_paths()
+    missing = [path for path in required if not exists(path)]
+    require(not missing, 'Root inputs not ready: '+json.dumps(missing))
+    seen = set()
+    for path in required:
+        if path.endswith('.json') and not path.endswith('execution-scope-v1.json'):
+            if path==D+'blind/advisory-v1.json':
+                check_declared_packet_refs(path,seen)
+            else:
+                check_refs(read(path),seen)
+    validate_input_versions(ROOT)
+    contract = read(D+'root/publication-contract-v1.json')
+    require(contract['root_adjudicated'] is True and type(contract['automatic_promotions'])is int and contract['automatic_promotions']==0, 'Contract lacks root authority')
+    for key in ('record_count','coordinate_count','work_count','new_checked_services'):
+        require(type(contract[key]) is int and contract[key]>=0, 'Invalid contract count: '+key)
+    require(contract['record_count']>0 and contract['work_count']>0, 'Empty campaigns need a separately reviewed serializer')
+    native_admission=validate_native(contract)
+    capture = load_capture()
+    require(contract.get('first_work_number',capture['first_work_number'])==capture['first_work_number'], 'Work range must begin at the captured next work number')
+    selected = read(input_path('selected_records'))
+    require(selected.get('root_adjudicated') is True and selected.get('automatic_promotions')==0, 'Selected records lack root authority')
+    records=selected['records']
+    require(len(records)==len({r['id'] for r in records})==contract['record_count'], 'Selected count/unique IDs differ')
+    previous=read('atlas-deltas/theory394/checked-source-services-v1.json')['services']
+    current=read('atlas-deltas/theory395/checked-source-services-v1.json')['services']
+    require(len(previous)==capture['previous_checked_service_count'] and current[:len(previous)]==previous, 'Inherited captured service prefix changed')
+    require(len(current)==len({r['id'] for r in current})==len(previous)+contract['new_checked_services'], 'Service count/unique IDs differ')
+    baseline=read('theory395-baseline.json')
+    validate_baseline(baseline,capture)
+    expected={key:capture['counts'][key] for key in ('parents','facets','bindings','source_actions','contexts')}
+    scope=read(D+'execution-scope-v1.json')
+    questions=resolve_questions(scope)
+    require(len(questions)==expected['parents'], 'Complete inherited parent count differs')
+    operative=read(scope['operative_binding_view']['path'])['operative_pairs']
+    require(len(operative)==len({tuple(pair) for pair in operative})==expected['bindings'], 'Opening operative bindings differ')
+    require(len({facet for _,facet in operative})==expected['facets'], 'Opening facet count differs')
+    require(sum(len(q['current_facet_receiver_interpretations']) for q in questions)==expected['contexts'], 'Historical context count differs')
+    require(scope['opening_event_count']==baseline['ledger_events'], 'Opening event count differs from baseline')
+    require(scope['opening_prefix']=={key:baseline['ledger_prefix'][key] for key in ('bytes','sha256')}, 'Opening ledger prefix differs from baseline')
+    check_refs(scope['operative_binding_view'],seen)
+    require(pin(D+'execution-scope-v1.json')==baseline['execution_scope'],'Opening scope changed since baseline')
+    previous_lifecycle=read(capture['predecessor_root_inputs']['local_debt_lifecycle']['path'])
+    require(len(previous_lifecycle['completed_bindings'])==capture['counts']['completed_inputs'],'Historical completed inputs differ')
+    del scope,questions
+    for key, path in [('written_atlas','atlas-deltas/theory394/atlas/manifest.json'),
+                      ('written_grammar','atlas-deltas/theory394/grammar-manifest.json'),
+                      ('checked_services','atlas-deltas/theory394/checked-source-services-v1.json'),
+                      ('current_search',capture['current_search']['path']),
+                      ('current_manual',capture['current_manual']['path']),
+                      ('coordinates','theory394-coordinate-delta.json')]:
+        require(baseline[key]==pin(path), 'Baseline path/version differs: '+key)
+    runtime=read(D+'review-runtime/review-v1.json')
+    require(runtime['status']=='PASS' and runtime.get('automatic_promotions')==0, 'Independent runtime review did not pass')
+    if stage=='publish':
+        for alias,parent in [('search-current.json',capture['current_search']['path']),('search-manual.md',capture['current_manual']['path'])]:
+            require(raw_bytes(alias)==raw_bytes(parent), 'Current alias no longer equals opening parent: '+alias)
+    if stage in ('assemble','continuity','activate'):
+        for path in ['theory395-scoped-math-publication-v1.json','atlas-deltas/theory395/reviewed-records-v1.json']:
+            check_refs(read(path),seen)
+    return dict(status='INPUT-PREFLIGHT-PASS',stage=stage,pinned_references=len(seen),automatic_promotions=0)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--stage',choices=['publish','assemble','continuity','activate'],default='publish')
+    parser.add_argument('--missing',action='store_true',help='List missing root inputs without treating them as admission')
+    args=parser.parse_args()
+    if args.missing:
+        missing=[path for path in required_paths(guidance=True) if not exists(path)]
+        print(json.dumps(dict(status='INPUTS-MISSING' if missing else 'ALL-PATHS-PRESENT-NOT-VALIDATED',missing=missing),indent=2))
+    else:
+        print(json.dumps(validate(args.stage)))

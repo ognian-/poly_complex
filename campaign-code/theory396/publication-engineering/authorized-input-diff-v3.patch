@@ -1,0 +1,50 @@
+--- campaign-code/theory396/publication-engineering/assemble_authorized_inputs_v2.py
++++ campaign-code/theory396/publication-engineering/assemble_authorized_inputs_v3.py
+@@ -69,7 +69,7 @@
+     with os.fdopen(fd,'wb')as out:out.write(b);out.flush();os.fsync(out.fileno())
+     os.link(tmp,target)
+    finally:os.unlink(tmp)
+- def summary(self):return dict(schema='Theory396AuthorizedInputPlan-v3',status='PREVIEW-ONLY',automatic_promotions=0,mathematics_inferred=False,outputs=[self.pin(p)for p in self.outputs],root_apply_required=True,selected_input=self.pin(self.selected_path),publication_decisions=self.pin(self.decisions_path),continuity_input_map=self.pin(self.continuity_inputs)if self.continuity_inputs else None)
++ def summary(self):return dict(schema='Theory396AuthorizedInputPlan-v4',status='PREVIEW-ONLY',automatic_promotions=0,mathematics_inferred=False,outputs=[self.pin(p)for p in self.outputs],root_apply_required=True,selected_input=self.pin(self.selected_path),publication_decisions=self.pin(self.decisions_path),continuity_input_map=self.pin(self.continuity_inputs)if self.continuity_inputs else None)
+ def authority(j,label):need(j.get('root_adjudicated')is True and type(j.get('automatic_promotions'))is int and j['automatic_promotions']==0,label+' lacks root authority')
+ def selection(p):
+  j=p.read(p.selected_path);authority(j,'Selection');rs=j['records'];need(len(rs)==74 and {r['ordinal']for r in rs}==set(range(1,75)) and len({r['id']for r in rs})==74,'Exactly74 unique scoped records required')
+@@ -110,7 +110,9 @@
+  p.write(H+'publication-contract-v1.json',dict(root_adjudicated=True,automatic_promotions=0,record_count=74,coordinate_count=len(coords),work_count=13,first_work_number=42135,new_checked_services=3,new_native_rules=0,new_native_interfaces=0,new_exact_local_discharges=0,current_historical_pending_records=245,scoped_math_admission=p.pin(H+'scoped-math-admission-v1.json'),reviewed_record_qualifications=p.pin(H+'reviewed-record-receiver-qualifications-v1.json'),mathematical_adjudication=p.pin(H+'mathematical-adjudication-v1.md'),coordinate_specification=p.pin(H+'coordinate-specs-v1.json')))
+ 
+ def prepare_continuity(p):
+- rows=selection(p);byid={r['id']:r for r in rows};decisions(p);authority_note=p.pin(H+'continuity-authority-v1.md')
++ rows=selection(p);byid={r['id']:r for r in rows};d=decisions(p);authority_note=d['continuity_authority']
++ need(type(authority_note)is dict and set(authority_note)=={'path','bytes','sha256'} and re.fullmatch(re.escape(H+'continuity-authority-v')+r'[1-9][0-9]*\.md',authority_note['path']),'Explicit positive-version root continuity authority pin required')
++ p.check(authority_note)
+  v=p.read(p.continuity_path('validation'));need(v['status']=='PASS-ADVISORY' and v['whole_binding_closures']==0,'Continuity review has not passed')
+  cov=p.read(p.continuity_path('complete_binding_supplement'));need(len(cov['rows'])==2290 and cov['current_selected']==p.pin(p.selected_path),'Coverage does not consume current selection')
+  cov.update(root_adjudicated=True,adjudicated_by='root',previous_advisory=p.pin(p.continuity_path('complete_binding_supplement')),root_authority=authority_note,authority='Bounded receiver-local producer investigations under the root continuity note; scoped inputs do not close whole original predicates.')
+@@ -160,6 +162,19 @@
+  need(after['pins']==expected and after['candidate_count']==before['candidate_count']and after['inherited_service_count']==before['inherited_service_count'],'Runtime input pin migration differs')
+  for ref in after['pins']:p.check(ref)
+ 
++CURRENT_SERVICE_AUTHORITY='Root-adjudicated separately callable checked instance on the declared receiver and guards; not native composition or whole-parent completion.'
++def checked_publication_metadata(p,d,reg,old):
++ metadata=d['checked_service_publication_metadata'];authorities=d['checked_service_authorities']
++ expected=dict(inherited_services=192,new_services=3,previous_registry=p.pin('atlas-deltas/theory395/checked-source-services-v1.json'),root_admission_pending=False,runtime_review_only=False,root_adjudicated=True,current_admission_status='ADMITTED-CHECKED-INSTANCES')
++ need(type(metadata)is dict and metadata==expected and set(metadata)==set(expected),'Explicit current checked-service metadata differs')
++ need(type(metadata['inherited_services'])is int and type(metadata['new_services'])is int and metadata['root_admission_pending']is False and metadata['runtime_review_only']is False and metadata['root_adjudicated']is True,'Checked-service metadata types differ')
++ ids={r['id']for r in reg['services'][192:]}
++ need(type(authorities)is dict and set(authorities)==ids and len(ids)==3 and all(v==CURRENT_SERVICE_AUTHORITY for v in authorities.values()),'Explicit current checked-service authority mapping differs')
++ before=copy.deepcopy(reg['services'])
++ for row in reg['services'][192:]:row['authority']=authorities[row['id']]
++ need(reg['services'][:192]==old['services'] and all(after==dict(prior,authority=authorities[prior['id']])for prior,after in zip(before[192:],reg['services'][192:])),'Unexpected checked row change')
++ reg.update(metadata,current_authority_decision=p.pin(p.decisions_path))
++
+ def prepare_checked_services(p):
+  d=decisions(p);selection(p);review_ref=d['runtime_review']
+  need(type(review_ref)is dict and set(review_ref)=={'path','bytes','sha256'} and re.fullmatch(re.escape(D+'runtime-review/advisory-packet-v')+r'[1-9][0-9]*\.json',review_ref['path']),'Explicit exact runtime review required')
+@@ -176,6 +191,7 @@
+  for service in reg['services']:
+   need(type(service['automatic_promotions'])is int and service['automatic_promotions']==0 and service['native_source_port']is False,'Unexpected checked service authority')
+   for evidence in [service['implementation'],*service['dependencies'],*service['evidence']]:p.check(evidence)
++ checked_publication_metadata(p,d,reg,old)
+  reg.update(schema='CheckedSourceServiceRegistry-v2',root_adjudicated=True,candidate_registry=ref);regpath='atlas-deltas/theory396/checked-source-services-v1.json';p.write(regpath,reg)
+  p.write(H+'checked-service-admission-v1.json',dict(schema='CheckedSourceServiceAdmission-v1',adjudicated_by='root',automatic_promotions=0,status='ADMITTED-CHECKED-INSTANCES',registry=p.pin(regpath),runtime_validation=review_ref,new_native_ports=0,decisions=[dict(id=r['id'],record_sha256=sha256(canonical(r)).hexdigest(),authority='Inherited exact checked contract'if i<192 else'Receiver-local separately callable checker; source guards and original-receiver limitations retained; no native composition.',full_parent_closed=False,native_ports=0)for i,r in enumerate(reg['services'])]))
+ 

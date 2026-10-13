@@ -10316,3 +10316,39 @@ lanes ran; changed paper execution accounts for142/352 substantive units. The
 actual current manual/search, both new services and four native control classes
 passed independent execution. Clean closure is recorded separately; the active
 four-campaign goal continues through398 and a complete unopened399 handoff.
+
+
+## Theory396 — original geometric periods and guarded operator composition
+
+[Theory396](theory396-synthesis-v1.md), second of four authorized campaigns,
+adds74 scoped records,74 coordinates and three strict callable services in13
+work records42135–42147. The reviewed library reaches1505 records and195
+services. Native dispatch remains430 rules/440 interfaces; no new native
+constructor or broad benchmark closure is asserted.
+
+The original graded1,4,6,84 complex now has an actual punctured abelian-surface
+carrier with all85 marked chain periods. Its mixed weights, characteristic-three
+collapse and weighted-domain thresholds make the geometric compiler testable
+without replacing the original marks by an ungraded dimension count. Work2
+reaches a genuine multiplier-independent wall between1366 and1367. Marked
+Gram/Cayley–Menger determinants, the rank259 metric quotient's cup obstruction,
+and sharp81/4/3 retained-mark bounds distinguish useful observations from maps
+that preserve the full original receiver.
+
+Actual translation graphs reduce weighted closed Hodge forms when metric and
+density are invariant. The AF copy-order classification, shifted spectral-zeta
+continuation and finite geometric matrix module supply further exact comparison
+inputs. Integral Pham cycles now construct the K3 rank16 Betti complement with
+signature(2,14); ordered original periods, gluing, KS normalization and original
+CM15 rational H1 maps remain. The full derived, categorical, arithmetic, group,
+fold and analytic frontier retains its explicit source and receiver guards.
+
+The [complete unopened Theory397 scope](next-campaign-after-theory396-v1.md)
+consumes all74 results,26 current discoveries and77 inherited consumer pairs,
+with46 literal sources and23 supplements. All63 parents,556 facets,2290
+bindings,3311 clauses,5307 contexts and94 completed inputs persist. Protected
+paper implementation is93/336, with fresh blind/conditioned halo, corpus,
+surprise, skeptical, continuity and trajectory lanes; training ESS remains0.
+The next primary target is a common original metric/state and cup-coherent
+retained observation, alongside literal K3 marking and an infinite AF/core
+comparison. The enclosing goal continues through397 and398.

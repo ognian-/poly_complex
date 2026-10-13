@@ -1,0 +1,176 @@
+--- campaign-code/theory395/publication-engineering/assemble_authorized_inputs_v2.py
++++ campaign-code/theory396/publication-engineering/assemble_authorized_inputs_v1.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+-"""Serialize explicit395 root decisions with exact current selection/continuity pins.
+-Preview is read-only, root alone applies. V1 remains immutable.
++"""Serialize explicit Theory396 root decisions with exact current selection/continuity pins.
++Preview is read-only, root alone applies. The Theory395 predecessor serializer and every historical input remain immutable.
+ 
+ No mathematical claims are generated from prior campaigns or candidate titles.
+ The existing root decision document supplies every work group, coordinate,
+@@ -13,26 +13,26 @@
+ from pathlib import Path
+ import argparse,copy,gzip,json,os,re,tempfile
+ ROOT=Path(__file__).resolve().parents[3]
+-D='campaign-code/theory395/';H=D+'root/';C=D+'continuity-review/';E=D+'publication-engineering/'
+-DECISIONS=H+'publication-decisions-v2.json'
++D='campaign-code/theory396/';H=D+'root/';C=D+'continuity-review/';E=D+'publication-engineering/'
++DECISIONS=H+'publication-decisions-v1.json'
+ ROLES={'selected_records':'selected-records-input','residual_decisions':'root-residual-decisions','residual_handoff':'residual-handoff','reviewed_mathematics':'reviewed-mathematics-freeze','local_debt_lifecycle':'local-debt-lifecycle','record_assembly':'record-assembly-input','successor_portfolio':'successor-test-portfolio'}
+ def need(ok,message):
+  if not ok:raise ValueError(message)
+ def encode(v):return(json.dumps(v,sort_keys=True,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode()
+ def canonical(v):return json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+ class Plan:
+- def __init__(self,root=ROOT,selection_path=H+'selected-records-input-v2.json',continuity_inputs=None,decisions_path=DECISIONS):
++ def __init__(self,root=ROOT,selection_path=H+'selected-records-input-v1.json',continuity_inputs=None,decisions_path=DECISIONS):
+   self.root=Path(root).resolve();self.outputs={};self.selected_path=selection_path;self.continuity_inputs=continuity_inputs;self._continuity=None;self.decisions_path=decisions_path
+   need(type(decisions_path)is str and re.fullmatch(re.escape(H+'publication-decisions-v')+r'[1-9][0-9]*\.json',decisions_path),'Explicit root publication-decision revision required')
+   match=re.fullmatch(re.escape(H+'selected-records-input-v')+r'([1-9][0-9]*)\.json',selection_path)
+-  need(match is not None and int(match[1])>=2,'Explicit current root selection must be version2 or later')
++  need(match is not None and int(match[1])>=1,'Explicit current root selection must be positive integer version')
+  def continuity_path(self,role):
+   stems={'validation':'validation','complete_binding_supplement':'complete-binding-supplement','residual_decisions':'residual-decisions-advisory','residual_handoff':'residual-handoff-advisory','local_debt_lifecycle':'local-debt-lifecycle-advisory','successor_test_portfolio':'successor-test-portfolio','current_parent_passes':'parent-substantive-passes','source_followups':'source-followups','source_action_addenda':'source-action-addenda','successor_preservation':'successor-preservation'}
+   need(role in stems,'Unknown continuity input role')
+   if self._continuity is None:
+    need(type(self.continuity_inputs)is str and re.fullmatch(re.escape(C+'advisory-packet-v')+r'[1-9][0-9]*\.json',self.continuity_inputs),'Explicit continuity advisory version map required')
+    data=self.read(self.continuity_inputs)
+-   need(data['schema']in ('Theory395ContinuityFinalAdvisory-v1','Theory395ContinuityFinalAdvisory-v2')and data['status']=='PASS-ADVISORY','Unrecognized/unpassed current continuity advisory')
++   need(data['schema']in ('Theory396ContinuityFinalAdvisory-v1','Theory396ContinuityFinalAdvisory-v2')and data['status']=='PASS-ADVISORY','Unrecognized/unpassed current continuity advisory')
+    need(type(data['automatic_promotions'])is int and data['automatic_promotions']==0 and data['new_whole_binding_closures']==0,'Unexpected continuity authority')
+    need(data['root_selected']==self.pin(self.selected_path),'Continuity advisory is not based on this exact selected revision')
+    for key,stem in stems.items():
+@@ -42,17 +42,17 @@
+    self._continuity=data
+   return self._continuity[role]['path']
+  def path(self,p):
+-  need(type(p)is str and p and not Path(p).is_absolute() and '..'not in Path(p).parts,'Unsafe relative path')
+-  t=self.root/p;need(t.resolve().is_relative_to(self.root) and not t.is_symlink(),'Escaped/symlinked path');return t
++  need(type(p)is str and p and not Path(p).is_absolute() and '..'not in Path(p).parts and str(Path(p))==p,'Unsafe relative path')
++  t=self.root/p;need(t.resolve().is_relative_to(self.root) and t.resolve()==t and not t.is_symlink(),'Escaped/symlinked path');return t
+  def raw(self,p):return self.outputs[p]if p in self.outputs else self.path(p).read_bytes()
+  def read(self,p):
+   b=self.raw(p);return json.loads(gzip.decompress(b)if p.endswith('.gz')else b)
+  def pin(self,p):
+   b=self.raw(p);return dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
+  def check(self,ref):
+-  need(type(ref)is dict and {'path','bytes','sha256'}<=ref.keys(),'Malformed pin');need(self.pin(ref['path'])=={k:ref[k]for k in ('path','bytes','sha256')},'Changed pin '+ref['path'])
++  need(type(ref)is dict and {'path','bytes','sha256'}<=ref.keys(),'Malformed pin');need(type(ref['bytes'])is int and ref['bytes']>=0 and type(ref['sha256'])is str and re.fullmatch(r'[0-9a-f]{64}',ref['sha256']) and self.pin(ref['path'])=={k:ref[k]for k in ('path','bytes','sha256')},'Changed pin '+ref['path'])
+  def write(self,p,v):
+-  need(p.startswith(H)or p=='atlas-deltas/theory395/checked-source-services-v1.json','Output outside admission serialization boundary')
++  need((p.startswith(H) and Path(p).parent==Path(H))or p=='atlas-deltas/theory396/checked-source-services-v1.json','Output outside admission serialization boundary')
+   b=encode(v);need(len(b)<100000000,'Output too large')
+   need(p not in self.outputs or self.outputs[p]==b,'Conflicting planned output')
+   need(not self.path(p).exists() or self.path(p).read_bytes()==b,'Immutable output already differs: '+p)
+@@ -69,42 +69,45 @@
+     with os.fdopen(fd,'wb')as out:out.write(b);out.flush();os.fsync(out.fileno())
+     os.link(tmp,target)
+    finally:os.unlink(tmp)
+- def summary(self):return dict(schema='Theory395AuthorizedInputPlan-v2',status='PREVIEW-ONLY',automatic_promotions=0,mathematics_inferred=False,outputs=[self.pin(p)for p in self.outputs],root_apply_required=True,selected_input=self.pin(self.selected_path),publication_decisions=self.pin(self.decisions_path),continuity_input_map=self.pin(self.continuity_inputs)if self.continuity_inputs else None)
++ def summary(self):return dict(schema='Theory396AuthorizedInputPlan-v2',status='PREVIEW-ONLY',automatic_promotions=0,mathematics_inferred=False,outputs=[self.pin(p)for p in self.outputs],root_apply_required=True,selected_input=self.pin(self.selected_path),publication_decisions=self.pin(self.decisions_path),continuity_input_map=self.pin(self.continuity_inputs)if self.continuity_inputs else None)
+ def authority(j,label):need(j.get('root_adjudicated')is True and type(j.get('automatic_promotions'))is int and j['automatic_promotions']==0,label+' lacks root authority')
+ def selection(p):
+  j=p.read(p.selected_path);authority(j,'Selection');rs=j['records'];need(len(rs)==74 and {r['ordinal']for r in rs}==set(range(1,75)) and len({r['id']for r in rs})==74,'Exactly74 unique scoped records required')
+  for r in rs:need(r['record_kind']=='scoped-result'and r['root_adjudicated']is True and r['automatic_promotions']==0 and r['full_parent_closed']is False and not r.get('native_ports')and not r.get('semantic_executable'),'Unexpected authority or record kind')
+  return rs
+ def decisions(p):
+- j=p.read(p.decisions_path);authority(j,'Explicit publication decisions');return j
++ j=p.read(p.decisions_path);authority(j,'Explicit publication decisions')
++ need(type(j.get('new_checked_services'))is int and j['new_checked_services']==3,'Explicit three-service root decision required')
++ need(type(j.get('first_work_number'))is int and j['first_work_number']==42135,'Explicit current first work number required')
++ return j
+ 
+ def prepare_inputs(p):
+  d=decisions(p);rows=selection(p);ids={r['id']for r in rows}
+- groups=d['work_groups'];need(len(groups)==13 and sorted(g['number']for g in groups)==list(range(42122,42135)),'Work range differs')
++ groups=d['work_groups'];need(len(groups)==13 and sorted(g['number']for g in groups)==list(range(42135,42148)),'Work range differs')
+  need(sorted(rid for g in groups for rid in g['record_ids'])==sorted(ids),'Every current record must belong to exactly one work')
+  need(set(d['families'])==ids and set(d['families'].values())<=ids,'Invalid mathematical family quotient')
+  coords=d['coordinates'];need(len(coords)==len({x[0]for x in coords})and all(len(x)==3 and x[1]in ids and isinstance(x[2],dict)and x[2]for x in coords),'Malformed coordinates')
+  for ref in d['reviews']+d['lane_advisories']:p.check(ref)
+  need(d['reviews']and d['lane_advisories'],'Fresh reviews required')
+  p.pin(H+'mathematical-adjudication-v1.md')
+- p.write(H+'reviewed-mathematics-freeze-v1.json',dict(schema='Theory395ReviewedMathematicsFreeze-v1',root_adjudicated=True,automatic_promotions=0,selected=p.pin(p.selected_path),reviews=d['reviews'],lane_advisories=d['lane_advisories'],root_derivations=p.pin(H+'mathematical-adjudication-v1.md'),root_decisions=p.pin(p.decisions_path)))
+- p.write(H+'scoped-math-admission-v1.json',dict(schema='RootScopedMathematicsAdmission-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,status='ADMITTED-SCOPED-WITH-GUARDS',record_count=74,new_checked_services=2,new_native_rules=0,new_native_interfaces=0,new_whole_binding_closures=0,selected=p.pin(p.selected_path),root_mathematics=p.pin(H+'mathematical-adjudication-v1.md')))
+- oldref=p.read('campaign-code/theory394/root/publication-contract-v1.json')['reviewed_record_qualifications'];p.check(oldref);old=p.read(oldref['path'])
++ p.write(H+'reviewed-mathematics-freeze-v1.json',dict(schema='Theory396ReviewedMathematicsFreeze-v1',root_adjudicated=True,automatic_promotions=0,selected=p.pin(p.selected_path),reviews=d['reviews'],lane_advisories=d['lane_advisories'],root_derivations=p.pin(H+'mathematical-adjudication-v1.md'),root_decisions=p.pin(p.decisions_path)))
++ p.write(H+'scoped-math-admission-v1.json',dict(schema='RootScopedMathematicsAdmission-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,status='ADMITTED-SCOPED-WITH-GUARDS',record_count=74,new_checked_services=3,new_native_rules=0,new_native_interfaces=0,new_whole_binding_closures=0,selected=p.pin(p.selected_path),root_mathematics=p.pin(H+'mathematical-adjudication-v1.md')))
++ oldref=p.read('campaign-code/theory395/root/publication-contract-v1.json')['reviewed_record_qualifications'];p.check(oldref);old=p.read(oldref['path'])
+  q={k:v for k,v in old.items()if k not in ['previous_revision','previous_qualifications','current_qualification_admission','current_selection']}
+- q.update(campaign='Theory395',previous_qualifications=oldref,current_qualification_admission=p.pin(H+'mathematical-adjudication-v1.md'),current_selection=p.pin(p.selected_path))
++ q.update(campaign='Theory396',previous_qualifications=oldref,current_qualification_admission=p.pin(H+'mathematical-adjudication-v1.md'),current_selection=p.pin(p.selected_path))
+  p.write(H+'reviewed-record-receiver-qualifications-v1.json',q)
+  eff=d['effort_rows'];total=sum(Fraction(str(e['total']))for e in eff);protected=sum(Fraction(str(e['protected']))for e in eff)
+  need(total>0 and protected/total>=Fraction(1,4),'Paper-to-execution floor unmet')
+  for e in eff:
+   need(0<=Fraction(str(e['protected']))<=Fraction(str(e['total'])),'Invalid effort row')
+   if e['evidence']is not None:p.check(e['evidence'])
+- p.write(H+'paper-execution-effort-v1.json',dict(schema='Theory395PaperExecutionEffort-v1',status='PASS',automatic_promotions=0,total_substantive_units=str(total),protected_implementation_units=str(protected),protected_fraction=str(protected/total),minimum='1/4',unit='Root retrospective normalized substantive research and implementation estimate; not measured elapsed time or independent samples.',rows=eff,root_decisions=p.pin(p.decisions_path),exclusions=['Reading or pinning alone','Administrative serialization','Unchanged replay','Duplicate producer or consumer effort','Companion receipts as independent families'],native_new_constructors=0,separately_callable_checkers=2,written_results_remain_separate=True))
+- source=copy.deepcopy(d['source_context']);need(source['literal_source_actions']==46 and source['additional_source_followups']==20 and source['inherited_supplemental_prefix']==18,'Source counts differ')
++ p.write(H+'paper-execution-effort-v1.json',dict(schema='Theory396PaperExecutionEffort-v1',status='PASS',automatic_promotions=0,total_substantive_units=str(total),protected_implementation_units=str(protected),protected_fraction=str(protected/total),minimum='1/4',unit='Root retrospective normalized substantive research and implementation estimate; not measured elapsed time or independent samples.',rows=eff,root_decisions=p.pin(p.decisions_path),exclusions=['Reading or pinning alone','Administrative serialization','Unchanged replay','Duplicate producer or consumer effort','Companion receipts as independent families'],native_new_constructors=0,separately_callable_checkers=3,written_results_remain_separate=True))
++ source=copy.deepcopy(d['source_context']);need(source['literal_source_actions']==46 and type(source['additional_source_followups']) is int and source['additional_source_followups']>=20 and source['inherited_supplemental_prefix']==20,'Source counts differ')
+  source['paper_execution_effort_receipt']=H+'paper-execution-effort-v1.json'
+  halo=d['halo'];need(set(halo['clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}and halo['hard_gates']==15 and halo['hard_gates_closed']==0,'Benchmark authority differs')
+- p.write(H+'record-assembly-input-v1.json',dict(schema='Theory395RootRecordAssembly-v1',root_adjudicated=True,automatic_promotions=0,families=d['families'],work_groups=groups,source_context=source,halo=halo))
+- p.write(H+'coordinate-specs-v1.json',dict(schema='Theory395CoordinateSpecifications-v1',root_adjudicated=True,automatic_promotions=0,coordinates=coords))
+- p.write(H+'publication-contract-v1.json',dict(root_adjudicated=True,automatic_promotions=0,record_count=74,coordinate_count=len(coords),work_count=13,first_work_number=42122,new_checked_services=2,new_native_rules=0,new_native_interfaces=0,new_exact_local_discharges=0,current_historical_pending_records=245,scoped_math_admission=p.pin(H+'scoped-math-admission-v1.json'),reviewed_record_qualifications=p.pin(H+'reviewed-record-receiver-qualifications-v1.json'),mathematical_adjudication=p.pin(H+'mathematical-adjudication-v1.md'),coordinate_specification=p.pin(H+'coordinate-specs-v1.json')))
++ p.write(H+'record-assembly-input-v1.json',dict(schema='Theory396RootRecordAssembly-v1',root_adjudicated=True,automatic_promotions=0,families=d['families'],work_groups=groups,source_context=source,halo=halo))
++ p.write(H+'coordinate-specs-v1.json',dict(schema='Theory396CoordinateSpecifications-v1',root_adjudicated=True,automatic_promotions=0,coordinates=coords))
++ p.write(H+'publication-contract-v1.json',dict(root_adjudicated=True,automatic_promotions=0,record_count=74,coordinate_count=len(coords),work_count=13,first_work_number=42135,new_checked_services=3,new_native_rules=0,new_native_interfaces=0,new_exact_local_discharges=0,current_historical_pending_records=245,scoped_math_admission=p.pin(H+'scoped-math-admission-v1.json'),reviewed_record_qualifications=p.pin(H+'reviewed-record-receiver-qualifications-v1.json'),mathematical_adjudication=p.pin(H+'mathematical-adjudication-v1.md'),coordinate_specification=p.pin(H+'coordinate-specs-v1.json')))
+ 
+ def prepare_continuity(p):
+  rows=selection(p);byid={r['id']:r for r in rows};decisions(p);authority_note=p.pin(H+'continuity-authority-v1.md')
+@@ -123,29 +126,39 @@
+  hand=p.read(p.continuity_path('residual_handoff'));hand.update(root_adjudicated=True,adjudicated_by='root',root_adjudication_required=False,root_residual_decision=p.pin(H+'root-residual-decisions-v1.json'),previous_advisory=p.pin(p.continuity_path('residual_handoff')));p.write(H+'residual-handoff-v1.json',hand)
+  life=p.read(p.continuity_path('local_debt_lifecycle'));need(len(life['new_completed_scoped_clauses'])==74,'Scoped clause count differs');life['new_completed_scoped_clause_records']=life['new_completed_scoped_clauses'];life['new_completed_scoped_clauses']=74
+  life.update(adjudicated_by='root',root_adjudicated=True,root_adoption_required=False,root_mathematical_adjudication=p.pin(H+'mathematical-adjudication-v1.md'),previous_advisory=p.pin(p.continuity_path('local_debt_lifecycle')))
+- old=p.read('campaign-code/theory394/root/local-debt-lifecycle-v1.json');need(life['completed_bindings']==old['completed_bindings'] and len(life['completed_bindings'])==94,'Historical completed inputs changed');p.write(H+'local-debt-lifecycle-v1.json',life)
++ old=p.read('campaign-code/theory395/root/local-debt-lifecycle-v1.json');need(life['completed_bindings']==old['completed_bindings'] and len(life['completed_bindings'])==94,'Historical completed inputs changed');p.write(H+'local-debt-lifecycle-v1.json',life)
+  port=p.read(p.continuity_path('successor_test_portfolio'));need(len(port['tests'])==74,'Complete successor count differs');port.update(root_adjudicated=True,adjudicated_by='root',root_adoption_required=False,previous_advisory=p.pin(p.continuity_path('successor_test_portfolio')),current_root_qualified_records=p.pin(p.selected_path),root_continuity_decision=authority_note);p.write(H+'successor-test-portfolio-v1.json',port)
+- p.write(H+'local-binding-completion-v1.json',dict(schema='Theory395RootLocalBindingCompletion-v1',adjudicated_by='root',root_adjudicated=True,automatic_promotions=0,broad_parents_pending=63,completed_bindings=[],evidence=[p.pin(H+'complete-receiver-coverage-v1.json'),p.pin(H+'mathematical-adjudication-v1.md'),authority_note],full_parent_closed=False,historical_contexts_preserved=5307,independent_binding_experiments=0,new_completed_inputs=94,new_whole_binding_closures=0,old_completed_inputs=94,prospective_binding_investigations=2290,reason='74 scoped clauses are inputs; all2290 registered whole predicates remain pending under the root continuity decision.',record_ids=[],remaining_broader_questions_retained=True,successor_operative_bindings=2290,successor_operative_facets=556))
+- p.write(H+'input-versions-v1.json',dict(schema='Theory395RootInputVersions-v1',root_adjudicated=True,automatic_promotions=0,inputs={k:p.pin(p.selected_path if k=='selected_records'else H+stem+'-v1.json')for k,stem in ROLES.items()}))
++ p.write(H+'local-binding-completion-v1.json',dict(schema='Theory396RootLocalBindingCompletion-v1',adjudicated_by='root',root_adjudicated=True,automatic_promotions=0,broad_parents_pending=63,completed_bindings=[],evidence=[p.pin(H+'complete-receiver-coverage-v1.json'),p.pin(H+'mathematical-adjudication-v1.md'),authority_note],full_parent_closed=False,historical_contexts_preserved=5307,independent_binding_experiments=0,new_completed_inputs=94,new_whole_binding_closures=0,old_completed_inputs=94,prospective_binding_investigations=2290,reason='74 scoped clauses are inputs; all2290 registered whole predicates remain pending under the root continuity decision.',record_ids=[],remaining_broader_questions_retained=True,successor_operative_bindings=2290,successor_operative_facets=556))
++ p.write(H+'input-versions-v1.json',dict(schema='Theory396RootInputVersions-v1',root_adjudicated=True,automatic_promotions=0,inputs={k:p.pin(p.selected_path if k=='selected_records'else H+stem+'-v1.json')for k,stem in ROLES.items()}))
+ 
+ def prepare_checked_services(p):
+- decisions(p);selection(p);runtime=p.read(D+'review-runtime/review-v1.json')
+- need(runtime['status']=='PASS'and runtime['new_services']==2 and runtime['automatic_promotions']==0,'Runtime review differs')
+- path=D+'review-runtime/proposed-service-registry-v1.json';p.check(runtime['candidate_registry']);need(runtime['candidate_registry']==p.pin(path),'Wrong candidate registry')
+- reg=p.read(path);old=p.read('atlas-deltas/theory394/checked-source-services-v1.json');need(len(old['services'])==190 and reg['services'][:190]==old['services'] and len(reg['services'])==192 and len({x['id']for x in reg['services']})==192,'Checked service prefix/count differs')
+- reg.update(schema='CheckedSourceServiceRegistry-v2',root_adjudicated=True,candidate_registry=p.pin(path));regpath='atlas-deltas/theory395/checked-source-services-v1.json';p.write(regpath,reg)
+- p.write(H+'checked-service-admission-v1.json',dict(schema='CheckedSourceServiceAdmission-v1',adjudicated_by='root',automatic_promotions=0,status='ADMITTED-CHECKED-INSTANCES',registry=p.pin(regpath),runtime_validation=p.pin(D+'review-runtime/review-v1.json'),new_native_ports=0,decisions=[dict(id=r['id'],record_sha256=sha256(canonical(r)).hexdigest(),authority='Inherited exact checked contract'if i<190 else'Receiver-local separately callable checker; source guards and original-receiver limitations retained; no native composition.',full_parent_closed=False,native_ports=0)for i,r in enumerate(reg['services'])]))
++ d=decisions(p);selection(p);review_ref=d['runtime_review']
++ need(type(review_ref)is dict and set(review_ref)=={'path','bytes','sha256'} and re.fullmatch(re.escape(D+'runtime-review/advisory-packet-v')+r'[1-9][0-9]*\.json',review_ref['path']),'Explicit exact runtime review required')
++ p.check(review_ref);runtime=p.read(review_ref['path'])
++ need(runtime['schema']=='Theory396CandidateRuntimeAdmissionReview-v1' and runtime['status']=='PASS' and type(runtime['automatic_promotions'])is int and runtime['automatic_promotions']==0,'Runtime review differs')
++ need(runtime['public_admission_performed']is False and runtime['registry_mutated']is False and runtime['admitted_native_ports']==0,'Prospective runtime authority differs')
++ ref=runtime['proposed_service_registry'];p.check(ref)
++ need(re.fullmatch(re.escape(D+'runtime-review/proposed-service-registry-v')+r'[1-9][0-9]*\.json',ref['path']),'Wrong candidate registry path')
++ contracts_ref=runtime['reviewed_contracts'];p.check(contracts_ref)
++ need(contracts_ref['path']==H+'candidate-service-contracts-v3.json','Runtime must review the corrected version3 contracts')
++ reg=p.read(ref['path']);old=p.read('atlas-deltas/theory395/checked-source-services-v1.json')
++ need(runtime['inherited_service_count']==192 and runtime['proposed_service_count']==195 and len(old['services'])==192 and reg['services'][:192]==old['services'] and len(reg['services'])==195 and len({x['id']for x in reg['services']})==195,'Checked service prefix/count differs')
++ for service in reg['services']:
++  need(type(service['automatic_promotions'])is int and service['automatic_promotions']==0 and service['native_source_port']is False,'Unexpected checked service authority')
++  for evidence in [service['implementation'],*service['dependencies'],*service['evidence']]:p.check(evidence)
++ reg.update(schema='CheckedSourceServiceRegistry-v2',root_adjudicated=True,candidate_registry=ref);regpath='atlas-deltas/theory396/checked-source-services-v1.json';p.write(regpath,reg)
++ p.write(H+'checked-service-admission-v1.json',dict(schema='CheckedSourceServiceAdmission-v1',adjudicated_by='root',automatic_promotions=0,status='ADMITTED-CHECKED-INSTANCES',registry=p.pin(regpath),runtime_validation=review_ref,new_native_ports=0,decisions=[dict(id=r['id'],record_sha256=sha256(canonical(r)).hexdigest(),authority='Inherited exact checked contract'if i<192 else'Receiver-local separately callable checker; source guards and original-receiver limitations retained; no native composition.',full_parent_closed=False,native_ports=0)for i,r in enumerate(reg['services'])]))
+ 
+ def prepare_source_growth(p):
+  d=decisions(p);rows=selection(p);byord={r['ordinal']:r for r in rows}
+- oldp=p.read('campaign-code/theory394/root/successor-test-portfolio-v1.json');newp=p.read(H+'successor-test-portfolio-v1.json');oldsrc=p.read(oldp['source_followups']['path']);newsrc=p.read(newp['source_followups']['path'])
+- need(newsrc['source_actions']==oldsrc['source_actions']and len(newsrc['source_actions'])==46 and newsrc['additional_source_followups'][:18]==oldsrc['additional_source_followups']and len(newsrc['additional_source_followups'])==20,'Source conservation differs')
+- newids={r['id']for r in newsrc['additional_source_followups'][18:]};need(set(d['source_growth_records'])==newids,'Explicit source growth decisions differ')
++ oldp=p.read('campaign-code/theory395/root/successor-test-portfolio-v1.json');newp=p.read(H+'successor-test-portfolio-v1.json');p.check(oldp['source_followups']);p.check(newp['source_followups']);oldsrc=p.read(oldp['source_followups']['path']);newsrc=p.read(newp['source_followups']['path'])
++ need(newsrc['source_actions']==oldsrc['source_actions']and len(newsrc['source_actions'])==46 and newsrc['additional_source_followups'][:20]==oldsrc['additional_source_followups']and len(oldsrc['additional_source_followups'])==20 and len(newsrc['additional_source_followups'])==d['source_context']['additional_source_followups'],'Source conservation differs')
++ newids={r['id']for r in newsrc['additional_source_followups'][20:]};need(len({r['id']for r in newsrc['additional_source_followups']})==len(newsrc['additional_source_followups']),'Duplicate supplemental source ID');need(set(d['source_growth_records'])==newids,'Explicit source growth decisions differ');need(all(type(n)is int and n in byord for n in d['source_growth_records'].values()),'Invalid explicit source record ordinal')
+  accepted=[]
+  for sid,n in d['source_growth_records'].items():
+   r=byord[n];matches=[t for t in newp['tests']if t['ordinal']==n];need(len(matches)==1,'Source successor missing');t=matches[0]
+   accepted.append(dict(id=sid,record_id=r['id'],successor_test_id=t['id'],evidence=[p.pin(H+'mathematical-adjudication-v1.md'),*r['evidence']]))
+- p.write(H+'source-growth-admission-v1.json',dict(schema='Theory395RootSourceGrowthAdmission-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,old_sources=oldp['source_followups'],new_sources=newp['source_followups'],accepted=accepted,reason=d['source_growth_reason']))
++ p.write(H+'source-growth-admission-v1.json',dict(schema='Theory396RootSourceGrowthAdmission-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,old_sources=oldp['source_followups'],new_sources=newp['source_followups'],accepted=accepted,reason=d['source_growth_reason']))
+ 
+ def prepare_services(p):
+  prepare_checked_services(p);prepare_source_growth(p)

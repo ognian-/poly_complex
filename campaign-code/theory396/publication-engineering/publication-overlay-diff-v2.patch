@@ -1,0 +1,134 @@
+--- campaign-code/theory396/publication-prep/assemble_records_v11.py
++++ campaign-code/theory396/publication-engineering/publication-prep-v2/assemble_records_v11.py
+@@ -7,7 +7,7 @@
+ from pathlib import Path
+ from hashlib import sha256
+ import gzip,json
+-R=Path(__file__).resolve().parents[3]
++R=Path(__file__).resolve().parents[4]
+ D='campaign-code/theory396/'
+ from campaign_context_v1 import load_capture
+ capture=load_capture()
+@@ -45,7 +45,7 @@
+ # Root supplied claims and exact references are required, never generated from titles.
+ for ref in [*reviews,*a['lane_advisories'],*source['phase_evidence'],*halo['conditioned']]:
+  assert pin(ref['path'])=={k:ref[k] for k in ('path','bytes','sha256')},ref
+-trajectory=read(D+'review-runtime/trajectory/evaluation-v1.json')
++trajectory=read(D+'trajectory-policy/evaluation-v1.json')
+ assert trajectory['status']=='PASS' and trajectory['automatic_promotions']==0
+ assert not trajectory['training_performed'] and not trajectory['learned_model_used']
+ # V5: distinguish the supporting Euler engine from the current dispatcher.
+@@ -148,8 +148,8 @@
+  runtime.update(raw_field_qualification=scope['current_receiver_scope'],source=qualification_ref,automatic_promotions=0)
+  return trajectory,runtime
+ 
+-qualification_ref=pin(D+'review-runtime/trajectory/publication-qualification-v1.json')
+-trajectory,qualified_runtime=qualify_trajectory_display(trajectory,pin(D+'review-runtime/trajectory/evaluation-v1.json'),read(qualification_ref['path']),qualification_ref)
++qualification_ref=pin(D+'trajectory-policy/publication-qualification-v2.json')
++trajectory,qualified_runtime=qualify_trajectory_display(trajectory,pin(D+'trajectory-policy/evaluation-v1.json'),read(qualification_ref['path']),qualification_ref)
+ required_trajectory_keys={'training_effective_sample_size','canonical_mathematical_families','temporal_holdout','whole_lineage_holdout','policy_results','leakage_audit','useful_partial_constructions','bounded_no_path','comparison_limit'}
+ assert required_trajectory_keys<=trajectory.keys(),('Missing trajectory inputs',required_trajectory_keys-trajectory.keys())
+ assert trajectory['training_effective_sample_size']==0,'This assembly is evaluation-only'
+@@ -178,7 +178,7 @@
+ payload=dict(schema='CanonicalTrajectoryReferences-v1',parent=pin('campaign-code/theory395/trajectory/manifest-v1.json'),rows=rows,automatic_promotions=0)
+ ref=freeze(D+'trajectory/canonical-references-v1.json.gz',gzip.compress(json.dumps(payload,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode(),mtime=0),raw=True)
+ model=freeze(D+'trajectory/model-card-v1.json',dict(schema='AtlasTrajectorySynthesisEvaluation-v1',
+- current_evaluation=pin(D+'review-runtime/trajectory/evaluation-v1.json'),publication_qualification=qualification_ref,qualified_runtime_scope=qualified_runtime,reference_only_rows=len(rows),
++ current_evaluation=pin(D+'trajectory-policy/evaluation-v1.json'),publication_qualification=qualification_ref,qualified_runtime_scope=qualified_runtime,reference_only_rows=len(rows),
+  reference_mathematical_families=len(set(families.values())),admissible_training_ESS=trajectory['training_effective_sample_size'],
+  evaluated_mathematical_families=trajectory['canonical_mathematical_families'],readiness_gate=False,training=False,learned_inference=False,RL=False,return_conditioning=False,
+  temporal_holdouts=trajectory['temporal_holdout'],whole_lineage_holdouts=trajectory['whole_lineage_holdout'],
+@@ -186,6 +186,6 @@
+  useful_partials=trajectory['useful_partial_constructions'],bounded_no_path=trajectory['bounded_no_path'],
+  comparison_limit=trajectory['comparison_limit'],ranking_gain_claimed=False,automatic_promotions=0))
+ freeze(D+'trajectory/manifest-v1.json',dict(schema='Theory396TrajectoryEvaluationManifest-v1',parent=pin('campaign-code/theory395/trajectory/manifest-v1.json'),
+- dataset=ref,model_card=model,actual_evaluation=pin(D+'review-runtime/trajectory/evaluation-v1.json'),publication_qualification=qualification_ref,qualified_runtime_scope=qualified_runtime,
++ dataset=ref,model_card=model,actual_evaluation=pin(D+'trajectory-policy/evaluation-v1.json'),publication_qualification=qualification_ref,qualified_runtime_scope=qualified_runtime,
+  ESS=trajectory['training_effective_sample_size'],readiness_gate=False,automatic_promotions=0,status='REFERENCE-AND-ACTUAL-TYPED-ENVIRONMENT-EVALUATION; NO-TRAINING'))
+ print(json.dumps(dict(status='ASSEMBLED',works=len(works),references=len(rows),families=len(set(families.values())),training_ESS=0)))
+--- campaign-code/theory396/publication-prep/campaign_context_v1.py
++++ campaign-code/theory396/publication-engineering/publication-prep-v2/campaign_context_v1.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ from hashlib import sha256
+ import json,re
+-ROOT=Path(__file__).resolve().parents[3]
++ROOT=Path(__file__).resolve().parents[4]
+ CAMPAIGN=396
+ PREVIOUS=395
+ CAPTURE='campaign-code/theory396/prep/predecessor-capture-v1.json'
+--- campaign-code/theory396/publication-prep/finalize_continuity_v6.py
++++ campaign-code/theory396/publication-engineering/publication-prep-v2/finalize_continuity_v6.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+-R=Path(__file__).resolve().parents[3]
++R=Path(__file__).resolve().parents[4]
+ from publication_io_v1 import read, pin, freeze, data, compact, canon, raw_bytes, exists, require_runner, stage_ledger
+ require_runner()
+ from input_versions_v1 import input_path
+--- campaign-code/theory396/publication-prep/input_versions_v1.py
++++ campaign-code/theory396/publication-engineering/publication-prep-v2/input_versions_v1.py
+@@ -8,7 +8,7 @@
+ import json
+ import re
+ 
+-ROOT = Path(__file__).resolve().parents[3]
++ROOT = Path(__file__).resolve().parents[4]
+ CAMPAIGN = 396
+ MAP = f'campaign-code/theory{CAMPAIGN}/root/input-versions-v1.json'
+ ROLE_STEMS = {
+--- campaign-code/theory396/publication-prep/preflight_v4.py
++++ campaign-code/theory396/publication-engineering/publication-prep-v2/preflight_v4.py
+@@ -18,8 +18,8 @@
+ REQUIRED = [D+'root/'+name for name in ROOT_INPUTS] + [
+     'theory396-baseline.json', 'atlas-deltas/theory396/checked-source-services-v1.json',
+     D+'execution-scope-v1.json',
+-    D+'root/manual-input-v1.md', D+'review-runtime/review-v1.json',
+-    D+'review-runtime/trajectory/evaluation-v1.json', D+'blind/advisory-v1.json',
++    D+'root/manual-input-v1.md', D+'runtime-review/advisory-packet-v2.json',
++    D+'trajectory-policy/evaluation-v1.json', D+'blind/advisory-v1.json',
+     D+'root/blind-adjudication-v1.json', D+'root/continuity-change-reason-v1.txt',
+     D+'root/successor-primary-frontier-v1.txt']
+ 
+@@ -172,7 +172,7 @@
+                       ('current_manual',capture['current_manual']['path']),
+                       ('coordinates','theory395-coordinate-delta.json')]:
+         require(baseline[key]==pin(path), 'Baseline path/version differs: '+key)
+-    runtime=read(D+'review-runtime/review-v1.json')
++    runtime=read(D+'runtime-review/advisory-packet-v2.json')
+     require(runtime['status']=='PASS' and runtime.get('automatic_promotions')==0, 'Independent runtime review did not pass')
+     if stage=='publish':
+         for alias,parent in [('search-current.json',capture['current_search']['path']),('search-manual.md',capture['current_manual']['path'])]:
+--- campaign-code/theory396/publication-prep/publication_io_v1.py
++++ campaign-code/theory396/publication-engineering/publication-prep-v2/publication_io_v1.py
+@@ -11,7 +11,7 @@
+ import os
+ import tempfile
+ 
+-ROOT = Path(__file__).resolve().parents[3]
++ROOT = Path(__file__).resolve().parents[4]
+ LEDGER = 'discovery-frontier/commitments-v1.jsonl'
+ CAP = 100_000_000
+ ACTIVE = False
+--- campaign-code/theory396/publication-prep/publish_scoped_math_v9.py
++++ campaign-code/theory396/publication-engineering/publication-prep-v2/publish_scoped_math_v9.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ from hashlib import sha256
+ import copy,json,sys
+-ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT/'apoly'))
++ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT/'apoly'))
+ from federated_atlas import manifest_chain, canonical as atlas_canonical
+ from theory253_global_index import grammar_chain
+ 
+@@ -80,7 +80,7 @@
+ assert read(input_path('residual_decisions'))['root_adjudicated']
+ assert read('campaign-code/theory396/root/complete-receiver-coverage-v1.json')['root_adjudicated']
+ # Preflight all publication inputs before creating immutable output.
+-for p in [NOTE,COORD,'campaign-code/theory396/root/manual-input-v1.md',input_path('local_debt_lifecycle'),input_path('residual_handoff'),'campaign-code/theory396/review-runtime/review-v1.json']:
++for p in [NOTE,COORD,'campaign-code/theory396/root/manual-input-v1.md',input_path('local_debt_lifecycle'),input_path('residual_handoff'),'campaign-code/theory396/runtime-review/advisory-packet-v2.json']:
+  assert exists(p),p
+ coord_specs=read(COORD)['coordinates']
+ assert len({row[0] for row in coord_specs})==len(coord_specs)==contract['coordinate_count'],'Coordinate count or duplicate label'

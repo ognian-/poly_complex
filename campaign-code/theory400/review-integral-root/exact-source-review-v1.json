@@ -1,0 +1,55 @@
+{
+  "automatic_promotions": 0,
+  "mirror_mutations": 0,
+  "read_utc": "2026-10-13T21:56:56.663121+00:00",
+  "schema": "Theory400IntegralRootSourceReview-v1",
+  "sources": [
+    {
+      "bytes": 45508,
+      "path": "../poly-assist/sources/arxiv/2609.21271v1/source/schur-nco-bridge.tex",
+      "read_windows": [
+        {
+          "first": 122,
+          "last": 143,
+          "text": "\n\\section{Block inversion}\n\nFix a vector $u$ and a cluster $i$. Block inversion of $\\Sigma$ on the\npartition $(I_i,-i)$ gives \\cite[App.~A]{cotton2024schur}\n\\begin{equation}\n  \\big(\\Sigma^{-1}u\\big)_{I_i}\n  \\;=\\; \\big(\\Sigma^{c}_{ii}\\big)^{-1} b_i,\n  \\label{eq:blockinv}\n\\end{equation}\nwhere\n\\begin{equation}\n  \\Sigma^{c}_{ii} = \\Sigma_{ii}-\\Sigma_{i,-i}\\Sigma_{-i,-i}^{-1}\\Sigma_{-i,i},\n  \\qquad\n  b_i = u_{I_i}-\\Sigma_{i,-i}\\Sigma_{-i,-i}^{-1}u_{-i} .\n  \\label{eq:complement}\n\\end{equation}\nFor a positive-definite $Q$ and a vector $b$ we call $Q^{-1}b$ a\n\\emph{generalized minimum-variance direction}. Up to scale it minimizes\n$x^\\top Qx$ subject to $b^\\top x=1$, which is ordinary minimum variance only\nwhen $b=\\ones$.\n"
+        },
+        {
+          "first": 384,
+          "last": 392,
+          "text": "\\begin{remark}[Relation to the tree]\nSchur complements compose: the complement of a complement is the complement\nagainst the union. So at $\\gamma=1$ the recursion of\n\\cite{cotton2024schur}, run down any tree whose leaves are the clusters\nand stopped there, hands each cluster the pair \\eqref{eq:complement}. The\nflat construction and the iterated one agree at the right end. They differ\nin the interior, because the tree damps at every split and the damping\ncompounds along the path, while \\eqref{eq:pair} damps each cluster once\nagainst all the other knots."
+        }
+      ],
+      "review_findings": "Block inverse explicitly transforms both covariance block and RHS. Complements compose. Apply only finite linear algebra, no portfolio optimality or box-constrained transfer.",
+      "sha256": "2b59a51e198adae6503e6a31bf58284dca0b66853c556fd269d5d0f77a003873",
+      "source_reading_only_credit": 0
+    },
+    {
+      "bytes": 21908,
+      "path": "../poly-assist/sources/arxiv/2609.20556v1/source/conditional_dpp.tex",
+      "read_windows": [
+        {
+          "first": 1,
+          "last": 23,
+          "text": "\\section{Conditional DPP for CSSP}\n\\label{sec:conditional_dpp}\nIn this section, we introduce conditional determinantal point processes (conditional DPPs), defined as random index subsets conditioned on the presence of another subset. We show how conditional DPPs can be employed within several CSSP algorithms to extend an existing column selection while preserving the columns already chosen. This setting arises naturally when certain columns must be selected in advance because of prior knowledge or application constraints, such as mandatory features in machine learning, already deployed sensors in sensor placement, or labeled samples in active learning. In particular, we combine conditional DPP and ARP and obtain a new algorithm, called multi-stage ARP. We prove that multi-stage ARP inherits the approximation guarantees of ARP. The resulting analysis reveals a connection between global DPP-based sampling strategies and some greedy algorithms.\n\n\\subsection{Conditional DPP for CSSP}\nMany column subset selection algorithms such as uniform sampling, volume sampling, ARP sampling and strong rank-revealing QR are designed as one-shot procedures:\nafter selecting an index subset $S$, they do not naturally support augmenting the set of\nchosen columns while preserving the previous selection. Conditional DPPs enable these algorithms to be extended incrementally while preserving previously selected columns. Suppose that a subset $S$ has already been selected by some strategy. Let $K\\in \\Rnn$ be a DPP kernel, one can sample additional indices by:\n\\be\nU\\sim \\mathrm{DPP}(K)\\mid S\\subset U.\n\\ee\nSuch a DPP with a constraint that the random index subset $U$ must contain some elements is called a conditional DPP. A classical result in DPP theory \\cite{kulesza2012dpp} states that a conditional DPP is equivalent to another DPP whose kernel is given by the Schur complement:\n\\be\n\\widetilde K = K - K(:,S)K(S,S)^{-1}K(S,:).\n\\ee\nOne can sample $T\\sim \\mathrm{DPP}(\\widetilde K)$ and then let $U = S\\cup T$.\n\nConditional DPP sampling can be used as a post-processing step after an initial subset $S$ has been selected by any CSSP method, such as uniform sampling, CPQR, or leverage-score sampling. It selects additional indices from the DPP conditioned on retaining all indices of $S$. In this work, we combine conditional DPP and ARP. Since ARP is equivalent to sampling from a projection DPP, the kernel needed by conditional DPP can be build from that of projection DPP. We refer to the proposed algorithm as Conditional Adaptive Randomized Pivoting(CARP), which is presented in Algorithm~\\ref{alg:CARP}.\n\n\\begin{algorithm}[H]\n\\caption{Conditional Adaptive Randomized Pivoting (CARP)}\n\\label{alg:CARP}\n\\begin{algorithmic}[1]"
+        }
+      ],
+      "review_findings": "Displayed Schur kernel samples additional T, then U=S union T. Selected deterministic sites must be restored for full conditional kernel. The positive join is receiver-local and is not asserted by this source.",
+      "sha256": "7d8fbbc68ab2df5093b044e308437f74de588e021ecbb6ee1b7853c6fd56777c",
+      "source_reading_only_credit": 0
+    },
+    {
+      "bytes": 68314,
+      "path": "../poly-assist/sources/arxiv/1212.4375/source/body.tex",
+      "read_windows": [
+        {
+          "first": 208,
+          "last": 242,
+          "text": "The proof of this proposition is in section~\\ref{sec_proof_lumpability}. We investigate lumpings, where the lumped process is $\\ClassKMarkov$:\n\n\\begin{Def}[Extension of~{\\cite[Def.~6.3.1]{Kemeny_Snell__FiniteMarkovChains__Springer_1976}}]\\label{def:klump}\nA lumping $\\Lumping$ of a stationary \\NameMarkov{} chain is \\emph{weakly $k$-lumpable}, iff $Y$ is $\\ClassKMarkov$. It is \\emph{strongly $k$-lumpable}, iff this holds for each distribution of $X_0$ and the transition probabilities of $Y$ are independent of this distribution.\n\\end{Def}\n\nA direct expression of the entropy rate of the lumped process $Y$ is intrinsically complicated~\\cite{Blackwell__TheEntropyOfFunctionsOfFiniteStateMarkovChains__CAS_1957}. See section~\\ref{sec_blackwell}. However, there are asymptotically tight, monotone decreasing, upper and lower bounds:\n\n\\begin{Lem}[{\\cite[Thm.~4.5.1,~pp.~86]{Cover_Thomas__ElementsOfInformationTheory_Ed2__Wiley_2006}}]\n\\label{lem:ratebounds}\nIn our setup, we have:\n\\begin{equation}\\label{eq_ratebounds}\n \\ForAll n\\in\\NatNum:\\quad\n \\Entropy{Y_n|Y_{\\IntegerSet{n-1}},X_0}\n \\leq \\EntropyRate{Y}\n \\leq \\Entropy{Y_n|Y_{\\IntegerSet{0,n-1}}}\\,.\n\\end{equation}\n\\end{Lem}\n\nIn the stationary setting, equality on the rhs in~\\eqref{eq_ratebounds}, for $n=k$, together with proposition~\\ref{prop:ratetoMarkov} implies that $Y$ is $\\ClassKMarkov$, i.e. $\\Lumping$ is weakly $k$-lumpable. If there is also equality on the lhs in~\\eqref{eq_ratebounds}, for $n=k$, then knowledge of the distribution of $X_0$ delivers no additional information about $Y_k$. In other words, $Y$ is $\\ClassKMarkov$, for every starting distribution. Our second main results characterises higher-order lumpability:\n\n\\begin{Thm}\\label{thm:klump:equalities}\nThe following statements are equivalent:\n\\begin{subequations}\\label{eq:klump}\n\\begin{equation}\\label{eq:klump:boundsequal}\n \\Entropy{Y_k|Y_{\\IntegerSet{k-1}},X_0}=\\Entropy{Y_k|Y_{\\IntegerSet{0,k-1}}}\\,,\n\\end{equation}\n\\begin{equation}\\label{eq:klump:strong}\n X \\text{ is strongly $k$-lumpable.}\n\\end{equation}\n\\end{subequations}\n\\end{Thm}\nThe proof of theorem~\\ref{thm:klump:equalities} is in section~\\ref{sec_proof_lumpability}. We stress the fact that~\\eqref{eq:klump:boundsequal} is a condition only on the stationary setting, whereas~\\eqref{eq:klump:strong} deals with all starting distributions. Theorem~\\ref{thm:klump:equalities} is an information theoretic equivalent to \\NameGurvitsLedoux{}'s characterisation~\\cite[theorems~2~and~6]{Gurvits_Ledoux__MarkovPropertyForAFunctionOfAMarkovChain_ALinearAlgebraApproach} of $k$-lumpability via a linear algebraic description of invariant subspaces. A classic example~\\cite[pp.~139]{Kemeny_Snell__FiniteMarkovChains__Springer_1976} shows that weak $k$-lumpability alone is not sufficient for~\\eqref{eq:klump}. Moreover, the examples in figures~\\ref{fig:SESXCounterExample} (page~\\pageref{fig:SESXCounterExample}) and~\\ref{fig:SFSnotStrong} (page~\\pageref{fig:SFSnotStrong}) and example~\\ref{exam:strong2notSFS2} (page~\\pageref{exam:strong2notSFS2}) are strongly lumpable for some $k$ without satisfying the sufficient condition from section~\\ref{sec:sufficient}.\n\n%==============================================================================="
+        }
+      ],
+      "review_findings": "Strong k-lumpability quantifies over every initial law with same transition probabilities. Weak stationary statements cannot justify arbitrary initialized compression.",
+      "sha256": "9a593fc8fd01be74e0fa16f45409af3e248f81fba98cf0792f6ee86173dab8c4",
+      "source_reading_only_credit": 0
+    }
+  ]
+}

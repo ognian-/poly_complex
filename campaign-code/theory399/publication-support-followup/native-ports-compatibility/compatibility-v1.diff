@@ -1,0 +1,25 @@
+--- publish_scoped_math_v11.py
++++ publish_scoped_math_v12.py
+@@ -46,7 +46,10 @@
+ assert len(records)==len({r['id'] for r in records})==contract['record_count'],'Selected record count differs from the explicit root contract'
+ assert all(r['record_kind']=='scoped-result' and r.get('root_adjudicated') is True for r in records)
+ assert all(set(r['parents'])<=parents and r['parents'] for r in records)
+-assert all(r.get('automatic_promotions')==0 and not r.get('full_parent_closed') and not r.get('semantic_executable') and r.get('native_ports',0)==0 for r in records)
++def declares_zero_native_ports(value):
++ # Both established record encodings mean no ports; booleans are not integers here.
++ return (type(value) is int and value == 0) or (type(value) is list and len(value) == 0)
++assert all(r.get('automatic_promotions')==0 and not r.get('full_parent_closed') and not r.get('semantic_executable') and declares_zero_native_ports(r.get('native_ports')) for r in records)
+ assert all(r['authority_class']!='root-review-pending' and not r.get('root_adjudication_required',False) for r in records)
+ assert read(input_path('selected_records')).get('root_adjudicated') is True
+ for r in records:
+--- run_publication_v16.py
++++ run_publication_v17.py
+@@ -9,7 +9,7 @@
+ from campaign_context_v1 import load_capture
+ 
+ HERE=Path(__file__).resolve().parent
+-SCRIPTS={'publish':'publish_scoped_math_v11.py','assemble':'assemble_records_v13.py',
++SCRIPTS={'publish':'publish_scoped_math_v12.py','assemble':'assemble_records_v13.py',
+          'continuity':'finalize_continuity_v8.py'}
+ 
+ 

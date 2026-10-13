@@ -1,0 +1,86 @@
+--- campaign-code/theory399/publication-support-followup/public-check/check_public_v2.py
++++ campaign-code/theory399/publication-support-followup/public-check-v3/check_public_v3.py
+@@ -11,8 +11,8 @@
+ 
+ ROOT = Path(__file__).resolve().parents[4]
+ OUT = Path(__file__).resolve().parent
+-CONFIG = 'theory399-search-current-v1.json'
+-MANUAL = 'theory399-search-manual-v1.md'
++CONFIG = 'theory399-search-current-v2.json'
++MANUAL = 'theory399-search-manual-v2.md'
+ CONTRACTS = 'campaign-code/theory399/root/candidate-service-contracts-v1.json'
+ ENV = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
+ ANCHORS = [1, 5, 13, 15, 21, 22, 23, 24, 31, 47, 50, 56, 57, 69, 70, 72, 74, 75]
+@@ -138,7 +138,7 @@
+     return result, value
+ 
+ def execute():
+-    plan = read(OUT / 'prepared-plan-v1.json')
++    plan = read(ROOT / 'campaign-code/theory399/publication-support-followup/public-check/prepared-plan-v1.json')
+     contracts = pinned(plan['contracts'])['services']
+     pinned(plan['planning_selected'])
+     role_path = 'campaign-code/theory399/root/input-versions-v1.json'
+@@ -155,6 +155,10 @@
+     need(path('search-current.json').read_bytes() == path(CONFIG).read_bytes() and
+          path('search-manual.md').read_bytes() == path(MANUAL).read_bytes(), '399 aliases not activated')
+     cfg = read(CONFIG)
++    sys.path.insert(0, str(ROOT / 'campaign-code/theory399/publication-engineering'))
++    from search_projection_validation_v2 import validate as validate_projection, validate_records
++    projection = validate_projection(ROOT, cfg)
++    need(projection['status'] == 'PASS', 'Current exact search projection must pass')
+     need(cfg['immutable_configuration'] == CONFIG and cfg['immutable_manual'] == MANUAL,
+          'Wrong current snapshot identities')
+     pubpath = 'theory399-scoped-math-publication-v1.json'
+@@ -179,7 +183,8 @@
+              'Root checked-instance authority mismatch')
+     initial = dict(configuration=pin(CONFIG), manual=pin(MANUAL), entrypoint=pin(cfg['entrypoint']),
+         registry=spec['manifest'], admission=spec['admission'], selected=selected_role,
+-        publication=pin(pubpath), current_data={k:pin(v) for k,v in cfg['data'].items()},
++        publication=pin(pubpath), search_encoding_admission=projection['certificate'],
++        current_data={k:pin(v) for k,v in cfg['data'].items()},
+         manual_plan=manual_plan, automatic_promotions=0)
+     start = write('start-v1.json', initial)
+     def run_manual(item):
+@@ -211,6 +216,8 @@
+     need(frontier['records'] == 1729 and set(frontier['ids']) == {r['id'] for r in records}, 'Info inventory incomplete')
+     actual = {r['id']: r for r in records}
+     need(set(byid) <= set(actual), 'Missing selected current records')
++    need(validate_records(selected, [actual[r['id']] for r in selected]) == projection['source_projected_hash_associations'],
++         'Public records differ beyond exact zero-port encoding projection')
+     fields = ['statement', 'actual_receiver', 'remaining_operand', 'guards', 'authority_class',
+               'full_parent_closed', 'native_composable', 'next_exact_test']
+     for ident, expected in byid.items():
+@@ -230,6 +237,8 @@
+         match = value['result']['reviewed_frontier']['matches'][0]
+         need(match['id'] == ident and match['exact_address'] is True, 'Exact retrieval failed')
+         need(all(match['record'][key] == byid[ident][key] for key in fields), 'Exact retrieved fields differ')
++        need(type(match['record']['native_ports']) is int and match['record']['native_ports'] == 0,
++             'Exact retrieval did not return canonical zero-port encoding')
+         row.update(query=ident, ordinal=ordinal); queries.append(row)
+     discovery_row, discovery = invoke('service-discovery', ['python3','apoly/checked_source_service_qualified.py','list'])
+     need({r['id'] for r in discovery['matches']} == {r['id'] for r in services}, 'Service inventory incomplete')
+@@ -280,7 +289,7 @@
+         row.update(case_class=case['case_class'], input=case['given'], request=case['request'], goal=case['goal'],
+                    checker_budget=case['checker_budget'], checker_calls=result['checker_calls'], result_status=result['status'])
+         native.append(row)
+-    for key in ['configuration','manual','entrypoint','registry','admission','selected','publication']:
++    for key in ['configuration','manual','entrypoint','registry','admission','selected','publication','search_encoding_admission']:
+         need(pin(initial[key]['path']) == initial[key], 'Pin changed during actual public audit: ' + key)
+     need(dispatcher.load(str(ROOT / 'search-current.json')) == loaded, 'Registry changed during public audit')
+     need(path('search-current.json').read_bytes() == path(CONFIG).read_bytes() and
+@@ -295,6 +304,8 @@
+         checked_services_discovered=205, inherited_200_rows_exactly_preserved=True, reviewed_library=counts,
+         new_coordinate_count=75, new_work_count=14, new_native_rules=0, new_native_interfaces=0, coordinates=pub['coordinates'], works=pin(works_path),
+         all_selected_ids_discovered=True, all_selected_records_equal_admitted_fields=True,
++        exact_source_to_search_encoding_projection=projection,
++        failed_original_activation_receipt=pin('campaign-code/theory399/publication-support-followup/public-check/failure-receipt-v1.json'),
+         all_selected_ids_exactly_retrieved=False, exact_cli_query_ordinals=ANCHORS,
+         checked_invocations=calls, native_invocations=native, manual_commands=[r for r,v in manual_results],
+         literal_fenced_commands=len(literal), retrieval_invocations=queries, current_info=info_row,
+@@ -317,4 +328,5 @@
+     parser.add_argument('--execute', action='store_true')
+     args = parser.parse_args()
+     need(args.prepare != args.execute, 'Choose exactly one phase')
+-    prepare() if args.prepare else execute()
++    need(not args.prepare, 'The exact frozen v1 plan is retained; v3 executes only the reviewed repaired current state')
++    execute()

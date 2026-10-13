@@ -10442,3 +10442,48 @@ in398. The source share is151/434 estimated substantive units; training ESS and
 automatic promotions remain zero. Theory399 stays unopened while the separately
 verified four-campaign goal closes. New connections enlarge the complete scope;
 only proved complete predicates can remove obligations.
+
+## Theory399: cycle projectors, initialized memory and original adapters
+
+The [Theory399 synthesis](theory399-synthesis-v1.md) adds 75 scoped results,
+75 coordinates and five separately callable checkers through works42175–42188.
+The reviewed library reaches 1729 records and 205 services. No new native
+constructor, complete original binding or standing benchmark hard gate closes.
+
+The reduced K3 correspondence now gives a rational cohomological projector
+onto the transcendental part, with polarization multiplier 12. The 24 explicit
+curves span the rank 10 invariant Neron–Severi part. The next concrete geometric
+tasks are the eight anti-invariant directions, ordered integral 2/3 gluing,
+and the compatible perfect-kernel, period, Ext and support comparisons. Chow
+idempotence and the distinct original Picard19 target remain independent
+obligations. Numerical curve detectors and finite crystalline gauges are
+completed inputs, with integral Chow and all-precision geometric maps pending.
+
+Work2 now has exact initialized minimal memories of dimensions 2, 2 and 3,
+and a separate nine-state realization on the six-label quotient. The full
+marked cable construction preserves static constrained energy after accounting
+for four ambient flux periods; its scalar dynamic mass still differs from
+the vertex model. The next chamber reaches the wall near 2725.6652157996955.
+Local integral AW diagonal and associator homotopies, original unaugmented Fox
+rows and a coherent arithmetic groupoid action supply new inputs to the global
+cup and original characteristic-map questions. Zero linear memory can coexist
+with positive lost microscopic entropy, so path history remains a separate
+retained datum in fold and Cantor–Haar comparisons.
+
+The boundary AF construction makes amenability and quasi-invariant state
+transport explicit, while exposing nonsimplicity, nonselfadjoint stationary
+noise and infinite Hilbert heat multiplicity for a fibre-only operator.
+The actual congruence-block spectrum has certified heat and zeta tails and
+an explicit heat cluster set; analytic continuation and original state/core
+maps remain open. A variational norm-resolvent estimate strengthens the exact
+P-tail comparison, and an independent next coefficient rejects the tested
+six-scale Mellin branch as a whole-law construction.
+
+The [complete Theory400 scope](next-campaign-after-theory399-v1.md) preserves
+63 parents, 555 facets, 2288 pending bindings, 96 completed inputs and 5307
+historical contexts. Its 75 tests carry 158 discovery groups and 755 consumer
+pairs, with all 46 literal and 27 supplemental sources and 204 source-consumer
+mappings. Protected changed paper implementation is 149/417 estimated units.
+All recurrent lanes ran; trajectory training ESS and automatic promotions
+remain zero. This is the first campaign of the authorized399–402 sequence;
+Theory400 opens only after the actual clean pushed399 closure.

@@ -1,0 +1,35 @@
+--- publish_scoped_math_v11.py
++++ publish_scoped_math_v12.py
+@@ -182,6 +182,32 @@
+ assert (ROOT/'search-current.json').read_bytes()==(ROOT/capture['current_search']['path']).read_bytes(),'Current configuration no longer equals the pinned parent'
+ assert (ROOT/'search-manual.md').read_bytes()==(ROOT/capture['current_manual']['path']).read_bytes(),'Current manual no longer equals the pinned parent'
+ cfg=install_configuration(cfg,contract,native_admission,capture)
++# Optional retrieval helper is a separate explicit root admission. No default
++# backend, native rule, checker registry or authority boundary is replaced.
++optional_ref=contract.get('optional_ranking_helper_admission')
++if optional_ref is not None:
++ assert set(optional_ref)=={'path','bytes','sha256'}
++ assert re.fullmatch(r'campaign-code/theory401/root/optional-ranking-helper-admission-v[1-9][0-9]*\.json',optional_ref['path'])
++ assert pin(optional_ref['path'])==optional_ref
++ optional=read(optional_ref['path'])
++ assert optional['schema']=='Theory401OptionalRankingHelperAdmission-v1'
++ assert optional['adjudicated_by']=='root' and optional['status']=='ADMITTED-OPTIONAL-RETRIEVAL'
++ assert optional['automatic_promotions']==0 and optional['target_configuration']=='theory401-search-current-v1.json'
++ for key in ('proposal','validation'):
++  assert pin(optional[key]['path'])==optional[key]
++ proposed=read(optional['proposal']['path'])
++ assert proposed['schema']=='Theory401RankingHelperConfigurationProposal-v1'
++ assert proposed['proposed_key']=='reviewed_frontier_ranking_helper'
++ fragment=copy.deepcopy(proposed['fragment'])
++ assert pin(fragment['entrypoint']['path'])==fragment['entrypoint']
++ assert fragment['automatic_promotions']==0 and fragment['native_execution'] is False
++ assert fragment['public_default_backend_unchanged'] is True
++ assert fragment['modes']==['full-overlap','current-weighted','bm25'] and fragment['default_helper_mode']=='bm25'
++ assert 'reviewed_frontier_ranking_helper' not in cfg
++ fragment['root_admission']=optional_ref
++ fragment['baseline_evaluation']=proposed['tested_configuration']
++ fragment['exact_published_configuration_validation_required']=True
++ cfg['reviewed_frontier_ranking_helper']=fragment
+ freeze('theory401-search-current-v1.json',cfg)
+ total=sum(len(read(e['records']['path'])['records']) for e in lib['libraries']);scoped=sum(read(e['records']['path'])['mathematical_results'] for e in lib['libraries']);pending=total-scoped
+ manual=(ROOT/'campaign-code/theory401/root/manual-input-v1.md').read_text().replace('{total}',str(total)).replace('{scoped}',str(scoped)).replace('{pending}',str(pending)).replace('{new_records}',str(len(records))).replace('{new_services}',str(len(services)-len(previous_services))).replace('{services}',str(len(services)))

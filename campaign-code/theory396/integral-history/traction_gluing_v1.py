@@ -1,0 +1,8 @@
+from pathlib import Path
+from fractions import Fraction as Q
+import sympy as S,json
+D=Path(__file__).parent;x,a,b,c=S.symbols('x a b c',positive=True);F=-x*x/4+x/2-S.log(1+x)/2+a*a*S.log(1+x)/2;V=F-F.subs(x,a);sigma=S.simplify((1+x)*S.diff(V,x));assert S.simplify(S.diff(sigma,x)+x)==0
+# Restrictonadjacentstrips usesincomingtractionatb andincomingvelocityVb;resettingzerowouldgiveaDirac interfaceforce.
+V2=-x*x/4+x/2-S.log(1+x)/2+(sigma.subs(x,b)+b*b/2)*S.log(1+x);V2=V2-V2.subs(x,b)+V.subs(x,b);assert S.simplify(V2-V)==0
+out=dict(schema='Theory396ForceCompatibleTractionGluing-v1',test=36,velocity=str(V),traction=str(sigma),actual_gluing='Onadjacentstrips[a,b]and[b,c] use theincomingvelocityV(b)andtraction(a²-b²)/2 onthesecondstrip. Itsuniqueintegratedshearis exactlytherestrictionofthesameglobalV. Bothvelocityandtractionmatch,so nodistributionalinterfaceforceiscreated.',zero_reset_hostile='Ifthesecondstripresetsincomingtractionto0,thestressjumpis(b²-a²)/2andtheequationacquiresaDiracforceatb. Retainingzerovelocityaswellusuallycreatesavelocityjump.',global_obstruction='Forperiodicinxdomainwiththeoriginalpositiveforcex onapositiveinterval, integrating -sigma_prime=x gives0=integralx>0, impossible. Aclosedcycleofstripswiththesameforcecannotmatchalltractions. Openchainwiththeexplicitoutgoingfluxdoesglue.',metric_guard='Thisistheactualrho1+x force-compatiblevelocity/stress, notacompactly supportedrecorderfloworBernoullifactor. Theglobalclock/observermapandoriginalboxidentificationremainseparate.',automatic_promotions=0)
+(D/'traction-gluing-v1.json').write_text(json.dumps(out,indent=2,sort_keys=True)+'\n')

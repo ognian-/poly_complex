@@ -1,0 +1,16 @@
+"""Original genus3 characteristic3 deck action, using actual local intersections."""
+from sage.all import matrix,ZZ,QQ,PolynomialRing,CyclotomicField
+from pathlib import Path
+from itertools import product
+import json
+D=Path(__file__).parent;K=CyclotomicField(3);z=K.gen();chars=[]
+for r,s in product(range(3),repeat=2):
+ val=sum((6 if a==b==0 else -3 if b==0 else 0)*z**(-r*a-s*b)for a,b in product(range(3),repeat=2))/9
+ assert val in[0,1];chars.append({'r':r,'s':s,'multiplicity':int(val)})
+C=matrix(ZZ,[[0,-1],[1,-1]]);I=matrix.identity(ZZ,2);Z=matrix.zero(ZZ,2);A=matrix.block_diagonal(C,C,C);B=matrix.block_diagonal(I,C,C*C);J=matrix.block_diagonal(*([matrix(ZZ,[[0,1],[-1,0]])]*3));assert A**3==B**3==1 and A*B==B*A and A.transpose()*J*A==B.transpose()*J*B==J
+trace=[]
+for a,b in product(range(3),repeat=2):
+ t=int((A**a*B**b).trace());assert t==(6 if a==b==0 else -3 if b==0 else 0);trace.append({'deck':[a,b],'traceH1':t,'fixed_infinity_intersection':0 if a==b==0 else 5 if b==0 else 2})
+enc=lambda M:[[int(x)for x in row]for row in M.rows()]
+out={'schema':'Theory400OriginalASPrimeTo3DeckCharacter-v1','actual_curve':'v^3-v=y^4-y^2 overF3; same smooth planequartic asTheory389','actual_deck_generators':{'A':'(y,v)->(y,v+1)','B':'(y,v)->(y+1,v+y)'},'local_parameter':'t=y/v atuniqueinfinity; ord(y)=-3,ord(v)=-4,ord(t)=1','actual_deck_formula':'A^a B^b(y,v)=(y+b,v+b*y+a+b*(b-1)/2), a,b inF3','local_intersection_derivation':'t(gP)-t(P)=[b*v-b*y^2-(a+b*(b-1)/2)*y]/[v*(v+b*y+a+b*(b-1)/2)]. Ifb=0,a!=0 numeratorord=-3,denominatorord=-8,so intersection5. Ifb!=0 uniqueleadingterm-b*y² hasord-6,so intersection2. Noaffinefixedpointsexistforanonidentitydeckmap.','trace_formula':'ProperLefschetz intersection ofgraph(g) anddiagonal equals2-Tr(g|H1_et(C,Q_l)), l!=3. Hence traces-3 fortwo nontrivialAelements and0 forsixelements withb!=0.','all9traces':trace,'all9character_multiplicities':chars,'explicit_symplectic_representation':{'A':enc(A),'B':enc(B),'J':enc(J),'coefficient':'Integralabstractnormalform; overQ2bar itscharacteragrees withactualetaleH1. Distinctprime-to3isotypicprojectors aredefinedoverZ2[zeta3]since9isunit.','geometric_basis_guard':'Matrices are independentlyreconstructed fromtheactualgeometriccharacter andperfectpairing; explicitgeometricetale2powercycles andtheirFrobeniusmatrix have notbeen computed. Anabstractsymplecticnormalform isnota chosenprimitiveTatebasis.'},'quotient_genera':{'C/<A>':0,'C/<B>':1,'C/(C3xC3)':0},'new_equivariant_lift_obstruction':'ThefaithfulC3xC3action fixesmarked infinity. Afaithfulfiniteautomorphismgroup ofasmoothcharacteristiczerocurve fixingapoint embedsin itsone-dimensionaltangentmultiplicativegroup: finiteorderautomorphisms withderivative1 areidentity. Hence suchastabilizeriscyclic. C3xC3isnotcyclic, so no smoothcharacteristiczeroequivariantlift preservingthismarkedfixedpoint canrealize thewholeactualdeckaction. Thisdoesnotobstruct anunmarked/non-equivariantcurve lift or theactualprime-to3Tatemodule.','remaining':'Explicitgeometricprime-to3primitivecycles, Frobeniuscompatiblebasis, eligibleopenmap and1944puncturecomparison remainrequired; char3Hodgeforms andchar0compactCMare separate.','automatic_promotions':0}
+(D/'artin-schreier-deck-character-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('actualASdecktraces−3/0;6characters;fixedpoint equivariantchar0liftobstruction')

@@ -10562,3 +10562,38 @@ The75 successor tests preserve46 literal and38 supplemental source obligations,
 training ESS and automatic promotions remain zero. Theory402 is the fourth
 campaign in the authorized batch and opens only after actual clean, pushed
 Theory401 closure; its successor Theory403 will be frozen but unopened.
+
+## Theory402: actual marked maps and integral positive producers
+
+The [Theory402 synthesis](theory402-synthesis-v1.md) records75 new scoped
+results,75 coordinates and works42219–42234. The reviewed library reaches1954
+records and213 separately callable guarded services. The new strict posterior
+service exposes exact retained conditional laws. Native construction and all15
+standing benchmark hard gates remain unchanged.
+
+The original poly carrier now maps by a marked homotopy equivalence through
+the torus3-skeleton with80 spherical links to the actual81-punctured torus.
+Its spherical Laurent module R^81 is distinct from84 downstairs marks. Finite
+prescribed operations and metric/state/algebraic realization remain. Work2's
+exact next branch, positive retained posterior and positive nonlocal changed
+metric expose the tradeoff between original dynamics and discarded history.
+Integral arithmetic tracks, the order-three splitting class and depth-five
+coefficient-sensitive building sharpen the original coherence frontier.
+
+The geometric compiler now supplies a primitive integral K3 anti E8(-2), with
+ordered actual sections. Pham periods, invariant marking and two-primary glue
+remain. CM11 gains4D=0 and eligible Z5 equality; CM15 cups and the tested CM19
+donor remain obstructed on their precise families. All20 plane charts exclude
+algebraic planes on literal cubic329, closing three local bindings while
+retaining nonplane producers. The actual isogeny kernel, crystalline gauge,
+Hamiltonian suspension and conductor collision enrich the other benchmark
+interfaces without supplying their missing global or characteristic-zero maps.
+
+The [complete Theory403 successor](next-campaign-after-theory402-v1.md) retains
+2256 pending bindings on549 facets,128 completed inputs and63 open parents.
+All5307 historical contexts survive:5125 pending and182 completed. Its75 tests
+carry305 discovery groups,1663 declared consumer pairs,46 literal sources,
+40 supplementals and255 source mappings. Changed paper-to-execution is182/581
+estimated substantive units. All recurring lanes ran; training ESS and
+automatic promotions remain zero. Theory403 is frozen and unopened; completion
+of the four-campaign goal additionally requires actual clean pushed closure.

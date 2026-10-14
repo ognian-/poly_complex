@@ -1,0 +1,176 @@
+--- campaign-code/theory402/publication-prep/preflight_v6.py
++++ campaign-code/theory402/publication-prep/preflight_v7.py
+@@ -13,6 +13,7 @@
+ from root_contract_v1 import CONTRACT, STEMS, contract_input_path
+ from native_admission_v1 import validate_native
+ from compact_questions_v1 import resolve_questions
++from publication_evidence_v1 import ADOPTION,load_adoption
+ 
+ D = 'campaign-code/theory402/'
+ ROOT_INPUTS = ('input-versions-v1.json', 'publication-contract-v1.json',
+@@ -22,7 +23,7 @@
+     'theory402-baseline.json', 'atlas-deltas/theory402/checked-source-services-v1.json',
+     D+'execution-scope-v1.json',
+     D+'root/manual-input-v1.md', D+'review-runtime/review-v1.json',
+-    D+'review-runtime/trajectory/evaluation-v1.json', D+'blind/advisory-packet-v1.json',
++    ADOPTION,
+     D+'root/blind-adjudication-v1.json', D+'root/continuity-change-reason-v1.txt',
+     D+'root/successor-primary-frontier-v1.txt']
+ 
+@@ -41,7 +42,12 @@
+             decisions.append(contract['native_composition_admission']['path'] if guidance else contract_input_path('native_composition_admission',contract))
+     else:
+         decisions=[D+'root/'+STEMS[role]+'-v1.'+('md' if role=='mathematical_adjudication' else 'json') for role in ('scoped_math_admission','reviewed_record_qualifications','mathematical_adjudication','coordinate_specification')]
+-    return REQUIRED + mapped + decisions
++    evidence=[]
++    if exists(ADOPTION):
++        adopted=read(ADOPTION) if guidance else load_adoption(read,pin)
++        evidence=[ref['path']for ref in adopted['roles'].values()]
++    blind=[blind_packet_path(),BLIND_NAMESPACE] if exists(D+'root/blind-adjudication-v1.json') else []
++    return REQUIRED + mapped + decisions + evidence + blind
+ 
+ 
+ def reference_path(path, reference_base=None):
+@@ -84,6 +90,17 @@
+ 
+ BLIND_NAMESPACE=D+'publication-prep/blind-reference-namespace-v1.json'
+ 
++def blind_packet_path():
++    """Resolve only the exact packet already selected by root's blind adjudication."""
++    adjudication=read(D+'root/blind-adjudication-v1.json')
++    require(adjudication.get('schema')=='Theory402RootBlindAdjudication-v1' and adjudication.get('root_adjudicated')is True and adjudication.get('adjudicated_by')=='root','Exact root blind adjudication required')
++    require(type(adjudication.get('automatic_promotions'))is int and adjudication['automatic_promotions']==0,'Blind adjudication promotion boundary')
++    ref=adjudication['advisory']
++    require(type(ref)is dict and set(ref)=={'path','bytes','sha256'} and type(ref['path'])is str and Path(ref['path']).parent==Path(D+'blind') and Path(ref['path']).name=='advisory-v1.json','Wrong root-selected blind packet role')
++    require(pin(ref['path'])==ref,'Root-selected blind packet pin changed')
++    return ref['path']
++
++
+ def reference_inventory(value, pointer=''):
+     """Literal occurrences, not guessed resolution or recursive source imports."""
+     rows=[]
+@@ -99,9 +116,10 @@
+ 
+ def check_declared_packet_refs(path, seen=None, declaration=None):
+     """A frozen packet declares one namespace; there is no existence fallback."""
+-    require(path==D+'blind/advisory-packet-v1.json','Namespace declaration is scoped to the actual blind packet')
++    require(path==blind_packet_path(),'Namespace declaration is scoped to the exact root-selected blind packet')
+     declaration=read(BLIND_NAMESPACE) if declaration is None else declaration
+     require(declaration.get('schema')=='ReferenceNamespaceDeclaration-v1','Unknown reference namespace schema')
++    require(declaration.get('root_blind_adjudication')==pin(D+'root/blind-adjudication-v1.json'),'Blind namespace must pin the exact root packet selection')
+     require(type(declaration.get('automatic_promotions')) is int and declaration['automatic_promotions']==0,'Namespace promotion boundary')
+     require(declaration.get('namespace_inferred_at_runtime') is False,'Inferred namespaces are not accepted')
+     require(declaration.get('packet')==pin(path),'Namespace declaration names stale or different packet bytes')
+@@ -134,12 +152,13 @@
+     seen = set()
+     for path in required:
+         if path.endswith('.json') and not path.endswith('execution-scope-v1.json'):
+-            if path==D+'blind/advisory-packet-v1.json':
++            if path==blind_packet_path():
+                 check_declared_packet_refs(path,seen)
+             else:
+                 check_refs(read(path),seen)
+     validate_input_versions(ROOT)
+     contract = read(D+'root/publication-contract-v1.json')
++    require(contract['publication_evidence_adoption']==pin(ADOPTION),'Preflight contract must pin the exact evidence adoption')
+     require(contract['root_adjudicated'] is True and type(contract['automatic_promotions'])is int and contract['automatic_promotions']==0, 'Contract lacks root authority')
+     for key in ('record_count','coordinate_count','work_count','new_checked_services'):
+         require(type(contract[key]) is int and contract[key]>=0, 'Invalid contract count: '+key)
+--- campaign-code/theory402/publication-prep/publish_scoped_math_v12.py
++++ campaign-code/theory402/publication-prep/publish_scoped_math_v13.py
+@@ -15,7 +15,7 @@
+ from root_contract_v1 import contract_input_path
+ from native_admission_v1 import validate_native, native_declarations, install_configuration
+ from optional_search_admission_v1 import validate_optional_search, install_optional_search
+-from preflight_v6 import validate as publication_preflight
++from preflight_v7 import validate as publication_preflight
+ publication_preflight('publish')
+ NOTE='campaign-code/theory402/root/mathematical-adjudication-v1.md'
+ RECORDS='atlas-deltas/theory402/reviewed-records-v1.json';ADMISSION='campaign-code/theory402/root/scoped-math-publication-admission-v1.json'
+--- campaign-code/theory402/publication-prep/assemble_records_v14.py
++++ campaign-code/theory402/publication-prep/assemble_records_v16.py
+@@ -15,7 +15,7 @@
+ require_runner()
+ from input_versions_v1 import input_path
+ from root_contract_v1 import contract_input_path
+-from preflight_v6 import validate as publication_preflight, check_refs
++from preflight_v7 import validate as publication_preflight, check_refs
+ from publication_io_v1 import require
+ publication_preflight('assemble')
+ a=read(input_path('reviewed_mathematics'));assert a['root_adjudicated']
+@@ -54,10 +54,11 @@
+ assert required_trajectory_keys<=trajectory.keys(),('Missing trajectory inputs',required_trajectory_keys-trajectory.keys())
+ assert trajectory['training_effective_sample_size']==0,'This assembly is evaluation-only'
+ assert isinstance(a['lane_advisories'],list) and all(isinstance(g['title'],str) and g['title'] for g in s['work_groups'])
+-freeze('theory402-source-context-manifest-v1.json',dict(schema='Theory402SourceContext-v1',**source,
++from source_context_manifest_v1 import merge_source_context
++freeze('theory402-source-context-manifest-v1.json',merge_source_context(source,dict(schema='Theory402SourceContext-v1',
+  phase_separated_lane_advisories=a['lane_advisories'],fresh_reviews=reviews,
+  mathematical_adjudication=contract['mathematical_adjudication'],mirrors_read_only=True,
+- authority='Source evidence, scoped proofs, checked instances and native composition remain distinct.',automatic_promotions=0))
++ publication_authority='Source evidence, scoped proofs, checked instances and native composition remain distinct.',automatic_promotions=0)))
+ freeze('halo-deltas/theory402/manifest.json',dict(schema='Theory402RootBenchmarkHalo-v1',**halo,
+  adjudicated_by='root',blind=read(D+'root/blind-adjudication-v1.json')['advisory'],blind_adjudication=pin(D+'root/blind-adjudication-v1.json'),reviews=reviews,automatic_promotions=0))
+ works=[]
+--- campaign-code/theory402/publication-prep/finalize_continuity_v9.py
++++ campaign-code/theory402/publication-prep/finalize_continuity_v11.py
+@@ -11,7 +11,7 @@
+ from input_versions_v1 import input_path
+ from campaign_context_v1 import predecessor_input_path
+ from compact_questions_v1 import resolve_questions, preserve_successor_history, semantic_ref
+-from preflight_v6 import validate as publication_preflight
++from preflight_v7 import validate as publication_preflight
+ publication_preflight('continuity')
+ scope=read('campaign-code/theory402/execution-scope-v1.json')
+ questions=resolve_questions(scope)
+@@ -65,17 +65,17 @@
+     need(source_manifest.get('schema') == 'Theory402SourceContext-v1' and source_manifest.get('mathematical_adjudication') == contract.get('mathematical_adjudication'), 'Published source mathematical role differs')
+     context = decisions.get('source_context')
+     need(type(context) is dict, 'Explicit root source context required')
+-    reviews = context.get('source_packets')
+-    need(type(reviews) is list and len(reviews) == 4 and all(type(ref) is dict and set(ref) == {'path','bytes','sha256'} for ref in reviews), 'Four exact root source packet pins required')
+-    need(len({ref['path'] for ref in reviews}) == 4, 'Duplicate source packet role')
+-    need(source_manifest.get('source_packets') == reviews, 'Published source packets differ from exact root decision')
++    reviews = context.get('phase_evidence')
++    need(type(reviews) is list and len(reviews) == 6 and all(type(ref) is dict and set(ref) == {'path','bytes','sha256'} for ref in reviews), 'Six exact root phase-evidence pins required')
++    need(len({ref['path'] for ref in reviews}) == 6, 'Duplicate phase-evidence role')
++    need(source_manifest.get('phase_evidence') == reviews, 'Published phase-evidence pins differ from exact root decision')
+     need(source_manifest.get('literal_source_actions') == context.get('literal_source_actions') == coverage.get('source_actions') == 46, 'Literal source action count differs')
+     for ref in reviews:
+         need(type(ref['path']) is str and ref['path'].startswith('campaign-code/theory402/') and '..' not in Path(ref['path']).parts and type(ref['bytes']) is int and ref['bytes'] >= 0, 'Invalid source packet path or length')
+         need(pin_input(ref['path']) == ref, 'Changed root source packet pin: ' + ref['path'])
+     inherited = coverage.get('root_adoption_required')
+     need(type(inherited) is bool, 'Explicit inherited advisory adoption field required')
+-    return dict(schema='Theory402ContinuitySourceRoleQualification-v1', root_adjudicated=True, adjudicated_by='root', automatic_promotions=0, root_publication_decisions=decision_ref, source_packets=reviews, selected=selected_ref, coverage_advisory_flag_preserved=inherited, current_root_adjudication_verified=True, qualification='The inherited root_adoption_required field records the advisory-stage request and is preserved verbatim. Current coverage root_adjudicated/adjudicated_by, exact selected role and the contract-pinned root decision supply the present authority. Source review pins come from its explicit source_context.source_packets role; no absent duplicated coverage array is inferred.', mathematical_authority_expansion=False, coverage_bytes_rewritten=False)
++    return dict(schema='Theory402ContinuitySourceRoleQualification-v2', root_adjudicated=True, adjudicated_by='root', automatic_promotions=0, root_publication_decisions=decision_ref, phase_evidence=reviews, selected=selected_ref, coverage_advisory_flag_preserved=inherited, current_root_adjudication_verified=True, qualification='The inherited root_adoption_required field records the advisory-stage request and is preserved verbatim. Current coverage root_adjudicated/adjudicated_by, exact selected role and the contract-pinned root decision supply the present authority. Phase pins come from its explicit source_context.phase_evidence role: four primary mathematical/source packets, one runtime review and one continuity review. The latter two are not literature packets; no absent duplicated coverage array is inferred.', mathematical_authority_expansion=False, coverage_bytes_rewritten=False)
+ source_role_qualification=validate_source_review_role(read('campaign-code/theory402/root/publication-contract-v1.json'),cv,pin(input_path('selected_records')),read('theory402-source-context-manifest-v1.json'),read,pin)
+ source_role_qualification['coverage']=cp
+ source_role_qualification_ref=freeze('campaign-code/theory402/root/continuity-source-role-qualification-v1.json',source_role_qualification)
+@@ -151,7 +151,7 @@
+ completed={(r['commitment_id'],r['facet_id']) for r in read(input_path('local_debt_lifecycle'))['completed_bindings']}
+ previous_completed={(r['commitment_id'],r['facet_id']) for r in read(predecessor_input_path('local_debt_lifecycle'))['completed_bindings']}
+ contract=read('campaign-code/theory402/root/publication-contract-v1.json')
+-from preflight_v6 import check_refs,read_document
++from preflight_v7 import check_refs,read_document
+ check_refs(contract['root_publication_decisions'])
+ decisions=read(contract['root_publication_decisions']['path'])
+ admission=validate_admission(decisions,pin(input_path('selected_records')),scope['operative_binding_view'],read_document,check_refs)
+--- campaign-code/theory402/publication-prep/run_publication_v19.py
++++ campaign-code/theory402/publication-prep/run_publication_v22.py
+@@ -5,13 +5,13 @@
+ import runpy
+ from pathlib import Path
+ import publication_io_v1 as io
+-from preflight_v6 import validate, check_refs
++from preflight_v7 import validate, check_refs
+ from campaign_context_v1 import load_capture
+ from optional_search_admission_v1 import validate_optional_search, validate_installed_optional_search
+ 
+ HERE=Path(__file__).resolve().parent
+-SCRIPTS={'publish':'publish_scoped_math_v12.py','assemble':'assemble_records_v14.py',
+-         'continuity':'finalize_continuity_v9.py'}
++SCRIPTS={'publish':'publish_scoped_math_v13.py','assemble':'assemble_records_v16.py',
++         'continuity':'finalize_continuity_v11.py'}
+ 
+ 
+ def activate_aliases(aliases, apply=False):

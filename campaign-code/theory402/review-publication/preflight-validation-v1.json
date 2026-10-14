@@ -1,0 +1,193 @@
+{
+  "actual_blind_packet": {
+    "bytes": 55833,
+    "path": "campaign-code/theory402/blind/advisory-v1.json",
+    "sha256": "068a9bf274d3fec19749509e0077f75484ca717e34eb56c3a47c9c7dcae861d4"
+  },
+  "added_guards": [
+    "require(adjudication.get('schema') == 'Theory402RootBlindAdjudication-v1' and adjudication.get('root_adjudicated') is True and (adjudication.get('adjudicated_by') == 'root'), 'Exact root blind adjudication required')",
+    "require(type(adjudication.get('automatic_promotions')) is int and adjudication['automatic_promotions'] == 0, 'Blind adjudication promotion boundary')",
+    "require(type(ref) is dict and set(ref) == {'path', 'bytes', 'sha256'} and (type(ref['path']) is str) and (Path(ref['path']).parent == Path(D + 'blind')) and (Path(ref['path']).name == 'advisory-v1.json'), 'Wrong root-selected blind packet role')",
+    "require(pin(ref['path']) == ref, 'Root-selected blind packet pin changed')",
+    "require(path == blind_packet_path(), 'Namespace declaration is scoped to the exact root-selected blind packet')",
+    "require(declaration.get('root_blind_adjudication') == pin(D + 'root/blind-adjudication-v1.json'), 'Blind namespace must pin the exact root packet selection')",
+    "require(contract['publication_evidence_adoption'] == pin(ADOPTION), 'Preflight contract must pin the exact evidence adoption')"
+  ],
+  "authoritative_writes": 0,
+  "automatic_promotions": 0,
+  "blind_literal_reference_count": 19,
+  "exact_blind_adjudication": {
+    "bytes": 2741,
+    "path": "campaign-code/theory402/root/blind-adjudication-v1.json",
+    "sha256": "9994ba8039a613ae0b660e011f5cdaa88adc8069f13e14ae761248143cbb7862"
+  },
+  "hostile_count": 14,
+  "hostile_rejections": [
+    {
+      "name": "namespace-namespace_inferred_at_runtime",
+      "reason": "Inferred namespaces are not accepted",
+      "status": "rejected"
+    },
+    {
+      "name": "namespace-automatic_promotions",
+      "reason": "Namespace promotion boundary",
+      "status": "rejected"
+    },
+    {
+      "name": "namespace-schema",
+      "reason": "Unknown reference namespace schema",
+      "status": "rejected"
+    },
+    {
+      "name": "namespace-namespace",
+      "reason": "Unknown reference namespace",
+      "status": "rejected"
+    },
+    {
+      "name": "namespace-reference_base",
+      "reason": "Namespace and explicit base disagree",
+      "status": "rejected"
+    },
+    {
+      "name": "namespace-pin_occurrence_count",
+      "reason": "Reference occurrence count differs",
+      "status": "rejected"
+    },
+    {
+      "name": "namespace-stale-packet",
+      "reason": "Namespace declaration names stale or different packet bytes",
+      "status": "rejected"
+    },
+    {
+      "name": "namespace-stale-root_blind_adjudication",
+      "reason": "Blind namespace must pin the exact root packet selection",
+      "status": "rejected"
+    },
+    {
+      "name": "changed-literal-inventory",
+      "reason": "Literal reference inventory differs",
+      "status": "rejected"
+    },
+    {
+      "name": "fake-copied-packet-name",
+      "reason": "Namespace declaration is scoped to the exact root-selected blind packet",
+      "status": "rejected"
+    },
+    {
+      "name": "advisory-unadjudicated",
+      "reason": "Exact root blind adjudication required",
+      "status": "rejected"
+    },
+    {
+      "name": "advisory-wrong-owner",
+      "reason": "Exact root blind adjudication required",
+      "status": "rejected"
+    },
+    {
+      "name": "advisory-wrong-role",
+      "reason": "Wrong root-selected blind packet role",
+      "status": "rejected"
+    },
+    {
+      "name": "advisory-stale-pin",
+      "reason": "Root-selected blind packet pin changed",
+      "status": "rejected"
+    }
+  ],
+  "implementation": {
+    "bytes": 4769,
+    "path": "campaign-code/theory402/review-publication/test_preflight_v7.py",
+    "sha256": "73734c0cf35e82860208e674df81c5022b5d7072345470b06a137b3bbcd40527"
+  },
+  "import_only_changes": [
+    {
+      "after": {
+        "bytes": 24056,
+        "path": "campaign-code/theory402/publication-prep/publish_scoped_math_v13.py",
+        "sha256": "61e3c47fdecc8b409f4ce501176ca0735ea83b4923f2dc3be23df846d0c997ce"
+      },
+      "before": {
+        "bytes": 24056,
+        "path": "campaign-code/theory402/publication-prep/publish_scoped_math_v12.py",
+        "sha256": "6f8f052356a6524d8cb1d4f7393adcccf16c58b9a4f2aa471a5abddcc66f2d56"
+      },
+      "only_change": "Exact preflightv7 import"
+    },
+    {
+      "after": {
+        "bytes": 8683,
+        "path": "campaign-code/theory402/publication-prep/assemble_records_v15.py",
+        "sha256": "e116160ab989a21b417d61d8d1f624ced6a05c8a2fa8329c7feee2b109ed9600"
+      },
+      "before": {
+        "bytes": 8683,
+        "path": "campaign-code/theory402/publication-prep/assemble_records_v14.py",
+        "sha256": "03d6ff738e1c1700fa1b6ee202f77d7d55f27419d68e41d9ffb24948575a2723"
+      },
+      "only_change": "Exact preflightv7 import"
+    },
+    {
+      "after": {
+        "bytes": 21101,
+        "path": "campaign-code/theory402/publication-prep/finalize_continuity_v10.py",
+        "sha256": "abd4d0b892796cc540391ada45bd338b462d0b29dc78daa69b8c1571c5e25f3f"
+      },
+      "before": {
+        "bytes": 21101,
+        "path": "campaign-code/theory402/publication-prep/finalize_continuity_v9.py",
+        "sha256": "34195b9aba3051e614826bc3a588b775954ef74eadd9f152a7c764d5b1b599d3"
+      },
+      "only_change": "Exact preflightv7 import"
+    }
+  ],
+  "namespace": {
+    "bytes": 6064,
+    "path": "campaign-code/theory402/publication-prep/blind-reference-namespace-v1.json",
+    "sha256": "fb9fba0f11a4019a7a8e1c6ac56e0b12153c2df8f6e8141a9e783375cb512ae8"
+  },
+  "original_require_guards": 44,
+  "public_invocations": 0,
+  "replaced_guard": [
+    "require(path == D + 'blind/advisory-packet-v1.json', 'Namespace declaration is scoped to the actual blind packet')"
+  ],
+  "required_paths": [
+    "campaign-code/theory402/root/input-versions-v1.json",
+    "campaign-code/theory402/root/publication-contract-v1.json",
+    "campaign-code/theory402/root/complete-receiver-coverage-v1.json.gz",
+    "campaign-code/theory402/root/checked-service-admission-v1.json",
+    "theory402-baseline.json",
+    "atlas-deltas/theory402/checked-source-services-v1.json",
+    "campaign-code/theory402/execution-scope-v1.json",
+    "campaign-code/theory402/root/manual-input-v1.md",
+    "campaign-code/theory402/review-runtime/review-v1.json",
+    "campaign-code/theory402/root/publication-evidence-adoption-v1.json",
+    "campaign-code/theory402/root/blind-adjudication-v1.json",
+    "campaign-code/theory402/root/continuity-change-reason-v1.txt",
+    "campaign-code/theory402/root/successor-primary-frontier-v1.txt",
+    "campaign-code/theory402/root/local-debt-lifecycle-v1.json",
+    "campaign-code/theory402/root/record-assembly-input-v1.json",
+    "campaign-code/theory402/root/root-residual-decisions-v1.json",
+    "campaign-code/theory402/root/residual-handoff-v1.json",
+    "campaign-code/theory402/root/reviewed-mathematics-freeze-v1.json",
+    "campaign-code/theory402/root/selected-records-input-v2.json",
+    "campaign-code/theory402/root/successor-test-portfolio-v1.json",
+    "campaign-code/theory402/root/scoped-math-admission-v1.json",
+    "campaign-code/theory402/root/reviewed-record-receiver-qualifications-v1.json",
+    "campaign-code/theory402/root/mathematical-adjudication-v2.md",
+    "campaign-code/theory402/root/coordinate-specs-v1.json",
+    "campaign-code/theory402/review-runtime/trajectory/canonical-trajectories-v2.json.gz",
+    "campaign-code/theory402/review-runtime/trajectory/evaluation-v2.json",
+    "campaign-code/theory402/review-runtime/trajectory/model-card-v2.json",
+    "campaign-code/theory402/review-runtime/native-api-review-v2.json",
+    "campaign-code/theory402/review-runtime/trajectory/publication-qualification-v2.json",
+    "campaign-code/theory402/review-runtime/candidate-service-contract-proposals-v1.json",
+    "campaign-code/theory402/root/candidate-service-contracts-v2.json",
+    "campaign-code/theory402/review-runtime/review-v1.json",
+    "campaign-code/theory402/review-runtime/trajectory/scope-qualification-v2.json",
+    "campaign-code/theory402/blind/advisory-v1.json",
+    "campaign-code/theory402/publication-prep/blind-reference-namespace-v1.json"
+  ],
+  "schema": "Theory402PreflightV7Review-v1",
+  "status": "PASS-ADVISORY",
+  "unchanged_require_guards": 43
+}

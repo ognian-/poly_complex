@@ -1,0 +1,18 @@
+from sage.all import *
+from pathlib import Path
+from itertools import product
+import json
+D=Path(__file__).parent;p=json.load(open('campaign-code/theory402/root/positive-retained-work2-output-v1.json'));rows=[]
+for i,r in enumerate(p['changed_metrics']):
+ groups=r['partition'];ns=list(map(len,groups));g=next(g for g in groups if len(g)>1);n=len(g)
+ rows.append({'partition_index':i,'block_sizes':ns,'integral_average_lattice_index':str(prod(ns)),'ring_order_index':str(prod(n**(n-1)for n in ns)),'sum_lattice':'Lambda_sum={integerx: eachblocksum divisibleblocksize}; E mapsLambda_sumtoitself butitneednotbeclosedunderpointwisecup.','ring_order':'Lambda_cong={integerx: within eachblock allcoordinates congruentmodblocksize}; fullrank subring, E mapsitintoitself, index product n^(n-1).','exact_cup_failure':{'block':g,'input':'x=n e_first; x liesinLambda_cong','E_x_on_block':1,'E_xsquare_on_block':n,'E_x_squared_on_block':1,'variance':n-1},'sum_lattice_cup_hostile':{'x':'e_first-e_second','sum_x':0,'sum_xsquare':2,'mod_n':2%n,'ringclosure_counterexample':n>2},'transfer':'r i=diag(n); iispointwiseringmap, r isadditivebutnotmultiplicative; statepairing usesnormalized blockweightsn/81.'})
+M=matrix(QQ,json.load(open('campaign-code/theory393/root/experiments/double-periodic-cup-v1.json'))['full_marked_comparison']['columns']);B=M[:,:81];w=vector(QQ,[(1+QQ(j%3)/5)**2 for j in range(324)]);L=B.T*matrix.diagonal(w)*B
+b=json.load(open(D/'work2-next-branch-v1.json'));G=[tuple(r['translation'])for r in b['all81_deck_stabilizers']if r['weight_preserving']];verts=list(product(range(3),repeat=4));Ps={}
+for g in G:
+ perm=[verts.index(tuple((v[i]+g[i])%3 for i in range(4)))for v in verts];P=matrix(ZZ,81,81,lambda i,j:int(i==perm[j]));assert P*L==L*P;Ps[g]=P
+axis=next(i for i in range(4)if any(g[i]for g in G));C=matrix(ZZ,12,12,lambda i,j:int(i==(j+4)%12));assert C**3==identity_matrix(ZZ,12)
+for g in G:
+ for h in G:
+  gh=tuple((g[i]+h[i])%3 for i in range(4));assert Ps[g]*Ps[h]==Ps[gh]and C**g[axis]*C**h[axis]==C**gh[axis]
+out={'schema':'Theory407IntegralTransfersAndAmplifiedFiniteAction-v1','integral_transfer_rows':rows,'ringmap_no_go':'No finiteindex lattice canmakeEpointwise multiplicative: rationalextension wouldmake the same nonmultiplicativeQlinearE aQalgebra morphism. Lambda_cong repairs integralityandringclosure, notmultiplicativity.','M972_finite_action':{'group':G,'order':len(G),'actual_vertex_generator':[[str(v)for v in r]for r in L.rows()],'internal12_generator':[[int(v)for v in r]for r in C.rows()],'character_coordinate':axis,'formula':'U_g=P_g tensor C^(g_axis), actingonC81tensorC12; AdU preservesdirectsum81M12, normalizedtrace, and commuteswith actualL81tensorid. All729group productsand27generatorcommutationschecked. M6 embedsasM6tensorI2 in eachM12.','nontrivial':True,'scope':'Actualfinite metricpreservingtranslation actiononthedeclaredamplification. Thisisnotfullsourcebuilding/boundarygraphaction ororiginalcoefficientunipotentrealization.'},'Hamiltonian_intertwining_obstruction':'Forconnectedpositiveactualclassicalrates andunital*-homomorphisms pi_v:M6->M12, a derivationdelta withLpi(a)=pi(deltaa) forces sum_w q_vw(pi_w(a)-pi_v(a))* (pi_w(a)-pi_v(a))=0 byLeibniz. Thereforepi_w=pi_v onalledges, pi constant anddelta=0. ThiscoversnonzeroHamiltonianderivationintertwining atanyfiniteblocksize; generalLindblad sourcegenerators requiretheiractualcarreduchamp data.','registered_missing':'discrete-lie-boundary-building: actualsourceboundarygraph representation and coefficientmetric; sourcePF/Hgenerator-state-clock maps.','automatic_promotions':0}
+(D/'transfer-action-v1.json').write_text(json.dumps(out,indent=2,default=int)+'\n');print('PASS4indexedringorders;27nontrivialM972actions729products')

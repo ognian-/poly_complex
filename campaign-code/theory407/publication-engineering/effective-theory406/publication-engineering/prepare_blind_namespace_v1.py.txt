@@ -1,0 +1,23 @@
+"""Declare the root-selected blind packet's literal repository namespace."""
+from pathlib import Path
+from hashlib import sha256
+import argparse,json,sys
+ROOT=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT/'campaign-code/theory406/publication-prep'))
+import preflight_v1 as preflight
+from publication_io_v1 import read,pin,require
+
+def build():
+    packet=preflight.blind_packet_path()
+    rows=preflight.reference_inventory(read(packet))
+    result=dict(schema='ReferenceNamespaceDeclaration-v1',automatic_promotions=0,root_blind_adjudication=pin('campaign-code/theory406/root/blind-adjudication-v1.json'),packet=pin(packet),namespace='repository-relative',namespace_inferred_at_runtime=False,pin_occurrence_count=len(rows),pin_occurrences=rows,opening_alias_handling='Only byte-and-digest-identical capture-pinned immutable predecessor snapshots qualify the two mutable opening aliases; original packet bytes remain unchanged.')
+    preflight.check_declared_packet_refs(packet,declaration=result)
+    return result
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--apply',action='store_true');a=p.parse_args()
+    result=build();raw=(json.dumps(result,sort_keys=True,indent=2)+'\n').encode();path=ROOT/preflight.BLIND_NAMESPACE
+    if a.apply:
+        require(not path.exists() or path.read_bytes()==raw,'Existing immutable namespace differs')
+        if not path.exists():path.write_bytes(raw)
+    print(json.dumps(dict(status='INSTALLED'if a.apply else'PREVIEW-ONLY',output=dict(path=preflight.BLIND_NAMESPACE,bytes=len(raw),sha256=sha256(raw).hexdigest()),pin_occurrences=len(result['pin_occurrences']),automatic_promotions=0,authority_changed=False),indent=2))

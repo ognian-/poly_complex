@@ -1,0 +1,49 @@
+"""Assemble bounded advisory review; no atlas or original packet mutation."""
+from pathlib import Path
+import json,hashlib
+
+D=Path(__file__).resolve().parent;ROOT=D.parents[2];LANE=ROOT/'campaign-code/theory407/analytic'
+def write(name,value): (D/name).write_text(json.dumps(value,indent=2)+'\n')
+def pin(p):
+    if not isinstance(p,Path):p=ROOT/p
+    b=p.read_bytes();return {'path':str(p.relative_to(ROOT)),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+
+family={
+ 'AF':('The all-stage proof applies to the changed cyclic embeddings with the same stage algebras and Bratteli multiplicities. Require nonnegative nondecreasing rates, zero on constants, the full-algebra GNS exhaustion and the spectral square-summability domain. The 16^n and Gamma trace results concern the full factorial-matrix tower, not the binary PB trace or an original physical clock.', ['Make the nonnegative-rate/zero-constant convention explicit; finite nondecreasing rates alone is underspecified.']),
+ 'state':('A normal measurable C81 partition embedding and a bounded nonlocal jump operator are proved; the public service executes only the equal two-subcell 162-coordinate restriction. The original L81, kappa>=61/5, equal cell measures and the original physical time on the reducing subspace are retained. No smooth/H1, M81, full elliptic-core or native realization follows.', ['Use reviewed jump_encoding_reviewed_v1.py --input PATH, enforcing its frozen L81 digest and canonical bounded JSON domain. The sealed candidate service remains historical evidence.']),
+ 'PF':('The exact potential V changes the process; its irreducible finite continuous-time ground-state transform has the desired source state. The coefficient field includes sqrt(10), not just sqrt(1609). Original un-killed stationarity, infinite PF domains, modular maps and interchange of killing with Gamma subordination remain open.', ['The continuous-time Q-process follows from the connected finite symmetric ground-state argument in the review; do not import the discrete source theorem without its hypotheses.']),
+ 'entropy':('Actual Gamma rate increments yield infinite initial production for the one specified finite-entropy outside-all-Lp state. The nonnested infinite extension is the explicitly declared finite-PF tensor binary receiver, with faithful product states and closed tail domain. No arbitrary noncommutative moving-support or general original PF derivative theorem is established.', []),
+ 'CIR':('The 20-prefix digit partition, independent Gaussian streams and Brownian cylinder laws are constructed; the continuous Brownian theorem is imported. Infinite native readout, inverse CDF, path limit, stopping and physical path integral remain missing instructions. The radial/stopped process alone is not an invertible encoding of the original source.', ['Retained full input must carry unused randomness and angular/future path information as auxiliary data; a stopped scalar CIR path plus the 20-label prefix does not retain it.']),
+ 'Thorin':('Finite observations have certified enclosures; a uniform global bounded-window inverse is obstructed as alpha tends to zero. Compact positive boxes admit some finite separating observer set by full-law injectivity and compactness, with no effective radius or prescribed four-observer claim. Continuous Thorin measure excludes finite independent Gamma sums only.', []),
+ 'rotation':('Nine explicitly changed full 54-state witnesses have certified positivity, NPT and strictly improved internal quotient at fixed q and lambda, with zero original L81 cost for the constant spatial field. No global optimum, all-direction stationarity or original smooth angular identification follows.', []),
+ 'Witt':('The actual regular perfect presentation gives the explicit characteristic-3 PD algebra and divided Frobenius on displayed generators. Full crystalline/derived-de-Rham-Witt comparison remains source-dependent. Ordinary W(A) torsion, completion distinctions, actual Galois action, K_n maps and solid tensor limits are retained.', ['P is a chosen perfect presentation, not a claimed identification with A-flat. Transfer to the canonical crystalline receiver uses the source comparison; no completion equality follows from the finite normal forms.']),
+ 'spin':('The measurable jump receiver has infinite-dimensional kappa eigenspace and hence noncompact resolvent, obstructing full unitary equivalence to a compact elliptic Dirac square. The co-consumed force obstruction is bounded to its exact ansatz and endpoints. Neither claim excludes alternative smooth producers or reducing subreceivers.', []),
+ 'period':('The b1/b3 endpoint quadratures and upper-bank complex analytic comparison are accepted with fixed branch, Beta/deck, conditioning and horizontal-transport conventions. Complex residual containment is not rational/integral Betti recognition. Root geometric cycle marking, full134 comparison, moving branches and octic adapters are separate inputs, not promoted here.', ['The polynomial branch factors are absolute-valued; the monomial may be signed. Retain this convention in any reuse of the stored conditioned_absolute_integrals.']),
+}
+candidate=json.loads((LANE/'per-test-results-v1.json').read_text())['rows']
+rows=[]
+for r in candidate:
+    quals=[{'family_id':f,'scope_guard':family[f][0]}for f in r['semantic_family_ids']]
+    required=[q for f in r['semantic_family_ids']for q in family[f][1]]
+    rows.append({'ordinal':r['ordinal'],'record_id':r['id'],'status':'accept-with-explicit-scope-qualifications','family_qualifications':quals,'new_required_qualifications':required,'inherited_guards_retained':r['guards'],'broader_parent_closed':False,'automatic_promotions':0})
+assert len(rows)==25 and len({r['ordinal']for r in rows})==25
+write('per-ordinal-review-v1.json',{'schema':'Theory407IndependentAnalyticPerOrdinalReview-v1','automatic_promotions':0,'rows':rows,'advisory_only':True})
+
+service={
+ 'schema':'Theory407ReviewedAnalyticService-v1','service_id':'t407-original-L81-geometric-jump','status':'recommended-for-root-admission',
+ 'entrypoint':pin(D/'jump_encoding_reviewed_v1.py'),
+ 'public_invocation':'python3 -B campaign-code/theory407/review-analytic/jump_encoding_reviewed_v1.py --input campaign-code/theory407/review-analytic/positive-request-v1.json',
+ 'changed_invocation':'python3 -B campaign-code/theory407/review-analytic/jump_encoding_reviewed_v1.py --input campaign-code/theory407/review-analytic/changed-request-v1.json',
+ 'input_schema':'Theory407GeometricJumpRequest-v1; exact schema, receiver, kappa and 81 rational pairs; canonical rational strings with numerator/denominator <= 10**12; <=64 KiB; reject duplicate/nonfinite/extra fields.',
+ 'receiver':'original-L81-Rosenblatt-sharp-partition','positive':pin(D/'positive-request-v1.json'),'changed':pin(D/'changed-request-v1.json'),
+ 'hostile':pin(D/'below-threshold-request-v1.json'),'data_dependencies':[pin('campaign-code/theory398/root/marked-flux-metric-v1.json')],
+ 'nonstandard_runtime_imports':[],'proof':pin(D/'mathematical-review-v1.md'),'validation':pin(D/'independent-exact-output-v1.json'),
+ 'automatic_promotions':0,'native_composable':False,
+ 'authority':'Separately callable exact finite restriction under the reviewed bounded measurable-operator theorem; root admission required.',
+ 'retained_candidate':pin(LANE/'jump_encoding_v1.py')}
+write('reviewed-service-v1.json',service)
+write('effort-v1.json',{'schema':'Theory407IndependentReviewEffort-v1','unit':'Estimated retrospective substantive review and reconstruction units; not wall-time telemetry','denominator':19,'paper_to_execution_numerator':0,'rows':[{'work':'AF and domain/trace proof reconstruction','substantive_units':3},{'work':'Exact full162 jump matrices and public-service hardening','substantive_units':4},{'work':'Exact PF ground state and continuous-time source boundary','substantive_units':2},{'work':'Entropy and finite Thorin proof review plus independent observations','substantive_units':3},{'work':'PD algebra/Frobenius/source hypotheses reconstruction','substantive_units':3},{'work':'NPT, Brownian retention and endpoint analytic comparison review','substantive_units':4}],'excluded':['source reading alone','coverage administration','unchanged baseline replay','duplicate candidate constructor credit'],'automatic_promotions':0})
+write('advisory-packet-v1.json',{'schema':'Theory407IndependentAnalyticReview-v1','baseline':'63a2d7ab8d138dfe52b487d876d1a559edf28431','candidate_seal':pin(LANE/'seal-v1.json'),'status':'accept receiver-local mathematical families with explicit qualifications; replace candidate executable with reviewed bounded service','tests':25,'families':10,'mathematical_review':pin(D/'mathematical-review-v1.md'),'per_ordinal_review':pin(D/'per-ordinal-review-v1.json'),'exact_reconstruction':pin(D/'independent-exact-output-v1.json'),'independent_numerical_reconstruction':pin(D/'independent-numeric-output-v1.json'),'reviewed_service':pin(D/'reviewed-service-v1.json'),'effort':pin(D/'effort-v1.json'),'new_mathematical_counterexamples':0,'executable_admission_patch_required':True,'automatic_promotions':0,'native_ports':0,'full_parent_closures':0,'new_Lean_proofs':0,'authority':'Independent skeptical written mathematical review, exact algebraic/rational checks, and separately identified numerical corroboration. Root-only promotion.'})
+files=[pin(p)for p in sorted(D.rglob('*'))if p.is_file() and p.name!='seal-v1.json' and '__pycache__'not in str(p)]
+write('seal-v1.json',{'schema':'Theory407IndependentAnalyticReviewSeal-v1','files':files,'entrypoint':'campaign-code/theory407/review-analytic/advisory-packet-v1.json','automatic_promotions':0,'tests':25,'reviewed_service_count':1})
+print('SEALED',len(files),'review files; all25 ordinals; one reviewed service')

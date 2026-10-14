@@ -1,0 +1,53 @@
+{
+  "schema": "Theory411BlindProbeValidation-v1",
+  "automatic_promotions": 0,
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "p01",
+      "dispatcher_status": "checked",
+      "nested_status": "CHECKED",
+      "child_returncode": 0,
+      "expectation_satisfied": true,
+      "receipt": {
+        "path": "campaign-code/theory411/halo/blind/calls/p01/receipt.json",
+        "bytes": 1508,
+        "sha256": "c90293c31d9ef5005705d4ec6843e30495179a946333e06427d66c81e4f12348"
+      }
+    },
+    {
+      "id": "p02",
+      "dispatcher_status": "checked",
+      "nested_status": "CHECKED-UNEQUAL",
+      "child_returncode": 0,
+      "expectation_satisfied": true,
+      "receipt": {
+        "path": "campaign-code/theory411/halo/blind/calls/p02/receipt.json",
+        "bytes": 1495,
+        "sha256": "3d2d54933d5089c15a1404035786f3ca2641f964e32e0231ba513895daab5c31"
+      }
+    },
+    {
+      "id": "p03",
+      "dispatcher_status": "guard-rejected",
+      "nested_status": "GUARD_REJECTED",
+      "child_returncode": 2,
+      "expectation_satisfied": true,
+      "receipt": {
+        "path": "campaign-code/theory411/halo/blind/calls/p03/receipt.json",
+        "bytes": 1487,
+        "sha256": "ba560582adffba99f35dbb1675eb1d111b2f06f5a80f772c4adef8190186a547"
+      }
+    }
+  ],
+  "independent_expectation": {
+    "path": "campaign-code/theory411/halo/blind/probe-independent-expectation-v1.json",
+    "bytes": 3101,
+    "sha256": "bb1eba88336923e010216ba2511d6bebf9e6c8757c1f1135c1138069961b106c"
+  },
+  "transport_note": "The strict public wrapper emits GUARD_REJECTED with underscore; the pre-probe plan anticipated the direct checker spelling GUARD-REJECTED. Both designate the same exact changed-receiver rejection. The generic batch runner exits 1 when any child rejects, including this intentional hostile; the per-call expected return codes and this validation control the verdict.",
+  "native_checker_calls": 0,
+  "detached_service_executions": 3,
+  "successful_finite_decisions": 2,
+  "guard_rejections": 1
+}

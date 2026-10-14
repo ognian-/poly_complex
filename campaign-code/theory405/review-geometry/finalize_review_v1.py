@@ -1,0 +1,40 @@
+from pathlib import Path
+import json,hashlib
+P=Path(__file__).parent
+pin=lambda p:{'path':str(p),'bytes':Path(p).stat().st_size,'sha256':hashlib.sha256(Path(p).read_bytes()).hexdigest()}
+def write(name,d):P.joinpath(name).write_text(json.dumps(d,indent=2,sort_keys=True)+'\n')
+prod=json.load(open('campaign-code/theory405/geometry/proposed-records-v2.json'))
+family={
+'a5':('Independent direct binomial integration and homogeneous inversion exactly reproduce degree-nine actual A5 jet.','Finite jet only; original full95, coefficient3 nearby/solid and physical comparison remain.'),
+'conductor':('Written Poincare/autoduality argument gives the nontrivial Atiyah rank-two extension; exact local cusp jet preserves horizontal derivative.','Local chart and parabolic normalization; global moduli map, theta descent, cross-Ext and original universal15/6 remain. Nodal hypotheses do not cover cusp.'),
+'cm15':('Independent log-Chern reconstruction and twelve support tests agree; actual smooth genus-seven Picard bundles meet H1-vanishing guards.','Cohomology only. No exceptional nonzero H1-switch/cycle producer or rational Chow equality.'),
+'cm19':('Code review plus independent character alignment/traces/discriminants from frozen counts supports bounded donor exclusions.','Raw point counts not independently recounted. Only lambda6,8,12 and the specified E-linear factor; no universal donor exclusion.'),
+'cubic':('Independent recomposition of ten exact unit certificates from actual cubic verifies all hyperplane-contained-plane charts.','No planes outside x5=0 or higher-degree surface exclusions.'),
+'moment':('Independent Laurent constant terms reproduce rank-four derivative Gram; actual declared Hamiltonian map has constant kernel.','Original physical insertion, six disk responses, quilts and abelian coupling are not supplied.'),
+'sourceguard':('Fresh mirrored source title/hypotheses confirm 2609.34751 is Plateau, rejecting Schur association.','Keep old independently proved mathematics; no hypersurface transfer to codimension-seven moment receiver.'),
+'marking':('Consume reviewed root full original C4x16 and restricted original64 tensor-to-ideal adapter as completed current inputs.','Named NS/divisor columns, complete original compact134 adapter, integral gluing, family and special84 markings remain. No duplicate independent credit.'),
+'pencil':('Universal quotient-ideal identities checked independently; pole and nef-pencil argument gives actual rational genus-one pencil.','Compatible characteristic-zero sections, linear gcd and distinct conics required; global saturation, Jacobian, section/index and nonisotriviality remain.'),
+'sign':('New actual C map fixes its stated original convention, while projectors/Gram constraints alone remain sign-invariant.','Historical unspecified Poincare convention is not silently coerced; exact historical comparison remains if genuinely distinct.'),
+'kernel':('Same full flat graph/fixed donor forces constant K3 period; Pic0 pushed ch3 gives necessary norm-zero Chow filter.','Moving donor and different full classes/objects remain. Three old Cech lifts have different receiver; norm-zero is necessary not sufficient.'),
+'hermitian':('Manual finite-field group law reproduces actual full geometric two-torsion test; corrected three-half-coset proof verifies saturation in specified rational plane.','Only actual M/2 exists with Rosati norm9; not serialized equations, dimension-changing degree, full Hom, delta7 or selected isogeny.'),
+'witt':('Typed co-consumption of integral role ordinary W4 and crystal guards; no receiver cast identified.','Independent mathematical review belongs to producer/reviewer lane; original rank10 coefficient/state map remains.'),
+'aj':('Independent integer Smith kernel computation confirms finite fixed groups (Z/2)^2 at both moduli.','Inherited Tate marking not reconstructed; no D value, canonical Chow map, injectivity or F243 descent inferred.'),
+'octic':('Typed co-consumption of actual octic exceptional valuations and excess receiver.','Separate integral reviewer supplies independent reconstruction; refined corrections, all24 marked columns and equation bounds remain.'),
+'special84':('Exact elliptic isomorphism, graph Gram and new divisor Gram independently checked; relative proper-cycle argument supplies rational84 recipes.','Not expanded84 ideals; relative coefficient cover, special saturation, multiplicity expansion, original marking and family descent remain.')}
+rows=[]
+for r in prod['records']:
+ quals=[{'family':f,'accepted':family[f][0],'guard':family[f][1]}for f in r['family_ids']]
+ nexttest=r['next_exact_test']
+ if 'marking'in r['family_ids']:
+  nexttest='Treat the reviewed original C4x16 and restricted original64 tensor ideal adapter as completed inputs. Determine ordered named-divisor-to-Pham columns, full original compact134 extension, applicable integral2/3 gluing and family marking; retain conic section/Jacobian/nonisotriviality and original octic24 obligations where attached.'
+ rows.append({'ordinal':r['ordinal'],'record_id':r['id'],'disposition':'admit-with-receiver-qualifications','reviewed_qualifications':quals,'next_exact_test_qualification':nexttest,'unchanged_original_record':True,'whole_binding_closed':False,'full_parent_closed':False,'automatic_promotions':0,'authority':'Written proof and specified independent exact subsets; advisory root admission only.'})
+assert len(rows)==29 and len({r['ordinal']for r in rows})==29
+write('reviewed-qualifications-v1.json',{'schema':'Theory405FreshGeometryQualifications-v1','producer':pin('campaign-code/theory405/geometry/proposed-records-v2.json'),'records':rows,'root_adoption_required':True,'automatic_promotions':0})
+pins=json.load(open('campaign-code/theory405/geometry/source-read-pins-v1.json'));sources=[]
+for s in pins['fresh_exact_reads']:
+ actual=pin(s['path']);assert actual['sha256']==s['sha256'];sources.append({'source_id':s['id'],'pin':actual,'reviewed_spans':s['fresh_read_span'],'fresh_review':True})
+write('source-review-v1.json',{'schema':'Theory405GeometryFreshSourceReview-v1','sources':sources,'claims':'Fresh local text review of listed spans; no new downloads or mirror mutations. Bhosle HTML Definition2.1 and nodal/general assumptions inspected.','automatic_promotions':0})
+write('advisory-packet-v1.json',{'schema':'Theory405FreshGeometryReviewAdvisory-v1','status':'COMPLETE','disposition':'Recommend guarded admission of all29 operative geometry records and separately callable Hermitian criterion. Root alone adjudicates.','substantive_rejections':0,'operative_producer':pin('campaign-code/theory405/geometry/advisory-packet-v2.json'),'qualifications':pin(P/'reviewed-qualifications-v1.json'),'derivation_review':pin(P/'review-notes-v1.md'),'independent_checks':[pin(P/'independent-checks-v1.json'),pin(P/'independent-secondary-v1.json')],'source_review':pin(P/'source-review-v1.json'),'root_late_marking_consumption':pin('campaign-code/theory405/review-analytic/advisory-packet-v3.json'),'review_limits':['No independent reconstruction of inherited Tate marking or raw CM19 point counts.','No repetition of freshly reviewed root period enumeration or operative tensor adapter.','No full geometric fibre saturation, special84 ideal expansion, global conductor moduli/Ext or original physical comparison.'],'local_execution_note':'Initial launch used a nonexistent root run-python.sh; no research output produced. Corrected invocation uses campaign-code/theory361/run-python.sh; both independent scripts then passed.','whole_bindings_closed':0,'full_parents_closed':0,'automatic_promotions':0,'root_adoption_required':True})
+files=[p for p in P.iterdir()if p.is_file()and p.name!='seal-v1.json']
+write('seal-v1.json',{'schema':'Theory405FreshGeometryReviewSeal-v1','files':[pin(p)for p in sorted(files)],'file_count':len(files),'automatic_promotions':0})
+print(json.dumps({'status':'COMPLETE','records':len(rows),'packet':pin(P/'advisory-packet-v1.json'),'seal':pin(P/'seal-v1.json')}))

@@ -1,0 +1,31 @@
+We now analyze the approximation performance of a conditional DPP. For the case that the initial selection $S$ is obtained from a general CSSP algorithm, we assume that $V(S,:)$ has full row rank. We first show that Algorithm \ref{alg:CARP} is equivalent to a conditional DPP. The Givens rotations in the preprocessing
+stage construct an orthogonal matrix $G$ such that
+\[
+\widehat V = VG = [\,Y,\ Z\,],
+\qquad
+\widehat V(S,:)=[\,L,\ 0\,],
+\]
+where $L\in\mathbb{R}^{k\times k}$ is nonsingular and
+$Z\in\mathbb{R}^{n\times p}$. Since $G$ is orthogonal,
+$K=VV^T=YY^T+ZZ^T$, while
+\[
+K(:,S)=YL^T,\qquad K(S,S)=LL^T.
+\]
+Consequently,
+\[
+\widetilde K = K-K(:,S)K(S,S)^{-1}K(S,:)
+ = YY^T+ZZ^T-YL^T(LL^T)^{-1}LY^T
+ = ZZ^T.
+\]
+Since the last $p$ columns of $\widehat V$ form an orthonormal basis, we have shown that $\mathrm{DPP}(\widetilde K)$ is equivalent to projection $\mathrm{DPP}(ZZ^T)$, which is exactly Algorithm~\ref{alg:CARP}. We can bound the conditional expectation  of approximation errors as shown in Theorem~\ref{thm:conditional_dpp_general}.
+
+\begin{theorem}
+\label{thm:conditional_dpp_general}
+    Let $A\in \Rmn$, $V \in \R^{n\times (k+p)} $ with $V^TV = I$ and $K = VV^T$. Let $S\subset \{1,2,\dots,n\}$ be an index subset with $|S| = k$ and $V(S,:)$ having  full row rank. If we sample $T\sim \mathrm{DPP}(\widetilde K)$ defined above and then let $U = S\cup T$, we have
+    \be
+    \label{eq:conditional_dpp_general}
+    \mathbb{E}_T [ \|A - A(:,U)V(U,:)^{-T}V^T\|_F^2\mid S ] \leq (1 + p) \|\widetilde{A} -  \widetilde{A}(:,S)(V^T(:,S))^{\dagger} V^T\|_F^2,
+    \ee
+    where $\widetilde A = A - AVV^T$.
+\end{theorem}
+We construct an example in Theorem~\ref{thm:conditional-sharpness} to show that the bound is tight in the sense of conditional expectation.

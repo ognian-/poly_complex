@@ -1,0 +1,141 @@
+successor. Our first objective is a table with enough local information to
+reconstruct each predecessor.
+
+Let $Q$ be a finite state set, let $H\subseteq Q$ be the halting states, and let
+$\Sigma$ be a finite work alphabet with a specified blank symbol
+$\square\in\Sigma$. Suppose that every
+nonhalting pair has an instruction
+\[
+ r=(q,a),\qquad \delta(q,a)=(q_r,b_r,d_r),\qquad d_r\in\{-1,0,1\}.
+\]
+There are no instructions from $H$. To normalize a missing instruction,
+adjoin a halting state $q_{\mathrm{stop}}$ and put
+$\delta(q,a)=(q_{\mathrm{stop}},a,0)$ at each missing pair.
+Hereafter the given machine is this normalized machine. Define
+\[
+ \mathcal R=(Q\setminus H)\times\Sigma,
+ \qquad \mathcal G=\{E,P\}\sqcup\{[r]:r\in\mathcal R\}.
+\]
+The history symbol $E$ means empty; $P$ is the frontier of the recorded
+instructions. A complete tape symbol is
+$(a,\ell,m)\in\Sigma\times\mathcal G\times\{0,1\}$. The bit $m$ marks the
+position to which the head must return. The symbol $[r]$ plays the role
+of Bennett's instruction record~\cite[Eqs.~(9)--(11)]{Bennett}; the
+frontier and return mark implement the recording with one head.
+The new control states are the
+distinct symbols $S_q,F_q,L_q$ for $q\in Q$ and $A_r,R_r$ for
+$r\in\mathcal R$. Controls $S_q$ will be the checkpoints at which the
+original work configuration is recovered.
+
+\begin{lemma}[Finite recording table]\label{lem:recorder}
+For the machine just specified there is a finite partial one-head transition
+table satisfying these properties on its entire allowed domain:
+\begin{enumerate}[label=(\roman*),nosep]
+\item Each destination control has a fixed incoming displacement.
+\item The destination control and the written complete symbol determine the
+preceding control and the read complete symbol.
+\end{enumerate}
+Initialize its work track with a prescribed finite input, its head at zero,
+and its control at $S_q$, where $q$ is the original initial state. For any
+integer $r_0\ge2$, put the history frontier at $r_0$, empty history elsewhere,
+and mark zero at every cell. At the $n$th checkpoint it represents exactly the
+original configuration after $n$ instructions, and its frontier is at
+$r_0+n$. If that original instruction has next head position $h'$, the next
+checkpoint is reached after exactly
+\begin{equation}\label{eq:count}
+ 2(r_0+n-h')+4
+\end{equation}
+local transitions. A nonhalting original run gives an indefinitely defined
+recorder run, and a halting checkpoint is reached exactly when the original
+machine halts.
+\end{lemma}
+
+\begin{proof}
+The construction has seven kinds of transition. We first check their inverse
+without using any assumptions on the tape. We then prove that the chosen
+initialization passes through the required checkpoints.
+
+Here is the intended cycle on an initialized tape. At a checkpoint the
+work configuration agrees with the original machine, all return marks
+vanish, and the history frontier lies strictly to the right of the work
+head. The control $S_q$ performs the work instruction; $A_r$ marks the new
+head position; $R_r$ scans right and records that instruction at the
+frontier; $F_{q_r}$ advances the frontier by one cell; and $L_{q_r}$ scans
+left to the mark, clears it, and returns to the next checkpoint. This
+invariant guides the construction. The table guards and the inverse
+argument below apply more broadly, to every allowed tape.
+
+\medskip
+\noindent In the table below, \emph{every} occurrence of $\ell$ requires
+$\ell\ne P$. The symbol $c$ ranges over $\Sigma$, the first row ranges
+over $r\in\mathcal R$, and the other indices range over their declared
+sets. These are all the rules.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Read control and symbol & New control and symbol & Move\\
+\midrule
+$S_q,(a,\ell,0)$, $r=(q,a)$ & $A_r,(b_r,\ell,0)$ & $d_r$\\
+$A_r,(c,\ell,0)$ & $R_r,(c,\ell,1)$ & $+1$\\
+$R_r,(c,\ell,0)$ & $R_r,(c,\ell,0)$ & $+1$\\
+$R_r,(c,P,0)$ & $F_{q_r},(c,[r],0)$ & $+1$\\
+$F_q,(c,E,0)$ & $L_q,(c,P,0)$ & $-1$\\
+$L_q,(c,\ell,0)$ & $L_q,(c,\ell,0)$ & $-1$\\
+$L_q,(c,\ell,1)$ & $S_q,(c,\ell,0)$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These guards define the full transition domain; they are not assumptions
+only about tapes reached during a computation.
+
+The incoming displacement is $d_r$ at $A_r$, $+1$ at $R_r$ and $F_q$,
+$-1$ at $L_q$, and zero at $S_q$. Undo this displacement to find the cell
+that was written. Its complete symbol identifies the predecessor as follows.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item At $A_r$, the record $r=(q,a)$ supplies the previous control and
+overwritten work symbol. History was preserved and the previous mark was zero.
+\item At $R_r$, written mark one identifies the entry from $A_r$; written
+mark zero identifies the scan loop. The other symbol components were preserved.
+\item At $F_q$, the written record $[r]$ identifies the preceding control
+$R_r$; the read history symbol was $P$.
+\item At $L_q$, written history $P$ identifies entry from $F_q$, whose
+read history was $E$. A scan loop writes history different from $P$.
+\item At $S_q$, only the last row enters. Its inverse restores mark one and
+changes the control to $L_q$.
+\end{itemize}
+In particular the two possible entries into $R_r$ have disjoint written
+symbols: entry from $A_r$ writes mark one, whereas the loop writes mark zero.
+Likewise entry from $F_q$ into $L_q$ writes history $P$, whereas an $L_q$
+loop writes history different from $P$. These distinctions apply to arbitrary
+allowed tapes, not only to those satisfying the checkpoint invariant.
+Thus the preceding complete symbol is reconstructed in every case. Together
+with the incoming displacement, this reconstructs the entire predecessor
+configuration on every allowed tape and proves both local properties.
+
+It remains to show that this reversible table performs the original work.
+We prove by induction that, at checkpoint $n$, the work state, tape, and head
+$h_n$ agree with the original machine; $|h_n|\le n$; all marks vanish;
+records occupy precisely the cells $r_0,\ldots,r_0+n-1$; and the frontier
+is at $g=r_0+n$. The assertion holds initially.
+
+For a nonhalting instruction, the first row makes exactly the prescribed
+work write and move. The resulting head position satisfies
+\[
+ h'=h_n+d_r\le n+1<r_0+n=g.
+\]
+The second row marks $h'$ and starts the scan to the right. There is no
+other mark and no frontier before $g$. The scan therefore reaches $g$,
+replaces $P$ by $[r]$, and steps into the empty cell $g+1$. The fifth row
+puts the new frontier there and starts the return scan. On reaching the
+unique mark at $h'$, the last row clears it and enters $S_{q_r}$ without
+moving the work head. Every required rule is defined, and the checkpoint
+invariant is restored.
+
+There are $g-h'-1$ right-loop transitions, $g-h'$ left-loop transitions,
+and five other transitions. This gives \eqref{eq:count}, which is positive
+and finite. Induction proves continued execution of every nonhalting run.
+The run reaches a halting checkpoint precisely when its control is $S_q$
+with $q\in H$, including the possibility that the original initial state is halting.
+\end{proof}
+

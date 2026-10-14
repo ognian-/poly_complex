@@ -1,0 +1,11 @@
+from pathlib import Path
+import json,hashlib,os
+P=Path(__file__).parent;ROOT=Path.cwd()
+def pin(f):
+ p=Path(f);b=p.read_bytes();return {'path':os.path.relpath(p,ROOT),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+rows=[]
+for key,script,request,response,bounds,pos,hostile in [
+('linear-recorder','linear_recorder_v1.py','Theory413LinearRecorderRequest-v1','Theory413LinearRecorderResponse-v1',{'input_bytes':12000,'coefficient_count':[1,8],'integer_coefficients':[0,15],'operand_bits':[1,1024],'exact_keys':['schema','coefficients','operands']},['linear-request-triplecarry-v1.json','linear-request-weighteddag-v1.json','linear-request-maximum-v1.json','linear-request-zero-v1.json'],['linear-hostile-bool-v1.json']),
+('finite-maximal-coupling','law_coupling_v1.py','Theory413FiniteCouplingRequest-v1','Theory413FiniteCouplingResponse-v1',{'input_bytes':20000,'matching_state_count':[1,81],'rational_string_length_max':100,'nonnegative':True,'sum_each':1,'exact_keys':['schema','p','q']},['coupling-request-0-v1.json','coupling-request-1-v1.json','coupling-request-2-v1.json'],['coupling-hostile-negative-v1.json','coupling-hostile-sum-v1.json','coupling-hostile-type-v1.json'])]:
+ rows.append({'service_id':'theory413-'+key,'status':'CANDIDATE-ADVISORY','entrypoint':pin(P/script),'command':['python','-B',str(P/script),'--input','REQUEST.json'],'request_schema':request,'response_schema':response,'guard_rejection':{'status':'GUARD_REJECTED','exit_code':2},'bounds':bounds,'duplicate_json_keys':'reject','dependencies':{'local_runtime_modules':[],'python':'stdlib only; transitive runtime code is the single pinned entrypoint'},'proof':pin(P/'derivations-v1.md'),'positive_and_changed_requests':[pin(P/f)for f in pos],'hostile_requests':[pin(P/f)for f in hostile],'public_validation':pin(P/'public-cli-validation-v1.json'),'native_composable':False,'native_ports':0,'physical_clock_identified':False,'root_adoption_required':True,'automatic_promotions':0})
+p=P/'candidate-service-proposals-v1.json';assert not p.exists();p.write_text(json.dumps({'schema':'Theory413IntegralHistoryCandidateServices-v1','services':rows,'registry_edited':False,'root_adjudicated':False,'automatic_promotions':0},indent=2)+'\n');print(pin(p))

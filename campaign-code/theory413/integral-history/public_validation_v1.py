@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,subprocess,sys,hashlib
+D=Path(__file__).parent;rows=[]
+(D/'linear-hostile-bool-v1.json').write_text(json.dumps({'schema':'Theory413LinearRecorderRequest-v1','coefficients':[True],'operands':['1']})+'\n')
+for service,request,expect in [('linear_recorder_v1.py','linear-request-triplecarry-v1.json',0),('linear_recorder_v1.py','linear-request-weighteddag-v1.json',0),('linear_recorder_v1.py','linear-request-maximum-v1.json',0),('linear_recorder_v1.py','linear-hostile-bool-v1.json',2),('law_coupling_v1.py','coupling-request-0-v1.json',0),('law_coupling_v1.py','coupling-request-1-v1.json',0),('law_coupling_v1.py','coupling-request-2-v1.json',0),('law_coupling_v1.py','coupling-hostile-negative-v1.json',2),('law_coupling_v1.py','coupling-hostile-sum-v1.json',2),('law_coupling_v1.py','coupling-hostile-type-v1.json',2)]:
+ cmd=[sys.executable,str(D/service),'--input',str(D/request)];r=subprocess.run(cmd,capture_output=True,text=True);assert r.returncode==expect,(cmd,r.stderr,r.stdout);z=json.loads(r.stdout);assert z['status']==('PASS'if expect==0 else'GUARD_REJECTED');rows.append({'command':cmd,'returncode':r.returncode,'response':z,'source_sha256':hashlib.sha256((D/service).read_bytes()).hexdigest()})
+(D/'public-cli-validation-v1.json').write_text(json.dumps({'status':'PASS','rows':rows,'automatic_promotions':0,'registry_edited':False},indent=2)+'\n');print('PASS10publicchangedandhostileinvocations')

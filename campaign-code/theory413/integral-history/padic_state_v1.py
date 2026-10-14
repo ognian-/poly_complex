@@ -1,0 +1,13 @@
+from pathlib import Path
+from itertools import product
+from fractions import Fraction as Q
+import json,gzip
+D=Path(__file__).parent;p=json.load(gzip.open('campaign-code/theory403/integral-history/building-coefficient-extension-v1.json.gz','rt'));U=p['coefficient_kernel_witness'];assert U==[[1,1,0],[0,1,0],[0,0,1]];rows=[]
+for m in range(1,6):
+ n=2**m;vs=list(product(range(n),repeat=3));perm={v:((v[0]+v[1])%n,v[1],v[2])for v in vs};assert len(set(perm.values()))==len(vs)
+ for v in vs:
+  low=tuple(x%(n//2)for x in v);out=perm[v];assert tuple(x%(n//2)for x in out)==((low[0]+low[1])%(n//2),low[1],low[2])
+ trace=Q(1,8)+sum(Q(8**k-8**(k-1),16**k)for k in range(1,m+1));tail=Q(7,8*2**m);assert trace+tail==1
+ rows.append({'congruence_level':m,'dimension':len(vs),'new_wavelet_dimension':8**m-8**(m-1),'new_density_eigenvalue':str(Q(1,16**m)),'density_partial_trace':str(trace),'exact_trace_tail':str(tail),'all_congruence_intertwining_checks':len(vs)})
+out={'schema':'Theory413CompactPadicInvariantState-v1','status':'PASS','automatic_promotions':0,'actual_integer_coefficient_unipotent':U,'changed_receiver':'L2(Z2³,Haar), with GL3(Z2) pullback action; explicitly different from originalell2(Z³) counting receiver.','source_mechanism':'Cylinder multiresolution V_m andorthogonaldifferences from1701.05321v1, reconstructed on literalcongruence cylinders. The higher-rankgraph theorem is not invoked verbatim for thisp-adic action.','rows':rows,'all_level_density':'rho=(1/8)P0+sum_(m>=1)16^-m(Pm-P_(m-1)). Its positiveeigenvalues andtotaltrace1 makeTr(rho A) a faithfulnormalstate onB(L2). Every GL3(Z2) action preserves congruencecylinders andcommuteswithrho.','new_return_obstruction':'No bounded equivariant injection can carry the originalinfinite Uorbit ell2({(n,1,0):n inZ}) into thiscompactreceiver. Sourceorbit isbilateralshift andhas no eigenvectors; compacttarget hasdense finitelevel eigenspaces. For intertwinerT,T* sends eachtargeteigenvector toasourceeigenvector, hence0, soT=0.','hostile':'The normalizedHaar topology changes thecoefficients. Sending integerdelta masses topoints giveszeroHaarvectors andcannotidentifyoldoriginalmarks. A faithfulstate onthechangedcompactreceiver doesnotremove originalcountingstate obstruction or givefullGL3(Q2) invariance.','remaining':'Originalinfinitebuilding boundary/PF observable/dissipator/commonclock andfaithfulstate requirement; anynewcomparison must explicitly relaxinjectiveUintertwining orchangequestion.'}
+(D/'padic-state-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASScompactpadicfaithfulstate finitelevels1..5 andexactallleveltrace; returnintertwiner obstruction')

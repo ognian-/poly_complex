@@ -10522,3 +10522,43 @@ pairs, 46 literal plus 29 supplemental sources and 211 source mappings.
 Changed paper implementation is 170/449 estimated substantive units. All
 recurrent lanes ran; training ESS and automatic promotions remain zero.
 Theory401 opens only after actual clean, pushed Theory400 closure.
+
+## Theory401: literal completions and retained geometric producers
+
+The [Theory401 synthesis](theory401-synthesis-v1.md) adds75 scoped records,
+75 coordinates and two separately callable guarded services through
+works42203–42218. The reviewed library reaches1879 records and212 services.
+Native construction remains unchanged; no standing benchmark hard gate closes.
+
+The Work2 secondary chamber now has an exact wall and marked winner. Actual
+initialized cable memory, integral anchor bases and full DPP Krylov closure
+sharpen the metric and retained-coordinate interfaces. The original Thorin
+perpetuity has certified tail bounds, while the original marked Cech Frobenius
+has an all-precision formula. Each has a guarded callable checker. The marked
+Nielsen action transports Gamma domains and supplies a complete modified
+entropy bound relative to the ancillary marginal; fixed-reference Gross
+inequalities and original state/clock identifications remain separate.
+
+For the compiler,240 actual donor-curve maps give rational E8 descent and an
+explicit integral Gram scaling. Ordered sections, primitive2/3 gluing and
+prescribed target maps remain. The CM15 compact-character argument completes
+a sufficient Weil level; nonproduct same-surface H1 maps and exceptional cups
+are still missing. Actual Artin–Schreier quotient maps form a degree27 isogeny,
+whose deficient reverse cotangent map exposes the kernel data to recover.
+
+Exactly29 original local bindings are complete, including the historical
+CM11 divisor theorem, orientation and Pauli separators, marked Nielsen
+receiver and actual finite period adapter. Their broad parents remain open.
+The [complete Theory402 successor](next-campaign-after-theory401-v1.md)
+retains63 parents,550 facets,2259 pending bindings and125 completed inputs.
+All5307 historical contexts survive:5131 pending and176 completed. An
+append-only count qualification corrects the earlier coverage header without
+altering mathematical rows. Its explicit admission is required by the next
+capture rather than silently interpreting binding counts as contexts.
+
+The75 successor tests preserve46 literal and38 supplemental source obligations,
+260 discovery groups and1357 declared consumer pairs. Changed paper work is
+182/551 estimated substantive units. All recurring lanes ran; trajectory
+training ESS and automatic promotions remain zero. Theory402 is the fourth
+campaign in the authorized batch and opens only after actual clean, pushed
+Theory401 closure; its successor Theory403 will be frozen but unopened.

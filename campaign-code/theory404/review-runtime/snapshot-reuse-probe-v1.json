@@ -1,0 +1,83 @@
+{
+  "actual_live_dependencies_mutated": false,
+  "automatic_promotions": 0,
+  "events": [
+    {
+      "accepted": true,
+      "expected_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29",
+      "label": "clean-snapshot",
+      "latching": false,
+      "observed_failure_latched": false,
+      "observed_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29"
+    },
+    {
+      "accepted": false,
+      "expected_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29",
+      "label": "observed-mutation-snapshot",
+      "latching": false,
+      "observed_failure_latched": false,
+      "observed_sha256": "b1ed9b74610a6e420286fb1598b6b21a569ef2b3ce1f9e6237b80090241750a2"
+    },
+    {
+      "accepted": true,
+      "expected_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29",
+      "label": "restored-snapshot",
+      "latching": false,
+      "observed_failure_latched": false,
+      "observed_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29"
+    },
+    {
+      "accepted": true,
+      "expected_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29",
+      "label": "clean-latching",
+      "latching": true,
+      "observed_failure_latched": false,
+      "observed_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29"
+    },
+    {
+      "accepted": false,
+      "expected_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29",
+      "label": "observed-mutation-latching",
+      "latching": true,
+      "observed_failure_latched": true,
+      "observed_sha256": "b1ed9b74610a6e420286fb1598b6b21a569ef2b3ce1f9e6237b80090241750a2"
+    },
+    {
+      "accepted": false,
+      "expected_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29",
+      "label": "restored-after-observed-failure",
+      "latching": true,
+      "observed_failure_latched": true,
+      "observed_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29"
+    },
+    {
+      "accepted": true,
+      "expected_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29",
+      "label": "new-session-clean",
+      "latching": true,
+      "observed_failure_latched": false,
+      "observed_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29"
+    },
+    {
+      "accepted": true,
+      "expected_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29",
+      "label": "unobserved-mutate-restore",
+      "latching": true,
+      "observed_failure_latched": false,
+      "observed_sha256": "f7564f8027036be92066105de5a4171d9924e36104154de1082a8c9899779c29"
+    }
+  ],
+  "implementation": {
+    "bytes": 3022,
+    "path": "campaign-code/theory404/review-runtime/snapshot_reuse_probe_v1.py",
+    "sha256": "9a12d0414609c02233dd88b8827c099d6f545f8653f3637580240a7ac48c35f1"
+  },
+  "mathematical_conclusion": "A verifier whose observation consists solely of current dependency bytes cannot distinguish an unobserved mutate-then-restore history from no mutation. Hence snapshot equivalence and permanent historical rejection are different contracts.",
+  "no_speedup_claim": true,
+  "proof": "The two histories terminate at the same dependency byte vector, so every deterministic function of that vector returns the same value. A failure latch only adds information when a failing observation actually occurs.",
+  "remaining_operand": "To require rejection of every mutation history, use enforced immutable snapshots or an independently trusted complete mutation log. Race-safe atomic observations across the whole dependency closure remain separate. No fast verifier cache or source callable equivalence is implemented.",
+  "reopening": "Specify whether byte-equivalent restoration is admissible; otherwise supply immutable storage or complete trusted mutation observation before optimizing the verifier.",
+  "schema": "Theory404SnapshotReuseProbe-v1",
+  "status": "PASS",
+  "usable_partial": "A per-session latch can permanently reject after an observed digest mismatch; the copied-file experiment checks this exact boundary."
+}

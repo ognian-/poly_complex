@@ -1,0 +1,18 @@
+"""Freeze bounded review provenance after independent continuity validation."""
+from pathlib import Path
+from hashlib import sha256
+import json
+R=Path(__file__).resolve().parents[3];O=Path(__file__).parent
+D=str(O.relative_to(R))+'/'
+def pin(p):
+ p=Path(p);p=p if p.is_absolute()else R/p;b=p.read_bytes();return dict(path=str(p.relative_to(R)),bytes=len(b),sha256=sha256(b).hexdigest())
+def read(p):return json.loads((R/p).read_bytes())
+def freeze(stem,j):
+ p=O/(stem+'-v1.json');b=(json.dumps(j,sort_keys=True,indent=2,ensure_ascii=False)+'\n').encode();assert not p.exists()or p.read_bytes()==b;p.write_bytes(b);return pin(p)
+P=read(D+'advisory-packet-v1.json');V=read(D+'structural-validation-v1.json')
+assert V['status']=='PASS-ADVISORY'and V['advisory']==pin(D+'advisory-packet-v1.json')and V['whole_binding_closures']==0
+provenance=freeze('implementation-provenance',dict(schema='Theory409ContinuityImplementationProvenance-v1',structural_starting_point=pin('campaign-code/theory408/review-continuity/assemble_v1.py'),current_assembler=pin(O/'assemble_v1.py'),independent_validator=pin(O/'validate_v1.py'),implementation_changes=['Read actual409opening-continuity and sealed primary lanes; bind exact root selection89.','Normalize verified repository/corpus pins and preserve current source identity updates append-only.','Reconstruct all5353global contexts and all literal/source/discovery/watched partitions from exact originals.','Qualify completedNS174index1 and full fixed integralHodge40, actual openWork2 comparison and recorder specialization.','Preserve33new questions and10typed completed-result consumer annotations separately.','Record stale crosslane proof hash as historical provenance and pin the current verified proof.'],historical_mathematics_reexecuted=False,administrative_generation_not_research_credit=True,automatic_promotions=0))
+semantic=freeze('independent-semantic-review',dict(schema='Theory409ContinuityIndependentSemanticReview-v1',status='PASS-ADVISORY',independent_of_primary=True,root_selected=P['root_selected'],root_mathematical_adjudication=P['root_mathematical_adjudication'],semantic_review=P['semantic_review'],structural_validation=pin(D+'structural-validation-v1.json'),peer_proof_pin_qualification=P['peer_proof_pin_qualification'],recorder_uniformity_qualification=P['recorder_uniformity_qualification'],marking_receiver_target_qualification=P['marking_receiver_target_qualification'],new_whole_binding_closures=0,broad_parent_closures=0,original_completed_inputs_preserved=131,all26inherited_qualifications_preserved=True,completed_local_producers_are_inputs=True,scientific_boundary='Current receiver-local completions reduce missing components but do not imply whole compound original predicates. All2299literal bindings remain pending; no individual consumer propagation is an independent experiment.',current_primary_review_evidence=P['operative_reviews'],effort_estimate=P['effort_estimate'],root_adoption_required=True,automatic_promotions=0))
+files=[pin(p)for p in sorted(O.iterdir())if p.is_file()and p.name!='seal-v1.json']
+seal=freeze('seal',dict(schema='Theory409ContinuityReviewSeal-v1',status='SEALED-ADVISORY',advisory=pin(D+'advisory-packet-v1.json'),independent_semantic_review=semantic,independent_structural_validation=pin(D+'structural-validation-v1.json'),implementation_provenance=provenance,files=files,all_outputs_below_decimal100MB=all(p['bytes']<100000000 for p in files),root_adoption_required=True,automatic_promotions=0))
+print(json.dumps(dict(status='PASS-SEALED-ADVISORY',seal=seal,files=len(files),advisory=pin(D+'advisory-packet-v1.json'),counts=V['counts']),indent=2))

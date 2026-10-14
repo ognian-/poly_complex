@@ -10802,3 +10802,33 @@ source/adapter/surprise, skeptical, continuity and trajectory lanes ran;
 learned training remains gated with ESS zero. All15 broad benchmark gates
 remain open. Actual public validation and clean push receipts establish
 operational closure separately.
+
+## Theory408 — primitive marking and restricted inverse conics
+
+The [Theory408 synthesis](theory408-synthesis-v1.md) completed the compact
+integral22 gluing, primitiveNS18 marking and positive product Hodge-star metric.
+Restricted period inversion supplied actual conics generating an index4 equation
+lattice, and named special84 classes acquired equations. Work2 reachedH7,
+actual geometricM81 and canonical perfection supplied new operands, and all
+89 tests remained covered. Its final qualified frontier had2486 reviewed records,
+237 callable services,535 discovery questions and117 source records. Its fixed
+integral generation and comparison debts are consumed by the following campaign.
+
+## Theory409 — full fixed integral cycle equations and actual open maps
+
+The [Theory409 synthesis](theory409-synthesis-v1.md) fills primitiveNS18 with
+174 actual divisor equations and proves full fixed integralHodge40 generation
+using integral raw-graph corrections in all134 coordinates. The two old target
+classes have signed recipes; individual irreducible ideals remain. An actual
+period-curve map reaches the original openWork2 complex onH1, and Work2 advances
+to a two-parameter chamber. Same-W normalization/Ext stalks, CM11 Bloch chains,
+canonical PD/Nygaard formulas and original bounded-Laplace inversion supply
+concrete new cross-line operands, with exact local obstructions retained.
+
+The atlas now has2575 reviewed records and241 callable services, with no native
+promotion. The [complete410 frontier](next-campaign-after-theory409-v1.md) has
+568 discovery questions/2920 consumer pairs and123 sources/432 pairs. Every old
+compound binding remains covered; completed NS/integral-cycle producers become
+inputs. The next primary frontier is actual cochain/cup/deRham and family
+comparison, global same-object obstruction, individual conic inversion and Chow
+composition, while all other original lines retain their complete obligations.

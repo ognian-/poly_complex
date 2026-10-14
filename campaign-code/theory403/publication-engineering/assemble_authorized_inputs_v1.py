@@ -192,6 +192,16 @@ def prepare_continuity(p):
  opening_view=p.read(p.read(execution_scope_path(p.root))['operative_binding_view']['path']);opening_pairs=pairs(opening_view['operative_pairs'],'Opening operative',False)
  need(len(opening_pairs)==p.capture['counts']['bindings'],'Opening capture count differs')
  need(pairs(cov['rows'],'Complete current coverage')==opening_pairs,'Complete coverage exact pair partition differs')
+ # Occurrence indices in old parent records are local labels. The shared
+ # coverage index is the global position in the merged immutable inventory.
+ from compact_questions_v1 import context_inventory
+ from collections import defaultdict
+ context_positions=defaultdict(set)
+ for index,context in enumerate(context_inventory(p.read(execution_scope_path(p.root)))['contexts']):
+  context_positions[(context['commitment_id'],context['facet_id'])].add(index)
+ for row in cov['rows']:
+  indices=row['all_context_indices']
+  need(len(indices)==len(set(indices)) and set(indices)==context_positions[(row['commitment_id'],row['facet_id'])],'Coverage global context indices differ: '+row['commitment_id']+'/'+row['facet_id'])
  cov.update(root_adjudicated=True,root_adoption_required=False,adjudicated_by='root',previous_advisory=p.pin(p.continuity_path('complete_binding_supplement')),root_authority=authority_note,authority='All opening receiver investigations retained. Only explicit independently reviewed exact literal completions may leave the successor pending partition; broad parents remain open.')
  for r in cov['rows']:
   need(r['broader_parent_closed']is False and r['facet_closed']is ((r['commitment_id'],r['facet_id'])in closed) and r['automatic_promotions']==0,'Unadmitted whole closure')

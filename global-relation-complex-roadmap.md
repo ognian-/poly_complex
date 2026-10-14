@@ -10597,3 +10597,49 @@ carry305 discovery groups,1663 declared consumer pairs,46 literal sources,
 estimated substantive units. All recurring lanes ran; training ESS and
 automatic promotions remain zero. Theory403 is frozen and unopened; completion
 of the four-campaign goal additionally requires actual clean pushed closure.
+
+## Theory403: inverse equations, genuine periods and retained geometry
+
+The [Theory403 synthesis](theory403-synthesis-v1.md) adds87 scoped results,
+87 coordinates and works42235–42253. The reviewed library reaches2041 records
+and216 separately callable services. The new services expose original Work2
+integer filtering, the rho18 marked-class reconstruction criterion and signed
+octic cycle alternatives. Written results, checked services and native
+composition remain distinct; no new native port or standing hard gate closes.
+
+The geometric compiler now has a complete40-dimensional rational Hodge-class
+criterion on the actual K3 product, checking all134 coordinates. Actual
+projective equations cover24 dimensions; the remaining16 ideals and the
+independent original marking adapter are explicit targets. The saturated
+graph, degree-six octic isogeny, moving subgroup, signed representatives and
+relative Chow spreading supply concrete inputs. Degree64 resolution and
+exceptional corrections remain. Same-object translations give a real joint
+family but leave the full semiregularity obstruction and original Cech maps.
+
+Work2's next exact phase uses the original metric, now realized on the cable
+with retained positive hidden energy. Ordinary graph cohomology cannot carry
+the six original degree-two cups, motivating higher-dimensional geometry.
+Actual175 refined-open sphere addresses, Q8 abelianized splitting, degree14
+relations and building coefficients sharpen the original poly/group frontier.
+Genuine K3/D periods now support certified Euler/Fisher and Haar calculations.
+The chosen AF algebra embedding has finite heat intertwiners but its divergent
+rate limit loses ambient strong continuity. These are explicit adapter targets,
+not identifications with the original state/core/clock receivers.
+
+The actual moment Floer ring, A5 good-Z3 model, ordinary-W2 subgroup and
+derived perfection defects connect the other clients through precise remaining
+maps. CM15 H1 is now supplied on an ample same-surface donor, whose exceptional
+cups still vanish; tested CM19 donors and cubic/Hom constructions retain their
+bounded exclusions. All15 benchmark hard gates remain open.
+
+The [complete Theory404 successor](next-campaign-after-theory403-v1.md) carries
+all87 tests, including the twelve accepted discussion questions,63 parents,
+2293 pending bindings on561 facets and128 completed inputs. Its5344 context
+occurrences split as5162 pending and182 completed. The backlog now has346
+discovery groups with1911 consumer obligations;46 literal sources and50
+supplementals carry290 source consumers. All inherited entries survive.
+Changed paper-to-execution is172/589 estimated substantive units. Blind and
+conditioned halo, exact-source/adapter/surprise readers, skeptical reconstruction,
+current runtime/search and verifier-constrained trajectories all ran. Training
+ESS and automatic promotions remain zero. Theory404 is planned and unopened;
+actual Theory403 closure is governed by its validation and clean-push receipts.

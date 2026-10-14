@@ -14,7 +14,7 @@ C=403;NEXT=404;APPLY=False;PLANNED={};D='campaign-code/theory403/root/'
 BASELINE='theory403-baseline.json';VALIDATION='theory403-validation-v1.json'
 SUCCESSOR='planning/after-theory403/scope-v1.json'
 PUBLIC=D+'public-validation/review-v1.json'
-LOCAL_REVIEW='campaign-code/theory403/review-publication/local-binding-review-v1.json'
+LOCAL_REVIEW='campaign-code/theory403/review-publication/local-binding-review-v2.json'
 CAP=100_000_000
 sys.path.insert(0,str(R/'campaign-code/theory403/publication-prep'))
 from campaign_context_v1 import load_baseline, load_capture,validate_baseline,read_pinned

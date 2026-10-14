@@ -1,0 +1,102 @@
+{
+  "schema": "Theory413RootCouplingParserRepair-v1",
+  "old_implementation": {
+    "path": "campaign-code/theory413/integral-history/law_coupling_v1.py",
+    "bytes": 1907,
+    "sha256": "743c0bc5034d5511acfa6dbf66e5c58993ba27b2a35bba58dcc7c5826b917e2e"
+  },
+  "new_implementation": {
+    "path": "campaign-code/theory413/root/law_coupling_v2.py",
+    "bytes": 2279,
+    "sha256": "3bd33373a9979a6f1122cec450047e010ee2f770e722c6644f13c058ad3432d0"
+  },
+  "reason": "Independent runtime review found Fraction accepts scientific notation and can allocate huge integers before probability validation. Lexical bounds now precede Fraction.",
+  "mathematics_changed": false,
+  "old_bytes_preserved": true,
+  "positive_outputs_unchanged": true,
+  "root_smoke_checks": [
+    {
+      "input": "1e1000000000",
+      "guard_rejected": true
+    },
+    {
+      "input": "1e10000",
+      "guard_rejected": true
+    },
+    {
+      "input": "1.0",
+      "guard_rejected": true
+    },
+    {
+      "input": " 1",
+      "guard_rejected": true
+    },
+    {
+      "input": "+1",
+      "guard_rejected": true
+    },
+    {
+      "input": "1/0",
+      "guard_rejected": true
+    },
+    {
+      "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "guard_rejected": true
+    },
+    {
+      "p": [
+        "1"
+      ],
+      "q": [
+        "1"
+      ],
+      "result": {
+        "schema": "Theory413FiniteCouplingResponse-v1",
+        "status": "PASS",
+        "joint": [
+          [
+            "1"
+          ]
+        ],
+        "total_variation": "0",
+        "maximum_equality_probability": "1",
+        "law_equality": true,
+        "random_primitive_supplied": false,
+        "native_composable": false,
+        "automatic_promotions": 0
+      }
+    },
+    {
+      "p": [
+        "1/3",
+        "2/3"
+      ],
+      "q": [
+        "1/2",
+        "1/2"
+      ],
+      "result": {
+        "schema": "Theory413FiniteCouplingResponse-v1",
+        "status": "PASS",
+        "joint": [
+          [
+            "1/3",
+            "0"
+          ],
+          [
+            "1/6",
+            "1/2"
+          ]
+        ],
+        "total_variation": "1/6",
+        "maximum_equality_probability": "5/6",
+        "law_equality": false,
+        "random_primitive_supplied": false,
+        "native_composable": false,
+        "automatic_promotions": 0
+      }
+    }
+  ],
+  "independent_review_required": true,
+  "automatic_promotions": 0
+}

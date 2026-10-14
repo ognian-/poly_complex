@@ -10736,3 +10736,35 @@ produce no training or ranking-gain claim. The [Theory406 successor](next-campai
 is complete and unopened; its priorities preserve all89 tests and all original
 variants. Operational closure is established by validation and actual clean-
 push receipts rather than this roadmap text.
+
+## Theory406 — original anti8 equations and complete continuity
+
+The [Theory406 synthesis](theory406-synthesis-v1.md) adds an actual signed
+divisor constructor on the original anti8 lattice:96 explicitly embedded
+conics generate it integrally. The completed C/projector/original64 adapter
+remains an input. The next compact step separates tau-plus algebraic4 inside
+sigma-noninvariant K16 from sigma-invariant affine4/boundary2 outsideK16;
+branch lines address only the latter. Full original134, family marking,
+integral gluing and the historical joint eight-conic embedding remain.
+
+The conic pencil has a nonisotrivial explicit Jacobian, the special fibre has
+36 lines of rank14, and the actual J7 receiver has odd-degree isogenies and a
+new delta-annihilating map of Rosati scalar63. Localized octic excess remains
+to be assembled into all24 marked columns. Work2 reachesH5 with invariant
+integral fillers; original killdisk AW homotopies, higher signed integral
+Koszul exactness, Q8 associated-graded collapse and the literal seven-rule
+recorder advance the object/group/fold lines. The cyclic AF repair, sharp
+entropy criterion, NPT improvements, CIR/Thorin laws and actual semiperfect
+cotangent producer sharpen the analytic and derived frontiers.
+
+All89 tests and every original literal/source/discovery facet remain in the
+[complete407 successor](next-campaign-after-theory406-v1.md). The searchable
+library has2308 entries and229 callable services, with no native promotion.
+The backlog now has455 discovery questions/2341 consumer pairs and105 active
+sources/339 pairs. All2302 pending bindings,128 completed inputs and5353
+contexts are conserved. Fresh blind, source/adapter/surprise, skeptical and
+trajectory lanes ran; protected source execution is124/382 estimated units.
+The historical Eomega numerical receipt and two misbound discovery summaries
+are qualified append-only. All15 benchmark gates remain open; bounded
+components and obstructions guide the next constructions without closing
+broader parents. Operational closure rests on the separate actual receipts.

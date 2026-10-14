@@ -1,0 +1,17 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;CB=ComplexBallField(512);RB=RealBallField(512);P=PolynomialRing(QQ,'x');x=P.gen();changes=[];rows=[]
+def periods(roots,a2,sg):
+ e1,e2,e3=[CB(v+a2/3)for v in roots];delta=e1-e3;m=(e2-e3)/delta;root=delta.sqrt();w=[m.elliptic_k()/root,CB.gen(0)*(1-m).elliptic_k()/root];eta=[root*m.elliptic_e()-e1*w[0],-CB.gen(0)*root*(1-m).elliptic_e()-e3*w[1]];return matrix(CB,[[sg*4*z for z in w],[sg*(-h-a2*z/3)for h,z in zip(eta,w)]])
+for label,a2,a4,a6,sg in [('Eplus',QQ(9),QQ(-8),QQ(16)/9,-1),('Eomega',QQ(0),QQ(0),QQ(-1),1)]:
+ roots=(x**3+a2*x*x+a4*x+a6).roots(QQbar,multiplicities=False);ordinary=sorted(roots,key=lambda z:(float(z.real()),float(z.imag())),reverse=True);target=periods(ordinary,a2,sg)
+ oldorder=[next(z for z in roots if z.imag()==0),next(z for z in roots if z.imag()>0),next(z for z in roots if z.imag()<0)];base=periods(oldorder,a2,sg);change0=-identity_matrix(ZZ,2)if label=='Eplus'else matrix(ZZ,[[1,-1],[0,1]]);old=base*change0
+ B=matrix(RB,[[old[0,j].real()for j in range(2)],[old[0,j].imag()for j in range(2)]]);Binv=B.adjugate()/B.det();cols=[]
+ for j in range(2):
+  coeff=Binv*vector(RB,[target[0,j].real(),target[0,j].imag()]);vv=vector(ZZ,[ZZ(a.center().round())for a in coeff]);assert all((coeff[i]-vv[i]).contains_zero()and abs(coeff[i]-vv[i])<RB(1)/2 for i in range(2));cols.append(vv)
+ U=matrix(ZZ,cols).T;assert U.det()==1;assert all(z.contains_zero()for z in (target-old*U).list());changes.append(U);rows.append({'curve':label,'old_basis':'Theory405rootLegendre Eplusnegative/Eomega beta-alpha','new_basis':'Theory405integralhistory orderedQQbarroots Betti/deRham basis','new_cycles_in_old_basis':[[int(a)for a in r]for r in U.rows()],'all_four_period_entries_intertwine':True,'precision_bits':512,'existence_authority':'Both are the actual primitive symplectic cyclebases alreadyreviewed405. The invertible realperiodmap gives integralcoordinates; certifiedinverseintervals isolate the uniqueintegers, ratherthan merelyfitting theholomorphicproductperiod.'})
+p=json.load(open('campaign-code/theory405/root/marking/decomposition-data-v2.json'));C=matrix(ZZ,p['C']);Ct=matrix(ZZ,p['C_transpose']);Pi=matrix(QQ,p['transcendental_projector']);S=changes[0].tensor_product(changes[1]);J=matrix(ZZ,[[0,1],[-1,0]]);G=-J.tensor_product(J);assert S.T*G*S==G
+Cn=(S.inverse()*C).change_ring(ZZ);Dnew=Ct*S;assert Cn*Dnew==12*identity_matrix(ZZ,4)and Dnew*Cn==12*Pi;assert Cn.right_kernel()==C.right_kernel()
+out={'schema':'Theory406ActualEllipticBasisOriginalCComposition-v1','factor_changes':rows,'S_tensor':list(map(list,S.rows())),'C_new_four_by_sixteen':list(map(list,Cn.rows())),'C_adjoint_new_sixteen_by_four':list(map(list,Dnew.rows())),'cup_matrix':list(map(list,G.rows())),'identities':['Cnew=S^-1C','Cadjointnew=CadjointS','S^tGS=G','CnewCadjointnew=12I4','CadjointnewCnew=12Pi','kerCnew=kerC'],'guards':['Actualfixeda2originalC16receiver and namedellipticbasis only; full134gluing/family/nameddivisor columnsremainrootwork.','AlgebraicdeRham basisunchanged; this isBetti cyclechange carryingthefulltwo-rowperiodmatrix.','No new numericalperiodestimate substitutingfororiginalC; C iscompletedinput.'],'automatic_promotions':0}
+(D/'elliptic-composition-v1.json').write_text(json.dumps(out,indent=2,default=int)+'\n');print('PASS actualelliptic S andCcomposition',rows[0]['new_cycles_in_old_basis'],rows[1]['new_cycles_in_old_basis'])

@@ -13,7 +13,7 @@ def freeze(p,d):
  else:f.write_bytes(b)
 oldpath='campaign-code/theory407/root/selected-records-input-v1.json';old=read(oldpath)['records'];tests=read(H+'execution-test-portfolio-v1.json')['tests']
 paths={'integral-history':'integral-history/proposed-records-v1.json','analytic':'analytic/proposed-records-v1.json','geometry':'geometry/proposed-records-v1.json','root-marking':'root/marking/proposed-records-v1.json','root-runtime':'review-runtime/proposed-records-v1.json'}
-reviews={'integral-history':'review-integral/advisory-packet-v1.json','analytic':'review-analytic/advisory-packet-v1.json','geometry':'review-geometry/advisory-packet-v1.json','root-marking':'review-geometry/advisory-packet-v1.json','root-runtime':'review-runtime/review-v1.json'}
+reviews={'integral-history':'review-integral/advisory-packet-v1.json','analytic':'review-analytic/advisory-packet-v1.json','geometry':'review-geometry/advisory-packet-v1.json','root-marking':'review-geometry/advisory-packet-v1.json','root-runtime':'review-runtime/router-independent-review-v1.json'}
 iqp=D+'review-integral/per-ordinal-reviewed-qualifications-v1.json';iq={r['ordinal']:r for r in read(iqp)['records']}
 aqp=D+'review-analytic/per-ordinal-review-v1.json';aq={r['ordinal']:r for r in read(aqp)['rows']}
 gqp=D+'review-geometry/reviewed-qualifications-v1.json';gd=read(gqp);gq={r['ordinal']:r for r in gd['rows']}

@@ -1,0 +1,121 @@
+180: parameter $s > 0$, admits the characteristic function
+181: \begin{equation*}
+182:   \charf_{X}(t) \;=\; \bigl(1 - \im\, s\, t\bigr)^{-\alpha},
+183:   \qquad t \in \R.
+184: \end{equation*}
+185: Generalized gamma convolutions are obtained as weak limits of finite
+186: convolutions of independent Gamma variables, possibly with different shapes
+187: and scales \citep{Thorin1977Pareto,Thorin1977Lognormal,Bondesson1992}. The
+188: multivariate counterpart, originally proposed by~\citet{Bondesson2009} and
+189: formalised in~\citep{LavernyEtAl2021,Laverny2022Projections}, is built in the
+190: same way using \emph{vector-valued} scales.
+191: 
+192: The framework relies on a positive measure $\nu$ defined on the positive
+193: orthant, called the \emph{Thorin measure}.
+194: 
+195: \begin{definition}[Thorin measure]
+196: \label{def:thorin-measure}
+197: A \emph{Thorin measure} on $\Rp^{d}$ is a positive Radon measure
+198: $\nu \in \Mplus(\Rp^{d})$ satisfying the integrability conditions
+199: \begin{equation*}
+200:   \int_{\{\|s\| \leq 1\}} \bigl|\log\|s\|\bigr|\,\nu(\mathrm{d}s) < \infty
+201:   \qquad\text{and}\qquad
+202:   \int_{\{\|s\| > 1\}} \frac{1}{\|s\|}\,\nu(\mathrm{d}s) < \infty.
+203: \end{equation*}
+204: \end{definition}
+205: 
+206: \begin{definition}[Multivariate GGC: classes $\mathcal{G}_{d,n}$ and $\mathcal{G}_{d}$]
+207: \label{def:Gd-classes}
+208: Let $X$ be a $d$-variate random vector with values in $\Rp^{d}$.
+209: 
+210: Let $\nu$ be a Thorin measure on $\Rp^{d}$ in the sense of
+211: Definition~\ref{def:thorin-measure}. We say that $X$ is a
+212: \emph{multivariate generalized gamma convolution} with Thorin
+213: measure $\nu$, written $X \sim \mathcal{G}_{d}(\nu)$, if its
+214: log-characteristic function writes
+215: \begin{equation}
+216: \log \charf_{X}(t) \;=\; -\!\int_{\Rp^{d}}\! \log\bigl(1 - \im\,\ip{s}{t}\bigr)\,\nu(\mathrm{d}s),
+217: \qquad t \in \R^{d}.
+218: \label{eq:cf-Gd}
+219: \end{equation}
+220: We denote by $\mathcal{G}_{d}$ the class of such distributions, also
+221: called the \emph{multivariate Thorin class}.
+222: \end{definition}
+223: \begin{example}[Multivariate gamma convolutions and the $X = SZ$ representation]
+224: \label{ex:gamma}
+225: Let $X$ be a multivariate GGC whose Thorin measure is the atomic measure
+226: \[
+227: \nu = \sum_{i=1}^{n} \alpha_{i},\delta_{S_{\cdot,i}},
+228: \]
+229: where $\alpha = (\alpha_{1},\dots,\alpha_{n}) \in \mathbb{R}_{+}^{n}$ and
+230: $S  \in \mathbb{R}_{+}^{d\times n}$. Then
+231: \(
+232: X \sim \mathcal{G}_{d,n}
+233: \)
+234: admits the representation
+235: \(X = SZ\)
+236: where $Z=(Z_{1},\dots,Z_{n})$ is a vector of mutually independent Gamma random variables satisfying
+237: \(
+238: Z_i \sim \Gamma(\alpha_i,1)
+239: .
+240: \)
+241: \end{example}
+242: 
+243: 
+244: \begin{example}[Pareto and lognormal distributions]
+245: \label{ex:pareto-lognormal}
+246: Pareto and lognormal distributions both belong to $\mathcal{G}_{1}$
+247: \citep{Thorin1977Pareto,Thorin1977Lognormal}; they correspond to  non-trivial Thorin
+248: measures absolutely continuous wrt Lebesgue measure.
+249: \end{example}
+250: % ---------------------------------------------------------------------
+251: \subsection{Identifiability}
+252: \label{sec:ggc-identifiability}
+253: % ---------------------------------------------------------------------
+254: 
+255: The parametric models introduced in
+256: Definition \ref{def:Gd-classes} serve as
+257: targets for the Stein operator and the Kernel Stein Discrepancy
+258: constructed below. The asymptotic guarantees of any
+259: minimum-discrepancy estimator built on those models, however, only
+260: translate into consistency of the parameter when the parametrisation
+261: itself is injective. We therefore close the present background section
+262: by recording the identifiability properties of the classes
+263: $\mathcal{G}_{d}$ and $ \mathcal{G}_{d,n}$
+264: and by exhibiting an explicit constrained parameter space on which
+265: $\mathcal{G}_{d,n}$ becomes identifiable.
+266: 
+267: 
+268: \begin{proposition}[Identifiability of $\mathcal{G}_{d}$]
+269: \label{prop:gd-identifiable}
+270: The map $\nu \mapsto \mathbb{P}_{\nu}$ is injective on the set of Thorin
+271: measures of Definition~\ref{def:thorin-measure}: for any two Thorin
+272: measures $\nu_{1}, \nu_{2}$ on $\Rp^{d}$,
+273: \[
+274:   \mathbb{P}_{\nu_{1}} \;=\; \mathbb{P}_{\nu_{2}}
+275:   \;\Longrightarrow\;
+276:   \nu_{1} \;=\; \nu_{2}.
+277: \]
+278: \end{proposition}
+279: 
+280: \begin{proof}
+281: The characteristic function $\charf_{X}$ uniquely determines the law of
+282: $X$ on $\Rp^{d}$, so it suffices to show that
+283: $\charf_{\nu_{1}} = \charf_{\nu_{2}}$ implies $\nu_{1} = \nu_{2}$.
+284: The right-hand side of~\eqref{eq:cf-Gd} is a L\'evy--Khintchine exponent
+285: whose L\'evy measure is in one-to-one correspondence with $\nu$ through
+286: the change of variable $u = \ip{s}{t}$;
+287: see~\citet[Theorem~3.1.1]{Bondesson1992} for the univariate case
+288: and~\citet[Section~2]{LavernyEtAl2021} for the multivariate extension.
+289: Hence $\charf_{\nu_{1}} = \charf_{\nu_{2}}$ implies $\nu_{1} = \nu_{2}$.
+290: \end{proof}
+291: 
+292: For the discrete sub-classes $\mathcal{G}_{d,n}$, the Thorin measure is purely atomic with $n$ atoms,
+293: \begin{equation*}
+294:   \nu_{(\alpha,s)} \;=\; \sum_{j=1}^{n} \alpha_{j}\, \delta_{s_{j}},
+295:   \qquad
+296:   (\alpha, s) \in \R^{n}_{*} \times (\Rp^{d})^{n}
+297: \end{equation*} 
+298: The characterization of the Thorin measure in this case becomes the pair of parameters
+299: $(\alpha, s)$. The mapping from $(\alpha, s)$ to $\nu_{(\alpha,s)}$, and
+300: hence to $\mathbb{P}_{(\alpha,s)}$, is therefore subject to two

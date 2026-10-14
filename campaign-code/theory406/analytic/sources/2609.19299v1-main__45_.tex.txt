@@ -1,0 +1,68 @@
+475:     \[N_i \geq \abs{\PP}^{1/d} \geq \abs{B}^{1/d_{\be}}.\]
+476:     Fixing all $n_j$ with $j \neq i$, and allowing $n_i$ to vary, gives $\frac{\abs{\PP}}{N_i}$ fibres which partition $\PP$, where each is an arithmetic progression of length $N_i$. There must be one fibre $Q$ which satisfies
+477:     \[\abs{Q} \geq \abs{B}^{1/d_{\be}}, \qquad \frac{\abs{Q \cap B}}{\abs{Q}} \geq \frac{\abs{B}}{\abs{\PP}} \geq \frac{c_{\be}}{320C_{\be}M^4}.\]
+478: 
+479:     Since $B \sub \supp \h{D_{J}} \sub L_r$, \thref{AP} with $\de = \frac{c_{\be}}{320C_{\be}M^4}$ gives
+480:     \[\abs{Q} \leq \bra{\frac{1920C_{\be}}{c_{\be}}}^{\frac{1}{1-\al}}M^{\frac{6}{1-\al}}.\]
+481:     On the other hand, $q \geq M^C$ gives
+482:     \[\abs{Q} \geq \abs{B}^{1/d_{\be}} \geq \bra{\frac{c_{\be}}{40}}^{1/d_{\be}}M^{\frac{\al C - 2}{d_{\be}}}.\]
+483:     Thus combining these, we have
+484:     \[\bra{\frac{c_{\be}}{40}}^{1/d_{\be}}M^{\frac{\al C - 2}{d_{\be}}} \leq \bra{\frac{1920C_{\be}}{c_{\be}}}^{\frac{1}{1-\al}}M^{\frac{6}{1-\al}}.\]
+485: Raising this inequality to the power of $d_{\be}\bra{1-\al}$, and choosing $c_{\be} \leq 1, C_{\be} \geq 1$ we have
+486: \[M^{\bra{\al C - 2}\bra{1-\al}-6d_\be} \leq \bra{\frac{40}{c_{\be}}}^{1-\al} \bra{\frac{1920C_{\be}}{c_{\be}}}^{d_{\be}} \leq {\frac{40}{c_{\be}}} \bra{\frac{1920C_{\be}}{c_{\be}}}^{d_{\be}}.\]
+487: On the other hand, using the fact that
+488: \[C = \ceil{\frac{K_{\be}}{\al \bra{1-\al}}},\]
+489: we have
+490: \[\bra{\al C - 2}\bra{1-\al}-6d_{\be} \geq K_{\be} - 2 - 6d_{\be}.\]
+491: Since $M \geq 2$, we can thus obtain a contradiction by choosing $K_{\be}$ suitably large so that
+492: \[K_{\be} > 2 + 6 d_{\be} + \frac{\log \bra{{\frac{40}{c_{\be}}} \bra{\frac{1920C_{\be}}{c_{\be}}}^{d_{\be}}}}{\log 2}.\]
+493: \end{proof}
+494: 
+495: 
+496: 
+497: 
+498: 
+499: \section{Accumulating entropy growth across scales}
+500: In this section, we prove \thref{main} by accumulating the local entropy gains from the previous section across successive scales.
+501: 
+502: \subsection{Entropy across a block boundary}
+503: The following lemma gives the required entropy decomposition across a block boundary, with a loss of at most $\log 2$ arising from the possible carry.
+504: \begin{lemma}\thlabel{block}
+505:     Let $B \geq 2$ be an integer, and let $X,Y$ be finitely supported independent integer-valued random variables. Write
+506:     \[X = BU + \widetilde{X}, \qquad Y = BV + \widetilde{Y}, \qquad 0 \leq \widetilde{X},\widetilde{Y} < B.\]
+507:     Then
+508:     \[d\sqbra{X,-Y} \geq d\sqbra{U,-V} + \E_{u,v} d\sqbra{\widetilde{X} | U=u, -\bra{\widetilde{Y}|V=v}}-\log 2,\]
+509:     where the expectation is with respect to the joint laws of the conditioning variables.
+510: \end{lemma}
+511: \begin{proof}
+512: Let
+513: \[C = \floor{\frac{\widetilde{X}+\widetilde{Y}}{B}} \in \{0,1\}\]
+514: record whether or not there is a carry, so that
+515: \[\floor{\frac{X+Y}{B}} = U+V+C.\]
+516: 
+517: Thus $X+Y$ determines $U+V$ up to at most two possibilities, and hence
+518: \[H\bra{U+V|X+Y} \leq \log 2.\]
+519: Applying the chain rule for conditional entropy to the joint entropy $H(X+Y,U+V)$ in two different ways and equating the resulting expressions, we have
+520: \[H(X+Y) = H(U+V) + H (X+Y|U+V) - H(U+V| X+Y).\]
+521: We also have
+522: \[H(X+Y|U+V) \geq H\bra{X+Y|U,V} = H\bra{\widetilde{X}+\widetilde{Y}|U,V}.\]
+523: Combining the previous three displayed equations, we obtain the inequality
+524: \[H\bra{X+Y} \geq H(U+V) + H\bra{\widetilde{X}+\widetilde{Y}|U,V} - \log 2.\]
+525: Since the quotient and remainder determine the original integer uniquely,
+526: \[H(X) = H(U) + H(\widetilde{X}|U), \qquad H(Y) = H(V) + H(\widetilde{Y}|V).\]
+527: 
+528: Since $X$ and $Y$ are independent,
+529: \[d[X,-Y] = H(X+Y) - \frac{1}{2}H(X) - \frac{1}{2}H(Y)\]
+530: \[\geq H(U+V) + H\bra{\widetilde{X}+\widetilde{Y}|U,V} - \log 2 - \frac{1}{2}\bra{H(U) + H(\widetilde{X}|U)} - \frac{1}{2}\bra{H(V) + H(\widetilde{Y}|V)}\]
+531: \[=d[U,-V] + H\bra{\widetilde{X}+\widetilde{Y}|U,V}-\frac{1}{2}\bra{H(\widetilde{X}|U)+H(\widetilde{Y}|V)} - \log 2.\]
+532: But expanding the conditional entropies as expectations over $U=u$ and $V=v$, we have
+533: \[H\bra{\widetilde{X}+\widetilde{Y}|U,V}-\frac{1}{2}\bra{H(\widetilde{X}|U)+H(\widetilde{Y}|V)}=\E_{u,v} d\sqbra{\widetilde{X} | U=u, -\bra{\widetilde{Y}|V=v}},\]
+534: proving the result.
+535: \end{proof}
+536: 
+537: 
+538: 
+539: \subsection{Completing the proof}
+540: 
+541: We can now combine everything to prove the main result.
+542: \begin{proof}[Proof of \thref{main}.]

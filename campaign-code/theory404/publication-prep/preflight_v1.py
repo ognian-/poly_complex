@@ -9,3 +9,14 @@ _spec=_util.spec_from_file_location('_theory404_inherited_logic',_loader)
 _module=_util.module_from_spec(_spec)
 exec(compile(_raw,str(_loader),'exec'),_module.__dict__)
 _module.execute('publication-prep/preflight_v1.py',globals())
+
+# Theory404 freezes the fresh sentinel packet under blind-halo. Qualify that
+# exact role; never relocate/rewrite an already frozen advisory to fit old paths.
+def blind_packet_path():
+    adjudication=read(D+'root/blind-adjudication-v1.json')
+    require(adjudication.get('schema')=='Theory404BlindHaloRootAdjudication-v1' and adjudication.get('adjudicated_by')=='root','Exact root blind halo adjudication required')
+    require(type(adjudication.get('automatic_promotions')) is int and adjudication['automatic_promotions']==0,'Blind promotion boundary')
+    ref=adjudication['packet']
+    require(type(ref)is dict and set(ref)=={'path','bytes','sha256'} and ref['path']==D+'blind-halo/advisory-packet-v1.json','Wrong exact blind role')
+    require(pin(ref['path'])==ref,'Root-selected blind packet changed')
+    return ref['path']

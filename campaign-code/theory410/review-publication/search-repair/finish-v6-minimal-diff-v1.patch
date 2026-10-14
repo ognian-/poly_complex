@@ -1,0 +1,113 @@
+--- finish_campaign_v5.py
++++ finish_campaign_v6.py
+@@ -12,7 +12,6 @@
+ R=next(p for p in Path(__file__).resolve().parents if (p/'apoly').is_dir()and(p/'AGENTS.md').is_file())
+ C=410;NEXT=411;APPLY=False;PLANNED={};D='campaign-code/theory410/root/'
+ BASELINE='theory410-baseline.json';VALIDATION='theory410-validation-v1.json'
+-SUCCESSOR='planning/after-theory410/scope-v1.json'
+ PUBLIC=D+'public-validation/review-v1.json'
+ LOCAL_REVIEW='campaign-code/theory410/review-publication/local-binding-review-v1.json'
+ CAP=100_000_000
+@@ -29,6 +28,12 @@
+ from derive_context_counts_v1 import derive_counts
+ from review_count_view_v2 import review_count_view
+ from closure_review_adoption_v1 import resolve_closure_review
++from current_documentation_v1 import (resolve_current_documents, CURRENT_PATHS,
++ ADMISSION as CURRENT_DOC_ADMISSION, IMPLEMENTATION as CURRENT_DOC_HELPER, unchanged_native_extension)
++SUCCESSOR=CURRENT_PATHS['successor'];CURRENT_CONFIGURATION=CURRENT_PATHS['configuration'];CURRENT_MANUAL=CURRENT_PATHS['manual']
++
++def current_documents():
++ return resolve_current_documents(read,pin,lambda p:(R/p).read_text())
+ 
+ def need(ok,why):
+  if not ok:raise ValueError(why)
+@@ -151,6 +156,7 @@
+  elif type(x)is list:
+   for v in x:checked_pin_tree(v)
+ def verified_validation():
++ current_documents()
+  x=read(VALIDATION);need(x['status']=='PASS-WITH-EXPLICIT-GUARDS'and x['goal_complete']is False,'Invalid campaign validation');checked_pin_tree(x)
+  contract=read(x['publication_contract']['path']);decisions=read(contract['root_publication_decisions']['path'])
+  checked_pin_tree(contract['root_publication_decisions'])
+@@ -260,7 +266,7 @@
+  need((runtime['inherited_Source_rules'],runtime['inherited_Source_interfaces'])==source,'Runtime Source counts differ')
+  ext=config.get('native_composition_extension',{})
+  union=(capture['current_entrypoint_rule_union'],capture['current_entrypoint_interface_union'])
+- need(ext==capture['native_composition_extension'],'Inherited native extension changed')
++ need(unchanged_native_extension(ext,capture['native_composition_extension'],pin),'Inherited native extension changed beyond the exact admitted reader dependency')
+  need((runtime['current_entrypoint_rule_union'],runtime['current_entrypoint_interface_union'])==union,'Current entrypoint union differs')
+  need(config['entrypoint']==capture['current_entrypoint'],'Inherited current router changed')
+  return dict(scoped_records=record_count,checked_services_total=service_count,inherited_checked_services=capture['previous_checked_service_count'],new_checked_services=contract['new_checked_services'],native_rules=source[0],native_interfaces=source[1],current_entrypoint_rule_union=union[0],current_entrypoint_interface_union=union[1],new_native_rules=contract['new_native_rules'],new_native_interfaces=contract['new_native_interfaces'],work_count=len(work_numbers),coordinate_count=coordinate_count)
+@@ -286,11 +292,12 @@
+  return resolve_closure_review(contract,ref,selected_ref,opening_ref,read,pin)
+ 
+ def validate():
++ current_documents()
+  need(__debug__,'Use ordinary Python')
+  roles=validate_input_versions(R);role=lambda k:roles['inputs'][k]['path']
+  b=load_baseline();capture=load_capture();validate_baseline(read(BASELINE),capture);opening_scope=read_pinned(R,b['execution_scope']);opening_questions=resolve_questions(opening_scope)
+  selected=read(role('selected_records'));contract=read(D+'publication-contract-v1.json');pub=read('theory410-scoped-math-publication-v1.json');current_inputs=current_documentary_inputs(contract)
+- lifecycle=read(role('local_debt_lifecycle'));con=read(D+'continuity-conservation-v1.json');closure=read(D+'official-closure-check-v1.json');successcheck=read(D+'official-successor-check-v1.json');local=read(D+'local-binding-completion-v1.json');review_path=independent_review_path(contract,roles['inputs']['selected_records'],opening_scope['operative_binding_view']) if not local.get('independent_review')else local['independent_review']['path'];review=read(review_path)
++ lifecycle=read(role('local_debt_lifecycle'));con=read(D+'continuity-conservation-v1.json');closure=read(D+'official-closure-check-v1.json');successcheck=read(D+'official-successor-check-v3.json');local=read(D+'local-binding-completion-v1.json');review_path=independent_review_path(contract,roles['inputs']['selected_records'],opening_scope['operative_binding_view']) if not local.get('independent_review')else local['independent_review']['path'];review=read(review_path)
+  # Root decision and later independent review are separate mandatory inputs, pinned below.
+  review_counted,review_count_projection=review_count_view(review,pin(review_path),opening_scope['operative_binding_view'],roles['inputs']['selected_records'],read,pin)
+  schema_review=read('campaign-code/theory410/review-publication/closure-schema-review-v1.json');need(schema_review['status']=='PASS-ADVISORY' and schema_review['automatic_promotions']==0,'Independent review-schema qualification failed');checked_pin_tree(schema_review)
+@@ -322,7 +329,7 @@
+  need(rows[:len(oldrows)]==oldrows and len(rows)==len({r['id']for r in rows}),'Inherited service prefix changed or duplicates')
+  need(registry['receiver_qualifications']==old['receiver_qualifications']and registry['required_qualification_service_ids']==old['required_qualification_service_ids'],'Inherited service qualifications changed')
+  public=read(PUBLIC);pc=public_review_counts(public,{r['id']for r in rows[len(oldrows):]},pub);need(public['checked_services_discovered']==len(rows),'Public service count differs');checked_pin_tree(public)
+- cfg=read('theory410-search-current-v1.json');need((R/'search-current.json').read_bytes()==(R/'theory410-search-current-v1.json').read_bytes()and(R/'search-manual.md').read_bytes()==(R/'theory410-search-manual-v1.md').read_bytes(),'Live aliases differ from immutable snapshots')
++ cfg=read(CURRENT_CONFIGURATION);need((R/'search-current.json').read_bytes()==(R/CURRENT_CONFIGURATION).read_bytes()and(R/'search-manual.md').read_bytes()==(R/CURRENT_MANUAL).read_bytes(),'Live aliases differ from immutable snapshots')
+  sys.path.insert(0,str(R/'apoly'));from checked_source_service_qualified import load as load_checked
+  admitted,_,_,_=load_checked(str(R/'search-current.json'));need(admitted==rows,'Actual public qualified service loader differs')
+  from native_admission_v1 import validate_native
+@@ -331,7 +338,7 @@
+  runtime=read(evidence_adoption['roles']['runtime']['path']);need(runtime['status']=='PASS','Fresh runtime review failed');checked_pin_tree(runtime)
+  native_review=read(evidence_adoption['roles']['native']['path']);checked_pin_tree(native_review)
+  runtime_count_view=runtime_with_native_counts(runtime,native_review,public,capture,evidence_adoption)
+- need(public.get('current_configuration')==pin('theory410-search-current-v1.json')and public.get('current_manual')==pin('theory410-search-manual-v1.md'),'Actual final public review must pin current config/manual')
++ need(public.get('current_configuration')==pin(CURRENT_CONFIGURATION)and public.get('current_manual')==pin(CURRENT_MANUAL),'Actual final public review must pin current config/manual')
+  need(public.get('native_entrypoint')==cfg['entrypoint']and public.get('current_entrypoint_rule_union')==capture['current_entrypoint_rule_union']and public.get('current_entrypoint_interface_union')==capture['current_entrypoint_interface_union'],'Postactivation public native route observations missing')
+  nativecalls=public.get('native_invocations',[]);need(nativecalls and all(x['passed']is True for x in nativecalls),'Actual postactivation native invocations missing/failed')
+  need({'positive','changed','partial','hostile'}<={x['case_class']for x in nativecalls},'Postactivation native valid/changed/partial/hostile coverage missing')
+@@ -369,8 +376,9 @@
+  frontier=read_pinned(R,capture['previous_frontier_manifest']);need(frontier['successor']==capture['complete_predecessor_scope'],'Published predecessor frontier differs')
+  need(subprocess.run(['git','merge-base','--is-ancestor',b['repository_commit'],'HEAD'],cwd=R).returncode==0,'Baseline not ancestor')
+  sizes=put(D+'final-artifact-size-check-v1.json',artifact_sizes(b['repository_commit']))
+- paths=dict(publication_support='campaign-code/theory410/root/publication-support-v1.json',opening_scope=capture['execution_scope']['path'],independent_review_count_bridge='campaign-code/theory410/publication-engineering/review_count_view_v2.py',independent_review_schema_review='campaign-code/theory410/review-publication/closure-schema-review-v1.json',publication_evidence_adoption=ADOPTION,publication_evidence_helper='campaign-code/theory410/publication-prep/publication_evidence_v1.py',baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json.gz',qualified_coverage=count_qualification['qualified_coverage']['path'],count_semantics_qualification=D+'count-semantics-qualification-v1.json',context_count_helper='campaign-code/theory410/publication-engineering/derive_context_counts_v1.py',native_review=evidence_adoption['roles']['native']['path'],service_runtime_review=evidence_adoption['roles']['runtime']['path'],local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory410-scoped-math-publication-v1.json',search='theory410-search-current-v1.json',manual='theory410-search-manual-v1.md',checked_services='atlas-deltas/theory410/checked-source-services-v1.json',source_context='theory410-source-context-manifest-v1.json',works='theory410-work-evidence-manifest-v1.json',halo='halo-deltas/theory410/manifest.json',trajectory='campaign-code/theory410/trajectory/manifest-v1.json',trajectory_evaluation=evidence_adoption['roles']['evaluation']['path'],successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=review_path,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)),closure_receipt_helper='campaign-code/theory410/publication-engineering/closure_receipt_views_v1.py',exact_binding_closure_helper='campaign-code/theory410/publication-engineering/whole_binding_closure_v1.py')
++ paths=dict(publication_support='campaign-code/theory410/root/publication-support-v1.json',opening_scope=capture['execution_scope']['path'],independent_review_count_bridge='campaign-code/theory410/publication-engineering/review_count_view_v2.py',independent_review_schema_review='campaign-code/theory410/review-publication/closure-schema-review-v1.json',publication_evidence_adoption=ADOPTION,publication_evidence_helper='campaign-code/theory410/publication-prep/publication_evidence_v1.py',baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json.gz',qualified_coverage=count_qualification['qualified_coverage']['path'],count_semantics_qualification=D+'count-semantics-qualification-v1.json',context_count_helper='campaign-code/theory410/publication-engineering/derive_context_counts_v1.py',native_review=evidence_adoption['roles']['native']['path'],service_runtime_review=evidence_adoption['roles']['runtime']['path'],local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory410-scoped-math-publication-v1.json',search=CURRENT_CONFIGURATION,manual=CURRENT_MANUAL,checked_services='atlas-deltas/theory410/checked-source-services-v1.json',source_context='theory410-source-context-manifest-v1.json',works='theory410-work-evidence-manifest-v1.json',halo='halo-deltas/theory410/manifest.json',trajectory='campaign-code/theory410/trajectory/manifest-v1.json',trajectory_evaluation=evidence_adoption['roles']['evaluation']['path'],successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=review_path,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v3.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)),closure_receipt_helper='campaign-code/theory410/publication-engineering/closure_receipt_views_v1.py',exact_binding_closure_helper='campaign-code/theory410/publication-engineering/whole_binding_closure_v1.py')
+  paths.update(closure_review_adoption='campaign-code/theory410/root/closure-review-adoption-v1.json',closure_review_bridge='campaign-code/theory410/publication-engineering/closure_review_adoption_v1.py',closure_review_bridge_review='campaign-code/theory410/review-publication/closure-review-bridge-review-v1.json')
++ paths.update(current_documentation_admission=CURRENT_DOC_ADMISSION,current_documentation_selector=CURRENT_DOC_HELPER)
+  out=dict(schema='Theory410CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',automatic_promotions=0,baseline_commit=b['repository_commit'],ledger_events=con['closing_events'],current_library=pub['cumulative_reviewed_records'],current_scoped=pub['cumulative_scoped'],current_pending=pub['cumulative_pending'],source_actions=b['counts']['source_actions'],successor_tests=len(tests),successor_contexts=b['counts']['contexts'],successor_active_contexts=con['successor_active_contexts'],opening_binding_investigations=b['counts']['bindings'],context_semantics_counts=context_semantics,independent_review_count_projection=review_count_projection,paper_execution_fraction=str(frac),all_individual_artifacts_under100MB=True,final_size_check=sizes,coverage_authority='Receiver-specific prospective investigations and literal residuals; not independent proofs or broad closures.',goal_complete=False,enclosing_goal_still_active=True,requested_campaign_count=opening_scope['requested_campaign_count'],successor_campaign=NEXT)
+  for part in (partition,counts,pc,tc,{k:pin(p)for k,p in paths.items()}):
+   need(not(out.keys()&part.keys()),'Duplicate closure report keys');out.update(part)
+@@ -382,8 +390,9 @@
+  op=capture['previous_frontier_manifest']['path'];cp='discovery-frontier/manifest-v'+str(capture['next_manifest_version'])+'.json';manifest=read(op)
+  manifest.update(schema='ResearchFrontierManifest-v'+str(capture['next_manifest_version']),parent_manifest=pin(op),status='Validated Theory410 closure; actual clean documentary push pending; goal remains active.',event_count=v['ledger_events'],event_prefix=pin('discovery-frontier/commitments-v1.jsonl'),executed_scope=pin('campaign-code/theory410/executed-scope-v1.json'),successor=pin(SUCCESSOR),new_completed_scoped_clauses=v['scoped_records'],closure=closure,complete_campaign_claimed=False,closure_validation=pin(VALIDATION),goal_complete=False)
+  mp=put(cp,manifest);pointer=read('research-frontier-current.json')
+- refs={'root_input_versions':D+'input-versions-v1.json','active_execution_scope':'campaign-code/theory410/executed-scope-v1.json','active_publication':'theory410-scoped-math-publication-v1.json','checked_source_services':'atlas-deltas/theory410/checked-source-services-v1.json','commitment_scope':SUCCESSOR,'complete_new_discovery_frontier':'theory410-discovery-backlog-v1.json','current_blind_adjudication':'campaign-code/theory410/root/blind-publication-adjudication-v1.json','current_local_debt_lifecycle':input_path('local_debt_lifecycle'),'current_manual':'theory410-search-manual-v1.md','current_receiver_coverage':read(D+'count-semantics-qualification-v1.json')['qualified_coverage']['path'],'current_count_semantics_qualification':D+'count-semantics-qualification-v1.json','current_residual_handoff':input_path('residual_handoff'),'current_trajectory':'campaign-code/theory410/trajectory/manifest-v1.json','final_root_adjudication':'theory410-commitment-adjudication-v1.json','operational_search':'theory410-search-current-v1.json','protected_effort':effort_path(),'scope':'next-campaign-after-theory410-v1.md','current_synthesis':'theory410-synthesis-v1.md','current_validation':VALIDATION,'current_manual_validation':PUBLIC}
+- refs.update(current_qualified_record_manifest=read('theory410-search-current-v1.json')['reviewed_frontier']['current_receiver_qualifications']['path'])
++ refs={'root_input_versions':D+'input-versions-v1.json','active_execution_scope':'campaign-code/theory410/executed-scope-v1.json','active_publication':'theory410-scoped-math-publication-v1.json','checked_source_services':'atlas-deltas/theory410/checked-source-services-v1.json','commitment_scope':SUCCESSOR,'complete_new_discovery_frontier':'theory410-discovery-backlog-v1.json','current_blind_adjudication':'campaign-code/theory410/root/blind-publication-adjudication-v1.json','current_local_debt_lifecycle':input_path('local_debt_lifecycle'),'current_manual':CURRENT_MANUAL,'current_receiver_coverage':read(D+'count-semantics-qualification-v1.json')['qualified_coverage']['path'],'current_count_semantics_qualification':D+'count-semantics-qualification-v1.json','current_residual_handoff':input_path('residual_handoff'),'current_trajectory':'campaign-code/theory410/trajectory/manifest-v1.json','final_root_adjudication':'theory410-commitment-adjudication-v1.json','operational_search':CURRENT_CONFIGURATION,'protected_effort':effort_path(),'scope':'next-campaign-after-theory410-v1.md','current_synthesis':'theory410-synthesis-v1.md','current_validation':VALIDATION,'current_manual_validation':PUBLIC}
++ refs.update(current_qualified_record_manifest=read(CURRENT_CONFIGURATION)['reviewed_frontier']['current_receiver_qualifications']['path'])
++ refs.update(current_search_deployment_repair=CURRENT_DOC_ADMISSION)
+  for key in ['current_scope_qualification','current_search_deployment_repair','current_qualification_extension']:
+   if key in pointer:pointer['inherited_theory409_'+key]=pointer.pop(key)
+  pointer.update({k:pin(p)for k,p in refs.items()});pointer.update(last_published_campaign=C,frontier_manifest=mp,campaign_closure=closure,campaign_goal=load_baseline()['goal'],requested_campaign_count=read_pinned(R,load_baseline()['execution_scope'])['requested_campaign_count'],active_campaign_status='validated-awaiting-clean-closure',status='Theory410 validated; complete Theory411 scope conserved. Clean synthesis observation and documentary push remain.',next_campaign_opened=False,campaign_scope_achieved=False,goal_scope_achieved=False,goal_complete=False,enclosing_goal_still_active=True,validate='python3 apoly/research_commitments.py validate --scope '+SUCCESSOR)
+@@ -402,7 +411,7 @@
+ def verify_final():
+  need(not git('status','--porcelain'),'Working tree is not clean');v=verified_validation();path='campaign-code/theory410/actual-clean-closure-v1.json';a=read(path)
+  need(a['campaign']==C and a['clean_tree']is True and a['validation']==pin(VALIDATION)and a['closure']==pin('theory410-closure-v1.json')and a['complete_successor']==pin(SUCCESSOR),'Actual clean receipt differs')
+- need(read(D+'official-closure-check-v1.json')['status']==read(D+'official-successor-check-v1.json')['status']=='PASS'and v['successor']==pin(SUCCESSOR),'Official successor/closure differs')
++ need(read(D+'official-closure-check-v1.json')['status']==read(D+'official-successor-check-v3.json')['status']=='PASS'and v['successor']==pin(SUCCESSOR),'Official successor/closure differs')
+  head=git('rev-parse','HEAD');upstream=git('rev-parse','@{upstream}');branch=git('symbolic-ref','--quiet','--short','HEAD');remote=git('config','--get','branch.'+branch+'.remote');merge=git('config','--get','branch.'+branch+'.merge')
+  need(remote and remote!='.'and merge.startswith('refs/heads/'),'Real tracked remote required');ls=git('ls-remote','--exit-code',remote,merge).splitlines();need(len(ls)==1,'Ambiguous remote branch');remote_head,remote_ref=ls[0].split();need(remote_ref==merge,'Remote ref differs')
+  committed=subprocess.check_output(['git','show','HEAD:'+path],cwd=R)==(R/path).read_bytes()
+@@ -413,7 +422,7 @@
+ 
+ def missing():
+  from input_versions_v1 import MAP,conventional_paths
+- paths=['campaign-code/theory410/root/publication-support-v1.json',BASELINE,MAP,D+'publication-contract-v1.json',D+'continuity-conservation-v1.json',D+'official-closure-check-v1.json',D+'official-successor-check-v1.json',D+'local-binding-completion-v1.json',LOCAL_REVIEW,PUBLIC,D+'count-semantics-qualification-v1.json',D+'complete-receiver-coverage-v1.json.gz','campaign-code/theory410/review-runtime/native-api-review-v1.json',SUCCESSOR,'theory410-scoped-math-publication-v1.json','theory410-search-current-v1.json','theory410-search-manual-v1.md']
++ paths=[CURRENT_DOC_ADMISSION,CURRENT_DOC_HELPER,'campaign-code/theory410/root/publication-support-v1.json',BASELINE,MAP,D+'publication-contract-v1.json',D+'continuity-conservation-v1.json',D+'official-closure-check-v1.json',D+'official-successor-check-v3.json',D+'local-binding-completion-v1.json',LOCAL_REVIEW,PUBLIC,D+'count-semantics-qualification-v1.json',D+'complete-receiver-coverage-v1.json.gz','campaign-code/theory410/review-runtime/native-api-review-v1.json',SUCCESSOR,'theory410-scoped-math-publication-v1.json',CURRENT_CONFIGURATION,CURRENT_MANUAL]
+  if(R/MAP).exists():paths += [r['path']for r in read(MAP)['inputs'].values()]
+  else:paths += list(conventional_paths().values())
+  return dict(schema='Theory410ClosureMissingInputs-v1',status='GUIDANCE-NOT-VALIDATION',missing=[p for p in paths if not(R/p).exists()],required_public_schema='public_review_counts and postactivation native checks in the actual closure implementation',automatic_promotions=0,repository_writes=0)

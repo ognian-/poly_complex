@@ -119,6 +119,14 @@ class QualifiedReviewedFrontier:
                         (type(qualification['retained_residual']) is not str
                          or not qualification['retained_residual'].strip())):
                     raise ValueError('Invalid current residual qualification: ' + ident)
+                if ('current_remaining_operand' in qualification and
+                        (type(qualification['current_remaining_operand']) is not str
+                         or not qualification['current_remaining_operand'].strip())):
+                    raise ValueError('Invalid current remaining operand qualification: ' + ident)
+                if ('current_next_exact_test' in qualification and
+                        (type(qualification['current_next_exact_test']) is not str
+                         or not qualification['current_next_exact_test'].strip())):
+                    raise ValueError('Invalid current next exact test qualification: ' + ident)
                 if 'current_local_status' in qualification:
                     completed = qualification.get('completed_local_bindings')
                     if (qualification['current_local_status'] != 'completed-local-test'
@@ -183,9 +191,14 @@ class QualifiedReviewedFrontier:
             result['historical_guards'] = result['guards']
             result['statement'] = qualification['current_statement']
             result['guards'] = list(qualification['current_guards'])
-            if 'retained_residual' in qualification:
+            if ('current_remaining_operand' in qualification
+                    or 'retained_residual' in qualification):
                 result['historical_remaining_operand'] = result.get('remaining_operand')
-                result['remaining_operand'] = qualification['retained_residual']
+                result['remaining_operand'] = qualification.get(
+                    'current_remaining_operand', qualification.get('retained_residual'))
+            if 'current_next_exact_test' in qualification:
+                result['historical_next_exact_test'] = result.get('next_exact_test')
+                result['next_exact_test'] = qualification['current_next_exact_test']
             if 'current_local_status' in qualification:
                 result['current_local_status'] = qualification['current_local_status']
                 result['completed_local_bindings'] = json.loads(canonical(qualification['completed_local_bindings']))

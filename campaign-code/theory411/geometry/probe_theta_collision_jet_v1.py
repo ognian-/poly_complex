@@ -1,0 +1,7 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;E=EllipticCurve(QQ,[-1,0]);F=E.formal_group();R=PolynomialRing(QQ,names=('x','y'));x,y=R.gens();L=LaurentSeriesRing(R.fraction_field(),'t',default_prec=12);t=L.gen();xq=L(F.x(prec=16));yq=L(F.y(prec=16));s=(3*xq*xq-1)/(2*yq);x2=s*s-2*xq;f=(L(y)-yq-s*(L(x)-xq))/(L(x)-x2);norm=t/2*f
+assert norm[0]==1 and norm[1]==0 and norm[2]==x and norm[3]==-2*y
+assert norm.valuation()==0
+(D/'nodal-theta-collision-jet-output-v1.json').write_text(json.dumps({'schema':'Theory411NodalThetaCollisionJet-v1','actual_E':'y²=x³−x','formal_parameter':'t=−xq/yq atO for movingq','retained_function':'f_q=(y−yq−s_q(x−xq))/(x−x_(2q))','normalization':'t*f_q/2','computed_series':str(norm),'through_first_three_terms':'1+x*t²−2*y*t³+O(t4)','first_jet':'1 modt²','meaning':'Theexplicitgeneralqthetagluingfunction admitsaregularnormalizedcollisionlimit andhaszerolinearjet; secondandthirdjets areactualbasecoordinatefunctions.','hostile':'Usingunscaledf_q hasapole2/t; callingthatrawformulaaregularcollisionidentificationfails.','remaining':'TransformthecollapsingnodalP(O⊕P_q)basistotheactualAtiyahP(E2)chartandidentifythe doubledconductorschemebeforeclaimingcuspdescent. ThedisplayedfunctionjetaloneisnotfullcompactifiedJacobiangluing.','automatic_promotions':0},indent=2)+'\n');print('PASS actual theta witness regularization; firstjet1, secondx, third−2y')

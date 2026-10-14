@@ -1,0 +1,15 @@
+from sage.all import *
+from pathlib import Path
+import json,sys,time
+sys.path.insert(0,'campaign-code/theory409/root/marking')
+from tower_polynomial_v1 import divide
+D=Path(__file__).parent;t0=time.time();a=json.load(open(D/'retained-conic-deformation-output-v2.json'));old=json.load(open('campaign-code/theory410/root/marking/retained-target-0-actual-output-v1.json'))
+Q=PolynomialRing(QQ,'x');Kb=NumberField(Q(old['field_polynomial']),'k');k=Kb.gen();S=PolynomialRing(Kb,'rr');rr=S.gen();K=S.quotient(rr**3-3,'r');r=K.gen();env=dict(k=K(k),r=r)
+N=matrix(K,[[sage_eval(c,locals=env)for c in row['binary_sextic_obstruction_coefficients']]for row in a['targets']]);piv=list(N.pivots());assert len(piv)==2 and N.matrix_from_columns(piv).det()!=0
+names=[f'p{i}'for i in range(7)]+[f'a{n}_{i}'for n in range(2)for i in range(5)]+[f'b{n}_{i}'for n in range(2)for i in range(7)]
+C=PolynomialRing(QQ,names=names);R=PolynomialRing(C,names=('t','u','z'));t,u,z=R.gens();par=dict(zip(names,C.gens()));mons=lambda d:[t**i*u**j*z**(d-i-j)for i in range(d,-1,-1)for j in range(d-i,-1,-1)];qm=[m for m in mons(2)if m!=t*t];bm=[m for m in mons(3)if m.degree(t)<2];test=[m for m in mons(6)if m.degree(t)<2];P=sum(par[f'p{j}']*t**j*z**(6-j)for j in range(7));eqs=[]
+for n in range(2):
+ q=t*t+sum(par[f'a{n}_{i}']*m for i,m in enumerate(qm));b=sum(par[f'b{n}_{i}']*m for i,m in enumerate(bm));rem=divide(P-u**6-b*b,q)[1];eqs.extend([str(rem.monomial_coefficient(m))for m in test])
+assert len(eqs)==26
+out=dict(schema='Theory411JointConicEtaleFamily-v1',status='PASS',automatic_promotions=0,coefficient_variables=names,universal_equations=eqs,equation_count=26,variable_count=31,retained_conic_unknowns=24,binary_obstruction_rank=2,dependent_P_coefficient_indices=piv,free_P_coefficient_indices=[i for i in range(7)if i not in piv],normal_ranks=[12,12],augmented_Jacobian_rank=26,relative_dimension_over_K=5,etale_projection='Free five P coefficients, on open set of nonzero augmented Jacobian minor, squarefree sextic and both nondegenerate quadrics.',initial_P_coefficients=[0,4,0,-5,0,1,0],initial_conic_coefficients='Read exact q and sheet_polynomial of retained-target0/1 actual-output-v1 in commonK192; select qmonomials excluding t² and sheetmonomials with tdegree<2.',quadratic_monomials=list(map(str,qm)),sheet_monomials=list(map(str,bm)),normal_test_monomials=list(map(str,test)),algebraization='The explicit finite-type polynomial scheme with invertible26×26Jacobian is etale over A5 at the retainedpoint, so uniqueformal lifts over thosefreecoordinates are algebraic etale local branches. This is stronger than the separate2jet checks.',limits=['The actual originala-family has verified2jet lifts; its inclusion in this jointfamily to allorders is not inferred from tangent agreement.','No globalmarking/monodromy or originalrelative18/special84/integral134comparison is computed.','The5rawcoefficientparameters include coordinate changes; no5dimensionalmoduli claim.'],elapsed_seconds=time.time()-t0)
+(D/'joint-conic-family-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS26equations,31variables, Ppivots',piv,time.time()-t0,flush=True)

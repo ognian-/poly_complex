@@ -1,0 +1,18 @@
+from sage.all import *
+from pathlib import Path
+import json,hashlib
+D=Path(__file__).parent;old=json.load(open('campaign-code/theory409/integral-history/curve-work2-v1.json'))['new_nontrivial_compact_adapter'];P=matrix(ZZ,old['cycle_map']);M=matrix(ZZ,old['target_deck_matrix']);T=matrix(ZZ,json.load(open('campaign-code/theory409/analytic/period-transport-output-v1.json'))['deck_matrix']);de=json.load(open('campaign-code/theory410/analytic/curve-derham-output-v1.json'))
+assert P*T==M*P and M*M-M+1==0 and P.smith_form()[0].diagonal()==[1]*4
+J=P.T;assert T.T*J==J*M.T and (T.T*T.T-T.T+1)*J==0
+K=CyclotomicField(6);z=K.gen();Tc=T.T.change_ring(K);Jc=J.change_ring(K);Mp=M.T.change_ring(K)
+eigs=[]
+for a in range(1,6):
+ V=(Mp-z**a).right_kernel_matrix().T;dim=V.ncols();assert (Tc-z**a)*(Jc*V)==0;eigs.append({'deck_exponent':a,'dimension':dim})
+assert [x['dimension']for x in eigs]==[2,0,0,0,2]
+assert all(b['holomorphic']for b in de['basis']if b['q']==5)
+assert sum(b['holomorphic']for b in de['basis']if b['q']==1)==0
+# Standard integral elliptic polarization compatiblewiththeinducedCMstructure.
+Q=block_diagonal_matrix([matrix(ZZ,[[0,1],[-1,0]])]*2);N=2*M-1;assert M.T*Q*M==Q and N*N==-3*identity_matrix(4)
+G=Q*N;assert G==G.T and all(G[:i,:i].det()>0 for i in range(1,5))
+out={'schema':'Theory410ActualPrimitiveSixHodgeQuotient-v1','actual_H1_homology_map':list(map(list,P.rows())),'actual_H1_cohomology_pullback':list(map(list,J.rows())),'primitive6_annihilator_zero':True,'dual_deck_eigenspace_dimensions':eigs,'Hodge_source':{'path':'campaign-code/theory410/analytic/curve-derham-output-v1.json','sha256':hashlib.sha256(Path('campaign-code/theory410/analytic/curve-derham-output-v1.json').read_bytes()).hexdigest()},'Hodge_argument':'The compactification adds one infinitypoint, so H1affine=H1compact integrally. In primitive6sector, deckeigenvaluezeta (q5) is entirely(1,0), its conjugatezeta^-1(q1) entirely(0,1). The exact rank4 rationalimageofPtranspose is deckstable andannihilatedbyPhi6, hencea rationalHodge substructure withHodge numbers2,2. No transcendental periodmatrix guess is required.','explicit_target':'B=E_zeta^2, E_zeta=C/(Z+zeta6 Z), using the originalfourtopologicalperiodcoordinates. HomologycomplexstructureJ_B=(2M-I)/sqrt3; Q=diag(J2,J2) is a principal Riemannform with Q(2M-I) positive definite.','Riemann_form':list(map(list,Q.rows())),'positive_scaled_metric':list(map(list,G.rows())),'algebraic_consequence':'P is integral, surjective, and a morphism of weightminus1Hodge structures into H1(B). It therefore induces an algebraic surjectivehomomorphism Jac(C)->B withconnectedkernel and the corresponding based AbelJacobi curve map Cbar->B. Its H1 map is preciselyP. The earlier chosen open path map has that H1 map but is not asserted holomorphic or homotopic throughpunctureavoidingmaps to this compact algebraicmap.','source_baseline':'Milne IntroductiontoShimuraVarieties, equivalence between complexabelianvarieties and polarizableintegralHodge structures; downloaded primarysourcepinned separately.','hostile':'A generic order6 eigenspace need not be pureHodge; here the exactq5 allholomorphic calculation isessential. This doesnotidentify B withthe already markedcompilerproduct A=Eplus×Eomega or itsfullHodge40lattice, and doesnotprovepunctureavoidance.','remaining':'Polynomial equations for the actual quotient maps, polarization pullback in the actual20cycleintersectionbasis, comparison withoriginalWork2complexperiods andcompilerA, residue80andhigherdimensionalgeometriccomparison.','automatic_promotions':0}
+(D/'hodge-quotient-v1.json').write_text(json.dumps(out,indent=2,default=int)+'\n');print('PASS actual integral Hodge quotient E_zeta^2; dual multiplicities',eigs)

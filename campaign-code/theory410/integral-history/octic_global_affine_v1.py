@@ -1,0 +1,9 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;R=PolynomialRing(QQ,names=('A','q','x','y','C','D'));A,q,x,y,C,DD=R.gens();f=x**8+y**8-1;Delta=x*DD**2-y*C**2;F=x**7*C**2+y**7*DD**2;I=R.ideal([x*A-C**2*q,y*A-DD**2*q,f]);J=R.ideal([A-q*F,q*Delta,f]);assert I==J
+assert (x*(A-q*F)-(x*A-C*C*q)+q*y**7*Delta).reduce(R.ideal(f))==0
+assert (y*(A-q*F)-(y*A-DD*DD*q)-q*x**7*Delta).reduce(R.ideal(f))==0
+I0=I+R.ideal(x);J0=R.ideal([x,y**8-1,A-q*y**7*DD**2,q*C**2]);assert I0==J0
+Iy=I+R.ideal(y);Jy=R.ideal([y,x**8-1,A-q*x**7*C**2,q*DD**2]);assert Iy==Jy
+out={'schema':'Theory410GlobalAffineOcticElimination-v1','actual_affine_octic':'x^8+y^8=1','global_elimination':'A=q(x^7 C²+y^7 D²), qDelta=0, Delta=xD²−yC²','ideal_equality_exact':True,'new_globality':'Becausex^8+y^8=1, thexunit/yunitchartscoverthisentireaffineoctic andtheAformulaispolynomialglobally, requiringnodenominatororchoice. It agreeswithbothinheritedlocalizedeliminations.','x_zero_chart':'x=0,y^8=1,A=q y^7 D²,q C²=0','y_zero_chart':'y=0,x^8=1,A=q x^7 C²,q D²=0','boundary_thickness':'Onx0 thecrossinghasq C², andony0 hasq D². Thedoublefactorcannotbereplacedbyitsreducedsupport. AtC=D=0, Deltaissingular, so qDelta isnotautomaticallySNC.','normal_cone_scope':'Inthesmoothaffineambientwithf=0, q,Delta isaregularsequence: q isanindeterminate andDelta isanonzerodivisoronthequotient. Itsrank2normalconeexists evenwhenthedivisorDelta issingular. This isnotanidentificationwithalloriginalglobalexceptionalcomponents.','remaining':'Originala/u/vzerochartsandtheirambientidentifications where nottheaboveactualx/yboundary; globalprojectiveSegre/SNCtransitionandall24originalmarkedcolumns.','automatic_promotions':0};(D/'octic-global-affine-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS globalpolynomialocticelimination andtwoactualzerochartswithmultiplicity2')

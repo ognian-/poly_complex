@@ -123,6 +123,13 @@ written results, callable checks, partial outputs and native composition.
 The historical inverse-reconstruction record explicitly links Theory294 and
 Theory296 to the new criterion and its remaining obligations.
 
+After publication, all18 literal manual recipes,10 new-service controls and
+six native invocations passed. All87 published records match the adjudicated
+selection. The unchanged inverse-reconstruction and octic queries now rank
+the Theory294/296 reconstruction record first; the deformation query retrieves
+the new restricted-kernel result fourth. These observations establish current
+retrieval, without implying new mathematical authority or universal ranking.
+
 Fresh runtime testing covered57 dispatcher cases and7 direct wrapper cases.
 Native Euler tests include the geometric Beta operand and retain its external
 scale/marking. The trajectory lane ran56 traces on28 typed states, with30

@@ -1,0 +1,91 @@
+from pathlib import Path
+from hashlib import sha256
+from datetime import datetime,timezone
+import json
+D=Path(__file__).parent;ROOT=D.resolve().parents[2]
+def pin(path):
+ p=ROOT/path;b=p.read_bytes();return {'path':str(path),'bytes':len(b),'sha256':sha256(b).hexdigest()}
+def write(name,data):
+ p=D/name;assert not p.exists();p.write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
+correction='campaign-code/theory402/review-analytic-root/pointwise-event-correction-output-v1.json'
+proof='campaign-code/theory402/review-analytic-root/independent-review-proof-v1.md'
+late='campaign-code/theory402/review-analytic-root/late-af-scalar-output-v1.json'
+changed='campaign-code/theory402/review-analytic-root/independent-checks-output-v1.json'
+base='campaign-code/theory402/root/simple-af-order-bridge-output-v1.json'
+qualification_by_test={
+8:['The joint good-event error is a maximum per-leg bound; aggregate failure is bounded by p.','The161-term tapes are deterministic outward-interval executions; native128-bit primitive admission is not inferred.','Use the append-only pointwise <= / > correction; old prefixes are only almost-sure event representatives.'],
+11:['Forward-CDF observation does not sample inverse source coordinates.','Apply the pointwise event correction at equality; tails remain independent almost surely under the actual product law.'],
+30:['The corrected event and independent tails use the actual product density; history retention does not create a physical or original native clock.'],
+49:['Declared binary registers are separately callable. Original instruction lowering, polynomial-input formation and physical clocks remain pending.','Apply the corrected exact event predicates rather than the legacy prefix endpoint rule.'],
+65:['The20/81 event law and tail independence survive the null-set correction. Rejected extraction pairs remain retained.'],
+63:['Adopt the appended <= and > finite-machine transition tables. The old accept=lt examples are strict comparisons and omit equality.','The source fluid theorem contains sorry; no formal fluid claim. Unary input formation from binary arithmetic remains separate.'],
+66:['M81 is the declared normalized-trace matrix target. There is no supplied original noncommutative core identification.','Exact state-preserving UCP recovery remains obstructed; the normalized adjoint is only a1/27 depolarizing approximate reverse.'],
+60:['This review accepts the original-open period map, deformation and chosen staircase/AW comparison. The separate completed CW/Laurent comparison is delegated to the integral reviewer.'],
+73:['Arithmetic section, nonabelian cocycle and normalized Q8 transgression claims are delegated to the independent integral review; they are not certified by this analytic/root packet.'],
+52:['The displayed C C^T is the declared real coefficient metric. A complex Hermitian or original Kahler metric is not supplied.'],
+26:['Nilpotence is on the explicitly changed constant-e specialization, not the missing original inverse-Frobenius coefficient sequence.'],
+27:['A polynomial inverse on the specialized sector does not close the derived/Galois/solid completed comparison.'],
+34:['Complete modified entropy uses the actual ancillary marginal and the inherited LF570 tensorT4 CP floor. Neither original E81 nor a complete Gross constant is identified.'],
+35:['Weighted Jeffreys tails remain the production condition. A bounded positive density floor alone does not repair an unbounded-rate production tail.'],
+64:['The positive AF spectral subspace has a nonpositive isometry into the star. The104436-to1 kernel defect prevents a full injective intertwiner.'],
+70:['The canonical PB law and the uniform reduced-word boundary law are different receivers. Neither the scalar reset nor the M6/M81 channel supplies the absent PB/original-core map.'],
+71:['Norm1 cutoff defects use the actual RN action and positive levels. The small-time heat conclusion is for the specified scalar hierarchical generator.'],
+74:['The strict ordered-group map is state preserving and refinement compatible but has nonzero action defect. There is no chosen simple-AF star-homomorphism. Gardella tracial amenability and the separate H-minimal amenable AF construction remain distinct.']}
+records=[]
+for rel in ['analytic/per-test-results-v1.json','root/cantor-candidate-results-v1.json']:
+ packet=json.loads((ROOT/'campaign-code/theory402'/rel).read_text())
+ for r in packet['records']:
+  n=r['ordinal'];qual=qualification_by_test.get(n,[])
+  status='accept-with-explicit-qualifications' if qual else 'accept-bounded-current-claim'
+  if n==73:status='outside-this-review-integral-review-required'
+  rows={'record_id':r['id'],'ordinal':n,'decision':status,
+   'reviewed_claim':r.get('changed_receiver_local_result',r.get('statement')),
+   'qualification_fields':qual,
+   'authority':{'written_derivation_reviewed':n!=73,'exact_or_interval_evidence_reviewed':n!=73,'Lean':False,'native_composable':False,'automatic_promotion':False},
+   'remaining_original_obligations':r.get('complete_current_residuals',r.get('remaining_operand')),
+   'whole_parent_closed':False,'proof':pin(proof)}
+  if n in [8,11,30,49,63,65]:rows['pointwise_current_claim_correction']=pin(correction)
+  records.append(rows)
+write('per-record-adjudications-v1.json',{'schema':'Theory402AnalyticRootIndependentRecordAdjudication-v1','automatic_promotions':0,'record_count':len(records),'records':records,'scope':'31 candidate statements, with completed CW/arithmetic conjuncts delegated; no independent census-row promotion'})
+receivers={
+10:('Actual noncommuting matrix/Clifford return and declared M6/M81 channel','The scalar reset is normalUCP and preserves its scalar state, but supplies no noncommuting matrix-unit representation. A measurement followed by it still loses off-diagonal information.','Provide the original noncommutative normalCP map and Clifford/domain square; do not use scalar strict K0 positivity as that map.'),
+34:('Actual LF570 tensorT4 Gamma semigroup and missing original state/core adapter','On the separately declared boundary scalar filtration the reset has an entropy floor and commutes with the closed hierarchical generator. This is a valid scalar receiver producer, but does not identify LF570/PF/E81 references.','Construct the normalized-state and common-core map to the intended original receiver, with the same reference and actual rates.'),
+35:('Nested filtration weighted Jeffreys production and original finite-entropy endpoint question','Every conditional Jeffreys term contracts by at most1-delta. Nevertheless a sparse bounded faithful finite-entropy density has infinite production for any supplied unbounded increasing rate sequence, before and after resetting.','Supply a weighted-tail uniform-integrability estimate for the particular original approximation family; a density floor is insufficient.'),
+62:('Haar matrix, integral lattice, and noncommuting PB measurement receiver','rho_delta acts by1-delta on each scalar Haar detail and preserves cylinder refinement. At delta3/11 this scale is8/11, not an integral lattice automorphism; it does not recover M81 from a commuting measurement.','Supply the actual integer normalization and noncommutative state map, or declare a changed rational scalar receiver.'),
+64:('Original positive AF spectrum and full connected-star receiver','The scalar reset commutes with its spectral generator but scales positive details by1-delta, so it is not the existing positive-sector isometry. It does not repair the full zero-mode multiplicity mismatch or the original trace/Mellin identification.','Provide an actual full-state/kernel map or retain a separately declared scalar spectral comparison.'),
+67:('Actual D3 scalar conditional expectation tensored with PF corner and separate building/Witt coefficients','The reset gives a scalar refinement/domain square; tensoring with a supplied PF identity is a declared construction only. The ordered-group map gives neither the original D3 quotient/state identification nor building or Witt coefficient transport.','Supply the original source-H/PF module map and full common core; test any genuinely coupled generator rather than assume factorwise commutation.'),
+70:('Canonical PB/Doob law and original normalCP state-transform receiver','State preservation is for uniform reduced-word nu. A PB law requires its own E0 and cylinder moments; no PB-law identification follows from the strict ordered-group map. The declared M6/M81 adjoint remains a separate producer.','Construct the exact PB source measure and normal state/expectation map, then test the common domain and clock.'),
+71:('Actual RN boundary unitary and finite-cutoff/relative-gauge questions','[rho_delta,U_g]=delta[E0,U_g] permits a small defect as delta tends to0, but the identity component makes the map noncompact. The existing norm1 finite-cylinder cutoff obstruction remains intact.','Test a newly supplied noncompact or changed representation on its stated norm and state; do not substitute this map for a compact cutoff.'),
+74:('Simple AF strict ordered group, original boundary action and interleaved checker','The actual scalar and order maps preserve refinement/state, while alpha_a on1_[a] has defect-delta/6. Source tracial amenability is distinct from the separate H-minimal amenable AF theorem. No chosen AF star-map is supplied.','Construct a chosen AF lifting/intertwining limit with the required action/state/core squares, or preserve its explicit changed-carrier status.')}
+late_rows=[]
+for n,(receiver,result,nextprobe) in receivers.items():
+ late_rows.append({'ordinal':n,'actual_receiver':receiver,'new_producer':pin(base),'changed_scalar_execution':pin(late),'receiver_local_result':result,'remaining_operand_or_next_exact_test':nextprobe,'authority':'Written scalar theorem and exact/interval changed finite checks; target AF/core comparison guarded','automatic_promotions':0,'whole_parent_closed':False})
+write('late-af-nine-consumer-passes-v1.json',{'schema':'Theory402LateAFReceiverLocalConsumerReview-v1','automatic_promotions':0,'producer':pin(base),'consumer_ordinals':list(receivers),'rows':late_rows,'no_receiver_identification_by_shared_source':True})
+new=[
+ {'id':'t402-review-scalar-reset-domain-and-entropy-bridge','consumer_ordinals':[10,34,35,62,64,67,70,71,74],'statement':'On the actual scalar reduced-word probability algebra, the late strict-order reset is normalUCP, commutes with every cylinder expectation and its declared closed hierarchical generator, and contracts entropy and conditional Jeffreys terms by1-delta. Its RN defect is delta[E0,U_g]; it is noncompact.','proof':pin(proof),'execution':pin(late),'guard':'No chosen target-simple-AF map, original PF core, canonical PB-law identification, or native port.','next_question':'Construct a chosen target AF lift or source-core square; keep the scalar result as a reusable guarded producer.'},
+ {'id':'t402-review-faithful-bounded-density-infinite-production','consumer_ordinals':[34,35,62,64,70,74],'statement':'For any supplied unbounded increasing hierarchical rates, sparse bounded orthogonal martingale details yield a uniformly positive bounded density with finite entropy but infinite energy and Jeffreys production, persisting after any fixed0<delta<1 reset.','proof':pin(proof),'execution':pin(late),'guard':'Concrete executions use16^n. General sparse result explicitly assumes actual rate unboundedness. This is a counterexample to density-floor sufficiency, not failure of a source theorem.','next_question':'Prove weighted-tail UI for the actual original approximation family using its specific producer, not unweighted entropy or positivity alone.'},
+ {'id':'t402-review-pointwise-forward-event-correction','consumer_ordinals':[8,11,30,49,63,65],'statement':'Explicit source-defined finite machines implement F<=4/9 and t3>4/9 exactly, including equality, while preserving the old probability20/81 and almost-sure tail semantics.','proof':pin(proof),'execution':pin(correction),'guard':'Externally supplied rational polynomial and unary data; no original arithmetic compiler, fluid theorem, physical force or clock.','next_question':'Lower the declared polynomial and binary-to-unary inputs into the original instruction receiver while retaining exact boundary conventions.'}]
+write('new-review-discoveries-v1.json',{'schema':'Theory402AnalyticRootReviewDiscoveries-v1','automatic_promotions':0,'discoveries':new})
+sources=[
+ ('../poly-assist/sources/arxiv/2609.15902v1/source/main.tex','lines660-725','Faithful finite-matrix BKM log derivative; fixed-reference and complete-constant assumptions retained.'),
+ ('../poly-assist/sources/arxiv/2609.36089v1/source/inverse_limits_note.tex','lines220-275','Split insertion/difference mechanism; no derived Witt/Galois comparison imported.'),
+ ('../poly-assist/sources/arxiv/2610.01132/source/NC_Torus_Truncations.tex','lines196-238','Canonical torus derivations commute; Heisenberg correction recomputed.'),
+ ('../poly-assist/sources/arxiv/2609.14957v1/source/main.tex','lines505-568','Degree-conditioned graph state determines history; finite Work2 probabilities reconstructed independently.'),
+ ('../poly-assist/sources/arxiv/1212.4375/source/body.tex','lines178-225','Strong lumpability quantifies every initial law; stationary entropy claims not imported.'),
+ ('campaign-code/theory397/root/sources/gardella-tracial-amenability-2024.html','Example2.11','Strictly positive rational ordered group and tracially amenable action; not the separate amenable H-crossed-product construction.'),
+ ('../poly-assist/sources/arxiv/2610.01460/source/Amenable_AF.tex','lines208-232','Free H-minimal changed Cantor carrier required.'),
+ ('../openai/math/lean/ComparatorChallenges/BalancedThreeStack.lean','lines20-46 and sorry at235','Finite-machine semantics used; no formal fluid theorem.'),
+ ('campaign-code/theory401/analytic/james-roynette-yor-0708.3932v2.pdf','Proposition1.6 pp361-362, independently checked web PDF','K=E/G reciprocal scale and logarithmic integrability; whole-perpetuity Mellin result reconstructed locally.')]
+write('exact-source-review-v1.json',{'schema':'Theory402IndependentAnalyticSourceReview-v1','sources':[{'source':pin(p),'window':w,'hypothesis_check':c}for p,w,c in sources],'external_primary_verification':{'url':'https://arxiv.org/pdf/0708.3932','location':'Proposition1.6 pp361-362','result':'Reciprocal jump scale, compound-Poisson integral and U^(1/m) affine law verified.'},'source_reading_alone_credited_as_implementation':False})
+write('effort-v1.json',{'schema':'Theory402IndependentReviewEffort-v1','estimated_substantive_units':34,'estimated_source_to_execution_units':15,'components':['Independent actual Work2 permutation average and mod103 observability','Fresh Bayesian joint sums and cable flux current','Gamma tail budget reconstructed by exact fourth powers','W4/history5 nilpotent transition','Fresh normalized channel and full ruled polynomial jet','Independent angular numerical cross-check and rigorous box audit','Exact source-machine endpoint correction','Late AF scalar/refinement/entropy execution and bounded-density hostile','Written receiver-local proof and31 statement adjudications'],'not_credited':['Hash checks','Administrative packet serialization','Repeated inherited proofs','Each consumer row as a separate mathematical experiment'],'estimate_not_wall_clock':True})
+packet={'schema':'Theory402AnalyticRootIndependentReview-v1','reviewer':'/root/t402_review_analytic_root','role':'Fresh skeptical and exact-source reviewer','automatic_promotions':0,
+ 'scope':'21 analytic and10 root statements; completed CW and arithmetic conjuncts delegated to independent integral reviewer','core_verdict':'Accept bounded mathematical results with explicit qualifications and append-only pointwise event correction. No original native/core/Hodge identification.','counts':{'record_statements':31,'root_arithmetic_statement_delegated':1,'late_AF_consumer_passes':9,'new_review_discoveries':3,'formal_proofs':0,'native_ports':0},
+ 'mandatory_qualifications':['Exact endpoint predicates use appended corrected <= and > transition tables. Legacy prefixes agree only almost surely.','Requested Gamma accuracy is per-leg maximum error, with aggregated failure probability.','M81 is the declared normalized-trace target, not an identified original noncommutative core.','Source FiniteMachine definition is distinct from its fluid theorem containing sorry.','Late scalar reset map is not a chosen simple AF star-map and is noncompact.','Actual Gamma rates are not replaced by the16^n finite hostile; sparse extension requires supplied rate unboundedness.'],
+ 'inputs':[pin('campaign-code/theory402/analytic/advisory-packet-v1.json'),pin('campaign-code/theory402/analytic/seal-v1.json'),pin('campaign-code/theory402/root/cantor-advisory-packet-v1.json'),pin('campaign-code/theory402/analytic/per-test-results-v1.json'),pin('campaign-code/theory402/root/cantor-candidate-results-v1.json')],
+ 'payloads':[pin(str((D/name).relative_to(ROOT)))for name in ['independent-review-proof-v1.md','per-record-adjudications-v1.json','independent-checks-output-v1.json','angular-and-boundary-output-v1.json','pointwise-event-correction-output-v1.json','late-af-scalar-output-v1.json','late-af-nine-consumer-passes-v1.json','new-review-discoveries-v1.json','exact-source-review-v1.json','effort-v1.json']],
+ 'remaining':'Original state/expectation/core/clock and arithmetic lowering maps, full weighted-tail UI, completed cellular mixed coherence and integral reviewer qualifications remain explicit. No broader parent closed.',
+ 'root_adjudication_required':True}
+write('advisory-packet-v1.json',packet)
+files=[pin(str(p.relative_to(ROOT)))for p in sorted(D.iterdir())if p.is_file() and p.name!='seal-v1.json']
+write('seal-v1.json',{'schema':'Theory402AnalyticRootIndependentReviewSeal-v1','created_utc':datetime.now(timezone.utc).isoformat(),'automatic_promotions':0,'files':files,'advisory':pin(str((D/'advisory-packet-v1.json').relative_to(ROOT))),'append_only':True})
+print(json.dumps({'files':len(files),'advisory':pin(str((D/'advisory-packet-v1.json').relative_to(ROOT))),'seal':pin(str((D/'seal-v1.json').relative_to(ROOT)))},indent=2))

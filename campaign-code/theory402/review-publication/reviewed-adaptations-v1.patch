@@ -1,0 +1,288 @@
+--- campaign-code/theory402/publication-engineering/assemble_authorized_inputs_v1.py
++++ campaign-code/theory402/publication-engineering/assemble_authorized_inputs_v2.py
+@@ -16,8 +16,10 @@
+ sys.path.insert(0,str(Path(__file__).resolve().parents[3]/"campaign-code/theory402/closure-extension"))
+ from whole_binding_closure_v1 import validate_admission, validate_lifecycle, validate_residuals, pairs
+ ROOT=Path(__file__).resolve().parents[3]
+-D='campaign-code/theory402/';H=D+'root/';C=D+'continuity-review/';E=D+'publication-engineering/'
++D='campaign-code/theory402/';H=D+'root/';C=D+'review-continuity/';E=D+'publication-engineering/'
+ CAPTURE_MANIFEST='campaign-code/theory399-402/engineering/captures-v4/theory402/capture-manifest-v1.json'
++sys.path.insert(0,str(ROOT/D/'publication-prep'))
++from publication_evidence_v1 import ADOPTION,load_adoption,service_contract_bridge
+ CAP=100_000_000
+ DECISIONS=H+'publication-decisions-v1.json'
+ ROLES={'selected_records':'selected-records-input','residual_decisions':'root-residual-decisions','residual_handoff':'residual-handoff','reviewed_mathematics':'reviewed-mathematics-freeze','local_debt_lifecycle':'local-debt-lifecycle','record_assembly':'record-assembly-input','successor_portfolio':'successor-test-portfolio'}
+@@ -136,6 +138,7 @@
+ 
+ def decisions(p):
+  j=p.read(p.decisions_path);authority(j,'Explicit publication decisions')
++ load_adoption(p.read,p.pin);need(j['publication_evidence_adoption']==p.pin(ADOPTION),'Root decisions must explicitly adopt exact publication evidence')
+  need(j['schema']=='Theory402PublicationDecisions-v1','Wrong current decision schema')
+  need(j['predecessor_capture']==p.capture_ref,'Explicit decisions name another predecessor capture')
+  for key in ('record_count','new_checked_services','successor_test_count'):
+@@ -182,7 +185,7 @@
+  halo=d['halo'];need(set(halo['clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}and halo['hard_gates']==p.hard_gates and halo['hard_gates_closed']==0,'Benchmark authority differs')
+  p.write(H+'record-assembly-input-v1.json',dict(schema='Theory402RootRecordAssembly-v1',root_adjudicated=True,automatic_promotions=0,families=d['families'],work_groups=groups,source_context=source,halo=halo))
+  p.write(H+'coordinate-specs-v1.json',dict(schema='Theory402CoordinateSpecifications-v1',root_adjudicated=True,automatic_promotions=0,coordinates=coords))
+- p.write(H+'publication-contract-v1.json',dict(root_adjudicated=True,automatic_promotions=0,record_count=len(rows),coordinate_count=len(coords),work_count=len(groups),first_work_number=first,new_checked_services=d['new_checked_services'],new_native_rules=0,new_native_interfaces=0,new_exact_local_discharges=d['new_exact_local_discharges'],new_whole_binding_closures=d['new_whole_binding_closures'],binding_completion_admission=d.get('binding_completion_admission'),root_publication_decisions=p.pin(p.decisions_path),current_historical_pending_records=p.read(p.capture['previous_publication']['path'])['cumulative_pending'],scoped_math_admission=p.pin(H+'scoped-math-admission-v1.json'),reviewed_record_qualifications=p.pin(H+'reviewed-record-receiver-qualifications-v1.json'),mathematical_adjudication=p.math_ref(),coordinate_specification=p.pin(H+'coordinate-specs-v1.json')))
++ p.write(H+'publication-contract-v1.json',dict(root_adjudicated=True,automatic_promotions=0,record_count=len(rows),coordinate_count=len(coords),work_count=len(groups),first_work_number=first,new_checked_services=d['new_checked_services'],new_native_rules=0,new_native_interfaces=0,new_exact_local_discharges=d['new_exact_local_discharges'],new_whole_binding_closures=d['new_whole_binding_closures'],binding_completion_admission=d.get('binding_completion_admission'),root_publication_decisions=p.pin(p.decisions_path),publication_evidence_adoption=p.pin(ADOPTION),current_historical_pending_records=p.read(p.capture['previous_publication']['path'])['cumulative_pending'],scoped_math_admission=p.pin(H+'scoped-math-admission-v1.json'),reviewed_record_qualifications=p.pin(H+'reviewed-record-receiver-qualifications-v1.json'),mathematical_adjudication=p.math_ref(),coordinate_specification=p.pin(H+'coordinate-specs-v1.json')))
+ 
+ def prepare_continuity(p):
+  rows=selection(p);byid={r['id']:r for r in rows};d=decisions(p);authority_note=d['continuity_authority']
+@@ -270,8 +273,8 @@
+  ref=runtime['proposed_service_registry'];p.check(ref)
+  need(re.fullmatch(re.escape(D+'review-runtime/proposed-service-registry-v')+r'[1-9][0-9]*\.json',ref['path']),'Wrong candidate registry path')
+  contracts_ref=runtime['reviewed_contracts'];p.check(contracts_ref)
+- need(re.fullmatch(re.escape(H+'candidate-service-contracts-v')+r'[1-9][0-9]*\.json',contracts_ref['path']),'Wrong current candidate-contract role')
+- need(contracts_ref==d['candidate_service_contracts'],'Runtime must review the exact root-selected service contracts')
++ evidence_adoption=load_adoption(p.read,p.pin)
++ service_contract_bridge(p.read,p.pin,evidence_adoption,runtime,d['candidate_service_contracts'])
+  reg=p.read(ref['path']);old=p.read(p.capture['checked_service_prefix']['path']);inherited=p.capture['previous_checked_service_count'];total=inherited+d['new_checked_services']
+  need(runtime['inherited_service_count']==inherited and runtime['proposed_service_count']==total and len(old['services'])==inherited and reg['services'][:inherited]==old['services'] and len(reg['services'])==total and len({x['id']for x in reg['services']})==total,'Checked service prefix/count differs')
+  for service in reg['services']:
+--- campaign-code/theory402/publication-prep/assemble_records_v13.py
++++ campaign-code/theory402/publication-prep/assemble_records_v14.py
+@@ -45,111 +45,11 @@
+ # Root supplied claims and exact references are required, never generated from titles.
+ for ref in [*reviews,*a['lane_advisories'],*source['phase_evidence'],*halo['conditioned']]:
+  assert pin(ref['path'])=={k:ref[k] for k in ('path','bytes','sha256')},ref
+-trajectory=read(D+'review-runtime/trajectory/evaluation-v1.json')
+-assert trajectory['status']=='PASS' and trajectory['automatic_promotions']==0
+-assert not trajectory['training_performed'] and not trajectory['learned_model_used']
+-# V5: distinguish the supporting Euler engine from the current dispatcher.
+-# Preserve raw arithmetic/traces and derive display counts from terminal classes.
+-def qualify_trajectory_display_legacy(trajectory, raw_ref, qualification, qualification_ref):
+- require(type(qualification)is dict and qualification.get('status')=='PASS','Trajectory publication qualification required')
+- require(pin(qualification_ref['path'])==qualification_ref,'Trajectory qualification pin changed')
+- require(qualification['raw_evaluation']==raw_ref and pin(raw_ref['path'])==raw_ref,'Trajectory qualification names stale raw evidence')
+- check_refs(qualification)
+- require(qualification['automatic_promotions']==0 and qualification['evaluation_and_traces_unchanged']is True,'Trajectory qualification changes authority/arithmetic')
+- require(qualification['training_effective_sample_size']==trajectory['training_effective_sample_size']==0,'Trajectory qualification is evaluation-only')
+- counts={name:row['terminal_classes']['useful-partial'] for name,row in trajectory['policy_results'].items()}
+- require(counts and all(type(n)is int and n>=0 for n in counts.values()),'Invalid terminal partial counts')
+- require(qualification['useful_partials_by_policy']==counts,'Qualified partial counts differ from frozen terminal classes')
+- # The scope receipt is the authoritative pinned route in both schemas.
+- # Older packets repeat router/original-value aliases; validate them if present.
+- scope_ref=qualification['scope_qualification']
+- require(pin(scope_ref['path'])==scope_ref,'Trajectory scope qualification pin changed')
+- scope=read(scope_ref['path']);check_refs(scope)
+- router_ref=scope['native_api_review']
+- require(pin(router_ref['path'])==router_ref,'Trajectory native review pin changed')
+- if 'current_router_review' in qualification:
+-  require(qualification['current_router_review']==router_ref,'Legacy current router alias disagrees with pinned scope')
+- router=read(router_ref['path']);check_refs(router)
+- require(router['status']==scope['status']=='PASS' and router['automatic_promotions']==scope['automatic_promotions']==0,'Qualified runtime evidence did not pass')
+- require(scope['affected_field']=='native_runtime_union' and scope['evaluation']==raw_ref and scope['frozen_arithmetic_or_traces_changed']is False,'Supporting-engine scope does not qualify the actual raw field')
+- keys=('local_supporting_engine_rules','local_supporting_engine_interfaces','inherited_Source_rules','inherited_Source_interfaces','current_entrypoint_rule_union','current_entrypoint_interface_union')
+- require(all(type(packet[k])is int and packet[k]>=0 for packet in (qualification,router,scope) for k in keys),'Invalid qualified runtime counts')
+- require(all(qualification[k]==router[k]==scope[k] for k in keys),'Qualified runtime count disagreement')
+- supporting_value=dict(rules=scope['local_supporting_engine_rules'],interfaces=scope['local_supporting_engine_interfaces'])
+- require(all(type(trajectory['native_runtime_union'][k])is int for k in ('rules','interfaces')) and supporting_value==trajectory['native_runtime_union'],'Local support was relabeled as dispatcher')
+- if 'original_value' in scope:
+-  require(scope['original_value']==supporting_value,'Legacy original-value alias disagrees with raw supporting engine')
+- else:
+-  # New packets explicitly pin identical execution and separate display views.
+-  require(scope['execution']==qualification['original_execution_snapshot'] and scope['display']==qualification['display'],'Current trajectory execution/display links disagree')
+-  require(raw_bytes(scope['execution']['path'])==raw_bytes(raw_ref['path']),'Current raw evaluation differs from pinned execution snapshot')
+- require(all(type(trajectory[k])is int and qualification[k]==trajectory[k] for k in ('inherited_Source_rules','inherited_Source_interfaces')),'Inherited Source count disagreement')
+- for key in ('current_entrypoint_rule_union','current_entrypoint_interface_union'):
+-  if key in trajectory:
+-   require(type(trajectory[key])is int and trajectory[key]==qualification[key],'Raw current entrypoint count disagreement')
+- require(all(type(packet[k])is int and packet[k]==0 for packet in (router,trajectory) for k in ('new_native_rules','new_native_interfaces')),'Unexpected native promotion')
+- scope_text=scope['current_receiver_scope']
+- require(type(scope_text)is str and bool(scope_text.strip()),'Pinned runtime scope explanation missing')
+- raw_field_qualification=qualification.get('raw_field_qualification',scope_text)
+- require(type(raw_field_qualification)is str and bool(raw_field_qualification.strip()),'Raw-field qualification explanation missing')
+- if 'useful_partial_constructions' in trajectory:
+-  require(trajectory['useful_partial_constructions']['counts_by_policy']==counts and trajectory['useful_partial_constructions']['source']==raw_ref,'Existing partial display disagrees with frozen counts')
+- else:
+-  trajectory=dict(trajectory,useful_partial_constructions=dict(source=raw_ref,
+-   counts_by_policy=counts,companion_policies_are_not_independent_constructions=True,
+-   authority='Display adapter from actual frozen terminal counts; no new execution or mathematical admission.'))
+- runtime=dict((k,qualification[k])for k in keys)
+- runtime.update(raw_field_qualification=raw_field_qualification,source=qualification_ref,automatic_promotions=0)
+- return trajectory,runtime
+-def qualify_trajectory_display(trajectory, raw_ref, qualification, qualification_ref):
+- # Current raw receipts name the supporting engine explicitly and preserve each
+- # outcome. Accept that schema without inventing deprecated raw alias fields.
+- scope_ref=qualification['scope_qualification']
+- require(pin(scope_ref['path'])==scope_ref,'Current scope qualification pin changed')
+- scope=read(scope_ref['path'])
+- if scope.get('affected_field')!='explicit_runtime_counts_and_terminal_display':
+-  return qualify_trajectory_display_legacy(trajectory,raw_ref,qualification,qualification_ref)
+- require(qualification.get('schema')=='Theory402TrajectoryPublicationQualification-v1','Unknown direct trajectory publication schema')
+- require(qualification.get('status')=='PASS'and scope.get('status')=='PASS','Current trajectory qualification did not pass')
+- require(pin(qualification_ref['path'])==qualification_ref,'Current qualification pin changed')
+- require(qualification['raw_evaluation']==raw_ref and pin(raw_ref['path'])==raw_ref,'Current qualification names stale execution')
+- check_refs(qualification);check_refs(scope)
+- require(qualification['evaluation_and_traces_unchanged']is True and scope['frozen_arithmetic_or_traces_changed']is False,'Raw current trajectory changed')
+- require(scope['evaluation']==raw_ref,'Scope does not qualify the exact current execution')
+- router_ref=scope['native_api_review'];require(pin(router_ref['path'])==router_ref,'Current native API review pin changed')
+- router=read(router_ref['path']);check_refs(router)
+- require(router['status']=='PASS','Current native API review did not pass')
+- for packet in (qualification,scope,router,trajectory):
+-  require(type(packet['automatic_promotions'])is int and packet['automatic_promotions']==0,'Current trajectory promotion boundary')
+- require(qualification['training_effective_sample_size']==trajectory['training_effective_sample_size']==0,'Current display is evaluation-only')
+- require(trajectory['training_performed']is False and trajectory['learned_model_used']is False,'Current display cannot hide training')
+- keys=('local_supporting_engine_rules','local_supporting_engine_interfaces','inherited_Source_rules','inherited_Source_interfaces','current_entrypoint_rule_union','current_entrypoint_interface_union')
+- for key in keys:
+-  require(all(type(packet[key])is int and packet[key]>=0 for packet in (qualification,scope,router)),'Invalid current runtime count')
+-  require(qualification[key]==scope[key]==router[key],'Current runtime counts disagree')
+-  rawkey={'local_supporting_engine_rules':'local_Euler_supporting_engine_rules','local_supporting_engine_interfaces':'local_Euler_supporting_engine_interfaces'}.get(key,key)
+-  require(type(trajectory[rawkey])is int and trajectory[rawkey]==qualification[key],'Explicit raw runtime count disagrees')
+- require('native_runtime_union' not in trajectory,'Direct explicit schema must not silently retain ambiguous legacy union')
+- require(all(type(packet[key])is int and packet[key]==0 for packet in (router,trajectory) for key in ('new_native_rules','new_native_interfaces')),'Unreviewed native promotion')
+- counts={}
+- for name,row in trajectory['policy_results'].items():
+-  outcomes=row['outcomes'];require(type(outcomes)is list and outcomes,'Missing actual terminal outcomes')
+-  require(all(o['terminal_class']in ('validated','useful-partial','invalid','bounded-no-path')for o in outcomes),'Unknown terminal class')
+-  counts[name]=sum(o['terminal_class']=='useful-partial'for o in outcomes)
+-  if 'terminal_classes'in row:
+-   require(row['terminal_classes']['useful-partial']==counts[name],'Optional aggregate differs from actual outcomes')
+- require(qualification['useful_partials_by_policy']==counts,'Current displayed partial counts differ')
+- require(type(scope['current_receiver_scope'])is str and scope['current_receiver_scope'].strip(),'Current scope explanation missing')
+- derived=dict(source=raw_ref,counts_by_policy=counts,companion_policies_are_not_independent_constructions=True,authority='Display derived from actual frozen outcome classes; no new execution or mathematical admission.')
+- if 'useful_partial_constructions'in trajectory:
+-  require(trajectory['useful_partial_constructions']['source']==raw_ref and trajectory['useful_partial_constructions']['counts_by_policy']==counts,'Existing partial display disagrees')
+- else:trajectory=dict(trajectory,useful_partial_constructions=derived)
+- runtime={key:qualification[key]for key in keys}
+- runtime.update(raw_field_qualification=scope['current_receiver_scope'],source=qualification_ref,automatic_promotions=0)
+- return trajectory,runtime
+-
+-qualification_ref=pin(D+'review-runtime/trajectory/publication-qualification-v1.json')
+-trajectory,qualified_runtime=qualify_trajectory_display(trajectory,pin(D+'review-runtime/trajectory/evaluation-v1.json'),read(qualification_ref['path']),qualification_ref)
++from publication_evidence_v1 import ADOPTION,load_adoption,trajectory_publication_view
++evidence_adoption=load_adoption(read,pin)
++require(contract['publication_evidence_adoption']==pin(ADOPTION),'Publication contract must select the exact root evidence adoption')
++qualification_ref=evidence_adoption['roles']['qualification']
++trajectory,qualified_runtime,trajectory_checks=trajectory_publication_view(read,pin,evidence_adoption)
+ required_trajectory_keys={'training_effective_sample_size','canonical_mathematical_families','temporal_holdout','whole_lineage_holdout','policy_results','leakage_audit','useful_partial_constructions','bounded_no_path','comparison_limit'}
+ assert required_trajectory_keys<=trajectory.keys(),('Missing trajectory inputs',required_trajectory_keys-trajectory.keys())
+ assert trajectory['training_effective_sample_size']==0,'This assembly is evaluation-only'
+@@ -178,14 +78,14 @@
+ payload=dict(schema='CanonicalTrajectoryReferences-v1',parent=pin('campaign-code/theory401/trajectory/manifest-v1.json'),rows=rows,automatic_promotions=0)
+ ref=freeze(D+'trajectory/canonical-references-v1.json.gz',gzip.compress(json.dumps(payload,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode(),mtime=0),raw=True)
+ model=freeze(D+'trajectory/model-card-v1.json',dict(schema='AtlasTrajectorySynthesisEvaluation-v1',
+- current_evaluation=pin(D+'review-runtime/trajectory/evaluation-v1.json'),publication_qualification=qualification_ref,qualified_runtime_scope=qualified_runtime,reference_only_rows=len(rows),
++ current_evaluation=evidence_adoption['roles']['evaluation'],publication_qualification=qualification_ref,qualified_runtime_scope=qualified_runtime,reference_only_rows=len(rows),
+  reference_mathematical_families=len(set(families.values())),admissible_training_ESS=trajectory['training_effective_sample_size'],
+- evaluated_mathematical_families=trajectory['canonical_mathematical_families'],readiness_gate=False,training=False,learned_inference=False,RL=False,return_conditioning=False,
++ evaluated_mathematical_families=trajectory['executed_mathematical_families'],canonical_mathematical_families=trajectory['canonical_mathematical_families'],evaluation_model_card=evidence_adoption['roles']['model_card'],publication_evidence_adoption=pin(ADOPTION),readiness_gate=False,training=False,learned_inference=False,RL=False,return_conditioning=False,
+  temporal_holdouts=trajectory['temporal_holdout'],whole_lineage_holdouts=trajectory['whole_lineage_holdout'],
+  equal_checker_budget=trajectory['policy_results'],leakage_audit=trajectory['leakage_audit'],
+  useful_partials=trajectory['useful_partial_constructions'],bounded_no_path=trajectory['bounded_no_path'],
+  comparison_limit=trajectory['comparison_limit'],ranking_gain_claimed=False,automatic_promotions=0))
+ freeze(D+'trajectory/manifest-v1.json',dict(schema='Theory402TrajectoryEvaluationManifest-v1',parent=pin('campaign-code/theory401/trajectory/manifest-v1.json'),
+- dataset=ref,model_card=model,actual_evaluation=pin(D+'review-runtime/trajectory/evaluation-v1.json'),publication_qualification=qualification_ref,qualified_runtime_scope=qualified_runtime,
++ dataset=ref,model_card=model,actual_evaluation=evidence_adoption['roles']['evaluation'],publication_qualification=qualification_ref,qualified_runtime_scope=qualified_runtime,
+  ESS=trajectory['training_effective_sample_size'],readiness_gate=False,automatic_promotions=0,status='REFERENCE-AND-ACTUAL-TYPED-ENVIRONMENT-EVALUATION; NO-TRAINING'))
+ print(json.dumps(dict(status='ASSEMBLED',works=len(works),references=len(rows),families=len(set(families.values())),training_ESS=0)))
+--- campaign-code/theory402/publication-prep/run_publication_v18.py
++++ campaign-code/theory402/publication-prep/run_publication_v19.py
+@@ -10,7 +10,7 @@
+ from optional_search_admission_v1 import validate_optional_search, validate_installed_optional_search
+ 
+ HERE=Path(__file__).resolve().parent
+-SCRIPTS={'publish':'publish_scoped_math_v12.py','assemble':'assemble_records_v13.py',
++SCRIPTS={'publish':'publish_scoped_math_v12.py','assemble':'assemble_records_v14.py',
+          'continuity':'finalize_continuity_v9.py'}
+ 
+ 
+--- campaign-code/theory402/publication-engineering/finish_campaign_v8.py
++++ campaign-code/theory402/publication-engineering/finish_campaign_v9.py
+@@ -22,7 +22,8 @@
+ from compact_questions_v1 import resolve_questions,preserve_successor_history
+ sys.path.insert(0,str(R/'campaign-code/theory402/publication-engineering'))
+ sys.path.insert(0,str(R/'campaign-code/theory402/closure-extension'))
+-from closure_receipt_views_v1 import current_trajectory_check,changed_paths
++from closure_receipt_views_v1 import changed_paths
++from publication_evidence_v1 import ADOPTION,load_adoption,native_bridge,trajectory_v2_check
+ from whole_binding_closure_v1 import exact_partition,validate_admission,validate_lifecycle
+ sys.path.insert(0,str(R/'campaign-code/theory402/review-publication'))
+ from derive_context_counts_v1 import derive_counts
+@@ -180,13 +181,14 @@
+  need([(r['name'],r['carrier'],r['values'])for r in rows]==[tuple(s)for s in specs],'Published coordinate names/carriers/values differ from current root specification')
+  return True
+ 
+-def runtime_with_native_counts(runtime,native_review,public,capture):
++def runtime_with_native_counts(runtime,native_review,public,capture,evidence_adoption):
+  """Copy six verified native counts into an otherwise unchanged service view."""
+  need(runtime.get('schema')=='Theory402CandidateRuntimeAdmissionReview-v1'and runtime.get('status')=='PASS','Unexpected checked-service runtime review')
+- need(native_review.get('schema')=='Theory402NativeAPIReview-v1'and native_review.get('status')=='PASS','Unexpected separate native review')
++ need(native_review.get('schema')=='Theory402NativeAPIReview-v2'and native_review.get('status')=='PASS','Unexpected separate native review')
++ native_bridge(read,pin,evidence_adoption,runtime,native_review,capture)
+  for value,label in [(runtime,'runtime'),(native_review,'native review'),(public,'actual public')]:zero(value,label)
+  need(native_review['frozen_configuration']==capture['current_search']and native_review['frozen_manual']==capture['current_manual'],'Native review opening capture differs')
+- need(native_review['new_service_contracts']==runtime['reviewed_contracts'],'Native and service reviews select different contracts')
++ need(evidence_adoption['roles']['runtime']==pin('campaign-code/theory402/review-runtime/review-v1.json'),'Native/service bridge lacks exact sealed runtime')
+  expected=dict(new_native_rules=0,new_native_interfaces=0,
+   inherited_Source_rules=capture['native_rules'],inherited_Source_interfaces=capture['native_interfaces'],
+   current_entrypoint_rule_union=capture['current_entrypoint_rule_union'],current_entrypoint_interface_union=capture['current_entrypoint_interface_union'])
+@@ -203,7 +205,7 @@
+ 
+ def qualified_coverage_counts(q,coverage,qualified,historical,opening,lifecycle,admission):
+  """Reconstruct actual occurrence partitions; bindings are not context counts."""
+- need(q.get('schema')=='Theory402CoverageCountSemanticsQualification-v1'and q.get('status')=='PASS','Unexpected coverage count qualification')
++ need(q.get('schema')=='Theory402CoverageCountSemanticsQualification-v2'and q.get('status')=='PASS','Unexpected coverage count qualification')
+  need(q.get('root_adjudicated')is True and q.get('adjudicated_by')=='root','Root count qualification required')
+  zero(q,'count qualification');zero(coverage,'historical coverage');zero(qualified,'qualified coverage')
+  need(q.get('all_rows_and_mathematical_claims_unchanged')is True and q.get('root_adoption_status_qualified')is True,'Qualification must preserve mathematics and resolve adoption metadata')
+@@ -218,7 +220,8 @@
+  for key,source in mapping.items():need(type(q.get(key))is int and q[key]==counts[source],'Count qualification disagrees with actual occurrence partition: '+key)
+  old_header={k:coverage[k]for k in ('active_contexts','completed_input_contexts')}
+  corrected=dict(active_contexts=counts['opening_investigated_contexts'],completed_input_contexts=counts['inherited_completed_contexts'])
+- need(q['old_incorrect_header']==old_header and q['corrected_investigation_header']==corrected,'Coverage header qualification differs')
++ need(q['original_investigation_header']==old_header and q['qualified_investigation_header']==corrected,'Coverage header qualification differs')
++ need(q['header_correction_required']is (old_header!=corrected),'Count qualification invents or hides a header correction')
+  expected=dict(coverage)
+  expected.update(corrected)
+  expected.update(root_adoption_required=False,original_coverage=q['coverage'],
+@@ -258,7 +261,7 @@
+  return dict(scoped_records=record_count,checked_services_total=service_count,inherited_checked_services=capture['previous_checked_service_count'],new_checked_services=contract['new_checked_services'],native_rules=source[0],native_interfaces=source[1],current_entrypoint_rule_union=union[0],current_entrypoint_interface_union=union[1],new_native_rules=contract['new_native_rules'],new_native_interfaces=contract['new_native_interfaces'],work_count=len(work_numbers),coordinate_count=coordinate_count)
+ 
+ def trajectory_check(t):
+- return current_trajectory_check(t)
++ return trajectory_v2_check(t,read,pin)
+ 
+ def work_manifest_check(manifest,previous_manifest_pin,work_numbers):
+  """Campaign work manifests append by exact parent pin, without duplicating old rows."""
+@@ -309,9 +312,10 @@
+  admitted,_,_,_=load_checked(str(R/'search-current.json'));need(admitted==rows,'Actual public qualified service loader differs')
+  from native_admission_v1 import validate_native
+  native=validate_native(contract);need(native is None,'This closure supports zero new native additions')
++ evidence_adoption=load_adoption(read,pin);need(contract['publication_evidence_adoption']==pin(ADOPTION),'Closure must consume the exact root evidence adoption')
+  runtime=read('campaign-code/theory402/review-runtime/review-v1.json');need(runtime['status']=='PASS','Fresh runtime review failed');checked_pin_tree(runtime)
+- native_review=read('campaign-code/theory402/review-runtime/native-api-review-v1.json');checked_pin_tree(native_review)
+- runtime_count_view=runtime_with_native_counts(runtime,native_review,public,capture)
++ native_review=read('campaign-code/theory402/review-runtime/native-api-review-v2.json');checked_pin_tree(native_review)
++ runtime_count_view=runtime_with_native_counts(runtime,native_review,public,capture,evidence_adoption)
+  need(public.get('current_configuration')==pin('theory402-search-current-v1.json')and public.get('current_manual')==pin('theory402-search-manual-v1.md'),'Actual final public review must pin current config/manual')
+  need(public.get('native_entrypoint')==cfg['entrypoint']and public.get('current_entrypoint_rule_union')==capture['current_entrypoint_rule_union']and public.get('current_entrypoint_interface_union')==capture['current_entrypoint_interface_union'],'Postactivation public native route observations missing')
+  nativecalls=public.get('native_invocations',[]);need(nativecalls and all(x['passed']is True for x in nativecalls),'Actual postactivation native invocations missing/failed')
+@@ -323,7 +327,7 @@
+  work_manifest=read('theory402-work-evidence-manifest-v1.json');work_manifest_check(work_manifest,capture['previous_work_manifest'],worknums);checked_pin_tree(work_manifest['parent'])
+  effort=read(effort_path());zero(effort,'effort');need(effort['status']=='PASS','Effort failed');frac=Fraction(effort['protected_fraction']);need(frac==Fraction(str(effort['protected_implementation_units']))/Fraction(str(effort['total_substantive_units']))and frac>=Fraction(1,4),'Protected implementation below25% or arithmetic differs')
+  halo=read('halo-deltas/theory402/manifest.json');need(set(halo['clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}and halo['hard_gates_closed']==0,'Halo/gate authority changed')
+- trajectory=read('campaign-code/theory402/review-runtime/trajectory/evaluation-v1.json');tc=trajectory_check(trajectory)
++ trajectory=read('campaign-code/theory402/review-runtime/trajectory/evaluation-v2.json');tc=trajectory_check(trajectory)
+  portfolio=read(role('successor_portfolio'));tests=portfolio['tests'];opening=read_pinned(R,opening_scope['complete_inputs']['portfolio']);oldtests=opening['tests'];oldids={t['id']for t in oldtests};carried={i for t in tests for i in t['predecessor_test_ids']}
+  need(len(tests)==len({t['id']for t in tests})==portfolio['counts']['total_tests'],'Successor test identity count differs')
+  need(len(oldids)==b['counts']['mandatory_tests']and oldids<=carried,'Inherited test identity dropped')
+@@ -350,7 +354,7 @@
+  frontier=read('discovery-frontier/manifest-v'+str(capture['next_manifest_version'])+'.json');need(frontier['event_prefix']==b['ledger_prefix'],'Opening manifest prefix differs')
+  need(subprocess.run(['git','merge-base','--is-ancestor',b['repository_commit'],'HEAD'],cwd=R).returncode==0,'Baseline not ancestor')
+  sizes=put(D+'final-artifact-size-check-v1.json',artifact_sizes(b['repository_commit']))
+- paths=dict(baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json.gz',qualified_coverage=D+'complete-receiver-coverage-v2.json.gz',count_semantics_qualification=D+'count-semantics-qualification-v1.json',context_count_helper='campaign-code/theory402/review-publication/derive_context_counts_v1.py',native_review='campaign-code/theory402/review-runtime/native-api-review-v1.json',service_runtime_review='campaign-code/theory402/review-runtime/review-v1.json',local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory402-scoped-math-publication-v1.json',search='theory402-search-current-v1.json',manual='theory402-search-manual-v1.md',checked_services='atlas-deltas/theory402/checked-source-services-v1.json',source_context='theory402-source-context-manifest-v1.json',works='theory402-work-evidence-manifest-v1.json',halo='halo-deltas/theory402/manifest.json',trajectory='campaign-code/theory402/trajectory/manifest-v1.json',trajectory_evaluation='campaign-code/theory402/review-runtime/trajectory/evaluation-v1.json',successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=review_path,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)),closure_receipt_helper='campaign-code/theory402/publication-engineering/closure_receipt_views_v1.py',exact_binding_closure_helper='campaign-code/theory402/closure-extension/whole_binding_closure_v1.py')
++ paths=dict(publication_evidence_adoption=ADOPTION,publication_evidence_helper='campaign-code/theory402/publication-prep/publication_evidence_v1.py',baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json.gz',qualified_coverage=D+'complete-receiver-coverage-v2.json.gz',count_semantics_qualification=D+'count-semantics-qualification-v1.json',context_count_helper='campaign-code/theory402/review-publication/derive_context_counts_v1.py',native_review='campaign-code/theory402/review-runtime/native-api-review-v2.json',service_runtime_review='campaign-code/theory402/review-runtime/review-v1.json',local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory402-scoped-math-publication-v1.json',search='theory402-search-current-v1.json',manual='theory402-search-manual-v1.md',checked_services='atlas-deltas/theory402/checked-source-services-v1.json',source_context='theory402-source-context-manifest-v1.json',works='theory402-work-evidence-manifest-v1.json',halo='halo-deltas/theory402/manifest.json',trajectory='campaign-code/theory402/trajectory/manifest-v1.json',trajectory_evaluation='campaign-code/theory402/review-runtime/trajectory/evaluation-v2.json',successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=review_path,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)),closure_receipt_helper='campaign-code/theory402/publication-engineering/closure_receipt_views_v1.py',exact_binding_closure_helper='campaign-code/theory402/closure-extension/whole_binding_closure_v1.py')
+  out=dict(schema='Theory402CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',automatic_promotions=0,baseline_commit=b['repository_commit'],ledger_events=con['closing_events'],current_library=pub['cumulative_reviewed_records'],current_scoped=pub['cumulative_scoped'],current_pending=pub['cumulative_pending'],source_actions=b['counts']['source_actions'],successor_tests=len(tests),successor_contexts=b['counts']['contexts'],successor_active_contexts=con['successor_active_contexts'],opening_binding_investigations=b['counts']['bindings'],context_semantics_counts=context_semantics,paper_execution_fraction=str(frac),all_individual_artifacts_under100MB=True,final_size_check=sizes,coverage_authority='Receiver-specific prospective investigations and literal residuals; not independent proofs or broad closures.',goal_complete=False,enclosing_goal_still_active=True,requested_campaign_count=opening_scope['opening_evidence']['requested_campaign_count'],successor_campaign=NEXT)
+  for part in (partition,counts,pc,tc,{k:pin(p)for k,p in paths.items()}):
+   need(not(out.keys()&part.keys()),'Duplicate closure report keys');out.update(part)
+@@ -392,7 +396,7 @@
+ 
+ def missing():
+  from input_versions_v1 import MAP,conventional_paths
+- paths=[BASELINE,MAP,D+'publication-contract-v1.json',D+'continuity-conservation-v1.json',D+'official-closure-check-v1.json',D+'official-successor-check-v1.json',D+'local-binding-completion-v1.json',LOCAL_REVIEW,PUBLIC,D+'count-semantics-qualification-v1.json',D+'complete-receiver-coverage-v2.json.gz','campaign-code/theory402/review-runtime/native-api-review-v1.json',SUCCESSOR,'theory402-scoped-math-publication-v1.json','theory402-search-current-v1.json','theory402-search-manual-v1.md']
++ paths=[BASELINE,MAP,D+'publication-contract-v1.json',D+'continuity-conservation-v1.json',D+'official-closure-check-v1.json',D+'official-successor-check-v1.json',D+'local-binding-completion-v1.json',LOCAL_REVIEW,PUBLIC,D+'count-semantics-qualification-v1.json',D+'complete-receiver-coverage-v2.json.gz','campaign-code/theory402/review-runtime/native-api-review-v2.json',SUCCESSOR,'theory402-scoped-math-publication-v1.json','theory402-search-current-v1.json','theory402-search-manual-v1.md']
+  if(R/MAP).exists():paths += [r['path']for r in read(MAP)['inputs'].values()]
+  else:paths += list(conventional_paths().values())
+  return dict(schema='Theory402ClosureMissingInputs-v1',status='GUIDANCE-NOT-VALIDATION',missing=[p for p in paths if not(R/p).exists()],required_public_schema='public_review_counts and postactivation native checks in the actual closure implementation',automatic_promotions=0,repository_writes=0)

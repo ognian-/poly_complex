@@ -1,0 +1,136 @@
+{
+  "automatic_promotions": 0,
+  "pins": [
+    {
+      "bytes": 70091,
+      "path": "theory401-search-current-v1.json",
+      "sha256": "3a549a4f20789f04d689250bdc91e23fec7fd33ba6489aeecf7ca0d5962982ef"
+    },
+    {
+      "bytes": 22541,
+      "path": "theory401-search-manual-v1.md",
+      "sha256": "8ef705c3ac871b6bd412059234063a4c1809c6838c534634c0ef8529c2cd8c55"
+    },
+    {
+      "bytes": 3532,
+      "path": "campaign-code/theory402/review-runtime/native_v1.py",
+      "sha256": "da1c466084b60db137c6ec0ffe50ac220379d7256da1b23de4926bd8fc834f70"
+    },
+    {
+      "bytes": 8264,
+      "path": "apoly/current_atlas_search_389.py",
+      "sha256": "1bcfa7ce07220204abad301e2371a9cf5ac40ab785b9599259ebd4c93c4808e4"
+    },
+    {
+      "bytes": 10167,
+      "path": "apoly/policy_bound_search_393.py",
+      "sha256": "d9456d9a0c71d97dfa4e07d26cbbf248f4b3c6f6decc1fd79ff172f095c035ba"
+    },
+    {
+      "bytes": 6164,
+      "path": "apoly/theory389_interval_native.py",
+      "sha256": "d6df77a49b14b9c5a4844f765ce50f839e722abb6653db567a5772e30e841bf1"
+    },
+    {
+      "bytes": 223,
+      "path": "campaign-code/theory389/root/native-probes/positive-given-v1.json",
+      "sha256": "591430b31e7b5b656fbc3706437bccad4080d9995e478a815623ae52afd759db"
+    },
+    {
+      "bytes": 76,
+      "path": "campaign-code/theory389/root/native-probes/positive-request-v1.json",
+      "sha256": "e54cdefde7ac7e73f2a399f9adb6a77bdb9084ac79810488cf55b6ed5dfa71b8"
+    },
+    {
+      "bytes": 544,
+      "path": "campaign-code/theory389/root/native-probes/positive-goal-v1.json",
+      "sha256": "aebee6356cc8daa2c957a25672adc6f681a295746bf5a7cc5a8c1642b08cdb16"
+    }
+  ],
+  "reason": "New separately callable contract must retain native authority/count boundary; changed current402 reviewer and frozen401 live snapshot.",
+  "schema": "Theory402NativeProbeSuite-v1",
+  "tasks": [
+    {
+      "command": [
+        "./campaign-code/theory361/run-python.sh",
+        "apoly/current_atlas_search_389.py",
+        "--config",
+        "theory401-search-current-v1.json",
+        "info"
+      ],
+      "id": "current-info"
+    },
+    {
+      "command": [
+        "./campaign-code/theory361/run-python.sh",
+        "-c",
+        "import sys,json;sys.path.insert(0,'apoly');from theory389_interval_native import engine;e=engine([]);print(json.dumps({'rules':len(e._rules),'interfaces':len(e._interfaces)}))"
+      ],
+      "id": "supporting-engine-counts"
+    },
+    {
+      "command": [
+        "./campaign-code/theory361/run-python.sh",
+        "apoly/current_atlas_search_389.py",
+        "--config",
+        "theory401-search-current-v1.json",
+        "interfaces",
+        "--given",
+        "campaign-code/theory389/root/native-probes/positive-given-v1.json",
+        "--output-sort",
+        "DirichletInterval388"
+      ],
+      "id": "interfaces"
+    },
+    {
+      "command": [
+        "./campaign-code/theory361/run-python.sh",
+        "apoly/current_atlas_search_389.py",
+        "--config",
+        "theory401-search-current-v1.json",
+        "native",
+        "--given",
+        "campaign-code/theory389/root/native-probes/positive-given-v1.json",
+        "--request",
+        "campaign-code/theory389/root/native-probes/positive-request-v1.json",
+        "--goal",
+        "campaign-code/theory389/root/native-probes/positive-goal-v1.json",
+        "--execute",
+        "--reviewer",
+        "Theory402-runtime-review",
+        "--evidence",
+        "campaign-code/theory389/root/native-composition-admission-v1.json",
+        "--checker-budget",
+        "3",
+        "--max-steps",
+        "3"
+      ],
+      "id": "native-budget-3"
+    },
+    {
+      "command": [
+        "./campaign-code/theory361/run-python.sh",
+        "apoly/current_atlas_search_389.py",
+        "--config",
+        "theory401-search-current-v1.json",
+        "native",
+        "--given",
+        "campaign-code/theory389/root/native-probes/positive-given-v1.json",
+        "--request",
+        "campaign-code/theory389/root/native-probes/positive-request-v1.json",
+        "--goal",
+        "campaign-code/theory389/root/native-probes/positive-goal-v1.json",
+        "--execute",
+        "--reviewer",
+        "Theory402-runtime-review",
+        "--evidence",
+        "campaign-code/theory389/root/native-composition-admission-v1.json",
+        "--checker-budget",
+        "2",
+        "--max-steps",
+        "3"
+      ],
+      "id": "native-budget-2"
+    }
+  ]
+}

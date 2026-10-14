@@ -1,0 +1,9 @@
+from sage.all import *
+from pathlib import Path
+import json,gzip
+D=Path(__file__).parent;s=Path('campaign-code/theory386/integral-history/work2_metric_v1.py').read_text();ns={'__file__':__file__};exec(s[:s.index('out=[]')],ns);A,Ar,rows=[ns[k]for k in ['A','Ar','rows']];w=vector(QQ,[1+QQ(i%3)/5 for i in range(324)]);B=Ar*matrix.diagonal(w);P=PolynomialRing(QQ,'t');z=json.load(open(D/'work2-secondary-branch-v1.json'));wall=QQ(967600)/347;period=vector(P,[P(q)for q in z['full85_periods']]);R=P(z['radius']);E=P(z['energy']);old=json.load(gzip.open('campaign-code/theory395/integral-history/work2-all1170-v1.json.gz','rt'));gaps=[]
+oldradius=QQ(old['primary_radius']);
+for q in old['all_secondary_results']:
+ u=vector(QQ,q['scaled_minimizer']);l=vector(QQ,q['equality_multipliers']);g=2*u+B.transpose()*l;mus=[-sg*g[i]for i,sg in q['active_bounds']];lower=QQ(q['energy'])-sum(l[k]*(period[i](wall)-period[i](1170))for k,i in enumerate(rows))-sum(mus)*(R(wall)-oldradius);gap=lower-E(wall);gaps.append({'index':q['index'],'lower_energy':str(lower),'gap_over_newwinner':str(gap)})
+assert all(QQ(g['gap_over_newwinner'])>0 for g in gaps)
+out={'schema':'Theory402Work2TrueWallSecondaryComparison-v1','wall':str(wall),'old81sector_energy_lower_bounds':gaps,'all_old81_strictly_above_newwinner':True,'new81_competing_sector_gaps':'work2-secondary-branch-v1.json/all80_supporting_secondary_gaps','conclusion':'The newsecondarybranch is globallyuniquefromtheclosedtrueprimarysectorwall throughitsfirstfixedsectorKKTwall; allnew81sectors andallold81sectors arecompared attheswitch. Intermediateoutsideprimary dualgaps arestrict.','automatic_promotions':0};(D/'work2-wall-secondary-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('DONE old81exactwallgaps min',min(QQ(g['gap_over_newwinner'])for g in gaps),flush=True)

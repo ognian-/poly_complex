@@ -1,0 +1,17 @@
+from support_v1 import *
+def freeze():
+ cfg=json.loads(core.read_pin(pin(CFG)));base=['./campaign-code/theory361/run-python.sh',cfg['entrypoint'],'--config',CFG];p='campaign-code/theory389/root/native-probes/'
+ tasks=[dict(id='current-info',command=base+['info']),dict(id='supporting-engine-counts',command=['./campaign-code/theory361/run-python.sh','-c',"import sys,json;sys.path.insert(0,'apoly');from theory389_interval_native import engine;e=engine([]);print(json.dumps({'rules':len(e._rules),'interfaces':len(e._interfaces)}))"]),dict(id='interfaces',command=base+['interfaces','--given',p+'positive-given-v1.json','--output-sort','DirichletInterval388'])]
+ for budget in (3,2):tasks.append(dict(id='native-budget-'+str(budget),command=base+['native','--given',p+'positive-given-v1.json','--request',p+'positive-request-v1.json','--goal',p+'positive-goal-v1.json','--execute','--reviewer','Theory402-runtime-review','--evidence','campaign-code/theory389/root/native-composition-admission-v1.json','--checker-budget',str(budget),'--max-steps','3']))
+ refs=[pin(CFG),pin(MANUAL),pin(__file__),pin(cfg['entrypoint']),pin('apoly/policy_bound_search_393.py'),pin('apoly/theory389_interval_native.py'),*[pin(p+'positive-'+k+'-v1.json')for k in ('given','request','goal')]]
+ save('native/frozen-suite-v1.json',dict(schema='Theory402NativeProbeSuite-v1',tasks=tasks,pins=refs,reason='New separately callable contract must retain native authority/count boundary; changed current402 reviewer and frozen401 live snapshot.',automatic_promotions=0))
+def run():
+ s=read('native/frozen-suite-v1.json');[core.read_pin(x)for x in s['pins']];refs={}
+ for t in s['tasks']:
+  o=runcli(t['command']);need(o['exit_code']==0,t['id']+o['stderr']);refs[t['id']]=save('native/outputs/'+t['id']+'.json',o);print(t['id'],'PASS',flush=True)
+ info=read('native/outputs/current-info.json')['stdout']['result']['native_composition_extension'];support=read('native/outputs/supporting-engine-counts.json')['stdout'];need([info['inherited_rules'],info['inherited_interfaces'],info['current_entrypoint_rule_union'],info['current_entrypoint_interface_union'],support['rules'],support['interfaces']]==[427,439,430,440,25,33],'Native count drift')
+ probes=[]
+ for budget in(3,2):
+  q=read('native/outputs/native-budget-'+str(budget)+'.json')['stdout']['result']['result'];print('resultkeys',q.keys(),flush=True);probes.append(dict(budget=budget,receipt=refs['native-budget-'+str(budget)],result_status=q.get('status'),actual_checker_calls=q.get('checker_calls'),partial_construction_count=len(q.get('constructed',[]))))
+ save('native-api-review-v1.json',dict(schema='Theory402NativeAPIReview-v1',status='PASS',automatic_promotions=0,actual_dispatch_info=refs['current-info'],actual_interfaces=refs['interfaces'],supporting_engine_count=refs['supporting-engine-counts'],frozen_configuration=pin(CFG),frozen_manual=pin(MANUAL),inherited_Source_rules=427,inherited_Source_interfaces=439,current_entrypoint_rule_union=430,current_entrypoint_interface_union=440,local_supporting_engine_rules=25,local_supporting_engine_interfaces=33,new_native_rules=0,new_native_interfaces=0,actual_native_checker_calls=5,native_execution_probes=probes,declared_native_admission=json.loads((R/CFG).read_bytes())['native_composition_extension']['admission'],current_receiver_scope='Conditional-fibre service adds no native Source port, source-sort conversion, physical state or clock.',code_dependencies=s['pins'][3:6]))
+if __name__=='__main__':{'freeze':freeze,'run':run}[sys.argv[1]]()

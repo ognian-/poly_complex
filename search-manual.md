@@ -1,161 +1,176 @@
-# Search operator manual — Theory404 reviewed frontier
+# Search operator manual — Theory405 reviewed frontier
 
 Use `apoly/current_atlas_search_389.py` with `search-current.json`, frozen as
-`theory404-search-current-v1.json`. The reviewed library has2130 records:
-1885 scoped results and245 historical questions. Theory404 adds89 scoped
-records and four separately callable services, bringing the registry to220.
-Written mathematics, callable checks and native composition have distinct
-authority. Automatic promotions remain zero. Source retains427 rules and439
-interfaces; the dispatcher union is430/440 and its supporting engine is25/33.
-There are no new native rules or interfaces.
+`theory405-search-current-v1.json`. The reviewed library has 2219 records:
+1974 scoped results and 245 historical questions. Theory405 adds
+89 scoped records and 5 separately callable services,
+bringing the registry to 225. Written mathematics, callable checks and
+native composition retain different authority. Automatic promotions are zero.
+Retained Source has 427 rules and 439 interfaces; the dispatcher union is
+430/440 and its supporting engine is 25/33. There are no new native rules or
+interfaces in this campaign.
 
-All63 broader parents and15 standing benchmark hard gates remain open. The
-complete pass preserves2302 pending bindings on563 facets,128 completed inputs,
-and5353 contexts:5171 pending and182 completed. The nine new discussion bindings
-extend the inherited2293. Completed construction components become inputs;
-none of the compound original binding predicates is declared wholly closed.
+All 63 broader parents and 15 standing benchmark hard gates remain open.
+The complete pass preserves 2302 pending bindings on 563 facets, 128 completed
+inputs and 5353 contexts (5171 pending and 182 completed). The successor carries
+420 discovery questions with 2195 consumer pairs and 104 active source records
+with 332 consumer pairs. These are the active frontier's source obligations,
+not the size of the full literature corpus. Completed components become
+inputs; compound original predicates are not silently shortened.
 
 ```bash
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py info
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t404-geometry-88 --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t404-original-pham-marking-period --reviewed-only --limit 1
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t404-integral-history-01 --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t405-original-pham-kernel-projector --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t405-geometry-88 --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query t405-integral-history-01 --reviewed-only --limit 1
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query "Work2 Cayley Menger metric" --reviewed-only --limit 4
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query "period reconstruction annihilator quartic Movasati" --reviewed-only --limit 4
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py query "conic Poincare original marking" --reviewed-only --limit 4
 python3 apoly/corpus_card_search.py "Cantor wavelet conditional expectation" --limit 4
 python3 apoly/corpus_card_search.py "Pham cycles" --library literature/october-2026-high-value --limit 2
-python3 -B apoly/checked_source_service_qualified.py list --query t404
+python3 -B apoly/checked_source_service_qualified.py list --query t405
 ```
 
 Reviewed retrieval checks pinned evidence and mandatory qualifications. Exact
-record and parent addresses take priority. Default lexical overlap uses the
-whole qualified record and stable ID ties; repeated guard text can dominate
-generic terms. A broad-query miss is bounded by query, view and limit. Exact
-IDs are available in the current record manifest. Current qualified fields
-govern a claim; original candidates preserve previous wording and corrections.
-A source card or written result is not automatically an executable construction.
+record and parent addresses take priority. Default lexical overlap scans the
+qualified record with stable ID ties; repeated guard text can dominate broad
+queries. A miss is bounded by query, view and limit. Current qualified fields
+govern a claim, while original candidates and earlier selections preserve
+historical wording. Source cards and written results are not automatically
+executable constructions.
 
-Reviewed queries are bounded to4096 characters. Corpus queries are nonempty,
-at most1000 characters, with limits1..16. Exact arXiv matching applies to
-mechanism cards; paper leads remain lexical. The mirror `../poly-assist` is
-read-only. Use the reviewed-only recipes above for the current written atlas;
-retained Source execution requires its separate explicit policy view.
+Reviewed queries are bounded to 4096 characters. Corpus queries are nonempty,
+at most 1000 characters, with limits 1 through 16. Exact arXiv matching applies
+to mechanism cards; paper leads remain lexical. The mirror `../poly-assist`
+is read-only. The source historically labelled `schur-2609.34751` is actually
+Shi--Sui's hyperbolic p-convex Plateau paper and cannot support Schur/Porteous
+claims; its current source qualification records the withdrawal. Independent
+mathematical proofs retain their own authority.
 
 Current mathematical entry points:
 
-- **Geometric compiler:** eight actual section conics now supply all sixteen
-  missing divisor products. The full forty-dimensional rational equation
-  constructor checks all134 coordinates under either expressly named Poincare
-  sign convention on the fixed generic K3 product. The old unspecified sign,
-  original Betti marking, integral saturation and general reconstruction remain
-  separate obligations. Graph coefficients have explicit field bindings.
-- **Original marking:** an exact rank-four Gauss Manin system, signed Beta
-  normalization and certified original-path transport give genuine Pham periods.
-  A nonzero original cycle has a checked correspondence image-period square.
-  This uses the same correspondence identity, not independent target integration.
-  The exact rational4-by16 matrix, algebraic kernel, invariant blocks, integral
-  glue and family monodromy remain. The conics also yield a genus-one pencil;
-  section, Jacobian comparison and cubic equations are next operands.
-- **Octic and deformation:** the degree64 map now has an explicit resolution
-  with final exceptional multiplicity two and48608 added H4 dimensions. Its
-  full24 marked class columns remain. Relative cycle existence from Theory296
-  is preserved; Theory294's quartic ambiguity is still relevant to effectivity.
-  The same nonzero kernel has a seven-parameter fixed-X family, ext1>=7 and
-  ext2>=156; full semiregularity still fails. A smooth special fibre has84
-  Hodge directions and needs its own constructor.
-- **Work2 and objects:** the original minimizer continues from H2 approximately
-  7151.4357134 to H3 approximately9244.830385 with all324 coordinates,85 marks
-  and81 sectors. A dual cubical extension of the actual L81 preserves six cup
-  classes. It does not yet identify the original84 higher marks. A real integral
-  filling implements the source correction bound5/2. Original DPP averages
-  obstruct a selfadjoint chain extension under the unchanged metric.
-- **Groups and fold:** actual Q8 H2 has rank9, free coinvariants Z^3 and Tate
-  H0=Z/2+Z/2+Z/8; coefficient-one transgression remains. Signed LEFT degree15
-  has a saturated first-map image of rank389 and relation rank616, without a
-  second-map claim. An actual single-head machine executes shared signed
-  rational x*y+x; original seven-rule lowering, EML and physical clocks remain.
-- **RDIC, Cantor–Haar and analytic comparisons:** full AF stage expectations
-  now exhaust L2 and give a strongly continuous UCP hierarchy; its old scalar
-  boundary, Gamma/Pearson–Bellissard rate and action comparisons remain.
-  Work2 uniformization has the original rate122/5. A GKSL extension preserves
-  that classical generator but the old M6 range remains noninvariant. Actual
-  period quadrature improves bounds at equal final cell count, with no equal
-  computational-cost claim. Whole-law Stein/Thorin bounds, geometric full-tail
-  conditioning and distinct CIR clocks retain original realization guards.
-- **Benchmark connections:** the moment carrier has a global seven-field
-  normal frame, still missing its physical7-by5 insertion and six responses.
-  Actual A5 CM inertia has2*3^n-1 torsion orbits. Ordinary W3 gives
-  Z27+Z9^2+Z3^6 with explicit F,R,V. Positive Tor vanishes in the specified
-  Frobenius direct colimit; inverse Witt/Nygaard and solid completion remain.
-  CM15, CM19, cubic and Hermitian tests retain their bounded producer guards.
+- **Original marking and compiler:** actual symmetries and certified elliptic
+  periods determine the original integral C4x16, algebraic kernel12 and rank4
+  projector. C(K), C(T) and C-transpose(W) have exact image indices 27, 6912
+  and 3. The new restricted original64 tensor adapter returns signed projective
+  cycle ideals and checks every input class coordinate. Named divisor columns,
+  full compact134 comparison, compact gluing and family marking remain.
+- **Conics, deformation and octics:** an actual rational function supplies the
+  genus-one pencil. A smooth CM fibre has a recursive proper-cycle84 portfolio,
+  still needing expanded saturated ideals and coefficient-cover specialization.
+  Keeping the same full graph with fixed donor obstructs nonzero K3 deformation;
+  the old three Cech lifts have a different receiver. The octic inverse ideal
+  has exceptional valuations (1,1,4), so refined excess corrections are needed
+  for its 24 original marked columns. Relative cycle existence stays an input.
+- **Work2 and objects:** the next phase ends at H4 approximately
+  10714.838754078639; exact sectors and a 27-element integral filler orbit are
+  checked. The actual 43-cell torus block has an integral coassociative diagonal.
+  Four DPP averages extend to rational chain projections preserving six cup
+  classes up to coboundaries. Original attachments, integral/pointwise cup
+  comparison and the physical cable domain remain distinct.
+- **Groups and fold:** the actual Q8 homology module is a permutation module.
+  Its positive cohomology transfers to the cohomological LHS row through the
+  explicit integral dual/UCT adapter; H0 and differentials remain. Signed first
+  syzygies have integral generation in every degree at least six. The corrected
+  finite source machine executes the full 81-state integer count DAG through
+  depth eight from literal blank-negative-tape initialization. Rational output
+  normalization remains host-side, and the original recorder is not compiled.
+- **RDIC, Cantor–Haar and analysis:** the canonical AF matching fails the
+  stronger scalar expectation square. Nested finite-entropy production is
+  finite at every positive time; finite initial production and nonnested PF
+  comparisons remain. The CIR joint clock transform retains dependence.
+  Thorin local identification, a measurable initialized-event adapter and a
+  smooth positive state injection give distinct usable pieces, with measured
+  generator defects. Eight geometric period comparisons favor adaptation at
+  equal primitive evaluation counts, without an equal-wall-time claim.
+- **Other benchmark operands:** the declared Hamiltonians have an explicit
+  seven-by-five normal adapter of rank four; original physical and Floer maps
+  remain. The conductor retains the nontrivial Poincare E2 jet. Actual M/2 has
+  Hermitian norm nine and a two-saturated rational plane, without full Hom or
+  isogeny equations. The finite two-primary Abel-Jacobi target is nonzero.
+  Ordinary W4, A5's degree-nine jet and a nilpotent-preserving flat root tower
+  retain their finite guards; derived Nygaard and solid-limit bridges remain.
 
-The four new services use the strict qualified dispatcher:
+The five new services use the strict qualified dispatcher:
 
 ```bash
-python3 -B apoly/checked_source_service_qualified.py execute t404-k3-full40-signed-projective-ideal-constructor --input campaign-code/theory404/review-runtime/service-inputs/geometry-positive.json
-python3 -B apoly/checked_source_service_qualified.py execute t404-actual-af-resolvent --input campaign-code/theory404/review-runtime/service-inputs/af-positive.json
-python3 -B apoly/checked_source_service_qualified.py execute t404-shared-signed-rational-machine --input campaign-code/theory404/review-runtime/service-inputs/machine-changed.json
-python3 -B apoly/checked_source_service_qualified.py execute t404-original-pham-period --input campaign-code/theory404/review-runtime/service-inputs/period-positive.json
+python3 -B apoly/checked_source_service_qualified.py execute t405-actual-joint-cir-transform --input campaign-code/theory405/review-runtime/service-inputs/cir-positive.json
+python3 -B apoly/checked_source_service_qualified.py execute t405-actual-hermitian-half-map --input campaign-code/theory405/review-runtime/service-inputs/hermitian-positive.json
+python3 -B apoly/checked_source_service_qualified.py execute t405-original-work2-binary-filter-machine --input campaign-code/theory405/review-runtime/service-inputs/machine-changed.json
+python3 -B apoly/checked_source_service_qualified.py execute t405-original-pham-decomposition --input campaign-code/theory405/review-runtime/service-inputs/decomposition-positive.json
+python3 -B apoly/checked_source_service_qualified.py execute t405-original-transcendental-ideal-constructor --input campaign-code/theory405/review-runtime/service-inputs/tensor-positive.json
 ```
 
-The full40 service accepts exact bounded rational coordinates in its declared
-geometric marking; a label is a precondition, not a computed Pham adapter. It
-returns signed rational cycles, not necessarily one effective subscheme. The AF
-service accepts depths1..4 and specified positive nondecreasing rational rates;
-its Hilbert trace is distinct from normalized algebra trace. The machine accepts
-the fixed DAG and bounded integer register encoding, with unary resource cost.
-The period service accepts sixteen bounded integers in the original complement.
-A nonzero certified holomorphic period excludes a divisor Hodge class; an
-enclosure containing zero remains unresolved. No numeric rationality or full
-algebraic-kernel recognition is performed. Inspect both dispatcher and nested
-status. Duplicate keys, nonfinite numbers and wrong receivers are rejected.
+Use each exact request schema, receiver and branch. The decomposition service
+accepts 16 integers of absolute value at most one million. The tensor service
+accepts a 16-by-4 exact rational matrix with bounded numerators and denominators,
+requires PiB=B and the specified two-dimensional Hodge-map condition, and
+rejects a non-Hodge residual. Its signed cycles need not be one effective
+subscheme. The full40 backend's historical `original_Betti` boundary describes
+that backend alone; the outer adapter supplies and verifies the restricted
+original64 comparison. It does not supply full original134 input.
 
-All216 inherited services keep their contracts. The frozen
-[Theory403 manual](theory403-search-manual-v1.md) records their limits. In
-particular its old24-output geometry service remains historical and partial;
-use the new explicitly signed full40 service for the new construction.
+The Hermitian criterion returns valid half-map recipes and pairings, not
+serialized rational map equations. The machine accepts 81 nonnegative bounded
+integer counts with positive total, an exact partition and history length
+one through eight. Its finite transition control computes integer counts;
+reference comparison and rational division are host reporting. CIR evaluates
+the same stopped conditioned path with positive ordered endpoints, not a
+substitution at the singular zero endpoint or an independent pair of clocks.
+Inspect both dispatcher and nested status. Duplicate keys, nonfinite values,
+wrong receivers and out-of-range exact inputs are rejected.
 
-The native Euler interface still takes raw `EulerRequest388`. Three checker
+All 220 inherited services retain their contracts. The frozen
+[Theory404 manual](theory404-search-manual-v1.md) records their domains. Its
+full40 geometric constructor remains the backend; its original period service
+still returns enclosures. The new exact decomposition and tensor services add
+the explicitly reviewed original-coordinate comparison rather than changing
+those old service meanings.
+
+The native Euler interface still accepts raw `EulerRequest388`. Three checker
 calls construct factors, a Beta enclosure and reciprocal; two retain a useful
-partial. Tiny shapes can exhaust a bounded grid. Shared streams retain
-dependencies. The Beta value alone does not supply a geometric cycle marking.
+partial. Tiny shapes can exhaust a bounded grid. Shared streams retain their
+dependencies. A Beta value alone does not provide a geometric cycle marking.
 
 ```bash
 ./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py interfaces --given campaign-code/theory389/root/native-probes/positive-given-v1.json --output-sort DirichletInterval388
-./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py native --given campaign-code/theory389/root/native-probes/positive-given-v1.json --request campaign-code/theory389/root/native-probes/positive-request-v1.json --goal campaign-code/theory389/root/native-probes/positive-goal-v1.json --execute --reviewer Theory404-root --evidence campaign-code/theory389/root/native-composition-admission-v1.json --checker-budget 3 --max-steps 3
+./campaign-code/theory361/run-python.sh apoly/current_atlas_search_389.py native --given campaign-code/theory389/root/native-probes/positive-given-v1.json --request campaign-code/theory389/root/native-probes/positive-request-v1.json --goal campaign-code/theory389/root/native-probes/positive-goal-v1.json --execute --reviewer Theory405-root --evidence campaign-code/theory389/root/native-composition-admission-v1.json --checker-budget 3 --max-steps 3
 ```
 
-Retained Source execution needs an explicit policy view. Prepare a fresh
+Retained Source execution requires an explicit policy view. Prepare a fresh
 nonsymlink sibling with `python3 apoly/policy_bound_search_393.py prepare
---directory SIBLING_DIRECTORY --config theory404-search-current-v1.json`, then
+--directory SIBLING_DIRECTORY --config theory405-search-current-v1.json`, then
 use `python3 apoly/policy_bound_search_393.py run --directory SIBLING_DIRECTORY
 -- COMMAND`. Existing views are not overwritten. Policy, frontend, config,
 manual and launcher are pinned. Historical live-root rejection remains.
 
-Optional current-field rankers preserve qualified rows and invoke no checker:
+Optional current-field rankers preserve qualified rows and call no checker:
 
 ```bash
-python3 -B campaign-code/theory401/search-relevance/current_field_ranker_v1.py --config theory404-search-current-v1.json --mode bm25 --question 'Work2 active sector metric chamber phase' --limit 4
-python3 -B campaign-code/theory401/search-relevance/current_field_ranker_v1.py --config theory404-search-current-v1.json --mode current-weighted --question 'conic original Pham period marking' --limit 4
+python3 -B campaign-code/theory401/search-relevance/current_field_ranker_v1.py --config theory405-search-current-v1.json --mode bm25 --question 'Work2 active sector metric chamber phase' --limit 4
+python3 -B campaign-code/theory401/search-relevance/current_field_ranker_v1.py --config theory405-search-current-v1.json --mode current-weighted --question 'conic original Pham period marking' --limit 4
 python3 campaign-code/theory393/review-runtime/statement_proposal_v1.py "integral cycle divisor pairing projector" --config search-current.json --limit 4
 ```
 
 No default ranking change is inferred. BM25 uses unweighted concatenation;
 numeric weights belong to current-weighted mode. The statement helper defaults
-to a historical configuration, so always pass the current one. A snapshot digest
-detects observed changed bytes, not an unobserved mutate-then-restore history.
-Any proposed verifier reuse must state its mutation-history contract explicitly.
+to a historical configuration, so pass the current one. Theory405's bounded
+residual router is a campaign-local callable Python prototype: its caller
+supplies five exact typed intent fields and three manually bound contracts.
+It is not the public free-text default. Its immutable copied byte-vector
+consumer has a declared closure; it does not prove atomic live-file history
+or general verifier-cache correctness. These are distinct research questions.
 
-The recurring trajectory lane contains36 typed states,72 symbolic traces,
-40 actual checker calls and four executed service families. Two symbolic
-orders have equal per-case checker allocations; each retains four useful
-partials and rejects four hostiles. Availability masks are not unseen research
-generalization, and checker count is not equal primitive arithmetic cost.
-Training ESS is zero; no learned ranking gain, model or reinforcement training
-is claimed. No-path outputs retain atlas, grammar, view, model, budget and
-reopening bounds.
+The recurring trajectory lane contains 44 states, 88 symbolic traces and
+50 actual checker calls. Five interfaces represent four executed mathematical
+families; four benchmark abstention families are also recorded. Two symbolic
+orders have identical per-case checker budgets, five useful partials and five
+hostile rejections each. A changed machine holdout is intentionally rejected
+as out of range. Availability masks are not unseen research generalization,
+and equal checker counts are not equal primitive arithmetic cost. Training ESS
+is zero; no model, learned ranking gain or reinforcement training is claimed.
+No-path outputs retain atlas, grammar, view, model, budget and reopening bounds.
 
-The complete successor is `planning/after-theory404/scope-v1.json`. Theory405
-is frozen and unopened. It preserves all literal variants, source consumers,
-discovery questions and unfinished clauses. Theory404 closes only after
+The complete successor is `planning/after-theory405/scope-v1.json`. Theory406
+is frozen and unopened. It preserves every literal variant, source consumer,
+discovery question and unfinished clause. Theory405 closes only after full
 continuity checks, actual public recipes and clean committed/pushed equality.

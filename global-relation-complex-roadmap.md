@@ -10685,3 +10685,54 @@ skeptical reconstruction, current search/runtime and typed trajectory baselines
 ran; training ESS and automatic promotions remain zero. Theory405 is unopened;
 Theory404 operational closure is established by its validation and clean-push
 receipts.
+
+## Theory405: original marked tensors to cycle equations
+
+The [Theory405 synthesis](theory405-synthesis-v1.md) publishes89 reviewed
+records and five separately callable services. The searchable library reaches
+2219 records,1974 scoped results and225 checked services. Written results,
+callable checks and native construction remain distinct; there are zero new
+native rules or interfaces and zero automatic promotions.
+
+The original Pham complement now has its actual integral C4x16, algebraic
+kernel12 and transcendental projector. Certified geometric periods and a
+positive Hodge bound uniquely recover the correspondence; independent reverse
+enumeration and exact adjoint identities support it. The restricted original64
+tensor adapter produces signed projective ideals and checks every original
+class coordinate. Named divisor columns, full compact134 comparison and
+compact/family gluing are the next missing producers. An arbitrary period
+kernel still does not prove algebraicity.
+
+The conics now provide an actual pencil function. The special CM fibre gains
+two divisors and a recursive proper-cycle84 portfolio, with expanded ideals and
+specialization pending. Fixed-donor deformation of the same full nonzero graph
+is Hodge-obstructed; moving donors and different objects remain eligible.
+The octic resolution exposes exceptional inverse-ideal excess with valuations
+(1,1,4), sharpening the effective24-class task while preserving relative
+existence. The original Cech-extension questions retain their own receiver.
+
+Work2 advances to H4 approximately10714.838754078639 with an equivariant
+integral filler orbit. The actual torus block has an integral diagonal; DPP
+averages give rational cup-compatible chain maps under a changed metric.
+The Q8 permutation module has an explicit dual/UCT cohomology adapter, and
+signed first syzygies are generated integrally in every degree at least six.
+The source machine executes the81-state integer DAG from correct blank-tape
+initialization; original recorder and physical realization remain.
+
+RDIC gains an AF conditional-square obstruction and an every-positive-time
+entropy bound; CIR joint clocks, Thorin local identification and geometric
+period adaptation retain their actual domains. Categorical-Kahler receives
+the declared Hamiltonian rank4 adapter and nontrivial conductor jet;
+discrete-Lie receives finite-building coefficient obstructions; condensed-
+perfectoid receives W4, A5 and nilpotent-preserving root operands. Their missing
+original, derived, physical and solid interfaces persist.
+
+The complete frontier preserves2302 pending pairs,128 completed inputs and
+5353 contexts. It contains420 discovery questions/2195 consumer pairs and
+104 active sources/332 consumer pairs. Fresh blind, literature, surprise,
+skeptical, runtime and trajectory lanes ran. Protected paper execution is
+132/373 estimated substantive units. Forty-four trajectory states and88 traces
+produce no training or ranking-gain claim. The [Theory406 successor](next-campaign-after-theory405-v1.md)
+is complete and unopened; its priorities preserve all89 tests and all original
+variants. Operational closure is established by validation and actual clean-
+push receipts rather than this roadmap text.

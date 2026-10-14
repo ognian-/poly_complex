@@ -10900,3 +10900,38 @@ tests and carries690 discovery groups/3559 consumers and135 sources/599
 consumers. Protected source implementation is167/542 estimated substantive
 units. All recurrent lanes ran; all15 broad benchmark gates remain open.
 Theory413 is the fourth authorized campaign; the enclosing goal remains active.
+
+
+## Theory413 — explicit mixed kernel, local inertia and recovered completions
+
+The [Theory413 synthesis](theory413-synthesis-v1.md) supplies every point of the
+actual order-36 mixed kernel, six new opposite conic sheets and 34 principal
+functions spanning a saturated rank-28 lattice on 48 divisors. Its remaining
+two relation directions, quotient equations and global marking are explicit
+successor targets. Local NS18 inertia has order three at both original-family
+parameters ±1. The same nonzero W now has a global quadratic model over the
+genus-four curve times the elliptic factor; ambient Ext and reduced obstruction
+remain. Actual Eplus second-kind cup and signed Work2 PD metric give separate
+operands for the missing geometric cochain/de Rham comparison.
+
+Work2 advances its next dual release; the original puncture-link map becomes
+a homotopy equivalence with the attaching-diagram inverse still owed. The
+physical obstruction now covers all uniformly finite polynomial velocities.
+Original continuous GEM entropy convergence, full cable memory, bounded-density
+quantum entropy, finite linear recorder and exact coupling constructions keep
+their analytic, lattice and implementation guards. CM11 complementary isogeny,
+CM15's retained sixfold targets, End(E) moment cohomology, global Poincare jets
+and corrected AS3/Witt/Nygaard inputs advance all benchmark clients without
+closing their 15 broad gates.
+
+The atlas reaches 2931 reviewed records and 255 checked services; native actions
+are unchanged. Twelve exact Theory365 predicates are recovered as completed
+historical inputs, with no new proof credit. The [complete unopened Theory414
+scope](next-campaign-after-theory413-v1.md) retains 2287 pending bindings,
+143 completed inputs, all 5353 contexts and 63 broad parents; it carries
+731 discovery identities/3798 consumers and 140 source identities/647 consumers.
+Every inherited facet received its current pass. Protected paper implementation
+is 170/568 estimated substantive units (29.93%). Fresh blind/conditioned halo,
+source/adapter/surprise, independent review and constrained trajectory lanes ran.
+The fourth campaign's closure and the enclosing batch completion are recorded
+separately, after public validation and actual clean remote verification.

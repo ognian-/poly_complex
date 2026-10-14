@@ -1,0 +1,61 @@
+{
+  "actual_admitted_request": {
+    "p": [
+      "0e10000",
+      "1"
+    ],
+    "q": [
+      "0",
+      "1"
+    ],
+    "schema": "Theory413FiniteCouplingRequest-v1"
+  },
+  "actual_execution": {
+    "case": "coupling-zero-exponent-expansion",
+    "command": [
+      "python3",
+      "-B",
+      "campaign-code/theory413/runtime/coupling_service_v1.py",
+      "--input",
+      "campaign-code/theory413/review-runtime/inputs/coupling-zero-exponent-expansion-v1.json"
+    ],
+    "elapsed_seconds": 0.061515157110989094,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "family": "coupling",
+    "passed": true,
+    "request": {
+      "bytes": 120,
+      "path": "campaign-code/theory413/review-runtime/inputs/coupling-zero-exponent-expansion-v1.json",
+      "sha256": "b195bdfbefde4fab2020553441b82c56df66452237bebddb8fba03ac13ec4ba1"
+    },
+    "status": "PASS",
+    "stderr": {
+      "bytes": 20,
+      "path": "campaign-code/theory413/review-runtime/execution-output/coupling-zero-exponent-expansion-stderr.gz",
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "stdout": {
+      "bytes": 212,
+      "path": "campaign-code/theory413/review-runtime/execution-output/coupling-zero-exponent-expansion-stdout.gz",
+      "sha256": "9e0edc786bcbc8f203b1b73c7f8057d70786f590ea2e267479019daf80e603a1"
+    }
+  },
+  "automatic_promotions": 0,
+  "constructed_numerator_bits": 33220,
+  "extreme_resource_input_executed": false,
+  "issue": "String length does not bound decimal exponent expansion. Fraction accepts scientific notation and computes powers of ten before the probability-sum test. A zero-valued scientific-notation input can pass all mathematical law guards while requesting unboundedly large intermediate work within the declared text limit.",
+  "mathematics_affected": false,
+  "python_fraction_source": {
+    "bytes": 832,
+    "path": "campaign-code/theory413/review-runtime/fraction-parser-source-excerpt-v1.txt",
+    "sha256": "68008a47a26541112686ff088520dc210df093e433cc47ff5e6ea6940af7a1c1"
+  },
+  "recommendation": "Append a versioned coupling wrapper which validates bounded integer or integer/integer syntax before Fraction conversion. Preserve frozen v1 and admit only the reviewed v2 wrapper. Recheck new and old valid laws plus exponent hostiles.",
+  "root_adjudicated": false,
+  "safe_probe_only": true,
+  "schema": "Theory413IndependentCouplingParserGap-v1",
+  "short_string": "1e10000",
+  "status": "REVISION_REQUIRED",
+  "string_length": 7
+}

@@ -10856,3 +10856,24 @@ consumers, preserving every old compound predicate and completed input. All
 estimated substantive units. Fresh benchmark, corpus, surprise, independent
 review and constrained trajectory lanes ran. The four-campaign goal remains
 active; clean closure and push are recorded separately.
+
+## Theory411 — marked gluing and effective local cycle families
+
+The [Theory411 synthesis](theory411-synthesis-v1.md) identifies the actual
+four-map elliptic image of index9 with a marked genus-two 3-torsion subgroup.
+Its geometric realization remains separate from the odd-character index81
+gluing. All15 relations among24 literal conics now have effective rational
+functions, and both retained general conics persist in a declared local
+algebraic family. Original-family all-order inclusion and global marking
+transport remain. Same-W chart gluing, Q8 torsion products, the next Work2
+wall, retained cup/recorder services and certified selected normalizers
+advance their respective receivers with explicit boundaries.
+
+The atlas has2753 reviewed records and248 separately callable services;
+native composition is unchanged. The [complete412 frontier](next-campaign-after-theory411-v1.md)
+carries647 discovery groups/3340 consumers and132 sources/539 consumers,
+including two recovered original question IDs with no new discovery credit.
+All89 tests and every historical context are conserved. Protected source
+implementation is159/450 estimated substantive units. Fresh halo, corpus,
+surprise, independent review and constrained trajectory lanes ran. The
+four-campaign goal remains active.

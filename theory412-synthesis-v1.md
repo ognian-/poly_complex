@@ -63,14 +63,15 @@ Leading zeros and the final stationary carry are included. The logarithm
 construction still uses an external scheduler. The complete cubic polynomial
 divergence-free ansatz is obstructed by the specified force, not every
 physical flow. An actual cable vector yields a positive retained memory
-kernel and nonzero hidden forcing, exposing why finite Markov closure fails.
+kernel and nonzero hidden forcing, proving that the chosen coarse projection
+is not memoryless. This does not exclude every finite augmented realization.
 
 For the original normalizer, leading-power subtraction gains one tail power
 and gives a second bounded checked service. The k=2 observer has its own
 certified nonzero Jacobian, not an inherited k=1 radius. Non-atomic cut
 smoothing preserves the stated form domain and head modular action; atomic
 cable masses and full-state modular covariance require further maps. A
-summable all-scale Lindblad perturbation has cb-tail bound8*t*2^-N and the
+summable all-scale Lindblad perturbation has semigroup cb-tail bound8*t*2^-N and the
 stated domain control. Infinite entropy-production identities and a uniform
 Gross constant are not proved. The completed PF-GNS factors remain inputs;
 the new expectation has Watatani index5, not a Jones subfactor index.

@@ -6,7 +6,7 @@ views can be consumed by publication or closure. No latest-version discovery.
 import copy, json, re
 from pathlib import Path
 D='campaign-code/theory412/'
-ADOPTION=D+'root/publication-evidence-adoption-v1.json'
+ADOPTION=D+'root/publication-evidence-adoption-v2.json'
 ROLES={
  'runtime':D+'review-runtime/review-v1.json',
  'reviewed_contracts':D+'review-runtime/candidate-service-contract-proposals-v1.json',

@@ -84,7 +84,8 @@ for r in records:
 assert read(input_path('residual_decisions'))['root_adjudicated']
 assert read('campaign-code/theory412/root/complete-receiver-coverage-v1.json.gz')['root_adjudicated']
 # Preflight all publication inputs before creating immutable output.
-for p in [NOTE,COORD,'campaign-code/theory412/root/manual-input-v1.md',input_path('local_debt_lifecycle'),input_path('residual_handoff'),read('campaign-code/theory412/root/publication-evidence-adoption-v1.json')['roles']['runtime']['path']]:
+from publication_evidence_v1 import ADOPTION
+for p in [NOTE,COORD,'campaign-code/theory412/root/manual-input-v1.md',input_path('local_debt_lifecycle'),input_path('residual_handoff'),read(ADOPTION)['roles']['runtime']['path']]:
  assert exists(p),p
 coord_specs=read(COORD)['coordinates']
 assert len({row[0] for row in coord_specs})==len(coord_specs)==contract['coordinate_count'],'Coordinate count or duplicate label'

@@ -10877,3 +10877,26 @@ All89 tests and every historical context are conserved. Protected source
 implementation is159/450 estimated substantive units. Fresh halo, corpus,
 surprise, independent review and constrained trajectory lanes ran. The
 four-campaign goal remains active.
+
+## Theory412 — geometric kernels and all-order original-family conics
+
+The [Theory412 synthesis](theory412-synthesis-v1.md) realizes the nine-point
+dual kernel by literal divisor pullbacks and distinguishes the order81 odd
+Prym graph. Actual Eplus labels complete the mixed index36 image and identify
+its intersection with the primitive-six factor as Eplus[2]. The two retained
+conics now continue to all orders algebraically and etale-locally in the
+original family, whose rank18 monodromy is finite. Named mixed torsion,
+explicit monodromy and global marking remain. All22 relations on36 actual
+divisors have rational-function recipes; the rest of the catalog remains open.
+
+The next Work2 wall and minimized homology metric, primitive175 chain inverse,
+same-W local extensions, CM11 degree1323, all-six AS3 package obstruction,
+summable scale coupling and exact source-adder cost add concrete cross-line
+inputs. Each keeps its local, integral, domain and realization guards. The
+atlas reaches2842 reviewed records and251 callable services, with45 current
+receiver qualifications and no new native actions. The
+[complete413 frontier](next-campaign-after-theory412-v1.md) preserves all89
+tests and carries690 discovery groups/3559 consumers and135 sources/599
+consumers. Protected source implementation is167/542 estimated substantive
+units. All recurrent lanes ran; all15 broad benchmark gates remain open.
+Theory413 is the fourth authorized campaign; the enclosing goal remains active.

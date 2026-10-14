@@ -1,0 +1,9 @@
+import json,hashlib,pathlib,subprocess,datetime
+D=pathlib.Path('campaign-code/theory408/geometry');D.mkdir(exist_ok=True)
+Q=[('atlas-family',['./campaign-code/theory361/run-python.sh','apoly/current_atlas_search_389.py','query','relative marking K3 semiregularity normalization','--reviewed-only','--limit','6']),('atlas-special',['./campaign-code/theory361/run-python.sh','apoly/current_atlas_search_389.py','query','special84 CM correspondences conic pencil','--reviewed-only','--limit','6']),('corpus-semi',['python3','apoly/corpus_card_search.py','semiregularity Atiyah normalization derived deformation','--limit','6']),('corpus-pencil',['python3','apoly/corpus_card_search.py','genus one fibration index multisection lattice','--limit','6']),('corpus-surprise',['python3','apoly/corpus_card_search.py','compactified Jacobian determinant theta conductor','--limit','6'])]
+p={'schema':'Theory408GeometryProspective-v1','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'baseline':'54d3e2ab364a830c81d9dcc673ee02500e8f710e','blind_seal':'campaign-code/theory408/blind-halo/seal-v1.json','role':['exact-source','atlas-adapter','orthogonal-surprise'],'queries':[{'id':i,'command':c} for i,c in Q],'planned_substantive_units':100,'planned_paper_execution_units':38,'automatic_promotions':0,'success':'New receiver-local geometry and exact hostile checks for all27 assigned ordinals, full literal/discovery/source continuation.'}
+(D/'prospective-freeze-v1.json').write_text(json.dumps(p,indent=2)+'\n')
+r=[]
+for i,c in Q:
+ x=subprocess.run(c,text=True,capture_output=True);(D/(i+'-search-v1.json')).write_text(x.stdout);r.append({'id':i,'returncode':x.returncode,'stdout_sha256':hashlib.sha256(x.stdout.encode()).hexdigest(),'stderr':x.stderr})
+(D/'search-execution-v1.json').write_text(json.dumps(r,indent=2)+'\n')

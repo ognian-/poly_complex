@@ -1,0 +1,101 @@
+{
+  "schema": "Theory408ThorinFourCumulantLocalInverse-v1",
+  "automatic_promotions": 0,
+  "coordinate_order": [
+    "log(alpha)",
+    "log(b)+EulerGamma*r",
+    "k",
+    "r"
+  ],
+  "center": [
+    "arbitrary finite A0",
+    "arbitrary finite B0",
+    "9",
+    "1"
+  ],
+  "features": "F_n=log(kappa_n/(n-1)!)=A+n B+log Gamma(k-nr)-log Gamma(k), n=1..4; k>4r.",
+  "exact_Jacobian_with_column4_Euler_term_removed": [
+    [
+      "1",
+      "1",
+      "-1/8",
+      "-363/140"
+    ],
+    [
+      "1",
+      "2",
+      "-15/56",
+      "-49/10"
+    ],
+    [
+      "1",
+      "3",
+      "-73/168",
+      "-137/20"
+    ],
+    [
+      "1",
+      "4",
+      "-533/840",
+      "-25/3"
+    ]
+  ],
+  "determinant": "1/1260",
+  "inverse_infinity_norm": "4152",
+  "certified_supnorm_radius": "1/132874",
+  "preconditioned_Jacobian_defect_upper": "18684/66437",
+  "inverse_Lipschitz_constant": "8304",
+  "noise_to_parameter_bound": "Both parameters in this box and each log-cumulant observation/fit error <= eta imply parameter error <=4 N eta.",
+  "proof": "For x>=4, trigamma(x)=sum_(m>=0)(x+m)^-2 <=1/x\u00b2+1/x<=5/16. On the rho<=1/10 box, every k-nr>=4.5. Row-sum variation of the last two Jacobian columns is <=(n\u00b2+2n+2)(5/16)rho<9rho. Thus ||J0^-1(J-J0)||_infty<=9 N rho<1/2. Integrate along the convex segment to obtain ||F(u)-F(v)||_infty>=(1/(2N))||u-v||_infty. The actual J0 differs in column4 by EulerGamma times column2; the recorded exact rational matrix uses the shear Btilde=B+EulerGamma*r. Its norm certificate is for this SHEARED coordinate; see coordinate correction below.",
+  "coordinate_correction": "Use coordinates (A, Btilde=B+EulerGamma*r, k, r). Then F_n=A+n Btilde+logGamma(k-nr)-logGamma(k)-n EulerGamma*r. The exact rational J is the derivative in these coordinates at (k,r)=(9,1). The same variation bound holds because EulerGamma is constant. All radii and inverse bounds are in this sheared coordinate, not unsheared log(b).",
+  "checks": [
+    {
+      "parameters": [
+        "5/2",
+        "3/4",
+        "9",
+        "1"
+      ],
+      "status": "finite-cumulants",
+      "kappa_n_over_factorial_n_minus_1": [
+        "15/64",
+        "45/1792",
+        "45/14336",
+        "27/57344"
+      ]
+    },
+    {
+      "parameters": [
+        "7/3",
+        "5/4",
+        "11",
+        "2"
+      ],
+      "status": "finite-cumulants",
+      "kappa_n_over_factorial_n_minus_1": [
+        "7/216",
+        "5/6912",
+        "5/165888",
+        "25/7962624"
+      ]
+    },
+    {
+      "parameters": [
+        "1/2",
+        "3/4",
+        "1",
+        "2"
+      ],
+      "status": "rejected",
+      "guard": "k > 4r required for four finite cumulants"
+    }
+  ],
+  "guards": [
+    "This is a local four-CUMULANT theorem on an explicit small box around k9,r1, not the earlier finite Laplace-observer theorem and not a claim on all compact parameter boxes.",
+    "The original k1,r2 law has infinite moments and is explicitly rejected by this adapter.",
+    "Finite observer/margin existence on arbitrary positive compact K retains its dependence on K and chosen epsilon.",
+    "The fixed bounded Laplace-window hostile remains valid; these unbounded moment features are a different observation norm.",
+    "No Fisher/RKHS equality, global inverse, finite Gamma-product/Fox-H representation or native sampler is inferred."
+  ],
+  "native_composable": false
+}

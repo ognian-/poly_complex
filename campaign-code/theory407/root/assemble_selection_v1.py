@@ -23,7 +23,7 @@ for ns,sid in [([40,44,56,63,75],'t407-original-rational-pair-seven-rule-recorde
  for n in ns:services.setdefault(n,[]).append(sid)
 boundary='Written arguments, exact computations, certified numerical transport, independently reconstructed kernels and callable checked instances retain different authority. No native composition, Lean proof or compound parent closure is inferred.'
 anti='Both distinct formerly missing rank4 sectors now have actual original integral generators. Original20 Pham plus two oriented boundary classes provide a declared rational compact22 marking; the full134 rational Hodge40 constructor emits actual signed codimension-two polynomial ideals with exact class reconstruction.'
-remaining='The fixed rational full134 constructor is completed. Compact integral gluing index5, algebraic integral splitting, compatible family transport, historical common eight-conic embeddings, special84 and octic24 original-marking comparisons remain distinct unfinished receivers.'
+remaining='The fixed rational full134 constructor is completed. Compact integral gluing index5, primitive NS overlattice columns for the actual18-divisor index720, algebraic integral splitting, compatible family transport, historical common eight-conic embeddings, special84 and octic24 original-marking comparisons remain distinct unfinished receivers.'
 rows=[]
 for lane,tail in paths.items():
  p=D+tail

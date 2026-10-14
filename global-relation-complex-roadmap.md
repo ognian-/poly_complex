@@ -10768,3 +10768,37 @@ The historical Eomega numerical receipt and two misbound discovery summaries
 are qualified append-only. All15 benchmark gates remain open; bounded
 components and obstructions guide the next constructions without closing
 broader parents. Operational closure rests on the separate actual receipts.
+
+## Theory407 — complete fixed rational cycles, integral and family frontier
+
+The [Theory407 synthesis](theory407-synthesis-v1.md) completes the fixed
+rho18 K3 product's rational Hodge40 class-to-equations construction in all134
+original coordinates. Two distinct actual rank4 markings, the completed anti8,
+boundary2 and the C/sigma C correspondences supply the whole class matrix and
+signed projective ideals. The exact portfolio predicate closes under three
+historical owners; all63 broader parents persist. Compact integral gluing has
+index5, and the actual18-divisor basis has index720 in primitive NS. Their
+explicit overlattice columns, integral generation and compatible family
+transport remain research obligations rather than consequences of rational
+completeness. The indefinite cup form makes a literal positive Work2 metric
+isometry impossible without a polarization/Hodge-star or signed adapter.
+
+The special fibre supplies72 curves of rank20 and82 explicit product ideals.
+Norm63 yields an actual CRT degree-one equation, while target/descent and
+polarization remain guarded. Global octic excess sharpens the original24
+column task. Work2 reachesH6, signed degree6 torsion is explicit, Q8 extensions
+and the27-element translation action on M972 advance the group line, and the
+rational-pair seven-rule recorder advances fold/EML. Actual all-stage AF
+expectations, factorial-AF Gamma trace divergence, epsilon-resolution Thorin
+observers, and actual BMS2 PD/Frobenius formulas add analytic/derived operands.
+
+All89 tests received a substantive pass. The searchable library now has2397
+entries and233 callable services, with no native promotion. The persistent
+[Theory408 frontier](next-campaign-after-theory407-v1.md) retains2299 pending
+bindings,131 completed inputs,562 facets and5353 contexts. It contains493
+discovery questions/2529 consumer links and106 sources/341 links. Protected
+paper execution is159/399 estimated substantive units. Fresh blind,
+source/adapter/surprise, skeptical, continuity and trajectory lanes ran;
+learned training remains gated with ESS zero. All15 broad benchmark gates
+remain open. Actual public validation and clean push receipts establish
+operational closure separately.

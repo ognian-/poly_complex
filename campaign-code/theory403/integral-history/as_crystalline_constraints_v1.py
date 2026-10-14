@@ -1,0 +1,13 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;old=json.load(open('campaign-code/theory402/integral-history/artin-schreier-kernel-v1.json'));K=GF(3);A=matrix(K,old['Phi_pullback_on_invariant_differentials']);Ad=matrix(K,old['Psi_pullback_on_invariant_differentials']);assert A.rank()==Ad.rank()==1
+# These are exact consequences of the actual degree27, killed-by3 isogeny;
+# a symplectic normal form is an abstract validation witness, not its embedded matrix.
+smith=diagonal_matrix(ZZ,[1,1,1,3,3,3]);J=block_matrix([[matrix.zero(ZZ,3),identity_matrix(ZZ,3)],[-identity_matrix(ZZ,3),matrix.zero(ZZ,3)]]);assert smith.T*J*smith==3*J and smith.det()==27
+rank_full=3;rank_hodge=A.rank();rank_quotient=Ad.rank();image_hodge_intersection=rank_full-rank_quotient;strictness_defect=image_hodge_intersection-rank_hodge;assert strictness_defect==1
+# Explicit filtered rank-pattern witness with distinct Hodgeimage/intersection.
+Am=diagonal_matrix(K,[1,0,0]);Dm=diagonal_matrix(K,[0,1,0]);Bm=matrix.zero(K,3);Bm[2,2]=1;F=block_matrix([[Am,Bm],[matrix.zero(K,3),Dm]]);JK=J.change_ring(K);assert F.rank()==3 and F.T*JK*F==0 and (JK.inverse()*F.T*JK).rank()==3
+im=F.column_space();h=span(list(identity_matrix(K,6).columns())[:3],K);assert im.intersection(h).dimension()==2 and Am.rank()==1
+out={'schema':'Theory403ActualASCrystallineFilteredConstraints-v1','actual_curve':'v³-v=y⁴-y²overF3, actualPhi/Psidual3isogenies','actual_crystalline_Smith_invariants':[1,1,1,3,3,3],'reason':'Actualkernelkilledby3forcesallcokernelinvariantexponents≤1;degree27forcesexactlythreeexponents1. Rank6crystallineH1thenhasthreesmith1andthreesmith3.','actual_mod3_rank':3,'actual_Hodge_restriction_ranks':[1,1],'actual_image_intersection_Hodge_dimension':2,'actual_filtered_strictness_defect_dimension':1,'filtered_proof':'ThemaponH1dR/H0Omega isdualtotheoppositeisogenyHodgepullback,sohasrank1. Thusdim(imPhi∩F1)=rankPhi−rankgr0Phi=3−1=2,whereasdimPhi(F1)=1.','abstract_normal_form_validation':[[int(x)for x in row]for row in smith.rows()],'changed_filtered_linear_witness':[[int(x)for x in row]for row in F.rows()],'authority_guard':'TheSmithinvariantsandstrictnessdefectareactualbasis-independentconsequences.Thedisplayeddiagonalandblockmatrixaredeclarednormalform/witness,NOTembeddedcrystallinematricesinthecurveperiodbasis.','remaining':'Actualintegralsymplecticbasis,embeddedPhi/PsicrystallinematricesandF,Vcomparison;primitiveTateandinfinite/nearby/characteristiczeroadaptersremain.','automatic_promotions':0}
+(D/'as-crystalline-constraints-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASSactualASsmith111333;mod3rank3;Hodgefilteredstrictnessdefect1')

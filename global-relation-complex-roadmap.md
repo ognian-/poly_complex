@@ -10643,3 +10643,45 @@ conditioned halo, exact-source/adapter/surprise readers, skeptical reconstructio
 current runtime/search and verifier-constrained trajectories all ran. Training
 ESS and automatic promotions remain zero. Theory404 is planned and unopened;
 actual Theory403 closure is governed by its validation and clean-push receipts.
+
+## Theory404: conic equations and original marked-period transport
+
+The [Theory404 synthesis](theory404-synthesis-v1.md) adds89 reviewed records,
+89 coordinates and works42254–42273. The library reaches2130 records and220
+separately callable services. The four new services construct full40 signed
+geometric cycle portfolios, evaluate original Pham period rectangles, compute
+finite full-AF resolvents and execute a shared rational arithmetic machine.
+No new native rule/interface or standing hard gate is declared closed.
+
+All sixteen missing conic products now have equations under explicitly retained
+Poincare signs. The original moving-root Gauss Manin/Beta transport supplies
+genuine marked periods, while the exact rational4-by16 geometric comparison,
+algebraic kernel and integral/monodromy data remain. The conics reveal a
+genus-one pencil with seven root decompositions; a section or compared Jacobian
+is its next algorithmic interface. A smooth CM fibre has84 Hodge directions
+and requires a new reconstruction domain. The octic degree64 resolution is
+complete; its full24 class columns and cycle multiplicities remain. The same
+nonzero kernel gains seven fixed-X deformation directions but still fails full
+semiregularity.
+
+Work2 continues through the next exact phase and gains actual quantitative
+integral filling and a higher-dimensional cup-preserving L81 extension. Q8
+higher homology exposes a two-primary Tate module. The actual classical GKSL
+extension retains the source range obstruction. Full noncommutative AF
+expectations now exhaust L2, restoring strong continuity on that declared
+receiver. Shared finite arithmetic, ordinary W3, actual A5 inertia, direct
+Frobenius Tor transitions and a global moment normal frame supply guarded
+cross-line operands rather than automatic original-receiver identifications.
+
+The [complete Theory405 successor](next-campaign-after-theory404-v1.md) retains
+all89 tests,2302 pending bindings on563 facets,128 completed inputs and63 open
+parents. All5353 contexts survive, with5171 pending and182 completed. The
+backlog has382 discovery groups and2054 consumer obligations;46 literal and57
+supplemental sources retain330 consumers. Completed conics, resolution, periods
+and cup constructions become inputs, narrowing actual missing work while the
+original compound predicates persist. Protected paper implementation is123/428
+estimated substantive units. Fresh blind/conditioned halo, literature roles,
+skeptical reconstruction, current search/runtime and typed trajectory baselines
+ran; training ESS and automatic promotions remain zero. Theory405 is unopened;
+Theory404 operational closure is established by its validation and clean-push
+receipts.

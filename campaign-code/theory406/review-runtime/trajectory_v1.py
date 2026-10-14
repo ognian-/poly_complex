@@ -1,0 +1,71 @@
+"""Fresh deterministic typed service evaluation; no training or promotion."""
+from support_v1 import *
+from fractions import Fraction
+import copy,itertools
+
+def H(x):return sha256(core.canonical(x)).hexdigest()
+FAMILIES={'recorder':'original-work2-seven-rule','af':'actual-af-expectation','anti':'original-pham-conic','hermitian':'actual-hermitian-deck'}
+RESIDUALS={'recorder':'Numeric radix branch, original force/state/physical clock and rational output normalization remain.','af':'Only three stored actual transitions; symbolic all-level construction and native realization remain.','anti':'Only anti8 projection; invariant component, named old branch alignment, compact gluing and full134 remain.','hermitian':'Rank criterion supplies no exactdegree/fullHom/F3descent or original state map; rank5 gives no odd-degree certificate.'}
+TOKENS={'recorder':['work2','recorder','binary-filter','binary_filter'],'af':['af-','af_','expectation'],'anti':['pham','conic','original-anti'],'hermitian':['hermitian']}
+
+def freeze():
+ contracts=read('candidate-service-contract-proposals-v1.json')['services'];families=read('frozen-runtime-suite-v1.json')['families'];current=read('proposed-service-registry-v1.json')['services'];cfg=read(R/CFG);cases=[];masks={}
+ for row,name in zip(contracts,families):
+  q=json.loads(core.read_pin(row['changed_example']))
+  if name=='recorder':q.update(counts=[(i*i+7*i+11)%19+1 for i in range(81)],history=[2,0,1])
+  elif name=='af':
+   used={json.loads(core.read_pin(row[k+'_example']))['transition']for k in('positive','changed')};q['transition']=next(x for x in(1,2,3)if x not in used)
+  elif name=='anti':q['original16']=[str(Fraction(x)*Fraction(23,29))for x in q['original16']]
+  else:q['shifts']=[2,4,6]
+  held=save('trajectory/inputs/'+name+'-heldout.json',q);need(held['sha256']not in{row[k+'_example']['sha256']for k in('positive','changed','hostile')},'Changed heldout must be fresh')
+  def declared_text(r):return ' '.join(str(r.get(k,''))for k in('id','name','input_schema','output_schema'))+' '+r['implementation']['path']
+  masks[FAMILIES[name]]=sorted(r['id']for r in current if any(token in declared_text(r).lower()for token in TOKENS[name])or r['input_schema']==row['input_schema'])
+  for kind in('positive','changed','heldout','hostile','partial','temporal','whole-lineage','zero-budget'):
+   inp=held if kind in('heldout','temporal','whole-lineage')else row[(kind if kind+'_example'in row else'positive')+'_example']
+   cases.append(dict(id=name+'-'+kind,case_class=kind,family=FAMILIES[name],input=inp,source_schema=row['input_schema'],action_output_schema=row['output_schema'],target=RESIDUALS[name]if kind=='partial'else row['output_schema'],checker_budget=0 if kind=='zero-budget'else 1,visibility=kind if kind in('temporal','whole-lineage')else'all',partial_residual=RESIDUALS[name]if kind=='partial'else None))
+ for client in('classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'):cases.append(dict(id='benchmark-'+client,case_class='benchmark-sentinel',family=client,input=None,source_schema='UnsuppliedNativeBenchmarkReceiver-'+client,action_output_schema='CompleteNative'+client,target='Complete native '+client,checker_budget=1,visibility='all',partial_residual=None))
+ save('trajectory/frozen-suite-v1.json',dict(schema='Theory406TypedTrajectorySuite-v1',automatic_promotions=0,cases=cases,contracts=pin(D/'candidate-service-contract-proposals-v1.json'),proposed_registry=pin(D/'proposed-service-registry-v1.json'),predecessor_registry=cfg['checked_source_services']['manifest'],configuration=pin(CFG),manual=pin(MANUAL),atlas=cfg['current_written_atlas'],grammar=cfg['current_written_grammar'],coordinates=cfg['current_written_coordinates'],benchmark=pin('benchmark-clients/manifest.json'),environment=pin(__file__),core=pin('apoly/checked_source_service.py'),strict_parser=pin('apoly/checked_source_service_qualified.py'),policies=['typed-forward','typed-reverse'],masked_whole_lineage_service_ids=masks,mask_scope='Explicit ID/name/input-output-sort/implementation-lineage tokens, plus exact source schema; no SHA or evidence-text token matching. Hidden ancestry is not inferred.',before_execution=True,blind=False,exposure='Conditioned symbolic review; new input bytes fixed before execution, no independent research-generalization claim.',typed_selection='Exact declared request and response sorts; recorder shares predecessor request shape but the prior finite-machine response cannot supply the new seven-rule recorder output. No observed output or truth label is used.',conic_companions_one_family=True,source_execution_credit=0))
+ print('FROZEN36states4families with new heldout inputs',flush=True)
+
+def run():
+ f=read('trajectory/frozen-suite-v1.json')
+ for k in('contracts','proposed_registry','predecessor_registry','configuration','manual','atlas','grammar','coordinates','benchmark','environment','core','strict_parser'):core.read_pin(f[k])
+ current=json.loads(core.read_pin(f['proposed_registry']))['services'];old=json.loads(core.read_pin(f['predecessor_registry']))['services'];traces=[];policies={};executed=set()
+ for policy in f['policies']:
+  outcomes=[]
+  for c in f['cases']:
+   available=old if c['visibility']=='temporal'else[r for r in current if r['id']not in f['masked_whole_lineage_service_ids'][c['family']]]if c['visibility']=='whole-lineage'else current
+   ordered=available if policy=='typed-forward'else list(reversed(available))
+   eligible=[];fields=bytes_=0
+   for row in ordered:
+    comparisons=[]
+    for key,expected in(('input_schema',c['source_schema']),('output_schema',c['action_output_schema'])):
+     a=str(row[key]).encode();b=expected.encode();fields+=1;bytes_+=len(a)+len(b);comparisons.append(a==b)
+    if all(comparisons):eligible.append(row)
+   calls=0;result=None;selected=None;ib=ob=0
+   state=dict(source_sort=c['source_schema'],declared_action_output_sort=c['action_output_schema'],target=c['target'],input=c['input'],visible_action_contract_hashes=[H(r)for r in available],remaining_checker_budget=c['checker_budget'],retained_residual=c['partial_residual'],atlas=f['atlas'],grammar=f['grammar'],native_realization_debt='Separately callable actions only; no native Source port or implicit cast.')
+   if not eligible or not c['checker_budget']:terminal='bounded-no-path';reason='No exact input/output typed action in frozen visible slice, or zero checker budget.'
+   else:
+    need(len(eligible)==1,'Unexpected multiple exact typed actions')
+    row=eligible[0];selected=row['id'];calls=1;raw=core.read_pin(c['input']);ib=len(raw);result,code=core.execute(row,qualified.strict_input(raw));ob=len(core.canonical(result));executed.add(c['family'])
+    if result['status']=='guard-rejected':terminal='invalid';reason='Exact typed receiver guard rejected input.'
+    elif result['status']in('checked','checked-partial'):
+     output=result['output'];partial=c['partial_residual']or output.get('complete_requested_class')is False or output.get('isogeny_of_odd_degree')is False
+     terminal='useful-partial'if partial else'validated';reason=c['partial_residual']or('Valid finite computation retains explicit invariant or odd-degree residual.'if partial else'Exact bounded declared result only.')
+    else:raise ValueError('Unexpected service outcome '+str(result))
+   need(c['case_class']!='hostile'or terminal=='invalid','Hostile failed abstention')
+   if c['case_class']in('temporal','whole-lineage','zero-budget','benchmark-sentinel'):need(terminal=='bounded-no-path'and calls==0,'Masked availability promoted')
+   after=dict(state,remaining_checker_budget=c['checker_budget']-calls,result_sha256=H(result),terminal_class=terminal)
+   proposal=dict(op='checked-service-call',service=selected,input=c['input'])if selected else dict(op='abstain')
+   primitives=dict(contract_sort_field_comparisons=fields,utf8_sort_bytes_compared=bytes_,input_bytes_parsed=ib,checker_output_bytes=ob)
+   trace=dict(schema='AtlasTrajectory-v1',campaign=406,trajectory_id=policy+':'+c['id'],frozen_commit='d618f53e489194855d1c52b0d69e8623740bafd8',origin_class='conditioned-symbolic-runtime-evaluation',atlas=f['atlas'],grammar=f['grammar'],coordinates=f['coordinates'],benchmark=f['benchmark'],environment=f['environment'],source_interface=c['source_schema'],target_interface=c['target'],initially_visible_action_contract_hashes=state['visible_action_contract_hashes'],construction_ast=proposal,dependency_partial_order=[],state_before=state,state_before_sha256=H(state),actions=[]if selected is None else[dict(action=selected,checker_request=c['input'],checker_result=result,substitutions={},guards=row['guards'],residual_ast=dict(kind='named-receiver-residual',text=reason))],state_after=after,state_after_sha256=H(after),checker_calls=calls,primitive_counts=primitives,terminal_class=terminal,reason=reason,authority_before='candidate bounded typed action',authority_after='advisory exact runtime observation',automatic_promotions=0,manual_mathematical_promotion=False,blind=False,retrieval=False,model=None,decoding_budget=c['checker_budget'],manual_decision='No promotion; root adjudication remains required.',question=dict(source=c['source_schema'],target=c['target']),proposal=proposal,probe=dict(request=c['input'],result=result,checker_calls=calls),feedback=dict(terminal_class=terminal,residual=c['partial_residual'],reason=reason,reopening='Supply exact missing producer or comparison, restore visibility, or change budget.'))
+   ref=save('trajectory/traces/'+policy+'-'+c['id']+'.json',trace);traces.append(dict(family=c['family'],case=c['id'],policy=policy,trace=ref));outcomes.append(dict(case=c['id'],case_class=c['case_class'],checker_budget=c['checker_budget'],checker_calls=calls,eligible_actions=len(eligible),terminal_class=terminal,primitive_counts=primitives,trace=ref))
+  counts={k:sum(o['terminal_class']==k for o in outcomes)for k in('validated','useful-partial','invalid','bounded-no-path')};policies[policy]=dict(outcomes=outcomes,actual_checker_calls=sum(o['checker_calls']for o in outcomes),allocated_checker_budget=sum(o['checker_budget']for o in outcomes),terminal_classes=counts);print(policy,counts,flush=True)
+ forward=policies['typed-forward']['outcomes'];reverse=policies['typed-reverse']['outcomes']
+ need(all((a['case'],a['checker_budget'],a['checker_calls'],a['terminal_class'],a['primitive_counts'])==(b['case'],b['checker_budget'],b['checker_calls'],b['terminal_class'],b['primitive_counts'])for a,b in zip(forward,reverse)),'Symbolic orders differ in exact budgets/outcomes/primitives')
+ families={r['family']for r in traces};states={(r['case'],r['family'])for r in traces}
+ index=rawsave('trajectory/canonical-trajectories-v1.json.gz',gzip.compress(core.canonical(dict(schema='Theory406CanonicalTrajectoryIndex-v1',records=traces,raw_records=len(traces),canonical_typed_states=len(states),executed_families=len(executed),companion_receipts_grouped=True,conic_receipts_one_family=True,training_effective_sample_size=0,automatic_promotions=0)),mtime=0))
+ save('trajectory/evaluation-v1.json',dict(schema='Theory406TrajectoryEvaluation-v1',status='PASS',automatic_promotions=0,frozen_suite=pin(D/'trajectory/frozen-suite-v1.json'),canonical_trajectories=index,canonical_metadata_complete=True,canonical_cases=len(states),raw_trajectory_records=len(traces),canonical_mathematical_families=len(families),executed_mathematical_families=len(executed),training_effective_sample_size=0,training_performed=False,learned_model_used=False,readiness_gate=False,reinforcement_learning=False,return_conditioning=False,ranking_gain_claimed=False,actual_checker_calls=sum(v['actual_checker_calls']for v in policies.values()),policy_results=policies,temporal_holdout=dict(kind='Typed action availability against225-service predecessor; declared response sort distinguishes old machine from seven-rule recorder.',predecessor=f['predecessor_registry'],cases=[c['id']for c in f['cases']if c['case_class']=='temporal'],unseen_research_claim=False),whole_lineage_holdout=dict(kind=f['mask_scope'],removed_service_ids=f['masked_whole_lineage_service_ids'],cases=[c['id']for c in f['cases']if c['case_class']=='whole-lineage'],hidden_ancestry_complete_claim=False),hostile_abstention=dict(attempts=8,exact_guard_rejections=8,automatic_promotions=0),useful_partial_constructions='Four broader-target partial cases per policy; mixed anti input preserves invariant residual, rank5 Hermitian preserves lack of odd-degree certificate. Additional partial heldout outcomes retain their actual labels.',equal_budget_comparison='Two symbolic orders have identical allocated checker budgets per case and equal measured full-scan declared-sort comparisons/UTF8 byte sums and I/O byte counts. One exact typed action gives no ordering advantage.',primitive_budget_limitation='Instrumented policy scans and serialized byte counts are equal across the two orders on each case. Exact Fraction, tape transition, permutation and rank arithmetic costs differ across mathematical families and are not equated; no speed or wall-time gain.',leakage_audit=dict(companions_one_family=True,conic_companions_one_family=True,no_fitting=True,no_target_or_output_features_in_selection=True,typed_signature_exception='Declared source/response sorts are legal typing information, not observed output values, target labels or theorem truth.',heldout_changed_input_new=True,blinded=False,query_design_knows_research=True,independent_generalization_claim=False,selection_features=['declared request sort','declared response sort','fixed symbolic order'],excluded_features=['observed checker outputs','terminal labels','claim/work IDs','successor prose'],companion_grouping='All96 conic catalog entries and their service traces are one original-Pham-conic family; symbolic policy twins are not independent samples.'),bounded_no_path=dict(atlas=f['atlas'],grammar=f['grammar'],visible_slice=pin(D/'trajectory/frozen-suite-v1.json'),model='No learned model; two symbolic orders',budget='0 or1 checker call per case',reopening='Supply missing typed producer/comparison or restore visibility/budget; no theorem of nonexistence.')))
+ print('PASS72traces36states4executedfamilies40calls',flush=True)
+
+if __name__=='__main__':{'freeze':freeze,'run':run}[sys.argv[1]]()

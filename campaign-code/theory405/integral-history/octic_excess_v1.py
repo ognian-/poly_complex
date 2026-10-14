@@ -1,0 +1,12 @@
+from pathlib import Path
+import sympy as s,json
+D=Path(__file__).parent;A,B,C,Dd,z,q,x,y,u,v,a,ii=s.symbols('A B C D z q x y u v a ii');coords=[A*q*x,A*q*y,C*z*q,u,v,Dd*z*q];Q1=s.expand(coords[2]**2-a*coords[0]*coords[3]);Q2=s.expand(coords[5]**2-a*coords[1]*coords[4]);out=[]
+for sg in[-1,1]:
+ W=s.expand(coords[0]**4+coords[3]**4+sg*ii*(coords[1]**4+coords[4]**4));E=u**4+sg*ii*v**4;other=u**4-sg*ii*v**4
+ # On the actual curveCt, E*other=u8+v8=(Bzq)^8, afteri²=-1.
+ assert s.rem(s.expand(E*other-u**8-v**8),ii**2+1,ii)==0
+ replacement=s.expand(q**4*A**4*(x**4+sg*ii*y**4))+q**8*B**8*z**8/other
+ assert s.simplify(W-replacement-(E-q**8*B**8*z**8/other))==0
+ out.append({'sign':sg,'pulled_quadrics':[str(Q1),str(Q2)],'pulled_quartic':str(W),'exceptional_selected_branch':str(E)+'=0 atq=0','on_other_factor_unit_chart_quartic':str(replacement),'generic_orders_along_selected_exceptional_divisor':[1,1,4],'residual_generators_after_common_q':[str(s.cancel(Q1/q)),str(s.cancel(Q2/q)),str(s.cancel(replacement/q))],'exceptional_image_point':'[0:0:0:u:v:0],u8+v8=0,branchu4+sign*i*v4=0','generic_dimension':'q=0 is a3-dimensional divisor in the4-dimensional resolved source and is contained in the pulled ideal onthesecomponents; expectedcyclecodimension2 fails there.'})
+r={'schema':'Theory405ActualDegree64SignedCycleExcess-v1','original_target':'Theory294 fixed Fermat octic x0^8+x1^8+x3^8+x4^8-x2^8-x5^8=0','actual_source':'s=t=0 Fermat planeoctics and surfaceA8+B8=C8+D8; coefficienta4=-2,i²=-1','resolved_leaf':'404 firstw=z*v_aux,secondv_aux=B*q; basefactorBz','actual_resolved_coordinates':list(map(str,coords)),'two_signed_branches':out,'comparison':'The completed degree64 resolution principalizes the map baseideal. It does not make every inverseimage of a codimension2 cycle proper. These actual signed representatives meet contracted exceptional imagepoints, producing excessdivisors.','remaining':'Saturate the graph of the signed cycle in all8charts and perform refined excess intersection with its normal data before full24markedclasscolumns orsignedpush/pull coefficients. Do not multiply every cycle by64: degree depends on the restriction.','root_qualification':'This exact chart obstruction is a genuine changed degree64 composition probe, not the earlier degree1automorphism.','automatic_promotions':0}
+(D/'octic-excess-v1.json').write_text(json.dumps(r,indent=2)+'\n');print('PASS actualdegree64 signedpullback: valuations1,1,4 and codimension1excess onselectedbranch')

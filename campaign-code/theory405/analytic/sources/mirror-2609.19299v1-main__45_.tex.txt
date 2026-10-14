@@ -1,0 +1,68 @@
+    \[N_i \geq \abs{\PP}^{1/d} \geq \abs{B}^{1/d_{\be}}.\]
+    Fixing all $n_j$ with $j \neq i$, and allowing $n_i$ to vary, gives $\frac{\abs{\PP}}{N_i}$ fibres which partition $\PP$, where each is an arithmetic progression of length $N_i$. There must be one fibre $Q$ which satisfies
+    \[\abs{Q} \geq \abs{B}^{1/d_{\be}}, \qquad \frac{\abs{Q \cap B}}{\abs{Q}} \geq \frac{\abs{B}}{\abs{\PP}} \geq \frac{c_{\be}}{320C_{\be}M^4}.\]
+
+    Since $B \sub \supp \h{D_{J}} \sub L_r$, \thref{AP} with $\de = \frac{c_{\be}}{320C_{\be}M^4}$ gives
+    \[\abs{Q} \leq \bra{\frac{1920C_{\be}}{c_{\be}}}^{\frac{1}{1-\al}}M^{\frac{6}{1-\al}}.\]
+    On the other hand, $q \geq M^C$ gives
+    \[\abs{Q} \geq \abs{B}^{1/d_{\be}} \geq \bra{\frac{c_{\be}}{40}}^{1/d_{\be}}M^{\frac{\al C - 2}{d_{\be}}}.\]
+    Thus combining these, we have
+    \[\bra{\frac{c_{\be}}{40}}^{1/d_{\be}}M^{\frac{\al C - 2}{d_{\be}}} \leq \bra{\frac{1920C_{\be}}{c_{\be}}}^{\frac{1}{1-\al}}M^{\frac{6}{1-\al}}.\]
+Raising this inequality to the power of $d_{\be}\bra{1-\al}$, and choosing $c_{\be} \leq 1, C_{\be} \geq 1$ we have
+\[M^{\bra{\al C - 2}\bra{1-\al}-6d_\be} \leq \bra{\frac{40}{c_{\be}}}^{1-\al} \bra{\frac{1920C_{\be}}{c_{\be}}}^{d_{\be}} \leq {\frac{40}{c_{\be}}} \bra{\frac{1920C_{\be}}{c_{\be}}}^{d_{\be}}.\]
+On the other hand, using the fact that
+\[C = \ceil{\frac{K_{\be}}{\al \bra{1-\al}}},\]
+we have
+\[\bra{\al C - 2}\bra{1-\al}-6d_{\be} \geq K_{\be} - 2 - 6d_{\be}.\]
+Since $M \geq 2$, we can thus obtain a contradiction by choosing $K_{\be}$ suitably large so that
+\[K_{\be} > 2 + 6 d_{\be} + \frac{\log \bra{{\frac{40}{c_{\be}}} \bra{\frac{1920C_{\be}}{c_{\be}}}^{d_{\be}}}}{\log 2}.\]
+\end{proof}
+
+
+
+
+
+\section{Accumulating entropy growth across scales}
+In this section, we prove \thref{main} by accumulating the local entropy gains from the previous section across successive scales.
+
+\subsection{Entropy across a block boundary}
+The following lemma gives the required entropy decomposition across a block boundary, with a loss of at most $\log 2$ arising from the possible carry.
+\begin{lemma}\thlabel{block}
+    Let $B \geq 2$ be an integer, and let $X,Y$ be finitely supported independent integer-valued random variables. Write
+    \[X = BU + \widetilde{X}, \qquad Y = BV + \widetilde{Y}, \qquad 0 \leq \widetilde{X},\widetilde{Y} < B.\]
+    Then
+    \[d\sqbra{X,-Y} \geq d\sqbra{U,-V} + \E_{u,v} d\sqbra{\widetilde{X} | U=u, -\bra{\widetilde{Y}|V=v}}-\log 2,\]
+    where the expectation is with respect to the joint laws of the conditioning variables.
+\end{lemma}
+\begin{proof}
+Let
+\[C = \floor{\frac{\widetilde{X}+\widetilde{Y}}{B}} \in \{0,1\}\]
+record whether or not there is a carry, so that
+\[\floor{\frac{X+Y}{B}} = U+V+C.\]
+
+Thus $X+Y$ determines $U+V$ up to at most two possibilities, and hence
+\[H\bra{U+V|X+Y} \leq \log 2.\]
+Applying the chain rule for conditional entropy to the joint entropy $H(X+Y,U+V)$ in two different ways and equating the resulting expressions, we have
+\[H(X+Y) = H(U+V) + H (X+Y|U+V) - H(U+V| X+Y).\]
+We also have
+\[H(X+Y|U+V) \geq H\bra{X+Y|U,V} = H\bra{\widetilde{X}+\widetilde{Y}|U,V}.\]
+Combining the previous three displayed equations, we obtain the inequality
+\[H\bra{X+Y} \geq H(U+V) + H\bra{\widetilde{X}+\widetilde{Y}|U,V} - \log 2.\]
+Since the quotient and remainder determine the original integer uniquely,
+\[H(X) = H(U) + H(\widetilde{X}|U), \qquad H(Y) = H(V) + H(\widetilde{Y}|V).\]
+
+Since $X$ and $Y$ are independent,
+\[d[X,-Y] = H(X+Y) - \frac{1}{2}H(X) - \frac{1}{2}H(Y)\]
+\[\geq H(U+V) + H\bra{\widetilde{X}+\widetilde{Y}|U,V} - \log 2 - \frac{1}{2}\bra{H(U) + H(\widetilde{X}|U)} - \frac{1}{2}\bra{H(V) + H(\widetilde{Y}|V)}\]
+\[=d[U,-V] + H\bra{\widetilde{X}+\widetilde{Y}|U,V}-\frac{1}{2}\bra{H(\widetilde{X}|U)+H(\widetilde{Y}|V)} - \log 2.\]
+But expanding the conditional entropies as expectations over $U=u$ and $V=v$, we have
+\[H\bra{\widetilde{X}+\widetilde{Y}|U,V}-\frac{1}{2}\bra{H(\widetilde{X}|U)+H(\widetilde{Y}|V)}=\E_{u,v} d\sqbra{\widetilde{X} | U=u, -\bra{\widetilde{Y}|V=v}},\]
+proving the result.
+\end{proof}
+
+
+
+\subsection{Completing the proof}
+
+We can now combine everything to prove the main result.
+\begin{proof}[Proof of \thref{main}.]

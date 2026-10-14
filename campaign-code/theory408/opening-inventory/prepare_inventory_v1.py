@@ -1,0 +1,358 @@
+"""Theory408 read-only continuity extraction; writes only this directory.
+
+No mathematical execution, corpus reading, disposition or promotion occurs.
+References preserve complete records instead of projecting away obligations.
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = Path(__file__).resolve().parent
+BASELINE = "54d3e2ab364a830c81d9dcc673ee02500e8f710e"
+
+
+def read(path):
+    path = ROOT / path
+    raw = path.read_bytes()
+    return json.loads(gzip.decompress(raw) if path.suffix == ".gz" else raw)
+
+
+def pin(path):
+    path = Path(path)
+    if path.is_absolute():
+        path = path.relative_to(ROOT)
+    raw = (ROOT / path).read_bytes()
+    return dict(path=str(path), bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+
+
+def write(name, value):
+    raw = (json.dumps(value, sort_keys=True, ensure_ascii=False, indent=2) + "\n").encode()
+    if name.endswith(".gz"):
+        raw = gzip.compress(raw, mtime=0)
+    (OUT / name).write_bytes(raw)
+    return pin(OUT / name)
+
+
+def ref(manifest, pointer):
+    return dict(manifest=manifest, json_pointer=pointer, full_record_preserved=True)
+
+
+def collect_pins(value, target):
+    if isinstance(value, dict):
+        if {"path", "sha256", "bytes"} <= value.keys():
+            value_pin = {k: value[k] for k in ("path", "sha256", "bytes")}
+            prior = target.setdefault(value["path"], value_pin)
+            assert prior == value_pin, value["path"]
+        for item in value.values():
+            collect_pins(item, target)
+    elif isinstance(value, list):
+        for item in value:
+            collect_pins(item, target)
+
+
+def main():
+    scope_pin = pin("planning/after-theory407/scope-v1.json")
+    portfolio_pin = pin("campaign-code/theory407/root/successor-test-portfolio-v1.json")
+    scope, portfolio = read(scope_pin["path"]), read(portfolio_pin["path"])
+    pointer_name = "baseline-frontier-pointer-v1.json"
+    pointer_raw = subprocess.check_output(["git", "show", f"{BASELINE}:research-frontier-current.json"], cwd=ROOT)
+    (OUT / pointer_name).write_bytes(pointer_raw)
+    pointer = json.loads(pointer_raw)
+    config = read("theory407-search-current-v2.json")
+    bindings = read(portfolio["complete_binding_handoff"]["path"])
+    routing = read(portfolio["complete_receiver_routing"]["path"])
+    discoveries = read(portfolio["new_discovery_handoff"]["path"])
+    sources = read(portfolio["source_followups"]["path"])
+    source_pairs = read(portfolio["source_consumer_probes"]["path"])
+    contexts = read(bindings["context_inventory"]["path"])
+    variants_pin = pin("campaign-code/theory407/review-continuity/literal-variant-adjudications-v1.json")
+    variants = read(variants_pin["path"])
+    selected = read(portfolio["current_root_qualified_records"]["path"])
+    qualification_pin = config["reviewed_frontier"]["current_receiver_qualifications"]
+    qualifications = read(qualification_pin["path"])
+    assert len(qualifications["qualifications"]) == 24
+    qualified_by_id = {q["record_id"]: (i, q) for i, q in enumerate(qualifications["qualifications"])}
+    thorin_ordinals = [8, 13, 14, 41, 49, 64]
+    assert all(any(q.get("ordinal") == n and "epsilon" in q["current_statement"] for q in qualifications["qualifications"]) for n in thorin_ordinals)
+    allocation = {role: [r["ordinal"] for r in selected["records"] if r["lane"] == role] for role in sorted({r["lane"] for r in selected["records"]})}
+    tests = portfolio["tests"]
+    assert [t["ordinal"] for t in tests] == list(range(1, 90))
+    assert sorted(n for values in allocation.values() for n in values) == list(range(1, 90))
+    completed_pairs = {(r["commitment_id"], r["facet_id"]) for r in portfolio["completed_literal_inputs"]}
+    # The append-only 407 advisory retains 2302 investigated rows; lifecycle
+    # removes three completed pairs from the next campaign's pending view.
+    original_binding_rows = bindings["rows"]
+    original_routing_rows = routing["rows"]
+    active_indices = [i for i, b in enumerate(original_binding_rows)
+                      if (b["commitment_id"], b["facet_id"]) not in completed_pairs]
+    removed_indices = sorted(set(range(len(original_binding_rows))) - set(active_indices))
+    assert removed_indices == [299, 344, 1263]
+    bindings["rows"] = [original_binding_rows[i] for i in active_indices]
+    routing["rows"] = [original_routing_rows[i] for i in active_indices]
+    pending_pairs = {(r["commitment_id"], r["facet_id"]) for r in bindings["rows"]}
+    pending_contexts = {i for row in bindings["rows"] for i in row["all_context_indices"]}
+    completed_contexts = {i for i, row in enumerate(contexts["contexts"]) if (row["commitment_id"], row["facet_id"]) in completed_pairs}
+    assert pending_pairs.isdisjoint(completed_pairs)
+    assert pending_contexts.isdisjoint(completed_contexts)
+    assert pending_contexts | completed_contexts == set(range(len(contexts["contexts"])))
+    assert len(routing["rows"]) == len(bindings["rows"]) == len(pending_pairs) == 2299
+    for index, (route, binding) in enumerate(zip(routing["rows"], bindings["rows"])):
+        assert route["binding_index"] == binding["binding_index"]
+        assert route["current_array_index"] == binding["current_array_index"] == active_indices[index]
+        assert (route["commitment_id"], route["facet_id"]) == (binding["commitment_id"], binding["facet_id"])
+        assert binding["original_question"] and binding["original_completion_test"]
+        assert binding["original_question_ref"] and binding["literal_question_and_guard_input"]
+        assert route["current_changed_producer_test_ordinals"]
+        assert all((contexts["contexts"][i]["commitment_id"], contexts["contexts"][i]["facet_id"]) ==
+                   (binding["commitment_id"], binding["facet_id"]) for i in binding["all_context_indices"])
+    discovery_pairs = [(i, n) for i, q in enumerate(discoveries["questions"]) for n in q["tests"]]
+    assert len(discovery_pairs) == len(set(discovery_pairs)) == 2529
+    assert all(str(n) in discoveries["questions"][i]["declared_primary_next_questions_by_consumer"] for i, n in discovery_pairs)
+    assert all(set(map(int, q["declared_primary_next_questions_by_consumer"])) == set(q["tests"]) for q in discoveries["questions"])
+    source_pair_keys = {(r["source_id"], r["consumer_test_ordinal"]) for r in source_pairs["rows"]}
+    assert len(source_pair_keys) == len(source_pairs["rows"]) == 341
+    source_ids = {r["source_id"] for r in source_pairs["rows"]}
+    assert len(source_ids) == 106
+    counts = dict(tests=89, pending_pairs=2299, completed_input_pairs=131, all_historical_pairs=2430,
+                  contexts=len(contexts["contexts"]), pending_contexts=len(pending_contexts),
+                  completed_contexts=len(completed_contexts),
+                  pending_facets=len({r["facet_id"] for r in bindings["rows"]}),
+                  pending_parents=len({r["commitment_id"] for r in bindings["rows"]}),
+                  discovery_groups=len(discoveries["questions"]), discovery_consumer_pairs=len(discovery_pairs),
+                  literal_sources=len(sources["source_actions"]), supplemental_sources=len(sources["additional_source_followups"]),
+                  active_sources=len(source_ids), source_consumer_pairs=len(source_pair_keys), literal_variants=len(variants["rows"]))
+    assert counts == dict(tests=89, pending_pairs=2299, completed_input_pairs=131, all_historical_pairs=2430,
+                         contexts=5353, pending_contexts=5168, completed_contexts=185, pending_facets=562,
+                         pending_parents=63, discovery_groups=493, discovery_consumer_pairs=2529,
+                         literal_sources=46, supplemental_sources=60, active_sources=106,
+                         source_consumer_pairs=341, literal_variants=602)
+    assert not pointer["pending_discussion_supplements"] and not scope["pending_discussion_supplements"]
+    complete_inputs = dict(
+        complete_successor_scope=scope_pin, successor_test_portfolio=portfolio_pin,
+        baseline_frontier_pointer=pin(OUT / pointer_name),
+        complete_context_inventory=bindings["context_inventory"],
+        complete_discovery_handoff=portfolio["new_discovery_handoff"],
+        complete_literal_binding_handoff=portfolio["complete_binding_handoff"],
+        complete_literal_routing=portfolio["complete_receiver_routing"],
+        complete_literal_variants=variants_pin,
+        complete_receiver_coverage=scope["complete_current_inputs"]["current_coverage"],
+        complete_source_consumer_probes=portfolio["source_consumer_probes"],
+        complete_source_followups=portfolio["source_followups"],
+        current_root_qualified_records=portfolio["current_root_qualified_records"],
+        active_search_configuration=pin("theory407-search-current-v2.json"),
+        active_search_manual=pin("theory407-search-manual-v2.md"),
+        mandatory_current_receiver_qualifications=qualification_pin,
+        mandatory_current_qualification_extension=pointer["current_qualification_extension"],
+        binding_completion_admission=pin("campaign-code/theory407/root/binding-completion-admission-v1.json"),
+        local_debt_lifecycle=pointer["current_local_debt_lifecycle"],
+        full134_marking=pin("campaign-code/theory407/root/marking/compact-original-marking-data-v1.json"),
+        index720_addendum=pin("campaign-code/theory407/review-geometry/NS-index720-addendum-v1.json"),
+        current_written_atlas=config["current_written_atlas"],
+        current_written_grammar=config["current_written_grammar"],
+        current_written_coordinates=config["current_written_coordinates"],
+        source_context_authority=pointer["current_source_context_authority"],
+        count_qualification=pointer["current_count_semantics_qualification"],
+        operative_binding_view=pin("campaign-code/theory407/root/operative-successor-view-v1.json"),
+        runtime_observation=pointer["current_runtime_successor_observation"],
+        completed_public_validation=pin("campaign-code/theory407/root/public-validation/review-v1.json"),
+        campaign_label_adoption=pointer["current_work_label_adoption"],
+        campaign_label_qualification=pointer["current_work_label_qualification"],
+        actual_clean_closure=pointer["actual_Theory407_clean_closure"],
+        predecessor_next_campaign=pin("next-campaign-after-theory407-v1.md"),
+        question_resolver=scope["question_resolver"],
+    )
+    complete_inputs.update({"scope_current_" + k: v for k, v in scope["complete_current_inputs"].items()})
+    verification_pins = {}
+    for obj in (portfolio, complete_inputs, sources, variants, qualifications):
+        collect_pins(obj, verification_pins)
+    corpus_metadata_pins = {k: v for k, v in verification_pins.items() if k.startswith("../poly-assist") or "/poly-assist/" in k}
+    verification_pins = {k: v for k, v in verification_pins.items() if k not in corpus_metadata_pins}
+    for expected in verification_pins.values():
+        actual = pin(expected["path"])
+        assert all(actual[k] == expected[k] for k in ("bytes", "sha256")), expected["path"]
+    variant_indices = defaultdict(list)
+    for i, row in enumerate(variants["rows"]):
+        variant_indices[row["facet_id"]].append(i)
+    pending_facet_indices = defaultdict(list)
+    for i, row in enumerate(bindings["rows"]):
+        pending_facet_indices[row["facet_id"]].append(i)
+    completed_facet_indices = defaultdict(list)
+    for i, row in enumerate(portfolio["completed_literal_inputs"]):
+        completed_facet_indices[row["facet_id"]].append(i)
+    assert all(row["facet_id"] in variant_indices for row in bindings["rows"])
+    assert all(row["facet_id"] in pending_facet_indices or row["facet_id"] in completed_facet_indices for row in variants["rows"])
+    literal_map = dict(schema="Theory408ExactLiteralMapping-v1", automatic_promotions=0,
+        full_bindings=portfolio["complete_binding_handoff"], full_routing=portfolio["complete_receiver_routing"],
+        full_variants=variants_pin, full_contexts=bindings["context_inventory"],
+        active_original_row_indices=active_indices, newly_completed_original_row_indices=removed_indices,
+        row_index_semantics="current_array_index indexes this 2299-row pending projection; predecessor_array_index indexes original 2302-row 407 manifests. Historical binding_index is stable.",
+        context_index_semantics="Array index is globally unique; historical occurrence_index is parent-local.",
+        rows=[dict(binding_index=b["binding_index"], current_array_index=i,
+                   predecessor_array_index=active_indices[i],
+                   commitment_id=b["commitment_id"], facet_id=b["facet_id"],
+                   execution_owner=r["execution_owner"], all_context_indices=b["all_context_indices"],
+                   current_changed_producer_test_ordinals=r["current_changed_producer_test_ordinals"],
+                   literal_variant_indices=variant_indices[b["facet_id"]],
+                   full_binding=ref(portfolio["complete_binding_handoff"], f"/rows/{active_indices[i]}"),
+                   full_routing=ref(portfolio["complete_receiver_routing"], f"/rows/{active_indices[i]}"),
+                   original_question_ref=b["original_question_ref"],
+                   literal_question_and_guard_input=b["literal_question_and_guard_input"])
+              for i, (b, r) in enumerate(zip(bindings["rows"], routing["rows"]))],
+        variants=[dict(variant_index=i, facet_id=v["facet_id"],
+                       pending_binding_row_indices=pending_facet_indices[v["facet_id"]],
+                       completed_input_row_indices=completed_facet_indices[v["facet_id"]],
+                       exact_variant=ref(variants_pin, f"/rows/{i}")) for i, v in enumerate(variants["rows"])],
+        completed_input_pairs=sorted(completed_pairs), completed_context_indices=sorted(completed_contexts))
+    literal_map_pin = write("literal-mapping-v1.json.gz", literal_map)
+    source_index = []
+    for kind, key in (("literal", "source_actions"), ("supplemental", "additional_source_followups")):
+        for i, row in enumerate(sources[key]):
+            source_id = row["source_action_ordinal"] if kind == "literal" else row["id"]
+            indices = [j for j, pair in enumerate(source_pairs["rows"]) if pair["source_id"] == source_id]
+            assert indices
+            consumers = sorted(source_pairs["rows"][j]["consumer_test_ordinal"] for j in indices)
+            candidates = sorted(row.get("candidate_successor_test_ordinals", row.get("consumer_test_ordinals", [])))
+            assert set(candidates) <= set(consumers)
+            metadata_pins = {}
+            collect_pins(row, metadata_pins)
+            source_index.append(dict(source_id=source_id, source_kind=kind,
+                exact_source_followup=ref(portfolio["source_followups"], f"/{key}/{i}"),
+                consumer_test_ordinals=consumers, source_consumer_row_indices=indices,
+                inherited_candidate_successor_test_ordinals=candidates,
+                current_consumers_missing_from_candidate_list=sorted(set(consumers) - set(candidates)),
+                pinned_source_record_manifests=list(metadata_pins.values())))
+    source_index_pin = write("source-index-v1.json", dict(schema="Theory408OpeningSourceIndex-v1",
+        automatic_promotions=0, source_reading_credit=0, rows=source_index,
+        exact_consumer_records=portfolio["source_consumer_probes"], source_context_authority=complete_inputs["source_context_authority"]))
+    discovery_index_pin = write("discovery-index-v1.json", dict(schema="Theory408OpeningDiscoveryIndex-v1",
+        automatic_promotions=0, exact_complete_handoff=portfolio["new_discovery_handoff"],
+        rows=[dict(question_index=i, id=q["id"], consumer_test_ordinals=q["tests"],
+                   exact_question=ref(portfolio["new_discovery_handoff"], f"/questions/{i}"),
+                   exact_consumer_map=ref(portfolio["new_discovery_handoff"], f"/questions/{i}/declared_primary_next_questions_by_consumer"))
+              for i, q in enumerate(discoveries["questions"])]))
+    complete_inputs.update(exact_literal_mapping=literal_map_pin, exact_source_index=source_index_pin,
+                           exact_discovery_index=discovery_index_pin)
+    notes = [
+        "Advisory opening extraction only: zero mathematical/source execution credit, no dispositions or promotions, root alone freezes the execution scope.",
+        "Use the root Theory407 successor portfolio. Earlier current_execution_test_portfolio and role views embedded in the scope are historical opening inputs.",
+        "All 89 tests have one inherited primary role. Every full literal variant, parent completion predicate, context and consumer remains mandatory; primary roles and shared producers do not partition away compound obligations.",
+        "All 131 completed local bindings remain inputs and all 2299 pending bindings remain pending. The three new complete-class closures share one precise fixed-receiver question under three historical owners; no broader parent closure is claimed.",
+        "Completed C4x16/kernel12/projector, original64 adapter, actual anti8, both actual rank4 markings, and full original134 rational Hodge40 cycle constructor are inputs. Stale missing-producer wording in inherited descriptions is qualified by completed inputs. Compact integral index5, NS basis index720, family transport, special84 and octic24 are distinct pending targets.",
+        "All 24 current receiver qualifications from the v2 configuration are mandatory, including six Thorin clauses: finite observers and separation depend on K and epsilon, and the inverse obstruction requires a fixed bounded Laplace window. No single finite injective parameter map or unrestricted no-inverse theorem is imported.",
+        "Historical test87 prepublication wording is qualified by the completed Theory407 public validation. New trajectory contracts, changed requests and equal measured budgets remain live.",
+        "Current DPP and Witt summaries include all secondary consumers. Source Plateau mislabel, Thorin general-domain qualification and Eomega erratum persist through pinned source/qualification records.",
+        "No mirrored corpus was read. Source pins and inherited source obligations are metadata, not fresh exact-source execution.",
+        "A watched producer, shared calculation or source proximity does not satisfy a receiver. Each consumer requires local work and precise remaining inputs.",
+    ]
+    mandatory = ["complete_literal_binding_obligations", "inherited_discovery_consumer_followups", "additional_discovery_questions",
+        "source_specific_consumer_followups", "new_source_co_consumers", "required_current_qualification_refs",
+        "inherited_hostile_controls", "reopening_conditions", "opening_execution_test", "success_criteria"]
+    keep = ["ordinal", "id", "actual_receiver", "next_exact_test", "current_exact_residuals", "current_qualified_guards",
+        "cheapest_falsifier", "missing_registered_producer", "success_criteria", "current_scoped_input_ref", "full_inherited_question_and_guards_ref"]
+    role_pins, role_counts, ordinal_rows = {}, {}, []
+    for role, ordinals in allocation.items():
+        ordinal_set = set(ordinals)
+        owned = [i for i, row in enumerate(routing["rows"]) if row["execution_owner"] == role]
+        watched = [i for i, row in enumerate(routing["rows"]) if ordinal_set.intersection(row["current_changed_producer_test_ordinals"])]
+        d_pairs = [(i, n) for i, n in discovery_pairs if n in ordinal_set]
+        s_rows = [i for i, row in enumerate(source_pairs["rows"]) if row["consumer_test_ordinal"] in ordinal_set]
+        compact_tests = []
+        for ordinal in ordinals:
+            t = tests[ordinal - 1]
+            current = selected["records"][ordinal - 1]
+            assert current["ordinal"] == ordinal
+            row = {k: t[k] for k in keep}
+            qualifier = qualified_by_id.get(current["id"])
+            effective_statement = qualifier[1]["current_statement"] if qualifier else current["statement"]
+            local_source_rows = [i for i in s_rows if source_pairs["rows"][i]["consumer_test_ordinal"] == ordinal]
+            row.update(lane=role, last_result_consumed=effective_statement,
+                last_result_historical_statement_ref=ref(portfolio["current_root_qualified_records"], f"/records/{ordinal - 1}/statement"),
+                mandatory_current_record_qualification=ref(qualification_pin, f"/qualifications/{qualifier[0]}") if qualifier else None,
+                mandatory_current_record_guards=qualifier[1]["current_guards"] if qualifier else [],
+                last_result_title=current["title"], last_result_authority=current["authority_class"],
+                last_result_evidence=current["evidence"],
+                full_test=ref(portfolio_pin, f"/tests/{ordinal - 1}"), mandatory_full_test_fields=mandatory,
+                literal_binding_ref_count=len(t["complete_literal_binding_obligations"]),
+                literal_binding_row_indices=[i for i, r in enumerate(routing["rows"]) if ordinal in r["current_changed_producer_test_ordinals"]],
+                predecessor_literal_binding_row_indices=[active_indices[i] for i, r in enumerate(routing["rows"]) if ordinal in r["current_changed_producer_test_ordinals"]],
+                exact_remaining_clause_refs={k: ref(portfolio_pin, f"/tests/{ordinal - 1}/{k}") for k in mandatory},
+                discovery_question_index_and_consumer_ordinal=[pair for pair in d_pairs if pair[1] == ordinal],
+                source_consumer_row_indices=local_source_rows,
+                source_ids=[source_pairs["rows"][i]["source_id"] for i in local_source_rows],
+                automatic_promotions=0)
+            compact_tests.append(row)
+            ordinal_rows.append(row)
+        role_counts[role] = dict(tests=len(ordinals), owned_pending_pairs=len(owned), watched_producer_pairs=len(watched),
+                                discovery_consumers=len(d_pairs), source_consumers=len(s_rows))
+        role_pins[role] = write(role + "-portfolio-v1.json", dict(schema="Theory408AdvisoryRolePortfolio-v1",
+            role=role, baseline_commit=BASELINE, automatic_promotions=0, root_adoption_required=True,
+            authority_notes=notes, complete_inputs=complete_inputs, test_ordinals=ordinals, tests=compact_tests,
+            owned_literal_binding_row_indices=owned, watched_producer_literal_binding_row_indices=watched,
+            owned_predecessor_literal_binding_row_indices=[active_indices[i] for i in owned],
+            watched_predecessor_literal_binding_row_indices=[active_indices[i] for i in watched],
+            discovery_question_index_and_consumer_ordinal=d_pairs, source_consumer_row_indices=s_rows,
+            literal_variant_indices=sorted({v for i in owned for v in literal_map["rows"][i]["literal_variant_indices"]}),
+            full_parent_questions=ref(scope_pin, "/questions"), completed_inputs=ref(portfolio_pin, "/completed_literal_inputs"),
+            counts=role_counts[role]))
+    assert sum(v["tests"] for v in role_counts.values()) == 89
+    assert sum(v["owned_pending_pairs"] for v in role_counts.values()) == 2299
+    assert sum(v["discovery_consumers"] for v in role_counts.values()) == 2529
+    assert sum(v["source_consumers"] for v in role_counts.values()) == 341
+    ordinal_rows.sort(key=lambda r: r["ordinal"])
+    ordinal_pin = write("ordinal-routing-v1.json", dict(schema="Theory408ExactOrdinalRouting-v1", rows=ordinal_rows,
+                                                       automatic_promotions=0, mathematical_execution_credit=0))
+    def cell(value):
+        return str(value).replace("|", "\\|").replace("\n", " ")
+    summary = ["# Theory408 opening routing inventory", "", "Advisory inventory only; full completion predicates and all consumers remain mandatory. No new mathematical results or closure dispositions are asserted.", "",
+        f"Baseline: `{BASELINE}`. 89 tests; 2299 pending bindings / 131 completed inputs; 602 literal variants; 5353 contexts; 493 discoveries / 2529 consumer pairs; 106 sources / 341 pairs. Pending discussion supplements: none.", "",
+        "The table preserves exact next-test wording. Exact targets, prior result statements, source pins and complete literal/consumer indices are in `ordinal-routing-v1.json` and the five lane packets. Historical test87 public-validation wording is qualified by the completed406 public-validation receipt; it is not new407 research debt.", "",
+        "| Ordinal | Lane | Receiver | Last result consumed | Exact next test |", "|---:|---|---|---|---|"]
+    for row in ordinal_rows:
+        summary.append("| " + " | ".join(map(cell, [row["ordinal"], row["lane"], row["actual_receiver"], row["last_result_title"], row["next_exact_test"]])) + " |")
+    (OUT / "ordinal-frontier-v1.md").write_text("\n".join(summary) + "\n")
+    inventory_pin = write("inventory-v1.json", dict(schema="Theory408OpeningContinuityInventory-v1", status="PASS-ADVISORY",
+        baseline_commit=BASELINE, automatic_promotions=0, root_adoption_required=True,
+        complete_inputs=complete_inputs, counts=counts, roles=role_pins, role_test_ordinals=allocation,
+        role_counts=role_counts, authority_notes=notes, mathematical_execution_credit=0,
+        corpus_source_reading_performed=False, no_context_payload_replication=True,
+        protected_paper_to_execution_floor="1/4", actual_effort_to_be_set_and_reconciled_by_root=True,
+        pending_discussion_supplements=[], pending_discussion_mandatory_question_ids=pointer["pending_discussion_mandatory_question_ids"],
+        incorporated_discussion_supplements=pointer["incorporated_discussion_supplements"],
+        preserved_completed_inputs=ref(portfolio_pin, "/completed_literal_inputs"),
+        preserved_full_parent_questions=ref(scope_pin, "/questions"), exact_ordinal_routing=ordinal_pin,
+        readable_ordinal_table=pin(OUT / "ordinal-frontier-v1.md"),
+        helpers=dict(previous_extraction="campaign-code/theory407/opening-inventory/prepare_inventory_v1.py",
+            complete_question_resolver="campaign-code/theory407/publication-prep/compact_questions_v1.py",
+            previous_root_scope_opener="campaign-code/theory407/root/open_scope_v1.py",
+            commitment_checker="apoly/research_commitments.py")))
+    verification_pin = write("verification-v1.json", dict(schema="Theory408OpeningContinuityVerification-v1", status="PASS",
+        inventory=inventory_pin, baseline_commit=BASELINE, input_files_verified=len(verification_pins),
+        verified_input_bytes=sum(p["bytes"] for p in verification_pins.values()), verified_pins=list(verification_pins.values()),
+        inherited_corpus_pins_preserved_without_reading=list(corpus_metadata_pins.values()),
+        corpus_pin_status="Metadata preserved from pinned repository records; external corpus bytes not read or reverified in opening inventory.",
+        counts=counts, role_counts=role_counts, all_tests_assigned_exactly_once=True,
+        pending_and_completed_contexts_disjoint_and_complete=True, complete_original_question_and_completion_refs_present=True,
+        all_discovery_consumer_declarations_present=True, all_source_candidate_pairs_are_preserved_current_consumer_pairs=True,
+        source_candidate_list_omissions=[dict(source_id=r["source_id"], omitted_current_consumers=r["current_consumers_missing_from_candidate_list"])
+            for r in source_index if r["current_consumers_missing_from_candidate_list"]],
+        all_341_source_consumer_pairs_preserved=True,
+        all_602_literal_variants_mapped_to_preserved_binding_facets=True,
+        inherited_literal_binding_primary_owner_preserved=True, root_marking_shared_producer_role_explicit=True,
+        mathematical_execution_credit=0, automatic_promotions=0, source_reading_credit=0, global_mutations_performed=False))
+    artifacts = [pin(path) for path in sorted(OUT.iterdir()) if path.is_file() and path.name != "seal-v1.json"]
+    write("seal-v1.json", dict(schema="Theory408OpeningInventorySeal-v1", status="PASS-SEALED-ADVISORY",
+        baseline_commit=BASELINE, inventory=inventory_pin, verification=verification_pin,
+        artifacts=artifacts, counts=counts, mathematical_execution_credit=0, source_reading_credit=0,
+        automatic_promotions=0, root_adoption_required=True, authoritative_root_files_modified=False))
+    print(json.dumps(dict(status="PASS-ADVISORY", counts=counts, role_counts=role_counts,
+                         inventory=inventory_pin, seal=pin(OUT / "seal-v1.json")), indent=2))
+
+
+if __name__ == "__main__":
+    main()

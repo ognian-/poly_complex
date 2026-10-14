@@ -10832,3 +10832,27 @@ compound binding remains covered; completed NS/integral-cycle producers become
 inputs. The next primary frontier is actual cochain/cup/deRham and family
 comparison, global same-object obstruction, individual conic inversion and Chow
 composition, while all other original lines retain their complete obligations.
+
+## Theory410 — conic-derived elliptic maps and fixed-catalog Chow comparison
+
+The [Theory410 synthesis](theory410-synthesis-v1.md) constructs both retained
+individual conic ideals over one complex place. Their equations yield four
+independent degree-six maps spanning primitive-six H1, normalized to the actual
+compiler elliptic model and paired with the degree-eight Eplus map. The P
+quotient has polarization type(2,12); identifying its particular integral
+marking with these explicit maps is the next comparison. The fixed352-generator
+catalog has an additive Chow inverse to integral Hodge40 and312 trivial
+relations. Effective principal functions, composition and family transport
+remain. Same-W local Ext1, a transverse Work2 phase, actual CM15 H1 donors,
+uniform recording, original clock densities and intrinsic Nygaard comparisons
+add cross-line operands with their exact obstructions retained.
+
+The atlas has2664 reviewed records and244 separately callable services, with
+no new native action. Original GEM TV is restored as completed historical
+input, not new proof credit. The [complete411 frontier](next-campaign-after-theory410-v1.md)
+carries607 discovery groups/3164 consumers and129 source obligations/489
+consumers, preserving every old compound predicate and completed input. All
+89 tests received current passes; protected source implementation is124/442
+estimated substantive units. Fresh benchmark, corpus, surprise, independent
+review and constrained trajectory lanes ran. The four-campaign goal remains
+active; clean closure and push are recorded separately.

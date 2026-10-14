@@ -1,0 +1,13 @@
+--- sealed_commitment_check_v1.py
++++ sealed_commitment_check_v2.py
+@@ -35,6 +35,10 @@
+    super().__init__(module);self.initial_metadata={};self.final_refs={};self.sealing=False
+   def snapshot(self,root,ref):
+    snapshot=super().snapshot(root,ref)
++   # Git-qualified references address a commit blob, not the live file. The
++   # original cache deliberately bypasses every ref carrying a commit key.
++   # Its None snapshot cannot mean that an ordinary live-file pin changed.
++   if type(ref)is dict and 'commit'in ref:return snapshot
+    try:key=(str(root.resolve()),str(Path(abspath(root.resolve()/ref['path']))))
+    except (KeyError,TypeError,AttributeError):return snapshot
+    if key in self.initial_metadata and (snapshot is None or snapshot[2:]!=self.initial_metadata[key]):

@@ -1,0 +1,75 @@
+{
+  "schema": "Theory410SealedCommitmentCheckerReview-v1",
+  "status": "PASS-ADVISORY-REQUIRES-ROOT-ADOPTION",
+  "automatic_promotions": 0,
+  "root_adjudicated": false,
+  "implementation": {
+    "path": "campaign-code/theory410/review-publication/performance/sealed_commitment_check_v1.py",
+    "bytes": 8221,
+    "sha256": "b91fd10ae055a907b36f6548791f757776ad78c30aa501f14c5752fdbc822088"
+  },
+  "cache_implementation": {
+    "path": "campaign-code/theory410/publication-engineering/memoized_commitment_check_v1.py",
+    "bytes": 7909,
+    "sha256": "73a0584a8e2461bd7b48a0f38db7bbe73e80ee21aca97b5228442582c6b4c09c"
+  },
+  "official_checker": {
+    "path": "apoly/research_commitments.py",
+    "bytes": 16529,
+    "sha256": "fe05137e6f61d31505265acea0aba96967fb264745ff674d6bf63a1a6cb41fbb"
+  },
+  "tests": {
+    "path": "campaign-code/theory410/review-publication/performance/test_sealed_commitment_check_v1.py",
+    "bytes": 8003,
+    "sha256": "25d462e62591edc9ca5395484579161870ce98a048175ada30a28ab9621c4bc7"
+  },
+  "test_command": "python3 -B campaign-code/theory410/review-publication/performance/test_sealed_commitment_check_v1.py -v",
+  "tests_passed": 14,
+  "complete_official_main_differential_cases": 8,
+  "mutation_and_final_sweep_controls": 6,
+  "actual_control_input_inventory": {
+    "path": "campaign-code/theory410/review-publication/performance/actual-control-input-inventory-v1.json",
+    "bytes": 11317,
+    "sha256": "f0267d78de2dc97ab3d2a16f2a1e2c52a1445bbd56178f39823aa964ea512726"
+  },
+  "read_work_diagnosis": {
+    "path": "campaign-code/theory410/review-publication/performance/read-work-inventory-v1.json",
+    "bytes": 7277,
+    "sha256": "62ed887f4e6074a467ed9360cbd920c725241b4ce01e2387784914c6624f9081"
+  },
+  "implementation_scope": "Owned invocation wrapper only. No global checker code, active official process, authority file or alias changed.",
+  "static_outcome_preservation": "Eight full official main fixtures compare exact stdout and success/failure outcome plus exception type/message for unchanged valid and invalid inputs: validate, closure, open/closed questions, invalid scope, wrong original predicate, changed/wrong/missing evidence, and unqualified external address.",
+  "control_input_policy": "Initial and final content/stat seals cover ledger, mutable pointer, explicit or pointer-selected scope, historical frontier manifests, qualified-address registry, current aliases, and closure-selected successor. Original checker/cache code verified before compilation and implementations rechecked before stdout.",
+  "evidence_policy": "Every first successful ordinary predicate uses the exact original check_ref. Stable metadata permits process-local reuse of only that exact predicate. Every unique successful ordinary or bypassed predicate is fully rechecked uncached before stdout; ordinary actual byte size and hash are emitted in the diagnostic. Git, external, malformed and symlink paths remain uncached.",
+  "failure_output_policy": "Official PASS stdout is withheld until final full predicate sweep, control seals and implementation seals pass.",
+  "stronger_frozen_input_precondition": true,
+  "ordinary_metadata_not_newly_validated": [
+    "bytes",
+    "json_pointer"
+  ],
+  "limitations": [
+    "Metadata reuse assumes honest local filesystem change metadata; this is not unconditional semantic equivalence under concurrent adversarial filesystem changes.",
+    "Same-size writes with restored mtime are rejected by ctime; inode replacement rejects even if content is unchanged.",
+    "Final full hashing catches persistent content change even when metadata probes are deliberately forged in a test.",
+    "A hostile ABA changing content during cache-hit windows and restoring all observations cannot be excluded; no atomic whole-tree/same-time snapshot is claimed.",
+    "Existing raw runs and earlier memoized outputs remain separate evidence. No full official command run was duplicated by reviewer."
+  ],
+  "root_commands": [
+    [
+      "python3",
+      "-B",
+      "campaign-code/theory410/review-publication/performance/sealed_commitment_check_v1.py",
+      "closure",
+      "--scope",
+      "campaign-code/theory410/executed-scope-v1.json"
+    ],
+    [
+      "python3",
+      "-B",
+      "campaign-code/theory410/review-publication/performance/sealed_commitment_check_v1.py",
+      "validate",
+      "--scope",
+      "planning/after-theory410/scope-v3.json"
+    ]
+  ]
+}

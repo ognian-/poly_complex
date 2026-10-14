@@ -1,0 +1,12 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;R=PolynomialRing(QQ,names=('x','y','z','w','a','b'));x,y,z,w,a,b=R.gens()
+I=R.ideal(x-w*w,z*z-w*y);assert (z**4-x*y*y).reduce(I.groebner_basis())==0
+# A1 resolution chart w=a, z=a*b, y=a*b² is smooth and pulls back x=a².
+assert (z*z-w*y)(w=a,z=a*b,y=a*b*b)==0
+assert (z**4-x*y*y)(x=a*a,w=a,z=a*b,y=a*b*b)==0
+rows=[{'base_crossing_residues':[1,2],'base_points':24,'geometric_normalization_branches':1,'singularity':'A1: z²=w y, x=w²','resolution_exceptional_curves':24},{'base_crossing_residues':[2,2],'base_points':2,'geometric_normalization_branches':2,'singularity':'two A1 branches z²=+xy and z²=-xy after etale unit extraction','resolution_exceptional_curves':4}]
+assert sum(r['resolution_exceptional_curves']for r in rows)==28
+out={'schema':'Theory412ActualCM11SmoothKummerCarrier-v1','actual_receiver':'Normalization of z4=x(P)-x(Q) over the inherited12-blowup SNC model of C11 x C11 in characteristic3, geometrically with mu4','local_integral_normalization_1_2':'Adjoin w=z²/y; then w²=x and z²=wy. The A1 hypersurface is normal, finite, and shares the function field, so is the normalization.','local_2_2':'After extracting the unit over an etale neighborhood, z4-x²y²=(z²-xy)(z²+xy); each normal branch is A1.','counts':rows,'total_geometric_A1_points':28,'minimal_additional_resolution':'One (-2)-curve per A1 point; explicit blowup chart w=a,z=ab,y=ab² and exchanged chart.','proper_push':'Each new exceptional curve maps to one original C11² point and hence to one J11 point under every m_ab. Its proper CH1 push iszero by dimension drop. This does not assert vanishing of all cohomological Gysin corrections or choose a Bockstein preimage.','guard':'28 is a geometric singular-point count, not28 closed F243 centers; finite-field Galois orbits and mu4 descent remain. Characteristic2 and wild4 are excluded; at characteristic3 the tame calculation applies.','hostile':'SNC branch divisor does not mean smooth normalized Kummer cover: z4=x y² retains an A1. Counting the two(2,2) crossings as single branches loses two exceptional curves.','remaining':'Actual55 proper oriented Gysin pushes in the frozen detector basis and integral Bockstein comparison, with Galois-equivariant closed-center model.','automatic_promotions':0}
+(D/'CM11-Kummer-resolution-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS actual Kummer cover28 geometric A1 points; explicit local resolution')

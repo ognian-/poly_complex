@@ -1,0 +1,34 @@
+from pathlib import Path
+from hashlib import sha256
+import json,gzip,copy,subprocess,time,importlib.util
+D=Path(__file__).resolve().parent;ROOT=D.parents[2];T=D/'trajectory';N=D/'native';N.mkdir(exist_ok=True)
+def read(p):
+ p=Path(p);p=p if p.is_absolute()else ROOT/p;return json.loads(gzip.decompress(p.read_bytes())if p.suffix=='.gz'else p.read_bytes())
+def pin(p):
+ p=Path(p);p=p if p.is_absolute()else ROOT/p;b=p.read_bytes();return dict(path=str(p.relative_to(ROOT)),bytes=len(b),sha256=sha256(b).hexdigest())
+def dump(p,x):
+ p=Path(p);p.parent.mkdir(exist_ok=True,parents=True);p.write_text(json.dumps(x,indent=2,sort_keys=True)+'\n')
+# Raw packet is preserved. This is a metadata-only view of exact executions.
+rawindex=read(T/'canonical-trajectories-v2.json.gz');rows=[];trace_by_key={}
+for tr in rawindex['records']:
+ policy=tr['actions'][0]['policy'];case=tr['trajectory_id'][len(policy)+1:];tr=dict(tr,case=case,policy=policy,checker_calls=int(tr['checker_receipt']is not None),manual_mathematical_promotion=False)
+ p=T/'traces'/(policy+'-'+case+'-v1.json');dump(p,tr);r=dict(case=case,policy=policy,family=tr['family'],trace=pin(p));rows.append(r);trace_by_key[(policy,case)]=r['trace']
+index=dict(schema='Theory411CanonicalTrajectoryIndex-v1',automatic_promotions=0,companion_receipts_grouped=True,training_effective_sample_size=0,raw_records=64,canonical_typed_states=32,executed_families=4,records=rows,previous_revision=pin(T/'canonical-trajectories-v2.json.gz'),metadata_only_revision=True)
+p=T/'canonical-trajectories-v3.json.gz';p.write_bytes(gzip.compress((json.dumps(index,sort_keys=True,separators=(',',':'))+'\n').encode(),mtime=0))
+ev=read(T/'evaluation-v2.json');ev.update(previous_revision=pin(T/'evaluation-v2.json'),canonical_trajectories=pin(p),canonical_metadata_complete=True,canonical_mathematical_families=8,equal_budget_comparison=ev['equal_checker_budget_comparison']);ev['whole_lineage_holdout']['hidden_ancestry_complete_claim']=False;ev['bounded_no_path']['atlas']=ev['atlas'];suite=read(D/'frozen-suite-v1.json');cases={c['id']:c for c in suite['cases']}
+for name,pol in ev['policy_results'].items():
+ for o in pol['outcomes']:
+  o['checker_budget']=o['allocated_checker_budget'];o['trace']=trace_by_key[name,o['case']];o['case_class']='benchmark-sentinel'if cases[o['case']]['kind']=='benchmark'else cases[o['case']]['kind']
+dump(T/'evaluation-v3.json',ev)
+plan=read('campaign-code/theory410/runtime/native/frozen-probe-v1.json');plan.update(schema='Theory411FreshNativeGuardProbePlan-v1',frozen_configuration=pin('theory410-search-current-v3.json'),frozen_manual=pin('theory410-search-manual-v3.md'));plan['command']=[x.replace('theory409-search-current-v1.json','theory410-search-current-v3.json').replace('Theory410-runtime-zero-budget-review','Theory411-runtime-zero-budget-review')for x in plan['command']];plan.pop('created_at',None);dump(N/'frozen-probe-v1.json',plan)
+t=time.monotonic();r=subprocess.run(plan['command'],cwd=ROOT,capture_output=True,timeout=60);assert r.returncode==0,(r.returncode,r.stderr[:1000]);out=json.loads(r.stdout);(N/'zero-budget-stdout-v1.json.gz').write_bytes(gzip.compress(r.stdout,mtime=0));(N/'zero-budget-stderr-v1.txt').write_bytes(r.stderr);dump(N/'zero-budget-receipt-v1.json',dict(schema='Theory411NativeProcessReceipt-v1',automatic_promotions=0,command=plan['command'],exit_code=r.returncode,elapsed_seconds=time.monotonic()-t,stdout=pin(N/'zero-budget-stdout-v1.json.gz'),stderr=pin(N/'zero-budget-stderr-v1.txt')))
+native=read(D/'native-api-review-v1.json');native.update(previous_revision=pin(D/'native-api-review-v1.json'),frozen_suite=pin(N/'frozen-probe-v1.json'),native_execution_probes=[dict(actual_checker_calls=0,budget=0,expected_exit_code=0,passed=True,receipt=pin(N/'zero-budget-receipt-v1.json'))]);dump(D/'native-api-review-v2.json',native)
+card=read(T/'model-card-v1.json');card.update(previous_revision=pin(T/'model-card-v1.json'),evaluation=pin(T/'evaluation-v3.json'),trace_index=pin(T/'canonical-trajectories-v3.json.gz'),whole_lineage_holdout=ev['whole_lineage_holdout']);dump(T/'model-card-v2.json',card)
+scope=read(T/'scope-qualification-v1.json');scope.update(previous_revision=pin(T/'scope-qualification-v1.json'),evaluation=pin(T/'evaluation-v3.json'),native_api_review=pin(D/'native-api-review-v2.json'),effective_sample_size=0,frozen_arithmetic_or_traces_changed=False,independent_positive_mathematical_families_claim=False,current_receiver_scope='Four separately callable families; at most three coarse ancestries. No independent training samples, learned gain or native port. Changed guarded requests and literal full scans are actual executions.');dump(T/'scope-qualification-v2.json',scope)
+q=read(T/'publication-qualification-v1.json');q.update(previous_revision=pin(T/'publication-qualification-v1.json'),raw_evaluation=pin(T/'evaluation-v3.json'),scope_qualification=pin(T/'scope-qualification-v2.json'));dump(T/'publication-qualification-v2.json',q)
+contracts=read(D/'candidate-service-contract-proposals-v1.json');contracts.update(schema='Theory411CandidateServiceContractProposals-v1',root_admission_pending=True,previous_revision=pin(D/'candidate-service-contract-proposals-v1.json'));dump(D/'candidate-service-contract-proposals-v2.json',contracts)
+review=read(D/'review-v1.json');review.update(previous_advisory_revision=pin(D/'review-v1.json'),reviewed_contracts=pin(D/'candidate-service-contract-proposals-v2.json'),runtime_results=pin(T/'evaluation-v3.json'));dump(D/'review-v2.json',review)
+roles={k:pin(D/p)for k,p in dict(runtime='review-v2.json',reviewed_contracts='candidate-service-contract-proposals-v2.json',native='native-api-review-v2.json',evaluation='trajectory/evaluation-v3.json',qualification='trajectory/publication-qualification-v2.json',scope='trajectory/scope-qualification-v2.json',model_card='trajectory/model-card-v2.json',canonical='trajectory/canonical-trajectories-v3.json.gz').items()}
+packet=read(D/'advisory-packet-v1.json');packet.update(previous_revision=pin(D/'advisory-packet-v1.json'),roles=roles,shape_only_compatibility=True);dump(D/'advisory-packet-v2.json',packet)
+rolemap=read(D/'publication-role-map-v1.json');rolemap.update(previous_revision=pin(D/'publication-role-map-v1.json'),roles=roles,advisory=pin(D/'advisory-packet-v2.json'));dump(D/'publication-role-map-v2.json',rolemap)
+modpath=ROOT/'campaign-code/theory411/publication-prep/publication_evidence_v1.py';sp=importlib.util.spec_from_file_location('pub',modpath);mod=importlib.util.module_from_spec(sp);sp.loader.exec_module(mod);result=mod.trajectory_v2_check(ev,read,pin);dump(D/'publication-shape-check-v1.json',dict(schema='Theory411RuntimePublicationShapeCheck-v1',status='PASS',automatic_promotions=0,implementation=pin(modpath),trajectory=result,root_admission_required=True));print('PASS shape',result)

@@ -1,0 +1,47 @@
+from pathlib import Path
+import hashlib,json,datetime
+ROOT=Path('/home/ogi-agent/github/poly_complex');OUT=ROOT/'campaign-code/theory418/blind'
+def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def pin(p):
+ p=Path(p); b=p.read_bytes()
+ try:n=str(p.relative_to(ROOT))
+ except ValueError:n=str(p)
+ return {'path':n,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+def write(p,x):
+ with p.open('x') as f:json.dump(x,f,indent=2,sort_keys=True,ensure_ascii=False);f.write('\n')
+ledger=json.loads((OUT/'prospective-ledger-v1.json').read_text())
+index=json.loads((OUT/'execution-index-v1.json').read_text())
+observations={
+'classical-hodge':'The three displayed rows expose an exceptional-cycle question, a coefficient/topology separator, and ordinary divisor-class recipes. None supplies the named full rational cycle family with Chow-to-filtered-period comparison. The ordinary rank21 recipe cannot discharge the exceptional CH2 producer.',
+'categorical-kahler':'The three displayed rows expose conductor/curve Ext and flux controls, a trivial-action CM15 Lagrangian and an independent torus Floer receiver. The original nontrivial action, off-diagonal categorical response, same-carrier comparison and nonlinear naturality remain guarded. Curve Ext does not supply the required fourfold/categorical comparison.',
+'discrete-lie':'The three displayed rows expose a nonextendable rank1 character and retained rank7 module, plus finite forward compression statements. Forward semigroup powers with a nonzero inverse defect cannot be promoted to an equivariant group-action/building globalization or measurable rigidity conclusion.',
+'condensed-perfectoid':'The three displayed rows expose a bounded finite-free homotopy solver, an ordinary finite-rank p-adic compatibility statement and a crystalline-specialized solid Nygaard limit with finite-perfect tensor exchange. Original nonsplit geometric maps, full filtration/Frobenius, A_inf specialization-limit and perfectoid descent remain required; finite-perfect coefficients cannot be dropped.'}
+reopening={
+'classical-hodge':'A supplied same-object rational Chow cycle producer with the exact target coordinates and commuting filtered cycle-class map; inspect any new native output matching CycleClassMap, AlgebraicCycleFamily or FilteredPeriodComparison.',
+'categorical-kahler':'An actual original-carrier categorical/Floer arrow with off-diagonal response, retained brane choices and checked nonlinear naturality; a same-carrier receiver change must be explicit.',
+'discrete-lie':'An equivariant building/flag chain comparison with the declared coefficient module plus measurable boundary and overlap/opposition gluing, or a changed action/receiver resolving the exact inverse defect.',
+'condensed-perfectoid':'Original geometric filtered/Frobenius tower maps with homotopy witnesses and an exact solid tensor-limit/descent theorem under the actual coefficients and site; new nonperfect coefficients require new hypotheses.'}
+clients=[]
+for row,receipt in zip(ledger['rows'],index['receipts']):
+ c=row['client_id']; wrap=json.loads((ROOT/receipt['stdout']['path']).read_text()); arm=wrap['result']['result']['reviewed_frontier']
+ assert receipt['returncode']==0 and wrap['returncode']==0 and arm['automatic_promotions']==0
+ assert arm['native_checker_calls']==0 and arm['atlas_mutations']==0 and not arm['native_input_inferred']
+ matches=[]
+ for i,m in enumerate(arm['matches']):
+  r=m['record']; assert r.get('native_ports')==0 and r.get('full_parent_closed') is False
+  matches.append({'id':m['id'],'rank':i+1,'score':m['score'],'shared_terms':m['shared_terms'],'authority_class':r['authority_class'],'record_kind':r['record_kind'],'statement':r['statement'],'remaining_operand':r['remaining_operand'],'guards':r['guards'],'native_ports':r['native_ports'],'semantic_executable':r['semantic_executable'],'full_parent_closed':r['full_parent_closed'],'record_ref':{'manifest':receipt['stdout'],'json_pointer':f'/result/result/reviewed_frontier/matches/{i}/record'}})
+ client={'client_id':c,'client_spec':row['client_spec'],'spec_version':31,'question_id':row['question_id'],'prospective_question':row['prospective_question'],'query':row['query'],'query_receipt':pin(OUT/'runs'/f'{c}.receipt.json'),'execution_route':wrap['execution_route'],'backend':wrap['result']['backend'],'interpreter':wrap['interpreter'],'search_bounds':{'reviewed_only':True,'limit':3,'library_records':arm['library_records'],'eligible_records':arm['eligible_records'],'actual_query_probe_invocations':1,'ranking':arm['ranking']},'authority':'advisory computational receipt of current reviewed visibility; existing result authority retained, no new mathematical verification','matched_rows':matches,'guards':row['guards'],'hostile_controls':row['hostile_controls'],'forbidden_relaxations':row['forbidden_relaxations'],'falsifier':row['falsifier'],'hard_gate_ids':[o['id'] for o in row['obligations']],'residual_before':row['normalized_residuals'],'residual_after':row['normalized_residuals'],'residual_change':'none established by this blind bounded visibility check','status':'blind-current-visibility-no-change-to-broad-gates','hard_discharges':0,'automatic_promotions':0,'native_checker_calls':0,'atlas_mutations':0,'no_change_receipt':True,'bounded_conclusion':observations[c],'reopening_condition':reopening[c],'no_global_absence_claim':True,'deep_attack_trigger':{'fired':False,'reason':'No newly supplied typed frontier delta or exact benchmark discharge is present in this blind baseline-only check.'}}
+ write(OUT/f'{c}-sentinel-v1.json',client);clients.append(client)
+checks=[]
+for p in ledger['pins']:
+ live=pin(ROOT/p['path'])
+ checks.append({'path':p['path'],'matches_frozen':live==p})
+assert all(x['matches_frozen'] for x in checks)
+assert len(clients)==4 and index['actual_query_probe_invocations']==4
+packet={'schema':'Theory418SealedBlindAdvisory-v1','campaign':'Theory418','role':'fresh-blind-four-client-sentinel','baseline_commit':ledger['baseline_commit'],'automatic_promotions':0,'corpus_reads':0,'blind_ledger':'campaign-code/theory418/blind/prospective-ledger-v1.json','blind_ledger_pin':pin(OUT/'prospective-ledger-v1.json'),'prospective_seal':pin(OUT/'prospective-seal-v1.json'),'execution_index':pin(OUT/'execution-index-v1.json'),'sealed_utc':utc(),'standing_clients_count':4,'standing_clients':clients,'actual_query_probe_invocations':4,'query_probe_budget_max':8,'native_checker_calls':0,'hard_discharges':0,'benchmark_gate_count':15,'all_benchmark_gates_remain_open':True,'authority':'sealed subagent advisory only; integration and authoritative adjudication reserved for root','blindness_declarations':dict(ledger['blindness'],prospective_questions_frozen_before_queries=True,no_campaign_conclusions_received=True,no_corpus_queries=True,no_primary_corpus_sources_opened=True,predecessor_reviewed_atlas_records_including_source_scoped_authority_permitted=True,view_preparation_calls=0,hardlinks_recreated=0,authoritative_edits=0),'provenance':ledger['pins'],'frozen_pin_validation':checks,'source_and_runtime_boundary':'No corpus source or source-card query was read or executed. Published manuals contain old example commands and reviewed atlas records contain historical source metadata. The inherited runtime may verify pinned dependencies; this is not a primary-source reading or new source intake. All queries reused the existing frozen view with live native admissions checked before/after.','guards':['Reviewed retrieval is not native composition.','Top3 displayed rows do not exhaust the library.','No formal proof, independent mathematical reconstruction or first-origin claim arises from these queries.','Broad benchmark predicates and all receiver/coefficient/topology/orientation/variance guards persist.'],'falsifiers':[x['falsifier'] for x in clients],'bounded_conclusions':['Four fresh actual queries completed successfully with zero automatic promotions and no atlas mutations.','The displayed rows retain explicit missing operands; no broad benchmark discharge or residual reduction is established.','This packet gives baseline visibility for later conditioned comparison and does not assess the undisclosed Theory418 frontier.'],'reopening_conditions':[{'client_id':x['client_id'],'condition':x['reopening_condition']} for x in clients]}
+write(OUT/'advisory-v1.json',packet)
+write(OUT/'validation-v1.json',{'schema':'Theory418BlindValidation-v1','validated_utc':utc(),'four_clients':len(clients)==4,'budget_observed':4<=8,'all_queries_succeeded':True,'all_native_checker_calls_zero':True,'all_atlas_mutations_zero':True,'all_pins_unchanged':True,'automatic_promotions':0,'corpus_reads':0,'prospective_ledger_before_first_query':all(ledger['frozen_utc']<r['started_utc'] for r in index['receipts'])})
+files=[pin(p) for p in sorted(OUT.rglob('*')) if p.is_file()]
+seal={'schema':'Theory418BlindAdvisorySeal-v1','sealed_utc':utc(),'advisory':pin(OUT/'advisory-v1.json'),'prospective_ledger':pin(OUT/'prospective-ledger-v1.json'),'validation':pin(OUT/'validation-v1.json'),'artifacts':files,'automatic_promotions':0,'corpus_reads':0,'complete':True,'write_boundary':'No further blind artifact writes after this seal.'}
+write(OUT/'seal-v1.json',seal)
+print(json.dumps({'advisory':pin(OUT/'advisory-v1.json'),'seal':pin(OUT/'seal-v1.json'),'validation':pin(OUT/'validation-v1.json'),'actual_query_probe_invocations':4,'clients':len(clients),'open_gates':15},indent=2))

@@ -1,0 +1,11 @@
+--- campaign-code/theory418/publication-prep/publication_evidence_v2.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers-v5/publication-prep/publication_evidence_v2.py
+@@ -157,7 +157,7 @@
+  mapping=exact(adoption.get('runtime_role_map'),pin,'runtime role map')
+  need(re.fullmatch(r'campaign-code/theory418/(?:runtime|review-runtime)/publication-role-map-v[1-9][0-9]*\.json',mapping['path'])is not None,'Unexpected explicit runtime role-map owner/version')
+  review_ref=exact(adoption.get('independent_runtime_review'),pin,'independent runtime review')
+- need(re.fullmatch(r'campaign-code/theory418/review-runtime/advisory-review-v[1-9][0-9]*\.json',review_ref['path'])is not None,'Fresh independent runtime review role required')
++ need(re.fullmatch(r'campaign-code/theory418/(?:review-runtime/advisory-review|review-late-runtime/advisory-runtime-role-review)-v[1-9][0-9]*\.json',review_ref['path'])is not None,'Fresh independent runtime review role required')
+  review=read(review_ref['path']);zero(review,'independent runtime review')
+  need(review.get('status')=='PASS-ADVISORY' and review.get('root_adjudicated')is False and review.get('independent_of_primary')is True,'Independent runtime authority/status differs')
+  need(review.get('reviewed_publication_role_map')==mapping,'Independent review does not bind this exact runtime role map')

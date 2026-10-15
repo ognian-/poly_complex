@@ -1,0 +1,25 @@
+"""Append current applications to exact inherited identities; registration is no proof."""
+from common_v1 import *
+from copy import deepcopy
+I,IN,S,B,T,ctx,V,ctxby,op=opening();old=read(IN['source_followups'])
+aliases=deepcopy(read(IN['current_source_identity_merge_audit'])['aliases'])
+fm=read(D+'integral/family-receiver-passes-v1.json');families={f:sorted(int(n)for n,fs in fm['test_family_map'].items()if f in fs)for f in fm['families']}
+updates=[]
+def app(sid,ns,rr,body=None):
+ original=sid;sid=aliases.get(str(sid),sid);kind='literal'if str(sid).isdecimal()else'supplemental';sid=int(sid)if kind=='literal'else sid
+ assert ns and all(type(n)is int and 1<=n<=89 for n in ns)
+ updates.append(dict(source_id=sid,source_kind=kind,literal_source_identity=original,consumer_test_ordinals=sorted(set(ns)),primary_application=rr,exact_source_body=body,full_original_application_preserved=True,source_reading_or_registration_credit=0,automatic_promotions=0))
+for tail,key in [('analytic/new-source-followups-v1.json','sources'),('geometry/new-source-followups-v1.json','followups'),('root/octic/new-source-followups-v1.json','sources'),('runtime/new-source-followups-v1.json','sources')]:
+ for r,rr in rows(D+tail,key):app(r.get('source_id',r.get('id')),r['consumer_test_ordinals'],rr,r.get('source')or r.get('source_pin')or r.get('canonical_body_sha256'))
+for r,rr in rows(D+'integral/source-to-execution-v1.json'):
+ sid=r['source_id'];canon=aliases.get(str(sid),sid);fs=[f for f,x in fm['families'].items()if any(aliases.get(str(s),s)==canon for s in x['sources'])];assert fs,(sid,'missing exact family routing');ns=sorted({n for f in fs for n in families[f]});app(sid,ns,rr,r.get('body_pins'))
+oldids={r['id']for r in old['additional_source_followups']};newids=[];new=[]
+for r in updates:
+ if r['source_kind']=='literal'or r['source_id']in oldids or r['source_id']in newids:continue
+ sid=r['source_id'];newids.append(sid);apps=[x for x in updates if x['source_id']==sid]
+ new.append(dict(id=sid,source_id=sid,source_kind='supplemental',consumer_test_ordinals=sorted({n for x in apps for n in x['consumer_test_ordinals']}),full_primary_application_refs=[x['primary_application']for x in apps],source_identity_is_not_a_theorem=True,new_followup_registration=True,new_paper_body_credit=0,new_paper_body_credit_requires_separate_exact_body_history_adjudication=True,source_action_closed=False,root_adoption_required=True,automatic_promotions=0))
+assert len(old['source_actions'])==46 and len(oldids)==119
+p=save('source-identity-applications-v1',dict(schema='Theory418SourceIdentityApplications-v1',aliases=aliases,rows=updates,inherited_sources=IN['source_followups'],new_ids=newids,new_identity_count=len(newids),inherited_literal_count=46,inherited_supplemental_count=119,old_source_records_unchanged=True,new_body_discovery_credit=0,identity_scope='Active source identity deduplication retains inherited aliases and exact applications. New registration means absent from the active followup set, not first corpus appearance, imported theorem, or source-execution credit.',automatic_promotions=0))
+s=save('source-followups-prepared-v1',dict(schema='Theory418AdvisorySourceFollowups-v1',source_actions=deepcopy(old['source_actions']),additional_source_followups=deepcopy(old['additional_source_followups'])+new,count=46,inherited_additional_source_count=119,additional_source_count=119+len(new),inherited_exact_source_records=IN['source_followups'],current_source_update_universe=p,original_literal_array_unchanged=True,original_supplemental_prefix_unchanged=True,new_sources_appended=newids,root_adoption_required=True,automatic_promotions=0))
+save('integral-family-consumer-routing-v1',dict(schema='Theory418IntegralFamilyDiscoveryRouting-v1',families=families,evidence=[pin(D+'integral/family-receiver-passes-v1.json')],routing_is_not_execution=True,root_adoption_required=True,automatic_promotions=0))
+print(json.dumps(dict(status='PASS-ADVISORY',new_ids=newids,source_followups=s,updates=len(updates))))

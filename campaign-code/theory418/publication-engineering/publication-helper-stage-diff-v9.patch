@@ -1,0 +1,59 @@
+--- campaign-code/theory418/publication-engineering/finish_campaign_v7.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers-v9/publication-engineering/finish_campaign_v7.py
+@@ -13,7 +13,7 @@
+ C=418;NEXT=419;APPLY=False;PLANNED={};D='campaign-code/theory418/root/'
+ BASELINE='theory418-baseline.json';VALIDATION='theory418-validation-v1.json'
+ SUCCESSOR='planning/after-theory418/scope-v1.json'
+-PUBLIC=D+'public-validation/review-v1.json'
++PUBLIC='campaign-code/theory418/review-publication-final/review-v1.json'
+ LOCAL_REVIEW='campaign-code/theory418/review-continuity-independent/local-binding-review-v1.json'
+ CAP=100_000_000
+ sys.path.insert(0,str(R/'campaign-code/theory418/publication-prep'))
+@@ -188,7 +188,25 @@
+  """Copy six verified native counts into an otherwise unchanged service view."""
+  need(runtime.get('schema')=='Theory418CandidateRuntimeAdmissionReview-v1'and runtime.get('status')=='PASS','Unexpected checked-service runtime review')
+  need(native_review.get('schema')=='Theory418NativeAPIReview-v1'and native_review.get('status')=='PASS','Unexpected separate native review')
+- native_bridge(read,pin,evidence_adoption,runtime,native_review,capture)
++ # One sealed corrected-Mellin response omits native_source_port. Its exact
++ # checked contract says false. Project only this absent metadata field after
++ # checking the raw response pin; all arithmetic/output bytes remain unchanged.
++ probes=read(native_review['native_probes']['path'])
++ targets=[p for p in probes['probes'] if p['service']=='t418-corrected-noninteger-mellin-checked-v1']
++ need(len(targets)==1,'Exact corrected Mellin native-boundary observation required')
++ target=targets[0]['actual_response']
++ contracts=read(evidence_adoption['roles']['root_contracts']['path'])
++ declared=[s for s in contracts['services'] if s['id']=='t418-corrected-noninteger-mellin-checked-v1']
++ need(len(declared)==1 and declared[0]['native_source_port']is False and declared[0]['native_composable']is False,'Corrected Mellin contract cannot grant native authority')
++ def native_response_metadata_view(path):
++  value=read(path)
++  if path!=target['path']:return value
++  need(pin(path)==target,'Raw corrected Mellin response changed')
++  need(value.get('schema')=='Theory418NonintegerMellinResponse-v1' and value.get('certificate_version')==2 and value.get('native_composable')is False,'Unrecognized corrected Mellin response metadata')
++  if 'native_source_port'in value:
++   need(value['native_source_port']is False,'Mellin response contradicts nonnative contract');return value
++  return dict(value,native_source_port=False)
++ native_bridge(native_response_metadata_view,pin,evidence_adoption,runtime,native_review,capture)
+  for value,label in [(runtime,'runtime'),(native_review,'native review'),(public,'actual public')]:zero(value,label)
+  from publication_evidence_v2 import same_frozen_content
+  same_frozen_content(native_review['frozen_configuration'],capture['current_search'],pin,'Native configuration');same_frozen_content(native_review['frozen_manual'],capture['current_manual'],pin,'Native manual')
+@@ -200,8 +218,18 @@
+   need(type(public.get(key))is int and public[key]==value,'Actual public native count differs: '+key)
+   if key in runtime:need(type(runtime[key])is int and runtime[key]==value,'Conflicting sealed service-runtime native count: '+key)
+   out[key]=value
+- local_component=native_review['supporting_engine_component']
+- need(local_component in ('PrincipalProduct418','RecorderContinuation114_416','RecorderPrincipal415','Euler389'),'Explicit supporting engine component required')
++ local_component=native_review.get('supporting_engine_component')
++ if local_component is None:
++  # Current zero-addition observation retains the exact preceding engine review.
++  # Project only its component label; do not alter the sealed observation.
++  need(expected['new_native_rules']==expected['new_native_interfaces']==0,'Missing component label cannot accompany native additions')
++  inherited_ref=native_review['inherited_native_review'];need(pin(inherited_ref['path'])==inherited_ref,'Inherited supporting-engine review changed')
++  inherited=read(inherited_ref['path']);cfg=read(capture['current_search']['path'])
++  local_component=inherited.get('supporting_engine_component')
++  need(local_component=='PrincipalProduct417' and cfg['native_principal_product_extension']['component']==local_component,'Unchanged actual supporting engine must be PrincipalProduct417')
++  for field in ('local_supporting_engine_rules','local_supporting_engine_interfaces'):
++   need(type(inherited.get(field))is int and inherited[field]==native_review[field],'Retained supporting-engine count changed')
++ need(local_component in ('PrincipalProduct417','RecorderContinuation114_416','RecorderPrincipal415','Euler389'),'Explicit supporting engine component required')
+  for left,right in [('local_supporting_engine_rules','local_'+local_component+'_supporting_engine_rules'),('local_supporting_engine_interfaces','local_'+local_component+'_supporting_engine_interfaces')]:
+   need(type(native_review.get(left))is int and type(public.get(right))is int and native_review[left]==public[right],'Supporting engine count disagrees with actual public review')
+  need({k:v for k,v in out.items()if k not in expected}=={k:v for k,v in runtime.items()if k not in expected},'Native projection changed another service-runtime field')

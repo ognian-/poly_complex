@@ -1,0 +1,11 @@
+--- campaign-code/theory418/publication-engineering/review_count_view_v2.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers-v6/publication-engineering/review_count_view_v2.py
+@@ -25,7 +25,7 @@
+         need(type(ref)is dict and set(ref)=={'path','bytes','sha256'},'Exact '+label+' pin required')
+         need(type(ref['bytes'])is int and ref['bytes']>=0 and type(ref['sha256'])is str,'Invalid '+label+' pin types')
+         need(pin(ref['path'])==ref,'Changed '+label+' pin')
+-    need(re.fullmatch(re.escape(D)+r'review-(?:continuity|publication)/[a-z0-9-]+-v[1-9][0-9]*\.json',review_ref['path'])is not None and review==read(review_ref['path']),'Exact independent review role/bytes required')
++    need(re.fullmatch(re.escape(D)+r'review-(?:continuity|continuity-independent|publication)/[a-z0-9-]+-v[1-9][0-9]*\.json',review_ref['path'])is not None and review==read(review_ref['path']),'Exact independent review role/bytes required')
+     need(review['schema']=='Theory418IndependentExactBindingReview-v1' and review['status']=='PASS-ADVISORY','Independent review schema/status differs')
+     need(type(review['automatic_promotions'])is int and review['automatic_promotions']==0,'Independent review promotion boundary')
+     need(review['opening_operative_view']==opening_ref and review['selected_records']==selected_ref,'Review opening/selected pins differ')

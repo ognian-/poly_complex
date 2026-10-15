@@ -1,0 +1,40 @@
+--- campaign-code/theory418/publication-prep/publish_scoped_math_v3.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers-v10/publication-prep/publish_scoped_math_v3.py
+@@ -85,7 +85,7 @@
+ assert read('campaign-code/theory418/root/complete-receiver-coverage-v1.json.gz')['root_adjudicated']
+ # Preflight all publication inputs before creating immutable output.
+ from publication_evidence_v2 import ADOPTION
+-for p in [NOTE,COORD,'campaign-code/theory418/root/manual-input-v1.md',input_path('local_debt_lifecycle'),input_path('residual_handoff'),read(ADOPTION)['roles']['runtime']['path']]:
++for p in [NOTE,COORD,'campaign-code/theory418/root/manual-input-v2.md',input_path('local_debt_lifecycle'),input_path('residual_handoff'),read(ADOPTION)['roles']['runtime']['path']]:
+  assert exists(p),p
+ coord_specs=read(COORD)['coordinates']
+ assert len({row[0] for row in coord_specs})==len(coord_specs)==contract['coordinate_count'],'Coordinate count or duplicate label'
+@@ -171,7 +171,7 @@
+ # Carry the captured, reviewed qualified policy route. Never restore the old
+ # unqualified wrapper by reconstructing it from a historical literal path.
+ policy_route=copy.deepcopy(previous_cfg['policy_bound_native_search'])
+-assert policy_route['entrypoint'] in ('apoly/policy_bound_search_393.py','apoly/policy_bound_search_415.py','apoly/policy_bound_search_416.py')
++assert policy_route['entrypoint'] in ('apoly/policy_bound_search_393.py','apoly/policy_bound_search_415.py','apoly/policy_bound_search_416.py','apoly/policy_bound_search_417.py')
+ assert policy_route['implementation']==pin(policy_route['entrypoint'])
+ assert policy_route['qualified_entrypoint']==pin(cfg['entrypoint'])
+ assert policy_route['current_policy']==pin('AGENTS.md')
+@@ -190,7 +190,7 @@
+ cfg=install_optional_search(cfg,optional_search)
+ freeze('theory418-search-current-v1.json',cfg)
+ total=sum(len(read(e['records']['path'])['records']) for e in lib['libraries']);scoped=sum(read(e['records']['path'])['mathematical_results'] for e in lib['libraries']);pending=total-scoped
+-manual=(ROOT/'campaign-code/theory418/root/manual-input-v1.md').read_text().replace('{total}',str(total)).replace('{scoped}',str(scoped)).replace('{pending}',str(pending)).replace('{new_records}',str(len(records))).replace('{new_services}',str(len(services)-len(previous_services))).replace('{services}',str(len(services)))
++manual=(ROOT/'campaign-code/theory418/root/manual-input-v2.md').read_text().replace('{total}',str(total)).replace('{scoped}',str(scoped)).replace('{pending}',str(pending)).replace('{new_records}',str(len(records))).replace('{new_services}',str(len(services)-len(previous_services))).replace('{services}',str(len(services)))
+ freeze('theory418-search-manual-v1.md',manual.encode(),raw=True)
+ report=freeze('theory418-scoped-math-publication-v1.json',dict(schema='Theory418ScopedMathematicsPublication-v1',optional_search_admission=None if optional_search is None else optional_search['admission'],root_input_versions=pin('campaign-code/theory418/root/input-versions-v1.json'),root_admission=admission_ref,records=record_ref,search_library=library_ref,atlas=atlas_ref,grammar=grammar_ref,coordinates=coord,global_counts={c:len(target[c]) for c in cols},new_counts={c:len(add[c]) for c in cols},scoped_mathematical_records=len(written),pending_new_questions=len(records)-len(written),cumulative_reviewed_records=total,cumulative_scoped=scoped,cumulative_pending=pending,new_native_rules=len(native_rules),new_native_interfaces=len(native_interfaces),native_composition_admission=contract.get('native_composition_admission'),new_checked_services=len(services)-len(read('atlas-deltas/theory417/checked-source-services-v1.json')['services']),total_checked_services=len(services),checked_service_registry=pin(service_registry),automatic_promotions=0))
+ print(json.dumps(dict(status='PUBLISHED-SCOPED-MATH',records=len(records),publication=report,cumulative=total,automatic_promotions=0),indent=2))
+--- campaign-code/theory418/publication-prep/preflight_v3.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers-v10/publication-prep/preflight_v3.py
+@@ -22,7 +22,7 @@
+ REQUIRED = [D+'root/'+name for name in ROOT_INPUTS] + [
+     'campaign-code/theory418/root/publication-support-v1.json', 'theory418-baseline.json', 'atlas-deltas/theory418/checked-source-services-v1.json',
+     D+'root/execution-scope-v1.json',
+-    D+'root/manual-input-v1.md',
++    D+'root/manual-input-v2.md',
+     ADOPTION,
+     D+'root/blind-publication-adjudication-v1.json', D+'root/continuity-change-reason-v1.txt',
+     D+'root/successor-primary-frontier-v1.txt']

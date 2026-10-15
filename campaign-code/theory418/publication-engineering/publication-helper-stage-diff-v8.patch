@@ -1,0 +1,32 @@
+--- campaign-code/theory418/publication-engineering/finish_campaign_v7.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers-v8/publication-engineering/finish_campaign_v7.py
+@@ -13,7 +13,7 @@
+ C=418;NEXT=419;APPLY=False;PLANNED={};D='campaign-code/theory418/root/'
+ BASELINE='theory418-baseline.json';VALIDATION='theory418-validation-v1.json'
+ SUCCESSOR='planning/after-theory418/scope-v1.json'
+-PUBLIC=D+'public-validation/review-v1.json'
++PUBLIC='campaign-code/theory418/review-publication-final/review-v1.json'
+ LOCAL_REVIEW='campaign-code/theory418/review-continuity-independent/local-binding-review-v1.json'
+ CAP=100_000_000
+ sys.path.insert(0,str(R/'campaign-code/theory418/publication-prep'))
+@@ -200,8 +200,18 @@
+   need(type(public.get(key))is int and public[key]==value,'Actual public native count differs: '+key)
+   if key in runtime:need(type(runtime[key])is int and runtime[key]==value,'Conflicting sealed service-runtime native count: '+key)
+   out[key]=value
+- local_component=native_review['supporting_engine_component']
+- need(local_component in ('PrincipalProduct418','RecorderContinuation114_416','RecorderPrincipal415','Euler389'),'Explicit supporting engine component required')
++ local_component=native_review.get('supporting_engine_component')
++ if local_component is None:
++  # Current zero-addition observation retains the exact preceding engine review.
++  # Project only its component label; do not alter the sealed observation.
++  need(expected['new_native_rules']==expected['new_native_interfaces']==0,'Missing component label cannot accompany native additions')
++  inherited_ref=native_review['inherited_native_review'];need(pin(inherited_ref['path'])==inherited_ref,'Inherited supporting-engine review changed')
++  inherited=read(inherited_ref['path']);cfg=read(capture['current_search']['path'])
++  local_component=inherited.get('supporting_engine_component')
++  need(local_component=='PrincipalProduct417' and cfg['native_principal_product_extension']['component']==local_component,'Unchanged actual supporting engine must be PrincipalProduct417')
++  for field in ('local_supporting_engine_rules','local_supporting_engine_interfaces'):
++   need(type(inherited.get(field))is int and inherited[field]==native_review[field],'Retained supporting-engine count changed')
++ need(local_component in ('PrincipalProduct417','RecorderContinuation114_416','RecorderPrincipal415','Euler389'),'Explicit supporting engine component required')
+  for left,right in [('local_supporting_engine_rules','local_'+local_component+'_supporting_engine_rules'),('local_supporting_engine_interfaces','local_'+local_component+'_supporting_engine_interfaces')]:
+   need(type(native_review.get(left))is int and type(public.get(right))is int and native_review[left]==public[right],'Supporting engine count disagrees with actual public review')
+  need({k:v for k,v in out.items()if k not in expected}=={k:v for k,v in runtime.items()if k not in expected},'Native projection changed another service-runtime field')

@@ -1,0 +1,56 @@
+--- campaign-code/theory418/publication-prep/preflight_v3.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers-v3/publication-prep/preflight_v3.py
+@@ -68,11 +68,24 @@
+     return str(target.relative_to(ROOT))
+ 
+ 
++# A single frozen external provenance pin is projected to an exact-byte local
++# snapshot. This grants neither general external access nor recomputation credit.
++BLIND_EXTERNAL_ORIGINAL = dict(path='/home/ogi-agent/github/poly_complex-theory417-search-view/.policy-search-view.json', bytes=1311, sha256='53bb777e79cbc3b877bdccdb23c4680825b92bb499bba7e643ac28ef0bda110e')
++BLIND_EXTERNAL_SNAPSHOT = dict(path=D+'publication-engineering/blind-external-view-snapshot-v1.json', bytes=1311, sha256='53bb777e79cbc3b877bdccdb23c4680825b92bb499bba7e643ac28ef0bda110e')
++
++def blind_external_projection(ref):
++    if ref.get('path') != BLIND_EXTERNAL_ORIGINAL['path']:
++        return ref
++    require({key:ref[key] for key in ('path','bytes','sha256')} == BLIND_EXTERNAL_ORIGINAL, 'External blind provenance bytes or digest changed')
++    require(pin(BLIND_EXTERNAL_SNAPSHOT['path']) == BLIND_EXTERNAL_SNAPSHOT, 'Exact external blind provenance snapshot changed')
++    return BLIND_EXTERNAL_SNAPSHOT
++
+ def check_refs(value, seen=None, reference_base=None):
+     seen = set() if seen is None else seen
+     if isinstance(value, dict):
+         if {'path','bytes','sha256'} <= value.keys():
+-            qualified=reference_path(value['path'],reference_base)
++            projected=blind_external_projection(value)
++            qualified=reference_path(projected['path'],reference_base)
+             key = qualified, value['bytes'], value['sha256']
+             if key not in seen:
+                 expected = dict(path=qualified,bytes=value['bytes'],sha256=value['sha256'])
+@@ -128,6 +141,8 @@
+     require(declaration.get('namespace_inferred_at_runtime') is False,'Inferred namespaces are not accepted')
+     require(declaration.get('packet')==pin(path),'Namespace declaration names stale or different packet bytes')
+     value=read(path);occurrences=reference_inventory(value)
++    projections=[dict(original=BLIND_EXTERNAL_ORIGINAL,snapshot=BLIND_EXTERNAL_SNAPSHOT)] if any(row['reference']==BLIND_EXTERNAL_ORIGINAL for row in occurrences) else []
++    require(declaration.get('exact_external_provenance_projections')==projections,'External provenance projection must be explicitly declared')
+     require(type(declaration.get('pin_occurrence_count'))is int and declaration['pin_occurrence_count']==len(occurrences),'Reference occurrence count differs')
+     require(declaration.get('pin_occurrences')==occurrences,'Literal reference inventory differs')
+     namespace=declaration.get('namespace')
+@@ -135,7 +150,7 @@
+     base=None if namespace=='repository-relative' else D+'blind'
+     require(declaration.get('reference_base')==base,'Namespace and explicit base disagree')
+     for row in occurrences:
+-        ref=row['reference'];source=Path(ref['path'])
++        ref=blind_external_projection(row['reference']);source=Path(ref['path'])
+         require(type(ref['path'])is str and not source.is_absolute() and '..'not in source.parts,'Namespace contains unsafe path')
+         require(type(ref['bytes'])is int and ref['bytes']>=0,'Invalid reference byte count')
+         if namespace=='repository-relative':
+--- campaign-code/theory418/publication-engineering/prepare_blind_namespace_v2.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers-v3/publication-engineering/prepare_blind_namespace_v2.py
+@@ -11,6 +11,7 @@
+     packet=preflight.blind_packet_path()
+     rows=preflight.reference_inventory(read(packet))
+     result=dict(schema='ReferenceNamespaceDeclaration-v1',automatic_promotions=0,root_blind_adjudication=pin('campaign-code/theory418/root/blind-publication-adjudication-v1.json'),packet=pin(packet),namespace='repository-relative',namespace_inferred_at_runtime=False,pin_occurrence_count=len(rows),pin_occurrences=rows,opening_alias_handling='Only byte-and-digest-identical capture-pinned immutable predecessor snapshots qualify the two mutable opening aliases; original packet bytes remain unchanged.')
++    result['exact_external_provenance_projections']=[dict(original=preflight.BLIND_EXTERNAL_ORIGINAL,snapshot=preflight.BLIND_EXTERNAL_SNAPSHOT)] if any(row['reference']==preflight.BLIND_EXTERNAL_ORIGINAL for row in rows) else []
+     preflight.check_declared_packet_refs(packet,declaration=result)
+     return result
+ 

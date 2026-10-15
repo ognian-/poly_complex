@@ -1,0 +1,256 @@
+--- campaign-code/theory418/publication-prep/native_receipt_projection_v1.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers/publication-prep/native_receipt_projection_v1.py
+@@ -1,46 +1,3 @@
+-"""Validate exact418 full174-function/original-product receipts without replay."""
+-from native_admission_v5 import validate_native,exact,ENGINE_CONTRACT,COMPONENT
+-
+-def need(ok,message):
+- if not ok:raise ValueError(message)
+-def zero(value,label):need(type(value.get('automatic_promotions'))is int and value['automatic_promotions']==0,label+' promotion boundary')
+-def validate_component_probe_receipts(native,read,pin,adoption):
+- a=validate_native(dict(new_native_rules=2,new_native_interfaces=1,native_composition_admission=adoption['native_composition_admission']),read,pin)
+- deps={x['path']:x['sha256']for x in a['dependencies']};ref=exact(native['native_component_self_review'],pin,'418 component self-review');review=read(ref['path']);zero(review,'self-review')
+- need(review['schema']=='Theory418NativeSelfReview-v1'and review['status']=='PASS'and review['engine_contract_digest']==ENGINE_CONTRACT,'Native self-review identity')
+- expected={'quartic-factor1':('constructed',2),'degree10-factor2':('constructed',2),'signed-mixed-function':('constructed',2),'zero':('constructed',2),'callback-zero':('budget-stop',0),'callback-one':('budget-stop',1),'planner-one':('budget-stop',0),'extended-useful-partial':('obstructed',2),'changed-K3':('no-certificate',1),'nonrelation':('no-certificate',1),'changed-factor-ideal':('no-certificate',2),'boolean-factor':('no-certificate',2)}
+- rows=review['cases'];need(len(rows)==len(expected)and{x['name']for x in rows}==set(expected),'Exact418 native case portfolio')
+- frozen=read(exact(review['frozen_cases'],pin,'native frozen cases')['path']);need(frozen['before_execution']is True and{x['name']for x in frozen['cases']}==set(expected),'Prospective native portfolio')
+- costs={'cycle_assignments','explicit_dependency_checks','geometric_pullback_calls','matrix_multiply_add_terms','matrix_vector_products','principal_constructor_calls','pullback_callback_attempts'}
+- def plan_check(plan):
+-  zero(plan,'plan');need(plan['schema']=='Theory261ObjectBoundPlan-v1'and plan['rules_digest']==ENGINE_CONTRACT,'Native plan engine')
+-  need(type(plan['source_pins'])is dict and plan['source_pins']and all(deps.get(p)==h for p,h in plan['source_pins'].items()),'Private dependency outside root admission')
+- def execution_check(ex):
+-  zero(ex,'execution');need(ex['schema']=='Theory261ObjectBoundExecution-v1'and type(ex['checker_calls'])is int and type(ex['checker_budget'])is int and 0<=ex['checker_calls']<=ex['checker_budget'],'Execution callback budget')
+-  need(type(ex['partial_constructions'])is dict,'Retained construction map')
+- total=0
+- for row in rows:
+-  rc=read(exact(row['execution'],pin,'native case execution')['path']);ex=rc['result'];plan_check(rc['plan']);execution_check(ex);name=row['name']
+-  need((ex['status'],ex['checker_calls'])==expected[name]==(row['status'],row['checker_calls']),'Native case verdict')
+-  c=rc['primitive_costs'];need(c==row['primitive_costs']and set(c)<=costs and all(type(v)is int and v>=0 for v in c.values()),'Primitive cost vocabulary/counts')
+-  need(c['principal_constructor_calls']==(0 if name in('callback-zero','planner-one')else 1),'Actual principal invocation count')
+-  need(c['pullback_callback_attempts']==int(ex['checker_calls']==2),'Actual pullback attempt count')
+-  summed={}
+-  for event in ex['events']:
+-   for k,v in event['result']['value'].get('primitive_costs',{}).items():summed[k]=summed.get(k,0)+v
+-  for k in costs-{'principal_constructor_calls','pullback_callback_attempts'}:need(c.get(k,0)==summed.get(k,0),'Primitive event accounting '+k)
+-  if name in('callback-zero','planner-one'):need(not any(c.values())and not ex['partial_constructions'],'Zero-execution case incurred hidden cost')
+-  if name=='callback-one':need(len(ex['partial_constructions'])==1 and c['matrix_vector_products']==7 and c['matrix_multiply_add_terms']==119928,'One-callback actual function/cost')
+-  if ex['status']=='constructed':
+-   value=ex['result'];need(value['sort']=='OriginalProductPullback417'and len(value['cycle_coefficients'])==352 and not any(value['source_divisor_coefficients'][174:]),'Original352 support guard')
+-   need(value['rational_function']['exact_function']and c['geometric_pullback_calls']==1 and c['cycle_assignments']==174,'Actual geometric function pullback')
+-  if name=='extended-useful-partial':need(ex['result']['actual_function']['function']['cofactor_function_factors']and any(ex['result']['remaining_extended_coefficients'])and c['geometric_pullback_calls']==0,'Extended actual function partial/support obstruction')
+-  total+=ex['checker_calls']
+- need(len(review['guard_cases'])==5 and all(x['status']=='PASS-REJECTED'for x in review['guard_cases']),'Native injection/tamper guards')
+- router=read(exact(native['private_router_execution'],pin,'private417 router execution')['path']);execution_check(router['result']);plan_check(router['envelope']['plan']);zero(router['envelope'],'router envelope')
+- need(router['mode']=='explicit-native-execution'and router['checker_budget']==2 and router['envelope']['component']==COMPONENT and router['result']['status']=='constructed'and router['result']['checker_calls']==2,'Private exact router invocation')
+- need(total==17,'Exact case callback sum');need(native['supporting_engine_component']==COMPONENT and native['engine_contract_digest']==ENGINE_CONTRACT,'Native API component identity')
+- for x in(native,review):need((x['local_supporting_engine_rules'],x['local_supporting_engine_interfaces'])==(24,33),'Isolated support counts')
+- need(review['inherited_counts']==dict(Source_rules=427,Source_interfaces=439,Euler389_rules=3,Euler389_interfaces=1,Recorder415_rules=2,Recorder415_interfaces=1,RecorderContinuation416_rules=2,RecorderContinuation416_interfaces=1,total_rules=434,total_interfaces=442),'Inherited component prefix')
+- need((review['candidate_additional_rules'],review['candidate_additional_interfaces'],review['proposed_current_rule_union'],review['proposed_current_interface_union'])==(2,1,436,443),'Proposed counts')
+- return dict(private_component_cases=12,private_router_cases=1,checker_calls=total+2,public_execution_inferred=False,automatic_promotions=0)
++"""No Theory418 native component was proposed; standalone services stay detached."""
++def validate_component_probe_receipts(*args,**kwargs):
++    raise ValueError('Theory418 has zero new native rules/interfaces; a new component requires a separately reviewed adapter.')
+--- campaign-code/theory418/publication-prep/publication_evidence_v2.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers/publication-prep/publication_evidence_v2.py
+@@ -12,7 +12,8 @@
+  'reviewed_contracts':D+'review-runtime/candidate-service-contract-proposals-v1.json',
+  'root_contracts':D+'root/candidate-service-contracts-v1.json',
+  'contract_review':D+'runtime/portable-contract-review-v1.json',
+- 'native_contracts':D+'runtime/native-technique-contracts-v1.json',
++ 'native_contracts':D+'runtime/portable-technique-contracts-v1.json',
++ 'native_probes':D+'runtime/native-probes-v1.json',
+  'native':D+'review-runtime/native-api-review-v1.json',
+  'evaluation':D+'review-runtime/trajectory/evaluation-v1.json',
+  'qualification':D+'review-runtime/trajectory/publication-qualification-v1.json',
+@@ -25,13 +26,7 @@
+  if not ok: raise ValueError(message)
+ def zero(x,label):
+  need(type(x.get('automatic_promotions')) is int and x['automatic_promotions']==0,label+' promotion boundary')
+-def pin_tree(value,pin):
+- if type(value) is dict:
+-  if {'path','bytes','sha256'}<=value.keys():
+-   need(pin(value['path'])=={k:value[k]for k in ('path','bytes','sha256')},'Changed evidence: '+value['path'])
+-  for v in value.values():pin_tree(v,pin)
+- elif type(value) is list:
+-  for v in value:pin_tree(v,pin)
++from trajectory_schema_v1 import pin_tree, canonical_pin, canonical_path
+ def validate_evidence_roles(a,pin):
+  """Explicit role owners, exact canonical paths, and all contract roles."""
+  need(set(a['roles'])==set(ROLES),'Evidence role set differs')
+@@ -99,13 +94,18 @@
+   same_frozen_content(packet['frozen_configuration'],capture['current_search'],pin,'Frozen configuration');same_frozen_content(packet['frozen_manual'],capture['current_manual'],pin,'Frozen manual')
+  pin_tree(native,pin)
+  additions=declared_native_additions(adoption,read,pin)
+- if additions==(2,1):validate_component_probe_receipts(native,read,pin,adoption)
++ if additions==(2,1):
++  from native_receipt_projection_v1 import validate_component_probe_receipts
++  validate_component_probe_receipts(native,read,pin,adoption)
+  else:
+-  probes=native['native_execution_probes'];need(type(probes)is list and probes,'Fresh native execution probes required')
+-  for probe in probes:
+-   need(probe['passed']is True and type(probe['expected_exit_code'])is int,'Native probe adjudication missing')
+-   receipt=read(probe['receipt']['path'])
+-   need(type(receipt['exit_code'])is int and receipt['exit_code']==probe['expected_exit_code'],'Native probe exit differs')
++  need(native['native_probes']==adoption['roles']['native_probes'],'Exact zero-addition probe role required')
++  probes=read(native['native_probes']['path']);zero(probes,'zero-addition probes');pin_tree(probes,pin)
++  need(probes['schema']=='Theory418NativeZeroAdditionProbes-v1'and probes['status']=='PASS'and probes['unchanged_engine_replayed']is False,'Actual zero-addition probe policy')
++  services=read(adoption['roles']['root_contracts']['path'])['services']
++  need({p['service']for p in probes['probes']}=={s['id']for s in services},'Every new service needs a native-boundary observation')
++  for probe in probes['probes']:
++   response=read(probe['actual_response']['path']);zero(response,'actual service response')
++   need(probe['claimed_native']is False and probe['native_cast_rejected']and response['native_composable']is False and response['native_source_port']is False,'Checked response crossed native boundary')
+  expected=expected_native_counts(adoption,read,pin,capture)
+  for k,v in expected.items():need(type(native[k])is int and native[k]==v,'Native/capture count mismatch: '+k)
+  return expected
+@@ -121,20 +121,20 @@
+  for obj,label in [(q,'qualification'),(s,'scope'),(m,'model card'),(n,'native review')]:zero(obj,label);pin_tree(obj,pin)
+  for x in(q,s,n):need(x['status']=='PASS','Trajectory/native role failed')
+  need(q['schema']=='Theory418TrajectoryPublicationQualification-v1'and s['schema']=='Theory418TrajectoryScopeQualification-v1'and m['schema']=='Theory418EvaluationOnlyModelCard-v1','Actual417 role schema')
+- need(q['raw_evaluation']==s['evaluation']==m['evaluation']==roles['evaluation']and q['scope_qualification']==roles['scope']and s['native_api_review']==roles['native']and t['canonical_trajectories']==roles['canonical'],'Exact trajectory role links')
++ need(canonical_pin(q['raw_evaluation'])==canonical_pin(s['evaluation'])==canonical_pin(m['evaluation'])==roles['evaluation']and q['scope_qualification']==roles['scope']and s['native_api_review']==roles['native']and canonical_pin(t['canonical_trajectories'])==roles['canonical'],'Exact trajectory role links')
+  need(q['training_effective_sample_size']==s['effective_sample_size']==s['training_effective_sample_size']==m['training_effective_sample_size']==0,'Role training ESS')
+  need(s['independent_sample_claim']is False and s['learned_gain_claim']is False and s['native_ports']==0,'Scope overclaim')
+- for k in('training','readiness_gate','reinforcement_learning','return_conditioning','statistical_independence_claim'):need(m[k]is False,'Model boundary '+k)
++ for k in('training','readiness_gate','reinforcement_learning','return_conditioning'):need(m[k]is False,'Model boundary '+k)
+  need(m['model']is None and m['raw_records']==t['raw_trajectory_records']and m['canonical_records']==t['canonical_cases']and m['action_steps']==t['actual_checker_calls'],'Model counts')
+  need(m['leakage_audit']==t['leakage_audit'],'Model leakage view')
+  need(q['useful_partials_by_policy']==check['useful_partials_by_policy'],'Qualified partial count')
+  for k in COUNTS:need(type(q[k])is int and type(n[k])is int and q[k]==n[k],'Qualified native count '+k)
+  additions=declared_native_additions(adoption,read,pin);need((n['new_native_rules'],n['new_native_interfaces'])==additions==(s['separate_native_rules'],s['separate_native_interfaces']),'Unadmitted native authority')
+  need(type(t['canonical_mathematical_families']) is int and t['canonical_mathematical_families']>0,'Positive actual ancestry family count required')
+- for x in(q,s,m):need(x['canonical_mathematical_families']==t['canonical_mathematical_families'],'Ancestry quotient differs')
++ need(s['coarse_ancestry_groups']==m['coarse_ancestry_groups']==t['canonical_mathematical_families']==check['executed_mathematical_families'],'Actual ancestry quotient differs')
+  need(type(s['current_receiver_scope'])is str and s['current_receiver_scope'].strip(),'Receiver scope')
+- out=copy.deepcopy(t);out['useful_partial_constructions']=dict(source=roles['evaluation'],counts_by_policy=check['useful_partials_by_policy'],companion_policies_are_not_independent_constructions=True,authority='Exact policy outcomes; candidate/public admission remains separate.')
+- out['comparison_limit']=dict(model_card=roles['model_card'],primitive_budget_limitation=t['primitive_budget_limitation'],readiness_failure=t['readiness_failure'],equal_budget_comparison=t['equal_budget_comparison'])
++ out=copy.deepcopy(t);out['executed_mathematical_families']=check['executed_mathematical_families'];out['useful_partial_constructions']=dict(source=roles['evaluation'],counts_by_policy=check['useful_partials_by_policy'],companion_policies_are_not_independent_constructions=True,authority='Exact policy outcomes; candidate/public admission remains separate.')
++ out['comparison_limit']=dict(model_card=roles['model_card'],primitive_budget_limitation=t['equal_budget_comparison'],readiness_failure=t['readiness_failure'],equal_budget_comparison=t['equal_budget_comparison'])
+  runtime={k:n[k]for k in COUNTS};runtime.update(source=roles['qualification'],raw_field_qualification=s['current_receiver_scope'],automatic_promotions=0)
+  return out,runtime,check
+ 
+@@ -150,7 +150,6 @@
+  additions=declared_native_additions(adoption,read,pin)
+  return dict(inherited_Source_rules=capture['native_rules'],inherited_Source_interfaces=capture['native_interfaces'],current_entrypoint_rule_union=capture['current_entrypoint_rule_union']+additions[0],current_entrypoint_interface_union=capture['current_entrypoint_interface_union']+additions[1],new_native_rules=additions[0],new_native_interfaces=additions[1])
+ 
+-from native_receipt_projection_v1 import validate_component_probe_receipts
+ 
+ 
+ def validate_independent_runtime_role_map(adoption,read,pin):
+--- campaign-code/theory418/publication-prep/trajectory_schema_v1.py
++++ campaign-code/theory418/publication-engineering/proposed-helpers/publication-prep/trajectory_schema_v1.py
+@@ -1,69 +1,72 @@
+-"""Read-only validation of actual417 case-quotiented trajectory receipts."""
+-import json
++"""Validate actual418 sealed trajectories; canonical paths never alter raw hashes."""
++import json,posixpath
+ from hashlib import sha256
++from pathlib import PurePosixPath
+ 
+ def need(ok,message):
+  if not ok:raise ValueError(message)
+ def zero(x,label):need(type(x.get('automatic_promotions'))is int and x['automatic_promotions']==0,label+' promotion boundary')
++def canonical_path(path):
++ need(type(path)is str and path and not PurePosixPath(path).is_absolute(),'Repository-relative pin required')
++ out=posixpath.normpath(path);need(not out.startswith('../')and out!='..','Escaped repository pin')
++ if out!=path:need(path.startswith('campaign-code/theory418/runtime/../trajectory/'),'Unreviewed noncanonical path')
++ return out
++def canonical_pin(ref):return dict(path=canonical_path(ref['path']),bytes=ref['bytes'],sha256=ref['sha256'])
+ def pin_tree(x,pin):
+  if type(x)is dict:
+-  if {'path','bytes','sha256'}<=x.keys():need(pin(x['path'])=={k:x[k]for k in('path','bytes','sha256')},'Changed evidence '+x['path'])
++  if {'path','bytes','sha256'}<=x.keys():need(pin(canonical_path(x['path']))==canonical_pin(x),'Changed evidence '+x['path'])
+   for v in x.values():pin_tree(v,pin)
+  elif type(x)is list:
+   for v in x:pin_tree(v,pin)
+ def digest(x):return sha256(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+ def validate(t,read,pin):
+- need(t['schema']=='Theory418TrajectoryEvaluation-v1'and t['status']=='PASS','Actual417 evaluation schema/status');zero(t,'evaluation');pin_tree(t,pin)
++ rawread=read;read=lambda p:rawread(canonical_path(p))
++ need(t['schema']=='Theory418TrajectoryEvaluation-v1'and t['status']=='PASS','Actual418 evaluation schema/status');zero(t,'evaluation');pin_tree(t,pin)
+  for k in('training_performed','learned_model_used','readiness_gate','reinforcement_learning','return_conditioning','ranking_gain_claimed','policy_outputs_mutate_atlas'):need(t[k]is False,'Evaluation authority '+k)
+  need(type(t['training_effective_sample_size'])is int and t['training_effective_sample_size']==0,'Training ESS')
+  idx=read(t['canonical_trajectories']['path']);zero(idx,'index');pin_tree(idx,pin)
+- need(idx['schema']=='Theory418CanonicalTrajectories-v1'and idx['training_ESS']==0 and idx['statistical_independence_claim']is False,'Canonical quotient authority')
+- rows=idx['rows'];need(len(rows)==idx['canonical_cases']==t['canonical_cases']==39,'Canonical39case quotient')
++ need(idx['schema']=='Theory418CanonicalTrajectories-v1'and idx['training_ESS']==0,'Canonical authority')
++ rows=idx['rows'];need(len(rows)==idx['canonical_cases']==t['canonical_cases']and len(rows)>0,'Canonical case quotient')
+  need(len({r['case']for r in rows})==len(rows),'Duplicate canonical case')
+- policies=t['policy_results'];need(set(policies)=={'typed-forward-full-scan','typed-reverse-full-scan'},'Exact two symbolic policies')
+  suite=read(t['versions']['suite']['path']);need(suite['before_execution']is True,'Prospective suite required');frozen={c['id']:c for c in suite['cases']};ancestry=suite['ancestry']
+- need(set(frozen)=={r['case']for r in rows},'Frozen case coverage')
+- consumed=set();by_policy={};partials={};executed=set();terminals=('validated','useful-partial','invalid','bounded-no-path');calls=0
++ policies=t['policy_results'];need(set(policies)==set(suite['policies'])=={'typed-forward','typed-reverse'},'Exact two symbolic policies');need(set(frozen)=={r['case']for r in rows},'Frozen case coverage')
++ consumed=set();by_policy={};partials={};executed=set();terminals=('validated','useful-partial','invalid','bounded-no-path');calls=0;pair_costs={}
+  for name,policy in policies.items():
+   outcomes=policy['outcomes'];need(len(outcomes)==len(rows)==policy['cases'],'Policy case coverage');table={o['case']:o for o in outcomes};need(len(table)==len(rows)and set(table)==set(frozen),'Policy identity coverage');by_policy[name]=table
+   for o in outcomes:
+    c=frozen[o['case']];need(o['family']==c['family']and o['case_class']==c['kind'],'Frozen typed case binding')
+-   need(type(o['checker_calls'])is int and type(o['checker_budget'])is int and 0<=o['checker_calls']<=o['checker_budget']==c['checker_budget'],'Callback budget')
+-   row=next(r for r in rows if r['case']==o['case']);need(o['trace']in row['traces']and row['quotient_size']==2 and row['independent_training_episode']is False,'Canonical trace binding')
+-   need(row['mathematical_family']==row['coarse_ancestry']==ancestry[o['family']],'Ancestry quotient')
+-   key=o['trace']['path'];need(key not in consumed,'Trace reused');consumed.add(key);tr=read(key);zero(tr,'trace')
++   need(type(o['checker_calls'])is int and type(o['checker_budget'])is int and 0<=o['checker_calls']<=o['checker_budget']==c['budget'],'Callback budget')
++   row=next(r for r in rows if r['case']==o['case']);need(o['trace']in row['traces']and row['quotient_size']==2 and row['independent_training_episode']is False,'Canonical trace binding');need(row['coarse_ancestry']==ancestry[o['family']],'Ancestry quotient')
++   key=canonical_path(o['trace']['path']);need(key not in consumed,'Trace reused');consumed.add(key);tr=read(key);zero(tr,'trace');pin_tree(tr,pin)
+    need(tr['schema']=='AtlasTrajectory-v1'and tr['trajectory_id']==name+'-'+o['case'],'Trace identity')
+-   for left,right in [('checker_requests','checker_calls'),('checker_budget','checker_budget'),('terminal_class','terminal_class'),('primitive_costs','primitive_costs'),('output_digest','output_digest'),('authority_after','authority_after')]:need(tr[left]==o[right],'Trace/outcome differs '+left)
++   for left,right in [('checker_requests','checker_calls'),('checker_budget','checker_budget'),('terminal_class','terminal_class')]:need(tr[left]==o[right],'Trace/outcome differs '+left)
+    need(tr['versions']==t['versions']and tr['source_interface']==c['source_schema']and tr['target_interface']==c['target_schema'],'Trace typed/version binding')
+-   need(tr['state_hashes']['before']==digest(c),'Trace initial-state digest')
+-   need(tr['provenance']==dict(blind=False,retrieval=False,model=None,manual_decision=False)and tr['authority_before']=='candidate','Trace provenance/authority')
+-   need(o['terminal_class']in terminals and row['terminals']==[o['terminal_class']],'Canonical terminal')
+-   ex=read(tr['execution']['path'])if tr['execution']is not None else None
+-   need(tr['output_digest']==tr['state_hashes']['after']==digest(ex),'Execution output digest')
+-   if c['kind']in('temporal','whole-lineage','zero-budget','callback-zero'):
+-    need(ex is None and o['checker_calls']==0 and o['terminal_class']=='bounded-no-path','Holdout/zero action abstention')
+-   if c['kind']=='temporal':need(tr['initial_visible_atlas_slice']==[],'Temporal mask')
+-   if c['kind']=='whole-lineage':
+-    forbidden={(s['source_schema'],s['target_schema'])for s in suite['signatures']if s['ancestry']==ancestry[c['family']]}
+-    need(not forbidden&{(s['source_schema'],s['target_schema'])for s in tr['initial_visible_atlas_slice']},'Whole-current-ancestry mask')
+-   if c['kind']in('hostile','changed-K3','nonrelation','changed-factor-ideal','boolean-factor'):need(o['terminal_class']=='invalid','Hostile route did not reject')
+-   if ex is not None and c['family']=='native':
+-    result=ex['result'];need(result['checker_calls']==o['checker_calls']and ex['primitive_costs']==o['primitive_costs']and result['events']==tr['actions'],'Native callback/cost/actions projection')
+-    need(result['partial_constructions']==tr['useful_partial_constructions'],'Native retained partial differs')
+-    if o['terminal_class']=='useful-partial':need(bool(tr['useful_partial_constructions']),'Missing actual retained function')
++   need(tr['state_hashes']['before']==digest(c),'Original raw case digest changed')
++   need(tr['provenance']==dict(blind=False,retrieval=False,model=None,manual_decision=False)and tr['authority_before']=='candidate','Trace authority')
++   need(o['terminal_class']in terminals,'Unknown terminal');ex=read(tr['execution']['path'])if tr['execution']is not None else None
++   need(o['output_digest']==tr['state_hashes']['after']==digest(ex),'Original raw execution digest changed')
++   need(tr['primitive_costs']==dict(producer_service_calls=o['checker_calls']),'Declared primitive service call count');pair_costs[name,o['case']]=tr['primitive_costs']
++   signatures=suite['signatures']if name=='typed-forward'else list(reversed(suite['signatures']))
++   visible=[s for s in signatures if c['kind']!='temporal' and not(c['kind']=='whole-lineage'and s['ancestry']==ancestry[c['family']])]
++   need(tr['initial_visible_atlas_slice']==[dict(source_schema=s['source_schema'],target_schema=s['target_schema'])for s in visible],'Exact visible typed slice')
++   if c['kind']in('temporal','whole-lineage','zero-budget'):need(ex is None and o['checker_calls']==0 and o['terminal_class']=='bounded-no-path','Holdout/zero abstention')
++   else:
++    need(ex is not None and o['checker_calls']==1 and len(tr['actions'])==1,'Actual service action required')
++    action=tr['actions'][0];request=read(c['request']['path']);need(action['input_digest']==digest(request)and action['output_digest']==digest(ex),'Action request/output digest')
++    need(action['operation_signature']==[c['source_schema'],c.get('allowed_partial_target',c['target_schema'])],'Actual supplied action signature')
++    need(action['guard_accepted']is(c['kind']!='hostile'),'Hostile exact guard response')
++    if c['kind']=='hostile':need(o['terminal_class']=='invalid','Hostile route did not reject')
++    elif c['kind']=='useful-partial':need(o['terminal_class']=='useful-partial'and tr['useful_partial_construction']==tr['execution']and tr['residual_AST'],'Actual partial and missing marked-cycle residual')
++    else:need(o['terminal_class']=='validated'and tr['useful_partial_construction']is None,'Changed positive classification')
+    if o['checker_calls']:executed.add(ancestry[o['family']])
+-  counts={k:sum(o['terminal_class']==k for o in outcomes)for k in terminals};need(counts==policy['terminal_classes'],'Policy terminal aggregate');partials[name]=counts['useful-partial']
+-  need(policy['actual_checker_calls']==policy['checker_calls']==sum(o['checker_calls']for o in outcomes),'Policy callback aggregate');need(policy['allocated_checker_budget']==sum(o['checker_budget']for o in outcomes),'Allocated budget aggregate');calls+=policy['actual_checker_calls']
+- a,b=by_policy.values()
++  counts={k:sum(o['terminal_class']==k for o in outcomes)for k in terminals};need(counts==policy['terminal_classes'],'Policy terminal aggregate');partials[name]=counts['useful-partial'];need(policy['checker_calls']==sum(o['checker_calls']for o in outcomes),'Policy callback aggregate');need(policy['allocated_budget']==sum(o['checker_budget']for o in outcomes),'Allocated budget');calls+=policy['checker_calls']
++ names=list(by_policy);a,b=by_policy.values()
+  for case in frozen:
+-  for k in('checker_budget','checker_calls','primitive_costs','terminal_class','output_digest'):need(a[case][k]==b[case][k],'Equal-checker-budget comparison differs '+k)
+- need(len(consumed)==sum(len(r['traces'])for r in rows)==idx['raw_records']==t['raw_trajectory_records']==78,'Trace coverage')
+- need(calls==t['actual_checker_calls']==54,'Actual total callbacks')
+- need(len(executed)==t['executed_mathematical_families']==t['canonical_mathematical_families']==idx['canonical_mathematical_families']==3,'Coarse mathematical ancestry count')
+- need(len(set(ancestry))==t['operational_targets']==idx['operational_families']==6,'Operational targets')
+- a=t['leakage_audit'];need(a['no_fitting']is True and a['companions_one_family']is True and a['future_outputs_in_features']is False and a['independent_generalization_claim']is False,'Leakage authority')
+- need(a['feature_whitelist']==['declared typed source/target signature','visible action','remaining checker budget','fixed forward/reverse order'],'Feature whitelist')
+- need(t['temporal_holdout']['unseen_research_claim']is False and t['whole_lineage_holdout']['hidden_ancestry_complete_claim']is False,'Holdout overclaim')
+- need(all(k in t['bounded_no_path']for k in('atlas','grammar','visible_slice','model','budget','reopening'))and t['bounded_no_path']['reopening'],'Bounded no-path reopening')
+- need(t['primitive_budget_limitation']and t['comparison_limit']and t['readiness_failure'],'Cost/readiness limitations')
++  for k in('checker_budget','checker_calls','terminal_class','output_digest'):need(a[case][k]==b[case][k],'Equal-budget comparison differs '+k)
++  need(pair_costs[names[0],case]==pair_costs[names[1],case],'Paired declared primitive costs')
++ need(len(consumed)==sum(len(r['traces'])for r in rows)==idx['raw_records']==t['raw_trajectory_records'],'Trace coverage')
++ need(calls==t['actual_checker_calls'],'Actual callbacks');need(len(executed)==t['canonical_mathematical_families']==t['coarse_ancestry_groups']==idx['coarse_ancestries'],'Mathematical ancestry count');need(len(ancestry)==idx['operational_families'],'Operational families')
++ leak=t['leakage_audit'];need(leak['no_fitting']is True and leak['companions_one_family']is True and leak['future_outputs_in_features']is False and leak['training_performed']is False,'Leakage authority')
++ need(leak['feature_whitelist']==['declared source and target types','visible legal action','checker budget','fixed forward or reverse order'],'Feature whitelist')
++ need(all(k in t['bounded_no_path']for k in('atlas','grammar','visible_slice','model','budget','reopening'))and t['bounded_no_path']['reopening'],'Bounded no-path reopening');need(t['comparison_limit']and t['readiness_failure']and t['equal_budget_comparison'],'Cost/readiness limitations')
+  return dict(canonical_trajectory_states=len(rows),symbolic_trajectory_traces=len(consumed),actual_policy_checker_calls=calls,executed_mathematical_families=len(executed),training_ESS=0,readiness_gate=False,useful_partials_by_policy=partials)

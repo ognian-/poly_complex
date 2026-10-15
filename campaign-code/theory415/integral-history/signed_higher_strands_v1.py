@@ -1,0 +1,28 @@
+from sage.all import *
+from pathlib import Path
+import json,gzip
+D=Path(__file__).parent;source=Path('campaign-code/theory411/integral-history/signed_third_repair_v1.py').read_text();ns={'__file__':__file__};exec(source[:source.index('\nrows=[]')],ns)
+mons,ml,second,multiply,act2,z8,u8,enc=[ns[k]for k in ['mons','ml','second','multiply','act2','z8','u8','enc']]
+def third(d):
+ ds=second(d);zz=matrix(ZZ,[multiply(z8[j],3,8,m,act2)for j in range(3)for m in mons(d-8)]).T;uu=matrix(ZZ,[multiply(u8[j],4,8,m,act2)for j in range(3)for m in mons(d-8)]).T
+ D4=ds[3].augment(zz);D5=block_matrix([[uu],[-2*identity_matrix(ZZ,zz.ncols())]]);assert ds[2]*D4==0 and D4*D5==0
+ return {3:ds[2],4:D4,5:D5}
+def act3(k,d,l):
+ if k==4:return block_diagonal_matrix([act2(4,d,l)]+[ml(d-8,l)]*3)
+ if k==5:return block_diagonal_matrix([ml(d-8,l)]*3)
+ raise ValueError(k)
+p=json.load(gzip.open('campaign-code/theory411/integral-history/signed-third-repair-v1.json.gz','rt'));ws=next(h for row in p['rows']if row['internal_degree']==9 for h in row['homology']if h['degree']==4)['witnesses'];assert len(ws)==1
+z9=vector(ZZ,ws[0]['cycle']);u9=vector(ZZ,ws[0]['filler'])*(2//ws[0]['signed_order']);rows=[]
+for d in [16,17]:
+ ds=third(d);zz=matrix(ZZ,[multiply(z9,4,9,m,act3)for m in mons(d-9)]).T;uu=matrix(ZZ,[multiply(u9,5,9,m,act3)for m in mons(d-9)]).T;assert ds[4]*zz==0 and ds[5]*uu==2*zz
+ D5=ds[5].augment(zz);D6=block_matrix([[uu],[-2*identity_matrix(ZZ,zz.ncols())]]);maps={4:ds[4],5:D5,6:D6,7:matrix.zero(ZZ,D6.ncols(),0)};hs=[]
+ for k in [4,5,6]:
+  assert maps[k]*maps[k+1]==0;K=maps[k].right_kernel_matrix().T;C=matrix(ZZ,K.solve_right(maps[k+1]));S,U,V=C.smith_form();wit=[]
+  for i,a in enumerate(S.diagonal()):
+   if abs(a)>1:
+    cyc=K*U.inverse().column(i);f=V.column(i);assert maps[k+1]*f==a*cyc;wit.append({'cycle':list(map(int,cyc)),'signed_order':int(a),'filler':list(map(int,f))})
+  hs.append({'degree':k,'free_rank':int(K.ncols()-C.rank()),'torsion':[int(abs(a))for a in S.diagonal()if abs(a)>1],'witnesses':wit})
+ rows.append({'internal_degree':d,'maps':[enc(maps[k])for k in [4,5,6]],'homology':hs});print(d,[(h['degree'],h['free_rank'],h['torsion'])for h in hs],flush=True)
+assert ds[5]*uu+2*zz!=0
+out={'schema':'Theory415SignedHigherStrands-v1','status':'PASS','automatic_promotions':0,'rows':rows,'formula':'Attach one free e homological5/internal9 and f homological6/internal9, d(me)=T_m z9, d(mf)=T_m u9−2me. Original signed LEFT PBW multiplication on old/newcomponents retained.','hostile_wrong_plus_two_fails':True,'remaining':'Higher strands and globally acyclic/minimal resolution; originalgeometriccells andcupcomparison are not inferred from boundedstrands.'}
+(D/'signed-higher-strands-v1.json.gz').write_bytes(gzip.compress((json.dumps(out)+'\n').encode(),mtime=0))

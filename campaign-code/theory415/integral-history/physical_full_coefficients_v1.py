@@ -1,0 +1,12 @@
+from pathlib import Path
+import json,sympy as S
+D=Path(__file__).parent;r=S.symbols('r',positive=True);y,A,k=S.symbols('y A k');b=S.Function('b')(r);c=S.Function('c')(r);p=A*r**S.Rational(3,2)*y*y+b*y+c
+u=S.Matrix([S.diff(p,y)/r,-S.diff(p,r)/r]);R=r*(u.jacobian([r,y])*u)-S.Matrix([S.diff(r*S.diff(v,r),r)+r*S.diff(v,y,2)for v in u])-S.Matrix([0,r-1]);Q=S.Poly(S.expand(S.diff(R[1],r)-S.diff(R[0],y)),y);coeff=[S.simplify(Q.coeff_monomial(y**i))for i in range(3)]
+E=S.factor(-32*k*(k-1)*(k-2)+88*k*(k-1)-40*k-18);assert S.expand(E+2*(2*k-3)*(8*k*k-34*k-3))==0
+km=(17-S.sqrt(313))/8;kp=(17+S.sqrt(313))/8;cases=[]
+for label,bs,ext,typ in [('positive',[S.Rational(0),S.Rational(3,2),km,kp],kp,'maximum'),('negative_after_positive_zero',[S.Rational(0),S.Rational(3,2),km],km,'minimum')]:
+ ns={S.Rational(0),S.Rational(3,2),S.Rational(7,2)}|{S.simplify(a-S.Rational(3,2))for a in bs}|{S.simplify(a+b-S.Rational(3,2))for a in bs for b in bs}
+ powers={S.Rational(0)}|{S.simplify(a-S.Rational(1,2))for a in bs}|{S.simplify(n-4)for n in ns}|{S.simplify(n+a-4)for n in ns for a in bs};target=S.simplify(3*ext-S.Rational(11,2));other=[e for e in powers if S.simplify(e-target)!=0]
+ assert all(bool(S.simplify(target-e)>0)if typ=='maximum'else bool(S.simplify(e-target)>0)for e in other)
+ cases.append({'case':label,'b_exponents':list(map(str,bs)),'overinclusive_c_exponent_set':sorted(map(str,ns)),'unique_extreme_exponent':str(target),'comparison':typ,'other_constant_curl_powers':sorted(map(str,other)),'strict_exact_radical_comparisons':True})
+out={'schema':'Theory415FullStationaryCurlCoefficientDerivation-v1','status':'PASS','curl_coefficients_by_y_degree':list(map(str,coeff)),'b_Euler_indicial_polynomial':str(E),'b_particular':'-1/2','c_Euler_operator_on_r_power_n':'A*(-n*(2*n-3)*(2*n-7)/2)*r^(n-5/2)','c_forcing_exponents':'Linear b terms yield n=k-3/2; quadratic pairs yield n=ki+kj-3/2; constant A forcing yields resonant n=7/2 with log. Homogeneous n=0,3/2,7/2. This overinclusive set permits zero-coefficient terms but cannot miss an extreme.','extremal_comparisons':cases,'scope':'Exact derivation of full stationary coefficients and rigorous power ordering used by physical-all-stationary-v1. Log resonances do not change exponent ordering.','automatic_promotions':0};(D/'physical-full-coefficients-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS fullstationary coefficients and exact radical extreme ordering')

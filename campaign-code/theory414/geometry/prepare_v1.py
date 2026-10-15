@@ -1,0 +1,11 @@
+from pathlib import Path
+import json,datetime,subprocess,hashlib
+from concurrent.futures import ThreadPoolExecutor
+D=Path(__file__).parent
+qs=[('atlas-quotient',['./campaign-code/theory361/run-python.sh','apoly/current_atlas_search_389.py','query','finite kernel quotient invariant functions polarization explicit elliptic','--reviewed-only','--limit','8']),('corpus-quotient',['python3','apoly/corpus_card_search.py','quotient abelian variety finite subgroup explicit isogeny equations','--limit','8']),('corpus-W',['python3','apoly/corpus_card_search.py','normalization finite pushforward Ext semiregularity double cover','--limit','8']),('corpus-octic',['python3','apoly/corpus_card_search.py','Rees algebra base change torsion strict transform blowup','--limit','8']),('corpus-descent',['python3','apoly/corpus_card_search.py','Poincare jet bundle determinant compactified Jacobian conductor','--limit','8']),('corpus-CM',['python3','apoly/corpus_card_search.py','CM exceptional Hodge classes mixed torus Artin Schreier crystalline Frobenius','--limit','8']),('atlas-moment',['./campaign-code/theory361/run-python.sh','apoly/current_atlas_search_389.py','query','End local system cup product integral torsion Floer','--reviewed-only','--limit','6'])]
+f={'schema':'Theory414GeometryProspectiveFreeze-v1','time':datetime.datetime.now(datetime.timezone.utc).isoformat(),'baseline':'9056be6c15796728de44d4b54763416ec1ea1f48','blind':'campaign-code/theory414/root/blind-adjudication-v1.json','queries':qs,'scope':'All27 geometry tests and every associated consumer; actual mixed kernel quotient, sameW ambient interface, octic nonflat Rees, CM and conductor/moment/filtered receivers.','planned_substantive_units':120,'protected_paper_execution_units':50,'constructors_selected_after_results':True,'automatic_promotions':0}
+(D/'prospective-freeze-v1.json').write_text(json.dumps(f,indent=2)+'\n')
+def run(q):
+ n,c=q;p=subprocess.run(c,capture_output=True,text=True);(D/(n+'-search-v1.json')).write_text(json.dumps(dict(command=c,exit_code=p.returncode,stdout=p.stdout,stderr=p.stderr),indent=2)+'\n');return n,p.returncode,len(p.stdout)
+with ThreadPoolExecutor(max_workers=3)as pool:
+ for x in pool.map(run,qs):print(x)

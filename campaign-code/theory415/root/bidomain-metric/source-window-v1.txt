@@ -1,0 +1,63 @@
+Let $\mathcal{G}=(\V,\mathcal{E})$ be a finite, connected, and undirected graph, with nodes $\V := \{1, \dots, N\}$, edges $\mathcal{E} \subset \V \times \V$, and symmetric weights $G : \mathcal{E}\to\R_+$. Let $X$ be the set of functions $u:\V \to \R$,  denote $u^k:=u(k)$ and for all $u,v\in X$ let $\langle u, w \rangle:=\sum_{k\in \V}u^kw^k$. For any \( u \in X \) and each node $ k \in \V$, the weighted combinatorial Laplacian operator \( \mathcal{L}_G: X \to X \) is defined by
+\[
+(\mathcal{L}_G u)^k  := \sum_{j \in \mathcal{N}_k} G^{j,k} (u^k - u^j).
+\]
+\noindent
+%The term \(f^k - f^j\) represents a discrete directional derivative along the edge $(x_j, x_k)\in \mathcal{E}$. 
+\begin{remark}
+	\label{rem:laplacian}
+	We collect here some general properties of the graph Laplacian. We refer to \cite{CH97} for a complete study. 
+	
+	\begin{itemize}
+		\item[(i)] The operator \(\mathcal{L}_G\) is linear, symmetric, and positive semidefinite: for all $u,w \in X$
+		\begin{align}
+			\langle \mathcal{L}_G u, w \rangle &= \sum_{k \in \V} \sum_{j \in \mathcal{N}_k} G^{j,k} (u^k - u^j) w^k   \\
+			&=  \sum_{\{j,k\}\in \mathcal{E}} G^{j,k} (u^k - u^j) (w^k - w^j) =\langle u, \mathcal{L}_G w \rangle.\label{5}
+		\end{align}
+		In particular,
+		\[
+		\langle \mathcal{L}_G u, u \rangle 	=  \sum_{\{j,k\}\in \mathcal{E}} G^{j,k} (u^k - u^j)^2 \geq 0
+		\] 
+		and, since $\mathcal{G}$ is connected, $\mathcal L_Gu =0$ if and only if $u$ is constant. 
+		\item[(ii)] \, Let $X_0:=\left\{ w\in X : \sum_{k \in \V}w^k=0\right\}$. Then $\mathcal{L}_G(X)=X_0$. Indeed, let $f \in X$ be such that  $f^k=1$ for all $k\in \V$. For any \(w \in X\)
+		\[
+		\sum_{k \in \V} (\mathcal{L}_G w)^k = \langle \mathcal{L}_G w, f \rangle =  \langle w, \mathcal{L}_G  f \rangle =0.
+		\]
+		\item[(iii)] \, The restriction of $\mathcal L_G$ to $X_0$ is positive definite and the map $\mathcal{L}_G|_{X_0} : X_0 \to X_0$ is a linear isomorphism and is thus invertible. 
+	\end{itemize}	
+	When $G=1$,  $\mathcal L_G$ can be interpreted as the discrete divergence of a discrete gradient, which makes it the natural graph analogue of the continuous Laplacian.
+\end{remark}
+
+
+\subsection{The bidomain operator}
+By identifying the net currents at each node as the action of combinatorial Laplacians with weights $G_i,G_e$:
+\begin{equation}
+	\label{eq:graph_laplacians}
+	(\mathcal{L}_{i}u_{i})^{k} = \sum_{j \in \mathcal{N}_{k}}G_{i}^{j,k} (u_{i}^{k}-u_{i}^{j}),\qquad(\mathcal{L}_{e}u_{e})^{k} = \sum_{j \in \mathcal{N}_{k}}G_{e}^{j,k} (u_{e}^{k}-u_{e}^{j}).
+\end{equation}
+we can replace the second equation in the KNM system with $\mathcal{L}_i u_i + \mathcal{L}_e u_e = 0$. Expressing $u_e$ in terms of the transmembrane potential as $u_e = u_i - v$ and
+%, the linearity of the discrete Laplacians allows us to write $(\mathcal{L}_e u_e)^k  = (\mathcal{L}_e u_i)^k - (\mathcal{L}_e v)^k$. Substituting this expression into the conservation law leads to $(\mathcal{L}_{i} u_i)^k + (\mathcal{L}_e u_i)^k = (\mathcal{L}_e v)^k$. By 
+defining the total Laplacian operator $\mathcal{L}_T := \mathcal{L}_i + \mathcal{L}_e$, we finally obtain:  $\mathcal{L}_T u_i = \mathcal{L}_e v$. By Remark \ref{rem:laplacian},  the operator $\mathcal{L}_T|_{X_0} : X_0 \to X_0$ is symmetric and positive definite, therefore invertible with bounded inverse \((\mathcal{L}_T|_{X_0})^{-1}: X_0 \to X_0\).  Consequently, the composition
+\(
+X \xrightarrow{\mathcal{L}_e} X_0 \xrightarrow{(\mathcal{L}_T|_{X_0})^{-1}} X_0 \xrightarrow{\mathcal{L}_i} X_0
+\)
+is well defined and linear. We thus define:
+\begin{equation}
+	\label{eq:operator_L}
+	\mathcal{L}:X \to X_0,\qquad  \mathcal{L} := \mathcal{L}_i (\mathcal{L}_T|_{X_0})^{-1}\mathcal{L}_e.
+\end{equation}	 
+%\subsection{Reformulated Dynamical System and Local Well-Posedness}
+%\paragraph{Reformulated Dynamical System and Local Well-Posedness.}  
+By assigning initial data $(v_0,s_0)\in X \times X$, we can rewrite the Kirchhoff Network Model (KNM) described in Section \ref{sec:intro} as the following Cauchy problem: For $T>0$, we look for $(v,s)\in C^1([0,T];X \times X)$ such that
+\begin{equation}
+	\label{eq:KNM_reformulated}
+	\quad \left\{
+	\begin{array}{rl}
+		C_m\dfrac{dv}{dt} &= - \mathcal{L}v - [F(v) + \delta s],\vspace{0.1cm}\\
+		\dfrac{ds}{dt} &= \sigma v - \gamma s,\vspace{0.1cm}\\
+		(v(0),s(0)) & = (v_0,s_0),
+	\end{array}
+	\right.
+\end{equation}
+where %We define the weighted combinatorial Laplacians as in \eqref{eq:graph_laplacians} and the operator $\mathcal{L}$ as in \eqref{eq:operator_L}; we set 
+the membrane area parameter $A_m$ is absorbed in $G_i, G_e$, and we denote $F(v)^k:=F(v^k)$. 

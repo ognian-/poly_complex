@@ -55,6 +55,15 @@ expected=dict(historical_contexts=5353,opening_investigated_bindings=2272,openin
     successor_pending_bindings=2272,successor_pending_facets=557,successor_active_contexts=5067,
     successor_completed_bindings=158,successor_completed_contexts=286)
 assert all(counts[k]==v for k,v in expected.items())
+qualification=read(H+'count-semantics-qualification-v1.json')
+qualified=pinned(qualification['qualified_coverage'])
+check_pin_tree(qualification)
+assert qualification['coverage']==pin(H+'complete-receiver-coverage-v1.json.gz')
+assert qualification['historical_context_inventory']==opening['complete_inputs']['historical_contexts']
+reconstructed_contexts=m.context_inventory(opening)
+assert [(r['commitment_id'],r['facet_id']) for r in reconstructed_contexts['contexts']]==[(r['commitment_id'],r['facet_id']) for r in contexts['contexts']]
+qualified_counts=m.qualified_coverage_counts(qualification,coverage,qualified,reconstructed_contexts,old_view,lifecycle,None)
+assert qualified_counts==counts
 
 hostiles=[]
 for name in ('dropped-pending-binding','rewritten-completed-evidence','unsupported-new-whole-closure'):
@@ -118,6 +127,7 @@ assert [g['number'] for g in work_groups]==list(range(42534,42553))
 
 evidence_paths=[helper,D+'publication-engineering/review_count_view_v2.py',D+'publication-engineering/whole_binding_closure_v1.py',
     D+'publication-engineering/derive_context_counts_v1.py',H+'input-versions-v1.json',H+'continuity-conservation-v1.json',
+    H+'count-semantics-qualification-v1.json',H+'complete-receiver-coverage-v2.json.gz',
     H+'local-binding-completion-v1.json',H+'official-closure-check-v1.json',H+'official-successor-check-v1.json',
     successor_path,m.PUBLIC,registry_path,'theory418-search-current-v1.json','theory418-search-manual-v1.md',
     D+'review-continuity-independent/local-binding-review-v1.json',D+'review-continuity-independent/assembled-continuity-review-v1.json',
@@ -128,7 +138,7 @@ out=dict(schema='Theory418IndependentClosureSchemaReview-v1',status='PASS-ADVISO
     successor_tests=89,works=19,first_work=42534,last_work=42552,successor_campaign=419,successor_opened=False,enclosing_goal_still_active=True,
     source_effort_fraction_estimated=read(D+'review-continuity-independent/source-effort-audit-v4.json')['final_protected_fraction_estimate'],
     actual_public_native_invocations=len(native_calls),public_review_counts=public_counts,
-    executed_by_this_reviewer=['Installed exact_partition positive and three hostile partitions','Installed derive_counts on actual full context and root coverage arrays',
+    executed_by_this_reviewer=['Installed exact_partition positive and three hostile partitions','Installed derive_counts on actual full context and root coverage arrays; qualified_coverage_counts with exact reconstructed historical-plus-discussion context inventory',
         'Installed review_count_view with exact frozen no-closure review','Installed runtime_with_native_counts, including narrow absent-false Mellin metadata and unchanged PrincipalProduct417 projection',
         'Installed public_review_counts and actual qualified current service loader','Exact successor, completed prefix, current aliases and work-group comparisons'],
     read_and_pin_checked_not_replayed=['Official commitment closure and successor checker receipts','Independent final public checked/native/manual execution receipts and their exact output pins',

@@ -1,0 +1,12 @@
+--- campaign-code/theory419/publication-prep/campaign_context_v1.py
++++ campaign-code/theory419/publication-prep/campaign_context_v1.py
+@@ -61,7 +61,8 @@
+     require(pointer['pending_discussion_supplements']==capture['prebaseline_pending_discussion_supplements'],'Predecessor pending discussion differs')
+     require(capture['accepted_discussion_supplements']==scope['consumed_discussion_supplements'],'Actual adopted discussion differs')
+     registration=read_pinned(root,capture['discussion_registration'])
+-    require(registration['supplement'] in capture['accepted_discussion_supplements'],'Opening discussion registration differs')
++    require(capture['historical_consumed_discussion_supplements']==scope['historical_consumed_discussion_supplements'],'Inherited accepted discussion lineage differs')
++    require(registration['supplement'] in capture['accepted_discussion_supplements']+capture['historical_consumed_discussion_supplements'],'Historical/current discussion registration differs')
+     require(scope['pending_discussion_supplements']==[],'Opening discussion remains unconsumed')
+     from campaign_authorization_v1 import validate_batch_authorization
+     validate_batch_authorization(scope,capture,baseline)

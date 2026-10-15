@@ -11090,3 +11090,42 @@ estimated substantive agent-minutes (36.65%), governed by the explicit
 These units must not be summed with earlier normalized effort estimates.
 Theory417 is campaign4/4; aggregate batch review and actual clean remote equality
 remain separate completion gates.
+
+## Theory418 — moving octic cycles and the geometric marking tower
+
+The [Theory418 synthesis](theory418-synthesis-v1.md) retains Theory295–296
+relative existence and constructs moving degree-six elliptic maps and
+degree896 non-complete-intersection cycle equations. The actual degree144 NS
+cover supplies a nonabelian relative tower and an étale genus49→25 double
+cover. Original marked classes, exceptional corrections, scalar descent and
+geometric period comparisons remain explicit obligations. Work2 metrics,
+integral relations, same-object local deformation, finite F/V, normalized NPT
+gradients and corrected branch-safe Mellin calculations advance their own
+receivers. The atlas reaches3376 written records and283 checked services;
+native436/443 is unchanged. Fresh recurring lanes ran. The complete successor
+retains all2272 pending bindings and5353 contexts, with958 discovery identities
+and167 source identities. No broad parent or benchmark gate closes.
+
+## Theory419 — selected octic transfer and algebraic Haar factors
+
+The [Theory419 synthesis](theory419-synthesis-v1.md) removes the exceptional
+contribution on the specified rank24 octic sector and gives its rational
+degree64 inverse. Two explicit signed degree896 cycles span the inherited
+Hodge plane; the ordered rational comparison with its named basis is the
+next inverse-reconstruction target. Integral/Pham marking, denominators,
+special fibers and Chow statements retain separate obligations.
+
+The actual compact NS tower now supplies integral cups and a Prym addition
+isogeny of degree2^86 whose cumulative rational projections are the compact
+Haar averages. Explicit finite gluing replaces the earlier scale analogy;
+factor equations, periods and the original K3/octic comparisons remain open.
+The full mixed-quotient ideal, changed Work2 complex structure, higher
+integral primitives, same-W local overlaps, conditional entropy and finite
+crystalline data supply further guarded operands. The atlas reaches3465
+written records and289 separately callable services, with native436/443
+unchanged. The [complete Theory420 successor](next-campaign-after-theory419-v1.md)
+retains2272 pending bindings,158 completed inputs,557 facets,63 parents and5353
+contexts, plus1004 discovery identities,173 source identities and all54
+discussion consumers. All recurring lanes ran; training ESS remains0.
+Theory419 is campaign2/5 of the authorized418–422 sequence. The enclosing
+goal remains active, and clean closure and remote equality have separate gates.

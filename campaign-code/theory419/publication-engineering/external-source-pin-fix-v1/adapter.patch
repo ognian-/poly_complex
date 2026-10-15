@@ -1,0 +1,17 @@
+--- campaign-code/theory419/publication-engineering/assemble_authorized_inputs_v5.py
++++ campaign-code/theory419/publication-engineering/assemble_authorized_inputs_v5.py
+@@ -94,6 +94,14 @@
+  def read(self,p):
+   b=self.raw(p);return json.loads(gzip.decompress(b)if p.endswith('.gz')else b)
+  def pin(self,p):
++  # One literal, already reviewed source pin occurs in the sealed trajectory.
++  # This does not extend raw/read/write or admit any other external spelling.
++  if p=='/home/ogi-agent/github/poly-assist/sources/arxiv/2609.33491/source/sections/monodromy.tex':
++   target=Path(p)
++   need(target.resolve()==target and not target.is_symlink() and target.is_file(),'Escaped/symlinked frozen source33491')
++   b=target.read_bytes();ref=dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
++   need(ref==dict(path=p,bytes=9875,sha256='663d7618adb54810cc6f7d960c4d461db27976be36cea5d2e1b515bf05d634b8'),'Changed frozen source33491')
++   return ref
+   b=self.raw(p);return dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
+  def check(self,ref):
+   if type(ref)is dict and type(ref.get('path'))is str and ref['path'].startswith('../poly-assist/sources/'):

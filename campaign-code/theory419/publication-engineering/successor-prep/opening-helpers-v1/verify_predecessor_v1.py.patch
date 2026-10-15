@@ -1,0 +1,66 @@
+--- campaign-code/theory419/publication-engineering/verify_predecessor_v1.py
++++ campaign-code/theory420/publication-engineering/verify_predecessor_v1.py
+@@ -1,11 +1,11 @@
+-"""Read-only exact final418 role check; all expected counts come from its capture."""
++'Read-only exact final419 role check; all expected counts come from its capture.'
+ from pathlib import Path
+ from hashlib import sha256
+ import gzip
+ import json
+ 
+ R = next(p for p in Path(__file__).resolve().parents if (p/'apoly').is_dir() and (p/'AGENTS.md').is_file())
+-MANIFEST = 'campaign-code/theory419/publication-engineering/predecessor-input-pins-v1.json'
++MANIFEST = 'campaign-code/theory420/publication-engineering/predecessor-input-pins-v1.json'
+ 
+ 
+ def need(ok, message):
+@@ -38,12 +38,12 @@
+     frozen = read(MANIFEST)
+     # Historical aliases are validated through their byte-exact opening snapshots.
+     # They intentionally move during the current campaign; their old bytes do not.
+-    aliases = {'research-frontier-current.json': 'campaign-code/theory419/publication-engineering/predecessor-current-pointer-snapshot-v1.json',
++    aliases = {'research-frontier-current.json': 'campaign-code/theory420/publication-engineering/predecessor-current-pointer-snapshot-v1.json',
+                'search-current.json': frozen['roles']['configuration']['path'],
+                'search-manual.md': frozen['roles']['manual']['path']}
+     for path, ref in frozen['inputs'].items():
+         observed = pin(aliases.get(path, path))
+-        need(dict(observed, path=path) == ref, 'Changed final418 input: ' + path)
++        need(dict(observed, path=path) == ref, 'Changed final419 input: ' + path)
+     role = frozen['roles']
+     cfg = checked(role['configuration'])
+     roles = checked(role['current_role_map'])
+@@ -62,10 +62,10 @@
+     adoption = checked(role['evidence_adoption'])
+     need(adoption['runtime_role_map']==role['runtime_role_map'], 'Adopted authored runtime map differs')
+     need(decision['binding_completion_admission']==role['binding_completion_admission'], 'Completion admission changed')
+-    need(role['binding_completion_admission'] is None and decision['new_whole_binding_closures']==0,'Actual418 exact zero-binding closure required')
+-    need(decision['new_native_rules']==decision['new_native_interfaces']==0 and decision.get('native_composition_admission') is None,'Actual418 exact zero native addition required')
+-    need(adoption['native_composition_admission'] is None,'Actual418 evidence adoption cannot add native authority')
+-    need(set(adoption['roles']) == set(runtime['roles']) | {'root_contracts'}, 'Eight advisory roles plus root contract required')
++    need(role['binding_completion_admission'] is None and decision['new_whole_binding_closures']==0,'Actual419 exact zero-binding closure required')
++    need(decision['new_native_rules']==decision['new_native_interfaces']==0 and decision.get('native_composition_admission') is None,'Actual419 exact zero native addition required')
++    need('native_composition_admission' not in adoption and 'native_composition_admission' not in decision,'Actual419 zero-native admission key must remain absent')
++    need(set(adoption['roles']) == set(runtime['roles']) | {'root_contracts'}, 'Actual current runtime advisory roles plus root contract required')
+     for name, ref in runtime['roles'].items():
+         need(adoption['roles'][name] == ref and pin(ref['path']) == ref, 'Runtime role differs: ' + name)
+     for ref in adoption['roles'].values():
+@@ -88,7 +88,7 @@
+     scope = checked(role['complete_successor'])
+     need(scope['complete_current_inputs']['portfolio'] == role['successor_portfolio']
+          == roles['inputs']['successor_portfolio'], 'Complete successor portfolio differs')
+-    need(scope['root_theory418_successor_test_portfolio']==role['successor_portfolio'], 'Actual current418 successor portfolio differs')
++    need(scope['root_theory419_successor_test_portfolio']==role['successor_portfolio'], 'Actual current419 successor portfolio differs')
+     need(portfolio['counts'] == frozen['counts'], 'Actual complete portfolio counts differ')
+     need(len(portfolio['tests']) == frozen['tests'], 'Actual successor test count differs')
+     from predecessor_invariants_v1 import verify_native, reconstruct_counts, verify_helper_inventory, reconstruct_records, verify_coverage_qualification
+@@ -102,8 +102,8 @@
+     ledger = (R / 'discovery-frontier/commitments-v1.jsonl').read_bytes()
+     prefix = frozen['ledger_prefix']
+     need(len(ledger) < 100_000_000 and len(ledger) >= prefix['bytes'], 'Ledger strict cap/prefix length differs')
+-    need(sha256(ledger[:prefix['bytes']]).hexdigest() == prefix['sha256'], 'Closed418 ledger prefix changed')
+-    return dict(schema='Theory419PredecessorCheck-v1', status='PASS-READ-ONLY',
++    need(sha256(ledger[:prefix['bytes']]).hexdigest() == prefix['sha256'], 'Closed419 ledger prefix changed')
++    return dict(schema='Theory420PredecessorCheck-v1', status='PASS-READ-ONLY',
+                 repository_commit=frozen['repository_commit'], exact_inputs=pin(MANIFEST),
+                 configuration=role['configuration'], manual=role['manual'], qualifications=qref,
+                 qualification_count=len(quals), services=len(registry['services']),

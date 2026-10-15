@@ -129,3 +129,14 @@ sampled RDIC state/clock comparisons. The complete instructions in
 `next-campaign-after-theory415-v1.md` govern that work. Theory416 opens only after
 Theory415's actual closure and push; the enclosing four-campaign goal remains
 active through Theory417 and the complete unopened Theory418 successor.
+
+Actual public validation subsequently passed all 20 literal manual commands,
+24 service invocation records and 16 native/planning/guard records, across
+54 distinct subprocess commands. These overlapping categories are not added
+as independent tests. The public native suite used 15 callbacks (12 recorder
+composition and three Euler), separate from the private17 and trajectory48.
+Source delegation, supporting engine counts, all89 current selected rows and
+all96 historical qualifications were checked. Partial statuses and expected
+hostile rejections were preserved. Root adopted the sealed evidence in
+`campaign-code/theory415/root/public-validation/review-v1.json`. This operational
+validation adds no new mathematical or protected implementation credit.

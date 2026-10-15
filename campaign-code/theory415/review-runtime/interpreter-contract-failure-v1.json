@@ -1,0 +1,42 @@
+{
+  "schema": "Theory415IndependentInterpreterContractFailure-v1",
+  "status": "BLOCKING-POLICY-ROUTE-MISMATCH",
+  "reproducer": "import sys,json,importlib.util\nsys.path.insert(0,'apoly')\ns=importlib.util.spec_from_file_location('review415','campaign-code/theory415/runtime/current_atlas_search_415.py');r=importlib.util.module_from_spec(s);s.loader.exec_module(r)\nd=json.load(open('campaign-code/theory415/runtime/native/candidate-admission-v1.json'));e=r.component(d).engine([])\ntry:r.verify_engine(e,d);status='PASS';reason=None\nexcept ValueError as ex:status='REJECTED';reason=str(ex)\nprint(json.dumps(dict(python=sys.version,executable=sys.executable,actual_digest=e._rules_digest,frozen_digest=d['engine_contract_digest'],status=status,reason=reason)))\n",
+  "observations": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-c",
+        "pinned reproducer source below"
+      ],
+      "result": {
+        "python": "3.14.7 (main, Sep 21 2026, 02:07:22) [GCC 15.3.0]",
+        "executable": "/usr/lib/python-exec/python3.14/python",
+        "actual_digest": "c2d0112a1080a068fec16f567806e445751bebd6209b1c0e2127b45595b2efa3",
+        "frozen_digest": "c2d0112a1080a068fec16f567806e445751bebd6209b1c0e2127b45595b2efa3",
+        "status": "PASS",
+        "reason": null
+      }
+    },
+    {
+      "command": [
+        "./campaign-code/theory361/run-python.sh",
+        "-B",
+        "-c",
+        "pinned reproducer source below"
+      ],
+      "result": {
+        "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:50:00) [GCC 14.3.0]",
+        "executable": "/home/ogi-agent/.local/sage-10.9/bin/python",
+        "actual_digest": "a46bab9fe15c7efaefbff0e88a9740ca7283cf44475f28b34d2818f4739536c8",
+        "frozen_digest": "c2d0112a1080a068fec16f567806e445751bebd6209b1c0e2127b45595b2efa3",
+        "status": "REJECTED",
+        "reason": "Native engine contract differs from fixed admission"
+      }
+    }
+  ],
+  "actual_policy": "campaign-code/theory415/runtime/policy_bound_search_415.py",
+  "required_repair": "Versioned route or contract/interpreter binding; preserve fixed engine verification and all sealed primary bytes.",
+  "automatic_promotions": 0
+}

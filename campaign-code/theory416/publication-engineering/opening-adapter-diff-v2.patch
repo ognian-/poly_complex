@@ -1,0 +1,33 @@
+--- campaign-code/theory416/publication-engineering/prepare_opening_scope_v1.py
++++ campaign-code/theory416/publication-engineering/prepare_opening_scope_v2.py
+@@ -91,6 +91,14 @@
+         values.extend(ordinals)
+     assert sorted(values)==list(range(1,len(tests)+1)), 'Every test needs exactly one primary opening role'
+     return routing
++
++
++def validate_blind_clients(clients):
++    assert type(clients) is list and len(clients)==4, 'Exactly four fresh client records required'
++    assert all(type(row) is dict and type(row.get('client_id')) is str for row in clients), 'Structured blind client records required'
++    identities=[row['client_id'] for row in clients]
++    assert len(set(identities))==len(identities) and set(identities)=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}, 'Unique complete standing client identities required'
++    return identities
+ 
+ 
+ def prepare_inventory(base):
+@@ -129,7 +137,7 @@
+     assert packet['baseline_commit']==base['repository_commit'] and packet['automatic_promotions']==0
+     assert packet['schema']=='Theory416SealedBlindAdvisory-v1'
+     assert type(packet['corpus_reads']) is int and packet['corpus_reads']==0
+-    assert set(packet['standing_clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}
++    validate_blind_clients(packet['standing_clients'])
+     assert type(packet['blind_ledger']) is str and packet['blind_ledger']
+     assert blind['blindness']['corpus_consulted'] is False and blind['blindness']['new_campaign_expected_conclusions_read'] is False
+     assert blind['blindness']['successor_mathematical_recommendations_read'] is False
+@@ -386,5 +394,5 @@
+     parser.add_argument('--apply',action='store_true')
+     ARGS=parser.parse_args();APPLY=ARGS.apply
+     if not __debug__:raise ValueError('Use ordinary Python without -O')
+-    if APPLY:assert Path(__file__).resolve()==R/'campaign-code/theory416/publication-engineering/prepare_opening_scope_v1.py', 'Root must install and review this helper before apply'
++    if APPLY:assert Path(__file__).resolve()==R/'campaign-code/theory416/publication-engineering/prepare_opening_scope_v2.py', 'Root must install and review this helper before apply'
+     main()

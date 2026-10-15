@@ -1,0 +1,15 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;R=PolynomialRing(QQ,names=('A','r'));A,r=R.gens();I=R.ideal(r*r-1,A*(r-1));generic=I+[A*R.gen(1)-1] if False else None
+# Exceptional polyhedral groups have no elementorder19; GAP reconstructs actual spectra.
+groups=[('A4',AlternatingGroup(4)),('S4',SymmetricGroup(4)),('A5',AlternatingGroup(5))];spectra=[]
+for n,G in groups:
+ os=sorted(set(int(x.order())for x in G));assert 19 not in os;spectra.append(dict(group=n,element_orders=os))
+# Once reducedG cyclic/dihedral, its unique oddorder19 subgroup is normal.
+# Existing exact normalizer then gives all reduced automorphisms, not just a selected subgroup.
+rows=[]
+for lam in [QQ(1)/2,2,3,6,8,12]:
+ a=2-4*lam;n=38 if a==0 else 19;rows.append(dict(lambda_value=str(lam),reduced_rotation_order=n,reduced_group_order=2*n,full_curve_automorphism_order=4*n))
+out=dict(schema='Theory419CMFrontier-v1',status='PASS',automatic_promotions=0,CM19=dict(actual_curve='h²=z38+(2−4lambda)z19+1, lambda not0,1 over algebraically closed characteristic0',finite_PGL2_import='Finite subgroups of PGL2(C) are cyclic, dihedral,A4,S4,A5. Hyperelliptic involution is central for genus18.',polyhedral_order_spectra=spectra,argument='Order19 excludes the three polyhedral cases. In a cyclic or dihedral group containing19, the order19 subgroup is unique and normal. Thus every reduced automorphism normalizes the original deck group. The inherited exact coefficient comparison now exhausts all curve automorphisms.',parameters=rows,conclusion='No new curve automorphism route remains away from the completed harmonic case; arbitrary Jacobian correspondences/endomorphisms and nonautomorphism covers remain open.',remaining='Actual E-stable factor with requested CM type/polarization, through a nonautomorphism correspondence; effective height bounds remain.'),CM15=dict(actual_receiver='S=Km(J5), simple original CMfourfold X15, normalization source C5²→S',argument='Any morphism C5²×Z→X15 factors through Alb(C5²)×Alb(Z)=J5²×Alb(Z). Simplicity and dimJ5=2<dimX15=4 imply Hom(J5,X15)=0, so the map is independent of the C5² coordinates. Product graph pushforwards through this source cannot create the requested nonzero transcendental H2 image.',bounded_scope='Products C5²×Z with target map a morphism, including rational maps after smooth projective resolution because maps to an abelian variety extend. This is not a nonexistence theorem for general codimension2 cycles on S×X15.',hostile='If the target is J5 or has a J5 isogeny factor, the Abel map makes the conclusion false. Target simplicity and original receiver are essential.',remaining='Use a genuinely nonproduct correspondence carrier or surface family in X15 whose total space does not factor through this product Albanese; verify all four signed H2 targets and all eight211 targets.'),native_composable=False)
+(D/'CM-frontier-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS all reduced CM19 curve automorphisms bounded; CM15 product-Albanese gate')

@@ -1,0 +1,17 @@
+# Independent review of delayed positivity on the actual Work2 bidomain
+
+Recommendation: accept the bounded delayed-positivity and sampled-entropy theorem, subject to root admission. The primary minimum-energy identity is an already reviewed input on the exact same saved rational matrix B. No new whole literal closes.
+
+I independently checked the argument rather than replaying the primary solver. Every actual addressed edge agrees with the independently constructed Cartesian product of four three-cycles. The tensor-sum spectrum is therefore 0,3,6,9,12 with multiplicities 1,8,24,32,16. The saved rational B is symmetric, annihilates constants, and has the stated positive (0,4) entry.
+
+Since every transported conductance is at least one, Li >= Le. Minimizing the two energies gives B >= Le/2 >= (3/2)(I-Pi). The spectral theorem on the mean-zero space gives the stated norm estimate; using the two projected coordinate vectors supplies the factor 80/81. Thus every entry of K_t is positive when 80 exp(-3t/2)<1. The exact primary Taylor certificate establishes this at t=3 and monotonicity establishes every t>=3.
+
+The mixture R=(K_t-(1-alpha)Pi)/alpha is nonnegative and doubly stochastic. Convexity of relative entropy and data processing prove the entropy contraction, including zero coordinates by continuity. Powers of the fixed sampled kernel are legitimate because K_tau^m=exp(-m tau B), even though times below the sufficient delay need not preserve the cone. The iterated alpha(tau)^m bound is valid, though the direct single-time bound 80 exp(-3m tau/2) is stronger for m>1. This observation changes no claimed theorem.
+
+For an independent changed scalar, at t=10/3 the degree-12 Taylor lower sum for exp(5) gives the strict rational contraction upper bound 1532805120/2837864809 and positive entry lower bound 1305059689/229867049529. These use no floating point or primary Arb run.
+
+The short-time hostile can be made explicit. Choosing y=x in the same minimum-energy identity gives 0 <= B <= Le <= 12 I. For t>=0 the scalar inequality 0<=exp(-x)-1+x<=x^2/2 implies the operator remainder norm is at most 72 t^2. Writing b=B[0,4]>0 and taking t0=b/144 gives (exp(-t0 B))[0,4] <= -b^2/288 <0. The exact rational values are in the independent checks. Hence delayed positivity does not erase the failure of the all-time Markov generator property.
+
+Authority: independently reviewed finite-dimensional theorem using the reviewed exact minimum-energy receiver; independently checked graph identification, rational matrix symmetry/kernel, changed scalar bound, and explicit short-time control. No new matrix exponential was computed. No instantaneous entropy-production theorem, sharp delay, continuous physical clock, cable/PF/UHF state identification, infinite-dimensional extension, or source-based construction is claimed. Protected paper-to-execution credit is zero. Consumer associations are one mathematical family and have zero independent execution credit.
+
+Successor consumers: tests 1,3,28,35,37,54,55,56,58,60,61,65,66,67,70,72,75 must receive the sampled-time construction as a completed input alongside the retained short-time obstruction. Their full original predicates remain pending. The next work is tighter actual positivity bounds, explicit comparison of the uniform state with the requested RDIC/PF state, and stability under a changed allowed conductance or graph refinement.

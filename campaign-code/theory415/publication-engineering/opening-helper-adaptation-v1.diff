@@ -1,0 +1,491 @@
+--- campaign-code/theory414/publication-engineering/capture_predecessor_v1.py
++++ campaign-code/theory415/publication-engineering/capture_predecessor_v1.py
+@@ -1,52 +1,88 @@
+-"""Freeze exact committed 413 inputs; engineering-only outputs, no authority edits."""
++"""Capture committed Theory414 authority, preserving exact versioned roles.
++
++Advisory outputs only. This is campaign two of the SAME active414–417 goal.
++"""
+ from pathlib import Path
+ from hashlib import sha256
+ import json, subprocess
+ R=Path(__file__).resolve().parents[3]
+ D=Path(__file__).resolve().parent
+-COMMIT='9056be6c15796728de44d4b54763416ec1ea1f48'
+-def blob(path):
+- return subprocess.check_output(['git','show',COMMIT+':'+path],cwd=R)
++COMMIT='2b853d8aef25d522f9d224df51fee018d18729b2'
++def blob(path):return subprocess.check_output(['git','show',COMMIT+':'+path],cwd=R)
+ def pin(path):
+  raw=blob(path)
+  assert (R/path).read_bytes()==raw, 'Current immutable predecessor differs: '+path
+  return {'path':path,'bytes':len(raw),'sha256':sha256(raw).hexdigest()}
+ def read(path):return json.loads(blob(path))
+ def freeze(name,obj):
+- raw=(json.dumps(obj,indent=2,sort_keys=True)+'\n').encode(); p=D/name
++ raw=(json.dumps(obj,indent=2,sort_keys=True)+'\n').encode();p=D/name
+  if p.exists():assert p.read_bytes()==raw
+  else:p.write_bytes(raw)
+ pointer=read('research-frontier-current.json');cfg=read(pointer['operational_search']['path'])
+-old=read('campaign-code/theory413/publication-engineering/predecessor-input-pins-v1.json')
+-role={k:pin(v['path'].replace('theory412','theory413')) for k,v in old['roles'].items() if k not in {'publication_decisions','runtime_role_map','complete_context_inventory','successor_preservation','historical_owner_reconciliation','late_discovery_reconciliation','discovery_identity_merges'}}
+-role['publication_decisions']=pin('campaign-code/theory413/root/publication-decisions-v1.json')
+-role['runtime_role_map']=pin('campaign-code/theory413/review-runtime/publication-role-map-v1.json')
+-ctx=read('campaign-code/theory413/root/successor-context-role-map-v1.json')
+-role.update(ctx['roles']);role['operative_coverage']=pointer['current_receiver_coverage']
+-role['count_semantics_qualification']=pointer['current_count_semantics_qualification']
+-role['four_campaign_completion']=pointer['batch_aggregate_completion']
+-role['goal_completion']=pointer['actual_goal_completion']
+-role['current_atlas']=cfg['current_written_atlas'];role['current_grammar']=cfg['current_written_grammar']
++old=read('campaign-code/theory414/publication-engineering/predecessor-input-pins-v1.json')
++rootroles=read(pointer['root_input_versions']['path'])
++decisions=read('campaign-code/theory414/root/publication-decisions-v2.json')
++continuity_ref=next(r for r in decisions['reviews'] if r['path'].startswith('campaign-code/theory414/review-continuity/advisory-packet-'))
++continuity=read(continuity_ref['path']);preservation=read(continuity['successor_preservation']['path'])
++ctx_ref=continuity['current_context_role_map'];ctx=read(ctx_ref['path'])
++role={
++ 'actual_clean_closure':pointer['actual_clean_closure'],
++ 'actual_final_closure_implementation':pin('campaign-code/theory414/publication-engineering/finish_campaign_v5.py'),
++ 'checked_services':pointer['checked_source_services'],
++ 'complete_context_inventory':preservation['all_historical_contexts'],
++ 'complete_successor':pointer['commitment_scope'],
++ 'configuration':pointer['operational_search'],
++ 'continuity_advisory':continuity_ref,
++ 'continuity_authority':decisions['continuity_authority'],
++ 'count_semantics_qualification':pointer['current_count_semantics_qualification'],
++ 'current_atlas':cfg['current_written_atlas'],
++ 'current_grammar':cfg['current_written_grammar'],
++ 'current_role_map':pointer['root_input_versions'],
++ 'current_validation':pointer['current_validation'],
++ 'discovery_identity_merges':continuity['discovery_view_identity_merges'],
++ 'evidence_adoption':decisions['publication_evidence_adoption'],
++ 'historical_owner_reconciliation':continuity['historical_analytic_owner_reconciliation'],
++ 'late_discovery_reconciliation':continuity['late_inherited_discovery_reconciliation'],
++ 'manual':pointer['current_manual'],
++ 'native_composition_admission':old['roles']['native_composition_admission'],
++ 'operative_coverage':pointer['current_receiver_coverage'],
++ 'publication':pointer['active_publication'],
++ 'publication_decisions':pin('campaign-code/theory414/root/publication-decisions-v2.json'),
++ 'qualification_backend':old['roles']['qualification_backend'],
++ 'qualifications':pointer['current_qualified_record_manifest'],
++ 'runtime_role_map':pin('campaign-code/theory414/review-runtime/publication-role-map-v1.json'),
++ 'selected_records':rootroles['inputs']['selected_records'],
++ 'successor_portfolio':rootroles['inputs']['successor_portfolio'],
++ 'successor_preservation':continuity['successor_preservation'],
++ 'ledger_encoding_admission':pin('campaign-code/theory414/root/ledger-encoding-admission-v1.json'),
++ 'ledger_encoding_validation':pin('campaign-code/theory414/root/ledger-encoding-validation-v1.json'),
++ 'ledger_compact_implementation':pin('campaign-code/theory414/publication-engineering/compact_ledger_events_v1.py'),
++ 'binding_completion_admission':decisions['binding_completion_admission'],
++}
++for ref in role.values():assert pin(ref['path'])==ref
+ portfolio=read(role['successor_portfolio']['path']);scope=read(role['complete_successor']['path'])
+ allrefs={v['path']:pin(v['path']) for v in role.values()}
+-for ref in ctx['additional_roles'].values():allrefs[ref['path']]=pin(ref['path'])
+-for ref in read(role['current_role_map']['path'])['inputs'].values():allrefs[ref['path']]=pin(ref['path'])
+-for p in ['research-frontier-current.json','search-current.json','search-manual.md','campaign-code/theory413/root/operative-successor-view-v1.json','campaign-code/theory413/root/binding-completion-admission-v1.json','campaign-code/theory413/root/recovered-input-consumer-associations-v1.json']:
+- allrefs[p]=pin(p)
++for ref in ctx['roles'].values():allrefs[ref['path']]=pin(ref['path'])
++for ref in rootroles['inputs'].values():allrefs[ref['path']]=pin(ref['path'])
++for path in ['research-frontier-current.json','search-current.json','search-manual.md',ctx_ref['path'],'campaign-code/theory414/root/operative-successor-view-v1.json']:
++ allrefs[path]=pin(path)
+ ledger=blob('discovery-frontier/commitments-v1.jsonl');ledgerpin=pin('discovery-frontier/commitments-v1.jsonl')
+-assert len(ledger)==98052278 and len(ledger)<100_000_000
+-assert portfolio['counts']['bindings']==2287 and portfolio['counts']['completed_inputs']==143
+-assert portfolio['counts']['active_contexts']==5119 and portfolio['counts']['completed_contexts']==234
+-assert pointer['active_campaign']=='Theory413' and pointer['active_campaign_status']=='closed'
+-assert pointer['goal_complete'] is True and pointer['enclosing_goal_still_active'] is False
++assert len(ledger)==98222983 and len(ledger.splitlines())==3924 and len(ledger)<100_000_000
++assert portfolio['counts']['bindings']==2275 and portfolio['counts']['completed_inputs']==155
++assert portfolio['counts']['active_contexts']==5070 and portfolio['counts']['completed_contexts']==283
++assert portfolio['counts']['facets']==558 and portfolio['counts']['historical_contexts']==5353
++assert pointer['active_campaign']=='Theory414' and pointer['active_campaign_status']=='actual-clean-closed'
++assert pointer['goal_complete'] is False and pointer['enclosing_goal_still_active'] is True
++assert pointer['authorized_campaigns']==[414,415,416,417] and pointer['campaign_index']==1
+ pub=read(role['publication']['path']);services=read(role['checked_services']['path'])
+-assert len(services['services'])==255
++assert len(services['services'])==263 and pub['cumulative_reviewed_records']==3020
+ assert len(read(role['qualifications']['path'])['qualifications'])==50
+-out=dict(schema='Theory414ExactPredecessorInputs-v1',repository_commit=COMMIT,
+- authorized_campaigns=[414,415,416,417],campaign_index=1,requested_campaign_count=4,
+- predecessor_goal_complete=True,new_active_goal_required=True,
+- roles=role,inputs=allrefs,context_role_map=pin('campaign-code/theory413/root/successor-context-role-map-v1.json'),
+- additional_context_roles=ctx['additional_roles'],counts=portfolio['counts'],tests=89,services=255,qualification_count=50,
++out=dict(schema='Theory415ExactPredecessorInputs-v1',repository_commit=COMMIT,
++ authorized_campaigns=[414,415,416,417],campaign_index=2,requested_campaign_count=4,
++ predecessor_goal_complete=False,new_active_goal_required=False,same_active_enclosing_goal_required=True,
++ enclosing_goal=pointer['active_goal'],roles=role,inputs=allrefs,context_role_map=ctx_ref,
++ context_role_map_semantics='Noncyclic mathematical authority; final complete context/preservation/consumer roles are separately resolved from the admitted continuity v3 and current root role map.',
++ additional_context_roles=ctx['roles'],counts=portfolio['counts'],tests=len(portfolio['tests']),services=263,qualification_count=50,
+  publication_counts={k:pub[k] for k in ['cumulative_reviewed_records','cumulative_scoped','cumulative_pending']},
+  ledger_prefix=dict(**ledgerpin,events=len(ledger.splitlines())),
+  official_checker_implementations=old['official_checker_implementations'],
+@@ -55,15 +91,4 @@
+ p=D/'predecessor-current-pointer-snapshot-v1.json';raw=blob('research-frontier-current.json')
+ if p.exists():assert p.read_bytes()==raw
+ else:p.write_bytes(raw)
+-observation=dict(schema='Theory414CleanBaselineObservationAdvisory-v1',repository_commit=COMMIT,
+- clean_at_campaign_baseline_inspection=True,upstream_head=COMMIT,live_remote_head=COMMIT,
+- branch='audit-4-continuation',remote='origin',remote_ref='refs/heads/audit-4-continuation',
+- observed_commands=[{'argv':['git','status','--short'],'stdout':'','exit_code':0},
+- {'argv':['git','rev-parse','HEAD'],'stdout':COMMIT+'\n','exit_code':0},
+- {'argv':['git','rev-parse','@{u}'],'stdout':COMMIT+'\n','exit_code':0},
+- {'argv':['git','ls-remote','--exit-code','origin','refs/heads/audit-4-continuation'],'stdout':COMMIT+'\trefs/heads/audit-4-continuation\n','exit_code':0}],
+- chronology='Actual read-only command observations before this agent wrote files and before root announced new414 root artifact writes. Later working-tree changes do not retroactively change this observation.',
+- exact_predecessor_inputs={'path':str((D/'predecessor-input-pins-v1.json').relative_to(R)),'bytes':(D/'predecessor-input-pins-v1.json').stat().st_size,'sha256':sha256((D/'predecessor-input-pins-v1.json').read_bytes()).hexdigest()},
+- root_adjudicated=False,root_adoption_required=True,automatic_promotions=0,mathematical_execution_credit=0,source_execution_credit=0)
+-freeze('baseline-observation-advisory-v1.json',observation)
+ print(json.dumps({'status':'ADVISORY-CAPTURED','inputs':len(allrefs),'ledger':out['ledger_prefix'],'counts':out['counts'],'publication':out['publication_counts']}))
+--- campaign-code/theory414/publication-engineering/prepare_baseline_advisory_v1.py
++++ campaign-code/theory415/publication-engineering/prepare_baseline_advisory_v1.py
+@@ -1,9 +1,9 @@
+-"""Print a 414 baseline proposal from exact predecessor and new active goal inputs."""
++"""Print a415 baseline proposal for campaign two of the same active goal."""
+ from pathlib import Path
+ from hashlib import sha256
+ import argparse,json,re,subprocess
+ R=Path(__file__).resolve().parents[3]
+-D='campaign-code/theory414/publication-engineering/'
++D='campaign-code/theory415/publication-engineering/'
+ def need(ok,msg):
+  if not ok:raise ValueError(msg)
+ def literal(path):
+@@ -18,24 +18,25 @@
+  cap=read(D+'predecessor-input-pins-v1.json');need(commit==cap['repository_commit'] and re.fullmatch('[0-9a-f]{40}',commit),'Exact captured commit required')
+  observation=read(observation_path);need(observation['repository_commit']==commit and observation['clean_at_campaign_baseline_inspection'] is True,'Actual clean baseline observation required')
+  need(observation['upstream_head']==observation['live_remote_head']==commit,'Pushed baseline required')
+- pointer=read(pointer_path);need(pointer['active_campaign']=='Theory413' and pointer['active_campaign_status']=='closed','Exact closed413 predecessor required')
+- need(pointer['goal_complete'] is True and pointer['enclosing_goal_still_active'] is False,'Prior enclosing batch must have completed')
++ pointer=read(pointer_path);need(pointer['active_campaign']=='Theory414' and pointer['active_campaign_status']=='actual-clean-closed','Exact actual-clean-closed414 predecessor required')
++ need(pointer['goal_complete'] is False and pointer['enclosing_goal_still_active'] is True,'Same enclosing batch must remain active')
+  need(literal(pointer_path).read_bytes()==literal(D+'predecessor-current-pointer-snapshot-v1.json').read_bytes(),'Exact pointer snapshot required')
+- goal=read(goal_path)['goal'];prior=checked(pointer['actual_goal_completion'])['actual_tool_result']['goal']
+- need(goal['status']=='active' and prior['status']=='complete' and goal['createdAt']>prior['createdAt'] and goal['objective']!=prior['objective'],'New active enclosing goal required; old completion is historical')
++ goal=read(goal_path)['goal'];prior=checked(pointer['active_goal'])['goal']
++ need(goal['status']==prior['status']=='active' and all(goal[k]==prior[k] for k in ('threadId','createdAt','objective')),'Same active enclosing goal required')
++ need(pointer['authorized_campaigns']==[414,415,416,417] and pointer['campaign_index']==1,'Immediate predecessor must be campaign one of this batch')
+  roles=cap['roles'];need(roles['complete_successor']==pin(scope_path),'Complete successor differs')
+  for path,ref in cap['inputs'].items():need(pin(path)==ref,'Changed predecessor input: '+path)
+  need(pointer['operational_search']==roles['configuration'] and pointer['current_manual']==roles['manual'],'Current search/manual differ')
+  frontier=checked(pointer['frontier_manifest']);need(frontier['successor']==pin(scope_path),'Published successor differs')
+  ledger=literal(cap['ledger_prefix']['path']).read_bytes();pre=cap['ledger_prefix'];need(sha256(ledger[:pre['bytes']]).hexdigest()==pre['sha256'],'Frozen ledger prefix changed')
+- baseline=dict(schema='Theory414CampaignBaseline-v1',automatic_promotions=0,repository_commit=commit,
++ baseline=dict(schema='Theory415CampaignBaseline-v1',automatic_promotions=0,repository_commit=commit,
+  goal=pin(goal_path),baseline_observation=pin(observation_path),predecessor_scope=pin(scope_path),ledger_prefix=pre,
+  current_search=roles['configuration'],current_manual=roles['manual'],current_atlas=roles['current_atlas'],current_grammar=roles['current_grammar'],
+  operative_coverage=roles['operative_coverage'],pending_discussion_supplements=pointer['pending_discussion_supplements'],
+- authorized_campaigns=[414,415,416,417],campaign_index=1,requested_campaign_count=4,
+- predecessor_goal_completion=pointer['actual_goal_completion'],
+- opening_status='Closed413 predecessor and completed410–413 batch pinned. New414–417 goal active; root opens complete414 only after fresh frozen blind pass and complete continuity adoption.')
+- return dict(status='ADVISORY-ONLY',root_adjudicated=False,automatic_promotions=0,intended_root_destination='theory414-baseline.json',
++ authorized_campaigns=[414,415,416,417],campaign_index=2,requested_campaign_count=4,
++ predecessor_active_goal=pointer['active_goal'],same_active_enclosing_goal=True,
++ opening_status='Actual clean414 predecessor pinned. Same414–417 goal active; root opens complete415 only after fresh frozen blind pass and complete continuity adoption.')
++ return dict(status='ADVISORY-ONLY',root_adjudicated=False,automatic_promotions=0,intended_root_destination='theory415-baseline.json',
+  exact_predecessor_pointer=pin(pointer_path),exact_predecessor_inputs=pin(D+'predecessor-input-pins-v1.json'),baseline=baseline,
+  root_adoption_required=True,filesystem_writes=0,mathematical_execution_credit=0,source_execution_credit=0)
+ if __name__=='__main__':
+--- campaign-code/theory414/publication-engineering/prepare_opening_scope_v1.py
++++ campaign-code/theory415/publication-engineering/prepare_opening_scope_v1.py
+@@ -10,13 +10,13 @@
+ import sys
+ 
+ R = Path(__file__).resolve().parents[3]
+-D = 'campaign-code/theory414/root/'
+-A = 'campaign-code/theory414/root/opening/'
++D = 'campaign-code/theory415/root/'
++A = 'campaign-code/theory415/root/opening/'
+ APPLY = False
+ PLANNED = {}
+ ARGS = None
+-sys.path.insert(0, str(R / 'campaign-code/theory413/publication-prep'))
+-sys.path.insert(0, str(R / 'campaign-code/theory413/publication-engineering'))
++sys.path.insert(0, str(R / 'campaign-code/theory414/publication-prep'))
++sys.path.insert(0, str(R / 'campaign-code/theory414/publication-engineering'))
+ from compact_questions_v1 import resolve_questions, current_contexts, context_inventory
+ from opening_completeness_v1 import exact_complete_contexts, literal_role_views, discovery_role_views
+ from opening_count_partition_v1 import derive as derive_opening_partition
+@@ -35,7 +35,7 @@
+ def freeze(path, value):
+     raw = (json.dumps(value, sort_keys=True, ensure_ascii=False, indent=2) + '\n').encode()
+     assert len(raw) < 100_000_000
+-    assert path.startswith((D, A)), 'Opening outputs confined to414 root/inventory'
++    assert path.startswith((D, A)), 'Opening outputs confined to415 root/inventory'
+     p = R / path
+     assert p.resolve() == p and not p.is_symlink(), 'Literal opening output required'
+     if p.exists():
+@@ -98,42 +98,43 @@
+     assert base['repository_commit']==capture['repository_commit']
+     assert base['predecessor_scope']==roles['complete_successor']
+     assert base['current_search']==roles['configuration'] and base['current_manual']==roles['manual']
+-    assert (base['authorized_campaigns'],base['requested_campaign_count'],base['campaign_index'])==([414, 415, 416, 417],4,1)
++    assert (base['authorized_campaigns'],base['requested_campaign_count'],base['campaign_index'])==([414, 415, 416, 417],4,2)
+     ready=read(base['baseline_observation']['path'])
+     assert ready['clean_at_campaign_baseline_inspection'] is True
+     assert ready['repository_commit']==ready['upstream_head']==ready['live_remote_head']==base['repository_commit']
+     predecessor=read(D+'predecessor-current-pointer-v1.json')
+-    snapshot='campaign-code/theory414/publication-engineering/predecessor-current-pointer-snapshot-v1.json'
++    snapshot='campaign-code/theory415/publication-engineering/predecessor-current-pointer-snapshot-v1.json'
+     assert (R/(D+'predecessor-current-pointer-v1.json')).read_bytes()==(R/snapshot).read_bytes()
+-    assert predecessor['active_campaign']=='Theory413' and predecessor['active_campaign_status']=='closed'
++    assert predecessor['active_campaign']=='Theory414' and predecessor['active_campaign_status']=='actual-clean-closed'
+     assert predecessor['pending_discussion_supplements']==scope['pending_discussion_supplements']==[]
+     assert base['goal']==pin(ARGS.goal)
+-    goal=read(ARGS.goal)['goal'];oldgoal=checked(predecessor['actual_goal_completion'])['actual_tool_result']['goal']
+-    assert goal['status']=='active' and oldgoal['status']=='complete'
+-    assert goal['createdAt']>oldgoal['createdAt'] and goal['objective']!=oldgoal['objective']
+-    assert predecessor['goal_complete'] is True and predecessor['enclosing_goal_still_active'] is False
++    goal=read(ARGS.goal)['goal'];oldgoal=checked(predecessor['active_goal'])['goal']
++    assert goal['status']==oldgoal['status']=='active'
++    assert all(goal[k]==oldgoal[k] for k in ('threadId','createdAt','objective'))
++    assert predecessor['goal_complete'] is False and predecessor['enclosing_goal_still_active'] is True
++    assert predecessor['authorized_campaigns']==[414,415,416,417] and predecessor['campaign_index']==1
+     blind=read(ARGS.blind);contract=read(ARGS.contract)
+     for obj in (blind,contract):
+         assert obj['root_adjudicated'] is True and obj['adjudicated_by']=='root'
+         assert type(obj['automatic_promotions']) is int and obj['automatic_promotions']==0
+-    assert blind['schema']=='Theory414BlindRootAdjudication-v1'
++    assert blind['schema']=='Theory415BlindRootAdjudication-v1'
+     assert blind['source_phase_may_begin'] is True and blind['all_four_clients_received_fresh_sentinel'] is True
+     for key in ('blind_packet','blind_seal'):
+-        assert blind[key]['path'].startswith(('campaign-code/theory414/blind/','campaign-code/theory414/halo/blind/','campaign-code/theory414/halo-blind/'))
++        assert blind[key]['path'].startswith(('campaign-code/theory415/blind/','campaign-code/theory415/halo/blind/','campaign-code/theory415/halo-blind/'))
+         checked(blind[key])
+     packet=checked(blind['blind_packet'])
+     assert packet['baseline_commit']==base['repository_commit'] and packet['automatic_promotions']==0
+-    assert packet['schema']=='Theory414SealedBlindAdvisory-v1'
++    assert packet['schema']=='Theory415SealedBlindAdvisory-v1'
+     assert type(packet['corpus_reads']) is int and packet['corpus_reads']==0
+     assert set(packet['standing_clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'}
+     assert type(packet['blind_ledger']) is str and packet['blind_ledger']
+     assert blind['blindness']['corpus_consulted'] is False and blind['blindness']['new_campaign_expected_conclusions_read'] is False
+     assert blind['blindness']['successor_mathematical_recommendations_read'] is False
+     assert type(blind['basis']) is str and blind['basis']
+-    assert contract['schema']=='Theory414ProspectiveResearchContract-v1' and contract['campaign']==414
++    assert contract['schema']=='Theory415ProspectiveResearchContract-v1' and contract['campaign']==415
+     assert contract['baseline']==pin(ARGS.baseline) and contract['complete_scope']==roles['complete_successor']
+     assert contract['inherited_test_portfolio']==roles['successor_portfolio']
+-    assert (contract['authorized_campaigns'],contract['requested_campaign_count'],contract['campaign_index'])==([414, 415, 416, 417],4,1)
++    assert (contract['authorized_campaigns'],contract['requested_campaign_count'],contract['campaign_index'])==([414, 415, 416, 417],4,2)
+     effort=contract['planned_effort']
+     assert type(effort['protected_implementation_units']) is int and type(effort['total_substantive_units']) is int
+     assert 0<=effort['protected_implementation_units']<=effort['total_substantive_units'] and effort['total_substantive_units']>0
+@@ -169,24 +170,24 @@
+     discovery_views=discovery_role_views(routing,original['tests'],
+         documents['new_discovery_handoff'],refs['new_discovery_handoff'])
+     literal_view_ref=freeze(A+'historical-owner-current-producer-routing-v1.json',dict(
+-        schema='Theory414OpeningHistoricalOwnerCurrentProducerRouting-v1',roles=literal_views,
++        schema='Theory415OpeningHistoricalOwnerCurrentProducerRouting-v1',roles=literal_views,
+         predecessor_reconciliation=roles['historical_owner_reconciliation'],
+         mathematical_execution_credit=0,source_execution_credit=0,automatic_promotions=0))
+     refs['historical_owner_current_producer_routing']=literal_view_ref
+     role_refs={}
+     for role,ordinals in routing.items():
+-        role_refs[role]=freeze(A+role+'-portfolio-v1.json',dict(schema='Theory414OpeningRoleView-v1',role=role,
++        role_refs[role]=freeze(A+role+'-portfolio-v1.json',dict(schema='Theory415OpeningRoleView-v1',role=role,
+             ordinal_list=ordinals,tests=[dict(manifest=roles['successor_portfolio'],json_pointer='/tests/'+str(n-1),full_record_preserved=True) for n in ordinals],
+             complete_inputs=refs,literal_binding_obligations=literal_views[role],
+             complete_current_discovery_consumers=discovery_views[role],
+             all_literal_source_discovery_and_watched_consumers_mandatory=True,
+             no_context_payload_replication=True,root_adjudicated=True,automatic_promotions=0,mathematical_execution_credit=0,source_execution_credit=0))
+-    inventory=freeze(A+'inventory-v1.json',dict(schema='Theory414CompleteOpeningInventory-v1',status='PASS',
++    inventory=freeze(A+'inventory-v1.json',dict(schema='Theory415CompleteOpeningInventory-v1',status='PASS',
+         baseline_commit=base['repository_commit'],complete_inputs=refs,counts=counts,roles=role_refs,
+         role_test_ordinals=routing,original_test_fields_preserved=True,all_current_qualifications_mandatory=True,
+         no_context_payload_replication=True,root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,
+         mathematical_execution_credit=0,source_execution_credit=0))
+-    freeze(A+'seal-v1.json',dict(schema='Theory414OpeningInventorySeal-v1',inventory=inventory,
++    freeze(A+'seal-v1.json',dict(schema='Theory415OpeningInventorySeal-v1',inventory=inventory,
+         roles=role_refs,source_capture=pin(ARGS.capture),automatic_promotions=0,root_adjudicated=True))
+ 
+ 
+@@ -204,7 +205,7 @@
+                 with target.open('xb') as stream:stream.write(raw)
+         if current==old:
+             ledger.seek(0,2);ledger.write(suffix);ledger.flush();os.fsync(ledger.fileno())
+-        temp=R/'.research-frontier-current.theory414.tmp'
++        temp=R/'.research-frontier-current.theory415.tmp'
+         if temp.exists():assert temp.read_bytes()==pointer_raw, 'Different interrupted pointer publication'
+         else:
+             with temp.open('xb') as stream:stream.write(pointer_raw);stream.flush();os.fsync(stream.fileno())
+@@ -232,7 +233,7 @@
+     assert len({t['id'] for t in tests}) == len(tests)
+     assert all({k:v for k,v in t.items() if k != 'source'} == original['tests'][i] for i,t in enumerate(tests))
+     portfolio = freeze(D + 'execution-test-portfolio-v1.json', dict(
+-        schema='Theory414OpeningExecutionTestPortfolio-v1', campaign=414,
++        schema='Theory415OpeningExecutionTestPortfolio-v1', campaign=415,
+         root_adjudicated=True, adjudicated_by='root', automatic_promotions=0,
+         inherited_portfolio=oldref, tests=tests,
+         complete_inherited_obligations=inventory['complete_inputs'],
+@@ -240,7 +241,7 @@
+         complete_consumers=pin(A + 'inventory-v1.json'),
+         mathematical_execution_credit=0, source_execution_credit=0))
+     routing = freeze(D + 'routing-adjudication-v1.json', dict(
+-        schema='Theory414OpeningRoutingAdjudication-v1', status='PASS',
++        schema='Theory415OpeningRoutingAdjudication-v1', status='PASS',
+         root_adjudicated=True, adjudicated_by='root', automatic_promotions=0,
+         inventory=pin(A + 'inventory-v1.json'), inventory_seal=pin(A + 'seal-v1.json'),
+         roles=inventory['roles'], role_test_ordinals=inventory['role_test_ordinals'],
+@@ -256,8 +257,8 @@
+     assert len(view['operative_pairs']) == inventory['counts']['pending_pairs']
+     assert len(view['completed_local_pairs']) == inventory['counts']['completed_input_pairs']
+     scope.update(
+-        scope_id='theory414-complete-execution-v1', campaign='Theory414',
+-        authorized_campaigns=[414, 415, 416, 417], requested_campaign_count=4, campaign_index=1,
++        scope_id='theory415-complete-execution-v1', campaign='Theory415',
++        authorized_campaigns=[414, 415, 416, 417], requested_campaign_count=4, campaign_index=2,
+         root_adjudicated=True, root_adopted=True, root_adoption_required=False,
+         adjudicated_by='root', authority='root-frozen-complete-execution-scope',
+         immediate_predecessor_scope=base['predecessor_scope'],
+@@ -266,8 +267,8 @@
+         actual_clean_baseline_commit=base['repository_commit'],
+         current_search_configuration=base['current_search'], current_manual=base['current_manual'],
+         execution_status='Open after complete root adoption and fresh frozen blind pass',
+-        question_resolver=pin('campaign-code/theory413/publication-prep/compact_questions_v1.py'),
+-        question_resolution='Use the unchanged pinned Theory413 resolver; all original question cores, addenda and context occurrence indices remain unchanged.',
++        question_resolver=pin('campaign-code/theory414/publication-prep/compact_questions_v1.py'),
++        question_resolution='Use the unchanged pinned Theory414 resolver; all original question cores, addenda and context occurrence indices remain unchanged.',
+         historical_consumed_discussion_supplements=scope.get('consumed_discussion_supplements', []),
+         consumed_discussion_supplements=[], pending_discussion_supplements=[],
+         paper_to_execution_allocation=contract['planned_effort'],
+@@ -278,12 +279,22 @@
+         prospective_research_contract=pin(ARGS.contract),
+         blind_halo=pin(ARGS.blind), campaign_goal_status='active',
+         enclosing_goal_still_active=True, goal_complete=False, goal_scope_achieved=False,
+-        campaign_scope_achieved=False, successor_campaign=415, successor_opened=False,
+-        complete_theory414_opening_inventory=pin(A + 'inventory-v1.json'),
+-        current_input_authority_qualification='Current execution portfolio and routing select every inherited test. Complete current inputs preserve all exact final413 source/discovery/literal consumers, completed clauses and qualification dependencies. Older snapshots remain historical; no synthetic discussion addendum.',
++        campaign_scope_achieved=False, successor_campaign=416, successor_opened=False,
++        complete_theory415_opening_inventory=pin(A + 'inventory-v1.json'),
++        current_input_authority_qualification='Current execution portfolio and routing select every inherited test. Complete current inputs preserve all exact final414 source/discovery/literal consumers, completed clauses and qualification dependencies. Older snapshots remain historical; no synthetic discussion addendum.',
+     )
+-    scope['historical_theory413_scope_header_counts'] = copy.deepcopy(scope.get('counts', {}))
++    scope['historical_theory414_scope_header_counts'] = copy.deepcopy(scope.get('counts', {}))
+     scope['counts'] = copy.deepcopy(inventory['counts'])
++    scope['historical_theory414_context_projection'] = copy.deepcopy(scope['current_context_projection'])
++    scope['current_context_projection'] = dict(scope['current_context_projection'],
++        pending_contexts=inventory['counts']['pending_contexts'],
++        completed_contexts=inventory['counts']['completed_contexts'])
++    scope['opening_count_semantics'] = dict(
++        authority=pin(A+'inventory-v1.json'),
++        operative_partition=scope['operative_binding_view'],
++        historical_header_and_projection_preserved=True,
++        original_context_payloads_unchanged=True,
++        qualification='Only the new415 scheduling/count view is current. The frozen414 scope header and old182/5171 projection remain historical. Actual415 opening uses2275 pending/155 completed pairs and5070 pending/283 completed occurrences, all5353 preserved. Raw2299 literal rows and414-opening2287 supplement remain historical inputs, not415 pending counts.')
+     scope['historical_predecessor_assignments'] = copy.deepcopy(scope['assignments'])
+     scope['assignments'] = {role: dict(portfolio=portfolio, ordinal_list=ordinals,
+                                      complete_role_view=inventory['roles'][role])
+@@ -314,13 +325,13 @@
+     scope['opening_evidence'] = [pin(ARGS.baseline), routing, portfolio, pin(ARGS.blind)]
+     scope_ref = freeze(D + 'execution-scope-v1.json', scope)
+     qualification = freeze(D + 'opening-qualification-v1.json', dict(
+-        schema='Theory414OpeningQualification-v1', status='PASS', root_adjudicated=True,
++        schema='Theory415OpeningQualification-v1', status='PASS', root_adjudicated=True,
+         adjudicated_by='root', execution_scope=scope_ref, inventory=pin(A + 'inventory-v1.json'),
+         counts=inventory['counts'], discussion_status_clarification=contract['accepted_discussion_clarification'],
+         current_test_authority=portfolio, no_new_discussion_contexts=True,
+         all_original_question_cores_and_occurrence_indices_preserved=True, automatic_promotions=0))
+     validation = freeze(D + 'opening-validation-v1.json', dict(
+-        schema='Theory414OpeningValidation-v1', status='PASS', root_adjudicated=True,
++        schema='Theory415OpeningValidation-v1', status='PASS', root_adjudicated=True,
+         adjudicated_by='root', baseline=pin(ARGS.baseline), execution_scope=scope_ref,
+         qualification=qualification, counts=inventory['counts'],
+         opening_implementation=pin(str(Path(__file__).resolve().relative_to(R))),
+@@ -329,17 +340,22 @@
+     live_ledger = (R / ledger_path).read_bytes()
+     assert live_ledger in (ledger, new), 'Ledger is neither exact predecessor nor exact planned opening'
+     pointer = copy.deepcopy(predecessor)
+-    pointer['historical_batch410_413_completion'] = {key: copy.deepcopy(predecessor[key]) for key in ('batch_aggregate_completion','batch_synthesis','batch_actual_clean_receipts','batch_research_scopes_achieved','actual_goal_completion')}
+-    pointer.update(active_campaign='Theory414', active_campaign_status='open',
++    # Preserve earlier batch history; append this batch's actually closed predecessor.
++    completed=list(predecessor.get('batch_research_scopes_achieved',[]))
++    clean_receipts=list(predecessor.get('batch_actual_clean_receipts',[]))
++    if 414 not in completed:completed.append(414)
++    if predecessor['actual_clean_closure'] not in clean_receipts:clean_receipts.append(predecessor['actual_clean_closure'])
++    assert completed==[414] and len(clean_receipts)==1
++    pointer.update(active_campaign='Theory415', active_campaign_status='open',
+                    active_baseline=pin(ARGS.baseline), active_execution_scope=scope_ref,
+                    current_opening_portfolio=portfolio, active_goal=base['goal'], campaign_goal=base['goal'],
+                    current_goal=base['goal'], enclosing_four_campaign_goal=base['goal'], goal_status_snapshot='active', goal_tool_is_authoritative=True,
+-                   campaign_index=1, batch_research_scopes_achieved=[], batch_actual_clean_receipts=[], aggregate_audit_ready=False,
++                   campaign_index=2, batch_research_scopes_achieved=completed, batch_actual_clean_receipts=clean_receipts, aggregate_audit_ready=False,
+                    authorized_campaigns=[414, 415, 416, 417], requested_campaign_count=4, campaign_scope_achieved=False,
+                    goal_scope_achieved=False, goal_complete=False, enclosing_goal_still_active=True,
+-                   next_campaign_opened=True, last_published_campaign=413,
+-                   status='Theory414 open with every inherited test and consumer; published atlas remains Theory413 until reviewed Theory414 publication.',
+-                   theory414_current_execution_scope=scope_ref, theory414_opening_qualification=qualification,
++                   next_campaign_opened=True, last_published_campaign=414,
++                   status='Theory415 open with every inherited test and consumer; published atlas remains Theory414 until reviewed Theory415 publication.',
++                   theory415_current_execution_scope=scope_ref, theory415_opening_qualification=qualification,
+                    pending_discussion_opening_rule='No pending discussion supplement at opening; every accepted question and complete consumer obligation retained.')
+     for historical_key in ('batch_aggregate_completion','batch_synthesis','actual_goal_completion'):
+         pointer.pop(historical_key, None)
+@@ -358,13 +374,13 @@
+ 
+ if __name__ == '__main__':
+     parser=argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--baseline',default='theory414-baseline.json')
+-    parser.add_argument('--capture',default='campaign-code/theory414/publication-engineering/predecessor-input-pins-v1.json')
++    parser.add_argument('--baseline',default='theory415-baseline.json')
++    parser.add_argument('--capture',default='campaign-code/theory415/publication-engineering/predecessor-input-pins-v1.json')
+     parser.add_argument('--contract',default=D+'prospective-research-contract-v1.json')
+     parser.add_argument('--blind',default=D+'blind-adjudication-v1.json')
+     parser.add_argument('--goal',required=True)
+     parser.add_argument('--apply',action='store_true')
+     ARGS=parser.parse_args();APPLY=ARGS.apply
+     if not __debug__:raise ValueError('Use ordinary Python without -O')
+-    if APPLY:assert Path(__file__).resolve()==R/'campaign-code/theory414/publication-engineering/prepare_opening_scope_v1.py', 'Root must install and review this helper before apply'
++    if APPLY:assert Path(__file__).resolve()==R/'campaign-code/theory415/publication-engineering/prepare_opening_scope_v1.py', 'Root must install and review this helper before apply'
+     main()
+--- campaign-code/theory414/publication-engineering/verify_predecessor_v1.py
++++ campaign-code/theory415/publication-engineering/verify_predecessor_v1.py
+@@ -1,11 +1,11 @@
+-"""Read-only exact final413 role check; all expected counts come from its capture."""
++"""Read-only exact final414 role check; all expected counts come from its capture."""
+ from pathlib import Path
+ from hashlib import sha256
+ import gzip
+ import json
+ 
+ R = Path(__file__).resolve().parents[3]
+-MANIFEST = 'campaign-code/theory414/publication-engineering/predecessor-input-pins-v1.json'
++MANIFEST = 'campaign-code/theory415/publication-engineering/predecessor-input-pins-v1.json'
+ 
+ 
+ def need(ok, message):
+@@ -38,12 +38,12 @@
+     frozen = read(MANIFEST)
+     # Historical aliases are validated through their byte-exact opening snapshots.
+     # They intentionally move during the current campaign; their old bytes do not.
+-    aliases = {'research-frontier-current.json': 'campaign-code/theory414/root/predecessor-current-pointer-v1.json',
++    aliases = {'research-frontier-current.json': 'campaign-code/theory415/root/predecessor-current-pointer-v1.json',
+                'search-current.json': frozen['roles']['configuration']['path'],
+                'search-manual.md': frozen['roles']['manual']['path']}
+     for path, ref in frozen['inputs'].items():
+         observed = pin(aliases.get(path, path))
+-        need(dict(observed, path=path) == ref, 'Changed final413 input: ' + path)
++        need(dict(observed, path=path) == ref, 'Changed final414 input: ' + path)
+     role = frozen['roles']
+     cfg = checked(role['configuration'])
+     roles = checked(role['current_role_map'])
+@@ -88,8 +88,8 @@
+     ledger = (R / 'discovery-frontier/commitments-v1.jsonl').read_bytes()
+     prefix = frozen['ledger_prefix']
+     need(len(ledger) < 100_000_000 and len(ledger) >= prefix['bytes'], 'Ledger strict cap/prefix length differs')
+-    need(sha256(ledger[:prefix['bytes']]).hexdigest() == prefix['sha256'], 'Closed413 ledger prefix changed')
+-    return dict(schema='Theory414PredecessorCheck-v1', status='PASS-READ-ONLY',
++    need(sha256(ledger[:prefix['bytes']]).hexdigest() == prefix['sha256'], 'Closed414 ledger prefix changed')
++    return dict(schema='Theory415PredecessorCheck-v1', status='PASS-READ-ONLY',
+                 repository_commit=frozen['repository_commit'], exact_inputs=pin(MANIFEST),
+                 configuration=role['configuration'], manual=role['manual'], qualifications=qref,
+                 qualification_count=len(quals), services=len(registry['services']),
+--- campaign-code/theory414/publication-engineering/official_commitment_check_v1.py
++++ campaign-code/theory415/publication-engineering/official_commitment_check_v1.py
+@@ -11,7 +11,7 @@
+ import sys
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+-CAPTURE = 'campaign-code/theory414/publication-engineering/predecessor-input-pins-v1.json'
++CAPTURE = 'campaign-code/theory415/publication-engineering/predecessor-input-pins-v1.json'
+ 
+ 
+ def main():

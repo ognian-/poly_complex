@@ -1,0 +1,5 @@
+# Unopened Theory421 successor
+
+Theory421 is the fourth campaign in the authorized five-campaign sequence. Its full89-test portfolio and complete commitment view remain mandatory. The strongest immediate junctions are the two octic orientation signs, genuine NS periods or projective Prym equations, the retained relative pencil embeddings, explicit coordinates for the smooth cubic quadratic germ, and the original geometric marking comparisons. Completed local operands must be consumed rather than re-proved; pending broader predicates remain visible.
+
+The detailed scope below preserves every in-house facet and benchmark obligation, including the original poly/object-per-dimension, Work2, Fold, EML, Gamma/Fox-H, RDIC/Cantor-Haar and Cayley-Menger questions. A scheduling batch does not remove commitments. Fresh blind and corpus roles, substantive source-to-execution work, exact local adjudication, trajectory evaluation, tested search recipes and regular phase commits/pushes remain required. This successor document does not open421 or complete the enclosing goal.

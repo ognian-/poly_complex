@@ -11129,3 +11129,34 @@ contexts, plus1004 discovery identities,173 source identities and all54
 discussion consumers. All recurring lanes ran; training ESS remains0.
 Theory419 is campaign2/5 of the authorized418–422 sequence. The enclosing
 goal remains active, and clean closure and remote equality have separate gates.
+
+## Theory420 — finite octic marking and genuine geometric projections
+
+The [Theory420 synthesis](theory420-synthesis-v1.md) reduces the selected octic
+inverse to four phase-compatible matrices and two exact oriented signs. The
+cycle Gram, genuine Fermat Gamma norm ratio and phase action are established
+inputs; selecting the signs, integral/Pham marking and unrestricted Chow or
+family descent remain obligations. The actual144-label NS radical tower and
+Cartier kernel divisors make the compact Haar projections geometric, while
+projective Prym equations, periods and original K3/Work2 comparisons remain
+open. Retained relative pencil factors supply a new route to the remaining
+conic intersections.
+
+Independent reconstruction establishes the cubic object's smooth8D Hilbert
+germ from ten quadratics on an18D slice. Explicit coordinates and an
+outside-span class are still needed. The mixed ideal's minimal8+256 generators,
+same-W branch factorizations, integral Q8 comparison, next Work2 chamber,
+fair-recorder/Gamma handoff and requested-precision crystalline operators
+provide further guarded construction inputs. Receiver-specific obstructions
+retain the original cable nonclosability, strict Jacobi failure and scalar
+clock failure, with their surviving alternatives.
+
+Publication reaches3554 written records and293 separately callable services;
+native436/443 is unchanged. The [complete Theory421 successor](next-campaign-after-theory420-v1.md)
+retains2272 pending predicates,158 completed inputs,557 facets,63 parents and5353
+contexts, plus1047 discovery identities/5750 consumer pairs and175 source
+identities/1164 pairs. All54 discussion consumers persist. Fresh benchmark,
+corpus and trajectory lanes ran; all15 broad gates remain open and training
+ESS remains0. Theory420 is campaign3/5. Search execution, official conservation,
+clean closure and remote equality retain separate evidence gates; the enclosing
+goal remains active.

@@ -1,0 +1,281 @@
+--- campaign-code/theory420/publication-engineering/prepare_opening_scope_v2.py
++++ campaign-code/theory421/publication-engineering/prepare_opening_scope_v2.py
+@@ -10,12 +10,12 @@
+ import sys
+ 
+ R = next(p for p in Path(__file__).resolve().parents if (p/'apoly').is_dir() and (p/'AGENTS.md').is_file())
+-D = 'campaign-code/theory420/root/'
+-A = 'campaign-code/theory420/root/opening/'
++D = 'campaign-code/theory421/root/'
++A = 'campaign-code/theory421/root/opening/'
+ APPLY = False
+ PLANNED = {}
+ ARGS = None
+-sys.path.insert(0, str(R / 'campaign-code/theory419/publication-prep'))
++sys.path.insert(0, str(R / 'campaign-code/theory420/publication-prep'))
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from compact_questions_v1 import resolve_questions, current_contexts, context_inventory
+ from opening_completeness_v1 import exact_complete_contexts, literal_role_views, discovery_role_views
+@@ -35,7 +35,7 @@
+ def freeze(path, value):
+     raw = (json.dumps(value, sort_keys=True, ensure_ascii=False, indent=2) + '\n').encode()
+     assert len(raw) < 100_000_000
+-    assert path.startswith((D, A)), 'Opening outputs confined to420 root/inventory'
++    assert path.startswith((D, A)), 'Opening outputs confined to421 root/inventory'
+     p = R / path
+     assert p.resolve() == p and not p.is_symlink(), 'Literal opening output required'
+     if p.exists():
+@@ -104,10 +104,10 @@
+ def validate_blind_reference_namespace(path):
+     assert type(path) is str and path and not Path(path).is_absolute()
+     assert '..' not in Path(path).parts and str(Path(path)) == path
+-    assert path.startswith(('campaign-code/theory420/blind/',
+-                            'campaign-code/theory420/halo/blind/',
+-                            'campaign-code/theory420/halo-blind/',
+-                            'campaign-code/theory420/blind-halo/')), 'Wrong actual blind owner namespace'
++    assert path.startswith(('campaign-code/theory421/blind/',
++                            'campaign-code/theory421/halo/blind/',
++                            'campaign-code/theory421/halo-blind/',
++                            'campaign-code/theory421/blind-halo/')), 'Wrong actual blind owner namespace'
+     return True
+ 
+ 
+@@ -115,47 +115,47 @@
+     from verify_predecessor_v1 import verify
+     verify()
+     capture=read(ARGS.capture);roles=capture['roles'];scope=checked(roles['complete_successor'])
+-    assert scope['question_resolver']==pin('campaign-code/theory419/publication-prep/compact_questions_v1.py')
++    assert scope['question_resolver']==pin('campaign-code/theory420/publication-prep/compact_questions_v1.py')
+     assert base['repository_commit']==capture['repository_commit']
+     assert base['predecessor_scope']==roles['complete_successor']
+     assert base['current_search']==roles['configuration'] and base['current_manual']==roles['manual']
+-    assert (base['authorized_campaigns'],base['requested_campaign_count'],base['campaign_index'])==([418,419,420,421,422],5,3)
++    assert (base['authorized_campaigns'],base['requested_campaign_count'],base['campaign_index'])==([418,419,420,421,422],5,4)
+     ready=read(base['baseline_observation']['path'])
+     assert ready['clean_at_campaign_baseline_inspection'] is True
+     assert ready['repository_commit']==ready['upstream_head']==ready['live_remote_head']==base['repository_commit']
+     predecessor=read(D+'predecessor-current-pointer-v1.json')
+-    snapshot='campaign-code/theory420/publication-engineering/predecessor-current-pointer-snapshot-v1.json'
++    snapshot='campaign-code/theory421/publication-engineering/predecessor-current-pointer-snapshot-v1.json'
+     assert (R/(D+'predecessor-current-pointer-v1.json')).read_bytes()==(R/snapshot).read_bytes()
+-    assert predecessor['active_campaign']=='Theory419' and predecessor['active_campaign_status']=='actual-clean-closed'
++    assert predecessor['active_campaign']=='Theory420' and predecessor['active_campaign_status']=='actual-clean-closed'
+     assert predecessor['pending_discussion_supplements']==scope['pending_discussion_supplements']==[]
+     assert base['goal']==pin(ARGS.goal)
+     goal=read(ARGS.goal)['goal'];oldgoal=checked(predecessor['active_goal'])['goal']
+     assert goal['status']==oldgoal['status']=='active'
+     assert all(goal[k]==oldgoal[k] for k in ('threadId','createdAt','objective'))
+     assert predecessor['goal_complete'] is False and predecessor['enclosing_goal_still_active'] is True
+-    assert predecessor['authorized_campaigns']==[418,419,420,421,422] and predecessor['campaign_index']==2
++    assert predecessor['authorized_campaigns']==[418,419,420,421,422] and predecessor['campaign_index']==3
+     blind=read(ARGS.blind);contract=read(ARGS.contract)
+     for obj in (blind,contract):
+         assert obj['root_adjudicated'] is True and obj['adjudicated_by']=='root'
+         assert type(obj['automatic_promotions']) is int and obj['automatic_promotions']==0
+-    assert blind['schema']=='Theory420BlindRootAdjudication-v1'
++    assert blind['schema']=='Theory421BlindRootAdjudication-v1'
+     assert blind['source_phase_may_begin'] is True and blind['all_four_clients_received_fresh_sentinel'] is True
+     for key in ('blind_packet','blind_seal'):
+         validate_blind_reference_namespace(blind[key]['path'])
+         checked(blind[key])
+     packet=checked(blind['blind_packet'])
+     assert packet['baseline_commit']==base['repository_commit'] and packet['automatic_promotions']==0
+-    assert packet['schema']=='Theory420SealedBlindAdvisory-v1'
++    assert packet['schema']=='Theory421SealedBlindAdvisory-v1'
+     assert type(packet['corpus_reads']) is int and packet['corpus_reads']==0
+     validate_blind_clients(packet['standing_clients'])
+     assert type(packet['blind_ledger']) is str and packet['blind_ledger']
+     assert blind['blindness']['corpus_consulted'] is False and blind['blindness']['new_campaign_expected_conclusions_read'] is False
+     assert blind['blindness']['successor_mathematical_recommendations_read'] is False
+     assert type(blind['basis']) is str and blind['basis']
+-    assert contract['schema']=='Theory420ProspectiveResearchContract-v1' and contract['campaign']==420
++    assert contract['schema']=='Theory421ProspectiveResearchContract-v1' and contract['campaign']==421
+     assert contract['baseline']==pin(ARGS.baseline) and contract['complete_scope']==roles['complete_successor']
+     assert contract['inherited_test_portfolio']==roles['successor_portfolio']
+-    assert (contract['authorized_campaigns'],contract['requested_campaign_count'],contract['campaign_index'])==([418,419,420,421,422],5,3)
++    assert (contract['authorized_campaigns'],contract['requested_campaign_count'],contract['campaign_index'])==([418,419,420,421,422],5,4)
+     effort=contract['planned_effort']
+     assert type(effort['protected_implementation_units']) is int and type(effort['total_substantive_units']) is int
+     assert 0<=effort['protected_implementation_units']<=effort['total_substantive_units'] and effort['total_substantive_units']>0
+@@ -200,7 +200,7 @@
+         current_qualified_coverage=roles['operative_coverage'],
+         current_count_semantics_qualification=roles['count_semantics_qualification'],
+         current_public_execution_adoption=roles['public_execution_adoption'],
+-        operational_helper_inventory=pin('campaign-code/theory420/publication-engineering/operational-helper-inventory-v1.json'))
++        operational_helper_inventory=pin('campaign-code/theory421/publication-engineering/operational-helper-inventory-v1.json'))
+     refs.update({'predecessor_extra_'+name: ref for name,ref in capture['additional_context_roles'].items()})
+     refs['predecessor_explicit_context_role_map']=capture['context_role_map']
+     routing=contract.get('role_test_ordinals') or {role:row['ordinal_list'] for role,row in scope['assignments'].items()}
+@@ -212,24 +212,24 @@
+     discovery_views=discovery_role_views(routing,original['tests'],
+         documents['new_discovery_handoff'],refs['new_discovery_handoff'])
+     literal_view_ref=freeze(A+'historical-owner-current-producer-routing-v1.json',dict(
+-        schema='Theory420OpeningHistoricalOwnerCurrentProducerRouting-v1',roles=literal_views,
++        schema='Theory421OpeningHistoricalOwnerCurrentProducerRouting-v1',roles=literal_views,
+         predecessor_reconciliation=roles['historical_owner_reconciliation'],
+         mathematical_execution_credit=0,source_execution_credit=0,automatic_promotions=0))
+     refs['historical_owner_current_producer_routing']=literal_view_ref
+     role_refs={}
+     for role,ordinals in routing.items():
+-        role_refs[role]=freeze(A+role+'-portfolio-v1.json',dict(schema='Theory420OpeningRoleView-v1',role=role,
++        role_refs[role]=freeze(A+role+'-portfolio-v1.json',dict(schema='Theory421OpeningRoleView-v1',role=role,
+             ordinal_list=ordinals,tests=[dict(manifest=roles['successor_portfolio'],json_pointer='/tests/'+str(n-1),full_record_preserved=True) for n in ordinals],
+             complete_inputs=refs,literal_binding_obligations=literal_views[role],
+             complete_current_discovery_consumers=discovery_views[role],
+             all_literal_source_discovery_and_watched_consumers_mandatory=True,
+             no_context_payload_replication=True,root_adjudicated=True,automatic_promotions=0,mathematical_execution_credit=0,source_execution_credit=0))
+-    inventory=freeze(A+'inventory-v1.json',dict(schema='Theory420CompleteOpeningInventory-v1',status='PASS',
++    inventory=freeze(A+'inventory-v1.json',dict(schema='Theory421CompleteOpeningInventory-v1',status='PASS',
+         baseline_commit=base['repository_commit'],complete_inputs=refs,counts=counts,roles=role_refs,
+         role_test_ordinals=routing,original_test_fields_preserved=True,all_current_qualifications_mandatory=True,
+         no_context_payload_replication=True,root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,
+         mathematical_execution_credit=0,source_execution_credit=0))
+-    freeze(A+'seal-v1.json',dict(schema='Theory420OpeningInventorySeal-v1',inventory=inventory,
++    freeze(A+'seal-v1.json',dict(schema='Theory421OpeningInventorySeal-v1',inventory=inventory,
+         roles=role_refs,source_capture=pin(ARGS.capture),automatic_promotions=0,root_adjudicated=True))
+ 
+ 
+@@ -247,7 +247,7 @@
+                 with target.open('xb') as stream:stream.write(raw)
+         if current==old:
+             ledger.seek(0,2);ledger.write(suffix);ledger.flush();os.fsync(ledger.fileno())
+-        temp=R/'.research-frontier-current.theory420.tmp'
++        temp=R/'.research-frontier-current.theory421.tmp'
+         if temp.exists():assert temp.read_bytes()==pointer_raw, 'Different interrupted pointer publication'
+         else:
+             with temp.open('xb') as stream:stream.write(pointer_raw);stream.flush();os.fsync(stream.fileno())
+@@ -286,7 +286,7 @@
+     assert len({t['id'] for t in tests}) == len(tests)
+     assert all({k:v for k,v in t.items() if k != 'source'} == original['tests'][i] for i,t in enumerate(tests))
+     portfolio = freeze(D + 'execution-test-portfolio-v1.json', dict(
+-        schema='Theory420OpeningExecutionTestPortfolio-v1', campaign=420,
++        schema='Theory421OpeningExecutionTestPortfolio-v1', campaign=421,
+         root_adjudicated=True, adjudicated_by='root', automatic_promotions=0,
+         inherited_portfolio=oldref, tests=tests,
+         complete_inherited_obligations=inventory['complete_inputs'],
+@@ -294,7 +294,7 @@
+         complete_consumers=pin(A + 'inventory-v1.json'),
+         mathematical_execution_credit=0, source_execution_credit=0))
+     routing = freeze(D + 'routing-adjudication-v1.json', dict(
+-        schema='Theory420OpeningRoutingAdjudication-v1', status='PASS',
++        schema='Theory421OpeningRoutingAdjudication-v1', status='PASS',
+         root_adjudicated=True, adjudicated_by='root', automatic_promotions=0,
+         inventory=pin(A + 'inventory-v1.json'), inventory_seal=pin(A + 'seal-v1.json'),
+         roles=inventory['roles'], role_test_ordinals=inventory['role_test_ordinals'],
+@@ -311,8 +311,8 @@
+     assert len(view['completed_local_pairs']) == inventory['counts']['completed_input_pairs']
+     discussion_historical,discussion_current,discussion_union=inherited_discussion_union(scope)
+     scope.update(
+-        scope_id='theory420-complete-execution-v1', campaign='Theory420',
+-        authorized_campaigns=[418,419,420,421,422], requested_campaign_count=5, campaign_index=3,
++        scope_id='theory421-complete-execution-v1', campaign='Theory421',
++        authorized_campaigns=[418,419,420,421,422], requested_campaign_count=5, campaign_index=4,
+         root_adjudicated=True, root_adopted=True, root_adoption_required=False,
+         adjudicated_by='root', authority='root-frozen-complete-execution-scope',
+         immediate_predecessor_scope=base['predecessor_scope'],
+@@ -321,8 +321,8 @@
+         actual_clean_baseline_commit=base['repository_commit'],
+         current_search_configuration=base['current_search'], current_manual=base['current_manual'],
+         execution_status='Open after complete root adoption and fresh frozen blind pass',
+-        question_resolver=pin('campaign-code/theory419/publication-prep/compact_questions_v1.py'),
+-        question_resolution='Use the unchanged pinned Theory419 resolver; all original question cores, addenda and context occurrence indices remain unchanged.',
++        question_resolver=pin('campaign-code/theory420/publication-prep/compact_questions_v1.py'),
++        question_resolution='Use the unchanged pinned Theory420 resolver; all original question cores, addenda and context occurrence indices remain unchanged.',
+         predecessor_historical_consumed_discussion_supplements=discussion_historical,
+         predecessor_current_consumed_discussion_supplements=discussion_current,
+         historical_consumed_discussion_supplements=discussion_union,
+@@ -337,16 +337,16 @@
+         prospective_research_contract=pin(ARGS.contract),
+         blind_halo=pin(ARGS.blind), campaign_goal_status='active',
+         enclosing_goal_still_active=True, goal_complete=False, goal_scope_achieved=False,
+-        campaign_scope_achieved=False, successor_campaign=421, successor_opened=False,
+-        complete_theory420_opening_inventory=pin(A + 'inventory-v1.json'),
+-        current_input_authority_qualification='Current execution portfolio and routing select every inherited test. Complete current inputs preserve all exact final419 source/discovery/literal consumers, completed clauses and qualification dependencies. Older snapshots remain historical; no synthetic discussion addendum.',
++        campaign_scope_achieved=False, successor_campaign=422, successor_opened=False,
++        complete_theory421_opening_inventory=pin(A + 'inventory-v1.json'),
++        current_input_authority_qualification='Current execution portfolio and routing select every inherited test. Complete current inputs preserve all exact final420 source/discovery/literal consumers, completed clauses and qualification dependencies. Older snapshots remain historical; no synthetic discussion addendum.',
+     )
+-    scope['historical_theory419_scope_header_counts'] = copy.deepcopy(scope.get('counts', {}))
++    scope['historical_theory420_scope_header_counts'] = copy.deepcopy(scope.get('counts', {}))
+     scope['predecessor_coverage_semantics'] = dict(original=scope['complete_current_inputs']['current_coverage'],qualified=base['operative_coverage'],qualification=inventory['complete_inputs']['current_count_semantics_qualification'],original_rows_preserved=True)
+-    # Preserve inherited schema questions; actual419 adoption has no invented future_schema_question.
+-    scope['current_public_execution_input_qualification'] = dict(test_ordinal=87,completed_input=inventory['complete_inputs']['current_public_execution_adoption'],historical_installation_text_preserved=True,installation_replay_required=False,mathematical_execution_credit=0,source_execution_credit=0,qualification='Actual419 postactivation service/manual/native execution is a completed input. Continue each original runtime and mathematical interface; current standalone/registered/native boundaries remain separate. No broad original predicate is closed.')
++    # Preserve inherited schema questions; actual420 adoption has no invented future_schema_question.
++    scope['current_public_execution_input_qualification'] = dict(test_ordinal=87,completed_input=inventory['complete_inputs']['current_public_execution_adoption'],historical_installation_text_preserved=True,installation_replay_required=False,mathematical_execution_credit=0,source_execution_credit=0,qualification='Actual420 postactivation service/manual/native execution is a completed input. Continue each original runtime and mathematical interface; current standalone/registered/native boundaries remain separate. No broad original predicate is closed.')
+     scope['counts'] = copy.deepcopy(inventory['counts'])
+-    scope['historical_theory419_context_projection'] = copy.deepcopy(scope['current_context_projection'])
++    scope['historical_theory420_context_projection'] = copy.deepcopy(scope['current_context_projection'])
+     scope['current_context_projection'] = dict(scope['current_context_projection'],
+         pending_contexts=inventory['counts']['pending_contexts'],
+         completed_contexts=inventory['counts']['completed_contexts'])
+@@ -355,8 +355,8 @@
+         operative_partition=scope['operative_binding_view'],
+         historical_header_and_projection_preserved=True,
+         original_context_payloads_unchanged=True,
+-        qualification='Only the reconstructed Theory420 scheduling/count view is current. Frozen predecessor scope headers, historical routing rows and earlier projections remain historical inputs. Counts come from the actual complete successor portfolio and operative partition; original context payloads remain unchanged.')
+-    scope['historical_theory419_assignments'] = copy.deepcopy(scope['assignments'])
++        qualification='Only the reconstructed Theory421 scheduling/count view is current. Frozen predecessor scope headers, historical routing rows and earlier projections remain historical inputs. Counts come from the actual complete successor portfolio and operative partition; original context payloads remain unchanged.')
++    scope['historical_theory420_assignments'] = copy.deepcopy(scope['assignments'])
+     scope['assignments'] = {role: dict(portfolio=portfolio, ordinal_list=ordinals,
+                                      complete_role_view=inventory['roles'][role])
+                             for role, ordinals in inventory['role_test_ordinals'].items()}
+@@ -386,13 +386,13 @@
+     scope['opening_evidence'] = [pin(ARGS.baseline), routing, portfolio, pin(ARGS.blind)]
+     scope_ref = freeze(D + 'execution-scope-v1.json', scope)
+     qualification = freeze(D + 'opening-qualification-v1.json', dict(
+-        schema='Theory420OpeningQualification-v1', status='PASS', root_adjudicated=True,
++        schema='Theory421OpeningQualification-v1', status='PASS', root_adjudicated=True,
+         adjudicated_by='root', execution_scope=scope_ref, inventory=pin(A + 'inventory-v1.json'),
+         counts=inventory['counts'], discussion_status_clarification=contract['accepted_discussion_clarification'],
+         current_test_authority=portfolio, no_new_discussion_contexts=True,
+         all_original_question_cores_and_occurrence_indices_preserved=True, automatic_promotions=0))
+     validation = freeze(D + 'opening-validation-v1.json', dict(
+-        schema='Theory420OpeningValidation-v1', status='PASS', root_adjudicated=True,
++        schema='Theory421OpeningValidation-v1', status='PASS', root_adjudicated=True,
+         adjudicated_by='root', baseline=pin(ARGS.baseline), execution_scope=scope_ref,
+         qualification=qualification, counts=inventory['counts'],
+         opening_implementation=pin(str(Path(__file__).resolve().relative_to(R))),
+@@ -404,19 +404,19 @@
+     # Preserve earlier batch history; append this batch's actually closed predecessor.
+     completed=list(predecessor.get('batch_research_scopes_achieved',[]))
+     clean_receipts=list(predecessor.get('batch_actual_clean_receipts',[]))
+-    if 419 not in completed:completed.append(419)
++    if 420 not in completed:completed.append(420)
+     if predecessor['actual_clean_closure'] not in clean_receipts:clean_receipts.append(predecessor['actual_clean_closure'])
+-    assert completed==[418,419] and len(clean_receipts)==2
+-    pointer.update(active_campaign='Theory420', active_campaign_status='open',
++    assert completed==[418,419,420] and len(clean_receipts)==3
++    pointer.update(active_campaign='Theory421', active_campaign_status='open',
+                    active_baseline=pin(ARGS.baseline), active_execution_scope=scope_ref,
+                    current_opening_portfolio=portfolio, active_goal=base['goal'], campaign_goal=base['goal'],
+                    current_goal=base['goal'], enclosing_five_campaign_goal=base['goal'], goal_status_snapshot='active', goal_tool_is_authoritative=True,
+-                   campaign_index=3, batch_research_scopes_achieved=completed, batch_actual_clean_receipts=clean_receipts, aggregate_audit_ready=False,
++                   campaign_index=4, batch_research_scopes_achieved=completed, batch_actual_clean_receipts=clean_receipts, aggregate_audit_ready=False,
+                    authorized_campaigns=[418,419,420,421,422], requested_campaign_count=5, campaign_scope_achieved=False,
+                    goal_scope_achieved=False, goal_complete=False, enclosing_goal_still_active=True,
+-                   next_campaign_opened=True, last_published_campaign=419,
+-                   status='Theory420 open with every inherited test and consumer; published atlas remains Theory419 until reviewed Theory420 publication.',
+-                   theory420_current_execution_scope=scope_ref, theory420_opening_qualification=qualification,
++                   next_campaign_opened=True, last_published_campaign=420,
++                   status='Theory421 open with every inherited test and consumer; published atlas remains Theory420 until reviewed Theory421 publication.',
++                   theory421_current_execution_scope=scope_ref, theory421_opening_qualification=qualification,
+                    pending_discussion_opening_rule='No pending discussion supplement at opening; every accepted question and complete consumer obligation retained.')
+     for historical_key in ('batch_aggregate_completion','batch_synthesis','actual_goal_completion'):
+         pointer.pop(historical_key, None)
+@@ -435,13 +435,13 @@
+ 
+ if __name__ == '__main__':
+     parser=argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--baseline',default='theory420-baseline.json')
+-    parser.add_argument('--capture',default='campaign-code/theory420/publication-engineering/predecessor-input-pins-v1.json')
++    parser.add_argument('--baseline',default='theory421-baseline.json')
++    parser.add_argument('--capture',default='campaign-code/theory421/publication-engineering/predecessor-input-pins-v1.json')
+     parser.add_argument('--contract',default=D+'prospective-research-contract-v1.json')
+     parser.add_argument('--blind',default=D+'blind-adjudication-v1.json')
+     parser.add_argument('--goal',required=True)
+     parser.add_argument('--apply',action='store_true')
+     ARGS=parser.parse_args();APPLY=ARGS.apply
+     if not __debug__:raise ValueError('Use ordinary Python without -O')
+-    if APPLY:assert Path(__file__).resolve()==R/'campaign-code/theory420/publication-engineering/prepare_opening_scope_v2.py', 'Root must install and review this helper before apply'
++    if APPLY:assert Path(__file__).resolve()==R/'campaign-code/theory421/publication-engineering/prepare_opening_scope_v2.py', 'Root must install and review this helper before apply'
+     main()

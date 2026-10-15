@@ -1,0 +1,25 @@
+--- campaign-code/theory416/publication-prep/assemble_records_v4.py
++++ campaign-code/theory416/publication-prep/assemble_records_v5.py
+@@ -31,7 +31,10 @@
+ assert len({g['number'] for g in s['work_groups']})==len(s['work_groups'])
+ assert all(type(g['number']) is int and g['number']>=contract.get('first_work_number',capture['first_work_number']) and g['record_ids'] for g in s['work_groups'])
+ assert sorted(g['number'] for g in s['work_groups'])==list(range(contract.get('first_work_number',capture['first_work_number']),contract.get('first_work_number',capture['first_work_number'])+contract['work_count'])),'New work numbers must be consecutive from the root-contract first_work_number captured from the clean predecessor'
+-source=s['source_context'];halo=s['halo']
++source=s['source_context'];halo=dict(s['halo'])
++# Explicit single-packet root role projected to the historical list field.
++assert 'conditioned' not in halo and type(halo['conditioned_evidence']) is dict
++halo['conditioned']=[halo['conditioned_evidence']]
+ effort_path=source['paper_execution_effort_receipt']
+ effort=read(effort_path)
+ assert effort['status']=='PASS' and effort['automatic_promotions']==0
+--- campaign-code/theory416/publication-prep/run_publication_v6.py
++++ campaign-code/theory416/publication-prep/run_publication_v7.py
+@@ -10,7 +10,7 @@
+ from optional_search_admission_v1 import validate_optional_search, validate_installed_optional_search
+ 
+ HERE=Path(__file__).resolve().parent
+-SCRIPTS={'publish':'publish_scoped_math_v3.py','assemble':'assemble_records_v4.py',
++SCRIPTS={'publish':'publish_scoped_math_v3.py','assemble':'assemble_records_v5.py',
+          'continuity':'finalize_continuity_v3.py'}
+ 
+ 

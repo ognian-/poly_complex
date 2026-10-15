@@ -11007,3 +11007,40 @@ units (26.15%). Fresh blind/conditioned halo, source/adapter/surprise,
 independent review and constrained trajectory lanes ran; training ESS remains0.
 Theory415 is campaign2/4 of the authorized414–417 batch. Actual public tests,
 clean closure and remote equality are separate gates before Theory416 opens.
+
+## Theory416 — geometric NS transport and finite operator execution
+
+The [Theory416 synthesis](theory416-synthesis-v1.md) constructs the complete
+rank114 principal kernel on132 retained curves, leaving60 directions on the
+full192 catalog. Its actual cofactor functions yield14 primitive index2
+genus-one fiber classes and an effective residual degree-two divisor whose
+equations are a new compiler target. Certified continuation gives the full
+retained NS18 monodromy: image144, nonabelian kernel16 and a genus49 marking
+cover. The original Work2 Q8 labels act on the geometric E8(-2) lattice with
+H1=(C2)^4. Original geometric cochain, relative18/special84/134, full120 and
+transcendental comparisons remain separate obligations.
+
+Actual ramified Ext and transition data advance deformation of the same
+nonzero W, while global cross-summands, d2, Atiyah and reduced semiregularity
+remain. Mixed quotient equations and polarization, selected CM11 seven-primary
+kernel, CM15/CM19 quotient data, categorical End multiplication and all-eight
+cubic second-order directions supply further guarded benchmark operands.
+Work2 advances its next wall and three-phase box; signed16/17 integral
+vanishing and all original Q8 edge disks are completed inputs. Quantum
+Gamma–Haar has complete upper-order threshold1, distinct from classical1/2;
+the original cable action is nonclosable in L2. Finite Witt F,V,R execution
+now derives the selected q1 kernel/image/cokernel system, with restriction
+ranks9,3,1. The full differential, polynomial, derived and solid bridges remain.
+
+Publication adds89 scoped rows,20 works,29 coordinates and six callable
+services, reaching3198 reviewed records and276 services. The separate native
+recorder-continuation component adds2/1, giving a434/442 rule/interface union.
+All19 documented commands and eight additional public checks pass. The
+complete [Theory417 successor](next-campaign-after-theory416-v1.md) retains
+2275 pending bindings,155 completed inputs,558 facets,63 parents and5353
+contexts, with859 discovery identities/4604 consumers and158 source
+identities/950 consumers. Completed local clauses become inputs; no original
+compound binding or broad benchmark gate closes. Protected source execution
+is229/885 estimated substantive units (25.88%). All recurring lanes ran;
+training ESS remains0. Theory416 is campaign3/4; actual clean remote closure
+and the final campaign remain distinct gates for the enclosing goal.

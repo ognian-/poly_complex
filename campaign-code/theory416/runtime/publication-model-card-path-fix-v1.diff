@@ -1,0 +1,22 @@
+--- campaign-code/theory416/publication-prep/assemble_records_v3.py
++++ campaign-code/theory416/publication-prep/assemble_records_v4.py
+@@ -78,7 +78,7 @@
+  independent_training_episode=False,native_transition_inferred=False) for r in records]
+ payload=dict(schema='CanonicalTrajectoryReferences-v1',parent=pin('campaign-code/theory415/trajectory/manifest-v1.json'),rows=rows,automatic_promotions=0)
+ ref=freeze(D+'trajectory/canonical-references-v1.json.gz',gzip.compress(json.dumps(payload,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode(),mtime=0),raw=True)
+-model=freeze(D+'trajectory/model-card-v1.json',dict(schema='AtlasTrajectorySynthesisEvaluation-v1',
++model=freeze(D+'trajectory/publication-model-card-v1.json',dict(schema='AtlasTrajectorySynthesisEvaluation-v1',
+  current_evaluation=evidence_adoption['roles']['evaluation'],publication_qualification=qualification_ref,qualified_runtime_scope=qualified_runtime,reference_only_rows=len(rows),
+  reference_mathematical_families=len(set(families.values())),admissible_training_ESS=trajectory['training_effective_sample_size'],
+  evaluated_mathematical_families=trajectory['executed_mathematical_families'],canonical_mathematical_families=trajectory['canonical_mathematical_families'],evaluation_model_card=evidence_adoption['roles']['model_card'],publication_evidence_adoption=pin(ADOPTION),readiness_gate=False,training=False,learned_inference=False,RL=False,return_conditioning=False,
+--- campaign-code/theory416/publication-prep/run_publication_v5.py
++++ campaign-code/theory416/publication-prep/run_publication_v6.py
+@@ -10,7 +10,7 @@
+ from optional_search_admission_v1 import validate_optional_search, validate_installed_optional_search
+ 
+ HERE=Path(__file__).resolve().parent
+-SCRIPTS={'publish':'publish_scoped_math_v3.py','assemble':'assemble_records_v3.py',
++SCRIPTS={'publish':'publish_scoped_math_v3.py','assemble':'assemble_records_v4.py',
+          'continuity':'finalize_continuity_v3.py'}
+ 
+ 

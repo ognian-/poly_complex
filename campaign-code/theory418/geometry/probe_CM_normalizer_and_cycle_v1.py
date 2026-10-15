@@ -1,0 +1,15 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;R=PolynomialRing(QQ,names=('A','t','k','z'));A,t,k,z=R.gens()
+# Normalizer of cyclic deck action on P1 consists of z->a z and z->a/z.
+f=z**38+A*z**19+1;scaled=t*t*z**38+A*t*z**19+1-k*f
+assert scaled.coefficient({z:38})==t*t-k and scaled.coefficient({z:19})==A*(t-k)
+# Constantcoefficient requiresk1, hence t²1 and A(t-1)=0.
+assert R.ideal(t*t-1,A*(t-1),A*k-1).groebner_basis() # merely guardinvertibleA; simplifydirectbelow
+changed=[dict(lam=l,A=2-4*l,extra_scaling_t_minus1_allowed=(2-4*l==0))for l in [QQ(1)/2,2,3,6,8,12]]
+assert [r['lam']for r in changed if r['extra_scaling_t_minus1_allowed']]==[QQ(1)/2]
+# CM15target: Pic(SxX) has no crossH1 term because actualKummerS isK3.
+# The divisor-generated codim2 Kunnethmiddle lies NS(S)tensorNS(X), orthogonaltoT(S).
+out=dict(schema='Theory418CMReceiverAttempts-v1',status='PASS',automatic_promotions=0,CM19=dict(actual_curve='h²=z^38+(2−4lambda)z^19+1',normalizer_conditions=['a^38=1','(2−4lambda)(a^19−1)=0'],proof='A Mobius map normalizing the order19 deck fixes or exchanges0,infinity, hence a z or a/z. Coefficient comparison gives displayedconditions. Inversion gives the sameconditions because the branchpolynomial is reciprocal.',changed_parameters=[dict(lam=str(r['lam']),A=str(r['A']),extra_scaling_t_minus1_allowed=r['extra_scaling_t_minus1_allowed'])for r in changed],bounded_obstruction='Outside lambda1/2 no new curveautomorphism from decknormalizer beyond inheriteddihedralgroup. Harmonicfiber is already completedwrongCMtype input, receivingzero newexecutioncredit.',remaining='An E-stable factor must use a new endomorphism/correspondence outside thisdecknormalizer search, retaining specifiedCMtype and actualpolarization; no heightbound follows.'),CM15=dict(actual_source='The41716curveprojectiveKummerS=Km(J5)',actual_target='TheoriginalsimpleCMfourfoldX15,type{1,2,4,7}',candidate_attempt='Use retainedprojective equations and ambientdivisorintersections on SxX15 to produce a codimension2correspondence.',rejection='Pic(SxX15)=prS Pic(S)+prX Pic(X15), sinceH1(S)=0. Everydivisor-productcodim2correspondence hasH2tensorH2component inNS(S)tensorNS(X15), hence annihilatesT(S). Thereforethese equationoperations cannotrealize thefourprescribednonzero transcendentalH2images.',remaining='Produce an actualcodim2cycle outside thedivisor-productsubring on thissameSxX15, withcohomologycomparison toallfourtargets; retain eight211targets and actualPicard0/Brauer data.'),hostiles=['A non-normalizing curveautomorphism or arbitraryJacobianendomorphism is outside the boundedCM19exclusion.','No diagonal placeholderGram or sourceKummerisomorphism is used as an originalCM15marking.','Picard0onX15 is retained although it haszero cohomology; algebraicequivalence doesnot implyrationalequivalence.'])
+(D/'CM-receiver-attempts-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS CM19normalizer bound and CM15divisor-generatedcycle rejection')

@@ -1,0 +1,22 @@
+"""Encode current mathematical comparisons; propagation carries no execution credit."""
+from pathlib import Path
+import json,gzip,hashlib,re
+D=Path(__file__).resolve().parent
+cache={}
+def read(p):
+ p=str(p)
+ if p not in cache:cache[p]=json.load(gzip.open(p,'rt')if p.endswith('.gz')else open(p))
+ return cache[p]
+def pin(p):
+ p=str(p);b=Path(p).read_bytes();return {'path':p,'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)}
+def ref(p,ptr):return {'manifest':pin(p),'json_pointer':ptr,'full_record_preserved':True}
+def deref(r):
+ d=read(r['manifest']['path'])
+ for k in r['json_pointer'].strip('/').split('/'):d=d[int(k)]if isinstance(d,list)else d[k]
+ return d
+def save(n,d):
+ p=D/n;b=(json.dumps(d,indent=2,sort_keys=True)+'\n').encode()
+ if n.endswith('.gz'):
+  with open(p,'wb')as f:
+   with gzip.GzipFile(filename='',mode='wb',fileobj=f,mtime=0)as g:g.write(b)
+ else:p.write_bytes(b)

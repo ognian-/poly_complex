@@ -10935,3 +10935,37 @@ is 170/568 estimated substantive units (29.93%). Fresh blind/conditioned halo,
 source/adapter/surprise, independent review and constrained trajectory lanes ran.
 The fourth campaign's closure and the enclosing batch completion are recorded
 separately, after public validation and actual clean remote verification.
+
+## Theory414 — actual marking transport and complete local producers
+
+The [Theory414 synthesis](theory414-synthesis-v1.md) completes all30 integral
+principal-function directions on the fixed48 divisors and adds twelve genus3
+graph curves with explicit elliptic quotients. Actual rank10 family monodromy
+has faithful C3² action and a minimal degree9 Fermat elliptic marking cover.
+FullNS18 gluing, original18/84/134 comparisons and larger catalog/product
+relations remain. Explicit degree3 maps give the mixed quotient, while its
+residual graphK2 threefold polarization remains. The double-cover resolution is
+now the actual smooth normalization of the same nonzero W, with canonical
+bases and K²36; ambient Ext and reduced semiregularity are the next junction.
+
+Original Work2 now has geometric graph currents and periods, but its minimized
+metric fails the fixed-E Hermitian condition. The constrained inverse-metric
+and geometric cochain/cup problem is therefore a concrete bridge among Work2,
+poly, object-per-dimension, Cayley–Menger and the compiler. Recorder multiplication,
+retained random-bit coupling, continuous GEM entropy bounds, the Gamma–Haar
+smoothing threshold, cable-domain obstruction and positive Witt detail extend
+the analytic and operator frontiers. Actual CM11 kernel type, CM15 Kummer
+targets, End(E) products and cusp inverse-determinant theta inputs advance the
+standing clients without closing any of their15 broad gates.
+
+The atlas appends89 reviewed scoped records and eight bounded services,
+reaching3020 records and263 services with no new native actions. Twelve exact
+historical predicates leave pending work with zero new proof/execution credit.
+The complete unopened415 successor preserves2275 pending bindings,155 completed
+inputs,558 pending facets,63 broader parents and all5353 contexts. It carries
+767 discovery identities/4022 consumers and144 source identities/761 consumers.
+Protected paper implementation is188/672 estimated substantive units (27.98%).
+All recurring lanes ran. Theory414 begins the authorized414–417 batch; each
+successor must use the new local producers while retaining every unfinished
+facet and consumer. Public validation and actual clean remote closure remain
+separate from these mathematical records and from aggregate goal completion.

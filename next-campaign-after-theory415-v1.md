@@ -75,3 +75,23 @@ Publish and test actual public recipes, exact registry/grammar/coordinate update
 On the changed actual axis-constant C3^d graph, -B is a coordinate-Markov generator exactly when all a_j/b_j agree. With uniform extracellular graph and the specified tau=iy inverse-period metric, Markov and Hermitian compatibility hold together exactly for y=1 and all four resistances equal. Non-Markov Hermitian members still admit delayed sampling: for m=min(1/r_j), B>=(3m/(1+m))(I-Pi), giving positivity once80 exp(-3mt/(1+m))<1; the changed y=3,r=(2,18,5,45) case has a rigorous sufficient delay70.
 
 Choose a specified Hermitian axis family and compare its recomputed original Work2 phase optimum, delayed sampling bound and actual target state map; alternatively change both networks proportionally while retaining all metric and state data. Preserve the completed ratio criterion and same original noncommuting receiver as distinct inputs. Actual requested-state/clock/original-period comparisons and all-sector optimization for the changed metric; arbitrary non-axis/offdiagonal families and geometric compiler maps remain. This is the same persistent changed-conductance discovery identity, now with21 actual consumers. Its new source application retains the existing graph-bidomain source identity and earns no new-paper-body credit.
+
+## Recovered canonical closure-check invocation
+
+Use the already independently reviewed Theory397 invocation-local cache when
+running the canonical commitment checks on frozen inputs:
+`campaign-code/theory397/commitment-checker-cache/research_commitments_cached_v2.py`.
+Its admitted canonical checker digest remains
+`fe05137e6f61d31505265acea0aba96967fb264745ff674d6bf63a1a6cb41fbb`
+and wrapper digest remains
+`ec080fa48b7d365d8a1550247f736fcdeb62af84e21b998e77df7da89f10b339`.
+Read the historical root admission and independent review before reuse, freeze
+the actual ledger/scopes/pointer/qualifications/code for each invocation, retain
+the commands and final stability audit, and identify the cache-assisted canonical
+provenance explicitly. If these code digests change, review compatibility first.
+This invokes the unchanged canonical mathematical coverage logic while avoiding
+repeated hashing of identical evidence. Theory415 actual PASS outputs and input
+pins are preserved in `campaign-code/theory415/root/official-check-invocation-provenance-v1.json`.
+The unfinished uncached scans were terminated after those verified results; they
+are not reported as successful checks. This operational recovery adds no
+mathematical authority or substantive effort and replaces none of the89 tests.

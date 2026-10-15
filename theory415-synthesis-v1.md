@@ -140,3 +140,13 @@ all96 historical qualifications were checked. Partial statuses and expected
 hostile rejections were preserved. Root adopted the sealed evidence in
 `campaign-code/theory415/root/public-validation/review-v1.json`. This operational
 validation adds no new mathematical or protected implementation credit.
+
+The canonical commitment closure and successor checks both passed on the actual
+installed evidence: all63 pending parents received attempts and all63 remain
+covered by the successor. Execution used the previously admitted Theory397
+invocation-local hashing cache, with unchanged checker and wrapper digests and
+verified frozen inputs. Exact outputs, commands and provenance are in
+`campaign-code/theory415/root/official-check-invocation-provenance-v1.json`.
+The slower unfinished uncached scans were terminated afterward and carry no
+PASS claim. Reuse instructions are carried to the next campaign so this
+operational recovery is not forgotten.

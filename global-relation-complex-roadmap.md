@@ -10969,3 +10969,41 @@ All recurring lanes ran. Theory414 begins the authorized414–417 batch; each
 successor must use the new local producers while retaining every unfinished
 facet and consumer. Public validation and actual clean remote closure remain
 separate from these mathematical records and from aggregate goal completion.
+
+## Theory415 — full fixed-support functions and delayed operator positivity
+
+The [Theory415 synthesis](theory415-synthesis-v1.md) completes all42 integral
+principal-function directions on the fixed60 divisors. The full192 catalog now
+has a saturated constructed rank90 inside rank174, leaving84 unconstructed
+directions. Actual Ciani quotient isogenies supply integral data but exclude
+direct H1 maps to the fixed compiler elliptic factors. NS18 index16 gluing
+requires nontrivial complementary geometric transport. The same nonzero W has
+additional conductor curves, collision terms and double points; its smooth
+normalization survives while global Ext and reduced semiregularity remain.
+These results sharpen the equation, marking and same-object deformation
+interfaces without proving general algebraicity.
+
+Work2 advances its next all-sector wall and constructs inverse-period metrics
+with explicit Hermitian conditions. The same original noncommuting bidomain
+matrix has short-time negativity but positive sampled heat kernels for t>=3
+with an explicit entropy bound. On a separate axis-constant family, the exact
+conductance-ratio criterion identifies all-time Markov behavior and its
+intersection with the specified Hermitian metric. This connects metrics,
+graph energy and entropy while retaining the requested state and clock maps
+as obligations. Classical Gamma-Haar bounds, the retained cable star metric,
+selected GEM normalizers, Heisenberg/Q8 coherences, actual AS3/Witt/Nygaard
+data and all four benchmark interfaces advance with their exact guards.
+
+The atlas appends89 scoped rows and seven checked services, reaching3109
+records and270 services. A separately admitted recorder-to-principal component
+adds two native rules and one interface; all89 written rows remain nonnative.
+Historical same-W corrections produce96 current qualification identities.
+The [complete Theory416 successor](next-campaign-after-theory415-v1.md)
+preserves2275 pending bindings,155 completed inputs,558 facets,63 parents and
+all5353 contexts. It carries813 discovery identities/4330 consumers and151
+source identities/847 consumers. No broad gate or whole compound binding
+closes. Protected implementation accounts for210/803 estimated substantive
+units (26.15%). Fresh blind/conditioned halo, source/adapter/surprise,
+independent review and constrained trajectory lanes ran; training ESS remains0.
+Theory415 is campaign2/4 of the authorized414–417 batch. Actual public tests,
+clean closure and remote equality are separate gates before Theory416 opens.

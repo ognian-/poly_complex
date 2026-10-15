@@ -1,0 +1,13 @@
+import runpy
+from pathlib import Path
+from family_specs_v1 import FAMILIES
+GUARDS=runpy.run_path('campaign-code/theory413/integral-history/source_guards_v1.py')['GUARDS'].copy()
+for sid in {s for f in FAMILIES.values()for s in f['sources']}:
+ fs=[f for f in FAMILIES.values()if sid in f['sources']]
+ GUARDS[sid]=' '.join(f['statement']+' '+f['guards']+' Remaining original source/receiver input: '+f['remaining']for f in fs)
+GUARDS['dlmf-23.6-elliptic-periods-1.2.8']='The primitive Eplus periods remain completed. Current analytic secondkind data and geometry actual degree9 elliptic quotient preserve their marked differential. Original Work2 now supplies actual translated324-current integrals and Omega*T for its own E². No C6/Eplus-to-originalE² map is identified solely by these two period matrices; degree, variance and actual elliptic marking remain required.'
+GUARDS['schur-2609.34751']='Historical identity is Shi-Sui hyperbolic Plateau, not a Schur/Porteous paper. It receives zero source-mechanism credit. Current full324 cable modes/domain obstruction belong to the separately pinned block-elimination mechanism; exact source identity remains unchanged.'
+GUARDS['2609.17802v1-conditional-coupling']=GUARDS['17']
+GUARDS['entropy-tail-holder-2609.19217v1']='Current analytic construction supplies a computable entropy modulus from the original continuous GEM total-variation bound, uniform L^(1+delta) bound and fractional tail moment. The source weighted Holder split is implemented on that actual density. Current shared continuous-source truncation/quantization cost gives a separate p<1 observation bound, not differential-entropy convergence of atomic outputs. General normal-channel entropy, physical clock, native random/log primitives and unrestricted infinite-production hypotheses remain receiver-specific.'
+GUARDS['chen-lee-2609.37268v1-A-root-monodromy']='Current actual degree9 Fermat elliptic cover splus^3-sminus^3=2 supplies global rank10 branch/tau monodromy. Root permutations act on actual marked tau generators and original branch classes; fullNS18 marking is not inferred from this sublattice. Work2 now supplies its own actual Omega*T, but no originalE²-to-C6 cochain map follows solely from source A-root or branch proximity.'
+GUARDS['maxim-vanishing-2020-Thom-Sebastiani']='The current rank10 branch/tau monodromy is tied to actual family and Fermat elliptic cover; source local vanishing-cycle/Thom-Sebastiani guards do not supply allNS18 global marking or original Work2 degree3 comparison. The full48 principal-function lattice is completed and remains input; remaining global marking must carry actual monodromy and integral class coordinates.'

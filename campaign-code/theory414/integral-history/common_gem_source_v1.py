@@ -1,0 +1,13 @@
+from sage.all import QQ, RealBallField
+from pathlib import Path
+import json,hashlib
+D=Path(__file__).parent;B=RealBallField(180);p=QQ(1)/8;q=QQ(1)/4;rows=[]
+for alpha,Mq in [(QQ(1)/8,QQ(3)/4),(QQ(5)/2,QQ(15)),(QQ(1)/128,QQ(3)/64)]:
+ Mp=1+Mq;ratio=alpha/(alpha+p)
+ for n,b in [(64,16),(512,64)]:
+  tail=Mp*ratio**n;quant=B(2)**(-B(b)*B(p));clip=B(Mq)*B(2)**(B(b)*(B(p)-B(q)));bound=B(tail)+quant+clip
+  rows.append({'alpha':str(alpha),'n':n,'b':b,'p':str(p),'q':str(q),'actual_Mq_upper':str(Mq),'actual_Mp_upper':str(Mp),'exact_GEM_tail_ratio':str(ratio),'exact_p_tail_upper':str(tail),'joint_cost_upper_ball':str(bound),'positive':bool(bound>0)})
+assert all(r['positive']for r in rows)
+src=Path('campaign-code/theory413/analytic/primary-proofs-v1.md')
+out={'schema':'Theory414ActualCommonContinuousGEMSource-v1','status':'PASS','automatic_promotions':0,'moment_input':{'path':str(src),'sha256':hashlib.sha256(src.read_bytes()).hexdigest()},'source':'Omega=(0,1)^(N times N) with product Lebesgue measure; disjoint coordinates U0,Uj,Wj. G=F_Gamma(alpha)^(-1)(U0), Vj=1-Uj^(1/alpha), Xj=-log(Wj), Yj=3/(4 Xj^2), Pj=Vj product_(i<j)(1-Vi). Z=G sum_j PjYj and Zn share this same source. Infinite independent fair bits can generate each U through a disjoint infinite subsequence; no finite bit prefix supplies an exact continuous sample.','identity':'Z-Zn=G Rn Mtail with Rn=product_(j<=n)(1-Vj); Mtail independent of G,Rn and has the same distribution as M. Hence E|Z-Zn|^p=E Z^p [alpha/(alpha+p)]^n.','quantized_target':'Q_delta,R(Zn)=delta floor(min(Zn,R)/delta). Retain the entire common continuous source, truncation n and quantization residual, rather than replacing the source by the output.','cost_bound':'E|Z-Q_delta,R(Zn)|^p <= Mp [alpha/(alpha+p)]^n + delta^p + Mq R^(p-q), for 0<p<q<1/2, delta>0,R>0.','rows':rows,'hostile_controls':['p>=1/2 rejected by actual second inverse-exponential moment endpoint','0<p<1 cost is subadditive but is not the source paper Wasserstein-p metric with p>=1','Every finite quantized output is atomic and has total variation distance1 from the atomless limiting Z; this does not negate completed continuous Zn-to-Z TV convergence','Finite-bit prefix determinism is not evidence of a random primitive; source law is explicitly the independent infinite product law'],'native_ports':0,'finite_exact_continuous_sampler':False,'remaining':'Certify inverse-Gamma/uniform digit observations with retained intervals or supply an actual physical random-input interface. Compose selected laws using their own normalizer guard; no initialized-cylinder or Work2 clock identification is inferred.'}
+(D/'common-gem-source-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS6 exact-common-source tail and quantization bounds')

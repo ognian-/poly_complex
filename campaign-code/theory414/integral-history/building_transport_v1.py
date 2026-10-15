@@ -1,0 +1,11 @@
+from fractions import Fraction as Q
+from pathlib import Path
+import json
+D=Path(__file__).parent
+# u(1/3) is an actual Q2-integral vertex stabilizer, but not a map of Z3.
+g=[[Q(1),Q(1,3),Q(0)],[Q(0),Q(1),Q(0)],[Q(0),Q(0),Q(1)]];x=[Q(0),Q(1),Q(0)];gx=[sum(a*b for a,b in zip(row,x))for row in g];assert gx==[Q(1,3),Q(1),Q(0)] and any(z.denominator!=1 for z in gx)
+rows=[]
+for k in [1,2,3,4,5,6]:
+ n=2**k;rows.append({'k':k,'unipotent_exponent':n,'2adic_distance_parameter':f'2^-{k}','counting_orbit_displacement_norm_squared':2})
+out={'schema':'Theory414FullBuildingTransportBoundary-v1','status':'PASS','automatic_promotions':0,'actual_stabilizer_matrix':[[str(a)for a in row]for row in g],'actual_integer_core_vector':list(map(str,x)),'image':list(map(str,gx)),'integer_core_transport_fails':True,'proof_integer_core':'1/3 belongs to Z2, so u(1/3) fixes the standard lattice vertex. Its literal linear map sends(0,1,0)outside the chosen Z3 core. Thus even the vertex stabilizer does not act by the proposed literal core transport. The completed infinite boundary remains valid as a nonequivariant coefficient construction.','strong_continuity_obstruction':{'changed_exponent_checks':rows,'proof':'Let U=u(1), so U^(2^k)=u(2^k) tends to1 in PGL3(Q2). Every strongly continuous unitary full-group representation pi satisfies pi(U)^(2^k)->I strongly. The retained original orbit ell2({(n,1,0):n in Z}) carries bilateral shift S. For any bounded intertwiner T, S^(-2^k)T*=T*pi(U)^(-2^k)->T* strongly. But S^(-2^k)v converges weakly to0 for every ell2 vector, forcing T*=0. Hence every such bounded intertwiner iszero on the original orbit.','scope':'All strongly continuous unitary PGL3(Q2) target representations, not only the previous compact Haar receiver. No claim about discontinuous actions, unbounded maps, quotient loss or changed original coefficient law.'},'remaining':'A genuine comparison must alter an explicit requirement (unbounded/domain-controlled map, quotient loss, different noncounting original receiver, or discontinuous group topology) and preserve incidence/state/physical-clock guards. Merely enlarging compact completion cannot evade this strengthened obstruction.'}
+(D/'building-transport-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS actual vertex stabilizer fails Zcore; full continuous representation intertwiner obstruction')

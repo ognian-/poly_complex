@@ -11044,3 +11044,49 @@ compound binding or broad benchmark gate closes. Protected source execution
 is229/885 estimated substantive units (25.88%). All recurring lanes ran;
 training ESS remains0. Theory416 is campaign3/4; actual clean remote closure
 and the final campaign remain distinct gates for the enclosing goal.
+
+## Theory417 — full supported functions and original product witnesses
+
+The [Theory417 synthesis](theory417-synthesis-v1.md) completes all174 integral
+principal relations on the192-divisor catalog and all312 original fixed-product
+relations with actual function/pullback witnesses. The marked residual conic has
+equations, multiplicity one, full normalized residue agreement and two I2 fibers.
+Actual coefficient equations realize the degree144 NS cover. The original Q8
+geometric module has H2=(C2)^4 and zero equivariant transgression domain; explicit
+cellular-to-bar face data makes another original group/geometric comparison
+possible. General inverse reconstruction, non-CI and certified period bounds,
+moving-family descent and original18/84/134 marking remain the main interfaces.
+
+Same-W crossExt and the signed local Atiyah cocycle advance the actual nonzero
+object toward global assembly and reduced semiregularity. All64 mixed quotient
+affine charts already glue; projective equations and polarized duals remain.
+CM15 exceptional curves, a CM19 degree19 isogeny, CM11 arithmetic kernels,
+AS3 integral/modulo9 data, actual J7 F/V kernel and absolute W1 base dt supply
+further guarded benchmark operands. All eight cubic directions extend to third
+order, not all orders. Work2 enters the next chamber and acquires a nonuniform
+current metric; universal Heisenberg primitives, original Q8 face chains and
+signed18/19 plus uniform top vanishing strengthen poly/object/group work.
+
+Original finite bidomain heat is positive for every real t>=1/10. Normal
+ancillary entropy, all forward compression powers, selected-offset Mellin,
+noninteger Gamma prefixes and adaptive recorder allocation are new inputs.
+The full time-dependent quadratic-y physical ansatz is obstructed. A real NPT
+normalization defect was repaired: divide retained matrices/directions by
+7200061/7200000. Selected414–416 endpoints and all three417 fixed-direction
+steps remain descending; the final normalized quotient is2.61992293981622047.
+The full normalized1457-gradient and optimality remain open. Current views of
+six old records carry this correction; historical evidence remains immutable.
+
+Publication adds89 scoped rows,20 works,30 coordinates, five checked services
+and a separate actual-function-to-product native2/1 component. The atlas reaches
+3287 reviewed records,281 services and a436/443 native union. Exactly three
+local retrieval/source-reuse predicates close, while all63 broader parents and
+15 benchmark gates remain open. The complete [unopened Theory418 successor](next-campaign-after-theory417-v1.md)
+carries2272 pending bindings,158 completed inputs,557 facets and5353 historical
+contexts,905 discovery identities/4824 consumers and165 sources/992 consumers.
+All recurrent lanes ran; training ESS remains0. Protected effort is80.5/219.65
+estimated substantive agent-minutes (36.65%), governed by the explicit
+[unit qualification](campaign-code/theory417/root/paper-execution-effort-unit-qualification-v1.json).
+These units must not be summed with earlier normalized effort estimates.
+Theory417 is campaign4/4; aggregate batch review and actual clean remote equality
+remain separate completion gates.

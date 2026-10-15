@@ -1,0 +1,117 @@
+--- apoly/policy_bound_search_416.py
++++ apoly/policy_bound_search_417.py
+@@ -20,9 +20,9 @@
+ HISTORICAL_POLICY = "05181547180ce5c67d65bcfb0df5ccc1973c1acb4fc7d43a887ff8bcd95c2682"
+ SNAPSHOT = "discovery-frontier/policy-history/before-paper-execution-v1/AGENTS.md"
+ MANIFEST = ".policy-search-view.json"
+-WRAPPER = "apoly/policy_bound_search_416.py"
+-QUALIFIED_ENTRYPOINT = "apoly/current_atlas_search_416.py"
+-QUALIFIED_ENTRYPOINT_SHA256 = "58859922890c1e521860227e77c590523e2ea902f09c26341baef68ef1d93070"
++WRAPPER = "apoly/policy_bound_search_417.py"
++QUALIFIED_ENTRYPOINT = "apoly/current_atlas_search_417.py"
++QUALIFIED_ENTRYPOINT_SHA256 = "8f0a38d5ee1a018b029a8d83ffc5b80fafd972324ad33019adffb5d3e1602e59"
+ LAUNCHER = "campaign-code/theory361/run-python.sh"
+ SYSTEM_PYTHON = "/usr/bin/python3.14"
+ SYSTEM_PYTHON_SHA256 = "93b8c86719ce3cab09ca70eab7cbbb060d6b23b61b71d5a760b8ba20e9669813"
+@@ -176,7 +176,7 @@
+ 
+ 
+ def live_native_binding(configuration):
+-    """Validate both415 and416 admissions against the actual current-policy repository."""
++    """Validate all415,416 and417 admissions against the actual current-policy repository."""
+     frontend, _ = configuration_binding(ROOT / configuration)
+     raw = (ROOT / QUALIFIED_ENTRYPOINT).read_bytes()
+     if sha256(raw).hexdigest() != frontend["sha256"]:
+@@ -184,15 +184,16 @@
+     path = str(ROOT / "apoly")
+     if path not in sys.path:
+         sys.path.insert(0, path)
+-    router = types.ModuleType("policy_live_router416")
++    router = types.ModuleType("policy_live_router417")
+     router.__file__ = str(ROOT / QUALIFIED_ENTRYPOINT)
+     exec(compile(raw, router.__file__, "exec"), router.__dict__)
+     config, _ = router.frozen.load_config(ROOT / configuration)
+     current = router.extension(config)
+-    inherited = router.previous.extension(config)
+-    if current is None or inherited is None:
+-        raise ValueError("Exact live415 and416 native admissions required")
+-    return router, dict(current=current, inherited=inherited)
++    continuation416 = router.previous.extension(config)
++    recorder415 = router.previous.previous.extension(config)
++    if current is None or continuation416 is None or recorder415 is None:
++        raise ValueError("Exact live415,416 and417 native admissions required")
++    return router, dict(current=current, continuation416=continuation416, recorder415=recorder415)
+ 
+ 
+ def dispatch_request(router, forwarded):
+@@ -204,7 +205,7 @@
+     if paths.count("-") > 1:
+         raise ValueError("At most one JSON input may use stdin")
+     stdin_value = None
+-    component = args.command == "interfaces" and args.output_sort in (router.OUTPUT, router.previous.OUTPUT)
++    component = args.command == "interfaces" and args.output_sort in (router.OUTPUT, router.previous.OUTPUT, router.previous.previous.OUTPUT)
+     if args.command == "native":
+         # Preserve a stdin request for the actual subprocess after inspecting it.
+         if str(args.request) == "-":
+@@ -213,12 +214,12 @@
+             import io
+             try:
+                 sys.stdin = io.StringIO(stdin_value)
+-                request = router.previous.strict_read("-")
++                request = router.strict_read("-")
+             finally:
+                 sys.stdin = original
+         else:
+-            request = router.previous.strict_read(args.request)
+-        component = type(request) is dict and request.get("interface") in (router.INTERFACE, router.previous.INTERFACE)
++            request = router.strict_read(args.request)
++        component = type(request) is dict and request.get("interface") in (router.INTERFACE, router.previous.INTERFACE, router.previous.previous.INTERFACE)
+     return args.command, component, stdin_value
+ 
+ 
+@@ -243,7 +244,7 @@
+         command = [SYSTEM_PYTHON, "-I", "-B", QUALIFIED_ENTRYPOINT, "--config",
+                    before["configuration"], *forwarded]
+         execution_root = ROOT
+-        route = "Recorder415-or-Continuation416-live-current-policy"
++        route = "Recorder415-Continuation416-PrincipalProduct417-live-current-policy"
+     else:
+         interpreter = dict(launcher=LAUNCHER, sha256=before["launcher_sha256"],
+                            scope="Unchanged inherited Sage launcher; exact interpreter is its frozen environment")
+@@ -264,8 +265,9 @@
+     except json.JSONDecodeError:
+         output = result.stdout
+     if not component and command_name == "info" and result.returncode == 0:
+-        # Both live admissions were validated; inherited metadata is retained.
+-        inherited = admission_before["inherited"]
++        # All three live admissions were validated; historical component metadata is retained.
++        inherited = admission_before["recorder415"]
++        continuation = admission_before["continuation416"]
+         current = admission_before["current"]
+         output["result"]["native_recorder_principal_extension"] = dict(
+             component="RecorderPrincipal415", rules=inherited["rules"],
+@@ -275,13 +277,22 @@
+             new_component_interfaces=1, current_entrypoint_rule_union=432,
+             current_entrypoint_interface_union=441, cross_component_casts=0)
+         output["result"]["native_recorder_continuation_extension"] = dict(
+-            component="RecorderContinuation114_416", rules=current["rules"],
+-            interfaces=current["interfaces"], raw_types=current["raw_types"],
++            component="RecorderContinuation114_416", rules=continuation["rules"],
++            interfaces=continuation["interfaces"], raw_types=continuation["raw_types"],
+             inherited_Source_rules=427, inherited_Source_interfaces=439,
+             Euler389_rules=3, Euler389_interfaces=1, Recorder415_rules=2,
+             Recorder415_interfaces=1, new_component_rules=2,
+             new_component_interfaces=1, current_entrypoint_rule_union=434,
+             current_entrypoint_interface_union=442, cross_component_casts=0)
++        output["result"]["native_principal_product_extension"] = dict(
++            component="PrincipalProduct417", rules=current["rules"],
++            interfaces=current["interfaces"], raw_types=current["raw_types"],
++            inherited_Source_rules=427, inherited_Source_interfaces=439,
++            Euler389_rules=3, Euler389_interfaces=1, Recorder415_rules=2,
++            Recorder415_interfaces=1, RecorderContinuation416_rules=2,
++            RecorderContinuation416_interfaces=1, new_component_rules=2,
++            new_component_interfaces=1, current_entrypoint_rule_union=436,
++            current_entrypoint_interface_union=443, cross_component_casts=0)
+     return dict(schema="PolicyBoundSearchResult-v2", view=before, argv=command,
+                 execution_route=route, execution_cwd=str(execution_root), interpreter=interpreter,
+                 current_native_admission_checked_before_and_after=True,

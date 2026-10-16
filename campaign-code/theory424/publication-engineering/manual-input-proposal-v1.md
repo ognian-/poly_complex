@@ -1,0 +1,48 @@
+# Search operator manual — Theory424 reviewed frontier
+
+The configured native frontend remains `apoly/current_atlas_search_417.py`. The immutable configuration is `theory424-search-current-v1.json`; the current alias is `search-current.json`. Theory424 adds {new_records} scoped written records and {new_services} separately callable services, giving {services} registered services. Source retains 427 rules and 439 interfaces; the admitted native union retains 436 rules and 443 interfaces. Automatic promotions remain zero. Written mathematics, checked instances and native constructions retain separate authority.
+
+## Current written retrieval
+
+Use exact current record IDs and literal receivers. Search results rank candidates; root mathematical admission remains separate.
+
+```bash
+python3 -B apoly/reviewed_frontier_qualified.py --config theory424-search-current-v1.json info
+python3 -B apoly/reviewed_frontier_qualified.py --config theory424-search-current-v1.json query t424-root-77 --limit 1
+python3 -B apoly/reviewed_frontier_qualified.py --config theory424-search-current-v1.json query t424-root-89 --limit 1
+python3 -B apoly/reviewed_frontier_qualified.py --config theory424-search-current-v1.json query t424-geometry-19 --limit 1
+python3 -B apoly/checked_source_service_qualified.py --config theory424-search-current-v1.json list --query t424
+python3 apoly/corpus_card_search.py "Pham cycles" --library literature/october-2026-high-value --limit 2
+```
+
+A top-k miss remains bounded by the query, visible library and budget. Reviewed queries have a 4096-character cap. Corpus queries must be nonempty, at most 1000 characters, with limits 1–16. Source evidence is version pinned; the poly-assist mirror remains read-only.
+
+## Separately callable current checks
+
+All 308 inherited service rows retain their exact bytes and mandatory receiver qualifications. The three new services have zero native Source ports. The current guarded service contracts are:
+
+| Service | Declared receiver |
+|---|---|
+| `t424-c49-cycle-checked-v1` | Theory424CheckedServiceRequest-v1 |
+| `t424-octic-period-checked-v1` | Theory424CheckedServiceRequest-v1 |
+| `t424-cubic-inverse-checked-v1` | Theory424CheckedServiceRequest-v1 |
+
+```bash
+python3 -B apoly/checked_source_service_qualified.py --config theory424-search-current-v1.json execute t424-c49-cycle-checked-v1 --input campaign-code/theory424/runtime/requests/c49-cycle-valid-v1.json
+python3 -B apoly/checked_source_service_qualified.py --config theory424-search-current-v1.json execute t424-octic-period-checked-v1 --input campaign-code/theory424/runtime/requests/octic-period-valid-v1.json
+python3 -B apoly/checked_source_service_qualified.py --config theory424-search-current-v1.json execute t424-cubic-inverse-checked-v1 --input campaign-code/theory424/runtime/requests/cubic-inverse-valid-v1.json
+```
+
+Each command uses its literal `Theory424CheckedServiceRequest-v1` receiver envelope and current pinned dependencies. Inspect both dispatcher status and the nested mathematical result. Duplicate or unknown fields, Boolean integers, nonfinite values, wrong receivers and unsupported mathematical inputs reject or return an explicit guarded refusal. Core dispatcher tests use actual temporary caller inputs; final public frontend validation is separately recorded after root registry admission and alias activation. Replaying a checked instance adds no independent mathematical family.
+
+## Current frontier and source accounting
+
+The [root mathematical adjudication](campaign-code/theory424/root/mathematical-adjudication-v1.md) and [exact selected records](campaign-code/theory424/root/selected-records-input-v2.json) state current results, guards, original receiver boundaries and residuals. The written library contains {total} records: {scoped} scoped results and {pending} pending questions. The [source context](theory424-source-context-manifest-v1.json) and [discovery backlog](theory424-discovery-backlog-v1.json) retain exact predecessor source arrays and all current producer/consumer mappings. Identity counts and repeated consumer receipts are not independent execution credit.
+
+The complete successor is `planning/after-theory424/scope-v1.json`; current counts derive from its exact final arrays. Theory425 is authorized by the enclosing Theory424–427 goal but remains unopened until its own complete opening. Theory424 closure alone does not complete that goal.
+
+## Search and trajectory authority
+
+The current experiment freezes questions before new producer annotation and compares unannotated temporal and whole-lineage holdouts with explicitly informed annotations under an equal cap of three contract checks and zero constructors per routing episode. Eighty routing traces quotient fourteen cases across six annotated producer families. Three shared service executions remain separate from routing and are counted once. Training effective sample size is zero; no learned model, reinforcement, return conditioning or default replacement is admitted. See the [current role map](campaign-code/theory424/runtime/publication-role-map-v1.json) for exact search, model-card, trace and evaluation pins. A bounded no-path reopens after a changed receiver, guard, producer or visible registry.
+
+The inherited native components and their qualified policy routes remain pinned by the current configuration. Historical native commands and interpreter requirements are documented in the [Theory423 manual](theory423-search-manual-v1.md); native execution is reviewed separately from the current checked-service calls. No native execution receipt follows from written retrieval or a service result.

@@ -1,0 +1,140 @@
+Theory425 logical-ledger integration candidate — administrative only
+
+Scope and authority
+
+This packet provides a small candidate adapter, thirteen integration fixtures,
+and a streaming audit of the actual ledger. It changes no424 implementation,
+mathematics, goal, scope, physical ledger, current pointer, or manual. No root
+rollover manifest is assumed. Mathematical and source-implementation effort is0.
+The existing ledger-engineering packet remains the transport authority; this
+adapter pins and reuses it rather than copying the implementation or evidence.
+Root must independently review/adopt the concrete candidate and supply the final
+installed manifest. The packet does not itself admit source growth, a compact
+event encoding, a new campaign, or a mathematical closure.
+
+Candidate entry points
+
+campaign_ledger_adapter_v1.py:
+  CampaignLedger(root, manifest_ref=None)
+    Select the current alias once, or an explicit historical physical manifest
+    pin. This holds one base snapshot and, if requested, one staged snapshot.
+  CampaignLedger.preview_legacy(root)
+    Read-only audit before rollover installation. It cannot stage or install.
+  ledger_prefix(), ledger_events(), verify_prefix(ref,count), range_receipt(a,b)
+    Explicit logical operations. Physical raw_bytes/read/pin keep their existing
+    meaning; in particular pin(LEGACY) must never impersonate a logical prefix.
+  verify_opening_capture(capture,scope)
+    Verify the pre-opening and accepted opening prefixes, exact event counts and
+    the literal suffix digest. Legacy capture path/events fields are stripped
+    only after path==LEGACY and confinement to the first frozen segment.
+  stage_opening(events)
+    Stage only explicit caller-admitted new events. Return the staged logical
+    opening prefix, count and suffix hash; never construct prefix+suffix bytes.
+  verify_encoding_opening(admission,scope)
+    Replace only the physical-prefix part of the425 encoding admission helper.
+    Every existing root/adjudication/review/implementation/evidence guard remains
+    in that helper and must run before this method.
+  stage_compact_publication(proposal_pin,compact_events,read_bytes)
+    Use the unchanged423 full-event codec and424 segment-suffix validator. Check
+    exact ordinary row evidence and full expansion before staging one suffix.
+  verify_finalized(successor,conservation,staged=False)
+    Check the exact logical event count and successor manifest prefix, either
+    against the staged publication or the installed invocation snapshot.
+  verify_installed_compact_suffix(opening_prefix,count,proposal_pin,read_bytes)
+    Closure reconstructs the selected historical base manifest, validates the
+    actual installed suffix and compares exact expanded events. Only the suffix
+    is materialized, bounded by the strict physical100000000-byte cap.
+  canonical_check(command,scope_path,changed_lines=())
+    Delegate to the frozen segment-aware canonical checker, preserving397v2 and
+    original apoly predicates. This requires installed segmentation, and does
+    not treat a proposed overlay as an installed mathematical closure.
+  install_staged(PLAN,root_lock_token)
+    After caller authorization and complete preflight, precheck all immutable
+    evidence, install it first, then install segments/manifest and switch the
+    ledger alias last. Ordinary PLAN entries cannot name transport paths.
+    Exact retry with the same plan is allowed; conflicting evidence and stale
+    aliases fail. Research/search pointers activate only after successful return.
+  source_growth_contract(...)
+    Execute the exact AST of the pure digest-pinned424 source-growth predicate.
+    Original46 source actions must be identical, all supplemental records an
+    exact prefix, and new identities require the existing root admission with
+    a consumed current record, successor and pinned evidence. The caller retains
+    checked_pin_tree(admission); structural pin presence alone is not verification.
+
+Concrete425 integration points
+
+1. Root installs the approved424 rollover only after its final physical append.
+   Keep every424 capture/check/closure byte and old physical prefix unchanged.
+   Never run an old physical append writer after installing segmentation.
+
+2. The425 opening owner retains all actual opening authorization, original
+   questions, full inventory, source identity and facet conservation checks.
+   Replace only physical capture slicing and append code with the adapter calls.
+   Root owns the actual424 closure snapshot,425 input promotion and fresh425 blind
+   packet. Within the existing424–427 active goal,425 is batch index2. Do not copy
+   the424 helper's423→new-goal transition or assert a new goal/previous goal close.
+
+   with transport.root_lock(root) as token:
+       ledger = CampaignLedger(root, optional_exact_manifest_pin)
+       # Run unchanged root/campaign prerequisites; derive actual opening events.
+       before = ledger.ledger_prefix()
+       opened = ledger.stage_opening(admitted_opening_events)
+       scope['opening_event_count'] = opened['opening_event_count']
+       scope['opening_prefix'] = opened['opening_prefix']
+       # Stage immutable scope/inventory using existing physical freeze rules.
+       ledger.install_staged(PLAN, token)
+       # Only now may root activate the new research pointer.
+
+3. Copy/adapt425 publication_io, not424 closed helpers. Keep ordinary PLAN and
+   physical raw_bytes/read/pin/freeze unchanged. Replace stage_ledger(old,new) with
+   explicit ledger.stage_ledger_suffix(suffix); remove the copied legacy writer.
+   Replace the publication-specific lock with the one shared root ledger lock
+   around the complete plan/apply invocation. Do not acquire it recursively.
+   commit_plan delegates immutable PLAN plus the staged suffix to install_staged.
+
+4. In425 campaign_context, replace only raw ledger slicing with
+   verify_opening_capture and verify_prefix. Retain goal, discussion, root-role,
+   service, work, historical qualification and native-component checks. Each
+   captured prefix is typed logical; predecessor424 physical captures are only
+   interpreted within the frozen legacy segment. Do not change source fields.
+
+5. In425 finalize_continuity, use ledger.event_count and verify the scope's exact
+   opening. The full proposal is {original_prefix:ledger.ledger_prefix(),events}.
+   Freeze it in ordinary PLAN; use the preserved codec to compact its events;
+   call stage_compact_publication with PLAN-aware physical read_bytes. Use its
+   closing count and successor_opening_prefix in the finalized scope. Retain all
+   coverage, original predicates, source growth and completed/pending tests.
+
+6. In425 run_publication/activation, use verify_finalized instead of physical
+   ledger.splitlines/hash checks. Keep native/optional-service admission, complete
+   role pins, goal-noncompletion and alias prechecks unchanged. After an install,
+   the base handle deliberately sees its alias as changed; do not call its finish
+   as though it were still current. The installed transport validates the new
+   snapshot before returning. Activation and closure use their own next invocation.
+
+7. In425 finish/readiness, retain every nontransport predicate, including exact
+   source prefixes, original root-dependent canonical closure evidence and the
+   final clean-tree/remote/documentary checks. Replace just physical ledger/suffix
+   operations with verify_installed_compact_suffix and canonical_check. The425
+   current manual/config must explicitly route to the segment-aware checker and
+   exact installed manifest; no424 checker success validates a post-rollover tail.
+
+Adoption requirements and limits
+
+- Pin/review dependency-pins-v1.json, the candidate implementation, fixtures and
+  actual read-only receipt. Root must explicitly adopt the new425 glue and final
+  installed manifest; this packet is not that adoption.
+- Preserve physical prefixes and immutable evidence. Each segment and ordinary
+  artifact remains strictly below100000000 bytes; the logical stream may exceed it.
+- New425 encoding admission must name the unchanged codec and the reviewed logical
+  transport/adapters. Change only its prefix transport check; retain all original
+  evidence, authority and independent-review predicates.
+- No implicit rollover, fallback writer, ledger concatenation, count-as-proof,
+  native construction, automatic promotion or mathematical-source effort credit.
+- Fixture tests exercise complete opening→installation and compact publication→
+  installed-suffix closure transport, hostile aliases/prefixes/authority/evidence,
+  repeat installation and the exact source prefix predicate. They do not claim
+  an unopened425 campaign, actual future authority inputs or full425 closure ran.
+- Actual legacy audit is read-only and pins its observation. It is not the final
+  post424 installation manifest; later legitimate physical424 append changes the
+  future rollover pin. Re-run actual checks only when that dependency changes.

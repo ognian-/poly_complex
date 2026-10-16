@@ -1,0 +1,24 @@
+"""Root admits complete current continuity after actual public execution."""
+from pathlib import Path
+from hashlib import sha256
+import argparse,json
+ROOT=Path(__file__).resolve().parents[3];D=ROOT/'campaign-code/theory426/root'
+def read(p):return json.loads((ROOT/p).read_bytes())
+def pin(p):
+ p=Path(p);p=p if p.is_absolute()else ROOT/p;b=p.read_bytes();return dict(path=str(p.relative_to(ROOT)),bytes=len(b),sha256=sha256(b).hexdigest())
+def put(n,x):
+ p=D/n;b=json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()+b'\n'
+ if p.exists():assert p.read_bytes()==b
+ else:p.write_bytes(b)
+ return pin(p)
+ap=argparse.ArgumentParser();ap.add_argument('--public-review',required=True);ap.add_argument('--independent-public-review',required=True);ap.add_argument('--runtime-extra-minutes',type=float,required=True);ap.add_argument('--review-extra-minutes',type=float,required=True);args=ap.parse_args()
+public=pin(args.public_review);independent=pin(args.independent_public_review)
+for p in [public,independent]:assert read(p['path'])['status']in ['PASS','PASS-WITH-EXPLICIT-GUARDS']
+assembly=pin('campaign-code/theory426/publication-engineering/assembled-v6/assembly-report.json');ar=read(assembly['path']);assert ar['status']=='COMPLETE-ADVISORY-ROOT-ADMISSION-REQUIRED'and not ar['blockers']
+continuity=put('continuity-admission-v1.json',dict(schema='Theory426RootContinuityAdmission-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,assembly=assembly,all_2272_receiver_passes_substantive=True,all_original_predicates_preserved=True,independent_review=pin('campaign-code/theory426/review-publication-continuity/review-v1.json'),public_execution=public,independent_public_review=independent,selected_records=pin(D/'selected-records-input-v2.json'),current_qualifications=pin(D/'reviewed-record-receiver-qualifications-v4.json'),completed_scoped_operands=pin(D/'completed-scoped-operands-v2.json'),root_decision='Root accepts the actual owning-lane constructions or source-specific receiver investigations for every carried binding and all89 test views. These are substantive passes, not execution or closure of every original compound predicate. Exact original question/completion references, all38 interface families,46 source hypotheses,54 discussion consumers and inherited discovery/source consumers are preserved;35 new questions have consumers and exact completion tests. Current completed clauses supersede only named old missing-input/status clauses. All63 broad parents and2272 literal bindings remain pending.' ))
+eff=read('campaign-code/theory426/root/effort-publication-v2.json');eff['rows'] += [dict(role='Final actual public runtime/native validation',substantive_units=args.runtime_extra_minutes,protected_implementation_units=0),dict(role='Final independent public publication review',substantive_units=args.review_extra_minutes,protected_implementation_units=0),dict(role='Root final publication and closure validation',substantive_units=8,protected_implementation_units=0)]
+eff['total_substantive_units']=sum(r['substantive_units']for r in eff['rows']);eff['fraction']=eff['protected_implementation_units']/eff['total_substantive_units'];assert eff['fraction']>=.25;eff.update(final_reconciliation_pending=False,actual_effort_reconciled=True,public_execution=public,independent_public_review=independent)
+ep=put('effort-final-v1.json',eff)
+a=read('campaign-code/theory426/publication-engineering/closure-admission-template-v4.json')
+a.update(root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,actual_effort_reconciled=True,change_reason='Theory426 supplied31 distinct scoped results, one bounded pending attempt,11 checked services,35 new persistent questions and complete current receiver/source continuity. Exact PD/full-potential corrections and completed-input precedence are operative; all original compound parents remain pending.',continuity_assembly=assembly,selected_records=pin(D/'selected-records-input-v2.json'),publication=pin('theory426-scoped-math-publication-v1.json'),public_execution_review=public,effort=ep,new_configuration=pin('theory426-search-current-v1.json'),new_manual=pin('theory426-search-manual-v1.md'),root_publication_admission=pin(D/'publication-admission-v1.json'),root_continuity_admission=continuity,current_completed_scoped_operands=pin(D/'completed-scoped-operands-v2.json'),prospective_search=[pin(D/'search/freeze-v1.json'),pin(D/'search/feedback-v1.json'),pin('campaign-code/theory426/trajectory/manifest-v1.json')],source_mechanisms=[pin(D/'source-context-v1.json'),pin(D/'source-application-updates-v1.json')],successor_primary_frontier=(D/'successor-primary-frontier-v1.txt').read_text(),successor_headers=read('campaign-code/theory426/root/successor-headers-v1.json'))
+print(json.dumps(put('closure-admission-v1.json',a)))

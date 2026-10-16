@@ -1,0 +1,2205 @@
+PAGE 1
+Computing period matrices and the Abel-Jacobi map of
+superelliptic curves
+Pascal Molin ∗, Christian Neurohr †
+September 2017
+Abstract
+We present an algorithm for the computation of period matrices and the Abel-Jacobi map
+of complex superelliptic curves given by an equationym = f (x). It relies on rigorous numerical
+integration of diﬀerentials between Weierstrass points, which is done using Gauss method if
+the curve is hyperelliptic (m = 2 ) or the Double-Exponential method. The algorithm is
+implemented and makes it possible to reach thousands of digits accuracy even on large genus
+curves.
+1 Introduction
+The Abel-Jacobi map links a complex curve to a complex torus. In particular the matrix of periods
+allows to deﬁne the Riemann theta function of the curve, which is an object of central interest in
+mathematics and physics: let us mention the theory of abelian functions or integration of partial
+diﬀerential equations.
+In the context of cryptography and number theory, periods also appear in the BSD conjecture
+or as a tool to identify isogenies or to ﬁnd curves having prescribed complex multiplication [25]. For
+such diophantine applications, it is necessary to compute integrals to large precision (say thousand
+digits) and to have rigorous results.
+1.1 Existing algorithms and implementations
+For genus 1 and 2, methods based on isogenies (AGM [8], Richelot [4], Borchardt mean [16])
+make it possible to compute periods to arbitrary precision in almost linear time. However, these
+techniques scale very badly when the genus grows.
+For modular curves, the modular symbols machinery and termwise integration of expansions
+of modular forms give excellent algorithms [18, §3.2].
+For hyperelliptic curves of arbitrary genus, the Magma implementation due to van Wamelen [25]
+computesperiodmatricesandtheAbel-Jacobimap. However, itislimitedintermsofprecision(less
+than 2000 digits) and some bugs are experienced on certain conﬁgurations of branch points. The
+shortcomings of this implementation motivated our work. Using a diﬀerent strategy (integration
+along a tree instead of around Voronoi cells) we obtain a much faster, more reliable algorithm and
+rigorous results.
+For general algebraic curves, there is an implementation in Maple due to Deconinck and van
+Hoeij [9]. We found that this package is not suitable for high precision purposes.
+We also mention the Matlab implementations due to Frauendiener and Klein for hyperelliptic
+curves [10] and for general algebraic curves [11].
+Moreover, there is an implementation available in Sage (since version 8.0) due to Nils Bruin
+and Alexandre Zotine that generalizes van Wamelen’s approach for hyperelliptic curves to general
+algebraic curves.
+∗IMJ-PRG & Université Paris 7, 8 place Aurélie Nemours, 75013 Paris – France
+molin@math.univ-paris-diderot.fr
+†Carl von Ossietzky Universität Oldenburg, Institut für Mathematik, 26129 Oldenburg – Germany
+neurohrchristian@googlemail.com
+1
+PAGE 2
+1.2 Main result
+This paper addresses the problem of computing period matrices and the Abel-Jacobi map of
+algebraic curves given by an aﬃne equation of the form (see Deﬁnition 3.1)
+ym =f(x), m> 1,f ∈ C[x] separable of degreedeg(f) =n≥ 3.
+They generalize hyperelliptic curves and we refer to them assuperelliptic curves.
+We take advantage of their speciﬁc geometry to obtain the following (see Theorem 8.1)
+Theorem 1.1. LetC be a superelliptic curve of genusg deﬁned by an equationym =f(x) where
+f is separable of degreen. We can compute a basis of the period lattice to precisionD using
+O(n(g + logD)(g +D)2 log2+ε(g +D)) binary operations,
+whereε> 0 is chosen so that the multiplication of precisionD numbers has complexityO(D log1+εD)
+and the implied constant depends on the conﬁguration of complex roots off1.
+There is no clear deﬁnition of superelliptic curves in the literature and some authors will allow
+f to be non-separable in their deﬁnition. In this paper, we rely on the fact thatf has no multiple
+roots in several places. This restriction could be removed though, this is discussed in Section
+10.2.1.
+1.3 Rigorous implementation
+The algorithm has been implemented in C using the Arb library [12]. This system represents a
+complex number as a ﬂoating point approximation plus an error bound, and automatically takes
+into account all precision loss occurring through the execution of the program. With this model we
+can certify the accuracy of the numerical results of our algorithm (up to human or even compiler
+errors, as usual).
+Another implementation has been done in Magma [3]. Both are publicly available on github at
+https://github.com/pascalmolin/hcperiods [21].
+1.4 Interface with the LMFDB
+Having rigorous period matrices is a valuable input for the methods developed by Costa et al. [7]
+to compute endormorphism rings of Jacobians of hyperelliptic curves. During a meeting aimed at
+expanding the ‘L-functions and modular forms database’ [17, LMFDB] to include genus3 curves,
+the Magma implementation of our algorithm was incorporated in their framework to successfully
+computetheendomorphismringsofJacobiansof 67, 879hyperellipticcurvesofgenus 3, andconﬁrm
+those of the66, 158 genus 2 curves that are currently in the database (see [2, LMFDB]).
+For these applications big period matrices were computed to300 digits precision.
+1.5 Structure of the paper
+In Section 2 we brieﬂy review the objects we are interested in, namely period matrices and the Abel-
+Jacobi map of nice algebraic curves. The ingredients to obtain these objects, a basis of holomorphic
+diﬀerentials and a homology basis, are made explicit in the case of superelliptic curves in Section 3.
+We give formulas for the computation of periods in Section 4 and explain how to obtain from them
+the standard period matrices using symplectic reduction. In Section 5 we give explicit formulas
+for the intersection numbers of our homology basis. For numerical integration we employ two
+diﬀerent integration schemes that are explained in Section 6: the double-exponential integration
+and (in the case of hyperelliptic curves) Gauss-Chebychev integration. The actual computation of
+the Abel-Jacobi map is explained in detail in Section 7. In Section 8 we analyze the complexity
+of our algorithm and share some insights on the implementation. Section 9 contains some tables
+with running times to demonstrate the performance of the code. Finally, in Section 10 we conclude
+with an outlook on what can be done in the future.
+1In this work it involves a factor 1/r ≤ max⏐⏐⏐ x−yx−z⏐⏐⏐ for x, y, z roots of f (see Lemma 6.2). Note that this
+dependency can be weakened as discussed in Section 8.5.4.
+2
+PAGE 3
+1.6 Acknowledgements
+The ﬁrst author wants to thank the crypto team at Inria Nancy, where a ﬁrst version of this
+work was carried out in the case of hyperelliptic curves. He also acknowledges the support from
+Partenariat Hubert Curien under grant 35487PL.
+The second author wants to thank Steﬀen Müller and Florian Hess for helpful discussions.
+Moreover, he acknowledges the support from DAAD under grant 57212102.
+2 The Abel-Jacobi map
+We recall, without proof, the main objects we are interested in, and which will become completely
+explicit in the case of superelliptic curves. The exposition follows that of [24, Section 2].
+2.1 Deﬁnition
+LetC be a smooth irreducible projective curve of genusg >0. Its space of holomorphic diﬀerentials
+Ω1C has dimensiong; let us ﬁx a basisω1,...ω g and denote by¯ω the vector (ω1,...ω g).
+For any two pointsP,Q ∈ Cwe can consider the vector integral
+Q
+P ¯ω ∈ Cg, whose value
+depends on the chosen path fromP to Q.
+In fact, the integral depends on the path up to homology, so we introduce theperiod latticeof
+C
+Λ =
+{∫
+γ
+ωj,γ ∈H1(C, Z)
+}
+⊂ Cg,
+where H1(C, Z)∼= Z2g is the ﬁrst homology group of the curve.
+Now the integral
+P,Q↦→
+∫ Q
+P
+¯ω∈ Cg/Λ
+is well deﬁned, and the deﬁnition can be extended by linearity to the group of degree zero divisors
+Div0(C) ={∑aiPi,ai∈ Z,∑ai = 0}.
+The Abel-Jacobi theorem states that one obtains a surjective map whose kernel is formed by
+the set Prin0(C) of divisors of functions, so that the integration provides an explicit isomorphism
+A :
+{
+Jac(C) = Div0(C)/ Prin0(C) −→ Cg/Λ∑
+i[Qi−Pi] ↦→ ∑kQiPi ¯ω mod Λ
+between the Jacobian variety and the complex torus.
+2.2 Explicit basis and standard matrices
+Let us choose a symplectic basis ofH1(C, Z), that is two families of cyclesαi, βj for 1≤i,j ≤g
+such that the intersections satisfy
+(αi◦βj) =δi,j,
+the other intersections all being zero.
+We deﬁne the period matrices on those cycles
+ΩA =
+(∫
+αj
+ωi
+(
+1≤i,j≤g
+and ΩB =
+(∫
+βj
+ωi
+(
+1≤i,j≤g
+and call the concatenated matrix
+Ω = (ΩA, ΩB)∈ Cg×2g
+such that Λ = ΩZ2g a big period matrix.
+If one takes as basis of diﬀerentials the dual basis of the cyclesαj, the matrix becomes
+Ω−1A Ω = (Ig,τ ),
+where τ = Ω−1A ΩB∈ Cg×g, called asmall period matrix, is in the Siegel spaceHg of symmetric
+matrices with positive deﬁnite imaginary part.
+3
+PAGE 4
+3 Superelliptic curves
+3.1 Deﬁnition & properties
+Deﬁnition 3.1. In this paper, a superelliptic curveC over C is a smooth projective curve that
+has an aﬃne model given by an equation of the form
+Caﬀ : ym =f(x) =cf·
+n
+k=1
+(x−xk), (1)
+where m > 1 and f ∈ C[x] is separable of degree n≥ 3. Note that we do not assume that
+gcd(m,n ) = 1.
+There areδ = gcd(m,n ) pointsP (1)∞ ,...,P (δ)∞ ∈C at inﬁnity, that behave diﬀerently depending
+onm andn (see [22, §1] for details). In particular,∞∈ P1C is a branch point forδ⁄=m. Thus, we
+introduce the set of ﬁnite branch pointsX ={x1,...,x n} as well as the set of all branch points
+ˆX =
+{
+X∪{∞} ifm ∤d,
+X otherwise. (2)
+The ramiﬁcation indices at the branch points are given byex = m for allx∈ X and e∞ = mδ .
+Using the Riemann-Hurwitz formula, we obtain the genus ofC as
+g = 12((m− 1)(n− 1)−δ + 1). (3)
+We denote the corresponding ﬁnite ramiﬁcation pointsPk = (xk, 0)∈C for k = 1,...,n .
+Remark 3.2. Without loss of generality we may assumecf = 1 (if not, apply the transformation
+(x,y )↦→ (x, m
+√cfy)).
+Remark 3.3. For any
+(a b
+c d
+{
+∈ PSL(2, C), the Moebius transformφ : u↦→ au+bcu+d is an automor-
+phism of P1. By a change of coordinatex = φ(u) we obtain a diﬀerent model ofC given by the
+equation
+˜vm = ˜f(u)
+where ˜f(u) =f(φ(u))(cu +d)𝓁m and v =y(cu +d)𝓁 for the smallest value𝓁 such that𝓁m≥n.
+If the curve was singular at inﬁnity, the singularity is moved tou =−d/c in the new model.
+This happens whenδ <m (so that𝓁m>n ).
+Whenδ =m we may apply such a transformation to improve the conﬁguration of aﬃne branch
+points.
+3.2 Complex roots and branches of the curve
+3.2.1 The complex m-th root
+Working over the complex numbers we encounter several multi-valued functions which we will
+brieﬂy discuss here. Closely related to superelliptic curves overC is the complexm-th root. Before
+specifying a branch it is a multi-valued functionym =xthat deﬁnes anm-sheeted Riemann surface,
+whose only branch points are atx = 0,∞, and these are totally ramiﬁed.
+Forx∈ C, it is natural and computationally convenient to use theprincipal branchof them-th
+root m√x deﬁned by
+−πm < arg( m√x)≤ πm
+which has a branch cut along the negative real axis]−∞, 0]. Crossing it in positive orientation
+corresponds to multiplication by the primitivem-th root of unity
+ζ :=ζm :=e
+2πi
+m .
+on the surface. In particular, the monodromy atx = 0 is cyclic of orderm.
+4
+PAGE 5
+3.2.2 The Riemann surface
+For an introduction to the theory of Riemann surfaces, algebraic curves and holomorphic covering
+maps we recommend [19].
+Over C we can identify the curveC with the compact Riemann surfaceC(C). Since our deﬁning
+equation has the nice formym = nk=1(x−xk) it is compelling to do all computations in the
+x-plane. We denote byprx :C→ P1C the corresponding smooth cyclic branched covering of degree
+m of the projective line that is deﬁned by thex-coordinate.
+There arem possibilities to lift a path inx-plane toC(C) using analytic continuation, which
+is crucial for the integration of diﬀerentials onC. Due to the cyclic structure ofC, these lifts are
+related in a convenient way:
+We call abranch ofC a functiony(x) such thaty(x)m = f(x) for allx∈ C. At everyx, the
+branches ofC only diﬀer by a factorζl for somel∈{ 0,...,m − 1}. Thus, following a path, it is
+suﬃcient to knowone branch that is analytic in a suitable neighborhood. In the next paragraph,
+we will introduce locally analytic branches very explicitly.
+We obtain an ordering of the sheets relative to the analytic branches ofC by imposing that
+multiplication byζ, i.e. applying the map(x,y (x))↦→ (x,ζy (x)), corresponds to moving one sheet
+up on the Riemann surface.
+The local monodromy of the coveringprx is cyclic of orderm and equal for allxk∈ X and
+the monodromy group is, up to conjugation, the cyclic groupCm. This makes it possible to ﬁnd
+explicit generators for the homology groupH1(C, Z) without specifying a base point, as shown in
+§3.3.
+3.2.3 Locally analytic branches
+In order to integrate diﬀerential forms onC it is suﬃcient to be able to followone explicit analytic
+continuation ofy along a path joining two branch pointsa,b∈X.
+One could of course consider theprincipal branchof the curve
+y(x) =
+m
+√
+f(x),
+but this is not a good model to compute with: it has discontinuities along the curvesf−1(]−∞, 0]),
+all wandering around thex-plane in an unpredictable way (see Figure 1a). These are thebranch
+cuts of y(x), crossing them in positive direction requires multiplying byζ in order to follow an
+analytic continuation.
+A better option is to split the product as follows: assume that (a,b ) = (−1, 1). Then the
+function
+y(x) =
+
+xk∈X
+m√x−xk
+has n branch cuts parallel to the real line (see Figure 1b). However, one of them lies exactly on
+the interval [−1, 1] we are interested in. We work around this by taking the branch cut towards
++∞ for each branch pointxk with positive real part, writing
+y(x) =e
+iπr+
+m
+
+Re(xk)≤0
+m√x−xk 
+Re(xk)>0
+m√xk−x,
+where r+ is the number of points with positive real part.
+(a) principal branch
+-1 1 (b) product
+a
+b (c) ya,b
+Figure 1: Branch cuts of diﬀerentm-th roots.
+5
+PAGE 6
+In general we proceed in the same way: For branch pointsa,b∈X we consider the aﬃne linear
+transformation
+xa,b :u↦→ b−a2 (u + b +ab−a{,
+which maps [−1, 1] to the complex line segment[a,b ], and denote the inverse map by
+ua,b :x↦→ 2x−a−bb−a .
+We split the image of the branch points underua,b into the following subsets
+{ua,b(x),x∈X} ={−1, 1}∪ U+∪U−, (4)
+where points inU+ (resp. U−) have strictly positive (resp. non-positive) real part.
+Then the product
+˜ya,b(u) =
+
+uk∈U−
+m√u−uk 
+uk∈U +
+m√uk−u (5)
+is holomorphic on a neighborhoodεa,b of [−1, 1] which we can take as an ellipse2 containing no
+point uk∈U−∪U+, while the term corresponding toa,b
+m
+√
+1−u2
+has two branch cuts]−∞,−1] and [1,∞[, and is holomorphic on the complementU of these cuts.
+We can now deﬁne a branch of the curve
+ya,b(x) =Ca,b˜ya,b(ua,b(x))
+m
+∑
+1−ua,b(x)2 (6)
+by settingr = 1 + #U+ mod 2 and choosing3 the constant
+Ca,b =
+(b−a
+2
+{n
+m
+e
+πi
+mr (7)
+such thatya,b(x)m =f(x).
+The functionya,b(x) has n branch cuts all parallel to[a,b ] in outward direction and is holo-
+morphic inside ]a,b [ (see Figure 1c).
+More precisely, Va,b = xa,b(εa,b\ U), is an ellipse-shaped neighborhood of ]a,b [ with two
+segments removed (see Figure 2) on which the local branchya,b is well deﬁned and holomorphic.
+a bVa,b
+Figure 2: Holomorphic neighborhood ofya,b.
+We sum up the properties of these local branches:
+Proposition 3.4. Leta,b∈X be branch points such thatX\ ]a,b [ = ∅. Then, with the notation
+as above, the functions˜ya,b (5) and ya,b (6) satisfy
+• ˜ya,b is holomorphic and does not vanish onεa,b,
+• ya,b(x) =Ca,b˜ya,b(ua,b(x)) m
+√
+1−ua,b(x)2 is holomorphic onVa,b,
+• ya,b(x)m =f(x) for allx∈ C,
+• ya,b(x),ζya,b(x),...,ζ m−1ya,b(x) are them diﬀerent analytic continuations ofy on Va,b.
+Moreover, we can assume that forx∈ Va,b, applying the map(x,ya,b(x))↦→ (x,ζlya,b(x)) corre-
+sponds to moving upl∈ Z/mZ sheets on the Riemann surface.
+2we will exhibit such a neighborhood in Section 6.2
+3any choice of them-th root is valid here
+6
+PAGE 7
+3.3 Cycles and homology
+For us, acycle onC is a smooth oriented closed path inπ1(C). For simplicity we identify all cycles
+with their homology classes inH1(C, Z) =π1(C)/[π1(C),π 1(C)].
+In the following we present an explicit generating set ofH1(C, Z) that relies on the locally
+analytic branchesya,b as deﬁned in (6) and the superelliptic structure ofC.
+Let a,b∈X be branch points such thatX\]a,b [= ∅, where [a,b ] is the oriented line segment
+connecting a and b.
+By Proposition 3.4 the lifts of[a,b ] toC are given by
+γ(l)[a,b] ={(x,ζlya,b(x))|x∈ [a,b ]}, l ∈ Z/mZ.
+Similarly, we obtain lifts of[b,a ] by reversing the orientation ofγ(l)[a,b]. We denote
+−γ(l)[a,b] ={(x,ζlya,b(x))|x∈ [b,a ]}, l ∈ Z/mZ.
+These are smooth oriented paths that connectPa = (a, 0) and Pb = (b, 0) onC. We obtain cycles
+by concatenating these lifts in the following way:
+γ(l)a,b =γ(l)[a,b]∪−γ(l+1)[a,b] ∈π1(C). (8)
+Deﬁnition 3.5 (Elementary cycles). We sayγa,b = γ(0)a,b is an elementary cycle and callγ(l)a,b its
+shifts for l∈ Z/mZ.
+In π1(C) shifts of elementary cycles are homotopic to cycles that encirclea in negative andb
+in positive orientation, once each and do not encircle any other branch point. This is possible
+because we can always ﬁnd an open neighborhoodV of [a,b ] such thatV\X ={a,b} and thus
+the homotopy class of a cycle is not changed by deformations withinV. By deﬁnition ofya,b the
+branch cuts at the end points are outward and parallel to[a,b ]. Thus, we have the following useful
+visualizations ofγ(l)a,b onC:
+a b ∼ a b
+Figure 3: Homotopic representations of a cycleγ(l)a,b.
+As it turns out, we do not need all elementary cycles and their shifts to generateH1(C, Z), but
+only those that correspond to edges in aspanning tree, that is a subsetE∈ X×X of directed
+edges (a,b ) such that all branch points are connected without producing any cycle. It must contain
+exactly n− 1 edges. The actual tree will be chosen in §4.3 in order to minimize the complexity of
+numerical integration.
+For an edgee = (a,b )∈E, we denote byγ(l)e the shifts of the corresponding elementary cycle
+γa,b.
+Theorem 3.6. Let E be a spanning tree for the branch points X. The set of cycles Γ ={
+γ(l)e | 0≤l<m − 1,e∈E} generatesH1(C, Z).
+Proof. Denote byαa∈ π1(P1\ ˆX) a closed path that encircles the branch pointa∈ ˆX exactly
+once. Then, due to the relation1 =a∈ ˆXαa, π1(P1\ ˆX) is freely generated by{αa}a∈X, i.e. in
+the caseδ⁄=m we can omitα∞.
+7
+PAGE 8
+Since our covering is cyclic, we have thatπ1(C\ prx−1( ˆX))∼= ker(π1(P1\ ˆX) Φ−→Aut(C\ prx−1( ˆX)))
+where Aut(C\ prx−1( ˆX))∼= Cm⊂ Sm and Φ(αa) is cyclic of orderm for alla∈ X. Hence, for
+every wordα =αs11 ...α snn ∈π1(P1\ ˆX) we have thatα∈ ker(Φ)⇔∑ni=1si≡ 0 modm.
+We now claim thatπ1(C\ prx−1( ˆX)) =⟨α−sa αsb,αma |s∈ Z,a,b ∈X⟩ and prove this by induction
+on n: for α = αs11 , m divides s1 and therefore α is generated by αm1 . For n > 1 we write
+α =αs11 ...α snn = (αs11 ...α sn−1+snn−1 )(α−snn−1αsnn ).
+We obtain the fundamental group ofC as π1(C)∼= π1(C\ prx−1( ˆX))/⟨αeaa | a∈ ˆX⟩, which is
+generated by{α−sa αsb|s∈ Z/mZ,a,b ∈X}.
+All branch pointsa,b ∈ X are connected by a path(a,v 1,...,v t,b ) in the spanning tree, so we
+can writeα−sa αsb = (α−sa αsv1)(α−sv1αsv2)... (α−svt−1αsvt)(α−svt αsb) and hence we have that{α−sa αsb|s∈
+Z/mZ, (a,b )∈E} generates π1(C) and thereforeH1(C, Z).
+If we choose basepointsp0∈ P1\ ˆX for π1(P1\ ˆX) and P0∈ prx−1(p0) for π1(C\ prx−1( ˆX)) and
+π1(C)respectively, then, depending on the choice ofP0, for alle = (a,b )∈E there existsl0∈ Z/mZ
+such thatγ(l0)e is homotopic toα−1a αb in π1(C,P 0). In H1(C, Z) we have thatα−sa αsb = (α−1a αb)s,
+so we obtain the other powers by concatenating the shiftss−1l=0 γ(l0+l)e = (α−1a αb)s. This implies
+1 =m−1l=0 γ(l0+l)e =m−1l=0 γ(l)e and
+{α−sa αsb|s∈ Z/mZ}⊂⟨ γ(l)e | 0≤l<m − 1⟩,
+and thereforeH1(C, Z) =⟨Γ⟩.
+Remark 3.7. • Forδ = 1, we have that#Γ = (m− 1)(n− 1) = 2g. Therefore, Γ is a basis for
+H1(C, Z) in that case.
+• In the caseδ =m, the point at inﬁnity is not a branch point. Leaving out one ﬁnite branch
+point in the spanning tree results in onlyn− 2 edges. Hence, we easily ﬁnd a subsetΓ′⊂ Γ
+such that #Γ′ = (m− 1)(n− 2) = 2g and Γ′ is a basis forH1(C, Z).
+3.4 Diﬀerential forms
+The computation of the period matrix and the Abel-Jacobi map requires a basis ofΩ1C as a C-
+vector space. In this section we provide a basis that only depends onm and n and is suitable for
+numerical integration.
+Among the meromorphic diﬀerentials
+Wmer ={ωi,j}1≤i≤n−1,
+1≤j≤m−1
+with ωi,j = xi−1dxyj ,
+there are exactly g that are holomorphic and they can be found by imposing a simple combi-
+natorial condition oni and j. The following proposition is basically a more general version of
+[22, Proposition 2].
+Proposition 3.8. Letδ = gcd(m,n ). The following diﬀerentials form aC-basis of Ω1C:
+W ={ωi,j∈W mer|−mi +jn−δ≥ 0}
+Proof. First we show that the diﬀerentials inW are holomorphic. Letωi,j =xi−1y−jdx∈W mer.
+We write down the relevant divisors
+div(x) =
+m∑
+k=1
+(
+0,ζk m
+√
+f(0)
+{
+− mδ ·
+δ∑
+l=1
+P (l)∞,
+div(y) =
+n∑
+k=1
+Pk− nδ·
+δ∑
+l=1
+P (l)∞,
+div(dx) = (m− 1)
+n∑
+k=1
+Pk−
+(m
+δ + 1
+{
+·
+δ∑
+l=1
+P (l)∞.
+8
+PAGE 9
+Putting together the information, forP∈C lying overx0∈ P1C, we obtain
+vP (ωi,j) = (i− 1)vP (x) +vP (dx)−jvP (y) =
+⌋
+}
+
+≥ 0 ifx0⁄=xk,∞,
+m− 1−j≥ 0 ifx0 =xk,
+(−mi−δ+jn)
+δ ifx0 =∞.
+(9)
+We conclude:ωi,j∈W mer is holomorphic if and only ifωi,j∈W .
+Since the diﬀerentials inW are clearly C-linearly independent, it remains to show that there are
+enough of them, i.e.#W =g.
+Counting the elements inW corresponds to counting lattice points(i,j )∈ Z2 in the trapezoid
+given by the faces
+1≤i≤n− 1,
+1≤j≤m− 1,
+i≤ nmj− δm.
+j
+i
+1 2 3 4 5 6 7
+1
+2
+3
+Figure 4: The points below the line correspond to holomorphic diﬀerentials. Illustrated is the case
+n = 4,m = 8, and thusg = 9.
+Summing over the vertical lines of the trapezoid (see Figure 4), we ﬁnd the following formula
+that counts the points.
+#W =
+m−1∑
+j=1
+⌊n
+mj− δm⌋ = m−1∑j=1 nj−δ−rjm = nm m−1∑j=1 j− m− 1m δ− 1m m−1∑j=1 rj, (10)
+where rj =nj−δ modm.
+The desired equality#W = 12((n− 1)(m− 1)−δ + 1) =g immediately follows from
+Lemma 3.9.
+m−1∑
+j=1
+rj = 12(m2− (δ + 2)m + 2δ).
+Proof. Let l := mδ . First we note thatrj =rj+l:
+rj+l =n(j +l)−δ modm =nj + nδm−δ modm =nj−δ modm =rj,
+and hence
+m−1∑
+j=1
+rj =δ·
+l∑
+j=1
+rj−rm =δ·
+l∑
+j=1
+rj− (−δ +m). (11)
+9
+PAGE 10
+Furthermore,rj can be written as a multiple ofδ:
+rj =δ
+(n
+δj− 1
+{
+modm.
+From gcd(nδ,l ) = 1 we conclude{nδj− 1 modl| 1≤j≤l} ={0,...,l − 1}. Therefore,
+l∑
+j=1
+rj =
+l−1∑
+j=0
+δj =δ· l(l− 1)2 , (12)
+and thus (11) and (12) imply
+m−1∑
+j=1
+rj =δ·
+l∑
+j=1
+rj +δ−m =δ2· l(l− 1)2 +δ−m = 12(m2− (δ + 2)m + 2δ).
+Remark 3.10.
+• Note that from (9) it follows that the meromorphic diﬀerentials inWmer are homolorphic at
+all ﬁnite points.
+• In practice we order the diﬀerentials inW lexicographically byj,i:
+ωi,j <ω ˜i,˜j iﬀ. j <˜j or (j = ˜j and i< ˜i).
+4 Strategy for the period matrix
+In this section we present our strategy to obtain period matricesΩΓ, ΩA, ΩB and τ as deﬁned in
+§2.2. Although this paper is not restricted to the casegcd(m,n ) = 1, we will brieﬂy assume it in
+this paragraph to simplify notation.
+The main ingredients were already described in Section 3: we integrate the holomorphic diﬀer-
+entials inW (§3.4) over the cycles inΓ (§3.3) using numerical integration (§6.1), which results in
+a period matrix (§4.1)
+ΩΓ =
+(∫
+γ
+ω
+{
+ω∈W,
+γ∈Γ
+∈ Cg×2g.
+The matrices ΩA and ΩB require a symplectic basis ofH1(C, Z). So, we compute the intersection
+pairing on Γ, as explained in Section 5, which results in a intersection matrixKΓ∈ Z2g×2g. After
+computing a symplectic base changeS∈ GL(Z, 2g) for KΓ (§4.4), we obtain a big period matrix
+(ΩA, ΩB) = ΩΓS, (13)
+and ﬁnally a small period matrix in the Siegel upper half-space
+τ = Ω−1A ΩB∈ Hg. (14)
+4.1 Periods of elementary cycles
+The following theorem provides a formula for computing the periods of the curve. It relates
+integration of diﬀerential forms on the curve to numerical integration inC.
+Note that the statement is true for all diﬀerentials inWmer, not just the holomorphic ones. We
+continue to use the notation from Section 3.
+Theorem 4.1.Letγ(l)e ∈ Γ be a shift of an elementary cycle corresponding to an edgee = (a,b )∈
+E. Then, for all diﬀerentialsωi,j∈W mer, we have
+∫
+γ(l)e
+ωi,j =ζ−lj(1−ζ−j)C−ja,b
+(b−a
+2
+{i∫ 1
+−1
+ϕi,j(u)
+(1−u2) jm du, (15)
+10
+PAGE 11
+where
+ϕi,j =
+(
+u + b +ab−a{i−1 ˜ya,b(u)−j
+is holomorphic in a neighbourhoodϵa,b of [−1, 1].
+Proof. By the deﬁnition in (8) we can writeγ(l)e = γ(l)[a,b]∪γ(l+1)[b,a] . Hence we split up the integral
+and compute
+∫
+γ(l)[a,b]
+ωi,j =
+∫
+γ(l)[a,b]
+xi−1
+yj dx =ζ−lj
+∫ b
+a
+xi−1
+ya,b(x)j dx
+=ζ−ljC−ja,b
+∫ b
+a
+xi−1
+˜ya,b(ua,b(x))j(1−ua,b(x)2) jm dx.
+Applying the transformationx↦→xa,b(u) introduces the derivativedx =
+(b−a
+2
+{
+du yields
+∫
+γ(l)[a,b]
+ωi,j =ζ−ljC−ja,b
+(b−a
+2
+{∫ 1
+−1
+xa,b(u)i−1
+˜ya,b(u)j(1−u2) jm du
+=ζ−ljC−ja,b
+(b−a
+2
+{i∫ 1
+−1
+(
+u + b+ab−a
+{i−1
+˜ya,b(u)j(1−u2) jm du
+Similarly, we obtain ∫
+γ(l+1)[b,a]
+wi,j =−ζ−j
+∫
+γ(l)[a,b]
+wi,j.
+By Proposition 3.4, ˜ya,b is holomorphic and has no zero onϵa,b, therefore
+ϕi,j =
+(
+u + b+ab−a
+{i−1
+˜ya,b(u)−j is holomorphic onϵa,b.
+4.2 Numerical integration
+In order to compute a period matrixΩΓ the only integrals that have to be numerically evaluated
+are theelementary integrals ∫ 1
+−1
+ϕi,j(u)
+(1−u2) jm du (16)
+for allωi,j∈W and e∈E. By Theorem 4.1, all the periods inΩΓ are then obtained by multipli-
+cation of elementary integrals with constants.
+As explained in §8.4.2, the actual computations will be done on integrals of the form
+Ia,b(i,j ) =
+∫ 1
+−1
+ui−1du
+(1−u2) jm ˜ya,b(u)j (17)
+(that is, replacing(u + b+ab−a)i−1 byui−1 in the numerator ofϕi,j), the value of elementary integrals
+being recovered by the polynomial shift
+∫ 1
+−1
+ϕi,j(u)
+(1−u2) jm du =
+i−1∑
+l=0
+(i− 1
+l
+{(b +a
+b−a
+{i−1−l
+Ia,b(l,j ). (18)
+The rigorous numerical evaluation of (17) is addressed in Section 6: for any edge(a,b ), Theo-
+rems 6.3 and 6.9 provide explicit schemes allowing to attain any prescribed precision.
+4.3 Minimal spanning tree
+From the a priori analysis of all numerical integralsIa,b along the interval [a,b ], we choose an
+optimal set of edges forming a spanning tree as follows:
+• Consider the complete graph on the set of ﬁnite branch pointsG′ = (X,E′) where E′ =
+{(a,b )|a,b∈X}.
+11
+PAGE 12
+• Each edgee = (a,b )∈ E′ gets assigned a capacityre that indicates the cost of numerical
+integration along the interval[a,b ].
+• Apply a standard ‘maximal-ﬂow’ algorithm from graph theory, based on a greedy approach.
+This results in a spanning treeG = (X,E ), whereE⊂E′ contains then− 1 best edges for
+integration that connect all vertices without producing cycles.
+Note that the integration process is most favourable between branch points that are far away
+from the others (this notion is made explicit in Section 6).
+4.4 Symplectic basis
+By deﬁnition, a big period matrix (ΩA, ΩB) requires integration along a symplectic basis of
+H1(C, Z). In §3.3 we gave a generating setΓ for H1(C, Z), namely
+Γ =
+{
+γ(l)e | 0≤l<m − 1,e∈E},
+where E is the spanning tree chosen above. This generating set is in general not a (symplectic)
+basis.
+We resolve this by computing the intersection pairing onΓ, that is all intersectionsγ(k)e ◦γ(l)f ∈
+{0,±1} for e,f ∈E and k,l∈{ 0,...m − 1}, as explained in Section 5.
+The resulting intersection matrixKΓ is a skew-symmetric matrix of dimension(n− 1)(m− 1)
+and has rank2g.
+Hence, we can apply an algorithm, based on [15, Theorem 18], that outputs a symplectic basis
+for KΓ over Z, i.e. a unimodular matrix base change matrixS such that
+STKΓS =J, where J =
+
+
+0 Ig 0
+−Ig 0 0
+0 0 0 δ−1
+(
+(.
+The linear combinations of periods given by the ﬁrst2g columns of ΩΓS then correspond to a
+symplectic homology basis
+(ΩA, ΩB, 0δ−1) = ΩΓS,
+whereas the lastδ− 1 columns are zero and can be ignored, as they correspond to the dependent
+cycles in Γ and contribute nothing.
+5 Intersections
+Let (a,b ) and (c,d ) be two edges of the spanning treeE. The formulas in Theorem 5.1 allow to
+compute the intersection between shifts of elementary cycles
+(
+γ(k)a,b◦γ(l)c,d
+{
+.
+Note that by construction of the spanning tree, we can restrict the analysis to intersections(
+γ(k)a,b◦γ(l)c,d
+{
+such thatc is eithera or b. Moreover, we may discard the case(a,b ) = (c,d ).
+Theorem 5.1(Intersection numbers). Let (a,b ), (c,d )∈E. The intersections of the corresponding
+cycles γ(k)a,b,γ (l)c,d∈ Γ are given by
+(
+γ(k)a,b◦γ(l)c,d
+{
+=
+⌋
+}
+
+1 if l−k≡s+ modm,
+−1 if l−k≡s− modm,
+0 otherwise,
+wheres+, s− are given by the following table, which covers all cases occurring in the algorithm
+case s+ s−
+(i) a =c and b =d 1 −1
+(ii) b =c −sb 1−sb
+(iii) a =c and ϕ> 0 1 −sa −sa
+(iv) a =c and ϕ< 0 −sa −1−sa
+(v) {a,b}\{ c,d} = ∅ no intersection
+12
+PAGE 13
+and wheresx∈ Z for x∈{a,b} is given by
+sx := 12π(ϕ +m· arg(Cc,d˜yc,d(x)Ca,b˜ya,b(x){{
+and
+ϕ = arg
+(b−a
+d−c
+{
++δb=cπ.
+Remark 5.2. Note that the intersection matrixKΓ is composed of (n− 1)2 blocks of dimension
+m−1, each block corresponding to the intersection of shifts of two elementary cycles in the spanning
+tree. It is very sparse.
+The proof of Theorem 5.1 is contained in the following exposition.
+Consider two cyclesγ(k)a,b,γ (l)c,d∈ Γ and recall from Deﬁnition 3.5 that
+γ(k)a,b ={(x,ζkya,b(x))|x∈ [a,b ]}∪{ (x,ζk+1ya,b(x))|x∈ [b,a ]},
+γ(l)c,d ={(x,ζlyc,d(x))|x∈ [c,d ]}∪{ (x,ζl+1yc,d(x))|x∈ [c,d ]},
+whereζkya,b(x),ζlyc,d(x) are branches ofC that are analytic on open setsVa,b andVc,d (see Figure
+2) respectively.
+From the deﬁnition we see thatγ(k)a,b\γ(l)c,d = ∅, whenever [a,b ]\ [c,d ] = ∅. For edges in a
+spanning tree this is equivalent to{a,b}\{ c,d} = ∅, thus proving (v).
+Henceforth, we can assume{a,b}\{ c,d}⁄ = ∅. In order to prove (i)-(iv) we have to introduce
+some machinery. Since theya,b(x),yc,d(x) are branches ofC, on the setC\X we can deﬁne the
+shifting functions(x), that takes values inZ/mZ, implicitly via
+ζs(x) = yc,d(x)ya,b(x). (19)
+Naturally, (19) extends to the other analytic branches via
+ζs(x)+l−k = ζlyc,d(x)ζkya,b(x).
+We can now deﬁne the non-empty, open set
+V :=Va,b\Vc,d⊂ C\X.
+The shifting functions(x) is well-deﬁned onV and, sinceya,b(x) and yc,d(x) are both analytic on
+V, s(x) is constant on its connected components.
+In §3.2.2 we established that multiplication of a branch byζ corresponds to moving one sheet
+up on the Riemann surface. We can interpret the value of the shifting function geometrically as
+γ(l)c,d running s(˜x) +l−k sheets aboveγ(k)a,b at a point˜x∈V.
+This can be used to determine the intersection number in the following way. The homotopy
+class of a cycle onC is not changed by deformations that avoid encircling additional branch points.
+Since V\X = ∅ we can deform the cycles homotopically (as shown in Figure 3) such that
+prx
+(
+γ(k)a,b
+{
+\ prx
+(
+γ(l)c,d
+{
+={˜x} for some ˜x∈V.
+Consequently, the cycles can at most intersect at the points in the ﬁber above˜x, i.e.
+γ(k)a,b\γ(l)c,d⊂ pr−1x (˜x).
+Note that, by deﬁnition, any cycle inΓ only runs on two neighbouring sheets, which already implies
+(
+γ(k)a,b◦γ(l)c,d
+{
+= 0, if s(˜x) +l−k⁄∈{− 1, 0, 1}.
+In the other cases we can determine the sign of possible intersections by taking into account the
+orientation of the cycles.
+13
+PAGE 14
+We continue the proof with case (i): Here we have[a,b ] = [c,d ]. Trivially,
+(
+γ(k)a,b◦γ(k)a,b
+{
+= 0
+holds. For k⁄= l we deform the cycles such that they only intersect above˜x = b+a2 ∈ Va,b = V.
+We easily see thats(˜x) = 0 and therefores(˜x) +l−k = l−k. The remaining non-trivial cases
+(l = k± 1), are shown in Figure 5 below where the cyclesγ(k)a,b (black), γ(k+1)a,b (red) andγ(k−1)a,b
+(green) are illustrated.
++1
+a pr−1x (˜x) b
+−1
+Figure 5: Intersections of self-shifts.
+We see that, independently ofs(˜x), s+ = (k + 1)−k = 1 and s− = (k− 1)−k =−1 are as
+claimed.
+For (ii)-(iv) we have that[a,b ]\ [c,d ] ={c}, wherec is eithera or b. Unfortunately, in these
+cases s(c) is not well-deﬁned.
+Instead, we choose a point˜x∈ C\X on the bisectrix of[a,b ] and [c,d ] that is close enough to
+c such that [˜x,c [⊂V =Va,b\Vc,d (see Figure 6 below), and where
+s(˜x) = m2π arg(yc,d(˜x)ya,b(˜x){. (20)
+a bVa,b
+d
+Vb,d
+˜x a
+b
+d
+Va,b
+Va,d
+˜x
+Figure 6: The setV =Va,b\Vc,d for b =c (left) anda =c (right).
+Case (ii):
+In this case we haveb =c. Choosing ˜x on the upper bisectrix (as shown in Figure 6) and computing
+s(˜x) with (20) makes it possible to determine the intersection numbers geometrically.
+Figure 7 shows the non-trivial casess(˜x) +l−k∈{− 1, 0, 1}. There the cyclesγ(k)a,b (black),
+γ(k−s(˜x))b,d (gray),γ(k−s(˜x)+1)b,d (green) andγ(k−s(˜x)−1)b,d (red) are illustrated.
+14
+PAGE 15
+a b
+d−1
++1
+Figure 7: Intersections forb =c.
+By Lemma 5.3 (1) we haves(˜x)≡sb, which implies (as claimed)
+s+≡k−s(˜x)−k≡−sb mod m,
+s−≡k−s(˜x) + 1−k≡ 1−sb mod m.
+Case (iii):
+In this case we havea =c. We choose˜x on the inner bisectrix (as shown in Figure 6) and compute
+s(˜x) with (20).
+Forϕ = arg
+(
+b−a
+d−a
+{
+> 0, the non trivial cases, i.e.s(˜x) +l−k∈{− 1, 0, 1}, are shown in Figure
+8 We illustrate the cyclesγ(k)a,b (black),γ(k−s(˜x))a,d (gray),γ(k−s(˜x)+1)a,d (green) andγ(k−s(˜x)−1)a,d (red).
+15
+PAGE 16
+−1
++1 a
+b
+d
+Figure 8: Intersections fora =c and ϕ> 0.
+Lemma 5.3 (2) gives uss(˜x)≡sa, which implies (as claimed forϕ> 0)
+s+ =k−s(˜x) + 1−k≡ 1−sa mod m,
+s− =k−s(˜x)−k≡−sa mod m.
+Case (iv):
+When ϕ <0 we can use the antisymmetry of the intersection pairing to fall back to case (iii) by
+looking the intersection of the swapped cycles
+(
+γ(k)a,b◦γ(l)a,d
+{
+=−
+(
+γ(l)a,d◦γ(k)a,b
+{
+.
+The intersection on the right is then determined by case (iii) with the quantitiesϕ′ =−ϕ >0,
+s′a =−sa and s′± =s∓.
+Alternatively, we can see this directly from the picture: if we mirror Figure 8 at the horizontal
+line througha we are in case (iv). There, the intersection is positive ifγ(k)a,b and γ(l)a,d start on the
+same sheet and negative ifγ(l)a,d starts one sheet belowγ(k)a,b.
+Lemma 5.3. With the choices made in the proof of Theorem 5.1 the following statements hold
+(1) s(˜x)≡sb modm in case(ii),
+(2) s(˜x)≡sa modm in the case(iii).
+Proof. Starting from equation (20), for allx∈ C\X we have
+s(x) = m2π arg(yc,d(x)ya,b(x){≡ m2π(arg((1−uc,d(x)2) 1m(1−ua,b(x)2) 1m( + arg(Cc,d˜yc,d(x)Ca,b˜ya,b(x){(
+≡ 12π (arg(1 +uc,d(x)) + arg(1−uc,d(x))− arg(1 +ua,b(x))− arg(1−ua,b(x)))
++ m2π(arg(Cc,d˜yc,d(x)Ca,b˜ya,b(x){{ mod m.
+In case (ii) we haveb =c and denoteϕ0 = arg
+(
+b−a
+d−b
+{
+. Then, we can parametrize all points˜x⁄=b
+on the upper bisectrix of[a,b ] and [a,d ] (see Figure 6) via
+˜x =xb,d(−1 +t exp(i(π +ϕ0)/2)) as well as
+˜x =xa,b(1−t exp(−i(π +ϕ0)/2))
+for somet> 0, wherexb,d and xa,b are deﬁned as in (3.2.3). Therefore,
+arg(1 +ub,d(˜x)) = π +ϕ02 and
+arg(1−ua,b(˜x)) =−π +ϕ02 .
+16
+PAGE 17
+For ˜x chosen close enough tob we have that[˜x,b [⊂V and the shifting functions(˜x) is constant as
+˜x tends towardsb. Hence, we can compute its value at˜x as
+s(˜x)≡ 12π(π +ϕ0 + arg(1−ub,d(˜x))− arg(1 +ua,b(˜x)) +m arg(Cb,d˜yb,d(˜x)Ca,b˜ya,b(˜x){{
+≡ 12π(ϕ + arg(1−ub,d(b))− arg(1 +ua,b(b)) +m arg(Cb,d˜yb,d(b)Ca,b˜ya,b(b){{
+≡ 12π(ϕ + arg(2)− arg(2) +m arg(Cb,d˜yb,d(b)Ca,b˜ya,b(b){{≡sb mod m,
+thus proving (1).
+In the cases (iii) and (iv) we havea = c and denote ϕ = arg
+(
+b−a
+d−a
+{
+. For ϕ > 0 we can
+parametrize all points˜x⁄=a on the inner bisectrix of[a,b ] and [a,d ] (see Figure 6) via
+˜x =xa,d(−1 +t exp(iϕ/2)) as well as
+˜x =xa,b(−1 +t exp(−iϕ/2))
+for somet> 0, wherexa,d and xa,b are deﬁned as in (3.2.3). Therefore,
+arg(1 +ua,d(˜x)) = ϕ2 and
+arg(1 +ua,b(˜x)) =−ϕ2.
+As before, we let˜x tend towardsa and compute the shifting function at˜x as
+s(˜x)≡ 12π(ϕ + arg(1−ua,d(˜x))− arg(1 +ua,b(˜x)) +m arg(Ca,d˜ya,d(˜x)Ca,b˜ya,b(˜x){{
+≡ 12π(ϕ + arg(1−ua,d(a))− arg(1−ua,b(a)) +m arg(Ca,d˜ya,d(a)Ca,b˜ya,b(a){{
+≡ 12π(ϕ + arg(2)− arg(2) +m arg(Ca,d˜ya,d(a)Ca,b˜ya,b(a){{≡sa mod m.
+Remark 5.4. The intersection numbers given by Theorem 5.1 are independent of the choices of˜x
+that were made in the proof. This approach works for any˜x∈V.
+Even though the value ofs(˜x) changes, if we choose˜x in a diﬀerent connected component ofV,
+e.g. on the lower bisectrix in case (ii), the parametrization of the bisectrix and the corresponding
+arguments will change accordingly.
+6 Numerical integration
+As explained in Section 4.2, the periods of the generating cyclesγ∈ Γ are expressed in terms of
+elementary integrals (17)
+Ia,b(i,j ) =
+∫ 1
+−1
+ui−1du
+(1−u2) jm ˜ya,b(u)j
+where (a,b )∈E and ωi,j∈W . We restrict the numerical analysis to this case.
+In this section, we denote byα the value1−j/m, which is the crucial parameter for numerical
+integration. Note that α = 1/2 for hyperelliptic curves, while for general superelliptic curvesα
+ranges from 1/m to m−1m depending on the diﬀerential formωi,j considered.
+We study here two numerical integration schemes which are suitable for arbitrary precision
+computations:
+• the double-exponential change of variables is completely general [20] and its robustness allows
+to compute rigorously all integrals of periods in a very uniﬁed setting even with diﬀerent
+values ofα;
+17
+PAGE 18
+• in the special case of hyperelliptic curves however, the Gauss-Chebychev method [1, 25.4.38]
+applies and provides a better scheme (fewer and simpler integration points).
+For m > 2, the periods could also be computed using general Gauss-Jacobi integration of pa-
+rameters α,α. However, a diﬀerent scheme has to be computed for eachα and it now involves
+computing roots of general Jacobi polynomials to large accuracy, which makes it hard to compete
+with the double-exponential scheme.
+Remark 6.1. Even for hyperelliptic curves it can happen that the double exponential scheme
+outperforms Gauss-Chebychev on particular integrals. This is easy to detect in practice and we
+can always switch to the best method.
+6.1 Double-exponential integration
+Throughout this section,λ∈ [1, π2 ] is a ﬁxed parameter. By default the valueλ = π2 is a good
+choice, however smaller values may improve the constants. We will not address this issue here.
+Using the double-exponential change of variable
+u = tanh(λ sinh(t)), (21)
+the singularities of (17) at±1 are pushed to inﬁnity and the integral becomes
+Ia,b(i,j ) =
+∫
+R
+g(t)dt
+with
+g(t) = u(t)i−1
+˜ya,b(u(t))j
+λ cosh(t)
+cosh(λ sinh(t))2α.
+Let
+Zr ={tanh(λ sinh(z)),−r< Im(z)<r}
+be the image of the strip of width2r under the change of variable (21).
+Since we can compute the distance of each pointuk∈U+∪U− (see 4) to both[−1, 1] and the
+neighborhood Zr (see §8.3.2), we obtain
+Lemma 6.2.Letr∈]0, π2 [ be such thatλ sin(r)< π2 and (U+∪U−)\Zr = ∅, theng is holomorphic
+on{−r< Im(z)<r} and there exist explicitly computable constantsM1, M2 such that
+•
+⏐⏐⏐ ui−1˜ya,b(u)j⏐⏐⏐≤M1 for allu∈ [−1, 1],
+•
+⏐⏐⏐ ui−1˜ya,b(u)j⏐⏐⏐≤M2 for allu∈Zr.
+Fixing such a valuer, we also introduce the following quantities
+⌋
+}
+
+Xr = cos(r)√ π2λ sinr− 1
+B(r,α ) = 2cosr
+(
+Xr
+2
+(
+1
+cos(λ sinr)2α + 1X 2αr
+{
++ 12α sinh(Xr)2α
+{
+.
+Once we have computed the two boundsM1,M2 and the constantB(r,α ), we obtain a rigorous
+integration scheme as follows:
+Theorem 6.3. With notation as above, for allD> 0, chooseh and N such that
+⌋
+}
+
+h≤ 2πrD+log(2M2B(r,α)+e−D)
+Nh≥ asinh
+(
+D+log
+(
+22α+1M1
+α
+{
+2αλ
+{
+,
+(22)
+then ⏐⏐⏐⏐⏐Ia,b(i,j )−h N∑𝓁=−Nw𝓁 ui−1𝓁˜ya,b(u𝓁)j⏐⏐⏐⏐⏐≤e−D,
+where ⌋
+}
+
+u𝓁 = tanh(λ sinh(𝓁h)),
+w𝓁 = λ cosh(𝓁h)cosh(λ sinh(𝓁h))2α.
+18
+PAGE 19
+The proof follows the same lines as the one in [20, Thm. 2.10]: we write the Poisson formula
+on hZ for the functiong
+h
+∑
+|k|>N
+g(kh)
+/∏cehtipupleft /∏cehtipdown∏ight/∏cehtipdownleft /∏cehtipup∏ight
+eT
++h
+N∑
+k=−N
+g(kh) =
+∫
+R
+g(t)dt +
+∑
+k∈Z∗
+ˆg
+(k
+h
+{
+/∏cehtipupleft /∏cehtipdown∏ight/∏cehtipdownleft /∏cehtipup∏ight
+eQ
+and control both error termseT and eQ by Lemma 6.4 and 6.5 below. The actual parametersh
+andN follow from bounding each error bye−D/2 (the condition of Lemma 6.4 being automatically
+satisﬁed).
+Lemma 6.4(truncation error). For allN,h such that 2αλ cosh(Nh)> 1 we have
+∑
+|k|>N
+|hg(kh)|≤ 22αM1
+α exp(−2αλ sinh(Nh)).
+Proof. We bound the sum by an integral (the condition ensures the function is decreasing)
+∑
+|k|>N
+|hg(kh)|≤ 2M1
+∫ ∞
+Nh
+λ cosh(t)
+cosh(λ sinh(t))2α = 2M1
+∫ ∞
+λ sinh(Nh)
+dt
+cosh(t)2α
+≤ 22α+1M1
+∫ ∞
+λ sinh(Nh)
+e−2αtdt = 22αM1
+α e−2αλ sinh(Nh).
+Lemma 6.5(discretization error). With the current notations,
+∑
+k⁄=0
+⏐⏐⏐⏐ˆg(kh{⏐⏐⏐⏐≤ 2M2B(r,α )e2πr/h− 1 .
+Proof. We ﬁrst bound the Fourier transform by a shift of contour
+∀X >0, ˆg(±X) =e−2πXr
+∫
+R
+g(t∓ir)e−2iπtXdt
+so that ∑
+k
+⏐⏐⏐⏐ˆg(kh{⏐⏐⏐⏐≤ 2M2e2πr/h− 1∫R⏐⏐⏐⏐ λ cosh(t +ir)cosh(λ sinh(t +ir))2α⏐⏐⏐⏐ dt.
+Now the pointλ sinh(t +ir) =X(t) +iY (t) lies on the hyperbolaY 2 =λ2(sin2r + tan2rX2),
+and ⌋
+}
+
+|λ cosh(t +ir)| ≤ λ cosh(t) = X′(t)cos(r)
+|cosh(X +iY )|2 = sinh(X)2 + cos(Y )2,
+so that ∫
+R
+⏐⏐⏐⏐ λ cosh(t +ir)cosh(λ sinh(t +ir))2α⏐⏐⏐⏐ dt≤ 2cosr∫ ∞0 dX(sinh(X)2 + cos(Y )2)α.
+ForX0 = 0 we getY0 =λ sinr< π2, andYr = π2 for Xr = cos(r)∑ π2Y0− 1.
+We cut the integral atX =Xr and write
+∫ Xr
+0
+dX
+(sinh(X)2 + cos(Y )2)α≤
+∫ Xr
+0
+dX
+(X2 + cos2Y )α
+∫ ∞
+Xr
+dX
+(sinh(X)2 + cos(Y )2)α≤
+∫ ∞
+Xr
+dX
+(sinhX)2α.
+We bound the ﬁrst integral by convexity: sinceY (X) is convex andcos is concave decreasing
+for Y ≤Yr we obtain by concavity of the composition
+∀X≤Xr, cos(Y )≥ cos(Y0)
+(
+1− XXr
+{
+.
+19
+PAGE 20
+NowX2 + cos2Y ≥P2(X) where
+P2(X) =
+(
+1 + cos2(Y0)X2r {X2− 2cos2(Y0)Xr X + cos2(Y0)
+is a convex quadratic, soX↦→P2(X)−α is still convex and the integral is bounded by a trapezoid
+∫ Xr
+0
+dX
+P2(X)α≤ Xr2 (P2(0)−α +P2(Xr)−α{ = Xr2 ( 1cos(Y0)2α + 1X2αr {.
+For the second integral we usesinh(X)≥ sinh(Xr)eX−Xr to obtain
+∫ ∞
+Xr
+dX
+sinh(X)2α≤ 12α sinh(Xr)2α.
+6.2 Gauss-Chebychev integration
+In the case of hyperelliptic curves, we haveα = 12 (and j = 1) and the integral
+∫ 1
+−1
+ϕi,1(u)√
+1−u2 du
+can be eﬃciently handled by Gaussian integration with weight1/
+√
+1−u2, for which the corre-
+sponding orthogonal polynomials are Chebychev polynomials.
+In this case, the integration formula is particularly simple: there is no need to actually compute
+the Chebychev polynomials since their roots are explicitly given as cosine functions [1, 25.4.38].
+Theorem 6.6(Gauss-Chebychev integration). Letg be holomorphic around[−1, 1]. Then for all
+N, there existsξ∈]− 1, 1[ such that
+∫ 1
+−1
+g(u)√
+1−u2 du−
+N∑
+𝓁=1
+wkg(u𝓁) = π22N+124N g(2N)(ξ)(2N)! =E(N), (23)
+with constant weightsw𝓁 =w = πN and nodesu𝓁 = cos( 2𝓁−12N π{.
+Moreover, very nice estimates on the errorE(N) can by obtained ifg is holomorphic on an
+ellipse εr of the form (see Figure 9)
+εr ={z∈ C,|z− 1| +|z + 1| = 2 cosh(r)}.
+−1
+1
+z
+sinh(r)
+cosh(r)
+εr
+Figure 9: ellipse parameters.
+Theorem 6.7 ([6, Theorem 5]). Let r >0 such thatg is holomorphic onεr. Then the error in
+(23) satisﬁes
+|E(N)|≤ 2πM (r)e2rN− 1
+whereM(r) = max{|g(z)|,z∈εr}.
+20
+PAGE 21
+Nowweapplythistheoremwithafunction gi(u) = ui√(u−uk), sothattheerrorcanbeexplicitly
+controlled a priori.
+Lemma 6.8. Letr >0 be such that2 cosh(r)<|uk− 1| +|uk + 1| for all pointsuk∈U+∪U−,
+then there exists an explicitly computable constantM(r) such that for allu∈εr
+⏐⏐⏐⏐ ui−1˜ya,b(u)⏐⏐⏐⏐≤M(r).
+Proof. We simply compute the distancedr(uk) = infz∈εr|z−uk| from a pointuk to the ellipseεr,
+and letM(r) = cosh(r)i−1√dr(uk). For simplicity, we can use the triangle inequalitydr(uk)≥ cosh(rk)−
+cosh(r), where 2 cosh(rk) =|uk− 1| +|uk + 1|.
+Theorem 6.9. With r and M(r) satisfying Lemma 6.8, for allN such that
+N≥ D + log(2πM (r)) + 12r ,
+we have ⏐⏐⏐⏐⏐Ia,b(i, 1)− πN N∑𝓁=1 ui−1𝓁˜ya,b(u𝓁)⏐⏐⏐⏐⏐≤e−D,
+whereu𝓁 = cos
+( 2𝓁−1
+2N π
+{
+.
+More details on the choice ofr and the computation ofM(r) are given in §8.3.1.
+7 Computing the Abel-Jacobi map
+Here we are concerned with explicitly computing the Abel-Jacobi map of degree zero divisors; for
+a general introduction see Section 2.
+Assume for this section that we have already computed a big period period matrix (and all
+related data) following the Strategy from Section 4.
+Let D = ∑P∈CvPP ∈ Div0(C). After choosing a basepoint P0∈C , the computation ofA
+reduces (using linearity) to
+A([D])≡
+∑
+P∈C
+vP
+∫ P
+P0
+¯ω mod Λ.
+For everyP∈C ,
+P
+P0 ¯ω is a linear combination of vector integrals of the form
+∫ Pk
+P0
+¯ω (see §7.1),
+∫ P
+Pk
+¯ω (see §7.2) and
+∫ P∞
+P0
+¯ω (see §7.3), where
+• ¯ω is the vector of diﬀerentials inW,
+• P = (xP,yP )∈C is a ﬁnite point on the curve,
+• Pk = (xk, 0)∈C is a ﬁnite ramiﬁcation point, i.e.xk∈X, and
+• P∞∈C is an inﬁnite point.
+Typically, we choose as basepoint the ramiﬁcation pointP0 = (x0, 0), wherex0∈X is the root
+of the spanning treeG = (X,E ).
+Finally, the resulting vector integral has to be reduced modulo the period latticeΛ, which is
+covered in §7.4.
+Remark 7.1 (Image of Abel-Jacobi map). For practical reasons, we will compute the image of the
+Abel-Jacobi map in the canonical torusR2g/Z2g. This representation has the following advantages:
+• Operations on the Jacobian varietyJac(C) correspond to operations inR2g/Z2g.
+• m-torsion divisors underA are mapped to vectors of rational numbers with denominator
+dividing m.
+21
+PAGE 22
+7.1 Between ramiﬁcation points
+Suppose we want to integrate¯ω from P0 = (x0, 0) to Pk = (xk, 0). By construction there exists
+a path (x0 =xk0,xk1,...,x kn−1,xkt =xk) in the spanning tree which connectsx0 and xk. Thus,
+the integral splits into
+∫ Pk
+P0
+¯ω =
+t−1∑
+j=0
+∫ Pkj+1
+Pkj
+¯ω.
+Denote a = xkj,b = xkj+1∈ X. From §3.3 we know that for(a,b )∈ E a smooth path between
+Pa = (a, 0) and Pb = (b, 0) is given by
+γ(0)[a,b] ={(x,ya,b(x))|x∈ [a,b ]}.
+Let ωi,j∈W be a diﬀerential. According to the proof of Theorem 4.1 the corresponding integral
+is given by
+∫
+γ(0)[a,b]
+ωi,j =C−ja,b
+(b−a
+2
+{i∫ 1
+−1
+ϕi,j(u)
+(1−u2) jm du,
+which is (up to the constants) an elementary integral (16) and has already been evaluated during
+the period matrix computation.
+Remark 7.2. Moreover, the image of the Abel-Jacobi map between ramiﬁcation points ism-torsion,
+i.e. for any twok,j ∈{ 1,...,n } we have
+m
+∫ Pk
+Pj
+¯ω≡A ([mPk−mPj])≡ 0 mod Λ , (24)
+since div
+(
+x−xk
+x−xj
+{
+=mPk−mPj is a principal divisor.
+7.2 Reaching non-ramiﬁcation points
+LetP = (xP,yP )∈C be a ﬁnite point andPa = (a, 0) a ramiﬁcation point such thatX\ ]a,xP ] =
+∅. In order to deﬁne a smooth path betweenP andPa we need to ﬁnd a suitable analytic branch
+ofC.
+This can be done following the approach in §3.2.3, the only diﬀerence being thatxP is not a
+branch point. Therefore, we are going to adjust the deﬁnitions and highlight the diﬀerences.
+Let ua,xP be the aﬃne linear transformation that maps[a,xP ] to [−1, 1]. Similar to (4) we
+split up the image ofX under ua,xP into subsets, but this time
+ua,xP (X) ={−1}∪ U+∪U−.
+Then, ˜ya,xP (u) can be deﬁned exactly as in (5) and is holomorphic in a neighbourhoodϵa,xP of
+[−1, 1]. The term corresponding toa, that is
+m√1 +u,
+has a branch cut]−∞,−1] and is holomorphic on the complement of this cut.
+Now we can deﬁne a branch of the curve, that is analytic in a neighbourhoodVa,xP of ]a,xP ],
+by
+ya,xP (x) =Ca,xP ˜ya,xP (ua,xP (x))
+m
+∑
+1 +ua,xP (x),
+where
+Ca,xP =
+(xP−a
+2
+{n
+m
+e
+πi
+m (#U + mod 2),
+so that the statements of Proposition 3.4 continue to hold for˜ya,xP and ya,xP, if we choose the
+sets ϵa,xP and Va,xP as ifxP was a branch point.
+Therefore, the lifts of[a,xP ] toC are given by
+γ(l)[a,xP ] ={(x,ζlya,xP (x))|x∈ [a,xP ]}, l ∈ Z/mZ.
+22
+PAGE 23
+In order to reachP = (xP,yP ) we have to pick the correct lift. This is done by computing a
+shifting numbers∈ Z/mZ at the endpointxP:
+ζs = yP
+ya,xP (xP ) = yPCa,xP ˜ya,xP (ua,xP (xP )) m√2
+Consequently,γ(s)[a,xP ] is a smooth path betweenPa andP onC. We can now state the main theorem
+of this section.
+Theorem 7.3. Letωi,j∈W mer be a diﬀerential. With the choices and notation as above we have
+∫ P
+Pa
+ωi,j =ζ−sjC−ja,xP
+(xP−a
+2
+{i∫ 1
+−1
+ϕi,j(u)
+(1 +u)
+j
+m
+du,
+where
+ϕi,j =
+(
+u + xP +axP−a{i−1 ˜ya,xP (u)−j
+is holomorphic in a neighbourhoodϵa,xP of [−1, 1] and
+s = m2π arg( yPCa,xP ˜ya,xP (ua,xP (xP )){.
+Proof. We have
+∫ P
+Pa
+ωi,j =
+∫
+γ(s)[a,xP ]
+xi−1
+yj dx =ζ−sj
+∫ xP
+a
+xi−1
+ya,xP (x)j dx
+=ζ−sjC−ja,xP
+∫ xP
+a
+xi−1
+(1 +ua,xP (x))
+j
+m ˜ya,xP (ua,xP (x))j
+dx
+Applying the transformationu =ua,xP (x) introduces the derivativedx =
+(xP−a
+2
+{
+du. Hence
+∫ P
+Pa
+ωi,j =ζ−sjC−ja,xP
+(xP−a
+2
+{∫ xP
+a
+xa,xP (u)i−1
+(1 +u)
+j
+m ˜ya,xP (u)j
+du
+=ζ−sjC−ja,xP
+(xP−a
+2
+{i∫ xP
+a
+(
+u + xP +axP−a
+{i−1
+(1 +u)
+j
+m ˜ya,xP (u)j
+du.
+The statement about holomorphicity ofϕi,j is implied, since Proposition 3.4 holds for˜ya,xP and
+ya,xP as discussed above.
+Remark 7.4. By Theorem 7.3, the problem of integrating¯ω from P0 to P reduces to numerical
+integration of ∫ 1
+−1
+ϕi,j(u)
+(1 +u)
+j
+m
+du.
+Although these integrals are singular at only one end-point, they can still be computed using the
+double-exponential estimates presented in Section 6 (this is not true for the Gauss-Chebychev
+method).
+7.3 Inﬁnite points
+Recall from §3.1 that there areδ = gcd(m,n ) points P (i)∞ at inﬁnity on our projective curveC, so
+we introduce the setP ={P (1)∞ ,...,P (δ)∞}.
+Suppose we want to integrate from P0 to P∞ ∈ P, which is equivalent to computing the
+Abel-Jacobi map of the divisorD∞ =P∞−P0.
+Our strategy is to explicitly apply Chow’s moving lemma toD∞: we construct a principal
+divisor D∈ Prin(C) such that supp(D)\P ={P∞} and ordP∞(D) =±1. Then, by deﬁnition of
+the Abel-Jacobi map,
+A([D∞∓D])≡A ([D∞])≡
+∫ P∞
+P0
+¯ω mod Λ
+23
+PAGE 24
+and supp(D∞∓D)\P = ∅.
+The exposition in this paragraph will explain the construction ofD, while distinguishing three
+diﬀerent cases.
+In the following denote byµ,ν >0 the coeﬃcients of the Bézout identity
+−µm +νn =δ.
+Remark 7.5. Note that there are other ways of computingA([D∞]). For instance, using trans-
+formations or direct numerical integration. Especially in the caseδ = m a transformation (see
+Remark 3.3) is the better option and may be used in practice. The advantage of this approach is
+that we can stay in our setup, i.e. we can compute solely onCaﬀ and keep the integration scheme.
+7.3.1 Coprime degrees
+Forδ = 1 there is only one inﬁnite pointP ={P∞} and we can easily computeA([D∞]) by adding
+a suitable principal divisorD
+div(yν) =ν
+n∑
+k=1
+Pk−νnP∞,
+div((x−x0)−µ) =µmP∞−µmP0,
+D = div(yν(x−x0)−µ) =ν
+n∑
+k=1
+Pk−µmP0−P∞.
+We immediately obtain
+A([D∞])≡A ([D∞ +D]) =A([ν
+n∑
+k=1
+Pk− (µm + 1)P0])
+≡ν
+n∑
+k=1
+∫ Pk
+P0
+¯ω mod Λ
+and conclude thatA([D∞]) can be expressed in terms of integrals between ramiﬁcation points (see
+§7.1).
+Remark 7.6. In general, the principal divisor
+D := div(yν(x−x0)−µ) =ν
+n∑
+k=1
+Pk−µmP0−
+δ∑
+l=1
+P (l)∞
+yields the useful relation
+ν
+n∑
+k=1
+∫ Pk
+P0
+¯ω≡
+δ∑
+l=1
+∫ P (l)∞
+P0
+¯ω mod Λ.
+7.3.2 Non-coprime degrees
+Forδ >1 the problem becomes a lot harder. First we need a way to distinguish between the inﬁnite
+points inP ={P (1)∞ ,...,P (δ)∞} and second they are singular points on the projective closure of our
+aﬃne modelCaﬀ wheneverm⁄={n,n± 1}.
+As shown in [22, §1] we obtain a second aﬃne patch ofC that is non-singular alongP in the
+following way:
+Denoting M = mδ and N = nδ, we consider the birational transformation
+(x,y ) = Φ(r,t ) =
+( 1
+rνtM, 1rµtN
+{
+which results in an aﬃne model
+˜Caﬀ :rδ =
+n
+k=1
+(1−xkrνtM).
+24
+PAGE 25
+The inverse transformation is given by
+(r,t ) = Φ−1(x,y ) =
+(yM
+xN,xµyν{.
+Under this transformation the inﬁnite points onCaﬀ are mapped to points on˜Caﬀ with eitherr = 0
+ort = 0. Since there are no points withr = 0 on ˜Caﬀ, all inﬁnite points inP are mapped to points
+with t = 0, namely the ﬁnite non-singular points
+(r,t ) = (ζsδ, 0), s = 1,...,δ,
+where ζδ =e
+2πi
+δ . Hence, we can describe the points inP⊂C via
+P (s)∞ = Φ(ζsδ, 0).
+Note that the inﬁnite points withr =∞ on ˜Caﬀ are exactly the images of points withx = 0 on
+Caﬀ (i.e. the ﬁberprx−1(0)) under Φ−1, while the inﬁnite points witht =∞ correspond to points
+with y = 0 (i.e. the ramiﬁcation pointsPk) respectively.
+Suppose we want to compute the Abel-Jacobi map ofD(s)∞ =P (s)∞−P0 fors∈{ 1,...,δ }. Again
+following our strategy, this time working on˜Caﬀ, we look at the intersection of the vertical line
+through (ζsδ, 0) with ˜Caﬀ. We write down the corresponding principal divisor
+E1 = div(r−ζsδ) =
+d∑
+i=1
+(
+ζsδ,t (s)i
+{
+−NE′1
+where thet(s)i are the zeros (up to multiplicity) ofh(t) =nk=1(1−xkζsνδ tM)−1∈ C[t],d = deg(h)
+and
+E′1 =
+{
+(m−M)Φ−1(0, 0), if 0∈X,∑
+Q∈pr−1x (0) Φ−1(Q) otherwise. (25)
+Note that E1 satisﬁes supp(E1)\ Φ−1(P) = {(ζsδ, 0)}. Now, we can deﬁne the corresponding
+principal divisor onCaﬀ by
+D1 := div
+(yM
+xN −ζsδ
+{
+;
+then ordP (s)∞ (D1)≥ 1 by construction.
+Theorem 7.7. Assume ordP (s)∞ (D1) = 1 and 0⁄∈ X. Then, for s = 1,...,δ , there exist points
+Q(s)1 ,...,Q (s)n−1∈C\P such that
+A([D(s)∞ ])≡−
+n−1∑
+i=1
+∫ Q(s)i
+P0
+¯ω mod Λ. (26)
+Proof. First note thatordP (s)∞ (D1) = 1 implies M = 1, i.e.m =δ. Together with the assumption
+0 ⁄∈ X, this gives us deg(h) = n. Moreover, we can assume that t(s)n = 0 and t(s)i ⁄= 0 for
+i = 1,...,n − 1. Therefore,
+A([D(s)∞ ])≡A ([D(s)∞ −D1])≡−A(n−1∑
+i=1
+Φ(ζsδ,t (s)i )−N ∑
+Q∈pr−1x (0)
+Q
+{
+mod Λ.
+Since 0⁄∈ X the sum over the integrals fromP0 to allQ∈ pr−1x (0) vanishes modulo the period
+lattice Λ (in fact this is true for any non-branch point). Letxk be the branch point that is closest
+to 0, then for everyω˜i,j∈W we have
+∑
+Q∈pr−1x (0)
+∫ Q
+P0
+ω˜i,j =
+m−1∑
+l=0
+∫ (0,ζl m√f(0))
+P0
+ω˜i,j
+≡m
+∫ Pk
+P0
+ω˜i,j +
+(
+1 +ζ−j +··· +ζ−j(m−1)
+{∫ (0,m√f(0))
+Pk
+ω˜i,j
+≡ 0 mod Λ
+25
+PAGE 26
+by equation (24) and Theorem 7.3. If we takeQ(s)i = Φ(ζsδ,t (s)i )∈C\P , i = 1,...,n − 1, we are
+done:
+−A
+(n−1∑
+i=1
+Φ(ζsδ,t (s)i )−N ∑
+Q∈pr−1x (0)
+Q
+{
+≡−
+n−1∑
+i=1
+∫ Q(s)i
+P0
+¯ω mod Λ.
+In the case of Theorem 7.7 there exist additional relations between the vector integrals in (26)
+which we are going to establish now. Giveni∈{ 1,...,n − 1} and denotingt(s) = t(s)i we have
+that on ˜Caﬀ
+(ζsδ,t (s)) = (ζsδ,ζ−νsδ t(δ)) for alls = 1,...,δ .
+Therefore, if we write(x(s),y (s)) := Φ(ζsδ,t (s)) and denoteQ(s) =Q(s)i , then
+Q(s) = (x(s),y (s)) = (x(δ),ζ (µ+νN )sδ y(δ))).
+The Q(s) having identicalx-coordinates implies that there exists ak∈{ 1,...,n } such that
+∫ Q(s)
+P0
+¯ω≡
+∫ Pk
+P0
+¯ω +
+∫ Q(s)
+Pk
+¯ω mod Λ,
+while the relation between theiry-coordinates yields
+∫ Q(s)
+Pk
+ω˜i,j =ζ−(µ+νN )sjδ
+∫ Q(δ)
+Pk
+ω˜i,j
+for allω˜i,j∈W and s = 1,...,δ . This proves the following corollary:
+Corollary 7.8.Under the assumptions of Theorem 7.7 and with the above notation we can obtain
+the image ofD(s)∞ under the Abel-Jacobi map for alls = 1,...,δ from then− 1 vector integrals
+∫ Q(δ)i
+Pk
+¯ω, i = 1,...,n − 1.
+Unfortunately, this is just a special case. If ordP (s)∞ (D1) is greater than 1 (for instance, if
+δ⁄=m), the vertical line deﬁned byr−ζsδ is tangent to the curve˜Caﬀ at (ζsδ, 0) and cannot be used
+for our purpose.
+Consequently, we must ﬁnd another function. One possible choice here is the line deﬁned by
+r−t−ζsδ, which is now guaranteed to have a simple intersection with˜Caﬀ at (ζsδ, 0) and does not
+intersect ˜Caﬀ in (ζs′δ , 0), s⁄=s′.
+The corresponding principal divisor is given by
+E2 = div(r−t−ζsδ) =
+d∑
+i=1
+(t(s)i +ζsδ,t (s)i )−ν
+n∑
+k=1
+Φ−1(xk, 0)−NE′2,
+where thet(s)i are the zeros (up to multiplicity) ofh(t) = nk=1(1−xk(t +ζ(s)δ )νtM)− 1∈ C[t],
+d = deg(h) and
+E′2 =
+{
+(m− M+νN )Φ−1(0, 0), if 0∈X,∑
+Q∈pr−1x (0) Φ−1(Q), otherwise. (27)
+Now,
+D2 := div
+(yM
+xN − xµyν−ζsδ{
+is a principal divisor onCaﬀ such that ordP (s)∞ (D2) = 1.
+26
+PAGE 27
+Theorem 7.9. Assume ordP (s)∞ (D1) > 1 and 0⁄∈ X. Then, for s = 1,...,δ , there exist points
+Q(s)1 ,...,Q (s)d−1∈C\P such that
+A([D(s)∞ ])≡−
+d−1∑
+i=1
+∫ Q(s)i
+P0
+¯ω +ν
+n∑
+k=1
+∫ Pk
+P0
+¯ω mod Λ,
+whered =n(ν +M).
+Proof. First note that0⁄∈X implies d = deg(h) = n(ν +M). Moreover, our assumption implies
+ordP (s)∞ (D2) = 1 so that we may assumet(s)d = 0 and t(s)i ⁄= 0 for i = 1,...,d − 1. Then,
+A([D(s)∞ ])≡A([D(s)∞ −D2])
+≡−A
+(d−1∑
+i=1
+Φ(t(s)i +ζsδ,t (s)i )−ν
+n∑
+k=1
+(xk, 0)−N
+∑
+Q∈pr−1x (0)
+Q
+{
+mod Λ.
+Choosing the pointsQ(s)i = Φ(t(s)i +ζsδ,t (s)i )∈C\P and using the same reasoning as in the proof
+of Theorem 7.7 proves the statement.
+Remark 7.10. We can easily modify the statements of the Theorems 7.7 and 7.9 to hold for0∈X,
+i.e. when 0 is a branch point. Using equation (25), the statement of Theorem 7.7 becomes
+A([D(s)∞ ])≡−
+n−2∑
+i=1
+∫ Q(s)i
+P0
+¯ω +N(m−M)
+∫ (0,0)
+P0
+¯ω mod Λ,
+whereas, using equation (27), the statement of Theorem 7.9 becomes
+A([D(s)∞ ])≡−
+d−1∑
+i=1
+∫ Q(s)i
+P0
+¯ω +ν
+n∑
+k=1
+∫ Pk
+P0
+¯ω + (Nm−M−ν)
+∫ (0,0)
+P0
+¯ω mod Λ,
+with d = (n− 1)(ν +M).
+7.4 Reduction modulo period lattice
+In order for the Abel-Jacobi map to be well deﬁned we have to reduce modulo the period lattice
+Λ = ΩZ2g, where Ω = (ΩA, ΩB) is the big period matrix, computed as explained in Section 4.
+Letv =
+Q
+P ¯ω∈ Cg be a vector obtained by integrating the holomorphic diﬀerentials inW. We
+identify Cg and R2g via the bijection
+ι :v = (v1,...,v g)T↦→ (Re(v1),..., Re(vg), Im(v1),..., Im(vg))T.
+Applying ι to the columns ofΩ yields the invertible real matrix
+ΩR =
+(Re(ΩA) Re(Ω B)
+Im(ΩA) Im(Ω B)
+{
+∈ R2g×2g.
+Now, reduction ofv modulo Λ corresponds bijectively to taking the fractional part ofΩ−1R ι(v)
+v mod Λ↔⌊ Ω−1R ι(v)⌉.
+8 Computational aspects
+8.1 Complexity analysis
+We recall the parameters of the problem: we consider a superelliptic curveC given byCaﬀ :ym =
+f(x) with f∈ C[x] separable of degreen. The genusg ofC satisﬁes
+g≤ (m− 1)(n− 1)2 =O(mn).
+Let D be some desired accuracy (a number of decimal digits). The computation of the Abel-
+Jacobi map onC has been decomposed into the following list of tasks:
+27
+PAGE 28
+1. computing the (n− 1) vectors of elementary integrals,
+2. computing the big period matrixΩ = (ΩA, ΩB) (13),
+3. computing the small period matrixτ = Ω−1A ΩB (14),
+4. evaluating the Abel-Jacobi map at a pointP∈C ,
+all of these to absolute precisionD.
+Let N(D) be the number of points of numerical integration. Ifm = 2, we haveN(D) =O(D)
+using Gauss-Chebychev integration, whileN(D) =O(D logD) via double-exponential integration.
+Formultiprecisionnumbers, weconsider(see[5])thatthemultiplicationhascomplexity M(D) =
+O(D log1+εD), while simple transcendental functions (log, exp, tanh, sinh,...) can be evaluated
+in complexityT (D) = O(D log2+εD). For complex m-th roots we also consider the complexity
+T (D) using exp( 1m log(·)). Moreover, we assume that multiplication of ag×g matrix can be done
+using O(g2.8) multiplications.
+8.1.1 Computation of elementary integrals
+For each elementary cycleγe∈ Γ, we numerically evaluate the vector ofg elementary integrals
+from (17) as sums of the form
+Ia,b≈
+N∑
+𝓁=1
+w𝓁
+ui−1𝓁
+yj𝓁 ,
+where N = N(D) is the number of integration points,w𝓁,u𝓁 are integration weights and points,
+and y𝓁 = ˜ya,b(u𝓁).
+We proceed as follows:
+• foreach 𝓁, weevaluatetheabscissaandweight u𝓁,w𝓁 usingafew 4 trigonometricorhyperbolic
+functions,
+• we computey𝓁 = ˜ya,b(u𝓁) using n− 2 multiplications and onem-th root, as shown in §8.4.1
+below;
+• starting from w𝓁y𝓁 , we evaluate allg terms w𝓁ui−1𝓁yj𝓁 each time either multiplying byu𝓁 or by1
+y𝓁, and add each to the corresponding integral.
+Altogether, the computation of one vector of elementary integrals takes
+E(D) =N(D)T (D) +N(D)(n− 2 + logD)M(D) +N(D)gM(D) (28)
+operations, so that depending on the integration scheme we obtain:
+Theorem 8.1. Each of the (n− 1) elementary vector integrals can be computed to precisionD
+using
+O(N(D)M(D)(g + logD)) =
+{
+O(D2 log1+εD(g + logD)) operations, ifm = 2,
+O(D2 log2+εD(g + logD)) operations, ifm> 2.
+8.1.2 Big period matrix
+One of the nice aspects of the method is that we never compute the dense matrixΩΓ∈ Cg×2g
+from Section 4, but keep the decomposition of periods in terms of the elementary integrals
+
+γeωi,j
+in Cg×(n−1).
+Using the symplectic base change matrixS introduced in §4.4, the symplectic homology basis
+is given by cycles of the form
+αi =
+∑
+e∈E
+l∈Z/mZ
+se,lγ(l)e (29)
+where γ(l)e ∈ Γ is a generating cycle andse,l∈ Z is the corresponding entry ofS.
+4this can be reduced to evaluating a few multiplications and at most one exponential.
+28
+PAGE 29
+We use (15) to compute the coeﬃcients of the big period matrix(ΩA, ΩB), so that each term
+of (29) involves only a ﬁxed number of multiplications.
+In practice, these sums are sparse and their coeﬃcients are very small integers (less thanm), so
+that the change of basis is performed usingO(g3D log1+εD) operations (each of theO(g2) periods
+is a linear combination ofO(g) elementary integrals, the coeﬃcients involving precisionD roots of
+unity).
+However, we have no proof of this fact and in general the symplectic reduction could produce
+dense base change with coeﬃcients of sizeO(g), so that we state the following far from optimal
+result.
+Theorem 8.2. Given the (n− 1)×g elementary integrals to precisionD, we compute the big
+period matrix usingO(g3(D +g) log1+ε(D +g)) operations.
+8.1.3 Small period matrix
+Finally, the small period matrix is obtained by solvingΩAτ = ΩB, which can be done usingO(g2.8)
+multiplications.
+8.1.4 Abel-Jacobi map
+This part of the complexity analysis is based on the results of Section 7 and assumes that we have
+already computed a big period matrix and all related data.
+LetE(D) be the number of operations needed to compute a vector ofg elementary integrals
+(see (28)). The complexity class ofE(D) in O-notation is given in Theorem 8.1.
+Theorem 8.3.
+(i) For each ﬁnite pointP∈C aﬀ we can compute
+P
+P0 ¯ω to precisionD usingE(D) operations.
+(ii) For each inﬁnite pointP∞∈C we can compute a representative of
+P∞
+P0 ¯ω mod Λ to precisionD using
+• n vector additions inCg, ifδ = gcd(m,n ) = 1,
+• nE(D) operations in the case of Theorem 7.7,
+• n(n + mδ )E(D) operations in the case of Theorem 7.9.
+(iii) Reducing a vectorv∈ Cg modulo Λ can be done usingO(g2.8) multiplications.
+Proof. (i) Follows from combining the results from §7.1 and Remark 7.4.
+(ii) The statements follow immediately from §7.3.1, Theorem 7.7 and Theorem 7.9.
+(iii) By §7.4, the reduction modulo the period lattice requires one2g× 2g matrix inversion and
+one multiplication.
+8.2 Precision issues
+As explained in §1.3, the ball arithmetic model allows to certify that the results returned by the
+Arb program [12] are correct. It does not guarantee that the result actually achieves the desired
+precision.
+As a matter of fact, we cannot prove a priori that bad accuracy loss will not occur while
+summing numerical integration terms or during matrix inversion.
+However, we take into account all predictable loss of precision:
+• While computing the periods using equations (15) and (18), we compute a sum with coeﬃ-
+cients
+C−ja,b
+(b−a
+2
+{i(i− 1
+l
+{(b +a
+b−a
+{i−1−l
+whose magnitude can be controlled a priori. It has sizeO(g).
+29
+PAGE 30
+• The size of the coeﬃcients of the symplectic reduction matrix are tiny (less than m in
+practice), but we can take their size into account before entering the numerical steps. Notice
+that generic HNF estimates lead to a very pessimistic estimate of sizeO(g) coeﬃcients.
+• Matrix inversion of sizeg needs O(g) extra bits.
+This leads to increasing the internal precision fromD toD +O(g), the implied constant depending
+on the conﬁguration of branch points.
+Remark 8.4. In case the end result is imprecise byd bits, the user simply needs to run another
+instance to precisionD +d to reach the desired accuracy.
+In fact, the mathematical quantities and the sequence of arithmetic operations performed in
+the algorithm remain the same. Now if the absolute error is reduced byd bits on input of an
+elementary operation this remains true on output; by induction this is true for the ﬁnal result.
+8.3 Integration parameters
+8.3.1 Gauss-Chebychev case
+Recallfrom§6.2thatwecanparametrizetheellipse εr viaεr ={cosh(r +it) = cos(t−ir),t∈]−π,π ]}.
+p
+−1
+1
+z
+sinh(r)
+cosh(r)
+εr
+Figure 10: ellipse parameters.
+The sum of its semi-axes iser and one needs
+N≥ D + log(2πM (r) +e−D)2r
+to have|E(N)|≤ e−D.
+The distance dk = dist(uk,εr) from a branch pointuk∈ U+∪U− to the ellipseεr can be
+computed applying Newton’s method to the scalar product functions(t) = Re(z′(uk−z)), where
+z = cos(t−ir) and we taket = Re(arccos(uk)) as a starting point (see Figure 10). By convexity
+of the ellipse, the solution is unique on the quadrant containinguk.
+Choice ofr Let|uk− 1| +|uk + 1| = 2 cosh(rk). We need to chooser < r0 = minkrk (so that
+uk⁄∈ εr) in order to minimize the number of integration points (6.9). We ﬁrst estimate how the
+bound M(r) varies forr<r 0.
+• For all k such that rk > r0, we compute explicitly the distance dk = dist( uk,εr0) <
+dist(uk,εr).
+• For allk such thatrk =r0, we use ﬁrst order approximationdist(uk,Zr−η) =ηDk +O(η2),
+where Dk =
+⏐⏐⏐∂uk∂rk⏐⏐⏐ =|sin(tk−irk)|.
+Let K be the number of branch pointsuk∈U+∪U− such thatrk =r0 and
+M0 =
+∫ 
+rk=r0
+Dk
+
+rk>r0
+dk
+−1
+,
+then the integrand is bounded onεr0−η by
+M(r0−η) =M0
+√η−K(1 +O(η)).
+30
+PAGE 31
+Plugging this into (6.9), the number of integration points satisﬁes
+2N = D + log(2πM0)−K/2 log(η)r0−η (1 +O(η)).
+The main term is minimized forη satisfying η
+(
+2D+log(2πM0)K + 1− log(η){ =r0. The solution
+can be written as a Lambert function or we use the approximation
+r =r0−η =r0
+(
+1− 1A + log Ar0
+(
+,
+where A = 1 + 2K (D + log(2πM0)).
+8.3.2 Double-exponential case
+For the double-exponential integration (§6.1) we use the parametrization
+∂Zr ={z = tanh(λ sinh(t +ir)),t∈ R}
+to compute the distance from a branch pointuk∈U+∪U− toZr by Newton’s method as before.
+Unfortunately, the solution may not be unique, so once the parameterr < r0 is chosen (see
+below), we use ball arithmetic to compute a rigorous bound of the integrand on the boundary of
+Zr. The process consists in recursively subdividing the interval until the images of the subintervals
+by the integrand form anε-covering.
+Choice of r We adapt the method used for Gauss-Chebychev. This time the numberN of
+integration points is obtained from equation (22).
+Writinguk = tanh(λ sinh(tk +irk)), we must chooser<r 0 = mink{rk} to ensureuk⁄∈Zr. Let
+M0 = (
+
+rk=r0
+Dk
+
+rk>r0
+dk)−j/m
+where dk = dist(uk,Zr0)< dist(uk,Zr) and
+Dk =
+⏐⏐⏐⏐∂uk∂rk⏐⏐⏐⏐ =⏐⏐⏐⏐ λ cosh(tk +irk)cosh(λ sinh(tk +irk))2⏐⏐⏐⏐
+is such thatdist(uk,Zr−η) =ηDk +O(η2), then the integrand is bounded onZr0−η by
+M2 =M0η−jKm (1 +O(η)).
+Then
+h = 2π(r0−η)D + log(2B(r0,α )M0)−jK/m log(η) +O(η)
+and the maximum is obtained for the solutionη of η(A− logη) = r0 where A = 1 + mjK (D +
+log(2B(r0,α )M0)).
+8.4 Implementation tricks
+Here we simply give some ideas that we used in our implementation(s) to improve constant factors
+hidden in the big-O notation, i.e. the absolute running time.
+In practice, 80 to 90% of the running time is spent on numerical integration of integrals (15).
+According to §8.1.1, for each integration pointu𝓁∈]− 1, 1[ one ﬁrst evaluates they-value y𝓁 =
+˜ya,b(u𝓁), then adds the contributionsw𝓁ui𝓁yj𝓁 to the integral of each of theg diﬀerential forms.We shall improve on these two aspects, the former being prominent for hyperelliptic curves,
+and the latter when theg≫n.
+31
+PAGE 32
+8.4.1 Computing products of complex roots
+Following our deﬁnition (6), computing˜ya,b(u𝓁) involves (n− 2) m-th roots for each integration
+point.
+Instead, we fall back to one single (usual)m-th root by computingq(u)∈ 12 Z such that
+˜ya,b(u) =ζq(u)
+( 
+uk∈U−
+(u−uk)
+
+uk∈U +
+(uk−u)
+{ 1
+m
+. (30)
+This can be done by tracking the winding number of the product while staying away from the
+branch cut of the m-th root. For complex numbers z1,z 2 ∈ C we can make a diagram of
+m√z1 m√z2
+m√z1z2 ∈{ 1,ζ,ζ −1}, depending on the position ofz1,z 2 and their product z1z2 in the com-
+plex plane, resulting in the following lemma:
+Lemma 8.5. Letz1,z 2∈ C\]∞, 0]. Then,
+m√z1 m√z2
+m√z1z2 =
+⌋
+}
+
+ζ, if Im(z1), Im(z2)> 0 and Im(z1z2)< 0,
+ζ−1,if Im(z1), Im(z2)< 0 and Im(z1z2)> 0,
+1, otherwise.
+Forz∈]∞, 0] we use m√z =ζ 12· m√−z.
+Proof. Follows from the choices form√· and ζ that were made in §3.2.
+Lemma 8.5 can easily be turned into an algorithm that computesq(u).
+8.4.2 Doing real multiplications
+Another possible bottleneck comes from the multiplication by the numeratoru𝓁, which is usually
+doneg−m−1 times for each of theN integration points (more precisely, as we saw in the proof of
+Proposition 3.8, for each exponentj we use the exponents0≤i≤ni =⌊nj−δm ⌋, with∑ni =g).
+Without polynomial shift (18), this numerator would bex𝓁 = u𝓁 + b+ab−a. However, x𝓁 is a
+complex number whileu𝓁 is real, so computing withu𝓁 saves a factor almost2 on this aspect.
+8.5 Further ideas
+8.5.1 Improving branch points
+As we saw in Section 6, the number of integration points closely depends on the conﬁguration of
+branch points.
+In practice, when using double-exponential integration, the constantr is usually bigger than
+0.5 for random points, but we can exhibit bad conﬁgurations withr≈ 0.1. In this case however,
+we can perform a change of coordinate by a Moebius transformx↦→ ax+bcx+d, as explained in Remark
+3.3, to redistribute the points more evenly.
+Improvingr from 0.1 to say 0.6 immediately saves a factor6 on the running time.
+8.5.2 Near-optimal tree
+As explained in §3.3 we integrate along the edges of a maximal-ﬂow spanning treeT = (X,E ),
+where the capacityre of an edgee = (a,b )∈E is computed as
+re = minc∈X\{a,b}
+{⏐⏐⏐Im(sinh−1(tanh−1( 2c−b−ab−a )/λ)⏐⏐⏐, if m> 2.
+Although this can be done in low precision, computingre for all (n− 1)(n− 2)/2 edges of the
+complete graph requiresO(n3) evaluations of elementary costs (involving transcendental functions
+if m> 2).
+For large values ofn (comparable to the precision), the computation of these capacities has a
+noticeable impact on the running time. This can be avoided by computing aminimal spanning tree
+that uses the euclidean distance between the end points of an edge as capacity, i.e.re =|b−a|,
+which reduces the complexity toO(n2) multiplications.
+Given suﬃciently many branch points that are randomly distributed in the complex plane,
+the shortest edges of the complete graph tend to agree with the edges that are well suited for
+integration.
+32
+PAGE 33
+8.5.3 Taking advantage of rational equation
+In case the equation (1) is given by a polynomialf(x) with small rational coeﬃcients, one can still
+improvethecomputationof ˜ya,b(u)in (30)bygoingbacktothecomputationof y(xa,b(u)) =f(x)
+1
+m.
+The advantage is that baby-step giant-step splitting can be used for the evaluation off(x), reducing
+thenumberofmultiplicationsto O(√n). Inordertorecover ˜ya,b(u), oneneedstodivideby m√1−u2
+and adjust a multiplicative constant including the winding numberq(u), which can be evaluated
+at low precision. This technique must not be used whenu gets close to±1.
+8.5.4 Splitting bad integrals or moving integration path
+Numerical integration becomes quite ineﬃcient when there are other branch points relatively close
+to an edge. The spanning tree optimization does not help if some branch points tend to cluster
+while others are far away. A simple example is given by the curvey2 = x(x−i)(x− 1000): the
+branch pointi is too close to the integration path[0, 1000] and imposes a valuer = 0.04 for Gauss-
+Chebychev integration and a better but still smallr = 0.2 with double-exponential integration.
+In a case like this, one can always split the bad integrals to improve the relative distances to
+the singularities: in the case of double-exponential integration, writing
+ 1000
+0 =
+ 6
+0 +
+ 1000
+6 gives
+two integrals withr = 0.48 each. Splitting further at2 and 33 givesr = 0.63.
+Another option with double exponential integration, as explained in [20, II.3.5], is to shift the
+integration path that is used for the change of variable.
+9 Examples and timings
+For testing purposes we consider a family of curves given by Bernoulli polynomials
+Bm,n :ym =Bn(x) =
+n∑
+k=0
+(n
+k
+{
+bn−kxk
+as well as their reciprocals
+~Bm,n :ym =xnBn
+( 1
+x
+{
+.
+The branch points of these curves present interesting patterns which can be respectively con-
+sidered as good and bad cases from a numerical integration perspective (Figure 11).
+33
+PAGE 34
+0.50
+ 0.25
+ 0.00 0.25 0.50 0.75 1.00 1.25 1.50
+0.2
+0.1
+0.0
+0.1
+0.2
+(a)Bm,8
+2
+ 1
+ 0 1 2 3
+3
+2
+1
+0
+1
+2
+3 (b)Bm,30
+4
+ 3
+ 2
+ 1
+ 0 1 2 3 4
+1.00
+0.75
+0.50
+0.25
+0.00
+0.25
+0.50
+0.75
+1.00
+(c) ~Bm,8
+4
+ 3
+ 2
+ 1
+ 0 1 2 3 4
+0.3
+0.2
+0.1
+0.0
+0.1
+0.2
+0.3 (d) ~Bm,30
+Figure 11: conﬁgurations of branch points.
+In the case of hyperelliptic curves, we compare our timings with the existing Magma code [25]
+(see Tables 1 and 2). We obtain a huge speedup which is mostly due to the better integration
+scheme, but more interesting is the fact that the running time of our algorithm mainly depends on
+the genus and the precision, while that of Magma depends a lot on the branch points and behaves
+very badly in terms of the precision.
+bits 128 512 2000 4000 10000
+genus curve digits 38 154 600 1200 3000
+3 B2,8 Arb 5e-3 0.01 0.16 0.48 3.99
+Magma (new) 0.05 0.08 0.44 2.16 25.3
+Magma (old) 0.33 0.44 6.28 421 —
+~B2,8 Arb 5e-3 0.01 0.17 0.54 4.58
+Magma (new) 0.06 0.11 0.67 3.42 40.6
+Magma (old) 0.42 0.45 6.44 457 —
+14 B2,30 Arb 0.05 0.22 1.99 8.74 80.9
+Magma (new) 0.55 0.94 4.64 18.7 185.1
+Magma (old) 5.15 10.1 134 9291 —
+~B2,30 Arb 0.05 0.23 2.11 9.31 87.8
+Magma (new) 0.51 1.02 5.40 21.9 227
+Magma (old) 14.8 42.6 370 12099 —
+39 B2,80 Arb 0.69 1.64 16.1 70.5 601
+Magma (new) 6.29 9.08 36.4 122 1024
+Table 1: timings for hyperelliptic curves, single core Xeon E5 3GHz (in seconds).
+34
+PAGE 35
+bits 128 512 2000 4000 10000
+genus curve digits 38 154 600 1200 3000
+21 B7,8 Arb 0.06 0.27 4.25 29.5 455
+Magma (new) 0.23 1.06 14.6 83.1 1035
+~B7,8 Arb 0.03 0.19 7.44 58.8 1027
+Magma (new) 0.30 1.64 23.9 132 1613
+84 B25,8 Arb 0.09 0.45 8.86 55.6 727
+Magma (new) 0.74 2.60 27.2 135 1529
+87 B7,30 Arb 2.05 6.46 43.9 249 3091
+Magma (new) 2.29 10.0 93.8 461 4990
+348 B25,30 Arb 2.82 9.57 101 557 6195
+Magma (new) 19.9 41.4 234 1014 9614
+946 B25,80 Arb 67.8 182 952 4330
+Magma (new) 369 585 2132 7474
+Table 2: timings for superelliptic curves, single core Xeon E5 3GHz (in seconds).
+10 Outlook
+In this paper we presented an approach based on numerical integration for multiprecision com-
+putation of period matrices and the Abel-Jacobi map of superelliptic curves given bym >1 and
+squarefree f∈ C[x].
+Integration along a spanning tree and the special geometry of such curves make it possible
+to compute these objects to high precision performing only a few numerical integrations. The
+resulting algorithm has an excellent scaling with the genus and works for several thousand digits
+of precision.
+10.1 Reduced small period matrix
+For a given curve our algorithm computes a small period matrixτ in the Siegel upper half-space
+Hg which is arbitrary in the sense that it depends on the choice of a symplectic basis made during
+the algorithm.
+For applications like the computation of theta functions it is useful to have a small period
+matrix in the Siegel fundamental domainFg⊂H g (see [13, §1.3]).
+We did not implement any such reduction. The authors of [13] give a theoretical sketch of
+an algorithm (Algorithm 1.9) that achieves this reduction step, as well as two practical versions
+(Algorithms 1.12 and 1.14) which work in any genus and have been implemented forg≤ 3. It
+would be interesting to combine this with our implementation.
+10.2 Generalizations
+We remark that there is no theoretical obstruction to generalizing our approach to more general
+curves.
+10.2.1 Multiple roots
+In a ﬁrst step the algorithm could be extended to all complex superelliptic curves given bym> 1
+and f∈ C[x], wheref can have multiple roots of order at mostm− 1, sayf =nk=1(x−xk)nk.
+We want to highlight the following issues:
+• The diﬀerentials are of the form
+n
+k=1(x−xk)ik
+yj dx where the exact condition on the holomor-
+phicity is given in [14, Theorem 3]. However, these holomorphic diﬀerentials can still be
+integrated using double-exponential integration as presented in §6.1.
+35
+PAGE 36
+• The local monodromies may no longer be equal or even cyclic, but they are completely (up
+to conjugacy) determined by the multiplicitiesnk. We believe that applying the Tretkoﬀ
+algorithm [23] to obtain a homology basis and the intersections could be a better approach
+than generalizing the methods used in Section 5, although this seems possible.
+Although several adjustments would have to be made in the analysis and in the code, staying
+within the superelliptic setting promises a fast and rigorous extension of our algorithm.
+Moreover, this generalization would allow to perform any Moebius transform on the model of
+the curve and to eﬃciently implement the idea of §8.5.1.
+10.2.2 General aﬃne algebraic curves
+We also believe that the strategy employed here (numerical integration between branch points com-
+bined with information about local intersections) could be adapted to completely general algebraic
+curves given byF∈ C[x,y ].
+However, serious issues have to be overcome:
+• On the numerical side we no longer have a nicem-th root function, it may be replaced by
+a combination of Newton’s method between branch points (analytic continuation has to be
+performed on all sheets) and Puiseux series expansion around them.
+• On the geometric side the combinatorics of loops and intersections become even more intri-
+cate than in the non-separable case 10.2.1. It is not clear whether our strategy based on
+shifting numbers and local intersection could be generalized. One can instead obtain the
+local monodromies from analytic continuation and then employ the Tretkoﬀ algorithm [23],
+as described (for example) in [11].
+We did not investigate further: at this point the advantages of superelliptic curves which are
+utilized by our approach are already lost (simple geometry of branch points andm− 1 integrals at
+the cost of one). It is not clear whether this approach would be more eﬃcient than methods that
+avoid branch points.
+References
+[1] Milton Abramowitz and Irene A. Stegun.Handbook of mathematical functions with formulas,
+graphs, and mathematical tables, volume 55 ofNational Bureau of Standards Applied Mathe-
+matics Series. For sale by the Superintendent of Documents, U.S. Government Printing Oﬃce,
+Washington, D.C., 1964.
+[2] Andrew R. Booker, Jeroen Sijsling, Andrew V. Sutherland, John Voight, and Dan Yasaki.
+A database of genus-2 curves over the rational numbers.LMS Journal of Computation and
+Mathematics, 19(A):235–254, 2016.
+[3] Wieb Bosma, John Cannon, and Catherine Playoust. The Magma algebra system. I. The user
+language. J. Symbolic Comput., 24(3-4):235–265, 1997. Computational algebra and number
+theory (London, 1993).
+[4] Jean-Benoît Bost and Jean-François Mestre. Moyenne arithmético-géométrique et périodes
+des courbes de genre1 et 2. Gaz. Math., 1(38):36–64, 1988.
+[5] Richard P. Brent and Paul Zimmermann.Modern computer arithmetic, volume 18 ofCam-
+bridge Monographs on Applied and Computational Mathematics. Cambridge University Press,
+Cambridge, 2011.
+[6] M. M. Chawla and M. K. Jain. Error estimates for Gauss quadrature formulas for analytic
+functions. Math. Comp., 22:82–90, 1968.
+[7] Edgar Costa, Nicolas Mascot, Jeroen Sijsling, and John Voight. Rigorous computation of the
+endomorphism ring of a jacobian.arXiv preprint arXiv:1705.09248, 2017.
+[8] John E. Cremona and Thotsaphon Thongjunthug. The complex AGM, periods of elliptic
+curves overC and complex elliptic logarithms.J. Number Theory, 133(8):2813–2841, 2013.
+36
+PAGE 37
+[9] Bernard Deconinck and Mark van Hoeij. Computing Riemann matrices of algebraic curves.
+Phys. D, 152/153:28–46, 2001. Advances in nonlinear mathematics and science.
+[10] Jörg Frauendiener and Christian Klein. Computational approach to hyperelliptic riemann
+surfaces. Letters in Mathematical Physics, 105(3):379–400, 2015.
+[11] Jörg Frauendiener and Christian Klein. Computational approach to compact Riemann sur-
+faces. Nonlinearity, 30(1):138–172, 2017.
+[12] F. Johansson. Arb: a C library for ball arithmetic. ACM Communications in Computer
+Algebra, 47(4):166–169, 2013.
+[13] Pinar Kilicer, Hugo Labrande, Reynald Lercier, Christophe Ritzenthaler, Jeroen Sijsling,
+and Marco Streng. Plane quartics over Q with complex multiplication. arXiv preprint
+arXiv:1701.06489, 2017.
+[14] Ja Kyung Koo. On holomorphic diﬀerentials of some algebraic function ﬁeld of one variable
+over c.Bulletin of the Australian Mathematical Society, 43(3):399–405, 1991.
+[15] Greg Kuperberg. Kasteleyn cokernels.Electronic Journal of Combinatorics, 9, 2002.
+[16] Hugo Labrande. Explicit computation of the Abel-Jacobi map and its inverse. Theses, Uni-
+versité de Lorraine ; University of Calgary, November 2016.
+[17] The LMFDB Collaboration. The L-functions and modular forms database. http://www.
+lmfdb.org, 2013. [Online; accessed 16 September 2013].
+[18] Nicolas Mascot. Computing modular Galois representations.Rend. Circ. Mat. Palermo (2),
+62(3):451–476, 2013.
+[19] Rick Miranda. Algebraic Curves and Riemann Surfaces (Graduate Studies in Mathematics,
+Vol 5). American Mathematical Society, 4 1995.
+[20] Pascal Molin. Intégration numérique et calculs de fonctions L. PhD thesis, Université de
+Bordeaux I, 2010.
+[21] Pascal Molin and Christian Neurohr. hcperiods: Arb and Magma packages for periods of
+superelliptic curves. http://doi.org/10.5281/zenodo.1098275, July 2017.
+[22] Christopher Towse. Weierstrass points on cyclic covers of the projective line.Transactions of
+the American Mathematical Society, 348(8):3355–3378, 1996.
+[23] C.L.TretkoﬀandM.D.Tretkoﬀ. Combinatorialgrouptheory, riemannsurfacesanddiﬀerential
+equations. Contemporary Mathematics, 33:467–517, 1984.
+[24] Paul van Wamelen. Equations for the jacobian of a hyperelliptic curve.Transactions of the
+American Mathematical Society, 350(8):3083–3106, 1998.
+[25] PaulB.vanWamelen. ComputingwiththeanalyticJacobianofagenus2curve. In Discovering
+mathematics with Magma, volume 19 ofAlgorithms Comput. Math., pages 117–135. Springer,
+Berlin, 2006.
+37

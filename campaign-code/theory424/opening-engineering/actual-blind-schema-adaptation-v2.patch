@@ -1,0 +1,54 @@
+--- campaign-code/theory424/opening-engineering/prepare_opening_scope_v1.py
++++ campaign-code/theory424/opening-engineering/prepare_opening_scope_v2.py
+@@ -148,28 +148,28 @@
+         validate_blind_reference_namespace(blind[key]['path'])
+         checked(blind[key])
+     packet=checked(blind['blind_packet'])
+-    assert packet['baseline_commit']==base['repository_commit'] and packet['automatic_promotions']==0
+-    assert packet['schema']=='Theory424BlindAdvisoryPacket-v1'
+-    assert packet['all_four_clients_ran'] is True
+-    assert type(packet['retrieval_feedback']['corpus_reads']) is int and packet['retrieval_feedback']['corpus_reads']==0
++    assert packet['repository_commit']==base['repository_commit'] and packet['automatic_promotions']==0
++    assert packet['schema']=='Theory424BlindAdvisoryPacket-v1' and packet['all_four_ran'] is True
+     validate_blind_clients(packet['sentinels'])
+-    validate_blind_clients(packet['client_no_change_receipts'])
+-    question_freeze=checked(packet['question_freeze'])
+-    assert question_freeze['schema']=='Theory424BlindQuestionFreeze-v1'
+-    assert question_freeze['baseline_commit']==base['repository_commit'] and question_freeze['automatic_promotions']==0
+-    validate_blind_clients(question_freeze['clients'])
+-    checked(packet['feedback_freeze']);checked(packet['probe_freeze'])
++    assert packet['hard_gates']==15 and packet['hard_gates_discharged']==0
++    assert packet['blindness']['new424_results_read'] is False
++    assert packet['blindness']['new424_scope_read'] is False
++    assert packet['blindness']['new_corpus_read'] is False
++    assert packet['blindness']['parent_expected_conclusions_read'] is False
++    assert packet['blindness']['prior_published_exposure'] and packet['blindness']['qualification']
++    input_freeze=checked(packet['input_freeze'])
++    validate_blind_clients(input_freeze['queries'])
++    assert input_freeze['created_utc']<=packet['created_utc']
++    for row in packet['sentinels']:
++        checked(row['baseline_spec']);checked(row['exact_probe']['receipt']);checked(row['query']['receipt'])
++        assert row['hard_gates_discharged']==0 and row['reopening_condition'] and row['residual']
+     seal=checked(blind['blind_seal'])
+     assert seal['schema']=='Theory424BlindSeal-v1' and seal['packet']==blind['blind_packet']
+-    assert seal['blind_packet_frozen_before_corpus_access'] is True and seal['automatic_promotions']==0
++    assert seal['automatic_promotions']==0
++    assert 'before any new corpus or424 frontier exposure' in seal['policy']
+     for artifact in seal['artifacts']:
+         validate_blind_reference_namespace(artifact['path'])
+         assert pin(artifact['path'])==artifact
+-    assert isinstance(packet['blindness']['historical_frontier_hints'],str) and packet['blindness']['historical_frontier_hints']
+-    assert 'Theory424 plans or goals' in packet['blindness']['not_read']
+-    assert 'planning/after-theory423/scope-v1.json' in packet['blindness']['not_read']
+-    assert 'any corpus or literature suggestion' in packet['blindness']['not_read']
+-    assert '../poly-assist' in packet['blindness']['not_read']
+     assert blind['blindness']['corpus_consulted'] is False and blind['blindness']['new_campaign_expected_conclusions_read'] is False
+     assert blind['blindness']['successor_mathematical_recommendations_read'] is False
+     assert type(blind['basis']) is str and blind['basis']
+@@ -489,5 +489,5 @@
+     ARGS=parser.parse_args();APPLY=ARGS.apply
+     if not __debug__:raise ValueError('Use ordinary Python without -O')
+     if APPLY:assert ARGS.root_adjudicated, 'Root must adjudicate this opening before apply'
+-    if APPLY:assert Path(__file__).resolve()==R/'campaign-code/theory424/opening-engineering/prepare_opening_scope_v1.py', 'Root must install and review this helper before apply'
++    if APPLY:assert Path(__file__).resolve()==R/'campaign-code/theory424/opening-engineering/prepare_opening_scope_v2.py', 'Root must install and review this helper before apply'
+     main()

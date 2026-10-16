@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#d9d8d1">
+
+<title>Section 62.6 (0H4Z): Relative cycles&mdash;The Stacks project</title>
+
+<meta name="description" content="an open source textbook and reference work on algebraic geometry">
+
+<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+<link rel="stylesheet" type="text/css" href="/static/css/style.css">
+<link rel="stylesheet" type="text/css" href="/static/css/print.css">
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ['tex2jax.js'],
+    jax: ['input/TeX','output/HTML-CSS'],
+    TeX: {
+      extensions: ['AMSmath.js', 'AMSsymbols.js', '/static/XyJax/extensions/TeX/xypic.js'],
+      Macros: {
+        linebreak: ["", 1, ""],
+        },
+      TagSide: 'left'
+    },
+    tex2jax: {
+      inlineMath: [['$','$']],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+    },
+    'HTML-CSS': {
+    	scale: 100,
+	availableFonts: [],
+    }
+  });
+</script>
+
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js" integrity="sha384-crwIf/BuaWM9rM65iM+dWFldgQ1Un8jWZMuh3puxb8TOY9+linwLoI7ZHZT+aekW" crossorigin="anonymous"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+<link rel="stylesheet" type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" integrity="sha384-yBEPaZw444dClEfen526Q6x4nwuzGO6PreKpbRVSLFCci3oYGE5DnD1pNsubCxYW" crossorigin="anonymous">
+<script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js" integrity="sha384-cd07Jx5KAMCf7qM+DveFKIzHXeCSYUrai+VWCPIXbYL7JraHMFL/IXaCKbLtsxyB" crossorigin="anonymous"></script>
+
+<link rel="icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+<link rel="shortcut icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+
+
+  <script type="text/javascript" src="/static/js/toggle.js"></script>
+  <script type="text/javascript" src="/static/js/comments.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/easymde@2.0.1/dist/easymde.min.css" integrity="sha384-IRbzB9px0sfIx90vkN+geaX3F4LVcg/M+k5vmVkfjs5TnRX3MIhGS8Ma06ALKVYp" crossorigin="anonymous">
+  <script src="https://unpkg.com/easymde@2.0.1/dist/easymde.min.js" integrity="sha384-v06sb0t0ToY1YRtVlfD/GCGpIZ/QHYyeH2Gzjvr0ZJI62/50DIzT8XRgQ6JvptVu" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.css" integrity="sha384-8xTxM5sJRAUB0ckdBghB5am+aw+0kC5FfSUzMI+KI+UD8uBCNeSkdi8I1J4+Wjwu" crossorigin="anonymous">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.js" integrity="sha384-gE5xOW4MVOjJL1A2SbxwvQw/qet6h8Vdv06j3JQGhBW4d1H5hXYB12WsrUBgU439" crossorigin="anonymous"></script>
+
+
+</head>
+
+<body>
+<div class="container-fluid bounded">
+  <div id="first-bar" class="row topbar inner-top top">
+    <header class="col">
+      <h1><a href="/">The Stacks project</a></h1>
+    </header>
+
+    <nav id="header">
+      <ul id="quicklinks">
+        <li><a href="/bibliography">bibliography</a>
+        <li><a href="https://www.math.columbia.edu/~dejong/wordpress/">blog</a>
+      </ul>
+
+      <form id="quicksearch" action="/search">
+        <span id="search-icon"><img src="/static/images/search.svg"></span>
+        <input type="search" name="query" size="16" placeholder="keywords or a tag" value="">
+      </form>
+    </nav>
+  </div>
+
+  <nav id="second-bar" class="row topbar sticky-top">
+    
+      <ul class="col-11 col-sm-11 col-md-11 col-lg-12 col-xl-12" id="crumbs">
+        <li><a href="/browse">Table of contents</a></li>
+        
+  
+  
+    <li>Part <a href="/tag/0ELV" data-tag="0ELV">3</a>: Topics in Scheme Theory
+    
+  
+    <li>Chapter <a href="/tag/0H4B" data-tag="0H4B">62</a>: Relative Cycles
+    
+  
+    <li class="active">Section <a href="/tag/0H4Z" data-tag="0H4Z">62.6</a>: Relative cycles
+    <span id="citation">(<a href="/tag/0H4Z/cite">cite</a>)</span>
+  
+
+
+      </ul>
+    
+
+    
+      <div class="col-1 col-sm-1 col-md-1" id="burger">
+        <input type="checkbox" id="burger-input"></input>
+
+        <label id="burger-icon" for="burger-input">
+          <span id="top-bun"></span>
+          <span id="meat"></span>
+          <span id="bottom-bun"></span>
+        </label>
+
+        <div id="burger-content">
+          
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/0H4N">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/0H5H">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  
+
+
+        </div>
+      </div>
+    
+
+    
+  </nav>
+
+  <div class="row" id="content">
+    <section id="main" class="col-xs-12 col-sm-12 col-md-12 col-lg-8 col-xl-8">
+      
+<div class="html" id="tag">
+  
+
+  
+
+  
+
+  <h2 id="relative-cycles-section-families-specialization" class="tex-section"><span data-tag="0H4Z">62.6</span> Relative cycles</h2>
+
+<p>
+Here is the definition we will work with; see Section <a href="/tag/0H6T" data-tag="0H6T">62.15</a> for a comparison with the definitions in <span class="cite">[<a href="/bibliography/SV">SV</a>]</span>. 
+</p>
+<p>
+<article class="env-definition" id="0H50">
+  <p><a class="environment-identifier" href="/tag/0H50">Definition <span data-tag="0H50">62.6.1</span>.</a> Let $S$ be a locally Noetherian scheme. Let $f : X \to S$ be a morphism of schemes which is locally of finite type. Let $r \geq 0$ be an integer. A <em>relative $r$-cycle on $X/S$</em> is a family $\alpha $ of $r$-cycles on fibres of $X/S$ such that for every morphism $g : S' \to S$ where $S'$ is the spectrum of a discrete valuation ring we have </p>
+  <div class="equation">
+  \[  sp_{X'/S'}(\alpha _\eta ) = \alpha _0  \]
+</div>
+  <p> where $sp_{X'/S'}$ is as in Section <a href="/tag/0H4H" data-tag="0H4H">62.4</a> and $\alpha _\eta $ (resp. $\alpha _0$) is the value of the base change $g^*\alpha $ of $\alpha $ at the generic (resp. closed) point of $S'$. The group of all relative $r$-cycles on $X/S$ is denoted $z(X/S, r)$. </p>
+</article> 
+</p>
+<p>
+<article class="env-lemma" id="0H51">
+  <p><a class="environment-identifier" href="/tag/0H51">Lemma <span data-tag="0H51">62.6.2</span>.</a> Let $\alpha $ be a relative $r$-cycle on $X/S$ as in Definition <a href="/tag/0H50" data-tag="0H50">62.6.1</a>. Then any restriction, base change, flat pullback, or proper pushforward of $\alpha $ is a relative $r$-cycle. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      For flat pullback use Lemma <a href="/tag/0H4L" data-tag="0H4L">62.4.4</a>. Restriction is a special case of flat pullback. To see it holds for base change use that base change is transitive. For proper pushforward use Lemma <a href="/tag/0H4M" data-tag="0H4M">62.4.5</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H52">
+  <p><a class="environment-identifier" href="/tag/0H52">Lemma <span data-tag="0H52">62.6.3</span>.</a> Let $f : X \to S$ be a morphism of schemes. Assume $S$ locally Noetherian and $f$ locally of finite type. Let $r \geq 0$ be an integer. Let $\alpha $ be a family of $r$-cycles on fibres of $X/S$. Let $\{ g_ i : S_ i \to S\} $ be a h covering (More on Flatness, Definition <a href="/tag/0ETS" data-tag="0ETS">38.34.2</a>). Then $\alpha $ is a relative $r$-cycle if and only if each base change $g_ i^*\alpha $ is a relative $r$-cycle. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      If $\alpha $ is a relative $r$-cycle, then each base change $g_ i^*\alpha $ is a relative $r$-cycle by Lemma <a href="/tag/0H51" data-tag="0H51">62.6.2</a>. Assume each $g_ i^*\alpha $ is a relative $r$-cycle. Let $g : S' \to S$ be a morphism where $S'$ is the spectrum of a discrete valuation ring. After replacing $S$ by $S'$, $X$ by $X' = X \times _ S S'$, and $\alpha $ by $\alpha ' = g^*\alpha $ and using that the base change of a h covering is a h covering (More on Flatness, Lemma <a href="/tag/0ETY" data-tag="0ETY">38.34.9</a>) we reduce to the problem studied in the next paragraph. 
+    <p>
+      Assume $S$ is the spectrum of a discrete valuation ring with closed point $0$ and generic point $\eta $. We have to show that $sp_{X/S}(\alpha _\eta ) = \alpha _0$. Since a h covering is a V covering (by definition), there is an $i$ and a specialization $s' \leadsto s$ of points of $S_ i$ with $g_ i(s') = \eta $ and $g_ i(s) = 0$, see Topologies, Lemma <a href="/tag/0ETN" data-tag="0ETN">34.10.13</a>. By Properties, Lemma <a href="/tag/054F" data-tag="054F">28.5.10</a> we can find a morphism $h : S' \to S_ i$ from the spectrum $S'$ of a discrete valuation ring which maps the generic point $\eta '$ to $s'$ and maps the closed point $0'$ to $s$. Denote $\alpha ' = h^*g_ i^*\alpha $. By assumption we have $sp_{X'/S'}(\alpha '_{\eta '}) = \alpha '_{0'}$. Since $g = g_ i \circ h : S' \to S$ is the morphism of schemes induced by an extension of discrete valuation rings we conclude that $sp_{X/S}$ and $sp_{X'/S'}$ are compatible with base change maps on the fibres, see Lemma <a href="/tag/0H4K" data-tag="0H4K">62.4.3</a>. We conclude that $sp_{X/S}(\alpha _\eta ) = \alpha _0$ because the base change map $Z_ r(X_0) \to Z_ r(X'_{0'})$ is injective as discussed in Section <a href="/tag/0H4E" data-tag="0H4E">62.3</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H53">
+  <p><a class="environment-identifier" href="/tag/0H53">Lemma <span data-tag="0H53">62.6.4</span>.</a> Let $f : X \to S$ be a morphism of schemes. Assume $S$ locally Noetherian and $f$ locally of finite type. Let $r, e \geq 0$ be integers. Let $\alpha $ be a family of $r$-cycles on fibres of $X/S$. Let $\{ f_ i : X_ i \to X\} $ be a jointly surjective family of flat morphisms, locally of finite type, and of relative dimension $e$. Then $\alpha $ is a relative $r$-cycle if and only if each flat pullback $f_ i^*\alpha $ is a relative $r$-cycle. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      If $\alpha $ is a relative $r$-cycle, then each pull back $f_ i^*\alpha $ is a relative $r$-cycle by Lemma <a href="/tag/0H51" data-tag="0H51">62.6.2</a>. Assume each $f_ i^*\alpha $ is a relative $r$-cycle. Let $g : S' \to S$ be a morphism where $S'$ is the spectrum of a discrete valuation ring. After replacing $S$ by $S'$, $X$ by $X' = X \times _ S S'$, and $\alpha $ by $\alpha ' = g^*\alpha $ we reduce to the problem studied in the next paragraph. 
+    <p>
+      Assume $S$ is the spectrum of a discrete valuation ring with closed point $0$ and generic point $\eta $. We have to show that $sp_{X/S}(\alpha _\eta ) = \alpha _0$. Denote $f_{i, 0} : X_{i, 0} \to X_0$ the base change of $f_ i$ to the closed point of $S$. Similarly for $f_{i, \eta }$. Observe that 
+    <p>
+      <div class="equation">
+  \[  f_{i, 0}^*sp_{X/S}(\alpha _\eta ) = sp_{X_ i/S}(f_{i, \eta }^*\alpha _\eta ) = f_{i, 0}^*\alpha _0  \]
+</div>
+    <p>
+       Namely, the first equality holds by Lemma <a href="/tag/0H4L" data-tag="0H4L">62.4.4</a> and the second by assumption. Since the family of maps $f_{i, 0}^* : Z_ r(X_0) \to Z_ r(X_{i, 0})$ is jointly injective (due to the fact that $f_{i, 0}$ is jointly surjective), we conclude what we want. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H54">
+  <p><a class="environment-identifier" href="/tag/0H54">Lemma <span data-tag="0H54">62.6.5</span>.</a> Let $S$ be a locally Noetherian scheme. Let $i : X \to Y$ be a closed immersion of schemes locally of finite type over $S$. Let $r \geq 0$. Let $\alpha $ be a family of $r$-cycles on fibres of $X/S$. Then $\alpha $ is a relative $r$-cycle on $X/S$ if and only if $i_*\alpha $ is a relative $r$-cycle on $Y/S$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Since base change commutes with $i_*$ (Lemma <a href="/tag/0H4P" data-tag="0H4P">62.5.1</a>) it suffices to prove the following: if $S$ is the spectrum of a discrete valuation ring with generic point $\eta $ and closed point $0$, then $sp_{X/S}(\alpha _\eta ) = \alpha _0$ if and only if $sp_{Y/S}(i_{\eta , *}\alpha _\eta ) = i_{0, *}\alpha _0$. This is true because $i_{0, *} : Z_ r(X_0) \to Z_ r(Y_0)$ is injective and because $i_{0, *}sp_{X/S}(\alpha _\eta ) = sp_{Y/S}(i_{\eta , *}\alpha _\eta )$ by Lemma <a href="/tag/0H4M" data-tag="0H4M">62.4.5</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+The following lemma will be strengthened in Lemma <a href="/tag/0H5C" data-tag="0H5C">62.6.12</a>. 
+</p>
+<p>
+<article class="env-lemma" id="0H55">
+  <p><a class="environment-identifier" href="/tag/0H55">Lemma <span data-tag="0H55">62.6.6</span>.</a> Let $f : X \to S$ be a morphism of schemes. Assume $S$ is locally Noetherian and $f$ locally of finite type. Let $r \geq 0$. Let $\alpha $ and $\beta $ be relative $r$-cycles on $X/S$. The following are equivalent </p>
+  <p><ol>
+  <li><p>
+$\alpha = \beta $, and 
+</p>
+</li><li><p>
+$\alpha _\eta = \beta _\eta $ for any generic point $\eta \in S$ of an irreducible component of $S$. 
+</p>
+</li>
+</ol></p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      The implication (1) $\Rightarrow $ (2) is immediate. Assume (2). For every $s \in S$ we can find an $\eta $ as in (2) which specializes to $s$. By Properties, Lemma <a href="/tag/054F" data-tag="054F">28.5.10</a> we can find a morphism $g : S' \to S$ from the spectrum $S'$ of a discrete valuation ring which maps the generic point $\eta '$ to $\eta $ and maps the closed point $0$ to $s$. Then $\alpha _ s$ and $\beta _ s$ are elements of $Z_ r(X_ s)$ which base change to the same element of $Z_ r(X_{0'})$, namely $sp_{X_{S'}/S'}(\alpha _{\eta '})$ where $\alpha _{\eta '}$ is the base change of $\alpha _\eta $. Since the base change map $Z_ r(X_ s) \to Z_ r(X_{0'})$ is injective as discussed in Section <a href="/tag/0H4E" data-tag="0H4E">62.3</a> we conclude $\alpha _ s = \beta _ s$. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H56">
+  <p><a class="environment-identifier" href="/tag/0H56">Lemma <span data-tag="0H56">62.6.7</span>.</a> In the situation of Example <a href="/tag/0H4Q" data-tag="0H4Q">62.5.2</a> assume $S$ is locally Noetherian and $\mathcal{F}$ is flat over $S$ in dimensions $\geq r$ (More on Flatness, Definition <a href="/tag/0CWG" data-tag="0CWG">38.20.10</a>). Then $[\mathcal{F}/X/S]_ r$ is a relative $r$-cycle on $X/S$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      By More on Flatness, Lemma <a href="/tag/0CWF" data-tag="0CWF">38.20.9</a> the hypothesis on $\mathcal{F}$ is preserved by any base change. Also, formation of $[\mathcal{F}/X/S]_ r$ is compatible with any base change by Lemma <a href="/tag/0H4R" data-tag="0H4R">62.5.3</a>. Since the condition of being compatible with specializations is checked after base change to the spectrum of a discrete valuation ring, this reduces us to the case where $S$ is the spectrum of a valuation ring. In this case the set $U = \{ x \in X \mid \mathcal{F}\text{ flat at }x\text{ over }S\} $ is open in $X$ by More on Flatness, Lemma <a href="/tag/05IQ" data-tag="05IQ">38.13.11</a>. Since the complement of $U$ in $X$ has fibres of dimension $< r$ over $S$ by assumption, we see that restriction along the inclusion $U \subset X$ induces an isomorphism on the groups of $r$-cycles on fibres after any base change, compatible with specialization maps and with formation of the relative cycle associated to $\mathcal{F}$. Thus it suffices to show compatibility with specializations for $[\mathcal{F}|_ U / U /S]_ r$. Since $\mathcal{F}|_ U$ is flat over $S$, this follows from Lemma <a href="/tag/0H4I" data-tag="0H4I">62.4.1</a> and the definitions. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H57">
+  <p><a class="environment-identifier" href="/tag/0H57">Lemma <span data-tag="0H57">62.6.8</span>.</a> In the situation of Example <a href="/tag/0H4S" data-tag="0H4S">62.5.4</a> assume $S$ is locally Noetherian and $Z$ is flat over $S$ in dimensions $\geq r$. Then $[Z/X/S]_ r$ is a relative $r$-cycle on $X/S$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      The assumption means that $\mathcal{O}_ Z$ is flat over $S$ in dimensions $\geq r$. Thus applying Lemma <a href="/tag/0H56" data-tag="0H56">62.6.7</a> with $\mathcal{F} = (Z \to X)_*\mathcal{O}_ Z$ we conclude. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+Let $S$ be a locally Noetherian scheme. Let $f : X \to S$ be a morphism which is of finite type. Let $r \geq 0$. Denote $Hilb(X/S, r)$ the set of closed subschemes $Z \subset X$ such that $Z \to S$ is flat and of relative dimension $\leq r$. By Lemma <a href="/tag/0H57" data-tag="0H57">62.6.8</a> for each $Z \in Hilb(X/S, r)$ we have an element $[Z/X/S]_ r \in z(X/S, r)$. Thus we obtain a group homomorphism 
+</p>
+<div class="equation" id="0H58">
+    <span class="equation-label"><a href="/tag/0H58" data-tag="0H58">62.6.8.1</a></span>
+  <div>\begin{equation}  \label{relative-cycles-equation-cycle-classes} \text{free abelian group on }Hilb(X/S, r) \longrightarrow z(X/S, r) \end{equation}</div>
+</div>
+<p>
+ sending $\sum n_ i[Z_ i]$ to $\sum n_ i[Z_ i/X/S]_ r$. A key feature of relative $r$-cycles is that they are locally (on $X$ and $S$ in suitable topologies) in the image of this map. 
+</p>
+<p>
+<article class="env-lemma" id="0H59">
+  <p><a class="environment-identifier" href="/tag/0H59">Lemma <span data-tag="0H59">62.6.9</span>.</a> Let $f : X \to S$ be a finite type morphism of schemes with $S$ Noetherian. Let $r \geq 0$. Let $\alpha $ be a relative $r$-cycle on $X/S$. Then there is a proper, completely decomposed (More on Morphisms, Definition <a href="/tag/0GTI" data-tag="0GTI">37.78.1</a>) morphism $g : S' \to S$ such that $g^*\alpha $ is in the image of (<a href="/tag/0H58" data-tag="0H58">62.6.8.1</a>). </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      By Noetherian induction, we may assume the result holds for the pullback of $\alpha $ by any closed immersion $g : S' \to S$ which is not an isomorphism. 
+    <p>
+      Let $S_1 \subset S$ be an irreducible component (viewed as an integral closed subscheme). Let $S_2 \subset S$ be the closure of the complement of $S'$ (viewed as a reduced closed subscheme). If $S_2 \not= \emptyset $, then the result holds for the pullback of $\alpha $ by $S_1 \to S$ and $S_2 \to S$. If $g_1 : S'_1 \to S_1$ and $g_2 : S'_2 \to S_2$ are the corresponding completely decomposed proper morphisms, then $S' = S'_1 \amalg S'_2 \to S$ is a completely decomposed proper morphism and we see the result holds for $S$<a class="footnotemark footnote-offset" href="#footnote-1" id="footnote-1-mark"></a><a href="#footnote-1"><sup>1</sup></a> . Thus we may assume $S' \to S$ is bijective and we reduce to the case described in the next paragraph. 
+    <p>
+      Assume $S$ is integral. Let $\eta \in S$ be the generic point and let $K = \kappa (\eta )$ be the function field of $S$. Then $\alpha _\eta $ is an $r$-cycle on $X_ K$. Write $\alpha _\eta = \sum n_ i[Y_ i]$. Taking the closure of $Y_ i$ we obtain integral closed subschemes $Z_ i \subset X$ whose base change to $\eta $ is $Y_ i$. By generic flatness (for example Morphisms, Proposition <a href="/tag/052A" data-tag="052A">29.28.1</a>), we see that $Z_ i$ is flat over a nonempty open $U$ of $S$ for each $i$. Applying More on Flatness, Lemma <a href="/tag/081R" data-tag="081R">38.31.1</a> we can find a $U$-admissible blowing up $g : S' \to S$ such that the strict transform $Z'_ i \subset X_{S'}$ of $Z_ i$ is flat over $S'$. Then $\beta = \sum n_ i[Z'_ i/X_{S'}/S']_ r$ is in the image of (<a href="/tag/0H58" data-tag="0H58">62.6.8.1</a>) and $\beta = g^*\alpha $ by Lemma <a href="/tag/0H55" data-tag="0H55">62.6.6</a>. 
+    <p>
+      However, this does not finish the proof as $S' \to S$ may not be completely decomposed. This is easily fixed: denoting $T \subset S$ the complement of $U$ (viewed as a closed subscheme), by Noetherian induction we can find a completely decomposed proper morphism $T' \to T$ such that $(T' \to S)^*\alpha $ is in the image of (<a href="/tag/0H58" data-tag="0H58">62.6.8.1</a>). Then $S' \amalg T' \to S$ does the job. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H5A">
+  <p><a class="environment-identifier" href="/tag/0H5A">Lemma <span data-tag="0H5A">62.6.10</span>.</a> Let $f : X \to S$ be a finite type morphism of schemes with $S$ the spectrum of a discrete valuation ring. Let $r \geq 0$. Then (<a href="/tag/0H58" data-tag="0H58">62.6.8.1</a>) is surjective. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      This of course follows from Lemma <a href="/tag/0H59" data-tag="0H59">62.6.9</a> but we can also see it directly as follows. Say $\alpha $ is a relative $r$-cycle on $X/S$. Write $\alpha _\eta = \sum n_ i[Z_ i]$ (the sum is finite). Denote $\overline{Z}_ i \subset X$ the closure of $Z_ i$ as in Section <a href="/tag/0H4H" data-tag="0H4H">62.4</a>. Then $\alpha = \sum n_ i[\overline{Z}_ i/X/S]$. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H5B">
+  <p><a class="environment-identifier" href="/tag/0H5B">Lemma <span data-tag="0H5B">62.6.11</span>.</a> Let $f : X \to S$ be a morphism of schemes. Let $r \geq 0$. Assume $S$ locally Noetherian and $f$ smooth of relative dimension $r$. Let $\alpha \in z(X/S, r)$. Then the support of $\alpha $ is open and closed in $X$ (see proof for a more precise result). </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Let $x \in X$ with image $s \in S$. Since $f$ is smooth, there is a unique irreducible component $Z(x)$ of $X_ s$ which contains $x$. Then $\dim (Z(x)) = r$. Let $n_ x$ be the coefficient of $Z(x)$ in the cycle $\alpha _ s$. We will show the function $x \mapsto n_ x$ is locally constant on $X$. 
+    <p>
+      Let $g : S' \to S$ be a morphism of locally Noetherian schemes. Let $X'$ be the base change of $X$ and let $\alpha ' = g^*\alpha $ be the base change of $\alpha $. Let $x' \in X'$ map to $s' \in S'$, $x \in X$, and $s \in S$. We claim $n_{x'} = n_ x$. Namely, since $Z(x)$ is smooth over $\kappa (s)$ we see that $Z(x) \times _{\mathop{\mathrm{Spec}}(\kappa (s))} \mathop{\mathrm{Spec}}(\kappa (s'))$ is reduced. Since $Z(x')$ is an irreducible component of this scheme, we see that the coefficient $n_{x'}$ of $Z(x')$ in $\alpha '_{s'}$ is the same as the coefficient $n_ x$ of $Z(x)$ in $\alpha _ s$ by the definition of base change in Section <a href="/tag/0H4E" data-tag="0H4E">62.3</a> thereby proving the claim. 
+    <p>
+      Since $X$ is locally Noetherian, to show that $x \mapsto n_ x$ is locally constant, it suffices to show: if $x' \leadsto x$ is a specialization in $X$, then $n_{x'} = n_ x$. Choose a morphism $S' \to X$ where $S'$ is the spectrum of a discrete valuation ring mapping the generic point $\eta $ to $x'$ and the closed point $0$ to $x$. See Properties, Lemma <a href="/tag/054F" data-tag="054F">28.5.10</a>. Then the base change $X' \to S'$ of $f$ by $S' \to S$ has a section $\sigma : S' \to X'$ such that $\sigma (\eta ) \leadsto \sigma (0)$ is a specialization of points of $X'$ mapping to $x' \leadsto x$ in $X$. Thus we reduce to the claim in the next paragraph. 
+    <p>
+      Let $S$ be the spectrum of a discrete valuation ring with generic point $\eta $ and closed point $0$ and we have a section $\sigma : S \to X$. Claim: $n_{\sigma (\eta )} = n_{\sigma (0)}$. By the discussion in More on Morphisms, Section <a href="/tag/055K" data-tag="055K">37.29</a> and especially More on Morphisms, Lemma <a href="/tag/055R" data-tag="055R">37.29.6</a> after replacing $X$ by an open subscheme, we may assume the fibres of $X \to S$ are connected. Since these fibres are smooth, they are irreducible. Then we see that $\alpha _\eta = n[X_\eta ]$ with $n = n_{\sigma (\eta )}$ and the relation $sp_{X/S}(\alpha _\eta ) = \alpha _0$ implies $\alpha _0 = n[X_0]$, i.e., $n_{\sigma (0)} = n$ as desired. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H5C">
+  <p><a class="environment-identifier" href="/tag/0H5C">Lemma <span data-tag="0H5C">62.6.12</span>.</a> Let $f : X \to S$ be a morphism of schemes. Assume $S$ locally Noetherian and $f$ locally of finite type. Let $r \geq 0$ and $\alpha , \beta \in z(X/S, r)$. The set $E = \{ s \in S : \alpha _ s = \beta _ s\} $ is closed in $S$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      The question is local on $S$, thus we may assume $S$ is affine. Let $X = \bigcup U_ i$ be an affine open covering. Let $E_ i = \{ s \in S : \alpha _ s|_{U_{i, s}} = \beta _ s|_{U_{i, s}}\} $. Then $E = \bigcap E_ i$. Hence it suffices to prove the lemma for $U_ i \to S$ and the restriction of $\alpha $ and $\beta $ to $U_ i$. This reduces us to the case discussed in the next paragraph. 
+    <p>
+      Assume $X$ and $S$ are quasi-compact. Set $\gamma = \alpha - \beta $. Then $E = \{ s \in S : \gamma _ s = 0\} $. By Lemma <a href="/tag/0H57" data-tag="0H57">62.6.8</a> there exists a jointly surjective finite family of proper morphisms $\{ g_ i : S_ i \to S\} $ such that $g_ i^*\gamma $ is in the image of (<a href="/tag/0H58" data-tag="0H58">62.6.8.1</a>). Observe that $E_ i = g_ i^{-1}(E)$ is the set of point $t \in S_ i$ such that $(g_ i^*\gamma )_ t = 0$. If $E_ i$ is closed for all $i$, then $E = \bigcup g_ i(E_ i)$ is closed as well. This reduces us to the case discussed in the next paragraph. 
+    <p>
+      Assume $X$ and $S$ are quasi-compact and $\gamma = \sum n_ i[Z_ i/X/S]_ r$ for a finite number of closed subschemes $Z_ i \subset X$ flat and of relative dimension $\leq r$ over $S$. Set $X' = \bigcup Z_ i$ (scheme theoretic union). Then $i : X' \to X$ is a closed immersion and $X'$ has relative dimension $\leq r$ over $S$. Also $\gamma = i_*\gamma '$ where $\gamma ' = \sum n_ i[Z_ i/X'/S]_ r$. Since clearly $E = E' = \{ s \in S : \gamma '_ s = 0\} $ we reduce to the case discussed in the next paragraph. 
+    <p>
+      Assume $X$ has relative dimension $\leq r$ over $S$. Let $s \in S$, $s \not\in E$. We will show that there exists an open neighbourhood $V \subset S$ of $s$ such that $E \cap V$ is empty. The assumption $s \not\in E$ means there exists an integral closed subscheme $Z \subset X_ s$ of dimension $r$ such that the coefficient $n$ of $[Z]$ in $\gamma _ s$ is nonzero. Let $x \in Z$ be the generic point. Since $\dim (Z) = r$ we see that $x$ is a generic point of an irreducible component (namely $Z$) of $X_ s$. Thus after replacing $X$ by an open neighbourhood of $x$, we may assume that $Z$ is the only irreducible component of $X_ s$. In particular, we have $\gamma _ s = n[Z]$. 
+    <p>
+      At this point we apply More on Morphisms, Lemma <a href="/tag/052E" data-tag="052E">37.47.1</a> and we obtain a diagram 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ X \ar[dd] &  X' \ar[l]^ g \ar[d]^\pi &  x \ar@{|->}[dd] &  x' \ar@{|->}[l] \ar@{|->}[d] \\  &  Y \ar[d]^ h &  &  y \ar@{|->}[d] \\  S \ar@{=}[r] &  S &  s &  s \ar@{=}[l] }  \]
+</div>
+    <p>
+       with all the properties listed there. Let $\gamma ' = g^*\gamma $ be the flat pullback. Note that $E \subset E' = \{ s \in S: \gamma '_ s = 0\} $ and that $s \not\in E'$ because the coefficient of $Z'$ in $\gamma '_ s$ is nonzero, where $Z' \subset X'_ s$ is the closure of $x'$. Similarly, set $\gamma '' = \pi _*\gamma '$. Then we have $E' \subset E'' = \{ s \in S: \gamma ''_ s = 0\} $ and $s \not\in E''$ because the coefficient of $Z''$ in $\gamma ''_ s$ is nonzero, where $Z'' \subset Y_ s$ is the closure of $y$. By Lemma <a href="/tag/0H5B" data-tag="0H5B">62.6.11</a> and openness of $Y \to S$ we see that an open neighbourhood of $s$ is disjoint from $E''$ and the proof is complete. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H5D">
+  <p><a class="environment-identifier" href="/tag/0H5D">Lemma <span data-tag="0H5D">62.6.13</span>.</a> Let $S = \mathop{\mathrm{lim}}\nolimits _{i \in I} S_ i$ be the limit of a directed inverse system of Noetherian schemes with affine transition morphisms. Let $0 \in I$ and let $X_0 \to S_0$ be a finite type morphism of schemes. For $i \geq 0$ set $X_ i = S_ i \times _{S_0} X_0$ and set $X = S \times _{S_0} X_0$. If $S$ is Noetherian too, then </p>
+  <div class="equation">
+  \[  z(X/S, r) = \mathop{\mathrm{colim}}\nolimits _{i \geq 0} z(X_ i/S_ i, r)  \]
+</div>
+  <p> where the transition maps are given by base change of relative $r$-cycles. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Suppose that $i \geq 0$ and $\alpha _ i, \beta _ i \in z(X_ i/S_ i, r)$ map to the same element of $z(X/S, r)$. Then $S \to S_ i$ maps into the closed subset $E \subset S_ i$ of Lemma <a href="/tag/0H5C" data-tag="0H5C">62.6.12</a>. Hence for some $j \geq i$ the morphism $S_ j \to S_ i$ maps into $E$, see Limits, Lemma <a href="/tag/05F4" data-tag="05F4">32.4.10</a>. It follows that the base change of $\alpha _ i$ and $\beta _ i$ to $S_ j$ agree. Thus the map is injective. 
+    <p>
+      Let $\alpha \in z(X/S, r)$. Applying Lemma <a href="/tag/0H59" data-tag="0H59">62.6.9</a> a completely decomposed proper morphism $g : S' \to S$ such that $g^*\alpha $ is in the image of (<a href="/tag/0H58" data-tag="0H58">62.6.8.1</a>). Set $X' = S' \times _ S X$. We write $g^*\alpha = \sum n_ a [Z_ a/X'/S']_ r$ for some $Z_ a \subset X'$ closed subscheme flat and of relative dimension $\leq r$ over $S'$. 
+    <p>
+      Now we bring the machinery of Limits, Section <a href="/tag/01ZL" data-tag="01ZL">32.10</a> ff to bear. We can find an $i \geq 0$ such that there exist 
+    <p>
+      <ol>
+  <li><p>
+a completely decomposed proper morphism $g_ i : S'_ i \to S_ i$ whose base change to $S$ is $g : S' \to S$, 
+</p>
+</li><li><p>
+setting $X'_ i = S'_ i \times _{S_ i} X_ i$ closed subschemes $Z_{ai} \subset X'_ i$ flat and of relative dimension $\leq r$ over $S'_ i$ whose base change to $S'$ is $Z_ a$. 
+</p>
+</li>
+</ol>
+    <p>
+       To do this one uses Limits, Lemmas <a href="/tag/01ZM" data-tag="01ZM">32.10.1</a>, <a href="/tag/01ZP" data-tag="01ZP">32.8.5</a>, <a href="/tag/04AI" data-tag="04AI">32.8.7</a>, <a href="/tag/081F" data-tag="081F">32.13.1</a>, and <a href="/tag/05M5" data-tag="05M5">32.18.1</a> and More on Morphisms, Lemma <a href="/tag/0GTM" data-tag="0GTM">37.78.5</a>. Consider $\alpha '_ i = \sum n_ a [Z_{ai}/X'_ i/S'_ i]_ r \in z(X'_ i/S'_ i, r)$. The image of $\alpha '_ i$ in $z(X'/S', r)$ agrees with the base change $g^*\alpha $ by construction. 
+    <p>
+      Set $S''_ i = S'_ i \times _{S_ i} S'_ i$ and $X''_ i = S''_ i \times _{S_ i} X_ i$ and set $S'' = S' \times _ S S'$ and $X'' = S'' \times _ S X$. We denote $\text{pr}_1, \text{pr}_2 : S'' \to S'$ and $\text{pr}_1, \text{pr}_2 : S''_ i \to S'_ i$ the projections. The two base changes $\text{pr}_1^*\alpha '_ i$ and $\text{pr}_1^*\alpha '_ i$ map to the same element of $z(X''/S'', r)$ because $\text{pr}_1^*g^*\alpha = \text{pr}_1^*g^*\alpha $. Hence after increasing $i$ we may assume that $\text{pr}_1^*\alpha '_ i = \text{pr}_1^*\alpha '_ i$ by the first paragraph of the proof. By Lemma <a href="/tag/0H4X" data-tag="0H4X">62.5.9</a> we obtain a unique family $\alpha _ i$ of $r$-cycles on fibres of $X_ i/S_ i$ with $g_ i^*\alpha _ i = \alpha '_ i$ (this uses that $S'_ i \to S_ i$ is completely decomposed). By Lemma <a href="/tag/0H52" data-tag="0H52">62.6.3</a> we see that $\alpha _ i \in z(X_ i/S_ i, r)$. The uniqueness in Lemma <a href="/tag/0H4X" data-tag="0H4X">62.5.9</a> implies that the image of $\alpha _ i$ in $z(X/S, r)$ is $\alpha $ and the proof is complete. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H5E">
+  <p><a class="environment-identifier" href="/tag/0H5E">Lemma <span data-tag="0H5E">62.6.14</span>.</a> Let $S$ be a locally Noetherian scheme. Let $i : X \to X'$ be a thickening of schemes locally of finite type over $S$. Let $r \geq 0$. Then $i_* : z(X/S, r) \to z(X'/S, r)$ is a bijection. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Since $i_ s : X_ s \to X'_ s$ is a thickening it is clear that $i_*$ induces a bijection between families of $r$-cycles on the fibres of $X/S$ and families of $r$-cycles on the fibres of $X'/S$. Also, given a family $\alpha $ of $r$-cycles on the fibres of $X/S$ $\alpha \in z(X/S, r) \Leftrightarrow i_*\alpha \in z(X'/S, r)$ by Lemma <a href="/tag/0H54" data-tag="0H54">62.6.5</a>. The lemma follows. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H5F">
+  <p><a class="environment-identifier" href="/tag/0H5F">Lemma <span data-tag="0H5F">62.6.15</span>.</a> Let $S$ be a locally Noetherian scheme. Let $X$ be a scheme locally of finite type over $S$. Let $r \geq 0$. Let $U \subset X$ be an open such that $X \setminus U$ has relative dimension $< r$ over $S$, i.e., $\dim (X_ s \setminus U_ s) < r$ for all $s \in S$. Then restriction defines a bijection $z(X/S, r) \to z(U/S, r)$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Since $Z_ r(X_ s) \to Z_ r(U_ s)$ is a bijection by the dimension assumption, we see that restriction induces a bijection between families of $r$-cycles on the fibres of $X/S$ and families of $r$-cycles on the fibres of $U/S$. These restriction maps $Z_ r(X_ s) \to Z_ r(U_ s)$ are compatible with base change and with specializations, see Lemma <a href="/tag/0H4P" data-tag="0H4P">62.5.1</a> and <a href="/tag/0H4L" data-tag="0H4L">62.4.4</a>. The lemma follows easily from this; details omitted. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0H5G">
+  <p><a class="environment-identifier" href="/tag/0H5G">Lemma <span data-tag="0H5G">62.6.16</span>.</a> Let $g : S' \to S$ be a universal homeomorphism of locally Noetherian schemes which induces isomorphisms of residue fields. Let $f : X \to S$ be locally of finite type. Set $X' = S' \times _ S X$. Let $r \geq 0$. Then base change by $g$ determines a bijection $z(X/S, r) \to z(X'/S', r)$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      By Lemma <a href="/tag/0H4Y" data-tag="0H4Y">62.5.10</a> we have a bijection between the group of families of $r$-cycles on fibres of $X/S$ and the group of families of $r$-cycles on fibres of $X'/S'$. Say $\alpha $ is a families of $r$-cycles on fibres of $X/S$ and $\alpha ' = g^*\alpha $ is the base change. If $R$ is a discrete valuation ring, then any morphism $h : \mathop{\mathrm{Spec}}(R) \to S$ factors as $g \circ h'$ for some unique morphism $h' : \mathop{\mathrm{Spec}}(R) \to S'$. Namely, the morphism $S' \times _ S \mathop{\mathrm{Spec}}(R) \to \mathop{\mathrm{Spec}}(R)$ is a universal homomorphism inducing bijections on residue fields, and hence has a section (for example because $R$ is a seminormal ring, see Morphisms, Section <a href="/tag/0EUK" data-tag="0EUK">29.48</a>). Thus the condition that $\alpha $ is compatible with specializations (i.e., is a relative $r$-cycle) is equivalent to the condition that $\alpha '$ is compatible with specializations. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+
+
+  <script type="text/javascript">
+$(document).ready(function() {
+  // move extras from parent element to after environment name and number
+  $("article a[data-toggle]").each(function(index, element) {
+    $(element).insertAfter(($(element).parent().find("a.environment-identifier")));
+  });
+
+  $('article a[data-toggle="popover"]').popover()
+
+  // render mathematics in popovers
+  $("[data-toggle=popover]").on('shown.bs.popover', function () {
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, $("div.popover-body").html()]);
+  });
+});
+  </script>
+
+  
+
+  
+    <section id="footnotes">
+    
+      <div><a id="footnote-1" class="footnote-offset"></a><a href="#footnote-1-mark">[1]</a> Namely, any closed subscheme of $S'_1 \times _ S X$ flat and of relative dimension $\leq r$ over $S'_1$ may be viewed as a closed subscheme of $S' \times _ S X$ flat and of relative dimension $\leq r$ over $S'$.</div>
+    
+    </section>
+  
+</div>
+
+
+<hr>
+
+<section id="comments">
+  <h2>Comments (0)</h2>
+
+  
+
+  
+</section>
+
+<hr>
+
+<section id="post-comment">
+  <h2>Post a comment</h2>
+  <p>Your email address will not be published. Required fields are marked.
+  <p>In your comment you can use <a href="/markdown">Markdown</a> and LaTeX style mathematics (enclose it like <code>$\pi$</code>). A preview option is available if you wish to see how it works out (just click on the eye in the toolbar).
+  <noscript><p>Unfortunately JavaScript is disabled in your browser, so the comment preview function will not work.</p></noscript>
+
+  <p>All contributions are licensed under the <a href="https://github.com/stacks/stacks-project/blob/master/COPYING">GNU Free Documentation License</a>.
+
+  <form name="comment" id="comment-form" action="/post-comment" method="post">
+    <label for="name">Name<sup>*</sup>:</label>
+    <input type="text" name="name" id="name" required><br>
+
+    <label for="mail">E-mail<sup>*</sup>:</label>
+    <input type="email" name="mail" id="mail" required><br>
+
+    <label for="site">Site:</label>
+    <input type="url" name="site" id="site"><br>
+
+    <label>Comment:</label>
+    <textarea name="comment" id="comment-textarea" cols="80" rows="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+    <script type="text/javascript">
+var easymde = new EasyMDE({
+  autosave: {
+    enabled: true,
+    delay: 1000,
+    uniqueId: "comment-0H4Z",
+  },
+  element: $("#comment")[0],
+  forceSync: true,
+  insertTexts: { link: ["\\ref{", "}"], table: ["$", "$"], image: ["\\begin{equation}\n", "\n\\end{equation}\n"] }, // we hack into these insertion methods, I couldn't figure out how to write your own...
+  placeholder: "You can type your comment here, use the preview option to see what it will look like. If your comment is on a lemma, please leave your comment on the page of the lemma. Same with remarks, propositions, theorems, etc.",
+  previewRender: function(plaintext, preview) {
+    // deal with references
+    plaintext = plaintext.replace(/\\ref\{([0-9A-Z]{4})\}/g, "<span class=\"tag\">[$1](/tag/$1)</span>");
+    // deal with \[\] getting replaced to []
+    plaintext = plaintext.replace(/\\\[/g, "\\begin{equation}");
+    plaintext = plaintext.replace(/\\\]/g, "\\end{equation}");
+
+    output = this.parent.markdown(plaintext);
+
+    setTimeout(function() {
+      preview.innerHTML = output;
+      MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+    }, 0);
+
+    return "";
+  },
+  spellChecker: false,
+  status: false,
+  toolbar: [
+    "link", {name: "inline", action: EasyMDE.drawTable, className: "fa fa-usd"}, {name: "block", action: EasyMDE.drawImage, className: "fa fa-square"}, "|",
+    "bold", "italic", "|",
+    "ordered-list", "unordered-list", "|",
+    "preview"
+  ],
+});
+
+// make sure to show tags, not numbers
+var tagToggleHappened = false; // only do this once to not annoy the user too much
+easymde.codemirror.on("change", function() {
+  // if data-tag elements do not have tag attribute we need to make tags visible
+  if (!$("*[data-tag]").hasClass("tag") && !tagToggleHappened)
+    $("section#meta input.toggle").bootstrapToggle("toggle");
+  tagToggleHappened = true;
+});
+
+// prevent form submit when the captcha isn't correct
+// it's a bit silly to use HTML5 validation for this, as bots can figure that out
+// also save the author information to localStorage
+easymde.element.form.addEventListener("submit", function(event) {
+  if ($("#check").val() != $("#hidden-tag").val()) {
+    // explain captcha
+    $("#captcha-message").toggle();
+
+    // stop submit
+    event.preventDefault();
+    return false;
+  }
+
+  // save author information
+  localStorage.setItem("name", $("input#name").val());
+  localStorage.setItem("mail", $("input#mail").val());
+  localStorage.setItem("site", $("input#site").val());
+});
+    </script>
+
+    <p>In order to prevent bots from posting comments, we would like you to prove that you are human. You can do this by <em>filling in the name of the current tag</em> in the following input field. As a reminder, this is tag <span class="tag">0H4Z</span>. Beware of the difference between the letter&nbsp;'<span class="tag">O</span>' and the digit&nbsp;'<span class="tag">0</span>'.</p>
+    <!--<p>This <abbr title="Completely Automated Public Turing test to tell Computers and Humans Apart">captcha</abbr> seems more appropriate than the usual illegible gibberish, right?<br>-->
+    <label for="check">Tag:</label>
+    <input type="text" name="check" id="check" required autocomplete="off">
+    <button type="submit" class="btn btn-primary">Post comment</button>
+    <input type="hidden" name="tag" id="hidden-tag" value="0H4Z"><br>
+
+    <p id="captcha-message" style="display: none" class="alert alert-warning" role="alert">The tag you filled in for the captcha is wrong. You need to write <span class="tag">0H4Z</span>, in case you are confused.</p>
+
+    <script type="text/javascript">
+// enter in captcha fields causes \ref to appear (?!)
+$("input#check").on("keypress", function(e) {
+  if (e.which == 13) {
+    // always stop the event
+    e.preventDefault();
+
+    // perform clientside check as for actual submit
+    if ($("#check").val() != $("#hidden-tag").val()) {
+      // explain captcha
+      $("#captcha-message").toggle();
+    }
+    else {
+      $("form#comment-form").submit();
+    }
+  }
+});
+    </script>
+  </form>
+</section>
+
+
+
+
+    </section>
+	  <div class="col-lg-4 col-xl-4">
+	    <section id="meta" class="row topbar sticky-top">
+        
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/0H4N">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/0H5H">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  <hr>
+  
+    <a href="https://stacks.math.columbia.edu/download/relative-cycles.pdf#nameddest=0H4Z">View Section <span data-tag="0H4Z">62.6</span> as pdf</a>
+  
+
+  
+
+
+      </section>
+    </div>
+  </div>
+  <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.bundle.min.js" integrity="sha384-3ziFidFTgxJXHMDttyPJKDuTlmxJlwbSkojudK/CkRqKDOmeSbN6KLrGdrBQnT2n" crossorigin="anonymous"></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,1487 @@
+
+PAGE 1
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES
+J ¨ORG FRAUENDIENER AND CHRISTIAN KLEIN
+Abstract. A purely numerical approach to compact Riemann surfaces starting from plane
+algebraic curves is presented. The critical points of the algebraic curve are computed via a
+two-dimensional Newton iteration. The starting values for this iteration are obtained from the
+resultants with respect to both coordinates of the algebraic curve and a suitable pairing of their
+zeros. A set of generators of the fundamental group for the complement of these critical points in
+the complex plane is constructed from circles around these points and connecting lines obtained
+from a minimal spanning tree. The monodromies are computed by solving the deﬁning equation
+of the algebraic curve on collocation points along these contours and by analytically continuing
+the roots. The collocation points are chosen to correspond to Chebychev collocation points for
+an ensuing Clenshaw-Curtis integration of the holomorphic diﬀerentials which gives the periods
+of the Riemann surface with spectral accuracy. At the singularities of the algebraic curve,
+Puiseux expansions computed by contour integration on the circles around the singularities
+are used to identify the holomorphic diﬀerentials. The Abel map is also computed with the
+Clenshaw-Curtis algorithm and contour integrals. As an application of the code, solutions to
+the Kadomtsev-Petviashvili equation are computed on non-hyperelliptic Riemann surfaces.
+1. Introduction
+1.1. Background and Motivation. Riemann surfaces are important in many ﬁelds of math-
+ematics and physics. An interesting example for their applications are quasiperiodic solutions
+to certain integrable partial diﬀerential equations (PDEs) such as Korteweg-de Vries (KdV) and
+nonlinear Schr¨ odinger (NLS) equation given at the beginning of the 1970s by Novikov, Dubrovin,
+Its, Matveev, van Moerbeke, Krichever and others in terms of multidimensional theta functions
+on compact Riemann surfaces, see [1,8] and references therein for a historic account. Whereas the
+surfaces are hyperelliptic in the case of the KdV and NLS equation, Krichever’s [30] solutions to
+the Kadomtsev-Petviashvili (KP) equation can be given on arbitrary compact Riemann surfaces.
+These applications require eﬃcient numerical tools to study Riemann surfaces in cases where
+analytical methods are not yet available. First plots of KP solutions appeared in [33] and via
+Schottky uniformizations in [2]. Since all compact Riemann surfaces can be deﬁned via non-
+singular plane algebraic curves of the form
+(1) f(x,y ) =
+M∑
+i=1
+N∑
+j=1
+aijxiyj =
+N∑
+j=1
+aj(x)yj
+with constant complex coeﬃcients anm, Deconinck and van Hoeij developed an approach to the
+symbolic-numerical treatment of algebraic curves. Their work is distributed as the algcurves
+package with Maple, see [4–6]. It works for coeﬃcients given as exact arithmetic expressions,
+a restriction due to the use of exact integer arithmetic. A purely numerical approach to real
+hyperelliptic Riemann surfaces was given in [13–15] and for general hyperelliptic surfaces in [17].
+For a review of the current state of the art of computational approaches to Riemann surfaces,
+the reader is referred to [2]. A ﬁrst adaption of the algcurves package to Matlab for general
+complex coeﬃcients anm was presented in [16]. The fact that the coeﬃcients are general ﬂoating
+point numbers, removed the limitations in the Maple package on the coeﬃcients which have to
+be converted to rational numbers, a procedure which can lead to technical problems in practice
+especially when families of algebraic curves are studied, i.e., when the coeﬃcients anm in (1)
+themselves depend on parameters and when one is interested in modular properties of Riemann
+This work was supported in part by the Marie Curie IRSES program RIMMP. JF thanks for the hospitality at
+the University of Burgundy as a visiting professor, where part of this work has been completed.
+1
+arXiv:1510.09063v1  [math-ph]  30 Oct 2015
+
+PAGE 2
+2 J. FRAUENDIENER AND C. KLEIN
+surfaces. An additional problem in this context can be computing time since the computation of
+the Riemann matrix uses the somewhat slow Maple integration routine. Thus, a more eﬃcient
+computation of the Riemann matrix is interesting if one wants to study families of Riemann
+surfaces or higher genus examples which are computationally expensive. Therefore, the numerical
+approach to compact Riemann surfaces presented in this paper is complementary to the Maple
+algcurves package: whereas for examples of curves of low genus with rational coeﬃcients the
+Maple approach is excellent, the purely numerical approach is intended for the study of modular
+properties and computationally demanding higher genus surfaces. Note, that a transfer of the
+Maple package to a more eﬃcient platform is also planned by the original authors of thealgcurves
+package, see [40] for a ﬁrst step in this direction.
+The numerical approach presented in this paper allows to eﬃciently study solutions to integrable
+PDEs along the lines discussed in [22] and, for real nonsingular solutions, in [23]. As an example
+we will consider here solutions to the KP equation on non-hyperelliptic Riemann surfaces. The
+code can also be used to eﬃciently study modular properties of Riemann surfaces, which have
+many applications. Examples in this context are determinants of Laplacians on Riemann surfaces
+which appear for instance in conformal ﬁeld theories, see [37] for an overview. A numerical
+study of extremal points for the determinant of the Laplacian in the Bergman metric on Riemann
+surfaces of genus 2 was presented in [26]. The modular dependence of Riemann surfaces is also
+important in the asymptotic description of so-called dispersive shocks, highly oscillatory regions
+in solutions to purely dispersive equations such as KdV and NLS. The asymptotic description of
+the rapidly modulated oscillations in the dispersive shock is given by the exact solution to the
+KdV equation on a family of elliptic or hyperelliptic surfaces, where, however, the branch points
+depend on the physical coordinates via the Whitham equations [47, 48], see [7, 19, 24, 32, 41, 45].
+Families of hyperelliptic curves, where the branch points depend on the physical coordinates, also
+appear in exact solutions for the Ernst equation, which has many applications in mathematics such
+as the theory of Bianchi surfaces, and physics such as general relativity, see [27] for references.
+Hyperelliptic solutions to the Ernst equation were found by Korotkin [29]. The Einstein-Maxwell
+equations in the presence of two commuting Killing vectors are equivalent to the electro-magnetic
+Ernst equations. The latter have solutions on three-sheeted coverings of CP 1 with branch points
+depending on the physical coordinates, see [25,29].
+1.2. Main numerical approaches. The preliminary version of the ﬁrst fully numerical approach
+to Riemann surfaces in [16] was very close to the algcurves package. It was found that the
+methods used in that package sometimes led to cancellation problems near singularities of the
+curves where numerically large terms cancel and thus lead to a comparatively high inaccuracy
+in the ﬁnal result, a well known problem for numerical approaches. In this paper we present a
+computational approach to algebraic curves which is better suited for a purely numerical treatment.
+The critical points of the algebraic curve are identiﬁed with a two-dimensional Newton iteration,
+the paths for the computation of the monodromies are constructed in numerically optimal form as
+in [18] (see also [35]) with a minimal spanning tree. The periods of the holomorphic diﬀerentials are
+computed with the Clenshaw-Curtis method which shows an exponential decrease of the numerical
+error with the number of collocation points for the analytic functions integrated here. This is to
+be contrasted with widely used ﬁnite diﬀerence techniques for which the numerical error decreases
+algebraically with the number of collocation points.
+A general problem in ﬁnite precision numerical approaches are cancellation errors which occur
+when numerically large terms cancel resulting in a small residue with a comparatively large nu-
+merical error (since all numerical results are given with the same ﬁnite precision). To avoid such
+errors, we make use at several occasions of the well known Cauchy formula
+(2) F(t) = 12πi∫ΓF(t′)dt′t′−t .
+HereF could be a holomophic diﬀerential or the Abel map, and Γ is some closed contour on the
+Riemann surface around the point t at which cancellations occur in the evaluation of the quantity
+F. Since we are interested in the evaluation of such quantities at singularities or branch points
+
+PAGE 3
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 3
+of the algebraic curve, the integrand will be already known on the contours used to compute the
+periods, and the computation of the integral in (2) comes at essentially no additional cost. In
+addition there will be no cancellations on the contours Γ since by construction they avoid the
+critical points of the algebraic curve. Thus, machine precision (10 −16 in our case, in practice
+limited to 10−12 because of rounding errors) can be reached also in cases where this was not
+possible in [16].
+The paper is organized as follows: In Sect. 2 we determine the critical points of an algebraic
+curve, i.e., branch points and singular points, via a two-dimensional Newton iteration. The starting
+points of the iteration are obtained from the zeros of the resultants of f and fy with respect to
+both coordinates. The paths for the computation of the monodromies, the generators of the
+fundamental group of the complex plane minus the critical points of the algebraic curve, are
+constructed in Sect. 3 from circles around these points and connecting lines according to a minimal
+spanning tree. The algebraic equation for the curve is solved at a set of points on these contours.
+In view of the numerical integration, these collocation points are chosen as Chebychev points .
+Then the computation of the integrals of the candidates for the holomorphic diﬀerentials is only
+a scalar multiplication at negligible computational cost. In Sect. 5 we compute the Puiseux
+expansions at the singular points via the Cauchy formula. These expansions are used in Sect. 6
+to determine a basis of the holomorphic 1-forms. The periods of the holomorphic 1-forms are
+computed for a homology basis constructed with the Tretkoﬀ and Tretkoﬀ algorithm [43]. The
+Abel map is computed for general points on the Riemann surface in Sect. 10. In Sect. 8 we discuss
+the numerical performance and convergence properties in dependence of the numerical resolution
+in the integration. In Sect. 9 we use the characteristic quantities of the Riemann surface such as
+the Riemann matrix obtained above to compute multi-dimensional theta functions. This allows
+for an eﬃcient computation of solutions to certain completely integrable equations as KP, which
+we discuss as an example in Sect. 11. In sect. 12 we add some concluding remarks.
+2. Branch points and singular points
+In this section, we numerically identify the critical points of the algebraic curve (1) for a
+projection on the x-plane, i.e., the branch points and singular points of the curve given by the set
+of common zeros off(x,y ) andfy(x,y ), the partial derivative off with respect to y. In [16], these
+points were determined via the resultant of f andfy, and the zeros of the resulting polynomial in
+x were identiﬁed via Zeng’s [50] multroot package in Matlab. Here we use the resultant (both for
+a projection on x and ony) only to obtain starting values for an ensuing two-dimensional Newton
+iteration with some post processing for multiple zeros.
+2.1. Starting values for the iteration. In this paper, we consider plane algebraic curves deﬁned
+as a subsetC of C2 whereC ={(x,y )∈ C2|f(x,y ) = 0}, wheref(x,y ) is an irreducible polynomial
+in x and y of the form (1). We assume that not all aiN vanish and that N is thus the degree of
+the polynomial in y. The joint degree in x and y, i.e., the maximum of i +j for non-vanishing
+aij is denoted by d. We will always solve (1) for y. In general position, for each x there are N
+distinct solutions yn corresponding to the N sheets of the Riemann surface. At the points where
+fy(x,y ) vanishes, there are less than N distinct solutions and thus less than N sheets. These
+points are either branch points or singularities. The x coordinates of the points where f(x,y ) = 0
+andfy(x,y ) = 0 are given by the zeros of the resultant R(x) ofNf−fyy andfy, the discriminant
+
+PAGE 4
+4 J. FRAUENDIENER AND C. KLEIN
+of the curve. The resultant is given in terms of the 2 N× 2N Sylvester determinant,
+R(x) =
+
+
+aN−1 2aN−2 ... Na 0 0 ... ... 0
+0 aN−1 2aN−2 ... Na 0 0 ... 0
+... ... ... ...
+0 ... ... 0 aN−1 2aN−2 ... Na 0
+NaN−1 (N− 1)aN−2 ... a 1 0 ... ... 0
+0 NaN−1 (N− 1)aN−2 ... a 1 0 ... 0
+... ... ... ...
+0 ... ... 0 NaN−1 (N− 1)aN−2 ... a 1
+
+.(3)
+The algebraic curve is completely characterized by the matrix aij in (1). Each entry in the
+Sylvester determinant is one of the functionsaj(x) =∑Mi=1aijxi depending onx and thus by itself
+a vector of length M. Therefore, the computation of the determinant involves products of the ai,
+i.e., convolutions of these vectors which are known to be equivalent to products in Fourier space.
+To compute the resultant, we build as in [16] the Sylvester determinant (3) of the discrete Fourier
+transforms of the vectors an = (a1n,...,a Mn)T . Each vector in this determinant is divided by
+N for numerical reasons. The determinant is obtained in Fourier space, and the resultant follows
+from this via an inverse Fourier transform. An analogous resultant can be constructed for the
+projection on y leading to a polynomial in y only.
+The roots of the resulting polynomial inx gives thex coordinates of the points, wheref(x,y ) =
+fy(x,y ) = 0. Note that the resultant is also used by the algcurves package to determine the
+critical points. The use of exact integer arithmetics in that package has the consequence that
+there are no rounding problems. This is in contrast to the numerical approach of [16] and the
+present paper, where ﬁnite precision arithmetic is used. This necessitates a careful rounding of all
+numerical results to a certain number of digits (limited by machine precision). Typically we aim
+at a precision Tol which can be freely chosen between 10−10 and 10−14.
+Root ﬁnding in Matlab is possible via the roots function. It uses eﬃcient algorithms to ﬁnd
+the eigenvalues of the companion matrix, i.e., the matrix which has the studied polynomial as
+the characteristic polynomial. The eigenvalues are determined to machine precision which does
+not mean, however, that the zeros of the polynomial with coeﬃcients within roundoﬀ error are
+determined with machine precision. Problems occur if there are multiple roots or roots which
+are almost identical. It is well known that the computation of multiple roots is a long standing
+numerical challenge, see for instance [50] for references. The most common approaches in this
+context use multiprecision arithmetic, i.e., more than 16 digits, and need exact coeﬃcients of the
+polynomials. This is also the main reason why the Maple algcurves package uses exact integer
+arithmetic. However, if the coeﬃcients of the polynomials are not exact, but approximated by
+ﬂoating point numbers, this will inhibit the identiﬁcation of correct multiple roots. Finite precision
+in the coeﬃcients of the polynomial turns multiple roots into clusters of simple roots. Consider
+for example the case of the Klein curve, the curve of lowest genus with the maximal number of
+automorphisms, in the form
+(4) y7 =x(x− 1)2 .
+The resultant with respect to x for this curve has the form R(x) = x6(x− 1)12. After rounding,
+our procedure gives the correct coeﬃcients of the polynomial up to machine precision, but instead
+of the root at 1 with multiplicity 12, roots(R(x)) returns the following cluster of roots,
+1.1053 + 0.0297i
+1.1053 - 0.0297i
+1.0736 + 0.0790i
+1.0736 - 0.0790i
+1.0224 + 0.1032i
+1.0224 - 0.1032i
+
+PAGE 5
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 5
+0.9686 + 0.0980i
+0.9686 - 0.0980i
+0.9264 + 0.0686i
+0.9264 - 0.0686i
+0.9037 + 0.0245i
+0.9037 - 0.0245i,
+a consequence of the ﬁnite precision (the error in the above roots is of the order of the 12th root
+of the rounding error).
+The identiﬁcation of multiple roots within the available numerical precision is thus a crucial
+problem in the numerical study of algebraic curves with non-exact coeﬃcients. In [16] we used
+Zeng’s Matlab package multroot. As discussed in more detail in [50], two algorithms are used
+by multroot to identify multiple roots: The ﬁrst algorithm identiﬁes tentatively the multiplicity
+of the roots, the second uses a Newton iteration to determine the roots corresponding to this
+multiplicity structure to machine precision. The code provides an estimation of the forward and
+backward error1 and varies with the multiplicity structure to minimize the backward error. The
+multroot package is very eﬃcient. For the above example of the Klein curve (4), it ﬁnds the two
+zeros 0 and 1 with multiplicity 6 and 12, respectively. As mentioned above, rounding is important
+in this context.
+2.2. Two-dimensional Newton iteration. The disadvantage of the approach to identify the
+critical points of an algebraic curve via the resultant is that the zeros of a high order polynomial
+in one variable have to identiﬁed. This gives the values of x, and the corresponding values of y are
+computed a posteriori by solving (1) for each of these x values. If the degree of the polynomial
+obtained from the resultant gets too high, the ratio of the estimated forward to backward error
+will be comparable to the maximal precision accessible in Matlab, and the results for the roots
+via multroot will not be reliable. Instead we solve here the equations for both x and y values
+simultaneously, i.e., we solve two polynomial equations in two variables at the same time instead
+of one polynomial in one variable of considerably higher order than N. In the example of the
+Klein curve (4), these would be the polynomials x(x− 1)2 and y6. Visibly the multiplicity of the
+zero in x at x− 1 is much lower than for the resultant, 2 instead of 12. Whereas the problems
+with multiple zeros persist, they are thus of considerably lower order.
+If, as in the example of the Klein curve or of hyperelliptic curves, one of the polynomialsNf−yfy
+orfy depends only on one variablex ory, the zeros of this polynomial are determined with roots.
+The resulting roots are taken as starting values for a standard one-dimensional Newton iteration
+to improve the accuracy of the found roots and to identify multiple roots as discussed below for
+the general case. The second polynomial is then used to determine for each of these roots the
+corresponding values of the second variable x or y.
+In the general case where none of the two polynomial equations to be solved reduces to one
+dimension, the starting values for the Newton iteration are obtained from the resultants ofNf−yfy
+and fy with respect to both x and y. The zeros xk, k = 1,...,N x and yi, i = 1,...,N y (since
+some of the ﬁnite zeros in one variable can correspond to inﬁnite values in the other, Nx is not
+necessarily equal to Ny), of these polynomials are identiﬁed via roots. As in the example of the
+Klein curve above, multiple roots are determined with a considerable numerical error. Therefore
+the roots need to be paired in a way to minimize the residual of the two equations Nf −yfy
+and fy. Note that this residual can be rather large for zeros of high multiplicity. Up to values of
+106 for this quantity, we observe convergence of the Newton iteration up to machine precision, in
+general within a few iterations.
+Whereas the found roots will satisfy the equationsNf−yfy = 0 andfy = 0 to machine precision,
+as in the example of the Klein curve this does not mean that multiple roots are identiﬁed with
+this precision. Thus roots which coincide to a certain precision, which can be chosen by hand, are
+identiﬁed. In the examples discussed in the following, a tolerance of 10 −6 was chosen. If the ratio
+1As usual the forward error for the approximation of the value of a function k(x) at some given point x via an
+approximate function ˜k(x) is deﬁned as the diﬀerence k(x) − ˜k(x); the backward error is deﬁned as the diﬀerence
+˜x − x, where ˜x is the value for which k(˜x) = ˜k(x).
+
+PAGE 6
+6 J. FRAUENDIENER AND C. KLEIN
+of the smallest distance between any two critical points to the largest distance between any two
+ﬁnite critical points is smaller than 10−3, the code issues a warning.
+Given the multiplicity of the roots of the equations Nf −yfy = 0 and fy = 0, the code
+determines the singular points, i.e., the points with f(x,y ) = fx(x,y ) = fy(x,y ) = 0. All roots
+(xs,ys) with a multiplicity greater than one are tested in this context: it is checked whether
+fx(xs,ys) = 0 with the same precision used for the check of multiple roots. In this way we ﬁnd all
+ﬁnite branch points and singularities.
+2.3. Singularities at inﬁnite points. To determine the singular behavior of the curvef(x,y ) =
+0 at inﬁnity, we proceed similarly as the Maple package: we introduce homogeneous coordinates
+X,Y,Z via x =X/Z, y =Y/Z in (1) and get
+(5) F (X,Y,Z ) :=Zdf(X/Z,Y/Z ) =
+M∑
+i=1
+N∑
+j=1
+aijXiYjZd−i−j = 0.
+Inﬁnite points of the algebraic curve are given by Z = 0, for the ﬁnite points one can choose
+Z = 1. Singular points at inﬁnity satisfy FX(X,Y, 0) = FY (X,Y, 0) = FZ(X,Y, 0) = 0. We ﬁrst
+check for such points with Y ⁄= 0 which implies we can put Y = 1 without loss of generality. The
+roots of FX(X, 1, 0) = 0 are determined via roots and an ensuing Newton iteration. It is then
+checked as above whether the found roots also satisfy FY (X, 1, 0) = 0 and FZ(X, 1, 0) = 0. This
+analysis identiﬁes all singular points with Y ⁄= 0, but not the ones with Y = 0 and X⁄= 0. In the
+latter case we can put X = 1 and check whether FX(1, 0, 0) = FY (1, 0, 0) = FZ(1, 0, 0) = 0. The
+singularities are given by the code in homogeneous coordinates in the form sing = [ Xs,Ys,Zs].
+2.4. Example. As in [6,16] we will consider the curve
+(6) f(x,y ) =y3 + 2x3y−x7 = 0,
+throughout as an example for the various aspects of the code, if necessary complemented by further
+curves. For (6) we ﬁnd the ﬁnite branch points (corresponding to 0 and −2/33/5 times ﬁfth roots
+of unity)2
+bpoints =
+-0.3197 - 0.9839i
+0.8370 - 0.6081i
+0.8370 + 0.6081i
+-0.3197 + 0.9839i
+-0.0000 + 0.0000i
+-1.0346 + 0.0000i
+and two singularities,
+sing =
+0 0 1 4
+0 1 0 9
+corresponding to x = y = 0 and Y = 1, X = Z = 0. The last column corresponds to the delta
+invariant at the respective singularity, for a deﬁnition of which we refer to Sect. 6. The fact that
+the pointx = 0 appears both as a branch point and as a singularity implies that it is a discriminant
+point which is in addition singular.
+3. Paths for the computation of the monodromies
+In this section we describe how to construct the paths for the computation of the monodromies.
+As in the Maple algcurves package and in [16,18], we consider the problem points determined in
+the previous section, i.e., the branch points and singularities of a given algebraic curve and the ﬁnite
+points wherey diverges (the zeros ofaN(x) determined with the same techniques as explained in the
+previous section), which are denoted bybi,i = 1,...,N c. The paths to compute the monodromies
+2For the ease of representation we only give 4 digits here even though Matlab works internally with 16 digits.
+
+PAGE 7
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 7
+are formed by a set of circles around these problem points and by connecting lines between these
+circles. As in [18] and [36], these connecting lines will be formed according to a minimal spanning
+tree. In contrast to [4, 16, 18], we do not consider half circles around the discriminant points
+obtained by intersecting the circles with lines through the points bi, i = 1,...,N c, parallel to the
+real axis. In that approach, the lines connecting the circles always at these intersection points.
+In the present approach, we use essentially direct connections between the circles since this has
+numerical advantages. As in [18], we ﬁrst construct the paths γi,i = 1,...,N c, then we determine
+how the numbering of the points must be changed by swapping points in order to ensure the
+relation
+(7) γ1γ2··· γNcγ∞ = id,
+where γ∞ is the contour surrounding all bi, i = 1,...,N c in clockwise order.
+To obtain a set of generators for the fundamental group π1(CP 1\{bi}Nci=1), we construct a set
+of contours γi, i = 1,...,N c, i.e., closed paths in the base of the covering starting at the base
+pointa (chosen as explained below) and going around each of the bi,i = 1,...,N c, projected into
+the base. Numerical problems are to be expected if a contour γi comes too close to one of the
+problem points bj,j = 1,...,N c. Thus, it is necessary in the construction of the contours that all
+of them have a minimal distance from all problem points.
+As in [6,16], we determine the minimal distance ρ between any two problem points,
+ρ := min
+i,j=1,...,Nc
+i⁄=j
+(|bi−bj|).
+We choose a radius R =κρ, where 0 <κ< 0.5 for circles around these discriminant points. For a
+better vectorization3 of the code we use the same value of R for all discriminant points in contrast
+to the Maple algcurves package, where such a radius is determined for each of them. We typically
+work with values of κ between 1/3 and 1/2.1 (in Maple, the value κ = 2/5 is used).
+The general procedure to construct the contours γi is as follows: The points are ordered ac-
+cording to a minimal spanning tree, starting with the point with minimal real part (in the case
+of a degeneracy, the point with minimal imaginary part amongst those with minimal real part is
+chosen). Then the problem point nearest to this starting point is identiﬁed, after that the point
+nearest to one of these two points and so on. As indicated by the so constructed minimal span-
+ning, direct connection lines are drawn between neighboring points. The base point a is chosen
+as the intersection point of the line through the ﬁrst two problem points with the circle around
+the ﬁrst point. For the example of the curve (6), this leads to Fig. 1, where the base point is
+indicated with a square. The part of the line through the ﬁrst two points (here denoted by 1
+and 4) between the circles around the two points forms the connecting line between the circles
+around the points 1 and 4. In the same way connecting lines between all problem points in the
+order indicated by the spanning tree are constructed which leads to Fig. 1. In practice a set of
+Nl + 1 collocation points (as detailed in the next section) is introduced on each of the circles
+starting with the ﬁrst connecting line to this circle (in the order indicated by the spanning tree)
+and going around the circle in counter-clockwise order. All further connecting lines from a circle
+to a neighboring circle then start at the collocation point closest to the direct connection between
+these two points. The contours γi, i = 1,...,N c are then formed by the circle around the point
+bi, connecting lines between circles and segments of circles around other points. In Fig. 1, the
+contourγ3 for instance starts at the base point, goes along the connecting line between b1 andb4,
+then in counter-clockwise order to the connecting line between b4 and b3, along the circle around
+b3 and then the same way back to the base point.
+As already mentioned, in the Maple algcurves package and in [16, 18], the connecting lines
+between the circles are between the intersection points of the circles with a line parallel to the
+real axis through the center of the circle. This had advantages in the treatment of real curves,
+but with the obvious eﬀect that the connecting lines were not of minimal length as they are now.
+3This denotes the simultaneous execution of similar commands by a computer.
+
+PAGE 8
+8 J. FRAUENDIENER AND C. KLEIN
+Figure 1. Paths for the computation of the monodromies for the curve (6) with
+a radius of the circles around the discriminant points R = ρ/2.9, where ρ is the
+minimal distance between any two branch points. The base point is marked with
+a square.
+In addition they could enter the interior of the circles and thus come closer to the critical points
+than the distance R. In the present approach, both these issues are addressed.
+The numbering of the problem points is as indicated by the order in which the points are
+identiﬁed as discussed in the previous section; only the point with the base point is swapped with
+the point no. 1. To enforce relation (7), as in [18] the relative position of the γi,i = 1,...,N c has
+to be determined. To this end the endpoints of the spanning tree, i.e., the points bi withi> 1 just
+connected to one other point, are determined, in Fig. 1 the points 3, 6, 5, 2. In addition the nodes
+are identiﬁed, i.e., the points connected (possibly via intermediate points) to several endpoints,
+in Fig. 1 the points 4 and 1. Then starting from the endpoint all branches are traced to the next
+node. At a node, the branches are ordered according to the angles of the connecting lines. This
+procedure is repeated until the base point is reached where a ﬁnal ordering according to the angles
+of the connecting lines with respect to the arriving line (the line to the next point on the lower
+level of the spanning tree) is performed. For Fig. 1, this leads to the sequence 3, 6, 5, 2, 4, 1.
+In contrast to [18], we do not change the contours γi (i = 1,...,N c), but permute the problem
+points to enforce (7). This leads to the order of the branch points given at the end of Sect. 2.
+4. Computation of monodromies and periods
+In this section we identify the monodromy group of the covering of the Riemann sphere regarded
+as the projective space CP 1 as given by (5). An algebraic curve (1) deﬁnes anN-sheeted covering of
+the Riemann sphere. This covering can be characterized by the following data: branch points and
+permutations, which are called the monodromies of the covering. To compute the monodromies,
+we lift the basis of π1(CP 1\{bi}Nci=1), the contours γi, i = 1,...,N c constructed in the previous
+section, to the covering.
+4.1. Monodromy group. Since by construction no branch point or singularity nor points, wherey
+diverges, lie on the γi, there are always N distinct ﬁnite roots yn off(x,y ) = 0 for a given x∈γi,
+i = 1,...,N c. The procedure is similar to the one in the Maple algcurves package and in [16]:
+At the base point a we enumerate the sheets and obtain a vector y( a) = (y1(a),...,y N(a)) =:
+(A1,...,A N) by solving f(a,y ) = 0. If we start at a point Ak, k = 1,...,N on the covering, and
+consider the analytic continuation of the vector of roots y along one of the contours γi, we will
+
+PAGE 9
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 9
+obtain a permutation of the components of the vector y back at the base point,
+(8) σiy := (yσi(1)(a),...,y σi(N)(a))
+The permutation σ∞ associated with x =∞ can be computed in the same way along a contour
+γ∞ with negative orientation surrounding all ﬁnite branch points, i.e., a contour for which we have
+relation (7). Alternatively, it follows from the permutations obtained for the ﬁnite discriminant
+points via the relation
+(9) σ∞◦σNc◦... ◦σ1 = 1.
+The group generated by the σi is called the monodromy group of the covering.
+4.2. Collocation methods. As in [16], we numerically construct the analytic continuation of
+the vector y along the lifted contours γi and compute at the same time the integrals of the
+holomorphic diﬀerentials along the γi, i = 1,..,N c. Thus, the collocation points on the contours
+are chosen in accordance with the numerical integration scheme which is here the Clenshaw-Curtis
+method. The theoretical basis of this method is an expansion of the integrand in Chebychev
+polynomials by a collocation method on the Chebychev points xi = cos(iπ/Nl),i = 1,...,N l. This
+means we approximate the function F(x) for |x|≤ 1 by an interpolating polynomial written as
+a sum of Chebychev polynomials Tn(x): F(x)∼ ∑Nlk=0akTk(x), where the spectral coeﬃcients
+ak follow from imposing this approximation as an exact condition at the Chebychev points, i.e.,
+F(xl) =∑Nlk=0akTk(xl),l = 0,...,N l (Nl is also called the number of modes in the computation).
+Consequently, we obtain
+(10)
+∫ 1
+−1
+F(x)dx∼
+Nl∑
+k=0
+ak
+∫ 1
+−1
+Tk(x)dx.
+An expansion of a function with respect to a system of globally smooth functions on their domain
+is called a (pseudo-)spectral method. The computation of the spectral coeﬃcients ak by inverting
+the matrix Tk(xl) and the integral of the Chebychev polynomials in (10) can be combined in the
+so-called Clenshaw-Curtis weights wk, with which (10) can be written in the form
+(11)
+∫ 1
+−1
+F(x)dx∼
+Nl∑
+k=0
+F(xk)wk .
+Thus, for given function valuesF(xk) at the Chebychev points xk and weights wk, the numerical
+approximation of the integral is just the computation of a scalar product. The weights can be
+conveniently determined in Matlab via Trefethen’s code [42, 49]. They have to be computed only
+once and are then stored for later use in the numerical integrations. This is one of the reasons
+why the same radius of the circles and thus the same mappings to the interval [ −1, 1] and the
+same number Nl of Chebychev points are used for all circles and lines (on the connecting lines,
+typically one fourth of the points on the circles are used, but this can be freely chosen).
+In contrast to [16], where only half-circles were considered, the computation of the integrals
+along the contours γi, i = 1,...,N c also includes integrations over segments of a circle. The
+integration along these segments is done by expanding the integrands in terms of Chebychev
+polynomials as in (10). Then the well known identity
+(12) T′n+1(x)n + 1 − T′n−1(x)n− 1 = 2Tn(x), n> 0,
+is used to determine the coeﬃcients of the expansion of the anti-derivative of F(x) in terms of
+Chebychev polynomials. This gives the value of the integral over the segment. Note that the
+spectral coeﬃcients ak can be computed with a fast cosine transformation (see for instance [42])
+which is the reason why we use Chebychev polynomials here instead of Legendre polynomials
+in [16] for which no fast algorithm is known. It would be of course possible to map all segments
+on the circle to the interval [−1, 1] and use Clenshaw-Curtis there, but this is not done to allow
+for a better vectorization of the code.
+
+PAGE 10
+10 J. FRAUENDIENER AND C. KLEIN
+It is known that the diﬀerence between an analytic function F and its spectral approximation
+decreases exponentially with Nl. Here we have to integrate functions of x and y on a set of
+contours where the functions are analytic, which guarantees an optimal eﬃciency of the method
+provided the radiusR of the circles is not too small. Thus, we can reach machine precision typically
+with Nl≤ 28. The contours consist of the circle segments discussed above, and of lines and full
+circles each of which is mapped to the interval [−1, 1], where we use Clenshaw-Curtis integration.
+To reach machine precision, it is obviously necessary to know the integrand with this precision.
+Therefore we solve the algebraic equation f(x,y ) = 0 on each Chebychev point. Since the γi,
+i = 1,...,N c, by construction do not come close to branch points or singularities, no multiple
+roots will occur. Thus, we can use the Matlab command roots eﬃciently to determine y. The
+analytic continuation is obtained by sorting the newly computed vector components according
+to minimal diﬀerence with the components at the previous collocation point. Carrying out this
+procedure starting from a base point Ak along some contour γi, i = 1,...,N c, one obtains the
+permutation by comparing the analytic continuation of y along γi and y.
+4.3. Periods of the holomorphic 1-forms. Since y is then known at the Chebychev points,
+the same holds for the diﬀerentials there. It is well known (see [3, 34]) that the holomorphic
+diﬀerentials on the Riemann surface associated to an algebraic curve (1) can be written in the
+form
+(13) ωk = Pk(x,y )fy(x,y ) dx,
+where the adjoint polynomials Pk(x,y ) =∑i+j≤d−3c(k)ij xiyj are of degree at most d− 3 in x and
+y. If the curve has no singular points, there are no further conditions on the Pk and, consequently,
+there are ˜g = (d− 1)(d− 2)/2 linearly independent polynomials Pk. Since, as is well known, the
+dimension of the space of holomorphic 1-forms is equal to the genus g of the Riemann surface, the
+genus is (d− 1)(d− 2)/2 in this case. If there are singular points, the set of which is denoted by
+S, there is a number δP — called the delta invariant — of further conditions on the Pk at a point
+P∈S as a consequence of the holomorphicity of the diﬀerentials also at these points. These will
+be discussed in Sect. 6.
+Since we are interested in an eﬃcient computation of the Riemann matrix, we do not separate
+the monodromy computation from the integration of the holomorphic diﬀerentials along these
+contours, but do both in one go. This also explains why we use a much higher number of collocation
+points than needed for the determination of the monodromies alone, the choice of the number Nl
+is in accordance with the resolution required for the determination of the periods. As will be seen
+below, not all of these integrals are linearly independent. Our integration procedure will thus
+provide more integrals than actually needed. But the eﬃcient vectorization algorithms in Matlab
+ensure that the computation of the additional integrals will not be time consuming. In addition,
+the possibility to check the validity of identities between the computed integrals will provide strong
+tests of the numerical results since the integrals are computed independently.
+The monodromies σi are stored in an N×Nc-array. We then check which of the discriminant
+points are actually branch points, i.e., have non-trivial monodromy. The monodromy at inﬁnity is
+computed via (9) from the monodromies at the ﬁnite branch points. It can be computed via the
+contour γ∞ as in Maple to provide an additional test, but this is only done here if the Puiseux
+expansion at the inﬁnite points is required or if the Abel map for points in the vicinity of the
+inﬁnite points is needed. This is done for reasons of numerical eﬃciency since more resolution is
+necessary in general on the big contour surrounding all ﬁnite critical points, and since all other
+information is already easily accessible at this stage. The base point used by the code is stored in
+the variable base, the vector y(a) indicating the labeling of the sheets in the variable ybase, the
+branch points in bpoints, and the monodromies in the variable Mon.
+4.4. Example. For the curve (6) the code produces the base point
+base =
+-0.6778
+ybase =
+
+PAGE 11
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 11
+-0.8374
+0.7299
+0.1075,
+the branch points
+bpoints =
+-0.3197 - 0.9839i
+0.8370 - 0.6081i
+0.8370 + 0.6081i
+-0.3197 + 0.9839i
+-0.0000 + 0.0000i
+-1.0346 + 0.0000i
+Inf + 0.0000i
+and the monodromies
+Mon =
+3 1 3 1 2 1 3
+2 3 2 3 1 3 1
+1 2 1 2 3 2 2.
+(14)
+This example shows that going around the ﬁrst branch point one ends up in the third sheet when
+starting in the ﬁrst and vice versa, whereas sheet two is not aﬀected.
+Remark 4.1. The above procedure to compute monodromies and periods is insensitive to the
+accuracy with which the branch points are computed as long as the error in the location of the
+branch points is much smaller than the radius of the circles around the points. For numerical
+accuracy of the periods, it is just important that the branch points are not close to the contours.
+5. Puiseux Expansions
+Whereas algebraic curves can have singularities as discussed in Sect. 2, Riemann surfaces are
+smooth manifolds. In order to deﬁne a Riemann surface via algebraic curves with singularities,
+a desingularization procedure has to be implemented. As in the Maple algcurves package and
+in [16], we construct an atlas of local coordinates for the Riemann surface corresponding to the
+algebraic curve via series y(x) with rational exponents in the vicinity of the singular point. These
+Puiseux expansions are calculated at least up to the order necessary to identify all sheets of the
+Riemann surface near the singularities. They are used as local coordinates in the vicinity of these
+points which will provide part of an atlas for the description of the Riemann surface as a smooth
+manifold. In [6, 16], Puiseux expansions were constructed via the Newton polygon. To avoid as
+much as possible cancellation errors, we use here an approach based on complex contour integrals.
+Duval [11] and Poteaux [35] gave eﬃcient Puiseux expansion over certain algebraic ﬁelds as rational
+numbers which are, however, not helpful in the context of a purely numerical approach.
+5.1. Puiseux expansion at ﬁnite points. A Puiseux expansion near a point ( xs,ys) on the
+curve in general position is just a Taylor expansion of y in terms of x. In the vicinity of a branch
+point or a singularity with non-trivial monodromy as determined in the previous section, the
+corresponding series is entire only in the local parameter x =xs +tr, where r is the length of the
+monodromy cycle (k1k2...k r), ki∈ N, at the point (xs,ys), i.e., the number of sheets connected
+at this point. We write the Puiseux expansions in the form
+(15) x =xs +tr , y =ys +
+∞∑
+n=1
+αntn ,
+where r∈ N, and where (αi)i=1,2,...∈ C. Note that due to the deﬁnition of the local parameter
+t, there are in fact r expansions of the form (15) which diﬀer only by a change t↦→ ϵt, where
+ϵ is a root of unity of order r. To identify all sheets in the vicinity of the singular point xs, N
+
+PAGE 12
+12 J. FRAUENDIENER AND C. KLEIN
+inequivalent expansions of the form (15) are needed. The minimal number of terms in the series
+to achieve this is called the singular part of a Puiseux expansion.
+In the Maple algcurves package and in [16], the Puiseux expansion (15) is computed via the
+Newton polygon. To this end, the curve (1) is written in terms of the variables ˜ x = x−xs,
+˜y = y−ys as ˜f(˜x, ˜y) = 0, i.e., as a curve for which the expansion is studied at the point (0 , 0).
+A disadvantage of this approach for a purely numerical scheme working with inexact coeﬃcients
+of the polynomial (1) and thus with inexact representations of ( xs,ys) is that these inaccuracies
+are ampliﬁed in the expansion of terms of the form (˜ x +xs)i and (˜y +ys)j because of possibly
+large binomial coeﬃcients. This problem also exists in the approach with contour integrals, since
+f(x,y ) has to be evaluated on the circles around the point xs, but there the algebraic equation (1)
+is solved for y for given x with machine precision. A worse problem for the numerical approach
+via the Newton polygon are cancellation errors if the singularity is of high order since the ﬁrst
+terms in the expansion (15) will cancel. In [16] we discussed the example of the curve
+(16) f(x,y ) = ((y3 +x2)2 +x3y2)2 +x7y3 = 0
+having a singularity at (0 , 0), where the singular part of the Puiseux expansion consists of 3
+terms. In this case the rounding errors in the Puiseux coeﬃcients introduced errors of the order
+of 10−5 in the conditions on the adjoint polynomials and thus in the holomorphic diﬀerentials to
+be constructed in the next section.
+To avoid as much as possible these numerical problems, we use the well known Cauchy formula to
+compute the coeﬃcients of a Taylor expansion of a holomorphic function. The procedure outlined
+below also works for general points ( xs,ys), where ﬁrst y has to be determined as discussed in
+the previous section on a small circle centered at xs in the base. For the branch points and
+singularities to be discussed in the following, this has been done already during the computation
+of the monodromy group which makes the approach particularly eﬃcient. For the point (xs,ys) it
+is determined to which monodromy cycle (k1k2...k r),ki∈ N it belongs. Denoting the lifts of the
+circle of radiusR aroundxs in the base to the corresponding sheets in the covering by Γk1,..., Γkr
+respectively, the contour Γ = Γk1◦... ◦ Γkr is a closed contour on the covering. Thus the Cauchy
+formula can be used in standard way to obtain the coeﬃcients αn in (15) via
+(17) αn = 12πi∫Γy(t) dt(1−t0/t)ntn+1, n = 1, 2...,
+if the expansion is done at a point t0 diﬀerent from the center of the circle.
+Parametrizing in (17) the circle in the base by x = xs +R exp(iφ), φ∈ [0, 2rπ] (the index of
+the contour is r), we get for t0 = 0
+(18) αn = 12πrRn/r ∑k∈(k1...kr)∫ 2π0 y(t) exp(−iφn/r− 2πin(k− 1)/r) dφ, n = 1, 2,....
+Since the integrands are known on Chebychev collocation points for φ, the Clenshaw-Curtis al-
+gorithm (11) can be applied as before with negligible computational cost. The coeﬃcients αn,
+n = 1,...,N p are computed in a vectorized way for all desired values of n at the same time.
+The value of Np can be freely chosen (to allow for highly degenerate cases, the default value is
+Np = 100). Values of the coeﬃcients of the Puiseux expansion at some point xs are given for all
+cycles of the monodromy.
+For the example (6), the point (0, 0) is, as already mentioned, a singular point, and the Puiseux
+expansions in the vicinity of the point are x = t, y = t4/2− t9/16 + ... and x = t2, y =
+−
+√
+2it3−t8/4 +... . The code produces the following result,
+PuiExp{1}(:,1:11) =
+Columns 1 through 4
+2.0000 + 0.0000i -0.0000 + 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i
+1.0000 + 0.0000i 0.0000 + 0.0000i -0.0000 - 0.0000i -0.0000 + 0.0000i
+
+PAGE 13
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 13
+Columns 5 through 8
+0.0000 - 1.4142i 0.0000 + 0.0000i 0.0000 + 0.0000i -0.0000 + 0.0000i
+0.0000 - 0.0000i 0.5000 + 0.0000i 0.0000 + 0.0000i -0.0000 - 0.0000i
+Columns 9 through 11
+0.0000 + 0.0000i -0.2500 - 0.0000i -0.0000 - 0.0000i
+-0.0000 + 0.0000i 0.0000 + 0.0000i -0.0625 + 0.0000i
+where the ﬁrst column of the output gives the length r of the monodromy cycle (recall that as
+in the Maple algcurves package there are always r expansions diﬀering from the ones shown by
+multiplication of t with roots of unity of order r). Note that the ﬁrst given coeﬃcients in the
+second column correspond to n = 0.
+If there is suﬃcient resolution in terms of Chebychev points to compute the integrals in (18),
+this will be done with the Clenshaw-Curtis algorithm to machine precision. But since the radius
+R is in general smaller than 1, the numerical errors are growing with n as R−n/r. This can be
+seen for the example (6), where R = 0.3567, at the singularity (0, 0) in Fig. 2, where the diﬀerence
+between the exact and the numerical Puiseux coeﬃcients is shown in a logarithmic plot. Since
+1/R30 is of the order 1013, the error in α30 is for r = 1 of the order of 10−4, whereas for r = 2 it is
+still of the order of 10−10. Thus the size of R, which can be at most half the minimal distance to
+the closest branch point, delimits the accessible accuracy of the Puiseux coeﬃcients in this ﬁnite
+precision approach.
+n
+0 5 10 15 20 25 30
+log10|αnum-αexac|
+-18
+-16
+-14
+-12
+-10
+-8
+-6
+-4
+r=1
+r=2
+Figure 2. Diﬀerence of the numerically computed and the exact Puiseux coeﬃ-
+cients for the curve (6) in a logarithmic plot.
+5.2. Puiseux expansion at inﬁnite points. To obtain the Puiseux expansion at points on the
+curve wherex is inﬁnite, one could use the information along the contours around the ﬁnite critical
+points as it was done for the computation of the monodromy at inﬁnity in the previous section.
+However, this would imply to compute integrals of the form (17) also along the connecting lines
+between the circles and to trace roots of x−xs = tr there. Since the Matlab root is always
+branched along the negative real axis, this would require an analytic continuation of the roots
+
+PAGE 14
+14 J. FRAUENDIENER AND C. KLEIN
+along these lines as in the previous subsection. This can be done, but it is cumbersome which is
+why we use other approaches here.
+If the curve has singularities at inﬁnity as determined in section 2, we consider Puiseux ex-
+pansions at inﬁnity in the homogeneous coordinates of Sect. 2 and use the same approach as for
+the ﬁnite singular points above at the point ( Xs,Ys, 0). We determine the critical points of the
+curve F (X,Y,Z ) = 0 (5) (either X = 1 or Y = 1) to establish the minimal distance between
+discriminant points for this curve to identify a possible radius R for the circle around (Xs,Ys, 0).
+Then equation (5) is solved for Z in dependence of X (if Y = 1) or for Y in dependence of Z (if
+X = 1) as discussed in the previous section. This approach has the additional beneﬁt to provide
+an independent check of the monodromy computation along the contours around the ﬁnite critical
+points. The Puiseux coeﬃcients are then determined via formula (18).
+As an example we consider the curve (6) which has a singular point (0 , 1, 0). The curve
+F (X,Z ) =Z4 + 2X3Z3−X7 = 0 has a singularity at (0, 0), where all four sheets are connected.
+The code gives the Puiseux expansion (again there are four expansions of this form diﬀering by
+multiplication of t with a fourth root of unity)
+PuiExp{2}(1:11) =
+Columns 1 through 4
+4.0000 + 0.0000i 0.0000 - 0.0000i -0.0000 + 0.0000i -0.0000 + 0.0000i
+Columns 5 through 8
+-0.0000 - 0.0000i -0.0000 + 0.0000i -0.0000 + 0.0000i -0.0000 + 0.0000i
+Columns 9 through 11
+-1.0000 - 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i.
+The ﬁrst entry gives again the value of the length of the monodromy cycle,r = 4. This shows that
+the expansion is of the form Z = α7t7 which implies in leading order for (6) that x = 1/(α7t3)
+andy = 1/(α7t7). Thus we recover that the 3 sheets are connected at inﬁnity, and that y∝x−7/3
+there.
+As an option, the code oﬀers the possibility to compute the Puiseux expansion at inﬁnity
+directly in the coordinates x and y. To this end, a circle of radius R∞ centered at the origin,
+surrounding all circles of radius R around the critical points and touching at least one of these
+circles is constructed. At the point, where the two circles touch, the roots for y have already been
+determined. If the circle is around the branch point bn, then the points b1,...,b n−1 have already
+been surrounded before reaching the touching point along the contours constructed in section 3.
+Thus the computed monodromies for these contours have to be applied to the value of y at the
+touching point. These values of the roots of y are then analytically continued along the circle in
+positive orientation as before. This is again done between Chebychev collocation points on the
+circle. By construction the computed monodromy must be equal to σ−1∞ computed via (9). The
+code reports an error if this is not the case.
+Given the values of y on the Chebychev collocation points on the circle of radius R∞, the
+Puiseux expansion can be computed in the same way as for the ﬁnite critical points in the previous
+subsection. The only diﬀerence is that negative powers in 1 /x1/r can appear in this case. Note
+that we use here in general twice the resolution on the circle with radius R∞ than for the circles
+with radius R, simply because R∞ is by construction bigger than R. For the example (6), we ﬁnd
+(the ﬁrst value corresponds to the power t−7, the second to t−6 and so on)
+Columns 1 through 4
+-0.5000 - 0.8660i -0.0000 - 0.0000i -0.0000 - 0.0000i -0.0000 + 0.0000i
+
+PAGE 15
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 15
+Columns 5 through 8
+-0.0000 + 0.0000i 0.3333 - 0.5774i 0.0000 - 0.0000i -0.0000 + 0.0000i
+This corresponds to t−7− 2t−2/3 where t = exp(2πi/3)/x1/3, i.e., the same result as obtained
+above by using the projective coordinates ( X,Y,Z ).
+6. Basis of the holomorphic differentials on the Riemann Surface
+In this section, we describe the construction of a basis of the holomorphic 1-forms on the Rie-
+mann surface if the set S of singular points is non-empty. To this end, we will use the complex
+contour integral techniques of the previous section. As already discussed in Sect. 4, the holomor-
+phic diﬀerentials are of the form (13) with Pk(x,y ) =∑i+j≤d−3c(k)ij xjyj. At the singular points,
+we use a Puiseux expansion in the local parameter t of (17) near the singularity of the integrands
+(13). For the integral to be holomorphic, there must be no negative powers of t in this expansion
+which leads to a numberδP , the delta invariant, of conditions at each singular pointP . The genus
+of the surface is given in this case by
+(19) g = 12(d− 1)(d− 2)−∑P∈SδP .
+To determine the conditions on the diﬀerentials (13) at the corrected singular point (xs,ys), we
+determine the Puiseux expansion of fy which has now (within numerical precision) a vanishing
+constant term. Since we are interested in the highest power of t appearing in the denominator of
+(13), i.e., the smallest power Nf of t appearing in the Puiseux expansion of fy, we consider the
+formula (18) with y replaced by fy.
+A diﬀerential of the form (13) is holomorphic at a singular point (xs,ys) if no negative powers of
+t in the Puiseux expansion of the integrand appear. To establish the conditions on the diﬀerentials
+to ensure this, we multiply the diﬀerential by powerstk,k = 0,...,N f−1 and compute the integral
+along the contour Γ of (17). The residue theorem implies that the terms in the Puiseux expansion
+of the diﬀerentials proportional to 1/t lead to a non-vanishing integral. Singular points at inﬁnity
+are treated in a completely analogous way as in the last section as Puiseux expansions at inﬁnity
+in the homogeneous coordinates (X,Y,Z ).
+To implement the conditions on the adjoint polynomials at the singularities in Matlab, we write
+the matrix c(k)ij with i +j≤d− 3 in standard way as a vector c of length ( d− 1)(d− 2)/2. The
+holomorphicity of (13) at the singular points implies relations of the form Hc = 0 where H is a
+((d− 1)(d− 2)/2)×∑P∈SδP matrix. Each condition on c following from a non-vanishing residue
+in the above expansions gives a line in H. The ﬁrst such condition found is stored as the ﬁrst
+row of H. For each subsequent condition found, it is checked that this new condition is linearly
+independent of the already present ones in H. This is done in the following way: if the matrix
+H contains M linearly independent conditions on c, the ﬁrst M rows will be non-trivial, and H
+has rank M. The new condition will be tentatively added as row M + 1 in H, and it will be
+checked if the resulting matrix has rank M + 1. If not, the new condition is linearly dependent
+on the M conditions already stored in H, and line M + 1 will be suppressed. At the end of this
+procedure, there will be ∑P∈SδP non-trivial lines in this matrix. The holomorphic diﬀerentials
+correspond to the vectors c in the kernel of the matrix H. They are determined with the Matlab
+command null, where null(H) provides an orthonormal basis for the null space ofH. Notice that
+for reasons of numerical accuracy we do not look for a rational basis c of the kernel of H even in
+cases where such a basis exists. The polynomials Pk are stored in the form of matrices c(k)nm where
+in Matlab conventionPk(x,y ) =∑d−3n,m=0c(k)nmxd−3−nyd−3−m, and where the ﬁrst row/column has
+n = 0/m = 0. The code gives the matrices c(k) as c{1},...,c {g}, where g is the genus of the
+Riemann surface. For the curve (6), where d = 7, we get
+c{1} =
+0 0 0 0 0
+
+PAGE 16
+16 J. FRAUENDIENER AND C. KLEIN
+0 0 0 0 1
+0 0 0 0 0
+0 0 0 0 0
+0 0 0 0 0
+c{2} =
+Columns 1 through 4
+0.0000 + 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i
+0.0000 + 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i
+0.0000 + 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i
+0.0000 + 0.0000i -0.0000 + 0.0000i -0.0000 + 0.0000i 0.9938 - 0.1111i
+-0.0000 + 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i 0.0000 + 0.0000i
+Column 5
+-0.0000 + 0.0000i
+0.0000 + 0.0000i
+0.0000 + 0.0000i
+0.0000 + 0.0000i
+0.0000 + 0.0000i
+i.e., the polynomials P1 = xy and P2 = x3. Thus, the curve has genus 2 which implies it is
+hyperelliptic since all surfaces of genus 2 are (recall that hyperelliptic surfaces can be written in
+Weierstrass normal form ˜y2 = polynomial(˜x) after a birational transformation ˜x(x,y ), ˜y(x,y )).
+The integrals of the holomorphic diﬀerentials along γi are obtained as discussed above, and the
+results are stored in an N×Nc× ˜g array. The sum of integrals of a holomorphic diﬀerential over
+all contours with the same projection into the x-sphere must vanish. In practice this sum will not
+vanish because of numerical errors and thus gives an indication on the quality of the numerics.
+The code issues a warning if this sum is greater than the prescribed rounding tolerance Tol.
+7. Homology of a Riemann Surface
+The monodromies computed in Sect. 4 provide the necessary information to determine a basis
+for the homology on a Riemann surface. We use as in the Maple algcurves package and in [16]
+the algorithm by Tretkoﬀ and Tretkoﬀ [43] to construct such a basis. We outline only the main
+steps here, for details the reader is referred to [43] and [2].
+The ﬁrst step in the construction of the homology is the identiﬁcation of the points on the
+covering belonging to more than one sheet, i.e., the points, where the branching number (the
+number of sheets to which a point belongs minus 1) is diﬀerent from zero. To this end one has
+to identify the cycles within the permutations in the monodromies computed in Sect. 4. This is
+simply done by determining for each discriminant point with non-trivial monodromy, i.e., each
+branch point, the sheets which are permuted whilst encircling this point. The permuted sheets
+form the cycles within the permutation. They are identiﬁed as follows: the monodromies are given
+as permutations of the vector (1 , 2,...,N ). For each permutation vector the code identiﬁes the
+components which are not in the order (1 , 2,...,N ). For the ﬁrst such component, it goes to the
+sheet indicated by this component, then to the next indicated by the component in the vectors
+there, until the starting point for the procedure is reached again. This identiﬁes the ﬁrst cycle.
+For the ﬁrst vector in the example (14), the ﬁrst permuted component corresponds to the ﬁrst
+sheet. The 3 there indicates that going around this point in the ﬁrst sheet, one ends up in the
+third. The third component of the permutation vector is a 1, the sheet where this cycle (1 , 3)
+started.
+If not all permuted sheets appear in the ﬁrst cycle identiﬁed in this way, the procedure is
+repeated for the remaining permuted sheets until all permutation cycles are determined. Each
+such cycle corresponds to one of the NB ramiﬁcation points on the covering and is labelled by
+Bi, i = 1,...,N B, where it is possible that several such points have the same projection onto the
+
+PAGE 17
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 17
+complex plane. From the number ni of elements in the permutation cycle we obtain the branching
+numberβi =ni− 1. The Riemann-Hurwitz formula then allows the computation of the genus:
+(20) g = 12
+NB∑
+i=1
+βi + 1−N .
+Since the determination of the genus via monodromies is completely independent from the genus
+computation via the dimension of the space of the holomorphic 1-forms, this provides a strong test
+for the code. A failure in this test results in an error which in general indicates that the branch
+points and singularities or the holomorphic 1-forms were not correctly identiﬁed, the latter typically
+for a lack of resolution. For the curve (6) we ﬁnd that all branch points on the covering connect
+exactly two sheets except for the one above inﬁnity where 3 sheets come together. Therefore, the
+genus is 2 in accordance with the results for the holomorphic 1-forms.
+The Tretkoﬀ-Tretkoﬀ algorithm constructs a spanning tree connecting the points Aj on the
+covering (the points projecting to the base point in the base) starting from {A1} with the points
+{Bi}. The algorithm allows to identify non-trivial closed cycles on the Riemann surface and to
+compute intersection numbers between them via a planar graph. In total, one obtains 2 g +N− 1
+cycles. Since the homology on a Riemann surface of genus g has dimension 2g, the cycles cannot
+be all linearly independent. A canonical basis of cycles a1,...,a g,b 1,...,b g on a Riemann surface
+of genus g satisﬁes the intersection conditions
+(21) ai◦bj =δij, a i◦aj = 0, b i◦bj = 0, i,j = 1,...,g.
+To ﬁnd a canonical basis with the Tretkoﬀ-Tretkoﬀ algorithm, one has to compute the intersection
+matrix K for the obtained 2g +N−1 cycles, which is straightforward to do from the planar graph.
+It was shown in [43] that the resulting matrix has rank 2 g. For the example of the curve (6) we
+obtain the intersection matrix:
+K =
+0 1 0 0 -1 -1
+-1 0 0 1 -1 -1
+0 0 0 1 -1 0
+0 -1 -1 0 1 0
+1 1 1 -1 0 1
+1 1 0 0 -1 0.
+This matrix can be transformed to the canonical form
+(22) αKαT =
+
+
+0g Ig 0g,N−1
+−Ig 0g 0g,N−1
+0N−1,g 0N−1,g 0N−1,N−1
+
+ ,
+where α is a (2g +N− 1)× (2g +N− 1)-matrix with integer entries and det α =±1, 0g is the
+g×g zero matrix, Ig is the g×g identity matrix, and 0i,j the i×j zero matrix. The canonical
+basis of the homology of the surface is given by the cycles ai and bi:
+(23) ai =
+2g+N−1∑
+j=1
+αijcj , b i =
+2g+N−1∑
+j=1
+αi+g,jcj , i = 1,...,g ,
+wherecj are the 2g +N−1 closed contours obtained from the planar graph. The remaining cycles
+are homologous to zero,
+(24) 0 =
+2g+N−1∑
+j=1
+αijcj , i = 2g + 1,..., 2g +N− 1.
+For the curve (6), the code produces
+acycle{1} =
+1 1 3 2 2 5 1
+acycle{2} =
+1 1 3 6 2 5 1
+
+PAGE 18
+18 J. FRAUENDIENER AND C. KLEIN
+bcycle{1} =
+1 1 3 4 2 5 1
+bcycle{2} =
+3 1 3 2 2 5 1 3 3,
+where acycle{i} corresponds to ai, and bcycle{i} to bi. These numbers are to be read in the
+following way: The numbers at odd positions in the cycle correspond to the indices j of Aj,
+j = 1,...,N , the numbers at the even positions to the indices i of the Bi, i = 1,...,N B. In the
+above example, the cycleb1 starts in the ﬁrst sheet, goes around B1 to end in the third sheet, then
+aroundB4 to the second sheet, then around B5 to come back to the ﬁrst sheet. The code can give
+more detailed information on the Tretkoﬀ-Tretkoﬀ tree and the cycles ck, k = 1,..., 2g +N− 1,
+as an option (it is stored in the variable cycle in the code tretkoﬀalg.m).
+Relations (23) allow the computation of the periods of the holomorphic diﬀerentials from
+the integrals along the contours Γ i used for the monodromy computation. The cycles ck, k =
+1,..., 2g +N− 1, are equivalent to a sequence of contours Γ i. Thus, using (23) and the inte-
+grals of the holomorphic diﬀerentials along the contours Γ i, we get the a- and b-periods of the
+holomorphic diﬀerentials, the matricesA andB, respectively. The Riemann matrix B is given by
+(25) B =A−1B.
+Since the Riemann matrix must be symmetric, the asymmetry of the computed matrix is a strong
+test for the numerical accuracy. A warning is reported if the asymmetry is greater than the
+prescribed tolerance. Similarly it is checked whether the periods along the cycles (24) homologous
+to zero vanish with the same accuracy. For the curve (6) the code ﬁnds the Riemann matrix
+RieMat =
+0.3090 + 0.9511i 0.5000 - 0.3633i
+0.5000 - 0.3633i -0.3090 + 0.9511i.
+For a more compact representation we give only 4 digits here though 16 are available internally.
+The L∞ norm of B− BT and of the periods along the cycles (24) are of the order of 10 −15 with
+27 modes. We will discuss the performance of the code in more detail in the next section.
+8. Performance of the code
+In this section we will illustrate the performance of the code for typical examples and discuss
+certain features of the chosen numerical approach.
+We note that the code is constructed for high precision computation. The identiﬁcation of
+the holomorphic diﬀerentials at singularities of the algebraic curve is done as the null space of
+conditions on the candidate diﬀerentials at the singularities. To be able to identify this null space
+(via the Matlab command null), these conditions obtained from complex contour integrals need
+to be known with suﬃcient precision. If this is not the case, the holomorphic diﬀerentials are
+not correctly found, and the code exits with an error due to a disagreement between the genus
+obtained via the monodromies and the dimension of the space of holomorphic diﬀerentials. Due
+to the exponential decrease of the error in the computation of the periods with the number Nl of
+Chebychev polynomials, a general feature of spectral methods, this is in practice not a problem.
+But it explains why a precision of merely 10 −3 cannot be reached with this code in the presence
+of singularities: the integrals have to computed with an error smaller than 10 −6 in order that the
+holomorphic diﬀerentials are correctly identiﬁed.
+The numerical error we will study here in more detail is deﬁned as the maximum of the L∞
+norm of the antisymmetric part of the numerically computed Riemann matrix and the same norm
+of the right hand sides of (24). The resulting variable is denoted by err. For the curve (6) we ﬁnd
+that the code exits with an error with Nl = 26 for the reasons outlined above. For Nl = 27, the
+minimal error of order 10−15 is already reached. A more demanding test for the code is provided
+by the curve
+(26) f(x,y ) =y9 + 2x2y6 + 2x4y3 +x6 +y2 = 0,
+
+PAGE 19
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 19
+which is a nine-sheeted genus 16 covering of the sphere with 42 ﬁnite branch points and two
+singular points (0, 0, 1) and (1,0,0). What makes this curve computationally challenging is the
+fact that the minimal distance between the branch points is just 0 .018. The dependence of the
+error on the number of Chebychev polynomials is shown in Fig. 3. It can be seen that machine
+precision is reached with 400 polynomials. The plot is typical for spectral methods: one can see
+the exponential decrease of the error (an essentially linear decrease in a logarithmic plot) and the
+saturation of the error once machine precision is reached, here at roughly 10 −14.
+Nl
+100 200 300 400 500
+log10err
+-15
+-14
+-13
+-12
+-11
+-10
+-9
+-8
+-7
+-6
+-5
+Figure 3. Numerical error err as deﬁned in the text for the curve (26).
+As already mentioned, the code [16] had diﬃculties with curves having singularities where the
+singular part of the Puiseux expansion consists of many terms due to rounding problems occur.
+The example (16) could only be computed with an error of the order of 10 −5 because of this.
+This curve of genus 1 has a singularity at (0 , 0) with a delta invariant 43, i.e., a singularity of
+high order with a singular part of the Puiseux expansion consisting of 3 terms. With Nl = 2 7
+Chebychev polynomials, the code exits with an error since the holomorphic diﬀerentials are not
+correctly identiﬁed at the singularity as discussed above. With Nl = 28, an error of smaller than
+10−14 is reached, a precision inaccessible with the code [16].
+It is interesting to know for which operations the computation time in Matlab is used. Matlab
+timings have to be taken with a grain of salt since they depend on whether used functions are
+precompiled or not, but they are interesting from a practical point of view to get an idea how
+long a computation takes and what is the most time consuming task. We used the vectorization
+algorithms in Matlab as much as possible to obtain an eﬃcient code. For the Riemann matrix of the
+curve (6) computed with 128 polynomials we ﬁnd that roughly one third of the time is used for the
+analytic continuation of y along the contours and the computation of the integrals (this includes
+solving the algebraic equation and sorting the roots to analytically continue the sheets, which both
+takes essentially the same time). The various Puiseux expansions needed in the determination of
+the holomorphic diﬀerentials also take roughly one third of the computing time (this is partly
+due to the fact that we work with a high number of Puiseux coeﬃcients to allow for highly
+degenerate cases). The Clenshaw-Curtis integration, which is just a matrix multiplication in this
+implementation, only takes negligible computation time. The precise distribution of computing
+time to the diﬀerent numerical tasks necessary to obtain the Riemann matrix for an algebraic curve
+depends of course on the studied example. Note that the main advantage of the code presented
+
+PAGE 20
+20 J. FRAUENDIENER AND C. KLEIN
+here compared to the code [16] is not speed, but eﬃciency. This means the former can treat cases
+with high precision where the latter fails or can only reach low accuracy.
+9. Theta functions
+Theta functions are the building blocks of meromorphic functions on Riemann surfaces. We
+deﬁne the theta function with characteristic [p , q] as an inﬁnite series,
+(27) Θ pq(z, B) =
+∑
+N∈Zg
+exp{iπ⟨B (N + p), N + p⟩ + 2πi⟨z + q, N + p⟩} ,
+with z∈ Cg and p, q∈ Rg, where⟨·,·⟩ denotes the Euclidean scalar product ⟨N, z⟩ =∑gi=1Nizi.
+The properties of the Riemann matrix ensure that the series converges absolutely and that the
+theta function is an entire function on Cg. A characteristic is called singular if the corresponding
+theta function vanishes identically. Of special importance are half-integer characteristics with
+2p, 2q∈ Zg. A half-integer characteristic is called even if 4⟨p, q⟩ = 0 mod 2 and odd otherwise.
+Theta functions with odd (even) characteristic are odd (even) functions of the argument z. The
+theta function with characteristic is related to the Riemann theta function Θ, the theta function
+with zero characteristic Θ := Θ 00, via
+(28) Θ pq(z, B) = Θ(z + Bp + q) exp{iπ⟨Bp, p⟩ + 2πi⟨p, z + q⟩} .
+The theta function has the periodicity properties
+(29) Θ pq(z + ej) = e2πipjΘpq(z), Θpq(z + Bej) = e−2πi(zj+qj)−iπBjj Θpq(z),
+where ej is a vector in Rg consisting of zeros except for a 1 in jth position. In the computation
+of the theta function we will always use the periodicity properties (29). This allows us to write
+an arbitrary vector z ∈ Cg in the form z = ˆ z + N + BM with N , M∈ Zg, where ˆ z = Bp + q
+with|pi|≤ 1/2,|qi|≤ 1/2, and to compute Θ(ˆ z, B) instead of Θ(z, B) (they are identical up to an
+exponential factor). The series (28) will be approximated by a sum. For details of the computation
+of the theta function, the reader is referred to [14] or [16].
+10. Abel map
+The Abel mapω :P↦→
+∫P
+P0 dω is a bijective map from the Riemann surfaceR into the Jacobian
+Jac(R) := Cg/Λ where Λ is the lattice formed by the periods of the holomorphic 1-forms,
+Λ ={m + Bn :m,n∈ Zg}.
+In this section, we discuss how the Abel map can be eﬃciently computed for general points on
+the Riemann surface. In addition, the expansion of the Abel map at a point P∈R near a point
+a∈R is often needed,
+(30) ωj(P ) =
+(
+Ua,j +Va,jka(P ) + 12Wa,jka(P )2 +o(ka(P )2))dka(P ), j = 1,...,g,
+where ka(P ) is a local parameter in the vicinity of a containing also P , and where U, V , W are
+vectors in Cg.
+Note that the Abel map is only deﬁned up to periods of the holomorphic 1-forms. Thus we
+always choose it to be in the fundamental domain given by
+(31) q + B p, p, q∈ Rg, −1/2<p i≤ 1/2, −1/2<q i≤ 1/2, i = 1,...,g.
+The Abel map and thus an arbitrary point of the Jacobian can be given in terms of the charac-
+teristics (pi,qi).
+
+PAGE 21
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 21
+10.1. Point in general position. For a point P∈R in general position, i.e., not close to one
+of the problem points of the curve (see section 3) and to inﬁnity, we use the same approach as for
+the integrals along the connecting lines in Fig. 1. More precisely if the projection x(P ) of P into
+the base is such that|x(P )−bi|> 0.8R fori = 1,...,N c and|x(P )|< 3 maxi=1,...,Nc|bi|, the point
+bi0 with minimal distance to P is identiﬁed. On the circle of radius R around this point bi0, the
+collocation point with minimal distance to P is found. As detailed in Sect. 4, the integral of the
+holomorphic diﬀerentials on a segment of the circle up to this collocation point is computed by
+expanding the integrands in terms of Chebychev polynomials and using (12). The integral from
+this collocation point to the point P is determined as for the integrals along the connecting lines:
+a number Nl of Chebychev points is introduced in the base on the connecting line between the
+projections of the collocation point on the circle and of P . The line is then lifted to the surface
+as before by solving (1) via roots and analytically continuing the roots to obtain the integrand
+on the connecting line on the surface. Then we use Clenshaw-Curtis integration to determine the
+Abel map.
+The vectors U, V and W in (30) are determined in the process: U is just the integrand of
+the Abel map at the last collocation point. To obtain V and W respectively, the integrand has
+to be diﬀerentiated once respectively twice. Since the integrands are quotients of polynomials in
+x and y, this could be done essentially by hand. But since the integrand is known already on
+Chebychev collocation points and since by construction the integrand is analytic on the line, we
+use Chebychev diﬀerentiation matrices as computed in [42] (see [49] for a code to generate these
+matrices). Note that these matrices are obtained from the Lagrange polynomial on the collocation
+points, and that this is again a spectral method with an exponential decrease of the numerical
+error with the number of collocation points. Thus the derivatives are computed with the same
+precision as the integral.
+10.2. Vicinity of ﬁnite critical points. For a point P inside one of the circles around the
+problem points bi0, i.e., with |x(P )−bi0|≤ 0.8R, this approach will not be eﬃcient. Even if
+the local coordinate (x−xs)1/r is used near a branch point xs of order r, cancellation errors for
+x∼ xs can aﬀect numerical accuracy. But since the monodromies are already known and since
+the holomorphic 1-forms are closed, the Cauchy formula (2) can be also applied to the case that
+F(t) is the Abel map. More concretely, we consider
+(32) F(x) = 12πi∫Γ F(t′)dt′(x−xs)1/r−t′,
+where t′ =R1/r exp(iφ/r).
+This is even a very eﬃcient approach since the holomorphic diﬀerentials are already known on
+the circle around bi0 on Chebychev points. Thus we use relation (12) to obtain the Abel map on
+these collocation points, and then use (2) for the Abel map to obtain its value at point P . Since
+the Cauchy formula gets numerically problematic if t′ is close to Γ, we only use it for values of
+|x(P )−bi0|≤ 0.8R. In this case, the Abel map will be computed up to the precision with which
+the holomorphic 1-forms are known on the circle where no cancellation errors are to be expected.
+The vectors U, V and W in (30) appear in the Puiseux expansion of the Abel map at this point
+which can be obtained by diﬀerentiating (32) with respect to t = (x−xs)1/r. As discussed in
+section 5, the involved integrals are computed to machine precision with this approach.
+Note that in this computation, the Abel map to a point in the sheet with the label k is always
+computed starting from the point Ak, the point in sheet k covering the base point. The Abel
+map between A1, which is always taken as the base point for the Abel map, and the point Ak
+is then added. The connection between these points on the surface has been identiﬁed by the
+Tretkoﬀ-Tretkoﬀ algorithm, and the integral has been computed already during the monodromy
+computation. Thus this change of the base point comes at virtually no computational cost.
+10.3. Points in the vicinity of inﬁnities. If the point P is far from all problem points, the
+Cauchy formula will be applied for the circle centered at the origin of radius R∞ already used for
+the Puiseux expansion at inﬁnity in section 5. This circle contains all circles around the critical
+points and touches at least one of them, say bi0, in a collocation point. The Abel map up to the
+
+PAGE 22
+22 J. FRAUENDIENER AND C. KLEIN
+point where the connecting line to the previous critical point on the spanning tree intersects the
+circle around bi0 has been already computed. The integral up to the collocation point touching
+the circle with radius R∞ is computed as for the period computation with the formula (12). On
+the circle with radius R∞, the roots y have been already determined during the computation of
+the Puiseux expansion at inﬁnity in section 5. Consequently also the holomorphic diﬀerentials are
+known on this circle. Using (12) once more on the circle gives the Abel map on the collocation
+points chosen on this circle.
+With this knowledge, the Cauchy formula (32) can be used for the Abel map with t′ =
+R−1/r exp(−iφ/r), φ∈ [0, 2π] and t = 1/x1/r. The vectors U, V, W can be obtained as for
+points in the vicinity of ﬁnite critical points by diﬀerentiating (32) with respect to t. Again all
+integrals are computed to machine precision.
+10.4. Testing the Abel map. To test the Abel map, we ﬁrst consider a hyperelliptic curve of
+genus 2 in Weierstrass normal form,
+(33) y2 = (x2 + 1)((x + 1)2 + 1)((x + 2)2 + 1).
+It is known that the Abel map between branch points of the curve is a half period. To test this,
+we compute the Abel map from the base point A1 to all branch points and get
+abelmap =
+Columns 1 through 4
+0.9779 - 0.3078i 1.5710 + 0.2243i 1.0710 + 0.2243i 0.4779 - 0.3078i
+1.8651 + 0.8773i 2.3651 + 0.6729i 2.3651 + 0.6729i 2.3651 + 0.8773i
+Columns 5 through 6
+0.9779 - 0.1033i 0.9779 - 0.1033i
+0.9582 + 0.3452i 1.4582 + 0.3452i
+corresponding to the Abel map to the branch points bi, i = 1,..., 6 in the order −2− i,−1 +
+i, i,−2 + i,−1− i,−i. With
+RieMat =
+1.1862 + 1.0642i 0.0000 - 0.4090i
+-0.0000 - 0.4090i 1.8138 + 1.0642i
+we ﬁnd for ω(bi)−ω(b1) = pi + Bqi, i = 2,..., 6
+q =
+0.5000 0.5000 0 0 0
+0.0000 0.0000 0 -0.5000 -0.5000
+and
+p =
+0 -0.5000 -0.5000 -0.0000 -0.0000
+0.5000 0.5000 0.5000 0 0.5000.
+As expected 2p, 2q are integers, in fact with an accuracy of 10 −16. This implies that the Abel
+map to the branch points is computed to machine precision.
+A further test also used in [6] is related to Abel’s theorem: recall that a divisor is a formal
+symbolD = ∑Ki=1niPi where Pi, i = 1,...,K are points on the Riemann surface, and where
+ni∈ Z. The degree of a divisor is deﬁned as deg D =∑Ki=1ni. If the degree of a divisor vanishes,
+it is the set of zeros Pj (positive ni) and poles Qj (negativeni) of a meromorphic function on R
+(multiplicities have to be counted). Abel’s theorem says that if deg D = 0, then the Abel map of
+the divisor is a lattice vector in Λ.
+
+PAGE 23
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 23
+As an example, we consider the functiony on the surface deﬁned by (6). The Puiseux expansions
+in section 5 indicate that y has a pole of order 7 at inﬁnity (there is just one point on the surface
+covering inﬁnity) and two zeros of order 3 and 4 respectively covering 0. We get for the Abel map
+in the form (31) ( P1 =∞, P2 = 01, P3 = 03) (the sheets are denoted by superscripts, 0 3 is the
+point in the third sheet covering 0)
+[p1,q1]
+ans =
+0.5998 0.5615
+0.7193 0.2389
+[p2,q2]
+ans =
+0.1998 0.7615
+0.1193 0.8389
+[p3,q3]
+ans =
+0.3998 0.1615
+0.9193 0.0389
+The Abel theorem requires that 3 p2 + 4p3− 7p1 and 3q2 + 4q3− 7q1 are integer vectors. In fact
+we ﬁnd for these combinations the vectors (2 , 1)T respectively (1,−1)T with a precision of 10−9.
+A very eﬃcient test for the Abel map and its derivatives (30) is provided by Fay’s trisecant
+identity [12] for theta functions. This identity (40) for products of theta functions holds for four
+arbitrary points on a Riemann surface. Thus it is possible to consider also degenerations (42),
+(44) and (46) which are summarized in the appendix. These identities are very important in the
+context of algebro-geometric solutions to integrable equations of which we discuss an example in
+the following section. Their purpose here is to allow tests both for the Abel map and its expansion
+(30).
+We consider again the example (6) and the points P1 =∞ (there is just one point covering
+inﬁnity in this example, P2 = 102 (thus a point computed with the Cauchy formula on the circle
+surrounding all branch points),P3 = 21, a point ‘in general position’, andP4 = 01, a ﬁnite singular
+point. Thus this example should test all routines to compute the Abel map. The theta functions
+needed in the various Fay identities are computed to machine precision as discussed in section 9.
+The Abel map is expanded near inﬁnity, a singularity with r = 3. We ﬁnd that the identity (40)
+involving all four points is satisﬁed to the order of 10 −12, the tolerance used in all computations.
+The same holds for the identities (42) and (44). Identity (46) is even satisﬁed to the order 10 −15,
+but this appears to be a coincidence; in other examples it is just satisﬁed to the order of 10 −10
+since fourth derivatives of theta functions are involved which lowers the maximally achievable
+accuracy.
+The above tests allow to conclude that the Abel map for a point in general position is eﬃciently
+computed with the same precision as the periods of the surface.
+11. Algebro-geometric solutions to the Kadomtsev-Petviashvili equation
+As an example we study in this section algebro-geometric solutions to the KP equation on
+compact Riemann surfaces. The completely integrable equation can be seen as 2 + 1 dimensional
+generalization of the celebrated KdV equation. It has a physical interpretation as describing the
+
+PAGE 24
+24 J. FRAUENDIENER AND C. KLEIN
+propagation of weakly two-dimensional waves of small amplitude in shallow water as well as similar
+physical processes, see for instance [28] and references therein. The KP II equation for the real
+valued potential u depending on the three real coordinates ( x,y,t ) can be written in the form
+(34) 3 uyy +∂x(6uux +uxxx− 4ut) = 0.
+The KP I equation can be obtained from (34) by changing the sign of theuxxx term. If u(x,y,t ) is
+a solution to the KP II equation, u(ix, iy, it) formally solves the KP I equation. Solutions to KP I
+are applicable when surface tension is strong, whereas KP II is a good model for weak surface
+tension.
+Algebro-geometric solutions to the KP II equation can be given on an arbitrary compact Rie-
+mann surface as shown by [30]. Solutions to the KP equation on the above Riemann surfaces are
+given by the generalization of the Its-Matveev formula for the KdV equation (see e.g. [33])
+(35) u(x,y,t ) = 2∂2x ln Θ(Ux + Vy + Wt/2 + D) +c16,
+where D∈ Cg and c1 is given in (47). By a coordinate change x→ x +tc/3 one can change a
+solutionu to the KP equation by−2c. Probably the most elegant way to show that (35) provides a
+solution to the KP equation is the use of Fay’s trisecant identity in the form (46), see appendix A.
+Diﬀerentiating (46) twice, one ﬁnds that (35) is indeed a solution to the KP II equation. KP I
+solutions can be obtained from (35) by considering as mentioned u(ix, iy, it).
+The important question of real and singularity free solutions to the KP equation was addressed
+by Dubrovin and Natanzon in [10]. It was shown that real and smooth solutions to the KP II
+equation of the form (35) are obtained on real Riemann surfaces, i.e., surfaces with all aij in (1)
+real. Such surfaces have an antiholomorphic involutionτ :R↦→R ,τ 2 = id, which acts on the each
+sheet of the surface as the complex conjugation. The connected components of the set of ﬁxed
+pointsR(R) of the anti-involution are called the real ovals of τ. IfR\R(R) has two components,
+the surface is called dividing. A curve with the maximal set g +1 of real ovals is called an M-curve.
+Note that an M-curve is always dividing. In [10] is was shown that real, smooth KP II solutions
+of the form (35) are obtained on M-curves for D∈ R. Real smooth solutions to the KP I equation
+of the form (35) are obtained after the mapping x↦→ ix, y↦→ iy, t↦→ it for D∈ iR on dividing
+curves.
+In [22] the numerical evaluation of solutions of the form (35) was discussed using the example of
+the Davey-Stewartson and multi-component NLS equations. An important point in this context
+is the introduction of a homology basis adapted to the anti-holomorphic involution τ (see [46])
+for which the regularity conditions can be most easily identiﬁed. Since the Tretkoﬀ-Tretkoﬀ
+algorithm [43] implemented in the code in general does not produce such a basis, a symplectic
+transformation to the adapted basis has to be constructed. An algorithm to achieve this was
+presented in [23] to which the reader is referred for details. In the following we will always assume
+that we work in the adapted basis obtained after applying this symplectic transformation.
+Hyperelliptic solutions to the KP equation were discussed in [15]. Therefore we focus here
+on non-hyperelliptic curves. An example for a non-hyperelliptic M-curve of genus 3 is the Trott
+curve [44] given by the algebraic equation
+(36) 144 ( x4 +y4)− 225 (x2 +y2) + 350x2y2 + 81 = 0;
+it is an M-curve with respect to the anti-holomorphic involutionτ deﬁned byτ(x,y ) = (x,y). This
+curve has real branch points only (and 28 real bitangents, namely, tangents to the curve in two
+places). In Fig.4 we show the solution (35) to the KP II equation on the Trott curve for vanishing
+D and P1 = 01. It can be seen that the solution propagates mainly in the y-direction. The sheets
+are identiﬁed at
+base =
+-0.9871
+ybase =
+
+PAGE 25
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 25
+-0.0000 + 0.9047i
+-0.0000 - 0.9047i
+-0.1137 + 0.0000i
+0.1137 + 0.0000i
+Figure 4. Solution (35) to the KP II equation on the Trott curve (36) for D = 0
+and P1 = 01 for diﬀerent values of t.
+Note that the accuracy of the solution is controlled pointwise with the twice diﬀerentiated identity
+(46) for theta functions which is identical to (34). This identity is less well satisﬁed than for the
+examples discussed in previous section for the Abel map since it has been diﬀerentiated twice
+more (it contains 6th derivatives now, and each derivative leads roughly to a loss of an order of
+magnitude in the maximally achievable accuracy). Still the identity is satisﬁed in all examples to
+the order of 10−6 and better.
+As an example for a dividing curve which is not an M-curve, we consider the curve given by
+the equation
+(37) 30 x4− 61x3y + 41y2x2− 43x2− 11y3x + 42xy +y4− 11y2 + 9 = 0
+which was studied in [9] and [46]. It is a genus 3 curve, dividing with respect to the anti-
+holomorphic involution τ, without real branch point. This curve admits two real ovals. The
+KP I solution on this curve for D = 0 and P1 = 01 for t = 0 can be seen in Fig. 5. The sheets are
+identiﬁed at
+base =
+-1.8931 - 0.1931i
+
+PAGE 26
+26 J. FRAUENDIENER AND C. KLEIN
+ybase =
+-11.1415 - 0.8713i
+-4.5308 - 0.4989i
+-3.9376 - 0.5035i
+-1.2143 - 0.2500i
+Figure 5. Solution (35) to the KP I equation on the dividing curve (37) for
+D = 0 and P1 = 01 for t = 0.
+The curve given by the equation
+(38)
+−180x5+396yx4−307x3y2+107x2y3+273x3−318x2y−17xy4+117xy2−68x+y5−12y3+19y = 0
+is a dividing curve of genus 6 without real branch points. We show a KP I solution (38) (after the
+usual substitution) deﬁned on this curve for D = 0 and P1 = 01 in Fig. 6. The code identiﬁes the
+sheets as
+base =
+-1.8243 - 0.4642i
+ybase =
+-11.0742 - 2.7527i
+-10.8111 - 2.0894i
+-4.0601 - 1.2074i
+-3.9298 - 1.2330i
+-1.1382 - 0.6088i
+
+PAGE 27
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 27
+Figure 6. Solution (35) to the KP I equation on the dividing curve (38) for
+D = 0 and P1 = 01 for t = 0.
+12. Outlook
+In this paper we have outlined a fully numerical method for compact Riemann surfaces which
+computes the characteristic quantities of the surface with spectral accuracy. An approach to
+algebraic curves based on ﬁnite precision ﬂoating point numbers obviously faces limitations, but as
+we have shown, these restrictions are not severe. We are mainly interested in the study of modular
+properties of generic Riemann surfaces of low genus, i.e., of curves which are regular or do not
+have singularities corresponding to zeros of very high multiplicity of the resultant (3). In these
+cases the purely numerical approach presented here works well and is considerably more eﬃcient
+than mixed symbolic-numeric approaches. For algebraic curves of high degree or with singularities
+of high order, homotopy tracing methods as in [20, 39] are more eﬃcient if accompanied by an
+endgame to treat high order zeros (for instance complex contour integrals as also used in the
+present paper in a diﬀerent context). This is beyond the scope of this paper, but is planned for
+future versions of the code.
+For an eﬃcient approximation of the theta functions (27) entering the solutions (35) to the
+KP equation, it is of course important that the number of terms in the truncated theta series
+needed to reach machine precision is as small as possible. This number is mainly determined by
+the eigenvalues of the imaginary part of the Riemann matrix B, see the discussion in [14] and [16].
+Siegel [38] has shown that a symplectic transformation can be found that the diagonal elements
+of the imaginary part of B are always larger than
+√
+3/2. This does not give a priori a lower bound
+for the eigenvalues of this matrix, but leads in general to more equally distributed eigenvalues. An
+implementation of Siegel’s algorithm was presented in [5]. The problem is that Siegel’s method
+requires that certain matrices appearing during the algorithm need to be Minkowski ordered
+which is computationally very expensive. Therefore the LLL algorithm [31] which approximates
+the Minkowski form and which is computationally less expensive has been used instead in [5], and
+is also implemented in the Matlab package presented here. The problem is that LLL does not
+provide a controlled approximation of the Minkowski conditions. Hence, future versions of the
+code will contain an implementation of the Minkowski reduction conditions for small genus to test
+whether this in fact improves the convergence of the theta series with respect to the use of the
+LLL algorithm.
+
+PAGE 28
+28 J. FRAUENDIENER AND C. KLEIN
+Appendix A. Fay’s identities
+Theta functions satisfy many identities. One of these, Fay’s trisecant identity [12], is very
+interesting and important in the context of completely integrable equations such as the KP equa-
+tion studied in this paper. We deﬁne for four arbitrary points P1,P 2,P 3,P 4∈R the cross ratio
+function (Θ∗ is a theta function with a nonsingular half-integer characteristic)
+(39) λ1234 = Θ∗(ω(P1)−ω(P2))Θ∗(ω(P3)−ω(P4))Θ∗(ω(P1)−ω(P4))Θ∗(ω(P3)−ω(P2)) ,
+which is a function on R that vanishes for P1 =P2 and P3 =P4 and has poles for P1 =P4 and
+P2 =P3. Then the following identity holds:
+(40)
+λ3124 Θ(z +
+P3
+∫
+P2
+) Θ(z +
+P4
+∫
+P1
+) +λ3214 Θ(z +
+P3
+∫
+P1
+) Θ(z +
+P4
+∫
+P2
+)
+= Θ(z) Θ(z +
+P3
+∫
+P2
++
+P4
+∫
+P1
+),
+where z∈ Cg and∫QP =ω(Q)−ω(P ). The integration paths in (40) have to be chosen in a way
+not to intersect the canonical cycles.
+Degenerate versions of Fay’s identity lead to identities for derivatives of theta functions. Let
+k(P ) be a local coordinate near P . We denote by DP the operator for the directional derivative
+along the basis of holomorphic diﬀerentials, acting on theta functions, and similarly D′P and D′′P
+the directional derivatives along V and W,
+DP Θpq(z) = ⟨∇Θpq(z), U⟩,
+D′P Θpq(z) = ⟨∇Θpq(z), V⟩,
+D′′P Θpq(z) = ⟨∇Θpq(z), W⟩.(41)
+In the limit P4→P2, one ﬁnds for (40)
+(42) DP2 ln Θ(z +∫P3P1 )Θ(z) =p1(P1,P 2,P 3) +p2(P1,P 2,P 3)Θ(z +∫P3P2 )Θ(z +∫P2P1 )Θ(z +∫P3P1 )Θ(z) ,
+where
+p1(P1,P 2,P 3) =DP2 ln Θ∗(∫P2P1 )Θ∗(∫P2P3 ),
+p2(P1,P 2,P 3) = Θ∗(∫P3P1 )DP2Θ∗(0)Θ∗(∫P3P2 )Θ∗(∫P1P2 ) .(43)
+In the limit P3→P1, equation (42) yields
+(44) DP1DP2 ln Θ(z) =q1(P1,P 2) +q2(P1,P 2)Θ(z +∫P1P2 )Θ(z +∫P2P1 )Θ(z)2 ,
+where
+q1(P1,P 2) =DP1DP2 ln Θ∗(P2∫
+P1
+),
+q2(P1,P 2) = DP1Θ∗(0)DP2Θ∗(0)Θ∗(∫P2P1 )2 .(45)
+In the limit P2→P1, equation (44) can be cast into the form (we suppress the index P1 at the
+derivatives)
+(46) D4 ln Θ(z) + 6(D2 ln Θ(z))2 + 3D′D′ ln Θ(z)− 2DD′′ ln Θ(z) +c1D2 ln Θ(z) +c2 = 0,
+where
+(47) c1 = 2D′′Θ∗(0)Θ∗(0) − 4D3Θ∗(0)DΘ∗(0) − 3(D′Θ∗(0)DΘ∗(0))2 ;
+
+PAGE 29
+COMPUTATIONAL APPROACH TO COMPACT RIEMANN SURFACES 29
+the constantc2 is not needed here (its somewhat involved expression can be obtained by expanding
+q1 and q2 (45) in the considered limit to fourth order in the local parameter near P1).
+References
+[1] Belokolos, E.D., Bobenko, A.I., Enolskii, V.Z., Its, A.R., Matveev, V.B.: Algebro-geometric approach to
+nonlinear integrable equations. Springer, Berlin (1994)
+[2] A.I. Bobenko, C. Klein, (ed.), Computational Approach to Riemann Surfaces, Lect. Notes Math. 2013 (2011).
+[3] Brieskorn, E., Kn¨ orrer, H.: Plane algebraic curves. Birkh¨ auser Verlag, Basel (1986)
+[4] Deconinck, B., van Hoeij, M.: Computing Riemann matrices of algebraic curves. Physica D, 152–153, 28 (2001)
+[5] Deconinck, B., Heil, M., Bobenko, A., van Hoeij, M., Schmies, M.: Computing Riemann theta functions.
+Mathematics of Computation, 73, 1417–1442 (2004)
+[6] Deconinck, B., and Patterson, M., in A.I. Bobenko, C. Klein, (ed.), Computational Approach to Riemann
+Surfaces, Lect. Notes Math. 2013 (2011).
+[7] Deift, P., Venakides S., Zhou, X.: New result in small dispersion KdV by an extension of the steepest descent
+method for Riemann-Hilbert problems. IMRN, 6, 285–299 (1997)
+[8] B.A. Dubrovin, Theta functions and non-linear equations , Usp. Mat. Nauk 36, No. 2, 11–80 (1981) (English
+translation: Russ. Math. Surv. 36, No. 2, 11–92 (1981)).
+[9] B.A. Dubrovin, Matrix ﬁnite-zone operators, Revs. Sci. Tech. 23, 20–50 (1983).
+[10] B. Dubrovin, S. Natanzon, Real theta-function solutions of the Kadomtsev- Petviashvili equation , Math. USSR
+Irvestiya, 32:2, 269–288 (1989).
+[11] Duval, D.: Rational Puiseux Expansions. Compositio Math., 70(2), 119–154 (1989)
+[12] Fay, J.D.: Theta functions on Riemann surfaces. Lect. Notes in Math., 352, Springer (1973)
+[13] Frauendiener, J., Klein, C.: On the exact treatment of stationary counter-rotating dust disks: Physical Prop-
+erties. Phys. Rev. D, 63, 84025 (2001)
+[14] Frauendiener, J., Klein, C.: Hyperelliptic theta-functions and spectral methods. J. Comp. Appl. Math., 167,
+193 (2004)
+[15] Frauendiener, J., Klein, C.: Hyperelliptic theta-functions and spectral methods: KdV and KP solutions, Lett.
+Math. Phys., 76, 249-267 (2006)
+[16] Frauendiener, J., Klein, C.: Algebraic curves and Riemann surfaces in Matlab , in A. Bobenko and C. Klein
+(ed.), Riemann Surfaces –Computational Approaches , Lecture Notes in Mathematics Vol. 2013 (Springer)
+(2011).
+[17] Frauendiener, J., Klein, C.: Computational approach to hyperelliptic Riemann surfaces , Lett. Math. Phys.
+105(3), 379-400, DOI 10.1007/s11005-015-0743-4 (2015).
+[18] J. Frauendiener, C. Klein and V. Shramchenko, Eﬃcient computation of the branching structure of an algebraic
+curve, Comput. Methods Funct. Theory Vol. 11, No. 2, 527–546 (2011).
+[19] Grava, T., Klein, C.: Numerical solution of the small dispersion limit of Korteweg de Vries and Whitham
+equations, Comm. Pure Appl. Math., 60, 1623-1664 (2007)
+[20] Huber, B., and Sturmfels, B.: A polyhedral method for solving sparse polynomial systems, Math. Comp. 64
+212, 1541-1555 (1995).
+[21] Kadomtsev, B.B., Petviashvili, V.I.: On the stability of solitary waves in weakly dispersing media. Sov. Phys.
+Dokl. 15, 539–541 (1970)
+[22] C. Kalla and C. Klein, On the numerical evaluation of algebro-geometric solutions to integrable equations ,
+Nonlinearity Vol. 25 569-596 (2012).
+[23] C. Kalla and C. Klein, Computation of the topological type of a real Riemann surface , Math. Comp. 83,
+1823-1846, dx.doi.org/10.1090/S0025-5718-2014-02817-2 (2014).
+[24] Kamvissis, S., McLaughlin, K.D.T.-R. Miller, P.D., Semiclassical Soliton Ensembles for the Focusing Nonlinear
+Schr¨ odinger Equation. Annals of Mathematics Studies,154. Princeton University Press, Princeton, NJ (2003)
+[25] Klein, C.: On explicit solutions to the stationary axisymmetric Einstein-Maxwell equations describing dust
+disks. Ann. Phys. (Leipzig) 12, 599 (2003)
+[26] Klein, C., Kokotov, A., Korotkin, D.: Extremal properties of the determinant of the Laplacian in the Bergman
+metric on the moduli space of genus two Riemann surfaces. Math. Zeitschr. 261(1), 73–108 (2009)
+[27] Klein, C., Richter, O.: Ernst Equation and Riemann Surfaces. Lecture Notes in Physics 685, Springer, Berlin
+(2005)
+[28] C. Klein and J.-C. Saut, Numerical study of blow up and stability of solutions of generalized Kadomtsev-
+Petviashvili equations, J. Nonl. Sci. Vol. 22 (5), 763-811 (2012).
+[29] Korotkin. D.A.: Finite-gap solutions of the stationary axially symmetric Einstein equation in vacuum. Theor.
+Math. Phys. 77, 1018 (1989)
+[30] I. Krichever, The averaging method for two-dimensional integrable equations , (Russian) Funktsional. Anal. i
+Prilozhen. 22, No. 3, 37–52, 96 (1988); translation in Funct. Anal. Appl. 22 (1988), No. 3, 200–213 (1989).
+[31] A. K. Lenstra, H. W. Lenstra, Jr., and L. Lov´ asz. Factoring polynomials with rational coeﬃcients. Math. Ann,
+261:515–534, 1982.
+[32] Lax, P.D., Levermore, C.D.: The small dispersion limit of the Korteweg de Vries equation, I,II,III. Comm.
+Pure Appl. Math., 36, 253-290, 571-593, 809-830 (1983)
+
+PAGE 30
+30 J. FRAUENDIENER AND C. KLEIN
+[33] D. Mumford, Tata Lectures on Theta. I and II. , Progress in Mathematics, 28 and 43, respectively. Birkh¨ auser
+Boston, Inc., Boston, MA, 1983 and 1984.
+[34] Noether, M.: Rationale Ausf¨ uhrungen der Operationen in der Theorie der algebraischen Funktionen. Math.
+Ann., 23, 311–358, (1883)
+[35] Poteaux, A.: Computing Monodromy Groups deﬁned by Plane Algebraic Curves. In: Proceedings of the 2007
+International Workshop on Symbolic-numeric Computation. ACM, New-York, 36–45 (2007)
+[36] A. Poteaux, Calcul de d´ eveloppements de Puiseux et application au calcul du groupe de monodromie d’une
+courbe alg´ ebrique plane, PhD thesis (in French) (2008), http://www.lifl.fr/~poteaux/fichiers/these_
+poteaux.pdf
+[37] Quine, J.R., Sarnak, P. (ed): Extremal Riemann surfaces. Contemporary Mathematics, 201 AMS (1997)
+[38] C. L. Siegel. Topics in complex function theory. Vol. III. John Wiley & Sons, Inc., New York, 1989.
+[39] Sommese, A., and Wampler, C.: The Numerical Solution of Systems of Polynomials, World Scientiﬁc (2005)
+[40] C. Swierczewski, B. Deconinck, Computing Riemann theta functions in Sage with applications, Mathematics
+and Computers in Simulation, ISSN 0378-4754, http://dx.doi.org/10.1016/j.matcom.2013.04.018 (2013).
+[41] Tovbis, A., Venakides, S., Zhou, X.: On semiclassical (zero dispersion limit) solutions of the focusing nonlinear
+Schr¨ odinger equation. Comm. Pure Appl. Math.,57 877–985 (2004)
+[42] Trefethen, L.N.: Spectral Methods in Matlab. SIAM, Philadelphia, PA (2000)
+[43] Tretkoﬀ, C.L., Tretkoﬀ, M.D.: Combinatorial group theory, Riemann surfaces and diﬀerential equations. Con-
+temporary Mathematics, 33, 467–517 (1984)
+[44] M. Trott, Applying Groebner Basis to Three Problems in Geometry, Mathematica in Education and Research
+6 (1): 15–28 (1997).
+[45] Venakides, V.: The zero dispersion limit of the Korteweg de Vries equation for initial potential with nontrivial
+reﬂection coeﬃcient. Comm. Pure Appl. Math. 38, 125-155 (1985)
+[46] V. Vinnikov, Self-adjoint determinantal representations of real plane curves, Math. Ann. 296, 453–479 (1993).
+[47] Whitham, G.B.: Nonlinear dispersive waves. SIAM J. App. Math., 14, 956-958 (1966)
+[48] Whitham, G,B,: Linear and nonlinear waves. J.Wiley, New York (1974)
+[49] www.comlab.ox.ac.uk/oucl/work/nick.trefethen
+[50] Zeng, Z.: Computing multiple roots of inexact polynomials. Math. Comp. 74, 869-903 (2004)
+(J. Frauendiener) Department of Mathematics and Statistics, University of Otago, P.O. Box 56,
+Dunedin 9010, New Zealand
+E-mail address: joergf@maths.otago.ac.nz
+(C. Klein) Institut de Math´ematiques de Bourgogne, Universit´e de Bourgogne, 9 avenue Alain Savary,
+BP 47970, 21078 Dijon Cedex, France
+E-mail address: christian.klein@u-bourgogne.fr

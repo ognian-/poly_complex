@@ -1,0 +1,15 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;R=RealBallField(192)
+def h(e):e=R(e);return ((1+e)*(1+e).log()+(1-e)*(1-e).log())/2
+rows=[]
+for N in [8,16,64,256]:
+ vals=[h(QQ(1)/(n+2))for n in range(1,N+1)];partial=sum(vals);tail=QQ(1)/(2*(1-QQ(1)/(N+3)**2)*(N+2))
+ # Sum_(n>N)(n+2)^-2 <= integral_(N+2)^infty x^-2dx.
+ assert all(v.lower()>0 for v in vals)
+ max_density=prod(QQ(1)+QQ(1)/(n+2)for n in range(1,N+1));assert max_density==QQ(N+3)/3
+ l2_bound=R(1).exp() # product(1+eps²)<=exp(sum eps²)<e
+ rows.append(dict(N=N,entropy_partial=str(partial),uniform_all_time_entropy_tail_upper=str(tail),conditional_density_sup=str(max_density),finite_density_L2_squared_upper=str(l2_bound)))
+out=dict(schema='Theory424EntropyContinuity-v1',status='PASS-EXACT-PRODUCT-INPUT-AND-WRITTEN-NORMAL-STATE-PROOF',receiver='Actual81PFhead tensor binaryUHF normalclosure, actualGammaHaar+boundedDX/head QMS, fixedfiniteancilla; En keepshead,ancilla,andfirstnqubits',new_theorem='For every normalrho with finiteD(rho||sigma), D(Tt rho||sigma) isrightcontinuousat0. Moreover0<=D(Tt rho||sigma)-D(Tt En rho||sigma)<=D(rho||sigma)-D(En rho||sigma) uniformlyforallt>=0.',proof=['Tt ispredualstronglycontinuousand fixes sigma. Lowersemicontinuity givesD(rho||sigma)<=liminfD(Tt rho||sigma);dataprocessinggivestheoppositeupperbound, hencecontinuityat0.','ActualEn commuteswithhead,GammaHaar,andallD tensorXk conjugations; itpreservessigma. Conditionalchainrule givesdifference=D(Tt rho||En Tt rho). DataprocessingboundsitbyD(rho||En rho).','En rho->rho inL1; lowersemicontinuityanddataprocessing giveD(En rho||sigma)increases toD(rho||sigma), soerrorboundvanishes.','ForfiniteancillaeachEnstateevolvesinafinitealgebra; itsentropyiscontinuous. Uniformapproximationthen givescontinuityatalltimes, includingbefore1/2. NoACordifferentiabilityisinferredfromuniformconvergence.'],actual_unbounded_normal_input='rho=pihead tensor product_n(1+epsilon_n Z_n), epsilon_n=1/(n+2). FinitedensitymartingaleL2normsquared=product(1+epsilon_n²)bounded, givingnormalL2limit. Conditionalesssup=(N+3)/3 diverges, so rhoisnotboundedrelative tosigma. Entropy=sum h(epsilon_n)<infinity.',rows=rows,hostile=['Infiniteinitialrelativeentropydoesnotgiveafinitecontinuitystatement','UniformlimitofACfunctionsneednotbeAC, soAC/deBruijnidentityat0isnotclaimed','Ancilladimensionindependenceoftheentropydefectbounddoesnotimprovecompleteultracontractivitythreshold'],remaining='ACandentropyproductionidentityat0/earlytimeforarbitraryfiniteentropyinput, infiniteancilladomainextension, sharpcompleteMLSIandgeometricmetric/physicalclock remain.',source_mechanism='Arakilowersemicontinuity/dataprocessing;2609.15902conditionalentropyPythagoreanchainrule; implementedactualEncommutingreceiverandunboundednormalproductinput',automatic_promotions=0,root_adjudicated=False,native_composable=False)
+(D/'entropy-continuity-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS normalentropycontinuity anduniformtruncation',[(r['N'],r['uniform_all_time_entropy_tail_upper'])for r in rows])

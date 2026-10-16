@@ -1,0 +1,9 @@
+# Physical novelty correction after sealing v1
+
+A final historical check located the constant-cubic-leading obstruction in Theory420, specifically `campaign-code/theory420/analytic/build_records_v1.py:62` and `campaign-code/theory420/analytic/mechanism-comparisons-v1.json` (physical mechanism). The complete144D²log²r obstruction, including all quadratic modes, was already an admitted input. Reconstructing its A=0 subcase in424 does not constitute a new advance or substantive source execution. V1 proof remains correct mathematically, but its novelty wording is superseded here.
+
+The new Theory424 physical result is instead the genuinely nonpower stationary Gaussian branch D=exp(r²/2): the exact B,C four-jets at r=1 satisfy all six coefficients of the original forced viscous curl equation. The q3-derived B-ODE and q1 initial compatibility condition give the displayed exact jets. They leave the open-interval compatibility and original twelve initialized endpoints/clock pending. No whole parent closes.
+
+Every v1 record, consumer view, synthesis and effort reference to the constant-leading exclusion must treat it as a completed Theory420 input. The current physical statement is: “For the genuinely nonpower D=exp(r²/2), exact B,C four-jets at r=1 satisfy all six forced curl coefficients, while the zero-B-jet shortcut fails. The constant-leading log² obstruction is a completed Theory420 input.”
+
+One estimated minute of redundant reconstruction is removed from substantive effort. The corrected lane total is21.5 estimated agent minutes, with12.4 protected source-implementation minutes; all readings, administrative work and duplicated consumer propagation remain zero credit. Estimates retain their25percent uncertainty. Fresh independent reviewer effort must still be included by root.

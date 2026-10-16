@@ -1,0 +1,33 @@
+"""Readable current projections; preserve the sealed v1 proposals and all pins."""
+from pathlib import Path
+from hashlib import sha256
+import json
+P=Path('campaign-code/theory424/root')
+def pin(p):
+ p=Path(p); b=p.read_bytes(); return dict(path=str(p),bytes=len(b),sha256=sha256(b).hexdigest())
+j=json.loads((P/'proposed-records-v1.json').read_text())
+statements={
+77: 'For the actual octic family at the selected boundary (2,+14), the rational rank of T^8-I is 900. Eight thickness-one nodes give the graph K2,4 with pairing Smith invariants (2,2,8). The affine binary monodromy image has rank 3 and homogeneous mu8 character -1; the parameter-natural Thom–Sebastiani and rational cyclic-cover/Gysin comparisons pair it with 300 target characters. Native unit monodromy has 900 Jordan blocks of size 2 and 4504 of size 1; T^8 fixes a 13808-dimensional subspace of full H4. The graph Smith form does not determine the integral fourfold Smith form.',
+79: 'Every multiplicity-12 tail cone in the actual selected-boundary octic cycle is fixed by all 64 retained line actions. Their cosine coefficient rows sum to zero, so all four cones cancel as rational cycles before the 1024-term diagonal projector. The constant family actions commute with proper specialization. The remaining horizontal presentation has at most 131072 raw supports and absolute degree at most 64 max(|r|,|s|), with the retained 2^19 D coefficient clearing. This supplies neither the original Theory294 unprojected complete-intersection comparison nor an unrestricted Chow inverse.',
+83: 'The actual C49 donor has an explicit oriented cellular complex and a full basis of 98 integral geometric cycles with unimodular symplectic pairing. Certified paths in the degree-36 sphere cover construct the basis. Independent integral-kernel and Alexander–Whitney calculations verify completeness and the dual cup pairing. The order-18 deck subgroup acts integrally and symplectically; its coinvariants are Z^2 plus (Z/3)^6, and its saturated invariant lattice has polarization type (9). Original K3/product134, rank18/rank84, Work2 and de Rham comparison maps remain separate obligations.',
+88: 'The fixed-conic receiver has an exact cubic candidate intersection locus. In the 192-dimensional finite etale coefficient algebra, the (49,65) cubic sheet difference divides the cubed conic difference for both embeddings of i. Original principal cube-root phases still gate actual intersections and multiplicities. The compiler also receives the actual C49 integral cycles and cups and the octic cone cancellation. These producers do not automatically supply the 132 missing effective supports or the 174 functions and 312 relations.',
+89: 'Certified degree-36 monodromy for the actual C49 curve gives 192 vertices, 324 edges and 36 faces. Its 133 graph cycles have 35 primitive face relations and an explicit integral basis of 98 capped cycles. Actual 98-by-98 matrices realize the order-18 deck subgroup. Saturated invariant polarizations have types (1,2 repeated 24 times) for h, (3 repeated 13 times) for s and p, (3 repeated 9 times) for sp, (1,3 repeated 16 times) for sp^2, and (9) for the full subgroup. Coinvariants retain (Z/3)^6 torsion. E0 pullback has index 2 in the saturated rank-two invariant lattice. The full 49-by-98 period matrix and original marking comparisons remain open.'}
+remaining={
+77:'Construct integral fourfold Picard–Lefschetz/Pham matrices and the original rank24 limiting marking, using rank 900 and T^8-fixed dimension 13808 as constraints. Locate the transported V1 classes, distinguish native T from T^8, and compare strict/total transforms and original Chow data.',
+79:'Compare the surviving horizontal signed boundary cycles with the original Theory294 unprojected complete intersections through actual marked cohomology and Chow push/pull. Preserve the quartic ambiguity and Theory296 relative existence. Compute minimal horizontal ideals and unrestricted exceptional and strict/total corrections.',
+83:'Construct actual original134/18/84 and Work2/cochain/de Rham maps from the full C49 cellular basis and cups, retaining nonisogeny and integral polarization guards. Extend the remaining order-144 actions only through geometric maps.',
+88:'Restore the principal cube-root phases on the cubic conic candidate locus and certify intersection multiplicities. Construct new irreducible supports for the 132 classes outside the old 174-support positive cone, and finish the 174 functions and 312 relations. Compare the octic and C49 Prym producers through actual marked maps.',
+89:'Express the older elliptic lifts in the new integral basis, compute certified periods of all 49 forms, and construct Prym inclusion/projection maps and the remaining order-144 actions. Then test original18/84/134 and Work2 comparisons. The rank-two Gram matrix of the old six loops does not alone prove four homology relations.'}
+source={77:['massey-9908101','spectrum-2609.12849','2609.23093v1'],79:['spectrum-2609.12849'],83:['frauendiener-klein-1510.09063','neurohr-thesis-2018'],88:[],89:['frauendiener-klein-1510.09063','neurohr-thesis-2018']}
+for i,r in enumerate(j['records']):
+ n=r['ordinal']; r.update(statement=statements[n],construction=statements[n],remaining_operand=remaining[n],next_exact_test=remaining[n],source_ids=source[n])
+ r['original_candidate']={'manifest':pin(P/'proposed-records-v1.json'),'json_pointer':f'/records/{i}','full_record_preserved':True}
+ r['guards']=['Coefficient fields, branches, orientations, grading, variance, effectivity and original-marking guards remain binding.','Full parent and original compound predicates remain pending; no automatic promotion or native composition.','Independent reviews have bounded scopes and require explicit root admission.']
+ if n in [83,89]:
+  r['guards']+=['Only sphere continuation v4 and cellular basis v2 are operative. Earlier drafts failed continuation guards.','Geometric orientation and the global product/infinity test are essential; genus alone is insufficient.']
+  r['additional_proofs'].append(pin(P/'orientation-qualification-v1.md'))
+ if n in [77,79]:r['guards']+=['The fourfold monodromy transfer is rational. Graph Smith data do not supply an integral fourfold lattice or original rank24 marking.']
+ if n==88:r['guards']+=['Cubing forgets the original principal cube-root phase; the cubic locus is a candidate until uncubed comparison and multiplicity tests pass.']
+j.update(schema='Theory424RootGeometricProposedRecords-v2',prior_candidate=pin(P/'proposed-records-v1.json'))
+p=P/'proposed-records-v2.json'; b=(json.dumps(j,indent=2,ensure_ascii=False)+'\n').encode(); assert not p.exists() or p.read_bytes()==b;p.write_bytes(b)
+print(pin(p))

@@ -1,3 +1,14 @@
+# Theory425 opening: current search and commitment routing
+
+The opening configuration is `theory425-opening-search-current-v1.json`. The mathematical recipes below use their frozen Theory424 configuration and reviewed data. Current commitment checks include the new logical ledger segment:
+
+```sh
+python3 -B campaign-code/theory424/ledger-engineering/research_commitments_segmented_v1.py validate --scope campaign-code/theory425/root/execution-scope-v1.json
+python3 -B apoly/reviewed_frontier_qualified.py --config theory425-opening-search-current-v1.json info
+```
+
+The physical `discovery-frontier/commitments-v1.jsonl` is an immutable historical segment. `discovery-frontier/commitments-current-v1.json` selects the current segmented stream. The legacy checker only reads its historical physical prefix. This opening changes documentation and commitment transport; it adds no mathematical atlas entry or service.
+
 # Search operator manual — Theory424 reviewed frontier
 
 The configured native frontend remains `apoly/current_atlas_search_417.py`. The immutable configuration is `theory424-search-current-v1.json`; the current alias is `search-current.json`. Theory424 adds 89 scoped written records and 3 separately callable services, giving 311 registered services. Source retains 427 rules and 439 interfaces; the admitted native union retains 436 rules and 443 interfaces. Automatic promotions remain zero. Written mathematics, checked instances and native constructions retain separate authority.
@@ -39,7 +50,7 @@ Each command uses its literal `Theory424CheckedServiceRequest-v1` request envelo
 
 The [root mathematical adjudication](campaign-code/theory424/root/mathematical-adjudication-v1.md) and [exact selected records](campaign-code/theory424/root/selected-records-input-v2.json) state current results, guards, original receiver boundaries and residuals. The written library contains 3910 records: 3665 scoped results and 245 pending questions. The [source context](theory424-source-context-manifest-v1.json) and [discovery backlog](theory424-discovery-backlog-v1.json) retain exact predecessor source arrays and all current producer/consumer mappings. Identity counts and repeated consumer receipts are not independent execution credit.
 
-The complete successor is `planning/after-theory424/scope-v1.json`; current counts derive from its exact final arrays. Theory425 is authorized by the enclosing Theory424–427 goal but remains unopened until its own complete opening. Theory424 closure alone does not complete that goal.
+Theory425 is open as campaign 2 of the active Theory424–427 goal. Its complete execution scope is `campaign-code/theory425/root/execution-scope-v1.json`, retaining all89 tests and their complete inherited obligations. Published mathematical search still uses reviewed Theory424 evidence. The remaining campaigns and aggregate review are required before goal completion.
 
 ## Search and trajectory authority
 

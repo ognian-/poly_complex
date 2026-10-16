@@ -8,8 +8,13 @@ connections between them. A benchmark-shaped slice cannot replace that scope.
 
 An accepted follow-up from a user discussion, campaign discovery, source read
 or search becomes an append-only commitment before the next scope is frozen.
-Use `discovery-frontier/commitments-v1.jsonl`; reference existing source cards
+Use the logical ledger selected by
+`discovery-frontier/commitments-current-v1.json`; reference existing source cards
 and work evidence instead of copying papers or writing one report per item.
+Since the Theory424 rollover and Theory425 opening, the original
+`discovery-frontier/commitments-v1.jsonl` is an immutable historical segment.
+New events enter versioned segments through the reviewed ledger adapter. Preserve
+historical physical prefixes and keep every individual file below 100 MB.
 Raw catalogue entries are candidates, not automatically promised research.
 Every concrete lead recommended to the user is an accepted follow-up unless
 the user rejects or redirects it. Record hypotheses as questions, not claims.
@@ -92,11 +97,18 @@ commitment. Scheduling evidence never supplies mathematical authority.
 The lightweight checker is:
 
 ```sh
-python apoly/research_commitments.py list
-python apoly/research_commitments.py list --line work2
-python apoly/research_commitments.py validate
-python apoly/research_commitments.py closure --scope planning/after-theory356/scope-v2.json
+python3 -B campaign-code/theory424/ledger-engineering/research_commitments_segmented_v1.py list
+python3 -B campaign-code/theory424/ledger-engineering/research_commitments_segmented_v1.py list --line work2
+python3 -B campaign-code/theory424/ledger-engineering/research_commitments_segmented_v1.py validate
+python3 -B campaign-code/theory424/ledger-engineering/research_commitments_segmented_v1.py closure --scope campaign-code/theory425/root/execution-scope-v1.json
 ```
+
+The segment-aware wrapper retains the canonical checker predicates and adds
+logical-prefix validation. The legacy `apoly/research_commitments.py` command
+reads only the frozen physical segment; it does not check subsequent events.
+Use the current scope pointer, or an explicitly pinned historical scope and
+manifest, for the intended campaign. An open scope is expected to fail closure
+until actual attempts and a complete successor have been recorded.
 
 `validate` checks carry-forward and scheduling completeness; it does not say
 that research ran. `closure` must fail until actual attempt events, source and

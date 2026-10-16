@@ -1,0 +1,168 @@
+"""Stage explicit root-admitted425 publication, then optionally install exact bytes.
+No mathematical decision is synthesized. Legacy physical-ledger helpers are never
+imported. Search aliases are a separate explicit activation after public review.
+"""
+from pathlib import Path as _BootstrapPath
+from hashlib import sha256 as _bootstrap_sha256
+_BOOTSTRAP_ROOT=_BootstrapPath(__file__).resolve().parents[3]
+_BOOTSTRAP_PINS={'campaign-code/theory425/publication-engineering/common_v1.py': 'd3ec9f0f3d87816c9f98013a3d5a6290b224b0fa2ada1fb89f5ff5b1deb5de66', 'apoly/federated_atlas.py': '25342c3a4a0cc1b4aa3df0bd031a73eedc6c494a7a0ddefe650d71cfbf393548', 'apoly/theory253_global_index.py': 'a5e84aa94a8ef06a70c6c0c6a020b70a3330afd5f72eab2486aec08cf5a6c24e'}
+for _path,_digest in _BOOTSTRAP_PINS.items():
+ if _bootstrap_sha256((_BOOTSTRAP_ROOT/_path).read_bytes()).hexdigest()!=_digest:raise ValueError('Changed publication dependency: '+_path)
+from common_v1 import *
+import argparse,sys
+from fractions import Fraction
+sys.path.insert(0,str(ROOT/'apoly'))
+from federated_atlas import manifest_chain,canonical as atlas_canonical
+from theory253_global_index import grammar_chain
+
+def content_pin(path,raw):return dict(path=path,bytes=len(raw),sha256=sha256(raw).hexdigest())
+def validate_admission(s,path):
+ a=s.read(path)
+ need(a.get('schema')=='Theory425CompactPublicationAdmission-v1'and a.get('adjudicated_by')=='root'and a.get('root_adjudicated')is True and a.get('automatic_promotions')==0,'Explicit root publication admission required')
+ need(a['implementation']==pin(OWN+'publish_admitted_v1.py'),'Publication implementation changed')
+ required=['selected_records','receiver_qualifications','service_receiver_qualifications','new_service_contracts','mathematical_adjudication','continuity_assembly','effort','trajectory','halo','source_context','manual_input','local_debt_lifecycle']
+ for k in required:
+  need(type(a.get(k))is dict and {'path','bytes','sha256'}<=set(a[k]),'Missing exact admission role: '+k)
+  s.observe(a[k])
+ for p in a['independent_reviews']:s.observe(p)
+ need(a['independent_reviews']and a['new_native_rules']==a['new_native_interfaces']==a['new_whole_binding_closures']==0,'Separate workflow required for native or whole-binding closures')
+ return a
+
+def stage(admission_path,version):
+ s=Store();a=validate_admission(s,admission_path);admission=pin(admission_path);selected=s.checked(a['selected_records']);records=selected['records'];need(selected.get('root_adjudicated')is True,'Selection not root admitted')
+ need(len(records)==89 and [r['ordinal']for r in records]==list(range(1,90))and len({r['id']for r in records})==89,'Complete current89 records required')
+ need(all(r.get('root_adjudicated')is True and r.get('record_kind')=='scoped-result'and not r.get('full_parent_closed')and not r.get('semantic_executable')and r.get('native_ports')==0 and r.get('automatic_promotions')==0 for r in records),'Selected record authority boundary differs')
+ assembly=s.checked(a['continuity_assembly']);need(assembly.get('status')=='COMPLETE-ADVISORY-ROOT-ADMISSION-REQUIRED'and not assembly['blockers'],'Incomplete continuity assembly')
+ assembly_inputs=s.checked(assembly['input_manifest']);need(assembly_inputs['root_selection']==a['selected_records'],'Assembly uses different selected records')
+ I=s.checked(assembly['opening_inventory']);scope=s.checked(assembly_inputs['opening_scope']);baseline=s.checked(I['complete_inputs']['current_search']);manual_base=I['complete_inputs']['current_manual']
+ q=s.checked(a['receiver_qualifications']);need(q.get('root_adjudicated')is True and q.get('adjudicated_by')=='root'and q.get('automatic_promotions')==0,'Receiver qualifications not admitted')
+ oldq=s.checked(baseline['reviewed_frontier']['current_receiver_qualifications']);need({r['record_id']for r in oldq['qualifications']}<={r['record_id']for r in q['qualifications']},'Historical qualification IDs dropped')
+ need({r['id']for r in records}<={r['record_id']for r in q['qualifications']},'Current record qualifications absent')
+ effort=s.checked(a['effort']);need(effort.get('status')=='PASS'and Fraction(str(effort['protected_implementation_units']))/Fraction(str(effort['total_substantive_units']))>=Fraction(1,4),'Protected paper-to-execution effort not satisfied')
+ for r in records:
+  need(r.get('parents')and set(r['parents'])<=set(scope['carried_commitment_ids']),'Unknown current parent')
+  for p in r['evidence']:s.observe(p)
+ out={};destpins={}
+ def put(path,value,raw=False):
+  need(path not in out,'Duplicate output destination');b=value if raw else canonical(value);need(type(b)is bytes and len(b)<CAP,'Oversize output');out[path]=b;destpins[path]=content_pin(path,b);return destpins[path]
+ def read(p):return parse(out[p])if p in out else s.read(p)
+ def dep(p):return destpins[p]if p in destpins else pin(p)
+ record_ref=put('atlas-deltas/theory425/reviewed-records-v1.json',dict(schema='ReviewedFrontierRecords-v1',records=records,mathematical_results=89,pending_questions=0,automatic_promotions=0))
+ mathadm=put(D+'root/scoped-math-publication-admission-v1.json',dict(schema='ReviewedFrontierAdmission-v1',root_decision=admission,adjudicated_by='root',status='ADMITTED-SCOPED-WITH-GUARDS',automatic_promotions=0,root_mathematics=a['mathematical_adjudication'],scope_execution_complete=False,decisions=[dict(id=r['id'],record_sha256=sha256(json.dumps(r,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),authority_class=r['authority_class'],original_parent_closed=False)for r in records]))
+ oldlib=baseline['reviewed_frontier']['manifest'];lib=copy.deepcopy(s.checked(oldlib));lib['previous_manifest']=oldlib;lib['libraries'].append(dict(campaign='Theory425',admission=mathadm,records=record_ref));library=put('atlas-deltas/theory425/reviewed-frontier-manifest-v1.json',lib)
+ oldregistry=s.checked(baseline['checked_source_services']['manifest']);oldservices=oldregistry['services'];newservices=s.checked(a['new_service_contracts'])['services'];need(len(oldservices)==311 and len(newservices)==3,'Expected311 inherited plus3 current checked services')
+ services=oldservices+newservices;need(len({x['id']for x in services})==314,'Duplicate checked service')
+ for service in newservices:
+  need(not service.get('native_source_port')and not service.get('native_composable')and service.get('automatic_promotions')==0,'New service claims native authority')
+  for p in [service['implementation'],*service['dependencies'],*service['evidence']]:s.observe(p)
+ sq=s.checked(a['service_receiver_qualifications']);need(sq.get('adjudicated_by')=='root'and sq.get('automatic_promotions')==0,'Service qualifications not root admitted')
+ registry=copy.deepcopy(oldregistry);registry.update(schema='CheckedSourceServiceRegistry-v2',services=services,previous_registry=baseline['checked_source_services']['manifest'],new_services=3,inherited_services=311,current_authority_decision=admission,current_admission_status='ADMITTED-CHECKED-INSTANCES',root_admission_pending=False,root_adjudicated=True,runtime_review_only=False,public_admission_performed=True,receiver_qualifications=a['service_receiver_qualifications'],required_qualification_service_ids=[r['service_id']for r in sq['qualifications']],automatic_promotions=0)
+ registry_ref=put('atlas-deltas/theory425/checked-source-services-v1.json',registry)
+ serviceadm=put(D+'root/checked-service-admission-v1.json',dict(schema='CheckedSourceServiceAdmission-v1',adjudicated_by='root',status='ADMITTED-CHECKED-INSTANCES',registry=registry_ref,runtime_validation=a['runtime_review'],new_native_ports=0,automatic_promotions=0,decisions=[dict(id=r['id'],record_sha256=sha256(json.dumps(r,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),authority=r.get('authority'),root_admission=True)for r in services]))
+ # Delta conventions are the unchanged424 publication format, with explicit425 parent.
+ parentatlas='atlas-deltas/theory424/atlas/manifest.json';chain,base=manifest_chain(ROOT,parentatlas);target=parse(base.read_bytes());cols=('nodes','edges','higher_cells','proof_routes','residual_signatures')
+ for entry in chain:
+  m=entry['data']
+  for col in cols:
+   need(len(target[col])==m['collections'][col]['parent_length'],'Atlas parent length')
+   raw=(ROOT/m['deltas'][col]['path']).read_bytes();need(sha256(raw).hexdigest()==m['deltas'][col]['file_sha256'],'Atlas delta changed')
+   for line in raw.splitlines():
+    item=parse(line);need(item['collection']==col and item['ordinal']==len(target[col]),'Atlas ordinal changed');target[col].append(item['payload'])
+   need(len(target[col])==m['collections'][col]['target_length'],'Atlas target length')
+  target=dict(m['top_level_overlay'],**{c:target[c]for c in cols})
+ digest=lambda x:sha256(atlas_canonical(x).encode('ascii')).hexdigest();old=chain[-1]['data'];need(digest(target)==old['target_semantic_digest'],'Atlas parent semantic digest')
+ parent_ids={}
+ for cid in scope['carried_commitment_ids']:
+  matches=sorted(r['id']for r in target['nodes']if'question'in r['id']and r['id'].endswith('-'+cid));need(matches,'Missing atlas parent '+cid);parent_ids[cid]=matches[0]
+ add={c:[]for c in cols}
+ for r in records:
+  add['nodes'].append(dict(r,name=r['statement'],lineage='theory425',carrier=record_ref['path'],root_admission=mathadm,executor=None))
+  for cid in sorted(set(r['parents'])):add['edges'].append(dict(id='t425-rel-'+r['id']+'-'+cid,source=r['id'],target=parent_ids[cid],kind='enriches-pending-receiver',strength='scoped-written',guards=r['guards'],parent_commitment_id=cid,semantic_executable=False,automatic_promotions=0,evidence=record_ref,full_parent_closed=False,open_frontier=True))
+  add['proof_routes'].append(dict(id='t425-route-'+r['id'],name=r['statement'],carrier=record_ref['path'],authority_class=r['authority_class'],evidence=r['evidence'],root_admission=mathadm,semantic_executable=False,automatic_promotions=0,full_parent_closed=False,construction_defined=True,callable_services=r.get('callable_services',[])))
+  add['residual_signatures'].append(dict(id='t425-residual-'+r['id'],parent_ids=r['parents'],question=r['remaining_operand'],guards=r['guards'],status='pending',automatic_promotions=0,evidence=record_ref,semantic_executable=False))
+ meta={};deltas={}
+ for col in cols:
+  n=len(target[col]);target[col].extend(add[col]);need(len({r['id']for r in target[col]})==len(target[col]),'Atlas ID collision')
+  path='atlas-deltas/theory425/atlas/'+col+'.jsonl';raw=b''.join((atlas_canonical(dict(collection=col,ordinal=n+i,payload=r))+'\n').encode('ascii')for i,r in enumerate(add[col]));p=put(path,raw,True);meta[col]=dict(parent_length=n,delta_length=len(add[col]),target_length=len(target[col]),target_collection_digest=digest(target[col]));deltas[col]=dict(path=path,file_sha256=p['sha256'],record_count=len(add[col]))
+ target.update(active_search='theory425-search-current-v1.json',reviewed_mathematical_extension=dict(manifest=library,authority_boundary='Root-admitted guarded written mathematics and separately callable checks; no new native Source rules or whole-parent closure.'),current_campaign_native_additions=dict(admission=None,new_native_rules=0,new_native_interfaces=0,component_dispatch=True,source_owner_replaced=False,automatic_promotions=0),new_counts={c:len(add[c])for c in cols},global_counts={c:len(target[c])for c in cols})
+ atlas=put('atlas-deltas/theory425/atlas/manifest.json',dict(format_version=2,parent_manifest=parentatlas,parent_manifest_sha256=pin(parentatlas)['sha256'],parent_semantic_digest=old['target_semantic_digest'],target_semantic_digest=digest(target),collections=meta,deltas=deltas,top_level_overlay={k:v for k,v in target.items()if k not in cols}))
+ pg='atlas-deltas/theory424/grammar-manifest.json';og,_=grammar_chain(ROOT,pg);gm=s.read(pg);written=[dict(id='t425-written-'+r['id'],name='Theory425['+r['id']+']',arity=1,input_sorts=['WrittenReceiverSpecification390'],output_sort='ScopedWrittenResult390',receiver_record_id=r['id'],guards=r['guards'],authority_class=r['authority_class'],semantic_executable=False,native_binding=None,evidence=record_ref,callable_services=r.get('callable_services',[]),automatic_promotions=0)for r in records]
+ need(len({r['id']for r in og+written})==len(og)+89,'Grammar ID collision');gpath='atlas-deltas/theory425/grammar.jsonl';gp=put(gpath,b''.join((atlas_canonical(dict(ordinal=len(og)+i,payload=r))+'\n').encode('ascii')for i,r in enumerate(written)),True)
+ grammar=put('atlas-deltas/theory425/grammar-manifest.json',dict(format_version=2,kind='grammar-delta',parent_manifest=pg,parent_manifest_sha256=pin(pg)['sha256'],parent_length=len(og),parent_target_digest=gm['target_digest'],delta_length=89,delta_path=gpath,delta_sha256=gp['sha256'],target_length=len(og)+89,target_digest=digest(og+written)))
+ put('theory425-mechanism-contracts-v1.json',dict(schema='ReviewedWrittenMechanismDelta-v1',parent_inventory=pin('theory424-mechanism-contracts-v1.json'),contracts=written,root_admission=mathadm,native_rule_declarations=[],native_interface_declarations=[],new_native_rules=0,new_native_interfaces=0,new_written_contracts=89,automatic_promotions=0,semantic_executable=False))
+ byid={r['id']:r for r in records};coords=[]
+ for label,ident,values in a['coordinates']:
+  need(ident in byid,'Unknown coordinate producer');r=byid[ident];coords.append(dict(id='t425-coordinate-'+label,name=label,coordinate_type='Scoped exact invariants and guarded parameters',carrier=ident,coefficient='See exact receiver guards',axes=[dict(name='named_invariant',labels=list(values))],values=values,exact=True,evidence=r['evidence'],guards=r['guards'],authority=r['authority_class'],semantic_executable=False,automatic_promotions=0))
+ need(len({r['id']for r in coords})==len(coords),'Coordinate ID collision');cr=put('theory425-coordinate-delta.jsonl',b''.join((atlas_canonical(r)+'\n').encode('ascii')for r in coords),True);pc=s.read('theory424-coordinate-delta.json');coordinate=put('theory425-coordinate-delta.json',dict(schema='CoordinateRegistryAppendDelta-v1',parent_manifest=pin('theory424-coordinate-delta.json'),parent_delta=pc['jsonl'],parent_delta_sha256=pc['jsonl_sha256'],parent_count=pc['target_count'],new_count=len(coords),target_count=pc['target_count']+len(coords),jsonl=cr['path'],jsonl_sha256=cr['sha256'],digest=digest(coords),records=coords,main_adjudicated=True,automatic_promotions=0))
+ source=s.checked(a['source_context']);halo=s.checked(a['halo']);trajectory=s.checked(a['trajectory']);need(halo.get('root_adjudicated')is True and source.get('root_adjudicated')is True,'Root source/halo admission required');need(set(halo['clients'])=={'classical-hodge','categorical-kahler','discrete-lie','condensed-perfectoid'},'Missing halo client');need(halo['hard_gates_closed']==0,'Separate gate admission required')
+ src=put('theory425-source-context-manifest-v1.json',dict(source,continuity=assembly['outputs'],paper_execution_effort_evidence=a['effort'],mathematical_adjudication=a['mathematical_adjudication'],mirrors_read_only=True,automatic_promotions=0));halo_ref=put('halo-deltas/theory425/manifest.json',halo)
+ traj=put(D+'trajectory/publication-manifest-v1.json',dict(schema='Theory425TrajectoryPublication-v1',actual_evaluation=a['trajectory'],root_admission=admission,automatic_promotions=0,training=False,readiness_gate=False,ESS=0))
+ input_versions=put(D+'root/input-versions-v1.json',dict(schema='Theory425RootInputVersions-v1',root_adjudicated=True,automatic_promotions=0,inputs=dict(selected_records=a['selected_records'],successor_portfolio=assembly['outputs']['successor-test-portfolio'],local_debt_lifecycle=a['local_debt_lifecycle'],reviewed_mathematics=admission,record_assembly=admission,residual_handoff=assembly['outputs']['complete-binding-supplement'],residual_decisions=assembly_inputs['root_qualification']),input_formats=dict(successor_portfolio='Theory425ReferencedSuccessorPortfolio-v1; explicit materialize_successor_v1.py',residual_handoff='Theory425CompleteBindingSupplement-v1; exact original predicate/current-producer references',residual_decisions='Root425 semantic qualifications plus selected-record remaining_operand; not legacy424 residual row schema',reviewed_mathematics='Theory425CompactPublicationAdmission-v1',record_assembly='Theory425CompactPublicationAdmission-v1'),legacy_consumers_automatically_compatible=False))
+ cfg=copy.deepcopy(baseline);cfg.update(schema='Theory425CurrentSearch-v1',documentation_revision='theory425-v1',immutable_configuration='theory425-search-current-v1.json',immutable_manual='theory425-search-manual-v1.md',manual='theory425-search-manual-v1.md',status='Theory425 reviewed mathematical extension; campaign closure is separate.',previous_documentation_configuration=I['complete_inputs']['current_search'],documentation_change='89 guarded written records and3 separately callable services; unchanged436/443 native component union.',current_written_atlas=atlas,current_written_grammar=grammar,current_written_coordinates=coordinate,root_publication_admission=admission,root_input_versions=input_versions,local_debt_lifecycle=a['local_debt_lifecycle'],current_documentation_ancestry=dict(configuration=I['complete_inputs']['current_search'],manual=manual_base,publication_report='theory425-scoped-math-publication-v1.json',scope_closure_recorded_separately=True))
+ cfg['reviewed_frontier']['manifest']=library;cfg['reviewed_frontier']['current_receiver_qualifications']=a['receiver_qualifications'];cfg['reviewed_frontier']['required_qualification_record_ids']=[r['record_id']for r in q['qualifications']]
+ cfg['checked_source_services']=dict(manifest=registry_ref,admission=serviceadm,entrypoint='apoly/checked_source_service_qualified.py',dispatcher=pin('apoly/checked_source_service_qualified.py'),services=314,native_ports=0,automatic_promotions=0,registry_version=2,mandatory_receiver_qualifications=True,status='Separately callable guarded checks; no native Source composition')
+ cfg['recurrent_lanes']=dict(automatic_promotions=0,blind=I['complete_inputs']['blind_adjudication']['path'],conditioned=halo_ref['path'],corpus=[p['path']for p in a['lane_advisories']],trajectory=traj['path'],closure_required=True)
+ cfg['policy_bound_native_search']['prepare']='python3 '+cfg['policy_bound_native_search']['entrypoint']+' prepare --directory SIBLING_DIRECTORY --config theory425-search-current-v1.json'
+ need(cfg['data']==baseline['data']and cfg['runtime_revision']==baseline['runtime_revision']and cfg['entrypoint']==baseline['entrypoint'],'Native baseline changed')
+ cfgref=put('theory425-search-current-v1.json',cfg);total=sum(len(read(e['records']['path'])['records'])for e in lib['libraries']);scoped=sum(read(e['records']['path'])['mathematical_results']for e in lib['libraries']);pending=total-scoped
+ text=(ROOT/a['manual_input']['path']).read_text()
+ for k,v in dict(total=total,scoped=scoped,pending=pending,new_records=89,new_services=3,services=314).items():text=text.replace('{'+k+'}',str(v))
+ manual=put('theory425-search-manual-v1.md',text.encode(),True)
+ pub=put('theory425-scoped-math-publication-v1.json',dict(schema='Theory425ScopedMathematicsPublication-v1',root_admission=mathadm,root_publication_admission=admission,records=record_ref,search_library=library,atlas=atlas,grammar=grammar,coordinates=coordinate,global_counts={c:len(target[c])for c in cols},new_counts={c:len(add[c])for c in cols},scoped_mathematical_records=89,pending_new_questions=0,cumulative_reviewed_records=total,cumulative_scoped=scoped,cumulative_pending=pending,new_native_rules=0,new_native_interfaces=0,new_checked_services=3,total_checked_services=314,checked_service_registry=registry_ref,automatic_promotions=0))
+ assigned=[rid for g in a['work_groups']for rid in g['record_ids']];need(sorted(assigned)==sorted(byid),'Work groups lose/duplicate records');works=[]
+ for g in a['work_groups']:
+  rs=[byid[rid]for rid in g['record_ids']];n=g['number'];ev=put(f'evidence/Theory425-work-{n}-v1.json',dict(schema='Theory425WorkEvidence-v1',work=n,title=g['title'],records=g['record_ids'],statements=[r['statement']for r in rs],remaining_operands=[r['remaining_operand']for r in rs],admission=admission,reviews=a['independent_reviews'],evidence=[p for r in rs for p in r['evidence']],automatic_promotions=0))
+  text='# Work '+str(n)+': '+g['title']+'\n\n'+'\n\n'.join(r['statement']for r in rs)+'\n\nFull evidence and retained residuals: ['+ev['path']+']('+ev['path']+').\n';works.append(put(f'work-{n}.md',text.encode(),True))
+ put('theory425-work-evidence-manifest-v1.json',dict(schema='AppendOnlyWorkEvidenceManifest-v1',parent=pin('theory424-work-evidence-manifest-v1.json'),works=works,publication=pub,automatic_promotions=0))
+ put('theory425-discovery-backlog-v1.json',dict(schema='Theory425PersistentDiscoveryBacklog-v1',previous_backlog=pin('theory424-discovery-backlog-v1.json'),current_root_selected_producers=a['selected_records'],complete_current_discovery_handoff=assembly['outputs']['complete-discovery-handoff'],current_source_followups=assembly['outputs']['source-followups'],current_source_consumer_probes=assembly['outputs']['source-consumer-probes'],current_root_successor_portfolio=assembly['outputs']['successor-test-portfolio'],original_complete_scope=assembly_inputs['opening_scope'],coverage=assembly['outputs']['complete-receiver-coverage'],automatic_promotions=0,complete_successor_freeze_pending=True))
+ for role in ['roadmap_append','synthesis','successor_narrative']:
+  need(type(a.get(role))is dict,'Missing documentary role: '+role);s.observe(a[role])
+ put('theory425-synthesis-v1.md',(ROOT/a['synthesis']['path']).read_bytes(),True);put('next-campaign-after-theory425-v1.md',(ROOT/a['successor_narrative']['path']).read_bytes(),True)
+ # The roadmap is an append-only mutable document with an exact expected prefix.
+ roadmap='global-relation-complex-roadmap.md';need(a['roadmap_prefix']==pin(roadmap),'Roadmap prefix changed');put(roadmap,(ROOT/roadmap).read_bytes()+b'\n'+(ROOT/a['roadmap_append']['path']).read_bytes(),True)
+ staged=[]
+ for dest,b in out.items():
+  sp=write_owned(OWN+f'publication-v{version}/'+dest,b,True);staged.append(dict(destination=dest,staged=sp,expected=destpins[dest],mutable=dest==roadmap,expected_previous=pin(dest)if dest==roadmap else None))
+ s.finish();manifest=dict(schema='Theory425StagedPublication-v1',root_admission=admission,implementation=pin(OWN+'publish_admitted_v1.py'),inputs=list(s.pins.values()),outputs=staged,configuration=cfgref,manual=manual,publication=pub,automatic_promotions=0,aliases_activated=False,mathematics_admitted_by_root=True,closure_performed=False)
+ return write_owned(OWN+f'publication-stage-v{version}.json',manifest)
+
+def allowed_destinations(a):
+ fixed={'atlas-deltas/theory425/'+p for p in ['reviewed-records-v1.json','reviewed-frontier-manifest-v1.json','checked-source-services-v1.json','atlas/manifest.json','grammar.jsonl','grammar-manifest.json']}
+ fixed|={'atlas-deltas/theory425/atlas/'+p+'.jsonl' for p in ['nodes','edges','higher_cells','proof_routes','residual_signatures']}
+ fixed|={D+'root/scoped-math-publication-admission-v1.json',D+'root/checked-service-admission-v1.json',D+'root/input-versions-v1.json',D+'trajectory/publication-manifest-v1.json','halo-deltas/theory425/manifest.json','global-relation-complex-roadmap.md'}
+ fixed|={'theory425-'+p for p in ['mechanism-contracts-v1.json','coordinate-delta.jsonl','coordinate-delta.json','source-context-manifest-v1.json','search-current-v1.json','search-manual-v1.md','scoped-math-publication-v1.json','work-evidence-manifest-v1.json','discovery-backlog-v1.json','synthesis-v1.md']}
+ fixed.add('next-campaign-after-theory425-v1.md')
+ for g in a['work_groups']:
+  need(type(g['number'])is int and g['number']>0,'Invalid admitted work number');fixed|={f"evidence/Theory425-work-{g['number']}-v1.json",f"work-{g['number']}.md"}
+ return fixed
+
+def install(stage_path,installation_admission,root_only=False):
+ need(root_only,'Root-only exact-byte install required');s=Store();m=s.read(stage_path)
+ need(m.get('schema')=='Theory425StagedPublication-v1'and m.get('automatic_promotions')==0,'Invalid publication stage schema')
+ ia=s.read(installation_admission)
+ need(ia.get('schema')=='Theory425PublicationInstallationAdmission-v1'and ia.get('root_adjudicated')is True and ia.get('adjudicated_by')=='root'and ia.get('automatic_promotions')==0,'Explicit root installation admission required')
+ need(ia.get('stage')==pin(stage_path)and ia.get('root_publication_admission')==m['root_admission']and ia.get('implementation')==pin(OWN+'publish_admitted_v1.py'),'Root installation digest binding differs')
+ need(pin(m['root_admission']['path'])==m['root_admission'],'Root publication admission changed')
+ a=validate_admission(s,m['root_admission']['path']);need(m['implementation']==pin(OWN+'publish_admitted_v1.py'),'Implementation changed')
+ destinations=[r['destination']for r in m['outputs']]
+ need(len(destinations)==len(set(destinations))and set(destinations)==allowed_destinations(a),'Stage output set differs from exact publication destinations')
+ for row in m['outputs']:
+  need(set(row)=={'destination','staged','expected','mutable','expected_previous'},'Unexpected staged output fields')
+  need(row['mutable']is(row['destination']=='global-relation-complex-roadmap.md'),'Unexpected mutable output')
+  need(row['expected_previous']==(a['roadmap_prefix']if row['mutable']else None),'Unexpected mutable prefix')
+  need(row['staged']['path'].startswith(OWN+'publication-v')and row['staged']['path'].endswith('/'+row['destination']),'Staged address outside publication tree')
+ for p in m['inputs']:s.observe(p)
+ for row in m['outputs']:
+  need(pin(row['staged']['path'])==row['staged'],'Staged bytes changed');target,_=location(row['destination']);raw=(ROOT/row['staged']['path']).read_bytes();need(content_pin(row['destination'],raw)==row['expected'],'Destination bytes differ')
+  if target.exists():need(target.read_bytes()==raw or row['mutable']and pin(row['destination'])==row['expected_previous'],'Existing immutable output differs')
+ s.finish()
+ for row in m['outputs']:
+  target,_=location(row['destination']);raw=(ROOT/row['staged']['path']).read_bytes();target.parent.mkdir(parents=True,exist_ok=True)
+  if not target.exists():
+   with target.open('xb')as f:f.write(raw)
+  elif target.read_bytes()!=raw:
+   need(row['mutable']and pin(row['destination'])==row['expected_previous'],'Mutable prefix changed');tmp=target.with_name('.'+target.name+'.theory425');need(not tmp.exists(),'Temporary path exists');tmp.write_bytes(raw);os.replace(tmp,target)
+  need(pin(row['destination'])==row['expected'],'Installed bytes differ')
+ return dict(status='INSTALLED-IMMUTABLE-PUBLICATION-ALIASES-NOT-ACTIVATED',publication=m['publication'],automatic_promotions=0)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True);a=sub.add_parser('stage');a.add_argument('--admission',required=True);a.add_argument('--version',type=int,required=True);b=sub.add_parser('install');b.add_argument('--stage',required=True);b.add_argument('--root-only',action='store_true');b.add_argument('--installation-admission',required=True);x=p.parse_args();print(json.dumps(stage(x.admission,x.version)if x.command=='stage'else install(x.stage,x.installation_admission,x.root_only),indent=2))

@@ -11234,3 +11234,9 @@ first campaign in the active424–427 goal; actual clean closure and remote
 equality have separate receipts. The reviewed ledger transition preserves the
 legacy file and all historical addresses; future425 integration is separately
 guarded and earns no mathematical credit.
+
+## Theory425 current extension
+
+The actual old six C49 loops now have integral98 coordinates, rank6/index2 and a saturated rank4 Prym kernel; an actual order4 map gives a free genus13 quotient. The octic rank900 vanishing image is primitive over Z[1/2], while the individual original Z is obstructed on the k1 Hodge branch. Compatible original combinations, unselected transport,2-primary factors and effective cycle equations are the next geometric junctions. Actual x²-form period/Haar transport, integral signed22 filling, the Work2 chamber, analytic Theta9 sections, target crystalline operators and all other scoped lanes are recorded in the Theory425 synthesis and complete backlog. No original comparison, broad parent or native Source port is inferred. Theory426 inherits the complete unfinished frontier;424–427 remains the active four-campaign goal.
+
+Theory425 final source/continuity addendum retains four C49 radical coordinates under Gram inversion and supplies a certificate-based integral cochain correction on actual signed22. Both are scoped source ingredients, with original geometric and optimal-volume obligations open. The final semantic handoff restores374 selector/extension inputs, retains all2272 literal commitments with their precise applicability probes, and adds a current-receiver display question. See theory425-synthesis-v2.md and campaign-code/theory425/root/mandatory-successor-addendum-v1.json.

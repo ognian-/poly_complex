@@ -11194,3 +11194,43 @@ ran with no broad gate or automatic promotion. Source implementation is28.20%
 of estimated substantive effort including independent review. Operational
 publication, official checks and actual clean remote closure have separate
 receipts; this roadmap records no authorization to open424.
+
+## Theory424 — integral markings and octic unit transport
+
+The [Theory424 synthesis](theory424-synthesis-v1.md) supplies an actual integral
+rank98 basis on C49 with independent cup and deck calculations, and proves
+rational octic rank(T^8-I)=900 with fixed H4 dimension13808. The multiplicity12
+projected tail cones cancel as rational cycles; each retained horizontal pair
+has degree512. Original C49 and rank24/Pham markings, integral fourfold Smith
+data, unrestricted Chow comparison and the original294 inverse remain open.
+Theory296 relative existence remains an input. Actual octic Beta/Gamma periods
+and retained Haar detail now give a geometric approximation test, with no
+claimed improvement to total integration cost.
+
+The original Q8 lattice admits an integral equivariant retraction; the old
+index196 reflects retained complements. Signed22 has H3=0 over Z but still
+needs an explicit practical filler. Work2 enters its next primary-radius phase.
+Cubic inverse certificates, same-object completed overlap maps, central q9
+kernel and theta/conductor constructions advance their receivers. Global Ext
+and semiregularity, principal conic phases, crystalline coefficient production,
+integral categorical operations and unsuspended building comparisons remain
+guarded. The physical four-jet is new; the constant-leading obstruction remains
+an inherited Theory420 result.
+
+Publication adds89 scoped records and3 separately callable services, reaching
+3910 written records and311 services; the native grammar is unchanged. All89
+qualified records,13 literal manual commands,9 public service calls and4 native
+cases passed actual frontend review. Fresh blind/conditioned halo, exact-source,
+adapter, surprise and constrained trajectory lanes ran. All15 broad gates stay
+open; automatic promotions and training ESS remain0. Source implementation is
+37.99% of estimated substantive effort including independent mathematical review.
+
+The [complete Theory425 handoff](next-campaign-after-theory424-v1.md) preserves
+2272 pending compound bindings,158 completed inputs,557 facets,63 parents,
+5353 contexts and54 discussion consumers. It carries1219 discoveries/7041
+consumers and195 source identities/1466 applications, with completed local
+operands distinguished from remaining original comparisons. Theory424 is the
+first campaign in the active424–427 goal; actual clean closure and remote
+equality have separate receipts. The reviewed ledger transition preserves the
+legacy file and all historical addresses; future425 integration is separately
+guarded and earns no mathematical credit.

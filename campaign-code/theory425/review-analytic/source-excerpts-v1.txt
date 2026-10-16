@@ -1,0 +1,617 @@
+
+SOURCE conditional-entropy-BKM ../poly-assist/sources/arxiv/2609.15902v1/source/main.tex
+578: \subsection{Modified log-Sobolev constant}
+579: 
+580: For states $\rho$ and $\sigma$, define the Umegaki relative entropy
+581: \begin{equation}
+582:   D(\rho\Vert\sigma):=\Tr\rho(\log\rho-\log\sigma),
+583:   \label{eq:relative-entropy}
+584: \end{equation}
+585: given the support condition $\text{supp}(\rho)\subset \text{supp}(\sigma)$. The
+586: definition extends to the pair $\rho$ and $\sigma$ with equal trace.  Relative to the
+587: conditional expectation E $E$, define
+588: \begin{equation}
+589:   D_{E}(\rho):=\inf_{\sigma\in\cD(E)}D(\rho\Vert\sigma)=D(\rho\Vert E_*\rho).
+590:   \label{eq:conditional-entropy}
+591: \end{equation}
+592: Here the infimum in \eqref{eq:conditional-entropy} is attained at $E_*\rho$ by the chain
+593: rule \cite[Section~2.1, Eq.~(12)]{GaoRouze2022} is
+594: \begin{equation}
+595:   D(\rho\Vert\omega)
+596:   =D(\rho\Vert E_*\rho)+D(E_*\rho\Vert\omega),
+597:   \qquad \omega\in\cD(E),
+598:   \label{eq:pythagorean}
+599: \end{equation}
+600: In particular, $D(\rho\Vert E_*\rho)<\infty$ because $\rho\le C(E)E_*\rho$.
+601: 
+602: For a faithful state $\rho$, define the entropy production \cite{Spohn1978}
+603: \begin{equation}
+604:   \EP_{\cL}(\rho)
+605:   :=-\Tr\!\left[\cL_*(\rho)(\log\rho-\log E_*\rho)\right]
+606:   =-\left.\frac{\dd}{\dd t}\right|_{t=0^+}
+607:   D(P_{t*}\rho\Vert E_*\rho).
+608:   \label{eq:entropy-production}
+609: \end{equation}
+610: The entropy production $\EP_{\cL}$ is always nonnegative by data processing inequality,
+611: since $P_{t*}E_*=E_*$.
+612: 
+613: \begin{definition}
+614: \label{def:mlsi}
+615: The modified log-Sobolev inequality (MLSI) constant of $\cL$ relative to $\cN$ is
+616: \begin{equation}
+617:   \alpha(\cL)
+618:   :=\inf_{\substack{\rho\in\cD(\cH),\ \rho>0\\
+619:   \rho\ne E_*\rho}}
+620:   \frac{\EP_{\cL}(\rho)}{2D(\rho\Vert E_*\rho)}.
+621:   \label{eq:mlsi-constant}
+622: \end{equation}
+623: \end{definition}
+624: Equivalently, $\alpha(\cL)\ge\alpha$ means
+625: \begin{equation}
+626:   \EP_{\cL}(\rho)\ge2\alpha D(\rho\Vert E_*\rho)
+627:   \label{eq:mlsi-ineq}
+628: \end{equation}
+629: for every faithful state. By standard Gronwall Lemma, \eqref{eq:mlsi-ineq} is equivalent
+630: to
+631: \begin{equation}
+632:   D(P_{t*}\rho\Vert E_*\rho)
+633:   \le e^{-2\alpha t}D(\rho\Vert E_*\rho),
+634:   \qquad t\ge0,
+635:   \label{eq:mlsi-decay}
+636: \end{equation}
+637: for every faithful state $\rho$. For $\alpha>0$, \eqref{eq:mlsi-decay} implies $P_t\to
+638: E$. For MLSI in the non-primitive setting was introduced in Bardet
+639: \cite{Bardet2017Decoherence} and studied in
+640: \cite{GaoRouze2022,GaoJungeLaRacuenteLi2025}. We will use the normalization
+641: $\EP\ge2\alpha D$ throughout.
+642: 
+643: For $n\ge1$, set the matrix level amplification
+644: \[
+645:   \cL^{(n)}:=\id_{M_n}\otimes\cL,
+646:   \qquad
+647:   E^{(n)}:=\id_{M_n}\otimes E,
+648: \]
+649: and let $\alpha(\cL^{(n)})$ denote the corresponding MLSI constant of $\cL^{(n)}$
+650: relative to $\Ran E^{(n)}=M_n\otimes\cN$.  The complete MLSI constant is defined as
+651: \begin{equation}
+652:   \alpha^{\mathrm c}(\cL)
+653:   :=\inf_{n\ge1}\alpha(\cL^{(n)}).
+654:   \label{eq:cmlsi-constant}
+655: \end{equation}
+656: Namely, $\alpha^{\mathrm c}(\cL)\ge\alpha$ if and only if \eqref{eq:mlsi-decay} holds
+657: for every finite matrix amplification.  The complete MLSI constant was introduced in
+658: \cite{GaoJungeLaRacuente2020fisher} for the tensorization property that for two quantum
+659: Markov semigroups $P_t=e^{\cL_1 t}$ and $Q_t=e^{\cL_2 t}$,
+660: \[
+661:   \alpha^{\mathrm c}(\cL_1\otimes  \id +\id \otimes \cL_2)=\min\{ \alpha^{\mathrm
+662:   c}(\cL_1) ,\alpha^{\mathrm c}(\cL_2)\}\ .
+663: \]
+664: 
+665: \subsection{BKM metric and coercivity constants}
+666: \label{subsec:bkm-metric}
+667: For $\sigma>0$, define the Bogoliubov--Kubo--Mori (BKM) map
+668: \cite{Petz1996,LesniewskiRuskai1999}
+669: \begin{equation}
+670:   \Gamma_\sigma(X):=\int_0^1\sigma^sX\sigma^{1-s}\dd s.
+671:   \label{eq:bkm-map}
+672: \end{equation}
+673: Given the spectrum decomposition $\sigma=\sum_i\lambda_i|i\rangle\langle i|$ and
+674: $E_{ij}:=|i\rangle\langle j|$, then
+675: \begin{equation}
+676:   \Gamma_\sigma(E_{ij})=m(\lambda_i,\lambda_j)E_{ij},
+677:   \qquad
+678:   m(a,b)=\frac{a-b}{\log a-\log b}
+679:   \label{eq:logarithmic-mean}
+680: \end{equation}
+681: with $m(a,a)=a$ by continuity. The inverse of $\Gamma_\sigma$ defines the Hessian metric
+682: of relative entropy.
+683: 
+684: \begin{lemma}
+685: \label{lem:bkm-calculus}
+686: For every $\rho>0$ and $X=X^*\in\B(\cH)$, the Fr\'echet derivative of the matrix
+687: logarithm satisfies \cite[Section~III]{Lieb1973}
+688: \begin{align}
+689:   D(\log)_\rho[X]
+690:   &:=\left.\frac{\dd}{\dd u}\right|_{u=0}\log(\rho+uX) \nonumber\\
+691:   &=\int_0^\infty(\rho+sI)^{-1}X(\rho+sI)^{-1}\dd s
+692:   =\Gamma_\rho^{-1}(X).
+693:   \label{eq:frechet-log}
+694: \end{align}
+695: For strictly positive states $\rho,\sigma$, set $A:=\rho-\sigma$ and
+696: $\rho_t:=t\rho+(1-t)\sigma$. Consequently,
+697: \begin{align}
+698:   \log\rho-\log\sigma
+699:   &=\int_0^1\Gamma_{\rho_s}^{-1}(A)\dd s.
+700:   \label{eq:log-radial}
+701: \end{align}
+702: Moreover, the relative entropy admits the integral representation
+703: \cite[Lemma~2.2]{GaoRouze2022}
+704: \begin{align}
+705:   D(\rho\Vert\sigma)
+706:   &=\int_0^1(1-t)\Tr[A\Gamma_{\rho_t}^{-1}(A)]\dd t.
+707:   \label{eq:entropy-integral}
+708: \end{align}
+709: In particular, for every strictly positive state $\sigma$ and traceless self-adjoint
+710: $A$,
+
+SOURCE amenable-AF ../poly-assist/sources/arxiv/2610.01460/source/Amenable_AF.tex
+188: The statement in the title follows from Theorem \ref{Thm:Fame} below, a new result in topological dynamics that may be of independent interest.
+189: Since an amenable action of a non-amenable group admits no invariant probability measures,
+190: our result can be seen as a refinement of Theorem 0.1 of \cite{FSZ}.
+191: More precisely,
+192: our amenability result can replace Lemma 3.5 and Proposition 3.6 of \cite{FSZ}, which form a key step in the proof of one of the main results (Theorem 0.1)
+193: there and rely on a careful combinatorial construction of a subshift and a clever application of a ``$2$-to-$1$ instance of Hall's matching criterion''.
+194: 
+195: 
+196: Let $\mathsf{P}$ be a property of topological dynamical systems (e.g.,  minimality, amenability).
+197: Let $\Lambda < \Gamma$ be groups.
+198: We say that $\alpha \colon \Gamma \acts X$ satisfies $\Lambda$-$\mathsf{P}$ if the restricted action $\alpha|_\Lambda$ satisfies $\mathsf{P}$.
+199: 
+200: 
+201: Throughout this article, let $H$ be a countably infinite group.
+202: In Section \ref{subsection:Phi}, we recall  the space $\Phi$ of subshifts of $H\times \IF_2$ over the Cantor set, which was introduced and studied in \cite{FSZ}.
+203: \begin{Thm}\label{Thm:Fame}
+204: $\IF_2$-amenability is a generic property in $\Phi$.
+205: \end{Thm}
+206: Combining this with Propositions 3.2 and 4.2 of \cite{FSZ}, we conclude:
+207: \begin{Cor}\label{Cor:desired}
+208: There exists a free, $\IF_2$-amenable, $H$-minimal action $\alpha \colon H\times \mathbb{F}_2 \acts X$ on a Cantor set $X$.
+209: \end{Cor}
+210: From Corollary \ref{Cor:desired}, we derive the statement in the title.
+211: \begin{Thm}\label{Thm:ameAF}
+212: There exists an amenable action of $\mathbb{F}_2$ on a unital simple separable AF-algebra.
+213: \end{Thm}
+214: \begin{proof}
+215: Applying Corollary \ref{Cor:desired} to a countably infinite locally finite group $H$ (for example, $\bigoplus_{n\in \IN} \IZ/2\IZ$ or $\mathfrak{S}_{\infty}:=\bigcup_{n\in \IN} \mathfrak{S}_n$),
+216: we obtain an action $\alpha \colon H \times \mathbb{F}_2 \acts X$ on a Cantor set
+217: satisfying the three conditions therein.
+218: Then, by the minimality and freeness of $\alpha|_H$,
+219: the reduced crossed product $A:=C(X)\rca{\alpha} H$ is simple by \cite{KT}.
+220: Since $X$ is a Cantor set and $H$ is locally finite and countable, $A$ is a unital separable AF-algebra.
+221: Since $H$ is amenable and $\alpha$ is $\IF_2$-amenable, it follows that $\alpha$ is amenable.
+222: Hence the reduced crossed product $A\rca{\alpha} \mathbb{F}_2=C(X)\rca{\alpha}(H\times \IF_2)$ is nuclear.
+223: By Theorem 4.5 of \cite{AD}, the induced action $\alpha \colon \IF_2 \acts A$ is amenable.
+224: \end{proof}
+225: Note that the crossed product $A\rca{\alpha} \IF_2$ of the \Cs-dynamical system constructed in the proof of Theorem \ref{Thm:ameAF}
+226: is a Kirchberg algebra by Theorem B of \cite{GG1}.
+227: 
+228: The proof of Theorem \ref{Thm:Fame}  is in the same spirit as the construction in \cite{Suzeq} (see \cite{SuzAd}, Corollary 2.4):
+229: we prove density by encoding approximate witnesses of amenability into the tail coordinates of the Cantor set $\{0, 1\}^\IN$.
+230: However, the present proof is more involved than that of \cite{Suzeq}, as the space $\Phi$ of actions considered here is more complex than the one used therein.
+231: 
+232: 
+233: By amenability, the reduced and full crossed products of the dynamical system obtained in Theorem \ref{Thm:ameAF} coincide.
+234: As a consequence, we obtain the following novel insight into full amalgamated free product \Cs-algebras.
+235: \begin{Cor}\label{Cor:amal}
+236: There are unital inclusions of unital simple stably finite \Cs-algebras $D \subset A_0, A_1$
+237: whose full amalgamated free product $A_0 \mathop{\ast}\limits_{D} A_1$ is a Kirchberg algebra.
+238: \end{Cor}
+239: \begin{proof}
+240: Let $\IF_2 \acts A$ be the action constructed in the proof of Theorem \ref{Thm:ameAF}.
+241: Let $a, b$ denote the canonical generators of $\IF_2$.
+242: Put $D:=A$, $A_0:= A\rca{\alpha} \langle a \rangle$, $A_1:=A\rca{\alpha}\langle b \rangle$.
+
+SOURCE fractional-Gamma-kernel ../poly-assist/sources/arxiv/2610.06136/source/New_function.tex
+170: \[
+171: \widetilde{k}_a(s) := \frac{1}{\Gamma(s + a - 1)} \int_0^\infty x^{s + a - 2} \sum_{n=1}^\infty \frac{e^{-n x} \gamma(a, n x)}{\Gamma(a)} \, dx.
+172: \]
+173: This yields the factorization
+174: \[
+175: \widetilde{k}_a(s) = \zeta(s + a - 1) \cdot \widetilde{M}_a(s),
+176: \]
+177: where
+178: \[
+179: \widetilde{M}_a(s) := \frac{1}{\Gamma(a)\Gamma(s + a - 1)} \int_0^\infty u^{s + a - 2} e^{-u} \gamma(a, u) \, du.
+180: \]
+181: The domain of convergence for \( \widetilde{k}_a(s) \) extends to \( \Re(s) > 1 - 2a \), allowing a broader analytic window when \( a < 1 \). The analysis of \( \widetilde{k}_a(s) \) proceeds in parallel with that of \( k_a(s) \), differing mainly in the domain shift and normalization.
+182: 
+183: \begin{thm}
+184: The integral defining \( k_a(s) \) converges absolutely for all \( \Re(s) > 1 \), and the convergence is uniform on compact subsets of the right half-plane \( \Re(s) > 1 \).
+185: \end{thm}
+186: 
+187: \begin{proof}
+188: We begin by bounding the integrand. For \( x > 0 \) and \( a > 0 \), it holds that \( \gamma(a, x) \leq \Gamma(a) \), so that
+189: \[
+190: 0 \leq \frac{e^{-n x} \gamma(a, n x)}{\Gamma(a)} \leq e^{-n x}.
+191: \]
+192: Therefore,
+193: \[
+194: \left| x^{s-1} \sum_{n=1}^{\infty} \frac{e^{-n x} \gamma(a, n x)}{\Gamma(a)} \right|
+195: \leq x^{\Re(s)-1} \sum_{n=1}^{\infty} e^{-n x} = \frac{x^{\Re(s)-1}}{e^x - 1}.
+196: \]
+197: The function \( \frac{x^{\Re(s)-1}}{e^x - 1} \) is integrable over \( (0, \infty) \) whenever \( \Re(s) > 1 \), as it defines the classical integral representation of the Riemann zeta function:
+198: \[
+199: \zeta(s) = \frac{1}{\Gamma(s)} \int_0^\infty \frac{x^{s-1}}{e^x - 1} \, dx.
+200: \]
+201: Thus, the integral defining \( k_a(s) \) converges absolutely and uniformly on compact subsets of \( \Re(s) > 1 \), and \( k_a(s) \) is analytic in this region.
+202: \end{proof}
+203: 
+204: \begin{thm}[Dirichlet-Type Series Representation]
+205: Let \( a > 0 \) and \( \Re(s) > 1 \). Then
+206: \[
+207: k_a(s) = M_a(s)\zeta(s),
+208: \]
+209: where
+210: \[
+211: M_a(s) := \frac{1}{\Gamma(a)\Gamma(s)} \int_0^\infty u^{s-1} e^{-u} \gamma(a, u) \, du.
+212: \]
+213: \end{thm}
+214: 
+215: \begin{proof}
+216: We justify term-by-term integration using the dominated convergence theorem. For \( \Re(s) > 1 \),
+217: \[
+218: k_a(s) = \frac{1}{\Gamma(s)} \int_0^\infty x^{s-1} \sum_{n=1}^\infty \frac{e^{-n x} \gamma(a, n x)}{\Gamma(a)} \, dx
+219: = \sum_{n=1}^\infty \frac{1}{\Gamma(a)\Gamma(s)} \int_0^\infty x^{s-1} e^{-n x} \gamma(a, n x) \, dx.
+220: \]
+221: Substituting \( u = n x \), we obtain:
+222: \[
+223: k_a(s) = \sum_{n=1}^\infty \frac{1}{n^s} \cdot \frac{1}{\Gamma(a)\Gamma(s)} \int_0^\infty u^{s-1} e^{-u} \gamma(a, u) \, du
+224: = \zeta(s) M_a(s).
+225: \]
+226: \end{proof}
+227: 
+228: \paragraph{Interpretation.} The function \( M_a(s) \) acts as a deformation factor, modulating the classical Riemann zeta function. For fixed \( a > 0 \), the factor \( M_a(s) \) is entire in \( s \), and \( k_a(s) \) may be viewed as a gamma-regularized convolution of \( \zeta(s) \) with the lower incomplete gamma kernel. This formulation opens a path for analytic continuation and zero analysis.
+229: 
+230: \begin{cor}[Special Case: \( a = 1 \)]
+231: Let \( \Re(s) > 1 \). Then
+232: \[
+233: k_1(s) = \sum_{n=1}^\infty \frac{(-1)^{n+1}}{n^s} = \eta(s),
+234: \]
+235: the Dirichlet eta function.
+
+SOURCE positive-Gamma-Tonelli ../poly-assist/sources/arxiv/2609.22952v1/source/Stable_rv_Products_2026.tex
+480: %\label{rem:tonelli}
+481: %The exchange of integrals in the evaluation of the Laplace transform %of $h_{\alpha}(t \vert z,F)$ 
+482: %is justified by Tonelli’s theorem without restriction on the probability measure $F$.
+483: %We shall use integral exchange throughout on the implicit understanding that Tonelli holds.
+484: %\end{remark}
+485: 
+486: \begin{corollary}%[$U=M_\sigma$]
+487: \label{cor:stableMLproduct}
+488: %Let $S_{\alpha;z}$ be the stable random variable of Definition~$\ref{def:stable}$ 
+489: Let  $U=M_\sigma \sim {\rm ML}(\sigma)$ $(0<\sigma<1)$ have Mittag-Leffler  
+490: distribution ${\rm ML}(\sigma)$.
+491: %  where $S_{\alpha;z}$ and $M_\sigma $ are independent. 
+492: Then $S_{\alpha;z}  M^{1/\sigma}_\sigma = S_{\alpha;z} /S_\sigma$  
+493: has a density $h_{\alpha, \sigma}(t \vert z) \equiv h_\alpha(t\vert z, {\rm ML}(\sigma))$
+494: \begin{align}
+495: \Pr(S_{\alpha;z}/S_\sigma \equiv t)
+496: &= h_{\alpha, \sigma}(t \vert z)
+497:   =  \int_0^\infty  f_\alpha(t \vert z u) \, d{\rm ML}(u \vert \sigma) 
+498: \label{eq:stableMLproductDensity}
+499: \intertext{and Laplace transform 
+500:  $\mathbb{E}\left[e^{-x S_{\alpha;z} M^{1/\sigma}_\sigma} \right] =  \mathbb{E}\left[e^{-zx^\alpha M_\sigma}\right] 
+501:  =E_\sigma(-zx^\alpha) \; (x\ge0)$. 
+502:  For $\beta>0$} 
+503:  \Pr((S_{\alpha;z}/S_\sigma)^{-\beta} \equiv t)  
+504:  &= \frac{1}{\beta t} h_{\alpha, \sigma}(1 \vert zt^{\alpha/\beta}) \quad (\beta>0)
+505:   % =  \int_0^\infty  f_\alpha(t \vert z u) \, d{\rm ML}(u \vert \sigma) 
+506: \label{eq:stableMLproductPowerdensity}
+507: \end{align}
+508:  For $\sigma=\alpha$,  inserting  the  representation of Proposition~$\ref{prop:infseries}$ for $f_\alpha(t\vert zu)$ 
+509:  in~$(\ref{eq:stableMLproductDensity})$ 
+510:  reduces $h_{\alpha, \alpha}(t \vert z)$  to a simple geometric series % (the $\Gamma$ function terms cancel)
+511:  \begin{align}
+512:  h_{\alpha,\alpha}(t \vert z)
+513:  &= \frac{1}{\pi t}\,  {\rm Im} \, \frac{1}{1+z e^{-i\pi\alpha} t^{-\alpha}} 
+514:  =  \frac{\sin\pi\alpha}{\pi}\, \frac{z\, t^{\alpha-1}} {z^2+2z \, t^\alpha \cos\pi\alpha+t^{2\alpha}} 
+515:  \label{eq:hGeometricSeries}
+516: \end{align}
+517: \end{corollary}
+518: 
+519: \begin{proof}[Proof of Theorem~$\ref{thm:gen_rvproduct}$]
+520: \label{proof:gen_rvproduct}
+521: The representation-free densities in Theorem~\ref{thm:gen_rvproduct} 
+522: arise readily from the  independence  of $S_{\alpha;z}$ and $U$. 
+523: For $\sigma=\alpha$,  the infinite series~(\ref{eq:Pollardinfsum1}) leads to
+524: %For Corollary~\ref{cor:stableMLproduct}, 
+525: %substitute the infinite series~(\ref{eq:Pollardinfsum1}) for $f_{\alpha}(t \vert z)$ in 
+526: \begin{align*}
+527:  h_{\alpha,\alpha}(t \vert z)
+528: % &=  -  \frac{1}{\pi}\,   \sum_{k=1}^\infty  \frac{(-z)^k}{k!} \sin(\pi\sigma k) \; \frac{\Gamma(\sigma k+1)}{t^{\sigma k+1}}  \; 
+529:  &= -  \frac{1}{\pi}\,   \sum_{k=1}^\infty  \frac{(-z)^k}{k!} \sin(\pi\alpha k) \; \frac{\Gamma(\alpha k+1)}{t^{\alpha k+1}}  \; 
+530:        %\mathbb{E}\left[\mu_{\alpha;k}  \\ %  && \mu_{\alpha;k} = \
+531:        \int_0^\infty u^k \, d{\rm ML}(u \vert \alpha) \\
+532:  &=  \frac{1}{\pi t}\,  {\rm Im} \,\sum_{k=0}^\infty  (-z e^{-i\pi\alpha} t^{-\alpha})^k  
+533:  \qquad  (\mathbb{E}\bigl[M^k_\alpha\bigr] = k!/\Gamma(\alpha k+1))  \\
+534:  &= \frac{1}{\pi t}\,  {\rm Im} \, \frac{1}{1+z e^{-i\pi\alpha} t^{-\alpha}}  
+535:  =  \frac{\sin\pi\alpha}{\pi}\, \frac{z\, t^{\alpha-1}} {z^2+2z \, t^\alpha \cos\pi\alpha+t^{2\alpha}} 
+536: \end{align*}
+537: which proves~(\ref{eq:hGeometricSeries}) (having used term-by-term integration).
+538: \end{proof}
+539: \begin{remark}
+540: \label{rem:theorem}
+541: The subtlety here is not in the general Theorem~$\ref{thm:gen_rvproduct}$ in itself, but in the derivation of  
+542: explicit Laplace and/or Stieltjes  transforms $\mathbb{E}\bigl[e^{-x T}\bigr]$  %(iterated Laplace transform) 
+543: and $\mathbb{E}\bigl[1/(s+T)\bigr]$ respectively for a wide range of  ratios $T$
+544: under Corollary~\ref{cor:stableMLproduct}. % with $U$ as the Mittag-Leffler variable.
+545: Accordingly, Table~\ref{table:rvFreeDensities} gives representation-free densities as well as Laplace and Stieltjes transforms  
+546: of various random variable ratios based on Corollary~\ref{cor:stableMLproduct}.
+547: \end{remark}
+548: 
+549: \begin{table}[h!]
+550: %\appendix 
+551: %{\normalsize
+552: {\small
+553: %{\footnotesize
+554: %{\scriptsize
+555: \setcounter{rownum}{0}
+556: \begin{center}
+557: \begin{tabular}{| c | c  | c | c | c |} %{| centre |  centre  | centre ... }
+558: %\begin{array}{| c | l | l | } %{| centre |  left  | left }
+559: \cline{2-5} 
+560: \multicolumn{1}{c|}{} &  \multicolumn{1}{ c |}{ r.\,v.  \;$T$ } &
+561: \multicolumn{1}{ c |}{Representation-free density $\Pr(T)$ } & \multicolumn{1}{c |} {
+562: \begin{tabular}{c}
+563: Laplace \\ $\mathbb{E}\bigl[e^{-xT} \bigr]$
+564: \end{tabular}}  
+565: & \multicolumn{1}{c |} {
+566: \begin{tabular}{c}
+567: Stieltjes \\ $\mathbb{E}\bigl[ \frac{1}{s+T} \bigr]$
+568: \end{tabular}} 
+569: \TBstrut\\
+570: \cline{2-5} 
+571: %\textrm{\scriptsize 1}  & S_{\alpha;z} & f_\alpha(t \vert z)  & \exp(-zx^\alpha) &  \TBstrut\\ 
+572: %\textrm{\scriptsize 1}  & 
+573:   \multicolumn{5}{ c }{$0<\alpha,\sigma<1;\;  \beta>0, z>0$}  
+574:  \Tstrut \\
+575: \hline 
+576: \refstepcounter{rownum}{\scriptsize\therownum}\label{free:stable} &
+577: %\textrm{\scriptsize \rownum} & 
+578: $S_{\alpha;z}$ &  $f_\alpha(t \vert z)$ & $\exp(-zx^\alpha)$ &  \TBstrut\\ 
+579: \refstepcounter{rownum}{\scriptsize\therownum}\label{free:stablePower} &
+580: %\textrm{\scriptsize \rownum} & %[free:stablePower] &
+
+SOURCE Hesselholt-Witt campaign-code/theory402/integral-history/hesselholt-text-v1.txt
+660: PAGE15
+661: 2. The de Rham-Witt complex
+662: In this section, we introduce the big de Rham-Witt complex. M ore precisely,
+663: we ﬁx a truncation set U and deﬁne a de Rham-Witt complex WUS ΩqA for every
+664: sub-truncation set S ⊂ U . The big de Rham-Witt complex and the p-typical
+665: de Rham-Witt complex correspond to the cases where U is the set of all positive
+666: integers and the set of all powers of the single prime number p, respectively. We
+667: prove in Cor. 5.7 below that, up to canonical isomorphism, WUS ΩqA depends only
+668: on S and not on the truncation set U⊃S.
+669: We recall that a truncation set is a subset S⊂ N of the set of positive integers
+670: with the property that if n∈S, and if d∈ N dividesn, then also d∈S. The set J
+671: of truncation sets is partially ordered under inclusion. We considerJ as a category
+672: with one morphism from T to S if T ⊂ S. Then, if A is a ring, the assignment
+673: S↦→ WS(A) deﬁnes a contravariant functor from the category J to the category
+674: of rings, and this functor takes colimits in the category J to limits in the category
+675: of rings. Moreover, the assignment S↦→S/n is an endo-functor on the category J,
+676: and the ring homomorphism
+677: Fn : WS(A)→ WS/n(A)
+678: and the abelian group homomorphism
+679: Vn : WS/n(A)→ WS(A)
+680: are natural transformations with respect to the variable S.
+681: Definition 2.1. Let U be a ﬁxed truncation set. A U -Witt complex overA is
+682: a contravariant functor
+683: S↦→E·S
+684: that to every sub-truncation set S⊂U assigns an anti-symmetric graded ring E·S
+685: and that takes colimits to limits together with a natural rin g homomorphism
+686: λ : WS(A)→E0S
+687: and natural maps of graded abelian groups
+688: d : EqS→Eq+1S
+689: Fn : EqS→EqS/n
+690: Vn : EqS/n→EqS
+691: such that the following (i)–(v) hold:
+692: (i) For all x∈EqS, y∈Eq′S , and a∈A,
+693: d(x·y) = d(x)·y + (−1)qx·d(y)
+694: d(d(x)) = d logλ([−1]S)·d(x)
+695: dλ([a]S)·dλ([a]S) = d logλ([−1]S)λ([a]S)dλ([a]S ).
+696: (ii) For all positive integers m and n,
+697: F1 =V1 = id, F mFn =Fmn, V nVm =Vmn,
+698: FnVn =n· id, F mVn =VnFm if (m,n ) = 1.
+699: Fnλ =λFn, V nλ =λVn,
+700: 15
+701: PAGE16
+702: (iii) For all positive integers n, the map Fn is a ring homomorphism, and the
+703: maps Fn and Vn satisfy the projection formula that for all x∈EqS and y∈Eq′S/n,
+704: x·Vn(y) = Vn(Fn(x)·y).
+705: (iv) For all positive integers n and all y∈EqS/n,
+706: FndVn(y) = d(y) + (n− 1)d logλ([−1]S/n)·y.
+707: (v) For all positive integers n and all a∈A,
+708: Fndλ([a]S) = λ([a]n−1S/n )dλ([a]S/n).
+709: A map of U -Witt complexes is a natural map of graded rings
+710: f : E·S→E′S ·
+711: such that fλ =λ′f ,fd =d′f , fF n =F ′nf , and fV n =V ′nf .
+712: Remark 2.2. We abbreviate d log[−1]S = d logλ([−1]S). This element is not
+713: always zero, but it is zero in many interesting cases. We ment ion the following:
+714: (a) If 2 is invertible in A, then d log[−1]S = 0. Indeed, since d is a derivation,
+715: 2d log[−1]S =d log[1]S = 0.
+716: (b) If 2 = 0 in A, then d log[−1]S =d log[1]S = 0.
+717: (c) If all n∈S are odd, then d log[−1]S = 0. Indeed, in general,
+718: [−1]S =−[1]S +V2([1]S/2).
+719: If d log[−1]S is zero, then d is a diﬀerential and makes E·S an anti-symmetric dif-
+720: ferential graded ring. We also note that every U -Witt functor is determined by its
+721: value on ﬁnite sub-truncation sets S⊂U .
+722: Lemma 2.3. Let m and n be positive integers, let c = (m,n ) be the greatest
+723: common divisor, and let k andl be any pair of integers such that km +ln =c. The
+724: following relations hold in every U -Witt complex:
+725: dFn =nFnd, V nd =ndVn,
+726: FmdVn =kdFm/cVn/c +lFm/cVn/cd + (c− 1)d log[−1]S/m·Fm/cVn/c,
+727: d log[−1]S = ∑r/greaterorequalslant1 2r−1dV2r ([1]S/2r ),
+728: d log[−1]S·d log[−1]S = 0, dd log[−1]S = 0,
+729: Fn(d log[−1]S) = d log[−1]S/n, V n(d log[−1]S/n) = Vn([1]S/n)d log[−1]S.
+730: Proof. The calculation
+731: dFn(x) = FndVnFn(x)− (n− 1)d log[−1]·Fn(x)
+732: =Fnd(Vn([1])·x)− (n− 1)d log[−1]·Fn(x)
+733: =Fn(dVn([1])·x +Vn([1])·dx)− (n− 1)d log[−1]·Fn(x)
+734: =FndVn([1])·Fn(x) +FnVn([1])·Fnd(x)− (n− 1)d log[−1]·Fn(x)
+735: = (n− 1)d log[−1]·Fn(x) +nFnd(x)− (n− 1)d log[−1]·Fn(x)
+800: wherea0da1...da q denotes the class of a0da1⊗···⊗ daq in ˆΩqA. The diﬀerential d
+801: makes ˆΩ·A an anti-symmetric diﬀerential graded ring. Suppose that E· is an anti-
+802: symmetric diﬀerential graded ring and that λ : A→ E0 is a ring homomorphism.
+803: Then there exists a unique map of diﬀerential graded rings
+804: ˆΩ·A→E·
+805: that extends the given map λ : A→E0. We let E·S be a U -Witt complex over A
+806: and consider E·S as an anti-symmetric diﬀerential graded ring with respect t o the
+807: diﬀerential ˆd of Cor. 2.4. Then there is a unique map of diﬀerential rings
+808: ˆΩ·WS (A)→E·S
+809: that extends the given map λ : WS(A)→E0S.
+810: LetU be a truncation set. We now prove that the category of U -Witt complexes
+811: has an initial object WUS Ω·A. If U ⊂ U ′ are two truncation sets, then for every
+812: sub-truncation set S⊂U , there is a canonical map
+813: WUS Ω·A→ WU ′S Ω·A.
+814: We prove in Cor. 5.7 below that this map is an isomorphism, and thereafter, we
+815: willl write WSΩ·A instead of WUS Ω·A.
+816: Proposition 2.5. LetU be a truncation set. Then the category W UA of U -Witt
+817: complexes over A has an initial object WUS Ω·A. Moreover, the canonical map
+818: ˆΩ·WS (A)→ WUS Ω·A
+819: is a surjection.
+820: 18
+821: PAGE19
+822: Proof. We use Freyd’s adjoint functor theorem [ 10, Chap. V, §6, Thm. 1] to
+823: show that W UA has an initial object. Clearly, W UA has all small limits, so we must
+824: verify the solution set condition: There exists a set{E(α)·S|α∈ A} of objects in
+825: W UA , such that for every object E·S of W UA , there exists a morphism in W UA
+826: f : E(α)·S→E·S,
+827: for some α∈ A . To this end, we show that the image I ·S of the canonical map
+828: ˆΩ·WS (A)→E·S
+829: is a sub- U -Witt complex of E·S. Since the image is canonically isomorphic to a
+830: quotient of ˆΩ·WS (A) and since there are only a set of such quotients, it will follo wthat the solution set condition is veriﬁed. By deﬁnition, I ·S⊂E·S is a sub-diﬀerential
+831: graded ring, and since d log[−1]S∈I 1S, the operator d : EqS→Eq+1S restricts to an
+832: operator d : I qS→I q+1S . Moreover, the restriction RST : E·S→E·T restricts to a map
+833: of graded rings RST : I ·S → I ·T . It remains only to show that the Frobenius and
+834: Verschiebung satisfy Fm(I ·S)⊂ I ·S/m and Vm(I ·S/m)⊂ I ·S. Every element of I qS/m
+835: can be written, non-uniquely, as a sum of elements of the form
+836: ω =λ(a0)dλ(a1)...dλ (aq),
+837: where a0,...,a q∈ WS/m(A). We have
+838: Vm(λ(a)dλ(a′)) = Vm(λ(a)FmdVm(λ(a′))− (m− 1)d log[−1]S/mλ(a′))
+839: =λ(Vm(a))dλ(Vm(a′))− (m− 1)d log[−1]Sλ(Vm(aa′)).
+840: Sinced log[−1]Sd log[−1]S = 0, this shows that
+841: Vm(ω) = λ(Vm(a0))dλ(Vm(a1))...dλ (Vm(aq))
+842: + (m− 1)d log[−1]S
+843: ∑
+844: 1⩽i⩽q
+845: λ(Vm(a0ai))dλ(Vm(a1))... ˆdλ(Vm(ai))...dλ (Vm(aq))
+846: which is an element of I mS as desired. Since Fm is multiplicative, it suﬃces to show
+847: that it maps each factor on the right-hand side of the formula for ω to an element
+848: of I qS/m. We have Fm(λ(a0)) = λ(Fm(a0)) which proves the statement for the ﬁrst
+849: factor. For the remaining factors, we write out ai∈ WS(A) as a sum
+850: ai =
+851: ∑
+852: n∈S
+853: Vn([ai,n]S/n).
+854: Letc = (m,n ) be the greatest common divisor of m and n. We then have
+855: Fmdλ(Vn([ai,n]S/n)) = Fm/cFcdVcVn/cλ([ai,n]S/n))
+1980: FiljI WSΩqA⊂ WSΩqA
+1981: to be the kernel of this map.
+1982: Lemma 7.2. LetS be a truncation set, let A be a ring, and let I⊂A be an ideal.
+1983: Letx∈I j and suppose that 1 +x is a unit in A. Then
+1984: d log[1 +x]S≡
+1985: ∑
+1986: n∈S
+1987: dVn([x]S/n)
+1988: modulo Fil2jI WSΩ1A.
+1989: Proof. We may assume that S is ﬁnite and that j = 1. We claim that
+1990: [1 +x]S− [1]S≡
+1991: ∑
+1992: n∈S
+1993: Vn([x]S/n)
+1994: modulo WS(I 2). It will suﬃce to consider A = Z[x] and I = (x). We write
+1995: [1 +x]S− [1]S =
+1996: ∑
+1997: n∈S
+1998: Vn([an]S/n)
+1999: and must show that an≡x modulo I 2. We proceed by induction on S beginning
+2000: with the trivial S =∅. So let S be non-empty and assume that the claim has been
+2001: proved for all sub-truncation sets T⊂S. We let m∈S be maximal and consider
+2002: the mth ghost coordinate of the equation in question.
+2003: (1 +x)m− 1 = ∑
+2004: d|m
+2005: dam/dd
+2006: 46
+2007: PAGE47
+2008: The left-hand side is congruent to mx modulo (x2) and, by the inductive hypothesis,
+2009: the right-hand side is congruent to mam module (x2). Since Z[x] is torsion-free,
+2010: the claim follows.
+2011: We return to the general case and diﬀerentiate to ﬁnd that
+2012: d([1 +x]S)≡
+2013: ∑
+2014: n∈S
+2015: dVn([x]S)
+2016: modulo Fil 2I WSΩ1A. By the assumption that 1 + x is a unit in A, d log[1 +x]S is
+2017: deﬁned and belongs to Fil 1I WSΩ1A. But [1 + x]S− [1]S belongs to WS(I), so
+2018: ([1 +x]S− [1]S)d log[1 +x]S =d([1 +x]S)−d log[1 +x]S
+2019: belongs to Fil 2I WSΩ1A. This completes the proof. □
+2020: 47
+2021: PAGE48
+2022: References
+2023: [1] S. Bloch, Algebraic K-theory and crystalline cohomology , Inst. Hautes ´Etudes Sci. Publ.
+2024: Math. 47 (1977), 187–268.
+2025: [2] J. Borger, The basic geometry of Witt vectors , arXiv:0801.1691.
+2026: [3] P. Cartier, Groupes formels associ´ es aux anneaux de Witt g´ en´ eralis´es, C. R. Acac. Sci. Paris,
+2027: S´ er. A–B265 (1967), A129–A132.
+2028: [4] V. Costeanu, On the 2-typical de Rham-Witt complex , Doc. Math. 13 (2008), 349–388.
+2029: [5] L. Hesselholt, On the absolute and relative de Rham-Witt complexes , Compositio Math. 141
+2030: (2005), 1109–1127.
+
+SOURCE Stacks-PD campaign-code/theory424/analytic/sources/stacks-07GK.html
+160: In this section we collect some results on divided power rings. We will use the convention $0! = 1$ (as empty products should give $1$). 
+161: </p>
+162: <p>
+163: <article class="env-definition" id="07GL">
+164:   <p><a class="environment-identifier" href="/tag/07GL">Definition <span data-tag="07GL">23.2.1</span>.</a> Let $A$ be a ring. Let $I$ be an ideal of $A$. A collection of maps $\gamma _ n : I \to I$, $n > 0$ is called a <em>divided power structure</em> on $I$ if for all $n \geq 0$, $m > 0$, $x, y \in I$, and $a \in A$ we have </p>
+165:   <p><ol>
+166:   <li><p>
+167: $\gamma _1(x) = x$, we also set $\gamma _0(x) = 1$, 
+168: </p>
+169: </li><li><p>
+170: $\gamma _ n(x)\gamma _ m(x) = \frac{(n + m)!}{n! m!} \gamma _{n + m}(x)$, 
+171: </p>
+172: </li><li><p>
+173: $\gamma _ n(ax) = a^ n \gamma _ n(x)$, 
+174: </p>
+175: </li><li><p>
+176: $\gamma _ n(x + y) = \sum _{i = 0, \ldots , n} \gamma _ i(x)\gamma _{n - i}(y)$, 
+177: </p>
+178: </li><li><p>
+179: $\gamma _ n(\gamma _ m(x)) = \frac{(nm)!}{n! (m!)^ n} \gamma _{nm}(x)$. 
+180: </p>
+181: </li>
+182: </ol></p>
+183: </article> 
+184: </p>
+185: <p>
+186: Note that the rational numbers $\frac{(n + m)!}{n! m!}$ and $\frac{(nm)!}{n! (m!)^ n}$ occurring in the definition are in fact integers; the first is the number of ways to choose $n$ out of $n + m$ and the second counts the number of ways to divide a group of $nm$ objects into $n$ groups of $m$. We make some remarks about the definition which show that $\gamma _ n(x)$ is a replacement for $x^ n/n!$ in $I$. 
+187: </p>
+188: <p>
+189: <article class="env-lemma" id="07GM">
+190:   <p><a class="environment-identifier" href="/tag/07GM">Lemma <span data-tag="07GM">23.2.2</span>.</a> Let $A$ be a ring. Let $I$ be an ideal of $A$. </p>
+191:   <p><ol>
+192:   <li><p>
+193: If $\gamma $ is a divided power structure<a class="footnotemark footnote-offset" href="#footnote-1" id="footnote-1-mark"></a><a href="#footnote-1"><sup>1</sup></a> on $I$, then $n! \gamma _ n(x) = x^ n$ for $n \geq 1$, $x \in I$. 
+194: </p>
+195: </li>
+196: </ol></p>
+197:   <p> Assume $A$ is torsion free as a $\mathbf{Z}$-module. </p>
+198:   <p><ol>
+199:   <li class="custom-item" data-marker="(2)"><p>
+200: A divided power structure on $I$, if it exists, is unique. 
+201: </p>
+202: </li><li class="custom-item" data-marker="(3)"><p>
+203: If $\gamma _ n : I \to I$ are maps then 
+204: </p>
+205: <div class="equation">
+206:   \[  \gamma \text{ is a divided power structure} \Leftrightarrow n! \gamma _ n(x) = x^ n\  \forall x \in I, n \geq 1.  \]
+207: </div>
+208: </li><li class="custom-item" data-marker="(4)"><p>
+209: The ideal $I$ has a divided power structure if and only if there exists a set of generators $x_ i$ of $I$ as an ideal such that for all $n \geq 1$ we have $x_ i^ n \in (n!)I$. 
+210: </p>
+211: </li>
+212: </ol></p>
+213: </article> 
+214: </p>
+215: <article class="env-proof">
+216:     <p>
+217:       <strong>Proof.</strong>
+218:       Proof of (1). If $\gamma $ is a divided power structure, then condition (2) (applied to $1$ and $n-1$ instead of $n$ and $m$) implies that $n \gamma _ n(x) = \gamma _1(x)\gamma _{n - 1}(x)$. Hence by induction and condition (1) we get $n! \gamma _ n(x) = x^ n$. 
+
+SOURCE DLMF-Euler campaign-code/theory403/analytic/sources/dlmf-15.6.E1.tex
+1: \[\mathbf{F}\left(a,b;c;z\right)=\frac{1}{\Gamma\left(b\right)\Gamma\left(c-b%
+2: \right)}\int_{0}^{1}\frac{t^{b-1}(1-t)^{c-b-1}}{(1-zt)^{a}}\,\mathrm{d}t,\]
+
+SOURCE DLMF-hypergeometric-ODE campaign-code/theory403/analytic/sources/dlmf-15.10.E1.tex
+1: \[z(1-z)\frac{{\mathrm{d}}^{2}w}{{\mathrm{d}z}^{2}}+\left(c-(a+b+1)z\right)\frac%
+2: {\mathrm{d}w}{\mathrm{d}z}-abw=0.\]

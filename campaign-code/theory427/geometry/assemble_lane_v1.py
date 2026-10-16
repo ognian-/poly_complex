@@ -1,0 +1,127 @@
+from pathlib import Path
+from functools import lru_cache
+import json,gzip,hashlib,sys,datetime
+D=Path('campaign-code/theory427/geometry')
+@lru_cache(None)
+def read(p):
+ p=Path(p);return json.load(gzip.open(p,'rt')if p.suffix=='.gz'else open(p))
+@lru_cache(None)
+def pin(p):
+ p=str(p);b=Path(p).read_bytes();return dict(path=p,bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+def save(n,x):
+ p=D/n;b=(json.dumps(x,indent=2)+'\n').encode();p.write_bytes(gzip.compress(b,mtime=0)if p.suffix=='.gz'else b)
+def ref(p,q):return dict(manifest=pin(str(p)),json_pointer=q,full_record_preserved=True)
+checked={}
+def resolve(r):
+ p=r['manifest'];assert pin(p['path'])=={k:p[k]for k in ['path','bytes','sha256']},p['path'];x=read(p['path'])
+ for b in r['json_pointer'].split('/')[1:]:
+  b=b.replace('~1','/').replace('~0','~');x=x[int(b)]if isinstance(x,list)else x[b]
+ checked[(p['path'],r['json_pointer'])]=hashlib.sha256(json.dumps(x,sort_keys=True).encode()).hexdigest();return x
+def checkpins(x):
+ if isinstance(x,dict):
+  if {'path','bytes','sha256'}<=set(x):assert pin(x['path'])=={k:x[k]for k in ['path','bytes','sha256']},x['path']
+  else:
+   for z in x.values():checkpins(z)
+ elif isinstance(x,list):
+  for z in x:checkpins(z)
+vpath='campaign-code/theory427/opening/projection-v1/geometry-view-v1.json';v=read(vpath);ords=v['ordinals'];checkpins(v['current_complete_inputs']);checkpins(v['completed_scoped_operands'])
+sys.path.insert(0,'campaign-code/theory426/publication-engineering')
+from materialize_successor_v1 import materialize_tests
+alltests=materialize_tests(read(v['portfolio']['path']));tests=[t for t in alltests if t['ordinal']in ords];assert len(tests)==26
+save('materialized-tests-v1.json.gz',tests)
+old=read('campaign-code/theory426/geometry/family-results-v1.json');M={}
+for o,ks in old['test_families'].items():
+ M[o]=list(dict.fromkeys('filtered-crystal'if k in ['as3','crystalline-maps']else k for k in ks))
+ if 'moment'in ks:M[o].append('moment-homotopy')
+ if 'support'in ks:M[o].append('prym')
+F={}
+def add(k,s,m,g,f,files,source=False):
+ F[k]=dict(id='t427-geometry-'+k,statement=s,construction=s,remaining_operand=m,next_exact_test=m,guards=[g],falsifier=f,evidence=[pin(str(D/x))for x in files],proof=pin(str(D/'geometry-derivations-v1.md')),authority_class='written-proof-and-exact-computation-advisory',source_execution=source,full_parent_closed=False,original_full_predicate_closed=False,root_adjudicated=False,automatic_promotions=0,native_ports=0,native_composable=False,separately_callable_checker=True)
+add('conductor-resolution','Actual conductor selfExt_A(B,B): Ext0=B, Ext1=B direct_sum ideal(r,t^(m-1)), Ext2=B direct_sum (B/(r,t^m))^(m-1), higher0. Explicit cycles/boundary relations pass m2,3,4,5 and changed m6.','Actual global algebraic cover/transitions, completed eight doublepoints assembled with conductor stalks, Cech d2, global Atiyah trace, sixteen semiregularity directions and original marks.','Characteristic zero, actual A=Q[r,v,u,s],B=Q[r,t] with v=t^m,u=rt,s=t^(m+1); local selfExt is not a global deformation vanishing theorem.','A nonzero differential square, failed explicit relation or characteristic3 input rejects the checked construction.',['selfext-output-v1.json','selfext-changed-m6-output-v1.json','selfext-hostile-characteristic3-run-v1.log'],True)
+add('theta','On the actual degree81 isogeny h(x,y)=(9x,y-phi(x)), normalized h*Theta is O_G(81[0]) external_tensor O_F(9[0]); 729 algebraic monomial sections and2916 square sections have exact multiplication. The actual second-half-period conductor point lifts unchanged.','Actual 9-torsion coordinates and coherent Miller scalars, nine invariant descended sections and all81 descended products, N/lambda/rational/global coherent stack descent and original15/6/134/Work2 maps.','Actual retained degree72 phi and rigidification; characteristic0 etale kernel; period/NS equality alone would not identify the line bundle.','Characteristic3 invalidates etale descent; independently chosen deck scalars can fail the group law.',['theta-algebraic-cover-output-v1.json'],True)
+add('filtered-crystal','All four supplied AS3-to-A5/J7 crystalline maps fail the specified lift Hodge filtration, with certified nonzero block witnesses of valuations23/10. J7 maps fail cup similitude; source Fil1 is Lagrangian and equals kerF modulo3.','Different filtered/polarized/geometric maps or lifts, quotient polarization for A5, original95/delta7/Work2 comparisons and coherent finite-level PD/Nygaard/solid maps.','Tests use literal426 coefficient fields/maps and actual holomorphic source/target forms; completed Smith91/62 and precision98/75 are inputs, not new claims.','A different map or Hodge lift with zero lower-left block reopens the obstruction; these four finite-precision witnesses do not exclude every correspondence.',['filtered-crystal-output-v1.json'],True)
+add('moment','Actual arity8 operation overQ(g) has111 nonzero canonical values; all258 canonical differential identities pass, covering6^8 ordered inputs;74 nonzero obstruction values force a correction.','Arity9+, all-arity proof, integral/divided operations, g0 extension and actual Floer/brane/quilt/Novikov/physical-insertion comparison.','Exact unsuspended grading, signs and inherited contraction; no all-arity or integral transfer inferred.','Setting l8=0 fails the74 nonzero canonical obstruction cases.',['moment-arity8-output-v1.json'],True)
+add('moment-homotopy','The cohomologically perfect, chain-degenerate beta admits an actual first binary cyclic homotopy: C=S d_tensor,216 ordered checks,12 nonzero defects and10 correction entries.','Higher cyclic compatibility, a nondegenerate chain realization or derived cyclic structure, integral/divided comparison and actual categorical/Floer realization.','This corrects one binary cyclic identity on the actual complex; it does not contradict the prior strict nonzero-parameter cyclic obstruction.','Omitting S leaves12 nonzero cyclic defects; a full higher structure must satisfy its own subsequent obstruction equations.',['homotopy-cyclic-binary-output-v1.json'],True)
+add('cubic','For the generic seven-parameter boundary a4=-1/3+e, exact special quadrics have Hilbert polynomial3t^2+2t+1. Generic determinantal height and the regular quadric give the same polynomial, proving projective DVR flatness of the entire generic-boundary scheme.','Exceptional parameter discriminant and every nongeneric stratum, other charts, full eight-parameter family and actual original cochain/deRham/period marking.','The proof uses eventual graded torsion-freeness from equal generic/special Hilbert polynomials; expensive direct full ideal saturation was not completed.','A special parameter locus with changed determinantal height or Hilbert polynomial escapes this generic proof and requires a separate analysis.',['cubic-generic-boundary-output-v4.json'])
+add('mixed','A disjoint actual16-block slice, blocks8..15 and72..79, contains1184 of the9472 second generators and18944 degree6 multiples; all exact connected-component kernels are zero.','Remaining cross-block third and higher maps, coupled products/polarization, compact134/Work2, Picard0/Brauer and complete minimal resolution.','This is a changed bounded slice of the actual lower matrices, not the full third Betti number; the earlier9030 number is not this kernel dimension.','A relation involving an unselected block is outside the exclusion; a nonzero kernel on the selected exact matrix would falsify it.',['mixed-new-cross-block-output-v1.json'])
+add('support','On the actual original sextic, the literal u-to-minus-u involution has NS fixed rank9; all132 missing irreducible support classes are nonfixed. Thus none can use the invariant Q=u^2+q2,B=b3 ansatz.108 polynomial ideal matches and six branch pairs bind the action to the original catalogue.','Noninvariant paired Q2/B3 equations for a named132 support, coefficient field/place and NS identification; moving full144 family action and original134/18/84/Chow/Picard0/Brauer maps.','The426 split-conic pilot is on a different displayed sextic and remains a separate donor; no coordinate isomorphism or impossibility is assumed. General reconstruction survives on the actual surface with its actual census.','An invariant original132 NS class or failed literal ideal/action match would reject the ansatz exclusion; noninvariant equations can reopen the constructive search.',['support-involution-output-v1.json'])
+add('cm19','The actual lambda=-1 degree19 cyclic curve has an involution quotient W^2=(Z-2)(D19(Z)+6), a squarefree degree20 hyperelliptic genus9 donor. Exact rational maps pass m5,7,19; finite degree2 gives Jacobian pullback/norm[2] and twice the quotient polarization.','The quotient CM type and actual marked H1/CH2 correspondence to requested targets; further donor classes and original interface maps.','The order19 deck conjugates to its inverse and does not descend; the earlier rank1 Q(zeta19) factor exclusion remains valid.','A descended order19 action is rejected by the explicit conjugation relation; non-squarefree target polynomial would invalidate the stated genus.',['cm19-involution-quotient-output-v1.json'])
+add('cm15','The entire lambda/tensor/dual/Fourier/Pontryagin/translation/Pic0 construction language generated by the actual Picard bundle ch(E)=r-theta remains inQ[theta]; it cannot reach an exceptional codimension2 component. Changed ranks7,8,9 and exterior powers2,3,4 pass.','A non-tautological cycle/bundle input reaching four transcendentalH2 and eight211 supports; common surface/Weil phases and actual markedH1 maps.','Cohomological closure of this precise operation language only; no obstruction to arbitrary cycles or all bundles. Inherited Mukai provenance was not freshly re-read.','Adding a non-tautological class is outside the closure and reopens construction; an operation leaving Q[theta] within the stated language would falsify it.',['cm15-tautological-closure-output-v1.json'])
+add('cm11','Three actual non-Steinberg norm-one pairs onC11xC11 have nonidentity ordinary tame symbols; etale generic hyperelliptic pullback preserves them. They are nonzero but ramified K2 candidates.','Residue-cancelling non-Steinberg combinations and a nonzero unramified regulator, actual4T boundary,D preimages,55 cochain homotopies and original state comparison.','No mod2^n nonzero assertion after arbitrary field extension; ordinary K2 nonzero does not give the required unramified regulator.','Nonidentity tame residue rejects unramified admissibility; coherent cancellation without Steinberg-zero would reopen the next construction.',['cm11-nonsteinberg-output-v1.json'])
+add('conic','The original catalogue49/65 selected principal phases meet in exactly two simple points at t/z=-i sqrt2 andV=0. Exact cubed values satisfy X6+648; disjoint certified root balls prove equality without the large compositum; q difference has a double root and cubic difference a simple root.','Other54/72 and69/80 phase pairs, full14 pencil and original period/topology marking.','Literal surface V^2=t*z*(t^2-z^2)*(t^2-4z^2)-u^6 and actual selected places; nonzero u^2 gives two etale conic points even atV=0.','Overlapping root balls, nonzero exact cube residual or a different principal root would invalidate equality; infinity is explicitly excluded.',['conic-phase-certified-output-v1.json'])
+add('prym','The actual root C49 eight-observer recovers all six coordinates of the restricted-pairing radical, including the rank2 W subspace. The quotient by the full radical has a nondegenerate rank2 form; explicit rational reconstruction functionals are checked.','Original98/full integral inverse, original134/18/84/Work2 and Hodge comparison; root14 polarized closure is a new separately attributed operand, not a Hodge splitting.','Actual S8 restricted Gram rank2, radical dimension6; W is not the full radical and is not an observer kernel. A chosen rational complement is not canonical or integrally marked.','Discarding the new even-character observation returns the old kernel; substituting the K3NS receiver without a comparison is rejected.',['c49-consumer-output-v1.json'])
+peer={k:dict(x)for k,x in old['peer_comparisons'].items()if k in ['octic','c11','pd']}
+peer['octic']=dict(result='Root427 gives16 actual central ideals per seed, signed weights plus/minus1/16 and the full Jacobian class with holomorphic volume factor. Inherited curved relative existence remains.',remaining='Actual relative equations/extension choices, full projective integral Smith, original24/Pham and strict-transform Chow comparison.',evidence=[pin('campaign-code/theory427/root/octic-projected-ideals-output-v1.json')],independent_execution_credit=0)
+peer['pd']['result']='The new literal smooth AS3 maps fail their specified Hodge filters; they do not supply singular Witt/PD finite-level transition maps.'
+save('family-results-v1.json',dict(schema='Theory427GeometryDistinctFamilies-v1',families=F,peer_comparisons=peer,test_families=M,mathematical_families=len(F),automatic_promotions=0))
+def fr(k):return ref(D/'family-results-v1.json',('/families/'if k in F else'/peer_comparisons/')+k)
+records=[dict(**r,family_id=k,consumer_test_ordinals=[int(o)for o,ks in M.items()if k in ks],lane='geometry',semantic_executable=False,root_adoption_required=True)for k,r in F.items()]
+save('proposed-records-v1.json',dict(schema='Theory427GeometryDistinctProposedRecords-v1',records=records,forced_historical_wrappers=[],automatic_promotions=0,root_adjudicated=False))
+# Every old interface retains its full exact hypotheses and receives the applicable changed producer.
+oldsem=read('campaign-code/theory426/geometry/interface-family-comparisons-v1.json')['rows']
+assign={
+'same-nonzero-object-global-deformation':['conductor-resolution','theta'],
+'categorical-Floer-realization':['moment','moment-homotopy'],
+'CM11-ordered-target-and-regulator':['cm11'],
+'CM15-common-surface-and-Weil-input':['cm15'],
+'CM19-outside-census-proper-seed':['cm19'],
+'inverse-equations-and-compatible-Hodge-transport':['support','conic','prym'],
+'genus2-rigidified-stack-descent':['theta','conductor-resolution'],
+'Rees-nearby-integral-family':['cubic','filtered-crystal'],
+'finite-Nygaard-to-derived-solid':['filtered-crystal'],
+'prime-to-p-Milnor-versus-smooth-crystal':['filtered-crystal'],
+'cubic329-new-class-versus-bounded-plane-limit':['cubic'],
+'Fermat-SNC-compact-integral-marking':['support','conic','prym'],
+'integral-retained-splitting-and-descent':['theta','conductor-resolution','prym'],
+'Hermitian-Chow-numerical-and-target':['support','mixed'],
+'Kummer-collar-versus-compact-cycle':['prym','conic'],
+'geometric-Haar-retained-detail':['prym','theta'],
+'Nielsen-contact-metric-and-integral-gauge':['prym'],
+'integral-period-choice-entropy':['prym'],
+'poly-power-cup-and-coefficient-variance':['filtered-crystal','moment'],
+'CM7-Rees-proper-comparison':['filtered-crystal'],
+'higher-integral-chain-and-Postnikov':['moment','mixed']}
+sem=[]
+for i,r in enumerate(oldsem):
+ ks=assign.get(r['interface_family'],[])
+ msg=' '.join(F[k]['statement']+' Remaining exact producer: '+F[k]['remaining_operand']+' Guard: '+F[k]['guards'][0] for k in ks)
+ if not ks:msg='The changed geometry operands contain no receiver map satisfying the following original interface hypotheses: '+str(r['exact_original_hypotheses'])+'. The full original test remains pending. The previous receiver-local comparison remains applicable and is preserved below; no independent mathematical execution is credited for this propagation.'
+ sem.append(dict(interface_family=r['interface_family'],current_receiver_comparison=msg,exact_original_hypotheses=r['exact_original_hypotheses'],prior_comparison=ref('campaign-code/theory426/geometry/interface-family-comparisons-v1.json',f'/rows/{i}'),prior_comparison_text=r['current_receiver_comparison'],new_family_results=[fr(k)for k in ks],completed_operand_qualifications=r['completed_operand_qualifications'],independent_execution_credit=0,full_parent_closed=False,automatic_promotions=0))
+save('interface-family-comparisons-v1.json',dict(rows=sem,automatic_promotions=0));si={r['interface_family']:i for i,r in enumerate(sem)}
+overlay=read('campaign-code/theory425/review-continuity-semantic/all2272-literal-applicability-overlay-v3.json')['rows'];oi={x['facet_id']:x for x in overlay};literal=[]
+for x in v['literal_obligations']:
+ b=resolve(x['current_binding']);resolve(x['current_routing']);q=resolve(x['exact_original_question']);c=resolve(x['exact_original_completion']);fam=oi[x['facet_id']]['interface_family'];ks=list(dict.fromkeys(k for o in x['selected_producer_ordinals']for k in M[str(o)]))
+ literal.append(dict(**x,exact_original_question_text=q,exact_original_completion_text=c,current_receiver_interface_family=fam,current_family_comparison=ref(D/'interface-family-comparisons-v1.json',f'/rows/{si[fam]}'),current_geometry_family_operands=[fr(k)for k in ks],current_qualified_producer_precedence=b.get('current_operative_qualification'),full_original_predicate_executed=False,full_original_predicate_closed=False,independent_execution_credit=0))
+save('literal-binding-passes-v1.json.gz',dict(rows=literal,automatic_promotions=0,root_adjudicated=False))
+per=[]
+for i,t in enumerate(tests):
+ o=t['ordinal'];ks=M[str(o)];cur=next(x for x in v['tests']if x['ordinal']==o)
+ per.append(dict(ordinal=o,exact_full_test=ref(D/'materialized-tests-v1.json.gz',f'/{i}'),full_original_question=t['test'],family_ids=ks,family_results=[fr(k)for k in ks],current_proposed_statement=' '.join(F[k]['statement']if k in F else peer[k]['result']for k in ks),specific_remaining_producers=[F[k]['remaining_operand']if k in F else peer[k]['remaining']for k in ks],specific_falsifiers=[F[k]['falsifier']for k in ks if k in F],inherited_missing_registered_producer=t['missing_registered_producer'],current_opening_summary=cur,completed_input=t.get('current_completed_scoped_input'),all_current_qualifications_preserved=True,whole_original_predicate_closed=False,independent_execution_credit=0))
+save('per-test-passes-v1.json.gz',dict(rows=per,automatic_promotions=0))
+for name,key in [('source-consumer-passes','current_source_consumers'),('discovery-consumer-passes','current_discovery_consumers'),('discussion-consumer-passes','current_discussion_consumers')]:
+ rows=[]
+ for x in v[key]:
+  r=resolve(x['current']);o=x['consumer_test_ordinal']
+  if 'exact_source'in x:resolve(x['exact_source'])
+  if 'exact_question'in x:resolve(x['exact_question'])
+  rows.append(dict(**x,full_current_consumer_text=r,current_family_results=[fr(k)for k in M[str(o)]],receiver_local_remaining_producers=[F[k]['remaining_operand']if k in F else peer[k]['remaining']for k in M[str(o)]],full_original_predicate_closed=False,source_execution_credit=0,independent_execution_credit=0))
+ save(name+'-v1.json.gz',dict(rows=rows,automatic_promotions=0,root_adjudicated=False))
+# Preserve all46 original source action hypotheses. Their literal full actions remain pending.
+s46=read('campaign-code/theory426/geometry/original46-applicability-v1.json')['rows'];srows=[]
+s46map={'G0':['cubic'],'G1':['support','conic'],'G2':['cubic','theta'],'G3':['filtered-crystal'],'G4':['cm15'],'G5':['moment','moment-homotopy'],'G6':['support','prym'],'G7':['cubic','filtered-crystal'],'G8':['theta','conductor-resolution'],'G9':['mixed','support'],'G10':['support','conic'],'G11':['cm19'],'I0':['moment'],'I2':['filtered-crystal'],'I3':['filtered-crystal','moment'],'I7':['moment'],'I8':['filtered-crystal'],'I9':['filtered-crystal'],'I16':['moment'],'I17':['moment'],'I19':['moment'],'I20':['prym']}
+for i,r in enumerate(s46):
+ srows.append(dict(**r,current427_geometry_scope=ref(D/'family-results-v1.json','/families'),current_comparison=(' '.join(F[k]['statement']+' Exact remaining original producer: '+F[k]['remaining_operand']+' Guard: '+F[k]['guards'][0]for k in s46map[r['id']])if r['id']in s46map else 'No changed geometry producer has the receiver hypotheses required by '+str(r['literal_source_hypotheses'])+'. The exact original source action and its assigned lane remain pending; '+str(r['registered_producer_obligation'])),prior426_application=ref('campaign-code/theory426/geometry/original46-applicability-v1.json',f'/rows/{i}')))
+save('original46-applicability-v1.json',dict(rows=srows,source_actions=46,automatic_promotions=0))
+completed=read(v['completed_scoped_operands']['path']);save('completed-input-precedence-v1.json',dict(full_original=v['completed_scoped_operands'],rows=completed['rows'],new_execution_credit=0,stale_missing_prose_not_reasserted=True,all_broader_originals_remain_open=True,automatic_promotions=0))
+# Exact append-only historical correction; no historical bytes or mathematical source are rewritten.
+supportords=[int(o)for o,ks in M.items()if 'support'in ks];litimpact=[dict(facet_id=x['facet_id'],binding_index=x['binding_index'],all_context_indices=x['all_context_indices'],impacted_producer_test_ordinals=sorted(set(x['selected_producer_ordinals'])&set(supportords)),exact_current_binding=x['current_binding'])for x in v['literal_obligations']if set(x['selected_producer_ordinals'])&set(supportords)]
+watch={key:[x for x in v[key]if x['consumer_test_ordinal']in supportords]for key in ['current_source_consumers','current_discovery_consumers','current_discussion_consumers']}
+qual=read(v['all846_current_qualifications']['path']);qr=qual.get('rows',qual.get('qualifications',[]));qimpact=[]
+for i,r in enumerate(qr):
+ if 't426-geometry-support'in json.dumps(r):qimpact.append(dict(index=i,exact_record=ref(v['all846_current_qualifications']['path'],('/rows/'if 'rows'in qual else'/qualifications/')+str(i))))
+qualification=dict(schema='Theory427AppendOnlyHistoricalSupportReceiverQualification-v1',status='RECEIVER-CORRECTION-ADVISORY',historical_record_id='t426-geometry-support',exact_root_admitted_record=ref('campaign-code/theory426/root/selected-records-input-v2.json','/records/20'),historical_advisory_record=ref('campaign-code/theory426/geometry/family-results-v1.json','/families/support'),historical_statement=old['families']['support']['statement'],historical_pilot=pin('campaign-code/theory426/geometry/probe_support_reconstruction_v1.py'),historical_pilot_output=pin('campaign-code/theory426/geometry/support-reconstruction-output-v1.json'),historical_derivation=dict(**pin('campaign-code/theory426/geometry/geometry-derivations-v1.md'),anchor='Section6, Degree bounds for the132 actual K3 supports'),historical_displayed_surface='V^2=t^5*z-(10/9)*t^3*z^3+(1/9)*t*z^5-u^6',actual_catalog_surface='V^2=t*z*(t^2-z^2)*(t^2-4*z^2)-u^6',actual_surface_equation_producer=pin('campaign-code/theory406/root/marking/probe_conic_residue_v1.py'),actual_catalog=pin('campaign-code/theory409/root/marking/integral-cycle-catalog-v1.json'),actual132_class_producer=pin('campaign-code/theory422/geometry/catalog-orbit-class-producers-v1.json'),actual_census=pin('campaign-code/theory425/geometry/orbit-irreducibility-output-v1.json'),survives='The abstract Q2/B3 criterion, isolated reduced Hilbert point argument and field-degree bound apply to the actual original surface using its own admitted132 classes and1620 census. Generic restriction-map controls survive as abstract linear algebra.',qualified='The specific426 split-conic pilot belongs only to its separately named displayed donor sextic. Its coefficients and place do not solve an original132 support. No Moebius/marked transport was supplied; no isomorphism or nonisomorphism is claimed.',remaining='Solve a named original132 support on the actual catalog surface and certify its field/place/NS label, or produce an explicit marked transport for the donor before any transfer.',impacted_test_ordinals=supportords,impacted_literal_watchers=litimpact,impacted_consumer_watchers=watch,impacted_current_qualification_rows=qimpact,all_original132_support_coefficients_pending=True,history_rewritten=False,automatic_promotions=0,root_adjudicated=False)
+save('historical-support-receiver-qualification-v1.json.gz',qualification)
+coverage=dict(schema='Theory427GeometryCompleteAdvisoryCoverage-v1',status='PASS-REFERENCE-AND-INTERFACE-COVERAGE',tests=len(tests),ordinals=ords,distinct_mathematical_families=len(F),literal_bindings=len(literal),source_consumers=len(v['current_source_consumers']),discovery_consumers=len(v['current_discovery_consumers']),current_discussion_consumers=len(v['current_discussion_consumers']),source46_actions=len(srows),interface_families=len(sem),completed_operands=len(completed['rows']),current_qualifications=846,current_qualification_manifest=v['all846_current_qualifications'],all_original_predicates_preserved=True,new_broad_parent_closures=0,reference_count=len(checked),resolved_references=[dict(path=p,json_pointer=q,body_sha256=h)for(p,q),h in checked.items()],opening_view=pin(vpath),complete_literal_variants=v['current_complete_inputs']['complete_literal_variants'],current_qualification_precedence=v['current_qualification_precedence'],root_adjudicated=False,automatic_promotions=0)
+assert [coverage[k]for k in ['tests','literal_bindings','source_consumers','discovery_consumers','current_discussion_consumers','completed_operands']]==[26,1028,764,2754,38,42]
+save('continuity-coverage-v1.json',coverage)
+print(json.dumps({k:coverage[k]for k in ['tests','literal_bindings','source_consumers','discovery_consumers','current_discussion_consumers','completed_operands','reference_count']}))

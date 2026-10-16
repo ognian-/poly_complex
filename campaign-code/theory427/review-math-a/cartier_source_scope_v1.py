@@ -1,0 +1,12 @@
+"""Exact general-field hostile for the pinned source's K-linearity wording."""
+from sage.all import *
+from pathlib import Path
+import hashlib,json
+D=Path(__file__).resolve().parent;ROOT=D.parents[2]
+p=ROOT/'../poly-assist/sources/arxiv/2609.34819/source/2026-DeRhamCohomology.tex'
+F=GF(9,'theta');theta=F.gen();assert theta**3!=theta
+# For class x^2 dx over F9, the source formula sends theta*dx to
+# theta^3*x^2 dx, contradicting ordinary F9-linearity.
+prime=all(a**3==a for a in GF(3));assert prime
+out={'status':'PASS-EXACT-SOURCE-SCOPE-HOSTILE','source':{'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'anchor':'lines412-443, Proposition [De Rham Cohomology of Polynomial Rings], part(c), formula and faithfully-flat proof'},'source_claim_under_test':'Phi:Omega_P^m -> H_dR^m(P) is K-linear for arbitrary char(K)=p>0 with coefficients raised to p','finite_field_hostile':{'field':'F9','theta':str(theta),'theta_cubed':str(theta**3),'linear_defect':str(theta**3-theta),'formula':'Phi(theta dx)-theta Phi(dx)=(theta^3-theta)[x^2 dx] !=0'},'nonperfect_guard':'Over K=F3(t), the same untwisted formula cannot hit t[x^2 dx], because its coefficient would require a cube root of t in K. Frobenius twisting/relative formulation must be supplied before an ordinary K-linear isomorphism is asserted.','harmless_current_qualification':'The427 receiver has coefficient field F3, where Frobenius on coefficients is identity; the singular quotient rank9/kernel18 is computed directly and no smooth-theorem transport is claimed. Polynomial t is an algebra generator, not an unnoticed scalar-field extension.','pending_question':{'status':'pending-source-hypothesis-question','question':'What exact Frobenius-twisted or semilinear source statement supports transport to each intended coefficient field/transition, and which original crystalline/Witt consumers require it?','consumer_tests':[26,27,42,43,48,49],'completion_test':'Record corrected source hypothesis/formulation and exact coefficient-transition receiver check before any general-field Cartier or Witt/crystalline promotion.','reopening_conditions':['coefficient field beyondF3/Fp','claimed ordinary K-linear inverse Cartier','nonperfect source/target field','Witt/crystalline coefficient transition depending on this source']},'automatic_promotions':0}
+(D/'cartier-source-scope-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS exact F9 source-linearity hostile; currentF3 harmless')

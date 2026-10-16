@@ -11160,3 +11160,37 @@ corpus and trajectory lanes ran; all15 broad gates remain open and training
 ESS remains0. Theory420 is campaign3/5. Search execution, official conservation,
 clean closure and remote equality retain separate evidence gates; the enclosing
 goal remains active.
+
+## Theory423 — actual periods and octic boundary specialization
+
+The [Theory423 synthesis](theory423-synthesis-v1.md) extends the completed
+[Theory422 frontier](theory422-synthesis-v1.md) with actual closed C49 lifts,
+two certified geometric periods, partial integral intersections and explicit
+branch monodromies. These now support a full98-cycle cut-polygon target and
+actual configuration-space and Haar-detail constructions. Original18/84/134
+marking and the literal K3/octic Haar adapter remain guarded obligations.
+
+The octic line crosses its selected first singular boundary with explicit
+horizontal and cone ideals, stable tails, multiplicity12 vertical pieces and
+degree896 balance. Nonunit monodromy and Hodge dimensions are computed;
+the unit extension, original24/Pham marking and Chow comparisons remain.
+The central type(1,9) divisor also supplies an actual projective conductor
+threefold, while section equations and original categorical comparison remain.
+
+Signed22 integral H4, moment l5, full9472 syzygies, the degree192 conic field,
+Work2 sectors, nonlocal building boundary kernels, Gamma checkers and
+crystalline/Witt constructions advance their exact receivers. Publication
+adds89 scoped records and five checked services, bringing the written library
+to3821 records and the service registry to308. Native436/443 is unchanged.
+Current metadata projections preserve historical evidence and guards.
+
+The [complete unopened Theory424 scope](next-campaign-after-theory423-v1.md)
+retains2272 pending compound bindings,557 facets,63 parents,158 completed
+inputs,5353 contexts and54 discussion consumers. It carries1174 discovery
+identities/6687 consumers and184 sources/1340 applications. Two scoped
+disjunctive discovery producers close; all broader comparison consumers remain.
+Fresh blind/conditioned halo, literature/adapter/surprise and trajectory lanes
+ran with no broad gate or automatic promotion. Source implementation is28.20%
+of estimated substantive effort including independent review. Operational
+publication, official checks and actual clean remote closure have separate
+receipts; this roadmap records no authorization to open424.

@@ -1,0 +1,104 @@
+--- campaign-code/theory421/publication-engineering/prepare_closure_inputs_v4.py
++++ campaign-code/theory421/publication-engineering/prepare_closure_inputs_v5.py
+@@ -16,6 +16,7 @@
+ sys.path.insert(0,str(R/'campaign-code/theory421/publication-prep'))
+ sys.path.insert(0,str(E))
+ from compact_questions_v1 import context_inventory
++from successor_frontier_input_v1 import successor_frontier_path
+ from derive_context_counts_v1 import derive_counts
+ from finish_campaign_v7 import qualified_coverage_counts, public_review_counts, checked_pin_tree
+ 
+@@ -87,7 +88,7 @@
+     decision_ref=read(D+'publication-contract-v1.json')['root_publication_decisions'];decision=read(decision_ref['path']);effort=decision['effort_audit'];need(pin(effort['path'])==effort,'Exact current effort audit changed')
+     selected_path=read(D+'input-versions-v1.json')['inputs']['selected_records']['path']
+     need(pin(decision['continuity_independent_validation']['path'])==decision['continuity_independent_validation'],'Current independent continuity validation changed')
+-    paths=['theory421-scoped-math-publication-v1.json','theory421-work-evidence-manifest-v1.json','planning/after-theory421/scope-v1.json',D+'successor-test-portfolio-v1.json',D+'record-assembly-input-v1.json',selected_path,D+'mathematical-adjudication-v1.md',D+'successor-primary-frontier-v1.txt',decision['current_producer_precedence']['path'],effort['path'],decision['continuity_independent_validation']['path']]
++    paths=['theory421-scoped-math-publication-v1.json','theory421-work-evidence-manifest-v1.json','planning/after-theory421/scope-v1.json',D+'successor-test-portfolio-v1.json',D+'record-assembly-input-v1.json',selected_path,D+'mathematical-adjudication-v1.md',successor_frontier_path(),decision['current_producer_precedence']['path'],effort['path'],decision['continuity_independent_validation']['path']]
+     need(all((R/p).is_file() for p in paths),'Actual publication/successor missing; no documentary proposal produced')
+     pub=read(paths[0]);successor=read(paths[2]);portfolio=read(paths[3]);assembly=read(paths[4]);selected=read(paths[5])
+     need(successor['successor_campaign']==422 and successor['successor_opened'] is False and successor['goal_complete'] is False,'Successor is not unopened422')
+@@ -107,7 +108,7 @@
+     outputs=[]
+     for dest,value in dests.items():
+         b=encoded(value,dest);need(len(b)<100_000_000,'Proposal exceeds100MB')
+-        stage=P+'closure-input-proposals-v1/'+dest
++        stage=P+'closure-input-proposals-v2/'+dest
+         write_owned(stage,b)
+         outputs.append(dict(staged=pin(stage),destination=dest,expected=proposed_pin(dest,value)))
+     manifest=dict(schema='Theory421ClosureInputProposal-v1',stage=a.stage,status='PREPARED-ADVISORY',root_adjudicated=False,automatic_promotions=0,inputs=inputs,outputs=outputs,checks=checks,root_installation_required=True,public_or_official_status_fabricated=False,current_pointer_policy='Use finish_campaign_v7 prepare-closure only after successful validation; no parallel pointer mutation is supplied.')
+--- campaign-code/theory421/publication-prep/finalize_continuity_v3.py
++++ campaign-code/theory421/publication-prep/finalize_continuity_v3.py
+@@ -1,6 +1,7 @@
+ from campaign_context_v2 import load_baseline, execution_scope_path
+ """Root-reviewed complete continuity finalization; conservative residual reuse."""
+ from pathlib import Path
++from successor_frontier_input_v1 import successor_frontier_path
+ from hashlib import sha256
+ import json,re
+ import sys
+@@ -45,10 +46,10 @@
+ assert set(residual_targets)=={r['id'] for r in records}
+ coverage='campaign-code/theory421/root/complete-receiver-coverage-v1.json.gz'; cp=pin(coverage); cv=read(coverage)
+ assert cv['root_adjudicated'] and cv['bindings']==opening_binding_count
+-for path in ['campaign-code/theory421/root/continuity-change-reason-v1.txt','campaign-code/theory421/root/successor-primary-frontier-v1.txt','theory421-source-context-manifest-v1.json','theory421-search-manual-v1.md','theory421-search-current-v1.json','theory421-discovery-backlog-v1.json','theory421-scoped-math-publication-v1.json',input_path('local_debt_lifecycle'),input_path('residual_handoff')]:
++for path in ['campaign-code/theory421/root/continuity-change-reason-v1.txt',successor_frontier_path(),'theory421-source-context-manifest-v1.json','theory421-search-manual-v1.md','theory421-search-current-v1.json','theory421-discovery-backlog-v1.json','theory421-scoped-math-publication-v1.json',input_path('local_debt_lifecycle'),input_path('residual_handoff')]:
+     assert exists(path),path
+ assert (R/'campaign-code/theory421/root/continuity-change-reason-v1.txt').read_text().strip()
+-assert (R/'campaign-code/theory421/root/successor-primary-frontier-v1.txt').read_text().strip()
++assert (R/successor_frontier_path()).read_text().strip()
+ baseline=load_baseline()
+ assert cv['source_actions']==baseline['counts']['source_actions']
+ def validate_source_review_role(contract, coverage, selected_ref, source_manifest, read_input, pin_input):
+@@ -129,7 +130,7 @@
+ draft['enclosing_goal_completion_requires_aggregate_review'] = True
+ draft['theory421_root_input_versions']=pin('campaign-code/theory421/root/input-versions-v1.json')
+ draft['local_debt_lifecycle']=pin(input_path('local_debt_lifecycle'));draft['complete_theory421_record_catalog']=[pin(p) for p in catalog_paths];draft['actual_theory421_complete_receiver_review']=cp
+-draft['primary_frontier']=(R/'campaign-code/theory421/root/successor-primary-frontier-v1.txt').read_text().strip()
++draft['primary_frontier']=(R/successor_frontier_path()).read_text().strip()
+ assert draft['primary_frontier']
+ portfolio_path=input_path('successor_portfolio')
+ portfolio=read(portfolio_path);assert portfolio['root_adjudicated'] is True and portfolio['automatic_promotions']==0
+--- /dev/null
++++ campaign-code/theory421/publication-prep/successor_frontier_input_v1.py
+@@ -0,0 +1,12 @@
++"""Resolve the exact root-admitted current successor frontier without version guessing."""
++import re
++from publication_io_v1 import read,pin,require
++CONTRACT='campaign-code/theory421/root/publication-contract-v1.json'
++def successor_frontier_path():
++ contract=read(CONTRACT);require(contract['root_adjudicated']is True and contract['automatic_promotions']==0,'Root publication contract required')
++ dref=contract['root_publication_decisions'];require(pin(dref['path'])==dref,'Root decisions changed')
++ decision=read(dref['path']);require(decision['root_adjudicated']is True and decision['adjudicated_by']=='root'and decision['automatic_promotions']==0,'Exact root decision authority')
++ ref=decision['successor_primary_frontier'];require(type(ref)is dict and set(ref)=={'path','bytes','sha256'},'Exact successor frontier pin required')
++ require(re.fullmatch(r'campaign-code/theory421/root/successor-primary-frontier-v[1-9][0-9]*\.txt',ref['path'])is not None,'Wrong successor frontier role/version')
++ require(pin(ref['path'])==ref,'Successor frontier changed')
++ return ref['path']
+--- campaign-code/theory421/publication-prep/preflight_v3.py
++++ campaign-code/theory421/publication-prep/preflight_v3.py
+@@ -13,6 +13,7 @@
+ from root_contract_v1 import CONTRACT, STEMS, contract_input_path
+ from native_admission_v5 import validate_native
+ from compact_questions_v1 import current_contexts, resolve_questions
++from successor_frontier_input_v1 import successor_frontier_path
+ from publication_evidence_v2 import ADOPTION,load_adoption
+ 
+ D = 'campaign-code/theory421/'
+@@ -25,7 +26,7 @@
+     D+'root/manual-input-v2.md',
+     ADOPTION,
+     D+'root/blind-publication-adjudication-v1.json', D+'root/continuity-change-reason-v1.txt',
+-    D+'root/successor-primary-frontier-v1.txt']
++    ]
+ 
+ 
+ def required_paths(guidance=False):
+@@ -47,7 +48,8 @@
+         adopted=read(ADOPTION) if guidance else load_adoption(read,pin)
+         evidence=[ref['path']for ref in adopted['roles'].values()]
+     blind=[blind_packet_path(),BLIND_NAMESPACE] if exists(D+'root/blind-publication-adjudication-v1.json') else []
+-    return REQUIRED + mapped + decisions + evidence + blind
++    frontier=[successor_frontier_path()]if exists(CONTRACT)else[D+'root/successor-primary-frontier-v2.txt']
++    return REQUIRED + mapped + decisions + evidence + blind + frontier
+ 
+ 
+ def reference_path(path, reference_base=None):

@@ -1,0 +1,128 @@
+--- campaign-code/theory421/publication-engineering/assemble_authorized_inputs_v5.py
++++ campaign-code/theory421/publication-engineering/assemble_authorized_inputs_v6.py
+@@ -191,7 +191,7 @@
+   known={x['record_id']for x in q['qualifications']}
+   for item in extra['qualifications']:
+    prior_item=next((r for r in q['qualifications'] if r['record_id']==item['record_id']),None)
+-   if prior_item is not None: validate_cumulative_qualification(prior_item,item)
++   if prior_item is not None: validate_cumulative_qualification(prior_item,item,p.read,p.check)
+    authority(item,'Historical qualification');need(item['native_execution']is False,'Erratum cannot add native authority')
+    for evidence in item['evidence']:p.check(evidence)
+    historical=p.read(item['historical_record_manifest']['path']);p.check(item['historical_record_manifest'])
+@@ -215,7 +215,7 @@
+  p.write(H+'coordinate-specs-v1.json',dict(schema='Theory421CoordinateSpecifications-v1',root_adjudicated=True,automatic_promotions=0,coordinates=coords))
+  p.write(H+'publication-contract-v1.json',dict(root_adjudicated=True,automatic_promotions=0,record_count=len(rows),coordinate_count=len(coords),work_count=len(groups),first_work_number=first,new_checked_services=d['new_checked_services'],new_native_rules=d['new_native_rules'],new_native_interfaces=d['new_native_interfaces'],**({'native_composition_admission':d['native_composition_admission']}if d['new_native_rules']or d['new_native_interfaces']else{}),new_exact_local_discharges=d['new_exact_local_discharges'],new_whole_binding_closures=d['new_whole_binding_closures'],binding_completion_admission=d.get('binding_completion_admission'),root_publication_decisions=p.pin(p.decisions_path),publication_evidence_adoption=p.pin(ADOPTION),current_historical_pending_records=p.read(p.capture['previous_publication']['path'])['cumulative_pending'],scoped_math_admission=p.pin(H+'scoped-math-admission-v1.json'),reviewed_record_qualifications=p.pin(H+'reviewed-record-receiver-qualifications-v1.json'),mathematical_adjudication=p.math_ref(),coordinate_specification=p.pin(H+'coordinate-specs-v1.json')))
+ 
+-def validate_cumulative_qualification(prior,item):
++def validate_cumulative_qualification(prior,item,read=None,check=None):
+  """Explicit current projection; immutable prior record and every guard retained."""
+  need(item.get('previous_qualification')==prior,'Cumulative qualification must retain complete prior object')
+  need(item.get('previous_qualification_sha256')==sha256(canonical(prior)).hexdigest(),'Cumulative qualification prior digest differs')
+@@ -226,8 +226,29 @@
+  for field in ('current_guards','evidence'):
+   need(item[field][:len(prior[field])]==prior[field],'Prior guards/evidence prefix changed: '+field)
+  need(len(item['current_guards'])>len(prior['current_guards']),'Cumulative qualification needs new guard')
++ projected_fields=set()
++ projection=item.get('current_receiver_projection')
++ if projection is not None:
++  need(read is not None and check is not None,'Explicit current projection requires pinned reader')
++  need(projection['automatic_promotions']==0 and projection['root_admission_required']is False and projection['root_adjudicated']is True,'Projection requires explicit root admission')
++  ref=projection['selected_record'];check(ref['manifest']);selected=read(ref['manifest']['path'])
++  need(selected['root_adjudicated']is True and selected['automatic_promotions']==0,'Current selected root authority required')
++  match=re.fullmatch(r'/records/([0-9]+)',ref['json_pointer']);need(match is not None,'Exact selected record pointer required')
++  row=selected['records'][int(match[1])];need(row['id']==projection['record_id']and row['root_adjudicated']is True,'Current selected identity/authority')
++  for field,source in [('current_actual_receiver','actual_receiver'),('current_remaining_operand','remaining_operand'),('current_next_exact_test','next_exact_test')]:
++   need(item[field]==row[source],'Current qualification is not exact selected field: '+field);projected_fields.add(field)
++  need(item['current_statement']==prior['current_statement']+' Current Theory421 successor qualification: '+row['statement'],'Exact current statement append required')
++  chain=projection['ancestor_chain'];need(chain and chain[0]==ref,'Explicit current-to-historical ancestry required')
++  cursor=row
++  for link in chain[1:]:
++   need(cursor.get('current_receiver_ref')==link,'Receiver ancestry link differs');check(link['manifest']);packet=read(link['manifest']['path']);cursor=packet
++   for key in link['json_pointer'].strip('/').split('/'):cursor=cursor[int(key)]if type(cursor)is list else cursor[key]
++  need(cursor['id']==prior['record_id']and sha256(canonical(cursor)).hexdigest()==prior['historical_record_sha256'],'Ancestry does not terminate at the exact original historical row')
++  for field in ('qualification_revision_reason','qualification_precedence'):
++   if field in prior:need(item[field].startswith(prior[field]+' '),'Prior explicit qualification reason/precedence prefix changed')
++  projected_fields|={'current_receiver_projection','qualification_revision_reason','qualification_precedence'}
+  for key,value in prior.items():
+-  if key not in ('current_statement','current_guards','evidence','previous_qualification','previous_qualification_sha256'):
++  if key not in {'current_statement','current_guards','evidence','previous_qualification','previous_qualification_sha256'}|projected_fields:
+    need(item.get(key)==value,'Unrelated prior qualification field changed: '+key)
+  return True
+ 
+--- campaign-code/theory421/publication-engineering/prepare_closure_inputs_v5.py
++++ campaign-code/theory421/publication-engineering/prepare_closure_inputs_v6.py
+@@ -18,7 +18,7 @@
+ from compact_questions_v1 import context_inventory
+ from successor_frontier_input_v1 import successor_frontier_path
+ from derive_context_counts_v1 import derive_counts
+-from finish_campaign_v7 import qualified_coverage_counts, public_review_counts, checked_pin_tree
++from finish_campaign_v8 import qualified_coverage_counts, public_review_counts, checked_pin_tree
+ 
+ def raw(p):return (R/p).read_bytes()
+ def read(p):
+@@ -55,7 +55,7 @@
+     qc=dict(cov,**corrected)
+     qc.update(root_adoption_required=False,original_coverage=pin(D+'complete-receiver-coverage-v1.json.gz'),count_header_semantics='active_contexts and completed_input_contexts describe the opening investigation partition; successor counts are separate explicit fields. Row values are unchanged.',inherited_completed_contexts=c['inherited_completed_contexts'],newly_completed_contexts=c['new_completed_contexts'],opening_investigation_bindings=c['opening_investigated_bindings'],opening_investigation_contexts=c['opening_investigated_contexts'],completed_local_bindings=c['successor_completed_bindings'],successor_completed_contexts=c['successor_completed_contexts'],successor_pending_bindings=c['successor_pending_bindings'],successor_pending_contexts=c['successor_active_contexts'])
+     qp=D+'complete-receiver-coverage-v2.json.gz'
+-    q=dict(schema='Theory421CoverageCountSemanticsQualification-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,status='PASS',all_rows_and_mathematical_claims_unchanged=True,root_adoption_status_qualified=True,coverage=pin(D+'complete-receiver-coverage-v1.json.gz'),qualified_coverage=proposed_pin(qp,qc),historical_context_inventory=scope['complete_inputs']['historical_contexts'],discussion_context_addendum=hist['discussion_context_addendum'],opening_operative_view=scope['operative_binding_view'],local_debt_lifecycle=life_ref,binding_completion_admission=admission_ref,original_investigation_header=old,qualified_investigation_header=corrected,header_correction_required=old!=corrected,derived_counts=c,qualified_helper=pin(P+'finish_campaign_v7.py'))
++    q=dict(schema='Theory421CoverageCountSemanticsQualification-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,status='PASS',all_rows_and_mathematical_claims_unchanged=True,root_adoption_status_qualified=True,coverage=pin(D+'complete-receiver-coverage-v1.json.gz'),qualified_coverage=proposed_pin(qp,qc),historical_context_inventory=scope['complete_inputs']['historical_contexts'],discussion_context_addendum=hist['discussion_context_addendum'],opening_operative_view=scope['operative_binding_view'],local_debt_lifecycle=life_ref,binding_completion_admission=admission_ref,original_investigation_header=old,qualified_investigation_header=corrected,header_correction_required=old!=corrected,derived_counts=c,qualified_helper=pin(P+'finish_campaign_v8.py'))
+     mapping={'historical_contexts':'historical_contexts','completed_contexts':'successor_completed_contexts','completed_local_bindings':'successor_completed_bindings','inherited_completed_contexts':'inherited_completed_contexts','newly_completed_binding_count':'new_completed_bindings','newly_completed_contexts':'new_completed_contexts','opening_investigation_bindings':'opening_investigated_bindings','opening_investigation_contexts':'opening_investigated_contexts','successor_pending_bindings':'successor_pending_bindings','successor_pending_contexts':'successor_active_contexts'}
+     q.update({k:c[v] for k,v in mapping.items()})
+     need(qualified_coverage_counts(q,cov,qc,hist,opening,life,admission)==c,'Operational count qualification rejected')
+@@ -64,7 +64,7 @@
+         try:qualified_coverage_counts(attack,cov,qc,hist,opening,life,admission)
+         except ValueError:pass
+         else:raise ValueError('Count validator accepted hostile '+field)
+-    inputs=[pin(D+'execution-scope-v1.json'),pin(D+'complete-receiver-coverage-v1.json.gz'),pin(D+'publication-contract-v1.json'),decision_ref,pin(D+'input-versions-v1.json'),life_ref,pin(P+'finish_campaign_v7.py'),pin(P+'derive_context_counts_v1.py')]
++    inputs=[pin(D+'execution-scope-v1.json'),pin(D+'complete-receiver-coverage-v1.json.gz'),pin(D+'publication-contract-v1.json'),decision_ref,pin(D+'input-versions-v1.json'),life_ref,pin(P+'finish_campaign_v8.py'),pin(P+'derive_context_counts_v1.py')]
+     return {qp:qc,D+'count-semantics-qualification-v1.json':q},inputs,dict(actual_counts=c,operational_validator='PASS',hostile_count_changes_rejected=3,mathematical_rows_unchanged=qc['rows']==cov['rows'])
+ 
+ def public():
+@@ -88,7 +88,7 @@
+     decision_ref=read(D+'publication-contract-v1.json')['root_publication_decisions'];decision=read(decision_ref['path']);effort=decision['effort_audit'];need(pin(effort['path'])==effort,'Exact current effort audit changed')
+     selected_path=read(D+'input-versions-v1.json')['inputs']['selected_records']['path']
+     need(pin(decision['continuity_independent_validation']['path'])==decision['continuity_independent_validation'],'Current independent continuity validation changed')
+-    paths=['theory421-scoped-math-publication-v1.json','theory421-work-evidence-manifest-v1.json','planning/after-theory421/scope-v1.json',D+'successor-test-portfolio-v1.json',D+'record-assembly-input-v1.json',selected_path,D+'mathematical-adjudication-v1.md',successor_frontier_path(),decision['current_producer_precedence']['path'],effort['path'],decision['continuity_independent_validation']['path']]
++    paths=['theory421-scoped-math-publication-v1.json','theory421-work-evidence-manifest-v1.json','planning/after-theory421/scope-v1.json',D+'successor-test-portfolio-v1.json',D+'record-assembly-input-v1.json',selected_path,decision['mathematical_adjudication']['path'],successor_frontier_path(),decision['current_producer_precedence']['path'],effort['path'],decision['continuity_independent_validation']['path']]
+     need(all((R/p).is_file() for p in paths),'Actual publication/successor missing; no documentary proposal produced')
+     pub=read(paths[0]);successor=read(paths[2]);portfolio=read(paths[3]);assembly=read(paths[4]);selected=read(paths[5])
+     need(successor['successor_campaign']==422 and successor['successor_opened'] is False and successor['goal_complete'] is False,'Successor is not unopened422')
+--- campaign-code/theory421/publication-engineering/finish_campaign_v7.py
++++ campaign-code/theory421/publication-engineering/finish_campaign_v8.py
+@@ -14,7 +14,8 @@
+ BASELINE='theory421-baseline.json';VALIDATION='theory421-validation-v1.json'
+ SUCCESSOR='planning/after-theory421/scope-v1.json'
+ PUBLIC='campaign-code/theory421/review-publication-final/review-v1.json'
+-LOCAL_REVIEW='campaign-code/theory421/review-continuity-independent/local-binding-review-v1.json'
++LOCAL_REVIEW='campaign-code/theory421/review-publication/local-binding-review-v1.json'
++SCHEMA_REVIEW='campaign-code/theory421/review-publication/closure-schema-review-v1.json'
+ CAP=100_000_000
+ sys.path.insert(0,str(R/'campaign-code/theory421/publication-prep'))
+ from campaign_context_v2 import load_baseline, load_capture,validate_baseline,read_pinned
+@@ -296,7 +297,7 @@
+  lifecycle=read(role('local_debt_lifecycle'));con=read(D+'continuity-conservation-v1.json');closure=read(D+'official-closure-check-v1.json');successcheck=read(D+'official-successor-check-v1.json');local=read(D+'local-binding-completion-v1.json');review_path=independent_review_path(contract,roles['inputs']['selected_records'],opening_scope['operative_binding_view']) if not local.get('independent_review')else local['independent_review']['path'];review=read(review_path)
+  # Root decision and later independent review are separate mandatory inputs, pinned below.
+  review_counted,review_count_projection=review_count_view(review,pin(review_path),opening_scope['operative_binding_view'],roles['inputs']['selected_records'],read,pin)
+- schema_review=read('campaign-code/theory421/review-continuity-independent/closure-schema-review-v1.json');need(schema_review['status']=='PASS-ADVISORY' and schema_review['automatic_promotions']==0,'Independent review-schema qualification failed');checked_pin_tree(schema_review)
++ need(re.fullmatch(r'campaign-code/theory421/review-(?:publication|continuity-independent)/closure-schema-review-v[1-9][0-9]*\.json',SCHEMA_REVIEW)is not None,'Explicit current independent closure-schema review path required');schema_review=read(SCHEMA_REVIEW);need(schema_review['status']=='PASS-ADVISORY' and schema_review['automatic_promotions']==0,'Independent review-schema qualification failed');checked_pin_tree(schema_review)
+  partition=exact_partition(read_pinned(R,opening_scope['local_debt_lifecycle']),lifecycle,read_pinned(R,opening_scope['operative_binding_view']),read_pinned(R,con['operative_view']),local,review_counted,read(role('residual_decisions')))
+  decisions_ref=contract['root_publication_decisions'];checked_pin_tree(decisions_ref);decisions=read(decisions_ref['path'])
+  admission=validate_admission(decisions,pin(role('selected_records')),opening_scope['operative_binding_view'],read,checked_pin_tree)
+@@ -380,7 +381,7 @@
+  frontier=read_pinned(R,capture['previous_frontier_manifest']);need(frontier['successor']==capture['complete_predecessor_scope'],'Published predecessor frontier differs')
+  need(subprocess.run(['git','merge-base','--is-ancestor',b['repository_commit'],'HEAD'],cwd=R).returncode==0,'Baseline not ancestor')
+  sizes=put(D+'final-artifact-size-check-v1.json',artifact_sizes(b['repository_commit']))
+- paths=dict(ledger_encoding_validation=D+'ledger-encoding-validation-v1.json',ledger_encoding_admission=D+'ledger-encoding-admission-v1.json',lossless_ledger_encoder='campaign-code/theory421/publication-engineering/compact_ledger_events_v1.py',publication_support='campaign-code/theory421/root/publication-support-v1.json',opening_scope=capture['execution_scope']['path'],independent_review_count_bridge='campaign-code/theory421/publication-engineering/review_count_view_v2.py',independent_review_schema_review='campaign-code/theory421/review-continuity-independent/closure-schema-review-v1.json',publication_evidence_adoption=ADOPTION,publication_evidence_helper='campaign-code/theory421/publication-prep/publication_evidence_v2.py',baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json.gz',qualified_coverage=count_qualification['qualified_coverage']['path'],count_semantics_qualification=D+'count-semantics-qualification-v1.json',context_count_helper='campaign-code/theory421/publication-engineering/derive_context_counts_v1.py',native_review=evidence_adoption['independent_runtime_review']['path'],service_runtime_review=evidence_adoption['roles']['runtime']['path'],local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory421-scoped-math-publication-v1.json',search='theory421-search-current-v1.json',manual='theory421-search-manual-v1.md',checked_services='atlas-deltas/theory421/checked-source-services-v1.json',source_context='theory421-source-context-manifest-v1.json',works='theory421-work-evidence-manifest-v1.json',halo='halo-deltas/theory421/manifest.json',trajectory='campaign-code/theory421/trajectory/manifest-v1.json',trajectory_evaluation=evidence_adoption['roles']['evaluation']['path'],successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=review_path,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)),closure_receipt_helper='campaign-code/theory421/publication-engineering/closure_receipt_views_v1.py',exact_binding_closure_helper='campaign-code/theory421/publication-engineering/whole_binding_closure_v1.py')
++ paths=dict(ledger_encoding_validation=D+'ledger-encoding-validation-v1.json',ledger_encoding_admission=D+'ledger-encoding-admission-v1.json',lossless_ledger_encoder='campaign-code/theory421/publication-engineering/compact_ledger_events_v1.py',publication_support='campaign-code/theory421/root/publication-support-v1.json',opening_scope=capture['execution_scope']['path'],independent_review_count_bridge='campaign-code/theory421/publication-engineering/review_count_view_v2.py',independent_review_schema_review=SCHEMA_REVIEW,publication_evidence_adoption=ADOPTION,publication_evidence_helper='campaign-code/theory421/publication-prep/publication_evidence_v2.py',baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json.gz',qualified_coverage=count_qualification['qualified_coverage']['path'],count_semantics_qualification=D+'count-semantics-qualification-v1.json',context_count_helper='campaign-code/theory421/publication-engineering/derive_context_counts_v1.py',native_review=evidence_adoption['independent_runtime_review']['path'],service_runtime_review=evidence_adoption['roles']['runtime']['path'],local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory421-scoped-math-publication-v1.json',search='theory421-search-current-v1.json',manual='theory421-search-manual-v1.md',checked_services='atlas-deltas/theory421/checked-source-services-v1.json',source_context='theory421-source-context-manifest-v1.json',works='theory421-work-evidence-manifest-v1.json',halo='halo-deltas/theory421/manifest.json',trajectory='campaign-code/theory421/trajectory/manifest-v1.json',trajectory_evaluation=evidence_adoption['roles']['evaluation']['path'],successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=review_path,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)),closure_receipt_helper='campaign-code/theory421/publication-engineering/closure_receipt_views_v1.py',exact_binding_closure_helper='campaign-code/theory421/publication-engineering/whole_binding_closure_v1.py')
+  out=dict(schema='Theory421CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',automatic_promotions=0,baseline_commit=b['repository_commit'],ledger_events=con['closing_events'],current_library=pub['cumulative_reviewed_records'],current_scoped=pub['cumulative_scoped'],current_pending=pub['cumulative_pending'],source_actions=b['counts']['source_actions'],successor_tests=len(tests),successor_contexts=b['counts']['contexts'],successor_active_contexts=con['successor_active_contexts'],opening_binding_investigations=b['counts']['bindings'],context_semantics_counts=context_semantics,independent_review_count_projection=review_count_projection,paper_execution_fraction=str(frac),all_individual_artifacts_under100MB=True,final_size_check=sizes,coverage_authority='Receiver-specific prospective investigations and literal residuals; not independent proofs or broad closures.',goal_complete=False,enclosing_goal_still_active=True,requested_campaign_count=opening_scope['requested_campaign_count'],successor_campaign=NEXT)
+  for part in (partition,counts,pc,tc,{k:pin(p)for k,p in paths.items()}):
+   need(not(out.keys()&part.keys()),'Duplicate closure report keys');out.update(part)
+@@ -437,7 +438,7 @@
+ 
+ if __name__=='__main__':
+  p=argparse.ArgumentParser(description='Read-only by default; --apply permits root documentary serialization only. Never commits, pushes, changes goals or opens Theory422.')
+- p.add_argument('stage',choices=['missing','validate','prepare-closure','observe-clean','verify-final']);p.add_argument('--apply',action='store_true');a=p.parse_args()
++ p.add_argument('stage',choices=['missing','validate','prepare-closure','observe-clean','verify-final']);p.add_argument('--apply',action='store_true');p.add_argument('--closure-schema-review',default=SCHEMA_REVIEW,help='Exact independently produced current closure-schema review');a=p.parse_args();SCHEMA_REVIEW=a.closure_schema_review
+  need(not a.apply or a.stage in {'validate','prepare-closure','observe-clean'},'--apply not supported for read-only stage')
+  APPLY=a.apply
+  try:

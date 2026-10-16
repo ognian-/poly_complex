@@ -1,0 +1,73 @@
+--- /dev/null
++++ campaign-code/theory421/publication-prep/callable_metadata_qualification_v1.py
+@@ -0,0 +1,28 @@
++"""Exact qualification of two retained direct-candidate declarations, not services."""
++D='campaign-code/theory421/'
++QUALIFICATION=D+'root/callable-metadata-qualification-v1.json'
++CANDIDATE={'entrypoint':D+'root/octic_marked_recipe_v2.py:construct','native_composable':False,'status':'candidate-only; exact separate registry admission required'}
++EXPECTED={77:'t421-root-octic-77',79:'t421-root-octic-79'}
++def need(ok,why):
++ if not ok:raise ValueError(why)
++def validate(records,service_ids,selected_ref,read,pin):
++ q=read(QUALIFICATION)
++ need(q['schema']=='Theory421DirectCandidateMetadataQualification-v1'and q['root_adjudicated']is True and q['adjudicated_by']=='root'and type(q['automatic_promotions'])is int and q['automatic_promotions']==0,'Explicit root metadata qualification required')
++ need(q['selected_records']==selected_ref==pin(selected_ref['path']),'Exact unchanged selected records required')
++ need(q['metadata_is_registered_service']is False and q['metadata_is_native_constructor']is False and q['selected_records_modified']is False,'Candidate metadata cannot acquire execution authority')
++ need(q['allowed_declarations']==[dict(ordinal=n,record_id=rid,declaration=CANDIDATE)for n,rid in EXPECTED.items()],'Only two exact declared candidate metadata values permitted')
++ selected=read(selected_ref['path']);need(records==selected['records']and selected['root_adjudicated']is True,'Public record bytes/values differ from exact selected input')
++ need(q['registered_octic_service_id']=='t421-octic-marked-recipe-checked-v1'and q['registered_octic_service_id']in service_ids,'Actual separately admitted octic registry service missing')
++ seen=set();registered=[]
++ for row in records:
++  for declaration in row.get('callable_services',[]):
++   if type(declaration)is str:sid=declaration
++   elif type(declaration)is dict:sid=declaration.get('id',declaration.get('service_id'))
++   else:raise ValueError('Malformed declared service metadata')
++   if sid is not None:
++    need(sid in service_ids,'Unknown callable service link: '+str(sid));registered.append(dict(record_id=row['id'],service_id=sid));continue
++   n=row['ordinal'];need(n in EXPECTED and row['id']==EXPECTED[n]and type(declaration)is dict and declaration==CANDIDATE and declaration['native_composable']is False,'Unqualified nonregistered candidate declaration')
++   need(n not in seen,'Duplicate candidate declaration');seen.add(n)
++ need(seen==set(EXPECTED),'Exact two declared candidate occurrences required')
++ need(dict(record_id='t421-discussion-source-execution-and-retrieval',service_id=q['registered_octic_service_id'])in registered,'Actual checked octic service must remain exposed through admitted record87')
++ return dict(schema='Theory421DeclaredCallableMetadataCheck-v1',root_qualification=pin(QUALIFICATION),selected_records=selected_ref,unchanged_selected_records=True,nonregistered_candidate_declarations=2,registered_links=registered,automatic_promotions=0,new_native_ports=0,authority='The two direct entrypoint declarations remain unregistered candidate metadata. Checked service IDs are independently validated against the admitted registry; no metadata link creates execution authority.')
+--- campaign-code/theory421/publication-prep/publish_scoped_math_v3.py
++++ campaign-code/theory421/publication-prep/publish_scoped_math_v4.py
+@@ -77,10 +77,8 @@
+ for service in services:
+  for ref in [service['implementation'],*service['dependencies'],*service['evidence']]:
+   assert pin(ref['path'])=={k:ref[k] for k in ('path','bytes','sha256')},ref
+-for r in records:
+- for service in r.get('callable_services',[]):
+-  sid=service if isinstance(service,str) else service.get('id',service.get('service_id'))
+-  assert sid in service_ids,('Unknown callable service link',sid)
++from callable_metadata_qualification_v1 import validate as validate_callable_metadata
++callable_metadata_check=validate_callable_metadata(records,service_ids,pin(input_path('selected_records')),read,pin)
+ assert read(input_path('residual_decisions'))['root_adjudicated']
+ assert read('campaign-code/theory421/root/complete-receiver-coverage-v1.json.gz')['root_adjudicated']
+ # Preflight all publication inputs before creating immutable output.
+@@ -94,7 +92,7 @@
+ for key in ('written_atlas','written_grammar','checked_services','current_search','current_manual','coordinates'):
+  ref=baseline[key];assert pin(ref['path'])==ref,('Changed campaign baseline',key)
+ record_ref=freeze(RECORDS,dict(schema='ReviewedFrontierRecords-v1',records=records,mathematical_results=sum(r['record_kind']=='scoped-result' for r in records),pending_questions=sum(r['record_kind']=='pending-question' for r in records),automatic_promotions=0))
+-admission_ref=freeze(ADMISSION,dict(schema='ReviewedFrontierAdmission-v1',root_decision=pin(contract_input_path('scoped_math_admission')),adjudicated_by='root',status='ADMITTED-SCOPED-WITH-GUARDS',automatic_promotions=0,root_mathematics=pin(NOTE),scope_execution_complete=False,decisions=[dict(id=r['id'],record_sha256=sha256(compact(r)).hexdigest(),authority_class=r['authority_class'],original_parent_closed=False) for r in records]))
++admission_ref=freeze(ADMISSION,dict(schema='ReviewedFrontierAdmission-v1',callable_metadata_qualification=callable_metadata_check,root_decision=pin(contract_input_path('scoped_math_admission')),adjudicated_by='root',status='ADMITTED-SCOPED-WITH-GUARDS',automatic_promotions=0,root_mathematics=pin(NOTE),scope_execution_complete=False,decisions=[dict(id=r['id'],record_sha256=sha256(compact(r)).hexdigest(),authority_class=r['authority_class'],original_parent_closed=False) for r in records]))
+ previous_search=read(capture['current_search']['path']);previous_frontier=previous_search['reviewed_frontier']['manifest']
+ assert pin(previous_frontier['path'])==previous_frontier,'Captured operative predecessor frontier changed'
+ lib=copy.deepcopy(read(previous_frontier['path']));lib['previous_manifest']=previous_frontier;lib['libraries'].append(dict(campaign='Theory421',admission=admission_ref,records=record_ref))
+@@ -192,5 +190,5 @@
+ total=sum(len(read(e['records']['path'])['records']) for e in lib['libraries']);scoped=sum(read(e['records']['path'])['mathematical_results'] for e in lib['libraries']);pending=total-scoped
+ manual=(ROOT/'campaign-code/theory421/root/manual-input-v2.md').read_text().replace('{total}',str(total)).replace('{scoped}',str(scoped)).replace('{pending}',str(pending)).replace('{new_records}',str(len(records))).replace('{new_services}',str(len(services)-len(previous_services))).replace('{services}',str(len(services)))
+ freeze('theory421-search-manual-v1.md',manual.encode(),raw=True)
+-report=freeze('theory421-scoped-math-publication-v1.json',dict(schema='Theory421ScopedMathematicsPublication-v1',optional_search_admission=None if optional_search is None else optional_search['admission'],root_input_versions=pin('campaign-code/theory421/root/input-versions-v1.json'),root_admission=admission_ref,records=record_ref,search_library=library_ref,atlas=atlas_ref,grammar=grammar_ref,coordinates=coord,global_counts={c:len(target[c]) for c in cols},new_counts={c:len(add[c]) for c in cols},scoped_mathematical_records=len(written),pending_new_questions=len(records)-len(written),cumulative_reviewed_records=total,cumulative_scoped=scoped,cumulative_pending=pending,new_native_rules=len(native_rules),new_native_interfaces=len(native_interfaces),native_composition_admission=contract.get('native_composition_admission'),new_checked_services=len(services)-len(read('atlas-deltas/theory420/checked-source-services-v1.json')['services']),total_checked_services=len(services),checked_service_registry=pin(service_registry),automatic_promotions=0))
++report=freeze('theory421-scoped-math-publication-v1.json',dict(schema='Theory421ScopedMathematicsPublication-v1',callable_metadata_qualification=callable_metadata_check,optional_search_admission=None if optional_search is None else optional_search['admission'],root_input_versions=pin('campaign-code/theory421/root/input-versions-v1.json'),root_admission=admission_ref,records=record_ref,search_library=library_ref,atlas=atlas_ref,grammar=grammar_ref,coordinates=coord,global_counts={c:len(target[c]) for c in cols},new_counts={c:len(add[c]) for c in cols},scoped_mathematical_records=len(written),pending_new_questions=len(records)-len(written),cumulative_reviewed_records=total,cumulative_scoped=scoped,cumulative_pending=pending,new_native_rules=len(native_rules),new_native_interfaces=len(native_interfaces),native_composition_admission=contract.get('native_composition_admission'),new_checked_services=len(services)-len(read('atlas-deltas/theory420/checked-source-services-v1.json')['services']),total_checked_services=len(services),checked_service_registry=pin(service_registry),automatic_promotions=0))
+ print(json.dumps(dict(status='PUBLISHED-SCOPED-MATH',records=len(records),publication=report,cumulative=total,automatic_promotions=0),indent=2))
+--- campaign-code/theory421/publication-prep/run_publication_v7.py
++++ campaign-code/theory421/publication-prep/run_publication_v8.py
+@@ -10,7 +10,7 @@
+ from optional_search_admission_v1 import validate_optional_search, validate_installed_optional_search
+ 
+ HERE=Path(__file__).resolve().parent
+-SCRIPTS={'publish':'publish_scoped_math_v3.py','assemble':'assemble_records_v5.py',
++SCRIPTS={'publish':'publish_scoped_math_v4.py','assemble':'assemble_records_v5.py',
+          'continuity':'finalize_continuity_v3.py'}
+ 
+ 

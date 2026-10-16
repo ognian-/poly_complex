@@ -1,0 +1,89 @@
+--- campaign-code/theory421/opening-engineering/prepare_successor_opening_v1.py
++++ campaign-code/theory422/publication-engineering/prepare_successor_opening_v1.py
+@@ -1,12 +1,12 @@
+ #!/usr/bin/env python3
+-'Read-only421 opening/role-routing proposal from actual clean closed420.\n\nNo --apply, no output files, no goal mutation, no blind/source work. Root can\nadopt the generated views after fresh421 blind and mathematical adjudication.\nNo input PASS or authority flag is recast as a new execution result.\n'
++'Read-only422 opening/role-routing proposal from actual clean closed421.\n\nNo --apply, no output files, no goal mutation, no blind/source work. Root can\nadopt the generated views after fresh422 blind and mathematical adjudication.\nNo input PASS or authority flag is recast as a new execution result.\n'
+ from pathlib import Path
+ from hashlib import sha256
+ from fractions import Fraction
+ from functools import lru_cache
+ import argparse,copy,gzip,importlib.util,json,re,subprocess,sys
+ R=next(p for p in Path(__file__).resolve().parents if(p/'AGENTS.md').is_file()and(p/'apoly').is_dir())
+-E=R/'campaign-code/theory421/opening-engineering/proposed-helpers-v1'
++E=Path(__file__).resolve().parent
+ sys.path.insert(0,str(E))
+ from opening_completeness_v1 import literal_role_views,discovery_role_views
+ 
+@@ -30,10 +30,10 @@
+  need(all(old[k]==new[k]for k in ('threadId','createdAt','objective')),'Different enclosing goal')
+  need('418'in old['objective']and'422'in old['objective'],'Wrong five-campaign objective')
+ def validate_ready(pointer,ready,head):
+- need(pointer.get('active_campaign')=='Theory420'and pointer.get('active_campaign_status')=='actual-clean-closed','Theory420 is not actually closed')
+- need(pointer.get('authorized_campaigns')==[418,419,420,421,422]and pointer.get('campaign_index')==3,'Wrong enclosing batch/index')
++ need(pointer.get('active_campaign')=='Theory421'and pointer.get('active_campaign_status')=='actual-clean-closed','Theory421 is not actually closed')
++ need(pointer.get('authorized_campaigns')==[418,419,420,421,422]and pointer.get('campaign_index')==4,'Wrong enclosing batch/index')
+  need(pointer.get('goal_complete')is False and pointer.get('enclosing_goal_still_active')is True,'Enclosing goal must remain active')
+- need(ready.get('status')=='PASS'and(ready.get('campaign'),ready.get('successor_campaign'))==(420,421),'Exact420 final readiness required')
++ need(ready.get('status')=='PASS'and(ready.get('campaign'),ready.get('successor_campaign'))==(421,422),'Exact421 final readiness required')
+  for k in ('clean_tree','actual_clean_receipt_verified','complete_successor_verified','documentary_receipt_committed','baseline_is_ancestor','synthesis_is_ancestor'):
+   need(ready.get(k)is True,'Unmet final closure gate: '+k)
+  need(ready.get('head')==ready.get('upstream_head')==ready.get('remote_head')==head,'Head/upstream/live remote differ')
+@@ -104,26 +104,31 @@
+    complete_discussion_consumers=[dict(test_ordinal=t['ordinal'],full_record=ref)for t in tests if t['ordinal']in ns for ref in t['mandatory_discussion_consumer_followups']],
+    root_adjudicated=False,automatic_promotions=0,mathematical_execution_credit=0,source_execution_credit=0)
+  counts=dict(tests=89,literal_bindings=len(bindings),source_identities=len(sources),source_consumer_pairs=len(spairs),discovery_identities=len(docs['new_discovery_handoff']['questions']),discovery_consumer_pairs=sum(map(len,discoveries.values())),discussion_identities=len(discussions),discussion_consumer_pairs=len(dpairs))
+- need(counts['tests']==89 and counts['literal_bindings']==portfolio['counts']['bindings']==2272 and counts['source_identities']==portfolio['counts']['literal_source_actions']+portfolio['counts']['supplemental_sources'] and counts['discussion_identities']==5 and counts['discussion_consumer_pairs']==54,'Changed exact final420 portfolio partition requires explicit adapter review')
+- return dict(counts=counts,roles=result,complete_inputs=refs)
++ need(counts['tests']==89 and counts['literal_bindings']==portfolio['counts']['bindings']==2272 and counts['source_identities']==portfolio['counts']['literal_source_actions']+portfolio['counts']['supplemental_sources'] and counts['discussion_identities']==5 and counts['discussion_consumer_pairs']==54,'Changed exact final421 portfolio partition requires explicit adapter review')
++ anomaly=[(i,x)for i,x in enumerate(source_rows)if x['source_kind']=='literal'and str(x['source_id'])=='4'and x['consumer_test_ordinal']==87]
++ need(len(anomaly)==1,'Inherited literal-source4/runtime87 anomaly must be retained exactly')
++ i,row=anomaly[0]
++ need(row['independent_execution_credit']==0 and row['original_source_predicate_closed']is False,'Metadata anomaly cannot earn execution or closure credit')
++ anomaly_guard=dict(source_kind='literal',source_id=4,consumer_test_ordinal=87,full_record=dict(manifest=refs['source_consumer_probes'],json_pointer='/rows/'+str(i),full_record_preserved=True),qualification='Preserve this inherited service-count metadata consumer and its exact provenance; do not reinterpret it as an application of literal paper4 to runtime87.',independent_execution_credit=0,source_execution_credit=0,original_source_predicate_closed=False)
++ return dict(counts=counts,roles=result,complete_inputs=refs,source4_runtime87_anomaly_guard=anomaly_guard)
+ 
+ def actual_plan(goal_path,contract_path,continuity_path):
+  pointer=read('research-frontier-current.json')
+- # Reject before subprocess or input generation if420 has not closed.
+- need(pointer.get('active_campaign_status')=='actual-clean-closed'and pointer.get('active_campaign')=='Theory420','Theory420 is not actually closed')
++ # Reject before subprocess or input generation if421 has not closed.
++ need(pointer.get('active_campaign_status')=='actual-clean-closed'and pointer.get('active_campaign')=='Theory421','Theory421 is not actually closed')
+  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
+- closure_helper='campaign-code/theory420/publication-engineering/finish_campaign_v7.py'
++ closure_helper='campaign-code/theory421/publication-engineering/finish_campaign_v7.py'
+  ready=json.loads(subprocess.check_output([sys.executable,str(R/closure_helper),'verify-final'],cwd=R,text=True))
+  validate_ready(pointer,ready,head)
+- closure=checked(pointer['actual_clean_closure']);need(closure['campaign']==420 and closure['clean_tree']is True,'Actual420 closure required')
++ closure=checked(pointer['actual_clean_closure']);need(closure['campaign']==421 and closure['clean_tree']is True,'Actual421 closure required')
+  scope=checked(pointer['commitment_scope']);root_roles=checked(pointer['root_input_versions'])['inputs']
+  portfolio_ref=root_roles['successor_portfolio'];portfolio=checked(portfolio_ref)
+- need(portfolio['root_adjudicated']is True and portfolio['successor_campaign']==421 and portfolio['successor_opened']is False,'Root-adopted unopened421 portfolio required')
++ need(portfolio['root_adjudicated']is True and portfolio['successor_campaign']==422 and portfolio['successor_opened']is False,'Root-adopted unopened422 portfolio required')
+  need(scope['complete_current_inputs']['portfolio']==portfolio_ref,'Scope/current portfolio differ')
+  continuity_ref=pin(continuity_path);continuity=checked(continuity_ref)
+  need(continuity['status']=='PASS-ADVISORY'and continuity['root_selected']==root_roles['selected_records'],'Current continuity role map differs')
+  prior_goal=checked(pointer['active_goal'])['goal'];same_goal(prior_goal,read(goal_path)['goal'])
+- contract=read(contract_path);need(contract['campaign']==421 and contract['campaign_index']==4 and contract['authorized_campaigns']==[418,419,420,421,422],'Explicit421 prospective routing contract required')
++ contract=read(contract_path);need(contract['campaign']==422 and contract['campaign_index']==5 and contract['authorized_campaigns']==[418,419,420,421,422],'Explicit422 prospective routing contract required')
+  views=role_views(portfolio,portfolio_ref,contract)
+  discussions=carry_discussions(scope)
+  for ref in discussions['historical_consumed_discussion_supplements']:checked(ref)
+@@ -131,7 +136,7 @@
+  cfg=checked(pointer['operational_search']);need(cfg['entrypoint']=='apoly/current_atlas_search_417.py','Preserve actual417 native frontend; no numeral replacement')
+  preservation=checked(continuity['successor_preservation']);contexts=checked(preservation['all_historical_contexts'])
+  resolver=scope['question_resolver'];need(pin(resolver['path'])==resolver,'Changed actual scope resolver');sys.path.insert(0,str((R/resolver['path']).parent))
+- spec=importlib.util.spec_from_file_location('current420questions',R/resolver['path']);q=importlib.util.module_from_spec(spec);spec.loader.exec_module(q)
++ spec=importlib.util.spec_from_file_location('current421questions',R/resolver['path']);q=importlib.util.module_from_spec(spec);spec.loader.exec_module(q)
+  need(contexts['contexts']==q.context_inventory(scope)['contexts'],'Full context identity differs')
+  validation=checked(pointer['current_validation']);publication_contract=checked(validation['publication_contract'])
+  decision_ref=publication_contract['root_publication_decisions'];decisions=checked(decision_ref)
+@@ -144,7 +149,7 @@
+   need(content==raw(ref['path']),'Input absent or changed from actual clean baseline: '+ref['path'])
+  need(subprocess.check_output(['git','status','--porcelain'],cwd=R)==b'','Working tree changed during capture')
+  need(subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()==head,'Baseline moved during capture')
+- return dict(schema='Theory421OpeningRoutingAdvisory-v1',status='ADVISORY-ONLY',campaign=421,previous_campaign=420,campaign_index=4,authorized_campaigns=[418,419,420,421,422],requested_campaign_count=5,repository_commit=head,actual_final_readiness=ready,inputs=refs,inherited_counts=views['counts'],role_views=views['roles'],discussion_carry=discussions,root_input_roles=root_roles,planned_effort=contract['planned_effort'],actual_effort_floor='1/4',actual_effort_estimates_must_include_substantive_independent_reviews=True,goal_complete=False,enclosing_goal_still_active=True,same_active_goal_retained=True,successor_opened=False,root_adjudicated=False,automatic_promotions=0,mathematical_execution_credit=0,source_execution_credit=0,repository_writes=0,source_reads=0,blind_work_started=False,remaining_root_obligations=['Fresh421 blind four-client/orthogonal packet before source work','Explicit root421 mathematical scope, success criteria, hostile controls and nonclaims','Review/adopt exact role views with all full source/discovery/discussion obligations','Use reviewed current420 opening publisher with explicit421 identities and historical-plus-current discussion carry; no global numeral replacement','Only root may append opening ledger and update global pointers'])
++ return dict(schema='Theory422OpeningRoutingAdvisory-v1',status='ADVISORY-ONLY',campaign=422,previous_campaign=421,campaign_index=5,authorized_campaigns=[418,419,420,421,422],requested_campaign_count=5,repository_commit=head,actual_final_readiness=ready,inputs=refs,inherited_counts=views['counts'],source4_runtime87_anomaly_guard=views['source4_runtime87_anomaly_guard'],role_views=views['roles'],discussion_carry=discussions,root_input_roles=root_roles,planned_effort=contract['planned_effort'],actual_effort_floor='1/4',actual_effort_estimates_must_include_substantive_independent_reviews=True,goal_complete=False,enclosing_goal_still_active=True,same_active_goal_retained=True,successor_opened=False,root_adjudicated=False,automatic_promotions=0,mathematical_execution_credit=0,source_execution_credit=0,repository_writes=0,source_reads=0,blind_work_started=False,remaining_root_obligations=['Fresh422 blind four-client/orthogonal packet before source work','Explicit root422 mathematical scope, success criteria, hostile controls and nonclaims','Review/adopt exact role views with all full source/discovery/discussion obligations','Use reviewed current421 opening publisher with explicit422 identities and historical-plus-current discussion carry; no global numeral replacement','Only root may append opening ledger and update global pointers'])
+ 
+ def main():
+  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--goal',required=True);p.add_argument('--routing-contract',required=True);p.add_argument('--continuity',required=True)

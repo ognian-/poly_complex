@@ -1,0 +1,41 @@
+from pathlib import Path
+from hashlib import sha256
+import json
+D=Path('campaign-code/theory421');H=D/'root'
+def pin(p):
+ p=Path(p);b=p.read_bytes();return dict(path=str(p),bytes=len(b),sha256=sha256(b).hexdigest())
+def save(n,j):
+ p=H/n;b=(json.dumps(j,indent=2,sort_keys=True)+'\n').encode();assert not p.exists()or p.read_bytes()==b;p.write_bytes(b)
+reviews=[D/'review-root-math/advisory-v1.json',D/'review-geometry/advisory-v1.json',D/'review-integral-analytic/advisory-v1.json']
+assert all(p.exists()for p in reviews),'Await final sealed independent review'
+for lane in ['review-root-math','review-geometry','review-integral-analytic']:
+ s=json.loads((D/lane/'seal-v1.json').read_text())
+ for e in s['files']:
+  p=Path(e['path']);b=p.read_bytes();assert len(b)==e['bytes']and sha256(b).hexdigest()==e['sha256'],p
+common='The current root-admitted compact octic comparison determines all four branch-sensitive ordered matrices. At sigma=tau=1, v0=(-C0-C1)/16 and v1=(C0-C1)/16. The v2 recipe explicitly supplies the saturated ideal specifications and isogeny translation. This completes the named rational V1 comparison; original24 integral/Pham, bad-fiber, Chow and family-transport obligations remain.'
+geo_old='Currentrootprovisionalocticslicecomputesallfourbranch-dependent2x2matriceswithdenominator16inverses. Geometryconsumesthisaspendingcompactdegree/orientationadjudication,notaselectedsignbyconvention.'
+ana_rows=json.loads((D/'analytic/proposed-records-v1.json').read_text())['records']
+ana_old=next(r['statement']for r in ana_rows if r['ordinal']==52).split('Freshindependentreview and rootadjudication remain pending.')[0]+'Freshindependentreview and rootadjudication remain pending.'
+replace=[(geo_old,common),(ana_old,common),('Afterrootadmissionconsumeactualmarkedbranchmatrix;','Use the admitted branch matrix as a completed input;'),('Freshindependentreview/rootadjudication of the compactbranchaware marking candidate remains; its compactcomparison is now supplied and mustnot be reasserted as missing. ','The compact branch-aware marking comparison is a completed input. '),('Compact-boundary and character-projector proofs are explicit candidates pending fresh review; cohomological equality is the stated target.','Compact-boundary and character-projector proofs are independently reconstructed and root-admitted on this precise receiver; cohomological equality is the stated target.'),('After independent review, register the exact guarded recipe. ','The exact guarded recipe is mathematically admitted; callable registry admission is separately recorded. ')]
+rows=[];qual=[]
+for lane,v in [('analytic',1),('integral-history',2),('geometry',1),('root',2)]:
+ p=D/lane/f'proposed-records-v{v}.json';rs=json.loads(p.read_text())['records']
+ for i,r in enumerate(rs):
+  changes={}
+  if lane=='geometry':changes['id']=r['id'].replace('t420-geometry-','t421-geometry-')
+  for field in ['statement','remaining_operand','next_exact_test','actual_receiver']:
+   s=r[field]
+   for a,b in replace:s=s.replace(a,b)
+   if lane=='geometry':s=s.replace('current420','current421')
+   if s!=r[field]:changes[field]=s
+  if changes:rows.append(dict(ordinal=r['ordinal'],original_candidate=dict(manifest=pin(p),json_pointer=f'/records/{i}',full_record_preserved=True),overrides=changes,reason='Explicit current identity and completed-operand precedence after fresh independent review. Original complete predicates remain pending.'))
+qual=[dict(id='t421-marked-octic-completed-comparison',consumer_test_ordinals=[19,23,24,29,32,52,76,77,78,79,82,84,85,88],statement=common,guards=['The1/16 coefficients are relative to already rational signed equation cycles; no integral saturation bound or effective positive representative follows.','Only the declared smooth Fermat receiver and exact branch are admitted. A cohomological identity is not a Chow equality or ambient rationality theorem.'],evidence=[pin(D/'review-root-math/advisory-v1.json'),pin(H/'octic_marked_recipe_v2.py')]),
+ dict(id='t421-A5-negative-two-and-all-extension-criterion',consumer_test_ordinals=[15,22,31,43,51],statement='The correct A5 scalar is k^2=-2 with k=1 mod3, giving B^2=-3. For every positive n, the AS3/A5 common Frobenius-power polynomial degree is4 if24 divides n,2 if8 divides n but24 does not, and0 otherwise.',guards=['A crystalline integral nonpolarized action is not an algebraic endomorphism, filtered lift, polarized map or original source-target comparison.','The exact all-extension criterion is a reopening test; no integral O-equivariant map is supplied.'],evidence=[pin(D/'review-geometry/target-reconstruction-v1.json'),pin(D/'review-geometry/extension-discovery-advisory-v1.json')]),
+ dict(id='t421-building-complex-positive-guard',consumer_test_ordinals=[7,25,28,46,58,59,62,66,67,71,73,74],statement='Complex Hermitian invariant forms include an imaginary alternating direction, but its2x2 principal minor is negative unless that direction vanishes. Positive semidefinite invariants therefore have rank at most1; the fiberwise unitary-intertwiner obstruction is valid under this positivity guard.',guards=['Nonlocal, nonlinear and changed-coefficient comparisons remain separate open questions.'],evidence=[pin(D/'integral-history/building-unitary-map-v2.json'),pin(D/'review-integral-analytic/advisory-v1.json')]),
+ dict(id='t421-PF-source-amenability-obstruction',consumer_test_ordinals=[7,28,34,58,59,62,64,66,67,71,74],statement='On the original unital AF algebra with invariant PF state, source amenability for F2 is obstructed by the conditional expectation onto C*r(F2). An invariant state is not an extra hypothesis awaiting supply. The phase-corner argument requires an invariant nonzero corner and normalized invariant state.',guards=['Arbitrary actions, weaker unrelated amenability notions, or an explicitly changed noninvariant-state receiver are not excluded.'],evidence=[pin(D/'analytic/af-invariant-state-output-v1.json'),pin(D/'review-integral-analytic/advisory-v1.json')]),
+ dict(id='t421-GEM-unconditional-error-and-exact-stopping',consumer_test_ordinals=[8,9,13,14,30,41,49,64,65],statement='The GEM tail bound is unconditional and requires independent declared variables; adaptive repeated use needs a summable error allocation. Raw finite recorder prefixes cannot certify zero-error REJECT, while a richer representation with verified tail information remains possible.',guards=['No posterior confidence, exact two-sided stopping, iid physical source or native composition is inferred.'],evidence=[pin(D/'analytic/gem-stopping-output-v1.json'),pin(D/'review-integral-analytic/advisory-v1.json')]),
+ dict(id='t421-Q8-oriented-donor-original-comparison',consumer_test_ordinals=[4,16,73,83],statement='The oriented S3/Q8 comparison supplies a concrete bar3cycle of exact order8. Its actual original arithmetic272-disk higher attaching comparison remains missing; restrictions to C4 cannot distinguish the conditional u and5u alternatives.',guards=['Do not close the blind arithmetic-to-geometric comparison merely because an oriented target generator now exists.'],evidence=[pin(H/'blind-lead-routing-v1.json'),pin(D/'review-integral-analytic/advisory-v1.json')])]
+save('current-record-overrides-v1.json',dict(schema='Theory421CurrentRecordOverrides-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,original_sealed_evidence_preserved=True,rows=rows))
+save('receiver-qualifications-v1.json',dict(schema='Theory421RootReceiverQualifications-v1',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,original_sealed_evidence_preserved=True,qualifications=qual))
+save('mathematical-review-admission-v1.json',dict(schema='Theory421RootMathematicalAdmission-v1',status='ADMITTED-SCOPED-WRITTEN-MATHEMATICS',root_adjudicated=True,adjudicated_by='root',automatic_promotions=0,records=88,review_inputs=list(map(pin,reviews)),overrides=pin(H/'current-record-overrides-v1.json'),qualifications=pin(H/'receiver-qualifications-v1.json'),runtime87_admission='Pending separate fresh execution and independent review.',new_native_admissions=0,whole_binding_closures=0,whole_parent_closures=0))
+print(json.dumps(dict(records=88,overrides=len(rows),qualifications=len(qual),automatic_promotions=0)))

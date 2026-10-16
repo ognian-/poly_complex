@@ -1,0 +1,39 @@
+--- campaign-code/theory422/publication-prep/callable_metadata_qualification_v1.py
++++ campaign-code/theory422/publication-prep/callable_metadata_qualification_v1.py
+@@ -15,7 +15,7 @@
+ 
+ def validate(records,service_ids,selected_ref,read,pin):
+     q=read(QUALIFICATION)
+-    need(q['schema']=='Theory422DirectCandidateMetadataQualification-v1' and q['root_adjudicated']is True and q['adjudicated_by']=='root' and type(q['automatic_promotions'])is int and q['automatic_promotions']==0,'Explicit root metadata qualification required')
++    need(q['schema']=='Theory422DirectCandidateMetadataQualification-v2' and q['root_adjudicated']is True and q['adjudicated_by']=='root' and type(q['automatic_promotions'])is int and q['automatic_promotions']==0,'Explicit root metadata qualification required')
+     need(q['selected_records']==selected_ref==pin(selected_ref['path']),'Exact unchanged selected records required')
+     need(q['metadata_is_registered_service']is False and q['metadata_is_native_constructor']is False and q['selected_records_modified']is False,'Candidate metadata cannot acquire execution authority')
+     selected=read(selected_ref['path'])
+@@ -23,14 +23,15 @@
+     need(type(q['allowed_declarations'])is list,'Explicit finite candidate declaration list required')
+     expected={}
+     for item in q['allowed_declarations']:
+-        need(type(item)is dict and set(item)=={'ordinal','record_id','declaration'},'Exact candidate declaration identity required')
+-        key=(item['ordinal'],item['record_id']);declaration=item['declaration']
++        need(type(item)is dict and set(item)=={'ordinal','record_id','declaration_index','declaration'},'Exact candidate declaration identity required')
++        key=(item['ordinal'],item['record_id'],item['declaration_index']);declaration=item['declaration']
++        need(type(item['declaration_index'])is int and item['declaration_index']>=0,'Explicit nonnegative declaration occurrence required')
+         need(type(item['ordinal'])is int and item['ordinal']>0 and type(item['record_id'])is str and key not in expected,'Invalid or duplicate candidate declaration identity')
+         need(type(declaration)is dict and declaration.get('native_composable')is False and not declaration.get('id') and not declaration.get('service_id'),'Candidate declaration cannot be a registered or native service')
+         expected[key]=declaration
+     seen=set();registered=[]
+     for row in records:
+-        for declaration in row.get('callable_services',[]):
++        for declaration_index,declaration in enumerate(row.get('callable_services',[])):
+             if type(declaration)is str:
+                 sid=declaration
+             elif type(declaration)is dict:
+@@ -43,7 +44,7 @@
+                 need(type(sid)is str and sid in service_ids,'Unknown callable service link: '+str(sid))
+                 registered.append(dict(record_id=row['id'],service_id=sid))
+                 continue
+-            key=(row['ordinal'],row['id'])
++            key=(row['ordinal'],row['id'],declaration_index)
+             need(key in expected and declaration==expected[key] and key not in seen,'Unqualified or duplicate nonregistered candidate declaration')
+             seen.add(key)
+     need(seen==set(expected),'Qualified candidate declarations differ from actual occurrences')

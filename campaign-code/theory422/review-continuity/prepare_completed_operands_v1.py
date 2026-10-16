@@ -1,0 +1,17 @@
+"""Preserve actual completed scoped operands without closing compound questions."""
+from common_v1 import *
+I,IN,S,B,T,ctx,V,ctxby,op=opening()
+Q=D+'root/receiver-qualifications-v1.json';assert read(Q)['root_adjudicated']
+qs=read(Q)['qualifications'];rows0=[]
+for i,r in enumerate(qs):rows0.append(dict(id=r['id'],exact_reviewed_clause=ref(Q,'/qualifications/'+str(i)),completed_or_qualified_clause=r['statement'],current_guards=r.get('guards',[]),consumer_test_ordinals=r['consumer_test_ordinals'],whole_binding_closed=False))
+save('completed-operand-precedence-v1',dict(schema='Theory422CompletedOperandPrecedenceAdvisory-v1',rows=rows0,current_root_math=pin(D+'root/mathematical-adjudication-v1.md'),current_root_qualifications=pin(Q),applies_to_all_current_and_successor_consumers=True,operative_rule='Use each actual root-admitted completed scoped clause as an input on the same marked receiver. Retain original questions by reference, but completed forms, smooth-family inverse and review are not tasks. Every unprovided original interface and remaining conjunct stays pending; no closure by phrase matching or lineage.',all_historical_original_predicates_retained=True,new_whole_binding_closures=0,automatic_promotions=0,root_adoption_required=True))
+H=read(IN['new_discovery_handoff'])['questions'];prior='campaign-code/theory421/review-continuity/discovery-operand-lifecycle-v1.json';out=[]
+for r in read(prior)['rows']:
+ out.append(dict(r,original_discovery_producer_question_completed=True,previous_completed_operand=ref(prior,'/rows/'+str(len(out))),remaining_scope='Use the signed equation recipe and current smooth selected-cover inverse as completed inputs. Construct descent and monodromy beyond that cover, the original24 integral/Pham comparison, singular-cycle ideals and limiting/global marking, and exact remaining Chow interfaces.'))
+for did,qi,remaining in [
+ ('t421-root-ns25-to-top24-period-comparison',0,'Use all49 compact-regular originalC49 forms as completed inputs. Construct actual98 closed geometric cycles and marked periods, integral cup and Prym gluing on the original receiver. Certified24 odd open-path integrals are not closed periods.'),
+ ('t421-root-marked-octic-recipe-family-integral-transfer',1,'Use the smooth selected-family inverse, Neron extension, finite recipe bounds and first-boundary local singularities as completed inputs. Construct the original24 integral/Pham comparison, singular-cycle ideals, limiting/global marking and exact remaining Chow interfaces.')]:
+ i=next(i for i,r in enumerate(H)if r['id']==did);h=H[i]
+ out.append(dict(id=did,historical_full_discovery=ref(IN['new_discovery_handoff'],'/questions/'+str(i)),original_literal_question=h.get('original_question_preserved',h.get('next_exact_test')),status='partial-question-completed-scoped-operand-retained-as-input',completed_clause=qs[qi]['statement'],actual_admitted_producer=ref(Q,'/qualifications/'+str(qi)),watched_consumers=h['tests'],watched_compound_comparisons_still_pending=True,remaining_scope=remaining,original_discovery_producer_question_completed=False,whole_binding_closed=False,whole_parent_closed=False))
+save('discovery-operand-lifecycle-v2',dict(schema='Theory422DiscoveryOperandLifecycleAdvisory-v1',rows=out,all_original_questions_preserved=True,completed_inputs_not_missing_again=True,automatic_promotions=0,root_adoption_required=True))
+print('PASS-ADVISORY')

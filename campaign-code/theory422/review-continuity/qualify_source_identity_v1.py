@@ -1,0 +1,6 @@
+from common_v1 import *
+old='campaign-code/theory418/root/octic/new-source-followups-v1.json';new=D+'integral-history/new-source-followups-v1.json'
+a=read(old)['sources'][0]['source'];i=next(i for i,r in enumerate(read(new)['rows'])if r['source_id']=='2609.09509v2');b=read(new)['rows'][i]['source_body'];assert a==b;pin(a)
+current=read(P+'source-identity-applications-v3.json');assert not current['new_ids']
+save('source-preparation-qualification-v1',dict(schema='Theory422SourcePreparationQualification-v1',status='PASS-ADVISORY',current_identity=pin(P+'source-identity-applications-v3.json'),current_followups=pin(P+'source-followups-prepared-v3.json'),superseded_preliminary_identity=pin(P+'source-identity-applications-v2.json'),superseded_preliminary_followups=pin(P+'source-followups-prepared-v2.json'),exact_alias='2609.09509v2',canonical='2609.09509v2-stable-kernel-twist',older_body=ref(old,'/sources/0/source'),current_body=ref(new,'/rows/'+str(i)+'/source_body'),body_equal=True,new_identity_count=0,new_corpus_paper_credit=0,source_body_credit_from_propagation=0,automatic_promotions=0,qualification='The preliminary v2 treated a bare paper ID as new; exact body equality identifies the already active stable-kernel-twist source. Operative v3 preserves all179 identities and all applications without duplication.'))
+print('PASS-ADVISORY')

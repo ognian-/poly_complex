@@ -1,0 +1,51 @@
+--- campaign-code/theory421/publication-engineering/prepare_historical_qualifications_v1.py
++++ campaign-code/theory422/publication-engineering/prepare_historical_qualifications_v1.py
+@@ -3,7 +3,7 @@
+ from hashlib import sha256
+ from functools import lru_cache
+ import json,copy,argparse
+-R=next(p for p in Path(__file__).resolve().parents if(p/'AGENTS.md').is_file()and(p/'apoly').is_dir());E=Path(__file__).parent;D='campaign-code/theory421/'
++R=next(p for p in Path(__file__).resolve().parents if(p/'AGENTS.md').is_file()and(p/'apoly').is_dir());E=Path(__file__).parent;D='campaign-code/theory422/'
+ def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
+ @lru_cache(None)
+ def read(p):return json.loads((R/p).read_bytes())
+@@ -19,9 +19,10 @@
+  for x in xs:
+   if x not in result:result.append(x)
+  return result
+-ap=argparse.ArgumentParser();ap.add_argument('--selected',default=D+'root/selected-records-input-v1.json');ap.add_argument('--revision',type=int,default=1);a=ap.parse_args()
++ap=argparse.ArgumentParser();ap.add_argument('--selected',default=D+'root/selected-records-input-v2.json');ap.add_argument('--revision',type=int,default=1);a=ap.parse_args()
+ selected=read(a.selected);assert selected['root_adjudicated']is True and selected['automatic_promotions']==0
+-priorpath='campaign-code/theory420/root/reviewed-record-receiver-qualifications-v1.json';prior=read(priorpath);byid={r['record_id']:r for r in prior['qualifications']};ancestry={};routes={}
++capture=read(read(D+'root/publication-support-v1.json')['capture']['path']); search=read(capture['current_search']['path']); priorref=search['reviewed_frontier']['current_receiver_qualifications']; assert pin(priorref['path'])==priorref; priorpath=priorref['path']; prior=read(priorpath);byid={r['record_id']:r for r in prior['qualifications']};ancestry={};routes={}
++precedencepath=D+'root/current-producer-precedence-v2.json'; precedence=read(precedencepath); assert precedence['root_adjudicated'] is True and precedence['selected_records']==pin(a.selected)
+ for i,row in enumerate(selected['records']):
+  assert row['root_adjudicated']is True and row['automatic_promotions']==0
+  currentref=dict(manifest=pin(a.selected),json_pointer='/records/'+str(i),full_record_preserved=True)
+@@ -40,19 +41,19 @@
+  if rid not in ancestry:continue
+  row=ancestry[rid];chain=routes[rid];currentref=chain[0]
+  item=copy.deepcopy(previous);item['previous_qualification']=previous;item['previous_qualification_sha256']=sha256(canonical(previous)).hexdigest()
+- item['qualification_revision_reason']=(previous.get('qualification_revision_reason','')+' ').lstrip()+'Exact root-admitted Theory421 successor supplies current scoped operands and residuals; immutable historical text, full prior qualification and every earlier guard/evidence prefix remain.'
+- item['qualification_precedence']=(previous.get('qualification_precedence','')+' ').lstrip()+'The appended Theory421 statement and exact current receiver projection govern current residuals. Earlier missing-operand clauses are historical where the current admitted selected record explicitly supplies them; all broader original obligations remain.'
+- item['current_statement']=previous['current_statement']+' Current Theory421 successor qualification: '+row['statement']
+- item['current_guards']=previous['current_guards']+['Theory421 exact selected successor guards and current residuals govern this projection; no original compound parent, integral marking, period comparison or native realization is closed by propagation.']
+- item['evidence']=previous['evidence']+uniq([pin(a.selected),pin(D+'root/mathematical-adjudication-v2.md'),pin(D+'root/ns-order-three-admission-v1.json')])
++ item['qualification_revision_reason']=(previous.get('qualification_revision_reason','')+' ').lstrip()+'Exact root-admitted Theory422 successor supplies current scoped operands and residuals; immutable historical text, full prior qualification and every earlier guard/evidence prefix remain.'
++ item['qualification_precedence']=(previous.get('qualification_precedence','')+' ').lstrip()+'The appended Theory422 statement and exact current receiver projection govern current residuals. Earlier missing-operand clauses are historical where the current admitted selected record explicitly supplies them; all broader original obligations remain.'
++ item['current_statement']=previous['current_statement']+' Current Theory422 successor qualification: '+row['statement']
++ item['current_guards']=previous['current_guards']+uniq([g for g in row['guards'] if g not in previous['current_guards']])+['Theory422 exact selected successor guards and current residuals govern this projection; no original compound parent, integral marking, period comparison or native realization is closed by propagation.']
++ item['evidence']=previous['evidence']+uniq([pin(a.selected),pin(D+'root/mathematical-adjudication-v1.md'),pin(precedencepath),pin(D+'root/receiver-qualifications-v1.json')])
+  item['current_receiver_projection']=dict(selected_record=currentref,record_id=row['id'],ancestor_chain=chain,automatic_promotions=0,root_admission_required=True)
+  for field,source in [('current_actual_receiver','actual_receiver'),('current_remaining_operand','remaining_operand'),('current_next_exact_test','next_exact_test')]:item[field]=row[source]
+  qualifications.append(item);mapped.append(rid)
+-# Current421 records also receive exact scoped metadata so the same projection
++# Current422 records also receive exact scoped metadata so the same projection
+ # applies uniformly when the current written library becomes historical.
+ for i,row in enumerate(selected['records']):
+  ref=dict(manifest=pin(a.selected),json_pointer='/records/'+str(i),full_record_preserved=True)
+  qualifications.append(dict(record_id=row['id'],historical_record_manifest=pin(a.selected),historical_record_sha256=sha256(canonical(row)).hexdigest(),current_actual_receiver=row['actual_receiver'],current_statement=row['statement'],current_remaining_operand=row['remaining_operand'],current_next_exact_test=row['next_exact_test'],current_guards=row['guards'],evidence=row['evidence'],exact_selected_record=ref,native_execution=False,root_adjudicated=True,root_adoption_required=False,adjudicated_by='root',automatic_promotions=0,authority_boundary='Exact current root-admitted scoped mathematics; no native port or whole-parent closure.'))
+-proposal=dict(schema='Theory421HistoricalQualificationAdmissionProposal-v1',root_adjudicated=False,root_adoption_required=True,automatic_promotions=0,current_selection=pin(a.selected),previous_qualifications=pin(priorpath),inherited_qualification_prefix_preserved_by_helper=True,qualifications=qualifications,mapped_prior_record_ids=mapped,untouched_prior_record_ids=sorted(set(byid)-set(mapped)),scope='Current metadata projection only along exact retained selected ancestry, plus89 exactcurrent records. Root must review and adopt; original manifestations and earlier qualification snapshots remain unchanged.',explicit_projection_validator_required=True)
++proposal=dict(schema='Theory422HistoricalQualificationAdmissionProposal-v1',root_adjudicated=False,root_adoption_required=True,automatic_promotions=0,current_selection=pin(a.selected),current_producer_precedence=pin(precedencepath),previous_qualifications=pin(priorpath),inherited_qualification_prefix_preserved_by_helper=True,qualifications=qualifications,mapped_prior_record_ids=mapped,untouched_prior_record_ids=sorted(set(byid)-set(mapped)),scope='Current metadata projection only along exact retained selected ancestry, plus89 exactcurrent records. Root must review and adopt; original manifestations and earlier qualification snapshots remain unchanged.',explicit_projection_validator_required=True)
+ p=E/f'historical-qualification-admission-proposal-v{a.revision}.json';raw=(json.dumps(proposal,sort_keys=True,indent=2,ensure_ascii=False)+'\n').encode();assert len(raw)<100000000 and(not p.exists()or p.read_bytes()==raw);p.write_bytes(raw)
+ print(json.dumps(dict(proposal=pin(str(p.relative_to(R))),cumulative_updates=len(mapped),current_records=len(selected['records']),untouched_older=len(byid)-len(mapped)),indent=2))

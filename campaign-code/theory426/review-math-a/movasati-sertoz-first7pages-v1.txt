@@ -1,0 +1,312 @@
+arXiv:1908.03221v2  [math.AG]  3 Oct 2020
+On reconstructing subvarieties from their periods
+Hossein Movasati 1 and Emre Can Sert ¨oz 2
+Abstract
+We give a new practical method for computing subvarieties of proje ctive hypersurfaces.
+By computing the periods of a given hypersurface X, we ﬁnd algebraic cohomology cycles
+on X. On well picked algebraic cycles, we can then recover the equations of subvarieties of
+X that realize these cycles. In practice, a bulk of the computations in volve transcendental
+numbers and have to be carried out with ﬂoating point numbers. How ever, if X is deﬁned over
+algebraic numbers then the coeﬃcients of the equations of subvar ieties can be reconstructed
+as algebraic numbers. A symbolic computation then veriﬁes the resu lts.
+As an illustration of the method, we compute generators of the Pica rd groups of some
+quartic surfaces. A highlight of the method is that the Picard group computations are proved
+to be correct despite the fact that the Picard numbers of our exa mples are not extremal.
+1 Introduction
+The Hodge conjecture asserts that on a smooth projective var iety over C, the Q-span of coho-
+mology classes of algebraic cycles and of Hodge cycles coinc ide [Del06]. One diﬃculty of this
+conjecture lies in the general lack of techniques that can re construct algebraic cycles from their
+cohomology classes. In this article, we take a computationa l approach to this reconstruction
+problem and develop Algorithm 3.1. The highlight of this alg orithm is its practicality. We
+have a computer implementation of the method that allows us t o give rigorous Picard group
+computations, see Section 3.1.
+Our approach parallels that of [GH83] where it is proven that the periods of a general curve
+in a high degree surface in P3 are suﬃcient to reconstruct the equations of the curve. Beca use
+period computations are expensive in practice, our intende d applications are towards low degree
+hypersurfaces where the periods give partial, but substant ial, information. The computation
+of the Picard rank of quartic surfaces in Section 3 is an examp le. On another note, we expect
+that one can experiment with reconstructing Hodge cycles in hypersurfaces where the Hodge
+conjecture is not known, using [Ser19; LS19] and the argumen ts here.
+1.1 Outline of the method
+For a smooth hypersurface X⊂ Pn+1C of degree d, Griﬃths residues [Gri69] establishes a con-
+nection between homogeneous polynomials p on Pn+1C and cohomology classes ωp on X, see
+Section 2.1 for a precise statement. Let Su be the space of degree u∈ Z homogeneous forms
+on Pn+1C , with Su = 0 if u < 0. For a topological cycle δ ∈ Hn(X, Z) and u, v ∈ Z with
+u + v = (n/2 + 1)d− n− 2 we consider the following pairing:
+Su× Sv→ C,(1.1)
+(p, q)↦→
+∫
+δ
+ωpq,
+1Instituto de Matem´ atica Pura e Aplicada, IMPA, Estrada Don a Castorina, 110, 22460-320, Rio de Janeiro,
+RJ, Brazil, www.impa.br/~hossein, hossein@impa.br
+2Max Planck Institute for Mathematics in the Sciences, MPI Mi S, Inselstraße 22, Leipzig 04103, Germany
+www.emresertoz.com, emre@sertoz.com
+1
+and the associated map ϕδ,u : Su→ S∨v with kernel ˜Iδ,u. See Section 3 and Algorithm 3.1 in
+particular on how to compute ˜Iδ,u.
+If δ = [ Y ] for a subvariety Y ⊂ X then the ideal ˜I = ⨁u∈N ˜Iδ,u contains the ideal I(Y ) of
+polynomials vanishing on Y (Proposition 2.2). However, the inclusion can be strict. Wh en Y is
+a complete intersection in Pn+1C an observation of [Dan17] implies that the ideals ˜Iδ and I(Y )
+coincide up to some explicit degree m (Corollary 2.7). This property is not limited to complete
+intersections, as we demonstrate by recovering the ideals o f twisted cubics on quartic surfaces,
+see Sections 2.3 and 3.2. We currently do not know how to compu te m a priori — unless Y is
+a complete intersection — but m is often easy to ﬁnd once ˜I is computed.
+1.2 Applications to quartic surfaces
+Starting with the deﬁning equation of the hypersurface X, we can numerically approximate
+its periods [Ser19], deduce Hodge cycles δ on the cohomology of X [LS19], and compute the
+associated ideals ˜Iδ (Section 3). In this manner, it is now possible to construct rigorous lower
+bounds for the group of Hodge cycles on X. In order to demonstrate the method, we prove that
+the following two quartic surfaces
+X = Z(x4 + x3z− xy3 + y4 + z4 + w4)⊂ P3C,
+X = Z(5x4− 4x2zw + 8y4− 5z4 + 4zw3)⊂ P3C
+have Picard numbers 8 and 14 respectively (Section 3.1).
+The novelty of the method is that it bypasses the need to symbo lically search for points in
+Hilbert schemes of X, which is prohibitively expensive to carry out with present day computers.
+Once the periods of X are computed, simple linear algebra gives (an approximatio n of) the
+equations cutting out subvarieties on X.
+Explicit determination of algebraic cycles on the surface X gives a lower bound on its Picard
+group. As our method places these classes inside the integra l homology of X, we can saturate
+the lattice they generate. To claim that this saturation is t he Picard group we need to ﬁnd a
+(sharp) upper bound on the Picard number. We search for this c omplementary upper bound by
+reducing to ﬁnite characteristic, see [AKR10] or [CS20].
+1.3 Perfect Hodge cycles
+This work prompts the question: Which algebraic subvarieti es are reconstructible from their
+periods in general? A major step forward would be to determin e if all the equations obtained
+from the periods of an algebraic cycle are caused by a represe ntative of that cycle.
+The notion of a perfect Hodge class given in Deﬁnition 2.10 makes this requirement p recise.
+We demonstrate by way of example that knowing if a cycle is per fect has strong implications for
+the reconstruction step: Proposition 2.13 states that if th e class of a twisted cubic in a quartic
+surface is perfect then this twisted cubic can be reconstruc ted from its periods.
+We ask in Question 2.12 if all algebraic classes are perfect, believing that an investigation of
+this problem will be fruitful.
+1.4 Fields of deﬁnition of algebraic cycles
+In the last section of this article we study smooth projectiv e varieties in general, only with
+the assumption that they are deﬁned over a subﬁeld k⊂ C of the complex numbers. In this
+2
+generality, we can not use Griﬃths’ basis for cohomology and our method does not generalize.
+Nevertheless, we want to facilitate the search for algebrai c cycles with the aid of periods.
+We ask “Given the periods of an algebraic subvariety Y on X, what can we recover about
+Y ?” If kY /k is the ﬁeld generated by the periods of Y over k then there exists an integer m
+and an algebraic cycle Z on X deﬁned over kY such that the cohomology class of Z is equal to
+the cohomology class of mY (Proposition 4.4). In practice, having bounds on m for which such
+a cycle Z exists is desirable. Working with divisors Y ⊂ X and assuming H 1(X,OX ) = 0, we
+compute an explicit bound for m (Theorem 4.5). It follows that if, in addition, H 2(X, Z) has
+no torsion and X(k)⁄=∅ then we may take m = 1. The point of this result is that it simpliﬁes
+the search for explicit divisors whose classes generate the Picard group of a given variety.
+The foundational results in the last section are well-known , but we hope our exposition, with
+an eye towards computation, will be of help in developing the techniques further.
+1.5 Notation
+Throughout this paper, k will be a subﬁeld of the complex numbers C. We will denote by
+S = k[x0, . . . , xn+1] the homogeneous coordinate ring of Pn+1k and by Su ⊂ S the subspace
+of degree u∈ Z homogeneous forms in S. For a smooth projective variety X/k the symbols
+HmdR(X/k), H p,qdR(X/k) refer to the algebraic de Rahm cohomology of X [Gro66]. The Hodge
+ﬁltration on cohomology is denoted by F ℓHmdR(X/k)≃ ⨁p≥ℓ Hp,m−p. We will write H m(X, Z),
+Hm(X, Q), H m(X, Z) and H m(X, Q) for the singular homology and cohomology groups of the
+underlying complex analytic variety X an of X. The canonical pairing between a cohomology
+class and a homology class will be denoted by the integration symbol.
+Acknowledgements
+We are grateful to Pierre Deligne for his detailed comments o n an earlier draft of this paper which
+shaped the present version. We also beneﬁted from our conver sations with Daniele Agostini,
+Moritz Firsching, Uwe Nagel, Frank Schreyer and Bernd Sturm fels. The second author would
+like to thank IMPA for additional funding and hospitality du ring his visit. We are indebted to
+the anonymous referee for giving valuable insight and contr ibuting Proposition 2.15.
+2 Reconstructing equations of eﬀective Hodge cycles
+Let X⊂ Pn+1k , k⊂ C, be an even dimensional smooth hypersurface given by the zer o set of a
+homogeneous polynomial f∈ S = k[x0, . . . , xn+1], and Y ⊂ X a subvariety of dimension n/2.
+By periods of Y we mean the following linear map:
+(2.1) H n/2,n/2dR (X/k)→ C : ω↦→
+∫
+Y
+ω.
+In this section we construct an ideal ˜I[Y ] from the periods of Y and study how much of the ideal
+of Y can be recovered from ˜I[Y ]. Combining this with previous work to compute periods, we ﬁn d
+the equations for conics and twisted cubics inside quartic s urfaces. We also ask if the ideal ˜I[Y ]
+is entirely geometric in origin, that is, if it is spanned by t he ideals of subvarieties of X whose
+primitive cohomology classes are proportional to that of Y . We demonstrate how such a result
+can be used (or falsiﬁed) with the example of a twisted cubic o n a quartic surface.
+3
+A quotient Iδ of the ideal π( ˜Iδ) appears in the literature in the context of the tangent spac es
+of the Hodge and Noether–Lefschetz loci [Voi07, §6.2], [Dan17], [Vil], [MV, §11]. See Section 2.2
+for the relation between these two ideals.
+2.1 An ideal attached to Hodge cycles
+Let X = Z(f )⊂ Pn+1k be a hypersurface of degree d with n even. Let hn/2∈ Hn(X, Z) be
+the polarization on X, that is, the Poincar´ e dual of a ( n/2 + 1)-plane section of X. For any
+ring K we will write PH n(X, K)⊂ Hn(X, K) for the primitive cohomology groups, i.e., the space
+orthogonal to hn/2.
+Denote by S = k[x0, . . . , xn+1] the coordinate ring of Pn+1k and for each u∈ Z let Su⊂ S be
+the space of homogenous polynomials of degree u, with Su = 0 if u < 0. For a variety Y⊂ Pn+1k
+let I(Y )⊂ S be the ideal of Y . Let
+N := d− n− 2
+and for each ℓ≥ 0 denote the Griﬃths residue maps [Gri69] as follows:
+SN +ℓd ։ F n−ℓHndR(X) = ⨁
+i≤ℓ
+PHn−i,i(X),(2.2)
+p↦→ ωp := res
+( p
+f ℓ+1 Ω
+)
+,
+where
+Ω :=
+n+1∑
+i=0
+(−1)ixidx0 . . . ˆdxi . . .dxn+1
+and hat denotes omission. In this paper we will identify Hodg e cycles in homology and coho-
+mology using Poincar´ e duality and write
+Hdgn/2(X) =
+{
+δ∈ Hn(X, Z)
+⏐⏐⏐ ∫
+δ
+F n/2+1HndR(X) = 0
+}
+.
+Deﬁnition 2.1. For each u∈ Z let v = N + n2 d− u and, for each Hodge class δ∈ Hdgn/2(X),
+consider the pairing:
+(2.3) Su× Sv→ C : (p, q)↦→
+∫
+δ
+ωpq.
+Expressed diﬀerently, we have a map ϕδ,u : Su⊗ C→ S∨v⊗ C and the kernel
+˜Iδ,u := ker ϕδ,u.
+Let ˜Iδ = ⨁u≥0 ˜Iδ,u⊂ S and observe that ˜Iδ is an ideal.
+Proposition 2.2. If δ = [Y ] for a subvariety Y⊂ X then I(Y )⊂ ˜I[Y ].
+Proof. Since S<0 = 0, for any u > N + n2 d we trivially have ˜Iδ,u = Su. For u≤ N + n2 d,
+p∈ I(Y )u and any q∈ Sv we have pq∈ I(Y )N + n2 d. Therefore, it will be suﬃcient to show that
+for any p∈ I(Y )N + n2 d we have ∫Y ωp = 0.
+Since ωp∈ Fn/2HndR(X) = ⨁i≤n/2 Hn−i,i(X) we can write ωp = ∑i≥n/2(ωp)i,n−i respect-
+ing the Hodge structure. Since δ = [ Y ] is algebraic,
+∫
+δ ωp =
+∫
+Y (ωp)n/2,n/2. As computed
+4
+in [CG80], the class ( ωp)n/2,n/2 admits a simple representation as a ˇCeck cohomology class in
+PHn/2(X, Ωn/2X/k). Let us write Uj⊂ X for the open locus where the j-th derivative fj := ∂f /∂xj
+does not vanish, and let ιj be the operator which contracts forms by ∂/∂x j . Given a tuple
+J = ( j0, . . . , jq)∈{ 0, . . . , n + 1}q+1 write UJ =∩j∈J Uj, ιJ = ιjq◦···◦ ιj0, Ω J = ιJ Ω and
+fJ = ∏j∈J fj. We then have the following equivalence of ˇCeck cocycles (modulo coboundary):
+(2.4) ( ωp)n/2,n/2≡
+(
+p ΩJ
+fJ
+, UJ
+)
+|J|=n/2+1
+.
+When p ∈ I(Y ), the form representing ( ωp)n/2,n/2 will pullback to zero on Y . Therefore∫
+Y (ωp)n/2,n/2 = 0.
+2.2 First consequences
+Let S = k[x0, . . . , xn+1] be the coordinate ring of Pn+1k and Jac( f ) = ( f0, . . . , fn+1), f i := ∂f∂xi
+be the Jacobian ideal of f , R = S/ Jac(f ) and π : S→ R the quotient map. We will write
+Ru = π(Su) and for each δ∈ Hdgn/2(X) write Iδ = π( ˜Iδ).
+Lemma 2.3. For any δ∈ Hdgn/2(X) we have ˜Iδ = π−1(Iδ).
+Proof. We need to show that Jac( f )⊂ ˜Iδ. It will be suﬃcient to show that if p∈ Jac(f )∩SN + n2 d
+then ωp annihilates δ. The residue map res : SN +ℓd→ F n−ℓHndR(X) can be factored into an
+isomorphism taking the form Rn+ℓd ∼→ F n−ℓHndR(X)/F n−ℓ+1HndR(X) : p↦→ (ωp)n−ℓ,ℓ. Combine
+this observation with the fact that F n/2+1HndR(X) annihilates Hdg n/2(X).
+For δ∈ Hdgn/2(X) write δprim∈ PHn/2(X, Q) for the primitive part of δ.
+Lemma 2.4. For any δ, δ′∈ Hdgn/2(X) we have Iδ = Iδ′ if Q⟨δprim⟩ = Q⟨δ′prim⟩.
+Proof. Since every form ωp annihilates the polarization hn/2, we have Iδ = Iδprim. On the other
+hand, the kernel of the linear form p↦→
+∫
+δprim ωp depends only on the line spanned by the class
+δprim.
+Suppose Y ⊂ X is a complete intersection of dimension n/2 in Pn+1k and write Y =
+Z(g0, . . . , gn/2). Assuming that di = deg gi < d we can ﬁnd homogeneous forms h0, . . . , hn/2∈ S
+such that f = g0h0 +··· + gn/2hn/2.
+Proposition 2.5 (Proposition 2.14 [Dan17]) . With Y⊂ X as above, we have
+I[Y ] = (π(g0), . . . , π(gn/2), π(h0), . . . , π(hn/2)).
+Corollary 2.6. We have
+˜I[Y ] = (g0, . . . , gn/2, h0, . . . , hn/2, f0, . . . , fn+1).
+Proof. This follows from Proposition 2.5 and Lemma 2.3.
+Corollary 2.7. If there exists an m∈ N such that for all i, di < d− m then ˜I[Y ],≤m = I(Y )≤m.
+Proof. Since deg hi = d− di and deg fi = d− 1 the result follows from Corollary 2.6.
+5
+Example 2.8. Suppose Y ⊂ X is an n2 -plane and deg X ≥ 3. Then, we can recover the
+equations cutting out Y from its Hodge class, since Corollary 2.7 implies I(Y )1 = ˜I[Y ],1.
+Example 2.9. Suppose n = 2 and C ⊂ X ⊂ P3k is a smooth conic ( d1 = 1 , d 2 = 2). If
+d≥ 5 then by Corollary 2.7 the ideal cutting out C is generated by ˜I[C],≤2. However, if d = 4
+then dim ˜I[C],1 = 1 but dim ˜I[C],2 = 6 although dim I(C)2 = 5. The interference with the
+quadrics is predicted by Lemma 2.4: if H is the plane containing C then H∩ X = C∪ C ′,
+where C ′ is a possibly singular conic with [ C]prim =−[C ′]prim. Indeed, Proposition 2.5 implies
+˜I[C],2 = I(C)2 + I(C ′)2.
+2.3 Perfect Hodge classes and the twisted cubic
+Lemma 2.4 gives a natural source for polynomials appearing i n ˜Iδ. We distinguish the Hodge
+classes for which this is the only source.
+Deﬁnition 2.10. A Hodge class δ ∈ Hdgn/2(X) is called perfect at level m if there exists
+Y1, . . . , Ys⊂ X of codimension n/2 such that Q⟨[Yi]prim⟩ = Q⟨δprim⟩ and Iδ,≤m = ∑si=1 π(I(Yi)≤m).
+If Iδ = ∑si=1 π(I(Yi)) then δ is perfect.
+Example 2.11. Hodge classes supported on a complete intersection variety Y = Z(g0, . . . , gn/2)
+with deg gi < d are perfect. In fact, the inclusion of the elements gi, hi∈ Iδ in Proposition 2.5
+uses the following observation: Let Yi = Z(g0, . . . , gi−1, hi, gi+1, . . . , gn/2)⊂ X and note that
+Y∪ Yi = X∩ Z(g0, . . . , gi−1, gi+1, . . . , gn/2). This implies that [ Y ]prim =−[Yi]prim. Now apply
+Lemma 2.4.
+Question 2.12. Are all algebraic Hodge classes perfect?
+If the answer to this question is negative, it would be beneﬁc ial to have a general principle
+to detect if a given eﬀective algebraic class is perfect. As we demonstrate below, it would then
+be possible to determine if an algebraic subvariety represe nting a given perfect class can be
+reconstructed from its periods.
+2.3.1 Twisted cubics in quartic surfaces
+We now consider the simplest non-trivial non-complete inte rsection: a twisted cubic T in a
+smooth quartic surface X⊂ P3k. We prove below that T is perfect at level 2 if and only if I(T )
+can be recovered from ˜I[T ] (i.e. dim ˜I[T ],2 = 3).
+Proposition 2.13. Let T be a twisted cubic in a smooth quartic surface X⊂ P3k. The class [T ]
+is perfect at level 2 if and only if ˜I[T ],1 = 0 and dim ˜I[T ],2 = 3.
+Proof. Since I(T )1 = 0 and dim I(T )2 = 3 the “if” implication is immediate. We now assume
+that [ T ] is perfect and compute ˜I[T ],m for m = 1, 2.
+We begin with m = 1. If ˜I[T ],1 is non-zero then (by hypothesis) there exists a curve C⊂ X
+lying in a plane Z(h), h∈ ˜I[T ],1, such that Q⟨[C]prim⟩ = Q⟨[T ]prim⟩. Since [ C]prim⁄= 0, [ C] is
+either a line, a (possibly singular) conic or an elliptic cur ve. The self intersection numbers of
+[C] in each case are −2,−2 and 0 respectively. Since [ C]prim = [C]− d4 h, where d is the degree
+of C, we have [ C]2prim =−9/4,−3,−9/4 respectively. Whereas, [ T ]2prim =−2− 32/4 =−17/4.
+Since a[T ]prim = b[C]prim for non-zero integers a, b the quotient [ C]2prim/[T ]2prim∈{ 12/17, 9/17}
+must be the square of a rational number. As this is not the case , we conclude ˜I[T ],1 = 0.
+6
+Now we consider m = 2. If dim ˜I[T ],2 > 3 then there exists a curve C⊂ X, possibly with
+non-reduced components, lying in a quadric surface Q = Z(q) such that q does not vanish on T ,
+q∈ ˜I[T ],2 and Q⟨[C]prim⟩ = Q⟨[T ]prim⟩. Note that we are not free to pick any q in ˜I[T ],2\ I(T )2
+and so we may not assume Q is smooth.
+Case I: Q is smooth. Now C∈ Q≃ P1× P1 is of bidegree ( a, b) for some 1 ≤ a≤ b≤ 4. Note
+(a, b)⁄= (1, 1) or (4 , 4), because the former would imply that C is contained in a plane and the
+latter would imply [ C]prim = 0. Since both X and Q are smooth the curve C is a local complete
+intersection in both, therefore the dualizing sheaf ωC/k exists and can be computed by adjunction
+on either X or Q [Liu02, §6.4.2]. In particular, equating the two expressions for the degree of
+deg ωC/k by computing it on X and on Q respectively we obtain [ C]2 = b(a− 2) + a(b− 2).
+Since the degree of C is a + b we ﬁnd [ C]2prim = b(a− 2) + a(b− 2)− (a + b)2/4. As before,
+the quotient [ C]2prim/[T ]2prim must be the square of a rational number. In the given range of
+possibilities of a, b this can only be realized if ( a, b) = (1 , 2) or (2 , 3) and in both cases [ C]2prim =
+−17/4 = [ T ]2prim. As these primitive classes are proportional, we conclude [ C]prim =±[T ]prim
+and [ C] =±[T ]prim + a+b4 h. Since C is contained in a quadric not containing T , the intersection
+number C· T must be an integer between 0 and 6. For ( a, b) = (1 , 2) or (2 , 3) this is not the
+case. Therefore, no such C exists.
+Case II: Q is an irreducible cone. Pass to the desingularization ˜Q→ Q and let ˜C⊂ ˜Q be
+the proper transform of C. This time we have deg ω ˜C≤ deg ωC = [ C]2 and we can compute
+the left hand side by adjunction on ˜Q. The surface ˜Q is a Hirzebruch surface of degree 2, we
+refer to [Har77, §V.2] for general properties of such surfaces. We have Pic( ˜Q) = Z⟨e, f⟩ where
+e2 =−2, e· f = 1 , f 2 = 0. Here e represents the class of the exceptional divisor E and f the
+class of the proper transform of a line in Q. Let us write ˜ c := [ ˜C] = ae + bf , where b equals the
+degree of C in P3k.
+Since ˜C has no component supported on E the relations e· ˜c, f· ˜c≥ 0 imply b≥ 2a≥ 0.
+The class of a plane section is h = e + 2f and since C is a component of X∩ Q, the class
+4h− ˜c must also be eﬀective. These give the additional constraints a≤ 4 and b≤ 8. We may
+assume C is not planar, and since any curve of degree ≤ 2 in Q is planar we conclude b > 2.
+Furthermore, C⁄= X∩ Q thus b < 8. Moreover, if b = 7 then C diﬀers from being the complete
+intersection X∩ Q by the class of a line L. Thus [ L]prim is proportional to [ T ]prim in X, which
+is a contradiction. This ensures b < 7.
+Now deg ω ˜C =−2(a2−ab+b)≤ [C]2 and deg C = b so that−2(a2−ab+b)−b2/4≤ [C]2prim <
+0. We see that there are no pairs ( a, b) in the speciﬁed range which allows for [ C]2prim/[T ]2prim to
+be the square of a rational number and for [ C]· [T ]∈{ 0, . . . ,6}.
+Case III: Q is the union of two distinct planes. This time C = C1 + C2 with Ci’s lying in
+diﬀerent planes and with C not planar. Since each Ci is a plane curve of degree 1, 2 or 3 we
+can readily compute the possible range of values of ([ C]2, deg(C)). None of these pairs give a
+primitive class proportional to [ T ]prim.
+Case IV: Q is a double plane. Now [C] must be the sum of components of H∩ X for a plane
+H, but with multiplicities between 0 , 1, 2. As we can always pass to 2[ H∩ X]− [C] without
+changing the span of the primitive part of [ C], we can reduce to the planar case unless H∩ X
+has at least three components and all three coeﬃcients 0 , 1, 2 must appear in their sum [ C].
+There are only three cases to consider and they are all elimin ated as above.
+Remark 2.14. Sampling tens of thousands of quartics containing a twisted cubic, we observed
+that the class [ T ] is perfect at level 2 on all of these examples. See Section 3. 2.2.
+7

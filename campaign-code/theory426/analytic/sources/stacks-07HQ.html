@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#d9d8d1">
+
+<title>Section 60.6 (07HQ): Module of differentials&mdash;The Stacks project</title>
+
+<meta name="description" content="an open source textbook and reference work on algebraic geometry">
+
+<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+<link rel="stylesheet" type="text/css" href="/static/css/style.css">
+<link rel="stylesheet" type="text/css" href="/static/css/print.css">
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ['tex2jax.js'],
+    jax: ['input/TeX','output/HTML-CSS'],
+    TeX: {
+      extensions: ['AMSmath.js', 'AMSsymbols.js', '/static/XyJax/extensions/TeX/xypic.js'],
+      Macros: {
+        linebreak: ["", 1, ""],
+        },
+      TagSide: 'left'
+    },
+    tex2jax: {
+      inlineMath: [['$','$']],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+    },
+    'HTML-CSS': {
+    	scale: 100,
+	availableFonts: [],
+    }
+  });
+</script>
+
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js" integrity="sha384-crwIf/BuaWM9rM65iM+dWFldgQ1Un8jWZMuh3puxb8TOY9+linwLoI7ZHZT+aekW" crossorigin="anonymous"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+<link rel="stylesheet" type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" integrity="sha384-yBEPaZw444dClEfen526Q6x4nwuzGO6PreKpbRVSLFCci3oYGE5DnD1pNsubCxYW" crossorigin="anonymous">
+<script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js" integrity="sha384-cd07Jx5KAMCf7qM+DveFKIzHXeCSYUrai+VWCPIXbYL7JraHMFL/IXaCKbLtsxyB" crossorigin="anonymous"></script>
+
+<link rel="icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+<link rel="shortcut icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+
+
+  <script type="text/javascript" src="/static/js/toggle.js"></script>
+  <script type="text/javascript" src="/static/js/comments.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/easymde@2.0.1/dist/easymde.min.css" integrity="sha384-IRbzB9px0sfIx90vkN+geaX3F4LVcg/M+k5vmVkfjs5TnRX3MIhGS8Ma06ALKVYp" crossorigin="anonymous">
+  <script src="https://unpkg.com/easymde@2.0.1/dist/easymde.min.js" integrity="sha384-v06sb0t0ToY1YRtVlfD/GCGpIZ/QHYyeH2Gzjvr0ZJI62/50DIzT8XRgQ6JvptVu" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.css" integrity="sha384-8xTxM5sJRAUB0ckdBghB5am+aw+0kC5FfSUzMI+KI+UD8uBCNeSkdi8I1J4+Wjwu" crossorigin="anonymous">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.js" integrity="sha384-gE5xOW4MVOjJL1A2SbxwvQw/qet6h8Vdv06j3JQGhBW4d1H5hXYB12WsrUBgU439" crossorigin="anonymous"></script>
+
+
+</head>
+
+<body>
+<div class="container-fluid bounded">
+  <div id="first-bar" class="row topbar inner-top top">
+    <header class="col">
+      <h1><a href="/">The Stacks project</a></h1>
+    </header>
+
+    <nav id="header">
+      <ul id="quicklinks">
+        <li><a href="/bibliography">bibliography</a>
+        <li><a href="https://www.math.columbia.edu/~dejong/wordpress/">blog</a>
+      </ul>
+
+      <form id="quicksearch" action="/search">
+        <span id="search-icon"><img src="/static/images/search.svg"></span>
+        <input type="search" name="query" size="16" placeholder="keywords or a tag" value="">
+      </form>
+    </nav>
+  </div>
+
+  <nav id="second-bar" class="row topbar sticky-top">
+    
+      <ul class="col-11 col-sm-11 col-md-11 col-lg-12 col-xl-12" id="crumbs">
+        <li><a href="/browse">Table of contents</a></li>
+        
+  
+  
+    <li>Part <a href="/tag/0ELV" data-tag="0ELV">3</a>: Topics in Scheme Theory
+    
+  
+    <li>Chapter <a href="/tag/07GI" data-tag="07GI">60</a>: Crystalline Cohomology
+    
+  
+    <li class="active">Section <a href="/tag/07HQ" data-tag="07HQ">60.6</a>: Module of differentials
+    <span id="citation">(<a href="/tag/07HQ/cite">cite</a>)</span>
+  
+
+
+      </ul>
+    
+
+    
+      <div class="col-1 col-sm-1 col-md-1" id="burger">
+        <input type="checkbox" id="burger-input"></input>
+
+        <label id="burger-icon" for="burger-input">
+          <span id="top-bun"></span>
+          <span id="meat"></span>
+          <span id="bottom-bun"></span>
+        </label>
+
+        <div id="burger-content">
+          
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/07HL">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/07I1">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  
+
+
+        </div>
+      </div>
+    
+
+    
+  </nav>
+
+  <div class="row" id="content">
+    <section id="main" class="col-xs-12 col-sm-12 col-md-12 col-lg-8 col-xl-8">
+      
+<div class="html" id="tag">
+  
+
+  
+
+  
+
+  <h2 id="crystalline-section-differentials" class="tex-section"><span data-tag="07HQ">60.6</span> Module of differentials</h2>
+
+<p>
+In this section we develop a theory of modules of differentials for divided power rings. 
+</p>
+<p>
+<article class="env-definition" id="07HR">
+  <p><a class="environment-identifier" href="/tag/07HR">Definition <span data-tag="07HR">60.6.1</span>.</a> Let $A$ be a ring. Let $(B, J, \delta )$ be a divided power ring. Let $A \to B$ be a ring map. Let $M$ be an $B$-module. A <em>divided power $A$-derivation</em> into $M$ is a map $\theta : B \to M$ which is additive, annihilates the elements of $A$, satisfies the Leibniz rule $\theta (bb') = b\theta (b') + b'\theta (b)$ and satisfies </p>
+  <div class="equation">
+  \[  \theta (\delta _ n(x)) = \delta _{n - 1}(x)\theta (x)  \]
+</div>
+  <p> for all $n \geq 1$ and all $x \in J$. </p>
+</article> 
+</p>
+<p>
+In the situation of the definition, just as in the case of usual derivations, there exists a <em>universal divided power $A$-derivation</em> 
+</p>
+<div class="equation">
+  \[  \text{d}_{B/A, \delta } : B \to \Omega _{B/A, \delta }  \]
+</div>
+<p>
+ such that any divided power $A$-derivation $\theta : B \to M$ is equal to $\theta = \xi \circ d_{B/A, \delta }$ for some unique $B$-linear map $\xi : \Omega _{B/A, \delta } \to M$. If $(A, I, \gamma ) \to (B, J, \delta )$ is a homomorphism of divided power rings, then we can forget the divided powers on $A$ and consider the divided power derivations of $B$ over $A$. Here are some basic properties of the universal module of (divided power) differentials. 
+</p>
+<p>
+<article class="env-lemma" id="07HS">
+  <p><a class="environment-identifier" href="/tag/07HS">Lemma <span data-tag="07HS">60.6.2</span>.</a> Let $A$ be a ring. Let $(B, J, \delta )$ be a divided power ring and $A \to B$ a ring map. </p>
+  <p><ol>
+  <li><p>
+Consider $B[x]$ with divided power ideal $(JB[x], \delta ')$ where $\delta '$ is the extension of $\delta $ to $B[x]$. Then 
+</p>
+<div class="equation">
+  \[  \Omega _{B[x]/A, \delta '} = \Omega _{B/A, \delta } \otimes _ B B[x] \oplus B[x]\text{d}x.  \]
+</div>
+</li><li><p>
+Consider $B\langle x \rangle $ with divided power ideal $(JB\langle x \rangle + B\langle x \rangle _{+}, \delta ')$. Then 
+</p>
+<div class="equation">
+  \[  \Omega _{B\langle x\rangle /A, \delta '} = \Omega _{B/A, \delta } \otimes _ B B\langle x \rangle \oplus B\langle x\rangle \text{d}x.  \]
+</div>
+</li><li><p>
+Let $K \subset J$ be an ideal preserved by $\delta _ n$ for all $n > 0$. Set $B' = B/K$ and denote $\delta '$ the induced divided power on $J/K$. Then $\Omega _{B'/A, \delta '}$ is the quotient of $\Omega _{B/A, \delta } \otimes _ B B'$ by the $B'$-submodule generated by $\text{d}k$ for $k \in K$. 
+</p>
+</li>
+</ol></p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      These are proved directly from the construction of $\Omega _{B/A, \delta }$ as the free $B$-module on the elements $\text{d}b$ modulo the relations 
+    <p>
+      <ol>
+  <li><p>
+$\text{d}(b + b') = \text{d}b + \text{d}b'$, $b, b' \in B$, 
+</p>
+</li><li><p>
+$\text{d}a = 0$, $a \in A$, 
+</p>
+</li><li><p>
+$\text{d}(bb') = b \text{d}b' + b' \text{d}b$, $b, b' \in B$, 
+</p>
+</li><li><p>
+$\text{d}\delta _ n(f) = \delta _{n - 1}(f)\text{d}f$, $f \in J$, $n > 1$. 
+</p>
+</li>
+</ol>
+    <p>
+       Note that the last relation explains why we get “the same” answer for the divided power polynomial algebra and the usual polynomial algebra: in the first case $x$ is an element of the divided power ideal and hence $\text{d}x^{[n]} = x^{[n - 1]}\text{d}x$. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+Let $(A, I, \gamma )$ be a divided power ring. In this setting the correct version of the powers of $I$ is given by the divided powers 
+</p>
+<div class="equation">
+  \[  I^{[n]} = \text{ideal generated by } \gamma _{e_1}(x_1) \ldots \gamma _{e_ t}(x_ t) \text{ with }\sum e_ j \geq n\text{ and }x_ j \in I.  \]
+</div>
+<p>
+ Of course we have $I^ n \subset I^{[n]}$. Note that $I^{[1]} = I$. Sometimes we also set $I^{[0]} = A$. 
+</p>
+<p>
+<article class="env-lemma" id="07HT">
+  <p><a class="environment-identifier" href="/tag/07HT">Lemma <span data-tag="07HT">60.6.3</span>.</a> Let $(A, I, \gamma ) \to (B, J, \delta )$ be a homomorphism of divided power rings. Let $(B(1), J(1), \delta (1))$ be the coproduct of $(B, J, \delta )$ with itself over $(A, I, \gamma )$, i.e., such that </p>
+  <div class="equation">
+  \[  \xymatrix{ (B, J, \delta ) \ar[r] &  (B(1), J(1), \delta (1)) \\  (A, I, \gamma ) \ar[r] \ar[u] &  (B, J, \delta ) \ar[u] }  \]
+</div>
+  <p> is cocartesian. Denote $K = \mathop{\mathrm{Ker}}(B(1) \to B)$. Then $K \cap J(1) \subset J(1)$ is preserved by the divided power structure and </p>
+  <div class="equation">
+  \[  \Omega _{B/A, \delta } = K/ \left(K^2 + (K \cap J(1))^{[2]}\right)  \]
+</div>
+  <p> canonically. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      The fact that $K \cap J(1) \subset J(1)$ is preserved by the divided power structure follows from the fact that $B(1) \to B$ is a homomorphism of divided power rings. 
+    <p>
+      Recall that $K/K^2$ has a canonical $B$-module structure. Denote $s_0, s_1 : B \to B(1)$ the two coprojections and consider the map $\text{d} : B \to K/(K^2 +(K \cap J(1))^{[2]})$ given by $b \mapsto s_1(b) - s_0(b)$. It is clear that $\text{d}$ is additive, annihilates $A$, and satisfies the Leibniz rule. We claim that $\text{d}$ is a divided power $A$-derivation. Let $x \in J$. Set $y = s_1(x)$ and $z = s_0(x)$. We will use $\delta $ instead of $\delta (1)$ for the divided power structure on $J(1)$. We have to show that $\delta _ n(y) - \delta _ n(z) = \delta _{n - 1}(y)(y - z)$ modulo $K^2 +(K \cap J(1))^{[2]}$ for $n \geq 1$. The equality holds for $n = 1$. Assume $n > 1$. Note that $\delta _ i(y - z)$ lies in $(K \cap J(1))^{[2]}$ for $i > 1$. Calculating modulo $K^2 + (K \cap J(1))^{[2]}$ we have 
+    <p>
+      <div class="equation">
+  \[  \delta _ n(z) = \delta _ n(z - y + y) = \sum \nolimits _{i = 0}^ n \delta _ i(z - y)\delta _{n - i}(y) = \delta _{n - 1}(y) \delta _1(z - y) + \delta _ n(y)  \]
+</div>
+    <p>
+       This proves the desired equality. 
+    <p>
+      Let $M$ be a $B$-module. Let $\theta : B \to M$ be a divided power $A$-derivation. Set $D = B \oplus M$ where $M$ is an ideal of square zero. Define a divided power structure on $J \oplus M \subset D$ by setting $\delta _ n(x + m) = \delta _ n(x) + \delta _{n - 1}(x)m$ for $n > 1$, see Lemma <a href="/tag/07HH" data-tag="07HH">60.3.1</a>. There are two divided power algebra homomorphisms $B \to D$: the first is given by the inclusion and the second by the map $b \mapsto b + \theta (b)$. Hence we get a canonical homomorphism $B(1) \to D$ of divided power algebras over $(A, I, \gamma )$. This induces a map $K \to M$ which annihilates $K^2$ (as $M$ is an ideal of square zero) and $(K \cap J(1))^{[2]}$ as $M^{[2]} = 0$. The composition $B \to K/K^2 + (K \cap J(1))^{[2]} \to M$ equals $\theta $ by construction. It follows that $\text{d}$ is a universal divided power $A$-derivation and we win. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-remark" id="07HU">
+  <p><a class="environment-identifier" href="/tag/07HU">Remark <span data-tag="07HU">60.6.4</span>.</a> Let $A \to B$ be a ring map and let $(J, \delta )$ be a divided power structure on $B$. The universal module $\Omega _{B/A, \delta }$ comes with a little bit of extra structure, namely the $B$-submodule $N$ of $\Omega _{B/A, \delta }$ generated by $\text{d}_{B/A, \delta }(J)$. In terms of the isomorphism given in Lemma <a href="/tag/07HT" data-tag="07HT">60.6.3</a> this corresponds to the image of $K \cap J(1)$ in $\Omega _{B/A, \delta }$. Consider the $A$-algebra $D = B \oplus \Omega ^1_{B/A, \delta }$ with ideal $\bar J = J \oplus N$ and divided powers $\bar\delta $ as in the proof of the lemma. Then $(D, \bar J, \bar\delta )$ is a divided power ring and the two maps $B \to D$ given by $b \mapsto b$ and $b \mapsto b + \text{d}_{B/A, \delta }(b)$ are homomorphisms of divided power rings over $A$. Moreover, $N$ is the smallest submodule of $\Omega _{B/A, \delta }$ such that this is true. </p>
+</article> 
+</p>
+<p>
+<article class="env-lemma" id="07HV">
+  <p><a class="environment-identifier" href="/tag/07HV">Lemma <span data-tag="07HV">60.6.5</span>.</a> In Situation <a href="/tag/07MD" data-tag="07MD">60.5.1</a>. Let $(B, J, \delta )$ be an object of $\text{CRIS}(C/A)$. Let $(B(1), J(1), \delta (1))$ be the coproduct of $(B, J, \delta )$ with itself in $\text{CRIS}(C/A)$. Denote $K = \mathop{\mathrm{Ker}}(B(1) \to B)$. Then $K \cap J(1) \subset J(1)$ is preserved by the divided power structure and </p>
+  <div class="equation">
+  \[  \Omega _{B/A, \delta } = K/ \left(K^2 + (K \cap J(1))^{[2]}\right)  \]
+</div>
+  <p> canonically. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Word for word the same as the proof of Lemma <a href="/tag/07HT" data-tag="07HT">60.6.3</a>. The only point that has to be checked is that the divided power ring $D = B \oplus M$ is an object of $\text{CRIS}(C/A)$ and that the two maps $B \to D$ are morphisms of $\text{CRIS}(C/A)$. Since $D/(J \oplus M) = B/J$ we can use $C \to B/J$ to view $D$ as an object of $\text{CRIS}(C/A)$ and the statement on morphisms is clear from the construction. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="07HW">
+  <p><a class="environment-identifier" href="/tag/07HW">Lemma <span data-tag="07HW">60.6.6</span>.</a> Let $(A, I, \gamma )$ be a divided power ring. Let $A \to B$ be a ring map and let $IB \subset J \subset B$ be an ideal. Let $D_{B, \gamma }(J) = (D, \bar J, \bar\gamma )$ be the divided power envelope. Then we have </p>
+  <div class="equation">
+  \[  \Omega _{D/A, \bar\gamma } = \Omega _{B/A} \otimes _ B D  \]
+</div>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>First proof.</strong>
+       Let $M$ be a $D$-module. We claim that an $A$-derivation $\vartheta : B \to M$ is the same thing as a divided power $A$-derivation $\theta : D \to M$. The claim implies the statement by the Yoneda lemma. 
+    <p>
+      Consider the square zero thickening $D \oplus M$ of $D$. There is a divided power structure $\delta $ on $\bar J \oplus M$ if we set the higher divided power operations zero on $M$. In other words, we set $\delta _ n(x + m) = \bar\gamma _ n(x) + \bar\gamma _{n - 1}(x)m$ for any $x \in \bar J$ and $m \in M$, see Lemma <a href="/tag/07HH" data-tag="07HH">60.3.1</a>. Consider the $A$-algebra map $B \to D \oplus M$ whose first component is given by the map $B \to D$ and whose second component is $\vartheta $. By the universal property we get a corresponding homomorphism $D \to D \oplus M$ of divided power algebras whose second component is the divided power $A$-derivation $\theta $ corresponding to $\vartheta $. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<article class="env-proof">
+    <p>
+      <strong>Second proof.</strong>
+       We will prove this first when $B$ is flat over $A$. In this case $\gamma $ extends to a divided power structure $\gamma '$ on $IB$, see Divided Power Algebra, Lemma <a href="/tag/07H1" data-tag="07H1">23.4.2</a>. Hence $D = D_{B, \gamma '}(J)$ is equal to a quotient of the divided power ring $(D', J', \delta )$ where $D' = B\langle x_ t \rangle $ and $J' = IB\langle x_ t \rangle + B\langle x_ t \rangle _{+}$ by the elements $x_ t - f_ t$ and $\delta _ n(\sum r_ t x_ t - r_0)$, see Lemma <a href="/tag/07HC" data-tag="07HC">60.2.4</a> for notation and explanation. Write $\text{d} : D' \to \Omega _{D'/A, \delta }$ for the universal derivation. Note that 
+    <p>
+      <div class="equation">
+  \[  \Omega _{D'/A, \delta } = \Omega _{B/A} \otimes _ B D' \oplus \bigoplus D' \text{d}x_ t,  \]
+</div>
+    <p>
+       see Lemma <a href="/tag/07HS" data-tag="07HS">60.6.2</a>. We conclude that $\Omega _{D/A, \bar\gamma }$ is the quotient of $\Omega _{D'/A, \delta } \otimes _{D'} D$ by the submodule generated by $\text{d}$ applied to the generators of the kernel of $D' \to D$ listed above, see Lemma <a href="/tag/07HS" data-tag="07HS">60.6.2</a>. Since $\text{d}(x_ t - f_ t) = - \text{d}f_ t + \text{d}x_ t$ we see that we have $\text{d}x_ t = \text{d}f_ t$ in the quotient. In particular we see that $\Omega _{B/A} \otimes _ B D \to \Omega _{D/A, \gamma }$ is surjective with kernel given by the images of $\text{d}$ applied to the elements $\delta _ n(\sum r_ t x_ t - r_0)$. However, given a relation $\sum r_ tf_ t - r_0 = 0$ in $B$ with $r_ t \in B$ and $r_0 \in IB$ we see that 
+    <p>
+      <div class="equation">
+  \begin{align*}  \text{d}\delta _ n(\sum r_ t x_ t - r_0) &  = \delta _{n - 1}(\sum r_ t x_ t - r_0)\text{d}(\sum r_ t x_ t - r_0) \\ &  = \delta _{n - 1}(\sum r_ t x_ t - r_0) \left( \sum r_ t\text{d}(x_ t - f_ t) + \sum (x_ t - f_ t)\text{d}r_ t \right) \end{align*}
+</div>
+    <p>
+       because $\sum r_ tf_ t - r_0 = 0$ in $B$. Hence this is already zero in $\Omega _{B/A} \otimes _ A D$ and we win in the case that $B$ is flat over $A$. 
+    <p>
+      In the general case we write $B$ as a quotient of a polynomial ring $P \to B$ and let $J' \subset P$ be the inverse image of $J$. Then $D = D'/K'$ with notation as in Lemma <a href="/tag/07HB" data-tag="07HB">60.2.3</a>. By the case handled in the first paragraph of the proof we have $\Omega _{D'/A, \bar\gamma '} = \Omega _{P/A} \otimes _ P D'$. Then $\Omega _{D/A, \bar\gamma }$ is the quotient of $\Omega _{P/A} \otimes _ P D$ by the submodule generated by $\text{d}\bar\gamma _ n'(k)$ where $k$ is an element of the kernel of $P \to B$, see Lemma <a href="/tag/07HS" data-tag="07HS">60.6.2</a> and the description of $K'$ from Lemma <a href="/tag/07HB" data-tag="07HB">60.2.3</a>. Since $\text{d}\bar\gamma _ n'(k) = \bar\gamma '_{n - 1}(k)\text{d}k$ we see again that it suffices to divided by the submodule generated by $\text{d}k$ with $k \in \mathop{\mathrm{Ker}}(P \to B)$ and since $\Omega _{B/A}$ is the quotient of $\Omega _{P/A} \otimes _ A B$ by these elements (Algebra, Lemma <a href="/tag/00RU" data-tag="00RU">10.131.9</a>) we win. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-remark" id="07HZ">
+  <p><a class="environment-identifier" href="/tag/07HZ">Remark <span data-tag="07HZ">60.6.7</span>.</a> Let $A \to B$ be a ring map and let $(J, \delta )$ be a divided power structure on $B$. Set $\Omega _{B/A, \delta }^ i = \wedge ^ i_ B \Omega _{B/A, \delta }$ where $\Omega _{B/A, \delta }$ is the target of the universal divided power $A$-derivation $\text{d} = \text{d}_{B/A} : B \to \Omega _{B/A, \delta }$. Note that $\Omega _{B/A, \delta }$ is the quotient of $\Omega _{B/A}$ by the $B$-submodule generated by the elements $\text{d}\delta _ n(x) - \delta _{n - 1}(x)\text{d}x$ for $x \in J$. We claim Algebra, Lemma <a href="/tag/07HY" data-tag="07HY">10.132.2</a> applies. To see this it suffices to verify the elements $\text{d}\delta _ n(x) - \delta _{n - 1}(x)\text{d}x$ of $\Omega _ B$ are mapped to zero in $\Omega ^2_{B/A, \delta }$. We observe that </p>
+  <div class="equation">
+  \[  \text{d}(\delta _{n - 1}(x)) \wedge \text{d}x = \delta _{n - 2}(x) \text{d}x \wedge \text{d}x = 0  \]
+</div>
+  <p> in $\Omega ^2_{B/A, \delta }$ as desired. Hence we obtain a <em>divided power de Rham complex</em> </p>
+  <div class="equation">
+  \[  \Omega ^0_{B/A, \delta } \to \Omega ^1_{B/A, \delta } \to \Omega ^2_{B/A, \delta } \to \ldots  \]
+</div>
+  <p> which will play an important role in the sequel. </p>
+</article> 
+</p>
+<p>
+<article class="env-remark" id="07I0">
+  <p><a class="environment-identifier" href="/tag/07I0">Remark <span data-tag="07I0">60.6.8</span>.</a> Let $A \to B$ be a ring map. Let $\Omega _{B/A} \to \Omega $ be a quotient satisfying the assumptions of Algebra, Lemma <a href="/tag/07HY" data-tag="07HY">10.132.2</a>. Let $M$ be a $B$-module. A <em>connection</em> is an additive map </p>
+  <div class="equation">
+  \[  \nabla : M \longrightarrow M \otimes _ B \Omega  \]
+</div>
+  <p> such that $\nabla (bm) = b \nabla (m) + m \otimes \text{d}b$ for $b \in B$ and $m \in M$. In this situation we can define maps </p>
+  <div class="equation">
+  \[  \nabla : M \otimes _ B \Omega ^ i \longrightarrow M \otimes _ B \Omega ^{i + 1}  \]
+</div>
+  <p> by the rule $\nabla (m \otimes \omega ) = \nabla (m) \wedge \omega + m \otimes \text{d}\omega $. This works because if $b \in B$, then </p>
+  <div class="equation">
+  \begin{align*}  \nabla (bm \otimes \omega ) - \nabla (m \otimes b\omega ) &  = \nabla (bm) \wedge \omega + bm \otimes \text{d}\omega - \nabla (m) \wedge b\omega - m \otimes \text{d}(b\omega ) \\ &  = b\nabla (m) \wedge \omega + m \otimes \text{d}b \wedge \omega + bm \otimes \text{d}\omega \\ &  \  \  \  \  \  \  - b\nabla (m) \wedge \omega - bm \otimes \text{d}(\omega ) - m \otimes \text{d}b \wedge \omega = 0 \end{align*}
+</div>
+  <p> As is customary we say the connection is <em>integrable</em> if and only if the composition </p>
+  <div class="equation">
+  \[  M \xrightarrow {\nabla } M \otimes _ B \Omega ^1 \xrightarrow {\nabla } M \otimes _ B \Omega ^2  \]
+</div>
+  <p> is zero. In this case we obtain a complex </p>
+  <div class="equation">
+  \[  M \xrightarrow {\nabla } M \otimes _ B \Omega ^1 \xrightarrow {\nabla } M \otimes _ B \Omega ^2 \xrightarrow {\nabla } M \otimes _ B \Omega ^3 \xrightarrow {\nabla } M \otimes _ B \Omega ^4 \to \ldots  \]
+</div>
+  <p> which is called the de Rham complex of the connection. </p>
+</article> 
+</p>
+<p>
+<article class="env-remark" id="07KJ">
+  <p><a class="environment-identifier" href="/tag/07KJ">Remark <span data-tag="07KJ">60.6.9</span>.</a> Consider a commutative diagram of rings </p>
+  <div class="equation">
+  \[  \xymatrix{ B \ar[r]_\varphi &  B' \\  A \ar[u] \ar[r] &  A' \ar[u] }  \]
+</div>
+  <p> Let $\Omega _{B/A} \to \Omega $ and $\Omega _{B'/A'} \to \Omega '$ be quotients satisfying the assumptions of Algebra, Lemma <a href="/tag/07HY" data-tag="07HY">10.132.2</a>. Assume there is a map $\varphi : \Omega \to \Omega '$ which fits into a commutative diagram </p>
+  <div class="equation">
+  \[  \xymatrix{ \Omega _{B/A} \ar[r] \ar[d] &  \Omega _{B'/A'} \ar[d] \\  \Omega \ar[r]^{\varphi } &  \Omega ' }  \]
+</div>
+  <p> where the top horizontal arrow is the canonical map $\Omega _{B/A} \to \Omega _{B'/A'}$ induced by $\varphi : B \to B'$. In this situation, given any pair $(M, \nabla )$ where $M$ is a $B$-module and $\nabla : M \to M \otimes _ B \Omega $ is a connection we obtain a <em>base change</em> $(M \otimes _ B B', \nabla ')$ where </p>
+  <div class="equation">
+  \[  \nabla ' : M \otimes _ B B' \longrightarrow (M \otimes _ B B') \otimes _{B'} \Omega ' = M \otimes _ B \Omega '  \]
+</div>
+  <p> is defined by the rule </p>
+  <div class="equation">
+  \[  \nabla '(m \otimes b') = \sum m_ i \otimes b'\text{d}\varphi (b_ i) + m \otimes \text{d}b'  \]
+</div>
+  <p> if $\nabla (m) = \sum m_ i \otimes \text{d}b_ i$. If $\nabla $ is integrable, then so is $\nabla '$, and in this case there is a canonical map of de Rham complexes (Remark <a href="/tag/07I0" data-tag="07I0">60.6.8</a>) </p>
+  <div class="equation" id="07PY">
+    <span class="equation-label"><a href="/tag/07PY" data-tag="07PY">60.6.9.1</a></span>
+  <div>\begin{equation}  \label{crystalline-equation-base-change-map-complexes} M \otimes _ B \Omega ^\bullet \longrightarrow (M \otimes _ B B') \otimes _{B'} (\Omega ')^\bullet = M \otimes _ B (\Omega ')^\bullet \end{equation}</div>
+</div>
+  <p> which maps $m \otimes \eta $ to $m \otimes \varphi (\eta )$. </p>
+</article> 
+</p>
+<p>
+<article class="env-lemma" id="07KK">
+  <p><a class="environment-identifier" href="/tag/07KK">Lemma <span data-tag="07KK">60.6.10</span>.</a> Let $A \to B$ be a ring map and let $(J, \delta )$ be a divided power structure on $B$. Let $p$ be a prime number. Assume that $A$ is a $\mathbf{Z}_{(p)}$-algebra and that $p$ is nilpotent in $B/J$. Then we have </p>
+  <div class="equation">
+  \[  \mathop{\mathrm{lim}}\nolimits _ e \Omega _{B_ e/A, \bar\delta } = \mathop{\mathrm{lim}}\nolimits _ e \Omega _{B/A, \delta }/p^ e\Omega _{B/A, \delta } = \mathop{\mathrm{lim}}\nolimits _ e \Omega _{B^\wedge /A, \delta ^\wedge }/p^ e \Omega _{B^\wedge /A, \delta ^\wedge }  \]
+</div>
+  <p> see proof for notation and explanation. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      By Divided Power Algebra, Lemma <a href="/tag/07KD" data-tag="07KD">23.4.5</a> we see that $\delta $ extends to $B_ e = B/p^ eB$ for all sufficiently large $e$. Hence the first limit make sense. The lemma also produces a divided power structure $\delta ^\wedge $ on the completion $B^\wedge = \mathop{\mathrm{lim}}\nolimits _ e B_ e$, hence the last limit makes sense. By Lemma <a href="/tag/07HS" data-tag="07HS">60.6.2</a> and the fact that $\text{d}p^ e = 0$ (always) we see that the surjection $\Omega _{B/A, \delta } \to \Omega _{B_ e/A, \bar\delta }$ has kernel $p^ e\Omega _{B/A, \delta }$. Similarly for the kernel of $\Omega _{B^\wedge /A, \delta ^\wedge } \to \Omega _{B_ e/A, \bar\delta }$. Hence the lemma is clear. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+
+
+  <script type="text/javascript">
+$(document).ready(function() {
+  // move extras from parent element to after environment name and number
+  $("article a[data-toggle]").each(function(index, element) {
+    $(element).insertAfter(($(element).parent().find("a.environment-identifier")));
+  });
+
+  $('article a[data-toggle="popover"]').popover()
+
+  // render mathematics in popovers
+  $("[data-toggle=popover]").on('shown.bs.popover', function () {
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, $("div.popover-body").html()]);
+  });
+});
+  </script>
+
+  
+
+  
+</div>
+
+
+<hr>
+
+<section id="comments">
+  <h2>Comments (9)</h2>
+
+  
+    <a id="comment-1467" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/07HQ#comment-1467">Comment #1467</a>
+        by
+        <cite>sdf</cite>
+        on <time datetime="2015-05-20 14:58:47">May 20, 2015 at 14:58 </time>
+      </header>
+
+      <blockquote><p>line 966: ideal generate -&gt; ideal generated</p></blockquote>
+    </article>
+  
+    <a id="comment-1487" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/07HQ#comment-1487">Comment #1487</a>
+        by
+        <cite><a href="http://math.columbia.edu/~dejong" rel="author">Johan</a></cite>
+        
+        on <time datetime="2015-06-06 15:32:03">June 06, 2015 at 15:32 </time>
+      </header>
+
+      <blockquote><p>Thanks! Fixed <a href="https://github.com/stacks/stacks-project/commit/04c2446bd3bd548587cdf76e0a6f2c17104316df">here</a>.</p></blockquote>
+    </article>
+  
+    <a id="comment-1603" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/07HQ#comment-1603">Comment #1603</a>
+        by
+        <cite>Rakesh Pawar</cite>
+        on <time datetime="2015-08-17 12:12:21">August 17, 2015 at 12:12 </time>
+      </header>
+
+      <blockquote><p>In the definition 48.6.1 the compatibilty relation between gamma and theta  should be between delta and theta as (B, J, delta) is the divided power ring in your notation.</p></blockquote>
+    </article>
+  
+    <a id="comment-3054" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/07HQ#comment-3054">Comment #3054</a>
+        by
+        <cite>Dingxin Zhang</cite>
+        on <time datetime="2018-01-10 00:32:49">January 10, 2018 at 00:32 </time>
+      </header>
+
+      <blockquote><p>There are some paragraphs of Stacks Project containing (sometimes quite useful) comments, conventions, and notations that are not tagged. </p>
+<p>The definition of "divided power differential" (between tags 07HR and 07HS) and the definition "powers of divided power ideals" (between 07HS and 07HT) are examples. (There are a lot of other instances in other chapters, I am sure.) </p>
+<p>If one reads Stacks Project in a tag-by-tag fashion (e.g., using the "next-tag" feature to skip the long sections), these paragraphs could be missed. When these contain crucial information such as a definition, it could affect user experience; not to mention that one (you?) may at some point want to have references to them.</p>
+<p>I don't know the infrastructure of Stacks Project website, but if it is based on reading "being-end" patterns in source .tex files to generate pages, one solution could be to enclose these paragraphs in some theorem environment without names and numbers, and then giving tags to these environments. It should not be hard to locate them in source files using suitable search method.</p></blockquote>
+    </article>
+  
+    <a id="comment-3055" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/07HQ#comment-3055">Comment #3055</a>
+        by
+        <cite><a href="http://math.columbia.edu/~rcheng" rel="author">Raymond Cheng</a></cite>
+        
+        on <time datetime="2018-01-10 16:35:56">January 10, 2018 at 16:35 </time>
+      </header>
+
+      <blockquote><p><a href="https://stacks.math.columbia.edu/tag/07HQ#comment-3054">@3054</a>: Dingxin, this is indeed a problem that needs to be addressed at some point. See comment <a href="https://stacks.math.columbia.edu/tag/00HK#comment-2460">#2460</a> for another instance and a bit of a discussion, and see also issue <a href="https://github.com/stacks/stacks-website/issues/67">#67</a> on the Stacks Project infrastructure.</p>
+<p>Your guess as to how the pages are generated is roughly correct. One issue I possibly have with the proposed solution is in decided which paragraphs intermediate to Lemmas, Propositions, etc. should be labelled and tagged. Fixing this now would require an enormous effort in tweaking the source code, and anyway, feels rather unnatural. In any case, if you have further ideas, please let's discuss!</p></blockquote>
+    </article>
+  
+    <a id="comment-5933" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/07HQ#comment-5933">Comment #5933</a>
+        by
+        <cite>Zhouhang MAO</cite>
+        on <time datetime="2021-02-15 14:06:41.515314">February 15, 2021 at 14:06 </time>
+      </header>
+
+      <blockquote><p>In the definition of universal divided power <script type="math/tex">A</script>-derivation, there is a typo: "for some <script type="math/tex">B</script>-linear map <script type="math/tex">\Omega_{B/A,\delta}\to M</script>" - you should add the name <script type="math/tex">\xi</script> before the map. Furthermore, it seems better to stress that such map is unique.</p>
+<p>In addition, you call the module "the divided power module of differentials", which I find somehow imprecise. I suggest to say "the module of (divided power) differentials", since it is about differentials preserving the divided power structure.</p></blockquote>
+    </article>
+  
+    <a id="comment-6122" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/07HQ#comment-6122">Comment #6122</a>
+        by
+        <cite><a href="https://math.columbia.edu/~dejong" rel="author">Johan</a></cite>
+        
+        on <time datetime="2021-04-30 12:28:01.038326">April 30, 2021 at 12:28 </time>
+      </header>
+
+      <blockquote><p>Thanks and fixed <a href="https://github.com/stacks/stacks-project/commit/3f7e758dc45d2b69c387eed2d1c03203be33c4ed">here</a>.</p></blockquote>
+    </article>
+  
+    <a id="comment-8697" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/07HQ#comment-8697">Comment #8697</a>
+        by
+        <cite>Xiangru Zeng</cite>
+        on <time datetime="2023-10-08 23:45:01.836827">October 08, 2023 at 23:45 </time>
+      </header>
+
+      <blockquote><p>In the proof of Lemma 07HT, the expression <script type="math/tex">\text{d} : B \to K/K^2 +(K \cap J(1))^{[2]}</script> seems to be missing parentheses, and the divided power structure on <script type="math/tex">J(1)</script> has already been denoted by <script type="math/tex">\delta(1)</script> in the statement of the lemma. In Lemma 07HV, "two maps <script type="math/tex">B\to C</script>" should be "two maps <script type="math/tex">B\to D</script>".</p></blockquote>
+    </article>
+  
+    <a id="comment-9375" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/07HQ#comment-9375">Comment #9375</a>
+        by
+        <cite><a href="https://stacks.math.columbia.edu/" rel="author">Stacks project</a></cite>
+        
+        on <time datetime="2024-06-05 08:21:25.210569">June 05, 2024 at 08:21 </time>
+      </header>
+
+      <blockquote><p>Thanks and fixed <a href="https://github.com/stacks/stacks-project/commit/9f6cc4fd819ec0498a45fa2fb727b4f1e4c8657d">here</a>.</p></blockquote>
+    </article>
+  
+
+  
+</section>
+
+<hr>
+
+<section id="post-comment">
+  <h2>Post a comment</h2>
+  <p>Your email address will not be published. Required fields are marked.
+  <p>In your comment you can use <a href="/markdown">Markdown</a> and LaTeX style mathematics (enclose it like <code>$\pi$</code>). A preview option is available if you wish to see how it works out (just click on the eye in the toolbar).
+  <noscript><p>Unfortunately JavaScript is disabled in your browser, so the comment preview function will not work.</p></noscript>
+
+  <p>All contributions are licensed under the <a href="https://github.com/stacks/stacks-project/blob/master/COPYING">GNU Free Documentation License</a>.
+
+  <form name="comment" id="comment-form" action="/post-comment" method="post">
+    <label for="name">Name<sup>*</sup>:</label>
+    <input type="text" name="name" id="name" required><br>
+
+    <label for="mail">E-mail<sup>*</sup>:</label>
+    <input type="email" name="mail" id="mail" required><br>
+
+    <label for="site">Site:</label>
+    <input type="url" name="site" id="site"><br>
+
+    <label>Comment:</label>
+    <textarea name="comment" id="comment-textarea" cols="80" rows="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+    <script type="text/javascript">
+var easymde = new EasyMDE({
+  autosave: {
+    enabled: true,
+    delay: 1000,
+    uniqueId: "comment-07HQ",
+  },
+  element: $("#comment")[0],
+  forceSync: true,
+  insertTexts: { link: ["\\ref{", "}"], table: ["$", "$"], image: ["\\begin{equation}\n", "\n\\end{equation}\n"] }, // we hack into these insertion methods, I couldn't figure out how to write your own...
+  placeholder: "You can type your comment here, use the preview option to see what it will look like. If your comment is on a lemma, please leave your comment on the page of the lemma. Same with remarks, propositions, theorems, etc.",
+  previewRender: function(plaintext, preview) {
+    // deal with references
+    plaintext = plaintext.replace(/\\ref\{([0-9A-Z]{4})\}/g, "<span class=\"tag\">[$1](/tag/$1)</span>");
+    // deal with \[\] getting replaced to []
+    plaintext = plaintext.replace(/\\\[/g, "\\begin{equation}");
+    plaintext = plaintext.replace(/\\\]/g, "\\end{equation}");
+
+    output = this.parent.markdown(plaintext);
+
+    setTimeout(function() {
+      preview.innerHTML = output;
+      MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+    }, 0);
+
+    return "";
+  },
+  spellChecker: false,
+  status: false,
+  toolbar: [
+    "link", {name: "inline", action: EasyMDE.drawTable, className: "fa fa-usd"}, {name: "block", action: EasyMDE.drawImage, className: "fa fa-square"}, "|",
+    "bold", "italic", "|",
+    "ordered-list", "unordered-list", "|",
+    "preview"
+  ],
+});
+
+// make sure to show tags, not numbers
+var tagToggleHappened = false; // only do this once to not annoy the user too much
+easymde.codemirror.on("change", function() {
+  // if data-tag elements do not have tag attribute we need to make tags visible
+  if (!$("*[data-tag]").hasClass("tag") && !tagToggleHappened)
+    $("section#meta input.toggle").bootstrapToggle("toggle");
+  tagToggleHappened = true;
+});
+
+// prevent form submit when the captcha isn't correct
+// it's a bit silly to use HTML5 validation for this, as bots can figure that out
+// also save the author information to localStorage
+easymde.element.form.addEventListener("submit", function(event) {
+  if ($("#check").val() != $("#hidden-tag").val()) {
+    // explain captcha
+    $("#captcha-message").toggle();
+
+    // stop submit
+    event.preventDefault();
+    return false;
+  }
+
+  // save author information
+  localStorage.setItem("name", $("input#name").val());
+  localStorage.setItem("mail", $("input#mail").val());
+  localStorage.setItem("site", $("input#site").val());
+});
+    </script>
+
+    <p>In order to prevent bots from posting comments, we would like you to prove that you are human. You can do this by <em>filling in the name of the current tag</em> in the following input field. As a reminder, this is tag <span class="tag">07HQ</span>. Beware of the difference between the letter&nbsp;'<span class="tag">O</span>' and the digit&nbsp;'<span class="tag">0</span>'.</p>
+    <!--<p>This <abbr title="Completely Automated Public Turing test to tell Computers and Humans Apart">captcha</abbr> seems more appropriate than the usual illegible gibberish, right?<br>-->
+    <label for="check">Tag:</label>
+    <input type="text" name="check" id="check" required autocomplete="off">
+    <button type="submit" class="btn btn-primary">Post comment</button>
+    <input type="hidden" name="tag" id="hidden-tag" value="07HQ"><br>
+
+    <p id="captcha-message" style="display: none" class="alert alert-warning" role="alert">The tag you filled in for the captcha is wrong. You need to write <span class="tag">07HQ</span>, in case you are confused.</p>
+
+    <script type="text/javascript">
+// enter in captcha fields causes \ref to appear (?!)
+$("input#check").on("keypress", function(e) {
+  if (e.which == 13) {
+    // always stop the event
+    e.preventDefault();
+
+    // perform clientside check as for actual submit
+    if ($("#check").val() != $("#hidden-tag").val()) {
+      // explain captcha
+      $("#captcha-message").toggle();
+    }
+    else {
+      $("form#comment-form").submit();
+    }
+  }
+});
+    </script>
+  </form>
+</section>
+
+
+
+
+    </section>
+	  <div class="col-lg-4 col-xl-4">
+	    <section id="meta" class="row topbar sticky-top">
+        
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/07HL">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/07I1">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  <hr>
+  
+    <a href="https://stacks.math.columbia.edu/download/crystalline.pdf#nameddest=07HQ">View Section <span data-tag="07HQ">60.6</span> as pdf</a>
+  
+
+  
+
+
+      </section>
+    </div>
+  </div>
+  <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.bundle.min.js" integrity="sha384-3ziFidFTgxJXHMDttyPJKDuTlmxJlwbSkojudK/CkRqKDOmeSbN6KLrGdrBQnT2n" crossorigin="anonymous"></script>
+</div>
+</body>
+</html>

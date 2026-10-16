@@ -1,0 +1,354 @@
+# Theory423 geometry: receiver-local constructions and limits
+
+This packet is advisory. The root owns adjudication and atlas changes. The baseline
+is commit `814c8a7c9a430d93366f1bd6040e7a1f8df35ca2`; the complete frozen opening
+is `../root/opening/geometry-portfolio-v1.json`. All inherited literal questions,
+coefficient and marking guards remain in the consumer records. A shared proof
+used by many consumers is one research family, not many independent discoveries.
+
+## 1. Actual same-W overlap chain maps
+
+A historical correction changes the starting point. Theory409 already constructs
+all six completed normalization modules of the actual nonzero W object. Four
+points have
+
+    A_2 = k[[r,rk,k^2,k^3]] ⊂ B = k[[r,k]],
+
+and two have the same expression with the last exponents 3,4. They are not
+ordinary nodes. Theory422's generic node factorization is a distinct, guarded
+model. We consume the actual Theory409 formal coordinate changes and matrix
+resolutions. The old instruction to identify these six stalks is completed;
+global gluing was never thereby completed.
+
+Let T be the companion matrix of t^m-v on the basis 1,k,...,k^(m-1), so
+T^m=vI. The matrix Koszul resolution has
+
+    A=q(tI-T), C=bI-cT, d1=[A C], d2=[C;-A].
+
+On the open where q is invertible the normalization is cut out by the regular
+sequence f=v-t^m, g=b-ct. Its rank-one Koszul resolution has k1=[f g],
+k2=[-g;f]. Write e0 for the first basis vector, e_last for the last,
+mu=(1,t,...,t^(m-1)), U=(t^(m-1),...,1)^T, and V_ij=t^(j-1-i) for i<j,
+zero otherwise. Explicit maps are
+
+    i0=e0,  i1=[-U/q  -c e0/q; 0 e0],  i2=U/q,
+    p0=mu,  p1=[-q e_last^T -c e_last^T; 0 mu], p2=q e_last^T,
+    h0=[-V/q;0], h1=[0 V/q].
+
+Direct multiplication proves d i=i k, p d=k p, p i=1 and
+1-i p=d h+h d in every degree. `same-W-chain-overlap-output-v1.json` stores
+all matrices and identities over Q[q,t,v,b,c,1/q], for m=2,3 and changed model
+m=4. For the actual r-open substitute q=r,t=u/r,b=s,c=v. For the actual v-open
+substitute q=v,t=s/v,b=u,c=r, interchange the two degree-one blocks and negate
+degree two to restore the original orientation. These two opens cover the
+punctured normalization neighborhood; r=v=0 remains the nonfree point.
+
+The source adaptations are the Hom contraction/cancellation construction in
+2609.34822 and homotopy-invariant finite perfect-resolution/Atiyah machinery in
+2102.05016. We prove the matrix identities here rather than importing a DGCA
+transfer theorem whose degree restrictions do not hold on this receiver.
+These are genuine chain comparisons for actual completed W stalks, not merely
+matching ranks. They do not give a finite algebraic global cover. The conductor
+sheets, the eight transverse doublepoints from Theory415, global Cech cocycles,
+Ext, the local-to-global d2, Atiyah map and reduced semiregularity for all sixteen
+directions remain. Picard twists preserve the known cohomological class; they
+cannot remove the previously proved obstruction to full semiregularity.
+
+## 2. Moment receiver: the fifth coherence operation
+
+The original tracefree cellular receiver has T=I+gE12 over Q(g), with retained
+l1,l2,l3 and the exact Theory422 l4. We use the precise shuffle and Koszul signs
+of 2609.23527. In arity five the already known operations give
+
+    K5 = sum_unshuffles (l4(l2,...)+l3(l3,...)+l2(l4,...)).
+
+The signs are implemented in `inner_outer`; they include the input differential,
+not just the output differential. With a contraction dh+hd=1-ip on the cellular
+complex and the tensor contraction h_tensor, the natural Hom contraction gives
+
+    l5 = - Alt(h K5 + ip K5 h_tensor).
+
+The averaged graded antisymmetrization uses characteristic zero. All 7,776
+ordered basis inputs satisfy delta(l5)+K5=0 exactly; K5 is nonzero on 1,740 of
+them and l5 on 1,845. There are 102 canonical graded-skew input patterns. The
+stored table has denominators only powers of g. This directly adapts the
+source's shuffle and Hom-contraction mechanisms; the stronger DGCA statement
+in 2609.34822 assumes generators in degree at least two and is not asserted
+for this degree-zero/one receiver.
+
+`moment_arity5_service_v1.py` is a separately callable rational checker. Changed
+valid fibers g=5/3 and -7/11 each check all 7,776 identities. The zero-l5 hostile
+fails 1,740 equations. Requests at g=0, over Z, or for another receiver are
+rejected. The supplied lower operations already have a nonzero arity-four
+obstruction at g=0; this does not rule out different lower operations there.
+The public service has no native atlas ports. Arity six and beyond, an integral
+or divided model, genuine ambient Floer/A-infinity operations, brane, quilt,
+Novikov data and the six original insertions remain separate producers.
+
+## 3. Cubic329: generic reconstruction of chart parameters
+
+Theory422 proved flatness on the entire eight-parameter cubic329 chart. We
+consume that result. Each saturated homogeneous ideal is generated by four
+linearly independent quadrics; hence equality of Hilbert points is equivalent
+to equality of their four-dimensional spaces in degree two. Let M(a) be the
+four-by-21 coefficient matrix of those quadrics. For a fixed target b, require
+M(a) to annihilate a basis of ker M(b), together with
+inv*(1+3a4)-1=0. Rank four on the chart makes this membership condition sufficient.
+
+Exact Groebner bases give a_i-b_i for every i, and
+inv-1/(1+3b4), at four displayed rational targets (including two generic-looking
+changed inputs). These are singleton reduced fibers in the entire chart, not
+just injective tangent maps. More strongly, running the same calculation over
+Q(b0,...,b7) gives exactly the diagonal fiber. In characteristic zero this proves
+the Hilbert map is generically injective and birational onto its image.
+
+This supplies a proved domain for recovering the eight parameters from the
+actual equations. We have not extracted a uniform rational inverse with
+controlled denominators, proved injectivity at every exceptional target, or
+produced an outside-span class. All these surfaces retain class
+3h^2-[scroll]. Generic birationality cannot be relabeled as a global embedding.
+
+## 4. Retained conic roots: degree 192, including the original place
+
+Keep the actual degree-16 g field K, u=h1^2 and the relative cubic C(u)=0 from
+Theory421. Theory422 proved its discriminant delta nonsquare in L=K(h1),
+[L:Q]=96. Put M=L(d), d^2=delta; thus [M:Q]=192. The original root h2 has
+square equal to minus a sibling root of C; the retained place excludes -u.
+Write the siblings a±d/(2C'(u)), a=(-C2-u)/2. Their product is
+n=-C0/u. The new calculation finds an exact sqrt(n) in U=K(u), and
+
+    R^2 = (-a+sqrt(n))/2  in U.
+
+The other tested signs and the corresponding /u square tests are retained.
+It follows that
+
+    h2 = epsilon*(R - eta*d/(4 R C'(u)))
+
+has the desired square for signs epsilon,eta. All coefficients of R and delta
+are saved exactly in `conic-second-root-embedding-output-v1.json`. Substitution
+annihilates the full original degree-16 h polynomial, not just a numerical
+surrogate. At the retained g root index 0 and h1 root index 1, disjoint 256-bit
+QQbar isolating balls select epsilon=eta=-1 and uniquely match the original
+root index 2. The other sign pairs match indices 5,13,10. Thus the retained
+joint root field has degree 192, not 384; no additional quadratic is required.
+
+This is a marked algebraic coefficient producer. The original principal cube
+roots c and cyclotomic constants still need compatible embeddings before the
+original intersection/subresultant and fourteen-coefficient pencil calculations
+can be completed. A correct h2 carrier alone does not certify intersections.
+The failed syntax-only v2 run and the earlier inconclusive norm-only v1 run are
+forensic; the operative square test is v3 plus the explicit embedding v1.
+
+## 5. Mixed Segre relations: characteristic-zero coefficient lifting
+
+The original product receiver has 2,332 first relations: the 2,304 non-Koszul
+relations from Theory421 and 28 Koszul ones. Multiply these by each of the
+sixteen degree-one variables, giving 37,312 candidate degree-five relations.
+Support decomposition gives 128 independent coefficient blocks. The operative
+probe computes their left kernels over the actual number field
+Q(zeta3,c), c^3=3, and explicitly multiplies every returned basis by its block
+matrix to verify zero. The sparse artifact records each original relation and
+multiplier index with its exact field coefficient. It is a coefficient lift,
+not a finite-field rank or a Hilbert-series inference.
+
+The expected 9,472 second relations must be claimed only after the exact run
+finishes with its final manifest and all 128 checks. The source adaptation from
+2609.17513 keeps alternating Hilbert/Betti data distinct from actual syzygy
+modules. The next minimal resolution maps, all higher products, the coupled
+polarization (1,1,2,6,24), original compact134/Work2 cochain and cup comparison,
+and Picard0/Brauer remain. A lifted resolution module does not manufacture the
+missing geometric marking.
+
+## 6. CM19 polynomial correspondences and CM15 cover pushforward
+
+The source 2609.32065 constructs correspondences from polynomial-difference
+factors. On the actual CM19 donor
+
+    C_lambda: h^2=P_lambda(x)=x^38+(2-4lambda)x^19+1,
+
+we obtain
+
+    P_lambda(x)-P_lambda(y)
+      =(x^19-y^19)(x^19+y^19+2-4lambda).
+
+The second factor, with h_x=h_y, defines an actual non-diagonal correspondence;
+changed lambda=6,8,12,2 are checked exactly. Its induced H1 map is nevertheless
+zero. Indeed the entire same-h correspondence factors through P1 and acts by
+zero on H1. The first component is the sum of nineteen rotation graphs, whose
+norm factors through C_lambda/mu19, a genus-zero conic, and also acts by zero.
+Generic fibers are separable with multiplicity one, so subtracting the proper
+closures gives the stated zero map. This is a useful hostile to the inference
+"new polynomial component implies new Jacobian operator." It leaves an
+outside-dihedral E-linear projector, CM type, polarization and effective
+exceptional-parameter bounds unresolved.
+
+For the actual smooth branched CM15 double cover pi:Y→X15, rational Chow
+classes satisfy pi_*tau_*=pi_*, pi^*pi_*=1+tau_*, pi_*pi^*=2. Every
+anti-invariant class pushes to zero, and the invariant part is rationally the
+pullback of CH(X15). Thus the new anti-invariant cover cohomology cannot reach
+the original target merely by this pushforward. An independently constructed
+nondivisorial invariant cycle or a different correspondence remains possible;
+no general algebraicity obstruction follows. The four transcendental H2 and
+eight211 targets and their original markings remain required.
+
+## 7. CM11: a growing torsion target along residue extensions
+
+Use the actual F243 Frobenius roots a=-15+6omega, b=-9-6omega,
+omega^2-omega+3=0, and the accepted integral order-eleven character splitting
+at 2. The four H3(2) eigenvalue types are
+lambda_k=a^k b^(3-k)/243^2 with multiplicities 10,50,50,10.
+For each type v2(lambda_k-1)=v2(lambda_k+1)=1. The exact checks for r=0,...,8
+agree with the following all-r argument: the first squaring raises the
+valuation of lambda-1 to two; thereafter lambda≡1 mod4 and each squaring raises
+it by one. Hence
+
+    v2(lambda_k^(2^r)-1)=r+1.
+
+After residue extension degree 2^r the fixed geometric torsion group is
+(Z/2^(r+1))^120. This is a new growing target, not a regulator construction.
+The image of the already F243-defined D retains its previous order at most
+two when the same geometric torsion module is viewed after base extension.
+New cycles may exploit the larger target. None of the required fifty-five
+Kummer/Bockstein/localization homotopies, compact Gysin twists, actual detector
+or original integral preimage is obtained by this valuation argument.
+
+## 8. Actual crystalline comparisons: full-rank existence and Rosati obstruction
+
+Theory422 gives actual integral O-linear X of rank four for the AS3→A5
+comparison and scalar return F_s^24=F_t^24=3^12. For any coefficient c in the
+unramified degree-24 ring, its telescoping construction is
+
+    Y(c)=sum_(i=0)^23 3^(23-i) F_t^i X V_s^i sigma^i(c).
+
+The O/F/V identities hold for every c. Rank, however, need not: c=0 is a hostile.
+After extending scalars to the unramified splitting field, the 24 conjugates
+sigma^i(c) are independent linear coordinates. In a chosen four-by-four minor,
+the coefficient of (sigma^0(c))^4 is 3^92 times a nonzero minor of X. Therefore
+this minor is a nonzero polynomial. Choose an integral basis beta_j and the
+retained normal c0 modulo 3. Restrict
+
+    c=c0+3 sum_j a_j beta_j,   a_j in {0,1,2,3,4}.
+
+Translation and scaling preserve nonzeroness. The resulting polynomial has
+degree at most four in each coordinate, and cannot vanish on the entire
+five-point grid in every coordinate (successive univariate interpolation).
+Some candidate has rank four, rational kernel rank two, and finite
+3-primary cokernel on the actual target lattice. Every candidate remains
+normal modulo 3. Dovetailing p-adic precision checks will eventually certify
+a nonzero minor, but we give neither a selected c nor a precision bound.
+The identical argument for actual J7 rank-six X=I and return length twelve
+uses a seven-point grid of size 7^12 and gives a rational isomorphism with
+finite integral cokernel. Exact changed two-dimensional models verify that
+rank and F/V compatibility can coexist; they are not the original map.
+
+There is also a sharper target-action obstruction. In the actual constant
+A5 algebra Q3[F]/(F^4+9), V=3/F and Rosati exchanges F,V. Its antiadjoint
+subspace is spanned by F-V and F^2. For U=a(F-V)+bF^2,
+
+    U^2=-6a^2-9b^2+2ab(F^3-3F).
+
+A unitary cubic action requires U^2=-3. Independence gives ab=0, and then
+a^2=1/2 or b^2=1/3. Neither has a solution in Q3. Thus no such action lies
+in this whole constant polynomial algebra, stronger than rejecting one
+chosen action. The tempting extension U=(F-V)/sqrt2 is algebraically correct
+but Frobenius negates sqrt2 in the unramified quadratic extension, so
+F sigma(U)=-UF rather than UF: it fails the semilinear endomorphism condition.
+Actions outside this algebra are not excluded. Actual finite-grid selection,
+Smith invariants, integral saturation, polarization, algebraic Jacobian
+correspondences, filtered/PD/Nygaard/solid and original95 maps remain.
+
+## 9. Nodal compactification: an actual proper projective pinch
+
+On the actual nodal stratum p0≠ps of the genus-two Ferrand family, let
+J=Pic^d(E), a=ps-p0, and normalize the Poincare bundle so the known parabolic
+parameter space is B=P_quot(O_J⊕P_a). Theory421 identifies the boundary as
+s0(L)~s_infinity(L+a), because the two pushforward sheaves agree after the
+specified subtraction of p0 or ps. This translation is essential.
+
+Form the pushout of the two disjoint closed sections J⊔J→B and the finite map
+J⊔J→J that is identity on the first and translation by -a on the second.
+The finite fibers have common affine neighborhoods in the projective B.
+The hypotheses of Stacks Tag 0ECH, Situation37.67.1 and Proposition37.67.3,
+therefore hold and produce an actual scheme with finite normalization B.
+Its structure sheaf is the stated fiber product. The subsequent lemmas give
+finite type and separatedness; properness descends along the finite surjection.
+At a boundary point the completed local ring is k[[z,x,y]]/(xy), with the
+translated base coordinate z.
+
+There is an ample descended line bundle, not merely properness. Choose
+Theta=O_J(0) after J≅E and H=O_B(1)⊗p^*Theta. Its boundary restrictions match:
+
+    T_a^*(P_a⊗Theta) ≅ P_a⊗P_-a⊗Theta ≅ Theta,
+
+up to a constant one-dimensional factor fixed by rigidification. Thus H glues.
+On B, O_B(1) is nef: any quotient of a pullback of the degree-zero semistable
+bundle O⊕P_a to a curve has nonnegative degree. H is positive on every horizontal
+curve and on fibers, and H^2=2. Nakai's criterion makes H ample. Finite-surjective
+ampleness descent (Stacks Tag 0B5V) makes the descended bundle ample. The pinch
+is projective. This does not identify its polarization with a particular moduli
+theta line or trivialize a gerbe.
+
+At the cusp, a first-jet chart has b=a+lambda*u and local algebra
+k[[b,u^2,u^3]]⊂k[[a,u]], with w^2=v^3. The exact jet checks distinguish
+lambda=0 from nonzero choices. Global cusp pinching still needs the actual
+Poincare first jet and its transition vector field. Setting lambda=0 in every
+chart would discard the extension. Universal-sheaf descent, equivalence with
+the full compactified moduli functor over arbitrary nonreduced bases, global
+cusp gluing, gerbe/theta and original15/6 maps remain unproved.
+
+## 10. Full orbit equations and cross-line consumer boundaries
+
+The new 324-class NS orbit from Theory422 has 132 classes without assigned
+actual curve equations. We attempt effective unions of the existing 174 actual
+curves by solving their nonnegative integer class equations; accepted solutions
+would be independently checked over Z. A negative solver result alone is not
+mathematical evidence. The separate cone-separation probe seeks integral
+functionals nonnegative on every old curve and negative on each requested new
+class, and checks every pairing exactly. Its operative output determines the
+bounded conclusion. Any exclusion concerns only that positive rational cone,
+not all effective curves on the K3. Signed old-cycle representatives cannot be
+substituted for actual monodromy images or full function conjugation.
+
+The root's new closed C49 loop, certified period, and 42 forced zero pairings
+supply a genuine geometric cycle, but not the original98/18/84/134 marking.
+The integral lane's graph-divisor representative of type(1,9) supplies a genuine
+central algebraic polarization, not the separately coupled genus-five target.
+Its actual Conf2 commutator square is also a geometric donor with a restricted
+receiver. Root octic vanishing cycles and expanded boundary supports strengthen
+the specialization side without identifying the original24 columns. We bind
+these actual outputs in the consumer packet after their exact artifacts are
+frozen. None changes the coefficient, variance, orientation or marking required
+by the same-W, compact134, CM, or crystalline receivers.
+
+## 11. Completed exact lifts and exact cone obstruction
+
+The mixed run completed: v1 verified the first 122 blocks before its declared
+1,200-second cap. V2 losslessly recovered the complete JSON lines in that gzip
+prefix, rebuilt the same coefficient-block indices, and computed only blocks
+122–127. Its final gzip has a complete trailer and contains all 128 blocks,
+rank 27,840 and 9,472 exact independent basis relations. The final manifest is
+`mixed-degree5-exact-output-v2.json`. The partial v1 file and timeout log remain
+forensic; they are not exposed as a complete public artifact.
+
+The cone probe also completed. For **every one of the 132** new orbit classes v,
+`orbit-cone-separator-output-v2.json` supplies an integral functional ell with
+ell(c_j)≥0 for all 174 actual old curve classes c_j and ell(v)<0. These inequalities
+are verified over Z after rational reconstruction of the solver proposal.
+Therefore v is not in their nonnegative rational cone. For example the first
+v is separated by
+
+    (1,0,1,0,0,0,0,0,0,0,1,0,0,0,-1,-1,1,1),
+
+with ell(v)=-2. This excludes every effective old-support union, including
+arbitrary nonnegative rational multiplicities. It does not exclude another
+irreducible curve, a new support, or an allowed signed representative. The
+failed solver-exception import and rational-method v1 attempts have no authority;
+the exact independently checked separators in v2 are the evidence.
+
+Root's selected octic boundary is (s,t)=(2,+14). The earlier t=-14 draft was
+the opposite fourth-root sheet. Only `../root/octic-tail-maps-output-v3.json`
+and `../root/octic-expanded-boundary-ideals-v3.json` are consumed here. Two
+horizontal supports of degree256 plus four degree8 cones with multiplicity12
+retain degree896. The original24/Pham marking, signed projector cancellation
+and global unit-monodromy extension remain separate even after these explicit
+boundary equation producers.

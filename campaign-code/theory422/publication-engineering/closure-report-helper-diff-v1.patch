@@ -1,0 +1,29 @@
+--- campaign-code/theory422/publication-engineering/finish_campaign_v8.py
++++ campaign-code/theory422/publication-staging/closure-report-v1/finish_campaign_v9.py
+@@ -270,6 +270,13 @@
+ 
+ def trajectory_check(t):
+  return trajectory_v2_check(t,read,pin)
++
++def trajectory_report_fields(result):
++ """Retain the exact trajectory result without shadowing campaign metadata."""
++ need(type(result)is dict and result.get('status')=='PASS','Trajectory report did not pass')
++ zero(result,'trajectory report')
++ need('trajectory_check_result'not in result,'Reserved trajectory report field')
++ return dict(trajectory_check_result=result,**{k:v for k,v in result.items()if k not in {'status','automatic_promotions'}})
+ 
+ def work_manifest_check(manifest,previous_manifest_pin,work_numbers):
+  """Campaign work manifests append by exact parent pin, without duplicating old rows."""
+@@ -380,10 +387,10 @@
+  need([expand_event(e,R) for e in encoded_events]==read(proposal_pin['path'])['events'],'Installed events do not expand to full proposal')
+  frontier=read_pinned(R,capture['previous_frontier_manifest']);need(frontier['successor']==capture['complete_predecessor_scope'],'Published predecessor frontier differs')
+  need(subprocess.run(['git','merge-base','--is-ancestor',b['repository_commit'],'HEAD'],cwd=R).returncode==0,'Baseline not ancestor')
+- sizes=put(D+'final-artifact-size-check-v1.json',artifact_sizes(b['repository_commit']))
++ sizes=put(D+'final-artifact-size-check-v2.json',artifact_sizes(b['repository_commit']))
+  paths=dict(ledger_encoding_validation=D+'ledger-encoding-validation-v1.json',ledger_encoding_admission=D+'ledger-encoding-admission-v1.json',lossless_ledger_encoder='campaign-code/theory422/publication-engineering/compact_ledger_events_v1.py',publication_support='campaign-code/theory422/root/publication-support-v1.json',opening_scope=capture['execution_scope']['path'],independent_review_count_bridge='campaign-code/theory422/publication-engineering/review_count_view_v2.py',independent_review_schema_review=SCHEMA_REVIEW,publication_evidence_adoption=ADOPTION,publication_evidence_helper='campaign-code/theory422/publication-prep/publication_evidence_v2.py',baseline=BASELINE,root_input_versions=D+'input-versions-v1.json',root_mathematics=role('reviewed_mathematics'),root_adjudication=current_inputs['mathematical_adjudication'],coordinate_specification=current_inputs['coordinate_specification'],publication_contract=D+'publication-contract-v1.json',full_coverage=D+'complete-receiver-coverage-v1.json.gz',qualified_coverage=count_qualification['qualified_coverage']['path'],count_semantics_qualification=D+'count-semantics-qualification-v1.json',context_count_helper='campaign-code/theory422/publication-engineering/derive_context_counts_v1.py',native_review=evidence_adoption['independent_runtime_review']['path'],service_runtime_review=evidence_adoption['roles']['runtime']['path'],local_debt=role('local_debt_lifecycle'),residual_handoff=role('residual_handoff'),protected_effort=effort_path(),publication='theory422-scoped-math-publication-v1.json',search='theory422-search-current-v1.json',manual='theory422-search-manual-v1.md',checked_services='atlas-deltas/theory422/checked-source-services-v1.json',source_context='theory422-source-context-manifest-v1.json',works='theory422-work-evidence-manifest-v1.json',halo='halo-deltas/theory422/manifest.json',trajectory='campaign-code/theory422/trajectory/publication-manifest-v1.json',trajectory_evaluation=evidence_adoption['roles']['evaluation']['path'],successor=SUCCESSOR,successor_test_portfolio=role('successor_portfolio'),campaign_goal=b['goal']['path'],local_completion=D+'local-binding-completion-v1.json',local_completion_review=review_path,public_validation=PUBLIC,official_closure=D+'official-closure-check-v1.json',official_successor=D+'official-successor-check-v1.json',closure_implementation=str(Path(__file__).resolve().relative_to(R)),closure_receipt_helper='campaign-code/theory422/publication-engineering/closure_receipt_views_v1.py',exact_binding_closure_helper='campaign-code/theory422/publication-engineering/whole_binding_closure_v1.py')
+  out=dict(schema='Theory422CampaignValidation-v1',status='PASS-WITH-EXPLICIT-GUARDS',automatic_promotions=0,baseline_commit=b['repository_commit'],ledger_events=con['closing_events'],current_library=pub['cumulative_reviewed_records'],current_scoped=pub['cumulative_scoped'],current_pending=pub['cumulative_pending'],source_actions=b['counts']['source_actions'],successor_tests=len(tests),successor_contexts=b['counts']['contexts'],successor_active_contexts=con['successor_active_contexts'],opening_binding_investigations=b['counts']['bindings'],context_semantics_counts=context_semantics,independent_review_count_projection=review_count_projection,paper_execution_fraction=str(frac),all_individual_artifacts_under100MB=True,final_size_check=sizes,coverage_authority='Receiver-specific prospective investigations and literal residuals; not independent proofs or broad closures.',goal_complete=False,enclosing_goal_still_active=True,requested_campaign_count=opening_scope['requested_campaign_count'],successor_campaign=NEXT)
+- for part in (partition,counts,pc,tc,{k:pin(p)for k,p in paths.items()}):
++ for part in (partition,counts,pc,trajectory_report_fields(tc),{k:pin(p)for k,p in paths.items()}):
+   need(not(out.keys()&part.keys()),'Duplicate closure report keys');out.update(part)
+  print(json.dumps(dict(status=out['status'],validation=put(VALIDATION,out),applied=APPLY)))
+ 

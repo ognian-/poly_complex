@@ -1,0 +1,26 @@
+# Theory418–422: marked octic equations and geometric scale factors
+
+These five campaigns advance the octic line from explicit forward cycle equations to a rational reconstruction on the selected two-dimensional Hodge plane, and then transport that reconstruction over the declared smooth family. They also construct all 49 holomorphic forms of the original genus-49 marking curve. The searchable atlas is the shared deliverable; the remaining geometric and integral comparisons are preserved as research questions.
+
+| Campaign | Octic advance |
+|---|---|
+| [418](theory418-synthesis-v1.md) | A moving degree-six elliptic map and degree-16 curve maps give saturated ideal specifications for degree-896 non-complete-intersection cycle supports. |
+| [419](theory419-synthesis-v1.md) | The selected projector removes the exceptional contribution, and two signed equation cycles span the inherited rational Hodge plane. |
+| [420](theory420-synthesis-v1.md) | Exact intersections and phase actions reduce the ordered marking comparison to four possibilities. |
+| [421](theory421-synthesis-v1.md) | Oriented signs determine the branch-sensitive inverse: on the specified branch, v0 = (−C0−C1)/16 and v1 = (C0−C1)/16. All four branches remain available. |
+| [422](theory422-synthesis-v1.md) | The corrected extension proof transports this inverse over the selected finite étale cover of the smooth eight-puncture base, with degree and coefficient-clearing bounds. The first singular fiber supplies explicit local specialization data. |
+
+The NS marking curve now has an explicit elliptic Kummer presentation, all 25 even and 24 odd compact-regular forms, and four degree-three quotient maps with genera 13, 13, 17 and 9. Their Prym dimensions are 12, 12, 16 and 8. Earlier compact Haar averages are realized by rational Jacobian projectors, with finite integral gluing retained. This is an actual geometric use of the scale decomposition. It does not identify the 24-dimensional Prym with the octic rank-24 sector. The new elliptic factor is not complex-isogenous to either named old K3-source factor, and the original 98 closed periods and marked comparison maps still need construction.
+
+Other lines supply concrete operands:
+
+- Work2 reaches the certified 19-positive chamber; 54-positive is next. Signed upper contractions prove the specified H5 and H6 vanish. The lower H4 construction remains unresolved. Formal Fox/bar2 chains check all 4,851 defining relations of B2(Sigma49,1), while original geometric tethers remain open.
+- The geometric compiler has a flat rational eight-dimensional cubic chart, mixed syzygy constructions and an explicit central degree-eight quotient with transported type-(1,9) form. The expanded class orbit exposes 132 missing equation producers. Class coordinates alone do not provide those equations or the original marking comparison.
+- Categorical moment identities reach arity four over Q(g), with a controlled obstruction at g = 0 for the supplied lower operations. Integral AS3-to-A5 F/V transport exists after the specified residue extension, while the named actions obstruct polarized transport. Building-boundary and coherent square-zero Witt calculations retain their separate original-receiver, Floer, PD/Nygaard and solid-limit obligations.
+- Gamma/Fox–H and RDIC advance certified selected periods and entropy regularity for the specified normal-state, finite-ancilla bounded-domination class. Finite-prefix GEM decisions retain unconditional error bounds and external iid premises. Fold/EML, recorder and physical-flow results keep their realization and clock guards; the bounded unsuccessful NPT grid is not an optimality result.
+
+The batch appends **445 scoped atlas records** and **22 separately callable checked services**. These are records and service contracts, not 445 independent discoveries or new native composition rules. The installed library has 3,732 written entries: 3,487 scoped results and 245 pending questions. There are 303 services; the inherited 436-rule/443-interface native union is unchanged. The current manual's 15 commands, 22 service invocations and four native controls passed actual public validation.
+
+Fresh benchmark, literature, surprise and verifier-constrained trajectory lanes ran in every campaign. Each reviewed paper-to-execution point estimate exceeds 25%, with uncertainty and exclusions retained. No learned-policy gain or new Lean proof is claimed. The complete [unopened Theory423 successor](planning/after-theory422/scope-v1.json) preserves 89 tests, all 2,272 pending compound bindings, 158 completed inputs, 557 facets and 63 broad parents. Its 1,132 discovery questions have 6,373 consumer pairs; 179 canonical sources have 1,237 applications. Completed local operands replace obsolete missing subclauses without closing their broader parents.
+
+The strongest next junction is to combine the explicit curve forms and quotient maps with the octic inverse through actual cycles, periods, cup products and original integral markings. Singular-fiber cycle limits, the same nonzero object's global deformation, the 132 missing equation producers and the other original-line comparisons remain live commitments. The present constructions establish neither the general Hodge conjecture nor ambient rationality.

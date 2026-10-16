@@ -1,0 +1,79 @@
+{
+  "schema": "Theory421PositiveTimeEntropy-v1",
+  "status": "PASS",
+  "receiver": "Actual81 PF head tensor binary diagonal, Gamma Haar lambda_n=psi(16^n), original summable D tensor X_k flips; same420 h=product(1+r_k/(k+1))",
+  "changed_checks": [
+    {
+      "time": "1/100",
+      "density_lower": "[0.018032129797784415938802634260348179974869256114571440762989 +/- 8.00e-61]",
+      "density_upper": "[36.66306358894348952874082535048617618150023495184484829034 +/- 3.66e-57]",
+      "L_infinity_time_derivative_upper": "4113.3449224033068891245571376383483900826009714193424805068",
+      "logarithm_bound": "4.0156001235193847362690655924064046084005994422054703325165"
+    },
+    {
+      "time": "1/10",
+      "density_lower": "[0.16637106607256701680260362202104062700118905712452367711630 +/- 3.05e-60]",
+      "density_upper": "[4.2199017436994115590866662373174331309607239249145230971188 +/- 7.00e-59]",
+      "L_infinity_time_derivative_upper": "93.462012130232472160266437162574924059087117221526604883764",
+      "logarithm_bound": "1.7935346474896560095170672056326694726841158754634062015939"
+    },
+    {
+      "time": "1/2",
+      "density_lower": "[0.59740915064025025948644794398790778579146057014861444582004 +/- 1.17e-60]",
+      "density_upper": "[1.40259084935974974051355205601209221420853942985138555417996 +/- 2.76e-60]",
+      "L_infinity_time_derivative_upper": "19.865138837338296856082052106920693775710011206178255520376",
+      "logarithm_bound": "0.51515305587476979237176627012747280939688842841484687635762"
+    },
+    {
+      "time": "1",
+      "density_lower": "[0.83792060801179529194881888772922444491362155970296966155822 +/- 2.62e-60]",
+      "density_upper": "[1.10805292799213647203412074151385037005758562686468689229452 +/- 1.68e-60]",
+      "L_infinity_time_derivative_upper": "14.742699273812424913932584062034113325071537036883163952313",
+      "logarithm_bound": "0.17683192283088276374946937209437727153316421315629704841083"
+    },
+    {
+      "time": "2",
+      "density_lower": "[0.973730270692733883494914991970380045651892205053636152434424 +/- 8.43e-61]",
+      "density_upper": "[1.01401052229720859546937867094913064231899082397139405203497 +/- 4.46e-60]",
+      "L_infinity_time_derivative_upper": "13.220785122159052358404897015949385140945603827228016162061",
+      "logarithm_bound": "0.026620943165228500334446597782457780771819211668248751761279"
+    }
+  ],
+  "martingale_increment_checks": [
+    {
+      "level": 1,
+      "exact_Linf_increment": "1/2"
+    },
+    {
+      "level": 2,
+      "exact_Linf_increment": "1/2"
+    },
+    {
+      "level": 3,
+      "exact_Linf_increment": "1/2"
+    },
+    {
+      "level": 8,
+      "exact_Linf_increment": "1/2"
+    },
+    {
+      "level": 32,
+      "exact_Linf_increment": "1/2"
+    },
+    {
+      "level": 128,
+      "exact_Linf_increment": "1/2"
+    }
+  ],
+  "proof": [
+    "E_n h=h_n and d_n=h_n-h_(n-1) have exact supremum norm1/2. The head-plus-DX generator B commutes with every E_n: head acts on head only; each bit flip commutes with every tail conditional expectation; D is head-diagonal. B defines a positive unital contraction S_t.",
+    "Gamma semigroup T_t=E_0+sum_(n>=1)e^(-t lambda_n)(E_n-E_(n-1)) also equals sum_(n>=0)(e^(-t lambda_n)-e^(-t lambda_(n+1))) E_n, lambda_0=0. Therefore h_t=S_t T_t h is at least1-exp(-t lambda_1).",
+    "psi(16^n)>=n log4+c0, c0=(log(3/4))/2+EulerGamma>0. The Gamma expectation log(1+b16^n/Y\u00b2)/2 gives psi(16^n)<=n log4+1+log(7/4)/2. Hence upper and derivative sums are geometric for every t>0.",
+    "S_t contracts sup norms and its diagonal generator has sup norm<=13 from head exit<=5/2 and totalDXrate<=4. The displayed derivative bound controls every t>=epsilon>0; logarithms are bounded there. Differentiating entropy is justified, so H(t) is C1 on(0,infinity) and Hprime=-production.",
+    "h is L2 and the actual semigroup is strongly continuous and L2contractive. Thus h_t->h inL2 as tdown0; subquadratic growth of xlogx gives entropy convergence H(t)->H(0). Integrate Hprime on[epsilon,T] and pass epsilon down0: integral_0^T production=H(0)-H(T)<infinity. This density has absolute-continuous entropy on[0,T] despite infinite initial derivative."
+  ],
+  "source_boundary": "Uses15902 entropy-production convention plus a receiver-local semigroup and domination proof; no general normal quantum-state theorem is inferred.",
+  "remaining": "Arbitrary normal offdiagonal states, full ancilla-uniform logarithm/generator bounds, singular-state handling and original smooth/Floer/physical clock comparisons remain.",
+  "automatic_promotions": 0,
+  "native_composable": false
+}

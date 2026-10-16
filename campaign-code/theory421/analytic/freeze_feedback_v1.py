@@ -1,0 +1,16 @@
+from pathlib import Path
+import json,hashlib,datetime
+D=Path(__file__).parent
+now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+manifest=json.loads((D/'discovery-query-manifest-v1.json').read_text());assert len(manifest)==12 and all(x['returncode']==0 for x in manifest)
+choice={'stopping':'Implement Gamma/Beta fractional moment tail bound on original Gamma GEM; separately prove finite cylinders cannot certify rejection against all continuations. The retrieved stable-mixture source supplies expectation/Fubini discipline, not a stopping theorem.','entropy':'Retained source15902 conditional entropy and actual nested projections suggest an explicit positive-time bound for the420 product density. General normal states remain distinct.','phase':'Selected source2610.01460 invariant-probability exclusion extends through invariant-state reduced crossed-product expectation; execute exact F2 coarea/Reiter controls.','witt':'Retained Hesselholt axioms plus source23639 Cartier mechanism; compute all ordinary de Rham degrees on actual singular A and reject smooth Cartier transport without proof.','metric':'Retrieved Prym tautological papers do not produce an original98 marked period matrix. Investigate reconstruction from actual periods and distinguish compatible polar complex structures from geometric Hodge star.','selected':'Selected22952 positive-mixture/Fubini gives fractional shape a in(0,1) as mixture of exponential selections; implement certified quadrature of original L(s)-L(s+1+t).'}
+rows=[]
+for q in json.loads((D/'prospective-questions-v1.json').read_text())['questions']:
+ outputs=[r for r in manifest if r['id']==q['id']]
+ rows.append(dict(id=q['id'],question=q['question'],actual_query_outputs=[dict(path=r['output'],sha256=hashlib.sha256(Path(r['output']).read_bytes()).hexdigest(),finished_utc=r['finished_utc'])for r in outputs],feedback=choice[q['id']],decision_utc=now(),implementation_started=False,authority='advisory; receiver-local proof required'))
+(D/'discovery-feedback-v1.json').write_text(json.dumps({'schema':'Theory421AnalyticProspectiveFeedback-v1','rows':rows,'automatic_promotions':0},indent=2)+'\n')
+sources=[('../poly-assist/sources/arxiv/2609.22952v1/source/Stable_rv_Products_2026.tex',459,535,'Positive random-product expectation and integral interchange; fractional moment and fractional Gamma mixture adapter'),('../poly-assist/sources/arxiv/2609.15902v1/source/main.tex',578,650,'Conditional entropy production and source factor1/2 on actual finite and infinite receivers'),('../poly-assist/sources/arxiv/2610.01460/source/Amenable_AF.tex',180,250,'Amenability excludes invariant probability; nuclear crossed-product construction'),('campaign-code/theory402/integral-history/hesselholt-text-v1.txt',660,738,'Witt FdV and differential product axioms')]
+rs=[]
+for p,a,b,m in sources:
+ raw=Path(p).read_bytes();txt=raw.decode().splitlines();body='\n'.join(txt[a-1:b]);rs.append(dict(path=p,sha256=hashlib.sha256(raw).hexdigest(),first_line=a,last_line=b,body_sha256=hashlib.sha256(body.encode()).hexdigest(),mechanism=m,read_before_implementation=True))
+(D/'source-read-receipts-v1.json').write_text(json.dumps({'read_utc':now(),'rows':rs,'mirror_read_only':True,'reading_execution_credit':0},indent=2)+'\n')

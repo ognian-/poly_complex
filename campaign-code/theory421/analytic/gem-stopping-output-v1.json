@@ -1,0 +1,86 @@
+{
+  "schema": "Theory421GEMStoppingChecks-v1",
+  "status": "PASS",
+  "rows": [
+    {
+      "schema": "Theory421GEMTailOutput-v1",
+      "status": "PASS",
+      "request": {
+        "schema": "Theory421GEMTailRequest-v1",
+        "receiver": "original-Gamma-GEM-external-iid",
+        "u": "3",
+        "moment": "1/4",
+        "tail_threshold": "1/10",
+        "error_budget": "1/1000"
+      },
+      "terms": 63,
+      "tail_probability_upper": "33219253179156392051770/34373600490013835454843111",
+      "moment_constant": "[8.9704160521277048733280181605983456084033269881 +/- 6.54e-47]",
+      "ratio": "6/7",
+      "formula": "P(Z-Z_n>h)<=Gamma(1+q)*(alpha/q)*b^q*Gamma(1-2q)*(alpha/(alpha+q))^n/h^q",
+      "conditional_rejection": "If certified finite_Zn_upper+h is below Gamma(a_selection) quantile(selection_uniform_lower), REJECT is valid off an event of UNCONDITIONAL probability at most error_budget. This is not a posterior/conditional error bound for the selected prefix.",
+      "iid_guard": "One external iid tape and actual disjoint fair recorder allocation are necessary; deterministic prefixes alone give no probability.",
+      "automatic_promotions": 0,
+      "native_composable": false
+    },
+    {
+      "schema": "Theory421GEMTailOutput-v1",
+      "status": "PASS",
+      "request": {
+        "schema": "Theory421GEMTailRequest-v1",
+        "receiver": "original-Gamma-GEM-external-iid",
+        "u": "5/2",
+        "moment": "1/3",
+        "tail_threshold": "1/10",
+        "error_budget": "1/1000"
+      },
+      "terms": 42,
+      "tail_probability_upper": "45125201288169700903226/52688388104071450139861525",
+      "moment_constant": "[8.150594105849031541551812159765594345287241288 +/- 2.72e-46]",
+      "ratio": "15/19",
+      "formula": "P(Z-Z_n>h)<=Gamma(1+q)*(alpha/q)*b^q*Gamma(1-2q)*(alpha/(alpha+q))^n/h^q",
+      "conditional_rejection": "If certified finite_Zn_upper+h is below Gamma(a_selection) quantile(selection_uniform_lower), REJECT is valid off an event of UNCONDITIONAL probability at most error_budget. This is not a posterior/conditional error bound for the selected prefix.",
+      "iid_guard": "One external iid tape and actual disjoint fair recorder allocation are necessary; deterministic prefixes alone give no probability.",
+      "automatic_promotions": 0,
+      "native_composable": false
+    },
+    {
+      "schema": "Theory421GEMTailOutput-v1",
+      "status": "PASS",
+      "request": {
+        "schema": "Theory421GEMTailRequest-v1",
+        "receiver": "original-Gamma-GEM-external-iid",
+        "u": "3",
+        "moment": "1/4",
+        "tail_threshold": "1/100",
+        "error_budget": "1/1000000"
+      },
+      "terms": 112,
+      "tail_probability_upper": "736509204285953296137/817346168300202868163138738",
+      "moment_constant": "[8.9704160521277048733280181605983456084033269881 +/- 6.54e-47]",
+      "ratio": "6/7",
+      "formula": "P(Z-Z_n>h)<=Gamma(1+q)*(alpha/q)*b^q*Gamma(1-2q)*(alpha/(alpha+q))^n/h^q",
+      "conditional_rejection": "If certified finite_Zn_upper+h is below Gamma(a_selection) quantile(selection_uniform_lower), REJECT is valid off an event of UNCONDITIONAL probability at most error_budget. This is not a posterior/conditional error bound for the selected prefix.",
+      "iid_guard": "One external iid tape and actual disjoint fair recorder allocation are necessary; deterministic prefixes alone give no probability.",
+      "automatic_promotions": 0,
+      "native_composable": false
+    }
+  ],
+  "hostiles": [
+    "positive alpha, threshold, error and moment strictly below1/2 required",
+    "positive alpha, threshold, error and moment strictly below1/2 required",
+    "exact original iid receiver required",
+    "positive alpha, threshold, error and moment strictly below1/2 required"
+  ],
+  "derivation": [
+    "For 0<q<1, (sum x_i)^q<=sum x_i^q.",
+    "G independent, E G^q=Gamma(alpha+q)/Gamma(alpha); E X^q=b^q Gamma(1-2q), finite iff q<1/2.",
+    "For GEM(alpha), E p_i^q=Gamma(1+q)Gamma(alpha+1)/Gamma(alpha+q+1) times r^(i-1), r=alpha/(alpha+q). Summing i>n gives the stated C*r^n.",
+    "Monotone convergence and Markov give the bound. Each error is unconditional; optional repeated probes require an allocated summable budget."
+  ],
+  "exact_rejection_obstruction": "Every finite recorder cylinder fixes only finitely many bits in finitely many marks. A later unqueried mark X=b/E^2 has unbounded support, and its stick weight is strictly positive. On a positive-measure subcylinder G and that weight are bounded below, so that mark makes Z exceed any finite Gamma threshold with positive probability. Thus no nonempty finite cylinder can be a zero-error REJECT certificate. This excludes exact almost-sure finite stopping for BOTH outcomes through only these raw prefixes whenever rejection probability is positive; one-sided ACCEPT remains possible.",
+  "positive_rejection_probability": "P(a,Z)<1 almost surely because Z finite almost surely (the fractional moment bound gives convergence) and Gamma CDF strictly below1 at finite values; hence E[1-P(a,Z)]>0.",
+  "remaining": "A bounded-error two-sided wrapper must allocate finite-prefix arithmetic and multiple-testing error, implement the recorder cost and retain physical iid/clock and original observer maps. No deterministic all-continuation upper bound follows.",
+  "automatic_promotions": 0,
+  "native_composable": false
+}

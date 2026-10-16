@@ -1,0 +1,9 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;R=RealBallField(180)
+x=json.load(open('campaign-code/theory412/analytic/thorin-k2-output-v1.json'));new=json.load(open(D/'fractional-selected-laplace-output-v1.json'));row=next(r for r in new['rows']if r['request']['a']=='1/3');assert row['request']['s_real']=='1/2' and row['request']['s_imag']=='0'
+v=R(QQ(row['real_interval'][0])).union(R(QQ(row['real_interval'][1])));assert v.lower()>0
+F0=R(x['jacobian'][1][0]);difference=v.log()-F0;Jnorm=sum(abs(R(z)).upper()for z in x['jacobian'][1]);radius=QQ(1)/(32*16623*640);image=Jnorm*radius+8*640*radius**2;assert abs(difference).lower()>image
+out=dict(schema='Theory421SelectedOriginalChartSeparation-v1',status='PASS',original_receiver=x['receiver'],selected_request=row['request'],selected_log_Laplace=str(v.log()),original_center_log_Laplace=str(F0),difference=str(difference),original_chart_radius=str(radius),original_chart_coordinate_image_displacement_upper=str(image),result='The new actual selected k1,u3,a1/3 value at original node1/2 lies outside the entire certified original k2 parameter chart. Therefore this changed selected law cannot be fed through that local original inverse chart as a same-parameter observer adapter.',proof='For the logalpha coordinate, derivative logL equals logL itself, so the inherited first Jacobian column gives F0. On the certified radius, Taylor bounds each coordinate displacement by rownorm(J0)*r+(1/2)*16*H*r², H640. Strict interval separation proves exclusion.',scope='This excludes this selected law from this original localchart; no global81chart or allparameter exclusion follows. Densityscore and originaldensityFisher remain absent.',automatic_promotions=0)
+(D/'observer-selected-chart-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS selectedlaw outsideoriginalk2localchart',difference)

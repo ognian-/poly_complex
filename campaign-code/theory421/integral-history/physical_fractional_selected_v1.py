@@ -1,0 +1,12 @@
+import sympy as S,json
+from pathlib import Path
+D=Path(__file__).parent;r,y,t=S.symbols('r y t',positive=True);d=S.Function('d')(t);A=S.Function('A')(r,t);B=S.Function('B')(r,t);C=S.Function('C')(r,t)
+def curl(p):
+ u=S.Matrix([S.diff(p,y)/r,-S.diff(p,r)/r]);R=r*(u.diff(t)+u.jacobian([r,y])*u)-S.Matrix([S.diff(r*S.diff(v,r),r)+r*S.diff(v,y,2)for v in u])-S.Matrix([0,r-1]);return S.expand(S.diff(R[1],r)-S.diff(R[0],y))
+old=json.loads((D/'physical-fractional-equations-v1.json').read_text());co=[S.sympify(x,locals={'r':r,'y':y,'t':t,'A':S.Function('A'),'B':S.Function('B'),'C':S.Function('C'),'d':S.Function('d')}) for x in old['coefficients']]
+m=S.symbols('m');a=S.Function('a')(t);As=a*r**S.Rational(3,2);q3=S.factor(co[3].subs(A,As).doit());b0=S.factor(q3.subs(B,0).doit());bh=S.factor((q3-b0).subs(B,r**m).doit());print('Bforcing',b0,'Bindicial',bh,flush=True)
+out=json.loads((D/'physical-fractional-equations-v1.json').read_text());out.update(quadratic_radial_exponents=['3/2','(9+sqrt89)/4','(9-sqrt89)/4'],A_general='a(t)r^(3/2)+a_plus(t)r^((9+sqrt89)/4)+a_minus(t)r^((9-sqrt89)/4)',selected_A=str(As),selected_B_equation=str(q3),B_forcing=str(b0),B_indicial=str(bh),remaining='Solve coupled B,C and lower coefficients for these exact irrational radial modes; no exclusion of fractional branch and no endpoint completion. Constant-leading420log obstruction cannot be transferred.')
+(D/'physical-fractional-equations-v1.json').write_text(json.dumps(out,indent=2)+'\n')
+b1,bp,bm=[S.Function(n)(t)for n in ['b1','bp','bm']];Bs=-S.Rational(1,2)+S.Rational(2,17)*S.diff(d,t)/d*r**2-S.Rational(3,2)*d*r**S.Rational(7,2)+b1*r**S.Rational(3,2)+bp*r**(2+S.sqrt(17)/2)+bm*r**(2-S.sqrt(17)/2)
+assert S.simplify(q3.subs(B,Bs).doit())==0
+out=json.loads((D/'physical-fractional-equations-v1.json').read_text());out.update(B_general_selected_A=str(Bs),B_homogeneous_exponents=['3/2','2+sqrt17/2','2-sqrt17/2'],B_exactly_solves_q3=True,proof='q5 vanishes on d(t)r3/2. q4 is Euler equation with indicial(2m−3)(2m²−9m−1), giving threeA modes. On selectedA=a(t)r3/2 allA terms cancel inq3; its indicial is(2m−3)(4m²−16m−1), giving threeBhomogeneousmodes and displayedparticularsolution. Direct substitution verifiesq3=0. q2,q1,q0 andoriginal12endpoints stillmustbe solved.');(D/'physical-fractional-equations-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS fullfractionalA andselectedBsolutions')

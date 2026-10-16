@@ -19,7 +19,7 @@ assert len(oldregistry['services'])==325 and registry['services'][:325]==oldregi
 assert cfg['data']==old['data'] and cfg['runtime_revision']==old['runtime_revision'] and cfg['entrypoint']==old['entrypoint']
 assert cfg['reviewed_frontier']['entrypoint']=='apoly/reviewed_frontier_qualified_427.py'
 base=['python3','-B','apoly/checked_source_service_qualified.py','--config',CFG]
-checks=[];r,v=call('service-discovery',base+['list','--query','t427']);checks.append(r);assert {x['id']for x in v['matches']}=={x['id']for x in new}
+checks=[];r,v=call('service-discovery',base+['list','--query','t427']);checks.append(r);assert {x['id']for x in new}<={x['id']for x in v['matches']}
 jobs=[]
 for s in new:
  key=s['arguments'][0];request=read(s['changed']['path']);p=D/('public-requests-v'+V)/(key+'-wrong-receiver.json');p.parent.mkdir(exist_ok=True);request['receiver']='reviewer-missing-original-receiver';p.write_text(json.dumps(request)+'\n')

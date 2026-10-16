@@ -1,0 +1,14 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;p=json.load(open('campaign-code/theory425/root/ns-old-loop-coordinates-output-v1.json'));base=json.load(open('campaign-code/theory424/root/ns-ribbon-homology-output-v2.json'));M=matrix(ZZ,p['coordinates']);J=matrix(ZZ,base['basis_intersection']);G=M*J*M.T;S=M.row_module().saturation().basis_matrix();C=matrix(ZZ,S.T.solve_right(M.T).T);assert C*S==M;index=abs(C.det());assert index==2
+GS=S*J*S.T;sd=GS.smith_form(transformation=False);R=G.right_kernel_matrix();actual_rad=R*M;assert R.nrows()==4 and actual_rad.rank()==4 and actual_rad!=0
+# These primitive saturated cycles retain explicit integral98 coordinates.
+odd=[(i,j,int(GS[i,j]))for i in range(6)for j in range(i+1,6)if GS[i,j]%2];pairs=[dict(i=i,j=j,intersection=int(GS[i,j]),heisenberg_commutator=int(2*GS[i,j]),diagonal_product_evaluation=int(-GS[i,j]))for i in range(6)for j in range(i+1,6)]
+# Pullback cocycle on the whole primitive6 lattice; trilinear basis checks suffice for bilinear cocycle.
+for i in range(6):
+ for j in range(6):
+  for k in range(6):
+   x,y,z=[vector(ZZ,6,{v:1})for v in [i,j,k]];assert x*GS*y+(x+y)*GS*z==y*GS*z+x*GS*(y+z)
+out=dict(schema='Theory425C49PrimitiveSixLatticeHeisenberg-v1',status='PASS',actual_geometric_loop_input='campaign-code/theory425/root/ns-old-loop-coordinates-output-v1.json',conditional_on_root_geometric_coordinate_review=True,old_six_rank=6,saturation_index=int(index),saturated_basis_integral98=[list(map(int,r))for r in S],old_coordinates_in_saturation=[list(map(int,r))for r in C],saturated_gram=[list(map(int,r))for r in GS],nonzero_saturated_gram_smith=[abs(int(x))for x in sd.diagonal()if x],restricted_radical_basis_integral98=[list(map(int,r))for r in actual_rad],radical_rank=4,radical_is_nonzero_homology=True,pairs=pairs,odd_intersection_pairs=odd,source_cocycle='2401.04477v3: (k,x)(l,y)=(k+l+xJy,x+y), hence commutator2xJy; all216 saturated basis cocycle identities hold.',changed_original_comparison='The old six geometric loops remain independent. Their primitive integral saturation is computed inside the actual98 basis; a rank2 restricted Gram cannot quotient away four genuine homology directions.',diagonal_guard='A product torus of any saturated cycles with nonzero listed intersection cannot deform into Conf2 preserving homology. Zero diagonal evaluation is only a necessary condition, not a configuration-space homotopy construction.',remaining='Original98 named tethers/word assignments, integral cochain/cup comparison with V/K/L/Work2 and explicit braid lifts remain; no homology radical is killed.',automatic_promotions=0,root_adjudicated=False)
+(D/'c49-saturation-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS saturation',index,'pairingSmith',out['nonzero_saturated_gram_smith'],'odd',odd,flush=True)

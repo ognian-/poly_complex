@@ -1,0 +1,16 @@
+from sage.all import *
+from pathlib import Path
+import importlib.util,json,hashlib,ast
+D=Path(__file__).parent
+# This service module's only write statements lie in its __main__ branch.
+p=Path('campaign-code/theory423/analytic/gem_rational_v1.py');sp=importlib.util.spec_from_file_location('gem425_input423',p);g=importlib.util.module_from_spec(sp);sp.loader.exec_module(g)
+R=RealBallField(180);z=R(QQ(3)/4)/R(2).log();target=z+R(QQ(1)/5);u=target.sqrt().erf()-2*target.sqrt()*(-target).exp()/R.pi().sqrt();uq=QQ((u.center()*2**20).floor())/2**20
+rows=[];requests=[]
+for j,bits in [(1,20),(2,24),(3,28)]:
+ n,*_=g.schedule(QQ(1),j,QQ(1)/1000);vals=[QQ(1)/2,uq]+[QQ(1)/2]*(2*n);prefixes=[[int(v*2**bits),bits]for v in vals]
+ req=dict(schema='Theory423GEMIntervalRequest-v1',receiver='original-Gamma-GEM-external-iid',alpha='1',selection_shape='3/2',attempt=j,global_error='1/1000',prefixes=prefixes);rows.append(g.evaluate(req));requests.append(req)
+for old,new in zip(requests,requests[1:]):
+ for(ko,bo),(kn,bn)in zip(old['prefixes'],new['prefixes']):assert bn>=bo and kn//2**(bn-bo)==ko
+assert [r['decision']for r in rows]==['REFINE','REFINE','REJECT']
+out=dict(schema='Theory425GEMRetainedStopping-v1',status='PASS-NONINTEGER-REFINE-TO-REJECT-HISTORY',requests=requests,outputs=rows,exact_nested_prefixes=True,asymptotic_center=str(z),selected_threshold_center=str(target),source_mechanism='Gamma-GEM retainediidproductspace andpositivefractionalmomenttail, with Borel-Cantelli/continuousGamma threshold adapter',new_unbounded_schedule_theorem='Onthesameiidtape, extendthefixedn_j,h_j,delta_j scheduletoalljandrefinedyadicprefixesuntilthefiniteZandGammathresholdwidthsare<=2^-j. Thisidealalgorithm terminatesa.s.; ACCEPTisexactandtotalfalseREJECTprobability<=delta.',proof=['Foreachjtherearefinitelymanyinputuniforms. Theyareinteriora.s.; continuityofGammaquantiles,stickbreakingandinverse-square-logmarkgivesfiniteinnerprefixrefinement. Retainoldbits.','sum_jdelta_j=delta andtheunchangedunconditionalMarkovtailboundsimplybyBorel-CantellithatZ-Z_nj<=h_j eventuallya.s.; independencebetweenattemptsisnotused.','Z_nj->Z andh_j->0. TheindependentcontinuousGammathresholdQequalsZwithprobability0. IfZ>Q, lowerbounds eventuallycertifyACCEPT; ifZ<Q, upperbounds+tailallowanceeventuallycertifyREJECT.','AnincorrectREJECTimpliesoneofthescheduledtailbadevents. Theunionboundisunchangedunderprefixrefinementandstoppingbecauseeventsremainunconditional.'],callable_boundary='Existingcallable423serviceretainsattempt<=32,bits<=256,n<=10000. Thea.s.theoremappliestoawrittenunboundedextension,notanimplementedunboundedruntimeornativeclock.',hostile='Changingoldbitsorredrawingoldstreamsdoesnotrepresentthesameretainedhistory. Conditioningerrorbudgetonsuccessisnotvalid.',remaining='Effectiveexpectedrecordercostanduniformgap/anti-concentrationbounds,actualphysicaliidtape,original12initializedendpoints,oneclock,fullEML/FoldnativeASTandcontinuousobservermapsremain.',input_pin=dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest(),module_main_writes_not_executed=True),automatic_promotions=0,root_adjudicated=False,native_composable=False)
+(D/'gem-stopping-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS',[(r['attempt'],r['decision'],r['GEM_terms'])for r in rows])

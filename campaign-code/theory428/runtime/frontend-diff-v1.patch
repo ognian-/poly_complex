@@ -1,0 +1,107 @@
+--- apoly/reviewed_frontier_qualified_427.py
++++ staged/reviewed_frontier_qualified_428.py
+@@ -1,4 +1,4 @@
+-"""Version427 read-only retrieval with explicitly admitted receiver projections.
++"""Version428 read-only retrieval with explicitly admitted receiver projections.
+ 
+ Absent current receiver fields preserve the historical receiver without inference.
+ Original and actual receiver projections require separate explicit admissions.
+@@ -16,8 +16,10 @@
+ import json
+ from pathlib import Path
+ import re
+-
+-ROOT = Path(__file__).resolve().parents[1]
++import os
++
++ROOT = next(p for p in Path(__file__).resolve().parents
++            if (p / "apoly").is_dir() and (p / "search-current.json").is_file())
+ 
+ 
+ def canonical(value):
+@@ -28,11 +30,14 @@
+ def checked_read(root, ref):
+     if type(ref) is not dict or type(ref.get('path')) is not str:
+         raise ValueError('Explicit evidence pin required')
+-    literal = Path(ref['path'])
+-    path = (root / literal).resolve()
+-    if literal.is_absolute() or not path.is_relative_to(root.resolve()) or not path.is_file():
++    literal = ref['path']
++    resolved_root = os.path.realpath(root)
++    path = os.path.realpath(os.path.join(resolved_root, literal))
++    if (os.path.isabs(literal) or not path.startswith(resolved_root.rstrip(os.sep) + os.sep)
++            or not os.path.isfile(path)):
+         raise ValueError('Evidence must be a contained repository file')
+-    raw = path.read_bytes()
++    with open(path, "rb") as stream:
++        raw = stream.read()
+     if (type(ref.get('bytes')) is not int or len(raw) != ref['bytes']
+             or sha256(raw).hexdigest() != ref.get('sha256')):
+         raise ValueError('Changed reviewed evidence: ' + ref['path'])
+@@ -52,7 +57,7 @@
+         try:
+             spec = configuration['reviewed_frontier']
+             if (spec['automatic_promotions'] != 0 or spec['native_execution'] is not False
+-                    or spec['entrypoint'] != 'apoly/reviewed_frontier_qualified_427.py'):
++                    or spec['entrypoint'] != 'apoly/reviewed_frontier_qualified_428.py'):
+                 raise ValueError('Invalid reviewed-frontier authority boundary')
+             self._manifest_ref = spec['manifest']
+             self._manifest_raw = checked_read(self.root, self._manifest_ref)
+@@ -62,6 +67,19 @@
+                 raise ValueError('Unreviewed frontier manifest')
+             self._pins = list(spec.get('operator_dependencies', []))
+             self._records = []
++            # Only identical pins share one initial check. The full distinct set
++            # is reread by verify before construction returns and around queries.
++            # No cached file contents, mtimes or persisted validity are trusted.
++            initial_evidence = {}
++            def check_initial_evidence(ref):
++                key = canonical(ref)
++                name = ref.get('path') if type(ref) is dict else None
++                if name in initial_evidence:
++                    if initial_evidence[name] != key:
++                        raise ValueError('Conflicting evidence pins: ' + str(name))
++                    return
++                checked_read(self.root, ref)
++                initial_evidence[name] = key
+             for library in manifest['libraries']:
+                 admission_raw = checked_read(self.root, library['admission'])
+                 admission = json.loads(admission_raw)
+@@ -87,7 +105,7 @@
+                             or row['native_ports'] != 0):
+                         raise ValueError('Record exceeds its exact root admission')
+                     for pin in row['evidence']:
+-                        checked_read(self.root, pin)
++                        check_initial_evidence(pin)
+                         self._pins.append(pin)
+                     self._records.append(row)
+                 if {r['id'] for r in records['records']} != set(accepted):
+@@ -147,7 +165,7 @@
+                             or len({(b['commitment_id'], b['facet_id']) for b in completed}) != len(completed)):
+                         raise ValueError('Invalid exact local completion: ' + ident)
+                 for evidence in qualification['evidence']:
+-                    checked_read(self.root, evidence)
++                    check_initial_evidence(evidence)
+                     self._pins.append(evidence)
+             self._pins.append(qref)
+             self._pins = list({canonical(p): p for p in self._pins}.values())
+@@ -259,11 +277,17 @@
+                 continue
+             matches.append(dict(id=row['id'], exact_address=exact,
+                                 score=1000 * exact + len(overlap), shared_terms=overlap,
+-                                record=json.loads(canonical(row))))
++                                _record_id=row['id']))
+         matches.sort(key=lambda x: (-x['score'], x['id']))
++        byid = {r['id']: r for r in self._records}
++        displayed = []
++        for match in matches[:limit]:
++            selected = dict(match)
++            selected['record'] = self.current_view(byid[selected.pop('_record_id')])
++            displayed.append(selected)
+         result = dict(schema='ReviewedFrontierQuery-v2', query=question,
+                       library_records=len(self._records), eligible_records=len(matches),
+-                      matches=matches[:limit], full_eligible_order=[r['id'] for r in matches],
++                      matches=displayed, full_eligible_order=[r['id'] for r in matches],
+                       ranking='Exact record/parent address then literal token overlap, deterministic ID ties.',
+                       empty_result_bound='This frozen written library, literal query and display cap only.',
+                       native_input_inferred=False, native_checker_calls=0, Source_instances=0,

@@ -11406,3 +11406,22 @@ semiregularity, with all other facets and paper-to-execution retained.
 The six marked octic seeds now have rational plane equations and distinct fibre/root actions extend the equation-bearing span to36, enlarging the old union to66 (constant/curved whole-germ flat spans40/42). The original punctured quaternion lattice acquires explicit polarized algebraic carriers and an exact order-three integral mixed-Hodge extension despite integral Q8-module splitting. A smaller C49 correspondence envelope has rank24; the CM19 donor is RM-only. These are scoped constructions, not general algebraicity, primitive marking comparison, or literature novelty. See [the synthesis](theory429-synthesis-v1.md) and [complete successor frontier](next-campaign-after-theory429-v1.md).
 
 Thirty-five reviewed records and fourteen separately callable services retain all source/receiver guards. All63 broad parents and2272 literal bindings remain pending; two exact local discovery questions are completed with watched reopening conditions, while1434 questions remain active. Theory430 continues the full frontier, including the original CM-minus3-to-C15 elliptic factor, full36 inverse and cup lattice, four CM equations, global nonzero-kernel deformation, Work2 failed-sector continuation and all analytic/integral/benchmark facets. No native grammar or Lean authority is added.
+
+## Theory430: explicit CM3 maps and stronger geometric equation receivers
+
+The original chosen CM3 lattice now has actual marked C15 elliptic-factor maps
+and primitive compactH3 product transport. C49 supplies a new degree24 phi-minus
+elliptic correspondence. DGR gives an abstract polarized comparison and an
+executed correction of its printed section list, with specialized exact
+quadratic Hamiltonian witnesses. The full512 octic-plane inverse and new
+degree128 saturated surfaces separate plane reconstruction from the remaining
+four marked CM classes. Work2 reaches0.57; all analytic, integral, geometric,
+benchmark and trajectory facets receive guarded passes.
+
+The searchable publication adds39 scoped records and18 checked services, with
+zero native additions or automatic promotions. Preserve the known-conic
+intersection6 correction, all receiver/translation/trace guards, and the
+distinction between prototype and registered execution. The complete successor
+contains1484 historical discovery questions,1481 pending, and249 source
+identities. All broader parent questions remain open. Continue Theory431–433
+under the same goal and full research-continuity scope.

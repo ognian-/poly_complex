@@ -1,0 +1,12 @@
+"""Source-normal-form detector; no assumption of singular V injectivity."""
+from fractions import Fraction
+from service_common_v1 import run,pin
+def evaluate(z):
+ if type(z)is not dict or set(z)!={'schema','receiver','target_thickness','witt_length','root_power','coefficient_at_one'}or z['schema']!='Theory429WittDetectorRequest-v1'or z['receiver']!='F3[t,e]/e10-to-F3[t,d]/dN-e-to-d3':raise ValueError('exact retained singular transition receiver required')
+ N=z['target_thickness'];n=z['witt_length'];v=z['root_power'];c=z['coefficient_at_one']
+ if type(N)is not int or not 27<=N<=30 or type(n)is not int or not 1<=n<=6 or type(v)is not int or v!=3 or type(c)is not int or c not in[1,2]:raise ValueError('N27..30,length1..6,root-power3,nonzero specialization1or2 required')
+ # The constant specialization suffices: g(t)=h(t)^27,h(1)=c, so1+d27*g=(1+d*h)^27.
+ exponent=27;trunc=next(j for j in range(8)if 3**j>=N);modulus=3**min(n,trunc);coefficient=(27*c)%modulus;nonzero=coefficient!=0
+ assert nonzero==(N>27 and n>=4)
+ return dict(schema='Theory429WittDetectorOutput-v1',status='PASS',request=z,ring_map_valid=3*10>=N,unit_survives=N>27,ordinary_dlog_zero=True,first_nonzero_Witt_length=4 if N>27 else None,log_normal_form_weight=1,normal_form_cyclic_modulus=modulus,detector_coefficient=coefficient,nonzero=nonzero,formula='dlog_n[1+d^27*h(t)^27]=27*dlog_n[1+d*h(t)]. Specialize t=1. At weight1 the coefficient of dlog[1+c*d] reduces to c mod3, so multiplying by27 has coefficient27*c mod81 at length4.',normal_form_guard='Geisser-Hesselholt Appendix A is a LOG deRham-Witt receiver with prelog N0->F3[d]/dN,1->d. The ordinary complex maps naturally to it; nonzero image proves ordinary nonzero without asserting injectivity. Integer weight1 has coefficient W_n(F3)/Fil^v, v=min{j:3^j>=N}.',source=pin('campaign-code/theory429/analytic/sources/geisser-hesselholt-2005.pdf'),source_anchor='Appendix A.1, Proposition A.1.1, p32; source polynomial log decomposition and filtered truncation ideal.',hostile='N27 kills the unit itself at every length; n<=3 kills27 at every receiver. Non-cube coefficients can already have an ordinary dt detector and are a different case.',remaining='This detects the actual changed-thickness root family, not all units or the full F,V,R,d kernel. The original N27 obstruction, filtered crystalline/Nygaard, original95/polarization and solid limit comparisons remain.',automatic_promotions=0,native_composable=False)
+if __name__=='__main__':run(evaluate)

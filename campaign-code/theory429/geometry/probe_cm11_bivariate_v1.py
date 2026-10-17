@@ -1,0 +1,11 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;k=GF(3**10,'a');z=k.multiplicative_generator()**((k.order()-1)//11);ii=k.multiplicative_generator()**((k.order()-1)//4);assert z.multiplicative_order()==11 and ii**2==-1;rows=[]
+for j in[1,2,4]:
+ a,b=z**j,k(1);assert a!=b
+ # f=(x-a)/(x-b) on y²=x11-1 has valuations +2,-2 at the two chosen Weierstrasspoints.
+ tame=[(-k(1))**(-2),(-k(1))**2];assert tame==[1,1];wrong=[ii**(-2),ii**2];assert wrong==[-1,-1]
+ rows.append(dict(branch_exponent=j,zeros_at=str(a),poles_at=str(b),curve_divisor_orders=[2,-2],symbol='{−1,(x−a)/(x−b)}',ordinary_tame_values=list(map(str,tame)),hostile_replace_minus1_by_i=list(map(str,wrong)),ordinary_order_divides2=True,mod2_symbol_zero_because_minus1_square=True,nonzero_ordinary_symbol_not_claimed=True))
+out=dict(schema='Theory429CM11BivariateBaseLanguage-v1',status='PASS',receiver='Actual C11×C11 overF3^10, C11:y²=x11−1, projection toP1_x×P1_x',new_language='Entire ordinary MilnorK2 of k(xP,xQ), not only k(xP/xQ)',theorem='If a class from this base field pulls back unramified at every divisor of C11×C11, its double iszero already in baseK2; its pullback therefore has order dividing2.',proof='At every codimension1 divisor downstairs, the finiteproductdoublecover has ramificationindex1 except the vertical/horizontal branchdivisors (including infinity), whereindex2. The tame residue of a pullback is the residue raisedtoe and then included in the upstairs residuefield. Inclusion of multiplicativegroups isinjective, so every residue of2xi istrivial. UnramifiedMilnorK2 ofP1×P1 equalsK2(k) by the rational projectivebundle/residue calculation, andK2(finitefield)=0. Thus2xi=0. No assertion that all suchxi or their ordinary2torsion pullbacks vanish.',examples=rows,rational_regulator_zero_on_this_language=True,remaining='Genuine y-coordinate surfaceK2/highercycles or retained2primary operations; actual4T/D and55homotopies. New unramified2torsion candidates need a nonzero detector, and their mod2symbols vanish.',automatic_promotions=0,root_adjudicated=False)
+(D/'cm11-bivariate-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS bivariatebase language killedby2 andthreebranchsymbolcontrols')

@@ -1,0 +1,5 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;R=PolynomialRing(QQ,'a');K=NumberField(R.gen()**4+2,'a');a=K.gen();R=PolynomialRing(K,'z');E=K.extension(R.gen()**2-a*a*R.gen()-1,'z');z=E.gen();a=E(a)
+get=lambda name:[{tuple(e):E(c)for e,c in r}for r in json.load(open(D/name))['basis']];A=get('plane-automorphism-span-output-v1.json');B=get('plane-monodromy-span-output-v2.json');O=[{tuple(e):E(c)for e,c in r['full_primitive_polynomial']}for r in json.load(open('campaign-code/theory427/root/octic-projected-ideals-output-v1.json'))['cycle_equations']];mons=sorted(set(e for p in A+B+O for e in p));mat=lambda ps:matrix(E,[[p.get(e,0)for p in ps]for e in mons]);r=mat(A+B).rank();rr=mat(A+B+O).rank();out=dict(status='PASS',left20_right12_union_rank=int(r),left_right_intersection_rank=int(32-r),old36_union_left_right_rank=int(rr),old36_intersection_join_rank=int(36+r-rr),automatic_promotions=0);(D/'plane-spans-join-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print(out)

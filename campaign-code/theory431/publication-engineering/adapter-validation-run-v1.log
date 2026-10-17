@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/home/ogi-agent/github/poly_complex/campaign-code/theory431/publication-engineering/validate_calibrated_adapters_v1.py", line 45, in <module>
+    if __name__=='__main__':print(json.dumps(run(),indent=2))
+                                             ~~~^^
+  File "/home/ogi-agent/github/poly_complex/campaign-code/theory431/publication-engineering/validate_calibrated_adapters_v1.py", line 43, in run
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3)as pool:results=list(pool.map(one,cases))
+                                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/ogi-agent/github/poly_complex/campaign-code/theory431/publication-engineering/validate_calibrated_adapters_v1.py", line 38, in one
+    if case['expected_nested_status']:need(child['result']['status']==case['expected_nested_status'],'Nested semantics changed')
+                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ogi-agent/github/poly_complex/campaign-code/theory431/publication-engineering/common_v1.py", line 12, in need
+    if not ok: raise ValueError(why)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: Nested semantics changed

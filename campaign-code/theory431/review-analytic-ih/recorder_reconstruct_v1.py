@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,importlib.util,subprocess,hashlib,time
+D=Path('campaign-code/theory431/review-analytic-ih');z=json.load(open(D/'joint-seven-rule-recorder-new-changed-request-v1.json'));z['input']['bits']='0'+z['input']['bits'][1:];p=D/'recorder-active-bit-changed-request-v1.json';p.write_text(json.dumps(z,indent=2)+'\n')
+r=subprocess.run(['python3','campaign-code/theory431/integral-history/checked_services_v1.py',str(p)],capture_output=True,text=True,timeout=300);(D/'recorder-active-bit-changed-output-v1.json').write_text(r.stdout);o=json.loads(r.stdout);assert r.returncode==0 and o['status']=='PASS'
+pth=Path('campaign-code/theory430/integral-history/joint_machine_v1.py');spec=importlib.util.spec_from_file_location('direct430',pth);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);direct=m.execute(z['input']);child=o['result']['original_result'];assert all(child[k]==direct[k] for k in ['status','pair','consumed_bits','steps'])
+old=json.load(open(D/'joint-seven-rule-recorder-new-changed-output-v1.json'))['result']['original_result'];assert child['pair']!=old['pair']
+(D/'recorder-independent-comparison-v1.json').write_text(json.dumps({'status':'PASS','active_first_bit_changed':True,'old_pair':old['pair'],'new_pair':child['pair'],'direct_original_machine_comparison':True,'original_steps':child['steps'],'seven_rule_steps':o['result']['recorder']['local_steps'],'automatic_promotions':0},indent=2)+'\n');print('PASS changed actual output',old['pair'],child['pair'])

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/ogi-agent/github/poly_complex/campaign-code/theory428/integral-history/metric_minor_v1.py", line 44, in <module>
+    for name,w in [('actual-Work2-new-phase-Jacobian',[1,2]),('actual-Work2-new-phase-Jacobian',[3,5]),('actual-Q8-original-T4-pullback',[1,2,3,4]),('actual-Q8-original-T4-pullback',[2,3,5,7])]:rows.append(execute(dict(schema='Theory428MetricMinorRequest-v1',receiver=name,weights=w,claim='guarded-Schur-lower-bound')))
+                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ogi-agent/github/poly_complex/campaign-code/theory428/integral-history/metric_minor_v1.py", line 27, in execute
+    out=source_inequality(G,list(map(QQ,w)),B);n=G.nrows();C=matrix(QQ,n+2,n+2,lambda i,j:0 if i==j else 1 if i==0 or j==0 else(G[i-2,i-2]if j==1 else G[j-2,j-2]if i==1 else G[i-2,i-2]+G[j-2,j-2]-2*G[i-2,j-2]))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ogi-agent/github/poly_complex/campaign-code/theory428/integral-history/metric_minor_v1.py", line 12, in source_inequality
+    GS=G.matrix_from_rows_and_columns(S,S);BS=B.matrix_from_rows(S);mass=prod(weights[i]for i in S)*GS.det();part=BS.T*GS.inverse()*BS;assigned=min(S);single=B.row(assigned).column()*B.row(assigned)/G[assigned,assigned]
+                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+  File "sage/structure/element.pyx", line 3933, in sage.structure.element.Matrix.__mul__
+  File "sage/structure/coerce.pyx", line 1298, in sage.structure.coerce.CoercionModel.bin_op
+TypeError: unsupported operand parent(s) for *: 'Full MatrixSpace of 2 by 1 dense matrices over Rational Field' and 'Vector space of dimension 2 over Rational Field'

@@ -1,0 +1,7 @@
+from sage.all import *
+from pathlib import Path
+import json
+D=Path(__file__).parent;data=json.load(open('campaign-code/theory409/root/marking/integral-cycle-catalog-v1.json'));cat=data['generators'];G=matrix(QQ,data['primitive_NS_Gram']);vec=lambda r:vector(QQ,list(map(QQ,r['NS_coordinates'])));branch=[r for r in cat if r['id'].startswith('branch')];tau=[r for r in cat if r['id'].startswith('tauplus')];T=matrix(QQ,[vec(r)*G for r in branch+tau]);d=vector(QQ,[2,0,0,2,1,1,2,0,0,2,1,1]+[2]*6);print('probeconstraint rank',T.rank(),flush=True)
+orb=json.load(open('campaign-code/theory422/geometry/catalog-orbit-class-producers-v1.json'))['new_class_rows'];hits=[i for i,r in enumerate(orb)if T*vector(QQ,r['class_vector'])==d];old=[r['id']for r in cat if T*vec(r)==d];print('hits',hits,'old',old,flush=True)
+out=dict(schema='Theory430SimpleEvenConicMarkingProbe-v1',status='PASS-PARTIAL-MARKING',actual_equations=['u²+t*z','V-i*u*(t²-2*z²)'],opposite_equations=['u²+t*z','V+i*u*(t²-2*z²)'],branch_intersection_vector=list(map(int,d[:12])),tau_intersections=[2]*6,constraint_rank=T.rank(),missing132_candidates=hits,old174_candidates=old,scope='Actualnewconic andexactintersectionconstraints; partialmarkingdoesnotidentifyaclass unless further independentpairingsoruniqueeffectiveclassification suppliesfullidentification.',automatic_promotions=0,root_adjudicated=False)
+(D/'simple-conic-marking-output-v1.json').write_text(json.dumps(out,indent=2,default=int)+'\n')

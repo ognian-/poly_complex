@@ -1,0 +1,86 @@
+# Theory430 integral/history receiver-local derivations
+
+These are advisory mathematical results on the named original receivers. Root adjudication is required. Computed identities, the arguments below, source theorems, separately callable interfaces and native composition have different authority. No global atlas or grammar change is made here; automatic promotions remain zero. All inherited complete operands keep their exact opening pins and lifecycle.
+
+## Original integral localization and ordinary de Rham comparison
+
+Use the actual 3-by-3-by-3-by-3 cubulation of the retained real torus, punctured once in each 4-cube at `T+j/3`. The punctured cubes retract radially onto their boundaries; these retractions fix shared faces. Consequently the actual cubical 3-skeleton computes this punctured torus. Let `H_i=(-1)^i` times the coordinate 3-torus missing coordinate i, and let `S_j` be the oriented boundary of cube j, for j=1,...,80. With literal cycle matrix T and dual matrix L, the checks give `LT=I84` and `boundary3 T=0`. The localization map is `boundary4^t`: each residue dual has residues `e_j-e_0`, and each compact dual has zero residue.
+
+Average the 81 literal translations on cells. The actual projector Av has entries 1/81 between equal oriented cell types. Its homology matrix is `L Av T=[[I4,0],[K,0]]`, where `K[j,i]=-j_i/3`. The integrated constant forms `omega_i=(-1)^i dx_{[4]\i}` are the rows `W=compact Av`; a cell has coordinate length 1/3. Thus `W T=[I4,0]`. The cohomology residue section is `beta=alpha-K W`, so `beta T=[-K,I80]` and `beta Av=0`. This is the contravariant dual of the invariant homology graph `[I;K]`. Do not transpose its interpretation. The integral representative `3(alpha-K compact)` differs from `3 beta` by the explicit rational coboundaries in the output. This reconstructs the order-three denominator in actual cochains; it does not prove root's separate mixed-Hodge uniqueness theorem anew.
+
+For constant forms the tensor interval Alexander–Whitney cup coincides exactly with integrated wedge: in each oriented partition of axes the coefficient is the wedge sign times `3^(-p-q)`. All 163 basis identities through ambient degree four were checked. The degree-four checks are in the completed torus cubulation; restriction to the punctured 3-skeleton removes degree four. This strict identity is special to invariant forms.
+
+For the residue classes use a constructive ordinary de Rham comparison. Tensor the interval Whitney map `e_0 -> 1-x`, `e_1 -> x`, and `edge -> dx`. The 81 local tensor basis identities `dW=Wd` are exact. On a radial cone of a unit cube with extreme coordinate m and side epsilon, set
+
+`rho_m=epsilon`, `rho_i=1/2 + (2epsilon-1)(x_i-1/2)/(2x_m-1)` for i different from m.
+
+Pull back the boundary Whitney 3-form by rho. On that face a cellular 3-cochain is its coefficient times the three-coordinate volume form. The pullback is closed away from the cube center and has that exact face integral. Tangential restrictions coincide on cone seams and shared cube faces. Stokes on the oriented sphere assembled from the faces gives exactly `sum_i (-1)^i (c_upper_i-c_lower_i)`, the literal cellular localization residue. Two changed cochains were checked on all 81 cubes. This produces compatible piecewise rational forms representing all original cellular degree-three classes. It is an ordinary, piecewise smooth de Rham realization; smoothing or a log/Hodge-filtered multiplicative comparison requires additional work. The vertex indicator gives the hostile strict-multiplicativity example `W(e cup e)=x`, while `W(e) wedge W(e)=x^2`.
+
+Source mechanism: Bandiera–Schaetz, arXiv:1607.03654v2, §1.1, defines interval Whitney integration/projection and contraction. Here the tensor and actual radial puncture adapter are reconstructed, rather than importing a theorem for this torus without a map.
+
+## The actual CM3 marking on all 84 classes and retained metric
+
+Consume root's frozen candidate integral basis V with determinant -1 and set M=V^-1. The map `x -> T+M(x-T)` preserves the literal puncture set and changes the complex lattice to the CM3 product marking. Its real orientation is e=-1. Write `N=M^-t`. On the retained compact and residue cycle basis the matrix has compact block `e N`, residue block `e P_M`, and lower-left entries
+
+`B[j,i]=-e floor((sum_k N[k,i] j_k)/3+1/6)`.
+
+The formula counts signed crossings of the actual compact tori through puncture-centered cells; the 1/6 offset is the retained T-marking, not an optional translation convention. Independent exact comparisons with the inverse marking give identity on all 84 classes; all eight Q8 conjugacy squares commute, as does the rational averaging projector. Both the real orientation and residue orientation reverse.
+
+There are two explicit target charts. Our displayed full84 map is `F_T(x)=T+M(x-T)`, with target punctures `T+A[3]`. Root's curve construction uses `F_0(x)=M(x-T)`, with target punctures `A[3]`. They differ by the literal target translation `tau_-T`. Their H1 matrices agree because a translation of the compact torus is homotopic to the identity. For the full84 comparison to F_0, define its target cycle basis to be exactly `tau_-T` applied to our displayed F_T target basis. A target puncture labelled j moves from `T+j/3` to `j/3`, with its small sphere and orientation transported by the same translation. In that explicitly transported basis the full84 matrix agrees. No equality with a separately chosen standard zero-puncture coordinate-cycle basis is asserted or needed.
+
+Let G be the actual retained positive Q8 metric, and put `G_product=V^t G V`. Then `M^t G_product M=G`. Ten squared distances on the standard five-point 4-simplex agree exactly and its Cayley–Menger determinant is `-16 det(G)`. The Euclidean product metric fails the comparison. This is a genuine geometric marking/metric transport, but G is not the separate weighted Work2 cochain norm.
+
+The doubled CM15 carrier candidate has `C=[[0,-15I],[I,0]]`. The original deleted component `P x A` has tangent `0 x R4`; adjoining its C-image has rank eight, not four. Thus deleting the two original product coordinate surfaces does not give a complex open `U x U` for the new mixed CM15 structure. Root's compact doubled carrier remains a distinct valid candidate. Deleting finitely many points instead has a different topology and must be identified explicitly before any old-U comparison. This guard is applied to both mandatory discussion consumers 38 and 60.
+
+The exact exterior powers of root's two frozen 14-by-4 curve homology maps further separate targets. Each has rank two, exterior-square rank one and identically zero third exterior power. Thus either individual map to Jac(C15) has zero pullback on degree three. Put the two actual maps in separate factors of `Jac(C15) x Jac(C15)`: the stacked homology map has rank four and Smith invariants `(1,1,2,2)`, because root's second displayed map uses multiple two. Its third exterior power has rank four and Smith invariants `(2,2,4,4)`, so the actual image has index 64 in its saturation. This recovers compact H3 rationally on the two-factor target; the cohomology pullback is the transpose. The retained compact basis differs from the exterior coordinate basis only by the recorded missing-axis signs. Every map extends over the compact abelian source, so each puncture sphere bounds an image 4-ball. The residue80 is therefore killed. No such compact extension recovers the residue extension or changes its order-three mixed-Hodge integral obstruction. These are exact algebraic consequences of root's candidate H1 matrices, conditional on their separately reviewed analytic cycle marking.
+
+The multiple two is only root's changed-input example, not a structural obstruction. A second exact case divides that displayed second map by two, giving the two projection multiples `(1,1)`. Both the stacked H1 map and its third exterior power then have Smith invariants `(1,1,1,1)`. Thus the actual compact H3 embeds primitively in the two-factor target and its cohomology pullback surjects integrally onto compact H3. The index 64 above is retained only as a controlled changed-multiple check. The residue80 remains killed in both cases.
+
+## Rational history transport becomes multiplicative up to an explicit homotopy
+
+For either literal initialized history case, inherited actual cochains have `F-I=dh+hd`, where h is the transpose of the actual degree-zero chain homotopy. Let mu be the actual cubical cup and define
+
+`B(a,b)=h(a) cup F(b)+(-1)^|a| a cup h(b)-h(a cup b)`.
+
+The tensor homotopy `H=h tensor F + id tensor h`, with its Koszul sign, has Hom differential `dH=F tensor F-id tensor id`. Since mu is a cochain map, the Hom differential of `mu H-h mu` is `mu(F tensor F)-F mu`. This proves the displayed identity in `cup-homotopy-output-v1.json` for all cochains. Sixty changed exact rational probes verify the implementation across every available pair of degrees; the nonzero strict vertex-cup defect remains visible. This is an explicit arity-two homotopy, not higher A-infinity coherence, positivity, integrality or an original arithmetic diagonal. The source prism mechanism in arXiv:2609.30700 is a starting point for the chain homotopy; the multiplicative tensor derivation here is new receiver-local work and does not claim that paper proves it for this receiver.
+
+## Initialized joint finite head/tape machine
+
+`joint_machine_v1.py` has a single request-independent transition function. Two tracks embed the actual 411 step function. Both encoded inputs and all random bits are installed once. The machine runs the first source, rewinds, runs the second, rewinds and scans the rational output bits actually written by those computations. The two marginal registers remain distinct. It then scans the maximal-coupling CDF after each new fair bit and emits the ordered pair only when the whole dyadic cylinder lies in one atom. No caller or host writes computed marginals into the tape after initialization.
+
+For marginals mu and nu let d_i=min(mu_i,nu_i) and t=1-sum d_i. The atom is `d_i` on the diagonal plus `(mu_i-d_i)(nu_j-d_j)/t` when t is nonzero. Its row and column sums are mu and nu. Each prefix cylinder is assigned only when contained in one atom; hence the output is exact on termination and unresolved inputs explicitly return REFINE. Sixty-four bits are a declared finite budget, not an assertion of sure termination within that bound.
+
+Finiteness is literal: the existing source state sets are bounded; 324 integer registers are less than `2^B`; at most 64 bits and 6561 pair indices are used. A product D of the 162 marginal denominators is below `2^(162B)`. All marginal differences have denominator dividing D; t=T/D with integer T at most D; every joint atom and partial CDF has denominator dividing DT, so 324B bits suffice. The deliberately larger 1000B guard is safe. Two changed original input histories halt after 88,788 and 75,314 transitions with pairs (27,41) and (23,15), and match the previously separate arithmetic decoder. This is an executable combined bounded finite machine in the stated model. Native Source grammar registration, arbitrary request bounds and a physical unread-source clock are separate obligations.
+
+## Twisted cup-i obstruction before any global k5 claim
+
+The actual permutation coefficient algebra is the finite-support functions `F2[P]`, `P={0,...,80} x Z4`, with pointwise product and the literal affine Q8/deck permutations. Each action is an algebra automorphism. Medina-Mardones arXiv:2105.08025v3, Definition 7 and Theorem 10, supplies explicit ordered-simplex cup-i formulas. The adaptation keeps actual puncture/deck labels and uses only finite support; all local frames transport to one common coefficient frame before multiplication.
+
+For a degree-three cochain c let kappa=delta c. The cup-i boundary identity, in characteristic two, gives
+
+`delta(c cup_1 c)=kappa cup_1 c+c cup_1 kappa`,
+`delta(c cup_2 kappa)=kappa cup_2 kappa+c cup_1 kappa+kappa cup_1 c`.
+
+Therefore `delta(c cup_1 c+c cup_2 kappa)=kappa cup_2 kappa`. Eight changed cochains and 64 actual action squares were computed, including nonzero defects. This exposes the missing global input: a normalized actual first k4 representative on the global P3 model and a compatible nullhomotopy of its cup_2 square, together with global descent and identification of the desired sphere Postnikov class. If v has that boundary, the candidate `c cup_1 c+c cup_2 kappa+v` is closed. The ordered simplex in this checker is not asserted to be P3. The inherited complete pi5 module is preserved, and no global k5 or higher tower is promoted.
+
+## Original projective-boundary clock obstruction
+
+For `g=diag(2,1,1)` and `h=I+E12`, exact matrices give `g h g^-1=h^2`. At the standard first-level seven-point projective quotient, Uh has trace three, whereas Uh^2 is identity and has trace seven. Ug moves the base vertex; no claim is made that Ug preserves that seven-dimensional cylinder subspace. The full quasi-regular representation still obeys the conjugacy relation, and the first-level functions detect Uh different from Uh^2.
+
+Consequently a full intertwiner that sends a commuting source clock and source H-action to these literal Ug and Uh cannot exist: commuting images would contradict the detected relation. Three changed clock powers retain moving-vertex coefficients. A semidirect or time-dependent action with `h_n=g^n h g^-n` is a possible reopening. This does not construct the actual 373 panel operator, its domain/core, PF state or physical clock and does not repeat the already established non-uniform-integrability obstruction as a new theorem.
+
+## Rank-eight curved transport and the thin-source metric guard
+
+Use the actual induced rank-eight constant connection matrices D_i and the eight literal gauge lifts. The interval iterated-integral formula (1607.03654v2, Theorem 1.3) specializes to `exp(t M)` on a constant segment; an ordered path multiplies these exponentials. Two changed small rectangles avoid every original puncture. Full formal matrices through total degree eight satisfy all eight gauge squares, reversal and halving each segment. The original nilpotent rank-two block has an exact nonidentity polynomial holonomy of determinant one.
+
+For segment infinity norms L_i and L=sum L_i, the norm of the homogeneous degree-k term is at most L^k/k! by the multinomial theorem. The tail after total degree eight is at most `exp(L)*L^9/9!`, strictly bounded by `3^ceil(L)*L^9/9!`. The exact rational bound is recorded. Earlier v2 mistakenly described a bound for a product of four separately truncated factors; v3 corrects the bound to the actual total-degree truncation, with the failed and superseded logs retained.
+
+The source arXiv:2609.23831v1 uses a supremum metric on maps. Two distinct linear maps on an unbounded vector fibre have infinite supremum distance: choose v with (A-B)v nonzero and scale it. Thus the full-fibre rank-eight example does not satisfy a finite source metric merely because the matrix operator norm is finite. Restriction to a bounded ball is not automatically stable under all products; an invariant bounded domain or suitable operator-norm sewing theorem must be supplied. No paper-to-execution credit is assigned to that guard or to inherited induction alone. Nonzero curvature also excludes ordinary homotopy-invariant pi1 holonomy.
+
+## New Work2 global interval and signed PBW overlap
+
+The actual original 85-period, 324-coordinate weighted optimization now has a release-13 secondary KKT branch continuous at the prior endpoint. Exact stationarity and box inequalities hold up to a local endpoint about 0.9421269473. Global certification is separately budgeted to 57/100. For any contender with radius at most R, each integer period must lie in the exact interval `period_i +/- ||row_i A diag(w)||_1 R`; vertex evaluation over the parameter interval gives a finite box. The residue sum-zero constraint leaves exactly 81 sectors. For each sector an exact dual has weighted l1 norm at most one and bounds its radius below by R throughout the interval. The retained sector attains R.
+
+For every other sector, the unconstrained minimum squared norm `rhs^t(BB^t)^-1 rhs` exceeds the retained constrained energy by a positive quadratic on the whole interval; endpoint and interior-vertex tests certify all 80 gaps. This proves the unique lexicographic winner on the new interval `[0.5660295118438451...,0.57]`. The right endpoint is a chosen certificate budget, not a geometric wall. The broader v1 search generated new supports but was stopped without a complete global certificate; its partial log is not promoted. Full parameter fan and changed weights remain open.
+
+For the actual signed PBW chain action, full sparse products in degrees zero through four verify 30 pair relators and 30 triple reorderings on strands 22 through 25. All six three-letter words equal the signed canonical operator. This is the finite operator-level PBW diamond previously absent from word-associativity probes. It is not a uniform syzygy resolution, module-linear contraction, diagonal, H4-exactness proof or the original arithmetic four-cell. Those exact original parent predicates remain pending.

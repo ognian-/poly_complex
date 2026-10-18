@@ -1,0 +1,55 @@
+--- check_v3.py
++++ check_v4.py
+@@ -90,11 +90,13 @@
+ 
+ 
+ def preflight():
+-    # Read actual predecessor assembly; this is never a fabricated final scope.
++    # Operative counts and pointers come only from the final closed predecessor.
+     s = Store()
+-    assembly = s.checked(CFG['preclosure_observation']['assembly'])
+-    p = s.checked(assembly['outputs']['successor-test-portfolio'])
+-    tests = materialize_tests(p, s)
++    require((ROOT / CFG['source_scope']).is_file(), 'Actual closed predecessor scope required before preflight')
++    final_scope_pin = pin(CFG['source_scope'])
++    scope, loaded, tests = scope_inputs(s, final_scope_pin)
++    counts = scope_counts(scope)
++    p = s.checked(scope['complete_current_inputs']['portfolio'])
+     from materialize_successor_v1 import inherited_test
+     total_preserved = 0
+     for t, occurrence in zip(tests, p['test_occurrences']):
+@@ -105,9 +107,9 @@
+                 total_preserved += 1
+         require(t['source'] == occurrence['exact_inherited_test'], 'Lost original reference')
+     require([t['ordinal'] for t in tests] == list(range(1, CFG['invariant_counts']['tests'] + 1)), 'Test ordinal loss')
+-    questions = s.checked(assembly['outputs']['complete-discovery-handoff'])['questions']
++    questions = loaded['new_discovery_handoff']['questions']
+     lifecycle_counts = discovery_counts(questions)
+-    require(all(assembly['counts'][key] == value for key, value in lifecycle_counts.items()),
++    require(all(counts[key] == value for key, value in lifecycle_counts.items()),
+             'Actual predecessor discovery partition differs')
+     for question in questions:
+         state = discovery_state(question)
+@@ -120,7 +122,8 @@
+         completed_campaigns=CFG['completed_campaigns'], campaign_index=CFG['campaign_index'],
+         successor_after_batch=CFG['successor_after_batch'], successor_after_batch_opened=False,
+         successor_campaign=CFG['successor'], successor_opened=False, complete_successor_freeze_pending=True,
+-        successor_authorized_in_current_batch=True, successor_requires_new_authorization=False,
++        successor_authorized_in_current_batch=(CFG['successor'] in CFG['authorized_campaigns']),
++        successor_requires_new_authorization=(CFG['successor'] not in CFG['authorized_campaigns']),
+         campaign_goal_status='active', active_goal={}, paper_to_execution_allocation=dict(minimum_fraction=.25))
+     for key in CONTRACT_FIELDS:
+         contract.setdefault(key, 'SYNTHETIC-ONLY')
+@@ -144,10 +147,11 @@
+             raise AssertionError('Hostile accepted: ' + label)
+     s.finish()
+     return dict(schema='CampaignOpeningImplementerPreflight-v1', status='PASS-PREPARATION-ONLY',
+-        implementation=pin(SELF), configuration=pin(CONFIG), checker=pin(OWN+'check_v3.py'),
++        implementation=pin(SELF), configuration=pin(CONFIG), checker=pin(OWN+'check_v4.py'),
+         materialized_tests=len(tests), original_unoverridden_fields_preserved=total_preserved,
+         exact_original_references_preserved=True, hostile_controls=controls,
+         actual_predecessor_discovery_lifecycle=lifecycle_counts,
++        actual_final_predecessor_scope=final_scope_pin, actual_final_predecessor_counts=counts,
+         actual_successor_projection_pending=not (ROOT/CFG['source_scope']).exists(),
+         synthetic_contract_only=True, independent_review=False, inputs=list(s.pins.values()),
+         automatic_promotions=0, mathematical_execution_credit=0, paper_to_execution_credit=0)

@@ -1,0 +1,21 @@
+# Theory433 disabled publication preparation
+
+`CALIBRATION_COMPLETE=False`. Future record/service counts, role paths, source/question manifests, lane advisory paths and work numbers remain unset. Normalization, staging, publication and installation entry points refuse before reading candidate inputs. The433 service adapter also refuses after the calibration flag alone changes: actual schemas and dependencies still require adaptation and review.
+
+The latest432 publisher retains corrected current-campaign ID prefixes. The port uses432 root-inputs-v2, source-inputs-v2, assembled-v1 and theory432-search-current-v1; older historical ancestor paths remain unchanged. `prepare_final_manifest_v2.py` preserves explicit root question overrides and append-only exact-prefix checks. Materialization preserves every425–432 schema and adds433.
+
+`theory432-service-adapter-v3.reference` is a byte-identical engineering reference, with its original addresses and schemas preserved. It is not an executable433 adapter or a source of guessed433 service counts. `service-adapter-boundary-v1.json` records the actual baseline and necessary guards, including complete repository dependency closures, explicit environment/request/output schemas, partial statuses, native schema-field absence, child timeout at most280 and outer timeout at most300. Calibration must validate the full public registry loader as well as direct execution. Exactly two inherited historical correction rows remain in the unadmitted qualification template.
+
+The segmented closure helper freezes an unopened434 scope requiring new authorization. Its executed433 scope can be complete while the enclosing428–433 goal remains active. Aggregate batch review and verified clean pushed remote status are still required; no helper declares the goal complete. The pure `final_batch_boundary()` controls also reject an unauthorized batch extension.
+
+Disabled-scaffold controls and opening controls passed. They preserve260 completed local operands, all1579 questions/9757 consumers, the seven-consumer CM15 question and3 completed scoped questions/8 consumers. They performed no actual baseline preflight, projection, canonical mutation, mathematical replay, service replay or literature intake. Baseline verification and actual432 public-execution evidence remain for the root after closure. Recurrent research lanes belong to the actual433 campaign and were not started by this engineering preparation.
+
+Root owns further changes after handoff: review opening_v2's narrow diff, confirm clean432 closure, pin the actual baseline/goal/blind/prospective inputs, project and open433, then calibrate from its actual frozen packets. Generate concrete publication/closure admission templates with `prepare_templates_v1.py` only after those inputs exist. Perform receiver-local admission and public execution review before authoritative publication/closure.
+
+The combined preparation effort is an estimated12 active agent minutes charged solely to433, with zero protected paper-to-execution credit and no charge to432. No commits were made by this preparation agent.
+
+## Late432 correction and operative preflight
+
+The earlier v1 preparation observations and controls are historical after a root432 correction added one question with22 consumers. Reported successor totals are1580 questions/9779 consumers (1577 pending/9771 pending); all3 completed questions/8 consumers remain. Final counts must be read from the actual closed432 scope. The configuration growth observation is not an opening invariant.
+
+Use `check_v4.py` for actual preflight and independent projection reconstruction; it requires `planning/after-theory432/scope-v1.json`, derives current pointers/counts directly from it, and uses membership-derived synthetic successor flags. `check_v2.py` and `check_v3.py` remain historical implementations. The narrow additional patch is `final-scope-preflight-diff-v1.patch` in opening-engineering. No actual preflight or projection was run during this correction. Root review and the actual closed predecessor inputs remain pending. Total preparation effort is now an estimated14 active agent minutes, charged only to433, with zero protected credit.

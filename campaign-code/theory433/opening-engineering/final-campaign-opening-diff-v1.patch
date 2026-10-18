@@ -1,0 +1,22 @@
+--- opening_v1.py
++++ opening_v2.py
+@@ -16,7 +16,7 @@
+ sys.dont_write_bytecode = True
+ ROOT = Path(__file__).resolve().parents[3]
+ OWN = Path(__file__).resolve().parent.relative_to(ROOT).as_posix() + '/'
+-SELF = OWN + 'opening_v1.py'
++SELF = OWN + 'opening_v2.py'
+ CONFIG = OWN + 'configuration-v1.json'
+ 
+ 
+@@ -360,8 +360,8 @@
+             contract['successor_after_batch_opened'] is False, 'Contract batch bounds')
+     require(contract['successor_campaign'] == CFG['successor'] and contract['successor_opened'] is False and
+             contract['complete_successor_freeze_pending'] is True and
+-            contract['successor_authorized_in_current_batch'] is True and
+-            contract['successor_requires_new_authorization'] is False and
++            contract['successor_authorized_in_current_batch'] is (CFG['successor'] in CFG['authorized_campaigns']) and
++            contract['successor_requires_new_authorization'] is (CFG['successor'] not in CFG['authorized_campaigns']) and
+             contract['campaign_goal_status'] == 'active', 'Contract successor/goal bounds')
+     allocation = contract['paper_to_execution_allocation']
+     require(allocation['minimum_fraction'] >= .25 and allocation['minimum_fraction'] <= 1,

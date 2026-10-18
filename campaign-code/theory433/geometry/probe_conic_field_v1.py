@@ -1,0 +1,15 @@
+from sage.all import *
+from pathlib import Path
+import json,time
+D=Path(__file__).parent;start=time.time();cat=json.load(open('campaign-code/theory409/root/marking/integral-cycle-catalog-v1.json'))['generators'];r=cat[116];f=r['coefficient_field'];P=PolynomialRing(QQ,'x');poly=P(f['absolute_polynomial']);K=NumberField(poly,'k');k=K.gen();z12=sage_eval(f['z12_in_k'],locals={'k':k});gg=sage_eval(f['g_in_k'],locals={'k':k});assert z12**4-z12**2+1==0
+pg=P(cat[0]['coefficient_field']['g_polynomial'].replace('w','x'));assert pg(gg)==0;assert cat[0]['coefficient_field']['g_polynomial']==cat[3]['coefficient_field']['g_polynomial'];ii=z12**3;assert ii**2==-1
+# The c equation is monic linear: read its actual root in K.
+U=PolynomialRing(K,'c');cc=U.gen();ce=sage_eval(cat[0]['coefficient_field']['c_equation'],locals={'g':gg,'c':cc});cv=-ce[0]/ce[1];assert ce(cv)==0
+S=PolynomialRing(K,names=('t','z','u','V'));t,z,u,V=S.gens();loc=dict(t=t,z=z,u=u,V=V,k=k,g=gg,c=cv,ii=ii,i=ii,zz3=z12**4,zeta3=z12**4);ids=[]
+for j in [0,3,116]:
+ eq=[S(sage_eval(e,locals=loc))for e in cat[j]['ideal_generators']];assert len(eq)==2
+ ids.append(dict(catalog_index=j,defined_over_same_exact_K=True,term_counts=[len(a.dict())for a in eq],weighted_degrees=[max(sum(ei*wi for ei,wi in zip(e,[1,1,1,3]))for e in a.dict())for a in eq]))
+# Existing F=C0+C3 and C116 must be disjoint, showing ideal subtraction on this literal member is invalid.
+data=json.load(open('campaign-code/theory409/root/marking/integral-cycle-catalog-v1.json'));G=matrix(ZZ,data['primitive_NS_Gram']);vec=lambda j:vector(ZZ,list(map(ZZ,cat[j]['NS_coordinates'])));F=vec(0)+vec(3);C=vec(116);assert F*G*C==0
+out=dict(schema='Theory433Conic116CoefficientDescent-v1',status='PASS-FIELD-OF-DEFINITION-UPPER-BOUND',field_degree=64,field_polynomial=str(poly),same_field_curves=ids,actual_fiber_member='catalog0+catalog3',other_fiber_component=116,pairing_F_C=int(F*G*C),proof='C0,C3,C116 are actual divisors defined over K. The unique effective divisor in class D=[C0+C3-C116] proved432 is fixed by every automorphism of Kbar/K and therefore its ideal descends to K. Uniqueness removes a potential choice of divisor; NS-invariance alone would not supply this argument.',equation_attempt='Direct quotient of I(C0 union C3) by I(C116) is rejected because these are distinct fibers: intersection F.C116=0 and C116 is not contained in that literal member. Need construct H0(O(F)), then its member containing116, then residual ideal.',minimal_field_proved=False,explicit_partner_equation=False,contact_type='I2 versus III still requires local intersection scheme',remaining='Compute exact two-section pencil over K and its member through116, then residual conic ideal and discriminant of length2 contact scheme; minimal field descent/original period marking remain.',automatic_promotions=0,root_adjudicated=False,seconds=time.time()-start)
+(D/'conic-field-output-v1.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS conic defined over degree64 field',time.time()-start,flush=True)

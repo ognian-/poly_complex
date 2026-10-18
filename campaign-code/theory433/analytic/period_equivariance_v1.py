@@ -1,0 +1,11 @@
+"""Weighted branch classes obstruct every positive-parameter equivariant map."""
+from sage.all import *
+from itertools import permutations
+from service_common_v1 import run,rational,pin
+def evaluate(z):
+ if type(z)is not dict or set(z)!={'schema','receiver','parameter'}or z['schema']!='Theory433PeriodEquivarianceRequest-v1'or z['receiver']!='actual-k1-Euler8-to-octic-cyclic4':raise ValueError('actual selected cyclic cover pair required')
+ tt=rational(z['parameter'],QQ,QQ(1)/100,10);t=AA(tt);rr=(sqrt(1+t)-sqrt(t))/(sqrt(1+t)+sqrt(t));chi=1/(1+t)
+ assert rr!=chi and 0<rr<1 and 0<chi<1
+ P=PolynomialRing(QQ,'t');x=P.gen();res=(1+x)**2+1-(2+4*x)*(1+x);assert res==-x*(3*x+4)
+ return dict(schema='Theory433PeriodEquivarianceOutput-v1',status='PASS',request=z,Euler_equation='Y^8=u(1-u)^5/(1+t*u)',actual_quotient='W^4=(X²+2sqrt(1+t)X+1)/X',genera=[7,3],Riemann_Hurwitz_degree_bound=3,deck_kernel_minimal_degree=2,forced_degree=2,forced_base_degree=1,source_weighted_pair_crossratio=str(chi),target_weighted_pair_crossratio=str(rr),universal_residual=str(res),theorem='There is no nonconstant morphism equivariant for any homomorphism of the displayed C8 and C4 deck groups, for every real t>0. A non-surjective deck homomorphism has kernel order>=4, contradicting degree<=3. A surjective one forces degree2 and a Mobius map between base lines. The two valuation classes modulo4 must be preserved or swapped as pairs. Their paired crossratios are 1/(1+t) and r1/r2, up to reciprocal. Both lie in(0,1), so equality would force t(3t+4)=0.',character_obstruction='Even a hypothetical equivariant curve comparison would pull the target W-differential back with deck character of order4, whereas the Euler Y differential has order8. The selected differential cannot be identified by a nonzero scalar through such a map.',remaining='Nonequivariant degree2/3 maps in sector1, higher correspondences, common covers, shared Jacobian factors and original24/Pham markings remain. Sector2 all-direction morphism obstruction is an old input, not new execution credit.',inputs=[pin('campaign-code/theory428/analytic/derivations-v1.md'),pin('campaign-code/theory431/analytic/period_complex_v1.py')],automatic_promotions=0,native_composable=False)
+if __name__=='__main__':run(evaluate)

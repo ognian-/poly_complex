@@ -1,0 +1,509 @@
+{
+  "schema": "Theory433UnaryGammaOutput-v1",
+  "status": "PASS",
+  "request": {
+    "schema": "Theory433UnaryGammaRequest-v1",
+    "receiver": "actual-Gamma-exp-step-unary-multiplication",
+    "operation_index": 1
+  },
+  "actual_operation": {
+    "operation": "term-numerator-times-x-numerator",
+    "a": 3,
+    "b": 3,
+    "actual_before": {
+      "law_registers": {
+        "schema": "Theory432ErlangMachineRequest-v1",
+        "receiver": "fresh-independent-prefix-integer-Gamma-Beta-rational-arithmetic",
+        "shapes": [
+          2,
+          3
+        ],
+        "prefixes": [
+          "010101001101011010101010",
+          "100110101010110101011001"
+        ],
+        "source_ids": [
+          "gamma-left-432",
+          "gamma-right-432"
+        ],
+        "grid_bits": 4
+      },
+      "phase": "exp-step",
+      "leg": 0,
+      "steps": 20,
+      "outputs": [],
+      "arithmetic_work": 27,
+      "lo": "1",
+      "hi": "2",
+      "x": "3/2",
+      "u0": "2779989/8388608",
+      "u1": "5559979/16777216",
+      "j": 1,
+      "poly": "5/2",
+      "poly_term": "3/2",
+      "n": 1,
+      "series": "5/2",
+      "term": "3/2",
+      "cdf_interval": [
+        "0",
+        "9/19"
+      ]
+    },
+    "actual_after": {
+      "law_registers": {
+        "schema": "Theory432ErlangMachineRequest-v1",
+        "receiver": "fresh-independent-prefix-integer-Gamma-Beta-rational-arithmetic",
+        "shapes": [
+          2,
+          3
+        ],
+        "prefixes": [
+          "010101001101011010101010",
+          "100110101010110101011001"
+        ],
+        "source_ids": [
+          "gamma-left-432",
+          "gamma-right-432"
+        ],
+        "grid_bits": 4
+      },
+      "phase": "compare",
+      "leg": 0,
+      "steps": 21,
+      "outputs": [],
+      "arithmetic_work": 44,
+      "lo": "1",
+      "hi": "2",
+      "x": "3/2",
+      "u0": "2779989/8388608",
+      "u1": "5559979/16777216",
+      "j": 1,
+      "poly": "5/2",
+      "poly_term": "3/2",
+      "n": 2,
+      "series": "29/8",
+      "term": "9/8",
+      "cdf_interval": [
+        "0",
+        "9/19"
+      ]
+    }
+  },
+  "finite_machine": {
+    "states": [
+      "seek_a",
+      "seek_sep",
+      "seek_b",
+      "append",
+      "return_second",
+      "return_first",
+      "restore_b",
+      "rewind_a",
+      "halt",
+      "reject"
+    ],
+    "alphabet": [
+      "$",
+      "1",
+      "#",
+      "X",
+      "Y",
+      "_"
+    ],
+    "blank": "_",
+    "halting": [
+      "halt",
+      "reject"
+    ],
+    "initial_state": "seek_a",
+    "initial_head": 0,
+    "table": [
+      {
+        "state": "append",
+        "read": "#",
+        "next_state": "append",
+        "write": "#",
+        "move": 1
+      },
+      {
+        "state": "append",
+        "read": "$",
+        "next_state": "reject",
+        "write": "$",
+        "move": 0
+      },
+      {
+        "state": "append",
+        "read": "1",
+        "next_state": "append",
+        "write": "1",
+        "move": 1
+      },
+      {
+        "state": "append",
+        "read": "X",
+        "next_state": "reject",
+        "write": "X",
+        "move": 0
+      },
+      {
+        "state": "append",
+        "read": "Y",
+        "next_state": "append",
+        "write": "Y",
+        "move": 1
+      },
+      {
+        "state": "append",
+        "read": "_",
+        "next_state": "return_second",
+        "write": "1",
+        "move": -1
+      },
+      {
+        "state": "restore_b",
+        "read": "#",
+        "next_state": "rewind_a",
+        "write": "#",
+        "move": -1
+      },
+      {
+        "state": "restore_b",
+        "read": "$",
+        "next_state": "reject",
+        "write": "$",
+        "move": 0
+      },
+      {
+        "state": "restore_b",
+        "read": "1",
+        "next_state": "restore_b",
+        "write": "1",
+        "move": -1
+      },
+      {
+        "state": "restore_b",
+        "read": "X",
+        "next_state": "reject",
+        "write": "X",
+        "move": 0
+      },
+      {
+        "state": "restore_b",
+        "read": "Y",
+        "next_state": "restore_b",
+        "write": "1",
+        "move": -1
+      },
+      {
+        "state": "restore_b",
+        "read": "_",
+        "next_state": "reject",
+        "write": "_",
+        "move": 0
+      },
+      {
+        "state": "return_first",
+        "read": "#",
+        "next_state": "seek_b",
+        "write": "#",
+        "move": 1
+      },
+      {
+        "state": "return_first",
+        "read": "$",
+        "next_state": "reject",
+        "write": "$",
+        "move": 0
+      },
+      {
+        "state": "return_first",
+        "read": "1",
+        "next_state": "return_first",
+        "write": "1",
+        "move": -1
+      },
+      {
+        "state": "return_first",
+        "read": "X",
+        "next_state": "reject",
+        "write": "X",
+        "move": 0
+      },
+      {
+        "state": "return_first",
+        "read": "Y",
+        "next_state": "return_first",
+        "write": "Y",
+        "move": -1
+      },
+      {
+        "state": "return_first",
+        "read": "_",
+        "next_state": "reject",
+        "write": "_",
+        "move": 0
+      },
+      {
+        "state": "return_second",
+        "read": "#",
+        "next_state": "return_first",
+        "write": "#",
+        "move": -1
+      },
+      {
+        "state": "return_second",
+        "read": "$",
+        "next_state": "reject",
+        "write": "$",
+        "move": 0
+      },
+      {
+        "state": "return_second",
+        "read": "1",
+        "next_state": "return_second",
+        "write": "1",
+        "move": -1
+      },
+      {
+        "state": "return_second",
+        "read": "X",
+        "next_state": "reject",
+        "write": "X",
+        "move": 0
+      },
+      {
+        "state": "return_second",
+        "read": "Y",
+        "next_state": "reject",
+        "write": "Y",
+        "move": 0
+      },
+      {
+        "state": "return_second",
+        "read": "_",
+        "next_state": "reject",
+        "write": "_",
+        "move": 0
+      },
+      {
+        "state": "rewind_a",
+        "read": "#",
+        "next_state": "reject",
+        "write": "#",
+        "move": 0
+      },
+      {
+        "state": "rewind_a",
+        "read": "$",
+        "next_state": "seek_a",
+        "write": "$",
+        "move": 1
+      },
+      {
+        "state": "rewind_a",
+        "read": "1",
+        "next_state": "rewind_a",
+        "write": "1",
+        "move": -1
+      },
+      {
+        "state": "rewind_a",
+        "read": "X",
+        "next_state": "rewind_a",
+        "write": "X",
+        "move": -1
+      },
+      {
+        "state": "rewind_a",
+        "read": "Y",
+        "next_state": "reject",
+        "write": "Y",
+        "move": 0
+      },
+      {
+        "state": "rewind_a",
+        "read": "_",
+        "next_state": "reject",
+        "write": "_",
+        "move": 0
+      },
+      {
+        "state": "seek_a",
+        "read": "#",
+        "next_state": "halt",
+        "write": "#",
+        "move": 0
+      },
+      {
+        "state": "seek_a",
+        "read": "$",
+        "next_state": "seek_a",
+        "write": "$",
+        "move": 1
+      },
+      {
+        "state": "seek_a",
+        "read": "1",
+        "next_state": "seek_sep",
+        "write": "X",
+        "move": 1
+      },
+      {
+        "state": "seek_a",
+        "read": "X",
+        "next_state": "seek_a",
+        "write": "X",
+        "move": 1
+      },
+      {
+        "state": "seek_a",
+        "read": "Y",
+        "next_state": "reject",
+        "write": "Y",
+        "move": 0
+      },
+      {
+        "state": "seek_a",
+        "read": "_",
+        "next_state": "reject",
+        "write": "_",
+        "move": 0
+      },
+      {
+        "state": "seek_b",
+        "read": "#",
+        "next_state": "restore_b",
+        "write": "#",
+        "move": -1
+      },
+      {
+        "state": "seek_b",
+        "read": "$",
+        "next_state": "reject",
+        "write": "$",
+        "move": 0
+      },
+      {
+        "state": "seek_b",
+        "read": "1",
+        "next_state": "append",
+        "write": "Y",
+        "move": 1
+      },
+      {
+        "state": "seek_b",
+        "read": "X",
+        "next_state": "reject",
+        "write": "X",
+        "move": 0
+      },
+      {
+        "state": "seek_b",
+        "read": "Y",
+        "next_state": "seek_b",
+        "write": "Y",
+        "move": 1
+      },
+      {
+        "state": "seek_b",
+        "read": "_",
+        "next_state": "reject",
+        "write": "_",
+        "move": 0
+      },
+      {
+        "state": "seek_sep",
+        "read": "#",
+        "next_state": "seek_b",
+        "write": "#",
+        "move": 1
+      },
+      {
+        "state": "seek_sep",
+        "read": "$",
+        "next_state": "reject",
+        "write": "$",
+        "move": 0
+      },
+      {
+        "state": "seek_sep",
+        "read": "1",
+        "next_state": "seek_sep",
+        "write": "1",
+        "move": 1
+      },
+      {
+        "state": "seek_sep",
+        "read": "X",
+        "next_state": "seek_sep",
+        "write": "X",
+        "move": 1
+      },
+      {
+        "state": "seek_sep",
+        "read": "Y",
+        "next_state": "reject",
+        "write": "Y",
+        "move": 0
+      },
+      {
+        "state": "seek_sep",
+        "read": "_",
+        "next_state": "reject",
+        "write": "_",
+        "move": 0
+      }
+    ]
+  },
+  "result": {
+    "result": 9,
+    "steps": 215,
+    "final_state": {
+      "state": "halt",
+      "head": 4,
+      "tape": {
+        "0": "$",
+        "1": "X",
+        "2": "X",
+        "3": "X",
+        "4": "#",
+        "5": "1",
+        "6": "1",
+        "7": "1",
+        "8": "#",
+        "9": "1",
+        "10": "1",
+        "11": "1",
+        "12": "1",
+        "13": "1",
+        "14": "1",
+        "15": "1",
+        "16": "1",
+        "17": "1"
+      }
+    },
+    "trace": []
+  },
+  "law_registers_unchanged": {
+    "schema": "Theory432ErlangMachineRequest-v1",
+    "receiver": "fresh-independent-prefix-integer-Gamma-Beta-rational-arithmetic",
+    "shapes": [
+      2,
+      3
+    ],
+    "prefixes": [
+      "010101001101011010101010",
+      "100110101010110101011001"
+    ],
+    "source_ids": [
+      "gamma-left-432",
+      "gamma-right-432"
+    ],
+    "grid_bits": 4
+  },
+  "proof": "Outer marking loop consumes exactly a first-operand marks. Each inner loop consumes exactly b second-operand marks, appending one output1 per mark, then restores all Y to1. No transition contains arithmetic on encoded operands. Product count a*b is only the external validator.",
+  "remaining": "Unary multiplication is a literal finite-table component. Whole rational recurrence, signed/reduced encodings, noninteger Gamma/Thorin, efficient bit complexity, native Source registration and physical iid clock remain.",
+  "automatic_promotions": 0,
+  "native_composable": false
+}

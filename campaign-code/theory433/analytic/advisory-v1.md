@@ -1,0 +1,39 @@
+# Theory433 analytic advisory
+
+Sealed advisory for root adjudication. Baseline `b2b69ea9faa6adb4fb445ded8e7a72a607d65448`; canonical opening was admitted before new probes. This lane changed only `campaign-code/theory433/analytic/`. The `poly-assist` mirror was read-only. No commit, canonical atlas mutation, automatic promotion, native constructor registration, or original compound-predicate completion is claimed.
+
+## Receiver-local findings
+
+1. **DGR six analytic sections.** For the actual completed `(h,g)=(1,1)` DGR CM-Q(sqrt(-3)) type-(1,6) divisor, the inherited exact quotient/divisor and GU marking yield a symplectic lattice, the unique CM-invariant semicharacter, and six globally defined theta series. Fourier residue supports prove independence and span; positive imaginary period matrix and an explicit Gaussian-tail bound certify evaluation. This is distinct from the peer's central CM-Q(i) type-(1,9) nine-section construction. Rational algebraic six-coordinate expressions, boundary-section coefficients, comparison with printed coordinates, field descent and marked dynamics remain pending.
+2. **Actual period receiver.** For every positive parameter, the weighted branch cross ratio and deck-character constraints exclude deck-equivariant maps from the sector-one octic Euler curve to the actual genus-three quotient. The universal residual is `-t(3t+4)`. Nonequivariant degree-two/three maps, correspondences, common covers and integral markings remain open.
+3. **RDIC entropy domain.** On the actual unequal-PF81 coherence family with countable tracial ancilla, finite entropy production is equivalent to the logarithmic modular sum `sum 2^-n lambda_n c_n^2 [1+log(1/(1-c_n^2))] < infinity`. Fixed-marginal radial regularization converges monotonically, and in the finite case the production densities converge in L1. Explicit faithful states in the same bounded L2-generator domain have respectively finite and infinite production. An arbitrary noncentral maximal domain is not claimed.
+4. **Cable near-zero memory.** Actual endpoint traces on the 324-edge cable yield an integrable `C0+C1/sqrt(t)` memory bound, an integrable force bound for every hidden L2 initial datum, and a quantitative L1 spectral-cutoff tail. This gives the weak Volterra retained solution through time zero. A mesh-Galerkin rate, positivity/CP comparison and Work2 clock are missing.
+5. **Actual finite Fisher readout.** In the finite-score domain of the actual Gamma-Thorin law, every deterministic finite readout with positive atoms strictly loses Fisher information by conditional-score variance. A scalar tangent cannot identify the full 80-dimensional PF81 simplex tangent. No actual observer chart is fabricated; approximate, information-losing or multiparameter constructions remain possible.
+6. **Finite Frobenius/Tor tower.** A chosen perfect-complex support tower satisfies literal Frobenius pullback compatibility, preserves the finite Fitting/extension distinction, and has explicit nonidentity reduction maps on Tor. These maps kill inverse-limit Tor even when the finite Tor groups have stabilized. A geometric crystalline/Nygaard comparison remains absent.
+7. **Physical curl.** The original radial-density receiver forces the leading pure-power exponent into a short list. In the `r^(3/2)` branch, the full translated `B=b0 r^(3/2)-1/2` family has a forced logarithmic C term whose residual cannot vanish. The two irrational B modes and non-power or higher-degree ansatzes remain pending, as do pressure and all twelve common-clock endpoints.
+8. **Literal finite arithmetic.** An eight-nonhalting-state, six-symbol, one-head table performs unary multiplication using only finite transitions. Actual Gamma-recurrence operand pairs are fed to this component. The integral-history peer compiled its source376 recorder and audited local inverses. This is a real arithmetic component; the complete rational Gamma/Beta interpreter, efficient bit cost, native composition and physical iid clock remain pending.
+9. **Nonproduct NPT extension.** Independent complex coherences in the two actual M27 blocks enlarge the previously declared product family. Exact NPT minors and entropy decomposition give the same scoped lower infimum, approached through strictly NPT nonproduct states. Arbitrary diagonal patterns, multiple coherence blocks and the unrestricted problem remain open.
+
+Full proofs and useful alternatives are in `derivations-v1.md`; exact producer references, guards and residuals are in `proposed-records-v1.json`. Established source mechanisms and receiver-local results are distinguished; no publication-novelty claim is made.
+
+## Reproduction and verification
+
+`checked-service-requests-v1.json` contains nine public command lines, typed example inputs and receiver contracts. Run each through the repository Sage wrapper, for example:
+
+```sh
+bash campaign-code/theory361/run-python.sh campaign-code/theory433/analytic/dgr_theta_v1.py campaign-code/theory433/analytic/cm-request-v1.json
+```
+
+`public-checks-v1.json` records 72 calls: 18 original/changed valid requests and 54 strict hostile rejections. `independent-checks-v1.json` reconstructs the period matrix and quadratic refinement, exercises all 81 small unary operand pairs, checks finite Tor transitions, checks 18 changed nonproduct NPT states and verifies the universal weighted-cross-ratio identity. These are exact algebraic/computational checks plus written analytic proofs; no Lean or native compositional authority is claimed.
+
+`packet-validation-v1.json` passes 26,454 pin occurrences and 24,492 exact record pointers across 315 unique paths. Coverage comprises all 25 assigned tests, 27 interface families, 1,450 literal bindings, 423 source consumers, 2,633 discovery consumers and 3 discussion consumers. All 260 completed scoped operands and lifecycle precedence survive unchanged. The historically named `all98-current-source-actions-v1.json` contains all 100 current source actions; `original46-analytic-source-actions-v1.json` preserves the literal source view. Per-consumer joins receive zero independent research credit.
+
+## Sources, continuity and effort
+
+Fresh receiver-to-source and source-to-receiver queries used the current backend. Six pinned source-body mechanisms cover Appell-Humbert, endpoint heat-form estimates, conditional entropy, finite Frobenius specialization, finite instruction tables and Fisher readout geometry. The consolidated proposal artifact followed the first CM/cable probes; the separate prospective questions and source needs preceded OPEN, and the chronology is recorded without retrospectively relabeling that artifact. Failed early development outputs remain diagnostics.
+
+The blind halo was root-owned and admitted before source exposure. This role supplies conditioned passes for all four standing clients, with a compact DiscreteLie no-change receipt. Root owns the trajectory-policy lane; this lane exports changed valid and hostile traces without training or promotion. Stable peer outputs were consumed with exact pins and no duplicate research credit.
+
+Estimated active substantive effort is 31.5 agent-minutes, including 18.5 protected paper-to-execution minutes (58.7%). Administrative packaging is estimated separately at 8 minutes. Estimates have approximately 35% uncertainty; waits, peer work, copying, unchanged replay and reading alone have zero protected credit. Nine separately callable checkers are supplied, and zero native constructors are claimed.
+
+All broader parents remain pending. Nine new exact missing-producer questions are retained in `new-discovery-questions-v1.json`; the complete predecessor commitment projection and completed scoped operands are conserved. Root alone may adjudicate these advisory results into authoritative records.

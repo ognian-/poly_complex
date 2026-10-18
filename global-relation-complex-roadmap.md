@@ -11449,3 +11449,13 @@ tests are actual surface/old-cycle coordinates, quaternion deck functions and
 integral transport, individual octic CM coefficients, algebraic theta conversion
 and global same-object trace. Source consumption, all four clients and the
 verifier-constrained trajectory lane recur under the full continuity protocol.
+
+## Theory432: actual marked reconstruction and retained comparison debt
+
+The fifth campaign of Theory428–433 adds37 scoped records in32 families and12 separately callable checkers, without new native rules or interfaces. The actual16807-entry Pham mark reconstructs signed integral plane cycles; the source fixed-plane primitivity theorem separates ambient saturation from the old Gram discriminant. Literal C49 maps realize the144-element cover group, and the actual order-minus60 CM15 donor now has a degree15 endomorphism graph. DGR quotient/divisor identification and a finite-trace algebraic section construction advance effective surface equations. The K3 partner of conic116 exists uniquely, while nonplane octic coefficients, original markings, expanded equations and global same-object semiregularity remain explicit frontiers.
+
+Work2 has its exact first wall and a certified successor primary interval; Gysin/A2 maps distinguish integral and fixed Hodge markings. RDIC has a faithful finite-entropy/infinite-production domain example. Gamma, complex inversion, cable estimates, torsion relations and finite Fitting/Tor detectors advance with receiver-specific guards. All63 broad parents and89 test views remain carried. See `theory432-synthesis-v1.md`, Work43199–43202, the typed atlas delta and `next-campaign-after-theory432-v1.md`. Theory433 and the aggregate review remain under the same active goal; no general Hodge or external novelty claim follows.
+
+### Theory432 receiver correction before current-alias activation
+
+The central theta finite-trace construction belongs to the marked CM-Q(i) type(1,9) quotient G×F, with divisor square18 and nine sections. It is separate from the DGR CM-Q(sqrt(-3)) type(1,6) boundary, square12 and six sections. Root integration had incorrectly labeled the former as the latter; unactivated v1 evidence is preserved and current v2 qualifications correct it. Distinct CM fields exclude an isogeny or rational Hodge H1 identification. The portable finite-trace method must be rebuilt on the actual DGR line bundle, and that obligation is added to all22 relevant successor consumers. See the root receiver-separation correction and `theory432-synthesis-v2.md`.

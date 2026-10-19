@@ -11480,3 +11480,21 @@ Root-admitted38 views record actual octic Segre multiplicity 8(distinct from col
 Original lanes add an integral algebraic-weight Gysin retraction/interval, Work 2 optimality through 3/4, guarded PF81/production/NPT/cable constructions and finite Gamma arithmetic. Preserve J=-Q inverse and L_alpha=exp(-2 alpha psi), with alpha>1 for finite source Fisher. Five pure checked services are admitted; no broad benchmark gate closes. Native composition remains 436 rules/443 interfaces.
 
 Prioritize actual filtered and marked transport. Carry all 89 tests, all 329 opening commitments with exact final lifecycle decisions,75 receiver variants, mandatory addenda and watched producers. Source triage remains source-scoped and cannot close a mathematical parent. Exact root-admitted closure/successor references govern continuation.
+
+## User-authorized paper detour after Theory434
+
+The next campaigns focus on the [paper detour](planning/after-theory434/paper-detour-v1.md):
+the explicit K3 correspondence and rational Chow projector as the paper backbone,
+nonvanishing of a nonplane primitive component of the degree-128 octic surface
+as the principal new theorem target, and effective equations for the already
+existing relative rational cycles on curved octic Hodge branches. Prior-art
+comparison, exact geometric verification and independent review are part of the
+research. This scheduling decision asserts no new mathematical result.
+
+The full frontier is preserved under the continuity protocol's explicit detour
+exception. Unrelated substantive passes are deferred; useful dependencies and
+new paper discoveries may enter the active scope. After a review-ready paper
+the user considers satisfactory, restore every pending commitment and facet,
+including unfinished detour questions and new discoveries. The pinned supplement
+in `research-frontier-current.json` governs the next opening. No campaign or
+goal is opened by this record.

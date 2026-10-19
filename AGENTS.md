@@ -53,6 +53,9 @@ when another lineage supplies a watched producer or changes a guard. A local
 example cannot close its broader parent. Run the commitment coverage/closure
 checker before campaign closure. The searchable typed atlas remains the main
 deliverable; benchmark clients stress and connect its research lines.
+An explicit user-authorized detour may defer unrelated substantive passes under
+the continuity protocol's detour rules; preserve those commitments and their
+return conditions without claiming their execution or closure.
 
 ## Fresh recurring subagent lanes
 

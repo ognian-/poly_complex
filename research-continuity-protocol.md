@@ -47,6 +47,43 @@ integral/group, analytic/probabilistic and geometric/categorical facets
 separately when their missing inputs differ. Do not replay old tests merely
 to demonstrate activity; use changed inputs and new proof needs.
 
+## Explicit user-authorized detours
+
+The user may temporarily redirect successive campaigns toward a named research
+deliverable. Record that instruction, the active questions, a pinned complete
+return frontier, and the exit criterion in a versioned detour supplement linked
+from `research-frontier-current.json`. This is an exception to the requirement
+to give every unrelated pending question a substantive pass in every campaign.
+It does not change any question's mathematical status or completion predicate.
+
+During the detour, give the active questions substantive passes and retain all
+other commitments, facets, source followups and watched reopening conditions
+as deferred. A useful dependency may be activated at its precise facet without
+activating its parent's entire breadth. Record discoveries and relevant changes
+on either side; defer unrelated execution without fabricated attempts, repeated
+no-change work, or closure credit. The atlas remains the durable research record,
+and the focused deliverable supplies the temporary campaign priority.
+
+Preserve the complete conservation scope separately from the active execution
+view. The present canonical checker requires attempts for every pending ID and
+does not implement detour closure. Before executing a detour campaign, provide
+a reviewed explicit extension or separate detour gate checking conservation,
+the complete active/deferred partition, actual active attempts, watched changes,
+and complete successor handoff. Never weaken historical checks or report full
+frontier execution when only the detour ran. Registration supplements must enter
+the logical ledger before the new execution scope is frozen.
+
+The ordinary mathematical authority, source-to-execution allocation and review
+rules remain. Use compact four-client sentinels and evaluate the trajectory lane;
+unrelated deep benchmark work is deferred. Manuscript writing alone is not the
+protected literature-to-execution effort defined below.
+
+At the recorded exit, restore the complete pending frontier, including all new
+detour discoveries and unfinished paper targets. Reconcile watched changes and
+activate affected questions. A satisfactory paper need not resolve every detour
+question; unresolved questions survive the return. An agent cannot substitute
+campaign count, candidate volume or publication intent for the agreed exit.
+
 ## Protected paper-to-execution effort
 
 Every substantial campaign reserves at least 25% of its substantive research

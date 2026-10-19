@@ -11559,3 +11559,23 @@ a specific versioned migration is pending, without bypassing the guard.
 Two exact questions close with stronger residuals explicitly registered.
 All275 original deferred questions and one new operational obligation are
 preserved. The user-authorized paper detour continues without inferred acceptance.
+
+## Theory438: actual Kummer quotient and integral octic sector
+
+The explicit quotient of Q_a is now identified as Kummer for every smooth
+parameter, with an explicit degree-three donor isogeny and kernel. The proposed
+abelian gluing, old integral H1 marking and descent remain active. Actual full36
+Pham duals and a degree-one plane give a primitive rank37 residual/hyperplane
+sector whose integral classes have integral cycle representatives. Original
+marked periods yield8Z², and central integral residual combinations attain the
+sharp basis denominator8. Their deformation is open; the existing moving
+rational recipe retains bound16384 and now has genuine quadratic-field descent.
+
+See the [reviewed synthesis](theory438-synthesis-v2.md),
+[paper](campaign-code/theory438/paper/manuscript-v2.md) and
+[complete successor](planning/after-theory438/README.md). Eight written records
+and four checked services enrich the atlas; native mathematical contracts remain
+unchanged and the live-policy migration is resolved. All three mathematical
+parents,19 explicit facets and275 deferred commitments remain conserved, including
+separate octic and K3 prior-art comparison. The paper detour continues without
+inferred novelty, general Hodge resolution or user acceptance.

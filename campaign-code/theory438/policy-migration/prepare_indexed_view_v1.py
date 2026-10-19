@@ -1,0 +1,57 @@
+"""Prepare the reviewed v3 route, including exact existing read-only intake caches.
+
+Optional reuse copies only an already verified v3 historical view and overlays
+the bounded438 namespace. No mirror, cache, old view or old admission is edited.
+"""
+import argparse,importlib.util,json,os,subprocess
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('policy438',HERE/'policy_bound_search_438_v3.py')
+p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
+CACHE='campaign-code/theory438/review-runtime/readonly-intake-cache-pins-v1.json'
+CACHE_SHA='637c4680cb8d71d580ecc00367d5199a7b8156edcf5db269aed94e1d96c91cfd'
+def main():
+ ap=argparse.ArgumentParser(description=__doc__)
+ ap.add_argument('--config',required=True);ap.add_argument('--directory',required=True);ap.add_argument('--reuse')
+ args=ap.parse_args();p.policy();v=p.migration_validator()
+ if p.digest(p.ROOT/CACHE)!=CACHE_SHA:raise ValueError('Changed reviewed cache manifest')
+ caches=json.loads((p.ROOT/CACHE).read_bytes())
+ for ref in caches:v.checked(ref)
+ target=p.location(args.directory);config=Path(args.config).resolve()
+ if target.exists():raise ValueError('Use a new view directory')
+ if not config.is_relative_to(p.ROOT):raise ValueError('Contained repository config required')
+ frontend,wrapper=p.configuration_binding(config)
+ source=None;before=None;paths=set()
+ if args.reuse:
+  source=p.location(args.reuse);before=p.verify(source)
+  old=before['configuration']
+  if not (old.startswith('campaign-code/theory438/') or Path(old).name.startswith('theory438-')):
+   raise ValueError('Reuse requires a verified438 configuration')
+  for base in [p.ROOT/'campaign-code/theory438',p.ROOT/'atlas-deltas/theory438']:
+   if base.exists():paths.update(str(x.relative_to(p.ROOT)) for x in base.rglob('*') if x.is_file() and '__pycache__' not in x.parts)
+  paths.update(str(x.relative_to(p.ROOT)) for x in p.ROOT.glob('theory438-*') if x.is_file())
+  paths.update([str(config.relative_to(p.ROOT)),p.WRAPPER,p.MIGRATION_VALIDATOR])
+ else:
+  p.prepare(target,config)
+ paths.update(ref['path'] for ref in caches);paths.discard('AGENTS.md')
+ for name in paths:
+  f=p.ROOT/name
+  if not f.is_file() or f.is_symlink() or not f.resolve().is_relative_to(p.ROOT):raise ValueError('Contained regular overlay input required')
+ if source:subprocess.run(['cp','-al','--',str(source),str(target)],check=True)
+ for name in sorted(paths):
+  dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
+  if dst.exists():dst.unlink()
+  os.link(p.ROOT/name,dst)
+ meta=dict(before) if source else p.verify(target)
+ if source:
+  meta.update(directory=str(target),configuration=str(config.relative_to(p.ROOT)),configuration_sha256=p.digest(config),qualified_entrypoint=frontend,policy_wrapper=wrapper,native_entrypoint_sha256=frontend['sha256'],launcher_sha256=p.digest(p.ROOT/p.LAUNCHER),reuse_source=str(source),reused_files=before['files'],overlaid_paths=len(paths),files=before['files']+sum(not(source/name).exists() for name in paths))
+ meta['readonly_intake_cache_pins']=caches
+ # Never write through metadata hardlinked from an existing view.
+ (target/p.MANIFEST).unlink();(target/p.MANIFEST).write_text(json.dumps(meta,indent=2,sort_keys=True)+'\n')
+ for ref in caches:
+  v.checked(ref)
+  if p.digest(target/ref['path'])!=ref['sha256']:raise ValueError('Changed target cache')
+ if source and p.verify(source)!=before:raise ValueError('Source view changed')
+ if p.verify(target)!=meta:raise ValueError('Target view changed')
+ print(json.dumps(meta,indent=2,sort_keys=True))
+if __name__=='__main__':main()

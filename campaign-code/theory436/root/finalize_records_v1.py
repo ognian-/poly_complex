@@ -1,0 +1,31 @@
+"""Write actual Theory436 closure metadata after reviewed ledger installation."""
+from pathlib import Path
+from hashlib import sha256
+import json
+ROOT=Path(__file__).resolve().parents[3]
+PREFIX='campaign-code/theory436/'
+def pin(p):
+    b=(ROOT/p).read_bytes();return dict(path=p,bytes=len(b),sha256=sha256(b).hexdigest())
+def read(p):return json.loads((ROOT/p).read_bytes())
+def write(p,x): (ROOT/p).write_text(json.dumps(x,indent=2,ensure_ascii=False)+'\n')
+P=lambda p:pin(PREFIX+p)
+installation=read(PREFIX+'root/closure-installation-v1.json')
+stage=read(PREFIX+'continuity/staged-v1/staging-manifest.json')
+assert installation['status']=='INSTALLED'
+assert read('discovery-frontier/commitments-current-v1.json')['manifest']==stage['proposed_manifest']
+assert read(PREFIX+'review-runtime/final-review-v1.json')['status']=='PASS'
+assert read(PREFIX+'review-math/paper-review-v2.json')['status']=='PASS-reviewed-campaign-draft'
+review=read(PREFIX+'review-math/synthesis-review-v2.json')
+assert str(review['status']).startswith('PASS')
+closure=dict(schema='Theory436RootCampaignClosure-v1',status='COMPLETE-SCOPED-CAMPAIGN',adjudicated_by='root',baseline_commit='b3b7619e2e2ddddc674a58989004b8ba3ba5517c',opening=P('root/opening-v1.json'),mathematical_admission=P('root/mathematical-admission-v1.json'),independent_mathematics=P('review-math/review-manifest-v1.json'),paper=dict(manuscript=P('paper/manuscript-v2.md'),manifest=P('paper/draft-manifest-v2.json'),independent_review=P('review-math/paper-review-v2.json'),user_accepted=False,submitted=False,novelty_established=False),publication=pin('theory436-scoped-math-publication-v1.json'),runtime=P('review-runtime/final-review-v1.json'),continuity=dict(installation=P('root/closure-installation-v1.json'),gate=P('continuity/staged-v1/closure-gate-receipt.json'),independent_review=P('review-runtime/closure-review-v1.json'),executed_scope=stage['executed_scope'],successor_execution_scope=stage['successor_execution_scope'],successor_conservation_scope=stage['successor_conservation_scope'],event_count=6051,commitments=489,pending=278,active_partial=3,deferred=275,inherited_watched=243,newly_affected_deferred=274,conserved_watched=275,deferred_execution_credit=0),lanes=P('root/campaign-lanes-v1.json'),protected_effort=P('root/effort-reconciliation-v1.json'),trajectory=P('root/trajectory-evaluation-v1.json'),synthesis=pin('theory436-synthesis-v1.md'),synthesis_review=P('review-math/synthesis-review-v2.json'),persistent_backlog=pin('theory436-discovery-backlog-v1.json'),successor_narrative=pin('planning/after-theory436/README.md'),counts=dict(new_written_records=8,total_reviewed_records=4341,new_checked_services=3,total_checked_services=432,new_native_rules=0,native_rules=436,native_interfaces=443),remaining_debt=['Octic ambient integral saturation, Galois/field descent and exact theorem-level priority comparison','Moving-cycle individual oriented a,b coefficients and subsequent integral/descent comparison','K3 two-primary q*T(Q) index in T(S), full lattice, nonproduct alternatives and rank-two isogeny specializations','Reviewed manuscript remains subject to further review and user satisfaction'],detour_continues=True,full_frontier_executed=False,user_paper_acceptance=False,next_campaign_opened=False,automatic_promotions=0,git_and_goal_tool_completion_not_inferred=True)
+write(PREFIX+'root/campaign-close-v1.json',closure)
+f=read('research-frontier-current.json')
+f.update(active_campaign=None,active_campaign_status='closed-paper-detour-continuing',active_publication=pin('theory436-scoped-math-publication-v1.json'),authorized_campaigns=[436],campaign_index=1,campaign_scope_achieved=True,commitment_scope=stage['successor_conservation_scope'],complete_successor_scope=stage['successor_conservation_scope'],completed_campaigns_in_batch=[436],current_execution_scope=None,current_goal=None,current_logical_commitment_manifest=stage['proposed_manifest'],current_manual=pin('theory436-search-manual-v1.md'),frontier_manifest=pin('theory436-discovery-backlog-v1.json'),goal_scope_achieved=True,last_published_campaign=436,last_published_closure=P('root/campaign-close-v1.json'),next_campaign=437,next_campaign_authorized=False,next_campaign_opened=False,opening_completion=P('review-continuity/opening-check-output-v1.json'),operational_search=pin('theory436-search-current-v1.json'),prospective_contract=P('root/opening-v1.json'),scope=pin('planning/after-theory436/README.md'),status='Theory436 complete: reviewed octic draft; integral relative orbit saturation; actual moving V1 cycle basis; K3 integral quotient discriminator. Eight new records and three checked services active. All275 deferred commitments and watched handoffs preserved; paper detour continues without user acceptance.',validate='python3 -B campaign-code/theory436/continuity/detour_gate_v1.py closure --scope campaign-code/theory436/continuity/staged-v1/executed-detour-scope.json',complete_successor_scope_semantics='Latest6051-event complete conservation view plus separately pinned three-active/275-deferred schedule; exact original full return frontier preserved.',detour_execution_scope=stage['successor_execution_scope'],detour_successor_scope=stage['successor_execution_scope'],current_root_adjudication=P('root/mathematical-admission-v1.json'))
+f['active_research_detour']['status']='continuing-after-theory436'
+f['protected_effort']['actual_reconciliation']=P('root/effort-reconciliation-v1.json')
+f['historical_theory435_final_frontier']=P('root/baseline-snapshots/research-frontier-current.json')
+f['historical_theory436_opening']=P('root/opening-v1.json')
+f['historical_theory436_execution_scope']=stage['executed_scope']
+f['current_completion_qualification']=dict(schema='Theory436CurrentCompletionQualification-v1',campaign_closure=P('root/campaign-close-v1.json'),installed_runtime=P('review-runtime/final-review-v1.json'),installed_closure=P('root/closure-installation-v1.json'),final_synthesis=pin('theory436-synthesis-v1.md'),complete_unopened_successor=stage['successor_conservation_scope'],active_deferred_successor=stage['successor_execution_scope'],does_not_claim_git_sync_or_goal_tool_completion=True,automatic_promotions=0)
+write('research-frontier-current.json',f)
+print('Theory436 actual closure and current frontier written; Theory437 remains unopened.')

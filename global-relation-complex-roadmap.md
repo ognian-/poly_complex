@@ -11512,3 +11512,25 @@ remains open. See [Theory435 synthesis](theory435-synthesis-v1.md) and the
 [paper successor](planning/after-theory435/README.md). The full inherited frontier
 is conserved while the user-authorized paper detour continues; no broad parent
 or satisfactory-paper exit is inferred from these scoped results.
+
+## Theory436: reviewed octic paper and concrete marking bridge
+
+The [reviewed octic draft](campaign-code/theory436/paper/manuscript-v2.md) records
+an explicit degree-128 surface, its Segre-scroll pullback origin and an integral
+rank-eight orbit lattice with Gram `1024 I_8`. Relative saturation inside the
+actual rank-36 Aoki residual lattice is proved; ambient saturation and priority
+remain open. A separately permuted projector is calibrated as `4A` in the old
+marking. The actual moving graph construction now gives equation-defined
+relative cycles spanning `V1`, with Gram `12288 I_2`; pairings with marked `4A,4B`
+are a concrete next route to their still-missing individual coefficients.
+
+The actual K3 cyclic-four quotient has a known quadratic-base-change model.
+Its integral pullback gives `v_3(det T(S))=2` on the nonisogenous locus, excluding
+standard product-derived `F^(n)` models while leaving the two-primary index,
+nonproduct Kummer alternatives and CM fibres open. See the
+[Theory436 synthesis](theory436-synthesis-v1.md) and
+[complete paper successor](planning/after-theory436/README.md).
+Eight reviewed records and three checked services enrich search; native
+composition is unchanged. All three paper commitments remain partial and all
+275 deferred commitments and their watched changes are conserved. Internal
+review of a draft does not end the user-authorized paper detour.

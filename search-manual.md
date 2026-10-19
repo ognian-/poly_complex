@@ -1,89 +1,68 @@
-# Current atlas search: Theory439 paper detour
+# Current atlas search: Theory440 arithmetic and integral cycle frontier
 
-The maintained configuration is `search-current.json`; the frozen campaign copy
-is `theory439-search-current-v2.json`. There are 4370 reviewed written
-records and 442 separately callable checked services. Theory439 adds
-11 written views and 3 services to the final Theory438
-baseline. The inherited native union remains436 rules and443 interfaces, with
-zero native additions.
+The frozen campaign configuration is `theory440-search-current-v2.json`.
+It contains 4380 reviewed written records and 445
+separately callable checked services, adding 10 and 3
+respectively to Theory439. The native union remains436 rules and443 interfaces.
 
-## Find current written results
+## Find current reviewed results
 
 ```sh
-python3 apoly/reviewed_frontier_qualified_435.py --config theory439-search-current-v2.json info
-python3 apoly/reviewed_frontier_qualified_435.py --config theory439-search-current-v2.json get t439-k3-actual-cyclic-three-abelian-carrier
-python3 apoly/reviewed_frontier_qualified_435.py --config theory439-search-current-v2.json get t439-octic-actual-orbit-cycle-descent
-python3 apoly/reviewed_frontier_qualified_435.py --config theory439-search-current-v2.json get t439-moving-geometric-stabilizer-denominator128
-python3 apoly/current_atlas_search_qualified_435.py --config theory439-search-current-v2.json query 'Theory439' --reviewed-only --limit 12
+python3 apoly/reviewed_frontier_qualified_435.py --config theory440-search-current-v2.json info
+python3 apoly/reviewed_frontier_qualified_435.py --config theory440-search-current-v2.json get t440-k3-explicit-sextic-kummer-field
+python3 apoly/reviewed_frontier_qualified_435.py --config theory440-search-current-v2.json get t440-octic-primitive-rank44-arithmetic-closure
+python3 apoly/reviewed_frontier_qualified_435.py --config theory440-search-current-v2.json get t440-moving-marked-exceptional-vanishing
+python3 apoly/reviewed_frontier_qualified_435.py --config theory440-search-current-v2.json query 'Theory440' --limit 12
 ```
 
-The unchanged configuration-driven435 frontends preserve all4359 inherited
-records and their qualifications. The compact439 overlay adds root-reviewed
-qualifications against exact historical record hashes. Exact `get` addresses
-select a particular admitted result. Broad queries may rank older material first;
-publication makes no retrieval-ranking improvement claim. Written proofs,
-source-scoped results, finite checks and pending questions retain distinct
-authority. Search does not promote or execute written mathematics.
+The unchanged435 owner validates every admitted record and current qualification
+against exact pins. Historical constructions and all former qualification fields
+are retained; current remaining operands and next exact tests are explicit.
+Exact addresses retrieve particular results. Literal ranking is advisory.
 
-## Run supplied finite instances
+## Execute separately callable checks
 
 ```sh
-python3 apoly/checked_source_service_context_429.py --config theory439-search-current-v2.json list --query 'Theory439'
-python3 apoly/checked_source_service_context_429.py --config theory439-search-current-v2.json execute t439-k3-integral-gluing-checked-v1 --input campaign-code/theory439/root/k3/inputs/positive.json
-python3 apoly/checked_source_service_context_429.py --config theory439-search-current-v2.json execute t439-octic-orbit-descent-checked-v1 --input campaign-code/theory439/octic/requests/positive.json
-python3 apoly/checked_source_service_context_429.py --config theory439-search-current-v2.json execute t439-moving-compressed-cycle-checked-v1 --input campaign-code/theory439/moving/requests/positive.json
+python3 apoly/checked_source_service_context_429.py --config theory440-search-current-v2.json list --query 'Theory440'
+python3 apoly/checked_source_service_context_429.py --config theory440-search-current-v2.json execute t440-k3-finite-count-checked-v1 --input campaign-code/theory440/root/k3/inputs/positive.json
+python3 apoly/checked_source_service_context_429.py --config theory440-search-current-v2.json execute t440-octic-plane-cycle-checked-v1 --input campaign-code/theory440/octic/requests/positive.json
+python3 apoly/checked_source_service_context_429.py --config theory440-search-current-v2.json execute t440-moving-marked-inverse-checked-v1 --input campaign-code/theory440/moving/requests/positive.json
+python3 apoly/checked_source_service_context_429.py --config theory440-search-current-v2.json execute t440-k3-finite-count-checked-v1 --input campaign-code/theory440/root/k3/inputs/changed.json
+python3 apoly/checked_source_service_context_429.py --config theory440-search-current-v2.json execute t440-octic-plane-cycle-checked-v1 --input campaign-code/theory440/octic/requests/changed-valid.json
+python3 apoly/checked_source_service_context_429.py --config theory440-search-current-v2.json execute t440-moving-marked-inverse-checked-v1 --input campaign-code/theory440/moving/requests/changed.json
 ```
 
-Changed valid inputs use the same admitted dispatcher:
+These routes preserve442 inherited service contracts and their authority.
+Changed-valid and hostile cases support only each declared finite receiver.
+Written geometry and source-dependent results remain separately adjudicated.
+
+## Reuse the verified native and Source route
+
+`/home/ogi-agent/github/poly_complex-theory439-independent-v2` is the verified sibling whose configuration is
+`theory439-search-current-v2.json`. No new filesystem view is prepared. The440
+wrapper delegates native and inherited Source execution through the unchanged438
+policy wrapper and its before/after admission checks. For combined info/query,
+it attaches current440 reviewed results through the unchanged435 owner in the
+live repository. Its output names both configuration pins explicitly.
 
 ```sh
-python3 apoly/checked_source_service_context_429.py --config theory439-search-current-v2.json execute t439-k3-integral-gluing-checked-v1 --input campaign-code/theory439/root/k3/inputs/changed.json
-python3 apoly/checked_source_service_context_429.py --config theory439-search-current-v2.json execute t439-octic-orbit-descent-checked-v1 --input campaign-code/theory439/octic/requests/changed-valid.json
-python3 apoly/checked_source_service_context_429.py --config theory439-search-current-v2.json execute t439-moving-compressed-cycle-checked-v1 --input campaign-code/theory439/moving/requests/changed.json
+python3 campaign-code/theory440/runtime/split_route_v1.py run --config theory440-search-current-v2.json --directory /home/ogi-agent/github/poly_complex-theory439-independent-v2 -- info
+python3 campaign-code/theory440/runtime/split_route_v1.py run --config theory440-search-current-v2.json --directory /home/ogi-agent/github/poly_complex-theory439-independent-v2 -- query 'Theory440' --limit 4
+python3 campaign-code/theory440/runtime/split_route_v1.py run --config theory440-search-current-v2.json --directory /home/ogi-agent/github/poly_complex-theory439-independent-v2 -- query 'Theory440' --reviewed-only --limit 12
 ```
 
-The selected services report `checked` or `guard-rejected`; a timeout is a
-bounded computational stop. The public wrapper binds each child's actual input
-and output protocol and checks dependencies before and after execution. Duplicate
-JSON keys, nonfinite numbers, oversized requests and unadmitted fields are
-rejected. Exact parameter and receiver guards are listed in each service and
-reviewed record. A finite successful check supplies its stated receiver-local
-result; separate geometric proofs and source hypotheses retain their authority.
-All439 inherited service contracts remain unchanged.
+Other inherited commands follow the same wrapper syntax. Their output retains
+the439 configuration and qualified dispatch provenance. The live current policy
+still controls native admission. Historical policy bytes cannot replace it.
+Standalone reviewed and service commands above use440 metadata directly.
 
-## Prepare the inherited native-policy route
+Actual Theory440 v1 configured execution passed independent review, pinned at
+`campaign-code/theory440/review-runtime/configured-public-review-v1.json` (SHA-256 `8b0e48dd77851206b5346efc82166e5c46f327e3ffc1fd44852f6a6ab0a8ff6a`).
+Final v2 preserves every native, Source, written and service input from v1.
+It changes documentation paths and records that actual v1 verification.
+Final v2 routing is checked separately before current aliases are activated;
+the v1 receipt is not relabeled as a v2 execution receipt.
 
-Use a fresh sibling directory for the439 view. `VERIFIED_PREVIOUS_VIEW` is an
-existing438 or439 view accepted by the unchanged438 verifier. Reuse overlays
-only the439 namespace and exact read-only intake caches; existing view files
-and historical admissions remain untouched. Use the same `SIBLING_DIRECTORY`
-for preparation and execution.
-
-```sh
-python3 campaign-code/theory439/runtime/prepare_indexed_view_v1.py --config theory439-search-current-v2.json --directory SIBLING_DIRECTORY --reuse VERIFIED_PREVIOUS_VIEW
-python3 campaign-code/theory438/policy-migration/policy_bound_search_438_v3.py run --directory SIBLING_DIRECTORY -- info
-```
-
-Omitting `--reuse` constructs a fresh complete view and may be more expensive.
-The new helper changes preparation for the439 file namespace. The actual native
-wrapper, current-policy binding,415/416/417 admissions, native engines and
-historical Source/Euler separation remain those reviewed in438. Live `AGENTS.md`
-controls admission; historical policy bytes cannot substitute for that guard.
-A438 view still selects its pinned438 configuration and does not supply439
-written records or services.
-
-Actual Theory439 v1 configured execution passed35 checks, including all11 new
-records, all three service routes with changed and hostile inputs, the combined
-Source/reviewed query, native19×13=247 and Boolean rejection. The frozen receipt
-is `campaign-code/theory439/review-runtime/configured-public-review-v1.json`.
-Final v2 retains those exact mathematical, service and native implementations,
-and adds reviewed current remaining-operand and next-test fields for11 historical
-records. Its separate routing/qualification receipt is
-`campaign-code/theory439/review-runtime/configured-public-review-v2.json`.
-That receipt distinguishes final v2 calls from retained v1 execution. No new
-native-policy migration is performed.
-
-The user-authorized paper detour continues. All275 original deferred questions,
-facets, watched changes and return conditions remain conserved. Publication does
-not close broader parents, certify full-frontier execution, establish novelty,
-record user paper acceptance, or solve the general Hodge conjecture.
+All three active parents, nineteen facets,275 deferred questions and their watch
+history persist through the paper detour. Publication does not record user paper
+acceptance, exhaustive novelty, full-frontier execution or whole-parent closure.

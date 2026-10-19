@@ -1,0 +1,180 @@
+{
+  "schema": "Theory440ServiceBindings-v1",
+  "services": [
+    {
+      "id": "t440-k3-finite-count-checked-v1",
+      "name": "t440-k3-finite-count-checked-v1",
+      "child": "campaign-code/theory440/root/k3/finite_receiver_v1.py",
+      "arguments": [
+        "--input",
+        "{input}"
+      ],
+      "output_file": false,
+      "input_schema": "Theory440K3FiniteCountRequest-v1",
+      "child_output_schema": "Theory440K3FiniteCountResponse-v1",
+      "required_input_keys": [
+        "schema",
+        "prime",
+        "parameter"
+      ],
+      "dependency_paths": [
+        "campaign-code/theory361/run-python.sh",
+        "campaign-code/theory440/root/k3/arithmetic-quotient-proof-v2.md"
+      ],
+      "positive_path": "campaign-code/theory440/root/k3/inputs/positive.json",
+      "changed_path": "campaign-code/theory440/root/k3/inputs/changed.json",
+      "additional_valid_paths": [
+        "campaign-code/theory440/root/k3/inputs/matching-does-not-prove.json"
+      ],
+      "hostile_paths": [
+        "campaign-code/theory440/root/k3/inputs/float.json",
+        "campaign-code/theory440/root/k3/inputs/out-of-range.json",
+        "campaign-code/theory440/root/k3/inputs/singular.json",
+        "campaign-code/theory440/root/k3/inputs/duplicate.json",
+        "campaign-code/theory440/root/k3/inputs/boolean-prime.json",
+        "campaign-code/theory440/root/k3/inputs/nonfinite.json",
+        "campaign-code/theory440/root/k3/inputs/extra-field.json",
+        "campaign-code/theory440/root/k3/inputs/composite.json"
+      ],
+      "evidence_paths": [
+        "campaign-code/theory440/root/k3/receiver-validation-v1.json"
+      ],
+      "guards": [
+        "Integer prime5..101; smooth reduced parameter",
+        "Different finite counts need a separate good-reduction argument for arithmetic conclusions",
+        "Matching counts do not prove isomorphism"
+      ],
+      "authority": "Root-reviewed receiver-local finite instance; written geometric proof separately admitted; no native composition."
+    },
+    {
+      "id": "t440-octic-plane-cycle-checked-v1",
+      "name": "t440-octic-plane-cycle-checked-v1",
+      "child": "campaign-code/theory440/octic/plane_cycle_checker_v1.py",
+      "arguments": [
+        "--input",
+        "{input}"
+      ],
+      "output_file": false,
+      "input_schema": "Theory440OcticPlaneCycleRequest-v1",
+      "child_output_schema": "Theory440OcticPlaneCycleResult-v1",
+      "required_input_keys": [
+        "schema",
+        "receiver",
+        "Omega",
+        "action_kind",
+        "basis",
+        "target_fixed_coordinates"
+      ],
+      "dependency_paths": [
+        "campaign-code/theory361/run-python.sh",
+        "campaign-code/theory440/octic/checker-dependencies-v1.json",
+        "campaign-code/theory440/octic/plane-arithmetic-output-v2.json"
+      ],
+      "positive_path": "campaign-code/theory440/octic/requests/positive.json",
+      "changed_path": "campaign-code/theory440/octic/requests/changed-valid.json",
+      "additional_valid_paths": [
+        "campaign-code/theory440/octic/requests/zero.json"
+      ],
+      "hostile_paths": [
+        "campaign-code/theory440/octic/requests/boolean.json",
+        "campaign-code/theory440/octic/requests/coefficient-action.json",
+        "campaign-code/theory440/octic/requests/duplicate-key.json",
+        "campaign-code/theory440/octic/requests/fractional.json",
+        "campaign-code/theory440/octic/requests/nonfinite.json",
+        "campaign-code/theory440/octic/requests/out-of-bound.json",
+        "campaign-code/theory440/octic/requests/promotion-override.json",
+        "campaign-code/theory440/octic/requests/wrong-Omega.json",
+        "campaign-code/theory440/octic/requests/wrong-basis.json",
+        "campaign-code/theory440/octic/requests/wrong-rank.json",
+        "campaign-code/theory440/octic/requests/wrong-receiver.json"
+      ],
+      "evidence_paths": [
+        "campaign-code/theory440/octic/service-validation-v2.json"
+      ],
+      "guards": [
+        "Exact signed receiver and source Omega",
+        "Actual arithmetic ideal action, not coefficient action",
+        "Exact fixed35 integral basis",
+        "No Boolean, fractional, nonfinite, duplicate-key or unknown fields",
+        "Pinned before/after dependency verification",
+        "Finite expression result does not solve full Chow orLA descent",
+        "primitive flag means degree-zero Lefschetz primitive, not indivisible vector"
+      ],
+      "authority": "Root-reviewed receiver-local finite instance; written geometric proof separately admitted; no native composition.",
+      "child_success_status": "checked",
+      "child_reject_status": "guard-rejected",
+      "child_success_accepted": null,
+      "child_reject_accepted": null,
+      "child_reject_output_schema": null,
+      "child_reject_channel": "stderr"
+    },
+    {
+      "id": "t440-moving-marked-inverse-checked-v1",
+      "name": "t440-moving-marked-inverse-checked-v1",
+      "child": "campaign-code/theory440/moving/marked_inverse_checker_v1.py",
+      "arguments": [
+        "--input",
+        "{input}"
+      ],
+      "output_file": false,
+      "input_schema": "Theory440MarkedInverseRequest-v1",
+      "child_output_schema": "Theory440MarkedInverseOutput-v1",
+      "required_input_keys": [
+        "schema",
+        "domain",
+        "component_delta",
+        "p",
+        "q"
+      ],
+      "dependency_paths": [
+        "campaign-code/theory361/run-python.sh",
+        "campaign-code/theory440/moving/service-dependencies-v1.json",
+        "campaign-code/theory440/moving/exceptional-vanishing-proof-v1.md",
+        "campaign-code/theory440/moving/exceptional-coefficients-output-v1.json",
+        "campaign-code/theory440/moving/source-line-lattice-output-v1.json",
+        "campaign-code/theory439/moving/component-marking-output-v1.json",
+        "campaign-code/theory438/moving/plane-period-output-v1.json",
+        "campaign-code/theory440/moving/sources/source-pins-v1.json"
+      ],
+      "positive_path": "campaign-code/theory440/moving/requests/positive.json",
+      "changed_path": "campaign-code/theory440/moving/requests/changed.json",
+      "additional_valid_paths": [
+        "campaign-code/theory440/moving/requests/fractional.json",
+        "campaign-code/theory440/moving/requests/zero.json",
+        "campaign-code/theory440/moving/requests/component-0.json",
+        "campaign-code/theory440/moving/requests/component-1.json",
+        "campaign-code/theory440/moving/requests/component-2.json",
+        "campaign-code/theory440/moving/requests/component-3.json",
+        "campaign-code/theory440/moving/requests/component-4.json",
+        "campaign-code/theory440/moving/requests/component-5.json",
+        "campaign-code/theory440/moving/requests/component-6.json",
+        "campaign-code/theory440/moving/requests/component-7.json"
+      ],
+      "hostile_paths": [
+        "campaign-code/theory440/moving/requests/boolean-component.json",
+        "campaign-code/theory440/moving/requests/duplicate-json-key.json",
+        "campaign-code/theory440/moving/requests/floating-component.json",
+        "campaign-code/theory440/moving/requests/zero-denominator.json",
+        "campaign-code/theory440/moving/requests/oversized-rational.json",
+        "campaign-code/theory440/moving/requests/numeric-rational.json",
+        "campaign-code/theory440/moving/requests/wrong-domain.json",
+        "campaign-code/theory440/moving/requests/wrong-schema.json",
+        "campaign-code/theory440/moving/requests/nonfinite-json.json",
+        "campaign-code/theory440/moving/requests/false-authority.json",
+        "campaign-code/theory440/moving/requests/outside-component.json",
+        "campaign-code/theory440/moving/requests/oversized.json"
+      ],
+      "evidence_paths": [
+        "campaign-code/theory440/moving/service-validation-v1.json"
+      ],
+      "guards": [
+        "Exact bounded rational strings and8sheet indices",
+        "Smooth retained marked plane only",
+        "4096multiple bound is pointwise existence, not explicit equations or optimality",
+        "Zero exceptional cohomology does not prove Chow equality"
+      ],
+      "authority": "Root-reviewed receiver-local finite instance; written geometric proof separately admitted; no native composition."
+    }
+  ],
+  "automatic_promotions": 0
+}

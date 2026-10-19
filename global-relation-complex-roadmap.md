@@ -11602,3 +11602,28 @@ results and three checked services enrich search; native mathematical contracts
 remain unchanged. All three parents, nineteen facets and275 deferred commitments
 are conserved. The paper detour continues without inferred novelty, general
 Hodge resolution or user acceptance.
+
+
+## Theory440: arithmetic Kummer equations and integral source classes
+
+An explicit diagonal-S3 sextic now defines the specified Kummer function field.
+The radical-free correspondence retains the complex integral marking, while
+96versus56points overF5 and relative good reduction exhibit a residual arithmetic
+descent obstruction even after the scalar twist. The octic arithmetic closure
+is primitive rank44;64 actualQorbit cycles realize all35 integral invariants in
+the source-known rank344plane lattice. The new primitive cycle is obstructed
+along the retained curved direction and does not fill the Aoki index256gap.
+
+The selected moving inverse has zero exceptional coefficients in80 wholeH2
+blocks and1024Tate terms. Actual source lines and the graph norm64 give a
+pointwise4096 integral algebraic multiple on the full rank24sector. Explicit
+source divisor equations and integral descent remain; singular local rank16
+requires its own regular model despite order4monodromy cancellation.
+
+See the [synthesis](theory440-synthesis-v1.md),
+[paper](campaign-code/theory440/paper/manuscript-v2.md), and
+[complete successor](planning/after-theory440/README.md). Ten reviewed results
+and three separately callable checks enrich search, with22 updated historical
+qualifications. All3parents,19facets and275deferred questions remain conserved.
+Native mathematical contracts, novelty and general Hodge claims are unchanged;
+no user acceptance of the paper is inferred.

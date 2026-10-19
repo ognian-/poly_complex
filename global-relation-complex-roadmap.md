@@ -11534,3 +11534,28 @@ Eight reviewed records and three checked services enrich search; native
 composition is unchanged. All three paper commitments remain partial and all
 275 deferred commitments and their watched changes are conserved. Internal
 review of a draft does not end the user-authorized paper detour.
+
+## Theory437: ambient integral periods and exact marked equations
+
+The [reviewed paper](campaign-code/theory437/paper/manuscript-v2.md) now proves
+ambient primitivity of the rank-eight octic orbit using actual integral Pham
+duals, with explicit arithmetic action and rational field descent. The actual
+moving cycles have exact original coordinates and give an equations-and-rational-
+coefficients inverse for the prescribed V1 plane. The unpermuted S orbit has zero
+old-projector image in cohomology; the separately permuted `4A` remains distinct.
+
+On the nonisogenous K3 locus, integral quotient gluing gives
+`T(S)=U(4)⊕U(12)` and `T(Q)=U⊕U(3)`. S is neither an abelian Kummer nor
+Shioda–Inose in the stated sense, while Q has a source-proved abelian bridge.
+An actual symplectic involution and invariant quotient equation now supply a
+concrete next Kummer-identification problem. The rank-36 residual lattice,
+moving integral/descent refinements and explicit abelian donor marking remain.
+
+See [Theory437 synthesis](theory437-synthesis-v1.md) and the
+[complete successor](planning/after-theory437/README.md). Ten reviewed records
+and three checked services are active. Native declarations are unchanged, but
+the retained native route has an inherited live-policy admission mismatch;
+a specific versioned migration is pending, without bypassing the guard.
+Two exact questions close with stronger residuals explicitly registered.
+All275 original deferred questions and one new operational obligation are
+preserved. The user-authorized paper detour continues without inferred acceptance.

@@ -1,0 +1,181 @@
+{
+  "schema": "Theory437ServiceBindings-v1",
+  "services": [
+    {
+      "id": "t437-octic-pham-descent-checked-v1",
+      "name": "Theory437 supplied octic Pham pairing, ambient coordinate test and arithmetic transfer",
+      "child": "campaign-code/theory437/octic/pham_descent_checker_v1.py",
+      "input_schema": "Theory437OcticPhamDescentRequest-v1",
+      "child_output_schema": "Theory437OcticPhamDescentResponse-v1",
+      "required_input_keys": [
+        "schema",
+        "receiver",
+        "basis",
+        "Omega",
+        "galois_action",
+        "subgroup",
+        "coefficients",
+        "pham_indices"
+      ],
+      "optional_input_keys": [],
+      "arguments": [
+        "--input",
+        "{input}"
+      ],
+      "output_file": false,
+      "child_success_status": null,
+      "child_reject_status": "rejected",
+      "dependency_paths": [
+        "campaign-code/theory361/run-python.sh",
+        "campaign-code/theory358/run-python.sh",
+        "campaign-code/theory437/octic/arithmetic_pham_core_v1.py"
+      ],
+      "positive_path": "campaign-code/theory437/octic/requests/positive.json",
+      "changed_path": "campaign-code/theory437/octic/requests/changed-valid.json",
+      "additional_valid_paths": [
+        "campaign-code/theory437/octic/requests/nonintegral-separator.json"
+      ],
+      "hostile_paths": [
+        "campaign-code/theory437/octic/requests/wrong-receiver.json",
+        "campaign-code/theory437/octic/requests/wrong-Omega.json",
+        "campaign-code/theory437/octic/requests/wrong-galois-action.json",
+        "campaign-code/theory437/octic/requests/boolean-coordinate.json",
+        "campaign-code/theory437/octic/requests/not-a-subgroup.json",
+        "campaign-code/theory437/octic/requests/noncanonical-fraction.json",
+        "campaign-code/theory437/octic/requests/extra-promotion.json"
+      ],
+      "evidence_paths": [
+        "campaign-code/theory437/octic/service-contract-v1.json",
+        "campaign-code/theory437/octic/validation-v1.json",
+        "campaign-code/theory437/octic/runtime/positive-output.json",
+        "campaign-code/theory437/octic/runtime/changed-valid-output.json",
+        "campaign-code/theory437/octic/runtime/nonintegral-separator-output.json"
+      ],
+      "guards": [
+        "Actual fixed signed octic, source Omega and lexicographic b basis are mandatory.",
+        "Inputs are supplied class coordinates in the actual cycle lattice; no arbitrary external class marking is inferred.",
+        "Ambient integrality uses the separately written and reviewed geometric period theorem.",
+        "The action is arithmetic conjugation of cycle equations; the coefficient Galois action is not interchangeable.",
+        "Fixed classes need not have their individual surface schemes defined over the fixed field.",
+        "Transfer indices do not decide all integral Chow descent.",
+        "No ambient saturation of L_A or all Hodge classes follows.",
+        "Exact child return contract retained: accepted true with absent status / exit0, accepted false with status rejected / exit2."
+      ],
+      "authority": "Finite exact supplied-coordinate arithmetic; ambient-integrality interpretation requires the separately admitted geometric period theorem. Fixed class, descended scheme and integral Chow descent remain distinct. No native composition or automatic promotion."
+    },
+    {
+      "id": "t437-k3-integral-quotient-checked-v1",
+      "name": "Theory437 actual K3 cyclic-four integral gluing and guarded lattice comparison",
+      "child": "campaign-code/theory437/k3/integral_quotient_checker_v1.py",
+      "input_schema": "Theory437K3IntegralQuotientRequest-v1",
+      "child_output_schema": "Theory437K3IntegralQuotientResult-v1",
+      "required_input_keys": [
+        "schema",
+        "a",
+        "mode",
+        "automatic_promotions"
+      ],
+      "optional_input_keys": [
+        "generator_power",
+        "include_ambient_gluing",
+        "expected_source_gram"
+      ],
+      "arguments": [
+        "--request",
+        "{input}"
+      ],
+      "output_file": false,
+      "dependency_paths": [
+        "campaign-code/theory361/run-python.sh",
+        "campaign-code/theory358/run-python.sh",
+        "campaign-code/theory437/k3/source_gluing_v1.py"
+      ],
+      "positive_path": "campaign-code/theory437/k3/requests/base.json",
+      "changed_path": "campaign-code/theory437/k3/requests/changed.json",
+      "hostile_paths": [
+        "campaign-code/theory437/k3/requests/hostile-CM_rank_extrapolation.json",
+        "campaign-code/theory437/k3/requests/hostile-automatic_promotion.json",
+        "campaign-code/theory437/k3/requests/hostile-boolean_generator.json",
+        "campaign-code/theory437/k3/requests/hostile-boolean_promotion.json",
+        "campaign-code/theory437/k3/requests/hostile-colliding_branch.json",
+        "campaign-code/theory437/k3/requests/hostile-coordinate_mode_claims_lattice.json",
+        "campaign-code/theory437/k3/requests/hostile-float_parameter.json",
+        "campaign-code/theory437/k3/requests/hostile-integer_j_not_sufficient.json",
+        "campaign-code/theory437/k3/requests/hostile-omit_ambient_gluing.json",
+        "campaign-code/theory437/k3/requests/hostile-order_two_not_order_four.json",
+        "campaign-code/theory437/k3/requests/hostile-unknown_field.json",
+        "campaign-code/theory437/k3/requests/hostile-wrong_lattice_scaling.json",
+        "campaign-code/theory437/k3/requests/hostile-zero_branch.json"
+      ],
+      "evidence_paths": [
+        "campaign-code/theory437/k3/manifest-v2.json",
+        "campaign-code/theory437/k3/validation-v1.json",
+        "campaign-code/theory437/k3/source-gluing-output-v1.json",
+        "campaign-code/theory437/k3/sources/manifest-v1.json"
+      ],
+      "guards": [
+        "Actual weighted K3 S_a and its order-four generator; bounded rational string a distinct from0,+1,-1.",
+        "Fixed-resolution mode checks actual coordinates, stabilizers and integral source gluing. It does not claim a rank-four transcendental lattice for CM fibers.",
+        "Nonisogenous-lattice mode requires the sufficient rational nonintegral j certificate. Integral j triggers separate CM/isogeny analysis and is not itself classified.",
+        "Full ambient integral gluing is mandatory; the incomplete source index64 is rejected.",
+        "Finite exact computations apply the separately reviewed geometric lattice theorem. The associated abelian surface and degree-eight Kummer correspondence are existence results here, without explicit new equations.",
+        "Strict integer-zero promotion field, exact schema and bounded integral expected Gram; no native ports or automatic promotions."
+      ],
+      "authority": "Exact finite actual-model, gluing and lattice calculations; quoted geometric consequences require the separately reviewed written theorem and root admission. No native composition or automatic promotion."
+    },
+    {
+      "id": "t437-curved-marked-cycle-checked-v1",
+      "name": "Theory437 literal octic marking and supplied rational target cycle recipe",
+      "child": "campaign-code/theory437/root/curved/marked_cycle_checker_v2.py",
+      "input_schema": "Theory437MarkedCycleRecipeRequest-v2",
+      "child_output_schema": "Theory437MarkedCycleRecipeOutput-v2",
+      "required_input_keys": [
+        "schema",
+        "receiver",
+        "m",
+        "n",
+        "c_sheet",
+        "marking_branch"
+      ],
+      "optional_input_keys": [
+        "target"
+      ],
+      "arguments": [
+        "--input",
+        "{input}"
+      ],
+      "output_file": false,
+      "dependency_paths": [
+        "campaign-code/theory361/run-python.sh",
+        "campaign-code/theory358/run-python.sh",
+        "campaign-code/theory437/root/curved/marking_checker_v1.py",
+        "campaign-code/theory418/root/octic/native-source-graph-output-v1.json",
+        "campaign-code/theory418/root/octic/exact-moving-isogeny-output-v1.json"
+      ],
+      "positive_path": "campaign-code/theory437/root/curved/requests/recipe-original.json",
+      "changed_path": "campaign-code/theory437/root/curved/requests/recipe-changed.json",
+      "hostile_paths": [
+        "campaign-code/theory437/root/curved/requests/recipe-wrong-branch.json",
+        "campaign-code/theory437/root/curved/requests/recipe-wrong-sheet.json",
+        "campaign-code/theory437/root/curved/requests/recipe-float.json",
+        "campaign-code/theory437/root/curved/requests/recipe-overbound.json"
+      ],
+      "evidence_paths": [
+        "campaign-code/theory437/root/curved/recipe-original-output-v2.json",
+        "campaign-code/theory437/root/curved/validation-v1.json",
+        "campaign-code/theory437/review-math/curved-companion-review-v1.json"
+      ],
+      "guards": [
+        "Fixed Theory418 central graph through the literal Theory293 complete-intersection marking, retaining a_squared=omega and zeta8=exp(pi*i/4).",
+        "Central integer m,n bounded by16, nonzero norm, sheet0..3. A relative target recipe requires the original m=-2,n=1 and sheet0.",
+        "Optional target is exactly rational-string p,q, each numerator and denominator bounded by1024. The output retains actual marked coordinates and phase pullbacks.",
+        "The returned recipe references the frozen actual seed ideal and exact parameter data; child and transitive data dependencies are checked before and after execution.",
+        "Finite trace, graph and recipe arithmetic do not independently establish the geometric localization, excess-intersection or relative continuation theorem.",
+        "No ambient integral saturation, denominator optimality, general Hodge class reconstruction, native Source constructor or automatic promotion is inferred."
+      ],
+      "authority": "Finite exact marked-coordinate and equation-recipe adapter on the admitted retained branch; geometric comparison and continuation require the separate reviewed proof. No native composition or automatic promotion."
+    }
+  ],
+  "automatic_promotions": 0,
+  "root_adjudicated": false
+}

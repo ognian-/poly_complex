@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#d9d8d1">
+
+<title>Section 42.38 (02U4): Intersecting with Chern classes&mdash;The Stacks project</title>
+
+<meta name="description" content="an open source textbook and reference work on algebraic geometry">
+
+<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+<link rel="stylesheet" type="text/css" href="/static/css/style.css">
+<link rel="stylesheet" type="text/css" href="/static/css/print.css">
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ['tex2jax.js'],
+    jax: ['input/TeX','output/HTML-CSS'],
+    TeX: {
+      extensions: ['AMSmath.js', 'AMSsymbols.js', '/static/XyJax/extensions/TeX/xypic.js'],
+      Macros: {
+        linebreak: ["", 1, ""],
+        },
+      TagSide: 'left'
+    },
+    tex2jax: {
+      inlineMath: [['$','$']],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+    },
+    'HTML-CSS': {
+    	scale: 100,
+	availableFonts: [],
+    }
+  });
+</script>
+
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js" integrity="sha384-crwIf/BuaWM9rM65iM+dWFldgQ1Un8jWZMuh3puxb8TOY9+linwLoI7ZHZT+aekW" crossorigin="anonymous"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+<link rel="stylesheet" type="text/css" href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" integrity="sha384-yBEPaZw444dClEfen526Q6x4nwuzGO6PreKpbRVSLFCci3oYGE5DnD1pNsubCxYW" crossorigin="anonymous">
+<script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js" integrity="sha384-cd07Jx5KAMCf7qM+DveFKIzHXeCSYUrai+VWCPIXbYL7JraHMFL/IXaCKbLtsxyB" crossorigin="anonymous"></script>
+
+<link rel="icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+<link rel="shortcut icon" type="image/vnd.microsoft.icon" href="/static/stacks.ico">
+
+
+  <script type="text/javascript" src="/static/js/toggle.js"></script>
+  <script type="text/javascript" src="/static/js/comments.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/easymde@2.0.1/dist/easymde.min.css" integrity="sha384-IRbzB9px0sfIx90vkN+geaX3F4LVcg/M+k5vmVkfjs5TnRX3MIhGS8Ma06ALKVYp" crossorigin="anonymous">
+  <script src="https://unpkg.com/easymde@2.0.1/dist/easymde.min.js" integrity="sha384-v06sb0t0ToY1YRtVlfD/GCGpIZ/QHYyeH2Gzjvr0ZJI62/50DIzT8XRgQ6JvptVu" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.css" integrity="sha384-8xTxM5sJRAUB0ckdBghB5am+aw+0kC5FfSUzMI+KI+UD8uBCNeSkdi8I1J4+Wjwu" crossorigin="anonymous">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jquery-bonsai@2.1.3/jquery.bonsai.js" integrity="sha384-gE5xOW4MVOjJL1A2SbxwvQw/qet6h8Vdv06j3JQGhBW4d1H5hXYB12WsrUBgU439" crossorigin="anonymous"></script>
+
+
+</head>
+
+<body>
+<div class="container-fluid bounded">
+  <div id="first-bar" class="row topbar inner-top top">
+    <header class="col">
+      <h1><a href="/">The Stacks project</a></h1>
+    </header>
+
+    <nav id="header">
+      <ul id="quicklinks">
+        <li><a href="/bibliography">bibliography</a>
+        <li><a href="https://www.math.columbia.edu/~dejong/wordpress/">blog</a>
+      </ul>
+
+      <form id="quicksearch" action="/search">
+        <span id="search-icon"><img src="/static/images/search.svg"></span>
+        <input type="search" name="query" size="16" placeholder="keywords or a tag" value="">
+      </form>
+    </nav>
+  </div>
+
+  <nav id="second-bar" class="row topbar sticky-top">
+    
+      <ul class="col-11 col-sm-11 col-md-11 col-lg-12 col-xl-12" id="crumbs">
+        <li><a href="/browse">Table of contents</a></li>
+        
+  
+  
+    <li>Part <a href="/tag/0ELV" data-tag="0ELV">3</a>: Topics in Scheme Theory
+    
+  
+    <li>Chapter <a href="/tag/02P3" data-tag="02P3">42</a>: Chow Homology and Chern Classes
+    
+  
+    <li class="active">Section <a href="/tag/02U4" data-tag="02U4">42.38</a>: Intersecting with Chern classes
+    <span id="citation">(<a href="/tag/02U4/cite">cite</a>)</span>
+  
+
+
+      </ul>
+    
+
+    
+      <div class="col-1 col-sm-1 col-md-1" id="burger">
+        <input type="checkbox" id="burger-input"></input>
+
+        <label id="burger-icon" for="burger-input">
+          <span id="top-bun"></span>
+          <span id="meat"></span>
+          <span id="bottom-bun"></span>
+        </label>
+
+        <div id="burger-content">
+          
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/02TZ">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/02UB">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  
+
+
+        </div>
+      </div>
+    
+
+    
+  </nav>
+
+  <div class="row" id="content">
+    <section id="main" class="col-xs-12 col-sm-12 col-md-12 col-lg-8 col-xl-8">
+      
+<div class="html" id="tag">
+  
+
+  
+
+  
+
+  <h2 id="chow-section-intersecting-chern-classes" class="tex-section"><span data-tag="02U4">42.38</span> Intersecting with Chern classes</h2>
+
+<p>
+In this section we define Chern classes of vector bundles on $X$ as bivariant classes on $X$, see Lemma <a href="/tag/0B7H" data-tag="0B7H">42.38.7</a> and the discussion following this lemma. Our construction follows the familiar pattern of first defining the operation on prime cycles and then summing. In Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> we show that the result is determined by the usual formula on the associated projective bundle. Next, we show that capping with Chern classes passes through rational equivalence, commutes with proper pushforward, commutes with flat pullback, and commutes with the Gysin maps for inclusions of effective Cartier divisors. These lemmas could have been avoided by directly using the characterization in Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> and using Lemma <a href="/tag/0EPK" data-tag="0EPK">42.33.4</a>; the reader who wishes to see this worked out should consult Chow Groups of Spaces, Lemma <a href="/tag/0ERY" data-tag="0ERY">82.28.1</a>. 
+</p>
+<p>
+<article class="env-definition" id="02U5">
+  <p><a class="environment-identifier" href="/tag/02U5">Definition <span data-tag="02U5">42.38.1</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{E}$ be a finite locally free sheaf of rank $r$ on $X$. We define, for every integer $k$ and any $0 \leq j \leq r$, an operation </p>
+  <div class="equation">
+  \[  c_ j(\mathcal{E}) \cap - : Z_ k(X) \to \mathop{\mathrm{CH}}\nolimits _{k - j}(X)  \]
+</div>
+  <p> called <em>intersection with the $j$th Chern class of $\mathcal{E}$</em>. </p>
+  <p><ol>
+  <li><p>
+Given an integral closed subscheme $i : W \to X$ of $\delta $-dimension $k$ we define 
+</p>
+<div class="equation">
+  \[  c_ j(\mathcal{E}) \cap [W] = i_*(c_ j({i^*\mathcal{E}}) \cap [W]) \in \mathop{\mathrm{CH}}\nolimits _{k - j}(X)  \]
+</div>
+<p>
+ where $c_ j({i^*\mathcal{E}}) \cap [W]$ is as defined in Definition <a href="/tag/02U0" data-tag="02U0">42.37.1</a>. 
+</p>
+</li><li><p>
+For a general $k$-cycle $\alpha = \sum n_ i [W_ i]$ we set 
+</p>
+<div class="equation">
+  \[  c_ j(\mathcal{E}) \cap \alpha = \sum n_ i c_ j(\mathcal{E}) \cap [W_ i]  \]
+</div>
+</li>
+</ol></p>
+</article> 
+</p>
+<p>
+If $\mathcal{E}$ has rank $1$ then this agrees with our previous definition (Definition <a href="/tag/02SO" data-tag="02SO">42.25.1</a>) by Lemma <a href="/tag/02U2" data-tag="02U2">42.37.2</a>. 
+</p>
+<p>
+<article class="env-lemma" id="02U6">
+  <p><a class="environment-identifier" href="/tag/02U6">Lemma <span data-tag="02U6">42.38.2</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{E}$ be a finite locally free sheaf of rank $r$ on $X$. Let $(\pi : P \to X, \mathcal{O}_ P(1))$ be the projective bundle associated to $\mathcal{E}$. For $\alpha \in Z_ k(X)$ the elements $c_ j(\mathcal{E}) \cap \alpha $ are the unique elements $\alpha _ j$ of $\mathop{\mathrm{CH}}\nolimits _{k - j}(X)$ such that $\alpha _0 = \alpha $ and </p>
+  <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_ P(1))^ i \cap \pi ^*(\alpha _{r - i}) = 0  \]
+</div>
+  <p> holds in the Chow group of $P$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      The uniqueness of $\alpha _0, \ldots , \alpha _ r$ such that $\alpha _0 = \alpha $ and such that the displayed equation holds follows from the projective space bundle formula Lemma <a href="/tag/02TX" data-tag="02TX">42.36.2</a>. The identity holds by definition for $\alpha = [W]$ where $W$ is an integral closed subscheme of $X$. For a general $k$-cycle $\alpha $ on $X$ write $\alpha = \sum n_ a[W_ a]$ with $n_ a \not= 0$, and $i_ a : W_ a \to X$ pairwise distinct integral closed subschemes. Then the family $\{ W_ a\} $ is locally finite on $X$. Set $P_ a = \pi ^{-1}(W_ a) = \mathbf{P}(\mathcal{E}|_{W_ a})$. Denote $i'_ a : P_ a \to P$ the corresponding closed immersions. Consider the fibre product diagram 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ P' \ar@{=}[r] \ar[d]_{\pi '} &  \coprod P_ a \ar[d]_{\coprod \pi _ a} \ar[r]_{\coprod i'_ a} &  P \ar[d]^\pi \\  X' \ar@{=}[r] &  \coprod W_ a \ar[r]^{\coprod i_ a} &  X }  \]
+</div>
+    <p>
+       The morphism $p : X' \to X$ is proper. Moreover $\pi ' : P' \to X'$ together with the invertible sheaf $\mathcal{O}_{P'}(1) = \coprod \mathcal{O}_{P_ a}(1)$ which is also the pullback of $\mathcal{O}_ P(1)$ is the projective bundle associated to $\mathcal{E}' = p^*\mathcal{E}$. By definition 
+    <p>
+      <div class="equation">
+  \[  c_ j(\mathcal{E}) \cap [\alpha ] = \sum i_{a, *}(c_ j(\mathcal{E}|_{W_ a}) \cap [W_ a]).  \]
+</div>
+    <p>
+       Write $\beta _{a, j} = c_ j(\mathcal{E}|_{W_ a}) \cap [W_ a]$ which is an element of $\mathop{\mathrm{CH}}\nolimits _{k - j}(W_ a)$. We have 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_{P_ a}(1))^ i \cap \pi _ a^*(\beta _{a, r - i}) = 0  \]
+</div>
+    <p>
+       for each $a$ by definition. Thus clearly we have 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_{P'}(1))^ i \cap (\pi ')^*(\beta _{r - i}) = 0  \]
+</div>
+    <p>
+       with $\beta _ j = \sum n_ a\beta _{a, j} \in \mathop{\mathrm{CH}}\nolimits _{k - j}(X')$. Denote $p' : P' \to P$ the morphism $\coprod i'_ a$. We have $\pi ^*p_*\beta _ j = p'_*(\pi ')^*\beta _ j$ by Lemma <a href="/tag/02RG" data-tag="02RG">42.15.1</a>. By the projection formula of Lemma <a href="/tag/02SU" data-tag="02SU">42.26.4</a> we conclude that 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_ P(1))^ i \cap \pi ^*(p_*\beta _ j) = 0  \]
+</div>
+    <p>
+       Since $p_*\beta _ j$ is a representative of $c_ j(\mathcal{E}) \cap \alpha $ we win. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+We will consistently use this characterization of Chern classes to prove many more properties. 
+</p>
+<p>
+<article class="env-lemma" id="02U7">
+  <p><a class="environment-identifier" href="/tag/02U7">Lemma <span data-tag="02U7">42.38.3</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{E}$ be a finite locally free sheaf of rank $r$ on $X$. If $\alpha \sim _{rat} \beta $ are rationally equivalent $k$-cycles on $X$ then $c_ j(\mathcal{E}) \cap \alpha = c_ j(\mathcal{E}) \cap \beta $ in $\mathop{\mathrm{CH}}\nolimits _{k - j}(X)$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      By Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> the elements $\alpha _ j = c_ j(\mathcal{E}) \cap \alpha $, $j \geq 1$ and $\beta _ j = c_ j(\mathcal{E}) \cap \beta $, $j \geq 1$ are uniquely determined by the <em>same</em> equation in the chow group of the projective bundle associated to $\mathcal{E}$. (This of course relies on the fact that flat pullback is compatible with rational equivalence, see Lemma <a href="/tag/02S1" data-tag="02S1">42.20.2</a>.) Hence they are equal. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+In other words capping with Chern classes of finite locally free sheaves factors through rational equivalence to give maps 
+</p>
+<div class="equation">
+  \[  c_ j(\mathcal{E}) \cap - : \mathop{\mathrm{CH}}\nolimits _ k(X) \to \mathop{\mathrm{CH}}\nolimits _{k - j}(X).  \]
+</div>
+<p>
+ Our next task is to show that Chern classes are bivariant classes, see Definition <a href="/tag/0B76" data-tag="0B76">42.33.1</a>. 
+</p>
+<p>
+<article class="env-lemma" id="02U9">
+  <p><a class="environment-identifier" href="/tag/02U9">Lemma <span data-tag="02U9">42.38.4</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$, $Y$ be locally of finite type over $S$. Let $\mathcal{E}$ be a finite locally free sheaf of rank $r$ on $X$. Let $p : X \to Y$ be a proper morphism. Let $\alpha $ be a $k$-cycle on $X$. Let $\mathcal{E}$ be a finite locally free sheaf on $Y$. Then </p>
+  <div class="equation">
+  \[  p_*(c_ j(p^*\mathcal{E}) \cap \alpha ) = c_ j(\mathcal{E}) \cap p_*\alpha  \]
+</div>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Let $(\pi : P \to Y, \mathcal{O}_ P(1))$ be the projective bundle associated to $\mathcal{E}$. Then $P_ X = X \times _ Y P$ is the projective bundle associated to $p^*\mathcal{E}$ and $\mathcal{O}_{P_ X}(1)$ is the pullback of $\mathcal{O}_ P(1)$. Write $\alpha _ j = c_ j(p^*\mathcal{E}) \cap \alpha $, so $\alpha _0 = \alpha $. By Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> we have 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_ P(1))^ i \cap \pi _ X^*(\alpha _{r - i}) = 0  \]
+</div>
+    <p>
+       in the chow group of $P_ X$. Consider the fibre product diagram 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ P_ X \ar[r]_-{p'} \ar[d]_{\pi _ X} &  P \ar[d]^\pi \\  X \ar[r]^ p &  Y }  \]
+</div>
+    <p>
+       Apply proper pushforward $p'_*$ (Lemma <a href="/tag/02S2" data-tag="02S2">42.20.3</a>) to the displayed equality above. Using Lemmas <a href="/tag/02SU" data-tag="02SU">42.26.4</a> and <a href="/tag/02RG" data-tag="02RG">42.15.1</a> we obtain 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_ P(1))^ i \cap \pi ^*(p_*\alpha _{r - i}) = 0  \]
+</div>
+    <p>
+       in the chow group of $P$. By the characterization of Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> we conclude. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="02U8">
+  <p><a class="environment-identifier" href="/tag/02U8">Lemma <span data-tag="02U8">42.38.5</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$, $Y$ be locally of finite type over $S$. Let $\mathcal{E}$ be a finite locally free sheaf of rank $r$ on $Y$. Let $f : X \to Y$ be a flat morphism of relative dimension $r$. Let $\alpha $ be a $k$-cycle on $Y$. Then </p>
+  <div class="equation">
+  \[  f^*(c_ j(\mathcal{E}) \cap \alpha ) = c_ j(f^*\mathcal{E}) \cap f^*\alpha  \]
+</div>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Write $\alpha _ j = c_ j(\mathcal{E}) \cap \alpha $, so $\alpha _0 = \alpha $. By Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> we have 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_ P(1))^ i \cap \pi ^*(\alpha _{r - i}) = 0  \]
+</div>
+    <p>
+       in the chow group of the projective bundle $(\pi : P \to Y, \mathcal{O}_ P(1))$ associated to $\mathcal{E}$. Consider the fibre product diagram 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ P_ X = \mathbf{P}(f^*\mathcal{E}) \ar[r]_-{f'} \ar[d]_{\pi _ X} &  P \ar[d]^\pi \\  X \ar[r]^ f &  Y }  \]
+</div>
+    <p>
+       Note that $\mathcal{O}_{P_ X}(1)$ is the pullback of $\mathcal{O}_ P(1)$. Apply flat pullback $(f')^*$ (Lemma <a href="/tag/02S1" data-tag="02S1">42.20.2</a>) to the displayed equation above. By Lemmas <a href="/tag/02SS" data-tag="02SS">42.26.2</a> and <a href="/tag/02RD" data-tag="02RD">42.14.3</a> we see that 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_{P_ X}(1))^ i \cap \pi _ X^*(f^*\alpha _{r - i}) = 0  \]
+</div>
+    <p>
+       holds in the chow group of $P_ X$. By the characterization of Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> we conclude. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-lemma" id="0B7G">
+  <p><a class="environment-identifier" href="/tag/0B7G">Lemma <span data-tag="0B7G">42.38.6</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{E}$ be a finite locally free sheaf of rank $r$ on $X$. Let $(\mathcal{L}, s, i : D \to X)$ be as in Definition <a href="/tag/02T8" data-tag="02T8">42.29.1</a>. Then $c_ j(\mathcal{E}|_ D) \cap i^*\alpha = i^*(c_ j(\mathcal{E}) \cap \alpha )$ for all $\alpha \in \mathop{\mathrm{CH}}\nolimits _ k(X)$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Write $\alpha _ j = c_ j(\mathcal{E}) \cap \alpha $, so $\alpha _0 = \alpha $. By Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> we have 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_ P(1))^ i \cap \pi ^*(\alpha _{r - i}) = 0  \]
+</div>
+    <p>
+       in the chow group of the projective bundle $(\pi : P \to X, \mathcal{O}_ P(1))$ associated to $\mathcal{E}$. Consider the fibre product diagram 
+    <p>
+      <div class="equation">
+  \[  \xymatrix{ P_ D = \mathbf{P}(\mathcal{E}|_ D) \ar[r]_-{i'} \ar[d]_{\pi _ D} &  P \ar[d]^\pi \\  D \ar[r]^ i &  X }  \]
+</div>
+    <p>
+       Note that $\mathcal{O}_{P_ D}(1)$ is the pullback of $\mathcal{O}_ P(1)$. Apply the Gysin map $(i')^*$ (Lemma <a href="/tag/02TO" data-tag="02TO">42.30.2</a>) to the displayed equation above. Applying Lemmas <a href="/tag/0B72" data-tag="0B72">42.30.4</a> and <a href="/tag/0B71" data-tag="0B71">42.29.9</a> we obtain 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_{P_ D}(1))^ i \cap \pi _ D^*(i^*\alpha _{r - i}) = 0  \]
+</div>
+    <p>
+       in the chow group of $P_ D$. By the characterization of Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> we conclude. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+At this point we have enough material to be able to prove that capping with Chern classes defines a bivariant class. 
+</p>
+<p>
+<article class="env-lemma" id="0B7H">
+  <p><a class="environment-identifier" href="/tag/0B7H">Lemma <span data-tag="0B7H">42.38.7</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{E}$ be a locally free $\mathcal{O}_ X$-module of rank $r$. Let $0 \leq p \leq r$. Then the rule that to $f : X' \to X$ assigns $c_ p(f^*\mathcal{E}) \cap - : \mathop{\mathrm{CH}}\nolimits _ k(X') \to \mathop{\mathrm{CH}}\nolimits _{k - p}(X')$ is a bivariant class of degree $p$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      Immediate from Lemmas <a href="/tag/02U7" data-tag="02U7">42.38.3</a>, <a href="/tag/02U9" data-tag="02U9">42.38.4</a>, <a href="/tag/02U8" data-tag="02U8">42.38.5</a>, and <a href="/tag/0B7G" data-tag="0B7G">42.38.6</a> and Definition <a href="/tag/0B76" data-tag="0B76">42.33.1</a>. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+This lemma allows us to define the Chern classes of a finite locally free module as follows. 
+</p>
+<p>
+<article class="env-definition" id="0FE1">
+  <p><a class="environment-identifier" href="/tag/0FE1">Definition <span data-tag="0FE1">42.38.8</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{E}$ be a locally free $\mathcal{O}_ X$-module of rank $r$. For $i = 0, \ldots , r$ the <em>$i$th Chern class</em> of $\mathcal{E}$ is the bivariant class $c_ i(\mathcal{E}) \in A^ i(X)$ of degree $i$ constructed in Lemma <a href="/tag/0B7H" data-tag="0B7H">42.38.7</a>. The <em>total Chern class</em> of $\mathcal{E}$ is the formal sum </p>
+  <div class="equation">
+  \[  c(\mathcal{E}) = c_0(\mathcal{E}) + c_1(\mathcal{E}) + \ldots + c_ r(\mathcal{E})  \]
+</div>
+  <p> which is viewed as a nonhomogeneous bivariant class on $X$. </p>
+</article> 
+</p>
+<p>
+By the remark following Definition <a href="/tag/02U5" data-tag="02U5">42.38.1</a> if $\mathcal{E}$ is invertible, then this definition agrees with Definition <a href="/tag/0FDW" data-tag="0FDW">42.34.4</a>. Next we see that Chern classes are in the center of the bivariant Chow cohomology ring $A^*(X)$. 
+</p>
+<p>
+<article class="env-lemma" id="02UA">
+  <p><a class="environment-identifier" href="/tag/02UA">Lemma <span data-tag="02UA">42.38.9</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{E}$ be a locally free $\mathcal{O}_ X$-module of rank $r$. Then </p>
+  <p><ol>
+  <li><p>
+$c_ j(\mathcal{E}) \in A^ j(X)$ is in the center of $A^*(X)$ and 
+</p>
+</li><li><p>
+if $f : X' \to X$ is locally of finite type and $c \in A^*(X' \to X)$, then $c \circ c_ j(\mathcal{E}) = c_ j(f^*\mathcal{E}) \circ c$. 
+</p>
+</li>
+</ol></p>
+  <p> In particular, if $\mathcal{F}$ is a second locally free $\mathcal{O}_ X$-module on $X$ of rank $s$, then </p>
+  <div class="equation">
+  \[  c_ i(\mathcal{E}) \cap c_ j(\mathcal{F}) \cap \alpha = c_ j(\mathcal{F}) \cap c_ i(\mathcal{E}) \cap \alpha  \]
+</div>
+  <p> as elements of $\mathop{\mathrm{CH}}\nolimits _{k - i - j}(X)$ for all $\alpha \in \mathop{\mathrm{CH}}\nolimits _ k(X)$. </p>
+</article> 
+</p>
+<article class="env-proof">
+    <p>
+      <strong>Proof.</strong>
+      It is immediate that (2) implies (1). Let $\alpha \in \mathop{\mathrm{CH}}\nolimits _ k(X)$. Write $\alpha _ j = c_ j(\mathcal{E}) \cap \alpha $, so $\alpha _0 = \alpha $. By Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a> we have 
+    <p>
+      <div class="equation">
+  \[  \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_ P(1))^ i \cap \pi ^*(\alpha _{r - i}) = 0  \]
+</div>
+    <p>
+       in the chow group of the projective bundle $(\pi : P \to Y, \mathcal{O}_ P(1))$ associated to $\mathcal{E}$. Denote $\pi ' : P' \to X'$ the base change of $\pi $ by $f$. Using Lemma <a href="/tag/0B7B" data-tag="0B7B">42.34.5</a> and the properties of bivariant classes we obtain 
+    <p>
+      <div class="equation">
+  \begin{align*}  0 &  = c \cap \left(\sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_ P(1))^ i \cap \pi ^*(\alpha _{r - i})\right) \\ &  = \sum \nolimits _{i = 0}^ r (-1)^ i c_1(\mathcal{O}_{P'}(1))^ i \cap (\pi ')^*(c \cap \alpha _{r - i}) \end{align*}
+</div>
+    <p>
+       in the Chow group of $P'$ (calculation omitted). Hence we see that $c \cap \alpha _ j$ is equal to $c_ j(f^*\mathcal{E}) \cap (c \cap \alpha )$ by the characterization of Lemma <a href="/tag/02U6" data-tag="02U6">42.38.2</a>. This proves the lemma. 
+      <span class="qed">$\square$</span>
+    </p>
+</article>
+<p>
+<article class="env-remark" id="0ESW">
+  <p><a class="environment-identifier" href="/tag/0ESW">Remark <span data-tag="0ESW">42.38.10</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{E}$ be a finite locally free $\mathcal{O}_ X$-module. If the rank of $\mathcal{E}$ is not constant then we can still define the Chern classes of $\mathcal{E}$. Namely, in this case we can write </p>
+  <div class="equation">
+  \[  X = X_0 \amalg X_1 \amalg X_2 \amalg \ldots  \]
+</div>
+  <p> where $X_ r \subset X$ is the open and closed subspace where the rank of $\mathcal{E}$ is $r$. By Lemma <a href="/tag/0FDZ" data-tag="0FDZ">42.35.4</a> we have $A^ p(X) = \prod A^ p(X_ r)$. Hence we can define $c_ p(\mathcal{E})$ to be the product of the classes $c_ p(\mathcal{E}|_{X_ r})$ in $A^ p(X_ r)$. Explicitly, if $X' \to X$ is a morphism locally of finite type, then we obtain by pullback a corresponding decomposition of $X'$ and we find that </p>
+  <div class="equation">
+  \[  \mathop{\mathrm{CH}}\nolimits _*(X') = \prod \nolimits _{r \geq 0} \mathop{\mathrm{CH}}\nolimits _*(X'_ r)  \]
+</div>
+  <p> by our definitions. Then $c_ p(\mathcal{E}) \in A^ p(X)$ is the bivariant class which preserves these direct product decompositions and acts by the already defined operations $c_ i(\mathcal{E}|_{X_ r}) \cap -$ on the factors. Observe that in this setting it may happen that $c_ p(\mathcal{E})$ is nonzero for infinitely many $p$. It follows that the total chern class is an element </p>
+  <div class="equation">
+  \[  c(\mathcal{E}) = c_0(\mathcal{E}) + c_1(\mathcal{E}) + c_2(\mathcal{E}) + \ldots \in A^*(X)^\wedge  \]
+</div>
+  <p> of the completed bivariant cohomology ring, see Remark <a href="/tag/0FE0" data-tag="0FE0">42.35.5</a>. In this setting we define the “rank” of $\mathcal{E}$ to be the element $r(\mathcal{E}) \in A^0(X)$ as the bivariant operation which sends $(\alpha _ r) \in \prod \mathop{\mathrm{CH}}\nolimits _*(X'_ r)$ to $(r\alpha _ r) \in \prod \mathop{\mathrm{CH}}\nolimits _*(X'_ r)$. Note that it is still true that $c_ p(\mathcal{E})$ and $r(\mathcal{E})$ are in the center of $A^*(X)$. </p>
+</article> 
+</p>
+<p>
+<article class="env-remark" id="0FA4">
+  <p><a class="environment-identifier" href="/tag/0FA4">Remark <span data-tag="0FA4">42.38.11</span>.</a> Let $(S, \delta )$ be as in Situation <a href="/tag/02QL" data-tag="02QL">42.7.1</a>. Let $X$ be locally of finite type over $S$. Let $\mathcal{E}$ be a finite locally free $\mathcal{O}_ X$-module. In general we write $X = \coprod X_ r$ as in Remark <a href="/tag/0ESW" data-tag="0ESW">42.38.10</a>. If only a finite number of the $X_ r$ are nonempty, then we can set </p>
+  <div class="equation">
+  \[  c_{top}(\mathcal{E}) = \sum \nolimits _ r c_ r(\mathcal{E}|_{X_ r}) \in A^*(X) = \bigoplus A^*(X_ r)  \]
+</div>
+  <p> where the equality is Lemma <a href="/tag/0FDZ" data-tag="0FDZ">42.35.4</a>. If infinitely many $X_ r$ are nonempty, we will use the same notation to denote </p>
+  <div class="equation">
+  \[  c_{top}(\mathcal{E}) = \prod c_ r(\mathcal{E}|_{X_ r}) \in \prod A^ r(X_ r) \subset A^*(X)^\wedge  \]
+</div>
+  <p> see Remark <a href="/tag/0FE0" data-tag="0FE0">42.35.5</a> for notation. </p>
+</article> 
+</p>
+
+
+  <script type="text/javascript">
+$(document).ready(function() {
+  // move extras from parent element to after environment name and number
+  $("article a[data-toggle]").each(function(index, element) {
+    $(element).insertAfter(($(element).parent().find("a.environment-identifier")));
+  });
+
+  $('article a[data-toggle="popover"]').popover()
+
+  // render mathematics in popovers
+  $("[data-toggle=popover]").on('shown.bs.popover', function () {
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, $("div.popover-body").html()]);
+  });
+});
+  </script>
+
+  
+
+  
+</div>
+
+
+<hr>
+
+<section id="comments">
+  <h2>Comments (2)</h2>
+
+  
+    <a id="comment-5777" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/02U4#comment-5777">Comment #5777</a>
+        by
+        <cite>Zongzhu Lin</cite>
+        on <time datetime="2020-11-17 23:38:40.017180">November 17, 2020 at 23:38 </time>
+      </header>
+
+      <blockquote><p>In Lemma 0B7H, <script type="math/tex">CH_k(X')\rightarrow CH_{k-p}(X')</script>.</p></blockquote>
+    </article>
+  
+    <a id="comment-5785" class="header-offset"></a>
+    <article>
+      <header>
+        <p><a href="/tag/02U4#comment-5785">Comment #5785</a>
+        by
+        <cite><a href="https://math.columbia.edu/~dejong" rel="author">Johan</a></cite>
+        
+        on <time datetime="2020-11-18 12:07:10.544105">November 18, 2020 at 12:07 </time>
+      </header>
+
+      <blockquote><p>THanks and fixed <a href="https://github.com/stacks/stacks-project/commit/4fa6a352d1b68df15ddd635afe65da173b6b5d1a">here</a>.</p></blockquote>
+    </article>
+  
+
+  
+</section>
+
+<hr>
+
+<section id="post-comment">
+  <h2>Post a comment</h2>
+  <p>Your email address will not be published. Required fields are marked.
+  <p>In your comment you can use <a href="/markdown">Markdown</a> and LaTeX style mathematics (enclose it like <code>$\pi$</code>). A preview option is available if you wish to see how it works out (just click on the eye in the toolbar).
+  <noscript><p>Unfortunately JavaScript is disabled in your browser, so the comment preview function will not work.</p></noscript>
+
+  <p>All contributions are licensed under the <a href="https://github.com/stacks/stacks-project/blob/master/COPYING">GNU Free Documentation License</a>.
+
+  <form name="comment" id="comment-form" action="/post-comment" method="post">
+    <label for="name">Name<sup>*</sup>:</label>
+    <input type="text" name="name" id="name" required><br>
+
+    <label for="mail">E-mail<sup>*</sup>:</label>
+    <input type="email" name="mail" id="mail" required><br>
+
+    <label for="site">Site:</label>
+    <input type="url" name="site" id="site"><br>
+
+    <label>Comment:</label>
+    <textarea name="comment" id="comment-textarea" cols="80" rows="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+    <script type="text/javascript">
+var easymde = new EasyMDE({
+  autosave: {
+    enabled: true,
+    delay: 1000,
+    uniqueId: "comment-02U4",
+  },
+  element: $("#comment")[0],
+  forceSync: true,
+  insertTexts: { link: ["\\ref{", "}"], table: ["$", "$"], image: ["\\begin{equation}\n", "\n\\end{equation}\n"] }, // we hack into these insertion methods, I couldn't figure out how to write your own...
+  placeholder: "You can type your comment here, use the preview option to see what it will look like. If your comment is on a lemma, please leave your comment on the page of the lemma. Same with remarks, propositions, theorems, etc.",
+  previewRender: function(plaintext, preview) {
+    // deal with references
+    plaintext = plaintext.replace(/\\ref\{([0-9A-Z]{4})\}/g, "<span class=\"tag\">[$1](/tag/$1)</span>");
+    // deal with \[\] getting replaced to []
+    plaintext = plaintext.replace(/\\\[/g, "\\begin{equation}");
+    plaintext = plaintext.replace(/\\\]/g, "\\end{equation}");
+
+    output = this.parent.markdown(plaintext);
+
+    setTimeout(function() {
+      preview.innerHTML = output;
+      MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+    }, 0);
+
+    return "";
+  },
+  spellChecker: false,
+  status: false,
+  toolbar: [
+    "link", {name: "inline", action: EasyMDE.drawTable, className: "fa fa-usd"}, {name: "block", action: EasyMDE.drawImage, className: "fa fa-square"}, "|",
+    "bold", "italic", "|",
+    "ordered-list", "unordered-list", "|",
+    "preview"
+  ],
+});
+
+// make sure to show tags, not numbers
+var tagToggleHappened = false; // only do this once to not annoy the user too much
+easymde.codemirror.on("change", function() {
+  // if data-tag elements do not have tag attribute we need to make tags visible
+  if (!$("*[data-tag]").hasClass("tag") && !tagToggleHappened)
+    $("section#meta input.toggle").bootstrapToggle("toggle");
+  tagToggleHappened = true;
+});
+
+// prevent form submit when the captcha isn't correct
+// it's a bit silly to use HTML5 validation for this, as bots can figure that out
+// also save the author information to localStorage
+easymde.element.form.addEventListener("submit", function(event) {
+  if ($("#check").val() != $("#hidden-tag").val()) {
+    // explain captcha
+    $("#captcha-message").toggle();
+
+    // stop submit
+    event.preventDefault();
+    return false;
+  }
+
+  // save author information
+  localStorage.setItem("name", $("input#name").val());
+  localStorage.setItem("mail", $("input#mail").val());
+  localStorage.setItem("site", $("input#site").val());
+});
+    </script>
+
+    <p>In order to prevent bots from posting comments, we would like you to prove that you are human. You can do this by <em>filling in the name of the current tag</em> in the following input field. As a reminder, this is tag <span class="tag">02U4</span>. Beware of the difference between the letter&nbsp;'<span class="tag">O</span>' and the digit&nbsp;'<span class="tag">0</span>'.</p>
+    <!--<p>This <abbr title="Completely Automated Public Turing test to tell Computers and Humans Apart">captcha</abbr> seems more appropriate than the usual illegible gibberish, right?<br>-->
+    <label for="check">Tag:</label>
+    <input type="text" name="check" id="check" required autocomplete="off">
+    <button type="submit" class="btn btn-primary">Post comment</button>
+    <input type="hidden" name="tag" id="hidden-tag" value="02U4"><br>
+
+    <p id="captcha-message" style="display: none" class="alert alert-warning" role="alert">The tag you filled in for the captcha is wrong. You need to write <span class="tag">02U4</span>, in case you are confused.</p>
+
+    <script type="text/javascript">
+// enter in captcha fields causes \ref to appear (?!)
+$("input#check").on("keypress", function(e) {
+  if (e.which == 13) {
+    // always stop the event
+    e.preventDefault();
+
+    // perform clientside check as for actual submit
+    if ($("#check").val() != $("#hidden-tag").val()) {
+      // explain captcha
+      $("#captcha-message").toggle();
+    }
+    else {
+      $("form#comment-form").submit();
+    }
+  }
+});
+    </script>
+  </form>
+</section>
+
+
+
+
+    </section>
+	  <div class="col-lg-4 col-xl-4">
+	    <section id="meta" class="row topbar sticky-top">
+        
+  
+  <div class="interaction">
+    
+  
+
+  <ul class="neighbours">
+  
+    <li class="left"><a href="/tag/02TZ">previous section</a>
+  
+  
+    <li class="right"><a href="/tag/02UB">next section</a>
+  
+  </ul>
+  <br style="clear:both">
+
+  </div>
+
+  <hr>
+  
+    <a href="https://stacks.math.columbia.edu/download/chow.pdf#nameddest=02U4">View Section <span data-tag="02U4">42.38</span> as pdf</a>
+  
+
+  
+
+
+      </section>
+    </div>
+  </div>
+  <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.bundle.min.js" integrity="sha384-3ziFidFTgxJXHMDttyPJKDuTlmxJlwbSkojudK/CkRqKDOmeSbN6KLrGdrBQnT2n" crossorigin="anonymous"></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+168: Training was undertaken on the Aire HPC system at the University of Leeds, each run occupying a single NVIDIA L40S 48GB (PCIe) GPU. 
+169: Models were trained with the Adam optimiser under a cross-entropy loss, with learning rate $2 \times 10^{-3}$ decaying exponentially ($\times 0.94$ per $25{,}600$ training samples, floored at $10^{-4}$) after a $20{,}480$-sample warm-up, batch size 8 with 4-step gradient accumulation (an effective batch of 32), and gradient clipping at 3. Model performance was assessed using a standard train-validation-test split; throughout training, the model was evaluated periodically on the validation data and the highest-scoring checkpoint was retained, with the subsequent accuracy on the test data reported. A run terminated when its evaluation performance failed to improve for $256{,}000$ consecutive samples, or at a 24-hour wall limit.
+170: %% -- Data generation
+171: 
+172: As training data we computed all generating vectors for all group actions on Riemann surfaces of genus $2 \leq g \leq 48$ with quotient genus $g_0=0$, and found their topological equivalence classes. Data of all possible pairs of groups and signatures which act on curves of genus $2 \leq g \leq 48$ were provided by Jen Paulhus \cite{Paulhus2015}.\footnote{The link to the data in the cited paper is now outdated: the correct link at time of writing is \url{www.jenpaulhus.com/research/monodromy.html}} From this data, code adapted from \cite{Behn2023} was run in SageMath \cite{sagemath} to find all generating vectors and partition them into their equivalence classes. This resulted in 2{,}996 distinct groups, 27{,}122 signatures for these groups, 176{,}728 topological equivalence classes, and 960{,}201{,}074  generating vectors.
+173: From this we generated non-overlapping train, validation and test datasets of pairs of generating vectors with the same signature via random sampling (uniformly over signatures, with probability $0.5$ that a pair were in the the same equivalence class), the train dataset consisting of $N=300,000$ pairs, the validation dataset consisting of $10,000$ pairs. The test dataset is a class-uniform census: for each equivalence class we sample four same-class pairs and up to four different-class pairs sharing its signature, giving $86,760$ pairs. In these datasets signatures of length $r \leq 98$ were observed (the maximum corresponding to $C_2$ acting as the hyperelliptic involution on a curve of genus $g=48$), and we also performed an evaluation limiting to signatures of length $r \leq 4$ and $r \leq 16$ to see how performance varied. Results are given in Table \ref{tab:results-embedding}.
+174: 
+175: \begin{remark}
+176: %% -- Data generator improvement
+177: In optimising the code for computing all the generating vectors and their topological equivalence classes, the main improvement came from precomputing many properties for each finite group $G$. In particular, we generated an ordered list of elements, and thus turned group multiplication, inverse, the order of a group element, and the action of generators of $\mathrm{Aut}(G)$ into integer arrays. This means that a single call of the computer algebra system Sage (and implicitly GAP) was required for each group, and then computing every generating vector and its orbit for each signature associate to that group could be done entirely using Python arrays. 
+178: \end{remark}
+179: 
+180: %% -- Tokenising element to tokenising group
+181: 
+182: 
+183: Each element of the generating vector is then tokenised following the approach of \cite{Petschack2025}: an element of the symmetric group $S_n$ is written as a product of at most $n-1$ transpositions by decomposing $l$-cycles as 
+184: \[
+185: (a_1, \dots, a_l) = (a_1, a_2)(a_2, a_3) \dots (a_{l-1}, a_l),
+186: \]
+187: transpositions in $S_n$ are given by integers via the map 
+188: \[
+189: s_{ij} := (i, j) \mapsto  (i-1) + n(j-1) \in \lbrace 0, \dots, n^2-1 \rbrace, 
+190: \]
+
+90:     Actions $\epsilon_i$ of $G$ on Riemann surfaces $S_i$ ($i=1,2$) of the same genus are said to be \textbf{topologically equivalent} if there exists $h : S_1 \to S_2$ an orientation preserving homeomorphism and $\sigma \in \Aut(G)$ such that $\forall g \in G$, $\epsilon_2(g) = h \circ \epsilon_1(\sigma(g)) \circ h^{-1}$. 
+91: \end{definition}
+92: 
+93: This definition of equivalence is particularly important because topological equivalence classes biject with conjugacy classes of finite subgroups of the mapping class group, a fundamental object in many areas of mathematics \cite{Broughton1990}. It is clear that the signature of a group action is an invariant of its topological equivalence class up to permutation of the $c_i$. Through the theory of surface kernel epimorphisms one can show that topological equivalence classes correspond to orbits of generating vectors under the action \cite{Broughton1990, Behn2023} of
+94: \begin{itemize}
+95:     \item $\Aut(G)$, with $\sigma \in \Aut(G)$ acting on $(\gamma_1, \dots, \gamma_r)$ as 
+96:     \[
+97:     \sigma \cdot (\gamma_1, \dots, \gamma_r) = (\sigma(\gamma_1), \dots, \sigma(\gamma_r)),
+98:     \]
+99:     and 
+100:     \item the subgroup of the braid group $\mathbb{B}_r$ generated by $\Phi_i$, $i=1, \dots, r-1$, acting as 
+101:     \[
+102:     \Phi_i \cdot (\gamma_1, \dots, \gamma_r) = (\gamma_1, \dots, \gamma_{i-1}, \gamma_i \gamma_{i+1} \gamma_i^{-1}, \gamma_i, \dots, \gamma_r).
+103:     \]
+104: \end{itemize}
+105: We shall further fix the ordering of the signature $(c_1, \dots, c_r)$, and consider only the subgroup of $\mathbb{B}_r$ which does not permute the signature. 
+106: 
+107: \begin{example}\label{ex: cyclic gvs}
+108: Consider the example of $G = \langle \gamma \, | \, \gamma^4=1 \rangle \cong C_4$ acting with signature $(0; 4, 4, 4, 4)$ in genus $g=3$. Any generating vector must be of the form 
+109: \[
+110: v = (\gamma^{a_1}, \gamma^{a_2}, \gamma^{a_3}, \gamma^{a_4}), 
+
+285: \label{tab:results-embedding}
+286: \end{table}
+287: 
+288: 
+289: Table \ref{tab:results-scaling} shows the performance of the model restricted to training on a varying number of generating vectors from groups of order $\abs{G} \leq 64$ when evaluated on a test dataset consisting of pairs of generating vectors from groups with $\abs{G} > 64$. For these experiments the embedding initialisation was fixed to be random, and the padding method used an attention mask. Model performance is seen to plateau after reaching approximately $0.795$.
+290: 
+291: 
+292: \begin{table}
+293: \centering
+294: \begin{tabular}{lccc}
+295: \hline
+296: Training Pairs & Accuracy\\
+297: \hline
+298: $1\times 10^5$    & $0.743$ \\ % vo_pfx_conv_100k | census
+299: $2\times 10^5$    & $0.767$ \\ % vo_pfx_conv_200k | census
+300: $3\times 10^5$    & $0.789$ \\ % vo_pfx_conv_300k | census
+301: $5\times 10^5$    & $0.781$ \\ % vo_pfx_conv_500k | census
+302: $8\times 10^5$    & $0.792$ \\ % vo_pfx_conv_800k | census
+303: $1\times 10^6$    & $\bm{0.795}$ \\ % vo_pfx_conv_1000k | census
+304: $1.3\times 10^6$  & $0.795$ \\ % vo_pfx_conv_1300k | census
+305: $2\times 10^6$    & $0.792$ \\ % vo_pfx_conv_2000k | census
+306: \hline
+307: \end{tabular}
+308: \caption{Accuracy against training set size
+309: (train $|G| \leq 64$, test $|G| > 64$)}
+310: \label{tab:results-scaling}
+
+383: \section{Discussion}
+384: 
+385: 
+386: This paper illustrates how simple deep learning approaches developed in separate contexts may be applied to achieve high accuracy predictions of sophisticated group structure. In particular, a deep learning model developed for sentiment analysis of text has been adapted to learn topological equivalence of generating vectors with an accuracy of $85.8\%$. % cm_u_r98_random | full-census
+387: Notably this accuracy is comparable with that of the model when evaluated on a text-matching task given similarly size train data. The original RE2 architecture has accuracy $89.2 \pm 0.2$ on the task of identifying whether, given $400,000$ training pairs of questions from Quora, one is a paraphrase of the other \cite{Yang2019}. This is the closest analogue to this paper's task in the various tests of \cite{Yang2019}: a binary decision on whether two token sequences are equivalent. Our accuracies when training on $300,000$ pairs with $r \leq 98$ and $|G|$ unrestricted (see Table~\ref{tab:results-embedding}) are directly comparable to the original architecture's performance. The comparison is not exact: there are differences in class balance, embedding dimension, vocabulary size and sequence structure. Nonetheless, there is a striking observation that the architecture learns topological equivalence of generating vectors comparably well to how it learns the semantic equivalence of English sentences, the task it was designed for. This suggests that the model has been able to identify some level of semantic structure in topological equivalence classes. 
+388: 
+389: 
+390: Unlike the application in \cite{Yang2019} which used the 300-dimensional GloVe word vectors, we predominantly did not use a tailored pre-trained embedding as this did not improve model performance. We hypothesise that this is because the matrix embedding we experimented with, implicitly providing the data of a 24-dimensional representation of $S_{500}$, is insufficiently helpful for the task of identifying topological equivalence classes. Indeed such a representation cannot be faithful as the minimal dimension for a faithful representation of $S_n$ is $n-1$: this would correspond in our case to embedding vectors of dimension $499^2=249001$ which would have been impracticably large. Our results do not rule out the possibility that another tailored embedding would provide improvement, and future work should explore which tokenisations and embeddings of group elements are best tailored to learning finite group theory.  
+391: 
+392: 
+393: We saw that, though the model performance did drop when trained only on groups of order $\abs{G} < 64$, it was still able to generalise reasonably well. This bolsters the conclusion that some underlying structure of topological equivalence was learnt, though one must caveat this with the fact that, though a given group is not present in both the train and test data, an element of that group may be present in a generating vector in both. Though accuracy improved with the size of training data available as is natural it eventually plateaued, indicating that there are still aspects of topological equivalence which were missed. 
+394: It is possible, if apparently unlikely, that with a much larger training dataset performance would begin to increase again and cross a $99\%$ accuracy threshold, so-called `grokking' \cite{Power2022}. As observed in \cite{Power2022}, this behaviour requires the amount of training data to be approximately at least a third of all possible data: a rough estimate suggests that from our dataset one could generate $O(10^{13})$ pairs of generating vectors with the same signature, many orders of magnitude more than were in the largest train dataset. 
+395: 
+396: 
+397: 
+398: Data mining tools have demonstrated that a key factor underlying the models strength even when trained only on pairs generating groups of order $\abs{G} \leq 64$ is that the model is confidently able to distinguish those pairs which generate different groups, even though this information was not a priori provided to the model. Dimensional reduction indicates that the feature vectors of such pairs are well separated from other same-group pairs. What error analysis has highlighted is that the model performs well on the same-group $p$-group subclass, and that this is not immediately attributable to a separation of feature vectors. We still lack an explanation for why this behaviour occurs. The model's relative underperformance on abelian groups (both cyclic and non-cyclic) would suggest that the model has not developed the ability to identify when the ordering of elements becomes immaterial, even though the feature vectors for the same-group cyclic subclass are well separated. 
+399: 

@@ -1,0 +1,96 @@
+429: \begin{defi}
+430: 	We write $\Pro (\Vect_k ^\omega)$ for the pro-completion (\cite{categories}, Definition 6.1.1) of finite-dimensional vector spaces. This is the category obtained by formally adding cofiltered limits to $\Vect_k^\omega$. By duality, this is equivalent to $\Vect_k ^\op$, so its objects are of the form $\prod_I k$ for some set $I$ and $\Hom (\prod_I k, k) = \bigoplus_I k$. The product $\prod_I k$ carries a profinite structure by writing it as $\varprojlim _{J \subset I} \bigoplus_J k$, where the limit is taken over all finite subsets of $I$.
+431: 
+432: 	The category $\Solid_k ^\heartsuit$ of \emph{ultrasolid $k$-modules} is the ($1$-categorical) sifted cocompletion (\cite{sifted}, \S 2) of $\ProVect$. That is, $\Solid_k^\heartsuit$ is the category obtained by freely adding filtered colimits and reflexive coequalizers to $\Pro(\Vect_k^\omega)$. This can be identified with finite-product-preserving functors $(\ProVect)^{\op} \to \Ab$ that satisfy a left Kan extension condition (\cite{ultrasolid}, Definition 2.4).
+433: 
+434: 	We will write $\Solid_k$ for the $\infty$-category of chain complexes of ultrasolid modules.
+435: \end{defi}
+436: 
+437: This gives a complete and cocomplete abelian category with compact projective generators of the form $\prod_I k$ for any field $k$. 
+438: 
+439: \subsection{Nilpotent formal moduli problems}
+440: 
+441: We now return to our goal of considering deformations over nilpotent bases. As before, we fix a ring $R$ and a map $R \to k$, where $k$ is a field.
+442: 
+443: \begin{defi}
+444: 	An object $A \in \CAlg_{R/ /k}^{\an}$ is \emph{bounded and nilpotent} if
+445: 	\begin{enumerate}
+446: 		\item $\pi_i (A) \cong 0$ for $i \gg 0$.
+447: 		\item $\pi_0 (A) \twoheadrightarrow k$ is surjective and $\mathfrak{m} := \ker (\pi_0 (A) \to k)$ is nilpotent; that is, $\mathfrak{m}^n = 0$ for $n \gg 0$.
+448: 	\end{enumerate}
+449: 	We will write $\CAlg_{R/ /k}^{\an, \bNil} \subset \CAlg_{R/ /k}^{\an}$ for the full subcategory of bounded and nilpotent algebras.
+450: \end{defi}
+451: 
+452: \begin{example}
+453: 	\label{example-sqz}
+454: 	Given $V \in \Mod_{k, \geq 0}$, we can define the \emph{trivial square-zero extension} $k \oplus V$. That is, an animated ring whose underlying chain complex is $k \oplus V$ with trivial multiplication on $V$. If $V$ is eventually coconnective and not of finite type, the animated ring $k \oplus V$ is bounded and nilpotent but not Artinian.
+455: 
+456: 	By the universal property of the cotangent complex, for any $A \in \CAlg_{R/ /k}^{\an}$, there is an equivalence
+457: 	\begin{align*}
+458: 		\Map_{\CAlg_{R/ /k}^{\an}} (A, k \oplus V) \simeq \Map_{\Mod_k} (L_{A/R} \otimes_A k, V)
+459: 	\end{align*}
+460: 	Thus, for any map $\alpha: L_{k/R}[-1] \to V$, we can define the \emph{square-zero extension} as the pullback diagram
+461: 	\[
+462: 		\begin{tikzcd}
+463: 			k \oplus_\alpha V \arrow{r} \arrow{d} & k \arrow{d}{\alpha} \\
+464: 			k \arrow{r}{0} & k \oplus V[1]
+465: 		\end{tikzcd}
+466: 	\]
+467: 	We have that $\fib (k \oplus_\alpha V \to k) \simeq V$, and there is trivial multiplication on this fibre. Hence, if $V$ is eventually coconnective, $k \oplus_\alpha V$ is bounded and nilpotent, but not Artinian unless $V$ is of finite type.
+468: \end{example}
+469: 
+470: \begin{defi}
+471: 	A \emph{nilpotent formal moduli problem} is a functor $F : \CAlg_{R/ /k}^{\an, \bNil} \to \Space$ such that
+472: 	\begin{enumerate}
+473: 		\item $F(k) \simeq *$.
+474: 		\item $F$ preserves $\pi_0$-surjective pullbacks.
+475: 		\item $F$ preserves $\kappa$-filtered colimits for some cardinal $\kappa$.
+476: 	\end{enumerate}
+477: 	We will write $\Moduli_{R/k}^\blacksquare$ for the $\infty$-category of nilpotent formal moduli problems.
+478: \end{defi}
+479: 
+480: \begin{construction}[Tangent complex]
+481: 	\label{construction-tangentcomplex}
+482: 	Let $F: \CAlg_{R/ /k}^{\an, \bNil} \to \Space$ be a nilpotent formal moduli problem. Write $\Mod_{k, \geq 0}^{< \infty} \subset \Mod_{k, \geq 0}$ for the full subcategory of eventually coconnective chain complexes. We have a functor
+483: 	\begin{align*}
+484: 		T_{k/F}[1] : (\Mod_{k, \geq 0}^{< \infty})_{L_{k/R}[-1]/} \to \Space
+485: 	\end{align*}
+486: 	given by
+487: 	\begin{align*}
+488: 		(L_{k/R}[-1] \xrightarrow{\alpha} V) \mapsto F(k \oplus_\alpha V	)
+489: 	\end{align*}
+490: 	that is accessible and preserves $\pi_0$-surjective pullbacks. We can identify $T_{k/F}[1] $ with an object in $(\Solid_k)_{/L_{k/R}^\vee [1]}$ (\cref{lemma-cotcomplexasfunctor}), which we will call the \emph{tangent complex} of $F$.
+491: \end{construction}
+492: 
+493: 
+494: 
+495: We will define a sifted-colimit-preserving monad $\Lie^{\pi}_{\Delta, k/R}$ on $(\Solid_k)_{/L_{k/R}^\vee [1]}$, which we will call the \emph{partition Lie algebroid monad}. We use the same name as \cite{foliations}, since whenever $R \to k$ has finite type cotangent complex, this coincides with the partition Lie algebroid monad defined in (op.\ cit) on the subcategory $(\Mod_k)_{/L_{k/R}^\vee [1]} \subset (\Solid_k)_{/L_{k/R}^\vee [1]}$.
+496: 
+497: However, notice that when $R \to k$ does not have finite type cotangent complex, $L_{k/R}^\vee [1]$ has nontrivial topological structure. We will write $\LieAlgd_{\Delta, k/R}^{\pi, \blacksquare}$ for the $\infty$-category of partition Lie algebroids on $(\Solid_k)_{/L_{k/R}^\vee [1]}$.
+498: 
+499: \begin{theorem}
+500: 	The tangent complex (\cref{construction-tangentcomplex}) refines to an equivalence of $\infty$-categories
+501: 	\begin{align*}
+502: 		T_{k/-} [1] : \Moduli_{R/k}^\blacksquare \xrightarrow{\simeq} \LieAlgd_{\Delta, k/R}^{\pi, \blacksquare}
+503: 	\end{align*}
+504: \end{theorem}
+505: 
+506: \begin{rem}
+507: 	We will (informally) justify the connection between formal moduli problems and partition Lie algebroids. The square-zero extension in \cref{example-sqz} gives a functor $\sqz: (\Mod_{k, \geq 0})_{L_{k/R}[-1]/} \to \CAlg_{R/ /k}^{\an, \surj}$. This admits a left adjoint $\cot : \CAlg_{R/ /k}^{\an, \surj} \to (\Mod_{k, \geq 0})_{L_{k/R}[-1] /}$ given by
+508: 	\begin{align*}
+509: 		A \mapsto (L_{k/R}[-1] \to L_{k/A}[-1])
+510: 	\end{align*}
+511: 	We can describe $\CAlg_{R/ /k}^{\an, \bNil} \subset \CAlg_{R/ /k}^{\an}$ as the smallest subcategory that contains the essential image of $\sqz : (\Mod_{k, \geq 0}^{< \infty})_{L_{k/R}[-1]/} \to \CAlg_{R/ /k}^{\an, \surj}$ and is closed under $\pi_0$-surjective pullbacks. Given that formal moduli problems commute with $\pi_0$-surjective pullbacks, all values of a formal moduli problem can be computed by knowing the values at square-zero extensions and the maps between them. By the adjunction,
+512: 	\begin{align*}
+513: 		\Map_{\CAlg_{R/ /k}^{\an}} (k \oplus_\alpha V , k \oplus_\beta W) \simeq \Map_{(\Mod_k)_{L_{k/R}[-1]/}} (\cot(k \oplus_\alpha V), W)
+514: 	\end{align*}
+515: 	so we will be interested in the comonad $\cot \circ \sqz $ on $(\Mod_{k, \geq 0})_{L_{k/R}[-1]/}$. Dualising, this gives a monad on $(\Solid_{k, \leq 0}^{\Pro})_{/L_{k/R}^\vee [1]}$, where $\Solid_{k, \leq 0}^{\Pro} \subset \Solid_k$ is the full subcategory of coconnective chain complexes with profinite homology. We will show that this uniquely extends to a sifted-colimit-preserving monad on $(\Solid_k)_{/L_{k/R}^\vee [1]}$, which is precisely the partition Lie algebroid monad.
+516: \end{rem}
+517: 
+518: Given $A \in \CAlg_{R/ /k}^{\an, \surj}$, the arrow of chain complexes $\cot^\vee (A) \simeq (L_{k/A}^\vee[-1] \to L_{k/R}^\vee[-1])$ can be endowed with the structure of a partition Lie algebroid. This gives a functor $\KD : \CAlg_{R/ /k}^{\an, \surj} \to (\LieAlgd_{\Delta, k/R}^{\pi, \blacksquare})^{\op}$.
+519: 
+520: For our proof, we will use the formalism in \cite{DAGX}. A key ingredient is showing that the above functor restricts to a fully faithful embedding on $\CAlg_{R/ /k}^{\an, \bNil}$.
+521: 
+522: In \cite{foliations}, this is done by showing that the adjunction $\cot : \CAlg_{R/ /k}^{\an, \surj} \leftrightarrows (\Mod_{k, \geq 0})_{L_{k/R}[-1]/}: \sqz$ restricts to a comonadic adjunction between a class of complete objects and finite type chain complexes (\cite{foliations}, Theorem 1.10). In our setting, this will not be possible due to infinite objects not behaving well with completion. For example, the completion of the ring $k[x_1, x_2, \dots]$ at the maximal ideal $\mathfrak{m} := (x_1, x_2, \dots)$ is not $\mathfrak{m}$-adically complete (\cite{completions}, Example 1.8).
+523: 
+524: We will simplify this construction by fixing the order of nilpotence. That is, for a fixed $n$, we will consider maps $A \twoheadrightarrow k$ such that $\fib (A \to k)$ is $(n+1)$-nilpotent.
